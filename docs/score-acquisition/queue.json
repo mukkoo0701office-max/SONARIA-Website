@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.42/Hob.III:43 existing candidate checked; Op.54 Nos.1–3 score/monochrome four-part metadata re-audited",
-    "note": "Next Op.55 Nos.1–3. Site live URL not confirmed; main inventory not exhaustively verified; no claim of publication or absence. Op.54 shared collection PDFs are not independent work assets."
+    "last_work": "Op.55 Nos.1–3: score and all four part metadata audited; Eulenburg #455181 page 68 missing",
+    "note": "Next Op.64 Nos.1–6; check main catalog and live site separately; no rights or publication approval."
   },
   "items": [
     {
@@ -5030,10 +5030,72 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval. 2026-11-29 audit: Eulenburg #455181 has a documented missing page 68 in No.3; prioritize Heckel #892054 for later PDF completeness review. Main catalog matching Op.55/Hob.III:60–62 count 0 (catalog-only; live site unverified).",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "892054",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+        "publisher": "K. Ferd. Heckel, Mannheim",
+        "editor": "unknown",
+        "publication_date": "circa 1855",
+        "scope": "Complete score, Op.55 Nos.1–3, 111 pages; scan Royal College of Music Library; alternative Eulenburg #455181 has missing page 68 in No.3",
+        "evidence": "IMSLP metadata only, no PDF downloaded or inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "106768",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_1 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "106769",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_2 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "106770",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate viola part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "106771",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate cello part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition full score for Litolff parts not identified",
+        "Movement/page completeness and cross-edition alignment unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "892054,455181,106768,106769,106770,106771",
+          "checked_at": "2026-11-29T06:17:17+09:00",
+          "finding": "Heckel full score #892054 (111pp); Altmann/Eulenburg #455181 (75pp) explicitly missing page 68 in Op.55 No.3; Litolff 4 separate parts #106768–#106771. Different editions, no PDF checked; do not use incomplete Eulenburg score as complete."
+        }
+      ]
     },
     {
       "id": "haydn-op55-no2-pleyel-score-parts",
@@ -5076,10 +5138,72 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval. 2026-11-29 audit: Eulenburg #455181 has a documented missing page 68 in No.3; prioritize Heckel #892054 for later PDF completeness review. Main catalog matching Op.55/Hob.III:60–62 count 0 (catalog-only; live site unverified).",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "892054",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+        "publisher": "K. Ferd. Heckel, Mannheim",
+        "editor": "unknown",
+        "publication_date": "circa 1855",
+        "scope": "Complete score, Op.55 Nos.1–3, 111 pages; scan Royal College of Music Library; alternative Eulenburg #455181 has missing page 68 in No.3",
+        "evidence": "IMSLP metadata only, no PDF downloaded or inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "106768",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_1 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "106769",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_2 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "106770",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate viola part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "106771",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate cello part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition full score for Litolff parts not identified",
+        "Movement/page completeness and cross-edition alignment unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "892054,455181,106768,106769,106770,106771",
+          "checked_at": "2026-11-29T06:17:17+09:00",
+          "finding": "Heckel full score #892054 (111pp); Altmann/Eulenburg #455181 (75pp) explicitly missing page 68 in Op.55 No.3; Litolff 4 separate parts #106768–#106771. Different editions, no PDF checked; do not use incomplete Eulenburg score as complete."
+        }
+      ]
     },
     {
       "id": "haydn-op55-no3-pleyel-score-parts",
@@ -5122,10 +5246,72 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Historical Pleyel scans have four instrumental files. Claude to inspect page integrity, legibility, movements, source attribution, duplication and Japan republication rights; no PDF download or approval. 2026-11-29 audit: Eulenburg #455181 has a documented missing page 68 in No.3; prioritize Heckel #892054 for later PDF completeness review. Main catalog matching Op.55/Hob.III:60–62 count 0 (catalog-only; live site unverified).",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "892054",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+        "publisher": "K. Ferd. Heckel, Mannheim",
+        "editor": "unknown",
+        "publication_date": "circa 1855",
+        "scope": "Complete score, Op.55 Nos.1–3, 111 pages; scan Royal College of Music Library; alternative Eulenburg #455181 has missing page 68 in No.3",
+        "evidence": "IMSLP metadata only, no PDF downloaded or inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "106768",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_1 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "106769",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate violin_2 part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "106770",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate viola part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "106771",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "publisher": "Collection Litolff, Braunschweig",
+          "editor": "unknown",
+          "scope": "Op.55 Nos.1–3; separate cello part, plate 8517, circa 1870",
+          "evidence": "IMSLP Parts listing only; actual movements/page order unverified"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition full score for Litolff parts not identified",
+        "Movement/page completeness and cross-edition alignment unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.55_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "892054,455181,106768,106769,106770,106771",
+          "checked_at": "2026-11-29T06:17:17+09:00",
+          "finding": "Heckel full score #892054 (111pp); Altmann/Eulenburg #455181 (75pp) explicitly missing page 68 in Op.55 No.3; Litolff 4 separate parts #106768–#106771. Different editions, no PDF checked; do not use incomplete Eulenburg score as complete."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no1-pleyel-parts",
@@ -17364,22 +17550,21 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T04:20:43+09:00",
+    "checked_at": "2026-11-29T06:17:17+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_haydn_op50_matches": [],
-    "main_haydn_op50_match_count": 0,
-    "main_catalog_op50_pdf_assets_found": 0,
-    "production_url_status": "not_determined: NEXT_PUBLIC_SITE_URL defaults to empty in frontend/next.config.ts; deployment env not verified",
+    "main_haydn_op55_match_count": 0,
+    "main_haydn_op55_matches": [],
+    "production_url_status": "not_determined: NEXT_PUBLIC_SITE_URL fallback empty in main frontend/next.config.ts; deployment environment not verified",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
     "preview_status": "inaccessible via web tool 2026-11-29",
     "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
     "working_branch": "coordination/gpt-claude-score-queue",
-    "working_pr_state": "open",
-    "queue_op50_existing_candidates": 6,
-    "comparison": "main catalog has no Haydn Op.50 Work/Edition/ScoreAsset, but this does not prove absent from live production site; no site PDF or detail page confirmed; six queue records audited without duplication",
+    "working_pr_state": "open (GitHub search)",
+    "queue_op55_existing_candidates": 3,
+    "comparison": "main catalog scanned for Haydn Op.55 and Hob.III:60–62; live score pages, detail pages and PDF links not verified; PR branch catalog is not main",
     "rights": "unapproved",
     "pdf_downloaded": false
   }
