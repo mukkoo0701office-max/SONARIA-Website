@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.64 Nos.1–6: collection score metadata and partial historical parts scope audited; individual Pleyel IDs still unverified",
-    "note": "Next Op.71; verify Op.64 individual Pleyel parts and catalog/live site separately before treating as complete."
+    "last_work": "Op.71 Nos.1–3: shared Eulenburg score and Hummel/Pleyel four-part inventories audited",
+    "note": "Next Op.74; Op.64 Pleyel individual IDs and Op.71 PDF page boundaries remain unverified."
   },
   "items": [
     {
@@ -6010,17 +6010,93 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_edition_metadata_checked_pdf_uninspected",
-        "parts": "two_complete_four_part_collections_listed_uninspected",
+        "parts": "four_instrument_file_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "existing_SONARIA_site_inventory_unverified",
+        "duplication": "main_catalog_no_op71_identifier_match_live_site_unverified",
         "rights": "japan_republication_unverified",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "All 3 works share multiple collection PDFs; one asset per PDF with per-work page range later. The 1793 autograph is a research source, not necessarily the cleanest performance material. Claude inspect score/part pagination, legibility, completeness, and Japan-specific rights; do not download/publish automatically.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455067",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "ca.1930",
+        "scope": "Op.71 Nos.1–3 shared collection, 74 pages; alternative Heckel #892065 (103 pages), Haydn autograph #535233 (93 pages)",
+        "evidence": "IMSLP Scores listing 2026-11-29; metadata only, no PDF inspection"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "279592",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280302; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "279593",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280303; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "279594",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280304; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "279595",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280305; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "score/parts edition concordance unverified",
+        "each quartet movement and page-range completeness unverified",
+        "PDF legibility and monochrome status unverified",
+        "Japan and international republication rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T08:23:56+09:00",
+          "imslp_file_ids": [
+            "455067",
+            "892065",
+            "535233",
+            "279592",
+            "279593",
+            "279594",
+            "279595",
+            "280302",
+            "280303",
+            "280304",
+            "280305"
+          ],
+          "finding": "IMSLP lists Eulenburg/Altmann full score, Heckel alternative, 1793 autograph, Hummel 1797 and Pleyel 1797 four-part sets. Hummel parts #279592–95; Pleyel #280302–05. Both part sets cover collection; per-work boundaries uninspected. Orchestral Wranitzky arrangement excluded. No PDF fetched."
+        }
+      ]
     },
     {
       "id": "haydn-op71-no2-hummel-pleyel-collection",
@@ -6056,17 +6132,93 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_edition_metadata_checked_pdf_uninspected",
-        "parts": "two_complete_four_part_collections_listed_uninspected",
+        "parts": "four_instrument_file_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "existing_SONARIA_site_inventory_unverified",
+        "duplication": "main_catalog_no_op71_identifier_match_live_site_unverified",
         "rights": "japan_republication_unverified",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "All 3 works share multiple collection PDFs; one asset per PDF with per-work page range later. The 1793 autograph is a research source, not necessarily the cleanest performance material. Claude inspect score/part pagination, legibility, completeness, and Japan-specific rights; do not download/publish automatically.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455067",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "ca.1930",
+        "scope": "Op.71 Nos.1–3 shared collection, 74 pages; alternative Heckel #892065 (103 pages), Haydn autograph #535233 (93 pages)",
+        "evidence": "IMSLP Scores listing 2026-11-29; metadata only, no PDF inspection"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "279592",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280302; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "279593",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280303; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "279594",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280304; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "279595",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280305; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "score/parts edition concordance unverified",
+        "each quartet movement and page-range completeness unverified",
+        "PDF legibility and monochrome status unverified",
+        "Japan and international republication rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T08:23:56+09:00",
+          "imslp_file_ids": [
+            "455067",
+            "892065",
+            "535233",
+            "279592",
+            "279593",
+            "279594",
+            "279595",
+            "280302",
+            "280303",
+            "280304",
+            "280305"
+          ],
+          "finding": "IMSLP lists Eulenburg/Altmann full score, Heckel alternative, 1793 autograph, Hummel 1797 and Pleyel 1797 four-part sets. Hummel parts #279592–95; Pleyel #280302–05. Both part sets cover collection; per-work boundaries uninspected. Orchestral Wranitzky arrangement excluded. No PDF fetched."
+        }
+      ]
     },
     {
       "id": "haydn-op71-no3-hummel-pleyel-collection",
@@ -6102,17 +6254,93 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_edition_metadata_checked_pdf_uninspected",
-        "parts": "two_complete_four_part_collections_listed_uninspected",
+        "parts": "four_instrument_file_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "existing_SONARIA_site_inventory_unverified",
+        "duplication": "main_catalog_no_op71_identifier_match_live_site_unverified",
         "rights": "japan_republication_unverified",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "All 3 works share multiple collection PDFs; one asset per PDF with per-work page range later. The 1793 autograph is a research source, not necessarily the cleanest performance material. Claude inspect score/part pagination, legibility, completeness, and Japan-specific rights; do not download/publish automatically.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455067",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "ca.1930",
+        "scope": "Op.71 Nos.1–3 shared collection, 74 pages; alternative Heckel #892065 (103 pages), Haydn autograph #535233 (93 pages)",
+        "evidence": "IMSLP Scores listing 2026-11-29; metadata only, no PDF inspection"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "279592",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280302; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "279593",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280303; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "279594",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280304; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "279595",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Berlin",
+          "editor": "unknown",
+          "scope": "Op.71 Nos.1–3 historical collection, verify individual work and movements in PDF",
+          "evidence": "IMSLP Parts listing; alternate Pleyel 1797 #280305; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "score/parts edition concordance unverified",
+        "each quartet movement and page-range completeness unverified",
+        "PDF legibility and monochrome status unverified",
+        "Japan and international republication rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.71_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T08:23:56+09:00",
+          "imslp_file_ids": [
+            "455067",
+            "892065",
+            "535233",
+            "279592",
+            "279593",
+            "279594",
+            "279595",
+            "280302",
+            "280303",
+            "280304",
+            "280305"
+          ],
+          "finding": "IMSLP lists Eulenburg/Altmann full score, Heckel alternative, 1793 autograph, Hummel 1797 and Pleyel 1797 four-part sets. Hummel parts #279592–95; Pleyel #280302–05. Both part sets cover collection; per-work boundaries uninspected. Orchestral Wranitzky arrangement excluded. No PDF fetched."
+        }
+      ]
     },
     {
       "id": "haydn-op74-no1-imslp-imbault-hummel",
@@ -17928,20 +18156,20 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T07:15:05+09:00",
+    "checked_at": "2026-11-29T08:23:56+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_haydn_op64_match_count": 0,
-    "production_url_status": "unconfirmed: NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployment environment not verified",
+    "main_haydn_op71_match_count": 0,
+    "production_url_status": "unconfirmed; NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployment environment not verified",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "preview_status": "inaccessible via web tool 2026-11-29",
+    "preview_status": "inaccessible via web tool 2026-11-29 08:23 JST",
     "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
     "working_branch": "coordination/gpt-claude-score-queue",
-    "working_pr_state": "open (GitHub search)",
-    "queue_op64_existing_candidates": 6,
-    "comparison": "Main catalog scanned for Haydn Op.64/Hob.III:63-68; public site score list/detail/PDF links inaccessible, so publication status unverified. Main, PR and live site distinguished.",
+    "working_pr_state": "open (GitHub fetch_pr)",
+    "queue_op71_existing_candidates": 3,
+    "comparison": "Main catalog 203 works searched for Op.71/Hob.III:69–71; no matching identifier found. Public score list, detail and PDF URLs inaccessible, so publication status remains unverified. Main, PR and live site distinguished.",
     "rights": "unknown_unapproved",
     "pdf_downloaded": false
   }
