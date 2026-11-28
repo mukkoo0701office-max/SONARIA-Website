@@ -77,6 +77,8 @@ export interface AdminRepository {
   createAdditionalCheckout(inquiryId: string, amount: number, note?: string): Promise<{ paymentId: string; url: string; expiresAt: string }>;
   /** カード決済の返金（amount を省くと返金できる残り全額）。記録は Stripe の通知（Webhook）で入る */
   refundCard(paymentId: string, requestId: string, amount?: number): Promise<{ amount: number }>;
+  /** 決済の設定チェック（Stripe の鍵・アカウント・試しの決済・Webhook・振込先）。お客さんに試してもらう前に使う */
+  checkPayments(): Promise<{ items: { id: string; status: "ok" | "warn" | "ng"; detail?: string }[]; recentFailures: { receipt_no: string; note: string | null; at: string }[] }>;
   /** 銀行振込の振込先（申込完了の画面に出す文面）。未設定なら null */
   getBankInfo(): Promise<string | null>;
   setBankInfo(text: string): Promise<string | null>;

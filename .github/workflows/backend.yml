@@ -34,7 +34,7 @@ jobs:
           deno-version: v2.x
 
       - name: Type-check Edge Function
-        run: deno check supabase/functions/submit/index.ts
+        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts
 
       # 「latest」の解決は認証なしの GitHub API を使い、回数制限で失敗することがあるため、
       # 認証つきで最新版の番号を調べてから指定する
@@ -73,3 +73,32 @@ jobs:
       - name: Function logs
         if: always()
         run: tail -n 100 /tmp/functions.log || true
+
+      # Stripe のテスト環境に実際につないで、カード払いの流れを通しで確かめる（お金は動かない）。
+      # テストの鍵（Secrets の STRIPE_SECRET_KEY が sk_test_…）があるときだけ動く。本番の鍵では動かさない
+      - name: Stripe end-to-end (test mode)
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          case "$STRIPE_TEST_KEY" in
+            sk_test_*|rk_test_*) ;;
+            *) echo "::notice::Stripe のテストの鍵が無いため、Stripe につなぐ確認は省略しました"; exit 0 ;;
+          esac
+          # 前の関数（本番の形のダミー鍵）を止めて、テストの鍵で起動し直す
+          pkill -f "supabase functions serve" || true
+          docker rm -f supabase_edge_runtime_sonaria >/dev/null 2>&1 || true
+          sleep 3
+          printf 'ALLOWED_ORIGINS=http://localhost:4173\nRATE_LIMIT_PER_HOUR=5\nSTRIPE_WEBHOOK_SECRET=whsec_ci_test_secret\nSTRIPE_SECRET_KEY=%s\nSTRIPE_PUBLISHABLE_KEY=pk_test_ci0dummy\nSTRIPE_WEBHOOK_URL=https://oqhehjaeqjsuyblokonz.supabase.co/functions/v1/stripe-webhook\n' "$STRIPE_TEST_KEY" > /tmp/functions-stripe.env
+          nohup supabase functions serve --env-file /tmp/functions-stripe.env > /tmp/functions-stripe.log 2>&1 &
+          eval "$(supabase status -o env)"
+          export API_URL DB_URL ANON_KEY SERVICE_ROLE_KEY
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: http://localhost:4173' "$API_URL/functions/v1/submit" || true)
+            [ "$code" = "204" ] && break
+            sleep 2
+          done
+          ORIGIN=http://localhost:4173 STRIPE_KEY="$STRIPE_TEST_KEY" node supabase/tests/stripe-e2e.mjs
+
+      - name: Function logs (Stripe)
+        if: always()
+        run: tail -n 60 /tmp/functions-stripe.log 2>/dev/null || true

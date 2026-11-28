@@ -48,3 +48,7 @@ verify_jwt = false
 
 [functions.stripe-webhook]
 verify_jwt = false
+
+# お客さんのフォームに使える支払い方法を教える（公開・読み取りだけ）
+[functions.payment-config]
+verify_jwt = false

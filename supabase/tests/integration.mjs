@@ -670,6 +670,34 @@ if (SERVICE_ROLE_KEY) {
     assert.match(p.n, /Stripe 400: test reason/);
   });
 
+  await check("payment-config: 本番の鍵・公開可能キーなしならカードは使えない／振込は振込先の有無で決まる", async () => {
+    const conf = async () => (await fetch(`${API_URL}/functions/v1/payment-config`, { headers: { Origin: ORIGIN, apikey: ANON_KEY } })).json();
+    assert.equal((await fetch(`${API_URL}/functions/v1/payment-config`, { headers: { Origin: "https://evil.example", apikey: ANON_KEY } })).status, 403);
+    let c = await conf();
+    assert.deepEqual(c.card, { available: false });
+    assert.equal(c.bankTransfer.available, false);
+    assert.equal((await rpc("admin_set_bank_info", { p_text: "テスト銀行" })).status, 200);
+    c = await conf();
+    assert.equal(c.bankTransfer.available, true);
+    assert.equal(JSON.stringify(c).includes("テスト銀行"), false, "振込先そのものは返さない");
+    assert.equal((await rpc("admin_set_bank_info", { p_text: "" })).status, 200);
+  });
+
+  await check("決済の設定チェック: 管理人だけ・鍵が使えなくても理由を返す", async () => {
+    const call = (token) => fetch(`${API_URL}/functions/v1/admin-checkout`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ action: "health" }) });
+    assert.equal((await call(null)).status, 401);
+    assert.equal((await call(await signIn("someone@example.com", "someone-pass-123456"))).status, 403);
+    const r = await call(await signIn("admin@example.com", "admin-pass-123456"));
+    assert.equal(r.status, 200);
+    const j = await r.json();
+    const byId = Object.fromEntries(j.items.map((i) => [i.id, i]));
+    assert.deepEqual(byId.secret_key, { id: "secret_key", status: "ng", detail: "live_blocked" });
+    assert.equal(byId.publishable_key.status, "ng");
+    assert.equal(byId.webhook_secret.status, "ok");
+    assert.equal(byId.bank_info.status, "warn");
+    assert.ok(Array.isArray(j.recentFailures));
+  });
+
   await check("返金・追加決済: 管理人以外は拒否、本番の鍵は拒否", async () => {
     const call = (token, body) => fetch(`${API_URL}/functions/v1/admin-checkout`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
     const refundBody = { action: "refund", paymentId: crypto.randomUUID(), requestId: crypto.randomUUID() };

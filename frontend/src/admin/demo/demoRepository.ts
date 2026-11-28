@@ -129,6 +129,23 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       pay.status = pay.refundedAmount >= (pay.receivedAmount ?? pay.amount) ? "refunded" : "partially_refunded";
       return wait({ amount: a });
     },
+    // デモ: 設定の例（実際の Stripe には接続しない）
+    async checkPayments() {
+      return wait({
+        items: [
+          { id: "secret_key", status: "ok" as const, detail: "test" },
+          { id: "publishable_key", status: "ng" as const, detail: "no_publishable_key" },
+          { id: "webhook_secret", status: "ok" as const },
+          { id: "account", status: "warn" as const, detail: "no_name" },
+          { id: "intent_trial", status: "ok" as const },
+          { id: "checkout_trial", status: "ok" as const },
+          { id: "webhook_events", status: "ng" as const, detail: "payment_intent.succeeded, payment_intent.canceled" },
+          { id: "webhook_endpoint", status: "ok" as const },
+          { id: "bank_info", status: bankInfo ? ("ok" as const) : ("warn" as const) },
+        ],
+        recentFailures: [],
+      });
+    },
     async getBankInfo() {
       return wait(bankInfo);
     },
