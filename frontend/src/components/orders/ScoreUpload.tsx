@@ -51,6 +51,7 @@ export default function ScoreUpload({ t, onChange, onBusy }: { t: T; onChange: (
     <div>
       <p className="text-[15px] font-bold">{t.label}</p>
       <p className="mt-1 text-[13px] text-muted">{t.help}</p>
+      <p className="mt-1 text-[13px] text-muted">{t.transferNote}</p>
       <label className={`mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-button border border-navy px-4 text-[14px] font-semibold text-navy has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy ${full ? "pointer-events-none opacity-50" : "hover:bg-subtle"}`}>
         <input ref={inputRef} type="file" accept="application/pdf,.pdf" multiple disabled={full} className="sr-only" onChange={(e) => add(e.target.files)} />
         {t.choose}

@@ -770,6 +770,7 @@ export const it: Dictionary = {
         remove: "Rimuovi",
         files: "Spartiti allegati",
         waiting: "Attendi il termine del caricamento dello spartito PDF.",
+        transferNote: "Per file oltre i 20 MB o materiali diversi dal PDF (ad esempio audio), caricali su un servizio di trasferimento file (ad esempio GigaFile, WeTransfer) e incolla il link di download nel campo «Note» qui sotto.",
         errors: { not_connected: "Gli allegati online non sono ancora disponibili. Invia il file via e-mail dopo la nostra risposta.", pdf_only: "Si possono allegare solo file PDF.", too_large: "Non si possono allegare file oltre i 20 MB.", rate_limited: "Troppi caricamenti in poco tempo. Riprova più tardi.", failed: "Caricamento non riuscito. Riprova.", too_many: "Puoi allegare fino a 3 file." },
       },
     },

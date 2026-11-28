@@ -775,6 +775,7 @@ export const en: Dictionary = {
         remove: "Remove",
         files: "Attached scores",
         waiting: "Please wait until the score PDF has finished uploading.",
+        transferNote: "For files over 20 MB or materials other than PDF (such as audio), upload them to a file transfer service (for example GigaFile, WeTransfer) and paste the download link in the Remarks field below.",
         errors: { not_connected: "Online attachments are not available yet. Please send the file by email after we reply.", pdf_only: "Only PDF files can be attached.", too_large: "Files over 20 MB cannot be attached.", rate_limited: "Too many uploads in a short time. Please try again later.", failed: "Upload failed. Please try again.", too_many: "You can attach up to 3 files." },
       },
     },

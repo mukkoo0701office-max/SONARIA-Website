@@ -770,6 +770,7 @@ export const es: Dictionary = {
         remove: "Quitar",
         files: "Partituras adjuntas",
         waiting: "Espera a que termine de subirse la partitura en PDF.",
+        transferNote: "Para archivos de más de 20 MB o materiales que no sean PDF (como audio), súbelos a un servicio de transferencia de archivos (por ejemplo GigaFile, WeTransfer) y pega el enlace de descarga en el campo «Observaciones» de abajo.",
         errors: { not_connected: "Los adjuntos en línea aún no están disponibles. Envía el archivo por correo electrónico cuando te respondamos.", pdf_only: "Solo se pueden adjuntar archivos PDF.", too_large: "No se pueden adjuntar archivos de más de 20 MB.", rate_limited: "Demasiadas subidas en poco tiempo. Inténtalo de nuevo más tarde.", failed: "No se ha podido subir. Inténtalo de nuevo.", too_many: "Puedes adjuntar hasta 3 archivos." },
       },
     },
