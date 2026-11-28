@@ -56,8 +56,9 @@ export type ServerQuote =
   | { ok: false; reason: "quote_required" | "unavailable" | "invalid"; computedAt?: string };
 
 export type CaseBilling = {
-  region?: BillingRegion; // 申告された請求先
-  regionDetected?: string; // 参考: アクセス元の国（ISO 3166-1 alpha-2）
+  region?: BillingRegion; // 自動判定した料金区分（サーバーの判定を優先、無ければ端末のタイムゾーン）。確定は管理人の確定金額
+  regionDetected?: string; // 参考: サーバーで判定したアクセス元の国（ISO 3166-1 alpha-2）
+  regionGuess?: BillingRegion; // 参考: 端末のタイムゾーンからの推定
   currency?: Currency;
   paymentMethod?: PaymentMethodPref;
   serverQuote?: ServerQuote;
@@ -118,7 +119,7 @@ export type Inquiry = {
   internalMemo: string;
   /** 請求先・通貨・金額（受付時の計算と確定金額） */
   billing?: CaseBilling;
-  attachments: { name: string; size: number }[]; // 実ファイルは非公開ストレージ（未接続）
+  attachments: { name: string; size: number; path?: string }[]; // path があれば非公開ストレージ（submission-files）の実ファイル
   source: DataSource;
   /** 送信時の原文（変更しない）。これがある案件では、整理表示と返信文の組み立てが使える */
   raw?: RawSubmission;

@@ -5,6 +5,7 @@
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_shared/validate.ts";
 import { buildNotifyMail } from "../_shared/notify.ts";
+import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
 // 既定の許可 Origin（プレビュー）。本番ドメインが決まったら Secrets の ALLOWED_ORIGINS で追加する
@@ -66,8 +67,10 @@ async function saveServerQuote(receipt: string, payload: unknown, detected: stri
   try {
     // 注: postgres.js は「::jsonb」だけだと文字列を JSON の文字列値として保存するため、text を経由して変換する
     const input = quoteInputFromPayload(payload);
-    // 請求先は申告を正とする。申告がなければアクセス元の国、それも無ければ未確定（通貨を決めない）
-    const region: Region | null = regionFromPayload(payload) ?? (detected ? (detected === "JP" ? "jp" : "intl") : null);
+    // 地域は自動判定（2026-11-29 運営者決定: 利用者が選ぶ欄は置かない）。
+    // サーバーで判定できたアクセス元の国を優先し、無ければ端末のタイムゾーンからの推定、どちらも無ければ未確定（通貨を決めない）。
+    // どちらも誤りうる（VPN・旅行）ので、最終的な金額と通貨は支払い前に管理人が確定する
+    const region: Region | null = detected ? (detected === "JP" ? "jp" : "intl") : regionFromPayload(payload);
     const p = (typeof payload === "object" && payload !== null ? payload : {}) as Record<string, unknown>;
     // 銀行振込は日本のみ（日本以外はカードに寄せる）
     const method = p.paymentMethod === "bank_transfer" && region === "jp" ? "bank_transfer" : p.paymentMethod === "card" || p.paymentMethod === "bank_transfer" ? "card" : null;
@@ -129,8 +132,19 @@ Deno.serve(async (req) => {
   // 送信元 IP（Supabase のゲートウェイが付ける）。保存するのはソルト付きハッシュだけ
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
 
+  // 添付の楽譜 PDF（運指・運弓）: 形を検査し、実際にアップロード済みであることをデータベースで確かめる
+  const attached = attachedFiles(v.payload);
+  if (!attached.ok) return json(400, { error: "invalid", errors: [attached.error] }, origin);
+
   try {
-    // 注: postgres.js は「文字列::jsonb」を JSON の文字列値として保存してしまうため、text を経由して変換する
+    if (attached.files.length) {
+      const paths = attached.files.map((f) => f.path);
+      const found = await sql`select name from storage.objects where bucket_id = ${FILE_BUCKET} and name = any(${sql.array(paths)})`;
+      if (found.length !== paths.length) return json(400, { error: "invalid", errors: ["files: not uploaded"] }, origin);
+      // 検査した形に置き換えて保存する（名前・大きさの長さをそろえる）
+      (v.payload.bowing as Record<string, unknown>).files = attached.files;
+    }
+    // 注: postgres.js は「文字列::jsonb」を JSON の文字列値として保存してしまうため、text を経由して変換する（server_quote と同じ）
     const rows = await sql`
       select result, receipt_no from private.accept_submission(
         ${ip}, ${key}::uuid, ${v.kind}, ${v.locale}, ${v.name}, ${v.email},
