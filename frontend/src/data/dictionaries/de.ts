@@ -770,6 +770,7 @@ export const de: Dictionary = {
         remove: "Entfernen",
         files: "Angehängte Noten",
         waiting: "Bitte warten Sie, bis das Hochladen der PDF-Noten abgeschlossen ist.",
+        transferNote: "Für Dateien über 20 MB oder andere Materialien als PDF (z. B. Audio) laden Sie diese bei einem Dateitransferdienst hoch (z. B. GigaFile, WeTransfer) und fügen Sie den Download-Link unten im Feld „Anmerkungen“ ein.",
         errors: { not_connected: "Online-Anhänge sind noch nicht verfügbar. Bitte senden Sie die Datei nach unserer Antwort per E-Mail.", pdf_only: "Es können nur PDF-Dateien angehängt werden.", too_large: "Dateien über 20 MB können nicht angehängt werden.", rate_limited: "Zu viele Uploads in kurzer Zeit. Bitte versuchen Sie es später erneut.", failed: "Hochladen fehlgeschlagen. Bitte versuchen Sie es erneut.", too_many: "Sie können bis zu 3 Dateien anhängen." },
       },
     },

@@ -770,6 +770,7 @@ export const fr: Dictionary = {
         remove: "Retirer",
         files: "Partitions jointes",
         waiting: "Veuillez patienter jusqu’à la fin de l’envoi de la partition PDF.",
+        transferNote: "Pour les fichiers de plus de 20 Mo ou les documents autres que PDF (audio, par exemple), déposez-les sur un service de transfert de fichiers (par exemple GigaFile, WeTransfer) et collez le lien de téléchargement dans le champ « Remarques » ci-dessous.",
         errors: { not_connected: "L’envoi de pièces jointes en ligne n’est pas encore disponible. Envoyez le fichier par e-mail après notre réponse.", pdf_only: "Seuls les fichiers PDF peuvent être joints.", too_large: "Les fichiers de plus de 20 Mo ne peuvent pas être joints.", rate_limited: "Trop d’envois en peu de temps. Veuillez réessayer plus tard.", failed: "L’envoi a échoué. Veuillez réessayer.", too_many: "Vous pouvez joindre 3 fichiers au maximum." },
       },
     },

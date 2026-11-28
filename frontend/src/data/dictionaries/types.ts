@@ -437,6 +437,8 @@ export type Dictionary = {
         remove: string;
         files: string;
         waiting: string;
+        /** 大きいファイル・PDF 以外は転送サービスの URL を備考欄へ（2026-11-29 運営者の要望） */
+        transferNote: string;
         errors: Record<"not_connected" | "pdf_only" | "too_large" | "rate_limited" | "failed" | "too_many", string>;
       };
     };
