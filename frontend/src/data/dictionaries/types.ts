@@ -483,8 +483,8 @@ export type Dictionary = {
       empty: string;
     };
     stepper: { decrease: string; increase: string };
-    actions: { review: string; back: string; submit: string; submitting: string; copy: string; copied: string; fixErrors: string };
-    confirm: { heading: string; lead: string };
+    actions: { review: string; back: string; submit: string; submitPay: string; submitting: string; copy: string; copied: string; fixErrors: string };
+    confirm: { heading: string; lead: string; leadPay: string };
     result: {
       notConnectedTitle: string;
       notConnectedBody: string;
@@ -492,6 +492,18 @@ export type Dictionary = {
       sentBody: string;
       errorTitle: string;
       errorBody: string;
+      /** 申込の直後のカード決済（Stripe へ移動） */
+      payRedirectTitle: string;
+      payRedirectBody: string;
+      payOpen: string;
+      /** 申込の直後の銀行振込（完了画面に振込先を出す）。{receipt} は受付番号 */
+      bankTitle: string;
+      bankBody: string;
+      bankLabels: { account: string; amount: string; due: string; name: string };
+      bankNameValue: string;
+      bankNotes: readonly string[];
+      bankCopy: string;
+      bankCopied: string;
     };
   };
   library: {

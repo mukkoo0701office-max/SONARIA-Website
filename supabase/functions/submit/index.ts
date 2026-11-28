@@ -6,6 +6,7 @@ import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_shared/validate.ts";
 import { buildNotifyMail } from "../_shared/notify.ts";
 import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
+import { createSession, stripeState, type PreparedCard } from "../_shared/checkout.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
 // 既定の許可 Origin（プレビュー）。本番ドメインが決まったら Secrets の ALLOWED_ORIGINS で追加する
@@ -60,7 +61,7 @@ function todayTokyo(): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
 }
 
-// 受付時の金額をサーバーで計算して保存する（画面の概算は参考値。確定は管理人が行う）。
+// 受付時の金額をサーバーで計算して保存する（画面の概算は参考値）。運指・運弓と録音はこの計算で自動確定し、支払いへ進む（startPayment）。
 // 失敗しても受付は成立している（保存済み）ので、エラーは記録だけにする
 async function saveServerQuote(receipt: string, payload: unknown, detected: string | null): Promise<void> {
   if (!sql) return;
@@ -69,7 +70,7 @@ async function saveServerQuote(receipt: string, payload: unknown, detected: stri
     const input = quoteInputFromPayload(payload);
     // 地域は自動判定（2026-11-29 運営者決定: 利用者が選ぶ欄は置かない）。
     // サーバーで判定できたアクセス元の国を優先し、無ければ端末のタイムゾーンからの推定、どちらも無ければ未確定（通貨を決めない）。
-    // どちらも誤りうる（VPN・旅行）ので、最終的な金額と通貨は支払い前に管理人が確定する
+    // どちらも誤りうる（VPN・旅行）。誤っていた場合は管理人が返金・再請求で対応する
     const region: Region | null = detected ? (detected === "JP" ? "jp" : "intl") : regionFromPayload(payload);
     const p = (typeof payload === "object" && payload !== null ? payload : {}) as Record<string, unknown>;
     // 銀行振込は日本のみ（日本以外はカードに寄せる）
@@ -87,6 +88,60 @@ async function saveServerQuote(receipt: string, payload: unknown, detected: stri
   } catch (e) {
     console.error("server quote failed", e instanceof Error ? e.message : "unknown");
   }
+}
+
+// 振込の期限（日数）。申込完了の画面とデータベースに同じ日付を出す
+const BANK_PAY_DAYS = 7;
+
+/** お客さんに返す支払いの続き。none なら従来どおり（管理人が確認して案内する） */
+type NextPayment =
+  | { mode: "card"; checkoutUrl: string }
+  | { mode: "bank_transfer"; amount: number; currency: string; bank: string; payBy: string }
+  | { mode: "none" };
+
+// 申込の直後の支払い（2026-11-29 運営者決定。docs/payments/PAYMENTS_DESIGN.md「10」）
+// 金額が計算できた運指・運弓／録音だけ自動で確定し、カードは Stripe の決済画面へ、振込は完了画面に振込先を出す。
+// どこかで失敗しても受付は成立している。支払いの案内は管理人の操作に戻す（mode: none）
+async function startPayment(receipt: string): Promise<NextPayment> {
+  if (!sql) return { mode: "none" };
+  try {
+    const m = (await sql`select payment_method from public.submissions where receipt_no = ${receipt}`)[0] as { payment_method: string | null } | undefined;
+    const method = m?.payment_method ?? null;
+    if (method !== "card" && method !== "bank_transfer") return { mode: "none" };
+    // カードは Stripe の鍵がそろっていて、本番の鍵が承認なしに使われないときだけ
+    if (method === "card" && stripeState() !== "ok") return { mode: "none" };
+    const p = ((await sql`select private.prepare_payment_at_submit(${receipt}, ${method}, ${BANK_PAY_DAYS}::int) as p`)[0] as { p: Record<string, unknown> }).p;
+    if (p.mode === "bank_transfer") {
+      return { mode: "bank_transfer", amount: Number(p.amount), currency: String(p.currency), bank: String(p.bank), payBy: String(p.pay_by) };
+    }
+    if (p.mode !== "card") return { mode: "none" };
+    const card = p as unknown as PreparedCard;
+    const created = await createSession(card).catch(() => null);
+    if (!created) {
+      await sql`select private.cancel_auto_payment(${card.payment_id}::uuid)`.catch(() => {});
+      return { mode: "none" };
+    }
+    await sql`select private.attach_checkout(${card.payment_id}::uuid, ${created.session}, ${created.url}, ${created.expires}::timestamptz, null)`;
+    return { mode: "card", checkoutUrl: created.url };
+  } catch (e) {
+    console.error("start payment failed", e instanceof Error ? e.message : "unknown");
+    return { mode: "none" };
+  }
+}
+
+/** 同じ申込の再送（通信の再試行）: 前回作った支払いの続きを返す */
+async function existingPayment(receipt: string): Promise<NextPayment> {
+  if (!sql) return { mode: "none" };
+  try {
+    const p = ((await sql`select private.payment_for_receipt(${receipt}) as p`)[0] as { p: Record<string, unknown> }).p;
+    if (p.mode === "card" && typeof p.checkout_url === "string") return { mode: "card", checkoutUrl: p.checkout_url };
+    if (p.mode === "bank_transfer" && typeof p.bank === "string") {
+      return { mode: "bank_transfer", amount: Number(p.amount), currency: String(p.currency), bank: p.bank, payBy: String(p.pay_by ?? "") };
+    }
+  } catch (e) {
+    console.error("existing payment failed", e instanceof Error ? e.message : "unknown");
+  }
+  return { mode: "none" };
 }
 
 function cors(origin: string | null): Record<string, string> {
@@ -154,11 +209,15 @@ Deno.serve(async (req) => {
     if (!r) return json(500, { error: "server_error" }, origin);
     if (r.result === "rate_limited") return json(429, { error: "rate_limited" }, origin);
     // 新規の受付だけ通知する（同じ送信の再送＝duplicate では送らない）
+    let payment: NextPayment = { mode: "none" };
     if (r.result === "accepted" && r.receipt_no) {
       await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
+      payment = await startPayment(r.receipt_no);
       await notifyAdmin(v.kind, r.receipt_no);
+    } else if (r.result === "duplicate" && r.receipt_no) {
+      payment = await existingPayment(r.receipt_no);
     }
-    return json(200, { status: r.result, receipt: r.receipt_no }, origin);
+    return json(200, { status: r.result, receipt: r.receipt_no, payment }, origin);
   } catch (e) {
     // 入力内容（個人情報）はログに出さない
     console.error("accept_submission failed", e instanceof Error ? e.message : "unknown");

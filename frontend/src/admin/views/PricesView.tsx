@@ -2,10 +2,72 @@
 
 // 料金マスタ（public.price_items）。改定は新しい行を足し、有効開始日から切り替わる。過去の行は書き換えない。
 // 申込フォームの表示とサーバーの計算（受付時）はこの料金を使う（docs/payments/PAYMENTS_DESIGN.md）
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import type { PriceItem } from "../types";
 import { Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Table } from "../ui";
+
+// 銀行振込の振込先（private.settings の bank_transfer_info）。口座情報はリポジトリに置かず、ここからデータベースにだけ保存する
+function BankInfoCard() {
+  const { t, repo } = useAdmin();
+  const p = t.prices;
+  const [text, setText] = useState("");
+  const [saved, setSaved] = useState<string | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    repo?.getBankInfo().then(
+      (v) => { if (alive) { setSaved(v); setText(v ?? ""); setStatus("ready"); } },
+      () => { if (alive) setStatus("error"); },
+    );
+    return () => { alive = false; };
+  }, [repo]);
+
+  async function save() {
+    if (!repo) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const v = await repo.setBankInfo(text);
+      setSaved(v);
+      setText(v ?? "");
+      setMsg({ ok: true, text: v ? p.bankSaved : p.bankCleared });
+    } catch {
+      setMsg({ ok: false, text: t.pay.errorGeneric });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card title={p.bankTitle}>
+      <div className="grid gap-3">
+        <p className="text-[12px] text-muted">{p.bankHelp}</p>
+        {status === "error" ? (
+          <p role="alert" className="text-[13px]">{t.pay.errorGeneric}</p>
+        ) : (
+          <>
+            {status === "ready" && !saved && <Badge tone="warn">{p.bankUnset}</Badge>}
+            <Field label={p.bankLabel} htmlFor="bank-info">
+              <textarea id="bank-info" rows={4} maxLength={1000} value={text} disabled={status !== "ready"} onChange={(e) => setText(e.target.value)} className={inputClass} />
+            </Field>
+            <button type="button" disabled={busy || status !== "ready" || text.trim() === (saved ?? "")} onClick={save} className={buttonPrimary}>
+              {p.bankSave}
+            </button>
+          </>
+        )}
+        {msg && (
+          <p role={msg.ok ? "status" : "alert"} className={`rounded-control border px-3 py-2 text-[13px] ${msg.ok ? "border-[#9fd9a9] bg-[#eefaf0]" : "border-[#e0a0a0] bg-[#fdeeee]"}`}>
+            {msg.text}
+          </p>
+        )}
+      </div>
+    </Card>
+  );
+}
 
 const todayTokyo = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
 const yen = (n: number | null) => (n == null ? null : `¥${n.toLocaleString("en-US")}`);
@@ -134,6 +196,8 @@ export default function PricesView() {
               </Table>
             </Card>
           </div>
+          <div className="grid content-start gap-4">
+          <BankInfoCard />
           <Card title={p.add}>
             <div className="grid gap-3">
               <p className="text-[12px] text-muted">{p.addHelp}</p>
@@ -179,6 +243,7 @@ export default function PricesView() {
               )}
             </div>
           </Card>
+          </div>
         </div>
       </LoadState>
     </>

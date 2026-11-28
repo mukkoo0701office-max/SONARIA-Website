@@ -86,6 +86,22 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inq.id, repo]);
 
+  // 銀行振込の案内: 料金ページで保存した振込先を入れる（運営者が入力していなければ）
+  useEffect(() => {
+    if (purpose !== "payment_bank" || !repo || inputs.bank_account) return;
+    let alive = true;
+    repo
+      .getBankInfo()
+      .then((v) => {
+        if (alive && v) setInputs((x) => (x.bank_account ? x : { ...x, bank_account: v }));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [purpose, repo, inq.id]);
+
   // カード決済の案内: 作成済みの決済リンク（未払い）と有効期限の日付を入れる（運営者が入力していなければ）
   useEffect(() => {
     if (purpose !== "payment_card" || !repo || inputs.payment_link) return;

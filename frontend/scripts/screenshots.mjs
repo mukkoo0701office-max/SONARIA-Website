@@ -348,7 +348,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('input[type="checkbox"]').check();
   await shot(page, `${vpName}-ja-apply-bowing`);
   await page.locator('form button[type="submit"]').click();
-  await page.getByRole("button", { name: "この内容で申し込む" }).click();
+  await page.getByRole("button", { name: "申し込んでお支払いへ進む" }).click();
   check(`${vpName}: submission shows not-connected`, await page.getByRole("heading", { name: "オンライン送信は準備中です" }).isVisible());
   await shot(page, `${vpName}-ja-apply-not-connected`);
   await page.goto(`${base}/ja/apply/?service=lesson`, { waitUntil: "networkidle" });

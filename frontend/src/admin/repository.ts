@@ -73,6 +73,13 @@ export interface AdminRepository {
   createCheckout(inquiryId: string): Promise<{ paymentId: string; url: string; expiresAt: string }>;
   /** 決済リンクを無効にする */
   cancelCheckout(paymentId: string): Promise<void>;
+  /** 差額の追加決済のリンクを作る（金額は管理人が入力。確定通貨で請求） */
+  createAdditionalCheckout(inquiryId: string, amount: number, note?: string): Promise<{ paymentId: string; url: string; expiresAt: string }>;
+  /** カード決済の返金（amount を省くと返金できる残り全額）。記録は Stripe の通知（Webhook）で入る */
+  refundCard(paymentId: string, requestId: string, amount?: number): Promise<{ amount: number }>;
+  /** 銀行振込の振込先（申込完了の画面に出す文面）。未設定なら null */
+  getBankInfo(): Promise<string | null>;
+  setBankInfo(text: string): Promise<string | null>;
   /** 添付ファイルを開く URL（短時間だけ有効）。ファイルの保存先が無い環境では null */
   attachmentUrl(path: string): Promise<string | null>;
   // 銀行振込の手動管理（Phase 4）。requestId は同じ操作の再送を 1 回にまとめるための ID（画面で 1 操作ごとに作る）

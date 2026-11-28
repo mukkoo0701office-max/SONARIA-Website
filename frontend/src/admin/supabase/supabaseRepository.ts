@@ -53,13 +53,14 @@ type Row = {
 type PriceRowDb = { id: string; service: string; item: string; mode: PriceItem["mode"]; jpy: number | null; usd_cents: number | null; effective_from: string; active: boolean; note: string | null; created_at: string };
 type PaymentRowDb = {
   id: string; submission_id: string; purpose: PaymentRecord["purpose"]; method: PaymentRecord["method"]; currency: PaymentRecord["currency"]; amount: number; status: PaymentRecord["status"];
-  received_amount: number | null; refunded_amount: number; notified_at: string | null; paid_at: string | null; checkout_url: string | null; expires_at: string | null; note: string | null; created_at: string;
+  received_amount: number | null; refunded_amount: number; notified_at: string | null; paid_at: string | null; checkout_url: string | null; expires_at: string | null; note: string | null; created_at: string; snapshot?: unknown;
 };
 const toPrice = (r: PriceRowDb): PriceItem => ({ id: r.id, service: r.service, item: r.item, mode: r.mode, jpy: r.jpy, usdCents: r.usd_cents, effectiveFrom: r.effective_from, active: r.active, note: r.note ?? undefined, createdAt: r.created_at });
 const toPayment = (r: PaymentRowDb): PaymentRecord => ({
   id: r.id, inquiryId: r.submission_id, purpose: r.purpose, method: r.method, currency: r.currency, amount: r.amount, status: r.status,
   receivedAmount: r.received_amount ?? undefined, refundedAmount: r.refunded_amount, notifiedAt: r.notified_at ?? undefined, paidAt: r.paid_at ?? undefined,
   checkoutUrl: r.checkout_url ?? undefined, expiresAt: r.expires_at ?? undefined, note: r.note ?? undefined, createdAt: r.created_at,
+  auto: isObj(r.snapshot) && r.snapshot.auto === true ? true : undefined,
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
 
@@ -288,6 +289,15 @@ export function createSupabaseRepository(): AdminRepository {
     createCheckout: (id) => callFunction<{ paymentId: string; url: string; expiresAt: string }>("admin-checkout", { action: "create", submissionId: id }),
     async cancelCheckout(paymentId) {
       await callFunction("admin-checkout", { action: "cancel", paymentId });
+    },
+    createAdditionalCheckout: (id, amount, note) =>
+      callFunction<{ paymentId: string; url: string; expiresAt: string }>("admin-checkout", { action: "additional", submissionId: id, amount, note: note ?? "" }),
+    refundCard: (paymentId, requestId, amount) => callFunction<{ amount: number }>("admin-checkout", { action: "refund", paymentId, requestId, amount: amount ?? null }),
+    async getBankInfo() {
+      return (await rest<string | null>("rpc/admin_get_bank_info", { method: "POST", body: {} })) ?? null;
+    },
+    async setBankInfo(text) {
+      return (await rest<string | null>("rpc/admin_set_bank_info", { method: "POST", body: { p_text: text } })) ?? null;
     },
     async listPayments(id) {
       const rows = await rest<PaymentRowDb[]>(`payments?select=*&submission_id=eq.${encodeURIComponent(id)}&order=created_at.asc`);

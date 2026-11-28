@@ -194,7 +194,7 @@ export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry;
             ))}
           </ul>
           {b.confirmed?.currency === "JPY" && <BankNotice inquiryId={inquiry.id} hasOpen={(payments.data ?? []).some((r) => r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status))} onChanged={() => { payments.reload(); onChanged(); }} />}
-          {b.confirmed && <CardCheckout inquiryId={inquiry.id} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
+          {b.confirmed && <CardCheckout inquiryId={inquiry.id} currency={b.confirmed.currency} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
           {!b.confirmed && <p className="mt-3 text-[12px] text-muted">{p.card.needConfirm}</p>}
         </section>
       </div>
@@ -369,12 +369,12 @@ const cardError = (e: unknown, p: ReturnType<typeof useAdmin>["t"]["pay"]) => {
 };
 
 // カード決済のリンクを作る（Stripe Checkout）。金額は確定金額をサーバーが使う。未払いの古いリンクは無効になる
-function CardCheckout({ inquiryId, paid, hasOpen, onChanged }: { inquiryId: string; paid: boolean; hasOpen: boolean; onChanged: () => void }) {
+function CardCheckout({ inquiryId, paid, hasOpen, currency, onChanged }: { inquiryId: string; paid: boolean; hasOpen: boolean; currency: Currency; onChanged: () => void }) {
   const { t, repo } = useAdmin();
   const p = t.pay;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  if (paid) return null;
+  if (paid) return <AdditionalCheckout inquiryId={inquiryId} currency={currency} onChanged={onChanged} />;
   async function create() {
     if (!repo) return;
     if (hasOpen && !window.confirm(p.card.recreateConfirm)) return;
@@ -399,6 +399,99 @@ function CardCheckout({ inquiryId, paid, hasOpen, onChanged }: { inquiryId: stri
       </button>
       <Flash message={message} />
     </div>
+  );
+}
+
+// 差額の追加決済（入金済みの案件で、ページ数の違いなどの差額を追加で請求する）
+function AdditionalCheckout({ inquiryId, currency, onChanged }: { inquiryId: string; currency: Currency; onChanged: () => void }) {
+  const { t, repo } = useAdmin();
+  const p = t.pay;
+  const [amount, setAmount] = useState("");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const parsed = parseAmount(amount, currency);
+  async function create() {
+    if (!repo || parsed == null) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      await repo.createAdditionalCheckout(inquiryId, parsed, note.trim() || undefined);
+      setMessage({ ok: true, text: p.card.additionalFlash });
+      setAmount("");
+      setNote("");
+      onChanged();
+    } catch (e) {
+      setMessage({ ok: false, text: cardError(e, p) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <details className="mt-3 rounded-control border border-line bg-paper p-3">
+      <summary className="cursor-pointer text-[13px] font-bold">{p.card.additionalTitle}</summary>
+      <div className="mt-2 grid gap-2">
+        <p className="text-[12px] text-muted">{p.card.additionalHelp}</p>
+        <Field label={`${p.card.additionalAmount}（${currency}）`} htmlFor={`add-amount-${inquiryId}`}>
+          <input id={`add-amount-${inquiryId}`} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} aria-invalid={amount !== "" && parsed == null} className={inputClass} />
+        </Field>
+        <Field label={p.card.additionalNote} htmlFor={`add-note-${inquiryId}`}>
+          <input id={`add-note-${inquiryId}`} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} className={inputClass} />
+        </Field>
+        <button type="button" disabled={busy || parsed == null || parsed < 50} onClick={create} className={`${buttonSecondary} justify-self-start`}>
+          {p.card.additionalButton}
+        </button>
+        <Flash message={message} />
+      </div>
+    </details>
+  );
+}
+
+// カード決済の返金（全額はワンボタン。一部は金額を入れる）。Stripe で返金し、記録は Webhook で入る
+function CardRefund({ r, onChanged }: { r: PaymentRecord; onChanged: () => void }) {
+  const { t, repo } = useAdmin();
+  const p = t.pay;
+  const [amount, setAmount] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const left = (r.receivedAmount ?? r.amount) - r.refundedAmount;
+  const parsed = amount.trim() ? parseAmount(amount, r.currency) : null;
+  const bad = amount.trim() !== "" && (parsed == null || parsed < 1 || parsed > left);
+  async function refund() {
+    if (!repo || bad) return;
+    const value = parsed ?? left;
+    if (!window.confirm(p.card.refundConfirm.replace("{amount}", money(value, r.currency)))) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await repo.refundCard(r.id, requestId, parsed ?? undefined);
+      setMessage({ ok: true, text: p.card.refundFlash.replace("{amount}", money(res.amount, r.currency)) });
+      setAmount("");
+      setRequestId(crypto.randomUUID());
+      onChanged();
+    } catch (e) {
+      const m = e instanceof Error ? e.message : "";
+      setMessage({ ok: false, text: m.includes("invalid_amount") ? p.card.refundInvalid : cardError(e, p) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (left < 1) return null;
+  return (
+    <details className="rounded-control border border-line bg-paper p-2">
+      <summary className="cursor-pointer text-[12px] font-bold">{p.card.refundTitle}</summary>
+      <div className="mt-2 grid gap-2">
+        <p className="text-[12px] text-muted">{p.card.refundHelp}</p>
+        <Field label={`${p.card.refundAmount}（${p.card.refundMax.replace("{amount}", money(left, r.currency))}）`} htmlFor={`refund-${r.id}`}>
+          <input id={`refund-${r.id}`} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} aria-invalid={bad} className={inputClass} />
+        </Field>
+        <button type="button" disabled={busy || bad} onClick={refund} className={`${buttonSecondary} justify-self-start`}>
+          {p.card.refundButton}（{money(parsed ?? left, r.currency)}）
+        </button>
+        <Flash message={message} />
+      </div>
+    </details>
   );
 }
 
@@ -448,6 +541,8 @@ function CardRow({ r, onChanged }: { r: PaymentRecord; onChanged: () => void }) 
         </div>
       )}
       {open && <p className="text-[12px] text-muted">{p.card.autoNote}</p>}
+      {r.auto && <p className="text-[12px] text-muted">{p.card.autoCreated}</p>}
+      {["paid", "overpaid", "underpaid", "partially_refunded"].includes(r.status) && <CardRefund r={r} onChanged={onChanged} />}
       <Flash message={message} />
     </div>
   );
