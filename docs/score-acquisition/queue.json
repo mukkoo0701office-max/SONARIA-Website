@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.33 Nos.1–6 edition and monochrome part metadata re-audit",
-    "note": "Next Op.50 (also inspect Hob.III:43). Op.33 existing candidates updated, not duplicated. Main complete catalog and production site not exhaustively reconciled; no published/unpublished determination."
+    "last_work": "Op.50 Nos.1–6 score and individual monochrome four-part re-audit",
+    "note": "Next: verify Hob.III:43 / Op.42 existing record then Op.54. No new Op.50 candidate added. Site reconciliation incomplete; do not infer publication status."
   },
   "items": [
     {
@@ -3934,17 +3934,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
-        "rights": "unverified_Japan_republication",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
+        "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op50-2-imslp-edition-research",
@@ -3980,17 +4060,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
-        "rights": "unverified_Japan_republication",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
+        "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op50-3-imslp-edition-research",
@@ -4026,17 +4186,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
-        "rights": "unverified_Japan_republication",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
+        "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op50-no4-artaria-litolff",
@@ -4073,17 +4313,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "complete_parts_listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing.",
-      "updated_at": "2026-11-27",
+      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op50-no5-artaria-litolff",
@@ -4120,17 +4440,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "complete_parts_listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing.",
-      "updated_at": "2026-11-27",
+      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op50-no6-artaria-litolff",
@@ -4167,17 +4567,97 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_pdf_uninspected",
-        "parts": "complete_parts_listed_not_visually_verified",
+        "parts": "four_part_ids_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "SONARIA_site_catalog_unverified",
+        "duplication": "queue_existing_item_reaudited_main_catalog_op50_not_found_live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing.",
-      "updated_at": "2026-11-27",
+      "notes": "Forster 1787 and Litolff circa 1870 are historic collection parts; Claude must check all movements and quartet part scan clarity, work ranges and Japanese republication status. Distinguish collection assets from individual works. No downloading or publishing. [2026-11-29] Op.50 collection score and four Forster monochrome part file IDs identified; no per-work completeness or same-edition match verified. Main catalog 203 works contains no Haydn Op.50 record, but live site inaccessible; not a published/unpublished conclusion.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455213",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.167",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Complete Op.50 Nos.1–6, 142 pages, shared score asset; alternative Heckel 1855 #889021, 234 pages",
+        "evidence": "IMSLP Scores section metadata checked 2026-11-29; PDF pages not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476294",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476294; metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476295",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476295; metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476296",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476296; metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476293",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "publisher": "Wm. Forster, London, plate 76",
+          "editor": "unknown",
+          "publication_date": "1787; monochrome conversion listed 2017",
+          "scope": "Shared Op.50 Nos.1–6 parts; individual work page ranges and movements not verified",
+          "evidence": "IMSLP Parts: mono complete set #472407; individual part ID 476293; metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and parts not identified",
+        "work-specific page ranges and all movements not checked",
+        "PDF scan readability and page completeness unverified",
+        "Japan redistribution and edition/scan rights unapproved"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.50_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T04:20:43+09:00",
+          "imslp_file_ids": [
+            "455213",
+            "889021",
+            "472407",
+            "476294",
+            "476295",
+            "476296",
+            "476293",
+            "106764",
+            "106765",
+            "106766",
+            "106767"
+          ],
+          "finding": "Eulenburg Altmann score #455213; Heckel alternate #889021; Forster 1787 monochrome complete parts #472407 and separate four parts; Litolff 1870 alternate #106764–106767. Shared six-quartet collection. No PDF download. IMSLP Public Domain label does not approve Japanese redistribution."
+        }
+      ]
     },
     {
       "id": "haydn-op54-no1-eulenburg-historical",
@@ -16723,20 +17203,22 @@
     "published": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T03:15:19+09:00",
+    "checked_at": "2026-11-29T04:20:43+09:00",
     "main_ref": "main",
-    "main_evidence": [
-      "README.md",
-      "frontend/next.config.ts",
-      "frontend/package.json"
-    ],
-    "main_catalog_status": "incomplete_not_retrieved",
+    "main_catalog_path": "frontend/src/data/scores/catalog.json",
+    "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_catalog_work_count": 203,
+    "main_haydn_op50_matches": [],
+    "main_haydn_op50_match_count": 0,
+    "main_catalog_op50_pdf_assets_found": 0,
+    "production_url_status": "not_determined: NEXT_PUBLIC_SITE_URL defaults to empty in frontend/next.config.ts; deployment env not verified",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "preview_status": "inaccessible",
-    "production_url_status": "not_determined; NEXT_PUBLIC_SITE_URL defaults empty",
+    "preview_status": "inaccessible via web tool 2026-11-29",
     "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
     "working_branch": "coordination/gpt-claude-score-queue",
-    "comparison": "Op.33 main Work/Edition/ScoreAsset and PDF references not fully verified; cannot infer published status",
+    "working_pr_state": "open",
+    "queue_op50_existing_candidates": 6,
+    "comparison": "main catalog has no Haydn Op.50 Work/Edition/ScoreAsset, but this does not prove absent from live production site; no site PDF or detail page confirmed; six queue records audited without duplication",
     "rights": "unapproved",
     "pdf_downloaded": false
   }
