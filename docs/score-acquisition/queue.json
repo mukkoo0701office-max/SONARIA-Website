@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.20 Nos.1–6 inventory and main catalog reconciliation",
-    "note": "Next Op.33; Op.20 collection and individual No.4 already exist in main. Preview URL configured (GitHub Pages), inaccessible during this run; no production site verification. Existing Op.20 candidate entries retained as alternate-edition research only."
+    "last_work": "Op.33 Nos.1–6 edition and monochrome part metadata re-audit",
+    "note": "Next Op.50 (also inspect Hob.III:43). Op.33 existing candidates updated, not duplicated. Main complete catalog and production site not exhaustively reconciled; no published/unpublished determination."
   },
   "items": [
     {
@@ -3243,9 +3243,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude: visually inspect the 6-work bundle and each part, compare legibility, identify page ranges, check PDF duplicates and Japanese republication rights; no download/publication authorized. Histor­ic parts and modern editorial work must be differentiated.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475804",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475805",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475806",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475807",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no2-eulenburg-sieber",
@@ -3290,9 +3352,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude: visually inspect the 6-work bundle and each part, compare legibility, identify page ranges, check PDF duplicates and Japanese republication rights; no download/publication authorized. Histor­ic parts and modern editorial work must be differentiated.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no3-eulenburg-sieber",
@@ -3337,9 +3461,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude: visually inspect the 6-work bundle and each part, compare legibility, identify page ranges, check PDF duplicates and Japanese republication rights; no download/publication authorized. Histor­ic parts and modern editorial work must be differentiated.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no4-eulenburg-sieber",
@@ -3384,9 +3570,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude must validate all four parts, page grouping, ordering, legibility and Japanese republication rights. Historic bundle PDFs represent multiple quartets; do not duplicate assets per work or mistake publication order for opus numbering.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475804",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475805",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475806",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475807",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no5-eulenburg-sieber",
@@ -3431,9 +3679,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude must validate all four parts, page grouping, ordering, legibility and Japanese republication rights. Historic bundle PDFs represent multiple quartets; do not duplicate assets per work or mistake publication order for opus numbering.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475804",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475805",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475806",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475807",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "Livre II only: Hob.III:41,40,37 (Op.33 Nos.5,4,1); NOT full Op.33 set",
+          "evidence": "IMSLP monochrome part listing; no PDF inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no6-eulenburg-sieber",
@@ -3478,9 +3788,71 @@
       },
       "rights_status": "unknown",
       "notes": "Claude must validate all four parts, page grouping, ordering, legibility and Japanese republication rights. Historic bundle PDFs represent multiple quartets; do not duplicate assets per work or mistake publication order for opus numbering.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455448",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "All six Op.33 quartets; 117 pages",
+        "evidence": "IMSLP score listing; metadata only; alternate Heckel 1855 #888357 (207 pp); PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Schmitt, Amsterdam",
+          "editor": "unknown",
+          "scope": "J. Schmitt Livre II excludes this work; alternate Forster 1785 mono #475748/#475749/#475750/#475747 covers all six (metadata only)",
+          "evidence": "Do not assign J. Schmitt Livre II file to this quartet"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "all movements and four individual parts require page-level validation",
+        "rights and monochrome quality unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.33_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T03:15:19+09:00",
+          "finding": "IMSLP Eulenburg/Altmann #455448, Heckel #888357; Forster 1785 monochrome #475748/#475749/#475750/#475747 (all six, unusual order 41,38,37,39,42,40); Schmitt Livre II mono #475804–#475807 ONLY Hob.III:41,40,37. Sieber #475739–#475738 is color, exclude from preferred assets. Metadata only."
+        }
+      ]
     },
     {
       "id": "haydn-op42-imslp-edition-research",
@@ -16351,23 +16723,21 @@
     "published": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T02:18:59+09:00",
+    "checked_at": "2026-11-29T03:15:19+09:00",
     "main_ref": "main",
-    "main_tree_sha": "01e6b498fc8aca7dda3dd30007dd6d47520d1d8f",
-    "main_catalog_path": "frontend/src/data/scores/catalog.json",
-    "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "main_matches": [
-      "haydn-string-quartets-op20",
-      "haydn-string-quartet-op20-4"
+    "main_evidence": [
+      "README.md",
+      "frontend/next.config.ts",
+      "frontend/package.json"
     ],
-    "main_findings": "Op.20 collection and separate No.4 already registered; collection has four PDF part assets and preview references. Existing files not downloaded or hash-compared.",
+    "main_catalog_status": "incomplete_not_retrieved",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "preview_status": "inaccessible_unverified",
-    "production_url": "unknown",
-    "production_status": "unverified",
-    "queue_branch": "coordination/gpt-claude-score-queue",
-    "queue_base_sha": "70646fae8868faf626d275a3b1eb231ac5835d67",
-    "rights_approved": false,
-    "downloaded": false
+    "preview_status": "inaccessible",
+    "production_url_status": "not_determined; NEXT_PUBLIC_SITE_URL defaults empty",
+    "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
+    "working_branch": "coordination/gpt-claude-score-queue",
+    "comparison": "Op.33 main Work/Edition/ScoreAsset and PDF references not fully verified; cannot infer published status",
+    "rights": "unapproved",
+    "pdf_downloaded": false
   }
 }
