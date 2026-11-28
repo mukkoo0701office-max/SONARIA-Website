@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.50 Nos.1–6 score and individual monochrome four-part re-audit",
-    "note": "Next: verify Hob.III:43 / Op.42 existing record then Op.54. No new Op.50 candidate added. Site reconciliation incomplete; do not infer publication status."
+    "last_work": "Op.42/Hob.III:43 existing candidate checked; Op.54 Nos.1–3 score/monochrome four-part metadata re-audited",
+    "note": "Next Op.55 Nos.1–3. Site live URL not confirmed; main inventory not exhaustively verified; no claim of publication or absence. Op.54 shared collection PDFs are not independent work assets."
   },
   "items": [
     {
@@ -3895,8 +3895,8 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Op.50 score/parts bundles must be represented as shared assets, not duplicated per work. Claude to verify page ranges, parts, scan quality, rights and catalogue status. No PDF downloaded. 2026-11-29: Existing candidate identified; no duplicate added. Specific source page and inventory could not be independently revalidated this run; retained as research_needed.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
       "publication_url": null
     },
@@ -4701,10 +4701,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59.",
-      "updated_at": "2026-11-27",
+      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59. 2026-11-29 audit: Hummel ca.1790 parts are different edition from Eulenburg score; editor unconfirmed. IMSLP public-domain tag is not Japan republication approval. Site/main reconciliation incomplete.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455182",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.113",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.54 three-quartet complete score, 70 pp; individual work page ranges unverified",
+        "evidence": "IMSLP Scores listing, 2026-11-29; metadata only; PDF not accessed. Alternative Heckel #889029, Mannheim circa 1855, 111 pp."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "472908",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "472909",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "472910",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "472911",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score matching Hummel ca.1790 parts not identified",
+        "verify all four parts for each quartet and movement/page completeness",
+        "verify Op.54 numbering and Hob.III order against each part"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T05:16:45+09:00",
+          "imslp_file_id": "455182",
+          "finding": "Eulenburg/Altmann score #455182; Heckel alternate #889029. Hummel ca.1790 monochrome parts Vn1 #472908 Vn2 #472909 Va #472910 Vc #472911; color #476347/#476348/#476349/#476346. Longman & Broderip mono alternative #476327/#476328/#476329/#476326, ordering Hob.III:58,59,57. Metadata only. Reuse shared collection files; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op54-no2-eulenburg-historical",
@@ -4748,10 +4811,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59.",
-      "updated_at": "2026-11-27",
+      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59. 2026-11-29 audit: Hummel ca.1790 parts are different edition from Eulenburg score; editor unconfirmed. IMSLP public-domain tag is not Japan republication approval. Site/main reconciliation incomplete.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455182",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.113",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.54 three-quartet complete score, 70 pp; individual work page ranges unverified",
+        "evidence": "IMSLP Scores listing, 2026-11-29; metadata only; PDF not accessed. Alternative Heckel #889029, Mannheim circa 1855, 111 pp."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "472908",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "472909",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "472910",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "472911",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score matching Hummel ca.1790 parts not identified",
+        "verify all four parts for each quartet and movement/page completeness",
+        "verify Op.54 numbering and Hob.III order against each part"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T05:16:45+09:00",
+          "imslp_file_id": "455182",
+          "finding": "Eulenburg/Altmann score #455182; Heckel alternate #889029. Hummel ca.1790 monochrome parts Vn1 #472908 Vn2 #472909 Va #472910 Vc #472911; color #476347/#476348/#476349/#476346. Longman & Broderip mono alternative #476327/#476328/#476329/#476326, ordering Hob.III:58,59,57. Metadata only. Reuse shared collection files; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op54-no3-eulenburg-historical",
@@ -4795,10 +4921,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59.",
-      "updated_at": "2026-11-27",
+      "notes": "Shared Op.54 collection assets; must not download or publish duplicate files for each quartet. Check page ranges, completeness, print legibility, provenance and Japan republication rights. Hob order is not identical to Op numbering: Op.54 Nos.1–3 = Hob.III:58,57,59. 2026-11-29 audit: Hummel ca.1790 parts are different edition from Eulenburg score; editor unconfirmed. IMSLP public-domain tag is not Japan republication approval. Site/main reconciliation incomplete.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455182",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.113",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.54 three-quartet complete score, 70 pp; individual work page ranges unverified",
+        "evidence": "IMSLP Scores listing, 2026-11-29; metadata only; PDF not accessed. Alternative Heckel #889029, Mannheim circa 1855, 111 pp."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "472908",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "472909",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "472910",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "472911",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "publisher": "J. J. Hummel, Amsterdam",
+          "editor": "unknown",
+          "scope": "Op.54 three-quartet collection, monochrome conversion of ca.1790 Hummel plate 627; per-work page range unverified",
+          "evidence": "IMSLP Parts listing 2026-11-29; PDF not inspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score matching Hummel ca.1790 parts not identified",
+        "verify all four parts for each quartet and movement/page completeness",
+        "verify Op.54 numbering and Hob.III order against each part"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.54_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T05:16:45+09:00",
+          "imslp_file_id": "455182",
+          "finding": "Eulenburg/Altmann score #455182; Heckel alternate #889029. Hummel ca.1790 monochrome parts Vn1 #472908 Vn2 #472909 Va #472910 Vc #472911; color #476347/#476348/#476349/#476346. Longman & Broderip mono alternative #476327/#476328/#476329/#476326, ordering Hob.III:58,59,57. Metadata only. Reuse shared collection files; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op55-no1-pleyel-score-parts",
@@ -17160,47 +17349,19 @@
     "notes": "No live site verification. Main catalog source can lag deployment. Rights pending; no publication action."
   },
   "last_site_reconciliation": {
-    "checked_at": "2026-11-29T01:20:14+09:00",
-    "main_catalog_path": "frontend/src/data/scores/catalog.json",
-    "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "main_catalog_work_count": 203,
-    "main_matching_work_id": "haydn-string-quartets-op17",
-    "main_matching_edition_id": "imslp-105714",
-    "main_assets": [
-      {
-        "part": "violin1",
-        "pages": 28,
-        "path": "/scores/haydn-string-quartets-op17/Haydn_String-Quartets-Op17_Violin1.pdf",
-        "sha256": "949af16fcb9257097a81b68f0f90df2eab720671cefd047a44a5d48da60ac123"
-      },
-      {
-        "part": "violin2",
-        "pages": 20,
-        "path": "/scores/haydn-string-quartets-op17/Haydn_String-Quartets-Op17_Violin2.pdf",
-        "sha256": "1666409f07d75b90d5f1a862f0b9ab6ba41a1bfd4ffd908875be0d0199996000"
-      },
-      {
-        "part": "viola",
-        "pages": 18,
-        "path": "/scores/haydn-string-quartets-op17/Haydn_String-Quartets-Op17_Viola.pdf",
-        "sha256": "c5db4338920b4032cd19057f5cc67cc2b9f7c4b25ed3e5ee0afd1c7affcec580"
-      },
-      {
-        "part": "cello",
-        "pages": 16,
-        "path": "/scores/haydn-string-quartets-op17/Haydn_String-Quartets-Op17_Cello.pdf",
-        "sha256": "4eac0c2ab37956248eb8f8d84b8a6aa09a4fa36c6ae27a879b1acf0a2579314b"
-      }
-    ],
-    "main_rights_status": "pending",
-    "work_branch": "coordination/gpt-claude-score-queue",
-    "queue_items": 196,
-    "live_site_status": "unverified_canonical_production_url_not_established",
-    "site_configuration": "frontend/next.config.ts NEXT_PUBLIC_SITE_URL defaults empty; GitHub Pages preview not proof of production",
-    "difference": "main has four Litolff part assets but no full score in Op.17 edition; queue identifies separate Eulenburg score #455858; no claim of published-site availability",
+    "checked_at": "2026-11-29T05:16:45+09:00",
+    "main_ref": "main",
+    "main_config_path": "frontend/next.config.ts",
+    "main_config_sha": "764e9b2f6ab67645a38e9028e5c5cd4bd06468cc",
+    "main_inventory_status": "incomplete; no authoritative works/edition/asset catalogue enumerated this run",
+    "public_site_url": "unknown (NEXT_PUBLIC_SITE_URL env default empty)",
+    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
+    "public_site_status": "not_accessible_or_unverified",
+    "working_branch": "coordination/gpt-claude-score-queue",
+    "working_queue_blob_sha_before_update": "52cbe1df3df1941d02a53887bbab07fdad4716b9",
+    "comparison": "main vs PR vs public site not fully reconciled; do not mark as published or absent",
     "pdf_downloaded": false,
-    "rights_approved": false,
-    "published": false
+    "rights_approved": false
   },
   "latest_site_reconciliation": {
     "checked_at": "2026-11-29T04:20:43+09:00",
