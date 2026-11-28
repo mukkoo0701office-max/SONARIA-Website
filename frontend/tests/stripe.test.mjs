@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { changeFromEvent, isLiveKey, sessionParams, verifySignature } from "../../supabase/functions/_shared/stripe.ts";
+import { changeFromEvent, intentParams, isLiveKey, sessionParams, verifySignature } from "../../supabase/functions/_shared/stripe.ts";
 
 const base = { submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-AAAAA", productName: "SONARIA", customerEmail: "a@example.com", successUrl: "https://x/ok", cancelUrl: "https://x/ng", nowSeconds: 1_800_000_000 };
 
@@ -42,4 +42,24 @@ test("通知の読み取り: 支払い完了・未払い・返金・チャージ
   assert.deepEqual(changeFromEvent({ type: "charge.refunded", data: { object: { payment_intent: "pi_1", amount: 5000, amount_refunded: 2000 } } }), { kind: "refund", intent: "pi_1", refunded: 2000, amount: 5000 });
   assert.equal(changeFromEvent({ type: "charge.dispute.closed", data: { object: { payment_intent: "pi_1", status: "won" } } }).status, "won");
   assert.equal(changeFromEvent({ type: "customer.created", data: { object: {} } }), null);
+});
+
+test("フォーム内のカード入力: PaymentIntent の通知を入金・取り消しに変換する", () => {
+  const ok = changeFromEvent({ type: "payment_intent.succeeded", data: { object: { id: "pi_123", amount: 5000, amount_received: 5000, currency: "jpy", metadata: { payment_id: "p1" } } } });
+  assert.deepEqual(ok, { kind: "paid", session: null, intent: "pi_123", amount: 5000, currency: "JPY", paymentId: "p1" });
+  const cancel = changeFromEvent({ type: "payment_intent.canceled", data: { object: { id: "pi_9", metadata: {} } } });
+  assert.deepEqual(cancel, { kind: "failed", session: null, intent: "pi_9", paymentId: null });
+  assert.equal(changeFromEvent({ type: "payment_intent.succeeded", data: { object: { id: "x", amount: 1, currency: "jpy" } } }), null);
+  assert.equal(changeFromEvent({ type: "payment_intent.succeeded", data: { object: { id: "pi_1", amount: 1, currency: "eur" } } }), null);
+});
+
+test("PaymentIntent のパラメーター: カードのみ・金額は最小単位・控えのメール", () => {
+  const p = intentParams({ submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-ABCDE", amount: 5000, currency: "JPY", description: "SONARIA 運指・運弓付け (SN-261129-ABCDE)", receiptEmail: "a@example.com" });
+  assert.equal(p.get("amount"), "5000");
+  assert.equal(p.get("currency"), "jpy");
+  assert.equal(p.get("payment_method_types[0]"), "card");
+  assert.equal(p.get("receipt_email"), "a@example.com");
+  assert.equal(p.get("metadata[payment_id]"), "p1");
+  assert.equal(p.has("automatic_payment_methods[enabled]"), false);
+  assert.throws(() => intentParams({ submissionId: "s", paymentId: "p", receiptNo: "r", amount: 10, currency: "JPY", description: "", receiptEmail: null }));
 });

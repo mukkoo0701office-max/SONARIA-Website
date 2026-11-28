@@ -6,6 +6,8 @@
 /** 申込の直後の支払い（サーバーが決める。none なら運営者が確認してから案内する） */
 export type NextPayment =
   | { mode: "card"; checkoutUrl: string }
+  | { mode: "card_intent"; clientSecret: string; amount: number; currency: "JPY" | "USD" }
+  | { mode: "paid" }
   | { mode: "bank_transfer"; amount: number; currency: string; bank: string; payBy: string }
   | { mode: "none" };
 
@@ -49,6 +51,12 @@ export function parsePayment(v: unknown): NextPayment {
   if (p.mode === "card" && typeof p.checkoutUrl === "string" && /^https:\/\/checkout\.stripe\.com\//.test(p.checkoutUrl)) {
     return { mode: "card", checkoutUrl: p.checkoutUrl };
   }
+  // フォーム内のカード入力: Stripe の決済（PaymentIntent）の client_secret
+  if (p.mode === "card_intent" && typeof p.clientSecret === "string" && /^pi_[A-Za-z0-9]+_secret_[A-Za-z0-9]+$/.test(p.clientSecret)
+      && Number.isInteger(p.amount) && (p.currency === "JPY" || p.currency === "USD")) {
+    return { mode: "card_intent", clientSecret: p.clientSecret, amount: p.amount as number, currency: p.currency };
+  }
+  if (p.mode === "paid") return { mode: "paid" };
   if (p.mode === "bank_transfer" && typeof p.bank === "string" && p.bank.trim() && Number.isInteger(p.amount) && typeof p.currency === "string") {
     return { mode: "bank_transfer", amount: p.amount as number, currency: p.currency, bank: p.bank, payBy: typeof p.payBy === "string" ? p.payBy : "" };
   }

@@ -50,6 +50,29 @@ export function sessionParams(i: SessionInput): URLSearchParams {
   return p;
 }
 
+export type IntentInput = {
+  submissionId: string;
+  paymentId: string;
+  receiptNo: string;
+  amount: number;
+  currency: Currency;
+  description: string;
+  receiptEmail: string | null;
+};
+
+/** フォーム内のカード入力用の PaymentIntent（カードのみ。確定は画面の Stripe.js が行う） */
+export function intentParams(i: IntentInput): URLSearchParams {
+  if (!Number.isInteger(i.amount) || i.amount < 50) throw new Error("amount_too_small");
+  const p = new URLSearchParams();
+  p.set("amount", String(i.amount));
+  p.set("currency", i.currency.toLowerCase());
+  p.set("payment_method_types[0]", "card");
+  p.set("description", i.description.slice(0, 1000));
+  if (i.receiptEmail) p.set("receipt_email", i.receiptEmail);
+  for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) p.set(`metadata[${k}]`, v);
+  return p;
+}
+
 /** Stripe-Signature ヘッダーを読む（t=…,v1=…,v1=…） */
 export function parseSignatureHeader(h: string | null): { t: number; v1: string[] } | null {
   if (!h) return null;
@@ -89,8 +112,8 @@ export async function verifySignature(header: string | null, body: string, secre
 
 /** 通知から、データベースに反映する内容を取り出す（扱わない種類は null） */
 export type StripeChange =
-  | { kind: "paid"; session: string; intent: string | null; amount: number; currency: Currency; paymentId: string | null }
-  | { kind: "failed" | "expired"; session: string; paymentId: string | null }
+  | { kind: "paid"; session: string | null; intent: string | null; amount: number; currency: Currency; paymentId: string | null }
+  | { kind: "failed" | "expired"; session: string | null; intent?: string | null; paymentId: string | null }
   | { kind: "refund"; intent: string; refunded: number; amount: number }
   | { kind: "dispute"; intent: string; status: string };
 
@@ -117,6 +140,19 @@ export function changeFromEvent(event: unknown): StripeChange | null {
       const session = str(o.id);
       if (!session) return null;
       return { kind: e.type === "checkout.session.expired" ? "expired" : "failed", session, paymentId: str(meta.payment_id) };
+    }
+    // フォーム内のカード入力（PaymentIntent）。Checkout の決済も同じ通知が来るが、決済 ID で見つからなければ無視される
+    case "payment_intent.succeeded": {
+      const intent = str(o.id);
+      const amount = num(o.amount_received) ?? num(o.amount);
+      const currency = cur(o.currency);
+      if (!intent || !intent.startsWith("pi_") || amount == null || !currency) return null;
+      return { kind: "paid", session: null, intent, amount, currency, paymentId: str(meta.payment_id) };
+    }
+    case "payment_intent.canceled": {
+      const intent = str(o.id);
+      if (!intent || !intent.startsWith("pi_")) return null;
+      return { kind: "failed", session: null, intent, paymentId: str(meta.payment_id) };
     }
     case "charge.refunded": {
       const intent = str(o.payment_intent);

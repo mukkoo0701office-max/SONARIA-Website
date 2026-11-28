@@ -626,6 +626,50 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select status from public.submissions where receipt_no = '${r.receipt}'`), "new");
   });
 
+  await check("フォーム内のカード入力: 鍵が使えなければ決済を作らない（受付だけ成立）", async () => {
+    const r = await (await post(bowing("jp", { paymentMethod: "card", payFlow: "inline" }), { ip: "203.0.113.126" })).json();
+    assert.equal(r.status, "accepted");
+    assert.equal(r.payment.mode, "none");
+    assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${r.receipt}'`), "0");
+  });
+
+  await check("フォーム内のカード入力: payment_intent.succeeded で入金済み・canceled で取り消し", async () => {
+    const r = await (await post(bowing("jp"), { ip: "203.0.113.127" })).json();
+    const sid = psql(`select id from public.submissions where receipt_no = '${r.receipt}'`);
+    assert.equal((await rpc("admin_confirm_price", { p_id: sid, p_amount: 5000, p_currency: "JPY" })).status, 200);
+    const pi = `pi_ci_${crypto.randomUUID().replace(/-/g, "")}`;
+    const pid = psql(`insert into public.payments (submission_id, method, currency, amount, status, snapshot) values ('${sid}', 'card', 'JPY', 5000, 'pending', '{"auto": true}') returning id`).split("\n")[0].trim();
+    psql(`select private.attach_intent('${pid}', '${pi}')`);
+    assert.equal(psql(`select status from public.submissions where id = '${sid}'`), "awaiting_payment");
+    // 同じ請求に 2 回目の決済 ID は付けられない
+    assert.throws(() => psql(`select private.attach_intent('${pid}', 'pi_other')`));
+    const res = await webhook(evt("payment_intent.succeeded", { id: pi, amount: 5000, amount_received: 5000, currency: "jpy", metadata: { payment_id: pid } }));
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).result, "applied");
+    assert.equal(payOf(pid).s, "paid");
+    assert.equal(psql(`select status from public.submissions where id = '${sid}'`), "paid");
+    // 再送の画面には「支払い済み」を返す
+    assert.equal(JSON.parse(psql(`select private.payment_for_receipt('${r.receipt}')::text`)).mode, "paid");
+
+    const r2 = await (await post(bowing("jp"), { ip: "203.0.113.128" })).json();
+    const sid2 = psql(`select id from public.submissions where receipt_no = '${r2.receipt}'`);
+    const pi2 = `pi_ci_${crypto.randomUUID().replace(/-/g, "")}`;
+    const pid2 = psql(`insert into public.payments (submission_id, method, currency, amount, status, stripe_payment_intent) values ('${sid2}', 'card', 'JPY', 5000, 'pending', '${pi2}') returning id`).split("\n")[0].trim();
+    assert.equal(JSON.parse(psql(`select private.payment_for_receipt('${r2.receipt}')::text`)).mode, "card_intent");
+    await webhook(evt("payment_intent.canceled", { id: pi2, metadata: {} }));
+    assert.equal(payOf(pid2).s, "failed");
+  });
+
+  await check("決済の取り消し: 自動の請求で Stripe が失敗した原因を記録に残す", async () => {
+    const r = await (await post(bowing("jp"), { ip: "203.0.113.129" })).json();
+    const sid = psql(`select id from public.submissions where receipt_no = '${r.receipt}'`);
+    const pid = psql(`insert into public.payments (submission_id, method, currency, amount, status, snapshot) values ('${sid}', 'card', 'JPY', 5000, 'pending', '{"auto": true}') returning id`).split("\n")[0].trim();
+    psql(`select private.cancel_auto_payment('${pid}', 'Stripe 400: test reason')`);
+    const p = payOf(pid);
+    assert.equal(p.s, "cancelled");
+    assert.match(p.n, /Stripe 400: test reason/);
+  });
+
   await check("返金・追加決済: 管理人以外は拒否、本番の鍵は拒否", async () => {
     const call = (token, body) => fetch(`${API_URL}/functions/v1/admin-checkout`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
     const refundBody = { action: "refund", paymentId: crypto.randomUUID(), requestId: crypto.randomUUID() };
