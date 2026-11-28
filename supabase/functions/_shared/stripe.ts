@@ -91,6 +91,8 @@ export function sessionParams(i: SessionInput): URLSearchParams {
   p.set("cancel_url", i.cancelUrl);
   p.set("expires_at", String(i.nowSeconds + CHECKOUT_TTL_SECONDS));
   p.set("allowed_payment_method_types[0]", "card");
+  // 販売者は SONARIA（特定商取引法の表示）。Stripe が販売者になる Managed Payments は使わない（アカウントの既定で有効のため明示的に切る）
+  p.set("managed_payments[enabled]", "false");
   if (i.customerEmail) p.set("customer_email", i.customerEmail);
   for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) {
     p.set(`metadata[${k}]`, v);

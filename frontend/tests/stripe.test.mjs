@@ -70,6 +70,7 @@ test("Checkout も payment_method_types を使わない（API の版 endive で�
   const p = sessionParams({ submissionId: "s", paymentId: "p", receiptNo: "r", amount: 5000, currency: "JPY", productName: "x", customerEmail: null, successUrl: "https://e/s", cancelUrl: "https://e/c", nowSeconds: 1 });
   assert.equal(p.get("allowed_payment_method_types[0]"), "card");
   assert.equal(p.has("payment_method_types[0]"), false);
+  assert.equal(p.get("managed_payments[enabled]"), "false");
   assert.match(STRIPE_API_VERSION, /\.endive$/);
   assert.equal(STRIPE_JS_URL, "https://js.stripe.com/endive/stripe.js");
   const { readFileSync } = await import("node:fs");
