@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../../AdminContext";
 import type { Currency, Inquiry, PaymentRecord, PaymentRecordStatus } from "../../types";
-import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, NotConnected } from "../../ui";
+import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 import type { Tone } from "../../theme";
 
 const money = (amount: number, currency: Currency) =>
@@ -189,14 +189,13 @@ export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry;
                   </span>
                 </div>
                 {r.method === "bank_transfer" && <BankRow r={r} onChanged={() => { payments.reload(); onChanged(); }} />}
+                {r.method === "card" && <CardRow r={r} onChanged={() => { payments.reload(); onChanged(); }} />}
               </li>
             ))}
           </ul>
           {b.confirmed?.currency === "JPY" && <BankNotice inquiryId={inquiry.id} hasOpen={(payments.data ?? []).some((r) => r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status))} onChanged={() => { payments.reload(); onChanged(); }} />}
-          <button type="button" disabled className={`${buttonSecondary} mt-3`}>
-            {p.stripeLink}
-          </button>
-          <NotConnected>{p.stripeNotConnected}</NotConnected>
+          {b.confirmed && <CardCheckout inquiryId={inquiry.id} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
+          {!b.confirmed && <p className="mt-3 text-[12px] text-muted">{p.card.needConfirm}</p>}
         </section>
       </div>
     </Card>
@@ -354,6 +353,101 @@ function BankRow({ r, onChanged }: { r: PaymentRecord; onChanged: () => void }) 
           {p.bank.cancelButton}
         </button>
       )}
+      <Flash message={message} />
+    </div>
+  );
+}
+
+const cardError = (e: unknown, p: ReturnType<typeof useAdmin>["t"]["pay"]) => {
+  const m = e instanceof Error ? e.message : "";
+  if (m.includes("stripe_not_configured")) return p.card.errorNotConfigured;
+  if (m.includes("live_key_blocked")) return p.card.errorLiveBlocked;
+  if (m.includes("already_paid")) return p.errorAlreadyPaid;
+  if (m.includes("amount_not_confirmed")) return p.card.needConfirm;
+  if (m.includes("stripe_error")) return p.card.errorStripe;
+  return p.errorGeneric;
+};
+
+// カード決済のリンクを作る（Stripe Checkout）。金額は確定金額をサーバーが使う。未払いの古いリンクは無効になる
+function CardCheckout({ inquiryId, paid, hasOpen, onChanged }: { inquiryId: string; paid: boolean; hasOpen: boolean; onChanged: () => void }) {
+  const { t, repo } = useAdmin();
+  const p = t.pay;
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  if (paid) return null;
+  async function create() {
+    if (!repo) return;
+    if (hasOpen && !window.confirm(p.card.recreateConfirm)) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      await repo.createCheckout(inquiryId);
+      setMessage({ ok: true, text: p.card.createdFlash });
+      onChanged();
+    } catch (e) {
+      setMessage({ ok: false, text: cardError(e, p) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="mt-3 rounded-control border border-line bg-paper p-3">
+      <p className="text-[13px] font-bold">{p.card.title}</p>
+      <p className="mt-1 text-[12px] text-muted">{p.card.help}</p>
+      <button type="button" disabled={busy} onClick={create} className={`${buttonSecondary} mt-2`}>
+        {hasOpen ? p.card.recreate : p.stripeLink}
+      </button>
+      <Flash message={message} />
+    </div>
+  );
+}
+
+// カード決済 1 件: リンクのコピー・有効期限・無効化。入金は Stripe の通知（Webhook）で自動で記録される
+function CardRow({ r, onChanged }: { r: PaymentRecord; onChanged: () => void }) {
+  const { t, repo } = useAdmin();
+  const p = t.pay;
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const open = r.status === "pending" && !!r.checkoutUrl;
+  async function copy() {
+    if (!r.checkoutUrl) return;
+    try {
+      await navigator.clipboard.writeText(r.checkoutUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setMessage({ ok: false, text: p.errorGeneric });
+    }
+  }
+  async function cancel() {
+    if (!repo || !window.confirm(p.card.cancelConfirm)) return;
+    setBusy(true);
+    try {
+      await repo.cancelCheckout(r.id);
+      setMessage({ ok: true, text: p.card.cancelFlash });
+      onChanged();
+    } catch (e) {
+      setMessage({ ok: false, text: cardError(e, p) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="mt-2 grid gap-2 border-t border-line pt-2">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[12px]">
+        {r.expiresAt && open && (<><dt className="text-muted">{p.card.expires}</dt><dd>{new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "short", timeStyle: "short" }).format(new Date(r.expiresAt))}</dd></>)}
+        {r.receivedAmount != null && (<><dt className="text-muted">{p.bank.received}</dt><dd className="tabular-nums">{money(r.receivedAmount, r.currency)}{r.paidAt ? `（${fmtDate(r.paidAt)}）` : ""}</dd></>)}
+        {r.refundedAmount > 0 && (<><dt className="text-muted">{p.bank.refunded}</dt><dd className="tabular-nums">{money(r.refundedAmount, r.currency)}</dd></>)}
+      </dl>
+      {open && (
+        <div className="flex flex-wrap gap-2">
+          <a href={r.checkoutUrl} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>{p.card.openLink}</a>
+          <button type="button" onClick={copy} className={buttonSecondary}>{copied ? p.card.copied : p.card.copyLink}</button>
+          <button type="button" disabled={busy} onClick={cancel} className={buttonSecondary}>{p.card.cancel}</button>
+        </div>
+      )}
+      {open && <p className="text-[12px] text-muted">{p.card.autoNote}</p>}
       <Flash message={message} />
     </div>
   );

@@ -713,6 +713,17 @@ export const en: Dictionary = {
       publish: "Please tick the box to agree to publication",
     },
   },
+  // カード決済のあとの戻り先（表示だけ。入金の判定は Webhook）
+  paymentResult: {
+    pageTitle: "Payment",
+    successTitle: "Your payment is complete",
+    successBody: "Thank you. We will start work once we confirm your payment and deliver by the date we told you. Stripe will email you a receipt.",
+    cancelTitle: "Your payment was not completed",
+    cancelBody: "You left the payment page. You can pay again using the link in our email while it is still valid. If it has expired, please contact us.",
+    unknownBody: "Please check the email we sent you for the status of your payment.",
+    receipt: "Reference number",
+    back: "Back to the home page",
+  },
   orderForm: {
     pageTitle: "Service request",
     pageLead: "Request lessons, fingering/bowing markup or recording. The price is calculated as you fill in the form.",

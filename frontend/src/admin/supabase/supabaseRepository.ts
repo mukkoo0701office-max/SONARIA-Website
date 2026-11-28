@@ -22,7 +22,7 @@ import type {
   TeacherApplicationStatus,
   TeacherProfile,
 } from "../types";
-import { rest, signedFileUrl, SupabaseError } from "./client";
+import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
 
 type Row = {
   id: string;
@@ -285,6 +285,10 @@ export function createSupabaseRepository(): AdminRepository {
       return toInquiry(await rest<Row>("rpc/admin_confirm_price", { method: "POST", body: { p_id: id, p_amount: amount, p_currency: currency, p_note: note ?? null } }));
     },
     attachmentUrl: (path) => signedFileUrl("submission-files", path),
+    createCheckout: (id) => callFunction<{ paymentId: string; url: string; expiresAt: string }>("admin-checkout", { action: "create", submissionId: id }),
+    async cancelCheckout(paymentId) {
+      await callFunction("admin-checkout", { action: "cancel", paymentId });
+    },
     async listPayments(id) {
       const rows = await rest<PaymentRowDb[]>(`payments?select=*&submission_id=eq.${encodeURIComponent(id)}&order=created_at.asc`);
       return rows.map(toPayment);

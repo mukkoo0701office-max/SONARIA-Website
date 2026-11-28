@@ -86,6 +86,25 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inq.id, repo]);
 
+  // カード決済の案内: 作成済みの決済リンク（未払い）と有効期限の日付を入れる（運営者が入力していなければ）
+  useEffect(() => {
+    if (purpose !== "payment_card" || !repo || inputs.payment_link) return;
+    let alive = true;
+    repo
+      .listPayments(inq.id)
+      .then((list) => {
+        const open = [...list].reverse().find((x) => x.method === "card" && x.status === "pending" && x.checkoutUrl);
+        if (!alive || !open?.checkoutUrl) return;
+        const payBy = open.expiresAt ? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(open.expiresAt)) : undefined;
+        setInputs((x) => (x.payment_link ? x : { ...x, payment_link: open.checkoutUrl, ...(payBy && !x.pay_by ? { pay_by: payBy } : {}) }));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [purpose, inq.id, repo]);
+
   // 手で直していない間は、目的・部品・入力値に合わせて本文を組み立て直す
   useEffect(() => {
     if (!loaded || edited) return;

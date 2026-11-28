@@ -88,6 +88,24 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     listPayments: (id) => wait(payments.filter((p) => p.inquiryId === id)),
     // デモにはファイルの保存先が無い
     attachmentUrl: async () => null,
+    // デモ: Stripe には接続しない（リンクは見本の URL）
+    async createCheckout(id) {
+      const inq = db.inquiries.find((i) => i.id === id);
+      const c = inq?.billing?.confirmed;
+      if (!inq || !c) throw new Error("amount_not_confirmed");
+      if (payments.some((p) => p.inquiryId === id && p.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(p.status))) throw new Error("already_paid");
+      for (const p of payments) if (p.inquiryId === id && p.method === "card" && ["pending", "link_sent"].includes(p.status)) p.status = "cancelled";
+      const expiresAt = new Date(Date.now() + 23 * 3600 * 1000).toISOString();
+      const pay: PaymentRecord = { id: nextId("demo-pay"), inquiryId: id, purpose: "initial", method: "card", currency: c.currency, amount: c.amount, status: "pending", refundedAmount: 0, checkoutUrl: "https://checkout.stripe.com/c/pay/cs_test_demo", expiresAt, createdAt: now() };
+      payments.push(pay);
+      if (["new", "scheduling", "quoted"].includes(inq.caseStatus)) inq.caseStatus = "awaiting_payment";
+      return wait({ paymentId: pay.id, url: pay.checkoutUrl as string, expiresAt });
+    },
+    async cancelCheckout(paymentId) {
+      const pay = payments.find((p) => p.id === paymentId);
+      if (!pay || pay.method !== "card" || !["pending", "link_sent"].includes(pay.status)) throw new Error("invalid_state");
+      pay.status = "cancelled";
+    },
     // 銀行振込（データベースの関数と同じ規則。再送の判定は requestId）
     async recordBankNotice(id, requestId, note) {
       const inq = db.inquiries.find((i) => i.id === id);

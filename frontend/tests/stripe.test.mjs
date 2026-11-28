@@ -1,0 +1,45 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { changeFromEvent, isLiveKey, sessionParams, verifySignature } from "../../supabase/functions/_shared/stripe.ts";
+
+const base = { submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-AAAAA", productName: "SONARIA", customerEmail: "a@example.com", successUrl: "https://x/ok", cancelUrl: "https://x/ng", nowSeconds: 1_800_000_000 };
+
+test("決済リンク: 円は最小単位＝円、ドルはセント。案件・請求の ID をメタデータに入れる", () => {
+  const jp = sessionParams({ ...base, amount: 5000, currency: "JPY" });
+  assert.equal(jp.get("line_items[0][price_data][currency]"), "jpy");
+  assert.equal(jp.get("line_items[0][price_data][unit_amount]"), "5000");
+  assert.equal(jp.get("metadata[payment_id]"), "p1");
+  assert.equal(jp.get("payment_intent_data[metadata][submission_id]"), "s1");
+  assert.equal(jp.get("expires_at"), String(1_800_000_000 + 23 * 3600));
+  const us = sessionParams({ ...base, amount: 7500, currency: "USD" });
+  assert.equal(us.get("line_items[0][price_data][currency]"), "usd");
+  assert.equal(us.get("line_items[0][price_data][unit_amount]"), "7500");
+  assert.throws(() => sessionParams({ ...base, amount: 0, currency: "JPY" }));
+});
+
+test("本番の鍵を見分ける", () => {
+  assert.equal(isLiveKey("sk_live_abc"), true);
+  assert.equal(isLiveKey("rk_live_abc"), true);
+  assert.equal(isLiveKey("sk_test_abc"), false);
+});
+
+test("Webhook の署名: 正しい署名だけを受け付け、5 分より古い通知は拒否", async () => {
+  const body = '{"id":"evt_1"}';
+  const t = 1_800_000_000;
+  const sig = createHmac("sha256", "whsec_x").update(`${t}.${body}`).digest("hex");
+  assert.equal(await verifySignature(`t=${t},v1=${sig}`, body, "whsec_x", t + 10), true);
+  assert.equal(await verifySignature(`t=${t},v1=${sig}`, body + " ", "whsec_x", t + 10), false);
+  assert.equal(await verifySignature(`t=${t},v1=${sig}`, body, "whsec_y", t + 10), false);
+  assert.equal(await verifySignature(`t=${t},v1=${sig}`, body, "whsec_x", t + 400), false);
+  assert.equal(await verifySignature(null, body, "whsec_x", t), false);
+});
+
+test("通知の読み取り: 支払い完了・未払い・返金・チャージバック", () => {
+  const paid = changeFromEvent({ type: "checkout.session.completed", data: { object: { id: "cs_1", amount_total: 5000, currency: "jpy", payment_status: "paid", payment_intent: "pi_1", metadata: { payment_id: "p1" } } } });
+  assert.deepEqual(paid, { kind: "paid", session: "cs_1", intent: "pi_1", amount: 5000, currency: "JPY", paymentId: "p1" });
+  assert.equal(changeFromEvent({ type: "checkout.session.completed", data: { object: { id: "cs_1", amount_total: 5000, currency: "jpy", payment_status: "unpaid" } } }), null);
+  assert.deepEqual(changeFromEvent({ type: "charge.refunded", data: { object: { payment_intent: "pi_1", amount: 5000, amount_refunded: 2000 } } }), { kind: "refund", intent: "pi_1", refunded: 2000, amount: 5000 });
+  assert.equal(changeFromEvent({ type: "charge.dispute.closed", data: { object: { payment_intent: "pi_1", status: "won" } } }).status, "won");
+  assert.equal(changeFromEvent({ type: "customer.created", data: { object: {} } }), null);
+});

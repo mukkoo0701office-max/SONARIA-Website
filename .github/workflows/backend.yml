@@ -53,7 +53,8 @@ jobs:
 
       - name: Serve Edge Functions
         run: |
-          printf 'ALLOWED_ORIGINS=http://localhost:4173\nRATE_LIMIT_PER_HOUR=5\n' > /tmp/functions.env
+          # Stripe: Webhook の署名はテスト用の値。鍵はわざと本番の形にして、本番の鍵を拒否することを確かめる（Stripe には接続しない）
+          printf 'ALLOWED_ORIGINS=http://localhost:4173\nRATE_LIMIT_PER_HOUR=5\nSTRIPE_WEBHOOK_SECRET=whsec_ci_test_secret\nSTRIPE_SECRET_KEY=sk_live_ci_dummy\n' > /tmp/functions.env
           nohup supabase functions serve --env-file /tmp/functions.env > /tmp/functions.log 2>&1 &
           eval "$(supabase status -o env)"
           for i in $(seq 1 60); do
