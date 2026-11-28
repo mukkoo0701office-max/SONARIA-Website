@@ -82,7 +82,20 @@ function subjectOf(r: Row): string {
   return s ? `${r.receipt_no} · ${s}` : r.receipt_no;
 }
 
-function toInquiry(r: Row): Inquiry {
+// 以前の受付関数は payload を JSON の文字列値として保存していた（修正済み）。その行も読めるようにオブジェクトへ戻す
+function withObjectPayload(r: Row): Row {
+  const p = r.payload as unknown;
+  if (typeof p !== "string") return r;
+  try {
+    const parsed = JSON.parse(p) as unknown;
+    return isObj(parsed) ? { ...r, payload: parsed } : r;
+  } catch {
+    return r;
+  }
+}
+
+function toInquiry(row: Row): Inquiry {
+  const r = withObjectPayload(row);
   const fields = flatten(r.payload);
   const a = r.admin_data ?? {};
   return {
@@ -113,7 +126,8 @@ function toInquiry(r: Row): Inquiry {
 type DraftRow = { purpose: string; locale: "ja" | "en"; selected: string[]; inputs: Record<string, string>; subject: string; body: string; updated_at: string };
 type ActivityRow = { id: string; submission_id: string; kind: ActivityKind; occurred_at: string | null; recorded_at: string; note: string | null; amount: number | null; data: Record<string, unknown>; important: boolean };
 
-function toTeacher(r: Row): TeacherApplication {
+function toTeacher(row: Row): TeacherApplication {
+  const r = withObjectPayload(row);
   const pub = isObj(r.payload.public) ? r.payload.public : {};
   const edu = isObj(pub.education) ? pub.education : {};
   const minutes = typeof pub.travelMinutes === "number" ? pub.travelMinutes : undefined;
