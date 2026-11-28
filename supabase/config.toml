@@ -41,3 +41,10 @@ verify_jwt = false
 
 [functions.upload-url]
 verify_jwt = false
+
+# カード決済（Stripe）。どちらも関数の中で認証する（管理人のトークン／Stripe の署名）
+[functions.admin-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

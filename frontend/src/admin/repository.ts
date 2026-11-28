@@ -68,6 +68,11 @@ export interface AdminRepository {
   /** 金額の確定（決済済みなら拒否される。未払いの古い請求は取り消される） */
   confirmPrice(inquiryId: string, amount: number, currency: Currency, note?: string): Promise<Inquiry>;
   listPayments(inquiryId: string): Promise<PaymentRecord[]>;
+  // カード決済（Stripe・Phase 3）。金額は案件の確定金額をサーバーが使う（画面から渡さない）
+  /** 決済リンクを作る（未払いの古いリンクは無効になる） */
+  createCheckout(inquiryId: string): Promise<{ paymentId: string; url: string; expiresAt: string }>;
+  /** 決済リンクを無効にする */
+  cancelCheckout(paymentId: string): Promise<void>;
   /** 添付ファイルを開く URL（短時間だけ有効）。ファイルの保存先が無い環境では null */
   attachmentUrl(path: string): Promise<string | null>;
   // 銀行振込の手動管理（Phase 4）。requestId は同じ操作の再送を 1 回にまとめるための ID（画面で 1 操作ごとに作る）

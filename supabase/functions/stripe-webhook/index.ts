@@ -1,0 +1,51 @@
+// Stripe の Webhook の受け口（Stripe からだけ呼ばれる公開エンドポイント）
+// - 署名（Stripe-Signature）を STRIPE_WEBHOOK_SECRET で検証してから処理する。検証できない通知は 400
+// - 同じ通知の再送は通知 ID で 1 回だけ反映する（private.stripe_apply）
+// - 入金済みの判定はここだけで行う（支払い後の戻り先ページでは判定しない）
+// 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」
+import postgres from "npm:postgres@3.4.5";
+import { changeFromEvent, verifySignature } from "../_shared/stripe.ts";
+
+const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
+const dbUrl = Deno.env.get("SUPABASE_DB_URL");
+const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
+
+const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
+  if (!secret || !sql) return json(503, { error: "not_configured" });
+
+  const body = await req.text();
+  if (body.length > 512_000) return json(413, { error: "too_large" });
+  const ok = await verifySignature(req.headers.get("stripe-signature"), body, secret, Math.floor(Date.now() / 1000));
+  if (!ok) return json(400, { error: "invalid_signature" });
+
+  let event: { id?: string; type?: string };
+  try {
+    event = JSON.parse(body);
+  } catch {
+    return json(400, { error: "invalid_json" });
+  }
+  if (typeof event.id !== "string" || typeof event.type !== "string") return json(400, { error: "invalid_event" });
+
+  const c = changeFromEvent(event);
+  if (!c) return json(200, { received: true, result: "ignored" });
+
+  try {
+    const rows = await sql`
+      select private.stripe_apply(
+        ${event.id}, ${event.type}, ${c.kind},
+        ${"session" in c ? c.session : null}, ${"intent" in c ? c.intent : null},
+        ${"amount" in c ? c.amount : null}::int, ${"currency" in c ? c.currency : null},
+        ${c.kind === "refund" ? c.refunded : null}::int, ${c.kind === "dispute" ? c.status : null}
+      ) as result`;
+    const result = (rows[0] as { result: string } | undefined)?.result ?? "unknown";
+    if (result === "unknown") console.error("stripe webhook: no matching payment", event.type);
+    return json(200, { received: true, result });
+  } catch (e) {
+    // 500 を返すと Stripe が再送する（一時的な障害に備える）
+    console.error("stripe webhook failed", e instanceof Error ? e.message : "unknown");
+    return json(500, { error: "server_error" });
+  }
+});

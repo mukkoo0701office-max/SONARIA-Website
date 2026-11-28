@@ -129,6 +129,20 @@ export async function signedFileUrl(bucket: string, path: string, expiresIn = 30
   return u.startsWith("http") ? u : `${URL_BASE}/storage/v1${u}`;
 }
 
+/** Edge Function を管理人の権限で呼ぶ（決済リンクの作成など）。失敗時は error の値を message に入れて投げる */
+export async function callFunction<T>(name: string, body: unknown): Promise<T> {
+  const s = await currentSupabaseSession();
+  if (!s) throw new SupabaseError(401, "no_session");
+  const res = await fetch(`${URL_BASE}/functions/v1/${name}`, {
+    method: "POST",
+    headers: { apikey: KEY, Authorization: `Bearer ${s.accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = (await res.json().catch(() => ({}))) as { error?: string };
+  if (!res.ok) throw new SupabaseError(res.status, data.error ?? `http_${res.status}`);
+  return data as T;
+}
+
 /** ログイン中のユーザーが管理人（public.admins）か */
 export async function isAdmin(): Promise<boolean> {
   try {

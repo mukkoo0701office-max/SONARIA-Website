@@ -379,6 +379,7 @@ export type Dictionary = {
       publish: string;
     };
   };
+  paymentResult: { pageTitle: string; successTitle: string; successBody: string; cancelTitle: string; cancelBody: string; unknownBody: string; receipt: string; back: string };
   orderForm: {
     pageTitle: string;
     pageLead: string;

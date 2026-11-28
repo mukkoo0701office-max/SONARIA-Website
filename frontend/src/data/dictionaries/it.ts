@@ -708,6 +708,17 @@ export const it: Dictionary = {
       publish: "Spunta la casella per accettare la pubblicazione",
     },
   },
+  // カード決済のあとの戻り先（表示だけ。入金の判定は Webhook）
+  paymentResult: {
+    pageTitle: "Pagamento",
+    successTitle: "Il pagamento è stato completato",
+    successBody: "Grazie. Inizieremo non appena confermato il pagamento e consegneremo entro la data comunicata. Stripe ti invierà una ricevuta via e-mail.",
+    cancelTitle: "Il pagamento non è stato completato",
+    cancelBody: "Hai lasciato la pagina di pagamento. Puoi pagare di nuovo con il link della nostra e-mail finché è valido. Se è scaduto, contattaci.",
+    unknownBody: "Controlla l’e-mail che ti abbiamo inviato per lo stato del pagamento.",
+    receipt: "Numero di riferimento",
+    back: "Torna alla home",
+  },
   orderForm: {
     pageTitle: "Richiedi un servizio",
     pageLead: "Richiedi lezioni, l’annotazione di diteggiature/arcate o una registrazione. Il prezzo viene calcolato mentre compili il modulo.",

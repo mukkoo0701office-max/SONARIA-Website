@@ -1,0 +1,137 @@
+// Stripe まわりの純粋関数（import なし。Edge Function と node のテストの両方から使う）
+// 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」
+// - 決済の金額は案件の確定金額（サーバーの値）だけを使う。画面から金額を受け取らない
+// - Webhook は署名を検証してから処理する。入金済みの判定は Webhook だけで行う（戻り先のページでは判定しない）
+
+export type Currency = "JPY" | "USD";
+
+/** 本番の鍵か（運営者の承認なしに本番決済を有効にしないため、既定では本番の鍵を拒否する） */
+export function isLiveKey(key: string): boolean {
+  return /^(sk|rk)_live_/.test(key);
+}
+
+/** Checkout の有効期限（Stripe の上限は 24 時間。少し余裕をみて 23 時間） */
+export const CHECKOUT_TTL_SECONDS = 23 * 60 * 60;
+
+export type SessionInput = {
+  submissionId: string;
+  paymentId: string;
+  receiptNo: string;
+  amount: number; // 最小単位（円・セント）
+  currency: Currency;
+  productName: string;
+  customerEmail: string | null;
+  successUrl: string;
+  cancelUrl: string;
+  nowSeconds: number;
+};
+
+/** Checkout Session の作成パラメータ（application/x-www-form-urlencoded） */
+export function sessionParams(i: SessionInput): URLSearchParams {
+  if (!Number.isInteger(i.amount) || i.amount < 1) throw new Error("invalid_amount");
+  if (i.currency === "JPY" && i.amount < 50) throw new Error("amount_too_small"); // Stripe の最低額（円）
+  if (i.currency === "USD" && i.amount < 50) throw new Error("amount_too_small"); // 0.50 USD
+  const p = new URLSearchParams();
+  p.set("mode", "payment");
+  p.set("line_items[0][quantity]", "1");
+  p.set("line_items[0][price_data][currency]", i.currency.toLowerCase());
+  p.set("line_items[0][price_data][unit_amount]", String(i.amount));
+  p.set("line_items[0][price_data][product_data][name]", i.productName.slice(0, 250));
+  p.set("client_reference_id", i.submissionId);
+  p.set("success_url", i.successUrl);
+  p.set("cancel_url", i.cancelUrl);
+  p.set("expires_at", String(i.nowSeconds + CHECKOUT_TTL_SECONDS));
+  p.set("payment_method_types[0]", "card");
+  if (i.customerEmail) p.set("customer_email", i.customerEmail);
+  for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) {
+    p.set(`metadata[${k}]`, v);
+    p.set(`payment_intent_data[metadata][${k}]`, v);
+  }
+  return p;
+}
+
+/** Stripe-Signature ヘッダーを読む（t=…,v1=…,v1=…） */
+export function parseSignatureHeader(h: string | null): { t: number; v1: string[] } | null {
+  if (!h) return null;
+  let t = NaN;
+  const v1: string[] = [];
+  for (const part of h.split(",")) {
+    const [k, v] = part.split("=", 2).map((s) => s.trim());
+    if (k === "t") t = Number(v);
+    if (k === "v1" && v) v1.push(v);
+  }
+  return Number.isFinite(t) && v1.length ? { t, v1 } : null;
+}
+
+const hex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+
+/** 長さが同じ文字列を、時間差の出ない方法で比べる */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+export async function signPayload(secret: string, t: number, body: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${body}`)));
+}
+
+/** Webhook の署名を検証する（許容 5 分。古い通知の再送を受け付けない） */
+export async function verifySignature(header: string | null, body: string, secret: string, nowSeconds: number, toleranceSeconds = 300): Promise<boolean> {
+  const s = parseSignatureHeader(header);
+  if (!s || !secret) return false;
+  if (Math.abs(nowSeconds - s.t) > toleranceSeconds) return false;
+  const expected = await signPayload(secret, s.t, body);
+  return s.v1.some((v) => safeEqual(v, expected));
+}
+
+/** 通知から、データベースに反映する内容を取り出す（扱わない種類は null） */
+export type StripeChange =
+  | { kind: "paid"; session: string; intent: string | null; amount: number; currency: Currency; paymentId: string | null }
+  | { kind: "failed" | "expired"; session: string; paymentId: string | null }
+  | { kind: "refund"; intent: string; refunded: number; amount: number }
+  | { kind: "dispute"; intent: string; status: string };
+
+export function changeFromEvent(event: unknown): StripeChange | null {
+  if (typeof event !== "object" || event === null) return null;
+  const e = event as { type?: string; data?: { object?: Record<string, unknown> } };
+  const o = e.data?.object ?? {};
+  const str = (v: unknown) => (typeof v === "string" ? v : null);
+  const num = (v: unknown) => (typeof v === "number" && Number.isInteger(v) ? v : null);
+  const meta = (typeof o.metadata === "object" && o.metadata !== null ? o.metadata : {}) as Record<string, unknown>;
+  const cur = (v: unknown): Currency | null => (v === "jpy" ? "JPY" : v === "usd" ? "USD" : null);
+  switch (e.type) {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded": {
+      const session = str(o.id);
+      const amount = num(o.amount_total);
+      const currency = cur(o.currency);
+      // カードは完了時点で paid。後払い型（unpaid）はここでは入金にしない
+      if (!session || amount == null || !currency || o.payment_status !== "paid") return null;
+      return { kind: "paid", session, intent: str(o.payment_intent), amount, currency, paymentId: str(meta.payment_id) };
+    }
+    case "checkout.session.async_payment_failed":
+    case "checkout.session.expired": {
+      const session = str(o.id);
+      if (!session) return null;
+      return { kind: e.type === "checkout.session.expired" ? "expired" : "failed", session, paymentId: str(meta.payment_id) };
+    }
+    case "charge.refunded": {
+      const intent = str(o.payment_intent);
+      const refunded = num(o.amount_refunded);
+      const amount = num(o.amount);
+      if (!intent || refunded == null || amount == null) return null;
+      return { kind: "refund", intent, refunded, amount };
+    }
+    case "charge.dispute.created":
+    case "charge.dispute.closed": {
+      const intent = str(o.payment_intent);
+      if (!intent) return null;
+      return { kind: "dispute", intent, status: str(o.status) ?? (e.type === "charge.dispute.created" ? "needs_response" : "closed") };
+    }
+    default:
+      return null;
+  }
+}

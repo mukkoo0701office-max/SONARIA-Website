@@ -506,6 +506,76 @@ if (SERVICE_ROLE_KEY) {
     assert.notEqual(r.status, 200);
   });
 
+  // ── カード決済（Stripe・Phase 3）。Stripe には接続せず、署名つきの通知を直接送って確かめる ──
+  const { createHmac } = await import("node:crypto");
+  const WH = "whsec_ci_test_secret";
+  const webhook = (event, { t = Math.floor(Date.now() / 1000), secret = WH } = {}) => {
+    const body = JSON.stringify(event);
+    const sig = createHmac("sha256", secret).update(`${t}.${body}`).digest("hex");
+    return fetch(`${API_URL}/functions/v1/stripe-webhook`, { method: "POST", headers: { "Content-Type": "application/json", "Stripe-Signature": `t=${t},v1=${sig}` }, body });
+  };
+  const evt = (type, object) => ({ id: `evt_${crypto.randomUUID().replace(/-/g, "")}`, type, data: { object } });
+  const cardCase = async (ip, amount = 5000, currency = "JPY") => {
+    const r = await (await post(bowing(currency === "JPY" ? "jp" : "intl"), { ip })).json();
+    const sid = psql(`select id from public.submissions where receipt_no = '${r.receipt}'`);
+    assert.equal((await rpc("admin_confirm_price", { p_id: sid, p_amount: amount, p_currency: currency })).status, 200);
+    const session = `cs_test_${crypto.randomUUID().replace(/-/g, "")}`;
+    const pid = psql(`insert into public.payments (submission_id, method, currency, amount, status, stripe_session_id) values ('${sid}', 'card', '${currency}', ${amount}, 'pending', '${session}') returning id`).split("\n")[0].trim();
+    return { sid, pid, session };
+  };
+  const payOf = (pid) => JSON.parse(psql(`select json_build_object('s', status, 'r', received_amount, 'f', refunded_amount, 'n', note)::text from public.payments where id = '${pid}'`).split("\n")[0]);
+
+  await check("Webhook: 署名が違う・古い通知は拒否", async () => {
+    assert.equal((await webhook(evt("checkout.session.expired", { id: "cs_x" }), { secret: "whsec_wrong" })).status, 400);
+    assert.equal((await webhook(evt("checkout.session.expired", { id: "cs_x" }), { t: Math.floor(Date.now() / 1000) - 3600 })).status, 400);
+  });
+
+  await check("Webhook: カード決済の完了で入金済み・案件は入金済みへ。同じ通知の再送は 1 回だけ", async () => {
+    const { sid, pid, session } = await cardCase("203.0.113.90");
+    const e = evt("checkout.session.completed", { id: session, amount_total: 5000, currency: "jpy", payment_status: "paid", payment_intent: "pi_ci_1", metadata: { payment_id: pid } });
+    const r1 = await (await webhook(e)).json();
+    assert.equal(r1.result, "applied");
+    const r2 = await (await webhook(e)).json();
+    assert.equal(r2.result, "duplicate");
+    assert.equal(payOf(pid).s, "paid");
+    assert.equal(psql(`select status from public.submissions where id = '${sid}'`), "paid");
+    assert.equal(psql(`select count(*) from public.case_activities where submission_id = '${sid}' and kind = 'paid'`), "1");
+  });
+
+  await check("Webhook: 一部返金 → 全額返金", async () => {
+    const { pid, session } = await cardCase("203.0.113.91");
+    await webhook(evt("checkout.session.completed", { id: session, amount_total: 5000, currency: "jpy", payment_status: "paid", payment_intent: "pi_ci_2" }));
+    await webhook(evt("charge.refunded", { payment_intent: "pi_ci_2", amount: 5000, amount_refunded: 2000 }));
+    assert.equal(payOf(pid).s, "partially_refunded");
+    await webhook(evt("charge.refunded", { payment_intent: "pi_ci_2", amount: 5000, amount_refunded: 5000 }));
+    assert.deepEqual([payOf(pid).s, payOf(pid).f], ["refunded", 5000]);
+  });
+
+  await check("Webhook: 金額が請求と違えば「要確認」・期限切れ・チャージバック", async () => {
+    const a = await cardCase("203.0.113.92");
+    await webhook(evt("checkout.session.completed", { id: a.session, amount_total: 4000, currency: "jpy", payment_status: "paid", payment_intent: "pi_ci_3" }));
+    assert.equal(payOf(a.pid).s, "underpaid");
+    assert.match(payOf(a.pid).n, /要確認/);
+    const b = await cardCase("203.0.113.93");
+    await webhook(evt("checkout.session.expired", { id: b.session }));
+    assert.equal(payOf(b.pid).s, "expired");
+    const c = await cardCase("203.0.113.94", 7500, "USD");
+    await webhook(evt("checkout.session.completed", { id: c.session, amount_total: 7500, currency: "usd", payment_status: "paid", payment_intent: "pi_ci_4" }));
+    await webhook(evt("charge.dispute.created", { payment_intent: "pi_ci_4", status: "needs_response" }));
+    assert.equal(payOf(c.pid).s, "disputed");
+    await webhook(evt("charge.dispute.closed", { payment_intent: "pi_ci_4", status: "won" }));
+    assert.equal(payOf(c.pid).s, "paid");
+  });
+
+  await check("決済リンクの作成: 未ログイン・管理人以外は拒否、本番の鍵は管理人でも拒否", async () => {
+    const call = (token) => fetch(`${API_URL}/functions/v1/admin-checkout`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ action: "create", submissionId: id }) });
+    assert.equal((await call(null)).status, 401);
+    assert.equal((await call(await signIn("someone@example.com", "someone-pass-123456"))).status, 403);
+    const r = await call(await signIn("admin@example.com", "admin-pass-123456"));
+    assert.equal(r.status, 503);
+    assert.equal((await r.json()).error, "live_key_blocked");
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");
