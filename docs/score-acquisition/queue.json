@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.55 Nos.1–3: score and all four part metadata audited; Eulenburg #455181 page 68 missing",
-    "note": "Next Op.64 Nos.1–6; check main catalog and live site separately; no rights or publication approval."
+    "last_work": "Op.64 Nos.1–6: collection score metadata and partial historical parts scope audited; individual Pleyel IDs still unverified",
+    "note": "Next Op.71; verify Op.64 individual Pleyel parts and catalog/live site separately before treating as complete."
   },
   "items": [
     {
@@ -5358,9 +5358,72 @@
       },
       "rights_status": "unknown",
       "notes": "No download, republication or legal approval. Claude to check each page for completeness, scan clarity and availability, verify existing catalog and copyright. Op.64 sequence differs from Hob.III sequence; 1=65,2=68,3=67. For 6-work complete score avoid repeated copies.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no2-pleyel-parts",
@@ -5407,9 +5470,72 @@
       },
       "rights_status": "unknown",
       "notes": "No download, republication or legal approval. Claude to check each page for completeness, scan clarity and availability, verify existing catalog and copyright. Op.64 sequence differs from Hob.III sequence; 1=65,2=68,3=67. For 6-work complete score avoid repeated copies.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no3-pleyel-parts",
@@ -5456,9 +5582,72 @@
       },
       "rights_status": "unknown",
       "notes": "No download, republication or legal approval. Claude to check each page for completeness, scan clarity and availability, verify existing catalog and copyright. Op.64 sequence differs from Hob.III sequence; 1=65,2=68,3=67. For 6-work complete score avoid repeated copies.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no4-pleyel-parts",
@@ -5502,9 +5691,72 @@
       },
       "rights_status": "unknown",
       "notes": "No PDF downloaded. Confirm parts cover all movements, non-arranged string quartet and legible pages; inspect legal reuse in Japan, not just IMSLP Public Domain indicator. No publishing. Do not use removed cover file as asset.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no5-pleyel-parts",
@@ -5548,9 +5800,72 @@
       },
       "rights_status": "unknown",
       "notes": "No PDF downloaded. Confirm parts cover all movements, non-arranged string quartet and legible pages; inspect legal reuse in Japan, not just IMSLP Public Domain indicator. No publishing. Do not use removed cover file as asset.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op64-no6-pleyel-parts",
@@ -5594,9 +5909,72 @@
       },
       "rights_status": "unknown",
       "notes": "No PDF downloaded. Confirm parts cover all movements, non-arranged string quartet and legible pages; inspect legal reuse in Japan, not just IMSLP Public Domain indicator. No publishing. Do not use removed cover file as asset.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455068",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig, No.104",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "undated (early 20th century; exact date unverified)",
+        "scope": "Op.64 complete collection, six quartets, 134 pages; alternate Heckel Mannheim [1855] #892058, 215 pages",
+        "evidence": "IMSLP Op.64 Scores metadata; physical PDF not inspected; score/parts not same edition"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (per existing queue; individual page recheck pending)",
+          "editor": "unknown",
+          "scope": "Individual quartet part; existing queue identification not revalidated against individual IMSLP page",
+          "evidence": "Existing queue metadata; IMSLP collection page separately confirms only J. Bland #280308-311 for Hob.III:63-65 and Sieber #850083-086 for Hob.III:63,64,67; do not apply those files to other quartets"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "individual Pleyel part file IDs and four-part coverage require per-work IMSLP confirmation",
+        "Eulenburg score versus Pleyel parts movement and variant matching unverified",
+        "public site and PDF hashes not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.64_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455068",
+          "checked_at": "2026-11-29T07:15:05+09:00",
+          "finding": "IMSLP metadata: Altmann/Eulenburg six-work score #455068 (134pp), alternative Heckel #892058 (215pp). Bland parts #280308-311 cover only Hob.III:63-65; Sieber #850083-086 cover only Hob.III:63,64,67. Existing individual Pleyel parts remain unverified. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "haydn-op71-no1-hummel-pleyel-collection",
@@ -17550,22 +17928,21 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T06:17:17+09:00",
+    "checked_at": "2026-11-29T07:15:05+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_haydn_op55_match_count": 0,
-    "main_haydn_op55_matches": [],
-    "production_url_status": "not_determined: NEXT_PUBLIC_SITE_URL fallback empty in main frontend/next.config.ts; deployment environment not verified",
+    "main_haydn_op64_match_count": 0,
+    "production_url_status": "unconfirmed: NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployment environment not verified",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
     "preview_status": "inaccessible via web tool 2026-11-29",
     "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
     "working_branch": "coordination/gpt-claude-score-queue",
     "working_pr_state": "open (GitHub search)",
-    "queue_op55_existing_candidates": 3,
-    "comparison": "main catalog scanned for Haydn Op.55 and Hob.III:60–62; live score pages, detail pages and PDF links not verified; PR branch catalog is not main",
-    "rights": "unapproved",
+    "queue_op64_existing_candidates": 6,
+    "comparison": "Main catalog scanned for Haydn Op.64/Hob.III:63-68; public site score list/detail/PDF links inaccessible, so publication status unverified. Main, PR and live site distinguished.",
+    "rights": "unknown_unapproved",
     "pdf_downloaded": false
   }
 }
