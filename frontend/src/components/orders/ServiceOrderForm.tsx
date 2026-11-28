@@ -28,6 +28,8 @@ import { currencyOf, currentPrices, formatMoney, SEED_PRICES, unitPrice, type Pr
 import { loadPriceRows } from "@/lib/orders/priceTable";
 import { guessRegion, todayTokyo } from "@/lib/orders/region";
 import PaymentFields from "./PaymentFields";
+import CardPayment, { type CardPaymentHandle } from "./CardPayment";
+import { stripePublishableKey } from "@/lib/orders/stripeClient";
 import ScoreUpload from "./ScoreUpload";
 import type { UploadedFile } from "@/lib/orders/upload";
 import { candidateDays, endsAfter, isPast, validCandidates, type Candidate, type CandidateDay } from "@/lib/orders/schedule";
@@ -61,6 +63,11 @@ export default function ServiceOrderForm({ locale }: Props) {
   const [showErrors, setShowErrors] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [bankCopied, setBankCopied] = useState(false);
+  // フォーム内のカード入力（確認画面）。申込を保存して決済を作ったあと、支払いが終わるまでの状態を持つ（再試行で申込を増やさない）
+  const cardRef = useRef<CardPaymentHandle>(null);
+  const [cardReady, setCardReady] = useState(false);
+  const [pending, setPending] = useState<{ receipt: string; clientSecret: string; amount: number; currency: "JPY" | "USD" } | null>(null);
+  const [payError, setPayError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -281,6 +288,59 @@ export default function ServiceOrderForm({ locale }: Props) {
     if (r.status === "sent" && r.payment?.mode === "card") window.location.assign(r.payment.checkoutUrl);
   }
 
+  // 支払いのあとに戻ってくる先（本人認証で別画面に移った場合だけ使われる）
+  function returnUrl(receipt: string) {
+    return `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${locale}/apply/payment/?r=${encodeURIComponent(receipt)}`;
+  }
+
+  function finish(r: SubmitResult) {
+    setResult(r);
+    setStep("done");
+    requestAnimationFrame(() => headingRef.current?.focus());
+  }
+
+  // 「◯◯円を支払って申し込む」: カードの入力を検査 → 申込を保存して決済を作る → Stripe で確定。押した時点で支払いまで終わる
+  async function handlePay() {
+    const card = cardRef.current;
+    if (!card || submitting) return;
+    setPayError(null);
+    setSubmitting(true);
+    try {
+      const invalid = await card.submit();
+      if (invalid) {
+        setPayError(invalid);
+        return;
+      }
+      let p = pending;
+      if (!p) {
+        const r = await submitOrder({ ...payload(), payFlow: "inline" });
+        // 決済を作れなかった（設定が未完了・金額の確認が必要など）・支払い済み・エラーは、結果の画面へ
+        if (r.status !== "sent" || r.payment?.mode !== "card_intent") {
+          finish(r);
+          return;
+        }
+        p = { receipt: r.receipt ?? "", clientSecret: r.payment.clientSecret, amount: r.payment.amount, currency: r.payment.currency };
+        setPending(p);
+        setResult(r);
+        // サーバーの金額が表示と違う（料金の改定の直後など）: 金額を見せてから、もう一度押してもらう
+        if (p.amount !== summary.total || p.currency !== currency) {
+          card.update(p.amount, p.currency);
+          setPayError(t.cardPay.amountChanged.replace("{amount}", formatMoney(p.amount, p.currency)));
+          return;
+        }
+      }
+      const failed = await card.confirm(p.clientSecret, returnUrl(p.receipt), name.trim(), email.trim());
+      if (failed) {
+        setPayError(failed);
+        return;
+      }
+      setPending(null);
+      finish({ status: "sent", receipt: p.receipt, payment: { mode: "paid" } });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   async function copyBank(text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -309,7 +369,7 @@ export default function ServiceOrderForm({ locale }: Props) {
   }
 
   const summaryCard = (
-    <section aria-labelledby="order-summary" className="rounded-card border border-line bg-card p-5 lg:sticky lg:top-6">
+    <section aria-labelledby="order-summary" className="rounded-card border border-line bg-card p-5">
       <h2 id="order-summary" className="text-base font-bold">{t.summary.heading}</h2>
       {summary.total == null ? (
         <p className="mt-3 text-[14px] text-muted">{t.summary.empty}</p>
@@ -356,13 +416,20 @@ export default function ServiceOrderForm({ locale }: Props) {
     const payable = service === "bowing" || (service === "recording" && tracks.other === 0);
     const next = step === "done" && result?.status === "sent" ? result.payment : undefined;
     const receipt = result?.status === "sent" ? result.receipt ?? "" : "";
+    // カードは確認画面で入力して、その場で支払う（公開可能キーが未設定・地域が不明なら、従来どおり送信後に Stripe の画面へ移動）
+    const stripeKey = stripePublishableKey();
+    const method = bankAvailable ? paymentMethod : "card";
+    const inlineCard = step === "confirm" && payable && method === "card" && !!stripeKey && billingRegion != null && summary.total != null && summary.total >= 50;
+    const payAmount = formatMoney(pending?.amount ?? summary.total ?? 0, pending?.currency ?? currency);
     const title =
       step === "confirm" ? t.confirm.heading
+      : next?.mode === "paid" ? t.result.paidTitle
       : next?.mode === "card" ? t.result.payRedirectTitle
       : next?.mode === "bank_transfer" ? t.result.bankTitle
       : result?.status === "sent" ? t.result.sentTitle : result?.status === "error" ? t.result.errorTitle : t.result.notConnectedTitle;
     const body =
-      step === "confirm" ? (payable ? t.confirm.leadPay : t.confirm.lead)
+      step === "confirm" ? (inlineCard ? t.confirm.leadCard : payable ? t.confirm.leadPay : t.confirm.lead)
+      : next?.mode === "paid" ? withReceipt(t.result.paidBody, result, dict.forms.result.receiptNote)
       : next?.mode === "card" ? t.result.payRedirectBody
       : next?.mode === "bank_transfer" ? withReceipt(t.result.bankBody, result, dict.forms.result.receiptNote)
       : result?.status === "sent" ? withReceipt(t.result.sentBody, result, dict.forms.result.receiptNote) : result?.status === "error" ? t.result.errorBody : t.result.notConnectedBody;
@@ -413,15 +480,31 @@ export default function ServiceOrderForm({ locale }: Props) {
           ))}
         </dl>
         <p className="mt-3 text-[12px] text-muted">{service === "lesson" ? t.lesson.notBooking : t.estimateNote}</p>
+        {inlineCard && stripeKey && (
+          <div className="mt-6">
+            <CardPayment ref={cardRef} t={t.cardPay} stripeKey={stripeKey} locale={locale} amount={summary.total ?? 0} currency={currency} commerceHref={localizedPath(locale, pagePaths.commerce)} onReadyChange={setCardReady} />
+          </div>
+        )}
+        {inlineCard && pending && <p className="mt-4 rounded-control border border-navy bg-subtle px-3 py-2 text-[14px]">{t.cardPay.retryNote.replace("{receipt}", pending.receipt)}</p>}
+        {inlineCard && payError && <p role="alert" className="mt-4 rounded-control border border-navy bg-subtle px-3 py-2 text-[14px] font-bold">{payError}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
           {step === "confirm" ? (
             <>
-              <button type="button" onClick={handleSubmit} disabled={submitting} className="rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
-                {submitting ? t.actions.submitting : payable ? t.actions.submitPay : t.actions.submit}
-              </button>
-              <button type="button" onClick={() => setStep("edit")} className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-subtle">
-                {t.actions.back}
-              </button>
+              {inlineCard ? (
+                <button type="button" onClick={handlePay} disabled={submitting || !cardReady} className="rounded-button bg-navy px-5 py-3.5 text-[16px] font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
+                  {submitting ? t.cardPay.paying : t.cardPay.payButton.replace("{amount}", payAmount)}
+                </button>
+              ) : (
+                <button type="button" onClick={handleSubmit} disabled={submitting} className="rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
+                  {submitting ? t.actions.submitting : payable ? t.actions.submitPay : t.actions.submit}
+                </button>
+              )}
+              {/* 申込を保存したあと（支払いの再試行中）は、内容を変えると二重の申込になるので「修正する」を出さない */}
+              {!pending && (
+                <button type="button" onClick={() => { setStep("edit"); setPayError(null); }} className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-subtle">
+                  {t.actions.back}
+                </button>
+              )}
             </>
           ) : (
             <>
@@ -676,9 +759,20 @@ export default function ServiceOrderForm({ locale }: Props) {
             <FieldError id="err-consent" text={err("consent")} />
           </div>
         </fieldset>
+
+        {/* フォームの下にも合計と確認ボタン（広い画面では右の明細が上にあるため。狭い画面は右の列がこの下に続く） */}
+        <div className="hidden items-center justify-between gap-4 rounded-card border border-navy bg-card p-5 lg:flex">
+          <div>
+            <p className="text-[13px] text-muted">{t.bottomBar.total}</p>
+            <p className="text-2xl font-bold tabular-nums" aria-live="polite">{summary.total == null ? <span className="text-[15px] font-normal text-muted">{t.summary.empty}</span> : fmt(summary.total)}</p>
+          </div>
+          <button type="submit" className="shrink-0 rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110">
+            {t.actions.review}
+          </button>
+        </div>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid gap-4 lg:sticky lg:top-6">
         {summaryCard}
         {showErrors && hasErrors && <p role="alert" className="rounded-control border border-navy bg-subtle p-3 text-[14px] font-bold">{t.actions.fixErrors}</p>}
         <button type="submit" className="rounded-button bg-navy px-5 py-3.5 text-[15px] font-bold text-white hover:brightness-110">

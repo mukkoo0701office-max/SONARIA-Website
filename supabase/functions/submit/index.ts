@@ -6,7 +6,7 @@ import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_shared/validate.ts";
 import { buildNotifyMail } from "../_shared/notify.ts";
 import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
-import { createSession, stripeState, type PreparedCard } from "../_shared/checkout.ts";
+import { createIntent, createSession, lastError, retrieveIntent, stripeState, type PreparedCard } from "../_shared/checkout.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
 // 既定の許可 Origin（プレビュー）。本番ドメインが決まったら Secrets の ALLOWED_ORIGINS で追加する
@@ -96,13 +96,16 @@ const BANK_PAY_DAYS = 7;
 /** お客さんに返す支払いの続き。none なら従来どおり（管理人が確認して案内する） */
 type NextPayment =
   | { mode: "card"; checkoutUrl: string }
+  | { mode: "card_intent"; clientSecret: string; amount: number; currency: string }
+  | { mode: "paid" }
   | { mode: "bank_transfer"; amount: number; currency: string; bank: string; payBy: string }
   | { mode: "none" };
 
 // 申込の直後の支払い（2026-11-29 運営者決定。docs/payments/PAYMENTS_DESIGN.md「10」）
 // 金額が計算できた運指・運弓／録音だけ自動で確定し、カードは Stripe の決済画面へ、振込は完了画面に振込先を出す。
 // どこかで失敗しても受付は成立している。支払いの案内は管理人の操作に戻す（mode: none）
-async function startPayment(receipt: string): Promise<NextPayment> {
+// inline = 申込フォームの中でカードを入力した（Stripe.js の Payment Element）。そうでなければ Checkout の画面へ移動する
+async function startPayment(receipt: string, inline: boolean): Promise<NextPayment> {
   if (!sql) return { mode: "none" };
   try {
     const m = (await sql`select payment_method from public.submissions where receipt_no = ${receipt}`)[0] as { payment_method: string | null } | undefined;
@@ -116,9 +119,18 @@ async function startPayment(receipt: string): Promise<NextPayment> {
     }
     if (p.mode !== "card") return { mode: "none" };
     const card = p as unknown as PreparedCard;
+    if (inline) {
+      const it = await createIntent(card);
+      if (!it.ok) {
+        await sql`select private.cancel_auto_payment(${card.payment_id}::uuid, ${it.error})`.catch(() => {});
+        return { mode: "none" };
+      }
+      await sql`select private.attach_intent(${card.payment_id}::uuid, ${it.intent})`;
+      return { mode: "card_intent", clientSecret: it.clientSecret, amount: card.amount, currency: card.currency };
+    }
     const created = await createSession(card).catch(() => null);
     if (!created) {
-      await sql`select private.cancel_auto_payment(${card.payment_id}::uuid)`.catch(() => {});
+      await sql`select private.cancel_auto_payment(${card.payment_id}::uuid, ${lastError || "Stripe: network"})`.catch(() => {});
       return { mode: "none" };
     }
     await sql`select private.attach_checkout(${card.payment_id}::uuid, ${created.session}, ${created.url}, ${created.expires}::timestamptz, null)`;
@@ -135,6 +147,14 @@ async function existingPayment(receipt: string): Promise<NextPayment> {
   try {
     const p = ((await sql`select private.payment_for_receipt(${receipt}) as p`)[0] as { p: Record<string, unknown> }).p;
     if (p.mode === "card" && typeof p.checkout_url === "string") return { mode: "card", checkoutUrl: p.checkout_url };
+    if (p.mode === "paid") return { mode: "paid" };
+    if (p.mode === "card_intent" && typeof p.intent === "string") {
+      const it = await retrieveIntent(p.intent);
+      if (it?.status === "succeeded" || it?.status === "processing") return { mode: "paid" };
+      if (it && ["requires_payment_method", "requires_confirmation", "requires_action"].includes(it.status)) {
+        return { mode: "card_intent", clientSecret: it.clientSecret, amount: Number(p.amount), currency: String(p.currency) };
+      }
+    }
     if (p.mode === "bank_transfer" && typeof p.bank === "string") {
       return { mode: "bank_transfer", amount: Number(p.amount), currency: String(p.currency), bank: p.bank, payBy: String(p.pay_by ?? "") };
     }
@@ -212,7 +232,7 @@ Deno.serve(async (req) => {
     let payment: NextPayment = { mode: "none" };
     if (r.result === "accepted" && r.receipt_no) {
       await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
-      payment = await startPayment(r.receipt_no);
+      payment = await startPayment(r.receipt_no, (v.payload as Record<string, unknown>).payFlow === "inline");
       await notifyAdmin(v.kind, r.receipt_no);
     } else if (r.result === "duplicate" && r.receipt_no) {
       payment = await existingPayment(r.receipt_no);

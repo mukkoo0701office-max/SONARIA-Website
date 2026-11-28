@@ -21,3 +21,11 @@ test("不明・欠落は none（運営者の確認後の案内に戻る）", () 
   assert.equal(parsePayment(null).mode, "none");
   assert.equal(parsePayment({ mode: "other" }).mode, "none");
 });
+
+test("フォーム内のカード入力: client_secret の形と金額を検査する", () => {
+  const ok = parsePayment({ mode: "card_intent", clientSecret: "pi_3Abc_secret_XyZ", amount: 5000, currency: "JPY" });
+  assert.deepEqual(ok, { mode: "card_intent", clientSecret: "pi_3Abc_secret_XyZ", amount: 5000, currency: "JPY" });
+  assert.equal(parsePayment({ mode: "card_intent", clientSecret: "seti_1_secret_x", amount: 5000, currency: "JPY" }).mode, "none");
+  assert.equal(parsePayment({ mode: "card_intent", clientSecret: "pi_1_secret_x", amount: 5000, currency: "EUR" }).mode, "none");
+  assert.deepEqual(parsePayment({ mode: "paid" }), { mode: "paid" });
+});

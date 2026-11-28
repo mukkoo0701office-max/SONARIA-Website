@@ -9,7 +9,9 @@ export default function PaymentResult({ t, homeHref }: { t: Dictionary["paymentR
   const [state, setState] = useState<{ status: "success" | "cancel" | null; receipt: string | null }>({ status: null, receipt: null });
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const s = q.get("status");
+    // Stripe.js の本人認証（3D セキュア）で移動してきた場合は redirect_status が付く
+    const rs = q.get("redirect_status");
+    const s = q.get("status") ?? (rs === "succeeded" || rs === "processing" ? "success" : rs ? "cancel" : null);
     const r = q.get("r");
     setState({ status: s === "success" ? "success" : s === "cancel" ? "cancel" : null, receipt: r && /^SN-\d{6}-[A-Z0-9]{5}$/.test(r) ? r : null });
   }, []);

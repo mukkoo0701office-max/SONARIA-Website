@@ -393,6 +393,23 @@ export type Dictionary = {
     billing: { heading: string; options: Record<"jp" | "intl", string>; provisional: string; autoNote: string; unknownNote: string };
     /** 支払い方法（銀行振込は日本のみ）と支払いの時期 */
     payment: { heading: string; options: Record<"card" | "bank_transfer", string>; cardNote: string; bankNote: string; intlNote: string; timing: string };
+    /** 確認画面のカード入力（Stripe の入力欄）。{amount} は金額、{receipt} は受付番号 */
+    cardPay: {
+      heading: string;
+      brands: string;
+      loading: string;
+      loadError: string;
+      genericError: string;
+      secureTitle: string;
+      securePoints: readonly string[];
+      commerceLink: string;
+      payButton: string;
+      paying: string;
+      amountChanged: string;
+      retryNote: string;
+    };
+    /** フォーム下の合計と確認ボタン */
+    bottomBar: { total: string };
     lessonCurrencyNote: string;
     lesson: {
       heading: string;
@@ -484,7 +501,7 @@ export type Dictionary = {
     };
     stepper: { decrease: string; increase: string };
     actions: { review: string; back: string; submit: string; submitPay: string; submitting: string; copy: string; copied: string; fixErrors: string };
-    confirm: { heading: string; lead: string; leadPay: string };
+    confirm: { heading: string; lead: string; leadPay: string; leadCard: string };
     result: {
       notConnectedTitle: string;
       notConnectedBody: string;
@@ -493,6 +510,9 @@ export type Dictionary = {
       errorTitle: string;
       errorBody: string;
       /** 申込の直後のカード決済（Stripe へ移動） */
+      /** フォーム内のカード入力で支払いまで完了 */
+      paidTitle: string;
+      paidBody: string;
       payRedirectTitle: string;
       payRedirectBody: string;
       payOpen: string;
