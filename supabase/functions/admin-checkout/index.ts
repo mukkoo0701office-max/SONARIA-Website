@@ -1,32 +1,20 @@
-// 管理人がカード決済のリンク（Stripe Checkout）を作る・無効にする（管理画面からだけ呼ぶ）
+// 管理人がカード決済のリンク（Stripe Checkout）を作る・無効にする・差額を追加で請求する・返金する（管理画面からだけ呼ぶ）
 // - ログイン中のトークンで本人を確かめ、public.admins にいる人だけを通す
 // - 金額は案件の確定金額（データベース）だけを使う。画面から金額を受け取らない
 // - 本番の鍵（sk_live_…）は、STRIPE_ALLOW_LIVE=true が設定されるまで拒否する（運営者の承認なしに本番決済をしない）
 // 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { CHECKOUT_TTL_SECONDS, isLiveKey, sessionParams, type Currency } from "../_shared/stripe.ts";
+import { createSession, expireSessions, refund, stripeState, type PreparedCard } from "../_shared/checkout.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 
-const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
-const allowLive = Deno.env.get("STRIPE_ALLOW_LIVE") === "true";
-const stripeApi = (Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com").replace(/\/$/, "");
-const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
 const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
-
-const PAGE_LOCALES = ["ja", "en", "de", "fr", "es", "it"];
-const SERVICE_NAMES: Record<string, { ja: string; en: string }> = {
-  bowing: { ja: "運指・運弓付け", en: "Fingering and bowing" },
-  recording: { ja: "録音", en: "Recording" },
-  performance_quote: { ja: "演奏", en: "Performance" },
-  lesson: { ja: "レッスン", en: "Lesson" },
-};
 
 function cors(origin: string | null): Record<string, string> {
   const h: Record<string, string> = {
@@ -51,33 +39,9 @@ async function userIdOf(req: Request): Promise<string | null> {
   return typeof u.id === "string" && UUID.test(u.id) ? u.id : null;
 }
 
-async function stripe(path: string, params?: URLSearchParams, idempotencyKey?: string): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
-  const res = await fetch(`${stripeApi}/v1/${path}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${stripeKey}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
-    },
-    body: params?.toString() ?? "",
-    signal: AbortSignal.timeout(10000),
-  });
-  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  return { ok: res.ok, status: res.status, data };
-}
-
-/** 古いセッションを Stripe でも失効させる（すでに完了・失効していれば何もしない） */
-async function expireSessions(ids: string[]) {
-  for (const id of ids) {
-    if (!/^cs_[A-Za-z0-9_]+$/.test(id)) continue;
-    const r = await stripe(`checkout/sessions/${id}/expire`).catch(() => null);
-    if (r && !r.ok && r.status !== 400) console.error("expire failed", r.status);
-  }
-}
-
 const dbError = (e: unknown) => {
   const m = e instanceof Error ? e.message : "";
-  for (const k of ["not_admin", "not_found", "amount_not_confirmed", "already_paid", "invalid_state"]) if (m.includes(k)) return k;
+  for (const k of ["not_admin", "not_found", "amount_not_confirmed", "already_paid", "invalid_state", "invalid_amount"]) if (m.includes(k)) return k;
   return null;
 };
 
@@ -91,7 +55,7 @@ Deno.serve(async (req) => {
   const userId = await userIdOf(req).catch(() => null);
   if (!userId) return json(401, { error: "unauthorized" }, origin);
 
-  let body: { action?: unknown; submissionId?: unknown; paymentId?: unknown };
+  let body: { action?: unknown; submissionId?: unknown; paymentId?: unknown; amount?: unknown; note?: unknown; requestId?: unknown };
   try {
     body = JSON.parse(await req.text());
   } catch {
@@ -101,8 +65,9 @@ Deno.serve(async (req) => {
   // 鍵の確認（管理人の確認より後。管理人でない人に設定の有無を教えない）
   const admin = await sql`select 1 from public.admins where user_id = ${userId}::uuid`;
   if (admin.length === 0) return json(403, { error: "not_admin" }, origin);
-  if (!stripeKey) return json(503, { error: "stripe_not_configured" }, origin);
-  if (isLiveKey(stripeKey) && !allowLive) return json(503, { error: "live_key_blocked" }, origin);
+  const state = stripeState();
+  if (state === "not_configured") return json(503, { error: "stripe_not_configured" }, origin);
+  if (state === "live_key_blocked") return json(503, { error: "live_key_blocked" }, origin);
 
   try {
     if (body.action === "cancel") {
@@ -113,34 +78,44 @@ Deno.serve(async (req) => {
       return json(200, { status: "cancelled" }, origin);
     }
 
-    if (body.action !== "create" || typeof body.submissionId !== "string" || !UUID.test(body.submissionId)) return json(400, { error: "invalid" }, origin);
-    const prepared = (await sql`select private.prepare_card_payment(${body.submissionId}::uuid, ${userId}::uuid) as p`)[0] as { p: Record<string, unknown> };
-    const p = prepared.p as { payment_id: string; amount: number; currency: Currency; receipt_no: string; kind: string; email: string | null; locale: string; page_locale: string | null; stale_sessions: string[] };
-    await expireSessions(p.stale_sessions ?? []);
+    // 返金（全額または一部）。Stripe で返金し、記録は Webhook（charge.refunded）で入る
+    if (body.action === "refund") {
+      if (typeof body.paymentId !== "string" || !UUID.test(body.paymentId)) return json(400, { error: "invalid" }, origin);
+      if (typeof body.requestId !== "string" || !UUID.test(body.requestId)) return json(400, { error: "invalid" }, origin);
+      const info = (await sql`select private.refundable_card_payment(${body.paymentId}::uuid, ${userId}::uuid) as r`)[0] as { r: { intent: string; refundable: number; currency: string } };
+      const amount = body.amount == null ? null : Number(body.amount);
+      if (amount != null && (!Number.isInteger(amount) || amount < 1 || amount > info.r.refundable)) return json(400, { error: "invalid_amount" }, origin);
+      if (info.r.refundable < 1) return json(409, { error: "invalid_state" }, origin);
+      // 同じ操作の再送（連打）は Stripe の Idempotency-Key で 1 回にまとめる
+      const ok = await refund(info.r.intent, amount, `refund-${body.requestId}`);
+      return ok ? json(200, { status: "refund_requested", amount: amount ?? info.r.refundable, currency: info.r.currency }, origin) : json(502, { error: "stripe_error" }, origin);
+    }
 
-    const loc = p.page_locale && PAGE_LOCALES.includes(p.page_locale) ? p.page_locale : p.locale === "ja" ? "ja" : "en";
-    const name = SERVICE_NAMES[p.kind] ?? { ja: "サービス", en: "Service" };
-    const back = (status: string) => `${siteUrl}/${loc}/apply/payment/?status=${status}&r=${encodeURIComponent(p.receipt_no)}`;
-    const now = Math.floor(Date.now() / 1000);
-    const params = sessionParams({
-      submissionId: body.submissionId, paymentId: p.payment_id, receiptNo: p.receipt_no, amount: p.amount, currency: p.currency,
-      productName: `SONARIA ${loc === "ja" ? name.ja : name.en} (${p.receipt_no})`, customerEmail: p.email,
-      successUrl: back("success"), cancelUrl: back("cancel"), nowSeconds: now,
-    });
-    params.set("locale", loc === "ja" ? "ja" : loc);
+    // 決済リンクの作成（初回）または差額の追加決済
+    let p: PreparedCard;
+    if (body.action === "additional") {
+      if (typeof body.submissionId !== "string" || !UUID.test(body.submissionId)) return json(400, { error: "invalid" }, origin);
+      const amount = Number(body.amount);
+      if (!Number.isInteger(amount)) return json(400, { error: "invalid_amount" }, origin);
+      const note = typeof body.note === "string" ? body.note.slice(0, 2000) : "";
+      p = ((await sql`select private.prepare_additional_payment(${body.submissionId}::uuid, ${userId}::uuid, ${amount}::int, ${note}) as p`)[0] as { p: PreparedCard }).p;
+    } else if (body.action === "create") {
+      if (typeof body.submissionId !== "string" || !UUID.test(body.submissionId)) return json(400, { error: "invalid" }, origin);
+      const prepared = ((await sql`select private.prepare_card_payment(${body.submissionId}::uuid, ${userId}::uuid) as p`)[0] as { p: PreparedCard & { stale_sessions: string[] } }).p;
+      await expireSessions(prepared.stale_sessions ?? []);
+      p = { ...prepared, submission_id: body.submissionId };
+    } else {
+      return json(400, { error: "invalid" }, origin);
+    }
 
-    const r = await stripe("checkout/sessions", params, p.payment_id);
-    const session = typeof r.data.id === "string" ? r.data.id : null;
-    const url = typeof r.data.url === "string" ? r.data.url : null;
-    if (!r.ok || !session || !url) {
+    const created = await createSession(p);
+    if (!created) {
       // Stripe で作れなかった請求は取り消して残さない
       await sql`select private.cancel_card_payment(${p.payment_id}::uuid, ${userId}::uuid)`.catch(() => {});
-      console.error("checkout create failed", r.status);
       return json(502, { error: "stripe_error" }, origin);
     }
-    const expires = new Date((typeof r.data.expires_at === "number" ? r.data.expires_at : now + CHECKOUT_TTL_SECONDS) * 1000).toISOString();
-    await sql`select private.attach_checkout(${p.payment_id}::uuid, ${session}, ${url}, ${expires}::timestamptz, ${userId}::uuid)`;
-    return json(200, { paymentId: p.payment_id, url, expiresAt: expires, amount: p.amount, currency: p.currency }, origin);
+    await sql`select private.attach_checkout(${p.payment_id}::uuid, ${created.session}, ${created.url}, ${created.expires}::timestamptz, ${userId}::uuid)`;
+    return json(200, { paymentId: p.payment_id, url: created.url, expiresAt: created.expires, amount: p.amount, currency: p.currency }, origin);
   } catch (e) {
     const known = dbError(e);
     if (known) return json(known === "not_admin" ? 403 : known === "not_found" ? 404 : 409, { error: known }, origin);

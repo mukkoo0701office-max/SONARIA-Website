@@ -18,6 +18,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   // 料金マスタ（初期値）と決済の記録（デモ）
   const prices: PriceItem[] = SEED_PRICES.map((r, i) => ({ id: `demo-price-${i}`, service: r.service, item: r.item, mode: r.mode, jpy: r.jpy, usdCents: r.usd_cents, effectiveFrom: r.effective_from, active: r.active, createdAt: isoDateTime(today) }));
   const payments: PaymentRecord[] = [];
+  // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
+  let bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ソナリア";
   const seenRequests = new Set<string>();
   const paidTotal = (inquiryId: string, currency: string) =>
     payments.filter((p) => p.inquiryId === inquiryId && p.currency === currency && p.purpose === "initial" && ["paid", "overpaid", "partially_refunded"].includes(p.status)).reduce((n, p) => n + (p.receivedAmount ?? p.amount) - p.refundedAmount, 0);
@@ -105,6 +107,34 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       const pay = payments.find((p) => p.id === paymentId);
       if (!pay || pay.method !== "card" || !["pending", "link_sent"].includes(pay.status)) throw new Error("invalid_state");
       pay.status = "cancelled";
+    },
+    async createAdditionalCheckout(id, amount) {
+      const inq = db.inquiries.find((i) => i.id === id);
+      const c = inq?.billing?.confirmed;
+      if (!inq || !c) throw new Error("amount_not_confirmed");
+      if (!Number.isInteger(amount) || amount < 50) throw new Error("invalid_amount");
+      const expiresAt = new Date(Date.now() + 23 * 3600 * 1000).toISOString();
+      const pay: PaymentRecord = { id: nextId("demo-pay"), inquiryId: id, purpose: "additional", method: "card", currency: c.currency, amount, status: "pending", refundedAmount: 0, checkoutUrl: "https://checkout.stripe.com/c/pay/cs_test_demo_additional", expiresAt, createdAt: now() };
+      payments.push(pay);
+      return wait({ paymentId: pay.id, url: pay.checkoutUrl as string, expiresAt });
+    },
+    // デモでは Stripe の通知の代わりにすぐ記録する
+    async refundCard(paymentId, _requestId, amount) {
+      const pay = payments.find((p) => p.id === paymentId);
+      if (!pay || pay.method !== "card" || !["paid", "overpaid", "underpaid", "partially_refunded"].includes(pay.status)) throw new Error("invalid_state");
+      const left = (pay.receivedAmount ?? pay.amount) - pay.refundedAmount;
+      const a = amount ?? left;
+      if (!Number.isInteger(a) || a < 1 || a > left) throw new Error("invalid_amount");
+      pay.refundedAmount += a;
+      pay.status = pay.refundedAmount >= (pay.receivedAmount ?? pay.amount) ? "refunded" : "partially_refunded";
+      return wait({ amount: a });
+    },
+    async getBankInfo() {
+      return wait(bankInfo);
+    },
+    async setBankInfo(text) {
+      bankInfo = text.trim() ? text.trim().slice(0, 1000) : null;
+      return wait(bankInfo);
     },
     // 銀行振込（データベースの関数と同じ規則。再送の判定は requestId）
     async recordBankNotice(id, requestId, note) {

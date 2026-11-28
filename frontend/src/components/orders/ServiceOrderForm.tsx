@@ -60,6 +60,7 @@ export default function ServiceOrderForm({ locale }: Props) {
   const [step, setStep] = useState<Step>("edit");
   const [showErrors, setShowErrors] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
+  const [bankCopied, setBankCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -276,6 +277,17 @@ export default function ServiceOrderForm({ locale }: Props) {
     setResult(r);
     setStep("done");
     requestAnimationFrame(() => headingRef.current?.focus());
+    // カード決済: そのまま Stripe の決済画面へ移る（移動先は submit.ts で Stripe の URL だけに限っている）
+    if (r.status === "sent" && r.payment?.mode === "card") window.location.assign(r.payment.checkoutUrl);
+  }
+
+  async function copyBank(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setBankCopied(true);
+    } catch {
+      setBankCopied(false);
+    }
   }
 
   async function copyText() {
@@ -339,17 +351,59 @@ export default function ServiceOrderForm({ locale }: Props) {
   // ---- 確認・結果 ----------------------------------------------------------
   if (step !== "edit") {
     const rows = reviewRows();
+    // 申込の直後に支払う対象（2026-11-29 運営者決定）: 運指・運弓と録音。「その他の楽器」を含む録音は見積もりから。
+    // 最終的に支払いへ進めるかはサーバーが決める（金額を計算できない・設定が未完了なら、運営者の確認後の案内に戻る）
+    const payable = service === "bowing" || (service === "recording" && tracks.other === 0);
+    const next = step === "done" && result?.status === "sent" ? result.payment : undefined;
+    const receipt = result?.status === "sent" ? result.receipt ?? "" : "";
     const title =
-      step === "confirm" ? t.confirm.heading : result?.status === "sent" ? t.result.sentTitle : result?.status === "error" ? t.result.errorTitle : t.result.notConnectedTitle;
+      step === "confirm" ? t.confirm.heading
+      : next?.mode === "card" ? t.result.payRedirectTitle
+      : next?.mode === "bank_transfer" ? t.result.bankTitle
+      : result?.status === "sent" ? t.result.sentTitle : result?.status === "error" ? t.result.errorTitle : t.result.notConnectedTitle;
     const body =
-      step === "confirm" ? t.confirm.lead : result?.status === "sent" ? withReceipt(t.result.sentBody, result, dict.forms.result.receiptNote) : result?.status === "error" ? t.result.errorBody : t.result.notConnectedBody;
+      step === "confirm" ? (payable ? t.confirm.leadPay : t.confirm.lead)
+      : next?.mode === "card" ? t.result.payRedirectBody
+      : next?.mode === "bank_transfer" ? withReceipt(t.result.bankBody, result, dict.forms.result.receiptNote)
+      : result?.status === "sent" ? withReceipt(t.result.sentBody, result, dict.forms.result.receiptNote) : result?.status === "error" ? t.result.errorBody : t.result.notConnectedBody;
+    const bankLines = next?.mode === "bank_transfer"
+      ? ([
+          [t.result.bankLabels.account, next.bank],
+          [t.result.bankLabels.amount, formatMoney(next.amount, next.currency === "USD" ? "USD" : "JPY")],
+          [t.result.bankLabels.due, next.payBy],
+          [t.result.bankLabels.name, t.result.bankNameValue.replace("{receipt}", receipt)],
+        ] as const)
+      : null;
     const warn = step === "done" && result?.status !== "sent";
     return (
       <div className="mx-auto max-w-content">
         <div className={`rounded-card border p-6 ${warn ? "border-navy bg-subtle" : "border-line bg-card"}`} role={step === "done" ? "status" : undefined}>
           <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{title}</h2>
           <p className="mt-2 text-[14px] leading-relaxed">{body}</p>
+          {next?.mode === "card" && (
+            <a href={next.checkoutUrl} className="mt-4 inline-block rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110">
+              {t.result.payOpen}
+            </a>
+          )}
         </div>
+        {bankLines && (
+          <section aria-label={t.result.bankLabels.account} className="mt-6 rounded-card border border-navy bg-card p-5 text-[14px]">
+            <dl className="grid gap-0">
+              {bankLines.map(([k, v]) => (
+                <div key={k} className="grid gap-1 border-b border-line py-2 last:border-b-0 sm:grid-cols-[200px_1fr]">
+                  <dt className="text-muted">{k}</dt>
+                  <dd className="whitespace-pre-wrap break-words font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="mt-3 grid list-disc gap-1 pl-5 text-[13px] text-muted">
+              {t.result.bankNotes.map((n) => <li key={n}>{n.replace("{receipt}", receipt)}</li>)}
+            </ul>
+            <button type="button" onClick={() => copyBank(bankLines.map(([k, v]) => `${k}: ${v}`).join("\n"))} className="mt-4 rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110">
+              {bankCopied ? t.result.bankCopied : t.result.bankCopy}
+            </button>
+          </section>
+        )}
         <dl className="mt-6 grid gap-0 rounded-card border border-line bg-card p-5 text-[14px]">
           {rows.map(([k, v], i) => (
             <div key={`${k}-${i}`} className="grid gap-1 border-b border-line py-2 last:border-b-0 sm:grid-cols-[200px_1fr]">
@@ -363,7 +417,7 @@ export default function ServiceOrderForm({ locale }: Props) {
           {step === "confirm" ? (
             <>
               <button type="button" onClick={handleSubmit} disabled={submitting} className="rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
-                {submitting ? t.actions.submitting : t.actions.submit}
+                {submitting ? t.actions.submitting : payable ? t.actions.submitPay : t.actions.submit}
               </button>
               <button type="button" onClick={() => setStep("edit")} className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-subtle">
                 {t.actions.back}
@@ -376,7 +430,7 @@ export default function ServiceOrderForm({ locale }: Props) {
                   {copied ? t.actions.copied : t.actions.copy}
                 </button>
               )}
-              <button type="button" onClick={() => { setStep("edit"); setResult(null); setCopied(false); }} className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-subtle">
+              <button type="button" onClick={() => { setStep("edit"); setResult(null); setCopied(false); setBankCopied(false); }} className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-subtle">
                 {t.actions.back}
               </button>
             </>

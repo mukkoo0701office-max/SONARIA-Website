@@ -576,6 +576,67 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await r.json()).error, "live_key_blocked");
   });
 
+  // ── 申込の直後の支払い（2026-11-29）。CI の鍵は本番の形（sk_live_ci_dummy）なので、カードは自動では作られない ──
+  await check("申込の直後: 振込先を設定すると、振込の申込に振込先・金額・期限を返し、金額を自動で確定する", async () => {
+    const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someone("rpc/admin_set_bank_info", { method: "POST", body: JSON.stringify({ p_text: "x" }) })).status, 200);
+    assert.equal((await rpc("admin_set_bank_info", { p_text: "  テスト銀行 テスト支店 普通 0000000 ソナリア  " })).status, 200);
+    const got = await (await rpc("admin_get_bank_info", {})).json();
+    assert.equal(got, "テスト銀行 テスト支店 普通 0000000 ソナリア");
+
+    const key = crypto.randomUUID();
+    const body = bowing("jp", { paymentMethod: "bank_transfer" });
+    const r = await (await post(body, { ip: "203.0.113.120", key })).json();
+    assert.equal(r.payment.mode, "bank_transfer", JSON.stringify(r));
+    assert.equal(r.payment.amount, 5000);
+    assert.equal(r.payment.currency, "JPY");
+    assert.match(r.payment.bank, /テスト銀行/);
+    assert.match(r.payment.payBy, /^\d{4}-\d{2}-\d{2}$/);
+    const row = JSON.parse(psql(`select json_build_object('a', confirmed_amount, 'c', confirmed_currency, 's', status, 'by', confirmed_snapshot ->> 'confirmed_by')::text from public.submissions where receipt_no = '${r.receipt}'`));
+    assert.deepEqual(row, { a: 5000, c: "JPY", s: "awaiting_payment", by: "auto" });
+    assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${r.receipt}' and p.method = 'bank_transfer' and p.status = 'link_sent'`), "1");
+    // 通信の再試行（同じ送信 ID）では、同じ振込先を返し、請求を増やさない
+    const again = await (await post(body, { ip: "203.0.113.120", key })).json();
+    assert.equal(again.receipt, r.receipt);
+    assert.equal(again.payment.mode, "bank_transfer");
+    assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${r.receipt}'`), "1");
+  });
+
+  await check("申込の直後: カードは鍵が使えなければ自動にしない／その他の楽器を含む録音・海外の振込は対象外", async () => {
+    const card = await (await post(bowing("jp", { paymentMethod: "card" }), { ip: "203.0.113.121" })).json();
+    assert.equal(card.payment.mode, "none");
+    assert.equal(psql(`select coalesce(confirmed_amount::text, 'null') from public.submissions where receipt_no = '${card.receipt}'`), "null");
+    assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${card.receipt}'`), "0");
+
+    const rec = (tracks) => ({ service: "recording", locale: "ja", billingRegion: "jp", paymentMethod: "bank_transfer", estimateTotal: 1,
+      recording: { tracks, otherDetail: tracks.other ? "フルート" : "", delivery: "threePlus" }, customer: { name: "Test", email: "test@example.com", remarks: "" } });
+    const other = await (await post(rec({ violin: 1, viola: 0, cello: 0, other: 1 }), { ip: "203.0.113.122" })).json();
+    assert.equal(other.payment.mode, "none");
+    const plain = await (await post(rec({ violin: 2, viola: 0, cello: 0, other: 0 }), { ip: "203.0.113.123" })).json();
+    assert.equal(plain.payment.mode, "bank_transfer", JSON.stringify(plain));
+
+    const intl = await (await post(bowing("intl", { paymentMethod: "bank_transfer" }), { ip: "203.0.113.124" })).json();
+    assert.equal(intl.payment.mode, "none");
+  });
+
+  await check("申込の直後: 振込先を消すと、振込も自動では案内しない", async () => {
+    assert.equal((await rpc("admin_set_bank_info", { p_text: "" })).status, 200);
+    const r = await (await post(bowing("jp", { paymentMethod: "bank_transfer" }), { ip: "203.0.113.125" })).json();
+    assert.equal(r.payment.mode, "none");
+    assert.equal(psql(`select status from public.submissions where receipt_no = '${r.receipt}'`), "new");
+  });
+
+  await check("返金・追加決済: 管理人以外は拒否、本番の鍵は拒否", async () => {
+    const call = (token, body) => fetch(`${API_URL}/functions/v1/admin-checkout`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
+    const refundBody = { action: "refund", paymentId: crypto.randomUUID(), requestId: crypto.randomUUID() };
+    assert.equal((await call(null, refundBody)).status, 401);
+    assert.equal((await call(await signIn("someone@example.com", "someone-pass-123456"), refundBody)).status, 403);
+    const admin = await signIn("admin@example.com", "admin-pass-123456");
+    const r = await call(admin, { action: "additional", submissionId: id, amount: 1000 });
+    assert.equal(r.status, 503);
+    assert.equal((await r.json()).error, "live_key_blocked");
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

@@ -81,6 +81,8 @@ export type PaymentRecord = {
   checkoutUrl?: string;
   expiresAt?: string;
   note?: string;
+  /** 申込の直後に自動で作った請求（管理人の操作ではない） */
+  auto?: boolean;
   createdAt: string;
 };
 

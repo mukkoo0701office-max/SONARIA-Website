@@ -3,8 +3,14 @@
 // 静的書き出しのため API Routes は使わない。
 // 注: NEXT_PUBLIC_* はビルド時に文字列へ置き換わるため、process.env.XXX と直接書く（動的に参照すると置き換わらない）
 
+/** 申込の直後の支払い（サーバーが決める。none なら運営者が確認してから案内する） */
+export type NextPayment =
+  | { mode: "card"; checkoutUrl: string }
+  | { mode: "bank_transfer"; amount: number; currency: string; bank: string; payBy: string }
+  | { mode: "none" };
+
 export type SubmitResult =
-  | { status: "sent"; receipt?: string }
+  | { status: "sent"; receipt?: string; payment?: NextPayment }
   | { status: "not_connected" }
   | { status: "error"; message: string };
 
@@ -36,6 +42,19 @@ function idempotencyKey(body: string): string {
   return key;
 }
 
+/** 受付関数の支払いの続きを検査する。移動先は Stripe の決済画面だけを許す（別のサイトへ飛ばさない） */
+export function parsePayment(v: unknown): NextPayment {
+  if (typeof v !== "object" || v === null) return { mode: "none" };
+  const p = v as Record<string, unknown>;
+  if (p.mode === "card" && typeof p.checkoutUrl === "string" && /^https:\/\/checkout\.stripe\.com\//.test(p.checkoutUrl)) {
+    return { mode: "card", checkoutUrl: p.checkoutUrl };
+  }
+  if (p.mode === "bank_transfer" && typeof p.bank === "string" && p.bank.trim() && Number.isInteger(p.amount) && typeof p.currency === "string") {
+    return { mode: "bank_transfer", amount: p.amount as number, currency: p.currency, bank: p.bank, payBy: typeof p.payBy === "string" ? p.payBy : "" };
+  }
+  return { mode: "none" };
+}
+
 async function post(payload: unknown): Promise<SubmitResult> {
   const endpoint = submitEndpoint();
   if (!endpoint) return { status: "not_connected" };
@@ -47,8 +66,8 @@ async function post(payload: unknown): Promise<SubmitResult> {
       body,
     });
     if (!res.ok) return { status: "error", message: `HTTP ${res.status}` };
-    const data = (await res.json().catch(() => ({}))) as { receipt?: unknown };
-    return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined };
+    const data = (await res.json().catch(() => ({}))) as { receipt?: unknown; payment?: unknown };
+    return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, payment: parsePayment(data.payment) };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "network" };
   }
