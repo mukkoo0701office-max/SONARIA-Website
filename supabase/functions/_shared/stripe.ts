@@ -10,6 +10,13 @@ export function isLiveKey(key: string): boolean {
   return /^(sk|rk)_live_/.test(key);
 }
 
+/**
+ * Stripe の API の版を固定する（2026-11-29 の不具合の原因: アカウントの既定の版が上がり、payment_method_types が使えなくなった）。
+ * 版を固定すれば、Stripe 側の既定の変更で急に動かなくなることがない。画面の Stripe.js も同じ版（STRIPE_JS_URL）にそろえる
+ */
+export const STRIPE_API_VERSION = "2026-09-30.endive";
+export const STRIPE_JS_URL = "https://js.stripe.com/endive/stripe.js";
+
 /** 鍵の種類（テスト・本番）。形が違えば null */
 export function keyMode(key: string): "test" | "live" | null {
   const m = /^(sk|rk|pk)_(test|live)_[A-Za-z0-9]+$/.exec(key.trim());
@@ -83,7 +90,7 @@ export function sessionParams(i: SessionInput): URLSearchParams {
   p.set("success_url", i.successUrl);
   p.set("cancel_url", i.cancelUrl);
   p.set("expires_at", String(i.nowSeconds + CHECKOUT_TTL_SECONDS));
-  p.set("payment_method_types[0]", "card");
+  p.set("allowed_payment_method_types[0]", "card");
   if (i.customerEmail) p.set("customer_email", i.customerEmail);
   for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) {
     p.set(`metadata[${k}]`, v);
@@ -108,7 +115,7 @@ export function intentParams(i: IntentInput): URLSearchParams {
   const p = new URLSearchParams();
   p.set("amount", String(i.amount));
   p.set("currency", i.currency.toLowerCase());
-  p.set("payment_method_types[0]", "card");
+  p.set("allowed_payment_method_types[0]", "card");
   p.set("description", i.description.slice(0, 1000));
   if (i.receiptEmail) p.set("receipt_email", i.receiptEmail);
   for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) p.set(`metadata[${k}]`, v);

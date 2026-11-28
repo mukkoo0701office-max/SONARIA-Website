@@ -31,7 +31,8 @@ export function loadStripe(key: string, locale: string): Promise<StripeInstance>
     const done = () => (w.Stripe ? resolve(w.Stripe(key, { locale })) : reject(new Error("stripe_unavailable")));
     if (w.Stripe) return done();
     const s = document.createElement("script");
-    s.src = "https://js.stripe.com/v3/";
+    // 版を固定した Stripe.js（サーバーの STRIPE_API_VERSION と同じ endive。supabase/functions/_shared/stripe.ts の STRIPE_JS_URL）
+    s.src = "https://js.stripe.com/endive/stripe.js";
     s.async = true;
     s.onload = done;
     s.onerror = () => reject(new Error("stripe_load_failed"));

@@ -57,9 +57,21 @@ test("PaymentIntent のパラメーター: カードのみ・金額は最小単�
   const p = intentParams({ submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-ABCDE", amount: 5000, currency: "JPY", description: "SONARIA 運指・運弓付け (SN-261129-ABCDE)", receiptEmail: "a@example.com" });
   assert.equal(p.get("amount"), "5000");
   assert.equal(p.get("currency"), "jpy");
-  assert.equal(p.get("payment_method_types[0]"), "card");
+  assert.equal(p.get("allowed_payment_method_types[0]"), "card");
+  assert.equal(p.has("payment_method_types[0]"), false);
   assert.equal(p.get("receipt_email"), "a@example.com");
   assert.equal(p.get("metadata[payment_id]"), "p1");
   assert.equal(p.has("automatic_payment_methods[enabled]"), false);
   assert.throws(() => intentParams({ submissionId: "s", paymentId: "p", receiptNo: "r", amount: 10, currency: "JPY", description: "", receiptEmail: null }));
+});
+
+test("Checkout も payment_method_types を使わない（API の版 endive で廃止）・画面と API の版がそろっている", async () => {
+  const { STRIPE_API_VERSION, STRIPE_JS_URL } = await import("../../supabase/functions/_shared/stripe.ts");
+  const p = sessionParams({ submissionId: "s", paymentId: "p", receiptNo: "r", amount: 5000, currency: "JPY", productName: "x", customerEmail: null, successUrl: "https://e/s", cancelUrl: "https://e/c", nowSeconds: 1 });
+  assert.equal(p.get("allowed_payment_method_types[0]"), "card");
+  assert.equal(p.has("payment_method_types[0]"), false);
+  assert.match(STRIPE_API_VERSION, /\.endive$/);
+  assert.equal(STRIPE_JS_URL, "https://js.stripe.com/endive/stripe.js");
+  const { readFileSync } = await import("node:fs");
+  assert.ok(readFileSync(new URL("../src/lib/orders/stripeClient.ts", import.meta.url), "utf8").includes(STRIPE_JS_URL), "画面の Stripe.js の版がサーバーと違う");
 });

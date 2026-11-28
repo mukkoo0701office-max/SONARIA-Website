@@ -27,9 +27,25 @@ const post = (body, { key = crypto.randomUUID(), ip }) =>
 const bowing = { service: "bowing", locale: "ja", pageLocale: "ja", billingRegion: "jp", paymentMethod: "card", estimateTotal: 5000,
   bowing: { type: "bowing", pages: 5, score: "e2e", delivery: "threePlus" }, customer: { name: "E2E Test", email: "e2e@example.com", remarks: "" } };
 const stripeApi = async (path, params, method = "POST") => {
-  const r = await fetch(`https://api.stripe.com/v1/${path}`, { method, headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded" }, body: method === "GET" ? undefined : new URLSearchParams(params).toString() });
+  const r = await fetch(`https://api.stripe.com/v1/${path}`, { method, headers: { Authorization: `Bearer ${STRIPE_KEY}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2026-09-30.endive" }, body: method === "GET" ? undefined : new URLSearchParams(params).toString() });
   return { status: r.status, data: await r.json() };
 };
+// 本物の通知（Stripe が作った Event）をそのまま Webhook に送る。通知の形が変わっても気づける
+const webhookEvent = (event) => {
+  const body = JSON.stringify(event);
+  const t = Math.floor(Date.now() / 1000);
+  const sig = createHmac("sha256", "whsec_ci_test_secret").update(`${t}.${body}`).digest("hex");
+  return fetch(`${API_URL}/functions/v1/stripe-webhook`, { method: "POST", headers: { "Content-Type": "application/json", "Stripe-Signature": `t=${t},v1=${sig}` }, body });
+};
+async function findEvent(type, match) {
+  for (let i = 0; i < 15; i++) {
+    const r = await stripeApi(`events?type=${type}&limit=20`, null, "GET");
+    const e = (r.data.data ?? []).find((x) => match(x.data.object));
+    if (e) return e;
+    await new Promise((res) => setTimeout(res, 1000));
+  }
+  throw new Error(`Stripe の通知が見つからない: ${type}`);
+}
 const webhook = (type, object) => {
   const body = JSON.stringify({ id: `evt_e2e_${crypto.randomUUID().replace(/-/g, "")}`, type, data: { object } });
   const t = Math.floor(Date.now() / 1000);
@@ -67,6 +83,11 @@ await check("決済の設定チェック: 鍵・アカウント・試しの決�
   assert.equal(byId.checkout_trial.status, "ok", byId.checkout_trial.detail);
 });
 
+await check("画面が読む Stripe.js（版を固定した URL）が存在する", async () => {
+  const r = await fetch("https://js.stripe.com/endive/stripe.js");
+  assert.equal(r.status, 200);
+});
+
 await check("payment-config: カードが使える（公開可能キーを返す）", async () => {
   const c = await (await fetch(`${API_URL}/functions/v1/payment-config`, { headers: { Origin: ORIGIN, apikey: ANON_KEY } })).json();
   assert.equal(c.card.available, true);
@@ -90,7 +111,9 @@ await check("カード払い: 申込で決済が作られ、テストカード�
   assert.equal(conf.status, 200, JSON.stringify(conf.data.error ?? {}));
   assert.equal(conf.data.status, "succeeded");
   assert.equal(psql(`select status from public.submissions where receipt_no = '${r.receipt}'`), "awaiting_payment");
-  const w = await webhook("payment_intent.succeeded", { id: pi, amount: 5000, amount_received: 5000, currency: "jpy", metadata: got.data.metadata });
+  // Stripe が実際に作った通知（payment_intent.succeeded）で反映を確かめる
+  const ev = await findEvent("payment_intent.succeeded", (o) => o.id === pi);
+  const w = await webhookEvent(ev);
   assert.equal((await w.json()).result, "applied");
   assert.equal(psql(`select status from public.submissions where receipt_no = '${r.receipt}'`), "paid");
   paidIntent = { pi, receipt: r.receipt };
@@ -131,6 +154,10 @@ await check("返金: 管理画面から Stripe の返金ができる", async () 
   assert.equal(r.status, 200, await r.clone().text());
   const refunds = await stripeApi(`refunds?payment_intent=${paidIntent.pi}`, null, "GET");
   assert.equal(refunds.data.data[0]?.amount, 5000);
+  // 本物の通知（charge.refunded）で「返金済み」になる
+  const ev = await findEvent("charge.refunded", (o) => o.payment_intent === paidIntent.pi);
+  assert.equal((await (await webhookEvent(ev)).json()).result, "applied");
+  assert.equal(psql(`select status from public.payments where id = '${pid}'`), "refunded");
 });
 
 console.log(failed ? `${failed} failed` : "all passed");

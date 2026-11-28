@@ -2,7 +2,7 @@
 // - 金額・通貨はデータベースで準備した値（prepare_* の戻り値）だけを使う。画面から受け取らない
 // - 本番の鍵（sk_live_…）は STRIPE_ALLOW_LIVE=true のときだけ使う（運営者の承認なしに本番決済をしない）
 // 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」「10. 申込の直後の支払い」
-import { cardReadiness, CHECKOUT_TTL_SECONDS, intentParams, isLiveKey, missingEvents, sessionParams, type CardReadiness, type Currency } from "./stripe.ts";
+import { cardReadiness, STRIPE_API_VERSION, CHECKOUT_TTL_SECONDS, intentParams, isLiveKey, missingEvents, sessionParams, type CardReadiness, type Currency } from "./stripe.ts";
 
 const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const allowLive = Deno.env.get("STRIPE_ALLOW_LIVE") === "true";
@@ -61,7 +61,7 @@ export async function stripeHealth(): Promise<HealthItem[]> {
   items.push(name ? { id: "account", status: "ok", detail: name } : { id: "account", status: "warn", detail: "no_name" });
 
   // 決済（PaymentIntent）を作って取り消す
-  const it = new URLSearchParams({ amount: "50", currency: "jpy", "payment_method_types[0]": "card", description: "SONARIA 設定チェック（自動で取り消し）", "metadata[check]": "true" });
+  const it = new URLSearchParams({ amount: "50", currency: "jpy", "allowed_payment_method_types[0]": "card", description: "SONARIA 設定チェック（自動で取り消し）", "metadata[check]": "true" });
   const ir = await stripe("payment_intents", it).catch(() => null);
   if (ir && ir.ok && typeof ir.data.id === "string") {
     items.push({ id: "intent_trial", status: "ok" });
@@ -107,6 +107,7 @@ export async function stripe(path: string, params?: URLSearchParams, idempotency
     method,
     headers: {
       Authorization: `Bearer ${stripeKey}`,
+      "Stripe-Version": STRIPE_API_VERSION,
       "Content-Type": "application/x-www-form-urlencoded",
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },

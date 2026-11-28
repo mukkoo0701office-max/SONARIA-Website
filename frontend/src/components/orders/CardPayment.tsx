@@ -52,7 +52,7 @@ const CardPayment = forwardRef<CardPaymentHandle, {
           mode: "payment",
           amount,
           currency: currency.toLowerCase(),
-          paymentMethodTypes: ["card"],
+          allowedPaymentMethodTypes: ["card"],
           locale,
           appearance: {
             theme: "stripe",
