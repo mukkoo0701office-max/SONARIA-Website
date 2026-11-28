@@ -514,5 +514,10 @@ if (SERVICE_ROLE_KEY) {
   });
 }
 
+await check("申込の内容（payload）は JSON のオブジェクトとして保存される（文字列ではない）", async () => {
+  const r = await (await post(lesson, { ip: "203.0.113.99" })).json();
+  assert.equal(psql(`select jsonb_typeof(payload) from public.submissions where receipt_no = '${r.receipt}'`), "object");
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
