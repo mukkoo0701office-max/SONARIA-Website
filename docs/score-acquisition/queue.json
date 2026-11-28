@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.17 Nos.1–6 inventory and main catalog reconciliation",
-    "note": "Next Op.20. Op.17 already in main as Litolff parts; no duplicate candidate. Live site unverified; score #455858 different edition and not in main edition assets."
+    "last_work": "Op.20 Nos.1–6 inventory and main catalog reconciliation",
+    "note": "Next Op.33; Op.20 collection and individual No.4 already exist in main. Preview URL configured (GitHub Pages), inaccessible during this run; no production site verification. Existing Op.20 candidate entries retained as alternate-edition research only."
   },
   "items": [
     {
@@ -2570,10 +2570,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op20-no2-eulenburg-blundell",
@@ -2617,10 +2680,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op20-no3-eulenburg-blundell",
@@ -2664,10 +2790,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Grouped complete score and parts PDFs are shared assets for all six Op.20 quartets. Do not treat a listed file as reviewed. Claude must inspect accuracy, instrumental completeness, boundaries, scan readability, local distribution rights, and existing SONARIA assets before download/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op20-no4-source-editions",
@@ -2715,10 +2904,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op20-no5-source-editions",
@@ -2766,10 +3018,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op20-no6-source-editions",
@@ -2817,10 +3132,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Shared Op.20 collection assets across six works; reuse references without duplicate PDFs. Check page ranges and Japan rights before retrieval/publication. 2026-11-29 audit: main has Op.20 collection and No.4 separately, with existing PDF asset references; this queue entry is research-only for alternate score/edition, not an unlisted work. Rights and file quality unknown.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "455713",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg, Leipzig",
+        "editor": "Wilhelm Altmann (1862–1951)",
+        "publication_date": "undated (IMSLP metadata)",
+        "scope": "Op.20 Nos.1–6 complete collection score, 149 pages; alternative Heckel c.1855 #888350 (247 pp)",
+        "evidence": "IMSLP Scores metadata verified 2026-11-29; PDFs not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "475710",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "475711",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "475712",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "475709",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "publisher": "James Blundell, London (1778), as described in existing queue; publisher-to-file association requires checking",
+          "editor": "unknown",
+          "scope": "Op.20 collection; work-by-work pages and actual contents uninspected",
+          "evidence": "IMSLP Parts listing and existing queue; file identifiers are metadata only"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Eulenburg score and four-part set not identified",
+        "Work-by-work movement and part-page completeness unverified",
+        "Existing main Litolff edition identity/hash vs IMSLP candidates not reconciled"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.20_%28Haydn%2C_Joseph%29",
+          "imslp_file_id": "455713",
+          "checked_at": "2026-11-29T02:18:59+09:00",
+          "finding": "Eulenburg/Altmann score #455713; Heckel alternative #888350; listed separate parts #475710–#475712 and #475709. Main catalog already contains Op.20 six-quartet collection with four Litolff part assets and a separate Op.20 No.4 work; avoid duplicate work or edition. Public preview URL configured but inaccessible; no live publication claim. PDFs uninspected."
+        }
+      ]
     },
     {
       "id": "haydn-op33-no1-eulenburg-sieber",
@@ -15971,5 +16349,25 @@
     "pdf_downloaded": false,
     "rights_approved": false,
     "published": false
+  },
+  "latest_site_reconciliation": {
+    "checked_at": "2026-11-29T02:18:59+09:00",
+    "main_ref": "main",
+    "main_tree_sha": "01e6b498fc8aca7dda3dd30007dd6d47520d1d8f",
+    "main_catalog_path": "frontend/src/data/scores/catalog.json",
+    "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_matches": [
+      "haydn-string-quartets-op20",
+      "haydn-string-quartet-op20-4"
+    ],
+    "main_findings": "Op.20 collection and separate No.4 already registered; collection has four PDF part assets and preview references. Existing files not downloaded or hash-compared.",
+    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
+    "preview_status": "inaccessible_unverified",
+    "production_url": "unknown",
+    "production_status": "unverified",
+    "queue_branch": "coordination/gpt-claude-score-queue",
+    "queue_base_sha": "70646fae8868faf626d275a3b1eb231ac5835d67",
+    "rights_approved": false,
+    "downloaded": false
   }
 }
