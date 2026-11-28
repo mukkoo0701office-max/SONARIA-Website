@@ -87,10 +87,11 @@ Deno.serve(async (req) => {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
 
   try {
+    // 注: postgres.js は「文字列::jsonb」を JSON の文字列値として保存してしまうため、text を経由して変換する
     const rows = await sql`
       select result, receipt_no from private.accept_submission(
         ${ip}, ${key}::uuid, ${v.kind}, ${v.locale}, ${v.name}, ${v.email},
-        ${JSON.stringify(v.payload)}::jsonb, ${v.estimate}::int, ${maxPerHour}::int
+        ${JSON.stringify(v.payload)}::text::jsonb, ${v.estimate}::int, ${maxPerHour}::int
       )`;
     const r = rows[0] as { result: string; receipt_no: string | null } | undefined;
     if (!r) return json(500, { error: "server_error" }, origin);
