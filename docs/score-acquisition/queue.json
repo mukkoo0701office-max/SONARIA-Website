@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.159 metadata re-audited; next K.160/159a",
-    "note": "K.159 existing record enriched, no duplicate. GitHub main next.config.ts NEXT_PUBLIC_SITE_URL blank; preview URL inaccessible 2026-11-29T21:16+09:00; live catalog and asset comparison incomplete. Main catalog identity and PDF refs not fully enumerated. No rights approval, PDF retrieval or publication."
+    "last_work": "K.160/159a metadata re-audited; next K.168",
+    "note": "K.160 existing record enriched without duplicate. Main frontend/next.config.ts NEXT_PUBLIC_SITE_URL defaults blank; no authoritative production URL established. Main catalog/score detail/PDF reference exhaustive comparison and live site verification incomplete. No rights approval, PDF retrieval, or publication."
   },
   "items": [
     {
@@ -10764,7 +10764,7 @@
         "editor": "Mozarts Werke, Serie XIV editors (specific editor attribution unverified)",
         "plate": "W.A.M. 160",
         "imslp_file_id": "64127",
-        "edition_comparison": "Historical Breitkopf complete score is preliminary preferred candidate. Separately listed part scans may be from another edition; compare source plate, editorial differences, legibility and full movement coverage. Avoid modern Neue Mozart-Ausgabe until rights individually cleared.",
+        "edition_comparison": "Breitkopf 1881 complete score #64127 (plate W.A.M.160) vs C.F. Peters ca.1890 separate parts #01830-#01833 (plate 8285): different editions. Gory CC BY 3.0 score #53407 plus parts #53408-#53411 as alternate, license conditions and quality unapproved. NMA Bärenreiter 1966 #481968 research only, no rights clearance.",
         "movements": 3,
         "part_file_ids": {
           "violin_1": "01830",
@@ -10790,18 +10790,80 @@
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
-        "edition": "historical_publisher_metadata_checked_pdf_uninspected",
-        "parts": "some_identifiers_listed_full_set_not_verified",
+        "edition": "historical_score_and_peters_parts_metadata_checked_pdf_uninspected",
+        "parts": "all_four_part_ids_identified_metadata_only_different_edition",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked_site_inventory_unverified",
+        "duplication": "existing_queue_id_reused_main_and_live_catalog_not_fully_verified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify score and all four parts (same edition where possible), page order, scan quality, score/part differences, Japanese redistribution rights and existing SONARIA catalog before any download/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Verify score and all four parts (same edition where possible), page order, scan quality, score/part differences, Japanese redistribution rights and existing SONARIA catalog before any download/publication. Reaudit 2026-11-29: identified all four Peters parts; historical score is different edition. Source page temporarily showed IMSLP DB overload on direct access; indexed IMSLP metadata corroborated, PDF uninspected.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64127",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial board (individual editor unspecified)",
+        "publication_date": "1881",
+        "scope": "Complete score, 7 pp., 3 movements; 600dpi monochrome conversion per IMSLP metadata, PDF uninspected",
+        "evidence": "IMSLP work page metadata, 2026-11-29 22:17 JST; plate W.A.M.160"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01830",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate violin_1 part, 4 pp.; Quartette Band 2 No.16, plate 8285, circa 1890; PDF uninspected",
+          "evidence": "IMSLP parts metadata checked 2026-11-29 22:17 JST"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01831",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate violin_2 part, 4 pp.; Quartette Band 2 No.16, plate 8285, circa 1890; PDF uninspected",
+          "evidence": "IMSLP parts metadata checked 2026-11-29 22:17 JST"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01832",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate viola part, 3 pp.; Quartette Band 2 No.16, plate 8285, circa 1890; PDF uninspected",
+          "evidence": "IMSLP parts metadata checked 2026-11-29 22:17 JST"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01833",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate cello part, 2 pp.; Quartette Band 2 No.16, plate 8285, circa 1890; PDF uninspected",
+          "evidence": "IMSLP parts metadata checked 2026-11-29 22:17 JST"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Breitkopf parts not identified",
+        "Peters same-edition full score not identified",
+        "Full three-movement PDF/page/engraving inspection outstanding"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.7_in_E-flat_major%2C_K.160%2F159a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T22:17:21+09:00",
+          "detail": "Historical Breitkopf score #64127 and Peters four parts #01830-#01833 identified by IMSLP metadata only. Alternate Gory CC BY 3.0 score #53407 and parts #53408-#53411; autograph #972092; NMA Bärenreiter 1966 #481968 (rights caution). No PDFs retrieved."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no8-k168-breitkopf-1881",
@@ -19150,7 +19212,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-11-29T22:17:21+09:00",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -19462,17 +19524,17 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-29T21:16:09+09:00",
-    "main_ref": "main",
-    "main_config_url": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/next.config.ts",
-    "main_site_url_setting": "NEXT_PUBLIC_SITE_URL defaults to empty string; production URL not established",
-    "preview_url_checked": "https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/",
-    "preview_access": "inaccessible",
-    "main_catalog_status": "not fully enumerated in this run",
-    "working_branch": "coordination/gpt-claude-score-queue",
-    "working_queue_count": 196,
-    "comparison": "incomplete; do not infer published/unpublished or change statuses",
-    "rights": "unknown",
-    "pdf_quality": "unverified"
+    "checked_at": "2026-11-29T22:17:21+09:00",
+    "main_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/next.config.ts",
+    "main_config_sha": "764e9b2f6ab67645a38e9028e5c5cd4bd06468cc",
+    "queue_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/coordination/gpt-claude-score-queue/docs/score-acquisition/queue.json",
+    "public_site_status": "unverified_no_authoritative_production_url",
+    "main_catalog_status": "incomplete_not_exhaustively_enumerated",
+    "detail_pages_status": "unverified",
+    "pdf_references_status": "unverified",
+    "branch_catalog_status": "not_exhaustively_enumerated",
+    "difference_status": "unknown_do_not_infer_published_or_missing",
+    "target": "Mozart K.160/159a",
+    "note": "IMSLP metadata identified one score and four parts; site/main/branch reconciliation remains incomplete. No published status changes."
   }
 }
