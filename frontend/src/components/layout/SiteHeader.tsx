@@ -83,8 +83,8 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                 aria-current={isCurrent(key) ? "page" : undefined}
                 className={
                   isCurrent(key)
-                    ? "block border-b-2 border-navy px-2 py-3 text-[14px] font-semibold text-navy"
-                    : "block border-b-2 border-transparent px-2 py-3 text-[14px] text-ink hover:border-line"
+                    ? "block whitespace-nowrap border-b-2 border-navy px-1.5 py-3 text-[13px] font-semibold text-navy xl:px-2 xl:text-[14px]"
+                    : "block whitespace-nowrap border-b-2 border-transparent px-1.5 py-3 text-[13px] text-ink hover:border-line xl:px-2 xl:text-[14px]"
                 }
               >
                 {dict.pages[key]}

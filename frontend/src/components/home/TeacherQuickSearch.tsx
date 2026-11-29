@@ -1,5 +1,7 @@
 "use client";
 
+import CardImage from "./CardImage";
+import { homeCardPhotos } from "@/data/images";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -35,7 +37,9 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
   const fieldClass = "w-full rounded-control border border-line bg-card p-[13px] text-ink";
 
   return (
-    <div className="rounded-card border border-line bg-card p-6 sm:p-8">
+    <div className="overflow-hidden rounded-card border border-line bg-card lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
+      <CardImage photo={homeCardPhotos.teachers} alt={dict.images.homeCardTeachers} />
+      <div className="p-6 sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="teacher-search-heading" className="text-xl font-bold sm:text-2xl">
@@ -120,6 +124,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
       {/* 講師登録の案内（PR #24 §2） */}
       <div className="mt-4">
         <TeacherRegisterCta locale={locale} compact />
+      </div>
       </div>
     </div>
   );

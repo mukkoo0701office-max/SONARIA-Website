@@ -31,6 +31,18 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-${lang}-home-top`, false);
   }
 
+  // PC のナビ（講師を探すを追加して 9 項目）が、いちばん狭い PC 幅（1024px）でも横にはみ出さないか
+  if (vpName === "desktop") {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+      const over = await page.evaluate(() => { const u = document.querySelector("header nav ul"); return u ? u.scrollWidth - u.clientWidth : 0; });
+      check(`desktop 1024: ${lang} header nav fits`, over <= 0, String(over));
+      if (lang === "de") await page.locator("header").first().screenshot({ path: `${outDir}/desktop1024-de-header.png` });
+    }
+    await page.setViewportSize(viewport);
+  }
+
   // 言語の切り替え（3 言語以上はドロップダウン）。ドイツ語のヘッダーで開いた状態を撮る
   await page.goto(`${base}/de/`, { waitUntil: "networkidle" });
   const langSummary = page.locator("header details > summary").first();

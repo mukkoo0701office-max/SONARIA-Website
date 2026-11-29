@@ -41,6 +41,7 @@ export const pagePaths: Record<PageKey, string> = {
 export const headerNav: readonly PageKey[] = [
   "home",
   "scores",
+  "teachers", // 2026-11-29 運営者の指示で追加（無料サービスの柱）
   "bowing",
   "lessons",
   "recording",

@@ -26,6 +26,15 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   profile: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 45%" },
 };
 
+// トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py
+// base に「-640.webp / -640.jpg / .webp / .jpg」が付いたファイルがある
+export type CardPhoto = { base: string; width: number; height: number; focus?: string };
+export const homeCardPhotos: Record<"scores" | "teachers", CardPhoto> = {
+  scores: { base: "/images/site/home-card-scores", width: 800, height: 534, focus: "60% 50%" },
+  // 他の教室名の看板・人物写真は切り抜きで外し、ピアノのメーカー名は塗りつぶし済み
+  teachers: { base: "/images/site/home-card-teachers", width: 890, height: 593, focus: "35% 60%" },
+};
+
 // 弦楽コミュニティのページの見出し画像（運営者から提供・2026-11-29）。文字入りのバナーなので切り抜かずに全体を表示する。
 // 原本は assets/brand/community-header-original.png（assets/brand/build_icons.py で縮小）。トップのスライドには使わない（切り抜かれるため）
 export const communityHeader: SiteImage = { src: "/images/site/community-header.jpg", width: 1600, height: 533 };
