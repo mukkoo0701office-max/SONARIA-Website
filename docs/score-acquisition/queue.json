@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.76 Nos.1–6: existing candidates audited for score and four separate parts",
-    "note": "Next Op.77; Op.76 Eulenburg #454963 missing page 216 (No.5). Live site and main full catalog reconciliation incomplete."
+    "last_work": "Op.77 Nos.1–2 (Hob.III:81–82): two existing candidates metadata audited",
+    "note": "Next: incomplete Hob.III:83 and other remaining original quartets; do not classify arrangements as originals. Live site and full main catalog reconciliation not completed."
   },
   "items": [
     {
@@ -7515,10 +7515,73 @@
         "complete_score_and_parts_set": "unverified_pending_claude"
       },
       "rights_status": "unknown",
-      "notes": "SONARIA needs score plus all four parts, per-work page ranges, bar/movement matching between Heckel score and Peters parts, quality and Japan copyright checks. These are source candidates, not approved set. No downloads.",
-      "updated_at": "2026-11-27",
+      "notes": "SONARIA needs score plus all four parts, per-work page ranges, bar/movement matching between Heckel score and Peters parts, quality and Japan copyright checks. These are source candidates, not approved set. No downloads. | 2026-11-29 11:20 JST: historical Heckel score and Peters parts separately identified; exact quartet scope per part, score/part edition compatibility, rights, PDF quality unverified. Alternative Eulenburg/Altmann score #455061. No approval.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "892436",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+        "publisher": "K. Ferd. Heckel",
+        "editor": "not specified",
+        "publication_date": "1855",
+        "scope": "98pp complete score for Op.77 Nos.1–2, extracted from collected Haydn quartets; actual contents not visually inspected",
+        "evidence": "IMSLP Op.77 collection work page metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "526767",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Violin 1, 19pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "526768",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Violin 2, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "526769",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Viola, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "526770",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Cello, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF-level verification of score and all four parts for this specific quartet",
+        "Movement and page-boundary verification in shared two-quartet score",
+        "Edition compatibility between Heckel score and Peters parts",
+        "Japanese republication rights and monochrome scan legibility"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T11:20:26+09:00",
+          "detail": "IMSLP work page: Heckel complete score #892436 98pp (1855), Eulenburg/Altmann alternative #455061 64pp (ca.1930–35), complete parts PDF #455066 58pp, Peters/Moser/Dechert individual parts Vn1 #526767 19pp, Vn2 #526768 13pp, Va #526769 13pp, Vc #526770 13pp. Op.77 contains Hob.III:81–82 only. IMSLP metadata only; no PDF inspection."
+        }
+      ]
     },
     {
       "id": "haydn-op77-no2-heckel-peters-score-parts",
@@ -7601,10 +7664,73 @@
         "complete_score_and_parts_set": "unverified_pending_claude"
       },
       "rights_status": "unknown",
-      "notes": "SONARIA needs score plus all four parts, per-work page ranges, bar/movement matching between Heckel score and Peters parts, quality and Japan copyright checks. These are source candidates, not approved set. No downloads.",
-      "updated_at": "2026-11-27",
+      "notes": "SONARIA needs score plus all four parts, per-work page ranges, bar/movement matching between Heckel score and Peters parts, quality and Japan copyright checks. These are source candidates, not approved set. No downloads. | 2026-11-29 11:20 JST: historical Heckel score and Peters parts separately identified; exact quartet scope per part, score/part edition compatibility, rights, PDF quality unverified. Alternative Eulenburg/Altmann score #455061. No approval.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "892436",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+        "publisher": "K. Ferd. Heckel",
+        "editor": "not specified",
+        "publication_date": "1855",
+        "scope": "98pp complete score for Op.77 Nos.1–2, extracted from collected Haydn quartets; actual contents not visually inspected",
+        "evidence": "IMSLP Op.77 collection work page metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "526767",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Violin 1, 19pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "526768",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Violin 2, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "526769",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Viola, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "526770",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "publisher": "Edition Peters",
+          "editor": "Andreas Moser; Hugo Dechert",
+          "scope": "Cello, 13pp, from 30 Berühmte Quartette, ca.1918, plate 10063; collection page does not prove the individual file contains both Op.77 quartets",
+          "evidence": "IMSLP Op.77 parts metadata, checked 2026-11-29 11:20 JST; PDF not retrieved"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF-level verification of score and all four parts for this specific quartet",
+        "Movement and page-boundary verification in shared two-quartet score",
+        "Edition compatibility between Heckel score and Peters parts",
+        "Japanese republication rights and monochrome scan legibility"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.77_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T11:20:26+09:00",
+          "detail": "IMSLP work page: Heckel complete score #892436 98pp (1855), Eulenburg/Altmann alternative #455061 64pp (ca.1930–35), complete parts PDF #455066 58pp, Peters/Moser/Dechert individual parts Vn1 #526767 19pp, Vn2 #526768 13pp, Va #526769 13pp, Vc #526770 13pp. Op.77 contains Hob.III:81–82 only. IMSLP metadata only; no PDF inspection."
+        }
+      ]
     },
     {
       "id": "haydn-op103-hobiii83-incomplete-score-parts",
@@ -18501,7 +18627,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-11-29T11:20:26+09:00",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -18714,13 +18840,13 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T10:21:36+09:00",
+    "checked_at": "2026-11-29T11:20:26+09:00",
     "main_ref": "main",
     "working_ref": "coordination/gpt-claude-score-queue",
     "public_site_url": null,
     "public_site_status": "not_verified",
     "main_catalog_status": "not_fully_verified",
     "difference_status": "unknown",
-    "notes": "CLAUDE.md main and working branch differ in rights-publication guidance; no rights or publishing changes made. queue.json absent on main. Site URL and full main score catalog not verified in this run; no inference of absence or publication."
+    "notes": "Repository work-branch queue checked, PR #10 open verified. No authoritative production URL or full main Work/Edition/ScoreAsset catalog established in this run. No absence/publication inference; no rights change."
   }
 }
