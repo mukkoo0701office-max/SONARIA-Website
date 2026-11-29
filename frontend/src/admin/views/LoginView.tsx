@@ -6,6 +6,12 @@ import { useAdmin } from "../AdminContext";
 import { adminAuth, enterDemoSession, isAuthConnected, type LoginResult } from "../auth";
 import { adminRoutes, Badge, buttonPrimary, buttonSecondary, inputClass } from "../ui";
 
+// ログインの前に開こうとした管理画面のページ（通知メールのリンクなど）へ戻す。管理画面の中のパスだけを許す
+function nextPath(): string {
+  const n = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("next");
+  return n && /^\/admin\/[a-z/-]*\/?(\?[A-Za-z0-9=&%_-]*)?$/.test(n) && !n.startsWith("//") ? n : adminRoutes.dashboard;
+}
+
 export default function LoginView() {
   const { t, locale, setLocale, session, ready, refreshSession } = useAdmin();
   const router = useRouter();
@@ -15,7 +21,7 @@ export default function LoginView() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (ready && session) router.replace(adminRoutes.dashboard);
+    if (ready && session) router.replace(nextPath());
   }, [ready, session, router]);
 
   async function submit(e: React.FormEvent) {
@@ -27,14 +33,14 @@ export default function LoginView() {
     setResult(r);
     if (r.status === "ok") {
       await refreshSession();
-      router.replace(adminRoutes.dashboard);
+      router.replace(nextPath());
     }
   }
 
   async function demo() {
     enterDemoSession();
     await refreshSession();
-    router.replace(adminRoutes.dashboard);
+    router.replace(nextPath());
   }
 
   const message =

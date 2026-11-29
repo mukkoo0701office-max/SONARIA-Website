@@ -149,3 +149,60 @@ export function confirmLabels(startsAt: string, endsAt: string, minutes: number,
     lessonLabel: locale === "ja" ? `${inst}レッスン（${minutes}分）` : `${inst ? `${inst} lesson` : "Lesson"} (${minutes} min)`,
   };
 }
+
+// ── 管理人への通知（新規登録・予約申請）。個人情報は載せず、その申請の管理画面へのリンクと、やることを書く ──
+export type LessonNotify =
+  | { kind: "register"; url: string; at: Date }
+  | { kind: "request"; url: string; at: Date; requestNo: string; matched: boolean; days: number };
+
+export function buildLessonNotifyMail(n: LessonNotify): { subject: string; text: string } {
+  const jst = new Date(n.at.getTime() + 9 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16);
+  const foot = ["", "※ このメールには個人情報を載せていません。内容は上の管理画面で確認してください。"];
+  if (n.kind === "register") {
+    return {
+      subject: "[SONARIA] 新規生徒の登録申請が届きました",
+      text: [
+        "レッスンの新規生徒の登録申請が届きました。",
+        `受付日時: ${jst}（日本時間）`,
+        "",
+        "▼ この申請を開く（管理画面）",
+        n.url,
+        "",
+        "【やること】",
+        "1. 上のリンクを開き、氏名・連絡先・楽器・備考を確認する",
+        "2. 契約（プラン・単価または月額・標準のレッスン時間・開始日）を入れる",
+        "3.「承認して生徒番号を発行」を押す（生徒番号 ST-xxxx が付き、予約できるようになる）",
+        "4. 承認したことを生徒に連絡する（承認のお知らせメールは未対応のため、今は手動）",
+        "   受け付けない場合は「却下」を押す",
+        ...foot,
+      ].join("\n"),
+    };
+  }
+  return {
+    subject: `[SONARIA] レッスンの予約申請が届きました（${n.requestNo}${n.matched ? "" : "・未照合"}）`,
+    text: [
+      `レッスンの予約申請が届きました（希望日 ${n.days} 日）。`,
+      `申請番号: ${n.requestNo}`,
+      `受付日時: ${jst}（日本時間）`,
+      n.matched ? "照合: 登録済みの生徒と一致しました" : "照合: 一致しませんでした（未照合。氏名か電話番号の 4 桁が登録と違います）",
+      "",
+      "▼ この申請を開く（管理画面）",
+      n.url,
+      "",
+      "【やること】",
+      ...(n.matched
+        ? [
+            "1. 上のリンクを開き、カレンダーで青い日（希望日）を押して希望時間帯を確認する",
+            "2. 開始時刻を選ぶ（重なる予約があれば警告が出る）",
+            "3.「確定する」→ メールの文面を確認・修正 →「送信して実行」",
+            "   都合が合わなければ「再調整を依頼」、それ以外の連絡は「その他の連絡」",
+          ]
+        : [
+            "1. 上のリンクを開き、入力された氏名と 4 桁を確認する",
+            "2. 本人と確認できたら「この生徒につなぐ」→ 通常の予約申請として回答する",
+            "3. 心当たりがなければ、そのままにする（Apple カレンダーにも入っていません）",
+          ]),
+      ...foot,
+    ].join("\n"),
+  };
+}

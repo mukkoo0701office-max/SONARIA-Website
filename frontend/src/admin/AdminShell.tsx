@@ -19,7 +19,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (ready && !session) router.replace(adminRoutes.login);
+    // ログイン後に、開こうとしていたページ（通知メールのリンクなど）へ戻れるようにする
+    if (ready && !session) {
+      const here = window.location.pathname.replace(/^.*?(\/admin\/)/, "/admin/") + window.location.search;
+      router.replace(`${adminRoutes.login}?next=${encodeURIComponent(here)}`);
+    }
   }, [ready, session, router]);
 
   useEffect(() => setMenuOpen(false), [pathname]);
