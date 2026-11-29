@@ -7,6 +7,64 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import type { PriceItem } from "../types";
 import { Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Table } from "../ui";
 
+// 決済の設定チェック。足りない設定を一覧で出し、直し方を書く（お客さんに試してもらって初めて気づく、を無くす）
+type CheckResult = Awaited<ReturnType<NonNullable<ReturnType<typeof useAdmin>["repo"]>["checkPayments"]>>;
+function PaymentCheckCard() {
+  const { t, repo } = useAdmin();
+  const c = t.prices.check;
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<CheckResult | null>(null);
+  const [error, setError] = useState(false);
+  async function run() {
+    if (!repo) return;
+    setBusy(true);
+    setError(false);
+    try {
+      setRes(await repo.checkPayments());
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const fix = (id: string, detail?: string) => (c.fix[`${id}:${detail ?? ""}`] ?? c.fix[id] ?? "").replace("{detail}", detail ?? "");
+  const ng = res?.items.some((i) => i.status === "ng");
+  return (
+    <Card title={c.title}>
+      <div className="grid gap-3">
+        <p className="text-[12px] text-muted">{c.help}</p>
+        <button type="button" disabled={busy} onClick={run} className={`${buttonPrimary} justify-self-start`}>{busy ? c.running : c.run}</button>
+        {error && <p role="alert" className="text-[13px]">{t.pay.errorGeneric}</p>}
+        {res && (
+          <>
+            <p role="status" className={`rounded-control border px-3 py-2 text-[13px] font-bold ${ng ? "border-[#e0a0a0] bg-[#fdeeee]" : "border-[#9fd9a9] bg-[#eefaf0]"}`}>{ng ? c.hasNg : c.allOk}</p>
+            <ul className="grid gap-2">
+              {res.items.map((i) => (
+                <li key={i.id} className="rounded-control border border-line px-3 py-2 text-[13px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold">{c.labels[i.id as keyof typeof c.labels] ?? i.id}</span>
+                    <Badge tone={i.status === "ok" ? "good" : i.status === "warn" ? "warn" : "danger"}>{i.status === "ok" ? "✓" : i.status === "warn" ? "!" : "✗"}</Badge>
+                  </div>
+                  {i.status === "ok" && i.detail && <p className="mt-0.5 text-[12px] text-muted">{i.detail}</p>}
+                  {i.status !== "ok" && <p className="mt-1 text-[12px]">{fix(i.id, i.detail)}</p>}
+                </li>
+              ))}
+            </ul>
+            {res.recentFailures.length > 0 && (
+              <div>
+                <p className="text-[13px] font-bold">{c.recent}</p>
+                <ul className="mt-1 grid gap-1 text-[12px]">
+                  {res.recentFailures.map((f) => <li key={`${f.receipt_no}-${f.at}`}><span className="tabular-nums">{f.at}</span> {f.receipt_no}: {f.note}</li>)}
+                </ul>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </Card>
+  );
+}
+
 // 銀行振込の振込先（private.settings の bank_transfer_info）。口座情報はリポジトリに置かず、ここからデータベースにだけ保存する
 function BankInfoCard() {
   const { t, repo } = useAdmin();
@@ -197,6 +255,7 @@ export default function PricesView() {
             </Card>
           </div>
           <div className="grid content-start gap-4">
+          <PaymentCheckCard />
           <BankInfoCard />
           <Card title={p.add}>
             <div className="grid gap-3">

@@ -392,7 +392,7 @@ export type Dictionary = {
     /** 請求先の国・地域（通貨が決まる。言語とは無関係） */
     billing: { heading: string; options: Record<"jp" | "intl", string>; provisional: string; autoNote: string; unknownNote: string };
     /** 支払い方法（銀行振込は日本のみ）と支払いの時期 */
-    payment: { heading: string; options: Record<"card" | "bank_transfer", string>; cardNote: string; bankNote: string; intlNote: string; timing: string };
+    payment: { heading: string; options: Record<"card" | "bank_transfer", string>; cardNote: string; bankNote: string; intlNote: string; timing: string; preparing: string; laterNote: string; checking: string };
     /** 確認画面のカード入力（Stripe の入力欄）。{amount} は金額、{receipt} は受付番号 */
     cardPay: {
       heading: string;
@@ -407,6 +407,7 @@ export type Dictionary = {
       paying: string;
       amountChanged: string;
       retryNote: string;
+      unavailable: string;
     };
     /** フォーム下の合計と確認ボタン */
     bottomBar: { total: string };
@@ -507,6 +508,8 @@ export type Dictionary = {
       notConnectedBody: string;
       sentTitle: string;
       sentBody: string;
+      /** 支払いへ進めなかった申込（支払いは未完了） */
+      sentUnpaidBody: string;
       errorTitle: string;
       errorBody: string;
       /** 申込の直後のカード決済（Stripe へ移動） */

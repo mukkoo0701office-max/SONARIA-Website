@@ -36,6 +36,8 @@ jobs:
       # 任意: カード決済（Stripe）。テストの鍵（sk_test_…）だけを使う。本番の鍵は関数が拒否する（運営者の承認後に STRIPE_ALLOW_LIVE で解除）
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+      # カード入力欄に使う公開可能キー（pk_test_…。公開してよい値なので Variables）。関数の設定に入れ、payment-config がフォームに渡す
+      STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://mukkoo0701office-max.github.io/SONARIA-Website' }}
     steps:
       - name: Confirm
@@ -93,6 +95,15 @@ jobs:
           else
             echo "Stripe の鍵: Secrets（STRIPE_SECRET_KEY）が未登録のため設定しません"
           fi
+          if [ -n "$STRIPE_PUBLISHABLE_KEY" ]; then
+            case "$STRIPE_PUBLISHABLE_KEY" in
+              pk_test_*) supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_PUBLISHABLE_KEY=$STRIPE_PUBLISHABLE_KEY"; echo "Stripe の公開可能キー: 設定しました（テスト）" ;;
+              pk_live_*) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY が本番のキーです。運営者の承認前は登録しません"; exit 1 ;;
+              *) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY の形が違います（pk_test_ で始まる値を入れてください）"; exit 1 ;;
+            esac
+          else
+            echo "::warning::Stripe の公開可能キー: Variables（NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY）が未登録です。お客さんのフォームでカード決済は使えません"
+          fi
           if [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
             supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_WEBHOOK_SECRET=$STRIPE_WEBHOOK_SECRET"
             echo "Stripe の Webhook: 設定しました"
@@ -109,6 +120,7 @@ jobs:
           # カード決済（Stripe）: 決済リンクの作成（管理人）と Webhook の受け口
           supabase functions deploy admin-checkout --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy stripe-webhook --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy payment-config --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |
@@ -121,3 +133,8 @@ jobs:
           code=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "Origin: $ORIGIN" -H "Content-Type: application/json" \
             -H "Idempotency-Key: 00000000-0000-4000-8000-000000000000" -d '{}' "$URL")
           echo "POST {} -> $code $(cat /tmp/r.json)"; [ "$code" = "400" ]
+          # お客さんのフォームで使える支払い方法（カード・振込）を表示する。使えないものは理由を管理画面の「決済の設定チェック」で確かめる
+          CONF=$(curl -s -H "Origin: $ORIGIN" "https://$PROJECT_REF.supabase.co/functions/v1/payment-config")
+          echo "payment-config -> $(echo "$CONF" | sed -E 's/"publishableKey":"pk_[a-z]+_[A-Za-z0-9]{6}[A-Za-z0-9]*"/"publishableKey":"(set)"/')"
+          echo "$CONF" | grep -q '"card":{"available":true' && echo "カード決済: お客さんのフォームで使えます" || echo "::warning::カード決済: お客さんのフォームでは使えません（管理画面「料金」→「決済の設定チェック」で原因を確認）"
+          echo "$CONF" | grep -q '"bankTransfer":{"available":true' && echo "銀行振込: 使えます" || echo "::warning::銀行振込: 振込先が未設定です（管理画面「料金」で入力）"

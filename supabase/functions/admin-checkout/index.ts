@@ -5,7 +5,7 @@
 // 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { createSession, expireSessions, refund, stripeState, type PreparedCard } from "../_shared/checkout.ts";
+import { createSession, expireSessions, refund, stripeHealth, stripeState, type PreparedCard } from "../_shared/checkout.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -65,6 +65,24 @@ Deno.serve(async (req) => {
   // 鍵の確認（管理人の確認より後。管理人でない人に設定の有無を教えない）
   const admin = await sql`select 1 from public.admins where user_id = ${userId}::uuid`;
   if (admin.length === 0) return json(403, { error: "not_admin" }, origin);
+  // 決済の設定チェック（鍵が未設定でも答える。何が足りないかを管理人に見せるため）
+  if (body.action === "health") {
+    try {
+      const items = await stripeHealth();
+      const bank = await sql`select exists (select 1 from private.settings where key = 'bank_transfer_info') as ok`;
+      items.push({ id: "bank_info", status: (bank[0] as { ok: boolean }).ok ? "ok" : "warn" });
+      // 直近の「決済を開始できなかった」記録（原因の文面つき）
+      const fails = await sql`
+        select s.receipt_no, p.note, to_char(p.updated_at at time zone 'Asia/Tokyo', 'YYYY-MM-DD HH24:MI') as at
+        from public.payments p join public.submissions s on s.id = p.submission_id
+        where p.status = 'cancelled' and (p.snapshot ->> 'auto') = 'true' order by p.updated_at desc limit 5`;
+      return json(200, { items, recentFailures: fails }, origin);
+    } catch (e) {
+      console.error("health failed", e instanceof Error ? e.message : "unknown");
+      return json(500, { error: "server_error" }, origin);
+    }
+  }
+
   const state = stripeState();
   if (state === "not_configured") return json(503, { error: "stripe_not_configured" }, origin);
   if (state === "live_key_blocked") return json(503, { error: "live_key_blocked" }, origin);

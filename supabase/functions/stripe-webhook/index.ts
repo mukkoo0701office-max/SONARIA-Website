@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
     const rows = await sql`
       select private.stripe_apply(
         ${event.id}, ${event.type}, ${c.kind},
-        ${"session" in c ? c.session : null}, ${"intent" in c ? c.intent : null},
+        ${"session" in c ? c.session : null}, ${"intent" in c ? c.intent ?? null : null},
         ${"amount" in c ? c.amount : null}::int, ${"currency" in c ? c.currency : null},
         ${c.kind === "refund" ? c.refunded : null}::int, ${c.kind === "dispute" ? c.status : null}
       ) as result`;

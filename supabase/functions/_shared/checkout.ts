@@ -2,11 +2,15 @@
 // - 金額・通貨はデータベースで準備した値（prepare_* の戻り値）だけを使う。画面から受け取らない
 // - 本番の鍵（sk_live_…）は STRIPE_ALLOW_LIVE=true のときだけ使う（運営者の承認なしに本番決済をしない）
 // 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」「10. 申込の直後の支払い」
-import { CHECKOUT_TTL_SECONDS, intentParams, isLiveKey, sessionParams, type Currency } from "./stripe.ts";
+import { cardReadiness, STRIPE_API_VERSION, CHECKOUT_TTL_SECONDS, intentParams, isLiveKey, missingEvents, sessionParams, type CardReadiness, type Currency } from "./stripe.ts";
 
 const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
 const allowLive = Deno.env.get("STRIPE_ALLOW_LIVE") === "true";
 const stripeApi = (Deno.env.get("STRIPE_API_BASE") ?? "https://api.stripe.com").replace(/\/$/, "");
+// 公開可能キー（pk_…）。公開してよい値。お客さんの画面には payment-config 関数から渡す（サイトの作り直しを不要にする）
+const publishableKey = (Deno.env.get("STRIPE_PUBLISHABLE_KEY") ?? "").trim();
+const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
+const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 export const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
 
 const PAGE_LOCALES = ["ja", "en", "de", "fr", "es", "it"];
@@ -24,11 +28,86 @@ export function stripeState(): "ok" | "not_configured" | "live_key_blocked" {
   return "ok";
 }
 
+/** お客さんのフォームでカード決済を出せるか */
+export function readiness(): CardReadiness {
+  return cardReadiness(stripeKey, publishableKey, allowLive);
+}
+
+export type HealthItem = { id: string; status: "ok" | "warn" | "ng"; detail?: string };
+
+/**
+ * Stripe の設定チェック（管理画面の「決済の設定チェック」）。お客さんに試してもらう前に、ここで全部確かめる
+ * - 鍵の組み合わせ・Webhook の秘密
+ * - Stripe のアカウント（表示名）
+ * - 実際に決済（¥50）と決済画面を作ってすぐ取り消す（お金は動かない）
+ * - Webhook の送信先と、受け取る通知の過不足
+ */
+export async function stripeHealth(): Promise<HealthItem[]> {
+  const items: HealthItem[] = [];
+  const r = readiness();
+  items.push(stripeKey ? (isLiveKey(stripeKey) && !allowLive ? { id: "secret_key", status: "ng", detail: "live_blocked" } : { id: "secret_key", status: "ok", detail: stripeKey.startsWith("sk_test_") || stripeKey.startsWith("rk_test_") ? "test" : "live" }) : { id: "secret_key", status: "ng", detail: "missing" });
+  items.push(r.ok ? { id: "publishable_key", status: "ok" } : { id: "publishable_key", status: "ng", detail: r.reason });
+  items.push(webhookSecret.startsWith("whsec_") ? { id: "webhook_secret", status: "ok" } : { id: "webhook_secret", status: "ng", detail: "missing" });
+  if (!stripeKey || (isLiveKey(stripeKey) && !allowLive)) return items;
+
+  const acct = await stripe("account", undefined, undefined, "GET").catch(() => null);
+  if (!acct || !acct.ok) {
+    items.push({ id: "account", status: "ng", detail: acct ? stripeErrorText(acct.data, acct.status) : "network" });
+    return items;
+  }
+  const settings = (acct.data.settings ?? {}) as Record<string, Record<string, unknown>>;
+  const profile = (acct.data.business_profile ?? {}) as Record<string, unknown>;
+  const name = String(settings.dashboard?.display_name ?? profile.name ?? "").trim();
+  items.push(name ? { id: "account", status: "ok", detail: name } : { id: "account", status: "warn", detail: "no_name" });
+
+  // 決済（PaymentIntent）を作って取り消す
+  const it = new URLSearchParams({ amount: "50", currency: "jpy", "allowed_payment_method_types[0]": "card", description: "SONARIA 設定チェック（自動で取り消し）", "metadata[check]": "true" });
+  const ir = await stripe("payment_intents", it).catch(() => null);
+  if (ir && ir.ok && typeof ir.data.id === "string") {
+    items.push({ id: "intent_trial", status: "ok" });
+    await stripe(`payment_intents/${ir.data.id}/cancel`).catch(() => null);
+  } else {
+    items.push({ id: "intent_trial", status: "ng", detail: ir ? stripeErrorText(ir.data, ir.status) : "network" });
+  }
+
+  // 決済画面（Checkout。管理人の決済リンク・差額の追加決済で使う）を作って失効させる
+  const now = Math.floor(Date.now() / 1000);
+  const cp = sessionParams({ submissionId: "check", paymentId: "check", receiptNo: "check", amount: 50, currency: "JPY", productName: "SONARIA 設定チェック", customerEmail: null, successUrl: `${siteUrl}/`, cancelUrl: `${siteUrl}/`, nowSeconds: now });
+  const cr = await stripe("checkout/sessions", cp).catch(() => null);
+  if (cr && cr.ok && typeof cr.data.id === "string") {
+    items.push({ id: "checkout_trial", status: "ok" });
+    await stripe(`checkout/sessions/${cr.data.id}/expire`).catch(() => null);
+  } else {
+    items.push({ id: "checkout_trial", status: "ng", detail: cr ? stripeErrorText(cr.data, cr.status) : "network" });
+  }
+
+  // Webhook の送信先（この Supabase の stripe-webhook）と通知の種類
+  // CI ではローカルの関数から本番の送信先の登録を確かめるため、STRIPE_WEBHOOK_URL で上書きできる
+  const target = (Deno.env.get("STRIPE_WEBHOOK_URL") || `${supabaseUrl}/functions/v1/stripe-webhook`).replace(/\/$/, "");
+  const wr = await stripe("webhook_endpoints?limit=100", undefined, undefined, "GET").catch(() => null);
+  if (!wr || !wr.ok) {
+    items.push({ id: "webhook_endpoint", status: "ng", detail: wr ? stripeErrorText(wr.data, wr.status) : "network" });
+  } else {
+    const list = (Array.isArray(wr.data.data) ? wr.data.data : []) as Record<string, unknown>[];
+    const ep = list.find((e) => typeof e.url === "string" && e.url.replace(/\/$/, "") === target);
+    if (!ep) items.push({ id: "webhook_endpoint", status: "ng", detail: `not_found:${target}` });
+    else if (ep.status !== "enabled") items.push({ id: "webhook_endpoint", status: "ng", detail: "disabled" });
+    else {
+      const missing = missingEvents(Array.isArray(ep.enabled_events) ? (ep.enabled_events as string[]) : []);
+      items.push(missing.length ? { id: "webhook_events", status: "ng", detail: missing.join(", ") } : { id: "webhook_events", status: "ok" });
+      if (typeof ep.api_version === "string") items.push({ id: "webhook_endpoint", status: "ok", detail: ep.api_version });
+      else items.push({ id: "webhook_endpoint", status: "ok" });
+    }
+  }
+  return items;
+}
+
 export async function stripe(path: string, params?: URLSearchParams, idempotencyKey?: string, method: "POST" | "GET" = "POST"): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   const res = await fetch(`${stripeApi}/v1/${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${stripeKey}`,
+      "Stripe-Version": STRIPE_API_VERSION,
       "Content-Type": "application/x-www-form-urlencoded",
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },

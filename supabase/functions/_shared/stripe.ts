@@ -10,6 +10,55 @@ export function isLiveKey(key: string): boolean {
   return /^(sk|rk)_live_/.test(key);
 }
 
+/**
+ * Stripe の API の版を固定する（2026-11-29 の不具合の原因: アカウントの既定の版が上がり、payment_method_types が使えなくなった）。
+ * 版を固定すれば、Stripe 側の既定の変更で急に動かなくなることがない。画面の Stripe.js も同じ版（STRIPE_JS_URL）にそろえる
+ */
+export const STRIPE_API_VERSION = "2026-09-30.endive";
+export const STRIPE_JS_URL = "https://js.stripe.com/endive/stripe.js";
+
+/** 鍵の種類（テスト・本番）。形が違えば null */
+export function keyMode(key: string): "test" | "live" | null {
+  const m = /^(sk|rk|pk)_(test|live)_[A-Za-z0-9]+$/.exec(key.trim());
+  return m ? (m[2] as "test" | "live") : null;
+}
+
+/**
+ * お客さんのフォームでカード決済を出せるか（理由つき）。出せないときに「払えるふり」をしないための判定
+ * - 秘密鍵（sk_）と公開可能キー（pk_）がそろい、テスト／本番が一致していること
+ * - 本番は運営者の承認（allowLive）まで使わない
+ */
+export type CardReadiness = { ok: true; publishableKey: string } | { ok: false; reason: "no_secret_key" | "no_publishable_key" | "mode_mismatch" | "live_blocked" | "bad_key" };
+export function cardReadiness(secretKey: string, publishableKey: string, allowLive: boolean): CardReadiness {
+  if (!secretKey) return { ok: false, reason: "no_secret_key" };
+  if (!publishableKey) return { ok: false, reason: "no_publishable_key" };
+  const sm = keyMode(secretKey);
+  const pm = keyMode(publishableKey);
+  if (!sm || !pm || !publishableKey.startsWith("pk_") || secretKey.startsWith("pk_")) return { ok: false, reason: "bad_key" };
+  if (sm !== pm) return { ok: false, reason: "mode_mismatch" };
+  if (sm === "live" && !allowLive) return { ok: false, reason: "live_blocked" };
+  return { ok: true, publishableKey: publishableKey.trim() };
+}
+
+/** Webhook で受け取る必要のある通知（Stripe の送信先に登録されていること） */
+export const REQUIRED_EVENTS = [
+  "payment_intent.succeeded",
+  "payment_intent.canceled",
+  "checkout.session.completed",
+  "checkout.session.expired",
+  "checkout.session.async_payment_succeeded",
+  "checkout.session.async_payment_failed",
+  "charge.refunded",
+  "charge.dispute.created",
+  "charge.dispute.closed",
+] as const;
+
+/** 送信先に登録された通知のうち、足りないもの（"*" はすべて） */
+export function missingEvents(enabled: readonly string[]): string[] {
+  if (enabled.includes("*")) return [];
+  return REQUIRED_EVENTS.filter((e) => !enabled.includes(e));
+}
+
 /** Checkout の有効期限（Stripe の上限は 24 時間。少し余裕をみて 23 時間） */
 export const CHECKOUT_TTL_SECONDS = 23 * 60 * 60;
 
@@ -41,7 +90,9 @@ export function sessionParams(i: SessionInput): URLSearchParams {
   p.set("success_url", i.successUrl);
   p.set("cancel_url", i.cancelUrl);
   p.set("expires_at", String(i.nowSeconds + CHECKOUT_TTL_SECONDS));
-  p.set("payment_method_types[0]", "card");
+  p.set("allowed_payment_method_types[0]", "card");
+  // 販売者は SONARIA（特定商取引法の表示）。Stripe が販売者になる Managed Payments は使わない（アカウントの既定で有効のため明示的に切る）
+  p.set("managed_payments[enabled]", "false");
   if (i.customerEmail) p.set("customer_email", i.customerEmail);
   for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) {
     p.set(`metadata[${k}]`, v);
@@ -66,7 +117,7 @@ export function intentParams(i: IntentInput): URLSearchParams {
   const p = new URLSearchParams();
   p.set("amount", String(i.amount));
   p.set("currency", i.currency.toLowerCase());
-  p.set("payment_method_types[0]", "card");
+  p.set("allowed_payment_method_types[0]", "card");
   p.set("description", i.description.slice(0, 1000));
   if (i.receiptEmail) p.set("receipt_email", i.receiptEmail);
   for (const [k, v] of Object.entries({ submission_id: i.submissionId, payment_id: i.paymentId, receipt_no: i.receiptNo })) p.set(`metadata[${k}]`, v);

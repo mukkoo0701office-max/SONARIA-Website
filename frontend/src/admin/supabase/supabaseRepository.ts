@@ -293,6 +293,7 @@ export function createSupabaseRepository(): AdminRepository {
     createAdditionalCheckout: (id, amount, note) =>
       callFunction<{ paymentId: string; url: string; expiresAt: string }>("admin-checkout", { action: "additional", submissionId: id, amount, note: note ?? "" }),
     refundCard: (paymentId, requestId, amount) => callFunction<{ amount: number }>("admin-checkout", { action: "refund", paymentId, requestId, amount: amount ?? null }),
+    checkPayments: () => callFunction("admin-checkout", { action: "health" }),
     async getBankInfo() {
       return (await rest<string | null>("rpc/admin_get_bank_info", { method: "POST", body: {} })) ?? null;
     },
