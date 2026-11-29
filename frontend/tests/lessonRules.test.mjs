@@ -1,0 +1,67 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as web from "../src/lib/lessons/rules.ts";
+import * as srv from "../../supabase/functions/_shared/lesson.ts";
+
+test("画面とサーバーで同じ規則（定数・正規化・照合・検査・開始時刻）", () => {
+  assert.deepEqual(web.LESSON_RULES, srv.LESSON_RULES);
+  assert.deepEqual(web.INSTRUMENTS, srv.INSTRUMENTS);
+  for (const n of ["山田 瑛子", "山田　瑛子", "ＹＡＭＡＤＡ Eiko", "山田・瑛子"]) assert.equal(web.nameKey(n), srv.nameKey(n));
+  for (const p of ["090-1234-5678", "０９０１２３４５６７８", "+81 90 1234 5678", "03-1234-5678", "12"]) assert.equal(web.phoneDigits(p), srv.phoneDigits(p));
+  const today = "2026-12-01";
+  for (const c of [[{ day: "2026-12-02", from: "10:00", to: "20:00" }], [], [{ day: "2026-11-30", from: "10:00", to: "20:00" }]]) assert.equal(web.checkCandidates(c, today), srv.checkCandidates(c, today));
+  assert.deepEqual(web.startOptions("12:00", "18:00", 60), srv.startOptions("12:00", "18:00", 60));
+});
+
+test("照合用の正規化: 空白・全角・国番号", () => {
+  assert.equal(srv.nameKey("山田　瑛子"), "山田瑛子");
+  assert.equal(srv.nameKey("Yamada  EIKO"), "yamadaeiko");
+  assert.equal(srv.phoneDigits("090-1234-5678"), "09012345678");
+  assert.equal(srv.phoneDigits("+81 90-1234-5678"), "09012345678");
+  assert.equal(srv.phoneDigits("１２３"), null);
+});
+
+test("電話番号の中 4 桁または下 4 桁", () => {
+  assert.equal(srv.phoneMatches("09012345678", "5678"), true);
+  assert.equal(srv.phoneMatches("09012345678", "1234"), true);
+  assert.equal(srv.phoneMatches("09012345678", "0901"), false);
+  assert.equal(srv.phoneMatches("0312345678", "1234"), true);
+});
+
+test("希望日の検査: 1〜5 件・重複なし・期間内・30 分刻み・開始 < 終了", () => {
+  const t = "2026-12-01";
+  const ok = (day, from = "10:00", to = "20:00") => ({ day, from, to });
+  assert.equal(srv.checkCandidates([ok("2026-12-01")], t), null);
+  assert.equal(srv.checkCandidates([ok("2027-01-30")], t), null); // 60 日後
+  assert.equal(srv.checkCandidates([ok("2027-01-31")], t), "out_of_range");
+  assert.equal(srv.checkCandidates([1, 2, 3, 4, 5, 6].map((i) => ok(`2026-12-0${i + 1}`)), t), "too_many");
+  assert.equal(srv.checkCandidates([ok("2026-12-02"), ok("2026-12-02")], t), "duplicate_day");
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "10:15", "20:00")], t), "invalid_time");
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "20:00", "10:00")], t), "invalid_time");
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "06:30", "10:00")], t), "invalid_time");
+});
+
+test("開始時刻の候補: レッスン時間が希望時間帯に収まる時刻だけ", () => {
+  const s = srv.startOptions("12:00", "18:00", 60);
+  assert.equal(s[0], "12:00");
+  assert.equal(s.at(-1), "17:00");
+  assert.equal(srv.startOptions("12:00", "12:30", 60).length, 0);
+  assert.equal(srv.startOptions("10:00", "20:00", 45).at(-1), "19:15");
+});
+
+test("メールの文面（指示書 9 のひな形）と署名", () => {
+  const l = srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "violin", "ja");
+  assert.equal(l.timeLabel, "13:00〜14:00");
+  assert.equal(l.lessonLabel, "ヴァイオリンレッスン（60分）");
+  assert.match(l.dateLabel, /2026年12月10日（木）/);
+  const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田瑛子", ...l, signature: "SONARIA代表" });
+  assert.equal(m.subject, "【SONARIA】レッスン日時確定のお知らせ");
+  assert.match(m.body, /^山田瑛子 様/);
+  assert.match(m.body, /【レッスン日時】\n2026年12月10日（木）\n13:00〜14:00/);
+  assert.match(m.body, /SONARIA代表$/);
+  const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田瑛子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
+  assert.equal(r.subject, "【SONARIA】レッスン日程の再調整について");
+  assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
+  assert.match(r.body, /SONARIA$/);
+  assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[SONARIA] Your lesson is confirmed");
+});

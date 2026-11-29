@@ -1,0 +1,195 @@
+// 管理人のレッスン予約の回答（確定・再調整・その他の連絡・取り消し）とメールの送信。管理画面からだけ呼ぶ
+// - 認証: ログインのトークンを Supabase Auth で確かめ、public.admins に登録された人だけ（各 SQL 関数でも確かめる）
+// - メール: 送信前に preview で文面を確かめ、確定などの操作と一緒に送る。操作 ID（requestKey）で二重送信を防ぐ
+// - 生徒へのメールは、認証済みのドメインの送信元（LESSON_MAIL_FROM）が必要。未設定なら送らずに「失敗（未設定）」と記録し、画面に出す
+// - Apple カレンダーへの反映は calendar_events に「あるべき状態」を書くだけ（同期は別の処理）
+// 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
+import postgres from "npm:postgres@3.4.5";
+import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
+import { buildLessonMail, confirmLabels, type MailKind } from "../_shared/lesson.ts";
+
+const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
+const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
+const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
+const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
+const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const dbUrl = Deno.env.get("SUPABASE_DB_URL");
+const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
+const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
+const lessonFrom = Deno.env.get("LESSON_MAIL_FROM") ?? "";
+const resendApi = (Deno.env.get("RESEND_API_BASE") ?? "https://api.resend.com").replace(/\/$/, "");
+const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
+
+function cors(origin: string | null): Record<string, string> {
+  const h: Record<string, string> = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (origin && isAllowedOrigin(origin, origins)) h["Access-Control-Allow-Origin"] = origin;
+  return h;
+}
+const json = (status: number, body: unknown, origin: string | null) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(origin), "Content-Type": "application/json" } });
+
+async function userIdOf(req: Request): Promise<string | null> {
+  const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token || !supabaseUrl) return null;
+  const res = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { Authorization: `Bearer ${token}`, apikey: anonKey }, signal: AbortSignal.timeout(5000) });
+  if (!res.ok) return null;
+  const u = (await res.json()) as { id?: string };
+  return typeof u.id === "string" && UUID.test(u.id) ? u.id : null;
+}
+
+type ReqInfo = { id: string; request_no: string; status: string; locale: "ja" | "en"; name: string; email: string; instrument: string; minutes: number | null };
+
+async function requestInfo(id: string): Promise<ReqInfo | null> {
+  const rows = await sql!`
+    select r.id, r.request_no, r.status, s.locale, s.full_name as name, s.email, s.instrument, c.lesson_minutes as minutes
+    from public.lesson_requests r join public.students s on s.id = r.student_id
+    left join public.lesson_contracts c on c.student_id = s.id and c.superseded_at is null
+    where r.id = ${id}::uuid`;
+  return (rows[0] as ReqInfo | undefined) ?? null;
+}
+
+async function signature(): Promise<string> {
+  const r = await sql!`select value from private.settings where key = 'mail_signature'`;
+  return (r[0] as { value: string } | undefined)?.value ?? "SONARIA";
+}
+
+/** 送る文面を作る（確定は日時を入れる） */
+async function compose(info: ReqInfo, kind: MailKind, extra: { startsAt?: string; endsAt?: string; minutes?: number; message?: string }) {
+  const labels = extra.startsAt && extra.endsAt ? confirmLabels(extra.startsAt, extra.endsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : {};
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, signature: await signature() });
+}
+
+/** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */
+async function recordAndSend(key: string, user: string, info: ReqInfo, kind: MailKind, mail: { subject: string; body: string }) {
+  const row = (await sql!`select * from private.lesson_mail_record(${key}::uuid, ${user}::uuid, ${info.id}::uuid, ${kind}, ${info.email}, ${mail.subject}, ${mail.body})`)[0] as { id: string; status: string; error: string | null };
+  if (row.status === "sent") return { id: row.id, status: "sent" as const };
+  return deliver(row.id, info.email, mail);
+}
+
+async function deliver(id: string, to: string, mail: { subject: string; body: string }) {
+  if (!resendKey || !lessonFrom) {
+    const error = "not_configured: 生徒へのメールの送信元（LESSON_MAIL_FROM・認証済みのドメイン）が未設定";
+    await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
+    return { id, status: "failed" as const, error };
+  }
+  try {
+    const res = await fetch(`${resendApi}/emails`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `lesson-mail-${id}` },
+      body: JSON.stringify({ from: lessonFrom, to: [to], subject: mail.subject, text: mail.body }),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+    if (!res.ok) {
+      const error = `Resend ${res.status}${data.message ? `: ${data.message}` : ""}`;
+      await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
+      return { id, status: "failed" as const, error };
+    }
+    await sql!`select private.lesson_mail_result(${id}::uuid, true, ${data.id ?? ""}, ${""})`;
+    return { id, status: "sent" as const };
+  } catch {
+    const error = "network";
+    await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
+    return { id, status: "failed" as const, error };
+  }
+}
+
+const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range"];
+
+Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" }, origin);
+  if (!isAllowedOrigin(origin, origins)) return json(403, { error: "origin_not_allowed" }, origin);
+  if (!sql) return json(503, { error: "not_configured" }, origin);
+  const user = await userIdOf(req).catch(() => null);
+  if (!user) return json(401, { error: "unauthorized" }, origin);
+  const isAdmin = await sql`select 1 from public.admins where user_id = ${user}::uuid`;
+  if (!isAdmin.length) return json(403, { error: "forbidden" }, origin);
+
+  let b: Record<string, unknown>;
+  try {
+    b = await req.json();
+  } catch {
+    return json(400, { error: "invalid" }, origin);
+  }
+  const id = typeof b.requestId === "string" && UUID.test(b.requestId) ? b.requestId : null;
+  const key = typeof b.requestKey === "string" && UUID.test(b.requestKey) ? b.requestKey : null;
+  const message = typeof b.message === "string" ? b.message.slice(0, 5000) : "";
+  // 管理人がプレビューで直した文面（任意）
+  const edited = typeof b.subject === "string" && typeof b.body === "string" ? { subject: b.subject.slice(0, 300), body: b.body.slice(0, 10000) } : null;
+  const day = typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : null;
+  const start = typeof b.start === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.start) ? b.start : null;
+
+  try {
+    // 送り直し（失敗したメール）
+    if (b.action === "resend") {
+      const nid = typeof b.notificationId === "string" && UUID.test(b.notificationId) ? b.notificationId : null;
+      if (!nid) return json(400, { error: "invalid" }, origin);
+      const n = (await sql`select id, to_email, subject, body, status from public.email_notifications where id = ${nid}::uuid`)[0] as { id: string; to_email: string; subject: string; body: string; status: string } | undefined;
+      if (!n) return json(404, { error: "not_found" }, origin);
+      if (n.status === "sent") return json(200, { mail: { id: n.id, status: "sent" } }, origin);
+      return json(200, { mail: await deliver(n.id, n.to_email, { subject: n.subject, body: n.body }) }, origin);
+    }
+
+    if (!id) return json(400, { error: "invalid" }, origin);
+    const info = await requestInfo(id);
+    if (!info) return json(404, { error: "not_found" }, origin);
+
+    // 送る前の確認（データは変えない）
+    if (b.action === "preview") {
+      const kind = (["confirm", "reschedule", "message", "cancel"] as const).find((k) => k === b.kind) ?? "message";
+      let extra: { startsAt?: string; endsAt?: string; minutes?: number; message?: string } = { message };
+      if (kind === "confirm") {
+        if (!day || !start || !info.minutes) return json(400, { error: "invalid" }, origin);
+        const startsAt = new Date(`${day}T${start}:00+09:00`);
+        extra = { startsAt: startsAt.toISOString(), endsAt: new Date(startsAt.getTime() + info.minutes * 60000).toISOString(), minutes: info.minutes };
+      }
+      if (kind === "cancel") {
+        const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid`)[0] as { starts_at: Date; ends_at: Date } | undefined;
+        if (bk) extra = { ...extra, startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString() };
+      }
+      const mail = await compose(info, kind, extra);
+      return json(200, { to: info.email, ...mail, mailReady: Boolean(resendKey && lessonFrom) }, origin);
+    }
+
+    if (!key) return json(400, { error: "invalid" }, origin);
+
+    if (b.action === "confirm") {
+      if (!day || !start) return json(400, { error: "invalid" }, origin);
+      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { starts_at: string; ends_at: string; minutes?: number; amount?: number } }).r;
+      const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60 }));
+      return json(200, { booking: r, mail: await recordAndSend(key, user, info, "confirm", mail) }, origin);
+    }
+    if (b.action === "reschedule") {
+      await sql`select private.lesson_reschedule(${id}::uuid, ${user}::uuid)`;
+      const mail = edited ?? (await compose(info, "reschedule", {}));
+      return json(200, { mail: await recordAndSend(key, user, info, "reschedule", mail) }, origin);
+    }
+    if (b.action === "message") {
+      if (!message.trim() && !edited) return json(400, { error: "invalid" }, origin);
+      const mail = edited ?? (await compose(info, "message", { message }));
+      return json(200, { mail: await recordAndSend(key, user, info, "message", mail) }, origin);
+    }
+    if (b.action === "cancel") {
+      const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { starts_at: Date; ends_at: Date } | undefined;
+      await sql`select private.lesson_cancel(${id}::uuid, ${user}::uuid)`;
+      // 確定していた予約だけ、取り消しのメールを送る
+      if (!bk) return json(200, { mail: null }, origin);
+      const mail = edited ?? (await compose(info, "cancel", { startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString(), message }));
+      return json(200, { mail: await recordAndSend(key, user, info, "cancel", mail) }, origin);
+    }
+    return json(400, { error: "invalid" }, origin);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
+    const known = ERRORS.find((k) => msg.includes(k));
+    if (known) return json(known === "not_admin" ? 403 : known === "not_found" ? 404 : 409, { error: known }, origin);
+    console.error("lesson-admin failed", msg);
+    return json(500, { error: "server_error" }, origin);
+  }
+});

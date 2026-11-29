@@ -1,6 +1,7 @@
 // デモ用のリポジトリ（ブラウザのメモリ内だけで動く。再読み込みで元に戻る）。
 // メール送信・外部サービスへの接続は一切しない。返信は status: "not_connected" で記録する
 
+import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import type { AdminRepository, InquiryPatch } from "../repository";
 import type { CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
@@ -63,6 +64,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
 
   return {
     kind: "demo",
+    lessons: createDemoLessonRepo(),
 
     listPrices: () => wait([...prices].sort((a, b) => a.service.localeCompare(b.service) || a.item.localeCompare(b.item) || b.effectiveFrom.localeCompare(a.effectiveFrom))),
     async addPrice(p) {

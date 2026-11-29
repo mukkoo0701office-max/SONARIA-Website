@@ -33,6 +33,8 @@ jobs:
       # 任意: 管理人への通知メール（両方そろったときだけ関数に登録する）
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       ADMIN_NOTIFY_EMAIL: ${{ secrets.ADMIN_NOTIFY_EMAIL }}
+      # 生徒へのメールの送信元（例: SONARIA <lesson@認証済みのドメイン>）。公開してよい値なので Variables
+      LESSON_MAIL_FROM: ${{ vars.LESSON_MAIL_FROM }}
       # 任意: カード決済（Stripe）。テストの鍵（sk_test_…）だけを使う。本番の鍵は関数が拒否する（運営者の承認後に STRIPE_ALLOW_LIVE で解除）
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
@@ -79,6 +81,12 @@ jobs:
         run: |
           Y=""; supabase secrets set --help 2>&1 | grep -q -- '--yes' && Y=--yes
           supabase secrets set --project-ref "$PROJECT_REF" $Y "ALLOWED_ORIGINS=$ALLOWED_ORIGINS" "RATE_LIMIT_PER_HOUR=10"
+          if [ -n "$LESSON_MAIL_FROM" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "LESSON_MAIL_FROM=$LESSON_MAIL_FROM"
+            echo "生徒へのメールの送信元: 設定しました"
+          else
+            echo "::warning::生徒へのメールの送信元（Variables の LESSON_MAIL_FROM）が未登録です。予約の確定・再調整のメールは送られません（管理画面に「失敗（未設定）」と出ます）"
+          fi
           if [ -n "$RESEND_API_KEY" ] && [ -n "$ADMIN_NOTIFY_EMAIL" ]; then
             supabase secrets set --project-ref "$PROJECT_REF" $Y "RESEND_API_KEY=$RESEND_API_KEY" "ADMIN_NOTIFY_EMAIL=$ADMIN_NOTIFY_EMAIL"
             echo "通知メール: 設定しました"
@@ -122,6 +130,8 @@ jobs:
           supabase functions deploy admin-checkout --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy stripe-webhook --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy payment-config --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |

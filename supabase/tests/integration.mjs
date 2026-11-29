@@ -709,6 +709,140 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await r.json()).error, "live_key_blocked");
   });
 
+  // ── レッスン予約・生徒管理（2026-11-29）──────────────────────────
+  const lessonPost = (body, { key = crypto.randomUUID(), ip = "198.51.100.200" } = {}) =>
+    fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, "Idempotency-Key": key, Origin: ORIGIN, "X-Forwarded-For": ip }, body: JSON.stringify(body) });
+  const lessonAdmin = async (body, email = "admin@example.com", pass = "admin-pass-123456") =>
+    fetch(`${API_URL}/functions/v1/lesson-admin`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}` }, body: JSON.stringify(body) });
+  const jstDay = (n) => new Date(Date.now() + 9 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
+  const reqCount = () => Number(psql("select count(*) from public.lesson_requests"));
+  let studentId = null;
+
+  await check("レッスン: 新規登録は承認待ちで保存。必須の検査・二重送信は 1 件", async () => {
+    assert.equal((await lessonPost({ action: "register", name: "", email: "x", phone: "1", instrument: "violin", consent: true })).status, 400);
+    const key = crypto.randomUUID();
+    const body = { action: "register", locale: "ja", name: "山田　瑛子", email: "eiko@example.com", phone: "090-1234-5678", instrument: "violin", note: "初めてです", consent: true };
+    assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
+    assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
+    assert.equal(psql("select count(*) from public.students where email = 'eiko@example.com'"), "1");
+    const row = JSON.parse(psql("select json_build_object('s', status, 'no', student_no, 'k', name_key, 'd', phone_digits)::text from public.students where email = 'eiko@example.com'"));
+    assert.deepEqual(row, { s: "pending", no: null, k: "山田瑛子", d: "09012345678" });
+    studentId = psql("select id from public.students where email = 'eiko@example.com'");
+  });
+
+  await check("レッスン: 承認前は照合しない（未照合・カレンダーに入れない）。応答は同じ", async () => {
+    const r = await lessonPost({ action: "request", locale: "ja", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(3), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.202" });
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { status: "accepted" });
+    assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "unmatched");
+    assert.equal(psql("select count(*) from public.calendar_events e join public.lesson_requests r on r.id = e.request_id where r.status = 'unmatched'"), "0");
+  });
+
+  await check("レッスン: 承認で生徒番号 ST-0001 と契約 第1版。管理人以外は承認できない", async () => {
+    const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    const args = { p_student: studentId, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 500, p_discount_reason: "紹介", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.notEqual((await someone("rpc/admin_lesson_approve_student", { method: "POST", body: JSON.stringify(args) })).status, 200);
+    const r = await rpc("admin_lesson_approve_student", args);
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.equal((await r.json()).student_no, "ST-0001");
+    assert.equal(psql(`select count(*) from public.lesson_contracts where student_id = '${studentId}' and superseded_at is null and version = 1`), "1");
+  });
+
+  let reqId = null;
+  await check("レッスン: 氏名（空白・全角の違いを吸収）＋下 4 桁で照合 → 回答待ち・希望日ごとに【希望】の予定", async () => {
+    const before = reqCount();
+    const r = await lessonPost({ action: "request", locale: "ja", name: "山田 瑛子", digits: "５６７８", candidates: [{ day: jstDay(2), from: "10:00", to: "20:00" }, { day: jstDay(5), from: "12:00", to: "18:00" }, { day: jstDay(7), from: "14:00", to: "20:00" }] }, { ip: "198.51.100.203" });
+    assert.deepEqual(await r.json(), { status: "accepted" });
+    assert.equal(reqCount(), before + 1);
+    const row = JSON.parse(psql("select json_build_object('s', status, 'sid', student_id, 'id', id)::text from public.lesson_requests order by created_at desc limit 1"));
+    assert.equal(row.s, "pending");
+    assert.equal(row.sid, studentId);
+    reqId = row.id;
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'tentative' and desired = 'present' and summary = '【希望】山田　瑛子｜レッスン'`), "3");
+  });
+
+  await check("レッスン: 中 4 桁でも照合。違う 4 桁は未照合（応答は同じ）", async () => {
+    await lessonPost({ action: "request", name: "山田瑛子", digits: "1234", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.204" });
+    assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "pending");
+    const r = await lessonPost({ action: "request", name: "山田瑛子", digits: "0000", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.205" });
+    assert.deepEqual(await r.json(), { status: "accepted" });
+    assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "unmatched");
+  });
+
+  await check("レッスン: 希望日は 1〜5 件・過去と 60 日より先・時間の逆転は拒否", async () => {
+    const six = Array.from({ length: 6 }, (_, i) => ({ day: jstDay(i + 1), from: "10:00", to: "20:00" }));
+    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: six }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(-1), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(61), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(3), from: "18:00", to: "10:00" }] }, { ip: "198.51.100.206" })).status, 400);
+  });
+
+  await check("レッスン: 公開の API から生徒・申請を読めない（anon）", async () => {
+    for (const t of ["students", "lesson_requests", "lesson_contracts", "email_notifications", "calendar_events"]) {
+      const r = await fetch(`${API_URL}/rest/v1/${t}?select=*`, { headers: { apikey: ANON_KEY } });
+      const body = await r.text();
+      assert.ok(r.status !== 200 || body === "[]", `${t}: ${body.slice(0, 60)}`);
+    }
+  });
+
+  await check("レッスン: 確定は希望時間帯の中だけ。確定で仮の予定は消し、確定の予定 1 件・予約済み金額（単価−割引）", async () => {
+    assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "17:30" })).status, 409); // 12:00〜18:00 に 60 分が収まらない
+    assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "13:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
+    const pv = await (await lessonAdmin({ action: "preview", requestId: reqId, kind: "confirm", day: jstDay(5), start: "13:00" })).json();
+    assert.equal(pv.subject, "【SONARIA】レッスン日時確定のお知らせ");
+    assert.match(pv.body, /山田　瑛子 様/);
+    assert.match(pv.body, /13:00〜14:00/);
+    assert.match(pv.body, /ヴァイオリンレッスン（60分）/);
+    assert.equal(pv.mailReady, false);
+    const key = crypto.randomUUID();
+    const r = await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: key, day: jstDay(5), start: "13:00" });
+    assert.equal(r.status, 200, await r.clone().text());
+    const j = await r.json();
+    assert.equal(j.mail.status, "failed"); // 送信元が未設定（CI）。操作は実行され、文面は履歴に残る
+    assert.match(j.mail.error, /not_configured/);
+    // 同じ操作の送り直し: 予約もメールも増えない
+    assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: key, day: jstDay(5), start: "13:00" })).status, 200);
+    assert.equal(psql(`select count(*) from public.lesson_bookings where request_id = '${reqId}'`), "1");
+    assert.equal(psql(`select count(*) from public.email_notifications where request_id = '${reqId}'`), "1");
+    assert.equal(psql(`select booked_amount from public.lesson_bookings where request_id = '${reqId}'`), "5500");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'tentative' and desired = 'present'`), "0");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'confirmed' and desired = 'present' and summary = '【確定】山田　瑛子｜ヴァイオリンレッスン'`), "1");
+    assert.equal(psql(`select status from public.lesson_requests where id = '${reqId}'`), "confirmed");
+  });
+
+  await check("レッスン: 再調整 → 仮の予定を消す・申し直しは元の申請につながる", async () => {
+    const r2 = psql("select id from public.lesson_requests where status = 'pending' order by created_at desc limit 1");
+    const res = await lessonAdmin({ action: "reschedule", requestId: r2, requestKey: crypto.randomUUID() });
+    assert.equal(res.status, 200, await res.clone().text());
+    assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "reschedule");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r2}' and desired = 'present'`), "0");
+    assert.equal(psql(`select subject from public.email_notifications where request_id = '${r2}'`), "【SONARIA】レッスン日程の再調整について");
+    await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(12), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.207" });
+    assert.equal(psql("select parent_request_id from public.lesson_requests order by created_at desc limit 1"), r2);
+    assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "closed");
+  });
+
+  await check("レッスン: 月額の契約は予約ごとに金額を計上しない・契約の変更は新しい版（履歴が残る）", async () => {
+    const r = await rpc("admin_lesson_save_contract", { p_student: studentId, p_plan: "monthly", p_unit_price: null, p_monthly_fee: 20000, p_discount: 0, p_discount_reason: "", p_minutes: 45, p_monthly_count: 3, p_ticket_count: null, p_start: jstDay(0), p_note: "" });
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.equal(psql(`select count(*) from public.lesson_contracts where student_id = '${studentId}'`), "2");
+    assert.equal(psql(`select version from public.lesson_contracts where student_id = '${studentId}' and superseded_at is null`), "2");
+    const r3 = psql("select id from public.lesson_requests where status = 'pending' order by created_at desc limit 1");
+    const res = await lessonAdmin({ action: "confirm", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(12), start: "19:15" });
+    assert.equal(res.status, 200, await res.clone().text());
+    assert.equal(psql(`select booked_amount || '/' || extract(epoch from ends_at - starts_at)::int / 60 from public.lesson_bookings where request_id = '${r3}'`), "0/45");
+  });
+
+  await check("レッスン: 実施済み・取り消し（確定の予定を消す）", async () => {
+    assert.equal((await rpc("admin_lesson_mark_held", { p_request: reqId })).status, 200);
+    assert.equal(psql(`select status from public.lesson_bookings where request_id = '${reqId}'`), "held");
+    const r3 = psql("select id from public.lesson_requests where status = 'confirmed' order by created_at desc limit 1");
+    const res = await lessonAdmin({ action: "cancel", requestId: r3, requestKey: crypto.randomUUID() });
+    assert.equal(res.status, 200, await res.clone().text());
+    assert.equal(psql(`select status from public.lesson_bookings where request_id = '${r3}'`), "cancelled");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r3}' and desired = 'present'`), "0");
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

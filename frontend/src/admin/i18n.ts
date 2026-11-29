@@ -20,6 +20,8 @@ const ja = {
   nav: {
     dashboard: "ダッシュボード",
     inquiries: "お問い合わせ",
+    lessons: "レッスン予約",
+    students: "生徒管理",
     calendar: "カレンダー",
     teachers: "講師の承認",
     revenue: "収益",
@@ -688,7 +690,7 @@ export type AdminCopy = typeof ja;
 const en: AdminCopy = {
   brand: "SONARIA Admin",
   demoBanner: "Showing DEMO data. These are not real people, cases or revenue. External services (authentication, database, email, payments, analytics) are not connected.",
-  nav: { dashboard: "Dashboard", inquiries: "Inquiries", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", notifications: "Notifications" },
+  nav: { dashboard: "Dashboard", inquiries: "Inquiries", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", notifications: "Notifications" },
   logout: "Log out",
   langSwitch: "日本語",
   menu: "Menu",

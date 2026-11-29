@@ -1,0 +1,277 @@
+"use client";
+
+// 予約申請への回答: 希望日を強調したカレンダー → 日付を押して希望時間帯を確認 → 開始時刻を選ぶ → 確定／再調整／その他の連絡。
+// どの回答も、送る前にメールの文面を確認・修正できる。同じ操作の送り直しで予約・メールが重複しないよう操作 ID を付ける
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { startOptions, toMinutes } from "@/lib/lessons/rules";
+import { useAdmin, useAdminData } from "../AdminContext";
+import { adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
+import { lessonAdminCopy } from "./copy";
+import type { Booking, MailPreview } from "./types";
+
+type Action = "confirm" | "reschedule" | "message" | "cancel";
+const yen = (n: number | null | undefined) => (n == null ? "—" : `¥${n.toLocaleString("ja-JP")}`);
+const tokyoHm = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+const tokyoDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+const plusMin = (hm: string, m: number) => {
+  const x = toMinutes(hm) + m;
+  return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+};
+
+export default function LessonRequestDetailView() {
+  const id = useSearchParams()?.get("id") ?? "";
+  const { locale, repo } = useAdmin();
+  const c = lessonAdminCopy(locale);
+  const t = c.request;
+  const data = useAdminData((r) => r.lessons.getRequest(id), [id]);
+  const students = useAdminData((r) => r.lessons.listStudents());
+  const d = data.data;
+  const [day, setDay] = useState<string | null>(null);
+  const [start, setStart] = useState("");
+  const [message, setMessage] = useState("");
+  const [others, setOthers] = useState<(Booking & { studentName: string })[]>([]);
+  const [preview, setPreview] = useState<{ action: Action; mail: MailPreview } | null>(null);
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
+  const [opKey, setOpKey] = useState(() => crypto.randomUUID());
+  const [linkTo, setLinkTo] = useState("");
+  const minutes = d?.contract?.minutes ?? null;
+
+  // 希望日の範囲の確定予約（時間の重なりの確認用）
+  useEffect(() => {
+    if (!repo || !d || d.request.candidates.length === 0) return;
+    const days = d.request.candidates.map((x) => x.day).sort();
+    repo.lessons.listBookings(`${days[0]}T00:00:00+09:00`, `${days[days.length - 1]}T23:59:59+09:00`).then(setOthers, () => setOthers([]));
+  }, [repo, d]);
+
+  const cand = d?.request.candidates.find((x) => x.day === day) ?? null;
+  const starts = cand && minutes ? startOptions(cand.from, cand.to, minutes) : [];
+  const overlaps = useMemo(() => {
+    if (!day || !start || !minutes) return [];
+    const s = new Date(`${day}T${start}:00+09:00`).getTime();
+    const e = s + minutes * 60000;
+    return others.filter((b) => b.requestId !== id && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
+  }, [day, start, minutes, others, id]);
+
+  async function openPreview(action: Action) {
+    if (!repo || !d) return;
+    setFlash(null);
+    try {
+      const mail = await repo.lessons.preview(d.request.id, action, { day: day ?? undefined, start: start || undefined, message });
+      setSubject(mail.subject);
+      setBody(mail.body);
+      setPreview({ action, mail });
+    } catch {
+      setFlash({ ok: false, text: t.errors.generic });
+    }
+  }
+
+  async function send() {
+    if (!repo || !d || !preview) return;
+    setBusy(true);
+    try {
+      const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body });
+      const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : t.mailFailed(r.mail.error ?? "");
+      setFlash({ ok: true, text: `${t.done[preview.action]}${mailText ? ` ／ ${mailText}` : ""}` });
+      setPreview(null);
+      setOpKey(crypto.randomUUID());
+      data.reload();
+    } catch (e) {
+      const m = e instanceof Error ? e.message : "";
+      const k = Object.keys(t.errors).find((x) => m.includes(x));
+      setFlash({ ok: false, text: t.errors[k ?? "generic"] });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // カレンダー（希望日のある月。希望日は紺、確定済みの予約がある日は印）
+  const months = useMemo(() => {
+    const set = new Set((d?.request.candidates ?? []).map((x) => x.day.slice(0, 7)));
+    return [...set].sort();
+  }, [d]);
+  const bookedDays = new Set(others.map((b) => tokyoDay(b.startsAt)));
+
+  return (
+    <div className="grid gap-4">
+      <Link href={adminRoutes.lessons} className="text-[13px] text-navy underline">← {t.back}</Link>
+      <LoadState status={data.status} onRetry={data.reload}>
+        {d && (
+          <>
+            <PageTitle title={`${d.request.requestNo}`} actions={<Badge tone={d.request.status === "pending" ? "warn" : d.request.status === "confirmed" ? "good" : d.request.status === "unmatched" ? "danger" : "neutral"}>{c.requestStatus[d.request.status]}</Badge>} />
+            {flash && <p role={flash.ok ? "status" : "alert"} className={`rounded-control border px-3 py-2 text-[13px] ${flash.ok ? "border-[#9fd9a9] bg-[#eefaf0]" : "border-[#e0a0a0] bg-[#fdeeee]"}`}>{flash.text}</p>}
+
+            {d.request.status === "unmatched" && (
+              <Card title={t.unmatchedTitle}>
+                <p className="text-[13px]">{t.unmatchedHelp}</p>
+                <p className="mt-2 text-[14px] font-semibold">{t.entered(d.request.enteredName, d.request.enteredDigits)}</p>
+                <div className="mt-3 flex flex-wrap items-end gap-2">
+                  <Field label={t.pickStudent} htmlFor="link-student">
+                    <select id="link-student" value={linkTo} onChange={(e) => setLinkTo(e.target.value)} className={inputClass}>
+                      <option value="">—</option>
+                      {(students.data ?? []).filter((s) => s.status === "active").map((s) => <option key={s.id} value={s.id}>{s.studentNo} {s.fullName}（{s.phone}）</option>)}
+                    </select>
+                  </Field>
+                  <button type="button" disabled={!linkTo} className={buttonSecondary} onClick={async () => { await repo!.lessons.linkRequest(d.request.id, linkTo); data.reload(); }}>{t.link}</button>
+                </div>
+              </Card>
+            )}
+
+            {d.student && (
+              <Card title={t.student}>
+                <dl className="grid gap-1 text-[14px] sm:grid-cols-[140px_1fr]">
+                  <dt className="text-muted">{c.students.cols.name}</dt>
+                  <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>（{d.student.studentNo}）</dd>
+                  <dt className="text-muted">{c.student.email}</dt><dd className="break-all">{d.student.email}</dd>
+                  <dt className="text-muted">{t.plan}</dt>
+                  <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{t.noContract}</span>}</dd>
+                  <dt className="text-muted">{t.price}</dt>
+                  <dd>{d.contract ? (d.contract.plan === "monthly" ? `${c.contract.monthlyFee}: ${yen(d.contract.monthlyFee)}` : `${c.contract.unitPrice}: ${yen(d.contract.unitPrice)}${d.contract.discount ? ` −${yen(d.contract.discount)}` : ""}`) : "—"}</dd>
+                </dl>
+                {d.history.length > 0 && (
+                  <details className="mt-2 text-[13px]">
+                    <summary className="cursor-pointer">{t.history}（{d.history.length}）</summary>
+                    <ul className="mt-1 grid gap-0.5 tabular-nums">{d.history.map((b) => <li key={b.id}>{tokyoDay(b.startsAt)} {tokyoHm(b.startsAt)}〜{tokyoHm(b.endsAt)} — {b.status}</li>)}</ul>
+                  </details>
+                )}
+              </Card>
+            )}
+
+            <Card title={t.calendar}>
+              <p className="mb-3 text-[12px] text-muted">{t.pickDay}</p>
+              <div className="grid gap-4 md:grid-cols-2">
+                {months.map((ym) => <MonthGrid key={ym} ym={ym} locale={locale} candidates={d.request.candidates.map((x) => x.day)} booked={bookedDays} selected={day} onPick={(x) => { setDay(x); setStart(""); }} />)}
+              </div>
+              {cand && (
+                <div className="mt-4 grid gap-2 rounded-control border border-navy p-3">
+                  <p className="font-semibold">{t.range(cand.day, cand.from, cand.to)}</p>
+                  {minutes && starts.length > 0 ? (
+                    <div className="flex flex-wrap items-end gap-3">
+                      <Field label={t.start} htmlFor="start-time">
+                        <select id="start-time" value={start} onChange={(e) => setStart(e.target.value)} className={inputClass}>
+                          <option value="">—</option>
+                          {starts.map((x) => <option key={x} value={x}>{x}</option>)}
+                        </select>
+                      </Field>
+                      {start && <p className="pb-2 text-[14px] tabular-nums">{t.end(plusMin(start, minutes))}</p>}
+                    </div>
+                  ) : (
+                    <p className="text-[13px] font-bold">{minutes ? t.noStart : t.noContract}</p>
+                  )}
+                  {overlaps.map((b) => <p key={b.id} role="alert" className="text-[13px] font-bold">{t.overlap(`${b.studentName} ${tokyoHm(b.startsAt)}〜${tokyoHm(b.endsAt)}`)}</p>)}
+                </div>
+              )}
+              <ul className="mt-3 grid gap-1 text-[13px] tabular-nums">
+                {d.request.candidates.map((x) => <li key={x.day}><button type="button" className={`underline ${x.day === day ? "font-bold text-navy" : "text-navy"}`} onClick={() => { setDay(x.day); setStart(""); }}>{x.day}</button> {x.from}〜{x.to}</li>)}
+              </ul>
+            </Card>
+
+            {(d.request.status === "pending" || d.request.status === "confirmed" || d.request.status === "reschedule") && d.student && (
+              <Card>
+                <div className="flex flex-wrap gap-2">
+                  {d.request.status === "pending" && (
+                    <>
+                      <button type="button" disabled={!day || !start || !d.contract} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
+                      <button type="button" onClick={() => openPreview("reschedule")} className={buttonSecondary}>{t.reschedule}</button>
+                    </>
+                  )}
+                  {d.request.status === "confirmed" && d.booking?.status === "booked" && (
+                    <>
+                      <button type="button" onClick={async () => { await repo!.lessons.markHeld(d.request.id); setFlash({ ok: true, text: t.heldDone }); data.reload(); }} className={buttonPrimary}>{t.held}</button>
+                      <button type="button" onClick={() => openPreview("cancel")} className={buttonSecondary}>{t.cancel}</button>
+                    </>
+                  )}
+                </div>
+                <div className="mt-4 grid gap-2">
+                  <Field label={t.message} htmlFor="free-message">
+                    <textarea id="free-message" rows={3} maxLength={5000} placeholder={t.messagePlaceholder} value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass} />
+                  </Field>
+                  <button type="button" disabled={!message.trim()} onClick={() => openPreview("message")} className={`${buttonSecondary} justify-self-start`}>{t.messagePreview}</button>
+                </div>
+              </Card>
+            )}
+
+            <Card title={t.mails}>
+              {d.mails.length === 0 ? <p className="text-[13px] text-muted">{c.student.none}</p> : (
+                <ul className="grid gap-2 text-[13px]">
+                  {d.mails.map((m) => (
+                    <li key={m.id} className="rounded-control border border-line p-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold">{m.subject}</span>
+                        <Badge tone={m.status === "sent" ? "good" : m.status === "failed" ? "danger" : "neutral"}>{m.status}</Badge>
+                      </div>
+                      <p className="text-muted">{m.toEmail} ／ {m.createdAt.slice(0, 16).replace("T", " ")}{m.error ? ` ／ ${m.error}` : ""}</p>
+                      {m.status === "failed" && (
+                        <button type="button" className={`${buttonSecondary} mt-1 py-1`} onClick={async () => { const r = await repo!.lessons.resendMail(m.id); setFlash({ ok: r.mail?.status === "sent", text: r.mail?.status === "sent" ? t.mailSent : t.mailFailed(r.mail?.error ?? "") }); data.reload(); }}>{t.resend}</button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+
+            <Card title={t.calendarSync}>
+              <p className="mb-2 text-[12px] text-muted">{t.calendarPending}</p>
+              <ul className="grid gap-1 text-[13px] tabular-nums">
+                {d.calendar.map((e) => <li key={e.id}>{e.summary} — {tokyoDay(e.startsAt)} {tokyoHm(e.startsAt)}〜{tokyoHm(e.endsAt)} — {t.desired[e.desired]} ／ {t.sync[e.syncStatus]}{e.lastError ? ` ／ ${e.lastError}` : ""}</li>)}
+              </ul>
+            </Card>
+
+            <Modal open={!!preview} title={t.preview} onClose={() => setPreview(null)}>
+              {preview && (
+                <div className="grid gap-3">
+                  {!preview.mail.mailReady && <p role="note" className="rounded-control border border-navy bg-subtle px-3 py-2 text-[13px]">{t.mailNotReady}</p>}
+                  <p className="text-[13px]"><span className="text-muted">{t.to}:</span> {preview.mail.to}</p>
+                  <Field label={t.subject} htmlFor="mail-subject"><input id="mail-subject" value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass} /></Field>
+                  <Field label={t.body} htmlFor="mail-body"><textarea id="mail-body" rows={12} value={body} onChange={(e) => setBody(e.target.value)} className={`${inputClass} font-mono text-[13px]`} /></Field>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" disabled={busy} onClick={send} className={buttonPrimary}>{busy ? t.sending : t.send}</button>
+                    <button type="button" onClick={() => setPreview(null)} className={buttonSecondary}>{t.close}</button>
+                  </div>
+                </div>
+              )}
+            </Modal>
+          </>
+        )}
+      </LoadState>
+    </div>
+  );
+}
+
+function MonthGrid({ ym, locale, candidates, booked, selected, onPick }: { ym: string; locale: "ja" | "en"; candidates: string[]; booked: Set<string>; selected: string | null; onPick: (d: string) => void }) {
+  const [y, m] = ym.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const cells: (string | null)[] = [...Array.from({ length: first }, () => null), ...Array.from({ length: n }, (_, i) => `${ym}-${String(i + 1).padStart(2, "0")}`)];
+  const wd = locale === "ja" ? ["日", "月", "火", "水", "木", "金", "土"] : ["S", "M", "T", "W", "T", "F", "S"];
+  return (
+    <div>
+      <p className="mb-1 text-[13px] font-bold">{new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", year: "numeric", month: "long" }).format(new Date(Date.UTC(y, m - 1, 1)))}</p>
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted" aria-hidden="true">{wd.map((w, i) => <span key={i}>{w}</span>)}</div>
+      <div className="mt-1 grid grid-cols-7 gap-1">
+        {cells.map((day, i) => {
+          if (!day) return <span key={`e${i}`} />;
+          const isCand = candidates.includes(day);
+          const on = selected === day;
+          return (
+            <button
+              key={day}
+              type="button"
+              disabled={!isCand}
+              aria-pressed={isCand ? on : undefined}
+              onClick={() => onPick(day)}
+              className={`relative h-9 rounded-control text-[13px] tabular-nums ${on ? "bg-navy font-bold text-white ring-2 ring-navy ring-offset-2" : isCand ? "bg-[#dbe7f7] font-bold text-navy hover:brightness-95" : "text-muted"}`}
+            >
+              {Number(day.slice(8))}
+              {booked.has(day) && <span aria-hidden="true" className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#8a1c1c]" />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

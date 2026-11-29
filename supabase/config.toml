@@ -52,3 +52,11 @@ verify_jwt = false
 # お客さんのフォームに使える支払い方法を教える（公開・読み取りだけ）
 [functions.payment-config]
 verify_jwt = false
+
+# レッスン: 新規生徒の登録・予約申請（公開。照合の結果は返さない）
+[functions.lesson]
+verify_jwt = false
+
+# レッスン: 管理人の回答とメール（関数の中で管理人を確かめる）
+[functions.lesson-admin]
+verify_jwt = false

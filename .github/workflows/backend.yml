@@ -34,7 +34,7 @@ jobs:
           deno-version: v2.x
 
       - name: Type-check Edge Function
-        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts
+        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts supabase/functions/lesson/index.ts supabase/functions/lesson-admin/index.ts
 
       # 「latest」の解決は認証なしの GitHub API を使い、回数制限で失敗することがあるため、
       # 認証つきで最新版の番号を調べてから指定する
