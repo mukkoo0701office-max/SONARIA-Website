@@ -51,6 +51,8 @@ export const fr: Dictionary = {
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
     curatorPortrait: "Photo de Yuki Mukoyama, curateur du site",
     communityHeader: "Logo du Mukouyama String Ensemble avec des volutes d’instruments à cordes et des vagues",
+    homeCardScores: "Un archet de violon posé sur une partition sur du velours bleu",
+    homeCardTeachers: "Un piano à queue et des violons au mur dans une salle de cours lumineuse",
   },
   hero: {
     label: "À la une",

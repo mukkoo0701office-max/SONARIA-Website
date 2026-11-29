@@ -1,5 +1,7 @@
 "use client";
 
+import CardImage from "./CardImage";
+import { homeCardPhotos } from "@/data/images";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState } from "react";
@@ -113,7 +115,9 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
   const withCount = (label: string, n: number | undefined) => (locale === "ja" ? `${label}（${n ?? 0}）` : `${label} (${n ?? 0})`);
 
   return (
-    <div className="rounded-card border border-line bg-card p-5 sm:p-8">
+    <div className="overflow-hidden rounded-card border border-line bg-card lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
+      <CardImage photo={homeCardPhotos.scores} alt={dict.images.homeCardScores} />
+      <div className="p-5 sm:p-8">
       <p className="text-[12px] font-semibold tracking-wide text-muted">{t.kicker}</p>
       <h2 id="score-search-heading" className="mt-1 text-xl font-bold sm:text-2xl">
         {t.heading}
@@ -317,6 +321,7 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
         </div>
       )}
       <p className="mt-4 text-xs text-muted">{t.freeNote}</p>
+      </div>
     </div>
   );
 }

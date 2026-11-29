@@ -56,7 +56,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-button border border-line bg-card text-navy lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-button border border-line bg-card text-navy xl:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((prev) => !prev)}
@@ -73,8 +73,8 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
         </div>
       </div>
 
-      {/* PC: 横並びのナビ */}
-      <nav aria-label={dict.header.mainNavLabel} className="hidden border-t border-line lg:block">
+      {/* PC: 横並びのナビ（9 項目。欧州の言語では 1024px に収まらないため、1280px 以上で横並び・それ未満はメニューのボタン） */}
+      <nav aria-label={dict.header.mainNavLabel} className="hidden border-t border-line xl:block">
         <ul className="mx-auto flex max-w-wide items-stretch justify-between px-6">
           {headerNav.map((key) => (
             <li key={key}>
@@ -83,8 +83,8 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                 aria-current={isCurrent(key) ? "page" : undefined}
                 className={
                   isCurrent(key)
-                    ? "block border-b-2 border-navy px-2 py-3 text-[14px] font-semibold text-navy"
-                    : "block border-b-2 border-transparent px-2 py-3 text-[14px] text-ink hover:border-line"
+                    ? "block whitespace-nowrap border-b-2 border-navy px-1.5 py-3 text-[13px] font-semibold text-navy 2xl:px-2 2xl:text-[14px]"
+                    : "block whitespace-nowrap border-b-2 border-transparent px-1.5 py-3 text-[13px] text-ink hover:border-line 2xl:px-2 2xl:text-[14px]"
                 }
               >
                 {dict.pages[key]}
@@ -99,7 +99,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
         id={menuId}
         aria-label={dict.header.mainNavLabel}
         hidden={!open}
-        className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-card lg:hidden"
+        className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-card xl:hidden"
       >
         <ul className="mx-auto max-w-wide px-4 py-2">
           {headerNav.map((key) => (
