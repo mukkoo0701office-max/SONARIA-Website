@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.157 metadata re-audited; next K.158",
-    "note": "Existing queue item enriched; B&H score and Peters 4 parts are different editions; no PDF or rights approval; live deployment unverified."
+    "last_work": "K.158 metadata re-audited; next K.159",
+    "note": "Existing candidate enriched, no new duplicate; main and working catalog identity checked, live deployment unverified; rights and PDF quality pending."
   },
   "items": [
     {
@@ -10523,22 +10523,103 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP metadata confirms K.158, 3 movements, 2 violins/viola/cello, Breitkopf 1881 score #64125, Peters ca.1890 parts #01822, #01823, #01824, #01825, and NMA score #481961; PDF not inspected."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "IMSLP metadata for 3 movements, 2 violins/viola/cello, Breitkopf score and Peters four parts, plus alternative editions; PDF and Japan rights unverified"
         }
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "source_metadata_checked_not_pdf_verified",
-        "parts": "four_part_files_listed_not_opened",
+        "parts": "four_individual_parts_listed_pdf_unverified",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked; actual_site_inventory_unverified",
-        "rights": "unknown_japan_republication",
+        "duplication": "main_and_branch_catalog_work_identity_not_found; edition_asset_hash_unverified",
+        "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "For Claude: validate each part and score contains all three movements, compare Breitkopf score vs Peters parts for musical consistency; NMA scholarly version may have additional copyright issues in Japan. Existing SONARIA site inventory not located; not confirmed unpublished. No download or publish authorized.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64125",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel, Leipzig",
+        "editor": "Mozarts Werke Serie XIV editors (individual editor unconfirmed)",
+        "publication_date": "1881",
+        "scope": "Complete score listed, 7 pp, 3 movements; plate W.A.M.158",
+        "evidence": "IMSLP K.158 Scores metadata, not PDF inspection"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01822",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.158 individual part; completeness and movement coverage not page-verified",
+          "evidence": "IMSLP K.158 Parts listing; PDF not downloaded"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01823",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.158 individual part; completeness and movement coverage not page-verified",
+          "evidence": "IMSLP K.158 Parts listing; PDF not downloaded"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01824",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.158 individual part; completeness and movement coverage not page-verified",
+          "evidence": "IMSLP K.158 Parts listing; PDF not downloaded"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01825",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.158 individual part; completeness and movement coverage not page-verified",
+          "evidence": "IMSLP K.158 Parts listing; PDF not downloaded"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition full score and parts not identified",
+        "three-movement completeness and alignment of all four parts not checked",
+        "scan legibility and monochrome suitability unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.5_in_F_major%2C_K.158_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T20:23:00+09:00",
+          "imslp_file_ids": [
+            "64125",
+            "01785",
+            "972090",
+            "481961",
+            "01822",
+            "01823",
+            "01824",
+            "01825",
+            "53397",
+            "53398",
+            "53399",
+            "53400",
+            "53401"
+          ],
+          "finding": "IMSLP metadata: Breitkopf 1881 score #64125 (7 pp); alternative #01785; autograph #972090 (16 pp); NMA Bärenreiter 1966 #481961 (12 pp, rights unapproved); Peters ca.1890 Moser/Becker individual parts #01822–01825; Gory CC BY 3.0 typeset alternative score #53397 and parts #53398–53401 (license and editorial quality not validated). No PDFs accessed."
+        }
+      ]
     },
     {
       "id": "mozart-k159-breitkopf-peters",
@@ -19297,21 +19378,21 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T19:16:07+09:00",
+    "checked_at": "2026-11-29T20:23:00+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_k157_identity_matches": [],
     "working_ref": "coordination/gpt-claude-score-queue",
     "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_work_count": 156,
-    "working_k157_identity_matches": [],
+    "work_checked": "Mozart String Quartet No.5 K.158",
+    "work_identity_status": "No exact K.158 work identifier found in either catalog by work identity; no live-publication inference",
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "Preview URL inaccessible; NEXT_PUBLIC_SITE_URL defaults to empty; deployed catalog/detail/PDF checks incomplete",
-    "difference_status": "main and work branch catalogs differ; K.157 identity-text check finds no match, but full edition/PDF duplicate check and live site status unverified",
-    "rights_status": "unknown; no approval or publication",
+    "public_site_status": "preview inaccessible; canonical production URL unset in next.config.ts fallback; live details and PDF URLs not verified",
+    "difference_status": "main 203 vs branch 156; full edition/PDF hash comparison and Claude change diff not completed",
+    "rights_status": "unknown; no approval",
     "pdf_downloaded": false
   }
 }
