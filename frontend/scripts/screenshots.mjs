@@ -167,7 +167,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('form:has(#quick-score-q) button[type="submit"]').click();
   await page.waitForURL(/scores\/\?/);
   await page.waitForTimeout(500);
-  const fromHomeCount = Number(await page.locator('[aria-live="polite"] span').first().innerText());
+  // 「現在 n 作品を表示中（全 N 作品）」の n
+  const fromHomeCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
   check(`${vpName}: score quick search carries query`, decodeURIComponent(page.url()).includes("q=ベートーヴェン") && page.url().includes("fmt=string-quartet") && page.url().includes("players=4") && fromHomeCount === 9, `${page.url()} → ${fromHomeCount}`);
   await shot(page, `${vpName}-ja-scores-from-home`);
 
@@ -293,7 +294,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: back-to-top appears after scrolling`, await topBtn.isVisible());
     await shot(page, `${vpName}-ja-scores-back-to-top`, false);
     await topBtn.click();
-    await page.waitForTimeout(900);
+    await page.waitForFunction(() => window.scrollY < 5, null, { timeout: 4000 }).catch(() => {});
     check(`${vpName}: back-to-top scrolls to top`, (await page.evaluate(() => window.scrollY)) < 5, String(await page.evaluate(() => window.scrollY)));
   }
 
