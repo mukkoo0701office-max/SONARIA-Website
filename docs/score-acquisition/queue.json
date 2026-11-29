@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.172 metadata re-audited; next K.173",
-    "note": "Existing K.172 queue item enriched, no duplicate; public preview inaccessible, formal production URL not configured in main next.config.ts; main Work/Edition/ScoreAsset inventory full reconciliation not completed. No PDF/rights/publication action."
+    "last_work": "K.173 metadata re-audited; next K.387",
+    "note": "K.173 existing candidate updated; edition alternatives and parts identified. Main/branch catalogs exact K.173 string absent; production URL unset; live site unverified. No PDF download, rights approval, publication."
   },
   "items": [
     {
@@ -11497,15 +11497,134 @@
         "edition": "publisher_and_editor_metadata_checked_pdf_uninspected",
         "parts": "all_four_identifiers_listed_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_checked_site_inventory_unverified",
-        "rights": "unverified_japan_republication",
+        "duplication": "queue_existing_item_updated; main_and_branch_catalog_K173_not_found_by_exact_string; public_site_unverified",
+        "rights": "unverified_japan_and_overseas",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "Candidate only. NMA includes first version of last set (#481982); distinguish variant from primary score. Confirm SONARIA catalog duplication, page quality, all movements, editorial matching, rights in Japan and PDF checksums. Do not download or publish automatically.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64135",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editors (individual editor not identified)",
+        "publication_date": "1882",
+        "scope": "10-page complete score, plate W.A.M.173, metadata only",
+        "evidence": "IMSLP Scores #64135; monochrome conversion described; PDF uninspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01854",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate part; page content and movement completeness uninspected",
+          "evidence": "IMSLP Parts listing, ca.1890 plate 8285"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01855",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate part; page content and movement completeness uninspected",
+          "evidence": "IMSLP Parts listing, ca.1890 plate 8285"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01856",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate part; page content and movement completeness uninspected",
+          "evidence": "IMSLP Parts listing, ca.1890 plate 8285"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01857",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Separate part; page content and movement completeness uninspected",
+          "evidence": "IMSLP Parts listing, ca.1890 plate 8285"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition Breitkopf quartet parts not identified",
+        "PDF content/movement/legibility verification pending",
+        "edition alignment of Breitkopf score with Peters parts pending"
+      ],
+      "alternative_editions": [
+        {
+          "publisher": "Gory",
+          "editor": "Gory",
+          "license_label": "CC BY 3.0 (IMSLP metadata; republication not approved)",
+          "score_file_id": "53438",
+          "part_file_ids": {
+            "violin_1": "53439",
+            "violin_2": "53440",
+            "viola": "53441",
+            "cello": "53442"
+          },
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "quality": "unverified"
+        },
+        {
+          "publisher": "Collection Litolff",
+          "editor": "unknown",
+          "score_file_id": null,
+          "part_file_ids": {
+            "violin_1": "106497",
+            "violin_2": "106498",
+            "viola": "106499",
+            "cello": "106500"
+          },
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "quality": "unverified"
+        },
+        {
+          "publisher": "Bärenreiter",
+          "editor": "Karl Heinz Füssl; Wolfgang Plath; Wolfgang Rehm",
+          "publication_date": "1966",
+          "score_file_id": "481981",
+          "variant_file_id": "481982",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "rights": "unknown_for_SONARIA_republication"
+        }
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T04:18:36+09:00",
+          "imslp_file_id": "64135",
+          "finding": "Breitkopf 1882 W.A.M.173 complete score metadata; 10 pages; monochrome conversion indicated"
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T04:18:36+09:00",
+          "imslp_file_id": "01854,01855,01856,01857",
+          "finding": "Peters ca.1890 Moser/Becker four parts listed; separate edition"
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T04:18:36+09:00",
+          "imslp_file_id": "53438,53439,53440,53441,53442",
+          "finding": "Gory score and all four parts; CC BY 3.0 label, legal review pending"
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.13_in_D_minor%2C_K.173_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T04:18:36+09:00",
+          "imslp_file_id": "481981,481982",
+          "finding": "NMA score and alternate last movement; exclude from automated publication"
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no14-k387-breitkopf-1882",
@@ -19852,19 +19971,20 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T03:18:05+09:00",
-    "main_reference": "main (CLAUDE.md, docs/workflow.md, frontend/next.config.ts)",
-    "branch_reference": "coordination/gpt-claude-score-queue",
-    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview inferred from next.config.ts, not production URL)",
-    "public_site_status": "inaccessible_unverified",
-    "production_site_url_status": "not_determined_from_next_config_default_empty",
-    "main_catalog_status": "full_inventory_not_reconciled",
+    "checked_at": "2026-11-30T04:18:36+09:00",
+    "main_reference": "main frontend/src/data/scores/catalog.json sha 4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "branch_reference": "coordination/gpt-claude-score-queue catalog sha df20cbef1ccde3abdba50049318622dfdf6be761",
+    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview only, not confirmed production)",
+    "public_site_status": "not_verified_this_run",
+    "production_site_url_status": "not_determined; main next.config.ts NEXT_PUBLIC_SITE_URL default empty",
+    "main_catalog_status": "203 works, exact K.173 text absent; full work/edition/asset reconciliation incomplete",
+    "branch_catalog_status": "156 works, exact K.173 text absent; full reconciliation incomplete",
     "branch_queue_count": 196,
-    "work": "Mozart K.172",
+    "work": "Mozart K.173",
     "work_duplicate_queue": "existing_item_updated",
     "edition_duplicate_site": "unverified",
     "parts_and_pdf_publication": "unverified",
     "claude_changes": "not_attributable_without_complete_diff",
-    "note": "Public site and main are not treated as interchangeable; no claim of unlisted work."
+    "note": "Main and PR catalogs remain different. No live publication assertion."
   }
 }
