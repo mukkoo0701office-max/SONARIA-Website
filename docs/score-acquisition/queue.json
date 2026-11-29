@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.77 Nos.1–2 (Hob.III:81–82): two existing candidates metadata audited",
-    "note": "Next: incomplete Hob.III:83 and other remaining original quartets; do not classify arrangements as originals. Live site and full main catalog reconciliation not completed."
+    "last_work": "Op.103 Hob.III:83 existing unfinished quartet candidate audited; Pleyel monochrome parts listed",
+    "note": "Next check any remaining original Haydn quartets against catalogue; then violin sonatas. No claim of complete quartet oeuvre. Live site unavailable."
   },
   "items": [
     {
@@ -7814,10 +7814,68 @@
         "complete_score_and_parts_set": "unverified_for_surviving_two_movements"
       },
       "rights_status": "unknown",
-      "notes": "Do not call Op.103 complete four-movement work. A 'complete score and parts set' means all extant two movements, composer status 'unfinished'. Avoid creating or inventing other movements; don't use unapproved arrangement as original. Inspect mixed score/parts compatibility, page scans, rights before use.",
-      "updated_at": "2026-11-27",
+      "notes": "Do not call Op.103 complete four-movement work. A 'complete score and parts set' means all extant two movements, composer status 'unfinished'. Avoid creating or inventing other movements; don't use unapproved arrangement as original. Inspect mixed score/parts compatibility, page scans, rights before use. 2026-11-29: Alternative Pleyel monochrome four-part inventory identified; cover removed, not required. Edition consistency with Trautwein score unverified.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "106809",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+        "publisher": "Trautwein (Berlin)",
+        "editor": "unknown",
+        "publication_date": "circa 1840–1845",
+        "scope": "Both surviving movements only; 9 pages; alternate Heckel 1855 score #892439 (14 pages)",
+        "evidence": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "477851",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (Paris), monochrome conversion",
+          "editor": "unknown; engraver Charles-Nicholas Richomme",
+          "scope": "Op.103 two extant movements; PDF contents not inspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "477852",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (Paris), monochrome conversion",
+          "editor": "unknown; engraver Charles-Nicholas Richomme",
+          "scope": "Op.103 two extant movements; PDF contents not inspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "477853",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (Paris), monochrome conversion",
+          "editor": "unknown; engraver Charles-Nicholas Richomme",
+          "scope": "Op.103 two extant movements; PDF contents not inspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "477854",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+          "publisher": "I. Pleyel (Paris), monochrome conversion",
+          "editor": "unknown; engraver Charles-Nicholas Richomme",
+          "scope": "Op.103 two extant movements; PDF contents not inspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [],
+      "asset_audit_evidence": [
+        {
+          "checked_at": "2026-11-29T12:17:40+09:00",
+          "url": "https://imslp.org/wiki/String_Quartet_in_D_minor%2C_Hob.III%3A83_%28Haydn%2C_Joseph%29",
+          "summary": "IMSLP lists Trautwein score #106809, Heckel score #892439, Pleyel monochrome individual parts #477851–477854; Pleyel cover #476978 removed (do not use). Work is unfinished with two surviving movements. No PDFs downloaded or inspected."
+        }
+      ]
     },
     {
       "id": "haydn-op51-seven-last-words-quartet-version-edition-review",
@@ -18627,7 +18685,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-29T11:20:26+09:00",
+  "last_updated": "2026-11-29",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -18840,13 +18898,19 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T11:20:26+09:00",
+    "checked_at": "2026-11-29T12:17:40+09:00",
     "main_ref": "main",
+    "main_catalog_path": "frontend/src/data/scores/catalog.json",
+    "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_catalog_count": 203,
+    "work_checked": "Haydn Op.103 Hob.III:83",
+    "main_work_match_count": 0,
     "working_ref": "coordination/gpt-claude-score-queue",
+    "working_queue_blob_sha_before_update": "0305e97e40e79e6fe0e043f2eef925666837f932",
     "public_site_url": null,
-    "public_site_status": "not_verified",
-    "main_catalog_status": "not_fully_verified",
-    "difference_status": "unknown",
-    "notes": "Repository work-branch queue checked, PR #10 open verified. No authoritative production URL or full main Work/Edition/ScoreAsset catalog established in this run. No absence/publication inference; no rights change."
+    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
+    "public_site_status": "preview URL not accessible; canonical production URL not established",
+    "difference_status": "public site not reconciled; main catalog checked for Op.103 only, not all edition/PDF assets",
+    "notes": "No publication status inference, no rights change. Main catalog can differ from deployed site."
   }
 }
