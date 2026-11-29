@@ -9,7 +9,7 @@ import Chip from "@/components/ui/Chip";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { libraryPaths } from "@/data/scores/paths";
-import { genres, instruments, workPageLocale, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
+import { formationGroups, genres, instruments, workPageLocale, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
 import { tr, jaOrEn, localizedPath, type Locale } from "@/lib/i18n";
 import { countBy, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, type ScoreFilters } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
@@ -206,8 +206,17 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           </div>
         </div>
 
+        {/* 2026-11-29 運営者の要望で「種類 → 演奏人数 → 編成 → 作曲家」の順。選択肢の件数はほかの条件を適用した数（人数を選ぶと合う編成だけが残る） */}
         <div className="grid gap-4 lg:grid-cols-2">
-          {/* 2. 演奏人数 */}
+          {/* 2. 種類 */}
+          <ChipRow
+            legend={s.genre}
+            allLabel={s.all}
+            value={filters.genre}
+            options={genres.map((v) => ({ value: v, label: s.genreOptions[v], n: counts.genre.get(v) ?? 0 }))}
+            onChange={(v) => update({ genre: v as "all" | Genre })}
+          />
+          {/* 3. 演奏人数 */}
           <ChipRow
             legend={s.players}
             allLabel={s.all}
@@ -215,20 +224,35 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
             options={playerCounts.map((v) => ({ value: v, label: s.playersOptions[v], n: counts.players.get(v) ?? 0 }))}
             onChange={(v) => update({ players: v as PlayersFilter })}
           />
-          {/* 3. 譜面の種類 */}
-          <ChipRow
-            legend={s.sheet}
-            allLabel={s.all}
-            value={filters.sheet}
-            options={sheetKinds.map((v) => ({ value: v, label: s.sheetOptions[v], n: counts.sheet.get(v) ?? 0 }))}
-            onChange={(v) => update({ sheet: v as SheetFilter })}
-          />
         </div>
 
-        {/* 4. 楽器・編成・種類（コンパクトに 1 行。スマホは 2 列） */}
+        {/* 4. 編成（まとまりごとの選択肢）・楽器・譜面の種類（コンパクトに 1 行。スマホは 2 列） */}
         <fieldset className="min-w-0">
           <legend className="mb-[7px] text-[13px] font-semibold">{t.narrow}</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="col-span-2 min-w-0 sm:col-span-1">
+              <label htmlFor="quick-score-fmt" className="sr-only">
+                {s.formation}
+              </label>
+              <select id="quick-score-fmt" value={filters.fmt} onChange={(e) => update({ fmt: e.target.value as "all" | Formation })} className={selectClass}>
+                <option value="all">
+                  {s.formation}: {s.all}
+                </option>
+                {formationGroups.map((g) => {
+                  const items = g.items.filter((v) => formations.includes(v) && ((counts.fmt.get(v) ?? 0) > 0 || v === filters.fmt));
+                  if (!items.length) return null;
+                  return (
+                    <optgroup key={g.key} label={s.formationGroups[g.key]}>
+                      {items.map((v) => (
+                        <option key={v} value={v}>
+                          {withCount(s.formationOptions[v], counts.fmt.get(v))}
+                        </option>
+                      ))}
+                    </optgroup>
+                  );
+                })}
+              </select>
+            </div>
             <div className="min-w-0">
               <label htmlFor="quick-score-inst" className="sr-only">
                 {s.instrument}
@@ -247,35 +271,18 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
               </select>
             </div>
             <div className="min-w-0">
-              <label htmlFor="quick-score-genre" className="sr-only">
-                {s.genre}
+              <label htmlFor="quick-score-sheet" className="sr-only">
+                {s.sheet}
               </label>
-              <select id="quick-score-genre" value={filters.genre} onChange={(e) => update({ genre: e.target.value as "all" | Genre })} className={selectClass}>
+              <select id="quick-score-sheet" value={filters.sheet} onChange={(e) => update({ sheet: e.target.value as SheetFilter })} className={selectClass}>
                 <option value="all">
-                  {s.genre}: {s.all}
+                  {s.sheet}: {s.all}
                 </option>
-                {genres
-                  .filter((v) => (counts.genre.get(v) ?? 0) > 0 || v === filters.genre)
+                {sheetKinds
+                  .filter((v) => (counts.sheet.get(v) ?? 0) > 0 || v === filters.sheet)
                   .map((v) => (
                     <option key={v} value={v}>
-                      {withCount(s.genreOptions[v], counts.genre.get(v))}
-                    </option>
-                  ))}
-              </select>
-            </div>
-            <div className="col-span-2 min-w-0 sm:col-span-1">
-              <label htmlFor="quick-score-fmt" className="sr-only">
-                {s.formation}
-              </label>
-              <select id="quick-score-fmt" value={filters.fmt} onChange={(e) => update({ fmt: e.target.value as "all" | Formation })} className={selectClass}>
-                <option value="all">
-                  {s.formation}: {s.all}
-                </option>
-                {formations
-                  .filter((v) => (counts.fmt.get(v) ?? 0) > 0 || v === filters.fmt)
-                  .map((v) => (
-                    <option key={v} value={v}>
-                      {withCount(s.formationOptions[v], counts.fmt.get(v))}
+                      {withCount(s.sheetOptions[v], counts.sheet.get(v))}
                     </option>
                   ))}
               </select>

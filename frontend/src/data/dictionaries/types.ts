@@ -45,6 +45,7 @@ export type Dictionary = {
     learnMore: string;
     externalSite: string;
     backToHome: string;
+    backToTop: string;
   };
   // ページ名（ナビ・パンくず・フッターで共通）
   pages: Record<PageKey, string>;
@@ -136,6 +137,16 @@ export type Dictionary = {
     instrumentOptions: Record<ScoreInstrument, string>;
     formation: string;
     formationOptions: Record<Formation, string>;
+    /** 編成のまとまり（弦楽器だけ／ピアノと／管弦楽・その他） */
+    formationGroups: Record<"strings" | "piano" | "orchestra", string>;
+    /** 件数の表示。total は収録作品の総数（実データから） */
+    showing: (n: number, total: number) => string;
+    allCount: (total: number) => string;
+    keywordChip: (q: string) => string;
+    emptyTitle: string;
+    emptyBody: string;
+    showAll: string;
+    advancedActive: (n: number) => string;
     genre: string;
     genreOptions: Record<ScoreGenre, string>;
     players: string; // 演奏人数

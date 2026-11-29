@@ -114,13 +114,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      <section className="my-6">
-        <h1 className="mb-1.5 text-2xl font-bold">{t.headline}</h1>
-        <p className="text-xs text-muted">{t.lead}</p>
-      </section>
-
-      {/* 講師登録の案内は検索のすぐ近くに置く（PR #24 §2） */}
-      <div className="mb-4">
+      {/* 見出し（h1）はページ側の PageHero が出す。講師登録の案内は検索のすぐ近くに置く（PR #24 §2） */}
+      <div className="my-4">
         <TeacherRegisterCta locale={locale} compact />
       </div>
 

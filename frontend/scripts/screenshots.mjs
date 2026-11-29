@@ -250,11 +250,78 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();
   await page.waitForTimeout(300);
   const facetUrl = page.url();
-  const facetCount = Number(await page.locator('[aria-live="polite"] span').first().innerText());
+  const facetText = await page.locator("#score-result-count").innerText();
+  const facetCount = Number((facetText.match(/(\d+)/) ?? [])[1]);
   check(`${vpName}: score facets (viola × string quartet)`, facetUrl.includes("inst=viola") && facetUrl.includes("fmt=string-quartet") && facetCount > 0, `${facetUrl} → ${facetCount}`);
   const scoresOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${vpName}: scores page has no horizontal overflow`, scoresOverflow <= 0, String(scoresOverflow));
   await shot(page, `${vpName}-ja-scores-facets`, false);
+
+  // 2026-11-29: 件数の表示（総数の併記）・選択中の条件の個別解除・人数と編成の連動・0 件の案内・全件へ戻る・先頭へ戻る
+  {
+    await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+    const initial = await page.locator("#score-result-count").innerText();
+    const all = Number((initial.match(/全\s*(\d+)/) ?? [])[1]);
+    check(`${vpName}: scores initial shows all works`, all > 100 && !initial.includes("表示中"), initial);
+    await page.locator('fieldset:has(legend:has-text("演奏人数")) button', { hasText: "4人" }).first().click();
+    await page.waitForTimeout(200);
+    const fmtLabels = await page.locator('fieldset:has(legend:has-text("編成")) button').allInnerTexts();
+    check(`${vpName}: players=4 leaves only 4-player formations`, fmtLabels.some((l) => l.includes("弦楽四重奏")) && !fmtLabels.some((l) => l.includes("ヴァイオリンとピアノ")), fmtLabels.join(" / "));
+    const four = await page.locator("#score-result-count").innerText();
+    check(`${vpName}: filtered count states total`, new RegExp(`現在\\s*\\d+\\s*作品を表示中（全\\s*${all}\\s*作品）`).test(four), four);
+    await page.locator('fieldset:has(legend:has-text("種類")) button', { hasText: "室内楽曲" }).first().click();
+    await page.waitForTimeout(200);
+    const chips = await page.locator('[role="group"] button').count();
+    check(`${vpName}: active filters listed (2)`, chips === 2, String(chips));
+    await shot(page, `${vpName}-ja-scores-active-filters`, false);
+    await page.locator('[role="group"] button').first().click(); // 1 つだけ外す
+    await page.waitForTimeout(200);
+    check(`${vpName}: removing one filter keeps the other`, (await page.locator('[role="group"] button').count()) === 1 && page.url().includes("players=4") !== page.url().includes("genre=chamber"), page.url());
+    await page.locator('input[type="search"]').first().fill("zzzzzzzz");
+    await page.waitForTimeout(300);
+    const emptyVisible = await page.locator("text=条件に一致する楽譜がありません。").isVisible();
+    check(`${vpName}: zero results guidance`, emptyVisible);
+    await shot(page, `${vpName}-ja-scores-empty`, false);
+    await page.locator("button", { hasText: "すべての楽譜を表示" }).click();
+    await page.waitForTimeout(300);
+    const back = await page.locator("#score-result-count").innerText();
+    check(`${vpName}: show all resets to all works`, back.includes(`全 ${all} 作品`) && !back.includes("表示中") && !page.url().includes("?"), `${back} ${page.url()}`);
+    // 先頭へ戻るボタン: 下までスクロールすると出て、押すと先頭へ
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(300);
+    const topBtn = page.locator('button[aria-label="ページの先頭へ戻る"]');
+    check(`${vpName}: back-to-top appears after scrolling`, await topBtn.isVisible());
+    await shot(page, `${vpName}-ja-scores-back-to-top`, false);
+    await topBtn.click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: back-to-top scrolls to top`, (await page.evaluate(() => window.scrollY)) < 5, String(await page.evaluate(() => window.scrollY)));
+  }
+
+  // 上部メニューの全ページの見出しの寸法（ホーム以外）。画像の高さ・タイトルの文字の大きさ・本文の幅がそろっているか
+  {
+    const rows = [];
+    for (const path of ["scores", "teachers", "bowing", "lessons", "recording", "performance", "community", "profile"]) {
+      for (const lang of ["ja", "en"]) {
+        await page.goto(`${base}/${lang}/${path}/`, { waitUntil: "networkidle" });
+        const m = await page.evaluate(() => {
+          const h1 = document.querySelector("main h1");
+          const img = document.querySelector("main img");
+          const card = img?.closest("div.rounded-card, article.rounded-card") ?? img;
+          const r = (el) => (el ? el.getBoundingClientRect() : null);
+          return { h1: h1 ? getComputedStyle(h1).fontSize : null, imgH: Math.round(r(img)?.height ?? -1), cardW: Math.round(r(card)?.width ?? -1), top: Math.round((r(card)?.top ?? -1) + window.scrollY) };
+        });
+        rows.push({ page: `${lang}/${path}`, ...m });
+        if (lang === "ja") await shot(page, `${vpName}-nav-${path}`, false);
+      }
+    }
+    console.log(`${vpName} header metrics:\n` + rows.map((r) => `  ${r.page.padEnd(16)} h1=${r.h1} imgH=${r.imgH} cardW=${r.cardW} top=${r.top}`).join("\n"));
+    const std = rows.filter((r) => !r.page.endsWith("/community")); // 弦楽コミュニティは文字入りのバナーのため高さが違う（意図した例外）
+    const same = (k) => new Set(std.map((r) => r[k])).size === 1;
+    check(`${vpName}: page title size is the same on all nav pages`, same("h1"), JSON.stringify([...new Set(std.map((r) => r.h1))]));
+    check(`${vpName}: header image height is the same on all nav pages`, same("imgH"), JSON.stringify([...new Set(std.map((r) => r.imgH))]));
+    check(`${vpName}: header width is the same on all nav pages`, same("cardW"), JSON.stringify([...new Set(std.map((r) => r.cardW))]));
+    check(`${vpName}: header top spacing is the same on all nav pages`, same("top"), JSON.stringify([...new Set(std.map((r) => r.top))]));
+  }
 
   // 楽譜ライブラリ（カタログの作品ページ・作曲家ページ）
   for (const [path, name] of [["ja/scores/beethoven-violin-sonata-5", "ja-work"], ["ja/scores/tchaikovsky-serenade-for-strings", "ja-work-strings"], ["ja/composers/beethoven", "ja-composer"], ["ja/composers", "ja-composers"], ["ja/scores/category/string-quartet", "ja-category"], ["ja/scores/haydn-string-quartets-op20", "ja-work-haydn-op20"]]) {

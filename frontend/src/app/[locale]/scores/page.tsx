@@ -8,7 +8,7 @@ import { works as demoWorks } from "@/data/works";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { siteImages } from "@/data/images";
-import { withBasePath } from "@/lib/paths";
+import PageHero from "@/components/layout/PageHero";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,22 +28,13 @@ const isDemoData = workSummaries.length === 0 || isSampleCatalog;
 export default async function ScoresPage({ params }: Props) {
   const { locale } = await params;
   const img = siteImages.scores;
-  const alt = getDictionary(locale as Locale).images.alt.scores;
+  const dict = getDictionary(locale as Locale);
+  const alt = dict.images.alt.scores;
+  const t = dict.scores;
   return (
     <>
-    {/* 見出し画像: トップのスライド「楽譜を探す」と同じ写真。大きさは他の下層ページと同じ（PC 6:1・スマホ 3:1、幅は wide） */}
-    <Container width="wide" className="pt-8 lg:pt-12">
-      {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-      <img
-        src={withBasePath(img.src)}
-        width={img.width}
-        height={img.height}
-        alt={alt}
-        decoding="async"
-        style={img.focus ? { objectPosition: img.focus } : undefined}
-        className="aspect-[3/1] w-full rounded-card border border-line object-cover sm:aspect-[6/1]"
-      />
-    </Container>
+    {/* 見出し: トップのスライド「楽譜を探す」と同じ写真。寸法は他の下層ページと共通（PageHero） */}
+    <PageHero image={img} alt={alt} title={t.headline} lead={t.subtitle} />
     <Container className="pb-12">
       <ScoreSearch locale={locale as Locale} works={searchWorks} isDemoData={isDemoData} />
       <LibraryBrowse locale={locale as Locale} />
