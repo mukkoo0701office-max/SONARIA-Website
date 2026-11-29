@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Haydn",
     "stage": "string_quartet",
-    "last_work": "Op.71 Nos.1–3: shared Eulenburg score and Hummel/Pleyel four-part inventories audited",
-    "note": "Next Op.74; Op.64 Pleyel individual IDs and Op.71 PDF page boundaries remain unverified."
+    "last_work": "Op.74 Nos.1–3: existing candidates audited with explicit full score and four-part inventory",
+    "note": "Next Op.76; Op.74 Litolff cello #106775 incomplete; Op.64 Pleyel file IDs and Op.74 page boundaries still unverified."
   },
   "items": [
     {
@@ -6384,9 +6384,71 @@
       },
       "rights_status": "unknown",
       "notes": "Do not use Litolff cello #106775 as complete parts; missing pages 4–5 are explicitly flagged by IMSLP. Bundle PDFs across 3 works should be referenced once with page ranges. Claude must visually inspect all pages, correctness, instrument parts, scan clarity, rights in Japan, and inventory duplication. No PDF downloaded, no rights changed.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "472116",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.74 Nos.1–3, 83-page shared score; individual movement completeness unverified",
+        "evidence": "IMSLP Scores metadata checked 2026-11-29; PDF not downloaded. Alternate Heckel #892424; holograph #535234."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476364",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476365",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476366",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476363",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and Imbault parts not identified",
+        "movement and page boundary checks pending",
+        "Litolff cello #106775 pages 4–5 missing: exclude from complete set"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T09:20:14+09:00",
+          "finding": "IMSLP confirms Eulenburg/Altmann score #472116, Heckel #892424, Imbault four color parts #476364/#476365/#476366/#476363; Litolff cello #106775 explicitly missing pages 4–5. Metadata only; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op74-no2-imslp-imbault-hummel",
@@ -6430,9 +6492,71 @@
       },
       "rights_status": "unknown",
       "notes": "Do not use Litolff cello #106775 as complete parts; missing pages 4–5 are explicitly flagged by IMSLP. Bundle PDFs across 3 works should be referenced once with page ranges. Claude must visually inspect all pages, correctness, instrument parts, scan clarity, rights in Japan, and inventory duplication. No PDF downloaded, no rights changed.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "472116",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.74 Nos.1–3, 83-page shared score; individual movement completeness unverified",
+        "evidence": "IMSLP Scores metadata checked 2026-11-29; PDF not downloaded. Alternate Heckel #892424; holograph #535234."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476364",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476365",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476366",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476363",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and Imbault parts not identified",
+        "movement and page boundary checks pending",
+        "Litolff cello #106775 pages 4–5 missing: exclude from complete set"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T09:20:14+09:00",
+          "finding": "IMSLP confirms Eulenburg/Altmann score #472116, Heckel #892424, Imbault four color parts #476364/#476365/#476366/#476363; Litolff cello #106775 explicitly missing pages 4–5. Metadata only; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op74-no3-imslp-imbault-hummel",
@@ -6476,9 +6600,71 @@
       },
       "rights_status": "unknown",
       "notes": "Do not use Litolff cello #106775 as complete parts; missing pages 4–5 are explicitly flagged by IMSLP. Bundle PDFs across 3 works should be referenced once with page ranges. Claude must visually inspect all pages, correctness, instrument parts, scan clarity, rights in Japan, and inventory duplication. No PDF downloaded, no rights changed.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "472116",
+        "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+        "publisher": "Ernst Eulenburg",
+        "editor": "Wilhelm Altmann",
+        "publication_date": "circa 1930",
+        "scope": "Op.74 Nos.1–3, 83-page shared score; individual movement completeness unverified",
+        "evidence": "IMSLP Scores metadata checked 2026-11-29; PDF not downloaded. Alternate Heckel #892424; holograph #535234."
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": "476364",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": "476365",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": "476366",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": "476363",
+          "edition_url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "publisher": "J. Imbault, Paris",
+          "editor": "unknown",
+          "scope": "Op.74 Nos.1–3 historical 1796 part; pages and all movements not PDF-inspected",
+          "evidence": "IMSLP Parts metadata 2026-11-29; 1796 plate 659; color complete bundle #472933"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition score and Imbault parts not identified",
+        "movement and page boundary checks pending",
+        "Litolff cello #106775 pages 4–5 missing: exclude from complete set"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartets%2C_Op.74_%28Haydn%2C_Joseph%29",
+          "checked_at": "2026-11-29T09:20:14+09:00",
+          "finding": "IMSLP confirms Eulenburg/Altmann score #472116, Heckel #892424, Imbault four color parts #476364/#476365/#476366/#476363; Litolff cello #106775 explicitly missing pages 4–5. Metadata only; no PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "haydn-op76-no1-hummel-1799-parts",
@@ -18156,20 +18342,20 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T08:23:56+09:00",
+    "checked_at": "2026-11-29T09:20:14+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_haydn_op71_match_count": 0,
-    "production_url_status": "unconfirmed; NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployment environment not verified",
+    "main_haydn_op74_match_count": 0,
+    "production_url_status": "unconfirmed; NEXT_PUBLIC_SITE_URL default empty in frontend/next.config.ts; deployment environment not inspected",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "preview_status": "inaccessible via web tool 2026-11-29 08:23 JST",
+    "preview_status": "not accessible via web tool 2026-11-29 09:20 JST",
     "working_pr": "https://github.com/mukkoo0701office-max/SONARIA-Website/pull/10",
     "working_branch": "coordination/gpt-claude-score-queue",
-    "working_pr_state": "open (GitHub fetch_pr)",
-    "queue_op71_existing_candidates": 3,
-    "comparison": "Main catalog 203 works searched for Op.71/Hob.III:69–71; no matching identifier found. Public score list, detail and PDF URLs inaccessible, so publication status remains unverified. Main, PR and live site distinguished.",
+    "working_pr_state": "open (GitHub search_prs is:open)",
+    "queue_op74_existing_candidates": 3,
+    "comparison": "Main catalog work identifiers searched for Op.74/Hob.III:72–74, none matched; live pages and PDF references unverified. Work queue has three existing Op.74 records, no duplicates added. No Claude publication state inferred.",
     "rights": "unknown_unapproved",
     "pdf_downloaded": false
   }
