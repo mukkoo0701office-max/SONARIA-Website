@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.169 metadata re-audited; next K.170",
-    "note": "Existing K.169 candidate corrected and enriched; no duplicate. Main and branch catalog compared; public preview inaccessible, production URL unconfirmed. No PDF/rights/publication action."
+    "last_work": "K.170 metadata re-audited; next K.171",
+    "note": "Existing candidate updated, no duplicate. Main/branch catalog checked; live preview inaccessible and production URL unconfirmed. No rights/PDF/publication action."
   },
   "items": [
     {
@@ -11121,7 +11121,8 @@
           "viola": "178857",
           "cello": "178858"
         },
-        "edition_comparison": "Historical Breitkopf edition preferred for further examination. Compare other scans/part editions and autograph where available. Modern NMA edition not cleared for Japanese republication."
+        "edition_comparison": "Breitkopf & Härtel Mozarts Werke Serie XIV score #64132 (8 pp) and same-series parts #178855–178858 (5/3/3/3 pp), all plate W.A.M.170. Alternative Peters/Moser-Becker parts #01842–01845 (c.1890); Gory CC BY 3.0 score #53422 and parts #53423–53426; NMA Bärenreiter #481972 (1966) for research only, rights not cleared. Score #01790 edition attribution unverified. All metadata only; no PDFs opened.",
+        "movements": 4
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.10%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -11136,22 +11137,87 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.10%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP identifies K.170, C major, four movements, 2 violins viola cello; Breitkopf & Härtel 1882 Serie XIV plate W.A.M. 170. Score and parts IDs only when individually visible."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "2026-11-30 01:18 JST IMSLP lists K.170 C major, 4 movements, two violins/viola/cello, Breitkopf score #64132 and separate same-plate parts #178855–178858; Peters #01842–01845, Gory #53422–53426, NMA #481972 alternatives."
         }
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
-        "edition": "historical_publisher_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_pdf_inspected",
+        "edition": "historical_breitkopf_metadata_checked_pdf_uninspected",
+        "parts": "four_parts_identified_not_pdf_verified",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked_site_inventory_unverified",
+        "duplication": "no_work_match_in_main_or_branch_live_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Check existing SONARIA inventory, exact score/part edition and all movements, source PDF integrity, legibility and Japan republication rights. Do not download or publish automatically.",
-      "updated_at": "2026-11-27",
+      "notes": "Same-series score and four separate parts identified via IMSLP metadata; edition/plate shared but page-by-page engraving, completeness, black-and-white quality, and Japanese redistribution rights unverified. Public preview inaccessible; production URL not established. No PDF obtained or publication approved.",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64132",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+        "publication_date": "1882",
+        "scope": "Complete score, 8 pages, Mozarts Werke XIV, W.A.M.170; metadata only",
+        "evidence": "IMSLP work listing 2026-11-30 01:18 JST"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "178855",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Separate part, 1882, plate W.A.M.170; PDF and all movements not inspected",
+          "evidence": "IMSLP parts listing 2026-11-30 01:18 JST"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "178856",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Separate part, 1882, plate W.A.M.170; PDF and all movements not inspected",
+          "evidence": "IMSLP parts listing 2026-11-30 01:18 JST"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "178857",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Separate part, 1882, plate W.A.M.170; PDF and all movements not inspected",
+          "evidence": "IMSLP parts listing 2026-11-30 01:18 JST"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "178858",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Separate part, 1882, plate W.A.M.170; PDF and all movements not inspected",
+          "evidence": "IMSLP parts listing 2026-11-30 01:18 JST"
+        }
+      },
+      "score_part_edition_match": "same_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Four movements and score/part engraving not verified by PDF",
+        "Monochrome quality and Japan redistribution rights not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.10_in_C_major%2C_K.170_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T01:18:50+09:00",
+          "detail": "Historical score #64132 and four same-plate parts #178855-178858 verified as listings; Peters, Gory, NMA alternatives identified; no PDF downloaded."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no11-k171-breitkopf-1882",
@@ -19344,7 +19410,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-11-30T01:18:50+09:00",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -19656,22 +19722,22 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T00:24:00+09:00",
+    "checked_at": "2026-11-30T01:18:50+09:00",
     "main_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
     "working_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/coordination/gpt-claude-score-queue/frontend/src/data/scores/catalog.json",
     "working_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_count": 156,
-    "target": "Mozart K.169",
+    "target": "Mozart K.170",
     "target_match_main": false,
     "target_match_working": false,
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "preview inaccessible via web; live reconciliation incomplete",
-    "official_site_url_status": "NEXT_PUBLIC_SITE_URL fallback empty in frontend/next.config.ts; actual deployment URL unverified",
-    "detail_and_pdf_status": "not verified on live site; no PDF downloaded",
-    "difference_status": "main 203 works vs branch 156 works; differences not attributed to Claude without full change provenance",
+    "public_site_status": "GitHub Pages preview inaccessible via web; live work/edition/detail/PDF reconciliation incomplete",
+    "official_site_url_status": "NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployed environment unknown",
+    "detail_and_pdf_status": "not verified live; no PDF downloaded",
+    "difference_status": "main and working catalogs differ; cannot attribute changes to Claude without provenance",
     "rights_status": "unknown",
     "pdf_downloaded": false
   }
