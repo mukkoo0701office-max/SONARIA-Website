@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "Haydn original cello sonata genre checked: no authenticated original cello+piano sonata identified; Grützmacher 8 transcriptions excluded from original-sonata intake",
-    "note": "Next reconcile Mozart string quartets against main and working catalog and public site; never infer live publication from main alone."
+    "last_work": "K.80/73f metadata re-audited; next K.155/134a",
+    "note": "Existing Mozart quartet candidates already in queue. Continue K.155, verify edition and full four parts before advancing."
   },
   "items": [
     {
@@ -9964,9 +9964,70 @@
       },
       "rights_status": "unknown",
       "notes": "Do not treat modern Henle as distributable scan. Quality-check all four movements and part endings; the surviving autograph contains Leopold Mozart's annotations/trio, and Rondo may have been added later. Compare 1881 B&H score and reprint parts for variant measure omissions, editorial dynamics, clef, articulations, repeat endings. No PDFs downloaded, rights verified or publication.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T16:22:48+09:00",
+          "finding": "Reconfirmed B&H 1881 Series XIV score #64041 and historic reprint parts #39780–39783 (Vn1/Vn2/Va/Vc), with separate modern NMA and Gory editions. Metadata only; no PDF inspected. Editor of individual Series XIV item unspecified."
+        }
+      ],
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64041",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial group; individual editor unknown",
+        "publication_date": "1881",
+        "scope": "K.80/73f complete score, 9pp listed",
+        "evidence": "IMSLP listing checked 2026-11-29; PDF not downloaded"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "39780",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel (historic reprint)",
+          "editor": "Series XIV editorial group; individual editor unknown",
+          "scope": "K.80/73f violin_1",
+          "evidence": "IMSLP parts listing checked 2026-11-29; actual PDF uninspected"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "39781",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel (historic reprint)",
+          "editor": "Series XIV editorial group; individual editor unknown",
+          "scope": "K.80/73f violin_2",
+          "evidence": "IMSLP parts listing checked 2026-11-29; actual PDF uninspected"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "39782",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel (historic reprint)",
+          "editor": "Series XIV editorial group; individual editor unknown",
+          "scope": "K.80/73f viola",
+          "evidence": "IMSLP parts listing checked 2026-11-29; actual PDF uninspected"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "39783",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.1_in_G_major%2C_K.80%2F73f_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel (historic reprint)",
+          "editor": "Series XIV editorial group; individual editor unknown",
+          "scope": "K.80/73f cello",
+          "evidence": "IMSLP parts listing checked 2026-11-29; actual PDF uninspected"
+        }
+      },
+      "score_part_edition_match": "unknown",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "score/part print-variant comparison and page-by-page inspection",
+        "Japanese and international redistribution rights review"
+      ]
     },
     {
       "id": "mozart-k155-134a-breitkopf1881-score-parts",
@@ -19023,19 +19084,16 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T15:20:21+09:00",
+    "checked_at": "2026-11-29T16:22:48+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "main_catalog_count": 203,
     "working_ref": "coordination/gpt-claude-score-queue",
     "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
-    "working_catalog_count": 156,
-    "working_queue_blob_sha_before_update": "37d91207cb9cd36a39ef2f1390d3588403bbc096",
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "preview inaccessible 2026-11-29 15:20 JST; canonical production URL not confirmed",
-    "difference_status": "main 203 works, branch 156; main Haydn cello concerto entries are not cello sonatas; no confirmed original Haydn cello sonata in either catalog; site/edition/PDF inventory reconciliation incomplete",
-    "notes": "No site publication/deletion/change established; rights and publication statuses unchanged. Branch CLAUDE.md is behind main on 2026-11-28 rights policy; no policy edits made."
+    "public_site_status": "Preview URL inaccessible during this run; production URL not verified; live site reconciliation incomplete",
+    "difference_status": "main and working catalog fetched; work/edition/PDF-level reconciliation not fully completed; no publication status inferred",
+    "notes": "K.80 already present in queue; no duplicate added. No rights/publication status changes. No PDFs downloaded."
   }
 }
