@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.170 metadata re-audited; next K.171",
-    "note": "Existing candidate updated, no duplicate. Main/branch catalog checked; live preview inaccessible and production URL unconfirmed. No rights/PDF/publication action."
+    "last_work": "K.171 metadata re-audited; next K.172",
+    "note": "Existing candidate enriched, no duplicate. main 203 works, branch 156 works, neither includes K.171 by identifier; public site inaccessible. No PDF/rights/publication action."
   },
   "items": [
     {
@@ -11232,14 +11232,14 @@
         "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
         "plate": "W.A.M. 171",
         "scope": "Complete score and historical parts; score/part edition matching requires verification",
-        "imslp_file_id": null,
+        "imslp_file_id": "64133",
         "part_file_ids": {
-          "violin_1": "01846",
-          "violin_2": null,
-          "viola": null,
-          "cello": null
+          "violin_1": "40197",
+          "violin_2": "40198",
+          "viola": "40199",
+          "cello": "40200"
         },
-        "edition_comparison": "Historical Breitkopf edition preferred for further examination. Compare other scans/part editions and autograph where available. Modern NMA edition not cleared for Japanese republication."
+        "edition_comparison": "Breitkopf & Härtel 1882 Mozarts Werke Serie XIV score #64133 (9 pp) and same plate W.A.M.171 parts #40197 (10 pp), #40198 (8 pp), #40199 (8 pp), #40200 (8 pp), reprinted Kammermusik-Bibliothek No.470. Alternative Peters/Moser-Becker violin 1 #01846 (other part IDs not independently verified). Autograph #387511 (26 pp); Gory CC BY 3.0 score #53428; NMA Bärenreiter #481973 (1966) research only. Metadata only, PDFs not obtained; reprint rights unapproved."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -11259,17 +11259,80 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_publisher_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_pdf_inspected",
+        "parts": "four_part_files_identified_metadata_only",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked_site_inventory_unverified",
+        "duplication": "queue_id_existing; main_and_branch_catalog_no_K171; live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Check existing SONARIA inventory, exact score/part edition and all movements, source PDF integrity, legibility and Japan republication rights. Do not download or publish automatically.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Check existing SONARIA inventory, exact score/part edition and all movements, source PDF integrity, legibility and Japan republication rights. Do not download or publish automatically. 2026-11-30: all four Breitkopf part IDs identified; older violin 1 #01846 belongs to a different edition, do not mix.",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64133",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+        "publication_date": "1882",
+        "scope": "Complete score 9 pp, W.A.M.171",
+        "evidence": "IMSLP Scores listing; metadata only, PDF not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "40197",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Individual instrument part, same W.A.M.171 plate; reprint No.470",
+          "evidence": "IMSLP Parts listing metadata only; content and movements not inspected"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "40198",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Individual instrument part, same W.A.M.171 plate; reprint No.470",
+          "evidence": "IMSLP Parts listing metadata only; content and movements not inspected"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "40199",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Individual instrument part, same W.A.M.171 plate; reprint No.470",
+          "evidence": "IMSLP Parts listing metadata only; content and movements not inspected"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "40200",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
+          "scope": "Individual instrument part, same W.A.M.171 plate; reprint No.470",
+          "evidence": "IMSLP Parts listing metadata only; content and movements not inspected"
+        }
+      },
+      "score_part_edition_match": "same_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF page-level inspection of score and all four parts",
+        "Rights verification of historical edition and later reprint",
+        "Confirm all four movements and engraving match"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.11_in_E-flat_major%2C_K.171_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "imslp_file_id": "64133",
+          "checked_at": "2026-11-30T02:20:10+09:00",
+          "finding": "1882 Breitkopf score W.A.M.171; parts #40197-40200 same series and plate. Alternative autograph #387511, Gory #53428, NMA #481973; metadata only."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no12-k172-breitkopf-1882",
@@ -19410,7 +19473,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-30T01:18:50+09:00",
+  "last_updated": "2026-11-30",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -19722,22 +19785,22 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T01:18:50+09:00",
+    "checked_at": "2026-11-30T02:20:10+09:00",
     "main_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
     "working_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/coordination/gpt-claude-score-queue/frontend/src/data/scores/catalog.json",
     "working_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_count": 156,
-    "target": "Mozart K.170",
+    "target": "Mozart K.171",
     "target_match_main": false,
     "target_match_working": false,
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "GitHub Pages preview inaccessible via web; live work/edition/detail/PDF reconciliation incomplete",
+    "public_site_status": "preview inaccessible 2026-11-30 02:20 JST; live edition/detail/PDF reconciliation incomplete",
     "official_site_url_status": "NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployed environment unknown",
     "detail_and_pdf_status": "not verified live; no PDF downloaded",
-    "difference_status": "main and working catalogs differ; cannot attribute changes to Claude without provenance",
+    "difference_status": "main 203 vs branch 156, changes not attributed to Claude; detailed edition/PDF reconciliation incomplete",
     "rights_status": "unknown",
     "pdf_downloaded": false
   }
