@@ -37,7 +37,11 @@ export type RepositoryKind = "demo" | "server";
 
 export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "quote" | "payment" | "internalMemo">>;
 
+import type { LessonRepo } from "./lessons/types";
+
 export interface AdminRepository {
+  /** レッスン予約・生徒管理 */
+  lessons: LessonRepo;
   readonly kind: RepositoryKind;
 
   listInquiries(): Promise<Inquiry[]>;

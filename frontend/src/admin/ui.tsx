@@ -13,6 +13,8 @@ export const adminRoutes = {
   inquiries: "/admin/inquiries/",
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",
+  students: "/admin/students/",
+  lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",
   revenue: "/admin/revenue/",
   prices: "/admin/prices/",

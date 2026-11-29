@@ -23,6 +23,7 @@ import type {
   TeacherProfile,
 } from "../types";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
+import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 
 type Row = {
   id: string;
@@ -210,6 +211,7 @@ export function createSupabaseRepository(): AdminRepository {
   const select = "select=*";
   return {
     kind: "server",
+    lessons: createSupabaseLessonRepo(),
 
     async listInquiries() {
       const rows = await rest<Row[]>(`submissions?${select}&kind=neq.teacher_application&status=neq.spam&order=created_at.desc&limit=500`);

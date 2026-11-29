@@ -1,0 +1,160 @@
+"use client";
+
+// レッスンの新規生徒登録（料金・契約は入力させない。承認のときに管理人が設定する）
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { lessonCopy } from "@/data/lessonBooking";
+import { pagePaths } from "@/data/site";
+import { sendLesson, type LessonSendResult } from "@/lib/lessons/api";
+import { INSTRUMENTS, phoneDigits, type LessonInstrument } from "@/lib/lessons/rules";
+import { localizedPath, type Locale } from "@/lib/i18n";
+
+const field = "w-full rounded-control border border-muted bg-card p-[13px] text-ink";
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default function StudentRegisterForm({ locale }: { locale: Locale }) {
+  const c = lessonCopy(locale);
+  const t = c.register;
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [instrument, setInstrument] = useState<LessonInstrument>("violin");
+  const [note, setNote] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // 迷惑送信の対策（画面には出さない）
+  const [step, setStep] = useState<"edit" | "confirm" | "done">("edit");
+  const [showErrors, setShowErrors] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<LessonSendResult | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  const errors = {
+    name: !name.trim() ? c.errors.required : "",
+    email: !EMAIL.test(email.trim()) ? c.errors.email : "",
+    phone: !phoneDigits(phone) ? c.errors.phone : "",
+    consent: !consent ? c.errors.consent : "",
+  };
+  const hasErrors = Object.values(errors).some(Boolean);
+  const err = (k: keyof typeof errors) => (showErrors ? errors[k] : "");
+
+  async function submit() {
+    setSending(true);
+    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), email: email.trim(), phone: phone.trim(), instrument, note: note.trim(), consent, website });
+    setSending(false);
+    setResult(r);
+    if (r === "sent") setStep("done");
+    requestAnimationFrame(() => headingRef.current?.focus());
+  }
+
+  const bookHref = localizedPath(locale, `${pagePaths.lessons}book/`);
+
+  if (step === "done") {
+    return (
+      <div className="rounded-card border border-line bg-card p-6" role="status">
+        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.doneTitle}</h2>
+        <p className="mt-2 text-[15px] leading-relaxed">{t.doneBody}</p>
+        <Link href={bookHref} className="mt-4 inline-block text-navy underline">{t.bookLink}</Link>
+      </div>
+    );
+  }
+
+  if (step === "confirm") {
+    const rows: [string, string][] = [
+      [t.name, name.trim()],
+      [t.email, email.trim()],
+      [t.phone, phone.trim()],
+      [t.instrument, t.instruments[instrument]],
+      [t.note, note.trim() || "—"],
+    ];
+    return (
+      <div className="rounded-card border border-line bg-card p-6">
+        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.confirmTitle}</h2>
+        <dl className="mt-4 grid gap-0 text-[15px]">
+          {rows.map(([k, v]) => (
+            <div key={k} className="grid gap-1 border-b border-line py-2 last:border-b-0 sm:grid-cols-[200px_1fr]">
+              <dt className="text-muted">{k}</dt>
+              <dd className="whitespace-pre-wrap break-words">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {result && result !== "sent" && (
+          <p role="alert" className="mt-4 rounded-control border border-navy bg-subtle px-3 py-2 text-[14px]">
+            {result === "not_connected" ? c.result.notConnected : result === "rate_limited" ? c.result.rateLimited : result === "invalid" ? c.result.invalid : c.result.error}
+          </p>
+        )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button type="button" onClick={submit} disabled={sending} className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 disabled:opacity-60">
+            {sending ? t.submitting : t.submit}
+          </button>
+          <button type="button" onClick={() => setStep("edit")} disabled={sending} className="rounded-button border border-navy bg-card px-5 py-3.5 text-[15px] text-navy hover:bg-subtle">
+            {t.back}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (hasErrors) {
+          setShowErrors(true);
+          return;
+        }
+        setResult(null);
+        setStep("confirm");
+        requestAnimationFrame(() => headingRef.current?.focus());
+      }}
+      className="grid gap-5 rounded-card border border-line bg-card p-5 sm:p-8"
+    >
+      {showErrors && hasErrors && <p role="alert" className="rounded-control border border-navy bg-subtle px-3 py-2 text-[14px] font-bold">{c.errors.fix}</p>}
+      <Field id="reg-name" label={t.name} help={t.nameHelp} error={err("name")}>
+        <input id="reg-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!err("name")} className={field} />
+      </Field>
+      <Field id="reg-email" label={t.email} error={err("email")}>
+        <input id="reg-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err("email")} className={field} />
+      </Field>
+      <Field id="reg-phone" label={t.phone} help={t.phoneHelp} error={err("phone")}>
+        <input id="reg-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={!!err("phone")} className={field} />
+      </Field>
+      <Field id="reg-instrument" label={t.instrument}>
+        <select id="reg-instrument" value={instrument} onChange={(e) => setInstrument(e.target.value as LessonInstrument)} className={field}>
+          {INSTRUMENTS.map((i) => (
+            <option key={i} value={i}>{t.instruments[i]}</option>
+          ))}
+        </select>
+      </Field>
+      <Field id="reg-note" label={t.note}>
+        <textarea id="reg-note" rows={4} maxLength={2000} placeholder={t.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} className={field} />
+      </Field>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="reg-website">website</label>
+        <input id="reg-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+      <div>
+        <label className="flex items-start gap-2 text-[14px]">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={!!err("consent")} className="mt-1 h-5 w-5 accent-navy" />
+          <span>
+            <Link href={localizedPath(locale, pagePaths.privacy)} className="text-navy underline">{t.consent}</Link>
+          </span>
+        </label>
+        {err("consent") && <p className="mt-1 text-[13px] font-bold">{err("consent")}</p>}
+      </div>
+      <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 sm:justify-self-start">{t.review}</button>
+      <Link href={bookHref} className="text-[14px] text-navy underline">{t.bookLink}</Link>
+    </form>
+  );
+}
+
+function Field({ id, label, help, error, children }: { id: string; label: string; help?: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-[7px]">
+      <label htmlFor={id} className="text-[14px] font-semibold">{label}</label>
+      {children}
+      {help && <p className="text-[13px] text-muted">{help}</p>}
+      {error && <p className="text-[13px] font-bold">{error}</p>}
+    </div>
+  );
+}

@@ -3,6 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
+import { lessonCopy, lessonLocales } from "@/data/lessonBooking";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -19,10 +20,15 @@ export default async function LessonsPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
   const dict = getDictionary(locale);
+  const bookingLocale: Locale = (lessonLocales as readonly string[]).includes(locale) ? locale : "en";
+  const lc = lessonCopy(bookingLocale);
 
   return (
     <ContentPage locale={locale} copy={dict.contentPages.lessons} image="lessons">
-        <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=lesson`}>{dict.contentCta.apply}</ButtonLink>
+        {/* 2026-11-29: 生徒登録・予約（日本語・英語のページ。ほかの言語は英語のページへ） */}
+        <ButtonLink href={localizedPath(bookingLocale, `${pagePaths.lessons}book/`)}>{lc.book.title}</ButtonLink>
+        <ButtonLink href={localizedPath(bookingLocale, `${pagePaths.lessons}register/`)} variant="secondary">{lc.register.title}</ButtonLink>
+        <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=lesson`} variant="secondary">{dict.contentCta.apply}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.profile)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.teachers)} variant="secondary">{dict.contentCta.teachers}</ButtonLink>

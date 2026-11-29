@@ -298,6 +298,29 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: back-to-top scrolls to top`, (await page.evaluate(() => window.scrollY)) < 5, String(await page.evaluate(() => window.scrollY)));
   }
 
+  // レッスンの予約（カレンダーで最大 5 日・初期値 10:00〜20:00・確認画面）と生徒登録
+  {
+    await page.goto(`${base}/ja/lessons/book/`, { waitUntil: "networkidle" });
+    await page.locator("#book-name").fill("テスト 花子");
+    await page.locator("#book-digits").fill("5678");
+    const days = page.locator('form fieldset button[aria-pressed]:not([disabled])');
+    const n = await days.count();
+    for (let i = 0; i < Math.min(6, n); i++) await days.nth(i).click();
+    const pressed = await page.locator('form fieldset button[aria-pressed="true"]').count();
+    check(`${vpName}: lesson booking allows up to 5 dates`, pressed === Math.min(5, n), `${pressed} of ${n}`);
+    const firstFrom = await page.locator("form ul select").first().inputValue();
+    check(`${vpName}: lesson booking default range starts 10:00`, firstFrom === "10:00", firstFrom);
+    await shot(page, `${vpName}-ja-lesson-book`);
+    await page.locator("form button[type=submit]").click();
+    await page.waitForTimeout(200);
+    check(`${vpName}: lesson booking shows a confirmation step`, await page.locator("text=入力内容の確認").isVisible());
+    await shot(page, `${vpName}-ja-lesson-book-confirm`, false);
+    await page.goto(`${base}/ja/lessons/register/`, { waitUntil: "networkidle" });
+    await shot(page, `${vpName}-ja-lesson-register`);
+    const res = await page.goto(`${base}/en/lessons/book/`, { waitUntil: "networkidle" });
+    check(`${vpName}: /en/lessons/book/ loads`, res && res.status() === 200, String(res && res.status()));
+  }
+
   // 上部メニューの全ページの見出しの寸法（ホーム以外）。画像の高さ・タイトルの文字の大きさ・本文の幅がそろっているか
   {
     const rows = [];
