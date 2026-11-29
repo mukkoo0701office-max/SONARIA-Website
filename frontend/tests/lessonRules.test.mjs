@@ -65,3 +65,18 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.match(r.body, /SONARIA$/);
   assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[SONARIA] Your lesson is confirmed");
 });
+
+test("管理人への通知: その申請の管理画面へのリンクとやること。個人情報は載せない", () => {
+  const at = new Date("2026-11-29T07:00:00Z");
+  const reg = srv.buildLessonNotifyMail({ kind: "register", at, url: "https://example.com/admin/students/detail/?id=abc" });
+  assert.match(reg.text, /https:\/\/example\.com\/admin\/students\/detail\/\?id=abc/);
+  assert.match(reg.text, /承認して生徒番号を発行/);
+  assert.match(reg.text, /16:00（日本時間）/);
+  const req = srv.buildLessonNotifyMail({ kind: "request", at, url: "https://example.com/admin/lessons/detail/?id=r1", requestNo: "LR-261129-ABCDE", matched: true, days: 3 });
+  assert.equal(req.subject, "[SONARIA] レッスンの予約申請が届きました（LR-261129-ABCDE）");
+  assert.match(req.text, /\/admin\/lessons\/detail\/\?id=r1/);
+  assert.match(req.text, /確定する/);
+  const un = srv.buildLessonNotifyMail({ kind: "request", at, url: "u", requestNo: "LR-1", matched: false, days: 1 });
+  assert.match(un.subject, /未照合/);
+  assert.match(un.text, /この生徒につなぐ/);
+});
