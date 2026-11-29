@@ -136,7 +136,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           placeholder={t.keywordPlaceholder}
           value={filters.q}
           onChange={(e) => update({ q: e.target.value })}
-          className="w-full rounded-control border border-line bg-card p-[13px] text-ink"
+          className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
         />
       </div>
 
@@ -216,7 +216,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           id="teacher-sort"
           value={filters.sort}
           onChange={(e) => update({ sort: e.target.value as TeacherSort })}
-          className="w-[180px] rounded-control border border-line bg-card p-[13px] text-ink"
+          className="w-[180px] rounded-control border border-muted bg-card p-[13px] text-ink"
         >
           <option value="name">{t.sortOptions.name}</option>
           <option value="area">{t.sortOptions.area}</option>

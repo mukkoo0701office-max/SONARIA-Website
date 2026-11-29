@@ -20,7 +20,7 @@ export default function SelectField<T extends string>({ id, label, value, option
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
-        className="w-full rounded-control border border-line bg-card p-[13px] text-ink"
+        className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

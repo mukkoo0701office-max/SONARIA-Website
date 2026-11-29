@@ -34,7 +34,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
     router.push(`${localizedPath(locale, pagePaths.teachers)}${query}`);
   }
 
-  const fieldClass = "w-full rounded-control border border-line bg-card p-[13px] text-ink";
+  const fieldClass = "w-full rounded-control border border-muted bg-card p-[13px] text-ink";
 
   return (
     <div className="overflow-hidden rounded-card border border-line bg-card lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">

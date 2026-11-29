@@ -247,7 +247,7 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
           id="sort"
           value={filters.sort}
           onChange={(event) => update({ sort: event.target.value as SortKey })}
-          className="w-[180px] rounded-control border border-line bg-card p-[13px] text-ink"
+          className="w-[180px] rounded-control border border-muted bg-card p-[13px] text-ink"
         >
           {sortValues.map((value) => (
             <option key={value} value={value}>
