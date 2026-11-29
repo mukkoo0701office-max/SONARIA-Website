@@ -42,8 +42,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
 
   // 管理画面は未ログインでは見えない（ログインへ戻る）
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
-  await page.waitForURL(/\/admin\/$/);
-  check(`${vp}: dashboard redirects to login without session`, /\/admin\/$/.test(page.url()), page.url());
+  // ログイン後に戻れるよう、開こうとしたページを next に付ける
+  await page.waitForURL(/\/admin\/\?next=/);
+  check(`${vp}: dashboard redirects to login without session`, /\/admin\/\?next=%2Fadmin%2Fdashboard%2F$/.test(page.url()), page.url());
 
   // デモで入る
   await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
