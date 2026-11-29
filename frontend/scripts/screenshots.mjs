@@ -303,11 +303,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.goto(`${base}/ja/lessons/book/`, { waitUntil: "networkidle" });
     await page.locator("#book-name").fill("テスト 花子");
     await page.locator("#book-digits").fill("5678");
-    const days = page.locator('form fieldset button[aria-pressed]:not([disabled])');
-    const n = await days.count();
-    for (let i = 0; i < Math.min(6, n); i++) await days.nth(i).click();
-    const pressed = await page.locator('form fieldset button[aria-pressed="true"]').count();
-    check(`${vpName}: lesson booking allows up to 5 dates`, pressed === Math.min(5, n), `${pressed} of ${n}`);
+    // 今月の選べる日と翌月の日を合わせて 6 日押す → 選ばれるのは 5 日まで（月をまたいでも数える）
+    let clicked = 0;
+    for (let month = 0; month < 2 && clicked < 6; month++) {
+      const days = page.locator('form fieldset button[aria-pressed="false"]:not([disabled])');
+      const n = await days.count();
+      for (let i = 0; i < n && clicked < 6; i++) {
+        await page.locator('form fieldset button[aria-pressed="false"]:not([disabled])').first().click();
+        clicked++;
+      }
+      if (clicked < 6) await page.locator('form fieldset button[aria-label="次の月"]').click();
+    }
+    const selectedText = await page.locator("form fieldset p[aria-live]").first().innerText();
+    check(`${vpName}: lesson booking allows up to 5 dates`, clicked === 6 && selectedText.startsWith("5 / 5") && selectedText.includes("5 日まで"), `${clicked} clicked: ${selectedText}`);
     const firstFrom = await page.locator("form ul select").first().inputValue();
     check(`${vpName}: lesson booking default range starts 10:00`, firstFrom === "10:00", firstFrom);
     await shot(page, `${vpName}-ja-lesson-book`);

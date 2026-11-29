@@ -210,11 +210,10 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
                   <select aria-label={t.fromLabel(fmtDay(p.day))} value={p.from} onChange={(e) => setRange(p.day, { from: e.target.value })} className="rounded-control border border-muted bg-card p-2 tabular-nums">
                     {times.slice(0, -1).map((x) => <option key={x} value={x}>{x}</option>)}
                   </select>
-                  <span className="text-[13px]">{t.from}</span>
+                  <span aria-hidden="true">〜</span>
                   <select aria-label={t.toLabel(fmtDay(p.day))} value={p.to} onChange={(e) => setRange(p.day, { to: e.target.value })} className="rounded-control border border-muted bg-card p-2 tabular-nums">
                     {times.slice(1).map((x) => <option key={x} value={x}>{x}</option>)}
                   </select>
-                  <span className="text-[13px]">{t.to}</span>
                 </span>
                 <button type="button" onClick={() => toggle(p.day)} className="justify-self-end rounded-full border border-line px-3 py-1.5 text-[13px] text-navy hover:bg-subtle">{t.remove}</button>
               </li>
