@@ -3,6 +3,7 @@ import { siteIcons } from "@/data/brandIcons";
 import { notFound } from "next/navigation";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import SiteFooter from "@/components/layout/SiteFooter";
+import BackToTop from "@/components/layout/BackToTop";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { partialLocalePaths } from "@/lib/localeAvailability";
 import { getDictionary } from "@/data/dictionaries";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           {children}
         </main>
         <SiteFooter locale={locale} partial={partial} />
+        <BackToTop label={dict.common.backToTop} />
         <GoogleAnalytics />
       </body>
     </html>

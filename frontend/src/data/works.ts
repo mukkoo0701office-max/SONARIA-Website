@@ -33,6 +33,17 @@ export type Formation =
   | "other";
 export const formations: readonly Formation[] = ["solo-string", "piano", "violin-piano", "viola-piano", "cello-piano", "string-duo", "string-trio", "piano-trio", "string-quartet", "piano-quartet", "quintet", "string-orchestra", "solo-orchestra", "other"];
 
+/**
+ * 編成の表示順とまとまり（検索画面だけで使う。データの分類は変えない）。2026-11-29 運営者の方針:
+ * 弦楽器だけ（人数の少ない順）→ 弦楽器とピアノ → 管弦楽・その他。五重奏は弦楽・ピアノの両方を含む（データが分かれていないため）
+ */
+export const formationGroups: readonly { key: "strings" | "piano" | "orchestra"; items: readonly Formation[] }[] = [
+  { key: "strings", items: ["solo-string", "string-duo", "string-trio", "string-quartet", "quintet", "string-orchestra"] },
+  { key: "piano", items: ["violin-piano", "viola-piano", "cello-piano", "piano-trio", "piano-quartet"] },
+  { key: "orchestra", items: ["solo-orchestra", "piano", "other"] },
+];
+export const formationOrder: readonly Formation[] = formationGroups.flatMap((g) => g.items);
+
 /** 楽器。「自分の楽器のパートがある作品」を探すために使う */
 export type Instrument = "violin" | "viola" | "cello" | "bass" | "piano";
 export const instruments: readonly Instrument[] = ["violin", "viola", "cello", "bass", "piano"];
