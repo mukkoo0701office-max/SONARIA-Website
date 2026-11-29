@@ -13,17 +13,21 @@ type Props = {
   children?: React.ReactNode; // ページ下部のボタン・リンク
   portrait?: { image: SiteImage; alt: string }; // 本文の最初に添える人物写真（管理人プロフィールだけ）
   after?: React.ReactNode; // 本文のセクションの後に続ける追加のセクション（ボタンより前）
+  banner?: { image: SiteImage; alt: string }; // 文字入りの見出し画像（切り抜かずに全体を出す。image より優先）
 };
 
 // サービス・紹介ページの共通レイアウト（見出しごとの段落・箇条書き）
-export default function ContentPage({ locale, copy, image, children, portrait, after }: Props) {
+export default function ContentPage({ locale, copy, image, children, portrait, after, banner }: Props) {
   const dict = getDictionary(locale);
   const img = image ? siteImages[image] : null;
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
       <article className="overflow-hidden rounded-card border border-line bg-card">
-        {img && (
+        {banner ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない
+          <img src={withBasePath(banner.image.src)} width={banner.image.width} height={banner.image.height} alt={banner.alt} decoding="async" className="h-auto w-full" />
+        ) : img && (
           // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない
           <img
             src={withBasePath(img.src)}

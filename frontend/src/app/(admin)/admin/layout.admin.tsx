@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminProvider } from "@/admin/AdminContext";
+import { adminIcons } from "@/data/brandIcons";
 import "../../globals.css";
 
 // 管理画面のルートレイアウト（公開サイトのヘッダー・フッターを出さない）。
@@ -8,6 +9,7 @@ import "../../globals.css";
 // 本番で使えるようにするのは、サーバー側の認証（docs/admin/ADMIN_SYSTEM_DESIGN.md）を実装し、運営者が承認してから
 export const metadata: Metadata = {
   title: "SONARIA Admin",
+  ...adminIcons,
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
 };

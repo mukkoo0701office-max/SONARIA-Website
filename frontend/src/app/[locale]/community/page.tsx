@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { communityHeader } from "@/data/images";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
@@ -21,7 +22,7 @@ export default async function CommunityPage({ params }: Props) {
   const dict = getDictionary(locale);
 
   return (
-    <ContentPage locale={locale} copy={dict.contentPages.community} image="community">
+    <ContentPage locale={locale} copy={dict.contentPages.community} image="community" banner={{ image: communityHeader, alt: dict.images.communityHeader }}>
         <ButtonLink href={externalLinks.community} external>
           {dict.community.externalLinkLabel}
           <span className="text-[11px] opacity-80">· {dict.common.externalSite}</span>

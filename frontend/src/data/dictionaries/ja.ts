@@ -51,6 +51,7 @@ export const ja: Dictionary = {
     // 仮画像は装飾なので alt は空。本番画像に替えたら内容を説明する文を入れる
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
     curatorPortrait: "管理人 向山有輝の写真",
+    communityHeader: "向山弦楽合奏団（MUKOUYAMA STRING ENSEMBLE）のロゴ。弦楽器の渦巻きと波の線",
   },
   hero: {
     label: "ピックアップ",
