@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.158 metadata re-audited; next K.159",
-    "note": "Existing candidate enriched, no new duplicate; main and working catalog identity checked, live deployment unverified; rights and PDF quality pending."
+    "last_work": "K.159 metadata re-audited; next K.160/159a",
+    "note": "K.159 existing record enriched, no duplicate. GitHub main next.config.ts NEXT_PUBLIC_SITE_URL blank; preview URL inaccessible 2026-11-29T21:16+09:00; live catalog and asset comparison incomplete. Main catalog identity and PDF refs not fully enumerated. No rights approval, PDF retrieval or publication."
   },
   "items": [
     {
@@ -10668,6 +10668,10 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP metadata confirms K.159, 3 movements, 2 violins/viola/cello, Breitkopf 1881 score #64126, Peters ca.1890 parts #01826, #01827, #01828, #01829, and NMA score #481962; PDF not inspected."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "IMSLP metadata: K.159 B-flat major, 1773, three movements, 2 violins viola cello; score and parts IDs, publisher and editor as recorded; PDF not inspected"
         }
       ],
       "checklist": {
@@ -10680,10 +10684,72 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "For Claude: validate each part and score contains all three movements, compare Breitkopf score vs Peters parts for musical consistency; NMA scholarly version may have additional copyright issues in Japan. Existing SONARIA site inventory not located; not confirmed unpublished. No download or publish authorized.",
-      "updated_at": "2026-11-27",
+      "notes": "For Claude: validate each part and score contains all three movements, compare Breitkopf score vs Peters parts for musical consistency; NMA scholarly version may have additional copyright issues in Japan. Existing SONARIA site inventory not located; not confirmed unpublished. No download or publish authorized. Re-audit 2026-11-29: alternative same-edition Gory score #53402 with parts #53403–#53406 (CC BY 3.0, licensing not approved). NMA #481962 scholarly reference only; copyright not cleared. Compare Breitkopf score against Peters parts; no rights or quality approval.",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64126",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel, Leipzig",
+        "editor": "Otto Goldschmidt; Joseph Joachim; Carl Reinecke; Ernst Rudorff; Paul Waldersee (Serie XIV editors; individual attribution unknown)",
+        "publication_date": "1881",
+        "scope": "K.159 complete score listed, 9 pp, 3 movements, W.A.M.159; alternative #01786 (9 pp), autograph #972091 (20 pp), Gory #53402 (20 pp, CC BY 3.0), NMA #481962 (16 pp, 1966; rights unverified)",
+        "evidence": "IMSLP Scores metadata checked 2026-11-29; PDF not downloaded or inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01826",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.159 violin_1, 6 pp listed; movements and pages not independently verified",
+          "evidence": "IMSLP Parts metadata checked 2026-11-29; PDF not opened"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01827",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.159 violin_2, 6 pp listed; movements and pages not independently verified",
+          "evidence": "IMSLP Parts metadata checked 2026-11-29; PDF not opened"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01828",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.159 viola, 5 pp listed; movements and pages not independently verified",
+          "evidence": "IMSLP Parts metadata checked 2026-11-29; PDF not opened"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01829",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters, Leipzig",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "K.159 cello, 4 pp listed; movements and pages not independently verified",
+          "evidence": "IMSLP Parts metadata checked 2026-11-29; PDF not opened"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition score matching Peters parts not identified",
+        "Full three-movement and page-order inspection pending",
+        "Japanese redistribution rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.6_in_B-flat_major%2C_K.159_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T21:16:09+09:00",
+          "finding": "Score #64126 (Breitkopf & Härtel 1881), Peters parts #01826–#01829 (Moser/Becker ca.1890); alternative Gory score #53402 and parts #53403–#53406 (CC BY 3.0), license compliance unreviewed. No PDF retrieved."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no7-k160159a-breitkopf-1881",
@@ -19394,5 +19460,19 @@
     "difference_status": "main 203 vs branch 156; full edition/PDF hash comparison and Claude change diff not completed",
     "rights_status": "unknown; no approval",
     "pdf_downloaded": false
+  },
+  "latest_site_audit": {
+    "checked_at": "2026-11-29T21:16:09+09:00",
+    "main_ref": "main",
+    "main_config_url": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/next.config.ts",
+    "main_site_url_setting": "NEXT_PUBLIC_SITE_URL defaults to empty string; production URL not established",
+    "preview_url_checked": "https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/",
+    "preview_access": "inaccessible",
+    "main_catalog_status": "not fully enumerated in this run",
+    "working_branch": "coordination/gpt-claude-score-queue",
+    "working_queue_count": 196,
+    "comparison": "incomplete; do not infer published/unpublished or change statuses",
+    "rights": "unknown",
+    "pdf_quality": "unverified"
   }
 }
