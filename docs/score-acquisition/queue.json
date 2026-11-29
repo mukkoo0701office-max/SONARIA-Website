@@ -37,9 +37,9 @@
   ],
   "cursor": {
     "composer": "Haydn",
-    "stage": "violin_sonata",
-    "last_work": "String quartet catalogue cross-check against Haydn-Institut Series XII completed provisionally; early doubtful works held",
-    "note": "Proceed with violin sonata candidates; no claim that all historical editions or deployed site assets are complete."
+    "stage": "cello_sonata",
+    "last_work": "Violin Sonatas Nos.1–8 repertoire cross-check: No.1 Op.70 retained as unverified candidate, Nos.2–8 arrangements excluded from original-sonata queue",
+    "note": "Next examine Haydn original cello-sonata repertoire; distinguish cello concertos and Grützmacher transcriptions. Public site still not independently accessible."
   },
   "items": [
     {
@@ -8225,7 +8225,51 @@
       "notes": "Do not assume all eight historical Violin Sonatas are original Haydn violin-piano compositions. No.1 G major Op.70 / Hob.XV:32 relation scholarly contested/complex: label and review before publication. Multi-sonata Peters PDF needs No.1 page ranges, violin-piano correspondence, rights, legibility and scan checks. No downloads or approval.",
       "updated_at": "2026-11-27",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "alternative_edition_audit": {
+        "checked_at": "2026-11-29T14:22:13+09:00",
+        "source": "https://imslp.org/wiki/Violin_Sonatas_%28Haydn%2C_Joseph%29",
+        "editions": [
+          {
+            "publisher": "C.F. Peters",
+            "editor": "Ferdinand David",
+            "plate": "6604",
+            "score_file_id": "479521",
+            "violin_file_id": "479522",
+            "combined_file_id": "244000",
+            "scope": "Eight-sonata collection; No.1 individual page range unverified",
+            "status": "source_metadata_verified_pdf_uninspected"
+          },
+          {
+            "publisher": "Henry Litolff's Verlag",
+            "editor": "unknown",
+            "date": "circa 1870",
+            "plates": "2131–2138",
+            "score_file_id": "344937",
+            "violin_file_id": "344938",
+            "scope": "Eight-sonata collection; No.1 individual page range unverified",
+            "status": "source_metadata_verified_pdf_uninspected"
+          },
+          {
+            "publisher": "Unidentified publisher",
+            "editor": "unknown",
+            "date": "circa 1880",
+            "score_file_id": "479593",
+            "violin_file_id": "479594",
+            "scope": "Eight-sonata collection; compare completeness and provenance",
+            "status": "source_metadata_verified_pdf_uninspected"
+          }
+        ],
+        "originality": "IMSLP labels only No.1 as believed original; Hob.XV:32 relationship and modern attribution require specialist verification",
+        "edition_reliability": "Historic editions identified by IMSLP metadata, not urtext validation; no PDFs inspected",
+        "unverified": [
+          "No.1 page range in each collection",
+          "piano and violin correspondence",
+          "legibility, black-and-white condition, missing pages",
+          "rights for redistribution in Japan and abroad",
+          "current deployed site status"
+        ]
+      }
     },
     {
       "id": "haydn-arr-violin-sonata-no2-after-hobxvi24",
@@ -18784,7 +18828,20 @@
       "imslp": "Hob.II:11 divertimento source, keyboard Hob.XVI:15 is another guise",
       "edition_peters": "Hob.XVI:15 piano-sonata source",
       "resolution": "related versions, not proven identical note-for-note; preserve both claims and review primary musical sources before publication"
-    }
+    },
+    "last_checked_at": "2026-11-29T14:22:13+09:00",
+    "reviewed_original_candidate_id": "haydn-violin-sonata-g-hobxv32-op70",
+    "alternative_edition_count": 3,
+    "excluded_as_original": [
+      "No.2 Hob.XVI:24",
+      "No.3 Hob.XVI:25",
+      "No.4 Hob.XVI:26",
+      "No.5 Hob.XVI:43",
+      "No.6 Hob.II:11",
+      "No.7 Hob.III:82",
+      "No.8 Hob.III:81"
+    ],
+    "conclusion": "One preexisting candidate retained; arrangements not added as original violin sonatas; no authenticity or publication approval"
   },
   "cello_sonata_repertoire_audit": {
     "date": "2026-11-27",
@@ -18924,18 +18981,21 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T13:20:57+09:00",
+    "checked_at": "2026-11-29T14:22:13+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
-    "work_checked": "Haydn remaining original string quartet catalogue; preliminary work-level cross-check",
+    "main_haydn_work_count": 11,
+    "main_haydn_violin_sonata_matches": 0,
     "working_ref": "coordination/gpt-claude-score-queue",
-    "working_queue_blob_sha_before_update": "6fdadf5f6b0dff1b40d1cfcc6cff38a360cd3602",
+    "working_queue_blob_sha_before_update": "7114e1ccf113a9516a87fe44c57b346083945e9b",
+    "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
+    "working_catalog_count": 156,
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "canonical production URL not configured in frontend/next.config.ts; preview URL not independently accessible",
-    "difference_status": "main catalog retrieved; live site not reconciled; edition/PDF asset comparison incomplete",
-    "notes": "No published status inferred; no rights or quality status changed; main CLAUDE.md and working CLAUDE.md differ on pending-rights publication policy, requiring human/Claude reconciliation outside queue research."
+    "public_site_status": "Preview URL not accessible in this run; canonical production URL not established from inspected next.config.ts",
+    "difference_status": "main 203 works vs working branch 156 works; queue is separate from catalog; live-site work/edition/PDF comparison incomplete",
+    "notes": "No confirmed live publication changes; no rights/quality/publish status modified. Main catalog contains no Haydn violin sonata work; this is not proof of live-site absence."
   }
 }
