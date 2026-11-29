@@ -1,0 +1,69 @@
+"""運営者が承認したブランド画像（assets/brand/*-original.png）から、サイトのアイコン一式を作る。
+実行: python3 assets/brand/build_icons.py（リポジトリのルートで）
+- 画像は描き直さない。金の枠の外側（白地・影）を切り取り、角の外側を透明にして縮小するだけ
+- apple-touch-icon は透明にできない（iOS が黒で埋める）ため、角の外側を白で埋める
+"""
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "assets" / "brand"
+OUT = ROOT / "frontend" / "public" / "icons"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def frame_crop(path: Path) -> Image.Image:
+    """金の枠（角丸の四角）だけを正方形で切り出し、角の外側を透明にする"""
+    im = Image.open(path).convert("RGB")
+    a = np.asarray(im).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    gold = (r > 170) & (g > 110) & (b < 120) & (r - b > 80)
+    ys, xs = np.where(gold)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max(), ys.max()
+    # 枠の角の半径（上辺で金が始まる位置から求める）
+    row = np.where(gold[y0 + 3])[0]
+    radius = int(row.min() - x0)
+    box = im.crop((x0, y0, x1 + 1, y1 + 1)).convert("RGBA")
+    w, h = box.size
+    mask = Image.new("L", (w * 4, h * 4), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 4 - 1, h * 4 - 1), radius=radius * 4, fill=255)
+    box.putalpha(mask.resize((w, h), Image.LANCZOS))
+    side = max(w, h)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.paste(box, ((side - w) // 2, (side - h) // 2), box)
+    return sq
+
+
+def save_png(img: Image.Image, size: int, name: str, background=None):
+    out = img.resize((size, size), Image.LANCZOS)
+    if background is not None:
+        bg = Image.new("RGBA", out.size, background)
+        bg.alpha_composite(out)
+        out = bg.convert("RGB")
+    out.save(OUT / name, optimize=True)
+
+
+app = frame_crop(SRC / "app-icon-original.png")
+admin = frame_crop(SRC / "admin-icon-original.png")
+fav = frame_crop(SRC / "favicon-original.png")
+
+# 公開サイト（ホーム画面・PWA）
+save_png(app, 180, "apple-touch-icon.png", background=(255, 255, 255, 255))
+save_png(app, 192, "icon-192.png")
+save_png(app, 512, "icon-512.png")
+# 管理画面
+save_png(admin, 180, "admin-apple-touch-icon.png", background=(255, 255, 255, 255))
+save_png(admin, 192, "admin-icon-192.png")
+save_png(admin, 512, "admin-icon-512.png")
+# ファビコン（公開サイト・管理画面の共通）
+save_png(fav, 32, "favicon-32.png")
+save_png(fav, 48, "favicon-48.png")
+save_png(fav, 96, "favicon-96.png")
+fav.resize((256, 256), Image.LANCZOS).save(ROOT / "frontend" / "public" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
+# 弦楽コミュニティのヘッダー（文字入りのため切り抜かない。幅だけ縮める）
+hdr = Image.open(SRC / "community-header-original.png").convert("RGB")
+hdr.resize((1600, round(1600 * hdr.height / hdr.width)), Image.LANCZOS).save(ROOT / "frontend" / "public" / "images" / "site" / "community-header.jpg", quality=86, optimize=True, progressive=True)
+print("done")

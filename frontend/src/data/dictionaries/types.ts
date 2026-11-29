@@ -64,6 +64,7 @@ export type Dictionary = {
   images: {
     alt: Record<ImageKey, string>;
     curatorPortrait: string;
+    communityHeader: string;
   };
   hero: {
     label: string;

@@ -50,6 +50,7 @@ export const es: Dictionary = {
   images: {
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
     curatorPortrait: "Foto de Yuki Mukoyama, curador del sitio",
+    communityHeader: "Logotipo del Mukouyama String Ensemble con volutas de instrumentos de cuerda y ondas",
   },
   hero: {
     label: "Destacados",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteIcons } from "@/data/brandIcons";
 import { notFound } from "next/navigation";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: dict.meta.siteTitle, template: `%s | ${dict.meta.siteTitle}` },
     description: dict.meta.siteDescription,
+    ...siteIcons,
     openGraph: {
       siteName: dict.meta.siteTitle,
       title: dict.meta.siteTitle,

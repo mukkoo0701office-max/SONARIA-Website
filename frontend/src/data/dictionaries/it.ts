@@ -50,6 +50,7 @@ export const it: Dictionary = {
   images: {
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
     curatorPortrait: "Foto di Yuki Mukoyama, curatore del sito",
+    communityHeader: "Logo del Mukouyama String Ensemble con riccioli di strumenti ad arco e onde",
   },
   hero: {
     label: "In evidenza",

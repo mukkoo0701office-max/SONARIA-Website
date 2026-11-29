@@ -26,5 +26,9 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   profile: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 45%" },
 };
 
+// 弦楽コミュニティのページの見出し画像（運営者から提供・2026-11-29）。文字入りのバナーなので切り抜かずに全体を表示する。
+// 原本は assets/brand/community-header-original.png（assets/brand/build_icons.py で縮小）。トップのスライドには使わない（切り抜かれるため）
+export const communityHeader: SiteImage = { src: "/images/site/community-header.jpg", width: 1600, height: 533 };
+
 // 管理人の写真（管理人プロフィールのページだけで使う。CLAUDE.md: 個人を前面に出すのはプロフィールと法定表示のみ）
 export const curatorPortrait: SiteImage = { src: "/images/site/curator-portrait.jpg", width: 495, height: 400 };
