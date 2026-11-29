@@ -36,10 +36,10 @@
     }
   ],
   "cursor": {
-    "composer": "Haydn",
-    "stage": "cello_sonata",
-    "last_work": "Violin Sonatas Nos.1–8 repertoire cross-check: No.1 Op.70 retained as unverified candidate, Nos.2–8 arrangements excluded from original-sonata queue",
-    "note": "Next examine Haydn original cello-sonata repertoire; distinguish cello concertos and Grützmacher transcriptions. Public site still not independently accessible."
+    "composer": "Mozart",
+    "stage": "string_quartet",
+    "last_work": "Haydn original cello sonata genre checked: no authenticated original cello+piano sonata identified; Grützmacher 8 transcriptions excluded from original-sonata intake",
+    "note": "Next reconcile Mozart string quartets against main and working catalog and public site; never infer live publication from main alone."
   },
   "items": [
     {
@@ -18913,7 +18913,49 @@
       }
     ],
     "rights_status": "unknown",
-    "note": "The 8 historical cello transcriptions have now been catalogued, but exact source scan and music quality remain uninspected. No original Haydn cello sonata was identified. Nos.7 and 8 omit Minuet and Trio."
+    "note": "The 8 historical cello transcriptions have now been catalogued, but exact source scan and music quality remain uninspected. No original Haydn cello sonata was identified. Nos.7 and 8 omit Minuet and Trio.",
+    "reviewed_at": "2026-11-29T15:20:21+09:00",
+    "classification": "No verified original Haydn cello-and-piano sonata identified; historical Grützmacher cello arrangements are not authentic original Haydn cello sonatas",
+    "confirmed_existing_edition": {
+      "work_url": "https://imslp.org/wiki/Violin_Sonatas_%28Haydn%2C_Joseph%29",
+      "publisher": "Leipzig: Breitkopf & Härtel",
+      "date": "1874–1876",
+      "arranger": "Friedrich Grützmacher",
+      "plate": "V.A. 482",
+      "complete_score_imslp_id": "141285",
+      "cello_part_imslp_id": "141286",
+      "complete_score_pages": 96,
+      "cello_part_pages": 43,
+      "verification": "IMSLP page metadata only; PDF not downloaded; scan, rights, edition consistency unverified"
+    },
+    "individual_examples": [
+      {
+        "source": "Hob.XVI:24",
+        "url": "https://imslp.org/wiki/Keyboard_Sonata_in_D_major%2C_Hob.XVI%3A24_%28Haydn%2C_Joseph%29",
+        "score_id": "141290",
+        "cello_part_id": "141291",
+        "note": "Grützmacher arrangement, not an original cello sonata"
+      },
+      {
+        "source": "Hob.XVI:25",
+        "url": "https://imslp.org/wiki/Keyboard_Sonata_in_E-flat_major%2C_Hob.XVI%3A25_%28Haydn%2C_Joseph%29",
+        "score_id": "141292",
+        "cello_part_id": "141293",
+        "note": "Grützmacher arrangement"
+      },
+      {
+        "source": "Hob.XVI:26",
+        "url": "https://imslp.org/wiki/Keyboard_Sonata_in_A_major%2C_Hob.XVI%3A26_%28Haydn%2C_Joseph%29",
+        "score_id": "141294",
+        "cello_part_id": "141295",
+        "note": "Grützmacher arrangement"
+      }
+    ],
+    "additional_source": "https://imslp.org/wiki/List_of_Compositions_Featuring_the_Cello",
+    "quality": "unverified",
+    "rights": "unknown",
+    "publication": "not_approved",
+    "original_sonata_inventory_status": "not_identified_not_proven_absent"
   },
   "mozart_cello_sonata_audit": {
     "checked_at": "2026-11-27",
@@ -18981,21 +19023,19 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T14:22:13+09:00",
+    "checked_at": "2026-11-29T15:20:21+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
-    "main_haydn_work_count": 11,
-    "main_haydn_violin_sonata_matches": 0,
     "working_ref": "coordination/gpt-claude-score-queue",
-    "working_queue_blob_sha_before_update": "7114e1ccf113a9516a87fe44c57b346083945e9b",
     "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_count": 156,
+    "working_queue_blob_sha_before_update": "37d91207cb9cd36a39ef2f1390d3588403bbc096",
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "Preview URL not accessible in this run; canonical production URL not established from inspected next.config.ts",
-    "difference_status": "main 203 works vs working branch 156 works; queue is separate from catalog; live-site work/edition/PDF comparison incomplete",
-    "notes": "No confirmed live publication changes; no rights/quality/publish status modified. Main catalog contains no Haydn violin sonata work; this is not proof of live-site absence."
+    "public_site_status": "preview inaccessible 2026-11-29 15:20 JST; canonical production URL not confirmed",
+    "difference_status": "main 203 works, branch 156; main Haydn cello concerto entries are not cello sonatas; no confirmed original Haydn cello sonata in either catalog; site/edition/PDF inventory reconciliation incomplete",
+    "notes": "No site publication/deletion/change established; rights and publication statuses unchanged. Branch CLAUDE.md is behind main on 2026-11-28 rights policy; no policy edits made."
   }
 }
