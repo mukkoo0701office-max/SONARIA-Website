@@ -37,9 +37,9 @@
   ],
   "cursor": {
     "composer": "Haydn",
-    "stage": "string_quartet",
-    "last_work": "Op.103 Hob.III:83 existing unfinished quartet candidate audited; Pleyel monochrome parts listed",
-    "note": "Next check any remaining original Haydn quartets against catalogue; then violin sonatas. No claim of complete quartet oeuvre. Live site unavailable."
+    "stage": "violin_sonata",
+    "last_work": "String quartet catalogue cross-check against Haydn-Institut Series XII completed provisionally; early doubtful works held",
+    "note": "Proceed with violin sonata candidates; no claim that all historical editions or deployed site assets are complete."
   },
   "items": [
     {
@@ -18744,6 +18744,32 @@
       "queue_duplicate_matches": 0,
       "main_catalog_matching_records": 0,
       "notes": "No candidate created under Haydn. Reassess as Hoffstetter only after dedicated composer-category and edition review; score and parts edition match unknown. IMSLP metadata only."
+    },
+    "haydn_quartet_catalogue_20261129": {
+      "checked_at": "2026-11-29T13:20:57+09:00",
+      "scope": "Haydn quartet repertoire reconciliation against Joseph Haydn-Institut critical edition Series XII and existing queue",
+      "source_urls": [
+        "https://haydn-institut.de/index.php/gesamtausgabe/reihen-der-ausgabe/47-reihe-xii",
+        "https://www.haydn-institut.de/index.php/gesamtausgabe/praktische-ausgaben/97-prakt-reihe-xii",
+        "https://www.henle.de/media/96/aa/3c/1697725871/0205-1697725871-sync.pdf"
+      ],
+      "findings": [
+        "The Institute's Series XII covers early authentic works, Op.9/17/20/33/42/50/54/55/64/71/74/76/77/103; all these groups have queue entries, but that does not establish PDF or publication completeness.",
+        "Early Op.1 No.0 Hob.II:6 and doubtful Hob.III:D3 already have separate queue records; do not duplicate.",
+        "Op.1 No.5 is symphony Hob.I:107; Op.2 Nos.3/5 are cassation arrangements; Op.3 attribution is disputed and should not be asserted as Haydn original.",
+        "Op.51 Seven Last Words is one quartet-cycle arrangement rather than seven independent original quartets; existing queue entry retained."
+      ],
+      "existing_queue_count": 196,
+      "new_candidates": 0,
+      "duplicate_candidates_added": 0,
+      "unverified": [
+        "IMSLP file-level metadata not freshly rechecked for each historical edition in this run",
+        "full original catalogue completeness beyond Institute Series XII",
+        "public website publication status",
+        "PDF scan integrity and edition compatibility",
+        "rights and redistribution"
+      ],
+      "next": "Haydn violin sonatas; inspect individual works/editions and reconcile live/main inventory before new additions"
     }
   },
   "violin_sonata_repertoire_audit": {
@@ -18898,19 +18924,18 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T12:17:40+09:00",
+    "checked_at": "2026-11-29T13:20:57+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
-    "work_checked": "Haydn Op.103 Hob.III:83",
-    "main_work_match_count": 0,
+    "work_checked": "Haydn remaining original string quartet catalogue; preliminary work-level cross-check",
     "working_ref": "coordination/gpt-claude-score-queue",
-    "working_queue_blob_sha_before_update": "0305e97e40e79e6fe0e043f2eef925666837f932",
+    "working_queue_blob_sha_before_update": "6fdadf5f6b0dff1b40d1cfcc6cff38a360cd3602",
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "preview URL not accessible; canonical production URL not established",
-    "difference_status": "public site not reconciled; main catalog checked for Op.103 only, not all edition/PDF assets",
-    "notes": "No publication status inference, no rights change. Main catalog can differ from deployed site."
+    "public_site_status": "canonical production URL not configured in frontend/next.config.ts; preview URL not independently accessible",
+    "difference_status": "main catalog retrieved; live site not reconciled; edition/PDF asset comparison incomplete",
+    "notes": "No published status inferred; no rights or quality status changed; main CLAUDE.md and working CLAUDE.md differ on pending-rights publication policy, requiring human/Claude reconciliation outside queue research."
   }
 }
