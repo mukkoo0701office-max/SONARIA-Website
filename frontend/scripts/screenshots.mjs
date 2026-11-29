@@ -16,7 +16,7 @@ async function shot(page, name, fullPage = true) {
 }
 
 for (const [vpName, viewport] of Object.entries(viewports)) {
-  const context = await browser.newContext({ viewport, reducedMotion: "no-preference", locale: "ja-JP" });
+  const context = await browser.newContext({ viewport, reducedMotion: "no-preference", locale: "ja-JP", timezoneId: "Asia/Tokyo" }); // 請求地域は端末の時間帯で推定するため、日本の時間帯で確かめる
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -31,14 +31,20 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-${lang}-home-top`, false);
   }
 
-  // PC のナビ（講師を探すを追加して 9 項目）が、いちばん狭い PC 幅（1024px）でも横にはみ出さないか
+  // PC のナビ（講師を探すを追加して 9 項目）が、横並びになるいちばん狭い幅（1280px）でもはみ出さないか
   if (vpName === "desktop") {
-    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.setViewportSize({ width: 1280, height: 800 });
     for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
       await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
-      const over = await page.evaluate(() => { const u = document.querySelector("header nav ul"); return u ? u.scrollWidth - u.clientWidth : 0; });
-      check(`desktop 1024: ${lang} header nav fits`, over <= 0, String(over));
-      if (lang === "de") await page.locator("header").first().screenshot({ path: `${outDir}/desktop1024-de-header.png` });
+      // 最後の項目の右端が、ナビの右端（内側の余白を除く）を越えていないか
+      const over = await page.evaluate(() => {
+        const u = document.querySelector("header nav ul");
+        const last = u?.querySelector("li:last-child");
+        if (!u || !last) return 999;
+        return Math.round(last.getBoundingClientRect().right - (u.getBoundingClientRect().right - parseFloat(getComputedStyle(u).paddingRight)));
+      });
+      check(`desktop 1280: ${lang} header nav fits`, over <= 0, String(over));
+      if (lang === "de") await page.locator("header").first().screenshot({ path: `${outDir}/desktop1280-de-header.png` });
     }
     await page.setViewportSize(viewport);
   }
