@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.168 metadata re-audited; next K.169",
-    "note": "K.168 existing candidate enriched, no duplicate. Main and branch catalogs checked (203 vs 156 works; no K.168 match). Live GitHub Pages preview inaccessible; authoritative production URL unconfirmed. No PDF/rights/publication actions."
+    "last_work": "K.169 metadata re-audited; next K.170",
+    "note": "Existing K.169 candidate corrected and enriched; no duplicate. Main and branch catalog compared; public preview inaccessible, production URL unconfirmed. No PDF/rights/publication action."
   },
   "items": [
     {
@@ -10993,17 +10993,17 @@
       "work_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
       "edition": {
         "publisher": "Breitkopf & Härtel",
-        "publication_date": "1881",
-        "editor": "Mozarts Werke, Serie XIV editors (specific editor attribution unverified)",
+        "publication_date": "1881 (score); 1882 (parts)",
+        "editor": "Mozarts Werke Serie XIV editorial board (individual editor not specified)",
         "plate": "W.A.M. 169",
-        "imslp_file_id": "387510",
-        "edition_comparison": "Historical Breitkopf complete score is preliminary preferred candidate. Separately listed part scans may be from another edition; compare source plate, editorial differences, legibility and full movement coverage. Avoid modern Neue Mozart-Ausgabe until rights individually cleared.",
+        "imslp_file_id": "64131",
+        "edition_comparison": "Breitkopf & Härtel Mozarts Werke Serie XIV score #64131 (1881, plate W.A.M.169) and four parts #40361–40364 (1882, plate W.A.M.169) share edition series/plate; actual engraving and all four movements not PDF-inspected. Previous #387510 is a 1773 holograph manuscript, NOT the Breitkopf score. Alternatives: Peters/Moser-Becker parts #01838–#01841 (c.1890, plate 8285); Gory CC BY 3.0 score #53417 and parts #53418–#53421; NMA #481971 scholarly modern edition rights not cleared.",
         "movements": 4,
         "part_file_ids": {
-          "violin_1": "01838",
-          "violin_2": "01839",
-          "viola": null,
-          "cello": null
+          "violin_1": "40361",
+          "violin_2": "40362",
+          "viola": "40363",
+          "cello": "40364"
         }
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
@@ -11019,22 +11019,87 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP lists Mozart String Quartet No.9, K.169, A major, 2 violins, viola, cello, 4 movements; historical Breitkopf score #387510. Part identifiers listed only where inspected in page metadata."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "IMSLP K.169: A major, four movements, 2 violins viola cello; Breitkopf score #64131 1881 and parts #40361–40364 1882, same plate W.A.M.169. Autograph #387510 is not published score."
         }
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
-        "edition": "historical_publisher_metadata_checked_pdf_uninspected",
-        "parts": "some_identifiers_listed_full_set_not_verified",
+        "edition": "historical_breitkopf_metadata_checked_pdf_uninspected",
+        "parts": "four_parts_identified_not_pdf_verified",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked_site_inventory_unverified",
+        "duplication": "no_work_match_in_main_or_branch_live_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify score and all four parts (same edition where possible), page order, scan quality, score/part differences, Japanese redistribution rights and existing SONARIA catalog before any download/publication.",
-      "updated_at": "2026-11-27",
+      "notes": "K.169 metadata re-audited; corrected #387510 autograph misidentification. Same-series historical score and four parts identified. Do not assume same physical engraving or complete set before PDF review. Public site inaccessible; rights unknown; no PDF download or publication.",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64131",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editors (individual attribution unknown)",
+        "publication_date": "1881",
+        "scope": "Complete score, 9 pp, plate W.A.M.169; PDF not inspected",
+        "evidence": "IMSLP work page metadata, 2026-11-30 00:24 JST; #387510 separately classified as autograph manuscript"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "40361",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV editors (individual attribution unknown)",
+          "scope": "Separate part, 1882, plate W.A.M.169; page/movement completeness unverified",
+          "evidence": "IMSLP work-page parts listing checked 2026-11-30 00:24 JST; PDF not retrieved"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "40362",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV editors (individual attribution unknown)",
+          "scope": "Separate part, 1882, plate W.A.M.169; page/movement completeness unverified",
+          "evidence": "IMSLP work-page parts listing checked 2026-11-30 00:24 JST; PDF not retrieved"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "40363",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV editors (individual attribution unknown)",
+          "scope": "Separate part, 1882, plate W.A.M.169; page/movement completeness unverified",
+          "evidence": "IMSLP work-page parts listing checked 2026-11-30 00:24 JST; PDF not retrieved"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "40364",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV editors (individual attribution unknown)",
+          "scope": "Separate part, 1882, plate W.A.M.169; page/movement completeness unverified",
+          "evidence": "IMSLP work-page parts listing checked 2026-11-30 00:24 JST; PDF not retrieved"
+        }
+      },
+      "score_part_edition_match": "same_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Four-movement completeness and score/part engraving match not PDF-verified",
+        "Monochrome scan quality and Japan redistribution rights not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.9_in_A_major%2C_K.169_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T00:24:00+09:00",
+          "detail": "Corrected mistaken score #387510 (autograph) to historical Breitkopf #64131; confirmed four historical parts #40361-40364, plate W.A.M.169; Peters #01838-01841, Gory #53417-53421 alternative editions; metadata only."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no10-k170-breitkopf-1882",
@@ -19279,7 +19344,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-11-30",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -19591,22 +19656,22 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-29T23:19:26+09:00",
+    "checked_at": "2026-11-30T00:24:00+09:00",
     "main_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/src/data/scores/catalog.json",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_count": 203,
     "working_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/coordination/gpt-claude-score-queue/frontend/src/data/scores/catalog.json",
     "working_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_count": 156,
-    "target": "Mozart K.168",
+    "target": "Mozart K.169",
     "target_match_main": false,
     "target_match_working": false,
     "public_site_url": null,
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "inaccessible_live_site_reconciliation_incomplete",
-    "official_site_url_status": "NEXT_PUBLIC_SITE_URL default empty; production deployment not verified",
-    "detail_and_pdf_status": "unverified",
-    "difference_status": "47 works difference in catalog counts; not a proof of Claude additions/deletions without full diff",
+    "public_site_status": "preview inaccessible via web; live reconciliation incomplete",
+    "official_site_url_status": "NEXT_PUBLIC_SITE_URL fallback empty in frontend/next.config.ts; actual deployment URL unverified",
+    "detail_and_pdf_status": "not verified on live site; no PDF downloaded",
+    "difference_status": "main 203 works vs branch 156 works; differences not attributed to Claude without full change provenance",
     "rights_status": "unknown",
     "pdf_downloaded": false
   }
