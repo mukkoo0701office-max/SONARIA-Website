@@ -37,7 +37,8 @@ jobs:
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
       # カード入力欄に使う公開可能キー（pk_test_…。公開してよい値なので Variables）。関数の設定に入れ、payment-config がフォームに渡す
-      STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+      # Variables・Secrets のどちらに、どちらの名前で登録しても拾う（登録場所の間違いで動かない、を無くす）
+      STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || vars.STRIPE_PUBLISHABLE_KEY || secrets.STRIPE_PUBLISHABLE_KEY }}
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://mukkoo0701office-max.github.io/SONARIA-Website' }}
     steps:
       - name: Confirm
@@ -102,7 +103,7 @@ jobs:
               *) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY の形が違います（pk_test_ で始まる値を入れてください）"; exit 1 ;;
             esac
           else
-            echo "::warning::Stripe の公開可能キー: Variables（NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY）が未登録です。お客さんのフォームでカード決済は使えません"
+            echo "::warning::Stripe の公開可能キー（pk_test_…）が見つかりません。GitHub の Variables または Secrets に NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY（または STRIPE_PUBLISHABLE_KEY）の名前で登録してください。お客さんのフォームでカード決済は使えません"
           fi
           if [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
             supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_WEBHOOK_SECRET=$STRIPE_WEBHOOK_SECRET"
