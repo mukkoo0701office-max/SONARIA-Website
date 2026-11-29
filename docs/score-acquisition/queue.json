@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.80/73f metadata re-audited; next K.155/134a",
-    "note": "Existing Mozart quartet candidates already in queue. Continue K.155, verify edition and full four parts before advancing."
+    "last_work": "K.155/134a metadata re-audited; next K.156/134b",
+    "note": "K.155 score and four parts identified, PDF integrity and rights pending. Continue K.156 without duplicate work."
   },
   "items": [
     {
@@ -10039,11 +10039,11 @@
       "edition": {
         "publisher": "Breitkopf & Härtel",
         "publication_date": "1881",
-        "editor": "Series XIV editors (exact editor not specified)",
+        "editor": "Mozarts Werke Serie XIV editorial group; individual editor unspecified",
         "scope": "Complete score and four individually listed parts; three movements",
         "imslp_file_id": "01782",
         "file_pages": 7,
-        "edition_comparison": "Compare historical parts #181174–181177 with B&H 1881 score #01782 or #64042; publisher/plate compatibility of parts not verified."
+        "edition_comparison": "Breitkopf & Härtel 1881 plate W.A.M.155 score #64042 (7pp, monochrome conversion), alternative #01782 (7pp), and B&H Kammermusik-Bibliothek No.461 reprinted four parts #181174–181177. IMSLP attributes the same plate W.A.M.155 to parts; metadata strongly suggests matching historical edition, but actual music/page integrity uninspected. Alternative autograph #972087; NMA Bärenreiter 1966 #481944 reference only, rights unverified."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -10110,9 +10110,70 @@
       },
       "rights_status": "unknown",
       "notes": "Compare historical parts #181174–181177 with B&H 1881 score #01782 or #64042; publisher/plate compatibility of parts not verified. Check all three movements, page order, part compatibility, legibility, original editions and Japan republication rights. Existing SONARIA catalog not confirmed. No PDF retrieved.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64042",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Serie XIV editorial group; specific editor unknown",
+        "publication_date": "1881",
+        "scope": "K.155/134a three movements, full score 7 pages; alternative #01782",
+        "evidence": "IMSLP score listing 2026-11-29; PDF not downloaded"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "181174",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel, Kammermusik-Bibliothek No.461 reprint",
+          "editor": "Serie XIV editorial group; specific editor unknown",
+          "scope": "K.155/134a violin_1",
+          "evidence": "IMSLP parts listing 2026-11-29; PDF uninspected"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "181175",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel, Kammermusik-Bibliothek No.461 reprint",
+          "editor": "Serie XIV editorial group; specific editor unknown",
+          "scope": "K.155/134a violin_2",
+          "evidence": "IMSLP parts listing 2026-11-29; PDF uninspected"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "181176",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel, Kammermusik-Bibliothek No.461 reprint",
+          "editor": "Serie XIV editorial group; specific editor unknown",
+          "scope": "K.155/134a viola",
+          "evidence": "IMSLP parts listing 2026-11-29; PDF uninspected"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "181177",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel, Kammermusik-Bibliothek No.461 reprint",
+          "editor": "Serie XIV editorial group; specific editor unknown",
+          "scope": "K.155/134a cello",
+          "evidence": "IMSLP parts listing 2026-11-29; PDF uninspected"
+        }
+      },
+      "score_part_edition_match": "same_edition_metadata_only",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Page-by-page score and four-part movement completeness not verified",
+        "Japan redistribution rights and monochrome legibility not verified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.2_in_D_major%2C_K.155%2F134a_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T17:21:23+09:00",
+          "finding": "Score #64042 B&H 1881 plate W.A.M.155, alternative #01782; four B&H reprint parts #181174-181177; NMA #481944 separately copyrighted/rights uncertain. Metadata only."
+        }
+      ]
     },
     {
       "id": "mozart-k156-134b-breitkopf1881-score-parts",
@@ -19084,16 +19145,19 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T16:22:48+09:00",
+    "checked_at": "2026-11-29T17:21:23+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_catalog_work_count": 203,
+    "main_k155_id_matches": [],
     "working_ref": "coordination/gpt-claude-score-queue",
     "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
+    "working_catalog_work_count": 156,
+    "working_k155_id_matches": [],
     "public_site_url": null,
-    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "Preview URL inaccessible during this run; production URL not verified; live site reconciliation incomplete",
-    "difference_status": "main and working catalog fetched; work/edition/PDF-level reconciliation not fully completed; no publication status inferred",
-    "notes": "K.80 already present in queue; no duplicate added. No rights/publication status changes. No PDFs downloaded."
+    "public_site_status": "Production URL and deployed site not verified in this run; live site reconciliation incomplete",
+    "difference_status": "main and working catalog are different versions; K.155 title/id matching checked, full edition/PDF asset reconciliation not completed; no published/unpublished inference",
+    "notes": "No PDF download, no rights or publication approval. Catalog checks do not establish deployed state."
   }
 }
