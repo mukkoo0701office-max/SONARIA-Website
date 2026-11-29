@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.171 metadata re-audited; next K.172",
-    "note": "Existing candidate enriched, no duplicate. main 203 works, branch 156 works, neither includes K.171 by identifier; public site inaccessible. No PDF/rights/publication action."
+    "last_work": "K.172 metadata re-audited; next K.173",
+    "note": "Existing K.172 queue item enriched, no duplicate; public preview inaccessible, formal production URL not configured in main next.config.ts; main Work/Edition/ScoreAsset inventory full reconciliation not completed. No PDF/rights/publication action."
   },
   "items": [
     {
@@ -11340,23 +11340,23 @@
       "category": "string_quartet",
       "work_title": "String Quartet No.12 in B-flat major",
       "opus_catalog": "K.172",
-      "work_url": "https://imslp.org/wiki/String_Quartet_No.12%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+      "work_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
       "edition": {
         "publisher": "Breitkopf & Härtel",
         "publication_date": "1882",
         "editor": "Mozarts Werke, Serie XIV collective editors (Otto Goldschmidt, Joseph Joachim, Carl Reinecke, Ernst Rudorff, Paul Waldersee); exact editor not specified",
         "plate": "W.A.M. 172",
-        "scope": "Complete score and historical parts; score/part edition matching requires verification",
+        "scope": "Breitkopf & Härtel 1882 complete score #64134 (10 pp) and four parts #178850–178853 (6/8/8/8 pp), W.A.M.172; page contents uninspected",
         "imslp_file_id": "64134",
         "part_file_ids": {
-          "violin_1": "01850",
-          "violin_2": "01851",
-          "viola": "01852",
-          "cello": "01853"
+          "violin_1": "178850",
+          "violin_2": "178851",
+          "viola": "178852",
+          "cello": "178853"
         },
-        "edition_comparison": "Historical Breitkopf edition preferred for further examination. Compare other scans/part editions and autograph where available. Modern NMA edition not cleared for Japanese republication."
+        "edition_comparison": "CORRECTION: #01850–#01853 belong to C.F. Peters ca.1890, edited Andreas Moser and Hugo Becker, plate 8285; they are NOT Breitkopf parts. Breitkopf W.A.M.172 parts are #178850–#178853. Alternative autograph score #387381, Bärenreiter NMA 1966 #481980 (Füssl/Plath/Rehm, rights unapproved), Gory CC BY 3.0 score #53433 and parts #53434–#53437 (license compliance unverified). Source metadata only, no PDF fetched."
       },
-      "edition_url": "https://imslp.org/wiki/String_Quartet_No.12%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+      "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
       "score_parts": [
         "violin_1",
@@ -11369,22 +11369,89 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.12%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP identifies K.172, B-flat major, four movements, 2 violins viola cello; Breitkopf & Härtel 1882 Serie XIV plate W.A.M. 172. Score and parts IDs only when individually visible."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "IMSLP K.172 4 movements, 2 violins/viola/cello; Breitkopf 1882 W.A.M.172 score #64134 and parts #178850–178853; Peters ca.1890 Moser/Becker #01850–#01853; autograph #387381; NMA #481980; Gory #53433–#53437."
         }
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
-        "edition": "historical_publisher_metadata_checked_pdf_uninspected",
-        "parts": "listed_not_pdf_inspected",
+        "edition": "publisher_and_plate_metadata_checked_pdf_uninspected",
+        "parts": "four_breitkopf_parts_identified_not_page_verified",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_id_checked_site_inventory_unverified",
+        "duplication": "existing_queue_record_reused; main_and_public_site_inventory_not_fully_reconciled",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Check existing SONARIA inventory, exact score/part edition and all movements, source PDF integrity, legibility and Japan republication rights. Do not download or publish automatically.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Check existing SONARIA inventory, exact score/part edition and all movements, source PDF integrity, legibility and Japan republication rights. Do not download or publish automatically. 2026-11-30: corrected Peters/Breitkopf part attribution; publication and rights not approved.",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64134",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV collective editors; exact editor not specified",
+        "publication_date": "1882",
+        "scope": "Complete score, 10 pp, plate W.A.M.172",
+        "evidence": "IMSLP score listing; PDF not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "178850",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV collective editors; exact editor not specified",
+          "scope": "Violin 1 6 pp; violin 2, viola, cello 8 pp each; W.A.M.172",
+          "evidence": "IMSLP parts listing, metadata only; PDF not opened"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "178851",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV collective editors; exact editor not specified",
+          "scope": "Violin 1 6 pp; violin 2, viola, cello 8 pp each; W.A.M.172",
+          "evidence": "IMSLP parts listing, metadata only; PDF not opened"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "178852",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV collective editors; exact editor not specified",
+          "scope": "Violin 1 6 pp; violin 2, viola, cello 8 pp each; W.A.M.172",
+          "evidence": "IMSLP parts listing, metadata only; PDF not opened"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "178853",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Serie XIV collective editors; exact editor not specified",
+          "scope": "Violin 1 6 pp; violin 2, viola, cello 8 pp each; W.A.M.172",
+          "evidence": "IMSLP parts listing, metadata only; PDF not opened"
+        }
+      },
+      "score_part_edition_match": "same_edition (Breitkopf W.A.M.172 per IMSLP metadata; music content not compared)",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF-level all-four-movement and four-part completeness verification pending",
+        "Japan/other-jurisdiction republication rights unverified",
+        "monochrome print and edition-to-part note comparison unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.12_in_B-flat_major%2C_K.172_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "imslp_file_id": "64134",
+          "checked_at": "2026-11-30T03:18:05+09:00",
+          "finding": "Breitkopf score #64134 10 pp and four Breitkopf parts #178850–178853 identified; corrected misattributed #01850–#01853 (Peters). Autograph #387381, NMA #481980, Gory #53433–#53437 recorded as separate editions; metadata only."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no13-k173-breitkopf-1882",
@@ -19785,23 +19852,19 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T02:20:10+09:00",
-    "main_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/main/frontend/src/data/scores/catalog.json",
-    "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "main_catalog_count": 203,
-    "working_reference": "https://github.com/mukkoo0701office-max/SONARIA-Website/blob/coordination/gpt-claude-score-queue/frontend/src/data/scores/catalog.json",
-    "working_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
-    "working_catalog_count": 156,
-    "target": "Mozart K.171",
-    "target_match_main": false,
-    "target_match_working": false,
-    "public_site_url": null,
-    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/",
-    "public_site_status": "preview inaccessible 2026-11-30 02:20 JST; live edition/detail/PDF reconciliation incomplete",
-    "official_site_url_status": "NEXT_PUBLIC_SITE_URL empty fallback in main frontend/next.config.ts; deployed environment unknown",
-    "detail_and_pdf_status": "not verified live; no PDF downloaded",
-    "difference_status": "main 203 vs branch 156, changes not attributed to Claude; detailed edition/PDF reconciliation incomplete",
-    "rights_status": "unknown",
-    "pdf_downloaded": false
+    "checked_at": "2026-11-30T03:18:05+09:00",
+    "main_reference": "main (CLAUDE.md, docs/workflow.md, frontend/next.config.ts)",
+    "branch_reference": "coordination/gpt-claude-score-queue",
+    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview inferred from next.config.ts, not production URL)",
+    "public_site_status": "inaccessible_unverified",
+    "production_site_url_status": "not_determined_from_next_config_default_empty",
+    "main_catalog_status": "full_inventory_not_reconciled",
+    "branch_queue_count": 196,
+    "work": "Mozart K.172",
+    "work_duplicate_queue": "existing_item_updated",
+    "edition_duplicate_site": "unverified",
+    "parts_and_pdf_publication": "unverified",
+    "claude_changes": "not_attributable_without_complete_diff",
+    "note": "Public site and main are not treated as interchangeable; no claim of unlisted work."
   }
 }
