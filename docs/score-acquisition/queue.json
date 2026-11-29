@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.155/134a metadata re-audited; next K.156/134b",
-    "note": "K.155 score and four parts identified, PDF integrity and rights pending. Continue K.156 without duplicate work."
+    "last_work": "K.156/134b metadata re-audited; next K.157",
+    "note": "B&H score and four parts identified; no PDF inspection or rights approval. Live deployment not verified."
   },
   "items": [
     {
@@ -10189,7 +10189,7 @@
         "scope": "Complete score and four individually listed parts; three movements",
         "imslp_file_id": "01783",
         "file_pages": 7,
-        "edition_comparison": "IMSLP lists alternate 1st version of second movement; inspect score/parts to determine which version is used."
+        "edition_comparison": "IMSLP lists alternate 1st version of second movement; inspect score/parts to determine which version is used. B&H 1881 score #64043 and 1882 B&H four parts #44599-44602 share plate W.A.M.156; same editorial series but score/part musical compatibility unverified. Peters Moser/Becker #01814-#01817 alternative; NMA #481946/#481947 reference only, rights unknown."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -10250,15 +10250,77 @@
         "edition": "historic_score_metadata_verified",
         "parts": "four_parts_listed_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "site_inventory_unverified",
+        "duplication": "main_and_working_catalog_work_id_title_catalog_checked_no_K156_match_live_site_unverified",
         "rights": "japan_republication_unverified",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "IMSLP lists alternate 1st version of second movement; inspect score/parts to determine which version is used. Check all three movements, page order, part compatibility, legibility, original editions and Japan republication rights. Existing SONARIA catalog not confirmed. No PDF retrieved.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-29",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64043",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Series XIV editorial collective (individual editor not established)",
+        "publication_date": "1881",
+        "scope": "Complete score 7 pp, W.A.M.156; alternative score #01783 7 pp and autograph #972088 16 pp",
+        "evidence": "IMSLP score metadata checked 2026-11-29; PDF not opened"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "44599",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Series XIV editors (individual editor unconfirmed)",
+          "scope": "K.156/134b individual part; actual movement coverage unverified",
+          "evidence": "IMSLP parts metadata, 1882 W.A.M.156; PDF not opened"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "44600",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Series XIV editors (individual editor unconfirmed)",
+          "scope": "K.156/134b individual part; actual movement coverage unverified",
+          "evidence": "IMSLP parts metadata, 1882 W.A.M.156; PDF not opened"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "44601",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Series XIV editors (individual editor unconfirmed)",
+          "scope": "K.156/134b individual part; actual movement coverage unverified",
+          "evidence": "IMSLP parts metadata, 1882 W.A.M.156; PDF not opened"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "44602",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "Mozarts Werke Series XIV editors (individual editor unconfirmed)",
+          "scope": "K.156/134b individual part; actual movement coverage unverified",
+          "evidence": "IMSLP parts metadata, 1882 W.A.M.156; PDF not opened"
+        }
+      },
+      "score_part_edition_match": "same_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF page-by-page completeness and second-movement version matching unverified",
+        "1881 score vs 1882 part issue compatibility requires verification"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.3_in_G_major%2C_K.156%2F134b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-29T18:20:45+09:00",
+          "imslp_file_id": "64043;44599;44600;44601;44602",
+          "finding": "B&H 1881 score #64043 and B&H 1882 four individual parts #44599-44602; same Mozarts Werke series/plate W.A.M.156 but musical match not inspected. Alternative Peters Moser/Becker parts #01814-#01817; NMA Bärenreiter 1966 score #481946 and alternate second movement #481947 held as rights-unverified reference."
+        }
+      ]
     },
     {
       "id": "mozart-k157-breitkopf-peters",
@@ -19145,19 +19207,19 @@
     "rights_approved": false
   },
   "latest_site_reconciliation": {
-    "checked_at": "2026-11-29T17:21:23+09:00",
+    "checked_at": "2026-11-29T18:20:45+09:00",
     "main_ref": "main",
     "main_catalog_path": "frontend/src/data/scores/catalog.json",
     "main_catalog_blob_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "main_catalog_work_count": 203,
-    "main_k155_id_matches": [],
+    "main_k156_id_title_catalog_matches": [],
     "working_ref": "coordination/gpt-claude-score-queue",
     "working_catalog_blob_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
     "working_catalog_work_count": 156,
-    "working_k155_id_matches": [],
+    "working_k156_id_title_catalog_matches": [],
     "public_site_url": null,
-    "public_site_status": "Production URL and deployed site not verified in this run; live site reconciliation incomplete",
-    "difference_status": "main and working catalog are different versions; K.155 title/id matching checked, full edition/PDF asset reconciliation not completed; no published/unpublished inference",
-    "notes": "No PDF download, no rights or publication approval. Catalog checks do not establish deployed state."
+    "public_site_status": "Production URL not established; GitHub Pages preview inaccessible; live catalog/detail/PDF verification incomplete",
+    "difference_status": "main and working branch catalog differ (203 vs 156 works); K.156 no exact identity match in either, but deployed status and edition/PDF duplicates unverified",
+    "notes": "Main frontend/next.config.ts has NEXT_PUBLIC_SITE_URL default empty, preview GitHub Pages base path; do not equate preview with production. No PDF obtained, rights approved or published."
   }
 }
