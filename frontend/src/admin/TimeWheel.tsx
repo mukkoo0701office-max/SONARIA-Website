@@ -35,6 +35,11 @@ export default function TimeWheel({
   const settle = useRef<number | undefined>(undefined);
   const frame = useRef<number | undefined>(undefined);
   const index = Math.max(0, options.indexOf(value));
+  // 押した・キーで選んだ直後のなめらかなスクロール中は、途中の位置で選び直さない（連打で戻るのを防ぐ）
+  const target = useRef<number | null>(null);
+  const targetTimer = useRef<number | undefined>(undefined);
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   // 値が候補に無ければ先頭を選ぶ
   useEffect(() => {
@@ -53,6 +58,9 @@ export default function TimeWheel({
     (i: number) => {
       const n = Math.max(0, Math.min(options.length - 1, i));
       if (!options.length) return;
+      target.current = n;
+      window.clearTimeout(targetTimer.current);
+      targetTimer.current = window.setTimeout(() => (target.current = null), 700);
       if (options[n] !== value) onChange(options[n]);
       ref.current?.scrollTo({ top: n * ITEM, behavior: reducedMotion() ? "auto" : "smooth" });
     },
@@ -72,13 +80,18 @@ export default function TimeWheel({
     window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => {
       const i = Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / ITEM)));
-      if (options[i] !== undefined && options[i] !== value) onChange(options[i]);
+      if (target.current !== null) {
+        if (i === target.current) target.current = null;
+        return;
+      }
+      if (options[i] !== undefined && options[i] !== valueRef.current) onChange(options[i]);
     }, 120);
   }
 
   useEffect(
     () => () => {
       window.clearTimeout(settle.current);
+      window.clearTimeout(targetTimer.current);
       if (frame.current !== undefined) cancelAnimationFrame(frame.current);
     },
     [],
