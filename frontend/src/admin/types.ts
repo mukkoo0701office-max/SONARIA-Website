@@ -100,6 +100,19 @@ export type PriceItem = {
   createdAt: string;
 };
 
+/** ホームの「やること」（サーバーの next_action_rules から。メールの通知と同じ文言） */
+export type NextAction = {
+  code: string;
+  urgent: boolean;
+  title: string;
+  steps: string[];
+  name: string | null;
+  ref: string | null;
+  path: string;
+  since: string;
+  isTest: boolean;
+};
+
 /** 一覧の箱: 対応中 / アーカイブ / ゴミ箱 */
 export type InquiryBox = "active" | "archive" | "trash";
 

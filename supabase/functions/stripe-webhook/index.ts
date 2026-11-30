@@ -4,6 +4,7 @@
 // - 入金済みの判定はここだけで行う（支払い後の戻り先ページでは判定しない）
 // 設計: docs/payments/PAYMENTS_DESIGN.md「9. カード決済（Stripe）」
 import postgres from "npm:postgres@3.4.5";
+import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { changeFromEvent, verifySignature } from "../_shared/stripe.ts";
 
 const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
@@ -42,6 +43,8 @@ Deno.serve(async (req) => {
       ) as result`;
     const result = (rows[0] as { result: string } | undefined)?.result ?? "unknown";
     if (result === "unknown") console.error("stripe webhook: no matching payment", event.type);
+    // 入金・異議申し立てで「管理人の番」に入ったら通知（データベースのトリガーが送り出し口に入れた分）
+    await dispatchAdminNotifications(sql as never);
     return json(200, { received: true, result });
   } catch (e) {
     // 500 を返すと Stripe が再送する（一時的な障害に備える）

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { changeRatio, todoCounts, lastDays, lastMonths, revenueByPeriod, summarizeRevenue, trafficByDay, ym } from "../aggregate";
 import { BarChart, LineChart } from "../charts";
@@ -9,8 +10,13 @@ import { chartPrimary, chartSecondary, caseTone } from "../theme";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
 
 export default function DashboardView() {
-  const { t, locale } = useAdmin();
+  const { t, locale, repo } = useAdmin();
   const today = new Date();
+  // やること（サーバーの表から。通知メールと同じ文言）。開いたときに、送れていない通知を送り直す
+  const next = useAdminData((r) => r.listNextActions(locale === "en" ? "en" : "ja"), [locale]);
+  useEffect(() => {
+    void repo?.dispatchNotifications().catch(() => undefined);
+  }, [repo]);
   const days = lastDays(today, 7);
   const months = lastMonths(today, 12);
 
@@ -56,6 +62,37 @@ export default function DashboardView() {
     <>
       <PageTitle title={t.dashboard.title} />
       <LoadState status={data.status === "loading" && !d ? "loading" : data.status === "error" ? "error" : "ready"} onRetry={data.reload}>
+        {/* やること: いちばん上。押すとその案件の画面へ */}
+        <section aria-labelledby="next-title" className="mb-5">
+          <h2 id="next-title" className="mb-2 text-[17px] font-bold">
+            {t.dashboard.nextCount(next.data?.length ?? 0)}
+          </h2>
+          {next.data && next.data.length === 0 ? (
+            <p className="rounded-card border border-line bg-card px-4 py-4 text-[14px] text-muted">{t.dashboard.nextEmpty}</p>
+          ) : (
+            <ul className="grid gap-2">
+              {(next.data ?? []).map((a) => (
+                <li key={`${a.code}-${a.path}`}>
+                  <Link href={a.path} className={`flex items-start gap-3 rounded-card border bg-card px-4 py-3 hover:bg-subtle ${a.urgent ? "border-[#dc3c3d]" : "border-line"}`}>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] font-semibold">{a.name ?? a.title}</span>
+                      <span className="block text-[13px] text-muted">
+                        {a.title}
+                        {a.ref && `・${a.ref}`}・{fmtShortDate(a.since, locale)}
+                      </span>
+                      {a.steps[0] && <span className="mt-0.5 block text-[13px] text-navy">→ {a.steps[0]}</span>}
+                    </span>
+                    <span className="flex flex-none flex-col items-end gap-1">
+                      {a.urgent && <Badge tone="danger">{t.dashboard.urgent}</Badge>}
+                      {a.isTest && <Badge>{t.inquiries.test}</Badge>}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
         <section aria-labelledby="todo-title" className="mb-4">
           <h2 id="todo-title" className="mb-2 text-[15px] font-bold">{t.todo.title}</h2>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
@@ -159,7 +196,7 @@ export default function DashboardView() {
         </div>
 
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
-          <Card title={t.dashboard.actionItems} id="dash-actions">
+          <Card title={t.dashboard.deadlines} id="dash-actions">
             <ul className="grid gap-2 text-[13px]">
               {overdue.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center gap-2">
@@ -173,18 +210,7 @@ export default function DashboardView() {
                   <Link href={adminRoutes.inquiry(i.id)} className="underline">{i.subject}</Link>
                 </li>
               ))}
-              {unreplied.slice(0, 4).map((i) => (
-                <li key={`u-${i.id}`} className="flex flex-wrap items-center gap-2">
-                  <Badge tone="warn">{t.replyState.unreplied}</Badge>
-                  <Link href={adminRoutes.inquiry(i.id)} className="underline">{i.subject}</Link>
-                </li>
-              ))}
-              {teacherPending.slice(0, 3).map((a) => (
-                <li key={a.id} className="flex flex-wrap items-center gap-2">
-                  <Badge tone="info">{t.teacherStatus[a.status]}</Badge>
-                  <Link href={adminRoutes.teachers} className="underline">{a.profile.displayName}</Link>
-                </li>
-              ))}
+              {overdue.length === 0 && dueSoon.length === 0 && <li className="text-muted">{t.common.empty}</li>}
             </ul>
           </Card>
           <Card title={t.dashboard.system} id="dash-system" actions={<Link href={adminRoutes.notifications} className="text-[13px] text-navy underline">{t.dashboard.viewAll}</Link>}>

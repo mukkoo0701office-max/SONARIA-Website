@@ -3,7 +3,7 @@
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
+import type { NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -62,9 +62,18 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     rec.billing = { region: "jp", currency: "JPY", paymentMethod: "bank_transfer", serverQuote: q.ok ? q : undefined };
   }
 
+  const lessons = createDemoLessonRepo();
+  // デモ用の「やること」の文言（本番はデータベースの next_action_rules）
+  const rule = (code: string, ja: boolean): { title: string; steps: string[] } =>
+    ({
+      submission_new: ja ? { title: "新しい申込が届きました", steps: ["リンクを開き、申込の内容を確認する", "「返信文をつくる」で最初の返信を送る"] } : { title: "New request received", steps: ["Check the request and send the first reply"] },
+      lesson_request_new: ja ? { title: "レッスンの予約申請が届きました", steps: ["日を選び、開始時刻を回して「確定する」"] } : { title: "Lesson booking request", steps: ["Confirm a day or ask to reschedule"] },
+      lesson_request_unmatched: ja ? { title: "照合できない予約申請が届きました", steps: ["生徒につなぐか、対応を決める"] } : { title: "Unmatched booking request", steps: ["Link it to a student or decide what to do"] },
+      student_new: ja ? { title: "新規生徒の登録申請が届きました", steps: ["契約を入れて「承認して生徒番号を発行」"] } : { title: "New student sign-up", steps: ["Set the contract and approve"] },
+    })[code] ?? { title: code, steps: [] };
   return {
     kind: "demo",
-    lessons: createDemoLessonRepo(),
+    lessons,
 
     listPrices: () => wait([...prices].sort((a, b) => a.service.localeCompare(b.service) || a.item.localeCompare(b.item) || b.effectiveFrom.localeCompare(a.effectiveFrom))),
     async addPrice(p) {
@@ -314,6 +323,24 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     formFunnel: () => wait(db.formFunnel),
 
     listCalendarEvents: () => wait(db.calendar),
+    async listNextActions(locale) {
+      const ja = locale !== "en";
+      const out: NextAction[] = [];
+      for (const i of db.inquiries) {
+        if (i.trashedAt || i.archivedAt || i.caseStatus === "completed" || i.caseStatus === "cancelled") continue;
+        if (i.readState !== "unread" && i.replyState !== "unreplied") continue;
+        out.push({ code: "submission_new", urgent: false, ...rule("submission_new", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: i.receivedAt, isTest: false });
+      }
+      const [reqs, studs] = await Promise.all([lessons.listRequests(), lessons.listStudents()]);
+      for (const r of reqs) {
+        if (r.status !== "pending" && r.status !== "unmatched") continue;
+        const code = r.status === "unmatched" ? "lesson_request_unmatched" : "lesson_request_new";
+        out.push({ code, urgent: false, ...rule(code, ja), name: r.studentName ?? r.enteredName, ref: r.requestNo, path: `/admin/lessons/detail/?id=${r.id}`, since: r.createdAt, isTest: false });
+      }
+      for (const st of studs) if (st.status === "pending") out.push({ code: "student_new", urgent: false, ...rule("student_new", ja), name: st.fullName, ref: null, path: `/admin/students/detail/?id=${st.id}`, since: st.createdAt, isTest: false });
+      return wait(out.sort((a, b) => a.since.localeCompare(b.since)));
+    },
+    dispatchNotifications: async () => undefined,
 
     listNotifications: () => wait([...db.notifications].sort((a, b) => b.createdAt.localeCompare(a.createdAt))),
     getNotificationSettings: () => wait({ email: "", settings: db.notificationSettings }),
