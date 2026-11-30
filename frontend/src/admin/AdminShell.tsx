@@ -12,7 +12,8 @@ const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "stude
 // 毎日使うもの（スマホは画面下のタブ、PC はサイドバーの上段）
 const primary: Section[] = ["dashboard", "inquiries", "calendar", "students"];
 // それ以外（スマホは「その他」、PC はサイドバーの下段）
-const secondary: Section[] = ["lessons", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
+// レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
+const secondary: Section[] = ["revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
 
 // 下タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {
@@ -67,7 +68,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     );
   }
 
-  const current = sections.find((s) => pathname?.includes(`/admin/${s}`)) ?? "dashboard";
+  // 予約申請の画面は「案件」の中として扱う
+  const found = sections.find((s) => pathname?.includes(`/admin/${s}`)) ?? "dashboard";
+  const current: Section = found === "lessons" ? "inquiries" : found;
 
   async function logout() {
     await adminAuth.logout();

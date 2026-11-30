@@ -14,7 +14,7 @@ const ja = {
     saved: "保存しました",
   },
   student: {
-    back: "生徒管理へ戻る",
+    back: "戻る",
     info: "生徒の情報",
     email: "メール",
     phone: "電話番号",
@@ -62,7 +62,7 @@ const ja = {
     unmatchedNote: "照合できなかった申請（氏名か電話番号の 4 桁が登録と一致しない）",
   },
   request: {
-    back: "レッスン予約へ戻る",
+    back: "戻る",
     student: "生徒",
     unmatchedTitle: "照合できなかった申請",
     unmatchedHelp: "入力された氏名・4 桁が登録と一致しませんでした。本人と確認できた場合だけ、生徒につないでください。",
@@ -128,7 +128,7 @@ const en: LessonAdminCopy = {
     saved: "Saved",
   },
   student: {
-    back: "Back to students",
+    back: "Back",
     info: "Student details",
     email: "Email",
     phone: "Phone",
@@ -176,7 +176,7 @@ const en: LessonAdminCopy = {
     unmatchedNote: "Unmatched requests (name or 4 digits did not match a registration)",
   },
   request: {
-    back: "Back to lesson bookings",
+    back: "Back",
     student: "Student",
     unmatchedTitle: "Unmatched request",
     unmatchedHelp: "The name and 4 digits did not match a registration. Link it only after confirming the person.",

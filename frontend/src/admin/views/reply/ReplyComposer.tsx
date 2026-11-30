@@ -148,6 +148,23 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     return () => clearTimeout(timer);
   }, [purpose, lang, selected, inputs, subject, body, loaded, repo, inq.id]);
 
+  // 別のアプリへ移る・画面を閉じるときは、待たずにすぐ保存する（iPhone で書きかけが消えないように）
+  const latest = useRef<() => void>(() => {});
+  latest.current = () => {
+    if (!loaded || !repo || firstSave.current) return;
+    void repo.saveReplyDraft(inq.id, { purpose, locale: lang, selected: selected ?? [], inputs: inputs as Record<string, string>, subject, body }).catch(() => undefined);
+  };
+  useEffect(() => {
+    const flush = () => document.visibilityState === "hidden" && latest.current();
+    const onHide = () => latest.current();
+    document.addEventListener("visibilitychange", flush);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", flush);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
+
   // メールアプリから戻ってきたら「送りましたか？」を出す
   useEffect(() => {
     const onVisible = () => {

@@ -18,3 +18,11 @@ export function turnOf(c: { caseStatus: CaseStatus; readState: ReadState; replyS
 
 /** 並べ順: 管理人の番 → 予定 → 相手待ち → 完了 */
 export const turnOrder: Record<Turn, number> = { mine: 0, scheduled: 1, waiting: 2, done: 3 };
+
+/** 予約申請の番。確定して希望日がすべて過ぎたものは完了とみなす */
+export function requestTurn(status: string, lastDay: string | null, today: string): Turn {
+  if (status === "pending" || status === "unmatched") return "mine";
+  if (status === "reschedule") return "waiting";
+  if (status === "confirmed") return lastDay && lastDay < today ? "done" : "scheduled";
+  return "done";
+}
