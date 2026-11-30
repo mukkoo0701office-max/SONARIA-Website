@@ -870,6 +870,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(q.test?.matched, true, JSON.stringify(q));
     assert.equal(psql(`select is_test from public.lesson_requests where id = '${q.test.requestId}'`), "t");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '【テスト】%'`), "2");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '%【テスト】%【テスト】%'`), "0");
   });
 
   await check("テスト送信: 状態の要約は合言葉が要る。テストの行だけを返す", async () => {
