@@ -91,6 +91,11 @@ const ja = {
   },
   dashboard: {
     title: "ホーム",
+    next: "やること",
+    nextCount: (n: number) => `やること（${n}）`,
+    nextEmpty: "いま対応が必要なものはありません。",
+    urgent: "至急",
+    deadlines: "締切",
     todayPv: "本日の PV",
     todayVisitors: "本日の訪問者",
     monthRevenue: "今月の総収益",
@@ -787,6 +792,11 @@ const en: AdminCopy = {
   },
   dashboard: {
     title: "Home",
+    next: "To do",
+    nextCount: (n: number) => `To do (${n})`,
+    nextEmpty: "Nothing needs your attention right now.",
+    urgent: "Urgent",
+    deadlines: "Deadlines",
     todayPv: "Page views today",
     todayVisitors: "Visitors today",
     monthRevenue: "Revenue this month",

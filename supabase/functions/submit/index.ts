@@ -3,8 +3,8 @@
 // - 入力を検証し、private.accept_submission で保存する（送信回数制限・二重送信防止はデータベース側）
 // - データベースへはランタイムが自動で渡す SUPABASE_DB_URL で接続する（API キーをコードや GitHub に置かない）
 import postgres from "npm:postgres@3.4.5";
+import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_shared/validate.ts";
-import { buildNotifyMail } from "../_shared/notify.ts";
 import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
 import { createIntent, readiness, retrieveIntent, type PreparedCard } from "../_shared/checkout.ts";
 import { isTestRequest, TEST_MAX_PER_HOUR } from "../_shared/testToken.ts";
@@ -19,34 +19,8 @@ const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "")
 const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 const maxPerHour = Number(Deno.env.get("RATE_LIMIT_PER_HOUR") ?? "10") || 10;
 
-// 管理人への通知（Resend）。両方そろっているときだけ送る
-const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
-const notifyTo = Deno.env.get("ADMIN_NOTIFY_EMAIL") ?? "";
-// 送信元: 独自ドメインを Resend で認証するまでは Resend の共用アドレス（アカウント本人宛てにだけ届く）
-const mailFrom = Deno.env.get("MAIL_FROM") || "SONARIA <onboarding@resend.dev>";
-const dashboardUrl = Deno.env.get("ADMIN_DASHBOARD_URL") ||
-  "https://supabase.com/dashboard/project/oqhehjaeqjsuyblokonz/editor";
+// 管理画面のサイト（テスト送信の応答に管理画面のリンクを返す）。管理人への通知は _shared/adminNotify.ts
 const adminSiteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
-
-// 通知のリンクは、その案件の管理画面（管理画面はプレビューのサイトにある）。テストの送信は件名に【テスト】
-async function notifyAdmin(kind: Parameters<typeof buildNotifyMail>[0], receipt: string, submissionId: string | null, isTest: boolean): Promise<void> {
-  if (!resendKey || !notifyTo) return;
-  const url = submissionId ? `${adminSiteUrl}/admin/inquiries/detail/?id=${submissionId}` : dashboardUrl;
-  const base = buildNotifyMail(kind, receipt, new Date(), url);
-  const mail = isTest ? { ...base, subject: `【テスト】${base.subject}` } : base;
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: mailFrom, to: [notifyTo], subject: mail.subject, text: mail.text }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) console.error("notify failed", res.status);
-  } catch (e) {
-    // 通知に失敗しても受付は成立している（保存済み）。お客さんにはエラーを返さない
-    console.error("notify error", e instanceof Error ? e.message : "unknown");
-  }
-}
 
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
@@ -236,7 +210,8 @@ Deno.serve(async (req) => {
       await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
       payment = await startPayment(r.receipt_no);
       const sid = ((await sql`select id from public.submissions where receipt_no = ${r.receipt_no}`)[0] as { id: string } | undefined)?.id ?? null;
-      await notifyAdmin(v.kind, r.receipt_no, sid, testing);
+      // 管理人への通知（データベースのトリガーが送り出し口に入れた分を送る。テストの印は mark_test のあとに写る）
+      await dispatchAdminNotifications(sql as never);
       if (test && sid) test = { ...test, adminUrl: `${adminSiteUrl}/admin/inquiries/detail/?id=${sid}` };
     } else if (r.result === "duplicate" && r.receipt_no) {
       payment = await existingPayment(r.receipt_no);

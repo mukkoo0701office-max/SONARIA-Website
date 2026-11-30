@@ -920,6 +920,45 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(Number(psql("select count(*) from public.submissions where not is_test")) + Number(psql("select count(*) from public.students where not is_test")), before);
   });
 
+  // ── 次にやること・管理人への通知（2026-11-30）──
+  await check("通知: 受付で送り出し口に 1 行（送信サービス未設定なら skipped）。入金は 1 回だけ。異議申し立ては至急", async () => {
+    const r = await post({ ...lesson, customer: { ...lesson.customer, email: "notify@example.com" } }, { ip: "203.0.113.90" });
+    const j = await r.json();
+    assert.equal(r.status, 200, JSON.stringify(j));
+    assert.equal(psql(`select status || '|' || coalesce(last_error, '') from private.admin_notify_outbox where ref = '${j.receipt}' and code = 'submission_new'`), "skipped|not_configured");
+    const sid = psql(`select id from public.submissions where receipt_no = '${j.receipt}'`);
+    // 届いてから時間がたって入金 → 「入金がありました」。同じ状態に戻っても重複しない
+    psql(`update public.submissions set created_at = now() - interval '2 hours' where id = '${sid}'`);
+    psql(`update public.submissions set status = 'paid' where id = '${sid}'`);
+    psql(`update public.submissions set status = 'in_progress' where id = '${sid}'`);
+    psql(`update public.submissions set status = 'paid' where id = '${sid}'`);
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${sid}' and code = 'submission_paid'`), "1");
+    // 異議申し立て
+    const pid = psql(`insert into public.payments (submission_id, method, currency, amount, status) values ('${sid}', 'card', 'JPY', 6000, 'disputed') returning id`).split("\n")[0];
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${pid}' and code = 'payment_disputed'`), "1");
+  });
+
+  await check("通知: 管理人自身の操作では通知しない", async () => {
+    const sid = psql("select id from public.submissions where receipt_no is not null and status <> 'paid' and kind = 'lesson' order by created_at desc limit 1");
+    const before = psql(`select count(*) from private.admin_notify_outbox where entity_id = '${sid}'`);
+    // 管理人のセッション（auth.uid() あり）での更新を再現
+    psql(`select set_config('request.jwt.claim.sub', (select user_id::text from public.admins limit 1), true); update public.submissions set status = 'paid', created_at = now() - interval '2 hours' where id = '${sid}'`);
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${sid}'`), before);
+  });
+
+  await check("やること: 管理人だけ。至急が先頭。予約申請・生徒の承認待ちも入る", async () => {
+    const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someone("rpc/admin_next_actions", { method: "POST", body: "{}" })).status, 200);
+    const r = await rpc("admin_next_actions", {});
+    assert.equal(r.status, 200, await r.clone().text());
+    const list = await r.json();
+    assert.ok(Array.isArray(list) && list.length > 0);
+    assert.equal(list[0].code, "payment_disputed");
+    assert.equal(list[0].urgent, true);
+    assert.ok(list.every((x) => typeof x.path === "string" && x.path.startsWith("/admin/")));
+    assert.ok(list.some((x) => x.code === "lesson_request_new" || x.code === "lesson_request_unmatched" || x.code === "student_new"));
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

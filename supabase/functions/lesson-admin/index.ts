@@ -5,6 +5,7 @@
 // - Apple カレンダーへの反映は calendar_events に「あるべき状態」を書くだけ（同期は別の処理）
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
+import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
 import { buildLessonMail, confirmLabels, type MailKind } from "../_shared/lesson.ts";
 
@@ -127,6 +128,10 @@ Deno.serve(async (req) => {
   const start = typeof b.start === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.start) ? b.start : null;
 
   try {
+    // 管理人への通知で送れていない分を送り直す（ホームを開いたときに呼ぶ）
+    if (b.action === "dispatch_notifications") {
+      return json(200, await dispatchAdminNotifications(sql as never), origin);
+    }
     // 送り直し（失敗したメール）
     if (b.action === "resend") {
       const nid = typeof b.notificationId === "string" && UUID.test(b.notificationId) ? b.notificationId : null;

@@ -3,7 +3,7 @@
 // 将来はサーバー側（認証済みの管理者 API）に接続する実装を追加し、getAdminRepository() で切り替える。
 // 注: 本番のデータを静的な HTML／JavaScript に埋め込んではいけない（docs/admin/ADMIN_SYSTEM_DESIGN.md）
 
-import type { InquiryBox,
+import type { NextAction, InquiryBox,
   AdReport,
   AdSettings,
   SiteDailyMetric,
@@ -117,6 +117,10 @@ export interface AdminRepository {
   listCalendarEvents(): Promise<CalendarEvent[]>;
 
   listNotifications(): Promise<Notification[]>;
+  /** ホームの「やること」（いまの状態から。メールと同じ文言） */
+  listNextActions(locale: "ja" | "en"): Promise<NextAction[]>;
+  /** 送れていない管理人への通知を送り直す（ホームを開いたとき。失敗しても無視してよい） */
+  dispatchNotifications(): Promise<void>;
   getNotificationSettings(): Promise<{ email: string; settings: NotificationSetting[] }>;
   saveNotificationSettings(settings: NotificationSetting[]): Promise<void>;
 

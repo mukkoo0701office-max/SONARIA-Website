@@ -4,9 +4,10 @@
 // - 書き込みは private.lesson_register / private.lesson_request だけ（送信回数の制限・送信 ID での二重防止つき）
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
+import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID } from "../_shared/validate.ts";
 import { TEST_MAX_PER_HOUR, testMode } from "../_shared/testToken.ts";
-import { buildLessonNotifyMail, checkCandidates, INSTRUMENTS, LESSON_RULES, nameKey, phoneDigits, todayInTokyo, type LessonNotify } from "../_shared/lesson.ts";
+import { checkCandidates, INSTRUMENTS, LESSON_RULES, nameKey, phoneDigits, todayInTokyo } from "../_shared/lesson.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -14,9 +15,6 @@ const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 const maxPerHour = Number(Deno.env.get("RATE_LIMIT_PER_HOUR") ?? "10") || 10;
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
-const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
-const notifyTo = Deno.env.get("ADMIN_NOTIFY_EMAIL") ?? "";
-const mailFrom = Deno.env.get("MAIL_FROM") || "SONARIA <onboarding@resend.dev>";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // 管理画面の場所（通知メールのリンク）。管理画面はプレビューのサイトにある
 const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
@@ -37,21 +35,6 @@ const json = (status: number, body: unknown, origin: string | null) =>
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 // 管理人への通知（その申請の管理画面へのリンクと、やること。個人情報は書かない）
-async function notifyAdmin(n: LessonNotify, isTest = false) {
-  if (!resendKey || !notifyTo) return;
-  const base = buildLessonNotifyMail(n);
-  const mail = isTest ? { ...base, subject: `【テスト】${base.subject}` } : base;
-  try {
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: mailFrom, to: [notifyTo], subject: mail.subject, text: mail.text }),
-      signal: AbortSignal.timeout(5000),
-    });
-  } catch {
-    // 通知の失敗で受付を止めない
-  }
-}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -99,7 +82,8 @@ Deno.serve(async (req) => {
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
-        if (s) await notifyAdmin({ kind: "register", at: new Date(), url: `${siteUrl}/admin/students/detail/?id=${s.id}` }, testing);
+        // 管理人への通知（送り出し口から。文言は next_action_rules）
+        await dispatchAdminNotifications(sql as never);
         // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
         if (testing && s) return json(200, { status: "accepted", test: { studentId: s.id, adminUrl: `${siteUrl}/admin/students/detail/?id=${s.id}` } }, origin);
       }
@@ -119,7 +103,7 @@ Deno.serve(async (req) => {
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         const q = (await sql`select id, request_no, student_id from public.lesson_requests where idempotency_key = ${key}::uuid`)[0] as { id: string; request_no: string; student_id: string | null } | undefined;
-        if (q) await notifyAdmin({ kind: "request", at: new Date(), url: `${siteUrl}/admin/lessons/detail/?id=${q.id}`, requestNo: q.request_no, matched: q.student_id !== null, days: candidates.length }, testing);
+        await dispatchAdminNotifications(sql as never);
         if (testing && q) return json(200, { status: "accepted", test: { requestId: q.id, requestNo: q.request_no, matched: q.student_id !== null, adminUrl: `${siteUrl}/admin/lessons/detail/?id=${q.id}` } }, origin);
       }
       // 照合できたかどうかにかかわらず同じ応答

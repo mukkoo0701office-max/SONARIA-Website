@@ -4,7 +4,7 @@
 //   未接続の項目は空のデータを返す（架空のデータを本番の管理画面に混ぜない）。保存はエラーにする
 
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { CalendarEvent,
+import type { NextAction, CalendarEvent,
   ActivityKind,
   AdSettings,
   CaseActivity,
@@ -348,6 +348,14 @@ export function createSupabaseRepository(): AdminRepository {
     trafficBreakdown: async () => [],
     scoreDownloads: async () => [],
     formFunnel: async () => [],
+    async listNextActions(locale) {
+      type R = { code: string; urgent: boolean; title_ja: string; steps_ja: string[]; title_en: string; action_en: string; name: string | null; ref: string | null; path: string; since: string; is_test: boolean };
+      const rows = (await rest<R[]>("rpc/admin_next_actions", { method: "POST", body: {} })) ?? [];
+      return rows.map((r) => ({ code: r.code, urgent: r.urgent, title: locale === "en" ? r.title_en : r.title_ja, steps: locale === "en" ? [r.action_en] : r.steps_ja, name: r.name, ref: r.ref, path: r.path, since: r.since, isTest: r.is_test }));
+    },
+    async dispatchNotifications() {
+      await callFunction("lesson-admin", { action: "dispatch_notifications" }).catch(() => undefined);
+    },
     // カレンダー: レッスンの【希望】【確定】（calendar_events の「あるべき予定」）と、案件の予定日時・締切
     async listCalendarEvents() {
       type CalRow = { id: string; kind: "tentative" | "confirmed"; summary: string; starts_at: string; ends_at: string; request_id: string | null; lesson_bookings: { request_id: string; status: string } | null };
