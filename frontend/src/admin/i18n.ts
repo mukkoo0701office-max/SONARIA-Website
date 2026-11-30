@@ -19,6 +19,7 @@ const ja = {
   demoBanner: "デモデータを表示しています。実在の人物・案件・売上ではありません。外部サービス（認証・データベース・メール・決済・アクセス解析）は未接続です。",
   nav: {
     dashboard: "ダッシュボード",
+    tour: "ツアー（体験）",
     inquiries: "お問い合わせ",
     lessons: "レッスン予約",
     students: "生徒管理",
@@ -698,7 +699,7 @@ export type AdminCopy = typeof ja;
 const en: AdminCopy = {
   brand: "SONARIA Admin",
   demoBanner: "Showing DEMO data. These are not real people, cases or revenue. External services (authentication, database, email, payments, analytics) are not connected.",
-  nav: { dashboard: "Dashboard", inquiries: "Inquiries", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", notifications: "Notifications" },
+  nav: { dashboard: "Dashboard", tour: "Tour", inquiries: "Inquiries", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", notifications: "Notifications" },
   logout: "Log out",
   langSwitch: "日本語",
   menu: "Menu",

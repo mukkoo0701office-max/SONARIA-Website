@@ -5,7 +5,7 @@
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID } from "../_shared/validate.ts";
-import { isTestRequest, TEST_MAX_PER_HOUR } from "../_shared/testToken.ts";
+import { TEST_MAX_PER_HOUR, testMode } from "../_shared/testToken.ts";
 import { buildLessonNotifyMail, checkCandidates, INSTRUMENTS, LESSON_RULES, nameKey, phoneDigits, todayInTokyo, type LessonNotify } from "../_shared/lesson.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
@@ -60,7 +60,9 @@ Deno.serve(async (req) => {
   if (!isAllowedOrigin(origin, origins)) return json(403, { error: "origin_not_allowed" }, origin);
   if (!sql) return json(503, { error: "not_configured" }, origin);
   // テストの送信（合言葉が一致したときだけ）。テストの状態の要約もここから返す（テストの行だけ）
-  const testing = isTestRequest(req);
+  const mode = await testMode(req, sql as never);
+  if (mode === "denied") return json(403, { error: "forbidden" }, origin);
+  const testing = mode === true;
   const max = testing ? TEST_MAX_PER_HOUR : maxPerHour;
   const key = req.headers.get("idempotency-key") ?? "";
   if (!UUID.test(key)) return json(400, { error: "invalid", errors: ["idempotency_key"] }, origin);

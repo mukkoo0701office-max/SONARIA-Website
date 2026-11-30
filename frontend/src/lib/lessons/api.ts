@@ -14,7 +14,44 @@ function keyFor(body: string): string {
   return k;
 }
 
+// 管理画面の「ツアー（体験）」: 公開のフォームを iframe（?tour=1）で開き、送信は親の管理画面に任せる。
+// 親がログイン中の管理人の権限で【テスト】として送る（デモでは送らない）。公開のコードに管理画面の処理を持ち込まないための仕組み
+export const TOUR_SEND = "sonaria-tour-send";
+export const TOUR_RESULT = "sonaria-tour-result";
+
+function inTour(): boolean {
+  if (typeof window === "undefined" || window.parent === window) return false;
+  // iframe の中でページを移っても（登録の完了 → 予約申請へ など）ツアーのまま。トップのページには効かない（親が自分自身）
+  try {
+    if (new URLSearchParams(window.location.search).get("tour") === "1") sessionStorage.setItem("sonaria-tour", "1");
+    return sessionStorage.getItem("sonaria-tour") === "1";
+  } catch {
+    return new URLSearchParams(window.location.search).get("tour") === "1";
+  }
+}
+
+function sendViaTour(payload: Record<string, unknown>): Promise<LessonSendResult> {
+  return new Promise((resolve) => {
+    const id = crypto.randomUUID();
+    const timer = window.setTimeout(() => done("error"), 30_000);
+    function done(r: LessonSendResult) {
+      window.clearTimeout(timer);
+      window.removeEventListener("message", onMessage);
+      resolve(r);
+    }
+    function onMessage(e: MessageEvent) {
+      // 同じサイトの親（管理画面）からの返事だけを受け取る
+      if (e.origin !== window.location.origin || e.source !== window.parent) return;
+      const d = e.data as { type?: string; id?: string; result?: LessonSendResult };
+      if (d?.type === TOUR_RESULT && d.id === id && d.result) done(d.result);
+    }
+    window.addEventListener("message", onMessage);
+    window.parent.postMessage({ type: TOUR_SEND, id, payload }, window.location.origin);
+  });
+}
+
 export async function sendLesson(payload: Record<string, unknown>): Promise<LessonSendResult> {
+  if (inTour()) return sendViaTour(payload);
   const submit = submitEndpoint();
   const rest = supabaseRest();
   if (!submit || !rest) return "not_connected";
