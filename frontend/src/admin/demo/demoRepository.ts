@@ -131,6 +131,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       pay.status = pay.refundedAmount >= (pay.receivedAmount ?? pay.amount) ? "refunded" : "partially_refunded";
       return wait({ amount: a });
     },
+    testDataCounts: async () => wait({ submissions: 0, students: 0, requests: 0 }),
+    deleteTestData: async () => wait({ submissions: 0, students: 0, requests: 0 }),
     // デモ: 設定の例（実際の Stripe には接続しない）
     async checkPayments() {
       return wait({

@@ -7,6 +7,7 @@ import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_s
 import { buildNotifyMail } from "../_shared/notify.ts";
 import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
 import { createIntent, readiness, retrieveIntent, type PreparedCard } from "../_shared/checkout.ts";
+import { isTestRequest, TEST_MAX_PER_HOUR } from "../_shared/testToken.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
 // 既定の許可 Origin（プレビュー）。本番ドメインが決まったら Secrets の ALLOWED_ORIGINS で追加する
@@ -25,10 +26,14 @@ const notifyTo = Deno.env.get("ADMIN_NOTIFY_EMAIL") ?? "";
 const mailFrom = Deno.env.get("MAIL_FROM") || "SONARIA <onboarding@resend.dev>";
 const dashboardUrl = Deno.env.get("ADMIN_DASHBOARD_URL") ||
   "https://supabase.com/dashboard/project/oqhehjaeqjsuyblokonz/editor";
+const adminSiteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
 
-async function notifyAdmin(kind: Parameters<typeof buildNotifyMail>[0], receipt: string): Promise<void> {
+// 通知のリンクは、その案件の管理画面（管理画面はプレビューのサイトにある）。テストの送信は件名に【テスト】
+async function notifyAdmin(kind: Parameters<typeof buildNotifyMail>[0], receipt: string, submissionId: string | null, isTest: boolean): Promise<void> {
   if (!resendKey || !notifyTo) return;
-  const mail = buildNotifyMail(kind, receipt, new Date(), dashboardUrl);
+  const url = submissionId ? `${adminSiteUrl}/admin/inquiries/detail/?id=${submissionId}` : dashboardUrl;
+  const base = buildNotifyMail(kind, receipt, new Date(), url);
+  const mail = isTest ? { ...base, subject: `【テスト】${base.subject}` } : base;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -159,7 +164,7 @@ async function existingPayment(receipt: string): Promise<NextPayment> {
 function cors(origin: string | null): Record<string, string> {
   const h: Record<string, string> = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info, idempotency-key",
+    "Access-Control-Allow-Headers": "content-type, apikey, authorization, x-client-info, idempotency-key, x-sonaria-test",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -182,6 +187,8 @@ Deno.serve(async (req) => {
   if (!sql) return json(503, { error: "not_configured" }, origin);
 
   const key = req.headers.get("idempotency-key") ?? "";
+  // テストの送信（合言葉が一致したときだけ）
+  const testing = isTestRequest(req);
   if (!UUID.test(key)) return json(400, { error: "invalid", errors: ["idempotency-key: uuid required"] }, origin);
 
   const text = await req.text();
@@ -215,21 +222,27 @@ Deno.serve(async (req) => {
     const rows = await sql`
       select result, receipt_no from private.accept_submission(
         ${ip}, ${key}::uuid, ${v.kind}, ${v.locale}, ${v.name}, ${v.email},
-        ${JSON.stringify(v.payload)}::text::jsonb, ${v.estimate}::int, ${maxPerHour}::int
+        ${JSON.stringify(v.payload)}::text::jsonb, ${v.estimate}::int, ${testing ? TEST_MAX_PER_HOUR : maxPerHour}::int
       )`;
     const r = rows[0] as { result: string; receipt_no: string | null } | undefined;
     if (!r) return json(500, { error: "server_error" }, origin);
     if (r.result === "rate_limited") return json(429, { error: "rate_limited" }, origin);
     // 新規の受付だけ通知する（同じ送信の再送＝duplicate では送らない）
     let payment: NextPayment = { mode: "none" };
+    let test: Record<string, unknown> | undefined;
     if (r.result === "accepted" && r.receipt_no) {
+      // テストの送信: 先に印を付ける（通知・支払いの記録もテストの案件として残る）
+      if (testing) test = ((await sql`select private.mark_test(${key}::uuid) as t`)[0] as { t: Record<string, unknown> }).t;
       await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
       payment = await startPayment(r.receipt_no);
-      await notifyAdmin(v.kind, r.receipt_no);
+      const sid = ((await sql`select id from public.submissions where receipt_no = ${r.receipt_no}`)[0] as { id: string } | undefined)?.id ?? null;
+      await notifyAdmin(v.kind, r.receipt_no, sid, testing);
+      if (test && sid) test = { ...test, adminUrl: `${adminSiteUrl}/admin/inquiries/detail/?id=${sid}` };
     } else if (r.result === "duplicate" && r.receipt_no) {
       payment = await existingPayment(r.receipt_no);
     }
-    return json(200, { status: r.result, receipt: r.receipt_no, payment }, origin);
+    // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
+    return json(200, { status: r.result, receipt: r.receipt_no, payment, ...(test ? { test } : {}) }, origin);
   } catch (e) {
     // 入力内容（個人情報）はログに出さない
     console.error("accept_submission failed", e instanceof Error ? e.message : "unknown");
