@@ -229,7 +229,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-revenue-en`);
 
   if (vp === "mobile") {
-    await page.locator('button[aria-controls="admin-mobile-nav"]').click();
+    await page.locator('button[aria-controls="admin-more"]').click();
     await shot(page, `${vp}-menu-open`, false);
   }
 
