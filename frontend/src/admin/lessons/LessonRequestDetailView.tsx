@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
+import TimeWheel from "../TimeWheel";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
@@ -151,13 +152,12 @@ export default function LessonRequestDetailView() {
                   <p className="font-semibold">{t.range(cand.day, cand.from, cand.to)}</p>
                   {minutes && starts.length > 0 ? (
                     <div className="flex flex-wrap items-end gap-3">
-                      <Field label={t.start} htmlFor="start-time">
-                        <select id="start-time" value={start} onChange={(e) => setStart(e.target.value)} className={inputClass}>
-                          <option value="">—</option>
-                          {starts.map((x) => <option key={x} value={x}>{x}</option>)}
-                        </select>
-                      </Field>
-                      {start && <p className="pb-2 text-[14px] tabular-nums">{t.end(plusMin(start, minutes))}</p>}
+                      {/* 開始時刻はホイールで選ぶ（ツアーと同じ操作） */}
+                      <div className="grid gap-1">
+                        <p id="start-time-label" className="text-[12px] font-semibold text-muted">{t.start}</p>
+                        <TimeWheel id="start-time" labelledBy="start-time-label" options={starts} value={start} onChange={setStart} />
+                      </div>
+                      {start && <p className="pb-2 text-[16px] font-semibold tabular-nums">{t.end(plusMin(start, minutes))}</p>}
                     </div>
                   ) : (
                     <p className="text-[13px] font-bold">{minutes ? t.noStart : t.noContract}</p>

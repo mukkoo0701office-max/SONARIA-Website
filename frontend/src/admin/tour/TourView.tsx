@@ -4,12 +4,14 @@
 // - フォームの送信は iframe から postMessage で受け取り、ログイン中の管理人の権限で【テスト】として送る（サーバーが管理人かを確かめる）
 // - デモ（ログインなし）では送らない
 // - 終わったらテストデータを 1 回で削除できる（TestDataCard）
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TOUR_RESULT, TOUR_SEND, type LessonSendResult } from "@/lib/lessons/api";
+import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import { withBasePath } from "@/lib/paths";
 import { useAdmin } from "../AdminContext";
 import { sendPublicAsAdminTest } from "../supabase/client";
 import { buttonPrimary, buttonSecondary, PageTitle } from "../ui";
+import TimeWheel from "../TimeWheel";
 import TestDataCard from "../views/TestDataCard";
 import { TOUR_STEPS, tourCopy, type TourStepId } from "./copy";
 
@@ -42,6 +44,9 @@ export default function TourView() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [frameNonce, setFrameNonce] = useState(0);
   const [name, setName] = useState("");
+  const [sentCands, setSentCands] = useState<Candidate[]>([]);
+  // ⑤⑥の操作（ツアーの中だけで再現。何も送らない）
+  const [pickDay, setPickDay] = useState<string | null>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const keys = useRef(new Map<string, string>());
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -51,6 +56,10 @@ export default function TourView() {
     async (payload: Record<string, unknown>, reply: (r: LessonSendResult) => void) => {
       const action = payload.action === "request" ? "request" : "register";
       if (typeof payload.name === "string" && payload.name.trim()) setName(payload.name.trim());
+      if (action === "request" && Array.isArray(payload.candidates) && payload.candidates.length) {
+        setSentCands(payload.candidates as Candidate[]);
+        setPickDay(null);
+      }
       const set = action === "request" ? setRequest : setRegister;
       set({ kind: "sending" });
       if (demo) {
@@ -103,8 +112,14 @@ export default function TourView() {
   const lang = locale === "en" ? "en" : "ja";
   const formPath = step === "request" ? `/${lang}/lessons/book/?tour=1` : `/${lang}/lessons/register/?tour=1`;
   const studentName = name || c.ledger.sampleName;
-  const candidates: Candidate[] =
-    request?.kind === "request" && request.candidates.length ? request.candidates : [3, 5, 7].map((n) => ({ day: jstDay(n), from: "10:00", to: "20:00" }));
+  // 送った希望日があればそれを、無ければ見本（例: 明日 10〜20 時、4 日後 15〜17 時、6 日後 12〜18 時）
+  const candidates: Candidate[] = sentCands.length
+    ? sentCands
+    : [
+        { day: jstDay(1), from: "10:00", to: "20:00" },
+        { day: jstDay(4), from: "15:00", to: "17:00" },
+        { day: jstDay(6), from: "12:00", to: "18:00" },
+      ];
 
   return (
     <div className="grid gap-5">
@@ -175,7 +190,19 @@ export default function TourView() {
           )}
           {s.left === "mail" && <MailMock c={c} />}
           {s.left === "ledger" && <LedgerMock c={c} name={studentName} />}
-          {(s.left === "calendar" || s.left === "calendarAfter") && <CalendarMock c={c} name={studentName} candidates={candidates} after={s.left === "calendarAfter"} />}
+          {s.left === "calendar" && (
+            <CalendarMock
+              c={c}
+              lang={lang}
+              name={studentName}
+              candidates={candidates}
+              onOpen={(day) => {
+                setPickDay(day);
+                go(TOUR_STEPS.indexOf("confirm"));
+              }}
+            />
+          )}
+          {s.left === "calendarAfter" && <ConfirmPlayground c={c} lang={lang} name={studentName} candidates={candidates} day={pickDay} setDay={setPickDay} />}
         </div>
 
         {/* 右: 説明と、届いたものへのリンク */}
@@ -304,29 +331,147 @@ function LedgerMock({ c, name }: { c: C; name: string }) {
   );
 }
 
-function CalendarMock({ c, name, candidates, after }: { c: C; name: string; candidates: Candidate[]; after: boolean }) {
-  const fmt = (d: string) => {
-    const [, m, day] = d.split("-").map(Number);
-    return `${m}/${day}`;
-  };
+const fmtDay = (d: string, lang: "ja" | "en") => {
+  const date = new Date(`${d}T00:00:00+09:00`);
+  const wd = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "ja-JP", { weekday: "short", timeZone: "Asia/Tokyo" }).format(date);
+  const [, m, day] = d.split("-").map(Number);
+  return lang === "en" ? `${wd} ${m}/${day}` : `${m}/${day}（${wd}）`;
+};
+const plus60 = (hm: string) => {
+  const m = toMinutes(hm) + 60;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+};
+
+// ⑤ 【希望】の予定を押すと中身（時間・メモ・URL）が開く。URL は ⑥ をその日を選んだ状態で開く
+function CalendarMock({ c, lang, name, candidates, onOpen }: { c: C; lang: "ja" | "en"; name: string; candidates: Candidate[]; onOpen: (day: string) => void }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const ev = candidates.find((x) => x.day === open);
   return (
     <Frame title={c.cal.title}>
+      <p className="mb-2 text-[12px] text-muted">{c.cal.tapHint}</p>
       <ul className="grid gap-2">
-        {candidates.map((x, i) => {
-          const kept = after && i === 0;
-          const gone = after && i !== 0;
-          return (
-            <li key={x.day} className={`grid grid-cols-[48px_1fr] items-center gap-3 ${gone ? "opacity-50" : ""}`}>
-              <span className="text-[13px] font-semibold tabular-nums">{fmt(x.day)}</span>
-              <span className={`rounded-control border-l-4 px-3 py-2 text-[13px] ${kept ? "border-navy bg-navy text-white" : "border-gold bg-subtle"} ${gone ? "line-through" : ""}`}>
-                {kept ? `${c.cal.confirmed}${name}｜${c.cal.lesson} 18:00–19:00` : `${c.cal.desired}${name}｜${c.cal.lesson} ${x.from}–${x.to}`}
-                {gone && <span className="sr-only">（{c.cal.removed}）</span>}
-              </span>
-            </li>
-          );
-        })}
+        {candidates.map((x) => (
+          <li key={x.day} className="grid grid-cols-[72px_1fr] items-center gap-2">
+            <span className="text-[13px] font-semibold tabular-nums">{fmtDay(x.day, lang)}</span>
+            <button
+              type="button"
+              aria-expanded={open === x.day}
+              onClick={() => setOpen(open === x.day ? null : x.day)}
+              className={`rounded-control border-l-4 border-gold px-3 py-2 text-left text-[13px] hover:bg-line/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy ${open === x.day ? "bg-line/40" : "bg-subtle"}`}
+            >
+              {c.cal.desired}
+              {name}｜{c.cal.lesson} <span className="tabular-nums">{x.from}–{x.to}</span>
+            </button>
+          </li>
+        ))}
       </ul>
+      {ev && (
+        <div className="mt-3 grid gap-2 rounded-control border border-line p-3 text-[13px]">
+          <p className="font-bold">
+            {c.cal.desired}
+            {name}｜{c.cal.lesson}
+          </p>
+          <p className="tabular-nums">
+            {fmtDay(ev.day, lang)} {ev.from}–{ev.to}
+          </p>
+          <div>
+            <p className="text-[12px] text-muted">{c.cal.notes}</p>
+            <p>{c.cal.todo}</p>
+          </div>
+          <div>
+            <p className="text-[12px] text-muted">{c.cal.url}</p>
+            <button type="button" className="text-left text-navy underline" onClick={() => onOpen(ev.day)}>
+              {c.cal.open}
+            </button>
+          </div>
+          <button type="button" className="justify-self-end text-[12px] text-muted underline" onClick={() => setOpen(null)}>
+            {c.cal.close}
+          </button>
+        </div>
+      )}
       <p className="mt-3 text-[12px] text-muted">{c.cal.note}</p>
+    </Frame>
+  );
+}
+
+// ⑥ 日付を押す → 開始時刻をホイールで選ぶ → 確定 → 予定が【確定】1 件に整理される（ツアーの中だけ）
+function ConfirmPlayground({ c, lang, name, candidates, day, setDay }: { c: C; lang: "ja" | "en"; name: string; candidates: Candidate[]; day: string | null; setDay: (d: string | null) => void }) {
+  const [start, setStart] = useState("");
+  const [done, setDone] = useState(false);
+  const cand = candidates.find((x) => x.day === day) ?? null;
+  const starts = useMemo(() => (cand ? startOptions(cand.from, cand.to, 60) : []), [cand]);
+  useEffect(() => setDone(false), [day]);
+
+  if (done && cand && start) {
+    return (
+      <Frame title={c.cal.title}>
+        <p role="status" className="mb-3 text-[14px] font-semibold text-navy">
+          {c.pick.confirmed(fmtDay(cand.day, lang), start, plus60(start))}
+        </p>
+        <ul className="grid gap-2">
+          {candidates.map((x) => {
+            const kept = x.day === cand.day;
+            return (
+              <li key={x.day} className={`grid grid-cols-[72px_1fr] items-center gap-2 ${kept ? "" : "opacity-50"}`}>
+                <span className="text-[13px] font-semibold tabular-nums">{fmtDay(x.day, lang)}</span>
+                <span className={`rounded-control border-l-4 px-3 py-2 text-[13px] ${kept ? "border-navy bg-navy text-white" : "border-gold bg-subtle line-through"}`}>
+                  {kept ? c.cal.confirmed : c.cal.desired}
+                  {name}｜{c.cal.lesson} <span className="tabular-nums">{kept ? `${start}–${plus60(start)}` : `${x.from}–${x.to}`}</span>
+                  {!kept && <span className="sr-only">（{c.cal.removed}）</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <button type="button" className={`${buttonSecondary} mt-4`} onClick={() => setDone(false)}>
+          {c.pick.again}
+        </button>
+        <p className="mt-3 text-[12px] text-muted">{c.pick.simulated}</p>
+      </Frame>
+    );
+  }
+
+  return (
+    <Frame title={c.pick.title}>
+      <p id="tour-day-label" className="text-[12px] font-semibold text-muted">
+        {c.pick.chooseDay}
+      </p>
+      <ul aria-labelledby="tour-day-label" className="mt-2 grid gap-2">
+        {candidates.map((x) => (
+          <li key={x.day}>
+            <button
+              type="button"
+              aria-pressed={x.day === day}
+              onClick={() => setDay(x.day)}
+              className={`flex w-full items-center justify-between gap-2 rounded-control border px-3 py-2.5 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                x.day === day ? "border-navy bg-navy font-semibold text-white" : "border-navy/40 bg-card text-ink hover:bg-subtle"
+              }`}
+            >
+              <span>{fmtDay(x.day, lang)}</span>
+              <span className="tabular-nums">
+                {x.from}〜{x.to}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 grid justify-items-center gap-2 border-t border-line pt-4">
+        {cand ? (
+          <>
+            <p id="tour-start-label" className="text-[12px] font-semibold text-muted">
+              {c.pick.chooseStart}
+            </p>
+            <TimeWheel id="tour-start" labelledBy="tour-start-label" options={starts} value={start} onChange={setStart} />
+            {start && <p className="text-[15px] font-semibold tabular-nums">{c.pick.end(plus60(start))}</p>}
+            <button type="button" className={`${buttonPrimary} w-full justify-center`} disabled={!start} onClick={() => setDone(true)}>
+              {c.pick.confirm}
+            </button>
+          </>
+        ) : (
+          <p className="py-6 text-[13px] text-muted">{c.pick.hint}</p>
+        )}
+      </div>
+      <p className="mt-3 text-[12px] text-muted">{c.pick.simulated}</p>
     </Frame>
   );
 }
