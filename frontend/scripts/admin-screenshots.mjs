@@ -175,6 +175,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: tour opens confirm with the day selected`, (await page.locator('button[aria-pressed="true"]', { hasText: "〜" }).count()) === 1);
   // ⑥ ホイールで開始時刻を選ぶ（キーボードで 2 つ下へ）→ 確定 → 【確定】が 1 件
   const wheel = page.locator("#tour-start");
+  // ステップを移ると見出しにフォーカスが移る（次のフレーム）。それを待ってからホイールへ
+  await page.waitForFunction(() => document.activeElement?.tagName === "H2");
   await wheel.focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
