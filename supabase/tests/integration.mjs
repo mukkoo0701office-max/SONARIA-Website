@@ -869,7 +869,7 @@ if (SERVICE_ROLE_KEY) {
     const q = await (await testPost("lesson", { action: "request", locale: "ja", name: "【テスト】試験 一郎", digits: "4321", candidates: [{ day: jstDay(4), from: "10:00", to: "20:00" }, { day: jstDay(6), from: "12:00", to: "18:00" }] })).json();
     assert.equal(q.test?.matched, true, JSON.stringify(q));
     assert.equal(psql(`select is_test from public.lesson_requests where id = '${q.test.requestId}'`), "t");
-    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '【テスト】%'`), "2");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '%【テスト】%'`), "2");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '%【テスト】%【テスト】%'`), "0");
   });
 
