@@ -51,7 +51,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/\/admin\/dashboard\//);
   await page.locator("h1", { hasText: "ホーム" }).waitFor();
   // ホームの最上段に「やること」（押すとその案件へ）
-  await page.locator("#next-title").waitFor();
+  await page.locator('section[aria-labelledby="next-title"] li a').first().waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: home shows the to-do list first`, (await page.locator("#next-title").innerText()).startsWith("やること") && (await page.locator('section[aria-labelledby="next-title"] li a').count()) > 0);
   check(`${vp}: demo banner visible`, (await page.locator('[role="note"]', { hasText: "デモデータ" }).count()) === 1);
 

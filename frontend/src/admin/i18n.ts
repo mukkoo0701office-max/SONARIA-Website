@@ -81,7 +81,7 @@ const ja = {
     security: "パスワードはソースコード・ブラウザには保存しません。照合と試行回数の制限は認証サーバー（Supabase）で行い、データは管理人として登録されたアカウントだけが読めます。ログイン状態はこのタブを閉じると消えます。",
   },
   todo: {
-    title: "今日やること",
+    title: "件数で見る",
     new: "新規の依頼",
     scheduling: "納期・日程の確認",
     priceToConfirm: "金額の確定待ち",
@@ -782,7 +782,7 @@ const en: AdminCopy = {
     security: "Passwords are never stored in the source code or the browser. Verification and attempt limits are handled by the authentication server (Supabase), and only accounts registered as administrators can read the data. You are signed out when this tab is closed.",
   },
   todo: {
-    title: "To do today",
+    title: "At a glance",
     new: "New requests",
     scheduling: "Confirm schedule / delivery",
     priceToConfirm: "Price to confirm",
