@@ -72,7 +72,7 @@ const ja = {
       title: "生徒が登録を申し込む",
       lead: "はじめての生徒は、スマホから登録を申し込みます。",
       points: ["入力は氏名・メール・電話番号・楽器だけ。料金や契約は入力させない", "送ると「承認待ち」で保存される（勝手に生徒にはならない）", "管理人に通知メールが届く"],
-      tip: "左のフォームに入力して送ってみてください。電話番号の下 4 桁は、あとの予約で使います。",
+      tip: "スマホの枠のフォームに入力して送ってみてください。電話番号の下 4 桁は、あとの予約で使います。",
       left: "form",
     },
     notify: {
@@ -87,7 +87,7 @@ const ja = {
       title: "承認して生徒番号を発行",
       lead: "契約を決めて承認すると、予約できる生徒になります。",
       points: ["契約（単発・月謝・回数券、単価、割引、標準のレッスン時間）を入れる", "「承認して生徒番号を発行」で ST-0001 が付く（テストは TS-0001）", "契約は版で残るので、変えても過去の記録は消えない"],
-      tip: "右下のボタンから届いた生徒の画面を開き、承認してから次へ進んでください。",
+      tip: "「結果」のボタンから届いた生徒の画面を開き、承認してから次へ進んでください。",
       left: "ledger",
     },
     request: {
@@ -110,7 +110,7 @@ const ja = {
       title: "確定すると、予定が整理される",
       lead: "管理人は 1 日を選んで確定するだけ。残りは自動で片付きます。",
       points: ["申請の画面で、青い日を押す → 開始時刻 → 「確定する」", "【希望】の予定は消え、【確定】が 1 件だけ残る", "終わったら「実施済みにする」。取り消しも 1 タップ", "日程が合わなければ「再調整を依頼」"],
-      tip: "右下のボタンから届いた申請を開いて、確定してみてください。",
+      tip: "「結果」のボタンから届いた申請を開いて、確定してみてください。",
       left: "calendarAfter",
     },
   } as Record<TourStepId, StepCopy>,
@@ -183,7 +183,7 @@ const en: typeof ja = {
       title: "A student applies to register",
       lead: "A new student applies from their phone.",
       points: ["Only name, email, phone and instrument. No prices or contract", "Saved as “pending” (not a student until approved)", "The admin gets a notification email"],
-      tip: "Fill in the form on the left and send it. The last 4 digits of the phone number are used later for booking.",
+      tip: "Fill in the form in the phone frame and send it. The last 4 digits of the phone number are used later for booking.",
       left: "form",
     },
     notify: {
@@ -198,7 +198,7 @@ const en: typeof ja = {
       title: "Approve and issue a student number",
       lead: "Set the contract and approve; the student can now book.",
       points: ["Enter the contract (single, monthly or tickets; price; discount; standard length)", "“Approve and issue student number” gives ST-0001 (TS-0001 for tests)", "Contracts are versioned, so changes never erase history"],
-      tip: "Open the received student with the button below, approve, then go to the next step.",
+      tip: "Open the received student with the button under “Result”, approve, then go to the next step.",
       left: "ledger",
     },
     request: {
@@ -221,7 +221,7 @@ const en: typeof ja = {
       title: "Confirming tidies the calendar",
       lead: "The admin just picks a day and confirms. The rest cleans itself up.",
       points: ["On the request page: tap a blue day → start time → “Confirm”", "The 【希望】 events go away; one 【確定】 remains", "Afterwards “Mark as held”; cancelling is one tap too", "If no day works, “Request reschedule”"],
-      tip: "Open the received request with the button below and confirm it.",
+      tip: "Open the received request with the button under “Result” and confirm it.",
       left: "calendarAfter",
     },
   },
