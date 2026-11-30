@@ -10,10 +10,11 @@ import { adminRoutes } from "./ui";
 type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
 const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
 // 毎日使うもの（スマホは画面下のタブ、PC はサイドバーの上段）
-const primary: Section[] = ["dashboard", "inquiries", "calendar", "students"];
+// スマホの下タブは 4 つ（ホーム・案件・カレンダー・その他）。生徒の承認待ちは案件とホームに出るので、生徒台帳は「その他」
+const primary: Section[] = ["dashboard", "inquiries", "calendar"];
 // それ以外（スマホは「その他」、PC はサイドバーの下段）
 // レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
-const secondary: Section[] = ["revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
+const secondary: Section[] = ["students", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
 
 // 下タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {
@@ -137,7 +138,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
       {/* スマホ: 画面下のタブ（どのページからでも 1 タップ） */}
       <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <ul className="mx-auto grid max-w-[560px] grid-cols-5">
+        <ul className="mx-auto grid max-w-[560px] grid-cols-4">
           {primary.map((sec) => (
             <li key={sec}>
               <Link
