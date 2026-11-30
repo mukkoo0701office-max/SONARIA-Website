@@ -222,7 +222,7 @@ if (SERVICE_ROLE_KEY) {
     // 迷惑な送信（spam）をゴミ箱から戻すと「新着」に戻る
     psql(`update public.submissions set status = 'spam', trashed_at = now() where id = '${arcId}'`);
     assert.ok([200, 204].includes((await call("admin_trash_submission", { p_id: arcId, p_on: false })).status));
-    assert.equal(psql(`select status || ':' || (trashed_at is null) from public.submissions where id = '${arcId}'`), "new:t");
+    assert.equal(psql(`select status || ':' || (trashed_at is null) from public.submissions where id = '${arcId}'`), "new:true");
   });
 
   await check("返信の下書きを保存でき、送った記録は二重にならず、送ったら下書きが消える", async () => {

@@ -124,14 +124,14 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-inquiry-detail`);
 
   // 整理: アーカイブ → 元に戻す（1 タップ）。ゴミ箱へ → 完全に削除（受付番号の入力が要る）→ ゴミ箱の一覧へ
-  await page.locator("#d-remove button", { hasText: "アーカイブ" }).click();
+  await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "アーカイブ" }).click();
   await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).waitFor();
   await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
   await page.waitForTimeout(400);
   check(`${vp}: archive can be undone`, (await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).count()) === 0);
-  await page.locator("#d-remove button", { hasText: "ゴミ箱へ" }).click();
+  await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "ゴミ箱へ" }).click();
   await page.locator('[role="status"]', { hasText: "ゴミ箱に入っています" }).waitFor();
-  await page.locator("#d-remove button", { hasText: "完全に削除する" }).click();
+  await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "完全に削除する" }).click();
   await page.locator("dialog[open] #d-remove-confirm").waitFor();
   const delBtn = page.locator("dialog[open] button", { hasText: "削除する" }).first();
   check(`${vp}: delete is disabled until receipt typed`, await delBtn.isDisabled());
