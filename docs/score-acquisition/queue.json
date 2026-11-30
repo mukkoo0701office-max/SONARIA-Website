@@ -12132,7 +12132,7 @@
         "editor": "Mozarts Werke Serie XIV editors (individual attribution unspecified)",
         "scope": "Historical complete score; separate parts must be checked",
         "plate": "W.A.M. 465",
-        "imslp_file_id": "482556",
+        "imslp_file_id": "64142",
         "part_file_ids": {
           "violin_1": "251346",
           "violin_2": "251347",
@@ -12141,7 +12141,7 @@
         },
         "parts_publisher": "C.F. Peters, ca.1882, plate 6686",
         "parts_editor": "Andreas Moser; Hugo Becker",
-        "edition_comparison": "Breitkopf full score #482556 (36pp) vs Peters four parts; compare articulations, dynamic marks and 1st movement Adagio introduction."
+        "edition_comparison": "Breitkopf & Härtel 1882 score #64142; Bärenreiter 1962 Ludwig Finscher critical score #482556; Johann André ca.1824 score #428117; Artaria ca.1785 four parts #33169–33172. Existing Peters parts #251346–251349 are different edition and require verification. PDFs uninspected."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12168,10 +12168,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. Correction 2026-11-30: prior #482556 misattributed to Breitkopf; it is Bärenreiter/Finscher. Main catalog contains mozart-string-quartet-dissonance; possible same Work already registered, edition/PDF duplicate not established. Do not publish.",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64142",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective; individual editor unspecified",
+        "publication_date": "1882",
+        "scope": "Complete score listed (20 pp); PDF uninspected",
+        "evidence": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "33169",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Artaria & Co.",
+          "editor": "first edition (editor not named)",
+          "scope": "individual part listed; PDF uninspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "33170",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Artaria & Co.",
+          "editor": "first edition (editor not named)",
+          "scope": "individual part listed; PDF uninspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "33171",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Artaria & Co.",
+          "editor": "first edition (editor not named)",
+          "scope": "individual part listed; PDF uninspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "33172",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Artaria & Co.",
+          "editor": "first edition (editor not named)",
+          "scope": "individual part listed; PDF uninspected",
+          "evidence": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Breitkopf 1882 matching edition violin_1",
+        "Breitkopf 1882 matching edition violin_2",
+        "Breitkopf 1882 matching edition viola",
+        "Breitkopf 1882 matching edition cello"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-11-30T15:21:34+09:00",
+          "details": "IMSLP page metadata: Breitkopf score #64142, Artaria first edition parts #33169-33172; Bärenreiter Finscher #482556 is NOT Breitkopf. No PDFs downloaded."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no20-k499-breitkopf-1882",
@@ -20218,20 +20281,19 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T09:20:26+09:00",
+    "checked_at": "2026-11-30T15:21:34+09:00",
     "main_reference": "main frontend/src/data/scores/catalog.json blob 4cd09cd46263fbaaf53282aadfb22151c0821d2b",
     "branch_reference": "coordination/gpt-claude-score-queue frontend/src/data/scores/catalog.json blob df20cbef1ccde3abdba50049318622dfdf6be761",
     "main_catalog_work_count": 203,
     "branch_catalog_work_count": 156,
-    "main_catalog_K387_K421_exact_text": false,
-    "branch_catalog_K387_K421_exact_text": false,
-    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview URL from next.config.ts; not production)",
-    "production_site_url_status": "NEXT_PUBLIC_SITE_URL default empty; not determined",
-    "public_site_status": "not verified this run",
-    "work_edition_pdf_publication": "unverified; live pages and PDF references not inspected",
-    "claude_changes": "main vs PR diverge; attribution unverified",
+    "main_K465_work_id": "mozart-string-quartet-dissonance",
+    "branch_K465_work_id": null,
+    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview, not canonical production)",
+    "production_site_url_status": "not established from frontend/next.config.ts; environment variable unspecified",
+    "public_site_status": "preview URL inaccessible on 2026-11-30; live publication/PDF unverified",
+    "difference_status": "main and branch catalog diverge; Claude attribution and edition/PDF SHA comparison not verified",
     "queue_count": 196,
-    "rights": "unknown; no approval",
+    "rights_status": "unknown; no approval",
     "pdf_downloaded": false
   }
 }
