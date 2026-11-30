@@ -698,7 +698,7 @@ const ja = {
     digital: "デジタル商品",
     other: "その他",
   } satisfies Record<RevenueCategory, string>,
-  calendarKind: { performance: "演奏", lesson: "レッスン", recording: "録音", delivery_due: "納品締切", payment_due: "支払期限", other: "その他" } satisfies Record<CalendarEventKind, string>,
+  calendarKind: { performance: "演奏", lesson: "レッスン（確定）", lesson_wish: "レッスンの希望", recording: "録音", delivery_due: "納品締切", payment_due: "支払期限", other: "その他" } satisfies Record<CalendarEventKind, string>,
   notificationKind: {
     new_inquiry: "新規問い合わせ",
     teacher_application: "講師登録の申請",
@@ -1385,7 +1385,7 @@ const en: AdminCopy = {
     digital: "Digital products",
     other: "Other",
   },
-  calendarKind: { performance: "Performance", lesson: "Lesson", recording: "Recording", delivery_due: "Delivery due", payment_due: "Payment due", other: "Other" },
+  calendarKind: { performance: "Performance", lesson: "Lesson (confirmed)", lesson_wish: "Lesson wish", recording: "Recording", delivery_due: "Delivery due", payment_due: "Payment due", other: "Other" },
   notificationKind: {
     new_inquiry: "New inquiry",
     teacher_application: "Teacher application",

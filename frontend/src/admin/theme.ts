@@ -27,6 +27,7 @@ export const revenueColor: Record<RevenueCategory, string> = {
 export const calendarColor: Record<CalendarEventKind, string> = {
   performance: chartPalette[3],
   lesson: chartPalette[4],
+  lesson_wish: chartPalette[1],
   recording: chartPalette[2],
   delivery_due: chartPalette[0],
   payment_due: chartPalette[6],

@@ -155,6 +155,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-calendar-week`);
   await page.locator('button[aria-pressed]', { hasText: "日" }).click();
   check(`${vp}: calendar day view`, (await page.locator('button[aria-pressed="true"]', { hasText: "日" }).count()) === 1);
+  // 【希望】の予定を押すと、その日を選んだ状態で予約申請が開く（開始時刻のホイールが出ている）
+  await page.locator('button[aria-pressed]', { hasText: "週" }).click();
+  await page.locator("a", { hasText: "【希望】デモ 花子" }).first().click();
+  await page.waitForURL(/\/admin\/lessons\/detail\/\?id=lr-1&day=/, { timeout: 5000 }).catch(() => {});
+  await page.locator("#start-time").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: calendar wish opens the request with the day selected`, /day=\d{4}-\d{2}-\d{2}/.test(page.url()) && (await page.locator("#start-time").count()) === 1, page.url());
+  await shot(page, `${vp}-calendar-to-request`);
 
   // 収益: 年別に切り替え、表で見る
   await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });

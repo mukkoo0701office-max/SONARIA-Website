@@ -389,6 +389,10 @@ export function createDemoData(today: Date = new Date()) {
 
   // ── カレンダー ──
   const calendar: CalendarEvent[] = [
+    // レッスンの【希望】（デモの予約申請 lr-1 と同じ日。押すとその日を選んだ状態で申請を開く）
+    { id: "demo-cal-w1", kind: "lesson_wish", title: "【希望】デモ 花子｜レッスン", start: T(3, 10), end: T(3, 20), allDay: false, href: `/admin/lessons/detail/?id=lr-1&day=${D(3)}`, done: false },
+    { id: "demo-cal-w2", kind: "lesson_wish", title: "【希望】デモ 花子｜レッスン", start: T(5, 12), end: T(5, 18), allDay: false, href: `/admin/lessons/detail/?id=lr-1&day=${D(5)}`, done: false },
+    { id: "demo-cal-w3", kind: "lesson_wish", title: "【希望】デモ 花子｜レッスン", start: T(9, 14), end: T(9, 20), allDay: false, href: `/admin/lessons/detail/?id=lr-1&day=${D(9)}`, done: false },
     { id: "demo-cal-1", kind: "lesson", title: "体験レッスン（田中・デモ）", start: T(3, 19), end: T(3, 20), allDay: false, inquiryId: "demo-inq-3", done: false },
     { id: "demo-cal-2", kind: "performance", title: "企業パーティー デュオ（デモ）", start: T(6, 18, 30), end: T(6, 20), allDay: false, inquiryId: "demo-inq-7", done: false },
     { id: "demo-cal-3", kind: "delivery_due", title: "運指・運弓 納品締切（デモ）", start: T(2, 0), allDay: true, inquiryId: "demo-inq-5", done: false },
