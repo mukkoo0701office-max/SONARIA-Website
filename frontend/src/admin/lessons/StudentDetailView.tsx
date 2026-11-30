@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { adminRoutes, Badge, buttonDanger, buttonSecondary, Card, LoadState, PageTitle } from "../ui";
+import { BackButton, adminRoutes, Badge, buttonDanger, buttonSecondary, Card, LoadState, PageTitle } from "../ui";
 import ContractForm from "./ContractForm";
 import { lessonAdminCopy } from "./copy";
 import type { Contract } from "./types";
@@ -27,7 +27,7 @@ export default function StudentDetailView() {
 
   return (
     <div className="grid gap-4">
-      <Link href={adminRoutes.students} className="text-[13px] text-navy underline">← {t.back}</Link>
+      <BackButton fallback={adminRoutes.students} label={t.back} />
       <LoadState status={data.status} onRetry={data.reload}>
         {d && (
           <>

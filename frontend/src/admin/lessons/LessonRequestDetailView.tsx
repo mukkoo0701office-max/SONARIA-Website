@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import TimeWheel from "../TimeWheel";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
+import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import type { Booking, MailPreview } from "./types";
 
@@ -99,7 +99,7 @@ export default function LessonRequestDetailView() {
 
   return (
     <div className="grid gap-4">
-      <Link href={adminRoutes.lessons} className="text-[13px] text-navy underline">← {t.back}</Link>
+      <BackButton fallback={adminRoutes.lessons} label={t.back} />
       <LoadState status={data.status} onRetry={data.reload}>
         {d && (
           <>

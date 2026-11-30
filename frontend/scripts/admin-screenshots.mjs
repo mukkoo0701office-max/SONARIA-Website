@@ -49,7 +49,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // デモで入る
   await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
   await page.waitForURL(/\/admin\/dashboard\//);
-  await page.locator("h1", { hasText: "ダッシュボード" }).waitFor();
+  await page.locator("h1", { hasText: "ホーム" }).waitFor();
   check(`${vp}: demo banner visible`, (await page.locator('[role="note"]', { hasText: "デモデータ" }).count()) === 1);
 
   for (const s of sections) {
@@ -63,6 +63,20 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // お問い合わせ: 絞り込み（URL に残る）→ 詳細 → テンプレート → プレビュー → 送信（未接続）
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
   await page.locator("#inq-q").waitFor();
+  // スマホ: 氏名がカードの 1 行目（大きく）・「誰の番か」のバッジ
+  if (vp === "mobile") {
+    const firstCard = page.locator("ul.md\\:hidden li a").first();
+    const nameSize = await firstCard.locator("p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    check(`${vp}: case card shows the name first and large`, nameSize >= 17, String(nameSize));
+    check(`${vp}: case card has a turn badge`, (await firstCard.locator("span", { hasText: /あなたの番|相手待ち|予定あり|完了/ }).count()) > 0);
+    // 画面下のタブ → 「その他」で残りのメニュー
+    check(`${vp}: bottom tabs visible`, await page.locator('nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).last().isVisible());
+    await page.locator("button", { hasText: "その他" }).click();
+    check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "収益" }).isVisible());
+    await shot(page, `${vp}-more-sheet`, false);
+    await page.keyboard.press("Escape");
+  }
+  await page.locator("summary", { hasText: "条件を追加" }).click();
   await page.locator("label", { hasText: "未返信のみ" }).click();
   await page.waitForTimeout(200);
   check(`${vp}: inquiry filter kept in URL`, page.url().includes("unreplied=1"), page.url());
@@ -109,8 +123,15 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: reply is not sent (not connected)`, historyEntry);
   await shot(page, `${vp}-inquiry-detail`);
 
-  // 完全に削除: 受付番号を入力するまで実行できない → 入力して削除すると一覧へ戻る
-  await page.locator("button", { hasText: "完全に削除する" }).click();
+  // 整理: アーカイブ → 元に戻す（1 タップ）。ゴミ箱へ → 完全に削除（受付番号の入力が要る）→ ゴミ箱の一覧へ
+  await page.locator("#d-remove button", { hasText: "アーカイブ" }).click();
+  await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).waitFor();
+  await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
+  await page.waitForTimeout(400);
+  check(`${vp}: archive can be undone`, (await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).count()) === 0);
+  await page.locator("#d-remove button", { hasText: "ゴミ箱へ" }).click();
+  await page.locator('[role="status"]', { hasText: "ゴミ箱に入っています" }).waitFor();
+  await page.locator("#d-remove button", { hasText: "完全に削除する" }).click();
   await page.locator("dialog[open] #d-remove-confirm").waitFor();
   const delBtn = page.locator("dialog[open] button", { hasText: "削除する" }).first();
   check(`${vp}: delete is disabled until receipt typed`, await delBtn.isDisabled());
@@ -119,8 +140,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.fill("dialog[open] #d-remove-confirm", receipt);
   check(`${vp}: delete enabled after typing receipt`, !(await delBtn.isDisabled()), receipt);
   await delBtn.click();
-  await page.waitForURL(/\/admin\/inquiries\/$/, { timeout: 5000 }).catch(() => {});
-  check(`${vp}: delete returns to list`, /\/admin\/inquiries\/$/.test(page.url()), page.url());
+  await page.waitForURL(/\/admin\/inquiries\/\?box=trash$/, { timeout: 5000 }).catch(() => {});
+  check(`${vp}: delete returns to the trash list`, /\/admin\/inquiries\/\?box=trash$/.test(page.url()), page.url());
 
   // 講師: 審査を始める → 状態が変わる
   await page.goto(`${base}/admin/teachers/`, { waitUntil: "networkidle" });
@@ -199,7 +220,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // 英語に切り替え
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
   await page.locator("button", { hasText: "English" }).click();
-  await page.locator("h1", { hasText: "Dashboard" }).waitFor();
+  await page.locator("h1", { hasText: "Home" }).waitFor();
   check(`${vp}: switches to English`, (await page.locator("html").getAttribute("lang")) === "en");
   await shot(page, `${vp}-dashboard-en`);
   await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });

@@ -3,7 +3,7 @@
 // 将来はサーバー側（認証済みの管理者 API）に接続する実装を追加し、getAdminRepository() で切り替える。
 // 注: 本番のデータを静的な HTML／JavaScript に埋め込んではいけない（docs/admin/ADMIN_SYSTEM_DESIGN.md）
 
-import type {
+import type { InquiryBox,
   AdReport,
   AdSettings,
   SiteDailyMetric,
@@ -44,7 +44,8 @@ export interface AdminRepository {
   lessons: LessonRepo;
   readonly kind: RepositoryKind;
 
-  listInquiries(): Promise<Inquiry[]>;
+  /** 案件の一覧。box を省くとゴミ箱以外（集計用） */
+  listInquiries(box?: InquiryBox): Promise<Inquiry[]>;
   getInquiry(id: string): Promise<Inquiry | null>;
   updateInquiry(id: string, patch: InquiryPatch, note?: string): Promise<Inquiry>;
   listMessages(inquiryId: string): Promise<InquiryMessage[]>;
@@ -58,9 +59,11 @@ export interface AdminRepository {
   /** 対応記録（requestId で二重保存を防ぐ） */
   addActivity(inquiryId: string, a: { kind: ActivityKind; requestId: string; note?: string; amount?: number; occurredAt?: string; data?: Record<string, unknown> }): Promise<void>;
   listActivities(inquiryId: string): Promise<CaseActivity[]>;
-  /** 迷惑な送信として一覧から外す（データは残る） */
-  hideInquiry(id: string): Promise<void>;
-  /** 完全に削除する（元に戻せない） */
+  /** アーカイブ（on = false で戻す） */
+  archiveInquiry(id: string, on: boolean): Promise<void>;
+  /** ゴミ箱（on = false で戻す） */
+  trashInquiry(id: string, on: boolean): Promise<void>;
+  /** 完全に削除する（元に戻せない）。ゴミ箱の中・支払いの記録が無いものだけ（サーバーが確かめる） */
   deleteInquiry(id: string): Promise<void>;
   listTemplates(): Promise<ReplyTemplate[]>;
 

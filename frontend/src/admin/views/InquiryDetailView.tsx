@@ -12,7 +12,7 @@ import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import ReplyComposer from "./reply/ReplyComposer";
 import SubmissionContent from "./reply/SubmissionContent";
-import { adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, NotConnected, PageTitle } from "../ui";
+import { adminRoutes, BackButton, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, NotConnected, PageTitle } from "../ui";
 
 const paymentStatuses: PaymentStatus[] = ["none", "unbilled", "billed", "paid", "overdue", "refunded"];
 const toLocalInput = (iso?: string) => (iso ? iso.slice(0, 16) : "");
@@ -45,9 +45,26 @@ export default function InquiryDetailView() {
   const [templateId, setTemplateId] = useState("");
   const [preview, setPreview] = useState(false);
   const [sendResult, setSendResult] = useState<InquiryMessage | null>(null);
-  // 非表示・削除（確認の画面つき）
+  // 整理: アーカイブ・ゴミ箱は 1 タップ（元に戻せる）。完全削除だけ確認の画面（受付番号の入力）
   const router = useRouter();
-  const [removeMode, setRemoveMode] = useState<"hide" | "delete" | null>(null);
+  const [removeMode, setRemoveMode] = useState<"delete" | null>(null);
+  const [organizeBusy, setOrganizeBusy] = useState(false);
+  const pays = useAdminData((r) => (id ? r.listPayments(id) : Promise.resolve([])), [id]);
+  const hasPayments = (pays.data?.length ?? 0) > 0;
+  async function organize(action: "archive" | "unarchive" | "trash" | "restore") {
+    if (!repo || !inq) return;
+    setOrganizeBusy(true);
+    setRemoveError(false);
+    try {
+      if (action === "archive" || action === "unarchive") await repo.archiveInquiry(inq.id, action === "archive");
+      else await repo.trashInquiry(inq.id, action === "trash");
+      data.reload();
+    } catch {
+      setRemoveError(true);
+    } finally {
+      setOrganizeBusy(false);
+    }
+  }
   const [confirmText, setConfirmText] = useState("");
   const [removeBusy, setRemoveBusy] = useState(false);
   const [removeError, setRemoveError] = useState(false);
@@ -57,9 +74,8 @@ export default function InquiryDetailView() {
     setRemoveBusy(true);
     setRemoveError(false);
     try {
-      if (removeMode === "hide") await repo.hideInquiry(inq.id);
-      else await repo.deleteInquiry(inq.id);
-      router.replace(adminRoutes.inquiries);
+      await repo.deleteInquiry(inq.id);
+      router.replace(`${adminRoutes.inquiries}?box=trash`);
     } catch {
       setRemoveError(true);
       setRemoveBusy(false);
@@ -133,9 +149,7 @@ export default function InquiryDetailView() {
 
   return (
     <>
-      <Link href={adminRoutes.inquiries} className="text-[13px] text-navy underline">
-        ← {t.common.back}
-      </Link>
+      <BackButton fallback={adminRoutes.inquiries} label={t.common.back} />
       <LoadState status={data.status === "loading" && !data.data ? "loading" : data.status} onRetry={data.reload}>
         {!inq ? (
           <p className="mt-4">{t.detail.notFound}</p>
@@ -143,8 +157,8 @@ export default function InquiryDetailView() {
           <>
             <div className="mt-3">
               <PageTitle
-                title={inq.subject}
-                lead={`${inq.receiptNo}・${t.kinds[inq.kind]}・${inq.requester.name}・${fmtDate(inq.receivedAt, locale, true)}`}
+                title={inq.requester.name}
+                lead={`${t.kinds[inq.kind]}・${inq.subject}・${inq.receiptNo}・${fmtDate(inq.receivedAt, locale, true)}`}
                 actions={
                   <>
                     <Badge tone={caseTone[inq.caseStatus]}>{t.caseStatus[inq.caseStatus]}</Badge>
@@ -153,6 +167,15 @@ export default function InquiryDetailView() {
                 }
               />
             </div>
+            {/* アーカイブ・ゴミ箱の状態と、元に戻すボタン（1 タップで戻せる） */}
+            {(inq.trashedAt || inq.archivedAt) && (
+              <div role="status" className="mb-3 flex flex-wrap items-center gap-3 rounded-control border border-line bg-subtle px-4 py-3 text-[14px]">
+                <span className="min-w-0 flex-1">{inq.trashedAt ? t.detail.trashedNote : t.detail.archivedNote}</span>
+                <button type="button" disabled={organizeBusy} onClick={() => organize(inq.trashedAt ? "restore" : "unarchive")} className={buttonPrimary}>
+                  {t.detail.restore}
+                </button>
+              </div>
+            )}
             {flash && (
               <p role="status" className="mb-3 rounded-control border border-[#9fd9a9] bg-[#eefaf0] px-3 py-2 text-[13px]">
                 {flash}
@@ -349,18 +372,45 @@ export default function InquiryDetailView() {
 
                 <Card title={t.detail.removeTitle} id="d-remove">
                   <div className="grid gap-3 text-[13px]">
-                    <div>
-                      <button type="button" onClick={() => { setRemoveMode("hide"); setConfirmText(""); setRemoveError(false); }} className={buttonSecondary}>
-                        {t.detail.hide}
-                      </button>
-                      <p className="mt-1 text-[12px] text-muted">{t.detail.hideLead}</p>
-                    </div>
-                    <div className="border-t border-line pt-3">
-                      <button type="button" onClick={() => { setRemoveMode("delete"); setConfirmText(""); setRemoveError(false); }} className={buttonDanger}>
-                        {t.detail.remove}
-                      </button>
-                      <p className="mt-1 text-[12px] text-muted">{t.detail.removeLead}</p>
-                    </div>
+                    {!inq.trashedAt ? (
+                      <>
+                        <div className="flex flex-wrap gap-2">
+                          <button type="button" disabled={organizeBusy} onClick={() => organize(inq.archivedAt ? "unarchive" : "archive")} className={buttonSecondary}>
+                            {inq.archivedAt ? t.detail.unarchive : t.detail.archive}
+                          </button>
+                          <button type="button" disabled={organizeBusy} onClick={() => organize("trash")} className={buttonSecondary}>
+                            {t.detail.trash}
+                          </button>
+                        </div>
+                        <p className="text-[12px] text-muted">{t.detail.organizeLead}</p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex flex-wrap gap-2">
+                          <button type="button" disabled={organizeBusy} onClick={() => organize("restore")} className={buttonSecondary}>
+                            {t.detail.restore}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={hasPayments}
+                            onClick={() => {
+                              setRemoveMode("delete");
+                              setConfirmText("");
+                              setRemoveError(false);
+                            }}
+                            className={`${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50`}
+                          >
+                            {t.detail.remove}
+                          </button>
+                        </div>
+                        <p className="text-[12px] text-muted">{hasPayments ? t.detail.hasPayments : t.detail.removeLead}</p>
+                      </>
+                    )}
+                    {removeError && !removeMode && (
+                      <p role="alert" className="rounded-control border border-[#f2a7a7] bg-[#fdeeee] p-3 text-[13px]">
+                        {t.detail.removeFailed}
+                      </p>
+                    )}
                   </div>
                 </Card>
 
@@ -384,11 +434,11 @@ export default function InquiryDetailView() {
               </div>
             </div>
 
-            <Modal open={removeMode !== null} title={removeMode === "delete" ? t.detail.remove : t.detail.hide} onClose={() => setRemoveMode(null)}>
+            <Modal open={removeMode !== null} title={t.detail.remove} onClose={() => setRemoveMode(null)}>
               <p className="text-[14px] font-semibold">
                 {inq.receiptNo} · {inq.requester.name}
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{removeMode === "delete" ? t.detail.removeLead : t.detail.hideConfirm}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">{t.detail.removeLead}</p>
               {removeMode === "delete" && (
                 <div className="mt-4">
                   <Field label={t.detail.removeConfirmLabel(inq.receiptNo)} htmlFor="d-remove-confirm">
@@ -406,9 +456,9 @@ export default function InquiryDetailView() {
                   type="button"
                   onClick={doRemove}
                   disabled={removeBusy || (removeMode === "delete" && confirmText.trim() !== inq.receiptNo)}
-                  className={removeMode === "delete" ? `${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50` : buttonPrimary}
+                  className={`${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50`}
                 >
-                  {removeMode === "delete" ? t.detail.removeButton : t.detail.hide}
+                  {t.detail.removeButton}
                 </button>
                 <button type="button" onClick={() => setRemoveMode(null)} className={buttonSecondary}>
                   {t.common.cancel}

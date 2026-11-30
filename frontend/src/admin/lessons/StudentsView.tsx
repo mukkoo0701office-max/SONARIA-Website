@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
+import { useScrollRestore, Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
 
 type Tab = "pending" | "active" | "others";
@@ -14,6 +14,7 @@ export default function StudentsView() {
   const c = lessonAdminCopy(locale);
   const t = c.students;
   const data = useAdminData((r) => r.lessons.listStudents());
+  useScrollRestore(data.status === "ready");
   const [tab, setTab] = useState<Tab>("pending");
   const list = (data.data ?? []).filter((s) => (tab === "others" ? s.status === "archived" || s.status === "rejected" : s.status === tab));
   const counts = { pending: (data.data ?? []).filter((s) => s.status === "pending").length };

@@ -6,7 +6,7 @@ import * as srv from "../../supabase/functions/_shared/lesson.ts";
 test("画面とサーバーで同じ規則（定数・正規化・照合・検査・開始時刻）", () => {
   assert.deepEqual(web.LESSON_RULES, srv.LESSON_RULES);
   assert.deepEqual(web.INSTRUMENTS, srv.INSTRUMENTS);
-  for (const n of ["山田 瑛子", "山田　瑛子", "ＹＡＭＡＤＡ Eiko", "山田・瑛子"]) assert.equal(web.nameKey(n), srv.nameKey(n));
+  for (const n of ["山田 花子", "山田　花子", "ＹＡＭＡＤＡ Hanako", "山田・花子"]) assert.equal(web.nameKey(n), srv.nameKey(n));
   for (const p of ["090-1234-5678", "０９０１２３４５６７８", "+81 90 1234 5678", "03-1234-5678", "12"]) assert.equal(web.phoneDigits(p), srv.phoneDigits(p));
   const today = "2026-12-01";
   for (const c of [[{ day: "2026-12-02", from: "10:00", to: "20:00" }], [], [{ day: "2026-11-30", from: "10:00", to: "20:00" }]]) assert.equal(web.checkCandidates(c, today), srv.checkCandidates(c, today));
@@ -14,8 +14,8 @@ test("画面とサーバーで同じ規則（定数・正規化・照合・検�
 });
 
 test("照合用の正規化: 空白・全角・国番号", () => {
-  assert.equal(srv.nameKey("山田　瑛子"), "山田瑛子");
-  assert.equal(srv.nameKey("Yamada  EIKO"), "yamadaeiko");
+  assert.equal(srv.nameKey("山田　花子"), "山田花子");
+  assert.equal(srv.nameKey("Yamada  HANAKO"), "yamadahanako");
   assert.equal(srv.phoneDigits("090-1234-5678"), "09012345678");
   assert.equal(srv.phoneDigits("+81 90-1234-5678"), "09012345678");
   assert.equal(srv.phoneDigits("１２３"), null);
@@ -54,12 +54,12 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.equal(l.timeLabel, "13:00〜14:00");
   assert.equal(l.lessonLabel, "ヴァイオリンレッスン（60分）");
   assert.match(l.dateLabel, /2026年12月10日（木）/);
-  const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田瑛子", ...l, signature: "SONARIA代表" });
+  const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田花子", ...l, signature: "SONARIA代表" });
   assert.equal(m.subject, "【SONARIA】レッスン日時確定のお知らせ");
-  assert.match(m.body, /^山田瑛子 様/);
+  assert.match(m.body, /^山田花子 様/);
   assert.match(m.body, /【レッスン日時】\n2026年12月10日（木）\n13:00〜14:00/);
   assert.match(m.body, /SONARIA代表$/);
-  const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田瑛子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
+  const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田花子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
   assert.equal(r.subject, "【SONARIA】レッスン日程の再調整について");
   assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
   assert.match(r.body, /SONARIA$/);
