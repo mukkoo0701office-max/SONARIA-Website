@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.421/417b metadata re-audited; next K.428/421b",
-    "note": "K.387 and K.421 existing records audited, not new works. Main 203 and branch 156 catalog works; neither contains exact K.387/K.421 strings. Production URL unset and live publication unverified. No PDF download or rights approval."
+    "last_work": "K.428/421b metadata audited; next K.458",
+    "note": "Existing K.428 candidate enriched; no new candidate. Main catalog.json 203 works and no K.428 catalog entry by work metadata; working PR catalog and live published site not fully reconciled. Production URL not established. No PDF download, rights approval or publication."
   },
   "items": [
     {
@@ -11942,7 +11942,14 @@
         "scope": "Complete score; separate four instrumental parts must be matched and verified",
         "plate": "W.A.M. 428",
         "imslp_file_id": "64138",
-        "edition_comparison": "Historic Breitkopf full score. Alternatives: Autograph manuscript #838469 (1783); alternate Breitkopf scan #01796. Editorial consistency, movement completeness, readability, page order and publication rights require independent inspection."
+        "edition_comparison": "Breitkopf & Härtel, Mozarts Werke Serie XIV, Leipzig 1882, plate W.A.M.428, full score #64138 (15 pp); alternate scan #01796 (15 pp). Historical Artaria ca.1785 parts: violin 1 #33161, violin 2 #33162, viola #33163, cello ID not yet verified (different edition, not a matched Breitkopf set). Alternative modern engraving full score #53453 and parts violin 1 #53454, violin 2 #53455, viola #53456; cello ID unverified. Ludwig Finscher-edited Bärenreiter NMA 1962/1990 also listed; exact file ID unverified, scholarly edition not automatically redistributable. Autograph #838469 (22 pp). All metadata-only; PDF completeness/quality and reuse rights unverified.",
+        "part_file_ids": {
+          "violin_1": "33161",
+          "violin_2": "33162",
+          "viola": "33163",
+          "cello": "unknown"
+        },
+        "parts_publisher": "Artaria, Vienna, ca.1785 (different edition from Breitkopf score)"
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.16%2C_K.428_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -11957,6 +11964,11 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.16%2C_K.428_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP work page identifies Mozart String Quartet No.16 K.428/421b, E-flat major; Breitkopf & Härtel 1882 Mozarts Werke Serie XIV score file #64138. Alternatives listed in edition_comparison. PDFs not opened."
+        },
+        {
+          "date": "2026-11-30",
+          "url": "https://imslp.org/wiki/String_Quartet_No.16_in_E-flat_major%2C_K.428%2F421b_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "summary": "IMSLP edition metadata, score #64138, autograph #838469, Artaria parts #33161-33163, editor typeset #53453-53456. Main catalog parsed: 203 works, K.428 not found in catalog work metadata; live site not confirmed."
         }
       ],
       "checklist": {
@@ -11970,9 +11982,50 @@
       },
       "rights_status": "unknown",
       "notes": "Candidate research only. Claude should inspect source PDF and all four parts, check publisher/editor and rights, match score with parts, compare alternate scans, check existing SONARIA inventory and avoid duplicate Work/Edition/ScoreAsset. No automated download or publication.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-11-30",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "full_score": {
+          "imslp_file_id": "64138",
+          "publisher": "Breitkopf & Härtel",
+          "pages": 15,
+          "verified": "IMSLP metadata only"
+        },
+        "alternate_score": {
+          "imslp_file_id": "53453",
+          "publisher": "editor typeset",
+          "pages": 31,
+          "verified": "IMSLP metadata only"
+        }
+      },
+      "part_inventory": {
+        "violin_1": {
+          "imslp_file_id": "33161",
+          "edition": "Artaria"
+        },
+        "violin_2": {
+          "imslp_file_id": "33162",
+          "edition": "Artaria"
+        },
+        "viola": {
+          "imslp_file_id": "33163",
+          "edition": "Artaria"
+        },
+        "cello": {
+          "imslp_file_id": null,
+          "edition": "Artaria",
+          "verification": "not verified"
+        }
+      },
+      "score_part_edition_match": "not_matched_different_editions",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Same-edition Breitkopf parts not verified",
+        "Artaria cello IMSLP file ID not verified",
+        "Modern engraving cello file ID not verified",
+        "PDF pages and redistribution rights not reviewed"
+      ]
     },
     {
       "id": "mozart-string-quartet-no17-k458-breitkopf-1882",
