@@ -36,7 +36,7 @@ const ja = {
   },
   action: {
     students: "生徒管理を開く",
-    lessons: "レッスン予約を開く",
+    lessons: "予約申請の一覧を開く",
   },
   mail: {
     from: "SONARIA",
@@ -165,7 +165,7 @@ const en: typeof ja = {
   },
   action: {
     students: "Open Students",
-    lessons: "Open Lesson bookings",
+    lessons: "Open booking requests",
   },
   mail: {
     from: "SONARIA",

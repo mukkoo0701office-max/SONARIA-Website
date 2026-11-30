@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { turnOf } from "../src/admin/turn.ts";
+import { requestTurn, turnOf } from "../src/admin/turn.ts";
 
 const c = (caseStatus, readState = "read", replyState = "replied") => ({ caseStatus, readState, replyState });
 
@@ -18,4 +18,13 @@ test("見積もり・支払い待ち・納品後は相手待ち", () => {
 test("予約確定は予定、ほかは管理人の番", () => {
   assert.equal(turnOf(c("booked")), "scheduled");
   for (const s of ["new", "scheduling", "paid", "in_progress"]) assert.equal(turnOf(c(s)), "mine");
+});
+
+test("予約申請の番", () => {
+  assert.equal(requestTurn("pending", "2026-12-05", "2026-12-01"), "mine");
+  assert.equal(requestTurn("unmatched", null, "2026-12-01"), "mine");
+  assert.equal(requestTurn("reschedule", "2026-12-05", "2026-12-01"), "waiting");
+  assert.equal(requestTurn("confirmed", "2026-12-05", "2026-12-01"), "scheduled");
+  assert.equal(requestTurn("confirmed", "2026-11-20", "2026-12-01"), "done");
+  assert.equal(requestTurn("cancelled", null, "2026-12-01"), "done");
 });

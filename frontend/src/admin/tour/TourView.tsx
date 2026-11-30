@@ -485,7 +485,7 @@ function ResultBox({ step, c, register, request }: { step: TourStepId; c: C; reg
         {c.action.students}
       </a>
     ) : (
-      <a className={buttonSecondary} href={withBasePath("/admin/lessons/")} {...newTab}>
+      <a className={buttonSecondary} href={withBasePath("/admin/inquiries/?kind=lesson_request")} {...newTab}>
         {c.action.lessons}
       </a>
     );

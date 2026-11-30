@@ -6,11 +6,34 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtDate } from "../i18n";
 import { caseStatuses } from "../repository";
 import type { Tone } from "../theme";
-import { turnOf, turnOrder, type Turn } from "../turn";
+import { lessonAdminCopy } from "../lessons/copy";
+import type { LessonRequest, Student } from "../lessons/types";
+import { requestTurn, turnOf, turnOrder, type Turn } from "../turn";
 import type { CaseStatus, Inquiry, InquiryBox, InquiryKind } from "../types";
 import { adminRoutes, Badge, daysUntil, inputClass, LoadState, PageTitle, Table, useScrollRestore } from "../ui";
 
-const kinds: InquiryKind[] = ["lesson", "recording", "performance", "teacher", "bowing", "general"];
+// 受信箱の種類: フォームの案件 ＋ レッスンの予約申請・生徒登録（どれもここで見る）
+type RowKind = InquiryKind | "lesson_request" | "student";
+const kinds: RowKind[] = ["lesson_request", "student", "lesson", "recording", "performance", "teacher", "bowing", "general"];
+
+/** 一覧の 1 行（種類によらず同じ形） */
+type Row = {
+  key: string;
+  href: string;
+  kind: RowKind;
+  name: string;
+  subject: string;
+  receiptNo?: string;
+  turn: Turn;
+  receivedAt: string;
+  updatedAt: string;
+  dueDate?: string;
+  scheduledAt?: string;
+  unread: boolean;
+  isTest: boolean;
+  /** フォームの案件だけ（状態・未読・未返信の絞り込みに使う） */
+  inquiry?: Inquiry;
+};
 type Sort = "turn" | "receivedAt" | "updatedAt" | "dueDate" | "scheduledAt";
 const boxes: InquiryBox[] = ["active", "archive", "trash"];
 const turnTone: Record<Turn, Tone> = { mine: "navy", scheduled: "info", waiting: "neutral", done: "good" };
@@ -20,7 +43,7 @@ function readQuery() {
   const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   return {
     q: p.get("q") ?? "",
-    kind: (kinds as string[]).includes(p.get("kind") ?? "") ? (p.get("kind") as InquiryKind) : "all",
+    kind: (kinds as string[]).includes(p.get("kind") ?? "") ? (p.get("kind") as RowKind) : "all",
     status: (caseStatuses as readonly string[]).includes(p.get("status") ?? "") ? (p.get("status") as CaseStatus) : "all",
     unread: p.get("unread") === "1",
     unreplied: p.get("unreplied") === "1",
@@ -34,7 +57,14 @@ function readQuery() {
 export default function InquiriesView() {
   const { t, locale } = useAdmin();
   const [f, setF] = useState(readQuery);
+  const lc = lessonAdminCopy(locale === "en" ? "en" : "ja");
   const data = useAdminData((repo) => repo.listInquiries(f.box), [f.box]);
+  // レッスンの予約申請・生徒登録（読めなくても案件の一覧は出す）
+  const les = useAdminData(
+    (repo) =>
+      Promise.all([repo.lessons.listRequests().catch(() => [] as (LessonRequest & { studentName: string | null })[]), repo.lessons.listStudents().catch(() => [] as Student[])]),
+    [],
+  );
   useScrollRestore(data.status === "ready");
 
   useEffect(() => {
@@ -51,32 +81,90 @@ export default function InquiriesView() {
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f]);
 
+  const allRows = useMemo<Row[]>(() => {
+    const out: Row[] = (data.data ?? []).map((i) => ({
+      key: `inq-${i.id}`,
+      href: adminRoutes.inquiry(i.id),
+      kind: i.kind,
+      name: i.requester.name,
+      subject: i.subject,
+      receiptNo: i.receiptNo,
+      turn: turnOf(i),
+      receivedAt: i.receivedAt,
+      updatedAt: i.updatedAt,
+      dueDate: i.dueDate,
+      scheduledAt: i.scheduledAt,
+      unread: i.readState === "unread",
+      isTest: !!i.isTest,
+      inquiry: i,
+    }));
+    if (f.box === "trash") return out;
+    const [requests, students] = les.data ?? [[], []];
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+    for (const r of requests) {
+      // 申し直し・取り消しはアーカイブの箱に、それ以外は対応中に
+      const closed = r.status === "closed" || r.status === "cancelled";
+      if ((f.box === "archive") !== closed) continue;
+      const last = r.candidates.length ? r.candidates[r.candidates.length - 1].day : null;
+      out.push({
+        key: `req-${r.id}`,
+        href: `/admin/lessons/detail/?id=${encodeURIComponent(r.id)}`,
+        kind: "lesson_request",
+        name: r.studentName ?? r.enteredName,
+        subject: `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
+        receiptNo: r.requestNo,
+        turn: requestTurn(r.status, last, today),
+        receivedAt: r.createdAt,
+        updatedAt: r.createdAt,
+        unread: false,
+        isTest: !!r.isTest,
+      });
+    }
+    for (const st of students) {
+      // 承認待ちは対応中、見送りはアーカイブ。在籍中の生徒は「生徒」で見る
+      if (f.box === "active" ? st.status !== "pending" : st.status !== "rejected") continue;
+      out.push({
+        key: `stu-${st.id}`,
+        href: `/admin/students/detail/?id=${encodeURIComponent(st.id)}`,
+        kind: "student",
+        name: st.fullName,
+        subject: `${t.inquiries.studentSignup}・${lc.instruments[st.instrument] ?? st.instrument}`,
+        turn: st.status === "pending" ? "mine" : "done",
+        receivedAt: st.createdAt,
+        updatedAt: st.createdAt,
+        unread: false,
+        isTest: !!st.isTest,
+      });
+    }
+    return out;
+  }, [data.data, les.data, f.box, t, lc]);
+
   const rows = useMemo(() => {
     const q = f.q.trim().toLowerCase();
-    const list = (data.data ?? []).filter(
-      (i) =>
-        (!q || `${i.requester.name} ${i.subject} ${i.receiptNo}`.toLowerCase().includes(q)) &&
-        (f.kind === "all" || i.kind === f.kind) &&
-        (f.status === "all" || i.caseStatus === f.status) &&
-        (!f.unread || i.readState === "unread") &&
-        (!f.unreplied || i.replyState === "unreplied") &&
-        (f.tests || !i.isTest),
+    // 状態・未読・未返信はフォームの案件だけが持つ。指定したらフォームの案件だけにする
+    const inquiryOnly = f.status !== "all" || f.unread || f.unreplied;
+    const list = allRows.filter(
+      (r) =>
+        (!q || `${r.name} ${r.subject} ${r.receiptNo ?? ""}`.toLowerCase().includes(q)) &&
+        (f.kind === "all" || r.kind === f.kind) &&
+        (!inquiryOnly || (!!r.inquiry && (f.status === "all" || r.inquiry.caseStatus === f.status) && (!f.unread || r.inquiry.readState === "unread") && (!f.unreplied || r.inquiry.replyState === "unreplied"))) &&
+        (f.tests || !r.isTest),
     );
-    if (f.sort === "turn") return list.sort((a, b) => turnOrder[turnOf(a)] - turnOrder[turnOf(b)] || b.receivedAt.localeCompare(a.receivedAt));
-    const key = (i: Inquiry) => (f.sort === "dueDate" ? i.dueDate ?? "9999" : f.sort === "scheduledAt" ? i.scheduledAt ?? "9999" : f.sort === "updatedAt" ? i.updatedAt : i.receivedAt);
+    if (f.sort === "turn") return list.sort((a, b) => turnOrder[a.turn] - turnOrder[b.turn] || b.receivedAt.localeCompare(a.receivedAt));
+    const key = (r: Row) => (f.sort === "dueDate" ? r.dueDate ?? "9999" : f.sort === "scheduledAt" ? r.scheduledAt ?? "9999" : f.sort === "updatedAt" ? r.updatedAt : r.receivedAt);
     return list.sort((a, b) => (f.sort === "receivedAt" || f.sort === "updatedAt" ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b))));
-  }, [data.data, f]);
+  }, [allRows, f]);
+
+  const kindLabel = (k: RowKind) => (k === "lesson_request" ? t.inquiries.lessonRequest : k === "student" ? t.inquiries.studentSignup : t.kinds[k]);
 
   const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
 
   const chip = (on: boolean) =>
     `inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-4 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card text-ink hover:bg-subtle"}`;
-  const turnBadge = (i: Inquiry) => {
-    const tn = turnOf(i);
-    return <Badge tone={turnTone[tn]}>{t.inquiries.turn[tn]}</Badge>;
-  };
+  const turnBadge = (r: Row) => <Badge tone={turnTone[r.turn]}>{t.inquiries.turn[r.turn]}</Badge>;
   // 締切（納品期限）か予定日時。近いものを目立たせる
-  const when = (i: Inquiry) => {
+  const when = (i: Row) => {
     if (i.dueDate) {
       const d = daysUntil(i.dueDate);
       return <span className={d !== null && d <= 3 ? "font-semibold text-[#8a1c1c]" : ""}>{t.inquiries.due} {fmtDate(i.dueDate, locale)}</span>;
@@ -108,7 +196,7 @@ export default function InquiriesView() {
           </button>
           {kinds.map((k) => (
             <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => set({ kind: k })} className={chip(f.kind === k)}>
-              {t.kinds[k]}
+              {kindLabel(k)}
             </button>
           ))}
         </div>
@@ -182,16 +270,16 @@ export default function InquiriesView() {
               }
             >
               {rows.map((i) => (
-                <tr key={i.id} className="border-t border-line align-top hover:bg-subtle">
+                <tr key={i.key} className="border-t border-line align-top hover:bg-subtle">
                   <td className="py-3 pr-3">
-                    <Link href={adminRoutes.inquiry(i.id)} className={`text-[15px] text-navy underline-offset-2 hover:underline ${i.readState === "unread" ? "font-bold" : "font-semibold"}`}>
-                      {i.requester.name}
+                    <Link href={i.href} className={`text-[15px] text-navy underline-offset-2 hover:underline ${i.unread ? "font-bold" : "font-semibold"}`}>
+                      {i.name}
                     </Link>
-                    <span className="block font-mono text-[11px] text-muted">{i.receiptNo}</span>
+                    <span className="block font-mono text-[11px] text-muted">{i.receiptNo ?? ""}</span>
                   </td>
                   <td className="py-3 pr-3">
                     <span className="block text-[12px] text-muted">
-                      {t.kinds[i.kind]}
+                      {kindLabel(i.kind)}
                       {i.isTest && ` ・${t.inquiries.test}`}
                     </span>
                     {i.subject}
@@ -207,18 +295,18 @@ export default function InquiriesView() {
           {/* スマホ: カード。1 行目に氏名（大）、2 行目に要件、3 行目に受付日・締切 */}
           <ul className="grid gap-2 md:hidden">
             {rows.map((i) => (
-              <li key={i.id}>
-                <Link href={adminRoutes.inquiry(i.id)} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
+              <li key={i.key}>
+                <Link href={i.href} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
                   <div className="flex items-start justify-between gap-3">
-                    <p className={`min-w-0 truncate text-[17px] text-ink ${i.readState === "unread" ? "font-bold" : "font-semibold"}`}>
-                      {i.readState === "unread" && <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 -translate-y-0.5 rounded-full bg-navy" />}
-                      {i.requester.name}
-                      {i.readState === "unread" && <span className="sr-only">（{t.readState.unread}）</span>}
+                    <p className={`min-w-0 truncate text-[17px] text-ink ${i.unread ? "font-bold" : "font-semibold"}`}>
+                      {i.unread && <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 -translate-y-0.5 rounded-full bg-navy" />}
+                      {i.name}
+                      {i.unread && <span className="sr-only">（{t.readState.unread}）</span>}
                     </p>
                     <span className="flex-none">{turnBadge(i)}</span>
                   </div>
                   <p className="mt-1 line-clamp-2 text-[15px] leading-snug">
-                    <span className="text-muted">{t.kinds[i.kind]}・</span>
+                    <span className="text-muted">{kindLabel(i.kind)}・</span>
                     {i.subject}
                   </p>
                   <p className="mt-1.5 flex flex-wrap gap-x-3 text-[12px] text-muted">

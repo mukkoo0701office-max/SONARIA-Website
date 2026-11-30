@@ -2,16 +2,16 @@
 import { callFunction, rest } from "../supabase/client";
 import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Student } from "./types";
 
-type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null };
+type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean };
 type ContractRow = { id: string; version: number; plan_type: Contract["plan"]; unit_price: number | null; monthly_fee: number | null; discount: number; discount_reason: string | null; lesson_minutes: number; monthly_count: number | null; ticket_count: number | null; start_date: string; note: string | null; created_at: string; superseded_at: string | null };
 type CandRow = { day: string; from_time: string; to_time: string };
-type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null };
+type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null; is_test?: boolean };
 type BookingRow = { id: string; request_id: string; student_id: string; starts_at: string; ends_at: string; status: Booking["status"]; booked_amount: number; students?: { full_name: string } | null };
 
-const toStudent = (r: StudentRow): Student => ({ id: r.id, studentNo: r.student_no, status: r.status, fullName: r.full_name, email: r.email, phone: r.phone, instrument: r.instrument, applicantNote: r.applicant_note, adminNote: r.admin_note, locale: r.locale, createdAt: r.created_at, approvedAt: r.approved_at });
+const toStudent = (r: StudentRow): Student => ({ id: r.id, studentNo: r.student_no, status: r.status, fullName: r.full_name, email: r.email, phone: r.phone, instrument: r.instrument, applicantNote: r.applicant_note, adminNote: r.admin_note, locale: r.locale, createdAt: r.created_at, approvedAt: r.approved_at, isTest: r.is_test === true });
 const toContract = (r: ContractRow): Contract => ({ id: r.id, version: r.version, plan: r.plan_type, unitPrice: r.unit_price, monthlyFee: r.monthly_fee, discount: r.discount, discountReason: r.discount_reason ?? "", minutes: r.lesson_minutes, monthlyCount: r.monthly_count, ticketCount: r.ticket_count, startDate: r.start_date, note: r.note ?? "", createdAt: r.created_at, supersededAt: r.superseded_at });
 const hm = (t: string) => t.slice(0, 5);
-const toRequest = (r: RequestRow): LessonRequest => ({ id: r.id, requestNo: r.request_no, status: r.status, enteredName: r.entered_name, enteredDigits: r.entered_digits, studentId: r.student_id, createdAt: r.created_at, candidates: (r.lesson_candidates ?? []).map((c) => ({ day: c.day, from: hm(c.from_time), to: hm(c.to_time) })).sort((a, b) => a.day.localeCompare(b.day)) });
+const toRequest = (r: RequestRow): LessonRequest => ({ id: r.id, requestNo: r.request_no, status: r.status, enteredName: r.entered_name, enteredDigits: r.entered_digits, studentId: r.student_id, createdAt: r.created_at, isTest: r.is_test === true, candidates: (r.lesson_candidates ?? []).map((c) => ({ day: c.day, from: hm(c.from_time), to: hm(c.to_time) })).sort((a, b) => a.day.localeCompare(b.day)) });
 const toBooking = (r: BookingRow): Booking => ({ id: r.id, requestId: r.request_id, studentId: r.student_id, startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, bookedAmount: r.booked_amount });
 const enc = encodeURIComponent;
 

@@ -12,7 +12,7 @@ import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import ReplyComposer from "./reply/ReplyComposer";
 import SubmissionContent from "./reply/SubmissionContent";
-import { adminRoutes, BackButton, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, NotConnected, PageTitle } from "../ui";
+import { ActionBar, adminRoutes, BackButton, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, jumpTo, LoadState, Modal, NotConnected, PageTitle } from "../ui";
 
 const paymentStatuses: PaymentStatus[] = ["none", "unbilled", "billed", "paid", "overdue", "refunded"];
 const toLocalInput = (iso?: string) => (iso ? iso.slice(0, 16) : "");
@@ -50,6 +50,8 @@ export default function InquiryDetailView() {
   const [removeMode, setRemoveMode] = useState<"delete" | null>(null);
   const [organizeBusy, setOrganizeBusy] = useState(false);
   const pays = useAdminData((r) => (id ? r.listPayments(id) : Promise.resolve([])), [id]);
+  // 同じメールアドレスの過去の案件（名前では結び付けない。誤った名寄せを避ける）
+  const others = useAdminData((r) => r.listInquiries(), []);
   const hasPayments = (pays.data?.length ?? 0) > 0;
   async function organize(action: "archive" | "unarchive" | "trash" | "restore") {
     if (!repo || !inq) return;
@@ -414,6 +416,29 @@ export default function InquiryDetailView() {
                   </div>
                 </Card>
 
+                {(() => {
+                  const email = inq.requester.email.trim().toLowerCase();
+                  const same = email ? (others.data ?? []).filter((x) => x.id !== inq.id && x.requester.email.trim().toLowerCase() === email) : [];
+                  if (same.length === 0) return null;
+                  return (
+                    <Card title={`${t.detail.sameEmail}（${same.length}）`} id="d-same-email">
+                      <ul className="grid gap-2">
+                        {same.slice(0, 8).map((x) => (
+                          <li key={x.id}>
+                            <Link href={adminRoutes.inquiry(x.id)} className="block rounded-control border border-line px-3 py-2 text-[13px] hover:bg-subtle">
+                              <span className="block font-semibold">{x.subject}</span>
+                              <span className="text-[12px] text-muted">
+                                {t.kinds[x.kind]}・{t.caseStatus[x.caseStatus]}・{fmtDate(x.receivedAt, locale)}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-2 text-[12px] text-muted">{t.detail.sameEmailNote}</p>
+                    </Card>
+                  );
+                })()}
+
                 <Card title={t.detail.statusHistory} id="d-status-history">
                   {data.data && data.data.history.length === 0 ? (
                     <p className="text-[13px] text-muted">{t.common.empty}</p>
@@ -433,6 +458,28 @@ export default function InquiryDetailView() {
                 </Card>
               </div>
             </div>
+
+            {/* 下に固定: この案件で次にやる操作だけ */}
+            <ActionBar label={t.detail.actions}>
+              {inq.replyState === "unreplied" && inq.caseStatus !== "cancelled" && inq.caseStatus !== "completed" && !inq.trashedAt && (
+                <button type="button" className={buttonPrimary} onClick={() => jumpTo(inq.raw ? "r-body" : "d-body", inq.raw ? "#r-body" : "#d-body")}>
+                  {t.detail.writeReply}
+                </button>
+              )}
+              {(inq.caseStatus === "completed" || inq.caseStatus === "cancelled") && !inq.archivedAt && !inq.trashedAt && (
+                <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={() => organize("archive")}>
+                  {t.detail.archive}
+                </button>
+              )}
+              {inq.trashedAt && (
+                <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={() => organize("restore")}>
+                  {t.detail.restore}
+                </button>
+              )}
+              <button type="button" className={buttonSecondary} onClick={() => jumpTo("d-case", "#d-status")}>
+                {t.detail.editStatus}
+              </button>
+            </ActionBar>
 
             <Modal open={removeMode !== null} title={t.detail.remove} onClose={() => setRemoveMode(null)}>
               <p className="text-[14px] font-semibold">

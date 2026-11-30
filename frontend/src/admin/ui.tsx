@@ -256,3 +256,28 @@ export function useScrollRestore(ready: boolean) {
     };
   }, [ready]);
 }
+
+/** 詳細画面の下に固定する操作のバー（その案件で次にやる操作だけを置く）。
+ *  スマホは画面下のタブの上、PC はカードの下端に貼り付く */
+export function ActionBar({ children, label }: { children: React.ReactNode; label: string }) {
+  return (
+    <div
+      role="region"
+      aria-label={label}
+      className="sticky bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border lg:shadow-sm"
+    >
+      {children}
+    </div>
+  );
+}
+
+/** id の要素（見出し）の入ったカードまでスクロールし、中の最初の入力欄にフォーカスする */
+export function jumpTo(id: string, focusSelector?: string) {
+  const el = document.getElementById(id);
+  const box = el?.closest("section") ?? el;
+  if (!box) return;
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  const target = focusSelector ? (document.querySelector(focusSelector) as HTMLElement | null) : null;
+  window.setTimeout(() => target?.focus({ preventScroll: true }), reduce ? 0 : 350);
+}

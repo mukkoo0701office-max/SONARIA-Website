@@ -80,9 +80,21 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("label", { hasText: "未返信のみ" }).click();
   await page.waitForTimeout(200);
   check(`${vp}: inquiry filter kept in URL`, page.url().includes("unreplied=1"), page.url());
+  // 受信箱: 予約申請も「案件」に並ぶ（種類のチップで絞り込める）
+  await page.goto(`${base}/admin/inquiries/?kind=lesson_request`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  check(`${vp}: inbox lists booking requests`, (await page.locator("a", { hasText: "希望 3 日" }).count()) > 0);
+  await shot(page, `${vp}-inbox-requests`);
   // 返信文の組み立て（送信時の原文がある案件 = demo-inq-1）
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-1`, { waitUntil: "networkidle" });
   await page.locator("#r-body").waitFor();
+  // 下に固定の操作バー: 「返信を書く」で返信欄へ
+  const writeBtn = page.locator('[role="region"][aria-label="この案件の操作"] button', { hasText: "返信を書く" });
+  if (await writeBtn.count()) {
+    await writeBtn.click();
+    await page.waitForTimeout(600);
+    check(`${vp}: action bar jumps to the reply`, await page.evaluate(() => document.activeElement?.id === "r-body"));
+  } else check(`${vp}: action bar has "write a reply"`, false);
   await page.waitForTimeout(300);
   const replyBody = await page.inputValue("#r-body");
   check(`${vp}: reply is built from the submission`, replyBody.includes("佐藤 花子（デモ） 様") && replyBody.includes("弦楽四重奏") && replyBody.includes("SONARIA"), replyBody.slice(0, 80));

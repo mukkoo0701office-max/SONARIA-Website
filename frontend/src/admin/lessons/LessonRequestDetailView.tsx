@@ -102,7 +102,7 @@ export default function LessonRequestDetailView() {
 
   return (
     <div className="grid gap-4">
-      <BackButton fallback={adminRoutes.lessons} label={t.back} />
+      <BackButton fallback={`${adminRoutes.inquiries}?kind=lesson_request`} label={t.back} />
       <LoadState status={data.status} onRetry={data.reload}>
         {d && (
           <>

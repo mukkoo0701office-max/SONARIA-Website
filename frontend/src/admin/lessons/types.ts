@@ -4,6 +4,8 @@ export type StudentStatus = "pending" | "active" | "archived" | "rejected";
 export type RequestStatus = "pending" | "unmatched" | "confirmed" | "reschedule" | "cancelled" | "closed";
 
 export type Student = {
+  /** テスト送信のデータ */
+  isTest?: boolean;
   id: string;
   studentNo: string | null;
   status: StudentStatus;
@@ -42,6 +44,8 @@ export type CalendarSync = { id: string; kind: "tentative" | "confirmed"; summar
 export type MailRecord = { id: string; kind: string; toEmail: string; subject: string; body: string; status: "queued" | "sent" | "failed"; error: string | null; createdAt: string; sentAt: string | null };
 
 export type LessonRequest = {
+  /** テスト送信のデータ */
+  isTest?: boolean;
   id: string;
   requestNo: string;
   status: RequestStatus;
