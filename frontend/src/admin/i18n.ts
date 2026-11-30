@@ -569,6 +569,14 @@ const ja = {
   },
   prices: {
     title: "料金マスタ",
+    testData: {
+      title: "テストデータ",
+      help: "Claude がテスト送信した申込・生徒・予約申請です（件名や氏名に【テスト】、生徒番号は TS-xxxx）。売上ではありません。",
+      counts: (a: number, b: number, c: number) => `申込 ${a} 件・生徒 ${b} 人・予約申請 ${c} 件`,
+      del: "テストデータを削除",
+      confirm: "テストデータをすべて削除します。取り消せません。よろしいですか？",
+      done: "削除しました",
+    },
     check: {
       title: "決済の設定チェック",
       help: "お客さんに試してもらう前に押してください。Stripe の鍵・アカウント・実際の決済（¥50 を作ってすぐ取り消す。お金は動きません）・Webhook・振込先をまとめて確かめます。",
@@ -1229,6 +1237,14 @@ const en: AdminCopy = {
   },
   prices: {
     title: "Price list",
+    testData: {
+      title: "Test data",
+      help: "Requests, students and booking requests sent by Claude's test sends (marked 【テスト】; student numbers TS-xxxx). Not revenue.",
+      counts: (a: number, b: number, c: number) => `${a} requests, ${b} students, ${c} booking requests`,
+      del: "Delete test data",
+      confirm: "Delete all test data? This cannot be undone.",
+      done: "Deleted",
+    },
     check: {
       title: "Payment setup check",
       help: "Run this before asking anyone to test. It checks the Stripe keys, the account, a real trial payment (¥50, created and cancelled at once; no money moves), the webhook and the bank details.",

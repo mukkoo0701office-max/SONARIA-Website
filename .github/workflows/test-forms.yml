@@ -1,0 +1,61 @@
+# テスト送信（運営者の指示で Claude が起動する。docs/testing/TEST_SEND.md）
+# 本番の公開窓口に「テスト」の印つきで送り、受付番号と管理画面のリンクを実行結果に表示する。
+# 合言葉（Secrets の TEST_SUBMIT_TOKEN）が無いと送らない。カード払いはテストの鍵（sk_test_）のときだけ支払いまで完了させる
+name: Test send (forms)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "何を送るか"
+        required: true
+        type: choice
+        options: [register, request, request-unmatched, forms, bowing-card, status]
+      name:
+        description: "テストの生徒の氏名（【テスト】は自動で付く）"
+        required: false
+        default: "山田 瑛子"
+      phone:
+        description: "テストの生徒の電話番号"
+        required: false
+        default: "090-0000-1234"
+      days:
+        description: "希望日（例: 12/8 10-20, 12/10 12-18）。空なら 3・5・7 日後の 10〜20 時"
+        required: false
+        default: ""
+
+concurrency:
+  group: test-forms
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send
+        env:
+          FUNCTIONS_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}/functions/v1
+          ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          TEST_TOKEN: ${{ secrets.TEST_SUBMIT_TOKEN }}
+          TEST_EMAIL: ${{ secrets.ADMIN_NOTIFY_EMAIL }}
+          STRIPE_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          ORIGIN: https://mukkoo0701office-max.github.io
+          SCENARIO: ${{ inputs.scenario }}
+          NAME: ${{ inputs.name }}
+          PHONE: ${{ inputs.phone }}
+          DAYS: ${{ inputs.days }}
+          SUMMARY_FILE: ${{ github.step_summary }}
+        run: |
+          if [ -z "$TEST_TOKEN" ]; then
+            echo "::error::GitHub の Secrets に TEST_SUBMIT_TOKEN（テスト送信の合言葉）が未登録です"
+            exit 1
+          fi
+          node supabase/tests/test-send.mjs

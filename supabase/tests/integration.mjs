@@ -843,6 +843,59 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r3}' and desired = 'present'`), "0");
   });
 
+  // ── テスト送信（2026-11-30）。合言葉つきの送信だけ「テスト」の印が付き、ボタンで消せる ──
+  const TEST_TOKEN = "ci-test-token-0123456789abcdef";
+  const testPost = (fn, body, token = TEST_TOKEN) =>
+    fetch(`${API_URL}/functions/v1/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.250", "x-sonaria-test": token }, body: JSON.stringify(body) });
+
+  await check("テスト送信: 合言葉つきの申込はテストの印・件名に【テスト】・管理画面のリンクを返す。違う合言葉は一般扱い", async () => {
+    const r = await testPost("submit", { ...lesson, customer: { ...lesson.customer, email: "t1@example.com" } });
+    const j = await r.json();
+    assert.equal(r.status, 200, JSON.stringify(j));
+    assert.ok(j.test?.adminUrl?.includes("/admin/inquiries/detail/?id="), JSON.stringify(j));
+    assert.equal(psql(`select is_test from public.submissions where receipt_no = '${j.receipt}'`), "t");
+    const w = await (await testPost("submit", { ...lesson, customer: { ...lesson.customer, email: "t2@example.com" } }, "wrong-token-0123456789abcdef")).json();
+    assert.equal(w.test, undefined);
+    assert.equal(psql(`select is_test from public.submissions where receipt_no = '${w.receipt}'`), "f");
+  });
+
+  await check("テスト送信: 生徒登録 → 承認で TS-0001（一般の番号を消費しない）。予約申請の予定に【テスト】", async () => {
+    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 一郎", email: "t3@example.com", phone: "090-0000-4321", instrument: "viola", consent: true })).json();
+    assert.ok(reg.test?.studentId, JSON.stringify(reg));
+    const args = { p_student: reg.test.studentId, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    const a = await rpc("admin_lesson_approve_student", args);
+    assert.equal(a.status, 200, await a.clone().text());
+    assert.equal((await a.json()).student_no, "TS-0001");
+    const q = await (await testPost("lesson", { action: "request", locale: "ja", name: "【テスト】試験 一郎", digits: "4321", candidates: [{ day: jstDay(4), from: "10:00", to: "20:00" }, { day: jstDay(6), from: "12:00", to: "18:00" }] })).json();
+    assert.equal(q.test?.matched, true, JSON.stringify(q));
+    assert.equal(psql(`select is_test from public.lesson_requests where id = '${q.test.requestId}'`), "t");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '【テスト】%'`), "2");
+  });
+
+  await check("テスト送信: 状態の要約は合言葉が要る。テストの行だけを返す", async () => {
+    const none = await lessonPost({ action: "test_summary" }, { ip: "198.51.100.251" });
+    assert.equal(none.status, 403);
+    const r = await testPost("lesson", { action: "test_summary" });
+    assert.equal(r.status, 200);
+    const s = (await r.json()).summary;
+    assert.equal(s.students.length, 1);
+    assert.equal(s.requests.length, 1);
+    assert.ok(s.submissions.every((x) => x.receipt));
+    assert.equal(s.submissions.length, 1);
+  });
+
+  await check("テスト送信: 削除は管理人だけ・テストの行だけを消す", async () => {
+    const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someone("rpc/admin_delete_test_data", { method: "POST", body: "{}" })).status, 200);
+    const before = Number(psql("select count(*) from public.submissions where not is_test")) + Number(psql("select count(*) from public.students where not is_test"));
+    const c = await (await rpc("admin_test_data_counts", {})).json();
+    assert.deepEqual(c, { submissions: 1, students: 1, requests: 1 });
+    const d = await rpc("admin_delete_test_data", {});
+    assert.equal(d.status, 200, await d.clone().text());
+    assert.deepEqual(await (await rpc("admin_test_data_counts", {})).json(), { submissions: 0, students: 0, requests: 0 });
+    assert.equal(Number(psql("select count(*) from public.submissions where not is_test")) + Number(psql("select count(*) from public.students where not is_test")), before);
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

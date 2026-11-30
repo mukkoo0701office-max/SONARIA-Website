@@ -296,6 +296,8 @@ export function createSupabaseRepository(): AdminRepository {
       callFunction<{ paymentId: string; url: string; expiresAt: string }>("admin-checkout", { action: "additional", submissionId: id, amount, note: note ?? "" }),
     refundCard: (paymentId, requestId, amount) => callFunction<{ amount: number }>("admin-checkout", { action: "refund", paymentId, requestId, amount: amount ?? null }),
     checkPayments: () => callFunction("admin-checkout", { action: "health" }),
+    testDataCounts: () => rest("rpc/admin_test_data_counts", { method: "POST", body: {} }),
+    deleteTestData: () => rest("rpc/admin_delete_test_data", { method: "POST", body: {} }),
     async getBankInfo() {
       return (await rest<string | null>("rpc/admin_get_bank_info", { method: "POST", body: {} })) ?? null;
     },
