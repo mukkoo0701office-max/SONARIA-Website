@@ -1,0 +1,137 @@
+"use client";
+
+// 時刻を「からから」回して選ぶホイール（iPhone の時刻選択のような見た目）。
+// - 指・マウスのホイール・トラックパッドでスクロールし、真ん中に止まった時刻が選ばれる（scroll-snap）
+// - 時刻を押しても選べる。キーボードは ↑↓・PageUp/PageDown・Home/End
+// - 支援技術には listbox / option として伝える（aria-activedescendant）
+// - 値が候補に無いときは先頭を選ぶ（日付を変えたときなど）
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const ITEM = 40; // 1 行の高さ(px)
+const VISIBLE = 5; // 見える行数（奇数）
+const PAD = ((VISIBLE - 1) / 2) * ITEM;
+
+function reducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+export default function TimeWheel({
+  id,
+  options,
+  value,
+  onChange,
+  labelledBy,
+  disabled = false,
+}: {
+  id: string;
+  options: string[];
+  value: string;
+  onChange: (v: string) => void;
+  labelledBy: string;
+  disabled?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(0);
+  const settle = useRef<number | undefined>(undefined);
+  const frame = useRef<number | undefined>(undefined);
+  const index = Math.max(0, options.indexOf(value));
+
+  // 値が候補に無ければ先頭を選ぶ
+  useEffect(() => {
+    if (options.length && !options.includes(value)) onChange(options[0]);
+  }, [options, value, onChange]);
+
+  // 値が外から変わったら、その時刻を真ん中へ（スクロール中の位置と同じなら動かさない）
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (Math.round(el.scrollTop / ITEM) !== index) el.scrollTo({ top: index * ITEM, behavior: "auto" });
+    setTop(index * ITEM);
+  }, [index, options.length]);
+
+  const select = useCallback(
+    (i: number) => {
+      const n = Math.max(0, Math.min(options.length - 1, i));
+      if (!options.length) return;
+      if (options[n] !== value) onChange(options[n]);
+      ref.current?.scrollTo({ top: n * ITEM, behavior: reducedMotion() ? "auto" : "smooth" });
+    },
+    [options, value, onChange],
+  );
+
+  function onScroll() {
+    const el = ref.current;
+    if (!el) return;
+    if (frame.current === undefined) {
+      frame.current = requestAnimationFrame(() => {
+        frame.current = undefined;
+        setTop(el.scrollTop);
+      });
+    }
+    // 止まったところで選ぶ
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      const i = Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / ITEM)));
+      if (options[i] !== undefined && options[i] !== value) onChange(options[i]);
+    }, 120);
+  }
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(settle.current);
+      if (frame.current !== undefined) cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    const step: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, PageDown: VISIBLE - 1, PageUp: -(VISIBLE - 1) };
+    if (e.key in step) select(index + step[e.key]);
+    else if (e.key === "Home") select(0);
+    else if (e.key === "End") select(options.length - 1);
+    else return;
+    e.preventDefault();
+  }
+
+  return (
+    <div className={`relative w-36 select-none ${disabled ? "pointer-events-none opacity-50" : ""}`} style={{ height: ITEM * VISIBLE }}>
+      {/* 真ん中の選択の帯 */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 rounded-control border-y-2 border-navy bg-subtle" style={{ top: PAD, height: ITEM }} />
+      <div
+        ref={ref}
+        id={id}
+        role="listbox"
+        tabIndex={disabled ? -1 : 0}
+        aria-labelledby={labelledBy}
+        aria-activedescendant={options.length ? `${id}-opt-${index}` : undefined}
+        aria-disabled={disabled || undefined}
+        onScroll={onScroll}
+        onKeyDown={onKeyDown}
+        className="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ paddingTop: PAD, paddingBottom: PAD, perspective: "400px" }}
+      >
+        {options.map((o, i) => {
+          // 真ん中からの距離で、ドラムのように傾けて薄くする
+          const d = (i * ITEM - top) / ITEM;
+          const a = Math.min(Math.abs(d), 2.5);
+          return (
+            <div
+              key={o}
+              id={`${id}-opt-${i}`}
+              role="option"
+              aria-selected={i === index}
+              onClick={() => select(i)}
+              className={`flex snap-center items-center justify-center tabular-nums transition-colors ${i === index ? "text-[20px] font-bold text-navy" : "text-[17px] text-muted"}`}
+              style={{ height: ITEM, transform: `rotateX(${Math.max(-60, Math.min(60, -d * 20))}deg)`, opacity: 1 - a * 0.28 }}
+            >
+              {o}
+            </div>
+          );
+        })}
+      </div>
+      {/* 上下を背景に溶かす */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-card to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-card to-transparent" />
+    </div>
+  );
+}

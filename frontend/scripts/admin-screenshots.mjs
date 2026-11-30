@@ -168,9 +168,31 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-tour-register`);
   await page.locator("nav[aria-label='ステップ'] button", { hasText: "予定" }).click();
   check(`${vp}: tour calendar shows the sent name`, (await page.locator("text=【希望】体験 太郎").count()) > 0);
+  // ⑤ 予定を押す → 中の「申請を開く」→ ⑥ がその日を選んだ状態で開く
+  await page.locator("button[aria-expanded]", { hasText: "【希望】" }).first().click();
   await shot(page, `${vp}-tour-calendar`);
-  await page.locator("nav[aria-label='ステップ'] button", { hasText: "確定" }).click();
+  await page.locator("button", { hasText: "申請を開く（この日を選んだ状態）" }).click();
+  check(`${vp}: tour opens confirm with the day selected`, (await page.locator('button[aria-pressed="true"]', { hasText: "〜" }).count()) === 1);
+  // ⑥ ホイールで開始時刻を選ぶ（キーボードで 2 つ下へ）→ 確定 → 【確定】が 1 件
+  const wheel = page.locator("#tour-start");
+  await wheel.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(500);
+  const picked = await wheel.locator('[aria-selected="true"]').innerText();
+  check(`${vp}: tour wheel moves with the keyboard`, picked === "10:30", picked);
   await shot(page, `${vp}-tour-confirm`);
+  await page.locator("button", { hasText: "確定する" }).click();
+  check(`${vp}: tour confirm shows one confirmed event`, (await page.locator("li span.bg-navy", { hasText: "【確定】" }).count()) === 1 && (await page.locator('[role="status"]', { hasText: "で確定しました" }).count()) === 1);
+  await shot(page, `${vp}-tour-confirmed`);
+
+  // 本物の申請画面も同じホイール（デモの申請 lr-1: 希望日を押す → 開始時刻のホイール → 終了時刻）
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-1`, { waitUntil: "networkidle" });
+  await page.locator("ul.tabular-nums button").first().click();
+  await page.locator("#start-time").waitFor();
+  check(`${vp}: request page uses the time wheel`, (await page.locator('#start-time [role="option"]').count()) > 3 && (await page.locator('#start-time [aria-selected="true"]').innerText()) === "10:00");
+  await noOverflow(page, `${vp} request detail`);
+  await shot(page, `${vp}-lesson-request-wheel`);
 
   // 英語に切り替え
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
