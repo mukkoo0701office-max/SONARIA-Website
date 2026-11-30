@@ -10,6 +10,7 @@ import { toneClass, type Tone } from "./theme";
 export const adminRoutes = {
   login: "/admin/",
   dashboard: "/admin/dashboard/",
+  tour: "/admin/tour/",
   inquiries: "/admin/inquiries/",
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",

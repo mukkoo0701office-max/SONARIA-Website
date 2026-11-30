@@ -151,6 +151,27 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await noOverflow(page, `${vp} ads settings`);
   await shot(page, `${vp}-ads-settings`);
 
+  // ツアー（体験）: 本物の登録フォームが iframe に出て、送信は管理画面が受け取る（デモでは送らない）
+  await page.goto(`${base}/admin/tour/`, { waitUntil: "networkidle" });
+  await page.locator("h1", { hasText: "ツアー" }).waitFor();
+  const tf = page.frameLocator('iframe[title="生徒の画面（本物のフォーム）"]');
+  await tf.locator("#reg-name").fill("体験 太郎");
+  await tf.locator("#reg-email").fill("taiken@example.com");
+  await tf.locator("#reg-phone").fill("090-0000-1234");
+  await tf.locator('input[type="checkbox"]').first().check();
+  await tf.locator('button[type="submit"]').click();
+  await tf.locator("button", { hasText: "登録を申請する" }).click();
+  await page.locator('[role="status"]', { hasText: "デモなので届いていません" }).waitFor({ timeout: 10000 }).catch(() => undefined);
+  check(`${vp}: tour receives the form send (demo, not sent)`, (await page.locator('[role="status"]', { hasText: "デモなので届いていません" }).count()) === 1);
+  check(`${vp}: tour form shows done screen`, (await tf.locator('[role="status"]').count()) > 0);
+  await noOverflow(page, `${vp} tour`);
+  await shot(page, `${vp}-tour-register`);
+  await page.locator("nav[aria-label='ステップ'] button", { hasText: "予定" }).click();
+  check(`${vp}: tour calendar shows the sent name`, (await page.locator("text=【希望】体験 太郎").count()) > 0);
+  await shot(page, `${vp}-tour-calendar`);
+  await page.locator("nav[aria-label='ステップ'] button", { hasText: "確定" }).click();
+  await shot(page, `${vp}-tour-confirm`);
+
   // 英語に切り替え
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
   await page.locator("button", { hasText: "English" }).click();

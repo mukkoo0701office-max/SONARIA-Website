@@ -151,3 +151,16 @@ export async function isAdmin(): Promise<boolean> {
     return false;
   }
 }
+
+/** 公開の受付関数（lesson など）を、ログイン中の管理人の権限で【テスト】として呼ぶ（管理画面の「ツアー（体験）」）。
+ *  サーバーは管理人かを確かめ、テストの印を付ける。送信 ID は呼ぶ側が渡す（同じ内容の再送を 1 件にまとめるため） */
+export async function sendPublicAsAdminTest(name: string, body: unknown, idempotencyKey: string): Promise<{ status: number; data: Record<string, unknown> }> {
+  const s = await currentSupabaseSession();
+  if (!s) throw new SupabaseError(401, "no_session");
+  const res = await fetch(`${URL_BASE}/functions/v1/${name}`, {
+    method: "POST",
+    headers: { apikey: KEY, Authorization: `Bearer ${s.accessToken}`, "Content-Type": "application/json", "Idempotency-Key": idempotencyKey, "x-sonaria-test": "admin" },
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, data: (await res.json().catch(() => ({}))) as Record<string, unknown> };
+}
