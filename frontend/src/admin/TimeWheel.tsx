@@ -54,15 +54,16 @@ export default function TimeWheel({
     setTop(index * ITEM);
   }, [index, options.length]);
 
+  // smooth: 押したときはなめらかに。キーボードは即座に（連打しても位置と値がずれない）
   const select = useCallback(
-    (i: number) => {
+    (i: number, smooth = false) => {
       const n = Math.max(0, Math.min(options.length - 1, i));
       if (!options.length) return;
       target.current = n;
       window.clearTimeout(targetTimer.current);
       targetTimer.current = window.setTimeout(() => (target.current = null), 700);
       if (options[n] !== value) onChange(options[n]);
-      ref.current?.scrollTo({ top: n * ITEM, behavior: reducedMotion() ? "auto" : "smooth" });
+      ref.current?.scrollTo({ top: n * ITEM, behavior: smooth && !reducedMotion() ? "smooth" : "auto" });
     },
     [options, value, onChange],
   );
@@ -80,10 +81,8 @@ export default function TimeWheel({
     window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => {
       const i = Math.max(0, Math.min(options.length - 1, Math.round(el.scrollTop / ITEM)));
-      if (target.current !== null) {
-        if (i === target.current) target.current = null;
-        return;
-      }
+      // 押した・キーで選んだ直後は、スクロールの途中の位置で選び直さない
+      if (target.current !== null) return;
       if (options[i] !== undefined && options[i] !== valueRef.current) onChange(options[i]);
     }, 120);
   }
@@ -133,7 +132,7 @@ export default function TimeWheel({
               id={`${id}-opt-${i}`}
               role="option"
               aria-selected={i === index}
-              onClick={() => select(i)}
+              onClick={() => select(i, true)}
               className={`flex snap-center items-center justify-center tabular-nums transition-colors ${i === index ? "text-[20px] font-bold text-navy" : "text-[17px] text-muted"}`}
               style={{ height: ITEM, transform: `rotateX(${Math.max(-60, Math.min(60, -d * 20))}deg)`, opacity: 1 - a * 0.28 }}
             >
