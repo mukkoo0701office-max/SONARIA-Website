@@ -4,7 +4,7 @@
 //   未接続の項目は空のデータを返す（架空のデータを本番の管理画面に混ぜない）。保存はエラーにする
 
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type {
+import type { CalendarEvent,
   ActivityKind,
   AdSettings,
   CaseActivity,
@@ -348,7 +348,38 @@ export function createSupabaseRepository(): AdminRepository {
     trafficBreakdown: async () => [],
     scoreDownloads: async () => [],
     formFunnel: async () => [],
-    listCalendarEvents: async () => [],
+    // カレンダー: レッスンの【希望】【確定】（calendar_events の「あるべき予定」）と、案件の予定日時・締切
+    async listCalendarEvents() {
+      type CalRow = { id: string; kind: "tentative" | "confirmed"; summary: string; starts_at: string; ends_at: string; request_id: string | null; lesson_bookings: { request_id: string; status: string } | null };
+      const [cal, inquiries] = await Promise.all([
+        rest<CalRow[]>("calendar_events?select=id,kind,summary,starts_at,ends_at,request_id,lesson_bookings(request_id,status)&desired=eq.present&order=starts_at.asc&limit=1000"),
+        this.listInquiries(),
+      ]);
+      const out: CalendarEvent[] = [];
+      for (const c of cal) {
+        const requestId = c.request_id ?? c.lesson_bookings?.request_id ?? null;
+        const day = new Date(new Date(c.starts_at).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+        out.push({
+          id: `cal-${c.id}`,
+          kind: c.kind === "confirmed" ? "lesson" : "lesson_wish",
+          title: c.summary,
+          start: c.starts_at,
+          end: c.ends_at,
+          allDay: false,
+          // 【希望】はその日を選んだ状態で申請を開く
+          href: requestId ? `/admin/lessons/detail/?id=${encodeURIComponent(requestId)}${c.kind === "tentative" ? `&day=${day}` : ""}` : undefined,
+          isTest: c.summary.includes("【テスト】"),
+          done: c.lesson_bookings?.status === "held",
+        });
+      }
+      const closed = (i: Inquiry) => i.caseStatus === "completed" || i.caseStatus === "cancelled";
+      for (const i of inquiries) {
+        const kind: CalendarEvent["kind"] = i.kind === "lesson" ? "lesson" : i.kind === "performance" ? "performance" : i.kind === "recording" ? "recording" : "other";
+        if (i.scheduledAt) out.push({ id: `sch-${i.id}`, kind, title: `${i.requester.name}｜${i.subject}`, start: i.scheduledAt, allDay: !i.scheduledAt.includes("T"), inquiryId: i.id, isTest: i.isTest, done: closed(i) });
+        if (i.dueDate) out.push({ id: `due-${i.id}`, kind: "delivery_due", title: `${i.requester.name}｜${i.subject}`, start: i.dueDate, allDay: true, inquiryId: i.id, isTest: i.isTest, done: closed(i) || i.caseStatus === "delivered" });
+      }
+      return out;
+    },
     listNotifications: async () => [],
     getNotificationSettings: async () => ({ email: "", settings: [] }),
     saveNotificationSettings: notConnected,

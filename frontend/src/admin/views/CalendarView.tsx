@@ -17,11 +17,12 @@ const startOfWeek = (d: Date) => {
 };
 
 /** 時間の重なり（終日の予定は除く） */
+// 重なりの警告は確定した予定どうしだけ（【希望】は時間帯の幅なので重なって当然）
 function overlaps(e: CalendarEvent, all: CalendarEvent[]) {
-  if (e.allDay) return false;
+  if (e.allDay || e.kind === "lesson_wish") return false;
   const s = new Date(e.start).getTime();
   const en = new Date(e.end ?? e.start).getTime();
-  return all.some((o) => o.id !== e.id && !o.allDay && new Date(o.start).getTime() < en && new Date(o.end ?? o.start).getTime() > s);
+  return all.some((o) => o.id !== e.id && !o.allDay && o.kind !== "lesson_wish" && new Date(o.start).getTime() < en && new Date(o.end ?? o.start).getTime() > s);
 }
 
 export default function CalendarView() {
@@ -77,8 +78,9 @@ export default function CalendarView() {
         </span>
       </span>
     );
-    return e.inquiryId ? (
-      <Link href={adminRoutes.inquiry(e.inquiryId)} className="block hover:brightness-95" aria-label={`${e.title}・${t.calendar.openCase}`}>
+    const href = e.href ?? (e.inquiryId ? adminRoutes.inquiry(e.inquiryId) : null);
+    return href ? (
+      <Link href={href} className="block hover:brightness-95" aria-label={`${e.title}・${t.calendar.openCase}`}>
         {inner}
       </Link>
     ) : (

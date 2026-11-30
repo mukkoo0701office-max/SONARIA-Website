@@ -22,14 +22,17 @@ const plusMin = (hm: string, m: number) => {
 };
 
 export default function LessonRequestDetailView() {
-  const id = useSearchParams()?.get("id") ?? "";
+  const params = useSearchParams();
+  const id = params?.get("id") ?? "";
+  // カレンダーの【希望】から開いたときは、その日を選んだ状態にする（&day=YYYY-MM-DD）
+  const dayParam = /^\d{4}-\d{2}-\d{2}$/.test(params?.get("day") ?? "") ? (params?.get("day") as string) : null;
   const { locale, repo } = useAdmin();
   const c = lessonAdminCopy(locale);
   const t = c.request;
   const data = useAdminData((r) => r.lessons.getRequest(id), [id]);
   const students = useAdminData((r) => r.lessons.listStudents());
   const d = data.data;
-  const [day, setDay] = useState<string | null>(null);
+  const [day, setDay] = useState<string | null>(dayParam);
   const [start, setStart] = useState("");
   const [message, setMessage] = useState("");
   const [others, setOthers] = useState<(Booking & { studentName: string })[]>([]);

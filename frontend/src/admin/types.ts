@@ -339,7 +339,8 @@ export type SuspiciousClient = {
 };
 
 // ── カレンダー ─────────────────────────────────────────
-export type CalendarEventKind = "performance" | "lesson" | "recording" | "delivery_due" | "payment_due" | "other";
+// lesson_wish: 生徒の希望日（【希望】）。lesson: 確定したレッスン
+export type CalendarEventKind = "performance" | "lesson" | "lesson_wish" | "recording" | "delivery_due" | "payment_due" | "other";
 
 export type CalendarEvent = {
   id: string;
@@ -349,6 +350,10 @@ export type CalendarEvent = {
   end?: ISODateTime;
   allDay: boolean;
   inquiryId?: string;
+  /** 開く画面（管理画面のパス）。無ければ inquiryId の案件 */
+  href?: string;
+  /** テストのデータ */
+  isTest?: boolean;
   done: boolean;
 };
 
