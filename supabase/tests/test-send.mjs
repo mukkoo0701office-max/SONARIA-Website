@@ -10,7 +10,7 @@
 //   TEST_EMAIL      テストの生徒・申込者のメールアドレス（運営者のアドレス。GitHub Secrets の ADMIN_NOTIFY_EMAIL）
 //   STRIPE_KEY      テストの鍵（sk_test_…）。カード払いを支払いまで完了させるときだけ
 //   SCENARIO        register / request / request-unmatched / forms / bowing-card / status
-//   NAME            テストの生徒の氏名（【テスト】は自動で付ける）。既定「山田 瑛子」
+//   NAME            テストの生徒の氏名（【テスト】は自動で付ける）。既定「山田 花子」
 //   PHONE           テストの生徒の電話番号。既定 090-0000-1234
 //   DAYS            希望日（例「12/8 10-20, 12/10 12-18」）。省略時は 3・5・7 日後の 10〜20 時
 //   SUMMARY_FILE    結果を書き出す先（GitHub の実行結果の画面に出す）
@@ -20,7 +20,7 @@ const env = process.env;
 for (const k of ["FUNCTIONS_URL", "ANON_KEY", "TEST_TOKEN", "ORIGIN", "SCENARIO"]) if (!env[k]) throw new Error(`${k} is not set`);
 const base = env.FUNCTIONS_URL.replace(/\/$/, "");
 const email = env.TEST_EMAIL || "test-student@example.com";
-const name = `【テスト】${(env.NAME || "山田 瑛子").replace(/^【テスト】/, "")}`;
+const name = `【テスト】${(env.NAME || "山田 花子").replace(/^【テスト】/, "")}`;
 const phone = env.PHONE || "090-0000-1234";
 const lines = [];
 const out = (s = "") => {

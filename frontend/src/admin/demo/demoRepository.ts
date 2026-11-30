@@ -220,7 +220,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       return wait(pay);
     },
 
-    listInquiries: () => wait([...db.inquiries].sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))),
+    listInquiries: (box) =>
+      wait(
+        [...db.inquiries]
+          .filter((i) => (box === "trash" ? !!i.trashedAt : box === "archive" ? !i.trashedAt && !!i.archivedAt : box === "active" ? !i.trashedAt && !i.archivedAt : !i.trashedAt))
+          .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt)),
+      ),
     getInquiry: (id) => wait(db.inquiries.find((i) => i.id === id) ?? null),
     async updateInquiry(id, patch: InquiryPatch, note) {
       const inq = db.inquiries.find((i) => i.id === id);
@@ -268,11 +273,21 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       await wait(null);
     },
     listActivities: (id) => wait(activities.filter((x) => x.inquiryId === id)),
-    async hideInquiry(id) {
-      db.inquiries = db.inquiries.filter((i) => i.id !== id);
+    async archiveInquiry(id, on) {
+      const i = db.inquiries.find((x) => x.id === id);
+      if (i) i.archivedAt = on ? new Date().toISOString() : undefined;
+      await wait(null);
+    },
+    async trashInquiry(id, on) {
+      const i = db.inquiries.find((x) => x.id === id);
+      if (i) i.trashedAt = on ? new Date().toISOString() : undefined;
       await wait(null);
     },
     async deleteInquiry(id) {
+      // データベースと同じ制約: ゴミ箱の中・支払いの記録が無いものだけ
+      const i = db.inquiries.find((x) => x.id === id);
+      if (!i?.trashedAt) throw new Error("not_in_trash");
+      if (payments.some((p) => p.inquiryId === id)) throw new Error("has_payments");
       db.inquiries = db.inquiries.filter((i) => i.id !== id);
       db.statusHistory = db.statusHistory.filter((h) => h.inquiryId !== id);
       db.messages = db.messages.filter((m) => m.inquiryId !== id);

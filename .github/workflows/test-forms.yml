@@ -14,7 +14,7 @@ on:
       name:
         description: "テストの生徒の氏名（【テスト】は自動で付く）"
         required: false
-        default: "山田 瑛子"
+        default: "山田 花子"
       phone:
         description: "テストの生徒の電話番号"
         required: false

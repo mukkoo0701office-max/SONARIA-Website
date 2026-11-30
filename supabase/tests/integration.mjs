@@ -201,19 +201,28 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select status from public.submissions where id = '${targetId}'`), "quoted");
   });
 
-  await check("管理人は迷惑な送信を非表示にでき、完全に削除もできる（管理人以外は削除できない）", async () => {
+  await check("案件の整理: アーカイブ・ゴミ箱は戻せる。完全削除はゴミ箱の中だけ（管理人以外は不可）", async () => {
     const ids = psql("select id from public.submissions where kind = 'lesson' order by created_at limit 2").split("\n");
-    const [hideId, delId] = ids;
-    const h = await admin("rpc/admin_update_submission", { method: "POST", body: JSON.stringify({ p_id: hideId, p_patch: { status: "spam" } }) });
-    assert.equal(h.status, 200);
-    const r0 = await someone("rpc/admin_delete_submission", { method: "POST", body: JSON.stringify({ p_id: delId }) });
-    assert.notEqual(r0.status, 200);
+    const [arcId, delId] = ids;
+    const call = (fn, body, who = admin) => who(`rpc/${fn}`, { method: "POST", body: JSON.stringify(body) });
+    assert.ok([200, 204].includes((await call("admin_archive_submission", { p_id: arcId, p_on: true })).status));
+    assert.notEqual(psql(`select archived_at from public.submissions where id = '${arcId}'`), "");
+    assert.ok([200, 204].includes((await call("admin_archive_submission", { p_id: arcId, p_on: false })).status));
+    assert.equal(psql(`select archived_at is null from public.submissions where id = '${arcId}'`), "t");
+    assert.ok(![200, 204].includes((await call("admin_archive_submission", { p_id: arcId, p_on: true }, someone)).status));
+    // ゴミ箱に入れる前は完全削除できない
+    assert.notEqual((await call("admin_delete_submission", { p_id: delId })).status, 200);
+    assert.ok([200, 204].includes((await call("admin_trash_submission", { p_id: delId, p_on: true })).status));
+    assert.notEqual((await call("admin_delete_submission", { p_id: delId }, someone)).status, 200);
     assert.equal(psql(`select count(*) from public.submissions where id = '${delId}'`), "1");
-    await admin("rpc/admin_update_submission", { method: "POST", body: JSON.stringify({ p_id: delId, p_patch: { status: "quoted" } }) });
-    const r = await admin("rpc/admin_delete_submission", { method: "POST", body: JSON.stringify({ p_id: delId }) });
+    const r = await call("admin_delete_submission", { p_id: delId });
     assert.equal(r.status, 200, await r.text());
     assert.equal(psql(`select count(*) from public.submissions where id = '${delId}'`), "0");
     assert.equal(psql(`select count(*) from public.submission_events where submission_id = '${delId}'`), "0");
+    // 迷惑な送信（spam）をゴミ箱から戻すと「新着」に戻る
+    psql(`update public.submissions set status = 'spam', trashed_at = now() where id = '${arcId}'`);
+    assert.ok([200, 204].includes((await call("admin_trash_submission", { p_id: arcId, p_on: false })).status));
+    assert.equal(psql(`select status || ':' || (trashed_at is null) from public.submissions where id = '${arcId}'`), "new:true");
   });
 
   await check("返信の下書きを保存でき、送った記録は二重にならず、送ったら下書きが消える", async () => {
@@ -414,8 +423,11 @@ if (SERVICE_ROLE_KEY) {
     const r = await rpc("admin_confirm_price", { p_id: id, p_amount: 9999, p_currency: "JPY" });
     assert.notEqual(r.status, 200);
     assert.equal(psql(`select confirmed_amount from public.submissions where id = '${id}'`), "5000");
+    assert.ok([200, 204].includes((await rpc("admin_trash_submission", { p_id: id, p_on: true })).status));
     const d = await rpc("admin_delete_submission", { p_id: id });
     assert.notEqual(d.status, 200);
+    assert.match(await d.text(), /has_payments/);
+    assert.ok([200, 204].includes((await rpc("admin_trash_submission", { p_id: id, p_on: false })).status));
   });
 
   await check("金額を変えると未払いの古い請求を取り消す", async () => {
@@ -721,17 +733,17 @@ if (SERVICE_ROLE_KEY) {
   await check("レッスン: 新規登録は承認待ちで保存。必須の検査・二重送信は 1 件", async () => {
     assert.equal((await lessonPost({ action: "register", name: "", email: "x", phone: "1", instrument: "violin", consent: true })).status, 400);
     const key = crypto.randomUUID();
-    const body = { action: "register", locale: "ja", name: "山田　瑛子", email: "eiko@example.com", phone: "090-1234-5678", instrument: "violin", note: "初めてです", consent: true };
+    const body = { action: "register", locale: "ja", name: "山田　花子", email: "hanako@example.com", phone: "090-1234-5678", instrument: "violin", note: "初めてです", consent: true };
     assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
     assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
-    assert.equal(psql("select count(*) from public.students where email = 'eiko@example.com'"), "1");
-    const row = JSON.parse(psql("select json_build_object('s', status, 'no', student_no, 'k', name_key, 'd', phone_digits)::text from public.students where email = 'eiko@example.com'"));
-    assert.deepEqual(row, { s: "pending", no: null, k: "山田瑛子", d: "09012345678" });
-    studentId = psql("select id from public.students where email = 'eiko@example.com'");
+    assert.equal(psql("select count(*) from public.students where email = 'hanako@example.com'"), "1");
+    const row = JSON.parse(psql("select json_build_object('s', status, 'no', student_no, 'k', name_key, 'd', phone_digits)::text from public.students where email = 'hanako@example.com'"));
+    assert.deepEqual(row, { s: "pending", no: null, k: "山田花子", d: "09012345678" });
+    studentId = psql("select id from public.students where email = 'hanako@example.com'");
   });
 
   await check("レッスン: 承認前は照合しない（未照合・カレンダーに入れない）。応答は同じ", async () => {
-    const r = await lessonPost({ action: "request", locale: "ja", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(3), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.202" });
+    const r = await lessonPost({ action: "request", locale: "ja", name: "山田花子", digits: "5678", candidates: [{ day: jstDay(3), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.202" });
     assert.equal(r.status, 200);
     assert.deepEqual(await r.json(), { status: "accepted" });
     assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "unmatched");
@@ -751,30 +763,30 @@ if (SERVICE_ROLE_KEY) {
   let reqId = null;
   await check("レッスン: 氏名（空白・全角の違いを吸収）＋下 4 桁で照合 → 回答待ち・希望日ごとに【希望】の予定", async () => {
     const before = reqCount();
-    const r = await lessonPost({ action: "request", locale: "ja", name: "山田 瑛子", digits: "５６７８", candidates: [{ day: jstDay(2), from: "10:00", to: "20:00" }, { day: jstDay(5), from: "12:00", to: "18:00" }, { day: jstDay(7), from: "14:00", to: "20:00" }] }, { ip: "198.51.100.203" });
+    const r = await lessonPost({ action: "request", locale: "ja", name: "山田 花子", digits: "５６７８", candidates: [{ day: jstDay(2), from: "10:00", to: "20:00" }, { day: jstDay(5), from: "12:00", to: "18:00" }, { day: jstDay(7), from: "14:00", to: "20:00" }] }, { ip: "198.51.100.203" });
     assert.deepEqual(await r.json(), { status: "accepted" });
     assert.equal(reqCount(), before + 1);
     const row = JSON.parse(psql("select json_build_object('s', status, 'sid', student_id, 'id', id)::text from public.lesson_requests order by created_at desc limit 1"));
     assert.equal(row.s, "pending");
     assert.equal(row.sid, studentId);
     reqId = row.id;
-    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'tentative' and desired = 'present' and summary = '【希望】山田　瑛子｜レッスン'`), "3");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'tentative' and desired = 'present' and summary = '【希望】山田　花子｜レッスン'`), "3");
   });
 
   await check("レッスン: 中 4 桁でも照合。違う 4 桁は未照合（応答は同じ）", async () => {
-    await lessonPost({ action: "request", name: "山田瑛子", digits: "1234", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.204" });
+    await lessonPost({ action: "request", name: "山田花子", digits: "1234", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.204" });
     assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "pending");
-    const r = await lessonPost({ action: "request", name: "山田瑛子", digits: "0000", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.205" });
+    const r = await lessonPost({ action: "request", name: "山田花子", digits: "0000", candidates: [{ day: jstDay(10), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.205" });
     assert.deepEqual(await r.json(), { status: "accepted" });
     assert.equal(psql("select status from public.lesson_requests order by created_at desc limit 1"), "unmatched");
   });
 
   await check("レッスン: 希望日は 1〜5 件・過去と 60 日より先・時間の逆転は拒否", async () => {
     const six = Array.from({ length: 6 }, (_, i) => ({ day: jstDay(i + 1), from: "10:00", to: "20:00" }));
-    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: six }, { ip: "198.51.100.206" })).status, 400);
-    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(-1), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
-    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(61), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
-    assert.equal((await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(3), from: "18:00", to: "10:00" }] }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田花子", digits: "5678", candidates: six }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田花子", digits: "5678", candidates: [{ day: jstDay(-1), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田花子", digits: "5678", candidates: [{ day: jstDay(61), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.206" })).status, 400);
+    assert.equal((await lessonPost({ action: "request", name: "山田花子", digits: "5678", candidates: [{ day: jstDay(3), from: "18:00", to: "10:00" }] }, { ip: "198.51.100.206" })).status, 400);
   });
 
   await check("レッスン: 公開の API から生徒・申請を読めない（anon）", async () => {
@@ -790,7 +802,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "13:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
     const pv = await (await lessonAdmin({ action: "preview", requestId: reqId, kind: "confirm", day: jstDay(5), start: "13:00" })).json();
     assert.equal(pv.subject, "【SONARIA】レッスン日時確定のお知らせ");
-    assert.match(pv.body, /山田　瑛子 様/);
+    assert.match(pv.body, /山田　花子 様/);
     assert.match(pv.body, /13:00〜14:00/);
     assert.match(pv.body, /ヴァイオリンレッスン（60分）/);
     assert.equal(pv.mailReady, false);
@@ -806,7 +818,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.email_notifications where request_id = '${reqId}'`), "1");
     assert.equal(psql(`select booked_amount from public.lesson_bookings where request_id = '${reqId}'`), "5500");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'tentative' and desired = 'present'`), "0");
-    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'confirmed' and desired = 'present' and summary = '【確定】山田　瑛子｜ヴァイオリンレッスン'`), "1");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${reqId}' and kind = 'confirmed' and desired = 'present' and summary = '【確定】山田　花子｜ヴァイオリンレッスン'`), "1");
     assert.equal(psql(`select status from public.lesson_requests where id = '${reqId}'`), "confirmed");
   });
 
@@ -817,7 +829,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "reschedule");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r2}' and desired = 'present'`), "0");
     assert.equal(psql(`select subject from public.email_notifications where request_id = '${r2}'`), "【SONARIA】レッスン日程の再調整について");
-    await lessonPost({ action: "request", name: "山田瑛子", digits: "5678", candidates: [{ day: jstDay(12), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.207" });
+    await lessonPost({ action: "request", name: "山田花子", digits: "5678", candidates: [{ day: jstDay(12), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.207" });
     assert.equal(psql("select parent_request_id from public.lesson_requests order by created_at desc limit 1"), r2);
     assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "closed");
   });

@@ -100,8 +100,17 @@ export type PriceItem = {
   createdAt: string;
 };
 
+/** 一覧の箱: 対応中 / アーカイブ / ゴミ箱 */
+export type InquiryBox = "active" | "archive" | "trash";
+
 export type Inquiry = {
   id: string;
+  /** アーカイブした日時（一覧から外れる。戻せる） */
+  archivedAt?: string;
+  /** ゴミ箱に入れた日時（戻せる。完全削除はここからだけ） */
+  trashedAt?: string;
+  /** テスト送信（Claude のテスト・ツアー）。一覧では既定で隠す */
+  isTest?: boolean;
   receiptNo: string; // 受付番号（例: SNR-20261127-0001）
   kind: InquiryKind;
   receivedAt: ISODateTime;

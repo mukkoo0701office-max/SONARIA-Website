@@ -3,6 +3,7 @@
 // 管理画面の共通部品。サイトのデザイントークン（navy・paper・card・line・muted・ink）に合わせる
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useAdmin } from "./AdminContext";
 import { toneClass, type Tone } from "./theme";
@@ -196,4 +197,62 @@ export function daysUntil(iso: string | undefined, today = new Date()): number |
   const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   return Math.round((d0.getTime() - t0.getTime()) / 86_400_000);
+}
+
+/** 戻るボタン。管理画面の中から来たときはブラウザの「戻る」と同じ（絞り込み・スクロール位置が戻る）。
+ *  通知メールなどから直接開いたときは、一覧（fallback）へ移る */
+export function BackButton({ fallback, label }: { fallback: string; label: string }) {
+  const router = useRouter();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        let depth = 0;
+        try {
+          depth = Number(sessionStorage.getItem("admin:depth") ?? "0");
+        } catch {
+          depth = 0;
+        }
+        if (depth > 1 && window.history.length > 1) router.back();
+        else router.push(fallback);
+      }}
+      className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-line bg-card pl-2.5 pr-4 text-[14px] font-semibold text-navy hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m15 5-7 7 7 7" />
+      </svg>
+      {label}
+    </button>
+  );
+}
+
+/** 一覧のスクロール位置を覚えて、戻ってきたときに戻す（データの読み込みが終わってから） */
+export function useScrollRestore(ready: boolean) {
+  useEffect(() => {
+    const key = `admin:scroll:${window.location.pathname}`;
+    if (ready) {
+      try {
+        const y = Number(sessionStorage.getItem(key) ?? "0");
+        if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+      } catch {
+        // 保存できない環境では何もしない
+      }
+    }
+    let t: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        try {
+          sessionStorage.setItem(key, String(Math.round(window.scrollY)));
+        } catch {
+          // 同上
+        }
+      }, 150);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(t);
+    };
+  }, [ready]);
 }

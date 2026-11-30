@@ -9,6 +9,20 @@ import { adminRoutes } from "./ui";
 
 type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
 const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
+// 毎日使うもの（スマホは画面下のタブ、PC はサイドバーの上段）
+const primary: Section[] = ["dashboard", "inquiries", "calendar", "students"];
+// それ以外（スマホは「その他」、PC はサイドバーの下段）
+const secondary: Section[] = ["lessons", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
+
+// 下タブのアイコン（装飾。名前は文字で出す）
+function TabIcon({ s }: { s: Section | "more" }) {
+  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (s === "dashboard") return <svg {...common}><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9.5h13V10" /></svg>;
+  if (s === "inquiries") return <svg {...common}><path d="M3.5 13.5 6 5.5h12l2.5 8" /><path d="M3.5 13.5v5h17v-5h-5.5a3 3 0 0 1-6 0z" /></svg>;
+  if (s === "calendar") return <svg {...common}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></svg>;
+  if (s === "students") return <svg {...common}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></svg>;
+  return <svg {...common}><circle cx="5.5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="18.5" cy="12" r="1.4" /></svg>;
+}
 
 // 管理画面の共通レイアウト。セッションが無ければログイン画面へ戻す。
 // 注: これは画面の出し分けで、アクセス制御ではない。本当の制御はサーバー側（管理者 API がセッションを検証）で行う
@@ -28,6 +42,23 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
+  // 戻るボタン用: このタブで管理画面の中を何ページ見たか（通知メールから直接開いたときは 1）
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("admin:depth", String(Number(sessionStorage.getItem("admin:depth") ?? "0") + 1));
+    } catch {
+      // 保存できない環境では、戻るボタンは一覧へのリンクとして動く
+    }
+  }, [pathname]);
+
+  // 「その他」を Esc で閉じる
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   if (!ready || !session) {
     return (
       <div role="status" className="grid min-h-dvh place-items-center text-[13px] text-muted">
@@ -44,23 +75,26 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     router.replace(adminRoutes.login);
   }
 
+  const item = (sec: Section) => (
+    <li key={sec}>
+      <Link
+        href={adminRoutes[sec]}
+        aria-current={current === sec ? "page" : undefined}
+        className={`block rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
+      >
+        {t.nav[sec]}
+      </Link>
+    </li>
+  );
+  // PC のサイドバー: 毎日使うもの → 区切り → その他
   const nav = (
     <nav aria-label={t.menu}>
-      <ul className="grid gap-0.5">
-        {sections.map((s) => (
-          <li key={s}>
-            <Link
-              href={adminRoutes[s]}
-              aria-current={current === s ? "page" : undefined}
-              className={`block rounded-control px-3 py-2 text-[14px] ${current === s ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
-            >
-              {t.nav[s]}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ul className="grid gap-0.5">{primary.map(item)}</ul>
+      <p className="mt-4 px-3 pb-1 text-[11px] font-semibold tracking-wide text-muted">{t.more}</p>
+      <ul className="grid gap-0.5">{secondary.map(item)}</ul>
     </nav>
   );
+  const inSecondary = secondary.includes(current);
 
   return (
     <div className="min-h-dvh bg-paper">
@@ -73,15 +107,6 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              className="whitespace-nowrap rounded-control border border-line px-2.5 py-1.5 text-[13px] lg:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="admin-mobile-nav"
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              {t.menu}
-            </button>
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
             <Link href={adminRoutes.dashboard} className="font-brand text-lg tracking-[0.12em] text-navy">
               SONARIA <span className="ml-1 hidden align-middle font-sans text-[12px] tracking-normal text-muted sm:inline">{t.brand.replace("SONARIA ", "")}</span>
@@ -96,13 +121,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </button>
           </div>
         </div>
-        {menuOpen && (
-          <div id="admin-mobile-nav" className="border-t border-line bg-card px-4 py-3 lg:hidden">
-            {nav}
-          </div>
-        )}
       </header>
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 py-6 lg:grid-cols-[220px_1fr]">
+      {/* スマホ: 下のタブの分だけ余白（iPhone の下端の余白も足す） */}
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6">
         <aside className="hidden lg:block">
           <div className="sticky top-20">{nav}</div>
         </aside>
@@ -110,6 +131,60 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           {children}
         </main>
       </div>
+
+      {/* スマホ: 画面下のタブ（どのページからでも 1 タップ） */}
+      <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        <ul className="mx-auto grid max-w-[560px] grid-cols-5">
+          {primary.map((sec) => (
+            <li key={sec}>
+              <Link
+                href={adminRoutes[sec]}
+                aria-current={current === sec ? "page" : undefined}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${current === sec ? "font-semibold text-navy" : "text-muted"}`}
+              >
+                <TabIcon s={sec} />
+                {t.nav[sec]}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="admin-more"
+              onClick={() => setMenuOpen((o) => !o)}
+              className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${inSecondary || menuOpen ? "font-semibold text-navy" : "text-muted"}`}
+            >
+              <TabIcon s="more" />
+              {t.more}
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      {/* スマホ: 「その他」のシート */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button type="button" aria-label={t.common.close} className="absolute inset-0 bg-ink/30" onClick={() => setMenuOpen(false)} />
+          <div id="admin-more" role="dialog" aria-modal="true" aria-label={t.moreTitle} className="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[20px] bg-card px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3 shadow-lg">
+            <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
+            <p className="px-1 pb-2 text-[13px] font-semibold text-muted">{t.moreTitle}</p>
+            <ul className="grid grid-cols-2 gap-2">
+              {secondary.map((sec) => (
+                <li key={sec}>
+                  <Link
+                    href={adminRoutes[sec]}
+                    aria-current={current === sec ? "page" : undefined}
+                    className={`flex min-h-[48px] items-center rounded-control border px-3 text-[14px] ${current === sec ? "border-navy bg-navy font-semibold text-white" : "border-line text-ink"}`}
+                  >
+                    {t.nav[sec]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

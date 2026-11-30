@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { adminRoutes, Badge, LoadState, PageTitle, Segmented, Table } from "../ui";
+import { useScrollRestore, adminRoutes, Badge, LoadState, PageTitle, Segmented, Table } from "../ui";
 import { lessonAdminCopy } from "./copy";
 
 export default function LessonRequestsView() {
@@ -12,6 +12,7 @@ export default function LessonRequestsView() {
   const c = lessonAdminCopy(locale);
   const t = c.requests;
   const data = useAdminData((r) => r.lessons.listRequests());
+  useScrollRestore(data.status === "ready");
   const [filter, setFilter] = useState<"open" | "all">("open");
   const rows = (data.data ?? []).filter((r) => filter === "all" || r.status === "pending" || r.status === "unmatched");
 

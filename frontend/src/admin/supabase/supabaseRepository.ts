@@ -31,6 +31,9 @@ type Row = {
   kind: "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application";
   status: string;
   locale: "ja" | "en";
+  archived_at?: string | null;
+  trashed_at?: string | null;
+  is_test?: boolean;
   contact_name: string;
   contact_email: string;
   payload: Record<string, unknown>;
@@ -149,6 +152,9 @@ function toInquiry(row: Row): Inquiry {
     quote: isObj(a.quote) ? (a.quote as Inquiry["quote"]) : undefined,
     payment: isObj(a.payment) ? (a.payment as Inquiry["payment"]) : undefined,
     internalMemo: r.admin_note ?? "",
+    archivedAt: r.archived_at ?? undefined,
+    trashedAt: r.trashed_at ?? undefined,
+    isTest: r.is_test === true,
     billing: {
       region: r.region ?? undefined,
       regionDetected: r.region_detected ?? undefined,
@@ -213,8 +219,10 @@ export function createSupabaseRepository(): AdminRepository {
     kind: "server",
     lessons: createSupabaseLessonRepo(),
 
-    async listInquiries() {
-      const rows = await rest<Row[]>(`submissions?${select}&kind=neq.teacher_application&status=neq.spam&order=created_at.desc&limit=500`);
+    async listInquiries(box) {
+      // 箱ごとの条件（迷惑な送信だった案件はゴミ箱に入っている）
+      const where = box === "trash" ? "trashed_at=not.is.null" : box === "archive" ? "trashed_at=is.null&archived_at=not.is.null" : box === "active" ? "trashed_at=is.null&archived_at=is.null" : "trashed_at=is.null";
+      const rows = await rest<Row[]>(`submissions?${select}&kind=neq.teacher_application&${where}&order=created_at.desc&limit=500`);
       return rows.map(toInquiry);
     },
     async getInquiry(id) {
@@ -264,8 +272,11 @@ export function createSupabaseRepository(): AdminRepository {
         (x): CaseActivity => ({ id: x.id, inquiryId: x.submission_id, kind: x.kind, occurredAt: x.occurred_at ?? undefined, recordedAt: x.recorded_at, note: x.note ?? undefined, amount: x.amount ?? undefined, data: x.data ?? {}, important: x.important }),
       );
     },
-    async hideInquiry(id) {
-      await update(id, { status: "spam" }, "迷惑な送信として非表示");
+    async archiveInquiry(id, on) {
+      await rest("rpc/admin_archive_submission", { method: "POST", body: { p_id: id, p_on: on } });
+    },
+    async trashInquiry(id, on) {
+      await rest("rpc/admin_trash_submission", { method: "POST", body: { p_id: id, p_on: on } });
     },
     async deleteInquiry(id) {
       await rest<string>("rpc/admin_delete_submission", { method: "POST", body: { p_id: id } });
