@@ -1,9 +1,9 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
-> 監査日時：2026-12-01 23:17 JST
+ > 監査日時：2026-12-02 00:23 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
-> 差分：`005fd5069a` → `main` は28コミット（前回26から+2）。前回22:21以降のmain差分：**0コミット**。**新規の問題なし**。既存のUX-007とOPS-001は未解消・要検証として継続。
-> 検証範囲：GitHub静的コード確認。公開画面、iPhone実機、GitHub Actionsの最新実行状態、本番Supabase、Stripe、CalDAVは未検証。既存の監査文書にあるデプロイ状況は**報告に基づく要再確認**。
+ > 差分：`005fd5069a` → `main` は28コミット。前回23:17から **0コミット**（GitHub compare確認）。**新規の問題なし**。
+ > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
 ## 今回の最優先5件（前回から継続）
@@ -61,7 +61,7 @@
 - **多言語・通貨・支払期限** 日本国内の銀行振込と円表示、海外カード決済、返信文・記録の期限一致を回帰監視。
 - **アクセシビリティ** ゴールド文字／入力枠のコントラストは `CLAUDE.md` に既知の制約。実画面の該当箇所特定を継続。
 
-## 今回の追加確認（23:17 JST）
+## 前回の追加確認（23:17 JST）
 
 - `005fd5069a` → `main` は前回同様28コミット。新規変更は確認されなかった。
 - `StudentDetailView.tsx` のふりがな保存は引き続き `await setStudentKana(...)` の直接呼び出しで、busy/catchなし（コード確認）。
@@ -69,6 +69,19 @@
 - `ReceiptPanel.tsx` はbusyとエラー表示を備えるが、サーバー側の冪等性は未検証。
 - `docs/audits/PHASE0_AUDIT_20261201.md` のデプロイ不整合は文書上の報告であり、最新の本番状態を示す証拠はこの回では追加取得していない。
 - 公開画面・プレビュー・iPhone実機・Appleカレンダー・Stripeの動作確認は実施できていない。未確認の動作を不具合確定と扱わない。
+
+
+## 今回の追加確認（2026-12-02 00:23 JST）
+
+- GitHub compare `005fd5069a...main` は **28コミット**。前回報告と同数で、今回の監査では新しいmain変更なし。**新規の問題なし**。
+- `CLAUDE.md`（SHA `419efc25`）はUIの loading/error/disabled 状態とアクセシビリティを要求する。以下の既存不備はその基準と不一致。
+- `TeachersView.tsx`（SHA `ab64c01a`）の `act()` は `await repo.setTeacherStatus(...)` のまま。保存中無効化、失敗案内、審査メモ保持のテストが必要（UX-006継続）。
+- `StudentDetailView.tsx` のふりがな保存、状態変更、実施済み登録はいずれも直接await。catch/busyを確認できず、UX-007・UX-001・UX-002を継続。
+- `LessonActionSheet.tsx` は変更・キャンセルの `run()` にbusy/catchがある一方、過去予約の `markHeld()` は直接awaitで一貫していない（UX-002）。
+- `LESSON_BOOKING_DESIGN.md` は氏名＋電話中4桁の確認、失敗回数制限なしを確定として記載。本人確認の総当たり耐性は別途セキュリティレビューを要する（仕様変更は運営者承認事項）。
+- `supabase-deploy.yml` は手動実行・confirm=deployを要求。PHASE0監査の「未デプロイ」は当時の記録であり、今回の本番未反映を証明しない。OPS-001は要検証のまま。
+- 公開プレビュー `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/` の取得を試みたが、閲覧ツールでアクセスできなかった。スマホ/PCの表示や操作に関する新規不具合を断定しない。
+- 文面の改善前後、再現手順、Claude修正指示は上位5件の各節を維持。監査対象のコード以外は変更しない。
 
 ## 次回監査・保存
 1. 最新mainと前回監査の差分、正本仕様、コード、アクセス可能な画面を確認する。
