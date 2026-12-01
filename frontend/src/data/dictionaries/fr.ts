@@ -828,9 +828,9 @@ export const fr: Dictionary = {
     },
     delivery: {
       heading: "Délai de livraison",
-      options: { nextDay: "Le lendemain", twoDays: "Sous 2 jours", threePlus: "Sous 3 jours ou plus" },
+      options: { nextDay: "Sous 48 heures", twoDays: "Sous 72 heures", threePlus: "Sous 1 semaine" },
       factor: (x) => `×${x}`,
-      startNote: "Le délai court à partir du jour où tous les éléments nécessaires (partitions, audio, etc.) nous sont parvenus, ce qui peut différer du jour de votre demande.",
+      startNote: "Le délai court à partir de la confirmation de votre paiement (et de la réception de tous les éléments nécessaires, comme les partitions ou l’audio). La date de livraison exacte vous est communiquée après la confirmation du paiement.",
     },
     common: {
       heading: "Vos informations",

@@ -859,9 +859,9 @@ export const ja: Dictionary = {
     },
     delivery: {
       heading: "納品のご希望",
-      options: { nextDay: "翌日", twoDays: "翌々日", threePlus: "3日後以降" },
+      options: { nextDay: "48時間以内", twoDays: "72時間以内", threePlus: "1週間以内" },
       factor: (x) => `×${x}`,
-      startNote: "納期は、作業に必要なデータ（楽譜・音源など）がすべて揃った日から数えます。お申し込み日とは異なる場合があります。",
+      startNote: "納期は、ご入金の確認後（作業に必要な楽譜・音源などが揃っていることが前提です）から数えます。ご入金の前には納品の日時は決まりません。確定した納品期限は、ご入金の確認後にお知らせします。",
     },
     common: {
       heading: "お客様の情報",

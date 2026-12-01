@@ -828,9 +828,9 @@ export const es: Dictionary = {
     },
     delivery: {
       heading: "Entrega",
-      options: { nextDay: "Al día siguiente", twoDays: "En 2 días", threePlus: "En 3 días o más" },
+      options: { nextDay: "En 48 horas", twoDays: "En 72 horas", threePlus: "En 1 semana" },
       factor: (x) => `×${x}`,
-      startNote: "El plazo de entrega se cuenta desde el día en que recibimos todo el material necesario (partituras, audio, etc.), que puede no coincidir con el día de tu solicitud.",
+      startNote: "El plazo de entrega empieza cuando confirmamos tu pago (y tenemos todo el material necesario, como partituras o audio). Te comunicaremos la fecha exacta de entrega después de confirmar el pago.",
     },
     common: {
       heading: "Tus datos",

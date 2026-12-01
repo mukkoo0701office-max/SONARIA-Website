@@ -40,7 +40,7 @@ test("運指・運弓 5 ページ: 日本 5,000 円、海外 75 USD（指示書�
   assert.equal(intl.total, 7500);
 });
 
-test("運指＋運弓・翌日納品は ×1.2（USD はセントで四捨五入）", () => {
+test("運指＋運弓・48 時間以内は ×1.2（USD はセントで四捨五入）", () => {
   const q = computeQuote({ service: "bowing", type: "both", pages: 3, delivery: "nextDay" }, SEED_PRICES, "intl", TODAY);
   assert.ok(q.ok);
   assert.equal(q.base, 6600);
