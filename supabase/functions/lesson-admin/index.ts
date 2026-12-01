@@ -61,9 +61,12 @@ async function signature(): Promise<string> {
 }
 
 /** 送る文面を作る（確定は日時を入れる） */
-async function compose(info: ReqInfo, kind: MailKind, extra: { startsAt?: string; endsAt?: string; minutes?: number; message?: string }) {
+type Extra = { startsAt?: string; endsAt?: string; minutes?: number; message?: string; oldStartsAt?: string; oldEndsAt?: string; charged?: boolean };
+async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   const labels = extra.startsAt && extra.endsAt ? confirmLabels(extra.startsAt, extra.endsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : {};
-  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, signature: await signature() });
+  // 日時の変更: 変更前の日時の表示
+  const old = extra.oldStartsAt && extra.oldEndsAt ? confirmLabels(extra.oldStartsAt, extra.oldEndsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : null;
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, signature: await signature() });
 }
 
 /** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */
@@ -127,6 +130,9 @@ Deno.serve(async (req) => {
   const edited = typeof b.subject === "string" && typeof b.body === "string" ? { subject: b.subject.slice(0, 300), body: b.body.slice(0, 10000) } : null;
   const day = typeof b.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.day) ? b.day : null;
   const start = typeof b.start === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.start) ? b.start : null;
+  // 取り消し: キャンセル料の有無と理由（その都度先生が選ぶ）
+  const charge = b.charge === true;
+  const reason = b.reason === "student" || b.reason === "teacher" ? b.reason : null;
 
   try {
     // 管理人への通知で送れていない分を送り直す（ホームを開いたときに呼ぶ）
@@ -158,8 +164,8 @@ Deno.serve(async (req) => {
 
     // 送る前の確認（データは変えない）
     if (b.action === "preview") {
-      const kind = (["confirm", "reschedule", "message", "cancel"] as const).find((k) => k === b.kind) ?? "message";
-      let extra: { startsAt?: string; endsAt?: string; minutes?: number; message?: string } = { message };
+      const kind = (["confirm", "reschedule", "message", "cancel", "move"] as const).find((k) => k === b.kind) ?? "message";
+      let extra: Extra = { message };
       if (kind === "confirm") {
         if (!day || !start || !info.minutes) return json(400, { error: "invalid" }, origin);
         const startsAt = new Date(`${day}T${start}:00+09:00`);
@@ -167,7 +173,14 @@ Deno.serve(async (req) => {
       }
       if (kind === "cancel") {
         const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid`)[0] as { starts_at: Date; ends_at: Date } | undefined;
-        if (bk) extra = { ...extra, startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString() };
+        if (bk) extra = { ...extra, startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString(), charged: charge };
+      }
+      if (kind === "move") {
+        const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { starts_at: Date; ends_at: Date } | undefined;
+        if (!bk || !day || !start) return json(400, { error: "invalid" }, origin);
+        const len = new Date(bk.ends_at).getTime() - new Date(bk.starts_at).getTime();
+        const s0 = new Date(`${day}T${start}:00+09:00`);
+        extra = { ...extra, startsAt: s0.toISOString(), endsAt: new Date(s0.getTime() + len).toISOString(), minutes: Math.round(len / 60000), oldStartsAt: new Date(bk.starts_at).toISOString(), oldEndsAt: new Date(bk.ends_at).toISOString() };
       }
       const mail = await compose(info, kind, extra);
       return json(200, { to: info.email, ...mail, mailReady: Boolean(resendKey && lessonFrom) }, origin);
@@ -193,11 +206,19 @@ Deno.serve(async (req) => {
     }
     if (b.action === "cancel") {
       const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { starts_at: Date; ends_at: Date } | undefined;
-      await sql`select private.lesson_cancel(${id}::uuid, ${user}::uuid)`;
+      await sql`select private.lesson_cancel_with(${id}::uuid, ${user}::uuid, ${charge}, ${reason ?? ""})`;
       // 確定していた予約だけ、取り消しのメールを送る
       if (!bk) return json(200, { mail: null }, origin);
-      const mail = edited ?? (await compose(info, "cancel", { startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString(), message }));
+      const mail = edited ?? (await compose(info, "cancel", { startsAt: new Date(bk.starts_at).toISOString(), endsAt: new Date(bk.ends_at).toISOString(), message, charged: charge }));
       return json(200, { mail: await recordAndSend(key, user, info, "cancel", mail) }, origin);
+    }
+    // 確定したレッスンの日時を変える（先生からのリスケ）
+    if (b.action === "move") {
+      if (!day || !start) return json(400, { error: "invalid" }, origin);
+      const r = ((await sql`select private.lesson_move(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { unchanged: boolean; starts_at: string; ends_at: string; old_starts_at: string; old_ends_at: string; minutes?: number } }).r;
+      if (r.unchanged) return json(200, { booking: r, mail: null }, origin);
+      const mail = edited ?? (await compose(info, "move", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at, message }));
+      return json(200, { booking: r, mail: await recordAndSend(key, user, info, "move", mail) }, origin);
     }
     return json(400, { error: "invalid" }, origin);
   } catch (e) {
@@ -208,6 +229,6 @@ Deno.serve(async (req) => {
     return json(500, { error: "server_error" }, origin);
   } finally {
     // 予約の操作（確定・再調整・取り消しなど）のあと、Apple カレンダーへ写す（未設定なら何もしない）
-    if (["respond", "confirm", "reschedule", "message", "cancel", "resend"].includes(String(b?.action ?? ""))) await syncCalendar(sql as never).catch(() => undefined);
+    if (["respond", "confirm", "reschedule", "message", "cancel", "move", "resend"].includes(String(b?.action ?? ""))) await syncCalendar(sql as never).catch(() => undefined);
   }
 });

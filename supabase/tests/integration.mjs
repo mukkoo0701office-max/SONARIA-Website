@@ -863,10 +863,55 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await rpc("admin_lesson_mark_held", { p_request: reqId })).status, 200);
     assert.equal(psql(`select status from public.lesson_bookings where request_id = '${reqId}'`), "held");
     const r3 = psql("select id from public.lesson_requests where status = 'confirmed' order by created_at desc limit 1");
-    const res = await lessonAdmin({ action: "cancel", requestId: r3, requestKey: crypto.randomUUID() });
+    // 先生からのリスケ: 日時だけ動かす（長さは同じ）。確定の予定も同じ行が動く。お知らせに変更前・変更後
+    const pv = await (await lessonAdmin({ action: "preview", requestId: r3, kind: "move", day: jstDay(14), start: "10:00" })).json();
+    assert.equal(pv.subject, "【SONARIA】レッスン日時変更のお知らせ");
+    assert.match(pv.body, /【変更前】/);
+    assert.match(pv.body, /10:00〜10:45/);
+    const mv = await lessonAdmin({ action: "move", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(14), start: "10:00" });
+    assert.equal(mv.status, 200, await mv.clone().text());
+    assert.equal((await mv.json()).mail.status, "manual");
+    assert.equal(psql(`select to_char(starts_at at time zone 'Asia/Tokyo', 'YYYY-MM-DD HH24:MI') || '/' || extract(epoch from ends_at - starts_at)::int / 60 from public.lesson_bookings where request_id = '${r3}'`), `${jstDay(14)} 10:00/45`);
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r3}' and kind = 'confirmed' and desired = 'present' and sync_status = 'pending' and to_char(starts_at at time zone 'Asia/Tokyo', 'HH24:MI') = '10:00'`), "1");
+    assert.equal(psql(`select count(*) from public.lesson_activities where request_id = '${r3}' and kind = 'moved'`), "1");
+    // 管理人以外は動かせない
+    assert.equal((await lessonAdmin({ action: "move", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(15), start: "10:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
+    // 取り消し: 理由とキャンセル料（その都度選ぶ）を記録し、お知らせに「1 回分」
+    const cpv = await (await lessonAdmin({ action: "preview", requestId: r3, kind: "cancel", charge: true })).json();
+    assert.match(cpv.body, /1 回分のレッスンとして/);
+    const res = await lessonAdmin({ action: "cancel", requestId: r3, requestKey: crypto.randomUUID(), charge: true, reason: "student" });
     assert.equal(res.status, 200, await res.clone().text());
-    assert.equal(psql(`select status from public.lesson_bookings where request_id = '${r3}'`), "cancelled");
+    assert.equal(psql(`select status || ':' || cancel_charged || ':' || cancel_reason from public.lesson_bookings where request_id = '${r3}'`), "cancelled:true:student");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r3}' and desired = 'present'`), "0");
+    assert.match(psql(`select note from public.lesson_activities where request_id = '${r3}' and kind = 'cancelled'`), /生徒の都合.*キャンセル料あり/);
+    // 取り消したレッスンは動かせない
+    assert.equal((await lessonAdmin({ action: "move", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(15), start: "10:00" })).status, 409);
+  });
+
+  await check("領収書: 発行者が未登録なら作れない・登録は屋号・氏名・住所が必須・二重発行しない・無効にしても番号は残る", async () => {
+    const args = { p_student: studentId, p_payer: "山田　花子 様", p_amount: 20000, p_description: "12月分レッスン代として", p_issued_on: jstDay(0), p_paid_on: null, p_paid_method: "transfer", p_booking_ids: [], p_request_id: crypto.randomUUID() };
+    const miss = await rpc("admin_create_receipt", args);
+    assert.notEqual(miss.status, 200);
+    assert.match(await miss.text(), /issuer_missing/);
+    assert.notEqual((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "", address: "" } })).status, 200);
+    assert.equal((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "テスト 運営者", address: "東京都テスト区1-1" } })).status, 200);
+    const someoneR = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someoneR("rpc/admin_create_receipt", { method: "POST", body: JSON.stringify(args) })).status, 200);
+    const a = await (await rpc("admin_create_receipt", args)).json();
+    const b = await (await rpc("admin_create_receipt", args)).json();
+    assert.equal(a.id, b.id);
+    assert.match(a.receipt_no, /^R\d{4}-\d{4}$/);
+    assert.equal(a.issuer.owner, "テスト 運営者");
+    assert.equal(psql(`select count(*) from public.lesson_receipts where student_id = '${studentId}'`), "1");
+    // 発行者の登録をあとで変えても、出した領収書の発行者は変わらない
+    await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "別の名前", address: "東京都テスト区1-1" } });
+    assert.equal(psql(`select issuer ->> 'owner' from public.lesson_receipts where id = '${a.id}'`), "テスト 運営者");
+    const v = await (await rpc("admin_void_receipt", { p_id: a.id, p_reason: "金額の誤り" })).json();
+    assert.ok(v.voided_at);
+    assert.equal(psql(`select count(*) from public.lesson_receipts where receipt_no = '${a.receipt_no}'`), "1");
+    const anon = await fetch(`${API_URL}/rest/v1/lesson_receipts?select=*`, { headers: { apikey: ANON_KEY } });
+    const body = await anon.text();
+    assert.ok(anon.status !== 200 || body === "[]", body.slice(0, 60));
   });
 
   // ── テスト送信（2026-11-30）。合言葉つきの送信だけ「テスト」の印が付き、ボタンで消せる ──

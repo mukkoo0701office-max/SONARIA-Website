@@ -1,6 +1,6 @@
 // レッスン予約・生徒管理のデモ（管理画面のデモモードだけ。架空のデータ。本番のビルドには管理画面ごと含まれない）
 import { startOptions } from "@/lib/lessons/rules";
-import type { Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Student } from "./types";
+import type { Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
 
 const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 120));
 const iso = () => new Date().toISOString();
@@ -23,8 +23,17 @@ export function createDemoLessonRepo(): LessonRepo {
   const requests: LessonRequest[] = [
     { id: "lr-1", requestNo: "LR-DEMO-0001", status: "pending", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(3), from: "10:00", to: "20:00" }, { day: dayAfter(5), from: "12:00", to: "18:00" }, { day: dayAfter(9), from: "14:00", to: "20:00" }] },
     { id: "lr-2", requestNo: "LR-DEMO-0002", status: "unmatched", enteredName: "デモ はなこ", enteredDigits: "9999", studentId: null, createdAt: iso(), candidates: [{ day: dayAfter(4), from: "10:00", to: "20:00" }] },
+    // 確定済み（これからのレッスン）と、実施済み（過去）
+    { id: "lr-3", requestNo: "LR-DEMO-0003", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(2), from: "13:00", to: "18:00" }] },
+    { id: "lr-4", requestNo: "LR-DEMO-0004", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(-5), from: "13:00", to: "18:00" }] },
   ];
-  const bookings: Booking[] = [];
+  const at = (day: string, hm: string) => new Date(`${day}T${hm}:00+09:00`).toISOString();
+  const bookings: Booking[] = [
+    { id: "bk-3", requestId: "lr-3", studentId: "st-a", startsAt: at(dayAfter(2), "15:00"), endsAt: at(dayAfter(2), "16:00"), status: "booked", bookedAmount: 0 },
+    { id: "bk-4", requestId: "lr-4", studentId: "st-a", startsAt: at(dayAfter(-5), "15:00"), endsAt: at(dayAfter(-5), "16:00"), status: "held", bookedAmount: 0 },
+  ];
+  const receipts: Receipt[] = [];
+  let issuer: ReceiptIssuer | null = { name: "SONARIA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };
   const mails: (MailRecord & { requestId: string })[] = [];
   const calendar: (CalendarSync & { requestId: string })[] = [];
   let signature: string | null = "SONARIA";
@@ -47,7 +56,7 @@ export function createDemoLessonRepo(): LessonRepo {
     async getStudent(sid) {
       const s = students.find((x) => x.id === sid);
       if (!s) throw new Error("not_found");
-      return wait({ student: s, contracts: contracts.filter((c) => c.studentId === sid).sort((a, b) => b.version - a.version), requests: requests.filter((r) => r.studentId === sid), bookings: bookings.filter((b) => b.studentId === sid), activities: [] });
+      return wait({ student: s, contracts: contracts.filter((c) => c.studentId === sid).sort((a, b) => b.version - a.version), requests: requests.filter((r) => r.studentId === sid), bookings: bookings.filter((b) => b.studentId === sid), activities: [], receipts: receipts.filter((r) => r.studentId === sid) });
     },
     async approveStudent(sid, c) {
       const s = students.find((x) => x.id === sid);
@@ -85,8 +94,8 @@ export function createDemoLessonRepo(): LessonRepo {
     async preview(rid, kind, opts) {
       const r = requests.find((x) => x.id === rid)!;
       const s = students.find((x) => x.id === r.studentId)!;
-      const subject = kind === "confirm" ? "【SONARIA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【SONARIA】レッスン日程の再調整について" : "【SONARIA】レッスンについてのご連絡";
-      const body = `${s.fullName} 様\n\n（デモの文面）${kind === "confirm" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}\n\n――――――――――\n${signature ?? "SONARIA"}`;
+      const subject = kind === "confirm" ? "【SONARIA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【SONARIA】レッスン日程の再調整について" : kind === "move" ? "【SONARIA】レッスン日時変更のお知らせ" : kind === "cancel" ? "【SONARIA】レッスン取り消しのお知らせ" : "【SONARIA】レッスンについてのご連絡";
+      const body = `${s.fullName} 様\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n今回は 1 回分のレッスンとして扱わせていただきます。" : ""}\n\n――――――――――\n${signature ?? "SONARIA"}`;
       return wait({ to: s.email, subject, body, mailReady: false });
     },
     async respond(action, rid, _key, opts) {
@@ -103,7 +112,19 @@ export function createDemoLessonRepo(): LessonRepo {
       } else if (action === "reschedule") r.status = "reschedule";
       else if (action === "cancel") {
         r.status = "cancelled";
-        bookings.filter((b) => b.requestId === rid).forEach((b) => (b.status = "cancelled"));
+        bookings
+          .filter((b) => b.requestId === rid && b.status === "booked")
+          .forEach((b) => {
+            b.status = "cancelled";
+            b.cancelCharged = opts.charge === true;
+            b.cancelReason = opts.reason ?? null;
+          });
+      } else if (action === "move") {
+        const b = bookings.find((x) => x.requestId === rid && x.status === "booked");
+        if (!b || !opts.day || !opts.start) throw new Error("invalid_state");
+        const len = new Date(b.endsAt).getTime() - new Date(b.startsAt).getTime();
+        b.startsAt = at(opts.day, opts.start);
+        b.endsAt = new Date(new Date(b.startsAt).getTime() + len).toISOString();
       }
       return wait({ mail: mail(rid, action, opts.subject ?? action, opts.body ?? "", s.email) });
     },
@@ -122,6 +143,33 @@ export function createDemoLessonRepo(): LessonRepo {
       await wait(null);
     },
     getSignature: async () => wait(signature),
+    async getReceipt(rid) {
+      const r = receipts.find((x) => x.id === rid);
+      if (!r) throw new Error("not_found");
+      const st = students.find((x) => x.id === r.studentId);
+      return wait({ ...r, studentName: st?.fullName ?? "", studentEmail: st?.email ?? "" });
+    },
+    async createReceipt(sid, v, key) {
+      const dup = receipts.find((x) => x.id === `rc-${key}`);
+      if (dup) return wait(dup);
+      if (!issuer) throw new Error("issuer_missing");
+      const r: Receipt = { id: `rc-${key}`, receiptNo: `R${v.issuedOn.slice(0, 4)}-${String(receipts.length + 1).padStart(4, "0")}`, studentId: sid, ...v, issuer: { ...issuer }, createdAt: iso(), voidedAt: null, voidReason: null };
+      receipts.unshift(r);
+      return wait(r);
+    },
+    async voidReceipt(rid, reason) {
+      const r = receipts.find((x) => x.id === rid);
+      if (r && !r.voidedAt) {
+        r.voidedAt = iso();
+        r.voidReason = reason || null;
+      }
+      await wait(null);
+    },
+    getReceiptIssuer: async () => wait(issuer),
+    async setReceiptIssuer(v) {
+      issuer = { ...v };
+      return wait(issuer);
+    },
     async setSignature(text) {
       signature = text.trim() || null;
       return wait(signature);

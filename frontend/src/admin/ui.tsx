@@ -16,6 +16,7 @@ export const adminRoutes = {
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",
   students: "/admin/students/",
+  receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",
   revenue: "/admin/revenue/",
