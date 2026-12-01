@@ -108,6 +108,9 @@ export type Dictionary = {
     suggestClearRecent: string;
     suggestTop: string; // 入力欄が空のとき: 収録作品の多い作曲家（人気の数値は作らない）
     suggestDidYouMean: string;
+    suggestNumbers: string; // 作曲家・曲種を選んだ後の作品の見出し（第6番など）
+    suggestOtherWorks: string; // 曲種を判定できない作品の見出し
+    suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
   };
   homeTeacherSearch: {
     heading: string;

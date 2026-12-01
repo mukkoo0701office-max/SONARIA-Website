@@ -21,6 +21,7 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 ## Search page reference interaction contract
 1. Header SONARIA / SONG × ARIA; language switch JA/EN.
 2. Search input across Japanese/English titles and composer aliases.
+   - **2026-12-01 改訂（運営者の確定仕様）**: 検索欄 1 つで「作曲家 → 曲種 → 作品番号」を段階的に選ぶ入力補完にする。選んだ条件は検索欄の中にネイビーのチップで並べ、× で個別に外せる。候補を選ぶ・文字を打つだけでは検索も画面遷移もせず、「この条件で探す」か Enter（候補を選んでいないとき）で検索する。候補は収録作品だけから作り、作品は作品 ID（URL の `work`）で選ぶ。番号は曲名の番号と作品番号を数として比べる（部分一致に頼らない）。実装: `frontend/src/lib/scores/stages.ts`、`frontend/src/components/scores/ScoreSuggestInput.tsx`。下のチップ・セレクトの絞り込み（7.）は従来どおり即時に反映する
 3. Performer chips: All, 1, 2, 3, 4, 5+.
 4. Instrumentation select: All, Strings, Piano, Orchestra, Mixed (expand taxonomy later).
 5. Musical form select: All, Chamber, Sonata, Concerto, Symphony, Suite (expand taxonomy later).

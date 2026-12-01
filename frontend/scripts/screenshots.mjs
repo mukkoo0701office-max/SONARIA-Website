@@ -1,6 +1,6 @@
 // プレビュー用ビルド（out/）をブラウザで開いて画面を撮影し、操作を確認する（CI 専用）。
 // 使い方: node scripts/screenshots.mjs <baseURL> <出力先ディレクトリ>
-import { chromium } from "playwright";
+import { chromium, devices } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const [base, outDir] = process.argv.slice(2);
@@ -133,7 +133,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: chosen language is remembered`, cookies.some((c) => c.value === "en"));
   await page.context().clearCookies();
 
-  // 入力補完: 候補が出る → 矢印キーと Enter で作曲家ページへ
+  // 段階的な入力補完（2026-12-01 運営者の確定仕様）: 作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
+  // 候補を選んだだけではページを移らない・結果を変えない。「この条件で探す」か Enter のときだけ検索する
+  const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
+  const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
+  const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+
+  // トップ: 打って候補 → 矢印キーと Enter で作曲家をチップに（ページは移らない）
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
   await page.fill("#quick-score-q", "ベート");
@@ -148,40 +154,124 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.keyboard.press("ArrowDown");
   check(`${vpName}: autocomplete arrow selects option`, (await page.getAttribute("#quick-score-q", "aria-activedescendant")) !== null);
   await page.keyboard.press("Enter");
-  await page.waitForURL(/composers\/beethoven\//, { timeout: 5000 }).catch(() => {});
-  check(`${vpName}: autocomplete Enter opens composer page`, /composers\/beethoven\//.test(page.url()), page.url());
+  await page.waitForTimeout(400);
+  check(`${vpName}: picking a composer does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  check(`${vpName}: picked composer becomes a chip`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン", (await chipsOf("quick-score-q")).join("|"));
+  check(`${vpName}: forms are suggested next`, (await opt("弦楽四重奏曲").count()) === 1 && (await page.locator('[role="listbox"]:visible span', { hasText: "曲種" }).count()) === 1);
+  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-forms.png` });
 
-  // 曲種の候補: 「ショパン」→「ショパン — バラード（4）」→ 作曲家と曲種で絞り込んだ検索ページ（URL に残る）
+  // ベートーヴェン → 弦楽四重奏曲 → 第6番（タップ／クリック）。どの段階でもページは移らない
+  await opt("弦楽四重奏曲").click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: picking a form does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  const numbers = await page.locator('[role="listbox"]:visible [role="option"]').allInnerTexts();
+  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === 9 && numbers[0].startsWith("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.split("\n")[0]).join(","));
+  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-numbers.png` });
+  await opt("第6番").click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: picking a work does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  check(`${vpName}: three chips in the input`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", (await chipsOf("quick-score-q")).join("|"));
+  const homeOne = await page.locator('form:has(#quick-score-q) [aria-live="polite"]').innerText();
+  check(`${vpName}: home count follows the chips`, /1作品が該当/.test(homeOne), homeOne);
+  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-done.png` });
+  await page.locator('form:has(#quick-score-q) button[type="submit"]').click();
+  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  check(`${vpName}: search button carries composer, form and work id`, page.url().includes("composer=beethoven") && page.url().includes("kind=string-quartet") && page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, `${page.url()} → ${await resultCount()}`);
+  check(`${vpName}: the result is Op.18 No.6`, (await page.locator('section[aria-label="検索結果"] article').first().innerText()).includes("第6番"));
+  check(`${vpName}: search page input restores the chips`, (await chipsOf("score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", (await chipsOf("score-q")).join("|"));
+  await shot(page, `${vpName}-ja-scores-beethoven-sq6`);
+
+  // 検索ページ: チップの個別削除・Backspace。途中の選択では結果を変えない
+  const before = await resultCount();
+  await page.locator('div:has(> #score-q) li', { hasText: "弦楽四重奏曲" }).locator("button").click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: removing a form chip also removes the work`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
+  check(`${vpName}: removing a chip does not search`, (await resultCount()) === before && page.url().includes("work=beethoven-string-quartet-6"), `${await resultCount()} ${page.url()}`);
+  // 曲種の候補 → 選んでも結果は 1 件のまま
+  await opt("ヴァイオリン・ソナタ").click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: mid-way selection keeps results`, (await resultCount()) === before, String(await resultCount()));
+  // 番号を打って Enter: 1 作品に決まればそれを選んで検索
+  await page.fill("#score-q", "9");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  check(`${vpName}: typed number + Enter selects that work and searches`, page.url().includes("work=beethoven-violin-sonata-9") && (await resultCount()) === 1, page.url());
+  check(`${vpName}: nickname shown in the chip`, (await chipsOf("score-q")).some((c) => c.includes("クロイツェル")), (await chipsOf("score-q")).join("|"));
+  // Backspace で最後のチップから外す → 作曲家だけで検索（途中の条件で検索）
+  await page.locator("#score-q").focus();
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.waitForTimeout(200);
+  check(`${vpName}: Backspace removes the last chips`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "この条件で探す" }).click();
+  await page.waitForTimeout(400);
+  check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === 24, `${page.url()} → ${await resultCount()}`);
+
+  // 候補一覧のスクロール（スマホ幅でも一覧の中だけが動き、選ばれない・移らない）
+  await page.locator("#score-q").focus();
+  await opt("弦楽四重奏曲").click();
+  await page.waitForTimeout(300);
+  const lb = page.locator('[role="listbox"]:visible');
+  const scrollable = await lb.evaluate((el) => el.scrollHeight > el.clientHeight);
+  const lbBox = await lb.boundingBox();
+  await page.mouse.move(lbBox.x + lbBox.width / 2, lbBox.y + lbBox.height / 2);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(300);
+  const scrolled = await lb.evaluate((el) => el.scrollTop);
+  check(`${vpName}: suggestion list scrolls by itself`, (!scrollable || scrolled > 0) && (await lb.isVisible()), `scrollable=${scrollable} top=${scrolled}`);
+  check(`${vpName}: scrolling the list does not pick or search`, (await chipsOf("score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲" && (await resultCount()) === 24, `${(await chipsOf("score-q")).join("|")} ${await resultCount()}`);
+  await shot(page, `${vpName}-ja-scores-stage-scroll`, false);
+  await page.keyboard.press("Escape");
+
+  // 曲種の候補を打って選ぶ（トップ）: 「ショパン」→「ショパン — バラード」→ Enter で検索ページへ
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   await page.fill("#quick-score-q", "ショパン");
   await page.waitForTimeout(200);
-  const formOpt = page.locator('[role="option"]', { hasText: "ショパン — バラード" }).first();
+  const formOpt = opt("ショパン — バラード");
   check(`${vpName}: composer query suggests its forms`, (await formOpt.count()) === 1 && (await formOpt.innerText()).includes("4"), await formOpt.innerText().catch(() => "none"));
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete-forms.png` });
-  await formOpt.dispatchEvent("mousedown");
+  await formOpt.click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: form suggestion only adds chips`, new URL(page.url()).pathname === "/ja/" && (await chipsOf("quick-score-q")).join("|") === "ショパン|バラード", page.url());
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
   await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(500);
-  const formCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
-  check(`${vpName}: form suggestion opens filtered search`, page.url().includes("composer=chopin") && page.url().includes("kind=ballade") && formCount === 4, `${page.url()} → ${formCount}`);
+  check(`${vpName}: Enter searches with the chips`, page.url().includes("composer=chopin") && page.url().includes("kind=ballade") && (await resultCount()) === 4, `${page.url()} → ${await resultCount()}`);
   await shot(page, `${vpName}-ja-scores-chopin-ballade`);
-  // 検索ページにも候補。空のまま開くと最近の検索（この端末だけ）と作品の多い作曲家
+
+  // 通称: 「春」で作品の候補 → 作曲家・曲種・作品のチップ
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
   await page.locator("#score-q").focus();
   await page.waitForTimeout(200);
-  const recentOpt = page.locator('[role="option"]', { hasText: "ショパン" }).first();
-  check(`${vpName}: empty focus shows recent searches and top composers`, (await recentOpt.count()) >= 1 && (await page.locator('[role="listbox"] span', { hasText: "作品の多い作曲家" }).count()) === 1);
+  check(`${vpName}: empty focus shows top composers`, (await page.locator('[role="listbox"] span', { hasText: "作品の多い作曲家" }).count()) === 1);
   await page.locator('#score-q').screenshot({ path: `${outDir}/${vpName}-ja-scores-empty-focus.png` }).catch(() => {});
-  // 複数語の AND・ひらがな
-  await page.fill("#score-q", "しょぱん ばらーど");
-  await page.keyboard.press("Escape");
+  await page.fill("#score-q", "クロイツェル");
+  await page.waitForTimeout(200);
+  await opt("クロイツェル").click();
   await page.waitForTimeout(300);
-  const andCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
-  check(`${vpName}: multi-word hiragana search finds ballades`, andCount === 4, String(andCount));
-  // 打ち間違い → 0 件で「もしかして」
+  check(`${vpName}: nickname suggestion selects the work`, (await chipsOf("score-q")).join("|").startsWith("ベートーヴェン|ヴァイオリン・ソナタ|第9番"), (await chipsOf("score-q")).join("|"));
+
+  // 文字だけの検索（従来どおり）: 複数語の AND・ひらがな → Enter で検索
+  await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+  const allCount = await resultCount();
+  await page.fill("#score-q", "しょぱん ばらーど");
+  await page.waitForTimeout(200);
+  check(`${vpName}: typing does not search by itself`, (await resultCount()) === allCount, String(await resultCount()));
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  const andCount = await resultCount();
+  check(`${vpName}: multi-word hiragana search finds ballades`, andCount === 4 && page.url().includes("q="), `${andCount} ${page.url()}`);
+  // 打ち間違い → 候補に「もしかして」、検索すると 0 件で「もしかして」
   await page.fill("#score-q", "ショパソ");
   await page.waitForTimeout(300);
-  check(`${vpName}: typo suggests did-you-mean`, (await page.locator('[role="option"]', { hasText: "ショパン" }).count()) === 1);
+  check(`${vpName}: typo suggests did-you-mean`, (await opt("ショパン").count()) === 1);
   await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
   const dym = page.locator('[role="status"] button', { hasText: "ショパン" });
   check(`${vpName}: zero results offer did-you-mean`, (await dym.count()) === 1);
   await shot(page, `${vpName}-ja-scores-did-you-mean`, false);
@@ -189,7 +279,21 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check(`${vpName}: did-you-mean filters by the composer`, page.url().includes("composer=chopin"), page.url());
 
-  // 楽譜の簡易検索 → 楽譜検索ページへ条件を引き継ぐ
+  // 英語: Beethoven → String Quartet → No. 6
+  await page.goto(`${base}/en/scores/`, { waitUntil: "networkidle" });
+  await page.fill("#score-q", "beethoven");
+  await page.waitForTimeout(200);
+  await opt("Beethoven").click();
+  await opt("String Quartet").click();
+  await page.waitForTimeout(200);
+  check(`${vpName}: English work number label`, (await opt("No. 6").innerText()).includes("Op.18-6"), await opt("No. 6").innerText().catch(() => "none"));
+  await opt("No. 6").click();
+  await page.getByRole("button", { name: "Search with these conditions" }).click();
+  await page.waitForTimeout(400);
+  check(`${vpName}: English search with chips`, page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
+  await shot(page, `${vpName}-en-scores-beethoven-sq6`, false);
+
+  // 楽譜の簡易検索 → 楽譜検索ページへ条件を引き継ぐ（文字と下の絞り込み）
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   await page.fill("#quick-score-q", "ベートーヴェン");
   // 候補の一覧が下のチップに重なるので閉じてから操作する
@@ -206,7 +310,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/scores\/\?/);
   await page.waitForTimeout(500);
   // 「現在 n 作品を表示中（全 N 作品）」の n
-  const fromHomeCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+  const fromHomeCount = await resultCount();
   check(`${vpName}: score quick search carries query`, decodeURIComponent(page.url()).includes("q=ベートーヴェン") && page.url().includes("fmt=string-quartet") && page.url().includes("players=4") && fromHomeCount === 9, `${page.url()} → ${fromHomeCount}`);
   await shot(page, `${vpName}-ja-scores-from-home`);
 
@@ -525,6 +629,77 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-en-apply-recording`);
 
   check(`${vpName}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  await context.close();
+}
+
+// iPhone（タッチ操作）: 段階的な入力補完を指で選ぶ。途中の選択・一覧のスクロールで検索・画面遷移が起きないこと
+{
+  const context = await browser.newContext({ ...devices["iPhone 13"], locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
+  const chips = async (id) => (await page.locator(`div:has(> #${id}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim()).join("|");
+  const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+  const navs = [];
+  page.on("framenavigated", (f) => f === page.mainFrame() && navs.push(f.url()));
+
+  // トップ: タップだけで 3 段階選んでもページは移らない
+  await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+  navs.length = 0;
+  await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
+  await page.tap("#quick-score-q");
+  await page.locator("#quick-score-q").fill("ベートーヴェン");
+  await page.waitForTimeout(200);
+  await opt("ベートーヴェン").tap();
+  await page.waitForTimeout(200);
+  await opt("弦楽四重奏曲").tap();
+  await page.waitForTimeout(200);
+  await opt("第6番").tap();
+  await page.waitForTimeout(400);
+  check("iphone: tapping through stages does not navigate", navs.length === 0 && new URL(page.url()).pathname === "/ja/", `${navs.join(",")} ${page.url()}`);
+  check("iphone: chips after taps", (await chips("quick-score-q")) === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", await chips("quick-score-q"));
+  await page.screenshot({ path: `${outDir}/iphone-ja-home-stage-done.png` });
+  await page.locator('form:has(#quick-score-q) button[type="submit"]').tap();
+  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  check("iphone: search button navigates with the work id", page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
+
+  // 検索ページ: 一覧を指でスクロールしても選ばれない・検索しない
+  await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+  const all = await resultCount();
+  const url0 = page.url();
+  await page.tap("#score-q");
+  await page.locator("#score-q").fill("ベートーヴェン");
+  await page.waitForTimeout(200);
+  await opt("ベートーヴェン").tap();
+  await page.waitForTimeout(200);
+  await opt("弦楽四重奏曲").tap();
+  await page.waitForTimeout(300);
+  const lb = page.locator('[role="listbox"]:visible');
+  const box = await lb.boundingBox();
+  const cdp = await context.newCDPSession(page);
+  const pageY0 = await page.evaluate(() => window.scrollY);
+  await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height * 0.7), yDistance: -250, gestureSourceType: "touch", speed: 600 });
+  await page.waitForTimeout(500);
+  const top = await lb.evaluate((el) => el.scrollTop).catch(() => -1);
+  const scrollable = await lb.evaluate((el) => el.scrollHeight > el.clientHeight).catch(() => false);
+  check("iphone: suggestion list scrolls with a finger", (!scrollable || top > 0) && (await lb.isVisible()), `scrollable=${scrollable} top=${top}`);
+  check("iphone: list scroll does not move the page", (await page.evaluate(() => window.scrollY)) === pageY0, `${pageY0} → ${await page.evaluate(() => window.scrollY)}`);
+  check("iphone: list scroll does not pick or search", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲" && (await resultCount()) === all && page.url() === url0, `${await chips("score-q")} ${await resultCount()} ${page.url()}`);
+  await page.screenshot({ path: `${outDir}/iphone-ja-scores-stage-scroll.png` });
+  await opt("第9番").tap();
+  await page.waitForTimeout(300);
+  check("iphone: picking a work keeps results until search", (await resultCount()) === all && page.url() === url0, `${await resultCount()} ${page.url()}`);
+  // チップの × を指で外す
+  await page.locator('div:has(> #score-q) li', { hasText: "第9番" }).locator("button").tap();
+  await page.waitForTimeout(200);
+  check("iphone: chip × removes only that chip", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲", await chips("score-q"));
+  await page.getByRole("button", { name: "この条件で探す" }).tap();
+  await page.waitForTimeout(400);
+  check("iphone: partial search (composer + form)", page.url().includes("kind=string-quartet") && (await resultCount()) === 9, `${page.url()} → ${await resultCount()}`);
+  await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });
+  check("iphone: no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await context.close();
 }
 

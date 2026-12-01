@@ -1,6 +1,7 @@
 // 楽譜検索の絞り込み条件（トップページの簡易検索と楽譜検索ページで共通）。
 // 同じ条件・同じデータで判定するため、トップで見えた件数と検索ページの件数が一致する（PR #24 §3）。
-// URL のクエリ名: q / players / inst / fmt / genre / kind / sheet / composer / era / sort / page
+// URL のクエリ名: q / players / inst / fmt / genre / kind / sheet / composer / work / era / sort / page
+// work は作品 ID（slug）。入力補完で作品番号まで選んだときに付く（文字列の部分一致ではなく ID で 1 作品に絞る）
 // kind は曲種（バラード・ヴァイオリン協奏曲など。lib/scores/forms.ts）。form は旧形式の genre の別名なので使わない
 
 import { eras, formations, genres, instruments, type Era, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
@@ -20,13 +21,14 @@ export type ScoreFilters = {
   kind: string; // "all" または曲種 ID
   sheet: SheetFilter;
   composer: string; // "all" または作曲家 ID
+  work: string; // "" または作品 ID（slug）
   era: "all" | Era;
   sort: SortKey;
   page: number;
 };
 export type FacetKey = "players" | "inst" | "fmt" | "genre" | "kind" | "sheet" | "composer" | "era";
 
-export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", era: "all", sort: "title", page: 1 };
+export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", work: "", era: "all", sort: "title", page: 1 };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -47,6 +49,7 @@ export function filtersFromSearch(search: string): ScoreFilters {
     kind: pick<string>(params.get("kind"), ["all", ...formIds], "all"),
     sheet: pick<SheetFilter>(params.get("sheet"), sheetFilters, "all"),
     composer: /^[a-z0-9-]{1,60}$/.test(params.get("composer") ?? "") ? (params.get("composer") as string) : "all",
+    work: /^[a-z0-9-]{1,100}$/.test(params.get("work") ?? "") ? (params.get("work") as string) : "",
     era: pick<"all" | Era>(params.get("era"), ["all", ...eras], "all"),
     sort: pick<SortKey>(params.get("sort"), sortValues, "title"),
     page: Number.isInteger(page) && page > 0 ? page : 1,
@@ -77,6 +80,7 @@ export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey)
   if (skip !== "kind" && f.kind !== "all" && formOf(w) !== f.kind) return false;
   if (skip !== "sheet" && !matchesSheet(w.sheet, f.sheet)) return false;
   if (skip !== "composer" && f.composer !== "all" && w.composerId !== f.composer) return false;
+  if (f.work && w.slug !== f.work) return false;
   if (skip !== "era" && f.era !== "all" && w.era !== f.era) return false;
   return true;
 }
