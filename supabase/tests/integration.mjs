@@ -947,6 +947,11 @@ if (SERVICE_ROLE_KEY) {
     const p = psql("select id from public.lesson_requests where status = 'pending' and deleted_at is null order by created_at desc limit 1");
     assert.equal((await rpc("admin_lesson_delete_request", { p_id: p })).status, 200);
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${p}' and desired = 'present'`), "0");
+    // 回答待ちの申請を 1 件残す（やることに出ることを後で確かめる）。削除した申請はやることに出ない
+    await lessonPost({ action: "request", name: "山田花子", digits: "1234", candidates: [{ day: jstDay(23), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.213" });
+    const list2 = await (await rpc("admin_next_actions", {})).json();
+    assert.ok(list2.some((x) => x.code === "lesson_request_new"));
+    assert.ok(!list2.some((x) => x.path.includes(p)));
   });
 
   await check("領収書: 発行者が未登録なら作れない・登録は屋号・氏名・住所が必須・二重発行しない・無効にしても番号は残る", async () => {
