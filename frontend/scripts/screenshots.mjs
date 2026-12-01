@@ -448,11 +448,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: back-to-top scrolls to top`, (await page.evaluate(() => window.scrollY)) < 5, String(await page.evaluate(() => window.scrollY)));
   }
 
-  // レッスンの予約（カレンダーで最大 5 日・初期値 10:00〜20:00・確認画面）と生徒登録
+  // レッスンの予約（カレンダーで最大 5 日・初期値 10:00〜22:00・時間帯は縦ホイールのシート・確認画面）と生徒登録
+  // 2026-12-01: 氏名・確認コードの未入力・形式違いは、入力欄の近くに同じメッセージ（ページは移らない・入力は消さない）
   {
+    const IDENTITY = "氏名または電話番号の確認コードが正しくありません。入力内容をご確認ください。";
     await page.goto(`${base}/ja/lessons/book/`, { waitUntil: "networkidle" });
-    await page.locator("#book-name").fill("テスト 花子");
-    await page.locator("#book-digits").fill("5678");
+    check(`${vpName}: booking labels say full name or kana, middle 4 digits`, (await page.locator('label[for="book-name"]').innerText()).includes("ふりがな") && (await page.locator('label[for="book-digits"]').innerText()).includes("中 4 桁"));
     // 今月の選べる日と翌月の日を合わせて 6 日押す → 選ばれるのは 5 日まで（月をまたいでも数える）
     let clicked = 0;
     for (let month = 0; month < 2 && clicked < 6; month++) {
@@ -466,14 +467,61 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     }
     const selectedText = await page.locator("form fieldset p[aria-live]").first().innerText();
     check(`${vpName}: lesson booking allows up to 5 dates`, clicked === 6 && selectedText.startsWith("5 / 5") && selectedText.includes("5 日まで"), `${clicked} clicked: ${selectedText}`);
-    const firstFrom = await page.locator("form ul select").first().inputValue();
-    check(`${vpName}: lesson booking default range starts 10:00`, firstFrom === "10:00", firstFrom);
-    await shot(page, `${vpName}-ja-lesson-book`);
+    const rangeBtn = page.locator("form ul li button", { hasText: "〜" }).first();
+    check(`${vpName}: lesson booking default range is 10:00〜22:00`, (await rangeBtn.innerText()).includes("10:00〜22:00"), await rangeBtn.innerText());
+    // 未入力のまま確認 → 氏名・確認コードの近くにメッセージ。確認の画面へは進まない
+    const urlBefore = page.url();
     await page.locator("form button[type=submit]").click();
     await page.waitForTimeout(200);
+    const idErr = page.locator("#book-identity-error");
+    check(`${vpName}: empty name/code shows the identity message near the fields`, (await idErr.isVisible()) && (await idErr.innerText()).trim() === IDENTITY && !(await page.locator("text=入力内容の確認").isVisible()) && page.url() === urlBefore);
+    // 確認コードが 3 桁 → 同じメッセージ。入力した氏名は消えない
+    await page.locator("#book-name").fill("テスト 花子");
+    await page.locator("#book-digits").fill("123");
+    await page.locator("form button[type=submit]").click();
+    await page.waitForTimeout(200);
+    check(`${vpName}: 3-digit code shows the identity message and keeps input`, (await idErr.isVisible()) && (await page.locator("#book-name").inputValue()) === "テスト 花子" && (await page.locator("#book-name").getAttribute("aria-invalid")) === "true");
+    await shot(page, `${vpName}-ja-lesson-book-identity-error`, false);
+    // 時間帯のシート: 開始・終了の縦ホイール（サイト共通の部品）。開始を 1 つ下へ → 決定 → 10:30〜22:00
+    await rangeBtn.scrollIntoViewIfNeeded();
+    const yBefore = await page.evaluate(() => window.scrollY);
+    await rangeBtn.click();
+    const sheet = page.locator("dialog[open]");
+    await sheet.waitFor();
+    const rowH = await page.locator("#range-start [role=option]").first().evaluate((el) => Math.round(el.getBoundingClientRect().height));
+    check(`${vpName}: range sheet has start/end wheels (44px rows)`, (await page.locator("#range-start").count()) === 1 && (await page.locator("#range-end").count()) === 1 && rowH === 44, String(rowH));
+    if (vpName === "mobile") {
+      const r = await sheet.evaluate((el) => { const b = el.getBoundingClientRect(); return { bottom: Math.round(b.bottom), top: Math.round(b.top), width: Math.round(b.width) }; });
+      check("mobile: range sheet sits at the bottom and fits the screen", r.bottom === 844 && r.top >= 0 && r.width === 390, JSON.stringify(r));
+    }
+    // 開いたとき、今の値（10:00〜22:00）がそれぞれ真ん中に選ばれて見えている
+    const centered = async (sel) =>
+      page.locator(sel).evaluate((el) => {
+        const o = el.querySelector('[aria-selected="true"]');
+        if (!o) return "none";
+        const a = el.getBoundingClientRect();
+        const b = o.getBoundingClientRect();
+        return Math.abs(b.top + b.height / 2 - (a.top + a.height / 2)) <= 4 ? o.textContent : `off:${o.textContent}`;
+      });
+    await page.waitForTimeout(300);
+    check(`${vpName}: range sheet opens at the current values`, (await centered("#range-start")) === "10:00" && (await centered("#range-end")) === "22:00", `${await centered("#range-start")} / ${await centered("#range-end")}`);
+    await shot(page, `${vpName}-ja-lesson-book-range-sheet`, false);
+    await page.locator("#range-start").focus();
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(300);
+    await sheet.locator("button", { hasText: "決定" }).click();
+    await page.waitForTimeout(200);
+    check(`${vpName}: range wheel changes the start`, (await rangeBtn.innerText()).includes("10:30〜22:00"), await rangeBtn.innerText());
+    check(`${vpName}: choosing in the sheet does not scroll the page`, Math.abs((await page.evaluate(() => window.scrollY)) - yBefore) <= 2, `${yBefore} → ${await page.evaluate(() => window.scrollY)}`);
+    await page.locator("#book-digits").fill("1234");
+    check(`${vpName}: editing the code clears the identity message`, !(await idErr.isVisible()));
+    await shot(page, `${vpName}-ja-lesson-book`);
+    await page.locator("form button[type=submit]").click();
+    await page.locator("text=入力内容の確認").waitFor({ timeout: 5000 }).catch(() => {});
     check(`${vpName}: lesson booking shows a confirmation step`, await page.locator("text=入力内容の確認").isVisible());
     await shot(page, `${vpName}-ja-lesson-book-confirm`, false);
     await page.goto(`${base}/ja/lessons/register/`, { waitUntil: "networkidle" });
+    check(`${vpName}: registration asks for furigana`, (await page.locator("#reg-kana").count()) === 1);
     await shot(page, `${vpName}-ja-lesson-register`);
     const res = await page.goto(`${base}/en/lessons/book/`, { waitUntil: "networkidle" });
     check(`${vpName}: /en/lessons/book/ loads`, res && res.status() === 200, String(res && res.status()));

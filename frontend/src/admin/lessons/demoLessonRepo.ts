@@ -14,7 +14,7 @@ const id = (p: string) => `${p}-${seq++}`;
 
 export function createDemoLessonRepo(): LessonRepo {
   const students: Student[] = [
-    { id: "st-a", studentNo: "ST-0001", status: "active", fullName: "デモ 花子", email: "demo-hanako@example.com", phone: "090-0000-1234", instrument: "violin", applicantNote: null, adminNote: null, locale: "ja", createdAt: iso(), approvedAt: iso() },
+    { id: "st-a", studentNo: "ST-0001", status: "active", fullName: "デモ 花子", nameKana: "でも はなこ", email: "demo-hanako@example.com", phone: "090-0000-1234", instrument: "violin", applicantNote: null, adminNote: null, locale: "ja", createdAt: iso(), approvedAt: iso() },
     { id: "st-b", studentNo: null, status: "pending", fullName: "デモ 太郎", email: "demo-taro@example.com", phone: "080-0000-5678", instrument: "cello", applicantNote: "大人の初心者です", adminNote: null, locale: "ja", createdAt: iso(), approvedAt: null },
   ];
   const contracts: (Contract & { studentId: string })[] = [
@@ -76,7 +76,13 @@ export function createDemoLessonRepo(): LessonRepo {
       if (s) s.status = status;
       await wait(null);
     },
-    listRequests: async () => wait(requests.map((r) => ({ ...r, studentName: students.find((s) => s.id === r.studentId)?.fullName ?? null }))),
+    listRequests: async () =>
+      wait(
+        requests.map((r) => {
+          const b = bookings.find((x) => x.requestId === r.id);
+          return { ...r, booking: b ? { startsAt: b.startsAt, endsAt: b.endsAt, status: b.status } : null, studentName: students.find((s) => s.id === r.studentId)?.fullName ?? null };
+        }),
+      ),
     async getRequest(rid) {
       const r = requests.find((x) => x.id === rid);
       if (!r) throw new Error("not_found");
@@ -169,6 +175,37 @@ export function createDemoLessonRepo(): LessonRepo {
     async setReceiptIssuer(v) {
       issuer = { ...v };
       return wait(issuer);
+    },
+    async deleteRequest(rid) {
+      const i = requests.findIndex((r) => r.id === rid);
+      if (i < 0) throw new Error("not_found");
+      let cancelled = 0;
+      for (const b of bookings) if (b.requestId === rid && b.status === "booked" && new Date(b.startsAt).getTime() > Date.now()) {
+        b.status = "cancelled";
+        cancelled++;
+      }
+      requests.splice(i, 1);
+      return wait({ cancelled });
+    },
+    async deleteStudent(sid) {
+      const i = students.findIndex((s) => s.id === sid);
+      if (i < 0) throw new Error("not_found");
+      let cancelled = 0;
+      for (const r of requests.filter((x) => x.studentId === sid)) cancelled += (await this.deleteRequest(r.id)).cancelled;
+      students.splice(i, 1);
+      return wait({ cancelled });
+    },
+    deleteImpact: async (kind, key) =>
+      wait(
+        bookings
+          .filter((b) => b.status === "booked" && new Date(b.startsAt).getTime() > Date.now() && (kind === "request" ? b.requestId === key : b.studentId === key))
+          .map((b) => ({ startsAt: b.startsAt, endsAt: b.endsAt })),
+      ),
+    async setStudentKana(sid, kana) {
+      const s = students.find((x) => x.id === sid);
+      if (!s) throw new Error("not_found");
+      s.nameKana = kana.trim() || null;
+      return wait(undefined);
     },
     async setSignature(text) {
       signature = text.trim() || null;

@@ -2,13 +2,17 @@
 
 // 予約申請への回答: 希望日を強調したカレンダー → 日付を押して希望時間帯を確認 → 開始時刻を選ぶ → 確定／再調整／その他の連絡。
 // どの回答も、送る前にメールの文面を確認・修正できる。同じ操作の送り直しで予約・メールが重複しないよう操作 ID を付ける
+// 2026-12-01 運営者の指示: 見出しは管理番号ではなく生徒名。確定後は確定の内容（日時・レッスン・操作）だけを出し、選ばなかった希望日は出さない。
+// メール・カレンダー連携の記録は「詳細」に畳む。削除は「削除 → 本当に削除しますか？ → 削除する」
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import TimeWheel from "../TimeWheel";
 import { useAdmin, useAdminData } from "../AdminContext";
 import ManualMail from "./ManualMail";
+import DeleteDialog from "../DeleteDialog";
+import LessonActionSheet from "./LessonActionSheet";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import type { Booking, MailPreview } from "./types";
@@ -28,6 +32,9 @@ export default function LessonRequestDetailView() {
   // カレンダーの【希望】から開いたときは、その日を選んだ状態にする（&day=YYYY-MM-DD）
   const dayParam = /^\d{4}-\d{2}-\d{2}$/.test(params?.get("day") ?? "") ? (params?.get("day") as string) : null;
   const { locale, repo } = useAdmin();
+  const router = useRouter();
+  const [manage, setManage] = useState<"move" | "cancel" | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const c = lessonAdminCopy(locale);
   const t = c.request;
   const data = useAdminData((r) => r.lessons.getRequest(id), [id]);
@@ -112,7 +119,7 @@ export default function LessonRequestDetailView() {
       <LoadState status={data.status} onRetry={data.reload}>
         {d && (
           <>
-            <PageTitle title={`${d.request.requestNo}`} actions={<Badge tone={d.request.status === "pending" ? "warn" : d.request.status === "confirmed" ? "good" : d.request.status === "unmatched" ? "danger" : "neutral"}>{c.requestStatus[d.request.status]}</Badge>} />
+            <PageTitle title={d.student?.fullName ?? d.request.enteredName} lead={t.requestNo(d.request.requestNo)} actions={<Badge tone={d.request.status === "pending" ? "warn" : d.request.status === "confirmed" ? "good" : d.request.status === "unmatched" ? "danger" : "neutral"}>{c.requestStatus[d.request.status]}</Badge>} />
             {flash && <p role={flash.ok ? "status" : "alert"} className={`rounded-control border px-3 py-2 text-[13px] ${flash.ok ? "border-[#9fd9a9] bg-[#eefaf0]" : "border-[#e0a0a0] bg-[#fdeeee]"}`}>{flash.text}</p>}
 
             {/* メールアプリで送る分（送信元の設定ができるまで）。いちばん上に出して、送ったら記録する */}
@@ -167,6 +174,30 @@ export default function LessonRequestDetailView() {
               </Card>
             )}
 
+            {/* 確定後: 確定の内容だけ（日時・レッスン・操作）。選ばなかった希望日は出さない */}
+            {d.booking && d.booking.status !== "cancelled" && (
+              <Card title={t.confirmedTitle}>
+                <dl className="grid gap-1 text-[15px] sm:grid-cols-[120px_1fr]">
+                  <dt className="text-muted">{t.confirmedWhen}</dt>
+                  <dd className="text-[17px] font-bold tabular-nums">
+                    {new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "Asia/Tokyo", month: "long", day: "numeric", weekday: "short" }).format(new Date(d.booking.startsAt))} {tokyoHm(d.booking.startsAt)}〜{tokyoHm(d.booking.endsAt)}
+                    {d.booking.status === "held" && <span className="ml-2 align-middle"><Badge tone="good">{t.heldLabel}</Badge></span>}
+                  </dd>
+                  <dt className="text-muted">{t.lessonKind}</dt>
+                  <dd>{t.lessonKindValue(c.instruments[d.student?.instrument ?? ""] ?? "", Math.round((new Date(d.booking.endsAt).getTime() - new Date(d.booking.startsAt).getTime()) / 60000))}</dd>
+                </dl>
+                {d.booking.status === "booked" && (
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                    <button type="button" onClick={() => setManage("move")} className={buttonPrimary}>{t.moveLesson}</button>
+                    <button type="button" onClick={() => setManage("cancel")} className={buttonSecondary}>{t.cancelLesson}</button>
+                    <button type="button" onClick={async () => { await repo!.lessons.markHeld(d.request.id); setFlash({ ok: true, text: t.heldDone }); data.reload(); }} className={`${buttonSecondary} col-span-2 sm:col-span-1`}>{t.held}</button>
+                  </div>
+                )}
+              </Card>
+            )}
+            {d.request.status === "cancelled" && <Card title={t.cancelledTitle}><p className="text-[14px] text-muted">{c.requestStatus.cancelled}</p></Card>}
+
+            {(d.request.status === "pending" || d.request.status === "unmatched") && (
             <Card title={t.calendar}>
               <p className="mb-3 text-[12px] text-muted">{t.pickDay}</p>
               <div className="grid gap-4 md:grid-cols-2">
@@ -194,20 +225,15 @@ export default function LessonRequestDetailView() {
                 {d.request.candidates.map((x) => <li key={x.day}><button type="button" className={`underline ${x.day === day ? "font-bold text-navy" : "text-navy"}`} onClick={() => { setDay(x.day); setStart(""); }}>{x.day}</button> {x.from}〜{x.to}</li>)}
               </ul>
             </Card>
+            )}
 
             {(d.request.status === "pending" || d.request.status === "confirmed" || d.request.status === "reschedule") && d.student && (
               <Card>
                 <div className="flex flex-wrap gap-2">
                   {d.request.status === "pending" && (
                     <>
-                      <button type="button" disabled={!day || !start || !d.contract} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
+                      <button type="button" disabled={!day || !start || !d.contract || overlaps.length > 0} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
                       <button type="button" onClick={() => openPreview("reschedule")} className={buttonSecondary}>{t.reschedule}</button>
-                    </>
-                  )}
-                  {d.request.status === "confirmed" && d.booking?.status === "booked" && (
-                    <>
-                      <button type="button" onClick={async () => { await repo!.lessons.markHeld(d.request.id); setFlash({ ok: true, text: t.heldDone }); data.reload(); }} className={buttonPrimary}>{t.held}</button>
-                      <button type="button" onClick={() => openPreview("cancel")} className={buttonSecondary}>{t.cancel}</button>
                     </>
                   )}
                 </div>
@@ -220,6 +246,9 @@ export default function LessonRequestDetailView() {
               </Card>
             )}
 
+            <details className="rounded-card border border-line bg-card px-4 py-3">
+              <summary className="cursor-pointer text-[14px] font-semibold">{t.internal}</summary>
+              <div className="mt-3 grid gap-4">
             <Card title={t.mails}>
               {d.mails.length === 0 ? <p className="text-[13px] text-muted">{c.student.none}</p> : (
                 <ul className="grid gap-2 text-[13px]">
@@ -245,6 +274,28 @@ export default function LessonRequestDetailView() {
                 {d.calendar.map((e) => <li key={e.id}>{e.summary} — {tokyoDay(e.startsAt)} {tokyoHm(e.startsAt)}〜{tokyoHm(e.endsAt)} — {t.desired[e.desired]} ／ {t.sync[e.syncStatus]}{e.lastError ? ` ／ ${e.lastError}` : ""}</li>)}
               </ul>
             </Card>
+              </div>
+            </details>
+
+            {/* 削除（ソフトデリート）。これからの確定レッスンがあれば確認画面に出す */}
+            <div className="flex justify-end">
+              <button type="button" onClick={() => setConfirmDelete(true)} className="min-h-[44px] rounded-button px-3 text-[14px] font-semibold text-[#b42318] underline">
+                {t.deleteRequest}
+              </button>
+            </div>
+            <DeleteDialog
+              open={confirmDelete}
+              names={[`${d.student?.fullName ?? d.request.enteredName}（${d.request.requestNo}）`]}
+              loadImpact={() => repo!.lessons.deleteImpact("request", d.request.id)}
+              showKept
+              onClose={() => setConfirmDelete(false)}
+              onConfirm={async () => {
+                await repo!.lessons.deleteRequest(d.request.id);
+                setConfirmDelete(false);
+                router.push(`${adminRoutes.inquiries}?kind=lesson_request`);
+              }}
+            />
+            {manage && <LessonActionSheet requestId={d.request.id} initialMode={manage} onClose={() => setManage(null)} onDone={() => data.reload()} />}
 
             <Modal open={!!preview} title={t.preview} onClose={() => setPreview(null)}>
               {preview && (

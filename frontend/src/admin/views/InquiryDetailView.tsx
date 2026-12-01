@@ -11,6 +11,7 @@ import type { CaseStatus, Inquiry, InquiryMessage, PaymentStatus } from "../type
 import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import ReplyComposer from "./reply/ReplyComposer";
+import DeleteDialog from "../DeleteDialog";
 import type { Purpose } from "../replies/engine";
 import SubmissionContent from "./reply/SubmissionContent";
 import { ActionBar, adminRoutes, BackButton, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, jumpTo, LoadState, Modal, NotConnected, PageTitle } from "../ui";
@@ -51,6 +52,8 @@ export default function InquiryDetailView() {
   // 整理: アーカイブ・ゴミ箱は 1 タップ（元に戻せる）。完全削除だけ確認の画面（受付番号の入力）
   const router = useRouter();
   const [removeMode, setRemoveMode] = useState<"delete" | null>(null);
+  // 削除（ゴミ箱へ。2026-12-01: 削除 →「本当に削除しますか？」→「削除する」。ゴミ箱から戻せる）
+  const [confirmTrash, setConfirmTrash] = useState(false);
   const [organizeBusy, setOrganizeBusy] = useState(false);
   const pays = useAdminData((r) => (id ? r.listPayments(id) : Promise.resolve([])), [id]);
   // 同じメールアドレスの過去の案件（名前では結び付けない。誤った名寄せを避ける）
@@ -70,7 +73,6 @@ export default function InquiryDetailView() {
       setOrganizeBusy(false);
     }
   }
-  const [confirmText, setConfirmText] = useState("");
   const [removeBusy, setRemoveBusy] = useState(false);
   const [removeError, setRemoveError] = useState(false);
 
@@ -489,8 +491,8 @@ export default function InquiryDetailView() {
                           <button type="button" disabled={organizeBusy} onClick={() => organize(inq.archivedAt ? "unarchive" : "archive")} className={buttonSecondary}>
                             {inq.archivedAt ? t.detail.unarchive : t.detail.archive}
                           </button>
-                          <button type="button" disabled={organizeBusy} onClick={() => organize("trash")} className={buttonSecondary}>
-                            {t.detail.trash}
+                          <button type="button" disabled={organizeBusy} onClick={() => setConfirmTrash(true)} className={buttonDanger}>
+                            {t.del.button}
                           </button>
                         </div>
                         <p className="text-[12px] text-muted">{t.detail.organizeLead}</p>
@@ -506,7 +508,6 @@ export default function InquiryDetailView() {
                             disabled={hasPayments}
                             onClick={() => {
                               setRemoveMode("delete");
-                              setConfirmText("");
                               setRemoveError(false);
                             }}
                             className={`${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50`}
@@ -580,18 +581,23 @@ export default function InquiryDetailView() {
               </button>
             </ActionBar>
 
+            <DeleteDialog
+              open={confirmTrash}
+              names={[`${inq.requester.name}（${inq.subject}${inq.receiptNo ? `・${inq.receiptNo}` : ""}）`]}
+              onClose={() => setConfirmTrash(false)}
+              onConfirm={async () => {
+                await repo!.trashInquiry(inq.id, true);
+                setConfirmTrash(false);
+                router.push(adminRoutes.inquiries);
+              }}
+            />
             <Modal open={removeMode !== null} title={t.detail.remove} onClose={() => setRemoveMode(null)}>
               <p className="text-[14px] font-semibold">
                 {inq.receiptNo} · {inq.requester.name}
               </p>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">{t.detail.removeLead}</p>
-              {removeMode === "delete" && (
-                <div className="mt-4">
-                  <Field label={t.detail.removeConfirmLabel(inq.receiptNo)} htmlFor="d-remove-confirm">
-                    <input id="d-remove-confirm" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} autoComplete="off" className={inputClass} />
-                  </Field>
-                </div>
-              )}
+              {/* 管理番号の手入力は求めない（2026-12-01）。支払いの記録がある案件は完全には消せない（データベースで止める） */}
+              <p className="mt-3 text-[15px] font-bold">{t.del.question}</p>
               {removeError && (
                 <p role="alert" className="mt-3 rounded-control border border-[#f2a7a7] bg-[#fdeeee] p-3 text-[13px]">
                   {t.detail.removeFailed}
@@ -601,7 +607,7 @@ export default function InquiryDetailView() {
                 <button
                   type="button"
                   onClick={doRemove}
-                  disabled={removeBusy || (removeMode === "delete" && confirmText.trim() !== inq.receiptNo)}
+                  disabled={removeBusy}
                   className={`${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50`}
                 >
                   {t.detail.removeButton}

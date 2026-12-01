@@ -17,6 +17,8 @@ const config: Config = {
         subtle: "rgb(var(--rgb-subtle) / <alpha-value>)",
         ink: "rgb(var(--rgb-ink) / <alpha-value>)",
         "icon-muted": "rgb(var(--rgb-icon-muted) / <alpha-value>)",
+        error: "rgb(var(--rgb-error) / <alpha-value>)",
+        "error-bg": "rgb(var(--rgb-error-bg) / <alpha-value>)",
       },
       borderRadius: {
         card: "17px",

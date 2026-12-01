@@ -1,5 +1,7 @@
 // レッスンの公開窓口: 新規生徒の登録申請（register）と、登録済みの生徒の予約申請（request）
-// - 照合は「氏名＋電話番号の中 4 桁または下 4 桁」。照合の結果は返さない（常に同じ応答。第三者が生徒かどうか確かめられないように）
+// - 照合は「氏名（登録したフルネーム。ふりがなでも可）＋電話番号の中 4 桁」（2026-12-01 運営者の決定）。
+//   一致しなければ申請を作らず、どこが違うかは言わずに同じエラー（no_match）を返す。運営者の決定で、失敗の回数制限は設けない
+// - verify: 予約フォームの「入力内容を確認する」で、一致するかどうかだけを確かめる（申請は作らない・生徒の情報は返さない）
 // - 生徒の個人情報・契約・履歴は返さない。申請は必ず管理人の承認待ち
 // - 書き込みは private.lesson_register / private.lesson_request だけ（送信回数の制限・送信 ID での二重防止つき）
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
@@ -76,12 +78,14 @@ Deno.serve(async (req) => {
       const digits = phoneDigits(phone);
       const instrument = typeof body.instrument === "string" && (INSTRUMENTS as readonly string[]).includes(body.instrument) ? body.instrument : "";
       const note = str(body.note, 2000);
+      const kana = str(body.kana, 100); // ふりがな（任意。予約のときの照合に使う）
       const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent"].filter(Boolean);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };
       if (r.r === "rate_limited") return json(429, { error: "rate_limited" }, origin);
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
+        if (kana) await sql`update public.students set name_kana = ${kana} where idempotency_key = ${key}::uuid`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
         // 管理人への通知（送り出し口から。文言は next_action_rules）
         await dispatchAdminNotifications(sql as never);
@@ -91,16 +95,28 @@ Deno.serve(async (req) => {
       return json(200, { status: "accepted" }, origin);
     }
 
+    // 入力の確認: 氏名・確認コードが登録と一致するか（一致しなければ no_match。どちらが違うかは言わない）
+    if (body.action === "verify") {
+      const name = str(body.name, 100);
+      const four = typeof body.digits === "string" ? body.digits.normalize("NFKC").replace(/\D/g, "") : "";
+      if (!name || !/^[0-9]{4}$/.test(four)) return json(400, { error: "no_match" }, origin);
+      const ok = ((await sql`select private.lesson_verify(${name}, ${four}) as ok`)[0] as { ok: boolean }).ok;
+      return ok ? json(200, { status: "ok" }, origin) : json(400, { error: "no_match" }, origin);
+    }
+
     if (body.action === "request") {
       const name = str(body.name, 100);
       const four = typeof body.digits === "string" ? body.digits.normalize("NFKC").replace(/\D/g, "") : "";
       const bad = checkCandidates(body.candidates, todayInTokyo(new Date()));
       const errors = [!name && "name", !/^[0-9]{4}$/.test(four) && "digits", bad && `candidates:${bad}`].filter(Boolean);
+      // 氏名・確認コードの未入力・形式違いは、照合の失敗と同じ応答にする
+      if (!name || !/^[0-9]{4}$/.test(four)) return json(400, { error: "no_match" }, origin);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const candidates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
       const r = (await sql`select private.lesson_request(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${four}, ${JSON.stringify(candidates)}::text::jsonb, ${locale}, ${max}::int, ${LESSON_RULES.maxDaysAhead}::int) as r`)[0] as { r: string };
       if (r.r === "rate_limited") return json(429, { error: "rate_limited" }, origin);
       if (r.r === "invalid") return json(400, { error: "invalid", errors: ["candidates"] }, origin);
+      if (r.r === "no_match") return json(400, { error: "no_match" }, origin);
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         const q = (await sql`select id, request_no, student_id from public.lesson_requests where idempotency_key = ${key}::uuid`)[0] as { id: string; request_no: string; student_id: string | null } | undefined;
@@ -109,7 +125,6 @@ Deno.serve(async (req) => {
         await syncCalendar(sql as never).catch(() => undefined);
         if (testing && q) return json(200, { status: "accepted", test: { requestId: q.id, requestNo: q.request_no, matched: q.student_id !== null, adminUrl: `${siteUrl}/admin/lessons/detail/?id=${q.id}` } }, origin);
       }
-      // 照合できたかどうかにかかわらず同じ応答
       return json(200, { status: "accepted" }, origin);
     }
     return json(400, { error: "invalid" }, origin);

@@ -1,7 +1,7 @@
-// レッスンの公開窓口（Edge Function lesson）への送信。照合の結果は返らない（常に「受け付けました」）
+// レッスンの公開窓口（Edge Function lesson）への送信。氏名・確認コードが登録と一致しなければ no_match（どちらが違うかは返らない）
 import { submitEndpoint, supabaseRest } from "@/lib/orders/submit";
 
-export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "error";
+export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "no_match" | "error";
 
 // 同じ内容の再送（連打・通信エラー後の再試行）は同じ送信 ID にして、サーバー側で 1 件にまとめる
 const keys = new Map<string, string>();
@@ -64,7 +64,10 @@ export async function sendLesson(payload: Record<string, unknown>): Promise<Less
     });
     if (res.ok) return "sent";
     if (res.status === 429) return "rate_limited";
-    if (res.status === 400) return "invalid";
+    if (res.status === 400) {
+      const j = (await res.json().catch(() => ({}))) as { error?: string };
+      return j.error === "no_match" ? "no_match" : "invalid";
+    }
     return "error";
   } catch {
     return "error";

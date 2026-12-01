@@ -111,16 +111,37 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check(`${vp}: inbox lists booking requests`, (await page.locator("a", { hasText: "希望 3 日" }).count()) > 0);
   await shot(page, `${vp}-inbox-requests`);
-  // まとめて整理: 「選択」→ 1 件選ぶ → ゴミ箱へ → 結果の表示 → 元に戻す
+  // まとめて整理: 「選択」→ 案件を 1 件選ぶ → 削除 →「本当に削除しますか？」（氏名つき）→ 削除する → 結果の表示 → 元に戻す
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
   await page.locator("button", { hasText: /^選択$/ }).click();
-  await page.locator("li button[aria-pressed]:not([disabled])").first().click();
-  await page.locator("button", { hasText: /^ゴミ箱へ$/ }).click();
-  await page.locator('[role="status"]', { hasText: "件をゴミ箱に移しました" }).waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: bulk trash shows the result with undo`, (await page.locator('[role="status"]', { hasText: "件をゴミ箱に移しました" }).count()) === 1);
+  const formCard = page.locator("li button[aria-pressed]").filter({ hasNotText: /予約申請|生徒登録/ }).first();
+  const formName = (await formCard.locator("span.block").first().innerText()).trim();
+  await formCard.click();
+  await page.locator("button", { hasText: /^削除$/ }).last().click();
+  await page.locator("dialog[open]", { hasText: "本当に削除しますか？" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: delete asks once with the name`, (await page.locator("dialog[open]", { hasText: "本当に削除しますか？" }).count()) === 1 && (await page.locator("dialog[open] li", { hasText: formName }).count()) === 1 && (await page.locator("dialog[open] input").count()) === 0, formName);
+  await shot(page, `${vp}-delete-confirm`, false);
+  await page.locator("dialog[open] button", { hasText: "削除する" }).click();
+  await page.locator('[role="status"]', { hasText: "件を削除しました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: bulk delete shows the result with undo`, (await page.locator('[role="status"]', { hasText: "件を削除しました" }).count()) === 1 && (await page.locator('[role="status"] button', { hasText: "元に戻す" }).count()) === 1);
   await shot(page, `${vp}-bulk-trash`);
   await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
   await page.waitForTimeout(500);
+  // 予約申請（LR-…）も選んで削除できる。これからの確定レッスンがあれば確認画面に出す
+  await page.goto(`${base}/admin/inquiries/?kind=lesson_request`, { waitUntil: "networkidle" });
+  await page.locator("button", { hasText: /^選択$/ }).click();
+  const confirmedCard = page.locator("li button[aria-pressed]", { hasText: "確定" }).first();
+  check(`${vp}: confirmed request shows the confirmed time, not wishes`, (await confirmedCard.count()) === 1 && !(await confirmedCard.innerText()).includes("希望"), await confirmedCard.innerText().catch(() => "none"));
+  // 「確定 12/3(水) 15:00」の部分（削除後に一覧から消えたことの確認に使う）
+  const confirmedText = ((await confirmedCard.innerText()).match(/確定 [^\n]+/) ?? [""])[0].trim();
+  await confirmedCard.click();
+  await page.locator("button", { hasText: /^削除$/ }).last().click();
+  await page.locator("dialog[open]", { hasText: "次の確定レッスンも取り消されます" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: deleting a confirmed request warns about the upcoming lesson`, (await page.locator("dialog[open]", { hasText: "次の確定レッスンも取り消されます" }).count()) === 1);
+  await shot(page, `${vp}-delete-request-confirm`, false);
+  await page.locator("dialog[open] button", { hasText: "削除する" }).click();
+  await page.locator('[role="status"]', { hasText: "件を削除しました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: booking request can be deleted`, (await page.locator('[role="status"]', { hasText: "件を削除しました" }).count()) === 1 && !!confirmedText && (await page.getByText(confirmedText, { exact: false }).count()) === 0, confirmedText);
   if (vp === "mobile") {
     // カードを右へ払う → アーカイブ（元に戻せる）。払っただけでは詳細は開かない
     await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
@@ -258,10 +279,18 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
   await page.waitForTimeout(400);
   check(`${vp}: archive can be undone`, (await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).count()) === 0);
-  await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "ゴミ箱へ" }).click();
+  // 削除 →「本当に削除しますか？」→ 削除する → 一覧へ（ゴミ箱に入る）
+  const detailUrl = page.url();
+  await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: /^削除$/ }).click();
+  await page.locator("dialog[open] button", { hasText: "削除する" }).click();
+  await page.waitForURL(/\/admin\/inquiries\/$/, { timeout: 5000 }).catch(() => {});
+  check(`${vp}: detail delete returns to the list`, /\/admin\/inquiries\/$/.test(page.url()), page.url());
+  // デモのデータは再読み込みで戻るので、画面の中で移る: ゴミ箱 → その案件を開く
+  await page.locator('[role="group"] button', { hasText: /^ゴミ箱$/ }).click();
+  await page.locator(`a[href="${new URL(detailUrl).pathname}${new URL(detailUrl).search}"]:visible`).first().click();
   await page.locator('[role="status"]', { hasText: "ゴミ箱に入っています" }).waitFor();
   await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "完全に削除する" }).click();
-  await page.locator("dialog[open] #d-remove-confirm").waitFor();
+  await page.locator("dialog[open]", { hasText: "本当に削除しますか？" }).waitFor();
   if (vp === "mobile") {
     // スマホでは下から出るシート（画面の下端に付く・全幅）
     await page.waitForTimeout(400);
@@ -269,11 +298,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     check(`${vp}: modal is a bottom sheet`, r.bottom === 844 && r.width === 390, JSON.stringify(r));
   }
   const delBtn = page.locator("dialog[open] button", { hasText: "削除する" }).first();
-  check(`${vp}: delete is disabled until receipt typed`, await delBtn.isDisabled());
+  // 管理番号の手入力は求めない（2026-12-01）
+  check(`${vp}: permanent delete needs no typing`, !(await delBtn.isDisabled()) && (await page.locator("dialog[open] input").count()) === 0);
   await shot(page, `${vp}-inquiry-delete-confirm`, false);
-  const receipt = (await page.locator("dialog[open] p").first().innerText()).split(" · ")[0].trim();
-  await page.fill("dialog[open] #d-remove-confirm", receipt);
-  check(`${vp}: delete enabled after typing receipt`, !(await delBtn.isDisabled()), receipt);
   await delBtn.click();
   await page.waitForURL(/\/admin\/inquiries\/\?box=trash$/, { timeout: 5000 }).catch(() => {});
   check(`${vp}: delete returns to the trash list`, /\/admin\/inquiries\/\?box=trash$/.test(page.url()), page.url());
@@ -283,6 +310,30 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "審査を始める" }).first().click();
   await page.waitForTimeout(400);
   check(`${vp}: teacher status changes`, (await page.locator("text=審査中").count()) > 0);
+  // 講師の絞り込みは 5 つ（すべて・申請中・公開中・非公開・却下）
+  const tFilters = await page.locator('[role="group"][aria-label="対応状況"] button').allInnerTexts();
+  check(`${vp}: teacher filters are the five`, ["すべて", "申請中", "公開中", "非公開", "却下"].every((x) => tFilters.some((f) => f.startsWith(x))) && tFilters.length === 5, tFilters.join("/"));
+  // 講師の削除（確認 1 回）
+  const tCount = await page.locator("ul.content-start li").count();
+  await page.locator("button", { hasText: "この講師を削除" }).click();
+  await page.locator("dialog[open] button", { hasText: "削除する" }).click();
+  await page.waitForTimeout(400);
+  check(`${vp}: teacher can be deleted`, (await page.locator("ul.content-start li").count()) === tCount - 1, `${tCount} → ${await page.locator("ul.content-start li").count()}`);
+
+  // 予約申請の詳細: 確定後は確定の内容だけ（希望日のカレンダーは出さない）。見出しは生徒名
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-3`, { waitUntil: "networkidle" });
+  await page.locator("h2", { hasText: "確定したレッスン" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirmed request shows only the confirmed lesson`, (await page.locator("h2", { hasText: "確定したレッスン" }).count()) === 1 && (await page.locator("text=希望日（青）").count()) === 0 && (await page.locator("h1", { hasText: "デモ 花子" }).count()) === 1);
+  check(`${vp}: confirmed lesson has change and cancel`, (await page.locator("button", { hasText: "日時を変更" }).count()) === 1 && (await page.locator("button", { hasText: /^キャンセル$/ }).count()) >= 1);
+  await shot(page, `${vp}-request-confirmed`);
+  // 生徒の削除（確認 1 回）→ 生徒の一覧へ
+  await page.goto(`${base}/admin/students/detail/?id=st-b`, { waitUntil: "networkidle" });
+  await page.locator("button", { hasText: "この生徒を削除" }).click();
+  await page.locator("dialog[open]", { hasText: "デモ 太郎" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: student delete dialog names the student`, (await page.locator("dialog[open]", { hasText: "デモ 太郎" }).count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "削除する" }).click();
+  await page.waitForURL(/\/admin\/students\/$/, { timeout: 5000 }).catch(() => {});
+  check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
   // カレンダー: 週・日に切り替え
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
@@ -403,6 +454,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("h1", { hasText: "ツアー" }).waitFor();
   const tf = page.frameLocator('iframe[title="生徒の画面（本物のフォーム）"]');
   await tf.locator("#reg-name").fill("体験 太郎");
+  await tf.locator("#reg-kana").fill("たいけん たろう");
   await tf.locator("#reg-email").fill("taiken@example.com");
   await tf.locator("#reg-phone").fill("090-0000-1234");
   await tf.locator('input[type="checkbox"]').first().check();

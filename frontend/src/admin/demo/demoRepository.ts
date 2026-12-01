@@ -324,6 +324,10 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     listTemplates: () => wait(db.templates),
 
     listTeacherApplications: () => wait([...db.teacherApplications].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))),
+    async deleteTeacher(id) {
+      db.teacherApplications = db.teacherApplications.filter((a) => a.id !== id);
+      await wait(null);
+    },
     async setTeacherStatus(id, status: TeacherApplicationStatus, note) {
       const app = db.teacherApplications.find((a) => a.id === id);
       if (!app) throw new Error("not_found");

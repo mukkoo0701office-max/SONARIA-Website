@@ -67,7 +67,8 @@ const scenarios = {
     out(`- 次にやること: 契約を入れて「承認して生徒番号を発行」（テストの番号は TS-xxxx）`);
   },
   async request(digits) {
-    const d = digits ?? phone.replace(/\D/g, "").slice(-4);
+    // 確認コードは電話番号の中 4 桁（090-0000-1234 なら 0000。2026-12-01 運営者の決定）
+    const d = digits ?? phone.replace(/\D/g, "").slice(-8, -4);
     const days = parseDays(env.DAYS);
     const r = await send("lesson", { action: "request", locale: "ja", name, digits: d, candidates: days });
     out(`### 予約申請 ${r.test.requestNo}（${name}・4 桁 ${d}）${r.test.matched ? "" : " — 未照合"}`);
@@ -75,8 +76,16 @@ const scenarios = {
     out(`- 管理画面: ${r.test.adminUrl}`);
     out(r.test.matched ? "- 次にやること: 青い日を押す → 開始時刻 → 「確定する」または「再調整を依頼」" : "- 未照合です（生徒が未承認、または 4 桁の違い）。承認済みなら「この生徒につなぐ」");
   },
+  // 照合できない申請は作られず、画面には「氏名または電話番号の確認コードが正しくありません」と出る（2026-12-01）
   async "request-unmatched"() {
-    await scenarios.request("0000");
+    const res = await fetch(`${base}/lesson`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: env.ANON_KEY, Authorization: `Bearer ${env.ANON_KEY}`, Origin: env.ORIGIN, "Idempotency-Key": crypto.randomUUID(), "x-sonaria-test": env.TEST_TOKEN },
+      body: JSON.stringify({ action: "request", locale: "ja", name, digits: "9999", candidates: parseDays(env.DAYS) }),
+    });
+    const json = await res.json().catch(() => ({}));
+    out(`### 照合できない予約申請（4 桁 9999）`);
+    out(res.status === 400 && json.error === "no_match" ? "- 申請は作られず、照合できないことを返しました（期待どおり）" : `- 想定外の応答: ${res.status} ${JSON.stringify(json)}`);
   },
   async forms() {
     out("### 全フォーム（1 件ずつ）");

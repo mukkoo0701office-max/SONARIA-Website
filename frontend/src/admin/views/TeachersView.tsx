@@ -5,10 +5,16 @@ import { getDictionary } from "@/data/dictionaries";
 import { prefectures } from "@/data/prefectures";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtDate } from "../i18n";
-import { teacherStatuses } from "../repository";
 import { teacherTone } from "../theme";
 import type { TeacherApplication, TeacherApplicationStatus } from "../types";
 import { Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented } from "../ui";
+import DeleteDialog from "../DeleteDialog";
+
+// 絞り込みは 5 つ（2026-12-01 運営者の指示）: すべて・申請中・公開中・非公開・却下。
+// 新規申請・審査中・修正依頼・承認済み（未公開）は「申請中」にまとめる（内部の状態はそのまま持つ）
+type Filter = "all" | "pending" | "published" | "unpublished" | "rejected";
+const pendingStatuses: TeacherApplicationStatus[] = ["submitted", "under_review", "changes_requested", "approved"];
+const inFilter = (s: TeacherApplicationStatus | string, f: Filter) => (f === "all" ? true : f === "pending" ? (pendingStatuses as string[]).includes(s) || s === "new" : s === f);
 
 // 状態ごとに取れる操作（管理者が承認した講師だけを公開する）
 const nextActions: Record<TeacherApplicationStatus, TeacherApplicationStatus[]> = {
@@ -25,13 +31,14 @@ export default function TeachersView() {
   const { t, locale, repo } = useAdmin();
   const site = getDictionary(locale).teachers; // 楽器・形式の表示名は公開サイトの辞書と共通
   const data = useAdminData((r) => r.listTeacherApplications());
-  const [filter, setFilter] = useState<"all" | "pending" | TeacherApplicationStatus>("pending");
+  const [filter, setFilter] = useState<Filter>("pending");
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
-  // 審査が終わっていない申請（申請あり・審査中）の件数
-  const waiting = (data.data ?? []).filter((a) => a.status === "submitted" || a.status === "under_review").length;
-  const list = (data.data ?? []).filter((a) => (filter === "all" ? true : filter === "pending" ? ["submitted", "under_review", "changes_requested", "approved"].includes(a.status) : a.status === filter));
+  // 申請中の件数（バッジ）
+  const waiting = (data.data ?? []).filter((a) => inFilter(a.status, "pending")).length;
+  const list = (data.data ?? []).filter((a) => inFilter(a.status, filter));
   const current: TeacherApplication | undefined = (data.data ?? []).find((a) => a.id === selected) ?? list[0];
   useEffect(() => setNote(current?.private.reviewerNote ?? ""), [current?.id, current?.private.reviewerNote]);
 
@@ -59,10 +66,11 @@ export default function TeachersView() {
             setSelected(null);
           }}
           options={[
-            { value: "pending", label: `${t.teacherStatus.submitted}〜${t.teacherStatus.approved}`, badge: waiting },
             { value: "all", label: t.common.all },
-            // 審査待ち（申請あり・審査中）にバッジ。7 日以上そのままのものはホームで至急になる
-            ...teacherStatuses.map((s) => ({ value: s, label: t.teacherStatus[s], badge: s === "submitted" || s === "under_review" ? (data.data ?? []).filter((a) => a.status === s).length : 0 })),
+            { value: "pending", label: t.teachers.filterPending, badge: waiting },
+            { value: "published", label: t.teacherStatus.published },
+            { value: "unpublished", label: t.teacherStatus.unpublished },
+            { value: "rejected", label: t.teacherStatus.rejected },
           ]}
         />
       </div>
@@ -136,14 +144,30 @@ export default function TeachersView() {
                   <textarea id="t-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
                 </Field>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {nextActions[current.status].map((s) => (
+                  {(nextActions[current.status] ?? nextActions.submitted).map((s) => (
                     <button key={s} type="button" onClick={() => act(s)} className={s === "rejected" || s === "unpublished" ? buttonDanger : s === "approved" || s === "published" ? buttonPrimary : buttonSecondary}>
                       {label(s)}
                     </button>
                   ))}
                 </div>
                 <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.teachers.publishNote}</p>
+                <div className="mt-3 flex justify-end">
+                  <button type="button" onClick={() => setConfirmDelete(true)} className="min-h-[44px] rounded-button px-3 text-[14px] font-semibold text-[#b42318] underline">
+                    {t.teachers.deleteTeacher}
+                  </button>
+                </div>
               </Card>
+              <DeleteDialog
+                open={confirmDelete}
+                names={[current.profile.displayName || current.private.legalName]}
+                onClose={() => setConfirmDelete(false)}
+                onConfirm={async () => {
+                  await repo!.deleteTeacher(current.id);
+                  setConfirmDelete(false);
+                  setSelected(null);
+                  data.reload();
+                }}
+              />
             </div>
           )}
         </div>

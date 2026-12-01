@@ -8,7 +8,7 @@ import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { buildLessonMail, confirmLabels, type MailKind } from "../_shared/lesson.ts";
+import { buildLessonMail, confirmLabels, LESSON_RULES, toMinutes, type MailKind } from "../_shared/lesson.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -51,7 +51,7 @@ async function requestInfo(id: string): Promise<ReqInfo | null> {
     select r.id, r.request_no, r.status, s.locale, s.full_name as name, s.email, s.instrument, c.lesson_minutes as minutes
     from public.lesson_requests r join public.students s on s.id = r.student_id
     left join public.lesson_contracts c on c.student_id = s.id and c.superseded_at is null
-    where r.id = ${id}::uuid`;
+    where r.id = ${id}::uuid and r.deleted_at is null and s.deleted_at is null`;
   return (rows[0] as ReqInfo | undefined) ?? null;
 }
 
@@ -104,7 +104,21 @@ async function deliver(id: string, to: string, mail: { subject: string; body: st
   }
 }
 
-const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range"];
+const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours"];
+
+// 確定・日時の変更の前の確認（2026-12-01 運営者の指示）: レッスン提供時間（10:00〜22:00）に収まり、ほかの確定レッスンと重ならないこと
+async function checkSlot(requestId: string, day: string, start: string, minutes: number) {
+  const from = toMinutes(start);
+  if (from < toMinutes(LESSON_RULES.earliest) || from + minutes > toMinutes(LESSON_RULES.latest)) throw new Error("out_of_hours");
+  const s = new Date(`${day}T${start}:00+09:00`);
+  const e = new Date(s.getTime() + minutes * 60000);
+  const clash = await sql!`
+    select 1 from public.lesson_bookings b join public.lesson_requests r on r.id = b.request_id
+    where b.status = 'booked' and b.request_id <> ${requestId}::uuid and r.deleted_at is null
+      and b.starts_at < ${e.toISOString()}::timestamptz and b.ends_at > ${s.toISOString()}::timestamptz
+    limit 1`;
+  if (clash.length) throw new Error("overlap");
+}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -190,6 +204,8 @@ Deno.serve(async (req) => {
 
     if (b.action === "confirm") {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
+      // 同じ操作の送り直し（確定済み）は確認しない
+      if (info.status !== "confirmed") await checkSlot(id, day, start, info.minutes ?? 60);
       const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { starts_at: string; ends_at: string; minutes?: number; amount?: number } }).r;
       const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60 }));
       return json(200, { booking: r, mail: await recordAndSend(key, user, info, "confirm", mail) }, origin);
@@ -215,6 +231,8 @@ Deno.serve(async (req) => {
     // 確定したレッスンの日時を変える（先生からのリスケ）
     if (b.action === "move") {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
+      const cur = (await sql`select extract(epoch from ends_at - starts_at)::int / 60 as m from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { m: number } | undefined;
+      if (cur) await checkSlot(id, day, start, cur.m);
       const r = ((await sql`select private.lesson_move(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { unchanged: boolean; starts_at: string; ends_at: string; old_starts_at: string; old_ends_at: string; minutes?: number } }).r;
       if (r.unchanged) return json(200, { booking: r, mail: null }, origin);
       const mail = edited ?? (await compose(info, "move", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at, message }));

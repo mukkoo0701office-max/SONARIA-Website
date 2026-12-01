@@ -5,9 +5,10 @@
 export const LESSON_RULES = {
   maxCandidates: 5,
   maxDaysAhead: 60, // 今日から何日先まで選べるか（[要決定] 運営者の確認待ち。仮に 60 日）
+  // レッスン提供時間（2026-12-01 運営者の決定）: 選べる範囲も初期値も 10:00〜22:00
   defaultFrom: "10:00",
-  defaultTo: "20:00",
-  earliest: "07:00",
+  defaultTo: "22:00",
+  earliest: "10:00",
   latest: "22:00",
   stepMinutes: 30,
 } as const;
@@ -28,9 +29,9 @@ export function phoneDigits(phone: string): string | null {
   return /^[0-9]{8,15}$/.test(d) ? d : null;
 }
 
-/** 電話番号の中 4 桁または下 4 桁と一致するか（DB の private.phone_matches と同じ） */
+/** 電話番号の中 4 桁と一致するか（090-1234-5678 なら 1234。DB の private.phone_middle と同じ） */
 export function phoneMatches(digits: string, four: string): boolean {
-  return digits.length >= 8 && (digits.slice(-4) === four || digits.slice(-8, -4) === four);
+  return digits.length >= 8 && digits.slice(-8, -4) === four;
 }
 
 const TIME = /^([01][0-9]|2[0-3]):([0-5][0-9])$/;
@@ -40,7 +41,7 @@ export function toMinutes(t: string): number {
   return Number(m[1]) * 60 + Number(m[2]);
 }
 
-/** 時間帯の選択肢（7:00〜22:00 の 30 分刻み） */
+/** 時間帯の選択肢（10:00〜22:00 の 30 分刻み） */
 export function timeOptions(): string[] {
   const out: string[] = [];
   for (let m = toMinutes(LESSON_RULES.earliest); m <= toMinutes(LESSON_RULES.latest); m += LESSON_RULES.stepMinutes) {

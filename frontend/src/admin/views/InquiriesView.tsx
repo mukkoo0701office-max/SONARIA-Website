@@ -4,6 +4,7 @@ import Link from "next/link";
 import SwipeRow, { type SwipeAction } from "../SwipeRow";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
+import DeleteDialog from "../DeleteDialog";
 import { fmtDate } from "../i18n";
 import { caseStatuses } from "../repository";
 import type { Tone } from "../theme";
@@ -34,6 +35,8 @@ type Row = {
   isTest: boolean;
   /** フォームの案件だけ（状態・未読・未返信の絞り込みに使う） */
   inquiry?: Inquiry;
+  /** 予約申請・生徒の ID（削除に使う） */
+  lessonId?: string;
 };
 type Sort = "turn" | "receivedAt" | "updatedAt" | "dueDate" | "scheduledAt";
 const boxes: InquiryBox[] = ["active", "archive", "trash"];
@@ -57,8 +60,10 @@ function readQuery() {
 
 export default function InquiriesView() {
   const { t, locale, repo } = useAdmin();
-  // 選んでまとめて整理（ゴミ箱・アーカイブ・元に戻す・完全に削除）。対象はフォームの案件だけ
+  // 選んでまとめて整理（削除・アーカイブ・元に戻す・完全に削除）。選択は行のキー（inq-… / req-… / stu-…）
+  // 2026-12-01: 予約申請・生徒登録も選んで削除できる（これまで削除の方法が無かった）。削除は確認画面を 1 回だけ挟む
   const [selecting, setSelecting] = useState(false);
+  const [delRows, setDelRows] = useState<Row[] | null>(null);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ msg: string; undo?: () => Promise<void> } | null>(null);
@@ -119,13 +124,18 @@ export default function InquiriesView() {
         href: `/admin/lessons/detail/?id=${encodeURIComponent(r.id)}`,
         kind: "lesson_request",
         name: r.studentName ?? r.enteredName,
-        subject: `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
+        // 確定後は確定の日時だけ（選ばなかった希望日は出さない）
+        subject:
+          r.booking && r.booking.status !== "cancelled"
+            ? t.inquiries.confirmedAt(new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(r.booking.startsAt)))
+            : `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
         receiptNo: r.requestNo,
         turn: requestTurn(r.status, last, today),
         receivedAt: r.createdAt,
         updatedAt: r.createdAt,
         unread: false,
         isTest: !!r.isTest,
+        lessonId: r.id,
       });
     }
     for (const st of students) {
@@ -142,10 +152,11 @@ export default function InquiriesView() {
         updatedAt: st.createdAt,
         unread: false,
         isTest: !!st.isTest,
+        lessonId: st.id,
       });
     }
     return out;
-  }, [data.data, les.data, f.box, t, lc]);
+  }, [data.data, les.data, f.box, t, lc, locale]);
 
   const rows = useMemo(() => {
     const q = f.q.trim().toLowerCase();
@@ -195,9 +206,54 @@ export default function InquiriesView() {
       else next.add(id);
       return next;
     });
+  // 選んだ行（キー）→ フォームの案件の ID
+  const selectedRows = rows.filter((r) => sel.has(r.key));
+  const selectedInquiryIds = selectedRows.flatMap((r) => (r.inquiry ? [r.inquiry.id] : []));
+
+  // 削除（確認のあと）: 案件はゴミ箱へ（元に戻せる）、予約申請・生徒は削除（ソフトデリート）
+  async function deleteRows(list: Row[]) {
+    if (!repo) return;
+    let failed = 0;
+    for (const r of list) {
+      try {
+        if (r.inquiry) await repo.trashInquiry(r.inquiry.id, true);
+        else if (r.kind === "lesson_request" && r.lessonId) await repo.lessons.deleteRequest(r.lessonId);
+        else if (r.kind === "student" && r.lessonId) await repo.lessons.deleteStudent(r.lessonId);
+      } catch {
+        failed++;
+      }
+    }
+    setSel(new Set());
+    setSelecting(false);
+    setDelRows(null);
+    data.reload();
+    les.reload();
+    if (failed) throw new Error("failed");
+    // 案件だけなら「元に戻す」（ゴミ箱から戻す）。予約申請・生徒は戻せないので確認画面で止めている
+    const inquiryIds = list.flatMap((r) => (r.inquiry ? [r.inquiry.id] : []));
+    setToast({
+      msg: t.inquiries.deletedRows(list.length),
+      undo:
+        inquiryIds.length === list.length
+          ? async () => {
+              for (const id of inquiryIds) await repo.trashInquiry(id, false).catch(() => undefined);
+              data.reload();
+            }
+          : undefined,
+    });
+  }
+  // 削除の確認画面に出す、これからの確定レッスン（予約申請・生徒の分をまとめて）
+  async function impactOf(list: Row[]) {
+    if (!repo) return [];
+    const parts = await Promise.all(
+      list.map((r) => (r.kind === "lesson_request" && r.lessonId ? repo.lessons.deleteImpact("request", r.lessonId) : r.kind === "student" && r.lessonId ? repo.lessons.deleteImpact("student", r.lessonId) : Promise.resolve([]))),
+    );
+    return parts.flat().sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  }
+
   // ids を渡すと選択とは別に処理する（カードを払ったとき）
   async function bulk(action: "trash" | "archive" | "restore" | "delete", only?: string[]) {
-    const ids = only ?? [...sel];
+    const ids = only ?? selectedInquiryIds;
     if (!repo || ids.length === 0) return;
     setBusy(true);
     let ok = 0;
@@ -247,6 +303,8 @@ export default function InquiriesView() {
   // スマホのカードを払う操作。フォームの案件だけ（予約申請・生徒登録は開いて対応）。ゴミ箱の中では払えない（完全削除は確認を挟む）
   const swipeActions = (r: Row): { left?: SwipeAction; right?: SwipeAction } => {
     const id = r.inquiry?.id;
+    // 予約申請・生徒登録: 左へ払うと削除の確認画面
+    if (!id && r.lessonId && !busy && f.box !== "trash") return { left: { label: t.del.button, tone: "danger", run: () => setDelRows([r]) } };
     if (!id || busy || f.box === "trash") return {};
     const trash: SwipeAction = { label: t.inquiries.bulkTrash, tone: "danger", run: () => void bulk("trash", [id]) };
     if (f.box === "archive") return { left: trash, right: { label: t.inquiries.swipeUnarchive, tone: "navy", run: () => void bulk("restore", [id]) } };
@@ -411,16 +469,15 @@ export default function InquiriesView() {
             {rows.map((i) => (
               <li key={i.key}>
                 {selecting ? (
-                  // 選択中: カードを押すと選ぶ（開かない）。フォームの案件以外は選べない
+                  // 選択中: カードを押すと選ぶ（開かない）。予約申請・生徒登録も選べる（削除）
                   <button
                     type="button"
-                    disabled={!i.inquiry}
-                    aria-pressed={i.inquiry ? sel.has(i.inquiry.id) : undefined}
-                    onClick={() => i.inquiry && toggle(i.inquiry.id)}
-                    className={`flex w-full items-start gap-3 rounded-card border bg-card px-4 py-3 text-left disabled:opacity-40 ${i.inquiry && sel.has(i.inquiry.id) ? "border-navy ring-2 ring-navy" : "border-line"}`}
+                    aria-pressed={sel.has(i.key)}
+                    onClick={() => toggle(i.key)}
+                    className={`flex w-full items-start gap-3 rounded-card border bg-card px-4 py-3 text-left ${sel.has(i.key) ? "border-navy ring-2 ring-navy" : "border-line"}`}
                   >
-                    <span aria-hidden="true" className={`mt-1 grid h-6 w-6 flex-none place-items-center rounded-full border-2 ${i.inquiry && sel.has(i.inquiry.id) ? "border-navy bg-navy text-white" : "border-line"}`}>
-                      {i.inquiry && sel.has(i.inquiry.id) ? "✓" : ""}
+                    <span aria-hidden="true" className={`mt-1 grid h-6 w-6 flex-none place-items-center rounded-full border-2 ${sel.has(i.key) ? "border-navy bg-navy text-white" : "border-line"}`}>
+                      {sel.has(i.key) ? "✓" : ""}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[17px] font-semibold">{i.name}</span>
@@ -472,15 +529,15 @@ export default function InquiriesView() {
             </>
           ) : (
             <>
-              <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("trash")} className={`${buttonPrimary} disabled:opacity-50`}>
-                {t.inquiries.bulkTrash}
+              <button type="button" disabled={busy || sel.size === 0} onClick={() => setDelRows(selectedRows)} className={`${buttonDanger} disabled:opacity-50`}>
+                {t.del.button}
               </button>
               {f.box === "active" ? (
-                <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("archive")} className={buttonSecondary}>
+                <button type="button" disabled={busy || selectedInquiryIds.length === 0} onClick={() => bulk("archive")} className={`${buttonSecondary} disabled:opacity-50`}>
                   {t.inquiries.bulkArchive}
                 </button>
               ) : (
-                <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("restore")} className={buttonSecondary}>
+                <button type="button" disabled={busy || selectedInquiryIds.length === 0} onClick={() => bulk("restore")} className={`${buttonSecondary} disabled:opacity-50`}>
                   {t.inquiries.bulkRestore}
                 </button>
               )}
@@ -509,8 +566,17 @@ export default function InquiriesView() {
         </div>
       )}
 
+      {/* 削除の確認（氏名・案件名と、取り消されるこれからの確定レッスン） */}
+      <DeleteDialog
+        open={!!delRows}
+        names={(delRows ?? []).map((r) => `${r.name}（${kindLabel(r.kind)}${r.receiptNo ? `・${r.receiptNo}` : ""}）`)}
+        loadImpact={() => impactOf(delRows ?? [])}
+        showKept={(delRows ?? []).some((r) => !r.inquiry)}
+        onClose={() => setDelRows(null)}
+        onConfirm={() => deleteRows(delRows ?? [])}
+      />
       <Modal open={confirmDel} title={t.inquiries.bulkDelete} onClose={() => setConfirmDel(false)}>
-        <p className="text-[14px]">{t.inquiries.bulkDeleteConfirm(sel.size)}</p>
+        <p className="text-[14px]">{t.inquiries.bulkDeleteConfirm(selectedInquiryIds.length)}</p>
         <div className="mt-4 flex flex-wrap justify-end gap-2">
           <button type="button" className={buttonSecondary} onClick={() => setConfirmDel(false)}>
             {t.common.cancel}
