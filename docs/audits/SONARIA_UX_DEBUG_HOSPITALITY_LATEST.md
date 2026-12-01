@@ -1,12 +1,21 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 03:20 JST
+ > 監査日時：2026-12-02 04:18 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：`005fd5069a` → `main` は28コミット。前回02:23から **0コミット**（GitHub compare確認）。**新規の問題なし**。
+ > 差分：`005fd5069a` → `main` は34コミット（前回28から+6）。最新mainのHEAD `02ff33ea8a64`。新規UX問題1件（BUS-001）。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
-## 今回の最優先5件（前回から継続）
+## 今回の最優先5件（新規1・継続4）
+
+### BUS-001｜高・新規・コード確認｜Web/DXの「お問い合わせ」が準備中ページへ遷移し相談できない
+- 対象：`frontend/src/components/business/BusinessPage.tsx` の `ConsultSection`、`frontend/src/data/business.ts` の `consult`、`frontend/src/app/[locale]/contact/page.tsx`。
+- 根拠：`ConsultSection` は `localizedPath(locale, pagePaths.contact)` に「お問い合わせ」ボタンを配置する。一方、`contact/page.tsx` は `PlaceholderPage` のみを返し、フォームがない。新しいWeb/DX紹介ページのコミット `b53a5da` で新規導線が追加された。問い合わせフォームが実際に存在しないことはコードで確認済み。公開環境での操作は未検証。
+- 再現手順：`/ja/business/web/` または `/ja/business/dx/` の「お問い合わせ」を押し `/ja/contact/` に移動。フォームがないことを確認（コード上は再現が見込まれる。実機未確認）。英語ページも同様。
+- 影響：開発中商品の相談を受け付けると説明しながら、利用者が相談を送信できず離脱する。誤った期待と信頼低下。
+- Claude修正指示：本番で利用可能な一般相談窓口をまず確認。既存の安全な受付があればそこに接続し、なければ「準備中」であることを紹介ページ内に明示し、機能する窓口の実装・検証後にCTAを有効化する。未完成商品の購入・契約受付は追加しない。日英双方、モバイル・キーボード・送信失敗時をテスト。
+- 文面：改善前「導入や開発についてのご相談は、お問い合わせページからお寄せください。」「お問い合わせ」→改善後（受付未整備の場合）「Web・業務DX事業のご相談窓口は現在準備中です。受付開始までお待ちください。」（無効なボタンは表示しない）。
+
 
 ### OPS-001｜最優先・継続（監査文書で報告／現時点の本番状態は未検証）｜管理機能とDBのデプロイ不整合
 - 対象：`docs/audits/PHASE0_AUDIT_20261201.md` P0-1、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`
@@ -40,7 +49,7 @@
 - Claude指示：busy・catch・成功時のみreload。可逆操作の余計な確認ダイアログは追加しない。
 - 文面：改善前「失敗時の案内なし」→改善後「変更できませんでした。もう一度お試しください。」
 
-### UX-002｜高・継続・コード確認｜実施済み登録の二重押下・失敗
+### UX-002｜高・継続・コード確認｜実施済み登録の二重押下・失敗（今回の上位5件から継続監視へ移動）
 - 対象：`frontend/src/admin/lessons/LessonActionSheet.tsx`、`StudentDetailView.tsx` の実施済みボタン
 - 根拠：双方で `repo!.lessons.markHeld(...)` を直接awaitし、busy/catchがない。
 - 再現・検証：過去の予約を通信遅延中に連打／通信断で実施済みにする。
@@ -49,6 +58,8 @@
 - 文面：改善前「失敗時の案内なし」→改善後「実施済みにできませんでした。もう一度お試しください。」
 
 ## 継続監視（上位5件以外、未解決を維持）
+
+- **UX-002｜高・継続** 実施済み登録の連打・失敗表示不足は上記の詳細を維持し、修正確認まで未解決。
 
 - **UX-003｜中・要検証** 領収書発行キーのサーバー側冪等性、通信断・再読み込み後の二重発行を統合テスト。対象：`ReceiptPanel.tsx` と発行API。改善文面「発行状況を確認しています。再度発行する前に領収書一覧をご確認ください。」
 - **UX-004｜中・継続** 領収書の `issuer_missing` 以外が汎用エラー。入力保持・発行状況不明時の一覧確認を案内。改善文面「発行を完了できませんでした。入力内容は保持されています。領収書一覧をご確認ください。」
@@ -121,6 +132,16 @@
 - **未検証**：公開・プレビューのスマホ/PC実画面、Stripe、メール、Apple CalDAV、添付アップロード、実DB、アクセシビリティ実測。実際の表示不良・運用障害は断定しない。
 - **Claude向け優先順**：①本番migration適用状況を安全に照合、②講師・生徒・実施済み登録に共通busy/try-catch/finally・role=alert・入力保持を導入、③通信断・連打・冪等性の回帰テストを追加。文面例：改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」
 - **状態**：OPS-001 要検証・継続、UX-007/006/001/002 継続。解消確認なし。監査ファイル以外の変更なし。
+
+## 今回の追加確認（2026-12-02 04:18 JST）
+
+- **差分確認済み**：GitHub compare `005fd5069a...main` は34コミット（前回28から+6）。最新main `02ff33ea8a64` はPR #97のWeb/DX事業紹介ページ追加を含む。変更ファイルに `frontend/src/components/business/BusinessPage.tsx`、`frontend/src/data/business.ts`、`frontend/src/lib/localeAvailability.ts`、フッター・プロフィール・辞書を確認。
+- **新規BUS-001（高）**：事業紹介の「お問い合わせ」CTAが `/contact/` に進むが、`contact/page.tsx` は準備中の `PlaceholderPage`。相談を実際には送信できない。コード確認済み。改善前後・再現・影響・Claude指示はBUS-001参照。
+- **良い変更（コード確認）**：商品3件は開発中と明記され、`isPurchasable` はfalse固定。Web/DXの入口はプロフィールとフッターに限定。日英以外のページは英語に誘導する設計。購入導線を設けない仕様に整合。ただし実画面とビルドテスト結果は未検証。
+- **継続**：OPS-001（本番migration要検証）、UX-007（ふりがな保存）、UX-006（講師状態変更）、UX-001（生徒状態変更）。UX-002（実施済み登録）は未解決のまま継続監視に移動。既存の対象ファイル・再現・影響・改善文面・修正指示は保持。
+- **未検証**：公開GitHub Pages `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/business/web/` は閲覧ツールから取得できなかった。iPhone/PC実操作、アクセシビリティ実測、最新Actions、本番DB、Stripe、メール、Appleカレンダーも未検証。表示障害を断定しない。
+- **仕様矛盾継続**：添付維持と撤廃希望、電話中4桁の失敗回数無制限、通貨・支払期限・通知等は継続監視。未承認の仕様を勝手に採用しない。
+- **保存**：本監査ファイルのみ更新。本体コード、main、PRマージ、本番環境には手を加えない。
 
 ## 次回監査・保存
 1. 最新mainと前回監査の差分、正本仕様、コード、アクセス可能な画面を確認する。
