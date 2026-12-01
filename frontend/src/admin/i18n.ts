@@ -491,6 +491,8 @@ const ja = {
     noEvents: "予定はありません",
     overlap: "時間が重なっています",
     legend: "凡例",
+    groups: { lesson: "レッスン", wish: "レッスンの希望（未確定）", work: "依頼の予定（演奏・録音）", deadline: "締切（納品・支払い）", other: "その他" },
+    dayEvents: (n: number) => (n ? `予定 ${n} 件` : "予定なし"),
   },
   pdf: {
     title: "PDF 保護・ダウンロード管理",
@@ -1259,6 +1261,8 @@ const en: AdminCopy = {
     noEvents: "No events",
     overlap: "Overlaps another event",
     legend: "Legend",
+    groups: { lesson: "Lesson", wish: "Lesson request (not confirmed)", work: "Booked work (performance, recording)", deadline: "Deadline (delivery, payment)", other: "Other" },
+    dayEvents: (n: number) => (n ? `${n} event${n === 1 ? "" : "s"}` : "No events"),
   },
   pdf: {
     title: "PDF protection & downloads",

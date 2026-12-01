@@ -5,12 +5,11 @@ import { useEffect, useState } from "react";
 import ConfirmSheet from "../lessons/ConfirmSheet";
 import type { CalendarSyncStatus } from "../lessons/types";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { calendarColor } from "../theme";
-import type { CalendarEvent, CalendarEventKind } from "../types";
+import { calendarGroupColor, calendarGroupOf, calendarGroups } from "../theme";
+import type { CalendarEvent } from "../types";
 import { adminRoutes, Badge, buttonSecondary, Card, daysUntil, LoadState, PageTitle, Segmented, useHorizontalSwipe } from "../ui";
 
 type View = "month" | "week" | "day";
-const kinds: CalendarEventKind[] = ["performance", "lesson", "recording", "delivery_due", "payment_due", "other"];
 const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const startOfWeek = (d: Date) => {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -33,6 +32,8 @@ export default function CalendarView() {
   const [view, setView] = useState<View>("month");
   const [cursor, setCursor] = useState(() => new Date());
   const [sheet, setSheet] = useState<{ requestId: string; day?: string } | null>(null);
+  // スマホの月表示: 選んだ日（その日の予定をマス目の下に出す）
+  const [selDay, setSelDay] = useState(() => dayKey(new Date()));
   const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
@@ -46,7 +47,12 @@ export default function CalendarView() {
   function move(dir: -1 | 1, swiped = false) {
     setSlide(swiped ? dir : 0);
     const d = new Date(cursor);
-    if (view === "month") d.setMonth(d.getMonth() + dir, 1);
+    if (view === "month") {
+      d.setMonth(d.getMonth() + dir, 1);
+      // 月を移ったら、その月の今日（無ければ 1 日）を選ぶ
+      const now = new Date();
+      setSelDay(dayKey(now.getFullYear() === d.getFullYear() && now.getMonth() === d.getMonth() ? now : d));
+    }
     else d.setDate(d.getDate() + (view === "week" ? 7 : 1) * dir);
     setCursor(d);
   }
@@ -69,8 +75,10 @@ export default function CalendarView() {
     const over = isOverdue(e);
     const clash = overlaps(e, events);
     const inner = (
-      <span className={`flex items-start gap-1.5 rounded-[6px] border px-1.5 py-1 text-left text-[12px] leading-tight ${over ? "border-[#dc3c3d] bg-[#fdeeee]" : "border-line bg-card"} ${e.done ? "opacity-60" : ""}`}>
-        <span aria-hidden="true" className="mt-1 inline-block h-2 w-2 flex-none rounded-full" style={{ background: calendarColor[e.kind] }} />
+      <span
+        className={`flex items-start gap-1.5 rounded-[6px] border border-l-[4px] px-1.5 py-1 text-left text-[12px] leading-tight ${over ? "border-[#dc3c3d] bg-[#fdeeee]" : e.kind === "lesson_wish" ? "border-dashed border-[#9aa4b2] bg-card text-muted" : "border-line bg-card"} ${e.done ? "opacity-60" : ""}`}
+        style={{ borderLeftColor: over ? undefined : calendarGroupColor[calendarGroupOf[e.kind]], borderLeftStyle: "solid" }}
+      >
         <span className="min-w-0">
           {!e.allDay && <span className="mr-1 tabular-nums text-muted">{time(e.start)}</span>}
           <span className={compact ? "line-clamp-2" : ""}>{e.title}</span>
@@ -143,21 +151,64 @@ export default function CalendarView() {
             })}
           </div>
         </div>
-        {/* スマホ: 予定のある日の一覧 */}
-        <ul className="grid gap-3 md:hidden">
-          {cells
-            .filter((c) => c.getMonth() === cursor.getMonth() && eventsOn(dayKey(c)).length > 0)
-            .map((c) => (
-              <li key={dayKey(c)}>
-                <p className={`mb-1 text-[13px] font-semibold ${dayKey(c) === todayKey ? "text-navy" : ""}`}>{new Intl.DateTimeFormat(loc, { month: "short", day: "numeric", weekday: "short" }).format(c)}</p>
-                <div className="grid gap-1">
-                  {eventsOn(dayKey(c)).map((e) => (
-                    <EventChip key={e.id} e={e} />
-                  ))}
-                </div>
-              </li>
+        {/* スマホ: 月のマス目（日付と予定の色の点）。日を押すと、その日の予定を下に出す（iPhone のカレンダーと同じ） */}
+        <div className="md:hidden">
+          <div className="grid grid-cols-7 text-center text-[11px] text-muted">
+            {weekdays.map((w) => (
+              <div key={w} className="py-1">
+                {w}
+              </div>
             ))}
-        </ul>
+          </div>
+          <div className="grid grid-cols-7 gap-y-0.5">
+            {cells.map((c) => {
+              const key = dayKey(c);
+              const list = eventsOn(key);
+              const inMonth = c.getMonth() === cursor.getMonth();
+              const sel = key === selDay;
+              const groups = [...new Set(list.map((e) => calendarGroupOf[e.kind]))].slice(0, 3);
+              const over = list.some(isOverdue);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={sel}
+                  aria-label={`${new Intl.DateTimeFormat(loc, { month: "long", day: "numeric", weekday: "short" }).format(c)}・${t.calendar.dayEvents(list.length)}`}
+                  onClick={() => {
+                    setSelDay(key);
+                    if (!inMonth) setCursor(new Date(c.getFullYear(), c.getMonth(), 1));
+                  }}
+                  className="flex h-12 flex-col items-center justify-start gap-1 rounded-control pt-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+                >
+                  <span
+                    className={`grid h-7 w-7 place-items-center rounded-full text-[14px] tabular-nums ${sel ? "bg-navy font-bold text-white" : key === todayKey ? "font-bold text-navy ring-1 ring-navy" : inMonth ? "text-ink" : "text-muted"}`}
+                  >
+                    {c.getDate()}
+                  </span>
+                  <span aria-hidden="true" className="flex h-1.5 gap-0.5">
+                    {groups.map((g) => (
+                      <span key={g} className={`h-1.5 w-1.5 rounded-full ${g === "wish" ? "border border-navy bg-card" : ""}`} style={g === "wish" ? undefined : { background: over && g === "deadline" ? "#dc3c3d" : calendarGroupColor[g] }} />
+                    ))}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-3 border-t border-line pt-3">
+            <p className={`mb-2 text-[14px] font-semibold ${selDay === todayKey ? "text-navy" : ""}`}>
+              {new Intl.DateTimeFormat(loc, { month: "long", day: "numeric", weekday: "short" }).format(new Date(`${selDay}T00:00:00`))}
+            </p>
+            {eventsOn(selDay).length === 0 ? (
+              <p className="py-2 text-[13px] text-muted">{t.calendar.noEvents}</p>
+            ) : (
+              <div className="grid gap-1.5">
+                {eventsOn(selDay).map((e) => (
+                  <EventChip key={e.id} e={e} />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       </>
     );
   } else if (view === "week") {
@@ -204,7 +255,7 @@ export default function CalendarView() {
             <button type="button" onClick={() => move(-1)} className={buttonSecondary} aria-label={t.calendar.prev}>
               ←
             </button>
-            <button type="button" onClick={() => setCursor(new Date())} className={buttonSecondary}>
+            <button type="button" onClick={() => { setCursor(new Date()); setSelDay(dayKey(new Date())); }} className={buttonSecondary}>
               {t.calendar.today}
             </button>
             <button type="button" onClick={() => move(1)} className={buttonSecondary} aria-label={t.calendar.next}>
@@ -223,10 +274,10 @@ export default function CalendarView() {
           </div>
         </LoadState>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-[12px] text-muted" aria-label={t.calendar.legend}>
-          {kinds.map((k) => (
-            <li key={k} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: calendarColor[k] }} />
-              {t.calendarKind[k]}
+          {calendarGroups.map((g) => (
+            <li key={g} className="flex items-center gap-1.5">
+              <span aria-hidden="true" className={`inline-block h-3 w-1 rounded-full ${g === "wish" ? "border border-dashed border-navy" : ""}`} style={g === "wish" ? undefined : { background: calendarGroupColor[g] }} />
+              {t.calendar.groups[g]}
             </li>
           ))}
           <li>

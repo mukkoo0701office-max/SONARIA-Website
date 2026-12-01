@@ -282,6 +282,18 @@ for (const [vp, viewport] of Object.entries(viewports)) {
 
   // カレンダー: 週・日に切り替え
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  // 凡例は 4 つのまとまり（レッスン・希望・依頼の予定・締切）
+  check(`${vp}: calendar legend has 4 color groups`, (await page.locator('ul[aria-label="凡例"] li').count()) === 6, String(await page.locator('ul[aria-label="凡例"] li').count()));
+  if (vp === "mobile") {
+    // スマホでも月のマス目。日を押すとその日の予定が下に出る
+    const cellsN = await page.locator('[data-swipe="calendar"] button[aria-pressed][aria-label*="予定"]').count();
+    const withEvent = page.locator('[data-swipe="calendar"] button[aria-pressed][aria-label*="予定 "]').first();
+    const hasEvent = (await withEvent.count()) > 0;
+    if (hasEvent) await withEvent.click();
+    await page.waitForTimeout(200);
+    check(`${vp}: month grid shows on mobile and a day lists its events`, cellsN >= 35 && (!hasEvent || (await page.locator('[data-swipe="calendar"] button[aria-pressed="true"]').count()) === 1), `cells=${cellsN}`);
+    await shot(page, `${vp}-calendar-month`, false);
+  }
   await page.locator('button[aria-pressed]', { hasText: "週" }).click();
   await shot(page, `${vp}-calendar-week`);
   if (vp === "mobile") {
