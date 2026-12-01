@@ -289,7 +289,7 @@ export function CountBadge({ n, className = "" }: { n: number; className?: strin
   const { t } = useAdmin();
   if (!n) return null;
   return (
-    <span className={`inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${className}`}>
+    <span className={`relative inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${className}`}>
       <span aria-hidden="true">{n > 99 ? "99+" : n}</span>
       <span className="sr-only">{t.badgeCount(n)}</span>
     </span>

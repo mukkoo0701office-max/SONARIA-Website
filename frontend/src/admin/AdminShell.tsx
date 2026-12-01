@@ -58,7 +58,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     const n = countOf(sec);
     if (!n) return null;
     return (
-      <span className={`inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${cls}`}>
+      <span className={`${cls.includes("absolute") ? "" : "relative "}inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${cls}`}>
         <span aria-hidden="true">{badgeText(n)}</span>
         <span className="sr-only">{t.badgeCount(n)}</span>
       </span>
