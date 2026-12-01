@@ -71,6 +71,7 @@ export type RequestDetail = {
 export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[] };
 
 export type MailPreview = { to: string; subject: string; body: string; mailReady: boolean };
+export type CalendarSyncStatus = { configured: boolean; calendar?: string; synced: number; failed: number; counts?: Record<string, number>; lastError?: string | null };
 export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "manual"; error?: string } | null; booking?: { starts_at: string; ends_at: string } };
 
 export interface LessonRepo {
@@ -87,6 +88,8 @@ export interface LessonRepo {
   preview(requestId: string, kind: "confirm" | "reschedule" | "message" | "cancel", opts: { day?: string; start?: string; message?: string }): Promise<MailPreview>;
   respond(action: "confirm" | "reschedule" | "message" | "cancel", requestId: string, requestKey: string, opts: { day?: string; start?: string; message?: string; subject?: string; body?: string }): Promise<RespondResult>;
   resendMail(notificationId: string): Promise<RespondResult>;
+  /** Apple カレンダー連携の状態（同期してから数える） */
+  calendarStatus(): Promise<CalendarSyncStatus>;
   /** メールアプリで送ったと記録する（送信元が未設定の間） */
   markMailSent(notificationId: string): Promise<void>;
   markHeld(requestId: string): Promise<void>;

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ConfirmSheet from "../lessons/ConfirmSheet";
+import type { CalendarSyncStatus } from "../lessons/types";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { calendarColor } from "../theme";
 import type { CalendarEvent, CalendarEventKind } from "../types";
@@ -228,7 +229,50 @@ export default function CalendarView() {
           <li>⚠ {t.calendar.overlap}</li>
         </ul>
       </Card>
+      <AppleSyncCard />
       {sheet && <ConfirmSheet requestId={sheet.requestId} initialDay={sheet.day} onClose={() => setSheet(null)} onDone={() => data.reload()} />}
     </>
+  );
+}
+
+// Apple カレンダー連携の状態（開いたときに同期して数える）
+function AppleSyncCard() {
+  const { t, repo } = useAdmin();
+  const [st, setSt] = useState<CalendarSyncStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const load = async () => {
+    if (!repo) return;
+    setBusy(true);
+    try {
+      setSt(await repo.lessons.calendarStatus());
+    } catch {
+      setSt(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+  useEffect(() => {
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repo]);
+  return (
+    <Card title={t.calendar.appleTitle}>
+      <div className="grid gap-2 text-[13px]">
+        {!st ? (
+          <p className="text-muted">—</p>
+        ) : !st.configured ? (
+          <p className="text-muted">{t.calendar.appleOff}</p>
+        ) : (
+          <>
+            <p className="font-semibold">{t.calendar.appleOn(st.calendar ?? "SONARIA レッスン")}</p>
+            <p className="tabular-nums">{t.calendar.appleCounts(st.counts?.pending ?? 0, st.counts?.error ?? 0)}</p>
+            {st.lastError && <p className="text-[#8a1c1c]">{t.calendar.appleError(st.lastError)}</p>}
+          </>
+        )}
+        <button type="button" disabled={busy} onClick={load} className={`${buttonSecondary} justify-self-start`}>
+          {t.calendar.appleSync}
+        </button>
+      </div>
+    </Card>
   );
 }

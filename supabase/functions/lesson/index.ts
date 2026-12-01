@@ -5,6 +5,7 @@
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
+import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID } from "../_shared/validate.ts";
 import { TEST_MAX_PER_HOUR, testMode } from "../_shared/testToken.ts";
 import { checkCandidates, INSTRUMENTS, LESSON_RULES, nameKey, phoneDigits, todayInTokyo } from "../_shared/lesson.ts";
@@ -104,6 +105,8 @@ Deno.serve(async (req) => {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         const q = (await sql`select id, request_no, student_id from public.lesson_requests where idempotency_key = ${key}::uuid`)[0] as { id: string; request_no: string; student_id: string | null } | undefined;
         await dispatchAdminNotifications(sql as never);
+        // 【希望】の予定を Apple カレンダーへ（未設定なら何もしない）
+        await syncCalendar(sql as never).catch(() => undefined);
         if (testing && q) return json(200, { status: "accepted", test: { requestId: q.id, requestNo: q.request_no, matched: q.student_id !== null, adminUrl: `${siteUrl}/admin/lessons/detail/?id=${q.id}` } }, origin);
       }
       // 照合できたかどうかにかかわらず同じ応答

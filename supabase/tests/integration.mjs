@@ -992,6 +992,26 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql("select count(*) from private.settings where key in ('bank_account', 'bank_transfer_info')"), "0");
   });
 
+  await check("Apple カレンダー: 中身が変わると同期し直し、行が消えると iCloud の予定を消す記録が残る（未設定なら同期しない）", async () => {
+    const id = psql("select id from public.calendar_events order by updated_at desc limit 1");
+    assert.ok(id, "予定がある");
+    psql(`update public.calendar_events set sync_status = 'synced', remote_href = '/cal/test-1.ics', attempts = 3 where id = '${id}'`);
+    // 同期の結果だけの更新では、同期待ちに戻らない
+    assert.equal(psql(`select sync_status from public.calendar_events where id = '${id}'`), "synced");
+    psql(`update public.calendar_events set summary = summary || '（変更）' where id = '${id}'`);
+    assert.equal(psql(`select sync_status || ':' || attempts from public.calendar_events where id = '${id}'`), "pending:0");
+    // 取り出すと試行回数が増える（同時に動いても二重にしない）
+    assert.ok(psql("select count(*) from private.claim_calendar_sync(50)") !== "0");
+    psql(`delete from public.calendar_events where id = '${id}'`);
+    assert.equal(psql("select count(*) from private.calendar_tombstones where remote_href = '/cal/test-1.ics'"), "1");
+    // 管理人の「送り直し」で呼ばれても、未設定なら何もしない（同期したことにしない）
+    const r = await fetch(`${API_URL}/functions/v1/lesson-admin`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, Authorization: `Bearer ${await signIn("admin@example.com", "admin-pass-123456")}` }, body: JSON.stringify({ action: "calendar_status" }) });
+    const j = await r.json();
+    assert.equal(r.status, 200, JSON.stringify(j));
+    assert.equal(j.configured, false);
+    assert.equal(psql("select count(*) from private.calendar_tombstones where remote_href = '/cal/test-1.ics'"), "1");
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

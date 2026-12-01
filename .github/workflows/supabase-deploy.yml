@@ -35,6 +35,10 @@ jobs:
       ADMIN_NOTIFY_EMAIL: ${{ secrets.ADMIN_NOTIFY_EMAIL }}
       # テスト送信の合言葉（Claude が GitHub Actions から送るテストに「テスト」の印を付ける）
       TEST_SUBMIT_TOKEN: ${{ secrets.TEST_SUBMIT_TOKEN }}
+      # Apple カレンダー（iCloud CalDAV）: Apple ID と App 用パスワード。カレンダー名は省略可（既定「SONARIA レッスン」）
+      APPLE_CALDAV_USER: ${{ secrets.APPLE_CALDAV_USER }}
+      APPLE_CALDAV_PASSWORD: ${{ secrets.APPLE_CALDAV_PASSWORD }}
+      APPLE_CALDAV_CALENDAR: ${{ vars.APPLE_CALDAV_CALENDAR }}
       # 生徒へのメールの送信元（例: SONARIA <lesson@認証済みのドメイン>）。公開してよい値なので Variables
       LESSON_MAIL_FROM: ${{ vars.LESSON_MAIL_FROM }}
       # 任意: カード決済（Stripe）。テストの鍵（sk_test_…）だけを使う。本番の鍵は関数が拒否する（運営者の承認後に STRIPE_ALLOW_LIVE で解除）
@@ -83,6 +87,13 @@ jobs:
         run: |
           Y=""; supabase secrets set --help 2>&1 | grep -q -- '--yes' && Y=--yes
           supabase secrets set --project-ref "$PROJECT_REF" $Y "ALLOWED_ORIGINS=$ALLOWED_ORIGINS" "RATE_LIMIT_PER_HOUR=10"
+          if [ -n "$APPLE_CALDAV_USER" ] && [ -n "$APPLE_CALDAV_PASSWORD" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "APPLE_CALDAV_USER=$APPLE_CALDAV_USER" "APPLE_CALDAV_PASSWORD=$APPLE_CALDAV_PASSWORD"
+            if [ -n "$APPLE_CALDAV_CALENDAR" ]; then supabase secrets set --project-ref "$PROJECT_REF" $Y "APPLE_CALDAV_CALENDAR=$APPLE_CALDAV_CALENDAR"; fi
+            echo "Apple カレンダー連携: 設定しました"
+          else
+            echo "::notice::Apple カレンダー連携（Secrets の APPLE_CALDAV_USER・APPLE_CALDAV_PASSWORD）が未登録です。予定は SONARIA の中だけに記録されます"
+          fi
           if [ -n "$TEST_SUBMIT_TOKEN" ]; then
             if [ ${#TEST_SUBMIT_TOKEN} -lt 24 ]; then echo "TEST_SUBMIT_TOKEN は 24 文字以上にしてください"; exit 1; fi
             supabase secrets set --project-ref "$PROJECT_REF" $Y "TEST_SUBMIT_TOKEN=$TEST_SUBMIT_TOKEN"
