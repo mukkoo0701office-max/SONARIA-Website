@@ -1,8 +1,8 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 07:15 JST
+ > 監査日時：2026-12-02 08:23 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：前回06:16のmain HEAD `fcfd6b804c1b` と現mainは同一（0コミット）。新規の問題なし。BUS-001コード上解消維持、OPS-002は本番要検証。
+ > 差分：前回07:15のmain HEAD `fcfd6b804c1b` と現mainは同一（直接compareで0コミット）。新規の問題なし。BUS-001コード上解消維持、OPS-002は本番要検証。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
@@ -194,3 +194,21 @@
 - **確認済み**：最新main、CLAUDE.md、ADMIN_UX_PLAN.md、ContactForm、TeachersView、StudentDetailView、contact migrationの内容とSHA、前回監査文書。**未検証**：公開/プレビュー画面の操作・スマホ/PC実機、Stripe、Apple CalDAV、メール、本番Supabase、最新Actionsデプロイ（GitHub APIのworkflow runs取得はコネクタで400エラー）。
 - **実装上の留意点**：`ContactForm.handleSubmit` は `await submitContact(payload())` に局所的catchがない。submitContact内部の例外捕捉を別途調査し、ネットワーク例外が外へ漏れないことをテスト。現時点で新規の確定不具合とはしない。
 - 本体コード、main、PRのマージ、本番環境は変更しない。保存対象はこの監査ファイルのみ。
+
+
+## 今回の追加確認（2026-12-02 08:23 JST）
+
+**新規の問題なし。** 前回07:15のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と最新mainをGitHub compareで直接比較し、status=identical、ahead_by=0、変更ファイル0を確認。従来の「基準コミットからの累計」と異なり、今回は前回HEADとの直接比較である。
+
+### 優先5件（新規0・継続5）
+1. **OPS-001｜最優先・継続／本番要検証**：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`。過去の監査がDB未反映を報告。現在の本番DB適用履歴は未取得。検証はActions成功SHAとmigration履歴の照合、ステージングでのふりがな・削除・予約重複拒否。影響は管理操作失敗。Claudeは本番を変更せずデプロイ状況を照合する。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」
+2. **OPS-002｜高・継続／本番要検証**：`frontend/src/app/[locale]/contact/page.tsx` と問い合わせ受付用migration・Edge Function。コード上は `ContactForm` を描画することを再確認したが、contact種別の本番DB反映・送信成功は未検証。再現・検証はステージングでWeb/DXから問い合わせを送信し、案件登録と失敗時表示を照合。影響は相談機会の損失。Claudeはフロント・Edge Function・DB migrationのバージョン整合を確認。改善前「送信に失敗した理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+3. **UX-007｜高・継続／コード確認**：`frontend/src/admin/lessons/StudentDetailView.tsx`。ふりがな保存は `await repo!.lessons.setStudentKana(...)` の直接呼出しでbusy/catchなし。通信遮断時の保存失敗、遅延時の連打を検証。予約照合失敗の恐れ。Claudeはbusy・try/catch/finally・入力保持・role=alert・成功時のみ再取得を追加。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続／コード確認**：`frontend/src/admin/views/TeachersView.tsx`。 `act()` は `await repo.setTeacherStatus(...)` を直接実行しbusy/catchなし。通信遮断で承認・公開操作を試し、メモ保持と連打を確認。公開状態の誤認リスク。Claudeは共通busy・エラー表示・成功時のみreloadと失敗テストを追加。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続／コード確認**：`frontend/src/admin/lessons/StudentDetailView.tsx`。生徒のアーカイブ・再有効化・却下の直接awaitにbusy/catchなし。通信遮断・連打で状態不一致を検証。Claudeはbusy・catch・成功時のみreloadを共通化し、可逆操作への不要な確認を追加しない。改善前「失敗時の案内なし」→改善後「変更できませんでした。もう一度お試しください。」
+
+### その他の確認と限界
+- **コード上解消維持**：旧BUS-001の問い合わせ導線は `contact/page.tsx` が `ContactForm` を表示。公開環境の送信動作は未検証。
+- **継続監視**：UX-002の実施済み登録連打、領収書冪等性、氏名＋電話中4桁照合の総当たり耐性、添付仕様の相違、料金・納期・円/USD・6言語・通知・メール・Apple CalDAV・テスト不足。特に `LESSON_BOOKING_DESIGN.md` は照合失敗の回数制限なしを明記し、`ADMIN_UX_PLAN.md` は添付維持を記載。仕様の無断変更はしない。
+- **実画面未検証**：GitHub Pages日本語トップへのアクセスを試みたが閲覧ツールで取得できなかった。スマホ/PC実操作・アクセシビリティ実測、本番Supabase、Stripe、メール、Appleカレンダーは未検証。確認できない動作を不具合確定としない。
+- **保存範囲**：この監査ファイルのみ。main・本体コード・PRのマージ・本番環境の変更なし。
