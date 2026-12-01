@@ -293,6 +293,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(200);
     check(`${vp}: month grid shows on mobile and a day lists its events`, cellsN >= 35 && (!hasEvent || (await page.locator('[data-swipe="calendar"] button[aria-pressed="true"]').count()) === 1), `cells=${cellsN}`);
     await shot(page, `${vp}-calendar-month`, false);
+    // 前の月の日を押すと月が移るので、今日に戻してから週の表示へ
+    await page.locator("button", { hasText: /^今日$/ }).click();
   }
   await page.locator('button[aria-pressed]', { hasText: "週" }).click();
   await shot(page, `${vp}-calendar-week`);
