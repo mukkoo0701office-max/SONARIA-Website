@@ -50,12 +50,23 @@ export default function Wheel({
     if (options.length && !options.includes(value)) onChange(options[0]);
   }, [options, value, onChange]);
 
-  // 値が外から変わったら、その時刻を真ん中へ（スクロール中の位置と同じなら動かさない）
+  // 値が外から変わったら、その時刻を真ん中へ（スクロール中の位置と同じなら動かさない）。
+  // シート（dialog）の中では、開く前は高さが 0 でスクロールできないので、表示されるまで次のフレームで試し直す
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (Math.round(el.scrollTop / ITEM) !== index) el.scrollTo({ top: index * ITEM, behavior: "auto" });
-    setTop(index * ITEM);
+    let raf = 0;
+    let tries = 0;
+    const apply = () => {
+      const el = ref.current;
+      if (!el) return;
+      if (el.clientHeight === 0 && tries++ < 30) {
+        raf = requestAnimationFrame(apply);
+        return;
+      }
+      if (Math.round(el.scrollTop / ITEM) !== index) el.scrollTo({ top: index * ITEM, behavior: "auto" });
+      setTop(index * ITEM);
+    };
+    apply();
+    return () => cancelAnimationFrame(raf);
   }, [index, options.length]);
 
   // smooth: 押したときはなめらかに。キーボードは即座に（連打しても位置と値がずれない）

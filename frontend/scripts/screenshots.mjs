@@ -494,6 +494,17 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       const r = await sheet.evaluate((el) => { const b = el.getBoundingClientRect(); return { bottom: Math.round(b.bottom), top: Math.round(b.top), width: Math.round(b.width) }; });
       check("mobile: range sheet sits at the bottom and fits the screen", r.bottom === 844 && r.top >= 0 && r.width === 390, JSON.stringify(r));
     }
+    // 開いたとき、今の値（10:00〜22:00）がそれぞれ真ん中に選ばれて見えている
+    const centered = async (sel) =>
+      page.locator(sel).evaluate((el) => {
+        const o = el.querySelector('[aria-selected="true"]');
+        if (!o) return "none";
+        const a = el.getBoundingClientRect();
+        const b = o.getBoundingClientRect();
+        return Math.abs(b.top + b.height / 2 - (a.top + a.height / 2)) <= 4 ? o.textContent : `off:${o.textContent}`;
+      });
+    await page.waitForTimeout(300);
+    check(`${vpName}: range sheet opens at the current values`, (await centered("#range-start")) === "10:00" && (await centered("#range-end")) === "22:00", `${await centered("#range-start")} / ${await centered("#range-end")}`);
     await shot(page, `${vpName}-ja-lesson-book-range-sheet`, false);
     await page.locator("#range-start").focus();
     await page.keyboard.press("ArrowDown");
