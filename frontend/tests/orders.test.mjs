@@ -8,10 +8,17 @@ import { candidateDays, endsAfter, isPast, tokyoNow, validCandidates } from "../
 
 const d = Object.fromEntries(deliveryOptions.map((o) => [o.id, o]));
 
-test("納期係数: 翌日 1.2 / 翌々日 1.1 / 3 日後以降 1.0", () => {
+test("納期係数: 48 時間以内 1.2 / 72 時間以内 1.1 / 1 週間以内 1.0（2026-12-01）", () => {
   assert.equal(applyDelivery(10000, d.nextDay), 12000);
   assert.equal(applyDelivery(10000, d.twoDays), 11000);
   assert.equal(applyDelivery(10000, d.threePlus), 10000);
+  assert.deepEqual([d.nextDay.hours, d.twoDays.hours, d.threePlus.hours], [48, 72, 168]);
+});
+
+test("料金の例: 運指のみ 3 ページ・48 時間以内 = 3,600 円／両方 2 ページ・72 時間以内 = 3,300 円", () => {
+  assert.equal(quoteBowing("fingering", 3, bowingUnitPrice, d.nextDay).total, 3600);
+  assert.equal(quoteBowing("both", 2, bowingUnitPrice, d.twoDays).total, 3300);
+  assert.equal(quoteBowing("bowing", 4, bowingUnitPrice, d.threePlus).total, 4000);
 });
 
 test("運指・運弓: 種別ごとの 1 ページ単価とセット割", () => {

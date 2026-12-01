@@ -11,13 +11,16 @@ export const services: readonly ServiceId[] = ["lesson", "bowing", "recording"];
 /** 申込フォームのパス（言語を除く） */
 export const orderPath = "/apply/";
 
-// ---- 納期係数（運指・運弓／録音で共通） ----------------------------------
-// 起算日は「作業に必要なデータが揃った日」（送信日とは異なり得る）。係数は 10 倍の整数で持ち、計算を整数で行う
+// ---- 納期と係数（運指・運弓／録音で共通。2026-12-01 運営者決定） --------------------
+// 48 時間以内 ×1.2 ／ 72 時間以内 ×1.1 ／ 1 週間以内 ×1.0。係数は 10 倍の整数で持ち、計算を整数で行う
+// 起点は「入金の確認」（作業に必要なデータが揃っていることが前提）。入金前は「入金確認後 48 時間以内」などの条件だけを伝え、
+// 確定した納品期限（日時）は入金の確認後に管理人が決めて伝える
+// ID は保存済みの申込との互換のため従来のまま（nextDay = 48 時間以内、twoDays = 72 時間以内、threePlus = 1 週間以内）
 export type DeliveryId = "nextDay" | "twoDays" | "threePlus";
-export const deliveryOptions: { id: DeliveryId; factorTenths: number; daysAfter: number }[] = [
-  { id: "nextDay", factorTenths: 12, daysAfter: 1 },
-  { id: "twoDays", factorTenths: 11, daysAfter: 2 },
-  { id: "threePlus", factorTenths: 10, daysAfter: 3 },
+export const deliveryOptions: { id: DeliveryId; factorTenths: number; hours: number }[] = [
+  { id: "nextDay", factorTenths: 12, hours: 48 },
+  { id: "twoDays", factorTenths: 11, hours: 72 },
+  { id: "threePlus", factorTenths: 10, hours: 168 },
 ];
 
 // ---- 運指・運弓付け（1 ページ単価） ----------------------------------------

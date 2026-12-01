@@ -828,9 +828,9 @@ export const de: Dictionary = {
     },
     delivery: {
       heading: "Lieferung",
-      options: { nextDay: "Am nächsten Tag", twoDays: "In 2 Tagen", threePlus: "In 3+ Tagen" },
+      options: { nextDay: "Innerhalb von 48 Stunden", twoDays: "Innerhalb von 72 Stunden", threePlus: "Innerhalb von 1 Woche" },
       factor: (x) => `×${x}`,
-      startNote: "Die Lieferfrist beginnt an dem Tag, an dem alle benötigten Materialien (Noten, Audio usw.) vorliegen; dieser kann vom Tag Ihrer Anfrage abweichen.",
+      startNote: "Die Lieferfrist beginnt, sobald wir Ihre Zahlung bestätigt haben (und alle benötigten Materialien wie Noten oder Audio vorliegen). Den genauen Liefertermin teilen wir Ihnen nach der Zahlungsbestätigung mit.",
     },
     common: {
       heading: "Ihre Angaben",

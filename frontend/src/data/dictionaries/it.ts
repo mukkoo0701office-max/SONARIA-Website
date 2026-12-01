@@ -828,9 +828,9 @@ export const it: Dictionary = {
     },
     delivery: {
       heading: "Consegna",
-      options: { nextDay: "Il giorno dopo", twoDays: "In 2 giorni", threePlus: "In 3 o più giorni" },
+      options: { nextDay: "Entro 48 ore", twoDays: "Entro 72 ore", threePlus: "Entro 1 settimana" },
       factor: (x) => `×${x}`,
-      startNote: "I tempi di consegna decorrono dal giorno in cui riceviamo tutto il materiale necessario (spartiti, audio, ecc.), che può non coincidere con il giorno della richiesta.",
+      startNote: "I tempi di consegna decorrono dalla conferma del pagamento (e dalla ricezione di tutto il materiale necessario, come spartiti o audio). La data di consegna esatta ti viene comunicata dopo la conferma del pagamento.",
     },
     common: {
       heading: "I tuoi dati",

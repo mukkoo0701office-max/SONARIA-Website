@@ -833,9 +833,9 @@ export const en: Dictionary = {
     },
     delivery: {
       heading: "Delivery",
-      options: { nextDay: "Next day", twoDays: "In 2 days", threePlus: "In 3+ days" },
+      options: { nextDay: "Within 48 hours", twoDays: "Within 72 hours", threePlus: "Within 1 week" },
       factor: (x) => `×${x}`,
-      startNote: "Delivery is counted from the day all the material we need (scores, audio, etc.) has arrived, which may differ from the day you submit.",
+      startNote: "Delivery time starts once we confirm your payment (and have all the material we need, such as scores or audio). The exact delivery deadline is set and sent to you after we confirm your payment.",
     },
     common: {
       heading: "Your details",
