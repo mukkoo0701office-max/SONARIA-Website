@@ -16,13 +16,27 @@ async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${outDir}/admin-${name}.png`, fullPage });
 }
+// 指で払う（Chrome の本物のタッチ入力。pointer イベントも本物と同じに出る）
+async function drag(page, from, to, steps = 8) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: from.x, y: from.y }] });
+  for (let i = 1; i <= steps; i++) {
+    const x = from.x + ((to.x - from.x) * i) / steps;
+    const y = from.y + ((to.y - from.y) * i) / steps;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+    await page.waitForTimeout(16);
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
 async function noOverflow(page, label) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${label}: no horizontal overflow`, overflow <= 0, String(overflow));
 }
 
 for (const [vp, viewport] of Object.entries(viewports)) {
-  const context = await browser.newContext({ viewport, locale: "ja-JP" });
+  // スマホは指での操作（払う・引く）も確かめるため、タッチを有効にする
+  const context = await browser.newContext({ viewport, locale: "ja-JP", hasTouch: vp === "mobile" });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -80,7 +94,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
     check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
     check(`${vp}: badge on students in the more sheet`, (await page.locator('#admin-more a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
-    await page.keyboard.press("Escape");
+    // つまみを下に引くと閉じる
+    await page.waitForTimeout(300);
+    const grip = await page.locator("#admin-more .admin-sheet-grip").boundingBox();
+    await drag(page, { x: grip.x + grip.width / 2, y: grip.y + 10 }, { x: grip.x + grip.width / 2, y: grip.y + 210 });
+    await page.waitForTimeout(300);
+    check(`${vp}: pulling the sheet down closes it`, (await page.locator("#admin-more").count()) === 0);
+    if (await page.locator("#admin-more").count()) await page.keyboard.press("Escape");
   }
   await page.locator("summary", { hasText: "条件を追加" }).click();
   await page.locator("label", { hasText: "未返信のみ" }).click();
@@ -101,6 +121,47 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-bulk-trash`);
   await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
   await page.waitForTimeout(500);
+  if (vp === "mobile") {
+    // カードを右へ払う → アーカイブ（元に戻せる）。払っただけでは詳細は開かない
+    await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300);
+    const card = page.locator("ul.md\\:hidden li a").first();
+    const name1 = await card.locator("p").first().innerText();
+    const b = await card.boundingBox();
+    await drag(page, { x: b.x + 40, y: b.y + b.height / 2 }, { x: b.x + 260, y: b.y + b.height / 2 + 4 });
+    await page.locator('[role="status"]', { hasText: "件をアーカイブしました" }).waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vp}: swipe right archives with undo`, (await page.locator('[role="status"]', { hasText: "件をアーカイブしました" }).count()) === 1 && /\/admin\/inquiries\/$/.test(page.url()), page.url());
+    await shot(page, `${vp}-swipe-archive`, false);
+    await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
+    await page.waitForTimeout(600);
+    check(`${vp}: swipe archive undone`, (await page.locator("ul.md\\:hidden li a").first().locator("p").first().innerText()) === name1);
+    // 縦に動かしただけでは何も起きない
+    const b2 = await card.boundingBox();
+    await drag(page, { x: b2.x + 60, y: b2.y + 10 }, { x: b2.x + 80, y: b2.y + 200 });
+    await page.waitForTimeout(400);
+    check(`${vp}: vertical drag does not swipe`, (await page.locator('[role="status"]', { hasText: "アーカイブしました" }).count()) === 0);
+    // 左へ払う途中の見た目（ゴミ箱の色が出る）
+    const b3 = await card.boundingBox();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: b3.x + 300, y: b3.y + 20 }] });
+    for (let i = 1; i <= 6; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: b3.x + 300 - i * 20, y: b3.y + 20 }] });
+    await page.waitForTimeout(100);
+    check(`${vp}: swipe left reveals trash`, (await page.locator("ul.md\\:hidden li div.bg-\\[\\#b42318\\]", { hasText: "ゴミ箱へ" }).count()) === 1);
+    await shot(page, `${vp}-swipe-trash-reveal`, false);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await cdp.detach();
+    await page.waitForTimeout(300);
+    check(`${vp}: short swipe snaps back`, (await page.locator('[role="status"]', { hasText: "ゴミ箱に移しました" }).count()) === 0);
+
+    // 下にスクロールすると上のバーが隠れ、上に戻すと出る
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForTimeout(400);
+    const hidden = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().bottom <= 1);
+    await page.evaluate(() => window.scrollBy(0, -40));
+    await page.waitForTimeout(400);
+    const shown = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().top >= -1);
+    check(`${vp}: header hides on scroll down and returns on scroll up`, hidden && shown, `${hidden}/${shown}`);
+  }
   // 返信文の組み立て（送信時の原文がある案件 = demo-inq-1）
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-1`, { waitUntil: "networkidle" });
   await page.locator("#r-body").waitFor();
@@ -178,6 +239,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator('[role="status"]', { hasText: "ゴミ箱に入っています" }).waitFor();
   await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "完全に削除する" }).click();
   await page.locator("dialog[open] #d-remove-confirm").waitFor();
+  if (vp === "mobile") {
+    // スマホでは下から出るシート（画面の下端に付く・全幅）
+    await page.waitForTimeout(400);
+    const r = await page.locator("dialog[open]").evaluate((el) => { const b = el.getBoundingClientRect(); return { bottom: Math.round(b.bottom), width: Math.round(b.width) }; });
+    check(`${vp}: modal is a bottom sheet`, r.bottom === 844 && r.width === 390, JSON.stringify(r));
+  }
   const delBtn = page.locator("dialog[open] button", { hasText: "削除する" }).first();
   check(`${vp}: delete is disabled until receipt typed`, await delBtn.isDisabled());
   await shot(page, `${vp}-inquiry-delete-confirm`, false);
@@ -198,6 +265,19 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
   await page.locator('button[aria-pressed]', { hasText: "週" }).click();
   await shot(page, `${vp}-calendar-week`);
+  if (vp === "mobile") {
+    // 左へ払うと次の週、右へ払うと戻る
+    const title0 = await page.locator("main h2[aria-live]").innerText();
+    const area = await page.locator('[data-swipe="calendar"]').boundingBox();
+    const y = area.y + Math.min(area.height / 2, 120);
+    await drag(page, { x: area.x + area.width - 30, y }, { x: area.x + 30, y });
+    await page.waitForTimeout(400);
+    const title1 = await page.locator("main h2[aria-live]").innerText();
+    await drag(page, { x: area.x + 30, y }, { x: area.x + area.width - 30, y });
+    await page.waitForTimeout(400);
+    const title2 = await page.locator("main h2[aria-live]").innerText();
+    check(`${vp}: calendar swipes to next and back`, title1 !== title0 && title2 === title0, `${title0} → ${title1} → ${title2}`);
+  }
   await page.locator('button[aria-pressed]', { hasText: "日" }).click();
   check(`${vp}: calendar day view`, (await page.locator('button[aria-pressed="true"]', { hasText: "日" }).count()) === 1);
   // 【希望】の予定を押すと、その場で確定するシート: 日が選ばれている → ホイール → 内容を確認 → 確定 → メールアプリで送る

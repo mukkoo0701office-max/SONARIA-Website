@@ -596,6 +596,7 @@ export const ja: Dictionary = {
     priceLater: "料金は準備ができ次第ご案内します。",
   },
   forms: {
+    steps: { label: "手続きの進み具合", edit: "入力", confirm: "確認", done: "完了", current: "（いまここ）" },
     required: "必須",
     optional: "任意",
     contactHeading: "ご連絡先",

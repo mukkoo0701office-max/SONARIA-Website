@@ -1,4 +1,5 @@
 "use client";
+import Stepper from "@/components/forms/Stepper";
 
 // レッスンの新規生徒登録（料金・契約は入力させない。承認のときに管理人が設定する）
 import Link from "next/link";
@@ -50,11 +51,14 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
 
   if (step === "done") {
     return (
+      <>
+        <Stepper locale={locale} step={step} />
       <div className="rounded-card border border-line bg-card p-6" role="status">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.doneTitle}</h2>
         <p className="mt-2 text-[15px] leading-relaxed">{t.doneBody}</p>
         <Link href={bookHref} className="mt-4 inline-block text-navy underline">{t.bookLink}</Link>
       </div>
+      </>
     );
   }
 
@@ -67,6 +71,8 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       [t.note, note.trim() || "—"],
     ];
     return (
+      <>
+        <Stepper locale={locale} step={step} />
       <div className="rounded-card border border-line bg-card p-6">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.confirmTitle}</h2>
         <dl className="mt-4 grid gap-0 text-[15px]">
@@ -91,10 +97,13 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+      <Stepper locale={locale} step={step} />
     <form
       noValidate
       onSubmit={(e) => {
@@ -151,6 +160,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
         </Link>
       </div>
     </form>
+    </>
   );
 }
 

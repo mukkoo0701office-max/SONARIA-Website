@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
 import { badgeText, countBadges, type BadgeCounts } from "./badges";
 import { adminAuth } from "./auth";
-import { adminRoutes } from "./ui";
+import { adminRoutes, useSheetDrag } from "./ui";
 
 type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
 const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
@@ -66,6 +66,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   };
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const moreDrag = useSheetDrag(() => setMenuOpen(false));
 
   useEffect(() => {
     // ログイン後に、開こうとしていたページ（通知メールのリンクなど）へ戻れるようにする
@@ -85,6 +86,32 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       // 保存できない環境では、戻るボタンは一覧へのリンクとして動く
     }
   }, [pathname]);
+
+  // スマホ: 下にスクロールしたら上のバーを隠し、少しでも上に戻したら出す（Safari・X などと同じ）。
+  // 画面を広く使えるようにするため。PC 幅・キーボード操作中（バーの中にフォーカス）は隠さない
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023.98px)");
+    let last = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const dy = y - last;
+        if (!mq.matches || y < 64 || headerRef.current?.contains(document.activeElement)) setHeaderHidden(false);
+        else if (dy > 6) setHeaderHidden(true);
+        else if (dy < -6) setHeaderHidden(false);
+        if (Math.abs(dy) > 6 || y < 64) last = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => setHeaderHidden(false), [pathname]);
 
   // 「その他」を Esc で閉じる
   useEffect(() => {
@@ -142,7 +169,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           {t.demoBanner}
         </div>
       )}
-      <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
+      <header
+        ref={headerRef}
+        onFocusCapture={() => setHeaderHidden(false)}
+        className={`sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 ${headerHidden ? "-translate-y-full" : ""}`}
+      >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
@@ -210,9 +241,20 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {menuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label={t.common.close} className="absolute inset-0 bg-ink/30" onClick={() => setMenuOpen(false)} />
-          <div id="admin-more" role="dialog" aria-modal="true" aria-label={t.moreTitle} className="absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[20px] bg-card px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3 shadow-lg">
-            <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
-            <p className="px-1 pb-2 text-[13px] font-semibold text-muted">{t.moreTitle}</p>
+          <div
+            id="admin-more"
+            ref={(el) => {
+              moreDrag.sheet.current = el;
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.moreTitle}
+            className="admin-more-sheet absolute inset-x-0 bottom-0 max-h-[80dvh] overflow-y-auto rounded-t-[20px] bg-card px-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-lg"
+          >
+            <div {...moreDrag.handlers} className="admin-sheet-grip -mx-4 px-5 pb-2 pt-3">
+              <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
+              <p className="text-[13px] font-semibold text-muted">{t.moreTitle}</p>
+            </div>
             <ul className="grid grid-cols-2 gap-2">
               {secondary.map((sec) => (
                 <li key={sec}>
