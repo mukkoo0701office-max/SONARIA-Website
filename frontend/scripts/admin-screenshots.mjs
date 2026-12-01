@@ -343,6 +343,10 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-lesson-manage`, false);
   await page.locator("dialog[open] button", { hasText: "日時を変更" }).click();
   await page.locator("dialog[open] #move-start").waitFor();
+  // 開始時刻のホイールは、今のレッスンの開始時刻（デモは 15:00）から始まる
+  await page.waitForTimeout(400);
+  const initialStart = await page.locator('#move-start [aria-selected="true"]').innerText();
+  check(`${vp}: move sheet starts at the current lesson time`, initialStart === "15:00", initialStart);
   await page.locator("#move-start").focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
