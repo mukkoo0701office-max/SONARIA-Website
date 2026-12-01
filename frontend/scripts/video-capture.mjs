@@ -35,12 +35,12 @@ async function ctx(opts, video) {
 }
 const pause = (p, ms) => p.waitForTimeout(ms);
 async function shot(p, name, opts = {}) {
-  await pause(p, 350);
+  await pause(p, 800);
   await p.screenshot({ path: `${out}/screens/${name}.png`, ...opts });
   note(`screen ${name}`);
 }
 async function el(p, selector, name) {
-  await pause(p, 350);
+  await pause(p, 800);
   await p.locator(selector).first().screenshot({ path: `${out}/screens/${name}.png` });
   note(`screen ${name}`);
 }
@@ -49,6 +49,18 @@ async function demoLogin(p) {
   await p.locator("button", { hasText: "デモデータで画面を確認する" }).click();
   await p.waitForURL(/\/admin\/dashboard\//);
   await p.locator("h1", { hasText: "ホーム" }).waitFor();
+  await p.addStyleTag({ content: '[role="note"]{display:none!important}' });
+}
+async function hideDemoNote(p) {
+  await p.addStyleTag({ content: '[role="note"]{display:none!important}' }).catch(() => {});
+}
+// スマホの月のマス目で n 日後を選ぶ（デモの【希望】は 3・5・9 日後）
+async function pickDay(p, n) {
+  const label = await p.evaluate((n) => {
+    const d = new Date(Date.now() + 9 * 3600e3 + n * 86400e3);
+    return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
+  }, n);
+  await p.locator(`[data-swipe="calendar"] button[aria-pressed][aria-label^="${label}"]`).first().click();
 }
 // 録画を名前を付けて保存する
 async function finishVideo(c, p, name) {
@@ -131,16 +143,12 @@ async function finishVideo(c, p, name) {
   await pause(p, 600);
   await shot(p, "s06_admin_home_mobile");
   await p.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await pause(p, 500);
-  const withWish = p.locator('[data-swipe="calendar"] button[aria-pressed][aria-label*="予定 "]');
   // 【希望】がある日（3 日後）を選ぶ
-  const n = await withWish.count();
-  for (let i = 0; i < n; i++) {
-    await withWish.nth(i).click();
-    if ((await p.locator("button", { hasText: "【希望】デモ 花子" }).count()) > 0) break;
-  }
+  await pickDay(p, 3);
   await shot(p, "s07_admin_calendar_month_mobile");
-  await p.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
+  await p.locator("button:visible", { hasText: "【希望】デモ 花子" }).first().click();
   await p.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   await shot(p, "s07_admin_confirm_sheet_mobile");
   await p.locator("#sheet-start").focus();
@@ -154,9 +162,11 @@ async function finishVideo(c, p, name) {
   await p.locator('dialog[open] [role="status"]').first().waitFor({ timeout: 5000 }).catch(() => {});
   await shot(p, "s08_admin_confirm_done_mobile");
   await p.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await pause(p, 500);
   await shot(p, "s09_admin_students_list_mobile");
   await p.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await p.locator("#st-upcoming").waitFor();
   await shot(p, "s09_admin_student_detail_mobile");
   await p.locator("section:has(#st-upcoming) button", { hasText: "日時を変更" }).first().click();
@@ -176,12 +186,13 @@ async function finishVideo(c, p, name) {
   await pause(p, 600);
   await shot(p, "s06_admin_home_desktop");
   await p.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await pause(p, 500);
   await shot(p, "s07_admin_calendar_month_desktop");
   await p.locator("button[aria-pressed]", { hasText: "週" }).click();
   await pause(p, 400);
   await el(p, "main", "s07_admin_calendar_week_desktop");
-  await p.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
+  await p.locator("button:visible", { hasText: "【希望】デモ 花子" }).first().click();
   await p.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   await p.locator("#sheet-start").focus();
   for (let i = 0; i < 12; i++) await p.keyboard.press("ArrowDown");
@@ -195,11 +206,12 @@ async function finishVideo(c, p, name) {
   const p = await c.newPage();
   await demoLogin(p);
   await p.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await p.locator("button[aria-pressed]", { hasText: "週" }).click();
   await pause(p, 1500);
-  await p.locator("button", { hasText: "【希望】デモ 花子" }).first().hover();
+  await p.locator("button:visible", { hasText: "【希望】デモ 花子" }).first().hover();
   await pause(p, 600);
-  await p.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
+  await p.locator("button:visible", { hasText: "【希望】デモ 花子" }).first().click();
   await p.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   await pause(p, 1200);
   const wheel = await p.locator("#sheet-start").boundingBox();
@@ -223,16 +235,11 @@ async function finishVideo(c, p, name) {
   const p = await c.newPage();
   await demoLogin(p);
   await p.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await pause(p, 1200);
-  const withWish = p.locator('[data-swipe="calendar"] button[aria-pressed][aria-label*="予定 "]');
-  const n = await withWish.count();
-  for (let i = 0; i < n; i++) {
-    await withWish.nth(i).click();
-    await pause(p, 500);
-    if ((await p.locator("button", { hasText: "【希望】デモ 花子" }).count()) > 0) break;
-  }
+  await pickDay(p, 3);
   await pause(p, 900);
-  await p.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
+  await p.locator("button:visible", { hasText: "【希望】デモ 花子" }).first().click();
   await p.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   await pause(p, 1000);
   const wheel = await p.locator("#sheet-start").boundingBox();
@@ -260,6 +267,7 @@ async function finishVideo(c, p, name) {
   const p = await c.newPage();
   await demoLogin(p);
   await p.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  await hideDemoNote(p);
   await p.locator("#st-upcoming").waitFor();
   await pause(p, 1500);
   await p.locator("section:has(#st-upcoming) button", { hasText: "日時を変更" }).first().click();
