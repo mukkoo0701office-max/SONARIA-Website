@@ -36,6 +36,7 @@ const ja = {
   langSwitch: "English",
   menu: "メニュー",
   more: "その他",
+  badgeCount: (n: number) => `（未対応 ${n} 件）`,
   moreTitle: "その他のメニュー",
   common: {
     loading: "読み込んでいます…",
@@ -786,6 +787,7 @@ const en: AdminCopy = {
   langSwitch: "日本語",
   menu: "Menu",
   more: "More",
+  badgeCount: (n: number) => ` (${n} to handle)`,
   moreTitle: "More",
   common: {
     loading: "Loading…",

@@ -10,7 +10,7 @@ import { lessonAdminCopy } from "../lessons/copy";
 import type { LessonRequest, Student } from "../lessons/types";
 import { requestTurn, turnOf, turnOrder, type Turn } from "../turn";
 import type { CaseStatus, Inquiry, InquiryBox, InquiryKind } from "../types";
-import { adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSecondary, daysUntil, inputClass, LoadState, Modal, PageTitle, Table, useScrollRestore } from "../ui";
+import { adminRoutes, Badge, buttonDanger, CountBadge, buttonPrimary, buttonSecondary, daysUntil, inputClass, LoadState, Modal, PageTitle, Table, useScrollRestore } from "../ui";
 
 // 受信箱の種類: フォームの案件 ＋ レッスンの予約申請・生徒登録（どれもここで見る）
 type RowKind = InquiryKind | "lesson_request" | "student";
@@ -162,6 +162,18 @@ export default function InquiriesView() {
     return list.sort((a, b) => (f.sort === "receivedAt" || f.sort === "updatedAt" ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b))));
   }, [allRows, f]);
 
+  // 種類ごとの「あなたの番」の件数（チップのバッジ。テストは「テストも表示」のときだけ数える）
+  const mineByKind = useMemo(() => {
+    const out: Record<string, number> = { all: 0 };
+    if (f.box !== "active") return out;
+    for (const r of allRows) {
+      if (r.turn !== "mine" || (!f.tests && r.isTest)) continue;
+      out.all++;
+      out[r.kind] = (out[r.kind] ?? 0) + 1;
+    }
+    return out;
+  }, [allRows, f.box, f.tests]);
+
   const kindLabel = (k: RowKind) => (k === "lesson_request" ? t.inquiries.lessonRequest : k === "student" ? t.inquiries.studentSignup : t.kinds[k]);
 
   const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
@@ -253,12 +265,14 @@ export default function InquiriesView() {
         <input id="inq-q" type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={t.inquiries.searchPlaceholder} className={`${inputClass} min-h-[44px] text-[16px]`} />
         {/* フォームの種類（横にスクロール） */}
         <div role="group" aria-label={t.inquiries.kindsLabel} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <button type="button" aria-pressed={f.kind === "all"} onClick={() => set({ kind: "all" })} className={chip(f.kind === "all")}>
+          <button type="button" aria-pressed={f.kind === "all"} onClick={() => set({ kind: "all" })} className={`${chip(f.kind === "all")} gap-1.5`}>
             {t.common.all}
+            <CountBadge n={mineByKind.all} />
           </button>
           {kinds.map((k) => (
-            <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => set({ kind: k })} className={chip(f.kind === k)}>
+            <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => set({ kind: k })} className={`${chip(f.kind === k)} gap-1.5`}>
               {kindLabel(k)}
+              <CountBadge n={mineByKind[k] ?? 0} />
             </button>
           ))}
         </div>

@@ -1,13 +1,13 @@
 "use client";
 
-// 生徒管理: 承認待ち・在籍・休止／却下の一覧と、メールの署名の設定
+// 生徒管理: 在籍 → 休止 → 承認待ち（未承認があればバッジ）→ 却下 の一覧と、メールの署名の設定
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { useScrollRestore, Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
 
-type Tab = "pending" | "active" | "others";
+type Tab = "active" | "archived" | "pending" | "rejected";
 
 export default function StudentsView() {
   const { locale, repo } = useAdmin();
@@ -15,9 +15,9 @@ export default function StudentsView() {
   const t = c.students;
   const data = useAdminData((r) => r.lessons.listStudents());
   useScrollRestore(data.status === "ready");
-  const [tab, setTab] = useState<Tab>("pending");
-  const list = (data.data ?? []).filter((s) => (tab === "others" ? s.status === "archived" || s.status === "rejected" : s.status === tab));
-  const counts = { pending: (data.data ?? []).filter((s) => s.status === "pending").length };
+  const [tab, setTab] = useState<Tab>("active");
+  const list = (data.data ?? []).filter((s) => s.status === tab);
+  const count = (st: Tab) => (data.data ?? []).filter((s) => s.status === st).length;
 
   return (
     <div className="grid gap-4">
@@ -27,9 +27,10 @@ export default function StudentsView() {
         value={tab}
         onChange={setTab}
         options={[
-          { value: "pending", label: `${t.tabs.pending}${counts.pending ? `（${counts.pending}）` : ""}` },
-          { value: "active", label: t.tabs.active },
-          { value: "others", label: t.tabs.others },
+          { value: "active", label: `${c.studentStatus.active} ${count("active")}` },
+          { value: "archived", label: `${c.studentStatus.archived} ${count("archived")}` },
+          { value: "pending", label: c.studentStatus.pending, badge: count("pending") },
+          { value: "rejected", label: c.studentStatus.rejected },
         ]}
       />
       <LoadState status={data.status} empty={list.length === 0} onRetry={data.reload}>

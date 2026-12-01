@@ -143,7 +143,13 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
         {err("consent") && <p className="mt-1 text-[13px] font-bold">{err("consent")}</p>}
       </div>
       <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 sm:justify-self-start">{t.review}</button>
-      <Link href={bookHref} className="text-[14px] text-navy underline">{t.bookLink}</Link>
+      {/* 登録済みの方は予約へ */}
+      <div className="mt-4 border-t border-line pt-5">
+        <p className="text-[14px] font-bold text-ink">{t.bookPrompt}</p>
+        <Link href={bookHref} className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-button border border-navy px-5 text-[15px] font-bold text-navy hover:bg-subtle">
+          {t.bookLink}
+        </Link>
+      </div>
     </form>
   );
 }
