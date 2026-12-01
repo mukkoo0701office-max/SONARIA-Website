@@ -21,8 +21,8 @@ test("照合用の正規化: 空白・全角・国番号", () => {
   assert.equal(srv.phoneDigits("１２３"), null);
 });
 
-test("電話番号の中 4 桁または下 4 桁", () => {
-  assert.equal(srv.phoneMatches("09012345678", "5678"), true);
+test("電話番号の中 4 桁（2026-12-01 運営者の決定。下 4 桁では照合しない）", () => {
+  assert.equal(srv.phoneMatches("09012345678", "5678"), false);
   assert.equal(srv.phoneMatches("09012345678", "1234"), true);
   assert.equal(srv.phoneMatches("09012345678", "0901"), false);
   assert.equal(srv.phoneMatches("0312345678", "1234"), true);
@@ -39,6 +39,11 @@ test("希望日の検査: 1〜5 件・重複なし・期間内・30 分刻み・
   assert.equal(srv.checkCandidates([ok("2026-12-02", "10:15", "20:00")], t), "invalid_time");
   assert.equal(srv.checkCandidates([ok("2026-12-02", "20:00", "10:00")], t), "invalid_time");
   assert.equal(srv.checkCandidates([ok("2026-12-02", "06:30", "10:00")], t), "invalid_time");
+  // レッスン提供時間は 10:00〜22:00（2026-12-01）
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "09:30", "12:00")], t), "invalid_time");
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "10:00", "22:00")], t), null);
+  assert.equal(srv.checkCandidates([ok("2026-12-02", "10:00", "22:30")], t), "invalid_time");
+  assert.equal(srv.LESSON_RULES.defaultFrom + "-" + srv.LESSON_RULES.defaultTo, "10:00-22:00");
 });
 
 test("開始時刻の候補: レッスン時間が希望時間帯に収まる時刻だけ", () => {

@@ -7,7 +7,7 @@
 // 生徒へのメールは送信元が用意できるまでメールアプリで（ManualMail）。送る前に必ず管理人が文面を確認する
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { startOptions } from "@/lib/lessons/rules";
+import { LESSON_RULES, startOptions } from "@/lib/lessons/rules";
 import { useAdmin, useAdminData } from "../AdminContext";
 import TimeWheel from "../TimeWheel";
 import { buttonDanger, buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
@@ -22,9 +22,9 @@ const addMin = (hm: string, m: number) => {
   const x = Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5)) + m;
   return `${String(Math.floor(x / 60) % 24).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
 };
-// 先生が選べる開始時刻（15 分刻み）。申請の希望時間帯とは関係なく、先生の都合で動かせるようにする
-const DAY_FROM = "08:00";
-const DAY_TO = "22:00";
+// 先生が選べる開始時刻（15 分刻み）。申請の希望時間帯とは関係なく、レッスン提供時間（10:00〜22:00）の中で動かせる
+const DAY_FROM = LESSON_RULES.earliest;
+const DAY_TO = LESSON_RULES.latest;
 
 export default function LessonActionSheet({ requestId, onClose, onDone, initialMode = "menu" }: { requestId: string; onClose: () => void; onDone: () => void; initialMode?: Mode }) {
   const { locale, repo } = useAdmin();
@@ -265,7 +265,7 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
                 <button type="button" className={buttonSecondary} onClick={() => setMode("menu")}>
                   {t.back}
                 </button>
-                <button type="button" disabled={mode === "move" && (!day || !start || unchanged)} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
+                <button type="button" disabled={mode === "move" && (!day || !start || unchanged || overlaps.length > 0)} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
                   {t.next}
                 </button>
               </div>

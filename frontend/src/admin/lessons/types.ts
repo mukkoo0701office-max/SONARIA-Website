@@ -10,6 +10,8 @@ export type Student = {
   studentNo: string | null;
   status: StudentStatus;
   fullName: string;
+  /** ふりがな（予約のときの照合に使う） */
+  nameKana?: string | null;
   email: string;
   phone: string;
   instrument: string;
@@ -86,7 +88,12 @@ export type LessonRequest = {
   studentId: string | null;
   createdAt: string;
   candidates: Candidate[];
+  /** 確定した予約（一覧で「確定 12/10 14:00」と出す。確定後は希望日を出さない） */
+  booking?: { startsAt: string; endsAt: string; status: Booking["status"] } | null;
 };
+
+/** 削除の確認画面に出す「これからの確定レッスン」 */
+export type DeleteImpact = { startsAt: string; endsAt: string }[];
 
 export type Activity = { id: string; kind: string; note: string | null; createdAt: string; requestId: string | null };
 
@@ -137,4 +144,12 @@ export interface LessonRepo {
   getReceiptIssuer(): Promise<ReceiptIssuer | null>;
   setReceiptIssuer(v: ReceiptIssuer): Promise<ReceiptIssuer>;
   setSignature(text: string): Promise<string | null>;
+  /** 予約申請の削除（ソフトデリート。これからの確定レッスンは取り消し・メールは送らない）。取り消した件数を返す */
+  deleteRequest(id: string): Promise<{ cancelled: number }>;
+  /** 生徒の削除（その生徒の予約申請も削除。領収書・実施済みの記録は残す） */
+  deleteStudent(id: string): Promise<{ cancelled: number }>;
+  /** 削除したときに取り消される、これからの確定レッスン */
+  deleteImpact(kind: "request" | "student", id: string): Promise<DeleteImpact>;
+  /** ふりがなの登録・修正 */
+  setStudentKana(id: string, kana: string): Promise<void>;
 }

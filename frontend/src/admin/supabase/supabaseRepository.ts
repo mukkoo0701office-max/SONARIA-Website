@@ -342,8 +342,12 @@ export function createSupabaseRepository(): AdminRepository {
     },
 
     async listTeacherApplications() {
-      const rows = await rest<Row[]>(`submissions?${select}&kind=eq.teacher_application&status=neq.spam&order=created_at.desc&limit=500`);
+      // ゴミ箱に入れた（削除した）申請は出さない
+      const rows = await rest<Row[]>(`submissions?${select}&kind=eq.teacher_application&status=neq.spam&trashed_at=is.null&order=created_at.desc&limit=500`);
       return rows.map(toTeacher);
+    },
+    async deleteTeacher(id) {
+      await rest("rpc/admin_trash_submission", { method: "POST", body: { p_id: id, p_on: true } });
     },
     async setTeacherStatus(id, status, note) {
       const p: Obj = { status };

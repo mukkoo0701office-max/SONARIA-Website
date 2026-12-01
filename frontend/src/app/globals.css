@@ -32,6 +32,9 @@
   --rgb-ink: 24 43 69;
   --rgb-subtle: 241 243 245;
   --rgb-icon-muted: 154 161 171;
+  /* 入力の誤り（文字・枠）。白地で 6.6:1、誤りの背景 --rgb-error-bg の上で 6.1:1 */
+  --rgb-error: 180 35 24;
+  --rgb-error-bg: 253 238 238;
 }
 
 @layer base {

@@ -109,6 +109,8 @@ export interface AdminRepository {
 
   listTeacherApplications(): Promise<TeacherApplication[]>;
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;
+  /** 講師の登録申請を削除（ゴミ箱へ。案件のゴミ箱から戻せる） */
+  deleteTeacher(id: string): Promise<void>;
 
   listRevenue(): Promise<RevenueEntry[]>;
 

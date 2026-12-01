@@ -3,11 +3,13 @@
 // 生徒の詳細（2026-12-01 改訂: 先生がよく使う「リスケ・キャンセル」をすぐ押せる構成に）
 // 上から: 連絡（メール・電話）と契約の要点 → これからのレッスン（変更・キャンセル）→ 回答待ちの申請 → 領収書 → これまでのレッスン → 契約・履歴（折りたたみ）
 // 承認待ちの生徒は、承認（生徒番号の発行＋最初の契約）を先頭に出す
+// 2026-12-01: ふりがな（予約の照合用）を見て直せる。削除は「削除 → 本当に削除しますか？ → 削除する」（これからの確定レッスンを表示）
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import DeleteDialog from "../DeleteDialog";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { BackButton, adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, LoadState, PageTitle } from "../ui";
+import { BackButton, adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, inputClass, LoadState, PageTitle } from "../ui";
 import ContractForm from "./ContractForm";
 import LessonActionSheet from "./LessonActionSheet";
 import ReceiptPanel from "./ReceiptPanel";
@@ -22,7 +24,11 @@ export default function StudentDetailView() {
   const data = useAdminData((r) => r.lessons.getStudent(id), [id]);
   const [msg, setMsg] = useState("");
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [kana, setKana] = useState("");
+  const router = useRouter();
   const d = data.data;
+  useEffect(() => setKana(d?.student.nameKana ?? ""), [d?.student.nameKana]);
   const current = d?.contracts.find((x) => !x.supersededAt) ?? null;
   const yen = (n: number | null) => (n == null ? "—" : `¥${n.toLocaleString("ja-JP")}`);
   const contractLine = (k: Contract) =>
@@ -74,6 +80,25 @@ export default function StudentDetailView() {
               </p>
               {counts && <p className="text-[15px] font-semibold">{counts}</p>}
               {d.student.applicantNote && <p className="whitespace-pre-wrap text-[13px] text-muted">{t.applicantNote}: {d.student.applicantNote}</p>}
+              {/* ふりがな（予約の照合用）。既存の生徒はここで入れる */}
+              <form
+                className="flex flex-wrap items-end gap-2"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  await repo!.lessons.setStudentKana(d.student.id, kana);
+                  setMsg(t.kanaSaved);
+                  data.reload();
+                }}
+              >
+                <label className="grid min-w-[200px] flex-1 gap-1 text-[12px] font-semibold text-muted">
+                  {t.kana}
+                  <input value={kana} onChange={(e) => setKana(e.target.value)} lang="ja" maxLength={100} className={`${inputClass} text-[16px] text-ink`} />
+                </label>
+                <button type="submit" disabled={kana === (d.student.nameKana ?? "")} className={`${buttonSecondary} min-h-[44px] disabled:opacity-50`}>
+                  {t.kanaSave}
+                </button>
+                <p className="w-full text-[12px] text-muted">{t.kanaHelp}</p>
+              </form>
             </section>
 
             {d.student.status === "pending" && (
@@ -215,7 +240,12 @@ export default function StudentDetailView() {
                 <ul className="grid gap-1 text-[13px]">
                   {d.requests.map((r) => (
                     <li key={r.id}>
-                      <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(r.id)}`} className="text-navy underline">{r.requestNo}</Link> {c.requestStatus[r.status]} — {r.candidates.map((x) => x.day.slice(5)).join(", ")}
+                      <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(r.id)}`} className="text-navy underline">{r.requestNo}</Link> {c.requestStatus[r.status]} —{" "}
+                      {/* 確定後は確定の日時だけ（選ばなかった希望日は出さない） */}
+                      {(() => {
+                        const b = d.bookings.find((x) => x.requestId === r.id);
+                        return b ? fmtWhen(b) : r.status === "pending" || r.status === "unmatched" ? r.candidates.map((x) => x.day.slice(5)).join(", ") : "";
+                      })()}
                     </li>
                   ))}
                 </ul>
@@ -231,6 +261,23 @@ export default function StudentDetailView() {
               </div>
             </details>
             {sheet && <LessonActionSheet requestId={sheet.requestId} initialMode={sheet.mode} onClose={() => setSheet(null)} onDone={() => data.reload()} />}
+            <div className="flex justify-end">
+              <button type="button" onClick={() => setConfirmDelete(true)} className="min-h-[44px] rounded-button px-3 text-[14px] font-semibold text-[#b42318] underline">
+                {t.deleteStudent}
+              </button>
+            </div>
+            <DeleteDialog
+              open={confirmDelete}
+              names={[`${d.student.fullName}${d.student.studentNo ? `（${d.student.studentNo}）` : ""}`]}
+              loadImpact={() => repo!.lessons.deleteImpact("student", d.student.id)}
+              showKept
+              onClose={() => setConfirmDelete(false)}
+              onConfirm={async () => {
+                await repo!.lessons.deleteStudent(d.student.id);
+                setConfirmDelete(false);
+                router.push(adminRoutes.students);
+              }}
+            />
           </>
         )}
       </LoadState>

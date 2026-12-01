@@ -54,6 +54,17 @@ export default function TourView() {
   // 公開フォーム（iframe）からの送信を受け取って、管理人の権限で【テスト】として送る
   const handle = useCallback(
     async (payload: Record<string, unknown>, reply: (r: LessonSendResult) => void) => {
+      // 予約フォームの「入力内容を確認する」（氏名・確認コードの照合）。ツアーの表示は変えずに結果だけ返す
+      if (payload.action === "verify") {
+        if (demo) return reply("sent");
+        try {
+          const { status, data } = await sendPublicAsAdminTest("lesson", payload, crypto.randomUUID());
+          reply(status === 200 ? "sent" : status === 400 && (data as { error?: string }).error === "no_match" ? "no_match" : status === 400 ? "invalid" : "error");
+        } catch {
+          reply("error");
+        }
+        return;
+      }
       const action = payload.action === "request" ? "request" : "register";
       if (typeof payload.name === "string" && payload.name.trim()) setName(payload.name.trim());
       if (action === "request" && Array.isArray(payload.candidates) && payload.candidates.length) {
@@ -82,7 +93,7 @@ export default function TourView() {
         else if (status === 200 && test?.requestId) set({ kind: "request", requestId: test.requestId, requestNo: test.requestNo ?? "", matched: !!test.matched, candidates: (payload.candidates as Candidate[]) ?? [] });
         else set({ kind: "error" });
         setRefreshKey((n) => n + 1);
-        reply(status === 200 ? "sent" : status === 429 ? "rate_limited" : status === 400 ? "invalid" : "error");
+        reply(status === 200 ? "sent" : status === 429 ? "rate_limited" : status === 400 && (data as { error?: string }).error === "no_match" ? "no_match" : status === 400 ? "invalid" : "error");
       } catch {
         set({ kind: "error" });
         reply("error");

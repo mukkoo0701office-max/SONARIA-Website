@@ -183,7 +183,7 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
                   {start && <p className="text-[15px] font-semibold tabular-nums">{t.end(plus(start, minutes))}</p>}
                   {overlaps.length > 0 && (
                     <p role="alert" className="text-[13px] font-semibold text-[#8a1c1c]">
-                      {t.overlap(overlaps.map((o) => `${o.studentName} ${o.startsAt.slice(11, 16)}`).join("、"))}
+                      {t.overlap(overlaps.map((o) => `${o.studentName} ${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(o.startsAt))}`).join("、"))}
                     </p>
                   )}
                 </div>
@@ -195,7 +195,7 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
               <Link href={requestHref} className={buttonSecondary}>
                 {t.sheetOpen}
               </Link>
-              <button type="button" disabled={!day || !start} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
+              <button type="button" disabled={!day || !start || overlaps.length > 0} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
                 {t.sheetNext}
               </button>
             </div>

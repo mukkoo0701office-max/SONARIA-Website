@@ -17,6 +17,9 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
   const c = lessonCopy(locale);
   const t = c.register;
   const [name, setName] = useState("");
+  // ふりがな（予約のときにふりがなで入力しても照合できるように。日本語のページでは必須、英語のページでは任意）
+  const [kana, setKana] = useState("");
+  const kanaRequired = locale !== "en";
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [instrument, setInstrument] = useState<LessonInstrument>("violin");
@@ -31,6 +34,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
 
   const errors = {
     name: !name.trim() ? c.errors.required : "",
+    kana: kanaRequired && !kana.trim() ? c.errors.required : "",
     email: !EMAIL.test(email.trim()) ? c.errors.email : "",
     phone: !phoneDigits(phone) ? c.errors.phone : "",
     consent: !consent ? c.errors.consent : "",
@@ -40,7 +44,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
 
   async function submit() {
     setSending(true);
-    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), email: email.trim(), phone: phone.trim(), instrument, note: note.trim(), consent, website });
+    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), kana: kana.trim(), email: email.trim(), phone: phone.trim(), instrument, note: note.trim(), consent, website });
     setSending(false);
     setResult(r);
     if (r === "sent") setStep("done");
@@ -65,6 +69,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
   if (step === "confirm") {
     const rows: [string, string][] = [
       [t.name, name.trim()],
+      [t.kana, kana.trim() || "—"],
       [t.email, email.trim()],
       [t.phone, phone.trim()],
       [t.instrument, t.instruments[instrument]],
@@ -121,6 +126,9 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       {showErrors && hasErrors && <p role="alert" className="rounded-control border border-navy bg-subtle px-3 py-2 text-[14px] font-bold">{c.errors.fix}</p>}
       <Field id="reg-name" label={t.name} help={t.nameHelp} error={err("name")}>
         <input id="reg-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!err("name")} className={field} />
+      </Field>
+      <Field id="reg-kana" label={t.kana} help={t.kanaHelp} error={err("kana")}>
+        <input id="reg-kana" autoComplete="off" lang="ja" value={kana} onChange={(e) => setKana(e.target.value)} aria-invalid={!!err("kana")} aria-required={kanaRequired || undefined} className={field} />
       </Field>
       <Field id="reg-email" label={t.email} error={err("email")}>
         <input id="reg-email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err("email")} className={field} />
