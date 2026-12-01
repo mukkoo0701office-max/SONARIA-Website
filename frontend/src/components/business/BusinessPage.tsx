@@ -1,0 +1,84 @@
+import Link from "next/link";
+import Container from "@/components/layout/Container";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { businessCopy, businessProducts, isPurchasable, type BusinessUnit } from "@/data/business";
+import { getDictionary } from "@/data/dictionaries";
+import { pagePaths } from "@/data/site";
+import { localizedPath, type Locale } from "@/lib/i18n";
+
+// Web 事業・業務DX 事業の紹介ページの共通レイアウト（docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md のカード・余白にそろえる）。
+// 購入・申し込み・決済のリンクは置かない。相談はお問い合わせページへ案内するだけ（運営者の決定 2026-12-01）
+export function BusinessShell({ locale, title, lead, children }: { locale: Locale; title: string; lead: string; children: React.ReactNode }) {
+  const dict = getDictionary(locale);
+  const t = businessCopy(locale);
+  return (
+    <Container width="wide" className="py-8 lg:py-12">
+      <article className="rounded-card border border-line bg-card">
+        <div className="mx-auto max-w-3xl p-6 sm:p-10">
+          <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+          <p className="mt-4 text-sm leading-relaxed sm:text-base">{lead}</p>
+          {children}
+          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[13px]">
+            <Link href={localizedPath(locale, pagePaths.profile)} className="text-navy underline">
+              {t.backToProfile}
+            </Link>
+            <Link href={localizedPath(locale, "/")} className="text-navy underline">
+              {dict.common.backToHome}
+            </Link>
+          </div>
+        </div>
+      </article>
+    </Container>
+  );
+}
+
+export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">
+      {children}
+    </h2>
+  );
+}
+
+/** 事業の商品一覧（状態つき）。状態は文字で示す（色だけで伝えない） */
+export function ProductList({ locale, unit }: { locale: Locale; unit: BusinessUnit }) {
+  const t = businessCopy(locale);
+  const products = businessProducts.filter((p) => p.unit === unit);
+  if (products.length === 0) return null;
+  return (
+    <section className="mt-10" aria-labelledby={`products-${unit}`}>
+      <SectionHeading id={`products-${unit}`}>{t.productsHeading}</SectionHeading>
+      <ul className="mt-4 grid gap-4">
+        {products.map((p) => (
+          <li key={p.id} className="rounded-card border border-line bg-paper p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-[15px] font-bold text-navy">{t.products[p.id].name}</h3>
+              <span className="inline-flex items-center rounded-full border border-navy px-3 py-1 text-[12px] text-navy">
+                <span className="sr-only">{t.statusLabel}: </span>
+                {t.status[p.status]}
+              </span>
+            </div>
+            <p className="mt-2 text-[14px] leading-relaxed">{t.products[p.id].description}</p>
+            {!isPurchasable(p) && <p className="mt-3 text-[12px] text-muted">{t.notForSale}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** 一般のご相談の案内（お問い合わせページへ）。申し込み・購入ではない */
+export function ConsultSection({ locale }: { locale: Locale }) {
+  const t = businessCopy(locale);
+  return (
+    <section className="mt-10" aria-labelledby="business-consult">
+      <SectionHeading id="business-consult">{t.consult.heading}</SectionHeading>
+      <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.consult.body}</p>
+      <div className="mt-4">
+        <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">
+          {t.consult.button}
+        </ButtonLink>
+      </div>
+    </section>
+  );
+}

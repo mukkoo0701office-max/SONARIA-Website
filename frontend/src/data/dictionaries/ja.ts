@@ -46,6 +46,7 @@ export const ja: Dictionary = {
     supportHeading: "サポート",
     snsHeading: "SNS",
     snsPending: "準備中",
+    businessLink: "事業紹介",
     copyright: "© SONARIA",
   },
   images: {
@@ -556,7 +557,7 @@ export const ja: Dictionary = {
       sections: [
         {
           heading: "向山 有輝",
-          paragraphs: ["ヴァイオリン奏者。クラシックの演奏活動のほか、映画・ドラマなどのレコーディング、アーティストのライブサポート、作編曲、アプリ制作、音楽教育に取り組んでいます。"],
+          paragraphs: ["ヴァイオリニスト／システム開発者。クラシックの演奏活動のほか、映画・ドラマなどのレコーディング、アーティストのライブサポート、作編曲、アプリ制作、音楽教育に取り組んでいます。"],
         },
         {
           heading: "経歴",

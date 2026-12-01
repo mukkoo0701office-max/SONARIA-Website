@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDictionary } from "@/data/dictionaries";
+import { businessLocale, businessPaths } from "@/data/business";
 import { footerNav, pagePaths, socialLinks } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -36,6 +37,13 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
                 </Link>
               </li>
             ))}
+            {/* 事業紹介（Web/DX）への入口はフッターと管理人プロフィールだけ。メインナビには出さない（PR #93 §1）。
+                日本語・英語以外では英語のページへ案内する */}
+            <li>
+              <Link href={localizedPath(businessLocale(locale), businessPaths.index)} className="text-ink hover:underline">
+                {dict.footer.businessLink}
+              </Link>
+            </li>
           </ul>
         </nav>
 

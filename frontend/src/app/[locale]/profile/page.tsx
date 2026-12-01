@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContentPage from "@/components/ContentPage";
 import CuratorChannels from "@/components/profile/CuratorChannels";
 import ButtonLink from "@/components/ui/ButtonLink";
+import { businessLocale, businessPaths } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
 import { curatorPortrait } from "@/data/images";
 import { pagePaths } from "@/data/site";
@@ -26,6 +27,8 @@ export default async function ProfilePage({ params }: Props) {
   return (
     <ContentPage locale={locale} copy={dict.contentPages.profile} image="profile" portrait={{ image: curatorPortrait, alt: dict.images.curatorPortrait }} after={<CuratorChannels locale={locale} />}>
         <ButtonLink href={localizedPath(locale, pagePaths.about)} variant="secondary">{dict.pages.about}</ButtonLink>
+        {/* 事業紹介（Web/DX）への入口（PR #93 §1: 管理人プロフィールとフッターだけ）。日本語・英語以外では英語のページへ */}
+        <ButtonLink href={localizedPath(businessLocale(locale), businessPaths.index)} variant="secondary">{dict.footer.businessLink}</ButtonLink>
     </ContentPage>
   );
 }

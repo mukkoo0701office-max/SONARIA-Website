@@ -46,6 +46,7 @@ export const it: Dictionary = {
     supportHeading: "Assistenza",
     snsHeading: "Social",
     snsPending: "Prossimamente",
+    businessLink: "Le nostre attività (in inglese)",
     copyright: "© SONARIA",
   },
   images: {
@@ -529,7 +530,7 @@ export const it: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinista. Oltre all’attività concertistica classica, lavora in registrazioni per cinema e televisione, accompagnamento dal vivo di artisti, composizione e arrangiamento, sviluppo di app ed educazione musicale."],
+          paragraphs: ["Violinista / sviluppatore di sistemi. Oltre all’attività concertistica classica, lavora in registrazioni per cinema e televisione, accompagnamento dal vivo di artisti, composizione e arrangiamento, sviluppo di app ed educazione musicale."],
         },
         {
           heading: "Percorso",

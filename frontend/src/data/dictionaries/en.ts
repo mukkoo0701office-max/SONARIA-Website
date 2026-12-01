@@ -47,6 +47,7 @@ export const en: Dictionary = {
     supportHeading: "Support",
     snsHeading: "Social",
     snsPending: "Coming soon",
+    businessLink: "Our businesses",
     copyright: "© SONARIA",
   },
   images: {
@@ -533,7 +534,7 @@ export const en: Dictionary = {
         {
           // 要確認: ローマ字表記
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinist. Alongside classical performance, active in recording for film and TV, live support for artists, composition and arrangement, app development and music education."],
+          paragraphs: ["Violinist / System Developer. Alongside classical performance, active in recording for film and TV, live support for artists, composition and arrangement, app development and music education."],
         },
         {
           heading: "Background",
