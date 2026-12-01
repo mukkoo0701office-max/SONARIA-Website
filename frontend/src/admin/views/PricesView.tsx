@@ -5,8 +5,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import TestDataCard from "./TestDataCard";
-import type { PriceItem } from "../types";
-import { Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Table } from "../ui";
+import { bankLines } from "../bank";
+import type { BankAccount, PriceItem } from "../types";
+import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Table } from "../ui";
 
 // 決済の設定チェック。足りない設定を一覧で出し、直し方を書く（お客さんに試してもらって初めて気づく、を無くす）
 type CheckResult = Awaited<ReturnType<NonNullable<ReturnType<typeof useAdmin>["repo"]>["checkPayments"]>>;
@@ -66,40 +67,64 @@ function PaymentCheckCard() {
   );
 }
 
-// 銀行振込の振込先（private.settings の bank_transfer_info）。口座情報はリポジトリに置かず、ここからデータベースにだけ保存する
+// 銀行振込の振込先（項目ごと。private.settings の bank_account）。口座情報はリポジトリに置かず、ここからデータベースにだけ保存する
+// 返信メールの銀行振込の案内に自動で入り、申込完了の画面の文面も自動で作られる
+const emptyBank: BankAccount = { bankName: "", branchName: "", accountType: "普通", accountNumber: "", accountHolder: "" };
+
 function BankInfoCard() {
   const { t, repo } = useAdmin();
   const p = t.prices;
-  const [text, setText] = useState("");
-  const [saved, setSaved] = useState<string | null>(null);
+  const [form, setForm] = useState<BankAccount>(emptyBank);
+  const [saved, setSaved] = useState<BankAccount | null>(null);
+  const [legacy, setLegacy] = useState<string | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
-    repo?.getBankInfo().then(
-      (v) => { if (alive) { setSaved(v); setText(v ?? ""); setStatus("ready"); } },
-      () => { if (alive) setStatus("error"); },
+    if (!repo) return;
+    Promise.all([repo.getBankAccount(), repo.getBankInfo().catch(() => null)]).then(
+      ([a, text]) => {
+        if (!alive) return;
+        setSaved(a);
+        setForm(a ?? emptyBank);
+        setLegacy(a ? null : text);
+        setStatus("ready");
+      },
+      () => alive && setStatus("error"),
     );
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [repo]);
 
-  async function save() {
+  const digits = form.accountNumber.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[\s\-ー－]/g, "");
+  const valid = !!form.bankName.trim() && !!form.branchName.trim() && !!form.accountHolder.trim() && /^\d{7}$/.test(digits);
+  const changed = JSON.stringify({ ...form, accountNumber: digits }) !== JSON.stringify(saved ?? emptyBank);
+
+  async function save(next: BankAccount | null) {
     if (!repo) return;
     setBusy(true);
     setMsg(null);
     try {
-      const v = await repo.setBankInfo(text);
+      const v = await repo.setBankAccount(next ? { ...next, accountNumber: digits } : null);
       setSaved(v);
-      setText(v ?? "");
+      setForm(v ?? emptyBank);
+      if (v) setLegacy(null);
       setMsg({ ok: true, text: v ? p.bankSaved : p.bankCleared });
     } catch {
-      setMsg({ ok: false, text: t.pay.errorGeneric });
+      setMsg({ ok: false, text: p.bankInvalid });
     } finally {
       setBusy(false);
     }
   }
+
+  const field = (k: "bankName" | "branchName" | "accountNumber" | "accountHolder", props: { inputMode?: "numeric"; autoComplete?: string } = {}) => (
+    <Field label={p.bankFields[k]} htmlFor={`bank-${k}`}>
+      <input id={`bank-${k}`} value={form[k]} disabled={status !== "ready"} onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))} className={`${inputClass} text-[16px]`} maxLength={60} autoComplete="off" {...props} />
+    </Field>
+  );
 
   return (
     <Card title={p.bankTitle}>
@@ -110,12 +135,41 @@ function BankInfoCard() {
         ) : (
           <>
             {status === "ready" && !saved && <Badge tone="warn">{p.bankUnset}</Badge>}
-            <Field label={p.bankLabel} htmlFor="bank-info">
-              <textarea id="bank-info" rows={4} maxLength={1000} value={text} disabled={status !== "ready"} onChange={(e) => setText(e.target.value)} className={inputClass} />
-            </Field>
-            <button type="button" disabled={busy || status !== "ready" || text.trim() === (saved ?? "")} onClick={save} className={buttonPrimary}>
-              {p.bankSave}
-            </button>
+            {legacy && (
+              <div className="rounded-control border border-line bg-subtle p-3 text-[12px]">
+                <p className="font-semibold">{p.bankLegacy}</p>
+                <p className="mt-1 whitespace-pre-wrap">{legacy}</p>
+              </div>
+            )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {field("bankName")}
+              {field("branchName")}
+              <Field label={p.bankFields.accountType} htmlFor="bank-accountType">
+                <select id="bank-accountType" value={form.accountType} disabled={status !== "ready"} onChange={(e) => setForm((f) => ({ ...f, accountType: e.target.value as BankAccount["accountType"] }))} className={`${inputClass} text-[16px]`}>
+                  <option value="普通">普通</option>
+                  <option value="当座">当座</option>
+                </select>
+              </Field>
+              {field("accountNumber", { inputMode: "numeric" })}
+              <div className="sm:col-span-2">{field("accountHolder")}</div>
+            </div>
+            {valid && (
+              <div className="rounded-control border border-line p-3">
+                <p className="text-[12px] text-muted">{p.bankPreview}</p>
+                <p className="mt-1 whitespace-pre-wrap text-[14px]">{bankLines({ ...form, accountNumber: digits })}</p>
+              </div>
+            )}
+            {!valid && status === "ready" && changed && <p className="text-[12px] text-muted">{p.bankInvalid}</p>}
+            <div className="flex flex-wrap gap-2">
+              <button type="button" disabled={busy || status !== "ready" || !valid || !changed} onClick={() => save(form)} className={buttonPrimary}>
+                {p.bankSave}
+              </button>
+              {saved && (
+                <button type="button" disabled={busy} onClick={() => window.confirm(p.bankDeleteConfirm) && save(null)} className={buttonSecondary}>
+                  {p.bankDelete}
+                </button>
+              )}
+            </div>
           </>
         )}
         {msg && (

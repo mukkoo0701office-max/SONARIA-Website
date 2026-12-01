@@ -100,6 +100,9 @@ export type PriceItem = {
   createdAt: string;
 };
 
+/** 振込先（管理画面で登録。リポジトリには置かない） */
+export type BankAccount = { bankName: string; branchName: string; accountType: "普通" | "当座"; accountNumber: string; accountHolder: string };
+
 /** ホームの「やること」（サーバーの next_action_rules から。メールの通知と同じ文言） */
 export type NextAction = {
   code: string;

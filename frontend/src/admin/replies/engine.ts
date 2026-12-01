@@ -43,14 +43,17 @@ export const purposesByKind: Record<SubmissionKind, Purpose[]> = {
 
 /** 運営者が画面で入力する値（金額・日時は自動で入れない）。
  * confirmed_amount だけは例外で、「料金・お支払い」で確定した金額（通貨つき）を画面が入れる（推測した金額ではないため） */
-export type InputKey = "quote_amount" | "booking_datetime" | "deadline" | "confirmed_amount" | "pay_by" | "payment_link" | "bank_account";
+// bank_account（振込先）と delivery_plan（納品の予定）は画面が自動で入れる（入力欄は出さない）:
+//   - bank_account: 管理画面「料金」に登録した振込先。未登録なら空のまま（送れないようにする）
+//   - delivery_plan: 納期の日時を入れたらその日時まで、空なら「ご入金の確認後 48 時間以内」など申込の納期の条件
+export type InputKey = "quote_amount" | "booking_datetime" | "deadline" | "confirmed_amount" | "pay_by" | "payment_link" | "bank_account" | "delivery_plan";
 export const inputsByPurpose: Partial<Record<Purpose, InputKey[]>> = {
   quote: ["quote_amount", "deadline"],
   booking: ["booking_datetime"],
   reschedule: ["booking_datetime"],
   delivery: [],
   payment_card: ["payment_link", "pay_by", "deadline"],
-  payment_bank: ["bank_account", "pay_by", "deadline"],
+  payment_bank: ["pay_by", "deadline"],
   work_started: ["deadline"],
 };
 
@@ -81,7 +84,7 @@ export const subjects: Record<Purpose, Text> = {
   follow_up: { ja: "先日のご依頼について｜SONARIA（{case_number}）", en: "Following up on your request | SONARIA ({case_number})" },
   payment_thanks: { ja: "ご入金を確認しました｜SONARIA（{case_number}）", en: "Payment received | SONARIA ({case_number})" },
   payment_card: { ja: "お支払いのご案内（クレジットカード）｜SONARIA（{case_number}）", en: "Payment request (credit card) | SONARIA ({case_number})" },
-  payment_bank: { ja: "お振込みのご案内｜SONARIA（{case_number}）", en: "Bank transfer details | SONARIA ({case_number})" },
+  payment_bank: { ja: "ご依頼内容とお振込先のご案内｜SONARIA（{case_number}）", en: "Your request and bank transfer details | SONARIA ({case_number})" },
   work_started: { ja: "作業を開始しました｜SONARIA（{case_number}）", en: "We have started work | SONARIA ({case_number})" },
   cancel: { ja: "キャンセルを承りました｜SONARIA（{case_number}）", en: "Your cancellation | SONARIA ({case_number})" },
   decline: { ja: "ご依頼について｜SONARIA（{case_number}）", en: "About your request | SONARIA ({case_number})" },
@@ -315,21 +318,34 @@ export const blocks: Block[] = [
   {
     key: "pay_bank",
     title: { ja: "振込先の案内", en: "Bank transfer" },
-    kinds: ["performance_quote", "bowing", "recording"],
+    kinds: ["bowing", "recording"],
+    purposes: ["payment_bank"],
+    order: 20,
+    // 振込先は登録済みの値を自動で入れる（2026-12-01）。銀行振込は日本国内のお客さまだけ
+    text: {
+      ja: "以下の内容でご依頼を承ります。\n\n【ご依頼内容】\n{request_summary}\n\n【ご依頼金額】\n{confirmed_amount}（税込み）\n\n【お支払い期限】\n{pay_by}\n\n【お振込先】\n{bank_account}\n\n【納品予定期限】\n{delivery_plan}\n\n恐れ入りますが、振込手数料はお客様にてご負担ください。\nお振込みの名義は、ご依頼のお名前でお願いします（異なる場合はお知らせください）。\nご入金確認後、制作を進めさせていただきます。",
+      en: "We are pleased to accept your request as follows.\n\n[Request]\n{request_summary}\n\n[Amount]\n{confirmed_amount} (tax included)\n\n[Pay by]\n{pay_by}\n\n[Bank account]\n{bank_account}\n\n[Delivery]\n{delivery_plan}\n\nPlease note that any transfer fees are to be paid by the sender.\nPlease use the name on your request as the sender name (let us know if it differs).\nWe will start work once we confirm your payment.",
+    },
+  },
+  {
+    // 演奏依頼の振込案内（納品はないので、金額・期限・振込先だけ）
+    key: "pay_bank_perf",
+    title: { ja: "振込先の案内", en: "Bank transfer" },
+    kinds: ["performance_quote"],
     purposes: ["payment_bank"],
     order: 20,
     text: {
-      ja: "お支払い金額は {confirmed_amount}（税込み）です。下記の口座へお振り込みください。\n{bank_account}\nお振込みの期限: {pay_by}\nお振込みの名義は、ご依頼のお名前でお願いします（異なる場合はお知らせください）。",
-      en: "The total is {confirmed_amount} (tax included). Please transfer it to the account below.\n{bank_account}\nPlease transfer by: {pay_by}\nPlease use the name on your request as the sender name (let us know if it differs).",
+      ja: "お支払い金額は {confirmed_amount}（税込み）です。下記の口座へお振り込みください。\n\n【お支払い期限】\n{pay_by}\n\n【お振込先】\n{bank_account}\n\n恐れ入りますが、振込手数料はお客様にてご負担ください。\nお振込みの名義は、ご依頼のお名前でお願いします（異なる場合はお知らせください）。",
+      en: "The total is {confirmed_amount} (tax included). Please transfer it to the account below.\n\n[Pay by]\n{pay_by}\n\n[Bank account]\n{bank_account}\n\nPlease note that any transfer fees are to be paid by the sender.\nPlease use the name on your request as the sender name (let us know if it differs).",
     },
   },
   {
     key: "pay_start_after",
     title: { ja: "入金後に開始", en: "Work starts after payment" },
     kinds: ["bowing", "recording"],
-    purposes: ["payment_card", "payment_bank"],
+    purposes: ["payment_card"],
     order: 30,
-    text: { ja: "ご入金を確認しましたら作業を始め、{deadline} までにお届けします。", en: "We will start as soon as we confirm your payment and deliver by {deadline}." },
+    text: { ja: "ご入金を確認しましたら作業を始め、{delivery_plan}にお届けします。", en: "We will start as soon as we confirm your payment and deliver {delivery_plan}." },
   },
   {
     key: "pay_perf_after",
@@ -519,7 +535,8 @@ export function buildReply(input: BuildInput): BuildResult {
 
   const used = new Set<string>();
   for (const b of candidates) for (const m of b.text[locale].matchAll(VAR)) used.add(m[1]);
-  const inputKeys = (inputsByPurpose[purpose] ?? []).filter((k) => used.has(k));
+  // 納期の日時（deadline）は、納品の予定（delivery_plan）を使う返信でも入力欄に出す（空なら納期の条件が入る）
+  const inputKeys = (inputsByPurpose[purpose] ?? []).filter((k) => used.has(k) || (k === "deadline" && used.has("delivery_plan")));
 
   return {
     subject,
@@ -528,6 +545,12 @@ export function buildReply(input: BuildInput): BuildResult {
     available: candidates.map((b) => ({ key: b.key, title: b.title[locale], selected: chosen.has(b.key), auto: auto.has(b.key) })),
     missing: [...missing],
   };
+}
+
+/** 納期の条件（入金前に確定日時を出さない。2026-12-01）: 例「ご入金の確認後 48 時間以内」 */
+export function deliveryTerm(hours: number, lang: Locale): string {
+  if (lang === "ja") return `ご入金の確認後 ${hours === 168 ? "1 週間" : `${hours} 時間`}以内`;
+  return `within ${hours === 168 ? "1 week" : `${hours} hours`} of confirming your payment`;
 }
 
 /** mailto: のリンク（宛先・件名・本文を安全にエンコードする）。メールアプリが開くことや送信完了は保証しない */

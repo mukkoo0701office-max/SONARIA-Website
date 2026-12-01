@@ -3,7 +3,7 @@
 // 将来はサーバー側（認証済みの管理者 API）に接続する実装を追加し、getAdminRepository() で切り替える。
 // 注: 本番のデータを静的な HTML／JavaScript に埋め込んではいけない（docs/admin/ADMIN_SYSTEM_DESIGN.md）
 
-import type { NextAction, InquiryBox,
+import type { BankAccount, NextAction, InquiryBox,
   AdReport,
   AdSettings,
   SiteDailyMetric,
@@ -91,6 +91,10 @@ export interface AdminRepository {
   deleteTestData(): Promise<{ submissions: number; students: number; requests: number }>;
   /** 銀行振込の振込先（申込完了の画面に出す文面）。未設定なら null */
   getBankInfo(): Promise<string | null>;
+  /** 振込先（項目ごと）。返信メールに自動で差し込む。未登録なら null */
+  getBankAccount(): Promise<BankAccount | null>;
+  /** 振込先を登録（null で削除）。申込完了の画面の文面も自動で作り直す */
+  setBankAccount(a: BankAccount | null): Promise<BankAccount | null>;
   setBankInfo(text: string): Promise<string | null>;
   /** 添付ファイルを開く URL（短時間だけ有効）。ファイルの保存先が無い環境では null */
   attachmentUrl(path: string): Promise<string | null>;

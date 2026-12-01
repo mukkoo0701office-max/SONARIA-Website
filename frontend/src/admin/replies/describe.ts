@@ -5,7 +5,10 @@
 import { getDictionary } from "@/data/dictionaries";
 // 管理画面と返信文は日本語・英語だけ（多言語化の対象外。docs/i18n/I18N_FOUNDATION.md）
 type Locale = "ja" | "en";
-import { lessonPlans } from "@/data/orders/config";
+import { deliveryOptions, lessonPlans } from "@/data/orders/config";
+
+// 納期の時間（申込の納期 ID → 時間。返信の「ご入金の確認後 48 時間以内」に使う）
+const DELIVERY_HOURS: Record<string, string> = Object.fromEntries(deliveryOptions.map((o) => [o.id, String(o.hours)]));
 
 export type SubmissionKind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application";
 export type RawSubmission = { kind: SubmissionKind; locale: Locale; payload: Record<string, unknown>; estimate: number | null; receiptNo: string; receivedAt: string };
@@ -94,6 +97,7 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
     facts.requested_date = mode === "undecided" ? undefined : dateText || undefined;
     facts.schedule_undecided = mode === "undecided" ? "1" : undefined;
     facts.ensemble = ens && ens !== "other" ? pq.ensemble.options[ens] : s(p.instruments) || undefined;
+    facts.request_summary = facts.ensemble ? (locale === "ja" ? `${facts.service_name}（${facts.ensemble}）` : `${facts.service_name} (${facts.ensemble})`) : facts.service_name;
     facts.budget = budget && budget !== "undecided" ? pq.budget.options[budget] : undefined;
     facts.budget_undecided = budget === "undecided" ? "1" : undefined;
   } else if (raw.kind === "teacher_application") {
@@ -148,6 +152,10 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
       facts.pages = s(b.pages) ? l.pages(s(b.pages)) : undefined;
       facts.score_title = s(b.score) || undefined;
       facts.delivery = of.delivery.options[dl];
+      facts.delivery_hours = DELIVERY_HOURS[dl];
+      // 【ご依頼内容】の 1 行（例: 運弓のみ・5 ページ（曲名））
+      facts.request_summary =
+        [facts.work_type, facts.pages].filter(Boolean).join(locale === "ja" ? "・" : ", ") + (facts.score_title ? (locale === "ja" ? `（${facts.score_title}）` : ` (${facts.score_title})`) : "") || undefined;
     } else {
       const r = isObj(p.recording) ? p.recording : {};
       const tracks = isObj(r.tracks) ? r.tracks : {};
@@ -161,6 +169,8 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
       row(of.delivery.heading, of.delivery.options[dl] ?? s(r.delivery));
       facts.tracks = list || undefined;
       facts.delivery = of.delivery.options[dl];
+      facts.delivery_hours = DELIVERY_HOURS[dl];
+      facts.request_summary = list ? [facts.service_name, list].filter(Boolean).join(locale === "ja" ? "・" : ": ") : undefined;
     }
     if (raw.estimate != null) {
       rows.push({ label: l.estimate, value: yen(raw.estimate, locale) });

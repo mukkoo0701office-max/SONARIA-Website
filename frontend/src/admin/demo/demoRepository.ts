@@ -3,7 +3,7 @@
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -61,8 +61,23 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     const q = computeQuote({ service: "recording", tracks: { violin: 2, cello: 1 }, delivery: "threePlus" }, SEED_PRICES, "jp", day);
     rec.billing = { region: "jp", currency: "JPY", paymentMethod: "bank_transfer", serverQuote: q.ok ? q : undefined };
   }
+  // 銀行振込の返信（振込先の自動挿入）を試せるよう、2 件目の録音に確定金額と送信時の原文を付ける（デモ）
+  const rec2 = db.inquiries.filter((i) => i.kind === "recording")[1];
+  if (rec2) {
+    const q = computeQuote({ service: "recording", tracks: { violin: 2, cello: 1 }, delivery: "threePlus" }, SEED_PRICES, "jp", day);
+    rec2.billing = { region: "jp", currency: "JPY", paymentMethod: "bank_transfer", serverQuote: q.ok ? q : undefined, confirmed: q.ok ? { amount: q.total, currency: "JPY", at: isoDateTime(today) } : undefined };
+    rec2.raw = {
+      kind: "recording",
+      locale: "ja",
+      receiptNo: rec2.receiptNo,
+      receivedAt: rec2.receivedAt,
+      estimate: q.ok ? q.total : null,
+      payload: { service: "recording", locale: "ja", billingRegion: "jp", paymentMethod: "bank_transfer", recording: { tracks: { violin: 2, viola: 0, cello: 1, other: 0 }, delivery: "threePlus" }, customer: { name: rec2.requester.name, email: rec2.requester.email } },
+    };
+  }
 
   const lessons = createDemoLessonRepo();
+  let demoBank: BankAccount | null = { bankName: "デモ銀行", branchName: "本店", accountType: "普通", accountNumber: "0000000", accountHolder: "ソナリア（デモ）" };
   // デモ用の「やること」の文言（本番はデータベースの next_action_rules）
   const rule = (code: string, ja: boolean): { title: string; steps: string[] } =>
     ({
@@ -160,6 +175,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         ],
         recentFailures: [],
       });
+    },
+    // デモ: 架空の振込先（実在しない値）
+    getBankAccount: async () => wait(demoBank),
+    async setBankAccount(a) {
+      demoBank = a;
+      return wait(a);
     },
     async getBankInfo() {
       return wait(bankInfo);

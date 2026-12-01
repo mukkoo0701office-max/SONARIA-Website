@@ -970,6 +970,22 @@ if (SERVICE_ROLE_KEY) {
     assert.ok(due && due.urgent === true);
   });
 
+  await check("振込先: 項目ごとに登録（口座番号は 7 桁にそろえる）。申込完了の文面も自動で作る。管理人だけ", async () => {
+    const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    const acct = { bank_name: "テスト銀行", branch_name: "本店", account_type: "普通", account_number: "１２３-４５６７", account_holder: "ソナリア" };
+    assert.notEqual((await someone("rpc/admin_set_bank_account", { method: "POST", body: JSON.stringify({ p_account: acct }) })).status, 200);
+    assert.notEqual((await rpc("admin_set_bank_account", { p_account: { ...acct, account_number: "12345" } })).status, 200);
+    assert.notEqual((await rpc("admin_set_bank_account", { p_account: { ...acct, account_type: "貯蓄" } })).status, 200);
+    const r = await rpc("admin_set_bank_account", { p_account: acct });
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.equal((await r.json()).account_number, "1234567");
+    assert.equal((await (await rpc("admin_get_bank_account", {})).json()).bank_name, "テスト銀行");
+    assert.match(psql("select value from private.settings where key = 'bank_transfer_info'"), /口座番号：1234567/);
+    // 削除すると、申込完了の文面も消える
+    assert.equal((await rpc("admin_set_bank_account", { p_account: null })).status, 200);
+    assert.equal(psql("select count(*) from private.settings where key in ('bank_account', 'bank_transfer_info')"), "0");
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");
