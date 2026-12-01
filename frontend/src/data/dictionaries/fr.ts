@@ -530,7 +530,7 @@ export const fr: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violoniste. Outre ses concerts classiques, il est actif dans l’enregistrement pour le cinéma et la télévision, l’accompagnement live d’artistes, la composition et l’arrangement, le développement d’applications et l’enseignement musical."],
+          paragraphs: ["Violoniste / développeur de systèmes. Outre ses concerts classiques, il est actif dans l’enregistrement pour le cinéma et la télévision, l’accompagnement live d’artistes, la composition et l’arrangement, le développement d’applications et l’enseignement musical."],
         },
         {
           heading: "Parcours",

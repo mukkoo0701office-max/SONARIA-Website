@@ -530,7 +530,7 @@ export const de: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Geiger. Neben klassischen Auftritten tätig bei Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik."],
+          paragraphs: ["Geiger / Systementwickler. Neben klassischen Auftritten tätig bei Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik."],
         },
         {
           heading: "Werdegang",

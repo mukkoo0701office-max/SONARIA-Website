@@ -530,7 +530,7 @@ export const es: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinista. Además de su actividad como intérprete clásico, trabaja en grabaciones para cine y televisión, acompañamiento en directo de artistas, composición y arreglos, desarrollo de aplicaciones y educación musical."],
+          paragraphs: ["Violinista / desarrollador de sistemas. Además de su actividad como intérprete clásico, trabaja en grabaciones para cine y televisión, acompañamiento en directo de artistas, composición y arreglos, desarrollo de aplicaciones y educación musical."],
         },
         {
           heading: "Trayectoria",
