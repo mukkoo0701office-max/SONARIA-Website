@@ -129,10 +129,11 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(500);
   // 予約申請（LR-…）も選んで削除できる。これからの確定レッスンがあれば確認画面に出す
   await page.goto(`${base}/admin/inquiries/?kind=lesson_request`, { waitUntil: "networkidle" });
-  const reqBefore = await page.locator("ul.grid li").count();
   await page.locator("button", { hasText: /^選択$/ }).click();
   const confirmedCard = page.locator("li button[aria-pressed]", { hasText: "確定" }).first();
   check(`${vp}: confirmed request shows the confirmed time, not wishes`, (await confirmedCard.count()) === 1 && !(await confirmedCard.innerText()).includes("希望"), await confirmedCard.innerText().catch(() => "none"));
+  // 「確定 12/3(水) 15:00」の部分（削除後に一覧から消えたことの確認に使う）
+  const confirmedText = ((await confirmedCard.innerText()).match(/確定 [^\n]+/) ?? [""])[0].trim();
   await confirmedCard.click();
   await page.locator("button", { hasText: /^削除$/ }).last().click();
   await page.locator("dialog[open]", { hasText: "次の確定レッスンも取り消されます" }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -140,7 +141,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-delete-request-confirm`, false);
   await page.locator("dialog[open] button", { hasText: "削除する" }).click();
   await page.locator('[role="status"]', { hasText: "件を削除しました" }).waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: booking request can be deleted`, (await page.locator('[role="status"]', { hasText: "件を削除しました" }).count()) === 1 && (await page.locator("ul.grid li").count()) === reqBefore - 1, `${reqBefore} → ${await page.locator("ul.grid li").count()}`);
+  check(`${vp}: booking request can be deleted`, (await page.locator('[role="status"]', { hasText: "件を削除しました" }).count()) === 1 && !!confirmedText && (await page.getByText(confirmedText, { exact: false }).count()) === 0, confirmedText);
   if (vp === "mobile") {
     // カードを右へ払う → アーカイブ（元に戻せる）。払っただけでは詳細は開かない
     await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
