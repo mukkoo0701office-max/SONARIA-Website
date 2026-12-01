@@ -149,6 +149,7 @@ function toInquiry(row: Row): Inquiry {
     caseStatus: (CASE.includes(r.status) ? r.status : "new") as CaseStatus,
     scheduledAt: str(a.scheduledAt) || undefined,
     dueDate: str(a.dueDate) || undefined,
+    dueTime: /^\d{2}:\d{2}$/.test(str(a.dueTime)) ? str(a.dueTime) : undefined,
     quote: isObj(a.quote) ? (a.quote as Inquiry["quote"]) : undefined,
     payment: isObj(a.payment) ? (a.payment as Inquiry["payment"]) : undefined,
     internalMemo: r.admin_note ?? "",
@@ -236,7 +237,7 @@ export function createSupabaseRepository(): AdminRepository {
       if (patch.replyState) p.replied = patch.replyState === "replied";
       if (patch.internalMemo !== undefined) p.admin_note = patch.internalMemo;
       const adminData: Obj = {};
-      for (const k of ["scheduledAt", "dueDate", "quote", "payment"] as const) if (k in patch) adminData[k] = patch[k] ?? null;
+      for (const k of ["scheduledAt", "dueDate", "dueTime", "quote", "payment"] as const) if (k in patch) adminData[k] = patch[k] ?? null;
       if (Object.keys(adminData).length) p.admin_data = adminData;
       return toInquiry(await update(id, p, note));
     },

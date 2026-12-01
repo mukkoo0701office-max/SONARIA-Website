@@ -472,6 +472,11 @@ if (SERVICE_ROLE_KEY) {
     const b = await json(await rpc("admin_record_bank_receipt", { p_payment: pay.id, p_amount: 2000, p_received_on: today, p_request_id: crypto.randomUUID() }));
     assert.equal(b.status, "paid");
     assert.equal(psql(`select status from public.submissions where id = '${sid}'`), "paid");
+    // 入金の確認で納期が入る（選んだ納期の時間後。日本時間・正時）。不足のあいだは入らない
+    const due = JSON.parse(psql(`select json_build_object('d', admin_data ->> 'dueDate', 't', admin_data ->> 'dueTime', 'h', round(extract(epoch from ((admin_data ->> 'dueDate') || ' ' || (admin_data ->> 'dueTime'))::timestamp - (now() at time zone 'Asia/Tokyo')) / 3600))::text from public.submissions where id = '${sid}'`));
+    assert.match(due.t, /^\d{2}:00$/);
+    const hours = { nextDay: 48, twoDays: 72, threePlus: 168 }[bowing("jp").bowing.delivery];
+    assert.ok(due.h >= hours - 1 && due.h <= hours + 1, JSON.stringify(due));
     // 入金が確定金額に届いたので「対応中」へ進められる
     assert.equal((await rpc("admin_update_submission", { p_id: sid, p_patch: { status: "in_progress" } })).status, 200);
   });
@@ -608,6 +613,9 @@ if (SERVICE_ROLE_KEY) {
     const row = JSON.parse(psql(`select json_build_object('a', confirmed_amount, 'c', confirmed_currency, 's', status, 'by', confirmed_snapshot ->> 'confirmed_by')::text from public.submissions where receipt_no = '${r.receipt}'`));
     assert.deepEqual(row, { a: 5000, c: "JPY", s: "awaiting_payment", by: "auto" });
     assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${r.receipt}' and p.method = 'bank_transfer' and p.status = 'link_sent'`), "1");
+    // お客さまに出した支払い期限が、案件の支払い期限にも入る（要点カード・期限切れの「やること」に使う）
+    const due = JSON.parse(psql(`select (admin_data -> 'payment')::text from public.submissions where receipt_no = '${r.receipt}'`));
+    assert.deepEqual({ d: due.dueDate, t: due.dueTime, s: due.status }, { d: r.payment.payBy, t: "23:59", s: "billed" });
     // 通信の再試行（同じ送信 ID）では、同じ振込先を返し、請求を増やさない
     const again = await (await post(body, { ip: "203.0.113.120", key })).json();
     assert.equal(again.receipt, r.receipt);

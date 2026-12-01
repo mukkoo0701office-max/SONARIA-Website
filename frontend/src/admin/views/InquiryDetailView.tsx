@@ -218,8 +218,8 @@ export default function InquiryDetailView() {
                     {row(t.detail.sAmount, amount)}
                     {b?.paymentMethod && row(t.detail.sMethod, t.detail.sMethods[b.paymentMethod])}
                     {(billedOnline || lastPay) && row(t.detail.sPay, lastPay ? t.pay.status[lastPay.status] : t.detail.sPayNone, lastPay?.status === "disputed")}
-                    {row(t.detail.sPayDue, payDue ? `${fmtDate(payDue, locale)}${payOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, payOver)}
-                    {row(t.detail.sDue, inq.dueDate ? `${fmtDate(inq.dueDate, locale)}${dueOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, dueOver)}
+                    {row(t.detail.sPayDue, payDue ? `${fmtDate(payDue, locale)}${inq.payment?.dueTime ? ` ${inq.payment.dueTime}` : ""}${payOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, payOver)}
+                    {row(t.detail.sDue, inq.dueDate ? `${fmtDate(inq.dueDate, locale)}${inq.dueTime ? ` ${inq.dueTime}` : ""}${dueOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, dueOver)}
                   </dl>
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                     {inq.attachments.length > 0 ? (

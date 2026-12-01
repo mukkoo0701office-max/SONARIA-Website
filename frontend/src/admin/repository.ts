@@ -35,7 +35,7 @@ import type { BankAccount, NextAction, InquiryBox,
 
 export type RepositoryKind = "demo" | "server";
 
-export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "quote" | "payment" | "internalMemo">>;
+export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "dueTime" | "quote" | "payment" | "internalMemo">>;
 
 import type { LessonRepo } from "./lessons/types";
 
