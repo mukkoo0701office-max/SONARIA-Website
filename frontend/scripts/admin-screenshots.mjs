@@ -344,7 +344,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.keyboard.press("ArrowDown");
   await page.waitForTimeout(500);
   await page.locator("dialog[open] button", { hasText: "生徒へのお知らせを確認" }).click();
-  await page.locator("dialog[open] textarea").first().waitFor({ timeout: 5000 }).catch(() => {});
+  // お知らせの確認画面（「日時を変更する」のボタンが出るまで待つ。入力画面にもひとことの欄がある）
+  await page.locator("dialog[open] button", { hasText: /^日時を変更する$/ }).waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: move preview shows the change notice`, (await page.locator("dialog[open] input").first().inputValue()).includes("日時変更"));
   await page.locator("dialog[open] button", { hasText: /^日時を変更する$/ }).click();
   await page.locator('dialog[open] [role="status"]', { hasText: "日時を変更しました" }).waitFor({ timeout: 5000 }).catch(() => {});
