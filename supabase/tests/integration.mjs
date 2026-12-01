@@ -591,10 +591,11 @@ if (SERVICE_ROLE_KEY) {
   // ── 申込の直後の支払い（2026-11-29）。CI の鍵は本番の形（sk_live_ci_dummy）なので、カードは自動では作られない ──
   await check("申込の直後: 振込先を設定すると、振込の申込に振込先・金額・期限を返し、金額を自動で確定する", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
-    assert.notEqual((await someone("rpc/admin_set_bank_info", { method: "POST", body: JSON.stringify({ p_text: "x" }) })).status, 200);
-    assert.equal((await rpc("admin_set_bank_info", { p_text: "  テスト銀行 テスト支店 普通 0000000 ソナリア  " })).status, 200);
+    // 振込先は項目ごとに登録する（以前の文章での登録は 2026-12-01 に廃止）
+    assert.equal((await rpc("admin_set_bank_info", { p_text: "x" })).status >= 400, true);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ソナリア" } })).status, 200);
     const got = await (await rpc("admin_get_bank_info", {})).json();
-    assert.equal(got, "テスト銀行 テスト支店 普通 0000000 ソナリア");
+    assert.match(got, /銀行名：テスト銀行\n支店名：テスト支店/);
 
     const key = crypto.randomUUID();
     const body = bowing("jp", { paymentMethod: "bank_transfer" });
@@ -632,7 +633,7 @@ if (SERVICE_ROLE_KEY) {
   });
 
   await check("申込の直後: 振込先を消すと、振込も自動では案内しない", async () => {
-    assert.equal((await rpc("admin_set_bank_info", { p_text: "" })).status, 200);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: null })).status, 200);
     const r = await (await post(bowing("jp", { paymentMethod: "bank_transfer" }), { ip: "203.0.113.125" })).json();
     assert.equal(r.payment.mode, "none");
     assert.equal(psql(`select status from public.submissions where receipt_no = '${r.receipt}'`), "new");
@@ -688,11 +689,11 @@ if (SERVICE_ROLE_KEY) {
     let c = await conf();
     assert.deepEqual(c.card, { available: false });
     assert.equal(c.bankTransfer.available, false);
-    assert.equal((await rpc("admin_set_bank_info", { p_text: "テスト銀行" })).status, 200);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ソナリア" } })).status, 200);
     c = await conf();
     assert.equal(c.bankTransfer.available, true);
     assert.equal(JSON.stringify(c).includes("テスト銀行"), false, "振込先そのものは返さない");
-    assert.equal((await rpc("admin_set_bank_info", { p_text: "" })).status, 200);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: null })).status, 200);
   });
 
   await check("決済の設定チェック: 管理人だけ・鍵が使えなくても理由を返す", async () => {
@@ -810,8 +811,13 @@ if (SERVICE_ROLE_KEY) {
     const r = await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: key, day: jstDay(5), start: "13:00" });
     assert.equal(r.status, 200, await r.clone().text());
     const j = await r.json();
-    assert.equal(j.mail.status, "failed"); // 送信元が未設定（CI）。操作は実行され、文面は履歴に残る
-    assert.match(j.mail.error, /not_configured/);
+    assert.equal(j.mail.status, "manual"); // 送信元が未設定（CI）。操作は実行され、文面は「メールアプリで送る分」として残る
+    // 管理人が「送ったので記録する」。管理人以外は不可・二度目は不可
+    const someoneM = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someoneM("rpc/admin_mark_mail_sent", { method: "POST", body: JSON.stringify({ p_id: j.mail.id }) })).status, 204);
+    assert.ok([200, 204].includes((await rpc("admin_mark_mail_sent", { p_id: j.mail.id })).status));
+    assert.equal(psql(`select status || ':' || provider_id from public.email_notifications where id = '${j.mail.id}'`), "sent:manual");
+    assert.ok(![200, 204].includes((await rpc("admin_mark_mail_sent", { p_id: j.mail.id })).status));
     // 同じ操作の送り直し: 予約もメールも増えない
     assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: key, day: jstDay(5), start: "13:00" })).status, 200);
     assert.equal(psql(`select count(*) from public.lesson_bookings where request_id = '${reqId}'`), "1");

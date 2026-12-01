@@ -88,6 +88,9 @@ export function createSupabaseLessonRepo(): LessonRepo {
     preview: (requestId, kind, opts) => callFunction("lesson-admin", { action: "preview", requestId, kind, ...opts }),
     respond: (action, requestId, requestKey, opts) => callFunction("lesson-admin", { action, requestId, requestKey, ...opts }),
     resendMail: (notificationId) => callFunction("lesson-admin", { action: "resend", notificationId }),
+    async markMailSent(notificationId) {
+      await rest("rpc/admin_mark_mail_sent", { method: "POST", body: { p_id: notificationId } });
+    },
     async markHeld(requestId) {
       await rest("rpc/admin_lesson_mark_held", { method: "POST", body: { p_request: requestId } });
     },

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import TimeWheel from "../TimeWheel";
 import { useAdmin, useAdminData } from "../AdminContext";
+import ManualMail from "./ManualMail";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import type { Booking, MailPreview } from "./types";
@@ -79,7 +80,7 @@ export default function LessonRequestDetailView() {
     setBusy(true);
     try {
       const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body });
-      const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : t.mailFailed(r.mail.error ?? "");
+      const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : r.mail.status === "manual" ? t.mailManual : t.mailFailed(r.mail.error ?? "");
       setFlash({ ok: true, text: `${t.done[preview.action]}${mailText ? ` ／ ${mailText}` : ""}` });
       setPreview(null);
       setOpKey(crypto.randomUUID());
@@ -108,6 +109,22 @@ export default function LessonRequestDetailView() {
           <>
             <PageTitle title={`${d.request.requestNo}`} actions={<Badge tone={d.request.status === "pending" ? "warn" : d.request.status === "confirmed" ? "good" : d.request.status === "unmatched" ? "danger" : "neutral"}>{c.requestStatus[d.request.status]}</Badge>} />
             {flash && <p role={flash.ok ? "status" : "alert"} className={`rounded-control border px-3 py-2 text-[13px] ${flash.ok ? "border-[#9fd9a9] bg-[#eefaf0]" : "border-[#e0a0a0] bg-[#fdeeee]"}`}>{flash.text}</p>}
+
+            {/* メールアプリで送る分（送信元の設定ができるまで）。いちばん上に出して、送ったら記録する */}
+            {d.mails
+              .filter((m) => m.status === "manual")
+              .map((m) => (
+                <ManualMail
+                  key={m.id}
+                  mail={m}
+                  labels={{ open: t.openMailApp, mark: t.markSent, note: t.mailManual }}
+                  onMarked={async () => {
+                    await repo!.lessons.markMailSent(m.id);
+                    setFlash({ ok: true, text: t.markedSent });
+                    data.reload();
+                  }}
+                />
+              ))}
 
             {d.request.status === "unmatched" && (
               <Card title={t.unmatchedTitle}>
@@ -205,7 +222,7 @@ export default function LessonRequestDetailView() {
                     <li key={m.id} className="rounded-control border border-line p-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold">{m.subject}</span>
-                        <Badge tone={m.status === "sent" ? "good" : m.status === "failed" ? "danger" : "neutral"}>{m.status}</Badge>
+                        <Badge tone={m.status === "sent" ? "good" : m.status === "failed" ? "danger" : m.status === "manual" ? "warn" : "neutral"}>{t.mailStatus[m.status]}</Badge>
                       </div>
                       <p className="text-muted">{m.toEmail} ／ {m.createdAt.slice(0, 16).replace("T", " ")}{m.error ? ` ／ ${m.error}` : ""}</p>
                       {m.status === "failed" && (
