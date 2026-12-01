@@ -36,6 +36,12 @@
 
 ---
 
+## AIフロントエンドUI/UX品質規約 [提案]
+
+共通の品質向上ガイド: [`docs/AI_FRONTEND_UIUX_STANDARDS_JA.md`](docs/AI_FRONTEND_UIUX_STANDARDS_JA.md)。Claude Code・Codex・Cursor・Antigravity等でUI改善作業を始める際は必ず確認する。**承認済みデザイントークン・既存の確定仕様が優先**。外部Skillは自動インストール済みとはみなさない。UI変更後は状態別テストと、可能ならPlaywrightによるPC/スマホ・日英の実ブラウザ検証を実施する。
+
+---
+
 ## デザイン [確定: 承認済みの基準]
 
 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` と `prototypes/score-search-ui-v1.html` を基準にする。
