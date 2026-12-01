@@ -330,6 +330,50 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: sheet marks the mail as sent`, (await page.locator('dialog[open] [role="status"]', { hasText: "送ったと記録しました" }).count()) === 1);
   await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
 
+  // 確定したレッスンを押す → 日時を変更（ホイール）→ お知らせを確認 → 変更 → メールアプリで送る
+  await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await page.locator('button[aria-pressed]', { hasText: "週" }).click();
+  await page.locator("button", { hasText: "【確定】デモ 花子" }).first().click();
+  await page.locator("dialog[open] button", { hasText: "日時を変更" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirmed lesson opens change/cancel sheet`, (await page.locator("dialog[open] button", { hasText: "日時を変更" }).count()) === 1 && (await page.locator("dialog[open] button", { hasText: "キャンセル" }).count()) === 1);
+  await shot(page, `${vp}-lesson-manage`, false);
+  await page.locator("dialog[open] button", { hasText: "日時を変更" }).click();
+  await page.locator("dialog[open] #move-start").waitFor();
+  await page.locator("#move-start").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(500);
+  await page.locator("dialog[open] button", { hasText: "生徒へのお知らせを確認" }).click();
+  // お知らせの確認画面（「日時を変更する」のボタンが出るまで待つ。入力画面にもひとことの欄がある）
+  await page.locator("dialog[open] button", { hasText: /^日時を変更する$/ }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: move preview shows the change notice`, (await page.locator("dialog[open] input").first().inputValue()).includes("日時変更"));
+  await page.locator("dialog[open] button", { hasText: /^日時を変更する$/ }).click();
+  await page.locator('dialog[open] [role="status"]', { hasText: "日時を変更しました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: lesson moved and mail app offered`, (await page.locator('dialog[open] [role="status"]', { hasText: "日時を変更しました" }).count()) === 1 && (await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
+
+  // 生徒の画面: これからのレッスン（変更・キャンセル）→ キャンセル（理由・料金）／領収書を作る → 印刷画面
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  await page.locator("#st-upcoming").waitFor();
+  check(`${vp}: student page lists upcoming lesson with actions`, (await page.locator("section:has(#st-upcoming) button", { hasText: "日時を変更" }).count()) >= 1 && (await page.locator("section:has(#st-upcoming) button", { hasText: "キャンセル" }).count()) >= 1);
+  await noOverflow(page, `${vp} student detail`);
+  await shot(page, `${vp}-student-detail`);
+  await page.locator("section:has(#st-upcoming) button", { hasText: "キャンセル" }).first().click();
+  await page.locator('dialog[open] input[name="cancel-fee"]').first().waitFor();
+  check(`${vp}: cancel asks reason and fee`, (await page.locator('dialog[open] input[name="cancel-reason"]').count()) === 2 && (await page.locator('dialog[open] input[name="cancel-fee"]').count()) === 2);
+  await shot(page, `${vp}-lesson-cancel`, false);
+  await page.keyboard.press("Escape");
+  await page.locator("section:has(#st-receipts) summary", { hasText: "領収書を作る" }).click();
+  await page.locator("section:has(#st-receipts) button", { hasText: "月謝" }).click();
+  await page.locator("section:has(#st-receipts) button", { hasText: /^発行する$/ }).click();
+  await page.waitForURL(/\/admin\/students\/receipt\//, { timeout: 5000 }).catch(() => {});
+  await page.locator("article").waitFor({ timeout: 5000 }).catch(() => {});
+  const receiptText = await page.locator("article").innerText().catch(() => "");
+  check(`${vp}: receipt shows recipient, amount and issuer`, receiptText.includes("デモ 花子 様") && receiptText.includes("¥20,000") && receiptText.includes("SONARIA") && receiptText.includes("デモ 運営者"), receiptText.slice(0, 80));
+  check(`${vp}: receipt offers print/PDF`, (await page.locator("button", { hasText: "印刷・PDF に保存" }).count()) === 1);
+  await noOverflow(page, `${vp} receipt`);
+  await shot(page, `${vp}-receipt`);
+
   // 収益: 年別に切り替え、表で見る
   await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
   await page.locator('button[aria-pressed]', { hasText: "年別" }).click();

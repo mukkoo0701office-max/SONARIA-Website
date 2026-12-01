@@ -1,18 +1,20 @@
 // レッスン予約・生徒管理（本番の接続）。読み取りは表（管理人だけが読める）、変更は管理人用の関数と Edge Function lesson-admin
 import { callFunction, rest } from "../supabase/client";
-import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Student } from "./types";
+import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
 
 type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean };
 type ContractRow = { id: string; version: number; plan_type: Contract["plan"]; unit_price: number | null; monthly_fee: number | null; discount: number; discount_reason: string | null; lesson_minutes: number; monthly_count: number | null; ticket_count: number | null; start_date: string; note: string | null; created_at: string; superseded_at: string | null };
 type CandRow = { day: string; from_time: string; to_time: string };
 type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null; is_test?: boolean };
-type BookingRow = { id: string; request_id: string; student_id: string; starts_at: string; ends_at: string; status: Booking["status"]; booked_amount: number; students?: { full_name: string } | null };
+type BookingRow = { id: string; request_id: string; student_id: string; starts_at: string; ends_at: string; status: Booking["status"]; booked_amount: number; cancel_charged?: boolean; cancel_reason?: "student" | "teacher" | null; students?: { full_name: string } | null };
+type ReceiptRow = { id: string; receipt_no: string; student_id: string; issued_on: string; payer_name: string; amount: number; description: string; paid_on: string | null; paid_method: Receipt["paidMethod"]; booking_ids: string[] | null; issuer: ReceiptIssuer; created_at: string; voided_at: string | null; void_reason: string | null; students?: { full_name: string; email: string } | null };
+const toReceipt = (r: ReceiptRow): Receipt => ({ id: r.id, receiptNo: r.receipt_no, studentId: r.student_id, issuedOn: r.issued_on, payerName: r.payer_name, amount: r.amount, description: r.description, paidOn: r.paid_on, paidMethod: r.paid_method, bookingIds: r.booking_ids ?? [], issuer: r.issuer, createdAt: r.created_at, voidedAt: r.voided_at, voidReason: r.void_reason });
 
 const toStudent = (r: StudentRow): Student => ({ id: r.id, studentNo: r.student_no, status: r.status, fullName: r.full_name, email: r.email, phone: r.phone, instrument: r.instrument, applicantNote: r.applicant_note, adminNote: r.admin_note, locale: r.locale, createdAt: r.created_at, approvedAt: r.approved_at, isTest: r.is_test === true });
 const toContract = (r: ContractRow): Contract => ({ id: r.id, version: r.version, plan: r.plan_type, unitPrice: r.unit_price, monthlyFee: r.monthly_fee, discount: r.discount, discountReason: r.discount_reason ?? "", minutes: r.lesson_minutes, monthlyCount: r.monthly_count, ticketCount: r.ticket_count, startDate: r.start_date, note: r.note ?? "", createdAt: r.created_at, supersededAt: r.superseded_at });
 const hm = (t: string) => t.slice(0, 5);
 const toRequest = (r: RequestRow): LessonRequest => ({ id: r.id, requestNo: r.request_no, status: r.status, enteredName: r.entered_name, enteredDigits: r.entered_digits, studentId: r.student_id, createdAt: r.created_at, isTest: r.is_test === true, candidates: (r.lesson_candidates ?? []).map((c) => ({ day: c.day, from: hm(c.from_time), to: hm(c.to_time) })).sort((a, b) => a.day.localeCompare(b.day)) });
-const toBooking = (r: BookingRow): Booking => ({ id: r.id, requestId: r.request_id, studentId: r.student_id, startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, bookedAmount: r.booked_amount });
+const toBooking = (r: BookingRow): Booking => ({ id: r.id, requestId: r.request_id, studentId: r.student_id, startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, bookedAmount: r.booked_amount, cancelCharged: r.cancel_charged === true, cancelReason: r.cancel_reason ?? null });
 const enc = encodeURIComponent;
 
 const contractArgs = (id: string, c: ContractInput) => ({
@@ -26,12 +28,13 @@ export function createSupabaseLessonRepo(): LessonRepo {
       return (await rest<StudentRow[]>("students?select=*&order=created_at.desc&limit=1000")).map(toStudent);
     },
     async getStudent(id) {
-      const [s, cs, rs, bs, as] = await Promise.all([
+      const [s, cs, rs, bs, as, rcs] = await Promise.all([
         rest<StudentRow[]>(`students?select=*&id=eq.${enc(id)}`),
         rest<ContractRow[]>(`lesson_contracts?select=*&student_id=eq.${enc(id)}&order=version.desc`),
         rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time)&student_id=eq.${enc(id)}&order=created_at.desc`),
         rest<BookingRow[]>(`lesson_bookings?select=*&student_id=eq.${enc(id)}&order=starts_at.desc`),
         rest<{ id: string; kind: string; note: string | null; created_at: string; request_id: string | null }[]>(`lesson_activities?select=id,kind,note,created_at,request_id&student_id=eq.${enc(id)}&order=created_at.desc&limit=200`),
+        rest<ReceiptRow[]>(`lesson_receipts?select=*&student_id=eq.${enc(id)}&order=created_at.desc`),
       ]);
       if (!s[0]) throw new Error("not_found");
       return {
@@ -40,6 +43,7 @@ export function createSupabaseLessonRepo(): LessonRepo {
         requests: rs.map(toRequest),
         bookings: bs.map(toBooking),
         activities: as.map((a): Activity => ({ id: a.id, kind: a.kind, note: a.note, createdAt: a.created_at, requestId: a.request_id })),
+        receipts: rcs.map(toReceipt),
       };
     },
     async approveStudent(id, c) {
@@ -95,6 +99,24 @@ export function createSupabaseLessonRepo(): LessonRepo {
     async markHeld(requestId) {
       await rest("rpc/admin_lesson_mark_held", { method: "POST", body: { p_request: requestId } });
     },
+    async getReceipt(id) {
+      const rows = await rest<ReceiptRow[]>(`lesson_receipts?select=*,students(full_name,email)&id=eq.${enc(id)}`);
+      if (!rows[0]) throw new Error("not_found");
+      return { ...toReceipt(rows[0]), studentName: rows[0].students?.full_name ?? "", studentEmail: rows[0].students?.email ?? "" };
+    },
+    async createReceipt(studentId, v, requestId) {
+      return toReceipt(
+        await rest<ReceiptRow>("rpc/admin_create_receipt", {
+          method: "POST",
+          body: { p_student: studentId, p_payer: v.payerName, p_amount: v.amount, p_description: v.description, p_issued_on: v.issuedOn, p_paid_on: v.paidOn, p_paid_method: v.paidMethod, p_booking_ids: v.bookingIds, p_request_id: requestId },
+        }),
+      );
+    },
+    async voidReceipt(id, reason) {
+      await rest("rpc/admin_void_receipt", { method: "POST", body: { p_id: id, p_reason: reason } });
+    },
+    getReceiptIssuer: async () => (await rest<ReceiptIssuer | null>("rpc/admin_get_receipt_issuer", { method: "POST", body: {} })) ?? null,
+    setReceiptIssuer: (v) => rest<ReceiptIssuer>("rpc/admin_set_receipt_issuer", { method: "POST", body: { p_issuer: v } }),
     async getSignature() {
       return (await rest<string | null>("rpc/admin_get_setting", { method: "POST", body: { p_key: "mail_signature" } })) ?? null;
     },

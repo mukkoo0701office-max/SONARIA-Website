@@ -16,7 +16,15 @@ export default function StudentsView() {
   const data = useAdminData((r) => r.lessons.listStudents());
   useScrollRestore(data.status === "ready");
   const [tab, setTab] = useState<Tab>("active");
-  const list = (data.data ?? []).filter((s) => s.status === tab);
+  // 次のレッスン（今から 120 日分の確定予約）。在籍の一覧は次のレッスンが近い順に並べる
+  const next = useAdminData((r) => r.lessons.listBookings(new Date().toISOString(), new Date(Date.now() + 120 * 86400e3).toISOString()));
+  const nextOf = new Map<string, string>();
+  for (const b of next.data ?? []) if (b.status === "booked" && !nextOf.has(b.studentId)) nextOf.set(b.studentId, b.startsAt);
+  const when = (iso: string) =>
+    `${new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short" }).format(new Date(iso))} ${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso))}`;
+  const list = (data.data ?? [])
+    .filter((s) => s.status === tab)
+    .sort((a, b) => (nextOf.get(a.id) ?? "9").localeCompare(nextOf.get(b.id) ?? "9"));
   const count = (st: Tab) => (data.data ?? []).filter((s) => s.status === st).length;
 
   return (
@@ -34,21 +42,40 @@ export default function StudentsView() {
         ]}
       />
       <LoadState status={data.status} empty={list.length === 0} onRetry={data.reload}>
-        <Table head={<tr>{[t.cols.no, t.cols.name, t.cols.instrument, t.cols.status, t.cols.created].map((h) => <th key={h} className="px-3 py-2 text-left">{h}</th>)}</tr>}>
+        {/* スマホ: カード（氏名・次のレッスン）。押すと生徒の画面（変更・キャンセル・領収書） */}
+        <ul className="grid gap-2 md:hidden">
           {list.map((s) => (
-            <tr key={s.id} className="border-t border-line">
-              <td className="px-3 py-2 tabular-nums">{s.studentNo ?? "—"}</td>
-              <td className="px-3 py-2">
-                <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(s.id)}`} className="font-semibold text-navy underline">{s.fullName}</Link>
-              </td>
-              <td className="px-3 py-2">{c.instruments[s.instrument] ?? s.instrument}</td>
-              <td className="px-3 py-2"><Badge tone={s.status === "pending" ? "warn" : s.status === "active" ? "good" : "neutral"}>{c.studentStatus[s.status]}</Badge></td>
-              <td className="px-3 py-2 tabular-nums">{s.createdAt.slice(0, 10)}</td>
-            </tr>
+            <li key={s.id}>
+              <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(s.id)}`} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[17px] font-semibold">{s.fullName}</span>
+                  <span className="flex-none text-[12px] text-muted">{c.instruments[s.instrument] ?? s.instrument}</span>
+                </span>
+                <span className="mt-0.5 block text-[14px] tabular-nums">
+                  {tab === "active" ? (nextOf.get(s.id) ? `${t.cols.next}: ${when(nextOf.get(s.id)!)}` : <span className="text-muted">{t.noNext}</span>) : <Badge tone={s.status === "pending" ? "warn" : "neutral"}>{c.studentStatus[s.status]}</Badge>}
+                </span>
+              </Link>
+            </li>
           ))}
-        </Table>
+        </ul>
+        <div className="hidden md:block">
+          <Table head={<tr>{[t.cols.no, t.cols.name, t.cols.instrument, t.cols.next, t.cols.status].map((h) => <th key={h} className="px-3 py-2 text-left">{h}</th>)}</tr>}>
+            {list.map((s) => (
+              <tr key={s.id} className="border-t border-line">
+                <td className="px-3 py-2 tabular-nums">{s.studentNo ?? "—"}</td>
+                <td className="px-3 py-2">
+                  <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(s.id)}`} className="font-semibold text-navy underline">{s.fullName}</Link>
+                </td>
+                <td className="px-3 py-2">{c.instruments[s.instrument] ?? s.instrument}</td>
+                <td className="px-3 py-2 tabular-nums">{nextOf.get(s.id) ? when(nextOf.get(s.id)!) : "—"}</td>
+                <td className="px-3 py-2"><Badge tone={s.status === "pending" ? "warn" : s.status === "active" ? "good" : "neutral"}>{c.studentStatus[s.status]}</Badge></td>
+              </tr>
+            ))}
+          </Table>
+        </div>
         {list.length === 0 && <p className="text-[13px] text-muted">{t.empty}</p>}
       </LoadState>
+      {repo && <IssuerCard />}
       {repo && <SignatureCard />}
     </div>
   );
@@ -78,6 +105,55 @@ function SignatureCard() {
           }}
         >
           {t.signatureSave}
+        </button>
+        {msg && <p role="status" className="text-[13px]">{msg}</p>}
+      </div>
+    </Card>
+  );
+}
+
+// 領収書の発行者（屋号・氏名・住所）。サーバーの設定に保存し、プログラムには置かない
+function IssuerCard() {
+  const { locale, repo } = useAdmin();
+  const t = lessonAdminCopy(locale).receipt;
+  const [v, setV] = useState({ name: "SONARIA", owner: "", address: "", contact: "" });
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    repo?.lessons.getReceiptIssuer().then((x) => x && setV({ name: x.name, owner: x.owner, address: x.address, contact: x.contact ?? "" }), () => {});
+  }, [repo]);
+  const ok = v.name.trim() && v.owner.trim() && v.address.trim();
+  return (
+    <Card title={t.issuerTitle}>
+      <div className="grid gap-3">
+        <p className="text-[12px] text-muted">{t.issuerHelp}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label={t.issuerName} htmlFor="issuer-name">
+            <input id="issuer-name" value={v.name} maxLength={100} onChange={(e) => setV({ ...v, name: e.target.value })} className={inputClass} />
+          </Field>
+          <Field label={t.issuerOwner} htmlFor="issuer-owner">
+            <input id="issuer-owner" value={v.owner} maxLength={100} autoComplete="name" onChange={(e) => setV({ ...v, owner: e.target.value })} className={inputClass} />
+          </Field>
+          <Field label={t.issuerAddress} htmlFor="issuer-address">
+            <textarea id="issuer-address" rows={2} value={v.address} maxLength={300} autoComplete="street-address" onChange={(e) => setV({ ...v, address: e.target.value })} className={inputClass} />
+          </Field>
+          <Field label={t.issuerContact} htmlFor="issuer-contact">
+            <input id="issuer-contact" value={v.contact} maxLength={200} onChange={(e) => setV({ ...v, contact: e.target.value })} className={inputClass} />
+          </Field>
+        </div>
+        <button
+          type="button"
+          disabled={!ok}
+          className={`${buttonPrimary} justify-self-start disabled:opacity-50`}
+          onClick={async () => {
+            try {
+              await repo?.lessons.setReceiptIssuer({ name: v.name.trim(), owner: v.owner.trim(), address: v.address.trim(), contact: v.contact.trim() });
+              setMsg(t.issuerSaved);
+            } catch {
+              setMsg(t.issuerIncomplete);
+            }
+          }}
+        >
+          {t.issuerSave}
         </button>
         {msg && <p role="status" className="text-[13px]">{msg}</p>}
       </div>

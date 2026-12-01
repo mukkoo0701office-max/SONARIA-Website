@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ConfirmSheet from "../lessons/ConfirmSheet";
+import LessonActionSheet from "../lessons/LessonActionSheet";
 import type { CalendarSyncStatus } from "../lessons/types";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { calendarGroupColor, calendarGroupOf, calendarGroups } from "../theme";
@@ -34,6 +35,8 @@ export default function CalendarView() {
   const [sheet, setSheet] = useState<{ requestId: string; day?: string } | null>(null);
   // スマホの月表示: 選んだ日（その日の予定をマス目の下に出す）
   const [selDay, setSelDay] = useState(() => dayKey(new Date()));
+  // 確定したレッスンを押すと、日時の変更・キャンセルのシート
+  const [manage, setManage] = useState<string | null>(null);
   const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
@@ -96,6 +99,14 @@ export default function CalendarView() {
     if (e.kind === "lesson_wish" && e.requestId && !e.done) {
       return (
         <button type="button" onClick={() => setSheet({ requestId: e.requestId!, day: e.day })} className="block w-full hover:brightness-95" aria-label={`${e.title}・${t.calendar.confirmHere}`}>
+          {inner}
+        </button>
+      );
+    }
+    // 【確定】のレッスンは、日時の変更・キャンセルのシートを開く
+    if (e.kind === "lesson" && e.requestId && !e.done) {
+      return (
+        <button type="button" onClick={() => setManage(e.requestId!)} className="block w-full hover:brightness-95" aria-label={`${e.title}・${t.calendar.manageLesson}`}>
           {inner}
         </button>
       );
@@ -294,6 +305,7 @@ export default function CalendarView() {
         </ul>
       </Card>
       <AppleSyncCard />
+      {manage && <LessonActionSheet requestId={manage} onClose={() => setManage(null)} onDone={() => data.reload()} />}
       {sheet && <ConfirmSheet requestId={sheet.requestId} initialDay={sheet.day} onClose={() => setSheet(null)} onDone={() => data.reload()} />}
     </>
   );

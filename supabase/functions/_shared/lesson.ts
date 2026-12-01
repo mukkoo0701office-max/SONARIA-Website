@@ -97,7 +97,7 @@ export function startOptions(from: string, to: string, minutes: number, stepMinu
 }
 
 // ── メールの文面（運営者の指示書 9 のひな形）───────────────────────
-export type MailKind = "confirm" | "reschedule" | "message" | "cancel";
+export type MailKind = "confirm" | "reschedule" | "message" | "cancel" | "move";
 export type MailInput = {
   kind: MailKind;
   locale: "ja" | "en";
@@ -108,6 +108,10 @@ export type MailInput = {
   lessonLabel?: string; // 例「ヴァイオリンレッスン（60分）」
   formUrl?: string; // 再調整: 予約フォームの URL
   message?: string; // その他の連絡: 管理人の文章
+  /** 日時の変更: 変更前の日時（例「2026年12月10日（木） 13:00〜14:00」） */
+  oldLabel?: string;
+  /** 取り消し: キャンセル料あり（1 回分として扱う） */
+  charged?: boolean;
   signature: string; // 管理画面の設定（未設定なら「SONARIA」）
 };
 
@@ -117,13 +121,15 @@ export function buildLessonMail(i: MailInput): { subject: string; body: string }
     const hello = `Dear ${i.name},\n\n`;
     if (i.kind === "confirm") return { subject: "[SONARIA] Your lesson is confirmed", body: `${hello}Thank you for your lesson request.\nYour lesson has been confirmed for the following date and time.\n\n[Date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}\n\nWe look forward to seeing you.${sig}` };
     if (i.kind === "reschedule") return { subject: "[SONARIA] About rescheduling your lesson", body: `${hello}Thank you for your lesson request.\nUnfortunately, we are unable to arrange a lesson on the dates you suggested.\n\nCould you please let us know other dates that suit you using the booking form below?\n\n[Lesson booking form]\n${i.formUrl}\n\nWe apologise for the inconvenience.${sig}` };
-    if (i.kind === "cancel") return { subject: "[SONARIA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.message ? `\n\n${i.message}` : ""}${sig}` };
+    if (i.kind === "cancel") return { subject: "[SONARIA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.charged ? "\nAs this is a late cancellation, it will be counted as one lesson." : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
+    if (i.kind === "move") return { subject: "[SONARIA] Your lesson time has changed", body: `${hello}Your lesson has been moved to the following date and time.\n\n[Before]\n${i.oldLabel}\n\n[New date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}\n\nWe look forward to seeing you.${sig}` };
     return { subject: "[SONARIA] Message about your lesson", body: `${hello}${i.message ?? ""}${sig}` };
   }
   const hello = `${i.name} 様\n\n`;
   if (i.kind === "confirm") return { subject: "【SONARIA】レッスン日時確定のお知らせ", body: `${hello}レッスンのお申し込みありがとうございます。\n\n以下の日程でレッスンが確定いたしました。\n\n【レッスン日時】\n${i.dateLabel}\n${i.timeLabel}\n\n【レッスン内容】\n${i.lessonLabel}\n\n当日はどうぞよろしくお願いいたします。${sig}` };
   if (i.kind === "reschedule") return { subject: "【SONARIA】レッスン日程の再調整について", body: `${hello}レッスンのお申し込みありがとうございます。\n\nご希望いただいた日程を確認いたしましたが、あいにく今回の候補日時では調整が難しい状況です。\n\n恐れ入りますが、以下の予約フォームより、改めてご都合のよい日時をお知らせいただけますでしょうか。\n\n【レッスン予約フォーム】\n${i.formUrl}\n\nお手数をおかけしますが、どうぞよろしくお願いいたします。${sig}` };
-  if (i.kind === "cancel") return { subject: "【SONARIA】レッスン取り消しのお知らせ", body: `${hello}${i.dateLabel} ${i.timeLabel} のレッスンを取り消しました。${i.message ? `\n\n${i.message}` : ""}${sig}` };
+  if (i.kind === "cancel") return { subject: "【SONARIA】レッスン取り消しのお知らせ", body: `${hello}${i.dateLabel} ${i.timeLabel} のレッスンを取り消しました。${i.charged ? "\n恐れ入りますが、今回は 1 回分のレッスンとして扱わせていただきます。" : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
+  if (i.kind === "move") return { subject: "【SONARIA】レッスン日時変更のお知らせ", body: `${hello}以下のとおり、レッスンの日時を変更いたしました。\n\n【変更前】\n${i.oldLabel}\n\n【変更後】\n${i.dateLabel}\n${i.timeLabel}\n\n【レッスン内容】\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}\n\n当日はどうぞよろしくお願いいたします。${sig}` };
   return { subject: "【SONARIA】レッスンについてのご連絡", body: `${hello}${i.message ?? ""}${sig}` };
 }
 

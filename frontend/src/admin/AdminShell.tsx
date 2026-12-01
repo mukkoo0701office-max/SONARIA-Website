@@ -162,9 +162,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const inSecondary = secondary.includes(current);
 
   return (
-    <div className="min-h-dvh bg-paper">
+    <div className="min-h-dvh bg-paper print:bg-white">
       {session.kind === "demo" && (
-        <div role="note" className="border-b border-[#f5cf7a] bg-[#fff8e6] px-4 py-2 text-[12px] leading-relaxed text-[#6b4a00]">
+        <div role="note" className="print:hidden border-b border-[#f5cf7a] bg-[#fff8e6] px-4 py-2 text-[12px] leading-relaxed text-[#6b4a00]">
           <span className="mr-2 rounded-full border border-[#f5cf7a] bg-card px-2 py-0.5 font-bold">{t.common.demo}</span>
           {t.demoBanner}
         </div>
@@ -174,7 +174,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         onFocusCapture={() => setHeaderHidden(false)}
         data-admin-header=""
         data-hidden={headerHidden ? "true" : undefined}
-        className={`sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 ${headerHidden ? "-translate-y-full" : ""}`}
+        className={`print:hidden sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 ${headerHidden ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -194,8 +194,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
       {/* スマホ: 下のタブの分だけ余白（iPhone の下端の余白も足す） */}
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6">
-        <aside className="hidden lg:block">
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6 print:block print:max-w-none print:p-0">
+        <aside className="hidden lg:block print:!hidden">
           <div className="sticky top-20">{nav}</div>
         </aside>
         <main id="admin-main" className="min-w-0">
@@ -204,7 +204,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </div>
 
       {/* スマホ: 画面下のタブ（どのページからでも 1 タップ） */}
-      <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav aria-label={t.menu} className="print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         <ul className="mx-auto grid max-w-[560px] grid-cols-4">
           {primary.map((sec) => (
             <li key={sec}>

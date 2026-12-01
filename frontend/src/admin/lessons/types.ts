@@ -37,7 +37,39 @@ export type Contract = ContractInput & { id: string; version: number; createdAt:
 
 export type Candidate = { day: string; from: string; to: string };
 
-export type Booking = { id: string; requestId: string; studentId: string; startsAt: string; endsAt: string; status: "booked" | "held" | "cancelled"; bookedAmount: number };
+export type Booking = {
+  id: string;
+  requestId: string;
+  studentId: string;
+  startsAt: string;
+  endsAt: string;
+  status: "booked" | "held" | "cancelled";
+  bookedAmount: number;
+  /** 取り消し: キャンセル料あり（1 回分として扱う） */
+  cancelCharged?: boolean;
+  cancelReason?: "student" | "teacher" | null;
+};
+
+/** 領収書の発行者（屋号・運営者の氏名・住所。管理画面で登録し、リポジトリには置かない） */
+export type ReceiptIssuer = { name: string; owner: string; address: string; contact?: string };
+export type PaidMethod = "cash" | "transfer" | "card" | "other";
+export type Receipt = {
+  id: string;
+  receiptNo: string;
+  studentId: string;
+  issuedOn: string;
+  payerName: string;
+  amount: number;
+  description: string;
+  paidOn: string | null;
+  paidMethod: PaidMethod | null;
+  bookingIds: string[];
+  issuer: ReceiptIssuer;
+  createdAt: string;
+  voidedAt: string | null;
+  voidReason: string | null;
+};
+export type ReceiptInput = { payerName: string; amount: number; description: string; issuedOn: string; paidOn: string | null; paidMethod: PaidMethod | null; bookingIds: string[] };
 
 export type CalendarSync = { id: string; kind: "tentative" | "confirmed"; summary: string; startsAt: string; endsAt: string; desired: "present" | "absent"; syncStatus: "pending" | "synced" | "error"; lastError: string | null };
 
@@ -68,11 +100,16 @@ export type RequestDetail = {
   history: Booking[]; // その生徒の過去の予約
 };
 
-export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[] };
+export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[]; receipts: Receipt[] };
 
 export type MailPreview = { to: string; subject: string; body: string; mailReady: boolean };
 export type CalendarSyncStatus = { configured: boolean; calendar?: string; synced: number; failed: number; counts?: Record<string, number>; lastError?: string | null };
-export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "manual"; error?: string } | null; booking?: { starts_at: string; ends_at: string } };
+export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "manual"; error?: string } | null; booking?: { starts_at: string; ends_at: string; unchanged?: boolean } };
+
+/** move: 確定したレッスンの日時を変える（先生からのリスケ） */
+export type MailAction = "confirm" | "reschedule" | "message" | "cancel" | "move";
+/** charge・reason は取り消しのとき（キャンセル料の有無と理由。その都度先生が選ぶ） */
+export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher" };
 
 export interface LessonRepo {
   listStudents(): Promise<Student[]>;
@@ -85,8 +122,8 @@ export interface LessonRepo {
   /** 期間内の確定予約（時間の重なりの確認用） */
   listBookings(fromIso: string, toIso: string): Promise<(Booking & { studentName: string })[]>;
   linkRequest(requestId: string, studentId: string): Promise<void>;
-  preview(requestId: string, kind: "confirm" | "reschedule" | "message" | "cancel", opts: { day?: string; start?: string; message?: string }): Promise<MailPreview>;
-  respond(action: "confirm" | "reschedule" | "message" | "cancel", requestId: string, requestKey: string, opts: { day?: string; start?: string; message?: string; subject?: string; body?: string }): Promise<RespondResult>;
+  preview(requestId: string, kind: MailAction, opts: ActionOpts): Promise<MailPreview>;
+  respond(action: MailAction, requestId: string, requestKey: string, opts: ActionOpts & { subject?: string; body?: string }): Promise<RespondResult>;
   resendMail(notificationId: string): Promise<RespondResult>;
   /** Apple カレンダー連携の状態（同期してから数える） */
   calendarStatus(): Promise<CalendarSyncStatus>;
@@ -94,5 +131,10 @@ export interface LessonRepo {
   markMailSent(notificationId: string): Promise<void>;
   markHeld(requestId: string): Promise<void>;
   getSignature(): Promise<string | null>;
+  getReceipt(id: string): Promise<Receipt & { studentName: string; studentEmail: string }>;
+  createReceipt(studentId: string, input: ReceiptInput, requestId: string): Promise<Receipt>;
+  voidReceipt(id: string, reason: string): Promise<void>;
+  getReceiptIssuer(): Promise<ReceiptIssuer | null>;
+  setReceiptIssuer(v: ReceiptIssuer): Promise<ReceiptIssuer>;
   setSignature(text: string): Promise<string | null>;
 }
