@@ -1,0 +1,66 @@
+# 紹介動画の素材撮影（一時ブランチ専用。main にはマージしない）。
+# プレビュー用ビルド（架空のデモデータ）を撮影し、結果を tmp/video-assets ブランチに置く
+name: Video capture (temporary)
+
+on:
+  pull_request:
+    paths:
+      - "frontend/scripts/video-capture.mjs"
+      - ".github/workflows/video-capture.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (preview mode)
+        working-directory: frontend
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          cp -r preview-assets/samples public/samples
+          npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /SONARIA-Website
+          NEXT_PUBLIC_PREVIEW: "1"
+          SONARIA_ADMIN_PREVIEW: "1"
+      - name: Serve and capture
+        working-directory: frontend
+        run: |
+          mkdir -p /tmp/site && cp -r out /tmp/site/SONARIA-Website
+          npx -y serve@14 /tmp/site -l 4173 >/tmp/serve.log 2>&1 &
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          sleep 2
+          node scripts/video-capture.mjs http://localhost:4173/SONARIA-Website /tmp/video
+      - name: Convert videos to MP4 (H.264)
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p /tmp/video/clips
+          for f in /tmp/video/raw/clip_*.webm; do
+            [ -f "$f" ] || continue
+            n=$(basename "$f" .webm)
+            ffmpeg -y -loglevel error -i "$f" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2" -movflags +faststart -an "/tmp/video/clips/$n.mp4"
+          done
+          rm -rf /tmp/video/raw
+          ls -la /tmp/video/screens /tmp/video/clips
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-assets
+          path: /tmp/video
+      - name: Save to tmp/video-assets branch
+        if: always()
+        run: |
+          [ -d /tmp/video ] || exit 0
+          cd /tmp/video
+          git init -q
+          git checkout -q -b tmp/video-assets
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "video assets for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" tmp/video-assets
