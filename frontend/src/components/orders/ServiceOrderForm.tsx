@@ -35,6 +35,7 @@ import ScoreUpload from "./ScoreUpload";
 import type { UploadedFile } from "@/lib/orders/upload";
 import { candidateDays, endsAfter, isPast, validCandidates, type Candidate, type CandidateDay } from "@/lib/orders/schedule";
 import { submitOrder, withReceipt, type SubmitResult } from "@/lib/orders/submit";
+import { lessonLocales } from "@/data/lessonBooking";
 
 type Props = { locale: Locale };
 type Step = "edit" | "confirm" | "done";
@@ -80,8 +81,8 @@ export default function ServiceOrderForm({ locale }: Props) {
   const [copied, setCopied] = useState(false);
 
   // レッスン
-  const [trialTaken, setTrialTaken] = useState<"yes" | "no" | null>(null);
-  const [plan, setPlan] = useState<LessonPlanId | null>(null);
+  // 2026-12-01 運営者決定: この申込フォームのレッスンは体験レッスンだけ。継続のレッスンは生徒登録のうえ予約フォーム（/lessons/book/）から
+  const plan: LessonPlanId = "trial";
   const [now, setNow] = useState<Date | null>(null); // 静的書き出しのため、日付は閲覧時（ブラウザ）に作る
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
@@ -188,8 +189,6 @@ export default function ServiceOrderForm({ locale }: Props) {
 
   const errors: Errors = {};
   if (service === "lesson") {
-    if (!trialTaken) errors.trial = t.lesson.trialQuestion;
-    if (!plan) errors.plan = t.lesson.plan;
     if (valid.length === 0) errors.candidates = t.lesson.noCandidates;
   }
   if (service === "recording" && recordingQuote.tracks === 0) errors.tracks = t.recording.noTracks;
@@ -219,11 +218,6 @@ export default function ServiceOrderForm({ locale }: Props) {
     });
   }
 
-  function chooseTrial(value: "yes" | "no") {
-    setTrialTaken(value);
-    if (value === "yes" && plan === "trial") setPlan(null); // 受講済みなら体験は選べない
-  }
-
   function dayText(date: string) {
     const d = days.find((x) => x.date === date);
     const [, m, dd] = date.split("-").map(Number);
@@ -234,7 +228,6 @@ export default function ServiceOrderForm({ locale }: Props) {
   function reviewRows(): [string, string][] {
     const rows: [string, string][] = [[t.tabsLabel, t.tabs[service]]];
     if (service === "lesson") {
-      rows.push([t.lesson.trialQuestion, trialTaken === "yes" ? t.lesson.trialYes : t.lesson.trialNo]);
       if (planInfo) rows.push([t.lesson.plan, `${t.lesson.plans[planInfo.id]} ${fmt(lessonPrice(planInfo.id))}`]);
       valid.forEach((c, i) => rows.push([t.lesson.priority(i + 1), `${dayText(c.date)} ${c.time}`]));
     }
@@ -273,7 +266,7 @@ export default function ServiceOrderForm({ locale }: Props) {
       regionSource: service === "lesson" ? "lesson" : billingRegion ? "timezone" : "none",
       currency,
       paymentMethod: service === "lesson" ? undefined : bankAvailable ? paymentMethod : "card",
-      lesson: service === "lesson" ? { trialTaken, plan, candidates: valid } : undefined,
+      lesson: service === "lesson" ? { trialTaken: "no", plan, candidates: valid } : undefined,
       bowing: service === "bowing" ? { type: bowingType, pages, score: score.trim(), delivery: delivery.bowing, files: scoreFiles.length ? scoreFiles : undefined } : undefined,
       recording: service === "recording" ? { tracks, otherDetail: tracks.other > 0 ? otherDetail.trim() : "", delivery: delivery.recording } : undefined,
       customer: { name: name.trim(), email: email.trim(), remarks: remarks.trim() },
@@ -573,42 +566,19 @@ export default function ServiceOrderForm({ locale }: Props) {
         <div id="order-panel" role="tabpanel" aria-labelledby={`tab-${service}`} className="grid min-w-0 gap-6 rounded-card border border-line bg-card p-5 sm:p-6">
           {service === "lesson" && (
             <>
-              <fieldset className="min-w-0">
-                <legend className="text-[15px] font-bold">{t.lesson.trialQuestion} <Req t={t.required} /></legend>
-                <div className="mt-3 flex gap-3">
-                  {(["no", "yes"] as const).map((v) => (
-                    <label key={v} className={`${optionBase} ${trialTaken === v ? optionOn : optionOff}`}>
-                      <input type="radio" name="trial" value={v} checked={trialTaken === v} onChange={() => chooseTrial(v)} className="mt-0.5 accent-navy" />
-                      {v === "yes" ? t.lesson.trialYes : t.lesson.trialNo}
-                    </label>
-                  ))}
-                </div>
-                <FieldError id="err-trial" text={err("trial") && t.actions.fixErrors} />
-              </fieldset>
-
-              <fieldset className="min-w-0">
-                <legend className="text-[15px] font-bold">{t.lesson.plan} <Req t={t.required} /></legend>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {lessonPlans.map((p) => {
-                    const disabled = p.firstTimeOnly && trialTaken === "yes";
-                    return (
-                      <label key={p.id} className={`${optionBase} ${disabled ? "cursor-not-allowed border-line bg-subtle text-muted" : plan === p.id ? optionOn : optionOff}`}>
-                        <input type="radio" name="plan" value={p.id} checked={plan === p.id} disabled={disabled} onChange={() => setPlan(p.id)} className="mt-0.5 accent-navy" />
-                        <span>
-                          <span className="block font-bold">{t.lesson.plans[p.id]}</span>
-                          <span className="block text-[13px]">
-                            {fmt(lessonPrice(p.id))}
-                            {p.minutes != null && ` · ${t.lesson.minutes(p.minutes)}`}
-                            {p.firstTimeOnly && ` · ${t.lesson.firstTimeOnly}`}
-                          </span>
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-                {trialTaken === "yes" && <p className="mt-2 text-[13px] text-muted">{t.lesson.trialUsedNote}</p>}
-                <FieldError id="err-plan" text={err("plan") && t.actions.fixErrors} />
-              </fieldset>
+              {/* 体験レッスンだけ（初めての方）。継続のレッスンは予約フォームへ */}
+              <div className="rounded-control border border-line bg-paper p-4">
+                <p className="font-bold">{t.lesson.plans.trial}</p>
+                <p className="mt-0.5 text-[14px]">
+                  {fmt(lessonPrice("trial"))} · {t.lesson.firstTimeOnly}
+                </p>
+                <p className="mt-2 text-[13px] text-muted">
+                  {t.lesson.regularNote}{" "}
+                  <Link href={localizedPath((lessonLocales as readonly string[]).includes(locale) ? locale : "en", `${pagePaths.lessons}book/`)} className="font-semibold text-navy underline">
+                    {t.lesson.regularLink}
+                  </Link>
+                </p>
+              </div>
 
               <fieldset className="min-w-0">
                 <legend className="text-[15px] font-bold">{t.lesson.candidates} <Req t={t.required} /></legend>

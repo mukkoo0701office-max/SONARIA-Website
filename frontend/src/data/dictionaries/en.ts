@@ -335,7 +335,7 @@ export const en: Dictionary = {
           paragraphs: ["For copyright reasons, please provide score data without copyright issues, such as scores available on IMSLP. You can also use SONARIA's score search."],
         },
       ],
-      footnote: "Pricing, turnaround and payment methods will be announced on this page.",
+      footnote: "The price and turnaround (48 hours, 72 hours or 1 week) appear on the order form as you choose.",
     },
     lessons: {
       title: "Lessons",
@@ -372,7 +372,7 @@ export const en: Dictionary = {
         { heading: "Trial lesson", paragraphs: ["Trial lessons are available. Please apply via the contact page."] },
         { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the SONARIA curator)."] },
       ],
-      footnote: "Pricing will be announced on this page. To find teachers who are music university students or graduates, also try Find teachers (free).",
+      footnote: "New students can apply for a trial lesson on the order form; regular students register and then book on the booking form. To find teachers who are music university students or graduates, also try Find teachers (free).",
     },
     recording: {
       title: "Recording",
@@ -403,7 +403,7 @@ export const en: Dictionary = {
           ],
         },
       ],
-      footnote: "Pricing, turnaround and payment methods will be announced on this page. We are happy to discuss your project.",
+      footnote: "The price and turnaround (48 hours, 72 hours or 1 week) appear on the order form as you choose. We are happy to discuss your project.",
     },
     community: {
       // 要確認: 「向山」のローマ字表記
@@ -564,6 +564,7 @@ export const en: Dictionary = {
     contactCta: "Go to the contact page",
   },
   contentCta: {
+    trial: "Apply for a trial lesson",
     contact: "Contact",
     profile: "About the curator",
     teachers: "Find teachers (free)",
@@ -747,7 +748,7 @@ export const en: Dictionary = {
     pageTitle: "Service request",
     pageLead: "Request lessons, fingering/bowing markup or recording. The price is calculated as you fill in the form.",
     tabsLabel: "Choose a service",
-    tabs: { lesson: "Lessons", bowing: "Fingering & bowing", recording: "Recording" },
+    tabs: { lesson: "Trial lesson", bowing: "Fingering & bowing", recording: "Recording" },
     estimateNote: "Prices shown are estimates. After you submit, the operator confirms the details and schedule (your request is not yet a confirmed order or booking).",
     taxNote: "All prices include tax.",
     required: "Required",
@@ -783,6 +784,8 @@ export const en: Dictionary = {
     lessonCurrencyNote: "Lessons take place in person in Tokyo, so prices are shown in JPY.",
     lesson: {
       heading: "Lesson",
+      regularNote: "For regular lessons, register as a student and book from the booking form.",
+      regularLink: "Go to the booking form",
       trialQuestion: "Have you taken a SONARIA trial lesson before?",
       trialYes: "Yes",
       trialNo: "No",

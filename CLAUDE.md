@@ -15,6 +15,8 @@
 | `docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` | サイトマップ・データモデル・移行・広告・技術選定の検討案 | **ドラフト（未承認）** |
 | `docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md` | 講師検索・簡易プロフィールの UI 仕様（B案） | 承認済み（2026-11-23） |
 | `docs/SONARIA_FREE_SCORE_LIBRARY_AND_CATALOG_v1.0.md` | 無料楽譜ライブラリ・全作品一覧の UI 仕様 | 採用決定（2026-11-24・未実装） |
+| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004） | 決定事項 |
+| `docs/payments/`・`docs/admin/`・`docs/lessons/` | お支払い・管理画面・レッスン予約の設計と決定 | 決定事項（各文書の決定区分に従う） |
 | `docs/proposals/` | 個別の提案 | 未承認 |
 
 ### 決定区分（`docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` と共通）
@@ -81,18 +83,20 @@
 
 ## 技術スタック
 
-### 第1段階 [確定]（`docs/decisions/0001-phase1-static-site.md`）
+### 画面（フロントエンド） [確定]（`docs/decisions/0001-phase1-static-site.md`）
 
 - Next.js 15（App Router）／TypeScript／Tailwind CSS v3、**静的書き出し**（`output: "export"`, `trailingSlash: true`）
-- さくらのレンタルサーバで静的ファイルを配信する
-- URL は `/ja/...` と `/en/...`。`/` の振り分けは `frontend/public/.htaccess`
+- URL は `/ja/...` と `/en/...`（ほか de・fr・es・it）。`/` の振り分けは `frontend/public/.htaccess`
 - 静的書き出しのため、**`next/image` の最適化・Server Actions・API Routes・ミドルウェアは使わない**。画像は通常の `<img>`
-- 講師データは管理人が審査してデータファイルに追加する（自己登録は第2段階）
+- 本番はさくらのレンタルサーバで静的ファイルを配信する（0001）。確認用は GitHub Pages（`/SONARIA-Website`）。ドメインは運営者が取得する（0004 #5）
 
-### 第2段階 [要決定]
+### サーバー処理 [確定]（`docs/decisions/0004-launch-decisions-20261128.md` #2）
 
-- 講師の自己登録・本人確認・審査・本人編集・管理画面は**サーバ処理と DB が必要**
-- さくらの契約プランで何が動くかを調べてから決める。運営者の承認なしに構成を確定させない
+- フォームの受付・管理画面のデータ・お支払いの記録は **Supabase**（Edge Functions と Postgres。`supabase/`）
+- カード決済は Stripe（**本番の鍵は運営者の承認まで使わない**）。銀行振込は日本国内のみで、振込先は管理画面の「料金」から登録する（リポジトリに置かない）
+- レッスンの予定は Apple カレンダー（CalDAV）に同期する（`docs/lessons/APPLE_CALENDAR.md`）
+- 講師はフォーム（`/teachers/register/`）から申請 → 管理人が確認して承認した講師だけを掲載する
+- 詳細: `docs/payments/PAYMENTS_DESIGN.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/setup-backend.md`
 
 ---
 

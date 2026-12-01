@@ -333,7 +333,7 @@ export const fr: Dictionary = {
           paragraphs: ["Pour des raisons de droits d’auteur, merci de fournir des partitions libres de droits, par exemple celles disponibles sur IMSLP. Vous pouvez aussi utiliser la recherche de partitions de SONARIA."],
         },
       ],
-      footnote: "Les tarifs, délais et moyens de paiement seront annoncés sur cette page.",
+      footnote: "Le tarif et le délai (48 heures, 72 heures ou 1 semaine) s’affichent dans le formulaire de commande au fil de vos choix.",
     },
     lessons: {
       title: "Cours",
@@ -370,7 +370,7 @@ export const fr: Dictionary = {
         { heading: "Cours d’essai", paragraphs: ["Des cours d’essai sont proposés. Inscrivez-vous via la page de contact."] },
         { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le curateur de SONARIA)."] },
       ],
-      footnote: "Les tarifs seront annoncés sur cette page. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
+      footnote: "Les nouveaux élèves demandent un cours d’essai via le formulaire de commande ; les élèves réguliers s’inscrivent puis réservent via le formulaire de réservation. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
     },
     recording: {
       title: "Enregistrement",
@@ -401,7 +401,7 @@ export const fr: Dictionary = {
           ],
         },
       ],
-      footnote: "Les tarifs, délais et moyens de paiement seront annoncés sur cette page. Nous sommes heureux d’échanger sur votre projet.",
+      footnote: "Le tarif et le délai (48 heures, 72 heures ou 1 semaine) s’affichent dans le formulaire de commande au fil de vos choix. Nous sommes heureux d’échanger sur votre projet.",
     },
     community: {
       title: "Mukoyama Strings Community",
@@ -560,6 +560,7 @@ export const fr: Dictionary = {
     contactCta: "Aller à la page de contact",
   },
   contentCta: {
+    trial: "Demander un cours d’essai",
     contact: "Contact",
     profile: "À propos du curateur",
     teachers: "Trouver un professeur (gratuit)",
@@ -742,7 +743,7 @@ export const fr: Dictionary = {
     pageTitle: "Demande de service",
     pageLead: "Demandez des cours, l’annotation de doigtés/coups d’archet ou un enregistrement. Le prix est calculé au fur et à mesure de votre saisie.",
     tabsLabel: "Choisir un service",
-    tabs: { lesson: "Cours", bowing: "Doigtés & coups d’archet", recording: "Enregistrement" },
+    tabs: { lesson: "Cours d’essai", bowing: "Doigtés & coups d’archet", recording: "Enregistrement" },
     estimateNote: "Les prix affichés sont des estimations. Après l’envoi, l’exploitant confirme les détails et le planning (votre demande n’est pas encore une commande ou une réservation ferme).",
     taxNote: "Tous les prix s’entendent toutes taxes comprises.",
     required: "Obligatoire",
@@ -778,6 +779,8 @@ export const fr: Dictionary = {
     lessonCurrencyNote: "Les cours ont lieu en présentiel à Tokyo : les prix sont donc affichés en JPY.",
     lesson: {
       heading: "Cours",
+      regularNote: "Pour des cours réguliers, inscrivez-vous comme élève puis réservez via le formulaire de réservation.",
+      regularLink: "Vers le formulaire de réservation",
       trialQuestion: "Avez-vous déjà suivi un cours d’essai chez SONARIA ?",
       trialYes: "Oui",
       trialNo: "Non",

@@ -339,7 +339,7 @@ export const ja: Dictionary = {
           paragraphs: ["著作権の都合上、IMSLP に掲載されている楽譜など、著作権上の問題がない楽譜データをご用意ください。SONARIA の「楽譜を探す」もご利用いただけます。"],
         },
       ],
-      footnote: "料金・納期・お支払い方法は、準備ができ次第このページでご案内します。",
+      footnote: "料金と納期（48時間・72時間・1週間）は、申込フォームで内容を選ぶとその場で表示されます。",
     },
     lessons: {
       title: "レッスン",
@@ -382,7 +382,7 @@ export const ja: Dictionary = {
           paragraphs: ["東京藝術大学を卒業した講師（SONARIA 管理人）が直接指導します。"],
         },
       ],
-      footnote: "料金は準備ができ次第このページでご案内します。音楽大学の在学生・卒業生の講師を探したい方は「講師を探す」（無料）もご利用ください。",
+      footnote: "初めての方は体験レッスン（申込フォーム）、継続して受ける方は生徒登録のうえ予約フォームからお申し込みください。音楽大学の在学生・卒業生の講師を探したい方は「講師を探す」（無料）もご利用ください。",
     },
     recording: {
       title: "レコーディング依頼",
@@ -416,7 +416,7 @@ export const ja: Dictionary = {
           ],
         },
       ],
-      footnote: "料金・納期・お支払い方法は、準備ができ次第このページでご案内します。内容に応じたご相談も承ります。",
+      footnote: "料金と納期（48時間・72時間・1週間）は、申込フォームで内容を選ぶとその場で表示されます。内容に応じたご相談も承ります。",
     },
     community: {
       title: "向山弦楽コミュニティ",
@@ -590,6 +590,7 @@ export const ja: Dictionary = {
     contactCta: "お問い合わせページへ",
   },
   contentCta: {
+    trial: "体験レッスンを申し込む",
     contact: "お問い合わせ",
     profile: "管理人について",
     teachers: "講師を探す（無料）",
@@ -773,7 +774,7 @@ export const ja: Dictionary = {
     pageTitle: "サービスのお申し込み",
     pageLead: "レッスン・運指／運弓付け・録音のお申し込みはこちらから。料金は入力内容に合わせてその場で計算されます。",
     tabsLabel: "サービスを選ぶ",
-    tabs: { lesson: "レッスン", bowing: "運指・運弓付け", recording: "録音" },
+    tabs: { lesson: "体験レッスン", bowing: "運指・運弓付け", recording: "録音" },
     estimateNote: "表示の金額はお見積もりです。お申し込み後に運営者が内容・納期を確認し、確定のご連絡をします（この時点では受注・予約は確定しません）。",
     taxNote: "表示価格はすべて税込みです。",
     required: "必須",
@@ -809,6 +810,8 @@ export const ja: Dictionary = {
     lessonCurrencyNote: "レッスンは東京での対面のため、料金は円で表示しています。",
     lesson: {
       heading: "レッスンの内容",
+      regularNote: "継続してレッスンを受ける方は、生徒登録のうえ予約フォームからお申し込みください。",
+      regularLink: "予約フォームへ",
       trialQuestion: "これまでに SONARIA の体験レッスンを受けたことがありますか？",
       trialYes: "はい",
       trialNo: "いいえ",

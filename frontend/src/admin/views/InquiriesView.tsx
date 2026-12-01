@@ -255,7 +255,22 @@ export default function InquiriesView() {
 
   const chip = (on: boolean) =>
     `inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-4 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card text-ink hover:bg-subtle"}`;
-  const turnBadge = (r: Row) => <Badge tone={turnTone[r.turn]}>{t.inquiries.turn[r.turn]}</Badge>;
+  // バッジの色は「誰の番か」、文字は分かるときは状態名（入金待ち・入金済み など）。開かなくても支払いの段階が分かるように
+  const statusWords: Partial<Record<string, string>> = {
+    awaiting_payment: t.caseStatus.awaiting_payment,
+    paid: t.caseStatus.paid,
+    in_progress: t.caseStatus.in_progress,
+    delivered: t.caseStatus.delivered,
+    quoted: t.caseStatus.quoted,
+    booked: t.caseStatus.booked,
+  };
+  const badgeText = (r: Row) => {
+    const i = r.inquiry;
+    // 未読・未返信は状態より先に「あなたの番」（返信が要る）
+    if (!i || i.readState === "unread" || i.replyState === "unreplied" || r.turn === "done") return t.inquiries.turn[r.turn];
+    return statusWords[i.caseStatus] ?? t.inquiries.turn[r.turn];
+  };
+  const turnBadge = (r: Row) => <Badge tone={turnTone[r.turn]}>{badgeText(r)}</Badge>;
   // 締切（納品期限）か予定日時。近いものを目立たせる
   const when = (i: Row) => {
     if (i.dueDate) {

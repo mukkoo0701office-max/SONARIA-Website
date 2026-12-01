@@ -512,9 +512,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: submission shows not-connected`, await page.getByRole("heading", { name: "オンライン送信は準備中です" }).isVisible());
   await shot(page, `${vpName}-ja-apply-not-connected`);
   await page.goto(`${base}/ja/apply/?service=lesson`, { waitUntil: "networkidle" });
-  await page.locator('label:has(input[name="trial"][value="yes"])').click();
-  check(`${vpName}: trial disabled after yes`, await page.locator('input[name="plan"][value="trial"]').isDisabled());
-  await page.locator('label:has(input[name="plan"][value="single"])').click();
+  // 申込フォームのレッスンは体験レッスンだけ（2026-12-01）。プランの選択は無く、継続の方は予約フォームへ
+  check(`${vpName}: apply lesson is trial only`, (await page.locator('input[name="plan"]').count()) === 0 && (await page.locator('[role="tabpanel"]', { hasText: "体験レッスン" }).count()) === 1 && (await page.locator('[role="tabpanel"] a[href*="/lessons/book/"]').count()) === 1);
   await page.locator('[role="tabpanel"] button[aria-pressed]').nth(1).click();
   await page.locator('[role="tabpanel"] [role="group"] button:not([disabled])').first().click();
   await page.locator('[role="tabpanel"] [role="group"] button:not([disabled])').nth(2).click();

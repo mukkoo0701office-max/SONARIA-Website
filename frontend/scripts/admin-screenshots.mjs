@@ -85,7 +85,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     const firstCard = page.locator("ul.md\\:hidden li a").first();
     const nameSize = await firstCard.locator("p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     check(`${vp}: case card shows the name first and large`, nameSize >= 17, String(nameSize));
-    check(`${vp}: case card has a turn badge`, (await firstCard.locator("span", { hasText: /あなたの番|相手待ち|予定あり|完了/ }).count()) > 0);
+    check(`${vp}: case card has a turn badge`, (await firstCard.locator("span", { hasText: /あなたの番|相手待ち|予定あり|完了|入金待ち|入金済み|対応中|納品・実施済み|見積もり提示済み|予約確定/ }).count()) > 0);
     // 画面下のタブ → 「その他」で残りのメニュー
     check(`${vp}: bottom tabs visible`, await page.locator('nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).last().isVisible());
     await page.locator("button", { hasText: "その他" }).click();
@@ -174,6 +174,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("#r-body").waitFor();
   // 下に固定の操作バー: 「返信を書く」で返信欄へ
   check(`${vp}: detail shows the summary first`, (await page.locator('section[aria-labelledby="d-summary"]').count()) === 1);
+  // 要点カードの最上段に「次にやること」（下の操作バーと同じ判定）
+  check(`${vp}: summary shows the next step`, (await page.locator('section[aria-labelledby="d-summary"] button', { hasText: "返信を書く" }).count()) === 1 && (await page.locator('section[aria-labelledby="d-summary"]', { hasText: "次にやること" }).count()) === 1);
   const writeBtn = page.locator('[role="region"][aria-label="この案件の操作"] button', { hasText: "返信を書く" });
   if (await writeBtn.count()) {
     await writeBtn.click();
