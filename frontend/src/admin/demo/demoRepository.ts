@@ -20,7 +20,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   const prices: PriceItem[] = SEED_PRICES.map((r, i) => ({ id: `demo-price-${i}`, service: r.service, item: r.item, mode: r.mode, jpy: r.jpy, usdCents: r.usd_cents, effectiveFrom: r.effective_from, active: r.active, createdAt: isoDateTime(today) }));
   const payments: PaymentRecord[] = [];
   // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
-  let bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ソナリア";
+  const bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ソナリア";
   const seenRequests = new Set<string>();
   const paidTotal = (inquiryId: string, currency: string) =>
     payments.filter((p) => p.inquiryId === inquiryId && p.currency === currency && p.purpose === "initial" && ["paid", "overpaid", "partially_refunded"].includes(p.status)).reduce((n, p) => n + (p.receivedAmount ?? p.amount) - p.refundedAmount, 0);
@@ -183,10 +183,6 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       return wait(a);
     },
     async getBankInfo() {
-      return wait(bankInfo);
-    },
-    async setBankInfo(text) {
-      bankInfo = text.trim() ? text.trim().slice(0, 1000) : null;
       return wait(bankInfo);
     },
     // 銀行振込（データベースの関数と同じ規則。再送の判定は requestId）

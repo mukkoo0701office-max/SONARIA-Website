@@ -113,6 +113,10 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   const replyBody = await page.inputValue("#r-body");
   check(`${vp}: reply is built from the submission`, replyBody.includes("佐藤 花子（デモ） 様") && replyBody.includes("弦楽四重奏") && replyBody.includes("SONARIA"), replyBody.slice(0, 80));
   check(`${vp}: reply does not ask about venue or duration`, !/会場|演奏時間/.test(replyBody));
+  // スマホでは申込の内容は最初は要点だけ（縦に長くしない）。「すべて見る」で開く
+  const showAll = page.locator('section[aria-labelledby="d-request"] button', { hasText: "申込の内容をすべて見る" });
+  if (vp === "mobile") check(`${vp}: request content starts collapsed`, (await showAll.count()) === 1);
+  if (await showAll.count()) await showAll.click();
   check(`${vp}: tidy view shows labelled answers`, await page.locator('section[aria-labelledby="d-request"] dt', { hasText: "予算範囲" }).first().isVisible());
   await page.locator('section[aria-labelledby="d-request"] button', { hasText: "送信時の原文" }).click();
   check(`${vp}: raw view shows submitted JSON`, (await page.locator('section[aria-labelledby="d-request"] pre').innerText()).includes('"budget": "100to200k"'));
@@ -193,13 +197,22 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-calendar-week`);
   await page.locator('button[aria-pressed]', { hasText: "日" }).click();
   check(`${vp}: calendar day view`, (await page.locator('button[aria-pressed="true"]', { hasText: "日" }).count()) === 1);
-  // 【希望】の予定を押すと、その日を選んだ状態で予約申請が開く（開始時刻のホイールが出ている）
+  // 【希望】の予定を押すと、その場で確定するシート: 日が選ばれている → ホイール → 内容を確認 → 確定 → メールアプリで送る
   await page.locator('button[aria-pressed]', { hasText: "週" }).click();
-  await page.locator("a", { hasText: "【希望】デモ 花子" }).first().click();
-  await page.waitForURL(/\/admin\/lessons\/detail\/\?id=lr-1&day=/, { timeout: 5000 }).catch(() => {});
-  await page.locator("#start-time").waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: calendar wish opens the request with the day selected`, /day=\d{4}-\d{2}-\d{2}/.test(page.url()) && (await page.locator("#start-time").count()) === 1, page.url());
-  await shot(page, `${vp}-calendar-to-request`);
+  await page.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
+  await page.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: calendar wish opens the confirm sheet with the day selected`, (await page.locator('dialog[open] button[aria-pressed="true"]').count()) === 1 && (await page.locator("dialog[open] #sheet-start").count()) === 1);
+  await shot(page, `${vp}-calendar-sheet`, false);
+  await page.locator("dialog[open] button", { hasText: "確定の内容を確認" }).click();
+  await page.locator("dialog[open] textarea").waitFor({ timeout: 5000 }).catch(() => {});
+  await page.locator("dialog[open] button", { hasText: /^確定する$/ }).click();
+  await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: sheet confirms and offers the mail app`, (await page.locator('dialog[open] [role="status"]', { hasText: "予約を確定しました" }).count()) === 1 && (await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).count()) === 1);
+  await shot(page, `${vp}-calendar-sheet-done`, false);
+  await page.locator("dialog[open] button", { hasText: "送ったので記録する" }).click();
+  await page.waitForTimeout(400);
+  check(`${vp}: sheet marks the mail as sent`, (await page.locator('dialog[open] [role="status"]', { hasText: "送ったと記録しました" }).count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
 
   // 収益: 年別に切り替え、表で見る
   await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });

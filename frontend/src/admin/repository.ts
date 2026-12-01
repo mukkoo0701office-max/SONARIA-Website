@@ -95,7 +95,6 @@ export interface AdminRepository {
   getBankAccount(): Promise<BankAccount | null>;
   /** 振込先を登録（null で削除）。申込完了の画面の文面も自動で作り直す */
   setBankAccount(a: BankAccount | null): Promise<BankAccount | null>;
-  setBankInfo(text: string): Promise<string | null>;
   /** 添付ファイルを開く URL（短時間だけ有効）。ファイルの保存先が無い環境では null */
   attachmentUrl(path: string): Promise<string | null>;
   // 銀行振込の手動管理（Phase 4）。requestId は同じ操作の再送を 1 回にまとめるための ID（画面で 1 操作ごとに作る）

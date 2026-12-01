@@ -73,10 +73,10 @@ async function recordAndSend(key: string, user: string, info: ReqInfo, kind: Mai
 }
 
 async function deliver(id: string, to: string, mail: { subject: string; body: string }) {
+  // 送信元（独自ドメイン）が用意できるまでは、管理人がメールアプリで送る（status = manual。送ったことにしない）
   if (!resendKey || !lessonFrom) {
-    const error = "not_configured: 生徒へのメールの送信元（LESSON_MAIL_FROM・認証済みのドメイン）が未設定";
-    await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
-    return { id, status: "failed" as const, error };
+    await sql!`select private.lesson_mail_manual(${id}::uuid)`;
+    return { id, status: "manual" as const };
   }
   try {
     const res = await fetch(`${resendApi}/emails`, {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAdmin } from "../../AdminContext";
 import { describeSubmission, type RawSubmission } from "../../replies/describe";
 import { Card } from "../../ui";
@@ -10,6 +10,11 @@ export default function SubmissionContent({ raw }: { raw: RawSubmission }) {
   const { t, locale } = useAdmin();
   const [view, setView] = useState<"tidy" | "raw">("tidy");
   const { sections } = useMemo(() => describeSubmission(raw, locale), [raw, locale]);
+  // スマホでは最初は要点（依頼の内容の最初の 3 行）だけ。縦に長くなりすぎないように。PC は最初から全部
+  const [expanded, setExpanded] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia?.("(max-width: 767px)").matches) setExpanded(false);
+  }, []);
 
   const tab = (v: "tidy" | "raw", label: string) => (
     <button
@@ -28,7 +33,21 @@ export default function SubmissionContent({ raw }: { raw: RawSubmission }) {
         {tab("tidy", t.reply.viewTidy)}
         {tab("raw", t.reply.viewRaw)}
       </div>
-      {view === "tidy" ? (
+      {!expanded ? (
+        <div className="grid gap-2">
+          <dl className="grid text-[14px]">
+            {(sections[0]?.rows ?? []).slice(0, 3).map((r, i) => (
+              <div key={`${r.label}-${i}`} className="grid gap-0.5 border-b border-line py-2 last:border-0">
+                <dt className="text-[12px] text-muted">{r.label}</dt>
+                <dd className={`line-clamp-2 break-words ${r.empty ? "text-muted" : ""}`}>{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <button type="button" aria-expanded={false} onClick={() => setExpanded(true)} className="min-h-[44px] rounded-control border border-line text-[14px] font-semibold text-navy">
+            {t.reply.showAll}
+          </button>
+        </div>
+      ) : view === "tidy" ? (
         <div className="grid gap-4">
           {sections.map((sec) => (
             <section key={sec.title}>

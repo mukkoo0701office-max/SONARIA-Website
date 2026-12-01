@@ -258,7 +258,9 @@ export function createSupabaseRepository(): AdminRepository {
       return d ? ({ purpose: d.purpose, locale: d.locale, selected: d.selected, inputs: d.inputs ?? {}, subject: d.subject, body: d.body, updatedAt: d.updated_at } satisfies ReplyDraft) : null;
     },
     async saveReplyDraft(id, d) {
-      await rest("rpc/admin_save_reply_draft", { method: "POST", body: { p_submission: id, p_purpose: d.purpose, p_locale: d.locale, p_selected: d.selected, p_inputs: d.inputs, p_subject: d.subject, p_body: d.body } });
+      const body = { p_submission: id, p_purpose: d.purpose, p_locale: d.locale, p_selected: d.selected, p_inputs: d.inputs, p_subject: d.subject, p_body: d.body };
+      // keepalive は 64KB まで（それより長い下書きは通常の送信）
+      await rest("rpc/admin_save_reply_draft", { method: "POST", body, keepalive: JSON.stringify(body).length < 60000 });
     },
     async addActivity(id, a) {
       await rest("rpc/admin_add_activity", {
@@ -311,9 +313,6 @@ export function createSupabaseRepository(): AdminRepository {
     deleteTestData: () => rest("rpc/admin_delete_test_data", { method: "POST", body: {} }),
     async getBankInfo() {
       return (await rest<string | null>("rpc/admin_get_bank_info", { method: "POST", body: {} })) ?? null;
-    },
-    async setBankInfo(text) {
-      return (await rest<string | null>("rpc/admin_set_bank_info", { method: "POST", body: { p_text: text } })) ?? null;
     },
     async getBankAccount() {
       const v = await rest<Record<string, string> | null>("rpc/admin_get_bank_account", { method: "POST", body: {} });
@@ -385,6 +384,8 @@ export function createSupabaseRepository(): AdminRepository {
           allDay: false,
           // 【希望】はその日を選んだ状態で申請を開く
           href: requestId ? `/admin/lessons/detail/?id=${encodeURIComponent(requestId)}${c.kind === "tentative" ? `&day=${day}` : ""}` : undefined,
+          requestId: requestId ?? undefined,
+          day: c.kind === "tentative" ? day : undefined,
           isTest: c.summary.includes("【テスト】"),
           done: c.lesson_bookings?.status === "held",
         });

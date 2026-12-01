@@ -165,6 +165,7 @@ const ja = {
     title: "返信文をつくる",
     contentTitle: "お客さんが送った内容",
     viewTidy: "整理して表示",
+    showAll: "申込の内容をすべて見る",
     viewRaw: "送信時の原文",
     rawNote: "送信された内容そのものです（変更できません）。",
     purpose: "返信の目的",
@@ -455,6 +456,7 @@ const ja = {
   },
   calendar: {
     title: "カレンダー",
+    confirmHere: "ここで確定する",
     views: { month: "月", week: "週", day: "日" },
     today: "今日",
     prev: "前へ",
@@ -907,6 +909,7 @@ const en: AdminCopy = {
     title: "Write a reply",
     contentTitle: "What the customer sent",
     viewTidy: "Organised",
+    showAll: "Show the full request",
     viewRaw: "As submitted",
     rawNote: "Exactly what was submitted (cannot be changed).",
     purpose: "Purpose",
@@ -1197,6 +1200,7 @@ const en: AdminCopy = {
   },
   calendar: {
     title: "Calendar",
+    confirmHere: "confirm here",
     views: { month: "Month", week: "Week", day: "Day" },
     today: "Today",
     prev: "Previous",

@@ -368,6 +368,10 @@ export type CalendarEvent = {
   inquiryId?: string;
   /** 開く画面（管理画面のパス）。無ければ inquiryId の案件 */
   href?: string;
+  /** レッスンの予約申請（【希望】から、その場で確定するシートを開く） */
+  requestId?: string;
+  /** 【希望】の日（YYYY-MM-DD） */
+  day?: string;
   /** テストのデータ */
   isTest?: boolean;
   done: boolean;

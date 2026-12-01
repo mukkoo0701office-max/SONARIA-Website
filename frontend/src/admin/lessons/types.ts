@@ -41,7 +41,7 @@ export type Booking = { id: string; requestId: string; studentId: string; starts
 
 export type CalendarSync = { id: string; kind: "tentative" | "confirmed"; summary: string; startsAt: string; endsAt: string; desired: "present" | "absent"; syncStatus: "pending" | "synced" | "error"; lastError: string | null };
 
-export type MailRecord = { id: string; kind: string; toEmail: string; subject: string; body: string; status: "queued" | "sent" | "failed"; error: string | null; createdAt: string; sentAt: string | null };
+export type MailRecord = { id: string; kind: string; toEmail: string; subject: string; body: string; status: "queued" | "sent" | "failed" | "manual"; error: string | null; createdAt: string; sentAt: string | null };
 
 export type LessonRequest = {
   /** テスト送信のデータ */
@@ -71,7 +71,7 @@ export type RequestDetail = {
 export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[] };
 
 export type MailPreview = { to: string; subject: string; body: string; mailReady: boolean };
-export type RespondResult = { mail: { id: string; status: "sent" | "failed"; error?: string } | null; booking?: { starts_at: string; ends_at: string } };
+export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "manual"; error?: string } | null; booking?: { starts_at: string; ends_at: string } };
 
 export interface LessonRepo {
   listStudents(): Promise<Student[]>;
@@ -87,6 +87,8 @@ export interface LessonRepo {
   preview(requestId: string, kind: "confirm" | "reschedule" | "message" | "cancel", opts: { day?: string; start?: string; message?: string }): Promise<MailPreview>;
   respond(action: "confirm" | "reschedule" | "message" | "cancel", requestId: string, requestKey: string, opts: { day?: string; start?: string; message?: string; subject?: string; body?: string }): Promise<RespondResult>;
   resendMail(notificationId: string): Promise<RespondResult>;
+  /** メールアプリで送ったと記録する（送信元が未設定の間） */
+  markMailSent(notificationId: string): Promise<void>;
   markHeld(requestId: string): Promise<void>;
   getSignature(): Promise<string | null>;
   setSignature(text: string): Promise<string | null>;

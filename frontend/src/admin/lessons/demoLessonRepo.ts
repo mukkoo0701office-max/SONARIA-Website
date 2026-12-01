@@ -36,9 +36,10 @@ export function createDemoLessonRepo(): LessonRepo {
   };
   const mail = (requestId: string, kind: string, subject: string, body: string, to: string) => {
     // デモでは送らない（送信元が未設定のときと同じ表示）
-    const m = { id: id("mail"), requestId, kind, toEmail: to, subject, body, status: "failed" as const, error: "デモのため送信しません", createdAt: iso(), sentAt: null };
+    // デモ: 送信元が未設定の本番と同じく「メールアプリで送る分」として残す
+    const m = { id: id("mail"), requestId, kind, toEmail: to, subject, body, status: "manual" as "manual" | "sent", error: null as string | null, createdAt: iso(), sentAt: null as string | null };
     mails.unshift(m);
-    return { id: m.id, status: "failed" as const, error: m.error };
+    return { id: m.id, status: "manual" as const };
   };
 
   return {
@@ -106,7 +107,15 @@ export function createDemoLessonRepo(): LessonRepo {
       }
       return wait({ mail: mail(rid, action, opts.subject ?? action, opts.body ?? "", s.email) });
     },
-    resendMail: async (mid) => wait({ mail: { id: mid, status: "failed" as const, error: "デモのため送信しません" } }),
+    resendMail: async (mid) => wait({ mail: { id: mid, status: "manual" as const } }),
+    async markMailSent(mid) {
+      const m = mails.find((x) => x.id === mid);
+      if (m) {
+        m.status = "sent";
+        m.sentAt = iso();
+      }
+      await wait(null);
+    },
     async markHeld(rid) {
       bookings.filter((b) => b.requestId === rid && b.status === "booked").forEach((b) => (b.status = "held"));
       await wait(null);

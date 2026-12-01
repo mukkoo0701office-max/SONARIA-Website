@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import ConfirmSheet from "../lessons/ConfirmSheet";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { calendarColor } from "../theme";
 import type { CalendarEvent, CalendarEventKind } from "../types";
@@ -30,6 +31,7 @@ export default function CalendarView() {
   const data = useAdminData((r) => r.listCalendarEvents());
   const [view, setView] = useState<View>("month");
   const [cursor, setCursor] = useState(() => new Date());
+  const [sheet, setSheet] = useState<{ requestId: string; day?: string } | null>(null);
   const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
@@ -78,6 +80,14 @@ export default function CalendarView() {
         </span>
       </span>
     );
+    // 【希望】は、その場で確定するシートを開く（申請の画面へは移らない）
+    if (e.kind === "lesson_wish" && e.requestId && !e.done) {
+      return (
+        <button type="button" onClick={() => setSheet({ requestId: e.requestId!, day: e.day })} className="block w-full hover:brightness-95" aria-label={`${e.title}・${t.calendar.confirmHere}`}>
+          {inner}
+        </button>
+      );
+    }
     const href = e.href ?? (e.inquiryId ? adminRoutes.inquiry(e.inquiryId) : null);
     return href ? (
       <Link href={href} className="block hover:brightness-95" aria-label={`${e.title}・${t.calendar.openCase}`}>
@@ -218,6 +228,7 @@ export default function CalendarView() {
           <li>⚠ {t.calendar.overlap}</li>
         </ul>
       </Card>
+      {sheet && <ConfirmSheet requestId={sheet.requestId} initialDay={sheet.day} onClose={() => setSheet(null)} onDone={() => data.reload()} />}
     </>
   );
 }

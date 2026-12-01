@@ -100,13 +100,15 @@ export class SupabaseError extends Error {
 }
 
 /** PostgREST へのリクエスト（ログイン中の管理人の権限で） */
-export async function rest<T>(path: string, init: { method?: string; body?: unknown; headers?: Record<string, string> } = {}): Promise<T> {
+// keepalive: 画面を閉じる・別のアプリへ移る瞬間の保存（下書き）でも、送信を途中で止めない
+export async function rest<T>(path: string, init: { method?: string; body?: unknown; headers?: Record<string, string>; keepalive?: boolean } = {}): Promise<T> {
   const s = await currentSupabaseSession();
   if (!s) throw new SupabaseError(401, "no_session");
   const res = await fetch(`${URL_BASE}/rest/v1/${path}`, {
     method: init.method ?? "GET",
     headers: { apikey: KEY, Authorization: `Bearer ${s.accessToken}`, "Content-Type": "application/json", ...init.headers },
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    keepalive: init.keepalive,
   });
   if (!res.ok) throw new SupabaseError(res.status, await res.text().catch(() => ""));
   const text = await res.text();
