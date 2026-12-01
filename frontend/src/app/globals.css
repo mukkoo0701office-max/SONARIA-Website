@@ -49,6 +49,59 @@
   }
 }
 
+/*
+ * 管理画面のダイアログ。スマホ幅では画面下に張り付くシートにし、下から滑り出す。
+ * 動きを減らす設定のときは下の一括指定でアニメーションが実質なくなる
+ */
+@media (max-width: 639.98px) {
+  dialog.admin-sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-bottom-width: 0;
+    border-radius: 20px 20px 0 0;
+    transition: transform 0.2s ease-out;
+  }
+  .admin-more-sheet {
+    transition: transform 0.2s ease-out;
+    animation: admin-sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  dialog.admin-sheet[open] {
+    animation: admin-sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .admin-sheet-grip {
+    touch-action: none;
+  }
+}
+@keyframes admin-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* カレンダーを払って移ったとき、払った向きから次の表示が入ってくる */
+.admin-slide-next {
+  animation: admin-slide-next 0.22s ease-out;
+}
+.admin-slide-prev {
+  animation: admin-slide-prev 0.22s ease-out;
+}
+@keyframes admin-slide-next {
+  from {
+    transform: translateX(24px);
+    opacity: 0.4;
+  }
+}
+@keyframes admin-slide-prev {
+  from {
+    transform: translateX(-24px);
+    opacity: 0.4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

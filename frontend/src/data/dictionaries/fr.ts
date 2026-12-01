@@ -566,6 +566,7 @@ export const fr: Dictionary = {
     priceLater: "Les tarifs seront bientôt annoncés.",
   },
   forms: {
+    steps: { label: "Progression", edit: "Saisie", confirm: "Vérification", done: "Terminé", current: "(étape actuelle)" },
     required: "Obligatoire",
     optional: "Facultatif",
     contactHeading: "Vos coordonnées",

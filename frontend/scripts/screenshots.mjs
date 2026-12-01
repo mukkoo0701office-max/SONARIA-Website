@@ -203,6 +203,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/ja/performance/`, { waitUntil: "networkidle" });
   await shot(page, `${vpName}-ja-performance`);
   await shot(page, `${vpName}-ja-performance-top`, false);
+  // 入力 → 確認 → 完了 の進み具合（いまの段階に印）
+  const stepAt = async () => (await page.locator('ol[aria-label="手続きの進み具合"] [aria-current="step"]').innerText()).replace(/\s+/g, "");
+  check(`${vpName}: form stepper starts at input`, (await stepAt()).includes("入力"), await stepAt());
   await page.locator('form:has(#pd-name) button[type="submit"]').click();
   check(`${vpName}: performance form blocks empty submit`, (await page.locator("text=入力内容に不足があります").count()) > 0 && (await page.locator("h2", { hasText: "入力内容の確認" }).count()) === 0);
   await page.locator('label:has(input[name="schedule"][value="candidates"])').click();
@@ -218,10 +221,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('form:has(#pd-name) button[type="submit"]').click();
   await page.locator("h2", { hasText: "入力内容の確認" }).waitFor();
   await page.waitForTimeout(800); // スクロールと描画が終わるのを待つ
+  check(`${vpName}: form stepper moves to review`, (await stepAt()).includes("確認"), await stepAt());
   await shot(page, `${vpName}-ja-performance-confirm`);
   await page.locator("button", { hasText: "無料で見積もりを依頼する" }).click();
   await page.locator("h2", { hasText: "オンライン送信は準備中です" }).waitFor();
   check(`${vpName}: performance form shows not-connected (no fake success)`, (await page.locator("h2", { hasText: "受け付けました" }).count()) === 0);
+  check(`${vpName}: stepper does not claim done when not sent`, !(await stepAt()).includes("完了"), await stepAt());
   await page.waitForTimeout(800);
   await shot(page, `${vpName}-ja-performance-result`, false);
 

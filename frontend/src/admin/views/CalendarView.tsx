@@ -7,7 +7,7 @@ import type { CalendarSyncStatus } from "../lessons/types";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { calendarColor } from "../theme";
 import type { CalendarEvent, CalendarEventKind } from "../types";
-import { adminRoutes, Badge, buttonSecondary, Card, daysUntil, LoadState, PageTitle, Segmented } from "../ui";
+import { adminRoutes, Badge, buttonSecondary, Card, daysUntil, LoadState, PageTitle, Segmented, useHorizontalSwipe } from "../ui";
 
 type View = "month" | "week" | "day";
 const kinds: CalendarEventKind[] = ["performance", "lesson", "recording", "delivery_due", "payment_due", "other"];
@@ -41,7 +41,10 @@ export default function CalendarView() {
   const eventsOn = (key: string) => events.filter((e) => e.start.slice(0, 10) === key).sort((a, b) => a.start.localeCompare(b.start));
   const time = (iso: string) => new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
-  function move(dir: -1 | 1) {
+  const [slide, setSlide] = useState<-1 | 0 | 1>(0);
+  const swipe = useHorizontalSwipe((dir) => move(dir, true));
+  function move(dir: -1 | 1, swiped = false) {
+    setSlide(swiped ? dir : 0);
     const d = new Date(cursor);
     if (view === "month") d.setMonth(d.getMonth() + dir, 1);
     else d.setDate(d.getDate() + (view === "week" ? 7 : 1) * dir);
@@ -214,7 +217,10 @@ export default function CalendarView() {
           <Segmented label={t.calendar.title} value={view} onChange={setView} options={(["month", "week", "day"] as const).map((v) => ({ value: v, label: t.calendar.views[v] }))} />
         </div>
         <LoadState status={data.status === "loading" && !data.data ? "loading" : data.status} onRetry={data.reload}>
-          {body}
+          {/* スマホ: 左右に払って前・次の月（週・日）へ。ボタンでも同じことができる */}
+          <div {...swipe} key={title} data-swipe="calendar" className={slide === 1 ? "admin-slide-next" : slide === -1 ? "admin-slide-prev" : undefined}>
+            {body}
+          </div>
         </LoadState>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-[12px] text-muted" aria-label={t.calendar.legend}>
           {kinds.map((k) => (
