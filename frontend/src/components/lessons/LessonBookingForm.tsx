@@ -113,7 +113,8 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
     setVerifying(true);
     const r = await sendLesson({ action: "verify", locale: locale === "en" ? "en" : "ja", name: name.trim(), digits: digits.normalize("NFKC") });
     setVerifying(false);
-    if (r === "no_match" || r === "invalid") {
+    // invalid は、確認の仕組み（verify）がまだ無いサーバー（反映前）の応答。送信のときにサーバーで照合するので先へ進む
+    if (r === "no_match") {
       setNoMatch(true);
       setShowErrors(true);
       requestAnimationFrame(() => nameRef.current?.focus());
