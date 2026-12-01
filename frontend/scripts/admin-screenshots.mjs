@@ -128,7 +128,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     // 払えるのはフォームの案件だけ（予約申請・生徒登録は払えない）。デモデータの並びは時刻で変わるので、払える最初のカードを選ぶ
     const card = page.locator("ul.md\\:hidden li a").filter({ hasNotText: /予約申請|生徒登録/ }).first();
     const name1 = await card.locator("p").first().innerText();
-    await card.scrollIntoViewIfNeeded();
+    // 画面下のタブに隠れないよう、カードを画面の中央へ
+    await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
     const b = await card.boundingBox();
     await drag(page, { x: b.x + 40, y: b.y + b.height / 2 }, { x: b.x + 260, y: b.y + b.height / 2 + 4 });
     await page.locator('[role="status"]', { hasText: "件をアーカイブしました" }).waitFor({ timeout: 5000 }).catch(() => {});
