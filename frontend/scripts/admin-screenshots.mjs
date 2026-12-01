@@ -125,8 +125,10 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     // カードを右へ払う → アーカイブ（元に戻せる）。払っただけでは詳細は開かない
     await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
-    const card = page.locator("ul.md\\:hidden li a").first();
+    // 払えるのはフォームの案件だけ（予約申請・生徒登録は払えない）。デモデータの並びは時刻で変わるので、払える最初のカードを選ぶ
+    const card = page.locator("ul.md\\:hidden li a").filter({ hasNotText: /予約申請|生徒登録/ }).first();
     const name1 = await card.locator("p").first().innerText();
+    await card.scrollIntoViewIfNeeded();
     const b = await card.boundingBox();
     await drag(page, { x: b.x + 40, y: b.y + b.height / 2 }, { x: b.x + 260, y: b.y + b.height / 2 + 4 });
     await page.locator('[role="status"]', { hasText: "件をアーカイブしました" }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -134,7 +136,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-swipe-archive`, false);
     await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
     await page.waitForTimeout(600);
-    check(`${vp}: swipe archive undone`, (await page.locator("ul.md\\:hidden li a").first().locator("p").first().innerText()) === name1);
+    check(`${vp}: swipe archive undone`, (await page.locator("ul.md\\:hidden li a").filter({ hasNotText: /予約申請|生徒登録/ }).first().locator("p").first().innerText()) === name1);
     // 縦に動かしただけでは何も起きない
     const b2 = await card.boundingBox();
     await drag(page, { x: b2.x + 60, y: b2.y + 10 }, { x: b2.x + 80, y: b2.y + 200 });
