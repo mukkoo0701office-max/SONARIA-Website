@@ -300,6 +300,8 @@ export default function InquiryDetailView() {
                 </Card>
                 )}
 
+                {/* 送受信の記録（旧方式）。原文がある案件は「対応記録」で見るので、空なら出さない */}
+                {!(inq.raw && (data.data?.messages ?? []).filter((m) => m.status !== "draft").length === 0) && (
                 <Card title={t.detail.history} id="d-history">
                   {data.data && data.data.messages.filter((m) => m.status !== "draft").length === 0 ? (
                     <p className="text-[13px] text-muted">{t.common.empty}</p>
@@ -321,6 +323,7 @@ export default function InquiryDetailView() {
                     </ol>
                   )}
                 </Card>
+                )}
               </div>
 
               <div className="grid min-w-0 content-start gap-4">

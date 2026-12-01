@@ -37,6 +37,8 @@ function fmtDate(date: string, locale: Locale): string {
 const yen = (n: number, locale: Locale) => new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", { style: "currency", currency: "JPY", maximumFractionDigits: 0 }).format(n);
 
 // 既に表示した項目（「その他の項目」に重ねて出さない）
+// 請求区分・支払い方法などシステム用の値は「要点」に出すので、「その他の項目」には並べない
+const SYSTEM = ["billingRegion", "paymentMethod", "pageLocale", "regionGuess", "timeZone", "timezone", "uploads"];
 const KNOWN: Record<SubmissionKind, string[]> = {
   performance_quote: ["kind", "locale", "schedule", "budget", "ensemble", "instruments", "remarks", "contact", "consent"],
   lesson: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
@@ -179,7 +181,7 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
   }
 
   const other: Row[] = [];
-  for (const [k, v] of Object.entries(p)) if (!KNOWN[raw.kind].includes(k)) flattenUnknown(v, k, other);
+  for (const [k, v] of Object.entries(p)) if (!KNOWN[raw.kind].includes(k) && !SYSTEM.includes(k)) flattenUnknown(v, k, other);
 
   facts.customer_name = name || undefined;
   const sections: Section[] = [
