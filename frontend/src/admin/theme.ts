@@ -24,15 +24,30 @@ export const revenueColor: Record<RevenueCategory, string> = {
   other: chartPalette[7],
 };
 
-export const calendarColor: Record<CalendarEventKind, string> = {
-  performance: chartPalette[3],
-  lesson: chartPalette[4],
-  lesson_wish: chartPalette[1],
-  recording: chartPalette[2],
-  delivery_due: chartPalette[0],
-  payment_due: chartPalette[6],
+// カレンダーの色は 4 つのまとまりだけにする（2026-12-01 運営者の要望で整理。以前は種類ごとに 7 色）。
+// レッスン＝ネイビー（希望は点線の枠）／依頼の予定（演奏・録音）＝緑／締切（納品・支払い）＝橙／その他＝灰。期限切れは赤の背景で別に示す。
+// どれも白地で 3:1 以上（線・印に使う。文字色には使わない）
+export type CalendarGroup = "lesson" | "wish" | "work" | "deadline" | "other";
+export const calendarGroups: readonly CalendarGroup[] = ["lesson", "wish", "work", "deadline"];
+export const calendarGroupOf: Record<CalendarEventKind, CalendarGroup> = {
+  lesson: "lesson",
+  lesson_wish: "wish",
+  performance: "work",
+  recording: "work",
+  delivery_due: "deadline",
+  payment_due: "deadline",
+  other: "other",
+};
+export const calendarGroupColor: Record<CalendarGroup, string> = {
+  lesson: "#182B45",
+  wish: "#182B45",
+  work: "#0f766e",
+  deadline: "#b45309",
   other: "#667085",
 };
+export const calendarColor: Record<CalendarEventKind, string> = Object.fromEntries(
+  (Object.keys(calendarGroupOf) as CalendarEventKind[]).map((k) => [k, calendarGroupColor[calendarGroupOf[k]]]),
+) as Record<CalendarEventKind, string>;
 
 // 状態のバッジ（色だけでなく文字で状態を示す。Tailwind のクラスは直書き）
 export type Tone = "neutral" | "info" | "good" | "warn" | "danger" | "navy";
