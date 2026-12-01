@@ -9,8 +9,8 @@ import { eras, formationGroups, genres, instruments, type Formation, type WorkSu
 import { countBy, formOf, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
-import { useRouter } from "next/navigation";
-import ScoreSuggestInput, { saveRecent, type SuggestPick } from "@/components/scores/ScoreSuggestInput";
+import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
+import { sanitizeSelection } from "@/lib/scores/stages";
 import { FORMS, formLabel } from "@/lib/scores/forms";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 
@@ -25,6 +25,9 @@ import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 
 const PER_PAGE = 5;
 
+// 結果に反映した条件 → 検索欄の中身
+const draftOf = (f: ScoreFilters): SuggestValue => ({ sel: { composer: f.composer === "all" ? "" : f.composer, form: f.kind === "all" ? "" : f.kind, work: f.work }, q: f.q });
+
 // 絞り込みの条件・判定は lib/scores/filters.ts（トップページの簡易検索と共通）
 type Filters = ScoreFilters;
 
@@ -32,8 +35,9 @@ type Filters = ScoreFilters;
 export default function ScoreSearch({ locale, works, isDemoData, suggestComposers = [] }: { locale: Locale; works: readonly WorkSummary[]; isDemoData: boolean; suggestComposers?: (SuggestComposer & { href: string })[] }) {
   const dict = getDictionary(locale);
   const t = dict.scores;
-  const router = useRouter();
   const [filters, setFilters] = useState<Filters>(initialFilters);
+  // 検索欄の中身（選んだ条件と打っている文字）。「この条件で探す」か Enter を押すまで結果には反映しない（2026-12-01 運営者の確定仕様）
+  const [draft, setDraft] = useState<SuggestValue>(() => draftOf(initialFilters));
   const [ready, setReady] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
   const [favorites, setFavorites] = useState<ReadonlySet<number>>(new Set());
@@ -47,6 +51,11 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  // 結果に反映した条件が変わったら（URL の読み込み・戻る・下の絞り込み・条件を外す）、検索欄の中身もそれに合わせる
+  useEffect(() => {
+    setDraft(draftOf(filters));
+  }, [filters.composer, filters.kind, filters.work, filters.q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 条件が変わったら URL を更新する（履歴は増やさない）
   useEffect(() => {
@@ -107,21 +116,23 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   // 0 件のとき: 作曲家名の打ち間違いを「もしかして」で示す
   const suggestions = useMemo(() => (filters.q.trim() ? didYouMean(filters.q, suggestComposers, null, jaOrEn(locale)) : []), [filters.q, suggestComposers, locale]);
 
-  // 入力補完で選んだとき: 作曲家・曲種はこのページで絞り込む（URL に残る）。作品はそのページへ
-  function onPick(p: SuggestPick) {
-    if (p.type === "composer") update({ composer: p.id, kind: "all", q: "" });
-    else if (p.type === "form") update({ composer: p.composerId, kind: p.form, q: "" });
-    else if (p.type === "work") router.push(p.href);
-    else if (p.type === "recent" || p.type === "all") update({ q: p.q });
+  // 検索欄で「この条件で探す」・Enter: 選んだ条件（作曲家・曲種・作品）と文字を結果に反映する（URL に残る）。
+  // 候補を選んだだけではここを通らない
+  function onSubmit(v: SuggestValue) {
+    const sel = sanitizeSelection(works, v.sel);
+    update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q });
   }
 
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
   const page = Math.min(filters.page, totalPages);
   const pageItems = results.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
-  // 条件を変えたら 1 ページ目に戻す
+  // 条件を変えたら 1 ページ目に戻す。作曲家・曲種を変えたら、選んでいた作品は外す（別の作曲家の作品が残らないように）
   function update(patch: Partial<Omit<Filters, "page">>) {
-    setFilters((prev) => ({ ...prev, ...patch, page: 1 }));
+    setFilters((prev) => {
+      const changed = ("composer" in patch && patch.composer !== prev.composer) || ("kind" in patch && patch.kind !== prev.kind);
+      return { ...prev, ...(changed && !("work" in patch) ? { work: "" } : {}), ...patch, page: 1 };
+    });
   }
 
   function toggleFavorite(id: number) {
@@ -134,13 +145,15 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   }
 
   // 選択中の条件（外すボタン付きで一覧にする）。キーワードも 1 つの条件として出す
-  const active: { key: FacetKey | "q"; label: string }[] = [];
+  const active: { key: FacetKey | "q" | "work"; label: string }[] = [];
   if (filters.q.trim()) active.push({ key: "q", label: t.keywordChip(filters.q.trim()) });
   if (filters.genre !== "all") active.push({ key: "genre", label: t.genreOptions[filters.genre] });
   if (filters.kind !== "all") active.push({ key: "kind", label: `${t.kind}: ${formLabel(filters.kind, locale)}` });
   if (filters.players !== "all") active.push({ key: "players", label: `${t.players}: ${t.playersOptions[filters.players]}` });
   if (filters.fmt !== "all") active.push({ key: "fmt", label: t.formationOptions[filters.fmt] });
   if (filters.composer !== "all") active.push({ key: "composer", label: composerOptions.find((c) => c.id === filters.composer)?.name ?? filters.composer });
+  const chosenWork = filters.work ? works.find((w) => w.slug === filters.work) : undefined;
+  if (filters.work) active.push({ key: "work", label: tr(chosenWork?.title, locale) || filters.work });
   if (filters.inst !== "all") active.push({ key: "inst", label: t.instrumentOptions[filters.inst] });
   if (filters.era !== "all") active.push({ key: "era", label: t.eraOptions[filters.era] });
   if (filters.sheet !== "all") active.push({ key: "sheet", label: t.sheetOptions[filters.sheet] });
@@ -158,15 +171,15 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
         <ScoreSuggestInput
           id="score-q"
           locale={locale}
-          value={filters.q}
-          onChange={(q) => update({ q })}
-          onPick={onPick}
+          value={draft}
+          onChange={setDraft}
+          onSubmit={onSubmit}
           works={works}
           composers={suggestComposers}
           placeholder={t.placeholder}
           ariaLabel={t.searchLabel}
-          showAll={false}
-          className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
+          showSubmit
+          className="w-full rounded-control border border-muted bg-card px-[13px] py-[9px] text-ink"
         />
       </div>
 
@@ -281,7 +294,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
               <button
                 key={a.key}
                 type="button"
-                onClick={() => update(a.key === "q" ? { q: "" } : ({ [a.key]: "all" } as Partial<Filters>))}
+                onClick={() => update(a.key === "q" ? { q: "" } : a.key === "work" ? { work: "" } : ({ [a.key]: "all" } as Partial<Filters>))}
                 aria-label={t.removeFilter(a.label)}
                 className="rounded-full border border-navy bg-card px-[11px] py-[5px] text-[13px] text-navy hover:bg-subtle"
               >

@@ -13,7 +13,8 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 import { countBy, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, type ScoreFilters } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
 import type { SuggestComposer } from "@/lib/scores/suggest";
-import ScoreSuggestInput, { saveRecent, type SuggestPick } from "@/components/scores/ScoreSuggestInput";
+import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
+import { sanitizeSelection } from "@/lib/scores/stages";
 
 type Props = {
   locale: Locale;
@@ -49,12 +50,15 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
   const dirty = filtersToSearch(filters) !== "";
   const scoresPath = localizedPath(locale, pagePaths.scores);
 
-  // 入力補完（components/scores/ScoreSuggestInput）。選んだらそのページへ移る
-  function onPick(p: SuggestPick) {
-    if (p.type === "composer") router.push(p.href || `${scoresPath}${filtersToSearch({ ...initialFilters, composer: p.id })}`);
-    else if (p.type === "form") router.push(`${scoresPath}${filtersToSearch({ ...initialFilters, composer: p.composerId, kind: p.form })}`);
-    else if (p.type === "work") router.push(p.href);
-    else if (p.type === "all" || p.type === "recent") router.push(`${scoresPath}${filtersToSearch({ ...initialFilters, q: p.q })}`);
+  // 入力補完（components/scores/ScoreSuggestInput）。作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
+  // 候補を選んだだけではページを移らない（2026-12-01 運営者の確定仕様）。移るのは「この条件で探す」と Enter のときだけ
+  const suggestValue: SuggestValue = { sel: { composer: filters.composer === "all" ? "" : filters.composer, form: filters.kind === "all" ? "" : filters.kind, work: filters.work }, q: filters.q };
+  function onSuggestChange(v: SuggestValue) {
+    update({ composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q });
+  }
+  function go(f: ScoreFilters) {
+    const sel = sanitizeSelection(works, { composer: f.composer === "all" ? "" : f.composer, form: f.kind === "all" ? "" : f.kind, work: f.work });
+    router.push(`${scoresPath}${filtersToSearch({ ...f, composer: sel.composer || "all", kind: sel.form || "all", work: sel.work })}`);
   }
 
   function update(patch: Partial<ScoreFilters>) {
@@ -64,7 +68,7 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     saveRecent(filters.q);
-    router.push(`${scoresPath}${filtersToSearch(filters)}`);
+    go(filters);
   }
 
   const selectClass = "w-full rounded-control border border-muted bg-card p-[11px] text-[14px] text-ink";
@@ -90,13 +94,13 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           <ScoreSuggestInput
             id="quick-score-q"
             locale={locale}
-            value={filters.q}
-            onChange={(q) => update({ q })}
-            onPick={onPick}
+            value={suggestValue}
+            onChange={onSuggestChange}
+            onSubmit={(v) => go({ ...filters, composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q })}
             works={works}
             composers={suggestComposers}
             placeholder={t.placeholder}
-            className="w-full rounded-control border border-muted bg-card p-[14px] text-[16px] text-ink"
+            className="w-full rounded-control border border-muted bg-card px-[14px] py-[10px] text-[16px] text-ink"
           />
         </div>
 

@@ -81,6 +81,7 @@ export type WorkSummary = {
   pageLocales?: readonly Locale[]; // 作品ページがある言語（無い言語では英語→日本語のページへ）
   searchText?: string; // 別名・原語名・作品番号など、検索で一致させる追加の文字列
   form?: string; // 曲種（lib/scores/forms.ts で曲名から判定。判定できなければ無し）
+  catalog?: readonly { type: string; value: string }[]; // 作品番号（Op.18-6 など。入力補完で番号を数として比べる）
   sheet?: SheetType | null; // 譜面の種類（実在するファイルから判定。デモデータには無い）
 };
 

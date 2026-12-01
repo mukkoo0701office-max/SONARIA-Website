@@ -249,6 +249,7 @@ export function toSummary(w: Work, index: number): WorkSummary {
     era: w.era as Era,
     pdfCount: w.editions.reduce((n, e) => n + e.assets.length, 0),
     form: detectForm(w.title),
+    ...(w.catalog?.length ? { catalog: w.catalog } : {}),
     sheet: sheetTypeOf(w.editions.flatMap((e) => e.assets.map((a) => a.part))),
     // 日本語名・原語名・英語名・別名・作品番号のどれでも見つかるようにする
     searchText: [w.title.ja, w.title.en, w.title.de, w.title.fr, w.title.es, w.title.it, w.title.original, ...(w.aliases ?? []), catalogLabel(w), c.name.ja, c.name.en, c.name.original, ...(c.aliases ?? [])]
