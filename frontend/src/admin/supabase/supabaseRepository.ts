@@ -22,13 +22,14 @@ import type { NextAction, CalendarEvent,
   TeacherApplicationStatus,
   TeacherProfile,
 } from "../types";
+import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
 import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 
 type Row = {
   id: string;
   receipt_no: string;
-  kind: "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application";
+  kind: "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
   status: string;
   locale: "ja" | "en";
   archived_at?: string | null;
@@ -68,7 +69,7 @@ const toPayment = (r: PaymentRowDb): PaymentRecord => ({
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
 
-const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher" };
+const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher", contact: "general" };
 const CASE: readonly string[] = ["new", "scheduling", "quoted", "awaiting_payment", "paid", "booked", "in_progress", "delivered", "completed", "cancelled"];
 const TEACHER: readonly string[] = ["submitted", "under_review", "changes_requested", "approved", "published", "unpublished", "rejected"];
 
@@ -101,6 +102,14 @@ function flatten(v: unknown, prefix = "", out: { label: string; value: string }[
   return out;
 }
 
+// 一般のお問い合わせの件名: 種類の表示名＋本文の冒頭（管理画面は日本語）
+function contactSubject(p: Obj): string {
+  const topics = getDictionary("ja").contactForm.topic.options as Record<string, string>;
+  const topic = topics[str(p.topic)] ?? str(p.topic);
+  const head = str(p.message).replace(/\s+/g, " ").trim();
+  return [topic, head.length > 30 ? `${head.slice(0, 30)}…` : head].filter(Boolean).join(" / ");
+}
+
 // 一覧で見分けやすい件名（フォームの主な選択肢から作る）
 function subjectOf(r: Row): string {
   const p = r.payload;
@@ -114,7 +123,9 @@ function subjectOf(r: Row): string {
           ? pick(p.bowing, "type", "pages")
           : r.kind === "recording"
             ? pick(p.recording, "delivery")
-            : pick(p.public, "displayName");
+            : r.kind === "contact"
+              ? contactSubject(p)
+              : pick(p.public, "displayName");
   return s ? `${r.receipt_no} · ${s}` : r.receipt_no;
 }
 

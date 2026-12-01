@@ -10,7 +10,7 @@ import { deliveryOptions, lessonPlans } from "@/data/orders/config";
 // 納期の時間（申込の納期 ID → 時間。返信の「ご入金の確認後 48 時間以内」に使う）
 const DELIVERY_HOURS: Record<string, string> = Object.fromEntries(deliveryOptions.map((o) => [o.id, String(o.hours)]));
 
-export type SubmissionKind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application";
+export type SubmissionKind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
 export type RawSubmission = { kind: SubmissionKind; locale: Locale; payload: Record<string, unknown>; estimate: number | null; receiptNo: string; receivedAt: string };
 
 export type Row = { label: string; value: string; empty?: boolean };
@@ -45,6 +45,7 @@ const KNOWN: Record<SubmissionKind, string[]> = {
   bowing: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   recording: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   teacher_application: ["kind", "locale", "public", "private", "agreements", "status"],
+  contact: ["kind", "locale", "topic", "message", "contact", "consent"],
 };
 
 function flattenUnknown(v: unknown, prefix: string, out: Row[]) {
@@ -102,6 +103,17 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
     facts.request_summary = facts.ensemble ? (locale === "ja" ? `${facts.service_name}（${facts.ensemble}）` : `${facts.service_name} (${facts.ensemble})`) : facts.service_name;
     facts.budget = budget && budget !== "undecided" ? pq.budget.options[budget] : undefined;
     facts.budget_undecided = budget === "undecided" ? "1" : undefined;
+  } else if (raw.kind === "contact") {
+    // 一般のお問い合わせ（申し込みではない。金額・日程の値は作らない）
+    const ct = d.contactForm;
+    const topic = s(p.topic) as keyof typeof ct.topic.options;
+    row(ct.topic.heading, ct.topic.options[topic] ?? s(p.topic));
+    row(ct.message.heading, s(p.message));
+    const c = isObj(p.contact) ? p.contact : {};
+    name = s(c.name);
+    email = s(c.email);
+    facts.service_name = locale === "ja" ? "お問い合わせ" : "inquiry";
+    facts.request_summary = ct.topic.options[topic] ?? facts.service_name;
   } else if (raw.kind === "teacher_application") {
     const tr = d.teacherRegister;
     const pub = isObj(p.public) ? p.public : {};
@@ -186,7 +198,7 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
   facts.customer_name = name || undefined;
   const sections: Section[] = [
     { title: l.request, rows },
-    { title: l.customer, rows: [{ label: l.name, value: name || l.none, empty: !name }, { label: l.email, value: email || l.none, empty: !email }, ...(raw.kind === "teacher_application" ? [] : [{ label: l.remarks, value: remarks || l.none, empty: !remarks }])] },
+    { title: l.customer, rows: [{ label: l.name, value: name || l.none, empty: !name }, { label: l.email, value: email || l.none, empty: !email }, ...(raw.kind === "teacher_application" || raw.kind === "contact" ? [] : [{ label: l.remarks, value: remarks || l.none, empty: !remarks }])] },
   ];
   if (other.length) sections.push({ title: l.other, rows: other });
   return { sections, facts };

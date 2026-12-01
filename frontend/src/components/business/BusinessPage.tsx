@@ -67,7 +67,7 @@ export function ProductList({ locale, unit }: { locale: Locale; unit: BusinessUn
   );
 }
 
-/** 一般のご相談の案内（お問い合わせページへ）。申し込み・購入ではない */
+/** 一般のご相談の案内（お問い合わせページへ。種類「Web 事業・業務DX 事業のご相談」を選んだ状態で開く）。申し込み・購入ではない */
 export function ConsultSection({ locale }: { locale: Locale }) {
   const t = businessCopy(locale);
   return (
@@ -75,7 +75,7 @@ export function ConsultSection({ locale }: { locale: Locale }) {
       <SectionHeading id="business-consult">{t.consult.heading}</SectionHeading>
       <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.consult.body}</p>
       <div className="mt-4">
-        <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">
+        <ButtonLink href={`${localizedPath(locale, pagePaths.contact)}?topic=business`} variant="secondary">
           {t.consult.button}
         </ButtonLink>
       </div>

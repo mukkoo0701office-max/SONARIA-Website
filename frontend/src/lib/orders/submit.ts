@@ -101,3 +101,8 @@ export function submitPerformanceQuote(payload: unknown): Promise<SubmitResult> 
 export function submitTeacherApplication(payload: unknown): Promise<SubmitResult> {
   return post(payload);
 }
+
+/** 一般のお問い合わせ（申し込み・購入ではない。料金・支払いの処理は行わない） */
+export function submitContact(payload: unknown): Promise<SubmitResult> {
+  return post(payload);
+}

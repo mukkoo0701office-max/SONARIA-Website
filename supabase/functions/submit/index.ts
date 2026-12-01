@@ -1,4 +1,4 @@
-// 申し込み・依頼・講師登録の受付（公開エンドポイント）
+// 申し込み・依頼・講師登録・一般のお問い合わせの受付（公開エンドポイント）
 // - サイトの Origin だけを受け付ける（ALLOWED_ORIGINS）
 // - 入力を検証し、private.accept_submission で保存する（送信回数制限・二重送信防止はデータベース側）
 // - データベースへはランタイムが自動で渡す SUPABASE_DB_URL で接続する（API キーをコードや GitHub に置かない）
@@ -207,8 +207,11 @@ Deno.serve(async (req) => {
     if (r.result === "accepted" && r.receipt_no) {
       // テストの送信: 先に印を付ける（通知・支払いの記録もテストの案件として残る）
       if (testing) test = ((await sql`select private.mark_test(${key}::uuid) as t`)[0] as { t: Record<string, unknown> }).t;
-      await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
-      payment = await startPayment(r.receipt_no);
+      // 一般のお問い合わせは申し込みではないので、金額の計算・地域の判定・支払いをしない
+      if (v.kind !== "contact") {
+        await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
+        payment = await startPayment(r.receipt_no);
+      }
       const sid = ((await sql`select id from public.submissions where receipt_no = ${r.receipt_no}`)[0] as { id: string } | undefined)?.id ?? null;
       // 管理人への通知（データベースのトリガーが送り出し口に入れた分を送る。テストの印は mark_test のあとに写る）
       await dispatchAdminNotifications(sql as never);

@@ -374,6 +374,38 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(800);
   await shot(page, `${vpName}-ja-performance-result`, false);
 
+  // 一般のお問い合わせ: 未入力では確認へ進まない。事業紹介からは種類を選んだ状態で開く。送信先が未設定なら「届いていない」と表示する
+  await page.goto(`${base}/ja/contact/`, { waitUntil: "networkidle" });
+  await shot(page, `${vpName}-ja-contact`);
+  const contactOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(`${vpName}: contact page has no horizontal overflow`, contactOverflow <= 0, String(contactOverflow));
+  check(`${vpName}: contact form has no payment fields`, (await page.locator('main input[name="paymentMethod"]').count()) === 0 && (await page.locator("main").getByText("お支払い方法").count()) === 0);
+  await page.locator('form:has(#ct-name) button[type="submit"]').click();
+  check(`${vpName}: contact form blocks empty submit`, (await page.locator("text=入力内容に不足があります").count()) > 0 && (await page.locator("h2", { hasText: "入力内容の確認" }).count()) === 0);
+  await page.goto(`${base}/ja/business/web/`, { waitUntil: "networkidle" });
+  await page.locator("main a", { hasText: "お問い合わせ" }).click();
+  await page.waitForURL(/contact\/\?topic=business/);
+  await page.locator('input[name="topic"][value="business"]:checked').waitFor({ state: "attached" });
+  check(`${vpName}: business consult preselects topic`, (await page.locator('input[name="topic"][value="business"]:checked').count()) === 1);
+  await page.fill("#ct-message", "表示確認用のテスト入力です。");
+  await page.fill("#ct-name", "テスト");
+  await page.fill("#ct-email", "test@example.com");
+  await page.locator("#ct-consent").check();
+  await page.locator('form:has(#ct-name) button[type="submit"]').click();
+  await page.locator("h2", { hasText: "入力内容の確認" }).waitFor();
+  await page.waitForTimeout(800);
+  await shot(page, `${vpName}-ja-contact-confirm`);
+  await page.locator("button", { hasText: "この内容で送信する" }).click();
+  await page.locator("h2", { hasText: "オンライン送信は準備中です" }).waitFor();
+  check(`${vpName}: contact form shows not-connected (no fake success)`, (await page.locator("h2", { hasText: "受け付けました" }).count()) === 0);
+  for (const lang of ["en", "de"]) {
+    await page.goto(`${base}/${lang}/contact/`, { waitUntil: "networkidle" });
+    check(`${vpName}: ${lang} contact form renders`, (await page.locator("#ct-message").count()) === 1);
+    const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: ${lang} contact page has no horizontal overflow`, o <= 0, String(o));
+    await shot(page, `${vpName}-${lang}-contact`);
+  }
+
   // 講師登録: 講師検索の近くに登録ボタン → 登録ページ
   await page.goto(`${base}/ja/teachers/`, { waitUntil: "networkidle" });
   await page.locator("a", { hasText: "講師として無料登録する" }).first().click();
@@ -659,7 +691,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       check(`${vpName}: ${name} has no purchase or application path`, buy === 0, String(buy));
       if (sub) {
         check(`${vpName}: ${name} shows product status`, (await page.locator(`main li:has-text("${lang === "ja" ? "開発中" : "In development"}")`).count()) > 0);
-        check(`${vpName}: ${name} links to contact page`, (await page.locator(`main a[href$="/${lang}/contact/"]`).count()) === 1);
+        check(`${vpName}: ${name} links to contact page`, (await page.locator(`main a[href$="/${lang}/contact/?topic=business"]`).count()) === 1);
       }
       await shot(page, `${vpName}-${lang}-business${sub ? "-" + sub.replace("/", "") : ""}`);
     }

@@ -39,6 +39,8 @@ export const purposesByKind: Record<SubmissionKind, Purpose[]> = {
   bowing: ["first_reply", "quote", "payment_card", "payment_bank", "payment_thanks", "work_started", "delivery", "revision", "follow_up", "cancel", "decline"],
   recording: ["first_reply", "quote", "payment_card", "payment_bank", "payment_thanks", "work_started", "delivery", "revision", "follow_up", "cancel", "decline"],
   teacher_application: ["received", "request_info", "approved", "rejected"],
+  // 一般のお問い合わせ: 申し込みではないので、見積もり・支払い・予約の目的は出さない
+  contact: ["first_reply", "follow_up"],
 };
 
 /** 運営者が画面で入力する値（金額・日時は自動で入れない）。
@@ -112,6 +114,24 @@ export const blocks: Block[] = [
     purposes: ["quote", "booking", "reschedule", "delivery", "revision", "thanks", "follow_up", "payment_thanks", "cancel", "decline", "request_info", "approved", "rejected"],
     order: 10,
     text: { ja: "SONARIA です。いつもありがとうございます。", en: "Thank you for getting in touch with SONARIA." },
+  },
+
+  // ── 一般のお問い合わせ ───────────────────────────────
+  {
+    key: "contact_thanks",
+    title: { ja: "お問い合わせのお礼", en: "Thank you" },
+    kinds: ["contact"],
+    purposes: ["first_reply"],
+    order: 10,
+    text: { ja: "このたびは SONARIA にお問い合わせいただき、ありがとうございます。", en: "Thank you for contacting SONARIA." },
+  },
+  {
+    key: "contact_answer",
+    title: { ja: "回答の書き出し", en: "Answer" },
+    kinds: ["contact"],
+    purposes: ["first_reply"],
+    order: 20,
+    text: { ja: "お問い合わせの件について、以下のとおりご回答します。", en: "Here is our reply to your message." },
   },
 
   // ── 演奏依頼 ─────────────────────────────────────
@@ -389,7 +409,7 @@ export const blocks: Block[] = [
   {
     key: "follow_up",
     title: { ja: "返信の催促", en: "Follow-up" },
-    kinds: ALL_PAID,
+    kinds: [...ALL_PAID, "contact"],
     purposes: ["follow_up"],
     order: 20,
     text: { ja: "先日お送りしたメールについて、その後いかがでしょうか。ご不明な点があれば、お気軽にご質問ください。", en: "We wanted to follow up on our previous email. Please let us know if you have any questions." },

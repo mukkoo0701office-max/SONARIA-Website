@@ -38,6 +38,15 @@ const teacher = {
   private: { legalName: "テスト 太郎", email: "taro@example.com" },
   agreements: { eligibility: true, publish: true, privacy: true },
 };
+const contact = {
+  kind: "contact",
+  locale: "ja",
+  pageLocale: "de",
+  topic: "business",
+  message: "予約システムについて相談したいです（結合テスト）。",
+  contact: { name: "テスト 一郎", email: "ichiro@example.com" },
+  consent: true,
+};
 
 let failed = 0;
 async function check(name, fn) {
@@ -61,8 +70,8 @@ await check("ブラウザのプリフライトに CORS ヘッダーを返す", a
   assert.ok([ORIGIN, "*"].includes(r.headers.get("access-control-allow-origin")), `allow-origin ${r.headers.get("access-control-allow-origin")}`);
 });
 
-await check("3 種類のフォームを保存し、受付番号を返す", async () => {
-  for (const [body, kind] of [[lesson, "lesson"], [performance, "performance_quote"], [teacher, "teacher_application"]]) {
+await check("4 種類のフォームを保存し、受付番号を返す", async () => {
+  for (const [body, kind] of [[lesson, "lesson"], [performance, "performance_quote"], [teacher, "teacher_application"], [contact, "contact"]]) {
     const r = await post(body, { ip: `198.51.100.${kind.length}` });
     const j = await r.json();
     assert.equal(r.status, 200, JSON.stringify(j));
@@ -70,6 +79,20 @@ await check("3 種類のフォームを保存し、受付番号を返す", async
     assert.equal(psql(`select kind from public.submissions where receipt_no = '${j.receipt}'`), kind);
   }
   assert.equal(psql(`select client_estimate from public.submissions where kind = 'lesson'`), "6000");
+});
+
+await check("お問い合わせは金額・地域・支払いを持たず、支払いの続きも返さない", async () => {
+  const r = await post(contact, { ip: "198.51.100.77" });
+  const j = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(j));
+  assert.equal(j.payment?.mode, "none");
+  const row = psql(`select coalesce(client_estimate::text,'-') || '|' || coalesce(region,'-') || '|' || coalesce(currency,'-') || '|' || coalesce(payment_method,'-') || '|' || (server_quote is null)::text || '|' || status from public.submissions where receipt_no = '${j.receipt}'`);
+  assert.equal(row, "-|-|-|-|true|new");
+  assert.equal(psql(`select count(*) from public.payments p join public.submissions s on s.id = p.submission_id where s.receipt_no = '${j.receipt}'`), "0");
+});
+
+await check("お問い合わせの不正な種類はデータベースの制約でも拒否する", async () => {
+  assert.throws(() => psql("insert into public.submissions (receipt_no, kind, locale, contact_name, contact_email, payload, idempotency_key) values ('SN-000000-ZZZZZ', 'purchase', 'ja', 'x', 'x@example.com', '{}', gen_random_uuid())"));
 });
 
 await check("同じ送信 ID の再送は 1 件だけ保存し、同じ受付番号を返す", async () => {
