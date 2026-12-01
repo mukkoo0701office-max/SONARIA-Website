@@ -140,6 +140,7 @@ export type Inquiry = {
   caseStatus: CaseStatus;
   scheduledAt?: ISODateTime; // 演奏・レッスン・録音の実施日時
   dueDate?: ISODate; // 納品締切
+  dueTime?: string; // 納品締切の時刻（HH:mm、日本時間）。無ければ日付だけ
   quote?: Quote;
   booking?: Booking;
   payment?: Payment;
@@ -191,6 +192,7 @@ export type Booking = {
 export type Payment = {
   status: PaymentStatus;
   dueDate?: ISODate;
+  dueTime?: string; // 支払い期限の時刻（HH:mm、日本時間）。メールで案内した時刻と同じにする
   paidAt?: ISODateTime;
   amount?: number;
   fee?: number; // 決済手数料

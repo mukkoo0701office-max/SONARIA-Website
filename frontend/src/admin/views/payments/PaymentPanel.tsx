@@ -244,9 +244,11 @@ function BankNotice({ inquiryId, hasOpen, onChanged }: { inquiryId: string; hasO
       setBusy(false);
     }
   }
+  // 返信（銀行振込の案内）を「送りました」と記録すると、この記録も自動で入る。ここはメール以外で案内したときだけ使う
   return (
-    <div className="mt-3 rounded-control border border-line bg-paper p-3">
-      <p className="text-[13px] font-bold">{hasOpen ? p.bank.renoticeTitle : p.bank.noticeTitle}</p>
+    <details className="mt-3 rounded-control border border-line bg-paper p-3">
+      <summary className="cursor-pointer text-[13px] font-bold">{hasOpen ? p.bank.renoticeTitle : p.bank.noticeTitle}</summary>
+      <p className="mt-1 text-[12px] text-muted">{p.bank.noticeAuto}</p>
       <p className="mt-1 text-[12px] text-muted">{p.bank.noticeHelp}</p>
       <label className="mt-2 flex items-start gap-2 text-[13px]">
         <input type="checkbox" checked={sent} onChange={(e) => setSent(e.target.checked)} className="mt-0.5 accent-navy" />
@@ -256,7 +258,7 @@ function BankNotice({ inquiryId, hasOpen, onChanged }: { inquiryId: string; hasO
         {p.bank.noticeButton}
       </button>
       <Flash message={message} />
-    </div>
+    </details>
   );
 }
 

@@ -221,6 +221,16 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: pay-by defaults to 18:00`, /T18:00$/.test(await page.inputValue("#r-in-pay_by")));
   check(`${vp}: bank reply can be opened in mail`, (await page.locator("a#r-open-mail").count()) === 1);
   await shot(page, `${vp}-reply-bank`);
+  // 手で直して金額を消すと送れない（手直しで点検を弱めない）。記録のボタンも押せない
+  await page.fill("#r-body", bankBody.replace(/[￥¥][\d,]+/g, ""));
+  await page.waitForTimeout(200);
+  check(`${vp}: edited bank reply without amount is blocked`, (await page.locator("a#r-open-mail").count()) === 0 && (await page.locator("#r-issues", { hasText: "確定金額" }).count()) === 1 && (await page.locator("button", { hasText: "送ったので記録する" }).isDisabled()));
+  await shot(page, `${vp}-reply-bank-blocked`, false);
+  // 本文を戻してから期限だけ変える → 本文の期限が古いので送れない
+  await page.fill("#r-body", bankBody);
+  await page.fill("#r-in-pay_by", "2030-01-10T12:00");
+  await page.waitForTimeout(200);
+  check(`${vp}: changed deadline with stale body is blocked`, (await page.locator("a#r-open-mail").count()) === 0 && (await page.locator("#r-issues", { hasText: "入力欄と違います" }).count()) === 1);
 
   // 原文がない案件では、従来の返信欄（テンプレート）を使う
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-2`, { waitUntil: "networkidle" });

@@ -6,6 +6,7 @@ import { useAdmin } from "../../AdminContext";
 import { describeSubmission } from "../../replies/describe";
 import { buildReply, deliveryTerm, inputsByPurpose, mailtoLink, purposesByKind, type InputKey, type Purpose } from "../../replies/engine";
 import { bankLines } from "../../bank";
+import { checkReply, joinWhen, splitWhen } from "../../replies/guard";
 import type { InquiryPatch } from "../../repository";
 import type { BankAccount, Inquiry } from "../../types";
 import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
@@ -14,6 +15,8 @@ type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: 
 
 // 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 const pendingKey = (id: string) => `sonaria-admin-pending-send-${id}`;
+// 振込案内の記録（支払い記録）に使う ID。返信の記録とは別の ID にし、再試行しても 1 件にまとめる
+const noticeKey = (id: string) => `sonaria-admin-pending-notice-${id}`;
 
 // 運営者が入力した値を、返信の言語に合わせた表示に直す（見積金額・日時は運営者の入力だけ）。
 // 自動で入れるもの: 確定金額（「料金・お支払い」で確定した値）、振込先（「料金」に登録した値）、納品の予定（納期の条件）
@@ -100,10 +103,8 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
   // お客さんの言語で差し込む値を作る（表示の言語とは別）
   const facts = useMemo(() => describeSubmission({ ...raw, locale: lang }, lang).facts, [raw, lang]);
   const deliveryHours = Number(facts.delivery_hours) || undefined;
-  const built = useMemo(
-    () => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), selected }),
-    [raw.kind, purpose, lang, facts, inputs, selected, inq.billing?.confirmed, bank, deliveryHours],
-  );
+  const formatted = useMemo(() => formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), [inputs, lang, inq.billing?.confirmed, bank, deliveryHours]);
+  const built = useMemo(() => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatted, selected }), [raw.kind, purpose, lang, facts, formatted, selected]);
 
   // 初期値の自動入力（その場で変えられる）: 支払い期限 = 登録済みの期限か「返信の 2 日後 18:00」、作業開始の納期 = 登録済みの納期か「今から納期の時間後」
   useEffect(() => {
@@ -111,11 +112,13 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     const needs = inputsByPurpose[purpose] ?? [];
     setInputs((x) => {
       const next = { ...x };
-      if (needs.includes("pay_by") && !x.pay_by) next.pay_by = inq.payment?.dueDate ? `${inq.payment.dueDate}T18:00` : jstAt(2, 18);
-      if (purpose === "work_started" && !x.deadline) next.deadline = inq.dueDate ? `${inq.dueDate}T18:00` : deliveryHours ? jstAfterHours(deliveryHours) : "";
+      // 案件に記録済みの期限（日付と時刻）を優先する。メールで案内した時刻と同じにするため
+      if (needs.includes("pay_by") && !x.pay_by) next.pay_by = joinWhen(inq.payment?.dueDate, inq.payment?.dueTime, "18:00") || jstAt(2, 18);
+      // 納期は入金の確認から数える（入金を記録した時点でサーバーが案件の納期に入れる）。無いときだけ今から数える
+      if (purpose === "work_started" && !x.deadline) next.deadline = joinWhen(inq.dueDate, inq.dueTime, "18:00") || (deliveryHours ? jstAfterHours(deliveryHours) : "");
       return next.pay_by === x.pay_by && next.deadline === x.deadline ? x : next;
     });
-  }, [purpose, loaded, inq.payment?.dueDate, inq.dueDate, deliveryHours]);
+  }, [purpose, loaded, inq.payment?.dueDate, inq.payment?.dueTime, inq.dueDate, inq.dueTime, deliveryHours]);
 
   // 保存していた下書きを開く
   useEffect(() => {
@@ -145,22 +148,6 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inq.id, repo]);
-
-  // 銀行振込の案内: 料金ページで保存した振込先を入れる（運営者が入力していなければ）
-  useEffect(() => {
-    if (purpose !== "payment_bank" || !repo || inputs.bank_account) return;
-    let alive = true;
-    repo
-      .getBankInfo()
-      .then((v) => {
-        if (alive && v) setInputs((x) => (x.bank_account ? x : { ...x, bank_account: v }));
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [purpose, repo, inq.id]);
 
   // カード決済の案内: 作成済みの決済リンク（未払い）と有効期限の日付を入れる（運営者が入力していなければ）
   useEffect(() => {
@@ -242,6 +229,7 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     requestId.current = requestId.current || crypto.randomUUID();
     try {
       sessionStorage.setItem(pendingKey(inq.id), requestId.current);
+      if (!sessionStorage.getItem(noticeKey(inq.id))) sessionStorage.setItem(noticeKey(inq.id), crypto.randomUUID());
     } catch {
       // 何もしない
     }
@@ -249,40 +237,93 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
   const clearPending = () => {
     try {
       sessionStorage.removeItem(pendingKey(inq.id));
+      sessionStorage.removeItem(noticeKey(inq.id));
     } catch {
       // 何もしない
     }
   };
 
+  // 記録の状態。返信の記録に失敗したら記録しない（もう一度押せる）。期限・振込案内の記録だけ失敗したら、再試行のボタンを出す（黙って抜けない）
+  const [record, setRecord] = useState<{ busy: boolean; error?: string; retry?: () => Promise<void> }>({ busy: false });
+
+  // 返信の記録のあとに行う記録: 送った期限を案件に（同じ期限を 2 回入力しない）、銀行振込の案内なら支払い記録にも（「振込案内を記録」を別に押さない）
+  const followUp = useCallback(
+    async (p: Purpose, inp: Partial<Record<InputKey, string>>, noticeRid: string) => {
+      if (!repo) return;
+      const patch: InquiryPatch = {};
+      const pay = splitWhen(inp.pay_by);
+      const due = splitWhen(inp.deadline);
+      if ((p === "payment_bank" || p === "payment_card") && pay.date) {
+        const st = inq.payment?.status;
+        patch.payment = { ...(inq.payment ?? {}), status: st && st !== "none" && st !== "unbilled" ? st : "billed", dueDate: pay.date, dueTime: pay.time };
+      }
+      if (due.date && ["quote", "payment_bank", "payment_card", "work_started"].includes(p)) {
+        patch.dueDate = due.date;
+        patch.dueTime = due.time;
+      }
+      if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限を記録");
+      if (p === "payment_bank" && inq.billing?.confirmed?.currency === "JPY") {
+        try {
+          await repo.recordBankNotice(inq.id, noticeRid);
+        } catch (e) {
+          // 支払い済みなら案内の記録は要らない
+          if (!String((e as Error)?.message ?? e).includes("already_paid")) throw e;
+        }
+      }
+    },
+    [repo, inq.id, inq.payment, inq.billing?.confirmed?.currency],
+  );
+
   const recordSent = useCallback(async () => {
-    if (!repo) return;
+    if (!repo || record.busy) return;
     let rid = requestId.current;
+    let noticeRid = "";
     try {
       rid = sessionStorage.getItem(pendingKey(inq.id)) || rid;
+      noticeRid = sessionStorage.getItem(noticeKey(inq.id)) || "";
     } catch {
       // 何もしない
     }
     rid = rid || crypto.randomUUID();
+    noticeRid = noticeRid || crypto.randomUUID();
+    setRecord({ busy: true });
     // 実際の送信日時は分からないので occurredAt は空（記録した日時だけを残す）
-    await repo.addActivity(inq.id, { kind: "reply_sent", requestId: rid, data: { purpose, locale: lang, subject, body, to: inq.requester.email } });
-    // 送った期限を案件にも記録する（同じ期限を 2 回入力しない）: 支払い期限・納期
-    const patch: InquiryPatch = {};
-    if ((purpose === "payment_bank" || purpose === "payment_card") && inputs.pay_by) {
-      const st = inq.payment?.status;
-      patch.payment = { ...(inq.payment ?? {}), status: st && st !== "none" && st !== "unbilled" ? st : "billed", dueDate: inputs.pay_by.slice(0, 10) };
+    try {
+      await repo.addActivity(inq.id, { kind: "reply_sent", requestId: rid, data: { purpose, locale: lang, subject, body, to: inq.requester.email } });
+    } catch {
+      // 記録できていない。同じ ID なので、もう一度押しても 1 件になる
+      setRecord({ busy: false, error: t.reply.recordFailed });
+      return;
     }
-    if (inputs.deadline && ["quote", "payment_bank", "payment_card", "work_started"].includes(purpose)) patch.dueDate = inputs.deadline.slice(0, 10);
-    if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限を記録").catch(() => undefined);
+    const p = purpose;
+    const inp = { ...inputs };
     clearPending();
     requestId.current = "";
     setAskSent(false);
     setEdited(false);
     setSelected(undefined);
     setInputs({});
-    setNotice(t.reply.sentSaved);
+    try {
+      await followUp(p, inp, noticeRid);
+      setRecord({ busy: false });
+      setNotice(t.reply.sentSaved);
+    } catch {
+      const retry = async () => {
+        setRecord((r) => ({ ...r, busy: true }));
+        try {
+          await followUp(p, inp, noticeRid);
+          setRecord({ busy: false });
+          setNotice(t.reply.sentSaved);
+          onRecorded();
+        } catch {
+          setRecord({ busy: false, error: t.reply.followUpFailed, retry });
+        }
+      };
+      setRecord({ busy: false, error: t.reply.followUpFailed, retry });
+    }
     onRecorded();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repo, inq.id, purpose, lang, subject, body, inq.requester.email, onRecorded, t, inputs, inq.payment]);
+  }, [repo, record.busy, inq.id, purpose, lang, subject, body, inq.requester.email, onRecorded, t, inputs, followUp]);
 
   const copy = async (what: "subject" | "body") => {
     try {
@@ -302,9 +343,22 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
   };
 
   const neededInputs = built.inputs;
-  const missing = built.missing.map((m) => t.reply.missingNames[m] ?? m);
-  // 支払いの案内は、足りない項目（振込先・金額・期限など）があると送れない（誤った案内を防ぐ）
-  const blocked = (purpose === "payment_bank" && !bank) || ((purpose === "payment_bank" || purpose === "payment_card") && built.missing.length > 0 && !edited);
+  // 送る前の点検（replies/guard.ts）。手で直した本文・外した部品・開き直した下書きでも同じように点検する
+  const issues = checkReply(purpose, { subject, body }, {
+    confirmed_amount: formatted.confirmed_amount,
+    pay_by: formatted.pay_by,
+    payment_link: formatted.payment_link,
+    deadline: formatted.deadline,
+    bank_number: purpose === "payment_bank" ? bank?.accountNumber : undefined,
+  });
+  const nameOf = (k: string) => t.reply.missingNames[k] ?? k;
+  const issueLines = [
+    ...(issues.some((i) => i.kind === "placeholder") ? [built.missing.length && !edited ? `${t.reply.missing}${built.missing.map(nameOf).join("、")}` : t.reply.guardPlaceholder] : []),
+    ...(issues.some((i) => i.kind === "missing") ? [t.reply.guardMissing(issues.flatMap((i) => (i.kind === "missing" ? [nameOf(i.key)] : [])).join("、"))] : []),
+    ...(issues.some((i) => i.kind === "mismatch") ? [t.reply.guardMismatch(issues.flatMap((i) => (i.kind === "mismatch" ? [nameOf(i.key)] : [])).join("、"))] : []),
+  ];
+  // 足りない・食い違う・【要入力】が残る返信は、メールアプリで開けず、記録もできない（誤った案内を防ぐ）
+  const blocked = issues.length > 0;
 
   return (
     <Card title={t.reply.title} id="d-reply">
@@ -315,8 +369,8 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
           </p>
           <p className="mt-1 text-[12px] text-muted">{t.reply.askSentNote}</p>
           <div className="mt-3 flex gap-2">
-            <button type="button" onClick={recordSent} className={`${buttonPrimary} px-6 py-3`}>
-              {t.reply.yesSent}
+            <button type="button" onClick={recordSent} disabled={record.busy} className={`${buttonPrimary} px-6 py-3 disabled:opacity-50`}>
+              {record.busy ? t.reply.recording : t.reply.yesSent}
             </button>
             <button
               type="button"
@@ -329,6 +383,16 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
               {t.reply.notYet}
             </button>
           </div>
+        </div>
+      )}
+      {record.error && (
+        <div role="alert" className="mb-3 flex flex-wrap items-center gap-3 rounded-control border border-[#e0a0a0] bg-[#fdeeee] px-3 py-2 text-[13px]">
+          <span className="min-w-0 flex-1">{record.error}</span>
+          {record.retry && (
+            <button type="button" disabled={record.busy} onClick={() => void record.retry?.()} className={`${buttonPrimary} px-4 py-2`}>
+              {t.reply.retry}
+            </button>
+          )}
         </div>
       )}
       {notice && (
@@ -419,11 +483,12 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
           </ul>
         </details>
 
-        {missing.length > 0 && (
-          <p role="alert" className="rounded-control border border-[#f5cf7a] bg-[#fff8e6] p-3 text-[13px]">
-            {t.reply.missing}
-            {missing.join("、")}
-          </p>
+        {issueLines.length > 0 && (
+          <div id="r-issues" role="alert" className="grid gap-1 rounded-control border border-[#f5cf7a] bg-[#fff8e6] p-3 text-[13px]">
+            {issueLines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </div>
         )}
         {edited && (
           <p className="flex flex-wrap items-center gap-2 text-[12px] text-muted">
@@ -492,11 +557,12 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
         <p className="text-[12px] text-muted">{t.reply.openMailNote}</p>
         <button
           type="button"
+          disabled={blocked}
           onClick={() => {
             markPending();
             setAskSent(true);
           }}
-          className="justify-self-start text-[13px] text-navy underline"
+          className="justify-self-start text-[13px] text-navy underline disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t.reply.markSent}
         </button>
