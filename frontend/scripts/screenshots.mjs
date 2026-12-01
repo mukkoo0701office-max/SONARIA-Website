@@ -641,6 +641,30 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-${lang}-profile-channels`, false);
     await shot(page, `${vpName}-${lang}-profile`);
   }
+  // 事業紹介（Web/DX。Phase 1）: 入口は管理人プロフィールとフッターだけ。日英だけで、他の言語は英語へ。購入・申し込みの導線は無い
+  for (const [lang, target] of [["ja", "ja"], ["en", "en"], ["de", "en"]]) {
+    await page.goto(`${base}/${lang}/profile/`, { waitUntil: "networkidle" });
+    check(`${vpName}: ${lang} profile links to ${target} business page`, (await page.locator(`main a[href$="/${target}/business/"]`).count()) === 1);
+    check(`${vpName}: ${lang} footer links to ${target} business page`, (await page.locator(`footer a[href$="/${target}/business/"]`).count()) === 1);
+    check(`${vpName}: ${lang} header has no business link`, (await page.locator('header a[href*="/business/"]').count()) === 0);
+  }
+  for (const lang of ["ja", "en"]) {
+    for (const sub of ["", "web/", "dx/"]) {
+      await page.goto(`${base}/${lang}/business/${sub}`, { waitUntil: "networkidle" });
+      const name = `${lang} business/${sub}`;
+      check(`${vpName}: ${name} has a heading`, (await page.locator("main h1").count()) === 1);
+      const bizOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${vpName}: ${name} has no horizontal overflow`, bizOverflow <= 0, String(bizOverflow));
+      const buy = await page.locator('main a[href*="/apply"], main a[href*="payment"], main a[href*="checkout"], main form').count();
+      check(`${vpName}: ${name} has no purchase or application path`, buy === 0, String(buy));
+      if (sub) {
+        check(`${vpName}: ${name} shows product status`, (await page.locator(`main li:has-text("${lang === "ja" ? "開発中" : "In development"}")`).count()) > 0);
+        check(`${vpName}: ${name} links to contact page`, (await page.locator(`main a[href$="/${lang}/contact/"]`).count()) === 1);
+      }
+      await shot(page, `${vpName}-${lang}-business${sub ? "-" + sub.replace("/", "") : ""}`);
+    }
+  }
+
   check(`${vpName}: PDF download points to release asset`, Boolean(dl && dl.includes("/releases/download/scores-v1/")), String(dl));
 
   // 統合申込フォーム（Issue #13）。料金の受け入れテストと、送信先未設定時に「未接続」を表示することを確かめる

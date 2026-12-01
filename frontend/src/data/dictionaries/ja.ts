@@ -46,6 +46,7 @@ export const ja: Dictionary = {
     supportHeading: "サポート",
     snsHeading: "SNS",
     snsPending: "準備中",
+    businessLink: "事業紹介",
     copyright: "© SONARIA",
   },
   images: {

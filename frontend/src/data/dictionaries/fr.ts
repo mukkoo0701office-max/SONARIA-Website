@@ -46,6 +46,7 @@ export const fr: Dictionary = {
     supportHeading: "Aide",
     snsHeading: "Réseaux sociaux",
     snsPending: "Bientôt disponible",
+    businessLink: "Nos activités (en anglais)",
     copyright: "© SONARIA",
   },
   images: {

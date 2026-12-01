@@ -2,6 +2,7 @@
 // サーバー側（レイアウト）で計算し、ヘッダー・フッターの切り替えに渡す。全言語にあるページは含めない（一覧を小さく保つ）
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
+import { businessLocales, businessPaths } from "@/data/business";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
@@ -20,5 +21,7 @@ export function partialLocalePaths(): PartialLocalePaths {
   // レッスンの生徒登録・予約（日本語・英語だけ）
   add("/lessons/register/", lessonLocales);
   add("/lessons/book/", lessonLocales);
+  // 事業紹介（日本語・英語だけ）
+  for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return out;
 }

@@ -60,6 +60,8 @@ export type Dictionary = {
     supportHeading: string;
     snsHeading: string;
     snsPending: string;
+    /** 事業紹介（Web/DX）への入口。日本語・英語以外では英語のページへ案内するので、その旨を添える */
+    businessLink: string;
     copyright: string;
   };
   images: {
