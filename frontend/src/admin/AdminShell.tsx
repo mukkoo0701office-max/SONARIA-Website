@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAdmin } from "./AdminContext";
+import { badgeText, countBadges, type BadgeCounts } from "./badges";
 import { adminAuth } from "./auth";
 import { adminRoutes } from "./ui";
 
@@ -29,9 +30,41 @@ function TabIcon({ s }: { s: Section | "more" }) {
 // 管理画面の共通レイアウト。セッションが無ければログイン画面へ戻す。
 // 注: これは画面の出し分けで、アクセス制御ではない。本当の制御はサーバー側（管理者 API がセッションを検証）で行う
 export default function AdminShell({ children }: { children: React.ReactNode }) {
-  const { t, locale, setLocale, session, ready, refreshSession } = useAdmin();
-  const router = useRouter();
+  const { t, locale, setLocale, session, ready, refreshSession, repo } = useAdmin();
   const pathname = usePathname();
+  // 未対応の件数（バッジ）。ページを移ったとき・画面に戻ったとき・1 分ごとに数え直す
+  const [badges, setBadges] = useState<BadgeCounts | null>(null);
+  useEffect(() => {
+    if (!repo) return;
+    let alive = true;
+    const load = () => repo.listNextActions("ja").then((list) => alive && setBadges(countBadges(list)), () => undefined);
+    void load();
+    const iv = window.setInterval(load, 60000);
+    const onVis = () => document.visibilityState === "visible" && void load();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      alive = false;
+      window.clearInterval(iv);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [repo, pathname]);
+  const countOf = (sec: Section | "more"): number => {
+    if (!badges) return 0;
+    if (sec === "dashboard" || sec === "inquiries" || sec === "calendar" || sec === "students" || sec === "teachers" || sec === "more") return badges[sec];
+    return 0;
+  };
+  // 件数のバッジ（0 なら出さない）。読み上げでは「（3 件）」
+  const badge = (sec: Section | "more", cls = "") => {
+    const n = countOf(sec);
+    if (!n) return null;
+    return (
+      <span className={`${cls.includes("absolute") ? "" : "relative "}inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${cls}`}>
+        <span aria-hidden="true">{badgeText(n)}</span>
+        <span className="sr-only">{t.badgeCount(n)}</span>
+      </span>
+    );
+  };
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -84,9 +117,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <Link
         href={adminRoutes[sec]}
         aria-current={current === sec ? "page" : undefined}
-        className={`block rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
+        className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
       >
-        {t.nav[sec]}
+        <span>{t.nav[sec]}</span>
+        {badge(sec)}
       </Link>
     </li>
   );
@@ -144,9 +178,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Link
                 href={adminRoutes[sec]}
                 aria-current={current === sec ? "page" : undefined}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${current === sec ? "font-semibold text-navy" : "text-muted"}`}
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${current === sec ? "font-semibold text-navy" : "text-muted"}`}
               >
-                <TabIcon s={sec} />
+                <span className="relative">
+                  <TabIcon s={sec} />
+                  {badge(sec, "absolute -right-3 -top-1.5 ring-2 ring-card")}
+                </span>
                 {t.nav[sec]}
               </Link>
             </li>
@@ -159,7 +196,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               onClick={() => setMenuOpen((o) => !o)}
               className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${inSecondary || menuOpen ? "font-semibold text-navy" : "text-muted"}`}
             >
-              <TabIcon s="more" />
+              <span className="relative">
+                <TabIcon s="more" />
+                {badge("more", "absolute -right-3 -top-1.5 ring-2 ring-card")}
+              </span>
               {t.more}
             </button>
           </li>
@@ -179,9 +219,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                   <Link
                     href={adminRoutes[sec]}
                     aria-current={current === sec ? "page" : undefined}
-                    className={`flex min-h-[48px] items-center rounded-control border px-3 text-[14px] ${current === sec ? "border-navy bg-navy font-semibold text-white" : "border-line text-ink"}`}
+                    className={`flex min-h-[48px] items-center justify-between gap-2 rounded-control border px-3 text-[14px] ${current === sec ? "border-navy bg-navy font-semibold text-white" : "border-line text-ink"}`}
                   >
-                    {t.nav[sec]}
+                    <span>{t.nav[sec]}</span>
+                    {badge(sec)}
                   </Link>
                 </li>
               ))}

@@ -29,6 +29,8 @@ export default function TeachersView() {
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
+  // 審査が終わっていない申請（申請あり・審査中）の件数
+  const waiting = (data.data ?? []).filter((a) => a.status === "submitted" || a.status === "under_review").length;
   const list = (data.data ?? []).filter((a) => (filter === "all" ? true : filter === "pending" ? ["submitted", "under_review", "changes_requested", "approved"].includes(a.status) : a.status === filter));
   const current: TeacherApplication | undefined = (data.data ?? []).find((a) => a.id === selected) ?? list[0];
   useEffect(() => setNote(current?.private.reviewerNote ?? ""), [current?.id, current?.private.reviewerNote]);
@@ -57,9 +59,10 @@ export default function TeachersView() {
             setSelected(null);
           }}
           options={[
-            { value: "pending", label: `${t.teacherStatus.submitted}〜${t.teacherStatus.approved}` },
+            { value: "pending", label: `${t.teacherStatus.submitted}〜${t.teacherStatus.approved}`, badge: waiting },
             { value: "all", label: t.common.all },
-            ...teacherStatuses.map((s) => ({ value: s, label: t.teacherStatus[s] })),
+            // 審査待ち（申請あり・審査中）にバッジ。7 日以上そのままのものはホームで至急になる
+            ...teacherStatuses.map((s) => ({ value: s, label: t.teacherStatus[s], badge: s === "submitted" || s === "under_review" ? (data.data ?? []).filter((a) => a.status === s).length : 0 })),
           ]}
         />
       </div>

@@ -77,6 +77,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.locator("button", { hasText: "その他" }).click();
     check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "収益" }).isVisible());
     await shot(page, `${vp}-more-sheet`, false);
+    // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
+    check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
+    check(`${vp}: badge on students in the more sheet`, (await page.locator('#admin-more a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
     await page.keyboard.press("Escape");
   }
   await page.locator("summary", { hasText: "条件を追加" }).click();
@@ -274,6 +277,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: request page uses the time wheel`, (await page.locator('#start-time [role="option"]').count()) > 3 && (await page.locator('#start-time [aria-selected="true"]').innerText()) === "10:00");
   await noOverflow(page, `${vp} request detail`);
   await shot(page, `${vp}-lesson-request-wheel`);
+
+  // 生徒管理: 在籍 → 休止 → 承認待ち（バッジ）→ 却下
+  await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  const tabs = await page.locator('main [role="group"] button').allInnerTexts();
+  check(`${vp}: students tabs start with active and show pending last-ish`, tabs[0]?.startsWith("在籍") && tabs[2]?.startsWith("承認待ち"), tabs.join(" | "));
+  await shot(page, `${vp}-students-tabs`);
 
   // 英語に切り替え
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });

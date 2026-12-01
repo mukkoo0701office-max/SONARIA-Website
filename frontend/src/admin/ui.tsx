@@ -96,7 +96,8 @@ export function StatTile({ label, value, sub, tone, href }: { label: string; val
 }
 
 /** 切り替えボタンの組（タブ・期間・表示形式） */
-export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+// badge: 未対応の件数（0 なら出さない。バッジが無い状態が望ましい）
+export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string; badge?: number }[]; onChange: (v: T) => void; label: string }) {
   return (
     <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-full border border-line bg-paper p-0.5">
       {options.map((o) => (
@@ -105,9 +106,10 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`rounded-full px-3 py-1 text-[13px] ${value === o.value ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
+          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1 text-[13px] ${value === o.value ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
         >
           {o.label}
+          {!!o.badge && <CountBadge n={o.badge} />}
         </button>
       ))}
     </div>
@@ -280,4 +282,16 @@ export function jumpTo(id: string, focusSelector?: string) {
   box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   const target = focusSelector ? (document.querySelector(focusSelector) as HTMLElement | null) : null;
   window.setTimeout(() => target?.focus({ preventScroll: true }), reduce ? 0 : 350);
+}
+
+/** 未対応の件数のバッジ（赤。0 なら出さない） */
+export function CountBadge({ n, className = "" }: { n: number; className?: string }) {
+  const { t } = useAdmin();
+  if (!n) return null;
+  return (
+    <span className={`relative inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#b42318] px-1.5 text-[11px] font-bold leading-[20px] text-white tabular-nums ${className}`}>
+      <span aria-hidden="true">{n > 99 ? "99+" : n}</span>
+      <span className="sr-only">{t.badgeCount(n)}</span>
+    </span>
+  );
 }

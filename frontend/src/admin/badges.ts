@@ -1,0 +1,26 @@
+// 画面のバッジ（未対応の件数）。ホームの「やること」と同じ一覧から数える（数え方を 1 か所に）
+// バッジが無い状態 = 対応がたまっていない状態
+import type { NextAction } from "./types";
+
+export type BadgeCounts = { dashboard: number; inquiries: number; calendar: number; students: number; teachers: number; more: number; urgent: number };
+
+// 案件の一覧で対応するもの（講師登録は「講師」の画面で）
+const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual"]);
+
+export function countBadges(list: Pick<NextAction, "code" | "urgent">[]): BadgeCounts {
+  const n = (f: (a: Pick<NextAction, "code">) => boolean) => list.filter(f).length;
+  const students = n((a) => a.code === "student_new");
+  const teachers = n((a) => a.code === "teacher_new");
+  return {
+    dashboard: list.length,
+    inquiries: n((a) => CASE_CODES.has(a.code)),
+    // カレンダーで確定できる【希望】（照合できた予約申請）
+    calendar: n((a) => a.code === "lesson_request_new"),
+    students,
+    teachers,
+    more: students + teachers,
+    urgent: list.filter((a) => a.urgent).length,
+  };
+}
+
+export const badgeText = (n: number) => (n > 99 ? "99+" : String(n));

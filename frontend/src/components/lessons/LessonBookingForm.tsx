@@ -228,7 +228,14 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
         <input id="book-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
       <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 sm:justify-self-start">{t.review}</button>
-      <Link href={registerHref} className="text-[14px] text-navy underline">{t.registerLink}</Link>
+      {/* はじめての方は下から生徒登録へ（ログイン画面の「新規登録」のような位置） */}
+      <div className="mt-4 border-t border-line pt-5">
+        <p className="text-[14px] font-bold text-ink">{t.registerPrompt}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-muted">{t.registerNote}</p>
+        <Link href={registerHref} className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-button border border-navy px-5 text-[15px] font-bold text-navy hover:bg-subtle">
+          {t.registerLink}
+        </Link>
+      </div>
     </form>
   );
 }

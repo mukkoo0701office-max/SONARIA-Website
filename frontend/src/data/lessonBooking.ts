@@ -25,7 +25,8 @@ const ja = {
     confirmTitle: "入力内容の確認",
     doneTitle: "登録の申請を受け付けました",
     doneBody: "内容を確認のうえ、管理人からメールでご連絡します。承認されると、レッスンの予約ができるようになります。",
-    bookLink: "登録済みの方はこちら（レッスンの予約）",
+    bookLink: "レッスンを予約する",
+    bookPrompt: "すでに生徒登録がお済みの方",
   },
   book: {
     title: "レッスンの予約",
@@ -53,7 +54,9 @@ const ja = {
     confirmTitle: "入力内容の確認",
     doneTitle: "レッスン希望を受け付けました",
     doneBody: "レッスン希望を受け付けました。日時が確定しましたらメールにてお知らせします。",
-    registerLink: "はじめての方はこちら（生徒登録）",
+    registerLink: "生徒登録へ進む",
+    registerPrompt: "はじめての方（まだ生徒登録をしていない方）",
+    registerNote: "予約の前に、生徒登録（お名前・連絡先・楽器）をお願いします。承認されると予約できるようになります。",
   },
   errors: {
     required: "入力してください",
@@ -94,7 +97,8 @@ const en: LessonCopy = {
     confirmTitle: "Please check your details",
     doneTitle: "Registration received",
     doneBody: "We will review your details and contact you by email. Once approved, you can book lessons.",
-    bookLink: "Already registered? Book a lesson",
+    bookLink: "Book a lesson",
+    bookPrompt: "Already registered as a student?",
   },
   book: {
     title: "Book a lesson",
@@ -122,7 +126,9 @@ const en: LessonCopy = {
     confirmTitle: "Please check your request",
     doneTitle: "Lesson request received",
     doneBody: "We have received your lesson request. We will email you when the date and time are confirmed.",
-    registerLink: "New student? Register here",
+    registerLink: "Register as a student",
+    registerPrompt: "New student? (not registered yet)",
+    registerNote: "Please register (name, contact details, instrument) before booking. Once approved, you can book lessons.",
   },
   errors: {
     required: "Required",

@@ -1,0 +1,21 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { badgeText, countBadges } from "../src/admin/badges.ts";
+
+test("バッジ: やることの一覧から画面ごとに数える", () => {
+  const list = [
+    { code: "submission_new", urgent: false },
+    { code: "lesson_request_new", urgent: false },
+    { code: "lesson_request_unmatched", urgent: false },
+    { code: "student_new", urgent: false },
+    { code: "teacher_new", urgent: true },
+    { code: "payment_disputed", urgent: true },
+  ];
+  assert.deepEqual(countBadges(list), { dashboard: 6, inquiries: 5, calendar: 1, students: 1, teachers: 1, more: 2, urgent: 2 });
+});
+
+test("バッジ: 何も無ければ全部 0（バッジを出さない）・100 以上は 99+", () => {
+  assert.deepEqual(countBadges([]), { dashboard: 0, inquiries: 0, calendar: 0, students: 0, teachers: 0, more: 0, urgent: 0 });
+  assert.equal(badgeText(120), "99+");
+  assert.equal(badgeText(3), "3");
+});
