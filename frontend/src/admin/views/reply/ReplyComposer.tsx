@@ -11,7 +11,7 @@ import type { InquiryPatch } from "../../repository";
 import type { BankAccount, Inquiry } from "../../types";
 import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 
-type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void };
+type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void; request?: { purpose: Purpose; n: number } };
 
 // 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 const pendingKey = (id: string) => `sonaria-admin-pending-send-${id}`;
@@ -63,7 +63,7 @@ function jstAfterHours(h: number): string {
   return t.toISOString().slice(0, 16);
 }
 
-export default function ReplyComposer({ inq, onRecorded }: Props) {
+export default function ReplyComposer({ inq, onRecorded, request }: Props) {
   const { t, repo } = useAdmin();
   const raw = inq.raw;
   // 銀行振込は日本国内（円）のお客さまだけ。カード払いを選んだお客さまには振込先を出さない
@@ -119,6 +119,14 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
       return next.pay_by === x.pay_by && next.deadline === x.deadline ? x : next;
     });
   }, [purpose, loaded, inq.payment?.dueDate, inq.payment?.dueTime, inq.dueDate, inq.dueTime, deliveryHours]);
+
+  // 案件の「次にやること」から目的を指定して開いたとき（作業開始・納品の連絡）
+  useEffect(() => {
+    if (!request || !(purposes as string[]).includes(request.purpose)) return;
+    setPurpose(request.purpose);
+    setSelected(undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [request?.n]);
 
   // 保存していた下書きを開く
   useEffect(() => {

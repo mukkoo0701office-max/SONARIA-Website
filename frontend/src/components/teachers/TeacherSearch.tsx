@@ -96,9 +96,9 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
       })
       .sort((a, b) => {
         if (filters.sort === "area") {
-          return a.prefectureCode.localeCompare(b.prefectureCode) || a.nameRomaji.localeCompare(b.nameRomaji);
+          return a.prefectureCode.localeCompare(b.prefectureCode) || (a.nameRomaji ?? a.displayName.en).localeCompare(b.nameRomaji ?? b.displayName.en);
         }
-        return locale === "ja" ? a.nameKana.localeCompare(b.nameKana, "ja") : a.nameRomaji.localeCompare(b.nameRomaji);
+        return locale === "ja" ? a.nameKana.localeCompare(b.nameKana, "ja") : (a.nameRomaji ?? a.displayName.en).localeCompare(b.nameRomaji ?? b.displayName.en);
       });
   }, [filters, locale, dict]);
 

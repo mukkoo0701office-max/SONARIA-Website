@@ -32,7 +32,6 @@ type Enrollment = "student" | "graduate";
 type ErrorKey =
   | "displayName"
   | "nameKana"
-  | "nameRomaji"
   | "instruments"
   | "prefecture"
   | "formats"
@@ -84,7 +83,6 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
   // 公開されるプロフィール
   const [displayName, setDisplayName] = useState("");
   const [nameKana, setNameKana] = useState("");
-  const [nameRomaji, setNameRomaji] = useState("");
   const [instruments, setInstruments] = useState<Instrument[]>([]);
   const [prefecture, setPrefecture] = useState("");
   const [station, setStation] = useState("");
@@ -114,7 +112,6 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
   const errors: Partial<Record<ErrorKey, string>> = {};
   if (!displayName.trim()) errors.displayName = t.errors.displayName;
   if (!nameKana.trim()) errors.nameKana = t.errors.nameKana;
-  if (!nameRomaji.trim()) errors.nameRomaji = t.errors.nameRomaji;
   if (instruments.length === 0) errors.instruments = t.errors.instruments;
   if (!prefecture) errors.prefecture = t.errors.prefecture;
   if (formats.length === 0) errors.formats = t.errors.formats;
@@ -138,7 +135,6 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
     return [
       [t.displayName, displayName.trim()],
       [t.nameKana, nameKana.trim()],
-      [t.nameRomaji, nameRomaji.trim()],
       [t.instruments, instruments.map((i) => tt.instruments[i]).join(locale === "ja" ? "、" : ", ")],
       [t.prefecture, prefName(prefecture)],
       [t.station, station.trim() || "—"],
@@ -165,7 +161,6 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
       public: {
         displayName: displayName.trim(),
         nameKana: nameKana.trim(),
-        nameRomaji: nameRomaji.trim(),
         instruments,
         prefectureCode: prefecture,
         station: station.trim(),
@@ -252,7 +247,6 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
         <div className="grid gap-4 sm:grid-cols-3">
           <TextField id="tr-display" label={t.displayName} value={displayName} onChange={setDisplayName} required labels={labels} error={err("displayName")} placeholder={t.displayNamePlaceholder} maxLength={60} />
           <TextField id="tr-kana" label={t.nameKana} value={nameKana} onChange={setNameKana} required labels={labels} error={err("nameKana")} placeholder={t.nameKanaPlaceholder} maxLength={60} />
-          <TextField id="tr-romaji" label={t.nameRomaji} value={nameRomaji} onChange={setNameRomaji} required labels={labels} error={err("nameRomaji")} placeholder={t.nameRomajiPlaceholder} maxLength={60} />
         </div>
 
         <CheckCards

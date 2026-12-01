@@ -309,7 +309,7 @@ function BankRow({ r, onChanged }: { r: PaymentRecord; onChanged: () => void }) 
         {r.refundedAmount > 0 && (<><dt className="text-muted">{p.bank.refunded}</dt><dd className="tabular-nums">{money(r.refundedAmount, r.currency)}</dd></>)}
       </dl>
       {canReceive && (
-        <details>
+        <details id={`bank-receipt-${r.id}`}>
           <summary className="cursor-pointer text-[13px] text-navy underline">{p.bank.receiptTitle}</summary>
           <div className="mt-2 grid gap-2">
             <p className="text-[12px] text-muted">{p.bank.receiptHelp}</p>

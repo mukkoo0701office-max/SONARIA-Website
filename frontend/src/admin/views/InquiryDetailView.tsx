@@ -11,6 +11,7 @@ import type { CaseStatus, Inquiry, InquiryMessage, PaymentStatus } from "../type
 import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import ReplyComposer from "./reply/ReplyComposer";
+import type { Purpose } from "../replies/engine";
 import SubmissionContent from "./reply/SubmissionContent";
 import { ActionBar, adminRoutes, BackButton, Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, jumpTo, LoadState, Modal, NotConnected, PageTitle } from "../ui";
 
@@ -45,6 +46,8 @@ export default function InquiryDetailView() {
   const [templateId, setTemplateId] = useState("");
   const [preview, setPreview] = useState(false);
   const [sendResult, setSendResult] = useState<InquiryMessage | null>(null);
+  // 「次にやること」から返信の目的を選んで開く（作業開始・納品の連絡）
+  const [replyRequest, setReplyRequest] = useState<{ purpose: Purpose; n: number } | undefined>(undefined);
   // 整理: アーカイブ・ゴミ箱は 1 タップ（元に戻せる）。完全削除だけ確認の画面（受付番号の入力）
   const router = useRouter();
   const [removeMode, setRemoveMode] = useState<"delete" | null>(null);
@@ -149,6 +152,36 @@ export default function InquiryDetailView() {
   const setPayment = (patch: Partial<NonNullable<Inquiry["payment"]>>) => setForm((f) => ({ ...f, payment: { status: "none", ...f.payment, ...patch } }));
   const num = (v: string) => (v === "" ? undefined : Math.max(0, Math.round(Number(v))));
 
+  // 次にやること（1 つだけ）。要点カードの最下段と、下に固定の操作バーで同じものを出す（判定は 1 か所）
+  type Step = { label: string; run?: () => void };
+  const openReply = (purpose?: Purpose) => {
+    if (purpose) setReplyRequest({ purpose, n: Date.now() });
+    window.setTimeout(() => jumpTo(inq?.raw ? "r-body" : "d-body", inq?.raw ? "#r-body" : "#d-body"), purpose ? 50 : 0);
+  };
+  const openBank = (paymentId: string) => {
+    // 料金の欄の「着金を記録」を開き、金額の欄へ（金額は残りの額・着金日は今日が入っている）
+    const el = document.getElementById(`bank-receipt-${paymentId}`) as HTMLDetailsElement | null;
+    if (!el) return;
+    el.open = true;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    window.setTimeout(() => (document.getElementById(`bank-amt-${paymentId}`) as HTMLInputElement | null)?.focus({ preventScroll: true }), reduce ? 0 : 350);
+  };
+  const nextStep = (x: Inquiry): Step | null => {
+    if (x.trashedAt) return { label: t.detail.restore, run: () => organize("restore") };
+    if (x.caseStatus === "completed" || x.caseStatus === "cancelled") return x.archivedAt ? null : { label: t.detail.archive, run: () => organize("archive") };
+    const openBankPay = (pays.data ?? []).find((p) => p.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(p.status));
+    if (billedOnline && x.caseStatus === "paid" && x.raw) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
+    if (openBankPay && x.caseStatus === "awaiting_payment") return { label: t.detail.nextReceipt, run: () => openBank(openBankPay.id) };
+    if (x.replyState === "unreplied") return { label: t.detail.writeReply, run: () => openReply() };
+    if (billedOnline && x.caseStatus === "in_progress" && x.raw) return { label: t.detail.nextDelivery, run: () => openReply("delivery") };
+    if (x.caseStatus === "delivered" || x.caseStatus === "in_progress" || x.caseStatus === "booked" || x.caseStatus === "paid") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
+    if (x.caseStatus === "awaiting_payment") return { label: t.detail.nextWaitPay };
+    if (x.caseStatus === "quoted") return { label: t.detail.nextWaitReply };
+    return null;
+  };
+  const step = inq ? nextStep(inq) : null;
+
   return (
     <>
       <BackButton fallback={adminRoutes.inquiries} label={t.common.back} />
@@ -214,6 +247,18 @@ export default function InquiryDetailView() {
                   <h2 id="d-summary" className="sr-only">
                     {t.detail.summary}
                   </h2>
+                  {step && !inq.trashedAt && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line py-2.5">
+                      <p className="text-[13px] text-muted">{t.detail.next}</p>
+                      {step.run ? (
+                        <button type="button" disabled={organizeBusy} onClick={step.run} className={`${buttonPrimary} min-h-[44px] px-5`}>
+                          {step.label}
+                        </button>
+                      ) : (
+                        <p className="text-[15px] font-semibold">{step.label}</p>
+                      )}
+                    </div>
+                  )}
                   <dl>
                     {row(t.detail.sAmount, amount)}
                     {b?.paymentMethod && row(t.detail.sMethod, t.detail.sMethods[b.paymentMethod])}
@@ -260,7 +305,7 @@ export default function InquiryDetailView() {
 
                 {inq.raw ? (
                   <>
-                    <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={data.reload} />
+                    <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={data.reload} request={replyRequest} />
                     <ActivityTimeline inq={inq} activities={data.data?.activities ?? []} />
                   </>
                 ) : (
@@ -390,7 +435,15 @@ export default function InquiryDetailView() {
                       <button type="button" onClick={() => saveCase({ caseStatus: "completed" })} className={buttonSecondary}>
                         {t.detail.complete}
                       </button>
-                      <button type="button" onClick={() => saveCase({ caseStatus: "cancelled" })} className={buttonDanger}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          // 取り消しは戻せるが、支払い済みなら返金は別に行う必要がある（その旨を確認で伝える）
+                          const paid = (pays.data ?? []).some((p) => ["paid", "overpaid", "underpaid", "partially_refunded"].includes(p.status));
+                          if (window.confirm(paid ? t.detail.cancelConfirmPaid : t.detail.cancelConfirm)) void saveCase({ caseStatus: "cancelled" });
+                        }}
+                        className={buttonDanger}
+                      >
                         {t.detail.cancelCase}
                       </button>
                     </div>
@@ -517,24 +570,9 @@ export default function InquiryDetailView() {
 
             {/* 下に固定: この案件で次にやる操作だけ */}
             <ActionBar label={t.detail.actions}>
-              {inq.replyState === "unreplied" && inq.caseStatus !== "cancelled" && inq.caseStatus !== "completed" && !inq.trashedAt && (
-                <button type="button" className={buttonPrimary} onClick={() => jumpTo(inq.raw ? "r-body" : "d-body", inq.raw ? "#r-body" : "#d-body")}>
-                  {t.detail.writeReply}
-                </button>
-              )}
-              {(inq.caseStatus === "completed" || inq.caseStatus === "cancelled") && !inq.archivedAt && !inq.trashedAt && (
-                <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={() => organize("archive")}>
-                  {t.detail.archive}
-                </button>
-              )}
-              {inq.trashedAt && (
-                <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={() => organize("restore")}>
-                  {t.detail.restore}
-                </button>
-              )}
-              {(inq.caseStatus === "in_progress" || inq.caseStatus === "delivered" || inq.caseStatus === "booked" || inq.caseStatus === "paid") && inq.replyState !== "unreplied" && !inq.trashedAt && (
-                <button type="button" className={buttonPrimary} onClick={() => saveCase({ caseStatus: "completed" })}>
-                  {t.detail.complete}
+              {step?.run && (
+                <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={step.run}>
+                  {step.label}
                 </button>
               )}
               <button type="button" className={buttonSecondary} onClick={() => jumpTo("d-case", "#d-status")}>

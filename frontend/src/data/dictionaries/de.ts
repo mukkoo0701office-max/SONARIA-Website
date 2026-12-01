@@ -333,7 +333,7 @@ export const de: Dictionary = {
           paragraphs: ["Aus urheberrechtlichen Gründen stellen Sie bitte Notendaten ohne Urheberrechtsprobleme bereit, etwa Noten von IMSLP. Sie können auch die Notensuche von SONARIA nutzen."],
         },
       ],
-      footnote: "Preise, Bearbeitungszeit und Zahlungsarten werden auf dieser Seite bekannt gegeben.",
+      footnote: "Preis und Bearbeitungszeit (48 Stunden, 72 Stunden oder 1 Woche) erscheinen im Bestellformular, sobald Sie Ihre Auswahl treffen.",
     },
     lessons: {
       title: "Unterricht",
@@ -370,7 +370,7 @@ export const de: Dictionary = {
         { heading: "Probestunde", paragraphs: ["Probestunden sind möglich. Bitte melden Sie sich über die Kontaktseite an."] },
         { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von SONARIA) erteilt."] },
       ],
-      footnote: "Die Preise werden auf dieser Seite bekannt gegeben. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch über „Lehrkräfte finden“ (kostenlos).",
+      footnote: "Neue Schüler buchen eine Probestunde über das Bestellformular; regelmäßige Schüler registrieren sich und buchen über das Buchungsformular. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
     },
     recording: {
       title: "Aufnahmen",
@@ -401,7 +401,7 @@ export const de: Dictionary = {
           ],
         },
       ],
-      footnote: "Preise, Bearbeitungszeit und Zahlungsarten werden auf dieser Seite bekannt gegeben. Wir besprechen Ihr Projekt gern mit Ihnen.",
+      footnote: "Preis und Bearbeitungszeit (48 Stunden, 72 Stunden oder 1 Woche) erscheinen im Bestellformular, sobald Sie Ihre Auswahl treffen. Wir besprechen Ihr Projekt gern mit Ihnen.",
     },
     community: {
       title: "Mukoyama Strings Community",
@@ -560,6 +560,7 @@ export const de: Dictionary = {
     contactCta: "Zur Kontaktseite",
   },
   contentCta: {
+    trial: "Probestunde anfragen",
     contact: "Kontakt",
     profile: "Über den Kurator",
     teachers: "Lehrkräfte finden (kostenlos)",
@@ -742,7 +743,7 @@ export const de: Dictionary = {
     pageTitle: "Dienstleistung anfragen",
     pageLead: "Fragen Sie Unterricht, das Eintragen von Fingersätzen/Bogenstrichen oder Aufnahmen an. Der Preis wird während der Eingabe berechnet.",
     tabsLabel: "Dienstleistung wählen",
-    tabs: { lesson: "Unterricht", bowing: "Fingersätze & Bogenstriche", recording: "Aufnahmen" },
+    tabs: { lesson: "Probestunde", bowing: "Fingersätze & Bogenstriche", recording: "Aufnahmen" },
     estimateNote: "Die angezeigten Preise sind Schätzungen. Nach dem Absenden bestätigt der Betreiber Einzelheiten und Termine (Ihre Anfrage ist noch kein verbindlicher Auftrag und keine Buchung).",
     taxNote: "Alle Preise enthalten die Steuer.",
     required: "Pflichtfeld",
@@ -778,6 +779,8 @@ export const de: Dictionary = {
     lessonCurrencyNote: "Der Unterricht findet persönlich in Tokio statt, daher werden die Preise in JPY angezeigt.",
     lesson: {
       heading: "Unterricht",
+      regularNote: "Für regelmäßigen Unterricht registrieren Sie sich bitte als Schüler und buchen über das Buchungsformular.",
+      regularLink: "Zum Buchungsformular",
       trialQuestion: "Haben Sie bereits eine Probestunde bei SONARIA genommen?",
       trialYes: "Ja",
       trialNo: "Nein",

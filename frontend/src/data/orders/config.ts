@@ -43,6 +43,7 @@ export const recordingTracksMax = 50; // [要決定] 楽器ごとのトラック
 // 料金: Issue #13 の参考値（運営者が「指示書の数字」を採用と決定済み）。所要時間が不明なものは null
 export type LessonPlanId = "trial" | "single" | "intensive" | "visiting";
 export const lessonPlans: { id: LessonPlanId; price: number; minutes: number | null; firstTimeOnly: boolean }[] = [
+  // 2026-12-01 運営者決定: 申込フォーム（/apply/）のレッスンは体験レッスンだけ。ほかのプランは生徒の予約（/lessons/book/）と料金の表示用に残す
   { id: "trial", price: 1000, minutes: null, firstTimeOnly: true }, // [要決定] 体験レッスンの所要時間
   { id: "single", price: 6000, minutes: 60, firstTimeOnly: false },
   { id: "intensive", price: 11000, minutes: 150, firstTimeOnly: false },
@@ -54,5 +55,5 @@ export const lessonStartTimes = ["12:00", "12:30", "13:00", "13:30", "14:00", "1
 export const lessonDayEnd = "18:00"; // [要決定] 終了が 18:00 を過ぎる開始時刻の扱い（運営者が確認するまで注記のみ）
 export const lessonCandidatesMax = 10;
 
-// [要決定] 表示価格の税込・税抜（旧サイトは税抜表記）。決まるまで画面に注記する
-export const taxNotePending = true;
+// 表示価格は税込み（画面の「表示価格はすべて税込みです」）。この値はどこからも使っていない（互換のために残す）
+export const taxNotePending = false;

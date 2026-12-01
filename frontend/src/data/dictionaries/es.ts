@@ -333,7 +333,7 @@ export const es: Dictionary = {
           paragraphs: ["Por motivos de derechos de autor, envía partituras libres de problemas de derechos, como las disponibles en IMSLP. También puedes usar la búsqueda de partituras de SONARIA."],
         },
       ],
-      footnote: "Los precios, plazos y formas de pago se anunciarán en esta página.",
+      footnote: "El precio y el plazo (48 horas, 72 horas o 1 semana) aparecen en el formulario de pedido a medida que eliges.",
     },
     lessons: {
       title: "Clases",
@@ -370,7 +370,7 @@ export const es: Dictionary = {
         { heading: "Clase de prueba", paragraphs: ["Ofrecemos clases de prueba. Solicítala a través de la página de contacto."] },
         { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de SONARIA)."] },
       ],
-      footnote: "Los precios se anunciarán en esta página. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
+      footnote: "Los nuevos alumnos solicitan una clase de prueba en el formulario de pedido; los alumnos habituales se registran y reservan en el formulario de reservas. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
     },
     recording: {
       title: "Grabación",
@@ -401,7 +401,7 @@ export const es: Dictionary = {
           ],
         },
       ],
-      footnote: "Los precios, plazos y formas de pago se anunciarán en esta página. Estaremos encantados de hablar de tu proyecto.",
+      footnote: "El precio y el plazo (48 horas, 72 horas o 1 semana) aparecen en el formulario de pedido a medida que eliges. Estaremos encantados de hablar de tu proyecto.",
     },
     community: {
       title: "Mukoyama Strings Community",
@@ -560,6 +560,7 @@ export const es: Dictionary = {
     contactCta: "Ir a la página de contacto",
   },
   contentCta: {
+    trial: "Solicitar una clase de prueba",
     contact: "Contacto",
     profile: "Sobre el curador",
     teachers: "Buscar profesores (gratis)",
@@ -742,7 +743,7 @@ export const es: Dictionary = {
     pageTitle: "Solicitar un servicio",
     pageLead: "Solicita clases, anotación de digitaciones/arcos o grabación. El precio se calcula a medida que rellenas el formulario.",
     tabsLabel: "Elige un servicio",
-    tabs: { lesson: "Clases", bowing: "Digitaciones y arcos", recording: "Grabación" },
+    tabs: { lesson: "Clase de prueba", bowing: "Digitaciones y arcos", recording: "Grabación" },
     estimateNote: "Los precios mostrados son estimaciones. Tras el envío, el operador confirma los detalles y el calendario (tu solicitud aún no es un pedido ni una reserva en firme).",
     taxNote: "Todos los precios incluyen impuestos.",
     required: "Obligatorio",
@@ -778,6 +779,8 @@ export const es: Dictionary = {
     lessonCurrencyNote: "Las clases son presenciales en Tokio, por eso los precios se muestran en JPY.",
     lesson: {
       heading: "Clase",
+      regularNote: "Para clases regulares, regístrate como alumno y reserva desde el formulario de reservas.",
+      regularLink: "Ir al formulario de reservas",
       trialQuestion: "¿Has tomado antes una clase de prueba de SONARIA?",
       trialYes: "Sí",
       trialNo: "No",

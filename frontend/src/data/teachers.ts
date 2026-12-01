@@ -52,7 +52,7 @@ export type Teacher = {
   isDemo: boolean;
   displayName: { ja: string; en: string };
   nameKana: string;
-  nameRomaji: string;
+  nameRomaji?: string; // 2026-12-01 運営者決定: 登録フォームでは聞かない（英語の並べ替えは無ければ英語の表示名）
   instruments: readonly Instrument[];
   prefectureCode: string;
   station: { ja: string; en: string } | null;

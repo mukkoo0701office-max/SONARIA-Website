@@ -262,6 +262,7 @@ export type Dictionary = {
     contactCta: string;
   };
   contentCta: {
+    trial: string; // レッスンのページ: 体験レッスンの申込（申込フォーム）
     contact: string;
     profile: string;
     teachers: string;
@@ -437,6 +438,8 @@ export type Dictionary = {
     lessonCurrencyNote: string;
     lesson: {
       heading: string;
+      regularNote: string; // 継続のレッスンは予約フォームへ（この申込フォームは体験レッスンだけ）
+      regularLink: string;
       trialQuestion: string;
       trialYes: string;
       trialNo: string;
