@@ -105,6 +105,11 @@ export const ja: Dictionary = {
     suggestComposerCount: (n) => `${n}作品`,
     suggestSearchAll: (q) => `「${q}」を含む楽譜をすべて表示`,
     suggestHint: "上下の矢印キーで候補を選び、Enter で開きます。",
+    suggestForms: "曲種",
+    suggestRecent: "最近の検索",
+    suggestClearRecent: "検索履歴を消す",
+    suggestTop: "作品の多い作曲家",
+    suggestDidYouMean: "もしかして",
   },
   homeTeacherSearch: {
     heading: "講師を探す",
@@ -134,6 +139,7 @@ export const ja: Dictionary = {
     },
   },
   scores: {
+    kind: "曲種",
     pageTitle: "楽譜を探す",
     headline: "あなたの探している楽譜を。",
     subtitle: "作品名・作曲家・編成から探す",

@@ -6,9 +6,13 @@ import Chip from "@/components/ui/Chip";
 import Pagination from "@/components/ui/Pagination";
 import { getDictionary } from "@/data/dictionaries";
 import { eras, formationGroups, genres, instruments, type Formation, type WorkSummary } from "@/data/works";
-import { countBy, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
+import { countBy, formOf, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
-import { tr, type Locale } from "@/lib/i18n";
+import { jaOrEn, tr, type Locale } from "@/lib/i18n";
+import { useRouter } from "next/navigation";
+import ScoreSuggestInput, { saveRecent, type SuggestPick } from "@/components/scores/ScoreSuggestInput";
+import { FORMS, formLabel } from "@/lib/scores/forms";
+import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 
 // 承認済みプロトタイプ（prototypes/score-search-ui-v1.html）の検索 UI を部品化したもの。
 // 振る舞いの基準: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md「Search page reference interaction contract」
@@ -25,8 +29,10 @@ const PER_PAGE = 5;
 type Filters = ScoreFilters;
 
 // works・isDemoData はページ（サーバー側）から受け取る。カタログ全体をブラウザに読み込ませないため
-export default function ScoreSearch({ locale, works, isDemoData }: { locale: Locale; works: readonly WorkSummary[]; isDemoData: boolean }) {
-  const t = getDictionary(locale).scores;
+export default function ScoreSearch({ locale, works, isDemoData, suggestComposers = [] }: { locale: Locale; works: readonly WorkSummary[]; isDemoData: boolean; suggestComposers?: (SuggestComposer & { href: string })[] }) {
+  const dict = getDictionary(locale);
+  const t = dict.scores;
+  const router = useRouter();
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [ready, setReady] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
@@ -70,6 +76,10 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
       inst: countBy(works, filters, "inst", (w) => w.instruments),
       fmt: countBy(works, filters, "fmt", (w) => [w.formation]),
       genre: countBy(works, filters, "genre", (w) => [w.genre]),
+      kind: countBy(works, filters, "kind", (w) => {
+        const f = formOf(w);
+        return f ? [f] : [];
+      }),
       composer: countBy(works, filters, "composer", (w) => [w.composerId]),
       era: countBy(works, filters, "era", (w) => [w.era]),
     }),
@@ -85,6 +95,25 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
       .filter((c) => c.n > 0 || c.id === filters.composer)
       .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, locale));
   }, [works, counts.composer, filters.composer, locale]);
+
+  // 曲種の選択肢（曲名から自動判定。件数の多い順、同数なら一覧の順）
+  const kindOptions = useMemo(() => {
+    const order = new Map(FORMS.map((f, i) => [f.id, i]));
+    return FORMS.map((f) => ({ id: f.id, name: formLabel(f.id, locale), n: counts.kind.get(f.id) ?? 0 }))
+      .filter((k) => k.n > 0 || k.id === filters.kind)
+      .sort((a, b) => b.n - a.n || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+  }, [counts.kind, filters.kind, locale]);
+
+  // 0 件のとき: 作曲家名の打ち間違いを「もしかして」で示す
+  const suggestions = useMemo(() => (filters.q.trim() ? didYouMean(filters.q, suggestComposers, null, jaOrEn(locale)) : []), [filters.q, suggestComposers, locale]);
+
+  // 入力補完で選んだとき: 作曲家・曲種はこのページで絞り込む（URL に残る）。作品はそのページへ
+  function onPick(p: SuggestPick) {
+    if (p.type === "composer") update({ composer: p.id, kind: "all", q: "" });
+    else if (p.type === "form") update({ composer: p.composerId, kind: p.form, q: "" });
+    else if (p.type === "work") router.push(p.href);
+    else if (p.type === "recent" || p.type === "all") update({ q: p.q });
+  }
 
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
   const page = Math.min(filters.page, totalPages);
@@ -108,6 +137,7 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
   const active: { key: FacetKey | "q"; label: string }[] = [];
   if (filters.q.trim()) active.push({ key: "q", label: t.keywordChip(filters.q.trim()) });
   if (filters.genre !== "all") active.push({ key: "genre", label: t.genreOptions[filters.genre] });
+  if (filters.kind !== "all") active.push({ key: "kind", label: `${t.kind}: ${formLabel(filters.kind, locale)}` });
   if (filters.players !== "all") active.push({ key: "players", label: `${t.players}: ${t.playersOptions[filters.players]}` });
   if (filters.fmt !== "all") active.push({ key: "fmt", label: t.formationOptions[filters.fmt] });
   if (filters.composer !== "all") active.push({ key: "composer", label: composerOptions.find((c) => c.id === filters.composer)?.name ?? filters.composer });
@@ -125,13 +155,17 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
   return (
     <div>
       <div className="my-4 grid gap-[7px]">
-        <input
-          type="search"
-          autoComplete="off"
-          aria-label={t.searchLabel}
-          placeholder={t.placeholder}
+        <ScoreSuggestInput
+          id="score-q"
+          locale={locale}
           value={filters.q}
-          onChange={(event) => update({ q: event.target.value })}
+          onChange={(q) => update({ q })}
+          onPick={onPick}
+          works={works}
+          composers={suggestComposers}
+          placeholder={t.placeholder}
+          ariaLabel={t.searchLabel}
+          showAll={false}
           className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
         />
       </div>
@@ -176,6 +210,25 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
           ))}
         </select>
       </div>
+
+      {/* 曲種（バラード・ヴァイオリン協奏曲など。曲名から自動判定し、判定できない曲は「すべて」にだけ数える） */}
+      {kindOptions.length > 0 && (
+        <div className="my-3 grid gap-[7px]">
+          <label htmlFor="score-kind" className="text-[13px] font-semibold">
+            {t.kind}
+          </label>
+          <select id="score-kind" value={filters.kind} onChange={(event) => update({ kind: event.target.value })} className="w-full rounded-control border border-muted bg-card p-[13px] text-ink">
+            <option value="all">
+              {t.kind}: {t.all}
+            </option>
+            {kindOptions.map((k) => (
+              <option key={k.id} value={k.id}>
+                {k.name}（{k.n}）
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <FacetChips
         legend={t.instrument}
@@ -274,6 +327,19 @@ export default function ScoreSearch({ locale, works, isDemoData }: { locale: Loc
           <div role="status" className="my-6 rounded-card border border-line bg-card p-6 text-center">
             <p className="font-bold">{t.emptyTitle}</p>
             <p className="mt-1 text-sm text-muted">{t.emptyBody}</p>
+            {suggestions.length > 0 && (
+              <p className="mt-3 text-[14px]">
+                {dict.homeScoreSearch.suggestDidYouMean}:{" "}
+                {suggestions.map((c, i) => (
+                  <span key={c.id}>
+                    {i > 0 && (locale === "ja" ? "、" : ", ")}
+                    <button type="button" onClick={() => { saveRecent(filters.q); update({ composer: c.id, q: "" }); }} className="font-semibold text-navy underline">
+                      {c.name}
+                    </button>
+                  </span>
+                ))}
+              </p>
+            )}
             <button type="button" onClick={clearAll} className="mt-4 rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110">
               {t.showAll}
             </button>

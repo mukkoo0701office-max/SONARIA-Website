@@ -104,6 +104,11 @@ export const it: Dictionary = {
     suggestComposerCount: (n) => `${n} ${n === 1 ? "opera" : "opere"}`,
     suggestSearchAll: (q) => `Mostra tutti gli spartiti per «${q}»`,
     suggestHint: "Usa le frecce su e giù per scegliere un suggerimento, poi premi Invio.",
+    suggestForms: "Forme",
+    suggestRecent: "Ricerche recenti",
+    suggestClearRecent: "Cancella la cronologia",
+    suggestTop: "Compositori con più opere",
+    suggestDidYouMean: "Forse cercavi",
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -133,6 +138,7 @@ export const it: Dictionary = {
     },
   },
   scores: {
+    kind: "Forma",
     pageTitle: "Trova spartiti",
     headline: "Scopri il tuo prossimo spartito.",
     subtitle: "Cerca per titolo, compositore o organico",

@@ -1,8 +1,11 @@
 // 楽譜検索の絞り込み条件（トップページの簡易検索と楽譜検索ページで共通）。
 // 同じ条件・同じデータで判定するため、トップで見えた件数と検索ページの件数が一致する（PR #24 §3）。
-// URL のクエリ名: q / players / inst / fmt / genre / sheet / composer / era / sort / page
+// URL のクエリ名: q / players / inst / fmt / genre / kind / sheet / composer / era / sort / page
+// kind は曲種（バラード・ヴァイオリン協奏曲など。lib/scores/forms.ts）。form は旧形式の genre の別名なので使わない
 
 import { eras, formations, genres, instruments, type Era, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
+import { detectForm, formIds, formSearchWords } from "@/lib/scores/forms";
+import { matchesTokens, searchNorm, searchTokens } from "@/lib/scores/searchNorm";
 import { matchesPlayers, matchesSheet, playersFilters, sheetFilters, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
 
 export type SortKey = "title" | "composer" | "pdfCount";
@@ -14,15 +17,16 @@ export type ScoreFilters = {
   inst: "all" | Instrument;
   fmt: "all" | Formation;
   genre: "all" | Genre;
+  kind: string; // "all" または曲種 ID
   sheet: SheetFilter;
   composer: string; // "all" または作曲家 ID
   era: "all" | Era;
   sort: SortKey;
   page: number;
 };
-export type FacetKey = "players" | "inst" | "fmt" | "genre" | "sheet" | "composer" | "era";
+export type FacetKey = "players" | "inst" | "fmt" | "genre" | "kind" | "sheet" | "composer" | "era";
 
-export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", sheet: "all", composer: "all", era: "all", sort: "title", page: 1 };
+export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", era: "all", sort: "title", page: 1 };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -40,6 +44,7 @@ export function filtersFromSearch(search: string): ScoreFilters {
     inst: pick<"all" | Instrument>(params.get("inst"), ["all", ...instruments], "all"),
     fmt: pick<"all" | Formation>(params.get("fmt") ?? legacyFmt[params.get("ensemble") ?? ""] ?? null, ["all", ...formations], "all"),
     genre: pick<"all" | Genre>(params.get("genre") ?? params.get("form"), ["all", ...genres], "all"),
+    kind: pick<string>(params.get("kind"), ["all", ...formIds], "all"),
     sheet: pick<SheetFilter>(params.get("sheet"), sheetFilters, "all"),
     composer: /^[a-z0-9-]{1,60}$/.test(params.get("composer") ?? "") ? (params.get("composer") as string) : "all",
     era: pick<"all" | Era>(params.get("era"), ["all", ...eras], "all"),
@@ -62,19 +67,34 @@ export function filtersToSearch(filters: Partial<ScoreFilters>): string {
 
 /** キーワードと各絞り込みの AND 条件。skip に指定した絞り込みは無視する（選択肢ごとの件数を数えるため） */
 export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey): boolean {
-  const q = f.q.trim().toLocaleLowerCase();
-  if (q) {
-    const text = [w.title.ja, w.title.en, w.composer.ja, w.composer.en, w.searchText ?? ""].join(" ").toLocaleLowerCase();
-    if (!text.includes(q)) return false;
-  }
+  // キーワードは空白で区切った語をすべて含むもの（AND）。ひらがな・ヴ・記号・作品番号の書き方の違いはそろえて比べる
+  const tokens = searchTokens(f.q);
+  if (tokens.length && !matchesTokens(normTextOf(w), tokens)) return false;
   if (skip !== "players" && !matchesPlayers(w.players, f.players)) return false;
   if (skip !== "inst" && f.inst !== "all" && !w.instruments.includes(f.inst)) return false;
   if (skip !== "fmt" && f.fmt !== "all" && w.formation !== f.fmt) return false;
   if (skip !== "genre" && f.genre !== "all" && w.genre !== f.genre) return false;
+  if (skip !== "kind" && f.kind !== "all" && formOf(w) !== f.kind) return false;
   if (skip !== "sheet" && !matchesSheet(w.sheet, f.sheet)) return false;
   if (skip !== "composer" && f.composer !== "all" && w.composerId !== f.composer) return false;
   if (skip !== "era" && f.era !== "all" && w.era !== f.era) return false;
   return true;
+}
+
+/** 作品の曲種（データに無ければ曲名から判定） */
+export const formOf = (w: Pick<WorkSummary, "form" | "title">): string | undefined => w.form ?? detectForm(w.title);
+
+// 比べる文字列は作品ごとに一度だけ作る（件数の計算で何度も呼ばれるため）
+const normCache = new WeakMap<object, string>();
+export function normTextOf(w: Pick<WorkSummary, "title" | "composer" | "searchText" | "form">): string {
+  let v = normCache.get(w);
+  if (v === undefined) {
+    const f = formOf(w);
+    const formWords = f ? formSearchWords(f) : "";
+    v = searchNorm([w.title.ja, w.title.en, w.composer.ja, w.composer.en, w.searchText ?? "", formWords].join(" "));
+    normCache.set(w, v);
+  }
+  return v;
 }
 
 /** ある絞り込みの各選択肢の件数（その絞り込み以外の条件をすべて適用した件数） */

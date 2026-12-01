@@ -3,7 +3,7 @@ import Container from "@/components/layout/Container";
 import LibraryBrowse from "@/components/library/LibraryBrowse";
 import ScoreSearch from "@/components/scores/ScoreSearch";
 import { getDictionary } from "@/data/dictionaries";
-import { isSampleCatalog, workSummaries } from "@/data/scores/catalog";
+import { isSampleCatalog, suggestComposerList, workSummaries } from "@/data/scores/catalog";
 import { works as demoWorks } from "@/data/works";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function ScoresPage({ params }: Props) {
     {/* 見出し: トップのスライド「楽譜を探す」と同じ写真。寸法は他の下層ページと共通（PageHero） */}
     <PageHero image={img} alt={alt} title={t.headline} lead={t.subtitle} />
     <Container className="pb-12">
-      <ScoreSearch locale={locale as Locale} works={searchWorks} isDemoData={isDemoData} />
+      <ScoreSearch locale={locale as Locale} works={searchWorks} isDemoData={isDemoData} suggestComposers={suggestComposerList(locale as Locale)} />
       <LibraryBrowse locale={locale as Locale} />
     </Container>
     </>

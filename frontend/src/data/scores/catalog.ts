@@ -5,8 +5,10 @@ import rawComposers from "./composers.json";
 import rawPortraits from "./portraits.json";
 import { categoryDefs, MIN_CATEGORY_WORKS, type CategoryDef } from "./categories";
 import type { Catalog, Composer, Era, Part, Scoring, Work } from "./types";
+import { detectForm } from "@/lib/scores/forms";
 import { genres, instruments, type Formation, type Genre as SearchGenre, type Instrument, type WorkSummary } from "@/data/works";
-import { locales, type Locale, type LocalizedText, type SupportedLocale } from "@/lib/i18n";
+import { localizedPath, locales, type Locale, type LocalizedText, type SupportedLocale } from "@/lib/i18n";
+import { libraryPaths } from "./paths";
 
 // 楽譜カタログの読み出し。ページはすべてここから自動生成する（作品ごとにページを手で作らない）。
 //
@@ -246,6 +248,7 @@ export function toSummary(w: Work, index: number): WorkSummary {
     genre: (genres as readonly string[]).includes(w.genre) ? (w.genre as SearchGenre) : "other",
     era: w.era as Era,
     pdfCount: w.editions.reduce((n, e) => n + e.assets.length, 0),
+    form: detectForm(w.title),
     sheet: sheetTypeOf(w.editions.flatMap((e) => e.assets.map((a) => a.part))),
     // 日本語名・原語名・英語名・別名・作品番号のどれでも見つかるようにする
     searchText: [w.title.ja, w.title.en, w.title.de, w.title.fr, w.title.es, w.title.it, w.title.original, ...(w.aliases ?? []), catalogLabel(w), c.name.ja, c.name.en, c.name.original, ...(c.aliases ?? [])]
@@ -255,3 +258,13 @@ export function toSummary(w: Work, index: number): WorkSummary {
 }
 
 export const workSummaries: WorkSummary[] = works.map(toSummary);
+
+/** 入力補完の候補に使う作曲家（作品がある全員）。トップの簡易検索・楽譜検索ページで共通。リンク先は実在するページだけ */
+export function suggestComposerList(locale: Locale) {
+  return publishedComposers.map((c) => ({
+    id: c.id,
+    name: { ja: (c.short ?? c.name).ja, en: (c.short ?? c.name).en },
+    aliases: [c.name.ja, c.name.en, c.name.original, ...(c.aliases ?? [])],
+    href: localizedPath(composerLocales(c).includes(locale) ? locale : "ja", libraryPaths.composer(c.id)),
+  }));
+}
