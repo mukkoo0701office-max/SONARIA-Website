@@ -265,7 +265,14 @@ export default function CalendarView() {
               {title}
             </h2>
           </div>
-          <Segmented label={t.calendar.title} value={view} onChange={setView} options={(["month", "week", "day"] as const).map((v) => ({ value: v, label: t.calendar.views[v] }))} />
+          <Segmented
+            label={t.calendar.title}
+            value={view}
+            onChange={(v) => {
+              // 月のマス目で選んだ日を、週・日の表示の起点にする
+              if (view === "month" && v !== "month") setCursor(new Date(`${selDay}T00:00:00`));
+              setView(v);
+            }} options={(["month", "week", "day"] as const).map((v) => ({ value: v, label: t.calendar.views[v] }))} />
         </div>
         <LoadState status={data.status === "loading" && !data.data ? "loading" : data.status} onRetry={data.reload}>
           {/* スマホ: 左右に払って前・次の月（週・日）へ。ボタンでも同じことができる */}
