@@ -172,6 +172,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <header
         ref={headerRef}
         onFocusCapture={() => setHeaderHidden(false)}
+        data-admin-header=""
+        data-hidden={headerHidden ? "true" : undefined}
         className={`sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 ${headerHidden ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">

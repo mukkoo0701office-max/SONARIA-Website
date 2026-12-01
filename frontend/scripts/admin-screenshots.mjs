@@ -144,7 +144,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     const b3 = await card.boundingBox();
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: b3.x + 300, y: b3.y + 20 }] });
-    for (let i = 1; i <= 6; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: b3.x + 300 - i * 20, y: b3.y + 20 }] });
+    // 実行される距離（96px）より手前で止める
+    for (let i = 1; i <= 5; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: b3.x + 300 - i * 16, y: b3.y + 20 }] });
     await page.waitForTimeout(100);
     check(`${vp}: swipe left reveals trash`, (await page.locator("ul.md\\:hidden li div.bg-\\[\\#b42318\\]", { hasText: "ゴミ箱へ" }).count()) === 1);
     await shot(page, `${vp}-swipe-trash-reveal`, false);
@@ -154,13 +155,19 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     check(`${vp}: short swipe snaps back`, (await page.locator('[role="status"]', { hasText: "ゴミ箱に移しました" }).count()) === 0);
 
     // 下にスクロールすると上のバーが隠れ、上に戻すと出る
-    await page.evaluate(() => window.scrollTo(0, 400));
+    const room = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    await page.mouse.move(195, 600);
+    for (let i = 0; i < 4; i++) {
+      await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(80);
+    }
     await page.waitForTimeout(400);
-    const hidden = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().bottom <= 1);
-    await page.evaluate(() => window.scrollBy(0, -40));
+    const hidden = await page.locator("header[data-admin-header]").getAttribute("data-hidden");
+    const y1 = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, -60);
     await page.waitForTimeout(400);
-    const shown = await page.locator("header").first().evaluate((el) => el.getBoundingClientRect().top >= -1);
-    check(`${vp}: header hides on scroll down and returns on scroll up`, hidden && shown, `${hidden}/${shown}`);
+    const shown = (await page.locator("header[data-admin-header]").getAttribute("data-hidden")) === null;
+    check(`${vp}: header hides on scroll down and returns on scroll up`, hidden === "true" && shown, `hidden=${hidden} shown=${shown} y=${y1} room=${room}`);
   }
   // 返信文の組み立て（送信時の原文がある案件 = demo-inq-1）
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-1`, { waitUntil: "networkidle" });
