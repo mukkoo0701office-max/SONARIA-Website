@@ -1,8 +1,8 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 05:15 JST
+ > 監査日時：2026-12-02 06:16 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：前回04:18からmain HEAD変更なし（02ff33ea8a64）。新規の問題なし。BUS-001は継続。
+ > 差分：前回05:15のHEADから2コミット。BUS-001コード上解消、OPS-002新規（本番未検証）。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
@@ -161,3 +161,17 @@
 - **確認範囲**：GitHubのmainブランチHEAD・直近コミット、既存監査記録、`CLAUDE.md`、講師管理コードを確認。公開GitHub Pages日本語トップは取得を試みたがアクセス不可。PC・スマホ実操作、Stripe、メール、Appleカレンダー、本番DBの動作は未検証。前回の他のファイルのコード確認結果は引き継ぎであり、今回の再読と区別する。
 - **未解決監視**：料金・納期・国内円/海外USD・翻訳・通知の整合、添付撤廃要望と仕様書の相違、予約認証の失敗回数制限、領収書冪等性、楽譜権利を維持。仕様変更・本番DB変更は行わない。
 - **Claude向け共通指示**：未承認仕様を確定扱いせず、失敗時の案内・処理中無効化・入力保持・再試行・アクセシビリティを共通部品で実装し、通信断・遅延・日英・モバイルの回帰テストを追加。コード変更は別PRで提案し、本監査では実施しない。
+
+
+## 追加監査（2026-12-02 06:16 JST）— main の前回差分
+
+- **前回05:15のmain HEAD `02ff33ea8a64` から2コミット進行**。GitHub compare `02ff33ea8a64...main` は24ファイルの変更を示す。主な追加は一般お問い合わせフォーム、受付検証、管理案件・返信、6言語の文面、DB migrationとテスト。今回の変更で **BUS-001 はコード上解消**（本番での稼働は未検証）。
+- **BUS-001｜高・解消（コード確認）** 対象：`frontend/src/app/[locale]/contact/page.tsx`、`frontend/src/components/forms/ContactForm.tsx`、`frontend/src/components/business/BusinessPage.tsx`。旧：事業紹介の「お問い合わせ」→準備中ページ。新：`?topic=business` 付きで一般お問い合わせフォームへ遷移し、種類を事前選択。入力・確認・結果表示、氏名、メール、同意、文字数制限、未接続時の案内が追加された。再現：`/ja/business/web/` からCTA→`/ja/contact/?topic=business`、種類選択済み、送信の成功・失敗・未接続表示を検証。影響：従来の相談不能導線はコード上解消。Claude指示：本番反映・送信の実データ保存・管理画面表示・通知をステージングで検証し、6言語/スマホ/キーボードで回帰テスト。文面：改善前「お問い合わせページからお寄せください」（遷移先は準備中）→改善後「お問い合わせ」（入力可能な一般相談フォームへ）。**本番稼働確認までは完全解消とは断定しない。**
+- **OPS-002｜高・新規・要検証：新しい相談受付はDB migration依存**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/_shared/validate.ts`、`supabase/functions/submit/index.ts`。根拠：`contact` kind を新しい CHECK 制約に追加し、受付関数も新種別を受ける。mainのフロントだけデプロイしDB migration/Edge Functionが未反映なら送信失敗のおそれ（**本番未反映は未確認**）。再現：ステージングでフロント・Edge Function・DBの適用版を照合し、`contact` を送信、受付番号と管理案件を検証。影響：相談が送信できない、あるいは管理画面へ届かない可能性。Claude指示：デプロイ順と適用履歴を確認し、非破壊のE2Eスモークテスト、失敗時のログ・管理通知を検証。本番変更は承認待ち。文面：改善前「お問い合わせを送信できませんでした」（一般的な失敗案内）→改善後「送信を確認できませんでした。内容は保持されています。時間をおいて再試行してください。受付番号が表示された場合は再送前にお問い合わせください。」（文面は提案）。
+- **OPS-001｜最優先・継続・要検証**：過去の`docs/audits/PHASE0_AUDIT_20261201.md`のmigration未反映指摘は引き続き本番状態未確認。OPS-002とまとめて最新Actions・DB migration履歴を照合。対象・再現・影響・Claude指示・文面は上のOPS-001節を維持。
+- **UX-007｜高・継続（前回コード確認を引継ぎ）**：`StudentDetailView.tsx`のふりがな保存のbusy/catch不足。再現・影響・修正指示・文面は上記UX-007節。
+- **UX-006｜高・継続（前回コード確認を引継ぎ）**：`TeachersView.tsx`の講師審査のbusy/catch不足。再現・影響・修正指示・文面は上記UX-006節。
+- **UX-001｜高・継続（前回コード確認を引継ぎ）**：`StudentDetailView.tsx`の生徒状態変更のbusy/catch不足。再現・影響・修正指示・文面は上記UX-001節。
+- **今回の優先5件**：OPS-001、OPS-002、UX-007、UX-006、UX-001。BUS-001はコード上解消として履歴に残し、UX-002と領収書・予約認証・権利・添付・通貨・メール・Appleカレンダー等は継続監視。解消を推定で増やさない。
+- **確認済み**：`CLAUDE.md`、変更ファイル一覧、`ContactForm.tsx`、`contact/page.tsx`、`BusinessPage.tsx`、`contact.ts`、`submit.ts`、`validate.ts`、`20261202000025_contact_kind.sql`、`frontend/tests/contact.test.mjs`をGitHub mainから取得。新テストは存在するが実行結果未確認。**未検証**：公開URL `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/contact/` は閲覧ツールで取得できず、実機表示・送信・本番DB・Stripe・メール・Appleカレンダーは未検証。
+- **Claude共通指示**：新規フォームと管理画面の既存部品のUI状態（focus/error/loading/disabled）、6言語の文字切れ、スマホ幅、通信断・連打・未接続、サーバー検証と冪等性、相談種別の非課金を回帰テスト。仕様の正本を尊重し、未承認事項を自動変更しない。本監査はコード・main・本番環境・PRのマージを行わない。
