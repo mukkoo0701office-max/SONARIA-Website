@@ -205,7 +205,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(200);
   check(`${vpName}: Backspace removes the last chips`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "この条件で探す" }).click();
+  await page.getByRole("button", { name: "この条件で探す" }).first().click();
   await page.waitForTimeout(400);
   check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === 24, `${page.url()} → ${await resultCount()}`);
 
@@ -288,7 +288,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(200);
   check(`${vpName}: English work number label`, (await opt("No. 6").innerText()).includes("Op.18-6"), await opt("No. 6").innerText().catch(() => "none"));
   await opt("No. 6").click();
-  await page.getByRole("button", { name: "Search with these conditions" }).click();
+  await page.getByRole("button", { name: "Search with these conditions" }).first().click();
   await page.waitForTimeout(400);
   check(`${vpName}: English search with chips`, page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
   await shot(page, `${vpName}-en-scores-beethoven-sq6`, false);
@@ -702,7 +702,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('div:has(> #score-q) li', { hasText: "第9番" }).locator("button").tap();
   await page.waitForTimeout(200);
   check("iphone: chip × removes only that chip", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲", await chips("score-q"));
-  await page.getByRole("button", { name: "この条件で探す" }).tap();
+  await page.getByRole("button", { name: "この条件で探す" }).first().tap();
   await page.waitForTimeout(400);
   check("iphone: partial search (composer + form)", page.url().includes("kind=string-quartet") && (await resultCount()) === 9, `${page.url()} → ${await resultCount()}`);
   await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });

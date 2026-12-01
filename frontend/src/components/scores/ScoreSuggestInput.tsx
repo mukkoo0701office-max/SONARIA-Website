@@ -283,15 +283,19 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         <span id={hintId} className="sr-only">
           {t.suggestHint}
         </span>
+        {/* 候補の一覧。開いているあいだは下の「この条件で探す」が隠れるので、一覧の下端にも同じボタンを置く */}
+        <div
+          hidden={!showList}
+          className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-card border border-line bg-card shadow-lg"
+          // 一覧をタップ・スクロールしても入力欄のフォーカスを外さない（外れると一覧が閉じる）
+          onMouseDown={(e) => e.preventDefault()}
+        >
         <ul
           id={listId}
           role="listbox"
           aria-label={t.suggestLabel}
-          hidden={!showList}
           // スマホ: キーボードが出ても収まる高さにし、一覧の中だけを縦にスクロールする（ページは動かさない）
-          className="absolute left-0 right-0 top-full z-20 mt-1 max-h-[min(55vh,24rem)] touch-pan-y overflow-y-auto overscroll-contain rounded-card border border-line bg-card py-1 shadow-lg"
-          // 一覧をタップ・スクロールしても入力欄のフォーカスを外さない（外れると一覧が閉じる）
-          onMouseDown={(e) => e.preventDefault()}
+          className="max-h-[min(50vh,22rem)] touch-pan-y overflow-y-auto overscroll-contain py-1"
         >
           {options.map((o, i) => {
             // まとまりが変わる位置に小見出し（読み上げは各候補の aria-label で伝える）
@@ -331,6 +335,14 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             );
           })}
         </ul>
+        {(sel.composer || q.trim()) && (
+          <div className="border-t border-line bg-card p-2">
+            <button type="button" tabIndex={-1} onClick={submit} className="w-full rounded-button border border-navy bg-navy px-4 py-[9px] text-[14px] font-semibold text-white hover:brightness-95">
+              {t.suggestSubmit}
+            </button>
+          </div>
+        )}
+        </div>
       </div>
       {showSubmit && (
         <div>
