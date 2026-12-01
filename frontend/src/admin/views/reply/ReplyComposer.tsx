@@ -1,39 +1,83 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAdmin } from "../../AdminContext";
 import { describeSubmission } from "../../replies/describe";
-import { buildReply, mailtoLink, purposesByKind, type InputKey, type Purpose } from "../../replies/engine";
-import type { Inquiry } from "../../types";
-import { buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
+import { buildReply, deliveryTerm, inputsByPurpose, mailtoLink, purposesByKind, type InputKey, type Purpose } from "../../replies/engine";
+import { bankLines } from "../../bank";
+import type { InquiryPatch } from "../../repository";
+import type { BankAccount, Inquiry } from "../../types";
+import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 
 type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void };
 
 // 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 const pendingKey = (id: string) => `sonaria-admin-pending-send-${id}`;
 
-// 運営者が入力した値を、返信の言語に合わせた表示に直す（金額・日時は自動で入れない）。
-// 例外: 確定金額は「料金・お支払い」で運営者が確定した値（通貨つき）をそのまま入れる
-function formatInputs(inputs: Partial<Record<InputKey, string>>, lang: "ja" | "en", confirmed?: { amount: number; currency: "JPY" | "USD" }): Partial<Record<InputKey, string>> {
+// 運営者が入力した値を、返信の言語に合わせた表示に直す（見積金額・日時は運営者の入力だけ）。
+// 自動で入れるもの: 確定金額（「料金・お支払い」で確定した値）、振込先（「料金」に登録した値）、納品の予定（納期の条件）
+type Extra = { confirmed?: { amount: number; currency: "JPY" | "USD" }; bank?: BankAccount | null; deliveryHours?: number };
+
+// 日付だけ（YYYY-MM-DD）か日時（YYYY-MM-DDTHH:mm）を、日本時間の表示にする
+function fmtWhen(v: string, lang: "ja" | "en"): string {
+  const loc = lang === "ja" ? "ja-JP" : "en-US";
+  const withTime = v.includes("T");
+  const d = new Date(withTime ? `${v}:00+09:00` : `${v}T00:00:00+09:00`);
+  return new Intl.DateTimeFormat(loc, { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short", ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}) }).format(d);
+}
+
+
+function formatInputs(inputs: Partial<Record<InputKey, string>>, lang: "ja" | "en", extra: Extra = {}): Partial<Record<InputKey, string>> {
   const loc = lang === "ja" ? "ja-JP" : "en-US";
   const out: Partial<Record<InputKey, string>> = {};
+  const { confirmed, bank, deliveryHours } = extra;
   if (confirmed) {
     out.confirmed_amount = new Intl.NumberFormat(loc, { style: "currency", currency: confirmed.currency, minimumFractionDigits: confirmed.currency === "JPY" ? 0 : 2 }).format(confirmed.currency === "JPY" ? confirmed.amount : confirmed.amount / 100);
   }
-  if (inputs.pay_by) out.pay_by = new Intl.DateTimeFormat(loc, { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short" }).format(new Date(`${inputs.pay_by}T00:00:00+09:00`));
+  if (inputs.pay_by) out.pay_by = fmtWhen(inputs.pay_by, lang);
   if (inputs.payment_link?.trim()) out.payment_link = inputs.payment_link.trim();
-  if (inputs.bank_account?.trim()) out.bank_account = inputs.bank_account.trim();
+  if (bank) out.bank_account = bankLines(bank, lang);
   const amount = Number(inputs.quote_amount);
   if (inputs.quote_amount && Number.isFinite(amount) && amount >= 0) out.quote_amount = new Intl.NumberFormat(loc, { style: "currency", currency: "JPY", maximumFractionDigits: 0 }).format(amount);
-  if (inputs.deadline) out.deadline = new Intl.DateTimeFormat(loc, { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short" }).format(new Date(`${inputs.deadline}T00:00:00+09:00`));
-  if (inputs.booking_datetime) out.booking_datetime = new Intl.DateTimeFormat(loc, { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(`${inputs.booking_datetime}:00+09:00`));
+  if (inputs.deadline) {
+    out.deadline = fmtWhen(inputs.deadline, lang);
+    out.delivery_plan = lang === "ja" ? `${out.deadline} まで` : `by ${out.deadline}`;
+  } else if (deliveryHours) out.delivery_plan = deliveryTerm(deliveryHours, lang);
+  if (inputs.booking_datetime) out.booking_datetime = fmtWhen(inputs.booking_datetime, lang);
   return out;
+}
+
+// 日本時間で n 日後の hh:00（YYYY-MM-DDTHH:mm）
+function jstAt(daysAfter: number, hour: number): string {
+  const d = new Date(Date.now() + 9 * 3600e3 + daysAfter * 86400e3).toISOString().slice(0, 10);
+  return `${d}T${String(hour).padStart(2, "0")}:00`;
+}
+// 日本時間で今から h 時間後（分は切り上げて次の正時）
+function jstAfterHours(h: number): string {
+  const t = new Date(Date.now() + 9 * 3600e3 + h * 3600e3);
+  if (t.getUTCMinutes() > 0 || t.getUTCSeconds() > 0) t.setUTCHours(t.getUTCHours() + 1, 0, 0, 0);
+  return t.toISOString().slice(0, 16);
 }
 
 export default function ReplyComposer({ inq, onRecorded }: Props) {
   const { t, repo } = useAdmin();
   const raw = inq.raw;
-  const purposes = purposesByKind[raw.kind];
+  // 銀行振込は日本国内（円）のお客さまだけ。カード払いを選んだお客さまには振込先を出さない
+  const yen = (inq.billing?.confirmed?.currency ?? inq.billing?.currency ?? "JPY") === "JPY" && inq.billing?.region !== "intl";
+  const purposes = purposesByKind[raw.kind].filter((p) => p !== "payment_bank" || (yen && inq.billing?.paymentMethod !== "card"));
+  // 振込先（「料金」で登録したもの）。未登録なら銀行振込の案内は送れない
+  const [bank, setBank] = useState<BankAccount | null | undefined>(undefined);
+  useEffect(() => {
+    let alive = true;
+    repo?.getBankAccount().then(
+      (a) => alive && setBank(a),
+      () => alive && setBank(null),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [repo]);
   const [purpose, setPurpose] = useState<Purpose>(purposes[0]);
   const [lang, setLang] = useState<"ja" | "en">(raw.locale);
   const [selected, setSelected] = useState<string[] | undefined>(undefined);
@@ -55,7 +99,23 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
 
   // お客さんの言語で差し込む値を作る（表示の言語とは別）
   const facts = useMemo(() => describeSubmission({ ...raw, locale: lang }, lang).facts, [raw, lang]);
-  const built = useMemo(() => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatInputs(inputs, lang, inq.billing?.confirmed), selected }), [raw.kind, purpose, lang, facts, inputs, selected, inq.billing?.confirmed]);
+  const deliveryHours = Number(facts.delivery_hours) || undefined;
+  const built = useMemo(
+    () => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), selected }),
+    [raw.kind, purpose, lang, facts, inputs, selected, inq.billing?.confirmed, bank, deliveryHours],
+  );
+
+  // 初期値の自動入力（その場で変えられる）: 支払い期限 = 登録済みの期限か「返信の 2 日後 18:00」、作業開始の納期 = 登録済みの納期か「今から納期の時間後」
+  useEffect(() => {
+    if (!loaded) return;
+    const needs = inputsByPurpose[purpose] ?? [];
+    setInputs((x) => {
+      const next = { ...x };
+      if (needs.includes("pay_by") && !x.pay_by) next.pay_by = inq.payment?.dueDate ? `${inq.payment.dueDate}T18:00` : jstAt(2, 18);
+      if (purpose === "work_started" && !x.deadline) next.deadline = inq.dueDate ? `${inq.dueDate}T18:00` : deliveryHours ? jstAfterHours(deliveryHours) : "";
+      return next.pay_by === x.pay_by && next.deadline === x.deadline ? x : next;
+    });
+  }, [purpose, loaded, inq.payment?.dueDate, inq.dueDate, deliveryHours]);
 
   // 保存していた下書きを開く
   useEffect(() => {
@@ -205,6 +265,14 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     rid = rid || crypto.randomUUID();
     // 実際の送信日時は分からないので occurredAt は空（記録した日時だけを残す）
     await repo.addActivity(inq.id, { kind: "reply_sent", requestId: rid, data: { purpose, locale: lang, subject, body, to: inq.requester.email } });
+    // 送った期限を案件にも記録する（同じ期限を 2 回入力しない）: 支払い期限・納期
+    const patch: InquiryPatch = {};
+    if ((purpose === "payment_bank" || purpose === "payment_card") && inputs.pay_by) {
+      const st = inq.payment?.status;
+      patch.payment = { ...(inq.payment ?? {}), status: st && st !== "none" && st !== "unbilled" ? st : "billed", dueDate: inputs.pay_by.slice(0, 10) };
+    }
+    if (inputs.deadline && ["quote", "payment_bank", "payment_card", "work_started"].includes(purpose)) patch.dueDate = inputs.deadline.slice(0, 10);
+    if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限を記録").catch(() => undefined);
     clearPending();
     requestId.current = "";
     setAskSent(false);
@@ -214,7 +282,7 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
     setNotice(t.reply.sentSaved);
     onRecorded();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repo, inq.id, purpose, lang, subject, body, inq.requester.email, onRecorded, t]);
+  }, [repo, inq.id, purpose, lang, subject, body, inq.requester.email, onRecorded, t, inputs, inq.payment]);
 
   const copy = async (what: "subject" | "body") => {
     try {
@@ -235,6 +303,8 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
 
   const neededInputs = built.inputs;
   const missing = built.missing.map((m) => t.reply.missingNames[m] ?? m);
+  // 支払いの案内は、足りない項目（振込先・金額・期限など）があると送れない（誤った案内を防ぐ）
+  const blocked = (purpose === "payment_bank" && !bank) || ((purpose === "payment_bank" || purpose === "payment_card") && built.missing.length > 0 && !edited);
 
   return (
     <Card title={t.reply.title} id="d-reply">
@@ -298,15 +368,12 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
           <div className="grid gap-3 rounded-control border border-line bg-paper p-3 sm:grid-cols-2">
             {neededInputs.map((k) => (
               <Field key={k} label={t.reply.inputs[k]} htmlFor={`r-in-${k}`}>
-                {k === "bank_account" ? (
-                  // 振込先は運営者が入力する（リポジトリには口座情報を置かない）。下書きと一緒に管理画面の DB に保存される
-                  <textarea id={`r-in-${k}`} rows={4} value={inputs[k] ?? ""} onChange={(e) => setInputs((x) => ({ ...x, [k]: e.target.value }))} className={inputClass} />
-                ) : k === "payment_link" ? (
+                {k === "payment_link" ? (
                   <input id={`r-in-${k}`} type="url" inputMode="url" placeholder="https://" value={inputs[k] ?? ""} onChange={(e) => setInputs((x) => ({ ...x, [k]: e.target.value }))} className={inputClass} />
                 ) : (
                 <input
                   id={`r-in-${k}`}
-                  type={k === "quote_amount" ? "number" : k === "deadline" || k === "pay_by" ? "date" : "datetime-local"}
+                  type={k === "quote_amount" ? "number" : "datetime-local"}
                   inputMode={k === "quote_amount" ? "numeric" : undefined}
                   min={k === "quote_amount" ? 0 : undefined}
                   step={k === "quote_amount" ? 1000 : undefined}
@@ -317,9 +384,26 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
                 )}
               </Field>
             ))}
+            {(purpose === "payment_bank" || purpose === "payment_card") && <p className="text-[12px] text-muted sm:col-span-2">{t.reply.deadlineHint}</p>}
             <p className="text-[12px] text-muted sm:col-span-2">{t.reply.inputsNote}</p>
           </div>
         )}
+
+        {/* 振込先（自動で入る。登録が無ければ送れない） */}
+        {purpose === "payment_bank" &&
+          (bank ? (
+            <div className="rounded-control border border-line p-3 text-[13px]">
+              <p className="text-[12px] text-muted">{t.reply.bankAuto}</p>
+              <p className="mt-1 whitespace-pre-wrap">{bankLines(bank, lang)}</p>
+            </div>
+          ) : bank === null ? (
+            <p role="alert" className="rounded-control border border-[#e0a0a0] bg-[#fdeeee] p-3 text-[13px]">
+              {t.reply.bankMissing}{" "}
+              <Link href={adminRoutes.prices} className="font-semibold text-navy underline">
+                {t.reply.bankSetup}
+              </Link>
+            </p>
+          ) : null)}
 
         <details className="rounded-control border border-line p-3" open={false}>
           <summary className="cursor-pointer text-[13px] font-semibold">{t.reply.blocks}</summary>
@@ -389,21 +473,22 @@ export default function ReplyComposer({ inq, onRecorded }: Props) {
         </p>
 
         <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" onClick={() => copy("subject")} className={`${buttonSecondary} py-3`}>
+          <button type="button" disabled={blocked} onClick={() => copy("subject")} className={`${buttonSecondary} py-3 disabled:opacity-50`}>
             {copied === "subject" ? t.reply.copied : t.reply.copySubject}
           </button>
-          <button type="button" onClick={() => copy("body")} className={`${buttonSecondary} py-3`}>
+          <button type="button" disabled={blocked} onClick={() => copy("body")} className={`${buttonSecondary} py-3 disabled:opacity-50`}>
             {copied === "body" ? t.reply.copied : t.reply.copyBody}
           </button>
         </div>
-        <a
-          id="r-open-mail"
-          href={mailtoLink(inq.requester.email, subject, body)}
-          onClick={markPending}
-          className={`${buttonPrimary} block py-3 text-center text-[15px]`}
-        >
-          {t.reply.openMail}
-        </a>
+        {blocked ? (
+          <button type="button" id="r-open-mail" disabled className={`${buttonPrimary} block w-full py-3 text-center text-[15px] opacity-50`}>
+            {t.reply.openMail}
+          </button>
+        ) : (
+          <a id="r-open-mail" href={mailtoLink(inq.requester.email, subject, body)} onClick={markPending} className={`${buttonPrimary} block py-3 text-center text-[15px]`}>
+            {t.reply.openMail}
+          </a>
+        )}
         <p className="text-[12px] text-muted">{t.reply.openMailNote}</p>
         <button
           type="button"

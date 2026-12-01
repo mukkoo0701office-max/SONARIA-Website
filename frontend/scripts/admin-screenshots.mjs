@@ -135,6 +135,18 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(500);
   check(`${vp}: sent reply is saved to the timeline`, await page.locator('section[aria-labelledby="d-timeline"]', { hasText: "返信を送った（見積を送る）" }).isVisible());
 
+  // 銀行振込の返信: 振込先（登録済み）・納期の条件・支払い期限（2 日後 18:00）が自動で入る（demo-inq-8 = 録音・銀行振込・円）
+  await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-8`, { waitUntil: "networkidle" });
+  await page.locator("#r-purpose").waitFor();
+  await page.selectOption("#r-purpose", "payment_bank");
+  await page.waitForTimeout(500);
+  const bankBody = await page.inputValue("#r-body");
+  check(`${vp}: bank reply includes the registered account`, bankBody.includes("【お振込先】") && bankBody.includes("デモ銀行") && bankBody.includes("振込手数料"), bankBody.slice(0, 120));
+  check(`${vp}: bank reply states delivery terms before payment`, bankBody.includes("ご入金の確認後 1 週間以内"));
+  check(`${vp}: pay-by defaults to 18:00`, /T18:00$/.test(await page.inputValue("#r-in-pay_by")));
+  check(`${vp}: bank reply can be opened in mail`, (await page.locator("a#r-open-mail").count()) === 1);
+  await shot(page, `${vp}-reply-bank`);
+
   // 原文がない案件では、従来の返信欄（テンプレート）を使う
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-2`, { waitUntil: "networkidle" });
   await page.locator("#d-template").waitFor();

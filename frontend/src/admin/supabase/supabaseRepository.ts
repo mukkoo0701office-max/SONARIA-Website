@@ -315,6 +315,15 @@ export function createSupabaseRepository(): AdminRepository {
     async setBankInfo(text) {
       return (await rest<string | null>("rpc/admin_set_bank_info", { method: "POST", body: { p_text: text } })) ?? null;
     },
+    async getBankAccount() {
+      const v = await rest<Record<string, string> | null>("rpc/admin_get_bank_account", { method: "POST", body: {} });
+      return v ? { bankName: v.bank_name, branchName: v.branch_name, accountType: v.account_type as "普通" | "当座", accountNumber: v.account_number, accountHolder: v.account_holder } : null;
+    },
+    async setBankAccount(a) {
+      const body = a ? { bank_name: a.bankName, branch_name: a.branchName, account_type: a.accountType, account_number: a.accountNumber, account_holder: a.accountHolder } : null;
+      const v = await rest<Record<string, string> | null>("rpc/admin_set_bank_account", { method: "POST", body: { p_account: body } });
+      return v ? { bankName: v.bank_name, branchName: v.branch_name, accountType: v.account_type as "普通" | "当座", accountNumber: v.account_number, accountHolder: v.account_holder } : null;
+    },
     async listPayments(id) {
       const rows = await rest<PaymentRowDb[]>(`payments?select=*&submission_id=eq.${encodeURIComponent(id)}&order=created_at.asc`);
       return rows.map(toPayment);
