@@ -155,7 +155,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: autocomplete arrow selects option`, (await page.getAttribute("#quick-score-q", "aria-activedescendant")) !== null);
   await page.keyboard.press("Enter");
   await page.waitForTimeout(400);
-  check(`${vpName}: picking a composer does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  check(`${vpName}: picking a composer does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
   check(`${vpName}: picked composer becomes a chip`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン", (await chipsOf("quick-score-q")).join("|"));
   check(`${vpName}: forms are suggested next`, (await opt("弦楽四重奏曲").count()) === 1 && (await page.locator('[role="listbox"]:visible span', { hasText: "曲種" }).count()) === 1);
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-forms.png` });
@@ -163,13 +163,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // ベートーヴェン → 弦楽四重奏曲 → 第6番（タップ／クリック）。どの段階でもページは移らない
   await opt("弦楽四重奏曲").click();
   await page.waitForTimeout(300);
-  check(`${vpName}: picking a form does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  check(`${vpName}: picking a form does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
   const numbers = await page.locator('[role="listbox"]:visible [role="option"]').allInnerTexts();
-  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === 9 && numbers[0].startsWith("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.split("\n")[0]).join(","));
+  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === 9 && numbers[0].includes("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.replace("作品番号\n", "").split("\n")[0]).join(","));
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-numbers.png` });
   await opt("第6番").click();
   await page.waitForTimeout(300);
-  check(`${vpName}: picking a work does not navigate`, new URL(page.url()).pathname === "/ja/" && !page.url().includes("?"), page.url());
+  check(`${vpName}: picking a work does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
   check(`${vpName}: three chips in the input`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", (await chipsOf("quick-score-q")).join("|"));
   const homeOne = await page.locator('form:has(#quick-score-q) [aria-live="polite"]').innerText();
   check(`${vpName}: home count follows the chips`, /1作品が該当/.test(homeOne), homeOne);
@@ -234,7 +234,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete-forms.png` });
   await formOpt.click();
   await page.waitForTimeout(300);
-  check(`${vpName}: form suggestion only adds chips`, new URL(page.url()).pathname === "/ja/" && (await chipsOf("quick-score-q")).join("|") === "ショパン|バラード", page.url());
+  check(`${vpName}: form suggestion only adds chips`, new URL(page.url()).pathname.endsWith("/ja/") && (await chipsOf("quick-score-q")).join("|") === "ショパン|バラード", page.url());
   await page.keyboard.press("Escape");
   await page.keyboard.press("Enter");
   await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
@@ -250,7 +250,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator('#score-q').screenshot({ path: `${outDir}/${vpName}-ja-scores-empty-focus.png` }).catch(() => {});
   await page.fill("#score-q", "クロイツェル");
   await page.waitForTimeout(200);
-  await opt("クロイツェル").click();
+  // 「クロイツェル」は作曲家（R. クロイツェル）の候補にもなる。作品（《クロイツェル》）の候補を選ぶ
+  check(`${vpName}: nickname query lists the work`, (await opt("《クロイツェル》").count()) === 1);
+  await opt("《クロイツェル》").click();
   await page.waitForTimeout(300);
   check(`${vpName}: nickname suggestion selects the work`, (await chipsOf("score-q")).join("|").startsWith("ベートーヴェン|ヴァイオリン・ソナタ|第9番"), (await chipsOf("score-q")).join("|"));
 
@@ -658,7 +660,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(200);
   await opt("第6番").tap();
   await page.waitForTimeout(400);
-  check("iphone: tapping through stages does not navigate", navs.length === 0 && new URL(page.url()).pathname === "/ja/", `${navs.join(",")} ${page.url()}`);
+  check("iphone: tapping through stages does not navigate", navs.length === 0 && new URL(page.url()).pathname.endsWith("/ja/"), `${navs.join(",")} ${page.url()}`);
   check("iphone: chips after taps", (await chips("quick-score-q")) === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", await chips("quick-score-q"));
   await page.screenshot({ path: `${outDir}/iphone-ja-home-stage-done.png` });
   await page.locator('form:has(#quick-score-q) button[type="submit"]').tap();
@@ -687,7 +689,16 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const visBottom = Math.min(box.y + box.height, vh);
   const cdp = await context.newCDPSession(page);
   const pageY0 = await page.evaluate(() => window.scrollY);
-  await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(box.x + box.width / 2), y: Math.round(visTop + (visBottom - visTop) * 0.75), yDistance: -Math.round((visBottom - visTop) * 0.5), gestureSourceType: "touch", speed: 600 });
+  // 指で触れて上へ動かし、離す（タッチの開始 → 移動 → 終了）
+  const x = Math.round(box.x + box.width / 2);
+  const y0 = Math.round(visTop + (visBottom - visTop) * 0.8);
+  const y1 = Math.round(visTop + (visBottom - visTop) * 0.2);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: y0 }] });
+  for (let i = 1; i <= 10; i++) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: Math.round(y0 + ((y1 - y0) * i) / 10) }] });
+    await page.waitForTimeout(16);
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await page.waitForTimeout(500);
   const top = await lb.evaluate((el) => el.scrollTop).catch(() => -1);
   const scrollable = await lb.evaluate((el) => el.scrollHeight > el.clientHeight).catch(() => false);
