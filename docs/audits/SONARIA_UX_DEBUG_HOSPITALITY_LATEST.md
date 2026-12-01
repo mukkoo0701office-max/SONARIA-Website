@@ -1,12 +1,12 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 06:16 JST
+ > 監査日時：2026-12-02 07:15 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：前回05:15のHEADから2コミット。BUS-001コード上解消、OPS-002新規（本番未検証）。
+ > 差分：前回06:16のmain HEAD `fcfd6b804c1b` と現mainは同一（0コミット）。新規の問題なし。BUS-001コード上解消維持、OPS-002は本番要検証。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
-## 今回の最優先5件（新規1・継続4）
+## 優先5件（2026-12-02 07:15時点：新規0・継続5、別途コード上解消1）
 
 ### BUS-001｜高・新規・コード確認｜Web/DXの「お問い合わせ」が準備中ページへ遷移し相談できない
 - 対象：`frontend/src/components/business/BusinessPage.tsx` の `ConsultSection`、`frontend/src/data/business.ts` の `consult`、`frontend/src/app/[locale]/contact/page.tsx`。
@@ -175,3 +175,22 @@
 - **今回の優先5件**：OPS-001、OPS-002、UX-007、UX-006、UX-001。BUS-001はコード上解消として履歴に残し、UX-002と領収書・予約認証・権利・添付・通貨・メール・Appleカレンダー等は継続監視。解消を推定で増やさない。
 - **確認済み**：`CLAUDE.md`、変更ファイル一覧、`ContactForm.tsx`、`contact/page.tsx`、`BusinessPage.tsx`、`contact.ts`、`submit.ts`、`validate.ts`、`20261202000025_contact_kind.sql`、`frontend/tests/contact.test.mjs`をGitHub mainから取得。新テストは存在するが実行結果未確認。**未検証**：公開URL `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/contact/` は閲覧ツールで取得できず、実機表示・送信・本番DB・Stripe・メール・Appleカレンダーは未検証。
 - **Claude共通指示**：新規フォームと管理画面の既存部品のUI状態（focus/error/loading/disabled）、6言語の文字切れ、スマホ幅、通信断・連打・未接続、サーバー検証と冪等性、相談種別の非課金を回帰テスト。仕様の正本を尊重し、未承認事項を自動変更しない。本監査はコード・main・本番環境・PRのマージを行わない。
+
+
+## 2026-12-02 07:15 JST 追加監査（前回06:16との差分）
+
+**新規の問題なし。** GitHub compare `fcfd6b804c1bb95334cef748e81a05163a143ba4...main` は identical / 0 commits。main HEAD `fcfd6b804c1b`。前回以降の新しいコード変更はない。前回の課題の未解決・解消判断を維持する。
+
+### 今回の優先5件（未解決）
+1. **OPS-001｜最優先・継続／本番要検証**：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。以前の監査がDB未反映を報告。現在の本番状態は不明。再現・検証：Actionsのデプロイ履歴とmigration履歴を読み取りで照合、テスト環境で保存・削除・予約重複拒否。影響：管理操作が失敗する可能性。Claude指示：本番更新は行わず、適用状況の証拠を確認して未反映分を報告。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」
+2. **OPS-002｜高・継続／本番要検証**：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/components/forms/ContactForm.tsx`。新しい `contact` kind のDB制約追加をコード確認。再現・検証：未適用DBの検証環境で問い合わせ送信、適用済み環境と比較。影響：相談フォーム送信失敗。Claude指示：DB/Edge Function/静的フロントのリリース整合を検証し、未適用なら安全なデプロイ計画を提示。改善前「送信できない理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」（本番の障害は未確認）。
+3. **UX-007｜高・継続／コード確認**：`frontend/src/admin/lessons/StudentDetailView.tsx` SHA `5a180bba`。ふりがな保存で `await setStudentKana` 直後に成功通知、busy/catchなし。再現：通信断・遅延で保存／連打。影響：予約照合用ふりがなの保存失敗に気づけない。Claude指示：busy・try/catch/finally・role=alert・入力保持・成功時のみreload・通信失敗テスト。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続／コード確認**：`frontend/src/admin/views/TeachersView.tsx` SHA `ab64c01a`。講師状態変更 `act()` で直接await、busy/catchなし。再現：通信遮断して承認・公開操作／連打。影響：公開状態誤認、重複送信。Claude指示：busy・例外処理・メモ保持・role=alert・成功時のみreload・テスト。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続／コード確認**：`frontend/src/admin/lessons/StudentDetailView.tsx`。アーカイブ・再有効化・却下で `setStudentStatus` を直接await、busy/catchなし。再現：通信断で操作、遅延中に連打。影響：状態変更の誤認。Claude指示：busy/catch・成功時のみreload・再試行案内。可逆操作に余計な確認を追加しない。改善前「失敗時の案内なし」→改善後「生徒の状態を変更できませんでした。もう一度お試しください。」
+
+### 解消・継続監視と検証範囲
+- **BUS-001｜コード上解消・本番未検証**：`ContactForm.tsx` SHA `14fa5085` に入力→確認→結果、必須入力チェック、6言語辞書の連携がある。実送信はOPS-002と一緒に検証。旧「お問い合わせ先が準備中」は最新mainには当てはまらないため、未解決扱いに戻さない。
+- **UX-002｜高・継続**：実施済み登録のbusy/catch不足は前節の詳細を維持。**UX-003/004/005**、権利・添付仕様・予約認証・通貨・納期・メール・Appleカレンダー・アクセシビリティも未解決または要検証のまま。確認できない本番障害を断定しない。
+- **確認済み**：最新main、CLAUDE.md、ADMIN_UX_PLAN.md、ContactForm、TeachersView、StudentDetailView、contact migrationの内容とSHA、前回監査文書。**未検証**：公開/プレビュー画面の操作・スマホ/PC実機、Stripe、Apple CalDAV、メール、本番Supabase、最新Actionsデプロイ（GitHub APIのworkflow runs取得はコネクタで400エラー）。
+- **実装上の留意点**：`ContactForm.handleSubmit` は `await submitContact(payload())` に局所的catchがない。submitContact内部の例外捕捉を別途調査し、ネットワーク例外が外へ漏れないことをテスト。現時点で新規の確定不具合とはしない。
+- 本体コード、main、PRのマージ、本番環境は変更しない。保存対象はこの監査ファイルのみ。
