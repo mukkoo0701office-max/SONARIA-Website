@@ -8,6 +8,7 @@ const KIND_LABEL: Record<Kind, string> = {
   recording: "録音の依頼",
   performance_quote: "演奏依頼（見積もり）",
   teacher_application: "講師登録の申請",
+  contact: "お問い合わせ",
 };
 
 export type NotifyMail = { subject: string; text: string };

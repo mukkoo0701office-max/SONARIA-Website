@@ -1,3 +1,4 @@
+import type { ContactTopic } from "@/data/contact";
 import type { BudgetRange, PerformanceEnsemble, ScheduleMode, TimeSlot } from "@/data/orders/performance";
 import type { ImageKey } from "@/data/images";
 import type { ServiceKey } from "@/data/services";
@@ -299,6 +300,22 @@ export type Dictionary = {
     fixErrors: string;
     errors: { name: string; email: string; consent: string };
     result: { notConnectedTitle: string; notConnectedBody: string; errorTitle: string; errorBody: string; receiptNote: string };
+  };
+  // 一般のお問い合わせ（src/data/contact.ts）。申し込み・購入はここで受けない
+  contactForm: {
+    pageTitle: string;
+    pageLead: string;
+    formHeading: string;
+    topic: { heading: string; options: Record<ContactTopic, string> };
+    message: { heading: string; help: string };
+    /** サービスの申し込みは各ページのフォームへ、という案内 */
+    ordersNote: string;
+    review: string;
+    submit: string;
+    note: string;
+    confirm: { heading: string; lead: string };
+    result: { sentTitle: string; sentBody: string };
+    errors: { topic: string; message: string };
   };
   // 演奏依頼の見積もり（PR #24 §1）
   performanceQuote: {

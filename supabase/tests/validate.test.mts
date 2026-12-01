@@ -1,7 +1,7 @@
 // 入力検証の単体テスト: node --experimental-strip-types --test supabase/tests/validate.test.mts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isAllowedOrigin, validateSubmission } from "../functions/_shared/validate.ts";
+import { CONTACT_MESSAGE_MAX, isAllowedOrigin, validateSubmission } from "../functions/_shared/validate.ts";
 import { buildNotifyMail } from "../functions/_shared/notify.ts";
 
 const lesson = {
@@ -28,8 +28,18 @@ const teacher = {
   agreements: { eligibility: true, publish: true, privacy: true },
 };
 
+const contact = {
+  kind: "contact",
+  locale: "ja",
+  pageLocale: "ja",
+  topic: "business",
+  message: "予約システムについて相談したいです。",
+  contact: { name: "佐藤 一郎", email: "ichiro@example.com" },
+  consent: true,
+};
+
 test("各フォームの正しい送信を受け付ける", () => {
-  for (const [p, kind] of [[lesson, "lesson"], [performance, "performance_quote"], [teacher, "teacher_application"]] as const) {
+  for (const [p, kind] of [[lesson, "lesson"], [performance, "performance_quote"], [teacher, "teacher_application"], [contact, "contact"]] as const) {
     const r = validateSubmission(p);
     assert.equal(r.ok, true, JSON.stringify(r));
     if (r.ok) assert.equal(r.kind, kind);
@@ -80,4 +90,21 @@ test("通知メールは種類・受付番号・日本時間を含み、個人�
   assert.match(m.text, /2026-11-28 06:30/);
   // 文面にメールアドレス等の個人情報が入らないこと（通知先の URL 以外に @ を含まない）
   assert.ok(!m.text.includes("@"));
+});
+
+test("お問い合わせ: 種類・本文・同意・連絡先の不備を拒否する", () => {
+  assert.equal(validateSubmission({ ...contact, topic: "purchase" }).ok, false);
+  assert.equal(validateSubmission({ ...contact, topic: undefined }).ok, false);
+  assert.equal(validateSubmission({ ...contact, message: "   " }).ok, false);
+  assert.equal(validateSubmission({ ...contact, message: "x".repeat(CONTACT_MESSAGE_MAX + 1) }).ok, false);
+  assert.equal(validateSubmission({ ...contact, consent: false }).ok, false);
+  assert.equal(validateSubmission({ ...contact, contact: { name: "a", email: "bad" } }).ok, false);
+  const r = validateSubmission(contact);
+  assert.ok(r.ok && r.name === "佐藤 一郎" && r.email === "ichiro@example.com" && r.estimate === null);
+});
+
+test("お問い合わせの通知メールにも本文・連絡先を載せない", () => {
+  const m = buildNotifyMail("contact", "SN-261202-ABCDE", new Date("2026-12-01T21:30:00Z"), "https://example.com/admin");
+  assert.match(m.subject, /お問い合わせ/);
+  assert.ok(!/佐藤|ichiro|予約システム/.test(m.subject + m.text));
 });
