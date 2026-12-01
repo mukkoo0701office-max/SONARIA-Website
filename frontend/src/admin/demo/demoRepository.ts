@@ -69,6 +69,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       submission_new: ja ? { title: "新しい申込が届きました", steps: ["リンクを開き、申込の内容を確認する", "「返信文をつくる」で最初の返信を送る"] } : { title: "New request received", steps: ["Check the request and send the first reply"] },
       lesson_request_new: ja ? { title: "レッスンの予約申請が届きました", steps: ["日を選び、開始時刻を回して「確定する」"] } : { title: "Lesson booking request", steps: ["Confirm a day or ask to reschedule"] },
       lesson_request_unmatched: ja ? { title: "照合できない予約申請が届きました", steps: ["生徒につなぐか、対応を決める"] } : { title: "Unmatched booking request", steps: ["Link it to a student or decide what to do"] },
+      payment_overdue: ja ? { title: "支払い期限を過ぎています", steps: ["入金の有無を確認し、案内し直すか取り消す"] } : { title: "Payment overdue", steps: ["Check the payment, then remind or cancel"] },
+      delivery_due_soon: ja ? { title: "納期が近づいています", steps: ["納期と進み具合を確認する"] } : { title: "Delivery due soon", steps: ["Check progress and deliver"] },
       student_new: ja ? { title: "新規生徒の登録申請が届きました", steps: ["契約を入れて「承認して生徒番号を発行」"] } : { title: "New student sign-up", steps: ["Set the contract and approve"] },
     })[code] ?? { title: code, steps: [] };
   return {
@@ -331,6 +333,14 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         if (i.readState !== "unread" && i.replyState !== "unreplied") continue;
         out.push({ code: "submission_new", urgent: false, ...rule("submission_new", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: i.receivedAt, isTest: false });
       }
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const soon = new Date(Date.now() + 9 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10);
+      for (const i of db.inquiries) {
+        if (i.trashedAt || i.archivedAt || ["completed", "cancelled"].includes(i.caseStatus)) continue;
+        const base = { name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, isTest: false };
+        if (i.payment?.dueDate && i.payment.dueDate < today && i.payment.status !== "paid") out.push({ code: "payment_overdue", urgent: false, ...rule("payment_overdue", ja), ...base, since: i.payment.dueDate });
+        if (i.dueDate && i.dueDate <= soon && i.caseStatus !== "delivered") out.push({ code: "delivery_due_soon", urgent: i.dueDate < today, ...rule("delivery_due_soon", ja), ...base, since: i.dueDate });
+      }
       const [reqs, studs] = await Promise.all([lessons.listRequests(), lessons.listStudents()]);
       for (const r of reqs) {
         if (r.status !== "pending" && r.status !== "unmatched") continue;
@@ -338,7 +348,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         out.push({ code, urgent: false, ...rule(code, ja), name: r.studentName ?? r.enteredName, ref: r.requestNo, path: `/admin/lessons/detail/?id=${r.id}`, since: r.createdAt, isTest: false });
       }
       for (const st of studs) if (st.status === "pending") out.push({ code: "student_new", urgent: false, ...rule("student_new", ja), name: st.fullName, ref: null, path: `/admin/students/detail/?id=${st.id}`, since: st.createdAt, isTest: false });
-      return wait(out.sort((a, b) => a.since.localeCompare(b.since)));
+      return wait(out.sort((a, b) => Number(b.urgent) - Number(a.urgent) || a.since.localeCompare(b.since)));
     },
     dispatchNotifications: async () => undefined,
 

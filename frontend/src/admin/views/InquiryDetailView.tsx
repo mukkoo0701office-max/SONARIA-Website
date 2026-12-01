@@ -184,6 +184,59 @@ export default function InquiryDetailView() {
               </p>
             )}
 
+            {/* 要点: スマホで最初に見たい金額・支払い・期限を 1 枚に（変更は「状態・金額」で） */}
+            {(() => {
+              const b = inq.billing;
+              const cur = b?.confirmed?.currency ?? b?.currency ?? inq.quote?.currency ?? "JPY";
+              const money = (n: number) => (cur === "USD" ? `$${(n / 100).toFixed(2)}` : fmtMoney(n, locale, "JPY"));
+              const amount = b?.confirmed
+                ? `${money(b.confirmed.amount)}（${t.detail.sAmountConfirmed}）`
+                : b?.serverQuote && b.serverQuote.ok
+                  ? `${money(b.serverQuote.total)}（${t.detail.sAmountAuto}）`
+                  : inq.quote?.confirmedAmount
+                    ? `${fmtMoney(inq.quote.confirmedAmount, locale)}（${t.detail.sAmountConfirmed}）`
+                    : inq.quote?.amount
+                      ? `${fmtMoney(inq.quote.amount, locale)}（${t.detail.sAmountQuote}）`
+                      : t.detail.sAmountNone;
+              const lastPay = (pays.data ?? []).at(-1);
+              const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+              const payDue = inq.payment?.dueDate;
+              const payOver = !!payDue && payDue < today && lastPay?.status !== "paid" && inq.payment?.status !== "paid";
+              const dueOver = !!inq.dueDate && inq.dueDate < today && !["completed", "cancelled", "delivered"].includes(inq.caseStatus);
+              const row = (label: string, value: React.ReactNode, warn = false) => (
+                <div className="flex items-baseline justify-between gap-3 border-b border-line py-2 last:border-0">
+                  <dt className="flex-none text-[13px] text-muted">{label}</dt>
+                  <dd className={`min-w-0 text-right text-[15px] ${warn ? "font-semibold text-[#8a1c1c]" : "font-semibold"}`}>{value}</dd>
+                </div>
+              );
+              return (
+                <section aria-labelledby="d-summary" className="mb-4 rounded-card border border-line bg-card px-4 py-2">
+                  <h2 id="d-summary" className="sr-only">
+                    {t.detail.summary}
+                  </h2>
+                  <dl>
+                    {row(t.detail.sAmount, amount)}
+                    {b?.paymentMethod && row(t.detail.sMethod, t.detail.sMethods[b.paymentMethod])}
+                    {(billedOnline || lastPay) && row(t.detail.sPay, lastPay ? t.pay.status[lastPay.status] : t.detail.sPayNone, lastPay?.status === "disputed")}
+                    {row(t.detail.sPayDue, payDue ? `${fmtDate(payDue, locale)}${payOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, payOver)}
+                    {row(t.detail.sDue, inq.dueDate ? `${fmtDate(inq.dueDate, locale)}${dueOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, dueOver)}
+                  </dl>
+                  <div className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    {inq.attachments.length > 0 ? (
+                      <button type="button" className="text-[14px] font-semibold text-navy underline" onClick={() => jumpTo("d-files")}>
+                        {t.detail.sFiles(inq.attachments.length)}
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    <button type="button" className="min-h-[40px] text-[14px] text-navy underline" onClick={() => jumpTo("d-case", "#d-paydue")}>
+                      {t.detail.sEdit}
+                    </button>
+                  </div>
+                </section>
+              );
+            })()}
+
             <div className="grid gap-4 xl:grid-cols-[1fr_380px]">
               <div className="grid min-w-0 gap-4">
                 {inq.raw ? (
@@ -474,6 +527,11 @@ export default function InquiryDetailView() {
               {inq.trashedAt && (
                 <button type="button" disabled={organizeBusy} className={buttonPrimary} onClick={() => organize("restore")}>
                   {t.detail.restore}
+                </button>
+              )}
+              {(inq.caseStatus === "in_progress" || inq.caseStatus === "delivered" || inq.caseStatus === "booked" || inq.caseStatus === "paid") && inq.replyState !== "unreplied" && !inq.trashedAt && (
+                <button type="button" className={buttonPrimary} onClick={() => saveCase({ caseStatus: "completed" })}>
+                  {t.detail.complete}
                 </button>
               )}
               <button type="button" className={buttonSecondary} onClick={() => jumpTo("d-case", "#d-status")}>

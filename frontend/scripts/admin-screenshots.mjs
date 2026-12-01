@@ -88,10 +88,21 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check(`${vp}: inbox lists booking requests`, (await page.locator("a", { hasText: "希望 3 日" }).count()) > 0);
   await shot(page, `${vp}-inbox-requests`);
+  // まとめて整理: 「選択」→ 1 件選ぶ → ゴミ箱へ → 結果の表示 → 元に戻す
+  await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
+  await page.locator("button", { hasText: /^選択$/ }).click();
+  await page.locator("li button[aria-pressed]:not([disabled])").first().click();
+  await page.locator("button", { hasText: /^ゴミ箱へ$/ }).click();
+  await page.locator('[role="status"]', { hasText: "件をゴミ箱に移しました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: bulk trash shows the result with undo`, (await page.locator('[role="status"]', { hasText: "件をゴミ箱に移しました" }).count()) === 1);
+  await shot(page, `${vp}-bulk-trash`);
+  await page.locator('[role="status"] button', { hasText: "元に戻す" }).click();
+  await page.waitForTimeout(500);
   // 返信文の組み立て（送信時の原文がある案件 = demo-inq-1）
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-1`, { waitUntil: "networkidle" });
   await page.locator("#r-body").waitFor();
   // 下に固定の操作バー: 「返信を書く」で返信欄へ
+  check(`${vp}: detail shows the summary first`, (await page.locator('section[aria-labelledby="d-summary"]').count()) === 1);
   const writeBtn = page.locator('[role="region"][aria-label="この案件の操作"] button', { hasText: "返信を書く" });
   if (await writeBtn.count()) {
     await writeBtn.click();

@@ -960,6 +960,16 @@ if (SERVICE_ROLE_KEY) {
     assert.ok(list.some((x) => x.code === "lesson_request_new" || x.code === "lesson_request_unmatched" || x.code === "student_new"));
   });
 
+  await check("やること: 支払い期限超過・納期が近い案件（過ぎた納期は至急）", async () => {
+    const [a, b] = psql("select id from public.submissions where kind = 'lesson' and trashed_at is null and archived_at is null and status not in ('completed','cancelled','paid','in_progress','delivered') order by created_at desc limit 2").split("\n");
+    psql(`update public.submissions set admin_data = admin_data || jsonb_build_object('payment', jsonb_build_object('status', 'awaiting', 'dueDate', to_char((now() at time zone 'Asia/Tokyo')::date - 1, 'YYYY-MM-DD'))) where id = '${a}'`);
+    psql(`update public.submissions set admin_data = admin_data || jsonb_build_object('dueDate', to_char((now() at time zone 'Asia/Tokyo')::date - 1, 'YYYY-MM-DD')) where id = '${b}'`);
+    const list = await (await rpc("admin_next_actions", {})).json();
+    assert.ok(list.some((x) => x.code === "payment_overdue" && x.path.endsWith(a)), JSON.stringify(list.map((x) => x.code)));
+    const due = list.find((x) => x.code === "delivery_due_soon" && x.path.endsWith(b));
+    assert.ok(due && due.urgent === true);
+  });
+
   await check("決済の記録は管理人だけが読める", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     const r = await someone("payments?select=id");

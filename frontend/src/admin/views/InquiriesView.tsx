@@ -10,7 +10,7 @@ import { lessonAdminCopy } from "../lessons/copy";
 import type { LessonRequest, Student } from "../lessons/types";
 import { requestTurn, turnOf, turnOrder, type Turn } from "../turn";
 import type { CaseStatus, Inquiry, InquiryBox, InquiryKind } from "../types";
-import { adminRoutes, Badge, daysUntil, inputClass, LoadState, PageTitle, Table, useScrollRestore } from "../ui";
+import { adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSecondary, daysUntil, inputClass, LoadState, Modal, PageTitle, Table, useScrollRestore } from "../ui";
 
 // 受信箱の種類: フォームの案件 ＋ レッスンの予約申請・生徒登録（どれもここで見る）
 type RowKind = InquiryKind | "lesson_request" | "student";
@@ -55,7 +55,13 @@ function readQuery() {
 }
 
 export default function InquiriesView() {
-  const { t, locale } = useAdmin();
+  const { t, locale, repo } = useAdmin();
+  // 選んでまとめて整理（ゴミ箱・アーカイブ・元に戻す・完全に削除）。対象はフォームの案件だけ
+  const [selecting, setSelecting] = useState(false);
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState<{ msg: string; undo?: () => Promise<void> } | null>(null);
+  const [confirmDel, setConfirmDel] = useState(false);
   const [f, setF] = useState(readQuery);
   const lc = lessonAdminCopy(locale === "en" ? "en" : "ja");
   const data = useAdminData((repo) => repo.listInquiries(f.box), [f.box]);
@@ -159,6 +165,62 @@ export default function InquiriesView() {
   const kindLabel = (k: RowKind) => (k === "lesson_request" ? t.inquiries.lessonRequest : k === "student" ? t.inquiries.studentSignup : t.kinds[k]);
 
   const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
+  // 箱を変えたら選択を解除
+  useEffect(() => {
+    setSel(new Set());
+    setSelecting(false);
+  }, [f.box]);
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 8000);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+  const toggle = (id: string) =>
+    setSel((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  async function bulk(action: "trash" | "archive" | "restore" | "delete") {
+    if (!repo || sel.size === 0) return;
+    const ids = [...sel];
+    setBusy(true);
+    let ok = 0;
+    let kept = 0;
+    let failed = 0;
+    for (const id of ids) {
+      try {
+        if (action === "trash") await repo.trashInquiry(id, true);
+        else if (action === "archive") await repo.archiveInquiry(id, true);
+        else if (action === "restore") await (f.box === "trash" ? repo.trashInquiry(id, false) : repo.archiveInquiry(id, false));
+        else await repo.deleteInquiry(id);
+        ok++;
+      } catch (e) {
+        if (action === "delete" && String((e as Error)?.message ?? e).includes("has_payments")) kept++;
+        else failed++;
+      }
+    }
+    setBusy(false);
+    setSel(new Set());
+    setSelecting(false);
+    setConfirmDel(false);
+    data.reload();
+    const done = ids.slice(0, ok + kept + failed);
+    const undoTrash = async () => {
+      for (const id of done) await repo.trashInquiry(id, false).catch(() => undefined);
+      data.reload();
+    };
+    const undoArchive = async () => {
+      for (const id of done) await repo.archiveInquiry(id, false).catch(() => undefined);
+      data.reload();
+    };
+    if (failed) setToast({ msg: t.inquiries.bulkFailed });
+    else if (action === "trash") setToast({ msg: t.inquiries.movedToTrash(ok), undo: undoTrash });
+    else if (action === "archive") setToast({ msg: t.inquiries.archivedN(ok), undo: undoArchive });
+    else if (action === "restore") setToast({ msg: t.inquiries.restoredN(ok) });
+    else setToast({ msg: t.inquiries.deletedN(ok, kept) });
+  }
 
   const chip = (on: boolean) =>
     `inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-4 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card text-ink hover:bg-subtle"}`;
@@ -246,15 +308,19 @@ export default function InquiriesView() {
           </div>
         </details>
         <div className="flex items-center justify-between text-[13px] text-muted">
-          <span aria-live="polite">{t.inquiries.count(rows.length)}</span>
+          <span aria-live="polite">{selecting ? t.inquiries.selectedCount(sel.size) : t.inquiries.count(rows.length)}</span>
+          <button type="button" aria-pressed={selecting} onClick={() => { setSelecting((v) => !v); setSel(new Set()); }} className="min-h-[40px] px-2 text-[14px] font-semibold text-navy">
+            {selecting ? t.inquiries.selectDone : t.inquiries.select}
+          </button>
         </div>
+        {selecting && <p className="text-[12px] text-muted">{t.inquiries.selectHint}</p>}
         {f.box === "trash" && <p className="rounded-control border border-line bg-subtle px-4 py-3 text-[13px] leading-relaxed">{t.inquiries.trashNote}</p>}
       </div>
 
       <div className="mt-3">
         <LoadState status={data.status === "loading" && !data.data ? "loading" : data.status} empty={rows.length === 0} onRetry={data.reload}>
           {/* PC: 表（氏名と要件を先頭に） */}
-          <div className="hidden rounded-card border border-line bg-card p-4 md:block">
+          <div className={`hidden rounded-card border border-line bg-card p-4 ${selecting ? "" : "md:block"}`}>
             <Table
               caption={t.inquiries.title}
               head={
@@ -293,9 +359,29 @@ export default function InquiriesView() {
           </div>
 
           {/* スマホ: カード。1 行目に氏名（大）、2 行目に要件、3 行目に受付日・締切 */}
-          <ul className="grid gap-2 md:hidden">
+          <ul className={`grid gap-2 ${selecting ? "" : "md:hidden"}`}>
             {rows.map((i) => (
               <li key={i.key}>
+                {selecting ? (
+                  // 選択中: カードを押すと選ぶ（開かない）。フォームの案件以外は選べない
+                  <button
+                    type="button"
+                    disabled={!i.inquiry}
+                    aria-pressed={i.inquiry ? sel.has(i.inquiry.id) : undefined}
+                    onClick={() => i.inquiry && toggle(i.inquiry.id)}
+                    className={`flex w-full items-start gap-3 rounded-card border bg-card px-4 py-3 text-left disabled:opacity-40 ${i.inquiry && sel.has(i.inquiry.id) ? "border-navy ring-2 ring-navy" : "border-line"}`}
+                  >
+                    <span aria-hidden="true" className={`mt-1 grid h-6 w-6 flex-none place-items-center rounded-full border-2 ${i.inquiry && sel.has(i.inquiry.id) ? "border-navy bg-navy text-white" : "border-line"}`}>
+                      {i.inquiry && sel.has(i.inquiry.id) ? "✓" : ""}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[17px] font-semibold">{i.name}</span>
+                      <span className="mt-0.5 block truncate text-[14px] text-muted">
+                        {kindLabel(i.kind)}・{i.subject}
+                      </span>
+                    </span>
+                  </button>
+                ) : (
                 <Link href={i.href} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
                   <div className="flex items-start justify-between gap-3">
                     <p className={`min-w-0 truncate text-[17px] text-ink ${i.unread ? "font-bold" : "font-semibold"}`}>
@@ -315,11 +401,75 @@ export default function InquiriesView() {
                     {i.isTest && <span className="font-semibold">【{t.inquiries.test}】</span>}
                   </p>
                 </Link>
+                )}
               </li>
             ))}
           </ul>
         </LoadState>
       </div>
+
+      {/* 選択中の操作（画面下のタブの上に固定） */}
+      {selecting && (
+        <div className="sticky bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border">
+          {f.box === "trash" ? (
+            <>
+              <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("restore")} className={buttonSecondary}>
+                {t.inquiries.bulkRestore}
+              </button>
+              <button type="button" disabled={busy || sel.size === 0} onClick={() => setConfirmDel(true)} className={`${buttonDanger} disabled:opacity-50`}>
+                {t.inquiries.bulkDelete}
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("trash")} className={`${buttonPrimary} disabled:opacity-50`}>
+                {t.inquiries.bulkTrash}
+              </button>
+              {f.box === "active" ? (
+                <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("archive")} className={buttonSecondary}>
+                  {t.inquiries.bulkArchive}
+                </button>
+              ) : (
+                <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("restore")} className={buttonSecondary}>
+                  {t.inquiries.bulkRestore}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 結果の表示（元に戻せる操作は「元に戻す」つき） */}
+      {toast && (
+        <div role="status" className="fixed inset-x-4 bottom-[calc(72px+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-[520px] items-center gap-3 rounded-card bg-ink px-4 py-3 text-[14px] text-white shadow-lg lg:bottom-6">
+          <span className="min-w-0 flex-1">{toast.msg}</span>
+          {toast.undo && (
+            <button
+              type="button"
+              className="min-h-[36px] font-semibold underline"
+              onClick={async () => {
+                const u = toast.undo;
+                setToast(null);
+                await u?.();
+              }}
+            >
+              {t.inquiries.undo}
+            </button>
+          )}
+        </div>
+      )}
+
+      <Modal open={confirmDel} title={t.inquiries.bulkDelete} onClose={() => setConfirmDel(false)}>
+        <p className="text-[14px]">{t.inquiries.bulkDeleteConfirm(sel.size)}</p>
+        <div className="mt-4 flex flex-wrap justify-end gap-2">
+          <button type="button" className={buttonSecondary} onClick={() => setConfirmDel(false)}>
+            {t.common.cancel}
+          </button>
+          <button type="button" disabled={busy} className={buttonDanger} onClick={() => bulk("delete")}>
+            {t.inquiries.bulkDelete}
+          </button>
+        </div>
+      </Modal>
     </>
   );
 }
