@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SwipeRow, { type SwipeAction } from "../SwipeRow";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtDate } from "../i18n";
@@ -194,9 +195,10 @@ export default function InquiriesView() {
       else next.add(id);
       return next;
     });
-  async function bulk(action: "trash" | "archive" | "restore" | "delete") {
-    if (!repo || sel.size === 0) return;
-    const ids = [...sel];
+  // ids を渡すと選択とは別に処理する（カードを払ったとき）
+  async function bulk(action: "trash" | "archive" | "restore" | "delete", only?: string[]) {
+    const ids = only ?? [...sel];
+    if (!repo || ids.length === 0) return;
     setBusy(true);
     let ok = 0;
     let kept = 0;
@@ -230,9 +232,26 @@ export default function InquiriesView() {
     if (failed) setToast({ msg: t.inquiries.bulkFailed });
     else if (action === "trash") setToast({ msg: t.inquiries.movedToTrash(ok), undo: undoTrash });
     else if (action === "archive") setToast({ msg: t.inquiries.archivedN(ok), undo: undoArchive });
+    else if (action === "restore" && f.box === "archive")
+      setToast({
+        msg: t.inquiries.unarchivedN(ok),
+        undo: async () => {
+          for (const id of done) await repo.archiveInquiry(id, true).catch(() => undefined);
+          data.reload();
+        },
+      });
     else if (action === "restore") setToast({ msg: t.inquiries.restoredN(ok) });
     else setToast({ msg: t.inquiries.deletedN(ok, kept) });
   }
+
+  // スマホのカードを払う操作。フォームの案件だけ（予約申請・生徒登録は開いて対応）。ゴミ箱の中では払えない（完全削除は確認を挟む）
+  const swipeActions = (r: Row): { left?: SwipeAction; right?: SwipeAction } => {
+    const id = r.inquiry?.id;
+    if (!id || busy || f.box === "trash") return {};
+    const trash: SwipeAction = { label: t.inquiries.bulkTrash, tone: "danger", run: () => void bulk("trash", [id]) };
+    if (f.box === "archive") return { left: trash, right: { label: t.inquiries.swipeUnarchive, tone: "navy", run: () => void bulk("restore", [id]) } };
+    return { left: trash, right: { label: t.inquiries.bulkArchive, tone: "navy", run: () => void bulk("archive", [id]) } };
+  };
 
   const chip = (on: boolean) =>
     `inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border px-4 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card text-ink hover:bg-subtle"}`;
@@ -396,7 +415,8 @@ export default function InquiriesView() {
                     </span>
                   </button>
                 ) : (
-                <Link href={i.href} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
+                <SwipeRow {...swipeActions(i)}>
+                <Link href={i.href} draggable={false} className="block rounded-card border border-line bg-card px-4 py-3 active:bg-subtle">
                   <div className="flex items-start justify-between gap-3">
                     <p className={`min-w-0 truncate text-[17px] text-ink ${i.unread ? "font-bold" : "font-semibold"}`}>
                       {i.unread && <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 -translate-y-0.5 rounded-full bg-navy" />}
@@ -415,6 +435,7 @@ export default function InquiriesView() {
                     {i.isTest && <span className="font-semibold">【{t.inquiries.test}】</span>}
                   </p>
                 </Link>
+                </SwipeRow>
                 )}
               </li>
             ))}

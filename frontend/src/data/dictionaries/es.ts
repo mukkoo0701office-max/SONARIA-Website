@@ -572,6 +572,7 @@ export const es: Dictionary = {
     priceLater: "Los precios se anunciarán pronto.",
   },
   forms: {
+    steps: { label: "Progreso", edit: "Datos", confirm: "Revisión", done: "Listo", current: "(paso actual)" },
     required: "Obligatorio",
     optional: "Opcional",
     contactHeading: "Tus datos de contacto",

@@ -1,4 +1,5 @@
 "use client";
+import Stepper from "@/components/forms/Stepper";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -161,6 +162,9 @@ export default function PerformanceQuoteForm({ locale }: { locale: Locale }) {
     const title = step === "confirm" ? t.confirm.heading : result?.status === "sent" ? t.result.sentTitle : result?.status === "error" ? f.result.errorTitle : f.result.notConnectedTitle;
     const body = step === "confirm" ? t.confirm.lead : result?.status === "sent" ? withReceipt(t.result.sentBody, result, f.result.receiptNote) : result?.status === "error" ? f.result.errorBody : f.result.notConnectedBody;
     return (
+      <>
+        {/* 送れなかったときは「完了」にしない */}
+        <Stepper locale={locale} step={step === "done" && result?.status !== "sent" ? "confirm" : step} />
       <FormReview
         step={step}
         title={title}
@@ -181,12 +185,15 @@ export default function PerformanceQuoteForm({ locale }: { locale: Locale }) {
         }}
         onCopy={async () => setCopied(await copyRows(rows()))}
       />
+      </>
     );
   }
 
   const labels = { required: f.required, optional: f.optional };
 
   return (
+    <>
+      <Stepper locale={locale} step={step} />
     <form onSubmit={goReview} noValidate className="relative grid gap-6">
       <HoneypotField value={trap} onChange={setTrap} label={f.honeypot} />
 
@@ -317,5 +324,6 @@ export default function PerformanceQuoteForm({ locale }: { locale: Locale }) {
         </p>
       )}
     </form>
+    </>
   );
 }

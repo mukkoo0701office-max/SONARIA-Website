@@ -1,4 +1,5 @@
 "use client";
+import Stepper from "@/components/forms/Stepper";
 
 // 登録済みの生徒のレッスン予約: 氏名＋電話番号の中 4 桁または下 4 桁、カレンダーで希望日（最大 5 日）、日ごとの希望時間帯（初期値 10:00〜20:00）
 // - 照合の結果は画面に出さない（常に「受け付けました」）。生徒の情報はどこからも取得しない
@@ -85,15 +86,20 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
 
   if (step === "done") {
     return (
+      <>
+        <Stepper locale={locale} step={step} />
       <div className="rounded-card border border-line bg-card p-6" role="status">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.doneTitle}</h2>
         <p className="mt-2 text-[15px] leading-relaxed">{t.doneBody}</p>
       </div>
+      </>
     );
   }
 
   if (step === "confirm") {
     return (
+      <>
+        <Stepper locale={locale} step={step} />
       <div className="rounded-card border border-line bg-card p-6">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.confirmTitle}</h2>
         <dl className="mt-4 grid gap-0 text-[15px]">
@@ -122,6 +128,7 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
+      </>
     );
   }
 
@@ -132,6 +139,8 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
   const shift = (n: number) => setView((v) => (v ? { y: v.y + Math.floor((v.m + n) / 12), m: (((v.m + n) % 12) + 12) % 12 } : v));
 
   return (
+    <>
+      <Stepper locale={locale} step={step} />
     <form
       noValidate
       onSubmit={(e) => {
@@ -237,5 +246,6 @@ export default function LessonBookingForm({ locale }: { locale: Locale }) {
         </Link>
       </div>
     </form>
+    </>
   );
 }

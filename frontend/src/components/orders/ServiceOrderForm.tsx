@@ -1,4 +1,5 @@
 "use client";
+import FormStepper from "@/components/forms/Stepper";
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -457,6 +458,9 @@ export default function ServiceOrderForm({ locale }: Props) {
       : null;
     const warn = step === "done" && result?.status !== "sent";
     return (
+      <>
+        {/* 送れなかったときは「完了」にしない */}
+        <FormStepper locale={locale} step={step === "done" && result?.status !== "sent" ? "confirm" : step} />
       <div className="mx-auto max-w-content">
         <div className={`rounded-card border p-6 ${warn ? "border-navy bg-subtle" : "border-line bg-card"}`} role={step === "done" ? "status" : undefined}>
           <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{title}</h2>
@@ -535,11 +539,14 @@ export default function ServiceOrderForm({ locale }: Props) {
           )}
         </div>
       </div>
+      </>
     );
   }
 
   // ---- 入力 ----------------------------------------------------------------
   return (
+    <>
+      <FormStepper locale={locale} step={step} />
     <form onSubmit={goReview} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
       {/* fieldset の既定 min-inline-size: min-content で横スクロール行がページ幅を広げないよう min-w-0 を付ける */}
       <div className="grid min-w-0 gap-6">
@@ -795,6 +802,7 @@ export default function ServiceOrderForm({ locale }: Props) {
         </button>
       </div>
     </form>
+    </>
   );
 }
 

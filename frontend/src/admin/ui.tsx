@@ -143,26 +143,97 @@ export function LoadState({ status, empty, onRetry, children }: { status: "loadi
 }
 
 /** モーダル（ネイティブの dialog 要素。Esc で閉じる・フォーカスを閉じ込める） */
+/**
+ * 左右に払って前後へ移る（カレンダーアプリと同じ操作）。指での操作だけに反応し、
+ * 縦のスクロールは邪魔しない（横の移動が縦の 1.5 倍以上・60px 以上のときだけ払ったとみなす）
+ */
+export function useHorizontalSwipe(onSwipe: (dir: -1 | 1) => void) {
+  const st = useRef<{ x: number; y: number } | null>(null);
+  return {
+    onTouchStart: (e: React.TouchEvent) => {
+      st.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const s = st.current;
+      st.current = null;
+      const p = e.changedTouches[0];
+      if (!s || !p) return;
+      const dx = p.clientX - s.x;
+      const dy = p.clientY - s.y;
+      // 左へ払う＝次へ、右へ払う＝前へ
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) onSwipe(dx < 0 ? 1 : -1);
+    },
+    onTouchCancel: () => {
+      st.current = null;
+    },
+  };
+}
+
+/**
+ * 下から出るシートを下に引いて閉じる（iOS のシートと同じ操作）。
+ * つまみと見出しの部分だけで反応させ、本文のスクロールとは取り合わない。
+ * 80px 以上、または速く下に払ったら閉じる。足りなければ元の位置に戻す
+ */
+export function useSheetDrag(onClose: () => void) {
+  const sheet = useRef<HTMLElement | null>(null);
+  const st = useRef<{ y: number; t: number; dy: number; id: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" || !sheet.current) return;
+    // 見出しの中のボタン（閉じる）は通常どおり押せるようにする
+    if ((e.target as HTMLElement).closest("button,a,input,select,textarea")) return;
+    st.current = { y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // 取れなくても動かせる
+    }
+    sheet.current.style.transition = "none";
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const s = st.current;
+    if (!s || s.id !== e.pointerId || !sheet.current) return;
+    s.dy = Math.max(0, e.clientY - s.y);
+    sheet.current.style.transform = s.dy ? `translateY(${s.dy}px)` : "";
+  };
+  const end = (e: React.PointerEvent) => {
+    const s = st.current;
+    st.current = null;
+    const el = sheet.current;
+    if (!s || !el) return;
+    const v = s.dy / Math.max(1, e.timeStamp - s.t);
+    el.style.transition = "";
+    el.style.transform = "";
+    if (s.dy > 80 || (s.dy > 24 && v > 0.6)) onClose();
+  };
+  return { sheet, handlers: { onPointerDown, onPointerMove, onPointerUp: end, onPointerCancel: end } };
+}
+
+/** 確認・プレビュー用のダイアログ。スマホでは下から出るシート（つまみ付き・下に引いて閉じる）、広い画面では中央に出す */
 export function Modal({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { t } = useAdmin();
+  const { sheet, handlers } = useSheetDrag(onClose);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
+    sheet.current = d;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, sheet]);
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="admin-modal-title" className="w-[min(640px,92vw)] rounded-card border border-line bg-card p-0 text-ink backdrop:bg-ink/40">
-      <div className="flex items-center justify-between border-b border-line px-5 py-3">
-        <h2 id="admin-modal-title" className="text-[15px] font-bold">
-          {title}
-        </h2>
-        <button type="button" onClick={onClose} className="rounded-button px-2 py-1 text-[13px] hover:bg-subtle">
-          {t.common.close}
-        </button>
+    <dialog ref={ref} onClose={onClose} aria-labelledby="admin-modal-title" className="admin-sheet w-[min(640px,92vw)] rounded-card border border-line bg-card p-0 text-ink backdrop:bg-ink/40">
+      <div {...handlers} className="admin-sheet-grip border-b border-line px-5 pb-3 pt-3">
+        <div aria-hidden="true" className="mx-auto mb-2 h-1 w-10 rounded-full bg-line sm:hidden" />
+        <div className="flex items-center justify-between">
+          <h2 id="admin-modal-title" className="text-[15px] font-bold">
+            {title}
+          </h2>
+          <button type="button" onClick={onClose} className="rounded-button px-2 py-1 text-[13px] hover:bg-subtle">
+            {t.common.close}
+          </button>
+        </div>
       </div>
-      <div className="max-h-[75vh] overflow-y-auto p-5">{children}</div>
+      <div className="max-h-[75vh] overflow-y-auto overscroll-contain p-5 max-sm:max-h-[78dvh] max-sm:pb-[calc(20px+env(safe-area-inset-bottom))]">{children}</div>
     </dialog>
   );
 }

@@ -276,6 +276,8 @@ export type Dictionary = {
   // 楽譜ライブラリ（作品・作曲家・カテゴリの自動生成ページ）
   // 申込・問い合わせフォームの共通の文言（演奏依頼の見積もり・講師登録）
   forms: {
+    /** 手続きの進み具合（入力 → 確認 → 完了） */
+    steps: { label: string; edit: string; confirm: string; done: string; current: string };
     required: string;
     optional: string;
     contactHeading: string;
