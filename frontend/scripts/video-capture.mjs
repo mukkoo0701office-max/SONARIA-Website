@@ -25,8 +25,8 @@ const TAP = `
   }, true);
 `;
 
-const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: "ja-JP" };
-const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "ja-JP" };
+const MOBILE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: "ja-JP", timezoneId: "Asia/Tokyo" };
+const DESKTOP = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" };
 
 async function ctx(opts, video) {
   const c = await browser.newContext({ ...opts, ...(video ? { recordVideo: { dir: `${out}/raw`, size: video } } : {}) });
@@ -202,7 +202,7 @@ async function finishVideo(c, p, name) {
 }
 // 録画: カレンダーの【希望】→ 日を選ぶ → 開始時刻をホイールで → 内容を確認 → 確定（パソコン 1920×1080）
 {
-  const c = await ctx({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: "ja-JP" }, { width: 1920, height: 1080 });
+  const c = await ctx({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: "ja-JP", timezoneId: "Asia/Tokyo" }, { width: 1920, height: 1080 });
   const p = await c.newPage();
   await demoLogin(p);
   await p.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
