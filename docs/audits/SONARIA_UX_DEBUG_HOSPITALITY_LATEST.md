@@ -1,8 +1,8 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 00:23 JST
+ > 監査日時：2026-12-02 01:22 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：`005fd5069a` → `main` は28コミット。前回23:17から **0コミット**（GitHub compare確認）。**新規の問題なし**。
+ > 差分：`005fd5069a` → `main` は28コミット。前回00:23から **0コミット**（GitHub compare確認）。**新規の問題なし**。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
@@ -82,6 +82,18 @@
 - `supabase-deploy.yml` は手動実行・confirm=deployを要求。PHASE0監査の「未デプロイ」は当時の記録であり、今回の本番未反映を証明しない。OPS-001は要検証のまま。
 - 公開プレビュー `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/` の取得を試みたが、閲覧ツールでアクセスできなかった。スマホ/PCの表示や操作に関する新規不具合を断定しない。
 - 文面の改善前後、再現手順、Claude修正指示は上位5件の各節を維持。監査対象のコード以外は変更しない。
+
+## 今回の追加確認（2026-12-02 01:22 JST）
+
+- GitHub compare `005fd5069a...main` は前回と同じ **28コミット**。最新mainの追加変更は確認されず、**新規の問題なし**。前回の最優先5件（OPS-001、UX-007、UX-006、UX-001、UX-002）は継続。解消確認はなし。
+- `CLAUDE.md`（SHA `419efc25`）を再読。正本は `docs/`、管理画面は通信中・失敗・アクセシビリティを適切に扱う方針。未承認PRの新仕様は確定仕様と混同しない。
+- `TeachersView.tsx`（SHA `ab64c01a`）の `act` は引き続き直接 `await repo.setTeacherStatus(...)` → `data.reload()`。busy/catch/画面内エラー表示なし（UX-006、コード確認）。
+- `StudentDetailView.tsx`（SHA `5a180bba`）の88行（ふりがな）、121・208・210行（生徒状態）、147行（実施済み）は直接await。各操作の失敗表示・二重押下防止を検証する必要がある（UX-007/001/002、コード確認）。
+- `LessonActionSheet.tsx`（SHA `79f324f9`）は変更処理の `run()` にcatchがある一方、192行の `markHeld` は直接await（UX-002、コード確認）。同じ操作の画面間一貫性が不足。
+- `docs/audits/PHASE0_AUDIT_20261201.md` はmigration未反映を当時のActions履歴から報告。ただし今回も本番Supabase・最新デプロイ履歴を照会できていないため、現在の未反映は**未検証**（OPS-001）。本番変更は行わない。
+- 公開プレビュー `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/` は閲覧ツールで取得不可。スマホ/PCの実画面、Appleカレンダー、Stripe、メール、添付の本番動作は**未検証**。既存の確定仕様とコード上の不一致の監視は継続。
+- **Claude修正指示・再現・影響・改善文面**：最優先5件の各節を引き継ぐ。通信断・遅延時の失敗案内、入力保持、処理中ボタン無効化、サーバー冪等性テストを優先。改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」（操作ごとの具体的文面は各節参照）。
+- 保存先は本監査ファイルのみ。本体コード・main・本番環境には変更を加えない。
 
 ## 次回監査・保存
 1. 最新mainと前回監査の差分、正本仕様、コード、アクセス可能な画面を確認する。
