@@ -426,6 +426,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(200);
     check(`${vpName}: removing one filter keeps the other`, (await page.locator('[role="group"] button').count()) === 1 && page.url().includes("players=4") !== page.url().includes("genre=chamber"), page.url());
     await page.locator('input[type="search"]').first().fill("zzzzzzzz");
+    await page.keyboard.press("Enter"); // 文字は Enter で検索する（2026-12-01 確定仕様）
     await page.waitForTimeout(300);
     const emptyVisible = await page.locator("text=条件に一致する楽譜がありません。").isVisible();
     check(`${vpName}: zero results guidance`, emptyVisible);
