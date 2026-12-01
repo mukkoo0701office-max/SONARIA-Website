@@ -108,6 +108,7 @@ export function createDemoLessonRepo(): LessonRepo {
       return wait({ mail: mail(rid, action, opts.subject ?? action, opts.body ?? "", s.email) });
     },
     resendMail: async (mid) => wait({ mail: { id: mid, status: "manual" as const } }),
+    calendarStatus: async () => wait({ configured: false, synced: 0, failed: 0, counts: { pending: calendar.length } }),
     async markMailSent(mid) {
       const m = mails.find((x) => x.id === mid);
       if (m) {

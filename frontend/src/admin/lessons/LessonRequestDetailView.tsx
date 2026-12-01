@@ -46,6 +46,11 @@ export default function LessonRequestDetailView() {
   const [linkTo, setLinkTo] = useState("");
   const minutes = d?.contract?.minutes ?? null;
 
+  // 開いたとき・データが変わったときに、Apple カレンダーへの同期と通知の送り直しを促す（未設定なら何もしない）
+  useEffect(() => {
+    void repo?.dispatchNotifications().catch(() => undefined);
+  }, [repo, data.data]);
+
   // 希望日の範囲の確定予約（時間の重なりの確認用）
   useEffect(() => {
     if (!repo || !d || d.request.candidates.length === 0) return;

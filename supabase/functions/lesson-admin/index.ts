@@ -6,6 +6,7 @@
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
+import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
 import { buildLessonMail, confirmLabels, type MailKind } from "../_shared/lesson.ts";
 
@@ -130,7 +131,16 @@ Deno.serve(async (req) => {
   try {
     // 管理人への通知で送れていない分を送り直す（ホームを開いたときに呼ぶ）
     if (b.action === "dispatch_notifications") {
-      return json(200, await dispatchAdminNotifications(sql as never), origin);
+      const notify = await dispatchAdminNotifications(sql as never);
+      const calendar = await syncCalendar(sql as never).catch(() => null);
+      return json(200, { ...notify, calendar }, origin);
+    }
+    // Apple カレンダー連携の状態（同期してから数える）
+    if (b.action === "calendar_status") {
+      const r = await syncCalendar(sql as never);
+      const counts = (await sql`select sync_status, count(*)::int as n from public.calendar_events group by sync_status`) as { sync_status: string; n: number }[];
+      const last = (await sql`select last_error from public.calendar_events where sync_status = 'error' order by updated_at desc limit 1`) as { last_error: string | null }[];
+      return json(200, { ...r, counts: Object.fromEntries(counts.map((c) => [c.sync_status, c.n])), lastError: r.error ?? last[0]?.last_error ?? null }, origin);
     }
     // 送り直し（失敗したメール）
     if (b.action === "resend") {
@@ -196,5 +206,8 @@ Deno.serve(async (req) => {
     if (known) return json(known === "not_admin" ? 403 : known === "not_found" ? 404 : 409, { error: known }, origin);
     console.error("lesson-admin failed", msg);
     return json(500, { error: "server_error" }, origin);
+  } finally {
+    // 予約の操作（確定・再調整・取り消しなど）のあと、Apple カレンダーへ写す（未設定なら何もしない）
+    if (["respond", "confirm", "reschedule", "message", "cancel", "resend"].includes(String(b?.action ?? ""))) await syncCalendar(sql as never).catch(() => undefined);
   }
 });
