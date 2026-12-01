@@ -212,7 +212,8 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
                   <p id="move-start-label" className="text-[12px] font-semibold text-muted">
                     {t.newStart}
                   </p>
-                  <TimeWheel id="move-start" labelledBy="move-start-label" options={starts} value={start} onChange={setStart} />
+                  {/* 今の開始時刻が入ってから出す（空のまま出すと、ホイールが先頭の 8:00 を選んでしまう） */}
+                  {start && <TimeWheel id="move-start" labelledBy="move-start-label" options={starts} value={start} onChange={setStart} />}
                   {start && <p className="text-[15px] font-semibold tabular-nums">{t.end(addMin(start, minutes))}</p>}
                   {overlaps.length > 0 && (
                     <p role="alert" className="text-[13px] font-semibold text-[#8a1c1c]">
