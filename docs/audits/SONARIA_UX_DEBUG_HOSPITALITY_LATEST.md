@@ -1,8 +1,8 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 02:23 JST
+ > 監査日時：2026-12-02 03:20 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：`005fd5069a` → `main` は28コミット。前回01:22から **0コミット**（GitHub compare確認）。**新規の問題なし**。
+ > 差分：`005fd5069a` → `main` は28コミット。前回02:23から **0コミット**（GitHub compare確認）。**新規の問題なし**。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
@@ -107,6 +107,20 @@
 - **未検証**：公開／プレビューのスマホ・PC実操作、Stripe、メール、Apple CalDAV、添付の本番挙動。新たな実画面不具合を断定しない。公開URLは `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/`（今回の取得成功は未確認）。
 - **改善文面（継続）**：改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」個別の具体文面は各課題節を参照。
 - **Claudeへの優先指示**：まず本番反映状況を安全に確認し、次に4種類の管理操作のbusy/catch/role=alert/入力保持と失敗時テストを追加。既存のUI共通部品を使い、承認済み仕様・本番・mainを無断変更しない。
+
+
+## 今回の追加確認（2026-12-02 03:20 JST）
+
+- **新規の問題なし（確認可能なコード・文書の範囲）。** GitHub compare `005fd5069a...main` は引き続き **28コミット**。前回と同数で、監査対象の主要ファイルSHAも変わらない。基準コミットとの差分数であり、独立した前回HEADのSHAを取得した比較ではない点に留意。
+- **確認済み（コード）**：`TeachersView.tsx` SHA `ab64c01a` の `act()` は `setTeacherStatus` を直接awaitし、操作単位のbusy/catchなし。UX-006継続。通信断・遅延での実機再現は未実施。
+- **確認済み（コード）**：`StudentDetailView.tsx` のふりがな保存、状態変更、実施済み登録は直接await。UX-007、UX-001、UX-002継続。再現手順・影響・Claude修正指示・改善前後の文面は上位5件の各節を参照。
+- **確認済み（コード）**：`LessonActionSheet.tsx` SHA `79f324f9` は移動・取消のためのbusy/error状態を持つが、実施済み登録の例外処理は別途統一が必要。UX-002継続。
+- **確認済み（仕様）**：`ADMIN_UX_PLAN.md` SHA `12929851` は添付ファイル維持・日本国内のみ銀行振込・円表示を記載。過去の添付撤廃要望との食い違いは運営者確認事項であり、自動変更しない。
+- **確認済み（仕様）**：`LESSON_BOOKING_DESIGN.md` SHA `40f4ab31` は予約照合を氏名＋電話中4桁、失敗回数制限なしと記載。推測攻撃のリスクは継続監視。Appleカレンダー実同期・メール送信元認証・二段階認証は実環境での確認が必要。
+- **要検証**：`supabase-deploy.yml` SHA `369bea2b` は手動実行と `confirm=deploy` を要求。過去のPHASE0監査による未反映の指摘は、現在の本番状態を証明しない。OPS-001は継続（本番Actions・migration適用履歴未照会）。
+- **未検証**：公開・プレビューのスマホ/PC実画面、Stripe、メール、Apple CalDAV、添付アップロード、実DB、アクセシビリティ実測。実際の表示不良・運用障害は断定しない。
+- **Claude向け優先順**：①本番migration適用状況を安全に照合、②講師・生徒・実施済み登録に共通busy/try-catch/finally・role=alert・入力保持を導入、③通信断・連打・冪等性の回帰テストを追加。文面例：改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」
+- **状態**：OPS-001 要検証・継続、UX-007/006/001/002 継続。解消確認なし。監査ファイル以外の変更なし。
 
 ## 次回監査・保存
 1. 最新mainと前回監査の差分、正本仕様、コード、アクセス可能な画面を確認する。
