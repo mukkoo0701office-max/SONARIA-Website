@@ -284,7 +284,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("dialog[open] button", { hasText: "削除する" }).click();
   await page.waitForURL(/\/admin\/inquiries\/$/, { timeout: 5000 }).catch(() => {});
   check(`${vp}: detail delete returns to the list`, /\/admin\/inquiries\/$/.test(page.url()), page.url());
-  await page.goto(detailUrl, { waitUntil: "networkidle" });
+  // デモのデータは再読み込みで戻るので、画面の中で移る: ゴミ箱 → その案件を開く
+  await page.locator('[role="group"] button', { hasText: /^ゴミ箱$/ }).click();
+  await page.locator(`a[href="${new URL(detailUrl).pathname}${new URL(detailUrl).search}"]:visible`).first().click();
   await page.locator('[role="status"]', { hasText: "ゴミ箱に入っています" }).waitFor();
   await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "完全に削除する" }).click();
   await page.locator("dialog[open]", { hasText: "本当に削除しますか？" }).waitFor();
