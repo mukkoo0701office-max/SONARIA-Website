@@ -1,8 +1,8 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
- > 監査日時：2026-12-02 01:22 JST
+ > 監査日時：2026-12-02 02:23 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
- > 差分：`005fd5069a` → `main` は28コミット。前回00:23から **0コミット**（GitHub compare確認）。**新規の問題なし**。
+ > 差分：`005fd5069a` → `main` は28コミット。前回01:22から **0コミット**（GitHub compare確認）。**新規の問題なし**。
  > 検証範囲：GitHub最新mainのCLAUDE.md、PHASE0監査、LESSON_BOOKING_DESIGN、ADMIN_UX_PLAN、Supabaseデプロイworkflow、教師・生徒・レッスン画面のコードを確認。公開GitHub Pagesの日本語トップはアクセス試行したが取得不可。実機・本番DB・最新Actions・決済・CalDAVは未検証。
 > 保存先：`audit/ux-debug-hospitality` の本ファイルのみ。未解決項目を引き継ぐ。
 
@@ -94,6 +94,19 @@
 - 公開プレビュー `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/` は閲覧ツールで取得不可。スマホ/PCの実画面、Appleカレンダー、Stripe、メール、添付の本番動作は**未検証**。既存の確定仕様とコード上の不一致の監視は継続。
 - **Claude修正指示・再現・影響・改善文面**：最優先5件の各節を引き継ぐ。通信断・遅延時の失敗案内、入力保持、処理中ボタン無効化、サーバー冪等性テストを優先。改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」（操作ごとの具体的文面は各節参照）。
 - 保存先は本監査ファイルのみ。本体コード・main・本番環境には変更を加えない。
+
+
+## 今回の追加確認（2026-12-02 02:23 JST）
+
+- **新規の問題なし。** GitHub compare `005fd5069a...main` は28コミット（前回と同数）。比較は同じ基準からの累計であり、前回からの追加変更は検出されない。最優先5件は **OPS-001（要検証）、UX-007・UX-006・UX-001・UX-002（継続）**。解消確認なし。
+- **確認済み（コード）**：`StudentDetailView.tsx` SHA `5a180bba` のふりがな保存は直接 `await setStudentKana`、保存中状態・catchなし。生徒状態変更・実施済み登録も直接await。通信断／遅延での実機再現は未実施。影響、再現手順、Claude指示、改善前後の文面は上位5件の各節を引き継ぐ。
+- **確認済み（コード）**：`TeachersView.tsx` SHA `ab64c01a` の47行は `await repo.setTeacherStatus`、busy/catchなし。講師審査メモ保持・成功時のみreload・処理中無効化をClaudeに要求する（UX-006）。
+- **確認済み（コード）**：`LessonActionSheet.tsx` SHA `79f324f9` の変更／キャンセルにはbusy/catchがあるが、192行の実施済み登録は直接await。両画面で統一し、二重要求のサーバー側冪等性を検証する（UX-002）。
+- **確認済み（仕様）**：`CLAUDE.md` SHA `419efc25` はloading/error/disabled状態とアクセシビリティを要求。`ADMIN_UX_PLAN.md` は添付ファイル維持と明記しており、撤廃希望との矛盾は未解消。勝手に削除しない。銀行振込は国内円のみ、期限・振込案内の記録整合が必要。
+- **要検証（本番）**：`PHASE0_AUDIT_20261201.md` にDB migration未反映の当時の報告があるが、最新Actions実行履歴・本番Supabase適用履歴を取得していないため、現在の障害と断定しない。`supabase-deploy.yml` は手動実行とconfirm=deployを要求する。
+- **未検証**：公開／プレビューのスマホ・PC実操作、Stripe、メール、Apple CalDAV、添付の本番挙動。新たな実画面不具合を断定しない。公開URLは `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/`（今回の取得成功は未確認）。
+- **改善文面（継続）**：改善前「失敗時の案内なし」→改善後「操作を完了できませんでした。入力内容は保持されています。もう一度お試しください。」個別の具体文面は各課題節を参照。
+- **Claudeへの優先指示**：まず本番反映状況を安全に確認し、次に4種類の管理操作のbusy/catch/role=alert/入力保持と失敗時テストを追加。既存のUI共通部品を使い、承認済み仕様・本番・mainを無断変更しない。
 
 ## 次回監査・保存
 1. 最新mainと前回監査の差分、正本仕様、コード、アクセス可能な画面を確認する。
