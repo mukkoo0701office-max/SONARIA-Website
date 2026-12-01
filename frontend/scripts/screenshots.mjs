@@ -151,6 +151,44 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/composers\/beethoven\//, { timeout: 5000 }).catch(() => {});
   check(`${vpName}: autocomplete Enter opens composer page`, /composers\/beethoven\//.test(page.url()), page.url());
 
+  // 曲種の候補: 「ショパン」→「ショパン — バラード（4）」→ 作曲家と曲種で絞り込んだ検索ページ（URL に残る）
+  await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+  await page.fill("#quick-score-q", "ショパン");
+  await page.waitForTimeout(200);
+  const formOpt = page.locator('[role="option"]', { hasText: "ショパン — バラード" }).first();
+  check(`${vpName}: composer query suggests its forms`, (await formOpt.count()) === 1 && (await formOpt.innerText()).includes("4"), await formOpt.innerText().catch(() => "none"));
+  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete-forms.png` });
+  await formOpt.dispatchEvent("mousedown");
+  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const formCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+  check(`${vpName}: form suggestion opens filtered search`, page.url().includes("composer=chopin") && page.url().includes("kind=ballade") && formCount === 4, `${page.url()} → ${formCount}`);
+  await shot(page, `${vpName}-ja-scores-chopin-ballade`);
+  // 検索ページにも候補。空のまま開くと最近の検索（この端末だけ）と作品の多い作曲家
+  await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+  await page.locator("#score-q").focus();
+  await page.waitForTimeout(200);
+  const recentOpt = page.locator('[role="option"]', { hasText: "ショパン" }).first();
+  check(`${vpName}: empty focus shows recent searches and top composers`, (await recentOpt.count()) >= 1 && (await page.locator('[role="listbox"] span', { hasText: "作品の多い作曲家" }).count()) === 1);
+  await page.locator('#score-q').screenshot({ path: `${outDir}/${vpName}-ja-scores-empty-focus.png` }).catch(() => {});
+  // 複数語の AND・ひらがな
+  await page.fill("#score-q", "しょぱん ばらーど");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  const andCount = Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+  check(`${vpName}: multi-word hiragana search finds ballades`, andCount === 4, String(andCount));
+  // 打ち間違い → 0 件で「もしかして」
+  await page.fill("#score-q", "ショパソ");
+  await page.waitForTimeout(300);
+  check(`${vpName}: typo suggests did-you-mean`, (await page.locator('[role="option"]', { hasText: "ショパン" }).count()) === 1);
+  await page.keyboard.press("Escape");
+  const dym = page.locator('[role="status"] button', { hasText: "ショパン" });
+  check(`${vpName}: zero results offer did-you-mean`, (await dym.count()) === 1);
+  await shot(page, `${vpName}-ja-scores-did-you-mean`, false);
+  await dym.click();
+  await page.waitForTimeout(300);
+  check(`${vpName}: did-you-mean filters by the composer`, page.url().includes("composer=chopin"), page.url());
+
   // 楽譜の簡易検索 → 楽譜検索ページへ条件を引き継ぐ
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   await page.fill("#quick-score-q", "ベートーヴェン");

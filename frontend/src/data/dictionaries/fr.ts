@@ -104,6 +104,11 @@ export const fr: Dictionary = {
     suggestComposerCount: (n) => `${n} ${n > 1 ? "œuvres" : "œuvre"}`,
     suggestSearchAll: (q) => `Afficher toutes les partitions pour « ${q} »`,
     suggestHint: "Utilisez les flèches haut et bas pour choisir une suggestion, puis appuyez sur Entrée.",
+    suggestForms: "Genres",
+    suggestRecent: "Recherches récentes",
+    suggestClearRecent: "Effacer l’historique",
+    suggestTop: "Compositeurs les plus représentés",
+    suggestDidYouMean: "Vouliez-vous dire",
   },
   homeTeacherSearch: {
     heading: "Trouver un professeur",
@@ -133,6 +138,7 @@ export const fr: Dictionary = {
     },
   },
   scores: {
+    kind: "Genre",
     pageTitle: "Trouver des partitions",
     headline: "Découvrez votre prochaine partition.",
     subtitle: "Recherche par titre, compositeur ou formation",

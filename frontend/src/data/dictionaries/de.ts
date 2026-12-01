@@ -104,6 +104,11 @@ export const de: Dictionary = {
     suggestComposerCount: (n) => `${n} ${n === 1 ? "Werk" : "Werke"}`,
     suggestSearchAll: (q) => `Alle Noten zu „${q}“ anzeigen`,
     suggestHint: "Mit den Pfeiltasten nach oben und unten einen Vorschlag wählen und mit der Eingabetaste bestätigen.",
+    suggestForms: "Gattungen",
+    suggestRecent: "Letzte Suchen",
+    suggestClearRecent: "Suchverlauf löschen",
+    suggestTop: "Komponisten mit den meisten Werken",
+    suggestDidYouMean: "Meinten Sie",
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
@@ -133,6 +138,7 @@ export const de: Dictionary = {
     },
   },
   scores: {
+    kind: "Gattung",
     pageTitle: "Noten finden",
     headline: "Entdecken Sie Ihre nächsten Noten.",
     subtitle: "Suche nach Titel, Komponist oder Besetzung",

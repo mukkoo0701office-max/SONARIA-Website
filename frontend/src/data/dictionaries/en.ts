@@ -105,6 +105,11 @@ export const en: Dictionary = {
     suggestComposerCount: (n) => `${n} ${n === 1 ? "work" : "works"}`,
     suggestSearchAll: (q) => `Show all scores matching “${q}”`,
     suggestHint: "Use the up and down arrow keys to choose a suggestion, then press Enter.",
+    suggestForms: "Forms",
+    suggestRecent: "Recent searches",
+    suggestClearRecent: "Clear search history",
+    suggestTop: "Composers with the most works",
+    suggestDidYouMean: "Did you mean",
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -134,6 +139,7 @@ export const en: Dictionary = {
     },
   },
   scores: {
+    kind: "Form",
     pageTitle: "Find scores",
     headline: "Discover your next score.",
     subtitle: "Search by title, composer or instrumentation",

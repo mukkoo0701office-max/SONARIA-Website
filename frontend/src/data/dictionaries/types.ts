@@ -103,6 +103,11 @@ export type Dictionary = {
     suggestComposerCount: (n: number) => string;
     suggestSearchAll: (q: string) => string;
     suggestHint: string; // 操作方法（読み上げ用）
+    suggestForms: string; // 曲種のまとまりの見出し
+    suggestRecent: string; // 入力欄が空のとき: この端末での最近の検索
+    suggestClearRecent: string;
+    suggestTop: string; // 入力欄が空のとき: 収録作品の多い作曲家（人気の数値は作らない）
+    suggestDidYouMean: string;
   };
   homeTeacherSearch: {
     heading: string;
@@ -127,6 +132,8 @@ export type Dictionary = {
     items: Record<ServiceKey, { title: string; body: string }>;
   };
   scores: {
+    /** 曲種の絞り込み（曲名から自動判定） */
+    kind: string;
     pageTitle: string;
     headline: string;
     subtitle: string;

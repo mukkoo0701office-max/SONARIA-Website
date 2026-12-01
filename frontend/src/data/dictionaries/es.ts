@@ -104,6 +104,11 @@ export const es: Dictionary = {
     suggestComposerCount: (n) => `${n} ${n === 1 ? "obra" : "obras"}`,
     suggestSearchAll: (q) => `Ver todas las partituras para «${q}»`,
     suggestHint: "Usa las flechas arriba y abajo para elegir una sugerencia y pulsa Intro.",
+    suggestForms: "Formas",
+    suggestRecent: "Búsquedas recientes",
+    suggestClearRecent: "Borrar el historial",
+    suggestTop: "Compositores con más obras",
+    suggestDidYouMean: "Quizás quisiste decir",
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",
@@ -133,6 +138,7 @@ export const es: Dictionary = {
     },
   },
   scores: {
+    kind: "Forma",
     pageTitle: "Buscar partituras",
     headline: "Descubre tu próxima partitura.",
     subtitle: "Busca por título, compositor o plantilla",

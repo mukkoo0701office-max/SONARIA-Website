@@ -4,7 +4,7 @@ import ServicePickup from "@/components/home/ServicePickup";
 import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
 import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
 import JsonLd from "@/components/seo/JsonLd";
-import { composerLocales, publishedComposers, workSummaries, worksByComposer } from "@/data/scores/catalog";
+import { composerLocales, publishedComposers, suggestComposerList, workSummaries, worksByComposer } from "@/data/scores/catalog";
 import { formations } from "@/data/works";
 import { libraryPaths } from "@/data/scores/paths";
 import { getDictionary } from "@/data/dictionaries";
@@ -27,12 +27,8 @@ export default async function HomePage({ params }: Props) {
     .slice(0, 8)
     .map((c) => ({ id: c.id, name: tr(c.short ?? c.name, locale), href: localizedPath(composerLocales(c).includes(locale) ? locale : "ja", libraryPaths.composer(c.id)) }));
   // 入力補完の候補に使う作曲家（作品がある全員）。リンク先は実在するページだけ
-  const suggestComposers = publishedComposers.map((c) => ({
-    id: c.id,
-    name: { ja: (c.short ?? c.name).ja, en: (c.short ?? c.name).en },
-    aliases: [c.name.ja, c.name.en, c.name.original, ...(c.aliases ?? [])],
-    href: localizedPath(composerLocales(c).includes(locale) ? locale : "ja", libraryPaths.composer(c.id)),
-  }));
+  const suggestComposers = suggestComposerList(locale);
+
   // サイト全体の構造化データ（運営者は SONARIA という名称で表す。個人名は出さない）
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: dict.meta.siteTitle, inLanguage: locale, ...(url ? { url } : {}) },
