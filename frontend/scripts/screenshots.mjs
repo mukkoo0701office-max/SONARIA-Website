@@ -678,10 +678,16 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await opt("弦楽四重奏曲").tap();
   await page.waitForTimeout(300);
   const lb = page.locator('[role="listbox"]:visible');
+  // 一覧が画面に入るようにしてから、一覧の中を指で上へなぞる
+  await lb.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
   const box = await lb.boundingBox();
+  const vh = page.viewportSize().height;
+  const visTop = Math.max(box.y, 0);
+  const visBottom = Math.min(box.y + box.height, vh);
   const cdp = await context.newCDPSession(page);
   const pageY0 = await page.evaluate(() => window.scrollY);
-  await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height * 0.7), yDistance: -250, gestureSourceType: "touch", speed: 600 });
+  await cdp.send("Input.synthesizeScrollGesture", { x: Math.round(box.x + box.width / 2), y: Math.round(visTop + (visBottom - visTop) * 0.75), yDistance: -Math.round((visBottom - visTop) * 0.5), gestureSourceType: "touch", speed: 600 });
   await page.waitForTimeout(500);
   const top = await lb.evaluate((el) => el.scrollTop).catch(() => -1);
   const scrollable = await lb.evaluate((el) => el.scrollHeight > el.clientHeight).catch(() => false);
