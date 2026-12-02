@@ -32,6 +32,8 @@ export default async function LessonsPage({ params }: Props) {
         <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=lesson`} variant="secondary">{dict.contentCta.trial}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.profile)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
+        {/* 2026-12-03 運営者の指示: 向山弦楽コミュニティはトップの主要導線から外し、レッスンと管理人のページから案内する */}
+        <ButtonLink href={localizedPath(locale, pagePaths.community)} variant="secondary">{dict.pages.community}</ButtonLink>
         <ButtonLink href={localizedPath(locale, pagePaths.teachers)} variant="secondary">{dict.contentCta.teachers}</ButtonLink>
     </ContentPage>
   );

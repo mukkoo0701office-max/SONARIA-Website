@@ -37,28 +37,33 @@ export const pagePaths: Record<PageKey, string> = {
   commerce: "/legal/commerce/",
 };
 
-// ヘッダーのナビ（トップページ改修指示書 v1.0 §2 の順序）
+// ヘッダーのナビ（トップページ改修指示書 v1.0 §2 をもとに、2026-12-03 運営者の指示で変更）
+// - 「向山弦楽コミュニティ」はトップの主要導線にしない。レッスン・管理人のページとフッターから案内する
+// - 初めての人が探す「SONARIAについて」「お問い合わせ」をヘッダーに出す
+// - 「ホーム」はロゴがトップへのリンクを兼ねるため外す（項目数を 9 のまま保ち、PC の横並びに収める）
+// - 管理人のレッスンは講師検索より優先度が高い（運営者の決定）ため、無料の柱（楽譜・講師）の直後に置く
 export const headerNav: readonly PageKey[] = [
-  "home",
   "scores",
   "teachers", // 2026-11-29 運営者の指示で追加（無料サービスの柱）
-  "bowing",
   "lessons",
+  "bowing",
   "recording",
   "performance",
-  "community",
   "profile",
+  "about",
+  "contact",
 ];
 
 // トップページのメインビジュアル（指示書 §3 の順序）。文言は dictionaries の hero.slides
 export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
   { key: "home", image: "home" },
   { key: "scores", image: "scores" },
-  { key: "bowing", image: "bowing" },
+  // 2026-12-03: 管理人のレッスンを有料サービスの先頭にする（運営者の決定）
   { key: "lessons", image: "lessons" },
+  { key: "bowing", image: "bowing" },
   { key: "recording", image: "recording" },
   { key: "performance", image: "performance" },
-  { key: "community", image: "community" },
+  // 「向山弦楽コミュニティ」は 2026-12-03 運営者の指示でメインビジュアルから外した（レッスン・管理人のページから案内）
   { key: "profile", image: "profile" },
 ];
 
@@ -76,12 +81,10 @@ export const footerNav: readonly PageKey[] = [
 ];
 
 // SNS。url が null のものはリンクにしない（クリックしても移動しない）
-// TODO: 正式な URL が決まったら設定する（https:// のみ）
-export type SocialKey = "x" | "instagram" | "youtube";
+// 2026-12-03 運営者の指示: X は @2108113。Instagram・YouTube は使わないので載せない
+export type SocialKey = "x";
 export const socialLinks: readonly { key: SocialKey; label: string; url: string | null }[] = [
-  { key: "x", label: "X", url: null },
-  { key: "instagram", label: "Instagram", url: null },
-  { key: "youtube", label: "YouTube", url: null },
+  { key: "x", label: "X @2108113", url: "https://x.com/2108113" },
 ];
 
 // 管理人の執筆・発信の場（管理人プロフィールのページだけで使う。CLAUDE.md: 個人を前面に出すのはプロフィールのみ）

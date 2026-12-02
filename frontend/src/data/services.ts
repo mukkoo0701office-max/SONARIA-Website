@@ -13,9 +13,10 @@ export type Service = {
   price: null | { amount: number; currency: "JPY" | "USD"; note?: string };
 };
 
+// 並び順: 2026-12-03 運営者の決定で、管理人のレッスンを先頭にする（有料サービスの中で最優先）
 export const services: readonly Service[] = [
-  { key: "bowing", page: "bowing", image: "bowing", price: null },
   { key: "lessons", page: "lessons", image: "lessons", price: null },
+  { key: "bowing", page: "bowing", image: "bowing", price: null },
   { key: "recording", page: "recording", image: "recording", price: null },
   { key: "performance", page: "performance", image: "performance", price: null },
 ];

@@ -115,6 +115,13 @@ export const en: Dictionary = {
     suggestOtherWorks: "Other works",
     suggestSubmit: "Search with these conditions",
   },
+  homeIntro: {
+    title: "Classical scores and music teachers, all in one place.",
+    lead: (n) => `${n} free scores, a directory of teachers from music universities, plus lessons and recording or performance requests. An independent, curated music platform.`,
+    jumpScores: "Find scores",
+    jumpTeachers: "Find a teacher",
+    jumpLessons: "Take lessons",
+  },
   homeTeacherSearch: {
     heading: "Find teachers",
     lead: "Find teachers who are current students or graduates of music universities, by instrument and area.",
@@ -128,6 +135,8 @@ export const en: Dictionary = {
     submit: "Search",
     detailLink: "More search options",
     freeNote: "Listing and searching for teachers are free. Lesson fees are not listed.",
+    noneYetHeading: "Teacher listings are coming soon",
+    noneYetBody: "We list current students and graduates of music universities one by one after the curator reviews each application. Once listings begin, you can search by instrument, area and lesson format.",
   },
   servicesPickup: {
     heading: "Pickup",
@@ -252,7 +261,17 @@ export const en: Dictionary = {
     sortOptions: { name: "Name", area: "Area" },
     viewProfile: "View profile",
     empty: "No teachers match these filters",
-    noneYet: "No teacher profiles are published yet. Registration will open soon.",
+    emptyHint: "Try fewer filters, or add “Online” as a lesson format.",
+    noneYet: "No teachers are listed yet. We are accepting teacher applications and will list teachers after review.",
+    lessonFallback: { text: "Want to start right away? SONARIA also offers violin lessons.", link: "See SONARIA lessons" },
+    howItWorks: {
+      heading: "How it works",
+      steps: [
+        "Filter by instrument, area and lesson format",
+        "Check the teacher’s SONARIA profile for background and coverage",
+        "Contact the teacher directly through their own website or social media (SONARIA does not act as an intermediary and charges no fees)",
+      ],
+    },
     demoNotice: "Preview only: fictional sample data for layout testing. These are not real teachers and are not shown on the production site.",
     rules: [
       "Listing and searching for teachers are free.",

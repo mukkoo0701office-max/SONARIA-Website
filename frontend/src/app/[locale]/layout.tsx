@@ -5,6 +5,7 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BackToTop from "@/components/layout/BackToTop";
 import SiteHeader from "@/components/layout/SiteHeader";
+import TranslationNotice from "@/components/layout/TranslationNotice";
 import { partialLocalePaths } from "@/lib/localeAvailability";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, localeConfig, locales } from "@/lib/i18n";
@@ -63,6 +64,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           {dict.common.skipToContent}
         </a>
         <SiteHeader locale={locale} partial={partial} />
+        <TranslationNotice locale={locale} />
         {/* 各ページが自分で幅を決める（トップは広め、検索ページは承認済みの 780px） */}
         <main id="main" className="flex-1">
           {children}
