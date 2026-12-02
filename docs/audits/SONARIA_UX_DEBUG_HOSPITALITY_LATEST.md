@@ -1,5 +1,24 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-02 12:23 JST）
+
+**新規の問題なし（確認可能なmainのコード・仕様に限る）。** 前回11:21のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と現在のmainを直接比較。GitHub compareは `identical`、追加0コミット、変更0ファイル。監査記録にある未解決項目は全件引き継ぎ、解消の推定はしない。
+
+### 優先5件（根拠・再現・影響・Claude向け指示・文面）
+1. **OPS-001｜最優先・継続／本番要検証**。対象：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：以前の監査に未反映の指摘。今回workflowを再読し、`workflow_dispatch`と`confirm=deploy`による手動反映を確認。本番適用状態は未確認。検証：Actions成功時のコミットと本番migration履歴を読み取りで照合、ステージングで生徒管理・予約を確認。影響：本番の管理操作が失敗する可能性。Claude指示：差分・デプロイ順を報告し、承認なしに本番変更しない。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」
+2. **OPS-002｜高・継続／本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：今回migrationを再読し、`submissions_kind_check`に`contact`追加を確認。フロント・Edge Function・DBの本番反映整合は未確認。検証：ステージングでWeb/DX相談を送信し受付番号・案件登録・管理通知を照合。影響：版不一致で相談が届かない可能性。Claude指示：非破壊の送信試験とデプロイ履歴照合、入力保持・二重送信テスト。改善前「送信に失敗した理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+3. **UX-007｜高・継続／コード確認**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx` ふりがな保存フォーム。根拠：今回再取得したコードでは`await repo!.lessons.setStudentKana(...)`後に成功表示・reload、局所busy/catchなし。検証：通信断・遅延時に保存・連打。影響：失敗の見落とし、重複操作。Claude指示：busy/disabled、try/catch/finally、role=alert、入力保持、成功時のみreload、通信断回帰テスト。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続／コード確認**。対象：`frontend/src/admin/views/TeachersView.tsx` の`act()`。根拠：今回再取得したコードは`await repo.setTeacherStatus`→reloadで局所busy/catchなし。検証：通信遮断して承認・公開操作、連打、審査メモ保持。影響：講師の公開状態の誤認。Claude指示：busy、エラー通知、メモ保持、成功時のみreload、失敗テスト。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続／コード確認**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx` の却下・アーカイブ・再有効化。根拠：今回再取得したコードで`setStudentStatus`直接await、局所busy/catchなし。検証：通信断・遅延・連打。影響：生徒状態の誤認。Claude指示：共通busy/catch、失敗表示、成功時のみreload、可逆操作に余計な確認を追加しない。改善前「失敗時の案内なし」→改善後「生徒の状態を変更できませんでした。もう一度お試しください。」
+
+### 仕様・UX・検証範囲
+- **確認済み**：main比較、`CLAUDE.md`、`StudentDetailView.tsx`（SHA `5a180bba`）、`TeachersView.tsx`（`ab64c01a`）、`ADMIN_UX_PLAN.md`（`12929851`）、`LESSON_BOOKING_DESIGN.md`（`40f4ab31`）、`supabase-deploy.yml`（`369bea2b`）、contact migration（`841e00bf`）、前回監査全文。
+- **コード上解消を維持**：BUS-001の問い合わせページへのフォーム追加。本番送信は未検証。UX-002のレッスン実施済み登録、領収書冪等性、予約照合の総当たり耐性、添付仕様、料金・納期・円/USD・6言語・通知・メール・Apple CalDAV・アクセシビリティは継続監視。仕様上、`ADMIN_UX_PLAN.md`は添付維持、`LESSON_BOOKING_DESIGN.md`はフルネーム＋電話中4桁照合と回数制限なしを明記。運営者の過去要望との相違は未承認のまま自動変更しない。
+- **未検証**：スマホ/PCの公開・プレビュー画面の実操作、本番Supabase、Stripe、メール、Appleカレンダー、テスト実行結果。コード上の危険と本番障害を区別する。
+- **保存範囲**：監査ブランチの本ファイルのみ。本体コード・main・他ファイル・本番・PRマージは変更しない。
+
+---
+
 ## 最新監査サマリー（2026-12-02 11:21 JST）
 
 **新規の問題なし（取得できたmainのコードと文書に限る）。** 前回10:23のHEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と現在のmainを直接比較し、identical／追加0コミット／変更0ファイルを確認。未解決課題は前回から全件引き継ぐ。変更履歴に新規差分はない。
