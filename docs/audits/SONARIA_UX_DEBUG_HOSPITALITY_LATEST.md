@@ -1,5 +1,24 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-02 17:14 JST）
+
+**新規の問題なし（取得可能なコード・文書の範囲）。** 前回16:16のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と最新mainを直接比較し、status=identical、追加コミット0、変更ファイル0を確認。CLAUDE.md（blob SHA `419efc25`）、関連コード、予約・管理仕様、問い合わせmigrationを再取得。新規・解消の判定は今回確認できた証拠に限定する。
+
+### 優先5件（新規0／継続5／解消0）
+
+1. **OPS-001｜最優先・継続／本番要検証**。対象：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：過去監査の未適用報告。本番migration履歴は未取得。検証：Actions成功デプロイのSHAと本番migration履歴を照合し、ステージングで管理操作。影響：未反映なら管理機能が失敗する可能性。Claude指示：差分・安全な適用順を報告し、承認なく本番更新しない。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」
+2. **OPS-002｜高・継続／本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`（SHA `841e00bf`）、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：SQLは`submissions_kind_check`へ`contact`を追加。フロント／Edge Function／DBの本番版は未照合。検証：ステージングで問い合わせ送信→受付番号・案件・通知を確認。影響：版不一致で受付不能の可能性。Claude指示：デプロイ版照合、通信失敗時の入力保持・連打防止・再試行テスト。改善前「送信失敗の理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+3. **UX-007｜高・継続／コード確認済み**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（SHA `5a180bba`、88行付近）。根拠：ふりがな保存で`await repo!.lessons.setStudentKana(...)`を直接実行、局所catch/busyなし。再現：通信断・遅延中に保存、連打（実操作未実施）。影響：保存失敗の見落とし。Claude指示：try/catch/finally、busy/disabled、role=alert、入力保持、成功時のみreload、通信断回帰テスト。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続／コード確認済み**。対象：`frontend/src/admin/views/TeachersView.tsx`（SHA `ab64c01a`、47行付近）。根拠：`setTeacherStatus`直接await、局所catch/busyなし。再現：通信断・遅延中の承認・公開変更を連打（実操作未実施）。影響：状態誤認・重複要求。Claude指示：共通busy、失敗表示、審査メモ保持、成功時のみreload、回帰テスト。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続／コード確認済み**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（121・208・210行付近）。根拠：却下・アーカイブ・再有効化は`setStudentStatus`直接awaitで局所catch/busy不足。再現：通信断・遅延中の状態変更と連打（実操作未実施）。影響：保存誤認・状態不一致。Claude指示：busy/catch、失敗表示、成功時のみreload、可逆操作に過剰な確認を増やさない。改善前「失敗時の案内なし」→改善後「生徒の状態を変更できませんでした。もう一度お試しください。」
+
+**仕様照合**：`CLAUDE.md`は各UIのloading/error/disabled、キーボード操作、コントラストを要求。`docs/lessons/LESSON_BOOKING_DESIGN.md`（SHA `40f4ab31`）はフルネーム＋電話中4桁を確定記載。部分一致希望とは相違。`docs/admin/ADMIN_UX_PLAN.md`（SHA `12929851`）は添付維持を記載し、撤廃希望と相違。いずれも独断で仕様変更しない。実施済み登録、領収書、予約照合の総当たり対策、料金・納期・通貨・多言語、通知・メール・Appleカレンダー、スマホ/PC導線、モーダル・フォーム・ウィジェット統一、アクセシビリティ、権利関連は下記未解決課題として継続監視。
+
+**検証範囲の限界**：GitHub Pages `https://mukkoo0701office-max.github.io/SONARIA-Website/` は今回も取得不可。公開・プレビュー実操作、スマホ/PC実機、本番Supabase・Stripe・メール・Appleカレンダー、テスト実行、最新Actions履歴は未検証。本番障害の発生を断定しない。監査ファイル以外・main・PR・本番環境を変更しない。
+
+---
+
+
 ## 最新監査サマリー（2026-12-02 16:16 JST）
 
 **新規の問題なし（取得可能なコード・文書の範囲）。** 前回15:22のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と最新mainをGitHub compareで直接比較し、status=identical、追加0コミット、変更0ファイルを確認。今回、CLAUDE.md、管理画面の生徒・講師コード、レッスン予約設計、管理UX計画、問い合わせmigrationを再取得。主要コードのblob SHAは前回監査の記録と一致。既存の問題を解消扱いにしない。
