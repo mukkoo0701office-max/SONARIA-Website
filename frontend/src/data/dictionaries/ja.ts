@@ -115,6 +115,13 @@ export const ja: Dictionary = {
     suggestOtherWorks: "その他の作品",
     suggestSubmit: "この条件で探す",
   },
+  homeIntro: {
+    title: "クラシック音楽の楽譜と講師を、ひとつの場所で。",
+    lead: (n) => `${n}作品の無料楽譜、音楽大学出身の講師検索、レッスンや録音・演奏のご依頼まで。管理人が監修する、中立的な音楽プラットフォームです。`,
+    jumpScores: "楽譜を探す",
+    jumpTeachers: "講師を探す",
+    jumpLessons: "レッスンを受ける",
+  },
   homeTeacherSearch: {
     heading: "講師を探す",
     lead: "音楽大学の在学生・卒業生の講師を、楽器や地域から探せます。",
@@ -128,6 +135,8 @@ export const ja: Dictionary = {
     submit: "この条件で探す",
     detailLink: "詳しい条件で探す",
     freeNote: "講師の登録・掲載・検索は無料です。レッスン料金は掲載していません。",
+    noneYetHeading: "講師の掲載は準備中です",
+    noneYetBody: "音楽大学の在学生・卒業生の講師を、管理人が確認したうえで順次掲載します。掲載が始まると、楽器・地域・レッスン形態から探せるようになります。",
   },
   servicesPickup: {
     heading: "ピックアップ",
@@ -252,7 +261,17 @@ export const ja: Dictionary = {
     sortOptions: { name: "名前", area: "地域" },
     viewProfile: "プロフィールを見る",
     empty: "条件に合う講師が見つかりませんでした",
-    noneYet: "現在、公開中の講師はいません。登録受付の開始まで、しばらくお待ちください。",
+    emptyHint: "条件を減らすか、レッスン形態に「オンライン」も加えると見つかりやすくなります。",
+    noneYet: "現在、公開中の講師はいません。講師の登録申請を受け付けており、管理人の確認後に順次掲載します。",
+    lessonFallback: { text: "すぐにレッスンを始めたい方は、SONARIAのヴァイオリンレッスンもご利用いただけます。", link: "SONARIAのレッスンを見る" },
+    howItWorks: {
+      heading: "講師の探し方",
+      steps: [
+        "楽器・地域・レッスン形態で絞り込む",
+        "SONARIA内のプロフィールで、経歴や対応範囲を確認する",
+        "講師の公式サイト・SNSから直接連絡する（SONARIAは仲介せず、手数料もかかりません）",
+      ],
+    },
     demoNotice: "プレビュー専用：表示確認のための架空データです。実在の講師ではなく、本番サイトには表示されません。",
     rules: [
       "講師の登録・掲載・検索はすべて無料です。",

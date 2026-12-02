@@ -17,6 +17,7 @@ export const it: Dictionary = {
     externalSite: "Sito esterno",
     backToHome: "Torna alla home",
     backToTop: "Torna su",
+    translationNotice: { text: "Questa pagina è stata tradotta dal giapponese con l’aiuto dell’IA. In caso di dubbio, fa fede la versione giapponese.", english: "English", japanese: "日本語" },
   },
   pages: {
     home: "Home",
@@ -114,6 +115,13 @@ export const it: Dictionary = {
     suggestOtherWorks: "Altre opere",
     suggestSubmit: "Cerca con questi criteri",
   },
+  homeIntro: {
+    title: "Spartiti classici e insegnanti di musica, in un unico posto.",
+    lead: (n) => `${n} spartiti gratuiti, un elenco di insegnanti formati in università di musica, oltre a lezioni, registrazioni ed esibizioni su richiesta. Una piattaforma musicale indipendente e curata.`,
+    jumpScores: "Trova spartiti",
+    jumpTeachers: "Trova un insegnante",
+    jumpLessons: "Prendi lezioni",
+  },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
     lead: "Trova insegnanti che studiano o si sono diplomati in un’università di musica, per strumento e zona.",
@@ -127,6 +135,8 @@ export const it: Dictionary = {
     submit: "Cerca",
     detailLink: "Altre opzioni di ricerca",
     freeNote: "Comparire nell’elenco e cercare insegnanti è gratuito. I prezzi delle lezioni non sono indicati.",
+    noneYetHeading: "L’elenco degli insegnanti arriverà presto",
+    noneYetBody: "Aggiungeremo gradualmente studenti e diplomati di università di musica, dopo la verifica del curatore. Potrai poi cercare per strumento, regione e modalità di lezione.",
   },
   servicesPickup: {
     heading: "In primo piano",
@@ -251,7 +261,17 @@ export const it: Dictionary = {
     sortOptions: { name: "Nome", area: "Zona" },
     viewProfile: "Vedi il profilo",
     empty: "Nessun insegnante corrisponde a questi filtri",
-    noneYet: "Non ci sono ancora profili di insegnanti pubblicati. Le iscrizioni apriranno presto.",
+    emptyHint: "Prova con meno filtri o aggiungi «Online» come modalità di lezione.",
+    noneYet: "Al momento non ci sono insegnanti pubblicati. Accettiamo già le candidature e le pubblicheremo man mano dopo la verifica.",
+    lessonFallback: { text: "Vuoi iniziare subito? SONARIA offre anche lezioni di violino.", link: "Vedi le lezioni SONARIA" },
+    howItWorks: {
+      heading: "Come funziona",
+      steps: [
+        "Filtra per strumento, regione e modalità di lezione",
+        "Consulta il profilo SONARIA dell’insegnante (percorso e zona servita)",
+        "Contatta l’insegnante direttamente tramite il suo sito o i suoi social (SONARIA non fa da intermediario e non applica commissioni)",
+      ],
+    },
     demoNotice: "Solo anteprima: dati di esempio fittizi per testare l’impaginazione. Non sono insegnanti reali e non vengono mostrati sul sito pubblico.",
     rules: [
       "Comparire nell’elenco e cercare insegnanti è gratuito.",

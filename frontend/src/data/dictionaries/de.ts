@@ -17,6 +17,7 @@ export const de: Dictionary = {
     externalSite: "Externe Website",
     backToHome: "Zur Startseite",
     backToTop: "Nach oben",
+    translationNotice: { text: "Diese Seite wurde mithilfe von KI aus dem Japanischen übersetzt. Im Zweifel ist die japanische Fassung maßgeblich.", english: "English", japanese: "日本語" },
   },
   pages: {
     home: "Start",
@@ -114,6 +115,13 @@ export const de: Dictionary = {
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
   },
+  homeIntro: {
+    title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
+    lead: (n) => `${n} kostenlose Noten, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage. Eine unabhängige, kuratierte Musikplattform.`,
+    jumpScores: "Noten finden",
+    jumpTeachers: "Lehrkraft finden",
+    jumpLessons: "Unterricht nehmen",
+  },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
     lead: "Finden Sie Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben – nach Instrument und Region.",
@@ -127,6 +135,8 @@ export const de: Dictionary = {
     submit: "Suchen",
     detailLink: "Weitere Suchoptionen",
     freeNote: "Eintrag und Suche sind kostenlos. Unterrichtsgebühren werden nicht angezeigt.",
+    noneYetHeading: "Das Lehrkräfteverzeichnis startet in Kürze",
+    noneYetBody: "Studierende und Absolventinnen und Absolventen von Musikhochschulen werden nach Prüfung durch den Kurator nach und nach aufgenommen. Danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
   servicesPickup: {
     heading: "Empfehlungen",
@@ -251,7 +261,17 @@ export const de: Dictionary = {
     sortOptions: { name: "Name", area: "Region" },
     viewProfile: "Profil ansehen",
     empty: "Keine Lehrkräfte entsprechen diesen Filtern",
-    noneYet: "Es sind noch keine Profile von Lehrkräften veröffentlicht. Die Registrierung öffnet bald.",
+    emptyHint: "Wählen Sie weniger Filter oder nehmen Sie „Online“ als Unterrichtsform hinzu.",
+    noneYet: "Derzeit sind noch keine Lehrkräfte eingetragen. Bewerbungen nehmen wir bereits entgegen; nach der Prüfung werden die Profile nach und nach veröffentlicht.",
+    lessonFallback: { text: "Möchten Sie sofort beginnen? SONARIA bietet auch Violinunterricht an.", link: "Zum Unterricht von SONARIA" },
+    howItWorks: {
+      heading: "So funktioniert es",
+      steps: [
+        "Nach Instrument, Region und Unterrichtsform filtern",
+        "Im SONARIA-Profil Werdegang und Einzugsgebiet prüfen",
+        "Die Lehrkraft direkt über ihre eigene Website oder sozialen Medien kontaktieren (SONARIA vermittelt nicht und erhebt keine Gebühren)",
+      ],
+    },
     demoNotice: "Nur Vorschau: fiktive Beispieldaten zum Testen des Layouts. Es handelt sich nicht um echte Lehrkräfte; sie werden auf der öffentlichen Website nicht angezeigt.",
     rules: [
       "Eintrag und Suche sind kostenlos.",

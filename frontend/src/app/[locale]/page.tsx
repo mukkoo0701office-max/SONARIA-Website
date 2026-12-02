@@ -3,6 +3,7 @@ import HeroCarousel from "@/components/home/HeroCarousel";
 import ServicePickup from "@/components/home/ServicePickup";
 import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
 import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
+import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
 import { composerLocales, publishedComposers, suggestComposerList, workSummaries, worksByComposer } from "@/data/scores/catalog";
 import { formations } from "@/data/works";
@@ -14,7 +15,8 @@ import { tr, localizedPath, type Locale } from "@/lib/i18n";
 type Props = { params: Promise<{ locale: string }> };
 
 // トップページ（トップページ改修指示書 v1.0）
-// 構成: メインビジュアル（8枚） → 楽譜を探す → 講師を探す → ピックアップ（有料サービス）。フッターは共通レイアウト
+// 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（有料サービス）。フッターは共通レイアウト
+// 2026-12-03: h1 を読み上げ専用から画面に見える見出しに変更（自動で切り替わるスライドだけでは、サイトが何かが固定されないため）
 export default async function HomePage({ params }: Props) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
@@ -38,21 +40,22 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={ld} />
-      <h1 className="sr-only">
-        {dict.meta.siteTitle} — {dict.meta.siteDescription}
-      </h1>
+      <Container width="wide" className="pt-6 lg:pt-10">
+        <HomeIntro locale={locale} scoreCount={workSummaries.length} scoresAnchor="#score-search" teachersAnchor="#teacher-search" />
+      </Container>
 
-      <Container width="wide" className="pt-4 lg:pt-6">
+      <Container width="wide" className="mt-6 lg:mt-8">
         <HeroCarousel locale={locale} />
       </Container>
 
-      <section aria-labelledby="score-search-heading" className="mt-14 lg:mt-20">
+      {/* id はトップの見出しにある入口リンクの飛び先。固定ヘッダーに隠れないよう scroll-mt を付ける */}
+      <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-28 lg:mt-20 xl:scroll-mt-40">
         <Container width="wide">
           <ScoreQuickSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} formations={formations.filter((f) => workSummaries.some((w) => w.formation === f))} />
         </Container>
       </section>
 
-      <section aria-labelledby="teacher-search-heading" className="mt-10 lg:mt-12">
+      <section id="teacher-search" aria-labelledby="teacher-search-heading" className="mt-10 scroll-mt-28 lg:mt-12 xl:scroll-mt-40">
         <Container width="wide">
           <TeacherQuickSearch locale={locale} />
         </Container>

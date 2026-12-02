@@ -17,6 +17,7 @@ export const es: Dictionary = {
     externalSite: "Sitio externo",
     backToHome: "Volver al inicio",
     backToTop: "Volver arriba",
+    translationNotice: { text: "Esta página se ha traducido del japonés con ayuda de IA. En caso de duda, prevalece la versión japonesa.", english: "English", japanese: "日本語" },
   },
   pages: {
     home: "Inicio",
@@ -114,6 +115,13 @@ export const es: Dictionary = {
     suggestOtherWorks: "Otras obras",
     suggestSubmit: "Buscar con estas condiciones",
   },
+  homeIntro: {
+    title: "Partituras clásicas y profesores de música, en un solo lugar.",
+    lead: (n) => `${n} partituras gratuitas, un directorio de profesores formados en universidades de música, además de clases, grabaciones y actuaciones por encargo. Una plataforma musical independiente y supervisada.`,
+    jumpScores: "Buscar partituras",
+    jumpTeachers: "Buscar profesor",
+    jumpLessons: "Tomar clases",
+  },
   homeTeacherSearch: {
     heading: "Buscar profesores",
     lead: "Encuentra profesores que estudian o se han graduado en universidades de música, por instrumento y zona.",
@@ -127,6 +135,8 @@ export const es: Dictionary = {
     submit: "Buscar",
     detailLink: "Más opciones de búsqueda",
     freeNote: "Aparecer en el directorio y buscar profesores es gratis. No se muestran los precios de las clases.",
+    noneYetHeading: "El directorio de profesores llegará pronto",
+    noneYetBody: "Iremos incorporando a estudiantes y titulados de universidades de música tras la revisión del curador. Después podrás buscar por instrumento, región y modalidad de clase.",
   },
   servicesPickup: {
     heading: "Destacados",
@@ -251,7 +261,17 @@ export const es: Dictionary = {
     sortOptions: { name: "Nombre", area: "Zona" },
     viewProfile: "Ver perfil",
     empty: "Ningún profesor coincide con estos filtros",
-    noneYet: "Todavía no hay perfiles de profesores publicados. El registro se abrirá pronto.",
+    emptyHint: "Prueba con menos filtros o añade «En línea» como modalidad de clase.",
+    noneYet: "Todavía no hay profesores publicados. Ya aceptamos solicitudes y los iremos publicando tras revisarlas.",
+    lessonFallback: { text: "¿Quieres empezar ya? SONARIA también ofrece clases de violín.", link: "Ver las clases de SONARIA" },
+    howItWorks: {
+      heading: "Cómo funciona",
+      steps: [
+        "Filtra por instrumento, región y modalidad de clase",
+        "Consulta el perfil del profesor en SONARIA (trayectoria y zona)",
+        "Contacta directamente con el profesor a través de su propia web o redes sociales (SONARIA no actúa como intermediario ni cobra comisiones)",
+      ],
+    },
     demoNotice: "Solo vista previa: datos ficticios de ejemplo para probar el diseño. No son profesores reales y no se muestran en el sitio público.",
     rules: [
       "Aparecer en el directorio y buscar profesores es gratis.",

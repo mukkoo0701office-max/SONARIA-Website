@@ -47,6 +47,8 @@ export type Dictionary = {
     externalSite: string;
     backToHome: string;
     backToTop: string;
+    // AI 翻訳で公開している言語（de・fr・es・it）だけに置く注記。ja・en は持たない（2026-12-03）
+    translationNotice?: { text: string; english: string; japanese: string };
   };
   // ページ名（ナビ・パンくず・フッターで共通）
   pages: Record<PageKey, string>;
@@ -115,6 +117,14 @@ export type Dictionary = {
     suggestOtherWorks: string; // 曲種を判定できない作品の見出し
     suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
   };
+  // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
+  homeIntro: {
+    title: string;
+    lead: (scoreCount: number) => string;
+    jumpScores: string;
+    jumpTeachers: string;
+    jumpLessons: string;
+  };
   homeTeacherSearch: {
     heading: string;
     lead: string;
@@ -128,6 +138,9 @@ export type Dictionary = {
     submit: string;
     detailLink: string;
     freeNote: string;
+    // 講師がまだ公開されていないときに、検索フォームの代わりに出す案内
+    noneYetHeading: string;
+    noneYetBody: string;
   };
   servicesPickup: {
     heading: string;
@@ -221,7 +234,12 @@ export type Dictionary = {
     sortOptions: { name: string; area: string };
     viewProfile: string;
     empty: string;
+    emptyHint: string;
     noneYet: string;
+    // 講師が見つからないとき・まだいないときの代わりの案内（管理人のレッスン。運営者の決定 2026-12-03）
+    lessonFallback: { text: string; link: string };
+    // 使い方（承認済み B案の導線: 検索 → 簡易プロフィール → 講師本人のサイト・SNS で直接連絡）
+    howItWorks: { heading: string; steps: readonly string[] };
     demoNotice: string;
     rules: readonly string[];
     travel: (minutes: number) => string;

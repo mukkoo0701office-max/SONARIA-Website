@@ -17,6 +17,7 @@ export const fr: Dictionary = {
     externalSite: "Site externe",
     backToHome: "Retour à l’accueil",
     backToTop: "Haut de page",
+    translationNotice: { text: "Cette page a été traduite du japonais à l’aide de l’IA. En cas de doute, la version japonaise fait foi.", english: "English", japanese: "日本語" },
   },
   pages: {
     home: "Accueil",
@@ -26,7 +27,7 @@ export const fr: Dictionary = {
     recording: "Enregistrement",
     performance: "Prestations",
     community: "Mukoyama Strings Community",
-    profile: "À propos du curateur",
+    profile: "À propos du responsable éditorial",
     teachers: "Trouver un professeur",
     teacherRegister: "Inscription des professeurs",
     about: "À propos de SONARIA",
@@ -51,7 +52,7 @@ export const fr: Dictionary = {
   },
   images: {
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
-    curatorPortrait: "Photo de Yuki Mukoyama, curateur du site",
+    curatorPortrait: "Photo de Yuki Mukoyama, responsable éditorial du site",
     communityHeader: "Logo du Mukouyama String Ensemble avec des volutes d’instruments à cordes et des vagues",
     homeCardScores: "Un archet de violon posé sur une partition sur du velours bleu",
     homeCardTeachers: "Un piano à queue et des violons au mur dans une salle de cours lumineuse",
@@ -72,7 +73,7 @@ export const fr: Dictionary = {
       recording: { title: "Enregistrement", catchCopy: "Des enregistrements qui révèlent le meilleur de votre musique.", cta: "En savoir plus" },
       performance: { title: "Prestations", catchCopy: "Musique live pour concerts, événements et cérémonies.", cta: "En savoir plus" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Jouez en ensemble avec d’autres musiciens à cordes.", cta: "En savoir plus" },
-      profile: { title: "À propos du curateur", catchCopy: "Découvrez le curateur qui supervise SONARIA.", cta: "En savoir plus" },
+      profile: { title: "À propos du responsable éditorial", catchCopy: "Découvrez le responsable éditorial qui supervise SONARIA.", cta: "En savoir plus" },
       teachers: { title: "Trouver un professeur", catchCopy: "", cta: "Trouver un professeur" },
       teacherRegister: { title: "Inscription des professeurs", catchCopy: "", cta: "Postuler" },
       about: { title: "À propos de SONARIA", catchCopy: "", cta: "En savoir plus" },
@@ -114,6 +115,13 @@ export const fr: Dictionary = {
     suggestOtherWorks: "Autres œuvres",
     suggestSubmit: "Rechercher avec ces critères",
   },
+  homeIntro: {
+    title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
+    lead: (n) => `${n} partitions gratuites, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande. Une plateforme musicale indépendante et supervisée.`,
+    jumpScores: "Trouver des partitions",
+    jumpTeachers: "Trouver un professeur",
+    jumpLessons: "Prendre des cours",
+  },
   homeTeacherSearch: {
     heading: "Trouver un professeur",
     lead: "Trouvez des professeurs étudiants ou diplômés d’universités de musique, par instrument et par région.",
@@ -127,6 +135,8 @@ export const fr: Dictionary = {
     submit: "Rechercher",
     detailLink: "Plus d’options de recherche",
     freeNote: "L’inscription et la recherche sont gratuites. Les tarifs des cours ne sont pas affichés.",
+    noneYetHeading: "L’annuaire des professeurs arrive bientôt",
+    noneYetBody: "Nous référençons progressivement des étudiants et diplômés d’universités de musique, après examen par le responsable éditorial. Vous pourrez ensuite chercher par instrument, région et format de cours.",
   },
   servicesPickup: {
     heading: "À découvrir",
@@ -251,7 +261,17 @@ export const fr: Dictionary = {
     sortOptions: { name: "Nom", area: "Région" },
     viewProfile: "Voir le profil",
     empty: "Aucun professeur ne correspond à ces filtres",
-    noneYet: "Aucun profil de professeur n’est encore publié. Les inscriptions ouvriront bientôt.",
+    emptyHint: "Essayez avec moins de filtres, ou ajoutez « En ligne » comme format de cours.",
+    noneYet: "Aucun professeur n’est encore référencé. Les candidatures sont ouvertes ; les professeurs seront ajoutés au fur et à mesure après examen.",
+    lessonFallback: { text: "Vous souhaitez commencer tout de suite ? SONARIA propose aussi des cours de violon.", link: "Voir les cours SONARIA" },
+    howItWorks: {
+      heading: "Comment ça marche",
+      steps: [
+        "Filtrez par instrument, région et format de cours",
+        "Consultez le profil SONARIA du professeur (parcours, zone couverte)",
+        "Contactez le professeur directement via son propre site ou ses réseaux sociaux (SONARIA ne sert pas d’intermédiaire et ne prend aucune commission)",
+      ],
+    },
     demoNotice: "Aperçu uniquement : données fictives pour tester la mise en page. Il ne s’agit pas de vrais professeurs, et elles ne sont pas affichées sur le site public.",
     rules: [
       "L’inscription et la recherche sont gratuites.",
@@ -372,7 +392,7 @@ export const fr: Dictionary = {
           paragraphs: ["Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
         },
         { heading: "Cours d’essai", paragraphs: ["Des cours d’essai sont proposés. Inscrivez-vous via la page de contact."] },
-        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le curateur de SONARIA)."] },
+        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de SONARIA)."] },
       ],
       footnote: "Les nouveaux élèves demandent un cours d’essai via le formulaire de commande ; les élèves réguliers s’inscrivent puis réservent via le formulaire de réservation. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
     },
@@ -423,7 +443,7 @@ export const fr: Dictionary = {
         { heading: "Lieux de répétition", paragraphs: ["Centres communautaires de Kawasaki (comme Takatsu et Tama Shimin-kan)."] },
         { heading: "Instruments", paragraphs: ["Violon, alto, violoncelle et contrebasse. Débutants et musiciens qui reprennent l’instrument sont les bienvenus."] },
         { heading: "Rejoindre l’ensemble", paragraphs: ["L’adhésion se fait actuellement sur recommandation d’un membre. Consultez le site officiel pour les cotisations et les détails."] },
-        { heading: "Organisation", paragraphs: ["Organisé par le curateur de SONARIA."] },
+        { heading: "Organisation", paragraphs: ["Organisé par le responsable éditorial de SONARIA."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
@@ -525,8 +545,8 @@ export const fr: Dictionary = {
       footnote: "Établie le 29 novembre 2026. Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
     },
     profile: {
-      title: "À propos du curateur",
-      lead: "Profil du curateur qui supervise SONARIA.",
+      title: "À propos du responsable éditorial",
+      lead: "Profil du responsable éditorial qui supervise SONARIA.",
       sections: [
         {
           heading: "Yuki Mukoyama",
@@ -546,7 +566,7 @@ export const fr: Dictionary = {
         { heading: "Affiliations", items: ["Membre de Tokyo Geidai Strings (TGS)", "Créateur, Librast Inc."] },
         {
           heading: "Rôle au sein de SONARIA",
-          paragraphs: ["Supervise SONARIA en tant que curateur. SONARIA n’est pas un site de promotion personnelle : il est géré comme une plateforme musicale neutre consacrée aux œuvres, aux partitions, aux professeurs et aux communautés."],
+          paragraphs: ["Supervise SONARIA en tant que responsable éditorial. SONARIA n’est pas un site de promotion personnelle : il est géré comme une plateforme musicale neutre consacrée aux œuvres, aux partitions, aux professeurs et aux communautés."],
         },
       ],
     },
@@ -566,7 +586,7 @@ export const fr: Dictionary = {
   contentCta: {
     trial: "Demander un cours d’essai",
     contact: "Contact",
-    profile: "À propos du curateur",
+    profile: "À propos du responsable éditorial",
     teachers: "Trouver un professeur (gratuit)",
     apply: "Calculer le prix et faire une demande",
   },
@@ -661,7 +681,7 @@ export const fr: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Vous souhaitez figurer dans l’annuaire des professeurs ?",
-      body: "Les étudiants et diplômés d’universités de musique peuvent demander gratuitement à y figurer. Le curateur du site examine chaque candidature ; seuls les professeurs validés sont référencés.",
+      body: "Les étudiants et diplômés d’universités de musique peuvent demander gratuitement à y figurer. Le responsable éditorial du site examine chaque candidature ; seuls les professeurs validés sont référencés.",
       button: "S’inscrire comme professeur (gratuit)",
     },
     pageTitle: "Inscription des professeurs",
@@ -669,7 +689,7 @@ export const fr: Dictionary = {
     stepsHeading: "Fonctionnement",
     steps: [
       "Postulez à l’aide de ce formulaire",
-      "Le curateur du site examine votre candidature (nous pouvons vous demander par e-mail un justificatif d’inscription ou de diplôme)",
+      "Le responsable éditorial du site examine votre candidature (nous pouvons vous demander par e-mail un justificatif d’inscription ou de diplôme)",
       "Seuls les professeurs validés apparaissent dans la recherche et les profils résumés",
     ],
     rulesHeading: "À noter",
@@ -726,9 +746,9 @@ export const fr: Dictionary = {
     publish: "J’accepte que le « Profil public » ci-dessus soit publié sur SONARIA après validation",
     review: "Vérifier votre candidature",
     submit: "Envoyer la candidature",
-    note: "L’envoi de ce formulaire ne vous inscrit pas encore dans l’annuaire. Le curateur du site examine chaque candidature ; seuls les professeurs validés sont référencés.",
+    note: "L’envoi de ce formulaire ne vous inscrit pas encore dans l’annuaire. Le responsable éditorial du site examine chaque candidature ; seuls les professeurs validés sont référencés.",
     confirm: { heading: "Veuillez vérifier", lead: "Vérifiez les informations, puis cliquez sur « Envoyer la candidature »." },
-    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Le curateur du site va l’examiner et vous contactera à l’adresse e-mail indiquée. Vous ne serez pas référencé avant validation." },
+    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Le responsable éditorial du site va l’examiner et vous contactera à l’adresse e-mail indiquée. Vous ne serez pas référencé avant validation." },
     errors: {
       displayName: "Veuillez saisir un nom affiché",
       nameKana: "Veuillez saisir votre nom en kana",

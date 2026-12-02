@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import TeacherHowItWorks from "@/components/teachers/TeacherHowItWorks";
 import TeacherRegisterCta from "@/components/teachers/TeacherRegisterCta";
 import { useEffect, useMemo, useState } from "react";
 import TeacherCard from "@/components/teachers/TeacherCard";
@@ -119,6 +121,9 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         <TeacherRegisterCta locale={locale} compact />
       </div>
 
+      {/* 2026-12-03: 使い方（検索 → 簡易プロフィール → 講師本人へ直接連絡）を検索の前に示す */}
+      {teachers.length > 0 && <TeacherHowItWorks locale={locale} />}
+
       {showsDemoTeachers && (
         <p role="note" className="mb-4 rounded-button border border-dashed border-gold bg-card p-3 text-[13px] leading-relaxed">
           {t.demoNotice}
@@ -233,10 +238,33 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
             profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`}
           />
         ))}
+        {/* 2026-12-03: 0 件のときに「次に何をすればよいか」を示す（条件を緩める・管理人のレッスン） */}
         {teachers.length === 0 ? (
-          <p className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">{t.noneYet}</p>
+          <div className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">
+            <p>{t.noneYet}</p>
+            <p className="mt-2">
+              {t.lessonFallback.text}{" "}
+              <Link href={localizedPath(locale, pagePaths.lessons)} className="font-semibold text-navy underline">
+                {t.lessonFallback.link}
+              </Link>
+            </p>
+          </div>
         ) : (
-          results.length === 0 && <p className="my-6 text-muted">{t.empty}</p>
+          results.length === 0 && (
+            <div role="status" className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">
+              <p className="text-[15px] font-bold">{t.empty}</p>
+              <p className="mt-2 text-muted">{t.emptyHint}</p>
+              <button type="button" onClick={() => setFilters(initialTeacherFilters)} className="mt-3 rounded-button border border-navy bg-card px-4 py-2 font-semibold text-navy hover:bg-subtle">
+                {t.reset}
+              </button>
+              <p className="mt-4">
+                {t.lessonFallback.text}{" "}
+                <Link href={localizedPath(locale, pagePaths.lessons)} className="font-semibold text-navy underline">
+                  {t.lessonFallback.link}
+                </Link>
+              </p>
+            </div>
+          )
         )}
       </section>
 
