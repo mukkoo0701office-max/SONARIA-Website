@@ -1,5 +1,24 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-02 11:21 JST）
+
+**新規の問題なし（取得できたmainのコードと文書に限る）。** 前回10:23のHEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と現在のmainを直接比較し、identical／追加0コミット／変更0ファイルを確認。未解決課題は前回から全件引き継ぐ。変更履歴に新規差分はない。
+
+### 優先5件（確認・推測・再現・影響・Claude指示）
+1. **OPS-001｜最優先・継続／本番要検証**。対象：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：以前の監査でmigration未反映の指摘。workflowは手動起動式（コード確認済み）だが現在の本番適用状態は未確認。再現・検証：Actionsの成功デプロイSHAと本番migration履歴を読み取りで照合し、ステージングで生徒管理・予約の保存を試す。影響：管理操作が失敗する可能性。Claude指示：本番変更をせず適用差分を列挙し、承認が必要なデプロイ計画を提示。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」（文面提案）。
+2. **OPS-002｜高・継続／本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：問い合わせページは`ContactForm`を描画（コード確認済み）。新しいcontact種別のDB・Edge Function適用状況は未確認。再現：ステージングでWeb/DX→問い合わせ送信→受付番号と管理案件の整合を検証。影響：本番の版不一致時に相談受付が失敗する可能性。Claude指示：フロント・Edge Function・DBのリリース版を照合、送信失敗時の入力保持と冪等性をテスト。改善前「送信に失敗した理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+3. **UX-007｜高・継続／コード確認**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx` 88行。根拠：ふりがな保存が`await setStudentKana`の直接呼び出しで、局所的busy/catchなし。再現：通信遮断して保存、遅延時に連打（実機未実施）。影響：保存失敗を認識しづらい。Claude指示：busy/disabled、try/catch/finally、role=alert、入力保持、成功時のみreload、通信断テスト。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続／コード確認**。対象：`frontend/src/admin/views/TeachersView.tsx` 47行。根拠：`act()`で`await setTeacherStatus`後にreload、局所的busy/catchなし。再現：通信遮断・遅延中に承認/公開操作（実機未実施）。影響：公開状態誤認・重複操作の恐れ。Claude指示：共通busyと失敗表示、入力メモ保持、成功時のみreload、回帰テスト。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続／コード確認**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx` 121・208・210行付近。根拠：生徒の却下・アーカイブ・再有効化が`setStudentStatus`直接awaitで、局所的busy/catchなし。再現：通信断・連打時の操作を検証（実機未実施）。影響：生徒状態の誤認。Claude指示：共通busy/catch、成功時のみreload、可逆操作に不要な確認を増やさない。改善前「失敗時の案内なし」→改善後「生徒の状態を変更できませんでした。もう一度お試しください。」
+
+**コード上解消維持**：BUS-001は`contact/page.tsx`の`ContactForm`描画を再確認。本番送信の成功は未確認。UX-002（レッスン実施済み操作）、領収書、予約照合の総当たり耐性、添付仕様の矛盾、円/USD・納期・6言語・メール通知・Apple CalDAV・アクセシビリティは引き続き監視。仕様書`ADMIN_UX_PLAN.md`は添付維持、`LESSON_BOOKING_DESIGN.md`はフルネーム＋電話中4桁を規定しており、過去の希望との不一致を勝手に変更しない。
+
+**取得・限界**：mainの比較、`CLAUDE.md`（SHA `419efc25`）、`StudentDetailView.tsx`（`5a180bba`）、`TeachersView.tsx`（`ab64c01a`）、`contact/page.tsx`（`b2626c28`）、`ADMIN_UX_PLAN.md`（`12929851`）、`LESSON_BOOKING_DESIGN.md`（`40f4ab31`）、`supabase-deploy.yml`（`369bea2b`）を確認。公開GitHub Pages日本語トップは閲覧不可。スマホ/PC実操作、本番Supabase、Stripe、メール、Appleカレンダーは未検証。確認できない事象を本番障害と断定しない。
+
+**変更範囲**：監査用ブランチの本ファイルだけを上書き。main、本体コード、他ファイル、PRマージ、本番環境には触れない。
+
+---
+
 ## 最新監査サマリー（2026-12-02 10:23 JST）
 
 - **新規の問題なし（確認可能なmainコード・文書の範囲）**。前回09:15のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と現在のmainを直接比較し、`status=identical`、追加0コミット、変更0ファイルを確認。既存未解決課題を全件引き継ぐ。
