@@ -1,5 +1,24 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-02 18:19 JST）
+
+**新規の問題なし（取得可能なコード・仕様の範囲）。** 前回17:14のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と今回のmainはGitHub compareで `identical`、追加コミット0・変更ファイル0。main refも同SHA。CLAUDE.md、管理画面2ファイル、レッスン予約仕様、管理UX計画、問い合わせmigration、Supabaseデプロイworkflowを再取得し、既存の問題が残ることを確認した。新規0／継続5／解消0。以下の再現はコードから導いた試験手順であり、本番での障害発生を意味しない。
+
+### 優先5件（根拠・再現手順・影響・Claude向け指示・文面）
+
+1. **OPS-001｜最優先・継続・本番要検証**。対象：`docs/audits/PHASE0_AUDIT_20261201.md`、`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`（今回確認SHA `369bea2b`）。根拠：過去監査のmigration未反映記録と、workflowが `workflow_dispatch` 手動実行であること。本番の適用履歴は取得できていない。再現・検証：成功したActions実行時のSHAと本番migration履歴を照合し、ステージングで管理操作を試す。影響：未反映なら管理操作が失敗する可能性。Claude指示：適用差分と安全な実施順を文書化し、承認なく本番適用しない。改善前「保存できない理由が分からない」→改善後「現在この操作を完了できません。管理者にお問い合わせください。」
+2. **OPS-002｜高・継続・本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`（今回SHA `841e00bf`）、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：migrationは `submissions_kind_check` に `contact` を追加するが、DB・Edge Function・公開フロントの本番版の一致は未確認。再現・検証：ステージングから一般問い合わせを送信し受付番号、案件表示、通知を確認。影響：版不一致で受付不能の可能性。Claude指示：デプロイ版照合、入力保持、送信中無効化、二重送信・通信断テスト。改善前「送信失敗の理由が分からない」→改善後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+3. **UX-007｜高・継続・コード確認済み**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（今回SHA `5a180bba`、ふりがなフォーム）。根拠：`await repo!.lessons.setStudentKana(...)` に局所catch・処理中制御がない。再現：通信遮断・遅延下で保存・連打（未実施）。影響：保存失敗の見落としと重複要求。Claude指示：try/catch/finally、busy/disabled、role=alert、入力保持、成功時だけreload、通信断回帰テスト。改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+4. **UX-006｜高・継続・コード確認済み**。対象：`frontend/src/admin/views/TeachersView.tsx`（今回SHA `ab64c01a`、`act()`）。根拠：`await repo.setTeacherStatus(...)` に局所catch・busyがなく、承認・公開ボタンも処理中無効化されない。再現：通信遮断・遅延下で状態変更・連打（未実施）。影響：公開状態誤認・重複要求。Claude指示：共通busy、失敗通知、審査メモ保持、成功時だけreload、回帰テスト。改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+5. **UX-001｜高・継続・コード確認済み**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（却下・アーカイブ・再有効化）。根拠：`setStudentStatus` の直接awaitで局所catch・busy不足。再現：通信断・遅延中の状態変更・連打（未実施）。影響：状態変更誤認。Claude指示：busy/catch、失敗通知、成功時だけreload、可逆操作の確認を過剰に増やさない。改善前「失敗時の案内なし」→改善後「生徒の状態を変更できませんでした。もう一度お試しください。」
+
+**仕様・UX監視**：`CLAUDE.md`（SHA `419efc25`）のloading/error/disabled、アクセシビリティ・コントラスト基準を再確認。`docs/lessons/LESSON_BOOKING_DESIGN.md`（SHA `40f4ab31`）はフルネーム＋電話中4桁・失敗回数制限なしと記載。部分一致の希望・総当たり耐性との相違を継続監視。`docs/admin/ADMIN_UX_PLAN.md`（SHA `12929851`）は添付維持を記載し、撤廃希望と相違。運営者承認なく変更しない。実施済み登録、領収書冪等性、料金・納期・通貨・多言語、通知・メール・Appleカレンダー、公開導線、モーダル・ウィジェット統一、キーボード操作は前回の未解決一覧を維持。BUS-001のコード上解消判定も維持（本番未検証）。
+
+**未検証**：公開・プレビュー画面のスマホ/PC実操作、本番Supabase、Stripe、メール、Appleカレンダー、テスト実行、最新Actions履歴。推測を本番障害と断定しない。監査文書以外・main・本番・PRは変更しない。
+
+---
+
+
 ## 最新監査サマリー（2026-12-02 17:14 JST）
 
 **新規の問題なし（取得可能なコード・文書の範囲）。** 前回16:16のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と最新mainを直接比較し、status=identical、追加コミット0、変更ファイル0を確認。CLAUDE.md（blob SHA `419efc25`）、関連コード、予約・管理仕様、問い合わせmigrationを再取得。新規・解消の判定は今回確認できた証拠に限定する。
