@@ -1,5 +1,20 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-02 09:15 JST）
+
+- **新規の問題なし（取得可能なコード・文書の範囲）**。前回08:23のmain HEAD `fcfd6b804c1bb95334cef748e81a05163a143ba4` と最新mainを直接比較：**ahead 0／変更ファイル0**。前回の監査ファイルをSHA `c4a8b849566f04dad9bcd8e1d6b161d7fff0e046` で取得し、未解決課題をすべて引き継いだ。
+- **確認済み**：`CLAUDE.md` SHA `419efc25`、`ADMIN_UX_PLAN.md` SHA `12929851`、`LESSON_BOOKING_DESIGN.md` SHA `40f4ab31` は前回記録と一致。`StudentDetailView.tsx` SHA `5a180bba`、`TeachersView.tsx` SHA `ab64c01a`、`contact/page.tsx` SHA `b2626c28`、`20261201000024_simple_manage.sql` SHA `dc8d322f` を再取得。
+- **上位5件（未解決）**：① OPS-001（最優先・継続・本番要検証：既存migration）② OPS-002（高・継続・本番要検証：contact migration/Edge Function）③ UX-007（高・継続・コード確認：ふりがな保存）④ UX-006（高・継続・コード確認：講師承認・公開）⑤ UX-001（高・継続・コード確認：生徒状態変更）。対象・根拠・再現/検証・影響・Claude指示・改善前後の文面は以下の既存各節を引き継ぐ。
+- **追加の直接コード確認**：`StudentDetailView.tsx` のふりがなフォームは `await repo!.lessons.setStudentKana(...)` の後に成功通知・reloadするが、busy/catchなし。`TeachersView.tsx` の `act()` は `await repo.setTeacherStatus(...)` → reloadでbusy/catchなし。通信断・遅延時に失敗表示と二重操作防止がない（コード上の事実）。実機再現は未実施。
+- **改善文面（継続）**：ふりがな保存：改善前「失敗時の案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」講師変更：改善前「失敗時の案内なし」→改善後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」生徒状態変更：改善前「失敗時の案内なし」→改善後「変更できませんでした。もう一度お試しください。」
+- **Claude向け共通修正指示**：既存共通UIでbusy/disabled、try/catch/finally、role=alert、入力保持、成功時のみ再取得、通信断・遅延・連打のテストを追加。OPS-001/002は本番の適用状況とActions成功SHAを照合してから判断し、無断デプロイしない。
+- **解消維持**：BUS-001は`contact/page.tsx`で`ContactForm`を描画するためコード上解消。ただし本番送信は未確認。UX-002（実施済み）、領収書冪等性、予約認証、添付仕様、料金・納期・円/USD・多言語・通知・メール・Apple CalDAV・アクセシビリティは継続監視。
+- **未検証**：GitHub Pages `https://mukkoo0701office-max.github.io/SONARIA-Website/ja/` は閲覧ツールで取得不可。スマホ/PC実操作、本番Supabase migration、Stripe、メール、Appleカレンダー、実際の通知動作は未確認。推測を本番不具合と断定しない。
+- **変更範囲**：監査用ブランチの本ファイルのみ。main・本体コード・PRマージ・本番環境は変更しない。
+
+---
+
+
  > 監査日時：2026-12-02 08:23 JST
 > 対象：最新 `main`、`CLAUDE.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/audits/PHASE0_AUDIT_20261201.md`、関連実装
  > 差分：前回07:15のmain HEAD `fcfd6b804c1b` と現mainは同一（直接compareで0コミット）。新規の問題なし。BUS-001コード上解消維持、OPS-002は本番要検証。
