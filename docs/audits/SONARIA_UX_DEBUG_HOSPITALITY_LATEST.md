@@ -1,5 +1,27 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-03 20:16 JST）
+
+**新規の問題なし（今回の静的コード確認範囲）。新規0／継続5／解消0。** 前回19:20のmain `d3cdf52ba0422668475ab87e20cf9b4ce3430ec9` から **2コミット・25ファイル変更**。最新main `f3fbea436c67445dbd0ecf76609bbffdf160c0a3`。GitHub compareで差分確認。前回の「変更なし」と異なり、Web・AI事業とHTMLテンプレート体験版の実装が追加された。主な差分：`docs/decisions/0006-web-templates-20261203.md`、`frontend/src/app/[locale]/business/web/templates/page.tsx`、`frontend/src/data/webTemplates.ts`、`templates/core/template.js`、`templates/build.mjs`、`frontend/scripts/postbuild.mjs`、`frontend/tests/webTemplates.test.mjs`、CI。今回の確認で、販売フラグ`false`、体験版の`noindex`生成、デモの送信非実施、CIの生成物検査をコード上確認。ただし実際のCI実行成功、公開・プレビューの描画、各端末の操作は未確認。新機能を「本番稼働済み」とは判定しない。
+
+### 重要度上位5件（根拠・再現・影響・Claude向け修正指示・文面）
+
+1. **UX-008｜高・継続／コード確認済み・実機未検証**。対象：`frontend/src/components/home/TeacherQuickSearch.tsx`（blob `7ea70168`）、`frontend/src/components/teachers/TeacherSearch.tsx`（blob `88c19744`）。根拠：トップは掲載講師0人で準備中表示、専用ページは0人でも検索操作を表示。今回のmain差分に両ファイルなし。再現：公開講師0人の状態でトップと専用ページをスマホ/PCで比較（未実施）。影響：結果0件が確定している無駄操作。Claude指示：0人時は共通空状態＋講師登録・SONARIAレッスンへの導線に統一。1人以上の検索・URLクエリ・キーボード操作を保持し、0/1/複数件で回帰テスト。文面：前「検索条件と0件結果」→後「現在、掲載講師を準備しています。講師登録をご希望の方はこちら。レッスンをお探しの方はSONARIAのレッスンもご覧ください。」
+2. **OPS-001｜最優先・継続／本番要検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`、`docs/audits/PHASE0_AUDIT_20261201.md`。根拠：以前確認した手動`workflow_dispatch`と、本番migration適用履歴未照合。今回のmain差分に対象なし。再現：Actions成功履歴と本番migration履歴を照合、ステージングで管理操作（未実施）。影響：未適用なら管理操作が失敗する可能性。Claude指示：適用状態を証跡で分類し、反映順・ロールバック案を提示。本番無断変更禁止。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。管理者にお問い合わせください。」
+3. **OPS-002｜高・継続／本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：DBのcontact種別追加に対し本番DB・Edge Function・公開フロントの版整合未確認。今回のmain差分に対象なし。再現：ステージング送信で受付番号・案件・通知を照合（未実施）。影響：版不一致なら受付不能の可能性。Claude指示：版照合、送信中無効化、入力保持、二重送信・通信断テスト。文面：前「送信失敗時の案内なし」→後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+4. **UX-007｜高・継続／コード確認済み・実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（blob `5a180bba`）。根拠：`setStudentKana`直接awaitで局所catch・busy制御なし。今回もコードを再取得し同じ処理を確認。再現：通信断・高遅延中に保存を連打（未実施）。影響：保存失敗の見落とし・重複要求。Claude指示：try/catch/finally、busy/disabled、role=alert、入力保持、成功時のみreload、通信断テスト。文面：前「失敗時の案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+5. **UX-006｜高・継続／コード確認済み・実機未検証**。対象：`frontend/src/admin/views/TeachersView.tsx`（blob `ab64c01a`）。根拠：`setTeacherStatus`直接await、局所catch・busy制御なし。今回もコードを再取得し同じ処理を確認。再現：通信断・高遅延中に承認・公開変更を連打（未実施）。影響：状態誤認・重複要求。Claude指示：処理中無効化、失敗通知、審査メモ保持、成功時のみreload、状態遷移テスト。文面：前「失敗時の案内なし」→後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+
+**今回の追加変更に対する注意（新規障害の断定ではない）**：`templates/core/template.js` の体験版フォームは「送信完了（デモ）」表示で実送信しない設計、正式版は送信先未設定で送信不能。配布商品化時は正式版の接続設定・エラー処理・個人情報保護・決済の別途検証が必要。`frontend/tests/webTemplates.test.mjs`は静的構造・生成結果を確認するが、スマホ実操作・フォーム操作のE2E・視覚回帰の成功は確認していない。公開前に日英2言語、3デザイン×5ページ、幅320/375/768/1440px、キーボード・フォーカス・フォーム・カート・予約・noindex・外部通信を検証。今回の新規仕様`0006`ではWeb・AI事業のテンプレート販売準備を認めつつ、販売開始は明示的に禁止しているため、過去の「Web/DXは紹介のみ」方針からの**承認済み仕様変更**として扱い、矛盾と誤認しない。
+
+**枠外継続**：UX-001（生徒の状態変更の例外処理）。仕様差：`docs/lessons/LESSON_BOOKING_DESIGN.md`のフルネーム照合と部分一致希望（本人誤認・総当たり対策が必要）、`docs/admin/ADMIN_UX_PLAN.md`の添付維持と撤廃希望。料金・納期・円/USD・多言語・通知・メール・Apple CalDAV・アクセシビリティ・セキュリティ・テスト不足は継続監視。確定仕様を独断変更しない。
+
+**未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、本番Supabase・Stripe・メール・Appleカレンダー、Actions実行履歴、ビルド・テスト実行。再現手順は検証計画であり本番障害の断定ではない。本体コード・main・本番環境・PR状態は変更しない。
+
+---
+
+# SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
+
 ## 最新監査サマリー（2026-12-03 19:20 JST）
 
 **新規の問題なし（静的コード・仕様の確認範囲）。新規0／継続5／解消0。** 前回18:21のmain `d3cdf52ba0422668475ab87e20cf9b4ce3430ec9` と最新mainをGitHub compareで比較し、`identical`（追加コミット0、変更ファイル0）。`CLAUDE.md`、講師検索2コンポーネント、生徒・講師管理コード、予約・管理UX仕様、問い合わせmigration、Supabaseデプロイworkflowを再取得。対象blob SHAは前回記録と一致。GitHub compareはidentical。公開・プレビュー画面は実操作未検証。以下の再現手順は未実施の検証計画であり、本番障害を断定しない。
