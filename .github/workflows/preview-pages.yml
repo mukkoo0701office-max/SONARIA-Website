@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "frontend/**"
+      - "templates/**"
       - ".github/workflows/preview-pages.yml"
   workflow_dispatch:
 

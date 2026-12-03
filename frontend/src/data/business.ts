@@ -39,8 +39,9 @@ export type BusinessProduct = {
 };
 
 // 運営者の決定（2026-12-01）: 3 商品とも「開発中」。シフト希望管理は飲食店に限定しない
+// 2026-12-03（docs/decisions/0006）: ホームページテンプレートは体験版を公開したので「テスト中」。販売はまだしない
 export const businessProducts: readonly BusinessProduct[] = [
-  { id: "homepage-template", unit: "web", status: "development" },
+  { id: "homepage-template", unit: "web", status: "testing" },
   { id: "booking", unit: "web", status: "development" },
   { id: "shift-requests", unit: "dx", status: "development" },
 ];
@@ -73,7 +74,15 @@ type BusinessCopy = {
     dx: { heading: string; body: string; link: string };
     notice: string;
   };
-  web: { title: string; lead: string; achievementsHeading: string; achievements: readonly { name: string; body: string }[] };
+  web: {
+    title: string;
+    lead: string;
+    // Web・AI 事業の 3 本柱（docs/decisions/0006）。A のテンプレートだけ販売ページ（体験版）へ進める。B・C は紹介とご相談だけ
+    servicesHeading: string;
+    services: readonly { id: "templates" | "ai" | "custom"; name: string; body: string; link: string | null }[];
+    achievementsHeading: string;
+    achievements: readonly { name: string; body: string }[];
+  };
   dx: { title: string; lead: string };
 };
 
@@ -118,20 +127,26 @@ const ja: BusinessCopy = {
       link: "SONARIA のトップへ",
     },
     web: {
-      heading: "Web 事業",
-      body: "小規模事業者向けのホームページと予約システムを開発しています。",
-      link: "Web 事業について",
+      heading: "Web・AI 事業",
+      body: "音楽家向けのホームページテンプレート、AI の活用支援、オーダーメイドの Web 制作を準備しています。",
+      link: "Web・AI 事業について",
     },
     dx: {
       heading: "業務DX 事業",
       body: "シフトの希望集めなど、日々の事務を仕組みにする商品を開発しています。",
       link: "業務DX 事業について",
     },
-    notice: "Web 事業・業務DX 事業の商品はすべて開発中です。完成して販売の準備が整うまで、お申し込み・ご購入・ご契約は受け付けていません。",
+    notice: "Web・AI 事業・業務DX 事業の商品は、販売の準備が整うまで、お申し込み・ご購入・ご契約は受け付けていません。ホームページテンプレートは体験版をお試しいただけます。",
   },
   web: {
-    title: "Web 事業",
-    lead: "小規模事業者向けに、ホームページと予約システムを開発しています。",
+    title: "Web・AI 事業",
+    lead: "音楽家・音楽講師・個人教室をはじめとする小規模事業者のために、ホームページとAIの活用をお手伝いします。",
+    servicesHeading: "サービス",
+    services: [
+      { id: "templates", name: "ホームページテンプレート", body: "完成済みのデザインを選んで、自分のホームページとして使えます。購入前に、3種類すべてを無料で体験できます（販売準備中）。", link: "テンプレートを見る・無料で体験する" },
+      { id: "ai", name: "AI 導入・活用サポート", body: "文章づくり、ホームページの更新、事務作業の効率化など、AIを仕事に取り入れるお手伝いをします。現在はご相談のみ受け付けています。", link: null },
+      { id: "custom", name: "オーダーメイドの Web 制作", body: "個人事業主・音楽教室などのための、個別のホームページ制作です。現在はお見積もりのご相談のみ受け付けています。", link: null },
+    ],
     achievementsHeading: "技術開発の実績",
     achievements: [
       { name: "SONARIA（このサイト）", body: "楽譜の検索、レッスンの予約、管理画面、Apple カレンダーとの連携などを開発し、運用しています。" },
@@ -185,20 +200,26 @@ const en: BusinessCopy = {
       link: "Go to the SONARIA home page",
     },
     web: {
-      heading: "Web",
-      body: "Websites and a booking system for small businesses, currently in development.",
-      link: "About the web business",
+      heading: "Web & AI",
+      body: "Website templates for musicians, AI adoption support and custom websites, in preparation.",
+      link: "About Web & AI",
     },
     dx: {
       heading: "Business automation",
       body: "Tools that turn everyday admin, such as collecting shift requests, into a simple system. Currently in development.",
       link: "About business automation",
     },
-    notice: "All web and business-automation products are in development. Orders, purchases and contracts will not be accepted until a product is finished and ready for sale.",
+    notice: "Orders, purchases and contracts for Web & AI and business-automation products will not be accepted until each product is ready for sale. You can already try the website template demos.",
   },
   web: {
-    title: "Web",
-    lead: "We are developing websites and a booking system for small businesses.",
+    title: "Web & AI",
+    lead: "We help musicians, music teachers, small studios and other small businesses with their websites and with putting AI to work.",
+    servicesHeading: "Services",
+    services: [
+      { id: "templates", name: "Website templates", body: "Choose a finished design and use it as your own website. Try all three for free before you buy (coming soon).", link: "See the templates and try them free" },
+      { id: "ai", name: "AI adoption support", body: "Help with bringing AI into your work: writing, updating your website and streamlining admin. Enquiries only for now.", link: null },
+      { id: "custom", name: "Custom websites", body: "Made-to-order websites for sole traders, music studios and more. Quote requests only for now.", link: null },
+    ],
     achievementsHeading: "Development work",
     achievements: [
       { name: "SONARIA (this site)", body: "Score search, lesson booking, an admin dashboard and Apple Calendar sync, developed and run in-house." },

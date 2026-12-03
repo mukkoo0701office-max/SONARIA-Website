@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { buildHtaccess } from "./htaccess.mjs";
+import { buildTemplates } from "../../templates/build.mjs";
 import { locales, LOCALE_COOKIE } from "../src/lib/i18n.ts";
 
 const out = path.resolve("out");
@@ -26,3 +27,8 @@ console.log(`postbuild: removed ${removed} placeholder entries (_none)`);
 // .htaccess を公開中の言語から作る（言語を公開すると振り分けも自動で増える）
 fs.writeFileSync(path.join(out, ".htaccess"), buildHtaccess(locales, { cookie: LOCALE_COOKIE }));
 console.log(`postbuild: wrote .htaccess for ${locales.join(", ")}`);
+
+// ホームページテンプレートの体験版（Web・AI 事業。docs/decisions/0006）を out/template-demo/ に組み立てる。
+// 体験版は noindex・販売ページへ戻るバナー付き。フォームは送信せず、決済・外部送信もしない
+const demos = buildTemplates({ mode: "demo", out: path.join(out, "template-demo") });
+console.log(`postbuild: built template demos ${demos.map((d) => d.id).join(", ")}`);
