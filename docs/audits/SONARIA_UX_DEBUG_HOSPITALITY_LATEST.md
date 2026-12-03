@@ -1,5 +1,23 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-04 01:16 JST）
+
+**新規の問題なし（今回の確認範囲）。新規0／継続5／解消0。** 最新main `3b71e4964c595cc6a1b98ad88bd0ff63a54d19ac`。前回00:15のmainとのGitHub compareは **identical／追加0コミット／変更0ファイル**。監査ブランチの既存ファイルをSHA付きで取得し、`CLAUDE.md`、`templates/core/template.js`、`frontend/tests/webTemplates.test.mjs`、`docs/decisions/0006-web-templates-20261203.md`、`frontend/src/admin/lessons/StudentDetailView.tsx`、`frontend/src/admin/views/TeachersView.tsx`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/admin/ADMIN_UX_PLAN.md`、`.github/workflows/supabase-deploy.yml` をmainから再取得し、既知blob SHAが不変であることを確認。PR #91 はopen・未マージ。以下の再現手順は**未実施の検証計画**である。
+
+### 重要度上位5件（新規／継続／解消、根拠、再現、影響、Claude向け指示、文面）
+
+1. **TPL-001｜高・継続／コード確認済み・実機未検証**。対象：`templates/core/template.js`（blob `f0a2d39c`、182行付近・674〜684行付近）、`frontend/tests/webTemplates.test.mjs`。根拠：メールアプリ起動（mailto）と注文完了コールバックによるカート消去が分離されておらず、未送信でも受付済み表示になり得る。再現：正式版で注文→メール作成画面を送信せず閉じる→受付表示とカートを確認。影響：受付誤認・注文内容喪失。Claude指示：メール起動は送信・受付成功とみなさず、送信確認不可ならカート保持、コピー・再試行導線を追加。キャンセル／メール未設定／連打の回帰テストを作る。文面：前「ご注文を受け付けました」→後「メールアプリで注文内容を確認して送信してください。現時点では注文受付は確認されていません。」販売フラグfalseのため本番販売障害とは断定しない。
+2. **OPS-001｜最優先・継続／本番要検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`（blob `369bea2b`、10行の手動起動設定）。根拠：本番migration適用履歴未照合。今回Actions runs APIの直接取得はコネクタで400となり、成功・失敗は不明。再現：GitHub Actions履歴・Supabase migration履歴を照合、ステージング管理操作。影響：未適用時に管理操作が失敗し得る。Claude指示：本番適用有無を証跡で判定、反映順・復旧手順を整理。承認なく本番変更しない。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。管理者にお問い合わせください。」
+3. **OPS-002｜高・継続／本番要検証**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：本番DB・Edge Function・公開フロントの版整合を確認できていない。再現：ステージングで問い合わせ送信→受付番号・DB案件・通知を突合し、通信断・連打も試す。影響：版不一致なら受付失敗・二重登録の可能性。Claude指示：デプロイ版の証跡取得、入力保持、送信中の再操作禁止、回帰テスト。文面：前「送信失敗時の案内なし」→後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+4. **UX-007｜高・継続／コード確認済み・実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`（blob `5a180bba`、88〜97行）。根拠：`setStudentKana` のawaitに局所catch・保存中disabled制御がない。再現：通信断・高遅延でふりがな保存を連打。影響：失敗の見落とし・重複要求。Claude指示：try/catch/finally、busy/disabled、role=alert、入力保持、成功時のみreload、通信断テスト。文面：前「失敗時の案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+5. **UX-006｜高・継続／コード確認済み・実機未検証**。対象：`frontend/src/admin/views/TeachersView.tsx`（blob `ab64c01a`、47行・147行付近）。根拠：`setTeacherStatus` のawaitに局所catch・busy制御がない。再現：通信断・高遅延で講師承認・公開切替を連打。影響：重複要求・状態誤認。Claude指示：処理中disabled、失敗通知、審査メモ保持、成功時のみreload、状態遷移テスト。文面：前「失敗時の案内なし」→後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+
+**上位5件外の未解決引継ぎ**：UX-008（講師0人時のトップと専用検索UI不統一）、UX-001（生徒状態変更の例外処理）、部分氏名認証希望と`LESSON_BOOKING_DESIGN.md`のフルネーム照合仕様差（本人誤認・総当たり対策が必要）、添付撤廃希望と`ADMIN_UX_PLAN.md`42行の添付維持仕様差。料金・納期・JPY/USD・多言語・通知・メール・予約・Appleカレンダー・アクセシビリティ・セキュリティ・テスト不足は継続監視し、仕様を独断変更しない。
+
+**未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、本番Supabase・Stripe・メール・Appleカレンダー、Actions実行成功、ビルド・E2E。静的監査での「新規の問題なし」は正常稼働の保証ではない。変更対象は本監査ファイルのみ。main・本体コード・本番環境・PR状態は変更しない。
+
+---
+
 ## 最新監査サマリー（2026-12-04 00:15 JST）
 
 **新規の問題なし（今回の静的監査で追加発見なし）。新規0／継続5／解消0（重要度上位5件）。** 前回23:19のmain `3b71e4964c595cc6a1b98ad88bd0ff63a54d19ac` と現在mainをGitHub compareで照合し、**identical・追加0コミット・変更0ファイル**。監査用ファイルの現行SHAを取得し、`CLAUDE.md`、`templates/core/template.js`、`docs/decisions/0006-web-templates-20261203.md`、`frontend/tests/webTemplates.test.mjs`、`frontend/src/admin/lessons/StudentDetailView.tsx`、`frontend/src/admin/views/TeachersView.tsx`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/admin/ADMIN_UX_PLAN.md` をmainから再取得。既知の対象コードのblob SHAは前回記録と一致。以下の再現は**実施済みではなく検証手順**。
