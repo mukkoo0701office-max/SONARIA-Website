@@ -1,5 +1,23 @@
 # SONARIA｜UX・デバッグ・ホスピタリティ監査（最新版）
 
+## 最新監査サマリー（2026-12-04 05:22 JST）
+
+**新規の問題なし（静的確認範囲）。新規0／継続5／解消0。** 前回04:23のmain `3b71e4964c595cc6a1b98ad88bd0ff63a54d19ac` と現在のmainをGitHub compareで照合し、**identical／追加0コミット／変更0ファイル**。監査ファイルをblob SHA `9be057badc4580f73b518f81ada56c89cd96f759` で読み、`CLAUDE.md`、`templates/core/template.js`、生徒・講師管理コード、予約・管理仕様、Supabase migration・Edge Function・問い合わせ画面、テンプレート販売仕様・テストを照合。既知の問題は修正された証拠がなく継続扱い。以下の再現手順は未実施の検証計画。
+
+### 重要度上位5件（確認／推測、対象・根拠・再現・影響・Claude向け指示・文面）
+
+1. **TPL-001｜高・継続／コード確認済み・実機未検証**。対象：`templates/core/template.js`、`frontend/tests/webTemplates.test.mjs`。根拠：正式版の`mailto:`起動後、送信完了を検証せず注文完了コールバックがカートを消去する構造。再現計画：正式版注文でメールを送信せず閉じ、受付表示とカートを確認。影響：受付誤認・注文内容消失。Claude指示：メールアプリ起動と受付完了を分離し、注文内容保持・コピー・再試行導線を追加、キャンセル／未設定／連打テストを実装。文面：前「ご注文を受け付けました」→後「メールアプリで注文内容を確認して送信してください。現時点では注文受付は確認されていません。」販売フラグ無効のため本番障害は未確認。
+2. **OPS-001｜最優先・継続／本番適用は推測禁止・要検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：migrationとデプロイ設定は確認できるが本番DB適用履歴は未取得。再現計画：Actions成功履歴と本番migration履歴の読み取り照合、ステージング管理操作。影響：未適用なら管理機能失敗の可能性。Claude指示：適用／未適用／不明を証跡で区別し、安全な反映・復旧計画を示す。本番変更は別途承認。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。管理者にお問い合わせください。」
+3. **OPS-002｜高・継続／本番整合は未確認**。対象：`supabase/migrations/20261202000025_contact_kind.sql`、`supabase/functions/submit/index.ts`、`frontend/src/app/[locale]/contact/page.tsx`。根拠：フロント・DB・Edge Functionの本番稼働版を照合できていない。再現計画：ステージング問い合わせ→受付番号・案件・通知の照合、通信断・連打。影響：版不一致時の受付失敗・重複の可能性。Claude指示：版照合と入力保持・二重送信防止・回帰テスト。文面：前「送信失敗時の案内なし」→後「お問い合わせを送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+4. **UX-007｜高・継続／既知コード確認済み・実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx`。根拠：ふりがな保存処理の局所catch・busy制御不足。再現計画：通信断・高遅延時の保存連打。影響：失敗の見落とし・重複要求。Claude指示：try/catch/finally、処理中disabled、role=alert、入力保持、成功時のみ再取得、通信断テスト。文面：前「失敗時の案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+5. **UX-006｜高・継続／既知コード確認済み・実機未検証**。対象：`frontend/src/admin/views/TeachersView.tsx`。根拠：講師承認・公開変更処理の局所catch・busy制御不足。再現計画：通信断・遅延中の承認／公開切替連打。影響：状態誤認・重複要求。Claude指示：busy制御・失敗通知・審査メモ保持・成功時のみ再取得・状態遷移テスト。文面：前「失敗時の案内なし」→後「講師の状態を変更できませんでした。入力内容は保持されています。もう一度お試しください。」
+
+**上位5件外の未解決引継ぎ**：UX-008（講師0人時の検索UI不統一）、UX-001（生徒状態変更の例外処理）、予約認証の氏名部分一致希望とフルネーム照合仕様差（本人誤認・総当たり対策の要検討）、添付撤廃希望と管理仕様の添付維持の矛盾。料金・納期・JPY/USD・多言語・通知・メール・予約・Appleカレンダー・スマホ/PC導線・アクセシビリティ・セキュリティ・テスト不足も継続監視。
+
+**未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、本番Supabase・Stripe・メール・Appleカレンダー、Actions実行履歴、ビルド・E2E。今回の「新規の問題なし」は正常稼働の保証ではない。main・本体コード・他ファイル・本番環境・PR状態は変更しない。
+
+---
+
 ## 最新監査サマリー（2026-12-04 04:23 JST）
 
 **新規の問題なし（静的コード・文書の確認範囲）。新規0／継続5／解消0。** 前回03:22のmain `3b71e4964c595cc6a1b98ad88bd0ff63a54d19ac` と最新mainのGitHub compare結果は **identical／追加0コミット／変更0ファイル**。監査ファイルを現在のblob SHAで取得し、`CLAUDE.md`、`templates/core/template.js`、`frontend/src/admin/lessons/StudentDetailView.tsx`、`frontend/src/admin/views/TeachersView.tsx`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`docs/admin/ADMIN_UX_PLAN.md`、`.github/workflows/supabase-deploy.yml`、`docs/decisions/0006-web-templates-20261203.md`、`frontend/tests/webTemplates.test.mjs` をmainから取得。主要blob SHAは前回と一致。変更がないため新規問題を検出しなかったが、正常稼働の保証ではない。
