@@ -12503,14 +12503,14 @@
         "plate": "W.A.M. 575",
         "imslp_file_id": "64145",
         "part_file_ids": {
-          "violin_1": null,
-          "violin_2": null,
-          "viola": null,
-          "cello": null
+          "violin_1": "01886",
+          "violin_2": "01887",
+          "viola": "01888",
+          "cello": "01889"
         },
-        "parts_publisher": "unknown; separate four-part edition not yet identified",
-        "parts_editor": "unknown",
-        "edition_comparison": "Breitkopf score #64145 (16pp) vs Johann André 1824 edition (plate 4787) and alternative scan #484900 (28pp); full set of parts still to locate."
+        "parts_publisher": "C.F. Peters, Leipzig, ca.1882, plate 6686 (identified alternative parts, NOT same edition as Breitkopf score)",
+        "parts_editor": "Andreas Moser; Hugo Becker (Peters parts only)",
+        "edition_comparison": "Breitkopf & Härtel 1882 score #64145 (plate W.A.M. 575), same-edition parts NOT identified. Peters/Moser-Becker ca.1882 parts #01886-#01889 (plate 6686) are DIFFERENT edition. Gory 2010 score #53478 plus parts #53479-#53482 listed as a same-editor typeset set (CC BY 3.0 metadata); Johann André 1824 score #428118; Bärenreiter score #484900: reference only, rights unverified. No PDF inspected."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12525,22 +12525,89 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.21_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "IMSLP lists Mozart String Quartet No.21, K.575, D major, 4 movements, instrumentation 2 violins viola cello; Breitkopf 1882 Serie XIV plate W.A.M. 575, score #64145. Parts details provisional; PDFs uninspected."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "verified": "IMSLP identifies K.575, four movements and 2 violins/viola/cello; separate Peters four parts #01886-#01889, Gory score and four parts #53478-#53482; no PDF or legal verification."
         }
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "publisher_metadata_checked_pdf_uninspected",
-        "parts": "partial_metadata_not_pdf_verified",
+        "parts": "four_Peters_parts_listed_different_edition_PDF_unchecked",
         "pdf_integrity": "unchecked",
         "duplication": "queue_checked_site_inventory_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. 2026-12-04 06:14 JST: K.575 inventory expanded; Peters parts are not same-edition Breitkopf score. Gory same-editor score/parts separately identified. Live site and main catalog not fully reconciled, publication state unknown.",
+      "updated_at": "2026-12-04",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64145",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective; individual editor unspecified",
+        "publication_date": "1882",
+        "scope": "Complete score 16pp, plate W.A.M. 575, grayscale to monochrome scan per IMSLP; actual PDF uninspected",
+        "evidence": "IMSLP K.575 Scores and Parts listing, checked 2026-12-04T06:14:57+09:00"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified_different_edition",
+          "imslp_file_id": "01886",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Individual violin_1 part listed, 6pp; not Breitkopf; movements and legibility unverified",
+          "evidence": "IMSLP K.575 Parts listing, plate 6686, checked 2026-12-04T06:14:57+09:00"
+        },
+        "violin_2": {
+          "status": "identified_different_edition",
+          "imslp_file_id": "01887",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Individual violin_2 part listed, 6pp; not Breitkopf; movements and legibility unverified",
+          "evidence": "IMSLP K.575 Parts listing, plate 6686, checked 2026-12-04T06:14:57+09:00"
+        },
+        "viola": {
+          "status": "identified_different_edition",
+          "imslp_file_id": "01888",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Individual viola part listed, 6pp; not Breitkopf; movements and legibility unverified",
+          "evidence": "IMSLP K.575 Parts listing, plate 6686, checked 2026-12-04T06:14:57+09:00"
+        },
+        "cello": {
+          "status": "identified_different_edition",
+          "imslp_file_id": "01889",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "Individual cello part listed, 6pp; not Breitkopf; movements and legibility unverified",
+          "evidence": "IMSLP K.575 Parts listing, plate 6686, checked 2026-12-04T06:14:57+09:00"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Breitkopf 1882 same-edition four parts not identified",
+        "PDF page-by-page check of all movements, score and four parts",
+        "Work/Edition/ScoreAsset and live site duplicate verification incomplete",
+        "Japan redistribution rights, scan permissions, editorial rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-04T06:14:57+09:00",
+          "finding": "Breitkopf score #64145; Peters parts #01886-#01889 different edition; Gory same-editor score #53478 and parts #53479-#53482 listed; André score #428118; Bärenreiter #484900. IMSLP metadata only. No PDF retrieved. Live GitHub Pages /ja/scores/ inaccessible, production URL not established; main catalog not fully reconciled."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no22-k589-breitkopf-1882",
