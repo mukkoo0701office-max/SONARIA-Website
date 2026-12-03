@@ -479,7 +479,10 @@
   function footer() {
     return h("footer", { class: "site-footer" },
       h("div", { class: "wrap footer-inner" },
-        h("div", null, h("p", { class: "footer-name", text: C.site.name }), C.site.footerNote ? h("p", { class: "footer-note", text: C.site.footerNote }) : null),
+        h("div", { class: "footer-about" }, h("p", { class: "footer-name", text: C.site.name }), C.site.footerNote ? h("p", { class: "footer-note", text: C.site.footerNote }) : null,
+          C.site.contact ? h("dl", { class: "footer-contact" },
+            C.site.contact.hours ? [h("dt", { text: C.contact.labels.hours }), h("dd", { text: C.site.contact.hours })] : null,
+            C.site.contact.area ? [h("dt", { text: C.contact.labels.area }), h("dd", { text: C.site.contact.area })] : null) : null),
         h("ul", { class: "footer-nav" }, pages.map(function (p) { return h("li", null, h("a", { href: p.file, text: C.nav[p.id] })); })),
         (C.site.sns || []).length ? h("ul", { class: "footer-sns" }, C.site.sns.map(function (s) { return h("li", null, h("a", { href: s.url, rel: "noopener", text: s.label })); })) : null,
         h("p", { class: "copyright", text: "© " + new Date().getFullYear() + " " + C.site.name })));
@@ -500,7 +503,7 @@
     if (!x) return null;
     return h("div", { class: "page-head" + (x.image ? " has-image" : "") },
       x.image ? h("div", { class: "page-head-media" }, img(x.image, x.alt, x.width, x.height, true)) : null,
-      h("div", { class: "wrap page-head-text" }, h("p", { class: "eyebrow", text: C.nav[p] }), h("h1", { class: "page-title", text: x.heading }), paragraphs(x.body)));
+      h("div", { class: "wrap page-head-text" }, h("h1", { class: "page-title", text: x.heading }), h("div", { class: "page-lead" }, paragraphs(x.body))));
   }
 
   // ---------- 各ページ ----------
@@ -511,16 +514,16 @@
       h("div", { class: "hero-text" },
         x.hero.eyebrow ? h("p", { class: "eyebrow", text: x.hero.eyebrow }) : null,
         h("h1", { class: "hero-title", id: "hero-title", text: x.hero.title }),
-        x.hero.lead ? h("p", { class: "hero-lead", text: x.hero.lead }) : null,
-        h("div", { class: "hero-actions" }, linkButton(x.hero.primary.label, fileOf(x.hero.primary.page), "btn-primary"), x.hero.secondary ? linkButton(x.hero.secondary.label, fileOf(x.hero.secondary.page), "btn-ghost") : null)));
+        h("div", { class: "hero-sub" }, x.hero.lead ? h("p", { class: "hero-lead", text: x.hero.lead }) : null,
+        h("div", { class: "hero-actions" }, linkButton(x.hero.primary.label, fileOf(x.hero.primary.page), "btn-primary"), x.hero.secondary ? linkButton(x.hero.secondary.label, fileOf(x.hero.secondary.page), "btn-ghost") : null))));
     var about = section("about", x.about.heading, h("div", { class: "about-grid" },
       h("div", { class: "about-media" }, img(x.about.image, x.about.alt, x.about.width, x.about.height)),
       h("div", { class: "about-text" }, paragraphs(x.about.body), x.about.signature ? h("p", { class: "signature", text: x.about.signature }) : null)));
-    var acts = section("activities", x.activities.heading, h("ul", { class: "cards cards-3" }, x.activities.items.map(function (a) {
-      return h("li", { class: "card" }, h("h3", { class: "card-title", text: a.title }), h("p", { text: a.body }));
+    var acts = section("activities", x.activities.heading, h("ul", { class: "features" }, x.activities.items.map(function (a) {
+      return h("li", { class: "feature" }, h("h3", { class: "feature-title", text: a.title }), h("p", { class: "feature-body", text: a.body }));
     })));
     var links = section("links", x.links.heading, h("ul", { class: "link-cards" }, x.links.items.map(function (l) {
-      return h("li", null, h("a", { class: "link-card", href: fileOf(l.page) }, h("span", { class: "link-card-title", text: l.title }), h("span", { class: "link-card-body", text: l.body }), h("span", { class: "link-card-arrow", "aria-hidden": "true", text: "→" })));
+      return h("li", null, h("a", { class: "link-card", href: fileOf(l.page) }, h("span", { class: "link-card-title", text: l.title }), h("span", { class: "link-card-body", text: l.body })));
     })));
     return [hero, about, acts, links];
   }
@@ -769,7 +772,10 @@
       return h("li", { class: "concert" + (isPast ? " is-past" : "") },
         h("div", { class: "concert-media" }, img(c.image, c.alt, c.width, c.height), isPast ? h("span", { class: "ended", text: T.ended }) : null),
         h("div", { class: "concert-body" },
-          h("p", { class: "concert-date" }, h("time", { datetime: c._date.toISOString().slice(0, 10), text: T.date(c._date) }), c.time ? " " + c.time : ""),
+          // 日付は大きく見せる（演奏会の情報でいちばん大事なのは「いつ」）。読み上げ用には完全な日付を入れる
+          h("p", { class: "concert-date" },
+            h("span", { class: "cd", "aria-hidden": "true" }, h("span", { class: "cd-md", text: (c._date.getMonth() + 1) + "." + c._date.getDate() }), h("span", { class: "cd-dow", text: T.week[c._date.getDay()] })),
+            h("time", { class: "cd-full", datetime: c._date.toISOString().slice(0, 10), text: T.date(c._date) }), c.time ? h("span", { class: "cd-time", text: c.time }) : null),
           h("h3", { class: "concert-title", text: c.title }),
           h("dl", { class: "spec" },
             h("dt", { text: T.venue }), h("dd", { text: c.venue }),

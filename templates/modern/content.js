@@ -41,10 +41,10 @@ window.SITE_CONTENT = {
     hero: {
       image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "照明の落ちたコンサートホールのステージ",
       eyebrow: "Pianist / Composer",
-      title: "Sound in Motion",
-      lead: "クラシックの技術と、現代の響き。ソロ・リサイタルから映像音楽の録音まで、ジャンルを越えて演奏しています。",
-      primary: { label: "Next Live", page: "concerts" },
-      secondary: { label: "Lesson", page: "lessons" },
+      title: "Kaito Minase",
+      lead: "クラシックの技術と、いまの響き。ソロ・リサイタルから映像音楽の録音まで、ジャンルを越えて演奏しています。",
+      primary: { label: "次の公演を見る", page: "concerts" },
+      secondary: { label: "レッスンについて", page: "lessons" },
     },
     about: {
       heading: "Profile",
