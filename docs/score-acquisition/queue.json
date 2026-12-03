@@ -12068,10 +12068,76 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate research only. Claude should inspect source PDF and all four parts, check publisher/editor and rights, match score with parts, compare alternate scans, check existing SONARIA inventory and avoid duplicate Work/Edition/ScoreAsset. No automated download or publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate research only. Claude should inspect source PDF and all four parts, check publisher/editor and rights, match score with parts, compare alternate scans, check existing SONARIA inventory and avoid duplicate Work/Edition/ScoreAsset. No automated download or publication. 2026-12-03: IMSLP metadata cross-checked; four same-edition Breitkopf parts not identified; Gory same-edition listed but not verified for quality/rights; do not publish.",
+      "updated_at": "2026-12-03",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64140",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editors (individual attribution unresolved)",
+        "publication_date": "1882",
+        "scope": "Complete score, 16 pages per IMSLP listing; PDF uninspected",
+        "evidence": "IMSLP Scores and Parts, inspected 2026-12-03 20:18 JST; 600dpi monochrome conversion listed"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for same Breitkopf edition",
+          "editor": "unknown",
+          "scope": "Same-edition part not identified; Artaria/Peters/Gory alternatives must not be attributed to Breitkopf",
+          "evidence": "IMSLP K.458 page listing, 2026-12-03; no same-edition part proven"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for same Breitkopf edition",
+          "editor": "unknown",
+          "scope": "Same-edition part not identified; Artaria/Peters/Gory alternatives must not be attributed to Breitkopf",
+          "evidence": "IMSLP K.458 page listing, 2026-12-03; no same-edition part proven"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for same Breitkopf edition",
+          "editor": "unknown",
+          "scope": "Same-edition part not identified; Artaria/Peters/Gory alternatives must not be attributed to Breitkopf",
+          "evidence": "IMSLP K.458 page listing, 2026-12-03; no same-edition part proven"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for same Breitkopf edition",
+          "editor": "unknown",
+          "scope": "Same-edition part not identified; Artaria/Peters/Gory alternatives must not be attributed to Breitkopf",
+          "evidence": "IMSLP K.458 page listing, 2026-12-03; no same-edition part proven"
+        }
+      },
+      "score_part_edition_match": "unknown",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Breitkopf same-edition violin 1 part",
+        "Breitkopf same-edition violin 2 part",
+        "Breitkopf same-edition viola part",
+        "Breitkopf same-edition cello part",
+        "PDF page/quality and movement verification",
+        "Japan redistribution rights review",
+        "live-site catalog/asset comparison"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.17_in_B-flat_major,_K.458_(Mozart,_Wolfgang_Amadeus)",
+          "checked_at": "2026-12-03T20:18:40+09:00",
+          "finding": "K.458: Breitkopf score #64140; Artaria parts #33157-33160; Peters/Moser-Becker parts #01870-01873; Gory score #53458 and parts #53459-53462; Rick Henry #438310-438314 CC BY-NC-SA 4.0; Gory CC BY 3.0. Different editions not mixed. PDF not downloaded. Preview /ja/scores/ inaccessible; production domain unknown; main catalog raw metadata contains no literal K.458 but exhaustive semantic/asset check pending."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no18-k464-breitkopf-1882",
