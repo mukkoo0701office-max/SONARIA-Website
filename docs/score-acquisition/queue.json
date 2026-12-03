@@ -12153,7 +12153,7 @@
         "scope": "Complete score; separate four instrumental parts must be matched and verified",
         "plate": "W.A.M. 464",
         "imslp_file_id": "64141",
-        "edition_comparison": "Historic Breitkopf full score. Alternatives: Autograph manuscript #838480 (1785); Johann André 1824 complete score #428116; Peters Moser/Becker cello part #01877 (do not assume other parts verified). Editorial consistency, movement completeness, readability, page order and publication rights require independent inspection."
+        "edition_comparison": "Breitkopf 1882 score #64141 (18pp). Artaria 1785 parts #33165-33168, Peters Moser/Becker ca.1882 parts #01874-01877 are different editions. Gory 2010 CC BY 3.0 score #53463 + parts #53464-53467 appear matched; PDF and licensing unverified. André 1824 score #428116; Bärenreiter/Finscher 1962 score #482555 requires independent legal review."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.18%2C_K.464_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12173,17 +12173,81 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "publisher_metadata_checked_pdf_uninspected",
-        "parts": "not_fully_verified",
+        "parts": "other_edition_four_part_sets_listed_not_pdf_verified",
         "pdf_integrity": "unchecked",
         "duplication": "queue_checked_existing_site_inventory_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate research only. Claude should inspect source PDF and all four parts, check publisher/editor and rights, match score with parts, compare alternate scans, check existing SONARIA inventory and avoid duplicate Work/Edition/ScoreAsset. No automated download or publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate research only. Claude should inspect source PDF and all four parts, check publisher/editor and rights, match score with parts, compare alternate scans, check existing SONARIA inventory and avoid duplicate Work/Edition/ScoreAsset. No automated download or publication. 2026-12-03: metadata inventory updated; site inaccessible, production domain unknown; not published/approved.",
+      "updated_at": "2026-12-03",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64141",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective; individual attribution not specified",
+        "publication_date": "1882",
+        "scope": "Complete score, 18 pages listed; 600dpi monochrome conversion from 300dpi grayscale; PDF not inspected",
+        "evidence": "IMSLP Scores and Parts page, metadata checked 2026-12-03 21:15 JST"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for matching Breitkopf edition",
+          "editor": "unknown",
+          "scope": "No matching Breitkopf part identified; alternatives are different editions",
+          "evidence": "IMSLP K.464 listing, metadata only 2026-12-03"
+        },
+        "violin_2": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for matching Breitkopf edition",
+          "editor": "unknown",
+          "scope": "No matching Breitkopf part identified; alternatives are different editions",
+          "evidence": "IMSLP K.464 listing, metadata only 2026-12-03"
+        },
+        "viola": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for matching Breitkopf edition",
+          "editor": "unknown",
+          "scope": "No matching Breitkopf part identified; alternatives are different editions",
+          "evidence": "IMSLP K.464 listing, metadata only 2026-12-03"
+        },
+        "cello": {
+          "status": "unverified",
+          "imslp_file_id": null,
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+          "publisher": "unknown for matching Breitkopf edition",
+          "editor": "unknown",
+          "scope": "No matching Breitkopf part identified; alternatives are different editions",
+          "evidence": "IMSLP K.464 listing, metadata only 2026-12-03"
+        }
+      },
+      "score_part_edition_match": "unknown",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "Breitkopf same-edition violin 1 part",
+        "Breitkopf same-edition violin 2 part",
+        "Breitkopf same-edition viola part",
+        "Breitkopf same-edition cello part",
+        "PDF integrity, all movements, edition consistency and Japan redistribution rights unverified"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.18_in_A_major,_K.464_(Mozart,_Wolfgang_Amadeus)",
+          "checked_at": "2026-12-03T21:15:27+09:00",
+          "finding": "Breitkopf score #64141 (1882, 18pp); Artaria first edition parts #33165/#33166/#33167/#33168 (1785); Peters Moser/Becker parts #01874/#01875/#01876/#01877 (ca.1882); Gory CC BY 3.0 score #53463 and parts #53464/#53465/#53466/#53467 (2010); Johann André score #428116 (1824); Bärenreiter/Finscher score #482555 (1962), separate legal assessment. Same-edition Gory score/parts listed but not inspected. Metadata only, no PDF fetched."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no19-k465-breitkopf-1882",
