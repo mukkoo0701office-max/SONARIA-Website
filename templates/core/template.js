@@ -5,9 +5,11 @@
  *   このファイルは「表示のしくみ」なので、ふだんの更新では編集しない。
  * - 表示モードは mode.js（window.SITE_MODE）で切り替える。
  *     demo: true  … SONARIA の体験版。フォームは送信せず、販売ページへ戻るバナーを出す
- *     demo: false … 正式版。バナーは出さない。フォームの送信先が未設定のあいだは送信できない
+ *     demo: false … 正式版。バナーは出さない。フォームの送信先（content.js の forms）が未設定のあいだは送信できない
  *   バナーの表示は CSS で隠すのではなく、このモードで「作るかどうか」を決めている。
- * - 入力された個人情報は、どのモードでも外部へ送らない（送信先の接続は正式版の設定で行う）。
+ * - フォームの動き（入力 → 確認 → 完了、候補日時の選び方、二重送信の防止）は SONARIA の申込フォームにそろえているが、
+ *   送信先は SONARIA とは無関係。体験版はどこにも送らず、正式版は購入者が forms で決めた先（メールアプリ・フォームサービス）にだけ送る。
+ * - ショップは決済をしない。注文を受け付け、お店が振込先などをメールで案内し、入金を確認してから発送・送付する。
  */
 (function () {
   "use strict";
@@ -23,49 +25,75 @@
       menu: "メニュー", close: "閉じる", skip: "本文へ移動",
       required: "必須", optional: "任意",
       confirm: "入力内容を確認する", back: "修正する", send: "送信する", sendDemo: "送信する（デモ）",
-      errSummary: "入力内容を確認してください。", errRequired: "入力してください。", errSelect: "選択してください。", errEmail: "メールアドレスの形式で入力してください。", errDate: "カレンダーから希望日を選んでください。",
+      errSummary: "入力内容を確認してください。", errRequired: "入力してください。", errSelect: "選択してください。", errEmail: "メールアドレスの形式で入力してください。", errPhone: "電話番号を数字で入力してください。", errPostal: "郵便番号を「123-4567」の形で入力してください。",
       confirmHeading: "入力内容の確認", doneHeading: "送信が完了しました（デモ）",
       demoDone: "これは体験版のため、実際には送信・登録されていません。入力された内容はどこにも保存されません。",
       notConfigured: "このフォームの送信先はまだ設定されていません。設定方法は DEPLOY.md をご覧ください。",
+      mailtoHeading: "メールアプリで送信してください",
+      mailtoDone: function (to) { return "メールアプリが開き、入力内容が本文に入ります。内容を確認して送信してください。メールアプリが開かない場合は、" + to + " 宛てに直接お送りください。"; },
       again: "最初からやり直す",
-      name: "お名前", email: "メールアドレス", notes: "備考", message: "お問い合わせ内容", type: "お問い合わせの種類",
-      course: "コース", dateLabel: "希望日", time: "希望の時間帯", choose: "選択してください",
+      name: "お名前", email: "メールアドレス", phone: "電話番号", notes: "備考", message: "お問い合わせ内容", type: "お問い合わせの種類",
+      postal: "郵便番号", address: "住所", delivery: "受け取り方法", payment: "お支払い方法",
+      course: "コース", choose: "選択してください",
+      candidates: "希望日時", times: "開始時刻",
+      candidatesHelp: function (n) { return "カレンダーで日にちを選び、開始時刻を押してください。最大" + n + "つまで選べ、希望の順に並べ替えられます。"; },
+      candidatesMax: function (n) { return "候補は" + n + "つまでです。入れ替えるときは、選んだ候補を削除してください。"; },
+      errCandidates: "希望日時を1つ以上選んでください。", pickDateFirst: "先にカレンダーで日にちを選んでください。",
+      selected: "選んだ候補", priority: function (n) { return "第" + n + "希望"; }, moveUp: "上へ", moveDown: "下へ", removeItem: "削除",
+      notBooking: "この時点では、まだ予約は確定していません。折り返し、日程確定のご連絡をします。",
       prevMonth: "前の月", nextMonth: "次の月", selectedDate: "選択中の日付", noDate: "未選択", closed: "休み",
       week: ["日", "月", "火", "水", "木", "金", "土"],
       yen: function (n) { return n.toLocaleString("ja-JP") + "円"; },
       date: function (d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + STR.ja.week[d.getDay()] + "）"; },
       month: function (d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月"; },
       addToCart: "カートに入れる", details: "詳しく見る", cart: "カート", cartEmpty: "カートは空です。", qty: "数量", remove: "削除", total: "合計", increase: "1つ増やす", decrease: "1つ減らす",
-      checkout: "購入手続きへ進む（デモ）", orderHeading: "ご注文内容（デモ）", orderEnd: "体験版はここまでです。実際の購入・決済は行われません。カード番号などのお支払い情報も入力しません。", clearCart: "カートを空にする", added: "カートに追加しました",
-      upcoming: "開催予定の公演", past: "終了した公演", ended: "終了", venue: "会場", ticket: "チケット", program: "プログラム", apply: "チケットを申し込む（デモ）", ticketType: "券種", count: "枚数", sheets: function (n) { return n + "枚"; }, ticketHeading: "チケットの申し込み（デモ）",
+      subtotal: "小計", shipping: "送料", fee: "手数料", free: "無料", shippingFreeOver: function (n) { return n.toLocaleString("ja-JP") + "円以上のご注文で送料無料"; },
+      digital: "ダウンロード", physical: "配送",
+      checkout: "ご注文手続きへ", orderTitle: "ご注文手続き", continueShopping: "買い物を続ける", orderItems: "ご注文の商品", orderSend: "注文を送信する", orderSendDemo: "注文を送信する（デモ）",
+      orderDoneHeading: "ご注文を受け付けました（デモ）", orderDoneProd: "ご注文を受け付けました", nextSteps: "このあとの流れ", receipt: "受付番号",
+      noCard: "このショップでは、カード番号などのお支払い情報は入力しません。", added: "カートに追加しました",
+      upcoming: "開催予定の公演", past: "終了した公演", ended: "終了", venue: "会場", ticket: "チケット", program: "プログラム", apply: "チケットを申し込む（デモ）", applyProd: "チケットを申し込む", ticketType: "券種", count: "枚数", sheets: function (n) { return n + "枚"; }, ticketHeading: "チケットの申し込み",
       demoBannerTitle: "このホームページは SONARIA の体験版です",
       demoBannerBody: "このデザインを使って、あなたのホームページを始めませんか？ 掲載している人物・教室・公演・商品はすべて架空です。",
       demoBannerButton: "テンプレート販売ページへ戻る",
-      demoTag: "体験版", free: "無料",
+      demoTag: "体験版",
     },
     en: {
       menu: "Menu", close: "Close", skip: "Skip to content",
       required: "Required", optional: "Optional",
       confirm: "Review", back: "Edit", send: "Send", sendDemo: "Send (demo)",
-      errSummary: "Please check the highlighted fields.", errRequired: "This field is required.", errSelect: "Please choose an option.", errEmail: "Please enter a valid email address.", errDate: "Please pick a date on the calendar.",
+      errSummary: "Please check the highlighted fields.", errRequired: "This field is required.", errSelect: "Please choose an option.", errEmail: "Please enter a valid email address.", errPhone: "Please enter a phone number using digits.", errPostal: "Please enter a valid postcode.",
       confirmHeading: "Review your details", doneHeading: "Sent (demo)",
       demoDone: "This is a demo, so nothing was actually sent or booked. What you entered is not stored anywhere.",
       notConfigured: "This form has not been connected yet. See DEPLOY.md to set it up.",
+      mailtoHeading: "Please send it from your email app",
+      mailtoDone: function (to) { return "Your email app will open with your details filled in. Please check them and press send. If it does not open, email " + to + " directly."; },
       again: "Start over",
-      name: "Name", email: "Email", notes: "Notes", message: "Message", type: "Topic",
-      course: "Course", dateLabel: "Preferred date", time: "Preferred time", choose: "Please choose",
+      name: "Name", email: "Email", phone: "Phone", notes: "Notes", message: "Message", type: "Topic",
+      postal: "Postcode", address: "Address", delivery: "Delivery", payment: "Payment method",
+      course: "Course", choose: "Please choose",
+      candidates: "Preferred dates and times", times: "Start time",
+      candidatesHelp: function (n) { return "Pick a day on the calendar, then a start time. Choose up to " + n + " and put them in order of preference."; },
+      candidatesMax: function (n) { return "You can choose up to " + n + ". Remove one to pick another."; },
+      errCandidates: "Please choose at least one date and time.", pickDateFirst: "Pick a day on the calendar first.",
+      selected: "Your choices", priority: function (n) { return "Choice " + n; }, moveUp: "Move up", moveDown: "Move down", removeItem: "Remove",
+      notBooking: "This is not a confirmed booking yet. We will get back to you to confirm the date.",
       prevMonth: "Previous month", nextMonth: "Next month", selectedDate: "Selected date", noDate: "None", closed: "Closed",
       week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       yen: function (n) { return "¥" + n.toLocaleString("en-US"); },
       date: function (d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }); },
       month: function (d) { return d.toLocaleDateString("en-GB", { month: "long", year: "numeric" }); },
       addToCart: "Add to cart", details: "Details", cart: "Cart", cartEmpty: "Your cart is empty.", qty: "Qty", remove: "Remove", total: "Total", increase: "Increase", decrease: "Decrease",
-      checkout: "Checkout (demo)", orderHeading: "Your order (demo)", orderEnd: "The demo ends here. No purchase or payment takes place, and no card details are requested.", clearCart: "Empty cart", added: "Added to cart",
-      upcoming: "Upcoming concerts", past: "Past concerts", ended: "Ended", venue: "Venue", ticket: "Tickets", program: "Programme", apply: "Request tickets (demo)", ticketType: "Ticket type", count: "Number of tickets", sheets: function (n) { return n + (n === 1 ? " ticket" : " tickets"); }, ticketHeading: "Ticket request (demo)",
+      subtotal: "Subtotal", shipping: "Shipping", fee: "Fee", free: "Free", shippingFreeOver: function (n) { return "Free shipping on orders over ¥" + n.toLocaleString("en-US"); },
+      digital: "Download", physical: "Shipped",
+      checkout: "Checkout", orderTitle: "Checkout", continueShopping: "Continue shopping", orderItems: "Your items", orderSend: "Place order", orderSendDemo: "Place order (demo)",
+      orderDoneHeading: "Order received (demo)", orderDoneProd: "Order received", nextSteps: "What happens next", receipt: "Reference",
+      noCard: "This shop never asks for card numbers or other payment details.", added: "Added to cart",
+      upcoming: "Upcoming concerts", past: "Past concerts", ended: "Ended", venue: "Venue", ticket: "Tickets", program: "Programme", apply: "Request tickets (demo)", applyProd: "Request tickets", ticketType: "Ticket type", count: "Number of tickets", sheets: function (n) { return n + (n === 1 ? " ticket" : " tickets"); }, ticketHeading: "Ticket request",
       demoBannerTitle: "This website is a SONARIA template demo",
       demoBannerBody: "Start your own website with this design. All people, studios, concerts and products shown here are fictional.",
       demoBannerButton: "Back to the template page",
-      demoTag: "Demo", free: "Free",
+      demoTag: "Demo",
     },
   };
   var lang = C.lang === "en" ? "en" : "ja";
@@ -136,57 +164,104 @@
     set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存できなくても画面上は動く */ } },
   };
 
+  // ---------- 送信（正式版だけ。SONARIA とは無関係に、購入者が content.js の forms で決めた先へ送る）----------
+  /*
+   * forms.method
+   *   "none"   … 送信しない（初期値）。送信ボタンは押せない
+   *   "mailto" … お客さまのメールアプリを開き、入力内容を本文に入れる（サーバーの設定がいらない）
+   *   "post"   … フォームサービス（購入者が契約したもの）の受付 URL へ送る。送信後はサービス側の画面に移る
+   * 体験版（demo: true）は、どの設定でも送信しない。
+   */
+  var FORMS = C.forms || { method: "none" };
+  var formsReady = MODE.demo || (FORMS.method === "mailto" && !!FORMS.to) || (FORMS.method === "post" && !!FORMS.endpoint);
+  function deliver(subject, rows) {
+    if (MODE.demo) return "demo";
+    var text = rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n");
+    if (FORMS.method === "mailto" && FORMS.to) {
+      // 宛先はメールアドレスに使える文字だけにする（設定ミスで別の指示が混ざらないように）
+      window.location.href = "mailto:" + String(FORMS.to).replace(/[^\w.+@-]/g, "") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      return "mailto";
+    }
+    if (FORMS.method === "post" && FORMS.endpoint) {
+      var f = h("form", { method: "post", action: FORMS.endpoint, "accept-charset": "UTF-8", hidden: true });
+      f.appendChild(h("input", { type: "hidden", name: "_subject", value: subject }));
+      rows.forEach(function (r) { f.appendChild(h("input", { type: "hidden", name: r[0], value: r[1] })); });
+      document.body.appendChild(f);
+      f.submit();
+      return "post";
+    }
+    return "none";
+  }
+  // 受付番号（お客さまとお店が、メールのやりとりで同じ注文・申し込みを指せるように）。端末の中で作るだけ
+  function receiptNo() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+
   // ---------- フォーム（必須チェック・確認画面・完了画面）----------
   /*
-   * fields: [{ name, label, type: text|email|textarea|select|radio|custom, required, options, render }]
-   * custom は render(api) で独自の入力部品（カレンダーなど）を作る。api.set(値) で値を入れる
+   * SONARIA の申込フォームと同じ流れ: 入力 → 確認 → 完了。エラーは項目の下と上部にまとめて出し、最初の誤りへ移動する。
+   * fields: [{ name, label, type: text|email|tel|textarea|select|radio|custom, required, options, visible, rerender, hint, render, format }]
+   *   required / visible / options は、値（values）を受け取る関数でもよい（例: 配送のときだけ住所を必須にする）
+   *   rerender: true の項目を変えると、表示する項目を組み直す
+   *   custom は render(api) で独自の部品（候補日時など）を作る。api.set(値) で値を入れる
    */
   function buildForm(opts) {
     var wrap = h("div", { class: "form-flow" });
-    var values = {};
+    var values = opts.initial ? Object.assign({}, opts.initial) : {};
     var errors = {};
     var live = h("div", { class: "sr-only", "aria-live": "polite" });
-    var formsReady = MODE.demo; // 正式版では送信先の設定が済むまで送信できない
-    // TODO: 正式版の送信先（フォームサービス等）への接続は「導入支援・正式版の設定」で行う（DEPLOY.md）
+    function val(x) { return typeof x === "function" ? x(values) : x; }
+    function shown(f) { return !f.visible || f.visible(values); }
 
-    function showForm() {
+    function showForm(focusName) {
       wrap.innerHTML = "";
       var form = h("form", { class: "form", novalidate: true });
       var summary = h("div", { class: "form-summary", role: "alert", tabindex: "-1", hidden: true });
       form.appendChild(summary);
       opts.fields.forEach(function (f) {
+        if (!shown(f)) return;
         var fid = id("f");
         var eid = fid + "-err";
+        var hid = fid + "-hint";
+        var req = !!val(f.required);
         var hasErr = !!errors[f.name];
-        var label = h(f.type === "radio" || f.type === "custom" ? "p" : "label", { class: "label", for: f.type === "radio" || f.type === "custom" ? null : fid, id: fid + "-label" },
-          f.label, " ", h("span", { class: f.required ? "badge-req" : "badge-opt", text: f.required ? T.required : T.optional }));
+        var group = f.type === "radio" || f.type === "custom";
+        var describedby = [f.hint ? hid : null, hasErr ? eid : null].filter(Boolean).join(" ") || null;
+        var label = h(group ? "p" : "label", { class: "label", for: group ? null : fid, id: fid + "-label" },
+          f.label, " ", h("span", { class: req ? "badge-req" : "badge-opt", text: req ? T.required : T.optional }));
         var control;
-        var common = { id: fid, name: f.name, "aria-invalid": hasErr ? "true" : null, "aria-describedby": hasErr ? eid : null, required: f.required || null };
+        var common = { id: fid, name: f.name, "aria-invalid": hasErr ? "true" : null, "aria-describedby": describedby, required: req || null };
+        var options = val(f.options) || [];
         if (f.type === "textarea") {
           control = h("textarea", Object.assign({ rows: 5 }, common));
           control.value = values[f.name] || "";
         } else if (f.type === "select") {
-          control = h("select", common, h("option", { value: "", text: T.choose }), f.options.map(function (o) { return h("option", { value: o.value, text: o.label }); }));
+          control = h("select", common, h("option", { value: "", text: T.choose }), options.map(function (o) { return h("option", { value: o.value, text: o.label }); }));
           control.value = values[f.name] || "";
         } else if (f.type === "radio") {
-          control = h("div", { class: "radio-group", role: "radiogroup", "aria-labelledby": fid + "-label", "aria-describedby": hasErr ? eid : null },
-            f.options.map(function (o, i) {
+          control = h("div", { class: "radio-group", role: "radiogroup", "aria-labelledby": fid + "-label", "aria-describedby": describedby },
+            options.map(function (o, i) {
               var rid = fid + "-" + i;
               var input = h("input", { type: "radio", id: rid, name: f.name, value: o.value });
               if (values[f.name] === o.value) input.checked = true;
-              return h("label", { class: "radio", for: rid }, input, h("span", { text: o.label }));
+              return h("label", { class: "radio", for: rid }, input, h("span", null, h("span", { class: "radio-title", text: o.label }), o.note ? h("span", { class: "radio-note", text: o.note }) : null));
             }));
         } else if (f.type === "custom") {
-          control = f.render({ value: values[f.name], set: function (v) { values[f.name] = v; }, labelId: fid + "-label", errorId: hasErr ? eid : null });
+          control = f.render({ value: values[f.name], set: function (v) { values[f.name] = v; }, labelId: fid + "-label", describedby: describedby });
         } else {
-          control = h("input", Object.assign({ type: f.type || "text", autocomplete: f.autocomplete || null }, common));
+          control = h("input", Object.assign({ type: f.type || "text", autocomplete: f.autocomplete || null, inputmode: f.inputmode || null }, common));
           control.value = values[f.name] || "";
         }
-        var field = h("div", { class: "field" + (hasErr ? " has-error" : "") }, label, control, hasErr ? h("p", { class: "error", id: eid, text: errors[f.name] }) : null);
-        form.appendChild(field);
+        if (f.rerender) {
+          control.addEventListener("change", function () { collect(form); delete errors[f.name]; showForm(f.name); });
+        }
+        form.appendChild(h("div", { class: "field" + (hasErr ? " has-error" : "") }, label, f.hint ? h("p", { class: "hint", id: hid, text: val(f.hint) }) : null, control, hasErr ? h("p", { class: "error", id: eid, text: errors[f.name] }) : null));
       });
+      if (opts.beforeActions) append(form, opts.beforeActions(values));
       if (!formsReady) form.appendChild(h("p", { class: "notice", text: T.notConfigured }));
-      form.appendChild(h("div", { class: "actions" }, button(T.confirm, "btn-primary", null, "submit")));
+      form.appendChild(h("div", { class: "actions" }, opts.cancel || null, button(T.confirm, "btn-primary", null, "submit")));
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         collect(form);
@@ -201,22 +276,32 @@
         }
       });
       wrap.appendChild(form);
+      if (focusName) {
+        var el = form.querySelector("[name='" + focusName + "']:checked, [name='" + focusName + "']");
+        if (el) el.focus();
+      }
     }
 
     function collect(form) {
       opts.fields.forEach(function (f) {
-        if (f.type === "custom") return;
+        if (f.type === "custom" || !shown(f)) return;
         if (f.type === "radio") { var c = form.querySelector("input[name='" + f.name + "']:checked"); values[f.name] = c ? c.value : ""; }
         else { var el = form.querySelector("[name='" + f.name + "']"); values[f.name] = el ? el.value.trim() : ""; }
       });
     }
 
+    function empty(v) { return v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0); }
     function validate() {
       errors = {};
       opts.fields.forEach(function (f) {
+        if (!shown(f)) return;
         var v = values[f.name];
-        if (f.required && (v === undefined || v === null || v === "")) errors[f.name] = f.type === "custom" ? (f.requiredMessage || T.errSelect) : f.type === "select" || f.type === "radio" ? T.errSelect : T.errRequired;
+        if (val(f.required) && empty(v)) errors[f.name] = f.requiredMessage || (f.type === "select" || f.type === "radio" ? T.errSelect : T.errRequired);
         else if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errors[f.name] = T.errEmail;
+        else if (f.type === "tel" && v && !/^[0-9０-９+\-‐ー()（） ]{8,}$/.test(v)) errors[f.name] = T.errPhone;
+        else if (f.name === "postal" && v && lang === "ja" && !/^[0-9０-９]{3}[-‐ー−]?[0-9０-９]{4}$/.test(v)) errors[f.name] = T.errPostal;
+        // 選択肢が変わって、前に選んだ値が今の選択肢に無いとき
+        else if ((f.type === "radio" || f.type === "select") && v && !(val(f.options) || []).some(function (o) { return o.value === v; })) errors[f.name] = T.errSelect;
       });
       return Object.keys(errors).length === 0;
     }
@@ -224,44 +309,64 @@
     function display(f) {
       var v = values[f.name];
       if (f.format) return f.format(v, values);
-      if (f.options) { for (var i = 0; i < f.options.length; i++) if (f.options[i].value === v) return f.options[i].label; }
+      var options = val(f.options);
+      if (options) { for (var i = 0; i < options.length; i++) if (options[i].value === v) return options[i].label; }
       return v || "—";
+    }
+    function rows() {
+      var r = [];
+      if (values._receipt) r.push([T.receipt, values._receipt]);
+      opts.fields.forEach(function (f) { if (shown(f)) r.push([f.label, display(f)]); });
+      if (opts.extraRows) r = r.concat(opts.extraRows(values));
+      return r;
     }
 
     function showConfirm() {
       wrap.innerHTML = "";
+      if (opts.receipt && !values._receipt) values._receipt = receiptNo();
       var heading = h("h3", { class: "step-title", tabindex: "-1", text: T.confirmHeading });
-      var dl = h("dl", { class: "confirm" }, opts.fields.map(function (f) { return [h("dt", { text: f.label }), h("dd", { text: display(f) })]; }));
+      var dl = h("dl", { class: "confirm" }, opts.fields.filter(shown).map(function (f) { return [h("dt", { text: f.label }), h("dd", { text: display(f) })]; }));
       var extra = opts.summary ? opts.summary(values) : null;
-      var sendBtn = button(MODE.demo ? T.sendDemo : T.send, "btn-primary", function () { if (formsReady) showDone(); });
+      var label = opts.sendLabel ? opts.sendLabel(MODE.demo) : (MODE.demo ? T.sendDemo : T.send);
+      var sendBtn = button(label, "btn-primary", function () {
+        if (!formsReady || sendBtn.disabled) return;
+        sendBtn.disabled = true; // 連打による二重送信を防ぐ（SONARIA の申込フォームと同じ考え方）
+        showDone(deliver(opts.subject + (values._receipt ? "（" + values._receipt + "）" : ""), rows()));
+      });
       if (!formsReady) sendBtn.disabled = true;
-      wrap.appendChild(h("div", { class: "confirm-box" }, heading, dl, extra, !formsReady ? h("p", { class: "notice", text: T.notConfigured }) : null,
-        h("div", { class: "actions" }, button(T.back, "btn-ghost", showForm), sendBtn)));
+      wrap.appendChild(h("div", { class: "confirm-box" }, heading, extra, dl, !formsReady ? h("p", { class: "notice", text: T.notConfigured }) : null,
+        h("div", { class: "actions" }, button(T.back, "btn-ghost", function () { showForm(); }), sendBtn)));
       heading.focus();
     }
 
-    function showDone() {
+    function showDone(how) {
       // 体験版: どこにも送らない。入力内容はこの画面を離れると消える
       wrap.innerHTML = "";
-      var heading = h("h3", { class: "step-title", tabindex: "-1", text: opts.doneHeading || T.doneHeading });
-      wrap.appendChild(h("div", { class: "done-box", role: "status" }, heading, h("p", { text: opts.doneText || "" }), h("p", { class: "notice", text: T.demoDone }),
-        button(T.again, "btn-ghost", function () { values = {}; errors = {}; showForm(); if (opts.onReset) opts.onReset(); })));
-      live.textContent = T.doneHeading;
+      var title = how === "mailto" ? T.mailtoHeading : (MODE.demo ? (opts.doneHeading || T.doneHeading) : (opts.doneHeadingProd || T.send));
+      var heading = h("h3", { class: "step-title", tabindex: "-1", text: title });
+      wrap.appendChild(h("div", { class: "done-box", role: "status" }, heading,
+        values._receipt ? h("p", { class: "receipt" }, T.receipt + "：", h("strong", { text: values._receipt })) : null,
+        opts.doneText ? h("p", { text: opts.doneText }) : null,
+        opts.done ? opts.done(values) : null,
+        how === "mailto" ? h("p", { class: "notice", text: T.mailtoDone(FORMS.to) }) : null,
+        MODE.demo ? h("p", { class: "notice", text: T.demoDone }) : null,
+        button(T.again, "btn-ghost", function () { values = opts.initial ? Object.assign({}, opts.initial) : {}; errors = {}; showForm(); if (opts.onReset) opts.onReset(); })));
+      live.textContent = title;
       heading.focus();
+      if (opts.onDone) opts.onDone(values);
     }
 
     showForm();
     return h("div", null, wrap, live);
   }
 
-  // ---------- カレンダー（予約の希望日）----------
-  function calendar(api, cfg) {
+  // ---------- カレンダー（日にちを選ぶ）----------
+  function calendar(cfg, selected, onSelect) {
     var start = today(); start.setDate(start.getDate() + 1);
     var end = today(); end.setDate(end.getDate() + (cfg.daysAhead || 45));
     var closed = cfg.closedWeekdays || [];
-    var selected = api.value ? new Date(api.value) : null;
     var view = new Date((selected || start).getFullYear(), (selected || start).getMonth(), 1);
-    var box = h("div", { class: "calendar", role: "group", "aria-labelledby": api.labelId, "aria-describedby": api.errorId });
+    var box = h("div", { class: "calendar" });
     function render() {
       box.innerHTML = "";
       var prev = new Date(view.getFullYear(), view.getMonth() - 1, 1);
@@ -277,22 +382,75 @@
       var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
       for (var d = 1; d <= days; d++) {
         (function (date) {
-          var off = date < start || date > end || closed.indexOf(date.getDay()) >= 0;
+          var isClosed = closed.indexOf(date.getDay()) >= 0;
+          var off = date < start || date > end || isClosed;
           var isSel = sameDay(date, selected);
           grid.appendChild(h("button", {
-            type: "button", class: "cal-day" + (isSel ? " is-selected" : "") + (closed.indexOf(date.getDay()) >= 0 ? " is-closed" : ""),
+            type: "button", class: "cal-day" + (isSel ? " is-selected" : "") + (isClosed ? " is-closed" : "") + (cfg.marked && cfg.marked(date) ? " is-marked" : ""),
             disabled: off || null, "aria-pressed": isSel ? "true" : "false",
-            "aria-label": T.date(date) + (closed.indexOf(date.getDay()) >= 0 ? "（" + T.closed + "）" : ""),
-            onclick: function () { selected = date; api.set(date.toISOString()); render(); var b = box.querySelector(".is-selected"); if (b) b.focus(); },
+            "aria-label": T.date(date) + (isClosed ? "（" + T.closed + "）" : ""),
+            onclick: function () { selected = date; onSelect(date); },
           }, String(date.getDate())));
         })(new Date(view.getFullYear(), view.getMonth(), d));
       }
       box.appendChild(head);
       box.appendChild(grid);
-      box.appendChild(h("p", { class: "cal-selected" }, T.selectedDate + "：", h("strong", { text: selected ? T.date(selected) : T.noDate })));
     }
     render();
     return box;
+  }
+
+  // ---------- 候補日時（SONARIA のレッスン申込と同じ挙動: 日 → 開始時刻、最大 N 件、希望順に並べ替え）----------
+  function candidatePicker(api, cfg) {
+    var max = cfg.maxCandidates || 3;
+    var list = (api.value || []).slice();
+    var active = null;
+    var box = h("div", { class: "candidates", role: "group", "aria-labelledby": api.labelId, "aria-describedby": api.describedby });
+    function key(c) { return c.date + " " + c.time; }
+    function has(date, time) { return list.some(function (c) { return c.date === date && c.time === time; }); }
+    function isoDay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function label(c) { return T.date(parseDate(c.date)) + " " + c.time; }
+    function commit() { api.set(list.slice()); render(); }
+    function render() {
+      box.innerHTML = "";
+      var cal = calendar({ daysAhead: cfg.daysAhead, closedWeekdays: cfg.closedWeekdays, marked: function (d) { return list.some(function (c) { return c.date === isoDay(d); }); } }, active, function (d) { active = d; render(); var b = box.querySelector(".cal-day.is-selected"); if (b) b.focus(); });
+      box.appendChild(cal);
+      var times = h("div", { class: "time-chips", role: "group", "aria-label": T.times });
+      if (!active) times.appendChild(h("p", { class: "muted", text: T.pickDateFirst }));
+      else {
+        times.appendChild(h("p", { class: "time-day", text: T.date(active) }));
+        times.appendChild(h("div", { class: "chips" }, (cfg.times || []).map(function (t) {
+          var day = isoDay(active);
+          var on = has(day, t);
+          return h("button", { type: "button", class: "chip" + (on ? " is-on" : ""), "aria-pressed": on ? "true" : "false", disabled: !on && list.length >= max ? true : null,
+            onclick: function () {
+              if (on) list = list.filter(function (c) { return !(c.date === day && c.time === t); });
+              else if (list.length < max) list.push({ date: day, time: t });
+              commit();
+              var b = box.querySelector(".chip[aria-pressed='true'], .chip"); if (b) b.focus();
+            } }, t);
+        })));
+      }
+      box.appendChild(times);
+      if (list.length >= max) box.appendChild(h("p", { class: "muted", text: T.candidatesMax(max) }));
+      if (list.length) {
+        box.appendChild(h("p", { class: "label", text: T.selected }));
+        box.appendChild(h("ol", { class: "cand-list" }, list.map(function (c, i) {
+          return h("li", { class: "cand" },
+            h("span", { class: "cand-rank", text: T.priority(i + 1) }),
+            h("span", { class: "cand-label", text: label(c) }),
+            h("button", { type: "button", class: "icon-btn", "aria-label": T.moveUp + "：" + label(c), disabled: i === 0 || null, onclick: function () { var x = list[i - 1]; list[i - 1] = list[i]; list[i] = x; commit(); } }, "↑"),
+            h("button", { type: "button", class: "icon-btn", "aria-label": T.moveDown + "：" + label(c), disabled: i === list.length - 1 || null, onclick: function () { var x = list[i + 1]; list[i + 1] = list[i]; list[i] = x; commit(); } }, "↓"),
+            h("button", { type: "button", class: "icon-btn", "aria-label": T.removeItem + "：" + label(c), onclick: function () { list.splice(i, 1); commit(); } }, "×"));
+        })));
+      }
+      box.appendChild(h("p", { class: "note", text: T.notBooking }));
+    }
+    render();
+    return box;
+  }
+  function formatCandidates(v) {
+    return (v || []).map(function (c, i) { return T.priority(i + 1) + " " + T.date(parseDate(c.date)) + " " + c.time; }).join("\n") || "—";
   }
 
   // ---------- 共通の枠（ヘッダー・フッター・デモバナー）----------
@@ -387,12 +545,14 @@
     var b = x.booking;
     var courseOpts = x.courses.map(function (c) { return { value: c.id, label: c.name }; });
     var form = buildForm({
+      subject: C.site.name + "：" + b.heading,
+      receipt: true,
       fields: [
         { name: "course", label: T.course, type: "select", required: true, options: courseOpts },
-        { name: "date", label: T.dateLabel, type: "custom", required: true, requiredMessage: T.errDate, render: function (api) { return calendar(api, b); }, format: function (v) { return v ? T.date(new Date(v)) : "—"; } },
-        { name: "time", label: T.time, type: "radio", required: true, options: b.slots.map(function (s) { return { value: s, label: s }; }) },
+        { name: "candidates", label: T.candidates, type: "custom", required: true, requiredMessage: T.errCandidates, hint: T.candidatesHelp(b.maxCandidates || 3), render: function (api) { return candidatePicker(api, b); }, format: formatCandidates },
         { name: "name", label: T.name, type: "text", required: true, autocomplete: "name" },
         { name: "email", label: T.email, type: "email", required: true, autocomplete: "email" },
+        { name: "phone", label: T.phone, type: "tel", required: false, autocomplete: "tel", inputmode: "tel" },
         { name: "notes", label: T.notes, type: "textarea", required: false },
       ],
       doneText: b.doneText,
@@ -401,51 +561,139 @@
     return [pageHead("lessons"), courses, fees, hours, targets, trial, booking];
   }
 
+  // ショップ。決済はしない。注文を受け付け、お店がメールで振込先などを案内し、入金を確認してから発送・送付する（アナログな運用）
   function shopPage() {
     var x = C.shop;
-    var cart = store.get("cart:" + C.site.name) || {};
+    var o = x.order || {};
+    var cartKey = "cart:" + C.site.name;
+    var cart = store.get(cartKey) || {};
     var live = h("div", { class: "sr-only", "aria-live": "polite" });
     var cartBox = h("div", { class: "cart", id: "cart" });
+    var main = h("div", { class: "wrap shop-grid" });
     function product(idv) { for (var i = 0; i < x.products.length; i++) if (x.products[i].id === idv) return x.products[i]; return null; }
-    function save() { store.set("cart:" + C.site.name, cart); renderCart(); }
-    function add(p) { cart[p.id] = (cart[p.id] || 0) + 1; save(); live.textContent = T.added + "：" + p.name; }
+    function lines() { return Object.keys(cart).filter(function (k) { return cart[k] > 0 && product(k); }).map(function (k) { return { p: product(k), qty: cart[k] }; }); }
+    function subtotal() { return lines().reduce(function (s, l) { return s + l.p.price * l.qty; }, 0); }
+    function hasPhysical() { return lines().some(function (l) { return l.p.type === "physical"; }); }
+    function hasDigital() { return lines().some(function (l) { return l.p.type !== "physical"; }); }
+    function save() { store.set(cartKey, cart); renderCart(); }
+    function add(p) { cart[p.id] = Math.min(99, (cart[p.id] || 0) + 1); save(); live.textContent = T.added + "：" + p.name; }
+    function typeTag(p) { return h("span", { class: "type-tag", text: p.type === "physical" ? T.physical : T.digital }); }
     function cover(p) {
       return h("div", { class: "cover tone-" + (p.cover && p.cover.tone || "a"), "aria-hidden": "true" },
         h("span", { class: "cover-cat", text: p.category }), h("span", { class: "cover-name", text: p.cover && p.cover.label || p.name }));
     }
+
+    // 送料・手数料（配送のときだけ送料。一定額以上で無料。代金引換などの手数料は支払い方法ごと）
+    function payment(v) { return (o.payments || []).filter(function (p) { return p.value === v.payment; })[0] || null; }
+    function shippingFee(v) {
+      if (!hasPhysical() || (o.delivery && v.delivery !== "ship")) return 0;
+      var s = o.shipping || {};
+      if (s.freeOver && subtotal() >= s.freeOver) return 0;
+      return s.fee || 0;
+    }
+    function totals(v) {
+      var sub = subtotal();
+      var ship = shippingFee(v);
+      var pay = payment(v);
+      var fee = pay && pay.fee ? pay.fee : 0;
+      return { sub: sub, ship: ship, fee: fee, total: sub + ship + fee };
+    }
+    function totalsTable(v) {
+      var t = totals(v);
+      var physical = hasPhysical() && (!o.delivery || v.delivery === "ship");
+      return h("dl", { class: "totals" },
+        h("dt", { text: T.subtotal }), h("dd", { text: T.yen(t.sub) }),
+        physical ? [h("dt", { text: T.shipping }), h("dd", { text: t.ship ? T.yen(t.ship) : T.free })] : null,
+        t.fee ? [h("dt", { text: T.fee }), h("dd", { text: T.yen(t.fee) })] : null,
+        h("dt", { class: "totals-total", text: T.total }), h("dd", { class: "totals-total", text: T.yen(t.total) }));
+    }
+    function itemsList() {
+      return h("ul", { class: "order-list" }, lines().map(function (l) {
+        return h("li", null, h("span", null, l.p.name + " × " + l.qty, " ", typeTag(l.p)), h("span", { text: T.yen(l.p.price * l.qty) }));
+      }));
+    }
+
     function renderCart() {
       cartBox.innerHTML = "";
-      var ids = Object.keys(cart).filter(function (k) { return cart[k] > 0 && product(k); });
-      var total = 0;
-      cartBox.appendChild(h("h2", { class: "cart-title", id: "cart-title" }, T.cart, " ", h("span", { class: "cart-count", text: "(" + ids.reduce(function (s, k) { return s + cart[k]; }, 0) + ")" })));
-      if (!ids.length) { cartBox.appendChild(h("p", { class: "muted", text: T.cartEmpty })); return; }
-      cartBox.appendChild(h("ul", { class: "cart-list" }, ids.map(function (k) {
-        var p = product(k);
-        var line = p.price * cart[k];
-        total += line;
+      var ls = lines();
+      cartBox.appendChild(h("h2", { class: "cart-title", id: "cart-title" }, T.cart, " ", h("span", { class: "cart-count", text: "(" + ls.reduce(function (s, l) { return s + l.qty; }, 0) + ")" })));
+      if (!ls.length) { cartBox.appendChild(h("p", { class: "muted", text: T.cartEmpty })); return; }
+      cartBox.appendChild(h("ul", { class: "cart-list" }, ls.map(function (l) {
+        var k = l.p.id;
         return h("li", { class: "cart-item" },
-          h("p", { class: "cart-name", text: p.name }),
-          h("div", { class: "qty", role: "group", "aria-label": T.qty + "：" + p.name },
+          h("p", { class: "cart-name", text: l.p.name }),
+          h("div", { class: "qty", role: "group", "aria-label": T.qty + "：" + l.p.name },
             h("button", { type: "button", class: "qty-btn", "aria-label": T.decrease, onclick: function () { cart[k] = Math.max(0, cart[k] - 1); if (!cart[k]) delete cart[k]; save(); } }, "−"),
-            h("span", { class: "qty-num", "aria-live": "polite", text: String(cart[k]) }),
-            h("button", { type: "button", class: "qty-btn", "aria-label": T.increase, onclick: function () { cart[k] = Math.min(99, cart[k] + 1); save(); } }, "+")),
-          h("p", { class: "cart-line", text: T.yen(line) }),
+            h("span", { class: "qty-num", "aria-live": "polite", text: String(l.qty) }),
+            h("button", { type: "button", class: "qty-btn", "aria-label": T.increase, disabled: l.qty >= 99 || null, onclick: function () { cart[k] = Math.min(99, cart[k] + 1); save(); } }, "+")),
+          h("p", { class: "cart-line", text: T.yen(l.p.price * l.qty) }),
           h("button", { type: "button", class: "link-btn", onclick: function () { delete cart[k]; save(); }, text: T.remove }));
       })));
-      cartBox.appendChild(h("p", { class: "cart-total" }, T.total, h("strong", { text: T.yen(total) })));
-      cartBox.appendChild(button(T.checkout, "btn-primary btn-block", function () { checkout(ids, total); }));
+      cartBox.appendChild(h("p", { class: "cart-total" }, T.subtotal, h("strong", { text: T.yen(subtotal()) })));
+      if (hasPhysical() && o.shipping && o.shipping.freeOver) cartBox.appendChild(h("p", { class: "muted", text: T.shippingFreeOver(o.shipping.freeOver) }));
+      cartBox.appendChild(button(T.checkout, "btn-primary btn-block", showOrder));
     }
-    function checkout(ids, total) {
-      // 体験版: 決済画面は作らない。カード番号などの入力欄も置かない
-      cartBox.innerHTML = "";
-      var heading = h("h2", { class: "cart-title", tabindex: "-1", text: T.orderHeading });
-      cartBox.appendChild(heading);
-      cartBox.appendChild(h("ul", { class: "order-list" }, ids.map(function (k) { var p = product(k); return h("li", null, h("span", { text: p.name + " × " + cart[k] }), h("span", { text: T.yen(p.price * cart[k]) })); })));
-      cartBox.appendChild(h("p", { class: "cart-total" }, T.total, h("strong", { text: T.yen(total) })));
-      cartBox.appendChild(h("p", { class: "notice", role: "status", text: T.orderEnd }));
-      cartBox.appendChild(button(T.clearCart, "btn-ghost btn-block", function () { cart = {}; save(); }));
+
+    // 注文手続き（入力 → 確認 → 受付）。カード番号などのお支払い情報は扱わない
+    function showOrder() {
+      var physical = hasPhysical();
+      var digitalOnly = !physical;
+      var deliveryOpts = o.delivery || null;
+      var cancel = button(T.continueShopping, "btn-ghost", showProducts);
+      var form = buildForm({
+        subject: C.site.name + "：" + T.orderTitle,
+        receipt: true,
+        initial: { delivery: deliveryOpts && deliveryOpts.length === 1 ? deliveryOpts[0].value : "" },
+        fields: [
+          { name: "name", label: T.name, type: "text", required: true, autocomplete: "name" },
+          { name: "email", label: T.email, type: "email", required: true, autocomplete: "email" },
+          { name: "phone", label: T.phone, type: "tel", autocomplete: "tel", inputmode: "tel", required: function (v) { return physical || (payment(v) && payment(v).needsPhone); } },
+          { name: "delivery", label: T.delivery, type: "radio", rerender: true, required: true, visible: function () { return physical && !!deliveryOpts; }, options: deliveryOpts || [] },
+          { name: "postal", label: T.postal, type: "text", autocomplete: "postal-code", inputmode: "numeric", required: true, visible: function (v) { return physical && (!deliveryOpts || v.delivery === "ship"); } },
+          { name: "address", label: T.address, type: "text", autocomplete: "street-address", required: true, visible: function (v) { return physical && (!deliveryOpts || v.delivery === "ship"); } },
+          { name: "payment", label: T.payment, type: "radio", rerender: true, required: true,
+            options: function (v) {
+              // 支払い方法の条件: only: "ship"（配送のときだけ。代金引換など）／"pickup"（受け取りのときだけ。現金など）
+              return (o.payments || []).filter(function (p) {
+                if (!p.only) return true;
+                if (digitalOnly) return false;
+                return deliveryOpts ? v.delivery === p.only : p.only === "ship";
+              });
+            } },
+          { name: "notes", label: T.notes, type: "textarea", required: false },
+        ],
+        summary: function (v) { return h("div", { class: "order-summary" }, h("p", { class: "label", text: T.orderItems }), itemsList(), totalsTable(v)); },
+        extraRows: function (v) {
+          var t = totals(v);
+          return lines().map(function (l) { return [l.p.name, l.qty + " × " + T.yen(l.p.price)]; })
+            .concat([[T.subtotal, T.yen(t.sub)], [T.shipping, T.yen(t.ship)], [T.fee, T.yen(t.fee)], [T.total, T.yen(t.total)]]);
+        },
+        sendLabel: function (demo) { return demo ? T.orderSendDemo : T.orderSend; },
+        doneHeading: T.orderDoneHeading,
+        doneHeadingProd: T.orderDoneProd,
+        done: function (v) {
+          var pay = payment(v);
+          var steps = (pay && pay.steps ? pay.steps : []).slice();
+          if (hasDigital() && o.digitalNote) steps.push(o.digitalNote);
+          return [h("div", { class: "order-summary" }, itemsList(), totalsTable(v)),
+            steps.length ? [h("p", { class: "label", text: T.nextSteps }), h("ol", { class: "steps" }, steps.map(function (s) { return h("li", { text: s }); }))] : null];
+        },
+        onDone: function () { cart = {}; store.set(cartKey, cart); },
+        onReset: showProducts,
+        cancel: cancel,
+      });
+      main.innerHTML = "";
+      var heading = h("h2", { class: "section-title", tabindex: "-1", text: T.orderTitle });
+      main.appendChild(h("div", { class: "order" }, heading,
+        h("div", { class: "order-summary" }, h("p", { class: "label", text: T.orderItems }), itemsList()),
+        o.notice ? h("p", { class: "notice", text: o.notice }) : null,
+        h("p", { class: "muted", text: T.noCard }),
+        form));
+      main.classList.add("is-order");
       heading.focus();
+      window.scrollTo(0, main.getBoundingClientRect().top + window.pageYOffset - 90);
     }
+
     var dialog = h("dialog", { class: "dialog", "aria-labelledby": "dlg-title" });
     function openDetail(p) {
       dialog.innerHTML = "";
@@ -453,24 +701,33 @@
         h("button", { type: "button", class: "dialog-close", "aria-label": T.close, onclick: function () { dialog.close(); } }, "×"),
         cover(p),
         h("h2", { class: "dialog-title", id: "dlg-title", text: p.name }),
+        h("p", null, typeTag(p)),
         h("p", { class: "price-lg", text: T.yen(p.price) }),
         paragraphs(p.detail || p.body),
         button(T.addToCart, "btn-primary btn-block", function () { add(p); dialog.close(); })));
       if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
     }
     dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-    var grid = h("ul", { class: "products" }, x.products.map(function (p) {
-      return h("li", { class: "product" }, cover(p),
-        h("div", { class: "product-body" },
-          h("p", { class: "product-cat", text: p.category }),
-          h("h3", { class: "product-name", text: p.name }),
-          h("p", { class: "product-desc", text: p.body }),
-          h("p", { class: "price", text: T.yen(p.price) }),
-          h("div", { class: "product-actions" }, button(T.addToCart, "btn-primary", function () { add(p); }), button(T.details, "btn-ghost", function () { openDetail(p); }))));
-    }));
-    renderCart();
-    var layout = h("section", { class: "section shop", "aria-label": C.nav.shop }, h("div", { class: "wrap shop-grid" }, grid, h("aside", { class: "cart-wrap", "aria-labelledby": "cart-title" }, cartBox)));
-    return [pageHead("shop"), layout, dialog, live];
+
+    function showProducts() {
+      main.innerHTML = "";
+      main.classList.remove("is-order");
+      var grid = h("ul", { class: "products" }, x.products.map(function (p) {
+        return h("li", { class: "product" }, cover(p),
+          h("div", { class: "product-body" },
+            h("p", { class: "product-cat" }, p.category, " ", typeTag(p)),
+            h("h3", { class: "product-name", text: p.name }),
+            h("p", { class: "product-desc", text: p.body }),
+            h("p", { class: "price", text: T.yen(p.price) }),
+            h("div", { class: "product-actions" }, button(T.addToCart, "btn-primary", function () { add(p); }), button(T.details, "btn-ghost", function () { openDetail(p); }))));
+      }));
+      main.appendChild(grid);
+      main.appendChild(h("aside", { class: "cart-wrap", "aria-labelledby": "cart-title" }, cartBox));
+      renderCart();
+    }
+    showProducts();
+    var how = o.howTo ? section("shop-how", o.howTo.heading, h("ol", { class: "steps steps-cards" }, o.howTo.steps.map(function (s) { return h("li", { text: s }); }))) : null;
+    return [pageHead("shop"), h("section", { class: "section shop", "aria-label": C.nav.shop }, main), how, dialog, live];
   }
 
   function concertsPage() {
@@ -486,6 +743,9 @@
       var types = c.price.map(function (p, i) { return { value: String(i), label: priceText(p) }; });
       var counts = [1, 2, 3, 4, 5, 6].map(function (n) { return { value: String(n), label: T.sheets(n) }; });
       var form = buildForm({
+        subject: C.site.name + "：" + T.ticketHeading + "（" + c.title + "）",
+        receipt: true,
+        doneHeading: T.ticketHeading + " — " + T.doneHeading,
         fields: [
           { name: "type", label: T.ticketType, type: "select", required: true, options: types },
           { name: "count", label: T.count, type: "select", required: true, options: counts },
@@ -500,7 +760,7 @@
       });
       dialog.appendChild(h("div", { class: "dialog-inner" },
         h("button", { type: "button", class: "dialog-close", "aria-label": T.close, onclick: function () { dialog.close(); } }, "×"),
-        h("h2", { class: "dialog-title", id: "tk-title", text: T.ticketHeading }),
+        h("h2", { class: "dialog-title", id: "tk-title", text: T.ticketHeading + (MODE.demo ? "（" + T.demoTag + "）" : "") }),
         h("p", { class: "muted", text: c.title + " ／ " + T.date(c._date) }),
         form));
       if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
@@ -515,7 +775,7 @@
             h("dt", { text: T.venue }), h("dd", { text: c.venue }),
             h("dt", { text: T.ticket }), h("dd", { text: c.price.map(priceText).join(" ／ ") })),
           h("details", { class: "concert-detail" }, h("summary", { text: T.program }), paragraphs(c.body), c.program ? h("ul", { class: "program" }, c.program.map(function (p) { return h("li", { text: p }); })) : null),
-          !isPast ? button(T.apply, "btn-primary", function () { openTicket(c); }) : null));
+          !isPast ? button(MODE.demo ? T.apply : T.applyProd, "btn-primary", function () { openTicket(c); }) : null));
     }
     var up = section("upcoming", T.upcoming, h("ul", { class: "concerts" }, upcoming.map(function (c) { return card(c, false); })));
     var pa = past.length ? section("past", T.past, h("ul", { class: "concerts concerts-past" }, past.map(function (c) { return card(c, true); }))) : null;
@@ -525,6 +785,7 @@
   function contactPage() {
     var x = C.contact;
     var form = buildForm({
+      subject: C.site.name + "：" + C.nav.contact,
       fields: [
         { name: "name", label: T.name, type: "text", required: true, autocomplete: "name" },
         { name: "email", label: T.email, type: "email", required: true, autocomplete: "email" },

@@ -58,6 +58,39 @@ test("共通エンジンと内容は、外部へ送信しない・お支払い�
   }
 });
 
+test("フォームの送信先は SONARIA と無関係で、初期値は「送信しない」", () => {
+  const engine = fs.readFileSync(path.join(templatesDir, "core/template.js"), "utf8");
+  assert.ok(!/supabase|functions\/v1|SONARIA_|sonaria\.|mukkoo/i.test(engine), "共通エンジンに SONARIA の受付先がある");
+  for (const id of builtIds) {
+    const c = readContent(id);
+    assert.equal(JSON.stringify(c.forms), JSON.stringify({ method: "none", to: "", endpoint: "" }), `${id}: forms の初期値`);
+  }
+});
+
+test("ショップは決済をせず、振込などアナログな支払いと注文後の流れを持つ", () => {
+  for (const id of builtIds) {
+    const c = readContent(id);
+    const o = c.shop.order;
+    assert.ok(o && o.payments.length >= 1, `${id}: 支払い方法`);
+    assert.ok(o.payments.some((p) => p.value === "bank" && !p.only), `${id}: 銀行振込はどの注文でも選べる`);
+    for (const p of o.payments) {
+      assert.ok(Array.isArray(p.steps) && p.steps.length >= 2, `${id}: ${p.value} の注文後の流れ`);
+      assert.ok(!p.only || ["ship", "pickup"].includes(p.only), `${id}: ${p.value}.only`);
+    }
+    assert.ok(Number.isInteger(o.shipping.fee) && o.shipping.fee >= 0, `${id}: 送料`);
+    for (const pr of c.shop.products) assert.ok(["digital", "physical"].includes(pr.type), `${id}: ${pr.id}.type`);
+    assert.ok(c.shop.products.some((p) => p.type === "physical") && c.shop.products.some((p) => p.type === "digital"), `${id}: 配送とダウンロードの両方の例`);
+  }
+});
+
+test("レッスンの申し込みは候補日時（SONARIA と同じ挙動）を使う", () => {
+  for (const id of builtIds) {
+    const b = readContent(id).lessons.booking;
+    assert.ok(Array.isArray(b.times) && b.times.length >= 3 && b.times.every((t) => /^\d{2}:\d{2}$/.test(t)), `${id}: 開始時刻`);
+    assert.ok(b.maxCandidates >= 1 && b.maxCandidates <= 5, `${id}: 候補の数`);
+  }
+});
+
 test("体験版: 5 ページ・noindex・demo モード・販売ページへ戻る URL", () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "tpl-demo-"));
   const res = buildTemplates({ mode: "demo", out });
