@@ -12632,7 +12632,7 @@
         },
         "parts_publisher": "C.F. Peters, Leipzig, ca.1882, plate 6686",
         "parts_editor": "Andreas Moser; Hugo Becker",
-        "edition_comparison": "Breitkopf score #64148 vs Peters four parts #01890, #01891, #01892, #01893. Johann André 1824 complete score #428121; Neue Mozart-Ausgabe (Ludwig Finscher, Bärenreiter 1961) #484902 is research reference only pending rights. NMA #484903 is a fragment, not a complete score. Cross-edition discrepancies require inspection."
+        "edition_comparison": "Breitkopf score #64148 vs Peters four parts #01890, #01891, #01892, #01893. Johann André 1824 complete score #428121; Neue Mozart-Ausgabe (Ludwig Finscher, Bärenreiter 1961) #484902 is research reference only pending rights. NMA #484903 is a fragment, not a complete score. Cross-edition discrepancies require inspection. | 2026-12-04: Gory same-editor score #53483, parts 53484, 53485, 53486, 53487; publisher/editor Gory (2010), CC BY 3.0 stated on IMSLP; actual PDF and Japanese rights not approved."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12652,17 +12652,79 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_publisher_editor_metadata_checked_pdf_uninspected",
-        "parts": "all_four_file_identifiers_listed_uninspected",
+        "parts": "four_individual_files_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_checked_site_inventory_unverified",
+        "duplication": "main_catalog_metadata_no_matching_K_number_live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "Candidate only. Verify all four parts, editorial differences between Breitkopf and Peters, movement/page integrity, scan legibility, PDF hashes and SONARIA catalog duplicates, and Japanese redistribution rights. Do not download, approve or publish.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-04",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64148",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective; exact individual editor unspecified",
+        "publication_date": "1882",
+        "scope": "Complete score, W.A.M. 589; metadata only",
+        "evidence": "IMSLP Scores and Parts #64148; PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01890",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "violin_1 part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01891",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "violin_2 part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01892",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "viola part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01893",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "cello part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition Breitkopf parts not identified",
+        "same-edition Peters score not identified",
+        "PDF movement and pagination integrity not inspected"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-04T07:20:51+09:00",
+          "finding": "Breitkopf score #64148 and Peters individual parts #01890, #01891, #01892, #01893 are different editions. Alternative Gory same-editor score #53483 and parts #53484, #53485, #53486, #53487; verify rights and PDF before use. André score #428121; Bärenreiter/Finscher #484902 reference only. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no23-k590-breitkopf-1882",
@@ -12687,7 +12749,7 @@
         },
         "parts_publisher": "C.F. Peters, Leipzig, ca.1882, plate 6686",
         "parts_editor": "Andreas Moser; Hugo Becker",
-        "edition_comparison": "Breitkopf score #64149 vs Peters four parts #01894, #01895, #01896, #01897. Neue Mozart-Ausgabe (Ludwig Finscher, Bärenreiter 1961) #484904 is research reference only pending rights. Autograph score #641159; verify against first/early print variants. Cross-edition discrepancies require inspection."
+        "edition_comparison": "Breitkopf score #64149 vs Peters four parts #01894, #01895, #01896, #01897. Neue Mozart-Ausgabe (Ludwig Finscher, Bärenreiter 1961) #484904 is research reference only pending rights. Autograph score #641159; verify against first/early print variants. Cross-edition discrepancies require inspection. | 2026-12-04: Gory same-editor score #53488, parts 53489, 53490, 53491, 53492; publisher/editor Gory (2010), CC BY 3.0 stated on IMSLP; actual PDF and Japanese rights not approved."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12707,17 +12769,79 @@
       "checklist": {
         "work_identity": "source_metadata_checked",
         "edition": "historical_publisher_editor_metadata_checked_pdf_uninspected",
-        "parts": "all_four_file_identifiers_listed_uninspected",
+        "parts": "four_individual_files_identified_pdf_uninspected",
         "pdf_integrity": "unchecked",
-        "duplication": "queue_checked_site_inventory_unverified",
+        "duplication": "main_catalog_metadata_no_matching_K_number_live_site_unverified",
         "rights": "unverified_japan_republication",
         "publish": "not_approved"
       },
       "rights_status": "unknown",
       "notes": "Candidate only. Verify all four parts, editorial differences between Breitkopf and Peters, movement/page integrity, scan legibility, PDF hashes and SONARIA catalog duplicates, and Japanese redistribution rights. Do not download, approve or publish.",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-04",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64149",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective; exact individual editor unspecified",
+        "publication_date": "1882",
+        "scope": "Complete score, W.A.M. 590; metadata only",
+        "evidence": "IMSLP Scores and Parts #64149; PDF not inspected"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "01894",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "violin_1 part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "01895",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "violin_2 part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "01896",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "viola part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "01897",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "C.F. Peters",
+          "editor": "Andreas Moser; Hugo Becker",
+          "scope": "cello part; original quartet",
+          "evidence": "IMSLP Scores and Parts listing; PDF contents uninspected"
+        }
+      },
+      "score_part_edition_match": "different_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "same-edition Breitkopf parts not identified",
+        "same-edition Peters score not identified",
+        "PDF movement and pagination integrity not inspected"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.23_in_F_major%2C_K.590_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-04T07:20:51+09:00",
+          "finding": "Breitkopf score #64149 and Peters individual parts #01894, #01895, #01896, #01897 are different editions. Alternative Gory same-editor score #53488 and parts #53489, #53490, #53491, #53492; verify rights and PDF before use. Autograph #641159; Bärenreiter/Finscher #484904 reference only. No PDF obtained."
+        }
+      ]
     },
     {
       "id": "mozart-violin-sonata-k6-breitkopf-1879",
