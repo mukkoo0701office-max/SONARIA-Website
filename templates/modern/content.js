@@ -10,6 +10,15 @@ window.SITE_CONTENT = {
   lang: "ja",
   theme: { layout: "modern" },
 
+  /*
+   * フォームの送信先（正式版で設定する）。SONARIA には送られません。
+   *   method: "none"   … 送信しない（設定するまでは送信ボタンが押せません）
+   *   method: "mailto" … お客さまのメールアプリが開き、入力内容が本文に入ります。to に受け取るメールアドレスを書きます
+   *   method: "post"   … ご自身で契約したフォームサービスに送ります。endpoint にサービスの受付 URL を書きます
+   * 詳しくは DEPLOY.md をご覧ください。
+   */
+  forms: { method: "none", to: "", endpoint: "" },
+
   site: {
     name: "KAITO MINASE",
     nameSub: "PIANIST",
@@ -101,19 +110,33 @@ window.SITE_CONTENT = {
       lead: "コース・希望日・時間帯を選んでお申し込みください。",
       closedWeekdays: [0, 1, 2, 5],
       daysAhead: 60,
-      slots: ["13:00〜15:00", "15:00〜17:00", "17:00〜19:00", "19:00〜21:00"],
+      times: ["13:00", "14:30", "16:00", "17:30", "19:00"],
+      maxCandidates: 3,
       doneText: "お申し込みを受け付けました。3日以内に日程確定のご連絡をいたします。",
     },
   },
 
   shop: {
-    intro: { heading: "Store", body: "オリジナル曲の楽譜とライブ音源。ダウンロード商品です。" },
+    intro: { heading: "Store", body: "オリジナル曲の楽譜、ライブ音源、練習用の教本。ダウンロード商品はメールで、製本版は配送でお届けします。" },
     products: [
-      { id: "motion", name: "Motion — Piano Works Vol.1（楽譜）", category: "Score", price: 2800, cover: { label: "MOTION Vol.1", tone: "a" }, body: "リサイタルで演奏している自作曲6曲の楽譜集。", detail: ["リサイタルシリーズ「Motion」で演奏している自作曲6曲を収録した楽譜集です。", "PDF・全48ページ。中級後半〜上級。"] },
-      { id: "live", name: "Live at Hall 2026（音源）", category: "Audio", price: 2200, cover: { label: "LIVE 2026", tone: "d" }, body: "リサイタルのライブ録音。ハイレゾ対応。", detail: ["リサイタルのライブ録音を、ホールの響きごと収録しました。", "FLAC（96kHz/24bit）とMP3のセット・全9曲。"] },
-      { id: "arr", name: "映画音楽ピアノアレンジ集", category: "Arrangement", price: 1980, cover: { label: "FILM ARRANGEMENTS", tone: "b" }, body: "ライブで好評のアレンジを譜面化。", detail: ["ライブのアンコールで演奏しているアレンジを、演奏しやすく整えて譜面にしました。", "PDF・全5曲。"] },
-      { id: "etude", name: "毎日のための指のエチュード", category: "Method", price: 1500, cover: { label: "DAILY ETUDES", tone: "c" }, body: "1日15分の基礎練習メニュー。", detail: ["上級者が毎日の基礎練習に使える、15分で終わるエチュードのメニューです。", "PDF・全24ページ。"] },
+      { id: "motion", type: "digital", name: "Motion — Piano Works Vol.1（楽譜）", category: "Score", price: 2800, cover: { label: "MOTION Vol.1", tone: "a" }, body: "リサイタルで演奏している自作曲6曲の楽譜集。", detail: ["リサイタルシリーズ「Motion」で演奏している自作曲6曲を収録した楽譜集です。", "PDF・全48ページ。中級後半〜上級。"] },
+      { id: "live", type: "digital", name: "Live at Hall 2026（音源）", category: "Audio", price: 2200, cover: { label: "LIVE 2026", tone: "d" }, body: "リサイタルのライブ録音。ハイレゾ対応。", detail: ["リサイタルのライブ録音を、ホールの響きごと収録しました。", "FLAC（96kHz/24bit）とMP3のセット・全9曲。"] },
+      { id: "arr", type: "digital", name: "映画音楽ピアノアレンジ集", category: "Arrangement", price: 1980, cover: { label: "FILM ARRANGEMENTS", tone: "b" }, body: "ライブで好評のアレンジを譜面化。", detail: ["ライブのアンコールで演奏しているアレンジを、演奏しやすく整えて譜面にしました。", "PDF・全5曲。"] },
+      { id: "etude", type: "physical", name: "毎日のための指のエチュード（製本版）", category: "Method", price: 1500, cover: { label: "DAILY ETUDES", tone: "c" }, body: "1日15分の基礎練習メニュー。", detail: ["上級者が毎日の基礎練習に使える、15分で終わるエチュードのメニューです。", "B5判・全24ページの製本版です。"] },
     ],
+    order: {
+      payments: [
+        { value: "bank", label: "銀行振込（前払い）", note: "ご注文のあと、振込先をメールでお知らせします。", steps: ["2日以内に、合計金額と振込先をメールでお知らせします。", "7日以内にお振り込みください（振込手数料はご負担ください）。", "入金を確認したら、発送・データの送付を行います。"] },
+        { value: "cod", label: "代金引換", only: "ship", fee: 330, needsPhone: true, note: "商品のお届け時に、配達員にお支払いください（手数料330円）。", steps: ["ご注文の内容を確認し、発送日をメールでお知らせします。", "お届けのときに、合計金額を配達員にお支払いください。"] },
+      ],
+      shipping: { fee: 600, freeOver: 8000 },
+      digitalNote: "ダウンロード商品は、入金を確認したあと、メールでお送りします。",
+      notice: "オンライン決済は行っていません。お支払い方法は、銀行振込または代金引換です。",
+    },
+    howTo: {
+      heading: "ご注文の流れ",
+      steps: ["商品をカートに入れて、注文を送信します", "合計金額と振込先を、メールでお知らせします", "お振り込みください（振込手数料はご負担ください）", "入金を確認したら、発送またはデータをお送りします"],
+    },
   },
 
   concerts: {
