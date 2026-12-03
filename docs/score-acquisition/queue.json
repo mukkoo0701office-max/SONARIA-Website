@@ -12391,9 +12391,9 @@
           "viola": "01884",
           "cello": "01885"
         },
-        "parts_publisher": "IMSLP parts publisher attribution to be checked on PDF",
-        "parts_editor": "unknown",
-        "edition_comparison": "Breitkopf complete score #64144 (20pp) or #484899 (34pp) vs manuscript #801955 (28pp, very large). Verify parts publisher before use."
+        "parts_publisher": "C.F. Peters, ca.1882, plate 6686 (for #01882-#01885); alternate Breitkopf & Härtel 1882 parts #422970-#422973 identified",
+        "parts_editor": "Andreas Moser; Hugo Becker (Peters #01882-#01885); exact individual editor for Breitkopf parts not established",
+        "edition_comparison": "Breitkopf & Härtel 1882 score #64144 and same-publisher/plate parts #422970-#422973 (publisher and plate metadata matched; PDFs uninspected). Peters/Moser-Becker #01882-#01885 different edition. Gory 2010 score #53473 and parts #53474-#53477 same edition metadata, CC BY 3.0 listed; rights and PDF quality unverified. T. Monzani c.1798 parts #248838-#248841 separate historic edition. Bärenreiter score #484899 urtext requires legal review."
       },
       "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
       "source_file_url": null,
@@ -12420,10 +12420,73 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication.",
-      "updated_at": "2026-11-27",
+      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. 2026-12-04 05:20 JST: same-edition Breitkopf four parts identified via IMSLP listing; no PDF validation, rights approval or publication. main and PR catalogs do not contain an exact K.499 work catalog entry by K number; live site inaccessible; do not infer unpublished.",
+      "updated_at": "2026-12-04",
       "owner": "gpt",
-      "publication_url": null
+      "publication_url": null,
+      "score_inventory": {
+        "status": "identified",
+        "imslp_file_id": "64144",
+        "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "publisher": "Breitkopf & Härtel",
+        "editor": "Mozarts Werke Serie XIV editorial collective (individual editor unspecified)",
+        "publication_date": "1882",
+        "scope": "Complete score, 20 pp listed; plate W.A.M. 499; 600dpi monochrome conversion listed; PDF not inspected",
+        "evidence": "IMSLP K.499 Scores section, checked 2026-12-04T05:20:00+09:00"
+      },
+      "part_inventory": {
+        "violin_1": {
+          "status": "identified",
+          "imslp_file_id": "422970",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "not individually attributed",
+          "scope": "Individual violin_1 part listed; actual movement completeness and image quality unverified",
+          "evidence": "IMSLP K.499 Parts section, same publisher 1882 plate W.A.M. 499, checked 2026-12-04T05:20:00+09:00"
+        },
+        "violin_2": {
+          "status": "identified",
+          "imslp_file_id": "422971",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "not individually attributed",
+          "scope": "Individual violin_2 part listed; actual movement completeness and image quality unverified",
+          "evidence": "IMSLP K.499 Parts section, same publisher 1882 plate W.A.M. 499, checked 2026-12-04T05:20:00+09:00"
+        },
+        "viola": {
+          "status": "identified",
+          "imslp_file_id": "422972",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "not individually attributed",
+          "scope": "Individual viola part listed; actual movement completeness and image quality unverified",
+          "evidence": "IMSLP K.499 Parts section, same publisher 1882 plate W.A.M. 499, checked 2026-12-04T05:20:00+09:00"
+        },
+        "cello": {
+          "status": "identified",
+          "imslp_file_id": "422973",
+          "edition_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "publisher": "Breitkopf & Härtel",
+          "editor": "not individually attributed",
+          "scope": "Individual cello part listed; actual movement completeness and image quality unverified",
+          "evidence": "IMSLP K.499 Parts section, same publisher 1882 plate W.A.M. 499, checked 2026-12-04T05:20:00+09:00"
+        }
+      },
+      "score_part_edition_match": "same_edition",
+      "set_completeness": "unverified",
+      "missing_assets": [
+        "PDF inspection of score and all four parts",
+        "Confirm exact editorial alignment and all four movements",
+        "Japanese redistribution rights and scanned-source permissions",
+        "SHA-256 duplicate and public deployment check"
+      ],
+      "asset_audit_evidence": [
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-04T05:20:00+09:00",
+          "finding": "Breitkopf 1882 score #64144 and four Breitkopf 1882 parts #422970-#422973 identified on same IMSLP page, publisher and plate W.A.M. 499 align. Peters #01882-#01885 are NOT Breitkopf. Gory score #53473 and parts #53474-#53477 also listed. Metadata only; no PDF retrieved."
+        }
+      ]
     },
     {
       "id": "mozart-string-quartet-no21-k575-breitkopf-1882",
