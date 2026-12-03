@@ -6,11 +6,13 @@ on:
   pull_request:
     paths:
       - "frontend/**"
+      - "templates/**"
       - ".github/workflows/ci.yml"
   push:
     branches: [main]
     paths:
       - "frontend/**"
+      - "templates/**"
 
 jobs:
   build:
@@ -50,6 +52,19 @@ jobs:
               test -f "$f" || { echo "missing: $f"; exit 1; }
             done
           done
+
+      # ホームページテンプレートの体験版（3 種類 × 5 ページ）が組み立てられ、noindex になっている（docs/decisions/0006）
+      - name: Template demos
+        run: |
+          for t in classic modern natural; do
+            for p in index lessons shop concerts contact; do
+              f="out/template-demo/$t/$p.html"
+              test -f "$f" || { echo "missing: $f"; exit 1; }
+              grep -q 'name="robots" content="noindex' "$f" || { echo "noindex missing: $f"; exit 1; }
+            done
+            grep -q '"demo":true' "out/template-demo/$t/mode.js" || { echo "demo mode missing: $t"; exit 1; }
+          done
+          test -f out/ja/business/web/templates/index.html || { echo "missing template sales page"; exit 1; }
 
       # 本番ビルドに講師のデモデータ（架空の講師）・楽譜の表示確認用サンプルが入っていないことを確認する
       - name: No demo data in production build

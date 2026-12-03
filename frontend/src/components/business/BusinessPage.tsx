@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { businessCopy, businessProducts, isPurchasable, type BusinessUnit } from "@/data/business";
+import { businessCopy, businessProducts, isPurchasable, type BusinessUnit, type ProductId } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -41,9 +41,9 @@ export function SectionHeading({ id, children }: { id?: string; children: React.
 }
 
 /** 事業の商品一覧（状態つき）。状態は文字で示す（色だけで伝えない） */
-export function ProductList({ locale, unit }: { locale: Locale; unit: BusinessUnit }) {
+export function ProductList({ locale, unit, exclude = [] }: { locale: Locale; unit: BusinessUnit; exclude?: readonly ProductId[] }) {
   const t = businessCopy(locale);
-  const products = businessProducts.filter((p) => p.unit === unit);
+  const products = businessProducts.filter((p) => p.unit === unit && !exclude.includes(p.id));
   if (products.length === 0) return null;
   return (
     <section className="mt-10" aria-labelledby={`products-${unit}`}>

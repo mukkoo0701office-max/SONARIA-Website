@@ -1,0 +1,16 @@
+/* Natural の配色・書体。色を変えるときは、この変数だけを書き換える（AI_INSTRUCTIONS.md） */
+:root {
+  --bg: #FFF9F2; --surface: #FFFFFF; --surface-alt: #FCEFE3;
+  --text: #3A2E26; --muted: #6E5F55; --line: #F0E2D3; --line-strong: #D9C3AE;
+  --accent: #B5552F; --accent-strong: #9C4524; --on-accent: #FFFFFF; --link: #9C4524; --focus: #B5552F;
+  --hover: rgba(181, 85, 47, .08);
+  --input-bg: #FFFFFF; --input-border: #A08A78; --error: #B42318; --error-bg: #FDECEA;
+  --header-bg: rgba(255, 249, 242, .96); --footer-bg: #5A4636; --footer-text: #FFF4E8;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Kosugi Maru", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --display-weight: 700; --radius: 20px; --radius-btn: 999px; --radius-input: 12px; --shadow: 0 6px 20px rgba(120, 80, 40, .07);
+  --max: 1100px; --section-space: 80px;
+  --eyebrow-spacing: .08em; --eyebrow-case: none; --nav-spacing: .02em; --nav-case: none; --brand-spacing: .02em; --btn-spacing: .02em; --btn-case: none;
+  --cover-a: #F6C9A8; --cover-a-text: #3A2E26; --cover-b: #CFE0C3; --cover-b-text: #2E3A26;
+  --cover-c: #F9E4B7; --cover-c-text: #3A2E26; --cover-d: #B5552F; --cover-d-text: #FFFFFF;
+}

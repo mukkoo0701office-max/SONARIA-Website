@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { BusinessShell, ConsultSection, ProductList, SectionHeading } from "@/components/business/BusinessPage";
+import ButtonLink from "@/components/ui/ButtonLink";
 import { businessCopy, businessLocales, businessPaths } from "@/data/business";
-import { isLocale, type Locale } from "@/lib/i18n";
+import { templateSalesPath } from "@/data/webTemplates";
+import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
-// Web 事業の紹介。商品は状態の表示だけで、購入・申し込みの導線は作らない。日本語・英語のページだけ作る
+// Web・AI 事業の紹介（docs/decisions/0006）。3 本柱のうちテンプレートだけ販売ページ（体験版）へ案内する。
+// 購入・申し込みの導線は作らない（販売開始は運営者の承認後）。日本語・英語のページだけ作る
 export function generateStaticParams() {
   return businessLocales.map((locale) => ({ locale }));
 }
@@ -25,7 +28,27 @@ export default async function Page({ params }: Props) {
 
   return (
     <BusinessShell locale={locale} title={t.title} lead={t.lead}>
-      <ProductList locale={locale} unit="web" />
+      <section className="mt-10" aria-labelledby="web-services">
+        <SectionHeading id="web-services">{t.servicesHeading}</SectionHeading>
+        <ul className="mt-4 grid gap-4">
+          {t.services.map((s, i) => (
+            <li key={s.id} className="rounded-card border border-line bg-paper p-5">
+              <h3 className="text-[15px] font-bold text-navy">
+                <span aria-hidden="true">{String.fromCharCode(65 + i)}. </span>
+                {s.name}
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed">{s.body}</p>
+              {s.link && (
+                <div className="mt-4">
+                  <ButtonLink href={localizedPath(locale, templateSalesPath)}>{s.link}</ButtonLink>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+      {/* テンプレートは上のサービスで案内するので、開発中の商品の一覧からは外す */}
+      <ProductList locale={locale} unit="web" exclude={["homepage-template"]} />
       {/* 実績は運営者が確認したものだけ（2026-12-01: SONARIA 本体と iOS 音楽アプリ） */}
       <section className="mt-10" aria-labelledby="web-achievements">
         <SectionHeading id="web-achievements">{t.achievementsHeading}</SectionHeading>
