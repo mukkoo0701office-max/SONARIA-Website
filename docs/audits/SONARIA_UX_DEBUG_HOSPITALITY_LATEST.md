@@ -1,3 +1,23 @@
+# 最新監査サマリー（2026-12-05 04:17 JST）
+
+**新規の問題なし（確認済みのコード範囲）。新規0／継続5／解消0。** 前回03:15のmain `a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994` と最新mainをGitHub compareで照合し、**2コミット進行・23ファイル変更**を確認。今回は前回と異なり変更あり。変更はSearch Console/Bingの所有確認メタタグ、SEO/AEO方針、JSON-LD、監修メモ、複数言語辞書、SEOテストが中心。最新mainの `CLAUDE.md`、`docs/seo/SEARCH_CONSOLE.md`、`frontend/src/lib/seo.ts`、`frontend/src/lib/structuredData.ts`、`frontend/src/app/[locale]/layout.tsx`、`frontend/src/app/(root)/layout.tsx`、`frontend/src/app/[locale]/scores/[workId]/page.tsx`、`frontend/src/app/[locale]/lessons/page.tsx`、`frontend/src/data/scores/curatorNotes.ts`、`frontend/tests/seo.test.mjs`を取得して静的点検。既存のWeb相談・テンプレート・生徒管理コードも再取得しblob SHA不変を確認。
+
+**新規変更の検証結果：** 所有確認コードは形式検証付きで未設定なら出力しない（コード確認済）。JSON-LDはページに表示する情報をもとに組み立てる設計。監修メモは該当言語のみ表示。新しいSEOテストは所有確認・監修メモ・構造化データ挿入を対象とする。ただし実行結果未取得。**追加の検証候補（未確定）**：`frontend/tests/seo.test.mjs`のTypeScript直接importが実際のNode/テスト実行環境で動くか、Search Console確認タグが静的ビルド成果物のルートと言語ページ双方に出るか、全言語のJSON-LDがGoogleリッチリザルト検証で警告を出さないかをCIで確認。現段階では不具合と断定しない。
+
+## 重要度上位5件（すべて継続）
+
+1. **WEB-001｜高・継続／コード確認済、実機未検証**。対象：`frontend/src/components/forms/WebConsultForm.tsx:125-134`（blob `2c1db1d1`）。根拠：`setSubmitting(true)`→`await submitContact(payload())`→`setSubmitting(false)`にtry/finallyなし。再現計画：submitContactをreject/timeoutさせ、送信状態・入力保持・再試行を確認。影響：送信中固定・再送不能のおそれ。Claude指示：try/catch/finally、連打防止、入力保持、role=alert、reject/timeout回帰テスト。文面：前「送信中のまま」→後「通信エラーで送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+2. **WEB-002｜高・継続／本番未検証**。対象：`docs/decisions/0007-web-consult-20261204.md`、`supabase/functions/_shared/validate.ts`、`.github/workflows/supabase-deploy.yml`。根拠：本番受付関数のデプロイ要件と手動workflowが存在するが、稼働版は未照合。再現計画：Actions実行SHA・ログ・本番関数版とステージングの受付番号・案件・通知を照合。影響：旧版なら相談受付失敗の可能性。Claude指示：適用済／未適用／不明を証跡で分類。本番変更は承認後のみ。文面：前「送信できませんでした」→後「現在、制作相談を受け付けられません。入力内容を控え、しばらくしてからお試しください。」
+3. **TPL-001｜高・継続／コード確認済、実機未検証**。対象：`templates/core/template.js`（blob `42bd1eb3`）の`showDone`・`onDone`・カート処理。根拠：mailto起動は送信完了を保証せず、完了処理でカート内容が消去される可能性。再現計画：注文→メール作成をキャンセル→カート保持確認。影響：未送信注文の喪失。Claude指示：メール起動と受付確定を分離、カート保持、コピー・再試行、キャンセルテスト。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。注文受付はまだ確認できていません。送信するまでは注文内容を保持します。」
+4. **OPS-001｜最優先・継続／本番未検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：本番migration適用履歴未照合。再現計画：本番migration一覧とActionsログを読み取り照合し、ステージングで管理操作確認。影響：未適用なら管理操作失敗の可能性。Claude指示：適用済／未適用／不明を証跡で分類、更新は承認後。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+5. **UX-007｜高・継続／コード確認済、実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx:86-98`（blob `5a180bba`）。根拠：ふりがな保存時の直接awaitに局所catchと保存中disabledがない。再現計画：通信断・高遅延下で保存連打。影響：重複要求・失敗案内不足。Claude指示：try/catch/finally、busy制御、role=alert、入力保持、成功時のみreload、回帰テスト。文面：前「失敗時の明確な案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+
+**上位外の未解決課題も引継ぎ**：OPS-002（受付DB/関数整合）、UX-006（講師承認・公開切替例外）、UX-008（講師0人UI）、UX-001（生徒状態変更）、予約部分一致認証の本人誤認・総当たり対策、添付撤廃希望と管理仕様の差、英語Web相談の円建て予算。スマホ/PC導線・アクセシビリティ・ウィジェット統一・管理操作数・料金・納期・通貨・多言語・通知・メール・予約・Apple CalDAV・セキュリティ・テストを継続監視。
+
+**未検証**：公開/プレビュー実操作、スマホ/PC実機、アクセシビリティ実測、本番Supabase・Stripe・メール・Appleカレンダー、Actions実行ログ、ビルド・E2E。再現手順は検証計画であり実施済みではない。監査Markdown以外の本体コード・main・本番・PR状態は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-05 03:15 JST）
 
 **新規の問題なし（確認した静的コード・仕様の範囲）。新規0／継続5／解消0。** 02:15時点のmain `a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994` と現在のmainをGitHub compareで比較し、**identical／追加0コミット／変更0ファイル**を確認。監査ブランチの前回全文（blob `5eddeb3612a6ce5e1d9b29b74dddc7edb71c1165`）を取得し、未解決課題と過去履歴を以下に保持。今回mainの `CLAUDE.md`、`WebConsultForm.tsx`、`template.js`、`StudentDetailView.tsx`、決定記録0007、Supabase deploy workflow、Apple Calendar仕様を再取得し、コードblob SHAが前回記録と一致。再現手順は**検証計画であり実施済みではない**。
