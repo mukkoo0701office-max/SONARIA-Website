@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.499 IMSLP edition metadata rechecked; next K.575",
-    "note": "Existing K.499 queue item updated; no new Work. Live site inaccessible; main and PR catalog K.499 exact work ID not identified. Do not infer unpublished; all rights and PDF quality unverified."
+    "last_work": "K.575 metadata rechecked; next K.589",
+    "note": "Existing work updated, no new candidate. Main/PR catalogs lack literal K.575 string, but aliases/edition hashes unverified. Public preview inaccessible; no published/unpublished conclusion."
   },
   "items": [
     {
@@ -12610,7 +12610,7 @@
       },
       "rights_status": "unknown",
       "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. 2026-12-04 06:14 JST: K.575 inventory expanded; Peters parts are not same-edition Breitkopf score. Gory same-editor score/parts separately identified. Live site and main catalog not fully reconciled, publication state unknown.",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-05",
       "owner": "gpt",
       "publication_url": null,
       "score_inventory": {
@@ -12674,8 +12674,79 @@
           "url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
           "checked_at": "2026-12-04T06:14:57+09:00",
           "finding": "Breitkopf score #64145; Peters parts #01886-#01889 different edition; Gory same-editor score #53478 and parts #53479-#53482 listed; André score #428118; Bärenreiter #484900. IMSLP metadata only. No PDF retrieved. Live GitHub Pages /ja/scores/ inaccessible, production URL not established; main catalog not fully reconciled."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-05T03:24:13+09:00",
+          "finding": "K.575 IMSLP metadata rechecked: Gory score #53478 and parts #53479-#53482 (violin IDs from existing queue); Breitkopf score #64145; Peters parts #01886-#01889; no PDF fetched. Public site inaccessible."
         }
-      ]
+      ],
+      "alternative_edition_audit": {
+        "checked_at": "2026-12-05T03:24:13+09:00",
+        "work_url": "https://imslp.org/wiki/String_Quartet_No.21_in_D_major%2C_K.575_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "instrumentation": [
+          "violin_1",
+          "violin_2",
+          "viola",
+          "cello"
+        ],
+        "editions": [
+          {
+            "publisher": "Gory",
+            "editor": "Gory",
+            "year": "2010",
+            "score_id": "53478",
+            "parts": {
+              "violin_1": "53479",
+              "violin_2": "53480",
+              "viola": "53481",
+              "cello": "53482"
+            },
+            "score_part_match": "same_edition_metadata_only",
+            "rights": "IMSLP displays CC BY 3.0; Japan redistribution not approved",
+            "quality": "PDF not inspected",
+            "confidence": "metadata_supported; individual Gory violin IDs require reconfirmation from full listing"
+          },
+          {
+            "publisher": "Breitkopf & Härtel",
+            "editor": "Mozarts Werke Series XIV collective; individual editor unspecified",
+            "year": "1882",
+            "score_id": "64145",
+            "parts": null,
+            "score_part_match": "unknown",
+            "quality": "PDF not inspected",
+            "confidence": "IMSLP listing verified"
+          },
+          {
+            "publisher": "C.F. Peters",
+            "editor": "Andreas Moser; Hugo Becker (existing queue attribution, not independently reconfirmed this run)",
+            "year": "circa 1882",
+            "score_id": null,
+            "parts": {
+              "violin_1": "01886",
+              "violin_2": "01887",
+              "viola": "01888",
+              "cello": "01889"
+            },
+            "score_part_match": "different_edition_from_Breitkopf",
+            "quality": "PDF not inspected",
+            "confidence": "part file IDs verified on IMSLP"
+          }
+        ],
+        "other_score": {
+          "publisher": "Johann André",
+          "year": "1824",
+          "file_id": "428118",
+          "editor": "unknown"
+        },
+        "missing": [
+          "same-edition Breitkopf parts",
+          "Peters same-edition full score",
+          "PDF page and movement integrity",
+          "rights review",
+          "public site and PDF-hash comparison"
+        ]
+      }
     },
     {
       "id": "mozart-string-quartet-no22-k589-breitkopf-1882",
@@ -20738,24 +20809,21 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-12-05T02:22:23+09:00",
+    "checked_at": "2026-12-05T03:24:13+09:00",
     "main_ref": "main",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "main_catalog_count": 203,
     "pr_ref": "coordination/gpt-claude-score-queue",
     "pr_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
-    "pr_catalog_count": 156,
-    "work": "Mozart K.499",
-    "main_exact_work_id_match": [],
-    "pr_exact_work_id_match": [],
-    "catalog_match_scope": "Exact work-id matching only; full edition/PDF SHA reconciliation not completed",
-    "production_url": "not established from deployed configuration",
+    "work": "Mozart K.575",
+    "main_literal_catalog_match": false,
+    "pr_literal_catalog_match": false,
+    "matching_scope": "Literal string only, no normalized work ID, edition, PDF SHA, or live detail-page validation",
+    "production_url": "NEXT_PUBLIC_SITE_URL unset in main next.config.ts; production URL not established",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/",
-    "preview_status": "inaccessible in web tool 2026-12-05",
+    "preview_status": "inaccessible via web tool 2026-12-05",
     "publication_status": "unverified",
-    "imslp_url": "https://imslp.org/wiki/String_Quartet_No.20_in_D_major%2C_K.499_%28Mozart%2C_Wolfgang_Amadeus%29",
     "rights_status": "unknown",
     "quality_status": "unverified",
-    "next_target": "K.575"
+    "next_target": "K.589"
   }
 }
