@@ -6,6 +6,7 @@ import { getDictionary } from "@/data/dictionaries";
 // 管理画面と返信文は日本語・英語だけ（多言語化の対象外。docs/i18n/I18N_FOUNDATION.md）
 type Locale = "ja" | "en";
 import { deliveryOptions, lessonPlans } from "@/data/orders/config";
+import { webConsultCopy } from "@/data/webConsult";
 
 // 納期の時間（申込の納期 ID → 時間。返信の「ご入金の確認後 48 時間以内」に使う）
 const DELIVERY_HOURS: Record<string, string> = Object.fromEntries(deliveryOptions.map((o) => [o.id, String(o.hours)]));
@@ -45,7 +46,7 @@ const KNOWN: Record<SubmissionKind, string[]> = {
   bowing: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   recording: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   teacher_application: ["kind", "locale", "public", "private", "agreements", "status"],
-  contact: ["kind", "locale", "topic", "message", "contact", "consent"],
+  contact: ["kind", "locale", "topic", "message", "contact", "consent", "webConsult"],
 };
 
 function flattenUnknown(v: unknown, prefix: string, out: Row[]) {
@@ -108,7 +109,26 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
     const ct = d.contactForm;
     const topic = s(p.topic) as keyof typeof ct.topic.options;
     row(ct.topic.heading, ct.topic.options[topic] ?? s(p.topic));
-    row(ct.message.heading, s(p.message));
+    // ホームページ制作の相談（topic = "web"）: 希望テンプレート・機能・カスタマイズ・納期・予算を整理して出す
+    const wc = isObj(p.webConsult) ? p.webConsult : null;
+    if (wc) {
+      const w = webConsultCopy(locale);
+      const tpl = s(wc.template) as keyof typeof w.template.options;
+      const feats = Array.isArray(wc.features) ? wc.features.map((x) => w.project.featureOptions[s(x) as keyof typeof w.project.featureOptions] ?? s(x)) : [];
+      const dl = s(wc.deadline) as keyof typeof w.details.deadlineOptions;
+      const bg = s(wc.budget) as keyof typeof w.details.budgetOptions;
+      row(w.template.heading, w.template.options[tpl] ?? s(wc.template));
+      row(w.contact.business, s(wc.business));
+      row(w.contact.phone, s(wc.phone));
+      row(w.project.purpose, s(wc.purpose));
+      row(w.project.features, feats.join(locale === "ja" ? "、" : ", "));
+      row(w.project.customization, s(wc.customization));
+      row(w.details.deadline, w.details.deadlineOptions[dl] ?? "");
+      row(w.details.budget, w.details.budgetOptions[bg] ?? "");
+      row(w.details.message, s(p.message));
+    } else {
+      row(ct.message.heading, s(p.message));
+    }
     const c = isObj(p.contact) ? p.contact : {};
     name = s(c.name);
     email = s(c.email);

@@ -78,6 +78,8 @@ type BusinessCopy = {
     title: string;
     lead: string;
     // Web・AI 事業の 3 本柱（docs/decisions/0006）。A のテンプレートだけ販売ページ（体験版）へ進める。B・C は紹介とご相談だけ
+    // ページ上部の入口（体験版の比較ページへ）。2026-12-03 指示書: 「制作デザインを無料で体験」をページ上部に
+    trial: { body: string; button: string; consult: string };
     servicesHeading: string;
     services: readonly { id: "templates" | "ai" | "custom"; name: string; body: string; link: string | null }[];
     achievementsHeading: string;
@@ -141,11 +143,12 @@ const ja: BusinessCopy = {
   web: {
     title: "Web・AI 事業",
     lead: "音楽家・音楽講師・個人教室をはじめとする小規模事業者のために、ホームページとAIの活用をお手伝いします。",
+    trial: { body: "3種類のデザインを、実際に操作して比べられます。気に入ったデザインをもとに、制作のご相談ができます。", button: "制作デザインを無料で体験", consult: "制作の相談・お見積もり" },
     servicesHeading: "サービス",
     services: [
       { id: "templates", name: "ホームページテンプレート", body: "完成済みのデザインを選んで、自分のホームページとして使えます。購入前に、3種類すべてを無料で体験できます（販売準備中）。", link: "テンプレートを見る・無料で体験する" },
       { id: "ai", name: "AI 導入・活用サポート", body: "文章づくり、ホームページの更新、事務作業の効率化など、AIを仕事に取り入れるお手伝いをします。現在はご相談のみ受け付けています。", link: null },
-      { id: "custom", name: "オーダーメイドの Web 制作", body: "個人事業主・音楽教室などのための、個別のホームページ制作です。現在はお見積もりのご相談のみ受け付けています。", link: null },
+      { id: "custom", name: "オーダーメイドの Web 制作", body: "個人事業主・音楽教室などのための、個別のホームページ制作です。体験版のデザインをもとにしたカスタマイズにも対応します。", link: "制作の相談・お見積もり" },
     ],
     achievementsHeading: "技術開発の実績",
     achievements: [
@@ -214,11 +217,12 @@ const en: BusinessCopy = {
   web: {
     title: "Web & AI",
     lead: "We help musicians, music teachers, small studios and other small businesses with their websites and with putting AI to work.",
+    trial: { body: "Click through three working designs and compare them. Then ask us to build your site from the one you like.", button: "Try the designs free", consult: "Ask for a quote" },
     servicesHeading: "Services",
     services: [
       { id: "templates", name: "Website templates", body: "Choose a finished design and use it as your own website. Try all three for free before you buy (coming soon).", link: "See the templates and try them free" },
       { id: "ai", name: "AI adoption support", body: "Help with bringing AI into your work: writing, updating your website and streamlining admin. Enquiries only for now.", link: null },
-      { id: "custom", name: "Custom websites", body: "Made-to-order websites for sole traders, music studios and more. Quote requests only for now.", link: null },
+      { id: "custom", name: "Custom websites", body: "Made-to-order websites for sole traders, music studios and more, including sites tailored from our demo designs.", link: "Ask for a quote" },
     ],
     achievementsHeading: "Development work",
     achievements: [

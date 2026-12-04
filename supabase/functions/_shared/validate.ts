@@ -4,12 +4,46 @@
 //   - 演奏依頼 PerformanceQuoteForm: { kind: "performance_quote", contact: { name, email }, consent, ... }
 //   - 講師登録 TeacherRegistrationForm: { kind: "teacher_application", private: { legalName, email }, public: { displayName, ... }, agreements }
 //   - 一般のお問い合わせ ContactForm: { kind: "contact", topic, message, contact: { name, email }, consent }（申し込み・購入ではない）
+//   - ホームページ制作の相談 WebConsultForm: { kind: "contact", topic: "web", message（任意）, contact, consent,
+//       webConsult: { template, business, phone, purpose, customization, features[], deadline, budget, from } }（見積もり相談。購入・決済ではない）
 
 export type Kind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
 
 // 一般のお問い合わせの種類。frontend/src/data/contact.ts の contactTopics と同じ並び・同じ値にする（frontend/tests/contact.test.mjs で確認）
-export const CONTACT_TOPICS = ["general", "scores", "teachers", "lessons", "services", "business", "other"] as const;
+export const CONTACT_TOPICS = ["general", "scores", "teachers", "lessons", "services", "business", "web", "other"] as const;
 export const CONTACT_MESSAGE_MAX = 3000;
+
+// ホームページ制作の相談（topic = "web"）。frontend/src/data/webConsult.ts と同じ値にする（frontend/tests/webConsult.test.mjs で確認）
+// テンプレートは許可した 3 種類と「未定」だけを受け付ける（URL の ?template= をそのまま信用しない）
+export const WEB_TEMPLATES = ["classic", "modern", "natural", "undecided"] as const;
+export const WEB_FEATURES = ["booking", "contact", "news", "gallery", "sns", "multilingual", "other"] as const;
+export const WEB_DEADLINES = ["", "within1m", "within3m", "within6m", "undecided"] as const;
+export const WEB_BUDGETS = ["", "under100k", "100k_300k", "300k_500k", "over500k", "undecided"] as const;
+export const WEB_FROM = ["demo", "compare", "web", "home", "contact"] as const;
+const WEB_KEYS = ["template", "business", "phone", "purpose", "customization", "features", "deadline", "budget", "from"];
+const WEB_LIMITS = { business: 100, phone: 30, purpose: 300, customization: 2000 } as const;
+
+function validateWebConsult(v: unknown, errors: string[]): void {
+  if (!isObj(v)) {
+    errors.push("webConsult: required");
+    return;
+  }
+  for (const k of Object.keys(v)) if (!WEB_KEYS.includes(k)) errors.push(`webConsult.${k}: unknown`);
+  if (!(WEB_TEMPLATES as readonly string[]).includes(str(v.template))) errors.push("webConsult.template: unknown");
+  for (const [k, max] of Object.entries(WEB_LIMITS)) {
+    const x = v[k];
+    if (x !== undefined && typeof x !== "string") errors.push(`webConsult.${k}: string`);
+    else if (str(x).length > max) errors.push(`webConsult.${k}: max ${max}`);
+  }
+  if (str(v.phone) && !/^[0-9０-９+\-‐ー()（） ]{8,30}$/.test(str(v.phone))) errors.push("webConsult.phone: invalid");
+  const f = v.features;
+  if (f !== undefined) {
+    if (!Array.isArray(f) || f.some((x) => !(WEB_FEATURES as readonly string[]).includes(String(x))) || new Set(f).size !== f.length) errors.push("webConsult.features: invalid");
+  }
+  if (!(WEB_DEADLINES as readonly string[]).includes(str(v.deadline))) errors.push("webConsult.deadline: unknown");
+  if (!(WEB_BUDGETS as readonly string[]).includes(str(v.budget))) errors.push("webConsult.budget: unknown");
+  if (v.from !== undefined && !(WEB_FROM as readonly string[]).includes(str(v.from))) errors.push("webConsult.from: unknown");
+}
 
 export type Accepted = {
   ok: true;
@@ -99,9 +133,17 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
     name = str(c.name);
     email = str(c.email);
     if (input.consent !== true) errors.push("consent: required");
-    if (!(CONTACT_TOPICS as readonly string[]).includes(str(input.topic))) errors.push("topic: unknown");
+    const topic = str(input.topic);
+    if (!(CONTACT_TOPICS as readonly string[]).includes(topic)) errors.push("topic: unknown");
     const message = str(input.message);
-    if (message.length < 1 || message.length > CONTACT_MESSAGE_MAX) errors.push(`message: 1-${CONTACT_MESSAGE_MAX} chars`);
+    if (topic === "web") {
+      // 制作の相談: 必須はお名前・メール・同意だけ。要望（message）は任意
+      if (message.length > CONTACT_MESSAGE_MAX) errors.push(`message: 0-${CONTACT_MESSAGE_MAX} chars`);
+      validateWebConsult(input.webConsult, errors);
+    } else {
+      if (message.length < 1 || message.length > CONTACT_MESSAGE_MAX) errors.push(`message: 1-${CONTACT_MESSAGE_MAX} chars`);
+      if (input.webConsult !== undefined) errors.push("webConsult: only for topic web");
+    }
   } else if (kind === "teacher_application") {
     const priv = isObj(input.private) ? input.private : {};
     const pub = isObj(input.public) ? input.public : {};

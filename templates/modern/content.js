@@ -20,9 +20,9 @@ window.SITE_CONTENT = {
   forms: { method: "none", to: "", endpoint: "" },
 
   site: {
-    name: "KAITO MINASE",
-    nameSub: "PIANIST",
-    footerNote: "Pianist / Composer. 演奏・録音・レッスンのご依頼はお問い合わせから。",
+    name: "STUDIO KANATA",
+    nameSub: "PIANO / COMPOSITION / RECORDING",
+    footerNote: "ピアノの演奏・作曲・録音のスタジオ。演奏・録音・レッスンのご依頼はお問い合わせから。",
     contact: { hours: "メールで24時間受付（返信は3日以内）", area: "東京を拠点に、全国・オンライン" },
     sns: [],
   },
@@ -30,7 +30,7 @@ window.SITE_CONTENT = {
   nav: { home: "Home", lessons: "Lesson", shop: "Store", concerts: "Live", contact: "Contact" },
 
   pages: {
-    home: { title: "Pianist Official Site", description: "ピアニスト水瀬海斗のオフィシャルサイト。公演情報、レッスン、音源・楽譜の販売。" },
+    home: { title: "Music Studio", description: "ピアニスト・作曲家の佐伯奏多が主宰する音楽スタジオ。公演情報、レッスン、音源・楽譜の販売。" },
     lessons: { title: "Lesson", description: "上級者・音大生向けのピアノ個人レッスンとマスタークラスのご案内。" },
     shop: { title: "Store", description: "オリジナル曲の楽譜、ライブ音源、練習用教材の販売。" },
     concerts: { title: "Live", description: "リサイタル・ライブの公演情報とチケットのお申し込み。" },
@@ -40,8 +40,8 @@ window.SITE_CONTENT = {
   home: {
     hero: {
       image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "照明の落ちたコンサートホールのステージ",
-      eyebrow: "Pianist / Composer",
-      title: "Kaito Minase",
+      eyebrow: "ピアニスト・作曲家 佐伯奏多のスタジオ",
+      title: "Studio Kanata",
       lead: "クラシックの技術と、いまの響き。ソロ・リサイタルから映像音楽の録音まで、ジャンルを越えて演奏しています。",
       primary: { label: "次の公演を見る", page: "concerts" },
       secondary: { label: "レッスンについて", page: "lessons" },
@@ -50,10 +50,10 @@ window.SITE_CONTENT = {
       heading: "Profile",
       image: "assets/img/home-card-teachers.jpg", width: 890, height: 593, alt: "窓辺のピアノ",
       body: [
-        "音楽大学を首席で卒業後、ヨーロッパで研鑽を積む。国内外のコンクールで入賞し、現在はソロ・室内楽・録音の分野で活動。",
+        "主宰の佐伯奏多は、音楽大学を卒業後、ヨーロッパで研鑽を積んだピアニスト・作曲家。国内外のコンクールで入賞し、現在はソロ・室内楽・録音の分野で活動。",
         "自作曲を中心にしたリサイタルシリーズ「Motion」を毎年開催。ストリーミングで配信しているピアノ作品は、映像作品にも使われています。",
       ],
-      signature: "水瀬 海斗",
+      signature: "佐伯 奏多",
     },
     activities: {
       heading: "Works",

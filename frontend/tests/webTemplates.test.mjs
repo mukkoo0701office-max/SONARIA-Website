@@ -104,6 +104,8 @@ test("体験版: 5 ページ・noindex・demo モード・販売ページへ戻�
     const mode = fs.readFileSync(path.join(out, id, "mode.js"), "utf8");
     assert.match(mode, /"demo":true/);
     assert.match(mode, /\.\.\/\.\.\/ja\/business\/web\/templates\//);
+    // 制作相談へは、どのテンプレートから来たかを渡す
+    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/consult/\\?template=${id}&from=demo"`));
     for (const f of ["assets/template.js", "assets/base.css", "assets/theme.css", "content.js"]) assert.ok(fs.existsSync(path.join(out, id, f)), `${id}/${f}`);
   }
   fs.rmSync(out, { recursive: true, force: true });
@@ -115,7 +117,7 @@ test("正式版: demo モードではなく、noindex も販売ページの URL 
   for (const id of builtIds) {
     const mode = fs.readFileSync(path.join(out, id, "mode.js"), "utf8");
     assert.match(mode, /"demo":false/);
-    assert.ok(!/business|backUrl/.test(mode));
+    assert.ok(!/business|backUrl|consultUrl/.test(mode));
     const html = fs.readFileSync(path.join(out, id, "index.html"), "utf8");
     assert.ok(!/noindex/.test(html));
   }

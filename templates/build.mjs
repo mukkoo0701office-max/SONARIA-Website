@@ -95,7 +95,15 @@ export function buildTemplates(opts) {
     copy(path.join(here, id, "theme.css"), "assets/theme.css");
     copy(path.join(here, id, "content.js"), "content.js");
     // 体験版かどうかはこのファイルだけで決まる。正式版には販売ページの URL も入れない
-    const mode = demo ? { demo: true, backUrl: opts.backUrl ?? { ja: "../../ja/business/web/templates/", en: "../../en/business/web/templates/" } } : { demo: false };
+    // 体験版: 比較ページへ戻る URL と、制作相談フォームの URL（どのテンプレートから来たかを ?template= で渡す。フォーム側は許可した値だけ読む）
+    const mode = demo
+      ? {
+          demo: true,
+          template: id,
+          backUrl: opts.backUrl ?? { ja: "../../ja/business/web/templates/#templates", en: "../../en/business/web/templates/#templates" },
+          consultUrl: { ja: `../../ja/business/web/consult/?template=${id}&from=demo`, en: `../../en/business/web/consult/?template=${id}&from=demo` },
+        }
+      : { demo: false };
     write("mode.js", `// 表示モード。demo: true は SONARIA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);
     // content.js が参照している写真だけを入れる
     const src = fs.readFileSync(path.join(here, id, "content.js"), "utf8");

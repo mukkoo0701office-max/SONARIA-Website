@@ -20,8 +20,8 @@ window.SITE_CONTENT = {
   forms: { method: "none", to: "", endpoint: "" },
 
   site: {
-    name: "秋山 怜 ヴァイオリン教室",
-    nameSub: "REI AKIYAMA VIOLIN STUDIO",
+    name: "宮坂ヴァイオリン教室",
+    nameSub: "MIYASAKA VIOLIN STUDIO",
     footerNote: "初めての方から音楽大学を目指す方まで、一人ひとりの音を大切にするレッスンを行っています。",
     contact: { hours: "火〜土 10:00〜20:00（日・月は休み）", area: "東京都内の教室（最寄り駅から徒歩5分）／オンライン" },
     sns: [],
@@ -30,7 +30,7 @@ window.SITE_CONTENT = {
   nav: { home: "ホーム", lessons: "レッスン", shop: "ショップ", concerts: "コンサート", contact: "お問い合わせ" },
 
   pages: {
-    home: { title: "ヴァイオリンのレッスンと演奏活動", description: "ヴァイオリニスト秋山怜の教室と演奏活動のご案内。初心者から音大受験まで、個人レッスンを行っています。" },
+    home: { title: "ヴァイオリンのレッスンと演奏活動", description: "ヴァイオリニスト宮坂結衣の教室と演奏活動のご案内。初心者から音大受験まで、個人レッスンを行っています。" },
     lessons: { title: "レッスン", description: "コース・料金・レッスン時間・体験レッスンのご案内。オンラインで希望日を選んでお申し込みいただけます。" },
     shop: { title: "ショップ", description: "練習用の楽譜、オリジナルアレンジ譜、練習用の伴奏音源などを販売しています。" },
     concerts: { title: "コンサート情報", description: "リサイタル・室内楽などの公演情報とチケットのお申し込み。" },
@@ -54,7 +54,7 @@ window.SITE_CONTENT = {
         "レッスンで大切にしているのは、無理のない構えと、自分の音をよく聴く習慣です。上達の早さよりも、10年後も楽しく弾けていることを目標に、その方のペースに合わせて進めます。",
         "大人になってから始めた方、ブランクのある方も大歓迎です。",
       ],
-      signature: "秋山 怜",
+      signature: "宮坂 結衣",
     },
     activities: {
       heading: "活動内容",
@@ -149,7 +149,7 @@ window.SITE_CONTENT = {
     intro: { image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "コンサートホールのステージ", heading: "コンサート情報", body: "リサイタルや室内楽の公演予定です。チケットはこのページからお申し込みいただけます。" },
     doneText: "お申し込みありがとうございます。チケットのお受け取り方法をメールでお知らせします。",
     items: [
-      { id: "c1", title: "秋山怜 ヴァイオリン・リサイタル 〜冬の夜に〜", date: "today+18", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "ホールのステージ", price: [{ label: "一般", amount: 4000 }, { label: "学生", amount: 2000 }], body: ["ピアノとのデュオで、冬に聴きたいロマン派の名曲をお届けします。"], program: ["クライスラー：愛の悲しみ", "フランク：ヴァイオリン・ソナタ イ長調", "エルガー：愛の挨拶"] },
+      { id: "c1", title: "宮坂結衣 ヴァイオリン・リサイタル 〜冬の夜に〜", date: "today+18", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "ホールのステージ", price: [{ label: "一般", amount: 4000 }, { label: "学生", amount: 2000 }], body: ["ピアノとのデュオで、冬に聴きたいロマン派の名曲をお届けします。"], program: ["クライスラー：愛の悲しみ", "フランク：ヴァイオリン・ソナタ イ長調", "エルガー：愛の挨拶"] },
       { id: "c2", title: "室内楽の午後 〜弦楽四重奏の楽しみ〜", date: "today+46", time: "14:00開演", venue: "架空のサロン「音の間」", image: "assets/img/violin-scroll-score.jpg", width: 960, height: 640, alt: "楽譜とヴァイオリン", price: [{ label: "一般", amount: 3500 }], body: ["40席の小さなサロンで、弦楽四重奏の名曲を間近でお楽しみください。"], program: ["ハイドン：弦楽四重奏曲「ひばり」", "ドヴォルザーク：弦楽四重奏曲「アメリカ」"] },
       { id: "c3", title: "生徒発表会", date: "today+80", time: "13:30開演", venue: "架空の区民ホール", image: "assets/img/lesson-desk-music-stand.jpg", width: 1920, height: 640, alt: "譜面台", price: [{ label: "入場無料（要申込）", amount: 0 }], body: ["教室の生徒さんによる発表会です。どなたでもお聴きいただけます。"] },
       { id: "c4", title: "秋のリサイタル 〜バッハと現代〜", date: "today-40", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/recording-studio-mic.jpg", width: 1920, height: 640, alt: "マイクと楽器", price: [{ label: "一般", amount: 4000 }], body: ["無伴奏の作品を中心にしたプログラムでした。ご来場ありがとうございました。"], program: ["バッハ：無伴奏パルティータ第2番", "イザイ：無伴奏ソナタ第2番"] },

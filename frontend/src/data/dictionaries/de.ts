@@ -624,7 +624,7 @@ export const de: Dictionary = {
     pageTitle: "Kontakt",
     pageLead: "Senden Sie uns Ihre Fragen oder Anliegen zu SONARIA. Wir lesen Ihre Nachricht und antworten per E-Mail (auf Englisch oder Japanisch).",
     formHeading: "Kontaktformular",
-    topic: { heading: "Thema", options: { general: "Über SONARIA", scores: "Notenbibliothek", teachers: "Lehrkräfte: Eintrag und Suche", lessons: "Unterricht", services: "Aufnahme-, Fingersatz- und Auftrittsanfragen", business: "Web- und Automatisierungsdienste für Unternehmen", other: "Sonstiges" } },
+    topic: { heading: "Thema", options: { general: "Über SONARIA", scores: "Notenbibliothek", teachers: "Lehrkräfte: Eintrag und Suche", lessons: "Unterricht", services: "Aufnahme-, Fingersatz- und Auftrittsanfragen", business: "Web- und Automatisierungsdienste für Unternehmen", web: "Website-Erstellung: Beratung und Angebot", other: "Sonstiges" } },
     message: { heading: "Nachricht", help: "Bitte beschreiben Sie Ihre Frage oder Ihr Anliegen so genau wie möglich." },
     ordersNote: "Für Unterricht, Aufnahmen, Fingersätze oder Auftritte nutzen Sie bitte das Formular auf der Seite des jeweiligen Angebots.",
     review: "Nachricht prüfen",

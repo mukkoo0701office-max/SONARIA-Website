@@ -37,7 +37,7 @@ type Copy = {
   status: string;
   templatesHeading: string;
   templatesLead: string;
-  labels: { for: string; features: string; pages: string; demo: string; buy: string; notOnSale: string };
+  labels: { for: string; features: string; pages: string; demo: string; demoNote: string; consult: string; consultNote: string };
   pages: readonly string[];
   templates: Record<TemplateId, TemplateCopy>;
   flow: { heading: string; steps: readonly { title: string; body: string }[] };
@@ -65,13 +65,13 @@ const ja: Copy = {
     eyebrow: "SONARIA Web・AI",
     title: "音楽家のホームページを、もっと手軽に。",
     lead: "好きなデザインを選んで、すぐにスタート。購入後はAIを使って、文章や写真、料金などを自分で更新できます。",
-    primary: "無料で体験する",
-    secondary: "導入サポートを見る",
+    primary: "制作デザインを無料で体験",
+    secondary: "制作の相談・お見積もり",
   },
   status: "現在、販売の準備中です。体験版はどなたでもお試しいただけます。価格は予定です。",
   templatesHeading: "3つのデザイン",
   templatesLead: "どのテンプレートにも、ホーム・レッスン・ショップ・コンサート情報・お問い合わせの5ページが入っています。体験版では、予約フォームやカートを実際に操作できます。",
-  labels: { for: "向いている方", features: "特徴", pages: "搭載ページ", demo: "無料で体験する", buy: "購入する", notOnSale: "販売準備中" },
+  labels: { for: "向いている業種・用途", features: "デザインの特徴", pages: "搭載ページ", demo: "体験版を見る", demoNote: "実際に操作できる見本です（無料・登録不要）", consult: "このデザインで制作を相談", consultNote: "見積もりのご相談です（料金は発生しません）" },
   pages: ["ホーム", "レッスン", "ショップ", "コンサート情報", "お問い合わせ"],
   templates: {
     classic: {
@@ -131,7 +131,7 @@ const ja: Copy = {
     extras: ["ドメイン・レンタルサーバーの費用", "AIサービスの利用料金（有料プランを使う場合）", "デザインの変更や機能の追加などの開発費用", "予約や問い合わせを実際に受け付けるための外部サービスの費用（体験版のフォームは送信されません）"],
     overseas: "海外からのご購入の価格・方法は未定です。",
   },
-  consult: { heading: "ご相談", body: "テンプレートや導入サポート、オーダーメイドの制作についてのご相談は、お問い合わせページからどうぞ。", button: "お問い合わせ" },
+  consult: { heading: "制作のご相談・お見積もり", body: "体験版のデザインをもとに、配色・文章・写真・フォームなどをあなたの事業に合わせて制作します。まずは無料でご相談ください。", button: "制作の相談・お見積もり" },
   backToWeb: "Web・AI 事業のページへ",
 };
 
@@ -144,13 +144,13 @@ const en: Copy = {
     eyebrow: "SONARIA Web & AI",
     title: "A website for musicians, made simple.",
     lead: "Pick a design and get started. After purchase, you can update text, photos and prices yourself with the help of AI.",
-    primary: "Try it free",
-    secondary: "See setup support",
+    primary: "Try the designs free",
+    secondary: "Ask for a quote",
   },
   status: "We are preparing to launch. Anyone can try the demos. Prices are provisional.",
   templatesHeading: "Three designs",
   templatesLead: "Every template has five pages: Home, Lessons, Shop, Concerts and Contact. In the demos you can try the booking form and the cart for yourself.",
-  labels: { for: "Best for", features: "Highlights", pages: "Pages", demo: "Try it free", buy: "Buy", notOnSale: "Coming soon" },
+  labels: { for: "Best for", features: "Design highlights", pages: "Pages", demo: "View the demo", demoNote: "A working sample you can click through (free, no sign-up)", consult: "Ask about a site in this design", consultNote: "A request for a quote (no charge)" },
   pages: ["Home", "Lessons", "Shop", "Concerts", "Contact"],
   templates: {
     classic: {
@@ -210,8 +210,17 @@ const en: Copy = {
     extras: ["Domain and web hosting", "AI service fees (if you use a paid plan)", "Custom design changes or new features", "Outside services needed to actually receive bookings and enquiries (forms in the demos send nothing)"],
     overseas: "Prices and purchase options for customers outside Japan have not been decided yet.",
   },
-  consult: { heading: "Get in touch", body: "For questions about the templates, setup support or a custom-made website, please use the contact page.", button: "Contact" },
+  consult: { heading: "Consultation and quote", body: "Starting from a demo design, we tailor the colours, text, photos and forms to your business. Ask us for a free quote.", button: "Ask for a quote" },
   backToWeb: "Back to Web & AI",
+};
+
+/**
+ * SONARIA トップページの控えめな入口（日本語・英語のページだけ。Web 事業のページが日英だけのため）。
+ * 音楽事業より目立たせない: ピックアップの下に、小さな 1 行の帯で置く
+ */
+export const homeWebEntry: Record<"ja" | "en", { text: string; button: string }> = {
+  ja: { text: "音楽家・教室・お店のホームページ制作もお手伝いしています。", button: "ホームページ制作を無料体験" },
+  en: { text: "We also design websites for musicians, studios and small businesses.", button: "Try our website designs free" },
 };
 
 export function templateCopy(locale: Locale): Copy {

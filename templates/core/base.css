@@ -120,7 +120,7 @@ main:focus { outline: none; }
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .table th, .table td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); }
 .table thead th { font-size: 13px; color: var(--muted); font-weight: 500; border-bottom-color: var(--line-strong); }
-.table td:last-child, .table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.table td:last-child, .table thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hours { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
 .hours dt { font-weight: 600; }
 .hours dd { margin: 0; }
@@ -292,14 +292,43 @@ textarea { min-height: 140px; resize: vertical; }
 .footer-nav a:hover { text-decoration: underline; }
 .copyright { font-size: 12px; opacity: .6; margin: 12px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); }
 
-/* ---------- 体験版バナー（demo: true のときだけ要素が作られる）---------- */
-.demo-banner { background: #182B45; color: #fff; padding: 24px 0; }
-.demo-banner-inner { display: grid; gap: 14px; align-items: center; }
-@media (min-width: 800px) { .demo-banner-inner { grid-template-columns: 1fr auto; gap: 28px; } }
+/* ---------- 体験版だけの部品（demo: true のときだけ要素が作られる）---------- */
+.demo-banner { background: #182B45; color: #fff; padding: 28px 0; }
+.demo-banner-inner { display: grid; gap: 16px; align-items: center; }
+@media (min-width: 860px) { .demo-banner-inner { grid-template-columns: 1fr auto; gap: 32px; } }
 .demo-banner-title { font-weight: 700; font-size: 16px; margin: 0 0 4px; }
 .demo-banner-body { font-size: 13px; opacity: .88; margin: 0; }
-.demo-banner-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #fff; color: #182B45; font-weight: 700; text-decoration: none; font-size: 15px; white-space: nowrap; }
-.demo-banner-btn:focus-visible { outline-color: #fff; }
+.demo-banner-actions { display: grid; gap: 10px; justify-items: start; }
+@media (min-width: 860px) { .demo-banner-actions { justify-items: end; } }
+.demo-banner-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #fff; color: #182B45; font-weight: 700; text-decoration: none; font-size: 15px; }
+.demo-banner-link { color: #fff; font-size: 14px; min-height: 32px; display: inline-flex; align-items: center; }
+.demo-banner a:focus-visible { outline-color: #fff; }
+
+/* AI カスタマイズの案内（ホームの下部）。テンプレートの配色に合わせ、雰囲気を壊さない */
+.demo-ai-box { border-top: 1px solid var(--line-strong); padding-top: 40px; display: grid; gap: 16px; }
+.demo-ai-label { font-size: 13px; color: var(--muted); margin: 0; }
+.demo-ai-title { font-size: clamp(22px, 3.4vw, 30px); max-width: 24em; }
+.demo-ai-body { max-width: 40em; }
+.demo-ai-items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .demo-ai-items { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .demo-ai-items { grid-template-columns: repeat(4, 1fr); } }
+.demo-ai-item { display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ai-icon { flex: none; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-alt); color: var(--accent-strong); }
+.demo-ai-item-title { font-weight: 700; margin: 0 0 2px; font-size: 15px; }
+.demo-ai-item-body { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.demo-ai-note { font-size: 13px; color: var(--muted); margin: 0; }
+.demo-ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.demo-ai-sub { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* スマホの控えめな固定ボタン（PC では出さない） */
+.demo-sticky { display: none; }
+@media (max-width: 759px) {
+  .demo-sticky { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; transition: transform .2s ease, opacity .2s ease; }
+  .demo-sticky a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #182B45; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+  .demo-sticky-note { font-size: 11px; font-weight: 600; opacity: .75; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; padding: 0 8px; }
+  .demo-sticky.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .has-sticky .site-footer { padding-bottom: 96px; }
+}
 
 /* =====================================================================
    Classic — 演奏会のプログラム冊子。縦書きの見出し、額装した写真、五線の罫
