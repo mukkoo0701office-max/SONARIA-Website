@@ -1,3 +1,21 @@
+## 最新監査サマリー（2026-12-04 14:17 JST）
+
+**新規の問題なし（静的確認範囲）。新規0／継続5／解消0。** 前回13:15のmain `a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994` と現在mainのcompareは **identical（追加0コミット・変更0ファイル）**。監査ブランチの既存ファイルをblob SHA `fa2020ff7de6997976fa4211eead2eef8a5210f9` で取得し、未解決事項・過去の監査履歴を以下に保持した。mainのCLAUDE.md（blob `f3239d02`）、WebConsultForm（`2c1db1d1`）、template.js（`42bd1eb3`）、StudentDetailView（`5a180bba`）、決定記録0007（`1719e270`）、Supabase deploy workflow（`369bea2b`）を再取得。今回 **Supabase deploy の手動実行に成功したActions run #28（ID 47241530646）を取得**。ただし対象commitの関連実行結果であり、Web相談対応版が本番稼働中か、migrationが適用済みかは実行時刻・jobログ・本番DBを未照合のため断定しない。
+
+### 重要度上位5件（再現手順は未実施の検証計画）
+
+1. **WEB-001｜高・継続／コード確認済・実機未検証**。対象：`frontend/src/components/forms/WebConsultForm.tsx:125-134`。根拠：`setSubmitting(true)`→`await submitContact(payload())`→`setSubmitting(false)` にfinallyがない。下位関数がrejectすると送信中のまま残る可能性。再現：submitContactをrejectするモックで送信。影響：再試行不能・受付誤認。Claude指示：try/catch/finally、二重送信防止、入力保持、reject/timeout/連打の回帰テスト。文面：前「送信中のまま」→後「通信エラーで送信を確認できませんでした。入力内容は保持しています。再度お試しください。」
+2. **WEB-002｜高・継続／Actions成功確認・本番稼働版未検証**。対象：`docs/decisions/0007-web-consult-20261204.md`、`supabase/functions/_shared/validate.ts`、`.github/workflows/supabase-deploy.yml`。根拠：決定記録はWeb相談受付にdeploy必須と明記。GitHub Actionsで Supabase deploy run #28 のsuccessを取得したが、ジョブの実行日時・デプロイされた関数版・受付結果は未確認。再現：run #28のジョブ・ログ、稼働関数版を照合しステージング受付番号・案件・通知を確認。影響：旧版なら受付失敗の可能性。Claude指示：実行時刻と対象commit、関数版、実送信証跡で適用済／未適用／不明を分類。本番変更は承認後。文面：前「送信できませんでした」→後「現在、制作相談を受け付けられません。入力内容を控えて、しばらくしてからお試しください。」
+3. **TPL-001｜高・継続／コード確認済・実機未検証**。対象：`templates/core/template.js:204,356-378,749`。根拠：mailto時に送信をユーザーに促す文面は既に存在するが、送信確認なしでonDoneからカート消去に進む。再現：正式版注文→メールアプリで送信キャンセル→カート保持を確認。影響：未送信注文の内容消失。Claude指示：mailto起動と受付確定を分離、カート保持、コピー・再試行、キャンセルテスト。文面：現行「メールアプリで送信してください」→改善「メールアプリで内容を確認して送信してください。送信が確認できないため、注文内容はこの画面に保持しています。」
+4. **OPS-001｜最優先・継続／Actions成功確認・DB適用未検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：手動deployの成功実行は確認できたが、本番migration履歴は未取得。再現：run #28ジョブログと本番migration一覧の読み取り照合、ステージング管理操作。影響：未適用なら管理操作失敗の可能性。Claude指示：適用済／未適用／不明を証跡で分類、承認なしに本番反映しない。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。管理者にお問い合わせください。」
+5. **UX-007｜高・継続／コード確認済・実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx:88`。根拠：`await repo!.lessons.setStudentKana(...)` の局所catch・保存中disabledがない。再現：通信断・高遅延で保存連打。影響：重複要求・失敗案内不足。Claude指示：try/catch/finally、busy制御、role=alert、入力保持、成功時のみreload、回帰テスト。文面：前「失敗時の案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+
+**上位外の未解決引継ぎ**：OPS-002（問い合わせ・DB・Edge Function整合）、UX-006（講師承認・公開切替例外処理）、UX-008（講師0人時のUI）、UX-001（生徒状態変更）、予約氏名部分一致と本人誤認・総当たり防止、添付機能撤廃希望と管理仕様の相違、Web相談英語版の円建て希望予算。スマホ/PC導線・アクセシビリティ・ウィジェット統一・料金／納期／通貨／多言語／通知／メール／予約／Appleカレンダー／セキュリティ／テストも継続監視。
+
+**未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、本番Supabase・Stripe・メール・Appleカレンダー、Actions jobログと本番稼働版、ビルド・E2E。新規の問題なしは正常稼働の保証ではない。監査対象はmain、変更先はこの監査Markdownのみ。本体コード・main・本番・PR状態は変更しない。
+
+---
+
 ## 最新監査サマリー（2026-12-04 13:15 JST）
 
 **新規の問題なし（静的確認範囲）。新規0／継続5／解消0。** 前回12:15のmain `a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994` と最新mainをGitHub compareで照合し、**identical（追加0コミット・変更0ファイル）**。監査ブランチの既存レポートをblob SHA `222b8d16958d177c3cdb94ce0cab4ffcfe725ed2` で読み取り、以下に過去履歴・上位外の未解決課題をすべて保持した。mainのCLAUDE.md、WebConsultForm、template.js、StudentDetailView、Web相談決定記録0007、Supabaseデプロイworkflowを再取得し、前回記録のblob SHAと一致。CLAUDE.mdはdocsを仕様の正本とし、日英UI、操作状態、アクセシビリティを要求する。
