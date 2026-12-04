@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { serviceLd } from "@/lib/structuredData";
+import JsonLd from "@/components/seo/JsonLd";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
@@ -21,10 +23,13 @@ export default async function BowingPage({ params }: Props) {
   const dict = getDictionary(locale);
 
   return (
-    <ContentPage locale={locale} copy={dict.contentPages.bowing} image="bowing">
-        <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=bowing`}>{dict.contentCta.apply}</ButtonLink>
-        <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
-        <ButtonLink href={localizedPath(locale, pagePaths.scores)} variant="secondary">{dict.pages.scores}</ButtonLink>
-    </ContentPage>
+    <>
+      <JsonLd data={serviceLd(locale, pagePaths.bowing, dict.contentPages.bowing.title, dict.contentPages.bowing.lead)} />
+      <ContentPage locale={locale} copy={dict.contentPages.bowing} image="bowing">
+          <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=bowing`}>{dict.contentCta.apply}</ButtonLink>
+          <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
+          <ButtonLink href={localizedPath(locale, pagePaths.scores)} variant="secondary">{dict.pages.scores}</ButtonLink>
+      </ContentPage>
+    </>
   );
 }

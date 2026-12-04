@@ -1004,6 +1004,7 @@ export const fr: Dictionary = {
       difficultyLevels: { 1: "Débutant", 2: "Élémentaire", 3: "Intermédiaire", 4: "Avancé", 5: "Professionnel" },
       faqTitle: "À propos de cette partition",
       summaryReference: "Référence",
+      curatorNote: "Note du responsable éditorial",
       contents: "Contenu",
       contentsValue: (scores, parts) => [scores ? `Conducteur${scores > 1 ? `s (${scores})` : ""}` : "", parts ? `${parts} partie${parts > 1 ? "s" : ""}` : ""].filter(Boolean).join(" + ") + (scores ? "" : " (sans conducteur)"),
       printVolume: "Impression",

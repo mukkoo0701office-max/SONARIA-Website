@@ -1008,6 +1008,7 @@ export const en: Dictionary = {
       difficultyLevels: { 1: "Beginner", 2: "Elementary", 3: "Intermediate", 4: "Advanced", 5: "Professional" },
       faqTitle: "About this score",
       summaryReference: "Reference",
+      curatorNote: "Curator's note",
       contents: "Included",
       contentsValue: (scores, parts) => [scores ? `Score${scores > 1 ? `s (${scores})` : ""}` : "", parts ? `${parts} part${parts === 1 ? "" : "s"}` : ""].filter(Boolean).join(" + ") + (scores ? "" : " (no score)"),
       printVolume: "Printing",

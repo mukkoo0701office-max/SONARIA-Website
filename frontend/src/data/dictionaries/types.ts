@@ -622,6 +622,7 @@ export type Dictionary = {
       difficultyLevels: Record<1 | 2 | 3 | 4 | 5, string>;
       faqTitle: string;
       summaryReference: string; // 概要の参考資料の見出し（「参考」）
+      curatorNote: string; // 管理人の監修メモの見出し（curatorNotes.json）
       contents: string;
       contentsValue: (scores: number, parts: number) => string;
       printVolume: string;

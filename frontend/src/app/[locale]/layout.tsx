@@ -9,7 +9,7 @@ import TranslationNotice from "@/components/layout/TranslationNotice";
 import { partialLocalePaths } from "@/lib/localeAvailability";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, localeConfig, locales } from "@/lib/i18n";
-import { isIndexable, siteUrl } from "@/lib/seo";
+import { isIndexable, siteUrl, siteVerification } from "@/lib/seo";
 import "../globals.css";
 
 // 静的書き出しのため、/ja と /en だけを事前に生成し、それ以外の言語は 404 にする
@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       locale: localeConfig(locale).ogLocale,
     },
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+    // Search Console・Bing Webmaster Tools の所有確認（環境変数があるときだけ）
+    ...(siteVerification() ? { verification: siteVerification() } : {}),
     // 検索エンジンへの掲載は NEXT_PUBLIC_INDEXABLE=1 の本番ビルドだけ（lib/seo.ts）。プレビューは常に noindex
     ...(isIndexable ? {} : { robots: { index: false, follow: true } }),
   };

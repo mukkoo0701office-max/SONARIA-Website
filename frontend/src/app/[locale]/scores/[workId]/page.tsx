@@ -1,5 +1,6 @@
 import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import type { Metadata } from "next";
+import { curatorNoteFor } from "@/data/scores/curatorNotes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/layout/Container";
@@ -88,6 +89,7 @@ export default async function WorkPage({ params }: Props) {
   const partNames = [...new Set(assets.filter((a) => a.part !== "score").sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part)).map((a) => partLabel(t, locale, a)))];
   const related = relatedWorks(work);
   const amazonItems = amazonItemsFor(work.id);
+  const note = curatorNoteFor(work.id, locale);
   const catalogText = catalogLabel(work);
   const pageUrl = absoluteUrl(localizedPath(locale, `/scores/${work.id}/`));
 
@@ -174,6 +176,19 @@ export default async function WorkPage({ params }: Props) {
             </p>
           )}
         </div>
+      )}
+
+      {/* 監修メモ: 管理人の実体験にもとづく一次情報（curatorNotes.json）。その言語の文章があるときだけ */}
+      {note && (
+        <section aria-labelledby="curator-note" className="mt-6 max-w-[68ch] rounded-card border border-line bg-card p-[17px]">
+          <h2 id="curator-note" className="text-[14px] font-bold">
+            {tw.curatorNote}
+          </h2>
+          <p className="mt-2 whitespace-pre-line text-[14px] leading-[1.9]">{note.text}</p>
+          <p className="mt-2 text-xs text-muted">
+            <time dateTime={note.updatedAt}>{note.updatedAt}</time>
+          </p>
+        </section>
       )}
 
       <section aria-labelledby="facts" className="mt-6">

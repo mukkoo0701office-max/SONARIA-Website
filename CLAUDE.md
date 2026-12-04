@@ -17,6 +17,7 @@
 | `docs/SONARIA_FREE_SCORE_LIBRARY_AND_CATALOG_v1.0.md` | 無料楽譜ライブラリ・全作品一覧の UI 仕様 | 採用決定（2026-11-24・未実装） |
 | `docs/decisions/` | 運営者の決定の記録（0001・0002・0004・0005・0006・0007） | 決定事項 |
 | `docs/payments/`・`docs/admin/`・`docs/lessons/` | お支払い・管理画面・レッスン予約の設計と決定 | 決定事項（各文書の決定区分に従う） |
+| `docs/seo/SEARCH_CONSOLE.md` | 検索エンジン・AI 検索への対応方針と公開時の手順 | 決定事項 |
 | `docs/proposals/` | 個別の提案 | 未承認 |
 
 ### 決定区分（`docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` と共通）
