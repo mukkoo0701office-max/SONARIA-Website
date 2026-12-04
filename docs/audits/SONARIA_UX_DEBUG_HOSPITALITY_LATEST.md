@@ -1,3 +1,25 @@
+# 最新監査サマリー（2026-12-05 06:23 JST）
+
+**新規の問題なし（静的確認範囲）。新規0／継続5／解消0。** GitHub compareで前回05:16のmain `6958778a4b0cdaa16e3cb9f8f30e6c90fb64e572` と最新mainを比較し、**identical・追加0コミット・変更0ファイル**を確認。監査用ブランチの前回全文（blob `53784d91625aa7fdb80b33a0b32737b99f62e041`）を読み、未解決課題・監査履歴を下に保持。今回mainの `CLAUDE.md`、`docs/workflow.md`、Web相談フォーム、テンプレート共通コード、生徒管理、楽譜検索、Appleカレンダー仕様、Supabaseデプロイworkflowを再取得。主要コードblobは前回記録と一致。
+
+## 重要度上位5件（すべて継続）
+
+1. **WEB-001｜高・継続／コード確認済・実機未検証**。対象：`frontend/src/components/forms/WebConsultForm.tsx:128-130`（blob `2c1db1d1`）。根拠：`setSubmitting(true)`→`await submitContact(payload())`→`setSubmitting(false)` にfinallyなし。再現計画：submitContactのreject/タイムアウトをモックしbusy解除・再試行・入力保持を確認。影響：例外時に送信中固定。Claude指示：try/catch/finally、二重送信防止、role=alert、失敗時入力保持、reject/timeout/連打テスト。文面：前「送信中のまま」→後「通信エラーで送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+2. **WEB-002｜高・継続／本番未検証**。対象：`docs/decisions/0007-web-consult-20261204.md`、`supabase/functions/_shared/validate.ts`、`.github/workflows/supabase-deploy.yml`。根拠：workflowは`workflow_dispatch`による手動デプロイ（今回コード確認）、本番稼働版・実行ログは未取得。再現計画：Actions実行SHA・関数バージョン・ステージング受付番号/通知を照合。影響：旧関数なら受付失敗のおそれ。Claude指示：適用済／未適用／不明を証跡で判定、無断デプロイ禁止。文面：前「送信できませんでした」→後「現在、制作相談を受け付けられません。入力内容を控え、しばらくしてからお試しください。」
+3. **TPL-001｜高・継続／コード確認済・実機未検証**。対象：`templates/core/template.js:364-378,749`（blob `42bd1eb3`）。根拠：showDone内でonDoneを呼び、注文用onDoneでcartを空にする。mailto起動だけではメール送信完了を保証できない。再現計画：注文→メール作成画面をキャンセル→カート内容確認。影響：未送信注文の消失リスク。Claude指示：メールアプリ起動と受付確定を分離し、送信未確認時カート保持、コピー・再試行・キャンセルテスト。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。注文受付はまだ確認できていません。送信するまでは注文内容を保持します。」
+4. **OPS-001｜最優先・継続／本番未検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml:77-80`（blob `369bea2b`）。根拠：migration一覧・適用手順はあるが本番履歴未照合。再現計画：本番migration一覧とActionsログを読み取り比較、ステージング管理操作。影響：未適用なら管理操作失敗の可能性。Claude指示：適用済／未適用／不明を分類し、承認なしで適用しない。文面：前「失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+5. **UX-007｜高・継続／コード確認済・実機未検証**。対象：`frontend/src/admin/lessons/StudentDetailView.tsx:86-98`（blob `5a180bba`）。根拠：前回確認のふりがな保存に局所catch・保存中disabledなし、今回blob不変。再現計画：通信断・高遅延下で保存連打。影響：重複要求・失敗案内不足。Claude指示：try/catch/finally、busy制御、role=alert、入力保持、成功時のみreload、回帰テスト。文面：前「失敗時の明確な案内なし」→後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+
+## 追加監査・訂正
+
+- `frontend/src/components/scores/ScoreSearch.tsx:319`に検索結果件数の**`aria-live="polite"`が実装済み**と確認（blob `2a968db5`）。前回の「読み上げ通知を追加検討」は未実装とみなさない。実際に読み上げられるかはスクリーンリーダー未検証。折りたたみの`aria-expanded`とreduced-motion分岐もコード確認済み。
+- `CLAUDE.md`の確定仕様（UI状態・デザイン・多言語・権限・決済・講師無料・静的サイト）を再確認。前回以降main差分がないため新規の仕様矛盾は確認できず。上位外のOPS-002、UX-006、UX-008、UX-001、予約部分一致認証の本人誤認/総当たり、添付機能撤廃と仕様差、英語相談の円建て予算は未解決のまま引き継ぐ。
+- **未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、キーボード・スクリーンリーダー、Supabase/Stripe/メール/Appleカレンダー本番、CI・ビルド・E2E、Actionsログ。再現手順は実施済みでなく検証計画。「新規の問題なし」は正常稼働の保証ではない。
+
+本体コード・main・本番・PRは変更せず、監査Markdownのみ更新。
+
+---
+
 # 最新監査サマリー（2026-12-05 05:16 JST）
 
 **新規の問題なし（確認できた静的コード範囲）。新規0／継続5／解消0。** mainの最新確認SHAは `6958778a4b0cdaa16e3cb9f8f30e6c90fb64e572`（GitHubコミット検索）。前回04:17の監査はSEO変更2コミットを確認済み。前回の厳密なhead SHAが監査記録にないため、比較基点は `392003551ba1d8a4bf38cd236364b25fb777c83c`（旧main `a8ad93cb` から2コミット進んだ地点）を**推定**して比較し、mainはそこから6コミット進行・多数ファイル変更。対象は画像アセット大量追加、楽譜検索UIのモバイル折りたたみと結果位置改善、各言語辞書、テンプレート画像更新、トップの画像導線。正確な前回差分の断定は避ける。
