@@ -40,6 +40,7 @@ templates/
     content.js       内容（架空の音楽家・教室）
     theme.css        配色・書体
   build.mjs          組み立て（体験版 / 正式版）
+  images/            テンプレート専用の写真（配布版にも使える。生成 AI・運営者提供）
   IMAGE_CREDITS.md   写真の出典と利用範囲
 ```
 

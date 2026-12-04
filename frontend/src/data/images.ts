@@ -14,14 +14,15 @@ export type SiteImage = {
 };
 
 export const siteImages: Record<ImageKey, SiteImage> = {
-  home: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "60% 50%" },
+  // 2026-12-05: 運営者が生成 AI で作った写真に差し替え（assets/photos/build_generated.py。人物の顔なし）
+  home: { src: "/images/site/recital-room-bright.jpg", width: 1536, height: 1024, focus: "62% 58%" },
   scores: { src: "/images/site/violin-and-bow-on-score.jpg", width: 750, height: 1107, focus: "50% 40%" },
   // 弓の写っている下の方を残す
   bowing: { src: "/images/site/violin-and-bow-on-score.jpg", width: 750, height: 1107, focus: "50% 88%" },
   // 横長の写真はスマホのスライド（縦長）で左右が切れる。主役（譜面台・マイク）が残る位置を focus で指定
   lessons: { src: "/images/site/lesson-desk-music-stand.jpg", width: 1920, height: 640, focus: "12% 50%" },
   recording: { src: "/images/site/recording-studio-mic.jpg", width: 1920, height: 640, focus: "85% 45%" },
-  performance: { src: "/images/site/concert-hall-stage.jpg", width: 1920, height: 640, focus: "50% 60%" },
+  performance: { src: "/images/site/hall-piano-chairs.jpg", width: 1536, height: 1024, focus: "72% 55%" },
   community: { src: "/images/placeholders/community.svg", width: 1600, height: 900 },
   profile: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 45%" },
 };
@@ -31,8 +32,8 @@ export const siteImages: Record<ImageKey, SiteImage> = {
 export type CardPhoto = { base: string; width: number; height: number; focus?: string };
 export const homeCardPhotos: Record<"scores" | "teachers", CardPhoto> = {
   scores: { base: "/images/site/home-card-scores", width: 800, height: 534, focus: "60% 50%" },
-  // 他の教室名の看板・人物写真は切り抜きで外し、ピアノのメーカー名は塗りつぶし済み
-  teachers: { base: "/images/site/home-card-teachers", width: 890, height: 593, focus: "35% 60%" },
+  // 2026-12-05: 運営者が生成 AI で作った写真（ピアノを弾く手元。顔なし）に差し替え。旧: home-card-teachers
+  teachers: { base: "/images/site/home-card-piano-hands", width: 1536, height: 1024, focus: "45% 60%" },
 };
 
 // 弦楽コミュニティのページの見出し画像（運営者から提供・2026-11-29）。文字入りのバナーなので切り抜かずに全体を表示する。

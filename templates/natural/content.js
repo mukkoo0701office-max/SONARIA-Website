@@ -39,7 +39,7 @@ window.SITE_CONTENT = {
 
   home: {
     hero: {
-      image: "assets/img/home-card-teachers.jpg", width: 890, height: 593, alt: "やわらかな光が入るレッスン室とピアノ",
+      image: "assets/img/recital-room-bright.jpg", width: 1536, height: 1024, alt: "窓から光が入る明るいホールとピアノ",
       eyebrow: "3歳から大人まで",
       title: "音楽を、「楽しい」から。",
       lead: "はじめての楽器でも大丈夫。一人ひとりのペースに合わせて、楽しく続けられるレッスンをしています。",
@@ -48,7 +48,7 @@ window.SITE_CONTENT = {
     },
     about: {
       heading: "教室について",
-      image: "assets/img/lesson-desk-music-stand.jpg", width: 1920, height: 640, alt: "譜面台のあるレッスン室",
+      image: "assets/img/lounge-bookshelf.jpg", width: 1536, height: 1024, alt: "本棚と花のある、くつろげる待合スペース",
       body: [
         "おとのは音楽教室は、ピアノ・ヴァイオリン・リトミックを学べる、まちの小さな教室です。",
         "「練習しなさい」ではなく「弾いてみたい」と思える時間を大切にしています。お子さまはもちろん、大人になってから始める方もたくさん通っています。",
@@ -75,7 +75,7 @@ window.SITE_CONTENT = {
 
   lessons: {
     intro: {
-      image: "assets/img/lesson-desk-music-stand.jpg", width: 1920, height: 640, alt: "レッスン室",
+      image: "assets/img/piano-hands.jpg", width: 1536, height: 1024, alt: "ピアノを弾く手元",
       heading: "レッスンと月謝",
       body: "年齢と目的に合わせて、3つのコースからお選びいただけます。どのコースも、無理のないペースで進めます。",
     },
@@ -146,17 +146,17 @@ window.SITE_CONTENT = {
   },
 
   concerts: {
-    intro: { image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "発表会のステージ", heading: "イベント", body: "発表会や、親子で楽しめるミニコンサートを開いています。どなたでもご参加いただけます。" },
+    intro: { image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "客席から見たステージのピアノ", heading: "イベント", body: "発表会や、親子で楽しめるミニコンサートを開いています。どなたでもご参加いただけます。" },
     doneText: "お申し込みありがとうございます。当日は受付でお名前をお伝えください。",
     items: [
-      { id: "n1", title: "親子で楽しむ クリスマス・ミニコンサート", date: "today+12", time: "11:00〜12:00", venue: "教室のホール（架空）", image: "assets/img/violin-scroll-score.jpg", width: 960, height: 640, alt: "楽譜とヴァイオリン", price: [{ label: "大人", amount: 1000 }, { label: "子ども", amount: 0 }], body: ["講師によるミニコンサートと、みんなで歌うコーナー。0歳から入場できます。"], program: ["ジングル・ベル（みんなで）", "くるみ割り人形より", "きよしこの夜"] },
-      { id: "n2", title: "春の発表会", date: "today+70", time: "13:00開演", venue: "架空の市民会館 小ホール", image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "ステージ", price: [{ label: "入場無料（要申込）", amount: 0 }], body: ["教室の生徒さんによる発表会です。"] },
-      { id: "n3", title: "夏休み 楽器体験デー", date: "today-90", time: "10:00〜16:00", venue: "教室（架空）", image: "assets/img/home-card-teachers.jpg", width: 890, height: 593, alt: "レッスン室", price: [{ label: "参加無料", amount: 0 }], body: ["たくさんのご参加ありがとうございました。"] },
+      { id: "n1", title: "親子で楽しむ クリスマス・ミニコンサート", date: "today+12", time: "11:00〜12:00", venue: "教室のホール（架空）", image: "assets/img/recital-room-bright.jpg", width: 1536, height: 1024, alt: "明るいホールのピアノ", price: [{ label: "大人", amount: 1000 }, { label: "子ども", amount: 0 }], body: ["講師によるミニコンサートと、みんなで歌うコーナー。0歳から入場できます。"], program: ["ジングル・ベル（みんなで）", "くるみ割り人形より", "きよしこの夜"] },
+      { id: "n2", title: "春の発表会", date: "today+70", time: "13:00開演", venue: "架空の市民会館 小ホール", image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "ステージのピアノ", price: [{ label: "入場無料（要申込）", amount: 0 }], body: ["教室の生徒さんによる発表会です。"] },
+      { id: "n3", title: "夏休み 楽器体験デー", date: "today-90", time: "10:00〜16:00", venue: "教室（架空）", image: "assets/img/piano-hands.jpg", width: 1536, height: 1024, alt: "ピアノを弾く手元", price: [{ label: "参加無料", amount: 0 }], body: ["たくさんのご参加ありがとうございました。"] },
     ],
   },
 
   contact: {
-    intro: { heading: "お問い合わせ", body: "体験レッスン・入会・イベントについて、お気軽にお問い合わせください。" },
+    intro: { image: "assets/img/desk-headphones-laptop.jpg", width: 1536, height: 1024, alt: "窓辺の机の上のノートとコーヒー", heading: "お問い合わせ", body: "体験レッスン・入会・イベントについて、お気軽にお問い合わせください。" },
     formHeading: "お問い合わせフォーム",
     types: ["レッスンについて", "演奏のご依頼", "イベントについて", "その他"],
     labels: { hours: "受付時間", area: "アクセス" },

@@ -55,7 +55,7 @@ export const it: Dictionary = {
     curatorPortrait: "Foto di Yuki Mukoyama, curatore del sito",
     communityHeader: "Logo del Mukouyama String Ensemble con riccioli di strumenti ad arco e onde",
     homeCardScores: "Un archetto di violino appoggiato su uno spartito e velluto blu",
-    homeCardTeachers: "Un pianoforte a coda e violini alla parete in un’aula luminosa",
+    homeCardTeachers: "Mani che suonano un pianoforte a coda",
   },
   hero: {
     label: "In evidenza",

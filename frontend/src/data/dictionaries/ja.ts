@@ -55,7 +55,7 @@ export const ja: Dictionary = {
     curatorPortrait: "管理人 向山有輝の写真",
     communityHeader: "向山弦楽合奏団（MUKOUYAMA STRING ENSEMBLE）のロゴ。弦楽器の渦巻きと波の線",
     homeCardScores: "青いベルベットの上に置かれたヴァイオリンの弓と楽譜",
-    homeCardTeachers: "明るいレッスン室のグランドピアノと壁に掛けたヴァイオリン",
+    homeCardTeachers: "グランドピアノを弾く手元",
   },
   hero: {
     label: "ピックアップ",
