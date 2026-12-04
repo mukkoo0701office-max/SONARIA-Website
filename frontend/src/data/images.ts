@@ -3,7 +3,7 @@
 // lesson-desk-music-stand / recording-studio-mic / concert-hall-stage は運営者から提供された写真（2026-11-27）。
 // public/images/placeholders/ は抽象的な仮画像。写真に替えるときは、この一覧の src・width・height（と focus）だけを書き換える。
 // 画像の代替テキスト（alt）は dictionaries 側（images.alt）で日英それぞれ管理する。
-export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | "performance" | "community" | "profile";
+export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | "performance" | "community" | "profile" | "web";
 
 export type SiteImage = {
   src: string; // public/ からのパス（basePath は withBasePath で付ける）
@@ -16,7 +16,8 @@ export type SiteImage = {
 export const siteImages: Record<ImageKey, SiteImage> = {
   // 2026-12-05: 運営者が生成 AI で作った写真に差し替え（assets/photos/build_generated.py。人物の顔なし）
   home: { src: "/images/site/recital-room-bright.jpg", width: 1536, height: 1024, focus: "62% 58%" },
-  scores: { src: "/images/site/violin-and-bow-on-score.jpg", width: 750, height: 1107, focus: "50% 40%" },
+  // 2026-12-05 運営者の指示: ボウイングと同じ写真だったので、本棚のラウンジ（ライブラリ）に差し替え（生成 AI・顔なし）
+  scores: { src: "/images/site/library-lounge.jpg", width: 1536, height: 1024, focus: "35% 50%" },
   // 弓の写っている下の方を残す
   bowing: { src: "/images/site/violin-and-bow-on-score.jpg", width: 750, height: 1107, focus: "50% 88%" },
   // 横長の写真はスマホのスライド（縦長）で左右が切れる。主役（譜面台・マイク）が残る位置を focus で指定
@@ -25,6 +26,8 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   performance: { src: "/images/site/hall-piano-chairs.jpg", width: 1536, height: 1024, focus: "72% 55%" },
   community: { src: "/images/placeholders/community.svg", width: 1600, height: 900 },
   profile: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 45%" },
+  // ピックアップ「ホームページ制作」（Web 事業。生成 AI・顔なし）
+  web: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "55% 60%" },
 };
 
 // トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py

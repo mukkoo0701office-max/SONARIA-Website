@@ -51,7 +51,7 @@ export const es: Dictionary = {
     copyright: "© SONARIA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "Foto de Yuki Mukoyama, curador del sitio",
     communityHeader: "Logotipo del Mukouyama String Ensemble con volutas de instrumentos de cuerda y ondas",
     homeCardScores: "Un arco de violín sobre una partitura y terciopelo azul",
@@ -117,7 +117,7 @@ export const es: Dictionary = {
   },
   homeIntro: {
     title: "Partituras clásicas y profesores de música, en un solo lugar.",
-    lead: (n) => `${n} partituras gratuitas, un directorio de profesores formados en universidades de música, además de clases, grabaciones y actuaciones por encargo. Una plataforma musical independiente y supervisada.`,
+    lead: (n) => `Un sitio de música pensado sobre todo para intérpretes de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música, además de clases, grabaciones y actuaciones por encargo.`,
     jumpScores: "Buscar partituras",
     jumpTeachers: "Buscar profesor",
     jumpLessons: "Tomar clases",
@@ -149,6 +149,7 @@ export const es: Dictionary = {
       lessons: { title: "Clases", body: "Clases de violín para niños y adultos, en nuestro estudio de Unoki (Tokio) o en tu casa." },
       recording: { title: "Grabación", body: "Violín en directo para canciones, vídeos y música de fondo, grabado a distancia mediante intercambio de archivos." },
       performance: { title: "Actuaciones", body: "Actuaciones en directo para conciertos, eventos y ceremonias." },
+      web: { title: "Diseño de sitios web", body: "Sitios web para músicos, escuelas de música y pequeños negocios. Prueba gratis tres diseños (página en inglés)." },
     },
   },
   scores: {

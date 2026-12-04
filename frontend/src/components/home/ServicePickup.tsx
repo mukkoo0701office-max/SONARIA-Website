@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
+import { businessLocale } from "@/data/business";
 import { services } from "@/data/services";
+import { templateSalesPath } from "@/data/webTemplates";
 import { pagePaths } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
@@ -84,7 +86,7 @@ export default function ServicePickup({ locale }: { locale: Locale }) {
               className="w-[78%] shrink-0 snap-start min-[560px]:w-[46%] lg:w-[calc((100%-48px)/4)]"
             >
               <Link
-                href={localizedPath(locale, pagePaths[service.page])}
+                href={service.page === "web" ? `${localizedPath(businessLocale(locale), templateSalesPath)}#templates` : localizedPath(locale, pagePaths[service.page])}
                 className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition-shadow hover:shadow-md"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}

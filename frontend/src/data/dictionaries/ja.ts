@@ -51,7 +51,7 @@ export const ja: Dictionary = {
   },
   images: {
     // 仮画像は装飾なので alt は空。本番画像に替えたら内容を説明する文を入れる
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "管理人 向山有輝の写真",
     communityHeader: "向山弦楽合奏団（MUKOUYAMA STRING ENSEMBLE）のロゴ。弦楽器の渦巻きと波の線",
     homeCardScores: "青いベルベットの上に置かれたヴァイオリンの弓と楽譜",
@@ -117,7 +117,7 @@ export const ja: Dictionary = {
   },
   homeIntro: {
     title: "クラシック音楽の楽譜と講師を、ひとつの場所で。",
-    lead: (n) => `${n}作品の無料楽譜、音楽大学出身の講師検索、レッスンや録音・演奏のご依頼まで。管理人が監修する、中立的な音楽プラットフォームです。`,
+    lead: (n) => `弦楽器を弾く人の役に立つことを第一に考えた音楽サイトです。パート譜のそろった${n}作品の無料楽譜、ボウイング・運指の監修、音楽大学出身の講師探し、レッスンや録音・演奏のご依頼まで。`,
     jumpScores: "楽譜を探す",
     jumpTeachers: "講師を探す",
     jumpLessons: "レッスンを受ける",
@@ -149,6 +149,7 @@ export const ja: Dictionary = {
       lessons: { title: "レッスン", body: "子どもから大人まで。教室（大田区鵜の木）と出張で、ヴァイオリンのレッスンを行っています。" },
       recording: { title: "レコーディング依頼", body: "歌もの・映像・BGMに、生のヴァイオリンの音を。データのやり取りで依頼できるリモート録音です。" },
       performance: { title: "演奏依頼", body: "演奏会やイベント、式典などでの演奏をご依頼いただけます。" },
+      web: { title: "ホームページ制作", body: "音楽家・教室・お店のホームページを制作します。3種類のデザインを無料で体験できます。" },
     },
   },
   scores: {

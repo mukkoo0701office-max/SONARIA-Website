@@ -5,7 +5,6 @@ import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
 import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
 import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
-import { homeWebEntry, templateSalesPath } from "@/data/webTemplates";
 import { composerLocales, publishedComposers, suggestComposerList, workSummaries, worksByComposer } from "@/data/scores/catalog";
 import { formations } from "@/data/works";
 import { libraryPaths } from "@/data/scores/paths";
@@ -67,18 +66,6 @@ export default async function HomePage({ params }: Props) {
           <ServicePickup locale={locale} />
         </Container>
       </section>
-
-      {/* Web 制作への入口（docs/decisions/0007）。音楽事業より目立たせないよう、最後に小さな帯で置く。日英のページだけ */}
-      {(locale === "ja" || locale === "en") && (
-        <Container width="wide" className="mt-10 lg:mt-14">
-          <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-card border border-line bg-card px-5 py-4 text-[13px]">
-            <span>{homeWebEntry[locale].text}</span>
-            <a href={`${localizedPath(locale, templateSalesPath)}#templates`} className="font-semibold text-navy underline">
-              {homeWebEntry[locale].button}
-            </a>
-          </p>
-        </Container>
-      )}
     </>
   );
 }
