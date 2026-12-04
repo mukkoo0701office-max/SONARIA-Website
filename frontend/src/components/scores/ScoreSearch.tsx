@@ -42,6 +42,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   const [openId, setOpenId] = useState<number | null>(null);
   const [favorites, setFavorites] = useState<ReadonlySet<number>>(new Set());
   const resultsRef = useRef<HTMLDivElement>(null);
+  // スマホでは絞り込みを折りたたみ、検索欄のすぐ下に件数と結果を出す（2026-12-05 運営者の指示: 結果までが長すぎる）。PC（lg 以上）は常に表示
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // 静的書き出しのため、クエリはマウント後にブラウザから読む
   useEffect(() => {
@@ -121,6 +123,14 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   function onSubmit(v: SuggestValue) {
     const sel = sanitizeSelection(works, v.sel);
     update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q });
+    setFiltersOpen(false);
+    // スマホでは検索したら結果の先頭へ（PC は絞り込みが折り返して短く収まるので動かさない）
+    if (window.matchMedia("(max-width: 1023px)").matches) showResultsTop();
+  }
+
+  // 結果の先頭（件数の枠）へ移動する。動きを減らす設定ではアニメーションしない
+  function showResultsTop() {
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   }
 
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
@@ -159,6 +169,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   if (filters.sheet !== "all") active.push({ key: "sheet", label: t.sheetOptions[filters.sheet] });
   const filtered = active.length > 0;
   const advancedCount = (filters.sheet !== "all" ? 1 : 0) + (filters.era !== "all" ? 1 : 0);
+  // 絞り込み（検索欄以外）で選んでいる数。スマホの折りたたみボタンに出す
+  const facetActive = (filters.genre !== "all" ? 1 : 0) + (filters.players !== "all" ? 1 : 0) + (filters.fmt !== "all" ? 1 : 0) + (filters.composer !== "all" ? 1 : 0) + (filters.kind !== "all" ? 1 : 0) + (filters.inst !== "all" ? 1 : 0) + advancedCount;
 
   function clearAll() {
     setFilters({ ...initialFilters, sort: filters.sort });
@@ -183,97 +195,123 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
         />
       </div>
 
-      <FacetChips
-        legend={t.genre}
-        allLabel={t.all}
-        value={filters.genre}
-        options={genres.map((v) => ({ value: v, label: t.genreOptions[v], n: counts.genre.get(v) ?? 0 }))}
-        onChange={(v) => update({ genre: v })}
-      />
-      <FacetChips
-        legend={t.players}
-        allLabel={t.all}
-        value={filters.players}
-        options={playerCounts.map((v) => ({ value: v, label: t.playersOptions[v], n: counts.players.get(v) ?? 0 }))}
-        onChange={(v) => update({ players: v })}
-      />
-      <FormationChips
-        legend={t.formation}
-        allLabel={t.all}
-        value={filters.fmt}
-        groups={formationGroups.map((g) => ({ label: t.formationGroups[g.key], options: g.items.map((v) => ({ value: v, label: t.formationOptions[v], n: counts.fmt.get(v) ?? 0 })) }))}
-        onChange={(v) => update({ fmt: v })}
-      />
+      {/* スマホ: 絞り込みは折りたたみ（選んだ数をボタンに出す）。PC: 常に表示 */}
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((v) => !v)}
+        aria-expanded={filtersOpen}
+        aria-controls="score-filters"
+        className="mb-1 flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink lg:hidden"
+      >
+        <span>
+          {t.filterToggle}
+          {facetActive > 0 && <span className="ml-1 font-normal text-muted">{t.filterActive(facetActive)}</span>}
+        </span>
+        <span aria-hidden="true">{filtersOpen ? "▲" : "▼"}</span>
+      </button>
+      <div id="score-filters" className={filtersOpen ? "block" : "hidden lg:block"}>
+        <FacetChips
+          legend={t.genre}
+          allLabel={t.all}
+          value={filters.genre}
+          options={genres.map((v) => ({ value: v, label: t.genreOptions[v], n: counts.genre.get(v) ?? 0 }))}
+          onChange={(v) => update({ genre: v })}
+        />
+        <FacetChips
+          legend={t.players}
+          allLabel={t.all}
+          value={filters.players}
+          options={playerCounts.map((v) => ({ value: v, label: t.playersOptions[v], n: counts.players.get(v) ?? 0 }))}
+          onChange={(v) => update({ players: v })}
+        />
+        <FormationChips
+          legend={t.formation}
+          allLabel={t.all}
+          value={filters.fmt}
+          groups={formationGroups.map((g) => ({ label: t.formationGroups[g.key], options: g.items.map((v) => ({ value: v, label: t.formationOptions[v], n: counts.fmt.get(v) ?? 0 })) }))}
+          onChange={(v) => update({ fmt: v })}
+        />
 
-      <div className="my-3 grid gap-[7px]">
-        <label htmlFor="composer" className="text-[13px] font-semibold">
-          {t.composer}
-        </label>
-        <select
-          id="composer"
-          value={filters.composer}
-          onChange={(event) => update({ composer: event.target.value })}
-          className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
-        >
-          <option value="all">{t.composerAll}</option>
-          {composerOptions.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}（{c.n}）
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* 曲種（バラード・ヴァイオリン協奏曲など。曲名から自動判定し、判定できない曲は「すべて」にだけ数える） */}
-      {kindOptions.length > 0 && (
         <div className="my-3 grid gap-[7px]">
-          <label htmlFor="score-kind" className="text-[13px] font-semibold">
-            {t.kind}
+          <label htmlFor="composer" className="text-[13px] font-semibold">
+            {t.composer}
           </label>
-          <select id="score-kind" value={filters.kind} onChange={(event) => update({ kind: event.target.value })} className="w-full rounded-control border border-muted bg-card p-[13px] text-ink">
-            <option value="all">
-              {t.kind}: {t.all}
-            </option>
-            {kindOptions.map((k) => (
-              <option key={k.id} value={k.id}>
-                {k.name}（{k.n}）
+          <select
+            id="composer"
+            value={filters.composer}
+            onChange={(event) => update({ composer: event.target.value })}
+            className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
+          >
+            <option value="all">{t.composerAll}</option>
+            {composerOptions.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}（{c.n}）
               </option>
             ))}
           </select>
         </div>
-      )}
 
-      <FacetChips
-        legend={t.instrument}
-        help={t.instrumentHelp}
-        allLabel={t.all}
-        value={filters.inst}
-        options={instruments.map((v) => ({ value: v, label: t.instrumentOptions[v], n: counts.inst.get(v) ?? 0 }))}
-        onChange={(v) => update({ inst: v })}
-      />
+        {/* 曲種（バラード・ヴァイオリン協奏曲など。曲名から自動判定し、判定できない曲は「すべて」にだけ数える） */}
+        {kindOptions.length > 0 && (
+          <div className="my-3 grid gap-[7px]">
+            <label htmlFor="score-kind" className="text-[13px] font-semibold">
+              {t.kind}
+            </label>
+            <select id="score-kind" value={filters.kind} onChange={(event) => update({ kind: event.target.value })} className="w-full rounded-control border border-muted bg-card p-[13px] text-ink">
+              <option value="all">
+                {t.kind}: {t.all}
+              </option>
+              {kindOptions.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.name}（{k.n}）
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
-      {/* 譜面の種類・時代は使う頻度が低いので折りたたむ（選択中は開いておき、選択数を見出しに出す） */}
-      <details open={advancedCount > 0 || undefined}>
-        <summary className="cursor-pointer py-3 text-[13px] font-semibold">
-          {t.advanced}
-          {advancedCount > 0 && <span className="ml-2 font-normal text-muted">{t.advancedActive(advancedCount)}</span>}
-        </summary>
         <FacetChips
-          legend={t.sheet}
-          help={t.sheetHelp}
+          legend={t.instrument}
+          help={t.instrumentHelp}
           allLabel={t.all}
-          value={filters.sheet}
-          options={sheetKinds.map((v) => ({ value: v, label: t.sheetOptions[v], n: counts.sheet.get(v) ?? 0 }))}
-          onChange={(v) => update({ sheet: v })}
+          value={filters.inst}
+          options={instruments.map((v) => ({ value: v, label: t.instrumentOptions[v], n: counts.inst.get(v) ?? 0 }))}
+          onChange={(v) => update({ inst: v })}
         />
-        <FacetChips
-          legend={t.era}
-          allLabel={t.all}
-          value={filters.era}
-          options={eras.map((v) => ({ value: v, label: t.eraOptions[v], n: counts.era.get(v) ?? 0 }))}
-          onChange={(v) => update({ era: v })}
-        />
-      </details>
+
+        {/* 譜面の種類・時代は使う頻度が低いので折りたたむ（選択中は開いておき、選択数を見出しに出す） */}
+        <details open={advancedCount > 0 || undefined}>
+          <summary className="cursor-pointer py-3 text-[13px] font-semibold">
+            {t.advanced}
+            {advancedCount > 0 && <span className="ml-2 font-normal text-muted">{t.advancedActive(advancedCount)}</span>}
+          </summary>
+          <FacetChips
+            legend={t.sheet}
+            help={t.sheetHelp}
+            allLabel={t.all}
+            value={filters.sheet}
+            options={sheetKinds.map((v) => ({ value: v, label: t.sheetOptions[v], n: counts.sheet.get(v) ?? 0 }))}
+            onChange={(v) => update({ sheet: v })}
+          />
+          <FacetChips
+            legend={t.era}
+            allLabel={t.all}
+            value={filters.era}
+            options={eras.map((v) => ({ value: v, label: t.eraOptions[v], n: counts.era.get(v) ?? 0 }))}
+            onChange={(v) => update({ era: v })}
+          />
+        </details>
+        <button
+          type="button"
+          onClick={() => {
+            setFiltersOpen(false);
+            showResultsTop();
+          }}
+          className="mt-2 w-full rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 lg:hidden"
+        >
+          {t.showResults(results.length)}
+        </button>
+      </div>
 
       {/* 件数と選択中の条件。総数を併記し、絞り込みの結果だと分かるようにする */}
       <div ref={resultsRef} className="mb-3.5 mt-5 scroll-mt-24 rounded-card border border-line bg-card p-4">
