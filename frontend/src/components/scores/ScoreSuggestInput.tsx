@@ -13,12 +13,13 @@ import type { WorkSummary } from "@/data/works";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import { formLabel } from "@/lib/scores/forms";
 import { suggest, type SuggestComposer } from "@/lib/scores/suggest";
+import { facetKinds, facetSuggest, matchesFacets, type FacetKind, type FacetLabels, type FacetSel } from "@/lib/scores/facetSuggest";
 import { formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
 
-/** 検索欄の中身: 選んだ条件（構造化）と、打っている文字 */
-export type SuggestValue = { sel: Selection; q: string };
+/** 検索欄の中身: 選んだ条件（作曲家・曲種・作品）、編成・楽器などの絞り込み（facets）、打っている文字 */
+export type SuggestValue = { sel: Selection; q: string; facets?: FacetSel };
 
-type Group = "composer" | "form" | "work" | "number" | "other" | "recent" | "top" | "dym" | "clear";
+type Group = "facet" | "composer" | "form" | "work" | "number" | "other" | "recent" | "top" | "dym" | "clear";
 type Option = { key: string; label: string; sub?: string; note?: string; group: Group; next: SuggestValue | "clearRecent" };
 
 // 最近の検索はこの端末のブラウザだけに保存する（サーバーには送らない）
@@ -79,7 +80,13 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   useEffect(() => setRecent(loadRecent()), [open]);
 
   const { sel, q } = value;
+  const facets: FacetSel = value.facets ?? {};
   const stage = stageOf(sel);
+  // 2026-12-05: 作曲家から入らなくても、編成・楽器・種類・時代・人数で絞れるようにする。
+  // 選んだ絞り込みに当てはまる作品だけで、作曲家・曲種・作品の候補を作る
+  const fl: FacetLabels = { fmt: dict.scores.formationOptions, inst: dict.scores.instrumentOptions, genre: dict.scores.genreOptions, era: dict.scores.eraOptions, players: dict.scores.playersOptions };
+  const scoped: readonly WorkSummary[] = useMemo(() => (Object.keys(facets).length ? works.filter((w) => matchesFacets(w, facets)) : works), [works, facets]); // eslint-disable-line react-hooks/exhaustive-deps
+  const facetPrefix: Record<FacetKind, string> = { fmt: dict.scores.formation, inst: dict.scores.instrument, genre: dict.scores.genre, era: dict.scores.era, players: dict.scores.players };
 
   // 作曲家の表示名（入力補完用のマスター → 無ければ作品データ）
   const composerName = useMemo(() => {
@@ -90,16 +97,16 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   }, [works, composers, locale, lc]);
   const countOf = useMemo(() => {
     const m = new Map<string, number>();
-    for (const w of works) m.set(w.composerId, (m.get(w.composerId) ?? 0) + 1);
+    for (const w of scoped) m.set(w.composerId, (m.get(w.composerId) ?? 0) + 1);
     return m;
-  }, [works]);
+  }, [scoped]);
 
   const workOption = (o: WorkOption, group: Group, base: Selection): Option => ({
     key: `${group}-${o.slug}`,
     label: o.label,
     sub: o.sub || undefined,
     group,
-    next: { sel: { ...base, ...(selectionForWork(works, o.slug) ?? {}), work: o.slug }, q: "" },
+    next: { sel: { ...base, ...(selectionForWork(works, o.slug) ?? {}), work: o.slug }, q: "", facets },
   });
 
   const options: Option[] = useMemo(() => {
@@ -109,43 +116,47 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       if (!text) {
         const top = [...countOf.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
         return [
-          ...recent.map((r): Option => ({ key: `r-${r}`, label: r, group: "recent", next: { sel, q: r } })),
+          ...recent.map((r): Option => ({ key: `r-${r}`, label: r, group: "recent", next: { sel, q: r, facets } })),
           ...(recent.length ? [{ key: "clear", label: t.suggestClearRecent, group: "clear" as const, next: "clearRecent" as const }] : []),
-          ...top.map(([cid, n]): Option => ({ key: `t-${cid}`, label: composerName.get(cid) ?? cid, sub: t.suggestComposerCount(n), group: "top", next: { sel: { composer: cid, form: "", work: "" }, q: "" } })),
+          ...top.map(([cid, n]): Option => ({ key: `t-${cid}`, label: composerName.get(cid) ?? cid, sub: t.suggestComposerCount(n), group: "top", next: { sel: { composer: cid, form: "", work: "" }, q: "", facets } })),
         ];
       }
-      const linkable = works.filter((w): w is WorkSummary & { slug: string } => !!w.slug);
+      const linkable = scoped.filter((w): w is WorkSummary & { slug: string } => !!w.slug);
       const r = suggest(text, linkable, composers, lc);
+      // 編成・楽器・種類・時代・人数の候補（例: 「カルテット」→ 編成: 弦楽四重奏）
+      const facetOpts = facetSuggest(text, works, fl, facets).map((f): Option => ({ key: `x-${f.kind}-${f.value}`, label: f.label, note: facetPrefix[f.kind], sub: t.suggestComposerCount(f.count), group: "facet", next: { sel, q: "", facets: { ...facets, [f.kind]: f.value } } }));
       if (!r.composers.length && !r.forms.length && !r.works.length) {
-        return r.didYouMean.map((c): Option => ({ key: `d-${c.id}`, label: c.name, group: "dym", next: { sel: { composer: c.id, form: "", work: "" }, q: "" } }));
+        if (facetOpts.length) return facetOpts;
+        return r.didYouMean.map((c): Option => ({ key: `d-${c.id}`, label: c.name, group: "dym", next: { sel: { composer: c.id, form: "", work: "" }, q: "", facets } }));
       }
       const bySlug = new Map(linkable.map((w) => [w.slug, w]));
       return [
-        ...r.composers.map((c): Option => ({ key: `c-${c.id}`, label: c.name, sub: t.suggestComposerCount(c.count), group: "composer", next: { sel: { composer: c.id, form: "", work: "" }, q: "" } })),
-        ...r.forms.map((f): Option => ({ key: `f-${f.composerId}-${f.form}`, label: `${f.composer} — ${f.label}`, sub: t.suggestComposerCount(f.count), group: "form", next: { sel: { composer: f.composerId, form: f.form, work: "" }, q: "" } })),
+        ...facetOpts,
+        ...r.composers.map((c): Option => ({ key: `c-${c.id}`, label: c.name, sub: t.suggestComposerCount(c.count), group: "composer", next: { sel: { composer: c.id, form: "", work: "" }, q: "", facets } })),
+        ...r.forms.map((f): Option => ({ key: `f-${f.composerId}-${f.form}`, label: `${f.composer} — ${f.label}`, sub: t.suggestComposerCount(f.count), group: "form", next: { sel: { composer: f.composerId, form: f.form, work: "" }, q: "", facets } })),
         ...r.works.map((w): Option => ({
           key: `w-${w.slug}`,
           // 曲名はその言語の訳題（無ければ英語）
           label: tr(bySlug.get(w.slug)?.title, locale) || w.title,
           sub: w.composer,
           group: "work",
-          next: { sel: selectionForWork(works, w.slug) ?? sel, q: "" },
+          next: { sel: selectionForWork(works, w.slug) ?? sel, q: "", facets },
         })),
       ];
     }
     if (stage === "form") {
       // 曲種（件数つき）。打った文字が通称（春・クロイツェル）なら作品も出す。曲種を判定できない作品は「その他の作品」
       return [
-        ...formOptions(works, sel.composer, lc, text).map((f): Option => ({ key: `f-${f.form}`, label: f.label, sub: t.suggestComposerCount(f.count), group: "form", next: { sel: { ...sel, form: f.form, work: "" }, q: "" } })),
-        ...nicknameMatches(works, sel.composer, lc, text).map((o) => workOption(o, "work", sel)),
-        ...workOptions(works, sel.composer, "", lc, text).map((o) => workOption(o, "other", sel)),
+        ...formOptions(scoped, sel.composer, lc, text).map((f): Option => ({ key: `f-${f.form}`, label: f.label, sub: t.suggestComposerCount(f.count), group: "form", next: { sel: { ...sel, form: f.form, work: "" }, q: "", facets } })),
+        ...nicknameMatches(scoped, sel.composer, lc, text).map((o) => workOption(o, "work", sel)),
+        ...workOptions(scoped, sel.composer, "", lc, text).map((o) => workOption(o, "other", sel)),
       ];
     }
     if (stage === "work") {
-      return workOptions(works, sel.composer, sel.form, lc, text).map((o) => workOption(o, "number", sel));
+      return workOptions(scoped, sel.composer, sel.form, lc, text).map((o) => workOption(o, "number", sel));
     }
     return [];
-  }, [q, stage, sel, works, composers, locale, lc, t, recent, countOf, composerName]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [q, stage, sel, works, scoped, facets, composers, locale, lc, t, recent, countOf, composerName]); // eslint-disable-line react-hooks/exhaustive-deps
   const showList = open && options.length > 0;
 
   function focusInput() {
@@ -167,9 +178,18 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   }
 
   // 選んだ条件を外す。作曲家を外すと曲種・作品も、曲種を外すと作品も外れる
-  function remove(level: "composer" | "form" | "work") {
+  function remove(level: "composer" | "form" | "work" | FacetKind) {
+    if ((facetKinds as readonly string[]).includes(level)) {
+      const nf = { ...facets };
+      delete nf[level as FacetKind];
+      onChange({ sel, q, facets: nf });
+      setActive(-1);
+      setOpen(true);
+      focusInput();
+      return;
+    }
     const next: Selection = level === "composer" ? { composer: "", form: "", work: "" } : level === "form" ? { ...sel, form: "", work: "" } : { ...sel, work: "" };
-    onChange({ sel: next, q });
+    onChange({ sel: next, q, facets });
     setActive(-1);
     setOpen(true);
     focusInput();
@@ -178,7 +198,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   function submit() {
     // 作品番号の段階で番号だけ打って Enter: 1 作品に決まればその作品を選んで検索（「6」「Op.18-6」）
     const slug = resolveTypedWork(works, sel, q, lc);
-    const v: SuggestValue = slug ? { sel: { ...sel, work: slug }, q: "" } : value;
+    const v: SuggestValue = slug ? { sel: { ...sel, work: slug }, q: "", facets } : value;
     if (slug) onChange(v);
     setOpen(false);
     setActive(-1);
@@ -203,19 +223,22 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       event.preventDefault();
       setOpen(false);
       setActive(-1);
-    } else if (event.key === "Backspace" && !q && event.currentTarget.selectionStart === 0 && sel.composer) {
+    } else if (event.key === "Backspace" && !q && event.currentTarget.selectionStart === 0 && (sel.composer || Object.keys(facets).length)) {
       event.preventDefault();
-      remove(sel.work ? "work" : sel.form ? "form" : "composer");
+      // 最後に並んでいるチップを外す（作品 → 曲種 → 作曲家 → 絞り込み）
+      const lastFacet = [...facetKinds].reverse().find((k) => facets[k]);
+      remove(sel.work ? "work" : sel.form ? "form" : sel.composer ? "composer" : (lastFacet as FacetKind));
     }
   }
 
   const headingOf = (g: Group) =>
-    g === "composer" ? t.suggestComposers : g === "form" ? t.suggestForms : g === "work" ? t.suggestWorks : g === "number" ? t.suggestNumbers : g === "other" ? t.suggestOtherWorks : g === "recent" ? t.suggestRecent : g === "top" ? t.suggestTop : g === "dym" ? t.suggestDidYouMean : null;
+    g === "facet" ? t.suggestFacets : g === "composer" ? t.suggestComposers : g === "form" ? t.suggestForms : g === "work" ? t.suggestWorks : g === "number" ? t.suggestNumbers : g === "other" ? t.suggestOtherWorks : g === "recent" ? t.suggestRecent : g === "top" ? t.suggestTop : g === "dym" ? t.suggestDidYouMean : null;
 
   // 検索欄の中のチップ（作曲家 → 曲種 → 作品）
   const chosenWork = sel.work ? works.find((w) => w.slug === sel.work) : undefined;
   const workChip = chosenWork ? workOptions([chosenWork], chosenWork.composerId, sel.form, lc)[0] ?? workOptions([chosenWork], chosenWork.composerId, "", lc)[0] : undefined;
-  const chips: { level: "composer" | "form" | "work"; label: string }[] = [];
+  const chips: { level: "composer" | "form" | "work" | FacetKind; label: string }[] = [];
+  for (const k of facetKinds) if (facets[k]) chips.push({ level: k, label: (fl[k] as Record<string, string>)[facets[k] as string] ?? String(facets[k]) });
   if (sel.composer) chips.push({ level: "composer", label: composerName.get(sel.composer) ?? sel.composer });
   if (sel.form) chips.push({ level: "form", label: formLabel(sel.form, locale) });
   if (sel.work) chips.push({ level: "work", label: workChip ? [workChip.label, workChip.sub].filter(Boolean).join(" ") : tr(chosenWork?.title, locale) || sel.work });
@@ -268,7 +291,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             enterKeyHint="search"
             value={q}
             onChange={(e) => {
-              onChange({ sel, q: e.target.value });
+              onChange({ sel, q: e.target.value, facets });
               setOpen(true);
               setActive(-1);
             }}
@@ -327,7 +350,10 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
                   </span>
                 ) : (
                   <span className={`flex items-baseline justify-between gap-3 px-4 py-2 ${i === active ? "bg-subtle" : ""}`}>
-                    <span className={`min-w-0 truncate ${o.group === "clear" ? "text-[14px] text-navy underline" : o.group === "recent" ? "text-[15px] text-ink before:mr-2 before:text-muted before:content-['↺']" : "text-[15px] text-ink"}`}>{o.label}</span>
+                    <span className={`min-w-0 truncate ${o.group === "clear" ? "text-[14px] text-navy underline" : o.group === "recent" ? "text-[15px] text-ink before:mr-2 before:text-muted before:content-['↺']" : "text-[15px] text-ink"}`}>
+                      {o.group === "facet" && o.note && <span className="mr-2 text-[12px] text-muted">{o.note}</span>}
+                      {o.label}
+                    </span>
                     {o.sub && <span className="flex-none text-[12px] text-muted">{o.sub}</span>}
                   </span>
                 )}
@@ -335,7 +361,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             );
           })}
         </ul>
-        {(sel.composer || q.trim()) && (
+        {(sel.composer || q.trim() || chips.length > 0) && (
           <div className="border-t border-line bg-card p-2">
             <button type="button" tabIndex={-1} onClick={submit} className="w-full rounded-button border border-navy bg-navy px-4 py-[9px] text-[14px] font-semibold text-white hover:brightness-95">
               {t.suggestSubmit}

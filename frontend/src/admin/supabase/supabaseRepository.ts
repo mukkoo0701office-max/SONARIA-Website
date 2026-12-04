@@ -110,7 +110,8 @@ function contactSubject(p: Obj): string {
   if (str(p.topic) === "web" && isObj(p.webConsult)) {
     const w = p.webConsult;
     const tpl = { classic: "Classic", modern: "Modern", natural: "Natural", undecided: "デザイン未定" }[str(w.template)] ?? str(w.template);
-    return ["制作相談", tpl, str(w.business)].filter(Boolean).join(" / ");
+    const plan = { template: "説明書", support: "対面サポート", custom: "オーダーメイド" }[str(w.plan)] ?? "";
+    return ["制作相談", tpl, plan, str(w.business)].filter(Boolean).join(" / ");
   }
   const head = str(p.message).replace(/\s+/g, " ").trim();
   return [topic, head.length > 30 ? `${head.slice(0, 30)}…` : head].filter(Boolean).join(" / ");

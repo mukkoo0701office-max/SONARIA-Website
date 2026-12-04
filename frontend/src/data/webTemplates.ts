@@ -16,7 +16,8 @@ export const templateSalesPath = "/business/web/templates/";
 export const templateSales = { open: false } as const;
 
 /** 予定価格（円・税込み表記は未確定のため付けない）。海外向けの価格は未定 */
-export const templatePricing = { template: 9800, withSupport: 29800 } as const;
+// 2026-12-05 運営者の決定: テンプレート＋データ・設定の説明書 9,800 円／対面でのカスタマイズと AI などの使い方のレクチャー付き 19,800 円
+export const templatePricing = { template: 9800, withSupport: 19800 } as const;
 
 export type TemplateId = "classic" | "modern" | "natural";
 export const templateIds: readonly TemplateId[] = ["classic", "modern", "natural"];
@@ -114,7 +115,7 @@ const ja: Copy = {
     caution: "AIとの会話だけで、自動で公開まで終わるわけではありません。お使いのサーバーやAIサービスに合わせて、ファイルの確認とアップロードの作業が必要です。",
   },
   support: {
-    heading: "導入サポート（対面）",
+    heading: "対面サポート",
     lead: "はじめてホームページを持つ方のために、対面で導入をお手伝いします。",
     items: ["テンプレートの初期設定", "サイト名・プロフィールの設定", "写真の差し替え", "レッスン情報などの入力", "ドメイン・サーバーの設定のお手伝い", "公開作業の補助", "AIを使った更新方法のご説明"],
     note: "オンラインでのサポートも準備しています。お住まいの地域によっては対面でのサポートができない場合があります。",
@@ -123,8 +124,8 @@ const ja: Copy = {
     heading: "予定価格",
     provisional: "価格は予定で、変更になる場合があります。現在は販売していません。",
     plans: [
-      { key: "template", name: "テンプレート単体", body: "ご自身で設定・公開する方に。", includes: ["テンプレート1種（5ページ）", "更新用の説明書・AI向けの指示文", "サーバーへの公開手順書"] },
-      { key: "withSupport", name: "対面導入サポート付き", body: "設定から公開まで、一緒に進めたい方に。", includes: ["テンプレート単体の内容すべて", "対面での初期設定と内容の入力", "公開作業と、AIでの更新方法のご説明"] },
+      { key: "template", name: "テンプレート＋説明書", body: "ご自身で設定・公開する方に。", includes: ["テンプレート1種（5ページ）のデータ", "データ・設定の説明書（AIを使った更新方法を含む）", "サーバーへの公開手順書"] },
+      { key: "withSupport", name: "対面サポート付き", body: "細かな調整や使い方を、直接教わりたい方に。", includes: ["テンプレート＋説明書の内容すべて", "対面での細かなカスタマイズ", "AIなどの使い方のレクチャー"] },
     ],
     yen: (n) => `${n.toLocaleString("ja-JP")}円`,
     extraHeading: "別途かかる費用",
@@ -202,8 +203,8 @@ const en: Copy = {
     heading: "Planned prices",
     provisional: "Prices are provisional and may change. The templates are not on sale yet.",
     plans: [
-      { key: "template", name: "Template only", body: "For those who will set up and publish it themselves.", includes: ["One template (five pages)", "Update guide and AI instructions", "Publishing guide"] },
-      { key: "withSupport", name: "With in-person setup", body: "For those who want help from setup to launch.", includes: ["Everything in Template only", "In-person setup and content entry", "Publishing and a walkthrough of AI updates"] },
+      { key: "template", name: "Template + guide", body: "For those who will set up and publish it themselves.", includes: ["One template (five pages)", "Guide to the files and settings, including updating with AI", "Publishing guide"] },
+      { key: "withSupport", name: "With in-person support", body: "For those who want detailed adjustments and hands-on teaching.", includes: ["Everything in Template + guide", "In-person customisation", "A lesson on using AI and other tools"] },
     ],
     yen: (n) => `¥${n.toLocaleString("en-US")}`,
     extraHeading: "Costs not included",

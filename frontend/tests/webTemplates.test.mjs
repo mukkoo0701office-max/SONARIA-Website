@@ -16,7 +16,7 @@ test("販売開始フラグは false（本番の決済・配布が整い、運�
 
 test("予定価格は管理しやすい 1 か所にある", () => {
   assert.equal(templatePricing.template, 9800);
-  assert.equal(templatePricing.withSupport, 29800);
+  assert.equal(templatePricing.withSupport, 19800);
 });
 
 test("販売ページのテンプレートと、組み立てるテンプレートが一致する", () => {

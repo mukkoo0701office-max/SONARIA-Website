@@ -118,6 +118,10 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
       const dl = s(wc.deadline) as keyof typeof w.details.deadlineOptions;
       const bg = s(wc.budget) as keyof typeof w.details.budgetOptions;
       row(w.template.heading, w.template.options[tpl] ?? s(wc.template));
+      const pl = s(wc.plan) as keyof typeof w.plan.options;
+      row(w.plan.heading, w.plan.options[pl] ?? "");
+      const ci = Array.isArray(wc.customItems) ? wc.customItems.map((x) => w.project.customItemOptions[s(x) as keyof typeof w.project.customItemOptions] ?? s(x)) : [];
+      row(w.project.customItems, ci.join(locale === "ja" ? "、" : ", "));
       row(w.contact.business, s(wc.business));
       row(w.contact.phone, s(wc.phone));
       row(w.project.purpose, s(wc.purpose));

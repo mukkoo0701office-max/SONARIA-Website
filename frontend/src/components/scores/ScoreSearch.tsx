@@ -57,7 +57,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   // 結果に反映した条件が変わったら（URL の読み込み・戻る・下の絞り込み・条件を外す）、検索欄の中身もそれに合わせる
   useEffect(() => {
     setDraft(draftOf(filters));
-  }, [filters.composer, filters.kind, filters.work, filters.q]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filters.composer, filters.kind, filters.work, filters.q, filters.fmt, filters.inst, filters.genre, filters.era, filters.players]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 条件が変わったら URL を更新する（履歴は増やさない）
   useEffect(() => {
@@ -122,7 +122,9 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   // 候補を選んだだけではここを通らない
   function onSubmit(v: SuggestValue) {
     const sel = sanitizeSelection(works, v.sel);
-    update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q });
+    // 検索欄で選んだ編成・楽器などの絞り込みも結果に反映する（下の絞り込みと同じ条件）
+    const fx = v.facets ?? {};
+    update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q, ...(fx.fmt ? { fmt: fx.fmt } : {}), ...(fx.inst ? { inst: fx.inst } : {}), ...(fx.genre ? { genre: fx.genre } : {}), ...(fx.era ? { era: fx.era } : {}), ...(fx.players ? { players: fx.players } : {}) });
     setFiltersOpen(false);
     // スマホでは検索したら結果の先頭へ（PC は絞り込みが折り返して短く収まるので動かさない）
     if (window.matchMedia("(max-width: 1023px)").matches) showResultsTop();

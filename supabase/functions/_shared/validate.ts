@@ -20,7 +20,10 @@ export const WEB_FEATURES = ["booking", "contact", "news", "gallery", "sns", "mu
 export const WEB_DEADLINES = ["", "within1m", "within3m", "within6m", "undecided"] as const;
 export const WEB_BUDGETS = ["", "under100k", "100k_300k", "300k_500k", "over500k", "undecided"] as const;
 export const WEB_FROM = ["demo", "compare", "web", "home", "contact"] as const;
-const WEB_KEYS = ["template", "business", "phone", "purpose", "customization", "features", "deadline", "budget", "from"];
+// 2026-12-05 運営者の決定: テンプレート＋説明書（9,800 円）／対面サポート付き（19,800 円）／オーダーメイド（見積もり）
+export const WEB_PLANS = ["template", "support", "custom", "undecided"] as const;
+export const WEB_CUSTOM = ["colors", "photos", "pages", "writing", "forms", "domain", "other"] as const;
+const WEB_KEYS = ["template", "plan", "business", "phone", "purpose", "customization", "customItems", "features", "deadline", "budget", "from"];
 const WEB_LIMITS = { business: 100, phone: 30, purpose: 300, customization: 2000 } as const;
 
 function validateWebConsult(v: unknown, errors: string[]): void {
@@ -39,6 +42,11 @@ function validateWebConsult(v: unknown, errors: string[]): void {
   const f = v.features;
   if (f !== undefined) {
     if (!Array.isArray(f) || f.some((x) => !(WEB_FEATURES as readonly string[]).includes(String(x))) || new Set(f).size !== f.length) errors.push("webConsult.features: invalid");
+  }
+  if (v.plan !== undefined && !(WEB_PLANS as readonly string[]).includes(str(v.plan))) errors.push("webConsult.plan: unknown");
+  const ci = v.customItems;
+  if (ci !== undefined) {
+    if (!Array.isArray(ci) || ci.some((x) => !(WEB_CUSTOM as readonly string[]).includes(String(x))) || new Set(ci).size !== ci.length) errors.push("webConsult.customItems: invalid");
   }
   if (!(WEB_DEADLINES as readonly string[]).includes(str(v.deadline))) errors.push("webConsult.deadline: unknown");
   if (!(WEB_BUDGETS as readonly string[]).includes(str(v.budget))) errors.push("webConsult.budget: unknown");
