@@ -4,8 +4,8 @@ import Container from "@/components/layout/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/business/BusinessPage";
 import { businessLocales, businessPaths } from "@/data/business";
-import { pagePaths } from "@/data/site";
-import { demoPath, previewImage, templateCopy, templateIds, templatePricing, templateSales, templateSalesPath } from "@/data/webTemplates";
+import { consultHref, webConsultPath } from "@/data/webConsult";
+import { demoPath, previewImage, templateCopy, templateIds, templatePricing, templateSalesPath } from "@/data/webTemplates";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 // ホームページテンプレートの販売ページ（docs/decisions/0006）。日本語・英語だけ作る。
-// 販売開始フラグ（templateSales.open）が false の間は、購入ボタンを押せる形にしない。
+// 販売開始フラグ（templateSales.open）が false の間は、購入ボタンを置かない（カードは「体験版を見る」と「制作を相談」だけ）。
 // 構造化データ（Product・Offer）は、実際に販売するまで出さない。
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md のカード・ボタン・色トークン
 export function generateStaticParams() {
@@ -48,9 +48,9 @@ export default async function Page({ params }: Props) {
             {t.hero.primary}
             <span aria-hidden="true">↓</span>
           </a>
-          <a href="#support" className="text-[14px] font-semibold text-navy underline">
+          <Link href={consultHref(localizedPath(locale, webConsultPath), undefined, "compare")} className="text-[14px] font-semibold text-navy underline">
             {t.hero.secondary}
-          </a>
+          </Link>
         </div>
         <p className="mt-6 rounded-control border border-line bg-paper px-4 py-3 text-[13px]" role="note">
           {t.status}
@@ -102,18 +102,20 @@ export default async function Page({ params }: Props) {
                       </dd>
                     </div>
                   </dl>
-                  <div className="mt-auto grid gap-2 pt-5">
-                    <a href={withBasePath(demoPath(id))} className={demoCta}>
-                      {t.labels.demo}
-                      <span aria-hidden="true">→</span>
-                    </a>
-                    {/* 販売開始前は購入できない。押せるボタンに見せず、状態を文字で示す */}
-                    {!templateSales.open && (
-                      <p className="flex min-h-12 items-center justify-center rounded-button border border-dashed border-line px-4 text-[13px] text-muted">
-                        <span className="sr-only">{t.labels.buy}: </span>
-                        {t.labels.notOnSale}
-                      </p>
-                    )}
+                  {/* 体験版（見るだけ・無料）と制作相談（見積もりの依頼）を、形と説明で区別する */}
+                  <div className="mt-auto grid gap-3 pt-5">
+                    <div>
+                      <a href={withBasePath(demoPath(id))} className={`${demoCta} w-full`}>
+                        {t.labels.demo}
+                      </a>
+                      <p className="mt-1 text-center text-[12px] text-muted">{t.labels.demoNote}</p>
+                    </div>
+                    <div>
+                      <Link href={consultHref(localizedPath(locale, webConsultPath), id, "compare")} className="flex min-h-12 w-full items-center justify-center rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle">
+                        {t.labels.consult}
+                      </Link>
+                      <p className="mt-1 text-center text-[12px] text-muted">{t.labels.consultNote}</p>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -225,9 +227,7 @@ export default async function Page({ params }: Props) {
           <SectionHeading id="tpl-consult">{t.consult.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.consult.body}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={`${localizedPath(locale, pagePaths.contact)}?topic=business`} variant="secondary">
-              {t.consult.button}
-            </ButtonLink>
+            <ButtonLink href={consultHref(localizedPath(locale, webConsultPath), undefined, "compare")}>{t.consult.button}</ButtonLink>
             <Link href={localizedPath(locale, businessPaths.web)} className="text-[13px] text-navy underline">
               {t.backToWeb}
             </Link>

@@ -628,7 +628,7 @@ export const en: Dictionary = {
     pageTitle: "Contact",
     pageLead: "Send us your questions or enquiries about SONARIA. We will read your message and reply by email.",
     formHeading: "Contact form",
-    topic: { heading: "Topic", options: { general: "About SONARIA", scores: "Score library", teachers: "Teacher listings and search", lessons: "Lessons", services: "Recording, fingering and performance requests", business: "Web and business-automation services", other: "Other" } },
+    topic: { heading: "Topic", options: { general: "About SONARIA", scores: "Score library", teachers: "Teacher listings and search", lessons: "Lessons", services: "Recording, fingering and performance requests", business: "Web and business-automation services", web: "Website design and build: consultation and quote", other: "Other" } },
     message: { heading: "Message", help: "Please describe your question or request in as much detail as you can." },
     ordersNote: "To book a lesson or request recording, fingering or a performance, please use the form on that service’s page.",
     review: "Review your message",

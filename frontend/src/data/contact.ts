@@ -1,7 +1,7 @@
 // 一般のお問い合わせフォームの選択肢（運営者の決定 2026-12-01: Web/DX の紹介ページの相談はお問い合わせページで受ける）。
 // 申し込み・購入・決済はここで受けない（サービスの申し込みは各サービスのフォーム）。
 // 注: 受付関数の検証（supabase/functions/_shared/validate.ts の CONTACT_TOPICS）と同じ並び・同じ値にする（tests/contact.test.mjs で確認）
-export const contactTopics = ["general", "scores", "teachers", "lessons", "services", "business", "other"] as const;
+export const contactTopics = ["general", "scores", "teachers", "lessons", "services", "business", "web", "other"] as const;
 export type ContactTopic = (typeof contactTopics)[number];
 
 export const contactMessageMax = 3000;

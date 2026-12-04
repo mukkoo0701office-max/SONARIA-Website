@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { BusinessShell, ConsultSection, ProductList, SectionHeading } from "@/components/business/BusinessPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { businessCopy, businessLocales, businessPaths } from "@/data/business";
+import { consultHref, webConsultPath } from "@/data/webConsult";
 import { templateSalesPath } from "@/data/webTemplates";
+import Link from "next/link";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,6 +30,16 @@ export default async function Page({ params }: Props) {
 
   return (
     <BusinessShell locale={locale} title={t.title} lead={t.lead}>
+      {/* ページ上部の入口: 体験版の比較ページへ（スマホでも最初の画面で押せる位置） */}
+      <div className="mt-6 rounded-card border border-navy bg-subtle p-5">
+        <p className="text-[14px] leading-relaxed">{t.trial.body}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ButtonLink href={`${localizedPath(locale, templateSalesPath)}#templates`}>{t.trial.button}</ButtonLink>
+          <Link href={consultHref(localizedPath(locale, webConsultPath), undefined, "web")} className="text-[14px] font-semibold text-navy underline">
+            {t.trial.consult}
+          </Link>
+        </div>
+      </div>
       <section className="mt-10" aria-labelledby="web-services">
         <SectionHeading id="web-services">{t.servicesHeading}</SectionHeading>
         <ul className="mt-4 grid gap-4">
@@ -40,7 +52,9 @@ export default async function Page({ params }: Props) {
               <p className="mt-2 text-[14px] leading-relaxed">{s.body}</p>
               {s.link && (
                 <div className="mt-4">
-                  <ButtonLink href={localizedPath(locale, templateSalesPath)}>{s.link}</ButtonLink>
+                  <ButtonLink href={s.id === "custom" ? consultHref(localizedPath(locale, webConsultPath), undefined, "web") : localizedPath(locale, templateSalesPath)} variant={s.id === "custom" ? "secondary" : undefined}>
+                    {s.link}
+                  </ButtonLink>
                 </div>
               )}
             </li>

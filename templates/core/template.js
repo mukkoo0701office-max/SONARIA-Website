@@ -55,8 +55,19 @@
       upcoming: "開催予定の公演", past: "終了した公演", ended: "終了", venue: "会場", ticket: "チケット", program: "プログラム", apply: "チケットを申し込む（デモ）", applyProd: "チケットを申し込む", ticketType: "券種", count: "枚数", sheets: function (n) { return n + "枚"; }, ticketHeading: "チケットの申し込み",
       demoBannerTitle: "このホームページは SONARIA の体験版です",
       demoBannerBody: "このデザインを使って、あなたのホームページを始めませんか？ 掲載している人物・教室・公演・商品はすべて架空です。",
-      demoBannerButton: "テンプレート販売ページへ戻る",
+      demoBannerButton: "テンプレートの比較へ戻る",
       demoTag: "体験版",
+      consultButton: "このデザインでホームページを制作する", consultShort: "このデザインで制作を相談", consultNote: "見積もりのご相談です。料金は発生しません。",
+      aiLabel: "SONARIA のホームページ制作",
+      aiHeading: "このデザインを、あなたのお店や事業に合わせて。",
+      aiBody: ["SONARIA のホームページ制作では、AI を活用した柔軟なカスタマイズに対応しています。", "配色・レイアウト・文章・写真などの細かな調整はもちろん、予約フォームや検索機能、各種ウィジェットの使いやすさまで、ご希望に合わせて設計できます。この体験版をベースに、あなただけのホームページを制作できます。"],
+      aiItems: [
+        { icon: "palette", title: "配色・レイアウト", body: "ブランドの色や、見せたい順番に合わせて整えます。" },
+        { icon: "text", title: "文章・写真", body: "お手持ちの写真と文章に差し替え、読みやすく編集します。" },
+        { icon: "form", title: "予約・問い合わせフォーム", body: "受け付けたい内容に合わせて、項目と流れを設計します。" },
+        { icon: "search", title: "検索・ウィジェット", body: "商品の検索やカレンダーなど、使いやすさまで調整します。" },
+      ],
+      aiNote: "※カスタマイズの内容によって、制作費用と納期は異なります。対応できる範囲は、ご相談のときに具体的にお伝えします。",
     },
     en: {
       menu: "Menu", close: "Close", skip: "Skip to content",
@@ -92,8 +103,19 @@
       upcoming: "Upcoming concerts", past: "Past concerts", ended: "Ended", venue: "Venue", ticket: "Tickets", program: "Programme", apply: "Request tickets (demo)", applyProd: "Request tickets", ticketType: "Ticket type", count: "Number of tickets", sheets: function (n) { return n + (n === 1 ? " ticket" : " tickets"); }, ticketHeading: "Ticket request",
       demoBannerTitle: "This website is a SONARIA template demo",
       demoBannerBody: "Start your own website with this design. All people, studios, concerts and products shown here are fictional.",
-      demoBannerButton: "Back to the template page",
+      demoBannerButton: "Back to the template comparison",
       demoTag: "Demo",
+      consultButton: "Build my website in this design", consultShort: "Ask about this design", consultNote: "A request for a quote. There is no charge.",
+      aiLabel: "Websites by SONARIA",
+      aiHeading: "Make this design your own.",
+      aiBody: ["SONARIA builds websites with flexible, AI-assisted customisation.", "Beyond colours, layout, text and photos, we can shape booking forms, search and other widgets around the way you work. Start from this demo and we will build a site that is yours."],
+      aiItems: [
+        { icon: "palette", title: "Colours and layout", body: "Matched to your brand and the order you want things seen." },
+        { icon: "text", title: "Text and photos", body: "Your own photos and words, edited for easy reading." },
+        { icon: "form", title: "Booking and contact forms", body: "Fields and steps designed around what you need to receive." },
+        { icon: "search", title: "Search and widgets", body: "Product search, calendars and more, tuned for ease of use." },
+      ],
+      aiNote: "Cost and timing depend on the customisation. We will tell you clearly what is possible when we discuss your project.",
     },
   };
   var lang = C.lang === "en" ? "en" : "ja";
@@ -488,14 +510,57 @@
         h("p", { class: "copyright", text: "© " + new Date().getFullYear() + " " + C.site.name })));
   }
 
-  // 体験版だけで作るバナー。正式版（demo: false）では要素そのものを作らない
+  // ---------- 体験版だけの部品（正式版 demo: false では要素そのものを作らない）----------
+  function consultUrl() { return (MODE.consultUrl && (MODE.consultUrl[lang] || MODE.consultUrl.ja)) || null; }
+
+  // 体験版のバナー（全ページの下部）。制作相談（見積もりの相談）と、比較ページへ戻る導線
   function demoBanner() {
     if (!MODE.demo) return null;
     var back = (MODE.backUrl && (MODE.backUrl[lang] || MODE.backUrl.ja)) || "#";
+    var consult = consultUrl();
     return h("aside", { class: "demo-banner", "aria-label": T.demoBannerTitle },
       h("div", { class: "wrap demo-banner-inner" },
         h("div", null, h("p", { class: "demo-banner-title", text: T.demoBannerTitle }), h("p", { class: "demo-banner-body", text: T.demoBannerBody })),
-        h("a", { class: "demo-banner-btn", href: back, text: T.demoBannerButton })));
+        h("div", { class: "demo-banner-actions" },
+          consult ? h("a", { class: "demo-banner-btn", href: consult, text: T.consultButton }) : null,
+          h("a", { class: "demo-banner-link", href: back, text: T.demoBannerButton }))));
+  }
+
+  // スマホの画面下に出す控えめな固定ボタン。下部のバナーが見えているあいだは隠す（重ねて出さない）
+  function stickyConsult() {
+    var consult = consultUrl();
+    if (!MODE.demo || !consult) return null;
+    return h("div", { class: "demo-sticky", id: "demo-sticky" }, h("a", { href: consult }, h("span", { text: T.consultShort }), h("span", { class: "demo-sticky-note", text: T.demoTag })));
+  }
+
+  // 線画のアイコン（装飾。読み上げない）。決まった文字列だけを入れる
+  var ICONS = {
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.1 0-.9.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+    text: '<path d="M4 6h16M4 11h16M4 16h10"/><rect x="15" y="14" width="5" height="5" rx="1"/>',
+    form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+  };
+  function icon(name) {
+    var span = h("span", { class: "ai-icon", "aria-hidden": "true" });
+    span.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || "") + "</svg>";
+    return span;
+  }
+
+  // AI によるカスタマイズの案内（体験版のホームの下部）。何でも無制限にできると誤解させないよう、注記を必ず付ける
+  function aiSection() {
+    var consult = consultUrl();
+    if (!MODE.demo || !consult) return null;
+    return h("section", { class: "section demo-ai", "aria-labelledby": "demo-ai-title" },
+      h("div", { class: "wrap" },
+        h("div", { class: "demo-ai-box" },
+          h("p", { class: "demo-ai-label", text: T.aiLabel }),
+          h("h2", { class: "demo-ai-title", id: "demo-ai-title", text: T.aiHeading }),
+          h("div", { class: "demo-ai-body" }, paragraphs(T.aiBody)),
+          h("ul", { class: "demo-ai-items" }, T.aiItems.map(function (it) {
+            return h("li", { class: "demo-ai-item" }, icon(it.icon), h("div", null, h("p", { class: "demo-ai-item-title", text: it.title }), h("p", { class: "demo-ai-item-body", text: it.body })));
+          })),
+          h("p", { class: "demo-ai-note", text: T.aiNote }),
+          h("div", { class: "demo-ai-actions" }, h("a", { class: "btn btn-primary", href: consult, text: T.consultButton }), h("p", { class: "demo-ai-sub", text: T.consultNote })))));
   }
 
   function pageHead(p) {
@@ -525,7 +590,7 @@
     var links = section("links", x.links.heading, h("ul", { class: "link-cards" }, x.links.items.map(function (l) {
       return h("li", null, h("a", { class: "link-card", href: fileOf(l.page) }, h("span", { class: "link-card-title", text: l.title }), h("span", { class: "link-card-body", text: l.body })));
     })));
-    return [hero, about, acts, links];
+    return [hero, about, acts, links, aiSection()];
   }
 
   function lessonsPage() {
@@ -819,5 +884,17 @@
     if (md && pm.description) md.setAttribute("content", pm.description);
   }
   root.innerHTML = "";
-  append(root, [h("a", { class: "skip-link", href: "#main", text: T.skip }), header(), h("main", { id: "main", tabindex: "-1" }, (builders[page] || homePage)()), footer(), demoBanner()]);
+  append(root, [h("a", { class: "skip-link", href: "#main", text: T.skip }), header(), h("main", { id: "main", tabindex: "-1" }, (builders[page] || homePage)()), footer(), demoBanner(), stickyConsult()]);
+  // 固定ボタンは、下部のバナーまたはホームの案内が見えている間は隠す
+  var sticky = document.getElementById("demo-sticky");
+  if (sticky && "IntersectionObserver" in window) {
+    document.body.classList.add("has-sticky");
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.className] = e.isIntersecting; });
+      var hide = Object.keys(seen).some(function (k) { return seen[k]; });
+      sticky.classList.toggle("is-hidden", hide);
+    });
+    [].forEach.call(document.querySelectorAll(".demo-banner, .demo-ai"), function (el) { io.observe(el); });
+  }
 })();

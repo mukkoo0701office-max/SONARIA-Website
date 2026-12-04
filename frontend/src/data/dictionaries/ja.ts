@@ -654,7 +654,7 @@ export const ja: Dictionary = {
     pageTitle: "お問い合わせ",
     pageLead: "SONARIA へのご質問・ご相談はこちらからお送りください。内容を確認し、メールでご返信します。",
     formHeading: "お問い合わせフォーム",
-    topic: { heading: "お問い合わせの種類", options: { general: "SONARIA について", scores: "楽譜ライブラリ", teachers: "講師の掲載・検索", lessons: "レッスン", services: "録音・運指・演奏のご依頼", business: "Web 事業・業務DX 事業のご相談", other: "その他" } },
+    topic: { heading: "お問い合わせの種類", options: { general: "SONARIA について", scores: "楽譜ライブラリ", teachers: "講師の掲載・検索", lessons: "レッスン", services: "録音・運指・演奏のご依頼", business: "Web 事業・業務DX 事業のご相談", web: "ホームページ制作のご相談・お見積もり", other: "その他" } },
     message: { heading: "お問い合わせ内容", help: "ご質問・ご相談の内容を、できるだけ具体的にお書きください。" },
     ordersNote: "レッスン・録音・運指・演奏のお申し込みは、各サービスのページのフォームからお送りください。",
     review: "入力内容を確認する",

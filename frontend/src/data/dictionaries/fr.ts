@@ -624,7 +624,7 @@ export const fr: Dictionary = {
     pageTitle: "Contact",
     pageLead: "Envoyez-nous vos questions ou demandes concernant SONARIA. Nous lirons votre message et vous répondrons par e-mail (en anglais ou en japonais).",
     formHeading: "Formulaire de contact",
-    topic: { heading: "Sujet", options: { general: "À propos de SONARIA", scores: "Bibliothèque de partitions", teachers: "Professeurs : inscription et recherche", lessons: "Cours", services: "Demandes d’enregistrement, de doigtés et de concert", business: "Services web et d’automatisation pour les entreprises", other: "Autre" } },
+    topic: { heading: "Sujet", options: { general: "À propos de SONARIA", scores: "Bibliothèque de partitions", teachers: "Professeurs : inscription et recherche", lessons: "Cours", services: "Demandes d’enregistrement, de doigtés et de concert", business: "Services web et d’automatisation pour les entreprises", web: "Création de site web : conseil et devis", other: "Autre" } },
     message: { heading: "Message", help: "Décrivez votre question ou votre demande aussi précisément que possible." },
     ordersNote: "Pour un cours, un enregistrement, des doigtés ou un concert, utilisez le formulaire de la page du service concerné.",
     review: "Vérifier votre message",

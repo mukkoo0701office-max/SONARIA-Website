@@ -106,6 +106,12 @@ function flatten(v: unknown, prefix = "", out: { label: string; value: string }[
 function contactSubject(p: Obj): string {
   const topics = getDictionary("ja").contactForm.topic.options as Record<string, string>;
   const topic = topics[str(p.topic)] ?? str(p.topic);
+  // ホームページ制作の相談は「制作相談 / テンプレート / 屋号」で見分ける
+  if (str(p.topic) === "web" && isObj(p.webConsult)) {
+    const w = p.webConsult;
+    const tpl = { classic: "Classic", modern: "Modern", natural: "Natural", undecided: "デザイン未定" }[str(w.template)] ?? str(w.template);
+    return ["制作相談", tpl, str(w.business)].filter(Boolean).join(" / ");
+  }
   const head = str(p.message).replace(/\s+/g, " ").trim();
   return [topic, head.length > 30 ? `${head.slice(0, 30)}…` : head].filter(Boolean).join(" / ");
 }
