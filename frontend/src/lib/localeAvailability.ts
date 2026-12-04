@@ -3,6 +3,7 @@
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { businessLocales, businessPaths } from "@/data/business";
+import { templateSalesPath } from "@/data/webTemplates";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
@@ -23,5 +24,7 @@ export function partialLocalePaths(): PartialLocalePaths {
   add("/lessons/book/", lessonLocales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
+  // ホームページテンプレートの販売ページも日本語・英語だけ（docs/decisions/0006）
+  add(templateSalesPath, businessLocales);
   return out;
 }
