@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.575 metadata rechecked; next K.589",
-    "note": "Existing work updated, no new candidate. Main/PR catalogs lack literal K.575 string, but aliases/edition hashes unverified. Public preview inaccessible; no published/unpublished conclusion."
+    "last_work": "K.589 metadata rechecked; next K.590",
+    "note": "Existing K.589 candidate audited (no new work); Gory same-edition metadata set identified; main and PR catalogs no literal K.589 or listed file IDs; aliases/hashes and live site unverified."
   },
   "items": [
     {
@@ -12799,7 +12799,7 @@
       },
       "rights_status": "unknown",
       "notes": "Candidate only. Verify all four parts, editorial differences between Breitkopf and Peters, movement/page integrity, scan legibility, PDF hashes and SONARIA catalog duplicates, and Japanese redistribution rights. Do not download, approve or publish.",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-05",
       "owner": "gpt",
       "publication_url": null,
       "score_inventory": {
@@ -12862,8 +12862,84 @@
           "url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
           "checked_at": "2026-12-04T07:20:51+09:00",
           "finding": "Breitkopf score #64148 and Peters individual parts #01890, #01891, #01892, #01893 are different editions. Alternative Gory same-editor score #53483 and parts #53484, #53485, #53486, #53487; verify rights and PDF before use. André score #428121; Bärenreiter/Finscher #484902 reference only. No PDF obtained."
+        },
+        {
+          "url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+          "checked_at": "2026-12-05T04:19:32+09:00",
+          "finding": "IMSLP live HTML metadata rechecked: Gory #53483 and #53484-#53487, Breitkopf #64148, Peters #01890-#01893, André #428121, Bärenreiter/Finscher #484902. No PDF obtained; no rights or quality approval."
         }
-      ]
+      ],
+      "alternative_edition_audit": {
+        "checked_at": "2026-12-05T04:19:32+09:00",
+        "work_url": "https://imslp.org/wiki/String_Quartet_No.22_in_B-flat_major%2C_K.589_%28Mozart%2C_Wolfgang_Amadeus%29",
+        "instrumentation": [
+          "violin_1",
+          "violin_2",
+          "viola",
+          "cello"
+        ],
+        "editions": [
+          {
+            "publisher": "Gory",
+            "editor": "Gory",
+            "year": "2010",
+            "score_id": "53483",
+            "parts": {
+              "violin_1": "53484",
+              "violin_2": "53485",
+              "viola": "53486",
+              "cello": "53487"
+            },
+            "score_part_match": "same_edition_metadata_only",
+            "rights": "IMSLP CC BY 3.0; Japanese redistribution not approved",
+            "quality": "PDF not downloaded or inspected",
+            "confidence": "IMSLP score and four individual parts verified in metadata"
+          },
+          {
+            "publisher": "Breitkopf & Härtel",
+            "editor": "Mozarts Werke Serie XIV editorial collective; individual editor unspecified",
+            "year": "1882",
+            "score_id": "64148",
+            "parts": null,
+            "score_part_match": "unknown",
+            "quality": "PDF uninspected"
+          },
+          {
+            "publisher": "C.F. Peters",
+            "editor": "Andreas Moser; Hugo Becker",
+            "year": "ca.1882",
+            "score_id": null,
+            "parts": {
+              "violin_1": "01890",
+              "violin_2": "01891",
+              "viola": "01892",
+              "cello": "01893"
+            },
+            "score_part_match": "no matching Peters score identified",
+            "quality": "PDF uninspected"
+          },
+          {
+            "publisher": "Johann André",
+            "editor": "unknown",
+            "year": "ca.1824",
+            "score_id": "428121",
+            "parts": null,
+            "score_part_match": "unknown",
+            "quality": "PDF uninspected"
+          },
+          {
+            "publisher": "Bärenreiter",
+            "editor": "Ludwig Finscher",
+            "year": "1961",
+            "score_id": "484902",
+            "parts": null,
+            "score_part_match": "unknown",
+            "rights": "modern scholarly edition; legal verification required",
+            "quality": "PDF uninspected"
+          }
+        ],
+        "notes": "#484903 is a fragment, not a complete score. Gory score and parts listed individually; same-edition metadata is not PDF completeness. Historical Breitkopf score and Peters parts are different editions."
+      }
     },
     {
       "id": "mozart-string-quartet-no23-k590-breitkopf-1882",
@@ -20809,21 +20885,23 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-12-05T03:24:13+09:00",
+    "checked_at": "2026-12-05T04:19:32+09:00",
     "main_ref": "main",
     "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_catalog_work_count": 203,
     "pr_ref": "coordination/gpt-claude-score-queue",
     "pr_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
-    "work": "Mozart K.575",
+    "pr_catalog_work_count": 156,
+    "work": "Mozart K.589",
     "main_literal_catalog_match": false,
     "pr_literal_catalog_match": false,
-    "matching_scope": "Literal string only, no normalized work ID, edition, PDF SHA, or live detail-page validation",
-    "production_url": "NEXT_PUBLIC_SITE_URL unset in main next.config.ts; production URL not established",
+    "matching_scope": "K.589/K589 and IMSLP file IDs checked in catalog JSON; normalized aliases, all PDF hashes, live detail pages not verified",
+    "production_url": "not established; NEXT_PUBLIC_SITE_URL fallback empty in frontend/next.config.ts",
     "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/",
-    "preview_status": "inaccessible via web tool 2026-12-05",
+    "preview_status": "not verified in this run",
     "publication_status": "unverified",
     "rights_status": "unknown",
     "quality_status": "unverified",
-    "next_target": "K.589"
+    "next_target": "K.590"
   }
 }
