@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { aboutLd } from "@/lib/structuredData";
+import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { getDictionary } from "@/data/dictionaries";
@@ -22,12 +24,15 @@ export default async function AboutPage({ params }: Props) {
   const t = dict.about;
 
   return (
-    <Container className="py-8 lg:py-12">
-      <h1 className="mb-3 text-2xl font-bold">{t.headline}</h1>
-      <p className="text-sm leading-relaxed">{t.body}</p>
-      <Link href={localizedPath(locale, pagePaths.profile)} className="mt-6 inline-block text-[13px] text-navy underline">
-        {dict.pages.profile}
-      </Link>
-    </Container>
+    <>
+      <JsonLd data={aboutLd(locale, pagePaths.about, t.body)} />
+      <Container className="py-8 lg:py-12">
+        <h1 className="mb-3 text-2xl font-bold">{t.headline}</h1>
+        <p className="text-sm leading-relaxed">{t.body}</p>
+        <Link href={localizedPath(locale, pagePaths.profile)} className="mt-6 inline-block text-[13px] text-navy underline">
+          {dict.pages.profile}
+        </Link>
+      </Container>
+    </>
   );
 }

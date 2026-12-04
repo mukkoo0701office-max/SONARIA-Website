@@ -1034,6 +1034,7 @@ export const ja: Dictionary = {
       difficultyLevels: { 1: "入門", 2: "初級", 3: "中級", 4: "上級", 5: "専門" },
       faqTitle: "この楽譜について",
       summaryReference: "参考",
+      curatorNote: "監修メモ",
       contents: "収録",
       contentsValue: (scores, parts) => [scores ? `スコア${scores > 1 ? ` ${scores}点` : ""}` : "", parts ? `パート譜 ${parts}点` : ""].filter(Boolean).join("・") + (scores ? "" : "（スコアなし）"),
       printVolume: "印刷の目安",

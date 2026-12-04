@@ -1004,6 +1004,7 @@ export const es: Dictionary = {
       difficultyLevels: { 1: "Principiante", 2: "Elemental", 3: "Intermedio", 4: "Avanzado", 5: "Profesional" },
       faqTitle: "Sobre esta partitura",
       summaryReference: "Referencia",
+      curatorNote: "Nota del curador",
       contents: "Incluye",
       contentsValue: (scores, parts) => [scores ? `Partitura general${scores > 1 ? ` (${scores})` : ""}` : "", parts ? `${parts} ${parts === 1 ? "parte" : "partes"}` : ""].filter(Boolean).join(" + ") + (scores ? "" : " (sin partitura general)"),
       printVolume: "Impresión",

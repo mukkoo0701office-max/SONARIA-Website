@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { curatorLd } from "@/lib/structuredData";
+import JsonLd from "@/components/seo/JsonLd";
 import ContentPage from "@/components/ContentPage";
 import CuratorChannels from "@/components/profile/CuratorChannels";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -25,12 +27,15 @@ export default async function ProfilePage({ params }: Props) {
   const dict = getDictionary(locale);
 
   return (
-    <ContentPage locale={locale} copy={dict.contentPages.profile} image="profile" portrait={{ image: curatorPortrait, alt: dict.images.curatorPortrait }} after={<CuratorChannels locale={locale} />}>
-        <ButtonLink href={localizedPath(locale, pagePaths.about)} variant="secondary">{dict.pages.about}</ButtonLink>
-        {/* 2026-12-03 運営者の指示: 管理人が主宰する向山弦楽コミュニティへの入口（トップの主要導線にはしない） */}
-        <ButtonLink href={localizedPath(locale, pagePaths.community)} variant="secondary">{dict.pages.community}</ButtonLink>
-        {/* 事業紹介（Web/DX）への入口（PR #93 §1: 管理人プロフィールとフッターだけ）。日本語・英語以外では英語のページへ */}
-        <ButtonLink href={localizedPath(businessLocale(locale), businessPaths.index)} variant="secondary">{dict.footer.businessLink}</ButtonLink>
-    </ContentPage>
+    <>
+      <JsonLd data={curatorLd(locale, pagePaths.profile, dict.contentPages.profile.sections[0].heading, dict.contentPages.profile.sections[0].paragraphs?.[0] ?? dict.contentPages.profile.lead, curatorPortrait.src)} />
+      <ContentPage locale={locale} copy={dict.contentPages.profile} image="profile" portrait={{ image: curatorPortrait, alt: dict.images.curatorPortrait }} after={<CuratorChannels locale={locale} />}>
+          <ButtonLink href={localizedPath(locale, pagePaths.about)} variant="secondary">{dict.pages.about}</ButtonLink>
+          {/* 2026-12-03 運営者の指示: 管理人が主宰する向山弦楽コミュニティへの入口（トップの主要導線にはしない） */}
+          <ButtonLink href={localizedPath(locale, pagePaths.community)} variant="secondary">{dict.pages.community}</ButtonLink>
+          {/* 事業紹介（Web/DX）への入口（PR #93 §1: 管理人プロフィールとフッターだけ）。日本語・英語以外では英語のページへ */}
+          <ButtonLink href={localizedPath(businessLocale(locale), businessPaths.index)} variant="secondary">{dict.footer.businessLink}</ButtonLink>
+      </ContentPage>
+    </>
   );
 }

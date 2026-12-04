@@ -12,6 +12,22 @@ import { alternateLanguages, localeConfig, locales, type Locale } from "@/lib/i1
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 export const isIndexable = process.env.NEXT_PUBLIC_INDEXABLE === "1" && process.env.NEXT_PUBLIC_PREVIEW !== "1";
 
+/**
+ * 検索エンジンの所有確認（Google Search Console・Bing Webmaster Tools）。
+ * 確認コードは秘密情報ではないが、サイトごとに違うのでビルド時の環境変数で渡す（未設定なら何も出さない）。
+ *   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION … Search Console の「HTML タグ」の content の値
+ *   NEXT_PUBLIC_BING_SITE_VERIFICATION   … Bing Webmaster Tools の「HTML メタタグ」（msvalidate.01）の content の値
+ * 手順: docs/seo/SEARCH_CONSOLE.md
+ */
+export function siteVerification(): Metadata["verification"] | undefined {
+  const google = (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "").trim();
+  const bing = (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "").trim();
+  // 値は英数字と -_ だけを受け付ける（設定ミスでタグが壊れないように）
+  const ok = (v: string) => /^[A-Za-z0-9_-]{8,100}$/.test(v);
+  if (!ok(google) && !ok(bing)) return undefined;
+  return { ...(ok(google) ? { google } : {}), ...(ok(bing) ? { other: { "msvalidate.01": bing } } : {}) };
+}
+
 /** basePath を含まないサイト内パス（/ja/scores/...）を絶対 URL にする。公開 URL が未設定なら null */
 export function absoluteUrl(path: string): string | null {
   return siteUrl ? `${siteUrl}${path.startsWith("/") ? path : `/${path}`}` : null;
