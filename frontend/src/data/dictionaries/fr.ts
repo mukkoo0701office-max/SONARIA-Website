@@ -51,7 +51,7 @@ export const fr: Dictionary = {
     copyright: "© SONARIA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "Photo de Yuki Mukoyama, responsable éditorial du site",
     communityHeader: "Logo du Mukouyama String Ensemble avec des volutes d’instruments à cordes et des vagues",
     homeCardScores: "Un archet de violon posé sur une partition sur du velours bleu",
@@ -117,7 +117,7 @@ export const fr: Dictionary = {
   },
   homeIntro: {
     title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
-    lead: (n) => `${n} partitions gratuites, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande. Une plateforme musicale indépendante et supervisée.`,
+    lead: (n) => `Un site de musique pensé avant tout pour les instrumentistes à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande.`,
     jumpScores: "Trouver des partitions",
     jumpTeachers: "Trouver un professeur",
     jumpLessons: "Prendre des cours",
@@ -149,6 +149,7 @@ export const fr: Dictionary = {
       lessons: { title: "Cours", body: "Cours de violon pour enfants et adultes, dans notre studio d’Unoki (Tokyo) ou à votre domicile." },
       recording: { title: "Enregistrement", body: "Violon live pour chansons, vidéos et musique d’ambiance, enregistré à distance par échange de fichiers." },
       performance: { title: "Prestations", body: "Prestations live pour concerts, événements et cérémonies." },
+      web: { title: "Création de sites web", body: "Sites web pour musiciens, écoles de musique et petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
     },
   },
   scores: {

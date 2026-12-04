@@ -51,7 +51,7 @@ export const de: Dictionary = {
     copyright: "© SONARIA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "Foto von Yuki Mukoyama, dem Kurator der Website",
     communityHeader: "Logo des Mukouyama String Ensemble mit Schnecken von Streichinstrumenten und Wellen",
     homeCardScores: "Ein Geigenbogen auf Noten über blauem Samt",
@@ -117,7 +117,7 @@ export const de: Dictionary = {
   },
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
-    lead: (n) => `${n} kostenlose Noten, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage. Eine unabhängige, kuratierte Musikplattform.`,
+    lead: (n) => `Eine Musikseite, die vor allem Streicherinnen und Streichern helfen soll: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
     jumpScores: "Noten finden",
     jumpTeachers: "Lehrkraft finden",
     jumpLessons: "Unterricht nehmen",
@@ -149,6 +149,7 @@ export const de: Dictionary = {
       lessons: { title: "Unterricht", body: "Violinunterricht für Kinder und Erwachsene, in unserem Studio in Unoki (Tokio) oder bei Ihnen zu Hause." },
       recording: { title: "Aufnahmen", body: "Live-Violine für Songs, Videos und Hintergrundmusik, ferngesteuert per Dateiaustausch aufgenommen." },
       performance: { title: "Auftritte", body: "Live-Auftritte für Konzerte, Veranstaltungen und Feiern." },
+      web: { title: "Website-Erstellung", body: "Websites für Musikerinnen und Musiker, Musikschulen und kleine Geschäfte. Drei Designs kostenlos ausprobieren (Seite auf Englisch)." },
     },
   },
   scores: {

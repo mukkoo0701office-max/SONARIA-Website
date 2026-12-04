@@ -214,15 +214,6 @@ const en: Copy = {
   backToWeb: "Back to Web & AI",
 };
 
-/**
- * SONARIA トップページの控えめな入口（日本語・英語のページだけ。Web 事業のページが日英だけのため）。
- * 音楽事業より目立たせない: ピックアップの下に、小さな 1 行の帯で置く
- */
-export const homeWebEntry: Record<"ja" | "en", { text: string; button: string }> = {
-  ja: { text: "音楽家・教室・お店のホームページ制作もお手伝いしています。", button: "ホームページ制作を無料体験" },
-  en: { text: "We also design websites for musicians, studios and small businesses.", button: "Try our website designs free" },
-};
-
 export function templateCopy(locale: Locale): Copy {
   return locale === "ja" ? ja : en;
 }

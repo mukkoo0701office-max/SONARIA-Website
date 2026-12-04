@@ -51,7 +51,7 @@ export const it: Dictionary = {
     copyright: "© SONARIA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "Foto di Yuki Mukoyama, curatore del sito",
     communityHeader: "Logo del Mukouyama String Ensemble con riccioli di strumenti ad arco e onde",
     homeCardScores: "Un archetto di violino appoggiato su uno spartito e velluto blu",
@@ -117,7 +117,7 @@ export const it: Dictionary = {
   },
   homeIntro: {
     title: "Spartiti classici e insegnanti di musica, in un unico posto.",
-    lead: (n) => `${n} spartiti gratuiti, un elenco di insegnanti formati in università di musica, oltre a lezioni, registrazioni ed esibizioni su richiesta. Una piattaforma musicale indipendente e curata.`,
+    lead: (n) => `Un sito di musica pensato soprattutto per chi suona strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica, oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
     jumpScores: "Trova spartiti",
     jumpTeachers: "Trova un insegnante",
     jumpLessons: "Prendi lezioni",
@@ -149,6 +149,7 @@ export const it: Dictionary = {
       lessons: { title: "Lezioni", body: "Lezioni di violino per bambini e adulti, nel nostro studio di Unoki (Tokyo) o a casa tua." },
       recording: { title: "Registrazione", body: "Violino dal vivo per canzoni, video e musica di sottofondo, registrato a distanza tramite scambio di file." },
       performance: { title: "Esibizioni", body: "Esibizioni dal vivo per concerti, eventi e cerimonie." },
+      web: { title: "Realizzazione di siti web", body: "Siti web per musicisti, scuole di musica e piccole attività. Prova gratis tre modelli (pagina in inglese)." },
     },
   },
   scores: {

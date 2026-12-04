@@ -39,6 +39,11 @@ save_jpg(load("marble-desk-violin").crop((420, 0, 1536, 640)), TPL / "marble-des
 save_jpg(load("recital-room-bright"), SITE / "recital-room-bright.jpg", quality=82)
 save_jpg(load("hall-piano-chairs"), SITE / "hall-piano-chairs.jpg", quality=82)
 
+# SONARIA 本体: トップのスライド「楽譜を探す」（本棚のラウンジ＝ライブラリ）と、ピックアップ「ホームページ制作」（窓辺の机）
+# 2026-12-05 運営者の指示: 「楽譜を探す」と「ボウイング・運指」が同じ写真なのを解消し、Web 事業をピックアップに出す
+save_jpg(load("lounge-bookshelf"), SITE / "library-lounge.jpg", quality=82)
+save_jpg(load("desk-headphones-laptop"), SITE / "web-desk.jpg", quality=82)
+
 # SONARIA 本体: トップの「講師を探す」カード（3:2。WebP と JPEG を幅 640 と元の幅で）
 hands = load("piano-hands")
 for w in (640, hands.width):

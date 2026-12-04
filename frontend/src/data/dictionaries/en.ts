@@ -51,7 +51,7 @@ export const en: Dictionary = {
     copyright: "© SONARIA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
     curatorPortrait: "Photo of Yuki Mukoyama, the site curator",
     communityHeader: "Mukouyama String Ensemble logo with string instrument scrolls and waves",
     homeCardScores: "A violin bow resting on sheet music over blue velvet",
@@ -117,7 +117,7 @@ export const en: Dictionary = {
   },
   homeIntro: {
     title: "Classical scores and music teachers, all in one place.",
-    lead: (n) => `${n} free scores, a directory of teachers from music universities, plus lessons and recording or performance requests. An independent, curated music platform.`,
+    lead: (n) => `A music site built first and foremost for string players: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities, plus lessons and recording or performance requests.`,
     jumpScores: "Find scores",
     jumpTeachers: "Find a teacher",
     jumpLessons: "Take lessons",
@@ -149,6 +149,7 @@ export const en: Dictionary = {
       lessons: { title: "Lessons", body: "Violin lessons for children and adults, at our studio in Unoki, Tokyo, or at your home." },
       recording: { title: "Recording", body: "Live violin for songs, video and BGM, recorded remotely through file exchange." },
       performance: { title: "Performance", body: "Live performances for concerts, events and ceremonies." },
+      web: { title: "Website design", body: "Websites for musicians, studios and small businesses. Try three designs for free." },
     },
   },
   scores: {
