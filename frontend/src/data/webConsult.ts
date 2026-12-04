@@ -12,6 +12,13 @@ export const webConsultTemplates = ["classic", "modern", "natural", "undecided"]
 export type WebConsultTemplate = (typeof webConsultTemplates)[number];
 export const webFeatures = ["booking", "contact", "news", "gallery", "sns", "multilingual", "other"] as const;
 export type WebFeature = (typeof webFeatures)[number];
+// 申込の内容（2026-12-05 運営者の決定）: テンプレート＋説明書（9,800 円）／対面サポート付き（19,800 円）／オーダーメイド（見積もり）。
+// 金額は data/webTemplates.ts の templatePricing を表示に使う（ここには持たない）
+export const webPlans = ["template", "support", "custom", "undecided"] as const;
+export type WebPlan = (typeof webPlans)[number];
+/** よくあるカスタマイズ（選んでもらうと要望を書きやすい） */
+export const webCustomItems = ["colors", "photos", "pages", "writing", "forms", "domain", "other"] as const;
+export type WebCustomItem = (typeof webCustomItems)[number];
 export const webDeadlines = ["", "within1m", "within3m", "within6m", "undecided"] as const;
 export type WebDeadline = (typeof webDeadlines)[number];
 export const webBudgets = ["", "under100k", "100k_300k", "300k_500k", "over500k", "undecided"] as const;
@@ -48,7 +55,21 @@ type Copy = {
   lead: string;
   notice: string;
   template: { heading: string; change: string; options: Record<WebConsultTemplate, string>; notes: Record<WebConsultTemplate, string>; demo: string };
-  project: { heading: string; purpose: string; purposePlaceholder: string; features: string; featuresHelp: string; featureOptions: Record<WebFeature, string>; customization: string; customizationPlaceholder: string };
+  plan: { heading: string; options: Record<WebPlan, string>; notes: Record<WebPlan, string>; priceNote: string; yen: (n: number) => string; quote: string };
+  project: {
+    heading: string;
+    purpose: string;
+    purposePlaceholder: string;
+    features: string;
+    featuresHelp: string;
+    featureOptions: Record<WebFeature, string>;
+    customItems: string;
+    customItemsHelp: string;
+    customItemOptions: Record<WebCustomItem, string>;
+    customization: string;
+    customizationHelp: readonly string[];
+    customizationPlaceholder: string;
+  };
   details: { summary: string; deadline: string; deadlineOptions: Record<Exclude<WebDeadline, "">, string>; budget: string; budgetOptions: Record<Exclude<WebBudget, "">, string>; message: string; messagePlaceholder: string; choose: string };
   contact: { heading: string; business: string; phone: string; phoneHelp: string };
   review: string;
@@ -68,8 +89,8 @@ const ja: Copy = {
     description: "SONARIA のホームページ制作のご相談・お見積もり依頼。体験版のデザインをもとに、ご希望に合わせてカスタマイズします。",
   },
   title: "ホームページ制作のご相談・お見積もり",
-  lead: "体験版のデザインをもとに、あなたのお店や事業に合わせたホームページを制作します。わかる範囲でご記入ください。内容を確認して、お見積もりをメールでお送りします。",
-  notice: "これは見積もりのご相談です。この時点で、ご購入・お支払いは確定しません。",
+  lead: "体験版のデザインをもとに、あなたのお店や事業に合わせたホームページをお届けします。わかる範囲でご記入ください。内容を確認して、メールでご連絡します。",
+  notice: "この時点では、ご購入・お支払いは確定しません。内容を確認したうえで、お支払い方法やお見積もりをメールでご案内します。",
   template: {
     heading: "希望のデザイン",
     change: "デザインを変える",
@@ -82,6 +103,19 @@ const ja: Copy = {
     },
     demo: "体験版を見る",
   },
+  plan: {
+    heading: "ご希望のプラン",
+    options: { template: "テンプレート＋説明書", support: "対面サポート付き", custom: "オーダーメイド", undecided: "相談して決めたい" },
+    notes: {
+      template: "テンプレートのデータと、設定・更新の説明書（AI を使った更新方法を含む）をお渡しします。",
+      support: "テンプレート＋説明書に加えて、対面で細かなカスタマイズを行い、AI などの使い方をレクチャーします。",
+      custom: "デザインや機能を、ご希望に合わせて個別に制作します。お見積もりをお送りします。",
+      undecided: "ご要望をうかがって、合うプランをご提案します。",
+    },
+    priceNote: "料金は予定です。ドメイン・サーバーの費用、AI サービスの利用料金は別途かかります。",
+    yen: (n) => `${n.toLocaleString("ja-JP")}円`,
+    quote: "お見積もり",
+  },
   project: {
     heading: "制作の内容",
     purpose: "ホームページの用途・業種",
@@ -89,8 +123,12 @@ const ja: Copy = {
     features: "必要な機能",
     featuresHelp: "あてはまるものをすべて選んでください。",
     featureOptions: { booking: "予約フォーム", contact: "問い合わせフォーム", news: "お知らせ・ブログ", gallery: "ギャラリー", sns: "SNS との連携", multilingual: "多言語対応", other: "その他" },
-    customization: "希望するカスタマイズ",
-    customizationPlaceholder: "例: 色をブランドカラーに変えたい、レッスン料金の表を増やしたい、写真を自分のものにしたい",
+    customItems: "変えたいところ",
+    customItemsHelp: "あてはまるものを選んでください。選ばなくてもかまいません。",
+    customItemOptions: { colors: "色・フォント", photos: "写真の差し替え", pages: "ページの追加・削除", writing: "文章づくり", forms: "予約・問い合わせフォーム", domain: "ドメイン・公開の設定", other: "その他" },
+    customization: "カスタマイズのご希望・備考",
+    customizationHelp: ["箇条書きや、思いついた順で大丈夫です。", "参考にしたいサイトの URL や、使いたい写真・ロゴがあれば教えてください。", "「ここが分からない」「これはできる？」といったご質問も、ここに書いてください。"],
+    customizationPlaceholder: "例:\n・色を教室のロゴに合わせて緑にしたい\n・レッスン料金の表に「兄弟割引」を入れたい\n・先生の写真を3枚に増やしたい\n・インスタグラムの投稿を載せられる？",
   },
   details: {
     summary: "納期・予算・そのほかの要望（任意）",
@@ -120,8 +158,8 @@ const en: Copy = {
     description: "Ask SONARIA for a quote on a website. We start from one of the demo designs and tailor it to your business.",
   },
   title: "Website consultation and quote",
-  lead: "We build a website for your business, starting from one of the demo designs. Fill in what you can, and we will email you a quote.",
-  notice: "This is a request for a quote. Nothing is purchased or paid for at this stage.",
+  lead: "We deliver a website for your business, starting from one of the demo designs. Fill in what you can and we will get back to you by email.",
+  notice: "Nothing is purchased or paid for at this stage. After reviewing your request, we will email you how to pay or a quote.",
   template: {
     heading: "Preferred design",
     change: "Change design",
@@ -134,6 +172,19 @@ const en: Copy = {
     },
     demo: "View the demo",
   },
+  plan: {
+    heading: "Plan",
+    options: { template: "Template + guide", support: "With in-person support", custom: "Custom-made", undecided: "Not sure yet" },
+    notes: {
+      template: "You receive the template files and a guide to setting up and updating your site, including how to update it with AI.",
+      support: "Everything in Template + guide, plus in-person customisation and a lesson on using AI and other tools.",
+      custom: "Design and features made to order. We will send you a quote.",
+      undecided: "Tell us what you need and we will suggest a plan.",
+    },
+    priceNote: "Prices are provisional. Domain and hosting costs and AI service fees are not included.",
+    yen: (n) => `¥${n.toLocaleString("en-US")}`,
+    quote: "Quote",
+  },
   project: {
     heading: "About the website",
     purpose: "Purpose and type of business",
@@ -141,8 +192,12 @@ const en: Copy = {
     features: "Features you need",
     featuresHelp: "Choose all that apply.",
     featureOptions: { booking: "Booking form", contact: "Contact form", news: "News or blog", gallery: "Gallery", sns: "Social media links", multilingual: "Multiple languages", other: "Other" },
-    customization: "Customisation you would like",
-    customizationPlaceholder: "e.g. use our brand colours, add a lesson price table, use our own photos",
+    customItems: "What you would like to change",
+    customItemsHelp: "Choose any that apply (optional).",
+    customItemOptions: { colors: "Colours and fonts", photos: "Replacing photos", pages: "Adding or removing pages", writing: "Writing the text", forms: "Booking and contact forms", domain: "Domain and publishing", other: "Other" },
+    customization: "Customisation requests and notes",
+    customizationHelp: ["Bullet points or rough notes are fine.", "Share links to sites you like, or photos and logos you want to use.", "Questions such as \"Is this possible?\" are welcome here too."],
+    customizationPlaceholder: "e.g.\n- Change the colours to match our logo\n- Add a sibling discount to the price table\n- Show three teacher photos\n- Can we show our Instagram posts?",
   },
   details: {
     summary: "Timing, budget and other requests (optional)",

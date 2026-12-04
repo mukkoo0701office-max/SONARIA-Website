@@ -52,9 +52,21 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
 
   // 入力補完（components/scores/ScoreSuggestInput）。作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
   // 候補を選んだだけではページを移らない（2026-12-01 運営者の確定仕様）。移るのは「この条件で探す」と Enter のときだけ
-  const suggestValue: SuggestValue = { sel: { composer: filters.composer === "all" ? "" : filters.composer, form: filters.kind === "all" ? "" : filters.kind, work: filters.work }, q: filters.q };
+  // 編成・楽器・種類・時代・人数は、検索欄のチップとこのカードの絞り込みで同じ条件を共有する（2026-12-05）
+  const suggestValue: SuggestValue = {
+    sel: { composer: filters.composer === "all" ? "" : filters.composer, form: filters.kind === "all" ? "" : filters.kind, work: filters.work },
+    q: filters.q,
+    facets: {
+      ...(filters.fmt !== "all" ? { fmt: filters.fmt } : {}),
+      ...(filters.inst !== "all" ? { inst: filters.inst } : {}),
+      ...(filters.genre !== "all" ? { genre: filters.genre } : {}),
+      ...(filters.era !== "all" ? { era: filters.era } : {}),
+      ...(filters.players !== "all" ? { players: filters.players } : {}),
+    },
+  };
   function onSuggestChange(v: SuggestValue) {
-    update({ composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q });
+    const fx = v.facets ?? {};
+    update({ composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q, fmt: fx.fmt ?? "all", inst: fx.inst ?? "all", genre: fx.genre ?? "all", era: fx.era ?? "all", players: fx.players ?? "all" });
   }
   function go(f: ScoreFilters) {
     const sel = sanitizeSelection(works, { composer: f.composer === "all" ? "" : f.composer, form: f.kind === "all" ? "" : f.kind, work: f.work });
@@ -96,7 +108,7 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
             locale={locale}
             value={suggestValue}
             onChange={onSuggestChange}
-            onSubmit={(v) => go({ ...filters, composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q })}
+            onSubmit={(v) => go({ ...filters, fmt: v.facets?.fmt ?? "all", inst: v.facets?.inst ?? "all", genre: v.facets?.genre ?? "all", era: v.facets?.era ?? "all", players: v.facets?.players ?? "all", composer: v.sel.composer || "all", kind: v.sel.form || "all", work: v.sel.work, q: v.q })}
             works={works}
             composers={suggestComposers}
             placeholder={t.placeholder}

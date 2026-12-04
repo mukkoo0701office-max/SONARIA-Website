@@ -5,6 +5,7 @@ import TeacherHowItWorks from "@/components/teachers/TeacherHowItWorks";
 import TeacherRegisterCta from "@/components/teachers/TeacherRegisterCta";
 import { useEffect, useMemo, useState } from "react";
 import TeacherCard from "@/components/teachers/TeacherCard";
+import TeacherSuggestInput from "@/components/teachers/TeacherSuggestInput";
 import Chip from "@/components/ui/Chip";
 import Pagination from "@/components/ui/Pagination";
 import SelectField from "@/components/ui/SelectField";
@@ -19,6 +20,7 @@ import {
   showsDemoTeachers,
   teachers,
   type Audience,
+  type Teacher,
   type LessonFormat,
 } from "@/data/teachers";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
@@ -45,6 +47,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
   const t = dict.teachers;
   const [filters, setFilters] = useState<TeacherFilters>(initialTeacherFilters);
   const [ready, setReady] = useState(false);
+  // スマホでは楽器・地域などの絞り込みを折りたたみ、検索欄のすぐ下に結果を出す（楽譜検索と同じ。2026-12-05）
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // 静的書き出しのため、クエリはマウント後にブラウザから読む（トップの簡易検索からの条件もここで受け取る）
   useEffect(() => {
@@ -63,8 +67,9 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
     }
   }, [filters, ready]);
 
-  const results = useMemo(() => {
-    const q = normalizeForSearch(filters.q.trim());
+  // ignoreQ: 入力補完の件数を数えるとき、打ちかけの文字（キーワード）は条件に含めない
+  const filterTeachers = (ignoreQ: boolean) => {
+    const q = ignoreQ ? "" : normalizeForSearch(filters.q.trim());
     return teachers
       .filter((teacher) => {
         if (q) {
@@ -87,6 +92,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         if (filters.category !== "all" && !teacher.instruments.some((i) => instrumentCategoryOf[i] === filters.category)) {
           return false;
         }
+        // 個別の楽器（検索欄の入力補完で選んだとき）
+        if (filters.inst !== "all" && !teacher.instruments.includes(filters.inst)) return false;
         // オンライン専用の講師は地域を問わず表示する（仕様 §3-3）
         const onlineOnly = teacher.formats.length === 1 && teacher.formats[0] === "online";
         if (filters.pref !== "all" && teacher.prefectureCode !== filters.pref && !onlineOnly) return false;
@@ -102,7 +109,9 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         }
         return locale === "ja" ? a.nameKana.localeCompare(b.nameKana, "ja") : (a.nameRomaji ?? a.displayName.en).localeCompare(b.nameRomaji ?? b.displayName.en);
       });
-  }, [filters, locale, dict]);
+  };
+  const results = useMemo(() => filterTeachers(false), [filters, locale, dict]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scoped: readonly Teacher[] = useMemo(() => filterTeachers(true), [filters.category, filters.inst, filters.pref, filters.formats, filters.gender, filters.audiences, locale, dict]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
   const page = Math.min(filters.page, totalPages);
@@ -113,6 +122,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
   }
 
   const profileBase = localizedPath(locale, `${pagePaths.teachers}profile/`);
+  // 絞り込み（キーワード以外）で選んでいる数。スマホの折りたたみボタンに出す
+  const activeCount = (filters.category !== "all" || filters.inst !== "all" ? 1 : 0) + (filters.pref !== "all" ? 1 : 0) + filters.formats.length + (filters.gender !== "any" ? 1 : 0) + filters.audiences.length;
 
   return (
     <div>
@@ -130,29 +141,33 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         </p>
       )}
 
-      <div className="my-4 grid gap-[7px]">
-        <label htmlFor="teacher-q" className="text-[13px] font-semibold">
-          {t.keyword}
-        </label>
-        <input
-          id="teacher-q"
-          type="search"
-          autoComplete="off"
-          placeholder={t.keywordPlaceholder}
-          value={filters.q}
-          onChange={(e) => update({ q: e.target.value })}
-          className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
-        />
+      {/* 検索欄（楽譜検索と同じ入力補完）。地域・楽器・形態・対象・性別は候補から選ぶと条件になり、それ以外はキーワードで絞る */}
+      <div className="my-4">
+        <TeacherSuggestInput id="teacher-q" locale={locale} filters={filters} onChange={update} scoped={scoped} label={t.keyword} placeholder={t.keywordPlaceholder} />
       </div>
 
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((v) => !v)}
+        aria-expanded={filtersOpen}
+        aria-controls="teacher-filters"
+        className="mb-1 flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink lg:hidden"
+      >
+        <span>
+          {dict.scores.filterToggle}
+          {activeCount > 0 && <span className="ml-1 font-normal text-muted">{dict.scores.filterActive(activeCount)}</span>}
+        </span>
+        <span aria-hidden="true">{filtersOpen ? "▲" : "▼"}</span>
+      </button>
+      <div id="teacher-filters" className={filtersOpen ? "block" : "hidden lg:block"}>
       <fieldset className="my-4">
         <legend className="mb-[7px] text-[13px] font-semibold">{t.category}</legend>
         <div className="flex flex-wrap gap-[7px]">
-          <Chip pressed={filters.category === "all"} onClick={() => update({ category: "all" })}>
+          <Chip pressed={filters.category === "all" && filters.inst === "all"} onClick={() => update({ category: "all", inst: "all" })}>
             {t.categoryAll}
           </Chip>
           {instrumentCategories.map((c) => (
-            <Chip key={c} pressed={filters.category === c} onClick={() => update({ category: c })}>
+            <Chip key={c} pressed={filters.category === c || (filters.inst !== "all" && instrumentCategoryOf[filters.inst] === c)} onClick={() => update({ category: c, inst: "all" })}>
               {t.categories[c]}
             </Chip>
           ))}
@@ -203,8 +218,19 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
       </details>
+        <button
+          type="button"
+          onClick={() => {
+            setFiltersOpen(false);
+            requestAnimationFrame(() => document.getElementById("teacher-results")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+          }}
+          className="mt-2 w-full rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 lg:hidden"
+        >
+          {t.showResults(results.length)}
+        </button>
+      </div>
 
-      <div className="mb-3.5 mt-6 flex items-center justify-between gap-3">
+      <div id="teacher-results" className="mb-3.5 mt-6 flex scroll-mt-24 items-center justify-between gap-3">
         <div aria-live="polite">
           <span className="text-[23px] font-bold">{results.length}</span> <span className="text-xs text-muted">{t.count}</span>
         </div>

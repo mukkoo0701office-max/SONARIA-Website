@@ -3,10 +3,14 @@ import {
   instrumentCategories,
   lessonFormats,
   type Audience,
+  type Instrument,
   type InstrumentCategory,
   type LessonFormat,
 } from "@/data/teachers";
 import { prefectures } from "@/data/prefectures";
+
+// 楽器（個別）。検索欄の入力補完で「ヴィオラ」などを選んだときに付く（2026-12-05）
+const instrumentValues: readonly Instrument[] = ["piano", "violin", "viola", "cello", "doublebass", "flute", "oboe", "clarinet", "bassoon", "trumpet", "horn", "trombone", "tuba"];
 
 // 講師検索の条件と URL クエリの相互変換。トップの簡易検索と講師検索ページで共通に使う。
 // 個人情報は URL に入れない（仕様 §4）。
@@ -17,6 +21,7 @@ export type TeacherSort = "name" | "area";
 export type TeacherFilters = {
   q: string;
   category: "all" | InstrumentCategory;
+  inst: "all" | Instrument; // 個別の楽器（入力補完で選ぶ）
   pref: string; // "all" または都道府県コード
   formats: LessonFormat[]; // 選んだ形態すべてに対応する講師を表示
   gender: GenderFilter;
@@ -28,6 +33,7 @@ export type TeacherFilters = {
 export const initialTeacherFilters: TeacherFilters = {
   q: "",
   category: "all",
+  inst: "all",
   pref: "all",
   formats: [],
   gender: "any",
@@ -56,6 +62,7 @@ export function teacherFiltersFromSearch(search: string): TeacherFilters {
   return {
     q: params.get("q") ?? "",
     category: pickOne<"all" | InstrumentCategory>(params.get("category"), ["all", ...instrumentCategories], "all"),
+    inst: pickOne<"all" | Instrument>(params.get("inst"), ["all", ...instrumentValues], "all"),
     pref: pref && prefectures.some((p) => p.code === pref) ? pref : "all",
     formats: pickMany(params.get("formats"), lessonFormats),
     gender: pickOne(params.get("gender"), genderValues, "any"),
@@ -71,6 +78,7 @@ export function buildTeacherQuery(partial: Partial<TeacherFilters>): string {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   if (filters.category !== "all") params.set("category", filters.category);
+  if (filters.inst !== "all") params.set("inst", filters.inst);
   if (filters.pref !== "all") params.set("pref", filters.pref);
   if (filters.formats.length) params.set("formats", filters.formats.join(","));
   if (filters.gender !== "any") params.set("gender", filters.gender);

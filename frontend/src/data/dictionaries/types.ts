@@ -104,6 +104,7 @@ export type Dictionary = {
     // 入力補完
     suggestLabel: string; // 候補一覧の名前（読み上げ用）
     suggestComposers: string;
+    suggestFacets: string; // 入力補完の小見出し（編成・楽器・種類・時代・人数。2026-12-05）
     suggestWorks: string;
     suggestComposerCount: (n: number) => string;
     suggestSearchAll: (q: string) => string;
@@ -219,6 +220,7 @@ export type Dictionary = {
     lead: string;
     keyword: string;
     keywordPlaceholder: string;
+    showResults: (n: number) => string; // スマホで開いた絞り込みの下の「N 人を表示」（2026-12-05）
     category: string;
     categoryAll: string;
     categories: Record<InstrumentCategory, string>;
