@@ -74,7 +74,8 @@ ${demo ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="st
 export function buildTemplates(opts) {
   const demo = opts.mode === "demo";
   const ids = opts.ids ?? templateIds;
-  const imagesDir = opts.imagesDir ?? path.resolve(here, "../frontend/public/images/site");
+  // 写真の置き場所: テンプレート専用（templates/images。配布版にも使える）→ SONARIA の写真（体験版のみ。IMAGE_CREDITS.md）の順に探す
+  const imageDirs = [path.join(here, "images"), opts.imagesDir ?? path.resolve(here, "../frontend/public/images/site")];
   const results = [];
   for (const id of ids) {
     const content = readContent(id);
@@ -109,8 +110,8 @@ export function buildTemplates(opts) {
     const src = fs.readFileSync(path.join(here, id, "content.js"), "utf8");
     const images = [...new Set([...src.matchAll(/assets\/img\/([\w.-]+)/g)].map((m) => m[1]))];
     for (const img of images) {
-      const from = path.join(imagesDir, img);
-      if (!fs.existsSync(from)) throw new Error(`${id}: 写真がありません: ${from}`);
+      const from = imageDirs.map((d) => path.join(d, img)).find((f) => fs.existsSync(f));
+      if (!from) throw new Error(`${id}: 写真がありません: ${img}（${imageDirs.join(" / ")}）`);
       copy(from, `assets/img/${img}`);
     }
     for (const p of templatePages) write(p.file, pageHtml(content, p.id, { demo }));

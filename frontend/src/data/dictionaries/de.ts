@@ -55,7 +55,7 @@ export const de: Dictionary = {
     curatorPortrait: "Foto von Yuki Mukoyama, dem Kurator der Website",
     communityHeader: "Logo des Mukouyama String Ensemble mit Schnecken von Streichinstrumenten und Wellen",
     homeCardScores: "Ein Geigenbogen auf Noten über blauem Samt",
-    homeCardTeachers: "Ein Flügel und Geigen an der Wand in einem hellen Unterrichtsraum",
+    homeCardTeachers: "Hände, die Flügel spielen",
   },
   hero: {
     label: "Highlights",

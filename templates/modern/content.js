@@ -39,7 +39,7 @@ window.SITE_CONTENT = {
 
   home: {
     hero: {
-      image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "照明の落ちたコンサートホールのステージ",
+      image: "assets/img/studio-desk-piano.jpg", width: 1536, height: 1024, alt: "ピアノとスピーカーのある音楽スタジオ",
       eyebrow: "ピアニスト・作曲家 佐伯奏多のスタジオ",
       title: "Studio Kanata",
       lead: "クラシックの技術と、いまの響き。ソロ・リサイタルから映像音楽の録音まで、ジャンルを越えて演奏しています。",
@@ -48,7 +48,7 @@ window.SITE_CONTENT = {
     },
     about: {
       heading: "Profile",
-      image: "assets/img/home-card-teachers.jpg", width: 890, height: 593, alt: "窓辺のピアノ",
+      image: "assets/img/piano-hands.jpg", width: 1536, height: 1024, alt: "ピアノを弾く手元",
       body: [
         "主宰の佐伯奏多は、音楽大学を卒業後、ヨーロッパで研鑽を積んだピアニスト・作曲家。国内外のコンクールで入賞し、現在はソロ・室内楽・録音の分野で活動。",
         "自作曲を中心にしたリサイタルシリーズ「Motion」を毎年開催。ストリーミングで配信しているピアノ作品は、映像作品にも使われています。",
@@ -75,7 +75,7 @@ window.SITE_CONTENT = {
 
   lessons: {
     intro: {
-      image: "assets/img/home-card-teachers.jpg", width: 890, height: 593, alt: "レッスン室のピアノ",
+      image: "assets/img/dark-lounge-piano.jpg", width: 1536, height: 1024, alt: "照明を落としたラウンジとピアノ",
       heading: "Lesson",
       body: "音大生・上級者を対象にした個人レッスンです。表現の幅を広げたい方、本番に向けて仕上げたい方へ。",
     },
@@ -140,17 +140,17 @@ window.SITE_CONTENT = {
   },
 
   concerts: {
-    intro: { image: "assets/img/recording-studio-mic.jpg", width: 1920, height: 640, alt: "録音スタジオのマイク", heading: "Live", body: "公演情報。チケットはこのページからお申し込みいただけます。" },
+    intro: { image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "客席から見たホールのピアノ", heading: "Live", body: "公演情報。チケットはこのページからお申し込みいただけます。" },
     doneText: "お申し込みを受け付けました。チケットの詳細をメールでお送りします。",
     items: [
-      { id: "m1", title: "MOTION vol.7 — Solo Piano Recital", date: "today+24", time: "19:00開演", venue: "架空のコンサートホール", image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "ホールのステージ", price: [{ label: "S席", amount: 5500 }, { label: "A席", amount: 4000 }, { label: "U25", amount: 2000 }], body: ["自作の新曲初演を含む、ソロ・リサイタル。"], program: ["水瀬海斗：Motion No.7（初演）", "ラヴェル：夜のガスパール", "ショパン：バラード第4番"] },
-      { id: "m2", title: "Piano × Strings Night", date: "today+58", time: "19:30開演", venue: "架空のライブハウス", image: "assets/img/recording-studio-mic.jpg", width: 1920, height: 640, alt: "ステージのマイク", price: [{ label: "前売", amount: 4500 }, { label: "当日", amount: 5000 }], body: ["弦楽四重奏との共演。映画音楽と自作曲のプログラム。"] },
-      { id: "m3", title: "MOTION vol.6", date: "today-60", time: "19:00開演", venue: "架空のコンサートホール", image: "assets/img/violin-scroll-score.jpg", width: 960, height: 640, alt: "楽譜", price: [{ label: "S席", amount: 5500 }], body: ["満席のうちに終了しました。ありがとうございました。"] },
+      { id: "m1", title: "MOTION vol.7 — Solo Piano Recital", date: "today+24", time: "19:00開演", venue: "架空のコンサートホール", image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "ホールのステージのピアノ", price: [{ label: "S席", amount: 5500 }, { label: "A席", amount: 4000 }, { label: "U25", amount: 2000 }], body: ["自作の新曲初演を含む、ソロ・リサイタル。"], program: ["水瀬海斗：Motion No.7（初演）", "ラヴェル：夜のガスパール", "ショパン：バラード第4番"] },
+      { id: "m2", title: "Piano × Strings Night", date: "today+58", time: "19:30開演", venue: "架空のライブハウス", image: "assets/img/dark-lounge-piano.jpg", width: 1536, height: 1024, alt: "ラウンジのピアノ", price: [{ label: "前売", amount: 4500 }, { label: "当日", amount: 5000 }], body: ["弦楽四重奏との共演。映画音楽と自作曲のプログラム。"] },
+      { id: "m3", title: "MOTION vol.6", date: "today-60", time: "19:00開演", venue: "架空のコンサートホール", image: "assets/img/recital-room-bright.jpg", width: 1536, height: 1024, alt: "ピアノのあるホール", price: [{ label: "S席", amount: 5500 }], body: ["満席のうちに終了しました。ありがとうございました。"] },
     ],
   },
 
   contact: {
-    intro: { heading: "Contact", body: "演奏・録音・レッスンのご依頼、公演についてのお問い合わせはこちらから。" },
+    intro: { image: "assets/img/daw-studio-desk.jpg", width: 1536, height: 1024, alt: "録音用のスピーカーと画面のあるデスク", heading: "Contact", body: "演奏・録音・レッスンのご依頼、公演についてのお問い合わせはこちらから。" },
     formHeading: "Form",
     types: ["レッスンについて", "演奏・録音のご依頼", "公演について", "その他"],
     labels: { hours: "受付", area: "活動地域" },

@@ -55,7 +55,7 @@ export const fr: Dictionary = {
     curatorPortrait: "Photo de Yuki Mukoyama, responsable éditorial du site",
     communityHeader: "Logo du Mukouyama String Ensemble avec des volutes d’instruments à cordes et des vagues",
     homeCardScores: "Un archet de violon posé sur une partition sur du velours bleu",
-    homeCardTeachers: "Un piano à queue et des violons au mur dans une salle de cours lumineuse",
+    homeCardTeachers: "Mains jouant sur un piano à queue",
   },
   hero: {
     label: "À la une",

@@ -1,5 +1,27 @@
 # 写真の出典と利用範囲
 
+## 生成 AI の写真（`templates/images/`。配布版にも使える）
+
+運営者が ChatGPT の画像生成で作成し、2026-12-05 に提供した写真。原本は `assets/photos/generated/`、加工は `assets/photos/build_generated.py`。
+
+| ファイル | 内容 | 主な使用箇所 |
+|---|---|---|
+| studio-desk-piano.jpg | 音楽スタジオのデスクとピアノ | Modern のホーム |
+| hall-piano-chairs.jpg | 客席から見たホールのピアノ | 3 種のコンサート、SONARIA の演奏依頼 |
+| piano-hands.jpg | ピアノを弾く手元（顔なし） | Modern のプロフィール、Natural のレッスン、SONARIA の講師検索カード |
+| lounge-bookshelf.jpg | 本棚のあるラウンジ | Classic のコンサート、Natural の教室紹介 |
+| dark-lounge-piano.jpg | 照明を落としたラウンジとピアノ | Modern のレッスン、Classic のコンサート |
+| recital-room-bright.jpg | 明るいホールとピアノ | Natural のホーム、Classic のレッスン、SONARIA のトップ |
+| desk-headphones-laptop.jpg | 窓辺の机 | Natural のお問い合わせ |
+| daw-studio-desk.jpg | 録音用のデスク | Modern のお問い合わせ |
+| marble-desk-flowers.jpg | 大理石の机と花（右側だけを切り抜き） | Classic のお問い合わせ |
+
+- 提供された 12 枚のうち、**人物の顔が写った 2 枚は使わない**（運営者の方針「人物の顔は出さない」。架空の人物を講師・演奏家のように見せない）
+- **鍵盤の並びが崩れ、架空のメーカー名と読める架空の楽譜が写った 1 枚（窓辺のピアノと楽譜）は使わない**
+- ヴァイオリンと楽譜が不自然な 1 枚は、花・ノートパソコン・窓の部分だけを切り抜いて使う
+
+## SONARIA の写真（体験版のみ）
+
 | ファイル | 出典 | 利用範囲 |
 |---|---|---|
 | violin-scroll-score.jpg | 旧サイト（https://www.mukkoo0701music.jp/）の写真。運営者の指示で SONARIA に流用 | **体験版のみ** |

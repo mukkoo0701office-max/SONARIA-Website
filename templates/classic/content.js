@@ -76,7 +76,7 @@ window.SITE_CONTENT = {
 
   lessons: {
     intro: {
-      image: "assets/img/lesson-desk-music-stand.jpg", width: 1920, height: 640, alt: "レッスン室の譜面台",
+      image: "assets/img/recital-room-bright.jpg", width: 1536, height: 1024, alt: "窓から光が入るレッスン室とピアノ",
       heading: "レッスンのご案内",
       body: "すべて個人レッスンです。目的と経験に合わせてコースをお選びください。迷われたら、まずは体験レッスンでご相談ください。",
     },
@@ -146,18 +146,18 @@ window.SITE_CONTENT = {
   },
 
   concerts: {
-    intro: { image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "コンサートホールのステージ", heading: "コンサート情報", body: "リサイタルや室内楽の公演予定です。チケットはこのページからお申し込みいただけます。" },
+    intro: { image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "客席から見たホールのピアノ", heading: "コンサート情報", body: "リサイタルや室内楽の公演予定です。チケットはこのページからお申し込みいただけます。" },
     doneText: "お申し込みありがとうございます。チケットのお受け取り方法をメールでお知らせします。",
     items: [
-      { id: "c1", title: "宮坂結衣 ヴァイオリン・リサイタル 〜冬の夜に〜", date: "today+18", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/concert-hall-stage.jpg", width: 1920, height: 640, alt: "ホールのステージ", price: [{ label: "一般", amount: 4000 }, { label: "学生", amount: 2000 }], body: ["ピアノとのデュオで、冬に聴きたいロマン派の名曲をお届けします。"], program: ["クライスラー：愛の悲しみ", "フランク：ヴァイオリン・ソナタ イ長調", "エルガー：愛の挨拶"] },
-      { id: "c2", title: "室内楽の午後 〜弦楽四重奏の楽しみ〜", date: "today+46", time: "14:00開演", venue: "架空のサロン「音の間」", image: "assets/img/violin-scroll-score.jpg", width: 960, height: 640, alt: "楽譜とヴァイオリン", price: [{ label: "一般", amount: 3500 }], body: ["40席の小さなサロンで、弦楽四重奏の名曲を間近でお楽しみください。"], program: ["ハイドン：弦楽四重奏曲「ひばり」", "ドヴォルザーク：弦楽四重奏曲「アメリカ」"] },
-      { id: "c3", title: "生徒発表会", date: "today+80", time: "13:30開演", venue: "架空の区民ホール", image: "assets/img/lesson-desk-music-stand.jpg", width: 1920, height: 640, alt: "譜面台", price: [{ label: "入場無料（要申込）", amount: 0 }], body: ["教室の生徒さんによる発表会です。どなたでもお聴きいただけます。"] },
-      { id: "c4", title: "秋のリサイタル 〜バッハと現代〜", date: "today-40", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/recording-studio-mic.jpg", width: 1920, height: 640, alt: "マイクと楽器", price: [{ label: "一般", amount: 4000 }], body: ["無伴奏の作品を中心にしたプログラムでした。ご来場ありがとうございました。"], program: ["バッハ：無伴奏パルティータ第2番", "イザイ：無伴奏ソナタ第2番"] },
+      { id: "c1", title: "宮坂結衣 ヴァイオリン・リサイタル 〜冬の夜に〜", date: "today+18", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/hall-piano-chairs.jpg", width: 1536, height: 1024, alt: "ホールのステージのピアノ", price: [{ label: "一般", amount: 4000 }, { label: "学生", amount: 2000 }], body: ["ピアノとのデュオで、冬に聴きたいロマン派の名曲をお届けします。"], program: ["クライスラー：愛の悲しみ", "フランク：ヴァイオリン・ソナタ イ長調", "エルガー：愛の挨拶"] },
+      { id: "c2", title: "室内楽の午後 〜弦楽四重奏の楽しみ〜", date: "today+46", time: "14:00開演", venue: "架空のサロン「音の間」", image: "assets/img/lounge-bookshelf.jpg", width: 1536, height: 1024, alt: "本棚のあるサロン", price: [{ label: "一般", amount: 3500 }], body: ["40席の小さなサロンで、弦楽四重奏の名曲を間近でお楽しみください。"], program: ["ハイドン：弦楽四重奏曲「ひばり」", "ドヴォルザーク：弦楽四重奏曲「アメリカ」"] },
+      { id: "c3", title: "生徒発表会", date: "today+80", time: "13:30開演", venue: "架空の区民ホール", image: "assets/img/recital-room-bright.jpg", width: 1536, height: 1024, alt: "明るいホールのピアノ", price: [{ label: "入場無料（要申込）", amount: 0 }], body: ["教室の生徒さんによる発表会です。どなたでもお聴きいただけます。"] },
+      { id: "c4", title: "秋のリサイタル 〜バッハと現代〜", date: "today-40", time: "19:00開演", venue: "架空の音楽ホール 小ホール", image: "assets/img/dark-lounge-piano.jpg", width: 1536, height: 1024, alt: "照明を落としたサロンのピアノ", price: [{ label: "一般", amount: 4000 }], body: ["無伴奏の作品を中心にしたプログラムでした。ご来場ありがとうございました。"], program: ["バッハ：無伴奏パルティータ第2番", "イザイ：無伴奏ソナタ第2番"] },
     ],
   },
 
   contact: {
-    intro: { image: "assets/img/home-card-scores.jpg", width: 800, height: 534, alt: "机の上の楽譜", heading: "お問い合わせ", body: "レッスン・演奏のご依頼・コンサートについて、お気軽にお問い合わせください。2日以内にお返事いたします。" },
+    intro: { image: "assets/img/marble-desk-flowers.jpg", width: 1116, height: 640, alt: "大理石の机の上の花とノートパソコン", heading: "お問い合わせ", body: "レッスン・演奏のご依頼・コンサートについて、お気軽にお問い合わせください。2日以内にお返事いたします。" },
     formHeading: "お問い合わせフォーム",
     types: ["レッスンについて", "演奏のご依頼", "コンサートについて", "その他"],
     labels: { hours: "受付時間", area: "教室" },
