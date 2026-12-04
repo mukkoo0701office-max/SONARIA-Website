@@ -1,3 +1,27 @@
+# 最新監査サマリー（2026-12-05 05:16 JST）
+
+**新規の問題なし（確認できた静的コード範囲）。新規0／継続5／解消0。** mainの最新確認SHAは `6958778a4b0cdaa16e3cb9f8f30e6c90fb64e572`（GitHubコミット検索）。前回04:17の監査はSEO変更2コミットを確認済み。前回の厳密なhead SHAが監査記録にないため、比較基点は `392003551ba1d8a4bf38cd236364b25fb777c83c`（旧main `a8ad93cb` から2コミット進んだ地点）を**推定**して比較し、mainはそこから6コミット進行・多数ファイル変更。対象は画像アセット大量追加、楽譜検索UIのモバイル折りたたみと結果位置改善、各言語辞書、テンプレート画像更新、トップの画像導線。正確な前回差分の断定は避ける。
+
+## 重要度上位5件
+
+1. **WEB-001｜高・継続／コード確認済、実機未検証**。対象 `frontend/src/components/forms/WebConsultForm.tsx:125-134`。根拠：前回監査の `setSubmitting(true)`→`await submitContact(payload())`→`setSubmitting(false)` にfinallyなし。今回も既存コードを取得。再現計画：送信関数をrejectするモックと通信タイムアウトで確認、入力保持と再送を観察。影響：送信中固定・再送不能の可能性。Claude指示：try/catch/finally、送信中の重複防止、role=alert、タイムアウト・連打テスト。文面：改善前「送信中のまま」→改善後「通信エラーで送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+2. **WEB-002｜高・継続／本番未検証**。対象 `docs/decisions/0007-web-consult-20261204.md`、`supabase/functions/_shared/validate.ts`、`.github/workflows/supabase-deploy.yml`。根拠：前回監査で本番デプロイ要件を確認、今回は本番関数版・Actionsログ未取得。再現計画：実行SHA、関数バージョン、ステージング受付番号と通知を照合。影響：旧版なら受付失敗の可能性。Claude指示：適用済／未適用／不明を証拠付きで判定し、無断デプロイ禁止。文面：改善前「送信できませんでした」→改善後「現在、制作相談を受け付けられません。入力内容を控え、しばらくしてからお試しください。」
+3. **TPL-001｜高・継続／コード確認済、実機未検証**。対象 `templates/core/template.js`。根拠：既存監査でmailto起動後の完了処理・カート消去を確認。今回の差分は画像とテンプレート内容中心で、core自体の変更なし。再現計画：正式版注文→メールアプリ起動→送信キャンセル→カート保持確認。影響：未送信注文が消えるおそれ。Claude指示：メール起動と注文受付確定を分離、カート保持、コピー・再試行、キャンセルテスト。文面：改善前「メールアプリで送信してください」→改善後「メールアプリで内容を確認して送信してください。注文受付はまだ確認できていません。送信するまでは注文内容を保持します。」
+4. **OPS-001｜最優先・継続／本番未検証**。対象 `supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：本番migration一覧・適用ログ未取得。再現計画：本番適用履歴とworkflowログを読み取り照合、ステージングで管理操作。影響：未適用なら管理機能失敗の可能性。Claude指示：適用済／未適用／不明を分類、承認なしで適用しない。文面：改善前「失敗理由の案内なし」→改善後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+5. **UX-007｜高・継続／コード確認済、実機未検証**。対象 `frontend/src/admin/lessons/StudentDetailView.tsx:86-98`、blob `5a180bba`。根拠：ふりがな保存で直接await、局所catch・保存中disabledなし。再現計画：通信断・高遅延で保存連打。影響：失敗案内不足、重複要求。Claude指示：try/catch/finally、busy制御、role=alert、入力保持、成功時だけreload、回帰テスト。文面：改善前「失敗時の明確な案内なし」→改善後「ふりがなを保存できませんでした。入力内容は残っています。もう一度お試しください。」
+
+## 今回の変更に対する追加監査（未確定・要検証）
+
+- `frontend/src/components/scores/ScoreSearch.tsx`：スマホの絞り込みを折りたたみ、検索後に結果へスクロール。aria-expanded／aria-controls と reduced-motion の考慮をコードで確認。**実機でのフォーカス移動・スクリーンリーダー通知・URL戻る操作は未検証**。検索結果数変更時に `role=status` または `aria-live` で通知できるか検討。
+- `frontend/src/data/images.ts`：ホーム・楽譜・演奏・Web・講師カード画像の差し替えを確認。新規ソースに `assets/photos/generated/marble-desk-violin-original.jpg` という名称が存在する一方、配布テンプレート側は `marble-desk-flowers.jpg`。**画像の実内容を未視認**のため弦楽器描写の規則違反と断定しない。Claudeはソースを目視し、生成画像の弦楽器・弓の禁止方針と、altと実画像の一致を確認すること。
+- `frontend/tests/seo.test.mjs`：前回からのTypeScript import互換性、公開静的HTMLの所有確認メタタグをビルドとCIで検証。未実行。
+
+**上位外の未解決課題を継続引継ぎ**：OPS-002（受付DB/関数整合）、UX-006（講師承認・公開切替例外）、UX-008（講師0人UI）、UX-001（生徒状態変更）、予約部分一致認証と本人誤認・総当たり対策、添付撤廃希望と管理仕様の差、英語Web相談の円建て予算。CLAUDE.mdの確定仕様と照合。スマホ/PC導線、アクセシビリティ、共通UI、管理操作数、料金・納期・通貨・多言語・通知・メール・Apple CalDAV・セキュリティ・テストは引き続き監視。
+
+**未検証**：公開・プレビュー画面の実操作、スマホ/PC実機、Supabase・Stripe・メール・Appleカレンダーの本番稼働、ビルド・E2E・Actionsログ。再現手順は実施済みではなく検証計画。新規の問題なしは正常稼働の保証ではない。監査ファイル以外の本体コード・main・本番・PR状態は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-05 04:17 JST）
 
 **新規の問題なし（確認済みのコード範囲）。新規0／継続5／解消0。** 前回03:15のmain `a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994` と最新mainをGitHub compareで照合し、**2コミット進行・23ファイル変更**を確認。今回は前回と異なり変更あり。変更はSearch Console/Bingの所有確認メタタグ、SEO/AEO方針、JSON-LD、監修メモ、複数言語辞書、SEOテストが中心。最新mainの `CLAUDE.md`、`docs/seo/SEARCH_CONSOLE.md`、`frontend/src/lib/seo.ts`、`frontend/src/lib/structuredData.ts`、`frontend/src/app/[locale]/layout.tsx`、`frontend/src/app/(root)/layout.tsx`、`frontend/src/app/[locale]/scores/[workId]/page.tsx`、`frontend/src/app/[locale]/lessons/page.tsx`、`frontend/src/data/scores/curatorNotes.ts`、`frontend/tests/seo.test.mjs`を取得して静的点検。既存のWeb相談・テンプレート・生徒管理コードも再取得しblob SHA不変を確認。
