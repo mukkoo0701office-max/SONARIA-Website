@@ -38,8 +38,8 @@
   "cursor": {
     "composer": "Mozart",
     "stage": "string_quartet",
-    "last_work": "K.458 and K.464 metadata audited; next K.465 edition and site reconciliation",
-    "note": "K.458/K.464 alternative Gory edition metadata appended to existing Breitkopf candidates, not separately approved. Main catalog 203 works includes K.465 but not K.458/K.464 by catalogue ID; PR catalog 156 works lacks these three. Live site URL unverified; no production absence claim. Rights and PDFs unverified."
+    "last_work": "K.465 edition metadata checked; next K.499 after reconciliation",
+    "note": "K.465 present in BOTH main and PR catalog (correction to previous report). Four part PDF refs in both, differing SHA-256; score absent in these catalog entries. Gory alternative metadata researched; do not add duplicate Work. Live site inaccessible; no publication or rights approval."
   },
   "items": [
     {
@@ -12344,7 +12344,8 @@
         {
           "url": "https://imslp.org/wiki/String_Quartet_No.19_in_C_major%2C_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
           "verified": "2026-12-04 08:16 JST IMSLP primary page: #251346-#251349 under Bärenreiter/Finscher, not Peters; Peters #01878-#01881; Artaria #33169-#33172; Gory #53468-#53472. Metadata only, PDFs not downloaded."
-        }
+        },
+        "2026-12-05 01:21 JST IMSLP metadata: Gory (2010), score #53468; parts #53469 violin I, #53470 violin II, #53471 viola, #53472 cello; CC BY 3.0 shown, no legal/quality approval. https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29"
       ],
       "checklist": {
         "work_identity": "source_metadata_checked",
@@ -12356,7 +12357,7 @@
         "publish": "not_approved"
       },
       "rights_status": "unknown",
-      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. Correction 2026-11-30: prior #482556 misattributed to Breitkopf; it is Bärenreiter/Finscher. Main catalog contains mozart-string-quartet-dissonance; possible same Work already registered, edition/PDF duplicate not established. Do not publish. 2026-12-03 correction: prior research note incorrectly attributed #251346–#251349 to Bärenreiter/Finscher; live IMSLP listing places them under C.F. Peters / Moser-Becker. Treat both Peters file sets as distinct scans pending PDF inspection. | 2026-12-04 08:16 JST corrected edition.parts_publisher/editor attribution for #251346–#251349 to Bärenreiter/Finscher; prior Peters attribution was wrong. Existing Artaria part_inventory remains different edition from Breitkopf score. Rights unknown, quality unverified.",
+      "notes": "Candidate only. Verify original PDF contents, completeness, all four parts and editorial alignment, duplicate Work/Edition/ScoreAsset, and Japan republication rights. No automatic download, approval or publication. Correction 2026-11-30: prior #482556 misattributed to Breitkopf; it is Bärenreiter/Finscher. Main catalog contains mozart-string-quartet-dissonance; possible same Work already registered, edition/PDF duplicate not established. Do not publish. 2026-12-03 correction: prior research note incorrectly attributed #251346–#251349 to Bärenreiter/Finscher; live IMSLP listing places them under C.F. Peters / Moser-Becker. Treat both Peters file sets as distinct scans pending PDF inspection. | 2026-12-04 08:16 JST corrected edition.parts_publisher/editor attribution for #251346–#251349 to Bärenreiter/Finscher; prior Peters attribution was wrong. Existing Artaria part_inventory remains different edition from Breitkopf score. Rights unknown, quality unverified. | 2026-12-05: main and PR catalog both contain K.465 old-site edition with four part PDF refs, but different SHA-256 per part and no score asset; edition attribution unverified. Do not add duplicate Work or mark published.",
       "updated_at": "2026-12-04",
       "owner": "gpt",
       "publication_url": null,
@@ -20416,7 +20417,7 @@
       "notes": "Candidate only. Monochrome cello part #48981 is from later reissue and cannot be certified as same issue as first-edition score #23143. No PDFs fetched, quality, movements, engraving consistency, Japanese rights and public deployment unverified."
     }
   ],
-  "last_updated": "2026-11-30T09:20:26+09:00",
+  "last_updated": "2026-12-05T01:21:39+09:00",
   "authenticity_audit": {
     "date": "2026-11-27",
     "scope": "early Haydn quartets Op.0, Op.1 and Op.2 plus historically misattributed Op.3",
@@ -20728,19 +20729,45 @@
     "pdf_downloaded": false
   },
   "latest_site_audit": {
-    "checked_at": "2026-11-30T15:21:34+09:00",
-    "main_reference": "main frontend/src/data/scores/catalog.json blob 4cd09cd46263fbaaf53282aadfb22151c0821d2b",
-    "branch_reference": "coordination/gpt-claude-score-queue frontend/src/data/scores/catalog.json blob df20cbef1ccde3abdba50049318622dfdf6be761",
-    "main_catalog_work_count": 203,
-    "branch_catalog_work_count": 156,
-    "main_K465_work_id": "mozart-string-quartet-dissonance",
-    "branch_K465_work_id": null,
-    "public_site_reference": "https://mukkoo0701office-max.github.io/SONARIA-Website/ (preview, not canonical production)",
-    "production_site_url_status": "not established from frontend/next.config.ts; environment variable unspecified",
-    "public_site_status": "preview URL inaccessible on 2026-11-30; live publication/PDF unverified",
-    "difference_status": "main and branch catalog diverge; Claude attribution and edition/PDF SHA comparison not verified",
-    "queue_count": 196,
+    "checked_at": "2026-12-05T01:21:39+09:00",
+    "main_ref": "main",
+    "main_commit_sha": "a8ad93cb6c2d480defb17a0a292ab0a0b8aa1994",
+    "main_catalog_sha": "4cd09cd46263fbaaf53282aadfb22151c0821d2b",
+    "main_catalog_count": 203,
+    "pr_ref": "coordination/gpt-claude-score-queue",
+    "pr_catalog_sha": "df20cbef1ccde3abdba50049318622dfdf6be761",
+    "pr_catalog_count": 156,
+    "work": "Mozart K.465",
+    "main_work_id": "mozart-string-quartet-dissonance",
+    "pr_work_id": "mozart-string-quartet-dissonance",
+    "main_parts": [
+      "violin1",
+      "violin2",
+      "viola",
+      "cello"
+    ],
+    "pr_parts": [
+      "violin1",
+      "violin2",
+      "viola",
+      "cello"
+    ],
+    "catalog_score_asset": "not present for K.465 in either edition record",
+    "part_sha_comparison": "four part SHA-256 values differ between main and PR; cannot determine edition equivalence without PDF comparison",
+    "production_url": "unknown: NEXT_PUBLIC_SITE_URL defaults to empty",
+    "preview_url": "https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/",
+    "preview_status": "not accessible via web lookup",
+    "publication_status": "unverified",
+    "imslp_url": "https://imslp.org/wiki/String_Quartet_No.19_K.465_%28Mozart%2C_Wolfgang_Amadeus%29",
+    "imslp_gory_score": "53468",
+    "imslp_gory_parts": [
+      "53469",
+      "53470",
+      "53471",
+      "53472"
+    ],
     "rights_status": "unknown; no approval",
-    "pdf_downloaded": false
+    "quality_status": "unverified; PDF not downloaded",
+    "next_target": "K.499"
   }
 }
