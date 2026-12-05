@@ -1,0 +1,90 @@
+# 楽譜カタログの品質検査（追加・更新された楽譜）。不備は管理者向けレポート（ジョブの概要・添付ファイル）に記録する。
+# 調べること: PDF が開けるか・ページ数・パート譜の数・プレビュー画像との対応・PDF のリンク先・重複登録・出典と権利の記録
+#   （中身は frontend/scripts/lib/catalogCheck.mjs）
+# - 追加・更新された作品に不備があれば失敗する（不完全なカタログを main に取り込まない・公開しない）
+# - 以前から公開中の作品の不備は「注意」として記録するだけ。既存の公開データは削除しない
+# - 手動実行（workflow_dispatch）は全作品の点検（すべて「注意」。失敗にしない）
+name: Score catalog check
+
+on:
+  pull_request:
+    paths:
+      - "frontend/src/data/scores/catalog.json"
+      - "frontend/src/data/scores/composers.json"
+      - "frontend/public/scores/**"
+      - "frontend/scripts/check-catalog.mjs"
+      - "frontend/scripts/lib/catalogCheck.mjs"
+      - ".github/workflows/score-catalog-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/src/data/scores/catalog.json"
+      - "frontend/src/data/scores/composers.json"
+      - "frontend/public/scores/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+
+      # 比べる基準: PR は取り込み先、main への push は直前のコミット。手動実行は全作品の点検
+      - name: Base catalog
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git show "origin/${{ github.base_ref }}:frontend/src/data/scores/catalog.json" > /tmp/base.json || true
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            git show "${{ github.event.before }}:frontend/src/data/scores/catalog.json" > /tmp/base.json 2>/dev/null || git show HEAD^:frontend/src/data/scores/catalog.json > /tmp/base.json || true
+          fi
+
+      # PDF の置き場所（リリースの添付ファイル）の一覧と、追加・更新された作品の PDF の取得
+      - name: Release assets and changed PDFs
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/check-catalog.mjs --base /tmp/base.json --changed-assets /tmp/changed.tsv
+          tags=$( (cut -f1 /tmp/changed.tsv; node -e 'const c=require("./src/data/scores/catalog.json");for(const w of c.works)for(const e of w.editions)for(const a of e.assets){const m=String(a.remote||"").match(/releases\/download\/([^/]+)\//);if(m)console.log(m[1])}') | sort -u)
+          echo "{" > /tmp/assets.json; first=1
+          for t in $tags; do
+            names=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$t" --jq '.id' 2>/dev/null | xargs -r -I{} gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/{}/assets?per_page=100" --jq '.[].name' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.stringify(s.split("\n").filter(Boolean))))')
+            [ -z "$names" ] && names="[]"
+            [ $first = 1 ] || echo "," >> /tmp/assets.json; first=0
+            echo "\"$t\": $names" >> /tmp/assets.json
+          done
+          echo "}" >> /tmp/assets.json
+          mkdir -p /tmp/pdfs
+          while IFS=$'\t' read -r tag name; do
+            [ -n "$name" ] || continue
+            gh release download "$tag" -p "$name" -D /tmp/pdfs --clobber || echo "download failed: $tag/$name"
+          done < /tmp/changed.tsv
+          ls /tmp/pdfs | wc -l
+
+      - name: Check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/check-catalog.mjs --audit --report /tmp/catalog-report.md
+          else
+            node scripts/check-catalog.mjs --base /tmp/base.json --release-assets /tmp/assets.json --pdf-dir /tmp/pdfs --report /tmp/catalog-report.md
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-report
+          path: /tmp/catalog-report.md
+          if-no-files-found: ignore

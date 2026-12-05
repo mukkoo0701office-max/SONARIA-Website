@@ -50,8 +50,39 @@ jobs:
             --repo . --release-tag scores-v1 --time-budget 18000 | tee /tmp/migrate-report.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit catalog and preview images
+      # 品質検査（2026-12-05）: 登録した PDF をリリースから取り直し、開けるか・ページ数・パート譜の数・プレビュー画像・
+      # 重複・出典と権利の記録を調べる。不備があればカタログをコミットしない（不完全なカタログを公開に進めない）
+      - name: Check catalog
+        run: |
+          cd frontend
+          git fetch -q origin main
+          git show origin/main:frontend/src/data/scores/catalog.json > /tmp/base.json || true
+          node scripts/check-catalog.mjs --base /tmp/base.json --changed-assets /tmp/changed.tsv
+          echo "{" > /tmp/assets.json; first=1
+          for t in $(cut -f1 /tmp/changed.tsv | sort -u); do
+            id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$t" --jq '.id')
+            names=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/$id/assets?per_page=100" --jq '.[].name' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.stringify(s.split("\n").filter(Boolean))))')
+            [ $first = 1 ] || echo "," >> /tmp/assets.json; first=0
+            echo "\"$t\": $names" >> /tmp/assets.json
+          done
+          echo "}" >> /tmp/assets.json
+          mkdir -p /tmp/pdfs
+          while IFS=$'\t' read -r tag name; do
+            [ -n "$name" ] || continue
+            gh release download "$tag" -p "$name" -D /tmp/pdfs --clobber || echo "download failed: $tag/$name"
+          done < /tmp/changed.tsv
+          node scripts/check-catalog.mjs --base /tmp/base.json --release-assets /tmp/assets.json --pdf-dir /tmp/pdfs --report /tmp/catalog-report.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload catalog report
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-report
+          path: /tmp/catalog-report.md
+          if-no-files-found: ignore
+      - name: Commit catalog and preview images
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -32,10 +32,19 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # 楽譜カタログの品質検査（直前のコミットとの差分）。追加・更新された作品に不備があれば配信しない
+      # （PDF の中身・リンク先は Score catalog check で調べる。ここではネットワークを使わない検査だけ）
+      - name: Score catalog check
+        run: |
+          git show HEAD^:frontend/src/data/scores/catalog.json > /tmp/base.json 2>/dev/null || true
+          node scripts/check-catalog.mjs --base /tmp/base.json
 
       - name: Install
         run: |

@@ -343,7 +343,7 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
             {f.fixErrors}
           </p>
         )}
-        <a href={localizedPath(locale, templateSalesPath)} className="text-[13px] text-navy underline">
+        <a href={withBasePath(localizedPath(locale, templateSalesPath))} className="text-[13px] text-navy underline">
           {t.back}
         </a>
       </form>
