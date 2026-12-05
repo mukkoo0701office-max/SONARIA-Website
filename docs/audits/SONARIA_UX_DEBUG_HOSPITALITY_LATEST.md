@@ -1,3 +1,25 @@
+# 最新監査サマリー（2026-12-05 22:22 JST）
+
+**新規の問題なし（新規0件／継続5件／解消0件、重要度上位5件）。** 前回21:20監査時のmain推定基点 `f3d67232a4a6f61cf62e3454ce5f7d392dc0d225` から最新main `0f771f667395335d9c88e0c1dd5c41f97a3443dd` まで **4コミット／146ファイル**の差分をGitHub compareで確認。前回監査記録はmainの完全SHAを明記していないため、基点は前回の「3コミット進行」と履歴からの推定。差分は主に楽譜プレビュー画像、`catalog.json`（+5282行）、`intake_approvals.json`（+4162行）、`composers.json`（+49行）、`frontend/tests/stages.test.mjs`（検索テスト修正）、`docs/score-acquisition/excluded-20261205.md`（除外記録追加）、`score-migrate.yml`（トリガーブランチ追加）。今回 `CLAUDE.md`、楽譜取り込みworkflow、サービス申込・講師検索・Web相談フォーム、楽譜除外記録、検索テスト、Apple Calendar仕様、SEO仕様をmainから再取得。サービス申込・講師検索・Web相談のblob SHAは前回と一致。楽譜の受入数・完全性・PDF実体の正常性は未検証。最新の検索テストはベートーヴェン弦楽四重奏曲16作品を前提とするテストを含むが、テストの実行結果は未取得。
+
+## 重要度上位5件（根拠・再現手順・影響・Claude向け修正・改善前後）
+
+1. **SCORE-NEW-001｜高・継続／静的コード確認、障害未再現**。対象：`.github/workflows/score-migrate.yml:45-65`、`tools/score-migration/migrate.py`。根拠：Migrateの失敗後にも `Commit catalog and preview images` が `if: always()` で実行され、変更済みの `catalog.json` とプレビュー画像をpushできる。今回のworkflow変更はpush対象ブランチの追加のみで、この条件は継続。再現計画：テストブランチで途中失敗を注入し、コミット・リンク・PDF・全パートの整合性を確認。影響：不完全な楽譜情報が公開用カタログに混入するリスク。Claude指示：失敗時は一時成果物と監査ログを分離し、公開カタログへの反映は整合性検証成功後に限定、異常系Actionsテスト追加。文面：前「楽譜をダウンロード」→後（未完成時）「楽譜を準備中です。公開準備が整い次第ご利用いただけます。」
+2. **ORDER-NEW-001｜高・継続／静的コード確認、障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:288-296`（blob `190303629b364fbe4292ca5081399b1e669735ed`）。根拠：`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)` にfinallyがない。再現計画：通信断・Promise reject・タイムアウト注入、入力保持と二重送信を確認。影響：申込が送信中固定。Claude指示：try/catch/finally、送信結果不明時の再送ガード、role=alert、回帰テスト。文面：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+3. **TEACH-NEW-001｜高・継続／静的コード確認、実画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:72-116`、`frontend/src/lib/teacherSuggest.ts`。根拠：候補件数用の`filterTeachers(true)`が既存のカテゴリ・楽器を保持し、候補選択時はそれらを置換する場合がある。再現計画：弦カテゴリ選択→ピアノ入力・選択→候補数と結果数比較。影響：誤った0件表示と離脱。Claude指示：候補選択後のフィルタ条件で件数を計算し、組合せテスト追加。文面：前「ピアノ 0件」→後「ピアノ ○件」（実結果数）。
+4. **OPS-001｜最優先・継続／本番未確認**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml:77-84`。根拠：本番migration適用一覧・成功ログは未照合。再現計画：Actions実行SHAと本番migration一覧を照合し、ステージングで管理操作。影響：未適用の場合は管理機能失敗。Claude指示：適用済・未適用・不明を証跡で分類し、承認なしの本番適用を禁止。文面：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+5. **WEB-001｜高・継続／静的コード確認、障害未再現**。対象：`frontend/src/components/forms/WebConsultForm.tsx:137-145`（blob `60f09de680c7f54f9c66c8ecf60d2a1183bd40a3`）。根拠：`await submitContact(payload())` がrejectした場合に`setSubmitting(false)`へ到達しない。再現計画：通信断・reject・タイムアウト注入。影響：相談フォームが送信中固定。Claude指示：try/catch/finally、入力保持、二重送信防止、回帰テスト。文面：前「送信中…」固定→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+
+## 横断監視・制約
+
+- **TPL-001（高・継続、上位外）**：`templates/core/template.js` のmailto起動後の未送信注文消失リスク。文面改善案「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- **楽譜品質・アクセシビリティ**：今回の増量はプレビュー画像とカタログの追加を確認。除外記録には白飛びのハイドン4作品16パート、破損したベートーヴェン総譜2点、書き込み・薄い五線・広告ページ等の注意あり。PDFリンク実体、パート完備、画像alt、モバイル表示は未実測。
+- **管理・セキュリティ**：削除・承認・操作数、部分一致認証の試行制限、ふりがな保存例外、権限テストは継続監視。
+- **仕様整合**：料金・納期・円/USD・国内銀行振込・通知メール・予約・Apple CalDAV・添付機能撤廃の本番適用状況は未照合。`docs/lessons/APPLE_CALENDAR.md` の再試行8回仕様は確認。`docs/seo/SEARCH_CONSOLE.md` は正式公開前のnoindexを規定。Cloudflare移行は完了確認なし。
+- **未実施**：公開/プレビューのブラウザ実操作、スマホ/PC実機、ビルド・E2E、GitHub Actions実行ログ、本番Supabase/Stripe/メール/CalDAV。再現手順は検証計画であり障害発生を断定しない。本体コード・main・本番・PR状態は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-05 21:20 JST）
 
 **新規の問題候補1件／継続4件／解消0件（重要度上位5件）。** 前回20:22のmain `3ceda6bbd33c7583609b3fc322034ae5a9477793` から **3コミット進行**。比較APIは240ファイルを返却（多数は楽譜プレビューJPEG）。主要差分：`.github/workflows/score-migrate.yml`、`frontend/src/data/scores/catalog.json`、`tools/score-acquisition/intake_approvals.json`、`docs/score-acquisition/excluded-20261205.md`。新規のカタログ増量・楽譜取り込みに伴う運用監査を優先。公開画面の実操作、E2E、本番サービス照合は未実施。
