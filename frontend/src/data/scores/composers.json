@@ -1346,5 +1346,54 @@
    "en": "Germany"
   },
   "era": "romantic"
+ },
+ {
+  "id": "gade",
+  "name": {
+   "ja": "ニルス・ゲーゼ",
+   "en": "Niels W. Gade",
+   "original": "Niels Wilhelm Gade"
+  },
+  "short": {
+   "ja": "ゲーゼ",
+   "en": "Gade"
+  },
+  "aliases": [
+   "Gade",
+   "Niels Gade",
+   "ゲーゼ",
+   "ガーデ",
+   "ゲード"
+  ],
+  "born": "1817",
+  "died": "1890",
+  "nationality": {
+   "ja": "デンマーク",
+   "en": "Denmark"
+  },
+  "era": "romantic"
+ },
+ {
+  "id": "volkmann",
+  "name": {
+   "ja": "ローベルト・フォルクマン",
+   "en": "Robert Volkmann",
+   "original": "Robert Volkmann"
+  },
+  "short": {
+   "ja": "フォルクマン",
+   "en": "Volkmann"
+  },
+  "aliases": [
+   "Volkmann",
+   "フォルクマン"
+  ],
+  "born": "1815",
+  "died": "1883",
+  "nationality": {
+   "ja": "ドイツ（ブダペストで活動）",
+   "en": "Germany (active in Budapest)"
+  },
+  "era": "romantic"
  }
 ]

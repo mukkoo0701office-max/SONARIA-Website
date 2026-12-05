@@ -33,15 +33,15 @@ test("ベートーヴェン → 弦楽四重奏曲 → 第6番 で Op.18 No.6 �
   const sq = forms.find((f) => f.form === "string-quartet");
   assert.ok(sq, "弦楽四重奏曲が曲種の候補にある");
   assert.equal(sq.label, "弦楽四重奏曲");
-  assert.equal(sq.count, 9);
+  assert.equal(sq.count, 16);
 
   sel = { ...sel, form: "string-quartet" };
   assert.equal(stageOf(sel), "work");
   const list = workOptions(works, "beethoven", "string-quartet", "ja");
   assert.deepEqual(
     list.map((o) => o.number),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9],
-    "番号の順（収録済みの 9 曲だけ）",
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "番号の順（収録済みの 16 曲だけ）",
   );
   const no6 = list.find((o) => o.number === 6);
   assert.equal(no6.slug, "beethoven-string-quartet-6");
@@ -71,7 +71,7 @@ test("途中の条件でも検索できる（作曲家だけ・作曲家＋曲�
   const onlyComposer = summaries.filter((w) => matchesFilters(w, { ...initialFilters, composer: "beethoven" }));
   assert.equal(onlyComposer.length, catalog.filter((w) => w.composerId === "beethoven").length);
   const withForm = summaries.filter((w) => matchesFilters(w, { ...initialFilters, composer: "beethoven", kind: "string-quartet" }));
-  assert.equal(withForm.length, 9);
+  assert.equal(withForm.length, 16);
 });
 
 test("番号は数として比べる（「6」で第16番・Op.60 を出さない）", () => {
@@ -95,7 +95,8 @@ test("番号は数として比べる（「6」で第16番・Op.60 を出さな�
   assert.equal(workOptions(works, "beethoven", "string-quartet", "ja", "op18").length, 6);
   assert.deepEqual(workOptions(works, "beethoven", "string-quartet", "ja", "Op.18-6").map((o) => o.slug), ["beethoven-string-quartet-6"]);
   assert.deepEqual(workOptions(works, "beethoven", "string-quartet", "ja", "6").map((o) => o.slug), ["beethoven-string-quartet-6"]);
-  assert.deepEqual(workOptions(works, "beethoven", "string-quartet", "ja", "16"), [], "未収録の第16番は出さない");
+  assert.deepEqual(workOptions(works, "beethoven", "string-quartet", "ja", "16").map((o) => o.slug), ["beethoven-string-quartet-16"]);
+  assert.deepEqual(workOptions(works, "beethoven", "string-quartet", "ja", "17"), [], "未収録の番号は出さない");
 });
 
 test("Enter: 番号が 1 作品に決まればその作品を選ぶ。決まらなければ選ばない", () => {
@@ -119,9 +120,9 @@ test("通称（春・クロイツェル）は曲名から取り出して表示�
 });
 
 test("候補は収録作品だけ。存在しない作品 ID や作曲家の違う作品は条件から外す", () => {
-  assert.equal(selectionForWork(works, "beethoven-string-quartet-16"), null);
+  assert.equal(selectionForWork(works, "beethoven-string-quartet-17"), null);
   assert.deepEqual(selectionForWork(works, "beethoven-violin-sonata-5"), { composer: "beethoven", form: "violin-sonata", work: "beethoven-violin-sonata-5" });
-  assert.deepEqual(sanitizeSelection(works, { composer: "beethoven", form: "string-quartet", work: "beethoven-string-quartet-16" }), { composer: "beethoven", form: "string-quartet", work: "" });
+  assert.deepEqual(sanitizeSelection(works, { composer: "beethoven", form: "string-quartet", work: "beethoven-string-quartet-17" }), { composer: "beethoven", form: "string-quartet", work: "" });
   assert.deepEqual(sanitizeSelection(works, { composer: "mozart", form: "string-quartet", work: "beethoven-string-quartet-6" }).work, "");
   assert.deepEqual(sanitizeSelection(works, { composer: "nobody", form: "", work: "" }), { composer: "", form: "", work: "" });
   // URL の work は ID の形だけ受け付ける
