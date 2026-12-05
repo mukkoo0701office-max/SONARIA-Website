@@ -1,3 +1,27 @@
+# 最新監査サマリー（2026-12-06 05:16 JST）
+
+**新規の問題なし。新規0件／継続4件／コード上解消1件（重要度上位5件）。** 前回04:19のmain `220c1f2c8aa413db47a2cc6d1840fc13fe01b960` と最新mainを比較し **identical（0コミット・0ファイル）** を確認。CLAUDE.md（blob `6ea418fb`）および関連コード・仕様を再取得。旧サイト https://www.mukkoo0701music.jp/ はHTTPで本文を取得できたが、GitHub PagesのSONARIA楽譜プレビューURLは閲覧ツールからアクセスできなかった。実機・ブラウザ操作、本番API・Actions実行・DB・決済・メール・CalDAVは未検証。
+
+## 優先度上位5件（確認済みと推測を区別）
+
+1. **SCORE-NEW-002｜高／継続／コード確認・障害未再現**。対象：`.github/workflows/score-migrate.yml:72`、`.github/workflows/score-catalog-check.yml:72`、`frontend/scripts/lib/catalogCheck.mjs:121`。根拠：`gh release download ... || echo "download failed"` により取得失敗を許容し、`if (pdf)` で欠落PDFの検査を省略し得る。再現計画：隔離テストでリリースPDF取得失敗を注入し、検査が非ゼロ終了するか確認。影響（推測）：PDF欠落を品質検査済みと誤認。Claude指示：期待PDF全件の存在・ページ数・SHA-256を必須検証し、取得失敗時はワークフローを失敗させる。異常系テストを追加。文面：前「楽譜をダウンロード」→後（未検証時のみ）「この楽譜は現在確認中です。準備完了後にダウンロードできます。」
+2. **OPS-001｜最優先／継続／本番状態未確認**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：本番migration適用一覧とActions成功ログを照合した証跡がない。再現計画：本番適用履歴とActions実行SHAを読み取り照合、ステージングで保存・削除・予約を検証。影響（条件付き）：未適用なら管理操作が失敗。Claude指示：適用済・未適用・不明を証跡付きで分類し、無承認の本番適用は禁止。文面：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+3. **ORDER-NEW-001｜高／継続／コード確認・障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:289-291`。根拠：`setSubmitting(true)` → `await submitOrder(payload())` → `setSubmitting(false)` にfinallyがなく、Promise rejectで復帰不能の経路。再現計画：通信断・reject・タイムアウトを注入してボタン復帰・入力保持・重複送信を確認。影響（推測）：申込離脱。Claude指示：try/catch/finally、冪等性、role=alert、回帰テスト。文面：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+4. **TEACH-NEW-001｜高／継続／コード上の懸念・画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:116`、`frontend/src/lib/teacherSuggest.ts`。根拠：候補件数計算の`filterTeachers(true)`が既存のカテゴリ・楽器条件を使う一方、候補選択後は条件が置換され得る。再現計画：弦カテゴリ指定→ピアノ候補選択→候補件数と実際の検索結果を比較。影響（推測）：0件誤表示による離脱。Claude指示：候補選択後の条件を仮適用して件数を計算し、複合条件テスト。文面：前「ピアノ 0件」→後「ピアノ ○件」（実際の件数）。
+5. **SCORE-NEW-001｜高／コード上解消・実行未検証**。対象：`.github/workflows/score-migrate.yml:85,96`。根拠：公開用コミット条件が`if: success()`となり、以前の`if: always()`を解消。再現計画：移行失敗を注入しコミットが実行されないことを確認。影響：部分保存リスクを低減。ただしSCORE-NEW-002は継続。Claude指示：Actions失敗注入テストを追加。文面：前「楽譜をダウンロード」（未完成時）→後「楽譜を準備中です」（未完成時のみ）。
+
+## 横断監視・仕様・公開状況
+
+- **WEB-001／継続**：`frontend/src/components/forms/WebConsultForm.tsx:140-142` も`submitContact`のreject時にfinally不足。Claude指示：finally・入力保持・重複防止・異常系テスト。文面：前「送信中…」→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。」
+- **TPL-001／継続**：`templates/core/template.js` のメールアプリ起動後の未送信注文消失懸念。Claude指示：送信キャンセル後も注文を保持し、再試行導線を付ける。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- **利用者・生徒・講師・管理者の導線**：スマホ/PCの実画面、ウィジェット・ボタン・モーダル・エラー表示の統一、管理画面操作数・削除誤操作、フォーカス・キーボード操作・スクリーンリーダー・6言語の表示崩れは未実測。CLAUDE.mdのゴールド文字on白2.80:1、淡色入力枠on白1.32:1は注意事項として継続。実使用箇所を確認する必要がある。
+- **確定仕様との整合**：料金、48h/72h/7日納期、円/USD・国内銀行振込、通知・メール・予約・Apple CalDAV・添付撤廃、権限・試行制限は本番未検証。Apple Calendarの仕様文書`docs/lessons/APPLE_CALENDAR.md`は取得済みだが同期実行は未検証。
+- **SEO**：`docs/seo/SEARCH_CONSOLE.md`は正式公開承認までnoindex・robotsブロック維持と明記。実際の公開ビルド設定は未確認。
+- **公開画面**：旧サイトのトップページ本文は2026-12-06に取得でき、レッスン・無料楽譜・録音・運指運弓への導線を確認。SONARIAのGitHub Pagesプレビュー`/SONARIA-Website/ja/scores/`は閲覧ツールからアクセス不可。旧サイトを新サイトの表示検証の代替とはしない。
+- **検証範囲**：今回の再現手順は計画であり、実障害を断定しない。監査対象はmain。監査ブランチの本ファイルのみ更新し、本体コード・他ファイル・main・PR・本番設定は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-06 04:19 JST）
 
 **新規の問題なし。新規0件／継続4件／コード上解消1件（重要度上位5件）。** GitHub compareで前回03:22のmain `220c1f2c8aa413db47a2cc6d1840fc13fe01b960` と最新mainが **identical（0コミット／0ファイル）** と確認。mainのCLAUDE.md・楽譜検査ワークフロー・catalogCheck・申込フォーム・講師検索・Web相談フォーム・Apple Calendar仕様・SEO仕様を再取得。確認したコードblob SHAは前回の記録と一致。画面実操作や本番サービス接続の障害は未再現。
