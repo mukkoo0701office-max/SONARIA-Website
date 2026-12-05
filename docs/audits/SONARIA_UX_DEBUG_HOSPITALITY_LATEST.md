@@ -1,3 +1,23 @@
+# 最新監査サマリー（2026-12-06 02:18 JST）
+
+**新規の問題なし（GitHub静的コードの確認範囲）。新規0／継続4／コード上の解消1（重要度上位5）。** 前回01:22のmain `220c1f2c` と最新mainをGitHub compareで照合し、**追加0コミット・変更0ファイル**。前回の監査報告を全文保持し、主要ファイルを再取得してSHAの一致を確認した。対象ファイルblob：0:0c5f646b4e6a、1:fbed30b57d77、2:f00ec9578014、3:190303629b36、4:abff9d157e0d、5:eaf84c9c2fb7、6:5c9b9f12f271、7:81da89f6d746。CLAUDE.mdの確定仕様は前回と同一mainのため変更なし。コードのリスクと実害は区別する。
+
+## 重要度上位5件
+
+1. **SCORE-NEW-002／高・継続（静的確認）**。対象：`.github/workflows/score-migrate.yml`、`.github/workflows/score-catalog-check.yml`、`frontend/scripts/lib/catalogCheck.mjs`。根拠：PDF取得失敗を無視する経路と、取得できたPDFだけを検査する条件が残る。再現：テストブランチでPDF取得を故意に失敗させ、検査が非ゼロ終了するか確認。影響（推定）：未取得PDFの品質チェックを通過扱いにする可能性。Claude指示：取得失敗時は必ずエラー、変更PDF全件の存在・ページ数・SHA-256検証、異常系テスト。文面：前「楽譜をダウンロード」→後（検証未完了時のみ）「この楽譜は現在確認中です。準備完了後にダウンロードできます。」
+2. **OPS-001／最優先・継続（本番未確認）**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：本番migration履歴と成功ログの照合証跡なし。再現：本番migration一覧とActions成功ログを読み取り照合し、ステージングで保存・削除を検証。影響（条件付き）：未適用なら管理操作が失敗。Claude指示：適用済・未適用・不明を証跡で分類し、本番適用は承認後。文面：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+3. **ORDER-NEW-001／高・継続（静的確認）**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx`。根拠：`setSubmitting(true)`後の`await submitOrder(payload())`で例外時のfinallyがない。再現：通信拒否・タイムアウト注入、入力保持・送信ボタン復帰を確認。影響（推定）：送信中固定、再送混乱。Claude指示：try/catch/finally、冪等性、role=alert、異常系テスト。文面：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+4. **TEACH-NEW-001／高・継続（静的確認）**。対象：`frontend/src/components/teachers/TeacherSearch.tsx`、`frontend/src/lib/teacherSuggest.ts`。根拠：補完候補の件数計算に既存カテゴリ・楽器条件を保持し、候補選択後の置換条件とずれる可能性。再現：弦カテゴリを指定しピアノ候補を選び、候補件数と結果件数を比較。影響（推定）：誤った0件表示で離脱。Claude指示：選択後のフィルタを仮適用して件数を算出し組合せテスト。文面：前「ピアノ 0件」→後「ピアノ ○件」（実件数）。
+5. **SCORE-NEW-001／高・コード上解消（Actions未検証）**。対象：`.github/workflows/score-migrate.yml`。根拠：失敗後のコミットを許す`if: always()`が`if: success()`に修正済み。再現：移行処理失敗を注入しコミットされないことを検証。影響：不完全な公開用データの保存リスクを低減。Claude指示：Actions失敗注入テストで確証を得る。文面：前「楽譜をダウンロード」（未完成時）→後「楽譜を準備中です」（未完成時のみ）。
+
+## 横断監視・限界
+
+- `frontend/src/components/forms/WebConsultForm.tsx`の通信例外時の送信中固定、`templates/core/template.js`の未送信注文消失は継続管理。改善文面：「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。」「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- 料金・納期48h/72h/7日・円/USD・国内銀行振込・通知・予約・Apple CalDAV・添付撤廃の本番整合は未検証。スマホ/PCの実画面、モーダル・フォーカス・アクセシビリティ、管理画面操作数、6言語の表示崩れ、ビルド/E2E、Actionsログ、本番DB/Stripe/メール/CalDAVも未検証。再現手順は計画であり、実施済みではない。
+- 監査対象はmain、書込先は監査ブランチのこの文書のみ。本体コード・他ファイル・main・PRマージ・本番設定は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-06 01:22 JST）
 
 **新規の問題なし（前回00:21の監査内容に対する追加の確定問題なし）。新規0件／継続4件／コード上の解消1件（上位5件）。** 最新main HEAD `220c1f2c8aa413db47a2cc6d1840fc13fe01b960` をコミット検索で確認。前回記録の比較基点 `0f771f66` からmainは4コミット／20ファイル進行しているが、これは前回00:21の監査が既に確認した変更範囲と一致する。今回、mainの `CLAUDE.md`、`score-migrate.yml`、`score-catalog-check.yml`、`catalogCheck.mjs`、`ServiceOrderForm.tsx`、`TeacherSearch.tsx`、`WebConsultForm.tsx`、`APPLE_CALENDAR.md`、`SEARCH_CONSOLE.md` を再取得し、前回記録の対象コードblob SHAが一致することを確認。実画面・実機・Actions実行成功・本番DB/決済/メール/CalDAVは未検証。コード上の危険性と本番障害を区別する。
