@@ -677,6 +677,12 @@ export type Dictionary = {
       reportLead: string;
       reportCta: string;
       related: string;
+      explore: string; // 作品ページ下部の回遊ナビの見出し
+      moreByComposer: (name: string, n: number) => string;
+      sameComposerTitle: (name: string) => string;
+      sameScoringTitle: (scoring: string) => string;
+      backToSearch: string;
+      newest: string;
       pendingRights: string;
       remoteNote: string;
     };

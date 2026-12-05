@@ -22,14 +22,46 @@
 
 ## 正式公開のときの手順（運営者）
 
-1. **Google Search Console** にサイトを登録し、「HTML タグ」の確認コード（`content="..."` の中身）を控える
-2. **Bing Webmaster Tools** に登録する（Search Console から取り込める）。HTML メタタグで確認する場合は `msvalidate.01` の値を控える
+**[確定] 正式公開の判断が出るまで、本番も noindex・robots.txt で全ブロックのまま。** `NEXT_PUBLIC_INDEXABLE=1` は運営者の承認後にだけ設定する（Claude は設定しない）。
+
+### 事前（公開の判断前でもできる）
+
+1. **Google Search Console** に「URL プレフィックス」でサイトを登録し、「HTML タグ」の確認コード（`content="..."` の中身）を控える
+   （ドメインプロパティにする場合は、さくらの DNS に TXT レコードを追加する。こちらは環境変数は不要）
+2. **Bing Webmaster Tools** に登録する。「Google Search Console からインポート」を使うと所有確認とサイトマップを引き継げる。
+   HTML メタタグで確認する場合は `msvalidate.01` の値を控える
 3. 本番のビルドで次の環境変数を設定する（値は英数字・`-`・`_` だけ。未設定なら何も出力しない）
    - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
    - `NEXT_PUBLIC_BING_SITE_VERIFICATION`
-   - あわせて `NEXT_PUBLIC_INDEXABLE=1`・`NEXT_PUBLIC_SITE_URL=https://（本番の URL）`
-4. 両方のツールで `https://（本番の URL）/sitemap.xml` を送信する
-5. 毎月見る: Search Console の検索パフォーマンス、Bing Webmaster Tools の **AI Performance**（Copilot・Bing の AI 回答での引用数・引用されたページ）
+   - 所有確認のタグは noindex のままでも有効。確認だけ先に済ませてよい
+
+### 公開の承認後
+
+4. 本番のビルドに `NEXT_PUBLIC_INDEXABLE=1`・`NEXT_PUBLIC_SITE_URL=https://（本番の URL）` を設定して配信する
+   - CI の「Site check (production, launch settings)」と同じ設定。canonical・hreflang・sitemap.xml・robots.txt の Sitemap 行が出る
+5. 両方のツールで `https://（本番の URL）/sitemap.xml` を送信する
+6. Search Console の「URL 検査」でトップ・楽譜検索・作品ページ（例: `/ja/scores/beethoven-violin-sonata-5/`）を 1 つずつ調べ、
+   「インデックス登録をリクエスト」する。英語ページがある作品は英語ページも 1 つ確認する（hreflang が認識されているか）
+7. 1〜2 週間後に Search Console の「ページ」（インデックス作成の状況）を見る。
+   「クロール済み - インデックス未登録」「重複しています」が多い作品は、概要文（workTexts.json）の不足を疑う
+
+### 毎月見る
+
+- Search Console の検索パフォーマンス（どの作品名・作曲家名で表示されているか）
+- Bing Webmaster Tools の **AI Performance**（Copilot・Bing の AI 回答での引用数・引用されたページ）
+- 楽譜カタログの点検: Actions → **Score catalog check** → Run workflow（全作品の点検。不備は「注意」としてレポートに出る）
+
+## サイト側で自動で守っていること
+
+| 内容 | 仕組み |
+|---|---|
+| 正式公開前は noindex・robots.txt で全ブロック | `lib/seo.ts`（`isIndexable`）、CI「Site check (production, before launch)」 |
+| canonical は自分自身、hreflang は実在する言語ページどうしで相互参照 | `pageMetadata`・`alternateLanguages`、`scripts/check-site.mjs` |
+| 英語の本文が無い作品・作曲家・カテゴリには英語ページを作らない（薄い重複ページを作らない） | `workLocales`・`composerLocales`・`categoryLocales` |
+| sitemap.xml は公開中のページだけ（noindex・存在しない言語・検索条件付き URL を入れない） | `app/sitemap.ts`、`check-site.mjs` |
+| 公開中の作品・作曲家のページが書き出され、sitemap に入り、どこかからリンクされている | `check-site.mjs`（2026-12-05 追加） |
+| リンク切れ・同じ title のページ・JSON-LD の形式 | `check-site.mjs` |
+| 追加・更新した楽譜の品質（PDF・パート譜・プレビュー・重複・出典と権利の記録） | `scripts/check-catalog.mjs`、Actions「Score catalog check」「Score migrate」「Preview」 |
 
 ## 未対応（今後）
 

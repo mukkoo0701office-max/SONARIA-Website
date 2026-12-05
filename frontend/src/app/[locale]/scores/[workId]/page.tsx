@@ -14,7 +14,9 @@ import WorkList from "@/components/library/WorkList";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
-import { catalogLabel, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, relatedWorks, workLocales, worksForLocale } from "@/data/scores/catalog";
+import { catalogLabel, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
+import { libraryPaths } from "@/data/scores/paths";
+import { filtersToSearch } from "@/lib/scores/filters";
 import type { Work } from "@/data/scores/types";
 import { pagePaths } from "@/data/site";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
@@ -87,7 +89,15 @@ export default async function WorkPage({ params }: Props) {
   const composerPage = localizedPath(composerLocales(c).includes(locale) ? locale : "ja", `/composers/${c.id}/`);
   const assets = work.editions.flatMap((e) => e.assets);
   const partNames = [...new Set(assets.filter((a) => a.part !== "score").sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part)).map((a) => partLabel(t, locale, a)))];
-  const related = relatedWorks(work);
+  // サイト内回遊（2026-12-05）: 同じ作曲家の作品・同じ編成の作品・カテゴリ・検索・新着への導線
+  const byComposer = worksByComposer(c.id);
+  const sameComposer = byComposer.filter((o) => o.id !== work.id).slice(0, 6);
+  const sameScoring = allWorks
+    .filter((o) => o.scoring === work.scoring && o.composerId !== work.composerId)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id))
+    .slice(0, 6);
+  const workCategories = categoriesOf(work);
+  const searchHref = `${localizedPath(locale, pagePaths.scores)}${filtersToSearch({ composer: c.id })}`;
   const amazonItems = amazonItemsFor(work.id);
   const note = curatorNoteFor(work.id, locale);
   const catalogText = catalogLabel(work);
@@ -109,6 +119,7 @@ export default async function WorkPage({ params }: Props) {
     composer: {
       "@type": "Person",
       name: c.name.original,
+      ...(absoluteUrl(composerPage) ? { url: absoluteUrl(composerPage) } : {}),
       alternateName: [c.name.ja, c.name.en].filter((n) => n !== c.name.original),
       ...(c.born ? { birthDate: c.born } : {}),
       ...(c.died ? { deathDate: c.died } : {}),
@@ -337,14 +348,54 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
 
-      {related.length > 0 && (
-        <section aria-labelledby="related" className="mt-8">
-          <h2 id="related" className="mb-3 text-lg font-bold">
-            {tw.related}
+      {/* 回遊: 同じ作曲家・同じ編成の作品（生成済み HTML にリンクを含め、検索エンジンも作品ページへたどれるようにする） */}
+      {sameComposer.length > 0 && (
+        <section aria-labelledby="same-composer" className="mt-8">
+          <h2 id="same-composer" className="mb-3 text-lg font-bold">
+            {tw.sameComposerTitle(tr(c.short ?? c.name, locale))}
           </h2>
-          <WorkList works={related} locale={locale} />
+          <WorkList works={sameComposer} locale={locale} />
         </section>
       )}
+      {sameScoring.length > 0 && (
+        <section aria-labelledby="same-scoring" className="mt-8">
+          <h2 id="same-scoring" className="mb-3 text-lg font-bold">
+            {tw.sameScoringTitle(instrumentation(t, work))}
+          </h2>
+          <WorkList works={sameScoring} locale={locale} />
+        </section>
+      )}
+
+      <nav aria-labelledby="explore" className="mt-8 rounded-card border border-line bg-card p-[17px]">
+        <h2 id="explore" className="text-[15px] font-bold">
+          {tw.explore}
+        </h2>
+        {/* スマホでも押しやすいよう、1 行に 1 つ・高さ 44px 以上のリンクにする */}
+        <ul className="mt-2 grid gap-1 text-[14px] sm:grid-cols-2">
+          <li>
+            <Link href={composerPage} className="flex min-h-11 items-center text-navy underline">
+              {tw.moreByComposer(tr(c.short ?? c.name, locale), byComposer.length)}
+            </Link>
+          </li>
+          {workCategories.map((cat) => (
+            <li key={cat.id}>
+              <Link href={localizedPath(categoryLocales(cat.id).includes(locale) ? locale : "ja", libraryPaths.category(cat.id))} className="flex min-h-11 items-center text-navy underline">
+                {tr(cat.name, locale)} <span className="ml-1 text-muted">({cat.works.length})</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href={searchHref} className="flex min-h-11 items-center text-navy underline">
+              {tw.backToSearch}
+            </Link>
+          </li>
+          <li>
+            <Link href={`${localizedPath(locale, pagePaths.scores)}#newest`} className="flex min-h-11 items-center text-navy underline">
+              {tw.newest}
+            </Link>
+          </li>
+        </ul>
+      </nav>
 
       {/* Amazon の広告枠はページ最下部の 1 枠だけ（運営者の指示 2026-11-27。本文途中の検索ウィジェットは撤去）。
           中身は 確認済みの商品（amazon.json。approved_for_implementation のみ）→ 作品ごとのリンク → 作曲家の楽譜を探すバナー の順で 1 つ */}

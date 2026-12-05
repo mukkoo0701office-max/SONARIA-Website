@@ -10,6 +10,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
 import { composerLocales, getComposer, isSampleCatalog, publishedComposers, worksByComposer } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
+import { pagePaths } from "@/data/site";
+import { filtersToSearch } from "@/lib/scores/filters";
 import type { Composer } from "@/data/scores/types";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
@@ -151,6 +153,12 @@ export default async function ComposerPage({ params }: Props) {
           {t.worksInLibrary(list.length)}
         </h2>
         <WorkList works={list} locale={locale} showComposer={false} />
+        {/* 楽譜検索へ戻る導線（この作曲家で絞り込んだ状態。編成・パートでさらに絞れる） */}
+        <p className="mt-3 text-[14px]">
+          <Link href={`${localizedPath(locale, pagePaths.scores)}${filtersToSearch({ composer: c.id })}`} className="inline-flex min-h-11 items-center text-navy underline">
+            {lib.work.backToSearch}
+          </Link>
+        </p>
       </section>
 
       {/* Google AdSense（1 枠）。作品一覧の後、ページ下部の広告・アフィリエイト枠とは関連作曲家・出典を挟んで分ける */}
