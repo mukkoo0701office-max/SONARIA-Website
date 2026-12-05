@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -632,6 +632,5972 @@
     "ja": "ニ長調",
     "en": "D major"
    }
+  },
+  {
+   "id": "haydn-string-quartets-op1-4-6",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲集 Op.1（第4〜6番）",
+    "en": "String Quartets, Op. 1, Nos. 4–6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "1"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "composed": "1757–62頃",
+   "editions": [
+    {
+     "id": "imslp-1069096",
+     "label": {
+      "ja": "C.F. Peters 版（Merton Music 復刻）のパート譜",
+      "en": "Parts: C.F. Peters edition (Merton Music reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1069096",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1069096",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Merton Music（London）の復刻（表紙の表記による）",
+       "IMSLP ファイル番号: #1069096, #1069097, #1069098, #1069099",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP1069096-PMLP143602-4527.Haydn-Op001n4-6.pts_Violin_1.pdf",
+       "sha256": "540f2f059a3c2f024866543a4f27fed6c1ea2cec1a087c523a7faf8f1d87ba14",
+       "pages": 9,
+       "imslpFileId": "1069096"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP1069097-PMLP143602-4527.Haydn-Op001n4-6.pts_Violin_2.pdf",
+       "sha256": "fdf4d21dae2d3af08f15ec4812b8bbeba5ad9c83c591c95eebd3632d5aa36ba3",
+       "pages": 11,
+       "imslpFileId": "1069097"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP1069098-PMLP143602-4527.Haydn-Op001n4-6.pts_Viola.pdf",
+       "sha256": "d56813edce9b8ca0268ff06e45b7d91061ac6a415a695590c595a9f45c228bc8",
+       "pages": 11,
+       "imslpFileId": "1069098"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP1069099-PMLP143602-4527.Haydn-Op001n4-6.pts_Cello.pdf",
+       "sha256": "8bae33dd0a84251aab8ec204eb747f6b20b473f035e8d1b88298cf5ea990f686",
+       "pages": 9,
+       "imslpFileId": "1069099"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1069096）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1069096"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ロ短調 Op.33 No.1",
+    "en": "String Quartet in B minor, Op. 33 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:37"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-455456",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455456",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455456",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455456, #455457, #455458, #455455",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455456-PMLP678737-1_33.1IMSLP219583-PMLP12766-haydn_33_1_parts.pdf",
+       "sha256": "9143be9a4d527d7c31c811c5b18e31e84b096df34c6e754152b8ae5d092f7529",
+       "pages": 6,
+       "imslpFileId": "455456"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455457-PMLP678737-7_33.1IMSLP219583-PMLP12766-haydn_33_1_parts.pdf",
+       "sha256": "bb36d7298d2ca28e4834a49ed31ad338b626ff1ba95ffff3f4d4d6d9a3a3650a",
+       "pages": 4,
+       "imslpFileId": "455457"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455458-PMLP678737-11_33.1IMSLP219583-PMLP12766-haydn_33_1_parts.pdf",
+       "sha256": "f91bcdbebc940b31ed724e8947fef6f907de811fe3701571a5ebe4cefcc8963a",
+       "pages": 4,
+       "imslpFileId": "455458"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455455-PMLP678737-15_33.1IMSLP219583-PMLP12766-haydn_33_1_parts.pdf",
+       "sha256": "cd894b2d4e2e8cfda611a07c855d6c38cbceb3493fdd1eaf1695c42c782abd5c",
+       "pages": 3,
+       "imslpFileId": "455455"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455456）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455456"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ホ長調 Op.33 No.2《冗談》",
+    "en": "String Quartet in E-flat major, Op. 33 No. 2 “The Joke”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:38"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-479301",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479301",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479301",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479301",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479301-PMLP678738-85_IMSLP475214-PMLP481501-Haydn-30qtsv2.eulmuzSC.pdf",
+       "sha256": "d6bea280deaa3d3d9c1c9bda92246c33e6a54911b547ba7ea8c0c029e4b15d10",
+       "pages": 21,
+       "imslpFileId": "479301"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479375",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479375",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479375",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479375, #479376, #479377, #479378",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479375-PMLP678738-21_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "8e41e6f3002fd39163dac5862cdd862870aeca1c362c4122082a2da2cf170897",
+       "pages": 6,
+       "imslpFileId": "479375"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479376-PMLP678738-57_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "c08ccf30e3ca1155ae3a6c1c755f0f494d98b9b871a4fb0ffd0d1e2b1865bb21",
+       "pages": 4,
+       "imslpFileId": "479376"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479377-PMLP678738-85_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "6d2f05985a9b161e62e3b95756bc106afa4582eecaba67326569801a14f3b50e",
+       "pages": 3,
+       "imslpFileId": "479377"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479378-PMLP678738-112_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "9380952d7f3512144654040916b748ffd9f04aa5463054b52ea56430fa254114",
+       "pages": 3,
+       "imslpFileId": "479378"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479301）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479301"
+    },
+    {
+     "label": "IMSLP（ファイル #479375）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479375"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ハ長調 Op.33 No.3《鳥》",
+    "en": "String Quartet in C major, Op. 33 No. 3 “The Bird”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:39"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-479302",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479302",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479302",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479302",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479302-PMLP678739-106_IMSLP475214-PMLP481501-Haydn-30qtsv2.eulmuzSC.pdf",
+       "sha256": "5300ca3b44abc0c20f0c07eb384b95a5bf040f54a4c3443adf38b1bfb85661b1",
+       "pages": 25,
+       "imslpFileId": "479302"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479379",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479379",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479379",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479379, #479380, #479381, #479382",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479379-PMLP678739-27_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "971b42644d3275d729501fbf79922342aeb03a89ce7f565d7a9c2c4b89d816a9",
+       "pages": 6,
+       "imslpFileId": "479379"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479380-PMLP678739-61_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "b5aea57a3ea930221c166c7291e007e797098dc55aaa03fd06c0c84952b32251",
+       "pages": 4,
+       "imslpFileId": "479380"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479381-PMLP678739-88_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "40def42e787ec0ae0bb0d40ee7fc3c666470f1d41ada03107ae34c5e4e15cdab",
+       "pages": 3,
+       "imslpFileId": "479381"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479382-PMLP678739-115_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "832651774c4829c60c4e13d2d3189d61a2a1458a4c5b2922ac49b6e2d6563846",
+       "pages": 4,
+       "imslpFileId": "479382"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479302）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479302"
+    },
+    {
+     "label": "IMSLP（ファイル #479379）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479379"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-4",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ロ長調 Op.33 No.4",
+    "en": "String Quartet in B-flat major, Op. 33 No. 4"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-4"
+    },
+    {
+     "type": "hob",
+     "value": "III:41"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-455472",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455472",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455472",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455472, #455473, #455474, #455471",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455472-PMLP678740-1_33.4_IMSLP219584-PMLP12766-haydn_33_4_parts.pdf",
+       "sha256": "995b401b463326601e66c59a3b7bcb13d34d8068e021f9c714bbfc464fed21d4",
+       "pages": 6,
+       "imslpFileId": "455472"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455473-PMLP678740-7_33.4_IMSLP219584-PMLP12766-haydn_33_4_parts.pdf",
+       "sha256": "135f98bd5b04610bc0bc1c57e6cc7ddb28ceb0b801d19004ca3bb5adfec63d38",
+       "pages": 4,
+       "imslpFileId": "455473"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455474-PMLP678740-11_33.4_IMSLP219584-PMLP12766-haydn_33_4_parts.pdf",
+       "sha256": "add8e0de123c8794630ae3dce49c37f29ec454b60d810914b440f358f7e46b40",
+       "pages": 3,
+       "imslpFileId": "455474"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455471-PMLP678740-14_33.4_IMSLP219584-PMLP12766-haydn_33_4_parts.pdf",
+       "sha256": "5547a085e7e9d44acc2f6fb94a3d3e574e5411c30b5f821e165825cdf02a3c79",
+       "pages": 4,
+       "imslpFileId": "455471"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455472）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455472"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-5",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト長調 Op.33 No.5",
+    "en": "String Quartet in G major, Op. 33 No. 5"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-5"
+    },
+    {
+     "type": "hob",
+     "value": "III:42"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-455480",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455480",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455480",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455480, #455481, #455482, #455479",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455480-PMLP678741-1_33.5_IMSLP219585-PMLP12766-haydn_33_5_parts.pdf",
+       "sha256": "7b593ff8065511b985511517dee84d3ebe8bd32c44e981459432896464e781e4",
+       "pages": 4,
+       "imslpFileId": "455480"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455481-PMLP678741-5_33.5_IMSLP219585-PMLP12766-haydn_33_5_parts.pdf",
+       "sha256": "5d4e62acdd2f9fbaf3ef579f9f50ab2af1b4b7602011f7d8fe2637ccf5bd71f4",
+       "pages": 4,
+       "imslpFileId": "455481"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455482-PMLP678741-9_33.5_IMSLP219585-PMLP12766-haydn_33_5_parts.pdf",
+       "sha256": "9a94b360de893f50294289f47f061c935dd8345b4facee02f36401526edd5eb9",
+       "pages": 4,
+       "imslpFileId": "455482"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455479-PMLP678741-13_33.5_IMSLP219585-PMLP12766-haydn_33_5_parts.pdf",
+       "sha256": "2e90e84688a610dded8841e6cc7d9c12b7ecb7b978780cd2801bca1f280c7aa0",
+       "pages": 4,
+       "imslpFileId": "455479"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455480）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455480"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op33-6",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ長調 Op.33 No.6",
+    "en": "String Quartet in D major, Op. 33 No. 6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "33-6"
+    },
+    {
+     "type": "hob",
+     "value": "III:40"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1781",
+   "editions": [
+    {
+     "id": "imslp-455710",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455710",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455710",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455710, #455711, #455712, #455709",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455710-PMLP678742-1_33.6IMSLP218399-PMLP12766-haydn_33_6_parts.pdf",
+       "sha256": "78863e801caf16c790c1b67af7e97ccada7445dfeb516244a4076e3a92aa9705",
+       "pages": 4,
+       "imslpFileId": "455710"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455711-PMLP678742-5_33.6IMSLP218399-PMLP12766-haydn_33_6_parts.pdf",
+       "sha256": "963e3ada637e2bac0348e76afc7601627ad653f02d3fa1703096a06879df22ef",
+       "pages": 4,
+       "imslpFileId": "455711"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455712-PMLP678742-9_33.6IMSLP218399-PMLP12766-haydn_33_6_parts.pdf",
+       "sha256": "f82fe0de1e94b0aa8c5a9ffc62bfcfce488fc8ca9ec33be236719a507176ec97",
+       "pages": 3,
+       "imslpFileId": "455712"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455709-PMLP678742-12_33.6IMSLP218399-PMLP12766-haydn_33_6_parts.pdf",
+       "sha256": "bb78194fecab5e4448b933c2d2aa9e5092f0de03acd98fe1b46d7a6ec97238b0",
+       "pages": 3,
+       "imslpFileId": "455709"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455710）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455710"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op42",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ短調 Op.42",
+    "en": "String Quartet in D minor, Op. 42"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "42"
+    },
+    {
+     "type": "hob",
+     "value": "III:43"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1785",
+   "editions": [
+    {
+     "id": "imslp-1069108",
+     "label": {
+      "ja": "C.F. Peters 版（Merton Music 復刻）のパート譜",
+      "en": "Parts: C.F. Peters edition (Merton Music reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1069108",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1069108",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Merton Music（London）の復刻（表紙の表記による）",
+       "IMSLP ファイル番号: #1069108, #1069109, #1069110, #1069111",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP1069108-PMLP13990-4358.Haydn-Op042.pts_Violin_1.pdf",
+       "sha256": "10044d754069ceeb4ae348d13914eab667b34f0a2dde6e529be1648d31ae402f",
+       "pages": 5,
+       "imslpFileId": "1069108"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP1069109-PMLP13990-4358.Haydn-Op042.pts_Violin_2.pdf",
+       "sha256": "072fa1cdd27e558653d0f9794643b6f139de8044c15997d0bb71fb4dbe042c23",
+       "pages": 4,
+       "imslpFileId": "1069109"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP1069110-PMLP13990-4358.Haydn-Op042.pts_Viola.pdf",
+       "sha256": "72f4363a15c48f76ba33958fdaa0c94558c3e230dfede0ad8bc2bfbee4cbad8c",
+       "pages": 4,
+       "imslpFileId": "1069110"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP1069111-PMLP13990-4358.Haydn-Op042.pts_Cello.pdf",
+       "sha256": "df534f9bf44fa2d4baac895b7abc19a0efbd18e4469cfb772e5a8b10a7e5a035",
+       "pages": 3,
+       "imslpFileId": "1069111"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1069108）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1069108"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op50-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ロ長調 Op.50 No.1",
+    "en": "String Quartet in B-flat major, Op. 50 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "50-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:44"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1787",
+   "editions": [
+    {
+     "id": "imslp-455248",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455248",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455248",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455248, #455249, #455250, #455251",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455248-PMLP685202-1_V1_IMSLP106764-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn1Pt.pdf",
+       "sha256": "156861214806456bed633828a14d086923bfeaf41a4dd5780395ad09b14eadb4",
+       "pages": 5,
+       "imslpFileId": "455248"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455249-PMLP685202-1_V2_IMSLP106765-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn2Pt.pdf",
+       "sha256": "c47f981bad58d0577d0fcb3e85e3bf6f9b8e199bcb89d403373ef92fd9e9c23e",
+       "pages": 4,
+       "imslpFileId": "455249"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455250-PMLP685202-1_VA_IMSLP106766-PMLP14070-Haydn_-_String_Quartets_Op.50_VaPt.pdf",
+       "sha256": "08bf5b9d951edddca399b4dbca3ee6e3261abea1417898fd6d104c921360f7dc",
+       "pages": 3,
+       "imslpFileId": "455250"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455251-PMLP685202-VC_Bb_IMSLP106767-PMLP14070-Haydn_-_String_Quartets_Op.50_VcPt.pdf",
+       "sha256": "a606e6dcc49a614df4a5940608cccbd4bf2ee0a7e804a103bbeba49e6dca1fc0",
+       "pages": 4,
+       "imslpFileId": "455251"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455248）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455248"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op50-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ハ長調 Op.50 No.2",
+    "en": "String Quartet in C major, Op. 50 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "50-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:45"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1787",
+   "editions": [
+    {
+     "id": "imslp-455252",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455252",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455252",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455252, #455253, #455254, #455255",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455252-PMLP685203-V1.2_IMSLP106764-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn1Pt.pdf",
+       "sha256": "1b3895c597ae0d95c79877918357e943ef96e20a7d4f989bd22baaf57177038e",
+       "pages": 6,
+       "imslpFileId": "455252"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455253-PMLP685203-V2.2_IMSLP106765-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn2Pt.pdf",
+       "sha256": "b408ab21b8502fefa6fe209359b19f8b56d8c69918e862a5e68cf11925296527",
+       "pages": 4,
+       "imslpFileId": "455253"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455254-PMLP685203-VA.2_IMSLP106766-PMLP14070-Haydn_-_String_Quartets_Op.50_VaPt.pdf",
+       "sha256": "33f0a4d908c40ea9b71ba094e7bb3b13284098946e3c93d64290cd9aa5e00141",
+       "pages": 4,
+       "imslpFileId": "455254"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455255-PMLP685203-VC.2_IMSLP106767-PMLP14070-Haydn_-_String_Quartets_Op.50_VcPt.pdf",
+       "sha256": "d5f7a94bc018a9b66bba0b3a741b947a5719bf68acee70a3b271e8bcee7e25b4",
+       "pages": 5,
+       "imslpFileId": "455255"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455252）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455252"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op50-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ホ長調 Op.50 No.3",
+    "en": "String Quartet in E-flat major, Op. 50 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "50-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:46"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1787",
+   "editions": [
+    {
+     "id": "imslp-455256",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455256",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455256",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455256, #455257, #455258, #455259",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455256-PMLP685204-V1.3_IMSLP106764-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn1Pt.pdf",
+       "sha256": "24e74d71e9756a3fe06883259d7406ea1cde9e81dabc5e5a50625c74ca0fa700",
+       "pages": 6,
+       "imslpFileId": "455256"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455257-PMLP685204-V2.3_IMSLP106765-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn2Pt.pdf",
+       "sha256": "8e513afe870f100be52e44abccdfa7f0a0ca8a38dea11bcf8f8e8ae5e457954a",
+       "pages": 5,
+       "imslpFileId": "455257"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455258-PMLP685204-VA.3_IMSLP106766-PMLP14070-Haydn_-_String_Quartets_Op.50_VaPt.pdf",
+       "sha256": "daa7ca218be3510e832aade20694b0dfa8a09db3cdfc9424ae71dea49be34d1a",
+       "pages": 4,
+       "imslpFileId": "455258"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455259-PMLP685204-VC.3_IMSLP106767-PMLP14070-Haydn_-_String_Quartets_Op.50_VcPt.pdf",
+       "sha256": "ce7129d39d893b7f30dc6778d787a30e7227be25c2b4ec0f286b272b0416ca3d",
+       "pages": 4,
+       "imslpFileId": "455259"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455256）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455256"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op50-4",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 嬰ヘ短調 Op.50 No.4",
+    "en": "String Quartet in F-sharp minor, Op. 50 No. 4"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "50-4"
+    },
+    {
+     "type": "hob",
+     "value": "III:47"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "嬰ヘ短調",
+    "en": "F-sharp minor"
+   },
+   "composed": "1787",
+   "editions": [
+    {
+     "id": "imslp-455260",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455260",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455260",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455260, #455261, #455262, #455263",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455260-PMLP685205-V1.4_IMSLP106764-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn1Pt.pdf",
+       "sha256": "b67e212f6533dda7c9f9f25824100d1a6a487a1e7fc230fff7b830f0be529316",
+       "pages": 6,
+       "imslpFileId": "455260"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455261-PMLP685205-V2.4_IMSLP106765-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn2Pt.pdf",
+       "sha256": "eaadfbd8b5f7738317c3693658195d4a6abc4ad25397541ba2741e1f08b45868",
+       "pages": 5,
+       "imslpFileId": "455261"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455262-PMLP685205-VA.4_IMSLP106766-PMLP14070-Haydn_-_String_Quartets_Op.50_VaPt.pdf",
+       "sha256": "9dedceca86f6384f22eb844816b7b14bbe1c514c925342d0d823f85a7985746c",
+       "pages": 4,
+       "imslpFileId": "455262"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455263-PMLP685205-VC.4_IMSLP106767-PMLP14070-Haydn_-_String_Quartets_Op.50_VcPt.pdf",
+       "sha256": "f5355b88a923afc3c5f415bb12aa1ee8287a3a73628978e7dc8364091feebc17",
+       "pages": 3,
+       "imslpFileId": "455263"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455260）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455260"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op50-5",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ヘ長調 Op.50 No.5《夢》",
+    "en": "String Quartet in F major, Op. 50 No. 5 “The Dream”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "50-5"
+    },
+    {
+     "type": "hob",
+     "value": "III:48"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1787",
+   "editions": [
+    {
+     "id": "imslp-455264",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455264",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455264",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455264, #455265, #455266, #455267",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455264-PMLP685206-V1.5_IMSLP106764-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn1Pt.pdf",
+       "sha256": "ab39ca009181329d255509f929bde360c36a72baa867a14204db3c9a1d82b1a3",
+       "pages": 5,
+       "imslpFileId": "455264"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455265-PMLP685206-V2.5_IMSLP106765-PMLP14070-Haydn_-_String_Quartets_Op.50_Vn2Pt.pdf",
+       "sha256": "64794fdcac9c876394a027a2d8c3feb5fe90d133fd05ea9064081ecf3e01c3ea",
+       "pages": 5,
+       "imslpFileId": "455265"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455266-PMLP685206-VA.5_IMSLP106766-PMLP14070-Haydn_-_String_Quartets_Op.50_VaPt.pdf",
+       "sha256": "e9a3c3dd885957d000681f883c22d5dc0feffdc0e7d70cc1cd36a72488a9fd92",
+       "pages": 4,
+       "imslpFileId": "455266"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455267-PMLP685206-VC.5_IMSLP106767-PMLP14070-Haydn_-_String_Quartets_Op.50_VcPt.pdf",
+       "sha256": "6388a8e5e6ec36eba54364373414f66837034ba5f89a6e4a501c9d0204c6582d",
+       "pages": 4,
+       "imslpFileId": "455267"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455264）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455264"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op54-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト長調 Op.54 No.1",
+    "en": "String Quartet in G major, Op. 54 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "54-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:58"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1788",
+   "editions": [
+    {
+     "id": "imslp-479303",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479303",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479303",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479303",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479303-PMLP707314-131_IMSLP475214-PMLP481501-Haydn-30qtsv2.eulmuzSC.pdf",
+       "sha256": "a5865698a6cc40987277d309d49bd3ef577c364d3301c7182ba921c39fe79f3c",
+       "pages": 28,
+       "imslpFileId": "479303"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479384",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479384",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479384",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479384, #479385, #479386, #479387",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479384-PMLP707314-33_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "1a5a6b9b4a187ca1328873ddfe4a3f97df2d7eac663ef2aeb35674fd113ded32",
+       "pages": 6,
+       "imslpFileId": "479384"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479385-PMLP707314-65_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "225fcc5b72a9697e76670f9a0ae1740c9ca3ee0fcfd9535f80da48bf752126ea",
+       "pages": 4,
+       "imslpFileId": "479385"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479386-PMLP707314-91_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "7c26c9a8957f061a3f85a5a5df6c73d86c7f05b3974dbab9005c845b70ab8a90",
+       "pages": 4,
+       "imslpFileId": "479386"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479387-PMLP707314-119_IMSLP475215-PMLP481501-Haydn-30qtsv2.eulmuzPT.pdf",
+       "sha256": "2144ecab49a6d2e292e598b23ad40af94e66cd6ac8b47709b9479f33e2adb008",
+       "pages": 4,
+       "imslpFileId": "479387"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479303）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479303"
+    },
+    {
+     "label": "IMSLP（ファイル #479384）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479384"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op54-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ハ長調 Op.54 No.2",
+    "en": "String Quartet in C major, Op. 54 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "54-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:57"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1788",
+   "editions": [
+    {
+     "id": "imslp-455203",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455203",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455203",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #455203, #455204, #455205, #455206",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455203-PMLP707318-V1_CMIMSLP105769-PMLP14071-Haydn_-_String_Quartets_Op.54_Vn1Pt.pdf",
+       "sha256": "c83ff49d4c79aff029ce1778944e1936a65e385f346370e9ded48eabc06b750b",
+       "pages": 6,
+       "imslpFileId": "455203"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455204-PMLP707318-V2_CM_IMSLP105770-PMLP14071-Haydn_-_String_Quartets_Op.54_Vn2Pt.pdf",
+       "sha256": "148a768a6d628f108f9be855a826d70b440d9289ddfa444c500ef64bb57e1138",
+       "pages": 4,
+       "imslpFileId": "455204"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455205-PMLP707318-VA_CM_IMSLP105771-PMLP14071-Haydn_-_String_Quartets_Op.54_VaPt.pdf",
+       "sha256": "bcde5322f7ffd1bb03d29c483a6c5991118acf1e3847dc346275061ebf8d5303",
+       "pages": 4,
+       "imslpFileId": "455205"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455206-PMLP707318-VC_CM_IMSLP105772-PMLP14071-Haydn_-_String_Quartets_Op.54_VcPt.pdf",
+       "sha256": "2355fa90e2cf13dc02b72bb585d3a7118398be8b15ead5bf6a833c7939994764",
+       "pages": 4,
+       "imslpFileId": "455206"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455203）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455203"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op55-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 イ長調 Op.55 No.1",
+    "en": "String Quartet in A major, Op. 55 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:60"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1788",
+   "editions": [
+    {
+     "id": "imslp-454408",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454408",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454408",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #454408, #454409, #454410, #454411",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP454408-PMLP738560-1_v1IMSLP106768-PMLP15745-Haydn_-_String_Quartets_Op.55_Vn1Pt.pdf",
+       "sha256": "81575a3a043d6510603cfa36d3a9692fdd2e155cd99755b12e1f7f8364a43322",
+       "pages": 5,
+       "imslpFileId": "454408"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP454409-PMLP738560-v2q1_IMSLP106769-PMLP15745-Haydn_-_String_Quartets_Op.55_Vn2Pt.pdf",
+       "sha256": "39869c65d97aca6a7735420ba09652f03cb1256ad0cb946dc62d0e214e209f75",
+       "pages": 4,
+       "imslpFileId": "454409"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP454410-PMLP738560-1_vaIMSLP106770-PMLP15745-Haydn_-_String_Quartets_Op.55_VaPt.pdf",
+       "sha256": "0ad5e7dc19432d2155880fc1b0786ba1cd80e9e5fdd90ba182f90526c01045b1",
+       "pages": 3,
+       "imslpFileId": "454410"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP454411-PMLP738560-1_vcIMSLP106771-PMLP15745-Haydn_-_String_Quartets_Op.55_VcPt.pdf",
+       "sha256": "4f16342f2f2b470e42313fad799296e13773bd8e651429415c618c1641d389a7",
+       "pages": 3,
+       "imslpFileId": "454411"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #454408）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/454408"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op55-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ロ長調 Op.55 No.3",
+    "en": "String Quartet in B-flat major, Op. 55 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:62"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1788",
+   "editions": [
+    {
+     "id": "imslp-454556",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454556",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454556",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #454556, #454557, #454558, #454559",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP454556-PMLP738798-12_v1IMSLP106768-PMLP15745-Haydn_-_String_Quartets_Op.55_Vn1Pt.pdf",
+       "sha256": "a42f323d5ad1bfa41b1265f9ead64abe733117592558261109bb37527178f43d",
+       "pages": 5,
+       "imslpFileId": "454556"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP454557-PMLP738798-BbV2IMSLP106769-PMLP15745-Haydn_-_String_Quartets_Op.55_Vn2Pt.pdf",
+       "sha256": "76cb7e851d0df3bd93129bd507a8b8e665f648e130dd3b63332d73178d22eee5",
+       "pages": 4,
+       "imslpFileId": "454557"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP454558-PMLP738798-BbVAIMSLP106770-PMLP15745-Haydn_-_String_Quartets_Op.55_VaPt.pdf",
+       "sha256": "03ca6eb5048a68d1570d0a3a7f33498f5f88bbfbecda214ce2a4b929955ad071",
+       "pages": 4,
+       "imslpFileId": "454558"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP454559-PMLP738798-BbVCIMSLP106771-PMLP15745-Haydn_-_String_Quartets_Op.55_VcPt.pdf",
+       "sha256": "9ed9df1d93198f56f5f26dfebd876a574b7430b244920e5023dcfea07a1a2c24",
+       "pages": 4,
+       "imslpFileId": "454559"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #454556）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/454556"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op64-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ハ長調 Op.64 No.1",
+    "en": "String Quartet in C major, Op. 64 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "64-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:65"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-455090",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455090",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455090",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455090, #455091, #455092, #455089",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455090-PMLP630926-1_CMop64parts_IMSLP218822-PMLP15812-haydn_64_1_parts.pdf",
+       "sha256": "98815fd5f5f32fbd8720c97ca5e47dbbeac51f798f948fb9549382caee558c8a",
+       "pages": 6,
+       "imslpFileId": "455090"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455091-PMLP630926-7_CMop64parts_IMSLP218822-PMLP15812-haydn_64_1_parts.pdf",
+       "sha256": "60778d9215379b2e21098306bcd5ce175f9a3b7702318f4ecd49d3a5ffd21421",
+       "pages": 4,
+       "imslpFileId": "455091"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455092-PMLP630926-11_CMop64parts_IMSLP218822-PMLP15812-haydn_64_1_parts.pdf",
+       "sha256": "fbda78f41eae02b8f4e8211f08164442ddc0dcf14630aaeedf39aa3112f574e3",
+       "pages": 4,
+       "imslpFileId": "455092"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455089-PMLP630926-15_CMop64parts_IMSLP218822-PMLP15812-haydn_64_1_parts.pdf",
+       "sha256": "f76c990ffdae3fb26bcdda85943213f4d3176b29a8d4845a16bc381a209c98fd",
+       "pages": 4,
+       "imslpFileId": "455089"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455090）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455090"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op64-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ロ短調 Op.64 No.2",
+    "en": "String Quartet in B minor, Op. 64 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "64-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:68"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-455178",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455178",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455178",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455178, #455179, #455180, #455177",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455178-PMLP630992-1_IMSLP218823-PMLP15812-haydn_64_2_parts.pdf",
+       "sha256": "06320c197b6b2b87ee3f252abc4992d1430dda027a79964248a337de8b0e88e7",
+       "pages": 6,
+       "imslpFileId": "455178"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455179-PMLP630992-7_IMSLP218823-PMLP15812-haydn_64_2_parts.pdf",
+       "sha256": "75105fedc0b8b0705ec04374b1759533bb3fb389269989bb764ca0da824b377c",
+       "pages": 4,
+       "imslpFileId": "455179"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455180-PMLP630992-11_IMSLP218823-PMLP15812-haydn_64_2_parts.pdf",
+       "sha256": "cb8be5ebc0fca09f0c0072915b01e6c1189a31c0ca2b5696729245a027c6b05f",
+       "pages": 4,
+       "imslpFileId": "455180"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455177-PMLP630992-15_IMSLP218823-PMLP15812-haydn_64_2_parts.pdf",
+       "sha256": "34962843b9794f6e11fdd1bb82bf4806c607abe9f29edc050a7782f0a5e24460",
+       "pages": 4,
+       "imslpFileId": "455177"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455178）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455178"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op64-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ロ長調 Op.64 No.3",
+    "en": "String Quartet in B-flat major, Op. 64 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "64-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:67"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-38264",
+     "label": {
+      "ja": "A. Payne 版（R. Jockisch 校訂）のパート譜",
+      "en": "Parts: A. Payne edition (ed. Reinhold Jockisch)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "38264",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/38264",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: A. Payne's Musikverlag, Sämmtliche Quartette（Reinhold Jockisch 校訂。表紙の表記による）",
+       "IMSLP ファイル番号: #38264, #38265, #38266, #38267",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP38264-SIBLEY1802.7576.ebe6-39087009463276violin_1.pdf",
+       "sha256": "56da6f5d61185f23fce374d22bf9657751daf3f782644260891d9eb81b14560f",
+       "pages": 7,
+       "imslpFileId": "38264"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP38265-SIBLEY1802.7576.ec3d-39087009463276violin_2.pdf",
+       "sha256": "da1d96099a53bf81709ca80278a35c16c2e23b5d934e51ef49d0814c9509dfad",
+       "pages": 7,
+       "imslpFileId": "38265"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP38266-SIBLEY1802.7576.ef2f-39087009463276viola.pdf",
+       "sha256": "983198d9a1234b01fb86bc441b3113c4c4ee8339ba5ac2d95cdacf7ac477d14d",
+       "pages": 6,
+       "imslpFileId": "38266"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP38267-SIBLEY1802.7576.b82d-39087009463276cello.pdf",
+       "sha256": "b9e74c997515af4cc2cec925c781ab22a77c3ede0b2bf570548ce86b6e7e8ecc",
+       "pages": 5,
+       "imslpFileId": "38267"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #38264）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/38264"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op64-4",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト長調 Op.64 No.4",
+    "en": "String Quartet in G major, Op. 64 No. 4"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "64-4"
+    },
+    {
+     "type": "hob",
+     "value": "III:66"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-455174",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455174",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455174",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #455174, #455175, #455176, #455173",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455174-PMLP630989-1_IMSLP218396-PMLP15812-haydn_64_4_parts.pdf",
+       "sha256": "b243ed6c2307f5843a65d90637e51bdd016a749f069c625d2074b2f74ab4de6c",
+       "pages": 6,
+       "imslpFileId": "455174"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455175-PMLP630989-7_IMSLP218396-PMLP15812-haydn_64_4_parts.pdf",
+       "sha256": "6876c448819c223a200d03368acef36e64b4cf4e5b32ef0d50278f8a9fec22af",
+       "pages": 6,
+       "imslpFileId": "455175"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455176-PMLP630989-13_IMSLP218396-PMLP15812-haydn_64_4_parts.pdf",
+       "sha256": "ea04cd3fb1d3a445be02c308e84a4399676151e521f3a7be019e589764f6ed8d",
+       "pages": 6,
+       "imslpFileId": "455176"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455173-PMLP630989-19_IMSLP218396-PMLP15812-haydn_64_4_parts.pdf",
+       "sha256": "38be23dc356362bf12f41dbe3ff032243f06bba352f3c3d36673063b81248983",
+       "pages": 4,
+       "imslpFileId": "455173"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455174）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455174"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op64-6",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ホ長調 Op.64 No.6",
+    "en": "String Quartet in E-flat major, Op. 64 No. 6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "64-6"
+    },
+    {
+     "type": "hob",
+     "value": "III:64"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-455082",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455082",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455082",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455082, #455083, #455084, #455081",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455082-PMLP630976-1_Ebop64parts_IMSLP218398-PMLP15812-haydn_64_6_parts.pdf",
+       "sha256": "96e0385c89cbfa37f23689ab39cef308ed52c2aa05113961096d90290ef163f4",
+       "pages": 6,
+       "imslpFileId": "455082"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455083-PMLP630976-7_Ebop64parts_IMSLP218398-PMLP15812-haydn_64_6_parts.pdf",
+       "sha256": "b69f31c925c3842233abfa9e9cb37b4ef82e6debd25c5336c6a0b0c46b795f94",
+       "pages": 4,
+       "imslpFileId": "455083"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455084-PMLP630976-11_Ebop64parts_IMSLP218398-PMLP15812-haydn_64_6_parts.pdf",
+       "sha256": "bf46db63e9daf8b5747369a9204b12a87d0e7c57f1e5727ebad41ff2cfe1f160",
+       "pages": 4,
+       "imslpFileId": "455084"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455081-PMLP630976-15_Ebop64parts_IMSLP218398-PMLP15812-haydn_64_6_parts.pdf",
+       "sha256": "552f1dafb43b99ac1b39015aa92d503ad15513caa4a2702572b3dd50dfdb6ff8",
+       "pages": 4,
+       "imslpFileId": "455081"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455082）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455082"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op71-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ長調 Op.71 No.2",
+    "en": "String Quartet in D major, Op. 71 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "71-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:70"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1793",
+   "editions": [
+    {
+     "id": "imslp-454595",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454595",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454595",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #454595, #454596, #454597, #454598",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP454595-PMLP738834-1_DmIMSLP220164-PMLP15884-haydn_71_2_parts.pdf",
+       "sha256": "5d1b1c60b6a8fd83c1175e59a41e3ab475882c81c01419c1cea10b95e36b55c7",
+       "pages": 6,
+       "imslpFileId": "454595"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP454596-PMLP738834-7_DmIMSLP220164-PMLP15884-haydn_71_2_parts.pdf",
+       "sha256": "a15f7eb6e286267b83fc9f7bcdbb967f7aad5806bea218ea1e5d5e84ba73a0cd",
+       "pages": 5,
+       "imslpFileId": "454596"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP454597-PMLP738834-12_DmIMSLP220164-PMLP15884-haydn_71_2_parts.pdf",
+       "sha256": "e81f533877ed62eeb7c50ad1e314ee37b96f0238c2d79c43a2beb93ceb7dea16",
+       "pages": 4,
+       "imslpFileId": "454597"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP454598-PMLP738834-16_DmIMSLP220164-PMLP15884-haydn_71_2_parts.pdf",
+       "sha256": "883bf003547beca7d313352434c2321e393f3225007e06acd70a49c9bc896676",
+       "pages": 4,
+       "imslpFileId": "454598"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #454595）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/454595"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op71-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ホ長調 Op.71 No.3",
+    "en": "String Quartet in E-flat major, Op. 71 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "71-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:71"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1793",
+   "editions": [
+    {
+     "id": "imslp-454611",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454611",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454611",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #454611, #454612, #454613, #454614",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP454611-PMLP738851-1_EbIMSLP220165-PMLP15884-haydn_71_3_parts.pdf",
+       "sha256": "d4f7a17f15cb2b7c5681d6d0114f7083c8bac96fbe58dd906fe80d65c9405d1f",
+       "pages": 6,
+       "imslpFileId": "454611"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP454612-PMLP738851-7_EbIMSLP220165-PMLP15884-haydn_71_3_parts.pdf",
+       "sha256": "925af1277b99dbd95d4ee1acd5e0e7fa53b90d74d7a4dec92b1e121620d413b1",
+       "pages": 6,
+       "imslpFileId": "454612"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP454613-PMLP738851-13_EbIMSLP220165-PMLP15884-haydn_71_3_parts.pdf",
+       "sha256": "7ce1702a51986ae1bcb446520616c4c53723c20e9543b7eb00295e7a811082ec",
+       "pages": 6,
+       "imslpFileId": "454613"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP454614-PMLP738851-19_EbIMSLP220165-PMLP15884-haydn_71_3_parts.pdf",
+       "sha256": "5a4626a4e16cc5765729e7e70b5d98a78b6aab462aad653df6a288227ab13b16",
+       "pages": 4,
+       "imslpFileId": "454614"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #454611）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/454611"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op74-3",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト短調 Op.74 No.3《騎士》",
+    "en": "String Quartet in G minor, Op. 74 No. 3 “The Rider”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "74-3"
+    },
+    {
+     "type": "hob",
+     "value": "III:74"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト短調",
+    "en": "G minor"
+   },
+   "composed": "1793",
+   "editions": [
+    {
+     "id": "imslp-454829",
+     "label": {
+      "ja": "Litolff 版のパート譜",
+      "en": "Parts: Collection Litolff edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454829",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454829",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Braunschweig: Collection Litolff（ページ下部の表記 Band 172 による）",
+       "IMSLP ファイル番号: #454829, #454830, #454831, #454832",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP454829-PMLP738884-13_74V1_IMSLP106772-PMLP55248-Haydn_-_String_Quartets_Op.74_Vn1Pt.pdf",
+       "sha256": "4b984b490819947e8545752bd73c50ebe34ce573311eff627d2f011c5e079193",
+       "pages": 6,
+       "imslpFileId": "454829"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP454830-PMLP738884-74.3V2IMSLP106773-PMLP55248-Haydn_-_String_Quartets_Op.74_Vn2Pt.pdf",
+       "sha256": "588537f14c88c1d345b280b04b0bfad1baa8b383b476e8af41d401f432e47b63",
+       "pages": 5,
+       "imslpFileId": "454830"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP454831-PMLP738884-74.3VAIMSLP106774-PMLP55248-Haydn_-_String_Quartets_Op.74_VaPt.pdf",
+       "sha256": "0829cbb36db594a59a15b5cb18cc1448e69852db0eed3a2a66c7fa48ec7b440e",
+       "pages": 5,
+       "imslpFileId": "454831"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP454832-PMLP738884-74.3VCIMSLP106775-PMLP55248-Haydn_-_String_Quartets_Op.74_VcPt.pdf",
+       "sha256": "c3409975e0efb27d93c34a0e6a0b7e86f964ab9f8e8dff42534e64a1f8a4a8de",
+       "pages": 4,
+       "imslpFileId": "454832"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #454829）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/454829"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op76-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト長調 Op.76 No.1",
+    "en": "String Quartet in G major, Op. 76 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "76-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:75"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1797",
+   "editions": [
+    {
+     "id": "imslp-479288",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479288",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479288",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479288",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479288-PMLP739331-54_IMSLP296955-PMLP481501-H_SQ_vol1_score.pdf",
+       "sha256": "01203355149eaaea14fbce1337c46166fe925fb6d4d637f8df122a94c9f37b4c",
+       "pages": 29,
+       "imslpFileId": "479288"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479320",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479320",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479320",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479320, #479321, #479322, #479323",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479320-PMLP739331-14_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "4e4820b3bf74221b24a1a8e06a1665446eac1cbc974f5ad5effb7e8373c15c02",
+       "pages": 6,
+       "imslpFileId": "479320"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479321-PMLP739331-55_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "2cc11c03ee70dd061faa37eafe29819180389da0ff4e034ff15fafe9dd67debb",
+       "pages": 4,
+       "imslpFileId": "479321"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479322-PMLP739331-87_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "e98a502bb489e13c1b8ce6576953457186e281a79f6cff64963589c1ccb692cd",
+       "pages": 4,
+       "imslpFileId": "479322"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479323-PMLP739331-115_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "ff22ecba1b96c89e0086414ca9f882a7239365e2c6d2a60fef70d25aee2408da",
+       "pages": 4,
+       "imslpFileId": "479323"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479288）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479288"
+    },
+    {
+     "label": "IMSLP（ファイル #479320）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479320"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op76-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ短調 Op.76 No.2《五度》",
+    "en": "String Quartet in D minor, Op. 76 No. 2 “Fifths”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "76-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:76"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1797",
+   "editions": [
+    {
+     "id": "imslp-479291",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479291",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479291",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479291",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479291-PMLP739334-83_IMSLP296955-PMLP481501-H_SQ_vol1_score.pdf",
+       "sha256": "40a93338762e8abfce80f086e815153e71633cd8a08047fbaa452d4342b79165",
+       "pages": 29,
+       "imslpFileId": "479291"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479324",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479324",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479324",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479324, #479325, #479326, #479327",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479324-PMLP739334-20_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "ca4d3b740345f5dda2faffe00909af3e87bcaeed8fd643935c43cba78dccee59",
+       "pages": 6,
+       "imslpFileId": "479324"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479325-PMLP739334-59_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "9efc66d2c9f7ad74ad1111bdfd3d05153fe18c53e9a7df42b9170b3a6d932f32",
+       "pages": 4,
+       "imslpFileId": "479325"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479326-PMLP739334-91_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "e4a8e23717ff4cff04ce7472660c441fa9104e2f157ec48cf78675f125824aa2",
+       "pages": 4,
+       "imslpFileId": "479326"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479327-PMLP739334-119_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "4237b4f7a324329e83e5ad4742d74ce4e6c1a12f0e4bab626ff999b1380c7fc5",
+       "pages": 4,
+       "imslpFileId": "479327"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479291）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479291"
+    },
+    {
+     "label": "IMSLP（ファイル #479324）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479324"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op76-4",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 変ロ長調 Op.76 No.4《日の出》",
+    "en": "String Quartet in B-flat major, Op. 76 No. 4 “Sunrise”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "76-4"
+    },
+    {
+     "type": "hob",
+     "value": "III:78"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1797",
+   "editions": [
+    {
+     "id": "imslp-479293",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479293",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479293",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479293",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479293-PMLP739338-141_IMSLP296955-PMLP481501-H_SQ_vol1_score.pdf",
+       "sha256": "212e53d7677fcc977db792e8bef511a8ebf5164f6ad15c36088c8650e8362283",
+       "pages": 28,
+       "imslpFileId": "479293"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479333",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479333",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479333",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479333, #479334, #479335, #479336",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479333-PMLP739338-32_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "1d46559676ff48bca8099edc496ae340450b40ea8b16ae34a2a014c2ff37c10b",
+       "pages": 7,
+       "imslpFileId": "479333"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479334-PMLP739338-69_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "47b0b4bd11b5e74c90218bec508d57aa804c99ec922b746b21217f54ba88f707",
+       "pages": 4,
+       "imslpFileId": "479334"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479335-PMLP739338-99_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "9978eea61f98aa092a5dba5d36efd2bc50289689898c7512eec75a0251f6c922",
+       "pages": 4,
+       "imslpFileId": "479335"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479336-PMLP739338-127_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "3d09b3bd280de667c2eb71545935f96da4b6aab4d780b1a69178a2891473d985",
+       "pages": 5,
+       "imslpFileId": "479336"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479293）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479293"
+    },
+    {
+     "label": "IMSLP（ファイル #479333）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479333"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op76-5",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ長調 Op.76 No.5",
+    "en": "String Quartet in D major, Op. 76 No. 5"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "76-5"
+    },
+    {
+     "type": "hob",
+     "value": "III:79"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1797",
+   "editions": [
+    {
+     "id": "imslp-479294",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版の総譜",
+      "en": "Score: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479294",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479294",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記・図版番号 5135 による）",
+       "IMSLP ファイル番号: #479294",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP479294-PMLP739339-169_IMSLP296955-PMLP481501-H_SQ_vol1_score.pdf",
+       "sha256": "e9346062c89a24d0da0a0f3044e9688e98c0ff07267ef7da9fe74b6153a3061e",
+       "pages": 28,
+       "imslpFileId": "479294"
+      }
+     ]
+    },
+    {
+     "id": "imslp-479337",
+     "label": {
+      "ja": "国立音楽出版所（モスクワ）版のパート譜",
+      "en": "Parts: State Music Publishers (Moscow) edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479337",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479337",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: モスクワの国立音楽出版所の全集版（ロシア語と英語の併記による）",
+       "IMSLP ファイル番号: #479337, #479338, #479339, #479340",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP479337-PMLP739339-39_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "7fa2b0562b7561089d5137740717e260f373eb4b238cca0073251da49cedbfdf",
+       "pages": 6,
+       "imslpFileId": "479337"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP479338-PMLP739339-73_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "1e547ffd47850448b4ffe78250a5577e4b4f536ffaf77c3849d3fbc7e01a3580",
+       "pages": 4,
+       "imslpFileId": "479338"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP479339-PMLP739339-103_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "b6eef675cd31b1f158a80e9a1ec246427f3695a726f50fc77b20e77df44d8fdf",
+       "pages": 4,
+       "imslpFileId": "479339"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP479340-PMLP739339-132_IMSLP296956-PMLP481501-H_SQ_vol1_parts.pdf",
+       "sha256": "d7fd8a5ce43a99c2817f75ce490e843e5ae08bc3166199f5553d5f340b8b5a4f",
+       "pages": 5,
+       "imslpFileId": "479340"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479294）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479294"
+    },
+    {
+     "label": "IMSLP（ファイル #479337）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479337"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op77-1",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ト長調 Op.77 No.1",
+    "en": "String Quartet in G major, Op. 77 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "77-1"
+    },
+    {
+     "type": "hob",
+     "value": "III:81"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1799",
+   "editions": [
+    {
+     "id": "imslp-141908",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "141908",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/141908",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #141908, #141909, #141910, #141915",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP141908-PMLP61719-Haydnop77gdurfiolin1.pdf",
+       "sha256": "e9b70dd036cd7abfcf090d73574236df324f1e1bbf926cc2c4555200c690147d",
+       "pages": 10,
+       "imslpFileId": "141908"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP141909-PMLP61719-Haydnop77gdurfiolin2.pdf",
+       "sha256": "27fa786250f217095823ef4574396e47b12558675eb22e00555fd65cf70277cd",
+       "pages": 7,
+       "imslpFileId": "141909"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP141910-PMLP61719-Haydnop77gdurbratsj.pdf",
+       "sha256": "57b738654f8ae9b0f5b2ff38aef5f6f9a3077029f8a3e2d9fe6b7c67696441c9",
+       "pages": 7,
+       "imslpFileId": "141910"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP141915-PMLP61719-Haydnop77gdurcello.pdf",
+       "sha256": "558e3d38d8d92e6641ae8a82134b8ee059e2fb8186123d86414e2867aaa107bf",
+       "pages": 7,
+       "imslpFileId": "141915"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #141908）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/141908"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op77-2",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ヘ長調 Op.77 No.2",
+    "en": "String Quartet in F major, Op. 77 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "77-2"
+    },
+    {
+     "type": "hob",
+     "value": "III:82"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1799",
+   "editions": [
+    {
+     "id": "imslp-455062",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "455062",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/455062",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #455062, #455063, #455064, #455065",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP455062-PMLP739701-1_FM77IMSLP220163-PMLP61719-haydn_77_2_parts.pdf",
+       "sha256": "67444dc119737d4a30c1469960088283aa94d8f5728401feecef6a339a222534",
+       "pages": 9,
+       "imslpFileId": "455062"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP455063-PMLP739701-10_FM77IMSLP220163-PMLP61719-haydn_77_2_parts.pdf",
+       "sha256": "4a271abcb0f1d0360cba644abb47547dd59926066d83dac5966b306fb9357674",
+       "pages": 6,
+       "imslpFileId": "455063"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP455064-PMLP739701-16_FM77IMSLP220163-PMLP61719-haydn_77_2_parts.pdf",
+       "sha256": "4ba9559da1d3a6a767d1d1473184d0e94d8f68a185cddbe67a051cbff9f4bdac",
+       "pages": 6,
+       "imslpFileId": "455064"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP455065-PMLP739701-22_FM77IMSLP220163-PMLP61719-haydn_77_2_parts.pdf",
+       "sha256": "d4610af125bc4190b06cf5ff175a9c971f8da9f2cd9cb4f72c3969825bd94f65",
+       "pages": 6,
+       "imslpFileId": "455065"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #455062）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/455062"
+    }
+   ]
+  },
+  {
+   "id": "haydn-string-quartet-op103",
+   "composerId": "haydn",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ短調 Op.103《未完》",
+    "en": "String Quartet in D minor, Op. 103 “Unfinished”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "103"
+    },
+    {
+     "type": "hob",
+     "value": "III:83"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1803",
+   "editions": [
+    {
+     "id": "imslp-459930",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "459930",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/459930",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #459930, #459931, #459932, #459933",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP459930-PMLP217603-1_IMSLP219588-PMLP217603-haydn_103_parts.pdf",
+       "sha256": "6352372046e3d785e4ce8c59e52c0ed89960ff81ae3a5857feb7b7a9985df782",
+       "pages": 2,
+       "imslpFileId": "459930"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP459931-PMLP217603-3_IMSLP219588-PMLP217603-haydn_103_parts.pdf",
+       "sha256": "16643a08909812494a3a6f7d206c57da341d704f8e3569d4b22d98d81f13fdba",
+       "pages": 2,
+       "imslpFileId": "459931"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP459932-PMLP217603-5_IMSLP219588-PMLP217603-haydn_103_parts.pdf",
+       "sha256": "e09c54f6c1d856b81e9d81f81ad7de9258c325771d288b28c3c062f326dd0edc",
+       "pages": 2,
+       "imslpFileId": "459932"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP459933-PMLP217603-7_IMSLP219588-PMLP217603-haydn_103_parts.pdf",
+       "sha256": "a3deaaa0a05b4f03b95f0161ebc2ec8dc8ec458706840b5276f3c3ab1d99fac1",
+       "pages": 2,
+       "imslpFileId": "459933"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #459930）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/459930"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no1-k80",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ト長調",
+    "en": "String Quartet No. 1 in G major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "80"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1770",
+   "editions": [
+    {
+     "id": "imslp-1781",
+     "label": {
+      "ja": "総譜（出版元は IMSLP の記載で確認）",
+      "en": "Score (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1781",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1781",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1781",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP01781-Mozart_-_String_Quartet_No.1_Score.pdf",
+       "sha256": "8210c41eb77294c7daad90eb03e967dc05e71ca92004f2bda95031bbc1f6b565",
+       "pages": 7,
+       "imslpFileId": "1781"
+      }
+     ]
+    },
+    {
+     "id": "imslp-39780",
+     "label": {
+      "ja": "Breitkopf & Härtel 室内楽文庫のパート譜",
+      "en": "Parts: Breitkopf & Härtel Kammermusik-Bibliothek"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "39780",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/39780",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Kammermusik-Bibliothek（表紙の表記による）",
+       "IMSLP ファイル番号: #39780, #39781, #39782, #39783",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP39780-SIBLEY1802.7480.8659-39087009447741violin_1.pdf",
+       "sha256": "911419912d3e034df15aaeccbeda25ab5a3487e1083b75488391bf55b9fc4a68",
+       "pages": 8,
+       "imslpFileId": "39780"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP39781-SIBLEY1802.7480.4de8-39087009447741violin_2.pdf",
+       "sha256": "5f3f78a55a209b761cac20bff19b0559effab0428f746716d9c0589c8a8be02c",
+       "pages": 6,
+       "imslpFileId": "39781"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP39782-SIBLEY1802.7480.baca-39087009447741viola.pdf",
+       "sha256": "944be90f0a62f25e9ff31fa4a3a63a1259a61c8f386b3a99c181bab2e3195164",
+       "pages": 6,
+       "imslpFileId": "39782"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP39783-SIBLEY1802.7480.b9ca-39087009447741cello.pdf",
+       "sha256": "558236eed15871ad2a674a4ffd0d6a585f0ae5e20ee5bbd062a427d1eadb7856",
+       "pages": 6,
+       "imslpFileId": "39783"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1781）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1781"
+    },
+    {
+     "label": "IMSLP（ファイル #39780）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/39780"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no2-k155",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第2番 ニ長調",
+    "en": "String Quartet No. 2 in D major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "155"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1772",
+   "editions": [
+    {
+     "id": "imslp-64042",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64042",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64042",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64042",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64042-PMLP05209-Mozart_Werke_Breitkopf_Serie_14_KV155.pdf",
+       "sha256": "39f860f50428ec35d121d03ab050fa70c1b6bccaba1b59b41f6e60f905da3427",
+       "pages": 7,
+       "imslpFileId": "64042"
+      }
+     ]
+    },
+    {
+     "id": "imslp-181174",
+     "label": {
+      "ja": "Breitkopf & Härtel 室内楽文庫のパート譜",
+      "en": "Parts: Breitkopf & Härtel Kammermusik-Bibliothek"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "181174",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/181174",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Kammermusik-Bibliothek（表紙の表記による）",
+       "IMSLP ファイル番号: #181174, #181175, #181176, #181177",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP181174-SIBLEY1802.7385.4b66-39087009447758violin_1.pdf",
+       "sha256": "ad28441880a85834d1370855f5f65e2294f1a07147f6257e7415586070b6dee4",
+       "pages": 10,
+       "imslpFileId": "181174"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP181175-SIBLEY1802.7385.912c-39087009447758violin_2.pdf",
+       "sha256": "5f954c9fe6be331a27a08292de0c822e5741db1a49a2503175bf526f40ea484a",
+       "pages": 8,
+       "imslpFileId": "181175"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP181176-SIBLEY1802.7385.cac1-39087009447758viola.pdf",
+       "sha256": "173da822714d2a137dc3dbaafa30d74b5fa368c8b52f9697b027d27ee9977c3d",
+       "pages": 8,
+       "imslpFileId": "181176"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP181177-SIBLEY1802.7385.5ec6-39087009447758cello.pdf",
+       "sha256": "c0be52645fd0b3180685d0ddb3f26a244f2b51695f8beaa750782ae7c54fd392",
+       "pages": 6,
+       "imslpFileId": "181177"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64042）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64042"
+    },
+    {
+     "label": "IMSLP（ファイル #181174）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/181174"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no4-k157",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第4番 ハ長調",
+    "en": "String Quartet No. 4 in C major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "157"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1772–73",
+   "editions": [
+    {
+     "id": "imslp-1818",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1818",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1818",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1818, #1819, #1820, #1821",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01818-Mozart_-_String_Quartet_No.4_ViolinI.pdf",
+       "sha256": "455d866e4371e5ca5560bce77d481222e96b9866e4b46e8b66d485219e4caab4",
+       "pages": 4,
+       "imslpFileId": "1818"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01819-Mozart_-_String_Quartet_No.4_ViolinII.pdf",
+       "sha256": "612ba613aa93f04e66ae6019dbecffce36507fc6d25d90002658cb9fe1cedfe8",
+       "pages": 4,
+       "imslpFileId": "1819"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01820-Mozart_-_String_Quartet_No.4_Viola.pdf",
+       "sha256": "ee281b1e0409c6ce61e6ee4b3c5122f9a1d6d882afb2e786bd040be5bc092afc",
+       "pages": 4,
+       "imslpFileId": "1820"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01821-Mozart_-_String_Quartet_No.4_Cello.pdf",
+       "sha256": "64851a183e8737788921b847018a45a8dc22da96a677acfff311bf1ca8305b57",
+       "pages": 4,
+       "imslpFileId": "1821"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1818）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1818"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no5-k158",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第5番 ヘ長調",
+    "en": "String Quartet No. 5 in F major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "158"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1772–73",
+   "editions": [
+    {
+     "id": "imslp-1822",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1822",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1822",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1822, #1823, #1824, #1825",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01822-Mozart_-_String_Quartet_No.5_ViolinI.pdf",
+       "sha256": "f2921b44c81da29d2233497da1a450559aeae446d0c346129a6b78d4cf21ef32",
+       "pages": 4,
+       "imslpFileId": "1822"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01823-Mozart_-_String_Quartet_No.5_ViolinII.pdf",
+       "sha256": "e4b2fa85980e0822fb0a364a2567bb32c5ae2c375f640f6c3d5240a6d2e222ae",
+       "pages": 3,
+       "imslpFileId": "1823"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01824-Mozart_-_String_Quartet_No.5_Viola.pdf",
+       "sha256": "0f8ddf64917c26706aa7f40c163d17985a8180361c0d89bbc243884ce42b7767",
+       "pages": 3,
+       "imslpFileId": "1824"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01825-Mozart_-_String_Quartet_No.5_Cello.pdf",
+       "sha256": "e40c8f80e1aa23814cf5643b5e93418d5cc6426cbfdbbbd10d5a737d12a28656",
+       "pages": 3,
+       "imslpFileId": "1825"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1822）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1822"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no6-k159",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第6番 変ロ長調",
+    "en": "String Quartet No. 6 in B-flat major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "159"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-1826",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1826",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1826",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1826, #1827, #1828, #1829",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01826-Mozart_-_String_Quartet_No.6_ViolinI.pdf",
+       "sha256": "3e0a8dd0286a5fb8731084e15fd3dfebf259cfd8c5514f13bf173cfc8a1c559c",
+       "pages": 6,
+       "imslpFileId": "1826"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01827-Mozart_-_String_Quartet_No.6_ViolinII.pdf",
+       "sha256": "202d919dff374b9db81b19ff392398fa5d86ba95a6edb63826a4f5cba8f1f132",
+       "pages": 6,
+       "imslpFileId": "1827"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01828-Mozart_-_String_Quartet_No.6_Viola.pdf",
+       "sha256": "acb4c92112fe5262074b4399564ee9973402fd1ad3683e56b3bc1fb5a2992ae6",
+       "pages": 5,
+       "imslpFileId": "1828"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01829-Mozart_-_String_Quartet_No.6_Cello.pdf",
+       "sha256": "8f433d53ef97d2bbed7f8fea4fe528e6b694c9739b501cbd88417cf4d4ee2f02",
+       "pages": 4,
+       "imslpFileId": "1829"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1826）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1826"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no7-k160",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第7番 変ホ長調",
+    "en": "String Quartet No. 7 in E-flat major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "160"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-1830",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1830",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1830",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1830, #1831, #1832, #1833",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01830-Mozart_-_String_Quartet_No.7_ViolinI.pdf",
+       "sha256": "1b30063ce3adf40805f620f85e1204a3d7c5942329a082acc104ddb062f469a2",
+       "pages": 4,
+       "imslpFileId": "1830"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01831-Mozart_-_String_Quartet_No.7_ViolinII.pdf",
+       "sha256": "86017da9512c6dad590cd6cc4a0ae35d6900cd6b98d758f7b703cb6e57680c60",
+       "pages": 4,
+       "imslpFileId": "1831"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01832-Mozart_-_String_Quartet_No.7_Viola.pdf",
+       "sha256": "dd94665d334b5fe9c39e7db9b6be9ab7bbe6e47cc3750a03df7892afc4606d1e",
+       "pages": 3,
+       "imslpFileId": "1832"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01833-Mozart_-_String_Quartet_No.7_Cello.pdf",
+       "sha256": "690470c8c2f06c2b31359f6673ed4099451bc1ce0ed210e28d7a3337c4132d63",
+       "pages": 2,
+       "imslpFileId": "1833"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #1830）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1830"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no8-k168",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第8番 ヘ長調",
+    "en": "String Quartet No. 8 in F major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "168"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64129",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64129",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64129",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64129",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64129-PMLP05215-Mozart_Werke_Breitkopf_Serie_14_KV168.pdf",
+       "sha256": "808f9fcf78c8240d01bdea4e84c9ae44c90caefd46379ec0fb64f13307e9b370",
+       "pages": 8,
+       "imslpFileId": "64129"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1834",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1834",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1834",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1834, #1835, #1836, #1837",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01834-Mozart_-_String_Quartet_No.8_ViolinI.pdf",
+       "sha256": "159149385a89205ae81a011e1a19a6a41a20529b4dbab248a4b64ece76c188f6",
+       "pages": 4,
+       "imslpFileId": "1834"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01835-Mozart_-_String_Quartet_No.8_ViolinII.pdf",
+       "sha256": "c171d44304d31997d341fefd246437771a5598c138f0e3569eedbc0959d27389",
+       "pages": 4,
+       "imslpFileId": "1835"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01836-Mozart_-_String_Quartet_No.8_Viola.pdf",
+       "sha256": "f9bfa58b31eebac14d6e9850c8bd20d463c5e84ef769d0e2eb6d001ecf75b892",
+       "pages": 3,
+       "imslpFileId": "1836"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01837-Mozart_-_String_Quartet_No.8_Cello.pdf",
+       "sha256": "bce560255a77b07c12201f61dc21e4acab763ff4539f6cc6c3c17fe87b78c587",
+       "pages": 3,
+       "imslpFileId": "1837"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64129）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64129"
+    },
+    {
+     "label": "IMSLP（ファイル #1834）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1834"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no9-k169",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第9番 イ長調",
+    "en": "String Quartet No. 9 in A major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "169"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64131",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64131",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64131",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64131",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64131-PMLP05216-Mozart_Werke_Breitkopf_Serie_14_KV169.pdf",
+       "sha256": "eaf306c7d521a723db313eb5bafd13ec07f3330005ead1c6b6fa396eabdf2cc0",
+       "pages": 9,
+       "imslpFileId": "64131"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1838",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1838",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1838",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1838, #1839, #1840, #1841",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01838-Mozart_-_String_Quartet_No.9_ViolinI.pdf",
+       "sha256": "f56469e6cb56acacad73989b61446cc3efb1310f090794d693568a96dc97225d",
+       "pages": 4,
+       "imslpFileId": "1838"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01839-Mozart_-_String_Quartet_No.9_ViolinII.pdf",
+       "sha256": "a9e4e67ba272d39cb2e74db5c6d1824bb148d234191101d5b71a5bd7e380760a",
+       "pages": 3,
+       "imslpFileId": "1839"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01840-Mozart_-_String_Quartet_No.9_Viola.pdf",
+       "sha256": "f71dd580f9d0e563ba985fcd62237f7c42e2c4c8f4f295737d42168337a52d7a",
+       "pages": 3,
+       "imslpFileId": "1840"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01841-Mozart_-_String_Quartet_No.9_Cello.pdf",
+       "sha256": "d3518df24c0afc903ae16f7db0b7b2c364341c30b889bb91c6b599baf6cc12b5",
+       "pages": 3,
+       "imslpFileId": "1841"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64131）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64131"
+    },
+    {
+     "label": "IMSLP（ファイル #1838）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1838"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no10-k170",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第10番 ハ長調",
+    "en": "String Quartet No. 10 in C major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "170"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64132",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64132",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64132",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64132",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64132-PMLP05217-Mozart_Werke_Breitkopf_Serie_14_KV170.pdf",
+       "sha256": "f0f360165e5d3bf4f5bd780c8da103c8b19f700215a705863fd538a8bd2cb469",
+       "pages": 8,
+       "imslpFileId": "64132"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1842",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1842",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1842",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1842, #1843, #1844, #1845",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01842-Mozart_-_String_Quartet_No.10_ViolinI.pdf",
+       "sha256": "fd2263e608d298e9d6f7bea89088c7919ca0f2882b0e82f2e32edf8c5ce9fb75",
+       "pages": 4,
+       "imslpFileId": "1842"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01843-Mozart_-_String_Quartet_No.10_ViolinII.pdf",
+       "sha256": "9a2a63dac8d640ffd599370d96ee7e7029481a6f6d4ca3282a61616770d61b9c",
+       "pages": 3,
+       "imslpFileId": "1843"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01844-Mozart_-_String_Quartet_No.10_Viola.pdf",
+       "sha256": "b8bd7a80b4f7a3f43a20e1b804bc1fd9edc98d7a30430d88905a19599e1349e0",
+       "pages": 4,
+       "imslpFileId": "1844"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01845-Mozart_-_String_Quartet_No.10_Cello.pdf",
+       "sha256": "dff1ba0e717a22f405ea1900297b9805caedaf25f71b28005ef8fcded832e167",
+       "pages": 4,
+       "imslpFileId": "1845"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64132）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64132"
+    },
+    {
+     "label": "IMSLP（ファイル #1842）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1842"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no11-k171",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第11番 変ホ長調",
+    "en": "String Quartet No. 11 in E-flat major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "171"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64133",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64133",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64133",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64133",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64133-PMLP05218-Mozart_Werke_Breitkopf_Serie_14_KV171.pdf",
+       "sha256": "33bd64d5503a6893fd7c608eea91d209a5d7b624297592858372a8220c8b3a18",
+       "pages": 9,
+       "imslpFileId": "64133"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1846",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1846",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1846",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1846, #1847, #1848, #1849",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01846-Mozart_-_String_Quartet_No.11_ViolinI.pdf",
+       "sha256": "bbb19ce9b3e3a0d3dbf894d81abc65fd2227fbd89a06f1d85b13af8b278f180f",
+       "pages": 4,
+       "imslpFileId": "1846"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01847-Mozart_-_String_Quartet_No.11_ViolinII.pdf",
+       "sha256": "e3d56960f3b2751a8723afbfd7382f0481f26c9b9ab26c03ff990e9912fba33b",
+       "pages": 4,
+       "imslpFileId": "1847"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01848-Mozart_-_String_Quartet_No.11_Viola.pdf",
+       "sha256": "16ab4fea0ac54c4f1922047653653eac439c42a64d546392d2f7cd4691a147a3",
+       "pages": 3,
+       "imslpFileId": "1848"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01849-Mozart_-_String_Quartet_No.11_Cello.pdf",
+       "sha256": "f4e6aa00efebcccc8f2b03301ac1174b682d3c92bd432c798bcf154378905ee8",
+       "pages": 3,
+       "imslpFileId": "1849"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64133）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64133"
+    },
+    {
+     "label": "IMSLP（ファイル #1846）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1846"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no12-k172",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第12番 変ロ長調",
+    "en": "String Quartet No. 12 in B-flat major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "172"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64134",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64134",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64134",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64134",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64134-PMLP05219-Mozart_Werke_Breitkopf_Serie_14_KV172.pdf",
+       "sha256": "b7a345fa255d03225368f84b6e008d5db8039176050b9ed08b67e2fb02af01a3",
+       "pages": 10,
+       "imslpFileId": "64134"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1850",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1850",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1850",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1850, #1851, #1852, #1853",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01850-Mozart_-_String_Quartet_No.12_ViolinI.pdf",
+       "sha256": "9701e177891171091add6fe08d9869ee942860e056cf841c16994807e4d2dea3",
+       "pages": 4,
+       "imslpFileId": "1850"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01851-Mozart_-_String_Quartet_No.12_ViolinII.pdf",
+       "sha256": "bd15040f1375e03579127c014f10723114bcd06d818eb91c9192cd39a5cc1b1b",
+       "pages": 6,
+       "imslpFileId": "1851"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01852-Mozart_-_String_Quartet_No.12_Viola.pdf",
+       "sha256": "db67bd82f500588481bc7b5143001101c93d93f6d92e152c173755f20fabfaf3",
+       "pages": 4,
+       "imslpFileId": "1852"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01853-Mozart_-_String_Quartet_No.12_Cello.pdf",
+       "sha256": "f24298bad3e516b9b307a0a2c7a6c487bab8142fcb50772b322b38cc3452da55",
+       "pages": 4,
+       "imslpFileId": "1853"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64134）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64134"
+    },
+    {
+     "label": "IMSLP（ファイル #1850）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1850"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no13-k173",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第13番 ニ短調",
+    "en": "String Quartet No. 13 in D minor"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "173"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1773",
+   "editions": [
+    {
+     "id": "imslp-64135",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64135",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64135",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64135",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64135-PMLP05220-Mozart_Werke_Breitkopf_Serie_14_KV173.pdf",
+       "sha256": "373c7267dc225d7b4ff0f2509c2efd3b08ffdff3010d4f1605c1f598370af886",
+       "pages": 10,
+       "imslpFileId": "64135"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1854",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1854",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1854",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1854, #1855, #1856, #1857",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01854-Mozart_-_String_Quartet_No.13_ViolinI.pdf",
+       "sha256": "b01b185576751c71ae212c9e004367c722ca96871168fd2ab08469a16c815814",
+       "pages": 6,
+       "imslpFileId": "1854"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01855-Mozart_-_String_Quartet_No.13_ViolinII.pdf",
+       "sha256": "bc89cdc6d461b03995086b2cf570f289588371820b55a62e8b4c9a9a58f03f46",
+       "pages": 6,
+       "imslpFileId": "1855"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01856-Mozart_-_String_Quartet_No.13_Viola.pdf",
+       "sha256": "6f6cd55fbd4358ec7298e14c2571fae34ad162d18ad23f047349bb7db153e548",
+       "pages": 6,
+       "imslpFileId": "1856"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01857-Mozart_-_String_Quartet_No.13_Cello.pdf",
+       "sha256": "3626666a6988fa8b26724c8772b8c459d7edd7355c169b46b9b15f0c118312c4",
+       "pages": 5,
+       "imslpFileId": "1857"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64135）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64135"
+    },
+    {
+     "label": "IMSLP（ファイル #1854）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1854"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no14-k387",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第14番 ト長調《春》",
+    "en": "String Quartet No. 14 in G major “Spring”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "387"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1782",
+   "editions": [
+    {
+     "id": "imslp-64136",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64136",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64136",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64136",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64136-PMLP05221-Mozart_Werke_Breitkopf_Serie_14_KV387.pdf",
+       "sha256": "64406ae67f690b32f689bb60169287d0a6d514d13437b6027ee999381a43cb01",
+       "pages": 18,
+       "imslpFileId": "64136"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1858",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1858",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1858",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1858, #1859, #1860, #1861",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01858-Mozart_-_String_Quartet_No.14_ViolinI.pdf",
+       "sha256": "035f7835bd8ae61a731ba6698b4beb13c9a3cceabafaa7d10797b7b385d56d90",
+       "pages": 9,
+       "imslpFileId": "1858"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01859-Mozart_-_String_Quartet_No.14_ViolinII.pdf",
+       "sha256": "05274bf77af37a1e95dd4bda225f2349d11918aa0c80cdadf806397576d59b04",
+       "pages": 6,
+       "imslpFileId": "1859"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01860-Mozart_-_String_Quartet_No.14_Viola.pdf",
+       "sha256": "4002e4bc0719402a9866f897d8069ccaf39019f8911006a7054507d62bc13bc8",
+       "pages": 6,
+       "imslpFileId": "1860"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01861-Mozart_-_String_Quartet_No.14_Cello.pdf",
+       "sha256": "7dd8f04d53e6279917bc13a45ef763bd9ad73a60f1505a3088f84b0e6394d573",
+       "pages": 6,
+       "imslpFileId": "1861"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64136）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64136"
+    },
+    {
+     "label": "IMSLP（ファイル #1858）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1858"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no15-k421",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第15番 ニ短調",
+    "en": "String Quartet No. 15 in D minor"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "421"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1783",
+   "editions": [
+    {
+     "id": "imslp-64137",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64137",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64137",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64137",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64137-PMLP05222-Mozart_Werke_Breitkopf_Serie_14_KV421.pdf",
+       "sha256": "2eeea9398376d856f61732d1efe11124ab9bf039a8a5d57d490fe6a0174a24ea",
+       "pages": 13,
+       "imslpFileId": "64137"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1862",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1862",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1862",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1862, #1863, #1864, #1865",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01862-Mozart_-_String_Quartet_No.15_ViolinI.pdf",
+       "sha256": "7f139d60da538cb577d795a019cb8db444b9e92173375a290494470ef896bf04",
+       "pages": 6,
+       "imslpFileId": "1862"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01863-Mozart_-_String_Quartet_No.15_ViolinII.pdf",
+       "sha256": "74956ab2058d1b3d867a89d39186ecd4b8c66ff0662a76350660145782f7e5e2",
+       "pages": 6,
+       "imslpFileId": "1863"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01864-Mozart_-_String_Quartet_No.15_Viola.pdf",
+       "sha256": "e5a9010705d6188792b24a5c25ea3cfac72b6eb6ead9e09e1d0d99eb502b39f8",
+       "pages": 6,
+       "imslpFileId": "1864"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01865-Mozart_-_String_Quartet_No.15_Cello.pdf",
+       "sha256": "4d061fda63e20a7ca11796f3aadf1af3986ffcb958e178abf6520d1475d336b0",
+       "pages": 4,
+       "imslpFileId": "1865"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64137）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64137"
+    },
+    {
+     "label": "IMSLP（ファイル #1862）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1862"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no16-k428",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第16番 変ホ長調",
+    "en": "String Quartet No. 16 in E-flat major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "428"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1783",
+   "editions": [
+    {
+     "id": "imslp-64138",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64138",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64138",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64138",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64138-PMLP05223-Mozart_Werke_Breitkopf_Serie_14_KV428.pdf",
+       "sha256": "d2fe7fef4a919c70151b92a7c21f2f898b58498468ba035a13f2512c17f24d36",
+       "pages": 15,
+       "imslpFileId": "64138"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1866",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1866",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1866",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1866, #1867, #1868, #1869",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01866-Mozart_-_String_Quartet_No.16_ViolinI.pdf",
+       "sha256": "b19bb4330952ee8581de5d4128b93d7bce5b25d213cc322e6895a48782f723d1",
+       "pages": 7,
+       "imslpFileId": "1866"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01867-Mozart_-_String_Quartet_No.16_ViolinII.pdf",
+       "sha256": "b7ea8aa26d56f4163f96c33b32c0fde06b636529026abc8aaa78da967668d3b5",
+       "pages": 7,
+       "imslpFileId": "1867"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01868-Mozart_-_String_Quartet_No.16_Viola.pdf",
+       "sha256": "301b795d0da4776ce082eec541f3d43ab492a1722ca3622b30b3fd79cd4014ed",
+       "pages": 6,
+       "imslpFileId": "1868"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01869-Mozart_-_String_Quartet_No.16_Cello.pdf",
+       "sha256": "1064124f92b3ac2f3191e24e586efab5e0c28a21a04eea394184c7ed3f3d008d",
+       "pages": 6,
+       "imslpFileId": "1869"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64138）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64138"
+    },
+    {
+     "label": "IMSLP（ファイル #1866）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1866"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no17-k458",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第17番 変ロ長調《狩》",
+    "en": "String Quartet No. 17 in B-flat major “The Hunt”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "458"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1784",
+   "editions": [
+    {
+     "id": "imslp-64140",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64140",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64140",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64140",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64140-PMLP05224-Mozart_Werke_Breitkopf_Serie_14_KV458.pdf",
+       "sha256": "b88df08c098d8c419d4f888aa8bbb77e49af40aaa1f11d780ba7b7185a1d6ade",
+       "pages": 16,
+       "imslpFileId": "64140"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1870",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1870",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1870",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1870, #1871, #1872, #1873",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01870-Mozart_-_String_Quartet_No.17_ViolinI.pdf",
+       "sha256": "6898d1cf142100db08344d8c1c27f22ffaf9cc49c479a7e99ea65927a3f579d1",
+       "pages": 8,
+       "imslpFileId": "1870"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01871-Mozart_-_String_Quartet_No.17_ViolinII.pdf",
+       "sha256": "965cdb6a59bd86cdc73dca3c142b54059ade123ac76a55f0119a223359f20ab8",
+       "pages": 7,
+       "imslpFileId": "1871"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01872-Mozart_-_String_Quartet_No.17_Viola.pdf",
+       "sha256": "3081ff266aede495f64a3ca98f1cfc91193e1f12b6adce37624db80ee0665d3e",
+       "pages": 6,
+       "imslpFileId": "1872"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01873-Mozart_-_String_Quartet_No.17_Cello.pdf",
+       "sha256": "3a5f82005205979cf28559c479d8ff75a680621165d0b633cb44e7bb5a38bacd",
+       "pages": 6,
+       "imslpFileId": "1873"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64140）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64140"
+    },
+    {
+     "label": "IMSLP（ファイル #1870）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1870"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no18-k464",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第18番 イ長調",
+    "en": "String Quartet No. 18 in A major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "464"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1785",
+   "editions": [
+    {
+     "id": "imslp-64141",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64141",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64141",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64141",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64141-PMLP05225-Mozart_Werke_Breitkopf_Serie_14_KV464.pdf",
+       "sha256": "6724c52cb2795f9724455bc73184ad7d35de45b61e554f5c2efa99facc680ae5",
+       "pages": 18,
+       "imslpFileId": "64141"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1874",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1874",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1874",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1874, #1875, #1876, #1877",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01874-Mozart_-_String_Quartet_No.18_ViolinI.pdf",
+       "sha256": "e760c3455e2c0f5f51637812038877bcb2e295c96089e6b4e0b2e98d777ffcd8",
+       "pages": 9,
+       "imslpFileId": "1874"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01875-Mozart_-_String_Quartet_No.18_ViolinII.pdf",
+       "sha256": "f7cf817baa1b33b2b0b66f645172a2ee5c9575e445b9a2763bd26c86f5756bf7",
+       "pages": 8,
+       "imslpFileId": "1875"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01876-Mozart_-_String_Quartet_No.18_Viola.pdf",
+       "sha256": "b9f6cbff0fdae62fbc1777add123d850f220675614a8cfc56fdc2b40e02ab428",
+       "pages": 8,
+       "imslpFileId": "1876"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01877-Mozart_-_String_Quartet_No.18_Cello.pdf",
+       "sha256": "7deb8c5f86d2a324154c9ff93143b1f9ba922911c7d6261da9ec36dda2af4d27",
+       "pages": 8,
+       "imslpFileId": "1877"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64141）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64141"
+    },
+    {
+     "label": "IMSLP（ファイル #1874）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1874"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no20-k499",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第20番 ニ長調《ホフマイスター》",
+    "en": "String Quartet No. 20 in D major “Hoffmeister”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "499"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1786",
+   "editions": [
+    {
+     "id": "imslp-64144",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64144",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64144",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64144",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64144-PMLP05227-Mozart_Werke_Breitkopf_Serie_14_KV499.pdf",
+       "sha256": "be1aedf61bb3e667710322dcd1a3f011c60bbb4ea955db009bf93d64c9b8e7bf",
+       "pages": 20,
+       "imslpFileId": "64144"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1882",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1882",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1882",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1882, #1883, #1884, #1885",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01882-Mozart_-_String_Quartet_No.20_ViolinI.pdf",
+       "sha256": "b6c7be6a6729b43fc31f7ed2745d777dd0668892e2429cfb65f0bb9697846066",
+       "pages": 10,
+       "imslpFileId": "1882"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01883-Mozart_-_String_Quartet_No.20_ViolinII.pdf",
+       "sha256": "0f681dfd0f2507b574a0eac7f5607189307ed0aa15fbad60b823635fbe7a893d",
+       "pages": 10,
+       "imslpFileId": "1883"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01884-Mozart_-_String_Quartet_No.20_Viola.pdf",
+       "sha256": "dc1b2518978b0e50236ec0d14987c262cb077f9a63ae63b27cca2d9efa8300e5",
+       "pages": 8,
+       "imslpFileId": "1884"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01885-Mozart_-_String_Quartet_No.20_Cello.pdf",
+       "sha256": "c539347bbd2cf3b24862a2c705b8f73080e833b56b3501513b7c2d42664354c1",
+       "pages": 7,
+       "imslpFileId": "1885"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64144）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64144"
+    },
+    {
+     "label": "IMSLP（ファイル #1882）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1882"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no21-k575",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第21番 ニ長調《プロイセン王第1番》",
+    "en": "String Quartet No. 21 in D major “Prussian No. 1”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "575"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1789",
+   "editions": [
+    {
+     "id": "imslp-64145",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64145",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64145",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64145",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64145-PMLP05230-Mozart_Werke_Breitkopf_Serie_14_KV575.pdf",
+       "sha256": "eafb747cf0294f731d04ebbd34277568d03c316792ffab38ff0d6512148459e0",
+       "pages": 16,
+       "imslpFileId": "64145"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1886",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1886",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1886",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1886, #1887, #1888, #1889",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01886-Mozart_-_String_Quartet_No.21_ViolinI.pdf",
+       "sha256": "a882f2c31081371ca36596a012fe85e1a455cbaeb5348aa4da67f0aa92e340e2",
+       "pages": 6,
+       "imslpFileId": "1886"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01887-Mozart_-_String_Quartet_No.21_ViolinII.pdf",
+       "sha256": "552ebc362ac16cf6cf628c3b29b2702b278092f0a9cad172692e9722f2139960",
+       "pages": 6,
+       "imslpFileId": "1887"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01888-Mozart_-_String_Quartet_No.21_Viola.pdf",
+       "sha256": "3f742ebb321e80e207c91bbd366824905a2f41d1fa791cc65ef9678f7d6b4f47",
+       "pages": 6,
+       "imslpFileId": "1888"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01889-Mozart_-_String_Quartet_No.21_Cello.pdf",
+       "sha256": "80bf2f93074720745d904e6a962ae12decc069ed56064ede3a1388872751757e",
+       "pages": 6,
+       "imslpFileId": "1889"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64145）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64145"
+    },
+    {
+     "label": "IMSLP（ファイル #1886）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1886"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no22-k589",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第22番 変ロ長調《プロイセン王第2番》",
+    "en": "String Quartet No. 22 in B-flat major “Prussian No. 2”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "589"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-64148",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64148",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64148",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64148",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64148-PMLP05231-Mozart_Werke_Breitkopf_Serie_14_KV589.pdf",
+       "sha256": "eda6eb9b7123a1cc97ac3bd7a35d2a92f43246bde3b6bc036438de876172c2d4",
+       "pages": 16,
+       "imslpFileId": "64148"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1890",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1890",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1890",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1890, #1891, #1892, #1893",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01890-Mozart_-_String_Quartet_No.22_ViolinI.pdf",
+       "sha256": "ebb5f84f95f348ba0331e4ac769ae9d4bef6bb17a4a0bb34de8e0747076c29f4",
+       "pages": 6,
+       "imslpFileId": "1890"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01891-Mozart_-_String_Quartet_No.22_ViolinII.pdf",
+       "sha256": "abd3113a583d72d66e08702dcdddf2926593601341f199ce9009d88d99299cdd",
+       "pages": 6,
+       "imslpFileId": "1891"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01892-Mozart_-_String_Quartet_No.22_Viola.pdf",
+       "sha256": "55e9a129a09efd668d7705575b82b57883d699d6011bc56e1da52d4c16a2d28b",
+       "pages": 6,
+       "imslpFileId": "1892"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01893-Mozart_-_String_Quartet_No.22_Cello.pdf",
+       "sha256": "1e47b518ceb189c76dd2bb219d5cff43400e0eb63d264a420fd5e16e5ad05f7d",
+       "pages": 6,
+       "imslpFileId": "1893"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64148）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64148"
+    },
+    {
+     "label": "IMSLP（ファイル #1890）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1890"
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no23-k590",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第23番 ヘ長調《プロイセン王第3番》",
+    "en": "String Quartet No. 23 in F major “Prussian No. 3”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "590"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1790",
+   "editions": [
+    {
+     "id": "imslp-64149",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "64149",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/64149",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 14（1882。ページ下部の表記による）",
+       "IMSLP ファイル番号: #64149",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP64149-PMLP05232-Mozart_Werke_Breitkopf_Serie_14_KV590.pdf",
+       "sha256": "591bc6bc415cfb48406daea906289c91638d5298f89e05f09fcda16b4c097c21",
+       "pages": 20,
+       "imslpFileId": "64149"
+      }
+     ]
+    },
+    {
+     "id": "imslp-1894",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1894",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1894",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #1894, #1895, #1896, #1897",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP01894-Mozart_-_String_Quartet_No.23_ViolinI.pdf",
+       "sha256": "0fa74f524b67b09f76bb67d219a3c8ebfbb01fce2a5230646b3bb3b5d6a20f05",
+       "pages": 8,
+       "imslpFileId": "1894"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP01895-Mozart_-_String_Quartet_No.23_ViolinII.pdf",
+       "sha256": "94180a9d286c50a156a0f01d7fd31628c07363e261a252f0e815f23181873d37",
+       "pages": 7,
+       "imslpFileId": "1895"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP01896-Mozart_-_String_Quartet_No.23_Viola.pdf",
+       "sha256": "7bac0582e181ad75b35511caaeb2386aaecc422c04bf45005f6edc7851ecd4bb",
+       "pages": 7,
+       "imslpFileId": "1896"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP01897-Mozart_-_String_Quartet_No.23_Cello.pdf",
+       "sha256": "e8f35b05079dc3036a0abdd76c1510d5f82cd7de30b1ee943da859a24b5f1fa8",
+       "pages": 6,
+       "imslpFileId": "1897"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #64149）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/64149"
+    },
+    {
+     "label": "IMSLP（ファイル #1894）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/1894"
+    }
+   ]
   }
  ]
 }
