@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
 import LibraryBrowse from "@/components/library/LibraryBrowse";
 import ScoreSearch from "@/components/scores/ScoreSearch";
 import { getDictionary } from "@/data/dictionaries";
@@ -34,11 +33,10 @@ export default async function ScoresPage({ params }: Props) {
   return (
     <>
     {/* 見出し: トップのスライド「楽譜を探す」と同じ写真。寸法は他の下層ページと共通（PageHero） */}
-    <PageHero image={img} alt={alt} title={t.headline} lead={t.subtitle} />
-    <Container className="pb-12">
+    <PageHero image={img} alt={alt} title={t.headline} lead={t.subtitle}>
       <ScoreSearch locale={locale as Locale} works={searchWorks} isDemoData={isDemoData} suggestComposers={suggestComposerList(locale as Locale)} />
       <LibraryBrowse locale={locale as Locale} />
-    </Container>
+    </PageHero>
     </>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
 import TeacherSearch from "@/components/teachers/TeacherSearch";
 import PageHero from "@/components/layout/PageHero";
 import { homeCardPhotos } from "@/data/images";
@@ -23,10 +22,9 @@ export default async function TeachersPage({ params }: Props) {
   return (
     <>
       {/* 見出し: トップの「講師を探す」と同じレッスン室の写真。寸法は他の下層ページと共通（PageHero） */}
-      <PageHero image={{ src: `${photo.base}.jpg`, width: photo.width, height: photo.height, focus: "50% 55%" }} alt={dict.images.homeCardTeachers} title={dict.teachers.headline} lead={dict.teachers.lead} />
-      <Container className="pb-12">
+      <PageHero image={{ src: `${photo.base}.jpg`, width: photo.width, height: photo.height, focus: "50% 55%" }} alt={dict.images.homeCardTeachers} title={dict.teachers.headline} lead={dict.teachers.lead}>
         <TeacherSearch locale={locale as Locale} />
-      </Container>
+      </PageHero>
     </>
   );
 }

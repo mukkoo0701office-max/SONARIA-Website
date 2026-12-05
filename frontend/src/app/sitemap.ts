@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 // 公開 URL（NEXT_PUBLIC_SITE_URL）が未設定、または掲載を許可していないビルドでは空にする。
 
 // 内容のある固定ページ（準備中の performance・contact・privacy は除く）
-const staticPages: PageKey[] = ["home", "scores", "bowing", "lessons", "recording", "community", "profile", "teachers", "about"];
+const staticPages: PageKey[] = ["home", "scores", "bowing", "lessons", "recording", "community", "teachers", "about"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isIndexable || !absoluteUrl("/")) return [];

@@ -3,12 +3,16 @@ import { withBasePath } from "@/lib/paths";
 
 type Img = { src: string; width: number; height: number; focus?: string };
 
-// 下層ページの見出し（画像＋ページタイトル＋説明）。ContentPage・演奏依頼の見出しと同じ寸法にそろえる:
-// 幅は wide、画像は PC 6:1・スマホ 3:1、タイトルは 24px（PC 30px）、上下の余白は py-8（PC py-12 の上側）
-export default function PageHero({ image, alt, title, lead, children }: { image: Img; alt: string; title: string; lead?: string; children?: React.ReactNode }) {
+// 下層ページの共通の枠（画像バナー＋ページタイトル＋説明＋本文）。ContentPage と同じ見た目にそろえる
+// （2026-12-05 運営者の指示: 講師を探す・楽譜を探すのレイアウトを他のページと統一）:
+// - 幅は wide の白いカード 1 枚。画像は PC 6:1・スマホ 3:1
+// - 本文は中央寄せの max-w-3xl（ContentPage と同じ読みやすい幅）。検索・フォームなどの本文は children で受け取る
+export default function PageHero({ image, alt, title, lead, children, before }: { image: Img; alt: string; title: string; lead?: string; children?: React.ReactNode; before?: React.ReactNode }) {
   return (
-    <Container width="wide" className="pt-8 lg:pt-12">
-      <div className="overflow-hidden rounded-card border border-line bg-card">
+    <Container width="wide" className={before ? "pb-8 lg:pb-12" : "py-8 lg:py-12"}>
+      {/* パンくずなど、カードの上に置くもの */}
+      {before && <div className="mb-4">{before}</div>}
+      <article className="overflow-hidden rounded-card border border-line bg-card">
         {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
         <img
           src={withBasePath(image.src)}
@@ -19,12 +23,12 @@ export default function PageHero({ image, alt, title, lead, children }: { image:
           style={image.focus ? { objectPosition: image.focus } : undefined}
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
-        <div className="p-6 sm:p-8">
+        <div className="mx-auto max-w-3xl p-6 sm:p-10">
           <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-          {lead && <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{lead}</p>}
+          {lead && <p className="mt-4 text-sm leading-relaxed sm:text-base">{lead}</p>}
           {children}
         </div>
-      </div>
+      </article>
     </Container>
   );
 }

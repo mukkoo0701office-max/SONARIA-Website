@@ -45,3 +45,15 @@ export const communityHeader: SiteImage = { src: "/images/site/community-header.
 
 // 管理人の写真（管理人プロフィールのページだけで使う。CLAUDE.md: 個人を前面に出すのはプロフィールと法定表示のみ）
 export const curatorPortrait: SiteImage = { src: "/images/site/curator-portrait.jpg", width: 495, height: 400 };
+
+// 2026-12-05 運営者の指示「各ページに写真付きのバナーで色合いを出す」: 見出し画像が無かったページのバナー。
+// 装飾として使う（alt=""）。既存の写真の使い回し（人物の顔なし）。差し替えるときはここだけを書き換える
+export type BannerKey = "about" | "contact" | "apply" | "business" | "composers" | "teacherRegister";
+export const pageBanners: Record<BannerKey, SiteImage> = {
+  about: siteImages.home,
+  contact: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 40%" },
+  apply: { src: "/images/site/lesson-desk-music-stand.jpg", width: 1920, height: 640, focus: "30% 50%" },
+  business: siteImages.web,
+  composers: { src: "/images/site/home-card-scores.jpg", width: 800, height: 534, focus: "60% 50%" },
+  teacherRegister: { src: "/images/site/home-card-teachers.jpg", width: 890, height: 593, focus: "50% 50%" },
+};

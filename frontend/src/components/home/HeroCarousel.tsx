@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
-import { heroSlides, pagePaths, type PageKey } from "@/data/site";
+import { curatorPath, heroSlides, pagePaths, type PageKey } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 
@@ -22,7 +22,7 @@ const HOLD_AFTER_MANUAL_MS = 12000;
 const SWIPE_THRESHOLD_PX = 50;
 
 // スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「SONARIAについて」へ案内する
-const slideTarget = (key: PageKey) => (key === "home" ? pagePaths.about : pagePaths[key]);
+const slideTarget = (key: PageKey) => (key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
 
 export default function HeroCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import TeacherHowItWorks from "@/components/teachers/TeacherHowItWorks";
 import TeacherRegisterCta from "@/components/teachers/TeacherRegisterCta";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import TeacherCard from "@/components/teachers/TeacherCard";
 import TeacherSuggestInput from "@/components/teachers/TeacherSuggestInput";
 import Chip from "@/components/ui/Chip";
@@ -36,7 +37,8 @@ import {
 
 // 講師検索。仕様: docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md（承認済み B案）
 // 操作感は楽譜検索と同じ部品をそろえる。料金の項目・絞り込みは作らない。
-const PER_PAGE = 5;
+const PER_PAGE = 9; // 2026-12-05: 広告を 3 人ごとに入れるため 9 人（広告はページ内に 2 枠。ページ送りの隣には置かない）
+const AD_EVERY = 3; // 広告を入れる間隔（講師の人数）
 
 function toggle<T>(list: readonly T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -125,6 +127,10 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
   // 絞り込み（キーワード以外）で選んでいる数。スマホの折りたたみボタンに出す
   const activeCount = (filters.category !== "all" || filters.inst !== "all" ? 1 : 0) + (filters.pref !== "all" ? 1 : 0) + filters.formats.length + (filters.gender !== "any" ? 1 : 0) + filters.audiences.length;
 
+  // 結果の見出しへ移る（虫眼鏡ボタン・スマホの「結果を見る」）
+  const scrollToResults = () =>
+    requestAnimationFrame(() => document.getElementById("teacher-results")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+
   return (
     <div>
       {/* 見出し（h1）はページ側の PageHero が出す。講師登録の案内は検索のすぐ近くに置く（PR #24 §2） */}
@@ -143,7 +149,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
 
       {/* 検索欄（楽譜検索と同じ入力補完）。地域・楽器・形態・対象・性別は候補から選ぶと条件になり、それ以外はキーワードで絞る */}
       <div className="my-4">
-        <TeacherSuggestInput id="teacher-q" locale={locale} filters={filters} onChange={update} scoped={scoped} label={t.keyword} placeholder={t.keywordPlaceholder} />
+        <TeacherSuggestInput id="teacher-q" locale={locale} filters={filters} onChange={update} scoped={scoped} label={t.keyword} placeholder={t.keywordPlaceholder} onSubmit={scrollToResults} />
       </div>
 
       <button
@@ -222,7 +228,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           type="button"
           onClick={() => {
             setFiltersOpen(false);
-            requestAnimationFrame(() => document.getElementById("teacher-results")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+            scrollToResults();
           }}
           className="mt-2 w-full rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 lg:hidden"
         >
@@ -255,14 +261,13 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
       </div>
 
       <section aria-label={t.resultsLabel}>
-        {pageItems.map((teacher) => (
-          <TeacherCard
-            key={teacher.id}
-            teacher={teacher}
-            locale={locale}
-            t={t}
-            profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`}
-          />
+        {pageItems.map((teacher, i) => (
+          <Fragment key={teacher.id}>
+            <TeacherCard teacher={teacher} locale={locale} t={t} profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`} />
+            {/* 2026-12-05 運営者の指示: 講師 3 人ごとに広告 1 枠（「広告」と表記・高さを確保。最後の講師の後には置かない）。
+                並び順は広告と無関係（運営者による優先表示はしない） */}
+            {(i + 1) % AD_EVERY === 0 && i < pageItems.length - 1 && <AdSenseSlot unit="teachers-in-list" t={dict.library.adsense} />}
+          </Fragment>
         ))}
         {/* 2026-12-03: 0 件のときに「次に何をすればよいか」を示す（条件を緩める・管理人のレッスン） */}
         {teachers.length === 0 ? (

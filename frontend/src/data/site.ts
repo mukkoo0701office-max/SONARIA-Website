@@ -49,7 +49,7 @@ export const headerNav: readonly PageKey[] = [
   "bowing",
   "recording",
   "performance",
-  "profile",
+  // 2026-12-05 運営者の指示: 「管理人について」は「SONARIAについて」に統合（同じページで説明する）
   "about",
   "contact",
 ];
@@ -67,6 +67,9 @@ export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
   { key: "profile", image: "profile" },
 ];
 
+// 「管理人について」への導線は、統合先（SONARIAについて）の管理人のセクションへ
+export const curatorPath = `${pagePaths.about}#curator`;
+
 // フッターのサイト内リンク
 export const footerNav: readonly PageKey[] = [
   "scores",
@@ -77,7 +80,6 @@ export const footerNav: readonly PageKey[] = [
   "performance",
   "community",
   "about",
-  "profile",
 ];
 
 // SNS。url が null のものはリンクにしない（クリックしても移動しない）

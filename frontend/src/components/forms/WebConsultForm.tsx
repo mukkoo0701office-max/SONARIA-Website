@@ -277,9 +277,9 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
               {customization.length} / {webLimits.customization}
             </p>
           </div>
-          {/* 納期・予算・そのほか（任意）は折りたたむ */}
-          <details className="rounded-control border border-line bg-paper p-4 [&[open]>summary]:mb-4">
-            <summary className="cursor-pointer text-[14px] font-bold text-navy">{t.details.summary}</summary>
+          {/* 納期・予算・そのほか（任意）。2026-12-05 運営者の指示で折りたたまずに出す */}
+          <section aria-labelledby="wc-details-heading" className="rounded-control border border-line bg-paper p-4">
+            <h3 id="wc-details-heading" className="mb-4 text-[14px] font-bold text-navy">{t.details.summary}</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="min-w-0">
                 <label htmlFor="wc-deadline" className="text-[14px] font-bold">
@@ -314,7 +314,7 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
                 <textarea id="wc-message" rows={4} maxLength={webLimits.message} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.details.messagePlaceholder} className={`${inputClass} mt-2`} />
               </div>
             </div>
-          </details>
+          </section>
         </section>
 
         {/* 連絡先 */}

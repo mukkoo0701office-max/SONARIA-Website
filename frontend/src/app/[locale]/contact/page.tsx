@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { pageBanners } from "@/data/images";
 import ContactForm from "@/components/forms/ContactForm";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -22,17 +23,14 @@ export default async function ContactPage({ params }: Props) {
   const t = getDictionary(locale).contactForm;
 
   return (
-    <Container width="wide" className="py-8 lg:py-12">
-      <div className="rounded-card border border-line bg-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold sm:text-3xl">{t.pageTitle}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{t.pageLead}</p>
-      </div>
-      <section aria-labelledby="contact-heading" className="mt-6">
+    // 2026-12-05: 写真のバナー付きの共通の枠（PageHero）にそろえる
+    <PageHero image={pageBanners.contact} alt="" title={t.pageTitle} lead={t.pageLead}>
+      <section aria-labelledby="contact-heading" className="mt-8">
         <h2 id="contact-heading" className="mb-4 text-xl font-bold">
           {t.formHeading}
         </h2>
         <ContactForm locale={locale} />
       </section>
-    </Container>
+    </PageHero>
   );
 }

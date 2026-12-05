@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
 import PageHero from "@/components/layout/PageHero";
 import LessonBookingForm from "@/components/lessons/LessonBookingForm";
 import { getDictionary } from "@/data/dictionaries";
@@ -28,10 +27,11 @@ export default async function Page({ params }: Props) {
   const t = lessonCopy(locale).book;
   return (
     <>
-      <PageHero image={siteImages.lessons} alt={getDictionary(locale).images.alt.lessons} title={t.title} lead={t.lead} />
-      <Container className="pb-12 pt-6">
-        <LessonBookingForm locale={locale} />
-      </Container>
+      <PageHero image={siteImages.lessons} alt={getDictionary(locale).images.alt.lessons} title={t.title} lead={t.lead}>
+        <div className="mt-8">
+          <LessonBookingForm locale={locale} />
+        </div>
+      </PageHero>
     </>
   );
 }

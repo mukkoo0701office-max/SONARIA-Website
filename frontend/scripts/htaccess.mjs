@@ -13,6 +13,9 @@ export function buildHtaccess(published, { cookie = "sonaria_lang", fallback = "
     "<IfModule mod_rewrite.c>",
     "  RewriteEngine On",
     "",
+    "  # 0. 旧「管理人について」（/xx/profile/）は「SONARIAについて」に統合した（2026-12-05 運営者の指示）。恒久的な転送",
+    "  RewriteRule ^([a-z]{2})/profile/?$ /$1/about/#curator [R=301,L,NE]",
+    "",
     "  # 1. 本人が選んだ言語（Cookie）を最優先",
   ];
   for (const l of published) {

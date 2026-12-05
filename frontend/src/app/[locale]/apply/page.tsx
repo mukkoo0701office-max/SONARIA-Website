@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { pageBanners } from "@/data/images";
 import ServiceOrderForm from "@/components/orders/ServiceOrderForm";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -21,12 +22,10 @@ export default async function ApplyPage({ params }: Props) {
   const t = getDictionary(locale).orderForm;
 
   return (
-    <Container width="wide" className="py-8 lg:py-12">
-      <h1 className="text-2xl font-bold sm:text-3xl">{t.pageTitle}</h1>
-      <p className="mt-3 max-w-content text-sm leading-relaxed sm:text-base">{t.pageLead}</p>
-      <div className="mt-6">
+    <PageHero image={pageBanners.apply} alt="" title={t.pageTitle} lead={t.pageLead}>
+      <div className="mt-8">
         <ServiceOrderForm locale={locale} />
       </div>
-    </Container>
+    </PageHero>
   );
 }

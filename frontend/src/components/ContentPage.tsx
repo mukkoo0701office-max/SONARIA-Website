@@ -13,11 +13,13 @@ type Props = {
   children?: React.ReactNode; // ページ下部のボタン・リンク
   portrait?: { image: SiteImage; alt: string }; // 本文の最初に添える人物写真（管理人プロフィールだけ）
   after?: React.ReactNode; // 本文のセクションの後に続ける追加のセクション（ボタンより前）
+  // 本文のカードの下に出す申込フォーム（2026-12-05 運営者の指示: 体験レッスン・各サービスのフォームを畳まずに出す）
+  form?: { heading: string; node: React.ReactNode };
   banner?: { image: SiteImage; alt: string }; // 文字入りの見出し画像（切り抜かずに全体を出す。image より優先）
 };
 
 // サービス・紹介ページの共通レイアウト（見出しごとの段落・箇条書き）
-export default function ContentPage({ locale, copy, image, children, portrait, after, banner }: Props) {
+export default function ContentPage({ locale, copy, image, children, portrait, after, banner, form }: Props) {
   const dict = getDictionary(locale);
   const img = image ? siteImages[image] : null;
 
@@ -91,6 +93,14 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
           </Link>
         </div>
       </article>
+      {form && (
+        <section id="order" aria-labelledby="order-heading" className="mt-8 scroll-mt-24">
+          <h2 id="order-heading" className="mb-4 text-xl font-bold sm:text-2xl">
+            {form.heading}
+          </h2>
+          {form.node}
+        </section>
+      )}
     </Container>
   );
 }

@@ -7,6 +7,7 @@
 //   - 途中の条件（作曲家だけ、作曲家＋曲種だけ）でも検索できる
 //   - 候補は渡された収録作品（works）だけから作る（lib/scores/stages.ts）。作品は作品 ID で選ぶ
 // 入力欄が空のまま開くと、この端末での最近の検索と、収録作品の多い作曲家を出す（人気の数値は作らない）
+import SearchIconButton from "@/components/ui/SearchIconButton";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import type { WorkSummary } from "@/data/works";
@@ -302,6 +303,8 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             placeholder={chips.length ? "" : placeholder}
             className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
           />
+          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き） */}
+          <SearchIconButton label={t.suggestSubmit} onClick={submit} />
         </div>
         <span id={hintId} className="sr-only">
           {t.suggestHint}

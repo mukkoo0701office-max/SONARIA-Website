@@ -37,7 +37,9 @@ import { candidateDays, endsAfter, isPast, validCandidates, type Candidate, type
 import { submitOrder, withReceipt, type SubmitResult } from "@/lib/orders/submit";
 import { lessonLocales } from "@/data/lessonBooking";
 
-type Props = { locale: Locale };
+// fixedService: サービス紹介ページ（レッスン・運指運弓・録音）に埋め込むとき、そのサービスだけを開いた状態で出す（タブを出さない）。
+// 2026-12-05 運営者の指示「体験レッスン・その他の商品のフォームを畳まずに出しておく」
+type Props = { locale: Locale; fixedService?: ServiceId };
 type Step = "edit" | "confirm" | "done";
 type Errors = Partial<Record<"trial" | "plan" | "candidates" | "tracks" | "upload" | "name" | "email" | "consent", string>>;
 type PaymentMethod = "card" | "bank_transfer";
@@ -56,11 +58,11 @@ const optionOff = "border-muted bg-card hover:bg-subtle";
 
 // SONARIA 運営サービス（レッスン／運指・運弓付け／録音）の統合申込フォーム（Issue #13）。
 // 料金・受付条件は data/orders/config.ts、計算は lib/orders/*。送信先が未設定の間は「未接続」と明示する
-export default function ServiceOrderForm({ locale }: Props) {
+export default function ServiceOrderForm({ locale, fixedService }: Props) {
   const dict = getDictionary(locale);
   const t = dict.orderForm;
 
-  const [service, setService] = useState<ServiceId>("lesson");
+  const [service, setService] = useState<ServiceId>(fixedService ?? "lesson");
   const [step, setStep] = useState<Step>("edit");
   const [showErrors, setShowErrors] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -125,12 +127,12 @@ export default function ServiceOrderForm({ locale }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const s = q.get("service");
-    if (s && (services as readonly string[]).includes(s)) setService(s as ServiceId);
+    if (!fixedService && s && (services as readonly string[]).includes(s)) setService(s as ServiceId);
     const parts = q.getAll("part").filter(Boolean);
     const prefill = [q.get("composer"), q.get("title"), parts.length ? `(${parts.join(", ")})` : null].filter(Boolean).join(" ");
     if (prefill) setScore(prefill.slice(0, 200));
     setNow(new Date());
-  }, []);
+  }, [fixedService]);
 
   // 選んだサービスを URL に残す（共有・戻る操作のため。履歴は増やさない）
   function selectService(next: ServiceId) {
@@ -543,6 +545,7 @@ export default function ServiceOrderForm({ locale }: Props) {
     <form onSubmit={goReview} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
       {/* fieldset の既定 min-inline-size: min-content で横スクロール行がページ幅を広げないよう min-w-0 を付ける */}
       <div className="grid min-w-0 gap-6">
+        {!fixedService && (
         <div role="tablist" aria-label={t.tabsLabel} className="grid grid-cols-3 gap-1 rounded-card border border-line bg-card p-1">
           {services.map((s, i) => (
             <button
@@ -562,8 +565,9 @@ export default function ServiceOrderForm({ locale }: Props) {
             </button>
           ))}
         </div>
+        )}
 
-        <div id="order-panel" role="tabpanel" aria-labelledby={`tab-${service}`} className="grid min-w-0 gap-6 rounded-card border border-line bg-card p-5 sm:p-6">
+        <div id="order-panel" role={fixedService ? undefined : "tabpanel"} aria-labelledby={fixedService ? undefined : `tab-${service}`} className="grid min-w-0 gap-6 rounded-card border border-line bg-card p-5 sm:p-6">
           {service === "lesson" && (
             <>
               {/* 体験レッスンだけ（初めての方）。継続のレッスンは予約フォームへ */}
