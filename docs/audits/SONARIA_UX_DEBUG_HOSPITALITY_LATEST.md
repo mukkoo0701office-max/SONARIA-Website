@@ -1,3 +1,26 @@
+# 最新監査サマリー（2026-12-05 16:19 JST）
+
+**新規の問題なし（GitHub静的コード確認範囲）。新規0件／継続5件／解消0件。** 前回15:15のmain `3ceda6bbd33c7583609b3fc322034ae5a9477793` と最新mainをGitHub compareで照合し、**identical／追加0コミット／変更0ファイル**。監査ブランチの前回全文とblob SHAを取得して下記に保持。mainの`CLAUDE.md`、注文フォーム、講師検索、Web相談フォーム、テンプレート共通コード、Supabaseデプロイworkflow、Appleカレンダー仕様、Web相談決定記録を再取得し、各blob SHAは前回と一致した。
+
+## 重要度上位5件（根拠・再現計画・影響・Claude修正指示・改善文面）
+
+1. **ORDER-NEW-001｜高・継続／コード確認、障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:288-296`（blob `190303629b364fbe4292ca5081399b1e669735ed`）。根拠：`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)`に例外時finallyがない。再現計画：ステージングで通信断・Promise reject・連打を注入しbusy解除・入力保持を検証。影響：レッスン・録音等の申込再送不能。Claude指示：try/catch/finally、二重送信防止、入力保持、role=alert、通信断・タイムアウト回帰テスト。文面：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+2. **TEACH-NEW-001｜高・継続／コード確認、実画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:72-116`（blob `abff9d157e0dc212caa87f66f4cc4cde26f9fb13`）、`frontend/src/lib/teacherSuggest.ts`。根拠：候補用`scoped=filterTeachers(true)`は既存カテゴリ・楽器条件を保持し、候補選択後は条件が置換され得る。再現計画：弦カテゴリ指定→ピアノ候補→選択後結果件数と候補件数を比較。影響：0件誤表示による検索離脱。Claude指示：選択後条件をシミュレートして件数計算、カテゴリ・楽器・地域・性別の回帰テスト。文面：前「ピアノ 0件」（実際は存在し得る）→後「ピアノ ○件」（選択後実数）。
+3. **OPS-001｜最優先・継続／本番適用未検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml:77-84`（blob `369bea2bd51843dcb118fe12e1d9638121144d86`）。根拠：手動migration適用workflowはあるが本番migration履歴・Actions成功証跡は未照合。再現計画：本番migration一覧・deploy SHAを読み取り照合、ステージング管理操作。影響：未適用なら管理操作失敗。Claude指示：適用済／未適用／不明を証拠で区別、承認なく本番適用しない。文面：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+4. **WEB-001｜高・継続／コード確認、障害未再現**。対象：`frontend/src/components/forms/WebConsultForm.tsx:137-145`（blob `60f09de680c7f54f9c66c8ecf60d2a1183bd40a3`）。根拠：`await submitContact(payload())`の例外時に`setSubmitting(false)`が実行されない。再現計画：通信断・reject・タイムアウト。影響：Web制作相談の送信中固定。Claude指示：try/catch/finally、入力保持、二重送信防止、エラー表示と回帰テスト。文面：前「送信中…」固定→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+5. **TPL-001｜高・継続／コード確認、送信キャンセル未再現**。対象：`templates/core/template.js:199-205,353-378,749`（blob `42bd1eb396d3c77219240036944b56efbdeafd39`）。根拠：mailto起動だけで`showDone`→`onDone`に進みカートを空にする。再現計画：注文→メール作成→送信キャンセル→カート確認。影響：未送信注文消失。Claude指示：メール起動と受付確定を分離、カート保持、コピー・再試行、キャンセル回帰テスト。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。送信するまでは注文内容を保持します。」
+
+## 横断確認・継続監視
+
+- **スマホ／PC・UI・アクセシビリティ**：`CLAUDE.md`の白地ゴールド文字2.80:1、入力枠1.32:1は仕様上の不適合。該当実画面、タップ領域、フォーカス、スクリーンリーダー、日英文字あふれ、共通ウィジェット・モーダルの実機検証は未実施。
+- **管理・予約・セキュリティ**：ふりがな保存例外（UX-007）、講師承認、部分一致認証の総当たり対策、削除導線、操作数、エラー表示は上位外の継続監視。本番権限・セキュリティ試験なし。
+- **料金・納期・通貨・通知・メール・添付**：Web制作プラン`plan`・`customItems`の本番関数反映（WEB-002）は`docs/decisions/0007-web-consult-20261204.md`にdeploy必須と明記。本番適用未確認。円/USD、国内銀行振込、納期、通知、添付撤廃は継続監視。
+- **Appleカレンダー**：`docs/lessons/APPLE_CALENDAR.md`のCalDAV同期規定を確認。Secrets登録・本番同期未確認。
+- **インフラ・広告**：`CLAUDE.md`では現行配信先はさくら。Cloudflare Pages/R2への移行・AdSense本番配信は未検証。
+- **検証限界**：公開・プレビュー画面の実操作、スマホ/PC実機、ビルド・E2E、本番Supabase/Stripe/メール/Apple Calendar、Actionsログは未実施。「新規の問題なし」は正常動作の保証ではない。監査Markdown以外は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-05 15:15 JST）
 
 **新規の問題なし（GitHub静的コード確認範囲）。新規0件／継続5件／解消0件。** 前回14:23のmain `3ceda6bbd33c7583609b3fc322034ae5a9477793` と今回のmainをGitHub compareで照合し、**identical／追加0コミット／変更0ファイル**。監査ブランチの前回全文・SHAを取得し、以下に履歴と上位外の未解決課題も保持した。mainの`CLAUDE.md`、注文フォーム、講師検索、Web相談フォーム、テンプレート共通コード、Supabaseデプロイworkflow、Appleカレンダー仕様、Web相談決定記録を再取得。関連コードblob SHAは前回記録と一致。
