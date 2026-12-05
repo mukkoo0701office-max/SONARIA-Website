@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T12:02:46+00:00",
+ "generatedAt": "2026-12-05T12:25:00+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -31406,6 +31406,5287 @@
        "originalSha256": "e8f35b05079dc3036a0abdd76c1510d5f82cd7de30b1ee943da859a24b5f1fa8",
        "pages": 6,
        "bytes": 432656
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-10",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第10番 変ホ長調《ハープ》",
+    "en": "String Quartet No. 10 in E-flat major “Harp”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "74"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1809",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #4764）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/4764"
+    },
+    {
+     "label": "IMSLP（ファイル #182354）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182354"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-4764",
+     "label": {
+      "ja": "旧ベートーヴェン全集の総譜（Dover 復刻）",
+      "en": "Score: Beethovens Werke (Dover reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "4764",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/4764",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Breitkopf & Härtel, Beethovens Werke Serie 6 の Dover 社による復刻（ファイル名とページ上部の表記による）",
+       "IMSLP ファイル番号: #4764",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/beethoven-string-quartet-10/Beethoven_String-Quartet-No10-Op74_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No10-Op74_Score.pdf",
+       "filename": "Beethoven_String-Quartet-No10-Op74_Score.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-10/score-p1.jpg",
+        "width": 600,
+        "height": 845
+       },
+       "sha256": "36d9ef66e15123479d8b5908d5f6146efa1e64fbcfce787b19d2492e902c91e9",
+       "originalSha256": "1be1e198ca0eef666ae3d1ebb97401eb7b273e91161b0dc18f551b62b9cf65c2",
+       "pages": 24,
+       "bytes": 6399791
+      }
+     ]
+    },
+    {
+     "id": "imslp-182354",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182354",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182354",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182354, #182355, #182356, #182357",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-10/Beethoven_String-Quartet-No10-Op74_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No10-Op74_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No10-Op74_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-10/violin1-p1.jpg",
+        "width": 468,
+        "height": 600
+       },
+       "sha256": "8657d8715f554eddf7a8fd7ba74f243ec30882515930abb209eb09be489f6ca6",
+       "originalSha256": "9551f804ec68f640daa39dce3d15ecec0be6788029a4eaa58431da278a4721d8",
+       "pages": 9,
+       "bytes": 533206
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-10/Beethoven_String-Quartet-No10-Op74_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No10-Op74_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No10-Op74_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-10/violin2-p1.jpg",
+        "width": 468,
+        "height": 600
+       },
+       "sha256": "8bf16e34bdd7d869cd0e3af7d6962c66685e166824dc0918f34d7ca806b3702d",
+       "originalSha256": "8880602329f1ef90b9ec44b2926d668b8fb226e50c82b7165c4dc2a25389759c",
+       "pages": 9,
+       "bytes": 469219
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-10/Beethoven_String-Quartet-No10-Op74_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No10-Op74_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No10-Op74_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-10/viola-p1.jpg",
+        "width": 468,
+        "height": 600
+       },
+       "sha256": "7fe15b26f18901c187ddf38eaa2db69219763b564bb607d72353fd4541488bcd",
+       "originalSha256": "a8f4861c42d6cc3496411862efddbbb76f5fcf4756c0e3d404c8bf61e2bf2a41",
+       "pages": 9,
+       "bytes": 469842
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-10/Beethoven_String-Quartet-No10-Op74_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No10-Op74_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No10-Op74_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-10/cello-p1.jpg",
+        "width": 468,
+        "height": 600
+       },
+       "sha256": "62433e999d6413f7ff47ca25f6c8a2f4abeae0acc7cafa86ae02f2426f8bb5c2",
+       "originalSha256": "d314b5d4fe0d880c4f1ff181b98341ecea7c7ed307cb89e900d72b1118d1ee68",
+       "pages": 7,
+       "bytes": 406694
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-11",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第11番 ヘ短調《セリオーソ》",
+    "en": "String Quartet No. 11 in F minor “Serioso”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "95"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ短調",
+    "en": "F minor"
+   },
+   "composed": "1810",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #973811）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/973811"
+    },
+    {
+     "label": "IMSLP（ファイル #880951）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/880951"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-973811",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Beethovens Werke (Serie 6)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "973811",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/973811",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
+       "IMSLP ファイル番号: #973811",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/beethoven-string-quartet-11/Beethoven_String-Quartet-No11-Op95_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No11-Op95_Score.pdf",
+       "filename": "Beethoven_String-Quartet-No11-Op95_Score.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-11/score-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "e7cd2d63fed867cb99ff756278a65ebb88e034edb705479fa3b4134c14f95bc0",
+       "originalSha256": "a52368fd395b1f5ae56406203217b176d92baad7a920f64bc8c6e318b97039ba",
+       "pages": 22,
+       "bytes": 2511503
+      }
+     ]
+    },
+    {
+     "id": "imslp-880951",
+     "label": {
+      "ja": "Peters 版のパート譜",
+      "en": "Parts: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "880951",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/880951",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Edition Peters（ページ下部の表記による）",
+       "IMSLP ファイル番号: #880951, #880952, #881377, #881378",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-11/Beethoven_String-Quartet-No11-Op95_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No11-Op95_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No11-Op95_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-11/violin1-p1.jpg",
+        "width": 600,
+        "height": 806
+       },
+       "sha256": "7613e2d9d9b7d92a5d966e7e836b8350ffe5d569f01217277fa7cbc911167c3b",
+       "originalSha256": "16557a4c93c9ca4c4efb1b468a6739d2c2b2a662b0084f05c99b6809af664f96",
+       "pages": 8,
+       "bytes": 1197593
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-11/Beethoven_String-Quartet-No11-Op95_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No11-Op95_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No11-Op95_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-11/violin2-p1.jpg",
+        "width": 600,
+        "height": 806
+       },
+       "sha256": "d8b2f0e3b8030e323de49bde71273603b79e993e41a4953f6bb9242c00ffd529",
+       "originalSha256": "0e17bbf33dbf920db6ce446bf23ac0b03292fdd787fc4a444b94cc40afd49df0",
+       "pages": 9,
+       "bytes": 1123127
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-11/Beethoven_String-Quartet-No11-Op95_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No11-Op95_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No11-Op95_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-11/viola-p1.jpg",
+        "width": 600,
+        "height": 819
+       },
+       "sha256": "8a624b2e4aa673fda8a6d0d9760ed6a517b64c859d60aab4a0f216a578de4809",
+       "originalSha256": "72ce110167d35980186dbce2461a1c8e9ff191d877ac36eacd072dd81b06dd23",
+       "pages": 8,
+       "bytes": 1129075
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-11/Beethoven_String-Quartet-No11-Op95_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No11-Op95_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No11-Op95_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-11/cello-p1.jpg",
+        "width": 600,
+        "height": 796
+       },
+       "sha256": "4a41d21242edfd6c1287f15828f96de0a5b6eb7007976892c23621f21eb7926d",
+       "originalSha256": "34639c57db490ae3f77b9d864458bba50703c33c16f91384e367060fd713aaf8",
+       "pages": 8,
+       "bytes": 1077263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-12",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第12番 変ホ長調",
+    "en": "String Quartet No. 12 in E-flat major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "127"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1825",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #973812）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/973812"
+    },
+    {
+     "label": "IMSLP（ファイル #182350）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182350"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-973812",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Beethovens Werke (Serie 6)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "973812",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/973812",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
+       "IMSLP ファイル番号: #973812",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/beethoven-string-quartet-12/Beethoven_String-Quartet-No12-Op127_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No12-Op127_Score.pdf",
+       "filename": "Beethoven_String-Quartet-No12-Op127_Score.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-12/score-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "6bd5b75b3f7048f25c5c69b64410f2a8f6ee122570b3800c7b7922e982d51320",
+       "originalSha256": "ded11d1cda53953d41eb5098603b7776026c8a6513106050701f0acecb11ca8d",
+       "pages": 32,
+       "bytes": 3918909
+      }
+     ]
+    },
+    {
+     "id": "imslp-182350",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182350",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182350",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182350, #182351, #182352, #182353",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-12/Beethoven_String-Quartet-No12-Op127_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No12-Op127_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No12-Op127_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-12/violin1-p1.jpg",
+        "width": 476,
+        "height": 600
+       },
+       "sha256": "2514399fa3918636bff506743aedf08d5d5d8c96865829f7b5950d47581d525d",
+       "originalSha256": "d702dca632e0cafa0d71b3c799322312333757c4944387e66b4f9542d4668d40",
+       "pages": 14,
+       "bytes": 848169
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-12/Beethoven_String-Quartet-No12-Op127_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No12-Op127_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No12-Op127_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-12/violin2-p1.jpg",
+        "width": 476,
+        "height": 600
+       },
+       "sha256": "8654b678f0e4f85ec494bd37be2ae0dea30277e2f8667ef276b7e49d0d223d2d",
+       "originalSha256": "08c037e2a1efbc920c3de63d901cb068bd3e7fd589985c988558bb15802c8107",
+       "pages": 12,
+       "bytes": 644170
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-12/Beethoven_String-Quartet-No12-Op127_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No12-Op127_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No12-Op127_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-12/viola-p1.jpg",
+        "width": 476,
+        "height": 600
+       },
+       "sha256": "1c43ce111180e5633ee2a1266353ea373b391e7e1a0a338276a4bf158fa41465",
+       "originalSha256": "3ab013b1b6b32b21d9cb064a4972aa0450d10df97ce945931cb3a2f2a4376e0b",
+       "pages": 11,
+       "bytes": 593411
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-12/Beethoven_String-Quartet-No12-Op127_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No12-Op127_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No12-Op127_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-12/cello-p1.jpg",
+        "width": 476,
+        "height": 600
+       },
+       "sha256": "75d50470821a14577c9c4cc0f584771bbc63343b24e6038082e1f6736bb765dc",
+       "originalSha256": "aac20d5b67566d54a0b87f27b6b62582c2e759e6909531863a9b36cc692f1b6e",
+       "pages": 11,
+       "bytes": 605112
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-13",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第13番 変ロ長調",
+    "en": "String Quartet No. 13 in B-flat major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "130"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1825–26",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #973813）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/973813"
+    },
+    {
+     "label": "IMSLP（ファイル #182309）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182309"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-973813",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Beethovens Werke (Serie 6)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "973813",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/973813",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
+       "IMSLP ファイル番号: #973813",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/beethoven-string-quartet-13/Beethoven_String-Quartet-No13-Op130_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No13-Op130_Score.pdf",
+       "filename": "Beethoven_String-Quartet-No13-Op130_Score.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-13/score-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "2daca04ccc4d343da39135014e6136c36b63ac1435fe65873422261f7b07bf0e",
+       "originalSha256": "9506ee027e3c9656d04bba0eec2f439e992d168a4097d6430e4b61c198d681a1",
+       "pages": 40,
+       "bytes": 4562264
+      }
+     ]
+    },
+    {
+     "id": "imslp-182309",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182309",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182309",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182309, #182310, #182311, #182312",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-13/Beethoven_String-Quartet-No13-Op130_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No13-Op130_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No13-Op130_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-13/violin1-p1.jpg",
+        "width": 458,
+        "height": 600
+       },
+       "sha256": "ffea921a75c7d0496d7a75022469ec9e0585a9acedc5a7801165d219bebe154c",
+       "originalSha256": "fa87badd127a22fd51b6cf13527a1cf63b08047ab4bde08e41f731d623871037",
+       "pages": 12,
+       "bytes": 822607
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-13/Beethoven_String-Quartet-No13-Op130_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No13-Op130_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No13-Op130_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-13/violin2-p1.jpg",
+        "width": 458,
+        "height": 600
+       },
+       "sha256": "8fd30029b688df31e84c0b36fb113228c4bffa84f917f015e69278d0bdb41914",
+       "originalSha256": "150cb23e806b97fb90830a810d4f9306916b3ea1bbc993ffc72d446b14434043",
+       "pages": 11,
+       "bytes": 610078
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-13/Beethoven_String-Quartet-No13-Op130_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No13-Op130_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No13-Op130_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-13/viola-p1.jpg",
+        "width": 458,
+        "height": 600
+       },
+       "sha256": "464bd8aea4d1103e7cf4b277b6e8ff54c409aaf4a38f763bdc3cd2a6b506daf8",
+       "originalSha256": "6c3121a778c25a0932a2ac58a1468fc0a4aead59d2a2f13cd0473a8f77eaf347",
+       "pages": 11,
+       "bytes": 629368
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-13/Beethoven_String-Quartet-No13-Op130_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No13-Op130_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No13-Op130_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-13/cello-p1.jpg",
+        "width": 458,
+        "height": 600
+       },
+       "sha256": "69d79dc7aac3c0f6f9d2a45b456d038cf37f3a433db4a1cd6bc5dceacba3eba1",
+       "originalSha256": "9d4280fb56fb3a34c16cb90cd0abbcd17fc48bdf75aaa6452834d1644cf4ea35",
+       "pages": 9,
+       "bytes": 581228
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-14",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第14番 嬰ハ短調",
+    "en": "String Quartet No. 14 in C-sharp minor"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "131"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "嬰ハ短調",
+    "en": "C-sharp minor"
+   },
+   "composed": "1826",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #182346）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182346"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-182346",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182346",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182346",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182346, #182347, #182348, #182349",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-14/Beethoven_String-Quartet-No14-Op131_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No14-Op131_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No14-Op131_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-14/violin1-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "05b6f020b6e3449662f6c38d791bff3fba5f3c4fe80cc503e4ec8645f0e441c3",
+       "originalSha256": "d47f4e8f1da1ef5173bd9fddfa9c2db67e4a2c2dff2eae1b48671ef4d49a8209",
+       "pages": 15,
+       "bytes": 900378
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-14/Beethoven_String-Quartet-No14-Op131_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No14-Op131_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No14-Op131_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-14/violin2-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "8c98b0492c2b9adab62a9d6015eaf4c6a0f6b13406a84280059e766a03f0afe0",
+       "originalSha256": "e2fa915a09f87cc1f1ad45e0e1bffd52b93f0c93569710ba2eb320f104f43bb2",
+       "pages": 13,
+       "bytes": 724054
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-14/Beethoven_String-Quartet-No14-Op131_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No14-Op131_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No14-Op131_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-14/viola-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "66afade672cdb576e147983976df067f388d5aa1a66bab8d8eb1fb91922cf9c8",
+       "originalSha256": "4efd4b7484626330a4eaa944a9ac43ed686678593acb46c1f3ed93bca9819b60",
+       "pages": 13,
+       "bytes": 715278
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-14/Beethoven_String-Quartet-No14-Op131_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No14-Op131_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No14-Op131_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-14/cello-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "089b5b9ec922348768a250bbda210d0f52e67051ccce78934009dffd53f11e30",
+       "originalSha256": "960d9bdede8ca9645f6768f2358db579cc087c2cbff96e7b5be88d06e2b92ac8",
+       "pages": 13,
+       "bytes": 689809
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-15",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第15番 イ短調",
+    "en": "String Quartet No. 15 in A minor"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "132"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "composed": "1825",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #973815）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/973815"
+    },
+    {
+     "label": "IMSLP（ファイル #182305）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182305"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-973815",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集の総譜",
+      "en": "Score: Breitkopf & Härtel, Beethovens Werke (Serie 6)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "973815",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/973815",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
+       "IMSLP ファイル番号: #973815",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/beethoven-string-quartet-15/Beethoven_String-Quartet-No15-Op132_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No15-Op132_Score.pdf",
+       "filename": "Beethoven_String-Quartet-No15-Op132_Score.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-15/score-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "29a0937bdd60d5fedbfa44702156e9a3078d0241918a522ff166df0d4b8f2272",
+       "originalSha256": "6e99db4a2162e7945a46adb6915254bf13fea80a0c5bbdfd1101b6fe3271d199",
+       "pages": 48,
+       "bytes": 5854554
+      }
+     ]
+    },
+    {
+     "id": "imslp-182305",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182305",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182305",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182305, #182306, #182307, #182308",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-15/Beethoven_String-Quartet-No15-Op132_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No15-Op132_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No15-Op132_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-15/violin1-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "35e61bff395c62e5be1ff793c791c4bd32b2254cc361b8c16fb91d804047cd8b",
+       "originalSha256": "be78a61f46c8896c3bedbba89ff06c6b9a1688483d335b6f65421ecaea10213b",
+       "pages": 11,
+       "bytes": 712594
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-15/Beethoven_String-Quartet-No15-Op132_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No15-Op132_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No15-Op132_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-15/violin2-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "cfe0b5163f5e4f117d3cd1e808007c7958d39227382af7520ec8cac2209d1a15",
+       "originalSha256": "03304c8d0e203ce5ad9ec92642bb22a03bde7d7293543375b78ee237f3605ccd",
+       "pages": 11,
+       "bytes": 642228
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-15/Beethoven_String-Quartet-No15-Op132_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No15-Op132_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No15-Op132_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-15/viola-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "c71196b58ea3ea4f824e78b6204b40c28cc30b655678ed47d858bf64f14a731d",
+       "originalSha256": "fc51db2ed692119e1331f71a4d11caf97e6eb9d9a2ca399ebf8e011524f02259",
+       "pages": 11,
+       "bytes": 617929
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-15/Beethoven_String-Quartet-No15-Op132_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No15-Op132_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No15-Op132_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-15/cello-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "db8670f82709788b72d011bcc84ac14e03a2ec083402178f0be141d88ad89055",
+       "originalSha256": "686e8c09ed04a415afd9d3beace67e6fc9070c443b2ceca3067493cfc0769b36",
+       "pages": 11,
+       "bytes": 599464
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-string-quartet-16",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "弦楽四重奏曲第16番 ヘ長調",
+    "en": "String Quartet No. 16 in F major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "135"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1826",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #182232）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/182232"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-182232",
+     "label": {
+      "ja": "パート譜（1860年頃の版・Sibley 音楽図書館所蔵）",
+      "en": "Parts (c.1860 edition, Sibley Music Library)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "182232",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/182232",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 出版元は未確認（Sibley 音楽図書館の請求記号 M452 B41 … 1860z による。運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #182232, #182233, #182234, #182235",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/beethoven-string-quartet-16/Beethoven_String-Quartet-No16-Op135_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No16-Op135_Violin1.pdf",
+       "filename": "Beethoven_String-Quartet-No16-Op135_Violin1.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-16/violin1-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "a7adec0b62ffef6317c3eddd6f2419560a3425298c5bc8e1a3ffeb40e216f0d4",
+       "originalSha256": "e09eb7cb272b7fdf3a21601dab33b78b8916c454c43fa1549206e20737980768",
+       "pages": 7,
+       "bytes": 436462
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/beethoven-string-quartet-16/Beethoven_String-Quartet-No16-Op135_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No16-Op135_Violin2.pdf",
+       "filename": "Beethoven_String-Quartet-No16-Op135_Violin2.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-16/violin2-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "e02397b86a9f593f10cf2e90805ab102e7249e720751c9d16c3c496db65fdee6",
+       "originalSha256": "be79b0c0658ab005397b90c9fcd58705111345feffcf07ace52b4b00bbe44429",
+       "pages": 8,
+       "bytes": 435858
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/beethoven-string-quartet-16/Beethoven_String-Quartet-No16-Op135_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No16-Op135_Viola.pdf",
+       "filename": "Beethoven_String-Quartet-No16-Op135_Viola.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-16/viola-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "d639dc28271588224dcae3b681e27b43c30445c5ac1df4f73edf8f51fb70cfe8",
+       "originalSha256": "17ad330d2207261e622bcf8a0c4668a0f5c0cce2d785e7aef37cd57579fb5b2f",
+       "pages": 7,
+       "bytes": 354057
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-string-quartet-16/Beethoven_String-Quartet-No16-Op135_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_String-Quartet-No16-Op135_Cello.pdf",
+       "filename": "Beethoven_String-Quartet-No16-Op135_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-string-quartet-16/cello-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "218e45b2f2c91aedc3776ef346a6aa0180f63f7235b79e2731162785f032d683",
+       "originalSha256": "98133e407e7fa1af8f017c51698edeb7847465d85e19c93b1752a8820a176420",
+       "pages": 7,
+       "bytes": 350377
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-cello-sonata-1",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "チェロ・ソナタ第1番 ヘ長調",
+    "en": "Cello Sonata No. 1 in F major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "5-1"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1796",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #52411）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/52411"
+    },
+    {
+     "label": "IMSLP（ファイル #57995）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/57995"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-52411",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集（ピアノ譜とチェロ譜）",
+      "en": "Breitkopf & Härtel, Beethovens Werke (Serie 13)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "52411",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/52411",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 13（ページの表記による）",
+       "IMSLP ファイル番号: #52411",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-cello-sonata-1/Beethoven_Cello-Sonata-No1-Op5-1_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No1-Op5-1_Piano.pdf",
+       "filename": "Beethoven_Cello-Sonata-No1-Op5-1_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-1/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "cf8f334814a92e746a6152da33a848017caa66d44e4c5baa734add452f3ab0e6",
+       "originalSha256": "cf83eacfb4f4040634c6de0b70d383a07784e9fd766e7aaa947869f55210f21c",
+       "pages": 38,
+       "bytes": 4867018
+      }
+     ]
+    },
+    {
+     "id": "imslp-57995",
+     "label": {
+      "ja": "チェロ譜（出版元は IMSLP の記載で確認）",
+      "en": "Cello part (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57995",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57995",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #57995",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-cello-sonata-1/Beethoven_Cello-Sonata-No1-Op5-1_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No1-Op5-1_Cello.pdf",
+       "filename": "Beethoven_Cello-Sonata-No1-Op5-1_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-1/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "c745d9887e8462f7ca3c7fdd42c6603b347e963b956b3701dfa87e87d1e9c9be",
+       "originalSha256": "79b642a609e9660bfda65413f0ed510fb31a37d59304b36ded520e82a3b95340",
+       "pages": 10,
+       "bytes": 2320529
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-cello-sonata-2",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "チェロ・ソナタ第2番 ト短調",
+    "en": "Cello Sonata No. 2 in G minor"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "5-2"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト短調",
+    "en": "G minor"
+   },
+   "composed": "1796",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #52412）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/52412"
+    },
+    {
+     "label": "IMSLP（ファイル #58115）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/58115"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-52412",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集（ピアノ譜とチェロ譜）",
+      "en": "Breitkopf & Härtel, Beethovens Werke (Serie 13)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "52412",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/52412",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 13（ページの表記による）",
+       "IMSLP ファイル番号: #52412",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-cello-sonata-2/Beethoven_Cello-Sonata-No2-Op5-2_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No2-Op5-2_Piano.pdf",
+       "filename": "Beethoven_Cello-Sonata-No2-Op5-2_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-2/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "564c09707444a27336d6ca90c254cb38e7bd197590983f9bcc75b8d5101a20e2",
+       "originalSha256": "183b1534ffb2f6bd97051347984fca824de2b8bf3c42853fbf41f9e1a1b7cdd8",
+       "pages": 34,
+       "bytes": 4826010
+      }
+     ]
+    },
+    {
+     "id": "imslp-58115",
+     "label": {
+      "ja": "チェロ譜（出版元は IMSLP の記載で確認）",
+      "en": "Cello part (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "58115",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/58115",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #58115",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-cello-sonata-2/Beethoven_Cello-Sonata-No2-Op5-2_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No2-Op5-2_Cello.pdf",
+       "filename": "Beethoven_Cello-Sonata-No2-Op5-2_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-2/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "488ffb635b372e5864ec48ccbfaa7a56c7b6f6e878a9b019f958f1d7358c8cb1",
+       "originalSha256": "3e490633c56a9aa45cc011fa532876a7a3e81fb354761a5e67ea203509682703",
+       "pages": 10,
+       "bytes": 2688204
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-cello-sonata-3",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "チェロ・ソナタ第3番 イ長調",
+    "en": "Cello Sonata No. 3 in A major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "69"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1807–08",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #52413）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/52413"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-52413",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集（ピアノ譜とチェロ譜）",
+      "en": "Breitkopf & Härtel, Beethovens Werke (Serie 13)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "52413",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/52413",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 13（ページの表記による）",
+       "IMSLP ファイル番号: #52413, #314760",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-cello-sonata-3/Beethoven_Cello-Sonata-No3-Op69_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No3-Op69_Piano.pdf",
+       "filename": "Beethoven_Cello-Sonata-No3-Op69_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-3/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "8067a3d8218f435fcd4f3d9214793b147904f8b4f8f340033e2298e3c0541ec8",
+       "originalSha256": "662239b9bc92ca3b31faef4a6ae5ee303a25ae3db47f341e185dcea3cb95a7f7",
+       "pages": 34,
+       "bytes": 4850887
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-cello-sonata-3/Beethoven_Cello-Sonata-No3-Op69_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No3-Op69_Cello.pdf",
+       "filename": "Beethoven_Cello-Sonata-No3-Op69_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-3/cello-p1.jpg",
+        "width": 600,
+        "height": 755
+       },
+       "sha256": "01cba46839884a6a775bc7e67bd3875a62c3d9215e2fae84231f88ecdea16569",
+       "originalSha256": "2a5b1bbe104a5c1db4d024b138ce143c087a2d3d49f4fa6f81185b267f45ac89",
+       "pages": 10,
+       "bytes": 1255854
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-cello-sonata-4",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "チェロ・ソナタ第4番 ハ長調",
+    "en": "Cello Sonata No. 4 in C major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "102-1"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1815",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #52414）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/52414"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-52414",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集（ピアノ譜とチェロ譜）",
+      "en": "Breitkopf & Härtel, Beethovens Werke (Serie 13)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "52414",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/52414",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 13（ページの表記による）",
+       "IMSLP ファイル番号: #52414, #314761",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-cello-sonata-4/Beethoven_Cello-Sonata-No4-Op102-1_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No4-Op102-1_Piano.pdf",
+       "filename": "Beethoven_Cello-Sonata-No4-Op102-1_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-4/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "b494ec2728f77f0813d99993be39f3ebbe452f16ca5cb4c2fb0590451848f18b",
+       "originalSha256": "7a7764cde6f7607dae15a2a8b363b9d3798b8b0ee9adaeb60376a7daf97b6c55",
+       "pages": 18,
+       "bytes": 2727650
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-cello-sonata-4/Beethoven_Cello-Sonata-No4-Op102-1_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No4-Op102-1_Cello.pdf",
+       "filename": "Beethoven_Cello-Sonata-No4-Op102-1_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-4/cello-p1.jpg",
+        "width": 600,
+        "height": 755
+       },
+       "sha256": "9cb72c48a94d9b5fdc5eeaa548942dd12f3ff51f3073a8de1da0c48072eb98a3",
+       "originalSha256": "f9ce47954fd0e2dc33665949280e6bae60c2c04a2cad801c35e8faeeeb7cac9d",
+       "pages": 6,
+       "bytes": 828139
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-cello-sonata-5",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "チェロ・ソナタ第5番 ニ長調",
+    "en": "Cello Sonata No. 5 in D major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "102-2"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1815",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #51978）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/51978"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-51978",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧ベートーヴェン全集（ピアノ譜とチェロ譜）",
+      "en": "Breitkopf & Härtel, Beethovens Werke (Serie 13)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "51978",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/51978",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 13（ページの表記による）",
+       "IMSLP ファイル番号: #51978, #314762",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-cello-sonata-5/Beethoven_Cello-Sonata-No5-Op102-2_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No5-Op102-2_Piano.pdf",
+       "filename": "Beethoven_Cello-Sonata-No5-Op102-2_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-5/piano-p1.jpg",
+        "width": 600,
+        "height": 782
+       },
+       "sha256": "8f70a533cde2b846df08ead08f48dc2206dc660461c737862c2bc516037561cd",
+       "originalSha256": "8cd49124cb95e804380f4514027bfa5adb7ea42632645821d3381f73f0752937",
+       "pages": 16,
+       "bytes": 6015076
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/beethoven-cello-sonata-5/Beethoven_Cello-Sonata-No5-Op102-2_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Cello-Sonata-No5-Op102-2_Cello.pdf",
+       "filename": "Beethoven_Cello-Sonata-No5-Op102-2_Cello.pdf",
+       "preview": {
+        "file": "/scores/beethoven-cello-sonata-5/cello-p1.jpg",
+        "width": 600,
+        "height": 755
+       },
+       "sha256": "01f8a8ea7051825a2256c5cfd7f4b50b77ef89991a0153ec7925c485483d091f",
+       "originalSha256": "cc1fc6b3a0c142cfbbf06cc82d75a53998008c0c901213180fef02b1ece92511",
+       "pages": 8,
+       "bytes": 901536
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k6",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ハ長調 K.6",
+    "en": "Violin Sonata in C major, K. 6"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "6"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1762–64",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #57710）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/57710"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-57710",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57710",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57710",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #57710, #57711",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k6/Mozart_Violin-Sonata-K6_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K6_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K6_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k6/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "8a9e23cd42273eff57de8ed9fab3e7b45851ea1e971867403449de1d118d7736",
+       "originalSha256": "4586bdf4990bc151ee9815fcd1b348f96672fb2fcbfce04f08f41e012dce7422",
+       "pages": 13,
+       "bytes": 2043891
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k6/Mozart_Violin-Sonata-K6_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K6_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K6_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k6/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ab38101b3d60dfd5d1a29e52992dba8152cd10282a8779b1f382326c4d8fd138",
+       "originalSha256": "d138158342e21077f78c41678ad49fd7991951303762cd3c1f170277d4f5a5d5",
+       "pages": 6,
+       "bytes": 956223
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k7",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ニ長調 K.7",
+    "en": "Violin Sonata in D major, K. 7"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "7"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1763–64",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #57712）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/57712"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-57712",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57712",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57712",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #57712, #57713",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k7/Mozart_Violin-Sonata-K7_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K7_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K7_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k7/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "927b1c1aeff2ec6a6b160bcbe915f0ebd987ed1c8d7f661effa991c976367d9c",
+       "originalSha256": "0e18cb073ae3e09544be5d221bc67753549368f87d03efbeca24e14d299157a2",
+       "pages": 8,
+       "bytes": 1151463
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k7/Mozart_Violin-Sonata-K7_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K7_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K7_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k7/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "daad2e8b49e496961d68de6d62a2428ce2ba00b7c986f2386d96068eb3239d9b",
+       "originalSha256": "34daf103086667ad0f12c85fcf13ee48d337eb106db718b5b2fddddb59276576",
+       "pages": 2,
+       "bytes": 279732
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k8",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ロ長調 K.8",
+    "en": "Violin Sonata in B-flat major, K. 8"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "8"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1763–64",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #57714）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/57714"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-57714",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57714",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57714",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #57714, #57715",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k8/Mozart_Violin-Sonata-K8_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K8_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K8_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k8/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "fff71f55dfb35d457a0a0a6488dcb16b1a53220f8676688fcf3bba950e362660",
+       "originalSha256": "ac8cdd9ab118bd451052ed3e9f608cf552f350dd5e2079d0f525945129098ae3",
+       "pages": 6,
+       "bytes": 953383
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k8/Mozart_Violin-Sonata-K8_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K8_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K8_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k8/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "318b5491a358f8bbab5ad3a8fe8afbdb9cc1d8600918042963394a9a4ba623b6",
+       "originalSha256": "dae1ad9f553200c087b431579df36532f9f99e23a4bb12169cfee11f2be0a093",
+       "pages": 2,
+       "bytes": 260659
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k9",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ト長調 K.9",
+    "en": "Violin Sonata in G major, K. 9"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "9"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1764",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #57716）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/57716"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-57716",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57716",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57716",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #57716, #57717",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k9/Mozart_Violin-Sonata-K9_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K9_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K9_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k9/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ad6775e25ee491ac90d8be6aab473ef75585ef91d98aee6a98f33e3afff8305d",
+       "originalSha256": "9e3be885d94dbc72bd789cc3d5c4f268304d374e116eaffd9a58a470c692cdcb",
+       "pages": 8,
+       "bytes": 1195420
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k9/Mozart_Violin-Sonata-K9_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K9_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K9_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k9/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "78e54cb66f8a851de160c45c22c826cd4ad8dcb0be8deb90018531d35b743532",
+       "originalSha256": "4946e93683a7bf11816384c9acfcaa562d4b9d9df1aec557362e160c95b9abd0",
+       "pages": 2,
+       "bytes": 354259
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k26",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ホ長調 K.26",
+    "en": "Violin Sonata in E-flat major, K. 26"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "26"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62265）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62265"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62265",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62265",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62265",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62265, #62266",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k26/Mozart_Violin-Sonata-K26_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K26_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K26_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k26/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "d926a03fd7256a21643709add94392fc842965d4b1cc5d33d47c77b37eb434a6",
+       "originalSha256": "7f0ce88089b4a2e8cfce98edaae65a0cb92831fd4e22a6d60568a4380b405014",
+       "pages": 6,
+       "bytes": 886986
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k26/Mozart_Violin-Sonata-K26_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K26_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K26_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k26/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "b040c58ef31c14207f1dacf8b8f295423c9eedb97095d9ea0aa6552f6a215f63",
+       "originalSha256": "b10f0ec8f27768efd0e5018b4706f79019d6393e578e57a813fa8566a12ed379",
+       "pages": 2,
+       "bytes": 267560
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k27",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ト長調 K.27",
+    "en": "Violin Sonata in G major, K. 27"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "27"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62267）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62267"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62267",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62267",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62267",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62267, #62268",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k27/Mozart_Violin-Sonata-K27_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K27_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K27_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k27/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "6394d3d9c6ab6e191910530a72d32b7de08585f8c5efd9a7cf5d257d2c6ab76c",
+       "originalSha256": "85480557b788d4e41874c97f2e32b13ee15ef42ec3687444b1ba7c0338a46df2",
+       "pages": 6,
+       "bytes": 778549
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k27/Mozart_Violin-Sonata-K27_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K27_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K27_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k27/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "1120a1683607f93860742aa1d6f45bd5ec6a8c66661ec91f523dbdb724b3a666",
+       "originalSha256": "4f48b03543c8ec226b8775d3ad9cd0130c52be71b0f7fc35cb74b243b35616c4",
+       "pages": 2,
+       "bytes": 232933
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k28",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ハ長調 K.28",
+    "en": "Violin Sonata in C major, K. 28"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "28"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62269）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62269"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62269",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62269",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62269",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62269, #62270",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k28/Mozart_Violin-Sonata-K28_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K28_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K28_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k28/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "a6a4a3da739ce4cd50cc4538c9b0b99257991215a3eccba5ebf94b027573b4ff",
+       "originalSha256": "0ccbd3f6f9487d54f9193d658026f3ab524db33b2942b64edbbf0c636430f7a1",
+       "pages": 6,
+       "bytes": 838940
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k28/Mozart_Violin-Sonata-K28_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K28_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K28_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k28/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "5cc595424d1e3e944e3c0a5c3ac7c404e075f6457ed7e891511e9e74786cf340",
+       "originalSha256": "a0fda90db38503ee9f46a09cb3ee3fed137f6c22b85f507490d26e7a0b41b23f",
+       "pages": 2,
+       "bytes": 245905
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k29",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ニ長調 K.29",
+    "en": "Violin Sonata in D major, K. 29"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "29"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62271）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62271"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62271",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62271",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62271",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62271, #62272",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k29/Mozart_Violin-Sonata-K29_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K29_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K29_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k29/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "9f6b3dcaff69718804b3eeb41cc5e0399e818e907d363fdf1864bec4d49168c0",
+       "originalSha256": "f2534ceec21ddc6e0bd66c00bba0f1e19b95f980bff3af4f664abbe150233f72",
+       "pages": 4,
+       "bytes": 565389
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k29/Mozart_Violin-Sonata-K29_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K29_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K29_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k29/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "2514c3431671d1ecb1805eeb8104947c67d5a2050f6cc3ff092a0d4f449accb1",
+       "originalSha256": "f464a1053947b4928087d658a8ccdbd114eba1e33c04cac79fe8372bc4b82f2d",
+       "pages": 2,
+       "bytes": 227576
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k30",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ヘ長調 K.30",
+    "en": "Violin Sonata in F major, K. 30"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "30"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62273）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62273"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62273",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62273",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62273",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62273, #62274",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k30/Mozart_Violin-Sonata-K30_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K30_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K30_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k30/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "89f22214d5e5db0756276dc3ddf58c11b20e5aee4b05f495607cda1509633443",
+       "originalSha256": "0eb5f0d68b2f42ffa6331492542777d7e0d1e631cfca81f68563e8793d529f6a",
+       "pages": 6,
+       "bytes": 769198
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k30/Mozart_Violin-Sonata-K30_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K30_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K30_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k30/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "b70a415d77548c63591b8e644a116a8ccdc4a292fe5e56c251524065a634329a",
+       "originalSha256": "a0425ad06734c1f24c2bf992d54dd63602603072eb0cede30257fa0fb1e9f6e9",
+       "pages": 2,
+       "bytes": 206053
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k31",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ロ長調 K.31",
+    "en": "Violin Sonata in B-flat major, K. 31"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "31"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1766",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #62275）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/62275"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-62275",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "62275",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/62275",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #62275, #62276",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k31/Mozart_Violin-Sonata-K31_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K31_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K31_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k31/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "3463af9de72e39348bf4e4cef41ae06d642a97680e15ea8f09125872f8f1530e",
+       "originalSha256": "cfc44b218968eb84866fd2d7d4d66fe5558df1bfa5365d2c56f16c8d93be4c94",
+       "pages": 8,
+       "bytes": 964259
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k31/Mozart_Violin-Sonata-K31_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K31_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K31_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k31/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "67562065d484d9d4ff48bfeab332e9da7c4b85cb4679fe9247cbc1956d0e288b",
+       "originalSha256": "ca462c69027f6a6d798160e32c1907028e9ffa3fffbae2328465d7d483328e96",
+       "pages": 2,
+       "bytes": 279153
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k296",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ハ長調 K.296",
+    "en": "Violin Sonata in C major, K. 296"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "296"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63018）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63018"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63018",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63018",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63018",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63018, #63019",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k296/Mozart_Violin-Sonata-K296_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K296_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K296_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k296/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "7822fe53f39ed76616dab737d7969d880751cdf31e04d6c2866fa4ab6b1689be",
+       "originalSha256": "86ea67d816c2a54954a3f121a6898ba20ceabcf68d046bec29c71881a4bc48a3",
+       "pages": 18,
+       "bytes": 2947094
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k296/Mozart_Violin-Sonata-K296_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K296_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K296_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k296/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "d5332a8076c89560cb2720404ae37611730bc2361d787c64f82a94f7979298bc",
+       "originalSha256": "4629cb4c622d141965f00d89c0b592f99403cc7824a6b424966b8e1a1cd08b13",
+       "pages": 6,
+       "bytes": 1181511
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k301",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ト長調 K.301",
+    "en": "Violin Sonata in G major, K. 301"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "301"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63022）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63022"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63022",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63022",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63022",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63022, #63023",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k301/Mozart_Violin-Sonata-K301_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K301_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K301_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k301/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ec5bdd52ead128844247cd4ab891290ea460c8d764166fc8b88663ce5789cd5f",
+       "originalSha256": "9725325a989aef5f5447ee6de95fedd28bfa2fdd5160dcf339f340ded459b632",
+       "pages": 14,
+       "bytes": 1990002
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k301/Mozart_Violin-Sonata-K301_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K301_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K301_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k301/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "6b97b3515cdd449817e098eb6812d91ad107913394f63cf2e5357237d53748a6",
+       "originalSha256": "35f9ac310956101db2ded6464ebcf302026080e40260bbf955d6d1b6b4bfc913",
+       "pages": 4,
+       "bytes": 598234
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k302",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ホ長調 K.302",
+    "en": "Violin Sonata in E-flat major, K. 302"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "302"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63025）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63025"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63025",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63025",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63025",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63025, #63026",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k302/Mozart_Violin-Sonata-K302_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K302_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K302_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k302/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ae05922a3494494473e47ca315d516e8205a9057185fe7ab54ea0da3d21e4812",
+       "originalSha256": "2fd1fb57ebe006a9fe0ee239332627944ecc1b430a6657cffb7f9d11592585e8",
+       "pages": 12,
+       "bytes": 1788509
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k302/Mozart_Violin-Sonata-K302_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K302_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K302_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k302/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "52f6155c3b459d3896e4d31cf4fdee28e11ab3fcaf68a89493511300951bb73e",
+       "originalSha256": "a990c434584dcfb5b9fb08ad3957e2ebcebd8063c2b5c184ef925e00eb6ddd55",
+       "pages": 3,
+       "bytes": 471493
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k303",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ハ長調 K.303",
+    "en": "Violin Sonata in C major, K. 303"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "303"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63027）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63027"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63027",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63027",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63027",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63027, #63028",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k303/Mozart_Violin-Sonata-K303_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K303_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K303_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k303/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "b791f6e33905dd367b851a7d4d165ab6826b0487a7e3eaac1cce257c37161f49",
+       "originalSha256": "cc28e428a870caf73bc410075362800b5879680069f423c3a6cc07dd5b7ccfc2",
+       "pages": 10,
+       "bytes": 1495331
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k303/Mozart_Violin-Sonata-K303_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K303_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K303_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k303/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "d58c11a19b34bdf313430bd28065b7e0d1228829f829735262612872d6e0ef39",
+       "originalSha256": "3183d42ee96529328f95b1be4b0fe48e2570dee78ba58350718d1fb3e6d94809",
+       "pages": 3,
+       "bytes": 444916
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k304",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ホ短調 K.304",
+    "en": "Violin Sonata in E minor, K. 304"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "304"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63029）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63029"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63029",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63029",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63029",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63029, #63030",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k304/Mozart_Violin-Sonata-K304_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K304_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K304_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k304/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "9038d64217b0de2c5f0d5e19d909caf0bcb834f2e28c915b1557941be396481d",
+       "originalSha256": "13ea1992d198e171c4d1c2cf1a44d91002119923fa20cc5b5807acccbbcb5880",
+       "pages": 10,
+       "bytes": 1570668
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k304/Mozart_Violin-Sonata-K304_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K304_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K304_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k304/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "715c1a7268c3812058fcea8650bca035a1a2714cfbfb5c4322b5a22aaa0ce721",
+       "originalSha256": "46ed30b4b350b57432cac5b963320226d2541a5dff304453bc26919770532350",
+       "pages": 4,
+       "bytes": 499700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k305",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ イ長調 K.305",
+    "en": "Violin Sonata in A major, K. 305"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "305"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63047）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63047"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63047",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63047",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63047",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63047, #63048",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k305/Mozart_Violin-Sonata-K305_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K305_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K305_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k305/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "0b0a2faf084461fd54d5a1563ee4e06a27af1f6eb8f5728ab12c4d1f3df7bd33",
+       "originalSha256": "544f1877cd474af82f761ebbc883177ed7fd5eaf865a71e6cda0a9a02698bfd0",
+       "pages": 12,
+       "bytes": 1867006
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k305/Mozart_Violin-Sonata-K305_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K305_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K305_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k305/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ea4bb3f98ede704142f3d08b8d12cf5e9e2e009726a68c6493df4cf0496a6ecd",
+       "originalSha256": "b37e1908714c90c7381e6ef3ec70ab3ce2b21fef5f69291ff45c2b9ca237d675",
+       "pages": 4,
+       "bytes": 556545
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k306",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ニ長調 K.306",
+    "en": "Violin Sonata in D major, K. 306"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "306"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1778",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63052）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63052"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63052",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63052",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63052",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63052, #63053",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k306/Mozart_Violin-Sonata-K306_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K306_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K306_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k306/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "1bf80ed831b6a631688f0c1301a9431ef3dc8c43e69e78ed627f84ec4f5ae072",
+       "originalSha256": "3c62f46b2a4f182cc2e2d622ccf1e89678e3c040481d5c867a40028a8c8a46fd",
+       "pages": 22,
+       "bytes": 3453493
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k306/Mozart_Violin-Sonata-K306_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K306_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K306_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k306/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "99739cea8be9444295c2c950dfb8be4dd92e37c8811aef0ea20375bf9f513447",
+       "originalSha256": "b87277663b91d42378054c301211d89fd9859c47b972f587b750e9a6d4410af3",
+       "pages": 8,
+       "bytes": 1152825
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k376",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ヘ長調 K.376",
+    "en": "Violin Sonata in F major, K. 376"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "376"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1781",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63056）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63056"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63056",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63056",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63056",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63056, #63057",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k376/Mozart_Violin-Sonata-K376_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K376_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K376_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k376/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "453270a46eed4df6741a227627c9d748e19172a98a4148bf4244a04f4ffdc98a",
+       "originalSha256": "f99e3deb5840a2c94deec87e74252bb7ec3344f33add1fa3ac5e2ba5bb5d10cd",
+       "pages": 16,
+       "bytes": 2422380
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k376/Mozart_Violin-Sonata-K376_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K376_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K376_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k376/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ef35ad4699c327c0b6c548a7989d2612f4985020e96d11b69e95250bb77ea8d4",
+       "originalSha256": "4264f64e3a3e1fdcf07f0cff4988ecbc368c9c420e9662e2507fb069a3bbdc62",
+       "pages": 4,
+       "bytes": 637930
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k377",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ヘ長調 K.377",
+    "en": "Violin Sonata in F major, K. 377"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "377"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1781",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63059）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63059"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63059",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63059",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63059",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63059, #63060",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k377/Mozart_Violin-Sonata-K377_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K377_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K377_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k377/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "eee53ee8a12ca85712d5c12aca1d6d7eb74ddf6c77aa7e8fc1179c5c68422750",
+       "originalSha256": "89038d9b9dd4b07ef653242ef4bba0b76ff89c95c26318ec6a36928e6f2ae560",
+       "pages": 16,
+       "bytes": 2410303
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k377/Mozart_Violin-Sonata-K377_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K377_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K377_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k377/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "f629c4325f42058a69b893303a3f03bef01821e15ec21ead22c63f97cfb30f60",
+       "originalSha256": "c742c7960c33fc88ca6402fd73c41e7b648d3ee971b06f69bb17622488717f00",
+       "pages": 6,
+       "bytes": 726117
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k378",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ロ長調 K.378",
+    "en": "Violin Sonata in B-flat major, K. 378"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "378"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1779–81",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63061）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63061"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63061",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63061",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63061",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63061, #63062",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k378/Mozart_Violin-Sonata-K378_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K378_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K378_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k378/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ef16a89d42c6647d73ec3b3cd2732c9379b5150ed700e51d13576e4de310a558",
+       "originalSha256": "0cc41d5fa5722730a5ad81706b3869b35727a011c6ee0412d3739f4370e5d360",
+       "pages": 20,
+       "bytes": 2999202
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k378/Mozart_Violin-Sonata-K378_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K378_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K378_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k378/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "f0f416c9a5d0306adbe840b3e4c063933c66bbba7e430f539e3fec0843f003eb",
+       "originalSha256": "690af9a20a1db6db3f2a8d212f9f305d8f254d8929bdc7e1713260cf8cf5058a",
+       "pages": 6,
+       "bytes": 852702
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k379",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ト長調 K.379",
+    "en": "Violin Sonata in G major, K. 379"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "379"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1781",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63091）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63091"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63091",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63091",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63091",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63091, #63092",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k379/Mozart_Violin-Sonata-K379_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K379_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K379_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k379/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "36a371db4cd0a50a7c022264bdd67782ef2c84b75ef7d1c1cd8c6103db07bc8c",
+       "originalSha256": "f3d82ce631485cd4990734269f136702108287c087d99a827fd21e00c7fc2ea8",
+       "pages": 12,
+       "bytes": 1856385
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k379/Mozart_Violin-Sonata-K379_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K379_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K379_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k379/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ae2a3c8713f4e8e739e44799fdafb175e3cc81e61b163000a9d35b0dd4ce7cc5",
+       "originalSha256": "33c03d1c1b8f3afd4255815b6edf1d98fea76e4d6c280c6e4fb2b8c73633a6db",
+       "pages": 4,
+       "bytes": 477280
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k380",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ホ長調 K.380",
+    "en": "Violin Sonata in E-flat major, K. 380"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "380"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1781",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63098）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63098"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63098",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63098",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63098",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63098, #63099",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k380/Mozart_Violin-Sonata-K380_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K380_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K380_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k380/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "e08f4ae3622350db5960b033f6f08fbf4d57a72f82d35c99e97f4d673440716a",
+       "originalSha256": "41b0e4d4e54e75d487564671688e1f32c4471906bf2d238827bdad6edfcb47f6",
+       "pages": 18,
+       "bytes": 2877516
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k380/Mozart_Violin-Sonata-K380_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K380_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K380_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k380/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "c27641e7bf5cbe0ff6dc2189608e8b6c902e17dde375fa606b22e6b731c2b35b",
+       "originalSha256": "a7b234f491025c0df18864b7f24db33a0396cedd3a96e0ef3821c4c65d6f78d5",
+       "pages": 6,
+       "bytes": 782635
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k454",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ロ長調 K.454",
+    "en": "Violin Sonata in B-flat major, K. 454"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "454"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1784",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63113）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63113"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63113",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63113",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63113",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63113, #63114",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k454/Mozart_Violin-Sonata-K454_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K454_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K454_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k454/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "3703ee6fce765e715c7d68c030b9577368c22bd67e9e7d2cd22cccd54380f114",
+       "originalSha256": "078438f540c7ffc39e6f2caad672c3aa594b3a3625cbdb116c2ff56ecb7230da",
+       "pages": 22,
+       "bytes": 3178744
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k454/Mozart_Violin-Sonata-K454_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K454_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K454_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k454/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "3b62893b41c7967b6066fd87fa1dcedbf7af6fd476fba9d3687419f8d879db0b",
+       "originalSha256": "96d2fdd70f3d78482dc642f768729f38cbe488ba018253eac48812b261d54740",
+       "pages": 8,
+       "bytes": 1151579
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k481",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ 変ホ長調 K.481",
+    "en": "Violin Sonata in E-flat major, K. 481"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "481"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "composed": "1785",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63115）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63115"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63115",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63115",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63115",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63115, #63116",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k481/Mozart_Violin-Sonata-K481_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K481_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K481_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k481/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ce2ae6aceb5a796836ec4f48c26ec07a898503ac48022506f4e4fef82e95c9a2",
+       "originalSha256": "adb84fb4c5401f0d7a7cd5f4df353376c7ad28e2c839cc797308e3c4fa42c780",
+       "pages": 20,
+       "bytes": 3008386
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k481/Mozart_Violin-Sonata-K481_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K481_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K481_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k481/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "d78098111f30a4488df45d8676932e9dc4d8bbb62fe4473a4c53e1d727e6aa07",
+       "originalSha256": "88097a291885abd28433dbb47135d6fe0c622bc70f88aa4d8e1c02c962dbb6c2",
+       "pages": 6,
+       "bytes": 798576
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k526",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ イ長調 K.526",
+    "en": "Violin Sonata in A major, K. 526"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "526"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1787",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63117）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63117"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63117",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63117",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63117",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63117, #63118",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k526/Mozart_Violin-Sonata-K526_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K526_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K526_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k526/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "5ab7419f28b2a4dae57289b3d02d9e0078c0d08b4e56f2ceadb17d0bf5a732d3",
+       "originalSha256": "990113d6db60f606402f7e743846993f3ed823ecc962a45739bbc46663117aaa",
+       "pages": 24,
+       "bytes": 3676803
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k526/Mozart_Violin-Sonata-K526_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K526_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K526_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k526/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "7952adfc1586d173ebb00cebda2113af6aea2076c84efeb73406fca70db11938",
+       "originalSha256": "a33a531ab0d2de05e0a217749ae0d3219b40df9e831d5609d2b2680a8db736c6",
+       "pages": 8,
+       "bytes": 1112476
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-violin-sonata-k547",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ヘ長調 K.547",
+    "en": "Violin Sonata in F major, K. 547"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "547"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1788",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #63119）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/63119"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-63119",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集（ピアノ譜とヴァイオリン譜）",
+      "en": "Breitkopf & Härtel, Mozarts Werke (Serie 18)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "63119",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/63119",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Leipzig: Breitkopf & Härtel, Mozarts Werke Serie 18（ページの表記による）",
+       "IMSLP ファイル番号: #63119, #63120",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-violin-sonata-k547/Mozart_Violin-Sonata-K547_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K547_Piano.pdf",
+       "filename": "Mozart_Violin-Sonata-K547_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k547/piano-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "bd1cb5441035e97e645bfec064036d3979a318071119b22fa739d39b03a20d60",
+       "originalSha256": "f65dd4f3849f68b9ab6862ea6410d9dfc24e61a970a78bfc1e113888aafd6161",
+       "pages": 14,
+       "bytes": 2122916
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/mozart-violin-sonata-k547/Mozart_Violin-Sonata-K547_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Violin-Sonata-K547_Violin.pdf",
+       "filename": "Mozart_Violin-Sonata-K547_Violin.pdf",
+       "preview": {
+        "file": "/scores/mozart-violin-sonata-k547/violin-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "fe93b4713ff881e7cd3a60a00bd6e55afe5aad1d2528f878c588fb97f175cbc3",
+       "originalSha256": "9aa33b0fbe41a2fdadd76b166fa2c9e7890cca8d05259712dff27c0d12f283c7",
+       "pages": 4,
+       "bytes": 551228
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-string-quartet-1",
+   "composerId": "brahms",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ハ短調",
+    "en": "String Quartet No. 1 in C minor"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "51-1"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "composed": "1873",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #478622）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/478622"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-478622",
+     "label": {
+      "ja": "Simrock 版のパート譜",
+      "en": "Parts: N. Simrock edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "478622",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/478622",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Berlin: N. Simrock（表紙の表記による）",
+       "IMSLP ファイル番号: #478622, #478623, #478624, #478625",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/brahms-string-quartet-1/Brahms_String-Quartet-No1-Op51-1_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No1-Op51-1_Violin1.pdf",
+       "filename": "Brahms_String-Quartet-No1-Op51-1_Violin1.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "7ecde83aad29b8ba47e116820c3574d881343b291f3532dc9e6a882fa790c5be",
+       "originalSha256": "16d2efdb3bf3421ca51d825719b705d9e5feb9ee1e1b9664691b5d631b217ca1",
+       "pages": 14,
+       "bytes": 1011774
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/brahms-string-quartet-1/Brahms_String-Quartet-No1-Op51-1_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No1-Op51-1_Violin2.pdf",
+       "filename": "Brahms_String-Quartet-No1-Op51-1_Violin2.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "026b602bbd3a321cd6678c5ddb195543c9a9818f7fac7c20336b4dd4a6efaab2",
+       "originalSha256": "0ffa4db99e731caab189e137df6578dfbd07bf9a614968d64eb2d2efc7d68842",
+       "pages": 10,
+       "bytes": 721429
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/brahms-string-quartet-1/Brahms_String-Quartet-No1-Op51-1_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No1-Op51-1_Viola.pdf",
+       "filename": "Brahms_String-Quartet-No1-Op51-1_Viola.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "80f7726dc68df433b042157c3eccd2b1dabc721d1fb2c52800bb11af0c7e7e86",
+       "originalSha256": "f66d574c276b1679591b0bff60a1c80b3ef7e6da890d7231710d1b17aaefa0ac",
+       "pages": 10,
+       "bytes": 695347
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-string-quartet-1/Brahms_String-Quartet-No1-Op51-1_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No1-Op51-1_Cello.pdf",
+       "filename": "Brahms_String-Quartet-No1-Op51-1_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "d3e4366e9c6b04cf7e355293e999b4ccdce93da046d5d7e8d99ab59f74a4c04b",
+       "originalSha256": "dfbba49ba6d7dfc038fda974e5a0b81b969388e86def9e5e22b125e052b7f95b",
+       "pages": 10,
+       "bytes": 586379
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-string-quartet-2",
+   "composerId": "brahms",
+   "title": {
+    "ja": "弦楽四重奏曲第2番 イ短調",
+    "en": "String Quartet No. 2 in A minor"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "51-2"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "composed": "1873",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #248965）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/248965"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-248965",
+     "label": {
+      "ja": "Simrock 版のパート譜",
+      "en": "Parts: N. Simrock edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "248965",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/248965",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: Berlin: N. Simrock（表紙の表記による）",
+       "IMSLP ファイル番号: #248965, #248966, #248967, #248968",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/brahms-string-quartet-2/Brahms_String-Quartet-No2-Op51-2_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No2-Op51-2_Violin1.pdf",
+       "filename": "Brahms_String-Quartet-No2-Op51-2_Violin1.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 807
+       },
+       "sha256": "92d9acab4b9d7f19373ba6a0e2e167a8a7574588509bdd166b9fc7b930af495b",
+       "originalSha256": "858ced6d784f350e4162d81be7840a93d5bec3f2d028796cdbbf2e61e9fd7483",
+       "pages": 13,
+       "bytes": 1516229
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/brahms-string-quartet-2/Brahms_String-Quartet-No2-Op51-2_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No2-Op51-2_Violin2.pdf",
+       "filename": "Brahms_String-Quartet-No2-Op51-2_Violin2.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 807
+       },
+       "sha256": "402d435add87148f573e072f653098a71a8b2df020f19e6bf12c0e0aae3780a8",
+       "originalSha256": "06f30f69427739140e5e3fe23a1e94ea1f13d792f58d30446655af0962a5d0d5",
+       "pages": 11,
+       "bytes": 1145600
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/brahms-string-quartet-2/Brahms_String-Quartet-No2-Op51-2_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No2-Op51-2_Viola.pdf",
+       "filename": "Brahms_String-Quartet-No2-Op51-2_Viola.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-2/viola-p1.jpg",
+        "width": 600,
+        "height": 807
+       },
+       "sha256": "e738fcf0a95e029202005ddc59b97f4f194e315f02ede74b68dd04aaebca0433",
+       "originalSha256": "133f85b383604136b9276770ec8392de7652b3eccc9646dc5577785b2c7a538e",
+       "pages": 11,
+       "bytes": 1155921
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-string-quartet-2/Brahms_String-Quartet-No2-Op51-2_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No2-Op51-2_Cello.pdf",
+       "filename": "Brahms_String-Quartet-No2-Op51-2_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 807
+       },
+       "sha256": "ed4bdcbbe0b76fbada5366808e89c881488e06857bce569d9749a538b097b08b",
+       "originalSha256": "51bb869653cb3d94e766fb067ff4951b3b2ac62344a5de7024b2c7712539034c",
+       "pages": 11,
+       "bytes": 1001682
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-string-quartet-3",
+   "composerId": "brahms",
+   "title": {
+    "ja": "弦楽四重奏曲第3番 変ロ長調",
+    "en": "String Quartet No. 3 in B-flat major"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "67"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "composed": "1875",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #94385）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/94385"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-94385",
+     "label": {
+      "ja": "パート譜（出版元は IMSLP の記載で確認）",
+      "en": "Parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "94385",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/94385",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #94385, #94386, #94387, #94388",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/brahms-string-quartet-3/Brahms_String-Quartet-No3-Op67_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No3-Op67_Violin1.pdf",
+       "filename": "Brahms_String-Quartet-No3-Op67_Violin1.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-3/violin1-p1.jpg",
+        "width": 600,
+        "height": 764
+       },
+       "sha256": "81d17adf31b859fcfbaae61789b0edb218fc1c0659147136942f2baf3de4d286",
+       "originalSha256": "8876c65c79910598cce12cf8bfe85d20eb93a613e2432cd5918d589aa94c25ed",
+       "pages": 11,
+       "bytes": 1004157
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/brahms-string-quartet-3/Brahms_String-Quartet-No3-Op67_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No3-Op67_Violin2.pdf",
+       "filename": "Brahms_String-Quartet-No3-Op67_Violin2.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-3/violin2-p1.jpg",
+        "width": 600,
+        "height": 764
+       },
+       "sha256": "13eba2dff7af22c7727730cea9a94e44c6c2d159cf0afdf85a19cdfc29c05ae3",
+       "originalSha256": "63972062318b5726a32f384dd7231b11443f20e5059a45672b4bb0d3868344bf",
+       "pages": 10,
+       "bytes": 927187
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/brahms-string-quartet-3/Brahms_String-Quartet-No3-Op67_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No3-Op67_Viola.pdf",
+       "filename": "Brahms_String-Quartet-No3-Op67_Viola.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-3/viola-p1.jpg",
+        "width": 600,
+        "height": 764
+       },
+       "sha256": "dc6086d54f74fbd07ef7e9410f20e87785c79fe82ec75145d3e5072318eb645e",
+       "originalSha256": "7cf12dcfb3c9d45cd84f4d4be3f35f750cea67be97f1af2051e498abc1c73ff9",
+       "pages": 10,
+       "bytes": 930433
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-string-quartet-3/Brahms_String-Quartet-No3-Op67_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quartet-No3-Op67_Cello.pdf",
+       "filename": "Brahms_String-Quartet-No3-Op67_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quartet-3/cello-p1.jpg",
+        "width": 600,
+        "height": 764
+       },
+       "sha256": "6fba36c8488ad25942869dfdffe01e2cfc1d92cb3dd87a769f13b174466c9c83",
+       "originalSha256": "c8e2469cb1e45b397310fa3a315f9282cd11c52d8c78d4284dd768058e4d3c29",
+       "pages": 9,
+       "bytes": 817115
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gade-novelletten-op53",
+   "composerId": "gade",
+   "title": {
+    "ja": "ノヴェレッテ（弦楽合奏のための）第1番 Op.53",
+    "en": "Novelletten No. 1 for String Orchestra"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "53"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #721612）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/721612"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-721612",
+     "label": {
+      "ja": "総譜とパート譜（出版元は IMSLP の記載で確認）",
+      "en": "Score and parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "721612",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/721612",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #721612, #721613, #721614, #721615, #721616, #721617, #721618",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Score.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Score.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/score-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "32297f22aaefc8ed7972a44e40c955d26ea452b5f745920803dda5e4089f735c",
+       "originalSha256": "f929548276b9bc6284f8fe06bb9e0c6c1038a4b948a2ef712682df13546c06ba",
+       "pages": 27,
+       "bytes": 5448865
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin1.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin1.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/violin1-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "e85e257c652149a5e563f3ced80a2d9b02b3b0a101b1d97896f4fcd5819477dd",
+       "originalSha256": "7951c489cf037dba834cb827b2305a83c5ef38485560a40faf0ad0d6d4d2846d",
+       "pages": 8,
+       "bytes": 1157902
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin2.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Violin2.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/violin2-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "366e066dcb6b45dee1df5dd6cd99579e9b2d67345e579b37c15ee051da90636a",
+       "originalSha256": "0cad23fd96c88782442887f58f9b65a2e92f066e04b8d52c87896259686ff040",
+       "pages": 7,
+       "bytes": 1195557
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Viola.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Viola.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/viola-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "955fede28a06b3ad19f4d21259287fd807279ea1e3cd666a5525ce81759a8b41",
+       "originalSha256": "0411c2ecb28803b202ba9bb0e7ad9bfc392201bdf6d5c190067b42f403d2f251",
+       "pages": 7,
+       "bytes": 1187951
+      },
+      {
+       "id": "cello1",
+       "part": "cello",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-I.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-I.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/cello1-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "476c706af0843533f0e729df3885370da95710fdb3d116121b5b05e70b194336",
+       "originalSha256": "483d518a2436694362114e8114f5fa4fa533f8d9b52a7fe318f2149e9919043a",
+       "pages": 8,
+       "bytes": 1229419,
+       "label": {
+        "ja": "I",
+        "en": "I"
+       }
+      },
+      {
+       "id": "cello2",
+       "part": "cello",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-II.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Cello-II.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/cello2-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "c2f9bb5761607fb83412e907f59ddad65d3e51b5b7d5cd5ed30799b30724279d",
+       "originalSha256": "edd8f94e3333ba7764e53e434600692f9f74256118869d3c5da54dd87510e922",
+       "pages": 6,
+       "bytes": 960118,
+       "label": {
+        "ja": "II",
+        "en": "II"
+       }
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/gade-novelletten-op53/Gade_Novelletten-No1-for-String-Orchestra-Op53_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No1-for-String-Orchestra-Op53_Bass.pdf",
+       "filename": "Gade_Novelletten-No1-for-String-Orchestra-Op53_Bass.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op53/bass-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "ed32c3bfadd59989f3af2a585da74e4c0eba258a94eac06da7b2868c40c7d109",
+       "originalSha256": "e2af94ecfdab7186235cac35ce76e91e86fa711e82e1fed45ab5062deb2c24b2",
+       "pages": 4,
+       "bytes": 581400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gade-novelletten-op58",
+   "composerId": "gade",
+   "title": {
+    "ja": "ノヴェレッテ（弦楽合奏のための）第2番 ホ長調 Op.58",
+    "en": "Novelletten No. 2 in E major for String Orchestra"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "58"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ホ長調",
+    "en": "E major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #721643）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/721643"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-721643",
+     "label": {
+      "ja": "総譜とパート譜（出版元は IMSLP の記載で確認）",
+      "en": "Score and parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "721643",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/721643",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #721643, #721645, #721646, #721647, #721648, #721649, #721650, #721651",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Score.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Score.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/score-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "3df72cc12ce46a72daca02540518af8eef4318151b1bddf84f052c2271493904",
+       "originalSha256": "4a305f82ff58271c2a1931d2d0cc198b894eb8bd12c033d3fb18c3c410bd2b6d",
+       "pages": 31,
+       "bytes": 7800896
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin1.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin1.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/violin1-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "5b6e2e90b564a64c806ad861b6414b589a5ab77bd31afd0b794c78736ac750bf",
+       "originalSha256": "bb40ce0e069e55b910eb95f87307d0c713405fea4ff8a9681e3d658fa9017747",
+       "pages": 9,
+       "bytes": 1582146
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin2.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Violin2.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/violin2-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "e5244cd8021d4a4e674815c1888f4df7fcd9d626333039cd5d54cecfb16b00ef",
+       "originalSha256": "21f1cf94462478c89717a77be1abf0d3b60cc6f2360283ed322f6c6cadb0fe2d",
+       "pages": 9,
+       "bytes": 2022150
+      },
+      {
+       "id": "viola1",
+       "part": "viola",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-I.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/viola1-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "8daad48a8105962ae84bb19e3618f1496f593de23c5ecadd42e74e246f42d639",
+       "originalSha256": "e43975d0348367034bb502ae6667918884f7adf927323478bc34ccff0f7b2593",
+       "pages": 9,
+       "bytes": 2256058,
+       "label": {
+        "ja": "I",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola2",
+       "part": "viola",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-II.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/viola2-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "4d978da68a21c9cc4ff9568028a324133e6bedc2d97a6763e25c8123f2f4b5ce",
+       "originalSha256": "fb68d92f5a6a714a042a1f4bf07d0e70b0d0f3ec79cceba1ddc440802e3a5727",
+       "pages": 9,
+       "bytes": 1492933,
+       "label": {
+        "ja": "II",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello1",
+       "part": "cello",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-I.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-I.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/cello1-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "835590a8627fe99ba39673f476173f7e2f72757d566dec536abee507564e293a",
+       "originalSha256": "a687da2b65f1cdc3e39bf1587eac78565b05ecb9e6dd6531ee373ddd78807688",
+       "pages": 9,
+       "bytes": 1570516,
+       "label": {
+        "ja": "I",
+        "en": "I"
+       }
+      },
+      {
+       "id": "cello2",
+       "part": "cello",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-II.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Cello-II.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/cello2-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "9fdc46096aaf5432070ea6722cfb9d4a3025920942f00f6b6d6b5f716c18b733",
+       "originalSha256": "baacbf165c20b5b95e80da7c4d764a5998c1a47e3d894f059ebb7dafea83af76",
+       "pages": 8,
+       "bytes": 1251837,
+       "label": {
+        "ja": "II",
+        "en": "II"
+       }
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/gade-novelletten-op58/Gade_Novelletten-No2-for-String-Orchestra-Op58_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Gade_Novelletten-No2-for-String-Orchestra-Op58_Bass.pdf",
+       "filename": "Gade_Novelletten-No2-for-String-Orchestra-Op58_Bass.pdf",
+       "preview": {
+        "file": "/scores/gade-novelletten-op58/bass-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "1fff67d354c0524f7acbbb15926a0d26bdaf57bbf0b0ebd27ba443aa1e075e57",
+       "originalSha256": "5a01ba114a7ea4c3d1c0699ca45b59192345fb84c80159164c74e5ec88bffa36",
+       "pages": 7,
+       "bytes": 1018393
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volkmann-serenade-1",
+   "composerId": "volkmann",
+   "title": {
+    "ja": "弦楽合奏のためのセレナード第1番 ハ長調",
+    "en": "Serenade No. 1 in C major for String Orchestra"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "62"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #794398）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/794398"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-794398",
+     "label": {
+      "ja": "総譜とパート譜（出版元は IMSLP の記載で確認）",
+      "en": "Score and parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "794398",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/794398",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #794398, #794399, #794400, #794401, #794402, #794403",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Score.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Score.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/score-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "91d9effd319d2b22418fd017e86545c12d0830969f34b37aa5f005b860cf48ff",
+       "originalSha256": "4136d6cc565df37889d62a67147505be0530f2413ef9fd5747242160b95c0556",
+       "pages": 23,
+       "bytes": 1528141
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin1.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin1.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "a47f34049c8c1366897c343e3a3d1c0b1b21a753950c783d6baec88289d1792c",
+       "originalSha256": "c6bb181fe887cb2a82b9de438f25aa89ca91e09fbccf9bc45181ac91ab7010c8",
+       "pages": 7,
+       "bytes": 328795
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin2.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Violin2.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "482631a65e2c2b1c11c7570baa6daf88bca00726376f14ae163d05134748fc7d",
+       "originalSha256": "dd737f699157c83ab596462897a75329c2adc816c6675eab4f67afada3aaaf24",
+       "pages": 6,
+       "bytes": 265849
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Viola.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Viola.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/viola-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "142834b40a2c124ac3f2006d428348f4cd9deca65627c2a6da318132e308d206",
+       "originalSha256": "316ce47a9ef19e320d86f16e8a5cf342fc57ec50471922caaa49fbb63488d023",
+       "pages": 6,
+       "bytes": 275201
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Cello.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Cello.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/cello-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ea795ae73b02e0032cec8c655093ef0cd935587de20555b81a8c741ef13614e3",
+       "originalSha256": "f8e9ca08d104f29fd8ca57863895c8285d5a97ac6d5c9c11280037e2343cc28f",
+       "pages": 5,
+       "bytes": 229497
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/volkmann-serenade-1/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No1-for-String-Orchestra-Op62_Bass.pdf",
+       "filename": "Volkmann_Serenade-No1-for-String-Orchestra-Op62_Bass.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-1/bass-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "c5a3c312f2106c27f869d33fe000571880f6d27913f560608623b99e10ad6612",
+       "originalSha256": "45e6dc48171d2cbcac49d495d5dd58ad28ed26871d105f49d5990cc480ca1aca",
+       "pages": 5,
+       "bytes": 205344
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volkmann-serenade-2",
+   "composerId": "volkmann",
+   "title": {
+    "ja": "弦楽合奏のためのセレナード第2番 ヘ長調",
+    "en": "Serenade No. 2 in F major for String Orchestra"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "63"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #794392）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/794392"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-794392",
+     "label": {
+      "ja": "総譜とパート譜（出版元は IMSLP の記載で確認）",
+      "en": "Score and parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "794392",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/794392",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #794392, #794393, #794394, #794395, #794396, #794397",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Score.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Score.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/score-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "41886afef7576c485e1391465dce40f345c3841a5c93e8db562153472b0c4cbd",
+       "originalSha256": "cb55a0259fc52f0e5f4ddbf99668f6d844bf086be61d552243314384d042e077",
+       "pages": 31,
+       "bytes": 2511636
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin1.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin1.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "980aa5a1fe26c19406763c48452a5d98b840a61c778660703f7e597b46a2b56f",
+       "originalSha256": "47ef4dd7f6c104d15875a68ecbec10aa0030d5f676413fefc20a180f8e316ae4",
+       "pages": 7,
+       "bytes": 530519
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin2.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Violin2.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "ff5c2cca1faca52b9bf6b0db0a932baaaa43c5e52a4e8d9a399bf3f57af53b99",
+       "originalSha256": "7721c2a1c1c56e0e957591b0cd1f4715118540a91a8371a11d2eb3a089825f66",
+       "pages": 8,
+       "bytes": 514803
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Viola.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Viola.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/viola-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "fea56640edd20531f3da89e70a016564a709ceec55e825189ca5a3b024bc3c19",
+       "originalSha256": "0b1847d0a16d0ade612b6fb1af5911eaad6af201e1d1a098ad37f40aae9ba46a",
+       "pages": 8,
+       "bytes": 525903
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Cello.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Cello.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/cello-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "e40b403b0426973a8c71b53e67e1b80cdc2b385c7211c760f26950832aaff11f",
+       "originalSha256": "7e433b49db0e801b12987b5fe84b1bce56a627d7bf7c5d1334070a2541d34c30",
+       "pages": 6,
+       "bytes": 469776
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/volkmann-serenade-2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No2-for-String-Orchestra-Op63_Bass.pdf",
+       "filename": "Volkmann_Serenade-No2-for-String-Orchestra-Op63_Bass.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-2/bass-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "6f058bf32623e09a3294c09f4deae19968ca4d3321a3aa3502816b2a086bf82a",
+       "originalSha256": "48d39c19724a6a3d79085800556099c1c07376e71fbcafbdaa643004ac7bcf20",
+       "pages": 6,
+       "bytes": 309932
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volkmann-serenade-3",
+   "composerId": "volkmann",
+   "title": {
+    "ja": "チェロと弦楽合奏のためのセレナード第3番 ニ短調",
+    "en": "Serenade No. 3 in D minor for Cello and String Orchestra"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "69"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-05",
+   "updatedAt": "2026-12-05",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #794406）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/794406"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-794406",
+     "label": {
+      "ja": "総譜とパート譜（出版元は IMSLP の記載で確認）",
+      "en": "Score and parts (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "794406",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/794406",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #794406, #794408, #794409, #794410, #794411, #794412",
+       "管理人が IMSLP からブラウザで取得（2026-12-05）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Score.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Score.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/score-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "fe679674321dbba6d2997c3b7ac3f30587aa715b22d86cc56d3f2a27e8e67701",
+       "originalSha256": "c0fa140091f1a67add1791268fd5bb71436b1699fe1af1ecde7ef2497e5b3d7e",
+       "pages": 23,
+       "bytes": 2149745
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin1.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin1.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/violin1-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "1ee5666079dc5796cabd0f920aa30fece8c63db4919e5a9ac46f9c08e28826fc",
+       "originalSha256": "53f73b1c1a5c6955cd28c7030f8ca937e875ba6710a71ddebb3887ac73bba29a",
+       "pages": 7,
+       "bytes": 345820
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin2.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Violin2.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/violin2-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "96fd2acda7f2739c87c815517319598eab4e97f2840c4366ac6d78f93fae8591",
+       "originalSha256": "c3d04c84e83eb59befc43f3fe645b55e15b4ce1be9dc4c3da7182874dc2d36d5",
+       "pages": 6,
+       "bytes": 318043
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Viola.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Viola.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/viola-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "a49ba826d72ffc691d8f6596cbd6390c3cf57b1e9c76f15d4b75de94e6cfc136",
+       "originalSha256": "8b5e68cc7eb61046339142d86ed31424450c3a2af273bc9b81ad715bc13f173a",
+       "pages": 6,
+       "bytes": 322012
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Cello.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Cello.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/cello-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "b8851fb3f25eb0dfc6f29daa34c1f0232f0989010df5f97bc4aa7268c2d66f7c",
+       "originalSha256": "e450274f189535794c2846a50e7ad20c06ad987e8cd0917f0499fb678f5426a6",
+       "pages": 7,
+       "bytes": 533246,
+       "label": {
+        "ja": "独奏・チェロ",
+        "en": "独奏・チェロ"
+       }
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/volkmann-serenade-3/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Bass.pdf",
+       "filename": "Volkmann_Serenade-No3-for-Cello-and-String-Orchestra-Op69_Bass.pdf",
+       "preview": {
+        "file": "/scores/volkmann-serenade-3/bass-p1.jpg",
+        "width": 600,
+        "height": 785
+       },
+       "sha256": "93e60f01ea80af6f284a874c4f86f4db03252da078ecf09a48d3dfaded2268fc",
+       "originalSha256": "ae591f7760713383e1930480e6d1b36c7276884692f521db72cb8cc93df357ea",
+       "pages": 4,
+       "bytes": 210746
       }
      ]
     }
