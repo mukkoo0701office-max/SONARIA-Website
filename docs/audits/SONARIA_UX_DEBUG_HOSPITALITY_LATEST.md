@@ -1,3 +1,26 @@
+# 最新監査サマリー（2026-12-06 08:17 JST）
+
+**新規の問題なし。新規0件／継続4件／コード上解消1件（重要度上位5件）。** 前回07:14のmain `220c1f2c8aa413db47a2cc6d1840fc13fe01b960` と現行mainをGitHub compareで照合し、**identical（追加0コミット・変更0ファイル）**。今回mainの `CLAUDE.md`、楽譜品質検査・移行workflow、Supabase deploy、申込・Web相談・講師検索コンポーネント、Apple Calendar仕様を再取得。実機や本番の障害を再現したわけではない。
+
+## 重要度上位5件（対象・根拠・再現・影響・Claude指示・文面）
+
+1. **SCORE-NEW-002｜高・継続／コード確認・実障害未再現**。対象：`.github/workflows/score-migrate.yml`、`.github/workflows/score-catalog-check.yml:72`、`frontend/scripts/lib/catalogCheck.mjs`。根拠：品質検査workflowに `gh release download ... || echo "download failed"` が残り、`catalogCheck.mjs` は `if (pdf)` で未取得ファイルの内容検証をスキップする。再現：隔離CIで存在しないrelease assetを指定して失敗終了するか確認。影響（推測）：未取得PDFを品質検査済みと誤認。Claude指示：変更対象PDF全件の取得・存在・ページ数・SHA-256一致を必須化し、取得失敗時は非ゼロ終了、欠落・破損・不一致テスト追加。文面：前「楽譜をダウンロード」→後（未検証時だけ）「この楽譜は現在確認中です。準備完了後にダウンロードできます。」
+2. **OPS-001｜最優先・継続／本番未確認**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml`。根拠：workflowにmigration pushはあるが、本番適用履歴とActions成功ログの照合証跡は取得できていない。再現：読み取り専用で本番migration一覧・実行ログ・デプロイSHAを照合、ステージングで管理保存・削除・予約を検証。影響（条件付き）：未適用なら管理機能の操作失敗。Claude指示：適用済／未適用／不明を証跡付きで分類し、無承認で本番適用しない。文面：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+3. **ORDER-NEW-001｜高・継続／コード確認・実障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:289-293`（blob `190303629b364fbe4292ca5081399b1e669735ed`）。根拠：`setSubmitting(true)` → `await submitOrder(payload())` → `setSubmitting(false)` でfinallyがない（別のカード決済経路にはfinallyあり）。再現：Promise rejectを注入しボタン復帰・入力保持・重複送信を検査。影響（推測）：送信中固定・申込離脱。Claude指示：try/catch/finally、結果不明時の冪等制御、role=alert、異常系テスト。文面：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+4. **TEACH-NEW-001｜高・継続／コード上の懸念・画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:115-116`（blob `abff9d157e0dc212caa87f66f4cc4cde26f9fb13`）、`frontend/src/lib/teacherSuggest.ts`。根拠：候補表示用`filterTeachers(true)`は現在のカテゴリ・楽器条件を参照し、候補選択後に条件が置換される場合と件数が一致しない可能性。再現：弦カテゴリ→ピアノ候補選択→候補件数と検索結果数を比較。影響（推測）：誤った0件表示・離脱。Claude指示：選択後のフィルタ状態を仮適用して件数を計算、複合条件テスト。文面：前「ピアノ 0件」→後「ピアノ ○件」（実件数）。
+5. **SCORE-NEW-001｜高・コード上解消／実行未検証**。対象：`.github/workflows/score-migrate.yml`。根拠：公開用コミット条件が`if: success()`に変更済み。再現：隔離CIで移行失敗を注入しコミット不実行を確認。影響：部分保存リスク低減。ただしSCORE-NEW-002は継続。Claude指示：失敗注入の回帰テスト。文面：前「楽譜をダウンロード」（未完成時）→後「楽譜を準備中です」（未完成時のみ）。
+
+## 横断監視・限界
+
+- **WEB-001／継続**：`frontend/src/components/forms/WebConsultForm.tsx:140-143`（blob `eaf84c9c2fb720d26e3db211d9a41c56671e56eb`）は`submitContact`のreject時にfinallyがない。Claude指示：finally・入力保持・重複防止・通信例外テスト。文面：前「送信中…」→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。」
+- **TPL-001／継続**：`templates/core/template.js` のメールアプリ起動後の未送信注文消失懸念。Claude指示：未送信内容保持と再送導線の検証。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- **利用者・生徒・講師・管理者UX**：スマホ/PC導線、ボタン・ウィジェット・モーダル・エラー表示統一、操作数、誤削除防止、キーボード操作、フォーカス、スクリーンリーダー、6言語の表示崩れは実測未実施。CLAUDE.mdに記載のコントラスト不足懸念は継続。
+- **仕様整合**：料金、納期48h/72h/7日、円/USD・国内銀行振込、通知・メール・予約・Apple CalDAV・添付撤廃は本番未検証。`docs/lessons/APPLE_CALENDAR.md`には希望・確定予定の同期と確定時の希望削除を記載。`supabase-deploy.yml`にはApple/メール/StripeのSecrets不足時の分岐があるが、設定済みか実同期成功かは不明。
+- **未検証**：公開・プレビューのブラウザ実操作、実機、ビルド・E2E、Actions実行ログ、本番Supabase・Stripe・メール・CalDAV。アクセス不可はサイト停止を意味しない。今回の再現手順はテスト計画であり、実障害を断定しない。
+- **変更制限**：main・本体コード・他ファイル・本番環境を変更せず、PR #91はマージしない。監査用ブランチの本ファイルのみ更新。
+
+---
+
 # 最新監査サマリー（2026-12-06 07:14 JST）
 
 **新規の問題なし。新規0件／継続4件／コード上解消1件（上位5件）。** 前回06:19のmain `220c1f2c8aa413db47a2cc6d1840fc13fe01b960` と現行mainをGitHub compareで照合し、**identical（追加0コミット・変更0ファイル）** を確認。mainのCLAUDE.md、楽譜検査コード、Supabase deploy workflowを再取得。その他のUI・仕様・本番動作は今回新たな実測なし。以下はコード上の確認・推測・本番未確認を区別する。
