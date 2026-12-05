@@ -106,7 +106,10 @@ for (const file of htmlFiles) {
         const local = fromAbsolute(url);
         if (siteUrl && !local) errors.push(`${pagePath}: ${relAttr} が公開 URL の外を指しています: ${url}`);
         else if (local && !exists(local)) errors.push(`${pagePath}: ${relAttr} の指す先がありません: ${url}`);
-        if (relAttr === "canonical" && local && local !== basePath + pagePath) errors.push(`${pagePath}: canonical が自分自身ではありません: ${url}`);
+        // 転送用のページ（meta refresh で移る旧 URL。例: /ja/profile/ → /ja/about/）は、canonical で転送先を示し noindex にする
+        const isRedirect = /<meta http-equiv="refresh"/i.test(html);
+        if (relAttr === "canonical" && local && local !== basePath + pagePath && !isRedirect) errors.push(`${pagePath}: canonical が自分自身ではありません: ${url}`);
+        if (isRedirect && !/<meta name="robots" content="noindex/.test(html)) errors.push(`${pagePath}: 転送用のページが noindex ではありません`);
         const hl = attr(tag, "hreflang");
         if (relAttr === "alternate" && hl && local) {
           if (!alternates.has(pagePath)) alternates.set(pagePath, {});

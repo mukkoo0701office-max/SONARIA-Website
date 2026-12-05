@@ -82,3 +82,14 @@ test("公開中の作品のページの欠落・孤立ページ・sitemap の漏
   assert.match(r.out, /\/ja\/scores\/a\/: どのページからもリンクされていません（孤立ページ）/);
   assert.match(r.out, /sitemap: 作品ページが入っていません: \/ja\/scores\/a\//);
 });
+
+test("転送用のページ（meta refresh）は canonical で転送先を示してよい。ただし noindex にする", () => {
+  const redirect = (noindex) =>
+    `<!DOCTYPE html><html lang="ja"><head><title>旧</title><meta name="description" content="d"/>${noindex ? '<meta name="robots" content="noindex, follow"/>' : ""}<link rel="canonical" href="${SITE}/ja/about/"/><meta http-equiv="refresh" content="0; url=/ja/about/#curator"/></head><body></body></html>`;
+  const ok = build({ "ja/about": page("ja", "について"), "ja/profile": redirect(true) }, []);
+  assert.equal(run(ok.dir, ok.catalog).code, 0);
+  const ng = build({ "ja/about": page("ja", "について"), "ja/profile": redirect(false) }, []);
+  const r = run(ng.dir, ng.catalog);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /転送用のページが noindex ではありません/);
+});
