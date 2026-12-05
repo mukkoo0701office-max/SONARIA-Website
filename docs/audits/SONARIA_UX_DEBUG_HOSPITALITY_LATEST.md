@@ -1,3 +1,26 @@
+# 最新監査サマリー（2026-12-05 12:17 JST）
+
+**新規の問題候補1件／継続4件／解消0件（上位5件）。** 前回11:23のmain `e868511801abc0878a417e331ffb53890e9ceed0`から最新main `3ceda6bbd33c7583609b3fc322034ae5a9477793`へ**2コミット・41ファイル変更**（GitHub compare）。変更は講師検索・入力補完、下層ページ共通レイアウト、プロフィール統合、広告枠、Web相談・注文フォームなど。CLAUDE.md・広告仕様・関連コードを再取得。静的検査であり公開画面実操作・ビルド・E2E・本番連携は未検証。
+
+## 重要度上位5件（Claudeへの実装・検証指示）
+
+1. **ORDER-NEW-001｜高・新規／コードで確認、障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:288-293`（main blob `190303629b364fbe4292ca5081399b1e669735ed`）。根拠：`handleSubmit`は`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)`でtry/catch/finallyなし。Promiseがrejectした場合、送信中が解除されず入力済みの申込を再送できないリスク。決済側`handlePay`にはfinallyがあるが通常送信にはない。**再現計画**：ステージングで`submitOrder`をreject/通信断にし、申込送信→送信中固定・入力保持・再試行を検証。**影響**：レッスン・運弓運指・録音などの申込離脱、再送不能。**Claude指示**：通常送信にもtry/catch/finally、二重送信ガード、入力保持、role=alert、ネットワーク失敗と連打の回帰テストを追加。決済済みと未決済を混同しない。**文面**：前「送信中…」のまま→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」（未送信を送信済みと断定しない）。
+2. **TEACH-NEW-001｜高・継続／静的コード確認、実画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:70-114`（blob `abff9d157e0dc212caa87f66f4cc4cde26f9fb13`）、`frontend/src/components/teachers/TeacherSuggestInput.tsx:41-44`、`frontend/src/lib/teacherSuggest.ts`。根拠：候補件数用`scoped=filterTeachers(true)`が既存カテゴリ・楽器を残すが、候補選択はこれらを置換し得る。**再現計画**：弦カテゴリ→「ピアノ」入力→候補件数と選択後結果数を比較。**影響**：実際に存在する講師が「0件」と誤認され検索離脱。**Claude指示**：候補適用後の条件を先にシミュレートして件数計算、カテゴリ・楽器・地域・性別・複数条件のテスト。**文面**：前「ピアノ 0件」（結果あり得る）→後「ピアノ ○件」（選択後の実件数）。
+3. **OPS-001｜最優先・継続／本番未検証**。対象：`supabase/migrations/20261201000024_simple_manage.sql`、`.github/workflows/supabase-deploy.yml:77-85`。根拠：migrationは手動承認のデプロイ手順があるが、本番履歴と実行SHA未照合。**再現計画**：本番migration一覧・Actions成功ログを読み取り照合し、ステージング管理操作確認。**影響**：未適用時に管理機能が失敗。**Claude指示**：適用済／未適用／不明を証跡で分類し、承認なく適用しない。**文面**：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+4. **WEB-001｜高・継続／コード確認、障害未再現**。対象：`frontend/src/components/forms/WebConsultForm.tsx:137-144`（main blob `60f09de680c7f54f9c66c8ecf60d2a1183bd40a3`）。根拠：`await submitContact(payload())`にtry/catch/finallyなし、rejectで送信中固定リスク。**再現計画**：通信断・reject・タイムアウト注入。**影響**：Web制作相談が再送不能。**Claude指示**：finallyで解除、例外時の入力保持・再試行・重複送信防止・回帰テスト。**文面**：前「送信中…」のまま→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+5. **TPL-001｜高・継続／コード確認、実操作未再現**。対象：`templates/core/template.js:199-205,353-378,749`。根拠：mailto起動のみで`showDone`→`onDone`となりカート消去の可能性、送信確認はできない。**再現計画**：注文→メールアプリ起動→送信キャンセル→カート確認。**影響**：未送信注文消失。**Claude指示**：メール起動と受付確定を分離、カート保持、コピー・再試行・キャンセルテスト。**文面**：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。送信するまでは注文内容を保持します。」
+
+## 差分の横断監査と保留事項
+
+- **スマホ／PC・一貫性**：新しい`SearchIconButton.tsx`は40pxの押下領域、aria-label、focus-visibleを実装。講師検索はモバイルのフィルタ折りたたみと`aria-expanded`、結果件数`aria-live`を備える。ページの見出し画像は`PageHero.tsx`と`ContentPage.tsx`でスマホ3:1／PC6:1に統一する方向。実機でタップ・読み上げ・文字切れ・コントラストは未測定。デザインガイドの白背景金文字・淡色枠のコントラスト不足は引き続き監視。
+- **プロフィール・多言語・SEO**：`about/page.tsx`に管理人プロフィールを統合、旧`profile/page.tsx`はmeta refreshとリンク、`htaccess.mjs`も変更。静的コード上の導線は確認したが、さくら本番の301と検索エンジンへの反映は未検証。
+- **広告・収益**：`docs/ads/ADSENSE_PLAN.md`はAdSense未接続と明記。講師検索は3人ごとに広告、9人表示で最大2枠の実装。広告は掲載順に影響させない設計。実際の広告配信・ポリシー適合は未確認。
+- **管理・確定仕様**：新Webプランと本番Edge Functionの整合（WEB-002）、ふりがな保存例外（UX-007）、講師承認、部分一致認証の試行制限、削除操作、料金・納期・円/USD、国内のみ銀行振込、通知・メール・Apple CalDAV、添付廃止は上位外の未解決事項として**引き継ぎ**。本番適用の証跡なしに「解消」としない。
+- **インフラ仕様差**：`CLAUDE.md`の現行確定本番配信先はさくら。Cloudflare Pages／R2への移行構想は未反映。移行済みとは判定しない。広告文書もさくらを前提とする。
+- **未検証範囲**：公開・プレビュー画面の実操作、実機、CI/ビルド/E2E、Supabase/Stripe/Appleカレンダー本番、Actionsログ、外部送信・セキュリティ検証。再現手順は**実施済みではなく計画**。本体コード、main、PR、本番環境は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-05 11:23 JST）
 
 **新規の問題なし（静的コード・GitHub差分の確認範囲）。新規0件／継続5件／解消0件。** 前回10:21のmain `e868511801abc0878a417e331ffb53890e9ceed0`と最新mainをGitHub compareで照合し、**identical／追加0コミット／変更0ファイル**を確認。監査ブランチの既存全文とblob SHAを取得し、未解決課題・履歴を原文のまま以下に引き継ぐ。今回mainから`CLAUDE.md`、講師検索・候補計数、Web制作相談フォーム、テンプレート共通コード、Web相談決定記録、Supabase deploy workflow、Appleカレンダー仕様を再取得し、継続問題の根拠を確認。
