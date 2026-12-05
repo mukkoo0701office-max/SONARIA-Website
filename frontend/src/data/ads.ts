@@ -2,7 +2,7 @@ import type { AffiliateLink } from "@/data/scores/types";
 
 // 広告・アフィリエイト枠の設定。提携先が決まったらここだけを書き換える（コンポーネントは触らない）。
 // CLAUDE.md「広告・アフィリエイト」: 「PR」と明示し、ダウンロード・送信・ナビの操作ボタンの隣に置かない。
-// 登録・問い合わせ・決済・法務・管理画面には置かない（楽譜ライブラリのページだけで使う）。
+// 登録・問い合わせ・決済・法務・管理画面には置かない（楽譜ライブラリと講師検索の結果だけで使う）。
 //
 // 対応している種類:
 //   none    … 何も表示しない（本番で未設定のとき。プレビューでは枠の位置だけ表示する）
@@ -37,14 +37,14 @@ export const adPlacements: Record<AdPlacement, AdConfig> = {
 // - client / slot が未設定の間は広告コードを読み込まない。本番の一般利用者にはダミー広告を出さない（プレビュー時だけ枠の位置を表示）
 // TODO: AdSense の審査に通ったら client（ca-pub-…）と slot（広告ユニット ID）を設定し、enabled を true にする（運営者の承認が必要）
 
-export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list";
+export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list";
 
 export type AdSenseConfig = {
   enabled: boolean;
   client: string; // ca-pub-0000000000000000
   units: Record<AdSenseUnitId, { slot: string; enabled: boolean }>;
   // 表示するページの種類（楽譜詳細だけ。フォーム・法務・管理画面には置かない）
-  pages: { work: boolean; composer: boolean; category: boolean };
+  pages: { work: boolean; composer: boolean; category: boolean; teachers: boolean };
   // ↑ ページの種類ごとの表示可否。adsenseUnitReady はユニットの属するページが false なら配信しない
   // 以下は Google 側で管理する設定の控え（サイトからは変更できない。管理画面の表示用）
   googleManaged: { autoAds: boolean; vignette: boolean; anchor: boolean };
@@ -60,8 +60,11 @@ export const adsenseConfig: AdSenseConfig = {
     // 運営者の決定（2026-11-28）: 作曲家・カテゴリのページにも 1 枠ずつ
     "composer-after-works": { slot: "", enabled: true },
     "category-before-list": { slot: "", enabled: true },
+    // 2026-12-05 運営者の指示: 講師を探すの検索結果に、講師 3 人ごとに 1 枠（最後の講師の後には置かない）。
+    // 講師ディレクトリは無料のまま。広告は講師の並び順・掲載に影響させない（CLAUDE.md 講師ディレクトリ）
+    "teachers-in-list": { slot: "", enabled: true },
   },
-  pages: { work: true, composer: true, category: true },
+  pages: { work: true, composer: true, category: true, teachers: true },
   googleManaged: { autoAds: false, vignette: false, anchor: false },
   autoAdsExcludedPaths: ["/apply/", "/contact/", "/teachers/register/", "/performance/", "/legal/", "/admin/"],
 };
@@ -69,6 +72,6 @@ export const adsenseConfig: AdSenseConfig = {
 /** 広告ユニットが配信できる状態か（client・slot がそろい、有効になっている） */
 export function adsenseUnitReady(unit: AdSenseUnitId, config: AdSenseConfig = adsenseConfig): boolean {
   const u = config.units[unit];
-  const page = unit.startsWith("work") ? "work" : unit.startsWith("composer") ? "composer" : "category";
+  const page = unit.startsWith("work") ? "work" : unit.startsWith("composer") ? "composer" : unit.startsWith("teachers") ? "teachers" : "category";
   return config.pages[page] && config.enabled && /^ca-pub-\d{16}$/.test(config.client) && u.enabled && /^\d{6,}$/.test(u.slot);
 }

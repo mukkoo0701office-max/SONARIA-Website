@@ -3,7 +3,7 @@ import { communityHeader } from "@/data/images";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
-import { externalLinks, pagePaths } from "@/data/site";
+import { externalLinks, curatorPath, pagePaths } from "@/data/site";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -27,7 +27,7 @@ export default async function CommunityPage({ params }: Props) {
           {dict.community.externalLinkLabel}
           <span className="text-[11px] opacity-80">· {dict.common.externalSite}</span>
         </ButtonLink>
-        <ButtonLink href={localizedPath(locale, pagePaths.profile)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
+        <ButtonLink href={localizedPath(locale, curatorPath)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
     </ContentPage>
   );
 }

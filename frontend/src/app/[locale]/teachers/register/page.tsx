@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { pageBanners } from "@/data/images";
 import TeacherRegistrationForm from "@/components/teachers/TeacherRegistrationForm";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
@@ -25,21 +26,21 @@ export default async function TeacherRegisterPage({ params }: Props) {
   const t = dict.teacherRegister;
 
   return (
-    <Container width="wide" className="pb-12">
-      <Breadcrumbs
+    <PageHero
+      image={pageBanners.teacherRegister}
+      alt=""
+      title={t.pageTitle}
+      lead={t.pageLead}
+      before={<Breadcrumbs
         label={dict.teacherProfile.breadcrumbLabel}
         items={[
           { label: dict.pages.home, href: localizedPath(locale, pagePaths.home) },
           { label: dict.pages.teachers, href: localizedPath(locale, pagePaths.teachers) },
           { label: dict.pages.teacherRegister },
         ]}
-      />
-      <section className="my-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">{t.pageTitle}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{t.pageLead}</p>
-      </section>
-
-      <div className="mb-6 grid gap-4 lg:grid-cols-2">
+      />}
+    >
+      <div className="mb-6 mt-8 grid gap-4 sm:grid-cols-2">
         <section className="rounded-card border border-line bg-card p-5">
           <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold">{t.stepsHeading}</h2>
           <ol className="mt-3 grid list-decimal gap-1.5 pl-5 text-[14px] leading-relaxed">
@@ -59,7 +60,7 @@ export default async function TeacherRegisterPage({ params }: Props) {
       </div>
 
       <TeacherRegistrationForm locale={locale} />
-    </Container>
+    </PageHero>
   );
 
 }

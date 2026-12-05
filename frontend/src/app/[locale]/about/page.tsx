@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { aboutLd } from "@/lib/structuredData";
+import { aboutLd, curatorPersonLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
-import Link from "next/link";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import CuratorChannels from "@/components/profile/CuratorChannels";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { businessLocale, businessPaths } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
+import { curatorPortrait, pageBanners } from "@/data/images";
 import { pagePaths } from "@/data/site";
+import { withBasePath } from "@/lib/paths";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -16,23 +20,66 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t.pageTitle, description: t.body };
 }
 
-// 管理人のプロフィールは別ページ（/profile/）に分ける（個人を前面に出さない方針）
+// 「SONARIAについて」と「管理人について」を 1 ページにまとめる（2026-12-05 運営者の指示）。
+// 主語は SONARIA のまま: 先に SONARIA の説明、そのあとに「管理人について」のセクション（#curator）。
+// 旧 /profile/ はこのページの #curator へ転送する（.htaccess の 301 と、静的ページの meta refresh）
 export default async function AboutPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale = raw as Locale;
   const dict = getDictionary(locale);
   const t = dict.about;
+  const profile = dict.contentPages.profile;
 
   return (
     <>
       <JsonLd data={aboutLd(locale, pagePaths.about, t.body)} />
-      <Container className="py-8 lg:py-12">
-        <h1 className="mb-3 text-2xl font-bold">{t.headline}</h1>
-        <p className="text-sm leading-relaxed">{t.body}</p>
-        <Link href={localizedPath(locale, pagePaths.profile)} className="mt-6 inline-block text-[13px] text-navy underline">
-          {dict.pages.profile}
-        </Link>
-      </Container>
+      <JsonLd data={curatorPersonLd(locale, pagePaths.about, profile.sections[0].heading, profile.sections[0].paragraphs?.[0] ?? profile.lead, curatorPortrait.src)} />
+      <PageHero image={pageBanners.about} alt="" title={t.headline} lead={t.body}>
+        <section id="curator" aria-labelledby="curator-heading" className="mt-10 scroll-mt-24 border-t border-line pt-8">
+          <h2 id="curator-heading" className="text-xl font-bold sm:text-2xl">
+            {dict.pages.profile}
+          </h2>
+          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{profile.lead}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+          <img
+            src={withBasePath(curatorPortrait.src)}
+            width={curatorPortrait.width}
+            height={curatorPortrait.height}
+            alt={dict.images.curatorPortrait}
+            decoding="async"
+            loading="lazy"
+            className="mt-6 w-full max-w-[280px] rounded-card border border-line object-cover sm:float-right sm:mb-4 sm:ml-6 sm:w-[240px]"
+          />
+          {profile.sections.map((section) => (
+            <section key={section.heading} className="mt-8">
+              <h3 className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h3>
+              {section.paragraphs?.map((p) => (
+                <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
+                  {p}
+                </p>
+              ))}
+              {section.items && (
+                <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed sm:text-[15px]">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          <div className="clear-both">
+            <CuratorChannels locale={locale} />
+          </div>
+        </section>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={localizedPath(locale, pagePaths.lessons)}>{dict.pages.lessons}</ButtonLink>
+          {/* 2026-12-03 運営者の指示: 管理人が主宰する向山弦楽コミュニティへの入口（トップの主要導線にはしない） */}
+          <ButtonLink href={localizedPath(locale, pagePaths.community)} variant="secondary">{dict.pages.community}</ButtonLink>
+          {/* 事業紹介（Web/DX）への入口。日本語・英語以外では英語のページへ */}
+          <ButtonLink href={localizedPath(businessLocale(locale), businessPaths.index)} variant="secondary">{dict.footer.businessLink}</ButtonLink>
+        </div>
+      </PageHero>
     </>
   );
 }

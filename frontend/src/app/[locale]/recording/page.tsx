@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { serviceLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
+import ServiceOrderForm from "@/components/orders/ServiceOrderForm";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
-import { pagePaths } from "@/data/site";
+import { curatorPath, pagePaths } from "@/data/site";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -25,10 +26,10 @@ export default async function RecordingPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceLd(locale, pagePaths.recording, dict.contentPages.recording.title, dict.contentPages.recording.lead)} />
-      <ContentPage locale={locale} copy={dict.contentPages.recording} image="recording">
-          <ButtonLink href={`${localizedPath(locale, pagePaths.apply)}?service=recording`}>{dict.contentCta.apply}</ButtonLink>
+      <ContentPage locale={locale} copy={dict.contentPages.recording} image="recording" form={{ heading: dict.contentCta.apply, node: <ServiceOrderForm locale={locale} fixedService="recording" /> }}>
+          <ButtonLink href="#order">{dict.contentCta.apply}</ButtonLink>
           <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
-          <ButtonLink href={localizedPath(locale, pagePaths.profile)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
+          <ButtonLink href={localizedPath(locale, curatorPath)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
       </ContentPage>
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { pageBanners } from "@/data/images";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
@@ -34,11 +35,14 @@ export default async function ComposersPage({ params }: Props) {
     }),
   };
   return (
-    <Container className="pb-12">
-      <Breadcrumbs label={lib.breadcrumb} items={[{ label: lib.home, href: localizedPath(locale, "/") }, { label: lib.composers }]} />
-      <h1 className="mt-5 text-2xl font-bold">{lib.composer.indexTitle}</h1>
-      <p className="mt-1 text-xs text-muted">{lib.composer.indexLead}</p>
-      <ul className="mt-5 grid gap-2.5 min-[421px]:grid-cols-2">
+    <PageHero
+      image={pageBanners.composers}
+      alt=""
+      title={lib.composer.indexTitle}
+      lead={lib.composer.indexLead}
+      before={<Breadcrumbs label={lib.breadcrumb} items={[{ label: lib.home, href: localizedPath(locale, "/") }, { label: lib.composers }]} />}
+    >
+      <ul className="mt-8 grid gap-2.5 min-[421px]:grid-cols-2">
         {publishedComposers.map((c) => (
           <li key={c.id}>
             <Link
@@ -55,6 +59,6 @@ export default async function ComposersPage({ params }: Props) {
         ))}
       </ul>
       {publishedComposers.length > 0 && <JsonLd data={ld} />}
-    </Container>
+    </PageHero>
   );
 }

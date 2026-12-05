@@ -5,6 +5,7 @@
 //   - 候補を選ぶと、その条件が検索欄の中にチップ（ネイビー）で並ぶ。× で外せる。空の欄で Backspace を押すと最後の条件を外す
 //   - 候補を選ばずに打った文字は、名前・最寄り駅などのキーワードとして、そのまま結果を絞る（講師検索は打つたびに絞り込む）
 // 料金・年齢の条件は作らない（講師ディレクトリの確定ルール）
+import SearchIconButton from "@/components/ui/SearchIconButton";
 import { useId, useMemo, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { findPrefecture } from "@/data/prefectures";
@@ -23,11 +24,13 @@ type Props = {
   scoped: readonly Teacher[];
   placeholder: string;
   label: string;
+  /** 虫眼鏡ボタンを押したとき（結果の位置へ移るなど） */
+  onSubmit?: () => void;
 };
 
 type ChipKey = { kind: TeacherSuggestKind; value: string; label: string };
 
-export default function TeacherSuggestInput({ id, locale, filters, onChange, scoped, placeholder, label }: Props) {
+export default function TeacherSuggestInput({ id, locale, filters, onChange, scoped, placeholder, label, onSubmit }: Props) {
   const dict = getDictionary(locale);
   const t = dict.teachers;
   const listId = useId();
@@ -148,6 +151,15 @@ export default function TeacherSuggestInput({ id, locale, filters, onChange, sco
             onKeyDown={onKeyDown}
             placeholder={chips.length ? "" : placeholder}
             className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
+          />
+          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン。結果は入力のたびに絞り込まれるので、一覧を閉じて結果へ移る */}
+          <SearchIconButton
+            label={dict.homeScoreSearch.suggestSubmit}
+            onClick={() => {
+              setOpen(false);
+              setActive(-1);
+              onSubmit?.();
+            }}
           />
         </div>
         <ul

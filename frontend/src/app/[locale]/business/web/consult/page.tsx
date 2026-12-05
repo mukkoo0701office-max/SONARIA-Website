@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Container from "@/components/layout/Container";
+import PageHero from "@/components/layout/PageHero";
+import { pageBanners } from "@/data/images";
 import WebConsultForm from "@/components/forms/WebConsultForm";
 import { businessLocales } from "@/data/business";
 import { webConsultCopy } from "@/data/webConsult";
@@ -27,14 +28,10 @@ export default async function Page({ params }: Props) {
   const locale = (raw as Locale) === "en" ? "en" : "ja";
   const t = webConsultCopy(locale);
   return (
-    <Container width="wide" className="py-8 lg:py-12">
-      <div className="rounded-card border border-line bg-card p-6 sm:p-8">
-        <h1 className="text-2xl font-bold sm:text-3xl">{t.title}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{t.lead}</p>
-      </div>
-      <div className="mt-6">
+    <PageHero image={pageBanners.business} alt="" title={t.title} lead={t.lead}>
+      <div className="mt-8">
         <WebConsultForm locale={locale} />
       </div>
-    </Container>
+    </PageHero>
   );
 }

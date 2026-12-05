@@ -13,16 +13,19 @@ export function serviceLd(locale: Locale, path: string, name: string, descriptio
   return { "@context": "https://schema.org", "@type": "Service", name, description, inLanguage: locale, provider: org(), ...(url ? { url } : {}) };
 }
 
-/** 管理人のプロフィール（個人名を出してよいのはこのページだけ。CLAUDE.md） */
-export function curatorLd(locale: Locale, path: string, name: string, description: string, image?: string) {
+/** 管理人（「SONARIAについて」のページの #curator。2026-12-05 に管理人のページを統合） */
+export function curatorPersonLd(locale: Locale, path: string, name: string, description: string, image?: string) {
   const url = absoluteUrl(localizedPath(locale, path));
   const img = image ? absoluteUrl(image) : null;
   return {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    inLanguage: locale,
-    ...(url ? { url } : {}),
-    mainEntity: { "@type": "Person", name, description, sameAs: curatorChannels.map((c) => c.url), ...(img ? { image: img } : {}), affiliation: org() },
+    "@type": "Person",
+    name,
+    description,
+    ...(url ? { url: `${url}#curator` } : {}),
+    sameAs: curatorChannels.map((c) => c.url),
+    ...(img ? { image: img } : {}),
+    affiliation: org(),
   };
 }
 
