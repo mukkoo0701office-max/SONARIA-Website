@@ -11,7 +11,7 @@ import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
 import { sanitizeSelection } from "@/lib/scores/stages";
-import { FORMS, formLabel } from "@/lib/scores/forms";
+import { formLabel } from "@/lib/scores/forms";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 
 // 承認済みプロトタイプ（prototypes/score-search-ui-v1.html）の検索 UI を部品化したもの。
@@ -106,14 +106,6 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
       .filter((c) => c.n > 0 || c.id === filters.composer)
       .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, locale));
   }, [works, counts.composer, filters.composer, locale]);
-
-  // 曲種の選択肢（曲名から自動判定。件数の多い順、同数なら一覧の順）
-  const kindOptions = useMemo(() => {
-    const order = new Map(FORMS.map((f, i) => [f.id, i]));
-    return FORMS.map((f) => ({ id: f.id, name: formLabel(f.id, locale), n: counts.kind.get(f.id) ?? 0 }))
-      .filter((k) => k.n > 0 || k.id === filters.kind)
-      .sort((a, b) => b.n - a.n || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
-  }, [counts.kind, filters.kind, locale]);
 
   // 0 件のとき: 作曲家名の打ち間違いを「もしかして」で示す
   const suggestions = useMemo(() => (filters.q.trim() ? didYouMean(filters.q, suggestComposers, null, jaOrEn(locale)) : []), [filters.q, suggestComposers, locale]);
@@ -234,44 +226,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           onChange={(v) => update({ fmt: v })}
         />
 
-        <div className="my-3 grid gap-[7px]">
-          <label htmlFor="composer" className="text-[13px] font-semibold">
-            {t.composer}
-          </label>
-          <select
-            id="composer"
-            value={filters.composer}
-            onChange={(event) => update({ composer: event.target.value })}
-            className="w-full rounded-control border border-muted bg-card p-[13px] text-ink"
-          >
-            <option value="all">{t.composerAll}</option>
-            {composerOptions.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}（{c.n}）
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* 曲種（バラード・ヴァイオリン協奏曲など。曲名から自動判定し、判定できない曲は「すべて」にだけ数える） */}
-        {kindOptions.length > 0 && (
-          <div className="my-3 grid gap-[7px]">
-            <label htmlFor="score-kind" className="text-[13px] font-semibold">
-              {t.kind}
-            </label>
-            <select id="score-kind" value={filters.kind} onChange={(event) => update({ kind: event.target.value })} className="w-full rounded-control border border-muted bg-card p-[13px] text-ink">
-              <option value="all">
-                {t.kind}: {t.all}
-              </option>
-              {kindOptions.map((k) => (
-                <option key={k.id} value={k.id}>
-                  {k.name}（{k.n}）
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
+        {/* 2026-12-06 運営者の指示: 作曲家・曲種の選択欄は画面がごちゃつくのでやめた。
+            作曲家・曲種は上の検索欄（候補から選ぶ）と URL（?composer=・?kind=）で引き続き絞り込める */}
         <FacetChips
           legend={t.instrument}
           help={t.instrumentHelp}
@@ -459,9 +415,16 @@ function FacetChips<T extends string>({ legend, help, allLabel, value, options, 
 function FormationChips({ legend, allLabel, value, groups, onChange }: { legend: string; allLabel: string; value: "all" | Formation; groups: { label: string; options: FacetOption<Formation>[] }[]; onChange: (v: "all" | Formation) => void }) {
   const visible = groups.map((g) => ({ ...g, options: g.options.filter((o) => o.n > 0 || o.value === value) })).filter((g) => g.options.length > 0);
   if (visible.length === 0) return null;
+  const selectedLabel = value === "all" ? null : groups.flatMap((g) => g.options).find((o) => o.value === value)?.label;
   return (
-    <fieldset className="my-3 min-w-0">
-      <legend className="mb-[7px] text-[13px] font-semibold">{legend}</legend>
+    // 2026-12-06 運営者の指示: 編成は選択肢が多くごちゃつくので折りたたむ（選択中は開いておき、選んだ編成を見出しに出す）
+    <details open={value !== "all" || undefined} className="my-1">
+      <summary className="cursor-pointer py-3 text-[13px] font-semibold">
+        {legend}
+        {selectedLabel && <span className="ml-2 font-normal text-muted">{selectedLabel}</span>}
+      </summary>
+    <fieldset className="mb-3 min-w-0">
+      <legend className="sr-only">{legend}</legend>
       <div className="mb-[7px]">
         <Chip pressed={value === "all"} onClick={() => onChange("all")}>
           {allLabel}
@@ -485,5 +448,6 @@ function FormationChips({ legend, allLabel, value, groups, onChange }: { legend:
         ))}
       </div>
     </fieldset>
+    </details>
   );
 }
