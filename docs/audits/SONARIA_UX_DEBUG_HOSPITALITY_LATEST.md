@@ -1,3 +1,25 @@
+# 最新監査サマリー（2026-12-06 20:19 JST）
+
+**新規の問題なし（静的コードとmain差分の確認範囲）。** 前回19:19のmain `f1a87da98f7799f5437b1e6591ec316b131640fe` からGitHub compareは `identical`（0コミット・0変更ファイル）。監査ブランチの前回全文を取得し未解決課題を継承。mainのCLAUDE.md、関連仕様と変更履歴（前回記録）、Supabase/PDFのworkflow、申込・Web相談・講師検索・楽譜カードのコードを確認。**以下の再現手順はテスト計画であり実施済みの再現ではない。**
+
+## 重要度上位5件
+
+1. **OPS-001｜最優先・継続／本番状態不明**。対象：`.github/workflows/supabase-deploy.yml:83-84`（blob `369bea2b`）、`supabase/migrations/20261201000024_simple_manage.sql`。確認済み根拠：`supabase db push`をworkflowで実行する構造。本番適用履歴とActionsログは未照合。再現計画：読み取り専用で本番migration一覧と実行SHAを突合、ステージングで管理画面の保存・削除・予約を検証。影響（条件付き）：migration未適用なら管理操作失敗。Claude指示：適用済／未適用／不明を証跡付きで区別し、承認なしで本番DBを変更しない。文面：改善前「保存失敗理由の案内なし」→改善後「現在この操作を完了できません。入力内容を保持して再度お試しください。」
+2. **SCORE-NEW-002｜高・継続／コード確認、障害未再現**。対象：`.github/workflows/score-migrate.yml:72`（blob `0c5f646b`）、`.github/workflows/score-catalog-check.yml:72`（blob `fbed30b5`）、`frontend/scripts/lib/catalogCheck.mjs:121`（blob `f00ec957`）。根拠：`gh release download ... || echo "download failed"`と`if (pdf)`が残り、取得失敗後の検査スキップが可能。再現計画：隔離CIでPDF欠落・破損・SHA不一致を注入して失敗終了を確認。影響（推測）：未検査PDFを正常扱い。Claude指示：対象全PDFの取得・存在・ページ数・SHA-256照合を必須化し異常系テストを追加。文面：改善前「楽譜をダウンロード」→改善後（未検証時のみ）「この楽譜は現在確認中です。準備完了後にダウンロードできます。」
+3. **ORDER-NEW-001｜高・継続／コード確認、障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:289-291`（blob `19030362`）。根拠：`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)`で通常経路にfinallyなし。再現計画：Promise reject・通信断注入でボタン復帰、入力保持、再送重複を検証。影響（推測）：送信中固定・申込離脱。Claude指示：try/catch/finally、冪等キー、role=alert、通信異常テスト。文面：改善前「送信中…」固定→改善後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+4. **TEACH-NEW-001｜高・継続／静的懸念、画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:116`（blob `abff9d15`）、`frontend/src/lib/teacherSuggest.ts`。根拠：候補数用`filterTeachers(true)`が現在のカテゴリ・楽器条件を使うため、選択後の条件と件数が異なる可能性。再現計画：弦カテゴリ→ピアノ候補選択で候補数と結果数を比較。影響（推測）：誤った0件表示。Claude指示：選択後条件を仮適用した件数計算、複合条件回帰テスト。文面：改善前「ピアノ 0件」→改善後「ピアノ ○件」（実件数）。
+5. **SCORE-NEW-001｜高・コード上解消／実行未検証**。対象：`.github/workflows/score-migrate.yml:85,96`（blob `0c5f646b`）。根拠：関連ステップの`if: success()`を再確認。再現計画：隔離CIで移行失敗を注入しコミット不実行を確認。影響：部分保存リスク低減。ただしPDF取得失敗を正常扱いする別課題は継続。Claude指示：失敗注入テストを追加。文面：改善前「楽譜をダウンロード」（未完成時）→改善後「楽譜を準備中です」。
+
+## 横断監査・継続課題
+
+- **WEB-001／継続**：`frontend/src/components/forms/WebConsultForm.tsx:140-142`（blob `eaf84c9c`）にfinallyなし。reject注入で復帰・入力保持・二重送信を検証。Claude指示：try/catch/finally、異常系テスト。文面：前「送信中…」→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。」
+- **TPL-001／継続・今回未再検証**：`templates/core/template.js`のmailto後の注文保持。Claude指示：中断・戻る・再開テスト。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- **UX／アクセシビリティ**：前回変更の`WorkCard.tsx`（blob `95b83cfe`）に`aria-expanded`・`aria-pressed`・`aria-label`を確認。楽譜検索10件表示の320/375/768/1440px、Tab/Enter、VoiceOver、長い日英曲名、リンクとお気に入りの誤タップは未実測。CLAUDE.md記載のゴールド文字on白2.80:1、入力枠線on白1.32:1の低コントラストは継続。一般利用者・生徒・講師のスマホ/PC導線、ウィジェット・ボタン・フォーム・モーダル・エラー統一、管理画面操作数・誤操作防止は未実測。
+- **仕様整合**：料金・48h/72h/7日納期・JPY/USD・国内銀行振込・通知・メール・予約・添付撤廃は本番未検証。`docs/lessons/APPLE_CALENDAR.md:15`（blob `5c9b9f12`）に最大8回の再試行規定を確認、実同期は未検証。権限・セキュリティ動的テスト、ビルド・E2E、Actionsログも未実施。
+- **公開画面**：今回ブラウザでの実操作・実機検証は行っていない。静的懸念を実障害と断定しない。監査対象main、書込先は監査ブランチの本ファイルのみ。本体コード・他ファイル・main・本番環境は変更せず、PR #91をマージしない。
+
+---
+
 # 最新監査サマリー（2026-12-06 19:19 JST）
 
 **新規の問題なし（確認できた静的コード・差分の範囲）。** 前回18:20監査のmain `f1a87da98f7799f5437b1e6591ec316b131640fe` と最新mainを比較：`identical`、追加0コミット、変更0ファイル。前回変更の `frontend/src/components/scores/WorkCard.tsx` を再取得（blob `95b83cfe`）、`ScoreSearch.tsx` の前回差分を引き継いだ。CLAUDE.md（blob `6ea418fb`）、PDF品質検査・移行workflow、申込フォーム、講師検索、Apple Calendar仕様を再取得して照合。今回の再現手順は**未実施のテスト計画**であり、実障害を断定しない。
