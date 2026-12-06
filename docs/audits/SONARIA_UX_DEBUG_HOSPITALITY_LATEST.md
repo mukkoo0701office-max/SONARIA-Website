@@ -1,3 +1,25 @@
+# 最新監査サマリー（2026-12-07 02:14 JST）
+
+**新規の問題なし（今回のmain差分・静的コード監査の範囲）。** 前回01:14のmain `162e1b476a61061140960f148f663b501cb13fdc` と最新mainをGitHub compareで照合し、`identical`、追加0コミット、変更0ファイル。CLAUDE.md（blob `6ea418fb`）と監査ブランチの前回全文（blob `647d69b2`）を取得。下記7箇所をmainから再取得してSHAと該当コードを確認した。過去の未解決課題・監査履歴は後段に全件継承。**再現手順は未実施のテスト計画であり、実障害の再現ではない。**
+
+## 重要度上位5件
+
+1. **OPS-001｜最優先・継続／本番未確認**。対象：`.github/workflows/supabase-deploy.yml:83-84`（blob `369bea2b`）、`supabase/migrations/20261201000024_simple_manage.sql`。**確認済み**：workflowは`supabase db push`を実行する構成。**未確認**：本番migration履歴・Actions成功ログ。**検証手順**：本番migration履歴とActions実行SHAを読み取り専用で突合し、ステージングで保存・削除・予約操作を実行。**影響（未適用時）**：管理操作失敗の可能性。**Claude指示**：適用済／未適用／不明を証跡付きで分類。本番DBは無承認変更禁止。**文面**：前「保存失敗理由の案内なし」→後「現在この操作を完了できません。入力内容は保持しています。再度お試しください。」
+2. **SCORE-NEW-002｜高・継続／コード上懸念**。対象：`.github/workflows/score-migrate.yml:72`（blob `0c5f646b`）、`.github/workflows/score-catalog-check.yml:72`（`fbed30b5`）、`frontend/scripts/lib/catalogCheck.mjs:121`（`f00ec957`）。**確認済み**：両workflowに`gh release download ... || echo "download failed"`、検査に`if (pdf)`があり、取得失敗時にPDF内容検査を省略可能。**検証手順**：隔離CIで欠落・破損・SHA不一致を注入し終了コード・検査件数を確認。**影響（推測）**：未取得PDFを検査済みと誤認。**Claude指示**：対象PDFの取得・存在・ページ数・SHA-256照合を必須化し異常系テスト追加。**文面**：前「楽譜をダウンロード」→後（未検証版のみ）「この楽譜は現在確認中です。準備完了後にダウンロードできます。」
+3. **ORDER-NEW-001｜高・継続／実障害未再現**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx:289-291`（blob `19030362`）。**確認済み**：`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)`に`finally`なし。**検証手順**：Promise reject・通信断を注入しボタン復帰・入力保持・再送重複を確認。**影響（推測）**：送信中固定・申込離脱。**Claude指示**：try/catch/finally、冪等性、role=alert、異常系回帰テスト。**文面**：前「送信中…」固定→後「通信エラーで申込を確認できませんでした。入力内容は保持しています。もう一度お試しください。」
+4. **TEACH-NEW-001｜高・継続／画面未再現**。対象：`frontend/src/components/teachers/TeacherSearch.tsx:73,115-116`（blob `abff9d15`）、`frontend/src/lib/teacherSuggest.ts`。**確認済み**：候補件数の元データ`scoped`は`filterTeachers(true)`を利用し現行選択条件で絞る。**推測**：候補を選ぶと変更される条件と候補件数の条件が異なる可能性。**検証手順**：弦カテゴリ→ピアノ候補選択、候補件数と結果件数を比較。**影響**：0件と誤表示する可能性。**Claude指示**：選択後の仮条件で件数再計算、複合条件テスト。**文面**：前「ピアノ 0件」→後「ピアノ ○件」（実件数）。
+5. **SCORE-NEW-001｜高・コード上解消／実行未検証**。対象：`.github/workflows/score-migrate.yml:85,96`（blob `0c5f646b`）。**確認済み**：関連ステップの`if: success()`。**検証手順**：隔離CIで移行失敗を注入しコミット・後続削除が走らないことを確認。**影響**：部分保存リスク低減。ただしPDF取得失敗を正常扱いする別件は継続。**Claude指示**：失敗注入回帰テスト追加。**文面**：前「楽譜をダウンロード」（未完成時）→後「楽譜を準備中です」。
+
+## 横断監査・未解決事項
+
+- **WEB-001・継続**：`frontend/src/components/forms/WebConsultForm.tsx`の通信例外復帰。Claude指示：try/catch/finally、入力保持・二重送信防止・rejectテスト。文面：前「送信中…」→後「通信エラーで相談の送信を確認できませんでした。入力内容は保持しています。」
+- **TPL-001・継続**：`templates/core/template.js`のmailto中断時の未送信注文保持。Claude指示：メールアプリから戻る・中断・再開を検証。文面：前「メールアプリで送信してください」→後「メールアプリで内容を確認して送信してください。まだ注文は確定していません。」
+- **アクセシビリティ・継続**：CLAUDE.mdにゴールド文字on白2.80:1、入力枠線on白1.32:1の不足を明記。実画面の適用箇所は未測定。一般利用者・生徒・講師のスマホ/PC導線、ウィジェット・ボタン・フォーム・モーダル・エラー表示の統一、管理画面操作数・誤操作防止も未実測。楽譜検索の10件表示・検索候補集約は320/375/768/1440px、Tab/Enter、VoiceOver、長い日英曲名で検証する。
+- **仕様整合・安全性**：料金、48h/72h/7日納期、JPY/USD、国内銀行振込、多言語、通知・メール・予約・添付撤廃、Stripe、Supabase権限・認証・入力検証は本番未検証。Apple Calendar仕様`docs/lessons/APPLE_CALENDAR.md`（blob `5c9b9f12`）には正本DB、確定時の希望削除、最大8回再試行が明記されるが、実同期未検証。
+- **検証限界**：公開・プレビュー画面のブラウザ実操作、スマホ/PC実機、ビルド・E2E、Actionsログ・本番Supabase・Stripe・メール・Apple CalDAVは未検証。静的コードの懸念と実障害を混同しない。監査対象main、保存先は監査ブランチの本ファイルのみ。本体コード・main・本番環境・PR #91は変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-07 01:14 JST）
 
 **新規の問題なし（今回確認したmain差分・静的コードの範囲）。** 前回00:20 JSTのmain `162e1b476a61061140960f148f663b501cb13fdc` と最新mainをGitHub compareで照合し `identical`（追加0コミット・変更0ファイル）。CLAUDE.md（blob `6ea418fb`）を再取得し、仕様の正本がdocs/であること、UI状態・アクセシビリティ・運用制約を確認。監査ブランチの前回レポート（blob `9180b8fc`）を取得し未解決課題・履歴を全件継承した。対象コード・仕様の再取得結果：`.github/workflows/supabase-deploy.yml`（blob 369bea2b）、`.github/workflows/score-migrate.yml`（blob 0c5f646b）、`.github/workflows/score-catalog-check.yml`（blob fbed30b5）、`frontend/scripts/lib/catalogCheck.mjs`（blob f00ec957）、`frontend/src/components/orders/ServiceOrderForm.tsx`（blob 19030362）、`frontend/src/components/teachers/TeacherSearch.tsx`（blob abff9d15）、`docs/lessons/APPLE_CALENDAR.md`（blob 5c9b9f12）、`frontend/src/components/scores/ScoreSearch.tsx`（blob 5c2409cc）。**以下の再現手順は未実施のテスト計画であり、実障害の再現ではない。**
