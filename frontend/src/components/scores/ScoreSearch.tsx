@@ -23,7 +23,7 @@ import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 // 絞り込みの結果を収録数の少なさと誤解させない。選択肢の件数はほかの条件を適用した数なので、人数を選ぶと合う編成だけが残る（連動）。
 // 見出し（h1）はページ側の PageHero が出す。
 
-const PER_PAGE = 5;
+const PER_PAGE = 10; // 2026-12-06: カードの縦幅を詰めたので 5 → 10 件
 
 // 結果に反映した条件 → 検索欄の中身
 const draftOf = (f: ScoreFilters): SuggestValue => ({ sel: { composer: f.composer === "all" ? "" : f.composer, form: f.kind === "all" ? "" : f.kind, work: f.work }, q: f.q });
