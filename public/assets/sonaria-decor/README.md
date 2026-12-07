@@ -57,3 +57,11 @@ All three are scalable static SVGs with no scripts, external assets, fonts, anim
 - `weekday/wednesday-water-ripple.svg` — Wednesday / still-water concentric ripple traces in muted sage and small gold accent; 960×540 viewBox; 452 UTF-8 bytes. Suitable for calm middle-of-week decoration.
 
 All are standalone static SVGs with no scripts, fonts, external requests, animations, instruments, or bows. The designs are separate from the existing `weekday/weekday-accents.css` tint layer and do not repeat the monthly seasonal compositions. Load **one** weekday overlay only as an optional background image; suggested HTML is `<img src="..." alt="" aria-hidden="true">` with CSS `pointer-events:none`. Check readability, mobile crop at 320px, and color contrast before release. The weekday selection logic and live integration are intentionally not included. Thursday–Sunday individual SVG overlays remain to be created.
+
+## 2026-12-08 weekday overlay set (Thursday–Saturday)
+
+- `weekday/thursday-steady-grid.svg` — Thursday / fine navy geometric grid at upper-right, gold curved accent and lower-left stroke; 960×540 viewBox; 482 UTF-8 bytes. Intended for quiet, structured section backgrounds.
+- `weekday/friday-soft-ribbon.svg` — Friday / two gently flowing parallel ribbons in muted gold and navy; 960×540 viewBox; 461 UTF-8 bytes. Different from Monday's short phrase lines and Tuesday's corner arcs.
+- `weekday/saturday-light-arc.svg` — Saturday / spacious lower-left daylight wash and two soft arcs; 960×540 viewBox; 563 UTF-8 bytes. Keep distinct from the monthly August sunlight asset.
+
+All are static scalable SVGs, without scripts, external fonts, animation, instruments or bows. Use only one weekday overlay at a time, behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`; test contrast and 320px mobile cropping. They are proposals in the asset branch, not integrated into the live site. Sunday remains to be created.
