@@ -42,3 +42,10 @@ All three are standalone static SVGs with no scripts, external assets, fonts, or
 - `monthly/september-harvest-lines.svg` — September / early-autumn fine grain-like lines, separate from autumn-amber; 960×540 viewBox; 600 UTF-8 bytes. Decorative background only; avoid text/controls.
 
 Static, responsive SVGs; no scripts, fonts, external dependencies, instruments, or motion. Use one at a time behind content with `alt=""`, `aria-hidden="true"`, `pointer-events:none`; check contrast and mobile crop. Not imported into production. July's blue breeze, August's diagonal shade, and September's sparse harvest lines are distinct from existing June rain, summer daylight and autumn amber overlays.
+
+## 2026-12-08 monthly set (October–December)
+- `monthly/october-copper-arc.svg` — October; 960×540 viewBox, 585 UTF-8 bytes. Warm copper/gold upper-right arc, distinct from September's harvest lines and the generic autumn leaves. Keep behind content.
+- `monthly/november-slate-haze.svg` — November; 960×540 viewBox, 577 UTF-8 bytes. Restrained navy/slate lower-left haze with sparse lines, distinct from October's warm arc. Do not reduce body-text contrast.
+- `monthly/december-starlight-dots.svg` — December; 960×540 viewBox, 621 UTF-8 bytes. Sparse gold dots and tiny cross-shaped highlights, without animated particles; avoid covering controls.
+
+All three are scalable static SVGs with no scripts, external assets, fonts, animations, instruments, or bows. Suggested implementation: a single decorative image with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` behind readable content. Test 320px mobile cropping and foreground contrast before use. These are only saved in the asset branch; no live imports, main merge, or deployment. The January–December monthly set is now complete, but no automatic switching is implemented.
