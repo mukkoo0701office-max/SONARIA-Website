@@ -11,6 +11,15 @@ const check = (name, ok, detail = "") => log.push(`${ok ? "OK  " : "FAIL"} ${nam
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 
+// 確認のまとまりを実行する。途中で例外（要素が見つからない・時間切れ）が起きても、FAIL として記録して次のまとまりへ進む
+async function section(name, fn) {
+  try {
+    await fn();
+  } catch (e) {
+    check(`section ${name} stopped`, false, String(e?.message ?? e).split("\n")[0]);
+  }
+}
+
 async function shot(page, name, fullPage = true) {
   await page.screenshot({ path: `${outDir}/${name}.png`, fullPage });
 }
@@ -18,10 +27,16 @@ async function shot(page, name, fullPage = true) {
 for (const [vpName, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport, reducedMotion: "no-preference", locale: "ja-JP", timezoneId: "Asia/Tokyo" }); // 請求地域は端末の時間帯で推定するため、日本の時間帯で確かめる
   const page = await context.newPage();
+  page.setDefaultTimeout(5000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
+  const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
+  const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
+  const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
+  // 2026-12-08: 1 つの確認が失敗（要素が見つからない等）しても止めずに次の確認へ進む（失敗は checks.txt に FAIL として残す）
+  await section("top-and-header", async () => {
   // 6 言語すべてのトップ。欧州 4 言語は文言が長いので、横にはみ出していないかも確認する
   for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
     await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
@@ -133,11 +148,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: chosen language is remembered`, cookies.some((c) => c.value === "en"));
   await page.context().clearCookies();
 
+  });
+  await section("suggest", async () => {
   // 段階的な入力補完（2026-12-01 運営者の確定仕様）: 作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
   // 候補を選んだだけではページを移らない・結果を変えない。「この条件で探す」か Enter のときだけ検索する
-  const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
-  const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
-  const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
 
   // トップ: 打って候補 → 矢印キーと Enter で作曲家をチップに（ページは移らない）
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
@@ -295,6 +309,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: English search with chips`, page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
   await shot(page, `${vpName}-en-scores-beethoven-sq6`, false);
 
+  });
+  await section("quick-search", async () => {
   // 楽譜の簡易検索 → 楽譜検索ページへ条件を引き継ぐ（文字と下の絞り込み）
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   await page.fill("#quick-score-q", "ベートーヴェン");
@@ -334,6 +350,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(500);
   await shot(page, `${vpName}-ja-teacher-profile`);
 
+  });
+  await section("pages-and-forms", async () => {
   // ナビの全ページが表示できるか（直接アクセス）
   for (const path of ["scores", "bowing", "lessons", "recording", "performance", "community", "profile", "about", "contact", "legal/privacy"]) {
     const res = await page.goto(`${base}/ja/${path}/`, { waitUntil: "networkidle" });
@@ -427,6 +445,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-en-scores`);
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
   await shot(page, `${vpName}-ja-scores`, false);
+  });
+  await section("filters", async () => {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   await page.locator('fieldset:has(legend:has-text("楽器")) button', { hasText: "ヴィオラ" }).first().click();
   await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();
@@ -480,6 +500,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: back-to-top scrolls to top`, (await page.evaluate(() => window.scrollY)) < 5, String(await page.evaluate(() => window.scrollY)));
   }
 
+  });
+  await section("lessons", async () => {
   // レッスンの予約（カレンダーで最大 5 日・初期値 10:00〜22:00・時間帯は縦ホイールのシート・確認画面）と生徒登録
   // 2026-12-01: 氏名・確認コードの未入力・形式違いは、入力欄の近くに同じメッセージ（ページは移らない・入力は消さない）
   {
@@ -559,6 +581,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: /en/lessons/book/ loads`, res && res.status() === 200, String(res && res.status()));
   }
 
+  });
+  await section("page-heroes", async () => {
   // 上部メニューの全ページの見出しの寸法（ホーム以外）。画像の高さ・タイトルの文字の大きさ・本文の幅がそろっているか
   {
     const rows = [];
@@ -585,6 +609,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: header top spacing is the same on all nav pages`, same("top"), JSON.stringify([...new Set(std.map((r) => r.top))]));
   }
 
+  });
+  await section("library", async () => {
   // 楽譜ライブラリ（カタログの作品ページ・作曲家ページ）
   for (const [path, name] of [["ja/scores/beethoven-violin-sonata-5", "ja-work"], ["ja/scores/tchaikovsky-serenade-for-strings", "ja-work-strings"], ["ja/composers/beethoven", "ja-composer"], ["ja/composers", "ja-composers"], ["ja/scores/category/string-quartet", "ja-category"], ["ja/scores/haydn-string-quartets-op20", "ja-work-haydn-op20"]]) {
     const res = await page.goto(`${base}/${path}/`, { waitUntil: "networkidle" });
@@ -646,6 +672,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: ${path} has 1 AdSense slot (preview)`, (await page.locator("[data-ad-slot-preview]").count()) === 1);
   }
 
+  });
+  await section("legal-business-apply", async () => {
   // プライバシーポリシー
   await page.goto(`${base}/ja/legal/privacy/`, { waitUntil: "networkidle" });
   check(`${vpName}: privacy policy covers GA4, AdSense and Amazon`, (await page.locator("text=Google アナリティクス").count()) > 0 && (await page.locator("text=Google AdSense").count()) > 0 && (await page.locator("text=Amazon アソシエイト").count()) > 0);
@@ -736,11 +764,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-en-apply-recording`);
 
   check(`${vpName}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  });
   await context.close();
 }
 
 // iPhone（タッチ操作）: 段階的な入力補完を指で選ぶ。途中の選択・一覧のスクロールで検索・画面遷移が起きないこと
 {
+  await section("iphone-touch", async () => {
   const context = await browser.newContext({ ...devices["iPhone 13"], locale: "ja-JP", timezoneId: "Asia/Tokyo" });
   const page = await context.newPage();
   const errors = [];
@@ -823,6 +853,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });
   check("iphone: no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await context.close();
+  });
 }
 
 await browser.close();
