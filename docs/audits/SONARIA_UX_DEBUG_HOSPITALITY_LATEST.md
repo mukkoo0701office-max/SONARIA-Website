@@ -1,3 +1,28 @@
+# 最新監査サマリー（2026-12-08 05:22 JST）
+
+**新規の問題1件（権利確認の運用リスクを新規登録）、継続4件。** 最新mainは `2cad66ce37bf51d5d36f5d22eae4bc3d957f77f3`。前回04:20レポートはmain完全SHAを残していないため、直近1時間の正確な差分は確定できない。確認可能な基準 `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` からは36コミット先行。GitHub compareのファイル一覧は300件までの表示であるため全変更ファイル数の断定を避ける。確認できた追加変更は `docs/score-acquisition/rights-triage.md` / `.json`（権利一次仕分け）、`frontend/package-lock.json`、作品別OG画像群、CIと楽譜移行workflow。CLAUDE.mdと承認済みUI仕様を照合。公開・プレビューの実操作、スマホ/PC実機、ビルド・E2E、Actionsの実行成否、本番Supabase/Stripe/メール/Apple Calendarは未検証。以下の再現手順は実施済みではなく検証計画。
+
+## 重要度上位5件
+
+1. **RIGHTS-20261208-001｜最優先・新規｜権利一次仕分けで要確認の版が多数ある**。対象：`docs/score-acquisition/rights-triage.md` / `.json`、`frontend/src/data/scores/catalog.json`、公開PDF導線。**確認済み**：新しい仕分け表は計333版のうち「要確認（優先）」27、「要確認」277、「公有の可能性が高い」29と記録し、「承認ではない」「rights.statusは変更していない」と明記。優先例にクライスラー、シベリウス、現代浄書版がある。**未確認**：個別PDFの権利、実際の公開・配布可否、地域制限。**再現計画**：優先27版の実PDF、出典、編者、出版年、配信先国と現行の公開導線を照合し、許諾根拠のない配布を抽出。**影響（条件付き）**：権利未確認版の再配布による削除要求・信用毀損・法的リスク。**Claude指示**：仕分けを承認扱いせず、地域別・版別の証拠と公開状態を一覧化。法務判断や公開停止は運営者に提案し承認なしに変更しない。UIは出典・版情報を明示し、未確認版に「権利確認済み」と表示しない。**文面前→後（提案）**：「ダウンロード」→「楽譜をダウンロード（版・出典を確認）」、権利確認未了の管理表示は「要確認：出典・版の権利を確認してください」。**注意**：新規なのは仕分けによる監査指摘であり、今回新たに違法配布が発生したと断定しない。
+
+2. **OPS-001｜最優先・継続｜Supabase本番migration適用未確認**。対象：`.github/workflows/supabase-deploy.yml` の `Show pending migrations` / `Apply migrations`。**確認済み**：手動workflowに`migration list`と`db push`がある。**未確認**：本番適用履歴。**再現計画**：Actionsと本番DB migration一覧を読み取り専用で照合。**影響（条件付き）**：未適用なら予約・管理保存失敗。**Claude指示**：適用済／未適用／不明を証拠で分類し無承認push禁止。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+3. **ORDER-NEW-001｜高・継続｜申込フォームの送信例外時に復帰しない**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx` の `handleSubmit`。**確認済み**：`setSubmitting(true)`→`await submitOrder(payload())`→`setSubmitting(false)`でcatch/finallyがない（mainで再取得）。**再現計画**：submitOrderをrejectさせ入力保持・ボタン再有効化・二重送信防止を検証。**影響（推測）**：送信中のまま固定。**Claude指示**：try/catch/finally、再試行可能なエラー表示、入力保持、異常系テスト。**文面前→後**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+4. **AUDIO-NEW-001｜高・継続｜再生失敗時のUI不整合**。対象：`frontend/src/components/tools/TunerMetronome.tsx` の`run`/`toggleTone`/`toggleMetro`。**確認済み**：`setToneOn(true)` / `setMetroOn(true)`がawait start成功より先、catchは`setFailed(true)`のみ（mainで再取得）。**再現計画**：AudioContext.resumeをrejectさせ、ボタン/aria/実音を比較。**影響（推測）**：無音なのに停止表示。**Claude指示**：pendingとplayingを分離、失敗時offへ復帰、連打/拒否/遅延テスト。**文面前→後**：「停止」（失敗時）→「再生」＋「音声を再生できませんでした。もう一度お試しください」。
+
+5. **SCORE-NEW-002｜高・継続｜PDF取得失敗をworkflowが握りつぶす可能性**。対象：`.github/workflows/score-migrate.yml` の`Check catalog`。**確認済み**：`gh release download ... || echo "download failed: $tag/$name"`が残る（mainで再取得）。**未確認**：後続`check-catalog.mjs`が必ず異常終了するか。**再現計画**：ダウンロード失敗を注入してコミット前の停止を検証。**影響（条件付き）**：PDF未取得のまま検査が進む可能性。**Claude指示**：ダウンロード失敗を必ず非ゼロ終了にし、失敗ファイルと原因を報告、CI回帰テスト。**文面前→後**：「download failed」→「PDF取得失敗：カタログ更新を停止しました（対象・原因を確認してください）」。
+
+## 差分と継続監視
+
+- **新しい権利一次仕分け**は法務リスクの可視化として前進。ただし「公有の可能性が高い」29版も正式承認ではない。CLAUDE.mdはdocs正本を優先し、権利ステータス変更・本番公開を人間承認事項と定義。UI仕様文書の古い「approved以外公開不可」とCLAUDE.mdに記載の後日決定「pending公開可」には文書間差異がある。最新の確定決定を尊重しつつ、配布の適法性と表示の正確性を別途確認する。
+- **SHARE-20261208-001** 共有URLのクエリ無条件保持、**NAV-20261207-001** ヘッダーのキーボード導線、**TEACH-NEW-001** 講師検索件数条件差、**AUDIO-NEW-002** 停止後拍タイマーは継続。今回上位5件から外れたことは解消を意味しない。
+- **横断監視**：一般利用者・生徒・講師のスマホ/PC導線、フォーム/モーダル/エラーの統一、管理画面操作数、料金・納期・JPY/USD・6言語、通知・メール、予約・Apple Calendar、添付機能、セキュリティとテスト不足は未検証・未解決を引き継ぐ。申込フォームに`scoreFiles`と`uploading`が現存することを確認したが、添付機能撤去の最終仕様と対象範囲の精査が必要。実際の仕様違反はこの点だけでは断定しない。
+- **変更範囲**：監査用ブランチの本レポートのみ上書き。main、本体コード、他ファイル、本番環境、PR #91のマージは変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-08 04:20 JST）
 
 **新規の問題なし（今回確認した差分・コード範囲）。** 前回03:16のレポートはmainが02:16時点から2コミット・300ファイル変更と記録。現在、基準SHA `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` からmainへの比較は **4コミット、300ファイル**（作品OG画像298件、その他2件）。前回03:16のmain完全SHAがレポートに記録されていないため、**前回からの正確な追加コミット数は確定できない**。確認した非画像変更は `.github/workflows/ci.yml`、`.github/workflows/score-migrate.yml`。CLAUDE.mdと承認済みUI仕様を照合し、主要な既存課題の関連コードを再取得。公開・プレビュー実操作、スマホ/PC実機、ビルド・E2E・Actions実行結果、本番Supabase・Stripe・メール・Apple Calendarは未検証。以下の再現手順は実施済みではなくテスト計画。
