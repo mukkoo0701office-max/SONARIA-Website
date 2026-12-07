@@ -56,7 +56,7 @@ export const es: Dictionary = {
       composers: { label: "Por compositor", desc: "Obras por compositor" },
       list: { label: "Lista de partituras", desc: "Envía tareas o reparto de partes por enlace" },
       tuner: { label: "Afinador y metrónomo", desc: "Afinador y metrónomo en el navegador" },
-      lessons: { label: "Clases", desc: "Clases de violín (estudio y a domicilio)" },
+      lessons: { label: "Clases", desc: "Clases de violín (Ota-ku, Tokio, y a domicilio)" },
       bowing: { label: "Arcos y digitaciones", desc: "Digitaciones y arcos escritos en tu partitura" },
       recording: { label: "Grabaciones", desc: "Violín en vivo grabado a distancia" },
       performance: { label: "Actuaciones", desc: "Conciertos, eventos y ceremonias" },
@@ -189,7 +189,7 @@ export const es: Dictionary = {
     note: "Son servicios de pago de SONARIA. No afectan a los resultados ni al orden de la búsqueda de profesores.",
     items: {
       bowing: { title: "Arcos y digitaciones", body: "Partes de violín con digitaciones y arcos que equilibran facilidad de ejecución y musicalidad." },
-      lessons: { title: "Clases", body: "Clases de violín para niños y adultos, en nuestro estudio de Unoki (Tokio) o en tu casa." },
+      lessons: { title: "Clases", body: "Clases de violín para niños y adultos, en Unoki (Ota-ku, Tokio) o en tu casa." },
       recording: { title: "Grabación", body: "Violín en directo para canciones, vídeos y música de fondo, grabado a distancia mediante intercambio de archivos." },
       performance: { title: "Actuaciones", body: "Actuaciones en directo para conciertos, eventos y ceremonias." },
       web: { title: "Diseño de sitios web", body: "Sitios web para músicos, escuelas de música y pequeños negocios. Prueba gratis tres diseños (página en inglés)." },
@@ -430,9 +430,16 @@ export const es: Dictionary = {
         {
           heading: "Lugar y modalidad",
           items: [
-            "Estudio: Unoki, Ota-ku, Tokio (a 5 min a pie de la estación de Unoki, Tokyu Tamagawa Line)",
+            "Lugar: Unoki, Ota-ku, Tokio (te indicaremos el lugar exacto una vez confirmada la reserva)",
             "Clases a domicilio: en Tokio y Kanagawa",
             "Horario: entre las 9:00 y las 22:00, normalmente una hora por clase",
+          ],
+        },
+        {
+          heading: "Cancelaciones y cambios de fecha",
+          items: [
+            "Si avisas hasta el día anterior a la clase, puedes cancelar o cambiar la fecha sin coste",
+            "Las cancelaciones el mismo día de la clase se cobran a la mitad del precio",
           ],
         },
         {
@@ -461,7 +468,7 @@ export const es: Dictionary = {
         { heading: "Nuestro enfoque", paragraphs: ["Captamos el contexto de tu tema y añadimos solo las notas que necesita, donde las necesita."] },
         {
           heading: "Entorno de grabación",
-          paragraphs: ["Grabamos con un violín de alta calidad en el estudio Kamekichi Ongakudo (a 3 min a pie de la estación de Unoki, Tokyu Tamagawa Line)."],
+          paragraphs: ["Grabamos con un violín de alta calidad en nuestro estudio en casa."],
         },
         {
           heading: "Cómo encargar",
@@ -471,6 +478,20 @@ export const es: Dictionary = {
             "Envía una mezcla estéreo y una partitura o datos MIDI (cuantiza y limpia el MIDI si es posible)",
             "Grabamos a partir de tus datos",
             "Entregamos archivos WAV (una pista por parte) por correo electrónico o mediante un servicio de transferencia de archivos",
+          ],
+        },
+        {
+          heading: "Qué incluye el precio",
+          items: [
+            "Hasta dos regrabaciones tras la entrega son gratuitas",
+            "Entregamos el audio en el formato que necesites (WAV de 48 kHz / 24 bits si no indicas otro)",
+          ],
+        },
+        {
+          heading: "Uso de la grabación",
+          items: [
+            "Puedes usar la grabación entregada con fines comerciales, como streaming, venta o producciones de vídeo",
+            "Mencionar al intérprete es opcional",
           ],
         },
       ],
@@ -612,7 +633,7 @@ export const es: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Aviso conforme a la Ley japonesa de Transacciones Comerciales Específicas",
-      lead: "Información exigida por la ley japonesa sobre los servicios de pago de SONARIA (digitaciones y arcos, grabación, actuaciones).",
+      lead: "Información exigida por la ley japonesa sobre los servicios de pago de SONARIA (clases, digitaciones y arcos, grabación, actuaciones).",
       sections: [
         { heading: "Vendedor", items: ["SONARIA"] },
         { heading: "Responsable, dirección y teléfono", items: ["Los facilitaremos sin demora si se solicitan. Ponte en contacto a través de la página de contacto."] },
@@ -623,10 +644,11 @@ export const es: Dictionary = {
         { heading: "Momento del pago", items: ["Se requiere el pago completo antes del trabajo o de la actuación (pago por adelantado). Paga antes de la fecha límite indicada en el aviso de pago que enviamos una vez fijado el precio."] },
         { heading: "Plazo de prestación", items: ["Empezamos tras confirmar tu pago y entregamos en la fecha indicada. Los archivos se envían por correo electrónico o mediante un servicio de transferencia de archivos. Las actuaciones se realizan en la fecha y hora reservadas."] },
         { heading: "Cancelación y reembolso (digitaciones y arcos, grabación)", items: ["Si cancelas antes de que empecemos el trabajo, reembolsamos el importe pagado íntegramente.", "Una vez iniciado el trabajo, no se aceptan cancelaciones ni reembolsos.", "Corregimos gratuitamente cualquier error por nuestra parte."] },
+        { heading: "Cancelación y reembolso (clases)", items: ["Si avisas hasta el día anterior a la clase, puedes cancelar sin coste (reembolsamos íntegramente lo pagado) o cambiar la fecha.", "Las cancelaciones el mismo día de la clase se cobran a la mitad del precio."] },
         { heading: "Cancelación y reembolso (actuaciones)", items: ["Se indican de forma individual con el presupuesto."] },
         { heading: "Requisitos", items: ["Los entregables son archivos PDF (partituras) o WAV (audio). Asegúrate de poder abrirlos o reproducirlos."] },
       ],
-      footnote: "Fecha de establecimiento: 29 de noviembre de 2026. Esta traducción es meramente informativa; prevalece la versión en japonés.",
+      footnote: "Fecha de establecimiento: 29 de noviembre de 2026. Revisada el 8 de diciembre de 2026 (se añaden la cancelación y el reembolso de las clases). Esta traducción es meramente informativa; prevalece la versión en japonés.",
     },
     profile: {
       title: "Sobre el curador",

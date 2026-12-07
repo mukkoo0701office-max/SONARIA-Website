@@ -56,7 +56,7 @@ export const de: Dictionary = {
       composers: { label: "Nach Komponist", desc: "Werke nach Komponist" },
       list: { label: "Notenliste", desc: "Aufgaben oder Stimmenlisten als Link senden" },
       tuner: { label: "Stimmgerät & Metronom", desc: "Stimmgerät und Metronom im Browser" },
-      lessons: { label: "Unterricht", desc: "Geigenunterricht (Studio und Hausbesuch)" },
+      lessons: { label: "Unterricht", desc: "Geigenunterricht (Ota-ku, Tokio, und Hausbesuch)" },
       bowing: { label: "Striche & Fingersätze", desc: "Fingersätze und Striche in Ihren Noten" },
       recording: { label: "Aufnahmeanfragen", desc: "Live-Geige, aus der Ferne aufgenommen" },
       performance: { label: "Auftrittsanfragen", desc: "Konzerte, Veranstaltungen, Feiern" },
@@ -189,7 +189,7 @@ export const de: Dictionary = {
     note: "Dies sind kostenpflichtige Dienstleistungen von SONARIA. Sie haben keinen Einfluss auf die Einträge oder die Reihenfolge in der Lehrkräftesuche.",
     items: {
       bowing: { title: "Bogenstriche & Fingersätze", body: "Violinstimmen mit Fingersätzen und Bogenstrichen, die Spielbarkeit und Musikalität verbinden." },
-      lessons: { title: "Unterricht", body: "Violinunterricht für Kinder und Erwachsene, in unserem Studio in Unoki (Tokio) oder bei Ihnen zu Hause." },
+      lessons: { title: "Unterricht", body: "Violinunterricht für Kinder und Erwachsene, in Unoki (Ota-ku, Tokio) oder bei Ihnen zu Hause." },
       recording: { title: "Aufnahmen", body: "Live-Violine für Songs, Videos und Hintergrundmusik, ferngesteuert per Dateiaustausch aufgenommen." },
       performance: { title: "Auftritte", body: "Live-Auftritte für Konzerte, Veranstaltungen und Feiern." },
       web: { title: "Website-Erstellung", body: "Websites für Musikerinnen und Musiker, Musikschulen und kleine Geschäfte. Drei Designs kostenlos ausprobieren (Seite auf Englisch)." },
@@ -430,9 +430,16 @@ export const de: Dictionary = {
         {
           heading: "Ort & Form",
           items: [
-            "Studio: Unoki, Ota-ku, Tokio (5 Gehminuten vom Bahnhof Unoki, Tokyu Tamagawa Line)",
+            "Ort: Unoki, Ota-ku, Tokio (die genaue Adresse teilen wir Ihnen nach der Bestätigung der Buchung mit)",
             "Hausbesuche: in Tokio und Kanagawa",
             "Zeiten: zwischen 9:00 und 22:00 Uhr, in der Regel eine Stunde pro Unterrichtseinheit",
+          ],
+        },
+        {
+          heading: "Absage und Verlegung",
+          items: [
+            "Wenn Sie bis zum Vortag Bescheid geben, können Sie kostenlos absagen oder den Termin verlegen",
+            "Bei einer Absage am Unterrichtstag berechnen wir die Hälfte des Unterrichtspreises",
           ],
         },
         {
@@ -461,7 +468,7 @@ export const de: Dictionary = {
         { heading: "Unser Ansatz", paragraphs: ["Wir erfassen den Zusammenhang Ihres Stücks und fügen nur die Töne hinzu, die es braucht – dort, wo es sie braucht."] },
         {
           heading: "Aufnahmeumgebung",
-          paragraphs: ["Wir nehmen mit einer hochwertigen Violine im Studio Kamekichi Ongakudo auf (3 Gehminuten vom Bahnhof Unoki, Tokyu Tamagawa Line)."],
+          paragraphs: ["Wir nehmen mit einer hochwertigen Violine in unserem Heimstudio auf."],
         },
         {
           heading: "So bestellen Sie",
@@ -471,6 +478,20 @@ export const de: Dictionary = {
             "Senden Sie einen 2-Mix sowie Noten oder MIDI-Daten (MIDI bitte nach Möglichkeit quantisieren und bereinigen)",
             "Wir nehmen auf Grundlage Ihrer Daten auf",
             "Wir liefern WAV-Dateien (eine Spur pro Stimme) per E-Mail oder Dateitransferdienst",
+          ],
+        },
+        {
+          heading: "Im Preis enthalten",
+          items: [
+            "Bis zu zwei Neuaufnahmen nach der Lieferung sind kostenlos",
+            "Die Audiodateien liefern wir im gewünschten Format (ohne Angabe: WAV mit 48 kHz / 24 Bit)",
+          ],
+        },
+        {
+          heading: "Nutzung der Aufnahme",
+          items: [
+            "Die gelieferte Aufnahme dürfen Sie auch kommerziell nutzen, etwa für Streaming, Verkauf oder Videoproduktionen",
+            "Die Nennung des Interpreten ist freiwillig",
           ],
         },
       ],
@@ -612,7 +633,7 @@ export const de: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Angaben nach dem japanischen Gesetz über bestimmte Handelsgeschäfte",
-      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von SONARIA (Fingersätze und Bogenstriche, Aufnahmen, Auftritte).",
+      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von SONARIA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte).",
       sections: [
         { heading: "Anbieter", items: ["SONARIA"] },
         { heading: "Verantwortliche Person, Anschrift und Telefonnummer", items: ["Wir legen diese Angaben auf Anfrage unverzüglich offen. Bitte wenden Sie sich über die Kontaktseite an uns."] },
@@ -623,10 +644,11 @@ export const de: Dictionary = {
         { heading: "Zahlungszeitpunkt", items: ["Der volle Betrag ist vor der Arbeit bzw. dem Auftritt zu zahlen (Vorkasse). Bitte zahlen Sie bis zu der Frist, die in der Zahlungsaufforderung nach Festlegung des Preises genannt ist."] },
         { heading: "Zeitpunkt der Leistung", items: ["Wir beginnen nach Bestätigung Ihrer Zahlung und liefern bis zum mitgeteilten Termin. Dateien senden wir per E-Mail oder über einen Dateitransferdienst. Auftritte finden zum gebuchten Termin statt."] },
         { heading: "Stornierung und Erstattung (Fingersätze und Bogenstriche, Aufnahmen)", items: ["Bei Stornierung vor Arbeitsbeginn erstatten wir den gezahlten Betrag vollständig.", "Nach Arbeitsbeginn sind Stornierung und Erstattung nicht möglich.", "Fehler unsererseits beheben wir kostenlos."] },
+        { heading: "Stornierung und Erstattung (Unterricht)", items: ["Wenn Sie bis zum Vortag Bescheid geben, können Sie kostenlos stornieren (bereits gezahlte Beträge erstatten wir vollständig) oder den Termin verlegen.", "Bei einer Absage am Unterrichtstag berechnen wir die Hälfte des Unterrichtspreises."] },
         { heading: "Stornierung und Erstattung (Auftritte)", items: ["Wir erläutern diese individuell mit dem Angebot."] },
         { heading: "Voraussetzungen", items: ["Geliefert werden PDF-Dateien (Noten) oder WAV-Dateien (Audio). Bitte stellen Sie sicher, dass Sie diese öffnen bzw. abspielen können."] },
       ],
-      footnote: "Stand: 29. November 2026. Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 29. November 2026. Geändert am 8. Dezember 2026 (Stornierung und Erstattung für Unterricht ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
     },
     profile: {
       title: "Über den Kurator",

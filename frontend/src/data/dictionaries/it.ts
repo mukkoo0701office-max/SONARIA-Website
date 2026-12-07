@@ -56,7 +56,7 @@ export const it: Dictionary = {
       composers: { label: "Per compositore", desc: "Opere per compositore" },
       list: { label: "Lista di spartiti", desc: "Invia compiti o parti assegnate con un link" },
       tuner: { label: "Accordatore e metronomo", desc: "Accordatore e metronomo nel browser" },
-      lessons: { label: "Lezioni", desc: "Lezioni di violino (studio e a domicilio)" },
+      lessons: { label: "Lezioni", desc: "Lezioni di violino (Ota-ku, Tokyo, e a domicilio)" },
       bowing: { label: "Arcate e diteggiature", desc: "Diteggiature e arcate scritte sul tuo spartito" },
       recording: { label: "Registrazioni", desc: "Violino dal vivo registrato a distanza" },
       performance: { label: "Esibizioni", desc: "Concerti, eventi e cerimonie" },
@@ -189,7 +189,7 @@ export const it: Dictionary = {
     note: "Si tratta di servizi a pagamento di SONARIA. Non influiscono sui risultati né sull’ordine della ricerca insegnanti.",
     items: {
       bowing: { title: "Arcate e diteggiature", body: "Parti di violino con diteggiature e arcate che uniscono comodità esecutiva e musicalità." },
-      lessons: { title: "Lezioni", body: "Lezioni di violino per bambini e adulti, nel nostro studio di Unoki (Tokyo) o a casa tua." },
+      lessons: { title: "Lezioni", body: "Lezioni di violino per bambini e adulti, a Unoki (Ota-ku, Tokyo) o a casa tua." },
       recording: { title: "Registrazione", body: "Violino dal vivo per canzoni, video e musica di sottofondo, registrato a distanza tramite scambio di file." },
       performance: { title: "Esibizioni", body: "Esibizioni dal vivo per concerti, eventi e cerimonie." },
       web: { title: "Realizzazione di siti web", body: "Siti web per musicisti, scuole di musica e piccole attività. Prova gratis tre modelli (pagina in inglese)." },
@@ -430,9 +430,16 @@ export const it: Dictionary = {
         {
           heading: "Sede e modalità",
           items: [
-            "Studio: Unoki, Ota-ku, Tokyo (5 min a piedi dalla stazione di Unoki, Tokyu Tamagawa Line)",
+            "Luogo: Unoki, Ota-ku, Tokyo (ti comunicheremo il luogo esatto dopo la conferma della prenotazione)",
             "Lezioni a domicilio: a Tokyo e Kanagawa",
             "Orari: tra le 9:00 e le 22:00, di solito un’ora per lezione",
+          ],
+        },
+        {
+          heading: "Disdetta e spostamento",
+          items: [
+            "Se avvisi entro il giorno prima della lezione, puoi disdire o spostarla gratuitamente",
+            "La disdetta nel giorno della lezione costa la metà della tariffa",
           ],
         },
         {
@@ -461,7 +468,7 @@ export const it: Dictionary = {
         { heading: "Il nostro approccio", paragraphs: ["Cogliamo il contesto del tuo brano e aggiungiamo solo le note necessarie, dove servono."] },
         {
           heading: "Ambiente di registrazione",
-          paragraphs: ["Registriamo con un violino di pregio presso lo studio Kamekichi Ongakudo (3 min a piedi dalla stazione di Unoki, Tokyu Tamagawa Line)."],
+          paragraphs: ["Registriamo con un violino di pregio nel nostro studio di casa."],
         },
         {
           heading: "Come ordinare",
@@ -471,6 +478,20 @@ export const it: Dictionary = {
             "Invia un mix stereo e uno spartito o dati MIDI (se possibile quantizza e ripulisci il MIDI)",
             "Registriamo sulla base dei tuoi dati",
             "Consegniamo file WAV (una traccia per parte) via e-mail o tramite un servizio di trasferimento file",
+          ],
+        },
+        {
+          heading: "Cosa comprende il prezzo",
+          items: [
+            "Fino a due nuove registrazioni dopo la consegna sono gratuite",
+            "L’audio è consegnato nel formato che preferisci (WAV 48 kHz / 24 bit se non indicato diversamente)",
+          ],
+        },
+        {
+          heading: "Uso della registrazione",
+          items: [
+            "Puoi usare la registrazione consegnata anche a fini commerciali, ad esempio streaming, vendita o produzioni video",
+            "La menzione dell’esecutore è facoltativa",
           ],
         },
       ],
@@ -612,7 +633,7 @@ export const it: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Informazioni ai sensi della legge giapponese su determinate transazioni commerciali",
-      lead: "Informazioni richieste dalla legge giapponese sui servizi a pagamento di SONARIA (diteggiature e arcate, registrazione, esibizioni).",
+      lead: "Informazioni richieste dalla legge giapponese sui servizi a pagamento di SONARIA (lezioni, diteggiature e arcate, registrazione, esibizioni).",
       sections: [
         { heading: "Venditore", items: ["SONARIA"] },
         { heading: "Responsabile, indirizzo e numero di telefono", items: ["Li comunichiamo senza indugio su richiesta. Contattaci tramite la pagina dei contatti."] },
@@ -623,10 +644,11 @@ export const it: Dictionary = {
         { heading: "Tempi di pagamento", items: ["È richiesto il pagamento completo prima del lavoro o dell’esibizione (pagamento anticipato). Paga entro la scadenza indicata nell’avviso di pagamento che inviamo una volta fissato il prezzo."] },
         { heading: "Tempi di erogazione", items: ["Iniziamo dopo aver confermato il pagamento e consegniamo entro la data comunicata. I file sono inviati via e-mail o tramite un servizio di trasferimento file. Le esibizioni si svolgono nella data e nell’ora prenotate."] },
         { heading: "Annullamento e rimborso (diteggiature e arcate, registrazione)", items: ["In caso di annullamento prima dell’inizio del lavoro, rimborsiamo l’intero importo pagato.", "Una volta iniziato il lavoro, non si accettano annullamenti né rimborsi.", "Correggiamo gratuitamente eventuali errori da parte nostra."] },
+        { heading: "Annullamento e rimborso (lezioni)", items: ["Se avvisi entro il giorno prima della lezione, puoi disdire gratuitamente (rimborsiamo integralmente quanto pagato) o spostarla.", "La disdetta nel giorno della lezione costa la metà della tariffa."] },
         { heading: "Annullamento e rimborso (esibizioni)", items: ["Li comunichiamo individualmente con il preventivo."] },
         { heading: "Requisiti", items: ["I file consegnati sono PDF (spartiti) o WAV (audio). Assicurati di poterli aprire o riprodurre."] },
       ],
-      footnote: "Redatta il 29 novembre 2026. La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
+      footnote: "Redatta il 29 novembre 2026. Modificata l’8 dicembre 2026 (aggiunti annullamento e rimborso delle lezioni). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
     },
     profile: {
       title: "Il curatore",
