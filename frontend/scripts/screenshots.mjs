@@ -784,7 +784,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
   });
 
-  // 2026-12-08: 楽譜リスト（作品ページで追加 → リンクを作る → 受け取った側で開く → メトロノームがそのテンポ・基準ピッチで開く）
+  // 2026-12-08: 楽譜リスト（作品ページで追加 → リンクを作る → 受け取った側で開く → 最下部に広告枠）
   await section("score-list", async () => {
     const work = catalog.works[0].id;
     await page.goto(`${base}/ja/list/`, { waitUntil: "networkidle" });
@@ -799,23 +799,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(500);
     check(`${vpName}: list shows the added part`, (await page.getByText("1 件", { exact: true }).count()) === 1);
     await page.getByLabel("担当（任意）").first().fill("1st テスト");
-    await page.getByLabel("テンポ（任意）").fill("80");
-    await page.getByLabel("基準ピッチ").selectOption("440");
+    await page.getByLabel("担当（任意）").first().blur();
     await page.waitForTimeout(200);
     const lineHref = (await page.locator('section[aria-labelledby="list-send"] a[href*="line.me"]').getAttribute("href")) ?? "";
     const shared = decodeURIComponent(lineHref.replace(/^.*[?&]url=/, ""));
-    check(`${vpName}: share link carries items, tempo and pitch`, /[?&]i=/.test(shared) && /bpm=80/.test(shared) && /ref=440/.test(shared), shared);
+    check(`${vpName}: share link carries items and names`, /[?&]i=/.test(shared) && shared.includes("1st") && !/bpm=|ref=/.test(shared), shared);
     await shot(page, `${vpName}-ja-list-edit`);
     await page.goto(shared.replace(/^https?:\/\/[^/]+(\/SONARIA-Website)?/, base), { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
     check(`${vpName}: shared list opens read-only`, (await page.getByRole("heading", { name: "共有された楽譜リスト" }).count()) === 1 && (await page.getByText("1st テスト").count()) >= 1);
     check(`${vpName}: shared list has a download`, (await page.getByRole("link", { name: "PDF をダウンロード" }).count()) === 1);
     await shot(page, `${vpName}-ja-list-shared`);
-    await page.getByRole("link", { name: /メトロノームを開く/ }).click();
-    await page.waitForURL(/tools\/tuner\/\?/);
-    await page.waitForTimeout(300);
-    check(`${vpName}: metronome opens at the shared tempo`, (await page.locator('input[type="number"]').first().inputValue()) === "80");
-    check(`${vpName}: metronome opens at the shared pitch`, await page.getByRole("radio", { name: "440 Hz" }).isChecked());
+    // 共有ページの最下部に広告枠（プレビューでは仮表示）。編集画面には出さない（2026-12-08）
+    check(`${vpName}: shared list has the ad slot at the bottom`, (await page.locator('[data-ad-slot-preview="tools-list-bottom"], aside[aria-label="広告"]').count()) === 1);
   });
 
   // チューナー・メトロノーム: 片方を鳴らすともう片方は止まる（排他再生）
