@@ -1,3 +1,28 @@
+# 最新監査サマリー（2026-12-08 03:16 JST）
+
+**新規の問題なし（確認したコード範囲）。** 前回02:16のmain `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` から最新mainは **2コミット・300ファイル変更**。内訳は作品別OG画像 298件と `.github/workflows/ci.yml`、`.github/workflows/score-migrate.yml`。コード差分の中心はCI設定と楽譜移行後のシェアカード生成。**画像ファイルの実際の容量・見た目・メタデータ、公開画面でのOG表示、Actions実行成功は未確認**。画像が追加されたことと配信・SNS表示の成功は別。 `CLAUDE.md`（main、blob `6ea418fb`）、承認済みUI設計 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`、変更ワークフロー、OG生成スクリプト、関連UI、Supabase定義を再取得。実機・E2E・本番連携は未検証。以下の「再現」は未実施のテスト計画。
+
+## 重要度上位5件（確認済み／推測を明示）
+
+1. **OPS-001｜最優先・継続｜本番migration適用未確認**。対象 `.github/workflows/supabase-deploy.yml:77-84`。**確認済み**：手動のmigration list/db pushが定義。**未確認**：本番実行履歴とDB適用結果。**再現計画**：Actionsと本番migration履歴を読み取り専用で照合。**影響（条件付き）**：未適用なら予約・管理保存が失敗。**Claude指示**：適用済／未適用／不明を証拠付きで分類し、承認なしにpushしない。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+2. **AUDIO-NEW-001｜高・継続｜音声開始失敗後の表示**。対象 `frontend/src/components/tools/TunerMetronome.tsx`。**確認済み**：再生状態を非同期開始の成功前に変更し、失敗時のcatchはエラー状態更新のみ（前回確認、今回同一関連コードを再取得）。**再現計画**：AudioContext.resumeをrejectさせ、表示・音声・aria状態を照合。**影響（推測）**：無音なのに停止表示。**Claude指示**：pending/playing分離、失敗時off復帰、連打/拒否テスト。**文面前→後**：「停止」（失敗時）→「再生」＋「音声を再生できませんでした。もう一度お試しください」。
+
+3. **ORDER-NEW-001｜高・継続｜申込通信例外の復帰不足**。対象 `frontend/src/components/orders/ServiceOrderForm.tsx:288-296`（blob `19030362`）。**確認済み**：`setSubmitting(true)`→`await submitOrder`→`setSubmitting(false)` にtry/finallyなし。**再現計画**：submitOrderをrejectさせ、入力保持・送信中解除・二重送信を検証。**影響（推測）**：送信中のまま操作不能。**Claude指示**：try/catch/finally、入力保持、失敗時再試行、異常系テスト。**文面前→後**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+4. **SHARE-20261208-001｜中〜高・継続｜共有URLのクエリ保持**。対象 `frontend/src/components/layout/ShareButtons.tsx:21-25`（blob `fbd778c8`）。**確認済み**：hashのみ除外しqueryは保持。**未確認**：機密クエリ付き公開URLの存在。**再現計画**：`?token=TEST_SECRET&filter=violin` で共有URL確認。**影響（条件付き）**：機密値を含む場合に外部共有。**Claude指示**：公開検索条件の許可リスト、認証/管理/決済画面の共有除外、URLテスト。**文面前→後**：「リンクをコピー」→「公開ページのリンクをコピー」（安全なURLのみ）。
+
+5. **SCORE-NEW-002｜高・継続｜PDFダウンロード失敗時の検査抜け**。対象 `.github/workflows/score-migrate.yml` の `Check catalog`、`frontend/scripts/check-catalog.mjs`。**確認済み**：更新後も `gh release download ... || echo "download failed"` が残る。**未確認**：PDF検査側が未取得ファイルを必ずエラーにするか、全経路の実行結果。**再現計画**：ダウンロードを故意に失敗させ、ワークフローがコミット前に失敗するか検証。**影響（条件付き）**：PDF実体を検査できないままカタログが進む恐れ。**Claude指示**：失敗時即停止または全ファイル取得確認、部分失敗のCIテスト。**文面前→後**：ログ「download failed」だけ→「PDF取得失敗：対象ファイルの検査を中断し、カタログ更新を停止しました」。
+
+## 今回の変更と継続監視
+
+- **新しい資産**：作品別OG画像 298件追加。 `tools/og/work_cards.py` は1200×630 JPEGを生成し、既存画像を上書きしない設計。**要検証**：画像の著作権・引用範囲、各言語タイトルの欠け、画像サイズ、OGタグとの紐付け、SNSクローラからの取得、プレビュー/本番のURL。画像の追加のみでUX/SEO改善が確定したとは扱わない。
+- **CI**：`.github/workflows/ci.yml` の最新定義に6言語・静的出力・SEO・プレビューの検査あり。**未確認**：最新mainの実行結果。 `score-migrate.yml` は品質検査後に `Share cards` を実行し、画像をコミットする定義。ワークフロー成功は未検証。
+- **NAV-20261207-001** ヘッダーのキーボード/フォーカス順、**TEACH-NEW-001** 講師検索候補件数と結果件数、**AUDIO-NEW-002** 拍通知タイマー、料金・納期・JPY/USD・6言語・通知/メール・予約/Apple Calendar・添付廃止・管理操作・アクセシビリティ・セキュリティは未解決または未検証として継続。今回変更範囲から新たな仕様違反は立証していない。
+- **変更禁止の遵守**：監査ブランチのこのファイルのみ更新。main、本体コード、他ファイル、本番環境、PRマージには触れない。
+
+---
+
 # 最新監査サマリー（2026-12-08 02:16 JST）
 
 **新規の問題なし（今回確認したコード範囲）。** 前回01:20のmain `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` と現行mainのGitHub compareは **identical（0コミット・0変更ファイル）**。CLAUDE.mdと承認済みUI基準、関連コードを再取得。過去の未解決課題は以下に全文引き継ぐ。公開・プレビュー画面の実操作、実機、ビルド、E2E、本番Supabase・Stripe・メール・Apple Calendarは未検証。再現手順は**テスト計画であり、実障害の発生を断定しない**。
