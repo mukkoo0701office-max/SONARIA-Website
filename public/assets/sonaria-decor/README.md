@@ -65,3 +65,10 @@ All are standalone static SVGs with no scripts, fonts, external requests, animat
 - `weekday/saturday-light-arc.svg` — Saturday / spacious lower-left daylight wash and two soft arcs; 960×540 viewBox; 563 UTF-8 bytes. Keep distinct from the monthly August sunlight asset.
 
 All are static scalable SVGs, without scripts, external fonts, animation, instruments or bows. Use only one weekday overlay at a time, behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`; test contrast and 320px mobile cropping. They are proposals in the asset branch, not integrated into the live site. Sunday remains to be created.
+
+## 2026-12-08 Sunday and seasonal edge additions
+
+- `weekday/sunday-quiet-horizon.svg` — Sunday; 960×540 viewBox, 725 ASCII bytes. Quiet low-contrast horizon near bottom, distinct from Saturday's daylight arc. The seven individual weekday SVGs (Monday–Sunday) are now complete.
+- `seasonal/season-edge-accents.css` — spring (March–May), summer (June–August), autumn (September–November), winter (December–February); 1,178 ASCII bytes. Optional opt-in class `sonaria-season-edge` with ancestor `data-sonaria-season="spring|summer|autumn|winter"`. Static radial edge washes; no animation. Month-to-season selection is not implemented.
+
+These are decorative, not semantic indicators. Keep out of text and controls; avoid stacking overlays. The CSS uses a negative stacking layer inside an isolated container: verify visibility and layering against actual layouts before adoption. For SVG images use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile crop and foreground contrast. No production imports, main merge, or live deployment.
