@@ -125,6 +125,11 @@ export default async function WorkPage({ params }: Props) {
     name: tr(work.title, locale),
     ...(work.title.original ? { alternateName: [work.title.original, ...(work.aliases ?? [])] } : work.aliases?.length ? { alternateName: work.aliases } : {}),
     ...(pageUrl ? { url: pageUrl } : {}),
+    // 2026-12-08: 概要とシェア用カード画像も検索エンジンに伝える
+    ...(work.summary && tr(work.summary, locale) ? { description: tr(work.summary, locale) } : {}),
+    ...(existsSync(join(process.cwd(), "public", `/og/works/${work.id}.jpg`)) && absoluteUrl(`/og/works/${work.id}.jpg`)
+      ? { image: absoluteUrl(`/og/works/${work.id}.jpg`) }
+      : {}),
     inLanguage: locale,
     composer: {
       "@type": "Person",
@@ -140,7 +145,8 @@ export default async function WorkPage({ params }: Props) {
     dateModified: work.updatedAt,
     workExample: work.editions.flatMap((e) =>
       e.assets.map((a) => {
-        const fileUrl = absoluteUrl(a.file);
+        // PDF はリリースの添付ファイルから配る設定（usesRemotePdf）のとき、サイト内のパスには実体がない。実際に取得できる URL を伝える
+        const fileUrl = usesRemotePdf && a.remote ? a.remote : absoluteUrl(a.file);
         return {
           "@type": "SheetMusic",
           name: `${tr(work.title, locale)} – ${partLabel(t, locale, a)}`,
