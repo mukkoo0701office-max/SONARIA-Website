@@ -7,6 +7,7 @@ import BackToTop from "@/components/layout/BackToTop";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TranslationNotice from "@/components/layout/TranslationNotice";
 import Seasonal from "@/components/layout/Seasonal";
+import ShareButtons from "@/components/layout/ShareButtons";
 import { publishedComposers } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths } from "@/data/site";
@@ -89,6 +90,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <main id="main" className="flex-1">
           {children}
         </main>
+        {/* 各ページのシェアボタン（2026-12-07 運営者の指示） */}
+        <ShareButtons copy={dict.share} />
         <SiteFooter locale={locale} partial={partial} />
         <BackToTop label={dict.common.backToTop} />
         <GoogleAnalytics />
