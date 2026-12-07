@@ -114,8 +114,10 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
       <div id={panelId} hidden={!openGroup} className="absolute inset-x-0 top-full max-h-[calc(100dvh-130px)] overflow-y-auto border-b border-line bg-card shadow-lg">
         {openGroup && (
           <div className="mx-auto max-w-wide px-4 py-4 lg:px-6 lg:py-6">
-            <p className="text-[13px] text-muted">{t.groups[openGroup.key].lead}</p>
-            <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+            {/* 2026-12-07 運営者の指示: どのまとまりを開いても箱の大きさをそろえる。
+                項目の高さを固定し（説明は1行）、一覧の高さを最も多いまとまり（4項目）に合わせる */}
+            <p className="line-clamp-2 min-h-10 text-[13px] text-muted">{t.groups[openGroup.key].lead}</p>
+            <ul className="mt-2 grid min-h-[calc(4*4.5rem+3*0.25rem)] content-start gap-1 sm:min-h-[calc(2*4.5rem+0.25rem)] sm:grid-cols-2 lg:min-h-0 lg:grid-cols-4 lg:gap-3">
               {openGroup.items.map((item) => {
                 const href = navItemHref(item, locale);
                 const isCurrent = stripLocale(href) !== "/" && current.startsWith(stripLocale(href));
@@ -125,11 +127,11 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                       href={href}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={() => setOpen(null)}
-                      className="flex min-h-14 items-center justify-between gap-3 rounded-card border border-line px-4 py-3 hover:border-navy hover:bg-subtle"
+                      className="flex h-[4.5rem] items-center justify-between gap-3 rounded-card border border-line px-4 hover:border-navy hover:bg-subtle"
                     >
                       <span className="min-w-0">
                         <span className={`block text-[15px] ${isCurrent ? "font-bold text-navy" : "font-semibold text-ink"}`}>{t.items[item].label}</span>
-                        <span className="mt-0.5 block text-xs text-muted">{t.items[item].desc}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted">{t.items[item].desc}</span>
                       </span>
                       <span aria-hidden="true" className="text-lg text-muted">
                         ›

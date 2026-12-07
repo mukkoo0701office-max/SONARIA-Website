@@ -769,31 +769,21 @@ export type Dictionary = {
     tuner: {
       pageTitle: string;
       lead: string;
-      tunerHeading: string;
-      tunerHelp: string;
-      // 2026-12-07 追加: マイクのチューナー・ドローン・拍子
-      micHeading: string;
-      micHelp: string;
-      micStart: string;
-      micWaiting: string;
-      micFlat: string;
-      micSharp: string;
-      micInTune: string;
-      micDenied: string;
-      micUnsupported: string;
-      droneHeading: string;
-      droneHelp: string;
-      octaveLabel: string;
-      playDrone: string;
-      beatsLabel: string;
-      beatsNone: string;
+      toneHeading: string;
+      toneHelp: string;
+      modeLabel: string;
+      modeOpen: string;
+      modeChromatic: string;
       pitchLabel: string;
+      octaveLabel: string;
       referenceLabel: string;
       playTone: string;
       metronomeHeading: string;
       bpmLabel: string;
       slower: string;
       faster: string;
+      beatsLabel: string;
+      beatsNone: string;
       playClick: string;
       stop: string;
       unsupported: string;
@@ -810,5 +800,15 @@ export type Dictionary = {
     musicDays: Record<"musicDay" | "internationalMusicDay", string>;
     birthday: string; // {composer}・{year} を置き換える（クライアント部品に渡すため関数にしない）
     dismiss: string;
+  };
+  // 各ページのシェアボタン（2026-12-07）
+  share: {
+    heading: string;
+    native: string;
+    copy: string;
+    copied: string;
+    x: string;
+    line: string;
+    facebook: string;
   };
 };
