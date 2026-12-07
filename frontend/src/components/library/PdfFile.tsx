@@ -41,7 +41,12 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
         {preview && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={withBasePath(preview.file)}
+            // 表示は 80px 幅なので、2 倍解像度の小さな画像（tools/og/thumbs.py が作る）を使う。なければ元の画像に戻す
+            src={withBasePath(preview.file.replace(/\.jpg$/, "-thumb.jpg"))}
+            onError={(e) => {
+              const full = withBasePath(preview.file);
+              if (!e.currentTarget.src.endsWith(full)) e.currentTarget.src = full;
+            }}
             width={preview.width}
             height={preview.height}
             alt={t.previewAlt(label)}
