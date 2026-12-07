@@ -31,11 +31,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  for (const key of staticPages) add(pagePaths[key], locales);
+  // 一覧のページの更新日 = そこに並ぶ作品の最新の更新日（2026-12-08: 作品の追加・更新を検索エンジンに伝える）
+  const latest = (ws: readonly { updatedAt?: string }[]) => ws.reduce<string | undefined>((m, w) => (w.updatedAt && (!m || w.updatedAt > m) ? w.updatedAt : m), undefined);
+  const allLatest = latest(works);
+
+  for (const key of staticPages) add(pagePaths[key], locales, key === "home" || key === "scores" ? allLatest : undefined);
   for (const w of works) add(libraryPaths.work(w.id), workLocales(w), w.updatedAt);
-  if (publishedComposers.length > 0) add(libraryPaths.composers, locales);
-  for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c));
-  for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id));
+  if (publishedComposers.length > 0) add(libraryPaths.composers, locales, allLatest);
+  for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c), latest(works.filter((w) => w.composerId === c.id)));
+  for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id), latest(cat.works));
   // 楽譜リスト（/list/）は noindex のため入れない
   add(toolPaths.tuner, locales);
   // 事業紹介（日本語・英語だけ）
