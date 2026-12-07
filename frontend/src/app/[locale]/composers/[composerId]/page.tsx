@@ -81,6 +81,10 @@ export default async function ComposerPage({ params }: Props) {
   const span = lifespan(c, locale);
   const pageUrl = absoluteUrl(localizedPath(locale, libraryPaths.composer(c.id)));
 
+  const sameAs = [
+    ...(c.externalIds?.wikidata ? [`https://www.wikidata.org/wiki/${c.externalIds.wikidata}`] : []),
+    ...(c.sources ?? []).map((src) => src.url).filter((u): u is string => typeof u === "string" && u.startsWith("https://imslp.org/wiki/Category:")),
+  ];
   const ld = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -91,7 +95,9 @@ export default async function ComposerPage({ params }: Props) {
     ...(c.died ? { deathDate: c.died } : {}),
     ...(c.nationality ? { nationality: tr(c.nationality, locale) } : {}),
     ...(c.portrait && absoluteUrl(c.portrait.file) ? { image: absoluteUrl(c.portrait.file) } : {}),
-    ...(c.externalIds?.wikidata ? { sameAs: [`https://www.wikidata.org/wiki/${c.externalIds.wikidata}`] } : {}),
+    // 2026-12-08: 紹介文（音楽史上の位置づけ）と、生没年月日を確認した IMSLP の作曲家ページも伝える
+    ...(c.profile?.[locale]?.position ? { description: c.profile[locale]!.position } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 
   return (
