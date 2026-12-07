@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
 
-      # TODO: package-lock.json をコミットしたら npm ci だけにする
+      # package-lock.json をコミット済み（2026-12-08）。依存の版を固定し、毎回同じ結果でビルドする
       - name: Install
         run: |
           if [ -f package-lock.json ]; then
