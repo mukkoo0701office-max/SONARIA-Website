@@ -129,11 +129,15 @@ export async function audioContext(): Promise<Ctx> {
 }
 
 export class ToneEngine {
+  private generation = 0;
   private osc: OscillatorNode | null = null;
   private gain: GainNode | null = null;
 
   async start(freq: number) {
+    const generation = ++this.generation;
     const ctx = await audioContext();
+    // 別の機能へ切り替わる間にAudioContextの再開が完了しても再生しない。
+    if (generation !== this.generation) return;
     if (!this.osc) {
       const { real, imag } = toneHarmonics();
       const wave = ctx.createPeriodicWave(real, imag, { disableNormalization: true });
@@ -152,46 +156,45 @@ export class ToneEngine {
   }
 
   stop() {
+    ++this.generation;
     if (!this.gain || !shared) return;
     this.gain.gain.cancelScheduledValues(shared.currentTime);
-    this.gain.gain.setTargetAtTime(0, shared.currentTime, 0.01);
+    // 排他切替時に残響が重ならないように即時ミュート。
+    this.gain.gain.setValueAtTime(0, shared.currentTime);
   }
 }
 
 export class MetronomeEngine {
+  private generation = 0;
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextTime = 0;
   private buffer: AudioBuffer | null = null;
+  private scheduled = new Set<AudioBufferSourceNode>();
   private bpm = 120;
-  private beat = 0;
-  /** 1 小節の拍数（1 ならアクセントなし）。2026-12-07 追加: 拍子とアクセント */
-  beatsPerBar = 1;
-  /** 拍が鳴るたびに呼ぶ（画面の拍の表示用。音の予約時刻に合わせて呼ぶ。引数は小節の中の拍の番号 0〜） */
-  onBeat: ((beat: number) => void) | null = null;
+  /** クリックが鳴る時刻に呼ぶ。アクセント・拍子の区別は付けない。 */
+  onBeat: (() => void) | null = null;
 
   /** 拍の音を先読みで予約する（25 ms ごとに 0.12 秒先まで）。タイマーの揺れに左右されず、正確な間隔で鳴る */
   async start(bpm: number) {
+    const generation = ++this.generation;
     const ctx = await audioContext();
+    if (generation !== this.generation) return;
     this.setBpm(bpm, ctx);
     if (this.timer) return;
     this.nextTime = ctx.currentTime + 0.05;
-    this.beat = 0;
     this.timer = setInterval(() => {
       while (this.nextTime < ctx.currentTime + 0.12) {
-        const beat = this.beatsPerBar > 1 ? this.beat % this.beatsPerBar : 0;
-        // 小節の頭（アクセント）は少し高く・強く、ほかの拍は少し弱く鳴らす
-        const accent = this.beatsPerBar > 1 && beat === 0;
-        const weak = this.beatsPerBar > 1 && beat !== 0;
+        // すべての拍を同じ音色・同じ音量で鳴らす。
         const src = ctx.createBufferSource();
         src.buffer = this.buffer;
-        if (accent) src.playbackRate.value = 1.3;
-        const gain = ctx.createGain();
-        gain.gain.value = weak ? 0.55 : 1;
-        src.connect(gain).connect(ctx.destination);
+        this.scheduled.add(src);
+        src.onended = () => this.scheduled.delete(src);
+        src.connect(ctx.destination);
         src.start(this.nextTime);
         const delay = Math.max(0, (this.nextTime - ctx.currentTime) * 1000);
-        setTimeout(() => this.onBeat?.(beat), delay);
-        this.beat++;
+        setTimeout(() => {
+          if (generation === this.generation) this.onBeat?.();
+        }, delay);
         this.nextTime += 60 / this.bpm;
       }
     }, 25);
@@ -207,7 +210,13 @@ export class MetronomeEngine {
   }
 
   stop() {
+    ++this.generation;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    // Web Audio先読み予約済みのクリックもキャンセルする。
+    for (const source of this.scheduled) {
+      try { source.stop(); } catch { /* 再生済みのソースは停止済み */ }
+    }
+    this.scheduled.clear();
   }
 }

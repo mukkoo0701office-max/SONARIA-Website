@@ -782,8 +782,6 @@ export type Dictionary = {
       bpmLabel: string;
       slower: string;
       faster: string;
-      beatsLabel: string;
-      beatsNone: string;
       playClick: string;
       stop: string;
       unsupported: string;

@@ -52,7 +52,7 @@ export const ja: Dictionary = {
       scores: { label: "楽譜を探す", desc: "パブリックドメインの楽譜を無料でダウンロード" },
       teachers: { label: "講師を探す", desc: "音楽大学で学んだ講師を地域・楽器で検索" },
       composers: { label: "作曲家から探す", desc: "作曲家ごとの作品一覧" },
-      tuner: { label: "基準音・メトロノーム", desc: "基準音とクリックをブラウザで鳴らす" },
+      tuner: { label: "チューナー・メトロノーム", desc: "チューナーとメトロノームをブラウザで使う" },
       lessons: { label: "レッスン", desc: "ヴァイオリンのレッスン（教室・出張）" },
       bowing: { label: "ボウイング・運指付け", desc: "楽譜に運指とボウイングを書き込みます" },
       recording: { label: "レコーディング依頼", desc: "生のヴァイオリンをリモート録音" },
@@ -170,7 +170,7 @@ export const ja: Dictionary = {
       scores: { title: "楽譜を探す", body: "パブリックドメインの楽譜を、作曲家・編成・楽器から探して無料でダウンロードできます。" },
       teachers: { title: "講師を探す", body: "音楽大学で学んだ講師を、地域や楽器から探せます。掲載・問い合わせは無料です。" },
       composers: { title: "作曲家から探す", body: "バッハからドビュッシーまで、作曲家ごとに作品をまとめています。" },
-      tuner: { title: "基準音・メトロノーム", body: "開放弦や12の音の基準音（A=440/442 Hz）と、拍子付きのメトロノームをブラウザですぐに使えます。" },
+      tuner: { title: "チューナー・メトロノーム", body: "開放弦や12の音を鳴らせるチューナー（A=440/442 Hz）と、シンプルなメトロノームを使えます。" },
     },
     webItems: {
       templates: { title: "ホームページテンプレート", body: "音楽家・教室・お店向けの 3 種類のデザイン。無料で体験できます。" },
@@ -1222,9 +1222,9 @@ export const ja: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "基準音・メトロノーム",
-      lead: "基準音（ドローン）とメトロノームを、ブラウザですぐに使えます。登録は不要で、無料で使えます。",
-      toneHeading: "基準音",
+      pageTitle: "チューナー・メトロノーム",
+      lead: "チューナーとメトロノームを、ブラウザですぐに使えます。登録は不要で、無料で使えます。",
+      toneHeading: "チューナー",
       toneHelp: "選んだ音を鳴らし続けます。チューニングや、音階・重音の練習の基準にしてください。",
       modeLabel: "音の選び方",
       modeOpen: "開放弦",
@@ -1237,8 +1237,6 @@ export const ja: Dictionary = {
       bpmLabel: "テンポ（BPM）",
       slower: "テンポを1下げる",
       faster: "テンポを1上げる",
-      beatsLabel: "拍子（アクセント）",
-      beatsNone: "なし",
       playClick: "スタート",
       stop: "止める",
       unsupported: "このブラウザは音の再生（Web Audio）に対応していません。最新の Chrome・Safari・Edge・Firefox で開いてください。",
@@ -1246,7 +1244,7 @@ export const ja: Dictionary = {
       notesHeading: "使うときの注意",
       notes: [
         "iPhone・iPad では、消音（マナー）モードだと音が出ないことがあります。消音を解除して音量を上げてください。",
-        "基準音とメトロノームは一緒に鳴らせます。",
+        "チューナーとメトロノームは同時に再生されず、片方を開始するともう片方が止まります。",
         "別のタブやアプリに切り替えると、メトロノームは止まります（拍が乱れるのを防ぐため）。",
         "テンポは 30〜300 BPM の範囲で設定できます。音はすべて端末の中で作り、どこにも送信しません。",
       ],
@@ -1255,7 +1253,7 @@ export const ja: Dictionary = {
   seasonal: {
     weekend: "週末の練習に。",
     weekendScores: "楽譜を探す",
-    weekendTuner: "基準音・メトロノーム",
+    weekendTuner: "チューナー・メトロノーム",
     musicDays: {
       musicDay: "今日は「音楽の日」（Fête de la Musique）。夏至の日に、世界中で音楽を楽しむお祭りです。",
       internationalMusicDay: "今日は「国際音楽の日」。1975年に国際音楽評議会が定めた、音楽を讃える日です。",

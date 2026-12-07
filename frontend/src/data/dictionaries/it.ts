@@ -53,7 +53,7 @@ export const it: Dictionary = {
       scores: { label: "Cerca spartiti", desc: "Spartiti di pubblico dominio gratis" },
       teachers: { label: "Trova un insegnante", desc: "Insegnanti formati in conservatorio" },
       composers: { label: "Per compositore", desc: "Opere per compositore" },
-      tuner: { label: "Nota di riferimento e metronomo", desc: "Nota di riferimento e clic nel browser" },
+      tuner: { label: "Accordatore e metronomo", desc: "Accordatore e metronomo nel browser" },
       lessons: { label: "Lezioni", desc: "Lezioni di violino (studio e a domicilio)" },
       bowing: { label: "Arcate e diteggiature", desc: "Diteggiature e arcate scritte sul tuo spartito" },
       recording: { label: "Registrazioni", desc: "Violino dal vivo registrato a distanza" },
@@ -170,7 +170,7 @@ export const it: Dictionary = {
       scores: { title: "Cerca spartiti", body: "Cerca spartiti di pubblico dominio per compositore, organico o strumento e scaricali gratis." },
       teachers: { title: "Trova un insegnante", body: "Cerca insegnanti formati in conservatorio per zona e strumento. Iscrizione e contatto gratuiti." },
       composers: { title: "Per compositore", body: "Da Bach a Debussy, opere raggruppate per compositore." },
-      tuner: { title: "Nota di riferimento e metronomo", body: "Note di riferimento per corde vuote o tutte le 12 note (la=440/442 Hz) e un metronomo con tempi, nel browser." },
+      tuner: { title: "Accordatore e metronomo", body: "Accordatore con corde vuote o tutte le 12 note (la=440/442 Hz) e metronomo semplice nel browser." },
     },
     webItems: {
       templates: { title: "Modelli di siti web", body: "Tre design per musicisti, scuole e negozi. Provali gratis." },
@@ -1186,9 +1186,9 @@ export const it: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "Nota di riferimento e metronomo",
-      lead: "Una nota di riferimento (bordone) e un metronomo, pronti nel browser. Gratis e senza registrazione.",
-      toneHeading: "Nota di riferimento",
+      pageTitle: "Accordatore e metronomo",
+      lead: "Un accordatore e un metronomo, pronti nel browser. Gratis e senza registrazione.",
+      toneHeading: "Accordatore",
       toneHelp: "La nota scelta suona in modo continuo: per accordare o come riferimento per scale e doppie corde.",
       modeLabel: "Scegli le note",
       modeOpen: "Corde vuote",
@@ -1201,8 +1201,6 @@ export const it: Dictionary = {
       bpmLabel: "Tempo (BPM)",
       slower: "Riduci il tempo di 1",
       faster: "Aumenta il tempo di 1",
-      beatsLabel: "Tempo (accento)",
-      beatsNone: "Nessuno",
       playClick: "Avvia",
       stop: "Ferma",
       unsupported: "Questo browser non supporta la riproduzione audio (Web Audio). Apri la pagina con una versione recente di Chrome, Safari, Edge o Firefox.",
@@ -1210,7 +1208,7 @@ export const it: Dictionary = {
       notesHeading: "Note",
       notes: [
         "Su iPhone e iPad potrebbe non uscire alcun suono in modalità silenziosa. Disattivala e alza il volume.",
-        "La nota di riferimento e il metronomo possono suonare insieme.",
+        "Accordatore e metronomo non suonano contemporaneamente. Avviarne uno ferma l’altro.",
         "Passando a un’altra scheda o app il metronomo si ferma, per evitare che il tempo diventi irregolare.",
         "Il tempo va da 30 a 300 BPM. Tutti i suoni sono generati sul tuo dispositivo; non viene inviato nulla.",
       ],
@@ -1219,7 +1217,7 @@ export const it: Dictionary = {
   seasonal: {
     weekend: "Ti eserciti questo fine settimana?",
     weekendScores: "Cerca spartiti",
-    weekendTuner: "Nota di riferimento e metronomo",
+    weekendTuner: "Accordatore e metronomo",
     musicDays: {
       musicDay: "Oggi è la Festa della Musica (Fête de la Musique), celebrata in tutto il mondo nel giorno del solstizio d’estate.",
       internationalMusicDay: "Oggi è la Giornata internazionale della musica, istituita dal Consiglio internazionale della musica nel 1975.",

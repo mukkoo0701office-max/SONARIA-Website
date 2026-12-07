@@ -53,7 +53,7 @@ export const de: Dictionary = {
       scores: { label: "Noten suchen", desc: "Gemeinfreie Noten kostenlos herunterladen" },
       teachers: { label: "Lehrkraft finden", desc: "Lehrkräfte mit Musikhochschulstudium suchen" },
       composers: { label: "Nach Komponist", desc: "Werke nach Komponist" },
-      tuner: { label: "Stimmton & Metronom", desc: "Stimmton und Klick im Browser" },
+      tuner: { label: "Stimmgerät & Metronom", desc: "Stimmgerät und Metronom im Browser" },
       lessons: { label: "Unterricht", desc: "Geigenunterricht (Studio und Hausbesuch)" },
       bowing: { label: "Striche & Fingersätze", desc: "Fingersätze und Striche in Ihren Noten" },
       recording: { label: "Aufnahmeanfragen", desc: "Live-Geige, aus der Ferne aufgenommen" },
@@ -170,7 +170,7 @@ export const de: Dictionary = {
       scores: { title: "Noten suchen", body: "Gemeinfreie Noten nach Komponist, Besetzung oder Instrument suchen und kostenlos herunterladen." },
       teachers: { title: "Lehrkraft finden", body: "Lehrkräfte mit Musikhochschulstudium nach Region und Instrument suchen. Eintrag und Kontakt sind kostenlos." },
       composers: { title: "Nach Komponist", body: "Von Bach bis Debussy – Werke nach Komponist geordnet." },
-      tuner: { title: "Stimmton & Metronom", body: "Stimmtöne für leere Saiten oder alle 12 Töne (A=440/442 Hz) und ein Metronom mit Taktarten, direkt im Browser." },
+      tuner: { title: "Stimmgerät & Metronom", body: "Stimmgerät mit leeren Saiten oder allen 12 Tönen (A=440/442 Hz) und einfaches Metronom im Browser." },
     },
     webItems: {
       templates: { title: "Website-Vorlagen", body: "Drei Designs für Musiker, Musikschulen und Geschäfte. Kostenlos ausprobieren." },
@@ -1186,9 +1186,9 @@ export const de: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "Stimmton & Metronom",
-      lead: "Stimmton (Bordun) und Metronom, direkt im Browser. Kostenlos und ohne Anmeldung.",
-      toneHeading: "Stimmton",
+      pageTitle: "Stimmgerät & Metronom",
+      lead: "Stimmgerät und Metronom, direkt im Browser. Kostenlos und ohne Anmeldung.",
+      toneHeading: "Stimmgerät",
       toneHelp: "Der gewählte Ton klingt dauerhaft – zum Stimmen oder als Bezug für Tonleitern und Doppelgriffe.",
       modeLabel: "Töne wählen",
       modeOpen: "Leere Saiten",
@@ -1201,8 +1201,6 @@ export const de: Dictionary = {
       bpmLabel: "Tempo (BPM)",
       slower: "Tempo um 1 verringern",
       faster: "Tempo um 1 erhöhen",
-      beatsLabel: "Taktart (Akzent)",
-      beatsNone: "Keine",
       playClick: "Start",
       stop: "Stopp",
       unsupported: "Dieser Browser unterstützt keine Audiowiedergabe (Web Audio). Bitte öffnen Sie die Seite in einer aktuellen Version von Chrome, Safari, Edge oder Firefox.",
@@ -1210,7 +1208,7 @@ export const de: Dictionary = {
       notesHeading: "Hinweise",
       notes: [
         "Auf iPhone und iPad ist im Stummmodus eventuell kein Ton zu hören. Schalten Sie den Stummmodus aus und erhöhen Sie die Lautstärke.",
-        "Stimmton und Metronom können zusammen klingen.",
+        "Stimmgerät und Metronom spielen nicht gleichzeitig. Das Starten eines Geräts stoppt das andere.",
         "Beim Wechsel in einen anderen Tab oder eine andere App stoppt das Metronom, damit der Takt nicht ungenau wird.",
         "Das Tempo reicht von 30 bis 300 BPM. Alle Töne werden auf Ihrem Gerät erzeugt; es wird nichts gesendet.",
       ],
@@ -1219,7 +1217,7 @@ export const de: Dictionary = {
   seasonal: {
     weekend: "Am Wochenende üben?",
     weekendScores: "Noten finden",
-    weekendTuner: "Stimmton & Metronom",
+    weekendTuner: "Stimmgerät & Metronom",
     musicDays: {
       musicDay: "Heute ist die Fête de la Musique – ein Fest der Musik, das zur Sommersonnenwende weltweit gefeiert wird.",
       internationalMusicDay: "Heute ist der Internationale Tag der Musik, 1975 vom Internationalen Musikrat ausgerufen.",

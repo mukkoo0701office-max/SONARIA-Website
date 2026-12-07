@@ -18,7 +18,6 @@ import { midiFrequency, NOTE_NAMES } from "@/lib/tools/pitch";
 type Copy = Dictionary["tools"]["tuner"];
 
 const OCTAVES = [2, 3, 4, 5] as const;
-const BEATS = [1, 2, 3, 4, 5, 6] as const;
 type Mode = "open" | "chromatic";
 
 // 基準音・メトロノーム（iOS アプリ AURA Tuner & Metronome のブラウザ版）。
@@ -27,7 +26,8 @@ type Mode = "open" | "chromatic";
 // - 基準音とドローンを統合する（「開放弦」= iOS 版と同じ C G D A B♭ E、「12の音」= 全音名 × オクターブ）
 // - このページだけ Apple の最新 OS のような見た目（すりガラスの面・セグメント・丸いボタン）にする。
 //   色はサイトのネイビーを主役にし、ゴールドは文字に使わない（コントラストの決まりはそのまま）
-// - 基準音とメトロノームは一緒に鳴らせる（音階練習で使うため）
+// - チューナーとメトロノームは排他再生（片方を開始すると、もう片方は停止）
+// - アクセント・拍子選択なし。すべてのクリック音を等しくする。
 export default function TunerMetronome({ copy }: { copy: Copy }) {
   const tone = useRef<ToneEngine | null>(null);
   const metro = useRef<MetronomeEngine | null>(null);
@@ -43,9 +43,8 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
 
   const [bpm, setBpm] = useState(120);
   const [bpmText, setBpmText] = useState("120");
-  const [beats, setBeats] = useState<number>(4);
   const [metroOn, setMetroOn] = useState(false);
-  const [beat, setBeat] = useState<number | null>(null);
+  const [beat, setBeat] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("AudioContext" in window || "webkitAudioContext" in window)) {
@@ -54,15 +53,18 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
     }
     tone.current = new ToneEngine();
     metro.current = new MetronomeEngine();
-    metro.current.onBeat = (b) => {
-      setBeat(b);
-      setTimeout(() => setBeat(null), 110);
+    let beatTimer: ReturnType<typeof setTimeout> | null = null;
+    metro.current.onBeat = () => {
+      setBeat(true);
+      if (beatTimer) clearTimeout(beatTimer);
+      beatTimer = setTimeout(() => setBeat(false), 110);
     };
     // 別のタブ・アプリに切り替えるとタイマーが間引かれ拍が乱れるため、メトロノームは止める
     const onHide = () => {
       if (document.visibilityState === "hidden") {
         metro.current?.stop();
         setMetroOn(false);
+        setBeat(false);
       }
     };
     document.addEventListener("visibilitychange", onHide);
@@ -70,6 +72,7 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
       document.removeEventListener("visibilitychange", onHide);
       tone.current?.stop();
       metro.current?.stop();
+      if (beatTimer) clearTimeout(beatTimer);
     };
   }, []);
 
@@ -110,8 +113,14 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
       setToneOn(false);
       return;
     }
+    // 排他制御：AudioContextの再開待ち中も、前の音が開始しないように停止する。
+    metro.current?.stop();
+    setMetroOn(false);
+    setBeat(false);
     setToneOn(true);
-    void run(() => tone.current!.start(freq));
+    void run(async () => {
+      await tone.current!.start(freq);
+    });
   }
 
   function toggleMetro() {
@@ -120,8 +129,10 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
       setMetroOn(false);
       return;
     }
+    // チューナーを即時ミュートし、同時に再生しない。
+    tone.current?.stop();
+    setToneOn(false);
     setMetroOn(true);
-    metro.current!.beatsPerBar = beats;
     void run(() => metro.current!.start(bpm));
   }
 
@@ -132,21 +143,16 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
     metro.current?.setBpm(v);
   }
 
-  function chooseBeats(n: number) {
-    setBeats(n);
-    if (metro.current) metro.current.beatsPerBar = n;
-  }
-
   if (!supported) {
     return <p role="alert" className="rounded-[22px] border border-error bg-error-bg p-4 text-sm text-error">{copy.unsupported}</p>;
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {failed && <p role="alert" className="rounded-[22px] border border-error bg-error-bg p-4 text-sm text-error">{copy.failed}</p>}
 
       <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
-        {/* 基準音 */}
+        {/* チューナー（基準となる音を再生） */}
         <Glass labelledBy="tone-heading">
           <div className="flex items-center justify-between gap-3">
             <h2 id="tone-heading" className="text-[22px] font-bold tracking-tight text-navy">
@@ -274,26 +280,9 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
             <span>{BPM_MAX}</span>
           </div>
 
-          <div className="mt-5">
-            <Segmented
-              label={copy.beatsLabel}
-              showLabel
-              options={BEATS.map((n) => ({ value: String(n), label: n === 1 ? copy.beatsNone : String(n) }))}
-              value={String(beats)}
-              onChange={(v) => chooseBeats(Number(v))}
-            />
-          </div>
-
-          {/* 拍の表示（色が変わるだけ。動きは付けない）。小節の頭は少し大きい丸 */}
-          <div className="mt-6 flex h-5 items-center justify-center gap-2.5" aria-hidden="true">
-            {Array.from({ length: beats }, (_, i) => (
-              <span
-                key={i}
-                className={`rounded-full ${i === 0 && beats > 1 ? "h-5 w-5" : "h-3.5 w-3.5"} ${
-                  metroOn && beat === i ? "bg-navy shadow-[0_0_0_4px_rgb(var(--rgb-navy)/0.15)]" : "bg-navy/15"
-                }`}
-              />
-            ))}
+          {/* 拍子・アクセント設定は設けない。クリック音と拍インジケーターは単一。 */}
+          <div className="mt-7 flex h-5 items-center justify-center" aria-hidden="true">
+            <span className={`h-4 w-4 rounded-full transition-[background-color,box-shadow] ${metroOn && beat ? "bg-navy shadow-[0_0_0_5px_rgb(var(--rgb-navy)/0.15)]" : "bg-navy/15"}`} />
           </div>
 
           <RoundPlay on={metroOn} onClick={toggleMetro} playLabel={copy.playClick} stopLabel={copy.stop} />
@@ -317,7 +306,7 @@ function Glass({ children, labelledBy }: { children: ReactNode; labelledBy?: str
   return (
     <section
       aria-labelledby={labelledBy}
-      className="rounded-[28px] border border-white/70 bg-white/90 p-5 shadow-[0_10px_40px_-12px_rgb(var(--rgb-navy)/0.25),inset_0_1px_0_rgb(255_255_255/0.8)] supports-[backdrop-filter:blur(0)]:bg-white/60 supports-[backdrop-filter:blur(0)]:backdrop-blur-2xl supports-[backdrop-filter:blur(0)]:backdrop-saturate-150 sm:p-7"
+      className="rounded-[30px] border border-white/80 bg-white/90 p-5 shadow-[0_16px_48px_-22px_rgb(var(--rgb-navy)/0.32),inset_0_1px_0_rgb(255_255_255/0.85)] supports-[backdrop-filter:blur(0)]:bg-white/65 supports-[backdrop-filter:blur(0)]:backdrop-blur-2xl supports-[backdrop-filter:blur(0)]:backdrop-saturate-150 sm:p-7"
     >
       {children}
     </section>
