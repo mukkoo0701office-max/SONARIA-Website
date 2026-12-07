@@ -53,7 +53,7 @@ export const es: Dictionary = {
       scores: { label: "Buscar partituras", desc: "Partituras de dominio público gratis" },
       teachers: { label: "Buscar profesor", desc: "Profesores formados en conservatorios" },
       composers: { label: "Por compositor", desc: "Obras por compositor" },
-      tuner: { label: "Nota de referencia y metrónomo", desc: "Nota de referencia y clic en el navegador" },
+      tuner: { label: "Afinador y metrónomo", desc: "Afinador y metrónomo en el navegador" },
       lessons: { label: "Clases", desc: "Clases de violín (estudio y a domicilio)" },
       bowing: { label: "Arcos y digitaciones", desc: "Digitaciones y arcos escritos en tu partitura" },
       recording: { label: "Grabaciones", desc: "Violín en vivo grabado a distancia" },
@@ -170,7 +170,7 @@ export const es: Dictionary = {
       scores: { title: "Buscar partituras", body: "Busca partituras de dominio público por compositor, formación o instrumento y descárgalas gratis." },
       teachers: { title: "Buscar profesor", body: "Busca profesores formados en conservatorios por zona e instrumento. Publicar y contactar es gratis." },
       composers: { title: "Por compositor", body: "De Bach a Debussy, obras agrupadas por compositor." },
-      tuner: { title: "Nota de referencia y metrónomo", body: "Notas de referencia para cuerdas al aire o las 12 notas (la=440/442 Hz) y un metrónomo con compases, en el navegador." },
+      tuner: { title: "Afinador y metrónomo", body: "Afinador con cuerdas al aire o las 12 notas (la=440/442 Hz) y metrónomo sencillo en el navegador." },
     },
     webItems: {
       templates: { title: "Plantillas web", body: "Tres diseños para músicos, escuelas y tiendas. Pruébalos gratis." },
@@ -1186,9 +1186,9 @@ export const es: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "Nota de referencia y metrónomo",
-      lead: "Una nota de referencia (bordón) y un metrónomo, listos en el navegador. Gratis y sin registro.",
-      toneHeading: "Nota de referencia",
+      pageTitle: "Afinador y metrónomo",
+      lead: "Un afinador y un metrónomo, listos en el navegador. Gratis y sin registro.",
+      toneHeading: "Afinador",
       toneHelp: "La nota elegida suena de forma continua: para afinar o como referencia en escalas y dobles cuerdas.",
       modeLabel: "Elegir notas",
       modeOpen: "Cuerdas al aire",
@@ -1201,8 +1201,6 @@ export const es: Dictionary = {
       bpmLabel: "Tempo (BPM)",
       slower: "Bajar el tempo en 1",
       faster: "Subir el tempo en 1",
-      beatsLabel: "Compás (acento)",
-      beatsNone: "Ninguno",
       playClick: "Iniciar",
       stop: "Detener",
       unsupported: "Este navegador no admite la reproducción de audio (Web Audio). Abre la página en una versión reciente de Chrome, Safari, Edge o Firefox.",
@@ -1210,7 +1208,7 @@ export const es: Dictionary = {
       notesHeading: "Notas",
       notes: [
         "En iPhone y iPad puede que no suene nada con el modo silencio activado. Desactívalo y sube el volumen.",
-        "La nota de referencia y el metrónomo pueden sonar a la vez.",
+        "El afinador y el metrónomo no suenan a la vez. Iniciar uno detiene el otro.",
         "Al cambiar a otra pestaña o app, el metrónomo se detiene para que el pulso no se desajuste.",
         "El tempo va de 30 a 300 BPM. Todo el sonido se genera en tu dispositivo; no se envía nada.",
       ],
@@ -1219,7 +1217,7 @@ export const es: Dictionary = {
   seasonal: {
     weekend: "¿Practicas este fin de semana?",
     weekendScores: "Buscar partituras",
-    weekendTuner: "Nota de referencia y metrónomo",
+    weekendTuner: "Afinador y metrónomo",
     musicDays: {
       musicDay: "Hoy es la Fiesta de la Música (Fête de la Musique), que se celebra en todo el mundo en el solsticio de verano.",
       internationalMusicDay: "Hoy es el Día Internacional de la Música, instituido por el Consejo Internacional de la Música en 1975.",
