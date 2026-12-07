@@ -35,3 +35,10 @@ All three are standalone scalable static SVGs (no scripts, external assets, anim
 - `monthly/june-rain-glass.svg` — June, 960×540 viewBox, 499 ASCII bytes. Static misted-glass wash and six fine rain strokes; no animated raindrops. Ensure legibility on mobile.
 
 All three are standalone static SVGs with no scripts, external assets, fonts, or animation. Intended as optional background accents behind content; use `alt=""`, `aria-hidden="true"`, `pointer-events:none`, and test contrast/cropping. No production wiring or main-branch changes.
+
+## 2026-12-08 monthly set (July–September)
+- `monthly/july-clear-breeze.svg` — July / transparent sky-blue breeze strokes, low contrast; 960×540 viewBox; 478 UTF-8 bytes. Decorative background only; avoid text/controls.
+- `monthly/august-sunshade.svg` — August / shaded late-summer diagonal sunlight, no animation; 960×540 viewBox; 487 UTF-8 bytes. Decorative background only; avoid text/controls.
+- `monthly/september-harvest-lines.svg` — September / early-autumn fine grain-like lines, separate from autumn-amber; 960×540 viewBox; 600 UTF-8 bytes. Decorative background only; avoid text/controls.
+
+Static, responsive SVGs; no scripts, fonts, external dependencies, instruments, or motion. Use one at a time behind content with `alt=""`, `aria-hidden="true"`, `pointer-events:none`; check contrast and mobile crop. Not imported into production. July's blue breeze, August's diagonal shade, and September's sparse harvest lines are distinct from existing June rain, summer daylight and autumn amber overlays.
