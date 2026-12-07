@@ -35,7 +35,8 @@ export default async function TunerPage({ params }: Props) {
         <div className="mt-7">
           <TunerMetronome copy={t} />
         </div>
-        <div className="mt-12 border-t border-navy/10 pt-2">
+        {/* 広告は操作部から離し、下のシェアボタンとも間をあける（広告の枠に区切り線があるため、ここでは線を引かない） */}
+        <div className="mb-10 mt-12">
           <AdSenseSlot unit="tools-tuner-bottom" t={getDictionary(locale as Locale).library.adsense} />
         </div>
       </div>

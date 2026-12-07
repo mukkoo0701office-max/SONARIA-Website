@@ -158,9 +158,13 @@ export class ToneEngine {
   stop() {
     ++this.generation;
     if (!this.gain || !shared) return;
-    this.gain.gain.cancelScheduledValues(shared.currentTime);
-    // 排他切替時に残響が重ならないように即時ミュート。
-    this.gain.gain.setValueAtTime(0, shared.currentTime);
+    // 排他切替時に残響が重ならないよう、すぐに消す。ただし音量をいきなり 0 にすると波形が途中で切れて
+    // 「プツッ」と雑音が出るため、5 ms だけかけて下げる（耳には即時に聞こえる長さ）
+    const g = this.gain.gain;
+    const t = shared.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0, t + 0.005);
   }
 }
 
