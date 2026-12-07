@@ -53,7 +53,7 @@ export const fr: Dictionary = {
       scores: { label: "Trouver des partitions", desc: "Partitions du domaine public à télécharger gratuitement" },
       teachers: { label: "Trouver un professeur", desc: "Professeurs formés en conservatoire" },
       composers: { label: "Par compositeur", desc: "Œuvres classées par compositeur" },
-      tuner: { label: "Note de référence et métronome", desc: "Note de référence et clic dans le navigateur" },
+      tuner: { label: "Accordeur et métronome", desc: "Accordeur et métronome dans le navigateur" },
       lessons: { label: "Cours", desc: "Cours de violon (studio et à domicile)" },
       bowing: { label: "Coups d’archet et doigtés", desc: "Doigtés et coups d’archet notés sur votre partition" },
       recording: { label: "Enregistrement", desc: "Violon enregistré à distance" },
@@ -170,7 +170,7 @@ export const fr: Dictionary = {
       scores: { title: "Trouver des partitions", body: "Cherchez des partitions du domaine public par compositeur, formation ou instrument et téléchargez-les gratuitement." },
       teachers: { title: "Trouver un professeur", body: "Cherchez des professeurs formés en conservatoire par région et instrument. Inscription et contact gratuits." },
       composers: { title: "Par compositeur", body: "De Bach à Debussy, les œuvres classées par compositeur." },
-      tuner: { title: "Note de référence et métronome", body: "Notes de référence pour les cordes à vide ou les 12 notes (la=440/442 Hz) et un métronome avec mesures, dans le navigateur." },
+      tuner: { title: "Accordeur et métronome", body: "Accordeur avec cordes à vide ou 12 notes (la=440/442 Hz) et métronome simple dans le navigateur." },
     },
     webItems: {
       templates: { title: "Modèles de sites web", body: "Trois designs pour musiciens, écoles et boutiques. Essai gratuit." },
@@ -1186,9 +1186,9 @@ export const fr: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "Note de référence et métronome",
-      lead: "Une note de référence (bourdon) et un métronome, directement dans votre navigateur. Gratuit et sans inscription.",
-      toneHeading: "Note de référence",
+      pageTitle: "Accordeur et métronome",
+      lead: "Un accordeur et un métronome, directement dans votre navigateur. Gratuit et sans inscription.",
+      toneHeading: "Accordeur",
       toneHelp: "La note choisie est jouée en continu : pour vous accorder, ou comme repère pour les gammes et les doubles cordes.",
       modeLabel: "Choisir les notes",
       modeOpen: "Cordes à vide",
@@ -1201,8 +1201,6 @@ export const fr: Dictionary = {
       bpmLabel: "Tempo (BPM)",
       slower: "Diminuer le tempo de 1",
       faster: "Augmenter le tempo de 1",
-      beatsLabel: "Mesure (accent)",
-      beatsNone: "Aucune",
       playClick: "Démarrer",
       stop: "Arrêter",
       unsupported: "Ce navigateur ne prend pas en charge la lecture audio (Web Audio). Ouvrez la page dans une version récente de Chrome, Safari, Edge ou Firefox.",
@@ -1210,7 +1208,7 @@ export const fr: Dictionary = {
       notesHeading: "Remarques",
       notes: [
         "Sur iPhone et iPad, aucun son ne sort parfois en mode silencieux. Désactivez-le et montez le volume.",
-        "La note de référence et le métronome peuvent jouer ensemble.",
+        "L’accordeur et le métronome ne jouent pas simultanément. Démarrer l’un arrête l’autre.",
         "Passer à un autre onglet ou à une autre app arrête le métronome, pour éviter un battement irrégulier.",
         "Le tempo va de 30 à 300 BPM. Tous les sons sont générés sur votre appareil ; rien n’est envoyé.",
       ],
@@ -1219,7 +1217,7 @@ export const fr: Dictionary = {
   seasonal: {
     weekend: "Vous travaillez ce week-end ?",
     weekendScores: "Trouver des partitions",
-    weekendTuner: "Note de référence et métronome",
+    weekendTuner: "Accordeur et métronome",
     musicDays: {
       musicDay: "Aujourd’hui, c’est la Fête de la Musique, célébrée dans le monde entier le jour du solstice d’été.",
       internationalMusicDay: "Aujourd’hui, c’est la Journée internationale de la musique, instituée par le Conseil international de la musique en 1975.",
