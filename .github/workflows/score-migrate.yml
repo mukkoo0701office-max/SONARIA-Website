@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils fonts-noto-cjk > /dev/null
           pip install -q -r tools/score-migration/requirements.txt
       # 管理人が手動で取得した PDF は一時ブランチ tmp/score-intake-pdfs で受け取る（処理後に消す）
       - name: Intake files
@@ -81,12 +81,15 @@ jobs:
           name: catalog-report
           path: /tmp/catalog-report.md
           if-no-files-found: ignore
+      # 新しく登録した作品のシェア用カード画像（OGP）を作る（2026-12-08）
+      - name: Share cards
+        run: python tools/og/work_cards.py
       - name: Commit catalog and preview images
         if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/scores frontend/src/data/scores/catalog.json
+          git add frontend/public/scores frontend/public/og frontend/src/data/scores/catalog.json
           git diff --cached --quiet && exit 0
           git commit -q -m "chore(scores): 楽譜をカタログに登録（権利確認前・プレビューのみ表示）"
           git pull -q --rebase origin "${GITHUB_REF_NAME}"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AddToListButton from "@/components/tools/AddToListButton";
 import { getDictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
@@ -14,6 +15,8 @@ type Props = {
   bytes: number;
   preview?: { file: string; width: number; height: number } | null;
   locale: Locale; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
+  listItem?: { w: string; e: string; a: string }; // 楽譜リストに入れるときの ID（2026-12-08）
+  listHref?: string;
 };
 
 function formatSize(bytes: number): string {
@@ -22,8 +25,9 @@ function formatSize(bytes: number): string {
 
 // 1 ファイル（1 パート）の表示。PDF は「プレビュー」を押すまで読み込まない（通信量と表示速度のため）。
 // 1 ページ目の画像があれば先に表示する（幅・高さを指定してレイアウトのずれを防ぐ）
-export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale }: Props) {
+export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale, listItem, listHref }: Props) {
   const t = getDictionary(locale).library.work;
+  const sl = getDictionary(locale).shareList;
   const [open, setOpen] = useState(false);
   // プレビュー環境では PDF をサイトに含めず、リリースの添付ファイルから取得する。
   // 添付ファイルはブラウザ内表示ができない（必ずダウンロードになる）ため、そのときはプレビュー・ブラウザで開くを出さない
@@ -74,6 +78,12 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
             </a>
           </div>
           {useRemote && <p className="mt-1.5 text-[11px] text-muted">{t.remoteNote}</p>}
+          {listItem && listHref && (
+            // ダウンロードのボタンと間をあけ、別の行に置く（押し間違いを防ぐ）
+            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-2.5">
+              <AddToListButton item={listItem} listHref={listHref} copy={{ add: sl.add, added: sl.added, viewList: sl.viewList }} />
+            </div>
+          )}
         </div>
       </div>
       {open && <iframe id={frameId} src={src} title={t.iframeTitle(label)} className="mt-3 h-[75vh] w-full rounded border border-line bg-white" />}
