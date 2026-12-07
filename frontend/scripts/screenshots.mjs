@@ -17,9 +17,15 @@ async function section(name, fn) {
   try {
     await fn();
   } catch (e) {
-    check(`section ${name} stopped`, false, String(e?.message ?? e).split("\n")[0]);
+    // どの行で止まったか分かるように、このファイルの行番号を添える
+    const at = (String(e?.stack ?? "").match(/screenshots\.mjs:(\d+)/) ?? [])[1];
+    check(`section ${name} stopped${at ? ` at line ${at}` : ""}`, false, String(e?.message ?? e).split("\n")[0]);
   }
 }
+
+// 期待する件数はカタログから数える（作品が増えても確認を書き換えなくて済むように）
+const beethovenWorks = catalog.works.filter((w) => w.composerId === "beethoven").length;
+const beethovenQuartets = catalog.works.filter((w) => w.composerId === "beethoven" && w.scoring === "string-quartet").length;
 
 async function shot(page, name, fullPage = true) {
   await page.screenshot({ path: `${outDir}/${name}.png`, fullPage });
@@ -106,7 +112,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 
   // スマホ: ハンバーガー
   if (vpName === "mobile") {
-    const menuBtn = page.locator("header button[aria-expanded]");
+    const menuBtn = page.locator("#nav-tab-open"); // 2026-12: ハンバーガーをやめ、ヘッダーのまとまり（タブ）がメニューを開く
     await menuBtn.click();
     await page.waitForTimeout(300);
     check("mobile: menu opens", (await menuBtn.getAttribute("aria-expanded")) === "true");
@@ -180,7 +186,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check(`${vpName}: picking a form does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
   const numbers = await page.locator('[role="listbox"]:visible [role="option"]').allInnerTexts();
-  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === 9 && numbers[0].includes("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.replace("作品番号\n", "").split("\n")[0]).join(","));
+  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === beethovenQuartets && numbers[0].includes("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.replace("作品番号\n", "").split("\n")[0]).join(","));
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-numbers.png` });
   await opt("第6番").click();
   await page.waitForTimeout(300);
@@ -222,7 +228,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "この条件で探す" }).first().click();
   await page.waitForTimeout(400);
-  check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === 24, `${page.url()} → ${await resultCount()}`);
+  check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === beethovenWorks, `${page.url()} → ${await resultCount()}`);
 
   // 候補一覧のスクロール（スマホ幅でも一覧の中だけが動き、選ばれない・移らない）
   await page.locator("#score-q").focus();
@@ -236,7 +242,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   const scrolled = await lb.evaluate((el) => el.scrollTop);
   check(`${vpName}: suggestion list scrolls by itself`, (!scrollable || scrolled > 0) && (await lb.isVisible()), `scrollable=${scrollable} top=${scrolled}`);
-  check(`${vpName}: scrolling the list does not pick or search`, (await chipsOf("score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲" && (await resultCount()) === 24, `${(await chipsOf("score-q")).join("|")} ${await resultCount()}`);
+  check(`${vpName}: scrolling the list does not pick or search`, (await chipsOf("score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲" && (await resultCount()) === beethovenWorks, `${(await chipsOf("score-q")).join("|")} ${await resultCount()}`);
   await shot(page, `${vpName}-ja-scores-stage-scroll`, false);
   await page.keyboard.press("Escape");
 
@@ -321,7 +327,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.selectOption("#quick-score-fmt", "string-quartet");
   await page.waitForTimeout(200);
   const homeCount = await page.locator('form:has(#quick-score-q) [aria-live="polite"]').innerText();
-  check(`${vpName}: home score search shows live count`, /9作品が該当/.test(homeCount), homeCount);
+  check(`${vpName}: home score search shows live count`, new RegExp(`${beethovenQuartets}作品が該当`).test(homeCount), homeCount);
   await shot(page, `${vpName}-ja-home-score-search`, false);
   await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
   await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-score-search-form.png` });
@@ -330,7 +336,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(500);
   // 「現在 n 作品を表示中（全 N 作品）」の n
   const fromHomeCount = await resultCount();
-  check(`${vpName}: score quick search carries query`, decodeURIComponent(page.url()).includes("q=ベートーヴェン") && page.url().includes("fmt=string-quartet") && page.url().includes("players=4") && fromHomeCount === 9, `${page.url()} → ${fromHomeCount}`);
+  check(`${vpName}: score quick search carries query`, decodeURIComponent(page.url()).includes("q=ベートーヴェン") && page.url().includes("fmt=string-quartet") && page.url().includes("players=4") && fromHomeCount === beethovenQuartets, `${page.url()} → ${fromHomeCount}`);
   await shot(page, `${vpName}-ja-scores-from-home`);
 
   // 講師の簡易検索 → 講師検索ページへ条件を引き継ぐ
@@ -621,6 +627,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // プレビュー環境では PDF をリリースの添付ファイルから取得する（ダウンロードのリンクが外部 URL になる）
   await page.goto(`${base}/ja/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
   const dl = await page.locator("a[download]").first().getAttribute("href");
+  check(`${vpName}: PDF download points to release asset`, Boolean(dl && dl.includes("/releases/download/scores-v1/")), String(dl));
   // Amazon の広告枠: ページ最下部の 1 枠だけ（運営者の指示 2026-11-27）。トラッキング ID と rel="sponsored"、関連作品より後
   const adSel = 'aside#amazon-search, aside[aria-labelledby="amazon-search"], aside[aria-labelledby="amazon-banner"], aside[aria-labelledby="amazon-related"]';
   const adCount = await page.locator(adSel).count();
@@ -726,7 +733,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     }
   }
 
-  check(`${vpName}: PDF download points to release asset`, Boolean(dl && dl.includes("/releases/download/scores-v1/")), String(dl));
 
   // 統合申込フォーム（Issue #13）。料金の受け入れテストと、送信先未設定時に「未接続」を表示することを確かめる
   const yenText = async () => (await page.locator("#order-summary + dl, section[aria-labelledby='order-summary'] dl").first().innerText()).replace(/\s+/g, " ").trim();
@@ -924,7 +930,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check("iphone: chip × removes only that chip", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲", await chips("score-q"));
   await page.getByRole("button", { name: "この条件で探す" }).first().tap();
   await page.waitForTimeout(400);
-  check("iphone: partial search (composer + form)", page.url().includes("kind=string-quartet") && (await resultCount()) === 9, `${page.url()} → ${await resultCount()}`);
+  check("iphone: partial search (composer + form)", page.url().includes("kind=string-quartet") && (await resultCount()) === beethovenQuartets, `${page.url()} → ${await resultCount()}`);
   await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });
   check("iphone: no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await context.close();
