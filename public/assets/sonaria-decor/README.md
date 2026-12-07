@@ -28,3 +28,10 @@ These files are proposals in the asset branch only. No live site integration or 
 - `monthly/march-bud-trace.svg` — March, 960×540 viewBox, 673 UTF-8 bytes. Sparse early-spring bud linework at opposite corners, visually distinct from the fuller spring-leaves overlay. Keep away from important controls and text.
 
 All three are standalone scalable static SVGs (no scripts, external assets, animations or fonts). Suggested usage: `<img src="..." alt="" aria-hidden="true">` positioned behind content with `pointer-events:none`. Use only one monthly overlay at a time, and verify mobile crop and text contrast. Month selection and live integration are intentionally not included.
+
+## 2026-12-08 monthly set (April–June)
+- `monthly/april-petal-trace.svg` — April, 960×540 viewBox, 534 ASCII bytes. Sparse blush petal traces in opposite corners, distinct from March's budding branches. Decorative only; keep away from headings.
+- `monthly/may-green-light.svg` — May, 960×540 viewBox, 501 ASCII bytes. Two restrained sage radial washes and faint contours. Use at most one overlay on an off-white surface.
+- `monthly/june-rain-glass.svg` — June, 960×540 viewBox, 499 ASCII bytes. Static misted-glass wash and six fine rain strokes; no animated raindrops. Ensure legibility on mobile.
+
+All three are standalone static SVGs with no scripts, external assets, fonts, or animation. Intended as optional background accents behind content; use `alt=""`, `aria-hidden="true"`, `pointer-events:none`, and test contrast/cropping. No production wiring or main-branch changes.
