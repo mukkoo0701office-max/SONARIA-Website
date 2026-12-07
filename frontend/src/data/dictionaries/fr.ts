@@ -56,7 +56,7 @@ export const fr: Dictionary = {
       composers: { label: "Par compositeur", desc: "Œuvres classées par compositeur" },
       list: { label: "Liste de partitions", desc: "Envoyer devoirs ou répartition des parties par lien" },
       tuner: { label: "Accordeur et métronome", desc: "Accordeur et métronome dans le navigateur" },
-      lessons: { label: "Cours", desc: "Cours de violon (studio et à domicile)" },
+      lessons: { label: "Cours", desc: "Cours de violon (Ota-ku, Tokyo, et à domicile)" },
       bowing: { label: "Coups d’archet et doigtés", desc: "Doigtés et coups d’archet notés sur votre partition" },
       recording: { label: "Enregistrement", desc: "Violon enregistré à distance" },
       performance: { label: "Concerts", desc: "Concerts, événements et cérémonies" },
@@ -189,7 +189,7 @@ export const fr: Dictionary = {
     note: "Il s’agit de services payants de SONARIA. Ils n’ont aucune incidence sur les résultats ni sur l’ordre de la recherche de professeurs.",
     items: {
       bowing: { title: "Coups d’archet & doigtés", body: "Des parties de violon annotées de doigtés et de coups d’archet alliant jouabilité et musicalité." },
-      lessons: { title: "Cours", body: "Cours de violon pour enfants et adultes, dans notre studio d’Unoki (Tokyo) ou à votre domicile." },
+      lessons: { title: "Cours", body: "Cours de violon pour enfants et adultes, à Unoki (Ota-ku, Tokyo) ou à votre domicile." },
       recording: { title: "Enregistrement", body: "Violon live pour chansons, vidéos et musique d’ambiance, enregistré à distance par échange de fichiers." },
       performance: { title: "Prestations", body: "Prestations live pour concerts, événements et cérémonies." },
       web: { title: "Création de sites web", body: "Sites web pour musiciens, écoles de musique et petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
@@ -430,9 +430,16 @@ export const fr: Dictionary = {
         {
           heading: "Lieu & format",
           items: [
-            "Studio : Unoki, Ota-ku, Tokyo (5 min à pied de la gare d’Unoki, Tokyu Tamagawa Line)",
+            "Lieu : Unoki, Ota-ku, Tokyo (l’adresse exacte vous est communiquée une fois la réservation confirmée)",
             "Cours à domicile : à Tokyo et dans la préfecture de Kanagawa",
             "Horaires : entre 9 h et 22 h, en général une heure par cours",
+          ],
+        },
+        {
+          heading: "Annulation et report",
+          items: [
+            "Si vous prévenez au plus tard la veille du cours, l’annulation ou le report est gratuit",
+            "Une annulation le jour du cours est facturée la moitié du tarif",
           ],
         },
         {
@@ -461,7 +468,7 @@ export const fr: Dictionary = {
         { heading: "Notre approche", paragraphs: ["Nous saisissons le contexte de votre morceau et n’ajoutons que les notes nécessaires, là où elles sont nécessaires."] },
         {
           heading: "Conditions d’enregistrement",
-          paragraphs: ["Nous enregistrons avec un violon de grande qualité au studio Kamekichi Ongakudo (3 min à pied de la gare d’Unoki, Tokyu Tamagawa Line)."],
+          paragraphs: ["Nous enregistrons avec un violon de grande qualité dans notre studio à domicile."],
         },
         {
           heading: "Comment commander",
@@ -471,6 +478,20 @@ export const fr: Dictionary = {
             "Envoyez un mix stéréo et une partition ou des données MIDI (merci de quantifier et de nettoyer le MIDI si possible)",
             "Nous enregistrons à partir de vos données",
             "Nous livrons des fichiers WAV (une piste par partie) par e-mail ou par un service de transfert de fichiers",
+          ],
+        },
+        {
+          heading: "Ce que comprend le tarif",
+          items: [
+            "Jusqu’à deux réenregistrements après la livraison sont gratuits",
+            "Les fichiers audio sont livrés au format de votre choix (WAV 48 kHz / 24 bits par défaut)",
+          ],
+        },
+        {
+          heading: "Utilisation de l’enregistrement",
+          items: [
+            "Vous pouvez utiliser l’enregistrement livré à des fins commerciales, notamment en streaming, à la vente ou dans des vidéos",
+            "La mention de l’interprète est facultative",
           ],
         },
       ],
@@ -612,7 +633,7 @@ export const fr: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Mentions prévues par la loi japonaise sur certaines transactions commerciales",
-      lead: "Informations exigées par la loi japonaise concernant les services payants de SONARIA (doigtés et coups d’archet, enregistrement, prestations).",
+      lead: "Informations exigées par la loi japonaise concernant les services payants de SONARIA (cours, doigtés et coups d’archet, enregistrement, prestations).",
       sections: [
         { heading: "Vendeur", items: ["SONARIA"] },
         { heading: "Responsable, adresse et numéro de téléphone", items: ["Nous les communiquons sans délai sur demande. Contactez-nous via la page de contact."] },
@@ -623,10 +644,11 @@ export const fr: Dictionary = {
         { heading: "Moment du paiement", items: ["Le paiement intégral est demandé avant le travail ou la prestation (paiement anticipé). Veuillez payer avant la date limite indiquée dans l’avis de paiement envoyé une fois le prix fixé."] },
         { heading: "Délai de fourniture", items: ["Nous commençons après confirmation de votre paiement et livrons à la date indiquée. Les fichiers sont envoyés par e-mail ou par un service de transfert de fichiers. Les prestations ont lieu à la date et à l’heure réservées."] },
         { heading: "Annulation et remboursement (doigtés et coups d’archet, enregistrement)", items: ["En cas d’annulation avant le début du travail, nous remboursons l’intégralité du montant payé.", "Une fois le travail commencé, l’annulation et le remboursement ne sont pas possibles.", "Nous corrigeons gratuitement toute erreur de notre part."] },
+        { heading: "Annulation et remboursement (cours)", items: ["Si vous prévenez au plus tard la veille du cours, l’annulation est gratuite (tout montant payé est intégralement remboursé) ou le cours peut être reporté.", "Une annulation le jour du cours est facturée la moitié du tarif."] },
         { heading: "Annulation et remboursement (prestations)", items: ["Nous les indiquons individuellement lors du devis."] },
         { heading: "Conditions techniques", items: ["Les livrables sont des fichiers PDF (partitions) ou WAV (audio). Assurez-vous de pouvoir les ouvrir ou les lire."] },
       ],
-      footnote: "Établie le 29 novembre 2026. Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+      footnote: "Établie le 29 novembre 2026. Modifiée le 8 décembre 2026 (ajout de l’annulation et du remboursement des cours). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
     },
     profile: {
       title: "À propos du responsable éditorial",

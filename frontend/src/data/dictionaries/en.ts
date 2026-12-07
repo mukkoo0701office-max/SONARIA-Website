@@ -56,7 +56,7 @@ export const en: Dictionary = {
       composers: { label: "Browse by composer", desc: "Works listed by composer" },
       list: { label: "Score List", desc: "Send assignments or part lists as a link" },
       tuner: { label: "Tuner & Metronome", desc: "Tuner and metronome in your browser" },
-      lessons: { label: "Lessons", desc: "Violin lessons (studio and home visits)" },
+      lessons: { label: "Lessons", desc: "Violin lessons (Ota-ku, Tokyo, and home visits)" },
       bowing: { label: "Bowing & fingering", desc: "Fingerings and bowings written into your score" },
       recording: { label: "Recording requests", desc: "Live violin, recorded remotely" },
       performance: { label: "Performance requests", desc: "Concerts, events and ceremonies" },
@@ -189,7 +189,7 @@ export const en: Dictionary = {
     note: "These are paid SONARIA services. They do not affect teacher search listings or order.",
     items: {
       bowing: { title: "Bowing & fingering", body: "Violin parts marked with fingerings and bowings that balance playability and musicality." },
-      lessons: { title: "Lessons", body: "Violin lessons for children and adults, at our studio in Unoki, Tokyo, or at your home." },
+      lessons: { title: "Lessons", body: "Violin lessons for children and adults, in Unoki (Ota-ku, Tokyo) or at your home." },
       recording: { title: "Recording", body: "Live violin for songs, video and BGM, recorded remotely through file exchange." },
       performance: { title: "Performance", body: "Live performances for concerts, events and ceremonies." },
       web: { title: "Website design", body: "Websites for musicians, studios and small businesses. Try three designs for free." },
@@ -431,9 +431,16 @@ export const en: Dictionary = {
         {
           heading: "Location & format",
           items: [
-            "Studio: Unoki, Ota-ku, Tokyo (5 min walk from Unoki Sta., Tokyu Tamagawa Line)",
+            "Location: Unoki, Ota-ku, Tokyo (we will tell you the exact place once your booking is confirmed)",
             "Visiting lessons: within Tokyo and Kanagawa",
             "Hours: between 9:00 and 22:00, usually one hour per lesson",
+          ],
+        },
+        {
+          heading: "Cancellations and rescheduling",
+          items: [
+            "If you let us know by the day before the lesson, you can cancel or reschedule free of charge",
+            "Cancellations on the day of the lesson are charged at half the lesson fee",
           ],
         },
         {
@@ -462,7 +469,7 @@ export const en: Dictionary = {
         { heading: "Our approach", paragraphs: ["We read the context of your track and add only the notes it needs, where it needs them."] },
         {
           heading: "Recording environment",
-          paragraphs: ["We record with a fine violin at Kamekichi Ongakudo studio (3 min walk from Unoki Sta., Tokyu Tamagawa Line)."],
+          paragraphs: ["We record with a fine violin in our home recording setup."],
         },
         {
           heading: "How to order",
@@ -472,6 +479,20 @@ export const en: Dictionary = {
             "Send a 2-mix and a score or MIDI data (please quantize and trim MIDI where possible)",
             "We record based on your data",
             "We deliver WAV files (one track per part) by email or a file transfer service",
+          ],
+        },
+        {
+          heading: "What the fee includes",
+          items: [
+            "Up to two retakes after delivery are free",
+            "Audio is delivered in the format you need (48 kHz / 24-bit WAV unless you specify otherwise)",
+          ],
+        },
+        {
+          heading: "Using the recording",
+          items: [
+            "You may use the delivered recording commercially, including streaming, sales and video productions",
+            "Crediting the performer is optional",
           ],
         },
       ],
@@ -614,7 +635,7 @@ export const en: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Notice under the Specified Commercial Transactions Act",
-      lead: "Information required by Japanese law about the paid services SONARIA provides (fingering and bowing, recording, performances).",
+      lead: "Information required by Japanese law about the paid services SONARIA provides (lessons, fingering and bowing, recording, performances).",
       sections: [
         { heading: "Seller", items: ["SONARIA"] },
         { heading: "Person in charge, address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
@@ -625,10 +646,11 @@ export const en: Dictionary = {
         { heading: "When payment is due", items: ["Full payment is required before work or the performance (prepayment). Please pay by the deadline in the payment notice we send once the price is confirmed."] },
         { heading: "When the service is provided", items: ["We start work after confirming your payment and deliver by the date we told you. Files are sent by email or a file transfer service. Performances take place at the booked date and time."] },
         { heading: "Cancellation and refunds (fingering and bowing, recording)", items: ["If you cancel before we start work, we refund the full amount paid.", "Once work has started, we cannot accept cancellations or refunds.", "We fix any errors on our side free of charge."] },
+        { heading: "Cancellation and refunds (lessons)", items: ["If you let us know by the day before the lesson, you can cancel free of charge (any amount paid is refunded in full) or reschedule.", "Cancellations on the day of the lesson are charged at half the lesson fee."] },
         { heading: "Cancellation and refunds (performances)", items: ["We explain these individually when we send a quote."] },
         { heading: "Requirements", items: ["Deliverables are PDF (scores) or WAV (audio) files. Please make sure you can open or play them."] },
       ],
-      footnote: "Established: 29 November 2026. This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 29 November 2026. Revised: 8 December 2026 (lesson cancellation and refunds added). This translation is provided for reference only; the Japanese version prevails.",
     },
     profile: {
       title: "About the curator",
