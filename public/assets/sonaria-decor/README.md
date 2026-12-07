@@ -21,3 +21,10 @@ SVGs are newly authored lightweight approximations, **not copies of the previous
 - `weekday/weekday-accents.css` — Monday–Sunday, 1,165 UTF-8 bytes; opt-in static gradient and thin border. Set `data-sonaria-weekday="mon"` through `"sun"` on an ancestor and add `sonaria-weekday-accent` to a noninteractive section. No JavaScript or animation required; host integration must set the day according to the desired locale/timezone. Contrast-increase preference removes the background. Do not apply to form controls or text.
 
 These files are proposals in the asset branch only. No live site integration or deployment. SVG dimensions are scalable; use CSS sizing and opacity as needed. Keep overlays outside the text foreground and check actual page contrast before release.
+
+## 2026-12-08 monthly set (January–March)
+- `monthly/january-frost.svg` — January, 960×540 viewBox, 574 UTF-8 bytes. Fine winter frost geometry at upper-left and lower-right; decorative only, no motion. Avoid placing over body text.
+- `monthly/february-soft-halo.svg` — February, 960×540 viewBox, 535 UTF-8 bytes. Restrained warm halo at upper-right, distinct from the all-season winter-light overlay. Use as one background layer at low opacity.
+- `monthly/march-bud-trace.svg` — March, 960×540 viewBox, 673 UTF-8 bytes. Sparse early-spring bud linework at opposite corners, visually distinct from the fuller spring-leaves overlay. Keep away from important controls and text.
+
+All three are standalone scalable static SVGs (no scripts, external assets, animations or fonts). Suggested usage: `<img src="..." alt="" aria-hidden="true">` positioned behind content with `pointer-events:none`. Use only one monthly overlay at a time, and verify mobile crop and text contrast. Month selection and live integration are intentionally not included.
