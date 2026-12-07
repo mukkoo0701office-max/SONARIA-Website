@@ -1,3 +1,27 @@
+# 最新監査サマリー（2026-12-08 04:20 JST）
+
+**新規の問題なし（今回確認した差分・コード範囲）。** 前回03:16のレポートはmainが02:16時点から2コミット・300ファイル変更と記録。現在、基準SHA `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` からmainへの比較は **4コミット、300ファイル**（作品OG画像298件、その他2件）。前回03:16のmain完全SHAがレポートに記録されていないため、**前回からの正確な追加コミット数は確定できない**。確認した非画像変更は `.github/workflows/ci.yml`、`.github/workflows/score-migrate.yml`。CLAUDE.mdと承認済みUI仕様を照合し、主要な既存課題の関連コードを再取得。公開・プレビュー実操作、スマホ/PC実機、ビルド・E2E・Actions実行結果、本番Supabase・Stripe・メール・Apple Calendarは未検証。以下の再現手順は実施済みではなくテスト計画。
+
+## 重要度上位5件（コード上の事実／条件付き影響）
+
+1. **OPS-001｜最優先・継続｜Supabase本番migration適用未確認**。対象 `.github/workflows/supabase-deploy.yml` の `Show pending migrations` と `Apply migrations`。**確認済み**：手動の `supabase migration list` / `db push` 定義。**未確認**：本番DBの適用履歴。**再現計画**：Actions実行ログとDB migration履歴を読み取り専用で突合。**影響（条件付き）**：未適用なら予約・管理保存が失敗し得る。**Claude指示**：適用済／未適用／不明を証拠付き分類し、承認なしのpushをしない。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+2. **AUDIO-NEW-001｜高・継続｜再生失敗時のUI不整合**。対象 `frontend/src/components/tools/TunerMetronome.tsx` の `run`、`toggleTone`、`toggleMetro`（今回blob `c02beb78`）。**確認済み**：非同期 `start` 完了前に `setToneOn(true)` / `setMetroOn(true)`、catchは `setFailed(true)` のみ。**再現計画**：AudioContext.resumeをrejectさせ、音声・ボタン・ariaの整合性を検証。**影響（推測）**：無音なのに「停止」表示。**Claude指示**：pending/playing分離、失敗時off復帰、遅延・連打・拒否のテスト。**文面前→後**：「停止」（失敗時）→「再生」＋「音声を再生できませんでした。もう一度お試しください」。**改善確認**：onBeatタイマーは前回より明示的なclearTimeoutを持つが、停止直後の全経路でクリアされるかは未確認。
+
+3. **ORDER-NEW-001｜高・継続｜申込フォーム通信例外時の復帰**。対象 `frontend/src/components/orders/ServiceOrderForm.tsx` の送信処理。**確認済み（前回から継承）**：一部の `await submitOrder` 経路で `setSubmitting(false)` にfinallyがない。**再現計画**：通信をrejectさせ、入力保持・送信中解除・再試行を検証。**影響（推測）**：送信中のまま操作不能。**Claude指示**：try/catch/finallyと二重送信防止、異常系テスト。**文面前→後**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+4. **SHARE-20261208-001｜中〜高・継続｜共有URLのクエリ無条件保持**。対象 `frontend/src/components/layout/ShareButtons.tsx` の `current()`。**確認済み**：hashのみ削除、クエリは全保持。**未確認**：機密クエリを使う公開導線の有無。**再現計画**：`?token=TEST_SECRET&filter=violin` で共有URLを確認。**影響（条件付き）**：秘密値がURLにある場合は外部共有。**Claude指示**：ページ別の公開クエリ許可リスト、認証・管理・決済・申込完了画面の共有除外、URL回帰テスト。**文面前→後**：「リンクをコピー」→「公開ページのリンクをコピー」（安全なURLのみ）。
+
+5. **SCORE-NEW-002｜高・継続｜PDF取得失敗の扱い**。対象 `.github/workflows/score-migrate.yml` の `Check catalog`。**確認済み**：`gh release download ... || echo "download failed"` が現在も存在。**未確認**：後続 `check-catalog.mjs` が必ず失敗するか。**再現計画**：ダウンロード失敗を注入し、コミット前にworkflowが失敗するか検証。**影響（条件付き）**：未取得PDFを検査しないままカタログ更新する恐れ。**Claude指示**：取得失敗時は即停止、対象と原因をログに記録、異常系CIテスト。**文面前→後**：「download failed」→「PDF取得失敗：対象ファイルの検査を中断し、カタログ更新を停止しました」。
+
+## 差分評価と継続監視
+
+- **新規の変更**：作品OG画像とCI・楽譜移行workflow。画像の視認性・容量・権利・多言語文字切れ・OGタグとの紐付け・SNSでの実表示は未検証。CIは6言語の出力、翻訳、SEO、広告/管理画面の公開除外等を検査する定義だが、実行成功は未確認。
+- **既存の未解決事項**：ヘッダーのTab/Esc/フォーカス導線、講師検索の件数条件差、音声停止後の拍表示、一般利用者・生徒・講師のスマホ/PC導線、ウィジェット・フォーム・モーダル・エラーの統一、管理操作数、料金・納期・JPY/USD・6言語、通知・メール、予約・Apple Calendar、添付廃止、セキュリティとテスト不足を引き継ぐ。新しい仕様違反は今回の確認範囲で立証していない。
+- **監査上の制約**：CLAUDE.mdは仕様正本をdocsと指定。今回のUI仕様確認は `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` を中心に実施。サイトの公開・プレビュー画面は実操作未確認で、UIの改善・障害解消を断定しない。**main・本体コード・他ファイル・本番・PRマージは変更しない**。
+
+---
+
 # 最新監査サマリー（2026-12-08 03:16 JST）
 
 **新規の問題なし（確認したコード範囲）。** 前回02:16のmain `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` から最新mainは **2コミット・300ファイル変更**。内訳は作品別OG画像 298件と `.github/workflows/ci.yml`、`.github/workflows/score-migrate.yml`。コード差分の中心はCI設定と楽譜移行後のシェアカード生成。**画像ファイルの実際の容量・見た目・メタデータ、公開画面でのOG表示、Actions実行成功は未確認**。画像が追加されたことと配信・SNS表示の成功は別。 `CLAUDE.md`（main、blob `6ea418fb`）、承認済みUI設計 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`、変更ワークフロー、OG生成スクリプト、関連UI、Supabase定義を再取得。実機・E2E・本番連携は未検証。以下の「再現」は未実施のテスト計画。
