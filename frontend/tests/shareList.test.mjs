@@ -4,16 +4,16 @@ import assert from "node:assert/strict";
 import { cleanName, decodeList, encodeList, LIST_MAX_ITEMS, NAME_MAX } from "../src/lib/shareList.ts";
 
 test("リンクにして読み戻すと同じリストになる", () => {
-  const list = { items: [{ w: "haydn-string-quartet-op33-2", e: "imslp-1", a: "violin-1", who: "田中" }, { w: "haydn-string-quartet-op33-2", e: "imslp-1", a: "cello" }], bpm: 84, ref: 442 };
+  const list = { items: [{ w: "haydn-string-quartet-op33-2", e: "imslp-1", a: "violin-1", who: "田中" }, { w: "haydn-string-quartet-op33-2", e: "imslp-1", a: "cello" }] };
   const q = encodeList(list);
   assert.deepEqual(decodeList(`?${q}`), list);
 });
 
-test("おかしな ID・長すぎる名前・範囲外のテンポは直すか捨てる", () => {
+test("おかしな ID・長すぎる名前・テンポ・基準ピッチ（以前のリンク）は直すか捨てる", () => {
   const got = decodeList("?i=../etc~x~y&i=a~b~c~" + "あ".repeat(50) + "&bpm=999&ref=500");
   assert.equal(got.items.length, 1);
   assert.equal(got.items[0].who.length, NAME_MAX);
-  assert.equal(got.bpm, 300);
+  assert.equal(got.bpm, undefined);
   assert.equal(got.ref, undefined);
   assert.equal(cleanName("  a\n\tb  "), "a b");
 });
