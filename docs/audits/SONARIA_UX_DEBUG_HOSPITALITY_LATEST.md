@@ -1,3 +1,32 @@
+# 最新監査サマリー（2026-12-08 01:20 JST）
+
+**新規の問題なし（今回確認した差分とコード範囲）。** 前回00:15のmain `ac0ff3bd9bb1e1ca39dc079643f79cd28498b0d1` から最新main `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` へ **3コミット・13ファイル変更**。チューナー／メトロノームの排他再生、均一クリック音、停止時の音量ランプ、広告枠と6言語辞書、音声テストの更新を確認。前回の未解決課題・監査履歴は以下に全文保持する。
+
+確認対象：mainのCLAUDE.md（blob `6ea418fb`）、`TunerMetronome.tsx`（`8ef1c290`）、`auraAudio.ts`（`27d9f1af`）、`ShareButtons.tsx`（`fbd778c8`）、`ServiceOrderForm.tsx`（`19030362`）、`supabase-deploy.yml`（`369bea2b`）、`auraAudio.test.mjs`（`8c3b189f`）、チューナーページと広告設定。CLAUDE.mdにより確定仕様の正本はdocs配下。前回の承認済み仕様照合結果を継承。公開・プレビュー画面の実操作、ビルド、E2E、実機、Actions実行結果、本番Supabase/Stripe/メール/Apple Calendarは未確認。以下の再現手順は**未実施のテスト計画**であり、実障害の発生を断定しない。
+
+## 重要度上位5件
+
+1. **AUDIO-NEW-001｜高・継続｜音声再生失敗後のUI不整合**。対象：`frontend/src/components/tools/TunerMetronome.tsx` の `run`、`toggleTone`、`toggleMetro`。**確認済み**：`setToneOn(true)` / `setMetroOn(true)` が非同期 `start` 成功前に実行され、catchは `setFailed(true)` のみ。**再現計画**：AudioContext.resumeをrejectさせ、ボタン・aria状態・音声の一致を確認。**影響（推測）**：無音のまま停止ボタンを表示。**Claude指示**：pendingとplayingを分離し、成功時のみon、失敗時はoffに戻し、連打・遅延・失敗のUIテストを追加。**文面前→後**：「停止」（再生失敗時）→「音声を再生できませんでした。もう一度お試しください」（操作は「再生」に復帰）。
+
+2. **SHARE-20261208-001｜中〜高・継続｜共有URLの無条件クエリ保持**。対象：`frontend/src/components/layout/ShareButtons.tsx` の `current()`。**確認済み**：`window.location.href` からhashのみ削除し、queryはすべて保持。**未確認**：実際に秘密クエリを使う公開導線の有無。**再現計画**：`?token=TEST_SECRET&filter=violin` でSNS/コピー共有を試す。**影響（条件付き推測）**：機密パラメータが存在すれば外部流出。**Claude指示**：公開検索条件のみ許可リストで保持、認証・決済・管理・申込完了の共有導線を除外、回帰テスト追加。**文面前→後**：「リンクをコピー」→「公開ページのリンクをコピー」（安全なURL生成後）。
+
+3. **OPS-001｜最優先・継続｜Supabase本番migration適用状況未確認**。対象：`.github/workflows/supabase-deploy.yml` の `Show pending migrations` と `Apply migrations`。**確認済み**：手動承認付きでmigration listとdb pushを実行する定義。**未確認**：本番適用結果。**再現計画**：Actions履歴と本番migration一覧を読み取り専用で突合。**影響（条件付き推測）**：未適用なら予約・管理保存が失敗。**Claude指示**：適用済／未適用／不明を根拠付きで分類し、無承認の本番pushをしない。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+4. **ORDER-NEW-001｜高・継続｜申込フォーム送信例外時の復帰不足**。対象：`frontend/src/components/orders/ServiceOrderForm.tsx` の `handleSubmit`。**確認済み**：`setSubmitting(true)` → `await submitOrder(payload())` → `setSubmitting(false)` で当該経路にtry/finallyがない。他のカード送信経路とは区別。**再現計画**：submitOrderをrejectさせ入力保持と送信中表示を確認。**影響（推測）**：送信中表示の固定。**Claude指示**：try/catch/finally、再試行、二重送信防止、入力保持と異常系テスト。**文面前→後**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+5. **NAV-20261207-001｜高・継続｜ヘッダーのフォーカス導線検証不足**。対象：`frontend/src/components/layout/SiteHeader.tsx`。**確認済み（前回から継承）**：開閉・Esc処理とaria-expandedあり、開いたパネルへの明示的フォーカス移動は未確認。**再現計画**：320/375/1440px・6言語でTab/Shift+Tab/Esc/VoiceOver。**影響（推測）**：キーボード操作時の現在位置を見失う。**Claude指示**：開閉時のフォーカス順と閉じた後の復帰を検証し、不要なフォーカストラップを避ける。**読み上げ前→後**：「音楽サービス」→「音楽サービス、メニュー、開いています／閉じています」。
+
+## 差分の評価・未解決課題の引継ぎ
+
+- **コード上の改善**：`ToneEngine.stop` が5msの音量ランプで停止し、`MetronomeEngine.stop` は予約済みAudioBufferSourceNodeを停止。メトロノームの拍アクセントを廃止し均一クリックに変更。テストは音色・停止時の先読み取消を検査する定義を追加。**音声実機再生・テスト実行の成功は未確認**。
+- **AUDIO-NEW-003｜コード上解消を維持**：generationで遅延startを無効化。**AUDIO-NEW-002｜部分解消・継続監視**：予約音源をstop、onBeatはgenerationで抑止。ただしsetTimeoutの実タイマー取消は未実装。フェイクタイマーで確認する。
+- **MIC-20261207-001｜解消維持**：マイク取得機能は撤去済み。
+- **SCORE-NEW-002**（PDF取得失敗時の品質検査漏れ）、**TEACH-NEW-001**（講師検索の候補件数と結果件数の条件差）は未解決として保持。今回の上位5件から外れても解消とはしない。
+- **横断監視**：一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、ウィジェット統一、管理画面操作、料金・納期・JPY/USD・6言語、通知/メール、予約・Apple Calendar、添付廃止、セキュリティを継続監視。今回の差分からこれらの新たな仕様違反は立証していない。UI操作・実機・本番接続を確認したという意味ではない。
+- **変更範囲**：監査ブランチ `audit/ux-debug-hospitality` の本ファイルだけを更新。main・本体コード・他ファイル・本番環境・PR #91のマージは変更しない。
+
+---
+
 # 最新監査サマリー（2026-12-08 00:15 JST）
 
 **新規の問題あり（新規1件、解消2件、継続3件を重点確認）。** 前回23:17に記録されたmain SHA `0a602f47809b6f916081f6bed5d55848a11575ad` と現行mainをGitHub比較した結果、**5コミット・18ファイル変更**。新しい共有ボタン、チューナーUIの再設計、音声エンジンの競合対策、6言語辞書を確認。前回までの全文は以下に保持。CLAUDE.mdと承認済みUIデザイン文書を参照した。公開・プレビュー画面の実操作、ビルド・E2E・実機は未実施。再現手順は**未実施のテスト計画**。
