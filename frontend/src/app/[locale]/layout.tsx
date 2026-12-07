@@ -8,7 +8,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import TranslationNotice from "@/components/layout/TranslationNotice";
 import Seasonal from "@/components/layout/Seasonal";
 import ShareButtons from "@/components/layout/ShareButtons";
-import { publishedComposers } from "@/data/scores/catalog";
+import { composerLocales, publishedComposers } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths } from "@/data/site";
 import { toolPaths } from "@/data/tools";
@@ -66,8 +66,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   const birthdayComposers = publishedComposers
     .filter((c) => typeof c.born === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.born))
     .map((c) => {
+      // 作曲家ページは紹介文がある言語にしか作らない。無い言語では日本語のページへ（2026-12-08 修正: シベリウスの誕生日に英語ほかで 404 になっていた）
       const lang = locale === "ja" ? "ja" : "en";
-      return { id: c.id, born: c.born as string, name: c.short?.[lang] ?? c.name[lang], href: localizedPath(locale, libraryPaths.composer(c.id)) };
+      return { id: c.id, born: c.born as string, name: c.short?.[lang] ?? c.name[lang], href: localizedPath(composerLocales(c).includes(locale) ? locale : "ja", libraryPaths.composer(c.id)) };
     });
   return (
     <html lang={localeConfig(locale).htmlLang}>
