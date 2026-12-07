@@ -35,6 +35,7 @@ export const es: Dictionary = {
     apply: "Solicitar un servicio",
     privacy: "Política de privacidad",
     commerce: "Aviso según la ley japonesa de comercio",
+    scoreTerms: "Condiciones de uso de las partituras",
   },
   header: {
     mainNavLabel: "Menú principal",
@@ -104,6 +105,7 @@ export const es: Dictionary = {
       apply: { title: "Solicitar un servicio", catchCopy: "", cta: "Solicitar" },
       privacy: { title: "Política de privacidad", catchCopy: "", cta: "Más información" },
       commerce: { title: "Aviso según la ley japonesa de comercio", catchCopy: "", cta: "Más información" },
+      scoreTerms: { title: "Condiciones de uso de las partituras", catchCopy: "", cta: "Más información" },
     },
   },
   homeScoreSearch: {
@@ -558,7 +560,7 @@ export const es: Dictionary = {
         },
         {
           heading: "9. Visitantes del EEE, el Reino Unido y Suiza",
-          paragraphs: ["A los visitantes de estas regiones se les pide su consentimiento para el uso de cookies. Puedes usar el Sitio sin dar tu consentimiento; en ese caso es posible que veas anuncios no personalizados."],
+          paragraphs: ["Estamos preparando un aviso de consentimiento para el uso de cookies (una herramienta de gestión del consentimiento) para los visitantes de estas regiones. Una vez implantado, podrás usar el Sitio sin dar tu consentimiento; en ese caso es posible que veas anuncios no personalizados."],
         },
         {
           heading: "10. Acceso, rectificación y supresión",
@@ -569,7 +571,42 @@ export const es: Dictionary = {
           paragraphs: ["Podemos actualizar esta política cuando sea necesario. Los cambios entran en vigor en el momento de su publicación en esta página."],
         },
       ],
-      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Esta traducción es meramente informativa; prevalece la versión en japonés.",
+      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés.",
+    },
+    // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
+    // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
+    scoreTerms: {
+      title: "Condiciones de uso de las partituras y aviso a los titulares de derechos",
+      lead: "Estas condiciones regulan el uso de las partituras en PDF publicadas en la biblioteca de SONARIA y cómo pueden contactarnos los titulares de derechos.",
+      sections: [
+        {
+          heading: "1. Sobre las partituras publicadas",
+          items: [
+            "Publicamos obras cuyo plazo de protección se considera vencido en Japón, a partir de ediciones disponibles en IMSLP y fuentes similares.",
+            "Revisamos poco a poco los derechos de cada edición (editorial, año de publicación, aportaciones de editores, etc.). También se publican ediciones cuya revisión aún no ha terminado.",
+            "Si detectamos un problema de derechos en una edición, dejamos de publicarla.",
+          ],
+        },
+        {
+          heading: "2. Uso de las partituras",
+          items: [
+            "Las partituras se publican para el estudio, las clases y la interpretación.",
+            "Los plazos de protección varían según el país y la región. Una obra de dominio público en Japón puede seguir protegida donde usted vive. Consulte la ley que le corresponda.",
+            "Poder ver o descargar una partitura no significa que pueda redistribuirla. Por favor, no publique los PDF en otros sitios ni los venda.",
+            "La información de la edición (editorial, año, fuente) refleja lo que hemos podido confirmar. Avísenos si encuentra un error.",
+          ],
+        },
+        {
+          heading: "3. Para titulares de derechos (solicitud de retirada)",
+          items: [
+            "Si posee derechos sobre una partitura publicada y desea que la retiremos, contáctenos mediante el formulario de contacto (tema «Biblioteca de partituras»).",
+            "Indique la URL de la página de la obra y la edición y parte afectadas.",
+            "Indique datos que acrediten sus derechos (nombre u organización, tipo de derechos) y sus datos de contacto.",
+            "Revisaremos la solicitud y dejaremos de publicar las ediciones cuyos derechos consideremos dudosos. Le comunicaremos el resultado.",
+          ],
+        },
+      ],
+      footnote: "Establecido el 8 de diciembre de 2026. En caso de discrepancia, prevalece la versión japonesa.",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

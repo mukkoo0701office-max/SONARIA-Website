@@ -35,6 +35,7 @@ export const en: Dictionary = {
     apply: "Service request",
     privacy: "Privacy policy",
     commerce: "Specified Commercial Transactions Act notice",
+    scoreTerms: "Score terms of use",
   },
   header: {
     mainNavLabel: "Main menu",
@@ -104,6 +105,7 @@ export const en: Dictionary = {
       apply: { title: "Service request", catchCopy: "", cta: "Request" },
       privacy: { title: "Privacy policy", catchCopy: "", cta: "Learn more" },
       commerce: { title: "Specified Commercial Transactions Act notice", catchCopy: "", cta: "Learn more" },
+      scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
     },
   },
   homeScoreSearch: {
@@ -560,7 +562,7 @@ export const en: Dictionary = {
         },
         {
           heading: "9. Visitors from the EEA, the UK and Switzerland",
-          paragraphs: ["Visitors from these regions are asked for consent to the use of cookies. You can use the Site without consenting; in that case you may see non-personalised ads."],
+          paragraphs: ["A consent notice for the use of cookies (a consent management tool) for visitors from these regions is being prepared. Once it is in place, you will be able to use the Site without consenting; in that case you may see non-personalised ads."],
         },
         {
           heading: "10. Access, correction and deletion",
@@ -571,7 +573,42 @@ export const en: Dictionary = {
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails.",
+    },
+    // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
+    // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
+    scoreTerms: {
+      title: "Score terms of use and notice to rights holders",
+      lead: "These terms cover the use of the sheet music PDFs published in the SONARIA score library, and how rights holders can contact us.",
+      sections: [
+        {
+          heading: "1. About the published scores",
+          items: [
+            "We publish works whose copyright term is considered to have expired in Japan, based on editions made available on IMSLP and similar sources.",
+            "We are checking the rights of each edition in turn (publisher, year of publication, contributions by editors, and so on). Editions whose check is not yet complete are also published.",
+            "If we find a problem with the rights to an edition, we stop publishing it.",
+          ],
+        },
+        {
+          heading: "2. Using the scores",
+          items: [
+            "The scores are published for practice, lessons and performance.",
+            "Copyright terms differ between countries and regions. A work whose term has expired in Japan may still be protected where you live. Please check the law that applies to you.",
+            "Being able to view or download a score does not mean you may redistribute it. Please do not post the PDFs on other sites or sell them.",
+            "The edition information shown (publisher, year, source) reflects what we have been able to confirm. Please let us know if you find an error.",
+          ],
+        },
+        {
+          heading: "3. For rights holders (requests to stop publication)",
+          items: [
+            "If you hold rights to a score we publish and want it taken down, please contact us through the contact form (choose “Score library” as the topic).",
+            "Include the URL of the work page and the edition and part concerned.",
+            "Include information that shows you hold the rights (your name or organisation and the nature of the rights) and how to contact you.",
+            "We will review the request and stop publishing any edition whose rights we find to be in question. We will tell you the result of our review.",
+          ],
+        },
+      ],
+      footnote: "Established: 8 December 2026. If translations differ, the Japanese version prevails.",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

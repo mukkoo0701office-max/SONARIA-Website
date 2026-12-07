@@ -35,6 +35,7 @@ export const it: Dictionary = {
     apply: "Richiedi un servizio",
     privacy: "Informativa sulla privacy",
     commerce: "Note legali (legge giapponese sul commercio)",
+    scoreTerms: "Condizioni d'uso degli spartiti",
   },
   header: {
     mainNavLabel: "Menu principale",
@@ -104,6 +105,7 @@ export const it: Dictionary = {
       apply: { title: "Richiedi un servizio", catchCopy: "", cta: "Richiedi" },
       privacy: { title: "Informativa sulla privacy", catchCopy: "", cta: "Scopri di più" },
       commerce: { title: "Note legali (legge giapponese sul commercio)", catchCopy: "", cta: "Scopri di più" },
+      scoreTerms: { title: "Condizioni d'uso degli spartiti", catchCopy: "", cta: "Scopri di più" },
     },
   },
   homeScoreSearch: {
@@ -558,7 +560,7 @@ export const it: Dictionary = {
         },
         {
           heading: "9. Visitatori dal SEE, dal Regno Unito e dalla Svizzera",
-          paragraphs: ["Ai visitatori di queste regioni viene chiesto il consenso all’uso dei cookie. Puoi usare il Sito anche senza dare il consenso; in tal caso potresti vedere annunci non personalizzati."],
+          paragraphs: ["Stiamo preparando un avviso di consenso all’uso dei cookie (uno strumento di gestione del consenso) per i visitatori di queste regioni. Una volta introdotto, potrai usare il Sito anche senza dare il consenso; in tal caso potresti vedere annunci non personalizzati."],
         },
         {
           heading: "10. Accesso, rettifica e cancellazione",
@@ -569,7 +571,42 @@ export const it: Dictionary = {
           paragraphs: ["Possiamo aggiornare la presente informativa quando necessario. Le modifiche hanno effetto dalla pubblicazione su questa pagina."],
         },
       ],
-      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
+      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
+    },
+    // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
+    // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
+    scoreTerms: {
+      title: "Condizioni d'uso degli spartiti e avviso ai titolari dei diritti",
+      lead: "Queste condizioni regolano l'uso degli spartiti PDF pubblicati nella biblioteca di SONARIA e il modo in cui i titolari dei diritti possono contattarci.",
+      sections: [
+        {
+          heading: "1. Gli spartiti pubblicati",
+          items: [
+            "Pubblichiamo opere il cui periodo di protezione è considerato scaduto in Giappone, sulla base di edizioni disponibili su IMSLP e fonti simili.",
+            "Verifichiamo gradualmente i diritti di ogni edizione (editore, anno di pubblicazione, contributi dei curatori, ecc.). Sono pubblicate anche edizioni la cui verifica non è ancora conclusa.",
+            "Se riscontriamo un problema di diritti in un'edizione, ne interrompiamo la pubblicazione.",
+          ],
+        },
+        {
+          heading: "2. Uso degli spartiti",
+          items: [
+            "Gli spartiti sono pubblicati per lo studio, le lezioni e l'esecuzione.",
+            "La durata della protezione varia da paese a paese. Un'opera di pubblico dominio in Giappone può essere ancora protetta dove vivi. Verifica la legge che ti si applica.",
+            "Poter vedere o scaricare uno spartito non significa poterlo ridistribuire. Non pubblicare i PDF su altri siti e non venderli.",
+            "Le informazioni sull'edizione (editore, anno, fonte) riflettono quanto abbiamo potuto confermare. Segnalaci eventuali errori.",
+          ],
+        },
+        {
+          heading: "3. Per i titolari dei diritti (richiesta di rimozione)",
+          items: [
+            "Se detieni diritti su uno spartito pubblicato e ne desideri la rimozione, contattaci tramite il modulo di contatto (argomento «Biblioteca di spartiti»).",
+            "Indica l'URL della pagina dell'opera e l'edizione e la parte interessate.",
+            "Indica le informazioni che dimostrano i tuoi diritti (nome o organizzazione, tipo di diritti) e i tuoi recapiti.",
+            "Esamineremo la richiesta e interromperemo la pubblicazione delle edizioni i cui diritti riteniamo dubbi. Ti comunicheremo l'esito.",
+          ],
+        },
+      ],
+      footnote: "Redatto l'8 dicembre 2026. In caso di differenze prevale la versione giapponese.",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

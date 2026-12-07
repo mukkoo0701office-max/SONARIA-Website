@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { defaultLocale, localeConfig, locales } from "@/lib/i18n";
+import { brand } from "@/data/brand";
 
 // 本番（さくら）ではビルド時に作る .htaccess（scripts/htaccess.mjs）が / を公開中の言語へ振り分けるため、このページは表示されない。
 // .htaccess が効かない環境（開発サーバ・ローカル確認）向けの予備の振り分け。
@@ -14,7 +15,7 @@ export default function RootPage() {
   return (
     <main className="mx-auto max-w-content px-4 py-16 text-center">
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
-      <p className="font-brand text-3xl tracking-[0.06em]">SONARIA</p>
+      <p className="font-brand text-3xl tracking-[0.06em]">{brand.name}</p>
       <ul className="mt-8 flex justify-center gap-6">
         {locales.map((l) => (
           <li key={l}>

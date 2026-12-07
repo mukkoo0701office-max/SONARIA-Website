@@ -4,8 +4,9 @@ import { curatorChannels } from "@/data/site";
 import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/seo";
+import { brand } from "@/data/brand";
 
-const org = () => ({ "@type": "Organization", name: "SONARIA", ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) });
+const org = () => ({ "@type": "Organization", name: brand.name, ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) });
 
 /** サービスのページ（レッスン・録音・演奏・ボウイング）。料金は掲載内容が変わりやすいので入れない */
 export function serviceLd(locale: Locale, path: string, name: string, description: string) {

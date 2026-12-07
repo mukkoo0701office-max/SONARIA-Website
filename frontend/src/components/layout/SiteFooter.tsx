@@ -5,6 +5,7 @@ import { footerNav, pagePaths, socialLinks } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
+import { brand } from "@/data/brand";
 
 // フッター（トップページ改修指示書 §6）。
 // SNS は URL が未設定（null）のあいだリンクにせず「準備中」と表示する（不正なページへ移動させない）。
@@ -17,7 +18,7 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
       <div className="mx-auto grid max-w-wide gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_2fr_1fr_1fr] lg:px-6">
         <div>
           <Link href={localizedPath(locale, "/")} aria-label={dict.header.homeLinkLabel} className="inline-block">
-            <span className="block font-brand text-[26px] leading-none tracking-[0.06em] text-navy">SONARIA</span>
+            <span className="block font-brand text-[26px] leading-none tracking-[0.06em] text-navy">{brand.name}</span>
             <span className="mt-1 block text-[10px] tracking-[0.2em] text-gold" aria-hidden="true">
               {dict.common.tagline}
             </span>
@@ -65,6 +66,11 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
             <li>
               <Link href={localizedPath(locale, pagePaths.commerce)} className="text-ink hover:underline">
                 {dict.pages.commerce}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, pagePaths.scoreTerms)} className="text-ink hover:underline">
+                {dict.pages.scoreTerms}
               </Link>
             </li>
           </ul>

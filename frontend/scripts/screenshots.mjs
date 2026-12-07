@@ -846,6 +846,18 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: header panels have the same height`, heights.length > 0 && heights.every((h) => h === heights[0] && h > 0), heights.join(","));
   });
 
+  // 楽譜の利用条件・権利者の方へ（2026-12-08）: 6 言語のページがあり、フッターからたどれる
+  await section("legal-score-terms", async () => {
+    for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+      const res = await page.goto(`${base}/${lang}/legal/scores/`, { waitUntil: "networkidle" });
+      check(`${vpName}: /${lang}/legal/scores/ loads`, res && res.status() === 200 && (await page.locator("main h1").count()) === 1, String(res && res.status()));
+    }
+    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+    check(`${vpName}: footer links to score terms`, (await page.locator('footer a[href$="/ja/legal/scores/"]').count()) === 1);
+    await page.goto(`${base}/ja/legal/scores/`, { waitUntil: "networkidle" });
+    await shot(page, `${vpName}-ja-legal-scores`);
+  });
+
   // シェアボタン（全ページ。2026-12-07 運営者の指示）
   await section("share-buttons", async () => {
     for (const path of ["/ja/", "/ja/scores/", "/ja/about/", "/en/tools/tuner/"]) {
