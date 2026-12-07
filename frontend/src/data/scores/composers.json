@@ -27,7 +27,15 @@
     "label": "生没年月日: Britannica",
     "url": "https://www.britannica.com/summary/Wolfgang-Amadeus-Mozart"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "古典派を代表する作曲家で、交響曲・協奏曲・オペラ・室内楽のあらゆる分野に傑作を残しました。ヴァイオリン協奏曲やヴァイオリン・ソナタ、弦楽四重奏曲は、弦楽器奏者にとって欠かせないレパートリーです。"
+   },
+   "en": {
+    "position": "A central composer of the Classical era who wrote masterpieces in every genre, from symphonies and concertos to opera and chamber music. His violin concertos, violin sonatas and string quartets are core repertoire for string players."
+   }
+  }
  },
  {
   "id": "vivaldi",
@@ -58,7 +66,15 @@
     "label": "生没年月日: Britannica",
     "url": "https://www.britannica.com/biography/Antonio-Vivaldi"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヴェネツィアで活躍したバロック期の作曲家・ヴァイオリニストです。《四季》を含む数百曲の協奏曲を書き、独奏協奏曲の形式の確立に大きな役割を果たしました。"
+   },
+   "en": {
+    "position": "A Baroque composer and violinist active in Venice. He wrote hundreds of concertos, including The Four Seasons, and played a major role in establishing the solo concerto form."
+   }
+  }
  },
  {
   "id": "bach",
@@ -89,7 +105,15 @@
     "label": "生没年月日: Britannica（グレゴリオ暦。旧暦〔ユリウス暦〕では 3 月 21 日）",
     "url": "https://www.britannica.com/biography/Johann-Sebastian-Bach"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "バロック音楽を集大成したドイツの作曲家です。無伴奏ヴァイオリンのためのソナタとパルティータ、無伴奏チェロ組曲、2つのヴァイオリンのための協奏曲などは、今も弦楽器の基本となる作品です。"
+   },
+   "en": {
+    "position": "The German composer who summed up the Baroque era. His sonatas and partitas for solo violin, cello suites and Concerto for Two Violins remain foundational works for string players."
+   }
+  }
  },
  {
   "id": "goltermann",
@@ -118,7 +142,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Goltermann,_Georg"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのチェリスト・作曲家で、長くフランクフルトで指揮者を務めました。チェロ協奏曲は、チェロ学習者が最初に取り組む協奏曲として広く使われています。"
+   },
+   "en": {
+    "position": "A German cellist and composer who served for many years as a conductor in Frankfurt. His cello concertos are widely used as students' first concertos."
+   }
+  }
  },
  {
   "id": "dvorak",
@@ -150,7 +182,15 @@
     "label": "生没年月日: Britannica",
     "url": "https://www.britannica.com/summary/Antonin-Dvorak"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ボヘミア（現在のチェコ）の作曲家で、民族的な旋律と古典的な形式を結び付けました。交響曲第9番《新世界より》、弦楽四重奏曲《アメリカ》、チェロ協奏曲などで知られます。"
+   },
+   "en": {
+    "position": "A composer from Bohemia (now the Czech Republic) who combined folk-inspired melody with classical forms. He is known for the New World Symphony, the American String Quartet and his Cello Concerto."
+   }
+  }
  },
  {
   "id": "elgar",
@@ -179,7 +219,15 @@
     "label": "生没年月日: Britannica",
     "url": "https://www.britannica.com/biography/Edward-Elgar"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスの作曲家で、19世紀末から20世紀初めのイギリス音楽の復興を代表します。《エニグマ変奏曲》《威風堂々》、ヴァイオリン協奏曲、チェロ協奏曲、《愛の挨拶》などで知られます。"
+   },
+   "en": {
+    "position": "An English composer who led the revival of English music around 1900. He is known for the Enigma Variations, Pomp and Circumstance, his Violin and Cello Concertos and Salut d'amour."
+   }
+  }
  },
  {
   "id": "beethoven",
@@ -209,7 +257,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Beethoven,_Ludwig_van"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "古典派からロマン派への橋渡しをしたドイツの作曲家で、ウィーンで活動しました。9曲の交響曲、16曲の弦楽四重奏曲、10曲のヴァイオリン・ソナタ、5曲のチェロ・ソナタは、それぞれの分野の金字塔とされます。"
+   },
+   "en": {
+    "position": "A German composer, active in Vienna, who bridged the Classical and Romantic eras. His nine symphonies, sixteen string quartets, ten violin sonatas and five cello sonatas are landmarks of their genres."
+   }
+  }
  },
  {
   "id": "wieniawski",
@@ -240,7 +296,15 @@
     "label": "生没年月日: Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Henryk_Wieniawski"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ポーランドのヴァイオリニスト・作曲家で、19世紀を代表するヴィルトゥオーゾの一人です。2曲のヴァイオリン協奏曲や《伝説曲》、技巧的な小品は、ヴァイオリン奏者の重要なレパートリーです。"
+   },
+   "en": {
+    "position": "A Polish violinist and composer, one of the great virtuosos of the 19th century. His two violin concertos, Légende and virtuoso showpieces are important violin repertoire."
+   }
+  }
  },
  {
   "id": "popper",
@@ -269,7 +333,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Popper,_David"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "プラハ生まれのチェリスト・作曲家で、ブダペスト音楽院で教えました。《ハイ・スクール・オブ・チェロ・プレイング》などの練習曲集や演奏会用の小品は、チェロ奏者に広く使われています。"
+   },
+   "en": {
+    "position": "A Prague-born cellist and composer who taught at the Budapest Academy of Music. His études, including the High School of Cello Playing, and his concert pieces are widely used by cellists."
+   }
+  }
  },
  {
   "id": "haydn",
@@ -298,7 +370,15 @@
     "label": "生没年月日: Britannica",
     "url": "https://www.britannica.com/summary/Joseph-Haydn"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "交響曲と弦楽四重奏曲の形式を確立したオーストリアの作曲家で、「交響曲の父」「弦楽四重奏曲の父」と呼ばれます。長くエステルハージ家の楽長を務め、のちにロンドンでも大きな成功を収めました。"
+   },
+   "en": {
+    "position": "The Austrian composer who established the forms of the symphony and the string quartet, often called the father of both. He served for decades as music director to the Esterházy family and later won great success in London."
+   }
+  }
  },
  {
   "id": "tchaikovsky",
@@ -329,7 +409,15 @@
     "label": "生没年月日: Britannica（グレゴリオ暦）",
     "url": "https://www.britannica.com/summary/Pyotr-Ilyich-Tchaikovsky"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアの作曲家で、ロマン派を代表する一人です。バレエ《白鳥の湖》《くるみ割り人形》、ヴァイオリン協奏曲、《弦楽セレナーデ》、《ロココ風の主題による変奏曲》などで知られます。"
+   },
+   "en": {
+    "position": "A Russian composer and a leading figure of the Romantic era. He is known for the ballets Swan Lake and The Nutcracker, the Violin Concerto, the Serenade for Strings and the Rococo Variations."
+   }
+  }
  },
  {
   "id": "corelli",
@@ -359,7 +447,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Corelli,_Arcangelo"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ローマで活躍したバロック期のヴァイオリニスト・作曲家です。ヴァイオリン・ソナタ集 Op.5 や合奏協奏曲集 Op.6 は、のちのヴァイオリン音楽と協奏曲に大きな影響を与えました。"
+   },
+   "en": {
+    "position": "A Baroque violinist and composer active in Rome. His violin sonatas, Op. 5, and concerti grossi, Op. 6, had a lasting influence on later violin music and the concerto."
+   }
+  }
  },
  {
   "id": "respighi",
@@ -388,7 +484,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Respighi,_Ottorino"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアの作曲家で、交響詩《ローマ三部作》で知られます。古い音楽を編曲した《リュートのための古風な舞曲とアリア》は、弦楽合奏でよく演奏されます。"
+   },
+   "en": {
+    "position": "An Italian composer known for his Roman Trilogy of symphonic poems. His Ancient Airs and Dances, based on old lute music, are often played by string orchestras."
+   }
+  }
  },
  {
   "id": "grieg",
@@ -417,7 +521,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Grieg,_Edvard"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ノルウェーの作曲家で、民族的な響きをロマン派の音楽に取り入れました。ピアノ協奏曲、《ペール・ギュント》組曲、弦楽合奏のための《ホルベルク組曲》、3曲のヴァイオリン・ソナタなどで知られます。"
+   },
+   "en": {
+    "position": "A Norwegian composer who brought national color into Romantic music. He is known for his Piano Concerto, the Peer Gynt suites, the Holberg Suite for strings and three violin sonatas."
+   }
+  }
  },
  {
   "id": "kreisler",
@@ -446,7 +558,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Kreisler,_Fritz"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ウィーン生まれのヴァイオリニスト・作曲家で、20世紀前半を代表する演奏家の一人です。《愛の喜び》《愛の悲しみ》《美しきロスマリン》などの小品は、今もアンコールの定番です。"
+   },
+   "en": {
+    "position": "A Vienna-born violinist and composer, one of the leading performers of the early 20th century. His short pieces such as Liebesfreud, Liebesleid and Schön Rosmarin remain favorite encores."
+   }
+  }
  },
  {
   "id": "schubert",
@@ -475,7 +595,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Schubert,_Franz"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ウィーンの作曲家で、600曲を超える歌曲で知られます。弦楽四重奏曲《死と乙女》、弦楽五重奏曲、ピアノ五重奏曲《ます》など、室内楽にも重要な作品を残しました。"
+   },
+   "en": {
+    "position": "A Viennese composer famous for more than 600 songs. He also left major chamber works, including the Death and the Maiden Quartet, the String Quintet and the Trout Quintet."
+   }
+  }
  },
  {
   "id": "ysaye",
@@ -505,7 +633,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Ysaÿe,_Eugène"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルギーのヴァイオリニスト・作曲家で、近代ヴァイオリン奏法に大きな影響を与えました。6曲の無伴奏ヴァイオリン・ソナタは、技巧と表現の両面で重要なレパートリーです。"
+   },
+   "en": {
+    "position": "A Belgian violinist and composer who greatly influenced modern violin playing. His six sonatas for solo violin are important repertoire for both technique and expression."
+   }
+  }
  },
  {
   "id": "sibelius",
@@ -534,7 +670,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Sibelius,_Jean"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フィンランドの作曲家で、国民的な作曲家とされます。7曲の交響曲、交響詩《フィンランディア》、ヴァイオリン協奏曲などで知られます。"
+   },
+   "en": {
+    "position": "A Finnish composer regarded as his country's national composer. He is known for his seven symphonies, Finlandia and his Violin Concerto."
+   }
+  }
  },
  {
   "id": "sevcik",
@@ -566,7 +710,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Ševčík,_Otakar"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェコのヴァイオリン教師で、体系的な練習曲集で知られます。指・弓の技術を細かく分けて練習する教本は、今も世界中のヴァイオリン教育で使われています。"
+   },
+   "en": {
+    "position": "A Czech violin teacher known for his systematic method books. His exercises, which break down left-hand and bowing technique step by step, are still used in violin teaching worldwide."
+   }
+  }
  },
  {
   "id": "arensky",
@@ -595,7 +747,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Arensky,_Anton"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアの作曲家・ピアニストで、モスクワ音楽院で教えました。ピアノ三重奏曲第1番や、チャイコフスキーの主題による変奏曲（弦楽合奏版）がよく演奏されます。"
+   },
+   "en": {
+    "position": "A Russian composer and pianist who taught at the Moscow Conservatory. His Piano Trio No. 1 and Variations on a Theme by Tchaikovsky (for string orchestra) are often performed."
+   }
+  }
  },
  {
   "id": "warlock",
@@ -625,7 +785,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Warlock,_Peter"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスの作曲家・音楽評論家（本名フィリップ・ヘーゼルタイン）です。弦楽合奏のための《カプリオール組曲》や歌曲で知られます。"
+   },
+   "en": {
+    "position": "An English composer and music critic (real name Philip Heseltine). He is known for the Capriol Suite for strings and his songs."
+   }
+  }
  },
  {
   "id": "pachelbel",
@@ -649,7 +817,15 @@
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "profile": {
+   "ja": {
+    "position": "ドイツのバロック期のオルガニスト・作曲家です。《カノン》は、弦楽合奏や結婚式の音楽として世界中で親しまれています。"
+   },
+   "en": {
+    "position": "A German Baroque organist and composer. His Canon is loved worldwide, both by string ensembles and as wedding music."
+   }
+  }
  },
  {
   "id": "mendelssohn",
@@ -678,7 +854,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Mendelssohn,_Felix"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのロマン派の作曲家・指揮者で、バッハの音楽の再評価にも貢献しました。ホ短調のヴァイオリン協奏曲、弦楽八重奏曲、交響曲《イタリア》などで知られます。"
+   },
+   "en": {
+    "position": "A German Romantic composer and conductor who also helped revive interest in Bach. He is known for the Violin Concerto in E minor, the Octet for strings and the Italian Symphony."
+   }
+  }
  },
  {
   "id": "bruch",
@@ -707,7 +891,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Bruch,_Max"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのロマン派の作曲家です。ヴァイオリン協奏曲第1番、《スコットランド幻想曲》、チェロと管弦楽のための《コル・ニドライ》などで知られます。"
+   },
+   "en": {
+    "position": "A German Romantic composer. He is known for his Violin Concerto No. 1, the Scottish Fantasy and Kol Nidrei for cello and orchestra."
+   }
+  }
  },
  {
   "id": "borodin",
@@ -736,7 +928,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Borodin,_Aleksandr"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアの作曲家で、化学者としても活躍しました。「ロシア五人組」の一人で、弦楽四重奏曲第2番やオペラ《イーゴリ公》で知られます。"
+   },
+   "en": {
+    "position": "A Russian composer who was also a distinguished chemist. A member of \"The Five\", he is known for his String Quartet No. 2 and the opera Prince Igor."
+   }
+  }
  },
  {
   "id": "ravel",
@@ -766,7 +966,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Ravel,_Maurice"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、精密な書法と色彩豊かな管弦楽法で知られます。《ボレロ》、弦楽四重奏曲、ヴァイオリンのための《ツィガーヌ》などを残しました。"
+   },
+   "en": {
+    "position": "A French composer known for precise craftsmanship and colorful orchestration. His works include Boléro, the String Quartet and Tzigane for violin."
+   }
+  }
  },
  {
   "id": "saint-saens",
@@ -798,7 +1006,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Saint-Saëns,_Camille"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家・ピアニスト・オルガニストです。《動物の謝肉祭》、ヴァイオリンのための《序奏とロンド・カプリチオーソ》、チェロ協奏曲第1番などで知られます。"
+   },
+   "en": {
+    "position": "A French composer, pianist and organist. He is known for The Carnival of the Animals, the Introduction and Rondo Capriccioso for violin and his Cello Concerto No. 1."
+   }
+  }
  },
  {
   "id": "rachmaninoff",
@@ -828,7 +1044,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Rachmaninoff,_Sergei"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシア出身の作曲家・ピアニストで、のちにアメリカで活動しました。ピアノ協奏曲第2番・第3番やチェロ・ソナタ、《ヴォカリーズ》などで知られます。"
+   },
+   "en": {
+    "position": "A Russian-born composer and pianist who later lived in the United States. He is known for his Piano Concertos Nos. 2 and 3, the Cello Sonata and Vocalise."
+   }
+  }
  },
  {
   "id": "faure",
@@ -858,7 +1082,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Fauré,_Gabriel"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、パリ音楽院の院長を務めました。《レクイエム》、チェロのための《エレジー》、2曲のヴァイオリン・ソナタなどで知られます。"
+   },
+   "en": {
+    "position": "A French composer who served as director of the Paris Conservatoire. He is known for his Requiem, the Élégie for cello and two violin sonatas."
+   }
+  }
  },
  {
   "id": "brahms",
@@ -887,7 +1119,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Brahms,_Johannes"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンブルク生まれでウィーンで活動したドイツの作曲家です。4曲の交響曲、ヴァイオリン協奏曲、3曲のヴァイオリン・ソナタ、弦楽四重奏曲など、古典的な形式を重んじたロマン派の作品を残しました。"
+   },
+   "en": {
+    "position": "A German composer born in Hamburg and active in Vienna. He wrote Romantic works rooted in classical forms, including four symphonies, the Violin Concerto, three violin sonatas and string quartets."
+   }
+  }
  },
  {
   "id": "leclair",
@@ -916,7 +1156,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Leclair,_Jean-Marie"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのバロック期のヴァイオリニスト・作曲家で、フランスのヴァイオリン楽派の創始者とされます。ヴァイオリン・ソナタや協奏曲を多く残しました。"
+   },
+   "en": {
+    "position": "A French Baroque violinist and composer regarded as the founder of the French violin school. He left many violin sonatas and concertos."
+   }
+  }
  },
  {
   "id": "roussel",
@@ -945,7 +1193,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Roussel,_Albert"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、海軍士官を経て作曲家になりました。交響曲やバレエ音楽、室内楽を残しています。"
+   },
+   "en": {
+    "position": "A French composer who turned to music after serving as a naval officer. He wrote symphonies, ballet music and chamber works."
+   }
+  }
  },
  {
   "id": "dohnanyi",
@@ -975,7 +1231,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Dohnányi,_Ernő"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリーの作曲家・ピアニスト・指揮者です。ピアノ五重奏曲や、ヴァイオリン・ヴィオラ・チェロのためのセレナードなど、室内楽で知られます。"
+   },
+   "en": {
+    "position": "A Hungarian composer, pianist and conductor. He is known for chamber music such as his piano quintets and the Serenade for string trio."
+   }
+  }
  },
  {
   "id": "kayser",
@@ -1004,7 +1268,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Kayser,_Heinrich_Ernst"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのヴァイオリン奏者・教師です。《36のエチュード》Op.20 は、ヴァイオリン学習の中級段階で広く使われています。"
+   },
+   "en": {
+    "position": "A German violinist and teacher. His 36 Études, Op. 20, are widely used at the intermediate stage of violin study."
+   }
+  }
  },
  {
   "id": "schumann",
@@ -1033,7 +1305,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Schumann,_Robert"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのロマン派の作曲家・音楽評論家です。ピアノ曲や歌曲のほか、ピアノ五重奏曲、弦楽四重奏曲、チェロ協奏曲などを残しました。"
+   },
+   "en": {
+    "position": "A German Romantic composer and music critic. Besides piano music and songs, he wrote the Piano Quintet, string quartets and the Cello Concerto."
+   }
+  }
  },
  {
   "id": "chopin",
@@ -1062,7 +1342,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Chopin,_Frédéric"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ポーランド出身で、パリで活動したピアニスト・作曲家です。作品の大半はピアノ曲ですが、チェロ・ソナタやピアノ三重奏曲も残しています。"
+   },
+   "en": {
+    "position": "A Polish-born pianist and composer who worked in Paris. Most of his music is for piano, but he also wrote a Cello Sonata and a Piano Trio."
+   }
+  }
  },
  {
   "id": "gounod",
@@ -1091,7 +1379,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Gounod,_Charles"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、オペラ《ファウスト》で知られます。バッハの前奏曲に旋律を重ねた《アヴェ・マリア》は、さまざまな楽器で演奏されています。"
+   },
+   "en": {
+    "position": "A French composer known for the opera Faust. His Ave Maria, a melody set over Bach's Prelude in C, is played on many instruments."
+   }
+  }
  },
  {
   "id": "massenet",
@@ -1120,7 +1416,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Massenet,_Jules"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのオペラ作曲家です。オペラ《タイス》の《瞑想曲》は、ヴァイオリンの名曲として広く親しまれています。"
+   },
+   "en": {
+    "position": "A French opera composer. The Méditation from his opera Thaïs is widely loved as a violin showpiece."
+   }
+  }
  },
  {
   "id": "sarasate",
@@ -1149,7 +1453,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Sarasate,_Pablo_de"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "スペインのヴァイオリニスト・作曲家で、19世紀を代表するヴィルトゥオーゾの一人です。《ツィゴイネルワイゼン》《カルメン幻想曲》、スペイン舞曲集などで知られます。"
+   },
+   "en": {
+    "position": "A Spanish violinist and composer, one of the great virtuosos of the 19th century. He is known for Zigeunerweisen, the Carmen Fantasy and his Spanish Dances."
+   }
+  }
  },
  {
   "id": "vitali",
@@ -1179,7 +1491,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Vitali,_Tomaso_Antonio"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのバロック期のヴァイオリニスト・作曲家です。彼の名で伝わる《シャコンヌ》ト短調は、ヴァイオリンの名曲として知られます。"
+   },
+   "en": {
+    "position": "An Italian Baroque violinist and composer. The Chaconne in G minor attributed to him is a well-known violin showpiece."
+   }
+  }
  },
  {
   "id": "paganini",
@@ -1208,7 +1528,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Paganini,_Niccolò"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのヴァイオリニスト・作曲家で、超絶技巧の代名詞とされます。《24のカプリース》やヴァイオリン協奏曲は、ヴァイオリン技巧の頂点とされる作品です。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer whose name became a byword for virtuosity. His 24 Caprices and violin concertos are regarded as peaks of violin technique."
+   }
+  }
  },
  {
   "id": "glazunov",
@@ -1237,7 +1565,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Glazunov,_Aleksandr"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアの作曲家で、サンクトペテルブルク音楽院の院長を務めました。ヴァイオリン協奏曲やバレエ《ライモンダ》などで知られます。"
+   },
+   "en": {
+    "position": "A Russian composer who served as director of the St Petersburg Conservatory. He is known for his Violin Concerto and the ballet Raymonda."
+   }
+  }
  },
  {
   "id": "prokofiev",
@@ -1266,7 +1602,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Prokofiev,_Sergey"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシア（ソ連）の作曲家・ピアニストです。バレエ《ロメオとジュリエット》、《ピーターと狼》、2曲のヴァイオリン協奏曲などで知られます。"
+   },
+   "en": {
+    "position": "A Russian (Soviet) composer and pianist. He is known for the ballet Romeo and Juliet, Peter and the Wolf and two violin concertos."
+   }
+  }
  },
  {
   "id": "lalo",
@@ -1295,7 +1639,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Lalo,_Edouard"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、ヴィオラ奏者としても活動しました。ヴァイオリンと管弦楽のための《スペイン交響曲》で知られます。"
+   },
+   "en": {
+    "position": "A French composer who also performed as a violist. He is known for the Symphonie espagnole for violin and orchestra."
+   }
+  }
  },
  {
   "id": "bartok",
@@ -1325,7 +1677,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Bartók,_Béla"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリーの作曲家・ピアニストで、民俗音楽の研究者でもあります。6曲の弦楽四重奏曲、2曲のヴァイオリン協奏曲、44の二重奏曲などを残しました。"
+   },
+   "en": {
+    "position": "A Hungarian composer, pianist and ethnomusicologist. He wrote six string quartets, two violin concertos and 44 Duos for two violins."
+   }
+  }
  },
  {
   "id": "beriot",
@@ -1356,7 +1716,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Bériot,_Charles-Auguste_de"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルギーのヴァイオリニスト・作曲家で、ベルギーのヴァイオリン楽派の基礎を築きました。ヴァイオリン協奏曲や《バレエの情景》、教本で知られます。"
+   },
+   "en": {
+    "position": "A Belgian violinist and composer who laid the foundations of the Belgian violin school. He is known for his violin concertos, Scène de ballet and teaching methods."
+   }
+  }
  },
  {
   "id": "seitz",
@@ -1385,7 +1753,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Seitz,_Friedrich"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのヴァイオリニスト・作曲家です。生徒のために書いた小さな協奏曲（スチューデント・コンチェルト）は、ヴァイオリン学習で広く使われています。"
+   },
+   "en": {
+    "position": "A German violinist and composer. His student concertos are widely used in violin teaching."
+   }
+  }
  },
  {
   "id": "monti",
@@ -1414,7 +1790,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Monti,_Vittorio"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアの作曲家・ヴァイオリニスト・指揮者です。《チャールダーシュ》は、さまざまな楽器で演奏される人気曲です。"
+   },
+   "en": {
+    "position": "An Italian composer, violinist and conductor. His Csárdás is a popular piece played on many instruments."
+   }
+  }
  },
  {
   "id": "viotti",
@@ -1443,7 +1827,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Viotti,_Giovanni_Battista"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのヴァイオリニスト・作曲家で、パリやロンドンで活躍しました。29曲のヴァイオリン協奏曲を残し、近代ヴァイオリン奏法の父とも呼ばれます。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer active in Paris and London. He wrote 29 violin concertos and is sometimes called the father of modern violin playing."
+   }
+  }
  },
  {
   "id": "accolay",
@@ -1474,7 +1866,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Accolay,_Jean-Baptiste"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルギーのヴァイオリニスト・作曲家・教師です。ヴァイオリン協奏曲第1番は、学習者向けの協奏曲として広く親しまれています。"
+   },
+   "en": {
+    "position": "A Belgian violinist, composer and teacher. His Violin Concerto No. 1 is widely played as a concerto for students."
+   }
+  }
  },
  {
   "id": "rode",
@@ -1504,7 +1904,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Rode,_Pierre"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのヴァイオリニスト・作曲家で、パリ音楽院で教えました。《24のカプリース》は、ヴァイオリン学習の上級段階で使われる練習曲です。"
+   },
+   "en": {
+    "position": "A French violinist and composer who taught at the Paris Conservatoire. His 24 Caprices are études used at an advanced stage of violin study."
+   }
+  }
  },
  {
   "id": "kreutzer",
@@ -1533,7 +1941,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Kreutzer,_Rodolphe"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのヴァイオリニスト・作曲家で、パリ音楽院で教えました。《42の練習曲》はヴァイオリン学習の基本教材で、ベートーヴェンの《クロイツェル・ソナタ》は彼に献呈されています。"
+   },
+   "en": {
+    "position": "A French violinist and composer who taught at the Paris Conservatoire. His 42 Études are a basic part of violin study, and Beethoven's Kreutzer Sonata is dedicated to him."
+   }
+  }
  },
  {
   "id": "dont",
@@ -1562,7 +1978,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Dont,_Jakob"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "オーストリアのヴァイオリニスト・教師です。練習曲集 Op.35 や Op.37 は、ヴァイオリン学習で広く使われています。"
+   },
+   "en": {
+    "position": "An Austrian violinist and teacher. His études, Op. 35 and Op. 37, are widely used in violin study."
+   }
+  }
  },
  {
   "id": "schradieck",
@@ -1591,7 +2015,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Schradieck,_Henry"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツ出身のヴァイオリニスト・教師で、のちにアメリカで教えました。左手の技術を鍛える《ヴァイオリン技法の学校》が広く使われています。"
+   },
+   "en": {
+    "position": "A German-born violinist and teacher who later taught in the United States. His School of Violin Technics, which builds left-hand technique, is widely used."
+   }
+  }
  },
  {
   "id": "bizet",
@@ -1620,7 +2052,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Bizet,_Georges"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家で、オペラ《カルメン》で知られます。《アルルの女》組曲もよく演奏されます。"
+   },
+   "en": {
+    "position": "A French composer known for the opera Carmen. His L'Arlésienne suites are also often performed."
+   }
+  }
  },
  {
   "id": "halvorsen",
@@ -1650,7 +2090,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Halvorsen,_Johan"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ノルウェーのヴァイオリニスト・作曲家・指揮者です。ヘンデルの主題による《パッサカリア》（ヴァイオリンとヴィオラ、またはチェロ）で知られます。"
+   },
+   "en": {
+    "position": "A Norwegian violinist, composer and conductor. He is known for his Passacaglia on a theme by Handel for violin and viola (or cello)."
+   }
+  }
  },
  {
   "id": "strauss-r",
@@ -1681,7 +2129,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Strauss,_Richard"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツの作曲家・指揮者で、後期ロマン派を代表します。交響詩《ツァラトゥストラはかく語りき》やオペラ《ばらの騎士》、ヴァイオリン・ソナタなどで知られます。"
+   },
+   "en": {
+    "position": "A German composer and conductor, a leading figure of late Romanticism. He is known for Also sprach Zarathustra, the opera Der Rosenkavalier and his Violin Sonata."
+   }
+  }
  },
  {
   "id": "gade",
@@ -1713,7 +2169,15 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Gade,_Niels"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "デンマークの作曲家・指揮者で、メンデルスゾーンと親しく、ライプツィヒ・ゲヴァントハウス管弦楽団を指揮しました。デンマーク・ロマン派を代表する作曲家です。"
+   },
+   "en": {
+    "position": "A Danish composer and conductor, a close associate of Mendelssohn, who conducted the Leipzig Gewandhaus Orchestra. He is the leading figure of Danish Romanticism."
+   }
+  }
  },
  {
   "id": "volkmann",
@@ -1742,6 +2206,14 @@
     "label": "生没年月日: IMSLP",
     "url": "https://imslp.org/wiki/Category:Volkmann,_Robert"
    }
-  ]
+  ],
+  "profile": {
+   "ja": {
+    "position": "主にペシュト（現在のブダペスト）で活動したドイツの作曲家です。弦楽合奏のための3曲のセレナードや室内楽を残しました。"
+   },
+   "en": {
+    "position": "A German composer who worked mainly in Pest (today's Budapest). He wrote three serenades for string orchestra and chamber music."
+   }
+  }
  }
 ]
