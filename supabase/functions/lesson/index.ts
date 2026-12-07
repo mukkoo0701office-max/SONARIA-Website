@@ -16,6 +16,13 @@ const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 const maxPerHour = Number(Deno.env.get("RATE_LIMIT_PER_HOUR") ?? "10") || 10;
+// 照合（氏名＋確認コード 4 桁）の試行回数の上限（1 時間・1 IP あたり。2026-12-08）。
+// 照合の失敗は申請の回数制限に数えない決まり（2026-12-01）のため、そのままでは確認コード（1 万通り）を総当たりで当てられ、
+// 他人の名前で予約申請を出したり、登録の有無を確かめたりできてしまう。通常の利用（数回の入力ミス）では届かない回数に制限する
+const maxMatchTriesPerHour = Number(Deno.env.get("MATCH_TRIES_PER_HOUR") ?? "60") || 60;
+// 同じ氏名への照合の上限（1 時間・送信元を問わず。2026-12-08）。IP を変えながらの総当たりを遅らせる。
+// 本人が入力を何度か間違えても届かない回数にする。上限に達するとその氏名は 1 時間照合できない（本人も含む）ので、低すぎる値にしない
+const maxMatchTriesPerName = Number(Deno.env.get("MATCH_TRIES_PER_NAME_PER_HOUR") ?? "20") || 20;
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -96,6 +103,16 @@ Deno.serve(async (req) => {
     }
 
     // 入力の確認: 氏名・確認コードが登録と一致するか（一致しなければ no_match。どちらが違うかは言わない）
+    if (body.action === "verify" || body.action === "request") {
+      const tries = ((await sql`select private.rate_ok(${`${ip}:match`}, ${testing ? TEST_MAX_PER_HOUR : maxMatchTriesPerHour}::int) as ok`)[0] as { ok: boolean }).ok;
+      if (!tries) return json(429, { error: "rate_limited" }, origin);
+      const nk = nameKey(str(body.name, 100));
+      if (nk) {
+        const perName = ((await sql`select private.rate_ok(${`name:${nk}`}, ${testing ? TEST_MAX_PER_HOUR : maxMatchTriesPerName}::int) as ok`)[0] as { ok: boolean }).ok;
+        if (!perName) return json(429, { error: "rate_limited" }, origin);
+      }
+    }
+
     if (body.action === "verify") {
       const name = str(body.name, 100);
       const four = typeof body.digits === "string" ? body.digits.normalize("NFKC").replace(/\D/g, "") : "";
