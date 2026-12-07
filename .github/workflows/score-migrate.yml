@@ -81,9 +81,11 @@ jobs:
           name: catalog-report
           path: /tmp/catalog-report.md
           if-no-files-found: ignore
-      # 新しく登録した作品のシェア用カード画像（OGP）を作る（2026-12-08）
+      # 新しく登録した作品のシェア用カード画像（OGP）と、作品ページ用の小さなプレビュー画像を作る（2026-12-08）
       - name: Share cards
-        run: python tools/og/work_cards.py
+        run: |
+          python tools/og/work_cards.py
+          python tools/og/thumbs.py
       - name: Commit catalog and preview images
         if: success()
         run: |
