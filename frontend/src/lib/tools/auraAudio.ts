@@ -163,8 +163,11 @@ export class MetronomeEngine {
   private nextTime = 0;
   private buffer: AudioBuffer | null = null;
   private bpm = 120;
-  /** 拍が鳴るたびに呼ぶ（画面の拍の表示用。音の予約時刻に合わせて呼ぶ） */
-  onBeat: (() => void) | null = null;
+  private beat = 0;
+  /** 1 小節の拍数（1 ならアクセントなし）。2026-12-07 追加: 拍子とアクセント */
+  beatsPerBar = 1;
+  /** 拍が鳴るたびに呼ぶ（画面の拍の表示用。音の予約時刻に合わせて呼ぶ。引数は小節の中の拍の番号 0〜） */
+  onBeat: ((beat: number) => void) | null = null;
 
   /** 拍の音を先読みで予約する（25 ms ごとに 0.12 秒先まで）。タイマーの揺れに左右されず、正確な間隔で鳴る */
   async start(bpm: number) {
@@ -172,14 +175,23 @@ export class MetronomeEngine {
     this.setBpm(bpm, ctx);
     if (this.timer) return;
     this.nextTime = ctx.currentTime + 0.05;
+    this.beat = 0;
     this.timer = setInterval(() => {
       while (this.nextTime < ctx.currentTime + 0.12) {
+        const beat = this.beatsPerBar > 1 ? this.beat % this.beatsPerBar : 0;
+        // 小節の頭（アクセント）は少し高く・強く、ほかの拍は少し弱く鳴らす
+        const accent = this.beatsPerBar > 1 && beat === 0;
+        const weak = this.beatsPerBar > 1 && beat !== 0;
         const src = ctx.createBufferSource();
         src.buffer = this.buffer;
-        src.connect(ctx.destination);
+        if (accent) src.playbackRate.value = 1.3;
+        const gain = ctx.createGain();
+        gain.gain.value = weak ? 0.55 : 1;
+        src.connect(gain).connect(ctx.destination);
         src.start(this.nextTime);
         const delay = Math.max(0, (this.nextTime - ctx.currentTime) * 1000);
-        setTimeout(() => this.onBeat?.(), delay);
+        setTimeout(() => this.onBeat?.(beat), delay);
+        this.beat++;
         this.nextTime += 60 / this.bpm;
       }
     }, 25);

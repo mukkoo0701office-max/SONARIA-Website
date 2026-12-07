@@ -771,6 +771,22 @@ export type Dictionary = {
       lead: string;
       tunerHeading: string;
       tunerHelp: string;
+      // 2026-12-07 追加: マイクのチューナー・ドローン・拍子
+      micHeading: string;
+      micHelp: string;
+      micStart: string;
+      micWaiting: string;
+      micFlat: string;
+      micSharp: string;
+      micInTune: string;
+      micDenied: string;
+      micUnsupported: string;
+      droneHeading: string;
+      droneHelp: string;
+      octaveLabel: string;
+      playDrone: string;
+      beatsLabel: string;
+      beatsNone: string;
       pitchLabel: string;
       referenceLabel: string;
       playTone: string;
