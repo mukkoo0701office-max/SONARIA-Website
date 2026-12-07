@@ -6,9 +6,14 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import BackToTop from "@/components/layout/BackToTop";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TranslationNotice from "@/components/layout/TranslationNotice";
+import Seasonal from "@/components/layout/Seasonal";
+import { publishedComposers } from "@/data/scores/catalog";
+import { libraryPaths } from "@/data/scores/paths";
+import { pagePaths } from "@/data/site";
+import { toolPaths } from "@/data/tools";
 import { partialLocalePaths } from "@/lib/localeAvailability";
 import { getDictionary } from "@/data/dictionaries";
-import { isLocale, localeConfig, locales } from "@/lib/i18n";
+import { isLocale, localeConfig, localizedPath, locales } from "@/lib/i18n";
 import { isIndexable, siteUrl, siteVerification } from "@/lib/seo";
 import "../globals.css";
 
@@ -56,6 +61,13 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   // 一部の言語にしかないページ（言語の切り替えで、無いページへリンクしないため）
   const partial = partialLocalePaths();
+  // 誕生日を出せる作曲家（作曲家データに年月日まであり、作品ページがあるものだけ）
+  const birthdayComposers = publishedComposers
+    .filter((c) => typeof c.born === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.born))
+    .map((c) => {
+      const lang = locale === "ja" ? "ja" : "en";
+      return { id: c.id, born: c.born as string, name: c.short?.[lang] ?? c.name[lang], href: localizedPath(locale, libraryPaths.composer(c.id)) };
+    });
   return (
     <html lang={localeConfig(locale).htmlLang}>
       <body className="flex min-h-dvh flex-col">
@@ -66,6 +78,12 @@ export default async function LocaleLayout({ children, params }: Props) {
           {dict.common.skipToContent}
         </a>
         <SiteHeader locale={locale} partial={partial} />
+        {/* 月替わりの背景・土日と記念日のひとこと（2026-12-07 運営者の指示） */}
+        <Seasonal
+          copy={dict.seasonal}
+          composers={birthdayComposers}
+          links={{ scores: localizedPath(locale, pagePaths.scores), tuner: localizedPath(locale, toolPaths.tuner) }}
+        />
         <TranslationNotice locale={locale} />
         {/* 各ページが自分で幅を決める（トップは広め、検索ページは承認済みの 780px） */}
         <main id="main" className="flex-1">

@@ -786,4 +786,13 @@ export type Dictionary = {
       notes: string[];
     };
   };
+  // 月替わりの背景・土日と記念日のひとこと（2026-12-07）
+  seasonal: {
+    weekend: string;
+    weekendScores: string;
+    weekendTuner: string;
+    musicDays: Record<"musicDay" | "internationalMusicDay", string>;
+    birthday: string; // {composer}・{year} を置き換える（クライアント部品に渡すため関数にしない）
+    dismiss: string;
+  };
 };

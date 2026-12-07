@@ -1215,4 +1215,15 @@ export const en: Dictionary = {
       ],
     },
   },
+  seasonal: {
+    weekend: "Practising this weekend?",
+    weekendScores: "Find scores",
+    weekendTuner: "Tuner & metronome",
+    musicDays: {
+      musicDay: "Today is Fête de la Musique — a celebration of music held around the world on the summer solstice.",
+      internationalMusicDay: "Today is International Music Day, established by the International Music Council in 1975.",
+    },
+    birthday: "Today is {composer}'s birthday (born {year}). See the works",
+    dismiss: "Close this message",
+  },
 };

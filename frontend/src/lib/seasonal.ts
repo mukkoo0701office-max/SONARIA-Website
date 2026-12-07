@@ -1,0 +1,45 @@
+// 月替わり・週末・記念日の「遊び心」（2026-12-07 運営者の指示: Google の遊び心のように、月ごとに背景が少し変わり、土日はさらに少し違う）
+// - 日付は見ている人の端末の日付（静的サイトのため、ブラウザで判定する）
+// - 記念日は確かな日付だけ: 音楽の記念日（固定日）と、作曲家データに年月日まである誕生日（推測で補わない）
+
+export type SeasonMonth = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+/** 音楽の記念日（毎年同じ日） */
+export const musicDays = [
+  // フランス発祥の「音楽の日」（Fête de la Musique）。夏至の 6 月 21 日
+  { key: "musicDay", month: 6, day: 21 },
+  // 国際音楽の日（国際音楽評議会・1975 年制定）
+  { key: "internationalMusicDay", month: 10, day: 1 },
+] as const;
+export type MusicDayKey = (typeof musicDays)[number]["key"];
+
+export type Special =
+  | { kind: "musicDay"; key: MusicDayKey }
+  | { kind: "birthday"; composerId: string; year: number };
+
+export type SeasonalState = { month: SeasonMonth; weekend: boolean; special: Special | null; dateKey: string };
+
+type BornComposer = { id: string; born?: string | null };
+
+export function seasonalState(date: Date, composers: readonly BornComposer[] = []): SeasonalState {
+  const month = (date.getMonth() + 1) as SeasonMonth;
+  const day = date.getDate();
+  const weekend = date.getDay() === 0 || date.getDay() === 6;
+  const mm = String(month).padStart(2, "0");
+  const dd = String(day).padStart(2, "0");
+  let special: Special | null = null;
+  const md = musicDays.find((d) => d.month === month && d.day === day);
+  if (md) special = { kind: "musicDay", key: md.key };
+  // 作曲家の誕生日（"1756-01-27" のように年月日まであるものだけ。年だけのデータは使わない）
+  const born = composers.find((c) => typeof c.born === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.born) && c.born.slice(5) === `${mm}-${dd}`);
+  if (born) special = { kind: "birthday", composerId: born.id, year: Number(born.born!.slice(0, 4)) };
+  return { month, weekend, special, dateKey: `${date.getFullYear()}-${mm}-${dd}` };
+}
+
+/** 確認用: URL の ?seasonal=2026-04-04 でその日の表示にする（運営者が各月の見た目を確かめるため） */
+export function previewDate(search: string): Date | null {
+  const m = /[?&]seasonal=(\d{4})-(\d{2})-(\d{2})/.exec(search);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) || d.getMonth() !== Number(m[2]) - 1 ? null : d;
+}
