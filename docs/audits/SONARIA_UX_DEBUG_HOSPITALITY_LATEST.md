@@ -1,3 +1,32 @@
+# 最新監査サマリー（2026-12-07 21:14 JST）
+
+**新規の問題あり。** 前回20:19からmainに2コミット・18ファイルの変更（比較 `b127209e...main`）。新規のチューナー／メトロノーム、音声エンジン、6言語辞書、ナビゲーション、CIの更新を確認。mainの現在の完全SHAは今回の比較結果にhead_commitがないため未確定。変更ファイルのblobはmainから取得。前回までの全監査履歴と未解決課題は以下に全文継承する。
+
+## 重要度上位5件（確認済み／推測を区別）
+
+1. **AUDIO-NEW-001｜高・新規｜音声再生失敗時にUIが再生中のまま**。対象 `frontend/src/components/tools/TunerMetronome.tsx` の `run`, `toggleTone`, `toggleMetro`。**確認済み**：`setToneOn(true)` / `setMetroOn(true)` を非同期 `start()` の成功前に設定し、`run` のcatchは `failed` だけを更新する。**再現計画**：AudioContext.resumeをrejectさせて各再生ボタンを押し、aria-pressedと表示・実音を照合。**影響（推測）**：音が鳴らないのに「停止」と表示される。**Claude指示**：成功後に再生状態を確定し、失敗時に両状態をfalseへ復帰、エラー通知を維持。連打・再試行の競合をテスト。**文面前→後**：「停止」（音声失敗時）→「音声を再生できませんでした。もう一度お試しください」（ボタンは「再生」へ復帰）。
+
+2. **AUDIO-NEW-002｜高・新規｜停止後も拍の視覚通知が残る**。対象 `frontend/src/lib/tools/auraAudio.ts` `MetronomeEngine.start/stop`、`frontend/src/components/tools/TunerMetronome.tsx` `onBeat`。**確認済み**：先読み拍の `setTimeout` IDを保持・取消しておらず、stopはintervalのみ停止。画面側の90ms timeoutも未取消。**再現計画**：低BPMで開始直後に停止／チューナーへ切替／ページ遷移し、停止後の拍表示とReact更新を監視。**影響（推測）**：停止済みなのに点滅、タイミング誤認。**Claude指示**：予定済みタイマーを追跡して停止時・unmount時に取消し、世代IDで古いコールバックを無効化、E2E/フェイクタイマー試験追加。**文面前→後**：「停止」→「停止しました」（状態通知は必要時のみaria-live）。
+
+3. **AUDIO-NEW-003｜高・新規｜AudioContext開始処理の競合**。対象 `frontend/src/lib/tools/auraAudio.ts` `MetronomeEngine.start` と `ToneEngine.start`、`frontend/src/components/tools/TunerMetronome.tsx` の各toggle。**確認済み**：`await audioContext()` の後でintervalを登録し、stopにpending startの取消・世代チェックがない。**再現計画**：AudioContext.resumeを遅延させ、メトロノーム再生→即停止／基準音再生の順に操作。**影響（推測）**：停止後に旧メトロノームが開始、二重再生。**Claude指示**：start/stopの世代トークン・キャンセル処理、操作中のボタン制御、排他制御を実装し遅延Promiseテスト。**文面前→後**：「再生中」→「音声を準備中…」→成功時のみ「停止」。
+
+4. **OPS-001｜最優先・継続｜Supabase本番migration適用状況未確認**。対象 `.github/workflows/supabase-deploy.yml:77-84`。**確認済み**：migration listとdb pushの手順。**未確認**：本番適用履歴。**再現計画**：Actions履歴と本番migrationを読み取り専用で照合、ステージングで予約・管理保存。**影響（条件付き推測）**：未適用なら保存失敗。**Claude指示**：適用済／未適用／不明を証拠付きで分類、本番pushは追加承認まで行わない。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+5. **ORDER-NEW-001｜高・継続｜申込フォーム送信例外**。対象 `frontend/src/components/orders/ServiceOrderForm.tsx:288-296`（blob `19030362`）。**確認済み**：当該送信経路にtry/finallyなし、別経路にはあり。**再現計画**：submitOrderをrejectさせ、送信状態と入力保持を確認。**影響（推測）**：送信中表示固定。**Claude指示**：try/catch/finally・aria-live・再送冪等性・異常系テスト。**文面前→後**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+## 継続課題・横断確認
+
+- **NAV-20261207-001（継続）**：ヘッダーのフォーカス遷移、Tab離脱と読み上げの実機確認。対象 `frontend/src/components/layout/SiteHeader.tsx`。前→後「音楽サービス」→「音楽サービス、メニュー、開いています／閉じています」。
+- **SCORE-NEW-002（継続）**：`.github/workflows/score-migrate.yml`、`score-catalog-check.yml`、`frontend/scripts/lib/catalogCheck.mjs`。PDF取得失敗の許容と検査漏れ。欠落・破損・SHA不一致を隔離CIで注入し、失敗時停止を要求。前→後「楽譜をダウンロード」→「楽譜を確認中です。確認後にダウンロードできます」。
+- **TEACH-NEW-001（継続）**：`TeacherSearch.tsx:73-116` の候補数と検索結果数の条件差。複合条件でテスト。前→後「ピアノ 0件」→「ピアノ：選択後の該当講師 ○件」。
+- **部分保存対策（コード上解消、実行未検証）**：`score-migrate.yml:84-96` の `if: success()`。
+- **新機能の確認済み範囲**：`tools/tuner/page.tsx` のルート、6言語辞書、`navigation.ts`、`ci.yml` の静的書出しチェック、`frontend/tests/auraAudio.test.mjs` の周波数・波形・クリック・BPM純粋関数テスト。**未確認**：AudioContextの異常系、UI操作、ブラウザでの音、スマホ/PC実機、CI実行結果。
+- **横断監視**：料金・48h/72h/7日納期・JPY/USD・多言語・メール・通知・Apple Calendar・予約・添付仕様・管理画面・セキュリティは既存の未解決項目を継承。今回の変更でこれらの仕様に新たな矛盾が生じたとは確認していない。
+- **制約**：公開・プレビュー画面の実操作、ビルド・E2E、本番Supabase・Stripe・メール・Apple Calendarは未検証。上記の再現手順は実施済み結果ではなくテスト計画。コード上の事実と想定影響を区別する。
+- **変更範囲**：監査ブランチの本ファイルのみ。main・本体コード・他ファイル・本番環境を変更せずPR #91はマージしない。
+
+---
+
 # 最新監査サマリー（2026-12-07 20:19 JST）
 
 **新規の問題なし（前回19:20以降のmain差分および今回の静的確認範囲）。** 比較 `b127209e...main` は `identical`（0コミット・0変更ファイル）。main SHA `b127209e149170ea41a6912622b285ffd86eb5ab`。既存の未解決課題と全履歴は以下に全文保持。今回の検証は静的コード・仕様の照合であり、再現手順は未実施のテスト計画。
