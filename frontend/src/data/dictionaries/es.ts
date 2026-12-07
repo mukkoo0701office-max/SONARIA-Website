@@ -1218,7 +1218,7 @@ export const es: Dictionary = {
       musicDay: "Hoy es la Fiesta de la Música (Fête de la Musique), que se celebra en todo el mundo en el solsticio de verano.",
       internationalMusicDay: "Hoy es el Día Internacional de la Música, instituido por el Consejo Internacional de la Música en 1975.",
     },
-    birthday: (composer, year) => `Hoy es el cumpleaños de ${composer} (nacido en ${year}). Ver las obras`,
+    birthday: "Hoy es el cumpleaños de {composer} (nacido en {year}). Ver las obras",
     dismiss: "Cerrar este mensaje",
   },
 };

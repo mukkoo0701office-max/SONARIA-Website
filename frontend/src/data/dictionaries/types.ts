@@ -792,7 +792,7 @@ export type Dictionary = {
     weekendScores: string;
     weekendTuner: string;
     musicDays: Record<"musicDay" | "internationalMusicDay", string>;
-    birthday: (composer: string, year: number) => string;
+    birthday: string; // {composer}・{year} を置き換える（クライアント部品に渡すため関数にしない）
     dismiss: string;
   };
 };

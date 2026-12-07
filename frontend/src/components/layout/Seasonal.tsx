@@ -46,7 +46,7 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
     if (c)
       message = (
         <Link href={c.href} className="underline underline-offset-2 hover:no-underline">
-          {copy.birthday(c.name, sp.year)}
+          {copy.birthday.replace("{composer}", c.name).replace("{year}", String(sp.year))}
         </Link>
       );
   } else if (sp?.kind === "musicDay") {

@@ -1223,7 +1223,7 @@ export const en: Dictionary = {
       musicDay: "Today is Fête de la Musique — a celebration of music held around the world on the summer solstice.",
       internationalMusicDay: "Today is International Music Day, established by the International Music Council in 1975.",
     },
-    birthday: (composer, year) => `Today is ${composer}'s birthday (born ${year}). See the works`,
+    birthday: "Today is {composer}'s birthday (born {year}). See the works",
     dismiss: "Close this message",
   },
 };

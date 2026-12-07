@@ -1218,7 +1218,7 @@ export const de: Dictionary = {
       musicDay: "Heute ist die Fête de la Musique – ein Fest der Musik, das zur Sommersonnenwende weltweit gefeiert wird.",
       internationalMusicDay: "Heute ist der Internationale Tag der Musik, 1975 vom Internationalen Musikrat ausgerufen.",
     },
-    birthday: (composer, year) => `Heute ist der Geburtstag von ${composer} (geboren ${year}). Zu den Werken`,
+    birthday: "Heute ist der Geburtstag von {composer} (geboren {year}). Zu den Werken",
     dismiss: "Diese Meldung schließen",
   },
 };
