@@ -7,6 +7,14 @@ const [base, outDir] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
 const log = [];
 const check = (name, ok, detail = "") => log.push(`${ok ? "OK  " : "FAIL"} ${name}${detail ? " — " + detail : ""}`);
+// 確認のまとまりを実行する。途中で例外（要素が見つからない・時間切れ）が起きても、FAIL として記録して次のまとまりへ進む
+async function section(name, fn) {
+  try {
+    await fn();
+  } catch (e) {
+    check(`section ${name} stopped`, false, String(e?.message ?? e).split("\n")[0]);
+  }
+}
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
@@ -38,10 +46,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // スマホは指での操作（払う・引く）も確かめるため、タッチを有効にする
   const context = await browser.newContext({ viewport, locale: "ja-JP", hasTouch: vp === "mobile" });
   const page = await context.newPage();
+  page.setDefaultTimeout(5000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
+  // 2026-12-08: 1 つの確認が失敗しても止めずに次のまとまりへ進む（失敗は FAIL として記録）
+  await section("login", async () => {
   // ログイン画面: パスワードはブラウザで照合しない（未接続を表示）
   await page.goto(`${base}/admin/`, { waitUntil: "networkidle" });
   await page.locator("#admin-password").waitFor();
@@ -64,6 +75,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
   await page.waitForURL(/\/admin\/dashboard\//);
   await page.locator("h1", { hasText: "ホーム" }).waitFor();
+  });
+  await section("inbox", async () => {
   // ホームの最上段に「やること」（押すとその案件へ）
   await page.locator('section[aria-labelledby="next-title"] li a').first().waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: home shows the to-do list first`, (await page.locator("#next-title").innerText()).startsWith("やること") && (await page.locator('section[aria-labelledby="next-title"] li a').count()) > 0);
@@ -305,6 +318,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/\/admin\/inquiries\/\?box=trash$/, { timeout: 5000 }).catch(() => {});
   check(`${vp}: delete returns to the trash list`, /\/admin\/inquiries\/\?box=trash$/.test(page.url()), page.url());
 
+  });
+  await section("teachers-students", async () => {
   // 講師: 審査を始める → 状態が変わる
   await page.goto(`${base}/admin/teachers/`, { waitUntil: "networkidle" });
   await page.locator("button", { hasText: "審査を始める" }).first().click();
@@ -335,6 +350,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/\/admin\/students\/$/, { timeout: 5000 }).catch(() => {});
   check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
+  });
+  await section("calendar-lessons", async () => {
   // カレンダー: 週・日に切り替え
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
   // 凡例は 4 つのまとまり（レッスン・希望・依頼の予定・締切）
@@ -433,6 +450,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await noOverflow(page, `${vp} receipt`);
   await shot(page, `${vp}-receipt`);
 
+  });
+  await section("revenue-ads-tour", async () => {
   // 収益: 年別に切り替え、表で見る
   await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
   await page.locator('button[aria-pressed]', { hasText: "年別" }).click();
@@ -502,6 +521,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: students tabs start with active and show pending last-ish`, tabs[0]?.startsWith("在籍") && tabs[2]?.startsWith("承認待ち"), tabs.join(" | "));
   await shot(page, `${vp}-students-tabs`);
 
+  });
+  await section("english", async () => {
   // 英語に切り替え
   await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
   await page.locator("button", { hasText: "English" }).click();
@@ -519,6 +540,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   }
 
   check(`${vp}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  });
   await context.close();
 }
 
