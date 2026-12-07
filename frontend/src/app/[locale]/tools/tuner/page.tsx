@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import TunerMetronome from "@/components/tools/TunerMetronome";
 import { getDictionary } from "@/data/dictionaries";
 import { pageBanners } from "@/data/images";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: toolPaths.tuner, title: t.pageTitle, description: t.lead });
 }
 
-// 無料の基準音・メトロノーム。音はすべてブラウザの中で作り、サーバーには何も送らない。
+// 無料のチューナー・メトロノーム。音はすべてブラウザの中で作り、サーバーには何も送らない。
 // 2026-12-07 運営者の指示: このページだけ Apple の最新 OS のような見た目にする。
 // ホールの写真を大きくぼかして敷き、その上にすりガラスの面を重ねる（ほかのページの PageHero は使わない）
 export default async function TunerPage({ params }: Props) {
@@ -33,6 +34,9 @@ export default async function TunerPage({ params }: Props) {
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/80">{t.lead}</p>
         <div className="mt-7">
           <TunerMetronome copy={t} />
+        </div>
+        <div className="mt-12 border-t border-navy/10 pt-2">
+          <AdSenseSlot unit="tools-tuner-bottom" t={getDictionary(locale as Locale).adsense} />
         </div>
       </div>
     </div>
