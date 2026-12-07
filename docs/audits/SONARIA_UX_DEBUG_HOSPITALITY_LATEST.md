@@ -1,3 +1,29 @@
+# 最新監査サマリー（2026-12-07 22:17 JST）
+
+**新規の問題あり（新規1件を追加確認）。** 前回21:14の報告後、最新mainには季節背景・週末/記念日案内、作曲家データ更新、チューナーのマイク入力・ドローン・拍子選択などが含まれる。前回21:14時点のmain完全SHAは記録されていないため、前回以降の厳密なコミット件数は確定できない。比較 `b127209e...main` は累計11コミット・28ファイル（前回21:14で報告済みの音声初期実装も含む）。本監査はmainの実ファイルを再取得し、前回監査の未解決課題を引き継ぐ。
+
+## 重要度上位5件（確認済みのコード事実と想定影響を分離）
+
+1. **MIC-20261207-001｜高・新規｜マイク取得の非同期競合と終了後のストリーム残存**。対象 `frontend/src/components/tools/TunerMetronome.tsx:114-165,61-91`。**確認済み**：`startMic` は `await audioContext()` と `await getUserMedia()` の後に `mic.current` を設定する。停止・タブ非表示・unmount時の `stopMic` は `mic.current` がnullなら何もせず、進行中の取得を無効化する世代トークンがない。**再現計画（未実施）**：getUserMediaのPromiseを遅延させ、マイク開始→タブ非表示/ページ離脱→Promiseを解決。トラックのreadyState、録音表示、RAF、React state更新を確認。**影響（推測）**：離脱後にマイクが有効化され、録音インジケーターが残る可能性。**Claude指示**：開始要求ID/世代トークンとunmountフラグを導入し、取得後に要求が無効なら直ちに全track.stop()、RAF未登録、state未更新。開始中ボタン制御と遅延Promise試験を追加。**文面改善前→後**：「マイクを開始」→「マイクを準備中…」→許可成功時「マイクを停止」、失敗時「マイクを使用できません。権限を確認して再試行してください」。
+
+2. **AUDIO-NEW-003｜高・継続｜音声開始/停止の競合**。対象 `frontend/src/lib/tools/auraAudio.ts:135-155,173-211` と `frontend/src/components/tools/TunerMetronome.tsx:95-102,169-232`。**確認済み**：`await audioContext()` の後で発音/intervalを開始し、stop側にpending start無効化がない。**再現計画**：resumeを遅延させ開始→即停止→resolve。**影響（推測）**：停止後に音が鳴る。**Claude指示**：エンジンごとに世代IDを設け、非同期復帰時に一致を検査。排他操作を含む遅延テスト。**文面前→後**：「再生中」→「準備中…」→成功時「停止」。
+
+3. **AUDIO-NEW-001｜高・継続｜音声失敗時の表示不一致**。対象 `frontend/src/components/tools/TunerMetronome.tsx:95-102,169-232`。**確認済み**：`setToneOn(true)`、`setDroneOn(true)`、`setMetroOn(true)` が非同期start成功前、`run` catchはfailedのみ更新。**再現計画**：AudioContext.resumeをrejectさせる。**影響（推測）**：無音なのに停止ボタン表示。**Claude指示**：成功時だけon、失敗時は該当状態をoffへ戻す。**文面前→後**：「停止」→「音声を再生できませんでした。再試行してください」。
+
+4. **AUDIO-NEW-002｜高・継続｜停止後の拍点滅**。対象 `frontend/src/lib/tools/auraAudio.ts:173-211`、`frontend/src/components/tools/TunerMetronome.tsx:69-72`。**確認済み**：拍通知setTimeoutと90ms表示タイマーのIDが未管理。stopはintervalだけ取消。**再現計画**：低BPMで開始直後に停止、タイマー進行を確認。**影響（推測）**：停止後の拍表示。**Claude指示**：タイマーを全追跡し停止・unmountで取消、世代IDチェック。**文面前→後**：「停止」→「停止しました」（必要時のみaria-live）。
+
+5. **OPS-001｜最優先・継続｜本番Supabase migration適用状態不明**。対象 `.github/workflows/supabase-deploy.yml:77-84`。**確認済み**：migration照合/db pushのワークフロー定義。**未確認**：本番DBへの適用実績。**再現計画**：Actions履歴と本番migration一覧を読み取り専用照合し、ステージングで予約/管理保存を試験。**影響（条件付き推測）**：未適用時に保存失敗。**Claude指示**：適用/未適用/不明を証拠付きで分類し、本番pushは明示承認なしに行わない。**文面前→後**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+## 差分横断監査・継続監視
+
+- **新規の季節UI**：`frontend/src/components/layout/Seasonal.tsx` はローカル日付とlocalStorageで日別の閉鎖を管理。背景 `SeasonalBackdrop.tsx` はaria-hidden、pointer-events-none、静止装飾。**確認済み**：静的な飾りとしての配慮あり。**未検証**：320px・6言語での折返し、実際の読み上げ、コントラスト。公開URLの `?seasonal=YYYY-MM-DD` は確認用プレビューとして残る（本番での意図は要確認）。
+- **既存未解決**：`SiteHeader.tsx` のフォーカス導線（NAV-20261207-001）、PDF取得失敗時の検査漏れ（SCORE-NEW-002）、`ServiceOrderForm.tsx:288-296` の例外処理（ORDER-NEW-001）、講師検索候補件数（TEACH-NEW-001）は継続。優先5件から外れても解消扱いにはしない。
+- **仕様照合**：`CLAUDE.md` に記載の正本 `docs/` を優先。料金・48h/72h/7日納期・JPY/USD・6言語・通知/メール・レッスン予約・Apple Calendar・添付廃止・管理画面・セキュリティの既存監視項目は継続。今回これらの矛盾を新たに立証したわけではない。
+- **テスト状況**：`frontend/tests/auraAudio.test.mjs` は純粋関数中心。マイク権限拒否・遅延取得・アンマウント、音声開始/停止競合、UIのaria-pressed、画面幅/キーボード、ビルド・E2E・本番連携は未実施。上記の再現手順は**計画**であって実施済みではない。
+- **変更範囲**：監査ブランチの本ファイルのみ。main、本体コード、他ファイル、本番環境、PR #91は変更/マージしない。
+
+---
+
 # 最新監査サマリー（2026-12-07 21:14 JST）
 
 **新規の問題あり。** 前回20:19からmainに2コミット・18ファイルの変更（比較 `b127209e...main`）。新規のチューナー／メトロノーム、音声エンジン、6言語辞書、ナビゲーション、CIの更新を確認。mainの現在の完全SHAは今回の比較結果にhead_commitがないため未確定。変更ファイルのblobはmainから取得。前回までの全監査履歴と未解決課題は以下に全文継承する。
