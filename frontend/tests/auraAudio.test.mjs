@@ -1,9 +1,9 @@
 // チューナー・メトロノーム（iOS 版 AURA Tuner & Metronome の移植）の音の計算
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampBpm, clickSamples, toneHarmonics, toneSample, tunerFrequency } from "../src/lib/tools/auraAudio.ts";
+import { clampBpm, clickSamples, MetronomeEngine, toneHarmonics, toneSample, tunerFrequency } from "../src/lib/tools/auraAudio.ts";
 
-test("基準音の高さは iOS 版と同じ（A=442 は 440 の比で上げる）", () => {
+test("チューナーの基準周波数は iOS 版と同じ（A=442 は 440 の比で上げる）", () => {
   assert.equal(tunerFrequency("A", 440), 440);
   assert.ok(Math.abs(tunerFrequency("A", 442) - 442) < 1e-9);
   assert.ok(Math.abs(tunerFrequency("C", 442) - 130.8128 * (442 / 440)) < 1e-9);
@@ -34,4 +34,55 @@ test("テンポは 30〜300 の整数にそろえる", () => {
   assert.equal(clampBpm(10), 30);
   assert.equal(clampBpm(999), 300);
   assert.equal(clampBpm(120.6), 121);
+});
+
+test("メトロノームは全拍同じ音で再生し、停止時に先読み予約もキャンセルする", async () => {
+  const oldWindow = globalThis.window;
+  const oldInterval = globalThis.setInterval;
+  const oldClearInterval = globalThis.clearInterval;
+  let tick;
+  const scheduled = [];
+  let gainNodes = 0;
+  class FakeAudioContext {
+    state = "running";
+    currentTime = 0;
+    sampleRate = 44100;
+    destination = {};
+    createBuffer(_channels, size) {
+      const data = new Float32Array(size);
+      return { getChannelData: () => data };
+    }
+    createBufferSource() {
+      const source = {
+        buffer: null,
+        playbackRate: { value: 1 },
+        started: false,
+        stopped: false,
+        onended: null,
+        connect: () => {},
+        start() { this.started = true; },
+        stop() { this.stopped = true; },
+      };
+      scheduled.push(source);
+      return source;
+    }
+    createGain() { gainNodes++; throw new Error("Accent gain must not be used"); }
+  }
+  globalThis.window = { AudioContext: FakeAudioContext };
+  globalThis.setInterval = (fn) => { tick = fn; return 1; };
+  globalThis.clearInterval = () => {};
+  try {
+    const metro = new MetronomeEngine();
+    await metro.start(300);
+    tick();
+    assert.ok(scheduled.length > 0, "clicks should be scheduled");
+    assert.ok(scheduled.every((s) => s.playbackRate.value === 1));
+    assert.equal(gainNodes, 0, "accent volume processing must not exist");
+    metro.stop();
+    assert.ok(scheduled.every((s) => s.stopped), "scheduled clicks must be cancelled");
+  } finally {
+    globalThis.window = oldWindow;
+    globalThis.setInterval = oldInterval;
+    globalThis.clearInterval = oldClearInterval;
+  }
 });
