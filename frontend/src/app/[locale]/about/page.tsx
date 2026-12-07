@@ -35,7 +35,7 @@ export default async function AboutPage({ params }: Props) {
       <JsonLd data={aboutLd(locale, pagePaths.about, t.body)} />
       <JsonLd data={curatorPersonLd(locale, pagePaths.about, profile.sections[0].heading, profile.sections[0].paragraphs?.[0] ?? profile.lead, curatorPortrait.src)} />
       <PageHero image={pageBanners.about} alt="" title={t.headline} lead={t.body}>
-        <section id="curator" aria-labelledby="curator-heading" className="mt-10 scroll-mt-24 border-t border-line pt-8">
+        <section id="curator" aria-labelledby="curator-heading" className="mt-10 scroll-mt-32 border-t border-line pt-8">
           <h2 id="curator-heading" className="text-xl font-bold sm:text-2xl">
             {dict.pages.profile}
           </h2>

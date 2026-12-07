@@ -272,7 +272,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
       </div>
 
       {/* 件数と選択中の条件。総数を併記し、絞り込みの結果だと分かるようにする */}
-      <div ref={resultsRef} className="mb-3.5 mt-5 scroll-mt-24 rounded-card border border-line bg-card p-4">
+      <div ref={resultsRef} className="mb-3.5 mt-5 scroll-mt-32 rounded-card border border-line bg-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p id="score-result-count" aria-live="polite" className="text-[15px]">
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>

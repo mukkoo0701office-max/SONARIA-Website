@@ -58,7 +58,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       {/* 3 種類のテンプレート。カードは同じ項目・同じ順番にそろえて比べやすくする */}
-      <section id="templates" aria-labelledby="tpl-list" className="mt-12 scroll-mt-28 xl:scroll-mt-40">
+      <section id="templates" aria-labelledby="tpl-list" className="mt-12 scroll-mt-32">
         <SectionHeading id="tpl-list">{t.templatesHeading}</SectionHeading>
         <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{t.templatesLead}</p>
         <ul className="mt-6 grid gap-5 lg:grid-cols-3">
@@ -176,7 +176,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 対面の導入サポート */}
-        <section id="support" aria-labelledby="tpl-support" className="mt-12 scroll-mt-28 xl:scroll-mt-40">
+        <section id="support" aria-labelledby="tpl-support" className="mt-12 scroll-mt-32">
           <SectionHeading id="tpl-support">{t.support.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.support.lead}</p>
           <ul className="mt-4 grid gap-2 text-[14px] sm:grid-cols-2">

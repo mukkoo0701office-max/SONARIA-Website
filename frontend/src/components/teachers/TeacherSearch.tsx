@@ -236,7 +236,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         </button>
       </div>
 
-      <div id="teacher-results" className="mb-3.5 mt-6 flex scroll-mt-24 items-center justify-between gap-3">
+      <div id="teacher-results" className="mb-3.5 mt-6 flex scroll-mt-32 items-center justify-between gap-3">
         <div aria-live="polite">
           <span className="text-[23px] font-bold">{results.length}</span> <span className="text-xs text-muted">{t.count}</span>
         </div>

@@ -2,48 +2,64 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { getDictionary } from "@/data/dictionaries";
-import { headerNav, pagePaths, type PageKey } from "@/data/site";
+import { currentGroup, navGroups, navItemHref, type NavGroupKey } from "@/data/navigation";
+import { pagePaths } from "@/data/site";
 import { localizedPath, stripLocale, type Locale } from "@/lib/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
 
-// 画面上部に固定するヘッダー（トップページ改修指示書 §2）。
-// PC（lg 以上）はロゴ行の下に横並びのナビ、スマホ・タブレットはハンバーガーメニュー。
+// 画面上部に固定するヘッダー（2026-12-07 運営者の指示で作り直し）:
+// - 1 段目: ロゴ・楽譜検索・言語
+// - 2 段目: ネイビーの帯にアイコン付きのメニューを 5 つ（スマホでも常に表示。ハンバーガーメニューはやめた）
+//   「SONARIA Open」「音楽サービス」「Web・AI」はまとまりで、押すと下にそのページの一覧が開く。
+//   「SONARIAとは」「お問い合わせ」は直接のリンク
+// まとまりと中身は src/data/navigation.ts
 export default function SiteHeader({ locale, partial = {} }: { locale: Locale; partial?: PartialLocalePaths }) {
   const dict = getDictionary(locale);
+  const t = dict.header;
   const pathname = usePathname();
   const current = stripLocale(pathname);
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState<NavGroupKey | null>(null);
+  const panelId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+  const activeGroup = currentGroup(current);
 
-  // ページを移動したらメニューを閉じる
+  // ページを移動したら一覧を閉じる
   useEffect(() => {
-    setOpen(false);
+    setOpen(null);
   }, [pathname]);
 
-  // Esc でメニューを閉じ、フォーカスをボタンに戻す
+  // Esc・ヘッダーの外を押したら閉じる（Esc のときはフォーカスを開いたボタンに戻す）
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
+      if (event.key !== "Escape") return;
+      const btn = document.getElementById(`nav-tab-${open}`);
+      setOpen(null);
+      btn?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpen(null);
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
-  const isCurrent = (key: PageKey) => (key === "home" ? current === "/" : current.startsWith(pagePaths[key]));
+  const openGroup = navGroups.find((g) => g.key === open);
+  const tabBase = "flex min-h-[54px] w-full flex-col items-center justify-center gap-1 border-b-[3px] px-0.5 pb-1 pt-1.5 text-[11px] leading-tight sm:flex-row sm:gap-2 sm:text-[13px] lg:text-[14px]";
+  const tabClass = (selected: boolean) => `${tabBase} ${selected ? "border-gold text-white" : "border-transparent text-white/85 hover:text-white"}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
-      <div className="mx-auto flex max-w-wide items-center justify-between gap-3 px-4 py-3 lg:px-6">
+    <header ref={headerRef} className="sticky top-0 z-40 bg-card">
+      <div className="mx-auto flex max-w-wide items-center justify-between gap-3 px-4 py-2.5 lg:px-6 lg:py-3">
         {/* 仮: ロゴ原本が来るまでテキストのロゴ（似た画像を作って代用しない） */}
-        <Link href={localizedPath(locale, "/")} aria-label={dict.header.homeLinkLabel} className="block shrink-0">
+        <Link href={localizedPath(locale, "/")} aria-label={t.homeLinkLabel} className="block shrink-0">
           <span className="block font-brand text-[24px] leading-none tracking-[0.06em] text-navy lg:text-[28px]">SONARIA</span>
           {/* ロゴの一部として扱う（ロゴ内の文字はコントラスト基準の対象外）。読み上げは aria-label に任せる */}
           <span className="mt-1 block text-[9px] tracking-[0.2em] text-gold lg:text-[10px]" aria-hidden="true">
@@ -51,75 +67,132 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
           </span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link href={localizedPath(locale, pagePaths.scores)} className="inline-flex h-11 items-center gap-1.5 rounded-button px-2 text-[14px] font-semibold text-navy hover:bg-subtle">
+            <Icon name="search" />
+            <span className="sr-only sm:not-sr-only">{t.search}</span>
+          </Link>
           <LanguageSwitcher locale={locale} label={dict.common.languageLabel} partial={partial} />
-          <button
-            ref={buttonRef}
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-button border border-line bg-card text-navy xl:hidden"
-            aria-expanded={open}
-            aria-controls={menuId}
-            onClick={() => setOpen((prev) => !prev)}
-          >
-            <span className="sr-only">{open ? dict.header.menuClose : dict.header.menuOpen}</span>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
         </div>
       </div>
 
-      {/* PC: 横並びのナビ（9 項目。欧州の言語では 1024px に収まらないため、1280px 以上で横並び・それ未満はメニューのボタン） */}
-      <nav aria-label={dict.header.mainNavLabel} className="hidden border-t border-line xl:block">
-        <ul className="mx-auto flex max-w-wide items-stretch justify-between px-6">
-          {headerNav.map((key) => (
-            <li key={key}>
-              <Link
-                href={localizedPath(locale, pagePaths[key])}
-                aria-current={isCurrent(key) ? "page" : undefined}
-                className={
-                  isCurrent(key)
-                    ? "block whitespace-nowrap border-b-2 border-navy px-1.5 py-3 text-[13px] font-semibold text-navy 2xl:px-2 2xl:text-[14px]"
-                    : "block whitespace-nowrap border-b-2 border-transparent px-1.5 py-3 text-[13px] text-ink hover:border-line 2xl:px-2 2xl:text-[14px]"
-                }
+      <nav aria-label={t.mainNavLabel} className="bg-navy">
+        <ul className="mx-auto grid max-w-wide grid-cols-5 px-1 lg:px-6">
+          {navGroups.map((g) => (
+            <li key={g.key}>
+              <button
+                id={`nav-tab-${g.key}`}
+                type="button"
+                aria-expanded={open === g.key}
+                aria-controls={panelId}
+                onClick={() => setOpen((prev) => (prev === g.key ? null : g.key))}
+                className={tabClass(open === g.key || (!open && activeGroup === g.key))}
               >
-                {dict.pages[key]}
-              </Link>
+                <Icon name={g.key} />
+                <span className="text-center">{t.groups[g.key].label}</span>
+                <span aria-hidden="true" className="hidden text-[10px] opacity-70 lg:inline">
+                  {open === g.key ? "▲" : "▼"}
+                </span>
+              </button>
             </li>
           ))}
+          {(["about", "contact"] as const).map((key) => {
+            const isCurrent = current.startsWith(pagePaths[key]);
+            return (
+              <li key={key}>
+                <Link href={localizedPath(locale, pagePaths[key])} aria-current={isCurrent ? "page" : undefined} className={tabClass(!open && isCurrent)}>
+                  <Icon name={key} />
+                  <span className="text-center">{t[key]}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 
-      {/* スマホ・タブレット: ハンバーガーメニュー */}
-      <nav
-        id={menuId}
-        aria-label={dict.header.mainNavLabel}
-        hidden={!open}
-        className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-card xl:hidden"
-      >
-        <ul className="mx-auto max-w-wide px-4 py-2">
-          {headerNav.map((key) => (
-            <li key={key} className="border-b border-line last:border-b-0">
-              <Link
-                href={localizedPath(locale, pagePaths[key])}
-                aria-current={isCurrent(key) ? "page" : undefined}
-                className={
-                  isCurrent(key)
-                    ? "flex min-h-12 items-center text-[15px] font-semibold text-navy"
-                    : "flex min-h-12 items-center text-[15px] text-ink"
-                }
-                onClick={() => setOpen(false)}
-              >
-                {dict.pages[key]}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* まとまりのページ一覧（押したタブの下に開く） */}
+      <div id={panelId} hidden={!openGroup} className="absolute inset-x-0 top-full max-h-[calc(100dvh-130px)] overflow-y-auto border-b border-line bg-card shadow-lg">
+        {openGroup && (
+          <div className="mx-auto max-w-wide px-4 py-4 lg:px-6 lg:py-6">
+            <p className="text-[13px] text-muted">{t.groups[openGroup.key].lead}</p>
+            <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+              {openGroup.items.map((item) => {
+                const href = navItemHref(item, locale);
+                const isCurrent = stripLocale(href) !== "/" && current.startsWith(stripLocale(href));
+                return (
+                  <li key={item}>
+                    <Link
+                      href={href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={() => setOpen(null)}
+                      className="flex min-h-14 items-center justify-between gap-3 rounded-card border border-line px-4 py-3 hover:border-navy hover:bg-subtle"
+                    >
+                      <span className="min-w-0">
+                        <span className={`block text-[15px] ${isCurrent ? "font-bold text-navy" : "font-semibold text-ink"}`}>{t.items[item].label}</span>
+                        <span className="mt-0.5 block text-xs text-muted">{t.items[item].desc}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-lg text-muted">
+                        ›
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
     </header>
+  );
+}
+
+// メニューのアイコン（線のアイコン。色は文字色に合わせる）。意味は横の文字で伝えるため読み上げない
+function Icon({ name }: { name: NavGroupKey | "about" | "contact" | "search" }) {
+  const paths: Record<typeof name, ReactNode> = {
+    // 開いた楽譜（無料の楽譜ライブラリ・講師検索）
+    open: (
+      <>
+        <path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z" />
+        <path d="M12 6v13.5" />
+      </>
+    ),
+    // 音符（音楽サービス）
+    music: (
+      <>
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
+      </>
+    ),
+    // 画面（Web・AI）
+    web: (
+      <>
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </>
+    ),
+    about: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 7.5v.5" />
+      </>
+    ),
+    contact: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+      </>
+    ),
+    search: (
+      <>
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 5 5" />
+      </>
+    ),
+  };
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
+      {paths[name]}
+    </svg>
   );
 }
