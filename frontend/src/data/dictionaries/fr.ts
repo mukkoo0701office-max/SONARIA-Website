@@ -1210,4 +1210,15 @@ export const fr: Dictionary = {
       ],
     },
   },
+  seasonal: {
+    weekend: "Vous travaillez ce week-end ?",
+    weekendScores: "Trouver des partitions",
+    weekendTuner: "Accordeur et métronome",
+    musicDays: {
+      musicDay: "Aujourd’hui, c’est la Fête de la Musique, célébrée dans le monde entier le jour du solstice d’été.",
+      internationalMusicDay: "Aujourd’hui, c’est la Journée internationale de la musique, instituée par le Conseil international de la musique en 1975.",
+    },
+    birthday: (composer, year) => `Aujourd’hui, c’est l’anniversaire de ${composer} (né en ${year}). Voir les œuvres`,
+    dismiss: "Fermer ce message",
+  },
 };

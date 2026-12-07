@@ -1246,4 +1246,15 @@ export const ja: Dictionary = {
       ],
     },
   },
+  seasonal: {
+    weekend: "週末の練習に。",
+    weekendScores: "楽譜を探す",
+    weekendTuner: "チューナー・メトロノーム",
+    musicDays: {
+      musicDay: "今日は「音楽の日」（Fête de la Musique）。夏至の日に、世界中で音楽を楽しむお祭りです。",
+      internationalMusicDay: "今日は「国際音楽の日」。1975年に国際音楽評議会が定めた、音楽を讃える日です。",
+    },
+    birthday: (composer, year) => `今日は${composer}の誕生日（${year}年生まれ）。作品を見る`,
+    dismiss: "このお知らせを閉じる",
+  },
 };
