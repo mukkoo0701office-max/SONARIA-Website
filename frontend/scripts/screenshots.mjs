@@ -37,7 +37,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
+  // 読み込めなかったファイルは URL ごと記録する（「404」だけでは原因が分からないため）
+  page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
 
   const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
   const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
@@ -142,7 +144,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 閉じた状態のボタンに今の言語が出ている
   check(`${vpName}: current language is shown`, (await headerSwitch.locator("summary").innerText()).includes("日本語"));
   const headerBox = await page.locator("header").first().boundingBox();
-  check(`${vpName}: header does not wrap with language switch`, (headerBox?.height ?? 999) <= (vpName === "mobile" ? 80 : 140), `h=${headerBox?.height}`);
+  check(`${vpName}: header does not wrap with language switch`, (headerBox?.height ?? 999) <= 140 /* ロゴの行＋ナビの行（2026-12 のヘッダー）。言語切替で3行目に折り返さないこと */, `h=${headerBox?.height}`);
   await page.locator("header").first().screenshot({ path: `${outDir}/${vpName}-header-language.png` });
   await footerSwitch.scrollIntoViewIfNeeded();
   await footerSwitch.screenshot({ path: `${outDir}/${vpName}-footer-language.png` });
@@ -231,7 +233,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === beethovenWorks, `${page.url()} → ${await resultCount()}`);
 
   // 候補一覧のスクロール（スマホ幅でも一覧の中だけが動き、選ばれない・移らない）
-  await page.locator("#score-q").focus();
+  // 候補はクリック／タップで開く（focus だけでは開かない）
+  await page.locator("#score-q").click();
   await opt("弦楽四重奏曲").click();
   await page.waitForTimeout(300);
   const lb = page.locator('[role="listbox"]:visible');
@@ -455,6 +458,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
   await section("filters", async () => {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
+  // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
+  const filterToggle = page.locator('button[aria-controls="score-filters"]');
+  if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
+  await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
   await page.locator('fieldset:has(legend:has-text("楽器")) button', { hasText: "ヴィオラ" }).first().click();
   await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();
   await page.waitForTimeout(300);
