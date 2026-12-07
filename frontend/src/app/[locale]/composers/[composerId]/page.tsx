@@ -13,7 +13,7 @@ import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths } from "@/data/site";
 import { filtersToSearch } from "@/lib/scores/filters";
 import type { Composer } from "@/data/scores/types";
-import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
+import { tr, isLocale, localeConfig, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -40,9 +40,17 @@ function load(p: Params): { locale: Locale; composer: Composer } | null {
   return { locale: p.locale, composer };
 }
 
-function lifespan(c: Composer): string | null {
+// 生没年。年月日まであるものはその言語の日付の書き方で出す（例: 1756年1月27日 / 27 January 1756）。年だけのものは年のまま
+function lifeDate(v: string | null | undefined, locale: Locale): string | null {
+  if (!v) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const [y, m, d] = v.split("-").map(Number);
+  return new Intl.DateTimeFormat(localeConfig(locale).intl, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function lifespan(c: Composer, locale: Locale): string | null {
   if (!c.born && !c.died) return null;
-  return `${c.born ?? "?"} – ${c.died ?? ""}`.trim();
+  return `${lifeDate(c.born, locale) ?? "?"} – ${lifeDate(c.died, locale) ?? ""}`.trim();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -70,7 +78,7 @@ export default async function ComposerPage({ params }: Props) {
   const profile = c.profile?.[locale];
   const list = worksByComposer(c.id);
   const related = (c.related ?? []).map((id) => publishedComposers.find((p) => p.id === id)).filter((p): p is Composer => Boolean(p));
-  const span = lifespan(c);
+  const span = lifespan(c, locale);
   const pageUrl = absoluteUrl(localizedPath(locale, libraryPaths.composer(c.id)));
 
   const ld = {

@@ -15,13 +15,19 @@
    "モーツァルト",
    "モーツアルト"
   ],
-  "born": "1756",
-  "died": "1791",
+  "born": "1756-01-27",
+  "died": "1791-12-05",
   "nationality": {
    "ja": "オーストリア（ザルツブルク生まれ、ウィーンで活動）",
    "en": "Austria (born in Salzburg, active in Vienna)"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica",
+    "url": "https://www.britannica.com/summary/Wolfgang-Amadeus-Mozart"
+   }
+  ]
  },
  {
   "id": "vivaldi",
@@ -40,13 +46,19 @@
    "ヴィバルディ",
    "ヴィヴァルディ"
   ],
-  "born": "1678",
-  "died": "1741",
+  "born": "1678-03-04",
+  "died": "1741-07-28",
   "nationality": {
    "ja": "イタリア（ヴェネツィア）",
    "en": "Italy (Venice)"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica",
+    "url": "https://www.britannica.com/biography/Antonio-Vivaldi"
+   }
+  ]
  },
  {
   "id": "bach",
@@ -65,13 +77,19 @@
    "J.S.バッハ",
    "バッハ"
   ],
-  "born": "1685",
-  "died": "1750",
+  "born": "1685-03-31",
+  "died": "1750-07-28",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica（グレゴリオ暦。旧暦〔ユリウス暦〕では 3 月 21 日）",
+    "url": "https://www.britannica.com/biography/Johann-Sebastian-Bach"
+   }
+  ]
  },
  {
   "id": "goltermann",
@@ -88,13 +106,19 @@
    "Goltermann",
    "ゴルターマン"
   ],
-  "born": "1824",
-  "died": "1898",
+  "born": "1824-08-19",
+  "died": "1898-12-29",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Goltermann,_Georg"
+   }
+  ]
  },
  {
   "id": "dvorak",
@@ -114,13 +138,19 @@
    "ドヴォルザーク",
    "ドヴォルジャーク"
   ],
-  "born": "1841",
-  "died": "1904",
+  "born": "1841-09-08",
+  "died": "1904-05-01",
   "nationality": {
    "ja": "チェコ（ボヘミア）",
    "en": "Czech lands (Bohemia)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica",
+    "url": "https://www.britannica.com/summary/Antonin-Dvorak"
+   }
+  ]
  },
  {
   "id": "elgar",
@@ -137,13 +167,19 @@
    "Elgar",
    "エルガー"
   ],
-  "born": "1857",
-  "died": "1934",
+  "born": "1857-06-02",
+  "died": "1934-02-23",
   "nationality": {
    "ja": "イギリス",
    "en": "England"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica",
+    "url": "https://www.britannica.com/biography/Edward-Elgar"
+   }
+  ]
  },
  {
   "id": "beethoven",
@@ -162,12 +198,18 @@
    "ベートーヴェン"
   ],
   "born": "1770",
-  "died": "1827",
+  "died": "1827-03-26",
   "nationality": {
    "ja": "ドイツ（ボン生まれ、ウィーンで活動）",
    "en": "Germany (born in Bonn, active in Vienna)"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Beethoven,_Ludwig_van"
+   }
+  ]
  },
  {
   "id": "wieniawski",
@@ -186,13 +228,19 @@
    "ヴィエニアフスキー",
    "ヴィエニャフスキ"
   ],
-  "born": "1835",
-  "died": "1880",
+  "born": "1835-07-10",
+  "died": "1880-03-31",
   "nationality": {
    "ja": "ポーランド",
    "en": "Poland"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Henryk_Wieniawski"
+   }
+  ]
  },
  {
   "id": "popper",
@@ -210,12 +258,18 @@
    "ポッパー"
   ],
   "born": "1843",
-  "died": "1913",
+  "died": "1913-08-07",
   "nationality": {
    "ja": "ボヘミア（プラハ生まれ）",
    "en": "Bohemia (born in Prague)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Popper,_David"
+   }
+  ]
  },
  {
   "id": "haydn",
@@ -232,13 +286,19 @@
    "Haydn",
    "ハイドン"
   ],
-  "born": "1732",
-  "died": "1809",
+  "born": "1732-03-31",
+  "died": "1809-05-31",
   "nationality": {
    "ja": "オーストリア",
    "en": "Austria"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica",
+    "url": "https://www.britannica.com/summary/Joseph-Haydn"
+   }
+  ]
  },
  {
   "id": "tchaikovsky",
@@ -257,13 +317,19 @@
    "Tschaikowsky",
    "チャイコフスキー"
   ],
-  "born": "1840",
-  "died": "1893",
+  "born": "1840-05-07",
+  "died": "1893-11-06",
   "nationality": {
    "ja": "ロシア",
    "en": "Russia"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Britannica（グレゴリオ暦）",
+    "url": "https://www.britannica.com/summary/Pyotr-Ilyich-Tchaikovsky"
+   }
+  ]
  },
  {
   "id": "corelli",
@@ -281,13 +347,19 @@
    "コレッリ",
    "コレルリ"
   ],
-  "born": "1653",
-  "died": "1713",
+  "born": "1653-02-17",
+  "died": "1713-01-08",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Corelli,_Arcangelo"
+   }
+  ]
  },
  {
   "id": "respighi",
@@ -304,13 +376,19 @@
    "Respighi",
    "レスピーギ"
   ],
-  "born": "1879",
-  "died": "1936",
+  "born": "1879-07-09",
+  "died": "1936-04-18",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Respighi,_Ottorino"
+   }
+  ]
  },
  {
   "id": "grieg",
@@ -327,13 +405,19 @@
    "Grieg",
    "グリーグ"
   ],
-  "born": "1843",
-  "died": "1907",
+  "born": "1843-06-15",
+  "died": "1907-09-04",
   "nationality": {
    "ja": "ノルウェー",
    "en": "Norway"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Grieg,_Edvard"
+   }
+  ]
  },
  {
   "id": "kreisler",
@@ -350,13 +434,19 @@
    "Kreisler",
    "クライスラー"
   ],
-  "born": "1875",
-  "died": "1962",
+  "born": "1875-02-02",
+  "died": "1962-01-29",
   "nationality": {
    "ja": "オーストリア（ウィーン生まれ、のちにアメリカで活動）",
    "en": "Austria (born in Vienna, later active in the United States)"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Kreisler,_Fritz"
+   }
+  ]
  },
  {
   "id": "schubert",
@@ -373,13 +463,19 @@
    "Schubert",
    "シューベルト"
   ],
-  "born": "1797",
-  "died": "1828",
+  "born": "1797-01-31",
+  "died": "1828-11-19",
   "nationality": {
    "ja": "オーストリア",
    "en": "Austria"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Schubert,_Franz"
+   }
+  ]
  },
  {
   "id": "ysaye",
@@ -397,13 +493,19 @@
    "Ysaÿe",
    "イザイ"
   ],
-  "born": "1858",
-  "died": "1931",
+  "born": "1858-07-16",
+  "died": "1931-05-12",
   "nationality": {
    "ja": "ベルギー",
    "en": "Belgium"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Ysaÿe,_Eugène"
+   }
+  ]
  },
  {
   "id": "sibelius",
@@ -420,13 +522,19 @@
    "Sibelius",
    "シベリウス"
   ],
-  "born": "1865",
-  "died": "1957",
+  "born": "1865-12-08",
+  "died": "1957-09-20",
   "nationality": {
    "ja": "フィンランド",
    "en": "Finland"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Sibelius,_Jean"
+   }
+  ]
  },
  {
   "id": "sevcik",
@@ -446,13 +554,19 @@
    "セブシック",
    "セヴシック"
   ],
-  "born": "1852",
-  "died": "1934",
+  "born": "1852-03-22",
+  "died": "1934-01-18",
   "nationality": {
    "ja": "チェコ",
    "en": "Czech lands"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Ševčík,_Otakar"
+   }
+  ]
  },
  {
   "id": "arensky",
@@ -469,13 +583,19 @@
    "Arensky",
    "アレンスキー"
   ],
-  "born": "1861",
-  "died": "1906",
+  "born": "1861-07-12",
+  "died": "1906-02-25",
   "nationality": {
    "ja": "ロシア",
    "en": "Russia"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Arensky,_Anton"
+   }
+  ]
  },
  {
   "id": "warlock",
@@ -493,13 +613,19 @@
    "Warlock",
    "ウォーロック"
   ],
-  "born": "1894",
-  "died": "1930",
+  "born": "1894-10-30",
+  "died": "1930-12-17",
   "nationality": {
    "ja": "イギリス",
    "en": "England"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Warlock,_Peter"
+   }
+  ]
  },
  {
   "id": "pachelbel",
@@ -540,13 +666,19 @@
    "Mendelssohn",
    "メンデルスゾーン"
   ],
-  "born": "1809",
-  "died": "1847",
+  "born": "1809-02-03",
+  "died": "1847-11-04",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Mendelssohn,_Felix"
+   }
+  ]
  },
  {
   "id": "bruch",
@@ -563,13 +695,19 @@
    "Bruch",
    "ブルッフ"
   ],
-  "born": "1838",
-  "died": "1920",
+  "born": "1838-01-06",
+  "died": "1920-10-02",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bruch,_Max"
+   }
+  ]
  },
  {
   "id": "borodin",
@@ -586,13 +724,19 @@
    "Borodin",
    "ボロディン"
   ],
-  "born": "1833",
-  "died": "1887",
+  "born": "1833-11-12",
+  "died": "1887-02-27",
   "nationality": {
    "ja": "ロシア",
    "en": "Russia"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Borodin,_Aleksandr"
+   }
+  ]
  },
  {
   "id": "ravel",
@@ -610,13 +754,19 @@
    "ラベル",
    "ラヴェル"
   ],
-  "born": "1875",
-  "died": "1937",
+  "born": "1875-03-07",
+  "died": "1937-12-28",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Ravel,_Maurice"
+   }
+  ]
  },
  {
   "id": "saint-saens",
@@ -636,13 +786,19 @@
    "サンサーンス",
    "サン＝サーンス"
   ],
-  "born": "1835",
-  "died": "1921",
+  "born": "1835-10-09",
+  "died": "1921-12-16",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Saint-Saëns,_Camille"
+   }
+  ]
  },
  {
   "id": "rachmaninoff",
@@ -660,13 +816,19 @@
    "Rachmaninov",
    "ラフマニノフ"
   ],
-  "born": "1873",
-  "died": "1943",
+  "born": "1873-04-01",
+  "died": "1943-03-28",
   "nationality": {
    "ja": "ロシア（のちにアメリカで活動）",
    "en": "Russia (later active in the United States)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Rachmaninoff,_Sergei"
+   }
+  ]
  },
  {
   "id": "faure",
@@ -684,13 +846,19 @@
    "Fauré",
    "フォーレ"
   ],
-  "born": "1845",
-  "died": "1924",
+  "born": "1845-05-12",
+  "died": "1924-11-04",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Fauré,_Gabriel"
+   }
+  ]
  },
  {
   "id": "brahms",
@@ -707,13 +875,19 @@
    "Brahms",
    "ブラームス"
   ],
-  "born": "1833",
-  "died": "1897",
+  "born": "1833-05-07",
+  "died": "1897-04-03",
   "nationality": {
    "ja": "ドイツ（ハンブルク生まれ、ウィーンで活動）",
    "en": "Germany (born in Hamburg, active in Vienna)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Brahms,_Johannes"
+   }
+  ]
  },
  {
   "id": "leclair",
@@ -730,13 +904,19 @@
    "Leclair",
    "ルクレール"
   ],
-  "born": "1697",
-  "died": "1764",
+  "born": "1697-05-10",
+  "died": "1764-10-22",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Leclair,_Jean-Marie"
+   }
+  ]
  },
  {
   "id": "roussel",
@@ -753,13 +933,19 @@
    "Roussel",
    "ルーセル"
   ],
-  "born": "1869",
-  "died": "1937",
+  "born": "1869-04-05",
+  "died": "1937-08-23",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Roussel,_Albert"
+   }
+  ]
  },
  {
   "id": "dohnanyi",
@@ -777,13 +963,19 @@
    "Dohnányi",
    "ドホナーニ"
   ],
-  "born": "1877",
-  "died": "1960",
+  "born": "1877-07-27",
+  "died": "1960-02-09",
   "nationality": {
    "ja": "ハンガリー",
    "en": "Hungary"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Dohnányi,_Ernő"
+   }
+  ]
  },
  {
   "id": "kayser",
@@ -800,13 +992,19 @@
    "Kayser",
    "カイザー"
   ],
-  "born": "1815",
-  "died": "1888",
+  "born": "1815-04-16",
+  "died": "1888-01-17",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Kayser,_Heinrich_Ernst"
+   }
+  ]
  },
  {
   "id": "schumann",
@@ -823,13 +1021,19 @@
    "Schumann",
    "シューマン"
   ],
-  "born": "1810",
-  "died": "1856",
+  "born": "1810-06-08",
+  "died": "1856-07-29",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Schumann,_Robert"
+   }
+  ]
  },
  {
   "id": "chopin",
@@ -847,12 +1051,18 @@
    "ショパン"
   ],
   "born": "1810",
-  "died": "1849",
+  "died": "1849-10-17",
   "nationality": {
    "ja": "ポーランド（のちにパリで活動）",
    "en": "Poland (later active in Paris)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Chopin,_Frédéric"
+   }
+  ]
  },
  {
   "id": "gounod",
@@ -869,13 +1079,19 @@
    "Gounod",
    "グノー"
   ],
-  "born": "1818",
-  "died": "1893",
+  "born": "1818-06-17",
+  "died": "1893-10-18",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Gounod,_Charles"
+   }
+  ]
  },
  {
   "id": "massenet",
@@ -892,13 +1108,19 @@
    "Massenet",
    "マスネ"
   ],
-  "born": "1842",
-  "died": "1912",
+  "born": "1842-05-12",
+  "died": "1912-08-13",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Massenet,_Jules"
+   }
+  ]
  },
  {
   "id": "sarasate",
@@ -915,13 +1137,19 @@
    "Sarasate",
    "サラサーテ"
   ],
-  "born": "1844",
-  "died": "1908",
+  "born": "1844-03-10",
+  "died": "1908-09-20",
   "nationality": {
    "ja": "スペイン",
    "en": "Spain"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Sarasate,_Pablo_de"
+   }
+  ]
  },
  {
   "id": "vitali",
@@ -939,13 +1167,19 @@
    "ヴィタリ",
    "ヴィターリ"
   ],
-  "born": "1663",
-  "died": "1745",
+  "born": "1663-03-07",
+  "died": "1745-05-09",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "baroque"
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Vitali,_Tomaso_Antonio"
+   }
+  ]
  },
  {
   "id": "paganini",
@@ -962,13 +1196,19 @@
    "Paganini",
    "パガニーニ"
   ],
-  "born": "1782",
-  "died": "1840",
+  "born": "1782-10-27",
+  "died": "1840-05-27",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Paganini,_Niccolò"
+   }
+  ]
  },
  {
   "id": "glazunov",
@@ -985,13 +1225,19 @@
    "Glazunov",
    "グラズノフ"
   ],
-  "born": "1865",
-  "died": "1936",
+  "born": "1865-08-10",
+  "died": "1936-03-21",
   "nationality": {
    "ja": "ロシア",
    "en": "Russia"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Glazunov,_Aleksandr"
+   }
+  ]
  },
  {
   "id": "prokofiev",
@@ -1008,13 +1254,19 @@
    "Prokofiev",
    "プロコフィエフ"
   ],
-  "born": "1891",
-  "died": "1953",
+  "born": "1891-04-27",
+  "died": "1953-03-05",
   "nationality": {
    "ja": "ロシア",
    "en": "Russia"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Prokofiev,_Sergey"
+   }
+  ]
  },
  {
   "id": "lalo",
@@ -1031,13 +1283,19 @@
    "Lalo",
    "ラロ"
   ],
-  "born": "1823",
-  "died": "1892",
+  "born": "1823-01-27",
+  "died": "1892-04-22",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Lalo,_Edouard"
+   }
+  ]
  },
  {
   "id": "bartok",
@@ -1055,13 +1313,19 @@
    "Bartók",
    "バルトーク"
   ],
-  "born": "1881",
-  "died": "1945",
+  "born": "1881-03-25",
+  "died": "1945-09-26",
   "nationality": {
    "ja": "ハンガリー",
    "en": "Hungary"
   },
-  "era": "modern"
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bartók,_Béla"
+   }
+  ]
  },
  {
   "id": "beriot",
@@ -1080,13 +1344,19 @@
    "ド・ベリオ",
    "ベリオ"
   ],
-  "born": "1802",
-  "died": "1870",
+  "born": "1802-02-20",
+  "died": "1870-04-08",
   "nationality": {
    "ja": "ベルギー",
    "en": "Belgium"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bériot,_Charles-Auguste_de"
+   }
+  ]
  },
  {
   "id": "seitz",
@@ -1103,13 +1373,19 @@
    "Seitz",
    "ザイツ"
   ],
-  "born": "1848",
-  "died": "1918",
+  "born": "1848-06-12",
+  "died": "1918-05-22",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Seitz,_Friedrich"
+   }
+  ]
  },
  {
   "id": "monti",
@@ -1126,13 +1402,19 @@
    "Monti",
    "モンティ"
   ],
-  "born": "1868",
-  "died": "1922",
+  "born": "1868-01-06",
+  "died": "1922-06-20",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Monti,_Vittorio"
+   }
+  ]
  },
  {
   "id": "viotti",
@@ -1149,13 +1431,19 @@
    "Viotti",
    "ヴィオッティ"
   ],
-  "born": "1755",
-  "died": "1824",
+  "born": "1755-05-12",
+  "died": "1824-03-03",
   "nationality": {
    "ja": "イタリア",
    "en": "Italy"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Viotti,_Giovanni_Battista"
+   }
+  ]
  },
  {
   "id": "accolay",
@@ -1174,13 +1462,19 @@
    "アコーレイ",
    "アッコーライ"
   ],
-  "born": "1833",
-  "died": "1900",
+  "born": "1833-04-17",
+  "died": "1900-08-19",
   "nationality": {
    "ja": "ベルギー",
    "en": "Belgium"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Accolay,_Jean-Baptiste"
+   }
+  ]
  },
  {
   "id": "rode",
@@ -1198,13 +1492,19 @@
    "ローデ",
    "ロード"
   ],
-  "born": "1774",
-  "died": "1830",
+  "born": "1774-02-16",
+  "died": "1830-11-25",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Rode,_Pierre"
+   }
+  ]
  },
  {
   "id": "kreutzer",
@@ -1221,13 +1521,19 @@
    "Kreutzer",
    "クロイツェル"
   ],
-  "born": "1766",
-  "died": "1831",
+  "born": "1766-11-16",
+  "died": "1831-01-06",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "classical"
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Kreutzer,_Rodolphe"
+   }
+  ]
  },
  {
   "id": "dont",
@@ -1244,13 +1550,19 @@
    "Dont",
    "ドント"
   ],
-  "born": "1815",
-  "died": "1888",
+  "born": "1815-03-02",
+  "died": "1888-11-17",
   "nationality": {
    "ja": "オーストリア",
    "en": "Austria"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Dont,_Jakob"
+   }
+  ]
  },
  {
   "id": "schradieck",
@@ -1267,13 +1579,19 @@
    "Schradieck",
    "シュラディーク"
   ],
-  "born": "1846",
-  "died": "1918",
+  "born": "1846-04-29",
+  "died": "1918-03-25",
   "nationality": {
    "ja": "ドイツ（のちにアメリカで活動）",
    "en": "Germany (later active in the United States)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Schradieck,_Henry"
+   }
+  ]
  },
  {
   "id": "bizet",
@@ -1290,13 +1608,19 @@
    "Bizet",
    "ビゼー"
   ],
-  "born": "1838",
-  "died": "1875",
+  "born": "1838-10-25",
+  "died": "1875-06-03",
   "nationality": {
    "ja": "フランス",
    "en": "France"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bizet,_Georges"
+   }
+  ]
  },
  {
   "id": "halvorsen",
@@ -1314,13 +1638,19 @@
    "ハルボルセン",
    "ハルヴォルセン"
   ],
-  "born": "1864",
-  "died": "1935",
+  "born": "1864-03-15",
+  "died": "1935-12-04",
   "nationality": {
    "ja": "ノルウェー",
    "en": "Norway"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Halvorsen,_Johan"
+   }
+  ]
  },
  {
   "id": "strauss-r",
@@ -1339,13 +1669,19 @@
    "リヒャルトシュトラウス",
    "リヒャルト・シュトラウス"
   ],
-  "born": "1864",
-  "died": "1949",
+  "born": "1864-06-11",
+  "died": "1949-09-08",
   "nationality": {
    "ja": "ドイツ",
    "en": "Germany"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Strauss,_Richard"
+   }
+  ]
  },
  {
   "id": "gade",
@@ -1365,13 +1701,19 @@
    "ガーデ",
    "ゲード"
   ],
-  "born": "1817",
-  "died": "1890",
+  "born": "1817-02-22",
+  "died": "1890-12-21",
   "nationality": {
    "ja": "デンマーク",
    "en": "Denmark"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Gade,_Niels"
+   }
+  ]
  },
  {
   "id": "volkmann",
@@ -1388,12 +1730,18 @@
    "Volkmann",
    "フォルクマン"
   ],
-  "born": "1815",
-  "died": "1883",
+  "born": "1815-04-06",
+  "died": "1883-10-29",
   "nationality": {
    "ja": "ドイツ（ブダペストで活動）",
    "en": "Germany (active in Budapest)"
   },
-  "era": "romantic"
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Volkmann,_Robert"
+   }
+  ]
  }
 ]
