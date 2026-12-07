@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/data/dictionaries/types";
+import { trackEvent } from "@/lib/analytics";
 import { LIST_MAX_ITEMS, loadList, sameFile, saveList } from "@/lib/shareList";
 
 type Copy = Pick<Dictionary["shareList"], "add" | "added" | "viewList">;
@@ -25,7 +26,10 @@ export default function AddToListButton({ item, copy, listHref }: { item: { w: s
   function toggle() {
     const list = loadList();
     if (added) saveList({ ...list, items: list.items.filter((x) => !sameFile(x, item)) });
-    else if (list.items.length < LIST_MAX_ITEMS) saveList({ ...list, items: [...list.items, item] });
+    else if (list.items.length < LIST_MAX_ITEMS) {
+      saveList({ ...list, items: [...list.items, item] });
+      trackEvent("list_add", { item_id: item.w });
+    }
   }
 
   return (

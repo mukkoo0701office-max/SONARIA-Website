@@ -1,4 +1,5 @@
 // レッスンの公開窓口（Edge Function lesson）への送信。氏名・確認コードが登録と一致しなければ no_match（どちらが違うかは返らない）
+import { trackEvent } from "@/lib/analytics";
 import { submitEndpoint, supabaseRest } from "@/lib/orders/submit";
 
 export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "no_match" | "error";
@@ -62,7 +63,11 @@ export async function sendLesson(payload: Record<string, unknown>): Promise<Less
       headers: { "Content-Type": "application/json", apikey: rest.key, "Idempotency-Key": keyFor(body) },
       body,
     });
-    if (res.ok) return "sent";
+    if (res.ok) {
+      // レッスンの登録・予約申請の件数（内容・連絡先は送らない）
+      trackEvent("generate_lead", { form: `lesson_${typeof payload.action === "string" ? payload.action : "form"}` });
+      return "sent";
+    }
     if (res.status === 429) return "rate_limited";
     if (res.status === 400) {
       const j = (await res.json().catch(() => ({}))) as { error?: string };

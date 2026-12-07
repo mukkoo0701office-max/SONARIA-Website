@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Dictionary } from "@/data/dictionaries/types";
 import type { Locale } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { withBasePath } from "@/lib/paths";
 import { decodeList, encodeList, loadList, NAME_MAX, saveList, type ListIndex, type ShareList } from "@/lib/shareList";
 
@@ -47,7 +48,10 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
     return u.toString();
   }, [mine]);
 
+  const trackShare = (method: string) => trackEvent("share", { method, content_type: "score_list", items: mine.items.length });
+
   async function copyLink() {
+    trackShare("copy");
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -208,7 +212,10 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {canShare && (
-              <button type="button" onClick={() => navigator.share({ title: copy.pageTitle, url: shareUrl }).catch(() => {})} className={`${btn} border-navy bg-navy text-white hover:brightness-95`}>
+              <button type="button" onClick={() => {
+                  trackShare("native");
+                  navigator.share({ title: copy.pageTitle, url: shareUrl }).catch(() => {});
+                }} className={`${btn} border-navy bg-navy text-white hover:brightness-95`}>
                 {copy.native}
               </button>
             )}
@@ -219,6 +226,7 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
               href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackShare("line")}
               className={`${btn} border-navy bg-card text-navy hover:bg-subtle`}
             >
               {copy.line}
