@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AddToListButton from "@/components/tools/AddToListButton";
+import { trackEvent } from "@/lib/analytics";
 import { getDictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
@@ -78,7 +79,7 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
                 {t.open}
               </a>
             )}
-            <a href={src} download={filename} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
+            <a href={src} download={filename} onClick={() => trackEvent("score_download", { item_id: listItem?.w, part: label })} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
               {t.download}
             </a>
           </div>

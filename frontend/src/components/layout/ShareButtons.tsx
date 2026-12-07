@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/data/dictionaries/types";
+import { trackEvent } from "@/lib/analytics";
 
 type Copy = Dictionary["share"];
 
@@ -23,13 +24,15 @@ export default function ShareButtons({ copy }: { copy: Copy }) {
     return { url: u.toString(), title: document.title };
   };
 
-  function open(build: (url: string, title: string) => string) {
+  function open(method: string, build: (url: string, title: string) => string) {
     const { url, title } = current();
+    trackEvent("share", { method, content_type: "page" });
     window.open(build(encodeURIComponent(url), encodeURIComponent(title)), "_blank", "noopener,noreferrer");
   }
 
   async function nativeShare() {
     const { url, title } = current();
+    trackEvent("share", { method: "native", content_type: "page" });
     try {
       await navigator.share({ title, url });
     } catch {
@@ -39,6 +42,7 @@ export default function ShareButtons({ copy }: { copy: Copy }) {
 
   async function copyLink() {
     const { url } = current();
+    trackEvent("share", { method: "copy", content_type: "page" });
     try {
       await navigator.clipboard.writeText(url);
     } catch {
@@ -68,13 +72,13 @@ export default function ShareButtons({ copy }: { copy: Copy }) {
               {copy.native}
             </button>
           )}
-          <button type="button" onClick={() => open((u, t) => `https://x.com/intent/post?url=${u}&text=${t}`)} className={btn}>
+          <button type="button" onClick={() => open("x", (u, t) => `https://x.com/intent/post?url=${u}&text=${t}`)} className={btn}>
             {copy.x}
           </button>
-          <button type="button" onClick={() => open((u) => `https://social-plugins.line.me/lineit/share?url=${u}`)} className={btn}>
+          <button type="button" onClick={() => open("line", (u) => `https://social-plugins.line.me/lineit/share?url=${u}`)} className={btn}>
             {copy.line}
           </button>
-          <button type="button" onClick={() => open((u) => `https://www.facebook.com/sharer/sharer.php?u=${u}`)} className={btn}>
+          <button type="button" onClick={() => open("facebook", (u) => `https://www.facebook.com/sharer/sharer.php?u=${u}`)} className={btn}>
             {copy.facebook}
           </button>
           <button type="button" onClick={copyLink} className={btn}>

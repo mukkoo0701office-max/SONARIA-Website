@@ -2,6 +2,7 @@
 // Supabase の URL と公開キーが設定されていない間は「未接続」を返し、送信できたように見せない。
 // 静的書き出しのため API Routes は使わない。
 // 注: NEXT_PUBLIC_* はビルド時に文字列へ置き換わるため、process.env.XXX と直接書く（動的に参照すると置き換わらない）
+import { trackEvent } from "@/lib/analytics";
 
 /** 申込の直後の支払い（サーバーが決める。none なら運営者が確認してから案内する） */
 export type NextPayment =
@@ -75,6 +76,9 @@ async function post(payload: unknown): Promise<SubmitResult> {
     });
     if (!res.ok) return { status: "error", message: `HTTP ${res.status}` };
     const data = (await res.json().catch(() => ({}))) as { receipt?: unknown; payment?: unknown };
+    // 申込・問い合わせの件数（内容・連絡先は送らない。種類だけ）
+    const kind = typeof payload === "object" && payload !== null ? (payload as { kind?: unknown; service?: unknown }).kind ?? (payload as { service?: unknown }).service : undefined;
+    trackEvent("generate_lead", { form: typeof kind === "string" ? kind : "form" });
     return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, payment: parsePayment(data.payment) };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "network" };
