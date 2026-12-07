@@ -35,6 +35,7 @@ export const fr: Dictionary = {
     apply: "Demande de service",
     privacy: "Politique de confidentialité",
     commerce: "Mentions (loi japonaise sur le commerce)",
+    scoreTerms: "Conditions d'utilisation des partitions",
   },
   header: {
     mainNavLabel: "Menu principal",
@@ -104,6 +105,7 @@ export const fr: Dictionary = {
       apply: { title: "Demande de service", catchCopy: "", cta: "Faire une demande" },
       privacy: { title: "Politique de confidentialité", catchCopy: "", cta: "En savoir plus" },
       commerce: { title: "Mentions (loi japonaise sur le commerce)", catchCopy: "", cta: "En savoir plus" },
+      scoreTerms: { title: "Conditions d'utilisation des partitions", catchCopy: "", cta: "En savoir plus" },
     },
   },
   homeScoreSearch: {
@@ -558,7 +560,7 @@ export const fr: Dictionary = {
         },
         {
           heading: "9. Visiteurs de l’EEE, du Royaume-Uni et de Suisse",
-          paragraphs: ["Les visiteurs de ces régions sont invités à consentir à l’utilisation des cookies. Vous pouvez utiliser le Site sans donner votre consentement ; dans ce cas, des annonces non personnalisées peuvent vous être présentées."],
+          paragraphs: ["Une demande de consentement à l’utilisation des cookies (outil de gestion du consentement) pour les visiteurs de ces régions est en cours de préparation. Une fois mise en place, vous pourrez utiliser le Site sans donner votre consentement ; dans ce cas, des annonces non personnalisées peuvent vous être présentées."],
         },
         {
           heading: "10. Accès, rectification et suppression",
@@ -569,7 +571,42 @@ export const fr: Dictionary = {
           paragraphs: ["Nous pouvons mettre à jour cette politique si nécessaire. Les modifications prennent effet dès leur publication sur cette page."],
         },
       ],
-      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+    },
+    // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
+    // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
+    scoreTerms: {
+      title: "Conditions d'utilisation des partitions et information aux ayants droit",
+      lead: "Ces conditions encadrent l'utilisation des partitions PDF publiées dans la bibliothèque SONARIA et la manière dont les ayants droit peuvent nous contacter.",
+      sections: [
+        {
+          heading: "1. Les partitions publiées",
+          items: [
+            "Nous publions des œuvres dont la durée de protection est considérée comme expirée au Japon, à partir d'éditions disponibles sur IMSLP et des sources similaires.",
+            "Nous vérifions progressivement les droits de chaque édition (éditeur, année de publication, apports des éditeurs scientifiques, etc.). Des éditions dont la vérification n'est pas terminée sont également publiées.",
+            "Si nous constatons un problème de droits pour une édition, nous cessons de la publier.",
+          ],
+        },
+        {
+          heading: "2. Utilisation des partitions",
+          items: [
+            "Les partitions sont publiées pour le travail personnel, les cours et l'interprétation.",
+            "La durée de protection varie selon les pays et les régions. Une œuvre tombée dans le domaine public au Japon peut encore être protégée là où vous vivez. Veuillez vérifier la loi qui vous est applicable.",
+            "Pouvoir consulter ou télécharger une partition ne signifie pas que vous pouvez la redistribuer. Merci de ne pas publier les PDF sur d'autres sites ni de les vendre.",
+            "Les informations d'édition affichées (éditeur, année, source) correspondent à ce que nous avons pu confirmer. Signalez-nous toute erreur.",
+          ],
+        },
+        {
+          heading: "3. Pour les ayants droit (demande de retrait)",
+          items: [
+            "Si vous détenez des droits sur une partition publiée et souhaitez son retrait, contactez-nous via le formulaire de contact (sujet « Bibliothèque de partitions »).",
+            "Indiquez l'URL de la page de l'œuvre ainsi que l'édition et la partie concernées.",
+            "Indiquez les éléments montrant que vous détenez les droits (nom ou organisme, nature des droits) et vos coordonnées.",
+            "Nous examinerons la demande et cesserons de publier toute édition dont les droits nous paraissent contestables. Nous vous informerons du résultat.",
+          ],
+        },
+      ],
+      footnote: "Établi le 8 décembre 2026. En cas de divergence, la version japonaise prévaut.",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

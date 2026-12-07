@@ -9,6 +9,7 @@ import { pagePaths } from "@/data/site";
 import { localizedPath, stripLocale, type Locale } from "@/lib/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
+import { brand } from "@/data/brand";
 
 // 画面上部に固定するヘッダー（2026-12-07 運営者の指示で作り直し）:
 // - 1 段目: ロゴ・楽譜検索・言語
@@ -60,7 +61,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
       <div className="mx-auto flex max-w-wide items-center justify-between gap-3 px-4 py-2.5 lg:px-6 lg:py-3">
         {/* 仮: ロゴ原本が来るまでテキストのロゴ（似た画像を作って代用しない） */}
         <Link href={localizedPath(locale, "/")} aria-label={t.homeLinkLabel} className="block shrink-0">
-          <span className="block font-brand text-[24px] leading-none tracking-[0.06em] text-navy lg:text-[28px]">SONARIA</span>
+          <span className="block font-brand text-[24px] leading-none tracking-[0.06em] text-navy lg:text-[28px]">{brand.name}</span>
           {/* ロゴの一部として扱う（ロゴ内の文字はコントラスト基準の対象外）。読み上げは aria-label に任せる */}
           <span className="mt-1 block text-[9px] tracking-[0.2em] text-gold lg:text-[10px]" aria-hidden="true">
             {dict.common.tagline}

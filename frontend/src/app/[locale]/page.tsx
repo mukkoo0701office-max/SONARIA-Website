@@ -15,6 +15,7 @@ import { libraryPaths } from "@/data/scores/paths";
 import { getDictionary } from "@/data/dictionaries";
 import { absoluteUrl } from "@/lib/seo";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
+import { brand } from "@/data/brand";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -65,7 +66,7 @@ export default async function HomePage({ params }: Props) {
   // サイト全体の構造化データ（運営者は SONARIA という名称で表す。個人名は出さない）
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: dict.meta.siteTitle, inLanguage: locale, ...(url ? { url } : {}) },
-    { "@context": "https://schema.org", "@type": "Organization", name: "SONARIA", ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) },
+    { "@context": "https://schema.org", "@type": "Organization", name: brand.name, ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) },
   ];
 
   return (

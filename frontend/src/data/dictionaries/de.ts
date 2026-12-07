@@ -35,6 +35,7 @@ export const de: Dictionary = {
     apply: "Dienstleistung anfragen",
     privacy: "Datenschutzerklärung",
     commerce: "Angaben nach dem japanischen Handelsgesetz",
+    scoreTerms: "Nutzungsbedingungen für Noten",
   },
   header: {
     mainNavLabel: "Hauptmenü",
@@ -104,6 +105,7 @@ export const de: Dictionary = {
       apply: { title: "Dienstleistung anfragen", catchCopy: "", cta: "Anfragen" },
       privacy: { title: "Datenschutzerklärung", catchCopy: "", cta: "Mehr erfahren" },
       commerce: { title: "Angaben nach dem japanischen Handelsgesetz", catchCopy: "", cta: "Mehr erfahren" },
+      scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
     },
   },
   homeScoreSearch: {
@@ -558,7 +560,7 @@ export const de: Dictionary = {
         },
         {
           heading: "9. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
-          paragraphs: ["Besucherinnen und Besucher aus diesen Regionen werden um Einwilligung in die Verwendung von Cookies gebeten. Sie können die Website auch ohne Einwilligung nutzen; in diesem Fall sehen Sie möglicherweise nicht personalisierte Anzeigen."],
+          paragraphs: ["Ein Hinweis zur Einwilligung in die Verwendung von Cookies (ein Einwilligungsmanagement) für Besucherinnen und Besucher aus diesen Regionen wird derzeit vorbereitet. Nach der Einführung können Sie die Website auch ohne Einwilligung nutzen; in diesem Fall sehen Sie möglicherweise nicht personalisierte Anzeigen."],
         },
         {
           heading: "10. Auskunft, Berichtigung und Löschung",
@@ -569,7 +571,42 @@ export const de: Dictionary = {
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+    },
+    // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
+    // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
+    scoreTerms: {
+      title: "Nutzungsbedingungen für Noten und Hinweise für Rechteinhaber",
+      lead: "Hier regeln wir die Nutzung der Noten-PDFs in der SONARIA-Notenbibliothek und wie Rechteinhaber uns erreichen.",
+      sections: [
+        {
+          heading: "1. Zu den veröffentlichten Noten",
+          items: [
+            "Wir veröffentlichen Werke, deren Schutzfrist in Japan als abgelaufen gilt, auf Grundlage von Ausgaben, die auf IMSLP und ähnlichen Quellen verfügbar sind.",
+            "Die Rechte jeder Ausgabe (Verlag, Erscheinungsjahr, Beiträge von Herausgebern usw.) prüfen wir nach und nach. Auch Ausgaben, deren Prüfung noch nicht abgeschlossen ist, sind veröffentlicht.",
+            "Stellen wir bei einer Ausgabe ein Rechteproblem fest, nehmen wir sie aus dem Angebot.",
+          ],
+        },
+        {
+          heading: "2. Nutzung der Noten",
+          items: [
+            "Die Noten werden für Üben, Unterricht und Aufführung veröffentlicht.",
+            "Schutzfristen unterscheiden sich je nach Land und Region. Ein in Japan gemeinfreies Werk kann an Ihrem Wohnort noch geschützt sein. Bitte prüfen Sie das für Sie geltende Recht.",
+            "Dass Sie eine Note ansehen oder herunterladen können, bedeutet nicht, dass Sie sie weiterverbreiten dürfen. Bitte stellen Sie die PDFs nicht auf anderen Websites ein und verkaufen Sie sie nicht.",
+            "Die Angaben zur Ausgabe (Verlag, Jahr, Quelle) geben wieder, was wir bestätigen konnten. Bitte teilen Sie uns Fehler mit.",
+          ],
+        },
+        {
+          heading: "3. Für Rechteinhaber (Bitte um Entfernung)",
+          items: [
+            "Wenn Sie Rechte an einer veröffentlichten Note haben und deren Entfernung wünschen, kontaktieren Sie uns bitte über das Kontaktformular (Thema „Notenbibliothek“).",
+            "Geben Sie die URL der Werkseite sowie die betroffene Ausgabe und Stimme an.",
+            "Geben Sie Angaben an, die Ihre Rechte belegen (Name oder Organisation, Art der Rechte), sowie Ihre Kontaktdaten.",
+            "Wir prüfen die Anfrage und nehmen Ausgaben, deren Rechte wir als fraglich ansehen, aus dem Angebot. Über das Ergebnis informieren wir Sie.",
+          ],
+        },
+      ],
+      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung.",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
