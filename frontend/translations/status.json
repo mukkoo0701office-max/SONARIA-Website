@@ -5723,6 +5723,2778 @@
       "source": "workText:ysaye-six-sonatas",
       "sourceHash": "119d20c9836b08fd",
       "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartets-op1-4-6",
+      "locale": "de",
+      "source": "workText:haydn-string-quartets-op1-4-6",
+      "sourceHash": "eb8705483031d593",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-1",
+      "sourceHash": "971eb2bc6792795d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-2",
+      "sourceHash": "d0781891a479410f",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-3",
+      "sourceHash": "09981195694ae605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-4",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-4",
+      "sourceHash": "f499c94aa337434d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-5",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-5",
+      "sourceHash": "656e520d61975f31",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-6",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op33-6",
+      "sourceHash": "4967f69ae6436776",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op42",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op42",
+      "sourceHash": "b1b7c09bc9a5ec8e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op50-1",
+      "sourceHash": "6c85e6870c413cc5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op50-2",
+      "sourceHash": "b6bb3d8661d7f3f4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op50-3",
+      "sourceHash": "035cf3ce913e1663",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-4",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op50-4",
+      "sourceHash": "96cd9850c2d076d9",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-5",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op50-5",
+      "sourceHash": "64b43568d85eb2f1",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op54-1",
+      "sourceHash": "f89acea00e78919c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op54-2",
+      "sourceHash": "47c4cfedd262a37e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op55-1",
+      "sourceHash": "7a484830b6d973fc",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op55-3",
+      "sourceHash": "cb11d5726eb7e5ed",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op64-1",
+      "sourceHash": "88c92a0fcd1d7b92",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op64-2",
+      "sourceHash": "9db4aac29fe5fdc4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op64-3",
+      "sourceHash": "28d1cef9daf27ad5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-4",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op64-4",
+      "sourceHash": "6860308508dbc141",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-6",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op64-6",
+      "sourceHash": "46d75134d2cb0e16",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op71-2",
+      "sourceHash": "63bcbced3ae45d86",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op71-3",
+      "sourceHash": "d474107a5e082371",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op74-3",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op74-3",
+      "sourceHash": "8a8803f1aa76fe98",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op76-1",
+      "sourceHash": "5ad8c987328bbdfe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op76-2",
+      "sourceHash": "1c8341885657adbe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-4",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op76-4",
+      "sourceHash": "8df58aa3413cc180",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-5",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op76-5",
+      "sourceHash": "16cc87fc4ee73872",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-1",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op77-1",
+      "sourceHash": "1d0bdabbddc02efb",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-2",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op77-2",
+      "sourceHash": "f298b8ffd893aef8",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op103",
+      "locale": "de",
+      "source": "workText:haydn-string-quartet-op103",
+      "sourceHash": "3a9adc56e16e5bc2",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no1-k80",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no1-k80",
+      "sourceHash": "fe9cdc12ff97d260",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no2-k155",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no2-k155",
+      "sourceHash": "ded2a63a86920f75",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no4-k157",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no4-k157",
+      "sourceHash": "b5c877ce45ae0598",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no5-k158",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no5-k158",
+      "sourceHash": "50c73cd5a9497a4c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no6-k159",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no6-k159",
+      "sourceHash": "bf8d5ee395ae6de6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no7-k160",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no7-k160",
+      "sourceHash": "c835ef7730ad1705",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no8-k168",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no8-k168",
+      "sourceHash": "6134c598be948204",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no9-k169",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no9-k169",
+      "sourceHash": "368ff8d8d0348e23",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no10-k170",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no10-k170",
+      "sourceHash": "4553b1d1b281a34a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no11-k171",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no11-k171",
+      "sourceHash": "90a545e7904d0f83",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no12-k172",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no12-k172",
+      "sourceHash": "a84402ed813e5975",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no13-k173",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no13-k173",
+      "sourceHash": "35e0476eba60685c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no14-k387",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no14-k387",
+      "sourceHash": "cb08daa4ea57fef5",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no15-k421",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no15-k421",
+      "sourceHash": "d2d6572ac401d74f",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no16-k428",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no16-k428",
+      "sourceHash": "186b855e8d139bee",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no17-k458",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no17-k458",
+      "sourceHash": "f965b4ed2dd162e0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no18-k464",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no18-k464",
+      "sourceHash": "ef92d48b51dba1e6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no20-k499",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no20-k499",
+      "sourceHash": "a64a355f20a17132",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no21-k575",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no21-k575",
+      "sourceHash": "84248da9096400fd",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no22-k589",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no22-k589",
+      "sourceHash": "63111ca2b52dc126",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no23-k590",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no23-k590",
+      "sourceHash": "5f1eb04c916bdd31",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-10",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-10",
+      "sourceHash": "880b63cb5362649f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-11",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-11",
+      "sourceHash": "0be784490c5657c3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-12",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-12",
+      "sourceHash": "4183a21da72cc63e",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-13",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-13",
+      "sourceHash": "b35da1d4e727e499",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-14",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-14",
+      "sourceHash": "f6282313ce8a984f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-15",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-15",
+      "sourceHash": "f9a874482c897da3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-16",
+      "locale": "de",
+      "source": "workText:beethoven-string-quartet-16",
+      "sourceHash": "6234dab5d1576743",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:beethoven-cello-sonata-1",
+      "sourceHash": "73d2329f73cf0f4b",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-2",
+      "locale": "de",
+      "source": "workText:beethoven-cello-sonata-2",
+      "sourceHash": "56445bdbc7502a68",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-3",
+      "locale": "de",
+      "source": "workText:beethoven-cello-sonata-3",
+      "sourceHash": "8de4d2f8ccb9f198",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-4",
+      "locale": "de",
+      "source": "workText:beethoven-cello-sonata-4",
+      "sourceHash": "c4e57080dcbec751",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-5",
+      "locale": "de",
+      "source": "workText:beethoven-cello-sonata-5",
+      "sourceHash": "f4b36de820545e67",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k6",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k6",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k7",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k7",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k8",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k8",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k9",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k9",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k26",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k26",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k27",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k27",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k28",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k28",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k29",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k29",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k30",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k30",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k31",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k31",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k296",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k296",
+      "sourceHash": "63e76e5c2c87cc6c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k301",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k301",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k302",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k302",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k303",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k303",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k305",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k305",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k306",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k306",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k304",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k304",
+      "sourceHash": "c6ae1326bffdb9d0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k376",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k376",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k377",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k377",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k378",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k378",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k379",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k379",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k380",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k380",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k454",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k454",
+      "sourceHash": "508a921d5161bb35",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k481",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k481",
+      "sourceHash": "2de97208f050d880",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k526",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k526",
+      "sourceHash": "2d319c9420aeb44d",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k547",
+      "locale": "de",
+      "source": "workText:mozart-violin-sonata-k547",
+      "sourceHash": "5afbaac94046ce22",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-1",
+      "locale": "de",
+      "source": "workText:brahms-string-quartet-1",
+      "sourceHash": "276de10af9691e97",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-2",
+      "locale": "de",
+      "source": "workText:brahms-string-quartet-2",
+      "sourceHash": "dd462c72f7aa80cd",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-3",
+      "locale": "de",
+      "source": "workText:brahms-string-quartet-3",
+      "sourceHash": "134834d5f15d8799",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op53",
+      "locale": "de",
+      "source": "workText:gade-novelletten-op53",
+      "sourceHash": "b12ed8c7682d4927",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op58",
+      "locale": "de",
+      "source": "workText:gade-novelletten-op58",
+      "sourceHash": "0916ce7db818a8d7",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-1",
+      "locale": "de",
+      "source": "workText:volkmann-serenade-1",
+      "sourceHash": "df508f86336e0646",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-2",
+      "locale": "de",
+      "source": "workText:volkmann-serenade-2",
+      "sourceHash": "e6a37e8afa7c3eda",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-3",
+      "locale": "de",
+      "source": "workText:volkmann-serenade-3",
+      "sourceHash": "e30295d3e11ad61c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartets-op1-4-6",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartets-op1-4-6",
+      "sourceHash": "eb8705483031d593",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-1",
+      "sourceHash": "971eb2bc6792795d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-2",
+      "sourceHash": "d0781891a479410f",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-3",
+      "sourceHash": "09981195694ae605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-4",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-4",
+      "sourceHash": "f499c94aa337434d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-5",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-5",
+      "sourceHash": "656e520d61975f31",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-6",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op33-6",
+      "sourceHash": "4967f69ae6436776",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op42",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op42",
+      "sourceHash": "b1b7c09bc9a5ec8e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op50-1",
+      "sourceHash": "6c85e6870c413cc5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op50-2",
+      "sourceHash": "b6bb3d8661d7f3f4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op50-3",
+      "sourceHash": "035cf3ce913e1663",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-4",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op50-4",
+      "sourceHash": "96cd9850c2d076d9",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-5",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op50-5",
+      "sourceHash": "64b43568d85eb2f1",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op54-1",
+      "sourceHash": "f89acea00e78919c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op54-2",
+      "sourceHash": "47c4cfedd262a37e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op55-1",
+      "sourceHash": "7a484830b6d973fc",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op55-3",
+      "sourceHash": "cb11d5726eb7e5ed",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op64-1",
+      "sourceHash": "88c92a0fcd1d7b92",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op64-2",
+      "sourceHash": "9db4aac29fe5fdc4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op64-3",
+      "sourceHash": "28d1cef9daf27ad5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-4",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op64-4",
+      "sourceHash": "6860308508dbc141",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-6",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op64-6",
+      "sourceHash": "46d75134d2cb0e16",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op71-2",
+      "sourceHash": "63bcbced3ae45d86",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op71-3",
+      "sourceHash": "d474107a5e082371",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op74-3",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op74-3",
+      "sourceHash": "8a8803f1aa76fe98",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op76-1",
+      "sourceHash": "5ad8c987328bbdfe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op76-2",
+      "sourceHash": "1c8341885657adbe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-4",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op76-4",
+      "sourceHash": "8df58aa3413cc180",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-5",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op76-5",
+      "sourceHash": "16cc87fc4ee73872",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-1",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op77-1",
+      "sourceHash": "1d0bdabbddc02efb",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-2",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op77-2",
+      "sourceHash": "f298b8ffd893aef8",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op103",
+      "locale": "fr",
+      "source": "workText:haydn-string-quartet-op103",
+      "sourceHash": "3a9adc56e16e5bc2",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no1-k80",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no1-k80",
+      "sourceHash": "fe9cdc12ff97d260",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no2-k155",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no2-k155",
+      "sourceHash": "ded2a63a86920f75",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no4-k157",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no4-k157",
+      "sourceHash": "b5c877ce45ae0598",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no5-k158",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no5-k158",
+      "sourceHash": "50c73cd5a9497a4c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no6-k159",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no6-k159",
+      "sourceHash": "bf8d5ee395ae6de6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no7-k160",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no7-k160",
+      "sourceHash": "c835ef7730ad1705",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no8-k168",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no8-k168",
+      "sourceHash": "6134c598be948204",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no9-k169",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no9-k169",
+      "sourceHash": "368ff8d8d0348e23",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no10-k170",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no10-k170",
+      "sourceHash": "4553b1d1b281a34a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no11-k171",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no11-k171",
+      "sourceHash": "90a545e7904d0f83",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no12-k172",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no12-k172",
+      "sourceHash": "a84402ed813e5975",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no13-k173",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no13-k173",
+      "sourceHash": "35e0476eba60685c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no14-k387",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no14-k387",
+      "sourceHash": "cb08daa4ea57fef5",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no15-k421",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no15-k421",
+      "sourceHash": "d2d6572ac401d74f",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no16-k428",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no16-k428",
+      "sourceHash": "186b855e8d139bee",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no17-k458",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no17-k458",
+      "sourceHash": "f965b4ed2dd162e0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no18-k464",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no18-k464",
+      "sourceHash": "ef92d48b51dba1e6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no20-k499",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no20-k499",
+      "sourceHash": "a64a355f20a17132",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no21-k575",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no21-k575",
+      "sourceHash": "84248da9096400fd",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no22-k589",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no22-k589",
+      "sourceHash": "63111ca2b52dc126",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no23-k590",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no23-k590",
+      "sourceHash": "5f1eb04c916bdd31",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-10",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-10",
+      "sourceHash": "880b63cb5362649f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-11",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-11",
+      "sourceHash": "0be784490c5657c3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-12",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-12",
+      "sourceHash": "4183a21da72cc63e",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-13",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-13",
+      "sourceHash": "b35da1d4e727e499",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-14",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-14",
+      "sourceHash": "f6282313ce8a984f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-15",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-15",
+      "sourceHash": "f9a874482c897da3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-16",
+      "locale": "fr",
+      "source": "workText:beethoven-string-quartet-16",
+      "sourceHash": "6234dab5d1576743",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:beethoven-cello-sonata-1",
+      "sourceHash": "73d2329f73cf0f4b",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-2",
+      "locale": "fr",
+      "source": "workText:beethoven-cello-sonata-2",
+      "sourceHash": "56445bdbc7502a68",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-3",
+      "locale": "fr",
+      "source": "workText:beethoven-cello-sonata-3",
+      "sourceHash": "8de4d2f8ccb9f198",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-4",
+      "locale": "fr",
+      "source": "workText:beethoven-cello-sonata-4",
+      "sourceHash": "c4e57080dcbec751",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-5",
+      "locale": "fr",
+      "source": "workText:beethoven-cello-sonata-5",
+      "sourceHash": "f4b36de820545e67",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k6",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k6",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k7",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k7",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k8",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k8",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k9",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k9",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k26",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k26",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k27",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k27",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k28",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k28",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k29",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k29",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k30",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k30",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k31",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k31",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k296",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k296",
+      "sourceHash": "63e76e5c2c87cc6c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k301",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k301",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k302",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k302",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k303",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k303",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k305",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k305",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k306",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k306",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k304",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k304",
+      "sourceHash": "c6ae1326bffdb9d0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k376",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k376",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k377",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k377",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k378",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k378",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k379",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k379",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k380",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k380",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k454",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k454",
+      "sourceHash": "508a921d5161bb35",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k481",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k481",
+      "sourceHash": "2de97208f050d880",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k526",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k526",
+      "sourceHash": "2d319c9420aeb44d",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k547",
+      "locale": "fr",
+      "source": "workText:mozart-violin-sonata-k547",
+      "sourceHash": "5afbaac94046ce22",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:brahms-string-quartet-1",
+      "sourceHash": "276de10af9691e97",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-2",
+      "locale": "fr",
+      "source": "workText:brahms-string-quartet-2",
+      "sourceHash": "dd462c72f7aa80cd",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-3",
+      "locale": "fr",
+      "source": "workText:brahms-string-quartet-3",
+      "sourceHash": "134834d5f15d8799",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op53",
+      "locale": "fr",
+      "source": "workText:gade-novelletten-op53",
+      "sourceHash": "b12ed8c7682d4927",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op58",
+      "locale": "fr",
+      "source": "workText:gade-novelletten-op58",
+      "sourceHash": "0916ce7db818a8d7",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-1",
+      "locale": "fr",
+      "source": "workText:volkmann-serenade-1",
+      "sourceHash": "df508f86336e0646",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-2",
+      "locale": "fr",
+      "source": "workText:volkmann-serenade-2",
+      "sourceHash": "e6a37e8afa7c3eda",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-3",
+      "locale": "fr",
+      "source": "workText:volkmann-serenade-3",
+      "sourceHash": "e30295d3e11ad61c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartets-op1-4-6",
+      "locale": "es",
+      "source": "workText:haydn-string-quartets-op1-4-6",
+      "sourceHash": "eb8705483031d593",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-1",
+      "sourceHash": "971eb2bc6792795d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-2",
+      "sourceHash": "d0781891a479410f",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-3",
+      "sourceHash": "09981195694ae605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-4",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-4",
+      "sourceHash": "f499c94aa337434d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-5",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-5",
+      "sourceHash": "656e520d61975f31",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-6",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op33-6",
+      "sourceHash": "4967f69ae6436776",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op42",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op42",
+      "sourceHash": "b1b7c09bc9a5ec8e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op50-1",
+      "sourceHash": "6c85e6870c413cc5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op50-2",
+      "sourceHash": "b6bb3d8661d7f3f4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op50-3",
+      "sourceHash": "035cf3ce913e1663",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-4",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op50-4",
+      "sourceHash": "96cd9850c2d076d9",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-5",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op50-5",
+      "sourceHash": "64b43568d85eb2f1",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op54-1",
+      "sourceHash": "f89acea00e78919c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op54-2",
+      "sourceHash": "47c4cfedd262a37e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op55-1",
+      "sourceHash": "7a484830b6d973fc",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op55-3",
+      "sourceHash": "cb11d5726eb7e5ed",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op64-1",
+      "sourceHash": "88c92a0fcd1d7b92",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op64-2",
+      "sourceHash": "9db4aac29fe5fdc4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op64-3",
+      "sourceHash": "28d1cef9daf27ad5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-4",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op64-4",
+      "sourceHash": "6860308508dbc141",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-6",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op64-6",
+      "sourceHash": "46d75134d2cb0e16",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op71-2",
+      "sourceHash": "63bcbced3ae45d86",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op71-3",
+      "sourceHash": "d474107a5e082371",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op74-3",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op74-3",
+      "sourceHash": "8a8803f1aa76fe98",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op76-1",
+      "sourceHash": "5ad8c987328bbdfe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op76-2",
+      "sourceHash": "1c8341885657adbe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-4",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op76-4",
+      "sourceHash": "8df58aa3413cc180",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-5",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op76-5",
+      "sourceHash": "16cc87fc4ee73872",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-1",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op77-1",
+      "sourceHash": "1d0bdabbddc02efb",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-2",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op77-2",
+      "sourceHash": "f298b8ffd893aef8",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op103",
+      "locale": "es",
+      "source": "workText:haydn-string-quartet-op103",
+      "sourceHash": "3a9adc56e16e5bc2",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no1-k80",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no1-k80",
+      "sourceHash": "fe9cdc12ff97d260",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no2-k155",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no2-k155",
+      "sourceHash": "ded2a63a86920f75",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no4-k157",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no4-k157",
+      "sourceHash": "b5c877ce45ae0598",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no5-k158",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no5-k158",
+      "sourceHash": "50c73cd5a9497a4c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no6-k159",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no6-k159",
+      "sourceHash": "bf8d5ee395ae6de6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no7-k160",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no7-k160",
+      "sourceHash": "c835ef7730ad1705",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no8-k168",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no8-k168",
+      "sourceHash": "6134c598be948204",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no9-k169",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no9-k169",
+      "sourceHash": "368ff8d8d0348e23",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no10-k170",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no10-k170",
+      "sourceHash": "4553b1d1b281a34a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no11-k171",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no11-k171",
+      "sourceHash": "90a545e7904d0f83",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no12-k172",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no12-k172",
+      "sourceHash": "a84402ed813e5975",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no13-k173",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no13-k173",
+      "sourceHash": "35e0476eba60685c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no14-k387",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no14-k387",
+      "sourceHash": "cb08daa4ea57fef5",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no15-k421",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no15-k421",
+      "sourceHash": "d2d6572ac401d74f",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no16-k428",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no16-k428",
+      "sourceHash": "186b855e8d139bee",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no17-k458",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no17-k458",
+      "sourceHash": "f965b4ed2dd162e0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no18-k464",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no18-k464",
+      "sourceHash": "ef92d48b51dba1e6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no20-k499",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no20-k499",
+      "sourceHash": "a64a355f20a17132",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no21-k575",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no21-k575",
+      "sourceHash": "84248da9096400fd",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no22-k589",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no22-k589",
+      "sourceHash": "63111ca2b52dc126",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no23-k590",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no23-k590",
+      "sourceHash": "5f1eb04c916bdd31",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-10",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-10",
+      "sourceHash": "880b63cb5362649f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-11",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-11",
+      "sourceHash": "0be784490c5657c3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-12",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-12",
+      "sourceHash": "4183a21da72cc63e",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-13",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-13",
+      "sourceHash": "b35da1d4e727e499",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-14",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-14",
+      "sourceHash": "f6282313ce8a984f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-15",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-15",
+      "sourceHash": "f9a874482c897da3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-16",
+      "locale": "es",
+      "source": "workText:beethoven-string-quartet-16",
+      "sourceHash": "6234dab5d1576743",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:beethoven-cello-sonata-1",
+      "sourceHash": "73d2329f73cf0f4b",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-2",
+      "locale": "es",
+      "source": "workText:beethoven-cello-sonata-2",
+      "sourceHash": "56445bdbc7502a68",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-3",
+      "locale": "es",
+      "source": "workText:beethoven-cello-sonata-3",
+      "sourceHash": "8de4d2f8ccb9f198",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-4",
+      "locale": "es",
+      "source": "workText:beethoven-cello-sonata-4",
+      "sourceHash": "c4e57080dcbec751",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-5",
+      "locale": "es",
+      "source": "workText:beethoven-cello-sonata-5",
+      "sourceHash": "f4b36de820545e67",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k6",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k6",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k7",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k7",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k8",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k8",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k9",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k9",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k26",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k26",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k27",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k27",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k28",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k28",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k29",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k29",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k30",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k30",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k31",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k31",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k296",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k296",
+      "sourceHash": "63e76e5c2c87cc6c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k301",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k301",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k302",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k302",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k303",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k303",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k305",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k305",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k306",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k306",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k304",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k304",
+      "sourceHash": "c6ae1326bffdb9d0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k376",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k376",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k377",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k377",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k378",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k378",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k379",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k379",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k380",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k380",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k454",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k454",
+      "sourceHash": "508a921d5161bb35",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k481",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k481",
+      "sourceHash": "2de97208f050d880",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k526",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k526",
+      "sourceHash": "2d319c9420aeb44d",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k547",
+      "locale": "es",
+      "source": "workText:mozart-violin-sonata-k547",
+      "sourceHash": "5afbaac94046ce22",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-1",
+      "locale": "es",
+      "source": "workText:brahms-string-quartet-1",
+      "sourceHash": "276de10af9691e97",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-2",
+      "locale": "es",
+      "source": "workText:brahms-string-quartet-2",
+      "sourceHash": "dd462c72f7aa80cd",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-3",
+      "locale": "es",
+      "source": "workText:brahms-string-quartet-3",
+      "sourceHash": "134834d5f15d8799",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op53",
+      "locale": "es",
+      "source": "workText:gade-novelletten-op53",
+      "sourceHash": "b12ed8c7682d4927",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op58",
+      "locale": "es",
+      "source": "workText:gade-novelletten-op58",
+      "sourceHash": "0916ce7db818a8d7",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-1",
+      "locale": "es",
+      "source": "workText:volkmann-serenade-1",
+      "sourceHash": "df508f86336e0646",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-2",
+      "locale": "es",
+      "source": "workText:volkmann-serenade-2",
+      "sourceHash": "e6a37e8afa7c3eda",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-3",
+      "locale": "es",
+      "source": "workText:volkmann-serenade-3",
+      "sourceHash": "e30295d3e11ad61c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartets-op1-4-6",
+      "locale": "it",
+      "source": "workText:haydn-string-quartets-op1-4-6",
+      "sourceHash": "eb8705483031d593",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-1",
+      "sourceHash": "971eb2bc6792795d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-2",
+      "sourceHash": "d0781891a479410f",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-3",
+      "sourceHash": "09981195694ae605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-4",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-4",
+      "sourceHash": "f499c94aa337434d",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-5",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-5",
+      "sourceHash": "656e520d61975f31",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op33-6",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op33-6",
+      "sourceHash": "4967f69ae6436776",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op42",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op42",
+      "sourceHash": "b1b7c09bc9a5ec8e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op50-1",
+      "sourceHash": "6c85e6870c413cc5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op50-2",
+      "sourceHash": "b6bb3d8661d7f3f4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op50-3",
+      "sourceHash": "035cf3ce913e1663",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-4",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op50-4",
+      "sourceHash": "96cd9850c2d076d9",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op50-5",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op50-5",
+      "sourceHash": "64b43568d85eb2f1",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op54-1",
+      "sourceHash": "f89acea00e78919c",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op54-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op54-2",
+      "sourceHash": "47c4cfedd262a37e",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op55-1",
+      "sourceHash": "7a484830b6d973fc",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op55-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op55-3",
+      "sourceHash": "cb11d5726eb7e5ed",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op64-1",
+      "sourceHash": "88c92a0fcd1d7b92",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op64-2",
+      "sourceHash": "9db4aac29fe5fdc4",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op64-3",
+      "sourceHash": "28d1cef9daf27ad5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-4",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op64-4",
+      "sourceHash": "6860308508dbc141",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op64-6",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op64-6",
+      "sourceHash": "46d75134d2cb0e16",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op71-2",
+      "sourceHash": "63bcbced3ae45d86",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op71-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op71-3",
+      "sourceHash": "d474107a5e082371",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op74-3",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op74-3",
+      "sourceHash": "8a8803f1aa76fe98",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op76-1",
+      "sourceHash": "5ad8c987328bbdfe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op76-2",
+      "sourceHash": "1c8341885657adbe",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-4",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op76-4",
+      "sourceHash": "8df58aa3413cc180",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op76-5",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op76-5",
+      "sourceHash": "16cc87fc4ee73872",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-1",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op77-1",
+      "sourceHash": "1d0bdabbddc02efb",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op77-2",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op77-2",
+      "sourceHash": "f298b8ffd893aef8",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-string-quartet-op103",
+      "locale": "it",
+      "source": "workText:haydn-string-quartet-op103",
+      "sourceHash": "3a9adc56e16e5bc2",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no1-k80",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no1-k80",
+      "sourceHash": "fe9cdc12ff97d260",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no2-k155",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no2-k155",
+      "sourceHash": "ded2a63a86920f75",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no4-k157",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no4-k157",
+      "sourceHash": "b5c877ce45ae0598",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no5-k158",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no5-k158",
+      "sourceHash": "50c73cd5a9497a4c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no6-k159",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no6-k159",
+      "sourceHash": "bf8d5ee395ae6de6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no7-k160",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no7-k160",
+      "sourceHash": "c835ef7730ad1705",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no8-k168",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no8-k168",
+      "sourceHash": "6134c598be948204",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no9-k169",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no9-k169",
+      "sourceHash": "368ff8d8d0348e23",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no10-k170",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no10-k170",
+      "sourceHash": "4553b1d1b281a34a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no11-k171",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no11-k171",
+      "sourceHash": "90a545e7904d0f83",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no12-k172",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no12-k172",
+      "sourceHash": "a84402ed813e5975",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no13-k173",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no13-k173",
+      "sourceHash": "35e0476eba60685c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no14-k387",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no14-k387",
+      "sourceHash": "cb08daa4ea57fef5",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no15-k421",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no15-k421",
+      "sourceHash": "d2d6572ac401d74f",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no16-k428",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no16-k428",
+      "sourceHash": "186b855e8d139bee",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no17-k458",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no17-k458",
+      "sourceHash": "f965b4ed2dd162e0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no18-k464",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no18-k464",
+      "sourceHash": "ef92d48b51dba1e6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no20-k499",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no20-k499",
+      "sourceHash": "a64a355f20a17132",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no21-k575",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no21-k575",
+      "sourceHash": "84248da9096400fd",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no22-k589",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no22-k589",
+      "sourceHash": "63111ca2b52dc126",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no23-k590",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no23-k590",
+      "sourceHash": "5f1eb04c916bdd31",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-10",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-10",
+      "sourceHash": "880b63cb5362649f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-11",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-11",
+      "sourceHash": "0be784490c5657c3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-12",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-12",
+      "sourceHash": "4183a21da72cc63e",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-13",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-13",
+      "sourceHash": "b35da1d4e727e499",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-14",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-14",
+      "sourceHash": "f6282313ce8a984f",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-15",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-15",
+      "sourceHash": "f9a874482c897da3",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-string-quartet-16",
+      "locale": "it",
+      "source": "workText:beethoven-string-quartet-16",
+      "sourceHash": "6234dab5d1576743",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:beethoven-cello-sonata-1",
+      "sourceHash": "73d2329f73cf0f4b",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-2",
+      "locale": "it",
+      "source": "workText:beethoven-cello-sonata-2",
+      "sourceHash": "56445bdbc7502a68",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-3",
+      "locale": "it",
+      "source": "workText:beethoven-cello-sonata-3",
+      "sourceHash": "8de4d2f8ccb9f198",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-4",
+      "locale": "it",
+      "source": "workText:beethoven-cello-sonata-4",
+      "sourceHash": "c4e57080dcbec751",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-cello-sonata-5",
+      "locale": "it",
+      "source": "workText:beethoven-cello-sonata-5",
+      "sourceHash": "f4b36de820545e67",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k6",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k6",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k7",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k7",
+      "sourceHash": "3f1d09fd7008d669",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k8",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k8",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k9",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k9",
+      "sourceHash": "d8bef5ed8595da8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k26",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k26",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k27",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k27",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k28",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k28",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k29",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k29",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k30",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k30",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k31",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k31",
+      "sourceHash": "84a590144cd04b89",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k296",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k296",
+      "sourceHash": "63e76e5c2c87cc6c",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k301",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k301",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k302",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k302",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k303",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k303",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k305",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k305",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k306",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k306",
+      "sourceHash": "126be4b3c979ce40",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k304",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k304",
+      "sourceHash": "c6ae1326bffdb9d0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k376",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k376",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k377",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k377",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k378",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k378",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k379",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k379",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k380",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k380",
+      "sourceHash": "e151c7fe4f52dc3a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k454",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k454",
+      "sourceHash": "508a921d5161bb35",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k481",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k481",
+      "sourceHash": "2de97208f050d880",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k526",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k526",
+      "sourceHash": "2d319c9420aeb44d",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-violin-sonata-k547",
+      "locale": "it",
+      "source": "workText:mozart-violin-sonata-k547",
+      "sourceHash": "5afbaac94046ce22",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-1",
+      "locale": "it",
+      "source": "workText:brahms-string-quartet-1",
+      "sourceHash": "276de10af9691e97",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-2",
+      "locale": "it",
+      "source": "workText:brahms-string-quartet-2",
+      "sourceHash": "dd462c72f7aa80cd",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quartet-3",
+      "locale": "it",
+      "source": "workText:brahms-string-quartet-3",
+      "sourceHash": "134834d5f15d8799",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op53",
+      "locale": "it",
+      "source": "workText:gade-novelletten-op53",
+      "sourceHash": "b12ed8c7682d4927",
+      "status": "published"
+    },
+    {
+      "id": "work:gade-novelletten-op58",
+      "locale": "it",
+      "source": "workText:gade-novelletten-op58",
+      "sourceHash": "0916ce7db818a8d7",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-1",
+      "locale": "it",
+      "source": "workText:volkmann-serenade-1",
+      "sourceHash": "df508f86336e0646",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-2",
+      "locale": "it",
+      "source": "workText:volkmann-serenade-2",
+      "sourceHash": "e6a37e8afa7c3eda",
+      "status": "published"
+    },
+    {
+      "id": "work:volkmann-serenade-3",
+      "locale": "it",
+      "source": "workText:volkmann-serenade-3",
+      "sourceHash": "e30295d3e11ad61c",
+      "status": "published"
     }
   ]
 }
