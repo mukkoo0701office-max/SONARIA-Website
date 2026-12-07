@@ -1,0 +1,10 @@
+/* SONARIA opt-in weekday decoration. Set data-sonaria-weekday=mon|tue|wed|thu|fri|sat|sun on a parent. Do not use on text or controls. */
+.sonaria-weekday-accent{--sonaria-weekday-tint:rgba(183,150,86,.06);--sonaria-weekday-line:rgba(24,43,69,.10);background-image:linear-gradient(135deg,var(--sonaria-weekday-tint),transparent 55%);border-block-start:1px solid var(--sonaria-weekday-line)}
+[data-sonaria-weekday="mon"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(24,43,69,.035)}
+[data-sonaria-weekday="tue"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(183,150,86,.055)}
+[data-sonaria-weekday="wed"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(119,151,145,.055)}
+[data-sonaria-weekday="thu"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(126,143,116,.055)}
+[data-sonaria-weekday="fri"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(183,150,86,.075)}
+[data-sonaria-weekday="sat"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(157,137,112,.065)}
+[data-sonaria-weekday="sun"] .sonaria-weekday-accent{--sonaria-weekday-tint:rgba(215,194,151,.065)}
+@media(prefers-contrast:more){.sonaria-weekday-accent{background-image:none}}
