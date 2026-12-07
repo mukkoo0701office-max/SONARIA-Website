@@ -1,0 +1,4007 @@
+{
+ "generated": "2026-12-08",
+ "counts": {
+  "要確認（優先）": 27,
+  "要確認": 277,
+  "公有の可能性が高い": 29
+ },
+ "rows": [
+  {
+   "work": "bach-double-violin-concerto",
+   "edition": "old-site",
+   "title": "2つのヴァイオリンのための協奏曲 ニ短調",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "bach-air-on-the-g-string",
+   "edition": "old-site",
+   "title": "G線上のアリア（管弦楽組曲第3番より）",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "bach-jesu-joy-of-mans-desiring",
+   "edition": "old-site",
+   "title": "主よ、人の望みの喜びよ（弦楽合奏版）",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "kreisler-march-of-the-toy-soldiers",
+   "edition": "old-site",
+   "title": "おもちゃの兵隊の行進曲",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-marche-miniature-viennoise",
+   "edition": "old-site",
+   "title": "ウィーン風小行進曲",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-variations-corelli",
+   "edition": "old-site",
+   "title": "コレッリの主題による変奏曲",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-sicilienne-et-rigaudon",
+   "edition": "old-site",
+   "title": "シチリアーノとリゴードン（フランクールの様式による）",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-syncopation",
+   "edition": "old-site",
+   "title": "シンコペーション",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-pulcinella",
+   "edition": "old-site",
+   "title": "プルチネッラ",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-rondino-beethoven",
+   "edition": "old-site",
+   "title": "ベートーヴェンの主題によるロンディーノ",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-romance",
+   "edition": "old-site",
+   "title": "ロマンス",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-tambourin-chinois",
+   "edition": "old-site",
+   "title": "中国の太鼓",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-praeludium-and-allegro",
+   "edition": "old-site",
+   "title": "前奏曲とアレグロ（プニャーニの様式による）",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-liebesfreud",
+   "edition": "old-site",
+   "title": "愛の喜び",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-liebesleid",
+   "edition": "old-site",
+   "title": "愛の悲しみ",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "kreisler-schon-rosmarin",
+   "edition": "old-site",
+   "title": "美しきロスマリン",
+   "composer": "クライスラー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1962: EU などでは 2032 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "saint-saens-danse-macabre",
+   "edition": "old-site",
+   "title": "死の舞踏",
+   "composer": "サン＝サーンス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "sibelius-andante-festivo",
+   "edition": "old-site",
+   "title": "アンダンテ・フェスティーヴォ",
+   "composer": "シベリウス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1957: EU などでは 2027 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "sibelius-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 ニ短調",
+   "composer": "シベリウス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1957: EU などでは 2027 年まで保護期間（日本では満了）",
+    "© 1933 の表記"
+   ]
+  },
+  {
+   "work": "dohnanyi-serenade-op10",
+   "edition": "old-site",
+   "title": "弦楽三重奏のためのセレナード ハ長調",
+   "composer": "ドホナーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "作曲者の没年 1960: EU などでは 2030 年まで保護期間（日本では満了）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-emperor",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲 ハ長調《皇帝》",
+   "composer": "ハイドン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "pachelbel-canon",
+   "edition": "old-site",
+   "title": "カノン ニ長調",
+   "composer": "パッヘルベル",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "brahms-violin-sonata-2",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第2番 イ長調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "© 1954 の表記"
+   ]
+  },
+  {
+   "work": "bruch-kol-nidrei",
+   "edition": "old-site",
+   "title": "コル・ニドライ",
+   "composer": "ブルッフ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "現代の浄書・配布サイトの PDF（浄書者・配布元の利用条件を確認）"
+   ]
+  },
+  {
+   "work": "mendelssohn-piano-trio-2",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第2番 ハ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "© 2007 の表記"
+   ]
+  },
+  {
+   "work": "mozart-preludes-and-fugues-k404a",
+   "edition": "old-site",
+   "title": "6つの前奏曲とフーガ（弦楽三重奏）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "© 2007 の表記"
+   ]
+  },
+  {
+   "work": "vivaldi-concerto-four-violins-rv580",
+   "edition": "old-site",
+   "title": "4つのヴァイオリンのための協奏曲 ロ短調",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認（優先）",
+   "reasons": [
+    "© 1965 の表記"
+   ]
+  },
+  {
+   "work": "bach-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 イ短調",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "bach-violin-concerto-2",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第2番 ホ長調",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "bach-cello-suites",
+   "edition": "old-site",
+   "title": "無伴奏チェロ組曲",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "bach-sonatas-and-partitas",
+   "edition": "old-site",
+   "title": "無伴奏ヴァイオリンのためのソナタとパルティータ",
+   "composer": "J.S.バッハ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "strauss-r-string-quartet-op2",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲 イ長調",
+   "composer": "R.シュトラウス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "accolay-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 イ短調",
+   "composer": "アコーレイ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schott"
+   ]
+  },
+  {
+   "work": "arensky-piano-trio-1",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番 ニ短調",
+   "composer": "アレンスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "arensky-piano-trios",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番・第2番",
+   "composer": "アレンスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "arensky-piano-trio-2",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第2番 ヘ短調",
+   "composer": "アレンスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "ysaye-six-sonatas",
+   "edition": "old-site",
+   "title": "無伴奏ヴァイオリン・ソナタ（全6曲）",
+   "composer": "イザイ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "warlock-capriol-suite",
+   "edition": "old-site",
+   "title": "カプリオール組曲",
+   "composer": "ウォーロック",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "elgar-cello-concerto",
+   "edition": "old-site",
+   "title": "チェロ協奏曲 ホ短調",
+   "composer": "エルガー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "elgar-serenade-for-strings",
+   "edition": "old-site",
+   "title": "弦楽セレナーデ ホ短調",
+   "composer": "エルガー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "elgar-salut-damour",
+   "edition": "old-site",
+   "title": "愛の挨拶",
+   "composer": "エルガー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "elgar-chanson-de-matin",
+   "edition": "old-site",
+   "title": "朝の歌",
+   "composer": "エルガー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "kayser-36-etudes",
+   "edition": "old-site",
+   "title": "36の練習曲（第1〜3巻）",
+   "composer": "カイザー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "kreutzer-42-etudes",
+   "edition": "old-site",
+   "title": "42の練習曲（奇想曲）",
+   "composer": "クロイツェル",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: bote"
+   ]
+  },
+  {
+   "work": "gounod-ave-maria",
+   "edition": "old-site",
+   "title": "アヴェ・マリア（バッハの前奏曲による）",
+   "composer": "グノー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "glazunov-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 イ短調",
+   "composer": "グラズノフ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "grieg-holberg-suite",
+   "edition": "old-site",
+   "title": "組曲《ホルベアの時代から》（ホルベルク組曲）",
+   "composer": "グリーグ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: eulenburg"
+   ]
+  },
+  {
+   "work": "gade-novelletten-op53",
+   "edition": "imslp-721612",
+   "title": "ノヴェレッテ（弦楽合奏のための）第1番 Op.53",
+   "composer": "ゲーゼ",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "gade-novelletten-op58",
+   "edition": "imslp-721643",
+   "title": "ノヴェレッテ（弦楽合奏のための）第2番 ホ長調 Op.58",
+   "composer": "ゲーゼ",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "corelli-la-folia",
+   "edition": "old-site",
+   "title": "ラ・フォリア",
+   "composer": "コレッリ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "corelli-christmas-concerto",
+   "edition": "old-site",
+   "title": "合奏協奏曲 ト短調《クリスマス協奏曲》",
+   "composer": "コレッリ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "goltermann-cello-concertos",
+   "edition": "old-site",
+   "title": "チェロ協奏曲（第1〜6番）",
+   "composer": "ゴルターマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "sarasate-carmen-fantasy",
+   "edition": "old-site",
+   "title": "カルメン幻想曲",
+   "composer": "サラサーテ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "sarasate-zapateado",
+   "edition": "old-site",
+   "title": "サパテアード",
+   "composer": "サラサーテ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "sarasate-zigeunerweisen",
+   "edition": "old-site",
+   "title": "ツィゴイネルワイゼン",
+   "composer": "サラサーテ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "sarasate-introduction-and-tarantella",
+   "edition": "old-site",
+   "title": "序奏とタランテラ",
+   "composer": "サラサーテ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "saint-saens-havanaise",
+   "edition": "old-site",
+   "title": "ハバネラ",
+   "composer": "サン＝サーンス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "saint-saens-violin-concerto-3",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第3番 ロ短調",
+   "composer": "サン＝サーンス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: durand"
+   ]
+  },
+  {
+   "work": "saint-saens-introduction-and-rondo-capriccioso",
+   "edition": "old-site",
+   "title": "序奏とロンド・カプリチオーソ",
+   "composer": "サン＝サーンス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "seitz-student-concerto-2",
+   "edition": "old-site",
+   "title": "生徒のための協奏曲第2番 ト長調",
+   "composer": "ザイツ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "seitz-student-concerto-5",
+   "edition": "old-site",
+   "title": "生徒のための協奏曲第5番 ニ長調",
+   "composer": "ザイツ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "schradieck-school-of-violin-technics",
+   "edition": "old-site",
+   "title": "ヴァイオリン技巧の基礎（第1〜3巻）",
+   "composer": "シュラディーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "schubert-arpeggione-sonata-cello",
+   "edition": "old-site",
+   "title": "アルペジオーネ・ソナタ イ短調（チェロ版）",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "schubert-arpeggione-sonata-viola",
+   "edition": "old-site",
+   "title": "アルペジオーネ・ソナタ イ短調（ヴィオラ版）",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "schubert-ave-maria",
+   "edition": "old-site",
+   "title": "アヴェ・マリア",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "schubert-piano-trio-2",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第2番 変ホ長調",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "schubert-string-trio-d581",
+   "edition": "old-site",
+   "title": "弦楽三重奏曲 変ロ長調",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "schubert-string-trio-d471",
+   "edition": "old-site",
+   "title": "弦楽三重奏曲 変ロ長調（単一楽章）",
+   "composer": "シューベルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "schumann-three-romances",
+   "edition": "old-site",
+   "title": "3つのロマンス",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: simrock"
+   ]
+  },
+  {
+   "work": "schumann-marchenbilder",
+   "edition": "old-site",
+   "title": "おとぎの絵本",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "schumann-cello-concerto",
+   "edition": "old-site",
+   "title": "チェロ協奏曲 イ短調",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "schumann-piano-trio-1",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番 ニ短調",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "schumann-piano-trio-2",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第2番 ヘ長調",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "schumann-piano-trio-3",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第3番 ト短調",
+   "composer": "シューマン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "chopin-scherzo-1",
+   "edition": "old-site",
+   "title": "スケルツォ第1番 ロ短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schirmer"
+   ]
+  },
+  {
+   "work": "chopin-scherzo-2",
+   "edition": "old-site",
+   "title": "スケルツォ第2番 変ロ短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schirmer"
+   ]
+  },
+  {
+   "work": "chopin-scherzo-3",
+   "edition": "old-site",
+   "title": "スケルツォ第3番 嬰ハ短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schirmer"
+   ]
+  },
+  {
+   "work": "chopin-scherzo-4",
+   "edition": "old-site",
+   "title": "スケルツォ第4番 ホ長調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schirmer"
+   ]
+  },
+  {
+   "work": "chopin-ballade-1",
+   "edition": "old-site",
+   "title": "バラード第1番 ト短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "chopin-ballade-2",
+   "edition": "old-site",
+   "title": "バラード第2番 ヘ長調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "chopin-ballade-3",
+   "edition": "old-site",
+   "title": "バラード第3番 変イ長調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "chopin-ballade-4",
+   "edition": "old-site",
+   "title": "バラード第4番 ヘ短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "chopin-piano-trio",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲 ト短調",
+   "composer": "ショパン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "sevcik-violin-studies",
+   "edition": "old-site",
+   "title": "ヴァイオリン技巧の教本 Op.1（第1〜4巻）・Op.2・Op.3",
+   "composer": "セヴシック",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schirmer"
+   ]
+  },
+  {
+   "work": "tchaikovsky-piano-trio",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲 イ短調《偉大な芸術家の思い出に》",
+   "composer": "チャイコフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: jurgenson"
+   ]
+  },
+  {
+   "work": "tchaikovsky-rococo-variations",
+   "edition": "old-site",
+   "title": "ロココの主題による変奏曲",
+   "composer": "チャイコフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "tchaikovsky-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 ニ長調",
+   "composer": "チャイコフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "tchaikovsky-serenade-for-strings",
+   "edition": "old-site",
+   "title": "弦楽セレナーデ ハ長調",
+   "composer": "チャイコフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "tchaikovsky-meditation-op42-1",
+   "edition": "old-site",
+   "title": "懐かしい土地の思い出 第1曲「瞑想曲」",
+   "composer": "チャイコフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "dont-24-etudes",
+   "edition": "old-site",
+   "title": "24の練習曲と奇想曲",
+   "composer": "ドント",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "dvorak-four-romantic-pieces",
+   "edition": "old-site",
+   "title": "4つのロマンティックな小品",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "dvorak-slavonic-dance-op46-2",
+   "edition": "old-site",
+   "title": "スラヴ舞曲 ホ短調 Op.46-2",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "dvorak-slavonic-dance-op72-2",
+   "edition": "old-site",
+   "title": "スラヴ舞曲 ホ短調 Op.72-2",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "dvorak-cello-concerto",
+   "edition": "old-site",
+   "title": "チェロ協奏曲 ロ短調",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "dvorak-humoresque",
+   "edition": "old-site",
+   "title": "ユーモレスク 変ト長調",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: simrock"
+   ]
+  },
+  {
+   "work": "dvorak-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 イ短調",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: simrock"
+   ]
+  },
+  {
+   "work": "dvorak-serenade-for-strings",
+   "edition": "old-site",
+   "title": "弦楽セレナーデ ホ長調",
+   "composer": "ドヴォルザーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "haydn-cello-concerto-c-popper",
+   "edition": "old-site",
+   "title": "チェロ協奏曲 ハ長調（ポッパー編）",
+   "composer": "ハイドン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "haydn-cello-concerto-1",
+   "edition": "old-site",
+   "title": "チェロ協奏曲第1番 ハ長調",
+   "composer": "ハイドン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op55-1",
+   "edition": "imslp-454408",
+   "title": "弦楽四重奏曲 イ長調 Op.55 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op74-3",
+   "edition": "imslp-454829",
+   "title": "弦楽四重奏曲 ト短調 Op.74 No.3《騎士》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-5",
+   "edition": "imslp-455480",
+   "title": "弦楽四重奏曲 ト長調 Op.33 No.5",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op54-1",
+   "edition": "imslp-479303",
+   "title": "弦楽四重奏曲 ト長調 Op.54 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op54-1",
+   "edition": "imslp-479384",
+   "title": "弦楽四重奏曲 ト長調 Op.54 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op64-4",
+   "edition": "imslp-455174",
+   "title": "弦楽四重奏曲 ト長調 Op.64 No.4",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-1",
+   "edition": "imslp-479288",
+   "title": "弦楽四重奏曲 ト長調 Op.76 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-1",
+   "edition": "imslp-479320",
+   "title": "弦楽四重奏曲 ト長調 Op.76 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op77-1",
+   "edition": "imslp-141908",
+   "title": "弦楽四重奏曲 ト長調 Op.77 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op103",
+   "edition": "imslp-459930",
+   "title": "弦楽四重奏曲 ニ短調 Op.103《未完》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op42",
+   "edition": "imslp-1069108",
+   "title": "弦楽四重奏曲 ニ短調 Op.42",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-2",
+   "edition": "imslp-479291",
+   "title": "弦楽四重奏曲 ニ短調 Op.76 No.2《五度》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-2",
+   "edition": "imslp-479324",
+   "title": "弦楽四重奏曲 ニ短調 Op.76 No.2《五度》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-6",
+   "edition": "imslp-455710",
+   "title": "弦楽四重奏曲 ニ長調 Op.33 No.6",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op71-2",
+   "edition": "imslp-454595",
+   "title": "弦楽四重奏曲 ニ長調 Op.71 No.2",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-5",
+   "edition": "imslp-479294",
+   "title": "弦楽四重奏曲 ニ長調 Op.76 No.5",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-5",
+   "edition": "imslp-479337",
+   "title": "弦楽四重奏曲 ニ長調 Op.76 No.5",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-lark",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲 ニ長調《ひばり》",
+   "composer": "ハイドン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-3",
+   "edition": "imslp-479302",
+   "title": "弦楽四重奏曲 ハ長調 Op.33 No.3《鳥》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-3",
+   "edition": "imslp-479379",
+   "title": "弦楽四重奏曲 ハ長調 Op.33 No.3《鳥》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op50-2",
+   "edition": "imslp-455252",
+   "title": "弦楽四重奏曲 ハ長調 Op.50 No.2",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op54-2",
+   "edition": "imslp-455203",
+   "title": "弦楽四重奏曲 ハ長調 Op.54 No.2",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op64-1",
+   "edition": "imslp-455090",
+   "title": "弦楽四重奏曲 ハ長調 Op.64 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op50-5",
+   "edition": "imslp-455264",
+   "title": "弦楽四重奏曲 ヘ長調 Op.50 No.5《夢》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op77-2",
+   "edition": "imslp-455062",
+   "title": "弦楽四重奏曲 ヘ長調 Op.77 No.2",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-1",
+   "edition": "imslp-455456",
+   "title": "弦楽四重奏曲 ロ短調 Op.33 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op64-2",
+   "edition": "imslp-455178",
+   "title": "弦楽四重奏曲 ロ短調 Op.64 No.2",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-2",
+   "edition": "imslp-479301",
+   "title": "弦楽四重奏曲 変ホ長調 Op.33 No.2《冗談》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-2",
+   "edition": "imslp-479375",
+   "title": "弦楽四重奏曲 変ホ長調 Op.33 No.2《冗談》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op50-3",
+   "edition": "imslp-455256",
+   "title": "弦楽四重奏曲 変ホ長調 Op.50 No.3",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op64-6",
+   "edition": "imslp-455082",
+   "title": "弦楽四重奏曲 変ホ長調 Op.64 No.6",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op71-3",
+   "edition": "imslp-454611",
+   "title": "弦楽四重奏曲 変ホ長調 Op.71 No.3",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op33-4",
+   "edition": "imslp-455472",
+   "title": "弦楽四重奏曲 変ロ長調 Op.33 No.4",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op50-1",
+   "edition": "imslp-455248",
+   "title": "弦楽四重奏曲 変ロ長調 Op.50 No.1",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op55-3",
+   "edition": "imslp-454556",
+   "title": "弦楽四重奏曲 変ロ長調 Op.55 No.3",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op64-3",
+   "edition": "imslp-38264",
+   "title": "弦楽四重奏曲 変ロ長調 Op.64 No.3",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-4",
+   "edition": "imslp-479293",
+   "title": "弦楽四重奏曲 変ロ長調 Op.76 No.4《日の出》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op76-4",
+   "edition": "imslp-479333",
+   "title": "弦楽四重奏曲 変ロ長調 Op.76 No.4《日の出》",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op50-4",
+   "edition": "imslp-455260",
+   "title": "弦楽四重奏曲 嬰ヘ短調 Op.50 No.4",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op1-4-6",
+   "edition": "imslp-1069096",
+   "title": "弦楽四重奏曲集 Op.1（第4〜6番）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "halvorsen-passacaglia",
+   "edition": "old-site",
+   "title": "パッサカリア（ヘンデルの主題による）",
+   "composer": "ハルヴォルセン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "bartok-violin-concerto-2",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第2番",
+   "composer": "バルトーク",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "paganini-24-caprices",
+   "edition": "old-site",
+   "title": "24のカプリース",
+   "composer": "パガニーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "paganini-cantabile",
+   "edition": "old-site",
+   "title": "カンタービレ ニ長調",
+   "composer": "パガニーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: universal"
+   ]
+  },
+  {
+   "work": "paganini-kreisler-la-campanella",
+   "edition": "old-site",
+   "title": "ラ・カンパネッラ（クライスラー編）",
+   "composer": "パガニーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "paganini-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 ニ長調",
+   "composer": "パガニーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "paganini-carnival-of-venice",
+   "edition": "old-site",
+   "title": "ヴェネツィアの謝肉祭",
+   "composer": "パガニーニ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "bizet-arlesienne-adagietto",
+   "edition": "old-site",
+   "title": "《アルルの女》第1組曲より アダージェット",
+   "composer": "ビゼー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "volkmann-serenade-3",
+   "edition": "imslp-794406",
+   "title": "チェロと弦楽合奏のためのセレナード第3番 ニ短調",
+   "composer": "フォルクマン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "volkmann-serenade-1",
+   "edition": "imslp-794398",
+   "title": "弦楽合奏のためのセレナード第1番 ハ長調",
+   "composer": "フォルクマン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "volkmann-serenade-2",
+   "edition": "imslp-794392",
+   "title": "弦楽合奏のためのセレナード第2番 ヘ長調",
+   "composer": "フォルクマン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "faure-elegie",
+   "edition": "old-site",
+   "title": "エレジー",
+   "composer": "フォーレ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "faure-sicilienne",
+   "edition": "old-site",
+   "title": "シシリエンヌ",
+   "composer": "フォーレ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "faure-cello-sonatas",
+   "edition": "old-site",
+   "title": "チェロ・ソナタ第1番・第2番",
+   "composer": "フォーレ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: durand"
+   ]
+  },
+  {
+   "work": "faure-piano-trio",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲 ニ短調",
+   "composer": "フォーレ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: durand"
+   ]
+  },
+  {
+   "work": "faure-piano-quartet-1",
+   "edition": "old-site",
+   "title": "ピアノ四重奏曲第1番 ハ短調",
+   "composer": "フォーレ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-fae-sonata",
+   "edition": "old-site",
+   "title": "F.A.E.ソナタ（ディートリヒ、シューマン、ブラームス）",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-piano-trio-1",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番 ロ長調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "brahms-piano-trio-2",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第2番 ハ長調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "brahms-piano-trio-3",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第3番 ハ短調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "brahms-piano-quartet-1",
+   "edition": "old-site",
+   "title": "ピアノ四重奏曲第1番 ト短調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "brahms-piano-quartet-3",
+   "edition": "old-site",
+   "title": "ピアノ四重奏曲第3番 ハ短調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "brahms-violin-sonata-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第1番 ト長調《雨の歌》",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-violin-sonata-3",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第3番 ニ短調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-violin-sonatas",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ（第1〜3番）",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 ニ長調",
+   "composer": "ブラームス",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "brahms-string-quartet-1",
+   "edition": "imslp-478622",
+   "title": "弦楽四重奏曲第1番 ハ短調",
+   "composer": "ブラームス",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "brahms-string-quartet-2",
+   "edition": "imslp-248965",
+   "title": "弦楽四重奏曲第2番 イ短調",
+   "composer": "ブラームス",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "brahms-string-quartet-3",
+   "edition": "imslp-94385",
+   "title": "弦楽四重奏曲第3番 変ロ長調",
+   "composer": "ブラームス",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "bruch-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 ト短調",
+   "composer": "ブルッフ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "prokofiev-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 ニ長調",
+   "composer": "プロコフィエフ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beriot-violin-concerto-9",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第9番 イ短調",
+   "composer": "ベリオ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-1",
+   "edition": "imslp-52411",
+   "title": "チェロ・ソナタ第1番 ヘ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-1",
+   "edition": "imslp-57995",
+   "title": "チェロ・ソナタ第1番 ヘ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-2",
+   "edition": "imslp-52412",
+   "title": "チェロ・ソナタ第2番 ト短調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-2",
+   "edition": "imslp-58115",
+   "title": "チェロ・ソナタ第2番 ト短調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-3",
+   "edition": "imslp-52413",
+   "title": "チェロ・ソナタ第3番 イ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-4",
+   "edition": "imslp-52414",
+   "title": "チェロ・ソナタ第4番 ハ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-cello-sonata-5",
+   "edition": "imslp-51978",
+   "title": "チェロ・ソナタ第5番 ニ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-piano-trio-1",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番 変ホ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-romance-2",
+   "edition": "old-site",
+   "title": "ロマンス第2番 ヘ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: simrock"
+   ]
+  },
+  {
+   "work": "beethoven-duo-violin-cello",
+   "edition": "old-site",
+   "title": "ヴァイオリンとチェロのための二重奏曲",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-10",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第10番 ト長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第1番 ニ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-2",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第2番 イ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-3",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第3番 変ホ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-4",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第4番 イ短調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-5",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第5番 ヘ長調《春》",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-6",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第6番 イ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-7",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第7番 ハ短調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-8",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第8番 ト長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-violin-sonata-9",
+   "edition": "old-site",
+   "title": "ヴァイオリン・ソナタ第9番 イ長調《クロイツェル》",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: bote"
+   ]
+  },
+  {
+   "work": "beethoven-serenade-op8",
+   "edition": "old-site",
+   "title": "弦楽三重奏のためのセレナード ニ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "beethoven-string-trio-op3",
+   "edition": "old-site",
+   "title": "弦楽三重奏曲 変ホ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-10",
+   "edition": "imslp-4764",
+   "title": "弦楽四重奏曲第10番 変ホ長調《ハープ》",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-11",
+   "edition": "imslp-973811",
+   "title": "弦楽四重奏曲第11番 ヘ短調《セリオーソ》",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-11",
+   "edition": "imslp-880951",
+   "title": "弦楽四重奏曲第11番 ヘ短調《セリオーソ》",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-12",
+   "edition": "imslp-973812",
+   "title": "弦楽四重奏曲第12番 変ホ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-13",
+   "edition": "imslp-973813",
+   "title": "弦楽四重奏曲第13番 変ロ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-15",
+   "edition": "imslp-973815",
+   "title": "弦楽四重奏曲第15番 イ短調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-1",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第1番 ヘ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-2",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第2番 ト長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-3",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第3番 ニ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-4",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第4番 ハ短調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-5",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第5番 イ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-6",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第6番 変ロ長調",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-7",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第7番 ヘ長調《ラズモフスキー第1番》",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-8",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第8番 ホ短調《ラズモフスキー第2番》",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-9",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第9番 ハ長調《ラズモフスキー第3番》",
+   "composer": "ベートーヴェン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "borodin-string-quartet-2",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第2番 ニ長調",
+   "composer": "ボロディン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "popper-cello-concertos",
+   "edition": "old-site",
+   "title": "チェロ協奏曲（第1・2・3・5番）",
+   "composer": "ポッパー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "massenet-meditation-thais",
+   "edition": "old-site",
+   "title": "タイスの瞑想曲",
+   "composer": "マスネ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mendelssohn-piano-trio-1",
+   "edition": "old-site",
+   "title": "ピアノ三重奏曲第1番 ニ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "mendelssohn-violin-concerto",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 ホ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-1",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第1番 変ホ長調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-2",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第2番 イ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-3",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第3番 ニ長調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-4",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第4番 ホ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-5",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第5番 変ホ長調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mendelssohn-string-quartet-6",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第6番 ヘ短調",
+   "composer": "メンデルスゾーン",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "monti-csardas",
+   "edition": "old-site",
+   "title": "チャールダーシュ",
+   "composer": "モンティ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "mozart-12-duos-k487",
+   "edition": "old-site",
+   "title": "12の二重奏曲（ヴァイオリンとヴィオラ版）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "mozart-violin-duos-op70",
+   "edition": "old-site",
+   "title": "2つのヴァイオリンのための二重奏曲 Op.70（第1〜3番）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "mozart-variations-k265",
+   "edition": "old-site",
+   "title": "「ああ、お母さん聞いて」による12の変奏曲（きらきら星変奏曲）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-oboe-concerto",
+   "edition": "old-site",
+   "title": "オーボエ協奏曲 ハ長調",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-clarinet-concerto",
+   "edition": "old-site",
+   "title": "クラリネット協奏曲 イ長調",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-eine-kleine-nachtmusik",
+   "edition": "old-site",
+   "title": "セレナード第13番 ト長調《アイネ・クライネ・ナハトムジーク》",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-divertimento-k136",
+   "edition": "old-site",
+   "title": "ディヴェルティメント ニ長調",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-divertimento-k563",
+   "edition": "old-site",
+   "title": "ディヴェルティメント 変ホ長調（弦楽三重奏）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-divertimento-k137",
+   "edition": "old-site",
+   "title": "ディヴェルティメント 変ロ長調",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "mozart-duos-violin-viola",
+   "edition": "old-site",
+   "title": "ヴァイオリンとヴィオラのための二重奏曲",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: costallat"
+   ]
+  },
+  {
+   "work": "mozart-rondo-k373",
+   "edition": "old-site",
+   "title": "ヴァイオリンと管弦楽のためのロンド ハ長調",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k305",
+   "edition": "imslp-63047",
+   "title": "ヴァイオリン・ソナタ イ長調 K.305",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k526",
+   "edition": "imslp-63117",
+   "title": "ヴァイオリン・ソナタ イ長調 K.526",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k27",
+   "edition": "imslp-62267",
+   "title": "ヴァイオリン・ソナタ ト長調 K.27",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k301",
+   "edition": "imslp-63022",
+   "title": "ヴァイオリン・ソナタ ト長調 K.301",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k379",
+   "edition": "imslp-63091",
+   "title": "ヴァイオリン・ソナタ ト長調 K.379",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k9",
+   "edition": "imslp-57716",
+   "title": "ヴァイオリン・ソナタ ト長調 K.9",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k29",
+   "edition": "imslp-62271",
+   "title": "ヴァイオリン・ソナタ ニ長調 K.29",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k306",
+   "edition": "imslp-63052",
+   "title": "ヴァイオリン・ソナタ ニ長調 K.306",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k7",
+   "edition": "imslp-57712",
+   "title": "ヴァイオリン・ソナタ ニ長調 K.7",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k28",
+   "edition": "imslp-62269",
+   "title": "ヴァイオリン・ソナタ ハ長調 K.28",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k296",
+   "edition": "imslp-63018",
+   "title": "ヴァイオリン・ソナタ ハ長調 K.296",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k303",
+   "edition": "imslp-63027",
+   "title": "ヴァイオリン・ソナタ ハ長調 K.303",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k6",
+   "edition": "imslp-57710",
+   "title": "ヴァイオリン・ソナタ ハ長調 K.6",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k30",
+   "edition": "imslp-62273",
+   "title": "ヴァイオリン・ソナタ ヘ長調 K.30",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k376",
+   "edition": "imslp-63056",
+   "title": "ヴァイオリン・ソナタ ヘ長調 K.376",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k377",
+   "edition": "imslp-63059",
+   "title": "ヴァイオリン・ソナタ ヘ長調 K.377",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k547",
+   "edition": "imslp-63119",
+   "title": "ヴァイオリン・ソナタ ヘ長調 K.547",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k304",
+   "edition": "imslp-63029",
+   "title": "ヴァイオリン・ソナタ ホ短調 K.304",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k26",
+   "edition": "imslp-62265",
+   "title": "ヴァイオリン・ソナタ 変ホ長調 K.26",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k302",
+   "edition": "imslp-63025",
+   "title": "ヴァイオリン・ソナタ 変ホ長調 K.302",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k380",
+   "edition": "imslp-63098",
+   "title": "ヴァイオリン・ソナタ 変ホ長調 K.380",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k481",
+   "edition": "imslp-63115",
+   "title": "ヴァイオリン・ソナタ 変ホ長調 K.481",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k31",
+   "edition": "imslp-62275",
+   "title": "ヴァイオリン・ソナタ 変ロ長調 K.31",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k378",
+   "edition": "imslp-63061",
+   "title": "ヴァイオリン・ソナタ 変ロ長調 K.378",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k454",
+   "edition": "imslp-63113",
+   "title": "ヴァイオリン・ソナタ 変ロ長調 K.454",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-sonata-k8",
+   "edition": "imslp-57714",
+   "title": "ヴァイオリン・ソナタ 変ロ長調 K.8",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-violin-concertos-3-5",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲（第3〜5番）",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: peters"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no10-k170",
+   "edition": "imslp-1842",
+   "title": "弦楽四重奏曲第10番 ハ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no11-k171",
+   "edition": "imslp-1846",
+   "title": "弦楽四重奏曲第11番 変ホ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no12-k172",
+   "edition": "imslp-1850",
+   "title": "弦楽四重奏曲第12番 変ロ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no13-k173",
+   "edition": "imslp-1854",
+   "title": "弦楽四重奏曲第13番 ニ短調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no14-k387",
+   "edition": "imslp-1858",
+   "title": "弦楽四重奏曲第14番 ト長調《春》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no15-k421",
+   "edition": "imslp-1862",
+   "title": "弦楽四重奏曲第15番 ニ短調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no16-k428",
+   "edition": "imslp-1866",
+   "title": "弦楽四重奏曲第16番 変ホ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no17-k458",
+   "edition": "imslp-1870",
+   "title": "弦楽四重奏曲第17番 変ロ長調《狩》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no18-k464",
+   "edition": "imslp-1874",
+   "title": "弦楽四重奏曲第18番 イ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-dissonance",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲第19番 ハ長調《不協和音》",
+   "composer": "モーツァルト",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no1-k80",
+   "edition": "imslp-1781",
+   "title": "弦楽四重奏曲第1番 ト長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no1-k80",
+   "edition": "imslp-39780",
+   "title": "弦楽四重奏曲第1番 ト長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no20-k499",
+   "edition": "imslp-1882",
+   "title": "弦楽四重奏曲第20番 ニ長調《ホフマイスター》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no21-k575",
+   "edition": "imslp-1886",
+   "title": "弦楽四重奏曲第21番 ニ長調《プロイセン王第1番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no22-k589",
+   "edition": "imslp-1890",
+   "title": "弦楽四重奏曲第22番 変ロ長調《プロイセン王第2番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no23-k590",
+   "edition": "imslp-1894",
+   "title": "弦楽四重奏曲第23番 ヘ長調《プロイセン王第3番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no2-k155",
+   "edition": "imslp-181174",
+   "title": "弦楽四重奏曲第2番 ニ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no4-k157",
+   "edition": "imslp-1818",
+   "title": "弦楽四重奏曲第4番 ハ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no5-k158",
+   "edition": "imslp-1822",
+   "title": "弦楽四重奏曲第5番 ヘ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no6-k159",
+   "edition": "imslp-1826",
+   "title": "弦楽四重奏曲第6番 変ロ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no7-k160",
+   "edition": "imslp-1830",
+   "title": "弦楽四重奏曲第7番 変ホ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no8-k168",
+   "edition": "imslp-1834",
+   "title": "弦楽四重奏曲第8番 ヘ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no9-k169",
+   "edition": "imslp-1838",
+   "title": "弦楽四重奏曲第9番 イ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "IMSLP 由来だが出版年の記録がない（IMSLP のファイルページで確認）"
+   ]
+  },
+  {
+   "work": "rachmaninoff-vocalise",
+   "edition": "old-site",
+   "title": "ヴォカリーズ",
+   "composer": "ラフマニノフ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "lalo-symphonie-espagnole",
+   "edition": "old-site",
+   "title": "スペイン交響曲",
+   "composer": "ラロ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "ravel-string-quartet",
+   "edition": "old-site",
+   "title": "弦楽四重奏曲 ヘ長調",
+   "composer": "ラヴェル",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "leclair-sonatas-two-violins-op12",
+   "edition": "old-site",
+   "title": "2つのヴァイオリンのためのソナタ Op.12（第1・3・5番）",
+   "composer": "ルクレール",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schott"
+   ]
+  },
+  {
+   "work": "leclair-sonatas-two-violins-op3",
+   "edition": "old-site",
+   "title": "2つのヴァイオリンのためのソナタ Op.3（全6曲）",
+   "composer": "ルクレール",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "roussel-string-trio",
+   "edition": "old-site",
+   "title": "弦楽三重奏曲",
+   "composer": "ルーセル",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: durand"
+   ]
+  },
+  {
+   "work": "respighi-ancient-airs-and-dances",
+   "edition": "old-site",
+   "title": "リュートのための古風な舞曲とアリア",
+   "composer": "レスピーギ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "rode-24-caprices",
+   "edition": "old-site",
+   "title": "24のカプリス",
+   "composer": "ローデ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "wieniawski-scherzo-tarantelle",
+   "edition": "old-site",
+   "title": "スケルツォ・タランテラ",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "wieniawski-violin-concerto-1",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第1番 嬰ヘ短調",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "wieniawski-violin-concerto-2",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第2番 ニ短調",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "wieniawski-legende",
+   "edition": "old-site",
+   "title": "伝説曲（レジェンド）",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "wieniawski-polonaise-1",
+   "edition": "old-site",
+   "title": "華麗なるポロネーズ第1番 ニ長調",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: litolff"
+   ]
+  },
+  {
+   "work": "wieniawski-polonaise-2",
+   "edition": "old-site",
+   "title": "華麗なるポロネーズ第2番 イ長調",
+   "composer": "ヴィエニアフスキー",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "viotti-violin-concerto-22",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲第22番 イ短調",
+   "composer": "ヴィオッティ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "vitali-chaconne",
+   "edition": "old-site",
+   "title": "シャコンヌ ト短調",
+   "composer": "ヴィターリ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: breitkopf"
+   ]
+  },
+  {
+   "work": "vivaldi-concerto-two-violins-rv522",
+   "edition": "old-site",
+   "title": "2つのヴァイオリンのための協奏曲 イ短調",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "vivaldi-violin-concerto-rv356",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 イ短調",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "20 世紀の校訂版・全集版の可能性（編者・校訂者の寄与を確認）"
+   ]
+  },
+  {
+   "work": "vivaldi-violin-concerto-g-minor",
+   "edition": "old-site",
+   "title": "ヴァイオリン協奏曲 ト短調",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない。推定の出版社: schott"
+   ]
+  },
+  {
+   "work": "vivaldi-four-seasons-winter",
+   "edition": "old-site",
+   "title": "協奏曲集《四季》より「冬」",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "vivaldi-four-seasons-summer",
+   "edition": "old-site",
+   "title": "協奏曲集《四季》より「夏」",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "vivaldi-four-seasons-spring",
+   "edition": "old-site",
+   "title": "協奏曲集《四季》より「春」",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "vivaldi-four-seasons-autumn",
+   "edition": "old-site",
+   "title": "協奏曲集《四季》より「秋」",
+   "composer": "ヴィヴァルディ",
+   "source": "other",
+   "status": "pending",
+   "level": "要確認",
+   "reasons": [
+    "旧サイトから移した版で、元の出典（IMSLP のファイル番号など）が記録されていない"
+   ]
+  },
+  {
+   "work": "haydn-string-quartet-op20-4",
+   "edition": "imslp-39679",
+   "title": "弦楽四重奏曲 ニ長調",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1895"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op17",
+   "edition": "imslp-105714",
+   "title": "弦楽四重奏曲集 Op.17（全6曲）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1870"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op1-1-3",
+   "edition": "imslp-1069092",
+   "title": "弦楽四重奏曲集 Op.1（第1〜3番）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1890"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op20",
+   "edition": "imslp-105765",
+   "title": "弦楽四重奏曲集 Op.20（全6曲）「太陽四重奏曲」",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1870"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op2-1-3",
+   "edition": "imslp-1069100",
+   "title": "弦楽四重奏曲集 Op.2（第1〜3番）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1890"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op2-4-6",
+   "edition": "imslp-1069104",
+   "title": "弦楽四重奏曲集 Op.2（第4〜6番）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1890"
+   ]
+  },
+  {
+   "work": "haydn-string-quartets-op9",
+   "edition": "imslp-106760",
+   "title": "弦楽四重奏曲集 Op.9（全6曲）",
+   "composer": "ハイドン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP の表示が Public Domain、出版 1870"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-10",
+   "edition": "imslp-182354",
+   "title": "弦楽四重奏曲第10番 変ホ長調《ハープ》",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-12",
+   "edition": "imslp-182350",
+   "title": "弦楽四重奏曲第12番 変ホ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-13",
+   "edition": "imslp-182309",
+   "title": "弦楽四重奏曲第13番 変ロ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-14",
+   "edition": "imslp-182346",
+   "title": "弦楽四重奏曲第14番 嬰ハ短調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-15",
+   "edition": "imslp-182305",
+   "title": "弦楽四重奏曲第15番 イ短調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "beethoven-string-quartet-16",
+   "edition": "imslp-182232",
+   "title": "弦楽四重奏曲第16番 ヘ長調",
+   "composer": "ベートーヴェン",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1860"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no10-k170",
+   "edition": "imslp-64132",
+   "title": "弦楽四重奏曲第10番 ハ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no11-k171",
+   "edition": "imslp-64133",
+   "title": "弦楽四重奏曲第11番 変ホ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no12-k172",
+   "edition": "imslp-64134",
+   "title": "弦楽四重奏曲第12番 変ロ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no13-k173",
+   "edition": "imslp-64135",
+   "title": "弦楽四重奏曲第13番 ニ短調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no14-k387",
+   "edition": "imslp-64136",
+   "title": "弦楽四重奏曲第14番 ト長調《春》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no15-k421",
+   "edition": "imslp-64137",
+   "title": "弦楽四重奏曲第15番 ニ短調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no16-k428",
+   "edition": "imslp-64138",
+   "title": "弦楽四重奏曲第16番 変ホ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no17-k458",
+   "edition": "imslp-64140",
+   "title": "弦楽四重奏曲第17番 変ロ長調《狩》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no18-k464",
+   "edition": "imslp-64141",
+   "title": "弦楽四重奏曲第18番 イ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no20-k499",
+   "edition": "imslp-64144",
+   "title": "弦楽四重奏曲第20番 ニ長調《ホフマイスター》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no21-k575",
+   "edition": "imslp-64145",
+   "title": "弦楽四重奏曲第21番 ニ長調《プロイセン王第1番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no22-k589",
+   "edition": "imslp-64148",
+   "title": "弦楽四重奏曲第22番 変ロ長調《プロイセン王第2番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no23-k590",
+   "edition": "imslp-64149",
+   "title": "弦楽四重奏曲第23番 ヘ長調《プロイセン王第3番》",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no2-k155",
+   "edition": "imslp-64042",
+   "title": "弦楽四重奏曲第2番 ニ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no8-k168",
+   "edition": "imslp-64129",
+   "title": "弦楽四重奏曲第8番 ヘ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  },
+  {
+   "work": "mozart-string-quartet-no9-k169",
+   "edition": "imslp-64131",
+   "title": "弦楽四重奏曲第9番 イ長調",
+   "composer": "モーツァルト",
+   "source": "imslp",
+   "status": "pending",
+   "level": "公有の可能性が高い",
+   "reasons": [
+    "IMSLP 由来・出版 1882"
+   ]
+  }
+ ]
+}
