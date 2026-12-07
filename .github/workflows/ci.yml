@@ -47,7 +47,7 @@ jobs:
           test -f out/index.html || { echo "missing: out/index.html"; exit 1; }
           test -f out/.htaccess || { echo "missing: out/.htaccess"; exit 1; }
           for lang in ja en; do
-            for p in "" scores composers teachers teachers/profile bowing lessons recording performance community profile about contact apply legal/privacy; do
+            for p in "" scores composers teachers teachers/profile tools/tuner bowing lessons recording performance community profile about contact apply legal/privacy; do
               f="out/$lang/${p:+$p/}index.html"
               test -f "$f" || { echo "missing: $f"; exit 1; }
             done

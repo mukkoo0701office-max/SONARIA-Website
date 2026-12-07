@@ -156,7 +156,7 @@ export type Dictionary = {
     newest: { heading: string; lead: string; more: string };
     music: { heading: string; lead: string };
     web: { heading: string; lead: string };
-    openItems: Record<"scores" | "teachers" | "composers", { title: string; body: string }>;
+    openItems: Record<"scores" | "teachers" | "composers" | "tuner", { title: string; body: string }>;
     webItems: Record<"templates" | "consult" | "dx", { title: string; body: string }>;
   };
   servicesPickup: {
@@ -762,6 +762,28 @@ export type Dictionary = {
       bannerLead: string;
       bannerCta: string;
       bannerKeyword: (composer: string) => string; // バナーの検索語
+    };
+  };
+  // 無料のツール（2026-12-07: チューナー・メトロノーム）
+  tools: {
+    tuner: {
+      pageTitle: string;
+      lead: string;
+      tunerHeading: string;
+      tunerHelp: string;
+      pitchLabel: string;
+      referenceLabel: string;
+      playTone: string;
+      metronomeHeading: string;
+      bpmLabel: string;
+      slower: string;
+      faster: string;
+      playClick: string;
+      stop: string;
+      unsupported: string;
+      failed: string;
+      notesHeading: string;
+      notes: string[];
     };
   };
 };

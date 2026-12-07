@@ -3,6 +3,7 @@ import { businessLocales, businessPaths } from "@/data/business";
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths, type PageKey } from "@/data/site";
+import { toolPaths } from "@/data/tools";
 import { alternateLanguages, locales, type Locale } from "@/lib/i18n";
 import { absoluteUrl, isIndexable } from "@/lib/seo";
 
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (publishedComposers.length > 0) add(libraryPaths.composers, locales);
   for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c));
   for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id));
+  for (const path of Object.values(toolPaths)) add(path, locales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return entries;

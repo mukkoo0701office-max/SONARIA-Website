@@ -6,7 +6,7 @@ import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
 import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
 import { composerLocales, composerOf, newestWorks, publishedComposers, suggestComposerList, workLocales, workSummaries, worksByComposer } from "@/data/scores/catalog";
-import { pickupTeachersImage, siteImages } from "@/data/images";
+import { pageBanners, pickupTeachersImage, siteImages } from "@/data/images";
 import { navItemHref } from "@/data/navigation";
 import { services } from "@/data/services";
 import { pagePaths } from "@/data/site";
@@ -48,6 +48,7 @@ export default async function HomePage({ params }: Props) {
     { key: "scores", href: navItemHref("scores", locale), ...p.openItems.scores, image: siteImages.scores },
     { key: "teachers", href: navItemHref("teachers", locale), ...p.openItems.teachers, image: pickupTeachersImage },
     { key: "composers", href: navItemHref("composers", locale), ...p.openItems.composers, image: siteImages.profile },
+    { key: "tuner", href: navItemHref("tuner", locale), ...p.openItems.tuner, image: pageBanners.tuner },
   ];
   // 音楽サービス（管理人の有料サービス。Web 事業は Web・AI の列へ）
   const musicItems: PickupItem[] = services
