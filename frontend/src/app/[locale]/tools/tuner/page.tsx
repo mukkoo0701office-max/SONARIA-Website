@@ -36,7 +36,7 @@ export default async function TunerPage({ params }: Props) {
           <TunerMetronome copy={t} />
         </div>
         <div className="mt-12 border-t border-navy/10 pt-2">
-          <AdSenseSlot unit="tools-tuner-bottom" t={getDictionary(locale as Locale).adsense} />
+          <AdSenseSlot unit="tools-tuner-bottom" t={getDictionary(locale as Locale).scores.adsense} />
         </div>
       </div>
     </div>
