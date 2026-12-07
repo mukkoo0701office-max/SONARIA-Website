@@ -2,6 +2,7 @@
 // 使い方: node scripts/screenshots.mjs <baseURL> <出力先ディレクトリ>
 import { chromium, devices } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
+import catalog from "../src/data/scores/catalog.json" with { type: "json" };
 
 const [base, outDir] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
@@ -764,6 +765,80 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-en-apply-recording`);
 
   check(`${vpName}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  });
+
+  // 2026-12-08: 楽譜リスト（作品ページで追加 → リンクを作る → 受け取った側で開く → メトロノームがそのテンポ・基準ピッチで開く）
+  await section("score-list", async () => {
+    const work = catalog.works[0].id;
+    await page.goto(`${base}/ja/list/`, { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.removeItem("sonaria-share-list"));
+    await page.goto(`${base}/ja/scores/${work}/`, { waitUntil: "networkidle" });
+    const add = page.getByRole("button", { name: "リストに追加" }).first();
+    await add.scrollIntoViewIfNeeded();
+    await add.click();
+    check(`${vpName}: add to list toggles`, (await page.getByRole("button", { name: "追加済み" }).first().getAttribute("aria-pressed")) === "true");
+    await page.getByRole("link", { name: "楽譜リストを見る" }).first().click();
+    await page.waitForURL(/\/list\/$/);
+    await page.waitForTimeout(500);
+    check(`${vpName}: list shows the added part`, (await page.getByText("1 件", { exact: true }).count()) === 1);
+    await page.getByLabel("担当（任意）").first().fill("1st テスト");
+    await page.getByLabel("テンポ（任意）").fill("80");
+    await page.getByLabel("基準ピッチ").selectOption("440");
+    await page.waitForTimeout(200);
+    const lineHref = (await page.locator('section[aria-labelledby="list-send"] a[href*="line.me"]').getAttribute("href")) ?? "";
+    const shared = decodeURIComponent(lineHref.replace(/^.*[?&]url=/, ""));
+    check(`${vpName}: share link carries items, tempo and pitch`, /[?&]i=/.test(shared) && /bpm=80/.test(shared) && /ref=440/.test(shared), shared);
+    await shot(page, `${vpName}-ja-list-edit`);
+    await page.goto(shared.replace(/^https?:\/\/[^/]+(\/SONARIA-Website)?/, base), { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    check(`${vpName}: shared list opens read-only`, (await page.getByRole("heading", { name: "共有された楽譜リスト" }).count()) === 1 && (await page.getByText("1st テスト").count()) >= 1);
+    check(`${vpName}: shared list has a download`, (await page.getByRole("link", { name: "PDF をダウンロード" }).count()) === 1);
+    await shot(page, `${vpName}-ja-list-shared`);
+    await page.getByRole("link", { name: /メトロノームを開く/ }).click();
+    await page.waitForURL(/tools\/tuner\/\?/);
+    await page.waitForTimeout(300);
+    check(`${vpName}: metronome opens at the shared tempo`, (await page.locator('input[type="number"]').first().inputValue()) === "80");
+    check(`${vpName}: metronome opens at the shared pitch`, await page.getByRole("radio", { name: "440 Hz" }).isChecked());
+  });
+
+  // チューナー・メトロノーム: 片方を鳴らすともう片方は止まる（排他再生）
+  await section("tuner-metronome", async () => {
+    await page.goto(`${base}/ja/tools/tuner/`, { waitUntil: "networkidle" });
+    const plays = page.locator("button.group[aria-pressed]");
+    check(`${vpName}: tuner page has two play buttons`, (await plays.count()) === 2);
+    await plays.nth(1).click();
+    await page.waitForTimeout(300);
+    await plays.nth(0).click();
+    await page.waitForTimeout(300);
+    const states = [await plays.nth(0).getAttribute("aria-pressed"), await plays.nth(1).getAttribute("aria-pressed")];
+    check(`${vpName}: only one of tuner and metronome plays`, states.filter((v) => v === "true").length === 1, states.join(","));
+    await shot(page, `${vpName}-ja-tuner-playing`);
+    await plays.nth(0).click();
+  });
+
+  // ヘッダーのメニュー: どのまとまりを開いても箱の高さが同じ（2026-12-07 運営者の指示）
+  await section("header-panels", async () => {
+    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+    const tabs = page.locator('[id^="nav-tab-"]');
+    const heights = [];
+    for (let k = 0; k < (await tabs.count()); k++) {
+      const tab = tabs.nth(k);
+      if (!(await tab.isVisible())) continue;
+      await tab.click();
+      await page.waitForTimeout(150);
+      const panel = page.locator(`[id="${await tab.getAttribute("aria-controls")}"] ul`).first();
+      heights.push(Math.round((await panel.boundingBox())?.height ?? 0));
+      await tab.click();
+    }
+    check(`${vpName}: header panels have the same height`, heights.length > 0 && heights.every((h) => h === heights[0] && h > 0), heights.join(","));
+  });
+
+  // シェアボタン（全ページ。2026-12-07 運営者の指示）
+  await section("share-buttons", async () => {
+    for (const path of ["/ja/", "/ja/scores/", "/ja/about/", "/en/tools/tuner/"]) {
+      await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+      check(`${vpName}: share buttons on ${path}`, (await page.locator('button:has-text("X")').count()) >= 1 && (await page.locator('button:has-text("Facebook")').count()) === 1);
+    }
   });
   await context.close();
 }
