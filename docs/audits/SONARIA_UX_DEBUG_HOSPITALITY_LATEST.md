@@ -1,3 +1,25 @@
+# 最新監査サマリー（2026-12-08 08:19 JST）
+
+**新規の問題なし（今回確認した差分・コード範囲）。** 比較基準 `2cad66ce37bf51d5d36f5d22eae4bc3d957f77f3` からmainは5コミット・24ファイル変更で07:21監査と同じファイル一覧。比較基準 `c88e35a2cfe64c57120b1d23c0813cc8ed48978c` からmainは41コミット先行。比較APIはheadの完全SHAを返さないため同一コミットの厳密な証明は未実施。CLAUDE.md、法務監査、UI仕様、申込フォーム、音声ツール、共有、Supabase workflow/lessonを再確認。今回取得したblob: `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md` 67d26250、`supabase/functions/lesson/index.ts` f4caf37e、`frontend/src/components/orders/ServiceOrderForm.tsx` 19030362、`frontend/src/components/tools/TunerMetronome.tsx` 8ef1c290、`.github/workflows/supabase-deploy.yml` 369bea2b、`frontend/src/components/layout/ShareButtons.tsx` 86f00fb5、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` 78427af2。公開・プレビューの実操作、実機、ビルド/E2E、本番連携は未検証。以下の再現手順はテスト計画。
+
+## 重要度上位5件
+
+1. **RIGHTS-20261208-001｜最優先・継続**：333版の権利・公開状態。対象 `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md`、`docs/score-acquisition/rights-triage.md`。**確認済み**：前回監査の法務資料で333版pending、優先27版、旧サイト由来147版の出典不明が記録。**未確認**：個々のPDFの権利と実公開。**再現計画**：優先27版の出典、版、出版年、公開URL、配信国を照合。**影響（条件付き）**：権利侵害申立て・信用毀損。**Claude指示**：版単位の証拠表を作り、法務専門家・運営者承認なしに公開や権利状態を変更しない。**文面前→後（提案）**：「権利確認済みの楽譜」→「公開中の楽譜（版・出典情報をご確認ください）」。
+
+2. **OPS-001｜最優先・継続**：Supabase本番migration/deploy。対象 `.github/workflows/supabase-deploy.yml`、`supabase/functions/lesson/index.ts`。**確認済み**：workflowと本人照合制限コードが存在。**未確認**：本番適用状態。**再現計画**：Actions履歴と本番migration/Functionバージョンを読み取り専用で比較。**影響（条件付き）**：予約・保存失敗や保護策未反映。**Claude指示**：適用済/未適用/不明を証拠付きで分類、無承認deploy禁止。**文面前→後（提案）**：「保存できませんでした」→「操作を完了できませんでした。入力内容は保持しています。時間をおいて再度お試しください」。
+
+3. **LESSON-20261208-002｜高・継続**：氏名別照合制限のロックアウト可能性。対象 `supabase/functions/lesson/index.ts`。**確認済み**：前回のコード検査で同一氏名20回/時の制限。**未確認**：攻撃・本番障害。**再現計画**：テスト環境で異なる送信元から同一氏名に上限まで試行し正規利用者の応答を確認。**影響（条件付き）**：第三者による利用妨害。**Claude指示**：防御を弱めずIP・本人・段階的遅延を比較、6言語の復帰案内とテストを追加。**文面前→後（提案）**：「操作できません」→「確認回数が上限に達しました。時間をおいて再度お試しください。お急ぎの場合はお問い合わせください」。
+
+4. **ORDER-NEW-001｜高・継続**：申込通信例外時の送信状態復帰。対象 `frontend/src/components/orders/ServiceOrderForm.tsx`。**確認済み**：前回監査でawait後の解除にfinallyなし。**再現計画**：submitOrder reject注入、ボタン復帰・入力保持・重複送信を検証。**影響（推測）**：送信中固定。**Claude指示**：try/catch/finally、再試行、異常系テスト。**文面前→後（提案）**：「送信中…」→「送信を確認できませんでした。入力内容は保持しています。再度お試しください」。
+
+5. **AUDIO-NEW-001｜高・継続**：音声開始失敗時のUI不整合。対象 `frontend/src/components/tools/TunerMetronome.tsx`。**確認済み**：前回監査で開始成功前のplaying表示更新、catchでoffへ戻さない経路。**再現計画**：AudioContextのreject/遅延と連打を注入し音と表示を照合。**影響（推測）**：無音なのに停止表示。**Claude指示**：pending/playing分離、失敗時off復帰、異常系テスト。**文面前→後（提案）**：「停止」（無音時）→「再生」＋「音声を再生できませんでした。もう一度お試しください」。
+
+## 継続監視
+
+共有URLのクエリ保持、PDF取得失敗の握りつぶし、キーボード/フォーカス、講師検索件数、管理画面の操作数と誤操作、ウィジェット・フォーム・モーダル統一、料金・納期・JPY/USD・6言語、通知/メール/予約/Apple Calendar/添付廃止、セキュリティ・テスト不足は**未解決または未検証**として継承。今回上位5件から外れたことは解消ではない。コード上の懸念と本番障害は区別する。main、本体コード、他ファイル、本番環境、PR #91のマージには触れない。
+
+---
+
 # 最新監査サマリー（2026-12-08 07:21 JST）
 
 **新規の問題なし（今回確認した差分・コード範囲）。** 前回06:19監査と同じ比較基準 `2cad66ce37bf51d5d36f5d22eae4bc3d957f77f3` からmainは **5コミット・24ファイル変更**。前回記録と変更ファイル一覧が一致するため、新たな差分は確認されない。ただし前回mainの完全SHAが記録されておらず、厳密な同一コミット証明ではない。CLAUDE.md（blob `c31c5f6b`）、UI仕様、法務監査資料、レッスン照合、申込、音声、共有、PDF取得workflowをmainから再取得。公開・プレビュー画面の実操作、スマホ/PC実機、ビルド/E2E、Actions・本番Supabase/Stripe/メール/Apple Calendarは未検証。以下の再現手順は実施済みではなくテスト計画。
