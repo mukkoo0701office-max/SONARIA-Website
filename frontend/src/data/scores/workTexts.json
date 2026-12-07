@@ -4373,6 +4373,600 @@
         "es": "Concierto para violín n.º 2 en re menor",
         "it": "Concerto per violino n. 2 in re minore"
       }
+    },
+    "haydn-string-quartets-op1-4-6": {
+      "summary": {
+        "ja": "ハイドンの最初期の弦楽四重奏曲集 Op.1 の第4〜6番です。当初は「ディヴェルティメント」と呼ばれ、メヌエットを2つ含む5楽章の形をとっています。",
+        "en": "Nos. 4–6 of Op. 1, Haydn's earliest string quartets. They were originally called divertimenti and follow a five-movement plan with two minuets."
+      }
+    },
+    "haydn-string-quartet-op33-1": {
+      "summary": {
+        "ja": "第1番です。1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。",
+        "en": "No. 1 in B minor. Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”."
+      }
+    },
+    "haydn-string-quartet-op33-2": {
+      "summary": {
+        "ja": "1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。「冗談」の愛称は、終楽章の終わりで休止をはさみ、どこで曲が終わるのか分からなくする仕掛けに由来します。",
+        "en": "Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”. The nickname “The Joke” comes from the ending of the finale, where repeated pauses leave listeners unsure when the piece is over."
+      }
+    },
+    "haydn-string-quartet-op33-3": {
+      "summary": {
+        "ja": "1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。「鳥」の愛称は、鳥のさえずりを思わせる装飾的な音型に由来します。",
+        "en": "Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”. The nickname “The Bird” comes from its chirping, birdsong-like figures."
+      }
+    },
+    "haydn-string-quartet-op33-4": {
+      "summary": {
+        "ja": "第4番です。1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。",
+        "en": "No. 4 in B-flat major. Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”."
+      }
+    },
+    "haydn-string-quartet-op33-5": {
+      "summary": {
+        "ja": "第5番です。1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。",
+        "en": "No. 5 in G major. Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”."
+      }
+    },
+    "haydn-string-quartet-op33-6": {
+      "summary": {
+        "ja": "第6番です。1781年に作曲され、翌年ロシアのパーヴェル大公に献呈された6曲の弦楽四重奏曲集 Op.33（「ロシア四重奏曲」）の1曲です。ハイドン自身が「まったく新しい特別な方法で」書いたと述べた曲集です。",
+        "en": "No. 6 in D major. Part of the six quartets Op. 33, composed in 1781 and dedicated the following year to Grand Duke Paul of Russia — hence the name “Russian Quartets”. Haydn himself described the set as written “in a new and special way”."
+      }
+    },
+    "haydn-string-quartet-op42": {
+      "summary": {
+        "ja": "1785年に作曲された、単独で出版された弦楽四重奏曲です。ハイドンの四重奏曲の中では規模の小さい、引き締まった作品です。",
+        "en": "A single quartet composed in 1785 and published on its own. It is one of the most compact of Haydn's string quartets."
+      }
+    },
+    "haydn-string-quartet-op50-1": {
+      "summary": {
+        "ja": "第1番（変ロ長調）です。1787年に作曲され、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈された6曲の弦楽四重奏曲集 Op.50（「プロイセン四重奏曲」）の1曲です。",
+        "en": "No. 1 in B-flat major. Part of the six quartets Op. 50, composed in 1787 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist — hence the name “Prussian Quartets”."
+      }
+    },
+    "haydn-string-quartet-op50-2": {
+      "summary": {
+        "ja": "第2番（ハ長調）です。1787年に作曲され、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈された6曲の弦楽四重奏曲集 Op.50（「プロイセン四重奏曲」）の1曲です。",
+        "en": "No. 2 in C major. Part of the six quartets Op. 50, composed in 1787 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist — hence the name “Prussian Quartets”."
+      }
+    },
+    "haydn-string-quartet-op50-3": {
+      "summary": {
+        "ja": "第3番（変ホ長調）です。1787年に作曲され、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈された6曲の弦楽四重奏曲集 Op.50（「プロイセン四重奏曲」）の1曲です。",
+        "en": "No. 3 in E-flat major. Part of the six quartets Op. 50, composed in 1787 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist — hence the name “Prussian Quartets”."
+      }
+    },
+    "haydn-string-quartet-op50-4": {
+      "summary": {
+        "ja": "第4番（嬰ヘ短調）です。1787年に作曲され、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈された6曲の弦楽四重奏曲集 Op.50（「プロイセン四重奏曲」）の1曲です。",
+        "en": "No. 4 in F-sharp minor. Part of the six quartets Op. 50, composed in 1787 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist — hence the name “Prussian Quartets”."
+      }
+    },
+    "haydn-string-quartet-op50-5": {
+      "summary": {
+        "ja": "1787年に作曲され、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈された6曲の弦楽四重奏曲集 Op.50（「プロイセン四重奏曲」）の1曲です。「夢」の愛称は、夢見るような緩徐楽章に由来します。",
+        "en": "Part of the six quartets Op. 50, composed in 1787 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist — hence the name “Prussian Quartets”. The nickname “The Dream” refers to its dreamy slow movement."
+      }
+    },
+    "haydn-string-quartet-op54-1": {
+      "summary": {
+        "ja": "Op.54 の第1番です。ハイドンが仕えたエステルハージ家の楽団のヴァイオリン奏者ヨハン・トストにちなんで「トスト四重奏曲」と呼ばれる曲集（Op.54・55・64）の1曲で、1788年に作曲されました。",
+        "en": "Op. 54 No. 1. One of the “Tost Quartets” (Opp. 54, 55 and 64), named after Johann Tost, a violinist in the Esterházy orchestra that Haydn directed. It was composed in 1788."
+      }
+    },
+    "haydn-string-quartet-op54-2": {
+      "summary": {
+        "ja": "Op.54 の第2番です。ハイドンが仕えたエステルハージ家の楽団のヴァイオリン奏者ヨハン・トストにちなんで「トスト四重奏曲」と呼ばれる曲集（Op.54・55・64）の1曲で、1788年に作曲されました。",
+        "en": "Op. 54 No. 2. One of the “Tost Quartets” (Opp. 54, 55 and 64), named after Johann Tost, a violinist in the Esterházy orchestra that Haydn directed. It was composed in 1788."
+      }
+    },
+    "haydn-string-quartet-op55-1": {
+      "summary": {
+        "ja": "Op.55 の第1番です。ハイドンが仕えたエステルハージ家の楽団のヴァイオリン奏者ヨハン・トストにちなんで「トスト四重奏曲」と呼ばれる曲集（Op.54・55・64）の1曲で、1788年に作曲されました。",
+        "en": "Op. 55 No. 1. One of the “Tost Quartets” (Opp. 54, 55 and 64), named after Johann Tost, a violinist in the Esterházy orchestra that Haydn directed. It was composed in 1788."
+      }
+    },
+    "haydn-string-quartet-op55-3": {
+      "summary": {
+        "ja": "Op.55 の第3番です。ハイドンが仕えたエステルハージ家の楽団のヴァイオリン奏者ヨハン・トストにちなんで「トスト四重奏曲」と呼ばれる曲集（Op.54・55・64）の1曲で、1788年に作曲されました。",
+        "en": "Op. 55 No. 3. One of the “Tost Quartets” (Opp. 54, 55 and 64), named after Johann Tost, a violinist in the Esterházy orchestra that Haydn directed. It was composed in 1788."
+      }
+    },
+    "haydn-string-quartet-op64-1": {
+      "summary": {
+        "ja": "第1番（ハ長調）です。1790年に作曲され、ヴァイオリン奏者ヨハン・トストに献呈された6曲の弦楽四重奏曲集 Op.64 の1曲です。「トスト四重奏曲」の最後の曲集にあたります。",
+        "en": "No. 1 in C major. Part of the six quartets Op. 64, composed in 1790 and dedicated to the violinist Johann Tost. It is the last of the sets known as the “Tost Quartets”."
+      }
+    },
+    "haydn-string-quartet-op64-2": {
+      "summary": {
+        "ja": "第2番（ロ短調）です。1790年に作曲され、ヴァイオリン奏者ヨハン・トストに献呈された6曲の弦楽四重奏曲集 Op.64 の1曲です。「トスト四重奏曲」の最後の曲集にあたります。",
+        "en": "No. 2 in B minor. Part of the six quartets Op. 64, composed in 1790 and dedicated to the violinist Johann Tost. It is the last of the sets known as the “Tost Quartets”."
+      }
+    },
+    "haydn-string-quartet-op64-3": {
+      "summary": {
+        "ja": "第3番（変ロ長調）です。1790年に作曲され、ヴァイオリン奏者ヨハン・トストに献呈された6曲の弦楽四重奏曲集 Op.64 の1曲です。「トスト四重奏曲」の最後の曲集にあたります。",
+        "en": "No. 3 in B-flat major. Part of the six quartets Op. 64, composed in 1790 and dedicated to the violinist Johann Tost. It is the last of the sets known as the “Tost Quartets”."
+      }
+    },
+    "haydn-string-quartet-op64-4": {
+      "summary": {
+        "ja": "第4番（ト長調）です。1790年に作曲され、ヴァイオリン奏者ヨハン・トストに献呈された6曲の弦楽四重奏曲集 Op.64 の1曲です。「トスト四重奏曲」の最後の曲集にあたります。",
+        "en": "No. 4 in G major. Part of the six quartets Op. 64, composed in 1790 and dedicated to the violinist Johann Tost. It is the last of the sets known as the “Tost Quartets”."
+      }
+    },
+    "haydn-string-quartet-op64-6": {
+      "summary": {
+        "ja": "第6番（変ホ長調）です。1790年に作曲され、ヴァイオリン奏者ヨハン・トストに献呈された6曲の弦楽四重奏曲集 Op.64 の1曲です。「トスト四重奏曲」の最後の曲集にあたります。",
+        "en": "No. 6 in E-flat major. Part of the six quartets Op. 64, composed in 1790 and dedicated to the violinist Johann Tost. It is the last of the sets known as the “Tost Quartets”."
+      }
+    },
+    "haydn-string-quartet-op71-2": {
+      "summary": {
+        "ja": "Op.71 の第2番です。1793年、1度目と2度目のロンドン滞在のあいだに作曲され、アポニー伯爵に献呈された6曲（Op.71・74）の「アポニー四重奏曲」の1曲です。ロンドンの公開演奏会を意識して書かれました。",
+        "en": "Op. 71 No. 2. One of the six “Apponyi Quartets” (Opp. 71 and 74), composed in 1793 between Haydn's two visits to London and dedicated to Count Anton Apponyi. They were written with London's public concerts in mind."
+      }
+    },
+    "haydn-string-quartet-op71-3": {
+      "summary": {
+        "ja": "Op.71 の第3番です。1793年、1度目と2度目のロンドン滞在のあいだに作曲され、アポニー伯爵に献呈された6曲（Op.71・74）の「アポニー四重奏曲」の1曲です。ロンドンの公開演奏会を意識して書かれました。",
+        "en": "Op. 71 No. 3. One of the six “Apponyi Quartets” (Opp. 71 and 74), composed in 1793 between Haydn's two visits to London and dedicated to Count Anton Apponyi. They were written with London's public concerts in mind."
+      }
+    },
+    "haydn-string-quartet-op74-3": {
+      "summary": {
+        "ja": "1793年、1度目と2度目のロンドン滞在のあいだに作曲され、アポニー伯爵に献呈された6曲（Op.71・74）の「アポニー四重奏曲」の1曲です。ロンドンの公開演奏会を意識して書かれました。「騎士」の愛称は、馬が駆けるようなリズムに由来します。",
+        "en": "One of the six “Apponyi Quartets” (Opp. 71 and 74), composed in 1793 between Haydn's two visits to London and dedicated to Count Anton Apponyi. They were written with London's public concerts in mind. The nickname “The Rider” comes from its galloping rhythms."
+      }
+    },
+    "haydn-string-quartet-op76-1": {
+      "summary": {
+        "ja": "第1番です。1796〜97年に作曲され、エルデーディ伯爵の依頼で書かれた6曲の弦楽四重奏曲集 Op.76（「エルデーディ四重奏曲」）の1曲です。",
+        "en": "No. 1 in G major. Part of the six quartets Op. 76, written in 1796–97 for Count Joseph Erdődy — hence the name “Erdődy Quartets”."
+      }
+    },
+    "haydn-string-quartet-op76-2": {
+      "summary": {
+        "ja": "1796〜97年に作曲され、エルデーディ伯爵の依頼で書かれた6曲の弦楽四重奏曲集 Op.76（「エルデーディ四重奏曲」）の1曲です。「五度」の愛称は、冒頭の下降する5度の音程に由来します。",
+        "en": "Part of the six quartets Op. 76, written in 1796–97 for Count Joseph Erdődy — hence the name “Erdődy Quartets”. The nickname “Fifths” comes from the falling fifths of the opening theme."
+      }
+    },
+    "haydn-string-quartet-op76-4": {
+      "summary": {
+        "ja": "1796〜97年に作曲され、エルデーディ伯爵の依頼で書かれた6曲の弦楽四重奏曲集 Op.76（「エルデーディ四重奏曲」）の1曲です。「日の出」の愛称は、冒頭で持続する和音の上をヴァイオリンが昇っていく様子に由来します。",
+        "en": "Part of the six quartets Op. 76, written in 1796–97 for Count Joseph Erdődy — hence the name “Erdődy Quartets”. The nickname “Sunrise” comes from the opening, where the violin rises over a sustained chord."
+      }
+    },
+    "haydn-string-quartet-op76-5": {
+      "summary": {
+        "ja": "第5番です。1796〜97年に作曲され、エルデーディ伯爵の依頼で書かれた6曲の弦楽四重奏曲集 Op.76（「エルデーディ四重奏曲」）の1曲です。嬰ヘ長調の緩徐楽章（ラルゴ）がよく知られています。",
+        "en": "No. 5 in D major. Part of the six quartets Op. 76, written in 1796–97 for Count Joseph Erdődy — hence the name “Erdődy Quartets”. Its slow movement, a Largo in F-sharp major, is especially well known."
+      }
+    },
+    "haydn-string-quartet-op77-1": {
+      "summary": {
+        "ja": "第1番です。1799年にロプコヴィッツ侯爵の依頼で作曲された2曲の弦楽四重奏曲 Op.77（「ロプコヴィッツ四重奏曲」）の1曲で、ハイドンが完成させた最後の弦楽四重奏曲です。",
+        "en": "No. 1 in G major. One of the two quartets Op. 77, written in 1799 for Prince Lobkowitz (the “Lobkowitz Quartets”). They are the last string quartets Haydn completed."
+      }
+    },
+    "haydn-string-quartet-op77-2": {
+      "summary": {
+        "ja": "第2番です。1799年にロプコヴィッツ侯爵の依頼で作曲された2曲の弦楽四重奏曲 Op.77（「ロプコヴィッツ四重奏曲」）の1曲で、ハイドンが完成させた最後の弦楽四重奏曲です。",
+        "en": "No. 2 in F major. One of the two quartets Op. 77, written in 1799 for Prince Lobkowitz (the “Lobkowitz Quartets”). They are the last string quartets Haydn completed."
+      }
+    },
+    "haydn-string-quartet-op103": {
+      "summary": {
+        "ja": "ハイドン最後の弦楽四重奏曲で、中間の2つの楽章（アンダンテとメヌエット）だけが書かれ、未完に終わりました。1806年の出版の際、ハイドンは「わが力は尽きた」という自作の歌の一節を添えています。",
+        "en": "Haydn's last string quartet, of which only the two inner movements (an Andante and a Minuet) were written. When it was published in 1806, Haydn added a line from one of his own songs: “Gone is all my strength”."
+      }
+    },
+    "mozart-string-quartet-no1-k80": {
+      "summary": {
+        "ja": "モーツァルト最初の弦楽四重奏曲です。1770年、最初のイタリア旅行の途中に北イタリアのローディで書かれたため「ローディ」と呼ばれます。",
+        "en": "Mozart's first string quartet, written in 1770 at Lodi in northern Italy during his first Italian journey — hence the nickname “Lodi”."
+      }
+    },
+    "mozart-string-quartet-no2-k155": {
+      "summary": {
+        "ja": "第2番 ニ長調 K.155 です。1772〜73年の3度目のイタリア旅行のころに書かれた6曲の「ミラノ四重奏曲」（K.155〜160）の1曲です。いずれも3楽章の小ぶりな作品です。",
+        "en": "No. 2 in D major, K. 155. One of the six “Milanese Quartets” (K. 155–160), written around Mozart's third Italian journey in 1772–73. All six are compact works in three movements."
+      }
+    },
+    "mozart-string-quartet-no4-k157": {
+      "summary": {
+        "ja": "第4番 ハ長調 K.157 です。1772〜73年の3度目のイタリア旅行のころに書かれた6曲の「ミラノ四重奏曲」（K.155〜160）の1曲です。いずれも3楽章の小ぶりな作品です。",
+        "en": "No. 4 in C major, K. 157. One of the six “Milanese Quartets” (K. 155–160), written around Mozart's third Italian journey in 1772–73. All six are compact works in three movements."
+      }
+    },
+    "mozart-string-quartet-no5-k158": {
+      "summary": {
+        "ja": "第5番 ヘ長調 K.158 です。1772〜73年の3度目のイタリア旅行のころに書かれた6曲の「ミラノ四重奏曲」（K.155〜160）の1曲です。いずれも3楽章の小ぶりな作品です。",
+        "en": "No. 5 in F major, K. 158. One of the six “Milanese Quartets” (K. 155–160), written around Mozart's third Italian journey in 1772–73. All six are compact works in three movements."
+      }
+    },
+    "mozart-string-quartet-no6-k159": {
+      "summary": {
+        "ja": "第6番 変ロ長調 K.159 です。1772〜73年の3度目のイタリア旅行のころに書かれた6曲の「ミラノ四重奏曲」（K.155〜160）の1曲です。いずれも3楽章の小ぶりな作品です。",
+        "en": "No. 6 in B-flat major, K. 159. One of the six “Milanese Quartets” (K. 155–160), written around Mozart's third Italian journey in 1772–73. All six are compact works in three movements."
+      }
+    },
+    "mozart-string-quartet-no7-k160": {
+      "summary": {
+        "ja": "第7番 変ホ長調 K.160 です。1772〜73年の3度目のイタリア旅行のころに書かれた6曲の「ミラノ四重奏曲」（K.155〜160）の1曲です。いずれも3楽章の小ぶりな作品です。",
+        "en": "No. 7 in E-flat major, K. 160. One of the six “Milanese Quartets” (K. 155–160), written around Mozart's third Italian journey in 1772–73. All six are compact works in three movements."
+      }
+    },
+    "mozart-string-quartet-no8-k168": {
+      "summary": {
+        "ja": "第8番 ヘ長調 K.168 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。終楽章はフーガで書かれています。",
+        "en": "No. 8 in F major, K. 168. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773. Its finale is a fugue."
+      }
+    },
+    "mozart-string-quartet-no9-k169": {
+      "summary": {
+        "ja": "第9番 イ長調 K.169 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。",
+        "en": "No. 9 in A major, K. 169. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773."
+      }
+    },
+    "mozart-string-quartet-no10-k170": {
+      "summary": {
+        "ja": "第10番 ハ長調 K.170 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。",
+        "en": "No. 10 in C major, K. 170. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773."
+      }
+    },
+    "mozart-string-quartet-no11-k171": {
+      "summary": {
+        "ja": "第11番 変ホ長調 K.171 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。",
+        "en": "No. 11 in E-flat major, K. 171. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773."
+      }
+    },
+    "mozart-string-quartet-no12-k172": {
+      "summary": {
+        "ja": "第12番 変ロ長調 K.172 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。",
+        "en": "No. 12 in B-flat major, K. 172. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773."
+      }
+    },
+    "mozart-string-quartet-no13-k173": {
+      "summary": {
+        "ja": "第13番 ニ短調 K.173 です。1773年夏にウィーンで書かれた6曲の「ウィーン四重奏曲」（K.168〜173）の1曲です。終楽章はフーガで書かれています。",
+        "en": "No. 13 in D minor, K. 173. One of the six “Viennese Quartets” (K. 168–173), written in Vienna in the summer of 1773. Its finale is a fugue."
+      }
+    },
+    "mozart-string-quartet-no14-k387": {
+      "summary": {
+        "ja": "ハイドンに献呈された6曲の弦楽四重奏曲（「ハイドン・セット」、1785年出版）の1曲です。1782年に作曲された曲集の最初の曲で、「春」の愛称は後世に付けられたものです。",
+        "en": "One of the six quartets Mozart dedicated to Haydn (the “Haydn Quartets”, published in 1785). Composed in 1782, it is the first of the set; the nickname “Spring” was added later."
+      }
+    },
+    "mozart-string-quartet-no15-k421": {
+      "summary": {
+        "ja": "第15番 ニ短調 K.421 です。ハイドンに献呈された6曲の弦楽四重奏曲（「ハイドン・セット」、1785年出版）の1曲です。曲集の中でただ1曲の短調の作品です。",
+        "en": "No. 15 in D minor, K. 421. One of the six quartets Mozart dedicated to Haydn (the “Haydn Quartets”, published in 1785). It is the only work in a minor key in the set."
+      }
+    },
+    "mozart-string-quartet-no16-k428": {
+      "summary": {
+        "ja": "第16番 変ホ長調 K.428 です。ハイドンに献呈された6曲の弦楽四重奏曲（「ハイドン・セット」、1785年出版）の1曲です。",
+        "en": "No. 16 in E-flat major, K. 428. One of the six quartets Mozart dedicated to Haydn (the “Haydn Quartets”, published in 1785)."
+      }
+    },
+    "mozart-string-quartet-no17-k458": {
+      "summary": {
+        "ja": "ハイドンに献呈された6曲の弦楽四重奏曲（「ハイドン・セット」、1785年出版）の1曲です。「狩」の愛称は、狩りの角笛を思わせる8分の6拍子の冒頭主題に由来します。",
+        "en": "One of the six quartets Mozart dedicated to Haydn (the “Haydn Quartets”, published in 1785). The nickname “The Hunt” comes from its opening theme in 6/8, which recalls hunting horns."
+      }
+    },
+    "mozart-string-quartet-no18-k464": {
+      "summary": {
+        "ja": "第18番 イ長調 K.464 です。ハイドンに献呈された6曲の弦楽四重奏曲（「ハイドン・セット」、1785年出版）の1曲です。",
+        "en": "No. 18 in A major, K. 464. One of the six quartets Mozart dedicated to Haydn (the “Haydn Quartets”, published in 1785)."
+      }
+    },
+    "mozart-string-quartet-no20-k499": {
+      "summary": {
+        "ja": "1786年に作曲され、出版者で作曲家のフランツ・アントン・ホフマイスターから出版されたため「ホフマイスター」と呼ばれる弦楽四重奏曲です。",
+        "en": "A quartet composed in 1786 and published by the composer and publisher Franz Anton Hoffmeister — hence the nickname “Hoffmeister”."
+      }
+    },
+    "mozart-string-quartet-no21-k575": {
+      "summary": {
+        "ja": "1789年に作曲されました。チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世のために計画された「プロイセン四重奏曲」（K.575・589・590）の1曲で、チェロに目立つ旋律が与えられています。予定の6曲のうち3曲だけが書かれました。",
+        "en": "Composed in 1789. One of the “Prussian Quartets” (K. 575, 589 and 590), planned for King Friedrich Wilhelm II of Prussia, a keen cellist, which is why the cello is given prominent melodies. Only three of the intended six were written."
+      }
+    },
+    "mozart-string-quartet-no22-k589": {
+      "summary": {
+        "ja": "1790年に作曲されました。チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世のために計画された「プロイセン四重奏曲」（K.575・589・590）の1曲で、チェロに目立つ旋律が与えられています。予定の6曲のうち3曲だけが書かれました。",
+        "en": "Composed in 1790. One of the “Prussian Quartets” (K. 575, 589 and 590), planned for King Friedrich Wilhelm II of Prussia, a keen cellist, which is why the cello is given prominent melodies. Only three of the intended six were written."
+      }
+    },
+    "mozart-string-quartet-no23-k590": {
+      "summary": {
+        "ja": "1790年に作曲された、モーツァルト最後の弦楽四重奏曲です。チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世のために計画された「プロイセン四重奏曲」（K.575・589・590）の1曲で、チェロに目立つ旋律が与えられています。予定の6曲のうち3曲だけが書かれました。",
+        "en": "Composed in 1790, it is Mozart's last string quartet. One of the “Prussian Quartets” (K. 575, 589 and 590), planned for King Friedrich Wilhelm II of Prussia, a keen cellist, which is why the cello is given prominent melodies. Only three of the intended six were written."
+      }
+    },
+    "beethoven-string-quartet-10": {
+      "summary": {
+        "ja": "1809年に作曲され、ロプコヴィッツ侯爵に献呈された弦楽四重奏曲 Op.74 です。「ハープ」の愛称は、第1楽章でハープのように響くピッツィカートの分散和音に由来します。",
+        "en": "String Quartet Op. 74, composed in 1809 and dedicated to Prince Lobkowitz. The nickname “Harp” comes from the harp-like pizzicato arpeggios in the first movement."
+      }
+    },
+    "beethoven-string-quartet-11": {
+      "summary": {
+        "ja": "1810年に作曲された弦楽四重奏曲 Op.95 です。ベートーヴェン自身が「セリオーソ（厳粛な）四重奏曲」と名付け、友人のニコラウス・ズメスカルに献呈しました。",
+        "en": "String Quartet Op. 95, composed in 1810. Beethoven himself called it “Quartetto serioso” and dedicated it to his friend Nikolaus Zmeskall."
+      }
+    },
+    "beethoven-string-quartet-12": {
+      "summary": {
+        "ja": "1825年に完成した弦楽四重奏曲 Op.127 です。ロシアのガリツィン公の依頼で書かれた後期四重奏曲（Op.127・132・130）の最初の曲です。",
+        "en": "String Quartet Op. 127, completed in 1825. It is the first of the late quartets commissioned by Prince Nikolai Galitzin of Russia (Opp. 127, 132 and 130)."
+      }
+    },
+    "beethoven-string-quartet-13": {
+      "summary": {
+        "ja": "1825〜26年に作曲された弦楽四重奏曲 Op.130 です。当初は「大フーガ」が終楽章でしたが、のちに別の曲（Op.133）として出版され、ベートーヴェンは1826年に新しい終楽章を書きました。",
+        "en": "String Quartet Op. 130, composed in 1825–26. Its original finale, the Grosse Fuge, was later published separately as Op. 133, and Beethoven wrote a new finale in 1826."
+      }
+    },
+    "beethoven-string-quartet-14": {
+      "summary": {
+        "ja": "1826年に作曲された弦楽四重奏曲 Op.131 です。7つの楽章が切れ目なく続けて演奏されます。",
+        "en": "String Quartet Op. 131, composed in 1826. Its seven movements are played without a break."
+      }
+    },
+    "beethoven-string-quartet-15": {
+      "summary": {
+        "ja": "1825年に作曲された弦楽四重奏曲 Op.132 です。病気からの回復後に書かれた第3楽章には「病より癒えた者の神への聖なる感謝の歌」と記されています。",
+        "en": "String Quartet Op. 132, composed in 1825. The third movement, written after Beethoven recovered from an illness, is headed “Holy song of thanksgiving of a convalescent to the Deity”."
+      }
+    },
+    "beethoven-string-quartet-16": {
+      "summary": {
+        "ja": "1826年に作曲された弦楽四重奏曲 Op.135 で、ベートーヴェンが完成させた最後の大きな作品です。終楽章には「そうでなければならないか？」「そうでなければならない！」という言葉が書き込まれています。",
+        "en": "String Quartet Op. 135, composed in 1826 — the last major work Beethoven completed. The finale bears the inscription “Muss es sein? Es muss sein!” (“Must it be? It must be!”)."
+      }
+    },
+    "beethoven-cello-sonata-1": {
+      "summary": {
+        "ja": "第1番です。1796年、ベルリン滞在中に書かれ、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈されたチェロ・ソナタ集 Op.5 の1曲です。",
+        "en": "No. 1 in F major. One of the two cello sonatas Op. 5, written in Berlin in 1796 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist."
+      }
+    },
+    "beethoven-cello-sonata-2": {
+      "summary": {
+        "ja": "第2番です。1796年、ベルリン滞在中に書かれ、チェロを弾いたプロイセン王フリードリヒ・ヴィルヘルム2世に献呈されたチェロ・ソナタ集 Op.5 の1曲です。",
+        "en": "No. 2 in G minor. One of the two cello sonatas Op. 5, written in Berlin in 1796 and dedicated to King Friedrich Wilhelm II of Prussia, himself a cellist."
+      }
+    },
+    "beethoven-cello-sonata-3": {
+      "summary": {
+        "ja": "1807〜08年に作曲されたチェロ・ソナタ Op.69 で、友人のグライヒェンシュタイン男爵に献呈されました。",
+        "en": "Cello Sonata Op. 69, composed in 1807–08 and dedicated to Beethoven's friend Baron Ignaz von Gleichenstein."
+      }
+    },
+    "beethoven-cello-sonata-4": {
+      "summary": {
+        "ja": "第4番（Op.102-1）です。1815年に作曲され、エルデーディ伯爵夫人に献呈された2曲のチェロ・ソナタ Op.102 の1曲です。",
+        "en": "No. 4 (Op. 102 No. 1). One of the two cello sonatas Op. 102, composed in 1815 and dedicated to Countess Marie von Erdődy."
+      }
+    },
+    "beethoven-cello-sonata-5": {
+      "summary": {
+        "ja": "第5番（Op.102-2）です。1815年に作曲され、エルデーディ伯爵夫人に献呈された2曲のチェロ・ソナタ Op.102 の1曲です。終楽章はフーガで書かれています。",
+        "en": "No. 5 (Op. 102 No. 2). One of the two cello sonatas Op. 102, composed in 1815 and dedicated to Countess Marie von Erdődy. Its finale is a fugue."
+      }
+    },
+    "mozart-violin-sonata-k6": {
+      "summary": {
+        "ja": "K.6〜7 はフランス王女ヴィクトワールに献呈されました。少年モーツァルトが西方への大旅行中に書いた、クラヴサン（鍵盤楽器）とヴァイオリンのためのソナタです。1764年にパリで出版されました。",
+        "en": "A sonata for harpsichord with violin, written by the young Mozart during his family's grand tour of western Europe. It was published in Paris in 1764. K. 6 and K. 7 were dedicated to Princess Victoire of France."
+      }
+    },
+    "mozart-violin-sonata-k7": {
+      "summary": {
+        "ja": "K.6〜7 はフランス王女ヴィクトワールに献呈されました。少年モーツァルトが西方への大旅行中に書いた、クラヴサン（鍵盤楽器）とヴァイオリンのためのソナタです。1764年にパリで出版されました。",
+        "en": "A sonata for harpsichord with violin, written by the young Mozart during his family's grand tour of western Europe. It was published in Paris in 1764. K. 6 and K. 7 were dedicated to Princess Victoire of France."
+      }
+    },
+    "mozart-violin-sonata-k8": {
+      "summary": {
+        "ja": "K.8〜9 はテッセ伯爵夫人に献呈されました。少年モーツァルトが西方への大旅行中に書いた、クラヴサン（鍵盤楽器）とヴァイオリンのためのソナタです。1764年にパリで出版されました。",
+        "en": "A sonata for harpsichord with violin, written by the young Mozart during his family's grand tour of western Europe. It was published in Paris in 1764. K. 8 and K. 9 were dedicated to the Comtesse de Tessé."
+      }
+    },
+    "mozart-violin-sonata-k9": {
+      "summary": {
+        "ja": "K.8〜9 はテッセ伯爵夫人に献呈されました。少年モーツァルトが西方への大旅行中に書いた、クラヴサン（鍵盤楽器）とヴァイオリンのためのソナタです。1764年にパリで出版されました。",
+        "en": "A sonata for harpsichord with violin, written by the young Mozart during his family's grand tour of western Europe. It was published in Paris in 1764. K. 8 and K. 9 were dedicated to the Comtesse de Tessé."
+      }
+    },
+    "mozart-violin-sonata-k26": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k27": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k28": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k29": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k30": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k31": {
+      "summary": {
+        "ja": "1766年、10歳のモーツァルトがハーグで出版した6曲のソナタ（K.26〜31）の1曲で、オラニエ公の姉ナッサウ＝ヴァイルブルク公妃カロリーネに献呈されました。",
+        "en": "One of six sonatas (K. 26–31) published in The Hague in 1766, when Mozart was ten, and dedicated to Princess Caroline of Nassau-Weilburg."
+      }
+    },
+    "mozart-violin-sonata-k296": {
+      "summary": {
+        "ja": "1778年、マンハイムで世話になった家の娘テレーゼ・ピエロンのために書かれたソナタです。1781年にウィーンで、K.376〜380 とともに出版されました。",
+        "en": "Written in Mannheim in 1778 for Therese Pierron, the daughter of Mozart's host there. It was published in Vienna in 1781 together with K. 376–380."
+      }
+    },
+    "mozart-violin-sonata-k301": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate."
+      }
+    },
+    "mozart-violin-sonata-k302": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate."
+      }
+    },
+    "mozart-violin-sonata-k303": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate."
+      }
+    },
+    "mozart-violin-sonata-k305": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate."
+      }
+    },
+    "mozart-violin-sonata-k306": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate."
+      }
+    },
+    "mozart-violin-sonata-k304": {
+      "summary": {
+        "ja": "1778年に作曲され、同年パリでプファルツ選帝侯妃マリア・エリーザベトに献呈して出版された6曲のソナタ（K.301〜306）の1曲です。モーツァルトのヴァイオリン・ソナタの中でただ1曲の短調の作品です。",
+        "en": "One of six sonatas (K. 301–306) composed in 1778 and published that year in Paris with a dedication to Electress Maria Elisabeth of the Palatinate. It is the only violin sonata by Mozart in a minor key."
+      }
+    },
+    "mozart-violin-sonata-k376": {
+      "summary": {
+        "ja": "1781年にウィーンで出版された6曲のソナタ（K.296・376〜380）の1曲で、弟子のヨゼファ・アウエルンハンマーに献呈されました。",
+        "en": "One of six sonatas (K. 296 and 376–380) published in Vienna in 1781 and dedicated to Mozart's pupil Josepha Auernhammer."
+      }
+    },
+    "mozart-violin-sonata-k377": {
+      "summary": {
+        "ja": "1781年にウィーンで出版された6曲のソナタ（K.296・376〜380）の1曲で、弟子のヨゼファ・アウエルンハンマーに献呈されました。",
+        "en": "One of six sonatas (K. 296 and 376–380) published in Vienna in 1781 and dedicated to Mozart's pupil Josepha Auernhammer."
+      }
+    },
+    "mozart-violin-sonata-k378": {
+      "summary": {
+        "ja": "1781年にウィーンで出版された6曲のソナタ（K.296・376〜380）の1曲で、弟子のヨゼファ・アウエルンハンマーに献呈されました。",
+        "en": "One of six sonatas (K. 296 and 376–380) published in Vienna in 1781 and dedicated to Mozart's pupil Josepha Auernhammer."
+      }
+    },
+    "mozart-violin-sonata-k379": {
+      "summary": {
+        "ja": "1781年にウィーンで出版された6曲のソナタ（K.296・376〜380）の1曲で、弟子のヨゼファ・アウエルンハンマーに献呈されました。",
+        "en": "One of six sonatas (K. 296 and 376–380) published in Vienna in 1781 and dedicated to Mozart's pupil Josepha Auernhammer."
+      }
+    },
+    "mozart-violin-sonata-k380": {
+      "summary": {
+        "ja": "1781年にウィーンで出版された6曲のソナタ（K.296・376〜380）の1曲で、弟子のヨゼファ・アウエルンハンマーに献呈されました。",
+        "en": "One of six sonatas (K. 296 and 376–380) published in Vienna in 1781 and dedicated to Mozart's pupil Josepha Auernhammer."
+      }
+    },
+    "mozart-violin-sonata-k454": {
+      "summary": {
+        "ja": "1784年、イタリアのヴァイオリン奏者レジーナ・ストリナザッキのために書かれたソナタです。初演ではモーツァルトがほとんど書かれていないピアノ・パートを見ながら弾いたと伝えられています。",
+        "en": "Written in 1784 for the Italian violinist Regina Strinasacchi. At the premiere Mozart is said to have played from a piano part he had barely written down."
+      }
+    },
+    "mozart-violin-sonata-k481": {
+      "summary": {
+        "ja": "1785年にウィーンで作曲されたソナタです。終楽章は変奏曲になっています。",
+        "en": "A sonata composed in Vienna in 1785. Its finale is a set of variations."
+      }
+    },
+    "mozart-violin-sonata-k526": {
+      "summary": {
+        "ja": "1787年8月、オペラ《ドン・ジョヴァンニ》を作曲していた時期に書かれたソナタです。",
+        "en": "A sonata written in August 1787, while Mozart was working on the opera Don Giovanni."
+      }
+    },
+    "mozart-violin-sonata-k547": {
+      "summary": {
+        "ja": "1788年に作曲されたソナタで、モーツァルトは自作目録に「初心者のための小さなクラヴィーア・ソナタ、ヴァイオリン付き」と記しています。",
+        "en": "A sonata composed in 1788, which Mozart entered in his catalogue as “a little keyboard sonata for beginners, with a violin”."
+      }
+    },
+    "brahms-string-quartet-1": {
+      "summary": {
+        "ja": "1873年に出版された2曲の弦楽四重奏曲 Op.51 の1曲で、外科医で友人のテオドール・ビルロートに献呈されました。ブラームスはそれ以前に書いた多くの四重奏曲を破棄したといわれています。",
+        "en": "One of the two quartets Op. 51, published in 1873 and dedicated to Brahms's friend, the surgeon Theodor Billroth. Brahms is said to have destroyed many earlier quartets before releasing these."
+      }
+    },
+    "brahms-string-quartet-2": {
+      "summary": {
+        "ja": "1873年に出版された2曲の弦楽四重奏曲 Op.51 の1曲で、外科医で友人のテオドール・ビルロートに献呈されました。",
+        "en": "One of the two quartets Op. 51, published in 1873 and dedicated to Brahms's friend, the surgeon Theodor Billroth."
+      }
+    },
+    "brahms-string-quartet-3": {
+      "summary": {
+        "ja": "1875年に作曲された、ブラームス最後の弦楽四重奏曲 Op.67 です。第3楽章では、ほかの楽器が弱音器を付ける中でヴィオラが主役を務めます。",
+        "en": "String Quartet Op. 67, composed in 1875 — Brahms's last. In the third movement the viola takes the lead while the other instruments play muted."
+      }
+    },
+    "gade-novelletten-op53": {
+      "summary": {
+        "ja": "「ノヴェレッテ」第1集 Op.53 です。デンマークの作曲家ニルス・ゲーゼによる、弦楽合奏のための性格的小品集です。ゲーゼはメンデルスゾーンと親しく、彼の後を継いでライプツィヒ・ゲヴァントハウス管弦楽団を指揮しました。",
+        "en": "Novelletten No. 1, Op. 53. A set of character pieces for string orchestra by the Danish composer Niels W. Gade. Gade was a close associate of Mendelssohn and succeeded him as conductor of the Leipzig Gewandhaus Orchestra."
+      }
+    },
+    "gade-novelletten-op58": {
+      "summary": {
+        "ja": "「ノヴェレッテ」第2集 Op.58 です。デンマークの作曲家ニルス・ゲーゼによる、弦楽合奏のための性格的小品集です。ゲーゼはメンデルスゾーンと親しく、彼の後を継いでライプツィヒ・ゲヴァントハウス管弦楽団を指揮しました。",
+        "en": "Novelletten No. 2, Op. 58. A set of character pieces for string orchestra by the Danish composer Niels W. Gade. Gade was a close associate of Mendelssohn and succeeded him as conductor of the Leipzig Gewandhaus Orchestra."
+      }
+    },
+    "volkmann-serenade-1": {
+      "summary": {
+        "ja": "第1番 ハ長調 Op.62 です。主にペシュト（現在のブダペスト）で活動したドイツの作曲家ローベルト・フォルクマンによる、弦楽合奏のための3曲のセレナードの1曲です。",
+        "en": "No. 1 in C major, Op. 62. One of three serenades for string orchestra by Robert Volkmann, a German composer who worked mainly in Pest (today's Budapest)."
+      }
+    },
+    "volkmann-serenade-2": {
+      "summary": {
+        "ja": "第2番 ヘ長調 Op.63 です。主にペシュト（現在のブダペスト）で活動したドイツの作曲家ローベルト・フォルクマンによる、弦楽合奏のための3曲のセレナードの1曲です。",
+        "en": "No. 2 in F major, Op. 63. One of three serenades for string orchestra by Robert Volkmann, a German composer who worked mainly in Pest (today's Budapest)."
+      }
+    },
+    "volkmann-serenade-3": {
+      "summary": {
+        "ja": "第3番 ニ短調 Op.69 で、独奏チェロが加わります。主にペシュト（現在のブダペスト）で活動したドイツの作曲家ローベルト・フォルクマンによる、弦楽合奏のための3曲のセレナードの1曲です。",
+        "en": "No. 3 in D minor, Op. 69, with a solo cello. One of three serenades for string orchestra by Robert Volkmann, a German composer who worked mainly in Pest (today's Budapest)."
+      }
     }
   }
 }
