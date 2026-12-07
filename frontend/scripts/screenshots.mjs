@@ -459,9 +459,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await section("filters", async () => {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
-  const filterToggle = page.locator('button[aria-controls="score-filters"]');
-  if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
-  await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
+  const openFilters = async () => {
+    const filterToggle = page.locator('button[aria-controls="score-filters"]');
+    if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
+    await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
+  };
+  await openFilters();
   await page.locator('fieldset:has(legend:has-text("楽器")) button', { hasText: "ヴィオラ" }).first().click();
   await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();
   await page.waitForTimeout(300);
@@ -479,6 +482,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     const initial = await page.locator("#score-result-count").innerText();
     const all = Number((initial.match(/全\s*(\d+)/) ?? [])[1]);
     check(`${vpName}: scores initial shows all works`, all > 100 && !initial.includes("表示中"), initial);
+    await openFilters();
     await page.locator('fieldset:has(legend:has-text("演奏人数")) button', { hasText: "4人" }).first().click();
     await page.waitForTimeout(200);
     const fmtLabels = await page.locator('fieldset:has(legend:has-text("編成")) button').allInnerTexts();
