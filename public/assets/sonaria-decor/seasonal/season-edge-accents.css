@@ -1,0 +1,9 @@
+/* Optional seasonal edge accents; not imported by production. Use on decorative noninteractive sections only. */
+.sonaria-season-edge{position:relative;isolation:isolate}
+.sonaria-season-edge::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--sonaria-season-edge,none);background-repeat:no-repeat;background-position:right top;background-size:min(52vw,440px) auto;opacity:.55}
+[data-sonaria-season="spring"] .sonaria-season-edge{--sonaria-season-edge:radial-gradient(ellipse at 85% 15%,rgba(130,151,123,.12),transparent 68%)}
+[data-sonaria-season="summer"] .sonaria-season-edge{--sonaria-season-edge:radial-gradient(ellipse at 85% 15%,rgba(183,150,86,.11),transparent 68%)}
+[data-sonaria-season="autumn"] .sonaria-season-edge{--sonaria-season-edge:radial-gradient(ellipse at 85% 15%,rgba(161,115,73,.11),transparent 68%)}
+[data-sonaria-season="winter"] .sonaria-season-edge{--sonaria-season-edge:radial-gradient(ellipse at 85% 15%,rgba(24,43,69,.07),transparent 68%)}
+@media(prefers-contrast:more){.sonaria-season-edge::before{display:none}}
+@media(max-width:480px){.sonaria-season-edge::before{background-size:70vw auto;opacity:.35}}
