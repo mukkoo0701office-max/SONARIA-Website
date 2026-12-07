@@ -49,3 +49,11 @@ Static, responsive SVGs; no scripts, fonts, external dependencies, instruments, 
 - `monthly/december-starlight-dots.svg` — December; 960×540 viewBox, 621 UTF-8 bytes. Sparse gold dots and tiny cross-shaped highlights, without animated particles; avoid covering controls.
 
 All three are scalable static SVGs with no scripts, external assets, fonts, animations, instruments, or bows. Suggested implementation: a single decorative image with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` behind readable content. Test 320px mobile cropping and foreground contrast before use. These are only saved in the asset branch; no live imports, main merge, or deployment. The January–December monthly set is now complete, but no automatic switching is implemented.
+
+## 2026-12-08 weekday overlay set (Monday–Wednesday)
+
+- `weekday/monday-quiet-lines.svg` — Monday / quiet navy parallel phrase lines and two gold accents; 960×540 viewBox; 460 UTF-8 bytes. For a calm start of week, behind a hero or section background.
+- `weekday/tuesday-warm-arc.svg` — Tuesday / pale-gold corner radial wash and two arcs; 960×540 viewBox; 525 UTF-8 bytes. Use as a gentle warm accent, not over text.
+- `weekday/wednesday-water-ripple.svg` — Wednesday / still-water concentric ripple traces in muted sage and small gold accent; 960×540 viewBox; 452 UTF-8 bytes. Suitable for calm middle-of-week decoration.
+
+All are standalone static SVGs with no scripts, fonts, external requests, animations, instruments, or bows. The designs are separate from the existing `weekday/weekday-accents.css` tint layer and do not repeat the monthly seasonal compositions. Load **one** weekday overlay only as an optional background image; suggested HTML is `<img src="..." alt="" aria-hidden="true">` with CSS `pointer-events:none`. Check readability, mobile crop at 320px, and color contrast before release. The weekday selection logic and live integration are intentionally not included. Thursday–Sunday individual SVG overlays remain to be created.
