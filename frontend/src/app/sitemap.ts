@@ -36,7 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (publishedComposers.length > 0) add(libraryPaths.composers, locales);
   for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c));
   for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id));
-  for (const path of Object.values(toolPaths)) add(path, locales);
+  // 楽譜リスト（/list/）は noindex のため入れない
+  add(toolPaths.tuner, locales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return entries;

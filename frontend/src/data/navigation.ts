@@ -13,11 +13,11 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 // 「SONARIAについて」「お問い合わせ」はまとまりにせず、直接のリンク
 // 文言は dictionaries の header.groups・header.items
 export type NavGroupKey = "open" | "music" | "web";
-export type NavItemKey = "scores" | "teachers" | "composers" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "templates" | "consult" | "dx";
+export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "templates" | "consult" | "dx";
 
 export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[] }[] = [
   // 2026-12-07 運営者の指示: 「作曲家から探す」はメニューに出さない（楽譜検索・作品ページから辿れる）
-  { key: "open", items: ["scores", "teachers", "tuner"] },
+  { key: "open", items: ["scores", "teachers", "list", "tuner"] },
   // 管理人のレッスンは最優先（2026-12-03 運営者の決定）
   { key: "music", items: ["lessons", "bowing", "recording", "performance"] },
   { key: "web", items: ["templates", "consult", "webIndex", "dx"] },
@@ -34,6 +34,8 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
       return localizedPath(locale, libraryPaths.composers);
     case "tuner":
       return localizedPath(locale, toolPaths.tuner);
+    case "list":
+      return localizedPath(locale, toolPaths.list);
     case "lessons":
       return localizedPath(locale, pagePaths.lessons);
     case "bowing":
@@ -55,7 +57,7 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
 
 /** いま開いているページ（言語を除いたパス）がどのまとまりに属するか（ヘッダーのタブに印を付ける） */
 export function currentGroup(path: string): NavGroupKey | null {
-  if (path.startsWith("/scores/") || path.startsWith("/composers/") || path.startsWith("/teachers/") || path.startsWith("/tools/")) return "open";
+  if (path.startsWith("/scores/") || path.startsWith("/composers/") || path.startsWith("/teachers/") || path.startsWith("/tools/") || path.startsWith("/list/")) return "open";
   if (["/lessons/", "/bowing/", "/recording/", "/performance/", "/apply/"].some((p) => path.startsWith(p))) return "music";
   if (path.startsWith("/business/")) return "web";
   return null;

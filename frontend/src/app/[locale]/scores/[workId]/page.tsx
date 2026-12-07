@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import type { Metadata } from "next";
 import { curatorNoteFor } from "@/data/scores/curatorNotes";
@@ -19,6 +21,7 @@ import { libraryPaths } from "@/data/scores/paths";
 import { filtersToSearch } from "@/lib/scores/filters";
 import type { Work } from "@/data/scores/types";
 import { pagePaths } from "@/data/site";
+import { toolPaths } from "@/data/tools";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -66,6 +69,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const assets = work.editions.flatMap((e) => e.assets);
   const parts = [...new Set(assets.map((a) => t.parts[a.part]))].join(locale === "ja" ? "・" : ", ");
   const preview = assets.find((a) => a.preview)?.preview;
+  // シェア用のカード画像（tools/og/work_cards.py が作る 1200×630）。まだなければ楽譜の 1 ページ目の画像を使う
+  const card = `/og/works/${work.id}.jpg`;
+  const hasCard = existsSync(join(process.cwd(), "public", card));
   return pageMetadata({
     locale,
     path: `/scores/${work.id}/`,
@@ -73,7 +79,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t.work.metaDescription(tr(c.name, locale), tr(work.title, locale), catalogLabel(work), parts),
     availableLocales: workLocales(work),
     type: "article",
-    image: preview ? { url: preview.file, width: preview.width, height: preview.height, alt: t.work.previewAlt(tr(work.title, locale)) } : null,
+    image: hasCard
+      ? { url: card, width: 1200, height: 630, alt: t.work.previewAlt(tr(work.title, locale)) }
+      : preview
+        ? { url: preview.file, width: preview.width, height: preview.height, alt: t.work.previewAlt(tr(work.title, locale)) }
+        : null,
   });
 }
 
@@ -266,7 +276,19 @@ export default async function WorkPage({ params }: Props) {
               {[...e.assets]
                 .sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part))
                 .map((a) => (
-                  <PdfFile key={a.id} label={partLabel(t, locale, a)} file={a.file} remote={usesRemotePdf ? a.remote : null} filename={a.filename} pages={a.pages} bytes={a.bytes} preview={a.preview} locale={locale} />
+                  <PdfFile
+                    key={a.id}
+                    label={partLabel(t, locale, a)}
+                    file={a.file}
+                    remote={usesRemotePdf ? a.remote : null}
+                    filename={a.filename}
+                    pages={a.pages}
+                    bytes={a.bytes}
+                    preview={a.preview}
+                    locale={locale}
+                    listItem={{ w: work.id, e: e.id, a: a.id }}
+                    listHref={localizedPath(locale, toolPaths.list)}
+                  />
                 ))}
             </ul>
           </div>
