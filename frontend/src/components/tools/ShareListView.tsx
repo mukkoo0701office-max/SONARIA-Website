@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/data/dictionaries/types";
 import type { Locale } from "@/lib/i18n";
 import { trackEvent } from "@/lib/analytics";
@@ -15,7 +15,8 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 // - URL に ?i= があれば「共有されたリスト」（読むだけ。各パートの PDF・作品ページ・メトロノームへ）
 // - なければ「自分のリスト」（端末に保存。担当の名前・テンポ・基準ピッチを付けてリンクを作る）
 // 作品名や PDF の URL は、開いたときに索引（/data/{言語}/list-index.json）を読んで ID から引く
-export default function ShareListView({ copy, locale, links }: { copy: Copy; locale: Locale; links: { scores: string; tuner: string } }) {
+// ad: 共有されたリストのときだけ最下部に出す広告枠（ページ側から渡す。自分のリストの編集画面には出さない）
+export default function ShareListView({ copy, locale, links, ad }: { copy: Copy; locale: Locale; links: { scores: string }; ad?: ReactNode }) {
   const [shared, setShared] = useState<ShareList | null>(null);
   const [mine, setMine] = useState<ShareList>({ items: [] });
   const [ready, setReady] = useState(false);
@@ -71,7 +72,6 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
   if (!ready) return <p className="text-sm text-muted">{copy.loading}</p>;
 
   const list = shared ?? mine;
-  const metronomeHref = list.bpm ? `${links.tuner}?bpm=${list.bpm}${list.ref ? `&ref=${list.ref}` : ""}` : null;
   const btn =
     "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
@@ -84,18 +84,6 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
         <p role="alert" className="mt-6 rounded-card border border-error bg-error-bg p-4 text-sm text-error">
           {copy.loadError}
         </p>
-      )}
-
-      {/* 共有されたリストの設定（テンポ・基準ピッチ） */}
-      {shared && (list.bpm || list.ref) && (
-        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-card border border-line bg-card p-4 text-sm">
-          {list.ref && <span className="font-semibold text-navy">{fill(copy.reference, { ref: list.ref })}</span>}
-          {metronomeHref && (
-            <Link href={metronomeHref} className={`${btn} border-navy bg-navy text-white hover:brightness-95`}>
-              {fill(copy.openMetronome, { bpm: list.bpm! })}
-            </Link>
-          )}
-        </div>
       )}
 
       {list.items.length === 0 ? (
@@ -176,38 +164,13 @@ export default function ShareListView({ copy, locale, links }: { copy: Copy; loc
         </button>
       )}
 
-      {/* 自分のリスト: テンポ・基準ピッチとリンクの送信 */}
+      {/* 広告: 共有されたリストの最下部。ダウンロード・編集のボタンから十分に離す（枠に区切り線があるため、ここでは線を引かない） */}
+      {shared && ad && <div className="mb-4 mt-14">{ad}</div>}
+
+      {/* 自分のリスト: リンクの送信 */}
       {!shared && mine.items.length > 0 && (
         <section aria-labelledby="list-send" className="mt-8 rounded-card border border-line bg-card p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label>
-              <span className="block text-xs font-semibold text-muted">{copy.tempoLabel}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={30}
-                max={300}
-                value={mine.bpm ?? ""}
-                placeholder="BPM"
-                onChange={(e) => update({ ...mine, bpm: e.target.value ? Number(e.target.value) : undefined })}
-                className="mt-1 w-full rounded-control border border-muted bg-card px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-navy"
-              />
-            </label>
-            <label>
-              <span className="block text-xs font-semibold text-muted">{copy.referenceLabel}</span>
-              <select
-                value={mine.ref ?? ""}
-                onChange={(e) => update({ ...mine, ref: e.target.value ? (Number(e.target.value) as 440 | 442) : undefined })}
-                className="mt-1 w-full rounded-control border border-muted bg-card px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-navy"
-              >
-                <option value="">{copy.none}</option>
-                <option value="440">A = 440 Hz</option>
-                <option value="442">A = 442 Hz</option>
-              </select>
-            </label>
-          </div>
-
-          <h2 id="list-send" className="mt-6 text-sm font-bold text-navy">
+          <h2 id="list-send" className="text-sm font-bold text-navy">
             {copy.linkHeading}
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">

@@ -1,5 +1,6 @@
 // 楽譜リスト（2026-12-08 運営者の決定: シェアすることがシェアする人の役に立つ仕組み）。
-// - 講師→生徒: 練習する楽譜（パート）とテンポ・基準ピッチをまとめたリンクを送る
+// - 講師→生徒: 練習する楽譜（パート）をまとめたリンクを送る
+// 2026-12-08 運営者の指示: テンポ・基準ピッチは付けない（以前のリンクに残っていても読み飛ばす）
 // - 合奏: パートごとに担当者の名前を付けたリンクをグループに貼る
 // リストはサーバーに保存しない。作成中のリストは端末（localStorage）、共有するリストは URL のクエリだけに入れる
 
@@ -8,7 +9,7 @@ export const NAME_MAX = 20;
 export const LIST_STORAGE_KEY = "sonaria-share-list";
 
 export type ListItem = { w: string; e: string; a: string; who?: string };
-export type ShareList = { items: ListItem[]; bpm?: number; ref?: 440 | 442 };
+export type ShareList = { items: ListItem[] };
 
 const ID = /^[a-z0-9][a-z0-9-]{0,120}$/i;
 
@@ -30,18 +31,14 @@ export function cleanList(list: ShareList): ShareList {
     items.push({ w: it.w, e: it.e, a: it.a, ...(cleanName(it.who) ? { who: cleanName(it.who) } : {}) });
     if (items.length >= LIST_MAX_ITEMS) break;
   }
-  const bpm = typeof list.bpm === "number" && Number.isFinite(list.bpm) ? Math.min(300, Math.max(30, Math.round(list.bpm))) : undefined;
-  const ref = list.ref === 440 || list.ref === 442 ? list.ref : undefined;
-  return { items, ...(bpm ? { bpm } : {}), ...(ref ? { ref } : {}) };
+  return { items };
 }
 
-/** リストを URL のクエリにする（例: ?i=作品~版~ファイル~名前&i=...&bpm=80&ref=442） */
+/** リストを URL のクエリにする（例: ?i=作品~版~ファイル~名前&i=...） */
 export function encodeList(list: ShareList): string {
   const c = cleanList(list);
   const q = new URLSearchParams();
   for (const it of c.items) q.append("i", [it.w, it.e, it.a, ...(it.who ? [it.who.replace(/~/g, "-")] : [])].join("~"));
-  if (c.bpm) q.set("bpm", String(c.bpm));
-  if (c.ref) q.set("ref", String(c.ref));
   return q.toString();
 }
 
@@ -53,7 +50,7 @@ export function decodeList(search: string): ShareList | null {
     const [w, e, a, ...rest] = s.split("~");
     return { w, e, a, who: rest.join("~") || undefined } as ListItem;
   });
-  return cleanList({ items, bpm: q.get("bpm") ? Number(q.get("bpm")) : undefined, ref: Number(q.get("ref")) as 440 | 442 });
+  return cleanList({ items });
 }
 
 export function loadList(): ShareList {

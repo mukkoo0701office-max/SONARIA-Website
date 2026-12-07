@@ -824,9 +824,6 @@ export type Dictionary = {
     whoPlaceholder: string;
     remove: string;
     clear: string;
-    tempoLabel: string;
-    referenceLabel: string;
-    none: string;
     linkHeading: string;
     copy: string;
     copied: string;
@@ -836,8 +833,6 @@ export type Dictionary = {
     download: string;
     pages: string;
     openWork: string;
-    openMetronome: string;
-    reference: string;
     editCopy: string;
     missing: string;
     loading: string;

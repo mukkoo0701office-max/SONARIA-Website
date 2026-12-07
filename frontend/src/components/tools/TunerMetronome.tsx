@@ -47,19 +47,6 @@ export default function TunerMetronome({ copy }: { copy: Copy }) {
   const [metroOn, setMetroOn] = useState(false);
   const [beat, setBeat] = useState(false);
 
-  // 楽譜リストのリンク（?bpm=80&ref=442）から開いたときは、そのテンポ・基準ピッチにする（2026-12-08）
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const b = Number(q.get("bpm"));
-    if (b) {
-      const v = clampBpm(b);
-      setBpm(v);
-      setBpmText(String(v));
-    }
-    const r = Number(q.get("ref"));
-    if (r === 440 || r === 442) setReference(r);
-  }, []);
-
   useEffect(() => {
     if (typeof window === "undefined" || !("AudioContext" in window || "webkitAudioContext" in window)) {
       setSupported(false);
