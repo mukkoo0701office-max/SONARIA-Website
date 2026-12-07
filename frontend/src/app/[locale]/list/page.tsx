@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import Container from "@/components/layout/Container";
 import ShareListView from "@/components/tools/ShareListView";
 import { getDictionary } from "@/data/dictionaries";
@@ -20,13 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // 楽譜リスト（2026-12-08）。作成中のリストは端末に、共有するリストはリンク（URL のクエリ）にだけ入る
 export default async function ListPage({ params }: Props) {
   const { locale } = await params;
-  const t = getDictionary(locale as Locale).shareList;
+  const dict = getDictionary(locale as Locale);
+  const t = dict.shareList;
   return (
     <Container className="py-8 sm:py-12">
       <ShareListView
         copy={t}
         locale={locale as Locale}
-        links={{ scores: localizedPath(locale as Locale, pagePaths.scores), tuner: localizedPath(locale as Locale, toolPaths.tuner) }}
+        links={{ scores: localizedPath(locale as Locale, pagePaths.scores) }}
+        ad={<AdSenseSlot unit="tools-list-bottom" t={dict.library.adsense} />}
       />
     </Container>
   );

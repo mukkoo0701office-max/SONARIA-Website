@@ -37,7 +37,7 @@ export const adPlacements: Record<AdPlacement, AdConfig> = {
 // - client / slot が未設定の間は広告コードを読み込まない。本番の一般利用者にはダミー広告を出さない（プレビュー時だけ枠の位置を表示）
 // TODO: AdSense の審査に通ったら client（ca-pub-…）と slot（広告ユニット ID）を設定し、enabled を true にする（運営者の承認が必要）
 
-export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list" | "tools-tuner-bottom";
+export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list" | "tools-tuner-bottom" | "tools-list-bottom";
 
 export type AdSenseConfig = {
   enabled: boolean;
@@ -65,6 +65,8 @@ export const adsenseConfig: AdSenseConfig = {
     "teachers-in-list": { slot: "", enabled: true },
     // チューナー／メトロノーム下部。操作から離れた位置に置く。
     "tools-tuner-bottom": { slot: "", enabled: true },
+    // 2026-12-08 運営者の指示: 共有された楽譜リスト（リンクから開いたページ）の最下部に 1 枠。ダウンロードのボタンから離して置く
+    "tools-list-bottom": { slot: "", enabled: true },
   },
   pages: { work: true, composer: true, category: true, teachers: true, tools: true },
   googleManaged: { autoAds: false, vignette: false, anchor: false },

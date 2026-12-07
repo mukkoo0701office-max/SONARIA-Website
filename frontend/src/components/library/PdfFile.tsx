@@ -47,7 +47,8 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
             alt={t.previewAlt(label)}
             loading="lazy"
             decoding="async"
-            className="h-auto w-20 flex-none rounded border border-line bg-white"
+            // 横並び（flex）の中では、画像が行の高さまで縦に引き伸ばされる。self-start で本来の縦横比のまま上に揃える
+            className="h-auto w-20 flex-none self-start rounded border border-line bg-white object-contain"
           />
         )}
         <div className="min-w-0 flex-1">
