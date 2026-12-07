@@ -94,7 +94,7 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
         </div>
       </article>
       {form && (
-        <section id="order" aria-labelledby="order-heading" className="mt-8 scroll-mt-24">
+        <section id="order" aria-labelledby="order-heading" className="mt-8 scroll-mt-32">
           <h2 id="order-heading" className="mb-4 text-xl font-bold sm:text-2xl">
             {form.heading}
           </h2>

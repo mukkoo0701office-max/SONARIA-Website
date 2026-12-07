@@ -1,11 +1,15 @@
 import Container from "@/components/layout/Container";
 import HeroCarousel from "@/components/home/HeroCarousel";
-import ServicePickup from "@/components/home/ServicePickup";
+import PickupRow, { type PickupItem } from "@/components/home/PickupRow";
 import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
 import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
 import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
-import { composerLocales, publishedComposers, suggestComposerList, workSummaries, worksByComposer } from "@/data/scores/catalog";
+import { composerLocales, composerOf, newestWorks, publishedComposers, suggestComposerList, workLocales, workSummaries, worksByComposer } from "@/data/scores/catalog";
+import { pickupTeachersImage, siteImages } from "@/data/images";
+import { navItemHref } from "@/data/navigation";
+import { services } from "@/data/services";
+import { pagePaths } from "@/data/site";
 import { formations } from "@/data/works";
 import { libraryPaths } from "@/data/scores/paths";
 import { getDictionary } from "@/data/dictionaries";
@@ -15,7 +19,8 @@ import { tr, localizedPath, type Locale } from "@/lib/i18n";
 type Props = { params: Promise<{ locale: string }> };
 
 // トップページ（トップページ改修指示書 v1.0）
-// 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（有料サービス）。フッターは共通レイアウト
+// 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（新着の楽譜・SONARIA Open・音楽サービス・Web・AI）。フッターは共通レイアウト
+// 2026-12-07 運営者の指示: ピックアップをまとまりごとに複数並べる（ヘッダーのまとまりと同じ）
 // 2026-12-03: h1 を読み上げ専用から画面に見える見出しに変更（自動で切り替わるスライドだけでは、サイトが何かが固定されないため）
 export default async function HomePage({ params }: Props) {
   const { locale: raw } = await params;
@@ -30,6 +35,31 @@ export default async function HomePage({ params }: Props) {
     .map((c) => ({ id: c.id, name: tr(c.short ?? c.name, locale), href: localizedPath(composerLocales(c).includes(locale) ? locale : "ja", libraryPaths.composer(c.id)) }));
   // 入力補完の候補に使う作曲家（作品がある全員）。リンク先は実在するページだけ
   const suggestComposers = suggestComposerList(locale);
+
+  // ---- ピックアップ（2026-12-07） ----
+  const p = dict.homePickups;
+  const newest: PickupItem[] = newestWorks(8).map((w) => ({
+    key: w.id,
+    href: localizedPath(workLocales(w).includes(locale) ? locale : "ja", libraryPaths.work(w.id)),
+    title: tr(w.title, locale),
+    body: tr(composerOf(w).short ?? composerOf(w).name, locale),
+  }));
+  const openItems: PickupItem[] = [
+    { key: "scores", href: navItemHref("scores", locale), ...p.openItems.scores, image: siteImages.scores },
+    { key: "teachers", href: navItemHref("teachers", locale), ...p.openItems.teachers, image: pickupTeachersImage },
+    { key: "composers", href: navItemHref("composers", locale), ...p.openItems.composers, image: siteImages.profile },
+  ];
+  // 音楽サービス（管理人の有料サービス。Web 事業は Web・AI の列へ）
+  const musicItems: PickupItem[] = services
+    .filter((sv) => sv.page !== "web")
+    .map((sv) => ({ key: sv.key, href: localizedPath(locale, pagePaths[sv.page as Exclude<typeof sv.page, "web">]), ...dict.servicesPickup.items[sv.key], image: siteImages[sv.image] }));
+  const webItems: PickupItem[] = (["templates", "consult", "dx"] as const).map((k) => ({
+    key: k,
+    href: k === "templates" ? `${navItemHref(k, locale)}#templates` : navItemHref(k, locale),
+    ...p.webItems[k],
+    ...(k === "templates" ? { image: siteImages.web } : {}),
+  }));
+  const rowLabels = { linkLabel: dict.common.learnMore, prevLabel: dict.servicesPickup.prev, nextLabel: dict.servicesPickup.next };
 
   // サイト全体の構造化データ（運営者は SONARIA という名称で表す。個人名は出さない）
   const ld = [
@@ -49,21 +79,37 @@ export default async function HomePage({ params }: Props) {
       </Container>
 
       {/* id はトップの見出しにある入口リンクの飛び先。固定ヘッダーに隠れないよう scroll-mt を付ける */}
-      <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-28 lg:mt-20 xl:scroll-mt-40">
+      <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-32 lg:mt-20 ">
         <Container width="wide">
           <ScoreQuickSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} formations={formations.filter((f) => workSummaries.some((w) => w.formation === f))} />
         </Container>
       </section>
 
-      <section id="teacher-search" aria-labelledby="teacher-search-heading" className="mt-10 scroll-mt-28 lg:mt-12 xl:scroll-mt-40">
+      <section id="teacher-search" aria-labelledby="teacher-search-heading" className="mt-10 scroll-mt-32 lg:mt-12 ">
         <Container width="wide">
           <TeacherQuickSearch locale={locale} />
         </Container>
       </section>
 
-      <section aria-labelledby="pickup-heading" className="mt-14 lg:mt-20">
+      {/* ピックアップ: まとまりごとの横スクロールの列 */}
+      <section aria-labelledby="pickup-newest" className="mt-14 lg:mt-20">
         <Container width="wide">
-          <ServicePickup locale={locale} />
+          <PickupRow id="pickup-newest" heading={p.newest.heading} lead={p.newest.lead} items={newest} more={{ href: `${localizedPath(locale, pagePaths.scores)}#newest`, label: p.newest.more }} {...rowLabels} />
+        </Container>
+      </section>
+      <section aria-labelledby="pickup-open" className="mt-12 lg:mt-16">
+        <Container width="wide">
+          <PickupRow id="pickup-open" heading={p.open.heading} lead={p.open.lead} items={openItems} {...rowLabels} />
+        </Container>
+      </section>
+      <section aria-labelledby="pickup-music" className="mt-12 lg:mt-16">
+        <Container width="wide">
+          <PickupRow id="pickup-music" heading={p.music.heading} lead={p.music.lead} items={musicItems} note={dict.servicesPickup.note} {...rowLabels} />
+        </Container>
+      </section>
+      <section aria-labelledby="pickup-web" className="mt-12 lg:mt-16">
+        <Container width="wide">
+          <PickupRow id="pickup-web" heading={p.web.heading} lead={p.web.lead} items={webItems} {...rowLabels} />
         </Container>
       </section>
     </>

@@ -57,3 +57,6 @@ export const pageBanners: Record<BannerKey, SiteImage> = {
   composers: { src: "/images/site/home-card-scores.jpg", width: 800, height: 534, focus: "60% 50%" },
   teacherRegister: { src: "/images/site/home-card-teachers.jpg", width: 890, height: 593, focus: "50% 50%" },
 };
+
+// トップのピックアップ「講師を探す」の写真（ピアノを弾く手元。生成 AI・顔なし）
+export const pickupTeachersImage: SiteImage = { src: "/images/site/home-card-piano-hands.jpg", width: 1536, height: 1024, focus: "45% 60%" };

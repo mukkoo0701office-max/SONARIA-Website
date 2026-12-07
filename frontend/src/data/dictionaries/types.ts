@@ -1,3 +1,4 @@
+import type { NavGroupKey, NavItemKey } from "@/data/navigation";
 import type { ContactTopic } from "@/data/contact";
 import type { BudgetRange, PerformanceEnsemble, ScheduleMode, TimeSlot } from "@/data/orders/performance";
 import type { ImageKey } from "@/data/images";
@@ -57,6 +58,12 @@ export type Dictionary = {
     menuOpen: string;
     menuClose: string;
     homeLinkLabel: string;
+    // 2026-12-07: 上部のアイコン付きメニュー（data/navigation.ts）
+    search: string;
+    about: string;
+    contact: string;
+    groups: Record<NavGroupKey, { label: string; lead: string }>;
+    items: Record<NavItemKey, { label: string; desc: string }>;
   };
   footer: {
     siteLinksHeading: string;
@@ -142,6 +149,15 @@ export type Dictionary = {
     // 講師がまだ公開されていないときに、検索フォームの代わりに出す案内
     noneYetHeading: string;
     noneYetBody: string;
+  };
+  // トップページのピックアップ（2026-12-07: まとまりごとに複数並べる）
+  homePickups: {
+    open: { heading: string; lead: string };
+    newest: { heading: string; lead: string; more: string };
+    music: { heading: string; lead: string };
+    web: { heading: string; lead: string };
+    openItems: Record<"scores" | "teachers" | "composers", { title: string; body: string }>;
+    webItems: Record<"templates" | "consult" | "dx", { title: string; body: string }>;
   };
   servicesPickup: {
     heading: string;

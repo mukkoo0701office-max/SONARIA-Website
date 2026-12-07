@@ -8,7 +8,7 @@ export type ServiceKey = "bowing" | "lessons" | "recording" | "performance" | "w
 
 export type Service = {
   key: ServiceKey;
-  // "web" は Web 事業（ホームページ制作）。日本語・英語のページしかないため、ほかの言語では英語のページへ（ServicePickup）
+  // "web" は Web 事業（ホームページ制作）。日本語・英語のページしかないため、ほかの言語では英語のページへ（トップのピックアップ）
   page: PageKey | "web";
   image: ImageKey;
   price: null | { amount: number; currency: "JPY" | "USD"; note?: string };
