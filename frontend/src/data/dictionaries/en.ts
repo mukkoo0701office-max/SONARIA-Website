@@ -53,7 +53,7 @@ export const en: Dictionary = {
       scores: { label: "Find scores", desc: "Download public-domain scores for free" },
       teachers: { label: "Find a teacher", desc: "Search teachers trained at music colleges" },
       composers: { label: "Browse by composer", desc: "Works listed by composer" },
-      tuner: { label: "Reference Tone & Metronome", desc: "Reference tones and a click in your browser" },
+      tuner: { label: "Tuner & Metronome", desc: "Tuner and metronome in your browser" },
       lessons: { label: "Lessons", desc: "Violin lessons (studio and home visits)" },
       bowing: { label: "Bowing & fingering", desc: "Fingerings and bowings written into your score" },
       recording: { label: "Recording requests", desc: "Live violin, recorded remotely" },
@@ -170,7 +170,7 @@ export const en: Dictionary = {
       scores: { title: "Find scores", body: "Search public-domain scores by composer, ensemble or instrument and download them for free." },
       teachers: { title: "Find a teacher", body: "Search teachers trained at music colleges by area and instrument. Listing and contact are free." },
       composers: { title: "Browse by composer", body: "From Bach to Debussy, works grouped by composer." },
-      tuner: { title: "Reference Tone & Metronome", body: "Open-string and chromatic reference tones (A=440/442 Hz) and a metronome with time signatures, ready in your browser." },
+      tuner: { title: "Tuner & Metronome", body: "A tuner with open-string and chromatic tones (A=440/442 Hz), plus a simple metronome." },
     },
     webItems: {
       templates: { title: "Website templates", body: "Three designs for musicians, studios and shops. Try them for free." },
@@ -1191,9 +1191,9 @@ export const en: Dictionary = {
   },
   tools: {
     tuner: {
-      pageTitle: "Reference Tone & Metronome",
-      lead: "A reference tone (drone) and a metronome, ready to use in your browser. Free, no sign-up needed.",
-      toneHeading: "Reference tone",
+      pageTitle: "Tuner & Metronome",
+      lead: "A tuner and a metronome, ready to use in your browser. Free, no sign-up needed.",
+      toneHeading: "Tuner",
       toneHelp: "The selected note plays continuously — use it to tune, or as a pitch reference for scales and double stops.",
       modeLabel: "Choose notes",
       modeOpen: "Open strings",
@@ -1206,8 +1206,6 @@ export const en: Dictionary = {
       bpmLabel: "Tempo (BPM)",
       slower: "Decrease tempo by 1",
       faster: "Increase tempo by 1",
-      beatsLabel: "Time signature (accent)",
-      beatsNone: "None",
       playClick: "Start",
       stop: "Stop",
       unsupported: "This browser does not support audio playback (Web Audio). Please open the page in a recent version of Chrome, Safari, Edge or Firefox.",
@@ -1215,7 +1213,7 @@ export const en: Dictionary = {
       notesHeading: "Notes",
       notes: [
         "On iPhone and iPad, no sound may play while silent mode is on. Turn silent mode off and raise the volume.",
-        "The reference tone and the metronome can play together.",
+        "The tuner and metronome cannot play together. Starting either one stops the other.",
         "Switching to another tab or app stops the metronome, so the beat does not drift.",
         "The tempo range is 30–300 BPM. All sound is generated on your device; nothing is sent anywhere.",
       ],
@@ -1224,7 +1222,7 @@ export const en: Dictionary = {
   seasonal: {
     weekend: "Practising this weekend?",
     weekendScores: "Find scores",
-    weekendTuner: "Reference Tone & Metronome",
+    weekendTuner: "Tuner & Metronome",
     musicDays: {
       musicDay: "Today is Fête de la Musique — a celebration of music held around the world on the summer solstice.",
       internationalMusicDay: "Today is International Music Day, established by the International Music Council in 1975.",
