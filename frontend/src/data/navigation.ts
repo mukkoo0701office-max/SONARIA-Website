@@ -16,7 +16,8 @@ export type NavGroupKey = "open" | "music" | "web";
 export type NavItemKey = "scores" | "teachers" | "composers" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "templates" | "consult" | "dx";
 
 export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[] }[] = [
-  { key: "open", items: ["scores", "teachers", "composers", "tuner"] },
+  // 2026-12-07 運営者の指示: 「作曲家から探す」はメニューに出さない（楽譜検索・作品ページから辿れる）
+  { key: "open", items: ["scores", "teachers", "tuner"] },
   // 管理人のレッスンは最優先（2026-12-03 運営者の決定）
   { key: "music", items: ["lessons", "bowing", "recording", "performance"] },
   { key: "web", items: ["templates", "consult", "webIndex", "dx"] },
