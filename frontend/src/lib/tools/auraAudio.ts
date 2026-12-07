@@ -159,7 +159,8 @@ export class ToneEngine {
     ++this.generation;
     if (!this.gain || !shared) return;
     this.gain.gain.cancelScheduledValues(shared.currentTime);
-    this.gain.gain.setTargetAtTime(0, shared.currentTime, 0.01);
+    // 排他切替時に残響が重ならないように即時ミュート。
+    this.gain.gain.setValueAtTime(0, shared.currentTime);
   }
 }
 
@@ -168,6 +169,7 @@ export class MetronomeEngine {
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextTime = 0;
   private buffer: AudioBuffer | null = null;
+  private scheduled = new Set<AudioBufferSourceNode>();
   private bpm = 120;
   /** クリックが鳴る時刻に呼ぶ。アクセント・拍子の区別は付けない。 */
   onBeat: (() => void) | null = null;
@@ -185,6 +187,8 @@ export class MetronomeEngine {
         // すべての拍を同じ音色・同じ音量で鳴らす。
         const src = ctx.createBufferSource();
         src.buffer = this.buffer;
+        this.scheduled.add(src);
+        src.onended = () => this.scheduled.delete(src);
         src.connect(ctx.destination);
         src.start(this.nextTime);
         const delay = Math.max(0, (this.nextTime - ctx.currentTime) * 1000);
@@ -209,5 +213,10 @@ export class MetronomeEngine {
     ++this.generation;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
+    // Web Audio先読み予約済みのクリックもキャンセルする。
+    for (const source of this.scheduled) {
+      try { source.stop(); } catch { /* 再生済みのソースは停止済み */ }
+    }
+    this.scheduled.clear();
   }
 }
