@@ -2289,5 +2289,42 @@
     "position": "A Czech composer known for the cycle of symphonic poems Má vlast. His String Quartet No. 1 is subtitled “From My Life”."
    }
   }
+ },
+ {
+  "id": "bruckner",
+  "name": {
+   "ja": "アントン・ブルックナー",
+   "en": "Anton Bruckner",
+   "original": "Anton Bruckner"
+  },
+  "short": {
+   "ja": "ブルックナー",
+   "en": "Bruckner"
+  },
+  "aliases": [
+   "Bruckner",
+   "ブルックナー"
+  ],
+  "born": "1824-09-04",
+  "died": "1896-10-11",
+  "nationality": {
+   "ja": "オーストリア",
+   "en": "Austria"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bruckner,_Anton"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "オーストリアの作曲家・オルガニストで、交響曲で知られます。"
+   },
+   "en": {
+    "position": "An Austrian composer and organist known for his symphonies."
+   }
+  }
  }
 ]

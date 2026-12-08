@@ -22,6 +22,9 @@ export const REQUIRED_PARTS = {
   "string-orchestra": [["violin1"], ["violin2"], ["viola"], ["cello"]],
   "piano-trio": [["violin", "violin1"], ["cello"], ["piano"]],
   "piano-quartet": [["violin", "violin1"], ["viola"], ["cello"], ["piano"]],
+  // 五重奏は第2ヴィオラ・第2チェロ・コントラバスのどれが入るかが曲ごとに違うため、共通の 4 パートだけを必須にする（5 人目は受け入れ時に目視で確認）
+  "string-quintet": [["violin1"], ["violin2"], ["viola"], ["cello"]],
+  "piano-quintet": [["violin1"], ["violin2"], ["viola"], ["cello"], ["piano"]],
   "violin-piano": [["violin", "solo"], ["piano", "score"]],
   "viola-piano": [["viola", "solo"], ["piano", "score"]],
   "cello-piano": [["cello", "solo"], ["piano", "score"]],
