@@ -87,3 +87,10 @@ All are static SVGs, no script, animation, external asset, instrument or bow. Fo
 - `seasonal/deep-winter-stillness.svg` — January–February, 960×540 viewBox, 560 UTF-8 bytes. Soft navy lower-left winter haze and two still horizontal contours with one tiny gold geometric snowflake at upper-right. Distinct from January's frost geometry and February's warm halo.
 
 Both are static, scalable, decorative-only SVGs with no scripts, external assets, fonts, animation, string instruments, or bows. Use at most one overlay per section behind content; provide `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Verify text contrast and cropping at 320px before adoption. These are proposals on the asset branch only; no production import, main merge, or deployment.
+
+## 2026-12-08 transitional seasonal overlays (late spring / early autumn)
+
+- `seasonal/late-spring-canopy.svg` — May–June; 960×540 viewBox; 688 UTF-8 bytes. Sparse upper-right canopy silhouette, fine navy branches and muted gold leaf accents. Different from spring-leaves and early-spring-window; intended for spacious background areas, not headings.
+- `seasonal/early-autumn-terrace.svg` — September–October; 960×540 viewBox; 517 UTF-8 bytes. Quiet lower-left terrace geometry and restrained gold contour, distinct from harvest lines, copper arc, and paper grain.
+
+Both are scalable static SVGs with no scripts, external references, fonts, animation, string instruments, or bows. Use a single decorative overlay per section, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Test mobile crop at 320px and actual text/control contrast before release. No production imports, main merge, or deployment.
