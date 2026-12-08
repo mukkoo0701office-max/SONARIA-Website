@@ -18,9 +18,9 @@ export function buildNotifyMail(kind: Kind, receipt: string, at: Date, dashboard
   const jst = new Date(at.getTime() + 9 * 60 * 60 * 1000).toISOString().replace("T", " ").slice(0, 16);
   const label = KIND_LABEL[kind];
   return {
-    subject: `[SONARIA] ${label}が届きました（${receipt}）`,
+    subject: `[STRAURA] ${label}が届きました（${receipt}）`,
     text: [
-      `SONARIA のフォームから${label}が届きました。`,
+      `STRAURA のフォームから${label}が届きました。`,
       "",
       `受付番号: ${receipt}`,
       `種類: ${label}`,

@@ -57,7 +57,7 @@ async function requestInfo(id: string): Promise<ReqInfo | null> {
 
 async function signature(): Promise<string> {
   const r = await sql!`select value from private.settings where key = 'mail_signature'`;
-  return (r[0] as { value: string } | undefined)?.value ?? "SONARIA";
+  return (r[0] as { value: string } | undefined)?.value ?? "STRAURA";
 }
 
 /** 送る文面を作る（確定は日時を入れる） */

@@ -15,7 +15,7 @@ import type {
 } from "./types";
 
 const ja = {
-  brand: "SONARIA 管理",
+  brand: "STRAURA 管理",
   demoBanner: "デモデータを表示しています。実在の人物・案件・売上ではありません。外部サービス（認証・データベース・メール・決済・アクセス解析）は未接続です。",
   nav: {
     dashboard: "ホーム",
@@ -78,7 +78,7 @@ const ja = {
   },
   login: {
     title: "管理者ログイン",
-    lead: "SONARIA の管理者専用ページです。",
+    lead: "STRAURA の管理者専用ページです。",
     email: "メールアドレス",
     password: "パスワード",
     submit: "ログイン",
@@ -402,7 +402,7 @@ const ja = {
     tabs: { analysis: "広告分析", settings: "広告管理" },
     originLabel: "出どころ",
     origins: { adsense_api: "AdSense API", site: "サイト内の計測" },
-    originNote: "「AdSense API」は Google の AdSense Management API から取得する値、「サイト内の計測」は SONARIA のアクセス解析から算出する値です。",
+    originNote: "「AdSense API」は Google の AdSense Management API から取得する値、「サイト内の計測」は STRAURA のアクセス解析から算出する値です。",
     notConnected: "AdSense Management API・アクセス解析は未接続です。接続するまで実績は表示しません。",
     earnings: "AdSense 推定収益",
     pageRpm: "ページ RPM",
@@ -426,7 +426,7 @@ const ja = {
     unit: "広告枠",
     page: "ページ",
     estimatedNote: "AdSense の収益は推定値です（月末に確定し、調整されることがあります）。",
-    siteManaged: "SONARIA 側で管理する設定",
+    siteManaged: "STRAURA 側で管理する設定",
     siteManagedNote: "第 1 段階（静的サイト）では、この設定を data/ads.ts に反映して PR で公開します。この画面からは配信に接続していません。",
     googleManaged: "Google 側（AdSense の管理画面）で管理する設定",
     googleManagedNote: "以下はサイトから変更できません。AdSense の管理画面で設定し、ここには控えとして表示します。",
@@ -493,7 +493,7 @@ const ja = {
     title: "カレンダー",
     confirmHere: "ここで確定する",
     appleTitle: "Apple カレンダー連携",
-    appleOff: "未設定です。予定は SONARIA の中だけに記録しています（設定の手順は docs/lessons/APPLE_CALENDAR.md）。",
+    appleOff: "未設定です。予定は STRAURA の中だけに記録しています（設定の手順は docs/lessons/APPLE_CALENDAR.md）。",
     appleOn: (name: string) => `「${name}」カレンダーへ写しています`,
     appleCounts: (p: number, e: number) => `同期待ち ${p} 件・エラー ${e} 件`,
     appleSync: "今すぐ同期",
@@ -720,7 +720,7 @@ const ja = {
         "publishable_key:bad_key": "キーの形が違います。pk_test_ で始まる値を登録してください。",
         "publishable_key:live_blocked": "本番のキーです。運営者の承認まではテストのキーを使ってください。",
         "webhook_secret:missing": "GitHub の Secrets に STRIPE_WEBHOOK_SECRET（whsec_…）を登録し、Supabase deploy を実行してください。",
-        "account:no_name": "Stripe の「設定 → ビジネス → 公開情報」で公開ビジネス名（例: SONARIA）を入れてください。決済画面とカードの明細に出ます。",
+        "account:no_name": "Stripe の「設定 → ビジネス → 公開情報」で公開ビジネス名（例: STRAURA）を入れてください。決済画面とカードの明細に出ます。",
         account: "Stripe に接続できません: {detail}",
         intent_trial: "Stripe で決済を作れません: {detail}",
         checkout_trial: "Stripe で決済画面を作れません（管理人の決済リンク・差額の追加決済に影響）: {detail}",
@@ -817,7 +817,7 @@ const ja = {
 export type AdminCopy = typeof ja;
 
 const en: AdminCopy = {
-  brand: "SONARIA Admin",
+  brand: "STRAURA Admin",
   demoBanner: "Showing DEMO data. These are not real people, cases or revenue. External services (authentication, database, email, payments, analytics) are not connected.",
   nav: { dashboard: "Home", tour: "Tour", inquiries: "Cases", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", notifications: "Notifications" },
   logout: "Log out",
@@ -865,7 +865,7 @@ const en: AdminCopy = {
   },
   login: {
     title: "Admin login",
-    lead: "This page is for SONARIA administrators only.",
+    lead: "This page is for STRAURA administrators only.",
     email: "Email",
     password: "Password",
     submit: "Log in",
@@ -1188,7 +1188,7 @@ const en: AdminCopy = {
     tabs: { analysis: "Ad analytics", settings: "Ad settings" },
     originLabel: "Source",
     origins: { adsense_api: "AdSense API", site: "Site analytics" },
-    originNote: "“AdSense API” values come from Google’s AdSense Management API; “Site analytics” values are calculated from SONARIA’s own analytics.",
+    originNote: "“AdSense API” values come from Google’s AdSense Management API; “Site analytics” values are calculated from STRAURA’s own analytics.",
     notConnected: "The AdSense Management API and analytics are not connected. No real figures are shown until they are.",
     earnings: "AdSense estimated earnings",
     pageRpm: "Page RPM",
@@ -1212,7 +1212,7 @@ const en: AdminCopy = {
     unit: "Ad unit",
     page: "Page",
     estimatedNote: "AdSense earnings are estimates (finalised at month end and may be adjusted).",
-    siteManaged: "Managed by SONARIA",
+    siteManaged: "Managed by STRAURA",
     siteManagedNote: "In phase 1 (static site) these settings are applied to data/ads.ts and published through a PR. This screen is not connected to ad serving.",
     googleManaged: "Managed in Google (AdSense dashboard)",
     googleManagedNote: "These cannot be changed from the site. Set them in the AdSense dashboard; they are shown here for reference.",
@@ -1279,7 +1279,7 @@ const en: AdminCopy = {
     title: "Calendar",
     confirmHere: "confirm here",
     appleTitle: "Apple Calendar",
-    appleOff: "Not set up. Events are only recorded in SONARIA (setup: docs/lessons/APPLE_CALENDAR.md).",
+    appleOff: "Not set up. Events are only recorded in STRAURA (setup: docs/lessons/APPLE_CALENDAR.md).",
     appleOn: (name: string) => `Copying events to the “${name}” calendar`,
     appleCounts: (p: number, e: number) => `${p} pending, ${e} errors`,
     appleSync: "Sync now",
@@ -1506,7 +1506,7 @@ const en: AdminCopy = {
         "publishable_key:bad_key": "The key format is wrong. Use a value starting with pk_test_.",
         "publishable_key:live_blocked": "This is a live key. Use a test key until the operator approves.",
         "webhook_secret:missing": "Add STRIPE_WEBHOOK_SECRET (whsec_…) to GitHub Secrets and run Supabase deploy.",
-        "account:no_name": "Set a public business name (e.g. SONARIA) in Stripe Settings → Business → Public details. It appears on the payment page and card statements.",
+        "account:no_name": "Set a public business name (e.g. STRAURA) in Stripe Settings → Business → Public details. It appears on the payment page and card statements.",
         account: "Cannot connect to Stripe: {detail}",
         intent_trial: "Stripe cannot create a payment: {detail}",
         checkout_trial: "Stripe cannot create a payment page (affects admin payment links and additional payments): {detail}",

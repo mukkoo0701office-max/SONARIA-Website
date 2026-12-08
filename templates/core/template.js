@@ -1,14 +1,14 @@
 /*
- * SONARIA ホームページテンプレート 共通エンジン（ビルド不要・依存ライブラリなし）
+ * STRAURA ホームページテンプレート 共通エンジン（ビルド不要・依存ライブラリなし）
  *
  * - 内容はすべて content.js（window.SITE_CONTENT）、配色は assets/theme.css に置く。
  *   このファイルは「表示のしくみ」なので、ふだんの更新では編集しない。
  * - 表示モードは mode.js（window.SITE_MODE）で切り替える。
- *     demo: true  … SONARIA の体験版。フォームは送信せず、販売ページへ戻るバナーを出す
+ *     demo: true  … STRAURA の体験版。フォームは送信せず、販売ページへ戻るバナーを出す
  *     demo: false … 正式版。バナーは出さない。フォームの送信先（content.js の forms）が未設定のあいだは送信できない
  *   バナーの表示は CSS で隠すのではなく、このモードで「作るかどうか」を決めている。
- * - フォームの動き（入力 → 確認 → 完了、候補日時の選び方、二重送信の防止）は SONARIA の申込フォームにそろえているが、
- *   送信先は SONARIA とは無関係。体験版はどこにも送らず、正式版は購入者が forms で決めた先（メールアプリ・フォームサービス）にだけ送る。
+ * - フォームの動き（入力 → 確認 → 完了、候補日時の選び方、二重送信の防止）は STRAURA の申込フォームにそろえているが、
+ *   送信先は STRAURA とは無関係。体験版はどこにも送らず、正式版は購入者が forms で決めた先（メールアプリ・フォームサービス）にだけ送る。
  * - ショップは決済をしない。注文を受け付け、お店が振込先などをメールで案内し、入金を確認してから発送・送付する。
  */
 (function () {
@@ -53,14 +53,14 @@
       orderDoneHeading: "ご注文を受け付けました（デモ）", orderDoneProd: "ご注文を受け付けました", nextSteps: "このあとの流れ", receipt: "受付番号",
       noCard: "このショップでは、カード番号などのお支払い情報は入力しません。", added: "カートに追加しました",
       upcoming: "開催予定の公演", past: "終了した公演", ended: "終了", venue: "会場", ticket: "チケット", program: "プログラム", apply: "チケットを申し込む（デモ）", applyProd: "チケットを申し込む", ticketType: "券種", count: "枚数", sheets: function (n) { return n + "枚"; }, ticketHeading: "チケットの申し込み",
-      demoBannerTitle: "このホームページは SONARIA の体験版です",
+      demoBannerTitle: "このホームページは STRAURA の体験版です",
       demoBannerBody: "このデザインを使って、あなたのホームページを始めませんか？ 掲載している人物・教室・公演・商品はすべて架空です。",
       demoBannerButton: "テンプレートの比較へ戻る",
       demoTag: "体験版",
       consultButton: "このデザインでホームページを制作する", consultShort: "このデザインで制作を相談", consultNote: "見積もりのご相談です。料金は発生しません。",
-      aiLabel: "SONARIA のホームページ制作",
+      aiLabel: "STRAURA のホームページ制作",
       aiHeading: "このデザインを、あなたのお店や事業に合わせて。",
-      aiBody: ["SONARIA のホームページ制作では、AI を活用した柔軟なカスタマイズに対応しています。", "配色・レイアウト・文章・写真などの細かな調整はもちろん、予約フォームや検索機能、各種ウィジェットの使いやすさまで、ご希望に合わせて設計できます。この体験版をベースに、あなただけのホームページを制作できます。"],
+      aiBody: ["STRAURA のホームページ制作では、AI を活用した柔軟なカスタマイズに対応しています。", "配色・レイアウト・文章・写真などの細かな調整はもちろん、予約フォームや検索機能、各種ウィジェットの使いやすさまで、ご希望に合わせて設計できます。この体験版をベースに、あなただけのホームページを制作できます。"],
       aiItems: [
         { icon: "palette", title: "配色・レイアウト", body: "ブランドの色や、見せたい順番に合わせて整えます。" },
         { icon: "text", title: "文章・写真", body: "お手持ちの写真と文章に差し替え、読みやすく編集します。" },
@@ -101,14 +101,14 @@
       orderDoneHeading: "Order received (demo)", orderDoneProd: "Order received", nextSteps: "What happens next", receipt: "Reference",
       noCard: "This shop never asks for card numbers or other payment details.", added: "Added to cart",
       upcoming: "Upcoming concerts", past: "Past concerts", ended: "Ended", venue: "Venue", ticket: "Tickets", program: "Programme", apply: "Request tickets (demo)", applyProd: "Request tickets", ticketType: "Ticket type", count: "Number of tickets", sheets: function (n) { return n + (n === 1 ? " ticket" : " tickets"); }, ticketHeading: "Ticket request",
-      demoBannerTitle: "This website is a SONARIA template demo",
+      demoBannerTitle: "This website is a STRAURA template demo",
       demoBannerBody: "Start your own website with this design. All people, studios, concerts and products shown here are fictional.",
       demoBannerButton: "Back to the template comparison",
       demoTag: "Demo",
       consultButton: "Build my website in this design", consultShort: "Ask about this design", consultNote: "A request for a quote. There is no charge.",
-      aiLabel: "Websites by SONARIA",
+      aiLabel: "Websites by STRAURA",
       aiHeading: "Make this design your own.",
-      aiBody: ["SONARIA builds websites with flexible, AI-assisted customisation.", "Beyond colours, layout, text and photos, we can shape booking forms, search and other widgets around the way you work. Start from this demo and we will build a site that is yours."],
+      aiBody: ["STRAURA builds websites with flexible, AI-assisted customisation.", "Beyond colours, layout, text and photos, we can shape booking forms, search and other widgets around the way you work. Start from this demo and we will build a site that is yours."],
       aiItems: [
         { icon: "palette", title: "Colours and layout", body: "Matched to your brand and the order you want things seen." },
         { icon: "text", title: "Text and photos", body: "Your own photos and words, edited for easy reading." },
@@ -186,7 +186,7 @@
     set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存できなくても画面上は動く */ } },
   };
 
-  // ---------- 送信（正式版だけ。SONARIA とは無関係に、購入者が content.js の forms で決めた先へ送る）----------
+  // ---------- 送信（正式版だけ。STRAURA とは無関係に、購入者が content.js の forms で決めた先へ送る）----------
   /*
    * forms.method
    *   "none"   … 送信しない（初期値）。送信ボタンは押せない
@@ -223,7 +223,7 @@
 
   // ---------- フォーム（必須チェック・確認画面・完了画面）----------
   /*
-   * SONARIA の申込フォームと同じ流れ: 入力 → 確認 → 完了。エラーは項目の下と上部にまとめて出し、最初の誤りへ移動する。
+   * STRAURA の申込フォームと同じ流れ: 入力 → 確認 → 完了。エラーは項目の下と上部にまとめて出し、最初の誤りへ移動する。
    * fields: [{ name, label, type: text|email|tel|textarea|select|radio|custom, required, options, visible, rerender, hint, render, format }]
    *   required / visible / options は、値（values）を受け取る関数でもよい（例: 配送のときだけ住所を必須にする）
    *   rerender: true の項目を変えると、表示する項目を組み直す
@@ -352,7 +352,7 @@
       var label = opts.sendLabel ? opts.sendLabel(MODE.demo) : (MODE.demo ? T.sendDemo : T.send);
       var sendBtn = button(label, "btn-primary", function () {
         if (!formsReady || sendBtn.disabled) return;
-        sendBtn.disabled = true; // 連打による二重送信を防ぐ（SONARIA の申込フォームと同じ考え方）
+        sendBtn.disabled = true; // 連打による二重送信を防ぐ（STRAURA の申込フォームと同じ考え方）
         showDone(deliver(opts.subject + (values._receipt ? "（" + values._receipt + "）" : ""), rows()));
       });
       if (!formsReady) sendBtn.disabled = true;
@@ -422,7 +422,7 @@
     return box;
   }
 
-  // ---------- 候補日時（SONARIA のレッスン申込と同じ挙動: 日 → 開始時刻、最大 N 件、希望順に並べ替え）----------
+  // ---------- 候補日時（STRAURA のレッスン申込と同じ挙動: 日 → 開始時刻、最大 N 件、希望順に並べ替え）----------
   function candidatePicker(api, cfg) {
     var max = cfg.maxCandidates || 3;
     var list = (api.value || []).slice();

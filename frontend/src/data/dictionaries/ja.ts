@@ -4,11 +4,11 @@ import type { Dictionary } from "./types";
 // 仮: トップページ・各サービス・仮ページの文言は仮置き。運営者の確認後に差し替える。
 export const ja: Dictionary = {
   meta: {
-    siteTitle: "SONARIA",
-    siteDescription: "クラシック音楽の楽譜検索、音楽講師検索、ボウイング・運指付け、レッスン、録音・演奏のご依頼まで。中立的な音楽プラットフォーム SONARIA。",
+    siteTitle: "STRAURA",
+    siteDescription: "クラシック音楽の楽譜検索、音楽講師検索、ボウイング・運指付け、レッスン、録音・演奏のご依頼まで。中立的な音楽プラットフォーム STRAURA。",
   },
   common: {
-    tagline: "SONG × ARIA",
+    tagline: "STRINGS × AURA",
     languageLabel: "言語",
     languageNames: { ja: "日本語", en: "English" },
     comingSoon: "準備中",
@@ -29,7 +29,7 @@ export const ja: Dictionary = {
     profile: "管理人について",
     teachers: "講師を探す",
     teacherRegister: "講師登録",
-    about: "SONARIAについて",
+    about: "STRAURAについて",
     contact: "お問い合わせ",
     apply: "サービスのお申し込み",
     privacy: "プライバシーポリシー",
@@ -40,12 +40,12 @@ export const ja: Dictionary = {
     mainNavLabel: "メインメニュー",
     menuOpen: "メニューを開く",
     menuClose: "メニューを閉じる",
-    homeLinkLabel: "SONARIA ホーム",
+    homeLinkLabel: "STRAURA ホーム",
     search: "楽譜をさがす",
-    about: "SONARIAとは",
+    about: "STRAURAとは",
     contact: "お問い合わせ",
     groups: {
-      open: { label: "SONARIA Open", lead: "無料で使える楽譜ライブラリと講師検索" },
+      open: { label: "STRAURA Open", lead: "無料で使える楽譜ライブラリと講師検索" },
       music: { label: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
       web: { label: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },
     },
@@ -71,7 +71,7 @@ export const ja: Dictionary = {
     snsHeading: "SNS",
     snsPending: "準備中",
     businessLink: "事業紹介",
-    copyright: "© SONARIA",
+    copyright: "© STRAURA",
   },
   images: {
     // 仮画像は装飾なので alt は空。本番画像に替えたら内容を説明する文を入れる
@@ -90,17 +90,17 @@ export const ja: Dictionary = {
     goTo: (index, title) => `スライド ${index}：${title}`,
     slideOf: (index, total) => `${index} / ${total}`,
     slides: {
-      home: { title: "音楽と出会う、すべての入口。", catchCopy: "楽譜・講師・サービスを、ひとつの場所から。", cta: "SONARIAについて" },
+      home: { title: "音楽と出会う、すべての入口。", catchCopy: "楽譜・講師・サービスを、ひとつの場所から。", cta: "STRAURAについて" },
       scores: { title: "楽譜を探す", catchCopy: "作品名・作曲家・編成から、クラシックの楽譜を。", cta: "楽譜を探す" },
       bowing: { title: "ボウイング・運指付け", catchCopy: "弾きやすさと音楽性を両立する、書き込み入りの楽譜を。", cta: "詳しく見る" },
       lessons: { title: "レッスン", catchCopy: "目的やレベルに合わせた、音楽のレッスン。", cta: "詳しく見る" },
       recording: { title: "レコーディング依頼", catchCopy: "作品の魅力を伝える録音を、ご相談ください。", cta: "詳しく見る" },
       performance: { title: "演奏依頼", catchCopy: "演奏会・イベント・式典での演奏を承ります。", cta: "詳しく見る" },
       community: { title: "向山弦楽コミュニティ", catchCopy: "弦楽器を楽しむ仲間と、アンサンブルを。", cta: "詳しく見る" },
-      profile: { title: "管理人について", catchCopy: "SONARIAを監修する管理人のご紹介。", cta: "詳しく見る" },
+      profile: { title: "管理人について", catchCopy: "STRAURAを監修する管理人のご紹介。", cta: "詳しく見る" },
       teachers: { title: "講師を探す", catchCopy: "", cta: "講師を探す" },
       teacherRegister: { title: "講師登録", catchCopy: "", cta: "申請する" },
-      about: { title: "SONARIAについて", catchCopy: "", cta: "詳しく見る" },
+      about: { title: "STRAURAについて", catchCopy: "", cta: "詳しく見る" },
       contact: { title: "お問い合わせ", catchCopy: "", cta: "詳しく見る" },
       apply: { title: "サービスのお申し込み", catchCopy: "", cta: "申し込む" },
       privacy: { title: "プライバシーポリシー", catchCopy: "", cta: "詳しく見る" },
@@ -165,7 +165,7 @@ export const ja: Dictionary = {
     noneYetBody: "音楽大学の在学生・卒業生の講師を、管理人が確認したうえで順次掲載します。掲載が始まると、楽器・地域・レッスン形態から探せるようになります。",
   },
   homePickups: {
-    open: { heading: "SONARIA Open", lead: "誰でも無料で使えるサービス" },
+    open: { heading: "STRAURA Open", lead: "誰でも無料で使えるサービス" },
     newest: { heading: "新着の楽譜", lead: "最近追加した楽譜", more: "楽譜をもっと見る" },
     music: { heading: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
     web: { heading: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },
@@ -183,10 +183,10 @@ export const ja: Dictionary = {
   },
   servicesPickup: {
     heading: "ピックアップ",
-    lead: "SONARIAが提供するサービス",
+    lead: "STRAURAが提供するサービス",
     prev: "前のカードへ",
     next: "次のカードへ",
-    note: "SONARIAの有料サービスです。講師検索の掲載順や表示とは関係ありません。",
+    note: "STRAURAの有料サービスです。講師検索の掲載順や表示とは関係ありません。",
     items: {
       bowing: { title: "ボウイング・運指付け", body: "ヴァイオリンの楽譜に、弾きやすさと音楽性を両立した運指とボウイングを書き込んでお届けします。" },
       lessons: { title: "レッスン", body: "子どもから大人まで。東京都大田区鵜の木と出張で、ヴァイオリンのレッスンを行っています。" },
@@ -311,13 +311,13 @@ export const ja: Dictionary = {
     empty: "条件に合う講師が見つかりませんでした",
     emptyHint: "条件を減らすか、レッスン形態に「オンライン」も加えると見つかりやすくなります。",
     noneYet: "現在、公開中の講師はいません。講師の登録申請を受け付けており、管理人の確認後に順次掲載します。",
-    lessonFallback: { text: "すぐにレッスンを始めたい方は、SONARIAのヴァイオリンレッスンもご利用いただけます。", link: "SONARIAのレッスンを見る" },
+    lessonFallback: { text: "すぐにレッスンを始めたい方は、STRAURAのヴァイオリンレッスンもご利用いただけます。", link: "STRAURAのレッスンを見る" },
     howItWorks: {
       heading: "講師の探し方",
       steps: [
         "楽器・地域・レッスン形態で絞り込む",
-        "SONARIA内のプロフィールで、経歴や対応範囲を確認する",
-        "講師の公式サイト・SNSから直接連絡する（SONARIAは仲介せず、手数料もかかりません）",
+        "STRAURA内のプロフィールで、経歴や対応範囲を確認する",
+        "講師の公式サイト・SNSから直接連絡する（STRAURAは仲介せず、手数料もかかりません）",
       ],
     },
     demoNotice: "プレビュー専用：表示確認のための架空データです。実在の講師ではなく、本番サイトには表示されません。",
@@ -351,9 +351,9 @@ export const ja: Dictionary = {
     backToSearch: "講師検索に戻る",
   },
   about: {
-    pageTitle: "SONARIAについて",
-    headline: "SONARIAについて",
-    body: "SONARIA（SONG × ARIA）は、クラシック音楽を中心とした、独立した中立的な音楽プラットフォームです。楽曲・楽譜・演奏者や講師・コミュニティ・音楽教育の利便性と品質を大切にしています。",
+    pageTitle: "STRAURAについて",
+    headline: "STRAURAについて",
+    body: "STRAURA（STRINGS × AURA）は、クラシック音楽を中心とした、独立した中立的な音楽プラットフォームです。楽曲・楽譜・演奏者や講師・コミュニティ・音楽教育の利便性と品質を大切にしています。",
   },
   placeholders: {
     performance: {
@@ -363,7 +363,7 @@ export const ja: Dictionary = {
     },
     contact: {
       title: "お問い合わせ",
-      lead: "SONARIAへのお問い合わせ窓口です。",
+      lead: "STRAURAへのお問い合わせ窓口です。",
       body: ["お問い合わせ方法は準備中です。準備ができ次第このページでご案内します。"],
     },
     privacy: {
@@ -407,7 +407,7 @@ export const ja: Dictionary = {
         },
         {
           heading: "楽譜について",
-          paragraphs: ["著作権の都合上、IMSLP に掲載されている楽譜など、著作権上の問題がない楽譜データをご用意ください。SONARIA の「楽譜を探す」もご利用いただけます。"],
+          paragraphs: ["著作権の都合上、IMSLP に掲載されている楽譜など、著作権上の問題がない楽譜データをご用意ください。STRAURA の「楽譜を探す」もご利用いただけます。"],
         },
       ],
       footnote: "料金と納期（48時間・72時間・1週間）は、申込フォームで内容を選ぶとその場で表示されます。",
@@ -461,7 +461,7 @@ export const ja: Dictionary = {
         },
         {
           heading: "講師",
-          paragraphs: ["東京藝術大学を卒業した講師（SONARIA 管理人）が直接指導します。"],
+          paragraphs: ["東京藝術大学を卒業した講師（STRAURA 管理人）が直接指導します。"],
         },
       ],
       footnote: "初めての方は体験レッスン（申込フォーム）、継続して受ける方は生徒登録のうえ予約フォームからお申し込みください。音楽大学の在学生・卒業生の講師を探したい方は「講師を探す」（無料）もご利用ください。",
@@ -541,14 +541,14 @@ export const ja: Dictionary = {
         },
         {
           heading: "主宰",
-          paragraphs: ["SONARIA 管理人が主宰しています。"],
+          paragraphs: ["STRAURA 管理人が主宰しています。"],
         },
       ],
     },
     // プライバシーポリシー（運営者の決定 2026-11-28: Claude が作成し、そのまま掲載。法律の専門家の確認は経ていない）
     privacy: {
       title: "プライバシーポリシー",
-      lead: "SONARIA（以下「本サイト」）における、利用者の情報の取り扱いについて定めます。",
+      lead: "STRAURA（以下「本サイト」）における、利用者の情報の取り扱いについて定めます。",
       sections: [
         {
           heading: "1. 取得する情報",
@@ -627,7 +627,7 @@ export const ja: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     scoreTerms: {
       title: "楽譜の利用条件・権利者の方へ",
-      lead: "SONARIA の楽譜ライブラリで公開している楽譜 PDF の利用条件と、権利をお持ちの方からのご連絡の窓口について定めます。",
+      lead: "STRAURA の楽譜ライブラリで公開している楽譜 PDF の利用条件と、権利をお持ちの方からのご連絡の窓口について定めます。",
       sections: [
         {
           heading: "1. 公開している楽譜について",
@@ -663,9 +663,9 @@ export const ja: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "特定商取引法に基づく表示",
-      lead: "SONARIA が提供する有料サービス（レッスン、運指・運弓付け、録音、演奏）についての表示です。",
+      lead: "STRAURA が提供する有料サービス（レッスン、運指・運弓付け、録音、演奏）についての表示です。",
       sections: [
-        { heading: "販売事業者", items: ["SONARIA"] },
+        { heading: "販売事業者", items: ["STRAURA"] },
         { heading: "運営責任者・所在地・電話番号", items: ["ご請求があれば、遅滞なく開示します。お問い合わせページからご連絡ください。"] },
         { heading: "お問い合わせ", items: ["お問い合わせページからご連絡ください。返信はメールで行います。"] },
         { heading: "販売価格", items: ["各サービスのページと申込フォームに表示しています（税込み）。日本国内のお客様は円、日本国外のお客様は米ドルでの料金です。", "演奏は、内容をうかがってお見積もりのうえ金額を確定します。レッスンの料金とお支払い方法は、お申し込み後に個別にご案内します。"] },
@@ -682,7 +682,7 @@ export const ja: Dictionary = {
     },
     profile: {
       title: "管理人について",
-      lead: "SONARIA を監修する管理人のプロフィールです。",
+      lead: "STRAURA を監修する管理人のプロフィールです。",
       sections: [
         {
           heading: "向山 有輝",
@@ -704,8 +704,8 @@ export const ja: Dictionary = {
           items: ["東京藝大ストリングス（TGS）メンバー", "株式会社リブラスト 所属クリエイター"],
         },
         {
-          heading: "SONARIA での役割",
-          paragraphs: ["SONARIA の監修を担当しています。SONARIA は特定の個人を宣伝するためのサイトではなく、楽曲・楽譜・講師・コミュニティを中立的に扱う音楽プラットフォームとして運営しています。"],
+          heading: "STRAURA での役割",
+          paragraphs: ["STRAURA の監修を担当しています。STRAURA は特定の個人を宣伝するためのサイトではなく、楽曲・楽譜・講師・コミュニティを中立的に扱う音楽プラットフォームとして運営しています。"],
         },
       ],
     },
@@ -719,7 +719,7 @@ export const ja: Dictionary = {
     },
     newTab: "新しいタブで開きます",
     contactHeading: "お問い合わせ",
-    contactBody: "演奏・レッスン・レコーディングのご依頼や、SONARIA へのご意見は、お問い合わせページからお送りください。",
+    contactBody: "演奏・レッスン・レコーディングのご依頼や、STRAURA へのご意見は、お問い合わせページからお送りください。",
     contactCta: "お問い合わせページへ",
   },
   contentCta: {
@@ -742,7 +742,7 @@ export const ja: Dictionary = {
     contactHeading: "ご連絡先",
     name: "お名前",
     email: "メールアドレス",
-    consent: "入力内容を SONARIA に送信することに同意します",
+    consent: "入力内容を STRAURA に送信することに同意します",
     privacyLink: "プライバシーポリシー",
     honeypot: "この欄は入力しないでください",
     submitting: "送信しています…",
@@ -762,9 +762,9 @@ export const ja: Dictionary = {
   },
   contactForm: {
     pageTitle: "お問い合わせ",
-    pageLead: "SONARIA へのご質問・ご相談はこちらからお送りください。内容を確認し、メールでご返信します。",
+    pageLead: "STRAURA へのご質問・ご相談はこちらからお送りください。内容を確認し、メールでご返信します。",
     formHeading: "お問い合わせフォーム",
-    topic: { heading: "お問い合わせの種類", options: { general: "SONARIA について", scores: "楽譜ライブラリ", teachers: "講師の掲載・検索", lessons: "レッスン", services: "録音・運指・演奏のご依頼", business: "Web 事業・業務DX 事業のご相談", web: "ホームページ制作のご相談・お見積もり", other: "その他" } },
+    topic: { heading: "お問い合わせの種類", options: { general: "STRAURA について", scores: "楽譜ライブラリ", teachers: "講師の掲載・検索", lessons: "レッスン", services: "録音・運指・演奏のご依頼", business: "Web 事業・業務DX 事業のご相談", web: "ホームページ制作のご相談・お見積もり", other: "その他" } },
     message: { heading: "お問い合わせ内容", help: "ご質問・ご相談の内容を、できるだけ具体的にお書きください。" },
     ordersNote: "レッスン・録音・運指・演奏のお申し込みは、各サービスのページのフォームからお送りください。",
     review: "入力内容を確認する",
@@ -825,7 +825,7 @@ export const ja: Dictionary = {
       button: "講師として無料登録する",
     },
     pageTitle: "講師登録の申請",
-    pageLead: "SONARIA の講師ディレクトリへの掲載を申請するページです。登録・掲載・問い合わせはすべて無料です。",
+    pageLead: "STRAURA の講師ディレクトリへの掲載を申請するページです。登録・掲載・問い合わせはすべて無料です。",
     stepsHeading: "掲載までの流れ",
     steps: [
       "このフォームから申請します",
@@ -883,7 +883,7 @@ export const ja: Dictionary = {
     documentsNote: "在籍・卒業を確認できる書類（学生証・卒業証書など）は、このフォームでは受け付けません。必要な場合は、審査の際にメールでご案内します。",
     photoNote: "プロフィール写真を載せたい方には、承認後にメールでご案内します。",
     eligibility: "音楽大学の在学生または卒業生です",
-    publish: "承認後、「公開されるプロフィール」の内容が SONARIA に掲載されることに同意します",
+    publish: "承認後、「公開されるプロフィール」の内容が STRAURA に掲載されることに同意します",
     review: "入力内容を確認する",
     submit: "申請を送信する",
     note: "送信しただけでは掲載されません。管理人が内容を確認し、承認した方だけを掲載します。",
@@ -945,7 +945,7 @@ export const ja: Dictionary = {
       loadError: "カード入力欄を読み込めませんでした。通信状況をご確認のうえ、ページを再読み込みしてください。",
       genericError: "お支払いを完了できませんでした。カードの内容をご確認のうえ、もう一度お試しください。",
       secureTitle: "安心してお支払いいただくために",
-      securePoints: ["カード情報は、世界中で使われている決済サービス Stripe が暗号化して処理します。SONARIA のサーバーにはカード番号は届かず、保存もしません。", "カード会社によっては、本人確認（3D セキュア）の画面が表示されます。", "作業の開始前の取り消しは全額返金します。当方の誤りは無償で修正します。"],
+      securePoints: ["カード情報は、世界中で使われている決済サービス Stripe が暗号化して処理します。STRAURA のサーバーにはカード番号は届かず、保存もしません。", "カード会社によっては、本人確認（3D セキュア）の画面が表示されます。", "作業の開始前の取り消しは全額返金します。当方の誤りは無償で修正します。"],
       commerceLink: "特定商取引法に基づく表示",
       payButton: "{amount} を支払って申し込む",
       paying: "お支払いを処理しています…",
@@ -959,7 +959,7 @@ export const ja: Dictionary = {
       heading: "レッスンの内容",
       regularNote: "継続してレッスンを受ける方は、生徒登録のうえ予約フォームからお申し込みください。",
       regularLink: "予約フォームへ",
-      trialQuestion: "これまでに SONARIA の体験レッスンを受けたことがありますか？",
+      trialQuestion: "これまでに STRAURA の体験レッスンを受けたことがありますか？",
       trialYes: "はい",
       trialNo: "いいえ",
       trialUsedNote: "体験レッスンは初回の方のみお申し込みいただけます。",
@@ -1182,8 +1182,8 @@ export const ja: Dictionary = {
       qFree: "楽譜は無料で使えますか？",
       aFree: (title, files, confirmed) =>
         confirmed
-          ? `はい。SONARIA では、公開の権利を確認した「${title}」の楽譜 PDF（${files}ファイル）を無料でダウンロードできます。`
-          : `はい。SONARIA では「${title}」の楽譜 PDF（${files}ファイル）を無料でダウンロードできます。`,
+          ? `はい。STRAURA では、公開の権利を確認した「${title}」の楽譜 PDF（${files}ファイル）を無料でダウンロードできます。`
+          : `はい。STRAURA では「${title}」の楽譜 PDF（${files}ファイル）を無料でダウンロードできます。`,
       scoresTitle: "楽譜（PDF）",
       scoresLead: "プレビューを開くまで PDF は読み込みません。スマートフォンでは「ブラウザで開く」が便利です。",
       scoresLeadRemote: "各ファイルの1ページ目を表示しています。PDF はダウンロードしてご覧ください。",
@@ -1191,7 +1191,7 @@ export const ja: Dictionary = {
       year: "出版年",
       editor: "校訂・編集",
       source: "出典",
-      sourceTypes: { imslp: "IMSLP（国際楽譜ライブラリープロジェクト）", own: "SONARIA 作成", other: "その他" },
+      sourceTypes: { imslp: "IMSLP（国際楽譜ライブラリープロジェクト）", own: "STRAURA 作成", other: "その他" },
       license: "ライセンス",
       rightsBasis: "公開の根拠",
       pages: (n) => `${n}ページ`,
@@ -1224,20 +1224,20 @@ export const ja: Dictionary = {
     },
     composer: {
       metaTitle: (name) => `${name}｜作曲家と無料楽譜`,
-      metaDescription: (name, works) => `${name}の生涯・作風と、SONARIA に収録している楽譜${works}作品の一覧。`,
+      metaDescription: (name, works) => `${name}の生涯・作風と、STRAURA に収録している楽譜${works}作品の一覧。`,
       lifespan: "生没年",
       nationality: "国・活動地域",
       position: "音楽史上の位置づけ",
       life: "生涯",
       style: "作風・音楽的特徴",
       notableWorks: "代表作品",
-      worksInLibrary: (n) => `SONARIA に収録している楽譜（${n}作品）`,
+      worksInLibrary: (n) => `STRAURA に収録している楽譜（${n}作品）`,
       related: "関連する作曲家",
       portraitAlt: (name) => `${name}の肖像`,
       portraitCredit: "肖像画の出典",
       sources: "出典・参考資料",
       indexTitle: "作曲家から探す",
-      indexLead: "SONARIA に楽譜を収録している作曲家の一覧です。",
+      indexLead: "STRAURA に楽譜を収録している作曲家の一覧です。",
     },
     category: {
       metaTitle: (name) => `${name}の無料楽譜`,
@@ -1262,7 +1262,7 @@ export const ja: Dictionary = {
       label: "PR",
       placeholder: "広告・アフィリエイト枠（プレビュー表示のみ。提携先の設定後に表示されます）",
       amazonHeading: "関連する市販楽譜・書籍",
-      amazonDisclosure: "Amazonのアソシエイトとして、SONARIAは適格販売により収入を得ています。",
+      amazonDisclosure: "Amazonのアソシエイトとして、STRAURAは適格販売により収入を得ています。",
     },
     // 関数を含むため、ad（クライアント部品にも渡す共通の広告文言）とは分ける
     adsense: { label: "広告", previewNote: "Google AdSense の広告枠（未接続）。プレビューのときだけ位置を表示しています。本番では、接続するまで何も表示しません。" },
@@ -1274,7 +1274,7 @@ export const ja: Dictionary = {
       keywordLabel: "検索語",
       cta: "Amazonで検索する",
       newWindow: "（Amazonのページが新しいタブで開きます）",
-      bannerKicker: "SONARIA 楽譜ライブラリ",
+      bannerKicker: "STRAURA 楽譜ライブラリ",
       bannerHeading: (composer) => `${composer}の楽譜をもっと探す`,
       bannerLead: "製本された原典版やポケットスコアは、Amazonで探せます。",
       bannerCta: "Amazonで見る",

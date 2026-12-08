@@ -58,9 +58,9 @@ test("共通エンジンと内容は、外部へ送信しない・お支払い�
   }
 });
 
-test("フォームの送信先は SONARIA と無関係で、初期値は「送信しない」", () => {
+test("フォームの送信先は STRAURA と無関係で、初期値は「送信しない」", () => {
   const engine = fs.readFileSync(path.join(templatesDir, "core/template.js"), "utf8");
-  assert.ok(!/supabase|functions\/v1|SONARIA_|sonaria\.|mukkoo/i.test(engine), "共通エンジンに SONARIA の受付先がある");
+  assert.ok(!/supabase|functions\/v1|SONARIA_|sonaria\.|mukkoo/i.test(engine), "共通エンジンに STRAURA の受付先がある");
   for (const id of builtIds) {
     const c = readContent(id);
     assert.equal(JSON.stringify(c.forms), JSON.stringify({ method: "none", to: "", endpoint: "" }), `${id}: forms の初期値`);
@@ -83,7 +83,7 @@ test("ショップは決済をせず、振込などアナログな支払いと�
   }
 });
 
-test("レッスンの申し込みは候補日時（SONARIA と同じ挙動）を使う", () => {
+test("レッスンの申し込みは候補日時（STRAURA と同じ挙動）を使う", () => {
   for (const id of builtIds) {
     const b = readContent(id).lessons.booking;
     assert.ok(Array.isArray(b.times) && b.times.length >= 3 && b.times.every((t) => /^\d{2}:\d{2}$/.test(t)), `${id}: 開始時刻`);

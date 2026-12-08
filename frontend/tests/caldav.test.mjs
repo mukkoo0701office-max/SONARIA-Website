@@ -35,9 +35,9 @@ test("WebDAV の応答: 接頭辞あり・なしの両方から href と表示�
   assert.equal(firstHrefIn('<d:multistatus xmlns:d="DAV:"><d:response><d:propstat><d:prop><cal:calendar-home-set xmlns:cal="urn:ietf:params:xml:ns:caldav"><d:href>https://p01-caldav.icloud.com/123/calendars/</d:href></cal:calendar-home-set></d:prop></d:propstat></d:response></d:multistatus>', "calendar-home-set"), "https://p01-caldav.icloud.com/123/calendars/");
   const xml = `<multistatus xmlns="DAV:"><response><href>/123/calendars/</href><propstat><prop><resourcetype><collection/></resourcetype></prop></propstat></response>
   <response><href>/123/calendars/home/</href><propstat><prop><displayname>自宅</displayname><resourcetype><collection/><calendar xmlns="urn:ietf:params:xml:ns:caldav"/></resourcetype></prop></propstat></response>
-  <response><href>/123/calendars/abc/</href><propstat><prop><displayname>SONARIA レッスン</displayname><resourcetype><collection/><C:calendar xmlns:C="urn:ietf:params:xml:ns:caldav"/></resourcetype></prop></propstat></response></multistatus>`;
+  <response><href>/123/calendars/abc/</href><propstat><prop><displayname>STRAURA レッスン</displayname><resourcetype><collection/><C:calendar xmlns:C="urn:ietf:params:xml:ns:caldav"/></resourcetype></prop></propstat></response></multistatus>`;
   assert.deepEqual(listCalendars(xml), [
     { href: "/123/calendars/home/", name: "自宅" },
-    { href: "/123/calendars/abc/", name: "SONARIA レッスン" },
+    { href: "/123/calendars/abc/", name: "STRAURA レッスン" },
   ]);
 });

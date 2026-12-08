@@ -33,10 +33,10 @@ export function createDemoLessonRepo(): LessonRepo {
     { id: "bk-4", requestId: "lr-4", studentId: "st-a", startsAt: at(dayAfter(-5), "15:00"), endsAt: at(dayAfter(-5), "16:00"), status: "held", bookedAmount: 0 },
   ];
   const receipts: Receipt[] = [];
-  let issuer: ReceiptIssuer | null = { name: "SONARIA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };
+  let issuer: ReceiptIssuer | null = { name: "STRAURA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };
   const mails: (MailRecord & { requestId: string })[] = [];
   const calendar: (CalendarSync & { requestId: string })[] = [];
-  let signature: string | null = "SONARIA";
+  let signature: string | null = "STRAURA";
   const current = (sid: string) => contracts.find((c) => c.studentId === sid && !c.supersededAt) ?? null;
   const addContract = (sid: string, c: ContractInput) => {
     const prev = contracts.filter((x) => x.studentId === sid);
@@ -100,8 +100,8 @@ export function createDemoLessonRepo(): LessonRepo {
     async preview(rid, kind, opts) {
       const r = requests.find((x) => x.id === rid)!;
       const s = students.find((x) => x.id === r.studentId)!;
-      const subject = kind === "confirm" ? "【SONARIA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【SONARIA】レッスン日程の再調整について" : kind === "move" ? "【SONARIA】レッスン日時変更のお知らせ" : kind === "cancel" ? "【SONARIA】レッスン取り消しのお知らせ" : "【SONARIA】レッスンについてのご連絡";
-      const body = `${s.fullName} 様\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n今回は 1 回分のレッスンとして扱わせていただきます。" : ""}\n\n――――――――――\n${signature ?? "SONARIA"}`;
+      const subject = kind === "confirm" ? "【STRAURA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【STRAURA】レッスン日程の再調整について" : kind === "move" ? "【STRAURA】レッスン日時変更のお知らせ" : kind === "cancel" ? "【STRAURA】レッスン取り消しのお知らせ" : "【STRAURA】レッスンについてのご連絡";
+      const body = `${s.fullName} 様\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n今回は 1 回分のレッスンとして扱わせていただきます。" : ""}\n\n――――――――――\n${signature ?? "STRAURA"}`;
       return wait({ to: s.email, subject, body, mailReady: false });
     },
     async respond(action, rid, _key, opts) {

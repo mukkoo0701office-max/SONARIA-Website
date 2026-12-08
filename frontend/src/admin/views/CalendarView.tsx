@@ -340,7 +340,7 @@ function AppleSyncCard() {
           <p className="text-muted">{t.calendar.appleOff}</p>
         ) : (
           <>
-            <p className="font-semibold">{t.calendar.appleOn(st.calendar ?? "SONARIA レッスン")}</p>
+            <p className="font-semibold">{t.calendar.appleOn(st.calendar ?? "STRAURA レッスン")}</p>
             <p className="tabular-nums">{t.calendar.appleCounts(st.counts?.pending ?? 0, st.counts?.error ?? 0)}</p>
             {st.lastError && <p className="text-[#8a1c1c]">{t.calendar.appleError(st.lastError)}</p>}
           </>

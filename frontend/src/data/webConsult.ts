@@ -86,7 +86,7 @@ type Copy = {
 const ja: Copy = {
   meta: {
     title: "ホームページ制作のご相談・お見積もり",
-    description: "SONARIA のホームページ制作のご相談・お見積もり依頼。体験版のデザインをもとに、ご希望に合わせてカスタマイズします。",
+    description: "STRAURA のホームページ制作のご相談・お見積もり依頼。体験版のデザインをもとに、ご希望に合わせてカスタマイズします。",
   },
   title: "ホームページ制作のご相談・お見積もり",
   lead: "体験版のデザインをもとに、あなたのお店や事業に合わせたホームページをお届けします。わかる範囲でご記入ください。内容を確認して、メールでご連絡します。",
@@ -155,7 +155,7 @@ const ja: Copy = {
 const en: Copy = {
   meta: {
     title: "Website design and build: consultation and quote",
-    description: "Ask SONARIA for a quote on a website. We start from one of the demo designs and tailor it to your business.",
+    description: "Ask STRAURA for a quote on a website. We start from one of the demo designs and tailor it to your business.",
   },
   title: "Website consultation and quote",
   lead: "We deliver a website for your business, starting from one of the demo designs. Fill in what you can and we will get back to you by email.",

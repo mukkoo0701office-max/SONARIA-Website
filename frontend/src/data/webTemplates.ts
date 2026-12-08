@@ -63,7 +63,7 @@ const ja: Copy = {
     description: "音楽家・音楽講師・個人教室のためのホームページテンプレート。3種類のデザインを無料で体験でき、購入後はAIへの指示で文章や料金を更新できます。",
   },
   hero: {
-    eyebrow: "SONARIA Web・AI",
+    eyebrow: "STRAURA Web・AI",
     title: "音楽家のホームページを、もっと手軽に。",
     lead: "好きなデザインを選んで、すぐにスタート。購入後はAIを使って、文章や写真、料金などを自分で更新できます。",
     primary: "制作デザインを無料で体験",
@@ -142,7 +142,7 @@ const en: Copy = {
     description: "Website templates for musicians, music teachers and small studios. Try all three designs for free; after purchase, update text and prices by asking an AI assistant.",
   },
   hero: {
-    eyebrow: "SONARIA Web & AI",
+    eyebrow: "STRAURA Web & AI",
     title: "A website for musicians, made simple.",
     lead: "Pick a design and get started. After purchase, you can update text, photos and prices yourself with the help of AI.",
     primary: "Try the designs free",

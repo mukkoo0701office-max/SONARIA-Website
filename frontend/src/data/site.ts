@@ -42,7 +42,7 @@ export const pagePaths: Record<PageKey, string> = {
 
 // ヘッダーのナビ（トップページ改修指示書 v1.0 §2 をもとに、2026-12-03 運営者の指示で変更）
 // - 「向山弦楽コミュニティ」はトップの主要導線にしない。レッスン・管理人のページとフッターから案内する
-// - 初めての人が探す「SONARIAについて」「お問い合わせ」をヘッダーに出す
+// - 初めての人が探す「STRAURAについて」「お問い合わせ」をヘッダーに出す
 // - 「ホーム」はロゴがトップへのリンクを兼ねるため外す（項目数を 9 のまま保ち、PC の横並びに収める）
 // - 管理人のレッスンは講師検索より優先度が高い（運営者の決定）ため、無料の柱（楽譜・講師）の直後に置く
 export const headerNav: readonly PageKey[] = [
@@ -52,7 +52,7 @@ export const headerNav: readonly PageKey[] = [
   "bowing",
   "recording",
   "performance",
-  // 2026-12-05 運営者の指示: 「管理人について」は「SONARIAについて」に統合（同じページで説明する）
+  // 2026-12-05 運営者の指示: 「管理人について」は「STRAURAについて」に統合（同じページで説明する）
   "about",
   "contact",
 ];
@@ -70,7 +70,7 @@ export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
   { key: "profile", image: "profile" },
 ];
 
-// 「管理人について」への導線は、統合先（SONARIAについて）の管理人のセクションへ
+// 「管理人について」への導線は、統合先（STRAURAについて）の管理人のセクションへ
 export const curatorPath = `${pagePaths.about}#curator`;
 
 // フッターのサイト内リンク

@@ -63,7 +63,7 @@ export default async function Page({ params }: Props) {
       </section>
       {/* テンプレートは上のサービスで案内するので、開発中の商品の一覧からは外す */}
       <ProductList locale={locale} unit="web" exclude={["homepage-template"]} />
-      {/* 実績は運営者が確認したものだけ（2026-12-01: SONARIA 本体と iOS 音楽アプリ） */}
+      {/* 実績は運営者が確認したものだけ（2026-12-01: STRAURA 本体と iOS 音楽アプリ） */}
       <section className="mt-10" aria-labelledby="web-achievements">
         <SectionHeading id="web-achievements">{t.achievementsHeading}</SectionHeading>
         <dl className="mt-4 grid gap-4">

@@ -1,7 +1,7 @@
-// SONARIA 運営の有料サービス（レッスン／運指・運弓付け／録音）の料金と受付条件。
+// STRAURA 運営の有料サービス（レッスン／運指・運弓付け／録音）の料金と受付条件。
 // 仕様: GitHub Issue #13（最新の追記を正本とする）。値を変えるときはここだけを書き換える（画面に直書きしない）。
 // 未確定の項目は docs/proposals/service-order-forms.md に記載。
-// 注: 講師ディレクトリ（無料・料金非表示）とは別物。こちらは SONARIA 運営の有料サービス専用。
+// 注: 講師ディレクトリ（無料・料金非表示）とは別物。こちらは STRAURA 運営の有料サービス専用。
 // 注: 料金の正本は料金マスタ（public.price_items、初期値は lib/orders/priceEngine.ts の SEED_PRICES）。
 //     申込フォームの表示とサーバーの計算は料金マスタを使う。ここの円の値は初期値と同じであることをテストで確認している（返信文・既存テスト用）
 
@@ -29,7 +29,7 @@ export const bowingUnitPrice: Record<BowingType, number> = { bowing: 1000, finge
 export const bowingPagesMax = 100; // [要決定] 1 回の申込のページ数の上限
 
 // ---- 録音（1 トラック単価） -----------------------------------------------
-// ヴァイオリン・ヴィオラは SONARIA、チェロ・その他は外注
+// ヴァイオリン・ヴィオラは STRAURA、チェロ・その他は外注
 export type RecordingInstrument = "violin" | "viola" | "cello" | "other";
 export const recordingInstruments: { id: RecordingInstrument; unitPrice: number; outsourced: boolean }[] = [
   { id: "violin", unitPrice: 9000, outsourced: false },

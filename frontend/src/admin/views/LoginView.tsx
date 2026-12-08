@@ -66,7 +66,7 @@ export default function LoginView() {
         </div>
         <div className="rounded-card border border-line bg-card p-6 sm:p-8">
           {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
-          <p className="text-center font-brand text-2xl tracking-[0.14em] text-navy">SONARIA</p>
+          <p className="text-center font-brand text-2xl tracking-[0.14em] text-navy">STRAURA</p>
           <h1 className="mt-4 text-center text-lg font-bold">{t.login.title}</h1>
           <p className="mt-1 text-center text-[13px] text-muted">{t.login.lead}</p>
 

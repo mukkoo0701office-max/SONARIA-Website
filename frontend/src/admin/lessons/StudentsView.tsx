@@ -116,7 +116,7 @@ function SignatureCard() {
 function IssuerCard() {
   const { locale, repo } = useAdmin();
   const t = lessonAdminCopy(locale).receipt;
-  const [v, setV] = useState({ name: "SONARIA", owner: "", address: "", contact: "" });
+  const [v, setV] = useState({ name: "STRAURA", owner: "", address: "", contact: "" });
   const [msg, setMsg] = useState("");
   useEffect(() => {
     repo?.lessons.getReceiptIssuer().then((x) => x && setV({ name: x.name, owner: x.owner, address: x.address, contact: x.contact ?? "" }), () => {});

@@ -39,7 +39,7 @@ test("見積の金額は運営者の入力からだけ入れ、未入力なら�
 
 test("運営者が選び直した部品だけを使う", () => {
   const r = buildReply({ kind: "performance_quote", purpose: "first_reply", locale: "ja", facts: perf, selected: ["salutation", "signature"] });
-  assert.equal(r.body, "山田 花子 様\n\nSONARIA（ソナリア）\n受付番号: SN-261128-AB3CD");
+  assert.equal(r.body, "山田 花子 様\n\nSTRAURA（ストラウラ）\n受付番号: SN-261128-AB3CD");
   assert.ok(r.available.find((a) => a.key === "perf_confirm")?.auto);
   assert.equal(r.available.find((a) => a.key === "perf_confirm")?.selected, false);
 });
@@ -56,12 +56,12 @@ test("英語の返信も組み立てられる", () => {
   assert.match(r.body, /string quartet performance on Mar 15, 2027/);
 });
 
-test("すべてのフォーム・目的・言語で組み立てられ、署名は SONARIA", () => {
+test("すべてのフォーム・目的・言語で組み立てられ、署名は STRAURA", () => {
   for (const [kind, purposes] of Object.entries(purposesByKind)) {
     for (const purpose of purposes) {
       for (const locale of ["ja", "en"]) {
         const r = buildReply({ kind, purpose, locale, facts: { case_number: "SN-1", customer_name: "A", service_name: "x" } });
-        assert.ok(r.subject.length > 0 && r.body.includes("SONARIA"), `${kind}/${purpose}/${locale}`);
+        assert.ok(r.subject.length > 0 && r.body.includes("STRAURA"), `${kind}/${purpose}/${locale}`);
       }
     }
   }

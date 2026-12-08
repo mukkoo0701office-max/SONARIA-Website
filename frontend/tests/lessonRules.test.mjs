@@ -59,16 +59,16 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.equal(l.timeLabel, "13:00〜14:00");
   assert.equal(l.lessonLabel, "ヴァイオリンレッスン（60分）");
   assert.match(l.dateLabel, /2026年12月10日（木）/);
-  const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田花子", ...l, signature: "SONARIA代表" });
-  assert.equal(m.subject, "【SONARIA】レッスン日時確定のお知らせ");
+  const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田花子", ...l, signature: "STRAURA代表" });
+  assert.equal(m.subject, "【STRAURA】レッスン日時確定のお知らせ");
   assert.match(m.body, /^山田花子 様/);
   assert.match(m.body, /【レッスン日時】\n2026年12月10日（木）\n13:00〜14:00/);
-  assert.match(m.body, /SONARIA代表$/);
+  assert.match(m.body, /STRAURA代表$/);
   const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田花子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
-  assert.equal(r.subject, "【SONARIA】レッスン日程の再調整について");
+  assert.equal(r.subject, "【STRAURA】レッスン日程の再調整について");
   assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
-  assert.match(r.body, /SONARIA$/);
-  assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[SONARIA] Your lesson is confirmed");
+  assert.match(r.body, /STRAURA$/);
+  assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[STRAURA] Your lesson is confirmed");
 });
 
 test("管理人への通知: その申請の管理画面へのリンクとやること。個人情報は載せない", () => {
@@ -78,7 +78,7 @@ test("管理人への通知: その申請の管理画面へのリンクとやる
   assert.match(reg.text, /承認して生徒番号を発行/);
   assert.match(reg.text, /16:00（日本時間）/);
   const req = srv.buildLessonNotifyMail({ kind: "request", at, url: "https://example.com/admin/lessons/detail/?id=r1", requestNo: "LR-261129-ABCDE", matched: true, days: 3 });
-  assert.equal(req.subject, "[SONARIA] レッスンの予約申請が届きました（LR-261129-ABCDE）");
+  assert.equal(req.subject, "[STRAURA] レッスンの予約申請が届きました（LR-261129-ABCDE）");
   assert.match(req.text, /\/admin\/lessons\/detail\/\?id=r1/);
   assert.match(req.text, /確定する/);
   const un = srv.buildLessonNotifyMail({ kind: "request", at, url: "u", requestNo: "LR-1", matched: false, days: 1 });
@@ -88,12 +88,12 @@ test("管理人への通知: その申請の管理画面へのリンクとやる
 
 test("日時の変更のお知らせ: 変更前と変更後の日時を書く（ja・en）", () => {
   const l = srv.confirmLabels("2026-12-12T06:00:00.000Z", "2026-12-12T07:00:00.000Z", 60, "violin", "ja");
-  const m = srv.buildLessonMail({ kind: "move", locale: "ja", name: "山田花子", ...l, oldLabel: "2026年12月10日（木） 13:00〜14:00", signature: "SONARIA" });
-  assert.equal(m.subject, "【SONARIA】レッスン日時変更のお知らせ");
+  const m = srv.buildLessonMail({ kind: "move", locale: "ja", name: "山田花子", ...l, oldLabel: "2026年12月10日（木） 13:00〜14:00", signature: "STRAURA" });
+  assert.equal(m.subject, "【STRAURA】レッスン日時変更のお知らせ");
   assert.match(m.body, /【変更前】\n2026年12月10日（木） 13:00〜14:00/);
   assert.match(m.body, /【変更後】\n2026年12月12日（土）\n15:00〜16:00/);
   const e = srv.buildLessonMail({ kind: "move", locale: "en", name: "A", ...srv.confirmLabels("2026-12-12T06:00:00.000Z", "2026-12-12T07:00:00.000Z", 60, "violin", "en"), oldLabel: "x", signature: "S" });
-  assert.equal(e.subject, "[SONARIA] Your lesson time has changed");
+  assert.equal(e.subject, "[STRAURA] Your lesson time has changed");
 });
 
 test("取り消しのお知らせ: キャンセル料ありのときだけ「1 回分」と書く", () => {

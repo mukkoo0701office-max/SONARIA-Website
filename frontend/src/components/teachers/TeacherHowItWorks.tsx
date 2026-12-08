@@ -2,8 +2,8 @@ import { getDictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
 
 // 講師検索の使い方（2026-12-03）。承認済み B案の導線
-// 「検索結果 → SONARIA 内の簡易プロフィール → 講師本人の公式サイト／SNS」を 3 ステップで示す。
-// SONARIA 経由の問い合わせフォームは未承認のため、連絡は講師本人のサイト・SNS で行うことを明記する。
+// 「検索結果 → STRAURA 内の簡易プロフィール → 講師本人の公式サイト／SNS」を 3 ステップで示す。
+// STRAURA 経由の問い合わせフォームは未承認のため、連絡は講師本人のサイト・SNS で行うことを明記する。
 export default function TeacherHowItWorks({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const t = getDictionary(locale).teachers.howItWorks;
   return (

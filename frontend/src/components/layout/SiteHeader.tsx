@@ -14,8 +14,8 @@ import { brand } from "@/data/brand";
 // 画面上部に固定するヘッダー（2026-12-07 運営者の指示で作り直し）:
 // - 1 段目: ロゴ・楽譜検索・言語
 // - 2 段目: ネイビーの帯にアイコン付きのメニューを 5 つ（スマホでも常に表示。ハンバーガーメニューはやめた）
-//   「SONARIA Open」「音楽サービス」「Web・AI」はまとまりで、押すと下にそのページの一覧が開く。
-//   「SONARIAとは」「お問い合わせ」は直接のリンク
+//   「STRAURA Open」「音楽サービス」「Web・AI」はまとまりで、押すと下にそのページの一覧が開く。
+//   「STRAURAとは」「お問い合わせ」は直接のリンク
 // まとまりと中身は src/data/navigation.ts
 export default function SiteHeader({ locale, partial = {} }: { locale: Locale; partial?: PartialLocalePaths }) {
   const dict = getDictionary(locale);

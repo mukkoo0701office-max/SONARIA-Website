@@ -1,6 +1,6 @@
 # ブランド移行の準備（SONARIA → 第一候補「STRAURA」）
 
-**状態: 準備のみ。正式名称は SONARIA のまま。** 第一候補は「STRAURA」（ストラウラ。Strings × AURA の造語。ドメインは straura.jp を先に取り、straura.com が空けば .com を本命に。`docs/decisions/0008-cloudflare-hosting-20261208.md`）。J-PlatPat の確認と出願は未了。改名・リダイレクトは出願と運営者の承認の後に行う。（2026-12-08 以前の候補「SONG & ARIA」は、説明的すぎて登録が難しいおそれから見送り）
+**状態: 2026-12-09 にサイトの表記を STRAURA に変更済み（[0009](../decisions/0009-rename-straura-20261209.md)）。以下は変更前に作った計画。** 第一候補は「STRAURA」（ストラウラ。Strings × AURA の造語。ドメインは straura.jp を先に取り、straura.com が空けば .com を本命に。`docs/decisions/0008-cloudflare-hosting-20261208.md`）。J-PlatPat の確認と出願は未了。改名・リダイレクトは出願と運営者の承認の後に行う。（2026-12-08 以前の候補「SONG & ARIA」は、説明的すぎて登録が難しいおそれから見送り）
 
 ## 1. すでに切り替えやすい部分
 

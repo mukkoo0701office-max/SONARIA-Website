@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ホームページテンプレートを、ブラウザでそのまま開ける形（ビルド不要の HTML 一式）に組み立てる。
 //
-//   体験版（SONARIA の中で公開）: node templates/build.mjs --mode demo --out frontend/out/template-demo
+//   体験版（STRAURA の中で公開）: node templates/build.mjs --mode demo --out frontend/out/template-demo
 //   正式版（購入者に配布）      : node templates/build.mjs --mode production --out dist/templates
 //
 // 出力（テンプレートごと）:
@@ -11,7 +11,7 @@
 //   assets/      … 共通エンジン（template.js・base.css）、配色（theme.css）、写真（img/）
 //
 // 体験版の HTML には noindex を入れる（同じ内容の架空サイトを検索結果に出さない）。
-// 注意: 体験版の写真は SONARIA の写真を流用している（templates/IMAGE_CREDITS.md）。
+// 注意: 体験版の写真は STRAURA の写真を流用している（templates/IMAGE_CREDITS.md）。
 //       配布 ZIP（優先度 B）では、権利処理済みの写真に差し替えてから正式版を作る。
 import fs from "node:fs";
 import path from "node:path";
@@ -74,7 +74,7 @@ ${demo ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="st
 export function buildTemplates(opts) {
   const demo = opts.mode === "demo";
   const ids = opts.ids ?? templateIds;
-  // 写真の置き場所: テンプレート専用（templates/images。配布版にも使える）→ SONARIA の写真（体験版のみ。IMAGE_CREDITS.md）の順に探す
+  // 写真の置き場所: テンプレート専用（templates/images。配布版にも使える）→ STRAURA の写真（体験版のみ。IMAGE_CREDITS.md）の順に探す
   const imageDirs = [path.join(here, "images"), opts.imagesDir ?? path.resolve(here, "../frontend/public/images/site")];
   const results = [];
   for (const id of ids) {
@@ -105,7 +105,7 @@ export function buildTemplates(opts) {
           consultUrl: { ja: `../../ja/business/web/consult/?template=${id}&from=demo`, en: `../../en/business/web/consult/?template=${id}&from=demo` },
         }
       : { demo: false };
-    write("mode.js", `// 表示モード。demo: true は SONARIA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);
+    write("mode.js", `// 表示モード。demo: true は STRAURA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);
     // content.js が参照している写真だけを入れる
     const src = fs.readFileSync(path.join(here, id, "content.js"), "utf8");
     const images = [...new Set([...src.matchAll(/assets\/img\/([\w.-]+)/g)].map((m) => m[1]))];

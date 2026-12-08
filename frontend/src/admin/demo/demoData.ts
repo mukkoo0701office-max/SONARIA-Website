@@ -221,28 +221,28 @@ export function createDemoData(today: Date = new Date()) {
     {
       id: "thanks",
       name: { ja: "受付のお礼", en: "Thank you" },
-      subject: { ja: "お問い合わせありがとうございます【SONARIA】", en: "Thank you for your enquiry [SONARIA]" },
+      subject: { ja: "お問い合わせありがとうございます【STRAURA】", en: "Thank you for your enquiry [STRAURA]" },
       body: {
-        ja: "{name} 様\n\nこのたびは SONARIA にお問い合わせいただき、ありがとうございます。\n内容を確認のうえ、あらためてご連絡いたします。\n\nSONARIA",
-        en: "Dear {name},\n\nThank you for contacting SONARIA.\nWe will review your enquiry and get back to you shortly.\n\nSONARIA",
+        ja: "{name} 様\n\nこのたびは STRAURA にお問い合わせいただき、ありがとうございます。\n内容を確認のうえ、あらためてご連絡いたします。\n\nSTRAURA",
+        en: "Dear {name},\n\nThank you for contacting STRAURA.\nWe will review your enquiry and get back to you shortly.\n\nSTRAURA",
       },
     },
     {
       id: "quote",
       name: { ja: "お見積もり", en: "Quote" },
-      subject: { ja: "お見積もりのご案内【SONARIA】", en: "Your quote [SONARIA]" },
+      subject: { ja: "お見積もりのご案内【STRAURA】", en: "Your quote [STRAURA]" },
       body: {
-        ja: "{name} 様\n\nお見積もりは {amount} です。\nご検討のほど、よろしくお願いいたします。\n\nSONARIA",
-        en: "Dear {name},\n\nOur quote is {amount}.\nPlease let us know if you would like to proceed.\n\nSONARIA",
+        ja: "{name} 様\n\nお見積もりは {amount} です。\nご検討のほど、よろしくお願いいたします。\n\nSTRAURA",
+        en: "Dear {name},\n\nOur quote is {amount}.\nPlease let us know if you would like to proceed.\n\nSTRAURA",
       },
     },
     {
       id: "schedule",
       name: { ja: "日程の調整", en: "Scheduling" },
-      subject: { ja: "日程のご相談【SONARIA】", en: "Scheduling [SONARIA]" },
+      subject: { ja: "日程のご相談【STRAURA】", en: "Scheduling [STRAURA]" },
       body: {
-        ja: "{name} 様\n\nご希望の日程について、以下の候補でいかがでしょうか。\n\nSONARIA",
-        en: "Dear {name},\n\nWould any of the following dates suit you?\n\nSONARIA",
+        ja: "{name} 様\n\nご希望の日程について、以下の候補でいかがでしょうか。\n\nSTRAURA",
+        en: "Dear {name},\n\nWould any of the following dates suit you?\n\nSTRAURA",
       },
     },
   ];

@@ -1,5 +1,5 @@
 // アクセス解析（GA4）の設定。測定 ID は公開してよい値（ページの HTML に必ず含まれる）
-// プロパティ: SONARIA（ストリーム名 Sonaria）。運営者が 2026-11-28 に作成
+// プロパティ: SONARIA（ストリーム名 Sonaria。GA4 側の名前。2026-12-09 にサイト名は STRAURA に変更）。運営者が 2026-11-28 に作成
 export const analyticsConfig = {
   ga4MeasurementId: "G-HJT4YXBKPR",
 };

@@ -12,13 +12,13 @@ type Claimed = { id: string; code: string; ref: string | null; path: string; is_
 const env = (k: string) => (globalThis as { Deno?: { env: { get(k: string): string | undefined } } }).Deno?.env.get(k) ?? "";
 const resendKey = env("RESEND_API_KEY");
 const notifyTo = env("ADMIN_NOTIFY_EMAIL");
-const mailFrom = env("MAIL_FROM") || "SONARIA <onboarding@resend.dev>";
+const mailFrom = env("MAIL_FROM") || "STRAURA <onboarding@resend.dev>";
 const siteUrl = (env("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
 
 /** 1 通分の件名・本文（テストしやすいように純粋な関数） */
 export function buildAdminNotifyMail(c: Pick<Claimed, "ref" | "path" | "is_test" | "created_at" | "urgency" | "title_ja" | "steps_ja">, base: string): { subject: string; text: string } {
   const jst = new Date(new Date(c.created_at).getTime() + 9 * 3600e3).toISOString().replace("T", " ").slice(0, 16);
-  const subject = `${c.is_test ? "【テスト】" : ""}[SONARIA] ${c.title_ja}${c.ref ? `（${c.ref}）` : ""}`;
+  const subject = `${c.is_test ? "【テスト】" : ""}[STRAURA] ${c.title_ja}${c.ref ? `（${c.ref}）` : ""}`;
   const text = [
     `${c.title_ja}。`,
     c.ref ? `番号: ${c.ref}` : null,

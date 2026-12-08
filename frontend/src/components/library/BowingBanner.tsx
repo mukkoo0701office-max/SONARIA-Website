@@ -11,7 +11,7 @@ type Props = {
   context: { title: string; composer: string; workId: string; parts: string[]; assets: string[] };
 };
 
-// 運指・ボウイング付けサービス（SONARIA の有料サービス）への導線。広告ではないので PR 表記は付けない。
+// 運指・ボウイング付けサービス（STRAURA の有料サービス）への導線。広告ではないので PR 表記は付けない。
 // 遷移先は統合申込フォーム（/apply/?service=bowing）。title / composer / part を「対象の楽譜」の初期値として読み込む（Issue #13）
 export default function BowingBanner({ locale, t, context }: Props) {
   const params = new URLSearchParams({ service: "bowing", title: context.title, composer: context.composer, work: context.workId });

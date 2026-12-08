@@ -404,7 +404,7 @@ export type AdReport = {
 export type SiteDailyMetric = { date: ISODate; pageviews: number; pdfDownloads: number; workPageviews: number; source: DataSource };
 
 export type AdSettings = {
-  // SONARIA 側で管理する設定（data/ads.ts に反映する）
+  // STRAURA 側で管理する設定（data/ads.ts に反映する）
   adsenseEnabled: boolean;
   publisherId: string; // ca-pub-…
   pages: { work: boolean; composer: boolean; category: boolean };

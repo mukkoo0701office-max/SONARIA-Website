@@ -180,7 +180,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
             <Link href={adminRoutes.dashboard} className="font-brand text-lg tracking-[0.12em] text-navy">
-              SONARIA <span className="ml-1 hidden align-middle font-sans text-[12px] tracking-normal text-muted sm:inline">{t.brand.replace("SONARIA ", "")}</span>
+              STRAURA <span className="ml-1 hidden align-middle font-sans text-[12px] tracking-normal text-muted sm:inline">{t.brand.replace("STRAURA ", "")}</span>
             </Link>
           </div>
           <div className="flex flex-none items-center gap-1.5 sm:gap-2">

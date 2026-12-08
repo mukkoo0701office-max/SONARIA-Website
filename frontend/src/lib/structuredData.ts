@@ -14,7 +14,7 @@ export function serviceLd(locale: Locale, path: string, name: string, descriptio
   return { "@context": "https://schema.org", "@type": "Service", name, description, inLanguage: locale, provider: org(), ...(url ? { url } : {}) };
 }
 
-/** 管理人（「SONARIAについて」のページの #curator。2026-12-05 に管理人のページを統合） */
+/** 管理人（「STRAURAについて」のページの #curator。2026-12-05 に管理人のページを統合） */
 export function curatorPersonLd(locale: Locale, path: string, name: string, description: string, image?: string) {
   const url = absoluteUrl(localizedPath(locale, path));
   const img = image ? absoluteUrl(image) : null;
@@ -30,7 +30,7 @@ export function curatorPersonLd(locale: Locale, path: string, name: string, desc
   };
 }
 
-/** SONARIA について */
+/** STRAURA について */
 export function aboutLd(locale: Locale, path: string, description: string) {
   const url = absoluteUrl(localizedPath(locale, path));
   return { "@context": "https://schema.org", "@type": "AboutPage", inLanguage: locale, ...(url ? { url } : {}), mainEntity: { ...org(), description } };

@@ -1,7 +1,8 @@
 // Apple カレンダー（iCloud CalDAV）への同期（docs/lessons/LESSON_BOOKING_DESIGN.md・docs/admin/ADMIN_UX_PLAN.md）
-// - 正本は SONARIA のデータベース（calendar_events）。ここは「あるべき状態」を iCloud に写すだけ
+// - 正本は STRAURA のデータベース（calendar_events）。ここは「あるべき状態」を iCloud に写すだけ
 // - 接続: Apple ID と App 用パスワード（appleid.apple.com で作る。通常のパスワードは使わない）
 // - カレンダー: 「SONARIA レッスン」（無ければ自動で作る。名前は APPLE_CALDAV_CALENDAR で変えられる）
+//   2026-12-09 サイト名を STRAURA に変えたが、既定のカレンダー名は変えない（変えると新しいカレンダーが作られ、既存の予定と分かれるため）
 // - 予定の中身: タイトル（【希望】／【確定】＋氏名）・日時・メモ（次にやること）・URL（管理画面。【希望】はその日を選んだ状態）
 //   名前以外の個人情報は入れない
 // - 未設定なら何もしない（送ったことにしない。予定は「同期待ち」のまま）
@@ -62,7 +63,7 @@ export function buildIcs(e: CalItem, base: string, now = new Date()): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//SONARIA//Lessons//JA",
+    "PRODID:-//STRAURA//Lessons//JA",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${e.uid}`,

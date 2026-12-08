@@ -621,7 +621,7 @@ if (SERVICE_ROLE_KEY) {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     // 振込先は項目ごとに登録する（以前の文章での登録は 2026-12-01 に廃止）
     assert.equal((await rpc("admin_set_bank_info", { p_text: "x" })).status >= 400, true);
-    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ソナリア" } })).status, 200);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ストラウラ" } })).status, 200);
     const got = await (await rpc("admin_get_bank_info", {})).json();
     assert.match(got, /銀行名：テスト銀行\n支店名：テスト支店/);
 
@@ -720,7 +720,7 @@ if (SERVICE_ROLE_KEY) {
     let c = await conf();
     assert.deepEqual(c.card, { available: false });
     assert.equal(c.bankTransfer.available, false);
-    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ソナリア" } })).status, 200);
+    assert.equal((await rpc("admin_set_bank_account", { p_account: { bank_name: "テスト銀行", branch_name: "テスト支店", account_type: "普通", account_number: "0000000", account_holder: "ストラウラ" } })).status, 200);
     c = await conf();
     assert.equal(c.bankTransfer.available, true);
     assert.equal(JSON.stringify(c).includes("テスト銀行"), false, "振込先そのものは返さない");
@@ -846,7 +846,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "17:30" })).status, 409); // 12:00〜18:00 に 60 分が収まらない
     assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "13:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
     const pv = await (await lessonAdmin({ action: "preview", requestId: reqId, kind: "confirm", day: jstDay(5), start: "13:00" })).json();
-    assert.equal(pv.subject, "【SONARIA】レッスン日時確定のお知らせ");
+    assert.equal(pv.subject, "【STRAURA】レッスン日時確定のお知らせ");
     assert.match(pv.body, /山田　花子 様/);
     assert.match(pv.body, /13:00〜14:00/);
     assert.match(pv.body, /ヴァイオリンレッスン（60分）/);
@@ -878,7 +878,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(res.status, 200, await res.clone().text());
     assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "reschedule");
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${r2}' and desired = 'present'`), "0");
-    assert.equal(psql(`select subject from public.email_notifications where request_id = '${r2}'`), "【SONARIA】レッスン日程の再調整について");
+    assert.equal(psql(`select subject from public.email_notifications where request_id = '${r2}'`), "【STRAURA】レッスン日程の再調整について");
     await lessonPost({ action: "request", name: "山田花子", digits: "1234", candidates: [{ day: jstDay(12), from: "10:00", to: "20:00" }] }, { ip: "198.51.100.207" });
     assert.equal(psql("select parent_request_id from public.lesson_requests order by created_at desc limit 1"), r2);
     assert.equal(psql(`select status from public.lesson_requests where id = '${r2}'`), "closed");
@@ -901,7 +901,7 @@ if (SERVICE_ROLE_KEY) {
     const r3 = psql("select id from public.lesson_requests where status = 'confirmed' order by created_at desc limit 1");
     // 先生からのリスケ: 日時だけ動かす（長さは同じ）。確定の予定も同じ行が動く。お知らせに変更前・変更後
     const pv = await (await lessonAdmin({ action: "preview", requestId: r3, kind: "move", day: jstDay(14), start: "10:00" })).json();
-    assert.equal(pv.subject, "【SONARIA】レッスン日時変更のお知らせ");
+    assert.equal(pv.subject, "【STRAURA】レッスン日時変更のお知らせ");
     assert.match(pv.body, /【変更前】/);
     assert.match(pv.body, /10:00〜10:45/);
     const mv = await lessonAdmin({ action: "move", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(14), start: "10:00" });
@@ -982,8 +982,8 @@ if (SERVICE_ROLE_KEY) {
     const miss = await rpc("admin_create_receipt", args);
     assert.notEqual(miss.status, 200);
     assert.match(await miss.text(), /issuer_missing/);
-    assert.notEqual((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "", address: "" } })).status, 200);
-    assert.equal((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "テスト 運営者", address: "東京都テスト区1-1" } })).status, 200);
+    assert.notEqual((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "STRAURA", owner: "", address: "" } })).status, 200);
+    assert.equal((await rpc("admin_set_receipt_issuer", { p_issuer: { name: "STRAURA", owner: "テスト 運営者", address: "東京都テスト区1-1" } })).status, 200);
     const someoneR = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     assert.notEqual((await someoneR("rpc/admin_create_receipt", { method: "POST", body: JSON.stringify(args) })).status, 200);
     const a = await (await rpc("admin_create_receipt", args)).json();
@@ -993,7 +993,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(a.issuer.owner, "テスト 運営者");
     assert.equal(psql(`select count(*) from public.lesson_receipts where student_id = '${studentId}'`), "1");
     // 発行者の登録をあとで変えても、出した領収書の発行者は変わらない
-    await rpc("admin_set_receipt_issuer", { p_issuer: { name: "SONARIA", owner: "別の名前", address: "東京都テスト区1-1" } });
+    await rpc("admin_set_receipt_issuer", { p_issuer: { name: "STRAURA", owner: "別の名前", address: "東京都テスト区1-1" } });
     assert.equal(psql(`select issuer ->> 'owner' from public.lesson_receipts where id = '${a.id}'`), "テスト 運営者");
     const v = await (await rpc("admin_void_receipt", { p_id: a.id, p_reason: "金額の誤り" })).json();
     assert.ok(v.voided_at);
@@ -1148,7 +1148,7 @@ if (SERVICE_ROLE_KEY) {
 
   await check("振込先: 項目ごとに登録（口座番号は 7 桁にそろえる）。申込完了の文面も自動で作る。管理人だけ", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
-    const acct = { bank_name: "テスト銀行", branch_name: "本店", account_type: "普通", account_number: "１２３-４５６７", account_holder: "ソナリア" };
+    const acct = { bank_name: "テスト銀行", branch_name: "本店", account_type: "普通", account_number: "１２３-４５６７", account_holder: "ストラウラ" };
     assert.notEqual((await someone("rpc/admin_set_bank_account", { method: "POST", body: JSON.stringify({ p_account: acct }) })).status, 200);
     assert.notEqual((await rpc("admin_set_bank_account", { p_account: { ...acct, account_number: "12345" } })).status, 200);
     assert.notEqual((await rpc("admin_set_bank_account", { p_account: { ...acct, account_type: "貯蓄" } })).status, 200);

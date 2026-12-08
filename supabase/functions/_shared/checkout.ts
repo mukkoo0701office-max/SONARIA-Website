@@ -61,7 +61,7 @@ export async function stripeHealth(): Promise<HealthItem[]> {
   items.push(name ? { id: "account", status: "ok", detail: name } : { id: "account", status: "warn", detail: "no_name" });
 
   // 決済（PaymentIntent）を作って取り消す
-  const it = new URLSearchParams({ amount: "50", currency: "jpy", "allowed_payment_method_types[0]": "card", description: "SONARIA 設定チェック（自動で取り消し）", "metadata[check]": "true" });
+  const it = new URLSearchParams({ amount: "50", currency: "jpy", "allowed_payment_method_types[0]": "card", description: "STRAURA 設定チェック（自動で取り消し）", "metadata[check]": "true" });
   const ir = await stripe("payment_intents", it).catch(() => null);
   if (ir && ir.ok && typeof ir.data.id === "string") {
     items.push({ id: "intent_trial", status: "ok" });
@@ -72,7 +72,7 @@ export async function stripeHealth(): Promise<HealthItem[]> {
 
   // 決済画面（Checkout。管理人の決済リンク・差額の追加決済で使う）を作って失効させる
   const now = Math.floor(Date.now() / 1000);
-  const cp = sessionParams({ submissionId: "check", paymentId: "check", receiptNo: "check", amount: 50, currency: "JPY", productName: "SONARIA 設定チェック", customerEmail: null, successUrl: `${siteUrl}/`, cancelUrl: `${siteUrl}/`, nowSeconds: now });
+  const cp = sessionParams({ submissionId: "check", paymentId: "check", receiptNo: "check", amount: 50, currency: "JPY", productName: "STRAURA 設定チェック", customerEmail: null, successUrl: `${siteUrl}/`, cancelUrl: `${siteUrl}/`, nowSeconds: now });
   const cr = await stripe("checkout/sessions", cp).catch(() => null);
   if (cr && cr.ok && typeof cr.data.id === "string") {
     items.push({ id: "checkout_trial", status: "ok" });
@@ -141,7 +141,7 @@ export async function createIntent(p: PreparedCard): Promise<{ ok: true; intent:
   const name = SERVICE_NAMES[p.kind] ?? { ja: "サービス", en: "Service" };
   const params = intentParams({
     submissionId: p.submission_id, paymentId: p.payment_id, receiptNo: p.receipt_no, amount: p.amount, currency: p.currency,
-    description: `SONARIA ${loc === "ja" ? name.ja : name.en} (${p.receipt_no})`, receiptEmail: p.email,
+    description: `STRAURA ${loc === "ja" ? name.ja : name.en} (${p.receipt_no})`, receiptEmail: p.email,
   });
   const r = await stripe("payment_intents", params, `intent-${p.payment_id}`).catch(() => null);
   if (!r) return { ok: false, error: "Stripe: network" };
@@ -188,7 +188,7 @@ export async function createSession(p: PreparedCard): Promise<{ session: string;
   const now = Math.floor(Date.now() / 1000);
   const params = sessionParams({
     submissionId: p.submission_id, paymentId: p.payment_id, receiptNo: p.receipt_no, amount: p.amount, currency: p.currency,
-    productName: `SONARIA ${loc === "ja" ? name.ja : name.en}${extra} (${p.receipt_no})`, customerEmail: p.email,
+    productName: `STRAURA ${loc === "ja" ? name.ja : name.en}${extra} (${p.receipt_no})`, customerEmail: p.email,
     successUrl: back("success"), cancelUrl: back("cancel"), nowSeconds: now,
   });
   params.set("locale", loc);

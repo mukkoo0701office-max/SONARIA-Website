@@ -3,7 +3,7 @@
 // 言語の付いた URL（/ja/... など）は振り分けない（明示された URL の言語を優先し、検索エンジンの巡回を妨げない）
 export function buildHtaccess(published, { cookie = "sonaria_lang", fallback = "en" } = {}) {
   const lines = [
-    "# SONARIA: さくらのレンタルサーバ（Apache）用",
+    "# STRAURA: さくらのレンタルサーバ（Apache）用",
     "# このファイルはビルド時に自動生成（frontend/scripts/htaccess.mjs）。直接編集しない",
     "# docs/decisions/0001-phase1-static-site.md / docs/i18n/I18N_FOUNDATION.md",
     "",
@@ -13,7 +13,7 @@ export function buildHtaccess(published, { cookie = "sonaria_lang", fallback = "
     "<IfModule mod_rewrite.c>",
     "  RewriteEngine On",
     "",
-    "  # 0. 旧「管理人について」（/xx/profile/）は「SONARIAについて」に統合した（2026-12-05 運営者の指示）。恒久的な転送",
+    "  # 0. 旧「管理人について」（/xx/profile/）は「STRAURAについて」に統合した（2026-12-05 運営者の指示）。恒久的な転送",
     "  RewriteRule ^([a-z]{2})/profile/?$ /$1/about/#curator [R=301,L,NE]",
     "",
     "  # 1. 本人が選んだ言語（Cookie）を最優先",
