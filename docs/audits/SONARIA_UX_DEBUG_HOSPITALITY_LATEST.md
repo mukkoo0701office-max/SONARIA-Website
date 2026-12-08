@@ -1,3 +1,24 @@
+# 2026-12-08 23:20 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の要検証課題1件（Cloudflare Pages移行）**。最新main `3266095c1c9e33f479eb13b4df6a2df6f0678599`。前回監査の比較基点がレポートに明示されていないため、21:19の既知コミット `f9302266` からの比較では6コミット進行（Cloudflare Pages workflow、ルート言語振分け、0008決定、楽譜画像追加等）。この6コミットすべてが前回22:19以降の変更とは断定しない。CLAUDE.md、0004/0008決定、catalog.ts、score-migrate、Supabase workflow/Function、日本語辞書、レッスン仕様、PDF除外記録を再取得。公開サイトのHTTP応答・操作、実機、ビルド、E2E、Cloudflare/Supabase本番の実行履歴は未検証。
+
+## 上位5件（確認済みと推測を区別）
+
+1. **高・新規（要検証）｜Cloudflare Pages移行後の公開導線・言語振分け・配信動作。** 対象 `.github/workflows/cloudflare-pages.yml`、`frontend/functions/index.js`、`docs/decisions/0008-cloudflare-hosting-20261208.md`、`frontend/scripts/cloudflare.mjs`。**確認済み**：main pushとPRでwranglerによるデプロイを定義、ビルド時 `NEXT_PUBLIC_PREVIEW=1` と `SONARIA_ADMIN_PREVIEW=1` を設定、`/` のCookie/Accept-Language振分けを追加。**未検証**：デプロイ成功、Functionsのバンドル・import解決、公開URLでの言語遷移、プレビュー管理UIの公開範囲、noindex/headers、フォーム接続。**再現**：Actionsの実行履歴とビルドログを読み取り、確認用URLの /、/ja/、/en/、任意の6言語、404、フォームをスマホ/PCで開き、Cookie変更とAccept-Languageを切り替え、HTTPヘッダーとHTMLを検査。**影響（条件付き）**：公開サイトの表示失敗、誤言語、検索流入・管理画面露出のリスク。**Claude指示**：デプロイ・Functionsの結合テストとヘッダー/権限検査を実施し、失敗時のみ最小修正案を提示。Secretsや公開状態を変更しない。**文面 前→後（表示できない場合の案）**「ページを表示できません」→「ページを読み込めませんでした。時間をおいて再読み込みしてください。続く場合はお問い合わせください」。**注意**：不具合の発生は未確認。
+
+2. **最優先・継続｜権利pending公開方針とworkflowコメント矛盾。** 対象 `CLAUDE.md`、`docs/decisions/0004-launch-decisions-20261128.md`、`frontend/src/data/scores/catalog.ts`、`.github/workflows/score-migrate.yml:2`。**確認済み**：決定とカタログ実装はapproved/pendingを表示、workflowコメントはpending非公開と記述。**推測**：コメント誤記が有力。**再現**：同じpending版のcatalogとビルド出力を照合。**影響**：保守担当の誤判断。**Claude指示**：公開制御の実態を検証後、コメントの訂正案だけ作成。権利状態を無断変更しない。**前→後**「pendingの版は本番ビルドに出ない」→「approved/pendingのうち配信対象の版を公開し、rejectedは除外する」。
+
+3. **最優先・継続｜楽譜の権利・PDF・画像品質確認。** 対象 `docs/score-acquisition/excluded-20261208.md`、`frontend/src/data/scores/catalog.json`、`frontend/public/scores/`、`frontend/public/og/works/`。**確認済み**：除外記録に総譜欠落・品質理由の記載、画像多数追加。**未確認**：版ごとの権利、全パートの一致、プレビュー判読性。**再現**：IMSLP番号・出版/編曲情報・パート構成・PDF/画像を版単位で照合。**影響（条件付き）**：権利申立て、誤DL・演奏準備の混乱。**Claude指示**：検証証拠を表にし、公開設定は承認なしに変更しない。**前→後（総譜欠落時）**「総譜・パート譜あり」→「パート譜あり／総譜は未収録」。
+
+4. **最優先・継続｜Supabase本番migration/Functions適用未確認。** 対象 `.github/workflows/supabase-deploy.yml`、`supabase/migrations/`、`supabase/functions/lesson/index.ts`。**確認済み**：workflow_dispatchによる手動デプロイ定義、RATE_LIMIT_PER_HOUR=10の設定。**未確認**：本番適用履歴、メール、Stripe、Apple Calendar同期。**再現**：Actionsログ・本番schema/function versionを読み取り専用で照合。**影響（条件付き）**：予約・決済・通知の不整合。**Claude指示**：適用済/未適用/不明の一覧化、無断デプロイ禁止。**前→後**「予約を受け付けました」（保存不明時）→「送信状況を確認できませんでした。予約状況をご確認のうえ、再送してください」。
+
+5. **高・継続｜レッスン案内時間と本人照合429表示。** 対象 `frontend/src/data/dictionaries/ja.ts:440`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`supabase/functions/lesson/index.ts:18,92,108,112,134`。**確認済み**：辞書は9〜22時、従前の確定仕様は10〜22時、Functionは既定10回/時と429応答。**未確認**：実際の予約境界、UIの429表示、正規利用者への影響。**再現**：隔離環境で9:00/10:00/22:00、429、各言語を検証（本番負荷試験禁止）。**影響**：誤予約期待、誤った本人確認エラー。**Claude指示**：確定仕様の正本を再照合し、境界・辞書・429の表示を整合、総当たり防御を維持。**前→後**「時間：9時〜22時の間で、1回1時間が基本です」→「予約可能時間：10時〜22時（1回60分）。空き時間は予約画面でご確認ください」／429時「氏名または電話番号が正しくありません」→「確認操作が集中しています。時間をおいて再度お試しください」。
+
+## 継続監査・未検証
+一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、ボタン/フォーム/モーダル/エラー表示、管理画面の操作数と誤操作、料金・納期・通貨・6言語、通知・メール・予約・Appleカレンダー・添付廃止、例外処理・セキュリティ・自動テストは継続。新Cloudflare配信の実測が最優先。過去の未解決課題と履歴は以下に全文保持。
+
+---
+
 # 2026-12-08 22:19 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** 前回21:19のmain `f9302266` から **3コミット、183ファイル** の差分を確認。主な変更は楽譜プレビュー/OGP画像の追加、PDF除外記録25行追加、score-migrate workflowコメント変更。最新mainのCLAUDE.md・決定0004・catalog.ts・日本語辞書・レッスン設計・本人照合Function・Supabaseデプロイ定義を再取得。公開/プレビュー画面の実操作、画像目視、ビルド・E2E、本番連携は未実施。画像の表示品質は未確認であり「問題なし」と断定しない。
