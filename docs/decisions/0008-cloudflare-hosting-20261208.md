@@ -32,6 +32,10 @@
 
 ## 残る作業
 
+- [x] straura.jp を取得（2026-12-08、運営者。国内の登録業者。サイトにはまだつながない）
+- [ ] straura.jp を Cloudflare の DNS に追加（ネームサーバーの変更。サイトへの接続は出願・公開の承認の後）
+- [ ] straura.com: 2027-01-03 朝に空き確認（予約済み）。取れたら .com を本命にして .jp から転送
+
 - [x] Supabase の `ALLOWED_ORIGINS` の既定値に確認用 URL（`https://sonaria-website.pages.dev`）を加えた（反映には Supabase deploy の実行が必要）
 - [ ] 独自ドメインを付けるとき: `NEXT_PUBLIC_SITE_URL`・`NEXT_PUBLIC_INDEXABLE` を本番用にし、`docs/brand/BRAND_MIGRATION_PLAN.md` の手順で進める
 - [ ] さくらの解約（運営者。サイト以外の用途がないことを確認してから）
