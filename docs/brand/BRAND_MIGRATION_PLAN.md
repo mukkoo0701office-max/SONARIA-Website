@@ -1,6 +1,6 @@
-# ブランド移行の準備（SONARIA → 候補「SONG & ARIA」）
+# ブランド移行の準備（SONARIA → 第一候補「STRAURA」）
 
-**状態: 準備のみ。正式名称は SONARIA のまま。** 「SONG & ARIA」（ソング＆アリア、ドメイン候補 songandaria.com / songandaria.jp）は**商標調査中の候補**で、使用・登録の可否は未確認。改名・ドメイン取得・リダイレクトは運営者の承認後に行う。
+**状態: 準備のみ。正式名称は SONARIA のまま。** 第一候補は「STRAURA」（ストラウラ。Strings × AURA の造語。ドメインは straura.jp を先に取り、straura.com が空けば .com を本命に。`docs/decisions/0008-cloudflare-hosting-20261208.md`）。J-PlatPat の確認と出願は未了。改名・リダイレクトは出願と運営者の承認の後に行う。（2026-12-08 以前の候補「SONG & ARIA」は、説明的すぎて登録が難しいおそれから見送り）
 
 ## 1. すでに切り替えやすい部分
 
