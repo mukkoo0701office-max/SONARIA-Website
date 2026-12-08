@@ -233,3 +233,10 @@ Both are standalone responsive SVGs using approved navy `#182B45` and gold `#B79
 - `seasonal/winter-icicle-eaves.svg` — December–February; transparent 960×540 viewBox, 429 ASCII bytes. A thin upper-right eave with five irregular static icicles and quiet gold lower-left rules. Distinct from snowbank contours, frost geometry, winter columns, lantern window and paper folds.
 
 Both use approved navy `#182B45` and restrained gold `#B79656`; static scalable SVGs without scripts, external resources, fonts, animations, string instruments, or bows. Decorative only: place one overlay per section behind readable content, use `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Check 320px mobile crop and text/control contrast. Neither communicates actual weather, date or season semantically. Asset-branch proposals only; no production import, main merge, existing-screen edit or deployment.
+
+## 2026-12-09 seasonal accents (terraced fields / bare branch)
+
+- `seasonal/autumn-terraced-fields.svg` — September–November; transparent 960×540 SVG. Four quiet contour terraces in the upper-right, with tiny gold marks and lower-left rules. Distinct from harvest lines, reeds, fans and autumn fruit; intended as a background accent, not a geographic depiction.
+- `seasonal/winter-bare-branch.svg` — December–February; transparent 960×540 SVG. Sparse leafless branch geometry in the upper-right with faint gold margin strokes. Distinct from pine, icicles, snowbank, frost and architectural motifs.
+
+Both are static, scalable, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, external assets, animation, fonts, instruments or bows. Use at most one overlay per section behind readable content; for `<img>` use `alt=""` and `aria-hidden="true"`, and set `pointer-events:none` on its wrapper. Test 320px mobile cropping and foreground contrast; do not overlay controls or imply real weather. No production import, main merge, screen changes or deployment.
