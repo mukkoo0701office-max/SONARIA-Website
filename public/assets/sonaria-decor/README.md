@@ -94,3 +94,11 @@ Both are static, scalable, decorative-only SVGs with no scripts, external assets
 - `seasonal/early-autumn-terrace.svg` — September–October; 960×540 viewBox; 517 UTF-8 bytes. Quiet lower-left terrace geometry and restrained gold contour, distinct from harvest lines, copper arc, and paper grain.
 
 Both are scalable static SVGs with no scripts, external references, fonts, animation, string instruments, or bows. Use a single decorative overlay per section, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Test mobile crop at 320px and actual text/control contrast before release. No production imports, main merge, or deployment.
+
+
+## 2026-12-08 seasonal transitions (early / late summer)
+
+- `seasonal/early-summer-hydrangea-geometry.svg` — June–July; 960×540 viewBox. Three sparse geometric flower clusters in the upper-right and a quiet lower baseline. A seasonal floral geometry, not a duplicate of the June rain or July breeze assets.
+- `seasonal/late-summer-evening-steps.svg` — August–September; 960×540 viewBox. Low-contrast architectural steps at the lower-left and a muted evening disk at the upper-right, distinct from August sunshade and September harvest lines.
+
+Both are static, scalable SVG backgrounds using approved navy `#182B45` and gold `#B79656`, with transparent backgrounds, no scripts, animation, external dependencies, string instruments or bows. Display only one decorative overlay per section, behind content; use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping, contrast and visual hierarchy before adoption. No production imports, main merge or deployment.
