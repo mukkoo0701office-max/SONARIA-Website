@@ -124,3 +124,10 @@ Both are standalone static SVGs with no scripts, external references, fonts, mot
 - `seasonal/summer-tidal-contours.svg` — June–August; 960×540 viewBox, scalable transparent SVG. Three restrained tidal contours along the lower edge, with small gold horizon marks in the upper-right. Distinct from existing rain, daylight, shadow, hydrangea and evening-step compositions.
 
 Both are decorative-only static SVGs using approved navy `#182B45` and gold `#B79656`; no JavaScript, external resources, animation, instruments or bows. Apply only one overlay behind content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Keep foreground text and controls unobstructed; inspect 320px mobile cropping and contrast before adoption. No production imports, main merge, or deployment.
+
+## 2026-12-08 additional seasonal textures (summer / winter)
+
+- `seasonal/summer-linen-weave.svg` — June–August; 960×540 transparent viewBox. A quiet upper-right linen-like orthogonal weave, with a single muted gold rule and a short lower-left line. Unlike summer tidal contours, daylight, breeze or shadows, this is a stationary textile-inspired grid.
+- `seasonal/winter-quiet-compass.svg` — December–February; 960×540 transparent viewBox. Small fine-lined compass geometry in the upper-right and minimal lower-left rules; not a frost, star, arch or folded-paper motif. It is purely decorative, not a navigation control.
+
+Both are static SVGs, no scripts, animation, external resources, fonts, string instruments or bows. Palette: approved navy `#182B45` and restrained gold `#B79656`. Use one overlay behind content at a time, `alt=""`, `aria-hidden="true"`, `pointer-events:none`; test mobile 320px cropping and contrast. No main merge, production import, or deployment.
