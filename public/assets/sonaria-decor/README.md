@@ -102,3 +102,10 @@ Both are scalable static SVGs with no scripts, external references, fonts, anima
 - `seasonal/late-summer-evening-steps.svg` — August–September; 960×540 viewBox. Low-contrast architectural steps at the lower-left and a muted evening disk at the upper-right, distinct from August sunshade and September harvest lines.
 
 Both are static, scalable SVG backgrounds using approved navy `#182B45` and gold `#B79656`, with transparent backgrounds, no scripts, animation, external dependencies, string instruments or bows. Display only one decorative overlay per section, behind content; use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping, contrast and visual hierarchy before adoption. No production imports, main merge or deployment.
+
+## 2026-12-08 additional seasonal geometry (spring / autumn)
+
+- `seasonal/spring-soft-terrace-plan.svg` — March–May; 960×540 viewBox. Thin upper-right stepped architectural plan lines, three restrained gold points, and sparse lower-left rules. Unlike existing spring leaves, buds, petals, canopy and window motifs, this is a non-botanical architectural accent.
+- `seasonal/autumn-ginkgo-fan.svg` — September–November; 960×540 viewBox. A single abstract ginkgo fan outline at upper-right with a short stem and faint lower-left baseline. Distinct from existing autumn copper arc, paper grain, terrace and harvest lines.
+
+Both are transparent, responsive, static SVG files using approved navy `#182B45` and gold `#B79656`; no JavaScript, external resources, fonts, motion, instruments or bows. These are decorative only, not labels for a month or season. Place **one** overlay behind content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; verify contrast, 320px mobile crop and any clipping before adoption. Do not place over form fields or text. No production imports, deployment, existing-page changes or main merge.
