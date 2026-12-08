@@ -165,3 +165,10 @@ Both are scalable static SVGs using approved navy `#182B45` and restrained gold 
 - `seasonal/autumn-persimmon-orbit.svg` — October–November; small persimmon-inspired circular outline in the lower-left; 960×540 viewBox; 463 ASCII bytes. Decorative background only.
 
 Both are static scalable SVGs without scripts, external assets, animation, instruments, or bows. Use one optional background overlay per section, behind foreground content; for decorative `<img>` use `alt=""` and `aria-hidden="true"`, plus `pointer-events:none`. Test cropping at 320px and foreground contrast. These are proposals only: no production imports, site changes, or main merge.
+
+## 2026-12-08 quiet seasonal studies (moon reflection / wool stitch)
+
+- `seasonal/autumn-moon-reflection.svg` — September–November; 960×540 transparent viewBox; 429 ASCII bytes. A fine gold autumn moon at upper-right with three muted navy horizontal reflection lines and tiny lower-left rules. Distinct from the existing ginkgo, reeds, rain-window and persimmon motifs. Use in spacious background margins, not as a weather or lunar-phase indicator.
+- `seasonal/winter-wool-stitch.svg` — December–February; 960×540 transparent viewBox; 416 ASCII bytes. Two short rows of interlocking wool-stitch chevrons at upper-right and sparse gold edge rules. Different from winter pine, frost, compass, ice facets and folded paper; this is a textile stitch motif rather than the summer linen grid.
+
+Both are standalone static SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, external resources, animation, instruments or bows. Decorative-only: use one overlay per section, behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile crop and text/control contrast; do not overlay form controls or use as semantic season indicators. These files are asset-branch proposals only: no production import, main merge, deployment or existing-screen changes.
