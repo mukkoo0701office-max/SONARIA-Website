@@ -1,0 +1,90 @@
+# サイトを Cloudflare Pages に公開する（2026-12-08 運営者の決定: さくらをやめて Cloudflare で配信する。docs/decisions/0008）。
+# 当面は確認用（https://sonaria-website.pages.dev。検索に載せない）。独自ドメインは SONG & ARIA の商標調査の後に付ける。
+#
+# 事前設定（済み・2026-12-08 運営者）: リポジトリの Secrets に
+#   CLOUDFLARE_ACCOUNT_ID … Cloudflare のアカウント ID
+#   CLOUDFLARE_API_TOKEN  … アカウント API トークン（権限は「Cloudflare Pages: 編集」だけ）
+# 任意: リポジトリ変数 CLOUDFLARE_PAGES_URL … 確認用 URL が sonaria-website.pages.dev と違ったときに設定する
+name: Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - "templates/**"
+      - ".github/workflows/cloudflare-pages.yml"
+  # PR ごとの確認用 URL（<ブランチ名>.sonaria-website.pages.dev）も作る。main 以外は「プレビュー」扱いで、本番の URL は変わらない
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "templates/**"
+      - ".github/workflows/cloudflare-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: sonaria-website
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm ci
+
+      # 表示確認用のサンプル PDF（確認用サイトだけに入れる。GitHub Pages のプレビューと同じ）
+      - run: cp -r preview-assets/samples public/samples
+
+      - name: Build
+        run: npm run build
+        env:
+          # 独自ドメインを付けるまでは確認用。検索に載せない（noindex）。_headers でも *.pages.dev に noindex を付ける
+          NEXT_PUBLIC_PREVIEW: "1"
+          NEXT_PUBLIC_SITE_URL: ${{ vars.CLOUDFLARE_PAGES_URL || 'https://sonaria-website.pages.dev' }}
+          SONARIA_ADMIN_PREVIEW: "1"
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+
+      # さくら用の .htaccess は Cloudflare では使わない（そのまま置くと誰でも読めるファイルになる）
+      - run: rm -f out/.htaccess
+
+      # 無料プランの上限は 1 サイト 20,000 ファイル。近づいたら有料プラン（100,000）を検討する
+      - name: File count
+        run: |
+          n=$(find out -type f | wc -l)
+          echo "files: $n"
+          echo "### Cloudflare Pages: $n files (free plan limit 20,000)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$n" -gt 19000 ]; then echo "::error::ファイル数が無料プランの上限（20,000）に近い: $n"; exit 1; fi
+          if [ "$n" -gt 15000 ]; then echo "::warning::ファイル数が 15,000 を超えた: $n"; fi
+
+      # プロジェクトが無ければ作る（初回だけ。2 回目以降は「既にある」で失敗するので無視する）
+      - name: Create project (first time only)
+        run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main || true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # functions/（トップの言語の振り分け）も一緒に載る（wrangler は作業ディレクトリの functions/ を読む）
+      - name: Deploy
+        run: npx --yes wrangler@4 pages deploy out --project-name="$PROJECT" --branch="$BRANCH" --commit-dirty=true
+        env:
+          # ブランチ名は環境変数で渡す（シェルに直接埋め込まない）
+          BRANCH: ${{ github.head_ref || 'main' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

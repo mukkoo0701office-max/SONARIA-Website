@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // next build の後に実行（npm の postbuild）。
-// 1. 仮ページ（_none）を消す  2. .htaccess を公開中の言語から作る
+// 1. 仮ページ（_none）を消す  2. .htaccess（さくら用）と _headers・_redirects（Cloudflare Pages 用）を公開中の言語から作る
 // 公開作品・作曲家・カテゴリが 0 件のとき、静的書き出しを通すために作った仮ページ（_none）を消す。
 // 消さないと /ja/scores/_none/ のような意味の無い URL が公開されてしまう。
 import fs from "node:fs";
 import path from "node:path";
 import { buildHtaccess } from "./htaccess.mjs";
+import { buildHeaders, buildRedirects } from "./cloudflare.mjs";
 import { buildTemplates } from "../../templates/build.mjs";
 import { locales, LOCALE_COOKIE } from "../src/lib/i18n.ts";
 
@@ -27,6 +28,11 @@ console.log(`postbuild: removed ${removed} placeholder entries (_none)`);
 // .htaccess を公開中の言語から作る（言語を公開すると振り分けも自動で増える）
 fs.writeFileSync(path.join(out, ".htaccess"), buildHtaccess(locales, { cookie: LOCALE_COOKIE }));
 console.log(`postbuild: wrote .htaccess for ${locales.join(", ")}`);
+
+// Cloudflare Pages 用（2026-12-08 運営者の決定。docs/decisions/0008）。トップの振り分けは functions/index.js
+fs.writeFileSync(path.join(out, "_headers"), buildHeaders());
+fs.writeFileSync(path.join(out, "_redirects"), buildRedirects(locales));
+console.log("postbuild: wrote _headers and _redirects for Cloudflare Pages");
 
 // ホームページテンプレートの体験版（Web・AI 事業。docs/decisions/0006）を out/template-demo/ に組み立てる。
 // 体験版は noindex・販売ページへ戻るバナー付き。フォームは送信せず、決済・外部送信もしない

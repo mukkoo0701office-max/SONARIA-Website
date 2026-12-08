@@ -1,4 +1,4 @@
-# 試作版のプレビューを GitHub Pages に公開する（本番はさくら。これは確認用）。
+# 試作版のプレビューを GitHub Pages に公開する（本番の配信は Cloudflare Pages。docs/decisions/0008。これは確認用）。
 # 公開先: https://mukkoo0701office-max.github.io/SONARIA-Website/
 # 検索エンジンには載せない（NEXT_PUBLIC_PREVIEW=1 で noindex）。
 #
