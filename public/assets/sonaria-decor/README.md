@@ -152,3 +152,10 @@ Both are scalable static SVGs with approved navy `#182B45` and restrained gold `
 - `seasonal/winter-pine-silence.svg` — December–February; 960×540 transparent viewBox; sparse evergreen needle silhouette entering from the upper-right, with two faint lower-left rules. Unlike existing winter frost, folded paper, compass, arches and ice facets, this is a quiet botanical margin accent.
 
 Both are standalone scalable static SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, animation, external requests, fonts, string instruments or bows. Decorative only: use one per section behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and foreground contrast; avoid overlays on text and controls. No site imports, main merge, existing-page edits or deployment.
+
+## 2026-12-08 seasonal margin additions (autumn rain / summer shell)
+
+- `seasonal/autumn-rain-window.svg` — September–November; transparent 960×540 viewBox; 458 ASCII bytes. Sparse upper-right window mullions and isolated rain traces, with one short gold lower-left rule. Unlike autumn reeds, ginkgo, harvest or migrating marks, this depicts a still rainy window.
+- `seasonal/summer-shell-spiral.svg` — June–August; transparent 960×540 viewBox; 502 ASCII bytes. Small upper-right seashell-inspired spiral and understated lower-left rule, distinct from tidal contours, linen weave and ceramic inlay. Decorative motif, not a shell icon or navigation control.
+
+Both are scalable static SVGs using approved navy `#182B45` and restrained gold `#B79656`; no script, fonts, external resources, animation, string instruments or bows. Use at most one overlay behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; check mobile cropping at 320px and foreground contrast. Neither is a semantic month/weather indicator. No production imports, main merge, existing-page changes or deployment.
