@@ -109,3 +109,11 @@ Both are static, scalable SVG backgrounds using approved navy `#182B45` and gold
 - `seasonal/autumn-ginkgo-fan.svg` — September–November; 960×540 viewBox. A single abstract ginkgo fan outline at upper-right with a short stem and faint lower-left baseline. Distinct from existing autumn copper arc, paper grain, terrace and harvest lines.
 
 Both are transparent, responsive, static SVG files using approved navy `#182B45` and gold `#B79656`; no JavaScript, external resources, fonts, motion, instruments or bows. These are decorative only, not labels for a month or season. Place **one** overlay behind content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; verify contrast, 320px mobile crop and any clipping before adoption. Do not place over form fields or text. No production imports, deployment, existing-page changes or main merge.
+
+
+## 2026-12-08 additional quiet seasonal overlays (winter / autumn)
+
+- `seasonal/winter-folded-paper.svg` — December–February; 960×540 viewBox. Two transparent folded-paper corner geometries in navy and gold, without frost, stars, haze or architectural arches. Use for spacious winter section backgrounds, not as a semantic winter indicator.
+- `seasonal/autumn-reed-silhouette.svg` — September–November; 960×540 viewBox. Three sparse reed stems at the right edge and a faint left baseline, distinct from ginkgo, harvest, leaf, copper and terrace motifs. Keep the right-side foreground clear.
+
+Both are standalone static SVGs with no scripts, external references, fonts, motion, string instruments or bows. Use one decorative overlay per section, behind readable content; set `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and text/control contrast. No production import, main merge, or deployment.
