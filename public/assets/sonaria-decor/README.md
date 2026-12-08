@@ -145,3 +145,10 @@ Both are static responsive SVGs using approved navy `#182B45` and gold `#B79656`
 - `seasonal/spring-open-book-margin.svg` — March–May; 960×540 transparent viewBox; 471 ASCII bytes. Open-book-inspired fine page contours in the upper-right and two lower-left margin rules. Distinct from botanical and architectural spring overlays; **not** an interactive reading/download icon.
 
 Both are scalable static SVGs with approved navy `#182B45` and restrained gold `#B79656`. No scripts, fonts, external assets, animation, string instruments or bows. Display at most one overlay behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; check 320px mobile cropping, readability and actual foreground contrast before use. These are proposals only: no site import, existing screen changes, main merge or deployment.
+
+## 2026-12-08 additional seasonal studies (summer ceramic / winter pine)
+
+- `seasonal/summer-ceramic-inlay.svg` — June–August; 960×540 transparent viewBox; subtle upper-right ceramic tile inset, crossed center lines and an oval gold inlay, with minimal lower-left rules. Unlike existing summer linen weave, tidal contours, sunshade and breeze assets, this uses a single framed ornamental tile.
+- `seasonal/winter-pine-silence.svg` — December–February; 960×540 transparent viewBox; sparse evergreen needle silhouette entering from the upper-right, with two faint lower-left rules. Unlike existing winter frost, folded paper, compass, arches and ice facets, this is a quiet botanical margin accent.
+
+Both are standalone scalable static SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, animation, external requests, fonts, string instruments or bows. Decorative only: use one per section behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and foreground contrast; avoid overlays on text and controls. No site imports, main merge, existing-page edits or deployment.
