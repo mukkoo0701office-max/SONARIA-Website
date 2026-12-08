@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T12:25:00+00:00",
+ "generatedAt": "2026-12-08T08:01:57+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -36687,6 +36687,2034 @@
        "originalSha256": "ae591f7760713383e1930480e6d1b36c7276884692f521db72cb8cc93df357ea",
        "pages": 4,
        "bytes": 210746
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-string-quartet-12",
+   "composerId": "schubert",
+   "title": {
+    "ja": "弦楽四重奏曲第12番 ハ短調「四重奏断章」 D.703",
+    "en": "String Quartet No. 12 in C minor “Quartettsatz”, D. 703"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "703"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet in C minor, D.703 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/String_Quartet_in_C_minor,_D.703_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-31705",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Carl Herrmann 校訂）",
+      "en": "C.F. Peters parts (ed. Carl Herrmann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "31705",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/31705",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
+       "IMSLP ファイル番号: #31705, #31706, #31707, #31708",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schubert-string-quartet-12/Schubert_String-Quartet-No12-D703_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No12-D703_Violin1.pdf",
+       "filename": "Schubert_String-Quartet-No12-D703_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-12/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "23f61dfd95fa49e24ac3f2bf30159adcca2669f26aa2f4d1b1e3a7560ed9468a",
+       "originalSha256": "52b28c7e1bce6b603b5ebd3f0788d50009204e32c3a831394be5521b525e34bb",
+       "pages": 3,
+       "bytes": 809330
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schubert-string-quartet-12/Schubert_String-Quartet-No12-D703_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No12-D703_Violin2.pdf",
+       "filename": "Schubert_String-Quartet-No12-D703_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-12/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "1719ae83af8a085b58349efd82a425b8fe52f85057c7c61499d04c090488912c",
+       "originalSha256": "488fd53d08ccc968acfa37bad4e9084e16e12f7f374dad68aafe606c564fc63f",
+       "pages": 3,
+       "bytes": 739252
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schubert-string-quartet-12/Schubert_String-Quartet-No12-D703_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No12-D703_Viola.pdf",
+       "filename": "Schubert_String-Quartet-No12-D703_Viola.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-12/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "e55913758378504b4639741a6128505bf56578ec6473ea86f2c5afa94e3f8b1f",
+       "originalSha256": "2985617889b46579ff85558fb09ed82b06d437ee2a30bd1a30845da632d0a6dc",
+       "pages": 3,
+       "bytes": 707841
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schubert-string-quartet-12/Schubert_String-Quartet-No12-D703_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No12-D703_Cello.pdf",
+       "filename": "Schubert_String-Quartet-No12-D703_Cello.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-12/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "ec5b43549e5ea8c8043b1aa715150f3d465b3ce51f0f78412a17b8aa847d91af",
+       "originalSha256": "68ce73f487f25d0244c662c78bf0b2061fe655c72a1207d2918ec018f195f784",
+       "pages": 3,
+       "bytes": 745513
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-string-quartet-13",
+   "composerId": "schubert",
+   "title": {
+    "ja": "弦楽四重奏曲第13番 イ短調「ロザムンデ」 D.804",
+    "en": "String Quartet No. 13 in A minor “Rosamunde”, D. 804"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "804"
+    },
+    {
+     "type": "op",
+     "value": "29"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet in A minor, D.804 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.13,_D.804_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-31685",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Carl Herrmann 校訂）",
+      "en": "C.F. Peters parts (ed. Carl Herrmann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "31685",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/31685",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
+       "IMSLP ファイル番号: #31685, #31686, #31687, #31688",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schubert-string-quartet-13/Schubert_String-Quartet-No13-D804_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No13-D804_Violin1.pdf",
+       "filename": "Schubert_String-Quartet-No13-D804_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-13/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "f5f19bc5436a865dad1adcac5930c64566d751e5fe0612d7db537228d7f3c481",
+       "originalSha256": "949cc45810091de3d960edd440bca71b9e27af9ec0199f9efd2486592fdd56e3",
+       "pages": 12,
+       "bytes": 3370889
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schubert-string-quartet-13/Schubert_String-Quartet-No13-D804_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No13-D804_Violin2.pdf",
+       "filename": "Schubert_String-Quartet-No13-D804_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-13/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "b3c1edda22ddf054eaaf3db400709f2a6ac6feb5256422ffda3ec55729947c07",
+       "originalSha256": "79381f7263d6ab85fc341d213a65f576a3c19214d8892624c40e2c086fe2551a",
+       "pages": 10,
+       "bytes": 2442025
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schubert-string-quartet-13/Schubert_String-Quartet-No13-D804_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No13-D804_Viola.pdf",
+       "filename": "Schubert_String-Quartet-No13-D804_Viola.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-13/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "d0166c5f6cb5248053877bbb37ab00962ce9f9e6d77935165d18b28dccb0b7e7",
+       "originalSha256": "62a600b31963cbdd844ab3f10461a5511e6b2ae689115836d56a69d9c2d083a8",
+       "pages": 9,
+       "bytes": 2142739
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schubert-string-quartet-13/Schubert_String-Quartet-No13-D804_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No13-D804_Cello.pdf",
+       "filename": "Schubert_String-Quartet-No13-D804_Cello.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-13/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "bf3eab0c214b09d1c55d3f0dcbe96817395e6b3f3e4b1b5292d83bf2e0defe3a",
+       "originalSha256": "1b7e18973229563acfb6859fecd163446e33990bfe4b87803675aafbe21589ef",
+       "pages": 9,
+       "bytes": 2051190
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-string-quartet-14",
+   "composerId": "schubert",
+   "title": {
+    "ja": "弦楽四重奏曲第14番 ニ短調「死と乙女」 D.810",
+    "en": "String Quartet No. 14 in D minor “Death and the Maiden”, D. 810"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "810"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet in D minor, D.810 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.14,_D.810_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-04047",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集の総譜",
+      "en": "Score from Franz Schubert's Werke (Breitkopf & Härtel)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "04047",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/04047",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Franz Schubert's Werke, Serie V. Leipzig: Breitkopf & Härtel, 1890. 校訂 Joseph Hellmesberger Sr., Eusebius Mandyczewski. Plate F.S. 36",
+       "IMSLP の記載: Dover 社の復刻（1965）",
+       "IMSLP ファイル番号: #04047",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/schubert-string-quartet-14/Schubert_String-Quartet-No14-D810_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No14-D810_Score.pdf",
+       "filename": "Schubert_String-Quartet-No14-D810_Score.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-14/score-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "025147ab5cd1e08677e7cd9137a0a63392d55a9fee235f7c2bd582910a28e361",
+       "originalSha256": "55db640f6b3ec6715a0bd5527ed3f26cca181036a4e848a32027dd7d29bef48e",
+       "pages": 36,
+       "bytes": 7133198
+      }
+     ]
+    },
+    {
+     "id": "imslp-31689",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Carl Herrmann 校訂）",
+      "en": "C.F. Peters parts (ed. Carl Herrmann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "31689",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/31689",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
+       "IMSLP ファイル番号: #31689, #31690, #31691, #31692",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schubert-string-quartet-14/Schubert_String-Quartet-No14-D810_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No14-D810_Violin1.pdf",
+       "filename": "Schubert_String-Quartet-No14-D810_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-14/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "9216ae12b8370f03cdb2c78268bee52486dfe81cf099d0be9102b30281946239",
+       "originalSha256": "2ea55450139e5aa803267ca8995a9843225ab5dbea3c0d76ec98e3c0bff8e6f6",
+       "pages": 17,
+       "bytes": 4243561
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schubert-string-quartet-14/Schubert_String-Quartet-No14-D810_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No14-D810_Violin2.pdf",
+       "filename": "Schubert_String-Quartet-No14-D810_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-14/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "fb53e9375ab585e56d971369ec1e8bc6019338a3bdbac880d02e658817f4daea",
+       "originalSha256": "3e267800e4ade457cec20dc656dbd593d2f61a3844fb8bad65502ba57e912b07",
+       "pages": 14,
+       "bytes": 3542013
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schubert-string-quartet-14/Schubert_String-Quartet-No14-D810_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No14-D810_Viola.pdf",
+       "filename": "Schubert_String-Quartet-No14-D810_Viola.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-14/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "4b2a0c4d987ad1a244765a97f4a341fae3bee72eec47b6dbb5e28a1611b75330",
+       "originalSha256": "be20f2525ddfc4526a4c6e6fb961ffacbd004d6a74c6650840b174c3e73d31e9",
+       "pages": 14,
+       "bytes": 3478274
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schubert-string-quartet-14/Schubert_String-Quartet-No14-D810_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No14-D810_Cello.pdf",
+       "filename": "Schubert_String-Quartet-No14-D810_Cello.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-14/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "d30c08c4cf4ab3cd161ac8cfff6ce5858488dcb86fee7bb57205a5b107eae457",
+       "originalSha256": "5e3828f7f39f4ae9f4bc2db787a746b56a26e34eb564592bd1c814769deddd3b",
+       "pages": 13,
+       "bytes": 3732807
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-string-quartet-15",
+   "composerId": "schubert",
+   "title": {
+    "ja": "弦楽四重奏曲第15番 ト長調 D.887",
+    "en": "String Quartet No. 15 in G major, D. 887"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "887"
+    },
+    {
+     "type": "op",
+     "value": "161"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet in G major, D.887 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.15,_D.887_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-31709",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Carl Herrmann 校訂）",
+      "en": "C.F. Peters parts (ed. Carl Herrmann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "31709",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/31709",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
+       "IMSLP ファイル番号: #31709, #31710, #31711, #31712",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schubert-string-quartet-15/Schubert_String-Quartet-No15-D887_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No15-D887_Violin1.pdf",
+       "filename": "Schubert_String-Quartet-No15-D887_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-15/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "0219815d930ca4dd6ae1787f33b94d22a4e4dd43b5a82fb795c414b04d623391",
+       "originalSha256": "291e7b94c9a8ff51971e4f4bb265ac76c12b293fa0df0013f4f7c9636f84bfda",
+       "pages": 22,
+       "bytes": 5234820
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schubert-string-quartet-15/Schubert_String-Quartet-No15-D887_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No15-D887_Violin2.pdf",
+       "filename": "Schubert_String-Quartet-No15-D887_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-15/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "8e3d3b09d8f89aa3849c977c2f2db603239c6c4eede71403d4f88fe38accb78e",
+       "originalSha256": "952ccce85ea1d92cc530288fbacacae47633ad0f45ca4d589d23465d1afb2630",
+       "pages": 19,
+       "bytes": 4532808
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schubert-string-quartet-15/Schubert_String-Quartet-No15-D887_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No15-D887_Viola.pdf",
+       "filename": "Schubert_String-Quartet-No15-D887_Viola.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-15/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "d6e228b63dba86f5a17d22b7af21b5421e0741a1d0c49175340a6f53cced9d6e",
+       "originalSha256": "33196fea28c2faffaefdd3d2a45721e3bce7537cef02cae8ea1e19d0dd71f148",
+       "pages": 19,
+       "bytes": 4575111
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schubert-string-quartet-15/Schubert_String-Quartet-No15-D887_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quartet-No15-D887_Cello.pdf",
+       "filename": "Schubert_String-Quartet-No15-D887_Cello.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quartet-15/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "c8e74b4d7852243c5f87220e6097868fbcd168c11b6a94d2e92ec1363c2cc446",
+       "originalSha256": "388a2fcb41610141837cdb567d7561b2c3f1c655aca71f6dae0b04d595b37023",
+       "pages": 19,
+       "bytes": 4338942
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-string-quartet-1",
+   "composerId": "schumann",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 イ短調 Op.41-1",
+    "en": "String Quartet No. 1 in A minor, Op. 41 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "41-1"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1, Op.41 No.1 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1,_Op.41_No.1_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289569",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集の総譜（Clara Schumann 校訂）",
+      "en": "Score from Robert Schumanns Werke (ed. Clara Schumann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289569",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289569",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Robert Schumanns Werke, Serie IV. Leipzig: Breitkopf & Härtel, 1881. Plate R.S. 19.I. 校訂 Clara Schumann (1819–1896)",
+       "IMSLP ファイル番号: #289569",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/schumann-string-quartet-1/Schumann_String-Quartet-No1-No1-Op41-1_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No1-No1-Op41-1_Score.pdf",
+       "filename": "Schumann_String-Quartet-No1-No1-Op41-1_Score.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-1/score-p1.jpg",
+        "width": 600,
+        "height": 873
+       },
+       "sha256": "6a19120e8c14813355cc5e28bb06dd208e86cb6173d999aec1836b79f7de6f3b",
+       "originalSha256": "11beda133a9eaed88718b1a2062d060397b868895b6584dec9eec0de5de47dc1",
+       "pages": 23,
+       "bytes": 4627326
+      }
+     ]
+    },
+    {
+     "id": "imslp-281065",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Friedrich Hermann 校訂）",
+      "en": "C.F. Peters parts (ed. Friedrich Hermann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "281065",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/281065",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, No. 2379, n.d.(ca.1887). Plate 7073. 校訂 Friedrich Hermann (1828–1907)",
+       "IMSLP ファイル番号: #281065, #281066, #281067, #281068",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schumann-string-quartet-1/Schumann_String-Quartet-No1-No1-Op41-1_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No1-No1-Op41-1_Violin1.pdf",
+       "filename": "Schumann_String-Quartet-No1-No1-Op41-1_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "659e2fa77edd89d534b6db04189948a811d509868bb134a0629facf2f1feeea1",
+       "originalSha256": "4291c83b4e849a3a601aea1074b62d847db38de59ba8f3d596808817b60df9db",
+       "pages": 12,
+       "bytes": 888775
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schumann-string-quartet-1/Schumann_String-Quartet-No1-No1-Op41-1_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No1-No1-Op41-1_Violin2.pdf",
+       "filename": "Schumann_String-Quartet-No1-No1-Op41-1_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "704ebdb65416e5da817fc2387660d1f22a35754bb8b8b4cc436786d14ae07caa",
+       "originalSha256": "ecb0063f80477ea9eff9b44e2044860790eac62d9932de88bb48aafa389696a6",
+       "pages": 11,
+       "bytes": 822960
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schumann-string-quartet-1/Schumann_String-Quartet-No1-No1-Op41-1_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No1-No1-Op41-1_Viola.pdf",
+       "filename": "Schumann_String-Quartet-No1-No1-Op41-1_Viola.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "e39323b490efeaa80e85c2a4dd02f7d1e308797e224e29c589f5d2fe0c5f1a94",
+       "originalSha256": "a14d7eb58ff18da3ac6c52377a861838900cd00e480062119f90d4998c90750a",
+       "pages": 12,
+       "bytes": 919414
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schumann-string-quartet-1/Schumann_String-Quartet-No1-No1-Op41-1_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No1-No1-Op41-1_Cello.pdf",
+       "filename": "Schumann_String-Quartet-No1-No1-Op41-1_Cello.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "a1f53d423811ead1eafe59a1f16bee4a27dbad59e3b6fad8c56a5869349124bb",
+       "originalSha256": "5ad0855cb41f62255be137bb789c4e56555f509b2f506261039920674f17f9e6",
+       "pages": 10,
+       "bytes": 688635
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-string-quartet-2",
+   "composerId": "schumann",
+   "title": {
+    "ja": "弦楽四重奏曲第2番 ヘ長調 Op.41-2",
+    "en": "String Quartet No. 2 in F major, Op. 41 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "41-2"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.2, Op.41 No.2 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.2,_Op.41_No.2_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289570",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集の総譜（Clara Schumann 校訂）",
+      "en": "Score from Robert Schumanns Werke (ed. Clara Schumann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289570",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289570",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Robert Schumanns Werke, Serie IV. Leipzig: Breitkopf & Härtel, 1881. Plate R.S. 19.II. 校訂 Clara Schumann (1819–1896)",
+       "IMSLP ファイル番号: #289570",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/schumann-string-quartet-2/Schumann_String-Quartet-No2-No2-Op41-2_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No2-No2-Op41-2_Score.pdf",
+       "filename": "Schumann_String-Quartet-No2-No2-Op41-2_Score.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-2/score-p1.jpg",
+        "width": 600,
+        "height": 873
+       },
+       "sha256": "8e15058cc38171889d6969d7e9455a071550cf039046603d448bbaad57b9e1ef",
+       "originalSha256": "e7eaf8770d88e98825981b9bcdd9365549c9949f83f3c9e445e91e510fcf6400",
+       "pages": 20,
+       "bytes": 4200269
+      }
+     ]
+    },
+    {
+     "id": "imslp-281069",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Friedrich Hermann 校訂）",
+      "en": "C.F. Peters parts (ed. Friedrich Hermann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "281069",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/281069",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, No. 2379, n.d.(ca.1887). Plate 7073. 校訂 Friedrich Hermann (1828–1907)",
+       "IMSLP ファイル番号: #281069, #281070, #281071, #281072",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schumann-string-quartet-2/Schumann_String-Quartet-No2-No2-Op41-2_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No2-No2-Op41-2_Violin1.pdf",
+       "filename": "Schumann_String-Quartet-No2-No2-Op41-2_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "b400b9a8c0c245c26f6945e804cd3c837aa4e36618bfc4fadd8f12e29ca1f641",
+       "originalSha256": "025badd10ad064e08da1a5d627267a4171d2a08502dc5eb319139685124a78c3",
+       "pages": 10,
+       "bytes": 853049
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schumann-string-quartet-2/Schumann_String-Quartet-No2-No2-Op41-2_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No2-No2-Op41-2_Violin2.pdf",
+       "filename": "Schumann_String-Quartet-No2-No2-Op41-2_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "b9ad3a46ab399329e5222fb0fa5ebc0e11fb8f5d0c3ba4b9a84609ef8886487b",
+       "originalSha256": "1db2070f25c3bf4a45dd913f2d5bff5506bdb3bf144d027dd144967ba63e3d4f",
+       "pages": 9,
+       "bytes": 769099
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schumann-string-quartet-2/Schumann_String-Quartet-No2-No2-Op41-2_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No2-No2-Op41-2_Viola.pdf",
+       "filename": "Schumann_String-Quartet-No2-No2-Op41-2_Viola.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-2/viola-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "6d7f8cc7efb827cd0787a5e848170163ba9ba9319bd9bbf4553b2d6f65f74c9d",
+       "originalSha256": "ee9fb41060011964b1e081d34da569050506999643b020343c9a21c76d4007ee",
+       "pages": 10,
+       "bytes": 773778
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schumann-string-quartet-2/Schumann_String-Quartet-No2-No2-Op41-2_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No2-No2-Op41-2_Cello.pdf",
+       "filename": "Schumann_String-Quartet-No2-No2-Op41-2_Cello.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "fc07cde3960567f55a746fd996135e06bd9f00fd62d6010de9d038445f558c07",
+       "originalSha256": "77b849887eb684d7842ae03607d47aed8d60f98665039e95ae5c207eb753107d",
+       "pages": 8,
+       "bytes": 660000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-string-quartet-3",
+   "composerId": "schumann",
+   "title": {
+    "ja": "弦楽四重奏曲第3番 イ長調 Op.41-3",
+    "en": "String Quartet No. 3 in A major, Op. 41 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "41-3"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.3, Op.41 No.3 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.3,_Op.41_No.3_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289667",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集の総譜（Clara Schumann 校訂）",
+      "en": "Score from Robert Schumanns Werke (ed. Clara Schumann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289667",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289667",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Robert Schumanns Werke, Serie IV. Leipzig: Breitkopf & Härtel, 1881. Plate R.S. 19.III. 校訂 Clara Schumann (1819–1896)",
+       "IMSLP ファイル番号: #289667",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/schumann-string-quartet-3/Schumann_String-Quartet-No3-No3-Op41-3_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No3-No3-Op41-3_Score.pdf",
+       "filename": "Schumann_String-Quartet-No3-No3-Op41-3_Score.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-3/score-p1.jpg",
+        "width": 600,
+        "height": 873
+       },
+       "sha256": "0704bb1630ca3e2ac120bb795e281274119b1ba9d3b120cb10a5c9a4fdabc382",
+       "originalSha256": "6ccae66e5771a65ca55085741c489f2bfecb8e7e7c1292e718fb6c4335ab1222",
+       "pages": 21,
+       "bytes": 4206818
+      }
+     ]
+    },
+    {
+     "id": "imslp-281073",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜（Friedrich Hermann 校訂）",
+      "en": "C.F. Peters parts (ed. Friedrich Hermann)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "281073",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/281073",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, No. 2379, n.d.(ca.1887). Plate 7073. 校訂 Friedrich Hermann (1828–1907)",
+       "IMSLP ファイル番号: #281073, #281074, #281075, #281076",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schumann-string-quartet-3/Schumann_String-Quartet-No3-No3-Op41-3_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No3-No3-Op41-3_Violin1.pdf",
+       "filename": "Schumann_String-Quartet-No3-No3-Op41-3_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-3/violin1-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "7c1a7dc7165d0df307de3d21badb8a5ef13ee20c4662cb8bed3c2975562d35f6",
+       "originalSha256": "b135e84f018fcd2c4e591d4d1d57727dd1a6c563e48c44f68753a6cf32774654",
+       "pages": 10,
+       "bytes": 829131
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schumann-string-quartet-3/Schumann_String-Quartet-No3-No3-Op41-3_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No3-No3-Op41-3_Violin2.pdf",
+       "filename": "Schumann_String-Quartet-No3-No3-Op41-3_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-3/violin2-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "a3ed5f2919c67ea76ddc86438e65059f8ef50b36b8606532af4c9b3dcdbe9587",
+       "originalSha256": "d75ed6447e4686477c9be81f69766b5373846ff540f965ba5f9b4f0bcb9e9431",
+       "pages": 9,
+       "bytes": 771114
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schumann-string-quartet-3/Schumann_String-Quartet-No3-No3-Op41-3_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No3-No3-Op41-3_Viola.pdf",
+       "filename": "Schumann_String-Quartet-No3-No3-Op41-3_Viola.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-3/viola-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "71ff858b713c92aef669dd2a791a70da96a82de5f927cdaa079d80d720d93e42",
+       "originalSha256": "5d8f42e106767e72bca7fe42f10a07bf4954202c4da8f5c34ff4ee5f8b9cd3b7",
+       "pages": 9,
+       "bytes": 792669
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/schumann-string-quartet-3/Schumann_String-Quartet-No3-No3-Op41-3_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_String-Quartet-No3-No3-Op41-3_Cello.pdf",
+       "filename": "Schumann_String-Quartet-No3-No3-Op41-3_Cello.pdf",
+       "preview": {
+        "file": "/scores/schumann-string-quartet-3/cello-p1.jpg",
+        "width": 600,
+        "height": 799
+       },
+       "sha256": "8e16d67a0bfc0b9ce299cf8508371eef4cb6a9dd6a5c8c23456e2aaae0fee061",
+       "originalSha256": "a9625755202f0989c375cd55ec0479c048228c7d02dd89f70478310ec500c6b3",
+       "pages": 9,
+       "bytes": 724639
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky-string-quartet-1",
+   "composerId": "tchaikovsky",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ニ長調 Op.11",
+    "en": "String Quartet No. 1 in D major, Op. 11"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "11"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1, Op.11 (Tchaikovsky, Pyotr)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1,_Op.11_(Tchaikovsky,_Pyotr)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-228366",
+     "label": {
+      "ja": "Robert Forberg 版のパート譜",
+      "en": "Robert Forberg parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "228366",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/228366",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Robert Forberg, n.d.[1876]. Plate 2080.",
+       "IMSLP ファイル番号: #228366, #228367, #228368, #228369",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/tchaikovsky-string-quartet-1/Tchaikovsky_String-Quartet-No1-Op11_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No1-Op11_Violin1.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No1-Op11_Violin1.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "a8f439a48a21aec71a05701c68118cc2f7b91dc2f3cf5018196643694e2e08ff",
+       "originalSha256": "9aaf3cd16d1e19cb20295b6efe564166c140fa1ad0c865f7b38222d4cf5629ba",
+       "pages": 18,
+       "bytes": 1717472
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/tchaikovsky-string-quartet-1/Tchaikovsky_String-Quartet-No1-Op11_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No1-Op11_Violin2.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No1-Op11_Violin2.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "cd2b92fd2a89484e98f224649f458c785f85efd5a962be517e14bd28e8740bd8",
+       "originalSha256": "ffdd62117b7cc726489329601eafc107fd1df3aea6e8e13bface2c3ba68ca8c7",
+       "pages": 16,
+       "bytes": 1698719
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/tchaikovsky-string-quartet-1/Tchaikovsky_String-Quartet-No1-Op11_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No1-Op11_Viola.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No1-Op11_Viola.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "a7b03c6ec3775a559d0756b45b1a305f70a4cdbb4c8a9f600d13407131f4a438",
+       "originalSha256": "91d09699aa21a570ffa488c33500bcb2336dc794ce589219900ca950a0ab5b67",
+       "pages": 18,
+       "bytes": 1648432
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/tchaikovsky-string-quartet-1/Tchaikovsky_String-Quartet-No1-Op11_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No1-Op11_Cello.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No1-Op11_Cello.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "f81297bdfb430fddebb7dcdb1ddf60d67d9a7e30c1c73419d8a9f3b85c619c5b",
+       "originalSha256": "8cd6c676f5282e66a2a83d04dd8dd79afb4199b1252ddefdb4e7ce2d55fcd33c",
+       "pages": 14,
+       "bytes": 1524552
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky-string-quartet-2",
+   "composerId": "tchaikovsky",
+   "title": {
+    "ja": "弦楽四重奏曲第2番 Op.22",
+    "en": "String Quartet No. 2, Op. 22"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "22"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.2, Op.22 (Tchaikovsky, Pyotr)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.2,_Op.22_(Tchaikovsky,_Pyotr)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-39965",
+     "label": {
+      "ja": "P. ユルゲンソン版（初版）のパート譜",
+      "en": "P. Jurgenson first edition parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "39965",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/39965",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Moscow: P. Jurgenson, n.d.(1875). Plate 2581.",
+       "IMSLP ファイル番号: #39967, #39968, #39966, #39965",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/tchaikovsky-string-quartet-2/Tchaikovsky_String-Quartet-No2-Op22_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No2-Op22_Violin1.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No2-Op22_Violin1.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "c5960d6062e480fa143da3e32d6404e6fb31ad718c176f4155723ca176e90efd",
+       "originalSha256": "172472dc3f2dcecc7d0b4fde783c1fd78312722a748c96daf020667eb4accaa2",
+       "pages": 21,
+       "bytes": 1310273
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/tchaikovsky-string-quartet-2/Tchaikovsky_String-Quartet-No2-Op22_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No2-Op22_Violin2.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No2-Op22_Violin2.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "67de1147a96cb11c8a52ef78e23f6e9be92a002e325e012f093479875bed8d86",
+       "originalSha256": "11b742a3cd28fe4528a1b63f1ed0e5748eec21d268690d599f5cb8ddfc31506e",
+       "pages": 17,
+       "bytes": 974978
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/tchaikovsky-string-quartet-2/Tchaikovsky_String-Quartet-No2-Op22_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No2-Op22_Viola.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No2-Op22_Viola.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-2/viola-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "79a2b4f4f94334cc72b881bcb0fab712f7358b7aaa0ecae9c5869265c061703e",
+       "originalSha256": "b5cce0678250760c2983111e7637fc64ae8b4453da8eb00dbe380286bd3cfaeb",
+       "pages": 17,
+       "bytes": 968100
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/tchaikovsky-string-quartet-2/Tchaikovsky_String-Quartet-No2-Op22_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No2-Op22_Cello.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No2-Op22_Cello.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "b8621c74154e74c872e3b85142f21cfcb45ba6c4e7c51ab3261b06763ca65aec",
+       "originalSha256": "4140681d8ab60cdd96970b0abc34aabe0b121a154301ef0610b3d9d7975dd908",
+       "pages": 15,
+       "bytes": 843381
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky-string-quartet-3",
+   "composerId": "tchaikovsky",
+   "title": {
+    "ja": "弦楽四重奏曲第3番 変ホ短調 Op.30",
+    "en": "String Quartet No. 3 in E-flat minor, Op. 30"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "30"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "変ホ短調",
+    "en": "E-flat minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.3, Op.30 (Tchaikovsky, Pyotr)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.3,_Op.30_(Tchaikovsky,_Pyotr)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-202172",
+     "label": {
+      "ja": "P. ユルゲンソン版（初版）のパート譜",
+      "en": "P. Jurgenson first edition parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "202172",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/202172",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Moscow: P. Jurgenson, n.d.[1876]. Plate 2986.",
+       "IMSLP ファイル番号: #202172, #202173, #202174, #202175",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/tchaikovsky-string-quartet-3/Tchaikovsky_String-Quartet-No3-Op30_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No3-Op30_Violin1.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No3-Op30_Violin1.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-3/violin1-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "b89cf748c1937edef981f0653a777a1dab315cc4a32bbc29e02d97ce049a12eb",
+       "originalSha256": "7e1af389fcdc2f8b5009c605d269b353a62687cf37a1c0bfc9c0b4874b12786b",
+       "pages": 17,
+       "bytes": 1711995
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/tchaikovsky-string-quartet-3/Tchaikovsky_String-Quartet-No3-Op30_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No3-Op30_Violin2.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No3-Op30_Violin2.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-3/violin2-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "0a94af125152d32a7ae61edd1c3aa5ca3273bc7b5668de88fe3feff791ac955d",
+       "originalSha256": "aeee9054fd6548b83091b0f6e2b1e34d30e7f6d587748c2abc8e2b7753331cf2",
+       "pages": 15,
+       "bytes": 1447518
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/tchaikovsky-string-quartet-3/Tchaikovsky_String-Quartet-No3-Op30_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No3-Op30_Viola.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No3-Op30_Viola.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-3/viola-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "b9ef5aa1d88e992d44d52dcffb24343f448bb60084dea5949fea5dcd9ce47eb1",
+       "originalSha256": "5674271e3d61d317a5e1172a819ef42d04ee1bc236a2d6fba030c639bd66cc13",
+       "pages": 15,
+       "bytes": 1438068
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/tchaikovsky-string-quartet-3/Tchaikovsky_String-Quartet-No3-Op30_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Tchaikovsky_String-Quartet-No3-Op30_Cello.pdf",
+       "filename": "Tchaikovsky_String-Quartet-No3-Op30_Cello.pdf",
+       "preview": {
+        "file": "/scores/tchaikovsky-string-quartet-3/cello-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "56fc233d4cb8b2acd562ede7fb1fde881065e6ee5adf245aae181ee1cef8905a",
+       "originalSha256": "5bc83e3d9dd848efd6c250184d5df704e7f3cd7d7e94058c672c1b017112d57d",
+       "pages": 15,
+       "bytes": 1519171
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verdi-string-quartet",
+   "composerId": "verdi",
+   "title": {
+    "ja": "弦楽四重奏曲 ホ短調",
+    "en": "String Quartet in E minor"
+   },
+   "catalog": [],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet (Verdi, Giuseppe)",
+     "url": "https://imslp.org/wiki/String_Quartet_(Verdi,_Giuseppe)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-106276",
+     "label": {
+      "ja": "Eulenburg のスタディスコア（総譜）",
+      "en": "Eulenburg study score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "106276",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/106276",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Ernst Eulenburg, 1899（A. Payne 1887 の復刻）。表紙は Eulenburgs kleine Partitur-Ausgabe, Kammermusik No. 207",
+       "IMSLP ファイル番号: #106276",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/verdi-string-quartet/Verdi_String-Quartet_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Verdi_String-Quartet_Score.pdf",
+       "filename": "Verdi_String-Quartet_Score.pdf",
+       "preview": {
+        "file": "/scores/verdi-string-quartet/score-p1.jpg",
+        "width": 600,
+        "height": 851
+       },
+       "sha256": "a3dd1265fb692daca9fe415c5284b76e80843607b2d65fadb632377334ee52e3",
+       "originalSha256": "4c677fe790c45d63ed9ed3854bd6a2268d14495d80c06b90f5f469f65c33708a",
+       "pages": 33,
+       "bytes": 7366671
+      }
+     ]
+    },
+    {
+     "id": "imslp-228442",
+     "label": {
+      "ja": "B. Schott's Söhne 版のパート譜",
+      "en": "B. Schott's Söhne parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "228442",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/228442",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Mainz: B. Schott's Söhne, n.d.[1877-78]. Plate 22226",
+       "IMSLP ファイル番号: #228442, #228443, #228444, #228445",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/verdi-string-quartet/Verdi_String-Quartet_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Verdi_String-Quartet_Violin1.pdf",
+       "filename": "Verdi_String-Quartet_Violin1.pdf",
+       "preview": {
+        "file": "/scores/verdi-string-quartet/violin1-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "527ba4a3a990f3b53c4995d0c0b90f713ce7126b7d9bb592fa3e207bfc94e395",
+       "originalSha256": "58650a584dede1bc9e1c08957253fae767c3f193efaa0606fa06e3325af62400",
+       "pages": 15,
+       "bytes": 1482858
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/verdi-string-quartet/Verdi_String-Quartet_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Verdi_String-Quartet_Violin2.pdf",
+       "filename": "Verdi_String-Quartet_Violin2.pdf",
+       "preview": {
+        "file": "/scores/verdi-string-quartet/violin2-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "842401040af0d169b564da2c89b3e206fc07ccb788c3122c0cd8c5e38a48181a",
+       "originalSha256": "3222474eee565214d6ce3ee9aec25e79452923b49e4b39bd65dbac42c73d7784",
+       "pages": 15,
+       "bytes": 1538859
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/verdi-string-quartet/Verdi_String-Quartet_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Verdi_String-Quartet_Viola.pdf",
+       "filename": "Verdi_String-Quartet_Viola.pdf",
+       "preview": {
+        "file": "/scores/verdi-string-quartet/viola-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "7c9485b25602116b46f585f3f3a8908b998f1e6d043a48d7287cd9960eb35551",
+       "originalSha256": "928798c3780b09a6cc419191849757c64f0e0fd9c9ee565e1d1043a210a03415",
+       "pages": 13,
+       "bytes": 1409687
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/verdi-string-quartet/Verdi_String-Quartet_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Verdi_String-Quartet_Cello.pdf",
+       "filename": "Verdi_String-Quartet_Cello.pdf",
+       "preview": {
+        "file": "/scores/verdi-string-quartet/cello-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "3bc7a3399ff81e695b5b8f9239b3349d75b842c6cac2314c6385fb3ec7c62841",
+       "originalSha256": "1ed091d9fce5e357eda5a2239da5bce450341b73ef57674f44647f9f4128743d",
+       "pages": 12,
+       "bytes": 1360878
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smetana-string-quartet-1",
+   "composerId": "smetana",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ホ短調「わが生涯より」",
+    "en": "String Quartet No. 1 in E minor “From My Life”"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "JB 1:105"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1 in E minor ('Z mého života') (Smetana, Bedřich)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1_in_E_minor_(%27Z_m%C3%A9ho_%C5%BEivota%27)_(Smetana,_Bed%C5%99ich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-362678",
+     "label": {
+      "ja": "Breitkopf & Härtel 版のパート譜",
+      "en": "Breitkopf & Härtel parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "362678",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/362678",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, n.d.(ca.1910). Plate 29627",
+       "IMSLP の記載: 600dpi に整えたスキャン",
+       "IMSLP ファイル番号: #362678, #362679, #362680, #362681",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/smetana-string-quartet-1/Smetana_String-Quartet-No1-JB-1-105_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Smetana_String-Quartet-No1-JB-1-105_Violin1.pdf",
+       "filename": "Smetana_String-Quartet-No1-JB-1-105_Violin1.pdf",
+       "preview": {
+        "file": "/scores/smetana-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 800
+       },
+       "sha256": "407c0782778cc68f288d553d4df0fd17f17ad432bbff007083d2e5edbe42e34c",
+       "originalSha256": "ed9891f518c70dbc7538273ce7ea58fa0804a1ba1562ef8b0195900aab4f7d65",
+       "pages": 12,
+       "bytes": 1671603
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/smetana-string-quartet-1/Smetana_String-Quartet-No1-JB-1-105_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Smetana_String-Quartet-No1-JB-1-105_Violin2.pdf",
+       "filename": "Smetana_String-Quartet-No1-JB-1-105_Violin2.pdf",
+       "preview": {
+        "file": "/scores/smetana-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 783
+       },
+       "sha256": "1717e4a4a6ba20db67208da706ef7d34b16adcdd19ec11c6cc88e912e47d1855",
+       "originalSha256": "0cb2ce13c874f5a18ee56df6b2bf2d4c03ddb67f61b49491c474bce07e3ac042",
+       "pages": 13,
+       "bytes": 1731990
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/smetana-string-quartet-1/Smetana_String-Quartet-No1-JB-1-105_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Smetana_String-Quartet-No1-JB-1-105_Viola.pdf",
+       "filename": "Smetana_String-Quartet-No1-JB-1-105_Viola.pdf",
+       "preview": {
+        "file": "/scores/smetana-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 805
+       },
+       "sha256": "96824685ae922c3794f5c95b3d256a0c9fafa62519d634fc1581e4ec98217afb",
+       "originalSha256": "c8b08b1d26ee058cd1df261a95d73e23cb240dbfef66e3c372c55170fc98bde8",
+       "pages": 14,
+       "bytes": 1793988
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/smetana-string-quartet-1/Smetana_String-Quartet-No1-JB-1-105_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Smetana_String-Quartet-No1-JB-1-105_Cello.pdf",
+       "filename": "Smetana_String-Quartet-No1-JB-1-105_Cello.pdf",
+       "preview": {
+        "file": "/scores/smetana-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 808
+       },
+       "sha256": "6742d8de1cc0283d7e79f9dac0b517af4dda37dc817b42bdbfed892122369320",
+       "originalSha256": "a3626999ee797aa925321e53c6537527389d8f603ee462266e05b8512775f481",
+       "pages": 11,
+       "bytes": 1394290
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borodin-string-quartet-1",
+   "composerId": "borodin",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 イ長調",
+    "en": "String Quartet No. 1 in A major"
+   },
+   "catalog": [],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1 (Borodin, Aleksandr)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1_(Borodin,_Aleksandr)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-381006",
+     "label": {
+      "ja": "M.P. Belaieff 版の総譜",
+      "en": "M.P. Belaieff score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "381006",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/381006",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, 1894. Plate 1001",
+       "IMSLP ファイル番号: #381006",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/borodin-string-quartet-1/Borodin_String-Quartet-No1_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Borodin_String-Quartet-No1_Score.pdf",
+       "filename": "Borodin_String-Quartet-No1_Score.pdf",
+       "preview": {
+        "file": "/scores/borodin-string-quartet-1/score-p1.jpg",
+        "width": 600,
+        "height": 837
+       },
+       "sha256": "8d762bfe659dccb1229242cf7b53c6c4b3c978c0422731e430895e731d434f8e",
+       "originalSha256": "d3950aa5ae2c211c9f6f048bd1f210585e78086006f78a090d4966edc8f75611",
+       "pages": 50,
+       "bytes": 17379611
+      }
+     ]
+    },
+    {
+     "id": "imslp-381007",
+     "label": {
+      "ja": "M.P. Belaieff 版のパート譜（後年の刷り）",
+      "en": "M.P. Belaieff parts (later printing)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "381007",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/381007",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, n.d.[1890]. Plate 217",
+       "各パートの 1 ページ目はロシア国立音楽出版所（後年の刷り）の表紙",
+       "IMSLP ファイル番号: #381007, #381008, #381009, #381010",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/borodin-string-quartet-1/Borodin_String-Quartet-No1_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Borodin_String-Quartet-No1_Violin1.pdf",
+       "filename": "Borodin_String-Quartet-No1_Violin1.pdf",
+       "preview": {
+        "file": "/scores/borodin-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 812
+       },
+       "sha256": "8e403733afdf1276623557ab6c62a2bf5c140c27f4fd8ac7f854783752072054",
+       "originalSha256": "f8080a1ea3c0bbe596c9b77cefe9cb909780677b6b113ebc059fc2e03f61d9fb",
+       "pages": 17,
+       "bytes": 2525591
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/borodin-string-quartet-1/Borodin_String-Quartet-No1_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Borodin_String-Quartet-No1_Violin2.pdf",
+       "filename": "Borodin_String-Quartet-No1_Violin2.pdf",
+       "preview": {
+        "file": "/scores/borodin-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 777
+       },
+       "sha256": "a6b424e10c21a5f361d2419139ed33eb08b442ff163237d6889e017c895501a7",
+       "originalSha256": "434ffe9026aa697f839f1dcc349b5820faa2ae1788138b8f04ff59274be33b8d",
+       "pages": 16,
+       "bytes": 3069740
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/borodin-string-quartet-1/Borodin_String-Quartet-No1_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Borodin_String-Quartet-No1_Viola.pdf",
+       "filename": "Borodin_String-Quartet-No1_Viola.pdf",
+       "preview": {
+        "file": "/scores/borodin-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 816
+       },
+       "sha256": "4904552a46c86b5cb40e3934005f9ede4885fb1a68bece742b6b2229cd916d81",
+       "originalSha256": "dc10b8aa92415bad885cbfb4136336b2c3b19b263f4fdad26b54f484a245a5b6",
+       "pages": 16,
+       "bytes": 2118995
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/borodin-string-quartet-1/Borodin_String-Quartet-No1_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Borodin_String-Quartet-No1_Cello.pdf",
+       "filename": "Borodin_String-Quartet-No1_Cello.pdf",
+       "preview": {
+        "file": "/scores/borodin-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 820
+       },
+       "sha256": "fe56e36b275c4f1aa5a677a2e8ded3510473774b457d1b18b145be73f5ec8ea0",
+       "originalSha256": "4b73573cfce8cdd1accb2bb5811608ed8d565fdd2e0bb7968eb4942ef695b2eb",
+       "pages": 18,
+       "bytes": 2585785
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-string-quartet-1",
+   "composerId": "grieg",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ト短調 Op.27",
+    "en": "String Quartet No. 1 in G minor, Op. 27"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "27"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1, Op.27 (Grieg, Edvard)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1,_Op.27_(Grieg,_Edvard)"
+    }
+   ],
+   "key": {
+    "ja": "ト短調",
+    "en": "G minor"
+   },
+   "editions": [
+    {
+     "id": "imslp-40157",
+     "label": {
+      "ja": "C.F. Peters 版の総譜",
+      "en": "C.F. Peters score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "40157",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/40157",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7363",
+       "視認性: 五線が薄い箇所がある（音符は読める）",
+       "IMSLP ファイル番号: #40157",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/grieg-string-quartet-1/Grieg_String-Quartet-No1-Op27_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_String-Quartet-No1-Op27_Score.pdf",
+       "filename": "Grieg_String-Quartet-No1-Op27_Score.pdf",
+       "preview": {
+        "file": "/scores/grieg-string-quartet-1/score-p1.jpg",
+        "width": 600,
+        "height": 875
+       },
+       "sha256": "0fb0a0065c68de233081f7863357b1de32b6050f7b8828513b726adf7bc8140e",
+       "originalSha256": "ecb4b0178c2aee8cc929acb423db5aba5bc780d11afa2fee412cbfd0269ca863",
+       "pages": 44,
+       "bytes": 3366257
+      }
+     ]
+    },
+    {
+     "id": "imslp-39899",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜",
+      "en": "C.F. Peters parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "39899",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/39899",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1910). Plate 9486",
+       "IMSLP ファイル番号: #39899, #39900, #39901, #39902",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/grieg-string-quartet-1/Grieg_String-Quartet-No1-Op27_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_String-Quartet-No1-Op27_Violin1.pdf",
+       "filename": "Grieg_String-Quartet-No1-Op27_Violin1.pdf",
+       "preview": {
+        "file": "/scores/grieg-string-quartet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 825
+       },
+       "sha256": "06669e81202e6df1929d53984f57ed04b42907f6e4ba0a83ce890f3003e4fc2d",
+       "originalSha256": "bffe01d08c7b9461034115ce74ebd9ecd145649bbe211d0a7a77f22e407a202c",
+       "pages": 20,
+       "bytes": 1857669
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/grieg-string-quartet-1/Grieg_String-Quartet-No1-Op27_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_String-Quartet-No1-Op27_Violin2.pdf",
+       "filename": "Grieg_String-Quartet-No1-Op27_Violin2.pdf",
+       "preview": {
+        "file": "/scores/grieg-string-quartet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 825
+       },
+       "sha256": "379516835259127b4b68c36a3ad59f9f9a5c7f2fb6ccea0c729a47774d1ff68c",
+       "originalSha256": "73a71d8dca325e794ae51418ea80e777b162b6a2452571c5a141b9733db7187a",
+       "pages": 19,
+       "bytes": 1600703
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/grieg-string-quartet-1/Grieg_String-Quartet-No1-Op27_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_String-Quartet-No1-Op27_Viola.pdf",
+       "filename": "Grieg_String-Quartet-No1-Op27_Viola.pdf",
+       "preview": {
+        "file": "/scores/grieg-string-quartet-1/viola-p1.jpg",
+        "width": 600,
+        "height": 825
+       },
+       "sha256": "252de85965d0a25661a70c085802370b9b7e89e1c7fa4e66e6866594a3489bb1",
+       "originalSha256": "f31ca01ed961e157523f2e154564561d347596a1d71b0f7e740c58f45fa6b05e",
+       "pages": 19,
+       "bytes": 1632106
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/grieg-string-quartet-1/Grieg_String-Quartet-No1-Op27_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_String-Quartet-No1-Op27_Cello.pdf",
+       "filename": "Grieg_String-Quartet-No1-Op27_Cello.pdf",
+       "preview": {
+        "file": "/scores/grieg-string-quartet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 825
+       },
+       "sha256": "3616a7092edd300903e1e7743bbb0e89937a8f6cd81d4fc8eee557c8b97d7d76",
+       "originalSha256": "d960814b3324012cd9d22df8be7b4951cc7fe1cb34c48c3550fdcff1e6f2edc0",
+       "pages": 15,
+       "bytes": 1323600
       }
      ]
     }
