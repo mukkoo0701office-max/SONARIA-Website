@@ -217,3 +217,11 @@ Both are standalone static scalable SVGs using approved navy `#182B45` and gold 
 - `seasonal/summer-water-glints.svg` — June–August; transparent 960×540 viewBox, 466 ASCII bytes. Three fine broken water-surface glint lines at the upper-right with two tiny gold highlights; unlike existing tidal contours, linen, shade, ceramic, or shell motifs.
 
 Both use the approved navy `#182B45` and gold `#B79656` as low-opacity decorative strokes. Static, responsive SVGs; no scripts, animation, fonts, external assets, string instruments, or bows. Intended as a single optional background overlay behind content, never as semantic month/weather indicators. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`; avoid text and controls, and verify cropping and legibility at 320px. Assets are stored on this branch only, without production imports, main merge, or deployment.
+
+
+## 2026-12-09 quiet seasonal contours (spring fern / winter snowbank)
+
+- `seasonal/spring-fern-scroll.svg` — March–May; 960×540 transparent viewBox; 429 ASCII bytes. A single fine curled fern frond at upper-right and small lower-left rules; different from the existing iris, dew, garden path, seeds and leaves.
+- `seasonal/winter-snowbank-contour.svg` — December–February; 960×540 transparent viewBox; 413 ASCII bytes. Three static snowbank-like contour lines at upper-right and faint lower-left rules, unlike the existing frost facets, wool stitches, pine, camellia and architectural columns.
+
+Both are standalone responsive SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, fonts, animation, external references, string instruments or bows. They are purely decorative and do not communicate actual weather or dates. Place at most one overlay per section behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test cropping at 320px and foreground contrast; avoid placing over text or controls. These files remain on the asset branch only: no production imports, main merge, or deployment.
