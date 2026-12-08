@@ -32,7 +32,10 @@
 
 ## ブランディング [確定]
 
-- 名称は **SONARIA（ソナリア）**。由来は SONG × ARIA
+- 名称は **STRAURA（ストラウラ）**。由来は Strings × AURA（2026-12-09 運営者の指示でサイトの表記を SONARIA から変更。`docs/decisions/0009-rename-straura-20261209.md`）
+  - 商標の出願はまだ。**正式公開（独自ドメインでの公開）の前に出願する**
+  - リポジトリ名（SONARIA-Website）・Cookie 名（sonaria_lang）・保存キー・環境変数・Apple カレンダー名・GA4 のプロパティ名など、利用者に見えない内部の名前は SONARIA のまま
+  - 以下の文書・ルールの「SONARIA」は、サイト名としては STRAURA と読み替える
   - 2026-12-08: 将来のブランド名の第一候補は **STRAURA（ストラウラ。Strings × AURA の造語）**（SONG & ARIA は説明的すぎて登録が難しいため見送り）。J-PlatPat の確認・出願は未了。**正式名称は SONARIA のまま**で、改名・ドメイン変更は出願と運営者の承認の後。準備: `docs/brand/BRAND_MIGRATION_PLAN.md`
   - ブランド名はコードに直書きせず `frontend/src/data/brand.ts` から読む（文言の中の名前は辞書のまま）
 - **管理者個人の宣伝サイトにしない。** 主語は常に「SONARIA」。個人名・個人の音楽性は、管理人プロフィールページと法定表示以外で前面に出さない

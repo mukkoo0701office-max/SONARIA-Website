@@ -20,7 +20,7 @@ import { brand } from "@/data/brand";
 type Props = { params: Promise<{ locale: string }> };
 
 // トップページ（トップページ改修指示書 v1.0）
-// 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（新着の楽譜・SONARIA Open・音楽サービス・Web・AI）。フッターは共通レイアウト
+// 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（新着の楽譜・STRAURA Open・音楽サービス・Web・AI）。フッターは共通レイアウト
 // 2026-12-07 運営者の指示: ピックアップをまとまりごとに複数並べる（ヘッダーのまとまりと同じ）
 // 2026-12-03: h1 を読み上げ専用から画面に見える見出しに変更（自動で切り替わるスライドだけでは、サイトが何かが固定されないため）
 export default async function HomePage({ params }: Props) {
@@ -63,7 +63,7 @@ export default async function HomePage({ params }: Props) {
   }));
   const rowLabels = { linkLabel: dict.common.learnMore, prevLabel: dict.servicesPickup.prev, nextLabel: dict.servicesPickup.next };
 
-  // サイト全体の構造化データ（運営者は SONARIA という名称で表す。個人名は出さない）
+  // サイト全体の構造化データ（運営者は STRAURA という名称で表す。個人名は出さない）
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: dict.meta.siteTitle, inLanguage: locale, ...(url ? { url } : {}) },
     { "@context": "https://schema.org", "@type": "Organization", name: brand.name, ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) },

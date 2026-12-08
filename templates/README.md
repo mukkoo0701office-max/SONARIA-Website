@@ -8,9 +8,9 @@
 - **ビルド不要。** HTML・CSS・JavaScript だけで動く。購入者はレンタルサーバにファイルを置くだけで公開できる
 - **内容は 1 ファイル。** 文章・料金・写真・コンサートなどは `content.js`、配色は `theme.css` にまとめる。AI に更新を頼むときも、基本はこの 2 つだけを書き換える
 - **体験版と正式版は `mode.js` で切り替える。** 体験版（`demo: true`）だけが販売ページへ戻るバナーを作る。CSS で隠すのではなく、要素そのものを作らない
-- **体験版だけの部品**（`mode.js` の `demo: true` のときだけ作る）: 下部のバナー、ホームの「AI によるカスタマイズ」の案内、スマホの固定ボタン。どれも SONARIA の制作相談フォーム（`/business/web/consult/?template=<id>&from=demo`）へ進む（docs/decisions/0007）
+- **体験版だけの部品**（`mode.js` の `demo: true` のときだけ作る）: 下部のバナー、ホームの「AI によるカスタマイズ」の案内、スマホの固定ボタン。どれも STRAURA の制作相談フォーム（`/business/web/consult/?template=<id>&from=demo`）へ進む（docs/decisions/0007）
 - **体験版のフォームはどこにも送信しない。** 決済・メール送信・予約登録・外部通信は一切しない（`frontend/tests/webTemplates.test.mjs` で固定）
-- **フォームは SONARIA の申込フォームの「動き」だけを移植し、送信先は SONARIA と無関係**（運営者の決定 2026-12-03）
+- **フォームは STRAURA の申込フォームの「動き」だけを移植し、送信先は STRAURA と無関係**（運営者の決定 2026-12-03）
   - 入力 → 確認 → 完了、エラーの出し方、候補日時（日 → 開始時刻・最大 3 件・希望順の並べ替え）、二重送信の防止、受付番号
   - 正式版の送信先は `content.js` の `forms` で購入者が決める: `"none"`（初期値・送信不可）／`"mailto"`（お客さまのメールアプリで送る。サーバー設定不要）／`"post"`（購入者が契約したフォームサービスへ送る）
 - **ショップは決済をしない（アナログな運用）。** 注文を受け付け → お店が合計金額と振込先をメールで案内 → 入金確認後に発送・データ送付
@@ -47,7 +47,7 @@ templates/
 ## 組み立て
 
 ```sh
-# 体験版（SONARIA の中で公開。frontend の postbuild が自動で out/template-demo/ に作る）
+# 体験版（STRAURA の中で公開。frontend の postbuild が自動で out/template-demo/ に作る）
 node templates/build.mjs --mode demo --out /tmp/template-demo
 
 # 正式版（購入者向け。配布 ZIP の生成は優先度 B）

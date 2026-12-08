@@ -1,7 +1,7 @@
 """作品ページのシェア用カード画像（OGP・1200×630）を作る（2026-12-08 運営者の指示: シェアしたときの見た目）。
 
 - 1 作品につき 1 枚。日本語と英語の曲名を両方載せ、6 言語のページで共通に使う
-- 右に楽譜の 1 ページ目（プレビュー画像）、左に作曲家・曲名・SONARIA の文字ロゴ（ロゴ原本が来るまでの仮のテキスト表記）
+- 右に楽譜の 1 ページ目（プレビュー画像）、左に作曲家・曲名・STRAURA の文字ロゴ（ロゴ原本が来るまでの仮のテキスト表記）
 - 色はデザイントークン（ネイビー・オフホワイト・補足の灰色・区切り線）。ゴールドは装飾の線だけ（文字には使わない）
 
 使い方:
@@ -106,7 +106,7 @@ def card(work: dict, composer: dict, out: Path) -> None:
 
     # 左: 文字
     left = 64
-    d.text((left, 58), "SONARIA", font=font("NotoSerifCJK-Bold.ttc", 30), fill=NAVY, spacing=0)
+    d.text((left, 58), "STRAURA", font=font("NotoSerifCJK-Bold.ttc", 30), fill=NAVY, spacing=0)
     d.rectangle([left, 104, left + 56, 106], fill=GOLD)
 
     comp_ja = (composer.get("short") or composer["name"])["ja"]

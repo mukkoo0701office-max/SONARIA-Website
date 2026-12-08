@@ -7,10 +7,10 @@ import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
 // ヘッダーのメニュー（2026-12-07 運営者の指示: スマホでも上部にアイコン付きのメニューを並べ、3 つのまとまりに分ける）
-// - SONARIA Open: 誰でも無料で使える楽譜ライブラリ・講師検索・チューナー／メトロノーム
+// - STRAURA Open: 誰でも無料で使える楽譜ライブラリ・講師検索・チューナー／メトロノーム
 // - 音楽サービス: 管理人が提供する有料サービス（レッスン・運指／ボウイング・録音・演奏）
 // - Web・AI: ホームページ制作・業務のデジタル化（日本語・英語のページだけ。ほかの言語では英語のページへ）
-// 「SONARIAについて」「お問い合わせ」はまとまりにせず、直接のリンク
+// 「STRAURAについて」「お問い合わせ」はまとまりにせず、直接のリンク
 // 文言は dictionaries の header.groups・header.items
 export type NavGroupKey = "open" | "music" | "web";
 export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "templates" | "consult" | "dx";

@@ -16,7 +16,7 @@ export function pickLocale(cookieHeader, acceptLanguage, published, { cookie = "
 
 export function buildHeaders() {
   return [
-    "# SONARIA: Cloudflare Pages 用（frontend/scripts/cloudflare.mjs で自動生成。直接編集しない）",
+    "# STRAURA: Cloudflare Pages 用（frontend/scripts/cloudflare.mjs で自動生成。直接編集しない）",
     "/*",
     "  X-Content-Type-Options: nosniff",
     "  X-Frame-Options: SAMEORIGIN",
@@ -37,8 +37,8 @@ export function buildHeaders() {
 
 export function buildRedirects(published) {
   const lines = [
-    "# SONARIA: Cloudflare Pages 用（frontend/scripts/cloudflare.mjs で自動生成。直接編集しない）",
-    "# 旧「管理人について」（/xx/profile/）は「SONARIAについて」に統合した（2026-12-05 運営者の指示）",
+    "# STRAURA: Cloudflare Pages 用（frontend/scripts/cloudflare.mjs で自動生成。直接編集しない）",
+    "# 旧「管理人について」（/xx/profile/）は「STRAURAについて」に統合した（2026-12-05 運営者の指示）",
   ];
   for (const l of published) lines.push(`/${l}/profile/ /${l}/about/#curator 301`, `/${l}/profile /${l}/about/#curator 301`);
   return lines.join("\n") + "\n";

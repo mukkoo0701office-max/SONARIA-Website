@@ -4,11 +4,11 @@ import type { Dictionary } from "./types";
 // 構造は en.ts と同じ。固有名詞（団体名・地名・人名）は英語版の表記に合わせる。
 export const es: Dictionary = {
   meta: {
-    siteTitle: "SONARIA",
-    siteDescription: "Búsqueda de partituras clásicas, búsqueda de profesores de música, arcos y digitaciones, clases, grabaciones y solicitudes de actuación. SONARIA, una plataforma musical independiente.",
+    siteTitle: "STRAURA",
+    siteDescription: "Búsqueda de partituras clásicas, búsqueda de profesores de música, arcos y digitaciones, clases, grabaciones y solicitudes de actuación. STRAURA, una plataforma musical independiente.",
   },
   common: {
-    tagline: "SONG × ARIA",
+    tagline: "STRINGS × AURA",
     languageLabel: "Idioma",
     languageNames: { ja: "日本語", en: "English" },
     comingSoon: "Próximamente",
@@ -30,7 +30,7 @@ export const es: Dictionary = {
     profile: "Sobre el curador",
     teachers: "Buscar profesores",
     teacherRegister: "Registro de profesores",
-    about: "Sobre SONARIA",
+    about: "Sobre STRAURA",
     contact: "Contacto",
     apply: "Solicitar un servicio",
     privacy: "Política de privacidad",
@@ -41,12 +41,12 @@ export const es: Dictionary = {
     mainNavLabel: "Menú principal",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
-    homeLinkLabel: "Inicio de SONARIA",
+    homeLinkLabel: "Inicio de STRAURA",
     search: "Partituras",
     about: "Acerca de",
     contact: "Contacto",
     groups: {
-      open: { label: "SONARIA Open", lead: "Biblioteca de partituras y búsqueda de profesores gratuitas" },
+      open: { label: "STRAURA Open", lead: "Biblioteca de partituras y búsqueda de profesores gratuitas" },
       music: { label: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
       web: { label: "Web e IA", lead: "Sitios web y herramientas digitales" },
     },
@@ -72,7 +72,7 @@ export const es: Dictionary = {
     snsHeading: "Redes sociales",
     snsPending: "Próximamente",
     businessLink: "Nuestras áreas de negocio (en inglés)",
-    copyright: "© SONARIA",
+    copyright: "© STRAURA",
   },
   images: {
     alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
@@ -90,17 +90,17 @@ export const es: Dictionary = {
     goTo: (index, title) => `Diapositiva ${index}: ${title}`,
     slideOf: (index, total) => `${index} de ${total}`,
     slides: {
-      home: { title: "Todos los caminos hacia la música.", catchCopy: "Partituras, profesores y servicios en un solo lugar.", cta: "Sobre SONARIA" },
+      home: { title: "Todos los caminos hacia la música.", catchCopy: "Partituras, profesores y servicios en un solo lugar.", cta: "Sobre STRAURA" },
       scores: { title: "Buscar partituras", catchCopy: "Partituras clásicas por título, compositor o plantilla.", cta: "Buscar partituras" },
       bowing: { title: "Arcos y digitaciones", catchCopy: "Partes anotadas que equilibran facilidad de ejecución y musicalidad.", cta: "Más información" },
       lessons: { title: "Clases", catchCopy: "Clases de música adaptadas a tus objetivos y tu nivel.", cta: "Más información" },
       recording: { title: "Grabación", catchCopy: "Grabaciones que sacan lo mejor de tu música.", cta: "Más información" },
       performance: { title: "Actuaciones", catchCopy: "Música en directo para conciertos, eventos y ceremonias.", cta: "Más información" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Toca en grupo con otros intérpretes de cuerda.", cta: "Más información" },
-      profile: { title: "Sobre el curador", catchCopy: "Conoce al curador que supervisa SONARIA.", cta: "Más información" },
+      profile: { title: "Sobre el curador", catchCopy: "Conoce al curador que supervisa STRAURA.", cta: "Más información" },
       teachers: { title: "Buscar profesores", catchCopy: "", cta: "Buscar profesores" },
       teacherRegister: { title: "Registro de profesores", catchCopy: "", cta: "Solicitar" },
-      about: { title: "Sobre SONARIA", catchCopy: "", cta: "Más información" },
+      about: { title: "Sobre STRAURA", catchCopy: "", cta: "Más información" },
       contact: { title: "Contacto", catchCopy: "", cta: "Más información" },
       apply: { title: "Solicitar un servicio", catchCopy: "", cta: "Solicitar" },
       privacy: { title: "Política de privacidad", catchCopy: "", cta: "Más información" },
@@ -165,7 +165,7 @@ export const es: Dictionary = {
     noneYetBody: "Iremos incorporando a estudiantes y titulados de universidades de música tras la revisión del curador. Después podrás buscar por instrumento, región y modalidad de clase.",
   },
   homePickups: {
-    open: { heading: "SONARIA Open", lead: "Gratis para todos" },
+    open: { heading: "STRAURA Open", lead: "Gratis para todos" },
     newest: { heading: "Partituras nuevas", lead: "Partituras añadidas recientemente", more: "Ver más partituras" },
     music: { heading: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
     web: { heading: "Web e IA", lead: "Sitios web y herramientas digitales" },
@@ -183,10 +183,10 @@ export const es: Dictionary = {
   },
   servicesPickup: {
     heading: "Destacados",
-    lead: "Servicios que ofrece SONARIA",
+    lead: "Servicios que ofrece STRAURA",
     prev: "Tarjetas anteriores",
     next: "Tarjetas siguientes",
-    note: "Son servicios de pago de SONARIA. No afectan a los resultados ni al orden de la búsqueda de profesores.",
+    note: "Son servicios de pago de STRAURA. No afectan a los resultados ni al orden de la búsqueda de profesores.",
     items: {
       bowing: { title: "Arcos y digitaciones", body: "Partes de violín con digitaciones y arcos que equilibran facilidad de ejecución y musicalidad." },
       lessons: { title: "Clases", body: "Clases de violín para niños y adultos, en Unoki (Ota-ku, Tokio) o en tu casa." },
@@ -311,13 +311,13 @@ export const es: Dictionary = {
     empty: "Ningún profesor coincide con estos filtros",
     emptyHint: "Prueba con menos filtros o añade «En línea» como modalidad de clase.",
     noneYet: "Todavía no hay profesores publicados. Ya aceptamos solicitudes y los iremos publicando tras revisarlas.",
-    lessonFallback: { text: "¿Quieres empezar ya? SONARIA también ofrece clases de violín.", link: "Ver las clases de SONARIA" },
+    lessonFallback: { text: "¿Quieres empezar ya? STRAURA también ofrece clases de violín.", link: "Ver las clases de STRAURA" },
     howItWorks: {
       heading: "Cómo funciona",
       steps: [
         "Filtra por instrumento, región y modalidad de clase",
-        "Consulta el perfil del profesor en SONARIA (trayectoria y zona)",
-        "Contacta directamente con el profesor a través de su propia web o redes sociales (SONARIA no actúa como intermediario ni cobra comisiones)",
+        "Consulta el perfil del profesor en STRAURA (trayectoria y zona)",
+        "Contacta directamente con el profesor a través de su propia web o redes sociales (STRAURA no actúa como intermediario ni cobra comisiones)",
       ],
     },
     demoNotice: "Solo vista previa: datos ficticios de ejemplo para probar el diseño. No son profesores reales y no se muestran en el sitio público.",
@@ -351,9 +351,9 @@ export const es: Dictionary = {
     backToSearch: "Volver a la búsqueda de profesores",
   },
   about: {
-    pageTitle: "Sobre SONARIA",
-    headline: "Sobre SONARIA",
-    body: "SONARIA (SONG × ARIA) es una plataforma musical independiente y neutral centrada en la música clásica. Da prioridad a la utilidad y la calidad de las obras, las partituras, los intérpretes y profesores, las comunidades y la educación musical.",
+    pageTitle: "Sobre STRAURA",
+    headline: "Sobre STRAURA",
+    body: "STRAURA (STRINGS × AURA) es una plataforma musical independiente y neutral centrada en la música clásica. Da prioridad a la utilidad y la calidad de las obras, las partituras, los intérpretes y profesores, las comunidades y la educación musical.",
   },
   placeholders: {
     performance: {
@@ -363,7 +363,7 @@ export const es: Dictionary = {
     },
     contact: {
       title: "Contacto",
-      lead: "Cómo ponerse en contacto con SONARIA.",
+      lead: "Cómo ponerse en contacto con STRAURA.",
       body: ["Las vías de contacto están en preparación y se anunciarán en esta página."],
     },
     privacy: {
@@ -402,7 +402,7 @@ export const es: Dictionary = {
         },
         {
           heading: "Sobre las partituras",
-          paragraphs: ["Por motivos de derechos de autor, envía partituras libres de problemas de derechos, como las disponibles en IMSLP. También puedes usar la búsqueda de partituras de SONARIA."],
+          paragraphs: ["Por motivos de derechos de autor, envía partituras libres de problemas de derechos, como las disponibles en IMSLP. También puedes usar la búsqueda de partituras de STRAURA."],
         },
       ],
       footnote: "El precio y el plazo (48 horas, 72 horas o 1 semana) aparecen en el formulario de pedido a medida que eliges.",
@@ -448,7 +448,7 @@ export const es: Dictionary = {
         },
         { heading: "Precio de las clases", paragraphs: ["6.000 yenes por clase (60 minutos, impuestos incluidos)."] },
         { heading: "Clase de prueba", paragraphs: ["La clase de prueba cuesta 1.000 yenes (impuestos incluidos). Solicítala con el formulario de clase de prueba de abajo."] },
-        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de SONARIA)."] },
+        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA)."] },
       ],
       footnote: "Los nuevos alumnos solicitan una clase de prueba en el formulario de pedido; los alumnos habituales se registran y reservan en el formulario de reservas. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
     },
@@ -513,13 +513,13 @@ export const es: Dictionary = {
         { heading: "Dónde ensayamos", paragraphs: ["Centros cívicos de Kawasaki (como Takatsu y Tama Shimin-kan)."] },
         { heading: "Instrumentos", paragraphs: ["Violín, viola, violonchelo y contrabajo. Principiantes y quienes retoman el instrumento son bienvenidos."] },
         { heading: "Cómo unirse", paragraphs: ["Actualmente la admisión es por recomendación de un miembro. Consulta el sitio oficial para cuotas y detalles."] },
-        { heading: "Organización", paragraphs: ["Organizado por el curador de SONARIA."] },
+        { heading: "Organización", paragraphs: ["Organizado por el curador de STRAURA."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
     privacy: {
       title: "Política de privacidad",
-      lead: "Esta política explica cómo SONARIA («el Sitio») trata la información de sus usuarios.",
+      lead: "Esta política explica cómo STRAURA («el Sitio») trata la información de sus usuarios.",
       sections: [
         {
           heading: "1. Información que recopilamos",
@@ -557,7 +557,7 @@ export const es: Dictionary = {
         {
           heading: "5. Programa de Afiliados de Amazon",
           paragraphs: [
-            "SONARIA participa en el Programa de Afiliados de Amazon, un programa de publicidad para afiliados diseñado para que los sitios obtengan comisiones mediante la publicidad y los enlaces a Amazon.co.jp. Los enlaces a productos se identifican con «Publicidad» o «PR».",
+            "STRAURA participa en el Programa de Afiliados de Amazon, un programa de publicidad para afiliados diseñado para que los sitios obtengan comisiones mediante la publicidad y los enlaces a Amazon.co.jp. Los enlaces a productos se identifican con «Publicidad» o «PR».",
           ],
         },
         {
@@ -598,7 +598,7 @@ export const es: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     scoreTerms: {
       title: "Condiciones de uso de las partituras y aviso a los titulares de derechos",
-      lead: "Estas condiciones regulan el uso de las partituras en PDF publicadas en la biblioteca de SONARIA y cómo pueden contactarnos los titulares de derechos.",
+      lead: "Estas condiciones regulan el uso de las partituras en PDF publicadas en la biblioteca de STRAURA y cómo pueden contactarnos los titulares de derechos.",
       sections: [
         {
           heading: "1. Sobre las partituras publicadas",
@@ -633,9 +633,9 @@ export const es: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Aviso conforme a la Ley japonesa de Transacciones Comerciales Específicas",
-      lead: "Información exigida por la ley japonesa sobre los servicios de pago de SONARIA (clases, digitaciones y arcos, grabación, actuaciones).",
+      lead: "Información exigida por la ley japonesa sobre los servicios de pago de STRAURA (clases, digitaciones y arcos, grabación, actuaciones).",
       sections: [
-        { heading: "Vendedor", items: ["SONARIA"] },
+        { heading: "Vendedor", items: ["STRAURA"] },
         { heading: "Responsable, dirección y teléfono", items: ["Los facilitaremos sin demora si se solicitan. Ponte en contacto a través de la página de contacto."] },
         { heading: "Contacto", items: ["Utiliza la página de contacto. Respondemos por correo electrónico."] },
         { heading: "Precios", items: ["Se indican en cada página de servicio y en el formulario de solicitud (impuestos incluidos). Los clientes en Japón pagan en JPY y los de fuera de Japón, en USD.", "Para las actuaciones, fijamos el precio tras revisar tu solicitud y enviarte un presupuesto. Los precios y formas de pago de las clases se indican de forma individual tras la solicitud."] },
@@ -652,7 +652,7 @@ export const es: Dictionary = {
     },
     profile: {
       title: "Sobre el curador",
-      lead: "Perfil del curador que supervisa SONARIA.",
+      lead: "Perfil del curador que supervisa STRAURA.",
       sections: [
         {
           heading: "Yuki Mukoyama",
@@ -671,8 +671,8 @@ export const es: Dictionary = {
         },
         { heading: "Afiliaciones", items: ["Miembro de Tokyo Geidai Strings (TGS)", "Creador, Librast Inc."] },
         {
-          heading: "Papel en SONARIA",
-          paragraphs: ["Supervisa SONARIA como curador. SONARIA no es un sitio para promocionar a ninguna persona; se gestiona como una plataforma musical neutral dedicada a obras, partituras, profesores y comunidades."],
+          heading: "Papel en STRAURA",
+          paragraphs: ["Supervisa STRAURA como curador. STRAURA no es un sitio para promocionar a ninguna persona; se gestiona como una plataforma musical neutral dedicada a obras, partituras, profesores y comunidades."],
         },
       ],
     },
@@ -686,7 +686,7 @@ export const es: Dictionary = {
     },
     newTab: "Se abre en una pestaña nueva",
     contactHeading: "Contacto",
-    contactBody: "Para solicitudes de actuación, clases o grabación, o para comentarios sobre SONARIA, utiliza la página de contacto.",
+    contactBody: "Para solicitudes de actuación, clases o grabación, o para comentarios sobre STRAURA, utiliza la página de contacto.",
     contactCta: "Ir a la página de contacto",
   },
   contentCta: {
@@ -709,7 +709,7 @@ export const es: Dictionary = {
     contactHeading: "Tus datos de contacto",
     name: "Nombre",
     email: "Correo electrónico",
-    consent: "Acepto enviar esta información a SONARIA",
+    consent: "Acepto enviar esta información a STRAURA",
     privacyLink: "Política de privacidad",
     honeypot: "Deja este campo vacío",
     submitting: "Enviando…",
@@ -728,9 +728,9 @@ export const es: Dictionary = {
   },
   contactForm: {
     pageTitle: "Contacto",
-    pageLead: "Envíenos sus preguntas o consultas sobre SONARIA. Leeremos su mensaje y le responderemos por correo electrónico (en inglés o japonés).",
+    pageLead: "Envíenos sus preguntas o consultas sobre STRAURA. Leeremos su mensaje y le responderemos por correo electrónico (en inglés o japonés).",
     formHeading: "Formulario de contacto",
-    topic: { heading: "Tema", options: { general: "Sobre SONARIA", scores: "Biblioteca de partituras", teachers: "Profesores: registro y búsqueda", lessons: "Clases", services: "Solicitudes de grabación, digitación y actuación", business: "Servicios web y de automatización para empresas", web: "Creación de sitios web: consulta y presupuesto", other: "Otro" } },
+    topic: { heading: "Tema", options: { general: "Sobre STRAURA", scores: "Biblioteca de partituras", teachers: "Profesores: registro y búsqueda", lessons: "Clases", services: "Solicitudes de grabación, digitación y actuación", business: "Servicios web y de automatización para empresas", web: "Creación de sitios web: consulta y presupuesto", other: "Otro" } },
     message: { heading: "Mensaje", help: "Describa su pregunta o solicitud con el mayor detalle posible." },
     ordersNote: "Para clases, grabaciones, digitaciones o actuaciones, utilice el formulario de la página de cada servicio.",
     review: "Revisar el mensaje",
@@ -791,7 +791,7 @@ export const es: Dictionary = {
       button: "Registrarse como profesor (gratis)",
     },
     pageTitle: "Registro de profesores",
-    pageLead: "Solicita aparecer en el directorio de profesores de SONARIA. El registro, la inclusión y las consultas son totalmente gratuitos.",
+    pageLead: "Solicita aparecer en el directorio de profesores de STRAURA. El registro, la inclusión y las consultas son totalmente gratuitos.",
     stepsHeading: "Cómo funciona",
     steps: [
       "Envía tu solicitud con este formulario",
@@ -849,7 +849,7 @@ export const es: Dictionary = {
     documentsNote: "Los documentos que acreditan estudios o titulación (carné de estudiante, título, etc.) no se aceptan a través de este formulario. Si son necesarios, te explicaremos por correo electrónico cómo enviarlos durante la revisión.",
     photoNote: "Si quieres una foto de perfil, te explicaremos por correo electrónico cómo enviarla tras la aprobación.",
     eligibility: "Soy estudiante o graduado de una universidad de música",
-    publish: "Acepto que el «Perfil público» anterior se publique en SONARIA tras la aprobación",
+    publish: "Acepto que el «Perfil público» anterior se publique en STRAURA tras la aprobación",
     review: "Revisar la solicitud",
     submit: "Enviar solicitud",
     note: "Enviar este formulario no te incluye en el directorio. El curador del sitio revisa cada solicitud y solo se incluyen los profesores aprobados.",
@@ -911,7 +911,7 @@ export const es: Dictionary = {
       loadError: "No se pudo cargar el formulario de tarjeta. Comprueba tu conexión y recarga la página.",
       genericError: "No se pudo completar el pago. Revisa los datos de la tarjeta e inténtalo de nuevo.",
       secureTitle: "Paga con tranquilidad",
-      securePoints: ["Los datos de tu tarjeta los cifra y procesa Stripe, un servicio de pago usado en todo el mundo. Los números de tarjeta nunca llegan a los servidores de SONARIA y no se guardan.", "Tu banco puede pedirte una verificación (3D Secure).", "Las cancelaciones antes de empezar el trabajo se reembolsan íntegramente. Los errores por nuestra parte se corrigen sin coste."],
+      securePoints: ["Los datos de tu tarjeta los cifra y procesa Stripe, un servicio de pago usado en todo el mundo. Los números de tarjeta nunca llegan a los servidores de STRAURA y no se guardan.", "Tu banco puede pedirte una verificación (3D Secure).", "Las cancelaciones antes de empezar el trabajo se reembolsan íntegramente. Los errores por nuestra parte se corrigen sin coste."],
       commerceLink: "Aviso legal (Ley de Transacciones Comerciales Específicas)",
       payButton: "Pagar {amount} y enviar",
       paying: "Procesando el pago…",
@@ -925,7 +925,7 @@ export const es: Dictionary = {
       heading: "Clase",
       regularNote: "Para clases regulares, regístrate como alumno y reserva desde el formulario de reservas.",
       regularLink: "Ir al formulario de reservas",
-      trialQuestion: "¿Has tomado antes una clase de prueba de SONARIA?",
+      trialQuestion: "¿Has tomado antes una clase de prueba de STRAURA?",
       trialYes: "Sí",
       trialNo: "No",
       trialUsedNote: "La clase de prueba es solo para alumnos nuevos.",
@@ -1147,7 +1147,7 @@ export const es: Dictionary = {
       aMovements: (n, list) => `${n} movimientos (${list}).`,
       qFree: "¿La partitura es de uso gratuito?",
       aFree: (title, files, confirmed) =>
-        `Sí. SONARIA ofrece ${files} ${files === 1 ? "archivo" : "archivos"} PDF de ${title}${confirmed ? ", con publicación verificada," : ""} para descarga gratuita.`,
+        `Sí. STRAURA ofrece ${files} ${files === 1 ? "archivo" : "archivos"} PDF de ${title}${confirmed ? ", con publicación verificada," : ""} para descarga gratuita.`,
       scoresTitle: "Partituras (PDF)",
       scoresLead: "Los PDF no se cargan hasta que abres una vista previa. En el móvil, lo más cómodo es «Abrir en el navegador».",
       scoresLeadRemote: "Se muestra la primera página de cada archivo. Descarga el PDF para ver la partitura completa.",
@@ -1155,7 +1155,7 @@ export const es: Dictionary = {
       year: "Año",
       editor: "Editor",
       source: "Fuente",
-      sourceTypes: { imslp: "IMSLP (International Music Score Library Project)", own: "Elaborada por SONARIA", other: "Otra" },
+      sourceTypes: { imslp: "IMSLP (International Music Score Library Project)", own: "Elaborada por STRAURA", other: "Otra" },
       license: "Licencia",
       rightsBasis: "Fundamento de la publicación",
       pages: (n) => (n === 1 ? "1 página" : `${n} páginas`),
@@ -1188,20 +1188,20 @@ export const es: Dictionary = {
     },
     composer: {
       metaTitle: (name) => `${name} | Compositor y partituras gratis`,
-      metaDescription: (name, works) => `La vida y el estilo de ${name}, con partituras de ${works} ${works === 1 ? "obra" : "obras"} en SONARIA.`,
+      metaDescription: (name, works) => `La vida y el estilo de ${name}, con partituras de ${works} ${works === 1 ? "obra" : "obras"} en STRAURA.`,
       lifespan: "Fechas",
       nationality: "País / región",
       position: "Lugar en la historia de la música",
       life: "Vida",
       style: "Estilo",
       notableWorks: "Obras destacadas",
-      worksInLibrary: (n) => `Partituras en SONARIA (${n} ${n === 1 ? "obra" : "obras"})`,
+      worksInLibrary: (n) => `Partituras en STRAURA (${n} ${n === 1 ? "obra" : "obras"})`,
       related: "Compositores relacionados",
       portraitAlt: (name) => `Retrato de ${name}`,
       portraitCredit: "Crédito del retrato",
       sources: "Fuentes",
       indexTitle: "Explorar por compositor",
-      indexLead: "Compositores cuyas partituras están disponibles en SONARIA.",
+      indexLead: "Compositores cuyas partituras están disponibles en STRAURA.",
     },
     category: {
       metaTitle: (name) => `Partituras gratis: ${name}`,
@@ -1226,7 +1226,7 @@ export const es: Dictionary = {
       label: "PR",
       placeholder: "Espacio publicitario / de afiliación (solo vista previa; se muestra cuando se configure un socio)",
       amazonHeading: "Partituras impresas y libros relacionados",
-      amazonDisclosure: "Como Afiliado de Amazon, SONARIA obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.",
+      amazonDisclosure: "Como Afiliado de Amazon, STRAURA obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.",
     },
     adsense: { label: "Publicidad", previewNote: "Espacio de Google AdSense (no conectado). Solo visible en las compilaciones de vista previa; en producción no se muestra nada hasta que esté conectado." },
     amazonSearch: {
@@ -1237,7 +1237,7 @@ export const es: Dictionary = {
       keywordLabel: "Términos de búsqueda",
       cta: "Buscar en Amazon",
       newWindow: "(abre Amazon en una pestaña nueva)",
-      bannerKicker: "Biblioteca de partituras SONARIA",
+      bannerKicker: "Biblioteca de partituras STRAURA",
       bannerHeading: (composer) => `Más partituras de ${composer}`,
       bannerLead: "En Amazon hay ediciones Urtext impresas y partituras de estudio.",
       bannerCta: "Ver en Amazon",

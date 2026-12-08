@@ -21,7 +21,7 @@ const AUTOPLAY_MS = 3500; // 運営者の決定（2026-11-28。PR #25 の仕様�
 const HOLD_AFTER_MANUAL_MS = 12000;
 const SWIPE_THRESHOLD_PX = 50;
 
-// スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「SONARIAについて」へ案内する
+// スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
 const slideTarget = (key: PageKey) => (key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
 
 export default function HeroCarousel({ locale }: { locale: Locale }) {

@@ -1,7 +1,7 @@
 import type { ImageKey } from "@/data/images";
 import type { PageKey } from "@/data/site";
 
-// トップページ「ピックアップ」に並べる SONARIA の有料サービス。
+// トップページ「ピックアップ」に並べる STRAURA の有料サービス。
 // サービスを増やすときはこの配列に追加し、dictionaries の services.items に文言を足す。
 // price: 料金は詳細ページで後から設定する。null のあいだは表示しない（指示書 §5）
 export type ServiceKey = "bowing" | "lessons" | "recording" | "performance" | "web";

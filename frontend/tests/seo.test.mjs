@@ -30,7 +30,7 @@ test("監修メモ: 掲載中の作品だけ・日付つき・言語ごとの文
   }
 });
 
-test("構造化データを入れたページ（サービス・管理人・SONARIA について）", () => {
+test("構造化データを入れたページ（サービス・管理人・STRAURA について）", () => {
   for (const [page, fn] of [["lessons", "serviceLd"], ["bowing", "serviceLd"], ["recording", "serviceLd"], ["about", "curatorPersonLd"], ["about", "aboutLd"]]) {
     const src = readFileSync(new URL(`../src/app/[locale]/${page}/page.tsx`, import.meta.url), "utf8");
     assert.ok(src.includes(`<JsonLd data={${fn}(`), `${page} に ${fn}`);

@@ -222,7 +222,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   } else check(`${vp}: action bar has "write a reply"`, false);
   await page.waitForTimeout(300);
   const replyBody = await page.inputValue("#r-body");
-  check(`${vp}: reply is built from the submission`, replyBody.includes("佐藤 花子（デモ） 様") && replyBody.includes("弦楽四重奏") && replyBody.includes("SONARIA"), replyBody.slice(0, 80));
+  check(`${vp}: reply is built from the submission`, replyBody.includes("佐藤 花子（デモ） 様") && replyBody.includes("弦楽四重奏") && replyBody.includes("STRAURA"), replyBody.slice(0, 80));
   check(`${vp}: reply does not ask about venue or duration`, !/会場|演奏時間/.test(replyBody));
   // スマホでは申込の内容は最初は要点だけ（縦に長くしない）。「すべて見る」で開く
   const showAll = page.locator('section[aria-labelledby="d-request"] button', { hasText: "申込の内容をすべて見る" });
@@ -445,7 +445,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/\/admin\/students\/receipt\//, { timeout: 5000 }).catch(() => {});
   await page.locator("article").waitFor({ timeout: 5000 }).catch(() => {});
   const receiptText = await page.locator("article").innerText().catch(() => "");
-  check(`${vp}: receipt shows recipient, amount and issuer`, receiptText.includes("デモ 花子 様") && receiptText.includes("¥20,000") && receiptText.includes("SONARIA") && receiptText.includes("デモ 運営者"), receiptText.slice(0, 80));
+  check(`${vp}: receipt shows recipient, amount and issuer`, receiptText.includes("デモ 花子 様") && receiptText.includes("¥20,000") && receiptText.includes("STRAURA") && receiptText.includes("デモ 運営者"), receiptText.slice(0, 80));
   check(`${vp}: receipt offers print/PDF`, (await page.locator("button", { hasText: "印刷・PDF に保存" }).count()) === 1);
   await noOverflow(page, `${vp} receipt`);
   await shot(page, `${vp}-receipt`);

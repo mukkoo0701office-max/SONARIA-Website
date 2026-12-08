@@ -52,7 +52,7 @@ export default function TeacherCard({ teacher, locale, t, profileHref }: Props) 
 
       <p className="mb-3 text-[13px] leading-relaxed text-muted">{tr(teacher.intro, locale)}</p>
 
-      {/* 承認済み B案: まず SONARIA 内の簡易プロフィールへ */}
+      {/* 承認済み B案: まず STRAURA 内の簡易プロフィールへ */}
       <Link
         href={profileHref}
         className="block w-full rounded-button border border-navy bg-navy p-[11px] text-center text-[13px] text-white transition-[filter] hover:brightness-95"

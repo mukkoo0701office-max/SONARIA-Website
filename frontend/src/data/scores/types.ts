@@ -94,7 +94,7 @@ export type ScoreAsset = {
   remote?: string | null; // PDF 本体の保存先（GitHub のリリースの添付ファイル）。プレビューではここから取得する
   filename: string; // ダウンロード時のファイル名
   preview?: { file: string; width: number; height: number } | null; // 1 ページ目の画像
-  sha256: string; // SONARIA で文書情報を書き込んだ後の値
+  sha256: string; // STRAURA で文書情報を書き込んだ後の値
   originalSha256?: string; // 旧サイトの PDF の値（検査記録との照合用）
   pages: number;
   bytes: number;
@@ -143,7 +143,7 @@ export type Work = {
   videos?: { title: string; url: string; note?: string }[]; // 権利上問題のない公式・公開音源のみ
   affiliate?: AffiliateLink[]; // 作品ごとの商品リンク（無ければ共通の枠設定を使う）
   featured?: boolean; // 運営者が選ぶ「おすすめ」（人気の数値を作らない）
-  publishedAt: string; // SONARIA で公開した日
+  publishedAt: string; // STRAURA で公開した日
   updatedAt: string;
   changelog?: { date: string; note: string }[];
   editions: Edition[];

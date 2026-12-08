@@ -9,7 +9,7 @@ import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
 type Props = { params: Promise<{ locale: string }> };
 
-// 2026-12-05 運営者の指示: 「管理人について」は「SONARIAについて」のページ（#curator）に統合した。
+// 2026-12-05 運営者の指示: 「管理人について」は「STRAURAについて」のページ（#curator）に統合した。
 // 本番（さくら）では .htaccess の 301 で転送する（scripts/htaccess.mjs）。確認用の GitHub Pages など .htaccess が効かない環境のために、
 // このページは検索結果に出さず（noindex・canonical は統合先）、すぐに統合先へ移る
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

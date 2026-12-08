@@ -1,5 +1,5 @@
 // Stripe.js の読み込み（カード入力欄 = Payment Element 用）。
-// - Stripe.js は PCI DSS の要件で js.stripe.com から読み込む（自前で配信しない）。カード番号は Stripe の入力欄（iframe）の中だけで扱われ、SONARIA には届かない
+// - Stripe.js は PCI DSS の要件で js.stripe.com から読み込む（自前で配信しない）。カード番号は Stripe の入力欄（iframe）の中だけで扱われ、STRAURA には届かない
 // - 公開可能キー（pk_…、公開してよい値）はサーバーの payment-config から受け取る（paymentConfig.ts）。本番キーの可否もサーバーが判定する
 
 // Stripe.js の型（使う範囲だけ）

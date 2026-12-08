@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { changeFromEvent, intentParams, isLiveKey, sessionParams, verifySignature } from "../../supabase/functions/_shared/stripe.ts";
 
-const base = { submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-AAAAA", productName: "SONARIA", customerEmail: "a@example.com", successUrl: "https://x/ok", cancelUrl: "https://x/ng", nowSeconds: 1_800_000_000 };
+const base = { submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-AAAAA", productName: "STRAURA", customerEmail: "a@example.com", successUrl: "https://x/ok", cancelUrl: "https://x/ng", nowSeconds: 1_800_000_000 };
 
 test("決済リンク: 円は最小単位＝円、ドルはセント。案件・請求の ID をメタデータに入れる", () => {
   const jp = sessionParams({ ...base, amount: 5000, currency: "JPY" });
@@ -54,7 +54,7 @@ test("フォーム内のカード入力: PaymentIntent の通知を入金・取�
 });
 
 test("PaymentIntent のパラメーター: カードのみ・金額は最小単位・控えのメール", () => {
-  const p = intentParams({ submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-ABCDE", amount: 5000, currency: "JPY", description: "SONARIA 運指・運弓付け (SN-261129-ABCDE)", receiptEmail: "a@example.com" });
+  const p = intentParams({ submissionId: "s1", paymentId: "p1", receiptNo: "SN-261129-ABCDE", amount: 5000, currency: "JPY", description: "STRAURA 運指・運弓付け (SN-261129-ABCDE)", receiptEmail: "a@example.com" });
   assert.equal(p.get("amount"), "5000");
   assert.equal(p.get("currency"), "jpy");
   assert.equal(p.get("allowed_payment_method_types[0]"), "card");

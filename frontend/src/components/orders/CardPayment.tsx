@@ -1,7 +1,7 @@
 "use client";
 
 // 申込の確認画面でのカード入力（Stripe の Payment Element）。
-// カード番号は Stripe の入力欄（iframe）の中だけで扱われ、SONARIA のサーバーには届かない・保存しない。
+// カード番号は Stripe の入力欄（iframe）の中だけで扱われ、STRAURA のサーバーには届かない・保存しない。
 // 支払いの確定は「支払って申し込む」を押したときに親（ServiceOrderForm）が行う（申込を保存 → 決済を作る → confirm）
 import Link from "next/link";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";

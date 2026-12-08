@@ -11,7 +11,7 @@ window.SITE_CONTENT = {
   theme: { layout: "classic" },
 
   /*
-   * フォームの送信先（正式版で設定する）。SONARIA には送られません。
+   * フォームの送信先（正式版で設定する）。STRAURA には送られません。
    *   method: "none"   … 送信しない（設定するまでは送信ボタンが押せません）
    *   method: "mailto" … お客さまのメールアプリが開き、入力内容が本文に入ります。to に受け取るメールアドレスを書きます
    *   method: "post"   … ご自身で契約したフォームサービスに送ります。endpoint にサービスの受付 URL を書きます

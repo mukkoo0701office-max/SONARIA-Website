@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t.pageTitle, description: t.body };
 }
 
-// 「SONARIAについて」と「管理人について」を 1 ページにまとめる（2026-12-05 運営者の指示）。
-// 主語は SONARIA のまま: 先に SONARIA の説明、そのあとに「管理人について」のセクション（#curator）。
+// 「STRAURAについて」と「管理人について」を 1 ページにまとめる（2026-12-05 運営者の指示）。
+// 主語は STRAURA のまま: 先に STRAURA の説明、そのあとに「管理人について」のセクション（#curator）。
 // 旧 /profile/ はこのページの #curator へ転送する（.htaccess の 301 と、静的ページの meta refresh）
 export default async function AboutPage({ params }: Props) {
   const { locale: raw } = await params;

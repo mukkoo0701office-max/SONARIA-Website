@@ -1,6 +1,6 @@
 {
-  "name": "SONARIA Admin",
-  "short_name": "SONARIA 管理",
+  "name": "STRAURA Admin",
+  "short_name": "STRAURA 管理",
   "start_url": "./admin/",
   "scope": "./admin/",
   "display": "standalone",

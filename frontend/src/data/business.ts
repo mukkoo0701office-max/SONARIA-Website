@@ -1,7 +1,7 @@
 // Web 事業・業務DX 事業の紹介ページのデータと文言（統合マスター仕様 PR #93 §1・§6・§7、監査報告書 Phase 1-b・1-c）。
 //
 // 不変ルール:
-//   - SONARIA の主役は音楽事業。Web/DX はメインナビに出さず、管理人プロフィールとフッターからだけ入る
+//   - STRAURA の主役は音楽事業。Web/DX はメインナビに出さず、管理人プロフィールとフッターからだけ入る
 //   - 紹介ページは日本語・英語だけ。他の言語では英語のページへ案内する
 //   - 未完成の商品は売らない。購入・申し込み・決済・契約の導線を作らない（受付は一般のご相談だけ）
 //   - 「販売中」への変更には、必須テストの合格・運営者の承認・価格／規約／サポート条件の確認が要る。
@@ -122,11 +122,11 @@ const ja: BusinessCopy = {
   },
   index: {
     title: "事業紹介",
-    lead: "SONARIA は音楽事業を中心に運営しています。あわせて、小規模事業者向けの Web 事業と業務DX 事業を準備しています。",
+    lead: "STRAURA は音楽事業を中心に運営しています。あわせて、小規模事業者向けの Web 事業と業務DX 事業を準備しています。",
     music: {
       heading: "音楽事業",
-      body: "楽譜ライブラリ・講師検索・レッスン・録音・演奏依頼・コミュニティなど、SONARIA の中心となる事業です。",
-      link: "SONARIA のトップへ",
+      body: "楽譜ライブラリ・講師検索・レッスン・録音・演奏依頼・コミュニティなど、STRAURA の中心となる事業です。",
+      link: "STRAURA のトップへ",
     },
     web: {
       heading: "Web・AI 事業",
@@ -152,7 +152,7 @@ const ja: BusinessCopy = {
     ],
     achievementsHeading: "技術開発の実績",
     achievements: [
-      { name: "SONARIA（このサイト）", body: "楽譜の検索、レッスンの予約、管理画面、Apple カレンダーとの連携などを開発し、運用しています。" },
+      { name: "STRAURA（このサイト）", body: "楽譜の検索、レッスンの予約、管理画面、Apple カレンダーとの連携などを開発し、運用しています。" },
       { name: "iOS 音楽アプリ", body: "メトロノーム・チューナー・スケール練習などのアプリを開発しています。" },
     ],
   },
@@ -196,11 +196,11 @@ const en: BusinessCopy = {
   },
   index: {
     title: "Our businesses",
-    lead: "SONARIA is first and foremost a music service. Alongside it, we are preparing web and business-automation services for small businesses.",
+    lead: "STRAURA is first and foremost a music service. Alongside it, we are preparing web and business-automation services for small businesses.",
     music: {
       heading: "Music",
-      body: "The core of SONARIA: the score library, teacher directory, lessons, recording, performance requests and community.",
-      link: "Go to the SONARIA home page",
+      body: "The core of STRAURA: the score library, teacher directory, lessons, recording, performance requests and community.",
+      link: "Go to the STRAURA home page",
     },
     web: {
       heading: "Web & AI",
@@ -226,7 +226,7 @@ const en: BusinessCopy = {
     ],
     achievementsHeading: "Development work",
     achievements: [
-      { name: "SONARIA (this site)", body: "Score search, lesson booking, an admin dashboard and Apple Calendar sync, developed and run in-house." },
+      { name: "STRAURA (this site)", body: "Score search, lesson booking, an admin dashboard and Apple Calendar sync, developed and run in-house." },
       { name: "iOS music apps", body: "Apps including a metronome, a tuner and a scale trainer." },
     ],
   },

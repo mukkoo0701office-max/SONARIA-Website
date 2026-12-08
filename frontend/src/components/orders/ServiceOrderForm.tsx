@@ -56,7 +56,7 @@ const optionBase = "flex cursor-pointer items-start gap-3 rounded-control border
 const optionOn = "border-navy bg-navy/5";
 const optionOff = "border-muted bg-card hover:bg-subtle";
 
-// SONARIA 運営サービス（レッスン／運指・運弓付け／録音）の統合申込フォーム（Issue #13）。
+// STRAURA 運営サービス（レッスン／運指・運弓付け／録音）の統合申込フォーム（Issue #13）。
 // 料金・受付条件は data/orders/config.ts、計算は lib/orders/*。送信先が未設定の間は「未接続」と明示する
 export default function ServiceOrderForm({ locale, fixedService }: Props) {
   const dict = getDictionary(locale);

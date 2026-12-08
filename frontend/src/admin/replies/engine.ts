@@ -5,7 +5,7 @@
 //   - 金額・日程・納期は、運営者が画面で入力した値（quote_amount / booking_datetime / deadline）だけを使う。部品に直接書かない
 //   - 料金表の金額（service_price）は config.ts から読む（料金を変えれば新しい返信文に反映される）
 //   - 顧客の自由記述（備考など）は部品に差し込まない（指示として扱わない）
-//   - 署名は個人名ではなく SONARIA
+//   - 署名は個人名ではなく STRAURA
 //   - 会場・演奏時間の質問は入れない（運営者が状況に応じて書き足す。2026-11-28 決定）
 
 // 管理画面と返信文は日本語・英語だけ（多言語化の対象外。docs/i18n/I18N_FOUNDATION.md）
@@ -76,24 +76,24 @@ export type Block = {
 const ALL_PAID: SubmissionKind[] = ["performance_quote", "lesson", "bowing", "recording"];
 
 export const subjects: Record<Purpose, Text> = {
-  first_reply: { ja: "{service_name}ありがとうございます｜SONARIA（{case_number}）", en: "Thank you for your {service_name} | SONARIA ({case_number})" },
-  quote: { ja: "お見積もりのご案内｜SONARIA（{case_number}）", en: "Your quote | SONARIA ({case_number})" },
-  booking: { ja: "ご予約が確定しました｜SONARIA（{case_number}）", en: "Your booking is confirmed | SONARIA ({case_number})" },
-  reschedule: { ja: "日程変更のご案内｜SONARIA（{case_number}）", en: "Change of schedule | SONARIA ({case_number})" },
-  delivery: { ja: "納品のご案内｜SONARIA（{case_number}）", en: "Your files are ready | SONARIA ({case_number})" },
-  revision: { ja: "修正のご依頼を承りました｜SONARIA（{case_number}）", en: "We received your revision request | SONARIA ({case_number})" },
-  thanks: { ja: "ありがとうございました｜SONARIA（{case_number}）", en: "Thank you | SONARIA ({case_number})" },
-  follow_up: { ja: "先日のご依頼について｜SONARIA（{case_number}）", en: "Following up on your request | SONARIA ({case_number})" },
-  payment_thanks: { ja: "ご入金を確認しました｜SONARIA（{case_number}）", en: "Payment received | SONARIA ({case_number})" },
-  payment_card: { ja: "お支払いのご案内（クレジットカード）｜SONARIA（{case_number}）", en: "Payment request (credit card) | SONARIA ({case_number})" },
-  payment_bank: { ja: "ご依頼内容とお振込先のご案内｜SONARIA（{case_number}）", en: "Your request and bank transfer details | SONARIA ({case_number})" },
-  work_started: { ja: "作業を開始しました｜SONARIA（{case_number}）", en: "We have started work | SONARIA ({case_number})" },
-  cancel: { ja: "キャンセルを承りました｜SONARIA（{case_number}）", en: "Your cancellation | SONARIA ({case_number})" },
-  decline: { ja: "ご依頼について｜SONARIA（{case_number}）", en: "About your request | SONARIA ({case_number})" },
-  received: { ja: "講師登録の申請を受け付けました｜SONARIA（{case_number}）", en: "We received your teacher application | SONARIA ({case_number})" },
-  request_info: { ja: "講師登録の申請について（ご確認のお願い）｜SONARIA（{case_number}）", en: "Your teacher application: a few questions | SONARIA ({case_number})" },
-  approved: { ja: "講師ページを掲載しました｜SONARIA（{case_number}）", en: "Your teacher profile is live | SONARIA ({case_number})" },
-  rejected: { ja: "講師登録の申請について｜SONARIA（{case_number}）", en: "About your teacher application | SONARIA ({case_number})" },
+  first_reply: { ja: "{service_name}ありがとうございます｜STRAURA（{case_number}）", en: "Thank you for your {service_name} | STRAURA ({case_number})" },
+  quote: { ja: "お見積もりのご案内｜STRAURA（{case_number}）", en: "Your quote | STRAURA ({case_number})" },
+  booking: { ja: "ご予約が確定しました｜STRAURA（{case_number}）", en: "Your booking is confirmed | STRAURA ({case_number})" },
+  reschedule: { ja: "日程変更のご案内｜STRAURA（{case_number}）", en: "Change of schedule | STRAURA ({case_number})" },
+  delivery: { ja: "納品のご案内｜STRAURA（{case_number}）", en: "Your files are ready | STRAURA ({case_number})" },
+  revision: { ja: "修正のご依頼を承りました｜STRAURA（{case_number}）", en: "We received your revision request | STRAURA ({case_number})" },
+  thanks: { ja: "ありがとうございました｜STRAURA（{case_number}）", en: "Thank you | STRAURA ({case_number})" },
+  follow_up: { ja: "先日のご依頼について｜STRAURA（{case_number}）", en: "Following up on your request | STRAURA ({case_number})" },
+  payment_thanks: { ja: "ご入金を確認しました｜STRAURA（{case_number}）", en: "Payment received | STRAURA ({case_number})" },
+  payment_card: { ja: "お支払いのご案内（クレジットカード）｜STRAURA（{case_number}）", en: "Payment request (credit card) | STRAURA ({case_number})" },
+  payment_bank: { ja: "ご依頼内容とお振込先のご案内｜STRAURA（{case_number}）", en: "Your request and bank transfer details | STRAURA ({case_number})" },
+  work_started: { ja: "作業を開始しました｜STRAURA（{case_number}）", en: "We have started work | STRAURA ({case_number})" },
+  cancel: { ja: "キャンセルを承りました｜STRAURA（{case_number}）", en: "Your cancellation | STRAURA ({case_number})" },
+  decline: { ja: "ご依頼について｜STRAURA（{case_number}）", en: "About your request | STRAURA ({case_number})" },
+  received: { ja: "講師登録の申請を受け付けました｜STRAURA（{case_number}）", en: "We received your teacher application | STRAURA ({case_number})" },
+  request_info: { ja: "講師登録の申請について（ご確認のお願い）｜STRAURA（{case_number}）", en: "Your teacher application: a few questions | STRAURA ({case_number})" },
+  approved: { ja: "講師ページを掲載しました｜STRAURA（{case_number}）", en: "Your teacher profile is live | STRAURA ({case_number})" },
+  rejected: { ja: "講師登録の申請について｜STRAURA（{case_number}）", en: "About your teacher application | STRAURA ({case_number})" },
 };
 
 export const blocks: Block[] = [
@@ -105,7 +105,7 @@ export const blocks: Block[] = [
     kinds: ALL_PAID,
     purposes: ["first_reply"],
     order: 10,
-    text: { ja: "このたびは SONARIA に{service_name}をいただき、ありがとうございます。", en: "Thank you for your {service_name} with SONARIA." },
+    text: { ja: "このたびは STRAURA に{service_name}をいただき、ありがとうございます。", en: "Thank you for your {service_name} with STRAURA." },
   },
   {
     key: "greeting",
@@ -113,7 +113,7 @@ export const blocks: Block[] = [
     kinds: "all",
     purposes: ["quote", "booking", "reschedule", "delivery", "revision", "thanks", "follow_up", "payment_thanks", "cancel", "decline", "request_info", "approved", "rejected"],
     order: 10,
-    text: { ja: "SONARIA です。いつもありがとうございます。", en: "Thank you for getting in touch with SONARIA." },
+    text: { ja: "STRAURA です。いつもありがとうございます。", en: "Thank you for getting in touch with STRAURA." },
   },
 
   // ── 一般のお問い合わせ ───────────────────────────────
@@ -123,7 +123,7 @@ export const blocks: Block[] = [
     kinds: ["contact"],
     purposes: ["first_reply"],
     order: 10,
-    text: { ja: "このたびは SONARIA にお問い合わせいただき、ありがとうございます。", en: "Thank you for contacting SONARIA." },
+    text: { ja: "このたびは STRAURA にお問い合わせいただき、ありがとうございます。", en: "Thank you for contacting STRAURA." },
   },
   {
     key: "contact_answer",
@@ -446,7 +446,7 @@ export const blocks: Block[] = [
     kinds: ["teacher_application"],
     purposes: ["received"],
     order: 10,
-    text: { ja: "SONARIA の講師登録にお申し込みいただき、ありがとうございます。いただいた内容を確認し、審査の結果をご連絡します。", en: "Thank you for applying to be listed as a teacher on SONARIA. We will review your application and let you know the outcome." },
+    text: { ja: "STRAURA の講師登録にお申し込みいただき、ありがとうございます。いただいた内容を確認し、審査の結果をご連絡します。", en: "Thank you for applying to be listed as a teacher on STRAURA. We will review your application and let you know the outcome." },
   },
   {
     key: "teacher_school",
@@ -474,7 +474,7 @@ export const blocks: Block[] = [
     kinds: ["teacher_application"],
     purposes: ["approved"],
     order: 20,
-    text: { ja: "審査が終わり、SONARIA の講師一覧にプロフィールを掲載しました。内容の変更があれば、このメールにご返信ください。", en: "Your application has been approved and your profile is now listed on SONARIA. If you need to change anything, just reply to this email." },
+    text: { ja: "審査が終わり、STRAURA の講師一覧にプロフィールを掲載しました。内容の変更があれば、このメールにご返信ください。", en: "Your application has been approved and your profile is now listed on STRAURA. If you need to change anything, just reply to this email." },
   },
   {
     key: "teacher_rejected",
@@ -487,7 +487,7 @@ export const blocks: Block[] = [
 
   // ── 締め・署名（共通） ─────────────────────────────
   { key: "closing", title: { ja: "締めのあいさつ", en: "Closing" }, kinds: "all", purposes: Object.keys(subjects) as Purpose[], order: 90, text: { ja: "どうぞよろしくお願いいたします。", en: "Best regards," } },
-  { key: "signature", title: { ja: "署名", en: "Signature" }, kinds: "all", purposes: Object.keys(subjects) as Purpose[], order: 99, text: { ja: "SONARIA（ソナリア）\n受付番号: {case_number}", en: "SONARIA\nReference: {case_number}" } },
+  { key: "signature", title: { ja: "署名", en: "Signature" }, kinds: "all", purposes: Object.keys(subjects) as Purpose[], order: 99, text: { ja: "STRAURA（ストラウラ）\n受付番号: {case_number}", en: "STRAURA\nReference: {case_number}" } },
 ];
 
 // ───────────────────────── 組み立て ─────────────────────────

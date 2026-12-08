@@ -17,7 +17,7 @@ export type AmazonItem = {
   url: string;
   title: string; // 商品名（Amazon の商品ページの表記）
   category: "printed_score" | "pocket_score" | "book" | "recording" | "accessory";
-  workIds: string[]; // SONARIA の作品 ID
+  workIds: string[]; // STRAURA の作品 ID
   note?: { ja: string; en: string }; // 例: 「この曲を含む原典版のパート譜（ヘンレ社）」
   verifiedAt: string; // YYYY-MM-DD
 };

@@ -26,7 +26,7 @@ type Props = {
 };
 
 // トップページのピックアップ（横スクロールのカードの列）。
-// 2026-12-07 運営者の指示で、まとまりごと（SONARIA Open・新着の楽譜・音楽サービス・Web・AI）に複数並べる汎用の部品にした。
+// 2026-12-07 運営者の指示で、まとまりごと（STRAURA Open・新着の楽譜・音楽サービス・Web・AI）に複数並べる汎用の部品にした。
 // PC は 4 枚並び、スマホは 1〜2 枚ずつ見せてスワイプで移動する（scroll-snap）
 export default function PickupRow({ id, heading, lead, items, linkLabel, prevLabel, nextLabel, more, note }: Props) {
   const scrollerRef = useRef<HTMLUListElement>(null);
