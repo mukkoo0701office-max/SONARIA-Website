@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -11822,6 +11822,467 @@
      ]
     }
    ]
+  },
+  {
+   "id": "verdi-string-quartet",
+   "composerId": "verdi",
+   "title": {
+    "ja": "弦楽四重奏曲 ホ短調",
+    "en": "String Quartet in E minor"
+   },
+   "catalog": [],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet (Verdi, Giuseppe)",
+     "url": "https://imslp.org/wiki/String_Quartet_(Verdi,_Giuseppe)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-106276",
+     "label": {
+      "ja": "Eulenburg のスタディスコア（総譜）",
+      "en": "Eulenburg study score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "106276",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/106276",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Ernst Eulenburg, 1899（A. Payne 1887 の復刻）。表紙は Eulenburgs kleine Partitur-Ausgabe, Kammermusik No. 207",
+       "IMSLP ファイル番号: #106276",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP106276-PMLP30505-Verdi_-_quartetto_mi_(ms_eulenburg).pdf",
+       "sha256": "4c677fe790c45d63ed9ed3854bd6a2268d14495d80c06b90f5f469f65c33708a",
+       "pages": 33,
+       "imslpFileId": "106276"
+      }
+     ]
+    },
+    {
+     "id": "imslp-228442",
+     "label": {
+      "ja": "B. Schott's Söhne 版のパート譜",
+      "en": "B. Schott's Söhne parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "228442",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/228442",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Mainz: B. Schott's Söhne, n.d.[1877-78]. Plate 22226",
+       "IMSLP ファイル番号: #228442, #228443, #228444, #228445",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP228442-SIBLEY1802.18152.8760-39087009090012violin1.pdf",
+       "sha256": "58650a584dede1bc9e1c08957253fae767c3f193efaa0606fa06e3325af62400",
+       "pages": 15,
+       "imslpFileId": "228442"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP228443-SIBLEY1802.18152.cefd-39087009090012violin2.pdf",
+       "sha256": "3222474eee565214d6ce3ee9aec25e79452923b49e4b39bd65dbac42c73d7784",
+       "pages": 15,
+       "imslpFileId": "228443"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP228444-SIBLEY1802.18152.1417-39087009090012viola.pdf",
+       "sha256": "928798c3780b09a6cc419191849757c64f0e0fd9c9ee565e1d1043a210a03415",
+       "pages": 13,
+       "imslpFileId": "228444"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP228445-SIBLEY1802.18152.f1d1-39087009090012cello.pdf",
+       "sha256": "1ed091d9fce5e357eda5a2239da5bce450341b73ef57674f44647f9f4128743d",
+       "pages": 12,
+       "imslpFileId": "228445"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smetana-string-quartet-1",
+   "composerId": "smetana",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ホ短調「わが生涯より」",
+    "en": "String Quartet No. 1 in E minor “From My Life”"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "JB 1:105"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1 in E minor ('Z mého života') (Smetana, Bedřich)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1_in_E_minor_(%27Z_m%C3%A9ho_%C5%BEivota%27)_(Smetana,_Bed%C5%99ich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-362678",
+     "label": {
+      "ja": "Breitkopf & Härtel 版のパート譜",
+      "en": "Breitkopf & Härtel parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "362678",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/362678",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, n.d.(ca.1910). Plate 29627",
+       "IMSLP の記載: 600dpi に整えたスキャン",
+       "IMSLP ファイル番号: #362678, #362679, #362680, #362681",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP362678-PMLP41366-Violin1.pdf",
+       "sha256": "ed9891f518c70dbc7538273ce7ea58fa0804a1ba1562ef8b0195900aab4f7d65",
+       "pages": 12,
+       "imslpFileId": "362678"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP362679-PMLP41366-Violin2.pdf",
+       "sha256": "0cb2ce13c874f5a18ee56df6b2bf2d4c03ddb67f61b49491c474bce07e3ac042",
+       "pages": 13,
+       "imslpFileId": "362679"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP362680-PMLP41366-Viola.pdf",
+       "sha256": "c8b08b1d26ee058cd1df261a95d73e23cb240dbfef66e3c372c55170fc98bde8",
+       "pages": 14,
+       "imslpFileId": "362680"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP362681-PMLP41366-Cello.pdf",
+       "sha256": "a3626999ee797aa925321e53c6537527389d8f603ee462266e05b8512775f481",
+       "pages": 11,
+       "imslpFileId": "362681"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borodin-string-quartet-1",
+   "composerId": "borodin",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 イ長調",
+    "en": "String Quartet No. 1 in A major"
+   },
+   "catalog": [],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1 (Borodin, Aleksandr)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1_(Borodin,_Aleksandr)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-381006",
+     "label": {
+      "ja": "M.P. Belaieff 版の総譜",
+      "en": "M.P. Belaieff score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "381006",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/381006",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, 1894. Plate 1001",
+       "IMSLP ファイル番号: #381006",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP381006-PMLP19369-Borodin_Quartet_score.pdf",
+       "sha256": "d3950aa5ae2c211c9f6f048bd1f210585e78086006f78a090d4966edc8f75611",
+       "pages": 50,
+       "imslpFileId": "381006"
+      }
+     ]
+    },
+    {
+     "id": "imslp-381007",
+     "label": {
+      "ja": "M.P. Belaieff 版のパート譜（後年の刷り）",
+      "en": "M.P. Belaieff parts (later printing)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "381007",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/381007",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, n.d.[1890]. Plate 217",
+       "各パートの 1 ページ目はロシア国立音楽出版所（後年の刷り）の表紙",
+       "IMSLP ファイル番号: #381007, #381008, #381009, #381010",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP381007-PMLP19369-Borodin_Quartet_Violin_1.pdf",
+       "sha256": "f8080a1ea3c0bbe596c9b77cefe9cb909780677b6b113ebc059fc2e03f61d9fb",
+       "pages": 17,
+       "imslpFileId": "381007"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP381008-PMLP19369-Borodin_Quartet_Violin_2.pdf",
+       "sha256": "434ffe9026aa697f839f1dcc349b5820faa2ae1788138b8f04ff59274be33b8d",
+       "pages": 16,
+       "imslpFileId": "381008"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP381009-PMLP19369-Borodin_Quartet_Viola.pdf",
+       "sha256": "dc10b8aa92415bad885cbfb4136336b2c3b19b263f4fdad26b54f484a245a5b6",
+       "pages": 16,
+       "imslpFileId": "381009"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP381010-PMLP19369-Borodin_Quartet_Cello.pdf",
+       "sha256": "4b73573cfce8cdd1accb2bb5811608ed8d565fdd2e0bb7968eb4942ef695b2eb",
+       "pages": 18,
+       "imslpFileId": "381010"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-string-quartet-1",
+   "composerId": "grieg",
+   "title": {
+    "ja": "弦楽四重奏曲第1番 ト短調 Op.27",
+    "en": "String Quartet No. 1 in G minor, Op. 27"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "27"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.1, Op.27 (Grieg, Edvard)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.1,_Op.27_(Grieg,_Edvard)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-40157",
+     "label": {
+      "ja": "C.F. Peters 版の総譜",
+      "en": "C.F. Peters score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "40157",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/40157",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7363",
+       "視認性: 五線が薄い箇所がある（音符は読める）",
+       "IMSLP ファイル番号: #40157",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP40157-SIBLEY1802.7939.5690-39087009359649score.pdf",
+       "sha256": "ecb4b0178c2aee8cc929acb423db5aba5bc780d11afa2fee412cbfd0269ca863",
+       "pages": 44,
+       "imslpFileId": "40157"
+      }
+     ]
+    },
+    {
+     "id": "imslp-39899",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜",
+      "en": "C.F. Peters parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "39899",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/39899",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1910). Plate 9486",
+       "IMSLP ファイル番号: #39899, #39900, #39901, #39902",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP39899-PMLP60509-grieg_vl1.pdf",
+       "sha256": "bffe01d08c7b9461034115ce74ebd9ecd145649bbe211d0a7a77f22e407a202c",
+       "pages": 20,
+       "imslpFileId": "39899"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP39900-PMLP60509-grieg_vl2.pdf",
+       "sha256": "73a71d8dca325e794ae51418ea80e777b162b6a2452571c5a141b9733db7187a",
+       "pages": 19,
+       "imslpFileId": "39900"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP39901-PMLP60509-grieg_vla.pdf",
+       "sha256": "f31ca01ed961e157523f2e154564561d347596a1d71b0f7e740c58f45fa6b05e",
+       "pages": 19,
+       "imslpFileId": "39901"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP39902-PMLP60509-grieg_vc.pdf",
+       "sha256": "d960814b3324012cd9d22df8be7b4951cc7fe1cb34c48c3550fdcff1e6f2edc0",
+       "pages": 15,
+       "imslpFileId": "39902"
+      }
+     ]
+    }
+   ],
+   "key": {
+    "ja": "ト短調",
+    "en": "G minor"
+   }
   }
  ]
 }
