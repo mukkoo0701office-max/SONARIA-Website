@@ -72,3 +72,11 @@ All are static scalable SVGs, without scripts, external fonts, animation, instru
 - `seasonal/season-edge-accents.css` — spring (March–May), summer (June–August), autumn (September–November), winter (December–February); 1,178 ASCII bytes. Optional opt-in class `sonaria-season-edge` with ancestor `data-sonaria-season="spring|summer|autumn|winter"`. Static radial edge washes; no animation. Month-to-season selection is not implemented.
 
 These are decorative, not semantic indicators. Keep out of text and controls; avoid stacking overlays. The CSS uses a negative stacking layer inside an isolated container: verify visibility and layering against actual layouts before adoption. For SVG images use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile crop and foreground contrast. No production imports, main merge, or live deployment.
+
+## 2026-12-08 seasonal variations (spring, summer, autumn)
+
+- `seasonal/early-spring-window.svg` — March–April; 960×540 viewBox, 741 ASCII bytes. Quiet window-frame geometry and small leaf silhouettes, suitable for a sparse upper-right background. Different from the March bud and April petal overlays.
+- `seasonal/midsummer-shadow-bars.svg` — July–August; 960×540 viewBox, 616 ASCII bytes. Three static diagonal architectural shadow bands; distinct from July breeze and August sunlight washes. Do not overlay text or interactive controls.
+- `seasonal/late-autumn-paper-grain.svg` — October–November; 960×540 viewBox, 505 ASCII bytes. Sparse lower-left paper-grain lines and small angular shapes, not another copper arc or leaf cluster.
+
+All are static SVGs, no script, animation, external asset, instrument or bow. For decoration use an empty alt attribute and `aria-hidden="true"`, set `pointer-events:none`, position behind content, and use **one overlay at a time**. Verify 320px crop and actual text contrast before production use. These additions are stored only on the asset branch; they are not loaded by the website and have not been merged to main.
