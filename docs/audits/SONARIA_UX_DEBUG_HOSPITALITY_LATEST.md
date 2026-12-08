@@ -1,3 +1,25 @@
+# 2026-12-09 01:22 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題1件（文書整合性）。** 前回00:18に確認したmain `3266095c1c9e33f479eb13b4df6a2df6f0678599` から **5コミット・6ファイル変更**（GitHub compare ahead=5）。変更ファイル: `CLAUDE.md`, `docs/brand/BRAND_MIGRATION_PLAN.md`, `docs/decisions/0004-launch-decisions-20261128.md`, `docs/decisions/0008-cloudflare-hosting-20261208.md`, `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md`, `frontend/src/data/brand.ts`。主要変更はSTRAURA・ドメインの方針明文化であり、ブランド設定値は引き続きSONARIA。関連するCloudflare workflow、トップ言語振分け、楽譜workflow、レッスン仕様も再取得。公開サイトの実機操作・HTTP応答・ビルド/E2E・本番Supabase等は未検証。**「確認済み」はソース・設定の確認であり、本番動作の保証ではない。**
+
+## 重要度上位5件
+
+1. **高・新規｜Cloudflare workflowのコメントに旧ブランド方針が残存。** 対象 `.github/workflows/cloudflare-pages.yml:2`、`docs/decisions/0008-cloudflare-hosting-20261208.md`、`CLAUDE.md`、`frontend/src/data/brand.ts`。**確認済み**: workflow冒頭は「独自ドメインは SONG & ARIA の商標調査の後に付ける」と記述。一方0008/CLAUDE.mdはSONG & ARIAを見送り、STRAURAを第一候補とし、出願と運営者承認まで正式名称SONARIAのままと規定。**再現**: 上記3ファイルを開き名称・公開条件を照合。**影響**: デプロイ担当者が誤った商標調査・公開条件で作業するおそれ。**Claude向け**: 0008の決定に合わせてworkflowのコメントのみ修正する案を提示。workflowの実行条件、ドメイン、brand.ts、公開状態は変更しない。**文面前→後**「独自ドメインは SONG & ARIA の商標調査の後に付ける」→「独自ドメインは STRAURA の商標確認・出願および運営者の公開承認後に接続する」。実際の誤公開は未確認。
+
+2. **高・継続｜Cloudflare Pagesの公開・言語振分けとプレビュー権限は未検証。** 対象 `.github/workflows/cloudflare-pages.yml`、`frontend/functions/index.js`、`docs/decisions/0008-cloudflare-hosting-20261208.md`。**確認済み**: workflowはmainへのfrontend等の更新とPR時にビルド・デプロイし、`NEXT_PUBLIC_PREVIEW=1`、`SONARIA_ADMIN_PREVIEW=1`を指定。FunctionsはCookie→Accept-Language→英語の順で302。**推測/未確認**: 実際のデプロイ成否、静的ファイルとFunctionsの互換、管理UIの未認証露出、noindex、404。**再現**: Actionsログと公開URLの/、/ja/、/en/、各言語、404、未認証管理画面を読み取り専用で検査。**影響（条件付き）**: 表示不能、誤言語、プレビューUI露出、インデックス事故。**Claude向け**: ビルド・HTTP・ヘッダー・権限テストを追加し、事実確認後のみ最小修正案を提出。**前→後（エラー時の提案）**「ページを表示できません」→「ページを読み込めませんでした。再読み込みしても解決しない場合はお問い合わせください」。
+
+3. **最優先・継続｜楽譜の公開ルールと権利・品質の検証。** 対象 `docs/decisions/0004-launch-decisions-20261128.md`、`frontend/src/data/scores/catalog.ts`、`.github/workflows/score-migrate.yml:2`、`docs/score-acquisition/excluded-20261208.md`、`frontend/src/data/scores/catalog.json`。**確認済み**: 決定文書はpending公開、workflowコメントはpending非公開と記載（説明上の矛盾）。**未確認**: 版ごとの再配布権利、PDF・パート一致、プレビュー品質と本番配信状態。**再現**: pending版をカタログ・ビルド成果物・表示と突合し、版元/IMSLP番号/全パート/スキャン品質を点検。**影響（条件付き）**: 誤公開、権利申立て、利用者の誤ダウンロード。**Claude向け**: まず検査記録を作り、公開制御の正本を照合してコメント修正案を提示。権利ステータス・本番公開は変更しない。**前→後**「pending の版は本番ビルドに出ない」→「approved/pendingのうち配信対象の版を表示し、rejectedを除外する」（実装検証後）。
+
+4. **最優先・継続｜Supabase本番migration・Functions・通知/予約連携の適用状態不明。** 対象 `.github/workflows/supabase-deploy.yml`、`supabase/migrations/`、`supabase/functions/lesson/index.ts`、`docs/lessons/LESSON_BOOKING_DESIGN.md`。**確認済み**: 設計書はApple CalDAV、Resendドメイン認証、管理者2FAを未完了・要設定として記載。**未確認**: 本番適用、Stripe、通知、CalDAV、実際の予約動作。**再現**: デプロイログ・schemaバージョン・Functionsの配置状況を読み取り専用で比較。**影響（条件付き）**: 予約確定やメール・カレンダーの不整合。**Claude向け**: 適用済/未適用/不明を根拠付きで分類し、デプロイせず検証手順を作成。**前→後（保存結果不明）**「予約を受け付けました」→「送信状況を確認できませんでした。予約状況を確認してから再送してください」。
+
+5. **高・継続｜レッスン時間表示と本人照合429の文面・仕様不一致。** 対象 `frontend/src/data/dictionaries/ja.ts`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`supabase/functions/lesson/index.ts`。**確認済み（過去監査）**: 案内9〜22時と確定仕様10〜22時の矛盾、Functionの429応答。**未確認**: 今回は辞書・Functionを再取得していないため現在の文面、実際の429表示・閾値は再検証できていない。**再現**: テスト環境で9:00/10:00/21:00/22:00の境界と429応答を確認。**影響**: 利用者の予約誤認・本人照合の誤案内。**Claude向け**: 確定仕様に合わせた案内・境界テスト・429専用文面を整備し、総当たり対策は維持。**前→後**「時間：9時〜22時」→「予約可能時間：10時〜22時（1回60分）」／「氏名または電話番号が正しくありません」→「確認操作が集中しています。時間をおいて再度お試しください」。
+
+## 継続監査・制約
+
+一般利用者・生徒・講師のスマホ/PC導線、視認性・アクセシビリティ、UI部品の統一、管理画面操作数と誤操作、料金・納期・通貨・多言語・メール・通知・Appleカレンダー・添付廃止・例外処理・セキュリティ・テストを継続対象とする。今回の5コミットの差分に実装ロジック変更はなく、これらの実機検証や全コード網羅監査を行ったわけではない。以下に過去の未解決事項・履歴を全文継承する。
+
+---
+
 # 2026-12-09 00:18 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認した変更範囲）。** 前回23:20のmain `3266095c1c9e33f479eb13b4df6a2df6f0678599` から **5コミット、6ファイル変更**。変更対象は `CLAUDE.md`、`docs/brand/BRAND_MIGRATION_PLAN.md`、`docs/decisions/0004-launch-decisions-20261128.md`、`docs/decisions/0008-cloudflare-hosting-20261208.md`、`docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md`、`frontend/src/data/brand.ts`。主にSTRAURA候補・Cloudflare移行・ドメイン方針の文書とコメントの更新で、今回の差分には機能ロジックの変更は見られない。ブランド設定値は引き続きSONARIA。Cloudflare Pagesの確認URL `https://sonaria-website.pages.dev/` は外部取得を試みたが取得できず、HTTPの実挙動・公開状態は未確認。スマホ/PC実機、ビルド・E2E、本番Supabase・Stripe・メール・Apple Calendarは未検証。
