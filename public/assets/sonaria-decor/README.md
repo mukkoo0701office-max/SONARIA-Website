@@ -195,3 +195,10 @@ Both are static, responsive SVG backgrounds in approved navy `#182B45` and gold 
 - `seasonal/winter-lantern-window.svg` — December–February; transparent 960×540 viewBox, 507 ASCII bytes. A small geometric window with lantern-like inner silhouette and muted lower-left rules, distinct from frost, pine, wool, camellia, compass and folded paper. Not a functional window or lighting control.
 
 Both are static scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, external references, fonts, animation, string instruments or bows. Use only one background overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and text/control contrast; do not place over form fields or convey semantic month or weather information. These remain asset-branch proposals only; no production import, main merge or deployment.
+
+## 2026-12-09 restrained seasonal silhouettes (spring kite / autumn fan)
+
+- `seasonal/spring-paper-kite.svg` — March–May; transparent 960×540 viewBox, 485 UTF-8 bytes. Small upper-right paper kite with a short ribbon tail and faint lower-left rules; distinct from existing spring flowers, seeds, garden paths and wing motifs.
+- `seasonal/autumn-folding-fan.svg` — September–November; transparent 960×540 viewBox, 477 UTF-8 bytes. Quiet upper-right folding fan linework with gold edge and faint lower-left rules; distinct from ginkgo, persimmon, acorn, reeds and moon motifs.
+
+Both are responsive static SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, fonts, external resources, animation, string instruments or bows. Decorative only: use at most one overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and foreground contrast before use. Not a semantic seasonal indicator. Stored only in the asset branch; no production imports, main merge, site changes or deployment.
