@@ -187,3 +187,11 @@ Both are static, scalable, decorative-only SVGs in approved navy `#182B45` and g
 - `seasonal/spring-garden-path.svg` — March–May; transparent 960×540 viewBox. Four irregular stepping-stone contours at right, with small gold grass marks; distinct from existing flowers, seeds, buds, books and terrace lines.
 
 Both are static, responsive SVG backgrounds in approved navy `#182B45` and gold `#B79656`, with no scripts, external assets, animation, instruments or bows. Decorative only; use a single overlay per section behind text, `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Verify 320px mobile cropping and foreground contrast; never use as semantic date indicators. These are asset-branch proposals only: no production import, main merge or deployment.
+
+
+## 2026-12-09 quiet seasonal margins (spring wing / winter lantern)
+
+- `seasonal/spring-swallowtail-breeze.svg` — March–May; transparent 960×540 viewBox, 528 ASCII bytes. Sparse upper-right swallowtail-wing geometry with small lower-left baseline, unlike the existing seed, dew, bud, garden path and camellia motifs. Decorative only; not a species identifier.
+- `seasonal/winter-lantern-window.svg` — December–February; transparent 960×540 viewBox, 507 ASCII bytes. A small geometric window with lantern-like inner silhouette and muted lower-left rules, distinct from frost, pine, wool, camellia, compass and folded paper. Not a functional window or lighting control.
+
+Both are static scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, external references, fonts, animation, string instruments or bows. Use only one background overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and text/control contrast; do not place over form fields or convey semantic month or weather information. These remain asset-branch proposals only; no production import, main merge or deployment.
