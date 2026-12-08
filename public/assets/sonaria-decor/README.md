@@ -159,3 +159,9 @@ Both are standalone scalable static SVGs using approved navy `#182B45` and gold 
 - `seasonal/summer-shell-spiral.svg` — June–August; transparent 960×540 viewBox; 502 ASCII bytes. Small upper-right seashell-inspired spiral and understated lower-left rule, distinct from tidal contours, linen weave and ceramic inlay. Decorative motif, not a shell icon or navigation control.
 
 Both are scalable static SVGs using approved navy `#182B45` and restrained gold `#B79656`; no script, fonts, external resources, animation, string instruments or bows. Use at most one overlay behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; check mobile cropping at 320px and foreground contrast. Neither is a semantic month/weather indicator. No production imports, main merge, existing-page changes or deployment.
+
+## 2026-12-08 seasonal additions (cicada wing / persimmon)
+- `seasonal/summer-cicada-wing-geometry.svg` — June–August; abstract cicada-wing veins in the upper-right, away from text; 960×540 viewBox; 429 ASCII bytes. Decorative background only.
+- `seasonal/autumn-persimmon-orbit.svg` — October–November; small persimmon-inspired circular outline in the lower-left; 960×540 viewBox; 463 ASCII bytes. Decorative background only.
+
+Both are static scalable SVGs without scripts, external assets, animation, instruments, or bows. Use one optional background overlay per section, behind foreground content; for decorative `<img>` use `alt=""` and `aria-hidden="true"`, plus `pointer-events:none`. Test cropping at 320px and foreground contrast. These are proposals only: no production imports, site changes, or main merge.
