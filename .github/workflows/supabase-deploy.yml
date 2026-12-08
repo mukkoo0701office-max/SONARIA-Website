@@ -29,7 +29,7 @@ jobs:
       PROJECT_REF: oqhehjaeqjsuyblokonz
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS || 'https://mukkoo0701office-max.github.io' }}
+      ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS || 'https://mukkoo0701office-max.github.io,https://sonaria-website.pages.dev' }}
       # 任意: 管理人への通知メール（両方そろったときだけ関数に登録する）
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       ADMIN_NOTIFY_EMAIL: ${{ secrets.ADMIN_NOTIFY_EMAIL }}

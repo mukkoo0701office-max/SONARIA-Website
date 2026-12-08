@@ -26,7 +26,7 @@
 
 ## 残る作業
 
-- [ ] Supabase の `ALLOWED_ORIGINS` に確認用 URL（`https://sonaria-website.pages.dev`）を加える（フォーム・管理画面を Cloudflare 側から使う場合）
+- [x] Supabase の `ALLOWED_ORIGINS` の既定値に確認用 URL（`https://sonaria-website.pages.dev`）を加えた（反映には Supabase deploy の実行が必要）
 - [ ] 独自ドメインを付けるとき: `NEXT_PUBLIC_SITE_URL`・`NEXT_PUBLIC_INDEXABLE` を本番用にし、`docs/brand/BRAND_MIGRATION_PLAN.md` の手順で進める
 - [ ] さくらの解約（運営者。サイト以外の用途がないことを確認してから）
 - [ ] さくら用の `.htaccess` の生成（`scripts/htaccess.mjs`）は、本番の配信先が確定した後に外す
