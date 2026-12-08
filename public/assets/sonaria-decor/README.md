@@ -117,3 +117,10 @@ Both are transparent, responsive, static SVG files using approved navy `#182B45`
 - `seasonal/autumn-reed-silhouette.svg` — September–November; 960×540 viewBox. Three sparse reed stems at the right edge and a faint left baseline, distinct from ginkgo, harvest, leaf, copper and terrace motifs. Keep the right-side foreground clear.
 
 Both are standalone static SVGs with no scripts, external references, fonts, motion, string instruments or bows. Use one decorative overlay per section, behind readable content; set `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and text/control contrast. No production import, main merge, or deployment.
+
+## 2026-12-08 seasonal additions (spring seed / summer tidal lines)
+
+- `seasonal/spring-floating-seed.svg` — March–May; 960×540 viewBox, scalable transparent SVG. Three airy seed-like line clusters at the upper-right and a faint lower-left contour. Unlike existing buds, petals, leaves and architectural spring assets, this motif suggests drifting seeds without animation.
+- `seasonal/summer-tidal-contours.svg` — June–August; 960×540 viewBox, scalable transparent SVG. Three restrained tidal contours along the lower edge, with small gold horizon marks in the upper-right. Distinct from existing rain, daylight, shadow, hydrangea and evening-step compositions.
+
+Both are decorative-only static SVGs using approved navy `#182B45` and gold `#B79656`; no JavaScript, external resources, animation, instruments or bows. Apply only one overlay behind content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Keep foreground text and controls unobstructed; inspect 320px mobile cropping and contrast before adoption. No production imports, main merge, or deployment.
