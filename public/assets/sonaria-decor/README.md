@@ -138,3 +138,10 @@ Both are static SVGs, no scripts, animation, external resources, fonts, string i
 - `seasonal/autumn-migrating-chevrons.svg` — September–November, 960×540 transparent viewBox; sparse, abstract V-shaped migrating marks in the upper-right and subtle lower-left rules. Distinct from reeds, ginkgo, harvest and architectural autumn motifs.
 
 Both are static responsive SVGs using approved navy `#182B45` and gold `#B79656`, without scripts, external references, fonts, animation, string instruments or bows. Use one overlay per section, behind foreground content, with `alt=""`, `aria-hidden="true"`, `pointer-events:none`. Keep away from text and controls; verify contrast and cropping at 320px. They do not convey semantic dates. No production import, main merge or deployment.
+
+## 2026-12-08 seasonal margin studies (winter facets / spring book)
+
+- `seasonal/winter-ice-facets.svg` — December–February; 960×540 transparent viewBox; 415 ASCII bytes. Sparse angular ice-like facets in the upper-right and lower-left, distinct from frost, haze, compass and folded-paper assets. Decorative only, not a weather indicator.
+- `seasonal/spring-open-book-margin.svg` — March–May; 960×540 transparent viewBox; 471 ASCII bytes. Open-book-inspired fine page contours in the upper-right and two lower-left margin rules. Distinct from botanical and architectural spring overlays; **not** an interactive reading/download icon.
+
+Both are scalable static SVGs with approved navy `#182B45` and restrained gold `#B79656`. No scripts, fonts, external assets, animation, string instruments or bows. Display at most one overlay behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`; check 320px mobile cropping, readability and actual foreground contrast before use. These are proposals only: no site import, existing screen changes, main merge or deployment.
