@@ -180,3 +180,10 @@ Both are standalone static SVGs using approved navy `#182B45` and gold `#B79656`
 - `seasonal/autumn-acorn-cup.svg` — September–November; 960×540 transparent SVG (543 ASCII bytes). Single acorn-and-cup line drawing at the upper-right, with small gold margin rules. Distinct from persimmon, ginkgo, reeds, moon and harvest accents.
 
 Both are static, scalable, decorative-only SVGs in approved navy `#182B45` and gold `#B79656`, with no scripts, animation, external resources, instruments or bows. Use at most one overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and foreground text/control contrast; never use these as semantic month or weather indicators. Stored only in the asset branch; no main merge, production import or deployment.
+
+## 2026-12-09 seasonal accents (winter camellia / spring garden path)
+
+- `seasonal/winter-camellia-outline.svg` — December–February; transparent 960×540 viewBox. A restrained upper-right camellia outline and small lower-left rules; distinct from existing pine, frost, wool, compass and ice motifs.
+- `seasonal/spring-garden-path.svg` — March–May; transparent 960×540 viewBox. Four irregular stepping-stone contours at right, with small gold grass marks; distinct from existing flowers, seeds, buds, books and terrace lines.
+
+Both are static, responsive SVG backgrounds in approved navy `#182B45` and gold `#B79656`, with no scripts, external assets, animation, instruments or bows. Decorative only; use a single overlay per section behind text, `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Verify 320px mobile cropping and foreground contrast; never use as semantic date indicators. These are asset-branch proposals only: no production import, main merge or deployment.
