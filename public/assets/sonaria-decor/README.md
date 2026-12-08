@@ -172,3 +172,11 @@ Both are static scalable SVGs without scripts, external assets, animation, instr
 - `seasonal/winter-wool-stitch.svg` — December–February; 960×540 transparent viewBox; 416 ASCII bytes. Two short rows of interlocking wool-stitch chevrons at upper-right and sparse gold edge rules. Different from winter pine, frost, compass, ice facets and folded paper; this is a textile stitch motif rather than the summer linen grid.
 
 Both are standalone static SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, external resources, animation, instruments or bows. Decorative-only: use one overlay per section, behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile crop and text/control contrast; do not overlay form controls or use as semantic season indicators. These files are asset-branch proposals only: no production import, main merge, deployment or existing-screen changes.
+
+
+## 2026-12-09 seasonal details (bamboo / acorn)
+
+- `seasonal/summer-bamboo-nodes.svg` — June–August; 960×540 transparent SVG (471 ASCII bytes). Sparse bamboo stalk joints at the upper-right, with restrained gold lower-left rules. Unlike linen weave, cicada veins, tidal lines or ceramic inlay, this is a vertical botanical rhythm.
+- `seasonal/autumn-acorn-cup.svg` — September–November; 960×540 transparent SVG (543 ASCII bytes). Single acorn-and-cup line drawing at the upper-right, with small gold margin rules. Distinct from persimmon, ginkgo, reeds, moon and harvest accents.
+
+Both are static, scalable, decorative-only SVGs in approved navy `#182B45` and gold `#B79656`, with no scripts, animation, external resources, instruments or bows. Use at most one overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and foreground text/control contrast; never use these as semantic month or weather indicators. Stored only in the asset branch; no main merge, production import or deployment.
