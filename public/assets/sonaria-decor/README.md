@@ -225,3 +225,11 @@ Both use the approved navy `#182B45` and gold `#B79656` as low-opacity decorativ
 - `seasonal/winter-snowbank-contour.svg` — December–February; 960×540 transparent viewBox; 413 ASCII bytes. Three static snowbank-like contour lines at upper-right and faint lower-left rules, unlike the existing frost facets, wool stitches, pine, camellia and architectural columns.
 
 Both are standalone responsive SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, fonts, animation, external references, string instruments or bows. They are purely decorative and do not communicate actual weather or dates. Place at most one overlay per section behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test cropping at 320px and foreground contrast; avoid placing over text or controls. These files remain on the asset branch only: no production imports, main merge, or deployment.
+
+
+## 2026-12-09 seasonal edge details (chestnut burr / icicle eaves)
+
+- `seasonal/autumn-chestnut-burr.svg` — September–November; transparent 960×540 viewBox, 594 ASCII bytes. A small upper-right chestnut husk with sparse spines and quiet gold margin rules. Distinct from acorn, persimmon, harvest lines, ginkgo, and autumn fan.
+- `seasonal/winter-icicle-eaves.svg` — December–February; transparent 960×540 viewBox, 429 ASCII bytes. A thin upper-right eave with five irregular static icicles and quiet gold lower-left rules. Distinct from snowbank contours, frost geometry, winter columns, lantern window and paper folds.
+
+Both use approved navy `#182B45` and restrained gold `#B79656`; static scalable SVGs without scripts, external resources, fonts, animations, string instruments, or bows. Decorative only: place one overlay per section behind readable content, use `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Check 320px mobile crop and text/control contrast. Neither communicates actual weather, date or season semantically. Asset-branch proposals only; no production import, main merge, existing-screen edit or deployment.
