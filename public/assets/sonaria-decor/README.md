@@ -209,3 +209,11 @@ Both are responsive static SVGs using approved navy `#182B45` and gold `#B79656`
 - `seasonal/winter-silent-columns.svg` — December–February; transparent 960×540 SVG. Three restrained lower-left architectural uprights and a short upper-right gold rule; distinct from winter arches, paper folds, frost and haze.
 
 Both are standalone static scalable SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, animation, fonts, external resources, instruments or bows. Use one decorative overlay per section, behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Verify 320px mobile cropping and foreground contrast before use. No production imports, main merge or deployment.
+
+
+## 2026-12-09 seasonal details (spring iris / summer water glints)
+
+- `seasonal/spring-iris-blade.svg` — March–May; transparent 960×540 viewBox, 533 ASCII bytes. Sparse iris-like blade contours at the upper-right and two tiny lower-left margin rules. Distinct from existing spring seed, dew, petal, garden path, and kite motifs.
+- `seasonal/summer-water-glints.svg` — June–August; transparent 960×540 viewBox, 466 ASCII bytes. Three fine broken water-surface glint lines at the upper-right with two tiny gold highlights; unlike existing tidal contours, linen, shade, ceramic, or shell motifs.
+
+Both use the approved navy `#182B45` and gold `#B79656` as low-opacity decorative strokes. Static, responsive SVGs; no scripts, animation, fonts, external assets, string instruments, or bows. Intended as a single optional background overlay behind content, never as semantic month/weather indicators. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`; avoid text and controls, and verify cropping and legibility at 320px. Assets are stored on this branch only, without production imports, main merge, or deployment.
