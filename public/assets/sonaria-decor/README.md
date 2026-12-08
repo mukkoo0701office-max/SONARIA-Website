@@ -131,3 +131,10 @@ Both are decorative-only static SVGs using approved navy `#182B45` and gold `#B7
 - `seasonal/winter-quiet-compass.svg` — December–February; 960×540 transparent viewBox. Small fine-lined compass geometry in the upper-right and minimal lower-left rules; not a frost, star, arch or folded-paper motif. It is purely decorative, not a navigation control.
 
 Both are static SVGs, no scripts, animation, external resources, fonts, string instruments or bows. Palette: approved navy `#182B45` and restrained gold `#B79656`. Use one overlay behind content at a time, `alt=""`, `aria-hidden="true"`, `pointer-events:none`; test mobile 320px cropping and contrast. No main merge, production import, or deployment.
+
+## 2026-12-08 seasonal micro-accents (spring dew / autumn chevrons)
+
+- `seasonal/spring-dew-beads.svg` — March–May, 960×540 transparent viewBox; small dew rings along fine upper-right curved lines and two quiet lower-left rules. Intended for airy spring background margins; unlike existing floating seeds, leaves and buds, it uses simple dew droplets.
+- `seasonal/autumn-migrating-chevrons.svg` — September–November, 960×540 transparent viewBox; sparse, abstract V-shaped migrating marks in the upper-right and subtle lower-left rules. Distinct from reeds, ginkgo, harvest and architectural autumn motifs.
+
+Both are static responsive SVGs using approved navy `#182B45` and gold `#B79656`, without scripts, external references, fonts, animation, string instruments or bows. Use one overlay per section, behind foreground content, with `alt=""`, `aria-hidden="true"`, `pointer-events:none`. Keep away from text and controls; verify contrast and cropping at 320px. They do not convey semantic dates. No production import, main merge or deployment.
