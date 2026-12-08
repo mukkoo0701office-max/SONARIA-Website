@@ -33,7 +33,7 @@
 ## ブランディング [確定]
 
 - 名称は **SONARIA（ソナリア）**。由来は SONG × ARIA
-  - 2026-12-08: 将来の候補「SONG & ARIA」は**商標調査中の候補**（使用・登録の可否は未確認）。改名・ドメイン変更は運営者の承認後。準備: `docs/brand/BRAND_MIGRATION_PLAN.md`
+  - 2026-12-08: 将来のブランド名の第一候補は **STRAURA（ストラウラ。Strings × AURA の造語）**（SONG & ARIA は説明的すぎて登録が難しいため見送り）。J-PlatPat の確認・出願は未了。**正式名称は SONARIA のまま**で、改名・ドメイン変更は出願と運営者の承認の後。準備: `docs/brand/BRAND_MIGRATION_PLAN.md`
   - ブランド名はコードに直書きせず `frontend/src/data/brand.ts` から読む（文言の中の名前は辞書のまま）
 - **管理者個人の宣伝サイトにしない。** 主語は常に「SONARIA」。個人名・個人の音楽性は、管理人プロフィールページと法定表示以外で前面に出さない
   - 2026-12-05 運営者の指示: 管理人プロフィールは「SONARIAについて」（`/about/`）の「管理人について」セクション（`#curator`）に統合した。旧 `/profile/` は転送のみ。SONARIA の説明を先に置き、主語は SONARIA のままにする
@@ -93,7 +93,7 @@
 - Next.js 15（App Router）／TypeScript／Tailwind CSS v3、**静的書き出し**（`output: "export"`, `trailingSlash: true`）
 - URL は `/ja/...` と `/en/...`（ほか de・fr・es・it）。`/` の振り分けは Cloudflare Pages Functions（`frontend/functions/index.js`）
 - 静的書き出しのため、**`next/image` の最適化・Server Actions・API Routes・ミドルウェアは使わない**。画像は通常の `<img>`
-- **配信は Cloudflare Pages**（2026-12-08 決定 `docs/decisions/0008-cloudflare-hosting-20261208.md`。さくらは使わない）。確認用は `https://sonaria-website.pages.dev` と GitHub Pages（`/SONARIA-Website`）。ドメインは SONG & ARIA の商標調査の後に運営者が取得する
+- **配信は Cloudflare Pages**（2026-12-08 決定 `docs/decisions/0008-cloudflare-hosting-20261208.md`。さくらは使わない）。確認用は `https://sonaria-website.pages.dev` と GitHub Pages（`/SONARIA-Website`）。ドメインは straura.jp を先に取り、straura.com が空けば .com を本命にする（0008）
 
 ### サーバー処理 [確定]（`docs/decisions/0004-launch-decisions-20261128.md` #2）
 
