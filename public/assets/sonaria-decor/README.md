@@ -202,3 +202,10 @@ Both are static scalable SVGs using approved navy `#182B45` and gold `#B79656`; 
 - `seasonal/autumn-folding-fan.svg` — September–November; transparent 960×540 viewBox, 477 UTF-8 bytes. Quiet upper-right folding fan linework with gold edge and faint lower-left rules; distinct from ginkgo, persimmon, acorn, reeds and moon motifs.
 
 Both are responsive static SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, fonts, external resources, animation, string instruments or bows. Decorative only: use at most one overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping and foreground contrast before use. Not a semantic seasonal indicator. Stored only in the asset branch; no production imports, main merge, site changes or deployment.
+
+## 2026-12-09 quiet seasonal architectural overlays
+
+- `seasonal/summer-bamboo-shade.svg` — June–August; transparent 960×540 SVG. Sparse bamboo-blind shade lines at the far right with small gold ties; distinct from summer daylight, breeze, tidal contours and shadow bars.
+- `seasonal/winter-silent-columns.svg` — December–February; transparent 960×540 SVG. Three restrained lower-left architectural uprights and a short upper-right gold rule; distinct from winter arches, paper folds, frost and haze.
+
+Both are standalone static scalable SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, animation, fonts, external resources, instruments or bows. Use one decorative overlay per section, behind readable content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Verify 320px mobile cropping and foreground contrast before use. No production imports, main merge or deployment.
