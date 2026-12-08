@@ -2215,5 +2215,79 @@
     "position": "A German composer who worked mainly in Pest (today's Budapest). He wrote three serenades for string orchestra and chamber music."
    }
   }
+ },
+ {
+  "id": "verdi",
+  "name": {
+   "ja": "ジュゼッペ・ヴェルディ",
+   "en": "Giuseppe Verdi",
+   "original": "Giuseppe Verdi"
+  },
+  "short": {
+   "ja": "ヴェルディ",
+   "en": "Verdi"
+  },
+  "aliases": [
+   "Verdi",
+   "ヴェルディ"
+  ],
+  "born": "1813-10-10",
+  "died": "1901-01-27",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Verdi,_Giuseppe"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアの作曲家で、《椿姫》《アイーダ》などのオペラで知られます。室内楽作品は弦楽四重奏曲 ホ短調の 1 曲だけです。"
+   },
+   "en": {
+    "position": "An Italian composer best known for operas such as La traviata and Aida. His only chamber work is the String Quartet in E minor."
+   }
+  }
+ },
+ {
+  "id": "smetana",
+  "name": {
+   "ja": "ベドルジハ・スメタナ",
+   "en": "Bedřich Smetana",
+   "original": "Bedřich Smetana"
+  },
+  "short": {
+   "ja": "スメタナ",
+   "en": "Smetana"
+  },
+  "aliases": [
+   "Smetana",
+   "スメタナ"
+  ],
+  "born": "1824-03-02",
+  "died": "1884-05-12",
+  "nationality": {
+   "ja": "チェコ",
+   "en": "Czech"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Smetana,_Bed%C5%99ich"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェコの作曲家で、連作交響詩《わが祖国》で知られます。弦楽四重奏曲第1番には「わが生涯より」という副題があります。"
+   },
+   "en": {
+    "position": "A Czech composer known for the cycle of symphonic poems Má vlast. His String Quartet No. 1 is subtitled “From My Life”."
+   }
+  }
  }
 ]
