@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T08:01:57+00:00",
+ "generatedAt": "2026-12-08T12:50:32+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -38715,6 +38715,2555 @@
        "originalSha256": "d960814b3324012cd9d22df8be7b4951cc7fe1cb34c48c3550fdcff1e6f2edc0",
        "pages": 15,
        "bytes": 1323600
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sibelius-string-quartet",
+   "composerId": "sibelius",
+   "title": {
+    "ja": "弦楽四重奏曲 ニ短調「親愛なる声」 Op.56",
+    "en": "String Quartet in D minor “Voces intimae”, Op. 56"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "56"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet ‘Voces intimae’, Op.56 (Sibelius, Jean)",
+     "url": "https://imslp.org/wiki/String_Quartet_%E2%80%98Voces_intimae%E2%80%99,_Op.56_(Sibelius,_Jean)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-15885",
+     "label": {
+      "ja": "Robert Lienau 版の総譜",
+      "en": "Robert Lienau score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "15885",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/15885",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: Schlesinger (Robert Lienau), 1909. Plate S. 9497",
+       "IMSLP ファイル番号: #15885",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/sibelius-string-quartet/Sibelius_String-Quartet-Op56_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Sibelius_String-Quartet-Op56_Score.pdf",
+       "filename": "Sibelius_String-Quartet-Op56_Score.pdf",
+       "preview": {
+        "file": "/scores/sibelius-string-quartet/score-p1.jpg",
+        "width": 600,
+        "height": 843
+       },
+       "sha256": "833a0bb749417db6f1df1d9ea4f5b3a1ebafd111a5492e10b2e066e36a543372",
+       "originalSha256": "58509f4cb036b3ceb348330198e232240a2338655e4670b485bc18ccb98dfee5",
+       "pages": 51,
+       "bytes": 5282580
+      }
+     ]
+    },
+    {
+     "id": "imslp-363092",
+     "label": {
+      "ja": "Robert Lienau 版のパート譜",
+      "en": "Robert Lienau parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "363092",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/363092",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: Schlesinger (Robert Lienau), 1909. Plate S. 9497",
+       "IMSLP ファイル番号: #363092, #363093, #363094, #363095",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/sibelius-string-quartet/Sibelius_String-Quartet-Op56_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Sibelius_String-Quartet-Op56_Violin1.pdf",
+       "filename": "Sibelius_String-Quartet-Op56_Violin1.pdf",
+       "preview": {
+        "file": "/scores/sibelius-string-quartet/violin1-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "d7d43f121faeff9e6f8ffbe1563c7c5c5b4f313ea3e67e4153e27f41c4a17ee3",
+       "originalSha256": "22d544c3e35c462105dbb2048bfd98ae7a6770ffd08c011e808d9d1d31c6ad76",
+       "pages": 14,
+       "bytes": 3108079
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/sibelius-string-quartet/Sibelius_String-Quartet-Op56_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Sibelius_String-Quartet-Op56_Violin2.pdf",
+       "filename": "Sibelius_String-Quartet-Op56_Violin2.pdf",
+       "preview": {
+        "file": "/scores/sibelius-string-quartet/violin2-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "cd52cc464e9c8aa2cee1be3b20b954f2b81f0a163423342ddbe248ebc043fbcd",
+       "originalSha256": "fda3e1b13a29e6a8270bc85dd4a009f43b6ee0052a23d2a404d3d2338c9c7cd6",
+       "pages": 12,
+       "bytes": 2381850
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/sibelius-string-quartet/Sibelius_String-Quartet-Op56_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Sibelius_String-Quartet-Op56_Viola.pdf",
+       "filename": "Sibelius_String-Quartet-Op56_Viola.pdf",
+       "preview": {
+        "file": "/scores/sibelius-string-quartet/viola-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "b29caac544e82c664d0688698b976f2daa3461eac4425d9c16e407685f179a85",
+       "originalSha256": "a0129a3a71b524fb7a7633063ff5df797c0b5e142a1e23897ac45784d972acb5",
+       "pages": 12,
+       "bytes": 2197511
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/sibelius-string-quartet/Sibelius_String-Quartet-Op56_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Sibelius_String-Quartet-Op56_Cello.pdf",
+       "filename": "Sibelius_String-Quartet-Op56_Cello.pdf",
+       "preview": {
+        "file": "/scores/sibelius-string-quartet/cello-p1.jpg",
+        "width": 600,
+        "height": 924
+       },
+       "sha256": "b809cab535b6b71dea5491aebec325816e772ca2b49fafc441aae2ef2a84f458",
+       "originalSha256": "ba7f8a852acc3d66b8515ccefe99eebabe20665d781c4e05604d9c7f6d136ab8",
+       "pages": 12,
+       "bytes": 2292814
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elgar-string-quartet",
+   "composerId": "elgar",
+   "title": {
+    "ja": "弦楽四重奏曲 ホ短調 Op.83",
+    "en": "String Quartet in E minor, Op. 83"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "83"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet, Op.83 (Elgar, Edward)",
+     "url": "https://imslp.org/wiki/String_Quartet,_Op.83_(Elgar,_Edward)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-17231",
+     "label": {
+      "ja": "Novello 版の総譜",
+      "en": "Novello score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "17231",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/17231",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Novello, 1919. Plate 14566",
+       "視認性: 自動判定でコントラスト不足と出たが、目視で読めることを確認",
+       "IMSLP ファイル番号: #17231",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/elgar-string-quartet/Elgar_String-Quartet-Op83_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Elgar_String-Quartet-Op83_Score.pdf",
+       "filename": "Elgar_String-Quartet-Op83_Score.pdf",
+       "preview": {
+        "file": "/scores/elgar-string-quartet/score-p1.jpg",
+        "width": 600,
+        "height": 816
+       },
+       "sha256": "eb3e7a9c9871b54639e52bfedae46aa006ba402eef132c688a3ad60d7e32f4e1",
+       "originalSha256": "cdc8d0cc9a4ca1caedb99c299265a04880115946189c80da3e3888b1f48150c1",
+       "pages": 66,
+       "bytes": 1877736
+      }
+     ]
+    },
+    {
+     "id": "imslp-522739",
+     "label": {
+      "ja": "Novello 版のパート譜（Masters Music の復刻）",
+      "en": "Novello parts (Masters Music reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "522739",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/522739",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Novello 1919 初版の復刻（Masters Music, 1995）",
+       "IMSLP ファイル番号: #522739, #522740, #522741, #522742",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/elgar-string-quartet/Elgar_String-Quartet-Op83_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Elgar_String-Quartet-Op83_Violin1.pdf",
+       "filename": "Elgar_String-Quartet-Op83_Violin1.pdf",
+       "preview": {
+        "file": "/scores/elgar-string-quartet/violin1-p1.jpg",
+        "width": 600,
+        "height": 793
+       },
+       "sha256": "771b90b0a0c442450167a75492f24899c7fec729399c8f0b3394dab1178dd0d5",
+       "originalSha256": "ea8d03e6b07328b5e7ae4ac4017ba545e5f65691cdf57322e401ff9194135c32",
+       "pages": 15,
+       "bytes": 1801938
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/elgar-string-quartet/Elgar_String-Quartet-Op83_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Elgar_String-Quartet-Op83_Violin2.pdf",
+       "filename": "Elgar_String-Quartet-Op83_Violin2.pdf",
+       "preview": {
+        "file": "/scores/elgar-string-quartet/violin2-p1.jpg",
+        "width": 600,
+        "height": 793
+       },
+       "sha256": "fe4c4b44720af8e11fb0413310c88dbe2bbc0aad7a384b56659a3cbb06f5b5b0",
+       "originalSha256": "8c0793a50ca5f1ba274491b415913e725ec20c9bc5f767d021f206967190e428",
+       "pages": 17,
+       "bytes": 1662513
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/elgar-string-quartet/Elgar_String-Quartet-Op83_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Elgar_String-Quartet-Op83_Viola.pdf",
+       "filename": "Elgar_String-Quartet-Op83_Viola.pdf",
+       "preview": {
+        "file": "/scores/elgar-string-quartet/viola-p1.jpg",
+        "width": 600,
+        "height": 793
+       },
+       "sha256": "0b3ba42ce6a31946a472b864f72599147772d5fd20a86f84604eb53667677ba1",
+       "originalSha256": "b6eecb1d16c50e65efc6d6cd31ebf85d563e471faa1472aa190efbc6fe6d55b2",
+       "pages": 12,
+       "bytes": 1530961
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/elgar-string-quartet/Elgar_String-Quartet-Op83_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Elgar_String-Quartet-Op83_Cello.pdf",
+       "filename": "Elgar_String-Quartet-Op83_Cello.pdf",
+       "preview": {
+        "file": "/scores/elgar-string-quartet/cello-p1.jpg",
+        "width": 600,
+        "height": 793
+       },
+       "sha256": "3036fe397f238eac882c748230cd8c0d93cdb23ae3946d224f8e2febc64af558",
+       "originalSha256": "093f1bad9f1fd490ba1b53c1e9e0d344fe1e172375e52f32ec298f311d2536a9",
+       "pages": 15,
+       "bytes": 1311532
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quartet-10",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽四重奏曲第10番 変ホ長調 Op.51",
+    "en": "String Quartet No. 10 in E-flat major, Op. 51"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "51"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.10, Op.51 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.10,_Op.51_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-407265",
+     "label": {
+      "ja": "Eulenburg のスタディスコア（総譜）",
+      "en": "Eulenburg study score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "407265",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/407265",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Ernst Eulenburg, n.d.(ca.1910)。総譜の版番号 E.E. 6065",
+       "IMSLP ファイル番号: #407265",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/dvorak-string-quartet-10/Dvorak_String-Quartet-No10-Op51_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No10-Op51_Score.pdf",
+       "filename": "Dvorak_String-Quartet-No10-Op51_Score.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-10/score-p1.jpg",
+        "width": 600,
+        "height": 851
+       },
+       "sha256": "4a292efb9592a36a982c0255c9b35cc40df1db0030df138450b1e91222335e79",
+       "originalSha256": "48218c4982d8a27d65f2ff446d498434b45a208bbcf929aeda62dfa406ce9b90",
+       "pages": 44,
+       "bytes": 4237594
+      }
+     ]
+    },
+    {
+     "id": "imslp-968017",
+     "label": {
+      "ja": "N. Simrock 版のパート譜",
+      "en": "N. Simrock parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "968017",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/968017",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1898. Plate 8124",
+       "IMSLP ファイル番号: #968017, #968018, #968019, #968020",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quartet-10/Dvorak_String-Quartet-No10-Op51_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No10-Op51_Violin1.pdf",
+       "filename": "Dvorak_String-Quartet-No10-Op51_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-10/violin1-p1.jpg",
+        "width": 474,
+        "height": 600
+       },
+       "sha256": "a496c69fb4df593cae6f98507cc50ab045c8e8e988f4b1d9e61c4edcdfa0450b",
+       "originalSha256": "3337b337420c710d655c6f94ef5cdb0607e36de0d77df938151239cb7c69bf33",
+       "pages": 13,
+       "bytes": 822244
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quartet-10/Dvorak_String-Quartet-No10-Op51_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No10-Op51_Violin2.pdf",
+       "filename": "Dvorak_String-Quartet-No10-Op51_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-10/violin2-p1.jpg",
+        "width": 474,
+        "height": 600
+       },
+       "sha256": "63fa621fde2222ca5e446755fe70801b147dbb9f6c0957bb191e334ac8becf1b",
+       "originalSha256": "a61e11664abf5bcb9bb697f27b196a4ef4790e7dd2511aeba4f4930c091c2b90",
+       "pages": 11,
+       "bytes": 674263
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quartet-10/Dvorak_String-Quartet-No10-Op51_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No10-Op51_Viola.pdf",
+       "filename": "Dvorak_String-Quartet-No10-Op51_Viola.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-10/viola-p1.jpg",
+        "width": 474,
+        "height": 600
+       },
+       "sha256": "21a5233098e791417871a0f9323b7ccf7c901a2c53972bba4d4798ff4458125c",
+       "originalSha256": "0eaab14cb38aab3a97ddf1d58fb7bd158aaa71814426b07dba8715d82d9a956e",
+       "pages": 11,
+       "bytes": 659382
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quartet-10/Dvorak_String-Quartet-No10-Op51_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No10-Op51_Cello.pdf",
+       "filename": "Dvorak_String-Quartet-No10-Op51_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-10/cello-p1.jpg",
+        "width": 474,
+        "height": 600
+       },
+       "sha256": "daa36970d348b190e263d5765f528926cbc5bbfc83d92d172946f8539d462dab",
+       "originalSha256": "6933d6d07cd8ffe181ef783575b42a1e9bb0fb5598d7d86896d01b57bc2dc2f0",
+       "pages": 10,
+       "bytes": 589421
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quartet-11",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽四重奏曲第11番 ハ長調 Op.61",
+    "en": "String Quartet No. 11 in C major, Op. 61"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "61"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.11, Op.61 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.11,_Op.61_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-71360",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "71360",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/71360",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, n.d.[1882]. Plate 8281",
+       "1930 年以前の総譜が IMSLP に無いため、パート譜のみ",
+       "IMSLP ファイル番号: #71360, #71361, #71362, #71363",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quartet-11/Dvorak_String-Quartet-No11-Op61_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No11-Op61_Violin1.pdf",
+       "filename": "Dvorak_String-Quartet-No11-Op61_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-11/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "ab34b7b602488dd95b9d7d788cd7af4ed2c3cac99de82e498e8c8b3b9c9232ce",
+       "originalSha256": "c4427aa7110f475aed576e446fe6968726f464214ba0da29bb26bd85d78a8ef8",
+       "pages": 14,
+       "bytes": 6135948
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quartet-11/Dvorak_String-Quartet-No11-Op61_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No11-Op61_Violin2.pdf",
+       "filename": "Dvorak_String-Quartet-No11-Op61_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-11/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "6634747b94241846c8a1175e58947430a7e1cb2e40664433cc7d67055a09a25f",
+       "originalSha256": "2915b377ddc883c0403f1ab2ec661174300713bae36fba84f0620a399f2d6a61",
+       "pages": 14,
+       "bytes": 7346341
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quartet-11/Dvorak_String-Quartet-No11-Op61_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No11-Op61_Viola.pdf",
+       "filename": "Dvorak_String-Quartet-No11-Op61_Viola.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-11/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "13315a02a7b05235a93ea58c02d5aa1763d254e42ef26f1f87f12e551c8d88f2",
+       "originalSha256": "3bd4395b9b1bf0abee53a4624de758d92bac07e5862f9248f59ea4b9cd7afdf6",
+       "pages": 15,
+       "bytes": 4137058
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quartet-11/Dvorak_String-Quartet-No11-Op61_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No11-Op61_Cello.pdf",
+       "filename": "Dvorak_String-Quartet-No11-Op61_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-11/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "5eef645391b8c5b4a33830c6e3355a8cab9581d041dbc7cda8513f37aa7f2898",
+       "originalSha256": "329031ba60119022192c55e13ac9274bd3570810ff1ac6a975c9436357d62417",
+       "pages": 14,
+       "bytes": 3436221
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quartet-12",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽四重奏曲第12番 ヘ長調「アメリカ」 Op.96",
+    "en": "String Quartet No. 12 in F major “American”, Op. 96"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "96"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.12, Op.96 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.12,_Op.96_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-799366",
+     "label": {
+      "ja": "N. Simrock 版の総譜（初版）",
+      "en": "N. Simrock score (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "799366",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/799366",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1894. Plate 10133",
+       "IMSLP ファイル番号: #799366",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/dvorak-string-quartet-12/Dvorak_String-Quartet-No12-Op96_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No12-Op96_Score.pdf",
+       "filename": "Dvorak_String-Quartet-No12-Op96_Score.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-12/score-p1.jpg",
+        "width": 600,
+        "height": 962
+       },
+       "sha256": "5d87880f539ee2dfbc928d5dcf48222188793d409e7e0eeaa1c9fd2cc85b494b",
+       "originalSha256": "6a761eb5ddabd301d09bd668ddf17c301260228ba3b4ba80c003d1986cd5e0f2",
+       "pages": 40,
+       "bytes": 982295
+      }
+     ]
+    },
+    {
+     "id": "imslp-31427",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "31427",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/31427",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1894. Plate 10134",
+       "IMSLP ファイル番号: #31429, #31430, #31427, #31428",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quartet-12/Dvorak_String-Quartet-No12-Op96_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No12-Op96_Violin1.pdf",
+       "filename": "Dvorak_String-Quartet-No12-Op96_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-12/violin1-p1.jpg",
+        "width": 600,
+        "height": 832
+       },
+       "sha256": "5bbb33611177aef508f4fe0e807a0cefbec839a03a38f7324bae22b8287ecd0e",
+       "originalSha256": "8f6400591e063dd59dfce9f8e22c3b5480ba96181edfda7f0876da136e494903",
+       "pages": 11,
+       "bytes": 2836313
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quartet-12/Dvorak_String-Quartet-No12-Op96_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No12-Op96_Violin2.pdf",
+       "filename": "Dvorak_String-Quartet-No12-Op96_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-12/violin2-p1.jpg",
+        "width": 600,
+        "height": 832
+       },
+       "sha256": "0c861669aa559e9b0a535125919d4768a72dfcf3e3fc74e98fc8a122eff11cf6",
+       "originalSha256": "b4a5db014b15e2c6c6edf19b2336d2e6268f86c25f21ec17d8c81ea537cf67fa",
+       "pages": 10,
+       "bytes": 2760749
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quartet-12/Dvorak_String-Quartet-No12-Op96_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No12-Op96_Viola.pdf",
+       "filename": "Dvorak_String-Quartet-No12-Op96_Viola.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-12/viola-p1.jpg",
+        "width": 600,
+        "height": 832
+       },
+       "sha256": "08d1afa55f65071c0738c5a21dcac4261862ff64ac8e191d925e9e5b43c6b78d",
+       "originalSha256": "122eaa111cefb3e9c3f75a2ebe7f8663c6306cc50e67b8da05696c452ea71269",
+       "pages": 10,
+       "bytes": 2598875
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quartet-12/Dvorak_String-Quartet-No12-Op96_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No12-Op96_Cello.pdf",
+       "filename": "Dvorak_String-Quartet-No12-Op96_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-12/cello-p1.jpg",
+        "width": 600,
+        "height": 832
+       },
+       "sha256": "7443b9e44835ac84c5fca8b34316d9009b14469079ad1363d2c2690014c4eb87",
+       "originalSha256": "e2a3e993f0f13ed67711003c4a51f2dca747cbdb6de1f26434b3f0e6bcb2f9e8",
+       "pages": 10,
+       "bytes": 2380834
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quartet-13",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽四重奏曲第13番 ト長調 Op.106",
+    "en": "String Quartet No. 13 in G major, Op. 106"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "106"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quartet No.13, Op.106 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quartet_No.13,_Op.106_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-68033",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "68033",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/68033",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1896. Plate 10684",
+       "IMSLP ファイル番号: #68033, #68034, #68035, #68036",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quartet-13/Dvorak_String-Quartet-No13-Op106_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No13-Op106_Violin1.pdf",
+       "filename": "Dvorak_String-Quartet-No13-Op106_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-13/violin1-p1.jpg",
+        "width": 600,
+        "height": 776
+       },
+       "sha256": "5028b4576819c57959c38bf09324f0d5a26dd9aeec3217a4cd2e21d18c473ff6",
+       "originalSha256": "09ef41ebe7a0d18d144be69b91aca008edf51c03d550f8ba18332ffa640ca8a3",
+       "pages": 18,
+       "bytes": 1324752
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quartet-13/Dvorak_String-Quartet-No13-Op106_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No13-Op106_Violin2.pdf",
+       "filename": "Dvorak_String-Quartet-No13-Op106_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-13/violin2-p1.jpg",
+        "width": 600,
+        "height": 776
+       },
+       "sha256": "26f0251a69148d7c45a1f9ebe8b7dc8823792aebd5447d4f4262f072376b6351",
+       "originalSha256": "49dd8267a9dd5a6760daa1d778423d06625ad962b0556dd2d24fa5515f013212",
+       "pages": 16,
+       "bytes": 1242453
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quartet-13/Dvorak_String-Quartet-No13-Op106_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No13-Op106_Viola.pdf",
+       "filename": "Dvorak_String-Quartet-No13-Op106_Viola.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-13/viola-p1.jpg",
+        "width": 600,
+        "height": 776
+       },
+       "sha256": "51d9445e569722b9b80f33d1afe1d9a40f506467baed0a9914ba107e15934755",
+       "originalSha256": "3de8f03ad1786925e26868430400f5a4caf0aa36eb3375058e49d7c3402df063",
+       "pages": 16,
+       "bytes": 1239863
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quartet-13/Dvorak_String-Quartet-No13-Op106_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quartet-No13-Op106_Cello.pdf",
+       "filename": "Dvorak_String-Quartet-No13-Op106_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quartet-13/cello-p1.jpg",
+        "width": 600,
+        "height": 776
+       },
+       "sha256": "68ff9b892653782b7092fa9d09e371fe33b4f663d537dfa4ba8faa83c4a61f44",
+       "originalSha256": "ea559a13f9d5404e9f4bfbf4b7af112d15825af8887236679888560bc8ff463f",
+       "pages": 16,
+       "bytes": 1203242
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-quintet-1",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽五重奏曲第1番 イ長調 Op.18",
+    "en": "String Quintet No. 1 in A major, Op. 18"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "18"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.1, Op.18 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.1,_Op.18_(Mendelssohn,_Felix)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-10977",
+     "label": {
+      "ja": "Breitkopf & Härtel『メンデルスゾーン全集』の総譜",
+      "en": "Breitkopf & Härtel Mendelssohn Werke score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "10977",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/10977",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel『Mendelssohn Werke』, 1874（Dover の復刻）",
+       "IMSLP ファイル番号: #10977",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Score.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Score.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/score-p1.jpg",
+        "width": 600,
+        "height": 777
+       },
+       "sha256": "27510ae48e42135916682b84b982247baf40d3cda7a4703457c31502e29d7d2d",
+       "originalSha256": "f2d8e0cbcf62763c39166b7ea9757cd7ce9d601388d48b7c4f6ab21303c68d82",
+       "pages": 36,
+       "bytes": 9451102
+      }
+     ]
+    },
+    {
+     "id": "imslp-75732",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜",
+      "en": "C.F. Peters parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "75732",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/75732",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.[1878]. Plate 6004a-d",
+       "IMSLP ファイル番号: #75732, #75733, #75734, #75735, #75736",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Violin1.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Violin1.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "804970ab3618e6cf10c3ace1e1b42e7caca77aca3ff7939bd64c7ae320c79d1f",
+       "originalSha256": "5f91251273b034cbff825d2e29d8d902e2d909501a94276b1d96a21f02a697a7",
+       "pages": 12,
+       "bytes": 2069917
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Violin2.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Violin2.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "07af4b57e712ac70eb0f3174d67305c9d5b243b0eff1ebeda2785a306dd8a8f6",
+       "originalSha256": "0015728b2cf69a81173289367b6947a274e331e6cad7f26378924db2a19f0215",
+       "pages": 10,
+       "bytes": 1637424
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Viola-I.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/viola-1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "359518a0c6016b97aa49d0c5644275204b167aa58ff4cb11a292e380f01e2234",
+       "originalSha256": "a5bebbc3da7940a3f96fdbd69c201a90183fd59fd62626d49a566ba2c96d2989",
+       "pages": 10,
+       "bytes": 816368,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Viola-II.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/viola-2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "0038c3071df9d6c89880b9dbc8f74da00e97993ba29abf77268fe799e0367996",
+       "originalSha256": "5b24c0e6e627c210009b46c56bcc7009425dfb7d548cf0f63743eb317d5549c8",
+       "pages": 10,
+       "bytes": 1373826,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/mendelssohn-string-quintet-1/Mendelssohn_String-Quintet-No1-Op18_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No1-Op18_Cello.pdf",
+       "filename": "Mendelssohn_String-Quintet-No1-Op18_Cello.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "28ff3e2fc7844f9bd6de16ddb8bfdab45688bc0b3ce734e7bafb32c29bf83a7a",
+       "originalSha256": "4a4ea91682f7305c674717d6cf94a2a2f88d8a8254badff8ce071a13412c5215",
+       "pages": 10,
+       "bytes": 2088926
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-quintet-2",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽五重奏曲第2番 変ロ長調 Op.87",
+    "en": "String Quintet No. 2 in B-flat major, Op. 87"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "87"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.2, Op.87 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.2,_Op.87_(Mendelssohn,_Felix)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-10978",
+     "label": {
+      "ja": "Breitkopf & Härtel『メンデルスゾーン全集』の総譜",
+      "en": "Breitkopf & Härtel Mendelssohn Werke score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "10978",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/10978",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel『Mendelssohn Werke』, 1874（Dover の復刻）",
+       "IMSLP ファイル番号: #10978",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Score.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Score.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/score-p1.jpg",
+        "width": 600,
+        "height": 777
+       },
+       "sha256": "4e5a8fa8dcc5a118f1a19fab3863bc91e27dc7905a6180b16ca3cb4136a4ac0d",
+       "originalSha256": "79997f657c896a5246f899a77aabc3a14f8fc832ccbd0dc118a0adf0392ac4e0",
+       "pages": 29,
+       "bytes": 7601241
+      }
+     ]
+    },
+    {
+     "id": "imslp-75741",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜",
+      "en": "C.F. Peters parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "75741",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/75741",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.[1878]. Plate 6004a-d",
+       "IMSLP ファイル番号: #75741, #75742, #75743, #75744, #75745",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Violin1.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Violin1.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "56b556937b95d8785d07e30d2e18709ac404b2f282ac80db4936b98f921328fb",
+       "originalSha256": "f82eff60ae1e6bce160b924c96c8931360095352fe0ab0205fff8935ae606768",
+       "pages": 14,
+       "bytes": 1010208
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Violin2.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Violin2.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 781
+       },
+       "sha256": "0aaae60373dbfa6c07bf5e80d6bfaa4499e0445214bc8d1b2e504416ec879802",
+       "originalSha256": "cde723abe56d120c634b7ab1e5e4fde17df90ff49987f2441778385d1290ad73",
+       "pages": 10,
+       "bytes": 2778369
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Viola-I.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/viola-1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "0221cbd3eafab5d9feb62c56e443175d6c569879e1727b844812954abe5f76f5",
+       "originalSha256": "28da83cc8978c0c686f79cc82333904fe0710269b44ec60a2271f2fe86d9c3a1",
+       "pages": 9,
+       "bytes": 687986,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Viola-II.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/viola-2-p1.jpg",
+        "width": 600,
+        "height": 784
+       },
+       "sha256": "1582f841fa8f39c63f083f3af84f844ca0da2e25513271010a3dc8a1feea7c38",
+       "originalSha256": "d48349e369ab61922c3b8ce7a4f7ae64b2591973641a7a6491f7617b7d08a8d7",
+       "pages": 8,
+       "bytes": 1065167,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/mendelssohn-string-quintet-2/Mendelssohn_String-Quintet-No2-Op87_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_String-Quintet-No2-Op87_Cello.pdf",
+       "filename": "Mendelssohn_String-Quintet-No2-Op87_Cello.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-string-quintet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "ed44800374212237509f7950570bd563ef044fc7888e8b4ec69bfa90df9230d8",
+       "originalSha256": "0ff8c2422399041a5b0652a423aa993b32d962bfe37e81ce37182d7661e586ec",
+       "pages": 8,
+       "bytes": 577636
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-string-quintet-1",
+   "composerId": "brahms",
+   "title": {
+    "ja": "弦楽五重奏曲第1番 ヘ長調 Op.88",
+    "en": "String Quintet No. 1 in F major, Op. 88"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "88"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.1, Op.88 (Brahms, Johannes)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.1,_Op.88_(Brahms,_Johannes)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-499786",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "499786",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/499786",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1882. Plate 8315",
+       "視認性: スキャンの解像度が低め（約 95dpi）。拡大すると粗いが、音符・記号は読める",
+       "IMSLP ファイル番号: #499786, #499787, #499788, #499789, #499790",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/brahms-string-quintet-1/Brahms_String-Quintet-No1-Op88_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No1-Op88_Violin1.pdf",
+       "filename": "Brahms_String-Quintet-No1-Op88_Violin1.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-1/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "f42b50154f92676e21338961d2a7210c71b4a863de4adaa0fc64130fccc3640a",
+       "originalSha256": "911f8367581096155742a7b91fcbdf8662f9243993e6aa5f18f360ee35227b2b",
+       "pages": 11,
+       "bytes": 1570199
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/brahms-string-quintet-1/Brahms_String-Quintet-No1-Op88_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No1-Op88_Violin2.pdf",
+       "filename": "Brahms_String-Quintet-No1-Op88_Violin2.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-1/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "6ed81b96f09df8e6a7249c6ecceb2abce16fcc50d773a27ea1e0d2bff9fd7c22",
+       "originalSha256": "12f78c2111164846fd274aa80a81ec63a523059052b49c69a5bdd9b2ff59bbc8",
+       "pages": 11,
+       "bytes": 1435270
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/brahms-string-quintet-1/Brahms_String-Quintet-No1-Op88_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No1-Op88_Viola-I.pdf",
+       "filename": "Brahms_String-Quintet-No1-Op88_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-1/viola-1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "d2fb439d6cf4ffb85977fedf625fb37b17f7372050a5a0f0bae95db8b5805d3f",
+       "originalSha256": "b81256f62b6c33e7b81c2a867d8d3e8d3b162234cf9aef45f10b74a3dc3df1a3",
+       "pages": 11,
+       "bytes": 1402374,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/brahms-string-quintet-1/Brahms_String-Quintet-No1-Op88_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No1-Op88_Viola-II.pdf",
+       "filename": "Brahms_String-Quintet-No1-Op88_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-1/viola-2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "712dafe724dae9280c8f12a73c973f18010ff0f9001cca8aa53c9af16dc5b1d2",
+       "originalSha256": "db0e8b72113b0f7a3420eaece10a9ab94aed85542591c7c469ecacfbd2528bc3",
+       "pages": 10,
+       "bytes": 1285372,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-string-quintet-1/Brahms_String-Quintet-No1-Op88_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No1-Op88_Cello.pdf",
+       "filename": "Brahms_String-Quintet-No1-Op88_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-1/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "33899e849a12bd730f6b47b6482c38132eda785daec5fa4d0871a800466eda29",
+       "originalSha256": "7fd1508a68e61e7b66deda928e03f218a214146b2933284a6ff47dbc6c6d19b9",
+       "pages": 10,
+       "bytes": 1245131
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-string-quintet-2",
+   "composerId": "brahms",
+   "title": {
+    "ja": "弦楽五重奏曲第2番 ト長調 Op.111",
+    "en": "String Quintet No. 2 in G major, Op. 111"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "111"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.2, Op.111 (Brahms, Johannes)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.2,_Op.111_(Brahms,_Johannes)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-366762",
+     "label": {
+      "ja": "N. Simrock 版の総譜（初版）",
+      "en": "N. Simrock score (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "366762",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/366762",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1891. Plate 9509",
+       "IMSLP ファイル番号: #366762",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Score.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Score.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/score-p1.jpg",
+        "width": 600,
+        "height": 907
+       },
+       "sha256": "f2ea53f532467e6b001e843896692fb1ffd15f2cb3d1c5a75d2855f1b6cb1ab4",
+       "originalSha256": "b4408e8aa9969f3892c796364657a219246d7604d49c9c52f6de2e9fef50eaf3",
+       "pages": 54,
+       "bytes": 6355014
+      }
+     ]
+    },
+    {
+     "id": "imslp-499799",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "499799",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/499799",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1891. Plate 9509",
+       "視認性: スキャンの解像度が低め（約 95dpi）。拡大すると粗いが、音符・記号は読める",
+       "IMSLP ファイル番号: #499799, #499800, #499801, #499802, #499803",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Violin1.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Violin1.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "3198d4b44f085361e7d41b5c951f3dd2d4561b1f25da04381dd61785792b115b",
+       "originalSha256": "1d56e0f8576a67228b626358a884fa9934a86f2dc2e62fee07ee02f90ef98a5b",
+       "pages": 10,
+       "bytes": 1414209
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Violin2.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Violin2.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "07cab7546230b436be4a0c9c55c7f6b71d6a4f2f494ca3c1f12e9b338c013313",
+       "originalSha256": "6784b14170f4d839aad076b01be9ee35de82c758fdf782343a0ddd26684616b9",
+       "pages": 10,
+       "bytes": 1346352
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Viola-I.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/viola-1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "bf1d3af4832399b28c57bb19f10256a92216092d72d04d7ea25bdd95f8287040",
+       "originalSha256": "c0f987bc313086220368acf525d88913eac3c88ac2107f851854faa97379d0fc",
+       "pages": 11,
+       "bytes": 1447213,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Viola-II.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/viola-2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "770f523abeaae8e8865214365284e2cf328d7e7d075a8110a2df1488165c8ecf",
+       "originalSha256": "8d53f745b5f812a72160ec85ab6e39800c229906572d5571e790f1c24909fda3",
+       "pages": 10,
+       "bytes": 1291023,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-string-quintet-2/Brahms_String-Quintet-No2-Op111_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_String-Quintet-No2-Op111_Cello.pdf",
+       "filename": "Brahms_String-Quintet-No2-Op111_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-string-quintet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "108fdaf0dc160e73eded770410261a3186443c4a398cf46d0e58de0ed3969b42",
+       "originalSha256": "fead754eba3570c59c8e0d08b9993fde81bdd14ce063fe1b3547ecee8f2a9c30",
+       "pages": 10,
+       "bytes": 1216037
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quintet-2",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽五重奏曲第2番 ト長調 Op.77（コントラバス入り）",
+    "en": "String Quintet No. 2 in G major, Op. 77 (with double bass)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "77"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.2, Op.77 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.2,_Op.77_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-998757",
+     "label": {
+      "ja": "N. Simrock 版の総譜（初版）",
+      "en": "N. Simrock score (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "998757",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/998757",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1888. Plate 8929",
+       "IMSLP ファイル番号: #998757",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Score.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Score.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/score-p1.jpg",
+        "width": 600,
+        "height": 918
+       },
+       "sha256": "b49f697a7b67374ca2b6b8882983c66925e92a2d3e883035a8d57d6ba0972c20",
+       "originalSha256": "86ffd79e3d5cfd055e244bea5a51ddc35b0523d08b9db7e9be8399edf5fc7704",
+       "pages": 54,
+       "bytes": 5188025
+      }
+     ]
+    },
+    {
+     "id": "imslp-615609",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "615609",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/615609",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1888. Plate 8930",
+       "IMSLP ファイル番号: #615609, #615610, #615611, #615612, #615613",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Violin1.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/violin1-p1.jpg",
+        "width": 600,
+        "height": 750
+       },
+       "sha256": "1735f73ae84c5e498478d0fd86eea6971ffbedb5431cde6baaa288ddf8eb0bd7",
+       "originalSha256": "6a038d89c3911d111e5e283c73155b385c2264a0a505374f98b35d3e077feac3",
+       "pages": 13,
+       "bytes": 488019
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Violin2.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/violin2-p1.jpg",
+        "width": 600,
+        "height": 807
+       },
+       "sha256": "d27f76c75f46f2a18e16420797b6a522ffdcd9a7788fdbea04a76af7e0eaafb0",
+       "originalSha256": "107a75160d371d6ee3abd4bd1675d677ccdbc5f6e12e84e715574158d020c946",
+       "pages": 11,
+       "bytes": 381338
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Viola.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Viola.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/viola-p1.jpg",
+        "width": 600,
+        "height": 818
+       },
+       "sha256": "1bcb0e2eeaabd4e84fbc5c8e4c0c70053c59b5cfc98e4130e1acc613ef6ca25e",
+       "originalSha256": "66f6988df3ef86e0f87bd7fe13b95d071476e2ac6ace6a57e7d721875c7c696f",
+       "pages": 11,
+       "bytes": 358020
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Cello.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/cello-p1.jpg",
+        "width": 600,
+        "height": 803
+       },
+       "sha256": "d8d92929966cef9e2e2cff7617ab0976c2046d12db06561598ff79be0c557d55",
+       "originalSha256": "b00e2bed56cf078d0daee6ccd36c5c89dca16ec5a5a815ad5127691f53fac688",
+       "pages": 11,
+       "bytes": 392072
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/dvorak-string-quintet-2/Dvorak_String-Quintet-No2-Op77_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No2-Op77_Bass.pdf",
+       "filename": "Dvorak_String-Quintet-No2-Op77_Bass.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-2/bass-p1.jpg",
+        "width": 600,
+        "height": 812
+       },
+       "sha256": "0872fcc7376a0288f77defa08822866963a47dd32b24d28219dcc4890e40ad45",
+       "originalSha256": "d183fbf9428f4edd89ac804782596b2f472e001ffb7aef462dfbee72d8eccd20",
+       "pages": 11,
+       "bytes": 305842
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-string-quintet-3",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "弦楽五重奏曲第3番 変ホ長調 Op.97",
+    "en": "String Quintet No. 3 in E-flat major, Op. 97"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "97"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet No.3, Op.97 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/String_Quintet_No.3,_Op.97_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-240099",
+     "label": {
+      "ja": "N. Simrock 版の総譜",
+      "en": "N. Simrock score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "240099",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/240099",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1894（初版の再刷）. Plate 10135",
+       "IMSLP ファイル番号: #240099",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Score.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Score.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/score-p1.jpg",
+        "width": 600,
+        "height": 883
+       },
+       "sha256": "13f32f8180c1814d80c0c848ec0c506fdd3f43af83fdc06c330b42d262f63070",
+       "originalSha256": "7f43251afa86c7bfa4bc69ec8e2f7533bcc4bf12c73a4f8c7e1c6780a990e2f5",
+       "pages": 70,
+       "bytes": 3178526
+      }
+     ]
+    },
+    {
+     "id": "imslp-252484",
+     "label": {
+      "ja": "N. Simrock 版のパート譜",
+      "en": "N. Simrock parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "252484",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/252484",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1894（初版の再刷）. Plate 10136",
+       "IMSLP ファイル番号: #252484, #252485, #252486, #252487, #252488",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Violin1.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Violin1.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/violin1-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "c3a2749441fb3eff5a3c567516be36ab4b9bd6673dc7b8e0c4f26239b5b1fe52",
+       "originalSha256": "5c8656e3d2d3818302da9b9e30ed53316b96abf860593872d3fb1c751494d13a",
+       "pages": 14,
+       "bytes": 1064015
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Violin2.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Violin2.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/violin2-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "be729369bac7dd89222f60987f651a3d7495bd75a56a567032d428f4e9cbd019",
+       "originalSha256": "0f80700d5c99652bb3b0cdbb7462017dcdaaf13b516a87676c8dd5b63d629396",
+       "pages": 12,
+       "bytes": 994035
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Viola-I.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/viola-1-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "4c0829934f48572d90f01adb304e8aa45013a028328e09098145ee8739c0f14f",
+       "originalSha256": "329da743914754fbac66d41e7148aeaea1b382370aaf0e89ec2d2aab91a6dd36",
+       "pages": 12,
+       "bytes": 1011519,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Viola-II.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/viola-2-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "cd49bd88c01371e89487ff6c7e7e67154cc4e692c165a89f2f77825cef5e77d6",
+       "originalSha256": "c7cb91ccffc16dd080b8f760122ec3cfd23b40de516299009dea9186151510d0",
+       "pages": 12,
+       "bytes": 903951,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/dvorak-string-quintet-3/Dvorak_String-Quintet-No3-Op97_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Dvorak_String-Quintet-No3-Op97_Cello.pdf",
+       "filename": "Dvorak_String-Quintet-No3-Op97_Cello.pdf",
+       "preview": {
+        "file": "/scores/dvorak-string-quintet-3/cello-p1.jpg",
+        "width": 475,
+        "height": 600
+       },
+       "sha256": "5ee1ccc8afab1d5222d3d488de89ef8ecfc47213c3749c728badad2cd4b794ec",
+       "originalSha256": "356e78b9f51b8b59fdfb89773f7b67a7f2c79cd53393474a005d797e216116c7",
+       "pages": 12,
+       "bytes": 1321775
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bruckner-string-quintet",
+   "composerId": "bruckner",
+   "title": {
+    "ja": "弦楽五重奏曲 ヘ長調 WAB 112",
+    "en": "String Quintet in F major, WAB 112"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "WAB 112"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet, WAB 112 (Bruckner, Anton)",
+     "url": "https://imslp.org/wiki/String_Quintet,_WAB_112_(Bruckner,_Anton)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-433622",
+     "label": {
+      "ja": "A.J. Gutmann 版の総譜（初版）",
+      "en": "A.J. Gutmann score (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "433622",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/433622",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Wien: A.J. Gutmann, n.d.[1884]. A.J.G. 500",
+       "IMSLP ファイル番号: #433622",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Score.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Score.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/score-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "34af2a447db7d6096c3004ae0829c18b33e11aa6feadb391b08018d2e59eda47",
+       "originalSha256": "ebddaacb241045c30b727c73429a4d99b8bd705a979090e190a534a16e196c1c",
+       "pages": 63,
+       "bytes": 11852694
+      }
+     ]
+    },
+    {
+     "id": "imslp-171629",
+     "label": {
+      "ja": "A.J. Gutmann 版のパート譜（Universal Edition の刷り）",
+      "en": "A.J. Gutmann parts (Universal Edition printing)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "171629",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/171629",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Wien: A.J. Gutmann, n.d.[1884]. Plate 501b（Universal Edition の刷り）",
+       "IMSLP ファイル番号: #171629, #171630, #171631, #171632, #171633",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Violin1.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Violin1.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/violin1-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "3eda60e2625cd162e89e42e9b0a5e52d95a268ae2917cbabc7d137e8a838512a",
+       "originalSha256": "6ec7053e721a680d787574f19834ccd2bce5de7ce465157d70a5110b4eca58eb",
+       "pages": 18,
+       "bytes": 1229313
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Violin2.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Violin2.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/violin2-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "78bfda3bbf2ff3430669f5faacc8bdb7bd5e55d1fb34a3ad0c1e9408a279636f",
+       "originalSha256": "012ae849847e73e1c2c215d4bc88c43f7ff9ceb915fef669b00c7ec421575507",
+       "pages": 11,
+       "bytes": 966661
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Viola-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Viola-I.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Viola-I.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/viola-1-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "ba1d8f46f369078b9c94680cce509cc668d61fd72670814c7e7e3c31cda87350",
+       "originalSha256": "3ba19fdba831b47c8995826c2c41c83d5d058a12d95a09b9f88acf907a0fde68",
+       "pages": 10,
+       "bytes": 879443,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Viola-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Viola-II.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Viola-II.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/viola-2-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "0b96810a80adecb33380ee6a517a5345f8bd9d489d3e6bb653f956ecd3620b52",
+       "originalSha256": "29e39c8212a049f352e89a8c44067fd6d0f3968ec0654f9e12ba42d330b73094",
+       "pages": 9,
+       "bytes": 764282,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/bruckner-string-quintet/Bruckner_String-Quintet-WAB-112-WAB-112_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bruckner_String-Quintet-WAB-112-WAB-112_Cello.pdf",
+       "filename": "Bruckner_String-Quintet-WAB-112-WAB-112_Cello.pdf",
+       "preview": {
+        "file": "/scores/bruckner-string-quintet/cello-p1.jpg",
+        "width": 600,
+        "height": 847
+       },
+       "sha256": "919b63ea19f703e1e6d75a740cae7989dc43322aafe6a42cdb987ea25d44a509",
+       "originalSha256": "548a27c3664666fa92253bdd93666c92d7db43eb869434a34ae8e6809088afe7",
+       "pages": 9,
+       "bytes": 688874
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glazunov-string-quintet",
+   "composerId": "glazunov",
+   "title": {
+    "ja": "弦楽五重奏曲 イ長調 Op.39",
+    "en": "String Quintet in A major, Op. 39"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "39"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet, Op.39 (Glazunov, Aleksandr)",
+     "url": "https://imslp.org/wiki/String_Quintet,_Op.39_(Glazunov,_Alexander)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-237075",
+     "label": {
+      "ja": "M.P. Belaieff 版の総譜",
+      "en": "M.P. Belaieff score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "237075",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/237075",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, 1895. Plate 1065",
+       "IMSLP ファイル番号: #237075",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Score.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Score.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/score-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "1a695f48093b42cc450b7b92cb69a83d63ab0595de717bf0e705d50524f19706",
+       "originalSha256": "94392eba394a00a7b9eeef396df7cf40b84a64277adcf3b380593bc9c2d79ded",
+       "pages": 60,
+       "bytes": 4054368
+      }
+     ]
+    },
+    {
+     "id": "imslp-255093",
+     "label": {
+      "ja": "M.P. Belaieff 版のパート譜（初版）",
+      "en": "M.P. Belaieff parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "255093",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/255093",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: M.P. Belaieff, 1893. Plate 737",
+       "視認性: 第2チェロは自動判定でコントラスト不足と出たが、目視で読めることを確認",
+       "IMSLP ファイル番号: #255093, #255094, #255095, #255096, #255097",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Violin1.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Violin1.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/violin1-p1.jpg",
+        "width": 600,
+        "height": 874
+       },
+       "sha256": "41a13e188856455a3bc6bc0741ad221b0ceefe2b20000b21bf31fe7d5380159f",
+       "originalSha256": "9317c48dc2e8e35a4bd6c06a65f809a6da89a6b76d4a0fc892f769f01d39fd62",
+       "pages": 17,
+       "bytes": 1469859
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Violin2.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Violin2.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/violin2-p1.jpg",
+        "width": 600,
+        "height": 874
+       },
+       "sha256": "12948409ba2ea03497514dd7c6c52ec595f06e44e826ac6a5caadb9e95e026af",
+       "originalSha256": "b2c5bbf3cc7a986146a41754e9c260c10a03094f0f953a29fcada875db2c1b47",
+       "pages": 12,
+       "bytes": 1158895
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Viola.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Viola.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/viola-p1.jpg",
+        "width": 600,
+        "height": 874
+       },
+       "sha256": "da285994e903ee8b94c2f3c2b3ecf7c954f60ded5f20d0f95776df42c811b14f",
+       "originalSha256": "999e692ca43d90569f02ebe2572cc50e83d30d8882fae751a26708ba150e532a",
+       "pages": 13,
+       "bytes": 1126159
+      },
+      {
+       "id": "cello-1",
+       "part": "cello",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Cello-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Cello-I.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Cello-I.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/cello-1-p1.jpg",
+        "width": 600,
+        "height": 874
+       },
+       "sha256": "cc74acc29de4f8a04b4db5dec37ac23debd49c4d3b411dcc9a5d028b6eb7d91e",
+       "originalSha256": "e5a40ead9692ab0f8ff1ac014c654e0a6aed6a972f8bbdb33311078d7052f8a3",
+       "pages": 12,
+       "bytes": 1126060,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "cello-2",
+       "part": "cello",
+       "file": "/scores/glazunov-string-quintet/Glazunov_String-Quintet-Op39_Cello-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Glazunov_String-Quintet-Op39_Cello-II.pdf",
+       "filename": "Glazunov_String-Quintet-Op39_Cello-II.pdf",
+       "preview": {
+        "file": "/scores/glazunov-string-quintet/cello-2-p1.jpg",
+        "width": 600,
+        "height": 874
+       },
+       "sha256": "0b0d28d601ae305c2a1bb019144ea4f15e73edb0ce606b8ab6a0f04412d6488f",
+       "originalSha256": "fce5d4f79032799c93ca92be2924dcade7302c14b6153b7edd957c009eac67ec",
+       "pages": 11,
+       "bytes": 956902,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-string-quintet",
+   "composerId": "schubert",
+   "title": {
+    "ja": "弦楽五重奏曲 ハ長調 D.956",
+    "en": "String Quintet in C major, D. 956"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "956"
+    },
+    {
+     "type": "op",
+     "value": "163"
+    }
+   ],
+   "scoring": "string-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-08",
+   "updatedAt": "2026-12-08",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Quintet, D.956 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/String_Quintet,_D.956_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-885759",
+     "label": {
+      "ja": "Breitkopf & Härtel『シューベルト全集』の総譜とパート譜",
+      "en": "Breitkopf & Härtel Schubert Werke score and parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "885759",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/885759",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel『Franz Schubert's Werke』Serie IV, 1890（Mandyczewski 校訂）. Plate F.S. 22",
+       "IMSLP ファイル番号: #885759, #885760, #885761, #885762, #885763, #885764",
+       "管理人が IMSLP からブラウザで取得（2026-12-08）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Score.pdf",
+       "filename": "Schubert_String-Quintet-D956_Score.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/score-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "5bcfbd621519ca0bc8b257e7f3470c5f31bcbd63509143c0a11e6cd78d3e4a3e",
+       "originalSha256": "5be1e7f229c66f9c5157698b3f8edc941ccc420a72debb22db27c5f6305023da",
+       "pages": 48,
+       "bytes": 6727136
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Violin1.pdf",
+       "filename": "Schubert_String-Quintet-D956_Violin1.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/violin1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "d1d09c5e5d24d590a8ff6bd09bc84e13b94d78ed0829392cfe6477ca27415477",
+       "originalSha256": "6209c150755d1f62240ddf2ec4982ebdfbeacedc4b420b3b9727c35ad666e3d0",
+       "pages": 17,
+       "bytes": 1874279
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Violin2.pdf",
+       "filename": "Schubert_String-Quintet-D956_Violin2.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/violin2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "f23ad65f1a9eb6af80f56b601bf22ebef9b7f3c20d79bab94f135c009a9e61a5",
+       "originalSha256": "503c335e905eaa90076bf759ac223600fd88c00c599cd5e176df46e494b9d63d",
+       "pages": 13,
+       "bytes": 1613750
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Viola.pdf",
+       "filename": "Schubert_String-Quintet-D956_Viola.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/viola-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "281d0686cdd1225b4081c004408974033ee9d66bb883aad5d9516547299f7e39",
+       "originalSha256": "19342aeb51158c45e109f32eaf62184a51ecf6b83944bcfc9cd794ee1f7a085a",
+       "pages": 12,
+       "bytes": 1554613
+      },
+      {
+       "id": "cello-1",
+       "part": "cello",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Cello-I.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Cello-I.pdf",
+       "filename": "Schubert_String-Quintet-D956_Cello-I.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/cello-1-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "794967d8cadc483a67f1e59c9a00b7158946623d60973c3740c9792c4481e2ce",
+       "originalSha256": "5174bcaf4f833b1b4aad1a387212397efb4ae2609e341640e9af6bfb3395613f",
+       "pages": 12,
+       "bytes": 1462308,
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "cello-2",
+       "part": "cello",
+       "file": "/scores/schubert-string-quintet/Schubert_String-Quintet-D956_Cello-II.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_String-Quintet-D956_Cello-II.pdf",
+       "filename": "Schubert_String-Quintet-D956_Cello-II.pdf",
+       "preview": {
+        "file": "/scores/schubert-string-quintet/cello-2-p1.jpg",
+        "width": 600,
+        "height": 849
+       },
+       "sha256": "b25c76f661cd213b88dd560198f10ebe68c6d37b078b3362a4b8f1c3ae168933",
+       "originalSha256": "506b498096343ce2e0e2bd4d1441fbd37e1c9da04a9b506e91385d9a388d38d4",
+       "pages": 13,
+       "bytes": 1422358,
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
       }
      ]
     }
