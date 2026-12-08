@@ -80,3 +80,10 @@ These are decorative, not semantic indicators. Keep out of text and controls; av
 - `seasonal/late-autumn-paper-grain.svg` — October–November; 960×540 viewBox, 505 ASCII bytes. Sparse lower-left paper-grain lines and small angular shapes, not another copper arc or leaf cluster.
 
 All are static SVGs, no script, animation, external asset, instrument or bow. For decoration use an empty alt attribute and `aria-hidden="true"`, set `pointer-events:none`, position behind content, and use **one overlay at a time**. Verify 320px crop and actual text contrast before production use. These additions are stored only on the asset branch; they are not loaded by the website and have not been merged to main.
+
+## 2026-12-08 winter variations (December–February)
+
+- `seasonal/early-winter-quiet-arches.svg` — December–January, 960×540 viewBox, 554 UTF-8 bytes. Three fine navy architectural arches in the upper-right with subtle gold baseline strokes in the lower-left. Suitable for restrained winter hero backgrounds; not a substitute for the existing December starlight overlay.
+- `seasonal/deep-winter-stillness.svg` — January–February, 960×540 viewBox, 560 UTF-8 bytes. Soft navy lower-left winter haze and two still horizontal contours with one tiny gold geometric snowflake at upper-right. Distinct from January's frost geometry and February's warm halo.
+
+Both are static, scalable, decorative-only SVGs with no scripts, external assets, fonts, animation, string instruments, or bows. Use at most one overlay per section behind content; provide `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Verify text contrast and cropping at 320px before adoption. These are proposals on the asset branch only; no production import, main merge, or deployment.
