@@ -25,6 +25,8 @@ CAT = ROOT / "frontend/src/data/scores/catalog.json"
 COMP = ROOT / "frontend/src/data/scores/composers.json"
 OUT_MD = ROOT / "docs/score-acquisition/rights-triage.md"
 OUT_JSON = ROOT / "docs/score-acquisition/rights-triage.json"
+# 広告を出さない作品（「要確認（優先）」の版がある作品。2026-12-09 AdSense の審査対策。公開・非公開とは別）
+AD_EXCLUDED = ROOT / "frontend/src/data/scores/adExcludedWorks.json"
 THIS_YEAR = date.today().year
 
 MODERN = re.compile(r"lilypond|musescore|finale|sibelius|dorico|free-scores|8notes|musopen|noteflight", re.I)
@@ -83,6 +85,11 @@ def main() -> None:
     rows.sort(key=lambda r: (order[r["level"]], r["composer"], r["title"]))
     counts = Counter(r["level"] for r in rows)
     OUT_JSON.write_text(json.dumps({"generated": str(date.today()), "counts": counts, "rows": rows}, ensure_ascii=False, indent=1) + "\n")
+    AD_EXCLUDED.write_text(json.dumps({
+        "_note": "広告（AdSense）を出さない作品。権利の一次仕分け（docs/score-acquisition/rights-triage.json）で「要確認（優先）」の版がある作品。公開・非公開とは別（rights.status は変えない）。tools/score-acquisition/rights_triage.py で再作成",
+        "generated": str(date.today()),
+        "works": sorted({r["work"] for r in rows if r["level"] == "要確認（優先）"}),
+    }, ensure_ascii=False, indent=1))
     lines = [
         "# 楽譜の権利確認の一次仕分け",
         "",

@@ -1,4 +1,5 @@
 import type { AffiliateLink } from "@/data/scores/types";
+import { autoAdsOn, manualAdsOn, parseAdSenseEnv, type AdSenseMode } from "@/lib/adsense";
 
 // 広告・アフィリエイト枠の設定。提携先が決まったらここだけを書き換える（コンポーネントは触らない）。
 // CLAUDE.md「広告・アフィリエイト」: 「PR」と明示し、ダウンロード・送信・ナビの操作ボタンの隣に置かない。
@@ -35,12 +36,22 @@ export const adPlacements: Record<AdPlacement, AdConfig> = {
 // - ダウンロードを広告の閲覧条件にしない・独自ポップアップ・強制表示・自動クリック・表示回数の水増しをしない
 // - 全画面（ビネット）広告・アンカー広告・自動広告は Google 側（AdSense の管理画面）の設定。初期値はすべて OFF
 // - client / slot が未設定の間は広告コードを読み込まない。本番の一般利用者にはダミー広告を出さない（プレビュー時だけ枠の位置を表示）
-// TODO: AdSense の審査に通ったら client（ca-pub-…）と slot（広告ユニット ID）を設定し、enabled を true にする（運営者の承認が必要）
+// 2026-12-09: ID・広告ユニット ID・有効化はビルド時の環境変数で設定する（lib/adsense.ts。リポジトリに ID を書かない）。
+// 審査前は NEXT_PUBLIC_ADSENSE_CLIENT だけを設定する（サイトの確認用の meta と ads.txt。広告は出ない）。
+// 審査に通ったら NEXT_PUBLIC_ADSENSE_MODE と NEXT_PUBLIC_ADSENSE_SLOTS を設定する（運営者の承認が必要。手順: docs/ads/ADSENSE_PLAN.md §4）
+// 注: NEXT_PUBLIC_* はビルド時に置き換わるため process.env.XXX と直接書く
+export const adsenseEnv = parseAdSenseEnv({
+  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
+  mode: process.env.NEXT_PUBLIC_ADSENSE_MODE,
+  slots: process.env.NEXT_PUBLIC_ADSENSE_SLOTS,
+});
 
+export type { AdSenseMode };
 export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list" | "tools-tuner-bottom" | "tools-list-bottom" | "scores-search-bottom";
 
 export type AdSenseConfig = {
-  enabled: boolean;
+  enabled: boolean; // 手動の広告枠を配信するか（mode が manual か both）
+  mode: AdSenseMode;
   client: string; // ca-pub-0000000000000000
   units: Record<AdSenseUnitId, { slot: string; enabled: boolean }>;
   // 表示するページの種類（楽譜詳細だけ。フォーム・法務・管理画面には置かない）
@@ -53,27 +64,30 @@ export type AdSenseConfig = {
 };
 
 export const adsenseConfig: AdSenseConfig = {
-  enabled: false,
-  client: "",
+  enabled: manualAdsOn(adsenseEnv),
+  mode: adsenseEnv.mode,
+  client: adsenseEnv.client ?? "",
   units: {
-    "work-after-downloads": { slot: "", enabled: true },
+    "work-after-downloads": { slot: adsenseEnv.slots["work-after-downloads"] ?? "", enabled: true },
     // 運営者の決定（2026-11-28）: 作曲家・カテゴリのページにも 1 枠ずつ
-    "composer-after-works": { slot: "", enabled: true },
-    "category-before-list": { slot: "", enabled: true },
+    "composer-after-works": { slot: adsenseEnv.slots["composer-after-works"] ?? "", enabled: true },
+    "category-before-list": { slot: adsenseEnv.slots["category-before-list"] ?? "", enabled: true },
     // 2026-12-05 運営者の指示: 講師を探すの検索結果に、講師 3 人ごとに 1 枠（最後の講師の後には置かない）。
     // 講師ディレクトリは無料のまま。広告は講師の並び順・掲載に影響させない（CLAUDE.md 講師ディレクトリ）
-    "teachers-in-list": { slot: "", enabled: true },
+    "teachers-in-list": { slot: adsenseEnv.slots["teachers-in-list"] ?? "", enabled: true },
     // チューナー／メトロノーム下部。操作から離れた位置に置く。
-    "tools-tuner-bottom": { slot: "", enabled: true },
+    "tools-tuner-bottom": { slot: adsenseEnv.slots["tools-tuner-bottom"] ?? "", enabled: true },
     // 2026-12-08 運営者の指示: 共有された楽譜リスト（リンクから開いたページ）の最下部に 1 枠。ダウンロードのボタンから離して置く
-    "tools-list-bottom": { slot: "", enabled: true },
+    "tools-list-bottom": { slot: adsenseEnv.slots["tools-list-bottom"] ?? "", enabled: true },
     // 2026-12-09 運営者の指示: 楽譜を探すページ（検索）にも 1 枠。結果・ページ送りの下の一覧（おすすめ・作曲家など）より後の最下部に置き、
     // 検索・ページ送りのボタンの隣にしない。講師を探すの枠（teachers-in-list）と合わせ、検索ページはどちらも広告あり
-    "scores-search-bottom": { slot: "", enabled: true },
+    "scores-search-bottom": { slot: adsenseEnv.slots["scores-search-bottom"] ?? "", enabled: true },
   },
   pages: { work: true, composer: true, category: true, teachers: true, tools: true, search: true },
-  googleManaged: { autoAds: false, vignette: false, anchor: false },
-  autoAdsExcludedPaths: ["/apply/", "/contact/", "/teachers/register/", "/performance/", "/legal/", "/admin/"],
+  googleManaged: { autoAds: autoAdsOn(adsenseEnv), vignette: false, anchor: false },
+  // 自動広告を出さないページ（CLAUDE.md: 登録・問い合わせ・決済・法務・管理画面・依頼フォーム）。
+  // サイト側でも広告コードを読み込まない（components/ads/AdSenseLoader）。AdSense の管理画面の「ページの除外」にも同じものを登録する
+  autoAdsExcludedPaths: ["/apply/", "/contact/", "/teachers/register/", "/teachers/profile/", "/performance/", "/lessons/", "/recording/", "/bowing/", "/business/", "/legal/", "/admin/"],
 };
 
 /** 広告ユニットが配信できる状態か（client・slot がそろい、有効になっている） */

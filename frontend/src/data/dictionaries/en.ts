@@ -567,7 +567,7 @@ export const en: Dictionary = {
           paragraphs: ["Information about you is sent to the following companies when you use the Site."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): pages viewed, identifiers such as cookies, IP address and device information — for analytics and for serving and measuring ads",
-            "GitHub, Inc. (delivery of score PDFs): IP address and browser information when you download a PDF — to deliver the file",
+            "Cloudflare, Inc. (delivery of the Site and score PDFs): IP address and browser information when you view pages or download files — to deliver the Site and files and to prevent unauthorised access",
             "Supabase, Inc. (form submissions, attachment storage and payment records): information you enter in our forms, attached files and payment records — to receive and manage inquiries, requests and teacher applications",
             "Stripe, Inc. (credit card payments, once introduced): payment amount and currency, your name and email address, and card details (received directly by Stripe) — to process payments and prevent fraud",
             "Amazon.com, Inc. and its affiliates: information on Amazon’s site if you click a product link — to measure referral fees",
@@ -583,7 +583,7 @@ export const en: Dictionary = {
         },
         {
           heading: "9. Visitors from the EEA, the UK and Switzerland",
-          paragraphs: ["A consent notice for the use of cookies (a consent management tool) for visitors from these regions is being prepared. Once it is in place, you will be able to use the Site without consenting; in that case you may see non-personalised ads."],
+          paragraphs: ["For visitors from these regions, Google Analytics and advertising cookies are not used until consent is given (Google Consent Mode).", "When ad serving begins, we will ask for your consent to cookies through a Google-certified consent management tool (Google’s Privacy & messaging). You can use the Site without consenting; in that case you may see non-personalised or limited ads. You can change or withdraw your consent at any time from the same notice."],
         },
         {
           heading: "10. Access, correction and deletion",
@@ -594,7 +594,7 @@ export const en: Dictionary = {
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

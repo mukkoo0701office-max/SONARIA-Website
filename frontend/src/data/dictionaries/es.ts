@@ -565,7 +565,7 @@ export const es: Dictionary = {
           paragraphs: ["Cuando usas el Sitio, se envía información sobre ti a las siguientes empresas."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): páginas vistas, identificadores como las cookies, dirección IP e información del dispositivo, para la analítica y para mostrar y medir anuncios",
-            "GitHub, Inc. (entrega de partituras en PDF): dirección IP e información del navegador al descargar un PDF, para entregar el archivo",
+            "Cloudflare, Inc. (entrega del Sitio y de las partituras en PDF): dirección IP e información del navegador al ver páginas o descargar archivos, para entregar el Sitio y los archivos y evitar accesos no autorizados",
             "Supabase, Inc. (envío de formularios, almacenamiento de adjuntos y registro de pagos): la información que introduces en nuestros formularios, los archivos adjuntos y los registros de pago, para recibir y gestionar consultas, solicitudes y solicitudes de profesores",
             "Stripe, Inc. (pago con tarjeta, una vez implantado): importe y moneda del pago, nombre y correo electrónico, y datos de la tarjeta (recibidos directamente por Stripe), para procesar los pagos y prevenir el fraude",
             "Amazon.com, Inc. y sus filiales: información en el sitio de Amazon si haces clic en un enlace de producto, para medir las comisiones por recomendación",
@@ -581,7 +581,7 @@ export const es: Dictionary = {
         },
         {
           heading: "9. Visitantes del EEE, el Reino Unido y Suiza",
-          paragraphs: ["Estamos preparando un aviso de consentimiento para el uso de cookies (una herramienta de gestión del consentimiento) para los visitantes de estas regiones. Una vez implantado, podrás usar el Sitio sin dar tu consentimiento; en ese caso es posible que veas anuncios no personalizados."],
+          paragraphs: ["Para los visitantes de estas regiones, las cookies de Google Analytics y de publicidad no se usan hasta que se otorga el consentimiento (modo de consentimiento de Google).", "Cuando empiece la publicación de anuncios, solicitaremos su consentimiento para las cookies mediante una herramienta de gestión del consentimiento certificada por Google («Privacidad y mensajes» de Google). Puede usar el Sitio sin dar su consentimiento; en ese caso pueden mostrarse anuncios no personalizados o limitados. Puede cambiar o retirar su consentimiento en cualquier momento desde el mismo aviso."],
         },
         {
           heading: "10. Acceso, rectificación y supresión",
@@ -592,7 +592,7 @@ export const es: Dictionary = {
           paragraphs: ["Podemos actualizar esta política cuando sea necesario. Los cambios entran en vigor en el momento de su publicación en esta página."],
         },
       ],
-      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés.",
+      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

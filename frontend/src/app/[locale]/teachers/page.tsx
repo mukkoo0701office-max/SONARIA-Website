@@ -4,6 +4,7 @@ import PageHero from "@/components/layout/PageHero";
 import { homeCardPhotos } from "@/data/images";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { publishedTeachers } from "@/data/teachers";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -11,7 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).teachers;
-  return { title: t.pageTitle, description: t.lead };
+  // 2026-12-09 審査対策: 掲載中の講師がいない間は、検索エンジンに載せない（中身の無い一覧ページを作らない）。講師を掲載したら自動で外れる
+  return { title: t.pageTitle, description: t.lead, ...(publishedTeachers.length === 0 ? { robots: { index: false, follow: true } } : {}) };
 }
 
 // 講師検索。本番では公開済みの講師だけ、プレビューでは表示確認用のデモデータも表示する（src/data/teachers.ts）

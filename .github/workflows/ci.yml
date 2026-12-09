@@ -89,6 +89,9 @@ jobs:
           # 文字列は JS の部品内にあるため、実際に出力された HTML だけを調べる
           if grep -rq --include="*.html" "pagead2.googlesyndication.com" out/; then echo "AdSense script must not load before it is connected"; exit 1; fi
           if grep -rq --include="*.html" "data-ad-slot-preview" out/; then echo "AdSense preview slot leaked into production build"; exit 1; fi
+          # ID が無いビルドでは ads.txt もサイトの確認の meta も出さない（架空の行を公開しない）
+          test ! -e out/ads.txt || { echo "ads.txt must not exist without a publisher ID"; exit 1; }
+          if grep -q 'google-adsense-account' out/ja/index.html; then echo "adsense meta must not exist without a publisher ID"; exit 1; fi
 
       # 翻訳の状態（原文が更新された翻訳を検出。公開中の翻訳が古ければ失敗）
       - name: Translation status
@@ -133,10 +136,16 @@ jobs:
           grep -q 'name="robots" content="noindex' out/admin/index.html || { echo "admin must be noindex"; exit 1; }
           grep -q "Disallow: /admin/" out/robots.txt || { echo "robots.txt must hide /admin/"; exit 1; }
           if grep -rq "デモ講師" out/; then echo "demo teacher data leaked into launch build"; exit 1; fi
+          # AdSense（検査用の ID。公開しない）: ID だけ設定したときは、サイトの確認（meta・ads.txt）だけ出て、広告コードは読み込まない
+          grep -q '<meta name="google-adsense-account" content="ca-pub-0000000000000000"' out/ja/index.html || { echo "adsense verification meta missing"; exit 1; }
+          grep -qx "google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0" out/ads.txt || { echo "ads.txt missing or malformed"; exit 1; }
+          if grep -rq --include="*.html" "pagead2.googlesyndication.com" out/; then echo "AdSense code must not load while mode is off"; exit 1; fi
+          if grep -q 'name="google-adsense-account"' out/admin/index.html; then echo "admin must not carry adsense meta"; exit 1; fi
         env:
           NEXT_PUBLIC_INDEXABLE: "1"
           NEXT_PUBLIC_SITE_URL: https://example.invalid
           SONARIA_ADMIN: "1"
+          NEXT_PUBLIC_ADSENSE_CLIENT: ca-pub-0000000000000000
 
       - name: Upload lockfile
         if: always() && hashFiles('frontend/package-lock.json') != ''

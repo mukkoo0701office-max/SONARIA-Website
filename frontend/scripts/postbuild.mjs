@@ -9,6 +9,7 @@ import { buildHtaccess } from "./htaccess.mjs";
 import { buildHeaders, buildRedirects } from "./cloudflare.mjs";
 import { buildTemplates } from "../../templates/build.mjs";
 import { locales, LOCALE_COOKIE } from "../src/lib/i18n.ts";
+import { buildAdsTxt, parseAdSenseEnv } from "../src/lib/adsense.ts";
 
 const out = path.resolve("out");
 if (!fs.existsSync(out)) process.exit(0);
@@ -38,3 +39,14 @@ console.log("postbuild: wrote _headers and _redirects for Cloudflare Pages");
 // 体験版は noindex・販売ページへ戻るバナー付き。フォームは送信せず、決済・外部送信もしない
 const demos = buildTemplates({ mode: "demo", out: path.join(out, "template-demo") });
 console.log(`postbuild: built template demos ${demos.map((d) => d.id).join(", ")}`);
+
+// ads.txt（AdSense。2026-12-09）: サイト運営者 ID（NEXT_PUBLIC_ADSENSE_CLIENT）が設定されたときだけ作る。
+// 未設定なら作らない（架空の行を公開しない）。形式は AdSense 公式のとおり（lib/adsense.ts の buildAdsTxt）
+const adsTxt = buildAdsTxt(parseAdSenseEnv({ client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT }).client);
+const adsPath = path.join(out, "ads.txt");
+if (adsTxt) {
+  fs.writeFileSync(adsPath, adsTxt);
+  console.log("postbuild: wrote ads.txt");
+} else if (fs.existsSync(adsPath)) {
+  fs.rmSync(adsPath);
+}

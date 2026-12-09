@@ -170,3 +170,11 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/*
+ * AdSense の広告枠に広告が入らなかったとき（data-ad-status="unfilled"）は、枠ごと隠して空白を残さない（2026-12-09）。
+ * 「広告」の見出しだけが残る状態も作らない。広告が入った枠は高さを先に確保しているのでレイアウトはずれない
+ */
+aside:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

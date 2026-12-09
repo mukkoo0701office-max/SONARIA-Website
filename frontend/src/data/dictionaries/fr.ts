@@ -565,7 +565,7 @@ export const fr: Dictionary = {
           paragraphs: ["Lorsque vous utilisez le Site, des informations vous concernant sont transmises aux sociétés suivantes."],
           items: [
             "Google LLC (Google Analytics, Google AdSense) : pages consultées, identifiants tels que les cookies, adresse IP et informations sur l’appareil — pour la mesure d’audience ainsi que la diffusion et la mesure des annonces",
-            "GitHub, Inc. (mise à disposition des partitions PDF) : adresse IP et informations sur le navigateur lors du téléchargement d’un PDF — pour livrer le fichier",
+            "Cloudflare, Inc. (mise à disposition du Site et des partitions PDF) : adresse IP et informations sur le navigateur lors de la consultation des pages ou du téléchargement de fichiers — pour livrer le Site et les fichiers et prévenir les accès non autorisés",
             "Supabase, Inc. (envoi des formulaires, stockage des pièces jointes et enregistrement des paiements) : les informations saisies dans nos formulaires, les fichiers joints et les enregistrements de paiement — pour recevoir et gérer les questions, demandes et candidatures des professeurs",
             "Stripe, Inc. (paiement par carte, une fois mis en place) : montant et devise du paiement, nom et adresse e-mail, données de carte (reçues directement par Stripe) — pour traiter les paiements et prévenir la fraude",
             "Amazon.com, Inc. et ses sociétés affiliées : informations sur le site d’Amazon si vous cliquez sur un lien produit — pour mesurer les commissions d’affiliation",
@@ -581,7 +581,7 @@ export const fr: Dictionary = {
         },
         {
           heading: "9. Visiteurs de l’EEE, du Royaume-Uni et de Suisse",
-          paragraphs: ["Une demande de consentement à l’utilisation des cookies (outil de gestion du consentement) pour les visiteurs de ces régions est en cours de préparation. Une fois mise en place, vous pourrez utiliser le Site sans donner votre consentement ; dans ce cas, des annonces non personnalisées peuvent vous être présentées."],
+          paragraphs: ["Pour les visiteurs de ces régions, les cookies de Google Analytics et de publicité ne sont pas utilisés tant que le consentement n’a pas été donné (mode Consentement de Google).", "Lorsque la diffusion d’annonces commencera, nous vous demanderons votre consentement aux cookies au moyen d’un outil de gestion du consentement certifié par Google (« Confidentialité et messages » de Google). Vous pouvez utiliser le Site sans donner votre consentement ; des annonces non personnalisées ou limitées peuvent alors s’afficher. Vous pouvez modifier ou retirer votre consentement à tout moment depuis le même avis."],
         },
         {
           heading: "10. Accès, rectification et suppression",
@@ -592,7 +592,7 @@ export const fr: Dictionary = {
           paragraphs: ["Nous pouvons mettre à jour cette politique si nécessaire. Les modifications prennent effet dès leur publication sur cette page."],
         },
       ],
-      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi. Modifiée le 9 décembre 2026 (prestataire de diffusion remplacé par Cloudflare ; ajout du mode Consentement et de la gestion du consentement pour les visiteurs de l’EEE, etc.).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
