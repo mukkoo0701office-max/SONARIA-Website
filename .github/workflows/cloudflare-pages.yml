@@ -1,10 +1,14 @@
 # サイトを Cloudflare Pages に公開する（2026-12-08 運営者の決定: さくらをやめて Cloudflare で配信する。docs/decisions/0008）。
-# 当面は確認用（https://sonaria-website.pages.dev。検索に載せない）。独自ドメインは SONG & ARIA の商標調査の後に付ける。
+# 2026-12-09 運営者の決定（docs/decisions/0010）: main は本番として https://straura.jp に公開する（検索に載せる・GA4 で計測・管理画面はログインだけ）。
+# PR のビルド（<ブランチ名>.sonaria-website.pages.dev）は今までどおり確認用（検索に載せない・サンプル・管理画面のデモ閲覧つき）。
+# 本番の配信物は sonaria-website.pages.dev でも見えるが、_headers で *.pages.dev には noindex を付ける（重複ページにしない）。
 #
 # 事前設定（済み・2026-12-08 運営者）: リポジトリの Secrets に
 #   CLOUDFLARE_ACCOUNT_ID … Cloudflare のアカウント ID
 #   CLOUDFLARE_API_TOKEN  … アカウント API トークン（権限は「Cloudflare Pages: 編集」だけ）
-# 任意: リポジトリ変数 CLOUDFLARE_PAGES_URL … 確認用 URL が sonaria-website.pages.dev と違ったときに設定する
+# 任意: リポジトリ変数 SITE_URL … 本番の URL（既定 https://straura.jp。straura.com に移ったら書き換える）
+#       リポジトリ変数 CLOUDFLARE_PAGES_URL … 確認用 URL が sonaria-website.pages.dev と違ったときに設定する
+#       リポジトリ変数 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION / NEXT_PUBLIC_BING_SITE_VERIFICATION … 検索エンジンの所有確認（docs/seo/SEARCH_CONSOLE.md）
 name: Cloudflare Pages
 
 on:
@@ -48,21 +52,54 @@ jobs:
       - name: Install
         run: npm ci
 
-      # 表示確認用のサンプル PDF（確認用サイトだけに入れる。GitHub Pages のプレビューと同じ）
-      - run: cp -r preview-assets/samples public/samples
+      # 本番（main への push・手動実行）か確認用（PR）かで、ビルドの設定を切り替える
+      - name: Build settings
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            {
+              echo "NEXT_PUBLIC_PREVIEW=1"
+              echo "SONARIA_ADMIN_PREVIEW=1"
+              echo "NEXT_PUBLIC_SITE_URL=$PAGES_URL"
+            } >> "$GITHUB_ENV"
+            # 表示確認用のサンプル PDF（確認用サイトだけに入れる）
+            cp -r preview-assets/samples public/samples
+            echo "### 確認用ビルド（検索に載せない）" >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "NEXT_PUBLIC_INDEXABLE=1"
+              echo "SONARIA_ADMIN=1"
+              echo "NEXT_PUBLIC_SITE_URL=$SITE_URL"
+            } >> "$GITHUB_ENV"
+            echo "### 本番ビルド: $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+          PAGES_URL: ${{ vars.CLOUDFLARE_PAGES_URL || 'https://sonaria-website.pages.dev' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://straura.jp' }}
 
       - name: Build
         run: npm run build
         env:
-          # 独自ドメインを付けるまでは確認用。検索に載せない（noindex）。_headers でも *.pages.dev に noindex を付ける
-          NEXT_PUBLIC_PREVIEW: "1"
-          NEXT_PUBLIC_SITE_URL: ${{ vars.CLOUDFLARE_PAGES_URL || 'https://sonaria-website.pages.dev' }}
-          SONARIA_ADMIN_PREVIEW: "1"
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
 
       # さくら用の .htaccess は Cloudflare では使わない（そのまま置くと誰でも読めるファイルになる）
       - run: rm -f out/.htaccess
+
+      # 本番の配信物に、確認用のもの（架空の講師・サンプル・管理画面のデモ）が混ざっていないこと。管理画面（ログイン）はあること
+      - name: Production checks
+        if: github.event_name != 'pull_request'
+        run: |
+          if grep -rq "デモ講師" out/; then echo "::error::demo teacher data in production"; exit 1; fi
+          test ! -e out/samples || { echo "::error::sample files in production"; exit 1; }
+          if grep -rq "SONARIA_ADMIN_DEMO_DATA" out/; then echo "::error::admin demo data in production"; exit 1; fi
+          test -f out/admin/index.html || { echo "::error::admin console missing in production"; exit 1; }
+          grep -q 'name="robots" content="noindex' out/admin/index.html || { echo "::error::admin must be noindex"; exit 1; }
+          if grep -q 'name="robots" content="noindex' out/ja/index.html; then echo "::error::production must be indexable"; exit 1; fi
+          grep -q "G-HJT4YXBKPR" out/ja/index.html || { echo "::error::GA4 missing in production"; exit 1; }
+          grep -q "Disallow: /admin/" out/robots.txt || { echo "::error::robots.txt must hide /admin/"; exit 1; }
 
       # 無料プランの上限は 1 サイト 20,000 ファイル。近づいたら有料プラン（100,000）を検討する
       - name: File count

@@ -114,14 +114,16 @@ export default function LoginView() {
           <p className="mt-5 text-[12px] leading-relaxed text-muted">{t.login.security}</p>
         </div>
 
-        {/* デモ閲覧: このビルド（SONARIA_ADMIN_PREVIEW=1）にだけ存在する。本番ビルドには管理画面自体が無い */}
-        <div className="mt-4 rounded-card border border-dashed border-muted bg-card p-5">
-          <p className="text-[14px] font-bold">{t.login.demoTitle}</p>
-          <p className="mt-1 text-[12px] leading-relaxed text-muted">{t.login.demoLead}</p>
-          <button type="button" onClick={demo} className={`${buttonSecondary} mt-3 w-full`}>
-            {t.login.demoButton}
-          </button>
-        </div>
+        {/* デモ閲覧: 確認用ビルド（SONARIA_ADMIN_PREVIEW=1 → NEXT_PUBLIC_ADMIN_DEMO=1）だけ。本番（straura.jp）には出さない */}
+        {process.env.NEXT_PUBLIC_ADMIN_DEMO === "1" && (
+          <div className="mt-4 rounded-card border border-dashed border-muted bg-card p-5">
+            <p className="text-[14px] font-bold">{t.login.demoTitle}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-muted">{t.login.demoLead}</p>
+            <button type="button" onClick={demo} className={`${buttonSecondary} mt-3 w-full`}>
+              {t.login.demoButton}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

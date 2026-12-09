@@ -5,11 +5,16 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { adminAuth, type Session } from "./auth";
-import { createDemoRepository } from "./demo/demoRepository";
 import { createSupabaseRepository } from "./supabase/supabaseRepository";
 import { adminCopy, type AdminCopy } from "./i18n";
 import type { AdminRepository } from "./repository";
 import type { Locale } from "./types";
+
+// デモ閲覧のデータは確認用ビルド（NEXT_PUBLIC_ADMIN_DEMO=1）だけに入れる。
+// 値はビルド時の定数なので、本番ビルド（straura.jp）では webpack がこの枝ごと捨て、架空のデータを配信物に含めない（CI で検査）
+const createDemoRepository: (() => AdminRepository) | null =
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  process.env.NEXT_PUBLIC_ADMIN_DEMO === "1" ? (require("./demo/demoRepository") as typeof import("./demo/demoRepository")).createDemoRepository : null;
 
 type Ctx = {
   locale: Locale;
@@ -60,7 +65,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // デモのセッションはデモのデータ、管理人としてログインしたら Supabase の実データ
-  const repo = useMemo<AdminRepository | null>(() => (session?.kind === "demo" ? createDemoRepository() : session?.kind === "server" ? createSupabaseRepository() : null), [session]);
+  const repo = useMemo<AdminRepository | null>(() => (session?.kind === "demo" && createDemoRepository ? createDemoRepository() : session?.kind === "server" ? createSupabaseRepository() : null), [session]);
 
   const value = useMemo(() => ({ locale, setLocale, t: adminCopy[locale], repo, session, ready, refreshSession }), [locale, setLocale, repo, session, ready, refreshSession]);
   return <AdminCtx.Provider value={value}>{children}</AdminCtx.Provider>;
