@@ -294,3 +294,11 @@ Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`;
 - `seasonal/autumn-ceramic-pitcher.svg` — September–November; transparent 960×540 viewBox, 554 UTF-8 bytes. Small upper-right ceramic pitcher with a handle and two restrained dried-leaf marks, plus lower-left gold rules; distinct from autumn woven basket, seed pod, chestnut and terraces.
 
 Both are static scalable decorative SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, external fonts/assets, animation, string instruments or bows. Intended for quiet background margins only, one overlay per section. For `<img>`, set `alt=""` and `aria-hidden="true"`; keep the layer `pointer-events:none`. Check 320px mobile cropping and foreground text/control contrast; do not treat either as a semantic date or weather indicator. Saved only to the asset branch, with no production import, main merge, existing-screen change or deployment.
+
+
+## 2026-12-09 quiet seasonal margins (summer sail / winter mittens)
+
+- `seasonal/summer-sail-silhouette.svg` — June–August; 960×540 transparent viewBox; 486 ASCII bytes. A restrained two-sail boat silhouette and short water ripples at the upper-right, with tiny lower-left gold margin rules. Distinct from parasol, shell, awning and tidal-line motifs. Decorative only, not a marine condition indicator.
+- `seasonal/winter-knitted-mittens.svg` — December–February; 960×540 transparent viewBox; 660 ASCII bytes. A pair of small outlined knitted mittens with subtle cuffs and one gold connecting line at the upper-right, plus lower-left margin rules. Distinct from wool-stitch texture, tea steam, snowbank and frost assets. Decorative only, not a temperature indicator.
+
+Both are static, scalable SVGs with approved navy `#182B45` and gold `#B79656`, no scripts, external assets, fonts, animation, string instruments or bows. Display no more than one optional overlay per section behind foreground content. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on the decorative layer; test 320px mobile crop and foreground contrast. Do not place over text or controls. Stored on the asset branch only; no production imports, main merge, or deployment.
