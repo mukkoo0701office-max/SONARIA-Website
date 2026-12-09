@@ -318,3 +318,11 @@ Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`;
 - `seasonal/winter-alpine-ridge.svg` — December–February; 960×540 transparent viewBox, 469 ASCII bytes. Fine upper-right mountain-ridge contours with a minimal gold baseline; distinct from snowbank, icicles, frost, mittens and winter arches. Decorative only, not a geographic or weather indicator.
 
 Both are static, scalable SVGs in approved navy `#182B45` and gold `#B79656`, with no scripts, external resources, fonts, animation, string instruments or bows. Use at most one overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Verify 320px mobile crop and foreground text/control contrast before production use; do not place over text or controls. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-09 quiet seasonal outlines (autumn pinecone / spring birdhouse)
+
+- `seasonal/autumn-pinecone-outline.svg` — September–November; transparent 960×540 viewBox, 498 ASCII bytes. Sparse upper-right pinecone scales and two lower-left gold rules; distinct from acorn cup, chestnut burr, maple samaras and seed pod.
+- `seasonal/spring-birdhouse-outline.svg` — March–May; transparent 960×540 viewBox, 459 ASCII bytes. Small upper-right geometric birdhouse and lower-left margin rules; distinct from the existing kite, bridge, watering can, planters and flower motifs.
+
+Both are scalable static SVGs in approved navy `#182B45` and restrained gold `#B79656`, without scripts, external resources, fonts, animation, string instruments or bows. Decorative only: at most one background overlay per section; for an `<img>` use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Test 320px mobile crop and actual foreground contrast, avoiding text and controls. These do not communicate actual season or weather. Stored only in the asset branch; no production import, main merge, existing-screen changes or deployment.
