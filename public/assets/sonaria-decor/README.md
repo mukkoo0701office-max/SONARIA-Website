@@ -248,3 +248,11 @@ Both are static, scalable, decorative-only SVGs using approved navy `#182B45` an
 - `seasonal/autumn-seed-pod.svg` — September–November; 960×540 transparent viewBox, 533 ASCII bytes. A fine branching seed-pod silhouette at upper-right with a single gold seed and understated lower-left rules; distinct from acorn, chestnut, fan, terraces and bare winter branches.
 
 Both are static, responsive, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, animation, external resources, string instruments or bows. Use no more than one overlay per section behind foreground content. For an image use `alt=""` and `aria-hidden="true"`; keep the wrapper `pointer-events:none`. Test 320px mobile crop and actual text/control contrast; never present these as semantic month/weather indicators. Stored on the asset branch only: no production import, main merge, existing-screen edits or deployment.
+
+
+## 2026-12-09 quiet seasonal margins (summer awning / winter plum)
+
+- `seasonal/summer-awning-scallops.svg` — June–August; 960×540 transparent viewBox, 464 ASCII bytes. Upper-right scalloped summer awning edge with sparse gold trim and lower-left margin rules. Distinct from bamboo shade, sunlight bands, shell and ceramic motifs.
+- `seasonal/winter-plum-branch.svg` — December–February; 960×540 transparent viewBox, 588 ASCII bytes. Small upper-right plum branch with two restrained five-petal blossom outlines and subtle lower-left rules. Distinct from winter camellia, pine, snowbank and bare-branch motifs.
+
+Both are scalable static SVGs using approved navy `#182B45` and restrained gold `#B79656`. No scripts, fonts, external assets, animation, string instruments or bows. Use at most one decorative overlay per section behind readable foreground content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and text/control contrast; do not treat these as semantic dates or weather indicators. Asset-branch proposals only: no production imports, main merge, existing-screen edits or deployment.
