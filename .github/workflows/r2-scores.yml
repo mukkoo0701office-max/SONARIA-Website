@@ -1,0 +1,44 @@
+# 楽譜 PDF の置き場所を Cloudflare R2 に移す（0004 #1・0008。2026-12-09 運営者の指示で前倒し）。
+# 第 1 段階: API トークンで R2 を操作できるかの確認だけ（バケットの一覧を表示する。何も作らない・消さない）。
+# 移行（GitHub Releases → R2 のコピー）と URL の書き換えは、この確認が通ってから同じ PR に足す。
+#
+# 使う Secrets: CLOUDFLARE_ACCOUNT_ID・CLOUDFLARE_API_TOKEN（権限: Cloudflare Pages 編集 + Workers R2 ストレージ 編集。2026-12-09 運営者が追加）
+name: R2 scores
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/r2-scores.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: R2 access check (list buckets)
+        run: |
+          set +e
+          out=$(npx --yes wrangler@4 r2 bucket list 2>&1)
+          code=$?
+          echo "$out"
+          if [ $code -ne 0 ]; then
+            if echo "$out" | grep -qi "enable R2\|10042"; then
+              echo "::error title=R2 未有効::Cloudflare のダッシュボードで R2 を有効にしてください（支払い方法の登録が必要）"
+            elif echo "$out" | grep -qi "Authentication\|10000\|permission\|403"; then
+              echo "::error title=権限不足::API トークンに「Workers R2 ストレージ: 編集」がありません"
+            else
+              echo "::error title=R2 の確認に失敗::ログを確認してください"
+            fi
+            exit 1
+          fi
+          n=$(echo "$out" | grep -c "^name:" || true)
+          echo "::notice title=R2 OK::R2 を操作できます（バケット ${n} 個）"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
