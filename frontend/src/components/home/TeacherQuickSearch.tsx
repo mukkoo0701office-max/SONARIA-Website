@@ -132,7 +132,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
 
           <button
             type="submit"
-            className="min-h-[50px] rounded-button border border-navy bg-navy px-6 text-[14px] font-semibold text-white transition-[filter] hover:brightness-95 sm:col-span-2 lg:col-span-1"
+            className="tactile min-h-[50px] rounded-button border border-navy bg-navy px-6 text-[14px] font-semibold text-white sm:col-span-2 lg:col-span-1"
           >
             {t.submit}
           </button>

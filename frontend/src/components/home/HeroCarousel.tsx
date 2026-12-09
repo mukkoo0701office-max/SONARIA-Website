@@ -153,8 +153,9 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                     fetchPriority={i === 0 ? "high" : "auto"}
                     decoding="async"
                     style={image.focus ? { objectPosition: image.focus } : undefined}
-                    className="aspect-[4/5] w-full object-cover min-[480px]:aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+                    className="aspect-[5/6] w-full object-cover min-[400px]:aspect-[1/1] min-[480px]:aspect-[3/2] sm:aspect-[2/1] lg:aspect-[5/2]"
                   />
+                  {/* 2026-12-09 運営者の指示で縦幅を少し減らした（スマホ 4:5→1:1。320px 前後の狭い画面は文字が収まるよう 5:6。PC 21:9→5:2） */}
                   {/* 文字を読みやすくするための暗いグラデーション */}
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent sm:bg-gradient-to-r sm:from-navy/85 sm:via-navy/45 sm:to-transparent"

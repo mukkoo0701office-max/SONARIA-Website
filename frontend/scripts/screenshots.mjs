@@ -326,6 +326,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.fill("#quick-score-q", "ベートーヴェン");
   // 候補の一覧が下のチップに重なるので閉じてから操作する
   await page.keyboard.press("Escape");
+  // 2026-12-09: 種類・演奏人数のチップと「作曲家から探す」は畳んである。開いてから選ぶ
+  check(`${vpName}: home genre/players chips are folded`, (await page.locator('form:has(#quick-score-q) details:has(legend:has-text("演奏人数"))').evaluate((d) => !d.open)) === true);
+  await page.locator('form:has(#quick-score-q) details:has(legend:has-text("演奏人数")) > summary').click();
   await page.locator('form:has(#quick-score-q) fieldset:has(legend:has-text("演奏人数")) button', { hasText: "4人" }).first().click();
   await page.selectOption("#quick-score-fmt", "string-quartet");
   await page.waitForTimeout(200);
@@ -464,6 +467,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
     await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
   };
+  // 2026-12-09: 絞り込みは PC でも既定で畳む（検索系の統一）。下の一覧（おすすめ・作曲家など）も畳む。広告は最下部に 1 枠
+  {
+    const toggle = page.locator('button[aria-controls="score-filters"]');
+    check(`${vpName}: score filters folded by default`, (await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) === "false" && !(await page.locator("#score-filters").isVisible()));
+    check(`${vpName}: library browse sections folded`, (await page.locator("details:has(h2#by-composer)").evaluate((d) => !d.open)) === true);
+    check(`${vpName}: scores page has 1 AdSense slot at the bottom`, (await page.locator('[data-ad-slot-preview="scores-search-bottom"], aside[aria-label="広告"]').count()) === 1);
+  }
   await openFilters();
   await page.locator('fieldset:has(legend:has-text("楽器")) button', { hasText: "ヴィオラ" }).first().click();
   await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();

@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import WorkCard from "@/components/scores/WorkCard";
 import Chip from "@/components/ui/Chip";
 import Pagination from "@/components/ui/Pagination";
+import Disclosure from "@/components/search/Disclosure";
+import FilterPanel from "@/components/search/FilterPanel";
 import { getDictionary } from "@/data/dictionaries";
 import { eras, formationGroups, genres, instruments, type Formation, type WorkSummary } from "@/data/works";
 import { countBy, formOf, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
@@ -42,7 +44,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   const [openId, setOpenId] = useState<number | null>(null);
   const [favorites, setFavorites] = useState<ReadonlySet<number>>(new Set());
   const resultsRef = useRef<HTMLDivElement>(null);
-  // スマホでは絞り込みを折りたたみ、検索欄のすぐ下に件数と結果を出す（2026-12-05 運営者の指示: 結果までが長すぎる）。PC（lg 以上）は常に表示
+  // 絞り込みは畳み、検索欄のすぐ下に件数と結果を出す（2026-12-05 スマホ、2026-12-09 PC も同じに: 検索系の統一）
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // 静的書き出しのため、クエリはマウント後にブラウザから読む
@@ -118,7 +120,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     const fx = v.facets ?? {};
     update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q, ...(fx.fmt ? { fmt: fx.fmt } : {}), ...(fx.inst ? { inst: fx.inst } : {}), ...(fx.genre ? { genre: fx.genre } : {}), ...(fx.era ? { era: fx.era } : {}), ...(fx.players ? { players: fx.players } : {}) });
     setFiltersOpen(false);
-    // スマホでは検索したら結果の先頭へ（PC は絞り込みが折り返して短く収まるので動かさない）
+    // スマホでは検索したら結果の先頭へ（PC は検索欄のすぐ下に結果があるので動かさない）
     if (window.matchMedia("(max-width: 1023px)").matches) showResultsTop();
   }
 
@@ -189,21 +191,19 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
         />
       </div>
 
-      {/* スマホ: 絞り込みは折りたたみ（選んだ数をボタンに出す）。PC: 常に表示 */}
-      <button
-        type="button"
-        onClick={() => setFiltersOpen((v) => !v)}
-        aria-expanded={filtersOpen}
-        aria-controls="score-filters"
-        className="mb-1 flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink lg:hidden"
+      {/* 絞り込みは画面幅にかかわらず畳む（2026-12-09 運営者の指示: 検索系を統一。components/search/FilterPanel） */}
+      <FilterPanel
+        id="score-filters"
+        label={t.filterToggle}
+        activeLabel={facetActive > 0 ? t.filterActive(facetActive) : null}
+        open={filtersOpen}
+        onToggle={() => setFiltersOpen((v) => !v)}
+        showResultsLabel={t.showResults(results.length)}
+        onShowResults={() => {
+          setFiltersOpen(false);
+          showResultsTop();
+        }}
       >
-        <span>
-          {t.filterToggle}
-          {facetActive > 0 && <span className="ml-1 font-normal text-muted">{t.filterActive(facetActive)}</span>}
-        </span>
-        <span aria-hidden="true">{filtersOpen ? "▲" : "▼"}</span>
-      </button>
-      <div id="score-filters" className={filtersOpen ? "block" : "hidden lg:block"}>
         <FacetChips
           legend={t.genre}
           allLabel={t.all}
@@ -237,12 +237,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           onChange={(v) => update({ inst: v })}
         />
 
-        {/* 譜面の種類・時代は使う頻度が低いので折りたたむ（選択中は開いておき、選択数を見出しに出す） */}
-        <details open={advancedCount > 0 || undefined}>
-          <summary className="cursor-pointer py-3 text-[13px] font-semibold">
-            {t.advanced}
-            {advancedCount > 0 && <span className="ml-2 font-normal text-muted">{t.advancedActive(advancedCount)}</span>}
-          </summary>
+        {/* 譜面の種類・時代は使う頻度が低いので畳む（選択中は開いておき、選択数を見出しに出す） */}
+        <Disclosure summary={t.advanced} note={advancedCount > 0 ? t.advancedActive(advancedCount) : undefined} defaultOpen={advancedCount > 0}>
           <FacetChips
             legend={t.sheet}
             help={t.sheetHelp}
@@ -258,18 +254,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
             options={eras.map((v) => ({ value: v, label: t.eraOptions[v], n: counts.era.get(v) ?? 0 }))}
             onChange={(v) => update({ era: v })}
           />
-        </details>
-        <button
-          type="button"
-          onClick={() => {
-            setFiltersOpen(false);
-            showResultsTop();
-          }}
-          className="mt-2 w-full rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 lg:hidden"
-        >
-          {t.showResults(results.length)}
-        </button>
-      </div>
+        </Disclosure>
+      </FilterPanel>
 
       {/* 件数と選択中の条件。総数を併記し、絞り込みの結果だと分かるようにする */}
       <div ref={resultsRef} className="mb-3.5 mt-5 scroll-mt-32 rounded-card border border-line bg-card p-4">
@@ -278,7 +264,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>
           </p>
           {filtered && (
-            <button type="button" onClick={clearAll} className="rounded-full border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
+            <button type="button" onClick={clearAll} className="tactile rounded-full border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
               {t.reset}
             </button>
           )}
@@ -349,7 +335,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
                 ))}
               </p>
             )}
-            <button type="button" onClick={clearAll} className="mt-4 rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110">
+            <button type="button" onClick={clearAll} className="tactile mt-4 rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white">
               {t.showAll}
             </button>
           </div>
@@ -418,11 +404,7 @@ function FormationChips({ legend, allLabel, value, groups, onChange }: { legend:
   const selectedLabel = value === "all" ? null : groups.flatMap((g) => g.options).find((o) => o.value === value)?.label;
   return (
     // 2026-12-06 運営者の指示: 編成は選択肢が多くごちゃつくので折りたたむ（選択中は開いておき、選んだ編成を見出しに出す）
-    <details open={value !== "all" || undefined} className="my-1">
-      <summary className="cursor-pointer py-3 text-[13px] font-semibold">
-        {legend}
-        {selectedLabel && <span className="ml-2 font-normal text-muted">{selectedLabel}</span>}
-      </summary>
+    <Disclosure summary={legend} note={selectedLabel ?? undefined} defaultOpen={value !== "all"} className="my-1">
     <fieldset className="mb-3 min-w-0">
       <legend className="sr-only">{legend}</legend>
       <div className="mb-[7px]">
@@ -448,6 +430,6 @@ function FormationChips({ legend, allLabel, value, groups, onChange }: { legend:
         ))}
       </div>
     </fieldset>
-    </details>
+    </Disclosure>
   );
 }

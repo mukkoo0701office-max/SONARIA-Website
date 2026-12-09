@@ -11,8 +11,8 @@ type Props = {
 export default function ButtonLink({ href, children, variant = "primary", external = false }: Props) {
   const className =
     variant === "primary"
-      ? "inline-flex items-center gap-1 rounded-button border border-navy bg-navy px-5 py-3 text-[13px] font-semibold text-white transition-[filter] hover:brightness-95"
-      : "inline-flex items-center gap-1 rounded-button border border-line bg-card px-5 py-3 text-[13px] text-navy hover:bg-paper";
+      ? "tactile inline-flex items-center gap-1 rounded-button border border-navy bg-navy px-5 py-3 text-[13px] font-semibold text-white"
+      : "tactile inline-flex items-center gap-1 rounded-button border border-line bg-card px-5 py-3 text-[13px] text-navy hover:bg-paper";
 
   if (external) {
     return (
