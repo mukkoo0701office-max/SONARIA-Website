@@ -3876,3 +3876,22 @@ Web相談フォームの通信例外、テンプレート注文内容の保持�
 - **継続監視**：UX-002の実施済み登録連打、領収書冪等性、氏名＋電話中4桁照合の総当たり耐性、添付仕様の相違、料金・納期・円/USD・6言語・通知・メール・Apple CalDAV・テスト不足。特に `LESSON_BOOKING_DESIGN.md` は照合失敗の回数制限なしを明記し、`ADMIN_UX_PLAN.md` は添付維持を記載。仕様の無断変更はしない。
 - **実画面未検証**：GitHub Pages日本語トップへのアクセスを試みたが閲覧ツールで取得できなかった。スマホ/PC実操作・アクセシビリティ実測、本番Supabase、Stripe、メール、Appleカレンダーは未検証。確認できない動作を不具合確定としない。
 - **保存範囲**：この監査ファイルのみ。main・本体コード・PRのマージ・本番環境の変更なし。
+
+
+## 2026-12-09 15:22 JST｜定期UX・ホスピタリティ・デバッグ監査
+
+### 差分と検証範囲
+- **確認済み**：GitHub compare `bced0c25...main` は ahead 7コミット・変更30ファイル（これは12:17基準の累積であり、14:23からの増分ではない）。最新mainの CLAUDE.md、CI、Cloudflare Pages workflow、管理ログイン、UI設計書、決定0010、Disclosure/FilterPanelを取得して確認。前回14:23の監査で指摘された2件はコード上未解消。
+- **新規の問題なし（今回確認できた範囲）**。14:23時点のmain HEAD SHAを監査本文から特定できていないため、前回からの厳密なコミット増分は未確定。未確認部分を新規なしと断定しない。
+- **未検証**：straura.jp/Cloudflareプレビューのブラウザ操作、実機スマホ/PC、実CI実行、Supabase/Stripe/メール/Apple CalDAV。コード読解に基づくリスクと本番で再現した障害を区別する。
+
+### 優先5件（根拠・再現・影響・Claudeへの指示）
+
+1. **OPS-CI-001｜最優先・継続／コード確認**：`.github/workflows/cloudflare-pages.yml` と `.github/workflows/ci.yml`。デプロイは独立jobで lint/npm test/翻訳検査の成功を待たない。再現：テスト失敗する変更をPRで検証し、deploy jobの依存関係を確認（実デプロイは行わない）。**推測影響**：品質検査が失敗しても公開される。**Claude指示**：lint・test・build・翻訳・サイト検査を本番デプロイの必須ゲートとし、PRプレビューと本番を分離、失敗時はdeployを実行しない。改善前「ビルド成功なら公開可能」→改善後「必須品質検査が完了していないため、公開を停止しました。」
+2. **ADM-AUTH-001｜高・継続／コード確認**：`frontend/src/admin/views/LoginView.tsx`。submitは `await adminAuth.login` と `await refreshSession` にtry/catch/finallyなし。再現：認証処理/セッション更新をrejectさせ、busy解除・再試行可否をテスト。**推測影響**：ログイン送信中で固着、未処理Promise。**Claude指示**：例外捕捉、finallyでbusy解除、パスワードの安全なクリア、role=alert、ログイン/セッション更新失敗のテスト。改善前「送信中…」のまま→改善後「ログインを完了できませんでした。通信状況をご確認のうえ、再度お試しください。」
+3. **DOC-UI-001｜高・継続／文書確認**：`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`。旧「5 results per page」「Never show a PDF until rights_status=approved」「Sakura hosting」および旧ブランドSONARIAの表示仕様が残る。再現：本文と決定0004/0008/0009/0010・実装を対照。**推測影響**：Claudeによる仕様の逆戻り。**Claude指示**：承認済みのデザイントークンは維持し、旧条件を「歴史的なプロトタイプ仕様」と明示するか現行決定へ改訂。改善前「Sakura hosting capabilities must be confirmed」→改善後「配信はCloudflare Pages。詳細は決定0008・0010を参照」。改善前「Never show a PDF ... approved」→改善後「pendingを含む公開条件は決定0004に従い、権利上の公開可否を別途検証」。
+4. **CAT-QUALITY-001｜高・継続／前回コード監査から継承**：`frontend/scripts/lib/catalogCheck.mjs`。新規作品のパート欠落・公開可能な版なしが警告止まりになる可能性。今回はファイルの再取得・実行は未実施。再現：新規作品にスコアのみ/公開版なしのfixtureを投入し、CI終了コードを確認。**推測影響**：演奏に必要なパート譜が欠けた作品の公開。**Claude指示**：既存作品への警告運用と決定0004を維持しつつ、新規作品の重大不備をfailにする回帰テスト。改善前「検査完了」→改善後「必要なパート譜が揃っていません。公開前に版を確認してください。」
+5. **OPS-LAUNCH-001｜最優先・継続／本番未検証**：`docs/decisions/0010-production-launch-straura-jp-20261209.md`、`.github/workflows/cloudflare-pages.yml`、`frontend/src/admin/views/LoginView.tsx`、Supabase/予約通知関連。決定0010は本番公開後にSupabase deploy・ALLOWED_ORIGINS/PUBLIC_SITE_URLの調整を求めるが実適用は未確認。再現：本番設定の読み取りとステージングで問い合わせ・予約・メール・Apple Calendar連携を通し確認。**推測影響**：公開ページは見えるが申込・予約が失敗する。**Claude指示**：秘密情報を公開せず設定整合・CORS・予約・メール・通貨・納期・添付無効化方針・カレンダーを検証、失敗は明示。改善前「送信できませんでした」→改善後「申込を送信できませんでした。入力内容は保持されています。時間をおいて再度お試しください。」
+
+### 継続引継ぎ
+検索/講師の共通FilterPanelとDisclosureはコード上導入済み。キーボード操作・フォーカス移動・画面読み上げ・モバイル表示は実機未検証。本人照合429の設計文書との矛盾、レッスン時間9時/10時、通知/銀行振込/円USD/多言語/添付/管理画面の失敗時表示、楽譜権利確認、セキュリティとE2E不足は未解決または未検証として継承。既存の監査記録は削除せず、この追記を最新版の末尾に置く。本体コード・main・PRマージは変更しない。
