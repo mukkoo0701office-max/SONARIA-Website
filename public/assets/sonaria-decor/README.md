@@ -271,3 +271,11 @@ Both are standalone static responsive SVGs in approved navy `#182B45` and gold `
 - `seasonal/winter-tea-steam.svg` — December–February; 960×540 transparent SVG, 464 ASCII bytes. Small upper-right teacup outline with two static steam curves and understated gold rules, unlike winter frost, icicles, bare branches, wool and lanterns.
 
 Both are static, scalable, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, fonts, external references, animation, string instruments or bows. Use at most one overlay per section behind readable content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping, foreground contrast, and whether imagery is culturally appropriate; neither implies live weather or date. These are proposals on the asset branch only, not imported into production or merged to main.
+
+
+## 2026-12-09 seasonal margins (spring butterfly / summer citrus)
+
+- `seasonal/spring-butterfly-outline.svg` — March–May; a restrained butterfly wing outline in the upper-right, distinct from the existing spring flowers, seeds, fern and stone bridge; transparent 960×540 viewBox, 500 ASCII bytes.
+- `seasonal/summer-citrus-segment.svg` — June–August; a quiet citrus wedge outline in the upper-right, distinct from existing summer fan, shell, water and awning; transparent 960×540 viewBox, 473 ASCII bytes.
+
+Both are static, scalable decorative SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, external assets, animation, string instruments or bows. Use one overlay per section behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and text/control contrast; these do not communicate actual weather or dates. Asset branch only: no production imports, main merge or deployment.
