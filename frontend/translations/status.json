@@ -6418,6 +6418,209 @@
       "status": "published"
     },
     {
+      "id": "work:schubert-string-quartet-12",
+      "locale": "de",
+      "source": "workText:schubert-string-quartet-12",
+      "sourceHash": "7b18f2361999bd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-13",
+      "locale": "de",
+      "source": "workText:schubert-string-quartet-13",
+      "sourceHash": "c30f6abb131ce5e6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-14",
+      "locale": "de",
+      "source": "workText:schubert-string-quartet-14",
+      "sourceHash": "ddfa2c3250461ea6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-15",
+      "locale": "de",
+      "source": "workText:schubert-string-quartet-15",
+      "sourceHash": "1a18e91c4588fcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-1",
+      "locale": "de",
+      "source": "workText:schumann-string-quartet-1",
+      "sourceHash": "b3644ecacd23f849",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-2",
+      "locale": "de",
+      "source": "workText:schumann-string-quartet-2",
+      "sourceHash": "315d73edb6d1ac79",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-3",
+      "locale": "de",
+      "source": "workText:schumann-string-quartet-3",
+      "sourceHash": "533903164406c713",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-1",
+      "locale": "de",
+      "source": "workText:tchaikovsky-string-quartet-1",
+      "sourceHash": "5133898f72e2da29",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-2",
+      "locale": "de",
+      "source": "workText:tchaikovsky-string-quartet-2",
+      "sourceHash": "32c7a1cdc3985d03",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-3",
+      "locale": "de",
+      "source": "workText:tchaikovsky-string-quartet-3",
+      "sourceHash": "52be95444235fcf5",
+      "status": "published"
+    },
+    {
+      "id": "work:verdi-string-quartet",
+      "locale": "de",
+      "source": "workText:verdi-string-quartet",
+      "sourceHash": "c9258035ed3de4a7",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-string-quartet-1",
+      "locale": "de",
+      "source": "workText:smetana-string-quartet-1",
+      "sourceHash": "201be6fe4147c331",
+      "status": "published"
+    },
+    {
+      "id": "work:borodin-string-quartet-1",
+      "locale": "de",
+      "source": "workText:borodin-string-quartet-1",
+      "sourceHash": "9f431450b2cdcc0f",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-string-quartet-1",
+      "locale": "de",
+      "source": "workText:grieg-string-quartet-1",
+      "sourceHash": "64efdb52c01271be",
+      "status": "published"
+    },
+    {
+      "id": "work:sibelius-string-quartet",
+      "locale": "de",
+      "source": "workText:sibelius-string-quartet",
+      "sourceHash": "715fba5324f03425",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-string-quartet",
+      "locale": "de",
+      "source": "workText:elgar-string-quartet",
+      "sourceHash": "0280c6d0321da828",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-10",
+      "locale": "de",
+      "source": "workText:dvorak-string-quartet-10",
+      "sourceHash": "9441461ee9c27d58",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-11",
+      "locale": "de",
+      "source": "workText:dvorak-string-quartet-11",
+      "sourceHash": "04bca96bf32e2771",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-12",
+      "locale": "de",
+      "source": "workText:dvorak-string-quartet-12",
+      "sourceHash": "d2007af91f40ea9d",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-13",
+      "locale": "de",
+      "source": "workText:dvorak-string-quartet-13",
+      "sourceHash": "e7c8281f09399eeb",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-1",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-quintet-1",
+      "sourceHash": "d3732532afce4c35",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-2",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-quintet-2",
+      "sourceHash": "7bbe129a3fac163e",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-1",
+      "locale": "de",
+      "source": "workText:brahms-string-quintet-1",
+      "sourceHash": "6716f5fcef339494",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-2",
+      "locale": "de",
+      "source": "workText:brahms-string-quintet-2",
+      "sourceHash": "6e2e3d874551305f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-2",
+      "locale": "de",
+      "source": "workText:dvorak-string-quintet-2",
+      "sourceHash": "08e03e8e64c6af45",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-3",
+      "locale": "de",
+      "source": "workText:dvorak-string-quintet-3",
+      "sourceHash": "bcb7f7d8c0c11db5",
+      "status": "published"
+    },
+    {
+      "id": "work:bruckner-string-quintet",
+      "locale": "de",
+      "source": "workText:bruckner-string-quintet",
+      "sourceHash": "f4ca34503aff5715",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-string-quintet",
+      "locale": "de",
+      "source": "workText:glazunov-string-quintet",
+      "sourceHash": "51c988e037c26e7f",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quintet",
+      "locale": "de",
+      "source": "workText:schubert-string-quintet",
+      "sourceHash": "7cd59191de6b8709",
+      "status": "published"
+    },
+    {
       "id": "work:haydn-string-quartets-op1-4-6",
       "locale": "fr",
       "source": "workText:haydn-string-quartets-op1-4-6",
@@ -7111,6 +7314,209 @@
       "status": "published"
     },
     {
+      "id": "work:schubert-string-quartet-12",
+      "locale": "fr",
+      "source": "workText:schubert-string-quartet-12",
+      "sourceHash": "7b18f2361999bd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-13",
+      "locale": "fr",
+      "source": "workText:schubert-string-quartet-13",
+      "sourceHash": "c30f6abb131ce5e6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-14",
+      "locale": "fr",
+      "source": "workText:schubert-string-quartet-14",
+      "sourceHash": "ddfa2c3250461ea6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-15",
+      "locale": "fr",
+      "source": "workText:schubert-string-quartet-15",
+      "sourceHash": "1a18e91c4588fcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:schumann-string-quartet-1",
+      "sourceHash": "b3644ecacd23f849",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-2",
+      "locale": "fr",
+      "source": "workText:schumann-string-quartet-2",
+      "sourceHash": "315d73edb6d1ac79",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-3",
+      "locale": "fr",
+      "source": "workText:schumann-string-quartet-3",
+      "sourceHash": "533903164406c713",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-string-quartet-1",
+      "sourceHash": "5133898f72e2da29",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-2",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-string-quartet-2",
+      "sourceHash": "32c7a1cdc3985d03",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-3",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-string-quartet-3",
+      "sourceHash": "52be95444235fcf5",
+      "status": "published"
+    },
+    {
+      "id": "work:verdi-string-quartet",
+      "locale": "fr",
+      "source": "workText:verdi-string-quartet",
+      "sourceHash": "c9258035ed3de4a7",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:smetana-string-quartet-1",
+      "sourceHash": "201be6fe4147c331",
+      "status": "published"
+    },
+    {
+      "id": "work:borodin-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:borodin-string-quartet-1",
+      "sourceHash": "9f431450b2cdcc0f",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-string-quartet-1",
+      "locale": "fr",
+      "source": "workText:grieg-string-quartet-1",
+      "sourceHash": "64efdb52c01271be",
+      "status": "published"
+    },
+    {
+      "id": "work:sibelius-string-quartet",
+      "locale": "fr",
+      "source": "workText:sibelius-string-quartet",
+      "sourceHash": "715fba5324f03425",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-string-quartet",
+      "locale": "fr",
+      "source": "workText:elgar-string-quartet",
+      "sourceHash": "0280c6d0321da828",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-10",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quartet-10",
+      "sourceHash": "9441461ee9c27d58",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-11",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quartet-11",
+      "sourceHash": "04bca96bf32e2771",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-12",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quartet-12",
+      "sourceHash": "d2007af91f40ea9d",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-13",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quartet-13",
+      "sourceHash": "e7c8281f09399eeb",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-1",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-quintet-1",
+      "sourceHash": "d3732532afce4c35",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-2",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-quintet-2",
+      "sourceHash": "7bbe129a3fac163e",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-1",
+      "locale": "fr",
+      "source": "workText:brahms-string-quintet-1",
+      "sourceHash": "6716f5fcef339494",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-2",
+      "locale": "fr",
+      "source": "workText:brahms-string-quintet-2",
+      "sourceHash": "6e2e3d874551305f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-2",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quintet-2",
+      "sourceHash": "08e03e8e64c6af45",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-3",
+      "locale": "fr",
+      "source": "workText:dvorak-string-quintet-3",
+      "sourceHash": "bcb7f7d8c0c11db5",
+      "status": "published"
+    },
+    {
+      "id": "work:bruckner-string-quintet",
+      "locale": "fr",
+      "source": "workText:bruckner-string-quintet",
+      "sourceHash": "f4ca34503aff5715",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-string-quintet",
+      "locale": "fr",
+      "source": "workText:glazunov-string-quintet",
+      "sourceHash": "51c988e037c26e7f",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quintet",
+      "locale": "fr",
+      "source": "workText:schubert-string-quintet",
+      "sourceHash": "7cd59191de6b8709",
+      "status": "published"
+    },
+    {
       "id": "work:haydn-string-quartets-op1-4-6",
       "locale": "es",
       "source": "workText:haydn-string-quartets-op1-4-6",
@@ -7804,6 +8210,209 @@
       "status": "published"
     },
     {
+      "id": "work:schubert-string-quartet-12",
+      "locale": "es",
+      "source": "workText:schubert-string-quartet-12",
+      "sourceHash": "7b18f2361999bd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-13",
+      "locale": "es",
+      "source": "workText:schubert-string-quartet-13",
+      "sourceHash": "c30f6abb131ce5e6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-14",
+      "locale": "es",
+      "source": "workText:schubert-string-quartet-14",
+      "sourceHash": "ddfa2c3250461ea6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-15",
+      "locale": "es",
+      "source": "workText:schubert-string-quartet-15",
+      "sourceHash": "1a18e91c4588fcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-1",
+      "locale": "es",
+      "source": "workText:schumann-string-quartet-1",
+      "sourceHash": "b3644ecacd23f849",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-2",
+      "locale": "es",
+      "source": "workText:schumann-string-quartet-2",
+      "sourceHash": "315d73edb6d1ac79",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-3",
+      "locale": "es",
+      "source": "workText:schumann-string-quartet-3",
+      "sourceHash": "533903164406c713",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-1",
+      "locale": "es",
+      "source": "workText:tchaikovsky-string-quartet-1",
+      "sourceHash": "5133898f72e2da29",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-2",
+      "locale": "es",
+      "source": "workText:tchaikovsky-string-quartet-2",
+      "sourceHash": "32c7a1cdc3985d03",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-3",
+      "locale": "es",
+      "source": "workText:tchaikovsky-string-quartet-3",
+      "sourceHash": "52be95444235fcf5",
+      "status": "published"
+    },
+    {
+      "id": "work:verdi-string-quartet",
+      "locale": "es",
+      "source": "workText:verdi-string-quartet",
+      "sourceHash": "c9258035ed3de4a7",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-string-quartet-1",
+      "locale": "es",
+      "source": "workText:smetana-string-quartet-1",
+      "sourceHash": "201be6fe4147c331",
+      "status": "published"
+    },
+    {
+      "id": "work:borodin-string-quartet-1",
+      "locale": "es",
+      "source": "workText:borodin-string-quartet-1",
+      "sourceHash": "9f431450b2cdcc0f",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-string-quartet-1",
+      "locale": "es",
+      "source": "workText:grieg-string-quartet-1",
+      "sourceHash": "64efdb52c01271be",
+      "status": "published"
+    },
+    {
+      "id": "work:sibelius-string-quartet",
+      "locale": "es",
+      "source": "workText:sibelius-string-quartet",
+      "sourceHash": "715fba5324f03425",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-string-quartet",
+      "locale": "es",
+      "source": "workText:elgar-string-quartet",
+      "sourceHash": "0280c6d0321da828",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-10",
+      "locale": "es",
+      "source": "workText:dvorak-string-quartet-10",
+      "sourceHash": "9441461ee9c27d58",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-11",
+      "locale": "es",
+      "source": "workText:dvorak-string-quartet-11",
+      "sourceHash": "04bca96bf32e2771",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-12",
+      "locale": "es",
+      "source": "workText:dvorak-string-quartet-12",
+      "sourceHash": "d2007af91f40ea9d",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-13",
+      "locale": "es",
+      "source": "workText:dvorak-string-quartet-13",
+      "sourceHash": "e7c8281f09399eeb",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-1",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-quintet-1",
+      "sourceHash": "d3732532afce4c35",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-2",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-quintet-2",
+      "sourceHash": "7bbe129a3fac163e",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-1",
+      "locale": "es",
+      "source": "workText:brahms-string-quintet-1",
+      "sourceHash": "6716f5fcef339494",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-2",
+      "locale": "es",
+      "source": "workText:brahms-string-quintet-2",
+      "sourceHash": "6e2e3d874551305f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-2",
+      "locale": "es",
+      "source": "workText:dvorak-string-quintet-2",
+      "sourceHash": "08e03e8e64c6af45",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-3",
+      "locale": "es",
+      "source": "workText:dvorak-string-quintet-3",
+      "sourceHash": "bcb7f7d8c0c11db5",
+      "status": "published"
+    },
+    {
+      "id": "work:bruckner-string-quintet",
+      "locale": "es",
+      "source": "workText:bruckner-string-quintet",
+      "sourceHash": "f4ca34503aff5715",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-string-quintet",
+      "locale": "es",
+      "source": "workText:glazunov-string-quintet",
+      "sourceHash": "51c988e037c26e7f",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quintet",
+      "locale": "es",
+      "source": "workText:schubert-string-quintet",
+      "sourceHash": "7cd59191de6b8709",
+      "status": "published"
+    },
+    {
       "id": "work:haydn-string-quartets-op1-4-6",
       "locale": "it",
       "source": "workText:haydn-string-quartets-op1-4-6",
@@ -8494,6 +9103,209 @@
       "locale": "it",
       "source": "workText:volkmann-serenade-3",
       "sourceHash": "e30295d3e11ad61c",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-12",
+      "locale": "it",
+      "source": "workText:schubert-string-quartet-12",
+      "sourceHash": "7b18f2361999bd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-13",
+      "locale": "it",
+      "source": "workText:schubert-string-quartet-13",
+      "sourceHash": "c30f6abb131ce5e6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-14",
+      "locale": "it",
+      "source": "workText:schubert-string-quartet-14",
+      "sourceHash": "ddfa2c3250461ea6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quartet-15",
+      "locale": "it",
+      "source": "workText:schubert-string-quartet-15",
+      "sourceHash": "1a18e91c4588fcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-1",
+      "locale": "it",
+      "source": "workText:schumann-string-quartet-1",
+      "sourceHash": "b3644ecacd23f849",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-2",
+      "locale": "it",
+      "source": "workText:schumann-string-quartet-2",
+      "sourceHash": "315d73edb6d1ac79",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-string-quartet-3",
+      "locale": "it",
+      "source": "workText:schumann-string-quartet-3",
+      "sourceHash": "533903164406c713",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-1",
+      "locale": "it",
+      "source": "workText:tchaikovsky-string-quartet-1",
+      "sourceHash": "5133898f72e2da29",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-2",
+      "locale": "it",
+      "source": "workText:tchaikovsky-string-quartet-2",
+      "sourceHash": "32c7a1cdc3985d03",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-string-quartet-3",
+      "locale": "it",
+      "source": "workText:tchaikovsky-string-quartet-3",
+      "sourceHash": "52be95444235fcf5",
+      "status": "published"
+    },
+    {
+      "id": "work:verdi-string-quartet",
+      "locale": "it",
+      "source": "workText:verdi-string-quartet",
+      "sourceHash": "c9258035ed3de4a7",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-string-quartet-1",
+      "locale": "it",
+      "source": "workText:smetana-string-quartet-1",
+      "sourceHash": "201be6fe4147c331",
+      "status": "published"
+    },
+    {
+      "id": "work:borodin-string-quartet-1",
+      "locale": "it",
+      "source": "workText:borodin-string-quartet-1",
+      "sourceHash": "9f431450b2cdcc0f",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-string-quartet-1",
+      "locale": "it",
+      "source": "workText:grieg-string-quartet-1",
+      "sourceHash": "64efdb52c01271be",
+      "status": "published"
+    },
+    {
+      "id": "work:sibelius-string-quartet",
+      "locale": "it",
+      "source": "workText:sibelius-string-quartet",
+      "sourceHash": "715fba5324f03425",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-string-quartet",
+      "locale": "it",
+      "source": "workText:elgar-string-quartet",
+      "sourceHash": "0280c6d0321da828",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-10",
+      "locale": "it",
+      "source": "workText:dvorak-string-quartet-10",
+      "sourceHash": "9441461ee9c27d58",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-11",
+      "locale": "it",
+      "source": "workText:dvorak-string-quartet-11",
+      "sourceHash": "04bca96bf32e2771",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-12",
+      "locale": "it",
+      "source": "workText:dvorak-string-quartet-12",
+      "sourceHash": "d2007af91f40ea9d",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quartet-13",
+      "locale": "it",
+      "source": "workText:dvorak-string-quartet-13",
+      "sourceHash": "e7c8281f09399eeb",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-1",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-quintet-1",
+      "sourceHash": "d3732532afce4c35",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-quintet-2",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-quintet-2",
+      "sourceHash": "7bbe129a3fac163e",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-1",
+      "locale": "it",
+      "source": "workText:brahms-string-quintet-1",
+      "sourceHash": "6716f5fcef339494",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-string-quintet-2",
+      "locale": "it",
+      "source": "workText:brahms-string-quintet-2",
+      "sourceHash": "6e2e3d874551305f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-2",
+      "locale": "it",
+      "source": "workText:dvorak-string-quintet-2",
+      "sourceHash": "08e03e8e64c6af45",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-string-quintet-3",
+      "locale": "it",
+      "source": "workText:dvorak-string-quintet-3",
+      "sourceHash": "bcb7f7d8c0c11db5",
+      "status": "published"
+    },
+    {
+      "id": "work:bruckner-string-quintet",
+      "locale": "it",
+      "source": "workText:bruckner-string-quintet",
+      "sourceHash": "f4ca34503aff5715",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-string-quintet",
+      "locale": "it",
+      "source": "workText:glazunov-string-quintet",
+      "sourceHash": "51c988e037c26e7f",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-string-quintet",
+      "locale": "it",
+      "source": "workText:schubert-string-quintet",
+      "sourceHash": "7cd59191de6b8709",
       "status": "published"
     }
   ]

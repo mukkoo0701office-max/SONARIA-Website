@@ -12,7 +12,7 @@
 | P0 | 承認前に広告が出る | 出ない（ID・モード未設定） | 設定を環境変数にし、`ADSENSE_MODE` が `off` の間は広告コードを読み込まないことを CI で検査 |
 | P0 | ダウンロードボタンの近くの広告 | 問題なし | 楽譜の詳細は出典・更新日の後。表記は「広告」のみ。誘導文・矢印なし |
 | P1 | www.straura.jp が同じ内容を返す（転送されない） | canonical は straura.jp | **運営者**: Cloudflare の「ルール → リダイレクト ルール」で www → straura.jp（301）を設定 |
-| P1 | 解説の無い楽譜ページ（29 作品） | 内容が薄い | **広告を出さない**ようにした。解説の追記は TODO（下の一覧） |
+| P1 | 解説の無い楽譜ページ（29 作品） | 内容が薄い | 広告を出さないようにした → **2026-12-09 に 29 作品の解説を追加（6 言語）**。解説が無い作品は 0 |
 | P1 | 講師ディレクトリが 0 人 | 空の一覧 | 掲載 0 人の間は noindex・sitemap から外す（講師を掲載したら自動で戻る） |
 | P1 | プライバシーポリシーの PDF 配信元が GitHub のまま | 事実と違う | Cloudflare に修正（6 言語） |
 | P1 | EEA・英国・スイスの同意 | 準備中 | 同意モード（既定で拒否）を GA4 に追加。**運営者**: AdSense の「プライバシーとメッセージ」で Google 認定 CMP のメッセージを作成・公開 |
@@ -31,35 +31,6 @@
 - お問い合わせ・運営者（STRAURA について／管理人について）・プライバシーポリシー・特定商取引法に基づく表示・楽譜の利用条件と権利者の窓口がある
 - 広告を置かないページ: 依頼フォーム・問い合わせ・講師登録・法務・管理画面
 
-## 解説の無い作品（TODO: 運営者または追記の依頼）
+## 解説の無い作品
 
-`node -e` で再集計できる（`frontend/src/data/scores/workTexts.json` に `summary.ja` が無い作品）。2026-12-09 時点 29 作品。
-- `schubert-string-quartet-12` 弦楽四重奏曲第12番 ハ短調「四重奏断章」 D.703
-- `schubert-string-quartet-13` 弦楽四重奏曲第13番 イ短調「ロザムンデ」 D.804
-- `schubert-string-quartet-14` 弦楽四重奏曲第14番 ニ短調「死と乙女」 D.810
-- `schubert-string-quartet-15` 弦楽四重奏曲第15番 ト長調 D.887
-- `schumann-string-quartet-1` 弦楽四重奏曲第1番 イ短調 Op.41-1
-- `schumann-string-quartet-2` 弦楽四重奏曲第2番 ヘ長調 Op.41-2
-- `schumann-string-quartet-3` 弦楽四重奏曲第3番 イ長調 Op.41-3
-- `tchaikovsky-string-quartet-1` 弦楽四重奏曲第1番 ニ長調 Op.11
-- `tchaikovsky-string-quartet-2` 弦楽四重奏曲第2番 Op.22
-- `tchaikovsky-string-quartet-3` 弦楽四重奏曲第3番 変ホ短調 Op.30
-- `verdi-string-quartet` 弦楽四重奏曲 ホ短調
-- `smetana-string-quartet-1` 弦楽四重奏曲第1番 ホ短調「わが生涯より」
-- `borodin-string-quartet-1` 弦楽四重奏曲第1番 イ長調
-- `grieg-string-quartet-1` 弦楽四重奏曲第1番 ト短調 Op.27
-- `sibelius-string-quartet` 弦楽四重奏曲 ニ短調「親愛なる声」 Op.56
-- `elgar-string-quartet` 弦楽四重奏曲 ホ短調 Op.83
-- `dvorak-string-quartet-10` 弦楽四重奏曲第10番 変ホ長調 Op.51
-- `dvorak-string-quartet-11` 弦楽四重奏曲第11番 ハ長調 Op.61
-- `dvorak-string-quartet-12` 弦楽四重奏曲第12番 ヘ長調「アメリカ」 Op.96
-- `dvorak-string-quartet-13` 弦楽四重奏曲第13番 ト長調 Op.106
-- `mendelssohn-string-quintet-1` 弦楽五重奏曲第1番 イ長調 Op.18
-- `mendelssohn-string-quintet-2` 弦楽五重奏曲第2番 変ロ長調 Op.87
-- `brahms-string-quintet-1` 弦楽五重奏曲第1番 ヘ長調 Op.88
-- `brahms-string-quintet-2` 弦楽五重奏曲第2番 ト長調 Op.111
-- `dvorak-string-quintet-2` 弦楽五重奏曲第2番 ト長調 Op.77（コントラバス入り）
-- `dvorak-string-quintet-3` 弦楽五重奏曲第3番 変ホ長調 Op.97
-- `bruckner-string-quintet` 弦楽五重奏曲 ヘ長調 WAB 112
-- `glazunov-string-quintet` 弦楽五重奏曲 イ長調 Op.39
-- `schubert-string-quintet` 弦楽五重奏曲 ハ長調 D.956
+2026-12-09 に 29 作品（シューベルト・シューマン・チャイコフスキー・ドヴォルザークの弦楽四重奏曲、メンデルスゾーン・ブラームス・ブルックナー・グラズノフ・シューベルトの弦楽五重奏曲など）の解説を `workTexts.json` に追加した（作曲年・献呈・初演・通称の由来など広く知られた事実だけ。2026-11-28 の運営者の決定に従う）。今後追加する作品も解説を付けてから公開する。
