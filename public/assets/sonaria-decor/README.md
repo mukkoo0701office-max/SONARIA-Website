@@ -396,3 +396,11 @@ Both are static, scalable SVGs using approved navy `#182B45` and restrained gold
 - `seasonal/autumn-bookends.svg` — September–November; transparent 960×540 viewBox, 521 ASCII bytes. Small bookends and three differently tilted book spines in the upper-right, with restrained lower-left rules; distinct from autumn roof tiles, folded paper, basket and botanical motifs.
 
 Both are static scalable SVGs in approved navy `#182B45` and restrained gold `#B79656`, without scripts, external references, fonts, animation, string instruments or bows. Decorative only: place at most one overlay behind section content. For `<img>`, set `alt=""` and `aria-hidden="true"`; apply `pointer-events:none` on the decorative layer. Check 320px mobile cropping and foreground contrast, and avoid overlapping controls or important text. These motifs do not indicate real travel, weather, calendar dates or book availability. Asset branch only: no production imports, main merge, screen changes or deployment.
+
+
+## 2026-12-10 seasonal margin accents (winter hourglass / summer sunhat)
+
+- `seasonal/winter-hourglass-outline.svg` — December–February; transparent 960×540 viewBox, 559 ASCII bytes. A small outlined hourglass at the upper-right with a subtle gold sand shape and two short lower-left margin rules. Distinct from winter boots, scarf, snowbank and window motifs. Purely decorative; not a timer or time indicator.
+- `seasonal/summer-woven-sunhat.svg` — June–August; transparent 960×540 viewBox, 574 ASCII bytes. A small woven summer sunhat at the upper-right with a restrained gold band and two short lower-left rules. Distinct from parasols, deckchairs, maps and glassware; not a weather or UV indicator.
+
+Both are static responsive SVGs in approved navy `#182B45` and restrained gold `#B79656`. No scripts, fonts, external references, animation, string instruments or bows. Intended only for optional background accents, at most one overlay per section behind content. When used as an `<img>`, set `alt=""` and `aria-hidden="true"`; use `pointer-events:none`. Verify readability, contrast and cropping at 320px before integration. These remain asset-branch proposals only: no production import, main merge, existing-screen changes or deployment.
