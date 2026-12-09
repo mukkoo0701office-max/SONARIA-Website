@@ -1,3 +1,25 @@
+# 2026-12-10 07:22 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** GitHub compare: 前回main `e6fc186c52a1353bf0ea4e28bed11360daf21a08` と現行mainは identical（追加0コミット、変更0ファイル）。前回の監査本文・未解決課題・履歴を下記に全文保持。今回、`CLAUDE.md`、UI設計書、Cloudflare Pages workflow、R2同期、管理画面ログイン、GA4集計、AdSenseローダーをmainから再取得。各blobは前回の記録と一致。公開 `https://straura.jp/` は閲覧ツールで取得不可。スマホ/PC実機・CI実行・本番GA4/決済/メール/予約/Appleカレンダーは未検証。
+
+## 重要度上位5件（根拠・再現・影響・Claude指示・文面）
+
+1. **OPS-CI-001｜最優先・継続**。対象：`.github/workflows/cloudflare-pages.yml`（blob `04e2ca51`）、`.github/workflows/ci.yml`。**確認済み**：本番デプロイはmain pushで独立起動し、別CIの同一SHA成功を待つ明示的ゲートがない。workflow内の本番チェックは存在するが別CI依存とは異なる。**再現**：隔離PRで必須CI失敗を模擬し、デプロイ条件を確認。本番への意図的失敗デプロイはしない。**影響（推測）**：別CI不合格の変更が公開される可能性。**Claude指示**：同一SHAのlint/test/翻訳検査成功を本番公開条件にする。PRプレビューは維持。**文面改善前→後**：「ビルド成功、公開」→「必須品質検査に合格したため公開可能」。
+
+2. **R2-INTEGRITY-001｜最優先・継続**。対象：`tools/r2/sync-releases.mjs`（blob `e25a0e83`）。**確認済み**：`(!v.sha256 || !done.sha256 || done.sha256 === v.sha256)` はSHA欠落時もサイズ一致でskipでき、ダウンロード後に算出したSHAを期待値と比較せずPUTする。**再現**：期待SHA不一致PDF・SHA欠落manifestのモックを用意し、PUT/skipの有無を検証。**影響（推測）**：誤版・破損PDF配信。**Claude指示**：期待SHA必須化・PUT前照合・不一致停止・manifest再検証・回帰テスト。**文面改善前→後**：「R2へ複製しました」→「SHA-256の一致を確認して複製しました」。
+
+3. **GA4-UNIQUE-001｜高・継続**。対象：`supabase/functions/analytics/index.ts`、`frontend/src/admin/aggregate.ts`（blob `f9f849a2`）、`frontend/src/admin/views/AnalyticsView.tsx`。**確認済み**：`trafficByDay` は同一日の複数レコードの `visitors` を加算する。前回監査ではGA4のdate×pagePath別totalUsersの集計経路を確認。**再現**：同じ100人が2ページ閲覧するモックを渡し、200と表示されないか検証。**影響（推測）**：ユニーク利用者の過大表示。**Claude指示**：日別・期間全体のユニーク利用者をGA4から独立取得し、ページ別重複あり値と分ける。週/月の日別ユニーク合算も禁止。**文面改善前→後**：「利用者 200」→「ユニーク利用者 100（期間全体）／ページ別人数は重複あり」。
+
+4. **ADM-AUTH-001｜高・継続**。対象：`frontend/src/admin/views/LoginView.tsx`（blob `bc948e0a`）。**確認済み**：`submit` 内の `adminAuth.login` と `refreshSession` にcatch/finallyがなく、reject時にbusyや入力の復旧が保証されない。**再現**：両Promiseのrejectをモックし、busy解除・パスワード消去・再試行・role=alertを確認。**影響（推測）**：ログイン画面固着。**Claude指示**：try/catch/finallyとエラー文言、機密入力クリア、例外テストを追加。**文面改善前→後**：「送信中…」→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、再度お試しください」。
+
+5. **ADS-SPA-001｜高・継続（本番発生未確認）**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`（blob `00241573`）、`frontend/src/lib/adsense.ts`。**確認済み**：除外パスでは新規Scriptを返さないが、許可ページで外部スクリプトが挿入した広告を遷移後に取り除く保証は当該コンポーネントにない。**再現**：隔離広告環境で許可ページ→法務・申込ページへSPA遷移し、直アクセスと比較。**影響（推測）**：除外ページで広告が残る可能性。**Claude指示**：AdSense管理画面でページ除外設定、SPA遷移E2Eテスト、審査前MODE=offを維持。**文面改善前→後**：「除外ページで読み込まない」→「直アクセス・サイト内遷移の双方で広告非表示を確認する」。
+
+## 横断・未解決の引継ぎ
+
+`CLAUDE.md`（blob `95013172`）にはSTRAURA確定と「正式名称SONARIAのまま」の旧記述が同居。UI設計書（blob `7fe11873`）には旧ブランド、旧PDF公開条件、さくらホスティング前提が残る。確定決定0004/0008/0009/0010を優先し、旧記述は履歴へ分離する（文面「正式名称はSONARIAのまま」→「対外ブランドはSTRAURA。内部識別子はSONARIAを維持」）。一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、ボタン・フォーム・モーダル・エラー表示、管理操作数、料金・納期・円/USD・6言語、通知・メール・予約・Appleカレンダー・添付廃止の未解決/要検証事項は以下の過去記録から継承。**解消判定なし**。本体コード・他ファイル・mainは変更せず、PRはマージしない。
+
+---
+
 # 2026-12-10 06:21 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** GitHub compareで前回main `e6fc186c52a1353bf0ea4e28bed11360daf21a08` と現行mainがidentical（追加0コミット・変更0ファイル）。前回の監査レポート全文を引き継ぐ。今回は主要6ファイルの実内容とblob SHAを再取得し、いずれも前回の記録と一致。公開 `https://straura.jp/` は閲覧ツールで取得不可。スマホ/PC実機、CI実行、GA4・Stripe・メール・予約・Appleカレンダー本番接続は未検証。
