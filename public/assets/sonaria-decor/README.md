@@ -381,3 +381,10 @@ Both are static responsive SVGs using approved navy `#182B45` and restrained gol
 - `seasonal/summer-lemonade-glass.svg` — June–August; transparent 960×540 SVG. A small glass with ice, a citrus slice and a straw in the upper-right, with fine lower-left gold rules. Different from the existing water carafe, deckchair and sail motifs.
 
 Both are static responsive SVGs in approved navy `#182B45` and restrained gold `#B79656`; no scripts, external resources, fonts, animations, string instruments or bows. Decorative only: one overlay per section behind readable content. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on the image layer; verify contrast and 320px mobile crop. These are not weather or calendar indicators. Asset branch only: no production import, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-10 botanical margin accents (spring / autumn)
+- `seasonal/spring-lily-of-valley.svg` — March–May; transparent 960×540 viewBox; 595 UTF-8 bytes. Three small bell-shaped lily-of-the-valley blossoms at the upper-right, with two short margin rules at the lower-left. Unlike the existing magnolia, iris and fern studies, this is a sparse hanging-flower silhouette.
+- `seasonal/autumn-grape-tendril.svg` — September–November; transparent 960×540 viewBox; 587 UTF-8 bytes. A small grape cluster and curled vine tendril at the upper-right, with understated lower-left rules. Unlike the existing persimmon, chestnut and seed-pod studies, this uses a climbing-vine composition.
+
+Both are static, scalable SVGs using approved navy `#182B45` and restrained gold `#B79656`; no animation, scripts, external dependencies, fonts, string instruments or bows. Decorative only: place at most one behind a section's content, using `alt=""`, `aria-hidden="true"`, and CSS `pointer-events:none`. Keep the motifs away from text and controls; verify foreground contrast and cropping at 320px mobile width before any future integration. No production imports, main merge, or deployment.
