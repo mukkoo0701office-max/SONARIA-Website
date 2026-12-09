@@ -365,3 +365,11 @@ Both are scalable static SVGs in approved navy `#182B45` and restrained gold `#B
 - `seasonal/winter-folded-scarf.svg` — December–February; transparent 960×540 viewBox, 591 ASCII bytes. A neatly folded scarf with quiet textile folds and fringe at the upper-right, plus restrained lower-left gold rules. Distinct from winter mittens, wool stitches, window condensation and mountain silhouettes.
 
 Both are static, responsive SVGs using approved navy `#182B45` and subtle gold `#B79656`; no animation, scripts, fonts, external dependencies, string instruments or bows. Decorative only: use one overlay per section, behind foreground content. For an `<img>`, set `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on the decorative layer. Test 320px mobile cropping and actual text/control contrast; do not overlay essential information. These assets are not weather or calendar indicators. Stored on the asset branch only; no production imports, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-10 quiet garden / architectural seasonal margins
+
+- `seasonal/spring-garden-trowel.svg` — March–May; transparent 960×540 viewBox, 502 ASCII bytes. Small upper-right garden trowel outline with two lower-left gold rules. Distinct from the existing watering can, garden path, seed envelope and ceramic planter motifs.
+- `seasonal/autumn-stone-lantern.svg` — September–November; transparent 960×540 viewBox, 544 ASCII bytes. Small upper-right traditional stone garden lantern silhouette with a restrained gold window detail and lower-left rules. Distinct from roof tiles, terrace, paper crane and ceramic pitcher motifs; not a clickable lamp control.
+
+Both are static responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`, without scripts, external resources, fonts, animation, string instruments or bows. Decorative only: use one overlay per section behind content; with `<img>` set `alt=""` and `aria-hidden="true"` and apply `pointer-events:none`. Verify text/control contrast and 320px mobile crop before adoption. These are not actual season or weather indicators. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
