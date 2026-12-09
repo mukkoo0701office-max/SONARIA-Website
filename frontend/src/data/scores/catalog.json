@@ -10009,26 +10009,6 @@
        "bytes": 212024
       },
       {
-       "id": "viola",
-       "part": "viola",
-       "file": "/scores/haydn-cello-concerto-1/Haydn_Cello-Concerto-No1-HobVIIb-1_Viola-1.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Haydn_Cello-Concerto-No1-HobVIIb-1_Viola-1.pdf",
-       "filename": "Haydn_Cello-Concerto-No1-HobVIIb-1_Viola-1.pdf",
-       "preview": {
-        "file": "/scores/haydn-cello-concerto-1/viola-p1.jpg",
-        "width": 600,
-        "height": 850
-       },
-       "sha256": "5ef6f6152efd2954a92c59dce14cbc312cb4e519d94fc5ce304dcd276b5b5f9f",
-       "originalSha256": "35b9d6e7bed4a898a9d8c3cb0fdcaaa6ddc86d88eb2cd9ea6952098a7815e492",
-       "pages": 7,
-       "bytes": 167220,
-       "label": {
-        "ja": "オーケストラ",
-        "en": "オーケストラ"
-       }
-      },
-      {
        "id": "other-vc-cb",
        "part": "other",
        "file": "/scores/haydn-cello-concerto-1/Haydn_Cello-Concerto-No1-HobVIIb-1_Other-Vc-Cb.pdf",
