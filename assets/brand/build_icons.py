@@ -67,3 +67,29 @@ fav.resize((256, 256), Image.LANCZOS).save(ROOT / "frontend" / "public" / "favic
 hdr = Image.open(SRC / "community-header-original.png").convert("RGB")
 hdr.resize((1600, round(1600 * hdr.height / hdr.width)), Image.LANCZOS).save(ROOT / "frontend" / "public" / "images" / "site" / "community-header.jpg", quality=86, optimize=True, progressive=True)
 print("done")
+
+# レッスン予約のアイコン（2026-12-10 運営者が指定した画像 lesson-icon-original.png。白地の中央に角丸の正方形）。
+# 角丸の外の白を、四隅付近の色を広げて埋めた正方形にする（iPhone・Android が自分で角を丸めるため）。縁の白いにじみは内側で切る
+from PIL import ImageDraw, ImageFilter, ImageChops  # noqa: E402
+
+def lesson_square(path: Path) -> Image.Image:
+    im = Image.open(path).convert("RGB")
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 40 else 0)
+    x0, y0, x1, y1 = diff.getbbox()
+    s = max(x1 - x0, y1 - y0)
+    sq = im.crop((x0, y0, x0 + s, y0 + s))
+    pad = round(s * 0.21)
+    corners = [sq.getpixel(p) for p in [(pad, pad), (s - pad, pad), (pad, s - pad), (s - pad, s - pad)]]
+    small = Image.new("RGB", (2, 2))
+    small.putdata(corners)
+    base = small.resize((s, s), Image.BILINEAR)
+    inset = round(s * 0.02)
+    mask = Image.new("L", (s, s), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([inset, inset, s - 1 - inset, s - 1 - inset], radius=round(s * 0.2), fill=255)
+    base.paste(sq, (0, 0), mask.filter(ImageFilter.GaussianBlur(3)))
+    return base.convert("RGBA")
+
+lesson = lesson_square(SRC / "lesson-icon-original.png")
+save_png(lesson, 180, "lesson-apple-touch-icon.png", background=(255, 255, 255, 255))
+save_png(lesson, 192, "lesson-icon-192.png")
+save_png(lesson, 512, "lesson-icon-512.png")

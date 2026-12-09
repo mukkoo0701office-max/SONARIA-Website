@@ -5,6 +5,7 @@ import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
 import { lessonCopy, lessonLocales } from "@/data/lessonBooking";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { lessonIcons } from "@/data/brandIcons";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const t = lessonCopy(locale).book;
   // 個人情報を入れるフォームなので検索エンジンには載せない
-  return { title: t.title, description: t.lead, robots: { index: false, follow: true } };
+  // ホーム画面に追加したときのアイコンは「Lesson Scheduler」（data/brandIcons.ts の lessonIcons）
+  return { title: t.title, description: t.lead, robots: { index: false, follow: true }, ...lessonIcons };
 }
 
 export default async function Page({ params }: Props) {
