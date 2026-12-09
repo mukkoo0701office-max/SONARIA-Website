@@ -6,20 +6,25 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 // 静的書き出し（さくらのレンタルサーバで配信するため）。
 // trailingSlash: /ja/scores/ を ja/scores/index.html として出力し、Apache でそのまま配信できるようにする。
-// 管理画面（src/app/(admin)/admin/*.admin.tsx）は SONARIA_ADMIN_PREVIEW=1 のビルドでだけページとして生成する。
-// 認証サーバーが未接続のため、本番・GitHub Pages のビルドには管理画面もデモデータも含めない（CI の「No admin in production build」で検査）。
+// 管理画面（src/app/(admin)/admin/*.admin.tsx）をページとして生成するビルド:
+// - SONARIA_ADMIN_PREVIEW=1 … 確認用。デモ閲覧（架空のデータ）つき
+// - SONARIA_ADMIN=1        … 本番（straura.jp。2026-12-09 運営者の決定 docs/decisions/0010）。ログインだけ・デモなし
+// どちらも無いビルドには管理画面を含めない（CI の「No admin console in production build」で検査）。
 // 確認方法: SONARIA_ADMIN_PREVIEW=1 npm run dev → http://localhost:3000/admin/
 const adminPreview = process.env.SONARIA_ADMIN_PREVIEW === "1";
+const adminPages = adminPreview || process.env.SONARIA_ADMIN === "1";
 
 const nextConfig: NextConfig = {
   output: "export",
-  pageExtensions: adminPreview ? ["admin.tsx", "tsx", "ts"] : ["tsx", "ts"],
+  pageExtensions: adminPages ? ["admin.tsx", "tsx", "ts"] : ["tsx", "ts"],
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
   // 未設定でも必ず値を持たせ、ビルド時に定数として埋め込む（本番ビルドでデモデータを除くため）
   env: {
     NEXT_PUBLIC_PREVIEW: process.env.NEXT_PUBLIC_PREVIEW ?? "0",
+    // 管理画面のデモ閲覧（架空のデータ）を含めるか。確認用ビルドだけ "1"（src/admin/AdminContext.tsx で枝ごと捨てる）
+    NEXT_PUBLIC_ADMIN_DEMO: adminPreview ? "1" : "0",
     // 検索エンジンへの掲載可否と公開 URL（lib/seo.ts）。正式公開の判断までは未設定のまま
     NEXT_PUBLIC_INDEXABLE: process.env.NEXT_PUBLIC_INDEXABLE ?? "0",
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "",

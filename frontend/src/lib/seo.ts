@@ -6,7 +6,7 @@ import { alternateLanguages, localeConfig, locales, type Locale } from "@/lib/i1
 // - NEXT_PUBLIC_SITE_URL: 公開 URL（basePath を含む。例: https://example.jp）。
 //   [要決定] 正式公開ドメインが決まるまで、本番の値は未設定。未設定のあいだ canonical・hreflang は出さない
 // - NEXT_PUBLIC_INDEXABLE: "1" のときだけ検索エンジンへの掲載を許可する。
-//   プレビュー（NEXT_PUBLIC_PREVIEW=1）は常に noindex。正式公開の判断が下るまで本番も既定で noindex
+//   プレビュー（NEXT_PUBLIC_PREVIEW=1）は常に noindex。未指定のビルドも noindex（2026-12-09 から Cloudflare の本番ビルドは "1"。docs/decisions/0010）
 //   （プレビューの設定が本番に引き継がれる事故と、未承認のまま本番が掲載される事故の両方を防ぐ）
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");

@@ -77,7 +77,7 @@ jobs:
           # 運営者の決定（2026-11-28）で pending の版も本番で公開する。ただし「権利確認前」の表示は本番では出さない
           if grep -rq --include="*.html" "権利確認前" out/ja/scores/ 2>/dev/null; then echo "pending-rights label must not appear in production"; exit 1; fi
 
-      # 管理画面は認証サーバーが未接続のため、本番ビルドに含めない（SONARIA_ADMIN_PREVIEW=1 のときだけ生成。next.config.ts）
+      # 管理画面は SONARIA_ADMIN（本番）か SONARIA_ADMIN_PREVIEW（確認用）を付けたビルドだけで生成する（next.config.ts）。付けないビルドには含めない
       - name: No admin console in production build
         run: |
           test ! -e out/admin || { echo "admin console leaked into production build"; exit 1; }
@@ -127,9 +127,16 @@ jobs:
           grep -q '<link rel="canonical" href="https://example.invalid/ja/scores/"' out/ja/scores/index.html || { echo "canonical missing"; exit 1; }
           if grep -q 'name="robots" content="noindex' out/ja/scores/index.html; then echo "launch build must be indexable"; exit 1; fi
           grep -q "<loc>https://example.invalid/ja/scores/</loc>" out/sitemap.xml || { echo "sitemap missing pages"; exit 1; }
+          # 本番の管理画面（SONARIA_ADMIN=1。2026-12-09 docs/decisions/0010）: ログインの画面はあり、デモ閲覧（架空のデータ）は無い・検索に載せない
+          test -f out/admin/index.html || { echo "admin console missing in launch build"; exit 1; }
+          if grep -rq "SONARIA_ADMIN_DEMO_DATA" out/; then echo "admin demo data leaked into launch build"; exit 1; fi
+          grep -q 'name="robots" content="noindex' out/admin/index.html || { echo "admin must be noindex"; exit 1; }
+          grep -q "Disallow: /admin/" out/robots.txt || { echo "robots.txt must hide /admin/"; exit 1; }
+          if grep -rq "デモ講師" out/; then echo "demo teacher data leaked into launch build"; exit 1; fi
         env:
           NEXT_PUBLIC_INDEXABLE: "1"
           NEXT_PUBLIC_SITE_URL: https://example.invalid
+          SONARIA_ADMIN: "1"
 
       - name: Upload lockfile
         if: always() && hashFiles('frontend/package-lock.json') != ''

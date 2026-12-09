@@ -56,7 +56,8 @@ export const adminAuth: AdminAuth = {
   },
   async currentSession() {
     try {
-      if (sessionStorage.getItem(DEMO_KEY) === "1") return { kind: "demo" };
+      // デモ閲覧は確認用ビルドだけ（本番では印が残っていても無視する）
+      if (process.env.NEXT_PUBLIC_ADMIN_DEMO === "1" && sessionStorage.getItem(DEMO_KEY) === "1") return { kind: "demo" };
     } catch {
       // 何もしない
     }

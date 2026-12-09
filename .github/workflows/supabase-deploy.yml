@@ -29,7 +29,7 @@ jobs:
       PROJECT_REF: oqhehjaeqjsuyblokonz
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS || 'https://mukkoo0701office-max.github.io,https://sonaria-website.pages.dev' }}
+      ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS || 'https://mukkoo0701office-max.github.io,https://sonaria-website.pages.dev,https://straura.jp,https://www.straura.jp' }}
       # 任意: 管理人への通知メール（両方そろったときだけ関数に登録する）
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       ADMIN_NOTIFY_EMAIL: ${{ secrets.ADMIN_NOTIFY_EMAIL }}
@@ -47,7 +47,7 @@ jobs:
       # カード入力欄に使う公開可能キー（pk_test_…。公開してよい値なので Variables）。関数の設定に入れ、payment-config がフォームに渡す
       # Variables・Secrets のどちらに、どちらの名前で登録しても拾う（登録場所の間違いで動かない、を無くす）
       STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || vars.STRIPE_PUBLISHABLE_KEY || secrets.STRIPE_PUBLISHABLE_KEY }}
-      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://mukkoo0701office-max.github.io/SONARIA-Website' }}
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://straura.jp' }}
     steps:
       - name: Confirm
         run: |
