@@ -302,3 +302,11 @@ Both are static scalable decorative SVGs using approved navy `#182B45` and gold 
 - `seasonal/winter-knitted-mittens.svg` — December–February; 960×540 transparent viewBox; 660 ASCII bytes. A pair of small outlined knitted mittens with subtle cuffs and one gold connecting line at the upper-right, plus lower-left margin rules. Distinct from wool-stitch texture, tea steam, snowbank and frost assets. Decorative only, not a temperature indicator.
 
 Both are static, scalable SVGs with approved navy `#182B45` and gold `#B79656`, no scripts, external assets, fonts, animation, string instruments or bows. Display no more than one optional overlay per section behind foreground content. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on the decorative layer; test 320px mobile crop and foreground contrast. Do not place over text or controls. Stored on the asset branch only; no production imports, main merge, or deployment.
+
+
+## 2026-12-09 seasonal margin studies (spring watering can / autumn maple samaras)
+
+- `seasonal/spring-watering-can.svg` — March–May; transparent 960×540 viewBox, 551 ASCII bytes. Small upper-right watering can outline with a few stationary droplets and two subtle lower-left gold rules. Unlike existing spring planters, tulip vase and fern, this depicts the gardening tool rather than the plant.
+- `seasonal/autumn-maple-samaras.svg` — September–November; transparent 960×540 viewBox, 591 ASCII bytes. Upper-right pair of winged maple seeds with minimal gold margin rules, distinct from autumn seed pods, ginkgo, reeds and fruit motifs.
+
+Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, external references, fonts, animation, string instruments or bows. Decorative only: use at most one overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none` on its layer. Verify cropping at 320px and text/control contrast before production use; these are not semantic indicators of season or actual weather. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
