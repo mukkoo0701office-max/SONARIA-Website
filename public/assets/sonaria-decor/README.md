@@ -287,3 +287,10 @@ Both are static, scalable decorative SVGs using approved navy `#182B45` and gold
 - `seasonal/autumn-woven-basket.svg` — September–November; transparent 960×540 viewBox. Small upper-right woven-basket silhouette with subtle navy cross-lines and gold rim, distinct from existing seed pods, terraces, reeds and fruit motifs.
 
 Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, animation, fonts, external assets, string instruments or bows. Use at most one background overlay per section with `alt=""`, `aria-hidden="true"` and `pointer-events:none` on the decorative layer. Keep away from text and interactive controls, verify contrast and cropping at 320px, and avoid treating either as a semantic date or weather indicator. Stored on the asset branch only; no production imports, main merge, or deployment.
+
+## 2026-12-09 ceramic seasonal margin accents
+
+- `seasonal/spring-ceramic-planter.svg` — March–May; transparent 960×540 viewBox, 575 UTF-8 bytes. Small upper-right ceramic planter with restrained sprouting leaves and short lower-left gold rules; unlike the existing spring tulip vase, fern, seed and garden motifs, the focus is a simple potted sprout.
+- `seasonal/autumn-ceramic-pitcher.svg` — September–November; transparent 960×540 viewBox, 554 UTF-8 bytes. Small upper-right ceramic pitcher with a handle and two restrained dried-leaf marks, plus lower-left gold rules; distinct from autumn woven basket, seed pod, chestnut and terraces.
+
+Both are static scalable decorative SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, external fonts/assets, animation, string instruments or bows. Intended for quiet background margins only, one overlay per section. For `<img>`, set `alt=""` and `aria-hidden="true"`; keep the layer `pointer-events:none`. Check 320px mobile cropping and foreground text/control contrast; do not treat either as a semantic date or weather indicator. Saved only to the asset branch, with no production import, main merge, existing-screen change or deployment.
