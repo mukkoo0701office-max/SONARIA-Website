@@ -1,4 +1,4 @@
-"""運営者が承認したブランド画像（assets/brand/*-original.png）から、サイトのアイコン一式を作る。
+"""運営者が承認したブランド画像（2026-12-09 から STRAURA: app・favicon＝白地、admin＝紺地）（assets/brand/*-original.png）から、サイトのアイコン一式を作る。
 実行: python3 assets/brand/build_icons.py（リポジトリのルートで）
 - 画像は描き直さない。金の枠の外側（白地・影）を切り取り、角の外側を透明にして縮小するだけ
 - apple-touch-icon は透明にできない（iOS が黒で埋める）ため、角の外側を白で埋める
