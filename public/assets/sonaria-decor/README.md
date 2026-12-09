@@ -326,3 +326,11 @@ Both are static, scalable SVGs in approved navy `#182B45` and gold `#B79656`, wi
 - `seasonal/spring-birdhouse-outline.svg` — March–May; transparent 960×540 viewBox, 459 ASCII bytes. Small upper-right geometric birdhouse and lower-left margin rules; distinct from the existing kite, bridge, watering can, planters and flower motifs.
 
 Both are scalable static SVGs in approved navy `#182B45` and restrained gold `#B79656`, without scripts, external resources, fonts, animation, string instruments or bows. Decorative only: at most one background overlay per section; for an `<img>` use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Test 320px mobile crop and actual foreground contrast, avoiding text and controls. These do not communicate actual season or weather. Stored only in the asset branch; no production import, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-09 seasonal paper / glass margin accents
+
+- `seasonal/autumn-origami-crane.svg` — September–November; transparent 960×540 SVG (437 UTF-8 bytes). Small folded-paper crane geometry at the upper-right and quiet lower-left rules; distinct from existing pinecone, seed, fan, basket and fruit motifs. Decorative, not an icon or action.
+- `seasonal/winter-window-condensation.svg` — December–February; transparent 960×540 SVG (453 UTF-8 bytes). Quiet window frame with a few static condensation traces; unlike the existing winter lantern window, icicles, arches and tea steam. Not a weather report or interactive window.
+
+Static, scalable SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, external assets, fonts, animation, string instruments or bows. Use one decorative overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Check 320px mobile cropping and foreground contrast; do not overlap text or controls. Asset branch only; no production import, main merge or deployment.
