@@ -256,3 +256,11 @@ Both are static, responsive, decorative-only SVGs using approved navy `#182B45` 
 - `seasonal/winter-plum-branch.svg` — December–February; 960×540 transparent viewBox, 588 ASCII bytes. Small upper-right plum branch with two restrained five-petal blossom outlines and subtle lower-left rules. Distinct from winter camellia, pine, snowbank and bare-branch motifs.
 
 Both are scalable static SVGs using approved navy `#182B45` and restrained gold `#B79656`. No scripts, fonts, external assets, animation, string instruments or bows. Use at most one decorative overlay per section behind readable foreground content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and text/control contrast; do not treat these as semantic dates or weather indicators. Asset-branch proposals only: no production imports, main merge, existing-screen edits or deployment.
+
+
+## 2026-12-09 seasonal studies (spring tulip vase / summer paper fan)
+
+- `seasonal/spring-tulip-vase.svg` — March–May; 960×540 transparent viewBox; 552 ASCII bytes. Small upper-right tulip bloom in a simple vase with restrained gold edge lines. Distinct from existing spring iris, fern, dew, garden path, kite, and petal studies.
+- `seasonal/summer-paper-fan.svg` — June–August; 960×540 transparent viewBox; 492 ASCII bytes. Upper-right open hand-fan with fine radial ribs and a short handle, distinct from summer awning, bamboo shade, shell, water glints, and linen motifs.
+
+Both are standalone static responsive SVGs in approved navy `#182B45` and gold `#B79656`. No scripts, animation, external assets, fonts, string instruments or bows. Intended as optional decoration only: place at most one overlay behind content; use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Keep away from text and controls; verify 320px mobile cropping and actual foreground contrast before use. Not a semantic month/weather indicator. Saved only to the asset branch, without production imports, main merge, existing-page edits or deployment.
