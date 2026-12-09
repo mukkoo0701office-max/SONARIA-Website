@@ -264,3 +264,10 @@ Both are scalable static SVGs using approved navy `#182B45` and restrained gold 
 - `seasonal/summer-paper-fan.svg` — June–August; 960×540 transparent viewBox; 492 ASCII bytes. Upper-right open hand-fan with fine radial ribs and a short handle, distinct from summer awning, bamboo shade, shell, water glints, and linen motifs.
 
 Both are standalone static responsive SVGs in approved navy `#182B45` and gold `#B79656`. No scripts, animation, external assets, fonts, string instruments or bows. Intended as optional decoration only: place at most one overlay behind content; use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Keep away from text and controls; verify 320px mobile cropping and actual foreground contrast before use. Not a semantic month/weather indicator. Saved only to the asset branch, without production imports, main merge, existing-page edits or deployment.
+
+## 2026-12-09 seasonal studies (spring stone bridge / winter tea steam)
+
+- `seasonal/spring-stone-bridge.svg` — March–May; 960×540 transparent SVG, 449 ASCII bytes. Restrained upper-right stone footbridge silhouette and two quiet water contours, with minimal lower-left gold rules. Distinct from spring garden paths, architectural terraces, buds and flowers.
+- `seasonal/winter-tea-steam.svg` — December–February; 960×540 transparent SVG, 464 ASCII bytes. Small upper-right teacup outline with two static steam curves and understated gold rules, unlike winter frost, icicles, bare branches, wool and lanterns.
+
+Both are static, scalable, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, fonts, external references, animation, string instruments or bows. Use at most one overlay per section behind readable content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Check 320px mobile cropping, foreground contrast, and whether imagery is culturally appropriate; neither implies live weather or date. These are proposals on the asset branch only, not imported into production or merged to main.
