@@ -15,7 +15,7 @@
 | `docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` | サイトマップ・データモデル・移行・広告・技術選定の検討案 | **ドラフト（未承認）** |
 | `docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md` | 講師検索・簡易プロフィールの UI 仕様（B案） | 承認済み（2026-11-23） |
 | `docs/SONARIA_FREE_SCORE_LIBRARY_AND_CATALOG_v1.0.md` | 無料楽譜ライブラリ・全作品一覧の UI 仕様 | 採用決定（2026-11-24・未実装） |
-| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0010） | 決定事項 |
+| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0011） | 決定事項 |
 | `docs/payments/`・`docs/admin/`・`docs/lessons/` | お支払い・管理画面・レッスン予約の設計と決定 | 決定事項（各文書の決定区分に従う） |
 | `docs/seo/SEARCH_CONSOLE.md` | 検索エンジン・AI 検索への対応方針と公開時の手順 | 決定事項 |
 | `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md` | 法的防御・セキュリティの監査結果と要承認事項 | 監査記録（専門家の確認は経ていない） |
@@ -97,6 +97,7 @@
 - URL は `/ja/...` と `/en/...`（ほか de・fr・es・it）。`/` の振り分けは Cloudflare Pages Functions（`frontend/functions/index.js`）
 - 静的書き出しのため、**`next/image` の最適化・Server Actions・API Routes・ミドルウェアは使わない**。画像は通常の `<img>`
 - **配信は Cloudflare Pages**（2026-12-08 決定 `docs/decisions/0008-cloudflare-hosting-20261208.md`。さくらは使わない）。**本番は https://straura.jp**（main をマージすると反映。0010）。PR の確認用は `<ブランチ名>.sonaria-website.pages.dev` と GitHub Pages（`/SONARIA-Website`）。straura.com が空けば .com を本命にする（0008）
+- 楽譜 PDF は Cloudflare R2（https://files.straura.jp）から配る。取り込みは今までどおり GitHub のリリース経由で、反映のたびに R2 へ自動で複製する（0011）
 - 管理画面は `SONARIA_ADMIN=1`（本番・ログインだけ）か `SONARIA_ADMIN_PREVIEW=1`（確認用・デモ閲覧つき）のビルドでだけ生成する
 
 ### サーバー処理 [確定]（`docs/decisions/0004-launch-decisions-20261128.md` #2）

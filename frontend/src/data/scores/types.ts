@@ -91,7 +91,7 @@ export type ScoreAsset = {
   part: Part;
   label?: Localized; // part が "other" のとき、または補足が必要なとき（例: 第2楽章のみ）
   file: string; // 本番で置くパス（public/ からのパス。例: /scores/kreisler-liebesleid/violin.pdf）
-  remote?: string | null; // PDF 本体の保存先（GitHub のリリースの添付ファイル）。プレビューではここから取得する
+  remote?: string | null; // PDF 本体の保存先（GitHub のリリースの URL。配信時は R2 に差し替える: catalog.ts の scoreFileUrl・docs/decisions/0011）
   filename: string; // ダウンロード時のファイル名
   preview?: { file: string; width: number; height: number } | null; // 1 ページ目の画像
   sha256: string; // STRAURA で文書情報を書き込んだ後の値
