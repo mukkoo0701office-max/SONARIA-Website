@@ -240,3 +240,11 @@ Both use approved navy `#182B45` and restrained gold `#B79656`; static scalable 
 - `seasonal/winter-bare-branch.svg` — December–February; transparent 960×540 SVG. Sparse leafless branch geometry in the upper-right with faint gold margin strokes. Distinct from pine, icicles, snowbank, frost and architectural motifs.
 
 Both are static, scalable, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, external assets, animation, fonts, instruments or bows. Use at most one overlay per section behind readable content; for `<img>` use `alt=""` and `aria-hidden="true"`, and set `pointer-events:none` on its wrapper. Test 320px mobile cropping and foreground contrast; do not overlay controls or imply real weather. No production import, main merge, screen changes or deployment.
+
+
+## 2026-12-09 seasonal margin studies (summer cloud / autumn seed pod)
+
+- `seasonal/summer-cloud-shadow.svg` — June–August; 960×540 transparent viewBox, 467 ASCII bytes. Small upper-right outlined summer cloud and a restrained under-shadow stroke; distinct from water glints, bamboo shade, breeze and sunlight overlays. For quiet section margins only, not a live weather symbol.
+- `seasonal/autumn-seed-pod.svg` — September–November; 960×540 transparent viewBox, 533 ASCII bytes. A fine branching seed-pod silhouette at upper-right with a single gold seed and understated lower-left rules; distinct from acorn, chestnut, fan, terraces and bare winter branches.
+
+Both are static, responsive, decorative-only SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, animation, external resources, string instruments or bows. Use no more than one overlay per section behind foreground content. For an image use `alt=""` and `aria-hidden="true"`; keep the wrapper `pointer-events:none`. Test 320px mobile crop and actual text/control contrast; never present these as semantic month/weather indicators. Stored on the asset branch only: no production import, main merge, existing-screen edits or deployment.
