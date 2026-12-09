@@ -53,3 +53,16 @@ test("今日やること: 新規・金額の確定待ち・入金待ち（カー
   ]);
   assert.deepEqual(c, { new: 2, scheduling: 1, priceToConfirm: 1, awaitingCard: 1, awaitingBank: 1, inProgress: 1 });
 });
+
+test("GA4 のページのパスを言語・種類に分ける（管理画面の「アクセス」）", async () => {
+  const { classifyPath } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(classifyPath("/ja/"), { locale: "ja", category: "home" });
+  assert.deepEqual(classifyPath("/en/scores/"), { locale: "en", category: "scores" });
+  assert.deepEqual(classifyPath("/de/scores/bach-cello-suites/"), { locale: "de", category: "work" });
+  assert.deepEqual(classifyPath("/ja/teachers/register/"), { locale: "ja", category: "form" });
+  assert.deepEqual(classifyPath("/ja/teachers/"), { locale: "ja", category: "teachers" });
+  assert.deepEqual(classifyPath("/ja/lessons/book/"), { locale: "ja", category: "form" });
+  assert.deepEqual(classifyPath("/ja/lessons/"), { locale: "ja", category: "service" });
+  assert.deepEqual(classifyPath("/ja/about/?x=1"), { locale: "ja", category: "other" });
+  assert.deepEqual(classifyPath("/"), { locale: "ja", category: "home" });
+});

@@ -341,6 +341,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     listRevenue: () => wait(db.revenue),
 
     listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
+    analyticsConnected: () => wait(false),
     trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),

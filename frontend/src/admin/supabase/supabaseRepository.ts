@@ -4,7 +4,7 @@
 //   未接続の項目は空のデータを返す（架空のデータを本番の管理画面に混ぜない）。保存はエラーにする
 
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { NextAction, CalendarEvent,
+import type { AnalyticsMetric, NextAction, CalendarEvent,
   ActivityKind,
   AdSettings,
   CaseActivity,
@@ -24,6 +24,7 @@ import type { NextAction, CalendarEvent,
 } from "../types";
 import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
+import { classifyPath } from "../aggregate";
 import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 
 type Row = {
@@ -375,8 +376,31 @@ export function createSupabaseRepository(): AdminRepository {
 
     // ── 未接続の機能（空のデータ） ──
     listRevenue: async () => [],
-    listAnalytics: async () => [],
-    trafficBreakdown: async () => [],
+    // アクセス解析: GA4 Data API（supabase/functions/analytics。GA4 の鍵が未登録なら 503 not_configured → 空・未接続）
+    async listAnalytics(fromISO, toISO) {
+      try {
+        const r = await callFunction<{ rows: { date: string; path: string; pageviews: number; visitors: number }[] }>("analytics", { action: "pages", from: fromISO, to: toISO });
+        return r.rows.map((x) => ({ ...x, ...classifyPath(x.path), source: "analytics_api" as const }));
+      } catch (e) {
+        if (e instanceof SupabaseError && e.status === 503) return [];
+        throw e;
+      }
+    },
+    async trafficBreakdown(kind) {
+      try {
+        return (await callFunction<{ rows: { label: string; value: number }[] }>("analytics", { action: "breakdown", kind })).rows;
+      } catch (e) {
+        if (e instanceof SupabaseError && e.status === 503) return [];
+        throw e;
+      }
+    },
+    async analyticsConnected() {
+      try {
+        return (await callFunction<{ connected: boolean }>("analytics", { action: "status" })).connected;
+      } catch {
+        return false;
+      }
+    },
     scoreDownloads: async () => [],
     formFunnel: async () => [],
     async listNextActions(locale) {
@@ -456,3 +480,4 @@ export function createSupabaseRepository(): AdminRepository {
     saveAdSettings: notConnected,
   };
 }
+

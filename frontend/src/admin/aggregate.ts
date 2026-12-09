@@ -103,3 +103,19 @@ export function todoCounts(inquiries: readonly Pick<Inquiry, "kind" | "caseStatu
     inProgress: open.filter((i) => i.caseStatus === "in_progress" || i.caseStatus === "paid").length,
   };
 }
+
+// GA4 のページのパス（/ja/scores/bach-…/ など）から、言語とページの種類を決める（管理画面の「アクセス」の分類）
+const SITE_LOCALES = ["ja", "en", "de", "fr", "es", "it"] as const;
+export function classifyPath(path: string): { locale: AnalyticsMetric["locale"]; category: AnalyticsMetric["category"] } {
+  const seg = path.split("?")[0].split("/").filter(Boolean);
+  const locale = (SITE_LOCALES as readonly string[]).includes(seg[0]) ? (seg[0] as AnalyticsMetric["locale"]) : "ja";
+  const rest = (SITE_LOCALES as readonly string[]).includes(seg[0]) ? seg.slice(1) : seg;
+  const [a, b] = rest;
+  let category: AnalyticsMetric["category"] = "other";
+  if (!a) category = "home";
+  else if (a === "scores") category = b ? "work" : "scores";
+  else if (a === "teachers") category = b === "register" ? "form" : "teachers";
+  else if (a === "apply" || a === "contact" || (a === "lessons" && (b === "book" || b === "register"))) category = "form";
+  else if (["lessons", "recording", "performance", "bowing", "business"].includes(a)) category = "service";
+  return { locale, category };
+}

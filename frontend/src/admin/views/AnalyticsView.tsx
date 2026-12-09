@@ -25,7 +25,8 @@ export default function AnalyticsView() {
 
   const data = useAdminData(
     async (r) => {
-      const [metrics, referrers, devices, countries, downloads, forms] = await Promise.all([
+      const [connected, metrics, referrers, devices, countries, downloads, forms] = await Promise.all([
+        r.analyticsConnected(),
         r.listAnalytics(days[0], days[days.length - 1]),
         r.trafficBreakdown("referrer"),
         r.trafficBreakdown("device"),
@@ -33,7 +34,7 @@ export default function AnalyticsView() {
         r.scoreDownloads(),
         r.formFunnel(),
       ]);
-      return { metrics, referrers, devices, countries, downloads, forms };
+      return { connected, metrics, referrers, devices, countries, downloads, forms };
     },
     [range],
   );
@@ -59,7 +60,9 @@ export default function AnalyticsView() {
     return [...map.values()].filter((r) => !query || r.path.toLowerCase().includes(query)).sort((a, b) => (sort === "path" ? a.path.localeCompare(b.path) : b[sort] - a[sort]));
   }, [filtered, q, sort]);
 
-  const byLocale = (["ja", "en"] as const).map((l) => filtered.filter((m) => m.locale === l).reduce((a, m) => a + m.pageviews, 0));
+  // ページの言語別（公開サイトの 6 言語）
+  const siteLocales = ["ja", "en", "de", "fr", "es", "it"] as const;
+  const byLocale = siteLocales.map((l) => filtered.filter((m) => m.locale === l).reduce((a, m) => a + m.pageviews, 0));
 
   return (
     <>
@@ -74,7 +77,8 @@ export default function AnalyticsView() {
           />
         }
       />
-      <NotConnected>{t.analytics.connectNote}</NotConnected>
+      {/* GA4 につながっていれば出典の注記、つながっていなければ「未接続」（supabase/functions/analytics） */}
+      {d?.connected ? <p className="mt-2 text-xs text-muted">{t.analytics.ga4Note}</p> : <NotConnected>{t.analytics.connectNote}</NotConnected>}
       <LoadState status={data.status === "loading" && !d ? "loading" : data.status} onRetry={data.reload}>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label className="sr-only" htmlFor="an-cat">
@@ -148,7 +152,7 @@ export default function AnalyticsView() {
           </Card>
           <div className="grid content-start gap-4">
             <Card title={t.analytics.locales} id="an-locales">
-              <BarChart title={t.analytics.locales} labels={["日本語", "English"]} series={[{ key: "pv", label: t.analytics.pv, color: chartPrimary, values: byLocale }]} format={n} height={180} />
+              <BarChart title={t.analytics.locales} labels={["日本語", "English", "Deutsch", "Français", "Español", "Italiano"]} series={[{ key: "pv", label: t.analytics.pv, color: chartPrimary, values: byLocale }]} format={n} height={180} />
             </Card>
             <Card title={t.analytics.referrers} id="an-ref">
               <RankBars items={(d?.referrers ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }))} format={n} />
