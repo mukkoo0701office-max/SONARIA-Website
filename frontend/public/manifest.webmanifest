@@ -3,7 +3,7 @@
   "short_name": "STRAURA",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#FAF9F6",
   "theme_color": "#182B45",
   "icons": [
