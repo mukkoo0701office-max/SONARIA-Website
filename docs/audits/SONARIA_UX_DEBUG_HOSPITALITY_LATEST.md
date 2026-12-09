@@ -1,3 +1,27 @@
+# 2026-12-09 14:23 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題2件（コード・CI構成で確認）。** 前回main `bced0c254291318a396c7585663318c3afdfe625` → 今回mainはGitHub compareで **4コミット・28変更ファイル**。本番公開決定0010、Cloudflare Pages本番ビルド、管理画面ログイン、検索UIの変更を確認。コード・仕様書で確認した事実と、実利用者への影響の推測を区別する。公開画面の実操作・実機・CI実行・本番認証/決済/通知/Apple Calendarは未検証。
+
+## 優先5件（対象・根拠・再現・影響・Claude指示・文面）
+
+1. **最優先・新規｜本番公開ワークフローに品質ゲートがない。** 対象 `.github/workflows/cloudflare-pages.yml`（main SHA `3c452f12`）、`.github/workflows/ci.yml`（SHA `305e11bf`）、`docs/decisions/0010-production-launch-straura-jp-20261209.md`。**確認済み**：main pushでCloudflare deployジョブは独立して `npm ci → npm run build → Production checks → wrangler deploy` を実行する。別CIの `npm run lint`、`npm test`、翻訳状態・サイト検査等の成功を待つ `needs` / workflow_run 等の依存はない。**再現**：mainへの変更でCIとCloudflare workflowのジョブ依存関係を確認し、lint/testが失敗する変更を検証ブランチで模擬（本番へは投入しない）。**影響（推測）**：テスト失敗のまま本番に公開される可能性。**Claude指示**：本番デプロイを必須品質ゲート成功後に限定する設計（単一workflowの依存ジョブ等）を提案・テスト。PRプレビューの利便性は維持し、承認なしに本番デプロイを実行しない。**改善前→後**「ビルドに成功したため公開します」→「ビルド・テスト・翻訳・公開検査がすべて成功したため公開可能です」。
+
+2. **高・新規｜管理画面ログインの予期しない例外で送信中表示が解除されない。** 対象 `frontend/src/admin/views/LoginView.tsx`（SHA `bc948e0a`）、`frontend/src/admin/auth.ts`（SHA `6547fa8a`）。**確認済み**：`submit` は `setBusy(true)` の後に `await adminAuth.login(...)`、成功時に `await refreshSession()` を呼ぶが、`try/catch/finally` がない。`adminAuth.login` も `signIn` / `isAdmin` の例外をこの関数内では捕捉しない。下位層がすべての例外を捕捉するかは未確認。**再現**：検証環境で `adminAuth.login` または `refreshSession` にrejectを注入し、busyとエラー案内を確認。**影響（推測）**：ログイン不能・押下不可のままになる、原因が分からない。**Claude指示**：送信中状態を `finally` で解除、想定外の例外は `role=alert` に安全な文面で表示、パスワード消去・再試行・既存の429表示を保持しテスト追加。**改善前→後**「送信中…」（停止したまま）→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、もう一度お試しください」。
+
+3. **高・継続｜検索UI基準書の旧仕様が現行決定と矛盾。** 対象 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`、`CLAUDE.md`（SHA `e8602c0b`）、`docs/decisions/0004-*.md`、`0008-*.md`、`0010-*.md`。**確認済み**：設計書に「approvedまでPDF非表示」「Sakura hosting」「5 results per page」が残り、現行pending公開、Cloudflare、10件表示と不一致。CLAUDE.mdのブランド節にも「正式名称SONARIAのまま」という旧説明が残る一方、0010はSTRAURAの本番公開を決定。**再現**：該当文書を決定0004/0008/0009/0010と照合。**影響（推測）**：AIが旧仕様で再実装する。**Claude指示**：新しい決定を優先し、旧文面は履歴と明記する。内部識別子・Apple Calendar名はSONARIAのまま。**改善前→後**「Sakura hosting capabilities must be confirmed」→「本番配信はCloudflare Pages。公開手順は決定0010を参照」。
+
+4. **高・継続｜カタログ重大不備がwarning扱い。** 対象 `frontend/scripts/lib/catalogCheck.mjs`（SHA `f756b4b1`）、関連テスト。**確認済み**：新規作品でも「公開可能な版なし」「総譜のみ」は `report(...,false)` によりwarning。**再現**：総譜のみの新規弦楽四重奏をfixtureで追加しerrorsとwarningsを確認。**影響（推測）**：演奏に必要なパート譜が不足したまま掲載される。**Claude指示**：pending許容と既存作品の非公開禁止を守りつつ、新規重大不足のエラー判定と回帰テストを整備。**改善前→後**「不備は見つかりませんでした」→「公開可能なパート譜が確認できません。版とファイルを確認してください」（該当時）。
+
+5. **最優先・継続｜権利・予約・本番連携の検証不足。** 対象 `docs/decisions/0004-launch-decisions-20261128.md`、`docs/lessons/LESSON_BOOKING_DESIGN.md`、`supabase/`、`.github/workflows/supabase-deploy.yml`、`frontend/src/data/scores/catalog.json`。**確認済み（前回監査継承）**：pending版の権利・全パート確認、予約9時/10時案内、本人照合429仕様説明の矛盾が残る旨の記録。今回それぞれの全コード再検証は未実施。0010はCloudflareカスタムドメイン有効化とSupabase再配信を運営者の作業とする。**再現・検証**：権利根拠・PDF全パートを作品ごとに照合し、ステージングで10:00〜22:00、429、通知メール、Apple CalDAV、添付廃止、料金・納期・通貨・6言語を確認。**影響（推測）**：誤配布、予約誤認、フォーム受付不能。**Claude指示**：実環境の状態を取得してから変更計画を作成し、権利判断・公開・決済の不可逆変更は人間の承認待ち。**改善前→後**「氏名か番号が違います」（429時）→「確認回数が上限に達しました。しばらくしてから再度お試しください」。
+
+## 今回の範囲と引継ぎ
+- **確認済み**：main差分、CLAUDE.md、決定0010、Cloudflare/CI workflow、next.config、管理ログイン/auth、カタログ検査、検索設計書、前回監査の全文。
+- **未検証**：公開・プレビュー画面のHTTP実応答と実操作、320/375/768/1280pxの実機、キーボード・スクリーンリーダー、CI実行結果、管理画面の操作数、料金・納期・通貨・6言語・メール・通知・Apple Calendar・添付機能の本番連携。コード上の潜在不具合を本番障害と断定しない。
+- **継続課題**：前回の全履歴・未解決事項を以下に全文保持。今回の上位5件に入らない管理画面busy/catch、アクセシビリティ、翻訳、検索フォーカス、ブランド公開条件なども継続監視。
+- 本体コード、main、PRのマージ、本番環境は変更しない。保存対象はこの監査ファイルのみ。
+
+---
+
 # 2026-12-09 13:23 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題1件（文書内の旧仕様の残存を今回の変更で再確認）。** 前回main `bced0c254291318a396c7585663318c3afdfe625` → 今回mainはGitHub compareで **ahead 2コミット、変更17ファイル**。検索UI共通化、折りたたみ、ボタン質感の変更が中心。確認済みはGitHubの差分・コード・文書。画面での実操作、ビルド・E2E・本番連携は未検証。以下の影響は推測であり障害発生の断定ではない。
