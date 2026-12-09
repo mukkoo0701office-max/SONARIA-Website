@@ -1,3 +1,24 @@
+# 2026-12-09 13:23 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題1件（文書内の旧仕様の残存を今回の変更で再確認）。** 前回main `bced0c254291318a396c7585663318c3afdfe625` → 今回mainはGitHub compareで **ahead 2コミット、変更17ファイル**。検索UI共通化、折りたたみ、ボタン質感の変更が中心。確認済みはGitHubの差分・コード・文書。画面での実操作、ビルド・E2E・本番連携は未検証。以下の影響は推測であり障害発生の断定ではない。
+
+## 優先5件（対象・根拠・再現・影響・Claude指示・文面）
+
+1. **高・新規（今回変更された文書で顕在化）｜検索UI基準書の旧仕様が最新決定と矛盾。** 対象 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`（main SHA `7fe11873`）、`CLAUDE.md`、`docs/decisions/0004-launch-decisions-20261128.md`、`docs/decisions/0008-cloudflare-hosting-20261208.md`、`frontend/src/components/scores/ScoreSearch.tsx`。**確認済み**：今回基準書末尾に12/9検索統一を追記したが、本文には「rights_status=approvedまでPDFを表示しない」「Sakura hosting確認」「5 results per page」が残る。CLAUDE.mdではpending公開可、Cloudflare Pages採用、実装は `PER_PAGE=10`。**再現**：基準書の「Catalog model / production corrections」「Ads / bilingual / performance」「Search page reference interaction contract」および実装を照合。**影響（推測）**：Claudeが旧仕様に従い、公開状態や配信構成・ページ数を誤変更する。**Claude指示**：決定0004/0008と最新実装を優先し、旧記述を履歴として明示するか最新版に修正。権利ステータスや本番公開は無断変更しない。検索の折りたたみはPC/スマホ双方で確認。**改善前→後**「Never show a PDF as available until rights_status=approved」→「pending版も運営者の決定に従い公開可。問題が判明した版は非公開（権利判断は人間が承認）」。
+2. **高・継続｜新規カタログ重大不備がwarning扱い。** 対象 `frontend/scripts/lib/catalogCheck.mjs`（SHA `f756b4b1`）、`frontend/tests/catalogCheck.test.mjs`。**確認済み**：総譜のみは `report(...,false)`、公開可能な版なしも警告扱い。**再現**：新規作品で総譜のみ・公開版ゼロのfixtureを検査しerrors数を確認。**影響（推測）**：不完全な譜面の公開。**Claude指示**：pending許容を維持し、承認済み公開基準と新規重大不備のCI判定を一致させ回帰テスト追加。既存作品は自動非公開にしない。**改善前→後**「不備は見つかりませんでした」→「公開可能なパート譜が確認できません。版とファイルを確認してください」（該当時）。
+3. **最優先・継続｜楽譜の権利・品質の実確認。** 対象 `docs/decisions/0004-launch-decisions-20261128.md`、`.github/workflows/score-migrate.yml`、`frontend/src/data/scores/catalog.json`。**確認済み**：pending版の公開を認め、権利問題が判明した版は非公開とする方針。**再現・検証**：版ごとにrights evidence、出典、PDFの全パート、ファイル整合を照合。**影響（推測）**：権利侵害・不足パート配布。**Claude指示**：疑義ある版をリスト化し、権利判断・公開変更は人間の承認待ち。**改善前→後**「ダウンロードできます」→「この版は権利確認中です。利用条件をご確認ください」（該当版）。
+4. **高・継続｜旧ブランド公開条件の残存。** 対象 `.github/workflows/deploy-cloudflare.yml`、`CLAUDE.md`、`docs/decisions/0009-*.md`（決定0009の正確なパスは要照合）。**確認済み（前回監査継承）**：旧ブランドの公開条件と新表示名STRAURAが混在する旨の報告。今回該当workflow本文の再取得は未実施。**再現**：公開workflowの環境変数・表示名と決定0009を比較。**影響（推測）**：公開時の誤ブランド表記。**Claude指示**：内部識別子・Appleカレンダー名SONARIAは維持し、対外表示のみ承認済みSTRAURAへ統一。**改善前→後**「SONARIAへようこそ」（対外表記）→「STRAURAへようこそ」。
+5. **高・継続｜予約時刻と本人照合429の案内不整合。** 対象 `docs/lessons/LESSON_BOOKING_DESIGN.md`、本人照合Supabase Edge Function、レッスンUI辞書。**確認済み（前回監査継承）**：9時/10時の案内差、設計書の「失敗回数制限なし」と実装の10回/時・429応答が不一致。今回対象コードの再取得は未実施。**再現**：表示時間と確定10:00〜22:00を照合、ステージングで429を再現。**影響（推測）**：予約不能時間の誤認・本人照合失敗時の混乱。**Claude指示**：429保護を勝手に撤廃せず仕様と案内を一致させ、再試行可能時刻を示す。**改善前→後**「氏名か番号が違います」→「確認回数が上限に達しました。しばらくしてから再度お試しください」（429時）。
+
+## 今回のUI変更と検証範囲
+
+- **確認済み**：新規 `frontend/src/components/search/Disclosure.tsx` はネイティブdetails、`FilterPanel.tsx` は `aria-expanded` と `hidden`、楽譜検索の絞り込みはPC・スマホとも既定で閉じる。 `globals.css` にtactileとreduced-motion対応が追加された。これらのコード変更だけでアクセシビリティ適合を断定しない。
+- **要検証**：幅320/375/768/1280px、キーボード・スクリーンリーダー、フィルタ開閉後のフォーカスと結果先頭への移動、検索条件のURL復元、JA/ENほか4言語、広告表示、管理画面の操作失敗、料金・納期・通貨・通知・Apple CalDAV・添付機能。公開・プレビューURLの実操作、CI実行、Stripe・Supabase・メール・Appleカレンダーの本番動作は未確認。
+- **前回未解決課題と履歴**：以下を全文引き継ぐ。新規0とはしないが、今回の新規1件は文書矛盾の明確化であり新しい本番障害の確認ではない。
+- 本体コード、main、PRのマージ、本番環境は変更しない。保存対象はこの監査ファイルのみ。
+
+---
+
 # 2026-12-09 12:17 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** 前回11:22のmain HEAD `bced0c254291318a396c7585663318c3afdfe625` と最新mainをGitHub compareで比較し、`status=identical`、追加0コミット・変更0ファイルを確認。新たなコード変更がないため前回の未解決事項を引き継ぐ。前回までの全履歴は以下に保持する。確認済み＝GitHubコード・文書・比較、推測＝本番利用者への影響。公開画面の実操作、スマホ/PC実機、CI実行、本番DB・Stripe・メール・Appleカレンダーは未検証。
