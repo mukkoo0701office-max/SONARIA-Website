@@ -334,3 +334,11 @@ Both are scalable static SVGs in approved navy `#182B45` and restrained gold `#B
 - `seasonal/winter-window-condensation.svg` — December–February; transparent 960×540 SVG (453 UTF-8 bytes). Quiet window frame with a few static condensation traces; unlike the existing winter lantern window, icicles, arches and tea steam. Not a weather report or interactive window.
 
 Static, scalable SVGs using approved navy `#182B45` and gold `#B79656`, with no scripts, external assets, fonts, animation, string instruments or bows. Use one decorative overlay per section behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Check 320px mobile cropping and foreground contrast; do not overlap text or controls. Asset branch only; no production import, main merge or deployment.
+
+
+## 2026-12-09 architectural seasonal margins (autumn roof / winter cloche)
+
+- `seasonal/autumn-roof-tiles.svg` — September–November; 960×540 transparent viewBox, 437 ASCII bytes. Three fine rows of traditional curved roof-tile outlines at upper-right and short gold margin rules at lower-left; distinct from existing autumn paper, basket, terrace and pinecone motifs.
+- `seasonal/winter-glass-cloche.svg` — December–February; 960×540 transparent viewBox, 441 ASCII bytes. Small still-life outline of a glass display cloche at upper-right with minimal gold baseline rules, distinct from winter windows, teacups, mittens and mountain silhouettes. Not a bell, button or interactive control.
+
+Both are static responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`; no scripts, external resources, fonts, animation, string instruments or bows. Decorative only: one overlay per section behind content. For `<img>`, use `alt=""` and `aria-hidden="true"`, and set `pointer-events:none` on its layer. Check foreground contrast and cropping at 320px mobile widths; do not overlap headings, controls or essential content. These are asset-branch proposals only; no production imports, main merge, existing-screen changes or deployment.
