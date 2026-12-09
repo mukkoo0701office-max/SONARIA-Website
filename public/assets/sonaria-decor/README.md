@@ -350,3 +350,11 @@ Both are static responsive SVGs using approved navy `#182B45` and restrained gol
 - `seasonal/summer-striped-deckchair.svg` — June–August; transparent 960×540 SVG (438 ASCII bytes). A small folded-frame striped deckchair outline at upper-right with subtle lower-left gold rules. Distinct from parasols, sails, awnings, pebbles and bamboo shade.
 
 Both are static scalable SVGs with no scripts, external resources, fonts, animation, string instruments or bows. Approved navy `#182B45` and restrained gold `#B79656` only. Optional background decoration, not weather or calendar indicators. Display at most one overlay per section behind content; use `alt=""`, `aria-hidden="true"`, `pointer-events:none` on the decorative layer. Check mobile cropping at 320px and foreground contrast; avoid overlapping text, controls or important content. These are asset-branch proposals only; no production imports, main merge, screen changes or deployment.
+
+
+## 2026-12-09 quiet seasonal additions (magnolia / glass carafe)
+
+- `seasonal/spring-magnolia-buds.svg` — March–May; 960×540 transparent viewBox, 532 ASCII bytes. Three spare magnolia buds along a diagonal branch entering the upper-right margin; distinct from existing spring fern, tulip vase, iris blade and seed envelope.
+- `seasonal/summer-glass-carafe.svg` — June–August; 960×540 transparent viewBox, 478 ASCII bytes. Small upper-right glass water carafe with a still waterline and two understated marks; distinct from existing citrus, parasol, deckchair, sail and water-glint motifs.
+
+Both are scalable static SVGs in approved navy `#182B45` and restrained gold `#B79656`, with no scripts, animation, fonts, external assets, string instruments or bows. Intended as optional non-semantic margin accents only. Show at most one overlay per section, behind content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Verify 320px mobile cropping and foreground contrast; do not overlap headings, controls or essential content. Neither represents live weather or a date. Asset branch only; no production import, main merge, screen changes or deployment.
