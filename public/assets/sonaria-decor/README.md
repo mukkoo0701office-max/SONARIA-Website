@@ -279,3 +279,11 @@ Both are static, scalable, decorative-only SVGs using approved navy `#182B45` an
 - `seasonal/summer-citrus-segment.svg` — June–August; a quiet citrus wedge outline in the upper-right, distinct from existing summer fan, shell, water and awning; transparent 960×540 viewBox, 473 ASCII bytes.
 
 Both are static, scalable decorative SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, fonts, external assets, animation, string instruments or bows. Use one overlay per section behind content with `alt=""`, `aria-hidden="true"` and `pointer-events:none`. Test 320px mobile cropping and text/control contrast; these do not communicate actual weather or dates. Asset branch only: no production imports, main merge or deployment.
+
+
+## 2026-12-09 seasonal geometry (summer parasol / autumn basket)
+
+- `seasonal/summer-parasol-plan.svg` — June–August; transparent 960×540 viewBox. Sparse upper-right overhead parasol rib geometry and a faint gold edge, distinct from the existing paper fan, awning and bamboo shade. Decorative only, not an umbrella control.
+- `seasonal/autumn-woven-basket.svg` — September–November; transparent 960×540 viewBox. Small upper-right woven-basket silhouette with subtle navy cross-lines and gold rim, distinct from existing seed pods, terraces, reeds and fruit motifs.
+
+Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, animation, fonts, external assets, string instruments or bows. Use at most one background overlay per section with `alt=""`, `aria-hidden="true"` and `pointer-events:none` on the decorative layer. Keep away from text and interactive controls, verify contrast and cropping at 320px, and avoid treating either as a semantic date or weather indicator. Stored on the asset branch only; no production imports, main merge, or deployment.
