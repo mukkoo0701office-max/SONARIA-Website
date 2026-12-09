@@ -4041,3 +4041,24 @@ Web相談フォームの通信例外、テンプレート注文内容の保持�
 ### 継続監視と検証限界
 
 利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、共通ウィジェット・フォーム・モーダル、管理操作数、料金・納期・通貨・多言語、通知・メール・予約・Appleカレンダー・添付方針、カタログ権利・品質、Supabase/Stripe本番連携は既存監査の未解決/要検証を引き継ぐ。公開/プレビューの実ブラウザ操作、実機、CI実行、決済やメール等の本番接続は未実施。コード上の懸念と実害を区別する。本体コード・他ファイル・mainは変更せず、PRをマージしない。
+
+
+## 2026-12-09 23:16 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** 前回22:19のmain HEAD `7454849f865f18d9ef4116b4baa4d09e5fe66cb6` と今回mainのGitHub compareは identical（追加0コミット、変更0ファイル）。最新mainの `CLAUDE.md`、`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`、`tools/r2/sync-releases.mjs`、`frontend/src/admin/views/LoginView.tsx`、`frontend/src/components/ads/AdSenseLoader.tsx`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` を取得。既存監査の未解決事項・履歴は上記全文を保持。公開 `https://straura.jp/` は閲覧ツールで取得不可（表示・動作未検証）。
+
+### 重要度上位5件（確認済みと推測を区別）
+
+1. **OPS-CI-001｜最優先・継続｜設定確認済み**。対象：`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`。根拠：deployワークフローは独立しており、CIのlint/test/翻訳検査の成功を同一SHAで必須依存にしていない。再現：隔離したPR環境でlint/testを意図的に失敗させdeployの起動・公開条件を検証（本番に失敗コードを公開しない）。**推測影響**：品質検査に不合格のコードが公開される。**Claude修正指示**：本番デプロイを同一SHAの必須検査成功後に限定し、PRプレビューと本番の条件を分離、失敗時は公開停止。**文面改善前→後**：「ビルド成功のため公開」→「必須品質検査が完了していないため公開を停止しました」。
+
+2. **R2-INTEGRITY-001｜最優先・継続｜コード確認済み**。対象：`tools/r2/sync-releases.mjs`。根拠：既存manifestにSHAが欠けてもスキップしうる条件があり、期待SHAと実PDFのアップロード前照合が不足。再現：期待SHA不一致とmanifest SHA欠落のモックを使いPUT/skipを検査。**推測影響**：誤版・破損PDFの配信。**Claude修正指示**：期待SHAがある場合は実ファイルを照合し不一致で停止、SHA欠落manifestは再検証、回帰テスト追加。**文面改善前→後**：「R2へ複製しました」→「PDFのSHA-256一致を確認して複製しました」。
+
+3. **ADM-AUTH-001｜高・継続｜コード確認済み**。対象：`frontend/src/admin/views/LoginView.tsx`。根拠：`adminAuth.login`と`refreshSession`のawaitをtry/catch/finallyで保護していない。再現：それぞれのPromiseをrejectさせbusy解除・再試行・エラー表示を確認。**推測影響**：送信中のまま固着、再試行困難。**Claude修正指示**：finallyでbusy解除、catchでrole=alert表示、パスワード消去、例外系テスト追加。**文面改善前→後**：「送信中…」のまま→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、もう一度お試しください」。
+
+4. **ADS-SPA-001｜高・継続｜コード上の懸念、本番実害未確認**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`、`frontend/src/lib/adsense.ts`。根拠：除外ページで新たなScriptを返さないだけでは、許可ページで既にロードされた外部自動広告のSPA遷移後の描画を保証できない。再現：広告有効な隔離環境で許可ページから問い合わせ・法務ページへクライアント遷移し直接アクセスと比較。**推測影響**：除外ページへの広告残存。**Claude修正指示**：AdSense側ページ除外を設定・検証し、遷移E2Eを追加。審査前はMODE=offを維持。**文面改善前→後**：「除外ページでは広告コードを読み込まない」→「直接アクセス・サイト内遷移の双方で広告が表示されないことを確認する」。
+
+5. **DOC-UI-001｜高・継続｜文書確認済み**。対象：`CLAUDE.md`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`。根拠：正式名称STRAURAとSONARIAのままという相反する記述、旧検索件数・approved限定公開等が現行決定と混在。再現：決定0004/0008/0009/0010と該当文書を対照。**推測影響**：Claudeの修正で旧仕様へ回帰。**Claude修正指示**：決定文書を優先し旧記述は履歴と明示、承認済みUI外観は保持。**文面改善前→後**：「approvedまでPDF非公開」→「pendingを含む公開条件は決定0004に従い、再配布権利は別途検証」。
+
+### その他の監査対象と限界
+
+一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、共通ボタン・フォーム・モーダル・エラー表示、管理画面操作数、料金・納期・円/USD・多言語、通知・メール・予約・Appleカレンダー・添付廃止、権利・カタログ、Supabase/Stripe等の未解決/要検証事項を従来の監査記録から継承。mainに差分がないため新たなコード起因の不具合は確認していないが、未検証箇所に問題がないという意味ではない。スマホ・PC実機、実ブラウザ操作、CI実行、本番の外部連携は未検証。本体コード・他ファイル・mainは変更せずPRをマージしない。
