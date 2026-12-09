@@ -373,3 +373,11 @@ Both are static, responsive SVGs using approved navy `#182B45` and subtle gold `
 - `seasonal/autumn-stone-lantern.svg` — September–November; transparent 960×540 viewBox, 544 ASCII bytes. Small upper-right traditional stone garden lantern silhouette with a restrained gold window detail and lower-left rules. Distinct from roof tiles, terrace, paper crane and ceramic pitcher motifs; not a clickable lamp control.
 
 Both are static responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`, without scripts, external resources, fonts, animation, string instruments or bows. Decorative only: use one overlay per section behind content; with `<img>` set `alt=""` and `aria-hidden="true"` and apply `pointer-events:none`. Verify text/control contrast and 320px mobile crop before adoption. These are not actual season or weather indicators. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-10 seasonal margin objects (winter boots / summer lemonade)
+
+- `seasonal/winter-snow-boots.svg` — December–February; transparent 960×540 SVG. Two small winter boots in the upper-right, with fine lower-left gold rules. Different from the existing scarf, mittens, alpine ridge and winter window motifs.
+- `seasonal/summer-lemonade-glass.svg` — June–August; transparent 960×540 SVG. A small glass with ice, a citrus slice and a straw in the upper-right, with fine lower-left gold rules. Different from the existing water carafe, deckchair and sail motifs.
+
+Both are static responsive SVGs in approved navy `#182B45` and restrained gold `#B79656`; no scripts, external resources, fonts, animations, string instruments or bows. Decorative only: one overlay per section behind readable content. Use `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on the image layer; verify contrast and 320px mobile crop. These are not weather or calendar indicators. Asset branch only: no production import, main merge, existing-screen changes or deployment.
