@@ -486,7 +486,8 @@ const ja = {
     path: "ページ",
     category: "カテゴリ",
     granularity: { day: "日別", week: "週別", month: "月別" },
-    connectNote: "アクセス解析サービス（例: Cloudflare Web Analytics・Plausible・GA4）は未接続です。接続後は同じ形のデータ（AnalyticsMetric）で表示します。",
+    connectNote: "アクセス解析（GA4）は未接続です。GitHub の Secrets に GA4_PROPERTY_ID と GA4_SERVICE_ACCOUNT_JSON を登録して Supabase に反映すると、ここに表示されます（手順: docs/admin/GA4_ACCESS.md）。",
+    ga4Note: "Google アナリティクス（GA4）の数字です。集計に 24〜48 時間かかることがあります。欧州などで同意していない訪問者と、管理画面は数えていません。",
     categories: { home: "トップ", scores: "楽譜検索", work: "作品", teachers: "講師", service: "サービス", form: "フォーム", other: "その他" },
   },
   calendar: {
@@ -1272,7 +1273,8 @@ const en: AdminCopy = {
     path: "Page",
     category: "Category",
     granularity: { day: "Daily", week: "Weekly", month: "Monthly" },
-    connectNote: "No analytics service is connected yet (e.g. Cloudflare Web Analytics, Plausible, GA4). Once connected, data will be shown in the same shape (AnalyticsMetric).",
+    connectNote: "Analytics (GA4) is not connected. Register GA4_PROPERTY_ID and GA4_SERVICE_ACCOUNT_JSON in GitHub Secrets and deploy to Supabase to show data here (see docs/admin/GA4_ACCESS.md).",
+    ga4Note: "Figures from Google Analytics (GA4). Processing can take 24–48 hours. Visitors in the EEA and similar regions who have not consented, and the admin console, are not counted.",
     categories: { home: "Home", scores: "Score search", work: "Works", teachers: "Teachers", service: "Services", form: "Forms", other: "Other" },
   },
   calendar: {

@@ -116,6 +116,8 @@ export interface AdminRepository {
 
   listAnalytics(fromISO: string, toISO: string): Promise<AnalyticsMetric[]>;
   trafficBreakdown(kind: "referrer" | "device" | "country"): Promise<TrafficBreakdown>;
+  /** アクセス解析（GA4）がつながっているか。つながっていなければ画面に「未接続」と出す */
+  analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;
   formFunnel(): Promise<{ kind: string; views: number; submissions: number }[]>;
 

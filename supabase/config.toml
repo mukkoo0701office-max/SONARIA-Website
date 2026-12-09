@@ -60,3 +60,7 @@ verify_jwt = false
 # レッスン: 管理人の回答とメール（関数の中で管理人を確かめる）
 [functions.lesson-admin]
 verify_jwt = false
+
+# 管理画面の「アクセス」: GA4 Data API（読み取りのみ。関数の中で管理人を確かめる）
+[functions.analytics]
+verify_jwt = false

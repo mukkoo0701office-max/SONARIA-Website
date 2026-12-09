@@ -42,6 +42,9 @@ jobs:
       # 生徒へのメールの送信元（例: SONARIA <lesson@認証済みのドメイン>）。公開してよい値なので Variables
       LESSON_MAIL_FROM: ${{ vars.LESSON_MAIL_FROM }}
       # 任意: カード決済（Stripe）。テストの鍵（sk_test_…）だけを使う。本番の鍵は関数が拒否する（運営者の承認後に STRIPE_ALLOW_LIVE で解除）
+      # 管理画面の「アクセス」（GA4 Data API・読み取りのみ。supabase/functions/analytics）
+      GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
+      GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
       # カード入力欄に使う公開可能キー（pk_test_…。公開してよい値なので Variables）。関数の設定に入れ、payment-config がフォームに渡す
@@ -114,6 +117,14 @@ jobs:
             echo "通知メール: Secrets（RESEND_API_KEY / ADMIN_NOTIFY_EMAIL）が未登録のため設定しません"
           fi
           supabase secrets set --project-ref "$PROJECT_REF" $Y "PUBLIC_SITE_URL=$PUBLIC_SITE_URL"
+          # GA4（管理画面の「アクセス」）。鍵の JSON は 1 行に詰めてから登録する。未登録なら「未接続」のまま
+          if [ -n "$GA4_PROPERTY_ID" ] && [ -n "$GA4_SERVICE_ACCOUNT_JSON" ]; then
+            SA=$(printf '%s' "$GA4_SERVICE_ACCOUNT_JSON" | jq -c '{client_email, private_key}') || { echo "GA4_SERVICE_ACCOUNT_JSON が JSON として読めません"; exit 1; }
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "GA4_PROPERTY_ID=$GA4_PROPERTY_ID" "GA4_SERVICE_ACCOUNT_JSON=$SA"
+            echo "GA4: 設定しました（プロパティ $GA4_PROPERTY_ID）"
+          else
+            echo "GA4: Secrets（GA4_PROPERTY_ID・GA4_SERVICE_ACCOUNT_JSON）が未登録のため設定しません"
+          fi
           # カード決済（Stripe）: 本番の鍵はここで止める（関数の側でも拒否する）
           if [ -n "$STRIPE_SECRET_KEY" ]; then
             case "$STRIPE_SECRET_KEY" in
@@ -152,6 +163,7 @@ jobs:
           supabase functions deploy payment-config --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |

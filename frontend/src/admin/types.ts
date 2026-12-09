@@ -10,6 +10,8 @@ export type ISODate = string; // YYYY-MM-DD
 export type ISODateTime = string; // YYYY-MM-DDTHH:mm:ss+09:00 など
 export type Currency = "JPY" | "USD";
 export type Locale = "ja" | "en";
+/** 公開サイトの言語（アクセス解析のページの言語。管理画面の表示言語 Locale とは別） */
+export type SiteLocale = "ja" | "en" | "de" | "fr" | "es" | "it";
 
 /** データの由来。demo は表示確認用の架空データ（本番の実績として扱わない） */
 export type DataSource = "demo" | "manual" | "csv_import" | "stripe" | "adsense" | "amazon_report" | "analytics_api" | "form";
@@ -264,7 +266,7 @@ export type TeacherProfile = {
 export type AnalyticsMetric = {
   date: ISODate;
   path: string; // /ja/scores/ など
-  locale: Locale;
+  locale: SiteLocale; // ページの言語（サイトの 6 言語）
   category: "home" | "scores" | "work" | "teachers" | "service" | "form" | "other";
   pageviews: number;
   visitors: number;
