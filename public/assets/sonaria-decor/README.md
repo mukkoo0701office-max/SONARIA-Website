@@ -411,3 +411,11 @@ Both are static responsive SVGs in approved navy `#182B45` and restrained gold `
 - `seasonal/autumn-mushroom-study.svg` — September–November; 960×540 transparent viewBox, 544 ASCII bytes. Two fine-lined woodland mushrooms at upper-right with tiny gold details and short lower-left rules. Unlike the existing autumn seed pods, chestnuts, grapes, and books, this is a restrained forest-floor study. It does not identify edible species.
 
 Both are static, responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`, with no scripts, external assets, fonts, animation, string instruments, or bows. Decorative only; use no more than one overlay per section, behind foreground content. For an `<img>`, set `alt=""` and `aria-hidden="true"`; apply `pointer-events:none` to the decorative layer. Check text/control contrast and cropping at 320px mobile width before use. These are asset-branch proposals only: no production imports, main merge, existing-screen changes, or deployment.
+
+
+## 2026-12-10 quiet seasonal margin objects (summer binoculars / winter candleholder)
+
+- `seasonal/summer-binoculars-outline.svg` — June–August; transparent 960×540 viewBox, 585 ASCII bytes. Small upper-right binoculars in fine navy outlines with restrained gold details and two lower-left rules. Distinct from the summer map, lighthouse, sunhat, and glassware; decorative, not an interactive zoom/search icon.
+- `seasonal/winter-candleholder-outline.svg` — December–February; transparent 960×540 viewBox, 487 ASCII bytes. Small still candle and pedestal holder in fine navy and gold lines at upper-right, with lower-left margin rules. Unlike winter cloche, lantern window, hourglass, and tea steam; not a real flame or status indicator.
+
+Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`, without scripts, external assets, fonts, animation, string instruments, or bows. Use at most one decorative overlay per section, behind content. For `<img>`, set `alt=""` and `aria-hidden="true"`; apply `pointer-events:none` on the decorative layer. Verify text/control contrast and cropping at 320px mobile width before any integration. Asset branch only; no production import, main merge, existing-screen changes, or deployment.
