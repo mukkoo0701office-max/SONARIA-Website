@@ -135,6 +135,7 @@
 - 「広告」「PR」と明示する。ダウンロード・送信・ナビの操作ボタンの隣に置かない
 - 登録・ログイン・問い合わせ・決済・法務・管理画面には原則出さない
 - 表示する枠はサイズを確保してレイアウトのずれ（CLS）を防ぐ
+- Google AdSense の ID・有効化はリポジトリ変数（`ADSENSE_CLIENT`・`ADSENSE_MODE`・`ADSENSE_SLOTS`）で行い、ID をコードに書かない。**審査に通るまで `ADSENSE_MODE` は off**（`docs/ads/ADSENSE_PLAN.md`）
 
 ---
 

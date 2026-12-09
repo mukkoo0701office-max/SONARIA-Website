@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { siteIcons } from "@/data/brandIcons";
 import { notFound } from "next/navigation";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import AdSenseLoader from "@/components/ads/AdSenseLoader";
+import { adsenseEnv } from "@/data/ads";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BackToTop from "@/components/layout/BackToTop";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -50,6 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
     // Search Console・Bing Webmaster Tools の所有確認（環境変数があるときだけ）
     ...(siteVerification() ? { verification: siteVerification() } : {}),
+    // AdSense のサイトの確認（meta タグ方式。広告の配信とは別。ID が設定されたときだけ。lib/adsense.ts）
+    ...(adsenseEnv.client ? { other: { "google-adsense-account": adsenseEnv.client } } : {}),
     // 検索エンジンへの掲載は NEXT_PUBLIC_INDEXABLE=1 の本番ビルドだけ（lib/seo.ts）。プレビューは常に noindex
     ...(isIndexable ? {} : { robots: { index: false, follow: true } }),
   };
@@ -96,6 +100,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <SiteFooter locale={locale} partial={partial} />
         <BackToTop label={dict.common.backToTop} />
         <GoogleAnalytics />
+        <AdSenseLoader />
       </body>
     </html>
   );

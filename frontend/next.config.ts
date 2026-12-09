@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "",
     // 楽譜 PDF の配信元（Cloudflare R2 の公開 URL。未設定なら GitHub のリリース。src/data/scores/catalog.ts）
     NEXT_PUBLIC_SCORE_FILES_BASE: process.env.NEXT_PUBLIC_SCORE_FILES_BASE ?? "",
+    // Google AdSense（lib/adsense.ts）。ID だけ → サイトの確認（meta・ads.txt）。MODE は審査に通るまで off
+    NEXT_PUBLIC_ADSENSE_CLIENT: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "",
+    NEXT_PUBLIC_ADSENSE_MODE: process.env.NEXT_PUBLIC_ADSENSE_MODE ?? "off",
+    NEXT_PUBLIC_ADSENSE_SLOTS: process.env.NEXT_PUBLIC_ADSENSE_SLOTS ?? "",
     // 申込フォームの送信先（Supabase の URL と公開キー）。未設定の間は「未接続」として扱う（lib/orders/submit.ts）
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",

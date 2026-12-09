@@ -1,0 +1,33 @@
+{
+ "_note": "広告（AdSense）を出さない作品。権利の一次仕分け（docs/score-acquisition/rights-triage.json）で「要確認（優先）」の版がある作品。公開・非公開とは別（rights.status は変えない）。tools/score-acquisition/rights_triage.py で再作成",
+ "generated": "2026-12-08",
+ "works": [
+  "bach-air-on-the-g-string",
+  "bach-double-violin-concerto",
+  "bach-jesu-joy-of-mans-desiring",
+  "brahms-violin-sonata-2",
+  "bruch-kol-nidrei",
+  "dohnanyi-serenade-op10",
+  "haydn-string-quartet-emperor",
+  "kreisler-liebesfreud",
+  "kreisler-liebesleid",
+  "kreisler-march-of-the-toy-soldiers",
+  "kreisler-marche-miniature-viennoise",
+  "kreisler-praeludium-and-allegro",
+  "kreisler-pulcinella",
+  "kreisler-romance",
+  "kreisler-rondino-beethoven",
+  "kreisler-schon-rosmarin",
+  "kreisler-sicilienne-et-rigaudon",
+  "kreisler-syncopation",
+  "kreisler-tambourin-chinois",
+  "kreisler-variations-corelli",
+  "mendelssohn-piano-trio-2",
+  "mozart-preludes-and-fugues-k404a",
+  "pachelbel-canon",
+  "saint-saens-danse-macabre",
+  "sibelius-andante-festivo",
+  "sibelius-violin-concerto",
+  "vivaldi-concerto-four-violins-rv580"
+ ]
+}

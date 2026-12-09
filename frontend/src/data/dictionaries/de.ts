@@ -565,7 +565,7 @@ export const de: Dictionary = {
           paragraphs: ["Bei der Nutzung der Website werden Informationen über Sie an die folgenden Unternehmen übermittelt."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): aufgerufene Seiten, Kennungen wie Cookies, IP-Adresse und Geräteinformationen – zur Analyse sowie zur Auslieferung und Messung von Anzeigen",
-            "GitHub, Inc. (Bereitstellung der Noten-PDFs): IP-Adresse und Browserinformationen beim Herunterladen eines PDFs – zur Auslieferung der Datei",
+            "Cloudflare, Inc. (Bereitstellung der Website und der Noten-PDFs): IP-Adresse und Browserinformationen beim Aufrufen von Seiten oder Herunterladen von Dateien – zur Auslieferung der Website und der Dateien sowie zur Abwehr unbefugter Zugriffe",
             "Supabase, Inc. (Formularübermittlung, Speicherung von Anhängen und Zahlungsaufzeichnungen): die in unsere Formulare eingegebenen Informationen, angehängte Dateien und Zahlungsaufzeichnungen – zum Empfang und zur Verwaltung von Anfragen, Aufträgen und Bewerbungen von Lehrkräften",
             "Stripe, Inc. (Kreditkartenzahlung, sobald eingeführt): Zahlungsbetrag und Währung, Name und E-Mail-Adresse sowie Kartendaten (direkt von Stripe entgegengenommen) – zur Zahlungsabwicklung und Betrugsvermeidung",
             "Amazon.com, Inc. und verbundene Unternehmen: Informationen auf der Website von Amazon, wenn Sie einen Produktlink anklicken – zur Messung von Vermittlungsprovisionen",
@@ -581,7 +581,7 @@ export const de: Dictionary = {
         },
         {
           heading: "9. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
-          paragraphs: ["Ein Hinweis zur Einwilligung in die Verwendung von Cookies (ein Einwilligungsmanagement) für Besucherinnen und Besucher aus diesen Regionen wird derzeit vorbereitet. Nach der Einführung können Sie die Website auch ohne Einwilligung nutzen; in diesem Fall sehen Sie möglicherweise nicht personalisierte Anzeigen."],
+          paragraphs: ["Für Besucher aus diesen Regionen werden Cookies von Google Analytics und für Werbung erst nach Einwilligung verwendet (Google-Einwilligungsmodus).", "Sobald Werbung ausgeliefert wird, fragen wir Ihre Einwilligung zu Cookies über eine von Google zertifizierte Einwilligungsverwaltung (Googles „Datenschutz und Mitteilungen“) ab. Sie können die Website auch ohne Einwilligung nutzen; dann sehen Sie gegebenenfalls nicht personalisierte oder eingeschränkte Anzeigen. Ihre Einwilligung können Sie jederzeit über denselben Hinweis ändern oder widerrufen."],
         },
         {
           heading: "10. Auskunft, Berichtigung und Löschung",
@@ -592,7 +592,7 @@ export const de: Dictionary = {
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

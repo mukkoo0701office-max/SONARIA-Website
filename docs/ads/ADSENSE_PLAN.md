@@ -1,6 +1,6 @@
 # Google AdSense の導入方針（広告枠・設定・プライバシー）
 
-- 状態: **広告枠・設定の構造・管理画面は実装済み。AdSense は未接続（アカウント登録・審査・広告ユニットの発行は未実施）**
+- 状態: **広告枠・設定（環境変数）・ads.txt・サイトの確認・同意モードは実装済み。AdSense は未接続（アカウント登録・審査・広告ユニットの発行は未実施）**。監査: `docs/ads/ADSENSE_AUDIT_20261209.md`
 - 元の指示: 「SONARIA 追加実装指示 — Google AdSense広告の最適化・管理人ページのSNS導線整備」（2026-11-27）
 - 関連: `frontend/src/data/ads.ts`（設定）、`frontend/src/components/ads/AdSenseSlot.tsx`（広告枠）、`docs/admin/ADMIN_SYSTEM_DESIGN.md`
 
@@ -36,23 +36,39 @@
 | 独自ポップアップ広告 | 使用禁止 | — |
 | ダウンロード前の強制広告 | 使用禁止 | — |
 
-## 3. 未接続の間の動作
+## 3. 設定（2026-12-09 から環境変数。`frontend/src/lib/adsense.ts`）
 
-| ビルド | 動作 |
+ID はリポジトリに書かない。GitHub のリポジトリ変数に登録し、本番（main → straura.jp）のビルドだけに渡す（確認用の pages.dev には渡さない）。
+
+| リポジトリ変数 | 値 | 効果 |
+|---|---|---|
+| `ADSENSE_CLIENT` | `ca-pub-` ＋ 16 桁 | サイトの確認用 `<meta name="google-adsense-account">` と `https://straura.jp/ads.txt` を出す。**広告は出ない** |
+| `ADSENSE_MODE` | `off`（既定）／`manual`／`auto`／`both` | `manual`: 広告枠（下の表）だけ。`auto`: 自動広告（除外ページでは広告コードを読み込まない）。**審査に通るまで `off`** |
+| `ADSENSE_SLOTS` | `枠の名前=数字` のカンマ区切り | 手動の広告枠の広告ユニット ID（例 `work-after-downloads=1234567890,scores-search-bottom=2345678901`） |
+
+- 形式が違う値は無視する（ID が無いのに広告を有効にしない）。広告コードは公式の `adsbygoogle.js` だけ、1 ページ 1 回（`id="adsbygoogle-js"`）、ページの読み込み後
+- 広告が入らなかった枠（`data-ad-status="unfilled"`）は枠ごと隠す
+- 楽譜の詳細ページで広告を出さない作品: 解説（概要）が無い作品、権利の一次仕分けで「要確認（優先）」の版がある作品（`frontend/src/data/scores/adExcludedWorks.json`。公開・非公開とは別）
+- 自動広告を出さないページ: `data/ads.ts` の `autoAdsExcludedPaths`（依頼フォーム・問い合わせ・講師登録・講師のプロフィール・法務・管理画面など）
+
+| 枠の名前 | ページ |
 |---|---|
-| 本番（さくら） | 広告コードを読み込まない。何も表示しない（ダミー広告を出さない）。CI の「No AdSense code or preview slot in production build」で検査 |
-| GitHub Pages のプレビュー・`next dev` | 広告枠の位置だけ、点線の枠と「未接続」の説明で表示する |
-
-接続の条件（`adsenseUnitReady`）: `enabled: true`、`client` が `ca-pub-` ＋ 16 桁、広告ユニットの `slot` が数字。どれかが欠けていれば読み込まない。
+| `work-after-downloads` | 楽譜の詳細（出典・更新日の後） |
+| `composer-after-works` | 作曲家（作品一覧の後） |
+| `category-before-list` | 編成・曲種 |
+| `scores-search-bottom` | 楽譜を探す（最下部） |
+| `teachers-in-list` | 講師を探す（講師 3 人ごと） |
+| `tools-tuner-bottom` | チューナー |
+| `tools-list-bottom` | 共有された楽譜リスト（最下部） |
 
 ## 4. 接続の手順（運営者の承認が必要）
 
-1. 本番ドメインでサイトを公開し、AdSense に申し込む（サイトの所有権の確認・審査）
-2. 審査に通ったら、ルートに `ads.txt`（`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`）を置く → `frontend/public/ads.txt`
-3. 広告ユニット（ディスプレイ広告・レスポンシブ）を 1 つ作り、`data/ads.ts` の `client` と `units["work-after-downloads"].slot` を設定、`enabled: true` にする（PR で）
-4. AdSense の管理画面で、自動広告・ビネット・アンカーを OFF のまま確認する
-5. 「プライバシーとメッセージ」で欧州（EEA）・英国・スイス向けの同意メッセージを設定する（§5）
-6. 管理画面の広告分析を AdSense Management API（OAuth、読み取りのみ）に接続する。認証情報はサーバー側の環境変数だけに置く
+1. AdSense に申し込み、サイト `straura.jp` を追加する
+2. リポジトリ変数 `ADSENSE_CLIENT` に `ca-pub-…` を登録し、本番に反映（Cloudflare Pages のワークフローを実行）→ AdSense で「meta タグ」または「ads.txt」で確認 → 審査をリクエスト
+3. AdSense の「プライバシーとメッセージ」で、欧州（EEA）・英国・スイス向けの同意メッセージ（Google 認定 CMP）を作成・公開する
+4. 審査に通ったら、広告ユニット（ディスプレイ・レスポンシブ）を作り、`ADSENSE_SLOTS` に登録、`ADSENSE_MODE` を `manual` にして反映
+5. 自動広告を使う場合は `ADSENSE_MODE=auto`（または `both`）にし、AdSense の「ページの除外」に `autoAdsExcludedPaths` と同じページを登録する。ビネット・アンカーは OFF のまま
+6. 管理画面の広告分析を AdSense Management API（OAuth、読み取りのみ）に接続する（未実装）
 
 ## 5. Cookie・同意管理
 

@@ -8,6 +8,7 @@
 #   CLOUDFLARE_API_TOKEN  … アカウント API トークン（権限は「Cloudflare Pages: 編集」だけ）
 # 任意: リポジトリ変数 SITE_URL … 本番の URL（既定 https://straura.jp。straura.com に移ったら書き換える）
 #       リポジトリ変数 CLOUDFLARE_PAGES_URL … 確認用 URL が sonaria-website.pages.dev と違ったときに設定する
+#       リポジトリ変数 ADSENSE_CLIENT（ca-pub-…）/ ADSENSE_MODE（off・manual・auto・both。審査に通るまで off）/ ADSENSE_SLOTS … Google AdSense（docs/ads/ADSENSE_PLAN.md）
 #       リポジトリ変数 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION / NEXT_PUBLIC_BING_SITE_VERIFICATION … 検索エンジンの所有確認（docs/seo/SEARCH_CONSOLE.md）
 name: Cloudflare Pages
 
@@ -70,13 +71,21 @@ jobs:
               echo "NEXT_PUBLIC_INDEXABLE=1"
               echo "SONARIA_ADMIN=1"
               echo "NEXT_PUBLIC_SITE_URL=$SITE_URL"
+              # Google AdSense（本番だけ。確認用の pages.dev では広告もサイトの確認も出さない。lib/adsense.ts）
+              echo "NEXT_PUBLIC_ADSENSE_CLIENT=$ADSENSE_CLIENT"
+              echo "NEXT_PUBLIC_ADSENSE_MODE=${ADSENSE_MODE:-off}"
+              echo "NEXT_PUBLIC_ADSENSE_SLOTS=$ADSENSE_SLOTS"
             } >> "$GITHUB_ENV"
-            echo "### 本番ビルド: $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+            echo "### 本番ビルド: $SITE_URL（AdSense: ${ADSENSE_MODE:-off}）" >> "$GITHUB_STEP_SUMMARY"
           fi
         env:
           EVENT: ${{ github.event_name }}
           PAGES_URL: ${{ vars.CLOUDFLARE_PAGES_URL || 'https://sonaria-website.pages.dev' }}
           SITE_URL: ${{ vars.SITE_URL || 'https://straura.jp' }}
+          # リポジトリ変数（運営者が設定。docs/ads/ADSENSE_PLAN.md §4）。ADSENSE_MODE は審査に通るまで off のまま
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_MODE: ${{ vars.ADSENSE_MODE }}
+          ADSENSE_SLOTS: ${{ vars.ADSENSE_SLOTS }}
 
       # 楽譜 PDF の配信元（docs/decisions/0011）。新しく追加された PDF を GitHub のリリースから R2 に複製し（済みは飛ばす）、
       # R2 の公開 URL（files.straura.jp）から実際に取得できるときだけ R2 に切り替える。取得できなければ GitHub のリリースのまま（リンク切れを作らない）

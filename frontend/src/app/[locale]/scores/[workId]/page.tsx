@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import AdSenseSlot from "@/components/ads/AdSenseSlot";
+import adExcluded from "@/data/scores/adExcludedWorks.json";
 import type { Metadata } from "next";
 import { curatorNoteFor } from "@/data/scores/curatorNotes";
 import Link from "next/link";
@@ -29,6 +30,9 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 // 作品詳細ページ。catalog.json の公開済み作品（承認済みの版があるもの）から自動で静的生成する。
 // 英語の解説が無い作品は英語ページを作らない。確認できない項目は表示しない（推測で埋めない）。
 
+
+// 広告を出さない作品（権利の一次仕分けで「要確認（優先）」の版がある作品。公開とは別。tools/score-acquisition/rights_triage.py）
+const adExcludedWorkIds = new Set<string>(adExcluded.works);
 type Params = { locale: string; workId: string };
 type Props = { params: Promise<Params> };
 
@@ -361,8 +365,9 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
       {/* Google AdSense（1 枠）。ダウンロードの操作ボタンから離すため、出典・更新日の後に置き、
-          ページ最下部の Amazon 枠とは「誤りの報告」・関連作品を挟んで分ける（docs/ads/ADSENSE_PLAN.md） */}
-      <AdSenseSlot unit="work-after-downloads" t={t.adsense} />
+          ページ最下部の Amazon 枠とは「誤りの報告」・関連作品を挟んで分ける（docs/ads/ADSENSE_PLAN.md）。
+          2026-12-09 審査対策: 作品の解説が無いページ（中身が薄い）と、権利の確認を優先する版がある作品（adExcludedWorks.json）には出さない */}
+      {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && <AdSenseSlot unit="work-after-downloads" t={t.adsense} />}
 
       <section aria-labelledby="report" className="mt-8 rounded-card border border-line bg-card p-[17px]">
         <h2 id="report" className="text-[15px] font-bold">

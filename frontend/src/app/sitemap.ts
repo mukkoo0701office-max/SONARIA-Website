@@ -4,6 +4,7 @@ import { categories, categoryLocales, composerLocales, publishedComposers, workL
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths, type PageKey } from "@/data/site";
 import { toolPaths } from "@/data/tools";
+import { publishedTeachers } from "@/data/teachers";
 import { alternateLanguages, locales, type Locale } from "@/lib/i18n";
 import { absoluteUrl, isIndexable } from "@/lib/seo";
 
@@ -35,7 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = (ws: readonly { updatedAt?: string }[]) => ws.reduce<string | undefined>((m, w) => (w.updatedAt && (!m || w.updatedAt > m) ? w.updatedAt : m), undefined);
   const allLatest = latest(works);
 
-  for (const key of staticPages) add(pagePaths[key], locales, key === "home" || key === "scores" ? allLatest : undefined);
+  // 講師を探すは、掲載中の講師がいるときだけ（いない間は noindex。teachers/page.tsx）
+  for (const key of staticPages.filter((k) => k !== "teachers" || publishedTeachers.length > 0)) add(pagePaths[key], locales, key === "home" || key === "scores" ? allLatest : undefined);
   for (const w of works) add(libraryPaths.work(w.id), workLocales(w), w.updatedAt);
   if (publishedComposers.length > 0) add(libraryPaths.composers, locales, allLatest);
   for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c), latest(works.filter((w) => w.composerId === c.id)));
