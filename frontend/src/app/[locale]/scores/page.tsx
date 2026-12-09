@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import LibraryBrowse from "@/components/library/LibraryBrowse";
 import ScoreSearch from "@/components/scores/ScoreSearch";
 import { getDictionary } from "@/data/dictionaries";
@@ -36,6 +37,8 @@ export default async function ScoresPage({ params }: Props) {
     <PageHero image={img} alt={alt} title={t.headline} lead={t.subtitle}>
       <ScoreSearch locale={locale as Locale} works={searchWorks} isDemoData={isDemoData} suggestComposers={suggestComposerList(locale as Locale)} />
       <LibraryBrowse locale={locale as Locale} />
+      {/* 広告は最下部に 1 枠（検索・ページ送りのボタンから離す。data/ads.ts の scores-search-bottom） */}
+      <AdSenseSlot unit="scores-search-bottom" t={dict.library.adsense} />
     </PageHero>
     </>
   );

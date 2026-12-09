@@ -73,3 +73,12 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - Language switch retains current work context and explicit preference.
 - No false download affordance; real PDF only when cleared.
 - No fabricated teacher entries, fees, paid rankings or personal information leaks.
+
+## 改訂の記録
+
+### 2026-12-09 検索系の仕組みの統一（運営者の指示）
+- 理由: 検索ページで結果までが長く、余計な条件・一覧が目に入る。ボタンに押した手応えがない。
+- 絞り込み: 楽譜検索・講師検索とも `components/search/FilterPanel`。**画面幅にかかわらず既定で畳む**（以前は PC だけ常に表示）。開閉ボタンに選択数、開いた最後に「n 件を表示」。
+- 畳める欄: `components/search/Disclosure`（ネイティブの `<details>`）。使う頻度の低い条件（編成・詳細条件）、トップの「種類・演奏人数」「作曲家から探す」、楽譜検索ページ下の一覧（おすすめ・新着・作曲家・編成）に使う。選択中の条件があれば開き、見出しの横に出す。中身のリンクは HTML に残る。
+- ボタンの質感: `globals.css` の `.tactile`（下に小さな影、押すと 1px 沈んで影が内側に。紺のボタンは上に薄い光沢）。色はトークンだけを使う。動きを減らす設定では沈まない。
+- チップの配色・選択の振る舞い（aria-pressed・件数表示・0 件を出さない）は変えていない。

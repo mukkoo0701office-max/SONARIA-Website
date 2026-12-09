@@ -8,6 +8,8 @@ import AdSenseSlot from "@/components/ads/AdSenseSlot";
 import TeacherCard from "@/components/teachers/TeacherCard";
 import TeacherSuggestInput from "@/components/teachers/TeacherSuggestInput";
 import Chip from "@/components/ui/Chip";
+import Disclosure from "@/components/search/Disclosure";
+import FilterPanel from "@/components/search/FilterPanel";
 import Pagination from "@/components/ui/Pagination";
 import SelectField from "@/components/ui/SelectField";
 import { getDictionary } from "@/data/dictionaries";
@@ -152,20 +154,19 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         <TeacherSuggestInput id="teacher-q" locale={locale} filters={filters} onChange={update} scoped={scoped} label={t.keyword} placeholder={t.keywordPlaceholder} onSubmit={scrollToResults} />
       </div>
 
-      <button
-        type="button"
-        onClick={() => setFiltersOpen((v) => !v)}
-        aria-expanded={filtersOpen}
-        aria-controls="teacher-filters"
-        className="mb-1 flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink lg:hidden"
+      {/* 絞り込みは画面幅にかかわらず畳む（2026-12-09 運営者の指示: 楽譜検索と同じ仕組み。components/search/FilterPanel） */}
+      <FilterPanel
+        id="teacher-filters"
+        label={dict.scores.filterToggle}
+        activeLabel={activeCount > 0 ? dict.scores.filterActive(activeCount) : null}
+        open={filtersOpen}
+        onToggle={() => setFiltersOpen((v) => !v)}
+        showResultsLabel={t.showResults(results.length)}
+        onShowResults={() => {
+          setFiltersOpen(false);
+          scrollToResults();
+        }}
       >
-        <span>
-          {dict.scores.filterToggle}
-          {activeCount > 0 && <span className="ml-1 font-normal text-muted">{dict.scores.filterActive(activeCount)}</span>}
-        </span>
-        <span aria-hidden="true">{filtersOpen ? "▲" : "▼"}</span>
-      </button>
-      <div id="teacher-filters" className={filtersOpen ? "block" : "hidden lg:block"}>
       <fieldset className="my-4">
         <legend className="mb-[7px] text-[13px] font-semibold">{t.category}</legend>
         <div className="flex flex-wrap gap-[7px]">
@@ -211,8 +212,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         </div>
       </fieldset>
 
-      <details>
-        <summary className="cursor-pointer py-3 text-[13px] font-semibold">{t.advanced}</summary>
+      <Disclosure summary={t.advanced} note={filters.audiences.length > 0 ? dict.scores.filterActive(filters.audiences.length) : undefined} defaultOpen={filters.audiences.length > 0}>
         <fieldset className="my-2">
           <legend className="mb-[7px] text-[13px] font-semibold">{t.audience}</legend>
           <div className="flex flex-wrap gap-[7px]">
@@ -223,18 +223,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
             ))}
           </div>
         </fieldset>
-      </details>
-        <button
-          type="button"
-          onClick={() => {
-            setFiltersOpen(false);
-            scrollToResults();
-          }}
-          className="mt-2 w-full rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 lg:hidden"
-        >
-          {t.showResults(results.length)}
-        </button>
-      </div>
+      </Disclosure>
+      </FilterPanel>
 
       <div id="teacher-results" className="mb-3.5 mt-6 flex scroll-mt-32 items-center justify-between gap-3">
         <div aria-live="polite">
@@ -285,7 +275,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
             <div role="status" className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">
               <p className="text-[15px] font-bold">{t.empty}</p>
               <p className="mt-2 text-muted">{t.emptyHint}</p>
-              <button type="button" onClick={() => setFilters(initialTeacherFilters)} className="mt-3 rounded-button border border-navy bg-card px-4 py-2 font-semibold text-navy hover:bg-subtle">
+              <button type="button" onClick={() => setFilters(initialTeacherFilters)} className="tactile mt-3 rounded-button border border-navy bg-card px-4 py-2 font-semibold text-navy hover:bg-subtle">
                 {t.reset}
               </button>
               <p className="mt-4">

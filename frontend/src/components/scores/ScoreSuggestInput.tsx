@@ -366,7 +366,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         </ul>
         {(sel.composer || q.trim() || chips.length > 0) && (
           <div className="border-t border-line bg-card p-2">
-            <button type="button" tabIndex={-1} onClick={submit} className="w-full rounded-button border border-navy bg-navy px-4 py-[9px] text-[14px] font-semibold text-white hover:brightness-95">
+            <button type="button" tabIndex={-1} onClick={submit} className="tactile w-full rounded-button border border-navy bg-navy px-4 py-[9px] text-[14px] font-semibold text-white">
               {t.suggestSubmit}
             </button>
           </div>
@@ -375,7 +375,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       </div>
       {showSubmit && (
         <div>
-          <button type="button" onClick={submit} className="rounded-button border border-navy bg-navy px-6 py-[11px] text-[15px] font-semibold text-white hover:brightness-95">
+          <button type="button" onClick={submit} className="tactile rounded-button border border-navy bg-navy px-6 py-[11px] text-[15px] font-semibold text-white">
             {t.suggestSubmit}
           </button>
         </div>

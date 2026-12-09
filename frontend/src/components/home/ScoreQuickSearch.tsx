@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import Chip from "@/components/ui/Chip";
+import Disclosure from "@/components/search/Disclosure";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { formationGroups, genres, instruments, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
@@ -25,7 +26,7 @@ type Props = {
 };
 
 // トップページの楽譜検索（PR #24 §3 で改修）。
-// 1. 曲名・作曲家（日英・別名・作品番号を横断）  2. 演奏人数のチップ  3. 譜面の種類のチップ  4. 楽器・編成・種類
+// 1. 曲名・作曲家（日英・別名・作品番号を横断）  2. 編成・楽器・譜面の種類（セレクト）  3. 種類・演奏人数のチップ（畳む）  4. 作曲家から探す（畳む）
 // 条件を変えるたびに該当件数を表示し、「この条件で探す」で楽譜検索ページへ同じ条件（URL のクエリ）を引き継ぐ。
 // 判定は lib/scores/filters.ts を楽譜検索ページと共有するため、件数は検索ページと一致する
 export default function ScoreQuickSearch({ locale, works, composers, formations, suggestComposers = [] }: Props) {
@@ -49,6 +50,10 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
   );
   const dirty = filtersToSearch(filters) !== "";
   const scoresPath = localizedPath(locale, pagePaths.scores);
+  // 畳んだ「種類・演奏人数」の見出しと、選択中の条件（見出しの横に出す）
+  const sep = locale === "ja" ? "・" : " / ";
+  const genrePlayersLabel = `${s.genre}${sep}${s.players}`;
+  const chipNote = [filters.genre !== "all" ? s.genreOptions[filters.genre] : "", filters.players !== "all" ? s.playersOptions[filters.players] : ""].filter(Boolean).join(sep);
 
   // 入力補完（components/scores/ScoreSuggestInput）。作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
   // 候補を選んだだけではページを移らない（2026-12-01 運営者の確定仕様）。移るのは「この条件で探す」と Enter のときだけ
@@ -116,27 +121,7 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           />
         </div>
 
-        {/* 2026-11-29 運営者の要望で「種類 → 演奏人数 → 編成 → 作曲家」の順。選択肢の件数はほかの条件を適用した数（人数を選ぶと合う編成だけが残る） */}
-        <div className="grid gap-4 lg:grid-cols-2">
-          {/* 2. 種類 */}
-          <ChipRow
-            legend={s.genre}
-            allLabel={s.all}
-            value={filters.genre}
-            options={genres.map((v) => ({ value: v, label: s.genreOptions[v], n: counts.genre.get(v) ?? 0 }))}
-            onChange={(v) => update({ genre: v as "all" | Genre })}
-          />
-          {/* 3. 演奏人数 */}
-          <ChipRow
-            legend={s.players}
-            allLabel={s.all}
-            value={filters.players}
-            options={playerCounts.map((v) => ({ value: v, label: s.playersOptions[v], n: counts.players.get(v) ?? 0 }))}
-            onChange={(v) => update({ players: v as PlayersFilter })}
-          />
-        </div>
-
-        {/* 4. 編成（まとまりごとの選択肢）・楽器・譜面の種類（コンパクトに 1 行。スマホは 2 列） */}
+        {/* 2. 編成（まとまりごとの選択肢）・楽器・譜面の種類（コンパクトに 1 行。スマホは 2 列） */}
         <fieldset className="min-w-0">
           <legend className="mb-[7px] text-[13px] font-semibold">{t.narrow}</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -200,6 +185,26 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           </div>
         </fieldset>
 
+        {/* 3. 種類・演奏人数（2026-12-09 運営者の指示: 畳む。選択中は開いておき、選んだものを見出しに出す。components/search/Disclosure） */}
+        <Disclosure summary={genrePlayersLabel} note={chipNote || undefined} defaultOpen={chipNote !== ""}>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ChipRow
+              legend={s.genre}
+              allLabel={s.all}
+              value={filters.genre}
+              options={genres.map((v) => ({ value: v, label: s.genreOptions[v], n: counts.genre.get(v) ?? 0 }))}
+              onChange={(v) => update({ genre: v as "all" | Genre })}
+            />
+            <ChipRow
+              legend={s.players}
+              allLabel={s.all}
+              value={filters.players}
+              options={playerCounts.map((v) => ({ value: v, label: s.playersOptions[v], n: counts.players.get(v) ?? 0 }))}
+              onChange={(v) => update({ players: v as PlayersFilter })}
+            />
+          </div>
+        </Disclosure>
+
         {/* 件数と 2 つの導線（条件から探す／すべて見る） */}
         <div className="grid gap-3 border-t border-line pt-4 sm:flex sm:flex-wrap sm:items-center">
           <p aria-live="polite" className="text-[14px] sm:mr-auto">
@@ -213,20 +218,20 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           <button
             type="submit"
             disabled={count === 0}
-            className="rounded-button border border-navy bg-navy px-6 py-[13px] text-[15px] font-semibold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="tactile rounded-button border border-navy bg-navy px-6 py-[13px] text-[15px] font-semibold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.submitWithCount(count)}
           </button>
-          <Link href={scoresPath} className="rounded-button border border-navy bg-card px-6 py-[13px] text-center text-[15px] font-semibold text-navy hover:bg-subtle">
+          <Link href={scoresPath} className="tactile rounded-button border border-navy bg-card px-6 py-[13px] text-center text-[15px] font-semibold text-navy hover:bg-subtle">
             {t.viewAll(total)}
           </Link>
         </div>
       </form>
 
+      {/* 作曲家から探す（2026-12-09 運営者の指示: 畳む） */}
       {composers.length > 0 && (
-        <div className="mt-5">
-          <p className="text-[13px] font-semibold">{t.byComposer}</p>
-          <ul className="-mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
+        <Disclosure summary={t.byComposer} className="mt-5">
+          <ul className="-mx-1 flex flex-wrap gap-2 px-1">
             {composers.map((c) => (
               <li key={c.id} className="flex-none">
                 <Link href={c.href} className="inline-block rounded-full border border-line bg-card px-3 py-1.5 text-[13px] hover:border-navy">
@@ -235,7 +240,7 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
               </li>
             ))}
           </ul>
-        </div>
+        </Disclosure>
       )}
       <p className="mt-4 text-xs text-muted">{t.freeNote}</p>
       </div>

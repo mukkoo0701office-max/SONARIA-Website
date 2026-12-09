@@ -37,14 +37,14 @@ export const adPlacements: Record<AdPlacement, AdConfig> = {
 // - client / slot が未設定の間は広告コードを読み込まない。本番の一般利用者にはダミー広告を出さない（プレビュー時だけ枠の位置を表示）
 // TODO: AdSense の審査に通ったら client（ca-pub-…）と slot（広告ユニット ID）を設定し、enabled を true にする（運営者の承認が必要）
 
-export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list" | "tools-tuner-bottom" | "tools-list-bottom";
+export type AdSenseUnitId = "work-after-downloads" | "composer-after-works" | "category-before-list" | "teachers-in-list" | "tools-tuner-bottom" | "tools-list-bottom" | "scores-search-bottom";
 
 export type AdSenseConfig = {
   enabled: boolean;
   client: string; // ca-pub-0000000000000000
   units: Record<AdSenseUnitId, { slot: string; enabled: boolean }>;
   // 表示するページの種類（楽譜詳細だけ。フォーム・法務・管理画面には置かない）
-  pages: { work: boolean; composer: boolean; category: boolean; teachers: boolean; tools: boolean };
+  pages: { work: boolean; composer: boolean; category: boolean; teachers: boolean; tools: boolean; search: boolean };
   // ↑ ページの種類ごとの表示可否。adsenseUnitReady はユニットの属するページが false なら配信しない
   // 以下は Google 側で管理する設定の控え（サイトからは変更できない。管理画面の表示用）
   googleManaged: { autoAds: boolean; vignette: boolean; anchor: boolean };
@@ -67,8 +67,11 @@ export const adsenseConfig: AdSenseConfig = {
     "tools-tuner-bottom": { slot: "", enabled: true },
     // 2026-12-08 運営者の指示: 共有された楽譜リスト（リンクから開いたページ）の最下部に 1 枠。ダウンロードのボタンから離して置く
     "tools-list-bottom": { slot: "", enabled: true },
+    // 2026-12-09 運営者の指示: 楽譜を探すページ（検索）にも 1 枠。結果・ページ送りの下の一覧（おすすめ・作曲家など）より後の最下部に置き、
+    // 検索・ページ送りのボタンの隣にしない。講師を探すの枠（teachers-in-list）と合わせ、検索ページはどちらも広告あり
+    "scores-search-bottom": { slot: "", enabled: true },
   },
-  pages: { work: true, composer: true, category: true, teachers: true, tools: true },
+  pages: { work: true, composer: true, category: true, teachers: true, tools: true, search: true },
   googleManaged: { autoAds: false, vignette: false, anchor: false },
   autoAdsExcludedPaths: ["/apply/", "/contact/", "/teachers/register/", "/performance/", "/legal/", "/admin/"],
 };
@@ -76,6 +79,6 @@ export const adsenseConfig: AdSenseConfig = {
 /** 広告ユニットが配信できる状態か（client・slot がそろい、有効になっている） */
 export function adsenseUnitReady(unit: AdSenseUnitId, config: AdSenseConfig = adsenseConfig): boolean {
   const u = config.units[unit];
-  const page = unit.startsWith("work") ? "work" : unit.startsWith("composer") ? "composer" : unit.startsWith("teachers") ? "teachers" : unit.startsWith("tools") ? "tools" : "category";
+  const page = unit.startsWith("work") ? "work" : unit.startsWith("composer") ? "composer" : unit.startsWith("teachers") ? "teachers" : unit.startsWith("tools") ? "tools" : unit.startsWith("scores") ? "search" : "category";
   return config.pages[page] && config.enabled && /^ca-pub-\d{16}$/.test(config.client) && u.enabled && /^\d{6,}$/.test(u.slot);
 }
