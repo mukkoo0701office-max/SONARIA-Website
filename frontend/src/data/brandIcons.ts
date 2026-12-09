@@ -22,3 +22,10 @@ export const adminIcons: Pick<Metadata, "icons" | "manifest"> = {
   icons: { icon: favicons, apple: [{ url: withBasePath("/icons/admin-apple-touch-icon.png"), sizes: "180x180" }] },
   manifest: withBasePath("/admin.webmanifest"),
 };
+
+// レッスン予約（/lessons/book/）のページだけ、ホーム画面のアイコンを「Lesson Scheduler」にする（2026-12-10 運営者の指示。
+// 原本 assets/brand/lesson-icon-original.png）。ホーム画面から開くと公開サイトと同じくブラウザで開く（lesson.webmanifest）
+export const lessonIcons: Pick<Metadata, "icons" | "manifest"> = {
+  icons: { icon: favicons, apple: [{ url: withBasePath("/icons/lesson-apple-touch-icon.png"), sizes: "180x180" }] },
+  manifest: withBasePath("/lesson.webmanifest"),
+};
