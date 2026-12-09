@@ -101,3 +101,16 @@ test("いまのカタログ: 追加・更新の基準を自分自身にすれば
   assert.equal(r.errors.length, 0);
   assert.match(formatReport(r), /# 楽譜カタログの品質検査/);
 });
+
+test("基準に前からあった不足は、作品を直しても「注意」のまま（新しい不足だけがエラー）", async () => {
+  const { checkCatalog } = await import("../scripts/lib/catalogCheck.mjs");
+  const work = (id, extra = {}) => ({ id, composerId: "bach", title: { ja: "曲", en: "Piece" }, sources: [], editions: [], ...extra });
+  const base = { works: [work("a")] };
+  // 文言だけ直した作品 a: 出典が無いのは前から → 注意
+  const edited = { works: [work("a", { title: { ja: "曲（改）", en: "Piece" } }), work("b")] };
+  const r = checkCatalog({ catalog: edited, base, composerIds: new Set(["bach"]), fileExists: () => true });
+  const src = (id) => r.findings.filter((f) => f.work === id && f.message.startsWith("出典"));
+  assert.ok(src("a").length > 0 && src("a").every((f) => f.level === "warning"), "a は注意");
+  // 新しく足した作品 b: 出典が無い → エラー
+  assert.ok(src("b").some((f) => f.level === "error"), "b はエラー");
+});

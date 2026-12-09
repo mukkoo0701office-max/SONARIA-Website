@@ -50,10 +50,15 @@ export function changedWorkIds(catalog, base) {
  * @param {Map<string, Set<string>>} [o.releaseAssets] リリースのタグ → 添付ファイル名（渡したときだけリンク先を調べる）
  * @param {Map<string, {pages: number|null, sha256: string}>} [o.pdfs] 取得した PDF（ファイル名 → 実際のページ数・SHA-256）
  */
-export function checkCatalog({ catalog, base, composerIds, fileExists, releaseAssets, pdfs }) {
+export function checkCatalog({ catalog, base, composerIds, fileExists, releaseAssets, pdfs, _isBase = false }) {
   const changed = changedWorkIds(catalog, base);
+  // 基準のカタログに前からあった指摘は「注意」に留める（2026-12-09）。
+  // 作品の文言を少し直しただけで、その作品の昔からの不足（出典の記録が無い など）が全部「エラー」になり、公開が止まっていたため。
+  // 新しく生じた不足だけを「エラー（公開を止める）」にする。リンク先・PDF の点検（releaseAssets・pdfs）は基準では行わないので、従来どおり厳しく扱う
+  const key = (work, message) => `${work}\u0000${message}`;
+  const before = base && !_isBase ? new Set(checkCatalog({ catalog: base, base, composerIds, fileExists, _isBase: true }).findings.map((f) => key(f.work, f.message))) : new Set();
   const findings = []; // { level: "error" | "warning", work, message }
-  const report = (w, message, strict = true) => findings.push({ level: strict && changed.has(w.id) ? "error" : "warning", work: w.id, message, changed: changed.has(w.id) });
+  const report = (w, message, strict = true) => findings.push({ level: strict && changed.has(w.id) && !before.has(key(w.id, message)) ? "error" : "warning", work: w.id, message, changed: changed.has(w.id) });
 
   const ids = new Map();
   const bySha = new Map(); // 元の PDF の SHA-256 → 作品 ID
