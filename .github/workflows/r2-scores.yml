@@ -1,0 +1,35 @@
+# 楽譜 PDF を GitHub のリリースから Cloudflare R2（バケット sonaria-scores）に複製する（docs/decisions/0011）。
+# 何度実行してもよい（済んだファイルは飛ばす。何も消さない）。本番の反映（cloudflare-pages.yml）でも、ビルドの前に同じ処理で新しい PDF を複製する。
+#
+# 使う Secrets: CLOUDFLARE_ACCOUNT_ID・CLOUDFLARE_API_TOKEN（権限: Cloudflare Pages 編集 + Workers R2 ストレージ 編集。2026-12-09 運営者が追加）
+name: R2 scores
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/r2-scores.yml"
+      - "tools/r2/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-scores
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy release PDFs to R2
+        run: node tools/r2/sync-releases.mjs --time-budget 6600
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}

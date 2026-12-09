@@ -29,9 +29,10 @@ const demo: DemoData | null =
       (require("./demo") as { demoData: DemoData }).demoData
     : null;
 
-/** プレビューでは PDF 本体をリリースの添付ファイルから取得する（PDF はサイトの書き出しに含めない） */
-// PDF は GitHub のリリースの添付ファイルから配信する（運営者の決定 2026-11-28「当面は GitHub のまま、アクセスが増える前に Cloudflare R2 へ」）。
-// 本番もプレビューも同じ。R2 へ移すときは remote の URL を差し替える
+/** PDF 本体はサイトの書き出しに含めず、remote の URL から配る */
+// 配信元（docs/decisions/0011）: カタログの remote は GitHub のリリースの URL（.../releases/download/<タグ>/<ファイル名>）のまま持つ。
+// ビルド時に NEXT_PUBLIC_SCORE_FILES_BASE（例 https://files.straura.jp）があれば、<base>/<タグ>/<ファイル名>（Cloudflare R2）に差し替える。
+// R2 には同じキーで複製してある（tools/r2/sync-releases.mjs）。未設定なら GitHub のリリースから配る（元に戻すときは変数を外すだけ）
 export const usesRemotePdf = true;
 
 /** 表示確認用のサンプルを表示しているか（画面に明記する） */
@@ -85,9 +86,23 @@ function withTexts(w: Work): Work {
   };
 }
 
+const scoreFilesBase = (process.env.NEXT_PUBLIC_SCORE_FILES_BASE ?? "").replace(/\/$/, "");
+const RELEASE_URL_RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/([^/]+)\/([^/?#]+)$/;
+
+/** PDF の配信 URL（R2 が設定されていれば R2、なければ GitHub のリリース） */
+export function scoreFileUrl(remote: string | null | undefined): string | null {
+  if (!remote) return null;
+  if (!scoreFilesBase) return remote;
+  const m = remote.match(RELEASE_URL_RE);
+  return m ? `${scoreFilesBase}/${m[1]}/${m[2]}` : remote;
+}
+
+const withFileUrls = (w: Work): Work =>
+  scoreFilesBase ? { ...w, editions: w.editions.map((e) => ({ ...e, assets: e.assets.map((a) => ({ ...a, remote: scoreFileUrl(a.remote) })) })) } : w;
+
 // 表示してよい版・ファイルだけを残した作品一覧（該当する版が 1 つもない作品は除く）
 export const works: Work[] = (demo ? demo.works : catalog.works)
-  .map((w) => withTexts(w as Work))
+  .map((w) => withFileUrls(withTexts(w as Work)))
   .map((w) => ({ ...w, editions: w.editions.filter((e) => visibleStatuses.has(e.rights.status) && e.assets.length > 0) }))
   .filter((w) => w.editions.length > 0)
   .sort((a, b) => a.id.localeCompare(b.id));

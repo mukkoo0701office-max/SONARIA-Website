@@ -14,7 +14,7 @@
 | トップ（/）の言語の振り分け | `frontend/functions/index.js`（Pages Functions。`/` にだけ動く）。順番は .htaccess と同じ（Cookie → ブラウザの第一言語 → 英語） |
 | 防御のヘッダー・転送 | `out/_headers`・`out/_redirects`（`frontend/scripts/cloudflare.mjs` がビルド時に作る） |
 | ドメイン | 将来のブランド名の第一候補 **STRAURA** で取る（SONARIA の名前で先に公開しない）。**straura.jp を先に取り**（国内向けの保険。Cloudflare では .jp を扱わないため別の登録業者）、**straura.com が空いたら .com を本命にして .jp から転送**する。理由: .jp は Google に日本向けの強い合図となり、6 言語の単一サイトには汎用ドメインが向く。straura.com は 2026-12-08 時点で他人名義の猶予期間（2026-11-28 から）。空く見込みは 2027-01-02〜03 で、2027-01-03 朝に確認する予約あり |
-| 楽譜 PDF | 0004 #1 のまま（当面 GitHub Releases、アクセスが増える前に Cloudflare R2） |
+| 楽譜 PDF | ~~0004 #1 のまま（当面 GitHub Releases、アクセスが増える前に Cloudflare R2）~~ → 2026-12-09 R2 へ（[0011](./0011-score-pdfs-r2-20261209.md)） |
 | 認証情報 | GitHub の Secrets: `CLOUDFLARE_ACCOUNT_ID`・`CLOUDFLARE_API_TOKEN`（アカウント API トークン。権限は「Cloudflare Pages: 編集」だけ）。運営者が登録済み |
 
 ## ブランド名の経緯（2026-12-08）
