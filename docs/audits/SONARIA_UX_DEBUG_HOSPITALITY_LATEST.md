@@ -3941,3 +3941,19 @@ Web相談フォームの通信例外、テンプレート注文内容の保持�
 
 ### 継続引継ぎ
 検索/講師の共通FilterPanelとDisclosureはコード上導入済み。キーボード操作・フォーカス移動・画面読み上げ・モバイル表示は実機未検証。本人照合429の設計文書との矛盾、レッスン時間9時/10時、通知/銀行振込/円USD/多言語/添付/管理画面の失敗時表示、楽譜権利確認、セキュリティとE2E不足は未解決または未検証として継承。既存の監査記録は削除せず、この追記を最新版の末尾に置く。本体コード・main・PRマージは変更しない。
+
+
+## 2026-12-09 18:20 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（今回確認できた範囲）。** 前回17:14時点のmain HEAD `7454849f865f18d9ef4116b4baa4d09e5fe66cb6` と最新mainをGitHub compareで直接比較：status=identical、ahead=0、変更ファイル=0。最新mainのCLAUDE.md、CI/Cloudflare配信、管理ログイン、R2同期、UI設計書、AdSenseローダーを再取得し、既知の課題が残存することをコードで確認した。過去の未解決課題・監査履歴は本書の前節を維持する。
+
+### 優先5件（確認済みと推測を区別）
+
+1. **OPS-CI-001｜最優先・継続・コード確認**。対象：`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`。根拠：Cloudflare deploy jobは独立しておりCI成功の依存条件がない。再現：検証PRでlint/test失敗時のデプロイ可否を調査（本番公開しない）。推測影響：不合格変更が本番配信される。Claude指示：同一コミットの必須検査成功を公開の条件にし、PRプレビューと本番を分離、回帰テストを追加。文面：改善前「ビルド完了、公開」→改善後「必須検査が完了していないため公開を停止しました」。
+2. **R2-INTEGRITY-001｜最優先・継続・コード確認**。対象：`tools/r2/sync-releases.mjs`。根拠：アップロード前にSHA-256を算出するが、`t.sha256`との比較を行わずPUTする。既存マニフェストも`!done.sha256`なら済み判定になる。再現：期待SHA不一致・既存SHA欠落のfixtureでアップロード可否を検証（実R2変更なし）。推測影響：不一致PDFの配信。Claude指示：期待SHAがある場合は照合必須、欠落マニフェストは再検証、テスト追加。文面：改善前「R2に複製しました」→改善後「PDFのSHA-256を照合して複製しました」。
+3. **ADM-AUTH-001｜高・継続・コード確認**。対象：`frontend/src/admin/views/LoginView.tsx`。根拠：`adminAuth.login`と`refreshSession`にtry/catch/finallyがない。再現：各Promiseをrejectしbusy・再試行・エラー表示をテスト。推測影響：例外時の画面固着・説明不足。Claude指示：finallyによるbusy解除、エラー通知、パスワードの安全なクリア、テストを追加。文面：改善前「送信中…」のまま→改善後「ログインを完了できませんでした。通信状況をご確認のうえ再度お試しください」。
+4. **ADS-SPA-001｜高・継続・コード確認／本番影響未確認**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`、`frontend/src/lib/adsense.ts`、`frontend/tests/adsense.test.mjs`。根拠：除外ページでScriptコンポーネントを非表示にするが、既に読み込まれた外部スクリプトのSPA遷移時の広告描画までは保証しない。再現：広告許可ページ→問い合わせ/法務ページのクライアント遷移と直接表示をE2E比較。推測影響：除外ページに広告が残る。Claude指示：AdSense管理画面のページ除外設定を確認し、SPA E2Eを追加。審査前MODE=offを維持。文面：改善前「除外ページではコードを読み込まない」→改善後「直接アクセス・サイト内遷移の両方で広告が表示されないことを検証する」。
+5. **DOC-UI-001｜高・継続・文書確認**。対象：`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`、`CLAUDE.md`。根拠：旧5件表示・rights approved限定・Sakura配信・旧ブランド説明が残る。CLAUDE.mdも改名前後の確定記述が同居。再現：決定0004/0008/0009/0010と文書を対照。推測影響：Claudeが古い仕様へ戻す。Claude指示：承認済みデザインは保持しつつ現行決定を優先し、旧仕様は履歴として明示。文面：改善前「Sakura hosting capabilities must be confirmed」→改善後「本番配信はCloudflare Pages（決定0008・0010）」。
+
+### 継続監視・限界
+一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、共通FilterPanel/Disclosure、管理操作数、料金・納期・円/USD・6言語、通知/メール、予約照合429、Apple CalDAV、添付方針、楽譜権利・カタログ検査、Supabase/Stripe本番連携は従来の未解決または要検証として継承。今回のコード確認は本番障害の再現を意味しない。公開/プレビュー画面の実ブラウザ操作、実機、CI実行、本番サービス連携は未検証。本体コード・main・他ファイル・PRマージは変更しない。
