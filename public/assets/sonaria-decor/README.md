@@ -388,3 +388,11 @@ Both are static responsive SVGs in approved navy `#182B45` and restrained gold `
 - `seasonal/autumn-grape-tendril.svg` — September–November; transparent 960×540 viewBox; 587 UTF-8 bytes. A small grape cluster and curled vine tendril at the upper-right, with understated lower-left rules. Unlike the existing persimmon, chestnut and seed-pod studies, this uses a climbing-vine composition.
 
 Both are static, scalable SVGs using approved navy `#182B45` and restrained gold `#B79656`; no animation, scripts, external dependencies, fonts, string instruments or bows. Decorative only: place at most one behind a section's content, using `alt=""`, `aria-hidden="true"`, and CSS `pointer-events:none`. Keep the motifs away from text and controls; verify foreground contrast and cropping at 320px mobile width before any future integration. No production imports, main merge, or deployment.
+
+
+## 2026-12-10 quiet seasonal study (summer map / autumn books)
+
+- `seasonal/summer-folded-map.svg` — June–August; transparent 960×540 viewBox, 503 ASCII bytes. Small folded travel-map geometry in the upper-right, with understated lower-left gold rules; distinct from the existing summer sail, fan, parasol and deckchair motifs.
+- `seasonal/autumn-bookends.svg` — September–November; transparent 960×540 viewBox, 521 ASCII bytes. Small bookends and three differently tilted book spines in the upper-right, with restrained lower-left rules; distinct from autumn roof tiles, folded paper, basket and botanical motifs.
+
+Both are static scalable SVGs in approved navy `#182B45` and restrained gold `#B79656`, without scripts, external references, fonts, animation, string instruments or bows. Decorative only: place at most one overlay behind section content. For `<img>`, set `alt=""` and `aria-hidden="true"`; apply `pointer-events:none` on the decorative layer. Check 320px mobile cropping and foreground contrast, and avoid overlapping controls or important text. These motifs do not indicate real travel, weather, calendar dates or book availability. Asset branch only: no production imports, main merge, screen changes or deployment.
