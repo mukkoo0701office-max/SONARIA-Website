@@ -4020,3 +4020,24 @@ Web相談フォームの通信例外、テンプレート注文内容の保持�
 ### 監査範囲と未検証事項
 
 利用者・生徒・講師のスマホ/PC導線、フォーカス・コントラスト・読み上げ、検索FilterPanel、フォーム・モーダル、管理操作数、料金・納期・円/USD・6言語、メール・通知、予約の本人照合429・時間帯、Appleカレンダー、添付廃止、権利・カタログ検査、Supabase・Stripe等は従来の未解決・要検証事項を継承。公開・プレビューの実ブラウザ操作、実機、CI実行、本番サービス連携は今回未実施。コード上の懸念を本番障害と断定しない。本体コード・他ファイル・mainは変更せずPRをマージしない。
+
+
+## 2026-12-09 22:19 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** 前回21:16のmain HEAD `7454849f865f18d9ef4116b4baa4d09e5fe66cb6` と今回mainのGitHub compareは identical（追加0コミット、変更0ファイル）。今回、mainの `CLAUDE.md`、`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`、`tools/r2/sync-releases.mjs`、`frontend/src/admin/views/LoginView.tsx`、`frontend/src/components/ads/AdSenseLoader.tsx`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` を再取得し、blob SHAを確認。新規の実行時障害を確認したものではない。既存監査履歴と未解決課題は上記全文を維持。
+
+### 優先5件（根拠・再現・影響・Claude修正指示）
+
+1. **OPS-CI-001｜最優先・継続・設定確認**。対象：`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`。根拠：別CIのlint/test成功を本番deployの必須依存としていない構成（前回から対象ファイルSHA不変）。再現：隔離環境でテストを失敗させdeploy条件を確認。推測影響：不合格コードの公開。Claude指示：同一コミットSHAの必須チェック成功後のみ本番配信し、PRプレビューと分離する。文面改善前「ビルド成功のため公開」→改善後「必須検査が完了していないため公開を停止しました」。
+
+2. **R2-INTEGRITY-001｜最優先・継続・コード確認**。対象：`tools/r2/sync-releases.mjs`。根拠：既存マニフェストSHA欠落を済み判定で許容し、期待SHAと実体SHAの厳格な照合が不足（前回からSHA不変）。再現：期待SHA不一致とマニフェストSHA欠落をモックしてPUT/skipを検査。推測影響：誤版PDFの配信。Claude指示：アップロード前照合を必須化し、不一致停止・欠落時再検証・回帰テストを実装。改善前「R2へ複製しました」→改善後「PDFのSHA-256を照合して複製しました」。
+
+3. **ADM-AUTH-001｜高・継続・コード確認**。対象：`frontend/src/admin/views/LoginView.tsx`。根拠：ログイン/セッション更新のPromise例外時にbusy解除を保証するfinallyがない（SHA不変）。再現：ログインPromiseをrejectさせ送信状態と通知を確認。推測影響：操作不能と再試行困難。Claude指示：try/catch/finally、role=alert、パスワードクリア、例外テストを追加。改善前「送信中…」のまま→改善後「ログインを完了できませんでした。通信状況をご確認のうえ再度お試しください」。
+
+4. **ADS-SPA-001｜高・継続・コード確認／本番影響未確認**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`、`frontend/src/lib/adsense.ts`。根拠：除外パスでScriptを返さないが、先にロードされた外部広告の遷移後描画を保証しない。再現：広告許可ページ→問い合わせ/法務ページのSPA遷移と直アクセスをE2E比較。推測影響：除外ページへの広告残存。Claude指示：AdSense管理画面の除外設定とE2Eを併用し、審査前MODE=off維持。改善前「除外ページで広告コードを読み込まない」→改善後「直接アクセス・サイト内遷移の双方で広告が表示されないことを検証する」。
+
+5. **DOC-UI-001｜高・継続・文書確認**。対象：`CLAUDE.md`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`。根拠：旧ブランド・5件表示・approved限定公開などの記述が現行決定/実装と混在（SHA不変）。再現：決定0004/0008/0009/0010と対照。推測影響：自動修正時の仕様回帰。Claude指示：現行決定を優先し旧記述を履歴と明記、承認済みUI外観は保持。改善前「approvedまでPDF非公開」→改善後「pendingを含む公開条件は決定0004に従い、再配布権利は別途検証」。
+
+### 継続監視と検証限界
+
+利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、共通ウィジェット・フォーム・モーダル、管理操作数、料金・納期・通貨・多言語、通知・メール・予約・Appleカレンダー・添付方針、カタログ権利・品質、Supabase/Stripe本番連携は既存監査の未解決/要検証を引き継ぐ。公開/プレビューの実ブラウザ操作、実機、CI実行、決済やメール等の本番接続は未実施。コード上の懸念と実害を区別する。本体コード・他ファイル・mainは変更せず、PRをマージしない。
