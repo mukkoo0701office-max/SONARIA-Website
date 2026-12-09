@@ -310,3 +310,11 @@ Both are static, scalable SVGs with approved navy `#182B45` and gold `#B79656`, 
 - `seasonal/autumn-maple-samaras.svg` — September–November; transparent 960×540 viewBox, 591 ASCII bytes. Upper-right pair of winged maple seeds with minimal gold margin rules, distinct from autumn seed pods, ginkgo, reeds and fruit motifs.
 
 Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`; no scripts, external references, fonts, animation, string instruments or bows. Decorative only: use at most one overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"` and `pointer-events:none` on its layer. Verify cropping at 320px and text/control contrast before production use; these are not semantic indicators of season or actual weather. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-09 seasonal margins (summer pebbles / winter ridge)
+
+- `seasonal/summer-pebble-balance.svg` — June–August; 960×540 transparent viewBox, 603 ASCII bytes. Three small balanced pebble outlines at upper-right and restrained lower-left gold rules; distinct from tidal contours, shell, citrus and sailboat motifs. Decorative only, not a beach or weather indicator.
+- `seasonal/winter-alpine-ridge.svg` — December–February; 960×540 transparent viewBox, 469 ASCII bytes. Fine upper-right mountain-ridge contours with a minimal gold baseline; distinct from snowbank, icicles, frost, mittens and winter arches. Decorative only, not a geographic or weather indicator.
+
+Both are static, scalable SVGs in approved navy `#182B45` and gold `#B79656`, with no scripts, external resources, fonts, animation, string instruments or bows. Use at most one overlay per section behind foreground content, with `alt=""`, `aria-hidden="true"`, and `pointer-events:none` on its layer. Verify 320px mobile crop and foreground text/control contrast before production use; do not place over text or controls. Asset branch only: no production imports, main merge, existing-screen changes or deployment.
