@@ -3978,3 +3978,24 @@ Web相談フォームの通信例外、テンプレート注文内容の保持�
 
 ### 継続監視・限界
 一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、共通FilterPanel/Disclosure、管理操作数、料金・納期・円/USD・6言語、通知/メール、予約照合429、Apple CalDAV、添付方針、楽譜権利・カタログ検査、Supabase/Stripe本番連携は従来の未解決または要検証として継承。今回のコード確認は本番障害の再現を意味しない。公開/プレビュー画面の実ブラウザ操作、実機、CI実行、本番サービス連携は未検証。本体コード・main・他ファイル・PRマージは変更しない。
+
+
+## 2026-12-09 20:19 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** GitHub compare による前回19:20の main HEAD `7454849f865f18d9ef4116b4baa4d09e5fe66cb6` と今回 main の比較は `identical`、追加0コミット・変更0ファイル。今回、main の `CLAUDE.md`、`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`、`tools/r2/sync-releases.mjs`、`frontend/src/admin/views/LoginView.tsx`、`frontend/src/components/ads/AdSenseLoader.tsx`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md` を再取得し確認した。従前の監査本文・未解決課題を削除せず引き継ぐ。
+
+### 優先5件（対象・根拠・再現・影響・Claude向け修正）
+
+1. **OPS-CI-001｜最優先・継続・コード確認**。対象：`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`。根拠：Cloudflare の `deploy` は `npm ci`、ビルド、production checksを実行するが、別ワークフローCIのlint・npm test・翻訳検査成功への依存はない。再現：隔離PR/テスト環境で lint/test を失敗させ、公開ジョブの実行条件を確認。本番へ失敗コードを公開しない。**推測影響**：不合格の変更が本番へ配信されうる。**Claude指示**：同一SHAの必須品質検査成功を公開前提に設定し、PRプレビューと本番を分離、失敗時は停止。改善前「ビルド成功のため公開」→改善後「必須品質検査が完了していないため公開を停止しました」。
+
+2. **R2-INTEGRITY-001｜最優先・継続・コード確認**。対象：`tools/r2/sync-releases.mjs`。根拠：済み判定は `(!v.sha256 || !done.sha256 || done.sha256 === v.sha256)` を使い、既存マニフェストのSHA欠落を許容する。前回確認のアップロード前照合不足も継続。再現：期待SHAと実PDFが異なるケース・既存マニフェストSHA欠落をモックし、PUT・skipの動作を検証。**推測影響**：不一致のPDFが配信される。**Claude指示**：期待SHAがある場合は実ファイルの照合を必須にし、不一致は失敗、欠落マニフェストは再検証、回帰テスト追加。改善前「R2へ複製しました」→改善後「PDFのSHA-256を照合して複製しました」。
+
+3. **ADM-AUTH-001｜高・継続・コード確認**。対象：`frontend/src/admin/views/LoginView.tsx`。根拠：`submit` 内で `adminAuth.login` をawaitした後に `setBusy(false)` を呼ぶがtry/finallyがない。`refreshSession`の例外も捕捉しない。再現：ログイン・セッション更新Promiseをrejectさせ、busy解除と再試行を確認。**推測影響**：送信中のまま固着、未処理例外。**Claude指示**：try/catch/finallyで状態を復旧、パスワードを消去、role=alertで案内、例外系テスト追加。改善前「送信中…」のまま→改善後「ログインを完了できませんでした。通信状況をご確認のうえ再度お試しください」。
+
+4. **ADS-SPA-001｜高・継続・コード確認／実害未確認**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`、`frontend/src/lib/adsense.ts`。根拠：除外パスではScriptを返さないが、許可ページで既に読み込まれた広告スクリプトのSPA遷移後の挙動までは保証しない。再現：広告有効の検証環境で許可ページから問い合わせ/法務へクライアント遷移、直接アクセスと比較。**推測影響**：除外ページへの広告残存。**Claude指示**：AdSense側のページ除外を確認し、遷移E2Eを追加。審査前は広告無効を維持。改善前「除外ページでは広告コードを読み込まない」→改善後「直接アクセス・サイト内遷移の双方で広告が表示されないことを確認する」。
+
+5. **DOC-UI-001｜高・継続・文書確認**。対象：`CLAUDE.md`、`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`。根拠：CLAUDE.mdに「正式名称STRAURA」と「正式名称SONARIAのまま」が同居。UI設計書に「5 results per page」「rights_status=approvedまでPDF非公開」「SONARIA / SONG × ARIA」が残存。再現：決定0004/0009/0010と文書・実装を照合。**推測影響**：Claudeが旧仕様へ回帰。**Claude指示**：現行決定を優先、旧仕様を履歴として明示し、承認済みデザインの外観は保持。改善前「Never show a PDF ... approved」→改善後「pendingを含む公開条件は決定0004に従い、法的な再配布可否は別途検証する」。
+
+### 監査範囲と未検証事項
+
+利用者・生徒・講師のスマホ/PC導線、フォーカス・コントラスト・読み上げ、検索FilterPanel、フォーム・モーダル、管理操作数、料金・納期・円/USD・6言語、メール・通知、予約の本人照合429・時間帯、Appleカレンダー、添付廃止、権利・カタログ検査、Supabase・Stripe等は従来の未解決・要検証事項を継承。公開・プレビューの実ブラウザ操作、実機、CI実行、本番サービス連携は今回未実施。コード上の懸念を本番障害と断定しない。本体コード・他ファイル・mainは変更せずPRをマージしない。
