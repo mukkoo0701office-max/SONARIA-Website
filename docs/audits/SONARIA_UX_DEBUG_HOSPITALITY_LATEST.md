@@ -1,3 +1,25 @@
+# 2026-12-09 16:15 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題1件（R2複製の検証不備）。** main HEAD a03c4b6e4648d3a88044fd85375bd1c93ff3fc5a。前回の監査本文は15:22 JST報告（監査ブランチのファイル先頭は14:23 JST）で、保存先の最新内容との差を確認。基準 main bced0c25 から12コミット・36ファイル変更（前回14:23時点の4コミットを含む累計。15:22以降の厳密な増分ではない）。CLAUDE.md、UI設計書、CI、Cloudflare、ログイン、R2移行コードを直接確認。実ブラウザ・実機・本番認証/決済/通知/Apple Calendar・CI実行は未検証。
+
+## 優先5件（確認済みと推測を分離）
+
+1. **最優先・新規｜R2への楽譜PDF複製でハッシュ一致を保証しない。** 対象 `tools/r2/sync-releases.mjs`（main blob e25a0e83）、`.github/workflows/cloudflare-pages.yml`（e08c11bc）、`docs/decisions/0011-score-pdfs-r2-20261209.md`。**確認済み**：アップロード前にサイズを検査しSHA256を算出するが、カタログにある `a.sha256` と算出値を比較せずPUTする。また既存manifestの判定は `(!v.sha256 || !done.sha256 || done.sha256 === v.sha256)` で、期待SHAがあるのにmanifestのSHAが欠けても済み扱いになる。**再現**：検証用fixtureでカタログのsha256を実PDFと異なる値に設定し、アップロード前の比較が行われないことをコード検査・モック試験で確認。manifest.sha256を欠落させてスキップ判定を確認。**影響（推測）**：誤版・破損・差替えPDFが配信先に残る可能性。**Claude指示**：期待SHAが存在するときはダウンロード直後に厳密一致を確認し、不一致時はアップロードもmanifest更新も行わず失敗を報告。manifest側のSHA欠落は再検証対象にし、既存PDFの無断削除はしない。正常・不一致・欠落・再実行のモック回帰テストを追加。**改善前→後**「R2に複製しました」→「PDFのサイズとSHA-256を検証し、R2への複製を完了しました」（成功時）／「PDFの整合性を確認できないため公開先を切り替えませんでした」（失敗時）。
+
+2. **最優先・継続｜本番デプロイが独立CI成功を待たない。** 対象 `.github/workflows/cloudflare-pages.yml`（e08c11bc）、`.github/workflows/ci.yml`（305e11bf）。**確認済み**：Cloudflare deployにlint/test/translation status等の必須ゲートへの依存がない。**再現**：両workflowのjobsとトリガーを照合。**影響（推測）**：CI失敗のコードが本番公開されうる。**Claude指示**：同一コミットの必須CI成功をデプロイの前提とし、PRプレビューと本番の設定差をテスト。**改善前→後**「ビルド完了、公開」→「必須テスト・翻訳・公開検査を通過、公開可能」。
+
+3. **高・継続｜管理画面ログイン例外時の復旧不足。** 対象 `frontend/src/admin/views/LoginView.tsx`（bc948e0a）。**確認済み**：`setBusy(true)`後の`await adminAuth.login`と`refreshSession`にtry/catch/finallyなし。**再現**：認証promiseをrejectするテストで送信中表示を確認。**影響（推測）**：再送信不能・説明不足。**Claude指示**：finallyでbusy解除、例外を安全なrole=alertで通知、パスワード消去、再試行テスト。**改善前→後**「送信中…」が残る→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、もう一度お試しください」。
+
+4. **高・継続｜UI設計書とブランドガイドに旧決定が残る。** 対象 `docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`（7fe11873）、`CLAUDE.md`（5283fff9）。**確認済み**：5件/ページ、approved限定、Sakura前提が現行10件、pending許容、Cloudflareと不一致。CLAUDE.mdはSTRAURA確定と「SONARIA正式名維持」が同節に並ぶ。**再現**：決定0004/0008/0009/0010と該当箇所を比較。**影響（推測）**：AIによる旧仕様への回帰。**Claude指示**：履歴を区別し最新決定を正本として整合、内部SONARIA識別子は維持。**改善前→後**「Sakura hosting capabilities must be confirmed」→「本番配信はCloudflare Pages（決定0008・0010）」。
+
+5. **高・継続｜カタログ重大不足の警告扱いと本番連携の検証不足。** 対象 `frontend/scripts/lib/catalogCheck.mjs`、`docs/decisions/0004-launch-decisions-20261128.md`、`supabase/`、`docs/lessons/`。**確認済み（前回監査の継承、今回未再取得）**：新規作品の「総譜のみ」「公開可能版なし」がwarningとなる設計。**再現**：新規総譜のみfixtureで検査し、Supabase/メール/予約/Apple Calendarはステージングで実機試験。**影響（推測）**：パート譜不足や通知・予定同期の欠落。**Claude指示**：pending公開方針を変えず新規重大不足の検査とテストを強化し、連携を検証可能なチェックリストにする。**改善前→後**「不備は見つかりませんでした」→「公開可能なパート譜が確認できません。版とファイルを確認してください」。
+
+## 継承と検証制限
+
+以下の旧監査本文を削除せず継承。UX（一般利用者・生徒・講師、スマホ/PC、アクセシビリティ）、フォーム・モーダル・ウィジェット、管理画面、料金・納期・通貨・多言語・通知・メール・予約・Apple Calendar・添付、例外処理・セキュリティ・テストの未解決事項は継続監視。公開画面は実操作未検証のため視覚的不具合を断定しない。コードと文書の静的確認に限定する。main/本体コード/他ファイルは変更しない。
+
+---
+
 # 2026-12-09 14:23 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題2件（コード・CI構成で確認）。** 前回main `bced0c254291318a396c7585663318c3afdfe625` → 今回mainはGitHub compareで **4コミット・28変更ファイル**。本番公開決定0010、Cloudflare Pages本番ビルド、管理画面ログイン、検索UIの変更を確認。コード・仕様書で確認した事実と、実利用者への影響の推測を区別する。公開画面の実操作・実機・CI実行・本番認証/決済/通知/Apple Calendarは未検証。
