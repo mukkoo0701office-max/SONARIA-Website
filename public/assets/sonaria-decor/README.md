@@ -342,3 +342,11 @@ Static, scalable SVGs using approved navy `#182B45` and gold `#B79656`, with no 
 - `seasonal/winter-glass-cloche.svg` — December–February; 960×540 transparent viewBox, 441 ASCII bytes. Small still-life outline of a glass display cloche at upper-right with minimal gold baseline rules, distinct from winter windows, teacups, mittens and mountain silhouettes. Not a bell, button or interactive control.
 
 Both are static responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`; no scripts, external resources, fonts, animation, string instruments or bows. Decorative only: one overlay per section behind content. For `<img>`, use `alt=""` and `aria-hidden="true"`, and set `pointer-events:none` on its layer. Check foreground contrast and cropping at 320px mobile widths; do not overlap headings, controls or essential content. These are asset-branch proposals only; no production imports, main merge, existing-screen changes or deployment.
+
+
+## 2026-12-09 seasonal quiet objects (spring seed envelope / summer deckchair)
+
+- `seasonal/spring-seed-envelope.svg` — March–May; transparent 960×540 SVG (442 ASCII bytes). A small upper-right seed envelope with restrained botanical lines and lower-left gold margin rules. Distinct from planters, watering cans, garden paths and floating seeds; no text is drawn on the envelope.
+- `seasonal/summer-striped-deckchair.svg` — June–August; transparent 960×540 SVG (438 ASCII bytes). A small folded-frame striped deckchair outline at upper-right with subtle lower-left gold rules. Distinct from parasols, sails, awnings, pebbles and bamboo shade.
+
+Both are static scalable SVGs with no scripts, external resources, fonts, animation, string instruments or bows. Approved navy `#182B45` and restrained gold `#B79656` only. Optional background decoration, not weather or calendar indicators. Display at most one overlay per section behind content; use `alt=""`, `aria-hidden="true"`, `pointer-events:none` on the decorative layer. Check mobile cropping at 320px and foreground contrast; avoid overlapping text, controls or important content. These are asset-branch proposals only; no production imports, main merge, screen changes or deployment.
