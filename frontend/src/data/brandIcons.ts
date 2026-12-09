@@ -2,6 +2,8 @@
 // 2026-12-09 運営者の指示で STRAURA のアイコンに差し替え（白地＝公開サイトとファビコン、紺地＝管理画面）
 // - ファビコン: 公開サイト・管理画面の共通（白地の STRAURA。小さいサイズでは文字は読めず、白地に金の枠の形で見分ける）
 // - アプリのアイコン（ホーム画面に追加したとき）: 公開サイトは白地、管理画面は紺地
+// - ホーム画面から開いたとき: 公開サイトは Safari などのブラウザ（manifest.webmanifest の display: browser。2026-12-09 運営者の指示）、
+//   管理画面はアプリのような専用画面（admin.webmanifest の display: standalone）
 import type { Metadata } from "next";
 import { withBasePath } from "@/lib/paths";
 
