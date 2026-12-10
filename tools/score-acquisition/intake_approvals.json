@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -10783,7 +10783,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-08",
-   "updatedAt": "2026-12-08",
+   "updatedAt": "2026-12-10",
    "key": {
     "ja": "ハ短調",
     "en": "C minor"
@@ -10813,6 +10813,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
        "IMSLP ファイル番号: #31705, #31706, #31707, #31708",
+       "2026-12-10: カラーのスキャンを白黒（グレー）に変換し、傾いたページを補正して差し替え（tools/score-acquisition/clean_scan.py。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "管理人が IMSLP からブラウザで取得（2026-12-08）"
       ]
      },
@@ -10821,7 +10822,7 @@
        "id": "violin1",
        "part": "violin1",
        "intake_file": "IMSLP31705-PMLP09897-Schubert-D703v1peters.pdf",
-       "sha256": "52b28c7e1bce6b603b5ebd3f0788d50009204e32c3a831394be5521b525e34bb",
+       "sha256": "abef7ed08d90224467504be408159c5d937ef4347db277c8abf5eaf8edb8ca11",
        "pages": 3,
        "imslpFileId": "31705"
       },
@@ -10829,7 +10830,7 @@
        "id": "violin2",
        "part": "violin2",
        "intake_file": "IMSLP31706-PMLP09897-Schubert-D703v2peters.pdf",
-       "sha256": "488fd53d08ccc968acfa37bad4e9084e16e12f7f374dad68aafe606c564fc63f",
+       "sha256": "3ff1d9ed11cbc20bfea90eb2fde4135af4f2eb244efabeb49b81c03f14b54eaf",
        "pages": 3,
        "imslpFileId": "31706"
       },
@@ -10837,7 +10838,7 @@
        "id": "viola",
        "part": "viola",
        "intake_file": "IMSLP31707-PMLP09897-Schubert-D703vapeters.pdf",
-       "sha256": "2985617889b46579ff85558fb09ed82b06d437ee2a30bd1a30845da632d0a6dc",
+       "sha256": "131ae2733ddb90f3d5bfc1917874fc57c854bd9d335ac2b06994efdca1a9cccd",
        "pages": 3,
        "imslpFileId": "31707"
       },
@@ -10845,7 +10846,7 @@
        "id": "cello",
        "part": "cello",
        "intake_file": "IMSLP31708-PMLP09897-Schubert-D703vcpeters.pdf",
-       "sha256": "68ce73f487f25d0244c662c78bf0b2061fe655c72a1207d2918ec018f195f784",
+       "sha256": "ade7a119007172e1d5c7b4e058149ae78aa74a5dce655fa13d606db0e955fcfe",
        "pages": 3,
        "imslpFileId": "31708"
       }
@@ -10880,7 +10881,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-08",
-   "updatedAt": "2026-12-08",
+   "updatedAt": "2026-12-10",
    "key": {
     "ja": "イ短調",
     "en": "A minor"
@@ -10910,6 +10911,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
        "IMSLP ファイル番号: #31685, #31686, #31687, #31688",
+       "2026-12-10: カラーのスキャンを白黒（グレー）に変換し、傾いたページを補正して差し替え（tools/score-acquisition/clean_scan.py。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "管理人が IMSLP からブラウザで取得（2026-12-08）"
       ]
      },
@@ -10918,7 +10920,7 @@
        "id": "violin1",
        "part": "violin1",
        "intake_file": "IMSLP31685-PMLP09901-Schubert-D804v1peters.pdf",
-       "sha256": "949cc45810091de3d960edd440bca71b9e27af9ec0199f9efd2486592fdd56e3",
+       "sha256": "61f52861c255e3c8138a3bf38065390729787f26e8fabbdd8e2423681b219a20",
        "pages": 12,
        "imslpFileId": "31685"
       },
@@ -10926,7 +10928,7 @@
        "id": "violin2",
        "part": "violin2",
        "intake_file": "IMSLP31686-PMLP09901-Schubert-D804v2peters.pdf",
-       "sha256": "79381f7263d6ab85fc341d213a65f576a3c19214d8892624c40e2c086fe2551a",
+       "sha256": "b09b7bdf93fe3e821c74ef113eb1f830e5f7cf5380e8ed6ed63c431037ba23fc",
        "pages": 10,
        "imslpFileId": "31686"
       },
@@ -10934,7 +10936,7 @@
        "id": "viola",
        "part": "viola",
        "intake_file": "IMSLP31687-PMLP09901-Schubert-D804vapeters.pdf",
-       "sha256": "62a600b31963cbdd844ab3f10461a5511e6b2ae689115836d56a69d9c2d083a8",
+       "sha256": "6c017d6203ea562a74f1e529e1ecd580dc417dbc331bbf42bfe6439f74ff2e5d",
        "pages": 9,
        "imslpFileId": "31687"
       },
@@ -10942,7 +10944,7 @@
        "id": "cello",
        "part": "cello",
        "intake_file": "IMSLP31688-PMLP09901-Schubert-D804vcpeters.pdf",
-       "sha256": "1b7e18973229563acfb6859fecd163446e33990bfe4b87803675aafbe21589ef",
+       "sha256": "3e126af4296e561700665fea70b2e4b9edcdb53cb8e53133f0ec72c090e3851b",
        "pages": 9,
        "imslpFileId": "31688"
       }
@@ -10973,7 +10975,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-08",
-   "updatedAt": "2026-12-08",
+   "updatedAt": "2026-12-10",
    "key": {
     "ja": "ニ短調",
     "en": "D minor"
@@ -11036,6 +11038,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
        "IMSLP ファイル番号: #31689, #31690, #31691, #31692",
+       "2026-12-10: カラーのスキャンを白黒（グレー）に変換し、傾いたページを補正して差し替え（tools/score-acquisition/clean_scan.py。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "管理人が IMSLP からブラウザで取得（2026-12-08）"
       ]
      },
@@ -11044,7 +11047,7 @@
        "id": "violin1",
        "part": "violin1",
        "intake_file": "IMSLP31689-PMLP09913-Schubert-D810v1peters.pdf",
-       "sha256": "2ea55450139e5aa803267ca8995a9843225ab5dbea3c0d76ec98e3c0bff8e6f6",
+       "sha256": "562df43c34061091263e6d57805dc3c81bf063cf2d950de6884955b6dc1d6450",
        "pages": 17,
        "imslpFileId": "31689"
       },
@@ -11052,7 +11055,7 @@
        "id": "violin2",
        "part": "violin2",
        "intake_file": "IMSLP31690-PMLP09913-Schubert-D810v2peters.pdf",
-       "sha256": "3e267800e4ade457cec20dc656dbd593d2f61a3844fb8bad65502ba57e912b07",
+       "sha256": "a3abd775b3bd3c6b6b95247b4f55ca75f6658889335a33e59fcecb864379bf43",
        "pages": 14,
        "imslpFileId": "31690"
       },
@@ -11060,7 +11063,7 @@
        "id": "viola",
        "part": "viola",
        "intake_file": "IMSLP31691-PMLP09913-Schubert-D810vapeters.pdf",
-       "sha256": "be20f2525ddfc4526a4c6e6fb961ffacbd004d6a74c6650840b174c3e73d31e9",
+       "sha256": "0cbfa5cfac14ca04cf98d73c7348d34a72fb45a983cb192566c53f483b7aa508",
        "pages": 14,
        "imslpFileId": "31691"
       },
@@ -11068,7 +11071,7 @@
        "id": "cello",
        "part": "cello",
        "intake_file": "IMSLP31692-PMLP09913-Schubert-D810vcpeters.pdf",
-       "sha256": "5e3828f7f39f4ae9f4bc2db787a746b56a26e34eb564592bd1c814769deddd3b",
+       "sha256": "4426427915e2dc84f6407f08920c6abdf08f9786fd757bab63ee866fd1e6df4f",
        "pages": 13,
        "imslpFileId": "31692"
       }
@@ -11103,7 +11106,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-08",
-   "updatedAt": "2026-12-08",
+   "updatedAt": "2026-12-10",
    "key": {
     "ja": "ト長調",
     "en": "G major"
@@ -11133,6 +11136,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, n.d.(ca.1888). Plate 7245. 校訂 Carl Herrmann (1810–1890)",
        "IMSLP ファイル番号: #31709, #31710, #31711, #31712",
+       "2026-12-10: カラーのスキャンを白黒（グレー）に変換し、傾いたページを補正して差し替え（tools/score-acquisition/clean_scan.py。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "管理人が IMSLP からブラウザで取得（2026-12-08）"
       ]
      },
@@ -11141,7 +11145,7 @@
        "id": "violin1",
        "part": "violin1",
        "intake_file": "IMSLP31709-PMLP09924-Schubert-D887v1peters.pdf",
-       "sha256": "291e7b94c9a8ff51971e4f4bb265ac76c12b293fa0df0013f4f7c9636f84bfda",
+       "sha256": "d3cfd0813d2558bbfc50f67c92ef89e391f3ec8c41c3f9d71eb9fb6280e6f612",
        "pages": 22,
        "imslpFileId": "31709"
       },
@@ -11149,7 +11153,7 @@
        "id": "violin2",
        "part": "violin2",
        "intake_file": "IMSLP31710-PMLP09924-Schubert-D887v2peters.pdf",
-       "sha256": "952ccce85ea1d92cc530288fbacacae47633ad0f45ca4d589d23465d1afb2630",
+       "sha256": "bcca10004c0cf0cd57713b92b46ccba4fcba0219cea52050dafbb0a11668053a",
        "pages": 19,
        "imslpFileId": "31710"
       },
@@ -11157,7 +11161,7 @@
        "id": "viola",
        "part": "viola",
        "intake_file": "IMSLP31711-PMLP09924-Schubert-D887vapeters.pdf",
-       "sha256": "33196fea28c2faffaefdd3d2a45721e3bce7537cef02cae8ea1e19d0dd71f148",
+       "sha256": "5f8a9cd6fbd86cdbbb66e17800256e7ab98063ce4fd9b6137aa4858c64065e1f",
        "pages": 19,
        "imslpFileId": "31711"
       },
@@ -11165,7 +11169,7 @@
        "id": "cello",
        "part": "cello",
        "intake_file": "IMSLP31712-PMLP09924-Schubert-D887vcpeters.pdf",
-       "sha256": "388a2fcb41610141837cdb567d7561b2c3f1c655aca71f6dae0b04d595b37023",
+       "sha256": "eb87c160ee24e0a9306c48db13b738babe3198e4f5fc3cd857b671c6dd36a46f",
        "pages": 19,
        "imslpFileId": "31712"
       }
@@ -14180,6 +14184,825 @@
         "ja": "第2",
         "en": "II"
        }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-piano-quintet",
+   "composerId": "schumann",
+   "title": {
+    "ja": "ピアノ五重奏曲 変ホ長調 Op.44",
+    "en": "Piano Quintet in E-flat major, Op. 44"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "44"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet, Op.44 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/Piano_Quintet_Op.44_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-228051",
+     "label": {
+      "ja": "C.F. Peters 版の総譜（ピアノ）とパート譜",
+      "en": "C.F. Peters score (piano) and parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "228051",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/228051",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters（Alfred Dörffel 校訂）, n.d.[1887]. Plate 7027",
+       "総譜は紙面の上寄りに小さめに印刷されたスキャン（読める）",
+       "傾いたページを補正: #228051（1 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #228051, #228047, #228048, #228049, #228050",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP228051-SIBLEY1802.18165.b3bb-39087009103336score.pdf",
+       "sha256": "22188407625ef6daba276db7f81f07550267c512dcefac62b1ad9899fb9cb809",
+       "pages": 66,
+       "imslpFileId": "228051",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP228047-SIBLEY1802.18165.2c9d-39087009103336violin1.pdf",
+       "sha256": "3b910f9fdd64491e933b681f9632ac96a92661c2ecd7e58ca2ab21ce2e2c83c9",
+       "pages": 11,
+       "imslpFileId": "228047"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP228048-SIBLEY1802.18165.b78f-39087009103336violin2.pdf",
+       "sha256": "81a6c71c8c34f83081c9244eb5c2f765ac91e7ce8b1ec0401ace0f190f8a52b8",
+       "pages": 10,
+       "imslpFileId": "228048"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP228049-SIBLEY1802.18165.5843-39087009103336viola.pdf",
+       "sha256": "d70296f06f5467f47d625a59554eedd078236c455f6c99136fae01c948e0d051",
+       "pages": 12,
+       "imslpFileId": "228049"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP228050-SIBLEY1802.18165.8641-39087009103336cello.pdf",
+       "sha256": "dfa8552e7ffa9c553178a44bcbf349100df3acaa46ce16fa807c0f006f3c3edf",
+       "pages": 10,
+       "imslpFileId": "228050"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-piano-quintet-trout",
+   "composerId": "schubert",
+   "title": {
+    "ja": "ピアノ五重奏曲 イ長調「ます」 D.667",
+    "en": "Piano Quintet in A major “Trout”, D. 667"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "667"
+    },
+    {
+     "type": "op",
+     "value": "114"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Quintet for Piano and Strings 'Trout', D.667 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/Quintet_for_Piano_and_Strings_%27Trout%27,_D.667_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-262744",
+     "label": {
+      "ja": "Breitkopf & Härtel『シューベルト全集』の総譜",
+      "en": "Breitkopf & Härtel Schubert Werke score"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "262744",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/262744",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel『Franz Schubert's Werke』, 1886（Dover の復刻）",
+       "IMSLP ファイル番号: #262744",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP262744-PMLP10129-Schubert,_Franz-Complete_Chamber_Music_Breitkopf-Dover_For_Pianoforte_and_Strings_01_D.667_scan.pdf",
+       "sha256": "6d6a88782848b8482a9009f33b0b88ae01ce6a04ae13c50e34f17a5adce099c4",
+       "pages": 50,
+       "imslpFileId": "262744"
+      }
+     ]
+    },
+    {
+     "id": "imslp-589390",
+     "label": {
+      "ja": "Joseph Czerny 版のパート譜（初版）",
+      "en": "Joseph Czerny parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "589390",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/589390",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Wien: Joseph Czerny, n.d.[1829]. Plate J.Cz. 2625",
+       "全パートがそろうのは 1829 年の初版だけ。スキャンの解像度は 150dpi（目視で読める）",
+       "カラーのスキャンを白黒（グレー）に変換: #589390, #589391, #589392, #589393, #589394",
+       "傾いたページを補正: #589390（5 ページ）, #589391（3 ページ）, #589392（6 ページ）, #589393（6 ページ）, #589394（7 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #589390, #589391, #589392, #589393, #589394",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP589390-PMLP10129-schubert_pianoquintet_feczerny_piano.pdf",
+       "sha256": "3ff9d1950c14820f432fc84fd53552b59ce7363da56ccd86ad45f51028097daa",
+       "pages": 35,
+       "imslpFileId": "589390"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP589391-PMLP10129-schubert_pianoquintet_feczerny_violin.pdf",
+       "sha256": "7251015e5220a63d5b812cb34cceeae14de623af25cf2b2859d08d7d669693f3",
+       "pages": 14,
+       "imslpFileId": "589391"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP589392-PMLP10129-schubert_pianoquintet_feczerny_viola.pdf",
+       "sha256": "935298f98beba8f1f7a2bceb54cb2f6c380eef047b73c939b19996bd983b8203",
+       "pages": 13,
+       "imslpFileId": "589392"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP589393-PMLP10129-schubert_pianoquintet_feczerny_cello.pdf",
+       "sha256": "06f3093600e04ae393287c15e60796f65d77a371730790f2516035e2902b2b3b",
+       "pages": 13,
+       "imslpFileId": "589393"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP589394-PMLP10129-schubert_pianoquintet_feczerny_bass.pdf",
+       "sha256": "9c9cf1c1c3545125fb6e26d92cb9fd2e2adf296e9cf8a4698820c970a0955f98",
+       "pages": 11,
+       "imslpFileId": "589394"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvorak-piano-quintet-2",
+   "composerId": "dvorak",
+   "title": {
+    "ja": "ピアノ五重奏曲第2番 イ長調 Op.81",
+    "en": "Piano Quintet No. 2 in A major, Op. 81"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "81"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet No.2, Op.81 (Dvořák, Antonín)",
+     "url": "https://imslp.org/wiki/Piano_Quintet_No.2,_Op.81_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-29016",
+     "label": {
+      "ja": "総譜（ピアノ。Universal Edition の刷り）",
+      "en": "Score (piano; Universal Edition printing)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "29016",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/29016",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: N. Simrock 版（1888）の Universal Edition による刷り（[1909]）",
+       "傾いたページを補正: #29016（37 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #29016",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP29016-PMLP06072-Dvorak_Piano_Qunintet_in_A_major_Op.81.pdf",
+       "sha256": "171dc769379eec2666ab18ece512e52c0d4c1e54a751f973954821eea18963cf",
+       "pages": 59,
+       "imslpFileId": "29016",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "imslp-571770",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "571770",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/571770",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1888. Plate 8859",
+       "カラーのスキャンを白黒（グレー）に変換: #571770, #571771, #571772",
+       "傾いたページを補正: #571770（2 ページ）, #571771（2 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #571770, #571771, #571772, #571773",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP571770-PMLP06072-8859-01c.pdf",
+       "sha256": "b20823ea1d69d731aa71bcd86a02387d4e7ec8b3eb51678ede86797ebcd90525",
+       "pages": 12,
+       "imslpFileId": "571770"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP571771-PMLP06072-8859-02c.pdf",
+       "sha256": "79fe9cbf7c837d80f75c49eb1907dc30cbdd3ece7d2ff19a3f372d8b8075c258",
+       "pages": 12,
+       "imslpFileId": "571771"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP571772-PMLP06072-8859-03c.pdf",
+       "sha256": "c3af26288a795ed905283502a5b6cc9f59925d43ea98fdbcff050f6bcce59b1e",
+       "pages": 12,
+       "imslpFileId": "571772"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP571773-PMLP06072-8859-04.pdf",
+       "sha256": "bf2b3e27e1c6584b8c2ff337f4f41d7d8242589ee9cee9eea7d5a19f5254baf3",
+       "pages": 12,
+       "imslpFileId": "571773"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "franck-piano-quintet",
+   "composerId": "franck",
+   "title": {
+    "ja": "ピアノ五重奏曲 ヘ短調 FWV 7",
+    "en": "Piano Quintet in F minor, FWV 7"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "FWV 7"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ヘ短調",
+    "en": "F minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet (Franck, César)",
+     "url": "https://imslp.org/wiki/Piano_Quintet_(Franck,_C%C3%A9sar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-40729",
+     "label": {
+      "ja": "J. Hamelle 版の総譜（ピアノ）とパート譜（初版）",
+      "en": "J. Hamelle score (piano) and parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "40729",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/40729",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: Hamelle, n.d.[1881]. Plate J. 1746 H.",
+       "傾いたページを補正: #40732（1 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #40733, #40729, #40730, #40731, #40732",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP40733-SIBLEY1802.8059.56ba-39087009103278piano.pdf",
+       "sha256": "0dc84a70351482c4ea358d17c507067e90bf1e9b98bcb9c00fc2ff3c2efe8082",
+       "pages": 80,
+       "imslpFileId": "40733",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP40729-SIBLEY1802.8059.f09a-39087009103278violin1.pdf",
+       "sha256": "ebb4ba2d7316764445472e3143b8a2f84140692ebeafa639d7532a12a8bdbf03",
+       "pages": 12,
+       "imslpFileId": "40729"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP40730-SIBLEY1802.8059.ca0f-39087009103278violin2.pdf",
+       "sha256": "d8b16a1924a8dfc82326a99206e1c6c653555273568f7e072b0a6f8a1fde7958",
+       "pages": 12,
+       "imslpFileId": "40730"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP40731-SIBLEY1802.8059.50c3-39087009103278viola.pdf",
+       "sha256": "8ddfb00b36a9216b694e591e9145761da1716b26b292155506e65f1ca2ba95c7",
+       "pages": 12,
+       "imslpFileId": "40731"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP40732-SIBLEY1802.8059.aa50-39087009103278cello.pdf",
+       "sha256": "fa283153e18e63c7169d3dfe10d842ef9bbeec304afc14f28453f3b2d8406e97",
+       "pages": 12,
+       "imslpFileId": "40732"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faure-piano-quintet-2",
+   "composerId": "faure",
+   "title": {
+    "ja": "ピアノ五重奏曲第2番 ハ短調 Op.115",
+    "en": "Piano Quintet No. 2 in C minor, Op. 115"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "115"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet No.2, Op.115 (Fauré, Gabriel)",
+     "url": "https://imslp.org/wiki/Piano_Quintet_No.2,_Op.115_(Faur%C3%A9,_Gabriel)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-69211",
+     "label": {
+      "ja": "Durand 版の総譜（ピアノ）とパート譜（Merton Music の復刻）",
+      "en": "Durand score (piano) and parts (Merton Music reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "69211",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/69211",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: Durand, 1921 初版（Plate D.&F. 9964）の Merton Music による復刻（No. 5717）",
+       "IMSLP ファイル番号: #69211, #1041114, #1041115, #1041116, #1041117",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP69211-PMLP60191-5717.Faure-Op115.pdf",
+       "sha256": "c1efa50586f5ff9e713b2e8302e3e3e04f6e881fea2bddf7c54d9433c0f5db06",
+       "pages": 80,
+       "imslpFileId": "69211",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP1041114-PMLP60191-Faure-Op115-Quintet-Merton-5717-vn1.pdf",
+       "sha256": "3ab2900eec61fd1e82fd1614117d5a7c2f1cd803654f5c7dbbb9c73c213a41c2",
+       "pages": 16,
+       "imslpFileId": "1041114"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP1041115-PMLP60191-Faure-Op115-Quintet-Merton-5717-vn2.pdf",
+       "sha256": "16c34eca14dbf8a8be2798a4af8b774b1f1bce21f833cf8be0179c6293907513",
+       "pages": 16,
+       "imslpFileId": "1041115"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP1041116-PMLP60191-Faure-Op115-Quintet-Merton-5717-va.pdf",
+       "sha256": "719b2e91e59a73ce4ee4bfcd9af6d7e1dbd31d6a40fb831fecbe3eaac60f9198",
+       "pages": 16,
+       "imslpFileId": "1041116"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP1041117-PMLP60191-Faure-Op115-Quintet-Merton-5717-vc.pdf",
+       "sha256": "bfc8d15fd70be8b33b1d45e54464b0c22248fcef9637a81a37dac1284549202d",
+       "pages": 16,
+       "imslpFileId": "1041117"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elgar-piano-quintet",
+   "composerId": "elgar",
+   "title": {
+    "ja": "ピアノ五重奏曲 イ短調 Op.84",
+    "en": "Piano Quintet in A minor, Op. 84"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "84"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet, Op.84 (Elgar, Edward)",
+     "url": "https://imslp.org/wiki/Piano_Quintet,_Op.84_(Elgar,_Edward)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-34008",
+     "label": {
+      "ja": "Novello 版の総譜（ピアノ）とパート譜（初版）",
+      "en": "Novello score (piano) and parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "34008",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/34008",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Novello, 1919. Plate 14618",
+       "傾いたページを補正: #34008（4 ページ）, #522918（6 ページ）, #522919（9 ページ）, #522920（6 ページ）, #522921（8 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #34008, #522918, #522919, #522920, #522921",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP34008-PMLP76887-Elgar_Klavierquintett_op84_piano.pdf",
+       "sha256": "9afa04d69fc5117d19fbcfb2c36e125d29bc13ba4face60a02561ec478cb6206",
+       "pages": 67,
+       "imslpFileId": "34008",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP522918-PMLP76887-Elgar_Klavierquintett_op84_part1s.pdf",
+       "sha256": "427d2bead84d5cd269a9139820c073500b7985e0ba42b63a7e64dcec7cd8a277",
+       "pages": 15,
+       "imslpFileId": "522918"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP522919-PMLP76887-Elgar_Klavierquintett_op84_part2s.pdf",
+       "sha256": "0c864fb4402b498e10c8e360fb96ab72834b712fa562d180197df18a893212e3",
+       "pages": 15,
+       "imslpFileId": "522919"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP522920-PMLP76887-Elgar_Klavierquintett_op84_part3s.pdf",
+       "sha256": "9b15ad442f94e5a0227b684517e9e6c4ef015b8b5808690dce333a016f327c78",
+       "pages": 15,
+       "imslpFileId": "522920"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP522921-PMLP76887-Elgar_Klavierquintett_op84_part4s.pdf",
+       "sha256": "f9c7e6b999f41d4e78c78a7a993a8cc27118f30596b2ef92e09f075cb530f8cf",
+       "pages": 15,
+       "imslpFileId": "522921"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saint-saens-piano-quintet",
+   "composerId": "saint-saens",
+   "title": {
+    "ja": "ピアノ五重奏曲 イ短調 Op.14",
+    "en": "Piano Quintet in A minor, Op. 14"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "14"
+    }
+   ],
+   "scoring": "piano-quintet",
+   "players": 5,
+   "instruments": [
+    "cello",
+    "piano",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Quintet, Op.14 (Saint-Saëns, Camille)",
+     "url": "https://imslp.org/wiki/Piano_Quintet_Op.14_(Saint-Sa%C3%ABns,_Camille)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-300253",
+     "label": {
+      "ja": "F.E.C. Leuckart 版の総譜（ピアノ）とパート譜",
+      "en": "F.E.C. Leuckart score (piano) and parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "300253",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/300253",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: F.E.C. Leuckart, n.d.[1877]. Plate F.E.C.L. 2584",
+       "第3楽章の任意のコントラバスのパートは IMSLP に無い",
+       "総譜は紙面の上寄りに小さめに印刷されたスキャン（読める）",
+       "傾いたページを補正: #300253（7 ページ）",
+       "補正は 2026-12-10 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md に記録",
+       "IMSLP ファイル番号: #300253, #300254, #300255, #300256, #300257",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP300253-SIBLEY1802.24922.65eb-39087009103328score.pdf",
+       "sha256": "2c839e3f7aba1c1f4d9c37a7a424d0af9e458472acb0213c9c69e1486ca9624f",
+       "pages": 64,
+       "imslpFileId": "300253",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP300254-SIBLEY1802.24922.5030-39087009103328violin1.pdf",
+       "sha256": "5cfd3ef3e05d273676c3dcc1af2d36c4b5827e6d37354d749bdf569d84d9230b",
+       "pages": 12,
+       "imslpFileId": "300254"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP300255-SIBLEY1802.24922.2d9f-39087009103328violin2.pdf",
+       "sha256": "ec853bc51919da900951a749f57426e59e3a3789ea25ba8410327e6b67598c5b",
+       "pages": 11,
+       "imslpFileId": "300255"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP300256-SIBLEY1802.24922.60d3-39087009103328viola.pdf",
+       "sha256": "5a2b0b16c4807aed8b19ef55109ec69711b36363c0f2de606c5e6621917f2fc9",
+       "pages": 11,
+       "imslpFileId": "300256"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP300257-SIBLEY1802.24922.4507-39087009103328cello.pdf",
+       "sha256": "b621d6eb006945fceaa39853eba14ca264c98cd0934367c07afa8b5d05b10e04",
+       "pages": 11,
+       "imslpFileId": "300257"
       }
      ]
     }

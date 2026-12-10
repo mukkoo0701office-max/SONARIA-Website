@@ -2326,5 +2326,42 @@
     "position": "An Austrian composer and organist known for his symphonies."
    }
   }
+ },
+ {
+  "id": "franck",
+  "name": {
+   "ja": "セザール・フランク",
+   "en": "César Franck",
+   "original": "César Franck"
+  },
+  "short": {
+   "ja": "フランク",
+   "en": "Franck"
+  },
+  "aliases": [
+   "Franck",
+   "フランク"
+  ],
+  "born": "1822-12-10",
+  "died": "1890-11-08",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Franck,_C%C3%A9sar"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パリで活躍した作曲家・オルガニストで、ヴァイオリン・ソナタやオルガン曲で知られます。"
+   },
+   "en": {
+    "position": "A composer and organist active in Paris, known for his Violin Sonata and organ works."
+   }
+  }
  }
 ]

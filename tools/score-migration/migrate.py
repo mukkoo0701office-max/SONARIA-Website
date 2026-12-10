@@ -173,7 +173,10 @@ def main() -> int:
                 prev = previous.get((work["id"], asset["id"]), {})
                 stamped = os.path.join(tmp, name)
 
-                if name in released and prev.get("remote") == remote and prev.get("sha256") and os.path.exists(jpg_abs):
+                # 元の PDF が差し替えられた（承認ファイルの SHA-256 が前回と違う）ときは、処理済みでも作り直す
+                # 2026-12-10: カラーのスキャンを白黒に、傾いたスキャンを補正したものに差し替えるため
+                replaced = bool(prev.get("originalSha256")) and prev.get("originalSha256") != original_sha
+                if name in released and prev.get("remote") == remote and prev.get("sha256") and os.path.exists(jpg_abs) and not replaced:
                     # 処理済み
                     sha, size = prev["sha256"], prev["bytes"]
                     report["unchanged"] += 1
@@ -221,8 +224,10 @@ def main() -> int:
                             report["color_rejected"] = report.get("color_rejected", 0) + 1
                             continue
                     stamp(raw, stamped, doc_info(work, composer, asset))
-                    if not os.path.exists(jpg_abs):
+                    if replaced or not os.path.exists(jpg_abs):
                         make_preview(stamped, jpg_abs)
+                    if replaced:
+                        report["replaced"] = report.get("replaced", 0) + 1
                     gh("release", "upload", tag, stamped, "--clobber")
                     released.add(name)
                     sha, size = sha256_of(stamped), os.path.getsize(stamped)

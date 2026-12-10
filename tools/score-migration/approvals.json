@@ -17653,9 +17653,12 @@
        "part": "solo",
        "url": "https://www.mukkoo0701music.jp/app/download/10626024474/%E3%83%B4%E3%82%A3%E3%82%A8%E3%83%8B%E3%82%A2%E3%83%95%E3%82%B9%E3%82%AD%E3%83%BC%EF%BC%9A%E3%83%AC%E3%82%B2%E3%83%B3%E3%83%87op17_Vn%E3%82%BD%E3%83%AD%E8%AD%9C.pdf?t=1507547716",
        "filename": "ヴィエニアフスキー：レゲンデop17_Vnソロ譜.pdf",
-       "sha256": "17fa16e64477f170b3ea46613065dedf849c3d6b09cb9d6d2cf1af2d2909cc21",
+       "sha256": "9e349f34b7f366efad47312bb65c6a2b990a1da77d23b6c5aafb3641ab85a0c5",
        "pages": 4,
-       "bytes": 1145381
+       "bytes": 1145381,
+       "previousSha256": "17fa16e64477f170b3ea46613065dedf849c3d6b09cb9d6d2cf1af2d2909cc21",
+       "intake_file": "wieniawski-legende-solo.pdf",
+       "note": "2026-12-10: 3〜4 ページがカラーのスキャンだったため、全ページを白黒（グレー）に変換し傾きを補正したものに差し替え（tools/score-acquisition/clean_scan.py）。旧サイトからは取り直さない"
       },
       {
        "id": "piano",
