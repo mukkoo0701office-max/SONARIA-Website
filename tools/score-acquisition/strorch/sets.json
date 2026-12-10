@@ -1,8 +1,8 @@
 {
  "counts": {
-  "complete_set": 30,
-  "nothing_usable": 2,
-  "page_error": 4,
+  "complete_set": 32,
+  "nothing_usable": 3,
+  "page_error": 1,
   "score_only": 2
  },
  "results": [
@@ -233,9 +233,64 @@
    "title": "弦楽のための組曲",
    "category": "string_orchestra",
    "queue_status": null,
-   "pages": [],
-   "status": "page_error",
-   "gpt_ids": []
+   "pages": [
+    "Suite_for_Strings_(Janáček,_Leoš)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "716264",
+    "desc": "Complete Score",
+    "pages": 25,
+    "publisher": "Prague: Státní hudební vydavatelství , 1962. Plate H 3585.",
+    "rights": "pd",
+    "page": "Suite_for_Strings_(Janáček,_Leoš)"
+   },
+   "parts": {
+    "publisher": "Manuscript, n.d.",
+    "rights": "pd",
+    "page": "Suite_for_Strings_(Janáček,_Leoš)",
+    "files": {
+     "violin_1": {
+      "id": "716265",
+      "desc": "Violins I",
+      "pages": 10
+     },
+     "violin_2": {
+      "id": "716266",
+      "desc": "Violins II",
+      "pages": 10
+     },
+     "viola": {
+      "id": "716267",
+      "desc": "Violas",
+      "pages": 9
+     },
+     "cello": {
+      "id": "716268",
+      "desc": "Cellos",
+      "pages": 9
+     },
+     "bass": {
+      "id": "716269",
+      "desc": "Basses",
+      "pages": 7
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 1
+   }
   },
   {
    "id": "nielsen-little-suite",
@@ -373,9 +428,59 @@
    "title": "エレジー（イワン・サマーリンの思い出に）",
    "category": "string_orchestra",
    "queue_status": null,
-   "pages": [],
-   "status": "page_error",
-   "gpt_ids": []
+   "pages": [
+    "Elegy,_TH_51_(Tchaikovsky,_Pyotr)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "788136",
+    "desc": "Complete Score",
+    "pages": 10,
+    "publisher": "Complete Collected Works (Полное собрание сочинений) , Vol.26 Moscow: Muzgiz , 1961. Plate M. 29301 Г. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland), and only if the edition is published after the copyrights of the original creator(s) have expired. In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States, as the copyright on the original work may not have expired. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "Elegy,_TH_51_(Tchaikovsky,_Pyotr)"
+   },
+   "parts": {
+    "publisher": "Moscow: P. Jurgenson , n.d.[1890]. Plate 14784.",
+    "rights": "pd",
+    "page": "Elegy,_TH_51_(Tchaikovsky,_Pyotr)",
+    "files": {
+     "violin_1": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "violin_2": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "viola": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "cello": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 4,
+    "part_sets": 2
+   }
   },
   {
    "id": "arensky-variations-op35a",
@@ -541,9 +646,25 @@
    "title": "ロマンス ハ長調 Op.42",
    "category": "string_orchestra",
    "queue_status": null,
-   "pages": [],
-   "status": "page_error",
-   "gpt_ids": []
+   "pages": [
+    "Romance,_Op.42_(Sibelius,_Jean)"
+   ],
+   "status": "nothing_usable",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": null,
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 0,
+    "part_sets": 0
+   }
   },
   {
    "id": "handel-concerti-grossi-op6-1",

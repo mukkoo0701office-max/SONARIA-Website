@@ -56,7 +56,10 @@
    "work_title": "弦楽セレナード 変ホ長調 Op.6",
    "opus_catalog": "",
    "work_url": "",
-   "search_hits": []
+   "search_hits": [
+    "Ballade and Serenade, Op.3 (Suk, Josef)",
+    "Serenade, Op.6 (Suk, Josef)"
+   ]
   },
   {
    "id": "janacek-suite-for-strings",
@@ -64,8 +67,10 @@
    "category": "string_orchestra",
    "work_title": "弦楽のための組曲",
    "opus_catalog": "",
-   "work_url": "",
-   "search_hits": []
+   "work_url": "https://imslp.org/wiki/Suite_for_Strings_%28Jan%C3%A1%C4%8Dek%2C_Leo%C5%A1%29",
+   "search_hits": [
+    "Suite for Strings (Janáček, Leoš)"
+   ]
   },
   {
    "id": "nielsen-little-suite",
@@ -97,8 +102,10 @@
    "category": "string_orchestra",
    "work_title": "エレジー（イワン・サマーリンの思い出に）",
    "opus_catalog": "",
-   "work_url": "",
-   "search_hits": []
+   "work_url": "https://imslp.org/wiki/Elegy%2C_TH_51_%28Tchaikovsky%2C_Pyotr%29",
+   "search_hits": [
+    "Elegy, TH 51 (Tchaikovsky, Pyotr)"
+   ]
   },
   {
    "id": "arensky-variations-op35a",
@@ -140,8 +147,10 @@
    "category": "string_orchestra",
    "work_title": "ロマンス ハ長調 Op.42",
    "opus_catalog": "",
-   "work_url": "",
-   "search_hits": []
+   "work_url": "https://imslp.org/wiki/Romance%2C_Op.42_%28Sibelius%2C_Jean%29",
+   "search_hits": [
+    "Romance, Op.42 (Sibelius, Jean)"
+   ]
   },
   {
    "id": "handel-concerti-grossi-op6-1",

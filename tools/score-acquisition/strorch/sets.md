@@ -8,10 +8,10 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 判定 | 件数 |
 |---|---|
-| 総譜＋パート | 30 |
+| 総譜＋パート | 32 |
 | 総譜のみ（パート譜なし） | 2 |
-| 使える版なし | 2 |
-| ページ取得失敗 | 4 |
+| 使える版なし | 3 |
+| ページ取得失敗 | 1 |
 
 ## Holst
 
@@ -42,7 +42,7 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 候補 | 判定 | 総譜 | パート譜 | 同じ版 | GPT 番号 |
 |---|---|---|---|---|---|
-| [弦楽のための組曲]()<br>`janacek-suite-for-strings` | ページ取得失敗 | — | — | — |  |
+| [弦楽のための組曲](https://imslp.org/wiki/Suite_for_Strings_%28Jan%C3%A1%C4%8Dek%2C_Leo%C5%A1%29)<br>`janacek-suite-for-strings` | 総譜＋パート | #716264（25p）<br><small>Prague: Státní hudební vydavatelství , 1962. Plate H 3585.</small> | Vn1 #716265（10p）<br>Vn2 #716266（10p）<br>Va #716267（9p）<br>Vc #716268（9p）<br>Cb #716269（7p）<br><small>Manuscript, n.d.</small> | ○ |  |
 
 ## Nielsen
 
@@ -60,7 +60,7 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 候補 | 判定 | 総譜 | パート譜 | 同じ版 | GPT 番号 |
 |---|---|---|---|---|---|
-| [エレジー（イワン・サマーリンの思い出に）]()<br>`tchaikovsky-elegy-for-strings` | ページ取得失敗 | — | — | — |  |
+| [エレジー（イワン・サマーリンの思い出に）](https://imslp.org/wiki/Elegy%2C_TH_51_%28Tchaikovsky%2C_Pyotr%29)<br>`tchaikovsky-elegy-for-strings` | 総譜＋パート | #788136（10p）<br><small>Complete Collected Works (Полное собрание сочинений) , Vol.2</small> | Vn1 #603180（10p）<br>Vn2 #603180（10p）<br>Va #603180（10p）<br>Vc #603180（10p）<br><small>Moscow: P. Jurgenson , n.d.[1890]. Plate 14784.</small> | ○ |  |
 
 ## Arensky
 
@@ -79,7 +79,7 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 | 候補 | 判定 | 総譜 | パート譜 | 同じ版 | GPT 番号 |
 |---|---|---|---|---|---|
 | [恋人 Op.14](https://imslp.org/wiki/Rakastava%2C_Op.14_%28Sibelius%2C_Jean%29)<br>`sibelius-rakastava` | 使える版なし | — | — | — |  |
-| [ロマンス ハ長調 Op.42]()<br>`sibelius-romance-op42` | ページ取得失敗 | — | — | — |  |
+| [ロマンス ハ長調 Op.42](https://imslp.org/wiki/Romance%2C_Op.42_%28Sibelius%2C_Jean%29)<br>`sibelius-romance-op42` | 使える版なし | — | — | — |  |
 
 ## Handel
 
