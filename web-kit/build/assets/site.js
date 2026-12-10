@@ -1,0 +1,143 @@
+/*
+ * ブラウザで動く小さな仕組み（ホームページの中身は HTML に書き出し済み。ここは動きだけ）
+ * - スマホのメニューの開閉
+ * - お問い合わせフォームの入力チェックと送信
+ *     post   … フォームサービスの受付 URL へ送る（content.js の forms.endpoint）
+ *     mailto … お客さまのメールアプリを開き、入力内容を本文に入れる（content.js の forms.to）
+ *     none   … 送信しない（送信先を決めるまでボタンは押せない）
+ * このファイルは content.js を読まない。ふだんの更新では編集しない。
+ */
+(function () {
+  "use strict";
+  var lang = document.documentElement.lang === "en" ? "en" : "ja";
+  var T = {
+    ja: {
+      menu: "メニュー", close: "閉じる",
+      summary: "入力内容を確認してください。", required: "入力してください。", select: "選択してください。", email: "メールアドレスの形式で入力してください。",
+      mailtoHeading: "メールアプリで送信してください",
+      mailtoBody: function (to) { return "メールアプリが開き、入力内容が本文に入ります。内容を確認して送信してください。開かない場合は " + to + " へ直接お送りください。"; },
+      again: "フォームに戻る",
+    },
+    en: {
+      menu: "Menu", close: "Close",
+      summary: "Please check the highlighted fields.", required: "This field is required.", select: "Please choose an option.", email: "Please enter a valid email address.",
+      mailtoHeading: "Please send it from your email app",
+      mailtoBody: function (to) { return "Your email app will open with your message filled in. Please check it and press send. If it does not open, email " + to + " directly."; },
+      again: "Back to the form",
+    },
+  }[lang];
+
+  // ---------- メニュー ----------
+  var toggle = document.querySelector(".nav-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", open ? "false" : "true");
+      document.body.classList.toggle("nav-open", !open);
+      var label = toggle.querySelector(".nav-toggle-label");
+      if (label) label.textContent = open ? T.menu : T.close;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) { toggle.click(); toggle.focus(); }
+    });
+  }
+
+  // ---------- フォーム ----------
+  [].forEach.call(document.querySelectorAll("form[data-kit-form]"), function (form) {
+    // JavaScript が動くときは、ブラウザの標準のチェックではなく、下の日本語のチェックを使う
+    form.noValidate = true;
+    var method = form.getAttribute("data-method");
+    var summary = form.querySelector(".form-summary");
+    var button = form.querySelector("button[type='submit']");
+    // 送信後にブラウザの「戻る」で戻ったとき、押せないままにしない
+    window.addEventListener("pageshow", function () { if (method === "post") button.disabled = false; });
+
+    function clear(field) {
+      var wrap = field.closest(".field");
+      if (!wrap) return;
+      wrap.classList.remove("has-error");
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+      var old = wrap.querySelector(".error");
+      if (old) old.parentNode.removeChild(old);
+    }
+    function mark(field, message) {
+      var wrap = field.closest(".field");
+      wrap.classList.add("has-error");
+      var p = document.createElement("p");
+      p.className = "error";
+      p.id = field.id + "-err";
+      p.textContent = message;
+      wrap.appendChild(p);
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", p.id);
+    }
+    function validate() {
+      var first = null;
+      [].forEach.call(form.querySelectorAll(".field input, .field select, .field textarea"), function (f) {
+        clear(f);
+        var v = (f.value || "").trim();
+        var msg = "";
+        if (f.required && !v) msg = f.tagName === "SELECT" ? T.select : T.required;
+        else if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = T.email;
+        if (msg) { mark(f, msg); if (!first) first = f; }
+      });
+      return first;
+    }
+
+    form.addEventListener("submit", function (e) {
+      var first = validate();
+      if (first) {
+        e.preventDefault();
+        summary.hidden = false;
+        summary.textContent = T.summary;
+        first.focus();
+        return;
+      }
+      summary.hidden = true;
+      var trap = form.querySelector("[name='_gotcha']");
+      if (trap && trap.value) { e.preventDefault(); return; } // 自動送信と見なして送らない
+      if (method === "post") {
+        // 二重送信を防ぐ。送信そのものはブラウザに任せる（フォームサービスの画面へ移る）
+        if (button.disabled) { e.preventDefault(); return; }
+        button.disabled = true;
+        return;
+      }
+      e.preventDefault();
+      if (method !== "mailto") return;
+      var to = String(form.getAttribute("data-to") || "").replace(/[^\w.+@-]/g, "");
+      var lines = [];
+      [].forEach.call(form.querySelectorAll(".field"), function (wrap) {
+        var label = wrap.querySelector(".label");
+        var f = wrap.querySelector("input, select, textarea");
+        if (!label || !f) return;
+        var name = label.childNodes[0] ? label.childNodes[0].textContent.trim() : f.name;
+        lines.push(name + "：" + f.value.trim());
+      });
+      window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(form.getAttribute("data-subject") || "") + "&body=" + encodeURIComponent(lines.join("\n"));
+      var box = document.createElement("div");
+      box.className = "done-box";
+      box.setAttribute("role", "status");
+      var h = document.createElement("h3");
+      h.className = "step-title";
+      h.tabIndex = -1;
+      h.textContent = T.mailtoHeading;
+      box.appendChild(h);
+      var done = form.getAttribute("data-done");
+      if (done) { var d = document.createElement("p"); d.textContent = done; box.appendChild(d); }
+      var p = document.createElement("p");
+      p.className = "notice";
+      p.textContent = T.mailtoBody(to);
+      box.appendChild(p);
+      var back = document.createElement("button");
+      back.type = "button";
+      back.className = "btn btn-ghost";
+      back.textContent = T.again;
+      back.addEventListener("click", function () { box.parentNode.removeChild(box); form.hidden = false; form.querySelector("input, select, textarea").focus(); });
+      box.appendChild(back);
+      form.hidden = true;
+      form.parentNode.insertBefore(box, form.nextSibling);
+      h.focus();
+    });
+  });
+})();

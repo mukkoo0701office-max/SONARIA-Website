@@ -7,12 +7,16 @@ on:
     paths:
       - "frontend/**"
       - "templates/**"
+      - "web-kit/**"
+      - "tools/sync-web-kit.mjs"
       - ".github/workflows/ci.yml"
   push:
     branches: [main]
     paths:
       - "frontend/**"
       - "templates/**"
+      - "web-kit/**"
+      - "tools/sync-web-kit.mjs"
 
 jobs:
   build:
@@ -39,6 +43,13 @@ jobs:
       - run: npm run lint
       # 料金計算・候補日時の単体テスト（申込フォーム。Issue #13）
       - run: npm test
+      # お客さまのリポジトリの雛形（web-kit/。依存パッケージなし）: 見本で組み立てと検査が通り、壊した content.js で検査が失敗する
+      - name: Web kit (customer repository template)
+        run: |
+          npm test --prefix ../web-kit
+          npm run check --prefix ../web-kit
+          npm run build --prefix ../web-kit
+          test -f ../web-kit/dist/index.html || { echo "web-kit build missing"; exit 1; }
       - run: npm run build
 
       # 静的書き出しで全ページが生成されたかを確認する（直接アクセス・リロードで表示できること）

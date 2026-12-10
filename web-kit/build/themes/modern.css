@@ -1,0 +1,16 @@
+/* Modern の配色・書体。色を変えるときは、この変数だけを書き換える（AI_INSTRUCTIONS.md） */
+:root {
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-alt: #F2F2F2;
+  --text: #000000; --muted: #595959; --line: #DADADA; --line-strong: #000000;
+  --accent: #000000; --accent-strong: #333333; --on-accent: #FFFFFF; --link: #000000; --focus: #2F6BFF;
+  --hover: rgba(0, 0, 0, .05);
+  --input-bg: #FFFFFF; --input-border: #767676; --error: #C01F1F; --error-bg: #FCEBEB;
+  --header-bg: rgba(255, 255, 255, .92); --footer-bg: #000000; --footer-text: #FFFFFF;
+  --font-display: "Avenir Next", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Avenir Next", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --display-weight: 700; --display-spacing: -.01em; --radius: 0; --radius-btn: 0; --radius-input: 0; --shadow: none;
+  --max: 1240px; --section-space: 120px;
+  --nav-spacing: .02em; --brand-spacing: .18em; --btn-spacing: .02em;
+  --cover-a: #000000; --cover-a-text: #FFFFFF; --cover-b: #EDEDED; --cover-b-text: #000000;
+  --cover-c: #BDBDBD; --cover-c-text: #000000; --cover-d: #3A3A3A; --cover-d-text: #FFFFFF;
+}
