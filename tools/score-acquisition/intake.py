@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "score-migration"))
 import legibility  # noqa: E402
+import colorcheck  # noqa: E402
 
 # パート名の手がかり（独・伊・英・仏の表記）。1 ページ目の OCR／テキストで探す
 PART_PATTERNS = {
@@ -229,8 +230,14 @@ def main() -> int:
         r["legibility_flag"] = ("error" in leg) or legible_flag(leg)
         if r["legibility_flag"]:
             r["notes"].append("視認性の基準に満たない可能性（解像度・コントラスト・くっきり度・インク量）")
+        # 2026-12-10 運営者の指示: カラーの楽譜は受け入れない
+        col = colorcheck.inspect(str(p), n)
+        r["color"] = col
+        r["color_flag"] = bool(col.get("color"))
+        if r["color_flag"]:
+            r["notes"].append(f"カラーのスキャン（受け入れない。ページ {col.get('color_pages')}）")
         preview(str(p), str(out_dir / "previews" / f"{digest[:12]}.jpg"))
-        problems = [r["pages_match"] is False, r["part_match"] is False, bool(r["tempo"].get("missing")), r["legibility_flag"], not r["queue"]]
+        problems = [r["pages_match"] is False, r["part_match"] is False, bool(r["tempo"].get("missing")), r["legibility_flag"], r["color_flag"], not r["queue"]]
         r["verdict"] = "needs_review" if any(problems) else "checks_passed"
         done[p.name] = r
         print(p.name, r["verdict"], flush=True)
