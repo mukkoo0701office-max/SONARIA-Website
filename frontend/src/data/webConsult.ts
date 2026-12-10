@@ -8,6 +8,7 @@
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
 import type { Locale } from "@/lib/i18n";
 
+/** 旧ページ。2026-12-10 に企業・事業者向けのページの #estimate へ統合し、いまは転送だけ（scripts/cloudflare.mjs・consult/page.tsx） */
 export const webConsultPath = "/business/web/consult/";
 
 export const webConsultTemplates = ["classic", "modern", "natural", "undecided"] as const;
@@ -136,7 +137,7 @@ const ja: Copy = {
   sentTitle: "ご相談を受け付けました",
   sentBody: "ありがとうございます。内容を確認し、お見積もりやご質問をメールでお送りします。",
   errors: { phone: "電話番号を数字で入力してください。" },
-  back: "テンプレートの比較に戻る",
+  back: "3つのデザインに戻る",
 };
 
 const en: Copy = {
@@ -193,7 +194,7 @@ const en: Copy = {
   sentTitle: "Request received",
   sentBody: "Thank you. We will review your request and email you a quote or any questions.",
   errors: { phone: "Please enter a phone number using digits." },
-  back: "Back to the template comparison",
+  back: "Back to the three designs",
 };
 
 export function webConsultCopy(locale: Locale): Copy {

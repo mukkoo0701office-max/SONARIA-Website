@@ -97,3 +97,19 @@ test("管理画面: 廃止前の案件の旧プランは原文のまま読める
   const { sections } = describeSubmission({ kind: "contact", locale: "ja", payload: old, estimate: null, receiptNo: "SN-261204-ABCDE", receivedAt: "2026-12-04T00:00:00Z" }, "ja");
   assert.ok(sections[0].rows.some((r) => r.label.startsWith("ご希望のプラン") && r.value === "support"));
 });
+
+// 2026-12-10 の整理: 企業・事業者向けのページに埋め込む variant="company"。受付関数は変えないので、送信データの形はデザイン欄以外同じ
+test("variant=company を足しても、送信データのキーは通常と同じ（デザインは undecided 固定）", () => {
+  const src = readFileSync(new URL("../src/components/forms/WebConsultForm.tsx", import.meta.url), "utf8");
+  const blocks = [...src.matchAll(/webConsult: \{([\s\S]*?)\n {6,8}\},/g)].map((m) => m[1]);
+  assert.equal(blocks.length, 2, "通常と企業向けの 2 つの送信データがある");
+  const keysOf = (b) => [...b.matchAll(/^\s*(?:\.\.\.\(from \? \{ (from) \} : \{\}\)|([a-zA-Z]+)(?::|,))/gm)].map((m) => m[1] ?? m[2]).sort();
+  const companyBlock = blocks.find((b) => /template: "undecided"/.test(b));
+  const defaultBlock = blocks.find((b) => b !== companyBlock);
+  assert.ok(companyBlock && defaultBlock);
+  assert.deepEqual(keysOf(defaultBlock), keysOf(companyBlock));
+  assert.match(companyBlock, /from: "web"/);
+  // 企業向けではデザイン欄を出さない・URL の ?template= を読まない
+  assert.match(src, /\{!company && \(\s*<section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6" aria-labelledby="wc-template">/);
+  assert.match(src, /if \(q\.template && !company\) setTemplate/);
+});

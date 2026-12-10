@@ -125,7 +125,8 @@ function contactSubject(p: Obj): string {
   // ホームページ制作の相談は「制作相談 / テンプレート / 屋号」で見分ける
   if (str(p.topic) === "web" && isObj(p.webConsult)) {
     const w = p.webConsult;
-    const tpl = { classic: "Classic", modern: "Modern", natural: "Natural", undecided: "デザイン未定" }[str(w.template)] ?? str(w.template);
+    // デザインが未定（undecided）のときは件名に出さない。企業・事業者向けの見積もり（2026-12-10〜）はデザインを聞かず、常に undecided で届くため
+    const tpl = { classic: "Classic", modern: "Modern", natural: "Natural", undecided: "" }[str(w.template)] ?? str(w.template);
     const plan = { template: "説明書", support: "対面サポート", custom: "オーダーメイド" }[str(w.plan)] ?? "";
     return ["制作相談", tpl, plan, str(w.business)].filter(Boolean).join(" / ");
   }

@@ -413,7 +413,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: contact form has no payment fields`, (await page.locator('main input[name="paymentMethod"]').count()) === 0 && (await page.locator("main").getByText("お支払い方法").count()) === 0);
   await page.locator('form:has(#ct-name) button[type="submit"]').click();
   check(`${vpName}: contact form blocks empty submit`, (await page.locator("text=入力内容に不足があります").count()) > 0 && (await page.locator("h2", { hasText: "入力内容の確認" }).count()) === 0);
-  await page.goto(`${base}/ja/business/web/`, { waitUntil: "networkidle" });
+  // 事業紹介（業務DX）のページの「お問い合わせ」から、種類を選んだ状態で開く（ホームページ制作のページは 2026-12-10 から見積もりフォームを持つため、業務DX で確かめる）
+  await page.goto(`${base}/ja/business/dx/`, { waitUntil: "networkidle" });
   await page.locator("main a", { hasText: "お問い合わせ" }).click();
   await page.waitForURL(/contact\/\?topic=business/);
   await page.locator('input[name="topic"][value="business"]:checked').waitFor({ state: "attached" });
@@ -738,7 +739,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: ${lang} header has no business link`, (await page.locator('header a[href*="/business/"]').count()) === 0);
   }
   for (const lang of ["ja", "en"]) {
-    for (const sub of ["", "web/", "dx/"]) {
+    for (const sub of ["", "dx/"]) {
       await page.goto(`${base}/${lang}/business/${sub}`, { waitUntil: "networkidle" });
       const name = `${lang} business/${sub}`;
       check(`${vpName}: ${name} has a heading`, (await page.locator("main h1").count()) === 1);
@@ -752,6 +753,28 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       }
       await shot(page, `${vpName}-${lang}-business${sub ? "-" + sub.replace("/", "") : ""}`);
     }
+  }
+  // ホームページ制作（2026-12-10 の整理）: 入口・個人向け・企業・事業者向け・資料（日本語だけ）。旧ページは転送だけ
+  for (const [lang, sub] of [["ja", "web/"], ["en", "web/"], ["ja", "web/personal/"], ["en", "web/personal/"], ["ja", "web/company/"], ["en", "web/company/"], ["ja", "web/company/guide/"]]) {
+    await page.goto(`${base}/${lang}/business/${sub}`, { waitUntil: "networkidle" });
+    const name = `${lang} business/${sub}`;
+    check(`${vpName}: ${name} has a heading`, (await page.locator("main h1").count()) === 1);
+    const webOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: ${name} has no horizontal overflow`, webOverflow <= 0, String(webOverflow));
+    await shot(page, `${vpName}-${lang}-business-${sub.replace(/\/$/, "").replaceAll("/", "-")}`);
+  }
+  // 企業・事業者向け: 機能のチップは押すと選択・もう一度で解除（aria-pressed）
+  await page.goto(`${base}/ja/business/web/company/`, { waitUntil: "networkidle" });
+  const chip = page.locator("#estimate button[aria-pressed]").first();
+  await chip.click();
+  check(`${vpName}: company feature chip toggles on`, (await chip.getAttribute("aria-pressed")) === "true");
+  await chip.click();
+  check(`${vpName}: company feature chip toggles off`, (await chip.getAttribute("aria-pressed")) === "false");
+  await page.locator("#estimate").scrollIntoViewIfNeeded();
+  await shot(page, `${vpName}-ja-business-web-company-estimate`, false);
+  for (const old of ["templates", "consult"]) {
+    await page.goto(`${base}/ja/business/web/${old}/`, { waitUntil: "networkidle" });
+    check(`${vpName}: old /ja/business/web/${old}/ moves on`, new URL(page.url()).pathname.includes(old === "templates" ? "/business/web/personal/" : "/business/web/company/"), page.url());
   }
 
 

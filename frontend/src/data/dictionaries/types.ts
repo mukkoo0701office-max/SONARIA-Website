@@ -157,7 +157,7 @@ export type Dictionary = {
     music: { heading: string; lead: string };
     web: { heading: string; lead: string };
     openItems: Record<"scores" | "teachers" | "composers" | "tuner", { title: string; body: string }>;
-    webItems: Record<"templates" | "consult" | "dx", { title: string; body: string }>;
+    webItems: Record<"personal" | "company" | "dx", { title: string; body: string }>;
   };
   servicesPickup: {
     heading: string;

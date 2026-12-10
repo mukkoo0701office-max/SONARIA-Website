@@ -45,5 +45,15 @@ export function buildRedirects(published) {
     "# 旧「管理人について」（/xx/profile/）は「STRAURAについて」に統合した（2026-12-05 運営者の指示）",
   ];
   for (const l of published) lines.push(`/${l}/profile/ /${l}/about/#curator 301`, `/${l}/profile /${l}/about/#curator 301`);
+  // ホームページ制作の整理（2026-12-10）: 旧「デザインの比較」は個人向けの #designs、旧「制作の相談」は企業・事業者向けの #estimate に統合した（日本語・英語だけ）
+  lines.push("# 旧ホームページ制作のページ（2026-12-10 に個人向け・企業・事業者向けへ統合）");
+  for (const l of ["ja", "en"].filter((x) => published.includes(x))) {
+    lines.push(
+      `/${l}/business/web/templates/ /${l}/business/web/personal/#designs 301`,
+      `/${l}/business/web/templates /${l}/business/web/personal/#designs 301`,
+      `/${l}/business/web/consult/ /${l}/business/web/company/#estimate 301`,
+      `/${l}/business/web/consult /${l}/business/web/company/#estimate 301`,
+    );
+  }
   return lines.join("\n") + "\n";
 }

@@ -1,4 +1,4 @@
-// ホームページ制作の販売ページ（/business/web/）と申込フォーム（/business/web/apply/）のデータと文言。
+// ホームページ制作の入口（/business/web/）・個人向けのページ（/business/web/personal/）と申込フォーム（/business/web/apply/）のデータと文言。
 // 決定: docs/decisions/0013-web-service-redesign-20261210.md、設計: docs/web-business/01・02・10
 //
 // 不変ルール:
@@ -14,8 +14,12 @@
 //     ページ数・写真の枚数・文章量・質問の期間の数字は [提案]（docs/web-business/01 §1.2）のため、ここには書かない
 //   - 法人は未設立。法人格を名乗らない
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
+import type { Locale } from "@/lib/i18n";
 
-export const webSalesPath = "/business/web/";
+/** 入口（2 択だけ）。data/business.ts の businessPaths.web と同じ */
+export const webIndexPath = "/business/web/";
+/** 個人向けのページ（旧 /business/web/ の販売ページの中身を移した。2026-12-10 の整理） */
+export const webSalesPath = "/business/web/personal/";
 export const webApplyPath = "/business/web/apply/";
 // 利用規約・特定商取引法の表示のパスは data/site.ts の pagePaths.webTerms・pagePaths.commerce を使う
 
@@ -30,7 +34,7 @@ export const webOrderMaterials = ["", "ready", "partial", "none", "undecided"] a
 export type WebOrderMaterials = (typeof webOrderMaterials)[number];
 export const webOrderLaunch = ["", "within1m", "within3m", "within6m", "undecided"] as const;
 export type WebOrderLaunch = (typeof webOrderLaunch)[number];
-/** どこから来たか（販売ページ・体験版・比較ページ・トップ）。分析と対応の参考 */
+/** どこから来たか（個人向けのページ・体験版・比較ページ（旧。2026-12-10 に個人向けへ統合）・トップ）。分析と対応の参考 */
 export const webOrderFrom = ["sales", "demo", "compare", "home"] as const;
 export type WebOrderFrom = (typeof webOrderFrom)[number];
 export const webOrderLimits = { business: 100, industry: 100, phone: 30, purpose: 300, pages: 300, message: 2000 } as const;
@@ -96,22 +100,39 @@ const statusJa: CampaignStatusCopy = {
   optional: optionalJa,
 };
 
-// ── 販売ページ ──
+// ── 個人向けのページ（/business/web/personal/） ──
+// 並び: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 一律料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
+// 申込ボタンは最初の画面と最後の 2 か所だけ（デザインのカードの「このデザインで申し込む」は選んだ状態で開くリンクとして残す）
 export type WebSalesCopy = {
   meta: { title: string; description: string };
   /** titleParts は見出しの改行できる切れ目（スマホで単語の途中で切れないように。つなげると title と同じ） */
   hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; apply: string; pausedNote: string };
   status: CampaignStatusCopy;
+  /** AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする */
+  aiExamples: { heading: string; lead: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
   includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
+  /** 載せたい内容の選択（表示のためだけの選択。送信しない） */
+  contents: {
+    heading: string;
+    lead: string;
+    standardHeading: string;
+    standard: readonly string[];
+    extraHeading: string;
+    extra: readonly string[];
+    hint: string;
+    allStandard: string;
+    hasExtra: string;
+    extraLink: string;
+  };
   /** 公開後の更新のしかた（AI対応の中身）。AI が自動で直す・GitHub に直接書き込む、とは書かない（tests/webSales.test.mjs） */
   update: { heading: string; lead: string; steps: readonly string[]; recovery: string; caution: readonly string[] };
   excludes: { heading: string; notIncludedHeading: string; notIncluded: readonly string[]; costsHeading: string; costs: readonly string[] };
-  designs: { heading: string; lead: string; demo: string; apply: string; compare: string };
+  designs: { heading: string; lead: string; demo: string };
   flow: { heading: string; steps: readonly { title: string; body: string }[] };
   pricing: { heading: string; lead: string; tier: string; price: string; seats: string; capacity: (n: number) => string; unlimited: string; now: string; custom: string; customLink: string; note: string };
-  creator: { heading: string; name: string; role: string; body: readonly string[] };
+  /** 事例: いまは STRAURA 自身のサイトだけ（お客様の案件とは書かない）。お客様の声は 0 件のため出さない */
+  works: { heading: string; lead: string; siteName: string; siteBody: string; creatorHeading: string; creatorName: string; creatorRole: string; creatorBody: string };
   faq: { heading: string; items: readonly { q: string; a: string }[] };
-  extra: { heading: string; lead: string; items: readonly { title: string; body: string }[]; link: string };
   cta: { heading: string; body: string; button: string; custom: string };
   legal: { terms: string; commerce: string };
   yen: (n: number) => string;
@@ -119,20 +140,33 @@ export type WebSalesCopy = {
 
 const salesJa: WebSalesCopy = {
   meta: {
-    title: "AI対応ホームページ制作パッケージ",
-    description: "STRAURA のホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直していけます。お支払いはクレジットカードのみ。先着のキャンペーン価格があります。",
+    title: "個人向けホームページ制作（AI対応ホームページ制作パッケージ）",
+    description: "STRAURA の個人向けホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直していけます。お支払いはクレジットカードのみ。",
   },
   hero: {
-    eyebrow: "STRAURA ホームページ制作",
-    title: "AI対応ホームページ制作パッケージ",
-    titleParts: ["AI対応", "ホームページ制作", "パッケージ"],
-    lead: "3つのデザインから選んで、制作と公開の支援まで。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直して育てていけるホームページです。",
+    eyebrow: "STRAURA ホームページ制作 個人向け",
+    title: "あなたのホームページを、あなたのAIで。",
+    titleParts: ["あなたのホームページを、", "あなたのAIで。"],
+    lead: "ホームページの制作はお任せください。完成後は、ご自身の AI に頼んで、文章・料金・お知らせなどを直していけます。写真の差し替えもできます。",
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
   status: statusJa,
+  aiExamples: {
+    heading: "AI への頼み方の例",
+    lead: "無料の ChatGPT や Claude に、お渡しする指示書とファイルを貼り付けて、変えたいところを伝えます。AI が変更後の内容を作り、ご自身が GitHub の画面で貼り替えて保存します。",
+    note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
+    userLabel: "あなた",
+    aiLabel: "AI",
+    items: [
+      { user: "プロフィールを更新して。オンラインのレッスンも始めました。", ai: "プロフィールに、オンラインのレッスンの一文を足した変更後の内容を作りました。GitHub の画面で同じファイルを開き、貼り替えて保存してください。" },
+      { user: "料金表を変更して。体験レッスンの行を足したい。", ai: "料金表に体験レッスンの行を足しました。金額が合っているか確かめてから、GitHub の画面で貼り替えて保存してください。" },
+      { user: "お知らせを追加して。年末年始はお休みします。", ai: "お知らせの先頭に、年末年始のお休みの案内を足しました。日付を確かめて、GitHub の画面で貼り替えて保存してください。" },
+      { user: "ボタンの色を少し変えて。教室のロゴに合わせた緑にしたい。", ai: "ボタンとリンクの色を濃い緑にした変更後の内容を作りました。貼り替えて保存したら、スマホとパソコンで見え方を確かめてください。" },
+    ],
+  },
   includes: {
-    heading: "含まれるもの",
+    heading: "制作内容",
     lead: "料金には、次の内容がすべて含まれます。プランは分けていません。",
     items: [
       { title: "デザイン", body: "Classic・Modern・Natural のどれかをもとに、事業に合わせて見出しや並び順、ボタンの文言を整えます。" },
@@ -144,6 +178,18 @@ const salesJa: WebSalesCopy = {
       { title: "アドバイス 1 回", body: "通話・ビデオ通話・対面のいずれかで 1 回。操作の説明や、更新のしかた、導入のご相談を含みます。" },
       { title: "更新の手順書と AI への指示書", body: "公開後にご自身で直すための手順書と、ChatGPT・Claude に貼る指示書をお渡しします。表示が崩れたときに前の版へ戻す手順も入っています。" },
     ],
+  },
+  contents: {
+    heading: "載せたい内容を選んでみる",
+    lead: "載せたい内容を押すと、標準の料金に含まれるかどうかがわかります。ここで選んだ内容は送信されません。",
+    standardHeading: "標準に含む",
+    standard: ["プロフィール", "写真ギャラリー", "活動実績", "お知らせ", "料金案内", "SNS リンク", "お問い合わせ（1つ）", "レッスン案内"],
+    extraHeading: "追加のお見積もり",
+    extra: ["予約", "オンライン決済", "会員", "多言語"],
+    hint: "載せたい内容を押してください。もう一度押すと外れます。",
+    allStandard: "選んだ内容は、すべて標準の料金に含まれます。",
+    hasExtra: "予約・オンライン決済・会員・多言語は、標準の範囲を超えるため、内容をうかがってお見積もりします。",
+    extraLink: "企業・事業者向けのページで見積もりを依頼する",
   },
   update: {
     heading: "公開後の更新のしかた",
@@ -184,8 +230,6 @@ const salesJa: WebSalesCopy = {
     heading: "3つのデザイン",
     lead: "体験版で実際に操作して選べます。どのデザインも、業種に合わせて文言や並び順を整えます。",
     demo: "体験版を見る",
-    apply: "このデザインで申し込む",
-    compare: "3つのデザインを並べて比べる",
   },
   flow: {
     heading: "お申し込みから公開までの流れ",
@@ -200,7 +244,7 @@ const salesJa: WebSalesCopy = {
     ],
   },
   pricing: {
-    heading: "料金",
+    heading: "一律料金",
     lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。",
     tier: "段階",
     price: "価格（税込み）",
@@ -208,54 +252,46 @@ const salesJa: WebSalesCopy = {
     capacity: (n) => `先着 ${n} 名`,
     unlimited: "—",
     now: "いまの価格",
-    custom: "標準の範囲を超える制作は、内容をうかがってお見積もりします。",
-    customLink: "オーダーメイドの制作を相談する",
-    note: "通常価格は暫定です。お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
+    custom: "予約・決済などの機能が必要な制作は、企業・事業者向けのページで個別にお見積もりします。",
+    customLink: "企業・事業者向けのページへ",
+    note: "お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
   },
-  creator: {
-    heading: "制作者",
-    name: "向山 有輝",
-    role: "STRAURA 代表",
-    body: [
-      "STRAURA 代表の向山有輝が、ヒアリングから制作、公開後のご説明までを担当します。",
-      "STRAURA のサイト（楽譜の検索・レッスンの予約・管理画面）を自ら開発し、運用しています。",
-    ],
+  works: {
+    heading: "制作の事例",
+    lead: "いまご紹介できるのは、STRAURA 自身のサイトです。お客様の案件ではなく、自社サイトの事例です。",
+    siteName: "STRAURA（straura.jp）",
+    siteBody: "楽譜と講師の検索、レッスンの予約、カード決済の仕組み、管理画面を備えたサイトです。日本語・英語など 6 言語で公開しています。",
+    creatorHeading: "制作者",
+    creatorName: "向山 有輝",
+    creatorRole: "STRAURA 代表",
+    creatorBody: "STRAURA のサイトを自ら開発し、運用しています。ホームページ制作でも、ヒアリングから制作、公開後のご説明までを担当します。",
   },
   faq: {
     heading: "よくある質問",
     items: [
-      { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
-      { q: "公開したあと、自分で更新できますか。", a: "文章・料金・写真を 1 つのファイルで直せる作りにして、更新の手順書をお渡しします。AI に頼んで更新する方法もご説明します。" },
       { q: "無料の AI で足りますか。", a: "文章・料金・お知らせの書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。写真の差し替えは、写真をご自身で GitHub に入れてから、AI にファイル名を伝えます。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
       { q: "AI の有料プランは必要ですか。", a: "前提にしていません。有料プランを使うかどうかは、お客様がお決めください。使う場合の利用料はお客様のご負担です。" },
       { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "アカウントの作成から一緒に行います。更新で使うのは、GitHub の画面でファイルを開いて貼り替え、保存する操作です。ホームページのデータはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
+      { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
       { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額のお支払いはありません。GitHub と Cloudflare の無料プランで公開・更新でき、サーバー代は通常かかりません。独自ドメインの更新費用は別にかかります。" },
+      { q: "予約やオンライン決済は付けられますか。", a: "標準の範囲には含まれません。企業・事業者向けのページから、必要な機能を選んで見積もりをご依頼ください。" },
       { q: "修正は何回までできますか。", a: "標準の範囲は 1 回です。修正点をまとめてお伝えください。2 回目以降はお見積もりになります。" },
       { q: "キャンセルはできますか。", a: cancellationJa },
       { q: "支払い方法は何がありますか。", a: `クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから ${webHoldDays} 日以内です。` },
       { q: "制作実績への掲載や感想の提出は必要ですか。", a: optionalJa },
     ],
   },
-  extra: {
-    heading: "追加のご相談",
-    lead: "ホームページとは別に、次のご相談も受け付けています。内容をうかがってお見積もりします。",
-    items: [
-      { title: "AI の活用支援", body: "文章づくり、ホームページの更新、事務作業の効率化に AI を取り入れるお手伝いです。" },
-      { title: "予約システム", body: "お客様が希望の日時を送り、事業者が承認すると確定のメールが届く仕組みです。現在開発中のため、ご相談のみ受け付けています。" },
-    ],
-    link: "追加のご相談・お見積もり",
-  },
   cta: {
     heading: "お申し込み",
     body: "フォームの送信で仮受付になります。お支払いはヒアリングのあとです。",
     button: "申込フォームへ進む",
-    custom: "標準の範囲を超える制作のご相談はこちら",
+    custom: "予約・決済などの機能が必要な方は、企業・事業者向けのページへ",
   },
   legal: { terms: "ホームページ制作の利用規約", commerce: "特定商取引法に基づく表示" },
   yen: yenJa,
 };
 
-// 英語のページ: 申込フォームは日本語だけのため、サービスの概要と日本語のページへの案内だけを出す
+// 英語の個人向けページ: 申込フォームは日本語だけのため、サービスの概要・3つのデザイン・日本語のページへの案内だけを出す
 // [要決定] 英語でも販売ページ全体を出すか（0013 は申込フォームを日本語だけと決めた）
 export type WebSalesEnNotice = {
   meta: { title: string; description: string };
@@ -264,14 +300,17 @@ export type WebSalesEnNotice = {
   body: readonly string[];
   japanese: string;
   consult: string;
+  designsHeading: string;
+  designsLead: string;
+  demo: string;
   terms: string;
   commerce: string;
 };
 
 const salesEn: WebSalesEnNotice = {
   meta: {
-    title: "AI-ready website package (Japanese only)",
-    description: "STRAURA builds websites from three designs and helps you publish them. Applications are accepted in Japanese only.",
+    title: "AI-ready website package for individuals (Japanese only)",
+    description: "STRAURA builds websites for individuals from three designs and helps you publish them. Applications are accepted in Japanese only.",
   },
   title: "AI-ready website package",
   lead: "We build your website from one of three designs and help you publish it and start using it.",
@@ -281,7 +320,10 @@ const salesEn: WebSalesEnNotice = {
     "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
   ],
   japanese: "Open the Japanese page",
-  consult: "Ask about a custom website",
+  consult: "Need booking, payments or other features? Ask for a quote",
+  designsHeading: "Three designs",
+  designsLead: "Each design has a working demo you can click through. Forms in the demos do not send anything.",
+  demo: "View the demo",
   terms: "Terms for website production (Japanese)",
   commerce: "Specified Commercial Transactions Act notice",
 };
@@ -291,6 +333,70 @@ export function webSalesCopy(): WebSalesCopy {
 }
 export function webSalesEnNotice(): WebSalesEnNotice {
   return salesEn;
+}
+
+// ── 入口（/business/web/）: 「個人向け」「企業・事業者向け」の 2 択だけ ──
+export type WebEntryCopy = {
+  meta: { title: string; description: string };
+  eyebrow: string;
+  title: string;
+  lead: string;
+  choices: Record<"personal" | "company", { label: string; title: string; body: string; link: string }>;
+  note: string;
+};
+
+const entryJa: WebEntryCopy = {
+  meta: {
+    title: "ホームページ制作",
+    description: "STRAURA のホームページ制作。個人向けの一律料金のホームページ制作と、企業・事業者向けの個別のお見積もりをご案内しています。",
+  },
+  eyebrow: "STRAURA ホームページ制作",
+  title: "ホームページ制作",
+  lead: "どちらに当てはまるかを選んでください。",
+  choices: {
+    personal: {
+      label: "個人向け",
+      title: "教室・演奏家・個人のお店に",
+      body: "3つのデザインから選ぶ、一律料金のホームページ制作です。公開後は、ご自身の AI に頼んで直していけます。",
+      link: "個人向けを見る",
+    },
+    company: {
+      label: "企業・事業者向け",
+      title: "予約や決済など、機能が必要な事業に",
+      body: "ホームページから予約管理、業務の効率化、AI の導入まで。事業に合わせて構成をご提案し、個別にお見積もりします。",
+      link: "企業・事業者向けを見る",
+    },
+  },
+  note: "迷ったときは、企業・事業者向けの見積もりフォームからご相談ください。",
+};
+
+const entryEn: WebEntryCopy = {
+  meta: {
+    title: "Website production",
+    description: "Website production by STRAURA: one-price websites for individuals, and individually quoted websites for companies and businesses.",
+  },
+  eyebrow: "STRAURA website production",
+  title: "Website production",
+  lead: "Choose the option that fits you.",
+  choices: {
+    personal: {
+      label: "For individuals",
+      title: "Studios, performers and small shops",
+      body: "A one-price website built from three designs. After launch, you can ask your own AI assistant to draft updates. Applications in Japanese only.",
+      link: "See the individual package",
+    },
+    company: {
+      label: "For companies and businesses",
+      title: "Businesses that need booking, payments and more",
+      body: "From the website itself to booking management, streamlined operations and AI adoption. We propose a structure that fits your business and quote it individually.",
+      link: "See the business service",
+    },
+  },
+  note: "Not sure which one? Ask us through the quote form on the business page.",
+};
+
+export function webEntryCopy(locale: Locale): WebEntryCopy {
+  return locale === "ja" ? entryJa : entryEn;
 }
 // ── 申込フォーム（日本語だけ） ──
 export type WebApplyCopy = {
@@ -402,7 +508,7 @@ const applyJa: WebApplyCopy = {
   review: "入力内容を確認する",
   notice: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
   symbols: { none: "—", open: "（", sep: "・", close: "）", warn: "⚠" },
-  blocked: { consult: "オーダーメイドの制作のご相談はこちら" },
+  blocked: { consult: "予約・決済などの機能が必要な制作のご相談はこちら" },
   confirm: {
     heading: "入力内容の確認",
     lead: "内容と、適用される価格をご確認ください。",
@@ -455,10 +561,10 @@ const applyJa: WebApplyCopy = {
     ],
     keep: "受付番号と期限は、この画面をスクリーンショットするなどして控えてください。",
     questions: "ご質問や、標準の範囲を超えるご相談は、次のページからお送りください。",
-    consult: "オーダーメイドの制作のご相談",
+    consult: "企業・事業者向けの見積もりのご依頼",
     contact: "お問い合わせ",
   },
-  backToSales: "ホームページ制作のページに戻る",
+  backToSales: "個人向けホームページ制作のページに戻る",
 };
 
 export function webApplyCopy(): WebApplyCopy {

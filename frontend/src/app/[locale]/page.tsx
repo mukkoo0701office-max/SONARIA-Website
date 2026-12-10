@@ -55,11 +55,12 @@ export default async function HomePage({ params }: Props) {
   const musicItems: PickupItem[] = services
     .filter((sv) => sv.page !== "web")
     .map((sv) => ({ key: sv.key, href: localizedPath(locale, pagePaths[sv.page as Exclude<typeof sv.page, "web">]), ...dict.servicesPickup.items[sv.key], image: siteImages[sv.image] }));
-  const webItems: PickupItem[] = (["templates", "consult", "dx"] as const).map((k) => ({
+  // Web・AI の列: ホームページ制作（個人向け・企業・事業者向け）と業務DX（2026-12-10 の整理）
+  const webItems: PickupItem[] = (["personal", "company", "dx"] as const).map((k) => ({
     key: k,
-    href: k === "templates" ? `${navItemHref(k, locale)}#templates` : navItemHref(k, locale),
+    href: navItemHref(k, locale),
     ...p.webItems[k],
-    ...(k === "templates" ? { image: siteImages.web } : {}),
+    ...(k === "personal" ? { image: siteImages.web } : {}),
   }));
   const rowLabels = { linkLabel: dict.common.learnMore, prevLabel: dict.servicesPickup.prev, nextLabel: dict.servicesPickup.next };
 

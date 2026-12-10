@@ -18,6 +18,10 @@ test("旧プラン（テンプレート単体 9,800 円・対面サポート付�
   assert.ok(!/9,?800|19,?800|対面サポート|In-person support|予定価格|Planned prices/.test(text), "旧プランの文言が残っている");
   const page = fs.readFileSync(new URL("../src/app/[locale]/business/web/templates/page.tsx", import.meta.url), "utf8");
   assert.ok(!/templatePricing|pricing\.plans|t\.support/.test(page));
+  // 2026-12-10 の整理: 比較ページは個人向けの #designs に統合し、旧 URL は転送だけ（noindex・canonical は移転先）
+  assert.match(page, /httpEquiv="refresh"/);
+  assert.match(page, /index: false/);
+  assert.match(page, /#designs/);
 });
 
 test("販売ページのテンプレートと、組み立てるテンプレートが一致する", () => {
@@ -104,9 +108,11 @@ test("体験版: 5 ページ・noindex・demo モード・販売ページへ戻�
     }
     const mode = fs.readFileSync(path.join(out, id, "mode.js"), "utf8");
     assert.match(mode, /"demo":true/);
-    assert.match(mode, /\.\.\/\.\.\/ja\/business\/web\/templates\//);
-    // 日本語は申込フォーム、英語は相談フォームへ。どのデザインから来たかを渡す（申込フォームは日本語だけ。0013 #6）
-    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/apply/\\?template=${id}&from=demo","en":"\\.\\./\\.\\./en/business/web/consult/\\?template=${id}&from=demo"`));
+    // 戻り先は個人向けのページの 3つのデザイン（2026-12-10 の整理で比較ページを統合）
+    assert.match(mode, /"backUrl":\{"ja":"\.\.\/\.\.\/ja\/business\/web\/personal\/#designs","en":"\.\.\/\.\.\/en\/business\/web\/personal\/#designs"\}/);
+    assert.ok(!/business\/web\/(templates|consult)\//.test(mode), "旧ページへのリンクが残っている");
+    // 日本語は申込フォーム（どのデザインから来たかを渡す）、英語は企業・事業者向けの見積もりフォームへ（申込フォームは日本語だけ。0013 #6）
+    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/apply/\\?template=${id}&from=demo","en":"\\.\\./\\.\\./en/business/web/company/#estimate"`));
     for (const f of ["assets/template.js", "assets/base.css", "assets/theme.css", "content.js"]) assert.ok(fs.existsSync(path.join(out, id, f)), `${id}/${f}`);
   }
   fs.rmSync(out, { recursive: true, force: true });

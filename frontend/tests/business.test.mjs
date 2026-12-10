@@ -71,5 +71,8 @@ test("日英の文言は同じ構造で、法人格を名乗らない", () => {
 });
 
 test("パスはすべて /business/ の下", () => {
-  for (const p of Object.values(businessPaths)) assert.match(p, /^\/business\/([a-z]+\/)?$/);
+  // 2026-12-10 の整理で /business/web/ の下に personal・company を置いた（2 段まで）
+  for (const p of Object.values(businessPaths)) assert.match(p, /^\/business\/([a-z]+\/){0,2}$/);
+  assert.equal(businessPaths.personal, "/business/web/personal/");
+  assert.equal(businessPaths.company, "/business/web/company/");
 });

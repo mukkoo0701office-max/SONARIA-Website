@@ -20,7 +20,10 @@ import {
   type WebFeature,
   type WebFrom,
 } from "@/data/webConsult";
-import { demoPath, previewImage, templateSalesPath } from "@/data/webTemplates";
+import { companyCopy, companyFeatureIds, companyMessage, companyMessageInputMax, companyWebFeatures, type CompanyFeatureId } from "@/data/webCompany";
+import { webSalesPath } from "@/data/webSales";
+import { demoPath, previewImage } from "@/data/webTemplates";
+import Chip from "@/components/ui/Chip";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { submitContact, withReceipt, type SubmitResult } from "@/lib/orders/submit";
@@ -31,9 +34,17 @@ type ErrorKey = "name" | "email" | "phone" | "consent";
 // ホームページ制作の相談・見積もり依頼（入力 → 確認 → 完了）。お問い合わせと同じ部品・同じ受付関数・同じ管理画面の案件に入る。
 // 必須はお名前・メール・同意だけにし、納期・予算・要望は折りたたむ（スマホで縦に長くしすぎない）。
 // 見積もりの相談であって、購入・決済はここで確定しない（料金・支払いの欄は置かない）
-export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
+//
+// variant="company"（企業・事業者向けのページの #estimate に埋め込む。2026-12-10 の整理）:
+//   - デザイン欄・変えたいところ・カスタマイズ欄は出さない（template は "undecided" 固定、customItems は []、customization は ""）
+//   - 必要な機能は 12 のチップ（data/webCompany.ts）。既存の値に当たる 5 つは features[] に入れ、12 すべての表示名は
+//     message の先頭の 1 行（【希望機能】…）にまとめる。受付関数（validate.ts）は変えないので、送信データの形は通常と同じ
+//   - 「ご要望」の入力上限は、先頭の 1 行の分だけ下げる（整形後も 3000 字以内）
+export default function WebConsultForm({ locale, variant = "default" }: { locale: "ja" | "en"; variant?: "default" | "company" }) {
   const t = webConsultCopy(locale);
   const f = getDictionary(locale as Locale).forms;
+  const company = variant === "company";
+  const cc = companyCopy(locale).form;
 
   const [step, setStep] = useState<Step>("edit");
   const [showErrors, setShowErrors] = useState(false);
@@ -56,13 +67,17 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
   const [trap, setTrap] = useState(""); // ハニーポット
+  const [companyFeatures, setCompanyFeatures] = useState<CompanyFeatureId[]>([]);
+  const toggleCompanyFeature = (id: CompanyFeatureId) => setCompanyFeatures((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const messageMax = company ? companyMessageInputMax() : webLimits.message;
 
   // 体験版・比較ページから来たときは ?template= で選んだ状態にする（許可した値だけ読む。静的書き出しのため表示後に読む）
+  // 企業・事業者向けではデザインを選ばない（template は "undecided" のまま）
   useEffect(() => {
     const q = readConsultQuery(window.location.search);
-    if (q.template) setTemplate(q.template);
+    if (q.template && !company) setTemplate(q.template);
     if (q.from) setFrom(q.from);
-  }, []);
+  }, [company]);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -76,6 +91,21 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
 
   const none = "—";
   function rows(): [string, string][] {
+    if (company) {
+      // 企業・事業者向け: 希望機能の行を出す（デザイン・変えたいところ・カスタマイズは聞いていないので出さない）
+      const names = companyFeatureIds.filter((id) => companyFeatures.includes(id)).map((id) => cc.features[id]);
+      return [
+        [cc.featuresRow, names.join(cc.featureSep) || none],
+        [cc.purpose, purpose.trim() || none],
+        [t.details.deadline, deadline ? t.details.deadlineOptions[deadline] : none],
+        [t.details.budget, budget ? t.details.budgetOptions[budget] : none],
+        [cc.message, message.trim() || none],
+        [f.name, name.trim()],
+        [t.contact.business, business.trim() || none],
+        [f.email, email.trim()],
+        [t.contact.phone, phone.trim() || none],
+      ];
+    }
     return [
       [t.template.heading, t.template.options[template]],
       [t.project.purpose, purpose.trim() || none],
@@ -93,6 +123,29 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
   }
 
   function payload() {
+    if (company) {
+      return {
+        kind: "contact",
+        locale,
+        pageLocale: locale,
+        topic: "web",
+        message: companyMessage(companyFeatures, message, locale),
+        contact: { name: name.trim(), email: email.trim() },
+        consent,
+        webConsult: {
+          template: "undecided" as WebConsultTemplate,
+          customItems: [] as WebCustomItem[],
+          business: business.trim(),
+          phone: phone.trim(),
+          purpose: purpose.trim(),
+          customization: "",
+          features: companyWebFeatures(companyFeatures),
+          deadline,
+          budget,
+          from: "web" as WebFrom,
+        },
+      };
+    }
     return {
       kind: "contact",
       locale,
@@ -177,7 +230,8 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
       <form onSubmit={goReview} noValidate className="relative grid gap-6">
         <HoneypotField value={trap} onChange={setTrap} label={f.honeypot} />
 
-        {/* 選んだデザイン（サムネイルと名前を上に出す） */}
+        {/* 選んだデザイン（サムネイルと名前を上に出す）。企業・事業者向けでは出さない */}
+        {!company && (
         <section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6" aria-labelledby="wc-template">
           <h2 id="wc-template" className="text-[15px] font-bold">
             {t.template.heading} <Opt t={f.optional} />
@@ -213,14 +267,42 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
             />
           </div>
         </section>
+        )}
 
-        {/* 料金の案内（旧プランの選択は 0013 で廃止。標準の制作は販売ページの申込フォームから） */}
-        <p className="rounded-control border border-line bg-paper p-3 text-[13px] leading-relaxed">{t.priceNote}</p>
+        {/* 料金の案内（旧プランの選択は 0013 で廃止。標準の制作は個人向けのページの申込フォームから） */}
+        {!company && <p className="rounded-control border border-line bg-paper p-3 text-[13px] leading-relaxed">{t.priceNote}</p>}
 
         {/* 制作の内容 */}
         <section className="grid min-w-0 gap-5 rounded-card border border-line bg-card p-5 sm:p-6">
           <h2 className="text-[15px] font-bold">{t.project.heading}</h2>
-          <TextField id="wc-purpose" label={t.project.purpose} value={purpose} onChange={setPurpose} labels={labels} placeholder={t.project.purposePlaceholder} maxLength={webLimits.purpose} />
+          {company && (
+            // 必要な機能のチップ（複数選択・もう一度押すと外れる。選択中は aria-pressed とネイビー・印で示す。金額は出さない）
+            <fieldset className="min-w-0" aria-describedby="wc-company-features-help">
+              <legend className="text-[14px] font-bold">
+                {cc.featuresLegend} <Opt t={f.optional} />
+              </legend>
+              <p id="wc-company-features-help" className="mt-1 text-[12px] leading-relaxed text-muted">
+                {cc.featuresHelp}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {companyFeatureIds.map((id) => (
+                  <Chip key={id} size="lg" pressed={companyFeatures.includes(id)} onClick={() => toggleCompanyFeature(id)}>
+                    {cc.features[id]}
+                  </Chip>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          <TextField
+            id="wc-purpose"
+            label={company ? cc.purpose : t.project.purpose}
+            value={purpose}
+            onChange={setPurpose}
+            labels={labels}
+            placeholder={company ? cc.purposePlaceholder : t.project.purposePlaceholder}
+            maxLength={webLimits.purpose}
+          />
+          {!company && (
           <CheckCards
             name="features"
             legend={t.project.features}
@@ -231,6 +313,8 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
             labels={labels}
             columns="grid-cols-2 sm:grid-cols-3"
           />
+          )}
+          {!company && (
           <CheckCards
             name="customItems"
             legend={t.project.customItems}
@@ -241,7 +325,9 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
             labels={labels}
             columns="grid-cols-2 sm:grid-cols-3"
           />
+          )}
           {/* 備考は書きやすさを優先: 書き方のヒント・例・残りの文字数を出す */}
+          {!company && (
           <div className="min-w-0">
             <label htmlFor="wc-custom" className="text-[14px] font-bold">
               {t.project.customization} <Opt t={f.optional} />
@@ -256,6 +342,7 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
               {customization.length} / {webLimits.customization}
             </p>
           </div>
+          )}
           {/* 納期・予算・そのほか（任意）。2026-12-05 運営者の指示で折りたたまずに出す */}
           <section aria-labelledby="wc-details-heading" className="rounded-control border border-line bg-paper p-4">
             <h3 id="wc-details-heading" className="mb-4 text-[14px] font-bold text-navy">{t.details.summary}</h3>
@@ -288,9 +375,23 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
               </div>
               <div className="min-w-0 sm:col-span-2">
                 <label htmlFor="wc-message" className="text-[14px] font-bold">
-                  {t.details.message} <Opt t={f.optional} />
+                  {company ? cc.message : t.details.message} <Opt t={f.optional} />
                 </label>
-                <textarea id="wc-message" rows={4} maxLength={webLimits.message} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.details.messagePlaceholder} className={`${inputClass} mt-2`} />
+                <textarea
+                  id="wc-message"
+                  rows={company ? 6 : 4}
+                  maxLength={messageMax}
+                  aria-describedby={company ? "wc-message-count" : undefined}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={company ? cc.messagePlaceholder : t.details.messagePlaceholder}
+                  className={`${inputClass} mt-2`}
+                />
+                {company && (
+                  <p id="wc-message-count" className="mt-1 text-right text-[12px] tabular-nums text-muted">
+                    {message.length} / {messageMax}
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -315,16 +416,19 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
           <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110">
             {t.review}
           </button>
-          <p className="text-[12px] leading-relaxed text-muted">{t.note}</p>
+          <p className="text-[12px] leading-relaxed text-muted">{company ? cc.note : t.note}</p>
         </div>
         {showErrors && hasErrors && (
           <p role="alert" className="rounded-control border border-navy bg-subtle p-3 text-[14px] font-bold">
             {f.fixErrors}
           </p>
         )}
-        <a href={withBasePath(localizedPath(locale, templateSalesPath))} className="text-[13px] text-navy underline">
-          {t.back}
-        </a>
+        {/* 戻り先: 通常の相談フォームは個人向けのページの 3つのデザインへ。企業・事業者向けはページに埋め込むので出さない */}
+        {!company && (
+          <a href={withBasePath(`${localizedPath(locale, webSalesPath)}#designs`)} className="text-[13px] text-navy underline">
+            {t.back}
+          </a>
+        )}
       </form>
     </>
   );

@@ -77,7 +77,15 @@ jobs:
             done
             grep -q '"demo":true' "out/template-demo/$t/mode.js" || { echo "demo mode missing: $t"; exit 1; }
           done
-          test -f out/ja/business/web/templates/index.html || { echo "missing template sales page"; exit 1; }
+          # 体験版の戻り先（個人向けのページ）と、ホームページ制作の入口・企業向け・資料（2026-12-10 の整理）
+          for f in ja/business/web ja/business/web/personal ja/business/web/company ja/business/web/company/guide en/business/web en/business/web/personal en/business/web/company; do
+            test -f "out/$f/index.html" || { echo "missing: out/$f/index.html"; exit 1; }
+          done
+          grep -q 'id="designs"' out/ja/business/web/personal/index.html || { echo "designs section missing on the personal page"; exit 1; }
+          # 旧ページは転送だけ（noindex）
+          for f in ja/business/web/templates ja/business/web/consult en/business/web/templates en/business/web/consult; do
+            grep -q 'http-equiv="refresh"' "out/$f/index.html" || { echo "redirect missing: $f"; exit 1; }
+          done
 
       # 本番ビルドに講師のデモデータ（架空の講師）・楽譜の表示確認用サンプルが入っていないことを確認する
       - name: No demo data in production build
