@@ -31,6 +31,9 @@ import type { BankAccount, NextAction, InquiryBox,
   PaymentRecord,
   PriceItem,
   Currency,
+  WebCampaignAdmin,
+  WebSlot,
+  WebSlotStatus,
 } from "./types";
 
 export type RepositoryKind = "demo" | "server";
@@ -106,6 +109,24 @@ export interface AdminRepository {
   recordBankRefund(paymentId: string, amount: number, requestId: string, note?: string): Promise<PaymentRecord>;
   /** 未払いの請求の取り消し */
   cancelPayment(paymentId: string, note?: string): Promise<PaymentRecord>;
+
+  // ホームページ制作のキャンペーン（docs/web-business/02 §2.9）。操作はすべてデータベースの関数が検証し、履歴を残す
+  /** キャンペーンの集計・枠の一覧・操作の履歴（表示のたびに期限切れの処理も行う） */
+  getWebCampaign(): Promise<WebCampaignAdmin>;
+  /** 受付の開始・停止 */
+  setWebCampaignStatus(status: "open" | "paused", note?: string): Promise<void>;
+  /** 段階の定員の変更（受付済み＋お手続き中より下げられない） */
+  setWebTierCapacity(tierId: string, capacity: number, note?: string): Promise<void>;
+  /** 通常価格の改定（新しい行を足す。割り当て済みの枠の価格は変わらない） */
+  setWebRegularPrice(priceJpy: number, note?: string): Promise<void>;
+  /** 案件の枠（無ければ null） */
+  getWebSlot(inquiryId: string): Promise<WebSlot | null>;
+  /** 仮受付の延長（1 回だけ） */
+  extendWebSlot(slotId: string, note?: string): Promise<void>;
+  /** 枠の状態の変更（辞退・キャンセル・完了）。辞退・キャンセルは理由が必須 */
+  setWebSlotStatus(slotId: string, status: Extract<WebSlotStatus, "withdrawn" | "cancelled" | "consumed">, note?: string): Promise<void>;
+  /** 範囲の確認済み（確定金額 = 枠の価格） */
+  confirmWebScope(slotId: string, note?: string): Promise<void>;
 
   listTeacherApplications(): Promise<TeacherApplication[]>;
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;

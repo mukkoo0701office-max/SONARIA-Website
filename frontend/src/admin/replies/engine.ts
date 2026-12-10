@@ -41,6 +41,8 @@ export const purposesByKind: Record<SubmissionKind, Purpose[]> = {
   teacher_application: ["received", "request_info", "approved", "rejected"],
   // 一般のお問い合わせ: 申し込みではないので、見積もり・支払い・予約の目的は出さない
   contact: ["first_reply", "follow_up"],
+  // ホームページ制作: 最初の連絡（ヒアリングの日程の相談）とフォローだけ。支払い・作業開始・納品の文面はまだ作っていない
+  web_order: ["first_reply", "follow_up"],
 };
 
 /** 運営者が画面で入力する値（金額・日時は自動で入れない）。
@@ -102,7 +104,7 @@ export const blocks: Block[] = [
   {
     key: "thanks_first",
     title: { ja: "お問い合わせのお礼", en: "Thank you" },
-    kinds: ALL_PAID,
+    kinds: [...ALL_PAID, "web_order"],
     purposes: ["first_reply"],
     order: 10,
     text: { ja: "このたびは STRAURA に{service_name}をいただき、ありがとうございます。", en: "Thank you for your {service_name} with STRAURA." },
@@ -409,7 +411,7 @@ export const blocks: Block[] = [
   {
     key: "follow_up",
     title: { ja: "返信の催促", en: "Follow-up" },
-    kinds: [...ALL_PAID, "contact"],
+    kinds: [...ALL_PAID, "contact", "web_order"],
     purposes: ["follow_up"],
     order: 20,
     text: { ja: "先日お送りしたメールについて、その後いかがでしょうか。ご不明な点があれば、お気軽にご質問ください。", en: "We wanted to follow up on our previous email. Please let us know if you have any questions." },

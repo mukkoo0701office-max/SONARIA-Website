@@ -7,11 +7,12 @@ import { getDictionary } from "@/data/dictionaries";
 type Locale = "ja" | "en";
 import { deliveryOptions, lessonPlans } from "@/data/orders/config";
 import { webConsultCopy } from "@/data/webConsult";
+import { webApplyCopy, yenJa } from "@/data/webSales";
 
 // 納期の時間（申込の納期 ID → 時間。返信の「ご入金の確認後 48 時間以内」に使う）
 const DELIVERY_HOURS: Record<string, string> = Object.fromEntries(deliveryOptions.map((o) => [o.id, String(o.hours)]));
 
-export type SubmissionKind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
+export type SubmissionKind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact" | "web_order";
 export type RawSubmission = { kind: SubmissionKind; locale: Locale; payload: Record<string, unknown>; estimate: number | null; receiptNo: string; receivedAt: string };
 
 export type Row = { label: string; value: string; empty?: boolean };
@@ -25,8 +26,8 @@ const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
 
 const L = {
-  ja: { request: "依頼の内容", customer: "お客さん", other: "その他の項目", none: "（未入力）", yes: "はい", no: "いいえ", name: "お名前", email: "メールアドレス", remarks: "備考", estimate: "画面に表示した概算（参考）", pages: (n: string) => `${n}ページ`, tracks: (n: number) => `${n}トラック`, minutes: (m: number) => `${m}分` },
-  en: { request: "Request", customer: "Customer", other: "Other fields", none: "(not entered)", yes: "Yes", no: "No", name: "Name", email: "Email", remarks: "Notes", estimate: "Estimate shown on screen (reference)", pages: (n: string) => `${n} pages`, tracks: (n: number) => `${n} ${n === 1 ? "track" : "tracks"}`, minutes: (m: number) => `${m} min` },
+  ja: { legacyPlan: "ご希望のプラン（廃止した旧プラン）", campaign: "申込時の段階・価格（画面に表示した値）", agreements: "利用規約・キャンセルの扱いへの同意", request: "依頼の内容", customer: "お客さん", other: "その他の項目", none: "（未入力）", yes: "はい", no: "いいえ", name: "お名前", email: "メールアドレス", remarks: "備考", estimate: "画面に表示した概算（参考）", pages: (n: string) => `${n}ページ`, tracks: (n: number) => `${n}トラック`, minutes: (m: number) => `${m}分` },
+  en: { legacyPlan: "Plan (retired)", campaign: "Tier and price shown when applying", agreements: "Agreed to terms and cancellation policy", request: "Request", customer: "Customer", other: "Other fields", none: "(not entered)", yes: "Yes", no: "No", name: "Name", email: "Email", remarks: "Notes", estimate: "Estimate shown on screen (reference)", pages: (n: string) => `${n} pages`, tracks: (n: number) => `${n} ${n === 1 ? "track" : "tracks"}`, minutes: (m: number) => `${m} min` },
 };
 
 function fmtDate(date: string, locale: Locale): string {
@@ -47,6 +48,7 @@ const KNOWN: Record<SubmissionKind, string[]> = {
   recording: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   teacher_application: ["kind", "locale", "public", "private", "agreements", "status"],
   contact: ["kind", "locale", "topic", "message", "contact", "consent", "webConsult"],
+  web_order: ["kind", "locale", "contact", "consent", "agreements", "campaign", "webOrder"],
 };
 
 function flattenUnknown(v: unknown, prefix: string, out: Row[]) {
@@ -118,8 +120,8 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
       const dl = s(wc.deadline) as keyof typeof w.details.deadlineOptions;
       const bg = s(wc.budget) as keyof typeof w.details.budgetOptions;
       row(w.template.heading, w.template.options[tpl] ?? s(wc.template));
-      const pl = s(wc.plan) as keyof typeof w.plan.options;
-      row(w.plan.heading, w.plan.options[pl] ?? "");
+      // 旧プラン（0013 で廃止）の値は、過去の案件だけにある。原文のまま出す
+      if (s(wc.plan)) row(l.legacyPlan, s(wc.plan));
       const ci = Array.isArray(wc.customItems) ? wc.customItems.map((x) => w.project.customItemOptions[s(x) as keyof typeof w.project.customItemOptions] ?? s(x)) : [];
       row(w.project.customItems, ci.join(locale === "ja" ? "、" : ", "));
       row(w.contact.business, s(wc.business));
@@ -138,6 +140,32 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
     email = s(c.email);
     facts.service_name = locale === "ja" ? "お問い合わせ" : "inquiry";
     facts.request_summary = ct.topic.options[topic] ?? facts.service_name;
+  } else if (raw.kind === "web_order") {
+    // ホームページ制作の申込（日本語だけのフォーム。表示名は申込フォームの文言から）
+    const a = webApplyCopy();
+    const wo = isObj(p.webOrder) ? p.webOrder : {};
+    const camp = isObj(p.campaign) ? p.campaign : {};
+    const ag = isObj(p.agreements) ? p.agreements : {};
+    const tpl = s(wo.template) as keyof typeof a.template.options;
+    const mat = s(wo.materials) as keyof typeof a.request.materialsOptions;
+    const lau = s(wo.launch) as keyof typeof a.request.launchOptions;
+    row(a.template.heading, a.template.options[tpl] ?? s(wo.template));
+    row(a.business.business, s(wo.business));
+    row(a.business.industry, s(wo.industry));
+    row(a.business.phone, s(wo.phone));
+    row(a.request.purpose, s(wo.purpose));
+    row(a.request.pages, s(wo.pages));
+    row(a.request.materials, a.request.materialsOptions[mat] ?? "");
+    row(a.request.launch, a.request.launchOptions[lau] ?? "");
+    row(a.request.message, s(wo.message));
+    const price = typeof camp.priceJpy === "number" ? camp.priceJpy : null;
+    row(l.campaign, [s(camp.tier), price != null ? yenJa(price) : ""].filter(Boolean).join(" "));
+    row(l.agreements, ag.terms === true && ag.cancellation === true ? l.yes : l.no);
+    const c = isObj(p.contact) ? p.contact : {};
+    name = s(c.name);
+    email = s(c.email);
+    facts.service_name = locale === "ja" ? "ホームページ制作のお申し込み" : "website production application";
+    facts.request_summary = s(wo.business) ? (locale === "ja" ? `ホームページ制作（${s(wo.business)}）` : `Website production (${s(wo.business)})`) : facts.service_name;
   } else if (raw.kind === "teacher_application") {
     const tr = d.teacherRegister;
     const pub = isObj(p.public) ? p.public : {};
@@ -222,7 +250,7 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
   facts.customer_name = name || undefined;
   const sections: Section[] = [
     { title: l.request, rows },
-    { title: l.customer, rows: [{ label: l.name, value: name || l.none, empty: !name }, { label: l.email, value: email || l.none, empty: !email }, ...(raw.kind === "teacher_application" || raw.kind === "contact" ? [] : [{ label: l.remarks, value: remarks || l.none, empty: !remarks }])] },
+    { title: l.customer, rows: [{ label: l.name, value: name || l.none, empty: !name }, { label: l.email, value: email || l.none, empty: !email }, ...(raw.kind === "teacher_application" || raw.kind === "contact" || raw.kind === "web_order" ? [] : [{ label: l.remarks, value: remarks || l.none, empty: !remarks }])] },
   ];
   if (other.length) sections.push({ title: l.other, rows: other });
   return { sections, facts };

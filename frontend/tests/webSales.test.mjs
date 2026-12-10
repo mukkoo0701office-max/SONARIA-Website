@@ -1,0 +1,190 @@
+// ホームページ制作の販売ページ・申込フォーム（docs/decisions/0013、docs/web-business/02・10）の保護テスト。
+// 受付状況は実数だけ・価格の写しはデータベースの初期値と同じ・申込は日本語だけ・カードのみ・旧プランを出さない、を固定する
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  applyHref,
+  readApplyQuery,
+  webApplyCopy,
+  webApplyPath,
+  webCommercePath,
+  webOrderFrom,
+  webOrderLaunch,
+  webOrderLimits,
+  webOrderMaterials,
+  webOrderTemplates,
+  webPriceTable,
+  webSalesCopy,
+  webSalesPath,
+  webTermsPath,
+} from "../src/data/webSales.ts";
+import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
+import { campaignEnded, campaignTotals, parseCampaignStatus } from "../src/lib/webCampaign.ts";
+import { describeSubmission } from "../src/admin/replies/describe.ts";
+import { purposesByKind } from "../src/admin/replies/engine.ts";
+
+const read = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
+const migration = read("../../supabase/migrations/20261210000026_web_campaign.sql");
+
+const payload = {
+  kind: "web_order",
+  locale: "ja",
+  pageLocale: "ja",
+  contact: { name: "山本 さくら", email: "sakura@example.com" },
+  consent: true,
+  agreements: { terms: true, cancellation: true },
+  campaign: { tier: "tier1", priceJpy: 6000 },
+  webOrder: { template: "natural", business: "さくらピアノ教室", industry: "ピアノ教室", phone: "090-1234-5678", purpose: "生徒募集", pages: "ホーム、料金", materials: "partial", launch: "within3m", message: "", from: "sales" },
+};
+
+test("画面の選択肢と受付関数の検証が同じ", () => {
+  assert.deepEqual([...webOrderTemplates], [...WEB_ORDER_TEMPLATES]);
+  assert.deepEqual([...webOrderMaterials], [...WEB_ORDER_MATERIALS]);
+  assert.deepEqual([...webOrderLaunch], [...WEB_ORDER_LAUNCH]);
+  assert.deepEqual([...webOrderFrom], [...WEB_ORDER_FROM]);
+  assert.deepEqual({ ...webOrderLimits }, { ...WEB_ORDER_LIMITS });
+});
+
+test("価格の写しは、マイグレーションの初期値（価格の正本）と同じ [確定 2026-12-10]", () => {
+  const rows = [...migration.matchAll(/\('(\w+)', 'start-2026', (\d+), '([^']+)', '[^']+', (\d+), (\d+|null)\)/g)].map((m) => ({
+    tier: m[1],
+    label: m[3],
+    priceJpy: Number(m[4]),
+    capacity: m[5] === "null" ? null : Number(m[5]),
+  }));
+  assert.deepEqual(rows, webPriceTable.map((r) => ({ ...r })));
+  assert.deepEqual(webPriceTable.map((r) => r.priceJpy), [6000, 12000, 19800]);
+  assert.deepEqual(webPriceTable.map((r) => r.capacity), [5, 5, null]);
+});
+
+test("受付は停止中で始まる（Stripe の本番化と利用規約の公開のあと、運営者が管理画面で始める）", () => {
+  assert.match(migration, /insert into public\.web_campaigns \(id, status, hold_days\) values \('start-2026', 'paused', 7\)/);
+});
+
+test("受付関数: 必須・同意・日本語だけ・金額や支払い方法を受け取らない", () => {
+  const ok = validateSubmission(payload);
+  assert.equal(ok.ok, true, JSON.stringify(ok));
+  assert.deepEqual(ok.campaign, { tier: "tier1", priceJpy: 6000 });
+  const bad = (p) => validateSubmission(p).ok;
+  assert.equal(bad({ ...payload, locale: "en" }), false);
+  assert.equal(bad({ ...payload, consent: false }), false);
+  assert.equal(bad({ ...payload, agreements: { terms: true } }), false);
+  assert.equal(bad({ ...payload, agreements: { cancellation: true } }), false);
+  assert.equal(bad({ ...payload, campaign: { tier: "tier1" } }), false);
+  assert.equal(bad({ ...payload, campaign: { tier: "<x>", priceJpy: 6000 } }), false);
+  assert.equal(bad({ ...payload, campaign: { tier: "tier1", priceJpy: 6000.5 } }), false);
+  assert.equal(bad({ ...payload, paymentMethod: "bank_transfer" }), false);
+  assert.equal(bad({ ...payload, estimateTotal: 1 }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, business: "" } }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, industry: "" } }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, template: "luxury" } }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, plan: "support" } }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, phone: "call me" } }), false);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, message: "あ".repeat(webOrderLimits.message + 1) } }), false);
+  assert.equal(bad({ ...payload, contact: { name: "", email: "sakura@example.com" } }), false);
+});
+
+test("受付状況の応答は形を検査し、違えば表示しない（null）", () => {
+  const sample = {
+    campaign: "start-2026",
+    status: "open",
+    hold_days: 7,
+    tiers: [
+      { id: "tier1", sort: 1, label_ja: "第1期", price_jpy: 6000, capacity: 5, confirmed: 3, pending: 1 },
+      { id: "tier2", sort: 2, label_ja: "第2期", price_jpy: 12000, capacity: 5, confirmed: 0, pending: 0 },
+      { id: "regular", sort: 3, label_ja: "通常価格", price_jpy: 19800, capacity: null, confirmed: 0, pending: 0 },
+    ],
+    current: { tier: "tier1", label_ja: "第1期", price_jpy: 6000 },
+  };
+  const s = parseCampaignStatus(sample);
+  assert.ok(s);
+  assert.deepEqual(campaignTotals(s), { confirmed: 3, pending: 1, capacity: 10 });
+  assert.equal(campaignEnded(s), false);
+  assert.equal(campaignEnded({ ...s, current: { tier: "regular", label: "通常価格", priceJpy: 19800 } }), true);
+  assert.equal(parseCampaignStatus(null), null);
+  assert.equal(parseCampaignStatus({ ...sample, status: "maybe" }), null);
+  assert.equal(parseCampaignStatus({ ...sample, tiers: [{ ...sample.tiers[0], confirmed: -1 }] }), null);
+  assert.equal(parseCampaignStatus({ ...sample, tiers: [{ ...sample.tiers[0], confirmed: "3" }] }), null);
+  assert.equal(parseCampaignStatus({ ...sample, current: { tier: "tier1" } }), null);
+});
+
+test("人数を画面に直書きしない（データベースの実数だけ）", () => {
+  const files = [
+    "../src/app/[locale]/business/web/page.tsx",
+    "../src/components/business/WebCampaign.tsx",
+    "../src/components/forms/WebOrderForm.tsx",
+    "../src/data/webSales.ts",
+  ];
+  for (const f of files) {
+    const src = read(f);
+    assert.ok(!/\d+\s*\/\s*\d+\s*名|残りわずか|残り\s*\d+\s*名|あと\s*\d+\s*名/.test(src), `${f} に人数の直書き・あおり文句がある`);
+  }
+  // 読み込めないときは数字を出さない文言がある
+  assert.match(webSalesCopy().status.error, /読み込めませんでした/);
+});
+
+test("文言: 確定した範囲だけを書き、未承認の数字・旧プラン・振込の案内を出さない", () => {
+  const all = JSON.stringify([webSalesCopy(), webApplyCopy()]);
+  assert.match(all, /修正 1 回/);
+  assert.match(all, /通話・ビデオ通話・対面のいずれか/);
+  // ページ数・写真の枚数・質問の期間は [提案]（docs/web-business/01 §1.2）のため書かない
+  assert.ok(!/5 ?ページまで|20 ?枚|14 ?日間/.test(all), "未承認の範囲の数字がある");
+  assert.ok(!/9,?800|テンプレート＋説明書|対面サポート付き/.test(all), "旧プランの文言がある");
+  assert.ok(!/振込先|口座/.test(all), "銀行振込の案内がある");
+  assert.match(all, /クレジットカードのみ/);
+  assert.ok(!/株式会社|合同会社|Inc\.|Ltd\.|LLC/.test(all));
+});
+
+test("文言: キャンセルの扱いは設計書の文言どおり・実績と感想は任意・お支払いはヒアリングのあと", () => {
+  const doc = read("../../docs/web-business/02-pricing-campaign.md");
+  const quoted = doc.match(/> (お支払いの前は、いつでも無料で取りやめられます。[^\n]+)/)?.[1];
+  assert.ok(quoted);
+  assert.equal(webApplyCopy().confirm.cancellation, quoted);
+  assert.match(webSalesCopy().status.optional, /任意/);
+  assert.match(webApplyCopy().confirm.optional, /価格や対応には影響しません/);
+  assert.equal(webApplyCopy().notice, "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。");
+});
+
+test("申込フォームは日本語だけ・販売ページは利用規約と特商法の表示へリンクする", () => {
+  const apply = read("../src/app/[locale]/business/web/apply/page.tsx");
+  assert.match(apply, /return \[\{ locale: "ja" \}\];/);
+  const page = read("../src/app/[locale]/business/web/page.tsx");
+  assert.match(page, /webTermsPath/);
+  assert.match(page, /webCommercePath/);
+  assert.equal(webTermsPath, "/legal/web/");
+  assert.equal(webCommercePath, "/legal/commerce/");
+  assert.equal(webSalesPath, "/business/web/");
+  assert.equal(webApplyPath, "/business/web/apply/");
+  const form = read("../src/components/forms/WebOrderForm.tsx");
+  assert.ok(!/bank|振込|PaymentFields|CardPayment/i.test(form), "申込フォームに振込・決済の入力がある");
+});
+
+test("URL の ?template= / ?from= は許可した値だけ読む", () => {
+  assert.deepEqual(readApplyQuery("?template=classic&from=demo"), { template: "classic", from: "demo" });
+  assert.deepEqual(readApplyQuery("?template=../../x&from=evil"), { template: null, from: null });
+  assert.equal(applyHref("/ja/business/web/apply/", "modern", "sales"), "/ja/business/web/apply/?template=modern&from=sales");
+  assert.equal(applyHref("/ja/business/web/apply/", "undecided"), "/ja/business/web/apply/");
+});
+
+test("管理画面: 申込の内容を整理して表示し、返信文は最初の連絡とフォローだけ", () => {
+  const raw = { kind: "web_order", locale: "ja", payload, estimate: null, receiptNo: "SN-261210-ABCDE", receivedAt: "2026-12-10T00:00:00Z" };
+  const { sections, facts } = describeSubmission(raw, "ja");
+  const rows = sections[0].rows.map((r) => `${r.label}=${r.value}`);
+  for (const want of ["デザイン=Natural", "事業者名・屋号=さくらピアノ教室", "業種=ピアノ教室", "写真や文章の用意=一部だけ用意できている", "公開の希望時期=3か月以内"]) {
+    assert.ok(rows.includes(want), `${want} / ${rows.join(" | ")}`);
+  }
+  assert.equal(sections.find((s) => s.title === "その他の項目"), undefined);
+  assert.equal(facts.customer_name, "山本 さくら");
+  assert.deepEqual(purposesByKind.web_order, ["first_reply", "follow_up"]);
+});
+
+test("データベース: カードのみ・価格の照合・定員のロックがマイグレーションにある", () => {
+  assert.match(migration, /raise exception 'card_only'/);
+  assert.match(migration, /raise exception 'web_price_mismatch'/);
+  assert.match(migration, /from public\.web_campaigns c where c\.id = private\.web_campaign_id\(\) for update/);
+  assert.match(migration, /'price_changed'/);
+  // 公開の関数は集計だけ（個人情報の列を返さない）
+  const status = migration.slice(migration.indexOf("create or replace function public.web_campaign_status()"), migration.indexOf("-- ── 期限切れ"));
+  assert.ok(!/email|contact_name|receipt_no/.test(status));
+});
