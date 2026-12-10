@@ -1,0 +1,91 @@
+# Web 制作マスター仕様書（雛形）
+# 使い方: お客さまごとに、お客さま専用のリポジトリの直下に site-spec.yaml として置く。
+# 書き方の決まりと、Claude が補ってよい範囲は 05-master-spec-guide.md を読む。
+# 秘密情報（パスワード・API キー・カード情報）は書かない。連絡先はお客さまが公開してよいものだけを書く。
+spec_version: 1
+status: draft            # draft（作成中）→ confirmed（お客さまと確認済み）→ approved（公開の承認済み）
+
+project:
+  receipt_no: ""          # STRAURA の受付番号（例 W-2026-0001）
+  campaign_tier: ""       # tier1 / tier2 / regular / custom
+  scope: standard         # standard（標準）/ custom（オーダーメイド）
+  extras: []              # 追加見積もりの項目（例: page-6, english）
+  due_date: ""            # 公開の目標日（YYYY-MM-DD）
+
+client:
+  business_name: ""       # 事業者名（サイトに載せる名前）
+  business_kind: ""       # 業種（音楽教室・サロンなど）
+  public_contact:         # サイトに載せてよい連絡先だけ
+    email: ""
+    phone: ""             # 載せない場合は空にする
+    address: ""           # 載せない場合は空。地域名までにする場合はそう書く
+  hours: ""               # 営業時間・受付時間
+
+site:
+  name: ""                # サイト名
+  domain: ""              # 例 example.jp（未取得なら空）
+  language: ja            # ja / en / ja+en（英語は追加見積もり）
+  purpose: ""             # サイトの目的（例: 体験レッスンの申込を増やす）
+  audience: ""            # 主な利用者（例: 小学生の保護者）
+  main_action: contact    # いちばん押してほしいボタン: contact / booking / line / discord / call
+
+design:
+  template: natural       # classic / modern / natural
+  palette: default        # デザインごとに用意した配色の名前
+  accent_color: ""        # 1 色だけ差し替える場合（#RRGGBB）
+  fonts: default          # 変更しない（追加見積もり）
+  logo: ""                # ロゴ画像のファイル名（assets/ に置く）。無ければ文字のロゴ
+  images:                 # 使う写真（assets/images/ に置く）。人物の顔は本人の承諾があるものだけ
+    - file: ""
+      use: ""             # hero / about / gallery など
+      alt: ""             # 代替テキスト（空なら Claude が案を書き、確認を受ける）
+
+pages:                    # 5 ページまで（6 ページ目からは追加見積もり）
+  - id: home
+    title: ""
+    sections:             # 部品の名前（04 §4.3 T3）と中身
+      - type: hero
+        heading: ""
+        lead: ""
+        button: ""
+  - id: contact
+    title: "お問い合わせ"
+    sections:
+      - type: contact-form
+
+content:                  # 掲載する文章（お客さまが用意したもの）。長文は content/ のファイルに分けてよい
+  provided_by_client: true
+  write_from_scratch: []  # 一から書くページ（標準は 1 ページまで）
+  prices: []              # 料金（必ずお客さまの確認を受ける）
+  faq: []
+
+contact_form:
+  method: formspree       # formspree / google-forms / worker-mail / mailto
+  to: ""                  # 受け取るメール（お客さまのもの）
+  fields: [name, email, message]
+
+features:                 # 予約など。標準外はここに書き、追加見積もりにする
+  booking: none           # none / external-link（外部の予約サービスへのリンク）/ custom（見積もり）
+  external_links: []      # SNS・予約サービス・LINE などの URL
+
+seo:
+  title: ""               # 空なら Claude が案を書き、確認を受ける
+  description: ""
+  search_console: client  # client（お客さまが登録）/ assist（一緒に登録）
+
+operation:
+  repository: ""          # お客さま専用リポジトリ（例 straura-web/xxxx。非公開）
+  hosting: cloudflare-pages
+  hosting_account: client # client（お客さまのアカウント）
+  updater: client         # 公開後の更新: client（お客さまが Claude で）/ straura（別料金の保守）
+  manual: standard        # 操作の手順書
+
+delivery:
+  revision_rounds: 1      # 標準は 1 回
+  acceptance:             # 納品の条件
+    - プレビューをお客さまが確認し、承認の返事をもらう
+    - 公開した URL で、スマホと PC の表示とフォームの送信を確認する
+    - 操作説明を行い、手順書を渡す
+  support_days: 14
+
+notes: ""                 # 追加の要望・ヒアリングのメモ（個人情報は書かない）
