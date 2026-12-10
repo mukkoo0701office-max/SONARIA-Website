@@ -238,15 +238,21 @@ def main() -> int:
         # 2026-12-11: 壊れた PDF（ページ構造・描画エラー・白紙・隅に小さい楽譜）を見つける
         try:
             st = structcheck.inspect(str(p))
+            if not st["ok"] and structcheck.pikepdf_pages(str(p)) != structcheck.poppler_pages(str(p)):
+                # ページの木構造だけが壊れたファイルは、Score migrate が作り直して受け入れる。作り直せるかをここでも試す
+                with tempfile.TemporaryDirectory() as tmpd:
+                    st["repairable"] = structcheck.repair(str(p), os.path.join(tmpd, "rebuilt.pdf"))
         except Exception as ex:  # 時間切れ・読み込みの失敗は「壊れ」として扱う
             st = {"ok": False, "problems": [f"検査できない（{type(ex).__name__}）"]}
         r["structure"] = st
-        if not st["ok"]:
+        if st.get("repairable"):
+            r["notes"].append("ページ構造が壊れているが、作り直せば受け入れられる（Score migrate が作り直す）: " + " / ".join(st["problems"]))
+        elif not st["ok"]:
             r["notes"].append("壊れた PDF（受け入れない）: " + " / ".join(st["problems"]))
         if r["color_flag"]:
             r["notes"].append(f"カラーのスキャン（受け入れない。ページ {col.get('color_pages')}）")
         preview(str(p), str(out_dir / "previews" / f"{digest[:12]}.jpg"))
-        problems = [r["pages_match"] is False, r["part_match"] is False, bool(r["tempo"].get("missing")), r["legibility_flag"], r["color_flag"], not r.get("structure", {}).get("ok", True), not r["queue"]]
+        problems = [r["pages_match"] is False, r["part_match"] is False, bool(r["tempo"].get("missing")), r["legibility_flag"], r["color_flag"], not (r.get("structure", {}).get("ok", True) or r.get("structure", {}).get("repairable")), not r["queue"]]
         r["verdict"] = "needs_review" if any(problems) else "checks_passed"
         done[p.name] = r
         print(p.name, r["verdict"], flush=True)

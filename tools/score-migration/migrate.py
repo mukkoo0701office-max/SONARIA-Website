@@ -22,7 +22,6 @@
 from __future__ import annotations
 
 import argparse
-import glob
 import hashlib
 import json
 import os
@@ -199,9 +198,11 @@ def main() -> int:
                 # 元の PDF が差し替えられた（承認ファイルの SHA-256 が前回と違う）ときは、処理済みでも作り直す
                 # 2026-12-10: カラーのスキャンを白黒に、傾いたスキャンを補正したものに差し替えるため
                 replaced = bool(prev.get("originalSha256")) and prev.get("originalSha256") != original_sha
-                # 2026-12-11: 元の PDF が同じでも作り直したいとき（公開中のファイルが処理の不具合で壊れたときなど）は
-                # 承認ファイルの asset に "rebuild": true を置く。作り直しが済んだらこの印は外してよい
-                replaced = replaced or (bool(asset.get("rebuild")) and bool(prev))
+                # 2026-12-11: 元の PDF が同じでも作り直したいとき（公開中のファイルが処理の不具合で壊れたときなど）は、
+                # 承認ファイルの asset に "rebuild": "<日付など>" を置く。カタログに同じ値（rebuildToken）が残るので、
+                # 値を変えたときに 1 回だけ作り直す（印を外し忘れても、毎回作り直したりカタログから外したりしない）
+                token = str(asset["rebuild"]) if asset.get("rebuild") else ""
+                replaced = replaced or (bool(token) and bool(prev) and prev.get("rebuildToken") != token)
                 if name in released and prev.get("remote") == remote and prev.get("sha256") and os.path.exists(jpg_abs) and not replaced:
                     # 処理済み
                     sha, size = prev["sha256"], prev["bytes"]
@@ -209,6 +210,8 @@ def main() -> int:
                 else:
                     if time.time() > deadline:
                         report["out_of_time"] += 1
+                        if prev:
+                            assets_out.append(prev)  # 公開中のファイルはそのまま残す
                         continue
                     raw = os.path.join(tmp, "raw.pdf")
                     if asset.get("intake_file"):
@@ -216,6 +219,8 @@ def main() -> int:
                         src = os.path.join(args.intake_dir, asset["intake_file"])
                         if not args.intake_dir or not os.path.exists(src):
                             report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": "intake", "reason": "受け入れ用のファイルが無い"})
+                            if prev:
+                                assets_out.append(prev)  # 公開中のファイルはそのまま残す
                             continue
                         with open(src, "rb") as fi, open(raw, "wb") as fo:
                             fo.write(fi.read())
@@ -241,6 +246,8 @@ def main() -> int:
                         source = f"old_site (HTTP {status})"
                     if sha256_of(raw) != original_sha:
                         report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": "SHA-256 が検査時と違う"})
+                        if prev:
+                            assets_out.append(prev)  # 公開中のファイルはそのまま残す
                         continue
                     if source == "intake":
                         # 2026-12-10 運営者の指示: カラーの楽譜は受け入れない（白黒・グレーのスキャンだけを登録する）
@@ -248,6 +255,8 @@ def main() -> int:
                         if col.get("color"):
                             report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": f"カラーのスキャン（受け入れない）: {asset['intake_file']} のページ {col['color_pages']}"})
                             report["color_rejected"] = report.get("color_rejected", 0) + 1
+                            if prev:
+                                assets_out.append(prev)  # 公開中のファイルはそのまま残す
                             continue
                     try:
                         if source == "intake":
@@ -270,6 +279,8 @@ def main() -> int:
                     except Exception as ex:  # BrokenPdf のほか、検査の時間切れ・読み込みの失敗も 1 ファイルの失敗として扱う
                         report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": f"{type(ex).__name__}: {ex}"})
                         report["broken_rejected"] = report.get("broken_rejected", 0) + 1
+                        if prev:
+                            assets_out.append(prev)  # 公開中のファイルはそのまま残す
                         continue
                     if replaced or not os.path.exists(jpg_abs):
                         make_preview(stamped, jpg_abs)
@@ -307,6 +318,8 @@ def main() -> int:
                 }
                 if asset.get("label"):
                     out["label"] = asset["label"]
+                if token:
+                    out["rebuildToken"] = token
                 assets_out.append(out)
             if assets_out:
                 editions_out.append({k: v for k, v in ed.items() if k != "assets"} | {"assets": assets_out})
