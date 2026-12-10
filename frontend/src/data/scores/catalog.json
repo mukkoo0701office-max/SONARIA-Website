@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T11:37:11+00:00",
+ "generatedAt": "2026-12-10T11:51:16+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -42715,34 +42715,34 @@
       {
        "id": "violin1",
        "part": "violin1",
-       "file": "/scores/bach-brandenburg-concerto-3/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1-I.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1-I.pdf",
-       "filename": "Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1-I.pdf",
+       "file": "/scores/bach-brandenburg-concerto-3/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1.pdf",
+       "filename": "Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin1.pdf",
        "preview": {
         "file": "/scores/bach-brandenburg-concerto-3/violin1-p1.jpg",
         "width": 600,
         "height": 850
        },
-       "sha256": "2091a498716509de95072b71c5623c824deb9207ef68e44dff441cd8868395fd",
+       "sha256": "208c2a91c93f64c68fabcdb06a650fe01b6128e53348e6a38f76613947a3f8f2",
        "originalSha256": "ff4066a1b81737e2918b6e4c4ba1e94e3c853f5dd4598e074ce4658a26ccc419",
        "pages": 8,
-       "bytes": 182132
+       "bytes": 182126
       },
       {
        "id": "violin2",
        "part": "violin2",
-       "file": "/scores/bach-brandenburg-concerto-3/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2-II.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2-II.pdf",
-       "filename": "Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2-II.pdf",
+       "file": "/scores/bach-brandenburg-concerto-3/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2.pdf",
+       "filename": "Bach_Brandenburg-Concerto-No3-BWV-1048-BWV1048_Violin2.pdf",
        "preview": {
         "file": "/scores/bach-brandenburg-concerto-3/violin2-p1.jpg",
         "width": 600,
         "height": 850
        },
-       "sha256": "23e585f4aa775871174e415be395ee013b7459f4f128c77849ded8fdb79c02cc",
+       "sha256": "47b3efe009ac9bc7cf37883b6f48ab019779861a8bff674d1a4c3959b097332b",
        "originalSha256": "2be6ad799ce2098fd766345430b0c0bc75c2c3b40a2b71ff23fe6b558299eae9",
        "pages": 8,
-       "bytes": 156984
+       "bytes": 156977
       },
       {
        "id": "violin3",
