@@ -74,7 +74,7 @@ seo:
   search_console: client  # client（お客さまが登録）/ assist（一緒に登録）
 
 operation:
-  repository: ""          # お客さま専用リポジトリ（例 straura-web/xxxx。非公開）
+  repository: ""          # お客さま自身の GitHub アカウントのリポジトリ（例 client-account/website。非公開）。STRAURA は共同編集者
   hosting: cloudflare-pages
   hosting_account: client # client（お客さまのアカウント）
   updater: client         # 公開後の更新: client（お客さまが Claude で）/ straura（別料金の保守）
@@ -82,10 +82,11 @@ operation:
 
 delivery:
   revision_rounds: 1      # 標準は 1 回
+  advice_session: video   # アドバイス 1 回: call（通話）/ video（ビデオ通話）/ in-person（対面）
   acceptance:             # 納品の条件
     - プレビューをお客さまが確認し、承認の返事をもらう
     - 公開した URL で、スマホと PC の表示とフォームの送信を確認する
-    - 操作説明を行い、手順書を渡す
+    - アドバイス（通話・ビデオ通話・対面のいずれか 1 回）で操作を説明し、手順書を渡す
   support_days: 14
 
 notes: ""                 # 追加の要望・ヒアリングのメモ（個人情報は書かない）
