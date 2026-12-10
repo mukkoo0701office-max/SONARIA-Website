@@ -169,3 +169,52 @@ test("差し替えの色が明るすぎると失敗する", () => {
   assert.equal(res.ok, false);
   assert.match(res.text, /明るすぎます/);
 });
+
+// ---------- 検品の指摘（2026-12-10）への対応 ----------
+test("秘密情報があると npm run build も失敗し、公開物（dist）を残さない", () => {
+  const fake = "sk_" + "live_" + "0".repeat(24);
+  const root = makeKit((s) => replaceOnce(s, 'footerNote: "はじめての楽器でも大丈夫。', `footerNote: "${fake} はじめての楽器でも大丈夫。`));
+  const out = path.join(root, "dist");
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, "index.html"), "前の組み立て結果");
+  const res = buildSite({ root, out });
+  assert.equal(res.ok, false);
+  assert.ok(res.issues.some((x) => /Stripe の秘密キー/.test(x.message)));
+  assert.ok(!fs.existsSync(out), "dist が残っている");
+  assert.equal(runCheck({ root }).ok, false);
+});
+
+test("AI の答えをそのまま貼った（``` や説明の文）: 消す箇所を案内する", () => {
+  for (const wrap of [(s) => "以下が全文です。\n\n```js\n" + s + "\n```\n", (s) => "```javascript\n" + s, (s) => s + "\n```\n変更点: 料金を直しました。\n"]) {
+    const res = runCheck({ root: makeKit(wrap) });
+    assert.equal(res.ok, false);
+    assert.match(res.text, /AI の答えをそのまま貼ったとき/);
+    assert.match(res.text, /``` の行/);
+  }
+  assert.match(runCheck({ root: makeKit((s) => "以下が全文です。\n" + s) }).text, /「export default \{」より前に、説明の文/);
+});
+
+test("__proto__ などの項目名は読み取りの段階でエラーにする", () => {
+  for (const key of ["__proto__", "constructor", "prototype"]) {
+    assert.throws(() => parseContent(`export default { site: { ${key}: { name: "x" } } };`), (e) => e instanceof ContentSyntaxError && /項目の名前に使えません/.test(e.message));
+  }
+  assert.throws(() => parseContent('export default { "__proto__": {} };'), ContentSyntaxError);
+});
+
+test("実在しない日付（2027-02-30）は通さない", () => {
+  const res = runCheck({ root: makeKit((s) => replaceOnce(s, 'date: "2027-01-10", title: "春', 'date: "2027-02-30", title: "春')) });
+  assert.equal(res.ok, false);
+  assert.match(res.text, /日付の形が正しくありません（"2027-02-30"）/);
+  assert.equal(runCheck({ root: makeKit((s) => replaceOnce(s, 'date: "2027-01-10", title: "春', 'date: "2028-02-29", title: "春')) }).ok, true, "うるう日は通す");
+});
+
+test("書き出す base.css に体験版の部品と STRAURA の説明を入れない（複製の原本はそのまま）", () => {
+  const root = makeKit();
+  const out = path.join(root, "dist");
+  assert.equal(buildSite({ root, out }).ok, true);
+  const css = fs.readFileSync(path.join(out, "assets/base.css"), "utf8");
+  assert.ok(!/demo-|STRAURA|#182B45/.test(css));
+  assert.match(css, /\.layout-classic/);
+  assert.match(css, /\.layout-natural/);
+  assert.match(fs.readFileSync(path.join(kit, "build/themes/base.css"), "utf8"), /demo-banner/);
+});

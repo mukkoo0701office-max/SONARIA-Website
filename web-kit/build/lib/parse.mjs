@@ -128,6 +128,8 @@ export function parseContent(src) {
       if (i >= src.length) fail("{ が閉じられていません。", open, "対応する } を書いてください。");
       const keyPos = i;
       const key = readKey();
+      // 特別な意味を持つ名前は、データの形を壊すおそれがあるため受け付けない
+      if (key === "__proto__" || key === "constructor" || key === "prototype") fail(`「${key}」は項目の名前に使えません。`, keyPos, "この項目を消してください。");
       if (Object.prototype.hasOwnProperty.call(obj, key)) fail(`「${key}」が同じまとまりの中に2回書かれています。`, keyPos, "どちらか一方を消してください。");
       skip();
       if (src[i] !== ":") fail(`「${key}」のあとに : がありません。`, i, fullwidthHint(src[i]) || `${key}: "値" のように、名前と値のあいだに半角の : を書きます。`);
@@ -156,8 +158,15 @@ export function parseContent(src) {
     }
   }
 
+  // AI の答えをそのまま貼ると、最初と最後に ``` の行や「以下が全文です」などの説明の文が入りやすい
+  const AI_HINT = "AI の答えをそのまま貼ったときによく起きます。最初と最後にある ``` の行や、「以下が全文です」などの説明の文を消し、「export default {」から最後の「};」までだけを残してください。";
+  const fence = src.search(/^[ \t]*```/m);
   skip();
-  if (!src.startsWith("export default", i)) fail("content.js は「export default {」で始めてください（コメントは前に書いてかまいません）。", i);
+  if (!src.startsWith("export default", i)) {
+    if (fence >= 0 && fence <= i) fail("content.js の先頭に ``` の行があります。", fence, AI_HINT);
+    if (src.indexOf("export default", i) > 0) fail("「export default {」より前に、説明の文などが入っています。", i, AI_HINT);
+    fail("content.js は「export default {」で始めてください（コメントは前に書いてかまいません）。", i, AI_HINT);
+  }
   i += "export default".length;
   skip();
   if (src[i] !== "{") fail("「export default」のあとは { で始めてください。", i);
@@ -166,7 +175,7 @@ export function parseContent(src) {
   skip();
   if (src[i] === ";") i++;
   skip();
-  if (i < src.length) fail("最後の } のあとに、余分な文字があります。", i, "content.js の最後は }; で終わらせ、そのあとには何も書かないでください。");
+  if (i < src.length) fail(src.startsWith("```", i) ? "最後の }; のあとに ``` の行があります。" : "最後の } のあとに、余分な文字があります。", i, `content.js の最後は }; で終わらせ、そのあとには何も書かないでください。${AI_HINT}`);
   return { value, locs };
 }
 

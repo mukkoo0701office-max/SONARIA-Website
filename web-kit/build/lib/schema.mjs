@@ -153,7 +153,7 @@ export function validateContent(content, { root }) {
         if (typeof v !== "string" || !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(v)) err(p, `${label}のメールアドレスの形が正しくありません（${typeName(v)}）。`, "例: \"info@example.jp\"。全角の文字や空白が入っていないか確認してください。");
         return;
       case "date":
-        if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) err(p, `${label}の日付の形が正しくありません（${typeName(v)}）。`, "年-月-日 を半角で、\"2027-03-20\" のように書いてください。");
+        if (typeof v !== "string" || !realDate(v)) err(p, `${label}の日付の形が正しくありません（${typeName(v)}）。`, "年-月-日 を半角で、\"2027-03-20\" のように書いてください。その月にある日付か（2月30日などになっていないか）も確認してください。");
         return;
       case "color":
         if (typeof v !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(v)) err(p, `${label}の色の形が正しくありません（${typeName(v)}）。`, "# と 6 けたの英数字で、\"#7D6330\" のように書いてください。");
@@ -266,6 +266,14 @@ export function validateContent(content, { root }) {
   if (empty(site.siteUrl)) warn("site.siteUrl", "サイトの URL（siteUrl）が空です。sitemap.xml を作らず、SNS で共有したときの写真（og:image）も出ません。", "公開する URL が決まったら siteUrl: \"https://example.jp/\" のように書いてください。");
   else if (typeof site.siteUrl === "string" && /pages\.dev/.test(site.siteUrl)) warn("site.siteUrl", "siteUrl が Cloudflare の仮の URL（pages.dev）になっています。", "独自ドメインを使うときは、そのドメインの URL に書き換えてください。");
   return issues;
+}
+
+// 実在する日付か（"2027-02-30" のような日付は、組み立て直すと別の日になるので通さない）
+function realDate(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
 }
 
 // デザインの theme.css から、背景（--bg）と薄い面（--surface-alt）の色を読む
