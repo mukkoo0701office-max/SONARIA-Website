@@ -10,6 +10,7 @@ on:
       - "tools/score-migration/approvals.json"
       - "tools/score-acquisition/intake_approvals.json"
       - "tools/score-migration/migrate.py"
+      - "tools/score-migration/naming.py"
       - ".github/workflows/score-migrate.yml"
   workflow_dispatch:
 
