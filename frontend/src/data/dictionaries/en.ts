@@ -146,9 +146,6 @@ export const en: Dictionary = {
   homeIntro: {
     title: "Classical scores and music teachers, all in one place.",
     lead: (n) => `A music site built first and foremost for string players: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities, plus lessons and recording or performance requests.`,
-    jumpScores: "Find scores",
-    jumpTeachers: "Find a teacher",
-    jumpLessons: "Take lessons",
   },
   homeTeacherSearch: {
     heading: "Find teachers",

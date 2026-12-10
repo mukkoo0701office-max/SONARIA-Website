@@ -74,7 +74,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={ld} />
       <Container width="wide" className="pt-6 lg:pt-10">
-        <HomeIntro locale={locale} scoreCount={workSummaries.length} scoresAnchor="#score-search" teachersAnchor="#teacher-search" />
+        <HomeIntro locale={locale} scoreCount={workSummaries.length} />
       </Container>
 
       <Container width="wide" className="mt-6 lg:mt-8">

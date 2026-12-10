@@ -146,9 +146,6 @@ export const es: Dictionary = {
   homeIntro: {
     title: "Partituras clásicas y profesores de música, en un solo lugar.",
     lead: (n) => `Un sitio de música pensado sobre todo para intérpretes de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música, además de clases, grabaciones y actuaciones por encargo.`,
-    jumpScores: "Buscar partituras",
-    jumpTeachers: "Buscar profesor",
-    jumpLessons: "Tomar clases",
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",

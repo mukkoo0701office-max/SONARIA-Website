@@ -129,9 +129,6 @@ export type Dictionary = {
   homeIntro: {
     title: string;
     lead: (scoreCount: number) => string;
-    jumpScores: string;
-    jumpTeachers: string;
-    jumpLessons: string;
   };
   homeTeacherSearch: {
     heading: string;
