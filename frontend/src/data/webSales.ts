@@ -99,7 +99,8 @@ const statusJa: CampaignStatusCopy = {
 // ── 販売ページ ──
 export type WebSalesCopy = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; lead: string; apply: string; pausedNote: string };
+  /** titleParts は見出しの改行できる切れ目（スマホで単語の途中で切れないように。つなげると title と同じ） */
+  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; apply: string; pausedNote: string };
   status: CampaignStatusCopy;
   includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
   /** 公開後の更新のしかた（AI対応の中身）。AI が自動で直す・GitHub に直接書き込む、とは書かない（tests/webSales.test.mjs） */
@@ -124,6 +125,7 @@ const salesJa: WebSalesCopy = {
   hero: {
     eyebrow: "STRAURA ホームページ制作",
     title: "AI対応ホームページ制作パッケージ",
+    titleParts: ["AI対応", "ホームページ制作", "パッケージ"],
     lead: "3つのデザインから選んで、制作と公開の支援まで。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直して育てていけるホームページです。",
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
@@ -146,11 +148,13 @@ const salesJa: WebSalesCopy = {
   update: {
     heading: "公開後の更新のしかた",
     lead: "無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する運用です。GitHub と Cloudflare の無料プランで公開・更新でき、月額のサーバー代は通常かかりません（独自ドメインの費用は別です）。",
+    // 手順はお渡しする手順書（web-kit/guide/update.html の「流れ」）と同じ順番にする
     steps: [
       "お渡しする指示書と、文章や料金をまとめたファイル（content.js）を、無料の ChatGPT や Claude に貼り付けて、変えたいところを伝えます。",
       "変更したあとのファイルの全文を、AI に出してもらいます。",
+      "AI の答えを確かめます。頼んだところだけが変わっているかを見ます。",
       "GitHub の画面で同じファイルを開き、全文を貼り替えて保存します。",
-      "数分で、公開中のホームページに反映されます。",
+      "保存すると自動の検査が走り、通れば数分ほどで公開中のホームページに反映されます。誤りが見つかったときは公開されず、前の表示のままです。",
     ],
     recovery: "表示が崩れたときは、前の版に戻せます。戻し方は手順書に入っています。",
     caution: [
@@ -222,7 +226,7 @@ const salesJa: WebSalesCopy = {
     items: [
       { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
       { q: "公開したあと、自分で更新できますか。", a: "文章・料金・写真を 1 つのファイルで直せる作りにして、更新の手順書をお渡しします。AI に頼んで更新する方法もご説明します。" },
-      { q: "無料の AI で足りますか。", a: "文章・料金・写真の書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
+      { q: "無料の AI で足りますか。", a: "文章・料金・お知らせの書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。写真の差し替えは、写真をご自身で GitHub に入れてから、AI にファイル名を伝えます。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
       { q: "AI の有料プランは必要ですか。", a: "前提にしていません。有料プランを使うかどうかは、お客様がお決めください。使う場合の利用料はお客様のご負担です。" },
       { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "アカウントの作成から一緒に行います。更新で使うのは、GitHub の画面でファイルを開いて貼り替え、保存する操作です。ホームページのデータはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
       { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額のお支払いはありません。GitHub と Cloudflare の無料プランで公開・更新でき、サーバー代は通常かかりません。独自ドメインの更新費用は別にかかります。" },
@@ -269,7 +273,7 @@ const salesEn: WebSalesEnNotice = {
     title: "AI-ready website package (Japanese only)",
     description: "STRAURA builds websites from three designs and helps you publish them. Applications are accepted in Japanese only.",
   },
-  title: "Website production",
+  title: "AI-ready website package",
   lead: "We build your website from one of three designs and help you publish it and start using it.",
   body: [
     "Applications, the initial consultation and support are available in Japanese only.",

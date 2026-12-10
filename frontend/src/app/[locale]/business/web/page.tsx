@@ -47,8 +47,13 @@ export default async function Page({ params }: Props) {
       {/* 1 最初の画面: いまの価格と申込ボタン（スマホでも最初の画面に入る） */}
       <section aria-labelledby="ws-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
+        {/* 語の切れ目（titleParts）でだけ改行する。390px で「ホームペー／ジ」のように切れないように */}
         <h1 id="ws-title" className="mt-2 text-balance font-brand text-[30px] leading-tight text-navy sm:text-[40px]">
-          {t.hero.title}
+          {t.hero.titleParts.map((part) => (
+            <span key={part} className="inline-block">
+              {part}
+            </span>
+          ))}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
         <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />

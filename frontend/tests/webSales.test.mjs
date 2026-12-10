@@ -221,6 +221,16 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   const t = webSalesCopy();
   const all = JSON.stringify([t, webApplyCopy(), webSalesEnNotice()]);
   assert.match(t.hero.title, /AI対応ホームページ制作パッケージ/);
+  assert.equal(t.hero.titleParts.join(""), t.hero.title, "見出しの切れ目をつなげると題名と同じ");
+  assert.equal(webSalesEnNotice().title, "AI-ready website package");
+  assert.match(webSalesEnNotice().meta.title, new RegExp(`^${webSalesEnNotice().title}`));
+  // 手順書と同じ流れ: AI の答えを確かめる段がある。検査に通らなければ公開されないことを書く
+  assert.match(t.update.steps.join(""), /AI の答えを確かめます/);
+  assert.match(t.update.steps.at(-1), /検査/);
+  assert.match(t.update.steps.at(-1), /公開されず、前の表示のまま/);
+  // AI は写真を GitHub に入れられない（手順書「写真を入れる・差し替える」）
+  const freeAi = t.faq.items.find((f) => /無料の AI で足りますか/.test(f.q));
+  assert.ok(freeAi && /写真をご自身で GitHub に入れてから/.test(freeAi.a));
   assert.match(t.update.lead, /変更案を作ってもらい、ご自身が GitHub の画面で反映する運用/);
   assert.match(t.update.recovery, /前の版に戻せます/);
   assert.match(t.update.caution.join(""), /自動で書き換えるわけではありません/);
