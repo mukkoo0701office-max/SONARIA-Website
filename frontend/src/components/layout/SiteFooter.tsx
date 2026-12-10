@@ -73,6 +73,11 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
                 {dict.pages.scoreTerms}
               </Link>
             </li>
+            <li>
+              <Link href={localizedPath(locale, pagePaths.webTerms)} className="text-ink hover:underline">
+                {dict.pages.webTerms}
+              </Link>
+            </li>
           </ul>
         </nav>
 

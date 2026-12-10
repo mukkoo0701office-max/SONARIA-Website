@@ -36,6 +36,7 @@ export const fr: Dictionary = {
     privacy: "Politique de confidentialité",
     commerce: "Mentions (loi japonaise sur le commerce)",
     scoreTerms: "Conditions d'utilisation des partitions",
+    webTerms: "Conditions de création de site web",
   },
   header: {
     mainNavLabel: "Menu principal",
@@ -106,6 +107,7 @@ export const fr: Dictionary = {
       privacy: { title: "Politique de confidentialité", catchCopy: "", cta: "En savoir plus" },
       commerce: { title: "Mentions (loi japonaise sur le commerce)", catchCopy: "", cta: "En savoir plus" },
       scoreTerms: { title: "Conditions d'utilisation des partitions", catchCopy: "", cta: "En savoir plus" },
+      webTerms: { title: "Conditions de création de site web", catchCopy: "", cta: "En savoir plus" },
     },
   },
   homeScoreSearch: {
@@ -633,22 +635,40 @@ export const fr: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Mentions prévues par la loi japonaise sur certaines transactions commerciales",
-      lead: "Informations exigées par la loi japonaise concernant les services payants de STRAURA (cours, doigtés et coups d’archet, enregistrement, prestations).",
+      lead: "Informations exigées par la loi japonaise concernant les services payants de STRAURA (cours, doigtés et coups d’archet, enregistrement, prestations, création de site web).",
       sections: [
         { heading: "Vendeur", items: ["STRAURA"] },
         { heading: "Responsable, adresse et numéro de téléphone", items: ["Nous les communiquons sans délai sur demande. Contactez-nous via la page de contact."] },
         { heading: "Contact", items: ["Utilisez la page de contact. Nous répondons par e-mail."] },
-        { heading: "Prix", items: ["Indiqués sur chaque page de service et dans le formulaire de demande (taxes comprises). Les clients au Japon paient en JPY ; les clients hors du Japon paient en USD.", "Pour les prestations, nous fixons le prix après étude de votre demande, par un devis. Les tarifs et modes de paiement des cours sont indiqués individuellement après l’inscription."] },
-        { heading: "Frais supplémentaires", items: ["Les frais de virement bancaire sont à la charge du client. Les frais de connexion Internet et de communication sont à la charge du client."] },
-        { heading: "Modes de paiement", items: ["Carte bancaire (paiement traité par Stripe)", "Virement bancaire (clients au Japon uniquement)"] },
-        { heading: "Moment du paiement", items: ["Le paiement intégral est demandé avant le travail ou la prestation (paiement anticipé). Veuillez payer avant la date limite indiquée dans l’avis de paiement envoyé une fois le prix fixé."] },
-        { heading: "Délai de fourniture", items: ["Nous commençons après confirmation de votre paiement et livrons à la date indiquée. Les fichiers sont envoyés par e-mail ou par un service de transfert de fichiers. Les prestations ont lieu à la date et à l’heure réservées."] },
+        { heading: "Prix", items: ["Indiqués sur chaque page de service et dans le formulaire de demande (taxes comprises). Les clients au Japon paient en JPY ; les clients hors du Japon paient en USD.", "Pour les prestations, nous fixons le prix après étude de votre demande, par un devis. Les tarifs et modes de paiement des cours sont indiqués individuellement après l’inscription.", "Les prix de la création de site web figurent sur la page d’inscription (taxes comprises, JPY). Les prix de lancement s’appliquent dans l’ordre des paiements effectués."] },
+        { heading: "Frais supplémentaires", items: ["Les frais de virement bancaire sont à la charge du client. Les frais de connexion Internet et de communication sont à la charge du client.", "Pour la création de site web, les frais d’enregistrement et de renouvellement du domaine et ceux des services externes payants sont à la charge du client."] },
+        { heading: "Modes de paiement", items: ["Carte bancaire (paiement traité par Stripe)", "Virement bancaire (clients au Japon uniquement)", "La création de site web se paie uniquement par carte bancaire."] },
+        { heading: "Moment du paiement", items: ["Le paiement intégral est demandé avant le travail ou la prestation (paiement anticipé). Veuillez payer avant la date limite indiquée dans l’avis de paiement envoyé une fois le prix fixé.", "Pour la création de site web, le paiement est dû dans les 7 jours suivant l’inscription (réservation provisoire)."] },
+        { heading: "Délai de fourniture", items: ["Nous commençons après confirmation de votre paiement et livrons à la date indiquée. Les fichiers sont envoyés par e-mail ou par un service de transfert de fichiers. Les prestations ont lieu à la date et à l’heure réservées.", "Pour la création de site web, nous commençons après confirmation du paiement et de vos comptes, et livrons en publiant le site sur votre propre compte à la date convenue."] },
         { heading: "Annulation et remboursement (doigtés et coups d’archet, enregistrement)", items: ["En cas d’annulation avant le début du travail, nous remboursons l’intégralité du montant payé.", "Une fois le travail commencé, l’annulation et le remboursement ne sont pas possibles.", "Nous corrigeons gratuitement toute erreur de notre part."] },
         { heading: "Annulation et remboursement (cours)", items: ["Si vous prévenez au plus tard la veille du cours, l’annulation est gratuite (tout montant payé est intégralement remboursé) ou le cours peut être reporté.", "Une annulation le jour du cours est facturée la moitié du tarif."] },
         { heading: "Annulation et remboursement (prestations)", items: ["Nous les indiquons individuellement lors du devis."] },
+        { heading: "Annulation et remboursement (création de site web)", items: ["Avant le paiement, vous pouvez annuler gratuitement à tout moment.", "Après le paiement, nous remboursons l’intégralité si vous annulez avant le début de la création. Après le début de la création (spécification finalisée et notification par e-mail), aucun remboursement n’est possible.", "Voir les conditions de création de site web pour plus de détails."] },
         { heading: "Conditions techniques", items: ["Les livrables sont des fichiers PDF (partitions) ou WAV (audio). Assurez-vous de pouvoir les ouvrir ou les lire."] },
       ],
-      footnote: "Établie le 29 novembre 2026. Modifiée le 8 décembre 2026 (ajout de l’annulation et du remboursement des cours). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+      footnote: "Établie le 29 novembre 2026. Modifiée le 10 décembre 2026 (ajout de la création de site web). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+    },
+    // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
+    webTerms: {
+      title: "Conditions de création de site web (en japonais uniquement)",
+      lead: "Le service de création de site web de STRAURA est proposé en japonais aux clients au Japon uniquement. Les conditions ci-dessous sont rédigées en japonais.",
+      sections: [
+        { heading: "1. サービスの内容", items: ["本サービスは、STRAURA のテンプレートをもとにしたホームページの制作と、公開までの初期サポートです。制作とサポートは、代表・向山有輝が担当します。", "標準の範囲は、申込ページに示すページ数・内容に加えて、修正 1 回、通話・ビデオ通話・対面のいずれかでのアドバイス 1 回、納品後 14 日間のメールでのご質問への回答です。", "標準の範囲を超えるご依頼は、事前にお見積もりをお伝えし、ご承諾をいただいてから行います。", "納品後の更新・保守、独自の機能の開発は、本サービスに含みません。"] },
+        { heading: "2. 料金とお支払い", items: ["料金は、申込ページに表示した金額（税込み）です。先着の価格は、お支払いが完了した順に適用します。", "お支払いはクレジットカード（Stripe による決済）のみです。お申し込み（仮受付）から 7 日以内にお支払いください。日程の都合などで、1 回に限り 7 日延長できます。", "期限までにお支払いがない場合、仮受付は取り消され、枠は次にお申し込みの方に引き継がれます。", "ドメインの取得・更新費用、有料のサーバー・フォームなどの外部サービスの料金、外部の AI サービスの料金は、本サービスの料金に含まず、お客様のご負担となります。"] },
+        { heading: "3. お客様のアカウントとホームページの権利", items: ["ホームページのデータ（GitHub のリポジトリ）、公開先（Cloudflare）、ドメインは、お客様ご自身のアカウントでお持ちいただきます。アカウントの作成は、制作の前に手順書と画面共有でお手伝いします。", "STRAURA は、制作の間だけ、お客様のリポジトリに共同編集者として参加します。お客様のアカウントのパスワードはお預かりしません。納品後、共同編集者の招待はお客様の判断で外すことができます。", "納品したホームページの文章・画像・デザインは、お客様のホームページとして自由にお使いいただき、変更していただけます。テンプレートそのものを、ほかの方に販売・配布することはできません。"] },
+        { heading: "4. お客様にご用意いただくもの", items: ["掲載する文章・写真・ロゴなどの素材は、お客様に権利があるもの、または使用の許可を得たものをご用意ください。", "写真に写っている方の掲載の承諾は、お客様が得てください。", "お客様がご用意した素材が第三者の権利を侵害していた場合は、お客様の責任で解決していただきます。"] },
+        { heading: "5. キャンセル・返金", items: ["お支払いの前は、いつでも無料で取りやめられます。", "お支払いのあと、制作を始める前であれば、全額を返金します（決済の手数料は STRAURA が負担します）。「制作を始める」とは、仕様書を確定し、制作の開始をメールでお知らせした時点をいいます。", "制作を始めたあとの取りやめは、返金できません。", "STRAURA の都合で制作できなくなった場合は、全額を返金します。"] },
+        { heading: "6. 納品", items: ["プレビューをご確認いただき、修正 1 回を反映したうえで、お客様のアカウントで公開した時点を納品とします。"] },
+        { heading: "7. 実績・ご感想の掲載", items: ["制作したホームページを STRAURA の実績として紹介すること、ご感想を掲載することは、お客様の承諾をいただいた場合に限ります。", "承諾は任意です。承諾の有無で料金や対応が変わることはありません。"] },
+        { heading: "8. 責任の範囲", items: ["GitHub・Cloudflare・ドメインの事業者など、外部サービスの障害・仕様変更・料金の変更によって生じた影響について、STRAURA に故意または重大な過失がある場合を除き、責任を負いません。", "STRAURA がお客様に損害を賠償する場合、STRAURA に故意または重大な過失がある場合を除き、お支払いいただいた本サービスの料金を上限とします。"] },
+        { heading: "9. 規約の変更", items: ["この規約を変更する場合は、このページでお知らせします。お申し込み済みの方には、お申し込みの時点の規約を適用します。"] },
+      ],
+      footnote: "制定日: 2026年12月10日",
     },
     profile: {
       title: "À propos du responsable éditorial",

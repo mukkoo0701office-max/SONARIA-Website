@@ -36,6 +36,7 @@ export const de: Dictionary = {
     privacy: "Datenschutzerklärung",
     commerce: "Angaben nach dem japanischen Handelsgesetz",
     scoreTerms: "Nutzungsbedingungen für Noten",
+    webTerms: "Bedingungen für Website-Erstellung",
   },
   header: {
     mainNavLabel: "Hauptmenü",
@@ -106,6 +107,7 @@ export const de: Dictionary = {
       privacy: { title: "Datenschutzerklärung", catchCopy: "", cta: "Mehr erfahren" },
       commerce: { title: "Angaben nach dem japanischen Handelsgesetz", catchCopy: "", cta: "Mehr erfahren" },
       scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
+      webTerms: { title: "Bedingungen für Website-Erstellung", catchCopy: "", cta: "Mehr erfahren" },
     },
   },
   homeScoreSearch: {
@@ -633,22 +635,40 @@ export const de: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Angaben nach dem japanischen Gesetz über bestimmte Handelsgeschäfte",
-      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte).",
+      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte, Website-Erstellung).",
       sections: [
         { heading: "Anbieter", items: ["STRAURA"] },
         { heading: "Verantwortliche Person, Anschrift und Telefonnummer", items: ["Wir legen diese Angaben auf Anfrage unverzüglich offen. Bitte wenden Sie sich über die Kontaktseite an uns."] },
         { heading: "Kontakt", items: ["Bitte nutzen Sie die Kontaktseite. Wir antworten per E-Mail."] },
-        { heading: "Preise", items: ["Auf jeder Dienstleistungsseite und im Anfrageformular angegeben (inkl. Steuern). Kunden in Japan zahlen in JPY, Kunden außerhalb Japans in USD.", "Bei Auftritten legen wir den Preis nach Prüfung Ihrer Anfrage mit einem Angebot fest. Unterrichtsgebühren und Zahlungsarten erläutern wir nach der Anmeldung individuell."] },
-        { heading: "Weitere Kosten", items: ["Gebühren für Banküberweisungen trägt der Kunde. Kosten für Internetverbindung und Datenübertragung trägt der Kunde."] },
-        { heading: "Zahlungsarten", items: ["Kreditkarte (Abwicklung über Stripe)", "Banküberweisung (nur für Kunden in Japan)"] },
-        { heading: "Zahlungszeitpunkt", items: ["Der volle Betrag ist vor der Arbeit bzw. dem Auftritt zu zahlen (Vorkasse). Bitte zahlen Sie bis zu der Frist, die in der Zahlungsaufforderung nach Festlegung des Preises genannt ist."] },
-        { heading: "Zeitpunkt der Leistung", items: ["Wir beginnen nach Bestätigung Ihrer Zahlung und liefern bis zum mitgeteilten Termin. Dateien senden wir per E-Mail oder über einen Dateitransferdienst. Auftritte finden zum gebuchten Termin statt."] },
+        { heading: "Preise", items: ["Auf jeder Dienstleistungsseite und im Anfrageformular angegeben (inkl. Steuern). Kunden in Japan zahlen in JPY, Kunden außerhalb Japans in USD.", "Bei Auftritten legen wir den Preis nach Prüfung Ihrer Anfrage mit einem Angebot fest. Unterrichtsgebühren und Zahlungsarten erläutern wir nach der Anmeldung individuell.", "Die Preise für die Website-Erstellung stehen auf der Anmeldeseite (inkl. Steuern, JPY). Frühbucherpreise gelten in der Reihenfolge abgeschlossener Zahlungen."] },
+        { heading: "Weitere Kosten", items: ["Gebühren für Banküberweisungen trägt der Kunde. Kosten für Internetverbindung und Datenübertragung trägt der Kunde.", "Bei der Website-Erstellung trägt der Kunde die Kosten für Domain-Registrierung und -Verlängerung sowie für kostenpflichtige externe Dienste."] },
+        { heading: "Zahlungsarten", items: ["Kreditkarte (Abwicklung über Stripe)", "Banküberweisung (nur für Kunden in Japan)", "Die Website-Erstellung kann nur per Kreditkarte bezahlt werden."] },
+        { heading: "Zahlungszeitpunkt", items: ["Der volle Betrag ist vor der Arbeit bzw. dem Auftritt zu zahlen (Vorkasse). Bitte zahlen Sie bis zu der Frist, die in der Zahlungsaufforderung nach Festlegung des Preises genannt ist.", "Bei der Website-Erstellung ist die Zahlung innerhalb von 7 Tagen nach der Anmeldung (vorläufige Buchung) fällig."] },
+        { heading: "Zeitpunkt der Leistung", items: ["Wir beginnen nach Bestätigung Ihrer Zahlung und liefern bis zum mitgeteilten Termin. Dateien senden wir per E-Mail oder über einen Dateitransferdienst. Auftritte finden zum gebuchten Termin statt.", "Bei der Website-Erstellung beginnen wir nach Bestätigung der Zahlung und Ihrer Konten und liefern, indem wir die Website zum vereinbarten Zeitpunkt in Ihrem eigenen Konto veröffentlichen."] },
         { heading: "Stornierung und Erstattung (Fingersätze und Bogenstriche, Aufnahmen)", items: ["Bei Stornierung vor Arbeitsbeginn erstatten wir den gezahlten Betrag vollständig.", "Nach Arbeitsbeginn sind Stornierung und Erstattung nicht möglich.", "Fehler unsererseits beheben wir kostenlos."] },
         { heading: "Stornierung und Erstattung (Unterricht)", items: ["Wenn Sie bis zum Vortag Bescheid geben, können Sie kostenlos stornieren (bereits gezahlte Beträge erstatten wir vollständig) oder den Termin verlegen.", "Bei einer Absage am Unterrichtstag berechnen wir die Hälfte des Unterrichtspreises."] },
         { heading: "Stornierung und Erstattung (Auftritte)", items: ["Wir erläutern diese individuell mit dem Angebot."] },
+        { heading: "Stornierung und Erstattung (Website-Erstellung)", items: ["Vor der Zahlung können Sie jederzeit kostenlos stornieren.", "Nach der Zahlung erstatten wir den vollen Betrag, wenn Sie vor Beginn der Erstellung stornieren. Nach Beginn der Erstellung (nach Festlegung der Spezifikation und Mitteilung per E-Mail) ist keine Erstattung möglich.", "Einzelheiten finden Sie in den Bedingungen für Website-Erstellung."] },
         { heading: "Voraussetzungen", items: ["Geliefert werden PDF-Dateien (Noten) oder WAV-Dateien (Audio). Bitte stellen Sie sicher, dass Sie diese öffnen bzw. abspielen können."] },
       ],
-      footnote: "Stand: 29. November 2026. Geändert am 8. Dezember 2026 (Stornierung und Erstattung für Unterricht ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 29. November 2026. Geändert am 10. Dezember 2026 (Website-Erstellung ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+    },
+    // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
+    webTerms: {
+      title: "Bedingungen für Website-Erstellung (nur Japanisch)",
+      lead: "Die Website-Erstellung von STRAURA wird nur auf Japanisch für Kunden in Japan angeboten. Die folgenden Bedingungen liegen nur auf Japanisch vor.",
+      sections: [
+        { heading: "1. サービスの内容", items: ["本サービスは、STRAURA のテンプレートをもとにしたホームページの制作と、公開までの初期サポートです。制作とサポートは、代表・向山有輝が担当します。", "標準の範囲は、申込ページに示すページ数・内容に加えて、修正 1 回、通話・ビデオ通話・対面のいずれかでのアドバイス 1 回、納品後 14 日間のメールでのご質問への回答です。", "標準の範囲を超えるご依頼は、事前にお見積もりをお伝えし、ご承諾をいただいてから行います。", "納品後の更新・保守、独自の機能の開発は、本サービスに含みません。"] },
+        { heading: "2. 料金とお支払い", items: ["料金は、申込ページに表示した金額（税込み）です。先着の価格は、お支払いが完了した順に適用します。", "お支払いはクレジットカード（Stripe による決済）のみです。お申し込み（仮受付）から 7 日以内にお支払いください。日程の都合などで、1 回に限り 7 日延長できます。", "期限までにお支払いがない場合、仮受付は取り消され、枠は次にお申し込みの方に引き継がれます。", "ドメインの取得・更新費用、有料のサーバー・フォームなどの外部サービスの料金、外部の AI サービスの料金は、本サービスの料金に含まず、お客様のご負担となります。"] },
+        { heading: "3. お客様のアカウントとホームページの権利", items: ["ホームページのデータ（GitHub のリポジトリ）、公開先（Cloudflare）、ドメインは、お客様ご自身のアカウントでお持ちいただきます。アカウントの作成は、制作の前に手順書と画面共有でお手伝いします。", "STRAURA は、制作の間だけ、お客様のリポジトリに共同編集者として参加します。お客様のアカウントのパスワードはお預かりしません。納品後、共同編集者の招待はお客様の判断で外すことができます。", "納品したホームページの文章・画像・デザインは、お客様のホームページとして自由にお使いいただき、変更していただけます。テンプレートそのものを、ほかの方に販売・配布することはできません。"] },
+        { heading: "4. お客様にご用意いただくもの", items: ["掲載する文章・写真・ロゴなどの素材は、お客様に権利があるもの、または使用の許可を得たものをご用意ください。", "写真に写っている方の掲載の承諾は、お客様が得てください。", "お客様がご用意した素材が第三者の権利を侵害していた場合は、お客様の責任で解決していただきます。"] },
+        { heading: "5. キャンセル・返金", items: ["お支払いの前は、いつでも無料で取りやめられます。", "お支払いのあと、制作を始める前であれば、全額を返金します（決済の手数料は STRAURA が負担します）。「制作を始める」とは、仕様書を確定し、制作の開始をメールでお知らせした時点をいいます。", "制作を始めたあとの取りやめは、返金できません。", "STRAURA の都合で制作できなくなった場合は、全額を返金します。"] },
+        { heading: "6. 納品", items: ["プレビューをご確認いただき、修正 1 回を反映したうえで、お客様のアカウントで公開した時点を納品とします。"] },
+        { heading: "7. 実績・ご感想の掲載", items: ["制作したホームページを STRAURA の実績として紹介すること、ご感想を掲載することは、お客様の承諾をいただいた場合に限ります。", "承諾は任意です。承諾の有無で料金や対応が変わることはありません。"] },
+        { heading: "8. 責任の範囲", items: ["GitHub・Cloudflare・ドメインの事業者など、外部サービスの障害・仕様変更・料金の変更によって生じた影響について、STRAURA に故意または重大な過失がある場合を除き、責任を負いません。", "STRAURA がお客様に損害を賠償する場合、STRAURA に故意または重大な過失がある場合を除き、お支払いいただいた本サービスの料金を上限とします。"] },
+        { heading: "9. 規約の変更", items: ["この規約を変更する場合は、このページでお知らせします。お申し込み済みの方には、お申し込みの時点の規約を適用します。"] },
+      ],
+      footnote: "制定日: 2026年12月10日",
     },
     profile: {
       title: "Über den Kurator",
