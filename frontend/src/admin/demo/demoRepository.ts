@@ -386,6 +386,37 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       return wait(app);
     },
 
+    // 講師ディレクトリ（決定 0014）。デモでは記録だけ残す
+    async applyTeacherPending(teacherId) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory?.pending) {
+        app.profile = app.directory.pending;
+        app.directory = { ...app.directory, pending: undefined, contentReview: "none" };
+      }
+      await wait(null);
+    },
+    async discardTeacherPending(teacherId) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, pending: undefined, contentReview: "none" };
+      await wait(null);
+    },
+    async setTeacherPhoto(teacherId, decision) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, photoReview: decision === "remove" ? app.directory.photoReview : decision === "approved" ? "none" : "rejected" };
+      await wait(null);
+    },
+    async setTeacherVerification(teacherId, value) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, verification: value };
+      await wait(null);
+    },
+    recheckTeacher: async () => {
+      await wait(null);
+    },
+    teacherPhotoPreviewUrl: async () => {
+      throw new Error("not_connected");
+    },
+
     listRevenue: () => wait(db.revenue),
 
     listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),

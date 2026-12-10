@@ -20,6 +20,7 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   ReplyDraft,
   TeacherApplication,
   TeacherApplicationStatus,
+  TeacherDirectoryInfo,
   TeacherProfile,
   WebCampaignAdmin,
   WebSlot,
@@ -213,12 +214,24 @@ function toInquiry(row: Row): Inquiry {
 type DraftRow = { purpose: string; locale: "ja" | "en"; selected: string[]; inputs: Record<string, string>; subject: string; body: string; updated_at: string };
 type ActivityRow = { id: string; submission_id: string; kind: ActivityKind; occurred_at: string | null; recorded_at: string; note: string | null; amount: number | null; data: Record<string, unknown>; important: boolean };
 
-function toTeacher(row: Row): TeacherApplication {
-  const r = withObjectPayload(row);
-  const pub = isObj(r.payload.public) ? r.payload.public : {};
+// 講師ディレクトリの行（public.teacher_profiles。管理人だけが読める。決定 0014）
+type TeacherDirRow = {
+  id: string; submission_id: string | null; status: TeacherDirectoryInfo["status"]; phone: string | null;
+  verification: TeacherDirectoryInfo["verification"]; verification_evidence: Record<string, unknown> | null;
+  pending_public: Record<string, unknown> | null; pending_since: string | null;
+  content_review: TeacherDirectoryInfo["contentReview"]; content_reason: string | null;
+  photo_public_path: string | null; photo_upload_path: string | null; photo_review: TeacherDirectoryInfo["photoReview"]; photo_reason: string | null;
+  check_state: TeacherDirectoryInfo["checkState"]; last_check: Record<string, unknown> | null; published_at: string | null;
+  // 今の公開プロフィール（講師本人の変更・管理人の反映が入った値）
+  display_name: string; name_kana: string; instruments: string[]; prefecture_code: string; station: string | null; travel_minutes: number | null;
+  formats: string[]; age_group: string; school: string; enrollment: "student" | "graduate"; department: string | null; intro: string; external_links: string[];
+};
+
+/** 公開プロフィールの JSON（camelCase。submit の payload.public・teacher_profiles.pending_public）を管理画面の型に */
+function toTeacherProfile(pub: Obj): TeacherProfile {
   const edu = isObj(pub.education) ? pub.education : {};
   const minutes = typeof pub.travelMinutes === "number" ? pub.travelMinutes : undefined;
-  const profile: TeacherProfile = {
+  return {
     displayName: str(pub.displayName),
     nameKana: str(pub.nameKana),
     nameRomaji: str(pub.nameRomaji),
@@ -233,6 +246,34 @@ function toTeacher(row: Row): TeacherApplication {
     externalLinks: Array.isArray(pub.externalLinks) ? pub.externalLinks.map(str) : [],
     intro: { ja: str(pub.intro), en: "" },
   };
+}
+
+function toDirectory(d: TeacherDirRow): TeacherDirectoryInfo {
+  const ev = d.verification_evidence;
+  return {
+    id: d.id,
+    status: d.status,
+    verification: d.verification,
+    evidence: ev && typeof ev.url === "string" ? { url: ev.url, quote: str(ev.quote), model: str(ev.model) || undefined, checkedAt: str(ev.checked_at) || undefined } : undefined,
+    contentReview: d.content_review,
+    contentReason: d.content_reason ?? undefined,
+    pending: d.pending_public ? toTeacherProfile(d.pending_public) : undefined,
+    pendingSince: d.pending_since ?? undefined,
+    photoPublicPath: d.photo_public_path ?? undefined,
+    photoUploadPath: d.photo_upload_path ?? undefined,
+    photoReview: d.photo_review,
+    photoReason: d.photo_reason ?? undefined,
+    checkState: d.check_state,
+    lastCheck: d.last_check ?? undefined,
+    publishedAt: d.published_at ?? undefined,
+  };
+}
+
+function toTeacher(row: Row, dir?: TeacherDirRow): TeacherApplication {
+  const r = withObjectPayload(row);
+  const pub = isObj(r.payload.public) ? r.payload.public : {};
+  // 講師のデータがあれば、今の公開プロフィールはそちら（講師本人の変更・管理人の反映が入る）。無ければ申請の内容
+  const profile: TeacherProfile = toTeacherProfile(pub);
   return {
     id: r.id,
     submittedAt: r.created_at,
@@ -240,9 +281,19 @@ function toTeacher(row: Row): TeacherApplication {
     // 受付直後（new）は「申請済み」として扱う
     status: (TEACHER.includes(r.status) ? r.status : "submitted") as TeacherApplicationStatus,
     profile,
-    private: { legalName: r.contact_name, email: r.contact_email, verification: "not_requested", reviewerNote: r.admin_note ?? "" },
+    private: { legalName: r.contact_name, email: r.contact_email, phone: dir?.phone ?? undefined, verification: dir && dir.verification !== "self_declared" ? "verified" : "not_requested", reviewerNote: r.admin_note ?? "" },
+    directory: dir ? toDirectory(dir) : undefined,
     source: "form",
   };
+}
+
+/** 講師のデータの今の公開プロフィール（申請の内容ではなく、反映済みの値） */
+function currentProfileOf(d: TeacherDirRow): Partial<TeacherProfile> {
+  return toTeacherProfile({
+    displayName: d.display_name, nameKana: d.name_kana, instruments: d.instruments, prefectureCode: d.prefecture_code, station: d.station,
+    travelMinutes: d.travel_minutes, formats: d.formats, ageGroup: d.age_group, intro: d.intro, externalLinks: d.external_links,
+    education: { school: d.school, enrollment: d.enrollment, department: d.department },
+  });
 }
 
 const notConnected = () => Promise.reject(new SupabaseError(501, "not_connected"));
@@ -419,8 +470,39 @@ export function createSupabaseRepository(): AdminRepository {
     async listTeacherApplications() {
       // ゴミ箱に入れた（削除した）申請は出さない
       const rows = await rest<Row[]>(`submissions?${select}&kind=eq.teacher_application&status=neq.spam&trashed_at=is.null&order=created_at.desc&limit=500`);
-      return rows.map(toTeacher);
+      // 講師ディレクトリのデータ（決定 0014）。表がまだ無いデータベース（マイグレーションの反映前）では空として扱う
+      let dirs: TeacherDirRow[] = [];
+      try {
+        dirs = await rest<TeacherDirRow[]>("teacher_profiles?select=id,submission_id,status,phone,verification,verification_evidence,pending_public,pending_since,content_review,content_reason,photo_public_path,photo_upload_path,photo_review,photo_reason,check_state,last_check,published_at,display_name,name_kana,instruments,prefecture_code,station,travel_minutes,formats,age_group,school,enrollment,department,intro,external_links&limit=1000");
+      } catch (e) {
+        if (!(e instanceof SupabaseError && e.status === 404)) throw e;
+      }
+      const bySub = new Map(dirs.filter((d) => d.submission_id).map((d) => [d.submission_id as string, d]));
+      return rows.map((r) => {
+        const d = bySub.get(r.id);
+        const app = toTeacher(r, d);
+        return d ? { ...app, profile: { ...app.profile, ...currentProfileOf(d) } } : app;
+      });
     },
+    async applyTeacherPending(teacherId) {
+      await rest("rpc/admin_teacher_apply_pending", { method: "POST", body: { p_id: teacherId } });
+    },
+    async discardTeacherPending(teacherId) {
+      await rest("rpc/admin_teacher_discard_pending", { method: "POST", body: { p_id: teacherId } });
+    },
+    async setTeacherPhoto(teacherId, decision) {
+      await rest("rpc/admin_teacher_photo", { method: "POST", body: { p_id: teacherId, p_decision: decision } });
+      // 承認したら、公開バケットへの複製をすぐに行う（失敗しても毎時の定期処理が続きを行う）
+      if (decision === "approved") await callFunction("teacher-check", { id: teacherId }).catch(() => undefined);
+    },
+    async setTeacherVerification(teacherId, value) {
+      await rest("rpc/admin_teacher_verification", { method: "POST", body: { p_id: teacherId, p_value: value } });
+    },
+    async recheckTeacher(teacherId) {
+      await rest("rpc/admin_teacher_recheck", { method: "POST", body: { p_id: teacherId } });
+      await callFunction("teacher-check", { id: teacherId }).catch(() => undefined);
+    },
+    teacherPhotoPreviewUrl: (path) => signedFileUrl("teacher-photo-uploads", path, 300),
     async deleteTeacher(id) {
       await rest("rpc/admin_trash_submission", { method: "POST", body: { p_id: id, p_on: true } });
     },

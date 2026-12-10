@@ -9,10 +9,11 @@ import TeacherRegisterCta from "@/components/teachers/TeacherRegisterCta";
 import { getDictionary } from "@/data/dictionaries";
 import { prefectures } from "@/data/prefectures";
 import { pagePaths } from "@/data/site";
-import { instrumentCategories, teachers, type InstrumentCategory, type LessonFormat } from "@/data/teachers";
+import { instrumentCategories, type InstrumentCategory, type LessonFormat } from "@/data/teachers";
 import TeacherHowItWorks from "@/components/teachers/TeacherHowItWorks";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
 import { buildTeacherQuery } from "@/lib/teacherQuery";
+import { useTeachers } from "@/lib/teachers/useTeachers";
 
 // トップページの講師簡易検索（トップページ改修指示書 §4）。
 // 詳しい条件（性別・対象・キーワード等）は講師検索ページで指定する。
@@ -22,6 +23,9 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.homeTeacherSearch;
   const router = useRouter();
+  // 掲載中の講師はページを開いたときに読む（決定 0014）。読み込み中・読めなかったときは検索フォームを出す（講師検索のページで結果を見られる）
+  const { status, teachers } = useTeachers();
+  const noneYet = status === "ready" || status === "offline" ? teachers.length === 0 : false;
 
   const [category, setCategory] = useState<"all" | InstrumentCategory>("all");
   const [pref, setPref] = useState("all");
@@ -50,14 +54,14 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-1 text-sm text-muted">{t.lead}</p>
         </div>
-        {teachers.length > 0 && (
+        {!noneYet && (
           <Link href={localizedPath(locale, pagePaths.teachers)} className="text-[13px] text-navy underline">
             {t.detailLink}
           </Link>
         )}
       </div>
 
-      {teachers.length === 0 ? (
+      {noneYet ? (
         <div role="status" className="mt-6 rounded-control border border-line bg-paper p-5">
           <p className="text-[15px] font-bold">{t.noneYetHeading}</p>
           <p className="mt-2 text-[13px] leading-relaxed">{t.noneYetBody}</p>

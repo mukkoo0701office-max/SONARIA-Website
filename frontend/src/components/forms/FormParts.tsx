@@ -46,6 +46,8 @@ export function TextField({
   placeholder,
   maxLength = 200,
   help,
+  list,
+  inputMode,
 }: {
   id: string;
   label: string;
@@ -59,6 +61,9 @@ export function TextField({
   placeholder?: string;
   maxLength?: number;
   help?: string;
+  /** 入力候補（<datalist> の id）。候補にない値もそのまま入力できる */
+  list?: string;
+  inputMode?: "text" | "tel" | "email" | "url" | "numeric";
 }) {
   const describedBy = [help ? `help-${id}` : null, error ? `err-${id}` : null].filter(Boolean).join(" ") || undefined;
   return (
@@ -78,6 +83,8 @@ export function TextField({
         maxLength={maxLength}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        list={list}
+        inputMode={inputMode}
         required={required}
         aria-invalid={!!error}
         aria-describedby={describedBy}

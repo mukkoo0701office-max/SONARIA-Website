@@ -6,28 +6,47 @@ import Tag from "@/components/ui/Tag";
 import { getDictionary } from "@/data/dictionaries";
 import { findPrefecture } from "@/data/prefectures";
 import { pagePaths } from "@/data/site";
-import { findTeacher, type Teacher } from "@/data/teachers";
+import type { Teacher } from "@/data/teachers";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
+import { useTeachers } from "@/lib/teachers/useTeachers";
 
 // 講師の簡易プロフィール（承認済み B案）。
 // 静的書き出しのため、URL は /teachers/profile/?id=... とし、id はマウント後に読む。
-// TODO: 講師データの公開方式が決まったら /teachers/{id}/ の個別ページにする（仕様 §10「URL 形式は未決定」）
+// 講師のデータはページを開いたときにデータベースから読む（決定 0014。lib/teachers/useTeachers.ts）。
+// 中身がブラウザで決まるページのため、検索エンジンには載せない（profile/page.tsx の noindex）
 export default function TeacherProfile({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.teacherProfile;
   const tt = dict.teachers;
-  const [teacher, setTeacher] = useState<Teacher | null | undefined>(undefined);
+  const { status, teachers, retry } = useTeachers();
+  const [id, setId] = useState<string | null>(null);
 
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("id") ?? "";
-    setTeacher(findTeacher(id) ?? null);
+    setId(new URLSearchParams(window.location.search).get("id") ?? "");
   }, []);
 
   const searchHref = localizedPath(locale, pagePaths.teachers);
+  const found: Teacher | undefined = id ? teachers.find((x) => x.id === id) : undefined;
+  // デモ講師（プレビュー）は読み込みを待たずに出す。それ以外は読み込みが終わるまで待つ
+  const teacher: Teacher | null | undefined = found ?? (id === null || status === "loading" ? undefined : null);
 
   if (teacher === undefined) {
-    // 読み込み中（一瞬）
-    return <p className="my-10 text-sm text-muted" aria-busy="true" />;
+    return (
+      <p className="my-10 text-sm text-muted" aria-busy="true" role="status">
+        {tt.loading}
+      </p>
+    );
+  }
+
+  if (teacher === null && status === "error") {
+    return (
+      <div className="my-10" role="alert">
+        <p className="text-sm">{tt.loadError}</p>
+        <button type="button" onClick={retry} className="tactile mt-3 rounded-button border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
+          {tt.retry}
+        </button>
+      </div>
+    );
   }
 
   if (teacher === null) {
@@ -71,7 +90,14 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
         </p>
       )}
 
-      <h1 className="mt-5 text-2xl font-bold">{tr(teacher.displayName, locale)}</h1>
+      <div className="mt-5 flex items-center gap-4">
+        {teacher.photoUrl && (
+          // 確認を通った写真だけ（公開バケットの URL。lib/teachers/runtime.ts）
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={teacher.photoUrl} alt={t.photoAlt(tr(teacher.displayName, locale))} width={96} height={96} loading="lazy" className="h-24 w-24 flex-none rounded-full border border-line object-cover" />
+        )}
+        <h1 className="text-2xl font-bold">{tr(teacher.displayName, locale)}</h1>
+      </div>
 
       <dl className="mt-6 grid gap-5 rounded-card border border-line bg-card p-[17px] text-[13px]">
         <div>
@@ -110,9 +136,17 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
           <dt className="mb-1.5 font-semibold">{t.education}</dt>
           <dd>
             {tr(teacher.education, locale)}
-            {!teacher.education.verified && <span className="ml-2 text-muted">— {t.selfDeclared}</span>}
+            {teacher.enrollment && <span>{` ${dict.teacherRegister.enrollmentOptions[teacher.enrollment]}`}</span>}
+            {/* AI の照合（公開ページに記載がある）と管理人の確認は分けて、事実だけを書く（決定 0014） */}
+            <span className="mt-1 block text-muted">{teacher.verification === "page" ? t.verifiedPage : teacher.verification === "admin" ? t.verifiedAdmin : t.selfDeclared}</span>
           </dd>
         </div>
+        {teacher.ageGroup && (
+          <div>
+            <dt className="mb-1.5 font-semibold">{t.ageGroup}</dt>
+            <dd>{dict.teacherRegister.ageGroupOptions[teacher.ageGroup]}</dd>
+          </div>
+        )}
         <div>
           <dt className="mb-1.5 font-semibold">{t.intro}</dt>
           <dd className="leading-relaxed">{tr(teacher.intro, locale)}</dd>
