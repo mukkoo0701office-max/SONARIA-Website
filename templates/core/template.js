@@ -60,7 +60,7 @@
       consultButton: "このデザインでホームページを制作する", consultShort: "このデザインで申し込む", consultNote: "送信すると仮受付になります。お支払いはヒアリングのあとです。",
       aiLabel: "STRAURA のホームページ制作",
       aiHeading: "このデザインを、あなたのお店や事業に合わせて。",
-      aiBody: ["STRAURA のホームページ制作では、AI を活用した柔軟なカスタマイズに対応しています。", "配色・レイアウト・文章・写真などの細かな調整はもちろん、予約フォームや検索機能、各種ウィジェットの使いやすさまで、ご希望に合わせて設計できます。この体験版をベースに、あなただけのホームページを制作できます。"],
+      aiBody: ["STRAURA のホームページ制作では、この体験版のデザインをもとに、配色・レイアウト・文章・写真をあなたの事業に合わせて整えます。", "標準の範囲は、制作と公開の支援、修正 1 回、アドバイス 1 回です。予約や検索などの独自の機能、ページの追加など、標準の範囲を超えるご要望は、内容をうかがって別にお見積もりします。"],
       aiItems: [
         { icon: "palette", title: "配色・レイアウト", body: "ブランドの色や、見せたい順番に合わせて整えます。" },
         { icon: "text", title: "文章・写真", body: "お手持ちの写真と文章に差し替え、読みやすく編集します。" },
@@ -108,7 +108,7 @@
       consultButton: "Build my website in this design", consultShort: "Ask about this design", consultNote: "A request for a quote. There is no charge.",
       aiLabel: "Websites by STRAURA",
       aiHeading: "Make this design your own.",
-      aiBody: ["STRAURA builds websites with flexible, AI-assisted customisation.", "Beyond colours, layout, text and photos, we can shape booking forms, search and other widgets around the way you work. Start from this demo and we will build a site that is yours."],
+      aiBody: ["Starting from this demo design, STRAURA adjusts the colours, layout, text and photos to suit your business.", "The standard service covers the build, help with publishing, one round of revisions and one advice session. Anything beyond that, such as custom booking or search features or extra pages, is quoted separately after we hear what you need."],
       aiItems: [
         { icon: "palette", title: "Colours and layout", body: "Matched to your brand and the order you want things seen." },
         { icon: "text", title: "Text and photos", body: "Your own photos and words, edited for easy reading." },

@@ -6,7 +6,7 @@
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md（カード・ネイビー・ゴールドは線だけ）
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { webPriceTable, webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
+import { webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
 import { campaignEnded, campaignTotals, fetchCampaignStatus, type CampaignStatus } from "@/lib/webCampaign";
 
 type Load = { state: "loading" } | { state: "error" } | { state: "ready"; data: CampaignStatus };
@@ -112,14 +112,22 @@ function StatusBody({ t, s, yen }: { t: CampaignStatusCopy; s: CampaignStatus; y
   );
 }
 
-/** 料金表。読み込む前は写し（data/webSales.ts の webPriceTable）を出し、読み込んだらデータベースの段階に置き換えていまの段階を強調する */
+/** 料金表。受付状況を読み込めたときだけ、データベースの段階で出していまの段階を強調する。
+ *  読み込み中・失敗のときは文言だけを出し、価格・定員の数字を静的な HTML に出さない */
 export function PriceTable() {
   const status = useCampaignStatus();
-  const t = webSalesCopy().pricing;
+  const c = webSalesCopy();
+  const t = c.pricing;
   const yen = yenJa;
-  const fallback = webPriceTable;
-  const rows: readonly { tier: string; label: string; priceJpy: number; capacity: number | null }[] = status.state === "ready" ? status.data.tiers.map((x) => ({ tier: x.id, label: x.label, priceJpy: x.priceJpy, capacity: x.capacity })) : fallback;
-  const current = status.state === "ready" && status.data.status === "open" ? status.data.current?.tier : undefined;
+  if (status.state !== "ready") {
+    return (
+      <p className="mt-4 text-[14px]" aria-live="polite">
+        {status.state === "loading" ? <span className="text-muted">{c.status.loading}</span> : c.status.error}
+      </p>
+    );
+  }
+  const rows = status.data.tiers.map((x) => ({ tier: x.id, label: x.label, priceJpy: x.priceJpy, capacity: x.capacity }));
+  const current = status.data.status === "open" ? status.data.current?.tier : undefined;
   return (
     <div className="mt-4 overflow-x-auto">
       <table className="w-full min-w-[20rem] border-collapse text-left text-[14px]">

@@ -40,7 +40,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
-      {/* ファーストビュー: 最も重要な「無料で体験する」を主ボタンにし、導入サポートは控えめなリンクにする */}
+      {/* ファーストビュー: 体験版の比較を主ボタンにし、料金とお申し込み（販売ページ）は控えめなリンクにする */}
       <section aria-labelledby="tpl-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         <h1 id="tpl-title" className="mt-2 max-w-3xl text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">

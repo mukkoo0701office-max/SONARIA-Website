@@ -8,17 +8,16 @@ import {
   readApplyQuery,
   webApplyCopy,
   webApplyPath,
-  webCommercePath,
+  webHoldDays,
   webOrderFrom,
   webOrderLaunch,
   webOrderLimits,
   webOrderMaterials,
   webOrderTemplates,
-  webPriceTable,
   webSalesCopy,
   webSalesPath,
-  webTermsPath,
 } from "../src/data/webSales.ts";
+import * as webSales from "../src/data/webSales.ts";
 import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
 import { campaignEnded, campaignTotals, parseCampaignStatus } from "../src/lib/webCampaign.ts";
 import { describeSubmission } from "../src/admin/replies/describe.ts";
@@ -46,16 +45,24 @@ test("画面の選択肢と受付関数の検証が同じ", () => {
   assert.deepEqual({ ...webOrderLimits }, { ...WEB_ORDER_LIMITS });
 });
 
-test("価格の写しは、マイグレーションの初期値（価格の正本）と同じ [確定 2026-12-10]", () => {
-  const rows = [...migration.matchAll(/\('(\w+)', 'start-2026', (\d+), '([^']+)', '[^']+', (\d+), (\d+|null)\)/g)].map((m) => ({
-    tier: m[1],
-    label: m[3],
-    priceJpy: Number(m[4]),
-    capacity: m[5] === "null" ? null : Number(m[5]),
-  }));
-  assert.deepEqual(rows, webPriceTable.map((r) => ({ ...r })));
-  assert.deepEqual(webPriceTable.map((r) => r.priceJpy), [6000, 12000, 19800]);
-  assert.deepEqual(webPriceTable.map((r) => r.capacity), [5, 5, null]);
+test("価格・定員の数字を静的に持たない（正本はデータベース。初期値は運営者の決定どおり）", () => {
+  assert.equal("webPriceTable" in webSales, false);
+  // マイグレーションの初期値 [確定 2026-12-10]
+  assert.match(migration, /\('tier1', 'start-2026', 1, '第1期', 'Phase 1', 6000, 5\)/);
+  assert.match(migration, /\('tier2', 'start-2026', 2, '第2期', 'Phase 2', 12000, 5\)/);
+  assert.match(migration, /\('regular', 'start-2026', 3, '通常価格', 'Regular price', 19800, null\)/);
+  const table = read("../src/components/business/WebCampaign.tsx");
+  const priceTable = table.slice(table.indexOf("export function PriceTable"));
+  // 読み込めるまでは文言だけ（行を出さない）
+  assert.match(priceTable, /if \(status\.state !== "ready"\) \{/);
+  const all = JSON.stringify(webSalesCopy());
+  assert.ok(!/6,?000|12,?000|19,?800|先着 ?5 ?名/.test(all), "販売ページの文言に価格・定員の数字がある");
+});
+
+test("仮受付の日数の定数は、データベースの初期値と同じ", () => {
+  assert.equal(webHoldDays, 7);
+  assert.match(migration, /hold_days integer not null default 7/);
+  assert.match(migration, /values \('start-2026', 'paused', 7\)/);
 });
 
 test("受付は停止中で始まる（Stripe の本番化と利用規約の公開のあと、運営者が管理画面で始める）", () => {
@@ -143,21 +150,28 @@ test("文言: キャンセルの扱いは設計書の文言どおり・実績と
   assert.equal(webApplyCopy().confirm.cancellation, quoted);
   assert.match(webSalesCopy().status.optional, /任意/);
   assert.match(webApplyCopy().confirm.optional, /価格や対応には影響しません/);
-  assert.equal(webApplyCopy().notice, "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。");
+  assert.equal(webApplyCopy().notice(7), "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。");
+  // 通信の失敗は「届いていない」と言い切らない。価格の変更は「枠が埋まった」と言わない
+  assert.match(webApplyCopy().errors.generic, /送信を確認できませんでした/);
+  assert.ok(!/届いていません/.test(webApplyCopy().errors.generic));
+  assert.match(webApplyCopy().errors.priceChanged("第2期", "12,000円"), /価格が変わりました/);
 });
 
 test("申込フォームは日本語だけ・販売ページは利用規約と特商法の表示へリンクする", () => {
   const apply = read("../src/app/[locale]/business/web/apply/page.tsx");
   assert.match(apply, /return \[\{ locale: "ja" \}\];/);
   const page = read("../src/app/[locale]/business/web/page.tsx");
-  assert.match(page, /webTermsPath/);
-  assert.match(page, /webCommercePath/);
-  assert.equal(webTermsPath, "/legal/web/");
-  assert.equal(webCommercePath, "/legal/commerce/");
+  assert.match(page, /pagePaths\.webTerms/);
+  assert.match(page, /pagePaths\.commerce/);
   assert.equal(webSalesPath, "/business/web/");
   assert.equal(webApplyPath, "/business/web/apply/");
   const form = read("../src/components/forms/WebOrderForm.tsx");
   assert.ok(!/bank|振込|PaymentFields|CardPayment/i.test(form), "申込フォームに振込・決済の入力がある");
+  // 停止中・枠が無いときは入力欄を出さない。完了画面に相談・お問い合わせへの案内。同意が足りない理由を出す
+  assert.match(form, /if \(blocked && status\.state !== "loading"\) \{/);
+  assert.match(form, /t\.done\.consult/);
+  assert.match(form, /t\.errors\.terms/);
+  assert.match(form, /t\.errors\.cancellation/);
 });
 
 test("URL の ?template= / ?from= は許可した値だけ読む", () => {
@@ -187,4 +201,14 @@ test("データベース: カードのみ・価格の照合・定員のロック
   // 公開の関数は集計だけ（個人情報の列を返さない）
   const status = migration.slice(migration.indexOf("create or replace function public.web_campaign_status()"), migration.indexOf("-- ── 期限切れ"));
   assert.ok(!/email|contact_name|receipt_no/.test(status));
+});
+
+test("表記: 「お客様」にそろえる・体験版の案内は標準の範囲を超える部分を別見積もりと明記する", () => {
+  const all = JSON.stringify([webSalesCopy(), webApplyCopy()]) + read("../src/data/webTemplates.ts");
+  assert.ok(!/お客さま/.test(all));
+  assert.ok(!/2回目/.test(all));
+  const engine = read("../../templates/core/template.js");
+  assert.ok(!/ご希望に合わせて設計できます|shape booking forms, search/.test(engine), "独自の予約・検索の仕組みを約束する文言がある");
+  assert.match(engine, /標準の範囲を超えるご要望は、内容をうかがって別にお見積もりします/);
+  assert.match(engine, /quoted separately/);
 });

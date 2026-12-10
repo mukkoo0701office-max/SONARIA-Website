@@ -48,7 +48,7 @@ const KNOWN: Record<SubmissionKind, string[]> = {
   recording: ["service", "locale", "createdAt", "estimateTotal", "lesson", "bowing", "recording", "customer"],
   teacher_application: ["kind", "locale", "public", "private", "agreements", "status"],
   contact: ["kind", "locale", "topic", "message", "contact", "consent", "webConsult"],
-  web_order: ["kind", "locale", "contact", "consent", "agreements", "campaign", "webOrder"],
+  web_order: ["kind", "locale", "pageLocale", "contact", "consent", "agreements", "campaign", "webOrder"],
 };
 
 function flattenUnknown(v: unknown, prefix: string, out: Row[]) {

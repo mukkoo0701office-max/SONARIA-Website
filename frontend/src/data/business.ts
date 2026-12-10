@@ -32,7 +32,7 @@ export type BusinessUnit = "web" | "dx";
 export const productStatuses = ["concept", "development", "testing", "prelaunch", "selling", "stopped"] as const;
 export type ProductStatus = (typeof productStatuses)[number];
 
-export type ProductId = "homepage-template" | "booking" | "shift-requests";
+export type ProductId = "booking" | "shift-requests";
 
 export type BusinessProduct = {
   id: ProductId;
@@ -41,9 +41,8 @@ export type BusinessProduct = {
 };
 
 // 運営者の決定（2026-12-01）: 3 商品とも「開発中」。シフト希望管理は飲食店に限定しない
-// 2026-12-03（docs/decisions/0006）: ホームページテンプレートは体験版を公開したので「テスト中」。販売はまだしない
+// 2026-12-10（docs/decisions/0013）: ホームページテンプレートの商品はホームページ制作（販売ページ）に置き換えたため、一覧から外した
 export const businessProducts: readonly BusinessProduct[] = [
-  { id: "homepage-template", unit: "web", status: "testing" },
   { id: "booking", unit: "web", status: "development" },
   { id: "shift-requests", unit: "dx", status: "development" },
 ];
@@ -98,13 +97,9 @@ const ja: BusinessCopy = {
   },
   backToProfile: "管理人について",
   products: {
-    "homepage-template": {
-      name: "ホームページテンプレート",
-      description: "テンプレートをもとに、事業に合わせたホームページを用意する仕組みです。",
-    },
     booking: {
       name: "予約システム",
-      description: "お客さまが希望の日時を送り、事業者が承認すると確定のメールが届く予約の仕組みです。料金・予約の時間・メールの文面は、事業者が設定できるようにする予定です。",
+      description: "お客様が希望の日時を送り、事業者が承認すると確定のメールが届く予約の仕組みです。料金・予約の時間・メールの文面は、事業者が設定できるようにする予定です。",
     },
     "shift-requests": {
       name: "シフト希望管理",
@@ -156,10 +151,6 @@ const en: BusinessCopy = {
   },
   backToProfile: "About the curator",
   products: {
-    "homepage-template": {
-      name: "Website templates",
-      description: "A way to set up a website for your business, starting from a template.",
-    },
     booking: {
       name: "Booking system",
       description: "Customers send the dates and times they would like, and a confirmation email goes out once the business approves. Businesses will be able to set their own prices, booking hours and email wording.",

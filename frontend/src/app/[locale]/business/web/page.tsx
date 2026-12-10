@@ -6,7 +6,8 @@ import { SectionHeading } from "@/components/business/BusinessPage";
 import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales } from "@/data/business";
 import { consultHref, webConsultPath } from "@/data/webConsult";
-import { applyHref, webApplyPath, webCommercePath, webSalesCopy, webSalesEnNotice, webSalesPath, webTermsPath } from "@/data/webSales";
+import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
+import { pagePaths } from "@/data/site";
 import { demoPath, previewImage, templateCopy, templateIds, templateSalesPath } from "@/data/webTemplates";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
@@ -234,10 +235,10 @@ export default async function Page({ params }: Props) {
         </section>
 
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-          <Link href={localizedPath("ja", webTermsPath)} className="text-navy underline">
+          <Link href={localizedPath("ja", pagePaths.webTerms)} className="text-navy underline">
             {t.legal.terms}
           </Link>
-          <Link href={localizedPath("ja", webCommercePath)} className="text-navy underline">
+          <Link href={localizedPath("ja", pagePaths.commerce)} className="text-navy underline">
             {t.legal.commerce}
           </Link>
         </p>
@@ -268,10 +269,10 @@ function EnglishNotice({ locale }: { locale: Locale }) {
           </Link>
         </div>
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-          <Link href={localizedPath(locale, webTermsPath)} className="text-navy underline">
+          <Link href={localizedPath(locale, pagePaths.webTerms)} className="text-navy underline">
             {t.terms}
           </Link>
-          <Link href={localizedPath(locale, webCommercePath)} className="text-navy underline">
+          <Link href={localizedPath(locale, pagePaths.commerce)} className="text-navy underline">
             {t.commerce}
           </Link>
         </p>

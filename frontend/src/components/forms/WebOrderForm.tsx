@@ -6,16 +6,16 @@ import { ConsentField, HoneypotField, Opt, RadioCards, TextField, copyRows, emai
 import { useCampaignStatus } from "@/components/business/WebCampaign";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
+import { consultHref, webConsultPath } from "@/data/webConsult";
 import {
   readApplyQuery,
   webApplyCopy,
-  webCommercePath,
+  webHoldDays,
   webOrderLaunch,
   webOrderLimits,
   webOrderMaterials,
   webOrderTemplates,
   webSalesPath,
-  webTermsPath,
   yenJa,
   type WebOrderFrom,
   type WebOrderLaunch,
@@ -33,7 +33,8 @@ type ErrorKey = "name" | "email" | "business" | "industry" | "phone" | "consent"
 // ホームページ制作の申込（入力 → 確認 → 完了。docs/web-business/10 §10.2）。日本語だけ。
 // - 確認画面に、サーバーが返した受付状況の「いまの段階と価格」を出し、その段階・価格を添えて送る。
 //   送信までに価格が変わっていたら、サーバーは申込を作らずに新しい価格を返す → 確認画面のまま新しい価格を示す（02 §2.5）
-// - 受付状況を読めないとき・停止中のときは送信できない（価格を確かめられない申込を作らない）
+// - 受付状況を読めないとき・停止中のときは送信できない（価格を確かめられない申込を作らない）。
+//   停止中・枠が無いときは入力欄を出さず、お知らせと相談フォームへの案内だけを出す（02 §2.3）
 // - ここでは決済しない。支払いはヒアリングのあと、管理人が範囲を確認してからカードで行う
 export default function WebOrderForm() {
   const t = webApplyCopy();
@@ -86,11 +87,13 @@ export default function WebOrderForm() {
 
   const live = status.state === "ready" ? status.data : null;
   const price = override ?? (live && live.status === "open" ? live.current : null);
-  const holdDays = live?.holdDays ?? 7;
+  const holdDays = live?.holdDays ?? webHoldDays;
   const blocked: string | null =
     status.state === "loading" ? t.status.loading : status.state === "error" ? t.status.error : live?.status !== "open" ? t.status.paused : !live.current ? t.status.closed : null;
 
-  const none = "—";
+  const sym = t.symbols;
+  const none = sym.none;
+  const consultLink = consultHref(localizedPath("ja", webConsultPath), template, "web");
   function rows(): [string, string][] {
     return [
       [t.template.heading, t.template.options[template]],
@@ -184,6 +187,15 @@ export default function WebOrderForm() {
             ))}
           </ol>
           <p className="mt-4 text-[12px] text-muted">{t.done.keep}</p>
+          <p className="mt-6 text-[13px] leading-relaxed">{t.done.questions}</p>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
+            <Link href={consultLink} className="text-navy underline">
+              {t.done.consult}
+            </Link>
+            <Link href={localizedPath("ja", pagePaths.contact)} className="text-navy underline">
+              {t.done.contact}
+            </Link>
+          </p>
           <p className="mt-6">
             <Link href={localizedPath("ja", webSalesPath)} className="text-[13px] text-navy underline">
               {t.backToSales}
@@ -272,15 +284,16 @@ export default function WebOrderForm() {
             <label className="flex items-start gap-2">
               <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 h-4 w-4 accent-navy" />
               <span>
-                {t.confirm.termsAgree}（
-                <Link href={localizedPath("ja", webTermsPath)} target="_blank" className="underline">
+                {t.confirm.termsAgree}
+                {sym.open}
+                <Link href={localizedPath("ja", pagePaths.webTerms)} target="_blank" className="underline">
                   {t.confirm.termsLink}
                 </Link>
-                ・
-                <Link href={localizedPath("ja", webCommercePath)} target="_blank" className="underline">
+                {sym.sep}
+                <Link href={localizedPath("ja", pagePaths.commerce)} target="_blank" className="underline">
                   {t.confirm.commerceLink}
                 </Link>
-                ）
+                {sym.close}
               </span>
             </label>
             <label className="flex items-start gap-2">
@@ -289,6 +302,16 @@ export default function WebOrderForm() {
             </label>
           </section>
 
+          {/* 押せない理由を出す（同意が足りないときにボタンだけ灰色にしない） */}
+          {!blocked && (!terms || !cancellation) && (
+            <div id="wo-missing" className="rounded-control border border-navy bg-subtle p-3 text-[14px]">
+              <p className="font-bold">{t.confirm.missingHeading}</p>
+              <ul className="mt-1 grid gap-0.5">
+                {!terms && <li>{sym.warn} {t.errors.terms}</li>}
+                {!cancellation && <li>{sym.warn} {t.errors.cancellation}</li>}
+              </ul>
+            </div>
+          )}
           {fail && (
             <p role="alert" className="rounded-control border border-navy bg-subtle p-3 text-[14px] font-bold">
               {fail}
@@ -301,6 +324,7 @@ export default function WebOrderForm() {
               onClick={handleSubmit}
               disabled={!canSend}
               aria-disabled={!canSend}
+              aria-describedby={!blocked && (!terms || !cancellation) ? "wo-missing" : undefined}
               className="rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? f.submitting : price && !blocked ? t.confirm.submit(price.label, yenJa(price.priceJpy)) : t.review}
@@ -326,6 +350,25 @@ export default function WebOrderForm() {
     );
   }
 
+  // ── 停止中・枠が無い: 入力欄を出さず、お知らせと相談フォームへの案内だけ（02 §2.3） ──
+  if (blocked && status.state !== "loading") {
+    return (
+      <div className="mx-auto grid max-w-content gap-4 rounded-card border border-navy bg-subtle p-6">
+        <p role="status" className="text-[15px] font-bold">
+          {blocked}
+        </p>
+        <p className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+          <Link href={consultLink} className="font-semibold text-navy underline">
+            {t.blocked.consult}
+          </Link>
+          <Link href={localizedPath("ja", webSalesPath)} className="text-navy underline">
+            {t.backToSales}
+          </Link>
+        </p>
+      </div>
+    );
+  }
+
   // ── 入力 ──
   const labels = { required: f.required, optional: f.optional };
   const img = template !== "undecided" ? previewImage(template) : null;
@@ -335,13 +378,6 @@ export default function WebOrderForm() {
       <Stepper locale="ja" step="edit" />
       <form onSubmit={goReview} noValidate className="relative grid gap-6">
         <HoneypotField value={trap} onChange={setTrap} label={f.honeypot} />
-
-        {/* 受付状況を読めない・停止中のときは、入力の前に知らせる */}
-        {blocked && status.state !== "loading" && (
-          <p role="status" className="rounded-control border border-navy bg-subtle p-3 text-[14px] font-bold">
-            {blocked}
-          </p>
-        )}
 
         {/* 1 デザイン */}
         <section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6" aria-labelledby="wo-template">
@@ -385,7 +421,7 @@ export default function WebOrderForm() {
           <h2 className="text-[15px] font-bold sm:col-span-2">{t.business.heading}</h2>
           <TextField id="wo-business" label={t.business.business} value={business} onChange={setBusiness} required labels={labels} error={err("business")} autoComplete="organization" maxLength={webOrderLimits.business} />
           <TextField id="wo-industry" label={t.business.industry} value={industry} onChange={setIndustry} required labels={labels} error={err("industry")} placeholder={t.business.industryPlaceholder} maxLength={webOrderLimits.industry} />
-          <TextField id="wo-name" label={f.name} value={name} onChange={setName} required labels={labels} error={err("name")} autoComplete="name" />
+          <TextField id="wo-name" label={f.name} value={name} onChange={setName} required labels={labels} error={err("name")} autoComplete="name" maxLength={100} />
           <TextField id="wo-email" type="email" label={f.email} value={email} onChange={setEmail} required labels={labels} error={err("email")} autoComplete="email" />
           <TextField id="wo-phone" type="tel" label={t.business.phone} value={phone} onChange={setPhone} labels={labels} error={err("phone")} autoComplete="tel" help={t.business.phoneHelp} maxLength={webOrderLimits.phone} />
         </section>
@@ -433,7 +469,7 @@ export default function WebOrderForm() {
         </section>
 
         <p className="rounded-control border border-navy bg-subtle p-3 text-[13px] font-bold" role="note">
-          {t.notice}
+          {t.notice(holdDays)}
         </p>
         <div>
           <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110">

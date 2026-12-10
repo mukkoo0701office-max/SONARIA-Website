@@ -4,8 +4,8 @@
 // 不変ルール:
 //   - 受付状況の人数は、データベースの public.web_campaign_status() が返す実数だけを表示する。仮の数字・作った数字を出さない。
 //     読み込めないときは数字を出さず「受付状況を読み込めませんでした」と出す
-//   - 価格の正本はデータベース（web_campaign_tiers）。下の webPriceTable は、読み込む前の表示と検索エンジン向けの写しで、
-//     マイグレーションの初期値と同じ値にする（tests/webSales.test.mjs で確認）。申込の金額はサーバーが確定する
+//   - 価格の正本はデータベース（web_campaign_tiers）。価格・定員の数字はこのファイルにも静的な HTML にも持たない
+//     （料金表も、受付状況を読み込めたときだけデータベースの値で出す）。申込の金額はサーバーが確定する
 //   - 支払いはクレジットカードのみ。銀行振込の案内を出さない
 //   - 申込フォームは日本語だけ（0013 #6）。英語のページには申込フォームを出さない
 //   - 実績・ご感想の掲載は任意で、価格や対応に影響しないことを販売ページと確認画面に書く
@@ -14,22 +14,14 @@
 //     ページ数・写真の枚数・文章量・質問の期間の数字は [提案]（docs/web-business/01 §1.2）のため、ここには書かない
 //   - 法人は未設立。法人格を名乗らない
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
-import type { Locale } from "@/lib/i18n";
 
 export const webSalesPath = "/business/web/";
 export const webApplyPath = "/business/web/apply/";
-// 利用規約のページは PR #163（legal/web-production-terms）で追加される。
-// TODO: #163 のマージ後、data/site.ts の pagePaths.webTerms に置き換える
-export const webTermsPath = "/legal/web/";
-export const webCommercePath = "/legal/commerce/";
+// 利用規約・特定商取引法の表示のパスは data/site.ts の pagePaths.webTerms・pagePaths.commerce を使う
 
-/** 料金表の写し（読み込み前の表示用）。正本はデータベース。capacity が null の段階は上限なし */
-export const webPriceTable = [
-  { tier: "tier1", label: "第1期", priceJpy: 6000, capacity: 5 },
-  { tier: "tier2", label: "第2期", priceJpy: 12000, capacity: 5 },
-  // 通常価格は暫定（docs/web-business/08 の検証のあとに見直す）
-  { tier: "regular", label: "通常価格", priceJpy: 19800, capacity: null },
-] as const;
+/** 仮受付の日数（データベースの web_campaigns.hold_days の初期値と同じ。tests/webSales.test.mjs で確認）。
+ *  画面では、受付状況を読み込めたときはデータベースの値を使い、読み込む前の説明文だけこの値を使う */
+export const webHoldDays = 7;
 
 // ── 申込フォームの選択肢。受付関数の検証（supabase/functions/_shared/validate.ts の WEB_ORDER_*）と同じ値にする ──
 export const webOrderTemplates = ["classic", "modern", "natural", "undecided"] as const;
@@ -143,7 +135,7 @@ const salesJa: WebSalesCopy = {
       { title: "文章と写真の配置", body: "ご用意いただいた文章を整え、写真の大きさや形式を調整して配置します。" },
       { title: "スマートフォンとパソコンの表示確認", body: "iPhone・Android・パソコンのブラウザで表示を確かめます。" },
       { title: "基本的な検索対策", body: "ページごとのタイトルと説明文、SNS で共有したときの表示、検索エンジン向けの設定を行います。" },
-      { title: "アカウントの用意と公開の支援", body: "お客さま自身の GitHub と Cloudflare のアカウント作成、独自ドメインの接続、公開まで、一緒に設定します。" },
+      { title: "アカウントの用意と公開の支援", body: "お客様自身の GitHub と Cloudflare のアカウント作成、独自ドメインの接続、公開まで、一緒に設定します。" },
       { title: "修正 1 回", body: "プレビューを見ていただき、修正点をまとめてお伝えいただいたものを 1 回反映します。" },
       { title: "アドバイス 1 回", body: "通話・ビデオ通話・対面のいずれかで 1 回。操作の説明や、更新のしかた、導入のご相談を含みます。" },
     ],
@@ -154,9 +146,9 @@ const salesJa: WebSalesCopy = {
     notIncluded: [
       "月額の保守や、継続的な更新の代行",
       "予約・会員・ネットショップの決済など、独自のシステム開発",
-      "2回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
+      "2 回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
     ],
-    costsHeading: "お客さまのご負担になる費用",
+    costsHeading: "お客様のご負担になる費用",
     costs: [
       "ドメインの取得・更新の費用",
       "サーバーなど有料サービスの料金（Cloudflare Pages の無料の範囲で足りない場合）",
@@ -176,10 +168,10 @@ const salesJa: WebSalesCopy = {
     steps: [
       { title: "お申し込み", body: "フォームを送ると仮受付になり、枠を確保します。この時点ではお支払いは発生しません。" },
       { title: "ヒアリング", body: "ご要望をうかがい、標準の範囲に収まるかを確かめます。" },
-      { title: "お支払い（カード）", body: "範囲を確認したあと、お申し込みから 7 日以内にクレジットカードでお支払いいただきます。" },
-      { title: "制作", body: "お客さまのアカウントを用意したうえで、制作を始めます。" },
+      { title: "お支払い（カード）", body: `範囲を確認したあと、お申し込みから ${webHoldDays} 日以内にクレジットカードでお支払いいただきます。` },
+      { title: "制作", body: "お客様のアカウントを用意したうえで、制作を始めます。" },
       { title: "確認と修正", body: "プレビューを見ていただき、修正を 1 回反映します。" },
-      { title: "公開", body: "お客さまのアカウントで、独自ドメインに公開します。" },
+      { title: "公開", body: "お客様のアカウントで、独自ドメインに公開します。" },
       { title: "使い方の説明", body: "通話・ビデオ通話・対面のいずれかで、更新のしかたをご説明します。" },
     ],
   },
@@ -208,11 +200,11 @@ const salesJa: WebSalesCopy = {
   faq: {
     heading: "よくある質問",
     items: [
-      { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客さま自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客さまのご負担です。" },
+      { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
       { q: "公開したあと、自分で更新できますか。", a: "文章・料金・写真を 1 つのファイルで直せる作りにして、更新の手順書をお渡しします。AI に頼んで更新する方法もご説明します。" },
       { q: "修正は何回までできますか。", a: "標準の範囲は 1 回です。修正点をまとめてお伝えください。2 回目以降はお見積もりになります。" },
       { q: "キャンセルはできますか。", a: cancellationJa },
-      { q: "支払い方法は何がありますか。", a: "クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから 7 日以内です。" },
+      { q: "支払い方法は何がありますか。", a: `クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから ${webHoldDays} 日以内です。` },
       { q: "制作実績への掲載や感想の提出は必要ですか。", a: optionalJa },
     ],
   },
@@ -221,7 +213,7 @@ const salesJa: WebSalesCopy = {
     lead: "ホームページとは別に、次のご相談も受け付けています。内容をうかがってお見積もりします。",
     items: [
       { title: "AI の活用支援", body: "文章づくり、ホームページの更新、事務作業の効率化に AI を取り入れるお手伝いです。" },
-      { title: "予約システム", body: "お客さまが希望の日時を送り、事業者が承認すると確定のメールが届く仕組みです。現在開発中のため、ご相談のみ受け付けています。" },
+      { title: "予約システム", body: "お客様が希望の日時を送り、事業者が承認すると確定のメールが届く仕組みです。現在開発中のため、ご相談のみ受け付けています。" },
     ],
     link: "追加のご相談・お見積もり",
   },
@@ -256,7 +248,7 @@ const salesEn: WebSalesEnNotice = {
   title: "Website production",
   lead: "We build your website from one of three designs and help you publish it and start using it.",
   body: [
-    "Applications, the hearing and support are available in Japanese only.",
+    "Applications, the initial consultation and support are available in Japanese only.",
     "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
   ],
   japanese: "Open the Japanese page",
@@ -271,12 +263,6 @@ export function webSalesCopy(): WebSalesCopy {
 export function webSalesEnNotice(): WebSalesEnNotice {
   return salesEn;
 }
-/** 受付状況の表示文言（いまは日本語だけ） */
-export function campaignStatusCopy(locale: Locale): CampaignStatusCopy {
-  void locale;
-  return statusJa;
-}
-
 // ── 申込フォーム（日本語だけ） ──
 export type WebApplyCopy = {
   meta: { title: string; description: string };
@@ -300,7 +286,10 @@ export type WebApplyCopy = {
     choose: string;
   };
   review: string;
-  notice: string;
+  notice: (days: number) => string;
+  /** 表示用の記号（コンポーネントに直書きしない） */
+  symbols: { none: string; open: string; sep: string; close: string; warn: string };
+  blocked: { consult: string };
   confirm: {
     heading: string;
     lead: string;
@@ -314,6 +303,7 @@ export type WebApplyCopy = {
     cancellation: string;
     optional: string;
     noPayment: (days: number) => string;
+    missingHeading: string;
     termsAgree: string;
     termsLink: string;
     commerceLink: string;
@@ -334,7 +324,7 @@ export type WebApplyCopy = {
     rateLimited: string;
     generic: string;
   };
-  done: { title: string; body: string; receipt: (r: string) => string; heldUntil: (d: string) => string; nextHeading: string; next: readonly string[]; keep: string };
+  done: { title: string; body: string; receipt: (r: string) => string; heldUntil: (d: string) => string; nextHeading: string; next: readonly string[]; keep: string; questions: string; consult: string; contact: string };
   backToSales: string;
 };
 
@@ -381,7 +371,9 @@ const applyJa: WebApplyCopy = {
     choose: "選択してください",
   },
   review: "入力内容を確認する",
-  notice: "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。",
+  notice: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
+  symbols: { none: "—", open: "（", sep: "・", close: "）", warn: "⚠" },
+  blocked: { consult: "オーダーメイドの制作のご相談はこちら" },
   confirm: {
     heading: "入力内容の確認",
     lead: "内容と、適用される価格をご確認ください。",
@@ -390,11 +382,12 @@ const applyJa: WebApplyCopy = {
     includesHeading: "含まれる範囲",
     includes: ["3つのデザインのどれかをもとにした制作", "アカウントの用意と公開の支援", "修正 1 回", "通話・ビデオ通話・対面のいずれかでアドバイス 1 回"],
     excludesHeading: "含まれないもの",
-    excludes: ["ドメイン・サーバー・外部の AI・有料サービスの契約料金", "月額の保守・継続的な更新・独自のシステム開発", "2回目以降の修正"],
+    excludes: ["ドメイン・サーバー・外部の AI・有料サービスの契約料金", "月額の保守・継続的な更新・独自のシステム開発", "2 回目以降の修正"],
     cancellationHeading: "キャンセルの扱い",
     cancellation: cancellationJa,
     optional: optionalJa,
     noPayment: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
+    missingHeading: "送信するには、次を確認してください。",
     termsAgree: "ホームページ制作の利用規約に同意します",
     termsLink: "利用規約を読む",
     commerceLink: "特定商取引法に基づく表示",
@@ -413,12 +406,12 @@ const applyJa: WebApplyCopy = {
     phone: "電話番号を数字で入力してください",
     terms: "利用規約への同意にチェックを入れてください",
     cancellation: "キャンセルの扱いの確認にチェックを入れてください",
-    priceChanged: (l, p) => `お申し込みの間に枠が埋まりました。現在の価格は ${l} ${p} です。内容をご確認のうえ、もう一度お申し込みください。`,
+    priceChanged: (l, p) => `お申し込みの間に価格が変わりました。現在の価格は ${l} ${p} です。内容をご確認のうえ、もう一度お申し込みください。`,
     duplicateEmail: "このメールアドレスでは、すでにお手続き中のお申し込みがあります。内容の変更は、届いたご連絡への返信でお知らせください。",
     paused: "現在、新しいお申し込みを停止しています。お申し込みは送信されていません。",
     closed: "現在、お申し込みを受け付けられる枠がありません。お申し込みは送信されていません。",
     rateLimited: "短い時間に何度も送信されたため、受け付けられませんでした。しばらくしてからお試しください。",
-    generic: "送信できませんでした。通信に失敗したため、お申し込みは届いていません。時間をおいてもう一度お試しください。",
+    generic: "送信を確認できませんでした。通信が途中で切れた可能性があります。少し時間をおいてからもう一度お試しいただくか、お問い合わせフォームからご連絡ください。",
   },
   done: {
     title: "仮受付が完了しました",
@@ -432,6 +425,9 @@ const applyJa: WebApplyCopy = {
       "期限までにお支払いがない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
     ],
     keep: "受付番号と期限は、この画面をスクリーンショットするなどして控えてください。",
+    questions: "ご質問や、標準の範囲を超えるご相談は、次のページからお送りください。",
+    consult: "オーダーメイドの制作のご相談",
+    contact: "お問い合わせ",
   },
   backToSales: "ホームページ制作のページに戻る",
 };

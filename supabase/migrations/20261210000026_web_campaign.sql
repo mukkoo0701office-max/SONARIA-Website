@@ -309,8 +309,9 @@ begin
   end if;
   select * into v_sub from public.submissions s where s.receipt_no = v_receipt;
   if v_result = 'duplicate' then
-    -- 同じ送信 ID が同時に届いた場合（先に保存された方の内容を返す）
+    -- 同じ送信 ID が同時に届いた場合（先に保存された方の内容を返す。段階の名前は枠の段階から引く）
     select * into v_slot from public.web_campaign_slots w where w.submission_id = v_sub.id;
+    select * into v_tier from public.web_campaign_tiers t where t.id = v_slot.tier_id;
     return jsonb_build_object('result', 'duplicate', 'receipt_no', v_sub.receipt_no, 'tier', v_slot.tier_id, 'label_ja', v_tier.label_ja,
       'price_jpy', v_slot.price_jpy, 'held_until', v_slot.held_until);
   end if;
