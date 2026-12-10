@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旧サイト移行ウィジェットの確認（Jimdo 風のわざと崩れた CSS の上に置く）</title>
+<!--
+  確認用。旧サイト（Jimdo Creator）のテーマ CSS がどれだけ強くても、ウィジェットの見た目が変わらないことを見る。
+  下の <style> は、わざと全要素の書体・色・行間・リンク・見出し・余白を上書きする「意地悪な」CSS。
+-->
+<style>
+  html { font-size: 62.5%; }
+  * { font-family: "Times New Roman", serif !important; color: #8a2be2 !important; line-height: 1 !important; box-sizing: content-box !important; letter-spacing: 0.3em; }
+  body { margin: 0; background: #f2efe8; padding: 1.6rem; }
+  a { color: #ff00aa !important; text-decoration: underline wavy !important; font-size: 2.4rem; }
+  h2, h3 { font-size: 4rem; border-bottom: 5px dashed red; text-transform: uppercase; }
+  p { margin: 4rem 0; text-align: center; }
+  ul, li { list-style: square !important; margin: 3rem; padding: 3rem; }
+  section, div { margin: 2rem; padding: 2rem; border: 2px dotted #999; }
+  strong { background: yellow; }
+  .demo-title { font-size: 1.6rem; }
+</style>
+</head>
+<body>
+  <p class="demo-title">↓ トップページ用（variant="top"）</p>
+  <straura-migration variant="top"><a href="https://straura.jp/ja/">新しいホームページ「STRAURA」はこちら</a></straura-migration>
+
+  <p class="demo-title">↓ 旧レッスンページ用（variant="lesson"）</p>
+  <straura-migration variant="lesson"><a href="https://straura.jp/ja/lessons/">新しいレッスンページはこちら</a></straura-migration>
+
+  <p class="demo-title">↓ 旧楽譜ページ用（variant="scores"）</p>
+  <straura-migration variant="scores"><a href="https://straura.jp/ja/scores/">新しい楽譜ライブラリはこちら</a></straura-migration>
+
+  <script src="../frontend/public/widgets/legacy-migration.js" defer></script>
+</body>
+</html>
