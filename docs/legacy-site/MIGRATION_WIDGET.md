@@ -21,6 +21,7 @@
 | テーマの CSS（書体・色・リンク・見出し・余白）が効いてしまう | Shadow DOM の中に描画する。外のセレクタは中に届かない |
 | 書体・文字色・行間が親から継承される | 文字の設定はホストに書かず、外から届かない内側の箱に直接書く。外の `* { … !important }` にも負けない |
 | Jimdo が `html` の文字サイズを変えている | 寸法はすべて px（rem を使わない） |
+| Jimdo が保存時に独自タグ（`<straura-migration>`）を消す（2026-12-10 実機で確認） | 普通の `<div data-straura-migration="…">` に描画する。属性はそのまま残ることを確認済み |
 | スクリプトが読めなかった | タグの中に書いたリンクがそのまま表示される（予備） |
 | 文言を直すたびに Jimdo を貼り直す | 文言は straura.jp 側のファイルにある。main をマージすれば、旧サイトは貼り直し不要（キャッシュは最長1時間） |
 
@@ -42,21 +43,21 @@
 ### ホーム
 
 ```html
-<straura-migration variant="top"><a href="https://straura.jp/ja/">新しいホームページ「STRAURA」はこちら</a></straura-migration>
+<div data-straura-migration="top"><a href="https://straura.jp/ja/">新しいホームページ「STRAURA」はこちら</a></div>
 <script src="https://straura.jp/widgets/legacy-migration.js" defer></script>
 ```
 
 ### 弦楽器レッスン
 
 ```html
-<straura-migration variant="lesson"><a href="https://straura.jp/ja/lessons/">新しいレッスンページはこちら</a></straura-migration>
+<div data-straura-migration="lesson"><a href="https://straura.jp/ja/lessons/">新しいレッスンページはこちら</a></div>
 <script src="https://straura.jp/widgets/legacy-migration.js" defer></script>
 ```
 
 ### 無料楽譜ライブラリ
 
 ```html
-<straura-migration variant="scores"><a href="https://straura.jp/ja/scores/">新しい楽譜ライブラリはこちら</a></straura-migration>
+<div data-straura-migration="scores"><a href="https://straura.jp/ja/scores/">新しい楽譜ライブラリはこちら</a></div>
 <script src="https://straura.jp/widgets/legacy-migration.js" defer></script>
 ```
 
@@ -64,8 +65,8 @@
 
 | 属性 | 値 | 既定 |
 |---|---|---|
-| `variant` | `top` / `lesson` / `scores`（文言とボタンの組） | `top` |
-| `heading-level` | `2`〜`4` | `2` |
+| `data-straura-migration` | `top` / `lesson` / `scores`（文言とボタンの組） | `top` |
+| `data-heading-level` | `2`〜`4` | `2` |
 
 ## リンク先と計測
 
