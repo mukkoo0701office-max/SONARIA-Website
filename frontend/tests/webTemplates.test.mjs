@@ -112,7 +112,7 @@ test("体験版: 5 ページ・noindex・demo モード・販売ページへ戻�
     assert.match(mode, /"backUrl":\{"ja":"\.\.\/\.\.\/ja\/business\/web\/personal\/#designs","en":"\.\.\/\.\.\/en\/business\/web\/personal\/#designs"\}/);
     assert.ok(!/business\/web\/(templates|consult)\//.test(mode), "旧ページへのリンクが残っている");
     // 日本語は申込フォーム（どのデザインから来たかを渡す）、英語は企業・事業者向けの見積もりフォームへ（申込フォームは日本語だけ。0013 #6）
-    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/apply/\\?template=${id}&from=demo","en":"\\.\\./\\.\\./en/business/web/company/\\?from=demo#estimate"`));
+    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/apply/\\?template=${id}&from=demo","en":"\\.\\./\\.\\./en/business/web/company/#estimate"`));
     for (const f of ["assets/template.js", "assets/base.css", "assets/theme.css", "content.js"]) assert.ok(fs.existsSync(path.join(out, id, f)), `${id}/${f}`);
   }
   fs.rmSync(out, { recursive: true, force: true });

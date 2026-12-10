@@ -3,7 +3,7 @@
 //
 // 不変ルール:
 //   - 金額は priceRange が null の間は出さない（「個別お見積もり」だけ）。値を入れたときだけ「目安：〇〇円〜」を出す（tests/webCompany.test.mjs）
-//   - 「対応できること」には、STRAURA で実際に動いている仕組みだけを挙げる。上限は「このサイト（straura.jp）と同じ水準まで」
+//   - 「対応できること」には、STRAURA に組み込んである仕組みだけを挙げる。上限は「このサイト（straura.jp）と同じ水準まで」
 //   - 事例は STRAURA 自身のサイトだけ（自社サイトの事例と明記する）。お客様の声は 0 件のため出さない。架空の実績・人数を作らない
 //   - 見積もりフォームの受付関数（supabase/functions/_shared/validate.ts）は変えない。12 の機能のうち、既存の値に当たる 5 つは
 //     features[] に入れ、12 すべての表示名は message の先頭の 1 行（【希望機能】…）にまとめて送る
@@ -128,7 +128,7 @@ const ja: CompanyCopy = {
   },
   capabilities: {
     heading: "対応できること",
-    lead: "最大で、このサイト（straura.jp）と同じ水準まで対応します。STRAURA で実際に動いている仕組みは、次のとおりです。",
+    lead: "最大で、このサイト（straura.jp）と同じ水準まで対応します。STRAURA に組み込んである仕組みは、次のとおりです。",
     items: [
       { title: "6 言語の表示", body: "日本語・英語・ドイツ語・フランス語・スペイン語・イタリア語。言語ごとの URL と、検索エンジン向けの設定を含みます。" },
       { title: "予約", body: "お客様が希望の日時を送り、事業者が確かめて確定する予約の受付です。" },
@@ -228,7 +228,7 @@ const en: CompanyCopy = {
   },
   capabilities: {
     heading: "What we can build",
-    lead: "Up to the same level as this site (straura.jp). These are the systems currently running on STRAURA:",
+    lead: "Up to the same level as this site (straura.jp). These are the systems built into STRAURA:",
     items: [
       { title: "Six languages", body: "Japanese, English, German, French, Spanish and Italian, with a URL for each language and search-engine settings." },
       { title: "Booking", body: "Customers send the dates and times they would like, and the business checks and confirms them." },
@@ -259,7 +259,7 @@ const en: CompanyCopy = {
     heading: "How it works",
     steps: [
       { title: "Enquiry", body: "Send the features you need and your requests through the quote form." },
-      { title: "Hearing", body: "We learn about your business and how your work runs today." },
+      { title: "Consultation call", body: "We learn about your business and how your work runs today." },
       { title: "Quote", body: "We propose a structure, a price and a schedule." },
       { title: "Contract", body: "We go ahead only once you are happy with the proposal." },
       { title: "Build", body: "You review the screens as we build them." },

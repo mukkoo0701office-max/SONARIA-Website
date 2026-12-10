@@ -104,7 +104,7 @@ export function buildTemplates(opts) {
           // 戻り先は個人向けのページの 3つのデザイン（2026-12-10 の整理で比較ページを統合）
           backUrl: opts.backUrl ?? { ja: "../../ja/business/web/personal/#designs", en: "../../en/business/web/personal/#designs" },
           // 日本語は申込フォーム（デザインを選んだ状態）、英語は企業・事業者向けの見積もりフォーム（申込フォームは日本語だけ。docs/decisions/0013 #6）
-          consultUrl: { ja: `../../ja/business/web/apply/?template=${id}&from=demo`, en: `../../en/business/web/company/?from=demo#estimate` },
+          consultUrl: { ja: `../../ja/business/web/apply/?template=${id}&from=demo`, en: `../../en/business/web/company/#estimate` },
         }
       : { demo: false };
     write("mode.js", `// 表示モード。demo: true は STRAURA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);
