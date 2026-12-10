@@ -36,6 +36,7 @@ export const en: Dictionary = {
     privacy: "Privacy policy",
     commerce: "Specified Commercial Transactions Act notice",
     scoreTerms: "Score terms of use",
+    webTerms: "Website production terms",
   },
   header: {
     mainNavLabel: "Main menu",
@@ -106,6 +107,7 @@ export const en: Dictionary = {
       privacy: { title: "Privacy policy", catchCopy: "", cta: "Learn more" },
       commerce: { title: "Specified Commercial Transactions Act notice", catchCopy: "", cta: "Learn more" },
       scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
+      webTerms: { title: "Website production terms", catchCopy: "", cta: "Learn more" },
     },
   },
   homeScoreSearch: {
@@ -635,22 +637,40 @@ export const en: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Notice under the Specified Commercial Transactions Act",
-      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances).",
+      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production).",
       sections: [
         { heading: "Seller", items: ["STRAURA"] },
         { heading: "Person in charge, address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
         { heading: "Contact", items: ["Please use the contact page. We reply by email."] },
-        { heading: "Prices", items: ["Shown on each service page and in the request form (tax included). Customers in Japan pay in JPY; customers outside Japan pay in USD.", "For performances, we confirm the price after reviewing your request and sending a quote. Lesson fees and payment methods are explained individually after you apply."] },
-        { heading: "Other charges", items: ["Bank transfer fees are paid by the customer. Internet connection and data charges are paid by the customer."] },
-        { heading: "Payment methods", items: ["Credit card (processed by Stripe)", "Bank transfer (customers in Japan only)"] },
-        { heading: "When payment is due", items: ["Full payment is required before work or the performance (prepayment). Please pay by the deadline in the payment notice we send once the price is confirmed."] },
-        { heading: "When the service is provided", items: ["We start work after confirming your payment and deliver by the date we told you. Files are sent by email or a file transfer service. Performances take place at the booked date and time."] },
+        { heading: "Prices", items: ["Shown on each service page and in the request form (tax included). Customers in Japan pay in JPY; customers outside Japan pay in USD.", "For performances, we confirm the price after reviewing your request and sending a quote. Lesson fees and payment methods are explained individually after you apply.", "Website production prices are shown on the application page (tax included, JPY). Early-bird prices apply in the order of applications (provisional bookings); if payment is not made within 7 days, the place passes to the next applicant."] },
+        { heading: "Other charges", items: ["Bank transfer fees are paid by the customer. Internet connection and data charges are paid by the customer.", "For website production, domain registration and renewal fees and fees for paid third-party services are paid by the customer."] },
+        { heading: "Payment methods", items: ["Credit card (processed by Stripe)", "Bank transfer (customers in Japan only)", "Website production can be paid by credit card only."] },
+        { heading: "When payment is due", items: ["Full payment is required before work or the performance (prepayment). Please pay by the deadline in the payment notice we send once the price is confirmed.", "For website production, payment is due within 7 days of the application (provisional booking); on request, we may extend this once by 7 days."] },
+        { heading: "When the service is provided", items: ["We start work after confirming your payment and deliver by the date we told you. Files are sent by email or a file transfer service. Performances take place at the booked date and time.", "For website production, we start after confirming your payment and your accounts, and deliver by publishing the site on your own account at the time agreed in our meeting."] },
         { heading: "Cancellation and refunds (fingering and bowing, recording)", items: ["If you cancel before we start work, we refund the full amount paid.", "Once work has started, we cannot accept cancellations or refunds.", "We fix any errors on our side free of charge."] },
         { heading: "Cancellation and refunds (lessons)", items: ["If you let us know by the day before the lesson, you can cancel free of charge (any amount paid is refunded in full) or reschedule.", "Cancellations on the day of the lesson are charged at half the lesson fee."] },
         { heading: "Cancellation and refunds (performances)", items: ["We explain these individually when we send a quote."] },
+        { heading: "Cancellation and refunds (website production)", items: ["You can cancel free of charge at any time before payment.", "After payment, we refund the full amount if you cancel before production starts. Cancellations after production starts (after we finalise the specification and notify you by email) cannot be refunded.", "See the website production terms for details."] },
         { heading: "Requirements", items: ["Deliverables are PDF (scores) or WAV (audio) files. Please make sure you can open or play them."] },
       ],
-      footnote: "Established: 29 November 2026. Revised: 8 December 2026 (lesson cancellation and refunds added). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). This translation is provided for reference only; the Japanese version prevails.",
+    },
+    // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
+    webTerms: {
+      title: "Website production terms (Japanese only)",
+      lead: "STRAURA's website production service is offered in Japanese to customers in Japan only. The terms below are provided in Japanese.",
+      sections: [
+        { heading: "1. サービスの内容", items: ["本サービスは、STRAURA のテンプレートをもとにしたホームページの制作と、公開までの初期サポートです。", "標準の範囲は、申込ページに示すページ数・内容に加えて、修正 1 回と、通話・ビデオ通話・対面のいずれかでのアドバイス 1 回です。納品後のご質問には、申込ページに示す期間、メールでお答えします。", "標準の範囲を超えるご依頼は、事前にお見積もりをお伝えし、ご承諾をいただいてから行います。", "納品後の更新・保守、独自の機能の開発は、本サービスに含みません。"] },
+        { heading: "2. 料金とお支払い", items: ["料金は、申込ページに表示した金額（税込み）です。先着の価格は、お申し込み（仮受付）の順に適用します。7 日以内にお支払いがない場合、その枠は次にお申し込みの方に回ります。", "お支払いはクレジットカード（Stripe による決済）のみです。お申し込み（仮受付）から 7 日以内にお支払いください。ヒアリングの日程が合わないなどのご相談があった場合は、STRAURA の判断で、1 回に限り 7 日延長することがあります。", "期限までにお支払いがない場合、仮受付は取り消され、枠は次にお申し込みの方に引き継がれます。", "ドメインの取得・更新費用、有料のサーバー・フォームなどの外部サービスの料金、外部の AI サービスの料金は、本サービスの料金に含まず、お客様のご負担となります。"] },
+        { heading: "3. お客様のアカウントとホームページの権利", items: ["ホームページのデータ（GitHub のリポジトリ）、公開先（Cloudflare）、ドメインは、お客様ご自身のアカウントでお持ちいただきます。アカウントの作成は、制作の前に手順書と画面共有でお手伝いします。", "STRAURA は、制作の間だけ、お客様のリポジトリに共同編集者として参加します。お客様のアカウントのパスワードはお預かりしません。納品後、共同編集者の招待はお客様の判断で外すことができます。", "納品したホームページの文章・画像・デザインは、お客様のホームページとして自由にお使いいただき、変更していただけます。ただし、もとになった STRAURA のテンプレートそのものを、ほかの方に販売・配布することはできません。"] },
+        { heading: "4. お客様にご用意いただくもの", items: ["掲載する文章・写真・ロゴなどの素材は、お客様に権利があるもの、または使用の許可を得たものをご用意ください。", "写真に写っている方の掲載の承諾は、お客様が得てください。", "お客様がご用意した素材が第三者の権利を侵害していた場合は、お客様の責任で解決していただきます。"] },
+        { heading: "5. キャンセル・返金", items: ["お支払いの前は、いつでも無料で取りやめられます。", "お支払いのあと、制作を始める前であれば、全額を返金します（決済の手数料は STRAURA が負担します）。「制作を始める」とは、仕様書を確定し、制作の開始をメールでお知らせした時点をいいます。", "制作を始めたあとの取りやめは、返金できません。", "STRAURA の都合で制作できなくなった場合は、全額を返金します。"] },
+        { heading: "6. 納品", items: ["プレビューへの修正 1 回を反映してお客様に承認いただいたあと、お客様のアカウントでの公開の設定と、アドバイス 1 回を終えた時点を納品とします。", "プレビューをお送りしてから 30 日たってもお返事がない場合は、その時点の内容で納品したものとします。公開の設定とアドバイスは、その後ご連絡をいただいたときに行います。"] },
+        { heading: "7. 実績・ご感想の掲載", items: ["制作したホームページを STRAURA の実績として紹介すること、ご感想を掲載することは、お客様の承諾をいただいた場合に限ります。", "承諾は任意です。承諾の有無で料金や対応が変わることはありません。"] },
+        { heading: "8. 責任の範囲", items: ["GitHub・Cloudflare・ドメインの事業者など、外部サービスの障害・仕様変更・料金の変更によって生じた影響について、STRAURA に故意または重大な過失がある場合を除き、責任を負いません。", "STRAURA がお客様に損害を賠償する場合、STRAURA に故意または重大な過失がある場合を除き、お支払いいただいた本サービスの料金を上限とします。"] },
+        { heading: "9. 規約の変更", items: ["この規約を変更する場合は、このページでお知らせします。お申し込み済みの方には、お申し込みの時点の規約を適用します。"] },
+      ],
+      footnote: "制定日: 2026年12月10日",
     },
     profile: {
       title: "About the curator",

@@ -17,7 +17,8 @@ export type PageKey =
   | "apply"
   | "privacy"
   | "commerce"
-  | "scoreTerms";
+  | "scoreTerms"
+  | "webTerms";
 
 export const pagePaths: Record<PageKey, string> = {
   home: "/",
@@ -38,6 +39,8 @@ export const pagePaths: Record<PageKey, string> = {
   commerce: "/legal/commerce/",
   // 楽譜の利用条件・権利者の方へ（2026-12-08。公開停止の依頼の窓口）
   scoreTerms: "/legal/scores/",
+  // ホームページ制作の利用規約（2026-12-10。docs/decisions/0013。申込フォームは日本語のみのため本文は日本語）
+  webTerms: "/legal/web/",
 };
 
 // ヘッダーのナビ（トップページ改修指示書 v1.0 §2 をもとに、2026-12-03 運営者の指示で変更）
