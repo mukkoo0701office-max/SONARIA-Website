@@ -15,6 +15,7 @@ import {
   webOrderMaterials,
   webOrderTemplates,
   webSalesCopy,
+  webSalesEnNotice,
   webSalesPath,
 } from "../src/data/webSales.ts";
 import * as webSales from "../src/data/webSales.ts";
@@ -211,4 +212,31 @@ test("表記: 「お客様」にそろえる・体験版の案内は標準の範
   assert.ok(!/ご希望に合わせて設計できます|shape booking forms, search/.test(engine), "独自の予約・検索の仕組みを約束する文言がある");
   assert.match(engine, /標準の範囲を超えるご要望は、内容をうかがって別にお見積もりします/);
   assert.match(engine, /quoted separately/);
+});
+
+// 2026-12-10（親 #26・分担1の調査 6章）: AI対応の打ち出し。言ってよいのは「無料の ChatGPT・Claude に変更案を作ってもらい、
+// ご自身が GitHub の画面で反映する運用」まで。AI が直接書き込む・自動で更新・完全無料・ワンクリックで戻せる・プレビューは非公開・
+// スマホアプリだけで更新、は書かない
+test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書く", () => {
+  const t = webSalesCopy();
+  const all = JSON.stringify([t, webApplyCopy(), webSalesEnNotice()]);
+  assert.match(t.hero.title, /AI対応ホームページ制作パッケージ/);
+  assert.match(t.update.lead, /変更案を作ってもらい、ご自身が GitHub の画面で反映する運用/);
+  assert.match(t.update.recovery, /前の版に戻せます/);
+  assert.match(t.update.caution.join(""), /自動で書き換えるわけではありません/);
+  assert.match(t.update.caution.join(""), /直接書き込む機能は前提にしていません/);
+  assert.ok(t.excludes.notIncluded.some((x) => /AI が自動でサイトを書き換える仕組み/.test(x)));
+  for (const ng of [
+    /自動で更新します|自動で直します|自動でサイトを更新します|AI が更新します/,
+    /直接書き込みます|直接書き込めます|writes? (directly )?to GitHub for you/i,
+    /Claude Code/,
+    /完全無料|ずっと無料|永久無料|completely free|free forever/i,
+    /ワンクリック|1 ?クリックで|one[- ]click/i,
+    /失敗しない|誰でも簡単/,
+    /プレビューは非公開|非公開のプレビュー|private preview/i,
+    /スマホアプリだけ|アプリだけで更新/,
+  ]) {
+    assert.ok(!ng.test(all), `言わない表現がある: ${ng}`);
+  }
+  assert.ok(!/5 ?ページまで|20 ?枚|14 ?日|6 ?ページ目/.test(all), "[提案] の数字がある");
 });

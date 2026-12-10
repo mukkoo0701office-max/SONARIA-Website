@@ -78,6 +78,28 @@ export default async function Page({ params }: Props) {
           </dl>
         </section>
 
+        {/* 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
+        <section aria-labelledby="ws-update" className="mt-12">
+          <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
+          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
+          <ol className="mt-5 grid gap-3 text-[14px] leading-relaxed">
+            {t.update.steps.map((step, i) => (
+              <li key={step} className="flex gap-3">
+                <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-navy text-[12px] font-bold text-navy">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[14px] leading-relaxed">{t.update.recovery}</p>
+          <ul className="mt-4 grid gap-1.5 rounded-control border border-line bg-paper p-4 text-[13px] leading-relaxed">
+            {t.update.caution.map((c) => (
+              <li key={c}>・{c}</li>
+            ))}
+          </ul>
+        </section>
+
         {/* 4 含まれないもの・別途の費用（申込の前に必ず目に入る位置） */}
         <section aria-labelledby="ws-excludes" className="mt-12">
           <SectionHeading id="ws-excludes">{t.excludes.heading}</SectionHeading>
