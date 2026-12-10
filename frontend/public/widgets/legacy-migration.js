@@ -103,7 +103,7 @@
     ".logo{font-family:var(--serif);font-size:20px;line-height:1;letter-spacing:.08em;color:#FFFFFF}",
     ".tag{font-size:9px;letter-spacing:.22em;color:var(--gold);white-space:nowrap}",
     ".eyebrow{font-size:11px;font-weight:700;letter-spacing:.25em;color:var(--gold);text-shadow:0 1px 6px rgba(24,43,69,.6)}",
-    ".heading{margin-top:6px;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.35;letter-spacing:.04em;color:#FFFFFF}",
+    ".heading{margin-top:6px;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.35;letter-spacing:.03em;color:#FFFFFF}",
     ".lead{margin-top:8px;font-size:14px;line-height:1.75;color:rgba(255,255,255,.92)}",
 
     // ── 本文
@@ -123,8 +123,8 @@
     ".closing{margin-top:16px;font-size:14px;color:var(--muted)}",
 
     // 主ボタン（ネイビーのピル型）
-    ".cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:52px;padding:14px 26px;border-radius:999px;",
-    "background:var(--navy);color:#FFFFFF;font-size:15px;font-weight:700;letter-spacing:.06em;line-height:1.4;text-align:center;text-decoration:none;",
+    ".cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:52px;padding:14px 18px;border-radius:999px;",
+    "background:var(--navy);color:#FFFFFF;font-size:15px;font-weight:700;letter-spacing:.03em;line-height:1.4;text-align:center;text-decoration:none;",
     "transition:background-color .15s ease}",
     ".cta:hover{background:var(--navy-2)}",
 
@@ -156,7 +156,7 @@
     ".label::before{content:'';width:18px;height:1px;background:var(--gold)}",
     ".note{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.6;color:var(--navy);font-weight:600}",
     ".note svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--gold)}",
-    ".compact .cta{margin-top:16px;min-height:48px}",
+    ".compact .cta{margin-top:16px;min-height:48px;font-size:14.5px}",
 
     // フォーカスリング: ネイビーの外枠＋白いすき間（写真の上でも白地でも見える）
     "a:focus{outline:none}",
@@ -178,6 +178,8 @@
     ".body{padding:30px 44px 34px}",
     ".cards{grid-template-columns:1fr 1fr;gap:14px}",
     "}",
+    // スマホ（幅 305px 前後）では見出し・ボタンの文字が折り返さないよう小さめにし、少し広ければ戻す
+    "@container straura (min-width:360px){.heading{font-size:26px;letter-spacing:.04em}.cta{padding:14px 26px;letter-spacing:.06em}.compact .cta{font-size:15px}}",
     "@container straura (min-width:420px){.thumb{width:116px}}",
     // 小型版: 写真を左、本文を右に
     "@container straura (min-width:540px){",
