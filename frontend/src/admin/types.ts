@@ -28,7 +28,33 @@ export type AdminUser = {
 };
 
 // ── 問い合わせ・案件 ─────────────────────────────────────
-export type InquiryKind = "lesson" | "recording" | "performance" | "teacher" | "bowing" | "general";
+export type InquiryKind = "lesson" | "recording" | "performance" | "teacher" | "bowing" | "general" | "web";
+
+// ── ホームページ制作のキャンペーン（docs/web-business/02。データベースの web_campaign_*） ──
+export type WebSlotStatus = "held" | "confirmed" | "expired" | "withdrawn" | "cancelled" | "consumed";
+export type WebCampaignTier = { id: string; sort: number; label: string; priceJpy: number; capacity: number | null; active: boolean; closedAt?: string; confirmed: number; pending: number };
+export type WebSlot = {
+  id: string;
+  inquiryId: string;
+  receiptNo: string;
+  name: string;
+  tierId: string;
+  tierLabel: string;
+  priceJpy: number;
+  status: WebSlotStatus;
+  heldUntil?: string;
+  extended: boolean;
+  isTest: boolean;
+  createdAt: string;
+};
+export type WebCampaignAdmin = {
+  status: "open" | "paused" | "closed";
+  holdDays: number;
+  tiers: WebCampaignTier[];
+  revenueJpy: number;
+  slots: WebSlot[];
+  events: { action: "status" | "capacity" | "price"; data: Record<string, unknown>; note?: string; createdAt: string }[];
+};
 
 /** 既読・返信の状態（案件の進行とは別に持つ） */
 export type ReadState = "unread" | "read";

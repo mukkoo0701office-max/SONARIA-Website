@@ -29,6 +29,7 @@
 - 枠を戻した場合、その価格の枠は**次に申し込んだ人**に割り当てる（「先着 5 名」は成立した 5 名を指す）[確定 2026-12-10・運営者が一任]
 - 仮受付の期限は **7 日** [確定 2026-12-10・運営者が一任]。管理人が 1 回だけ 7 日延長できる（ヒアリングの日程が合わないときなど）
 - 期限切れの処理は、**新しく作る毎時の定期処理**で行う（未実装。Supabase の pg_cron か GitHub Actions の定期実行）。表示用の集計でも期限を過ぎた仮受付は数えない（定期処理の遅れで人数がずれない）
+  - 実装（feature/web-sales-p0）: GitHub Actions の毎時の定期実行（`.github/workflows/web-campaign-expire.yml`）が `public.web_campaign_expire_due()` を呼ぶ。既存の keepalive.yml と同じ「公開キーで RPC を呼ぶ」形にそろえ、pg_cron の拡張・新しい秘密情報を増やさない。受付時（`private.accept_web_order`）と管理画面の表示時（`admin_web_campaign`）にも同じ処理を行う
 
 ## 2.3 表示（販売ページ・申込フォーム）
 
@@ -108,7 +109,7 @@ web_campaign_reserve(submission_id, email, expected_tier, expected_price_jpy)
 - Webhook で入金を確認したら、枠を `confirmed` にする（既存の入金の記録と同じ処理の中で）
 - 支払いの期限は仮受付の期限と同じ。過ぎたら決済の案内も取り消す
 - カードのみ: Web 制作の案件では銀行振込の案内を作らない（受付関数・管理画面の両方で止める）
-- **前提**: Stripe の本番の鍵（運営者の承認）と、特定商取引法の表示・Web 制作の利用規約の追加（[要決定]）
+- **前提**: Stripe の本番の鍵（運営者の承認）と、特定商取引法の表示・Web 制作の利用規約の追加（2026-12-10 作成。`/legal/commerce/`・`/legal/web/`）
 
 ## 2.7 キャンセルの扱い（明文化する文言。2026-12-10 運営者が一任 → この文言を採用）
 

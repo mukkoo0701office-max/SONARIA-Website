@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import TestDataCard from "./TestDataCard";
+import { WebCampaignCard } from "./payments/WebCampaign";
 import { bankLines } from "../bank";
 import type { BankAccount, PriceItem } from "../types";
 import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Table } from "../ui";
@@ -256,6 +257,8 @@ export default function PricesView() {
       <LoadState status={data.status} empty={rows.length === 0} onRetry={data.reload}>
         <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
           <div className="grid min-w-0 gap-4">
+            {/* ホームページ制作のキャンペーン（価格の正本は web_campaign_tiers。料金マスタとは別に持つ。docs/web-business/02 §2.1） */}
+            <WebCampaignCard />
             <Card title={p.current}>
               <Table
                 head={

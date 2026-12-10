@@ -1,22 +1,23 @@
-// ホームページテンプレート（Web・AI 事業。docs/decisions/0006）の保護テスト。
-// 販売開始前に購入できる状態にしない・体験版から外部へ送信しない・体験版と正式版をモードで切り替える、を固定する
+// ホームページのデザイン（docs/decisions/0006 → 0013）の保護テスト。
+// 旧プランの価格を出さない・体験版から外部へ送信しない・体験版と正式版をモードで切り替える、を固定する
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildTemplates, readContent, templateIds as builtIds, templatePages } from "../../templates/build.mjs";
-import { templateCopy, templateIds, templatePricing, templateSales, templateSalesPath, demoPath } from "../src/data/webTemplates.ts";
+import * as webTemplates from "../src/data/webTemplates.ts";
+const { templateCopy, templateIds, templateSalesPath, demoPath } = webTemplates;
 
 const templatesDir = new URL("../../templates/", import.meta.url).pathname;
 
-test("販売開始フラグは false（本番の決済・配布が整い、運営者が承認するまで売らない）", () => {
-  assert.equal(templateSales.open, false);
-});
-
-test("予定価格は管理しやすい 1 か所にある", () => {
-  assert.equal(templatePricing.template, 9800);
-  assert.equal(templatePricing.withSupport, 19800);
+test("旧プラン（テンプレート単体 9,800 円・対面サポート付き 19,800 円）を持たない・出さない（0013）", () => {
+  assert.equal("templatePricing" in webTemplates, false);
+  assert.equal("templateSales" in webTemplates, false);
+  const text = JSON.stringify([templateCopy("ja"), templateCopy("en")]);
+  assert.ok(!/9,?800|19,?800|対面サポート|In-person support|予定価格|Planned prices/.test(text), "旧プランの文言が残っている");
+  const page = fs.readFileSync(new URL("../src/app/[locale]/business/web/templates/page.tsx", import.meta.url), "utf8");
+  assert.ok(!/templatePricing|pricing\.plans|t\.support/.test(page));
 });
 
 test("販売ページのテンプレートと、組み立てるテンプレートが一致する", () => {
@@ -104,8 +105,8 @@ test("体験版: 5 ページ・noindex・demo モード・販売ページへ戻�
     const mode = fs.readFileSync(path.join(out, id, "mode.js"), "utf8");
     assert.match(mode, /"demo":true/);
     assert.match(mode, /\.\.\/\.\.\/ja\/business\/web\/templates\//);
-    // 制作相談へは、どのテンプレートから来たかを渡す
-    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/consult/\\?template=${id}&from=demo"`));
+    // 日本語は申込フォーム、英語は相談フォームへ。どのデザインから来たかを渡す（申込フォームは日本語だけ。0013 #6）
+    assert.match(mode, new RegExp(`"consultUrl":\\{"ja":"\\.\\./\\.\\./ja/business/web/apply/\\?template=${id}&from=demo","en":"\\.\\./\\.\\./en/business/web/consult/\\?template=${id}&from=demo"`));
     for (const f of ["assets/template.js", "assets/base.css", "assets/theme.css", "content.js"]) assert.ok(fs.existsSync(path.join(out, id, f)), `${id}/${f}`);
   }
   fs.rmSync(out, { recursive: true, force: true });

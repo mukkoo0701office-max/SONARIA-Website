@@ -3,8 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { readConsultQuery, consultHref, webBudgets, webConsultCopy, webConsultTemplates, webCustomItems, webDeadlines, webFeatures, webFrom, webLimits, webPlans } from "../src/data/webConsult.ts";
-import { WEB_BUDGETS, WEB_CUSTOM, WEB_DEADLINES, WEB_FEATURES, WEB_FROM, WEB_PLANS, WEB_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
+import * as webConsult from "../src/data/webConsult.ts";
+import { WEB_BUDGETS, WEB_CUSTOM, WEB_DEADLINES, WEB_FEATURES, WEB_FROM, WEB_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
+import * as validate from "../../supabase/functions/_shared/validate.ts";
+const { readConsultQuery, consultHref, webBudgets, webConsultCopy, webConsultTemplates, webCustomItems, webDeadlines, webFeatures, webFrom, webLimits } = webConsult;
 import { describeSubmission } from "../src/admin/replies/describe.ts";
 
 const payload = {
@@ -15,7 +17,7 @@ const payload = {
   message: "",
   contact: { name: "山本 さくら", email: "sakura@example.com" },
   consent: true,
-  webConsult: { template: "natural", plan: "support", customItems: ["colors", "photos"], business: "さくらピアノ教室", phone: "090-1234-5678", purpose: "生徒募集", customization: "色を緑に", features: ["booking", "news"], deadline: "within3m", budget: "100k_300k", from: "demo" },
+  webConsult: { template: "natural", customItems: ["colors", "photos"], business: "さくらピアノ教室", phone: "090-1234-5678", purpose: "生徒募集", customization: "色を緑に", features: ["booking", "news"], deadline: "within3m", budget: "100k_300k", from: "demo" },
 };
 
 test("画面の選択肢と受付関数の検証が同じ", () => {
@@ -24,7 +26,6 @@ test("画面の選択肢と受付関数の検証が同じ", () => {
   assert.deepEqual([...webDeadlines], [...WEB_DEADLINES]);
   assert.deepEqual([...webBudgets], [...WEB_BUDGETS]);
   assert.deepEqual([...webFrom], [...WEB_FROM]);
-  assert.deepEqual([...webPlans], [...WEB_PLANS]);
   assert.deepEqual([...webCustomItems], [...WEB_CUSTOM]);
 });
 
@@ -44,7 +45,10 @@ test("許可していない値・項目は受け付けない（テンプレー�
   assert.equal(bad({ features: ["booking", "payment"] }), false);
   assert.equal(bad({ features: ["booking", "booking"] }), false);
   assert.equal(bad({ deadline: "tomorrow" }), false);
-  assert.equal(bad({ plan: "premium" }), false);
+  // 旧プランの選択は 0013 で廃止。新しい送信に plan は付けられない
+  assert.equal(bad({ plan: "support" }), false);
+  assert.equal("webPlans" in webConsult, false);
+  assert.equal("WEB_PLANS" in validate, false);
   assert.equal(bad({ customItems: ["colors", "hacking"] }), false);
   assert.equal(bad({ budget: "1000000" }), false);
   assert.equal(bad({ phone: "call me" }), false);
@@ -82,8 +86,14 @@ test("管理画面: 希望テンプレート・機能・カスタマイズ・納
   const raw = { kind: "contact", locale: "ja", payload, estimate: null, receiptNo: "SN-261204-ABCDE", receivedAt: "2026-12-04T00:00:00Z" };
   const { sections } = describeSubmission(raw, "ja");
   const rows = sections[0].rows.map((r) => `${r.label}=${r.value}`);
-  for (const want of ["お問い合わせの種類=ホームページ制作のご相談・お見積もり", "希望のデザイン=Natural", "ご希望のプラン=対面サポート付き", "変えたいところ=色・フォント、写真の差し替え", "屋号・事業名=さくらピアノ教室", "必要な機能=予約フォーム、お知らせ・ブログ", "希望の納期=3か月以内", "予算の目安=10万〜30万円"]) {
+  for (const want of ["お問い合わせの種類=ホームページ制作のご相談・お見積もり", "希望のデザイン=Natural", "変えたいところ=色・フォント、写真の差し替え", "屋号・事業名=さくらピアノ教室", "必要な機能=予約フォーム、お知らせ・ブログ", "希望の納期=3か月以内", "予算の目安=10万〜30万円"]) {
     assert.ok(rows.includes(want), `${want} / ${rows.join(" | ")}`);
   }
   assert.equal(sections.find((s) => s.title === "その他の項目"), undefined);
+});
+
+test("管理画面: 廃止前の案件の旧プランは原文のまま読める", () => {
+  const old = { ...payload, webConsult: { ...payload.webConsult, plan: "support" } };
+  const { sections } = describeSubmission({ kind: "contact", locale: "ja", payload: old, estimate: null, receiptNo: "SN-261204-ABCDE", receivedAt: "2026-12-04T00:00:00Z" }, "ja");
+  assert.ok(sections[0].rows.some((r) => r.label.startsWith("ご希望のプラン") && r.value === "support"));
 });

@@ -10,6 +10,7 @@ import { caseTone } from "../theme";
 import type { CaseStatus, Inquiry, InquiryMessage, PaymentStatus } from "../types";
 import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
+import { WebSlotPanel } from "./payments/WebCampaign";
 import ReplyComposer from "./reply/ReplyComposer";
 import DeleteDialog from "../DeleteDialog";
 import type { Purpose } from "../replies/engine";
@@ -38,7 +39,7 @@ export default function InquiryDetailView() {
 
   const inq = data.data?.inquiry;
   // 運指・運弓・録音・演奏依頼は「料金・お支払い」で金額と決済を管理する（レッスンは従来の項目のまま）
-  const billedOnline = !!inq && (inq.kind === "bowing" || inq.kind === "recording" || inq.kind === "performance");
+  const billedOnline = !!inq && (inq.kind === "bowing" || inq.kind === "recording" || inq.kind === "performance" || inq.kind === "web");
   const [form, setForm] = useState<InquiryPatch & { note: string }>({ note: "" });
   const [flash, setFlash] = useState<string | null>(null);
   const [caseError, setCaseError] = useState<string | null>(null);
@@ -173,10 +174,11 @@ export default function InquiryDetailView() {
     if (x.trashedAt) return { label: t.detail.restore, run: () => organize("restore") };
     if (x.caseStatus === "completed" || x.caseStatus === "cancelled") return x.archivedAt ? null : { label: t.detail.archive, run: () => organize("archive") };
     const openBankPay = (pays.data ?? []).find((p) => p.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(p.status));
-    if (billedOnline && x.caseStatus === "paid" && x.raw) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
+    // ホームページ制作には「作業開始」「納品」の返信文がまだ無い（purposesByKind の web_order）。返信は最初の連絡・フォローだけ
+    if (billedOnline && x.kind !== "web" && x.caseStatus === "paid" && x.raw) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
     if (openBankPay && x.caseStatus === "awaiting_payment") return { label: t.detail.nextReceipt, run: () => openBank(openBankPay.id) };
     if (x.replyState === "unreplied") return { label: t.detail.writeReply, run: () => openReply() };
-    if (billedOnline && x.caseStatus === "in_progress" && x.raw) return { label: t.detail.nextDelivery, run: () => openReply("delivery") };
+    if (billedOnline && x.kind !== "web" && x.caseStatus === "in_progress" && x.raw) return { label: t.detail.nextDelivery, run: () => openReply("delivery") };
     if (x.caseStatus === "delivered" || x.caseStatus === "in_progress" || x.caseStatus === "booked" || x.caseStatus === "paid") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
     if (x.caseStatus === "awaiting_payment") return { label: t.detail.nextWaitPay };
     if (x.caseStatus === "quoted") return { label: t.detail.nextWaitReply };
@@ -462,7 +464,9 @@ export default function InquiryDetailView() {
                   </div>
                 </Card>
 
-                {billedOnline && <PaymentPanel inquiry={inq} onChanged={data.reload} />}
+                {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払いはカードのみ・金額は枠の価格（docs/web-business/02 §2.6） */}
+                {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={data.reload} />}
+                {billedOnline && <PaymentPanel inquiry={inq} onChanged={data.reload} cardOnly={inq.kind === "web"} />}
 
                 <Card title={t.detail.attachments} id="d-files">
                   {inq.attachments.length === 0 ? (

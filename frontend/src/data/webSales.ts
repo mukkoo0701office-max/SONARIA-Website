@@ -1,0 +1,437 @@
+// ホームページ制作の販売ページ（/business/web/）と申込フォーム（/business/web/apply/）のデータと文言。
+// 決定: docs/decisions/0013-web-service-redesign-20261210.md、設計: docs/web-business/01・02・10
+//
+// 不変ルール:
+//   - 受付状況の人数は、データベースの public.web_campaign_status() が返す実数だけを表示する。仮の数字・作った数字を出さない。
+//     読み込めないときは数字を出さず「受付状況を読み込めませんでした」と出す
+//   - 価格の正本はデータベース（web_campaign_tiers）。価格・定員の数字はこのファイルにも静的な HTML にも持たない
+//     （料金表も、受付状況を読み込めたときだけデータベースの値で出す）。申込の金額はサーバーが確定する
+//   - 支払いはクレジットカードのみ。銀行振込の案内を出さない
+//   - 申込フォームは日本語だけ（0013 #6）。英語のページには申込フォームを出さない
+//   - 実績・ご感想の掲載は任意で、価格や対応に影響しないことを販売ページと確認画面に書く
+//   - 代表・向山有輝の名前は /business/web/ 以下でだけ出してよい（0013 #1。CLAUDE.md の例外）
+//   - 標準の範囲で運営者が決めたのは「修正 1 回」「通話・ビデオ通話・対面のいずれかでアドバイス 1 回」だけ。
+//     ページ数・写真の枚数・文章量・質問の期間の数字は [提案]（docs/web-business/01 §1.2）のため、ここには書かない
+//   - 法人は未設立。法人格を名乗らない
+// 注: Node のテストからも読むため、値の import をしない（型だけ）
+
+export const webSalesPath = "/business/web/";
+export const webApplyPath = "/business/web/apply/";
+// 利用規約・特定商取引法の表示のパスは data/site.ts の pagePaths.webTerms・pagePaths.commerce を使う
+
+/** 仮受付の日数（データベースの web_campaigns.hold_days の初期値と同じ。tests/webSales.test.mjs で確認）。
+ *  画面では、受付状況を読み込めたときはデータベースの値を使い、読み込む前の説明文だけこの値を使う */
+export const webHoldDays = 7;
+
+// ── 申込フォームの選択肢。受付関数の検証（supabase/functions/_shared/validate.ts の WEB_ORDER_*）と同じ値にする ──
+export const webOrderTemplates = ["classic", "modern", "natural", "undecided"] as const;
+export type WebOrderTemplate = (typeof webOrderTemplates)[number];
+export const webOrderMaterials = ["", "ready", "partial", "none", "undecided"] as const;
+export type WebOrderMaterials = (typeof webOrderMaterials)[number];
+export const webOrderLaunch = ["", "within1m", "within3m", "within6m", "undecided"] as const;
+export type WebOrderLaunch = (typeof webOrderLaunch)[number];
+/** どこから来たか（販売ページ・体験版・比較ページ・トップ）。分析と対応の参考 */
+export const webOrderFrom = ["sales", "demo", "compare", "home"] as const;
+export type WebOrderFrom = (typeof webOrderFrom)[number];
+export const webOrderLimits = { business: 100, industry: 100, phone: 30, purpose: 300, pages: 300, message: 2000 } as const;
+
+/** 申込フォームへのリンク（デザインを選んだ状態で開く） */
+export function applyHref(localizedApplyPath: string, template?: WebOrderTemplate, from?: WebOrderFrom): string {
+  const q = new URLSearchParams();
+  if (template && template !== "undecided") q.set("template", template);
+  if (from) q.set("from", from);
+  const s = q.toString();
+  return s ? `${localizedApplyPath}?${s}` : localizedApplyPath;
+}
+
+/** URL の ?template= / ?from= を、許可した値のときだけ読む */
+export function readApplyQuery(search: string): { template: WebOrderTemplate | null; from: WebOrderFrom | null } {
+  const q = new URLSearchParams(search);
+  const t = q.get("template") ?? "";
+  const f = q.get("from") ?? "";
+  return {
+    template: (webOrderTemplates as readonly string[]).includes(t) ? (t as WebOrderTemplate) : null,
+    from: (webOrderFrom as readonly string[]).includes(f) ? (f as WebOrderFrom) : null,
+  };
+}
+
+/** 円の表示（日本語） */
+export const yenJa = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+
+// キャンセルの扱い（docs/web-business/02 §2.7。2026-12-10 運営者が一任 → この文言を採用）
+const cancellationJa =
+  "お支払いの前は、いつでも無料で取りやめられます。お支払いのあと、制作を始める前であれば全額を返金します（Stripe の手数料を含め、STRAURA が負担します）。制作を始めたあとの取りやめは返金できません。取りやめた枠は、次にお申し込みの方に引き継がれます。";
+const optionalJa = "キャンペーン価格でも、制作実績への掲載やご感想の提出は任意です。価格や対応には影響しません。";
+
+// ── 受付状況の表示（販売ページ・申込フォームで共通） ──
+export type CampaignStatusCopy = {
+  heading: string;
+  campaignName: string;
+  loading: string;
+  error: string;
+  paused: string;
+  ended: (regularPrice: string) => string;
+  tierLine: (label: string, price: string) => string;
+  confirmed: (n: number, capacity: number) => string;
+  pending: (n: number) => string;
+  total: (n: number, capacity: number) => string;
+  current: (label: string, price: string) => string;
+  currentLabel: string;
+  optional: string;
+};
+
+const statusJa: CampaignStatusCopy = {
+  heading: "キャンペーンの受付状況",
+  campaignName: "ホームページ制作スタートキャンペーン",
+  loading: "受付状況を読み込んでいます…",
+  error: "受付状況を読み込めませんでした。時間をおいて、もう一度ページを開いてください。",
+  paused: "現在、新しいお申し込みを停止しています。",
+  ended: (p) => `キャンペーンは終了しました。通常価格 ${p}`,
+  tierLine: (l, p) => `${l} ${p}`,
+  confirmed: (n, c) => `${n} / ${c}名 受付済み`,
+  pending: (n) => `（ほか${n}名お手続き中）`,
+  total: (n, c) => `全体 ${n} / ${c}名`,
+  current: (l, p) => `いまお申し込みいただくと：${l} ${p}`,
+  currentLabel: "いまの価格",
+  optional: optionalJa,
+};
+
+// ── 販売ページ ──
+export type WebSalesCopy = {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; title: string; lead: string; apply: string; pausedNote: string };
+  status: CampaignStatusCopy;
+  includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
+  excludes: { heading: string; notIncludedHeading: string; notIncluded: readonly string[]; costsHeading: string; costs: readonly string[] };
+  designs: { heading: string; lead: string; demo: string; apply: string; compare: string };
+  flow: { heading: string; steps: readonly { title: string; body: string }[] };
+  pricing: { heading: string; lead: string; tier: string; price: string; seats: string; capacity: (n: number) => string; unlimited: string; now: string; custom: string; customLink: string; note: string };
+  creator: { heading: string; name: string; role: string; body: readonly string[] };
+  faq: { heading: string; items: readonly { q: string; a: string }[] };
+  extra: { heading: string; lead: string; items: readonly { title: string; body: string }[]; link: string };
+  cta: { heading: string; body: string; button: string; custom: string };
+  legal: { terms: string; commerce: string };
+  yen: (n: number) => string;
+};
+
+const salesJa: WebSalesCopy = {
+  meta: {
+    title: "ホームページ制作",
+    description: "STRAURA のホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。お支払いはクレジットカードのみ。先着のキャンペーン価格があります。",
+  },
+  hero: {
+    eyebrow: "STRAURA ホームページ制作",
+    title: "ホームページ制作",
+    lead: "3つのデザインから選んで、制作と公開の支援まで。ご自身で更新できる形でお渡しします。",
+    apply: "申し込む",
+    pausedNote: "受付を停止している間は、申込フォームを送信できません。",
+  },
+  status: statusJa,
+  includes: {
+    heading: "含まれるもの",
+    lead: "料金には、次の内容がすべて含まれます。プランは分けていません。",
+    items: [
+      { title: "デザイン", body: "Classic・Modern・Natural のどれかをもとに、事業に合わせて見出しや並び順、ボタンの文言を整えます。" },
+      { title: "文章と写真の配置", body: "ご用意いただいた文章を整え、写真の大きさや形式を調整して配置します。" },
+      { title: "スマートフォンとパソコンの表示確認", body: "iPhone・Android・パソコンのブラウザで表示を確かめます。" },
+      { title: "基本的な検索対策", body: "ページごとのタイトルと説明文、SNS で共有したときの表示、検索エンジン向けの設定を行います。" },
+      { title: "アカウントの用意と公開の支援", body: "お客様自身の GitHub と Cloudflare のアカウント作成、独自ドメインの接続、公開まで、一緒に設定します。" },
+      { title: "修正 1 回", body: "プレビューを見ていただき、修正点をまとめてお伝えいただいたものを 1 回反映します。" },
+      { title: "アドバイス 1 回", body: "通話・ビデオ通話・対面のいずれかで 1 回。操作の説明や、更新のしかた、導入のご相談を含みます。" },
+    ],
+  },
+  excludes: {
+    heading: "含まれないもの・別途かかる費用",
+    notIncludedHeading: "含まれないもの",
+    notIncluded: [
+      "月額の保守や、継続的な更新の代行",
+      "予約・会員・ネットショップの決済など、独自のシステム開発",
+      "2 回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
+    ],
+    costsHeading: "お客様のご負担になる費用",
+    costs: [
+      "ドメインの取得・更新の費用",
+      "サーバーなど有料サービスの料金（Cloudflare Pages の無料の範囲で足りない場合）",
+      "AI サービスの利用料（ご自身で AI を使って更新する場合）",
+      "フォームや予約サービスなどの有料プラン",
+    ],
+  },
+  designs: {
+    heading: "3つのデザイン",
+    lead: "体験版で実際に操作して選べます。どのデザインも、業種に合わせて文言や並び順を整えます。",
+    demo: "体験版を見る",
+    apply: "このデザインで申し込む",
+    compare: "3つのデザインを並べて比べる",
+  },
+  flow: {
+    heading: "お申し込みから公開までの流れ",
+    steps: [
+      { title: "お申し込み", body: "フォームを送ると仮受付になり、枠を確保します。この時点ではお支払いは発生しません。" },
+      { title: "ヒアリング", body: "ご要望をうかがい、標準の範囲に収まるかを確かめます。" },
+      { title: "お支払い（カード）", body: `範囲を確認したあと、お申し込みから ${webHoldDays} 日以内にクレジットカードでお支払いいただきます。` },
+      { title: "制作", body: "お客様のアカウントを用意したうえで、制作を始めます。" },
+      { title: "確認と修正", body: "プレビューを見ていただき、修正を 1 回反映します。" },
+      { title: "公開", body: "お客様のアカウントで、独自ドメインに公開します。" },
+      { title: "使い方の説明", body: "通話・ビデオ通話・対面のいずれかで、更新のしかたをご説明します。" },
+    ],
+  },
+  pricing: {
+    heading: "料金",
+    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。",
+    tier: "段階",
+    price: "価格（税込み）",
+    seats: "定員",
+    capacity: (n) => `先着 ${n} 名`,
+    unlimited: "—",
+    now: "いまの価格",
+    custom: "標準の範囲を超える制作は、内容をうかがってお見積もりします。",
+    customLink: "オーダーメイドの制作を相談する",
+    note: "通常価格は暫定です。お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
+  },
+  creator: {
+    heading: "制作者",
+    name: "向山 有輝",
+    role: "STRAURA 代表",
+    body: [
+      "STRAURA 代表の向山有輝が、ヒアリングから制作、公開後のご説明までを担当します。",
+      "STRAURA のサイト（楽譜の検索・レッスンの予約・管理画面）を自ら開発し、運用しています。",
+    ],
+  },
+  faq: {
+    heading: "よくある質問",
+    items: [
+      { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
+      { q: "公開したあと、自分で更新できますか。", a: "文章・料金・写真を 1 つのファイルで直せる作りにして、更新の手順書をお渡しします。AI に頼んで更新する方法もご説明します。" },
+      { q: "修正は何回までできますか。", a: "標準の範囲は 1 回です。修正点をまとめてお伝えください。2 回目以降はお見積もりになります。" },
+      { q: "キャンセルはできますか。", a: cancellationJa },
+      { q: "支払い方法は何がありますか。", a: `クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから ${webHoldDays} 日以内です。` },
+      { q: "制作実績への掲載や感想の提出は必要ですか。", a: optionalJa },
+    ],
+  },
+  extra: {
+    heading: "追加のご相談",
+    lead: "ホームページとは別に、次のご相談も受け付けています。内容をうかがってお見積もりします。",
+    items: [
+      { title: "AI の活用支援", body: "文章づくり、ホームページの更新、事務作業の効率化に AI を取り入れるお手伝いです。" },
+      { title: "予約システム", body: "お客様が希望の日時を送り、事業者が承認すると確定のメールが届く仕組みです。現在開発中のため、ご相談のみ受け付けています。" },
+    ],
+    link: "追加のご相談・お見積もり",
+  },
+  cta: {
+    heading: "お申し込み",
+    body: "フォームの送信で仮受付になります。お支払いはヒアリングのあとです。",
+    button: "申込フォームへ進む",
+    custom: "標準の範囲を超える制作のご相談はこちら",
+  },
+  legal: { terms: "ホームページ制作の利用規約", commerce: "特定商取引法に基づく表示" },
+  yen: yenJa,
+};
+
+// 英語のページ: 申込フォームは日本語だけのため、サービスの概要と日本語のページへの案内だけを出す
+// [要決定] 英語でも販売ページ全体を出すか（0013 は申込フォームを日本語だけと決めた）
+export type WebSalesEnNotice = {
+  meta: { title: string; description: string };
+  title: string;
+  lead: string;
+  body: readonly string[];
+  japanese: string;
+  consult: string;
+  terms: string;
+  commerce: string;
+};
+
+const salesEn: WebSalesEnNotice = {
+  meta: {
+    title: "Website production (Japanese only)",
+    description: "STRAURA builds websites from three designs and helps you publish them. Applications are accepted in Japanese only.",
+  },
+  title: "Website production",
+  lead: "We build your website from one of three designs and help you publish it and start using it.",
+  body: [
+    "Applications, the initial consultation and support are available in Japanese only.",
+    "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
+  ],
+  japanese: "Open the Japanese page",
+  consult: "Ask about a custom website",
+  terms: "Terms for website production (Japanese)",
+  commerce: "Specified Commercial Transactions Act notice",
+};
+
+export function webSalesCopy(): WebSalesCopy {
+  return salesJa;
+}
+export function webSalesEnNotice(): WebSalesEnNotice {
+  return salesEn;
+}
+// ── 申込フォーム（日本語だけ） ──
+export type WebApplyCopy = {
+  meta: { title: string; description: string };
+  title: string;
+  lead: string;
+  template: { heading: string; change: string; options: Record<WebOrderTemplate, string>; notes: Record<WebOrderTemplate, string>; demo: string };
+  business: { heading: string; business: string; industry: string; industryPlaceholder: string; phone: string; phoneHelp: string };
+  request: {
+    heading: string;
+    purpose: string;
+    purposePlaceholder: string;
+    pages: string;
+    pagesHelp: string;
+    pagesPlaceholder: string;
+    materials: string;
+    materialsOptions: Record<Exclude<WebOrderMaterials, "">, string>;
+    launch: string;
+    launchOptions: Record<Exclude<WebOrderLaunch, "">, string>;
+    message: string;
+    messagePlaceholder: string;
+    choose: string;
+  };
+  review: string;
+  notice: (days: number) => string;
+  /** 表示用の記号（コンポーネントに直書きしない） */
+  symbols: { none: string; open: string; sep: string; close: string; warn: string };
+  blocked: { consult: string };
+  confirm: {
+    heading: string;
+    lead: string;
+    priceHeading: string;
+    price: (label: string, price: string) => string;
+    includesHeading: string;
+    includes: readonly string[];
+    excludesHeading: string;
+    excludes: readonly string[];
+    cancellationHeading: string;
+    cancellation: string;
+    optional: string;
+    noPayment: (days: number) => string;
+    missingHeading: string;
+    termsAgree: string;
+    termsLink: string;
+    commerceLink: string;
+    cancellationAgree: string;
+    submit: (label: string, price: string) => string;
+  };
+  status: { loading: string; error: string; paused: string; closed: string };
+  errors: {
+    business: string;
+    industry: string;
+    phone: string;
+    terms: string;
+    cancellation: string;
+    priceChanged: (label: string, price: string) => string;
+    duplicateEmail: string;
+    paused: string;
+    closed: string;
+    rateLimited: string;
+    generic: string;
+  };
+  done: { title: string; body: string; receipt: (r: string) => string; heldUntil: (d: string) => string; nextHeading: string; next: readonly string[]; keep: string; questions: string; consult: string; contact: string };
+  backToSales: string;
+};
+
+const applyJa: WebApplyCopy = {
+  meta: {
+    title: "ホームページ制作のお申し込み",
+    description: "STRAURA のホームページ制作の申込フォームです。送信すると仮受付になり、お支払いはヒアリングのあとにクレジットカードで行います。",
+  },
+  title: "ホームページ制作のお申し込み",
+  lead: "送信すると仮受付になり、枠を確保します。お支払いはヒアリングで範囲を確認したあとです。",
+  template: {
+    heading: "デザイン",
+    change: "デザインを選ぶ",
+    options: { classic: "Classic", modern: "Modern", natural: "Natural", undecided: "未定" },
+    notes: {
+      classic: "上品で落ち着いた、正統派のデザイン",
+      modern: "大胆な写真と、シャープな文字組み",
+      natural: "明るく、親しみやすい雰囲気",
+      undecided: "ヒアリングで一緒に決められます",
+    },
+    demo: "体験版を見る",
+  },
+  business: {
+    heading: "事業とご連絡先",
+    business: "事業者名・屋号",
+    industry: "業種",
+    industryPlaceholder: "例: ピアノ教室、カフェ、整体院",
+    phone: "電話番号",
+    phoneHelp: "お電話でのご連絡を希望される場合だけ",
+  },
+  request: {
+    heading: "ご要望",
+    purpose: "ホームページの目的",
+    purposePlaceholder: "例: 生徒募集、お店の紹介、予約の受付",
+    pages: "必要なページ",
+    pagesHelp: "ホーム・サービス・料金・紹介・お問い合わせなど。標準の範囲に収まるかは、ヒアリングで確認します。",
+    pagesPlaceholder: "例: ホーム、レッスン紹介、料金、講師紹介、お問い合わせ",
+    materials: "写真や文章の用意",
+    materialsOptions: { ready: "ほぼ用意できている", partial: "一部だけ用意できている", none: "これから用意する", undecided: "わからない" },
+    launch: "公開の希望時期",
+    launchOptions: { within1m: "1か月以内", within3m: "3か月以内", within6m: "半年以内", undecided: "決まっていない" },
+    message: "そのほかのご要望",
+    messagePlaceholder: "参考にしたいサイト、気になっていることなど",
+    choose: "選択してください",
+  },
+  review: "入力内容を確認する",
+  notice: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
+  symbols: { none: "—", open: "（", sep: "・", close: "）", warn: "⚠" },
+  blocked: { consult: "オーダーメイドの制作のご相談はこちら" },
+  confirm: {
+    heading: "入力内容の確認",
+    lead: "内容と、適用される価格をご確認ください。",
+    priceHeading: "適用される価格",
+    price: (l, p) => `${l} ${p}（税込み）`,
+    includesHeading: "含まれる範囲",
+    includes: ["3つのデザインのどれかをもとにした制作", "アカウントの用意と公開の支援", "修正 1 回", "通話・ビデオ通話・対面のいずれかでアドバイス 1 回"],
+    excludesHeading: "含まれないもの",
+    excludes: ["ドメイン・サーバー・外部の AI・有料サービスの契約料金", "月額の保守・継続的な更新・独自のシステム開発", "2 回目以降の修正"],
+    cancellationHeading: "キャンセルの扱い",
+    cancellation: cancellationJa,
+    optional: optionalJa,
+    noPayment: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
+    missingHeading: "送信するには、次を確認してください。",
+    termsAgree: "ホームページ制作の利用規約に同意します",
+    termsLink: "利用規約を読む",
+    commerceLink: "特定商取引法に基づく表示",
+    cancellationAgree: "キャンセルの扱いを確認しました",
+    submit: (l, p) => `${l} ${p}で申し込む（仮受付）`,
+  },
+  status: {
+    loading: "受付状況を確認しています…",
+    error: "受付状況を読み込めませんでした。価格を確かめられないため、送信できません。時間をおいて、もう一度ページを開いてください。",
+    paused: "現在、新しいお申し込みを停止しています。",
+    closed: "現在、お申し込みを受け付けられる枠がありません。",
+  },
+  errors: {
+    business: "事業者名・屋号を入力してください",
+    industry: "業種を入力してください",
+    phone: "電話番号を数字で入力してください",
+    terms: "利用規約への同意にチェックを入れてください",
+    cancellation: "キャンセルの扱いの確認にチェックを入れてください",
+    priceChanged: (l, p) => `お申し込みの間に価格が変わりました。現在の価格は ${l} ${p} です。内容をご確認のうえ、もう一度お申し込みください。`,
+    duplicateEmail: "このメールアドレスでは、すでにお手続き中のお申し込みがあります。内容の変更は、届いたご連絡への返信でお知らせください。",
+    paused: "現在、新しいお申し込みを停止しています。お申し込みは送信されていません。",
+    closed: "現在、お申し込みを受け付けられる枠がありません。お申し込みは送信されていません。",
+    rateLimited: "短い時間に何度も送信されたため、受け付けられませんでした。しばらくしてからお試しください。",
+    generic: "送信を確認できませんでした。通信が途中で切れた可能性があります。少し時間をおいてからもう一度お試しいただくか、お問い合わせフォームからご連絡ください。",
+  },
+  done: {
+    title: "仮受付が完了しました",
+    body: "お申し込みありがとうございます。枠を確保しました。",
+    receipt: (r) => `受付番号: ${r}`,
+    heldUntil: (d) => `仮受付の期限: ${d}`,
+    nextHeading: "このあとの流れ",
+    next: [
+      "ヒアリングの日程のご相談を、ご入力のメールアドレスにお送りします。",
+      "ヒアリングで範囲を確認したあと、カードでのお支払いをご案内します。",
+      "期限までにお支払いがない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
+    ],
+    keep: "受付番号と期限は、この画面をスクリーンショットするなどして控えてください。",
+    questions: "ご質問や、標準の範囲を超えるご相談は、次のページからお送りください。",
+    consult: "オーダーメイドの制作のご相談",
+    contact: "お問い合わせ",
+  },
+  backToSales: "ホームページ制作のページに戻る",
+};
+
+export function webApplyCopy(): WebApplyCopy {
+  return applyJa;
+}

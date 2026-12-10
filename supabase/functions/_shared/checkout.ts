@@ -19,6 +19,8 @@ const SERVICE_NAMES: Record<string, { ja: string; en: string }> = {
   recording: { ja: "録音", en: "Recording" },
   performance_quote: { ja: "演奏", en: "Performance" },
   lesson: { ja: "レッスン", en: "Lesson" },
+  // ホームページ制作（docs/decisions/0013。金額はキャンペーン枠のスナップショット）
+  web_order: { ja: "ホームページ制作", en: "Website production" },
 };
 
 /** 鍵の状態。ok 以外ならカード決済を作らない */
