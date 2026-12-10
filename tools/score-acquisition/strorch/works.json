@@ -1,0 +1,395 @@
+[
+ {
+  "id": "holst-st-pauls-suite",
+  "composer": "Holst",
+  "title": "セントポール組曲 Op.29-2",
+  "query": "St. Paul's Suite Holst",
+  "must": [
+   "Paul"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "holst-brook-green-suite",
+  "composer": "Holst",
+  "title": "ブルック・グリーン組曲",
+  "query": "Brook Green Suite Holst",
+  "must": [
+   "Brook Green"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mozart-divertimento-k138",
+  "composer": "Mozart",
+  "title": "ディヴェルティメント ヘ長調 K.138",
+  "query": "Divertimento K.138 Mozart",
+  "must": [
+   "138"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "bach-brandenburg-concerto-3",
+  "composer": "Bach",
+  "title": "ブランデンブルク協奏曲第3番 BWV1048",
+  "query": "Brandenburg Concerto No.3 BWV 1048 Bach",
+  "must": [
+   "1048"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "suk-serenade-for-strings",
+  "composer": "Suk",
+  "title": "弦楽セレナード 変ホ長調 Op.6",
+  "query": "Serenade for Strings Op.6 Suk",
+  "must": [
+   "Serenade",
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "janacek-suite-for-strings",
+  "composer": "Janáček",
+  "title": "弦楽のための組曲",
+  "query": "Suite for String Orchestra Janáček",
+  "must": [
+   "Suite"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "nielsen-little-suite",
+  "composer": "Nielsen",
+  "title": "小組曲 イ短調 Op.1",
+  "query": "Little Suite Op.1 Nielsen",
+  "must": [
+   "Op.1"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "grieg-two-elegiac-melodies",
+  "composer": "Grieg",
+  "title": "2つの悲しい旋律 Op.34",
+  "query": "Elegiac Melodies Op.34 Grieg",
+  "must": [
+   "Op.34"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "tchaikovsky-elegy-for-strings",
+  "composer": "Tchaikovsky",
+  "title": "エレジー（イワン・サマーリンの思い出に）",
+  "query": "Elegy for String Orchestra Tchaikovsky Samarin",
+  "must": [
+   "Eleg"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "arensky-variations-op35a",
+  "composer": "Arensky",
+  "title": "チャイコフスキーの主題による変奏曲 Op.35a",
+  "query": "Variations on a Theme by Tchaikovsky Op.35a Arensky",
+  "must": [
+   "35"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "elgar-introduction-and-allegro",
+  "composer": "Elgar",
+  "title": "序奏とアレグロ Op.47",
+  "query": "Introduction and Allegro Op.47 Elgar",
+  "must": [
+   "Op.47"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "sibelius-rakastava",
+  "composer": "Sibelius",
+  "title": "恋人 Op.14",
+  "query": "Rakastava Op.14 Sibelius",
+  "must": [
+   "Rakastava"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "sibelius-romance-op42",
+  "composer": "Sibelius",
+  "title": "ロマンス ハ長調 Op.42",
+  "query": "Romance in C major Op.42 Sibelius",
+  "must": [
+   "Op.42"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-1",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第1番",
+  "opus": "Op.6, No.1",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-2",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第2番",
+  "opus": "Op.6, No.2",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-3",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第3番",
+  "opus": "Op.6, No.3",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-4",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第4番",
+  "opus": "Op.6, No.4",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-5",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第5番",
+  "opus": "Op.6, No.5",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-6",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第6番",
+  "opus": "Op.6, No.6",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-7",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第7番",
+  "opus": "Op.6, No.7",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-8",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第8番",
+  "opus": "Op.6, No.8",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-9",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第9番",
+  "opus": "Op.6, No.9",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-10",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第10番",
+  "opus": "Op.6, No.10",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-11",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第11番",
+  "opus": "Op.6, No.11",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "handel-concerti-grossi-op6-12",
+  "composer": "Handel",
+  "title": "合奏協奏曲 Op.6 第12番",
+  "opus": "Op.6, No.12",
+  "query": "12 Concerti Grossi Op.6 Handel",
+  "must": [
+   "Op.6"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-1",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第1番",
+  "query": "String Symphony No.1 Mendelssohn",
+  "must": [
+   "No.1 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-2",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第2番",
+  "query": "String Symphony No.2 Mendelssohn",
+  "must": [
+   "No.2 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-3",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第3番",
+  "query": "String Symphony No.3 Mendelssohn",
+  "must": [
+   "No.3 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-4",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第4番",
+  "query": "String Symphony No.4 Mendelssohn",
+  "must": [
+   "No.4 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-5",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第5番",
+  "query": "String Symphony No.5 Mendelssohn",
+  "must": [
+   "No.5 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-6",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第6番",
+  "query": "String Symphony No.6 Mendelssohn",
+  "must": [
+   "No.6 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-7",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第7番",
+  "query": "String Symphony No.7 Mendelssohn",
+  "must": [
+   "No.7 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-8",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第8番",
+  "query": "String Symphony No.8 Mendelssohn",
+  "must": [
+   "No.8 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-9",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第9番",
+  "query": "String Symphony No.9 Mendelssohn",
+  "must": [
+   "No.9 "
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-10",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第10番",
+  "query": "String Symphony No.10 Mendelssohn",
+  "must": [
+   "No.10"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-11",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第11番",
+  "query": "String Symphony No.11 Mendelssohn",
+  "must": [
+   "No.11"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-12",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第12番",
+  "query": "String Symphony No.12 Mendelssohn",
+  "must": [
+   "No.12"
+  ],
+  "category": "string_orchestra"
+ },
+ {
+  "id": "mendelssohn-string-symphony-13",
+  "composer": "Mendelssohn",
+  "title": "弦楽のための交響曲第13番",
+  "query": "String Symphony No.13 Mendelssohn",
+  "must": [
+   "No.13"
+  ],
+  "category": "string_orchestra"
+ }
+]

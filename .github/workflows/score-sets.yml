@@ -1,0 +1,38 @@
+# 指定した作品の IMSLP 作品ページを探し、総譜＋パート譜の組（ファイル番号）を選ぶ。
+# 結果は同じブランチの tools/score-acquisition/strorch/ にコミットする（管理人のダウンロード用リストの元）。
+# IMSLP は API（api.php）だけを読み、PDF はダウンロードしない。1 リクエストごとに 3 秒あける。
+name: Score sets (IMSLP)
+
+on:
+  push:
+    branches: [feature/strorch-sets]
+    paths:
+      - "tools/score-acquisition/imslp_files.py"
+      - "tools/score-acquisition/imslp_find_pages.py"
+      - "tools/score-acquisition/strorch/works.json"
+      - ".github/workflows/score-sets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4
+      - name: Find work pages
+        run: python tools/score-acquisition/imslp_find_pages.py --works tools/score-acquisition/strorch/works.json --out tools/score-acquisition/strorch/queue.json
+      - name: Score and parts sets
+        run: python tools/score-acquisition/imslp_files.py --queue tools/score-acquisition/strorch/queue.json --cache /tmp/pages.json --out tools/score-acquisition/strorch/sets.json --md tools/score-acquisition/strorch/sets.md
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add tools/score-acquisition/strorch/queue.json tools/score-acquisition/strorch/sets.json tools/score-acquisition/strorch/sets.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "IMSLP の総譜・パート譜の組（弦楽合奏）" && git push origin HEAD:${GITHUB_REF_NAME})
