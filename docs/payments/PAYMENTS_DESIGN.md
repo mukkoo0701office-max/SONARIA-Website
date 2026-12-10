@@ -206,3 +206,34 @@
 - Stripe アカウントの既定の API の版が `2026-11-18.endive` で、`payment_method_types` が廃止されていた（決済・決済画面の作成が 400）。PR #56・#57 のカード払いが動かなかった直接の原因
 - 対策: `allowed_payment_method_types` に変更し、API の版を `2026-09-30.endive`（`STRIPE_API_VERSION`）に固定。画面の Stripe.js も同じ版（`https://js.stripe.com/endive/stripe.js`）。版の一致は単体テストで確かめる
 - CI では Stripe が実際に作った通知（Event）を Webhook に流し、通知の形の変化にも気づけるようにした
+
+## 13. 本番決済への切り替え [確定: 2026-12-10 運営者決定・仕組みは実装済み・切り替えは未実施]
+
+ホームページ制作をカード払いだけで売るため、Stripe を本番に切り替える（`docs/decisions/0013-web-service-redesign-20261210.md`）。
+
+### 安全装置（二重）
+
+- `supabase-deploy` は、GitHub の Variables に `STRIPE_ALLOW_LIVE=true` がないと本番の鍵（`sk_live_`・`rk_live_`・`pk_live_`）を登録せずに止まる
+- 関数（`_shared/checkout.ts`）は、Supabase の `STRIPE_ALLOW_LIVE=true` がないと本番の鍵を使わない。この値は `supabase-deploy` が Variables から写す
+- 秘密鍵と公開可能キーの本番／テストが食い違うと、`supabase-deploy` が止まる
+- AI は `STRIPE_ALLOW_LIVE` を登録しない。登録は運営者だけが行う（CLAUDE.md「支払い／契約は人間の承認なしに行わない」）
+
+### 運営者の作業
+
+1. Stripe ダッシュボードで本番の利用を申請する（事業者情報・本人確認・入金先の口座）
+2. 本番の Webhook を登録する。送り先は `https://<プロジェクト>.supabase.co/functions/v1/stripe-webhook`、イベントはテストと同じもの。表示された署名シークレット（`whsec_`）を控える
+3. GitHub の Secrets を本番の値に差し替える: `STRIPE_SECRET_KEY`（`sk_live_`）・`STRIPE_WEBHOOK_SECRET`（本番の `whsec_`）
+4. GitHub の Variables を差し替える: `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`（`pk_live_`）。`STRIPE_ALLOW_LIVE` を `true` で追加する
+5. `supabase-deploy` を「deploy」で実行する。ログに「Stripe の鍵: 設定しました（live）」が出れば切り替え完了
+6. 管理画面の「料金」→ カード決済の設定確認で、すべて OK になることを確かめる
+7. 少額の実決済を 1 回行い、管理画面に記録されることを確かめてから、Stripe 側で返金する
+
+### 戻し方
+
+`STRIPE_ALLOW_LIVE` を消し、Secrets・Variables をテストの値に戻して `supabase-deploy` を実行する。
+
+### 販売前に必要なもの
+
+- 特定商取引法の表示に、ホームページ制作の価格・支払い時期・提供時期・キャンセルの扱いを足す
+- ホームページ制作の利用規約（02 §2.7 のキャンセル規定を含む）
+

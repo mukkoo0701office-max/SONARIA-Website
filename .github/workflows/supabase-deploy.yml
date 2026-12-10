@@ -41,11 +41,13 @@ jobs:
       APPLE_CALDAV_CALENDAR: ${{ vars.APPLE_CALDAV_CALENDAR }}
       # 生徒へのメールの送信元（例: SONARIA <lesson@認証済みのドメイン>）。公開してよい値なので Variables
       LESSON_MAIL_FROM: ${{ vars.LESSON_MAIL_FROM }}
-      # 任意: カード決済（Stripe）。テストの鍵（sk_test_…）だけを使う。本番の鍵は関数が拒否する（運営者の承認後に STRIPE_ALLOW_LIVE で解除）
+      # 任意: カード決済（Stripe）。本番の鍵（sk_live_…）は Variables の STRIPE_ALLOW_LIVE=true があるときだけ登録する（関数の側でも同じ条件で拒否する）
       # 管理画面の「アクセス」（GA4 Data API・読み取りのみ。supabase/functions/analytics）
       GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
       GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      # 本番決済の承認（運営者が GitHub の Variables に STRIPE_ALLOW_LIVE=true を登録したときだけ本番の鍵を受け付ける。docs/payments/PAYMENTS_DESIGN.md §13）
+      STRIPE_ALLOW_LIVE: ${{ vars.STRIPE_ALLOW_LIVE }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
       # カード入力欄に使う公開可能キー（pk_test_…。公開してよい値なので Variables）。関数の設定に入れ、payment-config がフォームに渡す
       # Variables・Secrets のどちらに、どちらの名前で登録しても拾う（登録場所の間違いで動かない、を無くす）
@@ -125,21 +127,33 @@ jobs:
           else
             echo "GA4: Secrets（GA4_PROPERTY_ID・GA4_SERVICE_ACCOUNT_JSON）が未登録のため設定しません"
           fi
-          # カード決済（Stripe）: 本番の鍵はここで止める（関数の側でも拒否する）
+          # カード決済（Stripe）: 本番の鍵は、運営者の承認（Variables の STRIPE_ALLOW_LIVE=true）があるときだけ登録する。
+          # 関数の側でも STRIPE_ALLOW_LIVE=true でなければ本番の鍵を使わない（二重の安全装置）
+          LIVE=false; [ "$STRIPE_ALLOW_LIVE" = "true" ] && LIVE=true
           if [ -n "$STRIPE_SECRET_KEY" ]; then
+            MODE=test
             case "$STRIPE_SECRET_KEY" in
-              sk_live_*|rk_live_*) echo "STRIPE_SECRET_KEY が本番の鍵です。運営者の承認前は登録しません"; exit 1 ;;
+              sk_live_*|rk_live_*)
+                [ "$LIVE" = "true" ] || { echo "STRIPE_SECRET_KEY が本番の鍵です。運営者の承認（Variables の STRIPE_ALLOW_LIVE=true）がないため登録しません"; exit 1; }
+                MODE=live ;;
             esac
-            supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_SECRET_KEY=$STRIPE_SECRET_KEY"
-            echo "Stripe の鍵: 設定しました（テスト）"
+            # 秘密鍵と公開可能キーの本番／テストが食い違うと決済が失敗するため止める
+            case "$STRIPE_PUBLISHABLE_KEY" in
+              pk_live_*) [ "$MODE" = "live" ] || { echo "公開可能キーは本番（pk_live_）なのに、秘密鍵がテストです。そろえてください"; exit 1; } ;;
+              pk_test_*) [ "$MODE" = "test" ] || { echo "秘密鍵は本番（sk_live_）なのに、公開可能キーがテストです。そろえてください"; exit 1; } ;;
+            esac
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_SECRET_KEY=$STRIPE_SECRET_KEY" "STRIPE_ALLOW_LIVE=$LIVE"
+            echo "Stripe の鍵: 設定しました（$MODE）"
           else
             echo "Stripe の鍵: Secrets（STRIPE_SECRET_KEY）が未登録のため設定しません"
           fi
           if [ -n "$STRIPE_PUBLISHABLE_KEY" ]; then
             case "$STRIPE_PUBLISHABLE_KEY" in
               pk_test_*) supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_PUBLISHABLE_KEY=$STRIPE_PUBLISHABLE_KEY"; echo "Stripe の公開可能キー: 設定しました（テスト）" ;;
-              pk_live_*) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY が本番のキーです。運営者の承認前は登録しません"; exit 1 ;;
-              *) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY の形が違います（pk_test_ で始まる値を入れてください）"; exit 1 ;;
+              pk_live_*)
+                [ "$LIVE" = "true" ] || { echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY が本番のキーです。運営者の承認（Variables の STRIPE_ALLOW_LIVE=true）がないため登録しません"; exit 1; }
+                supabase secrets set --project-ref "$PROJECT_REF" $Y "STRIPE_PUBLISHABLE_KEY=$STRIPE_PUBLISHABLE_KEY"; echo "Stripe の公開可能キー: 設定しました（本番）" ;;
+              *) echo "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY の形が違います（pk_test_ か pk_live_ で始まる値を入れてください）"; exit 1 ;;
             esac
           else
             echo "::warning::Stripe の公開可能キー（pk_test_…）が見つかりません。GitHub の Variables または Secrets に NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY（または STRIPE_PUBLISHABLE_KEY）の名前で登録してください。お客さんのフォームでカード決済は使えません"
