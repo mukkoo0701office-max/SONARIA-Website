@@ -6,8 +6,9 @@
 //   - 未完成の商品は売らない。下の商品一覧（予約システム・シフト希望管理など）に購入・申し込み・決済・契約の導線を作らない
 //   - 「販売中」への変更には、必須テストの合格・運営者の承認・価格／規約／サポート条件の確認が要る。
 //     Phase 1 では販売を許す仕組み自体を持たないので、販売中・販売準備にはしない（tests/business.test.mjs で固定）
-//   - 例外: ホームページ制作（/business/web/）は 2026-12-10 の運営者の決定（docs/decisions/0013）で販売ページに置き換えた。
-//     文言と申込フォームの場所は data/webSales.ts が持ち、このファイルの商品一覧には含めない
+//   - 例外: ホームページ制作（/business/web/ 以下）は 2026-12-10 の運営者の決定（docs/decisions/0013）で販売ページに置き換えた。
+//     入口（/business/web/）・個人向け（personal）・企業・事業者向け（company）の文言は data/webSales.ts・data/webCompany.ts が持ち、
+//     このファイルの商品一覧には含めない
 //   - 法人は未設立。「株式会社」などと名乗らない
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
 import type { Locale } from "@/lib/i18n";
@@ -23,6 +24,9 @@ export function businessLocale(locale: Locale): BusinessLocale {
 export const businessPaths = {
   index: "/business/",
   web: "/business/web/",
+  // 2026-12-10 の整理: 入口（web）の下に、個人向け（personal）と企業・事業者向け（company）を置く。sitemap・言語の切り替え・hreflang に自動で入る
+  personal: "/business/web/personal/",
+  company: "/business/web/company/",
   dx: "/business/dx/",
 } as const;
 
@@ -116,7 +120,7 @@ const ja: BusinessCopy = {
     },
     web: {
       heading: "ホームページ制作",
-      body: "3つのデザインをもとにしたホームページの制作と、公開・使い始めまでの支援を受け付けています。AI の活用支援などのご相談もお受けします。",
+      body: "個人向けには、3つのデザインから選ぶ一律料金のホームページ制作を受け付けています。企業・事業者向けには、予約や決済などの機能を組み合わせた制作を、個別にお見積もりします。",
       link: "ホームページ制作について",
     },
     dx: {
@@ -170,7 +174,7 @@ const en: BusinessCopy = {
     },
     web: {
       heading: "Website production",
-      body: "We build websites from three designs and help you publish them and start using them (applications in Japanese only). We also take enquiries about AI adoption support.",
+      body: "For individuals, a one-price website built from three designs (applications in Japanese only). For companies and businesses, websites with booking, card transactions and other features, quoted individually.",
       link: "About website production",
     },
     dx: {

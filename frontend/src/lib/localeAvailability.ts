@@ -6,6 +6,7 @@ import { businessLocales, businessPaths } from "@/data/business";
 import { templateSalesPath } from "@/data/webTemplates";
 import { webConsultPath } from "@/data/webConsult";
 import { webApplyPath } from "@/data/webSales";
+import { webCompanyGuidePath } from "@/data/webCompany";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
@@ -26,9 +27,11 @@ export function partialLocalePaths(): PartialLocalePaths {
   add("/lessons/book/", lessonLocales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
-  // ホームページテンプレートの販売ページも日本語・英語だけ（docs/decisions/0006）
+  // 旧ホームページテンプレートの比較ページ・旧制作相談のページ（2026-12-10 に統合して転送だけ。日本語・英語だけ）
   add(templateSalesPath, businessLocales);
   add(webConsultPath, businessLocales);
+  // 企業・事業者向けのサービス資料（印刷用）は日本語だけ
+  add(webCompanyGuidePath, ["ja"]);
   // ホームページ制作の申込フォームは日本語だけ（docs/decisions/0013 #6）
   add(webApplyPath, ["ja"]);
   return out;

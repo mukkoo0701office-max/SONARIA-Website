@@ -14,10 +14,13 @@ import {
   webOrderLimits,
   webOrderMaterials,
   webOrderTemplates,
+  webEntryCopy,
+  webIndexPath,
   webSalesCopy,
   webSalesEnNotice,
   webSalesPath,
 } from "../src/data/webSales.ts";
+import { companyCopy } from "../src/data/webCompany.ts";
 import * as webSales from "../src/data/webSales.ts";
 import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
 import { campaignEnded, campaignTotals, parseCampaignStatus } from "../src/lib/webCampaign.ts";
@@ -120,6 +123,7 @@ test("受付状況の応答は形を検査し、違えば表示しない（null�
 test("人数を画面に直書きしない（データベースの実数だけ）", () => {
   const files = [
     "../src/app/[locale]/business/web/page.tsx",
+    "../src/app/[locale]/business/web/personal/page.tsx",
     "../src/components/business/WebCampaign.tsx",
     "../src/components/forms/WebOrderForm.tsx",
     "../src/data/webSales.ts",
@@ -161,10 +165,12 @@ test("文言: キャンセルの扱いは設計書の文言どおり・実績と
 test("申込フォームは日本語だけ・販売ページは利用規約と特商法の表示へリンクする", () => {
   const apply = read("../src/app/[locale]/business/web/apply/page.tsx");
   assert.match(apply, /return \[\{ locale: "ja" \}\];/);
-  const page = read("../src/app/[locale]/business/web/page.tsx");
+  const page = read("../src/app/[locale]/business/web/personal/page.tsx");
   assert.match(page, /pagePaths\.webTerms/);
   assert.match(page, /pagePaths\.commerce/);
-  assert.equal(webSalesPath, "/business/web/");
+  // 2026-12-10 の整理: 販売ページは個人向け（/business/web/personal/）へ移し、/business/web/ は 2 択の入口にした
+  assert.equal(webSalesPath, "/business/web/personal/");
+  assert.equal(webIndexPath, "/business/web/");
   assert.equal(webApplyPath, "/business/web/apply/");
   const form = read("../src/components/forms/WebOrderForm.tsx");
   assert.ok(!/bank|振込|PaymentFields|CardPayment/i.test(form), "申込フォームに振込・決済の入力がある");
@@ -219,8 +225,9 @@ test("表記: 「お客様」にそろえる・体験版の案内は標準の範
 // スマホアプリだけで更新、は書かない
 test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書く", () => {
   const t = webSalesCopy();
-  const all = JSON.stringify([t, webApplyCopy(), webSalesEnNotice()]);
-  assert.match(t.hero.title, /AI対応ホームページ制作パッケージ/);
+  const all = JSON.stringify([t, webApplyCopy(), webSalesEnNotice(), webEntryCopy("ja"), webEntryCopy("en"), companyCopy("ja"), companyCopy("en")]);
+  assert.equal(t.hero.title, "あなたのホームページを、あなたのAIで。");
+  assert.match(t.meta.title, /AI対応ホームページ制作パッケージ/);
   assert.equal(t.hero.titleParts.join(""), t.hero.title, "見出しの切れ目をつなげると題名と同じ");
   assert.equal(webSalesEnNotice().title, "AI-ready website package");
   assert.match(webSalesEnNotice().meta.title, new RegExp(`^${webSalesEnNotice().title}`));
@@ -249,4 +256,36 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
     assert.ok(!ng.test(all), `言わない表現がある: ${ng}`);
   }
   assert.ok(!/5 ?ページまで|20 ?枚|14 ?日|6 ?ページ目/.test(all), "[提案] の数字がある");
+});
+
+// 2026-12-10 の整理: 個人向けのページの AI の使用例は架空の例と明示し、AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする
+test("個人向け: AI の使用例は架空と明示し、実際の手順どおり・数字を入れない", () => {
+  const ex = webSalesCopy().aiExamples;
+  assert.match(ex.note, /架空の例です/);
+  assert.ok(ex.items.length >= 4);
+  for (const it of ex.items) {
+    assert.match(it.ai, /貼り替えて保存/, `AI の返事が手順どおりでない: ${it.ai}`);
+    assert.ok(!/保存しました|反映しました|公開しました|更新しました/.test(it.ai), `AI が自分で反映したように読める: ${it.ai}`);
+  }
+  assert.ok(!/[0-9０-９]/.test(JSON.stringify(ex)), "AI の使用例に数字がある");
+  // 「標準に含む」「追加のお見積もり」は送信しない表示のための選択と明記する
+  assert.match(webSalesCopy().contents.lead, /送信されません/);
+  assert.deepEqual([...webSalesCopy().contents.extra], ["予約", "オンライン決済", "会員", "多言語"]);
+});
+
+test("個人向け: 申込ボタンは最初の画面と最後の 2 か所だけ・事例は自社サイトと明記・お客様の声を出さない", () => {
+  const page = read("../src/app/[locale]/business/web/personal/page.tsx");
+  const japanese = page.slice(0, page.indexOf("function DesignList"));
+  assert.equal((japanese.match(/applyHref\(apply/g) ?? []).length, 2);
+  assert.match(webSalesCopy().works.lead, /自社サイトの事例/);
+  assert.ok(!("testimonials" in webSalesCopy()) && !("voices" in webSalesCopy()));
+  assert.ok(!/通常価格は暫定/.test(JSON.stringify(webSalesCopy())), "確定した料金を暫定と書いている");
+});
+
+test("入口: 個人向け・企業・事業者向けの 2 択だけで、日英は同じ構造", () => {
+  const keys = (o) => (o && typeof o === "object" ? Object.keys(o).sort().map((k) => [k, keys(o[k])]) : typeof o);
+  assert.deepEqual(keys(webEntryCopy("ja")), keys(webEntryCopy("en")));
+  assert.deepEqual(Object.keys(webEntryCopy("ja").choices), ["personal", "company"]);
+  const page = read("../src/app/[locale]/business/web/page.tsx");
+  assert.ok(!/HeroPrice|PriceTable|WebConsultForm|applyHref/.test(page), "入口に料金・フォームがある");
 });

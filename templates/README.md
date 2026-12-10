@@ -8,7 +8,7 @@
 - **ビルド不要。** HTML・CSS・JavaScript だけで動く。購入者はレンタルサーバにファイルを置くだけで公開できる
 - **内容は 1 ファイル。** 文章・料金・写真・コンサートなどは `content.js`、配色は `theme.css` にまとめる。AI に更新を頼むときも、基本はこの 2 つだけを書き換える
 - **体験版と正式版は `mode.js` で切り替える。** 体験版（`demo: true`）だけが販売ページへ戻るバナーを作る。CSS で隠すのではなく、要素そのものを作らない
-- **体験版だけの部品**（`mode.js` の `demo: true` のときだけ作る）: 下部のバナー、ホームの「AI によるカスタマイズ」の案内、スマホの固定ボタン。どれも STRAURA の制作相談フォーム（`/business/web/consult/?template=<id>&from=demo`）へ進む（docs/decisions/0007）
+- **体験版だけの部品**（`mode.js` の `demo: true` のときだけ作る）: 下部のバナー、ホームの「AI によるカスタマイズ」の案内、スマホの固定ボタン。日本語は STRAURA の申込フォーム（`/ja/business/web/apply/?template=<id>&from=demo`）、英語は企業・事業者向けの見積もりフォーム（`/en/business/web/company/?from=demo#estimate`）へ進む。バナーの「戻る」は個人向けのページの 3つのデザイン（`/business/web/personal/#designs`）へ（2026-12-10 の整理）
 - **体験版のフォームはどこにも送信しない。** 決済・メール送信・予約登録・外部通信は一切しない（`frontend/tests/webTemplates.test.mjs` で固定）
 - **フォームは STRAURA の申込フォームの「動き」だけを移植し、送信先は STRAURA と無関係**（運営者の決定 2026-12-03）
   - 入力 → 確認 → 完了、エラーの出し方、候補日時（日 → 開始時刻・最大 3 件・希望順の並べ替え）、二重送信の防止、受付番号
@@ -54,7 +54,7 @@ node templates/build.mjs --mode demo --out /tmp/template-demo
 node templates/build.mjs --mode production --out /tmp/template-dist
 ```
 
-体験版の URL は `/template-demo/<id>/`（例: `/template-demo/classic/`）。販売ページは `/ja/business/web/templates/`。
+体験版の URL は `/template-demo/<id>/`（例: `/template-demo/classic/`）。販売ページは `/ja/business/web/personal/`（3つのデザインは `#designs`。旧 `/ja/business/web/templates/` は転送だけ）。
 
 ## 優先度 B・C で残っていること
 

@@ -1,8 +1,6 @@
 import { businessLocale, businessPaths } from "@/data/business";
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths } from "@/data/site";
-import { webConsultPath } from "@/data/webConsult";
-import { templateSalesPath } from "@/data/webTemplates";
 import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
@@ -13,14 +11,15 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 // 「STRAURAについて」「お問い合わせ」はまとまりにせず、直接のリンク
 // 文言は dictionaries の header.groups・header.items
 export type NavGroupKey = "open" | "music" | "web";
-export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "templates" | "consult" | "dx";
+export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "personal" | "company" | "dx";
 
 export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[] }[] = [
   // 2026-12-07 運営者の指示: 「作曲家から探す」はメニューに出さない（楽譜検索・作品ページから辿れる）
   { key: "open", items: ["scores", "teachers", "list", "tuner"] },
   // 管理人のレッスンは最優先（2026-12-03 運営者の決定）
   { key: "music", items: ["lessons", "bowing", "recording", "performance"] },
-  { key: "web", items: ["templates", "consult", "webIndex", "dx"] },
+  // 2026-12-10 の整理: ホームページ制作は「個人向け」「企業・事業者向け」の 2 つに分けた（旧: テンプレート・制作の相談）
+  { key: "web", items: ["webIndex", "personal", "company", "dx"] },
 ];
 
 export function navItemHref(key: NavItemKey, locale: Locale): string {
@@ -46,10 +45,10 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
       return localizedPath(locale, pagePaths.performance);
     case "webIndex":
       return localizedPath(b, businessPaths.index);
-    case "templates":
-      return localizedPath(b, templateSalesPath);
-    case "consult":
-      return localizedPath(b, webConsultPath);
+    case "personal":
+      return localizedPath(b, businessPaths.personal);
+    case "company":
+      return localizedPath(b, businessPaths.company);
     case "dx":
       return localizedPath(b, businessPaths.dx);
   }

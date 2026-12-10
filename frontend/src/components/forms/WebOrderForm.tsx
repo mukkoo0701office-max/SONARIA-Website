@@ -6,7 +6,7 @@ import { ConsentField, HoneypotField, Opt, RadioCards, TextField, copyRows, emai
 import { useCampaignStatus } from "@/components/business/WebCampaign";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
-import { consultHref, webConsultPath } from "@/data/webConsult";
+import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import {
   readApplyQuery,
   webApplyCopy,
@@ -93,7 +93,8 @@ export default function WebOrderForm() {
 
   const sym = t.symbols;
   const none = sym.none;
-  const consultLink = consultHref(localizedPath("ja", webConsultPath), template, "web");
+  // 標準の範囲を超えるご相談は、企業・事業者向けのページの見積もりフォームへ（2026-12-10 の整理で旧 /business/web/consult/ を統合）
+  const consultLink = `${localizedPath("ja", webCompanyPath)}?from=web#${webEstimateAnchor}`;
   function rows(): [string, string][] {
     return [
       [t.template.heading, t.template.options[template]],

@@ -1,6 +1,7 @@
 // ホームページのデザイン 3 種類の比較ページ（/business/web/templates/）のデータと文言。
 // 2026-12-10（docs/decisions/0013）: テンプレートのファイル販売をやめ、制作と初期サポートを含む 1 つのサービスにした。
-// このページは「3 つのデザインを比べるページ」として残し、料金・申込はホームページ制作の販売ページ（/business/web/）に任せる。
+// 2026-12-10 の整理: 比較ページは個人向けのページ（/business/web/personal/#designs）に統合し、旧 URL は転送だけにした。
+// いまこのファイルは、3 つのデザインの名前・特徴・画像（個人向けのページのカード）と、旧 URL（templateSalesPath）を持つ。
 //
 // 不変ルール:
 //   - 旧プラン（テンプレート＋説明書 9,800 円・対面サポート付き 19,800 円）の価格・文言を出さない（0013）
@@ -11,6 +12,7 @@
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
 import type { Locale } from "@/lib/i18n";
 
+/** 旧ページ（転送だけ。scripts/cloudflare.mjs・templates/page.tsx） */
 export const templateSalesPath = "/business/web/templates/";
 
 export type TemplateId = "classic" | "modern" | "natural";

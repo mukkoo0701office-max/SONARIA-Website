@@ -32,3 +32,15 @@ test("旧 /profile/ は全言語で /about/#curator へ恒久転送", () => {
   const r = buildRedirects(locales);
   for (const l of locales) assert.ok(r.includes(`/${l}/profile/ /${l}/about/#curator 301`), l);
 });
+
+test("旧ホームページ制作のページ（日英）は、統合先へ恒久転送（末尾のスラッシュあり・なし）", () => {
+  const r = buildRedirects(locales);
+  for (const l of ["ja", "en"]) {
+    for (const tail of ["/", ""]) {
+      assert.ok(r.includes(`/${l}/business/web/templates${tail} /${l}/business/web/personal/#designs 301`), `${l} templates${tail}`);
+      assert.ok(r.includes(`/${l}/business/web/consult${tail} /${l}/business/web/company/#estimate 301`), `${l} consult${tail}`);
+    }
+  }
+  // ホームページ制作のページは日英だけ。ほかの言語の転送は作らない
+  for (const l of locales.filter((x) => x !== "ja" && x !== "en")) assert.ok(!r.includes(`/${l}/business/web/`), l);
+});

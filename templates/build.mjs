@@ -96,14 +96,15 @@ export function buildTemplates(opts) {
     copy(path.join(here, id, "theme.css"), "assets/theme.css");
     copy(path.join(here, id, "content.js"), "content.js");
     // 体験版かどうかはこのファイルだけで決まる。正式版には販売ページの URL も入れない
-    // 体験版: 比較ページへ戻る URL と、制作相談フォームの URL（どのテンプレートから来たかを ?template= で渡す。フォーム側は許可した値だけ読む）
+    // 体験版: 個人向けのページへ戻る URL と、申込・見積もりフォームの URL（日本語はどのテンプレートから来たかを ?template= で渡す。フォーム側は許可した値だけ読む）
     const mode = demo
       ? {
           demo: true,
           template: id,
-          backUrl: opts.backUrl ?? { ja: "../../ja/business/web/templates/#templates", en: "../../en/business/web/templates/#templates" },
-          // 日本語は申込フォーム（デザインを選んだ状態）、英語はオーダーメイドの相談フォーム（申込フォームは日本語だけ。docs/decisions/0013 #6）
-          consultUrl: { ja: `../../ja/business/web/apply/?template=${id}&from=demo`, en: `../../en/business/web/consult/?template=${id}&from=demo` },
+          // 戻り先は個人向けのページの 3つのデザイン（2026-12-10 の整理で比較ページを統合）
+          backUrl: opts.backUrl ?? { ja: "../../ja/business/web/personal/#designs", en: "../../en/business/web/personal/#designs" },
+          // 日本語は申込フォーム（デザインを選んだ状態）、英語は企業・事業者向けの見積もりフォーム（申込フォームは日本語だけ。docs/decisions/0013 #6）
+          consultUrl: { ja: `../../ja/business/web/apply/?template=${id}&from=demo`, en: `../../en/business/web/company/?from=demo#estimate` },
         }
       : { demo: false };
     write("mode.js", `// 表示モード。demo: true は STRAURA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);
