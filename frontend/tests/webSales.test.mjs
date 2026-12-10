@@ -262,6 +262,9 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
 test("個人向け: AI の使用例は架空と明示し、実際の手順どおり・数字を入れない", () => {
   const ex = webSalesCopy().aiExamples;
   assert.match(ex.note, /架空の例です/);
+  // 写真はご自身で GitHub に入れてから AI に頼む手順。AI が写真を直接扱うと読める言い方をしない
+  assert.ok(!/AI に頼んで[^。]*写真/.test(webSalesCopy().hero.lead), webSalesCopy().hero.lead);
+  assert.ok(!/AI[^.]*photos?/i.test(JSON.stringify([webSalesEnNotice(), webEntryCopy("en")])));
   assert.ok(ex.items.length >= 4);
   for (const it of ex.items) {
     assert.match(it.ai, /貼り替えて保存/, `AI の返事が手順どおりでない: ${it.ai}`);
