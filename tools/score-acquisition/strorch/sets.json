@@ -1,0 +1,2246 @@
+{
+ "counts": {
+  "complete_set": 33,
+  "nothing_usable": 3,
+  "score_only": 2
+ },
+ "results": [
+  {
+   "id": "holst-st-pauls-suite",
+   "composer": "Holst",
+   "title": "セントポール組曲 Op.29-2",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "St._Paul's_Suite,_Op.29_No.2_(Holst,_Gustav)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "21160",
+    "desc": "Complete Score",
+    "pages": 21,
+    "publisher": "London: Goodwin & Tabb , 1922.",
+    "rights": "pd",
+    "page": "St._Paul's_Suite,_Op.29_No.2_(Holst,_Gustav)"
+   },
+   "parts": {
+    "publisher": "London: Goodwin & Tabb , 1922.",
+    "rights": "pd",
+    "page": "St._Paul's_Suite,_Op.29_No.2_(Holst,_Gustav)",
+    "files": {
+     "violin_1": {
+      "id": "247532",
+      "desc": "Violins I",
+      "pages": 10
+     },
+     "violin_2": {
+      "id": "247533",
+      "desc": "Violins II",
+      "pages": 10
+     },
+     "viola": {
+      "id": "247534",
+      "desc": "Violas",
+      "pages": 9
+     },
+     "cello": {
+      "id": "247535",
+      "desc": "Cellos",
+      "pages": 9
+     },
+     "bass": {
+      "id": "247536",
+      "desc": "Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 4,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "holst-brook-green-suite",
+   "composer": "Holst",
+   "title": "ブルック・グリーン組曲",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Brook_Green_Suite,_H.190_(Holst,_Gustav)"
+   ],
+   "status": "nothing_usable",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": null,
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 0,
+    "part_sets": 0
+   }
+  },
+  {
+   "id": "mozart-divertimento-k138",
+   "composer": "Mozart",
+   "title": "ディヴェルティメント ヘ長調 K.138",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Divertimento_in_F_major,_K.138/125c_(Mozart,_Wolfgang_Amadeus)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "1017963",
+    "desc": "Complete Score",
+    "pages": 13,
+    "publisher": "Alan Ernest Bonds",
+    "rights": "cc",
+    "page": "Divertimento_in_F_major,_K.138/125c_(Mozart,_Wolfgang_Amadeus)"
+   },
+   "parts": {
+    "publisher": "Alan Ernest Bonds",
+    "rights": "cc",
+    "page": "Divertimento_in_F_major,_K.138/125c_(Mozart,_Wolfgang_Amadeus)",
+    "files": {
+     "violin_1": {
+      "id": "1017964",
+      "desc": "Violin 1",
+      "pages": 7
+     },
+     "violin_2": {
+      "id": "1017965",
+      "desc": "Violin 2",
+      "pages": 7
+     },
+     "viola": {
+      "id": "1017966",
+      "desc": "Viola",
+      "pages": 7
+     },
+     "cello": {
+      "id": "1017967",
+      "desc": "Cello",
+      "pages": 7
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "bach-brandenburg-concerto-3",
+   "composer": "Bach",
+   "title": "ブランデンブルク協奏曲第3番 BWV1048",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Brandenburg_Concerto_No.3_in_G_major,_BWV_1048_(Bach,_Johann_Sebastian)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "57477",
+    "desc": "Complete Score",
+    "pages": 69,
+    "publisher": "Mutopia Project , 2004.",
+    "rights": "cc",
+    "page": "Brandenburg_Concerto_No.3_in_G_major,_BWV_1048_(Bach,_Johann_Sebastian)"
+   },
+   "parts": {
+    "publisher": "Mutopia Project , 2004.",
+    "rights": "cc",
+    "page": "Brandenburg_Concerto_No.3_in_G_major,_BWV_1048_(Bach,_Johann_Sebastian)",
+    "files": {
+     "violin_1": {
+      "id": "57478",
+      "desc": "Complete Parts",
+      "pages": 76
+     },
+     "violin_2": {
+      "id": "57478",
+      "desc": "Complete Parts",
+      "pages": 76
+     },
+     "viola": {
+      "id": "57478",
+      "desc": "Complete Parts",
+      "pages": 76
+     },
+     "cello": {
+      "id": "57478",
+      "desc": "Complete Parts",
+      "pages": 76
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 8,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "suk-serenade-for-strings",
+   "composer": "Suk",
+   "title": "弦楽セレナード 変ホ長調 Op.6",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Serenade,_Op.6_(Suk,_Josef)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "677798",
+    "desc": "Complete Score",
+    "pages": 52,
+    "publisher": "Berlin: N. Simrock , 1896. Plate 10585.",
+    "rights": "pd",
+    "page": "Serenade,_Op.6_(Suk,_Josef)"
+   },
+   "parts": {
+    "publisher": "Berlin: N. Simrock , 1896. Plate 10586.",
+    "rights": "pd",
+    "page": "Serenade,_Op.6_(Suk,_Josef)",
+    "files": {
+     "violin_1": {
+      "id": "376212",
+      "desc": "Violins I",
+      "pages": 12
+     },
+     "violin_2": {
+      "id": "376213",
+      "desc": "Violins II",
+      "pages": 11
+     },
+     "viola": {
+      "id": "376214",
+      "desc": "Violas",
+      "pages": 11
+     },
+     "cello": {
+      "id": "376215",
+      "desc": "Cellos",
+      "pages": 10
+     },
+     "bass": {
+      "id": "376216",
+      "desc": "Basses",
+      "pages": 8
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "janacek-suite-for-strings",
+   "composer": "Janáček",
+   "title": "弦楽のための組曲",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Suite_for_Strings_(Janáček,_Leoš)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "716264",
+    "desc": "Complete Score",
+    "pages": 25,
+    "publisher": "Prague: Státní hudební vydavatelství , 1962. Plate H 3585.",
+    "rights": "pd",
+    "page": "Suite_for_Strings_(Janáček,_Leoš)"
+   },
+   "parts": {
+    "publisher": "Manuscript, n.d.",
+    "rights": "pd",
+    "page": "Suite_for_Strings_(Janáček,_Leoš)",
+    "files": {
+     "violin_1": {
+      "id": "716265",
+      "desc": "Violins I",
+      "pages": 10
+     },
+     "violin_2": {
+      "id": "716266",
+      "desc": "Violins II",
+      "pages": 10
+     },
+     "viola": {
+      "id": "716267",
+      "desc": "Violas",
+      "pages": 9
+     },
+     "cello": {
+      "id": "716268",
+      "desc": "Cellos",
+      "pages": 9
+     },
+     "bass": {
+      "id": "716269",
+      "desc": "Basses",
+      "pages": 7
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "nielsen-little-suite",
+   "composer": "Nielsen",
+   "title": "小組曲 イ短調 Op.1",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Suite_for_Strings,_Op.1_(Nielsen,_Carl)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "83228",
+    "desc": "Complete Score",
+    "pages": 36,
+    "publisher": "Copenhagen: Wilhelm Hansen , 1888. Plate 10430.",
+    "rights": "pd",
+    "page": "Suite_for_Strings,_Op.1_(Nielsen,_Carl)"
+   },
+   "parts": {
+    "publisher": "Copenhagen: Wilhelm Hansen , 1888. Plate 10430.",
+    "rights": "pd",
+    "page": "Suite_for_Strings,_Op.1_(Nielsen,_Carl)",
+    "files": {
+     "violin_1": {
+      "id": "83223",
+      "desc": "Violins I",
+      "pages": 8
+     },
+     "violin_2": {
+      "id": "83224",
+      "desc": "Violins II",
+      "pages": 8
+     },
+     "viola": {
+      "id": "83225",
+      "desc": "Violas",
+      "pages": 8
+     },
+     "cello": {
+      "id": "83226",
+      "desc": "Cellos",
+      "pages": 8
+     },
+     "bass": {
+      "id": "83227",
+      "desc": "Basses",
+      "pages": 8
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "grieg-two-elegiac-melodies",
+   "composer": "Grieg",
+   "title": "2つの悲しい旋律 Op.34",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "2_Elegiac_Melodies,_Op.34_(Grieg,_Edvard)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "93114",
+    "desc": "Complete Score (scan)",
+    "pages": 6,
+    "publisher": "Leipzig: C.F. Peters , n.d.[1881]. Plate 6493.",
+    "rights": "pd",
+    "page": "2_Elegiac_Melodies,_Op.34_(Grieg,_Edvard)"
+   },
+   "parts": {
+    "publisher": "Leipzig: C.F. Peters , n.d.[1881]. Plate 6498.",
+    "rights": "pd",
+    "page": "2_Elegiac_Melodies,_Op.34_(Grieg,_Edvard)",
+    "files": {
+     "violin_1": {
+      "id": "704685",
+      "desc": "Violins I",
+      "pages": 3
+     },
+     "violin_2": {
+      "id": "704686",
+      "desc": "Violins II",
+      "pages": 3
+     },
+     "viola": {
+      "id": "704687",
+      "desc": "Violas",
+      "pages": 3
+     },
+     "cello": {
+      "id": "704688",
+      "desc": "Cellos",
+      "pages": 2
+     },
+     "bass": {
+      "id": "704689",
+      "desc": "Double Basses",
+      "pages": 1
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "tchaikovsky-elegy-for-strings",
+   "composer": "Tchaikovsky",
+   "title": "エレジー（イワン・サマーリンの思い出に）",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Elegy,_TH_51_(Tchaikovsky,_Pyotr)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "788136",
+    "desc": "Complete Score",
+    "pages": 10,
+    "publisher": "Complete Collected Works (Полное собрание сочинений) , Vol.26 Moscow: Muzgiz , 1961. Plate M. 29301 Г. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland), and only if the edition is published after the copyrights of the original creator(s) have expired. In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States, as the copyright on the original work may not have expired. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "Elegy,_TH_51_(Tchaikovsky,_Pyotr)"
+   },
+   "parts": {
+    "publisher": "Moscow: P. Jurgenson , n.d.[1890]. Plate 14784.",
+    "rights": "pd",
+    "page": "Elegy,_TH_51_(Tchaikovsky,_Pyotr)",
+    "files": {
+     "violin_1": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "violin_2": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "viola": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     },
+     "cello": {
+      "id": "603180",
+      "desc": "Complete Parts",
+      "pages": 10
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 4,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "arensky-variations-op35a",
+   "composer": "Arensky",
+   "title": "チャイコフスキーの主題による変奏曲 Op.35a",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "94157",
+    "desc": "Complete Score",
+    "pages": 13,
+    "publisher": "Moscow: P. Jurgenson , n.d.[1904]. Plate 29821.",
+    "rights": "pd",
+    "page": "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)"
+   },
+   "parts": {
+    "publisher": "Moscow: P. Jurgenson , n.d.[1904]. Plate 29822.",
+    "rights": "pd",
+    "page": "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)",
+    "files": {
+     "violin_1": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "violin_2": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "viola": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "cello": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 1,
+    "part_sets": 3
+   }
+  },
+  {
+   "id": "elgar-introduction-and-allegro",
+   "composer": "Elgar",
+   "title": "序奏とアレグロ Op.47",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Introduction_and_Allegro,_Op.47_(Elgar,_Edward)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "22614",
+    "desc": "Complete Score",
+    "pages": 61,
+    "publisher": "London: Novello and Co. , 1905. Plate 12130.",
+    "rights": "pd",
+    "page": "Introduction_and_Allegro,_Op.47_(Elgar,_Edward)"
+   },
+   "parts": {
+    "publisher": "London: Novello and Co. , 1905.",
+    "rights": "pd",
+    "page": "Introduction_and_Allegro,_Op.47_(Elgar,_Edward)",
+    "files": {
+     "violin_1": {
+      "id": "47624",
+      "desc": "Soli Violins I, II",
+      "pages": null
+     },
+     "violin_2": {
+      "id": "47626",
+      "desc": "Violins II",
+      "pages": 11
+     },
+     "viola": {
+      "id": "47627",
+      "desc": "Violas (solo & tutti)",
+      "pages": 18
+     },
+     "cello": {
+      "id": "27950",
+      "desc": "Cellos (solo & tutti)",
+      "pages": 17
+     },
+     "bass": {
+      "id": "47628",
+      "desc": "Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": [
+     {
+      "role": "violin_1",
+      "id": "47625",
+      "desc": "Violins I",
+      "pages": 11
+     }
+    ]
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 1,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "sibelius-rakastava",
+   "composer": "Sibelius",
+   "title": "恋人 Op.14",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Rakastava,_Op.14_(Sibelius,_Jean)"
+   ],
+   "status": "nothing_usable",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": null,
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 0,
+    "part_sets": 0
+   }
+  },
+  {
+   "id": "sibelius-romance-op42",
+   "composer": "Sibelius",
+   "title": "ロマンス ハ長調 Op.42",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "Romance,_Op.42_(Sibelius,_Jean)"
+   ],
+   "status": "nothing_usable",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": null,
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 0,
+    "part_sets": 0
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-1",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第1番 Op.6, No.1",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-2",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第2番 Op.6, No.2",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-3",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第3番 Op.6, No.3",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-4",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第4番 Op.6, No.4",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-5",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第5番 Op.6, No.5",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-6",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第6番 Op.6, No.6",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-7",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第7番 Op.6, No.7",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-8",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第8番 Op.6, No.8",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-9",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第9番 Op.6, No.9",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-10",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第10番 Op.6, No.10",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-11",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第11番 Op.6, No.11",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "handel-concerti-grossi-op6-12",
+   "composer": "Handel",
+   "title": "合奏協奏曲 Op.6 第12番 Op.6, No.12",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "561155",
+    "desc": "Complete Score",
+    "pages": 279,
+    "publisher": "Hallische Händel-Ausgabe , Serie IV, Band 14 Kassel: Deutsche Händelgesellschaft , 1961. Plate BA 4016. URTEXT EDITION This is an urtext/critical/scholarly/scientific edition (or a simple re-engraving). Any commentary or critical apparatus, if protected by copyright, should not be included in the scan(s) available here. This edition was published by Bärenreiter in Germany over 25 years ago and is in the public domain in its country of origin. In Canada, new editions/re-engravings of public domain works (when not including new original material) should be in the public domain due to failing to meet the threshold of originality. In most European Union countries, these editions (except new original material) are generally protected for no more than 25 years from publication (30 years in Poland). In the United States, copyright can only apply to new creative work, and the re-engraving of a public domain piece (not including new additions of creative material) should not qualify for a new copyright, despite copyright claims (which properly would only apply to new material). You may need to check the publication date and details of the work's first publication in order to determine the work's copyright status, especially for the United States. More information can be found here . Please obey the copyright laws of your country. IMSLP does not assume any sort of legal responsibility or liability for the consequences of downloading files that are not in the public domain in your country.",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)"
+   },
+   "parts": {
+    "publisher": "Paris: Le Clerc, Le Clerc, Mme. Boivin , n.d.[1751].",
+    "rights": "pd",
+    "page": "12_Concerti_Grossi,_Op.6_(Handel,_George_Frideric)",
+    "files": {
+     "violin_1": {
+      "id": "111197",
+      "desc": "Violins I",
+      "pages": 40
+     },
+     "violin_2": {
+      "id": "111198",
+      "desc": "Violins II",
+      "pages": 30
+     },
+     "viola": {
+      "id": "111200",
+      "desc": "Violas",
+      "pages": 23
+     },
+     "cello": {
+      "id": "111201",
+      "desc": "Cellos",
+      "pages": 27
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-1",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第1番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.1_in_C_major,_MWV_N_1_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101016",
+    "desc": "Complete Score",
+    "pages": 15,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.1. Leipzig: Deutscher Verlag für Musik , n.d.(ca.1972). Plate DVfM 1761.",
+    "rights": "pd",
+    "page": "String_Symphony_No.1_in_C_major,_MWV_N_1_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.1_in_C_major,_MWV_N_1_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "101942",
+      "desc": "Violins I",
+      "pages": 8
+     },
+     "violin_2": {
+      "id": "101943",
+      "desc": "Violins II",
+      "pages": 7
+     },
+     "viola": {
+      "id": "101944",
+      "desc": "Violas",
+      "pages": 7
+     },
+     "cello": {
+      "id": "101945",
+      "desc": "Cellos",
+      "pages": 7
+     },
+     "bass": {
+      "id": "101946",
+      "desc": "Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-2",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第2番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.2_in_D_major,_MWV_N_2_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101017",
+    "desc": "Complete Score",
+    "pages": 11,
+    "publisher": "Leipziger Ausgabe der Werke. Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(1972). Plate DVfM 1762.",
+    "rights": "pd",
+    "page": "String_Symphony_No.2_in_D_major,_MWV_N_2_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.2_in_D_major,_MWV_N_2_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "102399",
+      "desc": "Violins I",
+      "pages": 6
+     },
+     "violin_2": {
+      "id": "102400",
+      "desc": "Violins II",
+      "pages": 6
+     },
+     "viola": {
+      "id": "102401",
+      "desc": "Violas",
+      "pages": 6
+     },
+     "cello": {
+      "id": "102402",
+      "desc": "Cellos",
+      "pages": 5
+     },
+     "bass": {
+      "id": "102403",
+      "desc": "Basses",
+      "pages": 4
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-3",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第3番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.3_in_E_minor,_MWV_N_3_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101020",
+    "desc": "Complete Score",
+    "pages": 11,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(1972). Plate DVfM 1763.",
+    "rights": "pd",
+    "page": "String_Symphony_No.3_in_E_minor,_MWV_N_3_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.3_in_E_minor,_MWV_N_3_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "102845",
+      "desc": "Violins I",
+      "pages": 6
+     },
+     "violin_2": {
+      "id": "102846",
+      "desc": "Violins II",
+      "pages": 6
+     },
+     "viola": {
+      "id": "102847",
+      "desc": "Violas",
+      "pages": 6
+     },
+     "cello": {
+      "id": "102848",
+      "desc": "Cellos",
+      "pages": 6
+     },
+     "bass": {
+      "id": "102849",
+      "desc": "Basses",
+      "pages": 4
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-4",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第4番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.4_in_C_minor,_MWV_N_4_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101023",
+    "desc": "Complete Score",
+    "pages": 11,
+    "publisher": "Leipziger Ausgabe der Werke. Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(1972). Plate DVfM 1764.",
+    "rights": "pd",
+    "page": "String_Symphony_No.4_in_C_minor,_MWV_N_4_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.4_in_C_minor,_MWV_N_4_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "103319",
+      "desc": "Violins I",
+      "pages": 7
+     },
+     "violin_2": {
+      "id": "103320",
+      "desc": "Violins II",
+      "pages": 6
+     },
+     "viola": {
+      "id": "103321",
+      "desc": "Violas",
+      "pages": 6
+     },
+     "cello": {
+      "id": "103322",
+      "desc": "Cellos",
+      "pages": 6
+     },
+     "bass": {
+      "id": "103323",
+      "desc": "Basses",
+      "pages": 5
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-5",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第5番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.5_in_B-flat_major,_MWV_N_5_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101086",
+    "desc": "Complete Score",
+    "pages": 13,
+    "publisher": "Leipziger Ausgabe der Werke. Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(1972). Plate DVfM 1765.",
+    "rights": "pd",
+    "page": "String_Symphony_No.5_in_B-flat_major,_MWV_N_5_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.5_in_B-flat_major,_MWV_N_5_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "105896",
+      "desc": "Violins I",
+      "pages": 7
+     },
+     "violin_2": {
+      "id": "105897",
+      "desc": "Violins II",
+      "pages": 7
+     },
+     "viola": {
+      "id": "105898",
+      "desc": "Violas",
+      "pages": 7
+     },
+     "cello": {
+      "id": "105899",
+      "desc": "Cellos",
+      "pages": 6
+     },
+     "bass": {
+      "id": "105900",
+      "desc": "Double Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-6",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第6番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.6_in_E-flat_major,_MWV_N_6_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101087",
+    "desc": "Complete Score",
+    "pages": 15,
+    "publisher": "Leipziger Ausgabe der Werke. Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(1972). Plate DVfM 1766.",
+    "rights": "pd",
+    "page": "String_Symphony_No.6_in_E-flat_major,_MWV_N_6_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011",
+    "rights": "cc",
+    "page": "String_Symphony_No.6_in_E-flat_major,_MWV_N_6_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "109648",
+      "desc": "Violins I",
+      "pages": 8
+     },
+     "violin_2": {
+      "id": "109649",
+      "desc": "Violins II",
+      "pages": 7
+     },
+     "viola": {
+      "id": "109650",
+      "desc": "Violas",
+      "pages": 7
+     },
+     "cello": {
+      "id": "109651",
+      "desc": "Cellos",
+      "pages": 7
+     },
+     "bass": {
+      "id": "109652",
+      "desc": "Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-7",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第7番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.7_in_D_minor,_MWV_N_7_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101088",
+    "desc": "Complete Score",
+    "pages": 27,
+    "publisher": "Leipziger Ausgabe der Werke. Serie I, Bd.1 Leipzig: Deutscher Verlag für Musik , n.d.(ca.1972). Plate DVfM 1767.",
+    "rights": "pd",
+    "page": "String_Symphony_No.7_in_D_minor,_MWV_N_7_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP, 2011",
+    "rights": "cc",
+    "page": "String_Symphony_No.7_in_D_minor,_MWV_N_7_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "134381",
+      "desc": "Violins I",
+      "pages": 14
+     },
+     "violin_2": {
+      "id": "134382",
+      "desc": "Violins II",
+      "pages": 14
+     },
+     "viola": {
+      "id": "134383",
+      "desc": "Violas",
+      "pages": 13
+     },
+     "cello": {
+      "id": "134384",
+      "desc": "Cellos",
+      "pages": 12
+     },
+     "bass": {
+      "id": "134385",
+      "desc": "Basses",
+      "pages": 12
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-8",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第8番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.8_in_D_major,_MWV_N_8_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101089",
+    "desc": "Complete Score",
+    "pages": 33,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.2 Leipzig: Deutscher Verlag für Musik , 1965. Plate DVfM 1768.",
+    "rights": "pd",
+    "page": "String_Symphony_No.8_in_D_major,_MWV_N_8_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "Leipzig: Deutscher Verlag für Musik , 1966. Plate DVfM 2603.",
+    "rights": "pd",
+    "page": "String_Symphony_No.8_in_D_major,_MWV_N_8_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "326584",
+      "desc": "Violins I",
+      "pages": 16
+     },
+     "violin_2": {
+      "id": "326585",
+      "desc": "Violins II",
+      "pages": 15
+     },
+     "viola": {
+      "id": "326586",
+      "desc": "Violas",
+      "pages": 20
+     },
+     "cello": {
+      "id": "326587",
+      "desc": "Cellos/Basses",
+      "pages": 17
+     },
+     "bass": {
+      "id": "326587",
+      "desc": "Cellos/Basses",
+      "pages": 17
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 2
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-9",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第9番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.9_in_C_major,_MWV_N_9_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101479",
+    "desc": "Complete Score",
+    "pages": 39,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.3 Leipzig: Deutscher Verlag für Musik , 1967. Plate DVfM 1769.",
+    "rights": "pd",
+    "page": "String_Symphony_No.9_in_C_major,_MWV_N_9_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP , 2026.",
+    "rights": "pd",
+    "page": "String_Symphony_No.9_in_C_major,_MWV_N_9_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "1062885",
+      "desc": "Violin I",
+      "pages": 12
+     },
+     "violin_2": {
+      "id": "1062886",
+      "desc": "Violin II",
+      "pages": 12
+     },
+     "viola": {
+      "id": "1062887",
+      "desc": "Viola I",
+      "pages": 11
+     },
+     "cello": {
+      "id": "1062889",
+      "desc": "Violoncello",
+      "pages": 11
+     },
+     "bass": {
+      "id": "1062890",
+      "desc": "Contrabass",
+      "pages": 11
+     }
+    },
+    "split_volumes": [
+     {
+      "role": "viola",
+      "id": "1062888",
+      "desc": "Viola II",
+      "pages": 11
+     }
+    ]
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-10",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第10番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.10_in_B_minor,_MWV_N_10_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101480",
+    "desc": "Complete Score",
+    "pages": 15,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.3 Leipzig: Deutscher Verlag für Musik , 1967. Plate DVfM 1770.",
+    "rights": "pd",
+    "page": "String_Symphony_No.10_in_B_minor,_MWV_N_10_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "IMSLP , 10 May 2011.",
+    "rights": "cc",
+    "page": "String_Symphony_No.10_in_B_minor,_MWV_N_10_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "101605",
+      "desc": "Violins I",
+      "pages": 6
+     },
+     "violin_2": {
+      "id": "101606",
+      "desc": "Violins II",
+      "pages": 6
+     },
+     "viola": {
+      "id": "101607",
+      "desc": "Violas I",
+      "pages": 7
+     },
+     "cello": {
+      "id": "101609",
+      "desc": "Cellos",
+      "pages": 6
+     },
+     "bass": {
+      "id": "101610",
+      "desc": "Basses",
+      "pages": 6
+     }
+    },
+    "split_volumes": [
+     {
+      "role": "viola",
+      "id": "101608",
+      "desc": "Violas II",
+      "pages": 7
+     }
+    ]
+   },
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-11",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第11番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.11_in_F_minor,_MWV_N_11_(Mendelssohn,_Felix)"
+   ],
+   "status": "score_only",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101482",
+    "desc": "Complete Score",
+    "pages": 49,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.3 Leipzig: Deutscher Verlag für Musik , 1967. Plate DVfM 1771.",
+    "rights": "pd",
+    "page": "String_Symphony_No.11_in_F_minor,_MWV_N_11_(Mendelssohn,_Felix)"
+   },
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 3,
+    "part_sets": 0
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-12",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第12番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.12_in_G_minor,_MWV_N_12_(Mendelssohn,_Felix)"
+   ],
+   "status": "score_only",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101483",
+    "desc": "Complete Score",
+    "pages": 25,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.3 Leipzig: Deutscher Verlag für Musik , 1967. Plate DVfM 1772.",
+    "rights": "pd",
+    "page": "String_Symphony_No.12_in_G_minor,_MWV_N_12_(Mendelssohn,_Felix)"
+   },
+   "parts": null,
+   "same_edition": false,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 0
+   }
+  },
+  {
+   "id": "mendelssohn-string-symphony-13",
+   "composer": "Mendelssohn",
+   "title": "弦楽のための交響曲第13番",
+   "category": "string_orchestra",
+   "queue_status": null,
+   "pages": [
+    "String_Symphony_No.13_in_C_minor,_MWV_N_14_(Mendelssohn,_Felix)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "101090",
+    "desc": "Complete Score",
+    "pages": 15,
+    "publisher": "Leipziger Ausgabe der Werke, Serie I, Bd.3 Leipzig: Deutscher Verlag für Musik , n.d.(ca.1967). Plate DVfM 1776.",
+    "rights": "pd",
+    "page": "String_Symphony_No.13_in_C_minor,_MWV_N_14_(Mendelssohn,_Felix)"
+   },
+   "parts": {
+    "publisher": "Leipzig: Deutscher Verlag für Musik , n.d.(ca.1967). Plate DVfM 2776.",
+    "rights": "pd",
+    "page": "String_Symphony_No.13_in_C_minor,_MWV_N_14_(Mendelssohn,_Felix)",
+    "files": {
+     "violin_1": {
+      "id": "354045",
+      "desc": "Violins I",
+      "pages": 5
+     },
+     "violin_2": {
+      "id": "354046",
+      "desc": "Violins II",
+      "pages": 5
+     },
+     "viola": {
+      "id": "354047",
+      "desc": "Violas I",
+      "pages": 5
+     },
+     "cello": {
+      "id": "354049",
+      "desc": "Cellos and Basses",
+      "pages": 5
+     },
+     "bass": {
+      "id": "354049",
+      "desc": "Cellos and Basses",
+      "pages": 5
+     }
+    },
+    "split_volumes": [
+     {
+      "role": "viola",
+      "id": "354048",
+      "desc": "Violas II",
+      "pages": 5
+     }
+    ]
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 1
+   }
+  }
+ ]
+}
