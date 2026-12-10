@@ -1,4 +1,4 @@
-/* Modern の配色・書体。色を変えるときは、この変数だけを書き換える（AI_INSTRUCTIONS.md） */
+/* Modern の配色・書体（制作側向け）。お客さまの色の変更は、このファイルではなく content.js の design.accentColor で行う */
 :root {
   --bg: #FFFFFF; --surface: #FFFFFF; --surface-alt: #F2F2F2;
   --text: #000000; --muted: #595959; --line: #DADADA; --line-strong: #000000;
