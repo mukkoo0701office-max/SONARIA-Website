@@ -1,3 +1,25 @@
+## 2026-12-10 14:17 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規問題2件（コード上の懸念。実サイトでの発生は未確認）。** 前回main `2b042c348d17aaaf53c134893c7fe506af2fff0e` と現行mainをGitHub compareで照合し、9コミット・11ファイル変更。変更は主に旧JimdoサイトからSTRAURAへ誘導するウィジェットの新設、画像・移行手順、Cloudflareキャッシュとテスト。既存のVisual check・本番CI・Stripe設定等の修正ファイルは差分に含まれないため継続扱い（今回再実行・実動作確認なし）。`CLAUDE.md`、移行仕様、ウィジェットJS、Cloudflare設定・テスト、既存ワークフローを確認。
+
+### 重要度上位5件
+
+1. **LEGACY-WIDGET-001｜高・新規｜コード確認済み、実環境発生は未確認**。対象：`frontend/public/widgets/legacy-migration.js`（blob `ab27dd7f`）、`docs/legacy-site/MIGRATION_WIDGET.md`。根拠：`mount()` は `data-straura-mounted=1` を設定した後に `attachShadow().innerHTML` を実行する。途中例外で空のShadow Rootができた場合、元の予備リンクはShadow DOMに隠れ、再実行時も `shadowRoot`/mounted属性により復旧しない。仕様書が保証するのはスクリプト未読込時の予備リンクであり、描画途中の例外ではない。再現：隔離DOM環境で `attachShadow` または `innerHTML` を一度例外化し、リンクの可視性・再試行を検査。影響（推測）：旧サイトの重要な移行導線が消失。**Claude指示**：描画を安全に完了してからmountedを確定し、失敗時はShadow Rootの状態を検知して可視の代替リンクを維持。DOM例外・重複読込・旧ブラウザをテスト。文面改善前「新しいホームページ『STRAURA』はこちら」（失敗時は非表示になり得る）→改善後「新しいホームページ『STRAURA』へ移動する」（描画失敗時も常に表示）。
+
+2. **LEGACY-WIDGET-002｜中〜高・新規｜コード確認済み、UX影響は推測**。対象：`frontend/public/widgets/legacy-migration.js`、`docs/legacy-site/MIGRATION_WIDGET.md`。根拠：全寸法・文字サイズをpx固定し、`:host{all:initial !important}`、内部 `.w{font-size:15px}`、見出し・説明もpx固定。Jimdoのスタイル汚染には有効だが、旧サイト側の文字サイズ設定やユーザー設定の拡大に追従しにくい可能性がある。再現：iOS Safari/Android Chromeで文字だけ拡大、200%ズーム、320px幅、OSの大きな文字設定を比較し、折返し・欠け・操作可能性を確認。影響（推測）：視力の弱い利用者の読みづらさ。**Claude指示**：Jimdoの外部CSSからの隔離を維持しつつ、ブラウザの文字拡大に追従する設計と最小幅での自動改行を検証し、実機・Playwrightのアクセシビリティ回帰テストを追加。文面改善前「2027年8月末を目安に、現サイトは閉鎖予定です」→改善後「このサイトは2027年8月末ごろに閉鎖予定です。レッスンと無料楽譜は新サイトでご案内します」（視認性と情報の自己完結性を検証）。
+
+3. **SEC-VISUAL-001｜最優先・継続｜コード確認済み**。対象：`.github/workflows/visual-check.yml`。根拠：PR由来コードのbuild/撮影と書込権限付きのpush・コメントを同一ジョブで扱う構成。再現：workflowの権限と各stepの実行順を静的追跡。影響（推測）：トークン権限悪用リスク。**Claude指示**：撮影をread-only、保存・コメントを検証済みartifactを受け取る別の信頼済みジョブへ分離。文面改善前「画面を撮影して保存しました」→改善後「読み取り専用で検証し、安全性確認後に保存しました」。
+
+4. **OPS-CI-001｜最優先・継続｜前回コード確認済み・今回差分なし**。対象：`.github/workflows/cloudflare-pages.yml`、`.github/workflows/ci.yml`。根拠：前回、main pushで本番公開が独立実行され同一SHAの必須CI成功待機ゲートが未確認。再現：隔離PRでCI失敗を模擬してデプロイ条件を検査（本番は操作しない）。影響（推測）：テスト不合格コードの公開。**Claude指示**：同一SHAの全必須検査合格を公開条件にする。文面改善前「ビルド成功で公開」→改善後「品質検査が未完了のため公開を停止しました」。
+
+5. **STRIPE-CONFIG-002｜高・継続｜コード確認済み**。対象：`.github/workflows/supabase-deploy.yml`（blob `8490a126`）。根拠：Stripeの秘密鍵設定後に公開鍵のlive承認確認と登録が続き、事前検証に失敗した場合も一部設定が更新済みになり得る。再現：隔離環境でtest秘密鍵とpk_liveの組合せ、live未承認の条件を入力してsecretsの前後を比較。影響（推測）：決済停止・モード不一致。**Claude指示**：Stripe関連の全キー・承認・Webhookを変更前に一括検証し、失敗時は書込なし。文面改善前「Stripeの鍵を設定しました」→改善後「全決済設定の整合性を確認した後に反映しました」。
+
+### 継続監視と確認限界
+
+Visual checkのFAIL終了コード、Web制作サービスの旧料金混在、R2 SHA照合、GA4集計、管理画面ログイン、AdSense SPA遷移、旧ブランド記述の混在など、過去の未解決事項・履歴は以下に全文保持。今回追加された移行ウィジェットについて、仕様書はJimdoでのタグ保存とChromium PC/スマホプレビューの成功を記録しているが、本監査では実機・旧Jimdo公開画面・ブラウザ操作を再実施していない。レッスン・講師・予約・メール・Appleカレンダー・通貨・添付廃止の本番挙動も未検証。新問題はコードから導いたリスクであり、実障害や攻撃を確認したものではない。main・本体コード・他ファイルは変更せず、PRはマージしない。
+
+---
+
 ## 2026-12-10 13:19 JST｜差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** 前回12:22のmain `2b042c348d17aaaf53c134893c7fe506af2fff0e` と現行mainをGitHub compareで照合し、status=identical、追加0コミット・変更0ファイル。既存課題は未解決として継承し、解消判定なし。CLAUDE.md、決定0013、visual-check、screenshots、cloudflare-pages、supabase-deployをmainから再取得し、既知のリスクを再確認。公開サイトの実機操作、CI実行、本番決済・メール・予約・Appleカレンダー接続は今回未検証。
