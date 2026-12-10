@@ -41,7 +41,7 @@ async function userIdOf(req: Request): Promise<string | null> {
 
 const dbError = (e: unknown) => {
   const m = e instanceof Error ? e.message : "";
-  for (const k of ["not_admin", "not_found", "amount_not_confirmed", "already_paid", "invalid_state", "invalid_amount"]) if (m.includes(k)) return k;
+  for (const k of ["not_admin", "not_found", "amount_not_confirmed", "already_paid", "invalid_state", "invalid_amount", "card_only", "web_slot_not_held", "web_price_mismatch"]) if (m.includes(k)) return k;
   return null;
 };
 

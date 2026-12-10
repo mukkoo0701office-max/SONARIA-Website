@@ -6,8 +6,11 @@
 //   - 一般のお問い合わせ ContactForm: { kind: "contact", topic, message, contact: { name, email }, consent }（申し込み・購入ではない）
 //   - ホームページ制作の相談 WebConsultForm: { kind: "contact", topic: "web", message（任意）, contact, consent,
 //       webConsult: { template, business, phone, purpose, customization, features[], deadline, budget, from } }（見積もり相談。購入・決済ではない）
+//   - ホームページ制作の申込 WebOrderForm: { kind: "web_order", locale: "ja", contact: { name, email }, consent, agreements: { terms, cancellation },
+//       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, from } }
+//       日本語だけ（docs/decisions/0013 #6）。支払いはカードのみで、ヒアリングのあとに行う（ここでは決済しない）
 
-export type Kind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
+export type Kind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact" | "web_order";
 
 // 一般のお問い合わせの種類。frontend/src/data/contact.ts の contactTopics と同じ並び・同じ値にする（frontend/tests/contact.test.mjs で確認）
 export const CONTACT_TOPICS = ["general", "scores", "teachers", "lessons", "services", "business", "web", "other"] as const;
@@ -20,10 +23,10 @@ export const WEB_FEATURES = ["booking", "contact", "news", "gallery", "sns", "mu
 export const WEB_DEADLINES = ["", "within1m", "within3m", "within6m", "undecided"] as const;
 export const WEB_BUDGETS = ["", "under100k", "100k_300k", "300k_500k", "over500k", "undecided"] as const;
 export const WEB_FROM = ["demo", "compare", "web", "home", "contact"] as const;
-// 2026-12-05 運営者の決定: テンプレート＋説明書（9,800 円）／対面サポート付き（19,800 円）／オーダーメイド（見積もり）
-export const WEB_PLANS = ["template", "support", "custom", "undecided"] as const;
+// 旧プラン（テンプレート単体・対面サポート付き）は 0013 で廃止。相談フォームはオーダーメイド（標準の範囲を超える制作）の見積もりだけを受ける。
+// 廃止前に送られた案件の plan は管理画面で読めるよう、受付では値を受け取らない（新しい送信に plan を付けない）
 export const WEB_CUSTOM = ["colors", "photos", "pages", "writing", "forms", "domain", "other"] as const;
-const WEB_KEYS = ["template", "plan", "business", "phone", "purpose", "customization", "customItems", "features", "deadline", "budget", "from"];
+const WEB_KEYS = ["template", "business", "phone", "purpose", "customization", "customItems", "features", "deadline", "budget", "from"];
 const WEB_LIMITS = { business: 100, phone: 30, purpose: 300, customization: 2000 } as const;
 
 function validateWebConsult(v: unknown, errors: string[]): void {
@@ -43,7 +46,6 @@ function validateWebConsult(v: unknown, errors: string[]): void {
   if (f !== undefined) {
     if (!Array.isArray(f) || f.some((x) => !(WEB_FEATURES as readonly string[]).includes(String(x))) || new Set(f).size !== f.length) errors.push("webConsult.features: invalid");
   }
-  if (v.plan !== undefined && !(WEB_PLANS as readonly string[]).includes(str(v.plan))) errors.push("webConsult.plan: unknown");
   const ci = v.customItems;
   if (ci !== undefined) {
     if (!Array.isArray(ci) || ci.some((x) => !(WEB_CUSTOM as readonly string[]).includes(String(x))) || new Set(ci).size !== ci.length) errors.push("webConsult.customItems: invalid");
@@ -51,6 +53,51 @@ function validateWebConsult(v: unknown, errors: string[]): void {
   if (!(WEB_DEADLINES as readonly string[]).includes(str(v.deadline))) errors.push("webConsult.deadline: unknown");
   if (!(WEB_BUDGETS as readonly string[]).includes(str(v.budget))) errors.push("webConsult.budget: unknown");
   if (v.from !== undefined && !(WEB_FROM as readonly string[]).includes(str(v.from))) errors.push("webConsult.from: unknown");
+}
+
+// ── ホームページ制作の申込（kind = "web_order"）。frontend/src/data/webSales.ts と同じ値にする（frontend/tests/webSales.test.mjs で確認）
+export const WEB_ORDER_TEMPLATES = WEB_TEMPLATES;
+export const WEB_ORDER_MATERIALS = ["", "ready", "partial", "none", "undecided"] as const;
+export const WEB_ORDER_LAUNCH = ["", "within1m", "within3m", "within6m", "undecided"] as const;
+export const WEB_ORDER_FROM = ["sales", "demo", "compare", "home"] as const;
+export const WEB_ORDER_LIMITS = { business: 100, industry: 100, phone: 30, purpose: 300, pages: 300, message: 2000 } as const;
+const WEB_ORDER_KEYS = ["template", "business", "industry", "phone", "purpose", "pages", "materials", "launch", "message", "from"];
+// 段階の ID（データベースの web_campaign_tiers.id）の形。値そのものはデータベースが照合する
+const TIER_ID = /^[a-z0-9-]{1,60}$/;
+
+function validateWebOrder(input: Obj, errors: string[]): { tier: string; priceJpy: number } | null {
+  // 日本語だけ（英語のページには申込フォームを出さない）
+  if (input.locale !== "ja") errors.push("locale: ja only");
+  if (input.consent !== true) errors.push("consent: required");
+  const ag = isObj(input.agreements) ? input.agreements : {};
+  if (ag.terms !== true || ag.cancellation !== true) errors.push("agreements: all required");
+  const w = input.webOrder;
+  if (!isObj(w)) {
+    errors.push("webOrder: required");
+  } else {
+    for (const k of Object.keys(w)) if (!WEB_ORDER_KEYS.includes(k)) errors.push(`webOrder.${k}: unknown`);
+    if (!(WEB_ORDER_TEMPLATES as readonly string[]).includes(str(w.template))) errors.push("webOrder.template: unknown");
+    for (const [k, max] of Object.entries(WEB_ORDER_LIMITS)) {
+      const x = w[k];
+      if (x !== undefined && typeof x !== "string") errors.push(`webOrder.${k}: string`);
+      else if (str(x).length > max) errors.push(`webOrder.${k}: max ${max}`);
+    }
+    // 事業者名・業種は必須（10-ui-structure §10.2 手順 2）
+    if (!str(w.business)) errors.push("webOrder.business: required");
+    if (!str(w.industry)) errors.push("webOrder.industry: required");
+    if (str(w.phone) && !/^[0-9０-９+\-‐ー()（） ]{8,30}$/.test(str(w.phone))) errors.push("webOrder.phone: invalid");
+    if (!(WEB_ORDER_MATERIALS as readonly string[]).includes(str(w.materials))) errors.push("webOrder.materials: unknown");
+    if (!(WEB_ORDER_LAUNCH as readonly string[]).includes(str(w.launch))) errors.push("webOrder.launch: unknown");
+    if (w.from !== undefined && !(WEB_ORDER_FROM as readonly string[]).includes(str(w.from))) errors.push("webOrder.from: unknown");
+  }
+  const c = isObj(input.campaign) ? input.campaign : {};
+  const tier = str(c.tier);
+  const price = c.priceJpy;
+  if (!TIER_ID.test(tier)) errors.push("campaign.tier: invalid");
+  if (typeof price !== "number" || !Number.isInteger(price) || price < 1 || price > 10_000_000) errors.push("campaign.priceJpy: invalid");
+  // 金額・支払いの指定は受け取らない（価格はデータベースの段階で決まる。支払いはヒアリングのあとにカードで行う）
+  for (const k of ["estimateTotal", "paymentMethod", "billingRegion", "currency", "price"]) if (k in input) errors.push(`${k}: not allowed`);
+  return TIER_ID.test(tier) && typeof price === "number" && Number.isInteger(price) ? { tier, priceJpy: price } : null;
 }
 
 export type Accepted = {
@@ -61,6 +108,8 @@ export type Accepted = {
   email: string;
   estimate: number | null;
   payload: Record<string, unknown>;
+  /** web_order だけ: 画面で示した段階と価格（データベースで照合する） */
+  campaign?: { tier: string; priceJpy: number };
 };
 export type Rejected = { ok: false; errors: string[] };
 
@@ -104,7 +153,7 @@ function checkShape(v: unknown, depth: number, path: string, errors: string[]): 
 }
 
 function detectKind(p: Obj): Kind | null {
-  if (p.kind === "performance_quote" || p.kind === "teacher_application" || p.kind === "contact") return p.kind;
+  if (p.kind === "performance_quote" || p.kind === "teacher_application" || p.kind === "contact" || p.kind === "web_order") return p.kind;
   if (p.service === "lesson" || p.service === "bowing" || p.service === "recording") return p.service;
   return null;
 }
@@ -122,6 +171,7 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
   let name = "";
   let email = "";
   let estimate: number | null = null;
+  let campaign: { tier: string; priceJpy: number } | null = null;
 
   if (kind === "lesson" || kind === "bowing" || kind === "recording") {
     const c = isObj(input.customer) ? input.customer : {};
@@ -152,6 +202,11 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
       if (message.length < 1 || message.length > CONTACT_MESSAGE_MAX) errors.push(`message: 1-${CONTACT_MESSAGE_MAX} chars`);
       if (input.webConsult !== undefined) errors.push("webConsult: only for topic web");
     }
+  } else if (kind === "web_order") {
+    const c = isObj(input.contact) ? input.contact : {};
+    name = str(c.name);
+    email = str(c.email);
+    campaign = validateWebOrder(input, errors);
   } else if (kind === "teacher_application") {
     const priv = isObj(input.private) ? input.private : {};
     const pub = isObj(input.public) ? input.public : {};
@@ -168,7 +223,7 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
   }
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, kind: kind as Kind, locale: locale as "ja" | "en", name, email, estimate, payload: input };
+  return { ok: true, kind: kind as Kind, locale: locale as "ja" | "en", name, email, estimate, payload: input, ...(campaign ? { campaign } : {}) };
 }
 
 // Origin の許可判定。許可リストは完全一致（末尾スラッシュなし）

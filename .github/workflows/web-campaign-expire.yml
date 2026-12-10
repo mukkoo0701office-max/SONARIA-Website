@@ -1,0 +1,38 @@
+# ホームページ制作のキャンペーン枠: 期限（7 日）を過ぎた仮受付を毎時「期限切れ」にして枠を戻す。
+# 設計: docs/web-business/02-pricing-campaign.md §2.2。データベースの public.web_campaign_expire_due() を呼ぶだけ（件数を返す）。
+# 選んだ理由: 既存の定期処理（keepalive.yml）と同じ「公開キーで RPC を呼ぶ」形にそろえ、新しい秘密情報・拡張機能（pg_cron）を増やさない。
+#   GitHub の定期実行は数十分遅れることがあるが、表示用の集計・受付時の割り当て・管理画面は期限を過ぎた仮受付を数えない
+#   （受付時と管理画面の表示時にも同じ処理を行う）ので、遅れても人数はずれない。
+# リポジトリ変数 NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY が未設定なら何もしない。
+name: Web campaign expiry
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-campaign-expire
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Expire held slots
+        env:
+          URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured; skipping"; exit 0; fi
+          case "$URL" in http*) ;; *) URL="https://$URL" ;; esac
+          code=$(curl -sS -o /tmp/r.txt -w '%{http_code}' -X POST "${URL%/}/rest/v1/rpc/web_campaign_expire_due" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          # 関数がまだ無い（マイグレーションの反映前）ときは 404。失敗にせず知らせるだけにする
+          if [ "$code" = "404" ]; then echo "::notice::web_campaign_expire_due がまだありません（Supabase deploy の前）"; exit 0; fi
+          [ "$code" = "200" ] || { echo "HTTP $code"; exit 1; }
+          echo "期限切れにした仮受付: $(cat /tmp/r.txt) 件"
