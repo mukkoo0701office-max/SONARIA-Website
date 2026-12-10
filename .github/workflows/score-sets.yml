@@ -28,11 +28,11 @@ jobs:
       - name: Find work pages
         run: python tools/score-acquisition/imslp_find_pages.py --works tools/score-acquisition/strorch/works.json --out tools/score-acquisition/strorch/queue.json
       - name: Score and parts sets
-        run: python tools/score-acquisition/imslp_files.py --queue tools/score-acquisition/strorch/queue.json --cache /tmp/pages.json --out tools/score-acquisition/strorch/sets.json --md tools/score-acquisition/strorch/sets.md
+        run: python tools/score-acquisition/imslp_files.py --queue tools/score-acquisition/strorch/queue.json --cache tools/score-acquisition/strorch/pages.json --out tools/score-acquisition/strorch/sets.json --md tools/score-acquisition/strorch/sets.md
       - name: Commit results
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add tools/score-acquisition/strorch/queue.json tools/score-acquisition/strorch/sets.json tools/score-acquisition/strorch/sets.md 2>/dev/null || true
+          git add tools/score-acquisition/strorch/queue.json tools/score-acquisition/strorch/sets.json tools/score-acquisition/strorch/sets.md tools/score-acquisition/strorch/pages.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "IMSLP の総譜・パート譜の組（弦楽合奏）" && git push origin HEAD:${GITHUB_REF_NAME})

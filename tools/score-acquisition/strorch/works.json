@@ -43,10 +43,9 @@
   "id": "suk-serenade-for-strings",
   "composer": "Suk",
   "title": "弦楽セレナード 変ホ長調 Op.6",
-  "query": "Serenade for Strings Op.6 Suk",
+  "query": "Suk Serenade strings",
   "must": [
-   "Serenade",
-   "Op.6"
+   "Serenade"
   ],
   "category": "string_orchestra"
  },
@@ -54,7 +53,7 @@
   "id": "janacek-suite-for-strings",
   "composer": "Janáček",
   "title": "弦楽のための組曲",
-  "query": "Suite for String Orchestra Janáček",
+  "query": "Janáček Suite string orchestra",
   "must": [
    "Suite"
   ],
@@ -84,7 +83,7 @@
   "id": "tchaikovsky-elegy-for-strings",
   "composer": "Tchaikovsky",
   "title": "エレジー（イワン・サマーリンの思い出に）",
-  "query": "Elegy for String Orchestra Tchaikovsky Samarin",
+  "query": "Tchaikovsky Elegy strings",
   "must": [
    "Eleg"
   ],
@@ -94,9 +93,9 @@
   "id": "arensky-variations-op35a",
   "composer": "Arensky",
   "title": "チャイコフスキーの主題による変奏曲 Op.35a",
-  "query": "Variations on a Theme by Tchaikovsky Op.35a Arensky",
+  "query": "Arensky Variations Tchaikovsky",
   "must": [
-   "35"
+   "Variations"
   ],
   "category": "string_orchestra"
  },
@@ -124,9 +123,9 @@
   "id": "sibelius-romance-op42",
   "composer": "Sibelius",
   "title": "ロマンス ハ長調 Op.42",
-  "query": "Romance in C major Op.42 Sibelius",
+  "query": "Sibelius Romance strings",
   "must": [
-   "Op.42"
+   "Romance"
   ],
   "category": "string_orchestra"
  },
