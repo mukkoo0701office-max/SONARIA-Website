@@ -1,3 +1,24 @@
+# 2026-12-10 09:15 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** GitHub compare: 前回main `e6fc186c52a1353bf0ea4e28bed11360daf21a08` と現行mainは identical（0コミット・0変更ファイル）。`CLAUDE.md`、UI設計書、Cloudflare Pages/CI workflow、R2同期、GA4関数と集計、管理ログイン、AdSenseローダーを再取得。前回の主要ファイルblob SHAは一致。公開 `https://straura.jp/` は閲覧ツールで取得不可。スマホ・PC実機、プレビュー画面の実操作、CI実行、GA4・決済・通知メール・予約・Appleカレンダーの本番連携は未検証。新規不具合や解消は断定しない。
+
+## 重要度上位5件（確認済みと推測を区別）
+
+1. **OPS-CI-001｜最優先・継続**。対象：`.github/workflows/cloudflare-pages.yml`（blob `04e2ca51`）、`.github/workflows/ci.yml`（`5b567a04`）。**確認済み**：本番デプロイworkflowと必須CIは独立し、同一SHAでのCI成功を明示的に待つゲートがない。**再現手順**：隔離PRでlint/test失敗を模擬し、公開workflowの依存関係を検査（本番公開はしない）。**影響（推測）**：検査に不合格のコードが公開され得る。**Claude指示**：同一SHAの必須lint/build/test/翻訳検査成功を本番公開条件に設定し、プレビューは分離。**文面改善前→後**：「ビルド成功、公開」→「必須品質検査に合格したため公開可能」。
+
+2. **R2-INTEGRITY-001｜最優先・継続**。対象：`tools/r2/sync-releases.mjs`（blob `e25a0e83`）。**確認済み**：SHA欠落時もサイズ一致でスキップし得る条件 `(!v.sha256 || !done.sha256 || done.sha256 === v.sha256)` が残る。PUT前の実SHAと期待SHAの一致検査不足。**再現手順**：欠落manifestと期待SHA不一致のPDFをモックしskip/PUTを検証。**影響（推測）**：誤版・破損PDFの配信。**Claude指示**：期待SHAの検証、PUT前照合、不一致停止、manifest欠落再検証、回帰テスト。**文面改善前→後**：「R2へ複製しました」→「SHA-256の一致を確認して複製しました」。
+
+3. **GA4-UNIQUE-001｜高・継続**。対象：`supabase/functions/analytics/index.ts`（blob `d5cbce51`）、`frontend/src/admin/aggregate.ts`（`f9f849a2`）、`frontend/src/admin/views/AnalyticsView.tsx`。**確認済み**：`trafficByDay` は同日のページ別 `m.visitors` を加算する。**再現手順**：同一利用者が2ページを閲覧したページ別データを入力し、表示値をサイト全体のユニーク利用者と比較。**影響（推測）**：利用者数の過大表示、経営判断の誤り。**Claude指示**：GA4から日・期間全体のユニーク利用者数を別集計し、ページ別人数の合計と明確に区別。重複閲覧テスト追加。**文面改善前→後**：「利用者 200」→「ユニーク利用者 100（対象期間全体）」※数値は例示。
+
+4. **ADM-AUTH-001｜高・継続**。対象：`frontend/src/admin/views/LoginView.tsx`（blob `bc948e0a`）。**確認済み**：`adminAuth.login` と `refreshSession` のawaitにcatch/finallyがない。**再現手順**：Promise rejectを注入し、busy復旧・再試行・パスワード消去・alertを確認。**影響（推測）**：送信中表示の固着。**Claude指示**：try/catch/finally、role=alert、再試行可能状態、例外テストを実装。**文面改善前→後**：「送信中…」→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、もう一度お試しください」。
+
+5. **ADS-SPA-001｜高・継続（本番未確認）**。対象：`frontend/src/components/ads/AdSenseLoader.tsx`（blob `00241573`）、`frontend/src/lib/adsense.ts`。**確認済み**：除外パスで新規Script描画を抑制するが、読み込み済み外部自動広告のSPA遷移後の非表示は保証しない。**再現手順**：隔離した広告有効環境で許可ページ→法務・申込ページの遷移と直アクセスを比較。**影響（推測）**：除外ページに広告残留。**Claude指示**：AdSense側のページ除外とE2E検証を組み合わせ、承認前MODE=off維持。**文面改善前→後**：「除外ページでは広告コードを読み込まない」→「直アクセスとサイト内遷移の双方で広告非表示を確認する」。
+
+### 継続監視と制約
+一般利用者・生徒・講師のスマホ/PC導線、アクセシビリティ、ウィジェット・ボタン・フォーム・モーダル・エラー表示、管理操作数・誤操作、料金・納期・円/USD・6言語、通知・メール・予約・Appleカレンダー・添付廃止、権利・Supabase・Stripeの既存課題と検証待ちは以下の過去記録を全文継承。ブランド名と旧仕様の混在（DOC-UI-001）も継続監視。実機・本番未検証のため解消判定なし。本体コード・他ファイル・main変更なし、PRマージなし。
+
+---
+
 # 2026-12-10 08:23 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** 前回07:22のmain `e6fc186c52a1353bf0ea4e28bed11360daf21a08` と今回mainは GitHub compare で identical（0コミット・0変更ファイル）。`CLAUDE.md`、UI設計書、Cloudflare Pages workflow、R2同期、GA4集計、管理画面ログイン、AdSenseローダーをmainから再取得し、監査記録のblob SHAと一致。公開 https://straura.jp/ は外部閲覧で取得不可。公開・プレビューの画面操作、スマホ/PC実機、CI実行、GA4/決済/メール/予約/Appleカレンダー本番接続は未検証。新規発生・解消の断定はしない。
