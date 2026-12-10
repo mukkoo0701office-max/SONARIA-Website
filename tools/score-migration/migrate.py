@@ -38,6 +38,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from naming import doc_info, unique_names  # noqa: E402
+import colorcheck  # noqa: E402
 
 USER_AGENT = "SONARIA-score-migration/1.0 (site owner's migration)"
 DELAY_SECONDS = 5.0  # 旧サイトの robots.txt の Crawl-Delay に合わせる
@@ -212,6 +213,13 @@ def main() -> int:
                     if sha256_of(raw) != original_sha:
                         report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": "SHA-256 が検査時と違う"})
                         continue
+                    if source == "intake":
+                        # 2026-12-10 運営者の指示: カラーの楽譜は受け入れない（白黒・グレーのスキャンだけを登録する）
+                        col = colorcheck.inspect(raw)
+                        if col.get("color"):
+                            report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": f"カラーのスキャン（受け入れない）: {asset['intake_file']} のページ {col['color_pages']}"})
+                            report["color_rejected"] = report.get("color_rejected", 0) + 1
+                            continue
                     stamp(raw, stamped, doc_info(work, composer, asset))
                     if not os.path.exists(jpg_abs):
                         make_preview(stamped, jpg_abs)
@@ -268,6 +276,10 @@ def main() -> int:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(json.dumps(report, ensure_ascii=False, indent=1))
+    if report.get("color_rejected"):
+        # カラーのファイルが混ざっていたら止める（カタログをコミットしない）
+        print(f"カラーのスキャンが {report['color_rejected']} ファイルありました。白黒・グレーの版に差し替えてください", file=sys.stderr)
+        return 1
     # 時間切れは次回の実行で続きから。取得失敗は記録して続行（無理に代替しない）
     return 0
 
