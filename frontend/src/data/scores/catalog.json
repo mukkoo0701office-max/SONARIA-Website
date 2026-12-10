@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T07:46:52+00:00",
+ "generatedAt": "2026-12-10T21:17:11+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -14336,10 +14336,10 @@
         "width": 600,
         "height": 819
        },
-       "sha256": "42834a15038ce4cf82794cf30da56af4a1879dedb4c1610ec937896725ab20c3",
-       "originalSha256": "c8040a8d1d181d330fd2810b4538f8b495d3a2efb1263fe1777dbd291b631ddb",
+       "sha256": "ad3a7ec4ad65d64ac206569032f29f9033951304f49d8875ec0c35102e1ebd7f",
+       "originalSha256": "1888dcae06135405bd897ec3ed823327963188c86ef30b8052d8612ac7b7b0ee",
        "pages": 36,
-       "bytes": 11621898
+       "bytes": 11621826
       },
       {
        "id": "solo",
