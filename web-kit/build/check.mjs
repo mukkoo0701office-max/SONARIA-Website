@@ -33,12 +33,12 @@ export function runCheck({ root = kitRoot } = {}) {
     const r = formatIssues(res.issues);
     out.push(formatSyntaxError(res.syntaxError));
     if (r.errors) out.push(r.text);
-    out.push("", "検査の結果: 失敗。content.js の書き方を直してから、もう一度 npm run check を実行してください。");
+    out.push("", "検査の結果: 失敗。content.js の書き方を直して保存し直すと、もう一度検査されます（手元で作業しているときは npm run check）。");
     return { ok: false, text: out.join("\n"), errors: 1 + r.errors, warns: r.warns };
   }
   const r = formatIssues(res.issues, { locs: res.locs });
   if (r.text) out.push(r.text);
-  out.push("", r.errors ? "検査の結果: 失敗。上のエラーを直してから、もう一度 npm run check を実行してください。" : r.warns ? "検査の結果: 合格（注意あり）。" : "検査の結果: 合格。");
+  out.push("", r.errors ? "検査の結果: 失敗。上のエラーを直して保存し直すと、もう一度検査されます（手元で作業しているときは npm run check）。" : r.warns ? "検査の結果: 合格（注意あり）。" : "検査の結果: 合格。");
   return { ok: r.errors === 0, text: out.join("\n"), errors: r.errors, warns: r.warns };
 }
 
