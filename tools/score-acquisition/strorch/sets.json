@@ -1,8 +1,7 @@
 {
  "counts": {
-  "complete_set": 32,
+  "complete_set": 33,
   "nothing_usable": 3,
-  "page_error": 1,
   "score_only": 2
  },
  "results": [
@@ -223,9 +222,64 @@
    "title": "弦楽セレナード 変ホ長調 Op.6",
    "category": "string_orchestra",
    "queue_status": null,
-   "pages": [],
-   "status": "page_error",
-   "gpt_ids": []
+   "pages": [
+    "Serenade,_Op.6_(Suk,_Josef)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "677798",
+    "desc": "Complete Score",
+    "pages": 52,
+    "publisher": "Berlin: N. Simrock , 1896. Plate 10585.",
+    "rights": "pd",
+    "page": "Serenade,_Op.6_(Suk,_Josef)"
+   },
+   "parts": {
+    "publisher": "Berlin: N. Simrock , 1896. Plate 10586.",
+    "rights": "pd",
+    "page": "Serenade,_Op.6_(Suk,_Josef)",
+    "files": {
+     "violin_1": {
+      "id": "376212",
+      "desc": "Violins I",
+      "pages": 12
+     },
+     "violin_2": {
+      "id": "376213",
+      "desc": "Violins II",
+      "pages": 11
+     },
+     "viola": {
+      "id": "376214",
+      "desc": "Violas",
+      "pages": 11
+     },
+     "cello": {
+      "id": "376215",
+      "desc": "Cellos",
+      "pages": 10
+     },
+     "bass": {
+      "id": "376216",
+      "desc": "Basses",
+      "pages": 8
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 2,
+    "part_sets": 2
+   }
   },
   {
    "id": "janacek-suite-for-strings",

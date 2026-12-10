@@ -8,10 +8,9 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 判定 | 件数 |
 |---|---|
-| 総譜＋パート | 32 |
+| 総譜＋パート | 33 |
 | 総譜のみ（パート譜なし） | 2 |
 | 使える版なし | 3 |
-| ページ取得失敗 | 1 |
 
 ## Holst
 
@@ -36,7 +35,7 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 候補 | 判定 | 総譜 | パート譜 | 同じ版 | GPT 番号 |
 |---|---|---|---|---|---|
-| [弦楽セレナード 変ホ長調 Op.6]()<br>`suk-serenade-for-strings` | ページ取得失敗 | — | — | — |  |
+| [弦楽セレナード 変ホ長調 Op.6](https://imslp.org/wiki/Serenade%2C_Op.6_%28Suk%2C_Josef%29)<br>`suk-serenade-for-strings` | 総譜＋パート | #677798（52p）<br><small>Berlin: N. Simrock , 1896. Plate 10585.</small> | Vn1 #376212（12p）<br>Vn2 #376213（11p）<br>Va #376214（11p）<br>Vc #376215（10p）<br>Cb #376216（8p）<br><small>Berlin: N. Simrock , 1896. Plate 10586.</small> | ○ |  |
 
 ## Janáček
 
