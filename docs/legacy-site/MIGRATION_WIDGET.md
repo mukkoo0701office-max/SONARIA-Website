@@ -3,6 +3,7 @@
 旧ホームページ（Jimdo Creator・https://www.mukkoo0701music.jp ）に置き、新ホームページ STRAURA（https://straura.jp ）へ案内するウィジェット。
 
 - 本体: `frontend/public/widgets/legacy-migration.js`（本番では `https://straura.jp/widgets/legacy-migration.js`）
+- 写真: `frontend/public/widgets/img/`（サイトの写真から `assets/photos/build_widget_images.py` で軽量な WebP を切り出したもの。人物の顔なし）
 - 見た目の確認: `prototypes/legacy-migration-widget-preview.html`（わざと崩した Jimdo 風 CSS の上に3種類を並べたページ）
 - 決定区分: 文言の4点（下記）は [確定]。置き場所・見た目は [提案]
 
@@ -64,7 +65,6 @@
 | 属性 | 値 | 既定 |
 |---|---|---|
 | `variant` | `top` / `lesson` / `scores`（文言とボタンの組） | `top` |
-| `size` | `large` / `compact`（大きさだけ上書き） | variant ごと（top は large、ほかは compact） |
 | `heading-level` | `2`〜`4` | `2` |
 
 ## リンク先と計測
@@ -79,16 +79,22 @@
 
 ## デザインとアクセシビリティ
 
-- 色は STRAURA のトークン（`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`）。ゴールドは上辺の線と点だけで、文字色には使わない
-- 警告色（赤・黄）は使わない。「お知らせ」ラベル＋閉鎖時期の太字だけで重要さを伝える
-- 主ボタン（ネイビー塗り）と副ボタン（白地・ネイビー枠）で優先度を分ける。高さ 48px 以上
-- スマホ（幅 600px 未満）はボタンを縦に全幅で並べ、PC は横に並べる
-- `<section aria-labelledby>` で見出しと結び付け、矢印アイコンは `aria-hidden`
+STRAURA のトップのメインビジュアルと同じ作りにして、旧サイトの中でも「新しいサイトの入口」だと分かるようにした。
+
+- **トップ用**: 写真（リサイタルルーム）にネイビーのグラデーション → STRAURA のテキストロゴ・ゴールドの英字ラベル「SITE RENEWAL」・明朝系の見出し。その下に本文、移行のスケジュール（現在 → 2027年8月末）、主ボタン、写真つきのカード2枚（レッスン／無料楽譜ライブラリ）
+- **小型（レッスン・楽譜）**: 写真＋ロゴの帯（スマホは上、PC は左）と、本文・閉鎖時期のメモ・主ボタン
+- 色は STRAURA のトークン（`docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md`）。ゴールドの文字は写真の暗い部分（ネイビー地）の上だけ。白地では線・点・アイコンにだけ使う
+- 警告色（赤・黄）は使わない。閉鎖時期はスケジュールの終点として、太字のネイビーで示す
+- 主ボタン（ネイビーのピル型）とカード（白地・写真つき）で優先度を分ける。押せる高さは 48px 以上
+- 写真は装飾なので `alt=""`。意味はすべて文字で伝える。トップの写真以外は遅延読み込み
+- `<section aria-labelledby>` で見出しと結び付け、ロゴと英字ラベルは読み上げない（`aria-hidden`）
 - キーボードのフォーカスリングを表示。`prefers-reduced-motion`・Windows のハイコントラスト（`forced-colors`）に対応
+- ロゴ画像の原本はまだ無いので、サイトのヘッダーと同じテキストのロゴ（Georgia）を使う
 
 ## 確認結果（2026-12-10）
 
 Chromium で `prototypes/legacy-migration-widget-preview.html` を PC（1280px）とスマホ（390px）で表示。外側の意地悪な CSS（全要素に明朝体・紫・行間1を `!important` で指定）の中でも、書体・色・余白は崩れなかった。コンソールのエラーなし。
+（この確認環境には日本語の明朝体が無いため、見出しはゴシックで写っている。iPhone・Mac・Windows では明朝系で表示される）
 
 | PC | スマホ |
 |---|---|
