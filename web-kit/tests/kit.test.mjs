@@ -115,12 +115,37 @@ test("全角のコロン: 行番号と、半角に直す案内", () => {
   assert.match(res.text, /全角の「：」.*半角の「:」/);
 });
 
-test("カンマの書き忘れ: 前の行に , を足す案内", () => {
-  const root = makeKit((s) => replaceOnce(s, 'nav: "コースと料金",', 'nav: "コースと料金"'));
+test("カンマの書き忘れ: , を足す行（前の値の行）を示す", () => {
+  let src;
+  const root = makeKit((s) => (src = replaceOnce(s, 'nav: "コースと料金",', 'nav: "コースと料金"')));
   const res = runCheck({ root });
   assert.equal(res.ok, false);
-  assert.match(res.text, /, がありません/);
-  assert.match(res.text, /前の行の終わりに , を足してください/);
+  const line = lineOfText(src, 'nav: "コースと料金"');
+  assert.match(res.text, new RegExp(`content\\.js の ${line} 行目`));
+  assert.match(res.text, new RegExp(`${line} 行目の終わり（「.*"コースと料金"」のあと）に半角の , を足してください`));
+});
+
+test("一覧の中のカンマの書き忘れも、, を足す行を示す", () => {
+  let src;
+  const from = '{ title: "振替レッスンができます", body: "お休みした回は、同じ月のうちに振り替えられます。" },';
+  const root = makeKit((s) => (src = replaceOnce(s, from, from.slice(0, -1))));
+  const res = runCheck({ root });
+  assert.equal(res.ok, false);
+  const line = lineOfText(src, "振替レッスンができます");
+  assert.match(res.text, /一覧（\[ \]）の中で、値のあとに , がありません/);
+  assert.match(res.text, new RegExp(`${line} 行目の終わり.*に半角の , を足してください`));
+});
+
+test("料金を引用符なしで 7500円・7,500・全角数字と書いた: 数字だけで書く案内", () => {
+  for (const bad of ["7500円", "7,500", "７５００", "75００"]) {
+    let src;
+    const root = makeKit((s) => (src = replaceOnce(s, "price: 7000", `price: ${bad}`)));
+    const res = runCheck({ root });
+    assert.equal(res.ok, false, bad);
+    assert.match(res.text, /料金などの数字は、数字だけで書いてください（例: 7500）。円やカンマは付けません/, bad);
+    assert.match(res.text, new RegExp(`content\\.js の ${lineOfText(src, `price: ${bad}`)} 行目`), bad);
+    assert.ok(!/, がありません/.test(res.text), `${bad}: 原因を取り違えている`);
+  }
 });
 
 test("料金に「円」を付けた: 数字だけで書く案内と行番号", () => {
@@ -190,6 +215,7 @@ test("AI の答えをそのまま貼った（``` や説明の文）: 消す箇�
     assert.equal(res.ok, false);
     assert.match(res.text, /AI の答えをそのまま貼ったとき/);
     assert.match(res.text, /``` の行/);
+    assert.match(res.text, /\/\* … \*\/ の説明は残してかまいません/);
   }
   assert.match(runCheck({ root: makeKit((s) => "以下が全文です。\n" + s) }).text, /「export default \{」より前に、説明の文/);
 });

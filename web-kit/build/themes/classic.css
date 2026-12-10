@@ -1,4 +1,4 @@
-/* Classic の配色・書体。色を変えるときは、この変数だけを書き換える（AI_INSTRUCTIONS.md） */
+/* Classic の配色・書体（制作側向け）。お客さまの色の変更は、このファイルではなく content.js の design.accentColor で行う */
 :root {
   --bg: #FBFAF7; --surface: #FFFFFF; --surface-alt: #F4F0E6;
   --text: #1F1D1A; --muted: #69635A; --line: #E6E0D3; --line-strong: #C9BC9F;

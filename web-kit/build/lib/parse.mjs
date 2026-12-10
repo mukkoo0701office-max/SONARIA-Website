@@ -15,6 +15,9 @@ export class ContentSyntaxError extends Error {
   }
 }
 
+const NUMBER_ONLY = "料金などの数字は、数字だけで書いてください（例: 7500）。円やカンマは付けません。";
+const NUMBER_HINT = "数字は半角で、7500 のように書きます。「円」やカンマは表示のときに自動で付きます。数字以外の文字（「お見積もり」など）を見せたいときは、priceText: \"お見積もり\" のように \" \" で囲んで書きます。";
+
 /** 全角の記号を半角と間違えやすい。見つけたら、どの記号に直すかを伝える */
 const FULLWIDTH = { "：": ":", "，": ",", "、": ",", "｛": "{", "｝": "}", "［": "[", "］": "]", "“": '"', "”": '"', "＂": '"', "’": "'", "‘": "'", "；": ";", "　": "（空白）" };
 
@@ -43,6 +46,13 @@ export function parseContent(src) {
   }
   function fullwidthHint(ch) {
     return FULLWIDTH[ch] ? `全角の「${ch}」が入っています。半角の「${FULLWIDTH[ch]}」に直してください（日本語入力をオフにして打ちます）。` : "";
+  }
+
+  // , の書き忘れは、前の値の終わり（その行）を示す。次の値の行を示すと、どこに足すか分かりにくいため
+  function missingComma(message, end, why) {
+    const w = where(end);
+    const tail = src.slice(Math.max(0, end - 12), end).split("\n").pop().trim();
+    fail(message, end, `${why}${w.line} 行目の終わり${tail ? `（「${tail}」のあと）` : ""}に半角の , を足してください。`);
   }
 
   function skip() {
@@ -86,9 +96,13 @@ export function parseContent(src) {
   }
 
   function readNumber() {
+    const start = i;
     const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(src.slice(i));
     if (!m) fail("数字の書き方が正しくありません。", i);
     i += m[0].length;
+    // 料金に「円」やカンマを付けたり、全角の数字が混ざったりすると、別の誤り（, がない など）に見えてしまう。先に見分ける
+    // 「7,500」のカンマも見分ける（content.js には数字の一覧が無いので、数字 , 3けた の並びは区切りの書き忘れではない）
+    if (/^(?:円|[０-９]|,\d{3}(?!\d))/.test(src.slice(i))) fail(NUMBER_ONLY, start, NUMBER_HINT);
     if (/^[0-9A-Za-z_]/.test(src[i] || "")) fail("数字のあとに文字が続いています。", i, "数字だけを書くか、文字なら \" \" で囲んでください。");
     return Number(m[0]);
   }
@@ -111,6 +125,7 @@ export function parseContent(src) {
     if (c === "[") return readArray(path);
     if (c === '"' || c === "'" || c === "`") return readString();
     if (c === "-" || (c >= "0" && c <= "9")) return readNumber();
+    if (/[０-９]/.test(c || "")) fail(NUMBER_ONLY, i, NUMBER_HINT);
     for (const [word, v] of [["true", true], ["false", false], ["null", null]]) {
       if (src.startsWith(word, i) && !/[\w$]/.test(src[i + word.length] || "")) { i += word.length; return v; }
     }
@@ -135,10 +150,12 @@ export function parseContent(src) {
       if (src[i] !== ":") fail(`「${key}」のあとに : がありません。`, i, fullwidthHint(src[i]) || `${key}: "値" のように、名前と値のあいだに半角の : を書きます。`);
       i++;
       obj[key] = readValue(path ? `${path}.${key}` : key);
+      const end = i;
       skip();
       if (src[i] === ",") { i++; continue; }
       if (src[i] === "}") { i++; return obj; }
-      fail(`「${key}」の値のあとに , がありません。`, i, fullwidthHint(src[i]) || "項目と項目のあいだは半角の , で区切ります。前の行の終わりに , を足してください。");
+      if (fullwidthHint(src[i])) fail(`「${key}」の値のあとに , がありません。`, i, fullwidthHint(src[i]));
+      missingComma(`「${key}」の値のあとに , がありません。`, end, "項目と項目のあいだは半角の , で区切ります。");
     }
   }
 
@@ -151,15 +168,17 @@ export function parseContent(src) {
       if (src[i] === "]") { i++; return arr; }
       if (i >= src.length) fail("[ が閉じられていません。", open, "対応する ] を書いてください。");
       arr.push(readValue(`${path}[${arr.length}]`));
+      const end = i;
       skip();
       if (src[i] === ",") { i++; continue; }
       if (src[i] === "]") { i++; return arr; }
-      fail("一覧の中で、値のあとに , がありません。", i, fullwidthHint(src[i]) || "一覧（[ ]）の中の値は半角の , で区切ります。");
+      if (fullwidthHint(src[i])) fail("一覧の中で、値のあとに , がありません。", i, fullwidthHint(src[i]));
+      missingComma("一覧（[ ]）の中で、値のあとに , がありません。", end, "一覧の中の値（{ } のまとまりや \" \" の文字）どうしは、半角の , で区切ります。");
     }
   }
 
   // AI の答えをそのまま貼ると、最初と最後に ``` の行や「以下が全文です」などの説明の文が入りやすい
-  const AI_HINT = "AI の答えをそのまま貼ったときによく起きます。最初と最後にある ``` の行や、「以下が全文です」などの説明の文を消し、「export default {」から最後の「};」までだけを残してください。";
+  const AI_HINT = "AI の答えをそのまま貼ったときによく起きます。最初と最後にある ``` の行や、「以下が全文です」などの説明の文を消し、「export default {」から最後の「};」までだけを残してください（その前にある /* … */ の説明は残してかまいません）。";
   const fence = src.search(/^[ \t]*```/m);
   skip();
   if (!src.startsWith("export default", i)) {

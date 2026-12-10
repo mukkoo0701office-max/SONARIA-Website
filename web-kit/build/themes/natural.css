@@ -1,4 +1,4 @@
-/* Natural の配色・書体。色を変えるときは、この変数だけを書き換える（AI_INSTRUCTIONS.md） */
+/* Natural の配色・書体（制作側向け）。お客さまの色の変更は、このファイルではなく content.js の design.accentColor で行う */
 :root {
   --bg: #FFFAF0; --surface: #FFFFFF; --surface-alt: #FDF0D9;
   --text: #3B2F22; --muted: #6A5A48; --line: #F1E3C8; --line-strong: #D9C29A;
