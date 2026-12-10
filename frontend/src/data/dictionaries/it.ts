@@ -940,7 +940,7 @@ export const it: Dictionary = {
     submit: "Invia la candidatura",
     note: "L’invio di questo modulo non ti inserisce ancora nell’elenco. Vieni inserito al termine dell’esame dei tuoi dati.",
     confirm: { heading: "Controlla i dati", lead: "Verifica i dati, poi premi «Invia la candidatura»." },
-    result: { sentTitle: "Abbiamo ricevuto la tua candidatura", sentBody: "Se le pagine del sito o dei social che hai indicato riportano la tua iscrizione o il tuo diploma, verrai inserito automaticamente. Altrimenti, il curatore esaminerà la candidatura e ti scriverà all’indirizzo e-mail indicato." },
+    result: { sentTitle: "Abbiamo ricevuto la tua candidatura", sentBody: "Se le condizioni sono soddisfatte (ad esempio: la tua università corrisponde ai suggerimenti, le pagine del sito o dei social indicate riportano la tua iscrizione o il tuo diploma e il contenuto del profilo non presenta problemi), verrai inserito automaticamente. Altrimenti, il curatore esaminerà la candidatura e ti scriverà all’indirizzo e-mail indicato." },
     errors: {
       displayName: "Inserisci un nome visualizzato",
       nameKana: "Inserisci il tuo nome in kana",

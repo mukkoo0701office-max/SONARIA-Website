@@ -190,6 +190,33 @@ export function matchMusicSchool(school: string, list: readonly string[]): { nam
   return { name: hit, university, faculty };
 }
 
+// 音楽のコース・専攻の名前（「音楽学科」と書かれていないページ向け。例: 音楽コース・音楽専攻）
+const MUSIC_COURSE_RE = /音楽(?:学部|学科|コース|専攻|専修|領域|課程|科)/;
+
+/**
+ * 引用に、音楽の学部・学科・コースへの所属が書かれているか（学部・学科付きの候補だけ。q は normalizeForMatch 済み）
+ * - 候補の学部・学科に「音楽」を含む語がある（例: 日本大学 芸術学部 音楽学科・東京藝術大学 音楽学部）:
+ *   その語（音楽学科・音楽学部）か、音楽のコース・専攻の名前が引用にあること（「芸術学部」だけでは通さない）
+ * - 「音楽」を含む語が無い（例: 芸術学部・芸術情報学部）: 引用に「音楽」があること（美術・デザインなどの所属では通さない）
+ */
+export function quoteShowsMusicAffiliation(q: string, faculty: readonly string[]): boolean {
+  const music = faculty.map(normalizeForMatch).filter((f) => f.includes("音楽"));
+  if (music.length) return music.some((f) => q.includes(f)) || MUSIC_COURSE_RE.test(q);
+  return q.includes("音楽");
+}
+
+/** 文面の AI 確認に送る項目（公開する自由記述の欄だけ。URL の欄・選択肢の欄は送らない） */
+export function contentProfile(p: Pick<TeacherPublic, "displayName" | "nameKana" | "station" | "intro" | "education">): Record<string, string | null> {
+  return {
+    displayName: p.displayName,
+    nameKana: p.nameKana,
+    station: p.station,
+    school: p.education.school,
+    department: p.education.department,
+    intro: p.intro,
+  };
+}
+
 export type VerifyAnswer = {
   affiliationConfirmed: boolean;
   /** 学部・学科（音楽）まで書かれているか。候補に学部・学科が無い学校では見ない */
@@ -205,7 +232,7 @@ export type VerifyAnswer = {
  * - 大学名が候補（MUSIC_SCHOOLS）と完全に一致していること。一致しない学校は自動公開しない
  * - 引用は 10〜300 文字で、指定した URL のページの本文にそのまま含まれていること（空白・記号の違いは無視）
  * - 引用に大学名（学部を切り落とさない最初の語）と、表示名か本名のどちらか（空白を除いて 2 文字以上）が含まれていること
- * - 候補に学部・学科が付く学校（総合大学など）は、引用に学部・学科の名前か「音楽」が含まれ、AI も学部・学科を確かめたこと
+ * - 候補に学部・学科が付く学校は、音楽の学部・学科・コースに属することが引用に書かれ（quoteShowsMusicAffiliation）、AI も確かめたこと
  * 注: これは「公開されているページに記載がある」ことの確認で、本人確認ではない。講師が自分で書いたページでも通る（0014）
  */
 export function evidenceHolds(a: VerifyAnswer, pages: { url: string; text: string }[], names: string[], school: string, list: readonly string[]): boolean {
@@ -222,8 +249,7 @@ export function evidenceHolds(a: VerifyAnswer, pages: { url: string; text: strin
   if (uni.length < 2 || !q.includes(uni)) return false;
   if (m.faculty.length) {
     if (!a.facultyConfirmed) return false;
-    const ok = [...m.faculty.map(normalizeForMatch), "音楽"].some((f) => f.length >= 2 && q.includes(f));
-    if (!ok) return false;
+    if (!quoteShowsMusicAffiliation(q, m.faculty)) return false;
   }
   return names.map(normalizeForMatch).some((n) => n.length >= 2 && q.includes(n));
 }

@@ -7,7 +7,7 @@ import { callGemini, buildContentRequest, buildPhotoRequest, buildVerifyRequest,
 import { MUSIC_SCHOOLS } from "./musicSchools.ts";
 import { sanitizeJpeg } from "./jpeg.ts";
 import { safeFetchText, type FetchedPage } from "./safeFetch.ts";
-import { decideContent, evidenceHolds, matchMusicSchool, mechanicalTextFlags, PHOTO_PUBLIC_BUCKET, PHOTO_UPLOAD_BUCKET, PHOTO_UPLOAD_PATH, sensitiveChanged, type TeacherPublic } from "./teacher.ts";
+import { contentProfile, decideContent, evidenceHolds, matchMusicSchool, mechanicalTextFlags, PHOTO_PUBLIC_BUCKET, PHOTO_UPLOAD_BUCKET, PHOTO_UPLOAD_PATH, sensitiveChanged, type TeacherPublic } from "./teacher.ts";
 
 type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown[]>;
 
@@ -107,6 +107,14 @@ async function nextReset(sql: Sql): Promise<string> {
   return new Date(r.t).toISOString();
 }
 
+/**
+ * 文面の AI 確認の依頼（公開する自由記述の欄だけ）。外部リンクの欄は送らない
+ * （指示文で URL を不適切としているため、リンクの欄を送るとリンクのある講師が全員引っかかる）
+ */
+export function contentRequestFor(target: TeacherPublic) {
+  return buildContentRequest(contentProfile(target));
+}
+
 /** 1 人分の確認 */
 async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
   const cfg = geminiConfig(env);
@@ -165,7 +173,7 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
         out.content = "needs_admin";
         out.content_reason = "ai_not_configured";
       } else {
-        const text = await ask(cfg, buildContentRequest(target as unknown as Record<string, unknown>), parseContentResponse, "content");
+        const text = await ask(cfg, contentRequestFor(target), parseContentResponse, "content");
         if (text) {
           out.summary.content = { appropriate: text.appropriate, reason: text.reason, model: cfg.model };
           if (!text.appropriate || !needVerify) {

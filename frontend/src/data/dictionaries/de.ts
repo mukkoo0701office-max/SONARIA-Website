@@ -940,7 +940,7 @@ export const de: Dictionary = {
     submit: "Bewerbung senden",
     note: "Mit dem Absenden werden Sie noch nicht eingetragen. Der Eintrag erfolgt nach Abschluss der Prüfung Ihrer Angaben.",
     confirm: { heading: "Bitte prüfen", lead: "Prüfen Sie die Angaben und klicken Sie dann auf „Bewerbung senden“." },
-    result: { sentTitle: "Wir haben Ihre Bewerbung erhalten", sentBody: "Nennen die angegebenen Website- oder Social-Media-Seiten Ihr Studium oder Ihren Abschluss, werden Sie automatisch eingetragen. Andernfalls prüft der Kurator Ihre Bewerbung und meldet sich unter der angegebenen E-Mail-Adresse." },
+    result: { sentTitle: "Wir haben Ihre Bewerbung erhalten", sentBody: "Sind die Bedingungen erfüllt (etwa: Ihre Hochschule stimmt mit den Vorschlägen überein, die angegebenen Website- oder Social-Media-Seiten nennen Ihr Studium oder Ihren Abschluss und der Inhalt des Eintrags ist unbedenklich), werden Sie automatisch eingetragen. Andernfalls prüft der Kurator Ihre Bewerbung und meldet sich unter der angegebenen E-Mail-Adresse." },
     errors: {
       displayName: "Bitte geben Sie einen Anzeigenamen ein",
       nameKana: "Bitte geben Sie Ihren Namen in Kana ein",

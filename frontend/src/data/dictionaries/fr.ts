@@ -940,7 +940,7 @@ export const fr: Dictionary = {
     submit: "Envoyer la candidature",
     note: "L’envoi de ce formulaire ne vous inscrit pas encore dans l’annuaire. Vous êtes référencé une fois l’examen de votre inscription terminé.",
     confirm: { heading: "Veuillez vérifier", lead: "Vérifiez les informations, puis cliquez sur « Envoyer la candidature »." },
-    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Si les pages de site ou de réseaux sociaux indiquées mentionnent votre inscription ou votre diplôme, vous serez référencé automatiquement. Sinon, le responsable éditorial examinera votre candidature et vous contactera à l’adresse e-mail indiquée." },
+    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Si les conditions sont remplies (par exemple : votre université correspond aux suggestions, les pages de site ou de réseaux sociaux indiquées mentionnent votre inscription ou votre diplôme, et le contenu du profil ne pose pas de problème), vous serez référencé automatiquement. Sinon, le responsable éditorial examinera votre candidature et vous contactera à l’adresse e-mail indiquée." },
     errors: {
       displayName: "Veuillez saisir un nom affiché",
       nameKana: "Veuillez saisir votre nom en kana",

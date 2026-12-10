@@ -944,7 +944,7 @@ export const en: Dictionary = {
     submit: "Send application",
     note: "Sending this form does not list you. You are listed once the review of your registration is complete.",
     confirm: { heading: "Please review", lead: "Check the details, then press “Send application”." },
-    result: { sentTitle: "We have received your application", sentBody: "If the website or social media pages you entered mention your enrolment or graduation, you will be listed automatically. If not, the site curator will review your application and contact you at the email address you entered." },
+    result: { sentTitle: "We have received your application", sentBody: "If the conditions are met (for example, your university matches the suggestions, the website or social media pages you entered state your enrolment or graduation, and the listing content raises no issues), you will be listed automatically. Otherwise, the site curator will review your application and contact you at the email address you entered." },
     errors: {
       displayName: "Please enter a display name",
       nameKana: "Please enter your name in kana",

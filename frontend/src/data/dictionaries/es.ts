@@ -940,7 +940,7 @@ export const es: Dictionary = {
     submit: "Enviar solicitud",
     note: "Enviar este formulario no te incluye en el directorio. Se te incluye cuando termina la revisión de tus datos.",
     confirm: { heading: "Revisa los datos", lead: "Comprueba los datos y pulsa «Enviar solicitud»." },
-    result: { sentTitle: "Hemos recibido tu solicitud", sentBody: "Si las páginas web o de redes sociales que indicaste mencionan tus estudios o tu titulación, se te incluirá automáticamente. Si no, el curador revisará tu solicitud y te escribirá a la dirección de correo que indicaste." },
+    result: { sentTitle: "Hemos recibido tu solicitud", sentBody: "Si se cumplen las condiciones (por ejemplo, tu universidad coincide con las sugerencias, las páginas web o de redes sociales que indicaste mencionan tus estudios o tu titulación y el contenido del perfil no presenta problemas), se te incluirá automáticamente. Si no, el curador revisará tu solicitud y te escribirá a la dirección de correo que indicaste." },
     errors: {
       displayName: "Introduce un nombre visible",
       nameKana: "Introduce tu nombre en kana",
