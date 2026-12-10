@@ -1,3 +1,31 @@
+# 2026-12-10 10:20 JST — 差分UX・ホスピタリティ・デバッグ監査
+
+**新規問題2件（コード上の確認）。** 前回main `e6fc186c52a1353bf0ea4e28bed11360daf21a08` から **5コミット・15ファイル変更**。講師登録ページの代表メッセージ・メリット表示（決定0012、6言語）とPRのVisual check workflowが追加・更新された。現行mainの完全SHAはcompare結果から取得していないため、今回の比較基準は `main` ref。以下の「確認済み」はGitHub mainのソース確認であり、実際のCI実行・公開サイト動作を意味しない。
+
+## 重要度上位5件
+
+1. **SEC-VISUAL-001｜最優先・新規**。対象：`.github/workflows/visual-check.yml`（blob `d486d979`）。**確認済み**：`pull_request` トリガーで `permissions: contents: write, pull-requests: write` を付与し、PRコードを `checkout`→`npm ci/npm install`→`npm run build`→Playwright実行した後、同じjobの `GITHUB_TOKEN` でスクリーンショットブランチをpushする。**再現・検証**：安全な隔離リポジトリで内部PRの任意build scriptを差し替え、job tokenの権限境界を確認する（実際の秘密情報は出力しない）。**影響（推測）**：書込権限を持つPRの悪意ある変更が、ビルド中にリポジトリ書込トークンを悪用し得る。fork PRではGitHub側で書込権限が制限される場合があるが、内部PR等は別途対策が必要。**Claude指示**：PRコードを実行するjobは `contents: read` に限定し、画像保存・PRコメントは信頼できる別workflow/jobへ分離。成果物をartifactで渡し、対象SHA・PR番号を検証。外部PRでの権限・secret露出テストを追加。**文面改善前→後**：「PRの画面を撮影して保存しました」→「読み取り専用環境で撮影し、権限を分離した処理で保存しました」。
+
+2. **TEST-VISUAL-001｜高・新規**。対象：`frontend/scripts/screenshots.mjs`（blob `51accc35`）、`frontend/scripts/admin-screenshots.mjs`（`149bcc36`）、`.github/workflows/visual-check.yml`。**確認済み**：両スクリプトの `check()` はFAILを文字列に記録するのみで、最後は `checks.txt` / `admin-checks.txt` を書いて正常終了する。workflowにもFAIL文字列の検査がない。**再現**：隔離環境で存在しないUI要素をチェック対象にし、`checks.txt` にFAILがあってもプロセス終了コード0となることを確認する。**影響（推測）**：見た目や操作の退行をCI成功と誤認する。**Claude指示**：失敗件数を集計し、画像・ログ保存後に `process.exitCode = 1`、workflowでは失敗時もartifactをアップロード。PRコメントにFAIL件数を表示し、必須チェック化はテスト安定性を確認後に実施。**文面改善前→後**：「画面撮影完了」→「画面確認：合格XX件／失敗YY件。失敗があるため確認が必要です」。
+
+3. **OPS-CI-001｜最優先・継続**。対象：`.github/workflows/cloudflare-pages.yml`（blob `04e2ca51`）、`.github/workflows/ci.yml`。**確認済み**：本番デプロイworkflowと必須CIの同一SHA成功ゲートは独立したまま。**再現**：隔離PRでlint/test失敗を模擬しデプロイ条件を検証（本番公開しない）。**影響（推測）**：検査に落ちるコードの公開。**Claude指示**：同一コミットSHAの必須検査成功を本番デプロイ条件とし、プレビューと分離。**文面改善前→後**：「ビルド成功、公開」→「必須品質検査合格後に公開」。
+
+4. **R2-INTEGRITY-001｜最優先・継続**。対象：`tools/r2/sync-releases.mjs`（blob `e25a0e83`）。**確認済み**：`(!v.sha256 || !done.sha256 || done.sha256 === v.sha256)` によりSHA欠落時もサイズ一致でスキップ可能。PUT前の実SHAとカタログ期待値照合もない。**再現**：SHA欠落manifestと不一致PDFのモックでskip/PUTを確認。**影響（推測）**：誤版・破損PDFの配信。**Claude指示**：期待SHA照合を必須にし、不一致停止・再検証・回帰テスト追加。**文面改善前→後**：「R2へ複製しました」→「SHA-256一致を確認して複製しました」。
+
+5. **GA4-UNIQUE-001｜高・継続**。対象：`supabase/functions/analytics/index.ts`、`frontend/src/admin/aggregate.ts`（blob `f9f849a2`）、`frontend/src/admin/views/AnalyticsView.tsx`。**確認済み**：`trafficByDay` は同日ページ別 `m.visitors` を加算。**再現**：同一利用者が2ページ閲覧したデータを入力し期間全体のユニーク人数と比較。**影響（推測）**：利用者数の過大表示。**Claude指示**：GA4からサイト全体のユニーク利用者数を独立取得し、ページ別合計とは別表示・テスト。**文面改善前→後**：「利用者 200」→「ユニーク利用者 100（期間全体）」※例示値。
+
+## その他の継続課題・今回のUI確認
+
+- **ADM-AUTH-001（高・継続）**：`frontend/src/admin/views/LoginView.tsx`（blob `bc948e0a`）のlogin/refreshSessionにcatch/finallyがなく、Promise reject時のbusy復旧が保証されない。改善文面：「送信中…」→「ログイン処理を完了できませんでした。通信状況をご確認のうえ、もう一度お試しください」。
+- **ADS-SPA-001（高・継続、発生未確認）**：`frontend/src/components/ads/AdSenseLoader.tsx`（blob `00241573`）は除外パスで新規Scriptを描画しないが、SPA遷移後の外部広告非表示は未保証。改善文面：「除外ページでは読み込まない」→「直アクセス・SPA遷移の両方で広告非表示を検証する」。
+- **DOC-UI-001（高・継続）**：ブランドSTRAURAへの移行と旧SONARIA記述の整合性を継続確認。旧文面「正式名称はSONARIAのまま」→「対外ブランドはSTRAURA、内部識別子はSONARIAを維持」。
+- **講師登録の新規導線（確認済み）**：`docs/decisions/0012-teacher-register-message-20261210.md`、`frontend/src/components/teachers/TeacherRegisterIntro.tsx`、`frontend/src/app/[locale]/teachers/register/page.tsx`。掲載メリットと代表メッセージを追加し、本文の続きはネイティブ`details`で開く。6言語辞書も変更。現時点で明白な新規不具合は確認できないが、長文翻訳の折返し、キーボード操作、フォームへのスクロール距離、送信動作、公開画面は未実機検証。
+- 一般利用者・生徒・講師のスマホ/PC導線、フォーム/モーダル、料金・納期・円/USD・6言語、通知メール・予約・Appleカレンダー・添付廃止・セキュリティ等の過去未解決課題は以下の前回全文に引き継ぐ。今回のCI実行、ブラウザ実操作、外部連携の本番テストは未実施。解消確定は0件。本体コード・main・PRの変更なし。
+
+---
+
+## 前回までの監査全文（未解決事項・履歴を保持）
+
 # 2026-12-10 09:15 JST — 差分UX・ホスピタリティ・デバッグ監査
 
 **新規の問題なし（確認範囲）。** GitHub compare: 前回main `e6fc186c52a1353bf0ea4e28bed11360daf21a08` と現行mainは identical（0コミット・0変更ファイル）。`CLAUDE.md`、UI設計書、Cloudflare Pages/CI workflow、R2同期、GA4関数と集計、管理ログイン、AdSenseローダーを再取得。前回の主要ファイルblob SHAは一致。公開 `https://straura.jp/` は閲覧ツールで取得不可。スマホ・PC実機、プレビュー画面の実操作、CI実行、GA4・決済・通知メール・予約・Appleカレンダーの本番連携は未検証。新規不具合や解消は断定しない。
