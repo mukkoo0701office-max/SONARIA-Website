@@ -15,7 +15,8 @@
 | `docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` | サイトマップ・データモデル・移行・広告・技術選定の検討案 | **ドラフト（未承認）** |
 | `docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md` | 講師検索・簡易プロフィールの UI 仕様（B案） | 承認済み（2026-11-23） |
 | `docs/SONARIA_FREE_SCORE_LIBRARY_AND_CATALOG_v1.0.md` | 無料楽譜ライブラリ・全作品一覧の UI 仕様 | 採用決定（2026-11-24・未実装） |
-| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0012） | 決定事項 |
+| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0013） | 決定事項 |
+| `docs/web-business/` | Web 制作事業の総合設計（制作サービス・キャンペーン・実績・テンプレート・自動化） | **設計（未実装）**。0013 の [確定] 以外は提案 |
 | `docs/payments/`・`docs/admin/`・`docs/lessons/` | お支払い・管理画面・レッスン予約の設計と決定 | 決定事項（各文書の決定区分に従う） |
 | `docs/seo/SEARCH_CONSOLE.md` | 検索エンジン・AI 検索への対応方針と公開時の手順 | 決定事項 |
 | `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md` | 法的防御・セキュリティの監査結果と要承認事項 | 監査記録（専門家の確認は経ていない） |
