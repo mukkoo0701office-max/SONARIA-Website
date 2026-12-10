@@ -146,9 +146,6 @@ export const ja: Dictionary = {
   homeIntro: {
     title: "クラシック音楽の楽譜と講師を、ひとつの場所で。",
     lead: (n) => `弦楽器を弾く人の役に立つことを第一に考えた音楽サイトです。パート譜のそろった${n}作品の無料楽譜、ボウイング・運指の監修、音楽大学出身の講師探し、レッスンや録音・演奏のご依頼まで。`,
-    jumpScores: "楽譜を探す",
-    jumpTeachers: "講師を探す",
-    jumpLessons: "レッスンを受ける",
   },
   homeTeacherSearch: {
     heading: "講師を探す",

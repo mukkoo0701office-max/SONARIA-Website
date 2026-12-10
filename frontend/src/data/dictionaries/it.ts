@@ -146,9 +146,6 @@ export const it: Dictionary = {
   homeIntro: {
     title: "Spartiti classici e insegnanti di musica, in un unico posto.",
     lead: (n) => `Un sito di musica pensato soprattutto per chi suona strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica, oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
-    jumpScores: "Trova spartiti",
-    jumpTeachers: "Trova un insegnante",
-    jumpLessons: "Prendi lezioni",
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",

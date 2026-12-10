@@ -146,9 +146,6 @@ export const fr: Dictionary = {
   homeIntro: {
     title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
     lead: (n) => `Un site de musique pensé avant tout pour les instrumentistes à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande.`,
-    jumpScores: "Trouver des partitions",
-    jumpTeachers: "Trouver un professeur",
-    jumpLessons: "Prendre des cours",
   },
   homeTeacherSearch: {
     heading: "Trouver un professeur",

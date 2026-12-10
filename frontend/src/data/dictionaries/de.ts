@@ -146,9 +146,6 @@ export const de: Dictionary = {
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
     lead: (n) => `Eine Musikseite, die vor allem Streicherinnen und Streichern helfen soll: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
-    jumpScores: "Noten finden",
-    jumpTeachers: "Lehrkraft finden",
-    jumpLessons: "Unterricht nehmen",
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
