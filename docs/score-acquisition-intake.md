@@ -25,6 +25,7 @@ GPT が楽譜収集キュー（PR #10 の `docs/score-acquisition/queue.json`）
 | 楽章 | キューに書かれた楽章の速度標語（Allegro・Menuetto など）が本文にあるか（目安です。OCR が読み落とすことがあります） |
 | 視認性 | 解像度・コントラスト・くっきり度・インク量（既存の楽譜と同じ基準） |
 | カラー | **カラーのスキャンは受け入れない**（2026-12-10 運営者の指示）。各ページの彩度を測り、1 ページでもカラーならそのファイルを除外する（`tools/score-migration/colorcheck.py`）。Score migrate もカラーのファイルが混ざると止まる |
+| 壊れ | **壊れた PDF は受け入れない**（2026-12-11）。ページの木構造（poppler と pikepdf のページ数の違い）・描画エラー・白紙の多さ・楽譜が隅に小さいページ・ページの枠（MediaBox）の食い違いを `tools/score-migration/structcheck.py` で調べる。Score migrate も、壊れたファイルが混ざると止まり、保存後のページ数が元と違えば公開しない |
 
 あわせて、キューの全候補をサイトの掲載状況と照合します（`site_duplicates.md`）。
 

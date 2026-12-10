@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -39,6 +40,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from naming import doc_info, unique_names  # noqa: E402
 import colorcheck  # noqa: E402
+import structcheck  # noqa: E402
 
 USER_AGENT = "SONARIA-score-migration/1.0 (site owner's migration)"
 DELAY_SECONDS = 5.0  # 旧サイトの robots.txt の Crawl-Delay に合わせる
@@ -76,12 +78,38 @@ def make_preview(pdf_path: str, jpg_path: str) -> None:
     subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "600", "-scale-to-y", "-1", "-jpeg", "-jpegopt", "quality=72", pdf_path, stem], capture_output=True)
 
 
+class BrokenPdf(Exception):
+    pass
+
+
 def stamp(src: str, dst: str, info: dict[str, str]) -> None:
-    """文書情報を書き込む（ページの中身は変えない）"""
-    with pikepdf.open(src) as pdf:
-        for k, v in info.items():
-            pdf.docinfo[k] = v
-        pdf.save(dst)
+    """文書情報を書き込む（ページの中身は変えない）
+
+    2026-12-11: ページの木構造が壊れた PDF（Acrobat の Paper Capture 製の一部）を pikepdf で保存し直すと、
+    読めないページが消えて真っ白になった（ベートーヴェン弦楽四重奏 第11・12番、ゲーゼ Op.53 の総譜）。
+    poppler で読めるページ数と pikepdf で読めるページ数が違うときは、poppler でページを書き出し直してから
+    文書情報を書き込み、それでもページ数が合わなければ止める（壊れたファイルを公開しない）。
+    """
+    want = structcheck.poppler_pages(src)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = src
+        if structcheck.pikepdf_pages(src) != want:
+            # poppler（pdfseparate / pdfunite）でページを 1 枚ずつ書き出し、木構造を作り直す
+            subprocess.run(["pdfseparate", src, os.path.join(tmp, "p-%05d.pdf")], capture_output=True, timeout=900)
+            parts = sorted(glob.glob(os.path.join(tmp, "p-*.pdf")))
+            rebuilt = os.path.join(tmp, "rebuilt.pdf")
+            if parts:
+                subprocess.run(["pdfunite", *parts, rebuilt], capture_output=True, timeout=900)
+            if not os.path.exists(rebuilt) or structcheck.pikepdf_pages(rebuilt) != want:
+                raise BrokenPdf(f"ページ構造が壊れている（poppler {want} ページ / pikepdf {structcheck.pikepdf_pages(src)} ページ）")
+            work = rebuilt
+        with pikepdf.open(work) as pdf:
+            for k, v in info.items():
+                pdf.docinfo[k] = v
+            pdf.save(dst)
+    got = structcheck.pikepdf_pages(dst)
+    if got != want:
+        raise BrokenPdf(f"保存後のページ数が違う（元 {want} ページ / 保存後 {got} ページ）")
 
 
 def sha256_of(path: str) -> str:
@@ -223,7 +251,19 @@ def main() -> int:
                             report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": f"カラーのスキャン（受け入れない）: {asset['intake_file']} のページ {col['color_pages']}"})
                             report["color_rejected"] = report.get("color_rejected", 0) + 1
                             continue
-                    stamp(raw, stamped, doc_info(work, composer, asset))
+                    if source == "intake":
+                        # 2026-12-11: 壊れた PDF（ページ構造・描画エラー・白紙・隅に小さい楽譜）を受け入れない
+                        st = structcheck.inspect(raw)
+                        if not st["ok"]:
+                            report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": "壊れた PDF: " + " / ".join(st["problems"])})
+                            report["broken_rejected"] = report.get("broken_rejected", 0) + 1
+                            continue
+                    try:
+                        stamp(raw, stamped, doc_info(work, composer, asset))
+                    except BrokenPdf as ex:
+                        report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": str(ex)})
+                        report["broken_rejected"] = report.get("broken_rejected", 0) + 1
+                        continue
                     if replaced or not os.path.exists(jpg_abs):
                         make_preview(stamped, jpg_abs)
                     if replaced:
@@ -281,6 +321,10 @@ def main() -> int:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(json.dumps(report, ensure_ascii=False, indent=1))
+    if report.get("broken_rejected"):
+        # 壊れたファイルが混ざっていたら止める（カタログをコミットしない）
+        print(f"壊れた PDF が {report['broken_rejected']} ファイルありました。取り直してください（理由は report の failed）", file=sys.stderr)
+        return 1
     if report.get("color_rejected"):
         # カラーのファイルが混ざっていたら止める（カタログをコミットしない）
         print(f"カラーのスキャンが {report['color_rejected']} ファイルありました。白黒・グレーの版に差し替えてください", file=sys.stderr)

@@ -11578,9 +11578,12 @@
        "part": "score",
        "url": "https://www.mukkoo0701music.jp/app/download/5307113774/%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88%EF%BC%9A%E3%82%AA%E3%83%BC%E3%83%9C%E3%82%A8%E5%8D%94%E5%A5%8F%E6%9B%B2%E3%80%80%E3%82%B9%E3%82%B3%E3%82%A2%E8%AD%9C.pdf",
        "filename": "モーツァルト：オーボエ協奏曲　スコア譜.pdf",
-       "sha256": "c8040a8d1d181d330fd2810b4538f8b495d3a2efb1263fe1777dbd291b631ddb",
+       "sha256": "1888dcae06135405bd897ec3ed823327963188c86ef30b8052d8612ac7b7b0ee",
        "pages": 36,
-       "bytes": 11621425
+       "bytes": 11621425,
+       "previousSha256": "c8040a8d1d181d330fd2810b4538f8b495d3a2efb1263fe1777dbd291b631ddb",
+       "intake_file": "mozart-oboe-concerto-score.pdf",
+       "note": "2026-12-11: 全ページの MediaBox が CropBox の約 8 倍あり、楽譜がページの隅に小さく表示されていたため、MediaBox を CropBox に合わせたものに差し替え（画像は変更なし）。旧サイトからは取り直さない"
       },
       {
        "id": "solo",
