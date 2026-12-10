@@ -268,7 +268,19 @@ export function createDemoData(today: Date = new Date()) {
       externalLinks: ["https://example.com/demo"],
       intro: { ja: "表示確認用の架空の講師です。", en: "A fictional teacher for preview." },
     },
-    private: { legalName: `${name}（デモ）`, email: `demo-teacher-${i}@example.com`, verification: i === 2 ? "requested" : "not_requested", reviewerNote: "" },
+    private: { legalName: `${name}（デモ）`, email: `demo-teacher-${i}@example.com`, phone: "09000000000", verification: i === 2 ? "requested" : "not_requested", reviewerNote: "" },
+    // 講師ディレクトリの状態（決定 0014）の表示確認用。1: AI で確認できず管理人へ / 4: AI 確認済みで自動公開
+    directory: {
+      id: `demo-tp-${i}`,
+      status: status === "published" ? "published" : status === "rejected" ? "rejected" : "pending",
+      verification: i === 4 ? "ai_verified" : "self_declared",
+      evidence: i === 4 ? { url: "https://example.com/demo", quote: `${name} 〇〇音楽大学卒業（デモの引用）`, model: "gemini-2.5-flash", checkedAt: T(-6, 12) } : undefined,
+      contentReview: i === 1 ? "needs_admin" : "none",
+      contentReason: i === 1 ? "no_readable_pages" : undefined,
+      photoReview: i === 1 ? "needs_admin" : "none",
+      checkState: "idle",
+      lastCheck: i === 1 ? { fetch: { "https://example.com/demo": "http_403" } } : undefined,
+    },
     source: "demo",
   });
   const teacherApplications: TeacherApplication[] = [

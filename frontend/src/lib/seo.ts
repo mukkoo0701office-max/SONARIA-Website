@@ -11,6 +11,9 @@ import { alternateLanguages, localeConfig, locales, type Locale } from "@/lib/i1
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 export const isIndexable = process.env.NEXT_PUBLIC_INDEXABLE === "1" && process.env.NEXT_PUBLIC_PREVIEW !== "1";
+// 講師検索（/teachers/）を検索エンジンに載せるか（決定 0014）。講師はページを開いたときに読むため、ビルドの時点では人数が分からない。
+// 掲載中の講師ができたら、運営者がリポジトリ変数 TEACHERS_INDEXABLE=1 を登録する（それまでは中身の無い一覧として noindex のまま）
+export const teachersIndexable = isIndexable && process.env.NEXT_PUBLIC_TEACHERS_INDEXABLE === "1";
 
 /**
  * 検索エンジンの所有確認（Google Search Console・Bing Webmaster Tools）。

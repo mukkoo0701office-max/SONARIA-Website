@@ -64,3 +64,14 @@ verify_jwt = false
 # 管理画面の「アクセス」: GA4 Data API（読み取りのみ。関数の中で管理人を確かめる）
 [functions.analytics]
 verify_jwt = false
+
+# 講師ディレクトリ（決定 0014）。どれも公開。関数の中で Origin・回数制限・ワンタイムコード／編集トークンで守る
+[functions.teacher-photo-url]
+verify_jwt = false
+
+[functions.teacher-edit]
+verify_jwt = false
+
+# AI 確認の順番待ちの処理（毎時の定期処理・管理画面から）。データベースの状態が示す仕事だけをする
+[functions.teacher-check]
+verify_jwt = false

@@ -87,6 +87,16 @@ Supabase の **Table Editor → submissions** に 1 件ずつ保存されます�
 
 送信元は、独自ドメインを Resend で認証するまで Resend の共用アドレス（`onboarding@resend.dev`）です。共用アドレスは Resend アカウント本人のアドレスにしか届かないため、`ADMIN_NOTIFY_EMAIL` は Resend に登録したアドレスと同じにします。
 
+### 5-2. 講師ディレクトリ（AI の確認・講師本人の変更。決定 0014）
+
+1. **Gemini の鍵**: https://aistudio.google.com/apikey で API キーを作り、GitHub の Secrets に `GEMINI_API_KEY` で登録する（無料枠。未登録の間は AI を使わず、申請はすべて管理人の確認になる）。任意で Variables に `GEMINI_MODEL`（既定 `gemini-2.5-flash`）、`GEMINI_DAILY_LIMIT`（1 日に AI を呼ぶ上限。既定 200）
+2. **講師へのコードのメール**: Resend で独自ドメイン（例: straura.jp）を認証する（Resend の「Domains → Add Domain」で出る DNS のレコードを Cloudflare の DNS に追加し、「Verify」）。共用アドレス `onboarding@resend.dev` は Resend アカウント本人にしか届かないため、講師には送れない
+3. Variables に `TEACHER_MAIL_FROM` を登録する（例: `STRAURA <teacher@straura.jp>`。認証したドメインのアドレス）。`RESEND_API_KEY` は通知メールと共通
+4. 手順 2（Supabase deploy）をもう一度実行する。ログに「講師の AI 確認（Gemini）: 設定しました」「講師へのコードのメール: 設定しました」と出れば完了
+5. 掲載中の講師ができたら、Variables に `TEACHERS_INDEXABLE=1` を登録し、本番のビルドをやり直す（講師検索を検索エンジンに載せる）
+
+確認の続き（時間切れ・前日に上限で止まった分）は、毎時の定期処理 `.github/workflows/teacher-check.yml` が行う。
+
 ### 6. 本番ドメインが決まったら
 
 Variables に `ALLOWED_ORIGINS` を登録し（例: `https://sonaria.jp,https://mukkoo0701office-max.github.io`）、手順 2 をもう一度実行します。

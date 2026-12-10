@@ -1,7 +1,8 @@
 // 講師ディレクトリのデータ型と、表示確認用のデモデータ。
 // 仕様: docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md（承認済み B案）
 //
-// 重要: 本番には、本人の同意を得て審査・公開した講師だけを載せる（publishedTeachers）。
+// 重要: 掲載中の講師は、2026-12-10 からデータベース（Supabase の public.published_teachers()）からページを開いたときに読む
+// （決定 docs/decisions/0014-teacher-auto-publish-20261210.md。読み込みは src/lib/teachers/runtime.ts）。このファイルには講師を書かない。
 // デモデータは表示確認用の架空データで、プレビュー（GitHub Pages）のビルドでだけ使う。
 // 本番ビルドには含めない（仕様 §7「No sample teacher cards on production」）。
 
@@ -63,30 +64,23 @@ export type Teacher = {
   gender: GenderDisclosure;
   // 学歴は確認前は自己申告として表示する（確認済みと誤解させない）
   education: { ja: string; en: string; verified: boolean };
+  // 在籍状況（データベースの講師だけ。表示名は辞書から）
+  enrollment?: "student" | "graduate";
+  // 年代（公開を選んだ講師だけ）
+  ageGroup?: "10s" | "20s" | "30s" | "40s" | "50s" | "60plus";
   intro: { ja: string; en: string };
   // https:// のみ。空なら外部リンクのボタン自体を出さない
   externalLinks: readonly ExternalLink[];
+  // 確認を通った写真の URL（無ければ汎用のアイコン）
+  photoUrl?: string | null;
 };
-
-// 本番に載せる講師（審査済み・公開済み）。現在は 0 件
-// 掲載の流れ（PR #24 §2）: 講師登録フォーム（/teachers/register/）で申請 → 管理人が確認 → 承認した講師だけを
-// ここに手で追加する。申請データ（本名・メールなどの審査用情報）はリポジトリに保存しない。
-// 公開を止めるときは、ここから削除する（運営者の承認が必要）
-export const publishedTeachers: readonly Teacher[] = [];
 
 // 表示確認用のデモデータ（src/data/teachers.demo.ts）。
 // プレビューのビルドでだけ読み込む。条件はビルド時に定数（next.config.ts の env）になるため、
 // 本番ビルドではこの require 自体が消え、デモデータはバンドルに含まれない（CI で確認している）。
-const demoTeachers: readonly Teacher[] =
+export const demoTeachers: readonly Teacher[] =
   process.env.NEXT_PUBLIC_PREVIEW === "1"
     ? // eslint-disable-next-line @typescript-eslint/no-require-imports
       (require("./teachers.demo") as { demoTeachers: readonly Teacher[] }).demoTeachers
     : [];
-
-// 画面で使う講師一覧
-export const teachers: readonly Teacher[] = [...publishedTeachers, ...demoTeachers];
 export const showsDemoTeachers = demoTeachers.length > 0;
-
-export function findTeacher(id: string): Teacher | undefined {
-  return teachers.find((t) => t.id === id);
-}

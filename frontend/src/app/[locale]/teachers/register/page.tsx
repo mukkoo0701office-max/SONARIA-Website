@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // 講師登録の申請ページ（PR #24 §2）。講師ごとのブログではなく、登録フォーム専用のページ。
-// 申請は管理人が確認し、承認した講師だけを src/data/teachers.ts の publishedTeachers に追加して公開する
+// 申請は AI（在籍・卒業の確認）か管理人の確認を通った講師だけを掲載する（決定 0014）。掲載はデータベースから読み、ビルドは要らない
 export default async function TeacherRegisterPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale = raw as Locale;

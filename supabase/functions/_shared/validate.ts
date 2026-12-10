@@ -2,13 +2,16 @@
 // フォームの送信内容（frontend の payload()）に合わせる:
 //   - 統合申込 ServiceOrderForm: { service: lesson|bowing|recording, customer: { name, email, remarks }, estimateTotal, ... }
 //   - 演奏依頼 PerformanceQuoteForm: { kind: "performance_quote", contact: { name, email }, consent, ... }
-//   - 講師登録 TeacherRegistrationForm: { kind: "teacher_application", private: { legalName, email }, public: { displayName, ... }, agreements }
+//   - 講師登録 TeacherRegistrationForm: { kind: "teacher_application", private: { legalName, email, phone }, public: { displayName, ... }, photo?（写真の保存先）, agreements }
+//       公開プロフィールの形と電話番号の規則は _shared/teacher.ts（決定 0014）
 //   - 一般のお問い合わせ ContactForm: { kind: "contact", topic, message, contact: { name, email }, consent }（申し込み・購入ではない）
 //   - ホームページ制作の相談 WebConsultForm: { kind: "contact", topic: "web", message（任意）, contact, consent,
 //       webConsult: { template, business, phone, purpose, customization, features[], deadline, budget, from } }（見積もり相談。購入・決済ではない）
 //   - ホームページ制作の申込 WebOrderForm: { kind: "web_order", locale: "ja", contact: { name, email }, consent, agreements: { terms, cancellation },
 //       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, from } }
 //       日本語だけ（docs/decisions/0013 #6）。支払いはカードのみで、ヒアリングのあとに行う（ここでは決済しない）
+
+import { normalizeJpPhone, PHOTO_UPLOAD_PATH, TEACHER_LIMITS, validateTeacherPublic, type TeacherPublic } from "./teacher.ts";
 
 export type Kind = "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact" | "web_order";
 
@@ -110,6 +113,8 @@ export type Accepted = {
   payload: Record<string, unknown>;
   /** web_order だけ: 画面で示した段階と価格（データベースで照合する） */
   campaign?: { tier: string; priceJpy: number };
+  /** teacher_application だけ: 検査・正規化した公開プロフィール、数字だけの電話番号、写真の保存先 */
+  teacher?: { public: TeacherPublic; phone: string; photo: string | null };
 };
 export type Rejected = { ok: false; errors: string[] };
 
@@ -172,6 +177,7 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
   let email = "";
   let estimate: number | null = null;
   let campaign: { tier: string; priceJpy: number } | null = null;
+  let teacher: Accepted["teacher"] | null = null;
 
   if (kind === "lesson" || kind === "bowing" || kind === "recording") {
     const c = isObj(input.customer) ? input.customer : {};
@@ -209,12 +215,20 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
     campaign = validateWebOrder(input, errors);
   } else if (kind === "teacher_application") {
     const priv = isObj(input.private) ? input.private : {};
-    const pub = isObj(input.public) ? input.public : {};
     const ag = isObj(input.agreements) ? input.agreements : {};
-    name = str(priv.legalName) || str(pub.displayName);
+    name = str(priv.legalName);
     email = str(priv.email);
-    if (!str(pub.displayName)) errors.push("public.displayName: required");
+    if (!name) errors.push("private.legalName: required");
+    if (name.length > TEACHER_LIMITS.legalName) errors.push(`private.legalName: max ${TEACHER_LIMITS.legalName}`);
+    const pv = validateTeacherPublic(input.public);
+    if (!pv.ok) errors.push(...pv.errors);
+    // 電話番号は必須・非公開（国内の形だけ）
+    const phone = normalizeJpPhone(str(priv.phone));
+    if (!phone) errors.push("private.phone: invalid");
+    const photo = input.photo === undefined || input.photo === null ? null : str(input.photo);
+    if (photo !== null && !PHOTO_UPLOAD_PATH.test(photo)) errors.push("photo: invalid path");
     if (ag.eligibility !== true || ag.publish !== true || ag.privacy !== true) errors.push("agreements: all required");
+    if (pv.ok && phone) teacher = { public: pv.value, phone, photo };
   }
 
   if (kind) {
@@ -223,7 +237,7 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
   }
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, kind: kind as Kind, locale: locale as "ja" | "en", name, email, estimate, payload: input, ...(campaign ? { campaign } : {}) };
+  return { ok: true, kind: kind as Kind, locale: locale as "ja" | "en", name, email, estimate, payload: input, ...(campaign ? { campaign } : {}), ...(teacher ? { teacher } : {}) };
 }
 
 // Origin の許可判定。許可リストは完全一致（末尾スラッシュなし）

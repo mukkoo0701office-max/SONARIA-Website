@@ -132,6 +132,18 @@ export interface AdminRepository {
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;
   /** 講師の登録申請を削除（ゴミ箱へ。案件のゴミ箱から戻せる） */
   deleteTeacher(id: string): Promise<void>;
+  // 講師ディレクトリ（決定 0014）。引数の id は講師のデータ（teacher_profiles）の id
+  /** 講師本人の保留中の変更を反映する／取り消す */
+  applyTeacherPending(teacherId: string): Promise<void>;
+  discardTeacherPending(teacherId: string): Promise<void>;
+  /** 写真の判断（承認・見送り・公開中の写真を外す） */
+  setTeacherPhoto(teacherId: string, decision: "approved" | "rejected" | "remove"): Promise<void>;
+  /** 在籍・卒業の確認を管理人が確認済みにする／自己申告に戻す */
+  setTeacherVerification(teacherId: string, value: "admin_verified" | "self_declared"): Promise<void>;
+  /** AI の確認をやり直す */
+  recheckTeacher(teacherId: string): Promise<void>;
+  /** 確認待ちの写真を見るための短時間の URL（非公開のバケット） */
+  teacherPhotoPreviewUrl(path: string): Promise<string>;
 
   listRevenue(): Promise<RevenueEntry[]>;
 

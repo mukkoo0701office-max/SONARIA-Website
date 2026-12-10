@@ -34,8 +34,8 @@ const performance = {
 const teacher = {
   kind: "teacher_application",
   locale: "ja",
-  public: { displayName: "テスト講師", instruments: ["violin"] },
-  private: { legalName: "テスト 太郎", email: "taro@example.com" },
+  public: { displayName: "テスト講師", nameKana: "てすと", instruments: ["violin"], prefectureCode: "13", formats: ["online"], audiences: ["beginner"], education: { school: "桐朋学園大学", enrollment: "graduate" }, intro: "結合テストの自己紹介です。", externalLinks: [] },
+  private: { legalName: "テスト 太郎", email: "taro@example.com", phone: "090-1234-5678" },
   agreements: { eligibility: true, publish: true, privacy: true },
 };
 const contact = {

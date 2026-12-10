@@ -1,0 +1,35 @@
+# 講師の AI 確認（決定 0014）: 申請・変更の直後の確認が終わらなかった分（時間切れ・一時的な失敗・前日に上限で止まった分）を毎時続ける。
+# 処理は Edge Function teacher-check（Gemini の鍵はそちらだけが持つ）。ここは公開キーで呼ぶだけ（web-campaign-expire.yml と同じ形）
+# リポジトリ変数 NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY が未設定なら何もしない。
+name: Teacher check
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teacher-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Process queued teacher checks
+        env:
+          URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured; skipping"; exit 0; fi
+          case "$URL" in http*) ;; *) URL="https://$URL" ;; esac
+          code=$(curl -sS -m 70 -o /tmp/r.txt -w '%{http_code}' -X POST "${URL%/}/functions/v1/teacher-check" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          # 関数がまだ無い（Supabase deploy の前）ときは 404。失敗にせず知らせるだけにする
+          if [ "$code" = "404" ]; then echo "::notice::teacher-check がまだありません（Supabase deploy の前）"; exit 0; fi
+          [ "$code" = "200" ] || { echo "HTTP $code $(cat /tmp/r.txt)"; exit 1; }
+          echo "処理した講師: $(cat /tmp/r.txt)"

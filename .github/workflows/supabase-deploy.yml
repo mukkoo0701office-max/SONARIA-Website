@@ -3,6 +3,9 @@
 #   SUPABASE_ACCESS_TOKEN … https://supabase.com/dashboard/account/tokens で作るトークン
 #   SUPABASE_DB_PASSWORD  … プロジェクト作成時の Database password
 # 任意の Secrets: RESEND_API_KEY / ADMIN_NOTIFY_EMAIL（管理人への通知メール）
+#   GEMINI_API_KEY（講師の AI 確認。決定 0014。未登録なら AI を使わず、すべて管理人の確認になる）
+# 任意の Variables: TEACHER_MAIL_FROM（講師へのコードのメールの送信元。例: STRAURA <teacher@認証済みのドメイン>）
+#   GEMINI_MODEL（既定 gemini-2.5-flash）・GEMINI_DAILY_LIMIT（1 日に AI を呼ぶ上限。既定 200）
 # 任意の Variables: ALLOWED_ORIGINS（カンマ区切り。本番ドメインが決まったら追加）
 name: Supabase deploy
 
@@ -53,6 +56,11 @@ jobs:
       # Variables・Secrets のどちらに、どちらの名前で登録しても拾う（登録場所の間違いで動かない、を無くす）
       STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || vars.STRIPE_PUBLISHABLE_KEY || secrets.STRIPE_PUBLISHABLE_KEY }}
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://straura.jp' }}
+      # 講師ディレクトリ（決定 0014）: AI 確認（Gemini の無料枠）と、講師へのコードのメールの送信元
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_DAILY_LIMIT: ${{ vars.GEMINI_DAILY_LIMIT }}
+      TEACHER_MAIL_FROM: ${{ vars.TEACHER_MAIL_FROM || secrets.TEACHER_MAIL_FROM }}
     steps:
       - name: Confirm
         run: |
@@ -119,6 +127,21 @@ jobs:
             echo "通知メール: Secrets（RESEND_API_KEY / ADMIN_NOTIFY_EMAIL）が未登録のため設定しません"
           fi
           supabase secrets set --project-ref "$PROJECT_REF" $Y "PUBLIC_SITE_URL=$PUBLIC_SITE_URL"
+          # 講師ディレクトリ（決定 0014）
+          if [ -n "$GEMINI_API_KEY" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_API_KEY=$GEMINI_API_KEY"
+            [ -n "$GEMINI_MODEL" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_MODEL=$GEMINI_MODEL"
+            [ -n "$GEMINI_DAILY_LIMIT" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_DAILY_LIMIT=$GEMINI_DAILY_LIMIT"
+            echo "講師の AI 確認（Gemini）: 設定しました"
+          else
+            echo "::notice::講師の AI 確認（Secrets の GEMINI_API_KEY）が未登録です。講師の申請・変更はすべて管理人の確認になります"
+          fi
+          if [ -n "$TEACHER_MAIL_FROM" ] && [ -n "$RESEND_API_KEY" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "TEACHER_MAIL_FROM=$TEACHER_MAIL_FROM" "RESEND_API_KEY=$RESEND_API_KEY"
+            echo "講師へのコードのメール: 設定しました"
+          else
+            echo "::warning::講師へのコードのメール（Variables の TEACHER_MAIL_FROM と Secrets の RESEND_API_KEY）がそろっていません。講師は登録内容を自分で変更できません"
+          fi
           # GA4（管理画面の「アクセス」）。鍵の JSON は 1 行に詰めてから登録する。未登録なら「未接続」のまま
           if [ -n "$GA4_PROPERTY_ID" ] && [ -n "$GA4_SERVICE_ACCOUNT_JSON" ]; then
             SA=$(printf '%s' "$GA4_SERVICE_ACCOUNT_JSON" | jq -c '{client_email, private_key}') || { echo "GA4_SERVICE_ACCOUNT_JSON が JSON として読めません"; exit 1; }
@@ -182,6 +205,10 @@ jobs:
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # 講師ディレクトリ（決定 0014）: 写真のアップロード URL・本人の変更・AI 確認の順番待ち
+          supabase functions deploy teacher-photo-url --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy teacher-edit --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy teacher-check --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |
