@@ -1,0 +1,17 @@
+/* Classic の配色・書体（制作側向け）。お客さまの色の変更は、このファイルではなく content.js の design.accentColor で行う */
+:root {
+  --bg: #FBFAF7; --surface: #FFFFFF; --surface-alt: #F4F0E6;
+  --text: #1F1D1A; --muted: #69635A; --line: #E6E0D3; --line-strong: #C9BC9F;
+  --accent: #7D6330; --accent-strong: #634E25; --on-accent: #FFFFFF; --link: #634E25; --focus: #7D6330;
+  --rule: #B79A5E; /* 五線・縦書き見出しの罫（装飾用の金） */
+  --hover: rgba(125, 99, 48, .07);
+  --input-bg: #FFFFFF; --input-border: #8E836E; --error: #B42318; --error-bg: #FDECEA;
+  --header-bg: rgba(251, 250, 247, .9); --footer-bg: #1F1D1A; --footer-text: #F1ECE1;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --font-body: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --display-weight: 500; --display-spacing: .04em; --radius: 2px; --radius-btn: 2px; --radius-input: 2px; --shadow: none;
+  --max: 1120px; --section-space: 104px;
+  --nav-spacing: .08em; --brand-spacing: .08em; --btn-spacing: .1em;
+  --cover-a: #1F1D1A; --cover-a-text: #EFE3C8; --cover-b: #F1E9D8; --cover-b-text: #1F1D1A;
+  --cover-c: #DCCFB4; --cover-c-text: #1F1D1A; --cover-d: #634E25; --cover-d-text: #FBFAF7;
+}

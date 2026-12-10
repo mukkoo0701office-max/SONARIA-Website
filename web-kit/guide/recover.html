@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>壊れたとき｜STRAURA ホームページ制作 ご利用ガイド</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html">目次</a></li>
+        <li><a href="setup.html">最初の設定</a></li>
+        <li><a href="update.html">無料の AI で直す</a></li>
+        <li><a href="prompts.html">プロンプト集</a></li>
+        <li><a href="recover.html" aria-current="page">壊れたとき</a></li>
+        <li><a href="limits.html">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>壊れたとき</h1>
+  <p class="lead">困ったときは、いまどの状態かを下の表で見分けてから進んでください。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">状態</th><th scope="col">公開中のホームページ</th><th scope="col">見るところ</th></tr></thead>
+      <tbody>
+        <tr><td>「Actions」に赤い × が出た</td><td>前のまま（検査が公開を止めています）</td><td><a href="#red">A. 検査が赤い</a></td></tr>
+        <tr><td>検査は緑なのに、表示がおかしい・文章を間違えた</td><td>おかしい内容が公開されている</td><td><a href="#rollback">B. 表示を前に戻す</a> → <a href="#history">C. 中身を前に戻す</a></td></tr>
+        <tr><td>写真を消してしまった</td><td>写真が出ない、または検査が赤い</td><td><a href="#photo">D. 写真を戻す</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="red">A. 検査が赤い（Actions に赤い ×）</h2>
+  <p>書き方の誤り、秘密情報らしい文字、組み立てたページの誤りのどれかが見つかった状態です。Cloudflare の組み立て（<code>npm run build</code>）も同じ検査をして、誤りがあれば公開するファイルを作らずに止まります。そのため公開中のホームページは前の版のままです。落ち着いて直せます。</p>
+  <p>Cloudflare の「Deployments」にも、このときの行に失敗（Failed）の印が付きます。戻す操作は要りません。</p>
+  <h3>エラーの文を開く</h3>
+  <ol class="steps">
+    <li><span class="where">リポジトリの画面の上</span>「Actions」を押し、赤い × の行を押します</li>
+    <li>「content.js の検査と組み立て」を押します</li>
+    <li>赤い × の付いた段（多くは「検査（npm run check）」）を押して開きます。日本語のエラーの文が出ます</li>
+  </ol>
+  <h3>エラーの文の読み方</h3>
+  <p>たとえば、料金に「円」を付けてしまったときは、次のように出ます。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>エラーの文の例</span></div>
+    <pre>エラー 1 件（直すまで公開できません）
+  1. content.js の 166 行目
+     「price」は数字だけで書いてください。今は "7,000円" になっています。
+     直し方: カンマ・「円」・" " を付けずに、5000 のように書きます。
+     （項目の場所: pages[1].sections[0].items[0].price）</pre>
+  </div>
+  <ul>
+    <li><strong>「content.js の ○○ 行目」</strong>：直す場所です。GitHub で「content.js」を開くと、左に行の番号が出ています</li>
+    <li><strong>2 行目</strong>：何がいけないか</li>
+    <li><strong>「直し方:」</strong>：どう直せばよいか</li>
+    <li><strong>「項目の場所」</strong>：AI に渡すときの手がかりです。読めなくてもかまいません</li>
+    <li>「注意」の欄は、公開を止めないお知らせです。急いで直さなくてもかまいません</li>
+    <li>最後の「直して保存し直すと、もう一度検査されます」のとおり、直して保存すれば検査は自動でやり直されます。かっこの中の「npm run check」は制作する側の手元での作業のことで、ご自身でコマンドを打つ必要はありません</li>
+  </ul>
+  <h3>直す</h3>
+  <ul>
+    <li><strong>直し方が簡単なとき</strong>（全角の「：」を半角に、など）：「content.js」を鉛筆のマーク（「Edit this file」）で開き、その行を直して「Commit changes...」→「Commit changes」</li>
+    <li><strong>分からないとき</strong>：エラーの文を全部コピーして、AI に「このエラーを直して」と頼みます（<a href="prompts.html#fix">プロンプト集：エラーを直してもらう</a>）。答えの全文で置き換える手順は<a href="update.html#paste">無料の AI で直す</a>と同じです</li>
+    <li><strong>直しても赤いまま</strong>：<a href="#history">C. 中身を前に戻す</a>で、最後に緑だった版に戻します</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">よく出るエラー</th><th scope="col">直し方</th></tr></thead>
+      <tbody>
+        <tr><td>content.js の先頭に ``` の行があります／「export default {」より前に、説明の文などが入っています</td><td>AI の答えをそのまま貼ったときに出ます。最初と最後の <code>```</code> の行と「以下が全文です」などの文を消します。残すのは <code>export default {</code> から最後の <code>};</code> までと、その前にある <code>/*</code> 〜 <code>*/</code> の説明欄です（説明欄は残しても消しても動きますが、残すことをおすすめします）</td></tr>
+        <tr><td>全角の「：」「，」「、」が入っています</td><td>半角の <code>:</code> <code>,</code> に打ち直す</td></tr>
+        <tr><td>文字が閉じられていません</td><td><code>"</code> が片方だけになっている。その行か前の行の <code>"</code> を確かめる</td></tr>
+        <tr><td>「price」は数字だけで書いてください</td><td><code>price: 7000</code> の形にする（カンマ・円・<code>" "</code> を消す）</td></tr>
+        <tr><td>写真 "images/…" が見つかりません</td><td>images フォルダのファイル名と、大文字・小文字まで同じにする。写真を入れ忘れていないか確かめる</td></tr>
+        <tr><td>写真の説明（alt）がありません</td><td>その写真の <code>alt: "写っているもの"</code> を書く</td></tr>
+        <tr><td>「pages」は 5 個までです</td><td>ページは 5 つまで。どれかを消すか、まとめる</td></tr>
+        <tr><td>移動先のページ "…" がありません</td><td>ボタンの <code>page</code> を、実在するページの <code>slug</code> に直す</td></tr>
+        <tr><td>○○らしい文字列があります（秘密情報）</td><td>その行を消す。パスワードやキーを書いてしまったときは、そのサービスの画面で作り直す</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="rollback">B. 表示を前に戻す（Cloudflare）</h2>
+  <p>検査は通ったけれど、文章を間違えた・レイアウトが崩れた、というときに使います。数十秒で、前に公開していた表示に戻ります。</p>
+  <ol class="steps">
+    <li><span class="where">Cloudflare のダッシュボード（<a href="https://dash.cloudflare.com/">https://dash.cloudflare.com/</a>）の左のメニュー</span>「Workers &amp; Pages」を押し、このサイトを押します</li>
+    <li>「Deployments」を押します。公開の履歴が新しい順に並んでいます</li>
+    <li>正常だったときの行（日時とコミットの名前で見分けます）の右端の「…」を押し、「Rollback to this deployment」を押します</li>
+    <li>確認の画面でもう一度「Rollback」を押します</li>
+    <li>公開中のホームページを開き、前の表示に戻ったことを確かめます</li>
+  </ol>
+  <div class="box warn">
+    <p class="box-title">表示を戻しただけでは終わりません</p>
+    <p>GitHub の <code>content.js</code> は間違えたままです。このままだと、次に何かを保存したときに、間違えた内容がまた公開されます。続けて <a href="#history">C. 中身を前に戻す</a> を行ってください。</p>
+  </div>
+
+  <h2 id="history">C. 中身を前に戻す（GitHub）</h2>
+  <p>GitHub には、保存を 1 回で取り消すボタンがありません。正常だったときの <code>content.js</code> の全文をコピーして、いまの <code>content.js</code> に上書きします。</p>
+  <ol class="steps">
+    <li><span class="where">GitHub のリポジトリ</span>「content.js」を開き、右上の「History」（時計のマーク）を押します。保存の履歴が新しい順に並びます</li>
+    <li>正常だったときの行（Commit message と日時で見分けます）の右端にある「&lt;&gt;」のマーク（「Browse repository at this point」）を押します。その時点のリポジトリが開きます</li>
+    <li>ファイルの一覧から「content.js」を押し、「Copy raw file」を押して全文をコピーします</li>
+    <li>画面の左上のリポジトリの名前を押して、いまのリポジトリに戻ります</li>
+    <li>「content.js」を開き、鉛筆のマーク（「Edit this file」）を押します</li>
+    <li>編集欄を全部選んで（Ctrl + A・⌘ + A・長押しで「すべてを選択」）、コピーした全文を貼り付けます</li>
+    <li>「Commit changes...」を押し、「Commit message」に <code>前の版に戻す</code> などと書いて、「Commit changes」を押します</li>
+    <li>「Actions」で緑のチェックになることを確かめます</li>
+  </ol>
+  <p>どの版が正常だったか分からないときは、「Actions」の一覧で緑のチェックが付いている行の Commit message を見ると見分けやすくなります。</p>
+
+  <h2 id="photo">D. 写真を戻す</h2>
+  <ol class="steps">
+    <li>C. の 1〜2 と同じように、写真があったときの版を開きます</li>
+    <li>「images」フォルダから写真を開き、右上の「Download raw file」（下向きの矢印のマーク）を押して保存します</li>
+    <li>いまのリポジトリに戻り、「images」フォルダで「Add file」→「Upload files」→ 写真を選ぶ →「Commit changes」</li>
+  </ol>
+
+  <h2 id="help">それでも戻らないとき</h2>
+  <p>サポートの期間中は、STRAURA にご相談ください。次の 2 つを送っていただくと、早く原因が分かります。</p>
+  <ul>
+    <li>赤い × の画面の URL（ブラウザの上に出ている、<code>https://github.com/</code> で始まるアドレス）</li>
+    <li>エラーの文のコピー</li>
+  </ul>
+  <p>パスワード・認証コードは送らないでください。リポジトリは非公開なので、STRAURA を外したあとは、URL だけでは中身が見えません。そのときは、エラーの文と <code>content.js</code> の全文を送ってください。</p>
+
+  <nav class="pager" aria-label="前後のページ">
+    <a href="prompts.html">前：プロンプト集</a>
+    <a href="limits.html">次：できること・できないこと</a>
+  </nav>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>ボタンの名前と数字は 2026-12-10 時点の確認です。画面の表示が違うときは<a href="limits.html#buttons">ボタン名の一覧</a>をご覧ください。</p>
+  </div>
+</footer>
+</body>
+</html>

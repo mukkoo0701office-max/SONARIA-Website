@@ -1,0 +1,6 @@
+# 組み立てた結果（Cloudflare Pages が毎回作り直す）
+dist/
+node_modules/
+.DS_Store
+.env
+.env*

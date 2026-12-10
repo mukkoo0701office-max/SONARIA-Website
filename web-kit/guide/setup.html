@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>最初の設定｜STRAURA ホームページ制作 ご利用ガイド</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html">目次</a></li>
+        <li><a href="setup.html" aria-current="page">最初の設定</a></li>
+        <li><a href="update.html">無料の AI で直す</a></li>
+        <li><a href="prompts.html">プロンプト集</a></li>
+        <li><a href="recover.html">壊れたとき</a></li>
+        <li><a href="limits.html">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>最初の設定</h1>
+  <p class="lead">ホームページの置き場所（GitHub）と公開のしくみ（Cloudflare Pages）を、ご自身のアカウントで用意します。どちらも無料プランで始められます。所要時間は 30〜60 分ほどです。</p>
+
+  <div class="box note">
+    <p class="box-title">進め方</p>
+    <ul>
+      <li>はじめての設定は、パソコンのブラウザ（Chrome・Safari・Edge）をおすすめします</li>
+      <li>GitHub と Cloudflare の画面は英語です。このガイドでは、押すボタンを画面の表示どおり「」でくくって書いています</li>
+      <li>STRAURA が画面共有で一緒に進めます。パスワードと認証コードは、ご自身で入力してください</li>
+    </ul>
+  </div>
+
+  <h2 id="github">1. GitHub のアカウントを作る</h2>
+  <ol class="steps">
+    <li><span class="where">ブラウザで</span><a href="https://github.com/signup">https://github.com/signup</a> を開きます</li>
+    <li>メールアドレス・パスワード・ユーザー名を入れ、画面の案内に沿って進みます。届いた確認コードを入力すると、アカウントができます</li>
+    <li>料金プランを選ぶ画面が出たら、無料の「Free」のまま進みます</li>
+  </ol>
+
+  <h2 id="2fa">2. 2 段階認証を有効にする</h2>
+  <p>パスワードが漏れても他人がログインできないようにする設定です。ホームページの中身を守るため、必ず有効にしてください。</p>
+  <ol class="steps">
+    <li><span class="where">GitHub の画面の右上</span>ご自身のアイコンをクリックし、「Settings」を押します</li>
+    <li><span class="where">左のメニュー</span>「Password and authentication」を押します</li>
+    <li>「Enable two-factor authentication」を押し、画面の案内に沿って、スマホの認証アプリ（Google Authenticator など）で QR コードを読み取ります</li>
+    <li>表示される「recovery codes」（予備のコード）を「Download」で保存し、紙にも控えておきます。スマホをなくしたときに使います</li>
+  </ol>
+  <div class="box warn">
+    <p class="box-title">予備のコードは誰にも渡さない</p>
+    <p>予備のコードと認証アプリの 6 けたの数字は、STRAURA にも AI にも教えないでください。</p>
+  </div>
+
+  <h2 id="cloudflare-account">3. Cloudflare のアカウントを作る</h2>
+  <ol class="steps">
+    <li><span class="where">ブラウザで</span><a href="https://dash.cloudflare.com/sign-up">https://dash.cloudflare.com/sign-up</a> を開きます</li>
+    <li>メールアドレスとパスワードを入れて「Sign up」を押し、届いたメールの確認リンクを開きます</li>
+    <li>ドメインの追加やプランの選択をすすめる画面が出ても、ここでは進めなくてかまいません（独自ドメインは<a href="#domain">7.</a>で扱います）</li>
+  </ol>
+
+  <h2 id="repo">4. 非公開のリポジトリを作り、STRAURA を招待する</h2>
+  <p>リポジトリは、ホームページのファイルを入れておく場所です。最初からお客さまの持ち物として作ります。</p>
+  <h3>リポジトリを作る</h3>
+  <ol class="steps">
+    <li><span class="where">GitHub の画面の右上</span>「+」を押し、「New repository」を押します</li>
+    <li>「Repository name」に半角の英数字で名前を入れます（例：<code>homepage</code>）</li>
+    <li>公開範囲で「<strong>Private</strong>」を選びます。「Public」にしないでください</li>
+    <li>「Add a README file」に印を付けます（画面によっては「Add README」を「On」にします）</li>
+    <li>「Create repository」を押します</li>
+  </ol>
+  <h3>STRAURA を共同編集者に招待する</h3>
+  <ol class="steps">
+    <li><span class="where">作ったリポジトリの画面の上</span>「Settings」を押します</li>
+    <li><span class="where">左のメニュー</span>「Collaborators」を押します。パスワードや認証コードを求められたら、ご自身で入力します</li>
+    <li>「Add people」を押し、STRAURA からお知らせする GitHub のユーザー名を入れます</li>
+    <li>候補に出た名前を選び、「Add … to this repository」を押します</li>
+  </ol>
+  <p>共同編集者はファイルを書き換えられますが、リポジトリの削除や公開範囲の変更はできません。STRAURA は招待を受け、5. の接続が済んだあと、ホームページの中身をこのリポジトリに入れます。</p>
+
+  <h2 id="pages">5. Cloudflare Pages とつなぐ</h2>
+  <p>STRAURA が中身を入れる前に、公開のしくみをつないでおきます。こうしておくと、STRAURA が届ける変更の提案ごとに、確認用のページ（プレビュー）がお客さまの Cloudflare に自動でできます。</p>
+  <ol class="steps">
+    <li><span class="where">Cloudflare のダッシュボード（<a href="https://dash.cloudflare.com/">https://dash.cloudflare.com/</a>）の左のメニュー</span>「Workers &amp; Pages」を押します</li>
+    <li>「Create application」を押し、「Continue to Pages」（または「Pages」のタブ）を選びます</li>
+    <li>「Import an existing Git repository」を押し、「GitHub」を選びます</li>
+    <li>GitHub の画面に切り替わったら、「<strong>Only select repositories</strong>」を選んで、4. で作ったリポジトリだけを指定し、「Install &amp; Authorize」を押します（ほかのリポジトリを Cloudflare に見せないためです）</li>
+    <li>Cloudflare の画面に戻ったら、リポジトリを選んで「Begin setup」を押します</li>
+    <li>次の表のとおりに入れます</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">画面の欄</th><th scope="col">入れる値</th></tr></thead>
+      <tbody>
+        <tr><td>Project name</td><td>半角の英小文字とハイフン（例：<code>komorebi-music</code>）。仮の URL「○○.pages.dev」の ○○ になります</td></tr>
+        <tr><td>Production branch</td><td><code>main</code></td></tr>
+        <tr><td>Framework preset</td><td><code>None</code></td></tr>
+        <tr><td>Build command</td><td><code>npm run build</code></td></tr>
+        <tr><td>Build output directory</td><td><code>dist</code></td></tr>
+        <tr><td>Root directory</td><td>空のまま</td></tr>
+        <tr><td>Environment variables</td><td>何も入れない</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="steps" start="7">
+    <li>「Save and Deploy」を押します</li>
+    <li>この時点ではリポジトリにまだ中身が無いため、最初の組み立ては失敗（「Failed」）と表示されます。故障ではないので、そのままでかまいません。STRAURA に「つなぎました」とお知らせください</li>
+  </ol>
+
+  <h2 id="merge">6. プレビューで確認して、はじめて公開する</h2>
+  <p>STRAURA は中身を「Pull request」（変更の提案）の形で届けます。公開の前に確認用のページ（プレビュー）を見ていただき、修正（1 回）を反映したうえで、お客さまが承認して取り込みます。取り込んだ時点で公開されます。</p>
+  <ol class="steps">
+    <li><span class="where">リポジトリの画面の上</span>「Pull requests」を押し、STRAURA が作った行を開きます</li>
+    <li>下のほうに緑のチェックと「All checks have passed」が出ていることを確かめます（自動の検査が通った印です）</li>
+    <li>STRAURA からお知らせするプレビューの URL（「○○.pages.dev」で始まるアドレス）を開き、パソコンとスマホの両方で内容を確かめます。プレビューは検索には出ませんが、URL を知っていれば誰でも見られます</li>
+    <li>直してほしいところは、まとめて STRAURA に伝えます。STRAURA が直すと、同じ Pull request のプレビューが新しくなります</li>
+    <li>内容に問題がなければ、「Merge pull request」を押し、続けて「Confirm merge」を押します。これが公開の承認になります</li>
+    <li>2〜5 分ほどで Cloudflare が組み立てて公開します。「Workers &amp; Pages」→ このサイト で表示される「○○.pages.dev」の URL を開き、ホームページが見られることを確かめます</li>
+  </ol>
+  <div class="box note">
+    <p class="box-title">このあとは自動で公開されます</p>
+    <p>これ以降、GitHub の <code>main</code> に保存するたびに、Cloudflare が組み立て直して公開します。Cloudflare の画面を開く必要があるのは、戻したいとき（<a href="recover.html#rollback">壊れたとき</a>）と独自ドメインの設定のときだけです。</p>
+  </div>
+
+  <h2 id="domain">7. 独自ドメインをつなぐ（任意）</h2>
+  <p>「○○.pages.dev」のままでも公開できます。<code>example.jp</code> のような独自のドメインを使う場合は、ドメインの登録料（年 1,000〜3,000 円程度）がお客さまの負担で別にかかります。</p>
+  <ol class="steps">
+    <li><span class="where">Cloudflare の「Workers &amp; Pages」</span>このサイトを開き、「Custom domains」を押します</li>
+    <li>「Set up a custom domain」を押し、使うドメインを入れて、画面の案内に沿って進みます</li>
+    <li>DNS（ドメインの設定）の作業は、STRAURA が画面共有で一緒に行います</li>
+    <li>つながったら、<code>content.js</code> の <code>siteUrl</code> にそのドメインを書きます（例：<code>siteUrl: "https://example.jp/",</code>）。直し方は<a href="update.html#direct">AI なしで直す</a>と同じです</li>
+  </ol>
+
+  <h2 id="handover">8. 納品のときに STRAURA を外す</h2>
+  <p>納品が済んだら、STRAURA の書き込みの権限を外します。外すかどうかはお客さまが決められますが、外すことをおすすめします。</p>
+  <ol class="steps">
+    <li><span class="where">リポジトリの画面の上</span>「Settings」を押します</li>
+    <li><span class="where">左のメニュー</span>「Collaborators」を押します</li>
+    <li>STRAURA のユーザー名の行の「Remove」を押し、確認の画面でもう一度「Remove」を押します</li>
+  </ol>
+  <p>STRAURA は Cloudflare のアカウントには入りません。外したあと、STRAURA の手元に残った作業用の写しも消去します。</p>
+
+  <nav class="pager" aria-label="前後のページ">
+    <a href="index.html">目次へ戻る</a>
+    <a href="update.html">次：無料の AI で直す</a>
+  </nav>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>ボタンの名前と数字は 2026-12-10 時点の確認です。画面の表示が違うときは<a href="limits.html#buttons">ボタン名の一覧</a>をご覧ください。</p>
+  </div>
+</footer>
+</body>
+</html>

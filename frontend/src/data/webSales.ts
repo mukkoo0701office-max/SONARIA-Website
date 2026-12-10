@@ -99,9 +99,12 @@ const statusJa: CampaignStatusCopy = {
 // ── 販売ページ ──
 export type WebSalesCopy = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; lead: string; apply: string; pausedNote: string };
+  /** titleParts は見出しの改行できる切れ目（スマホで単語の途中で切れないように。つなげると title と同じ） */
+  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; apply: string; pausedNote: string };
   status: CampaignStatusCopy;
   includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
+  /** 公開後の更新のしかた（AI対応の中身）。AI が自動で直す・GitHub に直接書き込む、とは書かない（tests/webSales.test.mjs） */
+  update: { heading: string; lead: string; steps: readonly string[]; recovery: string; caution: readonly string[] };
   excludes: { heading: string; notIncludedHeading: string; notIncluded: readonly string[]; costsHeading: string; costs: readonly string[] };
   designs: { heading: string; lead: string; demo: string; apply: string; compare: string };
   flow: { heading: string; steps: readonly { title: string; body: string }[] };
@@ -116,13 +119,14 @@ export type WebSalesCopy = {
 
 const salesJa: WebSalesCopy = {
   meta: {
-    title: "ホームページ制作",
-    description: "STRAURA のホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。お支払いはクレジットカードのみ。先着のキャンペーン価格があります。",
+    title: "AI対応ホームページ制作パッケージ",
+    description: "STRAURA のホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直していけます。お支払いはクレジットカードのみ。先着のキャンペーン価格があります。",
   },
   hero: {
     eyebrow: "STRAURA ホームページ制作",
-    title: "ホームページ制作",
-    lead: "3つのデザインから選んで、制作と公開の支援まで。ご自身で更新できる形でお渡しします。",
+    title: "AI対応ホームページ制作パッケージ",
+    titleParts: ["AI対応", "ホームページ制作", "パッケージ"],
+    lead: "3つのデザインから選んで、制作と公開の支援まで。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直して育てていけるホームページです。",
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
@@ -138,6 +142,25 @@ const salesJa: WebSalesCopy = {
       { title: "アカウントの用意と公開の支援", body: "お客様自身の GitHub と Cloudflare のアカウント作成、独自ドメインの接続、公開まで、一緒に設定します。" },
       { title: "修正 1 回", body: "プレビューを見ていただき、修正点をまとめてお伝えいただいたものを 1 回反映します。" },
       { title: "アドバイス 1 回", body: "通話・ビデオ通話・対面のいずれかで 1 回。操作の説明や、更新のしかた、導入のご相談を含みます。" },
+      { title: "更新の手順書と AI への指示書", body: "公開後にご自身で直すための手順書と、ChatGPT・Claude に貼る指示書をお渡しします。表示が崩れたときに前の版へ戻す手順も入っています。" },
+    ],
+  },
+  update: {
+    heading: "公開後の更新のしかた",
+    lead: "無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する運用です。GitHub と Cloudflare の無料プランで公開・更新でき、月額のサーバー代は通常かかりません（独自ドメインの費用は別です）。",
+    // 手順はお渡しする手順書（web-kit/guide/update.html の「流れ」）と同じ順番にする
+    steps: [
+      "お渡しする指示書と、文章や料金をまとめたファイル（content.js）を、無料の ChatGPT や Claude に貼り付けて、変えたいところを伝えます。",
+      "変更したあとのファイルの全文を、AI に出してもらいます。",
+      "AI の答えを確かめます。頼んだところだけが変わっているかを見ます。",
+      "GitHub の画面で同じファイルを開き、全文を貼り替えて保存します。",
+      "保存すると自動の検査が走り、通れば数分ほどで公開中のホームページに反映されます。誤りが見つかったときは公開されず、前の表示のままです。",
+    ],
+    recovery: "表示が崩れたときは、前の版に戻せます。戻し方は手順書に入っています。",
+    caution: [
+      "AI がホームページを自動で書き換えるわけではありません。貼り替えて保存する操作は、ご自身で行います。",
+      "AI の有料プランや、AI が GitHub に直接書き込む機能は前提にしていません。無料プランには利用回数などの制限があり、内容が変わることもあります。",
+      "AI の答えが間違っていることもあります。保存したあとは、ホームページの表示を確かめてください。",
     ],
   },
   excludes: {
@@ -147,12 +170,13 @@ const salesJa: WebSalesCopy = {
       "月額の保守や、継続的な更新の代行",
       "予約・会員・ネットショップの決済など、独自のシステム開発",
       "2 回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
+      "AI が自動でサイトを書き換える仕組み（有料の機能を前提にしないため）",
     ],
     costsHeading: "お客様のご負担になる費用",
     costs: [
       "ドメインの取得・更新の費用",
       "サーバーなど有料サービスの料金（Cloudflare Pages の無料の範囲で足りない場合）",
-      "AI サービスの利用料（ご自身で AI を使って更新する場合）",
+      "AI の有料プランの利用料（有料プランを使う場合）",
       "フォームや予約サービスなどの有料プラン",
     ],
   },
@@ -202,6 +226,10 @@ const salesJa: WebSalesCopy = {
     items: [
       { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
       { q: "公開したあと、自分で更新できますか。", a: "文章・料金・写真を 1 つのファイルで直せる作りにして、更新の手順書をお渡しします。AI に頼んで更新する方法もご説明します。" },
+      { q: "無料の AI で足りますか。", a: "文章・料金・お知らせの書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。写真の差し替えは、写真をご自身で GitHub に入れてから、AI にファイル名を伝えます。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
+      { q: "AI の有料プランは必要ですか。", a: "前提にしていません。有料プランを使うかどうかは、お客様がお決めください。使う場合の利用料はお客様のご負担です。" },
+      { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "アカウントの作成から一緒に行います。更新で使うのは、GitHub の画面でファイルを開いて貼り替え、保存する操作です。ホームページのデータはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
+      { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額のお支払いはありません。GitHub と Cloudflare の無料プランで公開・更新でき、サーバー代は通常かかりません。独自ドメインの更新費用は別にかかります。" },
       { q: "修正は何回までできますか。", a: "標準の範囲は 1 回です。修正点をまとめてお伝えください。2 回目以降はお見積もりになります。" },
       { q: "キャンセルはできますか。", a: cancellationJa },
       { q: "支払い方法は何がありますか。", a: `クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから ${webHoldDays} 日以内です。` },
@@ -242,13 +270,14 @@ export type WebSalesEnNotice = {
 
 const salesEn: WebSalesEnNotice = {
   meta: {
-    title: "Website production (Japanese only)",
+    title: "AI-ready website package (Japanese only)",
     description: "STRAURA builds websites from three designs and helps you publish them. Applications are accepted in Japanese only.",
   },
-  title: "Website production",
+  title: "AI-ready website package",
   lead: "We build your website from one of three designs and help you publish it and start using it.",
   body: [
     "Applications, the initial consultation and support are available in Japanese only.",
+    "After launch, you can update the site yourself: the free version of ChatGPT or Claude drafts the change, and you apply it on the GitHub website.",
     "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
   ],
   japanese: "Open the Japanese page",
@@ -380,7 +409,7 @@ const applyJa: WebApplyCopy = {
     priceHeading: "適用される価格",
     price: (l, p) => `${l} ${p}（税込み）`,
     includesHeading: "含まれる範囲",
-    includes: ["3つのデザインのどれかをもとにした制作", "アカウントの用意と公開の支援", "修正 1 回", "通話・ビデオ通話・対面のいずれかでアドバイス 1 回"],
+    includes: ["3つのデザインのどれかをもとにした制作", "アカウントの用意と公開の支援", "修正 1 回", "通話・ビデオ通話・対面のいずれかでアドバイス 1 回", "更新の手順書と AI への指示書"],
     excludesHeading: "含まれないもの",
     excludes: ["ドメイン・サーバー・外部の AI・有料サービスの契約料金", "月額の保守・継続的な更新・独自のシステム開発", "2 回目以降の修正"],
     cancellationHeading: "キャンセルの扱い",

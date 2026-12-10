@@ -1,0 +1,33 @@
+# ホームページの検査と組み立て。
+# content.js や写真を変えて GitHub に送ったとき（push）と、Pull Request のときに動く。
+# 公開（デプロイ）はしない。公開は Cloudflare Pages が GitHub とつないで自分で行う。
+# 秘密情報（トークン・API キー）は一切使わない。
+name: 検査
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: content.js の検査と組み立て
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      # 書き方の誤り・秘密情報・見出しの順番・リンク切れを調べる。
+      # 誤りがあると、ここが赤くなり、結果の画面に「何行目をどう直すか」が出る
+      - name: 検査（npm run check）
+        run: npm run check
+
+      # 実際に組み立てられるかを確かめる（Cloudflare Pages と同じコマンド）
+      - name: 組み立て（npm run build）
+        run: npm run build

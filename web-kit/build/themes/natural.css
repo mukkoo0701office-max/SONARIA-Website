@@ -1,0 +1,17 @@
+/* Natural の配色・書体（制作側向け）。お客さまの色の変更は、このファイルではなく content.js の design.accentColor で行う */
+:root {
+  --bg: #FFFAF0; --surface: #FFFFFF; --surface-alt: #FDF0D9;
+  --text: #3B2F22; --muted: #6A5A48; --line: #F1E3C8; --line-strong: #D9C29A;
+  --accent: #A0611A; --accent-strong: #85500F; --on-accent: #FFFFFF; --link: #85500F; --focus: #A0611A;
+  --sun: #F6C445; /* 日だまりの黄色（装飾用。文字には使わない） */
+  --hover: rgba(160, 97, 26, .07);
+  --input-bg: #FFFFFF; --input-border: #A58E6C; --error: #B42318; --error-bg: #FDECEA;
+  --header-bg: rgba(255, 250, 240, .9); --footer-bg: #4A3A28; --footer-text: #FFF6E6;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Kosugi Maru", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --display-weight: 700; --display-spacing: .02em; --radius: 22px; --radius-btn: 999px; --radius-input: 14px; --shadow: 0 1px 0 #F1E3C8, 0 10px 24px rgba(133, 80, 15, .07);
+  --max: 1120px; --section-space: 88px;
+  --nav-spacing: .02em; --brand-spacing: .02em; --btn-spacing: .02em;
+  --cover-a: #F9DE8F; --cover-a-text: #3B2F22; --cover-b: #F6D2B8; --cover-b-text: #3B2F22;
+  --cover-c: #FDF0D9; --cover-c-text: #3B2F22; --cover-d: #A0611A; --cover-d-text: #FFFFFF;
+}

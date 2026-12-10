@@ -1,0 +1,36 @@
+/*
+ * 汎用の部品（よくある質問・お知らせ・写真ギャラリー・スタッフなど）の並べ方。
+ * 色・書体・角丸は足さない。すべて theme.css の変数（--line・--radius など）を使う。
+ * 3 テンプレートの共通スタイル（base.css）と配色（theme.css）は STRAURA の templates/ からそのまま複製している。
+ */
+.kit-stack { display: grid; gap: 16px; }
+.kit-narrow { max-width: 40em; }
+.kit-prose { max-width: 40em; }
+.kit-map { margin: 0; }
+.kit-cta-action { margin: 20px 0 0; }
+.kit-price-note { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+
+/* よくある質問 */
+.kit-faq { border-top: 1px solid var(--line); max-width: 48em; }
+.kit-faq-item { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.kit-faq-item summary { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; color: var(--text); }
+.kit-faq-a { padding: 4px 0 16px; }
+
+/* お知らせ */
+.kit-news { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 48em; }
+.kit-news-item { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 760px) { .kit-news-item { grid-template-columns: 11em 1fr; gap: 24px; align-items: baseline; } }
+.kit-news-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kit-news-title { font-size: 17px; }
+.kit-news-body { margin-top: 6px; color: var(--muted); font-size: 15px; }
+
+/* 写真ギャラリー */
+.kit-gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 760px) { .kit-gallery { grid-template-columns: repeat(3, 1fr); } }
+.kit-figure { margin: 0; display: grid; gap: 6px; }
+.kit-figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.layout-modern .kit-figure img { filter: grayscale(1) contrast(1.08); }
+
+/* スタッフ */
+.kit-staff-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px; }
+.layout-modern .kit-staff-photo { filter: grayscale(1) contrast(1.08); }

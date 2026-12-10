@@ -19,6 +19,7 @@
 | 8 | [08-time-and-margin.md](./08-time-and-margin.md) | 制作時間と利益の概算 |
 | 9 | [09-roadmap.md](./09-roadmap.md) | 優先順位つきの開発ロードマップ |
 | 10 | [10-ui-structure.md](./10-ui-structure.md) | 販売ページと申込フォームの画面構成 |
+| 11 | [11-free-plan-research.md](./11-free-plan-research.md) | 無料プラン（ChatGPT・Claude・GitHub・Cloudflare）で回る範囲の調査 |
 
 ## 実装済みと未実装（2026-12-10 時点の main）
 
