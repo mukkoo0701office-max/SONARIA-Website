@@ -64,10 +64,8 @@
       aiItems: [
         { icon: "palette", title: "配色・レイアウト", body: "ブランドの色や、見せたい順番に合わせて整えます。" },
         { icon: "text", title: "文章・写真", body: "お手持ちの写真と文章に差し替え、読みやすく編集します。" },
-        { icon: "form", title: "予約・問い合わせフォーム", body: "受け付けたい内容に合わせて、項目と流れを設計します。" },
-        { icon: "search", title: "検索・ウィジェット", body: "商品の検索やカレンダーなど、使いやすさまで調整します。" },
       ],
-      aiNote: "※カスタマイズの内容によって、制作費用と納期は異なります。対応できる範囲は、ご相談のときに具体的にお伝えします。",
+      aiNote: "※標準の範囲は決まった料金です。予約フォームや検索などの独自の機能は、標準の範囲を超えるため、内容をうかがって別にお見積もりします。",
     },
     en: {
       menu: "Menu", close: "Close", skip: "Skip to content",
@@ -112,10 +110,8 @@
       aiItems: [
         { icon: "palette", title: "Colours and layout", body: "Matched to your brand and the order you want things seen." },
         { icon: "text", title: "Text and photos", body: "Your own photos and words, edited for easy reading." },
-        { icon: "form", title: "Booking and contact forms", body: "Fields and steps designed around what you need to receive." },
-        { icon: "search", title: "Search and widgets", body: "Product search, calendars and more, tuned for ease of use." },
       ],
-      aiNote: "Cost and timing depend on the customisation. We will tell you clearly what is possible when we discuss your project.",
+      aiNote: "The standard service has a fixed price. Custom features such as booking forms or search go beyond it and are quoted separately after we hear what you need.",
     },
   };
   var lang = C.lang === "en" ? "en" : "ja";

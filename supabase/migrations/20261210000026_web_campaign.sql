@@ -84,7 +84,7 @@ create policy "web_campaign_events_admin_read" on public.web_campaign_events for
 revoke all on public.web_campaigns, public.web_campaign_tiers, public.web_campaign_slots, public.web_campaign_events from public, anon, authenticated;
 grant select on public.web_campaigns, public.web_campaign_tiers, public.web_campaign_slots, public.web_campaign_events to authenticated;
 
--- 初期データ [確定 2026-12-10 運営者の決定]。frontend/src/data/webSales.ts の webPriceTable と同じ値（tests/webSales.test.mjs で確認）
+-- 初期データ [確定 2026-12-10 運営者の決定]。仮受付の日数は frontend/src/data/webSales.ts の webHoldDays と同じ値（tests/webSales.test.mjs で確認）。価格・定員は画面に写さず、web_campaign_status() から読む
 -- 受付は停止中で始める（Stripe の本番化・利用規約の公開のあと、運営者が管理画面で「受付を始める」を押す）
 insert into public.web_campaigns (id, status, hold_days) values ('start-2026', 'paused', 7);
 insert into public.web_campaign_tiers (id, campaign, sort, label_ja, label_en, price_jpy, capacity) values
