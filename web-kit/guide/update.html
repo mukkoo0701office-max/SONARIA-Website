@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>無料の AI で直す｜STRAURA ホームページ制作 ご利用ガイド</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html">目次</a></li>
+        <li><a href="setup.html">最初の設定</a></li>
+        <li><a href="update.html" aria-current="page">無料の AI で直す</a></li>
+        <li><a href="prompts.html">プロンプト集</a></li>
+        <li><a href="recover.html">壊れたとき</a></li>
+        <li><a href="limits.html">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>無料の AI で直す</h1>
+  <p class="lead">無料の ChatGPT か Claude に <code>content.js</code> の変更案を作ってもらい、ご自身が GitHub の画面で反映します。1 回の更新は 10 分ほどです。</p>
+
+  <div class="box note">
+    <p class="box-title">流れ</p>
+    <ol>
+      <li>AI に「決まり」と <code>content.js</code> と「直したい内容」を貼る</li>
+      <li>AI から「変更後の全文」をもらい、中身を確かめる</li>
+      <li>GitHub で <code>content.js</code> を全文置き換えて保存する</li>
+      <li>検査の結果（緑か赤か）を見る</li>
+      <li>数分後に公開中のホームページを確かめる</li>
+    </ol>
+  </div>
+
+  <h2 id="ai">1. AI に貼る</h2>
+  <ol class="steps">
+    <li><span class="where">ブラウザで</span>ChatGPT（<a href="https://chatgpt.com/">https://chatgpt.com/</a>）か Claude（<a href="https://claude.ai/">https://claude.ai/</a>）を開き、ログインして新しいチャットを始めます。無料プランで使えます</li>
+    <li><span class="where">別のタブで GitHub のリポジトリを開き、ファイルの一覧から</span>「AI_INSTRUCTIONS.md」を押します。ファイルの右上にある「Copy raw file」（四角が 2 つ重なったマーク）を押すと、全文がコピーされます。AI の入力欄に貼り付けます</li>
+    <li>同じように、ファイルの一覧から「content.js」を開いて「Copy raw file」を押し、AI の入力欄の続きに貼り付けます</li>
+    <li>そのあとに「直したい内容」を書きます。書き方は<a href="prompts.html">プロンプト集</a>からコピーして、［　］の中を書き換えると確実です</li>
+    <li>送信します</li>
+  </ol>
+  <p>入力欄は、上から次の順番になります。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>AI に送る文の並び（見本）</span></div>
+    <pre>（AI_INSTRUCTIONS.md の全文）
+
+（content.js の全文）
+
+【直したい内容】
+営業時間を、火曜〜土曜の 10:00〜19:00 にしてください。</pre>
+  </div>
+  <div class="box note">
+    <p class="box-title">ファイルは添付せず、本文に貼る</p>
+    <ul>
+      <li>無料プランはファイルの添付に回数の制限があるため、本文に貼る方法をおすすめします（<a href="limits.html#numbers">上限の一覧</a>）</li>
+      <li>ファイルをダウンロードして開く必要はありません。<code>.md</code> のファイルは、パソコンによっては別のアプリが開いてしまいます。GitHub の画面の「Copy raw file」でコピーしてください</li>
+      <li>同じチャットで続けて 2 回目を頼むときも、直したあとの <code>content.js</code> を貼り直してください。AI が古い内容をもとに答えるのを防げます</li>
+    </ul>
+  </div>
+
+  <h2 id="check-answer">2. AI の答えを確かめる</h2>
+  <p>AI は「変更点」「確認してほしいこと」「変更後の content.js の全文」の順に答えます。貼り付ける前に、次を確かめてください。</p>
+  <ul>
+    <li>「変更点」が、頼んだ内容と合っているか。頼んでいない変更が混ざっていないか</li>
+    <li>料金・日付・営業時間・電話番号が、正しい値になっているか</li>
+    <li>全文の最初が <code>/*</code>、最後が <code>};</code> で終わっているか。「…」「省略」「以下同じ」が入っていないか</li>
+  </ul>
+  <div class="box warn">
+    <p class="box-title">次のものが入っていたら、貼らないでください</p>
+    <ul>
+      <li><code>&lt;script</code> で始まる文字や、見覚えのないコード</li>
+      <li>ご自身が伝えていない URL（<code>https://</code> で始まる文字）</li>
+      <li>頼んでいないのに <code>forms</code>（お問い合わせの送信先）が変わっている</li>
+      <li>実際にはない実績・お客様の声・「No.1」などの言葉</li>
+    </ul>
+    <p>そのときは AI に「頼んでいない変更を元に戻して、全文を出し直して」と伝えるか、新しいチャットでやり直します。</p>
+  </div>
+  <p>答えが途中で切れているときは、貼らずに「省略せずに、content.js の全文をもう一度出して」と頼みます（<a href="prompts.html#cut">プロンプト集</a>）。</p>
+
+  <h2 id="paste">3. GitHub で全文を置き換えて保存する</h2>
+  <ol class="steps">
+    <li><span class="where">AI の画面</span>全文の枠の右上にある「コピー」（Copy）を押します。枠の中身だけがコピーされます</li>
+    <li><span class="where">GitHub のリポジトリ</span>「content.js」を開き、右上の鉛筆のマーク（「Edit this file」）を押します</li>
+    <li>編集欄を一度クリックして、全部を選びます。パソコンは Windows なら Ctrl + A、Mac なら ⌘ + A。iPhone・iPad は編集欄を長押しして「すべてを選択」</li>
+    <li>そのまま貼り付けます（Ctrl + V、⌘ + V、長押しして「ペースト」）。元の文章は全部消えて、AI の答えに置き換わります</li>
+    <li>上の「Preview」を押すと、変わった行に色が付きます。頼んだところだけが変わっているか確かめます</li>
+    <li>右上の緑のボタン「Commit changes...」を押します</li>
+    <li>「Commit message」に、何を変えたかを短く書きます（例：<code>営業時間を変更</code>）。「Commit directly to the main branch」が選ばれたままにします</li>
+    <li>「Commit changes」を押します。これで保存されます</li>
+  </ol>
+  <div class="box note">
+    <p class="box-title">貼るのは枠の中身だけ</p>
+    <ul>
+      <li>AI の答えの「変更点」や「以下が全文です」などの説明の文、枠の前後に付く <code>```</code> の行は貼りません。貼ると検査が止まります</li>
+      <li>「コピー」のボタンが無く、手で選ぶときは、<code>/*</code>（説明が無ければ <code>export default {</code>）から最後の <code>};</code> までを選びます</li>
+      <li>変わった部分だけを探して貼り直すと、カンマや括弧の位置がずれて壊れやすくなります。いつも全文で置き換えてください</li>
+    </ul>
+  </div>
+
+  <h2 id="actions">4. 検査の結果を見る</h2>
+  <ol class="steps">
+    <li><span class="where">リポジトリの画面の上</span>「Actions」を押します</li>
+    <li>いちばん上の行が、いま保存した内容です（3. で書いた Commit message が表示されます）。行の左のマークを見ます</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">マーク</th><th scope="col">意味</th><th scope="col">すること</th></tr></thead>
+      <tbody>
+        <tr><td>黄色の丸（回っている）</td><td>検査の途中</td><td>1 分ほど待つ</td></tr>
+        <tr><td class="ok">緑のチェック</td><td>合格。公開に進みます</td><td>5. へ</td></tr>
+        <tr><td class="ng">赤い ×</td><td>書き方に誤りがあり、公開を止めました。公開中のホームページは前のままです</td><td><a href="recover.html#red">壊れたとき：検査が赤い</a>へ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>「content.js」のファイルの画面でも、最後の保存の横に同じマーク（緑のチェックか赤い ×）が出ます。</p>
+
+  <h2 id="confirm">5. 数分後にホームページを確かめる</h2>
+  <ol class="steps">
+    <li>保存から 2〜5 分ほど待ちます。Cloudflare が組み立て直して公開します</li>
+    <li>公開中のホームページを開き、直したところを確かめます。変わっていないときは、ページを再読み込みします（スマホは画面を下に引っぱる。パソコンは Shift を押しながら再読み込み）</li>
+    <li>スマホでも見て、文字があふれていないか確かめます</li>
+  </ol>
+  <p>表示がおかしいときは、<a href="recover.html#rollback">Cloudflare で前の表示に戻す</a>方法があります。</p>
+
+  <h2 id="photo">写真を入れる・差し替える</h2>
+  <p>AI は写真のファイルを GitHub に入れられません。写真はご自身で入れてから、AI にファイル名を伝えます。</p>
+  <ol class="steps">
+    <li>写真のファイル名を、半角の英小文字・数字・ハイフンにしておきます（例：<code>shop-front.jpg</code>）。日本語や空白は使わないでください</li>
+    <li>大きさは横 1600 ピクセル・500KB 以下が目安です。スマホで撮ったままの写真は大きいので、縮めてから入れると表示が速くなります</li>
+    <li><span class="where">GitHub のリポジトリ</span>「images」フォルダを開きます</li>
+    <li>右上の「Add file」を押し、「Upload files」を押します</li>
+    <li>写真を画面にドラッグするか、「choose your files」から選びます</li>
+    <li>下の「Commit changes」を押します</li>
+    <li>AI に「写真を images/shop-front.jpg に差し替えて。写っているのは○○」と頼みます（<a href="prompts.html#photo">プロンプト集</a>）。写っているものの説明（alt）は必ず書きます</li>
+  </ol>
+  <p>写真を入れただけでは、ホームページには出ません。<code>content.js</code> にファイル名を書いて、はじめて表示されます。</p>
+
+  <h2 id="direct">AI なしで直す</h2>
+  <p>更新は、AI の答えの全文で置き換える方法を基本にしてください。そのうえで、数字を 1 つ変えるだけなら、AI を使わずに直接直すこともできます。手順は 3. と同じで、全文を貼る代わりに、変えたい文字だけを書き換えます。</p>
+  <div class="box warn">
+    <p class="box-title">説明の欄にある「例」を直さない</p>
+    <p><code>content.js</code> の先頭の <code>/*</code> から <code>*/</code> までの欄と、<code>//</code> から行の終わりまでは説明のメモで、書き方の例（<code>date: "2027-01-10"</code> など）が入っています。検索するとこの例に当たることがあります。直すのは、メモの外にある行だけです。</p>
+  </div>
+  <ul>
+    <li><code>" "</code> の中の文字だけを書き換えます。<code>"</code>・<code>,</code>・<code>:</code>・括弧は消さないでください</li>
+    <li>記号は半角で打ちます。日本語入力をオフにすると確実です</li>
+    <li>保存したら、4. の検査の結果を見ます</li>
+  </ul>
+
+  <h3>例 1：営業時間を変える</h3>
+  <p>「content.js」の中の <code>hours:</code> を探します（パソコンは Ctrl + F・⌘ + F で探せます）。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>直す前</span></div>
+    <pre>    hours: [
+      { day: "火〜金", time: "14:00〜20:00" },
+      { day: "土", time: "10:00〜17:00" },
+    ],
+    hoursNote: "日曜・月曜・祝日はお休みです。",</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-bar"><span>直した後（火〜土 10:00〜19:00 にする）</span></div>
+    <pre>    hours: [
+      { day: "火〜土", time: "10:00〜19:00" },
+    ],
+    hoursNote: "日曜・月曜・祝日はお休みです。",</pre>
+  </div>
+  <p>行を減らすときは、<code>{</code> から <code>},</code> までの 1 行をまるごと消します。お休みの曜日が変わったら、<code>hoursNote</code> も直します。</p>
+
+  <h3>例 2：料金を変える</h3>
+  <p><code>price:</code> を探します。料金は数字だけを書きます。カンマ・「円」・<code>" "</code> は付けません（ホームページには「7,500円」のように自動で表示されます）。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>直す前 → 直した後</span></div>
+    <pre>{ name: "こどもピアノ", note: "3歳〜小学生・30分×月3回", price: 7000 },
+↓
+{ name: "こどもピアノ", note: "3歳〜小学生・30分×月3回", price: 7500 },</pre>
+  </div>
+  <p>数字で表せない料金は、<code>price</code> の代わりに <code>priceText: "お見積もり"</code> と書きます。<code>labels: { name: "コース", price: "月謝（税込）" }</code> の行の <code>price</code> は表の見出しの文字なので、数字にしないでください。</p>
+
+  <h3>例 3：お知らせを足す</h3>
+  <p><code>type: "news"</code> を探し、その下の <code>items: [</code> のすぐ次の行に 1 行足します。新しいお知らせがいちばん上に表示されます。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>足す 1 行（日付は 年-月-日 を半角で）</span></div>
+    <pre>            { date: "2027-02-01", title: "2月の休講日", body: "2月11日（祝）はお休みします。" },</pre>
+  </div>
+  <p>行の最後の <code>,</code> を忘れないでください。<code>body</code> がいらないときは <code>body: ""</code> にします。</p>
+
+  <nav class="pager" aria-label="前後のページ">
+    <a href="setup.html">前：最初の設定</a>
+    <a href="prompts.html">次：プロンプト集</a>
+  </nav>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>ボタンの名前と数字は 2026-12-10 時点の確認です。画面の表示が違うときは<a href="limits.html#buttons">ボタン名の一覧</a>をご覧ください。</p>
+  </div>
+</footer>
+</body>
+</html>

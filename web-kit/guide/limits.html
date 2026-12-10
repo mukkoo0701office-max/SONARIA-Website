@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>できること・できないこと｜STRAURA ホームページ制作 ご利用ガイド</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html">目次</a></li>
+        <li><a href="setup.html">最初の設定</a></li>
+        <li><a href="update.html">無料の AI で直す</a></li>
+        <li><a href="prompts.html">プロンプト集</a></li>
+        <li><a href="recover.html">壊れたとき</a></li>
+        <li><a href="limits.html" aria-current="page">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>できること・できないこと</h1>
+  <p class="lead">このガイドの手順が、どの無料プランのどの範囲で成り立っているかをまとめました。数字とボタンの名前は各社の都合で変わることがあるため、このページに確認日つきで集めています。ほかのページの手順と食い違うときは、このページと実際の画面を優先してください。</p>
+
+  <h2 id="can">ご自身でできること</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">内容</th><th scope="col">方法</th></tr></thead>
+      <tbody>
+        <tr><td>文章・料金・営業時間・お知らせ・よくある質問の変更</td><td><code>content.js</code> を直す（AI に頼むか、直接直す）</td></tr>
+        <tr><td>写真の追加・差し替え</td><td>images フォルダに入れて、<code>content.js</code> にファイル名を書く</td></tr>
+        <tr><td>部品（紹介・料金表・ギャラリーなど 14 種類）の追加・並び替え</td><td><code>content.js</code> の <code>sections</code></td></tr>
+        <tr><td>ページの追加・入れ替え（5 ページまで）</td><td><code>content.js</code> の <code>pages</code></td></tr>
+        <tr><td>ボタンとリンクの色を 1 色だけ変える</td><td><code>content.js</code> の <code>accentColor</code>（濃い色だけ）</td></tr>
+        <tr><td>デザインを 3 種類（classic・modern・natural）から選び直す</td><td><code>content.js</code> の <code>template</code></td></tr>
+        <tr><td>前の表示・前の内容に戻す</td><td><a href="recover.html">壊れたとき</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="cannot">この作りではできないこと</h2>
+  <ul>
+    <li>6 ページ目以降のページ（STRAURA の追加の見積もり）</li>
+    <li>予約システム・会員のログイン・ネットショップの決済・ブログの仕組み</li>
+    <li>14 種類以外の部品や、デザインそのものの作り替え</li>
+    <li>3 種類のデザインの用意した配色以外の色づかい（1 色の差し替えを除く）</li>
+  </ul>
+  <p>必要になったときは、STRAURA にご相談ください。</p>
+
+  <h2 id="ai">AI について</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">内容</th><th scope="col">無料プランで</th><th scope="col">説明</th></tr></thead>
+      <tbody>
+        <tr><td>AI に変更案（<code>content.js</code> の全文）を作ってもらう</td><td class="ok">できる</td><td>ChatGPT・Claude とも、本文に貼る方法で使えます</td></tr>
+        <tr><td>AI が GitHub に直接書き込んで保存する</td><td class="ng">前提にしない</td><td>STRAURA が 2026-12-10 に確かめた範囲では、ChatGPT・Claude の GitHub 連携は読み取りだけです。このガイドは、保存をご自身が GitHub の画面で行う前提で書いています</td></tr>
+        <tr><td>Claude Code で更新する</td><td class="ng">できない</td><td>Claude Code は有料プランだけの機能です。このガイドは使わない前提で書いています</td></tr>
+        <tr><td>AI が写真のファイルを入れる</td><td class="ng">できない</td><td>写真はご自身で images フォルダに入れます</td></tr>
+        <tr><td>AI の答えが正しいかの保証</td><td class="ng">ない</td><td>AI は事実を間違えることがあります。料金・日付・営業時間は、貼る前にご自身で確かめてください。書き方の誤りは検査が止めます</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="cost">費用について</h2>
+  <ul>
+    <li>GitHub・Cloudflare Pages・ChatGPT・Claude は、このガイドの使い方なら無料プランの範囲に収まる想定です。ただし、各社の無料の範囲は変わることがあります</li>
+    <li>独自ドメインを使う場合、ドメインの登録料（年 1,000〜3,000 円程度）が別にかかります</li>
+    <li>お問い合わせフォームにフォームサービス（Formspree など）を使う場合、無料プランには受け付けの件数の上限があります</li>
+  </ul>
+
+  <h2 id="numbers">上限の一覧</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col">上限（無料プラン）</th><th scope="col">確認日</th><th scope="col">出典</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT Free のファイル添付</td><td>1 日 3 ファイルとの記載（ページの取得日が不明のため要再確認）。このガイドは本文に貼る方法なので影響しません</td><td class="nowrap">2026-12-10</td><td><a href="https://help.openai.com/en/articles/8555545-file-uploads-faq">OpenAI ヘルプ</a></td></tr>
+        <tr><td>ChatGPT Free のプロジェクト</td><td>1 プロジェクト 5 ファイル</td><td class="nowrap">2026-12-10</td><td><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">OpenAI ヘルプ</a></td></tr>
+        <tr><td>Claude Free の利用量</td><td>5 時間ごとに回復する上限と、週の上限あり</td><td class="nowrap">2026-12-10</td><td><a href="https://support.claude.com/en/articles/8602283">Claude ヘルプ</a>・<a href="https://claude.com/pricing">料金ページ</a></td></tr>
+        <tr><td>Claude Free のプロジェクト</td><td>使える（数の上限は要検証）。このガイドはプロジェクトを使わなくても進められます</td><td class="nowrap">2026-12-10</td><td><a href="https://claude.com/pricing">料金ページ</a></td></tr>
+        <tr><td>GitHub Free の非公開リポジトリ・共同編集者</td><td>人数の制限なし</td><td class="nowrap">2026-12-10</td><td><a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository">GitHub Docs</a></td></tr>
+        <tr><td>GitHub Actions（非公開リポジトリ）</td><td>月およそ 2,000 分（この検査は 1 回 1 分ほど）</td><td class="nowrap">2026-12-10</td><td><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Docs</a></td></tr>
+        <tr><td>GitHub の画面からの写真のアップロード</td><td>1 ファイル 25MiB、一度に 100 ファイルまで</td><td class="nowrap">2026-12-10</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub Docs</a></td></tr>
+        <tr><td>Cloudflare Pages の組み立て</td><td>月 500 回、同時に 1 つ、1 回 20 分まで（このホームページは数秒）</td><td class="nowrap">2026-12-10</td><td><a href="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Docs</a></td></tr>
+        <tr><td>Cloudflare Pages のファイル数</td><td>1 サイト 20,000 ファイル</td><td class="nowrap">2026-12-10</td><td><a href="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Docs</a></td></tr>
+        <tr><td>Formspree Free</td><td>月 50 件（商用利用の条件は未確認）</td><td class="nowrap">2026-12-10</td><td><a href="https://formspree.io/plans">Formspree</a></td></tr>
+        <tr><td>このホームページの作り</td><td>5 ページ、1 ページに部品 15 個、写真は 1 枚 2MB 以下を推奨</td><td class="nowrap">2026-12-10</td><td>検査のしくみ（<code>build</code>）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="buttons">ボタンの名前の一覧</h2>
+  <p>GitHub と Cloudflare の画面は英語です。名前が変わっていたら、似た意味のボタンを探すか、STRAURA にご相談ください。「調査済み」は STRAURA が 2026-12-10 の調査で各社の資料と照らした名前、「画面で要確認」は資料での裏付けがまだの名前です。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">場面</th><th scope="col">押すボタン（順番）</th><th scope="col">確認</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub：2 段階認証</td><td>アイコン →「Settings」→「Password and authentication」→「Enable two-factor authentication」</td><td>画面で要確認</td></tr>
+        <tr><td>GitHub：リポジトリを作る</td><td>「+」→「New repository」→「Private」→「Add a README file」→「Create repository」</td><td>調査済み（「Add a README file」）／ほかは画面で要確認</td></tr>
+        <tr><td>GitHub：共同編集者の招待</td><td>「Settings」→「Collaborators」→「Add people」</td><td>調査済み</td></tr>
+        <tr><td>GitHub：共同編集者を外す</td><td>「Settings」→「Collaborators」→「Remove」</td><td>調査済み</td></tr>
+        <tr><td>GitHub：Pull request を取り込む</td><td>「Pull requests」→「Merge pull request」→「Confirm merge」</td><td>画面で要確認</td></tr>
+        <tr><td>GitHub：ファイルを直して保存</td><td>鉛筆のマーク（「Edit this file」）→「Preview」→「Commit changes...」→「Commit changes」</td><td>調査済み</td></tr>
+        <tr><td>GitHub：ファイルの全文をコピー</td><td>「Copy raw file」</td><td>画面で要確認</td></tr>
+        <tr><td>GitHub：写真を入れる</td><td>「Add file」→「Upload files」→「Commit changes」</td><td>調査済み</td></tr>
+        <tr><td>GitHub：前の版を開く</td><td>「History」→「&lt;&gt;」（「Browse repository at this point」）</td><td>画面で要確認</td></tr>
+        <tr><td>GitHub：検査の結果</td><td>「Actions」→ 行 →「content.js の検査と組み立て」</td><td>このリポジトリの設定どおり</td></tr>
+        <tr><td>Cloudflare：Pages とつなぐ</td><td>「Workers &amp; Pages」→「Create application」→「Continue to Pages」→「Import an existing Git repository」→「Only select repositories」→「Begin setup」→「Save and Deploy」</td><td>調査済み（「Install &amp; Authorize」は画面で要確認）</td></tr>
+        <tr><td>Cloudflare：独自ドメイン</td><td>「Custom domains」→「Set up a custom domain」</td><td>調査済み</td></tr>
+        <tr><td>Cloudflare：前の表示に戻す</td><td>「Deployments」→「…」→「Rollback to this deployment」</td><td>調査済み（確認の画面のボタン名は画面で要確認）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="notes">知っておいてほしいこと</h2>
+  <ul>
+    <li><strong>保存のたびに公開されます。</strong>検査に通った内容は、数分で公開中のホームページに出ます。下書きの状態で置いておくことはできません</li>
+    <li><strong>戻すのは手作業です。</strong>表示は Cloudflare の「Rollback to this deployment」ですぐ戻せますが、GitHub の中身は前の版の全文で上書きし直す必要があります（<a href="recover.html#history">手順</a>）</li>
+    <li><strong>リポジトリは非公開でも、ホームページは誰でも見られます。</strong><code>content.js</code> に、細かい住所・個人の電話番号・パスワードを書かないでください</li>
+    <li><strong>プレビューの URL は、知っていれば誰でも見られます。</strong>検索結果には出ませんが、閲覧の制限ではありません</li>
+    <li><strong>GitHub のスマホアプリでの編集は確かめていません。</strong>スマホで直すときは、ブラウザで github.com を開いてください</li>
+    <li><strong>フォームの送信先がメールアプリ（mailto）の場合</strong>、見た人の端末にメールアプリがないと送れません。届いたかどうかは送った人にしか分かりません</li>
+  </ul>
+
+  <nav class="pager" aria-label="前後のページ">
+    <a href="recover.html">前：壊れたとき</a>
+    <a href="index.html">目次へ戻る</a>
+  </nav>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>このページは 2026-12-10 時点の確認です。STRAURA が年 2 回と各社の改定のときに見直します。</p>
+  </div>
+</footer>
+</body>
+</html>

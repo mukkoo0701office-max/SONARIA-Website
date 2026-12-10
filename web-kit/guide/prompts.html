@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>プロンプト集｜STRAURA ホームページ制作 ご利用ガイド</title>
+<link rel="stylesheet" href="guide.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html">目次</a></li>
+        <li><a href="setup.html">最初の設定</a></li>
+        <li><a href="update.html">無料の AI で直す</a></li>
+        <li><a href="prompts.html" aria-current="page">プロンプト集</a></li>
+        <li><a href="recover.html">壊れたとき</a></li>
+        <li><a href="limits.html">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>プロンプト集</h1>
+  <p class="lead">AI に頼むときに、そのまま使える文です。「コピー」を押してから、［　］の中をご自身の内容に書き換えてください。</p>
+
+  <div class="box note">
+    <p class="box-title">使い方</p>
+    <ol>
+      <li>AI の入力欄に「AI_INSTRUCTIONS.md」の全文と「content.js」の全文を貼る（<a href="update.html#ai">手順</a>）</li>
+      <li>その下に、このページの文を 1 つ貼り、［　］を書き換えて送る</li>
+      <li>答えの全文を GitHub で置き換えて保存する（<a href="update.html#paste">手順</a>）</li>
+    </ol>
+    <p>1 回に頼むのは 1〜2 件にすると、間違いに気づきやすくなります。</p>
+  </div>
+
+  <ul>
+    <li><a href="#hours">営業時間を変える</a></li>
+    <li><a href="#price">料金を変える</a></li>
+    <li><a href="#news">お知らせを足す</a></li>
+    <li><a href="#photo">写真を差し替える</a></li>
+    <li><a href="#page">ページを足す（5 つまで）</a></li>
+    <li><a href="#wording">文章の言い回しを整える</a></li>
+    <li><a href="#layout">レイアウトの並び替え</a></li>
+    <li><a href="#fix">エラーを直してもらう</a></li>
+    <li><a href="#cut">答えが途中で切れたとき</a></li>
+  </ul>
+
+  <h2 id="hours">営業時間を変える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>営業時間</span><button type="button" class="copy-btn" aria-controls="p-hours">コピー</button></div>
+    <pre id="p-hours">【直したい内容】
+営業時間を次のとおりに変えてください。
+・［火曜〜土曜　10:00〜19:00］
+・お休み：［日曜・月曜・祝日］
+営業時間とお休みに触れている文章がほかにもあれば、そろえて直してください。直さなかった場所があれば「確認してほしいこと」に書いてください。</pre>
+  </div>
+
+  <h2 id="price">料金を変える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>料金</span><button type="button" class="copy-btn" aria-controls="p-price">コピー</button></div>
+    <pre id="p-price">【直したい内容】
+料金表を次のとおりに変えてください。料金は数字だけで書いてください。
+・［こどもピアノ］：［7000］円 → ［7500］円
+・［ピアノ］：［9500］円 → ［10000］円
+料金に触れている文章（よくある質問・補足など）がほかにもあれば、「確認してほしいこと」に書いてください。</pre>
+  </div>
+  <p>新しいコースを足すときは「［コース名］、［内容の説明］、［料金］円 の行を足して」と書き加えます。</p>
+
+  <h2 id="news">お知らせを足す</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>お知らせ</span><button type="button" class="copy-btn" aria-controls="p-news">コピー</button></div>
+    <pre id="p-news">【直したい内容】
+お知らせを 1 件、いちばん上に足してください。
+・日付：［2027-02-01］
+・題名：［2月の休講日］
+・本文：［2月11日（祝）はお休みします。］
+書いた内容は言い換えず、そのまま使ってください。</pre>
+  </div>
+  <p>古いお知らせを消したいときは「［2026-12-20］のお知らせを消して」と書き加えます。お知らせは 30 件まで載せられます。</p>
+
+  <h2 id="photo">写真を差し替える</h2>
+  <p>先に、写真を GitHub の「images」フォルダに入れておきます（<a href="update.html#photo">写真を入れる手順</a>）。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>写真</span><button type="button" class="copy-btn" aria-controls="p-photo">コピー</button></div>
+    <pre id="p-photo">【直したい内容】
+［ホームのいちばん上］の写真を、images フォルダに入れた［shop-front.jpg］に差し替えてください。
+写っているもの：［ガラス戸の入口と、植木鉢の並んだ店の正面］
+写真の説明（alt）は、写っているものをもとに短く書いてください。</pre>
+  </div>
+  <p>ファイル名は、GitHub の images フォルダに表示されている名前を、大文字・小文字まで同じに書いてください。</p>
+
+  <h2 id="page">ページを足す（5 つまで）</h2>
+  <p>ページは 5 つまでです。見本のように 5 つあるときは、足す代わりにどれかと入れ替えるか、まとめます。6 つ目からは STRAURA の追加の見積もりになります。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>ページ</span><button type="button" class="copy-btn" aria-controls="p-page">コピー</button></div>
+    <pre id="p-page">【直したい内容】
+［スタッフ紹介］のページを足してください。
+・メニューに出す名前：［スタッフ］
+・載せる内容：［講師 2 人の名前・担当・紹介文。写真は images/staff-1.jpg と images/staff-2.jpg］
+・メニューでの位置：［「コースと料金」の次］
+いまのページが 5 つあって足せないときは、content.js を出す前に、どのページと入れ替えるか、どのページにまとめるかを私に質問してください。
+紹介文に書く経歴や資格は、私が書いたものだけを使い、足りなければ質問してください。</pre>
+  </div>
+
+  <h2 id="wording">文章の言い回しを整える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>言い回し</span><button type="button" class="copy-btn" aria-controls="p-wording">コピー</button></div>
+    <pre id="p-wording">【直したい内容】
+［ホームの「教室について」］の文章を、読みやすく整えてください。
+・やわらかく、短い文に
+・意味と事実（数字・名前・できること）は変えない
+・新しい実績や効果、お客様の声は足さない
+直す前と後の文章を「変更点」に並べて見せてください。</pre>
+  </div>
+
+  <h2 id="layout">レイアウトの並び替え</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>並び替え</span><button type="button" class="copy-btn" aria-controls="p-layout">コピー</button></div>
+    <pre id="p-layout">【直したい内容】
+［ホーム］の部品の並びを、次の順番に入れ替えてください。
+［1. 最初の大きな見出し　2. 教室の特長　3. 教室について　4. 体験レッスンの案内］
+部品の中の文章は変えないでください。
+［メニューの順番も「ホーム・お知らせ・コースと料金・アクセス・お問い合わせ」に変えてください。］</pre>
+  </div>
+  <p>メニューの順番は変えなくてよいときは、最後の 1 行を消して送ります。「最初の大きな見出し」は、ホームのいちばん上から動かせません。</p>
+
+  <h2 id="fix">エラーを直してもらう</h2>
+  <p>「Actions」が赤い × になったときに使います。エラーの文の出し方は<a href="recover.html#red">壊れたとき</a>にあります。<code>content.js</code> は、赤い × になった、いまの全文を貼ってください。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>エラー</span><button type="button" class="copy-btn" aria-controls="p-fix">コピー</button></div>
+    <pre id="p-fix">【直したい内容】
+GitHub の検査で、次のエラーが出ました。エラーの「直し方」のとおりに直した content.js の全文をください。エラーと関係のない場所は変えないでください。
+
+［ここにエラーの文を全部貼る］</pre>
+  </div>
+
+  <h2 id="cut">答えが途中で切れたとき</h2>
+  <p>答えの全文が <code>};</code> で終わっていないときは、GitHub に貼らずに、次の文を送ります。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>出し直し</span><button type="button" class="copy-btn" aria-controls="p-cut">コピー</button></div>
+    <pre id="p-cut">答えが途中で切れています。省略せずに、変更後の content.js の全文を、1 行目の /* から最後の }; まで、1 つのコードブロックでもう一度出してください。</pre>
+  </div>
+  <p>何度やっても切れるときは、新しいチャットで、頼む内容を 1 件に絞ってやり直します。無料プランは、使いすぎると数時間待つように表示されることがあります（<a href="limits.html#numbers">上限の一覧</a>）。</p>
+
+  <nav class="pager" aria-label="前後のページ">
+    <a href="update.html">前：無料の AI で直す</a>
+    <a href="recover.html">次：壊れたとき</a>
+  </nav>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>ボタンの名前と数字は 2026-12-10 時点の確認です。画面の表示が違うときは<a href="limits.html#buttons">ボタン名の一覧</a>をご覧ください。</p>
+  </div>
+</footer>
+</body>
+</html>

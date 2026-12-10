@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ご利用ガイド（目次）｜STRAURA ホームページ制作</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="g-header">
+  <div class="g-header-inner">
+    <p class="g-brand"><a href="index.html">STRAURA ホームページ制作　ご利用ガイド</a></p>
+    <nav class="g-nav" aria-label="ガイドの目次">
+      <ul>
+        <li><a href="index.html" aria-current="page">目次</a></li>
+        <li><a href="setup.html">最初の設定</a></li>
+        <li><a href="update.html">無料の AI で直す</a></li>
+        <li><a href="prompts.html">プロンプト集</a></li>
+        <li><a href="recover.html">壊れたとき</a></li>
+        <li><a href="limits.html">できること・できないこと</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <h1>ご利用ガイド</h1>
+  <p class="lead">STRAURA が制作したホームページを、ご自身で公開し、ご自身で直していくための手順書です。プログラミングの知識がなくても進められるように、押すボタンの名前まで書いています。</p>
+
+  <ul class="toc">
+    <li><a href="setup.html"><strong>1. 最初の設定</strong><span>GitHub と Cloudflare のアカウント、非公開リポジトリ、はじめての公開まで</span></a></li>
+    <li><a href="update.html"><strong>2. 無料の AI で直す</strong><span>ChatGPT・Claude に変更案を作ってもらい、GitHub の画面で反映する</span></a></li>
+    <li><a href="prompts.html"><strong>3. プロンプト集</strong><span>営業時間・料金・お知らせ・写真などを頼むときに、そのまま使える文</span></a></li>
+    <li><a href="recover.html"><strong>4. 壊れたとき</strong><span>検査が赤くなったとき、表示がおかしいときの戻し方</span></a></li>
+    <li><a href="limits.html"><strong>5. できること・できないこと</strong><span>無料プランの範囲、ボタンの名前と上限の一覧（確認日つき）</span></a></li>
+  </ul>
+
+  <h2>このホームページのしくみ</h2>
+  <p>文章・料金・営業時間・写真・ページの構成は、すべて <code>content.js</code> という 1 つのファイルに書いてあります。このファイルを直して保存すると、次の順番で公開まで進みます。</p>
+  <ol class="steps">
+    <li><strong>GitHub</strong> に <code>content.js</code> を保存する（ご自身の操作）</li>
+    <li><strong>検査</strong>が自動で動く。書き方に誤りがあれば、何行目をどう直すかを日本語で知らせる</li>
+    <li><strong>Cloudflare Pages</strong> がホームページを組み立てて公開する。誤りがあるときは組み立てを止め、公開中のページは前のまま残る</li>
+  </ol>
+  <p>AI は、<code>content.js</code> の「変更後の全文」を作る手伝いをします。AI が GitHub に直接書き込むことはありません。保存するのは、いつもご自身です（理由は<a href="limits.html#ai">できること・できないこと</a>）。</p>
+
+  <h2>リポジトリの中で触るもの</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">ファイル・フォルダ</th><th scope="col">役割</th><th scope="col">ふだん</th></tr></thead>
+      <tbody>
+        <tr><td><code>content.js</code></td><td>ホームページの内容のすべて</td><td>直す</td></tr>
+        <tr><td><code>images</code></td><td>写真を入れるフォルダ</td><td>写真を足す・差し替える</td></tr>
+        <tr><td><code>AI_INSTRUCTIONS.md</code></td><td>AI に渡す「このサイトを直すときの決まり」</td><td>コピーして AI に貼る（書き換えない）</td></tr>
+        <tr><td><code>build</code>・<code>.github</code>・<code>package.json</code></td><td>組み立てと検査のしくみ</td><td>触らない</td></tr>
+        <tr><td><code>guide</code></td><td>このガイド。ホームページには公開されません</td><td>読むだけ</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box note">
+    <p class="box-title">パスワードと認証コードについて</p>
+    <p>GitHub・Cloudflare のパスワード、2 段階認証のコードは、STRAURA にも AI にも教えないでください。設定は、画面を共有しながらご自身で入力していただきます。</p>
+  </div>
+</main>
+
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <p>ボタンの名前と数字は 2026-12-10 時点の確認です。画面の表示が違うときは<a href="limits.html#buttons">ボタン名の一覧</a>をご覧ください。</p>
+  </div>
+</footer>
+</body>
+</html>
