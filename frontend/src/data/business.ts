@@ -74,17 +74,6 @@ type BusinessCopy = {
     dx: { heading: string; body: string; link: string };
     notice: string;
   };
-  web: {
-    title: string;
-    lead: string;
-    // Web・AI 事業の 3 本柱（docs/decisions/0006）。A のテンプレートだけ販売ページ（体験版）へ進める。B・C は紹介とご相談だけ
-    // ページ上部の入口（体験版の比較ページへ）。2026-12-03 指示書: 「制作デザインを無料で体験」をページ上部に
-    trial: { body: string; button: string; consult: string };
-    servicesHeading: string;
-    services: readonly { id: "templates" | "ai" | "custom"; name: string; body: string; link: string | null }[];
-    achievementsHeading: string;
-    achievements: readonly { name: string; body: string }[];
-  };
   dx: { title: string; lead: string };
 };
 
@@ -122,7 +111,7 @@ const ja: BusinessCopy = {
   },
   index: {
     title: "事業紹介",
-    lead: "STRAURA は音楽事業を中心に運営しています。あわせて、小規模事業者向けの Web 事業と業務DX 事業を準備しています。",
+    lead: "STRAURA は音楽事業を中心に運営しています。あわせて、小規模事業者向けの Web 事業と業務DX 事業に取り組んでいます。",
     music: {
       heading: "音楽事業",
       body: "楽譜ライブラリ・講師検索・レッスン・録音・演奏依頼・コミュニティなど、STRAURA の中心となる事業です。",
@@ -130,31 +119,15 @@ const ja: BusinessCopy = {
     },
     web: {
       heading: "Web・AI 事業",
-      body: "音楽家向けのホームページテンプレート、AI の活用支援、オーダーメイドの Web 制作を準備しています。",
-      link: "Web・AI 事業について",
+      body: "3つのデザインから制作し、公開後はご自身で更新できる「AI対応ホームページ制作パッケージ」を、相談フォームから受け付けています。AI の活用支援・予約システムはご相談のみです。",
+      link: "ホームページ制作について",
     },
     dx: {
       heading: "業務DX 事業",
       body: "シフトの希望集めなど、日々の事務を仕組みにする商品を開発しています。",
       link: "業務DX 事業について",
     },
-    notice: "Web・AI 事業・業務DX 事業の商品は、販売の準備が整うまで、お申し込み・ご購入・ご契約は受け付けていません。ホームページテンプレートは体験版をお試しいただけます。",
-  },
-  web: {
-    title: "Web・AI 事業",
-    lead: "音楽家・音楽講師・個人教室をはじめとする小規模事業者のために、ホームページとAIの活用をお手伝いします。",
-    trial: { body: "3種類のデザインを、実際に操作して比べられます。気に入ったデザインをもとに、制作のご相談ができます。", button: "制作デザインを無料で体験", consult: "制作の相談・お見積もり" },
-    servicesHeading: "サービス",
-    services: [
-      { id: "templates", name: "ホームページテンプレート", body: "完成済みのデザインを選んで、自分のホームページとして使えます。購入前に、3種類すべてを無料で体験できます（販売準備中）。", link: "テンプレートを見る・無料で体験する" },
-      { id: "ai", name: "AI 導入・活用サポート", body: "文章づくり、ホームページの更新、事務作業の効率化など、AIを仕事に取り入れるお手伝いをします。現在はご相談のみ受け付けています。", link: null },
-      { id: "custom", name: "オーダーメイドの Web 制作", body: "個人事業主・音楽教室などのための、個別のホームページ制作です。体験版のデザインをもとにしたカスタマイズにも対応します。", link: "制作の相談・お見積もり" },
-    ],
-    achievementsHeading: "技術開発の実績",
-    achievements: [
-      { name: "STRAURA（このサイト）", body: "楽譜の検索、レッスンの予約、管理画面、Apple カレンダーとの連携などを開発し、運用しています。" },
-      { name: "iOS 音楽アプリ", body: "メトロノーム・チューナー・スケール練習などのアプリを開発しています。" },
-    ],
+    notice: "ホームページ制作は、相談フォームからご相談を受け付けています（お支払いはヒアリングのあと、クレジットカードで）。予約システム・業務DX 事業の商品は、販売の準備が整うまで、お申し込み・ご購入・ご契約は受け付けていません。",
   },
   dx: {
     title: "業務DX 事業",
@@ -196,7 +169,7 @@ const en: BusinessCopy = {
   },
   index: {
     title: "Our businesses",
-    lead: "STRAURA is first and foremost a music service. Alongside it, we are preparing web and business-automation services for small businesses.",
+    lead: "STRAURA is first and foremost a music service. Alongside it, we work on web and business-automation services for small businesses.",
     music: {
       heading: "Music",
       body: "The core of STRAURA: the score library, teacher directory, lessons, recording, performance requests and community.",
@@ -204,31 +177,15 @@ const en: BusinessCopy = {
     },
     web: {
       heading: "Web & AI",
-      body: "Website templates for musicians, AI adoption support and custom websites, in preparation.",
-      link: "About Web & AI",
+      body: "Our AI-ready website package: we build your site from one of three designs, and you can update it yourself after launch. Requests are taken through the consultation form. AI adoption support and the booking system are enquiries only.",
+      link: "About the website service",
     },
     dx: {
       heading: "Business automation",
       body: "Tools that turn everyday admin, such as collecting shift requests, into a simple system. Currently in development.",
       link: "About business automation",
     },
-    notice: "Orders, purchases and contracts for Web & AI and business-automation products will not be accepted until each product is ready for sale. You can already try the website template demos.",
-  },
-  web: {
-    title: "Web & AI",
-    lead: "We help musicians, music teachers, small studios and other small businesses with their websites and with putting AI to work.",
-    trial: { body: "Click through three working designs and compare them. Then ask us to build your site from the one you like.", button: "Try the designs free", consult: "Ask for a quote" },
-    servicesHeading: "Services",
-    services: [
-      { id: "templates", name: "Website templates", body: "Choose a finished design and use it as your own website. Try all three for free before you buy (coming soon).", link: "See the templates and try them free" },
-      { id: "ai", name: "AI adoption support", body: "Help with bringing AI into your work: writing, updating your website and streamlining admin. Enquiries only for now.", link: null },
-      { id: "custom", name: "Custom websites", body: "Made-to-order websites for sole traders, music studios and more, including sites tailored from our demo designs.", link: "Ask for a quote" },
-    ],
-    achievementsHeading: "Development work",
-    achievements: [
-      { name: "STRAURA (this site)", body: "Score search, lesson booking, an admin dashboard and Apple Calendar sync, developed and run in-house." },
-      { name: "iOS music apps", body: "Apps including a metronome, a tuner and a scale trainer." },
-    ],
+    notice: "Website requests are taken through the consultation form (you pay by credit card after the hearing). Orders, purchases and contracts for the booking system and business-automation products will not be accepted until each product is ready for sale.",
   },
   dx: {
     title: "Business automation",

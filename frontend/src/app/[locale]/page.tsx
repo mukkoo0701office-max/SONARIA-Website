@@ -57,7 +57,7 @@ export default async function HomePage({ params }: Props) {
     .map((sv) => ({ key: sv.key, href: localizedPath(locale, pagePaths[sv.page as Exclude<typeof sv.page, "web">]), ...dict.servicesPickup.items[sv.key], image: siteImages[sv.image] }));
   const webItems: PickupItem[] = (["templates", "consult", "dx"] as const).map((k) => ({
     key: k,
-    href: k === "templates" ? `${navItemHref(k, locale)}#templates` : navItemHref(k, locale),
+    href: navItemHref(k, locale),
     ...p.webItems[k],
     ...(k === "templates" ? { image: siteImages.web } : {}),
   }));

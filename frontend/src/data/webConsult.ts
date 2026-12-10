@@ -2,6 +2,7 @@
 //
 // 受付はお問い合わせと同じ受付関数（kind = "contact", topic = "web"）・管理画面の「案件」・管理人への通知を使う。
 // 新しい案件管理は作らない。見積もりの相談であり、購入・決済はここで確定しない。
+// 2026-12-10（0013）: 申込（枠の確保）と決済（P0）ができるまで、販売ページ（/business/web/）の申込の導線もここへ進める。
 // 注: 選択肢の値は受付関数の検証（supabase/functions/_shared/validate.ts の WEB_*）と同じにする（tests/webConsult.test.mjs）
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
 import type { Locale } from "@/lib/i18n";
@@ -12,10 +13,17 @@ export const webConsultTemplates = ["classic", "modern", "natural", "undecided"]
 export type WebConsultTemplate = (typeof webConsultTemplates)[number];
 export const webFeatures = ["booking", "contact", "news", "gallery", "sns", "multilingual", "other"] as const;
 export type WebFeature = (typeof webFeatures)[number];
-// 申込の内容（2026-12-05 運営者の決定）: テンプレート＋説明書（9,800 円）／対面サポート付き（19,800 円）／オーダーメイド（見積もり）。
-// 金額は data/webTemplates.ts の templatePricing を表示に使う（ここには持たない）
+// 送信する値（受付関数 supabase/functions/_shared/validate.ts の WEB_PLANS と同じ。tests/webConsult.test.mjs）。
+// 2026-12-10（docs/decisions/0013）: 旧プラン（template＝テンプレート＋説明書 9,800 円／support＝対面サポート付き 19,800 円）を廃止し、
+// 「AI対応ホームページ制作パッケージ」1 つにした。受付関数（本番への反映は手動）と送信データの形を変えないため、
+// パッケージは既存の値 "support" で送る（webPackagePlan）。"template" は過去の案件を管理画面で読むためだけに残し、フォームには出さない。
+// 注: 2026-12-10 より前に届いた "support" の案件は、旧プラン（対面サポート付き）のお申し込み。管理画面の表示名はその旨を含める
 export const webPlans = ["template", "support", "custom", "undecided"] as const;
 export type WebPlan = (typeof webPlans)[number];
+/** AI対応ホームページ制作パッケージを表す送信値 */
+export const webPackagePlan = "support" as const satisfies WebPlan;
+/** フォームで選べる内容（パッケージ・オーダーメイドの相談・相談して決めたい）。旧プランの "template" は出さない */
+export const webPlanChoices = [webPackagePlan, "custom", "undecided"] as const satisfies readonly WebPlan[];
 /** よくあるカスタマイズ（選んでもらうと要望を書きやすい） */
 export const webCustomItems = ["colors", "photos", "pages", "writing", "forms", "domain", "other"] as const;
 export type WebCustomItem = (typeof webCustomItems)[number];
@@ -29,23 +37,30 @@ export type WebFrom = (typeof webFrom)[number];
 
 export const webLimits = { business: 100, phone: 30, purpose: 300, customization: 2000, message: 3000 } as const;
 
-/** 相談フォームへのリンク（テンプレートを選んだ状態で開く） */
-export function consultHref(localizedConsultPath: string, template?: WebConsultTemplate, from?: WebFrom): string {
+/** URL の ?plan= に使う名前（送信値の "support" を URL に出さず、意味の分かる名前にする） */
+export type WebPlanQuery = "package" | "custom";
+const planFromQuery: Record<WebPlanQuery, WebPlan> = { package: webPackagePlan, custom: "custom" };
+
+/** 相談フォームへのリンク（テンプレート・内容を選んだ状態で開く） */
+export function consultHref(localizedConsultPath: string, template?: WebConsultTemplate, from?: WebFrom, plan?: WebPlanQuery): string {
   const q = new URLSearchParams();
   if (template && template !== "undecided") q.set("template", template);
   if (from) q.set("from", from);
+  if (plan) q.set("plan", plan);
   const s = q.toString();
   return s ? `${localizedConsultPath}?${s}` : localizedConsultPath;
 }
 
-/** URL の ?template= / ?from= を、許可した値のときだけ読む（外から渡された値をそのまま信用しない） */
-export function readConsultQuery(search: string): { template: WebConsultTemplate | null; from: WebFrom | null } {
+/** URL の ?template= / ?from= / ?plan= を、許可した値のときだけ読む（外から渡された値をそのまま信用しない） */
+export function readConsultQuery(search: string): { template: WebConsultTemplate | null; from: WebFrom | null; plan: WebPlan | null } {
   const q = new URLSearchParams(search);
   const t = q.get("template") ?? "";
   const f = q.get("from") ?? "";
+  const p = q.get("plan") ?? "";
   return {
     template: (webConsultTemplates as readonly string[]).includes(t) ? (t as WebConsultTemplate) : null,
     from: (webFrom as readonly string[]).includes(f) ? (f as WebFrom) : null,
+    plan: p === "package" || p === "custom" ? planFromQuery[p] : null,
   };
 }
 
@@ -55,7 +70,7 @@ type Copy = {
   lead: string;
   notice: string;
   template: { heading: string; change: string; options: Record<WebConsultTemplate, string>; notes: Record<WebConsultTemplate, string>; demo: string };
-  plan: { heading: string; options: Record<WebPlan, string>; notes: Record<WebPlan, string>; priceNote: string; yen: (n: number) => string; quote: string };
+  plan: { heading: string; options: Record<WebPlan, string>; notes: Record<WebPlan, string>; priceNote: string; packagePrice: string; quote: string };
   project: {
     heading: string;
     purpose: string;
@@ -90,7 +105,7 @@ const ja: Copy = {
   },
   title: "ホームページ制作のご相談・お見積もり",
   lead: "体験版のデザインをもとに、あなたのお店や事業に合わせたホームページをお届けします。わかる範囲でご記入ください。内容を確認して、メールでご連絡します。",
-  notice: "この時点では、ご購入・お支払いは確定しません。内容を確認したうえで、お支払い方法やお見積もりをメールでご案内します。",
+  notice: "この時点では、ご購入・お支払いは確定しません。内容を確認したうえで、ヒアリングの日程やお見積もりをメールでご案内します。お支払いはクレジットカードのみです。",
   template: {
     heading: "希望のデザイン",
     change: "デザインを変える",
@@ -104,16 +119,16 @@ const ja: Copy = {
     demo: "体験版を見る",
   },
   plan: {
-    heading: "ご希望のプラン",
-    options: { template: "テンプレート＋説明書", support: "対面サポート付き", custom: "オーダーメイド", undecided: "相談して決めたい" },
+    heading: "ご希望の内容",
+    options: { template: "テンプレート＋説明書（旧プラン・受付終了）", support: "AI対応ホームページ制作パッケージ", custom: "オーダーメイドの相談", undecided: "相談して決めたい" },
     notes: {
-      template: "テンプレートのデータと、設定・更新の説明書（AI を使った更新方法を含む）をお渡しします。",
-      support: "テンプレート＋説明書に加えて、対面で細かなカスタマイズを行い、AI などの使い方をレクチャーします。",
-      custom: "デザインや機能を、ご希望に合わせて個別に制作します。お見積もりをお送りします。",
-      undecided: "ご要望をうかがって、合うプランをご提案します。",
+      template: "2026年12月10日に受付を終えたプランです。",
+      support: "3つのデザインからの制作、初期設定、修正1回、アドバイス1回、更新のガイドとAIへの指示書、納品後14日間のメール質問を含みます。",
+      custom: "標準の範囲を超えるデザインや機能を、個別に制作します。お見積もりをお送りします。",
+      undecided: "ご要望をうかがって、合う内容をご提案します。",
     },
-    priceNote: "料金は予定です。ドメイン・サーバーの費用、AI サービスの利用料金は別途かかります。",
-    yen: (n) => `${n.toLocaleString("ja-JP")}円`,
+    priceNote: "パッケージの価格はお申し込みの順番で決まり、ご相談への返信でお知らせします。ドメイン・サーバーの費用、AI の有料プランの料金は別途かかります。",
+    packagePrice: "第1期 6,000円／第2期 12,000円／第3期 19,800円（暫定）",
     quote: "お見積もり",
   },
   project: {
@@ -134,7 +149,7 @@ const ja: Copy = {
     summary: "納期・予算・そのほかの要望（任意）",
     deadline: "希望の納期",
     deadlineOptions: { within1m: "1か月以内", within3m: "3か月以内", within6m: "半年以内", undecided: "決まっていない" },
-    budget: "予算の目安",
+    budget: "予算の目安（オーダーメイドの場合）",
     budgetOptions: { under100k: "10万円未満", "100k_300k": "10万〜30万円", "300k_500k": "30万〜50万円", over500k: "50万円以上", undecided: "相談して決めたい" },
     message: "そのほかの要望",
     messagePlaceholder: "参考にしたいサイト、公開したい時期の理由など",
@@ -149,7 +164,7 @@ const ja: Copy = {
   sentTitle: "ご相談を受け付けました",
   sentBody: "ありがとうございます。内容を確認し、お見積もりやご質問をメールでお送りします。",
   errors: { phone: "電話番号を数字で入力してください。" },
-  back: "テンプレートの比較に戻る",
+  back: "ホームページ制作のページに戻る",
 };
 
 const en: Copy = {
@@ -159,7 +174,7 @@ const en: Copy = {
   },
   title: "Website consultation and quote",
   lead: "We deliver a website for your business, starting from one of the demo designs. Fill in what you can and we will get back to you by email.",
-  notice: "Nothing is purchased or paid for at this stage. After reviewing your request, we will email you how to pay or a quote.",
+  notice: "Nothing is purchased or paid for at this stage. After reviewing your request, we will email you to arrange a hearing or send a quote. Payment is by credit card only.",
   template: {
     heading: "Preferred design",
     change: "Change design",
@@ -173,16 +188,16 @@ const en: Copy = {
     demo: "View the demo",
   },
   plan: {
-    heading: "Plan",
-    options: { template: "Template + guide", support: "With in-person support", custom: "Custom-made", undecided: "Not sure yet" },
+    heading: "What you would like",
+    options: { template: "Template + guide (old plan, no longer offered)", support: "AI-ready website package", custom: "Custom project", undecided: "Not sure yet" },
     notes: {
-      template: "You receive the template files and a guide to setting up and updating your site, including how to update it with AI.",
-      support: "Everything in Template + guide, plus in-person customisation and a lesson on using AI and other tools.",
-      custom: "Design and features made to order. We will send you a quote.",
-      undecided: "Tell us what you need and we will suggest a plan.",
+      template: "A plan that closed on 10 December 2026.",
+      support: "Includes a site built from one of three designs, initial setup, one round of revisions, one advice session, an update guide with AI instructions, and 14 days of email questions.",
+      custom: "Design and features beyond the standard scope, made to order. We will send you a quote.",
+      undecided: "Tell us what you need and we will suggest what fits.",
     },
-    priceNote: "Prices are provisional. Domain and hosting costs and AI service fees are not included.",
-    yen: (n) => `¥${n.toLocaleString("en-US")}`,
+    priceNote: "The package price depends on the order in which requests arrive; we will confirm it in our reply. Domain and hosting costs and paid AI plans are not included.",
+    packagePrice: "Phase 1 ¥6,000 / Phase 2 ¥12,000 / Phase 3 ¥19,800 (provisional)",
     quote: "Quote",
   },
   project: {
@@ -203,7 +218,7 @@ const en: Copy = {
     summary: "Timing, budget and other requests (optional)",
     deadline: "Preferred timing",
     deadlineOptions: { within1m: "Within 1 month", within3m: "Within 3 months", within6m: "Within 6 months", undecided: "Not decided" },
-    budget: "Budget",
+    budget: "Budget (for custom projects)",
     budgetOptions: { under100k: "Under ¥100,000", "100k_300k": "¥100,000–300,000", "300k_500k": "¥300,000–500,000", over500k: "Over ¥500,000", undecided: "Happy to discuss" },
     message: "Other requests",
     messagePlaceholder: "Sites you like, reasons for your timing, and so on",
@@ -218,7 +233,7 @@ const en: Copy = {
   sentTitle: "Request received",
   sentBody: "Thank you. We will review your request and email you a quote or any questions.",
   errors: { phone: "Please enter a phone number using digits." },
-  back: "Back to the template comparison",
+  back: "Back to the website service page",
 };
 
 export function webConsultCopy(locale: Locale): Copy {

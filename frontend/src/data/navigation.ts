@@ -2,7 +2,6 @@ import { businessLocale, businessPaths } from "@/data/business";
 import { libraryPaths } from "@/data/scores/paths";
 import { pagePaths } from "@/data/site";
 import { webConsultPath } from "@/data/webConsult";
-import { templateSalesPath } from "@/data/webTemplates";
 import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
@@ -47,7 +46,8 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
     case "webIndex":
       return localizedPath(b, businessPaths.index);
     case "templates":
-      return localizedPath(b, templateSalesPath);
+      // 2026-12-10（0013）: キーは templates のまま、行き先はホームページ制作の販売ページ（3 つのデザインの比較はそこから）
+      return localizedPath(b, businessPaths.web);
     case "consult":
       return localizedPath(b, webConsultPath);
     case "dx":

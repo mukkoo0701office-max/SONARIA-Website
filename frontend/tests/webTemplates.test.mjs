@@ -6,7 +6,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildTemplates, readContent, templateIds as builtIds, templatePages } from "../../templates/build.mjs";
-import { templateCopy, templateIds, templatePricing, templateSales, templateSalesPath, demoPath } from "../src/data/webTemplates.ts";
+import * as webTemplates from "../src/data/webTemplates.ts";
+const { templateCopy, templateIds, templateSales, templateSalesPath, demoPath } = webTemplates;
 
 const templatesDir = new URL("../../templates/", import.meta.url).pathname;
 
@@ -14,9 +15,11 @@ test("販売開始フラグは false（本番の決済・配布が整い、運�
   assert.equal(templateSales.open, false);
 });
 
-test("予定価格は管理しやすい 1 か所にある", () => {
-  assert.equal(templatePricing.template, 9800);
-  assert.equal(templatePricing.withSupport, 19800);
+// 2026-12-10（0013）: テンプレートの単体販売（9,800 円／19,800 円）を廃止。比較ページは価格を持たない（料金は data/webPackage.ts）
+test("比較ページは旧プランの価格を持たない", () => {
+  assert.equal("templatePricing" in webTemplates, false);
+  const all = JSON.stringify([templateCopy("ja"), templateCopy("en")]);
+  assert.ok(!/9,800|9800|19,800|対面サポート付き|In-person support/i.test(all));
 });
 
 test("販売ページのテンプレートと、組み立てるテンプレートが一致する", () => {

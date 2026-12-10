@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { readConsultQuery, consultHref, webBudgets, webConsultCopy, webConsultTemplates, webCustomItems, webDeadlines, webFeatures, webFrom, webLimits, webPlans } from "../src/data/webConsult.ts";
+import { readConsultQuery, consultHref, webBudgets, webConsultCopy, webConsultTemplates, webCustomItems, webDeadlines, webFeatures, webFrom, webLimits, webPackagePlan, webPlanChoices, webPlans } from "../src/data/webConsult.ts";
+import { webPackageTiers } from "../src/data/webPackage.ts";
 import { WEB_BUDGETS, WEB_CUSTOM, WEB_DEADLINES, WEB_FEATURES, WEB_FROM, WEB_PLANS, WEB_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
 import { describeSubmission } from "../src/admin/replies/describe.ts";
 
@@ -58,10 +59,14 @@ test("制作相談以外のお問い合わせに webConsult を混ぜられな�
   assert.equal(r.ok, false);
 });
 
-test("URL の ?template= / ?from= は許可した値だけ読む", () => {
-  assert.deepEqual(readConsultQuery("?template=classic&from=demo"), { template: "classic", from: "demo" });
-  assert.deepEqual(readConsultQuery("?template=../../admin&from=evil"), { template: null, from: null });
-  assert.deepEqual(readConsultQuery(""), { template: null, from: null });
+test("URL の ?template= / ?from= / ?plan= は許可した値だけ読む", () => {
+  assert.deepEqual(readConsultQuery("?template=classic&from=demo"), { template: "classic", from: "demo", plan: null });
+  assert.deepEqual(readConsultQuery("?template=../../admin&from=evil&plan=template"), { template: null, from: null, plan: null });
+  assert.deepEqual(readConsultQuery(""), { template: null, from: null, plan: null });
+  assert.equal(readConsultQuery("?plan=package").plan, webPackagePlan);
+  assert.equal(readConsultQuery("?plan=custom").plan, "custom");
+  assert.equal(readConsultQuery("?plan=__proto__").plan, null);
+  assert.equal(consultHref("/ja/business/web/consult/", undefined, "web", "package"), "/ja/business/web/consult/?from=web&plan=package");
   assert.equal(consultHref("/ja/business/web/consult/", "modern", "compare"), "/ja/business/web/consult/?template=modern&from=compare");
   assert.equal(consultHref("/ja/business/web/consult/", "undecided"), "/ja/business/web/consult/");
 });
@@ -82,8 +87,27 @@ test("管理画面: 希望テンプレート・機能・カスタマイズ・納
   const raw = { kind: "contact", locale: "ja", payload, estimate: null, receiptNo: "SN-261204-ABCDE", receivedAt: "2026-12-04T00:00:00Z" };
   const { sections } = describeSubmission(raw, "ja");
   const rows = sections[0].rows.map((r) => `${r.label}=${r.value}`);
-  for (const want of ["お問い合わせの種類=ホームページ制作のご相談・お見積もり", "希望のデザイン=Natural", "ご希望のプラン=対面サポート付き", "変えたいところ=色・フォント、写真の差し替え", "屋号・事業名=さくらピアノ教室", "必要な機能=予約フォーム、お知らせ・ブログ", "希望の納期=3か月以内", "予算の目安=10万〜30万円"]) {
+  for (const want of ["お問い合わせの種類=ホームページ制作のご相談・お見積もり", "希望のデザイン=Natural", "ご希望の内容=AI対応ホームページ制作パッケージ", "変えたいところ=色・フォント、写真の差し替え", "屋号・事業名=さくらピアノ教室", "必要な機能=予約フォーム、お知らせ・ブログ", "希望の納期=3か月以内", "予算の目安（オーダーメイドの場合）=10万〜30万円"]) {
     assert.ok(rows.includes(want), `${want} / ${rows.join(" | ")}`);
   }
   assert.equal(sections.find((s) => s.title === "その他の項目"), undefined);
+});
+
+// 2026-12-10（docs/decisions/0013）: 旧プランを廃止し、1 つのパッケージとオーダーメイドの相談に直した。送信データの形は変えない
+test("フォームで選べる内容は、パッケージ・オーダーメイド・未定だけ（旧プランの template を出さない）", () => {
+  assert.deepEqual([...webPlanChoices], [webPackagePlan, "custom", "undecided"]);
+  assert.ok(!webPlanChoices.includes("template"));
+  for (const v of webPlanChoices) assert.ok(webPlans.includes(v), `${v} は受付関数が受け付ける値`);
+  const src = readFileSync(new URL("../src/components/forms/WebConsultForm.tsx", import.meta.url), "utf8");
+  assert.ok(!/templatePricing|webPlans\.map/.test(src), "フォームが旧プランの価格・全プランを出している");
+});
+
+test("フォームのパッケージの価格の表示が、販売ページの段階と一致する", () => {
+  const yen = (n, l) => (l === "ja" ? `${n.toLocaleString("ja-JP")}円` : `¥${n.toLocaleString("en-US")}`);
+  for (const l of ["ja", "en"]) {
+    const text = webConsultCopy(l).plan.packagePrice;
+    for (const tier of webPackageTiers) assert.ok(text.includes(yen(tier.priceJpy, l)), `${l}: ${text} に ${tier.priceJpy}`);
+    assert.ok(!/(^|[^1])9,800/.test(text));
+  }
+  assert.match(webConsultCopy("ja").notice, /クレジットカードのみ/);
 });

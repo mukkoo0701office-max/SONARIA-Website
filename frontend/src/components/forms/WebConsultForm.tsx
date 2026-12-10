@@ -9,7 +9,8 @@ import {
   webBudgets,
   webConsultCopy,
   webCustomItems,
-  webPlans,
+  webPackagePlan,
+  webPlanChoices,
   webConsultTemplates,
   webDeadlines,
   webFeatures,
@@ -22,7 +23,8 @@ import {
   type WebFeature,
   type WebFrom,
 } from "@/data/webConsult";
-import { demoPath, previewImage, templatePricing, templateSalesPath } from "@/data/webTemplates";
+import { demoPath, previewImage } from "@/data/webTemplates";
+import { businessPaths } from "@/data/business";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { submitContact, withReceipt, type SubmitResult } from "@/lib/orders/submit";
@@ -65,6 +67,7 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
     const q = readConsultQuery(window.location.search);
     if (q.template) setTemplate(q.template);
     if (q.from) setFrom(q.from);
+    if (q.plan) setPlan(q.plan);
   }, []);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -78,8 +81,8 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
   const err = (k: ErrorKey) => (showErrors ? errors[k] : undefined);
 
   const none = "—";
-  // プランの料金表示（予定価格。data/webTemplates.ts の templatePricing）。オーダーメイドは見積もり
-  const planPrice = (p: WebPlan) => (p === "template" ? t.plan.yen(templatePricing.template) : p === "support" ? t.plan.yen(templatePricing.withSupport) : p === "custom" ? t.plan.quote : "");
+  // 内容ごとの料金の表示。パッケージは段階の一覧（適用される価格は申込の順番で決まり、返信で知らせる。0013）。オーダーメイドは見積もり
+  const planPrice = (p: WebPlan) => (p === webPackagePlan ? t.plan.packagePrice : p === "custom" ? t.plan.quote : "");
   function rows(): [string, string][] {
     return [
       [t.template.heading, t.template.options[template]],
@@ -221,15 +224,15 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
           </div>
         </section>
 
-        {/* ご希望のプラン（テンプレート＋説明書／対面サポート付き／オーダーメイド） */}
+        {/* ご希望の内容（AI対応ホームページ制作パッケージ／オーダーメイドの相談／相談して決めたい）。旧プランは出さない */}
         <section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6" aria-labelledby="wc-plan">
           <h2 id="wc-plan" className="sr-only">
             {t.plan.heading}
           </h2>
-          <RadioCards
+          <RadioCards<WebPlan>
             name="plan"
             legend={t.plan.heading}
-            options={webPlans.map((v) => ({ value: v, label: `${t.plan.options[v]}${planPrice(v) ? `　${planPrice(v)}` : ""}`, note: t.plan.notes[v] }))}
+            options={webPlanChoices.map((v) => ({ value: v, label: t.plan.options[v], note: [planPrice(v), t.plan.notes[v]].filter(Boolean).join(locale === "ja" ? "　" : " ") }))}
             value={plan}
             onChange={setPlan}
             labels={labels}
@@ -343,7 +346,7 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
             {f.fixErrors}
           </p>
         )}
-        <a href={withBasePath(localizedPath(locale, templateSalesPath))} className="text-[13px] text-navy underline">
+        <a href={withBasePath(localizedPath(locale, businessPaths.web))} className="text-[13px] text-navy underline">
           {t.back}
         </a>
       </form>

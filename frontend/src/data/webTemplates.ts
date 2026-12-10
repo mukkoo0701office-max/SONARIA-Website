@@ -1,9 +1,10 @@
-// ホームページテンプレート販売ページのデータと文言（Web・AI 事業。docs/decisions/0006-web-templates-20261203.md）。
+// ホームページ制作で選べる 3 つのデザインの比較ページ（/business/web/templates/）のデータと文言（docs/decisions/0006 → 0013 で役割を変更）。
 //
 // 不変ルール:
-//   - 販売開始フラグ（templateSales.open）は false で固定。本番の決済・有料 ZIP の安全な配布（優先度 C）が
-//     整い、運営者が価格・規約を確認するまで、購入ボタンを押せる状態にしない（tests/webTemplates.test.mjs）
-//   - 価格は仮。表示は「予定価格」とし、変更はこのファイルの templatePricing だけで行う
+//   - 2026-12-10（docs/decisions/0013）: テンプレートのファイル販売（9,800 円）と対面サポート付き（19,800 円）は廃止。
+//     このページは「AI対応ホームページ制作パッケージ」で選べる 3 つのデザインの比較ページとして残す（10 §10.1）。
+//     料金・含まれるものは販売ページ（/business/web/、data/webPackage.ts）だけに書き、ここに価格を持たない
+//   - 販売開始フラグ（templateSales.open）は false で固定。テンプレートのファイルを単体で売る導線を作らない（tests/webTemplates.test.mjs）
 //   - 体験版（/template-demo/<id>/）は templates/ から postbuild で組み立てる。フォームは送信しない
 //   - 未完成の機能を完成済みとして書かない（AI による更新は「編集・確認・公開の手順が要る」と明記する）
 //   - 法人は未設立。法人格を名乗らない
@@ -12,12 +13,8 @@ import type { Locale } from "@/lib/i18n";
 
 export const templateSalesPath = "/business/web/templates/";
 
-/** 販売開始フラグ。false の間は購入ボタンの代わりに「販売準備中」とご相談の案内を出す */
+/** テンプレートのファイル単体の販売フラグ。0013 で単体販売を廃止したため false のまま */
 export const templateSales = { open: false } as const;
-
-/** 予定価格（円・税込み表記は未確定のため付けない）。海外向けの価格は未定 */
-// 2026-12-05 運営者の決定: テンプレート＋データ・設定の説明書 9,800 円／対面でのカスタマイズと AI などの使い方のレクチャー付き 19,800 円
-export const templatePricing = { template: 9800, withSupport: 19800 } as const;
 
 export type TemplateId = "classic" | "modern" | "natural";
 export const templateIds: readonly TemplateId[] = ["classic", "modern", "natural"];
@@ -43,36 +40,25 @@ type Copy = {
   templates: Record<TemplateId, TemplateCopy>;
   flow: { heading: string; steps: readonly { title: string; body: string }[] };
   ai: { heading: string; lead: string; examplesHeading: string; examples: readonly string[]; how: readonly string[]; caution: string };
-  support: { heading: string; lead: string; items: readonly string[]; note: string };
-  pricing: {
-    heading: string;
-    provisional: string;
-    plans: readonly { key: keyof typeof templatePricing; name: string; body: string; includes: readonly string[] }[];
-    yen: (n: number) => string;
-    extraHeading: string;
-    extras: readonly string[];
-    overseas: string;
-  };
-  consult: { heading: string; body: string; button: string };
-  backToWeb: string;
+  service: { heading: string; body: string; button: string; consult: string };
 };
 
 const ja: Copy = {
   meta: {
-    title: "音楽家のためのホームページテンプレート",
-    description: "音楽家・音楽講師・個人教室のためのホームページテンプレート。3種類のデザインを無料で体験でき、購入後はAIへの指示で文章や料金を更新できます。",
+    title: "3つのデザインの比較（ホームページ制作）",
+    description: "AI対応ホームページ制作パッケージで選べる3つのデザイン（Classic・Modern・Natural）を比べられます。体験版は無料・登録不要です。",
   },
   hero: {
-    eyebrow: "STRAURA Web・AI",
-    title: "音楽家のホームページを、もっと手軽に。",
-    lead: "好きなデザインを選んで、すぐにスタート。購入後はAIを使って、文章や写真、料金などを自分で更新できます。",
-    primary: "制作デザインを無料で体験",
-    secondary: "制作の相談・お見積もり",
+    eyebrow: "STRAURA ホームページ制作",
+    title: "3つのデザインを比べる",
+    lead: "AI対応ホームページ制作パッケージでは、この3つのデザインから1つを選んで制作します。体験版で、実際に操作して確かめられます。",
+    primary: "体験版を比べる",
+    secondary: "料金と含まれるものを見る",
   },
-  status: "現在、販売の準備中です。体験版はどなたでもお試しいただけます。価格は予定です。",
+  status: "体験版はどなたでも無料でお試しいただけます。体験版のフォームは送信されません。",
   templatesHeading: "3つのデザイン",
-  templatesLead: "どのテンプレートにも、ホーム・レッスン・ショップ・コンサート情報・お問い合わせの5ページが入っています。体験版では、予約フォームやカートを実際に操作できます。",
-  labels: { for: "向いている業種・用途", features: "デザインの特徴", pages: "搭載ページ", demo: "体験版を見る", demoNote: "実際に操作できる見本です（無料・登録不要）", consult: "このデザインで制作を相談", consultNote: "見積もりのご相談です（料金は発生しません）" },
+  templatesLead: "どのデザインにも、ホーム・レッスン・ショップ・コンサート情報・お問い合わせの5ページが入っています。体験版では、予約フォームやカートを実際に操作できます。",
+  labels: { for: "向いている業種・用途", features: "デザインの特徴", pages: "搭載ページ", demo: "体験版を見る", demoNote: "実際に操作できる見本です（無料・登録不要）", consult: "このデザインで相談する", consultNote: "送信しても料金は発生しません" },
   pages: ["ホーム", "レッスン", "ショップ", "コンサート情報", "お問い合わせ"],
   templates: {
     classic: {
@@ -98,60 +84,46 @@ const ja: Copy = {
     },
   },
   flow: {
-    heading: "ご利用の流れ",
+    heading: "制作の流れ",
     steps: [
       { title: "デザインを選ぶ", body: "3つのデザインから、活動に合うものを選びます。" },
       { title: "体験版で試す", body: "5ページすべてを、実際に操作して確かめられます。" },
-      { title: "購入・導入", body: "ご自身で設定するか、導入サポートをご利用ください。" },
-      { title: "AIで更新する", body: "料金やコンサート情報の変更は、AIに頼んで更新できます。" },
+      { title: "相談する", body: "相談フォームからご希望をお送りください。内容を確認してご連絡します。" },
+      { title: "制作と公開", body: "ヒアリングとお支払いのあと、制作から公開までを支援します。" },
     ],
   },
   ai: {
-    heading: "購入したホームページは、AIへの指示で更新できます。",
-    lead: "テンプレートには、ChatGPT や Claude に渡すための説明書と指示文の見本が付きます。内容は1つのファイルにまとまっているので、AIが安全に書き換えやすい作りです。",
+    heading: "公開後は、AIに相談して更新できます。",
+    lead: "納品するホームページには、ChatGPT や Claude に読ませる指示書が付きます。内容は1つのファイルにまとまっているので、AIに相談しながら直しやすい作りです。",
     examplesHeading: "たとえば、こんな更新ができます",
     examples: ["レッスン料金を変更する", "自己紹介を書き換える", "新しいコンサートを掲載する", "写真を差し替える", "ショップの商品を追加する", "お知らせを更新する"],
-    how: ["説明書とファイルをAIに渡し、変えたい内容を伝える", "AIが書き換えたファイルを受け取り、ブラウザで表示を確認する", "確認できたら、サーバーにアップロードして公開する"],
-    caution: "AIとの会話だけで、自動で公開まで終わるわけではありません。お使いのサーバーやAIサービスに合わせて、ファイルの確認とアップロードの作業が必要です。",
+    how: ["指示書と直したいファイルを、無料の ChatGPT や Claude に読ませ、変えたい内容を伝える", "AIが作った変更案を確かめ、GitHub の画面でファイルに貼り付けて保存する", "保存すると、Cloudflare が新しい内容で公開し直す"],
+    caution: "AIとの会話だけで、自動で公開まで終わるわけではありません。変更を GitHub に反映する操作は、ご自身で行います。",
   },
-  support: {
-    heading: "対面サポート",
-    lead: "はじめてホームページを持つ方のために、対面で導入をお手伝いします。",
-    items: ["テンプレートの初期設定", "サイト名・プロフィールの設定", "写真の差し替え", "レッスン情報などの入力", "ドメイン・サーバーの設定のお手伝い", "公開作業の補助", "AIを使った更新方法のご説明"],
-    note: "オンラインでのサポートも準備しています。お住まいの地域によっては対面でのサポートができない場合があります。",
+  service: {
+    heading: "料金と含まれるもの",
+    body: "料金、パッケージに含まれるもの、お申し込みの流れは、ホームページ制作のページでご案内しています。",
+    button: "ホームページ制作のページへ",
+    consult: "相談フォームへ",
   },
-  pricing: {
-    heading: "予定価格",
-    provisional: "価格は予定で、変更になる場合があります。現在は販売していません。",
-    plans: [
-      { key: "template", name: "テンプレート＋説明書", body: "ご自身で設定・公開する方に。", includes: ["テンプレート1種（5ページ）のデータ", "データ・設定の説明書（AIを使った更新方法を含む）", "サーバーへの公開手順書"] },
-      { key: "withSupport", name: "対面サポート付き", body: "細かな調整や使い方を、直接教わりたい方に。", includes: ["テンプレート＋説明書の内容すべて", "対面での細かなカスタマイズ", "AIなどの使い方のレクチャー"] },
-    ],
-    yen: (n) => `${n.toLocaleString("ja-JP")}円`,
-    extraHeading: "別途かかる費用",
-    extras: ["ドメイン・レンタルサーバーの費用", "AIサービスの利用料金（有料プランを使う場合）", "デザインの変更や機能の追加などの開発費用", "予約や問い合わせを実際に受け付けるための外部サービスの費用（体験版のフォームは送信されません）"],
-    overseas: "海外からのご購入の価格・方法は未定です。",
-  },
-  consult: { heading: "制作のご相談・お見積もり", body: "体験版のデザインをもとに、配色・文章・写真・フォームなどをあなたの事業に合わせて制作します。まずは無料でご相談ください。", button: "制作の相談・お見積もり" },
-  backToWeb: "Web・AI 事業のページへ",
 };
 
 const en: Copy = {
   meta: {
-    title: "Website templates for musicians",
-    description: "Website templates for musicians, music teachers and small studios. Try all three designs for free; after purchase, update text and prices by asking an AI assistant.",
+    title: "Compare the three designs (website service)",
+    description: "Compare the three designs (Classic, Modern and Natural) available in our AI-ready website package. The demos are free, with no sign-up.",
   },
   hero: {
-    eyebrow: "STRAURA Web & AI",
-    title: "A website for musicians, made simple.",
-    lead: "Pick a design and get started. After purchase, you can update text, photos and prices yourself with the help of AI.",
-    primary: "Try the designs free",
-    secondary: "Ask for a quote",
+    eyebrow: "STRAURA website service",
+    title: "Compare the three designs",
+    lead: "In our AI-ready website package, we build your site from one of these three designs. Click through the demos to try them for yourself.",
+    primary: "Compare the demos",
+    secondary: "See the price and what is included",
   },
-  status: "We are preparing to launch. Anyone can try the demos. Prices are provisional.",
+  status: "Anyone can try the demos for free. Forms in the demos send nothing.",
   templatesHeading: "Three designs",
-  templatesLead: "Every template has five pages: Home, Lessons, Shop, Concerts and Contact. In the demos you can try the booking form and the cart for yourself.",
-  labels: { for: "Best for", features: "Design highlights", pages: "Pages", demo: "View the demo", demoNote: "A working sample you can click through (free, no sign-up)", consult: "Ask about a site in this design", consultNote: "A request for a quote (no charge)" },
+  templatesLead: "Every design has five pages: Home, Lessons, Shop, Concerts and Contact. In the demos you can try the booking form and the cart for yourself.",
+  labels: { for: "Best for", features: "Design highlights", pages: "Pages", demo: "View the demo", demoNote: "A working sample you can click through (free, no sign-up)", consult: "Ask about this design", consultNote: "Sending the form costs nothing" },
   pages: ["Home", "Lessons", "Shop", "Concerts", "Contact"],
   templates: {
     classic: {
@@ -181,38 +153,24 @@ const en: Copy = {
     steps: [
       { title: "Choose a design", body: "Pick the one that suits your work." },
       { title: "Try the demo", body: "Click through all five pages and try every feature." },
-      { title: "Buy and set up", body: "Set it up yourself, or book our setup support." },
-      { title: "Update with AI", body: "Ask an AI assistant to change prices, concerts and more." },
+      { title: "Get in touch", body: "Send your request through the consultation form and we will reply." },
+      { title: "Build and launch", body: "After the hearing and payment, we build your site and help you launch it." },
     ],
   },
   ai: {
-    heading: "Update your website by asking an AI assistant.",
-    lead: "Each template comes with a guide and ready-made instructions for ChatGPT or Claude. All the content lives in a single file, so it is easy for an AI to edit safely.",
+    heading: "After launch, update your site with help from AI.",
+    lead: "Your site comes with instructions for ChatGPT or Claude to read. All the content lives in a single file, so it is easy to change with an AI assistant's help.",
     examplesHeading: "For example, you can",
     examples: ["Change lesson prices", "Rewrite your biography", "Add a new concert", "Replace photos", "Add products to the shop", "Post an announcement"],
-    how: ["Give the guide and the file to the AI and say what you want to change", "Take the edited file and check it in your browser", "Upload it to your server to publish"],
-    caution: "Chatting with an AI does not publish your site automatically. Depending on your server and AI service, you will need to check the files and upload them yourself.",
+    how: ["Give the instructions and the file you want to change to the free version of ChatGPT or Claude, and say what you want to change", "Check the changes the AI suggests, then paste them into the file on the GitHub website and save", "Once saved, Cloudflare republishes your site with the new content"],
+    caution: "Chatting with an AI does not publish your site automatically. You make the change on GitHub yourself.",
   },
-  support: {
-    heading: "In-person setup support",
-    lead: "If this is your first website, we can help you set it up in person.",
-    items: ["Initial setup of the template", "Site name and biography", "Replacing photos", "Entering lesson details", "Help with domain and server settings", "Help with publishing", "How to update the site with AI"],
-    note: "Online support is in preparation. In-person support may not be available in every area.",
+  service: {
+    heading: "Price and what is included",
+    body: "The price, what the package includes and how to order are explained on the website service page.",
+    button: "Go to the website service page",
+    consult: "Go to the consultation form",
   },
-  pricing: {
-    heading: "Planned prices",
-    provisional: "Prices are provisional and may change. The templates are not on sale yet.",
-    plans: [
-      { key: "template", name: "Template + guide", body: "For those who will set up and publish it themselves.", includes: ["One template (five pages)", "Guide to the files and settings, including updating with AI", "Publishing guide"] },
-      { key: "withSupport", name: "With in-person support", body: "For those who want detailed adjustments and hands-on teaching.", includes: ["Everything in Template + guide", "In-person customisation", "A lesson on using AI and other tools"] },
-    ],
-    yen: (n) => `¥${n.toLocaleString("en-US")}`,
-    extraHeading: "Costs not included",
-    extras: ["Domain and web hosting", "AI service fees (if you use a paid plan)", "Custom design changes or new features", "Outside services needed to actually receive bookings and enquiries (forms in the demos send nothing)"],
-    overseas: "Prices and purchase options for customers outside Japan have not been decided yet.",
-  },
-  consult: { heading: "Consultation and quote", body: "Starting from a demo design, we tailor the colours, text, photos and forms to your business. Ask us for a free quote.", button: "Ask for a quote" },
-  backToWeb: "Back to Web & AI",
 };
 
 export function templateCopy(locale: Locale): Copy {
