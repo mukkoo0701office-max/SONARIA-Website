@@ -1,5 +1,6 @@
 # プレビュー用ビルドをブラウザで開いて撮影・操作確認する（PR 用）。
-# 撮影した画像と確認結果は ci/screenshots ブランチに保存する（レビュー用。本番には関係しない）。
+# 撮影した画像と確認結果は ci/screenshots-pr-<PR番号> ブランチに保存する（レビュー用。本番には関係しない）。
+# PR ごとに分けるのは、別の PR で撮り直しても、前の PR のコメントの写真が消えないようにするため。
 name: Visual check
 
 on:
@@ -10,6 +11,12 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write  # 撮影した画面を PR にコメントで貼るため
+
+# 同じ PR で続けて撮ったときは順番に並べる（写真の保存先が PR ごとなので、別の PR とはぶつからない）
+concurrency:
+  group: visual-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   screenshots:
@@ -34,6 +41,7 @@ jobs:
           SONARIA_ADMIN_PREVIEW: "1"
 
       - name: Serve and capture
+        id: capture
         working-directory: frontend
         run: |
           mkdir -p /tmp/site && cp -r out /tmp/site/SONARIA-Website
@@ -50,7 +58,49 @@ jobs:
           [ -d /tmp/shots ] || exit 0
           cd /tmp/shots
           git init -q
-          git checkout -q -b ci/screenshots
+          git checkout -q -b "ci/screenshots-pr-${{ github.event.pull_request.number }}"
           git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "screenshots for ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci/screenshots
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "ci/screenshots-pr-${{ github.event.pull_request.number }}"
+          echo "SHOTS_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      # 運営者がスマホで PR を開いたとき、主な画面の写真がそのまま見えるようにする。
+      # 写真は ci/screenshots ブランチの、この回のコミットを指す（公開リポジトリなので PR 内で表示される）。
+      # コメントは PR ごとに1つだけにして、撮り直すたびに書き換える。
+      - name: Post screenshots to the PR
+        if: always() && env.SHOTS_SHA != ''
+        continue-on-error: true  # コメントが貼れなくても、撮影の結果（成否）は変えない
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          CAPTURE: ${{ steps.capture.outcome }}
+        run: |
+          cd /tmp/shots
+          base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${SHOTS_SHA}"
+          marker="<!-- visual-check-screenshots -->"
+          {
+            echo "$marker"
+            if [ "$CAPTURE" != "success" ]; then
+              echo "> **一部の撮影に失敗しています。** 下の写真だけで判断せず、Actions の記録を確認してください。"
+              echo
+            fi
+            echo "### 画面の写真（スマホ幅 390px）"
+            echo "撮影：$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')（日本時間）。プレビュー用のビルドを撮ったもので、本番ではありません。"
+            echo
+            # 日本語の主なページ（スマホ幅・ページ全体）。撮っていないページは飛ばす
+            for name in home scores teachers teacher-profile teacher-register performance lesson-book contact; do
+              f="mobile-ja-${name}.png"
+              [ -f "$f" ] || continue
+              echo "**${f%.png}**"
+              echo
+              echo "<img src=\"${base}/${f}\" width=\"300\">"
+              echo
+            done
+            echo "すべての写真（PC 幅を含む）：https://github.com/${GITHUB_REPOSITORY}/tree/${SHOTS_SHA}"
+          } > /tmp/comment.md
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -F body=@/tmp/comment.md >/dev/null
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@/tmp/comment.md >/dev/null
+          fi
