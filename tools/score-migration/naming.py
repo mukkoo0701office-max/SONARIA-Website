@@ -101,6 +101,15 @@ def unique_names(items: list[tuple[dict, dict, dict]]) -> dict[tuple[str, str], 
             stem, ext = n.rsplit(".", 1)
             n = f"{stem}-{slug(wid.split('-')[-1].capitalize())}.{ext}"
         out[(wid, aid)] = n
+    # それでも同じ名前が残る組（同じ作品・同じパートで、ラベルが英字にならないもの）は、ファイル ID を付けて区別する。
+    # 2026-12-10: haydn-cello-concerto-1 の viola と viola-2 が同じ名前になり、リリースのファイルが上書きされたため
+    counts2: dict[str, int] = {}
+    for n in out.values():
+        counts2[n] = counts2.get(n, 0) + 1
+    for key, n in list(out.items()):
+        if counts2[n] > 1:
+            stem, ext = n.rsplit(".", 1)
+            out[key] = f"{stem}-{slug(key[1].capitalize())}.{ext}"
     return out
 
 
