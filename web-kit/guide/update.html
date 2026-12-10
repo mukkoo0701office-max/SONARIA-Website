@@ -43,7 +43,7 @@
   <h2 id="ai">1. AI に貼る</h2>
   <ol class="steps">
     <li><span class="where">ブラウザで</span>ChatGPT（<a href="https://chatgpt.com/">https://chatgpt.com/</a>）か Claude（<a href="https://claude.ai/">https://claude.ai/</a>）を開き、ログインして新しいチャットを始めます。無料プランで使えます</li>
-    <li><span class="where">別のタブで GitHub のリポジトリを開き、ファイルの一覧から</span>「AI_INSTRUCTIONS.md」を押します。ファイルの右上にある「Copy raw file」（四角が 2 つ重なったマーク）を押すと、全文がコピーされます。AI の入力欄に貼り付けます</li>
+    <li><span class="where">別のタブで GitHub のリポジトリを開き、ファイルの一覧から</span>「AI_INSTRUCTIONS.md」を押します。ファイルの中身が表示されたら、中身の上にある帯の右側の「Copy raw file」（四角が 2 つ重なったマーク）を押すと、全文がコピーされます。AI の入力欄に貼り付けます</li>
     <li>同じように、ファイルの一覧から「content.js」を開いて「Copy raw file」を押し、AI の入力欄の続きに貼り付けます</li>
     <li>そのあとに「直したい内容」を書きます。書き方は<a href="prompts.html">プロンプト集</a>からコピーして、［　］の中を書き換えると確実です</li>
     <li>送信します</li>
@@ -101,7 +101,7 @@
     <p class="box-title">貼るのは枠の中身だけ</p>
     <ul>
       <li>AI の答えの「変更点」や「以下が全文です」などの説明の文、枠の前後に付く <code>```</code> の行は貼りません。貼ると検査が止まります</li>
-      <li>「コピー」のボタンが無く、手で選ぶときは、<code>/*</code>（説明が無ければ <code>export default {</code>）から最後の <code>};</code> までを選びます</li>
+      <li>「コピー」のボタンが無く、手で選ぶときは、<code>/*</code> から最後の <code>};</code> までを選びます。<code>/*</code> 〜 <code>*/</code> の説明欄が無い答えなら、<code>export default {</code> から <code>};</code> までです。説明欄は残しても消しても動きますが、残すことをおすすめします</li>
       <li>変わった部分だけを探して貼り直すと、カンマや括弧の位置がずれて壊れやすくなります。いつも全文で置き換えてください</li>
     </ul>
   </div>

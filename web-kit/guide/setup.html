@@ -82,17 +82,10 @@
     <li>「Add people」を押し、STRAURA からお知らせする GitHub のユーザー名を入れます</li>
     <li>候補に出た名前を選び、「Add … to this repository」を押します</li>
   </ol>
-  <p>共同編集者はファイルを書き換えられますが、リポジトリの削除や公開範囲の変更はできません。STRAURA は招待を受けたあと、ホームページの中身をこのリポジトリに入れます。</p>
+  <p>共同編集者はファイルを書き換えられますが、リポジトリの削除や公開範囲の変更はできません。STRAURA は招待を受け、5. の接続が済んだあと、ホームページの中身をこのリポジトリに入れます。</p>
 
-  <h2 id="merge">5. STRAURA が入れた中身を取り込む</h2>
-  <p>STRAURA は中身を「Pull request」（変更の提案）の形で届けます。取り込むのはお客さまの操作です。</p>
-  <ol class="steps">
-    <li><span class="where">リポジトリの画面の上</span>「Pull requests」を押し、STRAURA が作った行を開きます</li>
-    <li>下のほうに緑のチェックと「All checks have passed」が出ていることを確かめます（自動の検査が通った印です）</li>
-    <li>「Merge pull request」を押し、続けて「Confirm merge」を押します</li>
-  </ol>
-
-  <h2 id="pages">6. Cloudflare Pages とつないで、はじめて公開する</h2>
+  <h2 id="pages">5. Cloudflare Pages とつなぐ</h2>
+  <p>STRAURA が中身を入れる前に、公開のしくみをつないでおきます。こうしておくと、STRAURA が届ける変更の提案ごとに、確認用のページ（プレビュー）がお客さまの Cloudflare に自動でできます。</p>
   <ol class="steps">
     <li><span class="where">Cloudflare のダッシュボード（<a href="https://dash.cloudflare.com/">https://dash.cloudflare.com/</a>）の左のメニュー</span>「Workers &amp; Pages」を押します</li>
     <li>「Create application」を押し、「Continue to Pages」（または「Pages」のタブ）を選びます</li>
@@ -116,8 +109,19 @@
     </table>
   </div>
   <ol class="steps" start="7">
-    <li>「Save and Deploy」を押します。1〜3 分ほどで組み立てが終わり、「Success」と表示されます</li>
-    <li>表示された「○○.pages.dev」の URL を開き、パソコンとスマホの両方でホームページが見られることを確かめます</li>
+    <li>「Save and Deploy」を押します</li>
+    <li>この時点ではリポジトリにまだ中身が無いため、最初の組み立ては失敗（「Failed」）と表示されます。故障ではないので、そのままでかまいません。STRAURA に「つなぎました」とお知らせください</li>
+  </ol>
+
+  <h2 id="merge">6. プレビューで確認して、はじめて公開する</h2>
+  <p>STRAURA は中身を「Pull request」（変更の提案）の形で届けます。公開の前に確認用のページ（プレビュー）を見ていただき、修正（1 回）を反映したうえで、お客さまが承認して取り込みます。取り込んだ時点で公開されます。</p>
+  <ol class="steps">
+    <li><span class="where">リポジトリの画面の上</span>「Pull requests」を押し、STRAURA が作った行を開きます</li>
+    <li>下のほうに緑のチェックと「All checks have passed」が出ていることを確かめます（自動の検査が通った印です）</li>
+    <li>STRAURA からお知らせするプレビューの URL（「○○.pages.dev」で始まるアドレス）を開き、パソコンとスマホの両方で内容を確かめます。プレビューは検索には出ませんが、URL を知っていれば誰でも見られます</li>
+    <li>直してほしいところは、まとめて STRAURA に伝えます。STRAURA が直すと、同じ Pull request のプレビューが新しくなります</li>
+    <li>内容に問題がなければ、「Merge pull request」を押し、続けて「Confirm merge」を押します。これが公開の承認になります</li>
+    <li>2〜5 分ほどで Cloudflare が組み立てて公開します。「Workers &amp; Pages」→ このサイト で表示される「○○.pages.dev」の URL を開き、ホームページが見られることを確かめます</li>
   </ol>
   <div class="box note">
     <p class="box-title">このあとは自動で公開されます</p>

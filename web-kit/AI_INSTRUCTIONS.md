@@ -45,7 +45,7 @@
 
 | 場所 | 項目 | 書き方 |
 |---|---|---|
-| `site` | `name`（必須・40 文字まで）、`nameSub`、`description`（必須）、`footerNote` | 文字 |
+| `site` | `name`（必須・40 文字まで）、`nameSub`（40 文字まで）、`description`（必須）、`footerNote` | 文字 |
 | `site` | `siteUrl`、`ogImage`、`favicon` | URL は `"https://…"`、写真は `"images/…"`。依頼者に言われたときだけ変える |
 | `site` | `lang` | `"ja"` か `"en"` |
 | `site` | `businessType` | 業種の英語名（いまの値を残す。迷ったら `"LocalBusiness"`） |
@@ -54,14 +54,14 @@
 | `design` | `accentColor` | ボタンとリンクの色を 1 色だけ差し替える。`"#2F5D50"` の形（`#` と 6 けた）。濃い色だけ使える |
 | `business` | `phone`、`email`、`hoursNote` | 文字。メールは `"info@example.jp"` の形 |
 | `business.address` | `postalCode`、`region`、`city`、`street` | 文字 |
-| `business.hours` | `[ { day: "火〜金", time: "14:00〜20:00" }, … ]` | 曜日のまとまりごとに 1 行。時刻は半角の `14:00` の形 |
+| `business.hours` | `[ { day: "火〜金", time: "14:00〜20:00" }, … ]` | 曜日のまとまりごとに 1 行（14 行まで）。`day`・`time` とも必須。時刻は半角の `14:00` の形 |
 | `sns` | `[ { label: "Instagram", url: "https://…" } ]` | 10 個まで |
 | `forms` | `method`、`to`、`endpoint` | 下の「6. してはいけないこと」を参照 |
 
 ### ページ（`pages`）
 
 - ページは **5 つまで**。1 番目のページがホームになります
-- 各ページの項目：`slug`（必須。半角の英小文字・数字・ハイフン）、`nav`（必須。メニューの名前・12 文字まで）、`title`（必須・40 文字まで）、`description`（必須・50〜120 文字が目安）、`intro`（ホーム以外のページの見出し。`heading`・`lead`・`image`・`alt`）、`sections`（部品の一覧）
+- 各ページの項目：`slug`（必須。半角の英小文字・数字・ハイフン）、`nav`（必須。メニューの名前・12 文字まで）、`title`（必須・40 文字まで）、`description`（必須・50〜120 文字が目安）、`intro`（ホーム以外のページの見出し。`heading`（`intro` を書くなら必須）・`lead`・`image`・`alt`）、`sections`（部品の一覧）
 - `slug` を変えるとページの URL が変わります。既存のページの `slug` は、依頼者が望んだときだけ変える
 - ボタンは `{ label: "ボタンの文字", page: "移動先の slug" }`。部品へ移動するときは `page: "contact#contact-form"`。外のサイトへは `page` の代わりに `url: "https://…"`。移動先のページは `pages` に実在するものだけ
 
