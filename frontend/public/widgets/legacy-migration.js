@@ -2,13 +2,14 @@
  * STRAURA: 旧ホームページ（Jimdo Creator / www.mukkoo0701music.jp）に置く「サイト移行のお知らせ」ウィジェット
  * 正本: docs/legacy-site/MIGRATION_WIDGET.md
  *
- * 使い方（Jimdo の「ウィジェット/HTML」に貼る）:
- *   <straura-migration variant="top"><a href="https://straura.jp/ja/">新しいホームページ「STRAURA」はこちら</a></straura-migration>
+ * 使い方（Jimdo の「ウィジェット/HTML」に貼る。Jimdo は保存時に独自タグを消すので div で書く）:
+ *   <div data-straura-migration="top"><a href="https://straura.jp/ja/">新しいホームページ「STRAURA」はこちら</a></div>
  *   <script src="https://straura.jp/widgets/legacy-migration.js" defer></script>
  *
  * 属性:
- *   variant = "top"（トップ用・大型） | "lesson"（旧レッスンページ用・小型） | "scores"（旧楽譜ページ用・小型）
- *   heading-level = 2〜4（見出しのレベル。省略時は 2）
+ *   data-straura-migration = "top"（トップ用・大型） | "lesson"（旧レッスンページ用・小型） | "scores"（旧楽譜ページ用・小型）
+ *   data-heading-level = 2〜4（見出しのレベル。省略時は 2）
+ *   ※ Jimdo 以外では <straura-migration variant="top" heading-level="2"> とも書ける
  *
  * 見た目は STRAURA のトップ（HeroCarousel）に合わせる:
  *   写真＋ネイビーのグラデーション／ゴールドの小さな英字ラベル／明朝系の見出し／STRAURA のテキストロゴ（Georgia）／ピル型ボタン
@@ -24,7 +25,7 @@
 (function () {
   "use strict";
   if (!window.customElements || !Element.prototype.attachShadow) return; // 古いブラウザは予備のリンクのまま
-  if (customElements.get("straura-migration")) return; // 同じページに複数貼っても二重定義しない
+  // 同じページに何度貼っても、すでに置いたものには二度描画しない（mount の data-straura-mounted で判定）
 
   var SITE = "https://straura.jp/ja";
   // 写真はこのスクリプトと同じ場所の img/ から読む（本番は https://straura.jp/widgets/img/。確認用ページではリポジトリ内のファイル）
@@ -231,19 +232,32 @@
       '</div></section>';
   }
 
-  class StrauraMigration extends HTMLElement {
-    connectedCallback() {
-      if (this.shadowRoot) return;
-      var variant = this.getAttribute("variant");
-      if (!Object.prototype.hasOwnProperty.call(CONTENT, variant)) variant = "top"; // 想定外の値はトップ用にする
-      var level = parseInt(this.getAttribute("heading-level"), 10);
-      if (!(level >= 2 && level <= 4)) level = 2;
-      var id = "straura-migration-heading-" + ++uid;
-      var c = CONTENT[variant];
-      var html = variant === "top" ? renderTop(c, level, id) : renderCompact(c, variant, level, id);
-      this.attachShadow({ mode: "open" }).innerHTML = "<style>" + CSS + "</style>" + html;
-    }
+  // 要素の中身を Shadow DOM のウィジェットに置き換える（予備のリンクは表示されなくなる）
+  function mount(el, variant, levelAttr) {
+    if (el.shadowRoot || el.getAttribute("data-straura-mounted")) return;
+    if (!Object.prototype.hasOwnProperty.call(CONTENT, variant)) variant = "top"; // 想定外の値はトップ用にする
+    var level = parseInt(levelAttr, 10);
+    if (!(level >= 2 && level <= 4)) level = 2;
+    var id = "straura-migration-heading-" + ++uid;
+    var c = CONTENT[variant];
+    var html = variant === "top" ? renderTop(c, level, id) : renderCompact(c, variant, level, id);
+    el.setAttribute("data-straura-mounted", "1");
+    el.attachShadow({ mode: "open" }).innerHTML = "<style>" + CSS + "</style>" + html;
   }
 
-  customElements.define("straura-migration", StrauraMigration);
+  // 書き方1: <straura-migration variant="top">（Jimdo 以外のサイト向け）
+  if (!customElements.get("straura-migration")) {
+    customElements.define("straura-migration", class extends HTMLElement {
+      connectedCallback() { mount(this, this.getAttribute("variant"), this.getAttribute("heading-level")); }
+    });
+  }
+
+  // 書き方2: <div data-straura-migration="top">（Jimdo 用）
+  // Jimdo の「ウィジェット/HTML」は保存時に知らないタグ（straura-migration）を消すため、普通の div で置けるようにする
+  function scan() {
+    var list = document.querySelectorAll("div[data-straura-migration]");
+    for (var i = 0; i < list.length; i++) mount(list[i], list[i].getAttribute("data-straura-migration"), list[i].getAttribute("data-heading-level"));
+  }
+  scan();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
 })();
