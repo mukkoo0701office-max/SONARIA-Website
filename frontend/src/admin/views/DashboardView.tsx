@@ -21,7 +21,7 @@ export default function DashboardView() {
   const months = lastMonths(today, 12);
 
   const data = useAdminData(async (repo) => {
-    const [inquiries, analytics, revenue, teachers, suspicious, calendar, notifications] = await Promise.all([
+    const [inquiries, analytics, revenue, teachers, suspicious, calendar, notifications, analyticsConnected] = await Promise.all([
       repo.listInquiries(),
       repo.listAnalytics(lastDays(today, 7)[0], lastDays(today, 1)[0]),
       repo.listRevenue(),
@@ -29,8 +29,9 @@ export default function DashboardView() {
       repo.listSuspiciousClients(),
       repo.listCalendarEvents(),
       repo.listNotifications(),
+      repo.analyticsConnected(),
     ]);
-    return { inquiries, analytics, revenue, teachers, suspicious, calendar, notifications };
+    return { inquiries, analytics, revenue, teachers, suspicious, calendar, notifications, analyticsConnected };
   });
 
   const d = data.data;
@@ -105,8 +106,9 @@ export default function DashboardView() {
           </div>
         </section>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-          <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={<Badge tone="neutral">{t.common.demo}</Badge>} href={adminRoutes.analytics} />
-          <StatTile label={t.dashboard.todayVisitors} value={fmtNumber(traffic.visitors[traffic.visitors.length - 1] ?? 0, locale)} href={adminRoutes.analytics} />
+          {/* GA4 につながっていないときだけ「未接続」を出す（0 を本当の数字と取り違えないため。以前は接続の有無に関係なく「デモ」と出ていた） */}
+          <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
+          <StatTile label={t.dashboard.todayVisitors} value={fmtNumber(traffic.visitors[traffic.visitors.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
           <StatTile
             label={t.dashboard.monthRevenue}
             value={money(monthSum)}
