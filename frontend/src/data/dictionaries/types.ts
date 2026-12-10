@@ -398,6 +398,9 @@ export type Dictionary = {
     steps: readonly string[];
     rulesHeading: string;
     rules: readonly string[];
+    meritsHeading: string;
+    merits: readonly string[];
+    message: { label: string; heading: string; paragraphs: readonly string[]; signature: string; more: string };
     publicHeading: string;
     publicHelp: string;
     privateHeading: string;

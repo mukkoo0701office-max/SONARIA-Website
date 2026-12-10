@@ -805,6 +805,27 @@ export const de: Dictionary = {
       "Unterrichtsgebühren werden nicht angezeigt",
       "Wir können eine Bewerbung nach Prüfung ablehnen",
     ],
+    // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
+    meritsHeading: "Eintrag bei STRAURA",
+    merits: [
+      "Registrierung, Eintrag und Anfragen sind völlig kostenlos (keine Provision)",
+      "Wir verweisen auf Ihre eigene Website und Ihre sozialen Medien",
+      "Keine Mitgliedschaft bei STRAURA nötig",
+      "Ideal für selbstständig Unterrichtende",
+    ],
+    message: {
+      label: "Eine Nachricht des Gründers",
+      heading: "Ein Ort, an dem Musikerinnen und Musiker freier arbeiten können.",
+      paragraphs: [
+        "Ich habe an der Tokyo University of the Arts Violine studiert und bin bis heute als Musiker und Lehrer tätig.",
+        "Als Musiker möchte ich, dass Lehrkräfte und Schüler direkt zueinanderfinden können, ohne Musikschule oder Agentur. Deshalb habe ich die Lehrkräftesuche von STRAURA ins Leben gerufen.",
+        "Besonders freue ich mich, wenn Lehrkräfte, die selbstständig unterrichten, diesen Ort nutzen.",
+        "Es fallen keine Eintragungs- oder Vermittlungsgebühren an. Sie können Ihre eigene Website und Ihre sozialen Medien vorstellen und STRAURA als neuen Zugang zu Schülern nutzen.",
+        "Ich hoffe, dass viele Lehrkräfte mitmachen und wir gemeinsam einen Ort schaffen, der Lehrkräften und Schülern gleichermaßen nützt.",
+      ],
+      signature: "Yuki Mukoyama, Gründer von STRAURA",
+      more: "Weiterlesen",
+    },
     publicHeading: "Öffentliches Profil",
     publicHelp: "Wird nach der Freigabe in der Lehrkräftesuche und im Kurzprofil angezeigt.",
     privateHeading: "Nur für die Prüfung (nicht veröffentlicht)",

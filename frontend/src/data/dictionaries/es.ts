@@ -805,6 +805,27 @@ export const es: Dictionary = {
       "No se muestran los precios de las clases",
       "Podemos rechazar una solicitud tras revisarla",
     ],
+    // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
+    meritsHeading: "Aparecer en STRAURA",
+    merits: [
+      "Registro, publicación y consultas totalmente gratuitos (sin comisión)",
+      "Dirigimos a los alumnos a tu propio sitio web y redes sociales",
+      "No necesitas afiliarte a STRAURA",
+      "Ideal para profesores que dan clases por su cuenta",
+    ],
+    message: {
+      label: "Mensaje del fundador",
+      heading: "Un lugar donde los músicos puedan trabajar con más libertad.",
+      paragraphs: [
+        "Estudié violín en la Universidad de las Artes de Tokio y sigo actuando y enseñando hoy en día.",
+        "Como músico, quiero que profesores y alumnos puedan encontrarse directamente, sin pasar por una escuela de música ni una agencia. Por eso creé el buscador de profesores de STRAURA.",
+        "Me gustaría especialmente que lo aprovecharan los profesores que dan clases por su cuenta.",
+        "No hay cuotas de publicación ni comisiones. Puedes presentar tu propio sitio web y tus redes sociales, y usar STRAURA como una nueva vía para que los alumnos te encuentren.",
+        "Espero que muchos profesores se unan, para que juntos hagamos crecer un lugar valioso tanto para profesores como para alumnos.",
+      ],
+      signature: "Yuki Mukoyama, fundador de STRAURA",
+      more: "Seguir leyendo",
+    },
     publicHeading: "Perfil público",
     publicHelp: "Se muestra en la búsqueda de profesores y en el perfil breve tras la aprobación.",
     privateHeading: "Solo para la revisión (no se publica)",
