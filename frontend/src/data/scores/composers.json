@@ -2363,5 +2363,192 @@
     "position": "A composer and organist active in Paris, known for his Violin Sonata and organ works."
    }
   }
+ },
+ {
+  "id": "holst",
+  "name": {
+   "ja": "グスターヴ・ホルスト",
+   "en": "Gustav Holst",
+   "original": "Gustav Holst"
+  },
+  "short": {
+   "ja": "ホルスト",
+   "en": "Holst"
+  },
+  "aliases": [
+   "Holst",
+   "ホルスト"
+  ],
+  "born": "1874-09-21",
+  "died": "1934-05-25",
+  "nationality": {
+   "ja": "イギリス",
+   "en": "United Kingdom"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Holst,_Gustav"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスの作曲家で、管弦楽組曲《惑星》で知られます。ロンドンの女学校で長く音楽を教え、生徒のために弦楽合奏曲を書きました。"
+   },
+   "en": {
+    "position": "An English composer best known for The Planets. He taught music for many years at a girls' school in London and wrote string orchestra works for his pupils."
+   }
+  }
+ },
+ {
+  "id": "suk",
+  "name": {
+   "ja": "ヨセフ・スーク",
+   "en": "Josef Suk",
+   "original": "Josef Suk"
+  },
+  "short": {
+   "ja": "スーク",
+   "en": "Suk"
+  },
+  "aliases": [
+   "Suk",
+   "スーク"
+  ],
+  "born": "1874-01-04",
+  "died": "1935-05-29",
+  "nationality": {
+   "ja": "チェコ",
+   "en": "Czech Republic"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Suk,_Josef"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェコの作曲家・ヴァイオリニストで、ドヴォルザークの弟子にして娘婿です。ボヘミア四重奏団の第2ヴァイオリン奏者としても活躍しました。"
+   },
+   "en": {
+    "position": "A Czech composer and violinist, Dvořák's pupil and son-in-law. He was also second violinist of the Bohemian Quartet."
+   }
+  }
+ },
+ {
+  "id": "janacek",
+  "name": {
+   "ja": "レオシュ・ヤナーチェク",
+   "en": "Leoš Janáček",
+   "original": "Leoš Janáček"
+  },
+  "short": {
+   "ja": "ヤナーチェク",
+   "en": "Janáček"
+  },
+  "aliases": [
+   "Janáček",
+   "Janacek",
+   "ヤナーチェク"
+  ],
+  "born": "1854-07-03",
+  "died": "1928-08-12",
+  "nationality": {
+   "ja": "チェコ",
+   "en": "Czech Republic"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Jan%C3%A1%C4%8Dek,_Leo%C5%A1"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェコのモラヴィア地方出身の作曲家で、オペラや弦楽四重奏曲で知られます。"
+   },
+   "en": {
+    "position": "A composer from Moravia in the Czech lands, known for his operas and string quartets."
+   }
+  }
+ },
+ {
+  "id": "nielsen",
+  "name": {
+   "ja": "カール・ニールセン",
+   "en": "Carl Nielsen",
+   "original": "Carl Nielsen"
+  },
+  "short": {
+   "ja": "ニールセン",
+   "en": "Nielsen"
+  },
+  "aliases": [
+   "Nielsen",
+   "ニールセン"
+  ],
+  "born": "1865-06-09",
+  "died": "1931-10-03",
+  "nationality": {
+   "ja": "デンマーク",
+   "en": "Denmark"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Nielsen,_Carl"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "デンマークを代表する作曲家で、6つの交響曲で知られます。王立劇場のオーケストラでヴァイオリンを弾いていました。"
+   },
+   "en": {
+    "position": "Denmark's leading composer, known for his six symphonies. He played violin in the Royal Theatre orchestra."
+   }
+  }
+ },
+ {
+  "id": "handel",
+  "name": {
+   "ja": "ゲオルク・フリードリヒ・ヘンデル",
+   "en": "George Frideric Handel",
+   "original": "Georg Friedrich Händel"
+  },
+  "short": {
+   "ja": "ヘンデル",
+   "en": "Handel"
+  },
+  "aliases": [
+   "Handel",
+   "Händel",
+   "ヘンデル"
+  ],
+  "born": "1685-02-23",
+  "died": "1759-04-14",
+  "nationality": {
+   "ja": "イギリス（ドイツ生まれ）",
+   "en": "England (born in Germany)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Handel,_George_Frideric"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツに生まれ、ロンドンで活躍したバロックの作曲家です。オラトリオ《メサイア》や合奏協奏曲で知られます。"
+   },
+   "en": {
+    "position": "A Baroque composer born in Germany who made his career in London, known for Messiah and his concerti grossi."
+   }
+  }
  }
 ]

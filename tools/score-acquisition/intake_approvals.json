@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-10（2回目）: 弦楽合奏曲 21 作品を追加（ホルスト「セントポール組曲」・モーツァルト K.138・バッハ「ブランデンブルク協奏曲第3番」・スーク・ヤナーチェク・ニールセン・グリーグ Op.34・チャイコフスキー「エレジー」・アレンスキー Op.35a・エルガー「序奏とアレグロ」・ヘンデル Op.6・メンデルスゾーン「弦楽のための交響曲」第1〜8・10・13番）。全パートが 1 ファイルの 3 作品はパートごとに分割して登録。メンデルスゾーン第9番はファイルが届かず保留、同じファイルの重複 14 件は除外（記録: docs/score-acquisition/excluded-20261210.md）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -15003,6 +15003,2289 @@
        "sha256": "b621d6eb006945fceaa39853eba14ca264c98cd0934367c07afa8b5d05b10e04",
        "pages": 11,
        "imslpFileId": "300257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holst-st-pauls-suite",
+   "composerId": "holst",
+   "title": {
+    "ja": "セントポール組曲 Op.29-2",
+    "en": "St Paul's Suite, Op. 29 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "29-2"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "modern",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: St. Paul's Suite, Op.29 No.2 (Holst, Gustav)",
+     "url": "https://imslp.org/wiki/St._Paul%27s_Suite%2C_Op.29_No.2_%28Holst%2C_Gustav%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-247532",
+     "label": {
+      "ja": "Goodwin & Tabb 版のパート譜",
+      "en": "Goodwin & Tabb parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "247532",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/247532",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Goodwin & Tabb , 1922.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #247532, #247533, #247534, #247535, #247536",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP247532-PMLP48902-St_Paul's_Suite_Violin_I.pdf",
+       "sha256": "a2008c19f43f5b6b23e6de13802f20be180208f5b24193215dbcf1cd26aab45a",
+       "pages": 10,
+       "imslpFileId": "247532"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP247533-PMLP48902-St_Paul's_Suite_Violin_II.pdf",
+       "sha256": "b01a873ad9ab793bcb17bd8988db504cb635cacdb1bd26267e4ca99794eb0c50",
+       "pages": 10,
+       "imslpFileId": "247533"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP247534-PMLP48902-St_Paul's_Suite_Viola.pdf",
+       "sha256": "421174441d64d7f6965c19696bd640f890b8081f267f7fddd1950b36e38c8e7f",
+       "pages": 9,
+       "imslpFileId": "247534"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP247535-PMLP48902-St_Paul's_Suite_Cello.pdf",
+       "sha256": "6e8556e88170cedf2b1653ee2ba85a7022cecfb7fc8dcdb00e112bf016704cda",
+       "pages": 9,
+       "imslpFileId": "247535"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP247536-PMLP48902-St_Paul's_Suite_Bass.pdf",
+       "sha256": "cebb1560e7845d79a5f988883fa69fa5c32bc4e20f3d627338af15510fa46702",
+       "pages": 6,
+       "imslpFileId": "247536"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-divertimento-k138",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ディヴェルティメント ヘ長調 K.138",
+    "en": "Divertimento in F major, K. 138"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "138"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "classical",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Divertimento in F major, K.138/125c (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Divertimento_in_F_major%2C_K.138/125c_%28Mozart%2C_Wolfgang_Amadeus%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-1017964",
+     "label": {
+      "ja": "A. E. Bonds の浄書によるパート譜（CC0）",
+      "en": "Parts engraved by A. E. Bonds (CC0)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "1017964",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/1017964",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Alan Ernest Bonds",
+       "IMSLP の著作権表示: Creative Commons Zero 1.0",
+       "IMSLP の利用者（Alan Ernest Bonds）が浄書したパート譜（CC0。作成者名の表示は不要）",
+       "IMSLP ファイル番号: #1017964, #1017965, #1017966, #1017967",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP1017964-PMLP130717-K138_-Vln_1_Part-.pdf",
+       "sha256": "0c7720f5ab640e710657c81d83eb2de708d0f36993cdbd00ce08a70a3092ec7e",
+       "pages": 7,
+       "imslpFileId": "1017964"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP1017965-PMLP130717-K138_-Vln_2_Part-.pdf",
+       "sha256": "ec01a71f51968fb1ce4bee5799101677d464762d74162d1b3a80f52aca10b95e",
+       "pages": 7,
+       "imslpFileId": "1017965"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP1017966-PMLP130717-K138_-Viola_Part-.pdf",
+       "sha256": "9474ca7e63299a2c7990259d671ac4732173d0fbae484e4af0825674247e9e93",
+       "pages": 7,
+       "imslpFileId": "1017966"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP1017967-PMLP130717-K138_-Cello_&_Bass_Part-.pdf",
+       "sha256": "5bb76fc725f885cd10de332a01d2d58a90749c929b20016101a281f1ab5c3b0f",
+       "pages": 7,
+       "imslpFileId": "1017967",
+       "label": {
+        "ja": "チェロ・コントラバス",
+        "en": "Cello & Bass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bach-brandenburg-concerto-3",
+   "composerId": "bach",
+   "title": {
+    "ja": "ブランデンブルク協奏曲第3番 ト長調 BWV1048",
+    "en": "Brandenburg Concerto No. 3 in G major, BWV 1048"
+   },
+   "catalog": [
+    {
+     "type": "bwv",
+     "value": "1048"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 10,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "concerto",
+   "era": "baroque",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Brandenburg Concerto No.3 in G major, BWV 1048 (Bach, Johann Sebastian)",
+     "url": "https://imslp.org/wiki/Brandenburg_Concerto_No.3_in_G_major%2C_BWV_1048_%28Bach%2C_Johann_Sebastian%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-57478",
+     "label": {
+      "ja": "Mutopia Project の浄書によるパート譜（CC BY）",
+      "en": "Parts engraved by the Mutopia Project (CC BY)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "57478",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/57478",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Mutopia Project , 2004.",
+       "IMSLP の著作権表示: Creative Commons Attribution 3.0",
+       "Mutopia Project の浄書（2004・CC BY 3.0。表示には作成者名が必要）。IMSLP では全パートが 1 ファイル（76 ページ）のため、パートごとに分割して登録（元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
+       "IMSLP ファイル番号: #57478",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP57478-split-01-violin1.pdf",
+       "sha256": "ff4066a1b81737e2918b6e4c4ba1e94e3c853f5dd4598e074ce4658a26ccc419",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP57478-split-02-violin2.pdf",
+       "sha256": "2be6ad799ce2098fd766345430b0c0bc75c2c3b40a2b71ff23fe6b558299eae9",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "violin3",
+       "part": "other",
+       "intake_file": "IMSLP57478-split-03-violin3.pdf",
+       "sha256": "cfb2e9c05a5ea8e45e014cddecc360b25fa16e2057f1aad3fa9f4f8a9e0abf97",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "ヴァイオリン 第3",
+        "en": "Violin III"
+       }
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "intake_file": "IMSLP57478-split-04-viola1.pdf",
+       "sha256": "3767ccd0c39321b48f18ba125df03f7c8ae727b29bab686e188bd4b91daefaf2",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "intake_file": "IMSLP57478-split-05-viola2.pdf",
+       "sha256": "b1cb3e9a75c28e60a563c407d4fa9c2f9de53bc7a3028263eec7999859498459",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "viola-3",
+       "part": "viola",
+       "intake_file": "IMSLP57478-split-06-viola3.pdf",
+       "sha256": "9fd32406ac197f1e8bd015da8d0b723b9618cb8679ff1e39c75f95a862c02c32",
+       "pages": 8,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第3",
+        "en": "III"
+       }
+      },
+      {
+       "id": "cello-1",
+       "part": "cello",
+       "intake_file": "IMSLP57478-split-07-cello1.pdf",
+       "sha256": "2627092faa23c500686d9fb132a6598d457ab17e19c3da377aa808e8c00aa5ba",
+       "pages": 7,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "cello-2",
+       "part": "cello",
+       "intake_file": "IMSLP57478-split-08-cello2.pdf",
+       "sha256": "9118caaaa8d28cecb582e2556cc597afee54b016d57e2325dd4b0d6e1ff6d434",
+       "pages": 7,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello-3",
+       "part": "cello",
+       "intake_file": "IMSLP57478-split-09-cello3.pdf",
+       "sha256": "f46d578897c8c548beecf9be515b84b55809e8c73b9eb8b2a692a601657045de",
+       "pages": 7,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "第3",
+        "en": "III"
+       }
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP57478-split-10-violone-cembalo.pdf",
+       "sha256": "286fbd27520fb33797d6c510ac3851387556ded131194e4f30b2e53befd5f472",
+       "pages": 7,
+       "imslpFileId": "57478",
+       "label": {
+        "ja": "ヴィオローネ・チェンバロ",
+        "en": "Violone & Cembalo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suk-serenade-for-strings",
+   "composerId": "suk",
+   "title": {
+    "ja": "弦楽セレナード 変ホ長調 Op.6",
+    "en": "Serenade for Strings in E-flat major, Op. 6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "6"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Serenade, Op.6 (Suk, Josef)",
+     "url": "https://imslp.org/wiki/Serenade%2C_Op.6_%28Suk%2C_Josef%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-376212",
+     "label": {
+      "ja": "N. Simrock 版のパート譜（初版）",
+      "en": "N. Simrock parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "376212",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/376212",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock , 1896. Plate 10586.",
+       "IMSLP の著作権表示: Public Domain",
+       "鉛筆の書き込み（ボウイング・目印）がある。音符は読める",
+       "IMSLP ファイル番号: #376212, #376213, #376214, #376215, #376216",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP376212-PMLP79748-violin1.pdf",
+       "sha256": "2b07dbeb68e7c7cd4027e5b1f29707219264289722c2d0cc614afe5efb7d633e",
+       "pages": 12,
+       "imslpFileId": "376212"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP376213-PMLP79748-violin2.pdf",
+       "sha256": "29dc08a3d65ab599c5cebd43ab699890aa50e8253706e61e46866cfc7b8aca34",
+       "pages": 11,
+       "imslpFileId": "376213"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP376214-PMLP79748-viola.pdf",
+       "sha256": "79fc830cc50f0de32803148800bcfb37900da85b4e295fe22b2b51709ff395c7",
+       "pages": 11,
+       "imslpFileId": "376214"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP376215-PMLP79748-cello-cut.pdf",
+       "sha256": "0db02558cc395c4900fc18c939c6e38465153d9da880c0876ce956c965a91167",
+       "pages": 10,
+       "imslpFileId": "376215"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP376216-PMLP79748-bass.pdf",
+       "sha256": "61c4a6feac1b8b0cee46bf7d5cdbae2cd1c420128fe7d68aad3d733b469cdae3",
+       "pages": 8,
+       "imslpFileId": "376216"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "janacek-suite-for-strings",
+   "composerId": "janacek",
+   "title": {
+    "ja": "弦楽のための組曲",
+    "en": "Suite for String Orchestra"
+   },
+   "catalog": [],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Suite for Strings (Janáček, Leoš)",
+     "url": "https://imslp.org/wiki/Suite_for_Strings_%28Jan%C3%A1%C4%8Dek%2C_Leo%C5%A1%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-716265",
+     "label": {
+      "ja": "筆写のパート譜",
+      "en": "Manuscript parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "716265",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/716265",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Manuscript, n.d.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP の記載ではパート譜は手稿（筆写譜）",
+       "IMSLP ファイル番号: #716265, #716266, #716267, #716268, #716269",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP716265-PMLP30088-Janacek-Suite_-_01_Violins_I.pdf",
+       "sha256": "b17eddca5a71b1787cb896ee9e5b8962cf5731c91b44b6caaafc8a08918a6129",
+       "pages": 10,
+       "imslpFileId": "716265"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP716266-PMLP30088-Janacek-Suite_-_02_Violins_II.pdf",
+       "sha256": "bd5a1086d5198490745abac6db180cacb12389761fdb3f263389fdca449f0465",
+       "pages": 10,
+       "imslpFileId": "716266"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP716267-PMLP30088-Janacek-Suite_-_03_Violas.pdf",
+       "sha256": "b88de200aa52fe8e20c6b7e14d224cd2c4bde39fd14bac2f24fb68b1f6d89c54",
+       "pages": 9,
+       "imslpFileId": "716267"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP716268-PMLP30088-Janacek-Suite_-_04_Cellos.pdf",
+       "sha256": "ff0238bd4a85c8ebc39fa97e8deb850d73628a3456a9db156d7eababcd14c7cc",
+       "pages": 9,
+       "imslpFileId": "716268"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP716269-PMLP30088-Janacek-Suite_-_05_Basses.pdf",
+       "sha256": "20249f3b1aa9578fb61bed32847ad91a442983eaad0322df782687405040180e",
+       "pages": 7,
+       "imslpFileId": "716269"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nielsen-little-suite",
+   "composerId": "nielsen",
+   "title": {
+    "ja": "弦楽のための小組曲 イ短調 Op.1",
+    "en": "Little Suite for Strings in A minor, Op. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "1"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Suite for Strings, Op.1 (Nielsen, Carl)",
+     "url": "https://imslp.org/wiki/Suite_for_Strings%2C_Op.1_%28Nielsen%2C_Carl%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-83223",
+     "label": {
+      "ja": "Wilhelm Hansen 版のパート譜（初版）",
+      "en": "Wilhelm Hansen parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "83223",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/83223",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Copenhagen: Wilhelm Hansen , 1888. Plate 10430.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #83223, #83224, #83225, #83226, #83227",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP83223-SIBLEY1802.13140.0943-39087009530843violin_I.pdf",
+       "sha256": "6b4b30a90dc9f3f690c47d395d241365987502cc0db7522038d726df2fd7c808",
+       "pages": 8,
+       "imslpFileId": "83223"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP83224-SIBLEY1802.13140.a6bd-39087009530843violin_II.pdf",
+       "sha256": "8d4eac3a52c539eb88a30359f8e0d3937e22b3c05c6f7141f68423e0aae1d2f6",
+       "pages": 8,
+       "imslpFileId": "83224"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP83225-SIBLEY1802.13140.d1b3-39087009530843viola.pdf",
+       "sha256": "922e50b07916f480e6cf06e0e7c1b7223e85adccc2c0cd2efbfc40e0629864a3",
+       "pages": 8,
+       "imslpFileId": "83225"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP83226-SIBLEY1802.13140.8b65-39087009530843cello.pdf",
+       "sha256": "a3c7d9d7f77a909b04fe33cd47b271835e1ad615629529a82adb95acb39d11fa",
+       "pages": 8,
+       "imslpFileId": "83226"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP83227-SIBLEY1802.13140.2667-39087009530843bass.pdf",
+       "sha256": "ae6336db3879aa4fc19107417fdadbdab369bbab4c01a579ab5b9713fde59db3",
+       "pages": 8,
+       "imslpFileId": "83227"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-two-elegiac-melodies",
+   "composerId": "grieg",
+   "title": {
+    "ja": "2つの悲しい旋律 Op.34",
+    "en": "Two Elegiac Melodies, Op. 34"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "34"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: 2 Elegiac Melodies, Op.34 (Grieg, Edvard)",
+     "url": "https://imslp.org/wiki/2_Elegiac_Melodies%2C_Op.34_%28Grieg%2C_Edvard%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-704685",
+     "label": {
+      "ja": "C.F. Peters 版のパート譜",
+      "en": "C.F. Peters parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "704685",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/704685",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters , n.d.[1881]. Plate 6498.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #704685, #704686, #704687, #704688, #704689",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP704685-PMLP02518-1041-01.vn1.pdf",
+       "sha256": "4a228c17871531892ac683ab1465f1f080a881faf406be14e3b020844f5c7d68",
+       "pages": 3,
+       "imslpFileId": "704685"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP704686-PMLP02518-1041-02.vn2.pdf",
+       "sha256": "26934f7fe7537d5d636423f7e09b7797fc85854df356b7e631766244d0604b4f",
+       "pages": 3,
+       "imslpFileId": "704686"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP704687-PMLP02518-1041-03.va.pdf",
+       "sha256": "f369e0c7c060ac02167cfb2622c322998e304a34c6bc7d588cf22b59ad693f17",
+       "pages": 3,
+       "imslpFileId": "704687"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP704688-PMLP02518-1041-04.vc.pdf",
+       "sha256": "6d8820af58d12bf38ea2e5bda1e41b7bb59fbc4d1879a863094d1f39b3ec59b2",
+       "pages": 2,
+       "imslpFileId": "704688"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP704689-PMLP02518-1041-05.db.pdf",
+       "sha256": "bb71e0d9e4300e4edcc858cc7111a3e196030cbeb8ae3a747c30feaa21f65dec",
+       "pages": 1,
+       "imslpFileId": "704689"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tchaikovsky-elegy-for-strings",
+   "composerId": "tchaikovsky",
+   "title": {
+    "ja": "エレジー（イワン・サマーリンの思い出に） TH 51",
+    "en": "Elegy in Memory of Ivan Samarin, TH 51"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "TH 51"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Elegy, TH 51 (Tchaikovsky, Pyotr)",
+     "url": "https://imslp.org/wiki/Elegy%2C_TH_51_%28Tchaikovsky%2C_Pyotr%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-603180",
+     "label": {
+      "ja": "P. Jurgenson 版のパート譜",
+      "en": "P. Jurgenson parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "603180",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/603180",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Moscow: P. Jurgenson , n.d.[1890]. Plate 14784.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP では全パートが 1 ファイル（10 ページ）のため、パートごとに分割して登録（元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
+       "IMSLP ファイル番号: #603180",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP603180-split-01-violin1.pdf",
+       "sha256": "72943c80a7ffa870891a2f9a88686aa2d6625ae05b719ca12788f6e4417aa397",
+       "pages": 2,
+       "imslpFileId": "603180"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP603180-split-02-violin2.pdf",
+       "sha256": "26bf475d52e86c5c28ceca94df7047f18dbebd3cdc6522f008d20b9a9fc75700",
+       "pages": 2,
+       "imslpFileId": "603180"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP603180-split-03-viola.pdf",
+       "sha256": "1230ab068e807c99752d4304629d27eab72204a1f892e2010f674affafee5599",
+       "pages": 2,
+       "imslpFileId": "603180"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP603180-split-04-cello.pdf",
+       "sha256": "eb129e4c784cfff82184ef5cf2211364b98d800cf9268fbc9572b2cf1f2c4241",
+       "pages": 2,
+       "imslpFileId": "603180"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP603180-split-05-bass.pdf",
+       "sha256": "b0413e4bcb96b7f46148bc4409150eb947d7bfc603d05decd299ed117c6a8724",
+       "pages": 2,
+       "imslpFileId": "603180"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arensky-variations-op35a",
+   "composerId": "arensky",
+   "title": {
+    "ja": "チャイコフスキーの主題による変奏曲 Op.35a",
+    "en": "Variations on a Theme by Tchaikovsky, Op. 35a"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "35a"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "variations",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Variations on a Theme of Tchaikovsky, Op.35a (Arensky, Anton)",
+     "url": "https://imslp.org/wiki/Variations_on_a_Theme_of_Tchaikovsky%2C_Op.35a_%28Arensky%2C_Anton%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-473648",
+     "label": {
+      "ja": "P. Jurgenson 版のパート譜",
+      "en": "P. Jurgenson parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "473648",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/473648",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Moscow: P. Jurgenson , n.d.[1904]. Plate 29822.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP では全パートが 1 ファイル（22 ページ）のため、表紙を除いてパートごとに分割して登録（元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
+       "IMSLP ファイル番号: #473648",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP473648-split-01-violin1.pdf",
+       "sha256": "3b62fed8cc29967233234a90cff09ec45ba890d415e4ff005d2b3c33a80eab90",
+       "pages": 4,
+       "imslpFileId": "473648"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP473648-split-02-violin2.pdf",
+       "sha256": "09651586cc9e011e238a75867cdb3ea3ec042161204f725f492c6d3c3da33685",
+       "pages": 5,
+       "imslpFileId": "473648"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP473648-split-03-viola.pdf",
+       "sha256": "7d70daae50296c4842fb85fc0ce4febb0f7e097b35b602fff237657339885aee",
+       "pages": 4,
+       "imslpFileId": "473648"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP473648-split-04-cello.pdf",
+       "sha256": "b4b7b5f7962efb0c371e08e49848ef8df418b4c97ba88dbb45998a057ec5be56",
+       "pages": 5,
+       "imslpFileId": "473648"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP473648-split-05-bass.pdf",
+       "sha256": "69ae5afb73132b99f44b44a596558089d7ee934ae51e3f162c3036147b1117a5",
+       "pages": 3,
+       "imslpFileId": "473648"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elgar-introduction-and-allegro",
+   "composerId": "elgar",
+   "title": {
+    "ja": "序奏とアレグロ（弦楽四重奏と弦楽合奏のための） Op.47",
+    "en": "Introduction and Allegro for Strings, Op. 47"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "47"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 9,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: Introduction and Allegro, Op.47 (Elgar, Edward)",
+     "url": "https://imslp.org/wiki/Introduction_and_Allegro%2C_Op.47_%28Elgar%2C_Edward%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-27950",
+     "label": {
+      "ja": "Novello 版のパート譜（初版）",
+      "en": "Novello parts (first edition)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "27950",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/27950",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Novello and Co. , 1905.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #47624, #47625, #47626, #47627, #27950, #47628",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "solo-violins",
+       "part": "other",
+       "intake_file": "IMSLP47624-PMLP51780-Elgar-IntroAllegro.Violin12soli.pdf",
+       "sha256": "bfaa38d1104ec034e68d3e5d3871aa60cc9f1a581ae27b51b8adedc86438487f",
+       "pages": 14,
+       "imslpFileId": "47624",
+       "label": {
+        "ja": "独奏ヴァイオリン 第1・第2",
+        "en": "Solo violins I & II"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP47625-PMLP51780-Elgar-IntroAllegro.Violin1.pdf",
+       "sha256": "ad22e863de8f2a6a573e87b4562b30882378dbeebd0a769188525945a4fd6009",
+       "pages": 11,
+       "imslpFileId": "47625"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP47626-PMLP51780-Elgar-IntroAllegro.Violin2.pdf",
+       "sha256": "1b9628ce1a82bcf2eb6c3e248a95516c949e4888981237bfb47a63f0e0bc9dc9",
+       "pages": 11,
+       "imslpFileId": "47626"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP47627-PMLP51780-Elgar-IntroAllegro.Viola.pdf",
+       "sha256": "f174331d1f4d15e3958a2c6b0a667ab09539a4ed42d3f8117fc0bb9b2f395fad",
+       "pages": 18,
+       "imslpFileId": "47627",
+       "label": {
+        "ja": "独奏・合奏",
+        "en": "Solo & tutti"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP27950-PMLP51780-Elgar_Introduction_and_Allegro,_Op.47_cello.pdf",
+       "sha256": "b9b2a7d1dea6f2740a000a5d085a1543d4ea5abb235a41d9538913e5ebf5cd17",
+       "pages": 17,
+       "imslpFileId": "27950",
+       "label": {
+        "ja": "独奏・合奏",
+        "en": "Solo & tutti"
+       }
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP47628-PMLP51780-Elgar-IntroAllegro.Bass.pdf",
+       "sha256": "12ac19ae2633ba324fdd7e2de48beafabf585308753520b532bd59c0089761ac",
+       "pages": 6,
+       "imslpFileId": "47628"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handel-concerti-grossi-op6",
+   "composerId": "handel",
+   "title": {
+    "ja": "合奏協奏曲集 Op.6（全12曲）",
+    "en": "12 Concerti Grossi, Op. 6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "6"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 8,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "concerto",
+   "era": "baroque",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "sources": [
+    {
+     "label": "IMSLP: 12 Concerti Grossi, Op.6 (Handel, George Frideric)",
+     "url": "https://imslp.org/wiki/12_Concerti_Grossi%2C_Op.6_%28Handel%2C_George_Frideric%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-279131",
+     "label": {
+      "ja": "John Walsh 版のパート譜（18世紀の刊本）",
+      "en": "John Walsh parts (18th-century print)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "279131",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/279131",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: John Walsh , n.d.(ca.1744?).",
+       "IMSLP の著作権表示: Public Domain",
+       "各パート譜に全12曲が入っている",
+       "IMSLP ファイル番号: #279131, #279132, #279133, #279134, #279138, #279139, #279140",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "solo-violin-1",
+       "part": "other",
+       "intake_file": "IMSLP279131-PMLP41969-Violino_Primo_Concertino.pdf",
+       "sha256": "f7b7978afd55c2a347c33454c532866bc62f44724e4e2633a6a064a7d7a30348",
+       "pages": 68,
+       "imslpFileId": "279131",
+       "label": {
+        "ja": "独奏ヴァイオリン 第1（コンチェルティーノ）",
+        "en": "Violin I (concertino)"
+       }
+      },
+      {
+       "id": "solo-violin-2",
+       "part": "other",
+       "intake_file": "IMSLP279132-PMLP41969-Violino_Secondo_Concertino.pdf",
+       "sha256": "b9c594cc757db36c335a3aba60dff586b9553c609773e293fe96683869311fef",
+       "pages": 60,
+       "imslpFileId": "279132",
+       "label": {
+        "ja": "独奏ヴァイオリン 第2（コンチェルティーノ）",
+        "en": "Violin II (concertino)"
+       }
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP279133-PMLP41969-Violino_Primo_Ripieno.pdf",
+       "sha256": "7b7862b7bf72a52769749acce3b24dc5abfb6268f097d57b91ccecb6fecd69d8",
+       "pages": 54,
+       "imslpFileId": "279133"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP279134-PMLP41969-Violino_Secondo_Ripieno.pdf",
+       "sha256": "7777da3afe119f6ee55f31f4192b15760d366b343ca92b6450cfc6e6b553ebab",
+       "pages": 48,
+       "imslpFileId": "279134"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP279138-PMLP41969-Viola_(Walsh).pdf",
+       "sha256": "fc38ba537a0e639bccfb181d3d2d2dd6d28e383048c2a55a2553a4204e9706da",
+       "pages": 50,
+       "imslpFileId": "279138"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP279139-PMLP41969-Violoncello_(Walsh).pdf",
+       "sha256": "28f856235ef57280684cf0df5394d45c4cada09d9607693cee8ae091a900b8b7",
+       "pages": 52,
+       "imslpFileId": "279139"
+      },
+      {
+       "id": "continuo",
+       "part": "other",
+       "intake_file": "IMSLP279140-PMLP41969-Basso_Continuo_(Walsh).pdf",
+       "sha256": "863cfb2ac9282e8e2882fb423a2328ab68db45645779d3c374ea0e3d727ea4e9",
+       "pages": 44,
+       "imslpFileId": "279140",
+       "label": {
+        "ja": "通奏低音",
+        "en": "Basso continuo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-1",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第1番 ハ長調 MWV N 1",
+    "en": "String Symphony No. 1 in C major, MWV N 1"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 1"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.1 in C major, MWV N 1 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.1_in_C_major%2C_MWV_N_1_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-101942",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "101942",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/101942",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #101942, #101943, #101944, #101945, #101946",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP101942-PMLP207269-Mendelssohn_Streichersinfonie1_Violine_I.pdf",
+       "sha256": "e0fbf3728a6773af115e0da261546a4a799177f79f606276263663e5d1591ac0",
+       "pages": 8,
+       "imslpFileId": "101942"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP101943-PMLP207269-Mendelssohn_Streichersinfonie1_Violine_II.pdf",
+       "sha256": "15500d9663147a6da86a1b062d904ba2470adb0ec3221f934d5a40f7224ff12b",
+       "pages": 7,
+       "imslpFileId": "101943"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP101944-PMLP207269-Mendelssohn_Streichersinfonie1_Viola.pdf",
+       "sha256": "f16eb089702dd3c89416db9ce654a62f6664205414a8a976ab021ba12994bf20",
+       "pages": 7,
+       "imslpFileId": "101944"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP101945-PMLP207269-Mendelssohn_Streichersinfonie1_Violoncello.pdf",
+       "sha256": "7ca3a82f2fc141b10ebdb717b3188cae2ab29598703abc5008011872efe879e8",
+       "pages": 7,
+       "imslpFileId": "101945"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP101946-PMLP207269-Mendelssohn_Streichersinfonie1_Contrabass.pdf",
+       "sha256": "c831dbbb5bf31d1eb4b83086de29d0122ebe5c3971a55b590d3320bd48753596",
+       "pages": 6,
+       "imslpFileId": "101946"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-2",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第2番 ニ長調 MWV N 2",
+    "en": "String Symphony No. 2 in D major, MWV N 2"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 2"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.2 in D major, MWV N 2 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.2_in_D_major%2C_MWV_N_2_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-102399",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "102399",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/102399",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #102399, #102400, #102401, #102402, #102403",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP102399-PMLP207271-Mendelssohn_Streichersinfonie2_Violine_I.pdf",
+       "sha256": "8798242205fb08e0fe0b3fab322c015dacd9083d22066ed4104e94c7a02ed116",
+       "pages": 6,
+       "imslpFileId": "102399"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP102400-PMLP207271-Mendelssohn_Streichersinfonie2_Violine_II.pdf",
+       "sha256": "409b49950a4781b02574dbd54edb764da1f7acbc9eadfc0eb54ed97965d40530",
+       "pages": 6,
+       "imslpFileId": "102400"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP102401-PMLP207271-Mendelssohn_Streichersinfonie2_Viola.pdf",
+       "sha256": "fc60b323f6cce179d05c25a207e6fcc73e04cdecfd76a5ce15797f0def647b8f",
+       "pages": 6,
+       "imslpFileId": "102401"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP102402-PMLP207271-Mendelssohn_Streichersinfonie2_Violoncello.pdf",
+       "sha256": "451c92a418cfa2166f9949ddc441db99eedd560ce22516116fa97c6e328d90f9",
+       "pages": 5,
+       "imslpFileId": "102402"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP102403-PMLP207271-Mendelssohn_Streichersinfonie2_Contrabass.pdf",
+       "sha256": "5f32e4fb962d2212f78d990eb7b4c866c4db66248928ff2087c00efc1eb524c7",
+       "pages": 4,
+       "imslpFileId": "102403"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-3",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第3番 ホ短調 MWV N 3",
+    "en": "String Symphony No. 3 in E minor, MWV N 3"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 3"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.3 in E minor, MWV N 3 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.3_in_E_minor%2C_MWV_N_3_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-102845",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "102845",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/102845",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #102845, #102846, #102847, #102848, #102849",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP102845-PMLP207273-Mendelssohn_Streichersinfonie3_Violine_I.pdf",
+       "sha256": "5aeea6d91be78d1d864c9e2b5e0e157c0f03482b064f2969de16ae5dc5700655",
+       "pages": 6,
+       "imslpFileId": "102845"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP102846-PMLP207273-Mendelssohn_Streichersinfonie3_Violine_II.pdf",
+       "sha256": "2adcfeebbe923b26e3eed4df092df50425f88ec8f101453a85537a22441b3c8f",
+       "pages": 6,
+       "imslpFileId": "102846"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP102847-PMLP207273-Mendelssohn_Streichersinfonie3_Viola.pdf",
+       "sha256": "084ed8ca2ed721e34aa4fa71e347e75754e678dc9bab4cca7cdd87945b0daa89",
+       "pages": 6,
+       "imslpFileId": "102847"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP102848-PMLP207273-Mendelssohn_Streichersinfonie3_Violoncello.pdf",
+       "sha256": "4ab6409b82e034b54f6ad0089e8ea4f31087a3acbd4e6a1cbca67598e4c63850",
+       "pages": 6,
+       "imslpFileId": "102848"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP102849-PMLP207273-Mendelssohn_Streichersinfonie3_Contrabass.pdf",
+       "sha256": "2b389f02555a096e5339f414f097639d5891ae72b7eb958d3dd40b1e57c758fe",
+       "pages": 4,
+       "imslpFileId": "102849"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-4",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第4番 ハ短調 MWV N 4",
+    "en": "String Symphony No. 4 in C minor, MWV N 4"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 4"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.4 in C minor, MWV N 4 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.4_in_C_minor%2C_MWV_N_4_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-103319",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "103319",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/103319",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #103319, #103320, #103321, #103322, #103323",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP103319-PMLP207280-Mendelssohn_Streichersinfonie4_Violine_I.pdf",
+       "sha256": "72fd03c427e6105bfe6eb0d66cad69d15a3d4771f436912f843cda07e705dcf9",
+       "pages": 7,
+       "imslpFileId": "103319"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP103320-PMLP207280-Mendelssohn_Streichersinfonie4_Violine_II.pdf",
+       "sha256": "eff148a8cdeb27a7a08659800aec33a302650e14f4110c138feca09732eeb038",
+       "pages": 6,
+       "imslpFileId": "103320"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP103321-PMLP207280-Mendelssohn_Streichersinfonie4_Viola.pdf",
+       "sha256": "0590748d10615222d29f6333d078db676873d392ab32f7e5f9923b42765b861b",
+       "pages": 6,
+       "imslpFileId": "103321"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP103322-PMLP207280-Mendelssohn_Streichersinfonie4_Violoncello.pdf",
+       "sha256": "fa65677ec0d58e550334db4a578f14d579c9051bd9c573904f074d64e50de1f7",
+       "pages": 6,
+       "imslpFileId": "103322"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP103323-PMLP207280-Mendelssohn_Streichersinfonie4_Contrabass.pdf",
+       "sha256": "c212ac47b209d847b67432b46c79c2560cf6f1a6fe669026d2a32a08b19c6cea",
+       "pages": 5,
+       "imslpFileId": "103323"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-5",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第5番 変ロ長調 MWV N 5",
+    "en": "String Symphony No. 5 in B-flat major, MWV N 5"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 5"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.5 in B-flat major, MWV N 5 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.5_in_B-flat_major%2C_MWV_N_5_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-105896",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "105896",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/105896",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #105896, #105897, #105898, #105899, #105900",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP105896-PMLP207408-Mendelssohn_Streichersinfonie5_Violine_I.pdf",
+       "sha256": "5bbbedf7464687ca07cdd8939dd46d51a946754d65fbd2d2498a618b37c7d0bd",
+       "pages": 7,
+       "imslpFileId": "105896"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP105897-PMLP207408-Mendelssohn_Streichersinfonie5_Violine_II.pdf",
+       "sha256": "41f8584dc840bde4df503738f297323f3df2a98790f5777d23f8891c86b6e6a6",
+       "pages": 7,
+       "imslpFileId": "105897"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP105898-PMLP207408-Mendelssohn_Streichersinfonie5_Viola.pdf",
+       "sha256": "930a9612f0c5518bcb3ed862eeb83af0610f4babbd80dfed9e15b5271cf25e9e",
+       "pages": 7,
+       "imslpFileId": "105898"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP105899-PMLP207408-Mendelssohn_Streichersinfonie5_Violoncello.pdf",
+       "sha256": "062ca699f2605f27dc40e7c63bd2bac11b5cdc92813df93305f98e6d6a2d3677",
+       "pages": 6,
+       "imslpFileId": "105899"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP105900-PMLP207408-Mendelssohn_Streichersinfonie5_Contrabass.pdf",
+       "sha256": "ebf5ee18c89425dc5312ec80a3243ecf0c4a1d50e99c586b7366fa64e7cce9ee",
+       "pages": 6,
+       "imslpFileId": "105900"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-6",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第6番 変ホ長調 MWV N 6",
+    "en": "String Symphony No. 6 in E-flat major, MWV N 6"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 6"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.6 in E-flat major, MWV N 6 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.6_in_E-flat_major%2C_MWV_N_6_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-109648",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "109648",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/109648",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #109648, #109649, #109650, #109651, #109652",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP109648-PMLP207410-Mendelssohn_Streichersinfonie6_Violine_I.pdf",
+       "sha256": "0abe958c81ce26101b3ac2bf71b93141746c87a2fb51278e4708a9e266b63a64",
+       "pages": 8,
+       "imslpFileId": "109648"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP109649-PMLP207410-Mendelssohn_Streichersinfonie6_Violine_II.pdf",
+       "sha256": "b3eebc802bf8e296aba661b4ad86d2762c67d62c66bdf8bd8d48eaccca91abac",
+       "pages": 7,
+       "imslpFileId": "109649"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP109650-PMLP207410-Mendelssohn_Streichersinfonie6_Viola.pdf",
+       "sha256": "0e3d256a7d1a112458bb6195c51a039c2eda90fb3acd1ceafe15c3d6fb499ae4",
+       "pages": 7,
+       "imslpFileId": "109650"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP109651-PMLP207410-Mendelssohn_Streichersinfonie6_Violoncello.pdf",
+       "sha256": "d167af85c79cbd04f324d0faf9d4bd3d6f31c70aca4bec027c5331ee0eb5e2af",
+       "pages": 7,
+       "imslpFileId": "109651"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP109652-PMLP207410-Mendelssohn_Streichersinfonie6_Contrabass.pdf",
+       "sha256": "ed7c903783bdb417d2c21c093cb63449ba44c1f63190194d96d1f7ea5cf81bd1",
+       "pages": 6,
+       "imslpFileId": "109652"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-7",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第7番 ニ短調 MWV N 7",
+    "en": "String Symphony No. 7 in D minor, MWV N 7"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 7"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.7 in D minor, MWV N 7 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.7_in_D_minor%2C_MWV_N_7_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-134381",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "134381",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/134381",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP, 2011",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #134381, #134382, #134383, #134384, #134385",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP134381-PMLP207412-Sinfonia_VII_d-moll_Violine_I.pdf",
+       "sha256": "67ac35a012fe02b7c58471f2b28a3f061bfcdc494c878a2ae67c94b03a1b9a19",
+       "pages": 14,
+       "imslpFileId": "134381"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP134382-PMLP207412-Sinfonia_VII_d-moll_Violine_II.pdf",
+       "sha256": "5ed61d7725b648eb735e654729a8674001a7d1e2ca7ba90e3979451e6d8f9321",
+       "pages": 14,
+       "imslpFileId": "134382"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP134383-PMLP207412-Sinfonia_VII_d-moll_Viola.pdf",
+       "sha256": "8d93b3b620204e336b93dff132c1d8207b007fa41210434183d0ead0c60aa82a",
+       "pages": 13,
+       "imslpFileId": "134383"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP134384-PMLP207412-Sinfonia_VII_d-moll_Violoncello.pdf",
+       "sha256": "e764394c7aac440ac48a9aaae6e283b885591409ef81768f6363c8c8b78f0449",
+       "pages": 12,
+       "imslpFileId": "134384"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP134385-PMLP207412-Sinfonia_VII_d-moll_Contrabass.pdf",
+       "sha256": "1ccf46a839998ccc911b4f182dabff732c59dcd99fbd96f9382a7d24e26fafbe",
+       "pages": 12,
+       "imslpFileId": "134385"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-8",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第8番 ニ長調 MWV N 8",
+    "en": "String Symphony No. 8 in D major, MWV N 8"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 8"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.8 in D major, MWV N 8 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.8_in_D_major%2C_MWV_N_8_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-326584",
+     "label": {
+      "ja": "Deutscher Verlag für Musik 版のパート譜",
+      "en": "Deutscher Verlag für Musik parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "326584",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/326584",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Deutscher Verlag für Musik , 1966. Plate DVfM 2603.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #326584, #326585, #326586, #326587",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP326584-PMLP207414-Violin1.pdf",
+       "sha256": "6355f0b99c226ac6e2c0fecbc01192c607b966bb767bd39b4202c060d14d2aed",
+       "pages": 16,
+       "imslpFileId": "326584"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP326585-PMLP207414-Violin2.pdf",
+       "sha256": "dd6676e0a6e8d085f4abca13b9718ff73efae7bf4552894caa1bcfbe1b3d26c8",
+       "pages": 15,
+       "imslpFileId": "326585"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP326586-PMLP207414-Viola.pdf",
+       "sha256": "520772108f9ee8370e29a438f2e8ddbebc9db22d651ffeadb7153a57678252f6",
+       "pages": 20,
+       "imslpFileId": "326586"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP326587-PMLP207414-Bassi.pdf",
+       "sha256": "a74655d80caf0da998d5decce20bccc6a64a9798eaf1adc4db5c488fc54e018b",
+       "pages": 17,
+       "imslpFileId": "326587",
+       "label": {
+        "ja": "チェロ・コントラバス",
+        "en": "Cello & Bass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-10",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第10番 ロ短調 MWV N 10",
+    "en": "String Symphony No. 10 in B minor, MWV N 10"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 10"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.10 in B minor, MWV N 10 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.10_in_B_minor%2C_MWV_N_10_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-101605",
+     "label": {
+      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved for IMSLP (CC BY-SA)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "101605",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/101605",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: IMSLP , 10 May 2011.",
+       "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP ファイル番号: #101605, #101606, #101607, #101608, #101609, #101610",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP101605-PMLP208055-FMB_Sinfonia_X_h-moll_Violin_I.pdf",
+       "sha256": "d1927c71521f932588f6ad19e0ecdc94e52119e43208e663ecc4cfec2d2fa4b1",
+       "pages": 6,
+       "imslpFileId": "101605"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP101606-PMLP208055-FMB_Sinfonia_X_h-moll_Violin_II.pdf",
+       "sha256": "132698f2dfc813c363f5c969c787f2b3c263b22e0ff24a32683eeb6e623d7958",
+       "pages": 6,
+       "imslpFileId": "101606"
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "intake_file": "IMSLP101607-PMLP208055-FMB_Sinfonia_X_h-moll_Viola_I.pdf",
+       "sha256": "8a19f861dce71d8a2c2c3bda02e2a7fea8aca471921edbb81f69daefca8face5",
+       "pages": 7,
+       "imslpFileId": "101607",
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "intake_file": "IMSLP101608-PMLP208055-FMB_Sinfonia_X_h-moll_Viola_II.pdf",
+       "sha256": "b206537369e2af4eec6b504c1974d97c13962df87b1e40776e74c86034009c16",
+       "pages": 7,
+       "imslpFileId": "101608",
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP101609-PMLP208055-FMB_Sinfonia_X_h-moll_Violoncello.pdf",
+       "sha256": "22faab2006ff3d234709aeb48121454704965527fd21bad551c5fa68fe802174",
+       "pages": 6,
+       "imslpFileId": "101609"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP101610-PMLP208055-FMB_Sinfonia_X_h-moll_Contrabass.pdf",
+       "sha256": "501154f0aee1a4ce07341666c81eab43374128fa8eb7c1170dce6bf863cee243",
+       "pages": 6,
+       "imslpFileId": "101610"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-string-symphony-13",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "弦楽のための交響曲第13番 ハ短調 MWV N 14",
+    "en": "String Symphony No. 13 in C minor, MWV N 14"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "MWV N 14"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "symphony",
+   "era": "romantic",
+   "publishedAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: String Symphony No.13 in C minor, MWV N 14 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/String_Symphony_No.13_in_C_minor%2C_MWV_N_14_%28Mendelssohn%2C_Felix%29"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-354045",
+     "label": {
+      "ja": "Deutscher Verlag für Musik 版のパート譜",
+      "en": "Deutscher Verlag für Musik parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "354045",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/354045",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Deutscher Verlag für Musik , n.d.(ca.1967). Plate DVfM 2776.",
+       "IMSLP の著作権表示: Public Domain",
+       "IMSLP ファイル番号: #354045, #354046, #354047, #354048, #354049",
+       "管理人が IMSLP からブラウザで取得（2026-12-10）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP354045-PMLP207416-Sinfoniesatz_-_Violino_1.pdf",
+       "sha256": "f36de31bb49b3406bcaefb277c54b5238a7e52c51222cd25ddfdd3487499d080",
+       "pages": 5,
+       "imslpFileId": "354045"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP354046-PMLP207416-Sinfoniesatz_-_Violino_2.pdf",
+       "sha256": "6af94c3fa95d84ae2a744a2e7f48baebf1f63b36137f7471f6ad9669d8a08710",
+       "pages": 5,
+       "imslpFileId": "354046"
+      },
+      {
+       "id": "viola-1",
+       "part": "viola",
+       "intake_file": "IMSLP354047-PMLP207416-Sinfoniesatz_-_Viola_1.pdf",
+       "sha256": "140f8b055454375bea3dd93eac1b14cab1e65b5e5ede96af76f8b60a33cbf470",
+       "pages": 5,
+       "imslpFileId": "354047",
+       "label": {
+        "ja": "第1",
+        "en": "I"
+       }
+      },
+      {
+       "id": "viola-2",
+       "part": "viola",
+       "intake_file": "IMSLP354048-PMLP207416-Sinfoniesatz_-_Viola_2.pdf",
+       "sha256": "3c99156ad1a84b4c697bccd35b365f0d9aae118b7945ac245d93b800398f0a02",
+       "pages": 5,
+       "imslpFileId": "354048",
+       "label": {
+        "ja": "第2",
+        "en": "II"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP354049-PMLP207416-Sinfoniesatz_-_Violoncello_e_Contrabasso.pdf",
+       "sha256": "03a59b241cc66d7c14b78c63d85cd022ffabe51ac2097127d550bdbcc0aa04fa",
+       "pages": 5,
+       "imslpFileId": "354049",
+       "label": {
+        "ja": "チェロ・コントラバス",
+        "en": "Cello & Bass"
+       }
       }
      ]
     }
