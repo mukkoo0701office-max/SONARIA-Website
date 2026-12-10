@@ -81,10 +81,10 @@ begin
   v_list := public.published_teachers();
   assert jsonb_array_length(v_list) = 1, 'one published (test row excluded)';
   select array_agg(k order by k) into v_keys from jsonb_object_keys(v_list -> 0) k;
-  assert v_keys = array['age_group','audiences','department','display_name','enrollment','external_links','formats','gender','id','instruments','intro','name_kana','photo','prefecture_code','school','station','travel_minutes','verified'],
+  assert v_keys = array['age_group','audiences','department','display_name','enrollment','external_links','formats','gender','id','instruments','intro','name_kana','photo','prefecture_code','school','station','travel_minutes','verification'],
     'public keys: ' || v_keys::text;
   assert v_list::text !~* '(hanako@example|09012345678|山田 花子@|evidence|legal)', 'no PII in public list';
-  assert (v_list -> 0 ->> 'verified')::boolean, 'verified flag';
+  assert v_list -> 0 ->> 'verification' = 'page', 'verification kind page';
 end $$;
 
 -- 7) 公開キー（anon）は表を読めず、公開の関数だけ使える
@@ -195,9 +195,9 @@ begin
   perform public.admin_teacher_apply_pending(v_id);
   assert (public.published_teachers() -> 0 ->> 'school') = '東京藝術大学 音楽学部', 'admin applied';
   assert (select verification from public.teacher_profiles where id = v_id) = 'self_declared', 'back to self-declared';
-  assert not (public.published_teachers() -> 0 ->> 'verified')::boolean, 'not verified publicly';
+  assert public.published_teachers() -> 0 -> 'verification' = 'null'::jsonb, 'not verified publicly';
   perform public.admin_teacher_verification(v_id, 'admin_verified');
-  assert (public.published_teachers() -> 0 ->> 'verified')::boolean, 'admin verified';
+  assert public.published_teachers() -> 0 ->> 'verification' = 'admin', 'admin verified';
 
   -- 写真: 確認待ちの写真を承認 → 複製の順番待ちに入る（公開の写真は複製が終わるまで出ない）
   update public.teacher_profiles set photo_upload_path = 'pending/2026-12-10/11111111-1111-4111-8111-111111111111.jpg', photo_review = 'needs_admin' where id = v_id;
@@ -217,6 +217,11 @@ begin
   -- ゴミ箱に入れたら非公開
   update public.submissions set trashed_at = now() where id = v_sub;
   assert jsonb_array_length(public.published_teachers()) = 0, 'trashed -> unpublished';
+  -- ゴミ箱から戻しても非公開のまま。申請の状態も「非公開」にそろう（M1）
+  update public.submissions set trashed_at = null where id = v_sub;
+  assert jsonb_array_length(public.published_teachers()) = 0, 'restored stays unpublished';
+  assert (select status from public.teacher_profiles where id = v_id) = 'unpublished', 'profile unpublished after restore';
+  assert (select status from public.submissions where id = v_sub) = 'unpublished', 'submission unpublished after restore';
 end $$;
 reset request.jwt.claim.sub;
 
@@ -272,6 +277,83 @@ begin
     raise exception 'bad phone must be rejected';
   exception when check_violation then null;
   end;
+end $$;
+
+-- 14) 順番待ち: テスト・却下・非公開の講師は取り出さない（L5）
+do $$
+declare
+  v_test uuid := (select id from public.teacher_profiles where is_test limit 1);
+  v_unpub uuid := (select v::uuid from tctx where k = 'id');
+begin
+  update public.teacher_profiles set check_state = 'queued', check_after = now() - interval '1 minute' where id in (v_test, v_unpub);
+  assert not exists (select 1 from private.teacher_claim(v_test, 1)), 'test row not claimed';
+  assert not exists (select 1 from private.teacher_claim(v_unpub, 1)), 'unpublished row not claimed';
+end $$;
+
+-- 15) 管理人が審査を始めた申請は、AI が記載を確かめても自動公開しない（L1）
+do $$
+declare
+  v_receipt text := pg_temp.apply('jiro@example.com');
+  v_id uuid;
+  v_claim jsonb;
+  r jsonb;
+begin
+  v_id := (private.teacher_from_submission(v_receipt, pg_temp.pub(), null, null) ->> 'id')::uuid;
+  update public.submissions set status = 'under_review' where receipt_no = v_receipt;
+  select c into v_claim from private.teacher_claim(v_id, 1) c;
+  r := private.teacher_finish(v_id, (v_claim ->> 'revision')::int, '{"content":"approve","verified":true,"publish":true,"evidence":{"url":"u","quote":"q"}}');
+  assert r ->> 'status' = 'pending' and r ->> 'content_review' = 'needs_admin', 'no auto publish while under review: ' || r::text;
+  assert (select content_reason from public.teacher_profiles where id = v_id) = 'admin_reviewing', 'reason admin_reviewing';
+  assert (select status from public.submissions where receipt_no = v_receipt) = 'under_review', 'admin status kept';
+end $$;
+
+-- 16) 写真: 公開前は複製しない・自動公開の直後に複製・差し替えで古い写真が掃除の対象・非公開で外れ再公開で戻る（M2）
+do $$
+declare
+  v_receipt text := pg_temp.apply('saburo@example.com');
+  v_id uuid;
+  v_claim jsonb;
+  r jsonb;
+  v_up1 text := 'pending/2026-12-10/aaaaaaaa-1111-4111-8111-111111111111.jpg';
+  v_up2 text := 'pending/2026-12-10/bbbbbbbb-1111-4111-8111-111111111111.jpg';
+  v_pub1 text;
+  v_sub uuid;
+begin
+  v_id := (private.teacher_from_submission(v_receipt, pg_temp.pub(), null, v_up1) ->> 'id')::uuid;
+  select id into v_sub from public.submissions where receipt_no = v_receipt;
+  v_pub1 := v_id || '/cccccccc-1111-4111-8111-111111111111.jpg';
+  -- 1 回目: 内容は確かめられて自動公開、写真は承認（確認待ちの講師なので複製しない）
+  select c into v_claim from private.teacher_claim(v_id, 1) c;
+  r := private.teacher_finish(v_id, (v_claim ->> 'revision')::int, '{"content":"approve","verified":true,"publish":true,"evidence":{"url":"u","quote":"q"},"photo":"approved"}');
+  assert r ->> 'status' = 'published' and r ->> 'photo_review' = 'approved' and r ->> 'check_state' = 'queued', 'copy queued after publish: ' || r::text;
+  assert (select check_after <= now() from public.teacher_profiles where id = v_id), 'copy right away';
+  -- 2 回目: 複製できた
+  select c into v_claim from private.teacher_claim(v_id, 1) c;
+  assert v_claim is not null, 'claimed for copy';
+  r := private.teacher_finish(v_id, (v_claim ->> 'revision')::int, jsonb_build_object('photo', 'approved', 'photo_public_path', v_pub1));
+  assert (select photo_public_path = v_pub1 and photo_source_path = v_up1 and photo_upload_path is null from public.teacher_profiles where id = v_id), 'copied';
+  assert public.published_teachers()::text like '%' || v_pub1 || '%', 'photo public';
+  -- 掃除の対象: 参照されているファイルは対象外、古いアップロードで参照のないものは対象
+  insert into storage.objects (bucket_id, name, created_at) values
+    ('teacher-photos', v_pub1, now() - interval '2 hours'),
+    ('teacher-photos', v_id || '/dddddddd-1111-4111-8111-111111111111.jpg', now() - interval '2 hours'),
+    ('teacher-photos', v_id || '/eeeeeeee-1111-4111-8111-111111111111.jpg', now()),
+    ('teacher-photo-uploads', v_up1, now() - interval '8 days'),
+    ('teacher-photo-uploads', 'pending/2026-12-01/ffffffff-1111-4111-8111-111111111111.jpg', now() - interval '8 days'),
+    ('teacher-photo-uploads', 'pending/2026-12-10/99999999-1111-4111-8111-111111111111.jpg', now() - interval '1 day');
+  assert array(select private.teacher_photo_orphans('teacher-photos', '1 hour', 100)) = array[v_id || '/dddddddd-1111-4111-8111-111111111111.jpg'], 'public orphans';
+  assert array(select private.teacher_photo_orphans('teacher-photo-uploads', '7 days', 100)) = array['pending/2026-12-01/ffffffff-1111-4111-8111-111111111111.jpg'], 'upload orphans';
+  -- 非公開にすると公開の写真の参照が外れる（ファイルは掃除の対象）。元の写真は残る
+  update public.submissions set status = 'unpublished' where id = v_sub;
+  assert (select photo_public_path is null and photo_source_path = v_up1 from public.teacher_profiles where id = v_id), 'unpublished photo detached';
+  assert v_pub1 = any(array(select private.teacher_photo_orphans('teacher-photos', '1 hour', 100))), 'old public photo now orphan';
+  -- 非公開の講師の写真は複製しない（順番待ちから取り出さない）
+  update public.teacher_profiles set photo_upload_path = v_up2, photo_review = 'approved', check_state = 'queued', check_after = now() where id = v_id;
+  assert not exists (select 1 from private.teacher_claim(v_id, 1)), 'no copy while unpublished';
+  update public.teacher_profiles set photo_upload_path = null, photo_review = 'none', check_state = 'idle' where id = v_id;
+  -- 再公開すると元の写真の複製が順番待ちに入る
+  update public.submissions set status = 'published' where id = v_sub;
+  assert (select photo_upload_path = v_up1 and photo_review = 'approved' and check_state = 'queued' from public.teacher_profiles where id = v_id), 'recopy on republish';
 end $$;
 
 select 'teacher_directory tests passed' as result;

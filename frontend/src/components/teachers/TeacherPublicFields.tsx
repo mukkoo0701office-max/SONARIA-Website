@@ -54,7 +54,7 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
         <h2 className="text-lg font-bold">{t.publicHeading}</h2>
         <p className="mt-1 text-[13px] text-muted">{t.publicHelp}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <TextField id="tr-display" label={t.displayName} value={s.displayName} onChange={set.setDisplayName} required labels={labels} error={err("displayName")} placeholder={t.displayNamePlaceholder} maxLength={60} />
         <TextField id="tr-kana" label={t.nameKana} value={s.nameKana} onChange={set.setNameKana} required labels={labels} error={err("nameKana")} placeholder={t.nameKanaPlaceholder} maxLength={60} />
       </div>

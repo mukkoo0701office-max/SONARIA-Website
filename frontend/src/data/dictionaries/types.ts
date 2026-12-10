@@ -284,7 +284,9 @@ export type Dictionary = {
     audiences: string;
     education: string;
     selfDeclared: string;
-    verified: string;
+    // 公開されているページに記載がある（AI の照合）／管理人が確認した、を分けて事実だけを書く（決定 0014）
+    verifiedPage: string;
+    verifiedAdmin: string;
     ageGroup: string;
     intro: string;
     externalLinks: string;
@@ -504,6 +506,8 @@ export type Dictionary = {
     done: { title: string; body: string; bodyReviewing: string; back: string };
     photoReviewing: string;
     photoRejected: string;
+    // 保存のときに時間切れになったら、入力を残したまま、その場でコードを受け取り直す
+    resumeReady: string;
     errors: { code: string; session: string; rateLimited: string; notConnected: string; mailNotConfigured: string; failed: string };
   };
   paymentResult: { pageTitle: string; successTitle: string; successBody: string; cancelTitle: string; cancelBody: string; unknownBody: string; receipt: string; back: string };

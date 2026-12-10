@@ -7,6 +7,7 @@ import { normalizeJpPhone, isHttpsUrl, TEACHER_INTRO_MAX, TEACHER_LINKS_MAX, TEA
 import { instrumentCategoryOf, lessonFormats, audiences, demoTeachers } from "../src/data/teachers.ts";
 import { musicSchools } from "../src/data/musicSchools.ts";
 import * as server from "../../supabase/functions/_shared/teacher.ts";
+import { MUSIC_SCHOOLS } from "../../supabase/functions/_shared/musicSchools.ts";
 
 const row = {
   id: "11111111-1111-4111-8111-111111111111",
@@ -23,7 +24,7 @@ const row = {
   school: "桐朋学園大学",
   enrollment: "graduate",
   department: null,
-  verified: true,
+  verification: "page",
   intro: "基礎を大切にしています。",
   external_links: ["https://www.example.com/hanako", "http://insecure.example.com", "javascript:alert(1)"],
   photo: "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222.jpg",
@@ -37,6 +38,9 @@ test("公開の一覧を画面の型にする（知らない値・https 以外�
   assert.deepEqual(t.formats, ["in_person"]);
   assert.deepEqual(t.externalLinks, [{ label: "example.com", url: "https://www.example.com/hanako" }]);
   assert.equal(t.education.verified, true);
+  assert.equal(t.verification, "page");
+  assert.equal(parsePublishedTeacher({ ...row, verification: null }).verification, undefined);
+  assert.equal(parsePublishedTeacher({ ...row, verification: "anything" }).education.verified, false);
   assert.equal(t.enrollment, "graduate");
   assert.equal(t.ageGroup, "20s");
   assert.equal(t.travel?.minutes, 30);
@@ -73,8 +77,9 @@ test("大学名の候補: 重複なし・正式名称の主な学校を含む", 
   for (const name of ["東京藝術大学 音楽学部", "桐朋学園大学 音楽学部", "国立音楽大学", "武蔵野音楽大学", "東京音楽大学", "洗足学園音楽大学", "昭和音楽大学", "大阪音楽大学", "相愛大学 音楽学部", "京都市立芸術大学 音楽学部", "愛知県立芸術大学 音楽学部", "名古屋音楽大学", "エリザベト音楽大学", "沖縄県立芸術大学 音楽学部", "くらしき作陽大学 音楽学部", "同志社女子大学 学芸学部 音楽学科"]) {
     assert.ok(musicSchools.includes(name), name);
   }
-  // 照合（AI の根拠の確認）で使う大学名の中心部分が取れる
-  for (const name of musicSchools) assert.ok(server.schoolCore(name).length >= 4, name);
+  // 自動公開の対象の一覧（受付関数）と同じ
+  assert.deepEqual([...musicSchools], [...MUSIC_SCHOOLS]);
+  for (const name of musicSchools) assert.ok(server.matchMusicSchool(name, MUSIC_SCHOOLS), name);
 });
 
 test("本番ビルドの講師データはファイルに書かない（データベースから読む）", () => {

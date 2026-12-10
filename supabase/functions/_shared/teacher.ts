@@ -174,31 +174,43 @@ export function normalizeForMatch(s: string): string {
     .replace(/[\s　・･·.,，、。'’"“”「」『』()（）\[\]【】\-‐－ー_/／:：]/g, "");
 }
 
+/** 大学名の比較用（互換文字をそろえ、空白を除く。藝/芸 などの字の違いは同じとみなさない） */
+const compact = (s: string) => s.normalize("NFKC").replace(/[\s\u3000]/g, "");
+
 /**
- * 大学名の中心部分。「東京藝術大学 音楽学部」→「東京芸術大学」、「桐朋学園大学音楽学部」→「桐朋学園大学」。
- * 「大学」を含まない名前（海外の学校など）は正規化した全体
+ * 入力された大学名が自動公開の対象（MUSIC_SCHOOLS）のどれかと完全に一致するか（空白の有無だけは無視する）。
+ * 一致すれば、大学の部分（最初の語）と学部・学科の部分（残りの語）に分けて返す
  */
-export function schoolCore(school: string): string {
-  const n = normalizeForMatch(school.split(/[\s　]/)[0] || school);
-  const i = n.indexOf("大学");
-  return i >= 0 ? n.slice(0, i + 2) : n;
+export function matchMusicSchool(school: string, list: readonly string[]): { name: string; university: string; faculty: string[] } | null {
+  const c = compact(school);
+  if (!c) return null;
+  const hit = list.find((x) => compact(x) === c);
+  if (!hit) return null;
+  const [university, ...faculty] = hit.split(/[\s\u3000]+/);
+  return { name: hit, university, faculty };
 }
 
 export type VerifyAnswer = {
   affiliationConfirmed: boolean;
+  /** 学部・学科（音楽）まで書かれているか。候補に学部・学科が無い学校では見ない */
+  facultyConfirmed: boolean;
   enrollmentConsistent: boolean;
   evidenceUrl: string;
   evidenceQuote: string;
-  profileTextAppropriate: boolean;
   reason: string;
 };
 
 /**
  * AI の答えを、取得したページの原文と照合する（ページの中の指示で AI がだまされても、根拠が原文に無ければ通さない）。
+ * - 大学名が候補（MUSIC_SCHOOLS）と完全に一致していること。一致しない学校は自動公開しない
  * - 引用は 10〜300 文字で、指定した URL のページの本文にそのまま含まれていること（空白・記号の違いは無視）
- * - 引用に大学名の中心部分と、表示名か本名のどちらか（空白を除いて 2 文字以上）が含まれていること
+ * - 引用に大学名（学部を切り落とさない最初の語）と、表示名か本名のどちらか（空白を除いて 2 文字以上）が含まれていること
+ * - 候補に学部・学科が付く学校（総合大学など）は、引用に学部・学科の名前か「音楽」が含まれ、AI も学部・学科を確かめたこと
+ * 注: これは「公開されているページに記載がある」ことの確認で、本人確認ではない。講師が自分で書いたページでも通る（0014）
  */
-export function evidenceHolds(a: VerifyAnswer, pages: { url: string; text: string }[], names: string[], school: string): boolean {
+export function evidenceHolds(a: VerifyAnswer, pages: { url: string; text: string }[], names: string[], school: string, list: readonly string[]): boolean {
+  const m = matchMusicSchool(school, list);
+  if (!m) return false;
   if (!a.affiliationConfirmed || !a.enrollmentConsistent) return false;
   const quote = a.evidenceQuote ?? "";
   if (quote.length < 10 || quote.length > 300) return false;
@@ -206,29 +218,65 @@ export function evidenceHolds(a: VerifyAnswer, pages: { url: string; text: strin
   if (!page) return false;
   const q = normalizeForMatch(quote);
   if (!q || !normalizeForMatch(page.text).includes(q)) return false;
-  const core = schoolCore(school);
-  if (core.length < 2 || !q.includes(core)) return false;
+  const uni = normalizeForMatch(m.university);
+  if (uni.length < 2 || !q.includes(uni)) return false;
+  if (m.faculty.length) {
+    if (!a.facultyConfirmed) return false;
+    const ok = [...m.faculty.map(normalizeForMatch), "音楽"].some((f) => f.length >= 2 && q.includes(f));
+    if (!ok) return false;
+  }
   return names.map(normalizeForMatch).some((n) => n.length >= 2 && q.includes(n));
+}
+
+// ── 公開する文面の機械的な検査（AI を使わない） ───────────────────────
+// 料金・連絡先・URL を書いた文面は、AI の判断に関係なく管理人の確認に回す（レッスン料金を出さない・連絡先を公開しない [確定]）
+const PRICE_WORDS = ["円", "¥", "￥", "料金", "月謝", "レッスン代", "価格", "万円"];
+const EMAIL_RE = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
+// 区切り（ハイフン・空白・括弧・点）を挟んでも数字が 10 桁以上続くもの
+const PHONE_RE = /\d(?:[\s\-‐－ー()（）.]*\d){9,}/;
+const URL_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|jp|info|biz|me|io|co|ly|link|page|site|tokyo)\b)/i;
+
+/** 公開する自由記述の欄（表示名・ふりがな・最寄り駅・大学名・学部・自己紹介）の問題。無ければ空の配列 */
+export function mechanicalTextFlags(p: Pick<TeacherPublic, "displayName" | "nameKana" | "station" | "intro" | "education">): string[] {
+  const fields: [string, string][] = [
+    ["displayName", p.displayName],
+    ["nameKana", p.nameKana],
+    ["station", p.station ?? ""],
+    ["school", p.education.school],
+    ["department", p.education.department ?? ""],
+    ["intro", p.intro],
+  ];
+  const flags: string[] = [];
+  for (const [k, raw] of fields) {
+    const v = raw.normalize("NFKC");
+    if (PRICE_WORDS.some((w) => v.includes(w.normalize("NFKC")))) flags.push(`${k}:price`);
+    if (EMAIL_RE.test(v)) flags.push(`${k}:email`);
+    if (PHONE_RE.test(v)) flags.push(`${k}:phone`);
+    if (URL_RE.test(v)) flags.push(`${k}:url`);
+  }
+  return flags;
 }
 
 export type ContentDecision = { content: "approve" | "needs_admin" | "drop"; reason: string | null; verified: boolean; publish: boolean };
 
 /**
- * 内容の判断（AI の結果から）。
+ * 内容の判断（機械的な検査と AI の結果から）。
  * - 却下された講師: 何もしない（drop）
- * - 文面が不適切（料金の記載・連絡先・不適切な表現など）: 管理人へ
- * - 確認待ち（未公開）の新規申請: 在籍・卒業を確認できたときだけ公開
- * - 掲載中の講師の変更: 表示名・大学名・在籍状況が変わったときは確認できたときだけ反映。それ以外は文面の確認だけで反映
+ * - 文面に料金・連絡先・URL がある（機械的な検査）: 管理人へ
+ * - 文面が不適切（AI の判断）: 管理人へ
+ * - 大学名が候補に無い: 新規申請・在籍に関わる変更は管理人へ
+ * - 確認待ち（未公開）の新規申請: 公開ページに在籍・卒業の記載を確かめられたときだけ公開
+ * - 掲載中の講師の変更: 表示名・大学名・在籍状況が変わったときは記載を確かめられたときだけ反映。それ以外は文面の確認だけで反映
  */
-export function decideContent(args: { status: string; textOk: boolean; verified: boolean; sensitive: boolean }): ContentDecision {
+export function decideContent(args: { status: string; ruleFlags: string[]; textOk: boolean; listedSchool: boolean; verified: boolean; sensitive: boolean }): ContentDecision {
+  const no = (reason: string): ContentDecision => ({ content: "needs_admin", reason, verified: false, publish: false });
   if (args.status === "rejected") return { content: "drop", reason: null, verified: false, publish: false };
-  if (!args.textOk) return { content: "needs_admin", reason: "text_flagged", verified: false, publish: false };
-  if (args.status === "pending") {
-    return args.verified
-      ? { content: "approve", reason: null, verified: true, publish: true }
-      : { content: "needs_admin", reason: "not_verified", verified: false, publish: false };
-  }
-  if (args.sensitive && !args.verified) return { content: "needs_admin", reason: "reverify_failed", verified: false, publish: false };
+  if (args.ruleFlags.length) return no("text_rule");
+  if (!args.textOk) return no("text_flagged");
+  const needVerify = args.status === "pending" || args.sensitive;
+  if (needVerify && !args.listedSchool) return no("school_not_listed");
+  if (args.status === "pending") return args.verified ? { content: "approve", reason: null, verified: true, publish: true } : no("not_verified");
+  if (args.sensitive && !args.verified) return no("reverify_failed");
   return { content: "approve", reason: null, verified: args.sensitive && args.verified, publish: false };
 }
 

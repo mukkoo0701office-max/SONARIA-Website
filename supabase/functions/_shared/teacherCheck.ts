@@ -3,10 +3,11 @@
 // - どの呼び出しも「データベースの状態が示す仕事」だけをする。何度呼ばれても結果は同じ（同じ講師を二重に処理しない）
 // - Gemini の 1 日の上限に達したら、その日は呼ばずに延期する。3 回続けて確認できなければ管理人の判断に回す
 // - ページの本文・写真は保存しない（要約と根拠の引用だけを残す）
-import { callGemini, buildPhotoRequest, buildVerifyRequest, geminiConfig, parsePhotoResponse, parseVerifyResponse } from "./gemini.ts";
+import { callGemini, buildContentRequest, buildPhotoRequest, buildVerifyRequest, geminiConfig, parseContentResponse, parsePhotoResponse, parseVerifyResponse, type GeminiConfig, type GeminiResult } from "./gemini.ts";
+import { MUSIC_SCHOOLS } from "./musicSchools.ts";
 import { sanitizeJpeg } from "./jpeg.ts";
 import { safeFetchText, type FetchedPage } from "./safeFetch.ts";
-import { decideContent, evidenceHolds, PHOTO_PUBLIC_BUCKET, PHOTO_UPLOAD_BUCKET, PHOTO_UPLOAD_PATH, sensitiveChanged, type TeacherPublic } from "./teacher.ts";
+import { decideContent, evidenceHolds, matchMusicSchool, mechanicalTextFlags, PHOTO_PUBLIC_BUCKET, PHOTO_UPLOAD_BUCKET, PHOTO_UPLOAD_PATH, sensitiveChanged, type TeacherPublic } from "./teacher.ts";
 
 type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown[]>;
 
@@ -65,6 +66,18 @@ function storage() {
       }
       return new Uint8Array(await res.arrayBuffer());
     },
+    /** まとめて削除（Storage API の一括削除）。失敗は false */
+    async remove(bucket: string, paths: string[]): Promise<boolean> {
+      if (!paths.length) return true;
+      const res = await fetch(`${url}/storage/v1/object/${bucket}`, {
+        method: "DELETE",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ prefixes: paths }),
+        signal: AbortSignal.timeout(10000),
+      });
+      await res.body?.cancel().catch(() => {});
+      return res.ok;
+    },
     async put(bucket: string, path: string, bytes: Uint8Array): Promise<boolean> {
       const res = await fetch(`${url}/storage/v1/object/${bucket}/${path}`, {
         method: "POST",
@@ -101,7 +114,8 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
   const out: Outcome = { content: "skip", photo: "skip", summary: {} };
   let limitHit = false;
 
-  // ── 内容（在籍・卒業と文面） ──
+  // ── 内容（文面と在籍・卒業の記載） ──
+  // 順番: 1) 機械的な検査（AI なし） 2) 文面の AI 確認（公開プロフィールの全項目だけ） 3) 在籍・卒業の記載の AI 確認（ページの本文だけ）
   if (row.content_review === "pending") {
     if (row.status === "rejected" || (row.status === "unpublished" && !row.pending)) {
       out.content = "drop";
@@ -109,72 +123,92 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
       const target = row.pending ?? row.current;
       const sensitive = row.pending ? sensitiveChanged(row.current, row.pending) : false;
       const needVerify = row.status === "pending" || sensitive;
-      if (!cfg) {
+      const ruleFlags = mechanicalTextFlags(target);
+      const school = matchMusicSchool(target.education.school, MUSIC_SCHOOLS);
+      out.summary.rules = ruleFlags;
+      out.summary.listed_school = !!school;
+      const decide = (textOk: boolean, verified: boolean) => {
+        const d = decideContent({ status: row.status, ruleFlags, textOk, listedSchool: !!school, verified, sensitive });
+        out.content = d.content;
+        out.content_reason = d.reason;
+        out.verified = d.verified;
+        out.publish = d.publish;
+        return d;
+      };
+      // AI の呼び出し（1 日の上限・上限の応答・一時的な失敗を見分ける）。null なら out に延期か管理人行きを書いた
+      const ask = async <T,>(cfg: GeminiConfig, req: unknown, parse: (b: unknown) => T | null, key: string): Promise<T | null> => {
+        if (!(await aiTake(sql, dailyMax))) {
+          out.content = "defer";
+          limitHit = true;
+          return null;
+        }
+        const r: GeminiResult<T> = await callGemini(cfg, req, parse);
+        if (r.ok) return r.value;
+        out.summary[key] = { error: r.error };
+        if (r.error === "rate_limited") {
+          await sql`select private.ai_exhaust(${dailyMax}::int)`;
+          limitHit = true;
+          out.content = "defer";
+        } else if (r.error === "bad_response") {
+          out.content = "needs_admin";
+          out.content_reason = "ai_bad_response";
+        } else {
+          out.content = "defer"; // 一時的な失敗（通信・サーバー）
+        }
+        return null;
+      };
+
+      if (ruleFlags.length) {
+        // 料金・連絡先・URL: AI を使わずに管理人へ
+        decide(true, false);
+      } else if (!cfg) {
         out.content = "needs_admin";
         out.content_reason = "ai_not_configured";
       } else {
-        const pages: FetchedPage[] = [];
-        if (needVerify) {
-          const fetched: Record<string, string> = {};
-          for (const url of target.externalLinks.slice(0, 3)) {
-            const r = await safeFetchText(url);
-            if ("text" in r && r.text.length >= 20) {
-              pages.push(r);
-              fetched[url] = "ok";
-            } else {
-              fetched[url] = "error" in r ? r.error : "empty";
-            }
-          }
-          out.summary.fetch = fetched;
-        }
-        if (needVerify && pages.length === 0) {
-          // 読めるページが無い（リンクなし・SNS が中身を返さない・読めない）: AI を使わずに管理人へ
-          out.content = "needs_admin";
-          out.content_reason = target.externalLinks.length ? "no_readable_pages" : "no_links";
-        } else if (!(await aiTake(sql, dailyMax))) {
-          out.content = "defer";
-          limitHit = true;
-        } else {
-          const r = await callGemini(cfg, buildVerifyRequest({
-            names: [target.displayName, row.legal_name],
-            school: target.education.school,
-            department: target.education.department,
-            enrollment: target.education.enrollment,
-            displayName: target.displayName,
-            intro: target.intro,
-            pages,
-          }), parseVerifyResponse);
-          if (!r.ok) {
-            if (r.error === "rate_limited") {
-              await sql`select private.ai_exhaust(${dailyMax}::int)`;
-              limitHit = true;
-              out.content = "defer";
-            } else if (r.error === "bad_response") {
-              out.content = "needs_admin";
-              out.content_reason = "ai_bad_response";
-            } else {
-              out.content = "defer"; // 一時的な失敗（通信・サーバー）
-            }
-            out.summary.ai = { error: r.error };
+        const text = await ask(cfg, buildContentRequest(target as unknown as Record<string, unknown>), parseContentResponse, "content");
+        if (text) {
+          out.summary.content = { appropriate: text.appropriate, reason: text.reason, model: cfg.model };
+          if (!text.appropriate || !needVerify) {
+            decide(text.appropriate, false);
+          } else if (!school) {
+            // 候補に無い大学は、ページを読まずに管理人へ
+            decide(true, false);
           } else {
-            const a = r.value;
-            const verified = needVerify && evidenceHolds(a, pages, [target.displayName, row.legal_name], target.education.school);
-            const d = decideContent({ status: row.status, textOk: a.profileTextAppropriate, verified, sensitive });
-            out.content = d.content;
-            out.content_reason = d.reason;
-            out.verified = d.verified;
-            out.publish = d.publish;
-            if (d.verified) out.evidence = { url: a.evidenceUrl, quote: a.evidenceQuote, model: cfg.model, checked_at: new Date().toISOString() };
-            out.summary.ai = {
-              model: cfg.model,
-              affiliation: a.affiliationConfirmed,
-              enrollment_consistent: a.enrollmentConsistent,
-              evidence_matched: verified,
-              text_ok: a.profileTextAppropriate,
-              reason: a.reason,
-              // 根拠が原文と合わなかったときも、管理人が確かめられるよう AI の示した URL と引用を残す
-              ...(needVerify && a.affiliationConfirmed && !verified ? { claimed_url: a.evidenceUrl, claimed_quote: a.evidenceQuote } : {}),
-            };
+            const pages: FetchedPage[] = [];
+            const fetched: Record<string, string> = {};
+            for (const url of target.externalLinks.slice(0, 3)) {
+              const r = await safeFetchText(url);
+              if ("text" in r && r.text.length >= 20) {
+                pages.push(r);
+                fetched[url] = "ok";
+              } else {
+                fetched[url] = "error" in r ? r.error : "empty";
+              }
+            }
+            out.summary.fetch = fetched;
+            if (pages.length === 0) {
+              // 読めるページが無い（リンクなし・SNS が中身を返さない・読めない）: 管理人へ
+              out.content = "needs_admin";
+              out.content_reason = target.externalLinks.length ? "no_readable_pages" : "no_links";
+            } else {
+              const names = [target.displayName, row.legal_name];
+              const a = await ask(cfg, buildVerifyRequest({ names, school: school.name, faculty: school.faculty, department: target.education.department, enrollment: target.education.enrollment, pages }), parseVerifyResponse, "ai");
+              if (a) {
+                const verified = evidenceHolds(a, pages, names, target.education.school, MUSIC_SCHOOLS);
+                const d = decide(true, verified);
+                if (d.verified) out.evidence = { url: a.evidenceUrl, quote: a.evidenceQuote, model: cfg.model, checked_at: new Date().toISOString() };
+                out.summary.ai = {
+                  model: cfg.model,
+                  affiliation: a.affiliationConfirmed,
+                  faculty: a.facultyConfirmed,
+                  enrollment_consistent: a.enrollmentConsistent,
+                  evidence_matched: verified,
+                  reason: a.reason,
+                  // 根拠が原文と合わなかったときも、管理人が確かめられるよう AI の示した URL と引用を残す
+                  ...(a.affiliationConfirmed && !verified ? { claimed_url: a.evidenceUrl, claimed_quote: a.evidenceQuote } : {}),
+                };
+              }
+            }
           }
         }
       }
@@ -223,11 +257,13 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
           }
         }
         if (approved) {
-          // 付加情報を消した画像を、推測できない名前で公開バケットへ
-          const path = `${row.id}/${crypto.randomUUID()}.jpg`;
-          const ok = await st.put(PHOTO_PUBLIC_BUCKET, path, img.bytes);
           out.photo = "approved";
-          out.photo_public_path = ok ? path : null;
+          // 公開中の講師だけ、付加情報を消した画像を推測できない名前で公開バケットへ。
+          // 確認待ち・非公開・却下の講師は複製しない（公開されたときにトリガーが順番待ちに戻す）
+          if (row.status === "published") {
+            const path = `${row.id}/${crypto.randomUUID()}.jpg`;
+            out.photo_public_path = (await st.put(PHOTO_PUBLIC_BUCKET, path, img.bytes)) ? path : null;
+          }
         }
       }
     }
@@ -237,12 +273,30 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
   return out;
 }
 
-/** 順番待ちの講師を処理する。id を渡すとその講師だけ（期限が来ていれば） */
-export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number }> {
+/**
+ * 写真の掃除（決定 0014）。どの講師からも参照されていないファイルを消す（アプリの一時的なデータ。運営者の業務データではない）
+ * - 公開バケット: 差し替え・削除・見送り・非公開・却下で参照が外れた写真（1 時間以上前のもの。複製の直後に消さないため）
+ * - 非公開バケット: 申請・変更に使われなかった写真・差し替えで不要になった写真（7 日以上前のもの）
+ */
+export async function cleanupPhotos(sql: Sql): Promise<{ public: number; uploads: number }> {
+  const st = storage();
+  const out = { public: 0, uploads: 0 };
+  if (!st) return out;
+  for (const [bucket, age, key] of [[PHOTO_PUBLIC_BUCKET, "1 hour", "public"], [PHOTO_UPLOAD_BUCKET, "7 days", "uploads"]] as const) {
+    const rows = (await sql`select private.teacher_photo_orphans(${bucket}, ${age}::interval, 100) as name`) as { name: string }[];
+    const names = rows.map((r) => r.name).filter(Boolean);
+    if (names.length && (await st.remove(bucket, names))) out[key] = names.length;
+  }
+  return out;
+}
+
+/** 順番待ちの講師を処理する。id を渡すとその講師だけ（期限が来ていれば。自動公開の直後の写真の複製のため 2 回まで） */
+export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number; cleaned?: { public: number; uploads: number } }> {
   const started = Date.now();
   const limit = Math.min(Math.max(opts.limit ?? 5, 1), 20);
   const budget = opts.budgetMs ?? 45000;
   let processed = 0;
+  let rounds = 0;
   while (processed < limit && Date.now() - started < budget) {
     const rows = (await sql`select c from private.teacher_claim(${opts.id ?? null}::uuid, 1) c`) as { c: Claimed }[];
     const row = rows[0]?.c;
@@ -257,7 +311,17 @@ export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; lim
     // 注: postgres.js は「文字列::jsonb」を JSON の文字列値として保存するため、text を経由して変換する
     await sql`select private.teacher_finish(${row.id}::uuid, ${row.revision}::int, ${JSON.stringify(outcome)}::text::jsonb)`;
     processed++;
-    if (opts.id) break;
+    rounds++;
+    if (opts.id && rounds >= 2) break;
   }
-  return { processed };
+  // 定期処理（id なし）のときだけ写真の掃除をする
+  let cleaned: { public: number; uploads: number } | undefined;
+  if (!opts.id && Date.now() - started < budget) {
+    try {
+      cleaned = await cleanupPhotos(sql);
+    } catch (e) {
+      console.error("photo cleanup failed", e instanceof Error ? e.message : "unknown");
+    }
+  }
+  return { processed, ...(cleaned ? { cleaned } : {}) };
 }

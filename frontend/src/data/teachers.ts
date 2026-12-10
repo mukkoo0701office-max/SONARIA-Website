@@ -64,6 +64,9 @@ export type Teacher = {
   gender: GenderDisclosure;
   // 学歴は確認前は自己申告として表示する（確認済みと誤解させない）
   education: { ja: string; en: string; verified: boolean };
+  // 在籍・卒業の記載の種類（データベースの講師だけ。決定 0014）
+  // page: 公開されているページに記載がある（AI が原文と照合。本人確認ではない）／admin: 管理人が確認した／undefined: 自己申告
+  verification?: "page" | "admin";
   // 在籍状況（データベースの講師だけ。表示名は辞書から）
   enrollment?: "student" | "graduate";
   // 年代（公開を選んだ講師だけ）

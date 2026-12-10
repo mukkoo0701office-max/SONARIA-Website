@@ -87,6 +87,8 @@ Deno.serve(async (req) => {
   } catch {
     return json(400, { error: "invalid_json" }, origin);
   }
+  // 注: x-forwarded-for は前段で書き換えられる可能性があり、IP の回数制限だけでは確実に防げない（決定 0014 に記録）。
+  // メールごとの回数制限・コードの誤入力 5 回での無効化・トークンの 1 回限りの保存で抑える
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
 
   try {

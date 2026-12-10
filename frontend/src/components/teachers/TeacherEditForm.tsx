@@ -38,6 +38,9 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
   const [error, setError] = useState<string | null>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  // 保存のときに編集トークンが切れた: 入力を残したまま、その場でコードを受け取り直す
+  const [expired, setExpired] = useState<"none" | "ask" | "code" | "ready">("none");
+  const [resumeCode, setResumeCode] = useState("");
   const fields = useTeacherPublicFields();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -86,7 +89,10 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (!token) return;
+    if (!token) {
+      setExpired((v) => (v === "none" ? "ask" : v));
+      return;
+    }
     if (fields.hasErrors || !normalizeJpPhone(phone)) {
       setShowErrors(true);
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true'], [data-error='true']")?.scrollIntoView({ block: "center" }));
@@ -105,11 +111,40 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
     }
     const r = await saveEditProfile(token, fields.value(), phone.trim(), photoPath, photo.kind === "remove");
     setBusy(false);
+    if (!r.ok && r.error === "invalid_token") {
+      setToken(null);
+      setExpired("ask");
+      return;
+    }
     if (!r.ok) return setError(message(r.error));
     // トークンは 1 回の保存で使い終わる
     setToken(null);
+    setExpired("none");
     setReviewing(r.data.reviewing);
     go("done");
+  }
+
+  async function resumeSend() {
+    setBusy(true);
+    const r = await requestEditCode(email.trim());
+    setBusy(false);
+    if (!r.ok) return setError(message(r.error));
+    setError(null);
+    setResumeCode("");
+    setExpired("code");
+  }
+
+  async function resumeVerify() {
+    const c = resumeCode.normalize("NFKC").trim();
+    if (!/^[0-9]{6}$/.test(c)) return setError(t.errors.code);
+    setBusy(true);
+    const r = await verifyEditCode(email.trim(), c);
+    setBusy(false);
+    if (!r.ok) return setError(message(r.error));
+    // プロフィールは読み直さない（入力した内容を残す）
+    setError(null);
+    setToken(r.data.token);
+    setExpired("ready");
   }
 
   const photoStatus = profile
@@ -176,8 +211,8 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
             photoStatus={photoStatus}
             currentPhotoUrl={teacherPhotoUrl(profile.photo)}
           />
-          <section className="grid min-w-0 gap-4 rounded-card border border-line bg-card p-5 sm:grid-cols-2 sm:p-6">
-            <div className="sm:col-span-2">
+          <section className="grid min-w-0 gap-4 rounded-card border border-line bg-card p-5 sm:p-6">
+            <div>
               <h2 className="text-lg font-bold">{tr.privateHeading}</h2>
               <p className="mt-1 text-[13px] text-muted">{t.editStep.privateHelp}</p>
             </div>
@@ -196,8 +231,34 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
               maxLength={30}
             />
           </section>
+          {expired !== "none" && (
+            <div role="status" className="grid gap-3 rounded-control border border-navy bg-subtle p-4 text-[14px] leading-relaxed">
+              {expired === "ready" ? (
+                <p>{t.resumeReady}</p>
+              ) : (
+                <>
+                  <p className="font-bold">{t.errors.session}</p>
+                  {expired === "ask" ? (
+                    <button type="button" onClick={resumeSend} disabled={busy} className="tactile justify-self-start rounded-button border border-navy bg-card px-4 py-2 font-semibold text-navy hover:bg-subtle disabled:opacity-60">
+                      {busy ? t.sending : t.codeStep.resend}
+                    </button>
+                  ) : (
+                    <>
+                      <p>{t.codeStep.lead}</p>
+                      <div className="grid max-w-xs gap-2">
+                        <TextField id="te-resume-code" label={t.codeStep.label} value={resumeCode} onChange={setResumeCode} required labels={labels} autoComplete="one-time-code" inputMode="numeric" maxLength={6} />
+                        <button type="button" onClick={resumeVerify} disabled={busy} className="rounded-button bg-navy px-4 py-2.5 font-bold text-white hover:brightness-110 disabled:opacity-60">
+                          {busy ? t.sending : t.codeStep.submit}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          )}
           <div className="grid gap-3 sm:flex sm:items-center">
-            <button type="submit" disabled={busy} className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 disabled:opacity-60">
+            <button type="submit" disabled={busy || (expired !== "none" && expired !== "ready")} className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 disabled:opacity-60">
               {busy ? t.saving : t.editStep.save}
             </button>
             <p className="text-[12px] leading-relaxed text-muted">{t.editStep.saveNote}</p>

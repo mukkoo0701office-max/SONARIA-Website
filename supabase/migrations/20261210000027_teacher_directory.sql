@@ -8,7 +8,8 @@
 --   - AI の確認（Gemini）は Edge Function（teacher-check）が行い、結果をこのファイルの関数で書き込む。
 --     判断の材料（在籍・卒業の根拠の引用）はサーバーで原文と照合してから「AI 確認済み」にする
 --   - 講師本人の変更は、メールのワンタイムコード → 短時間の編集トークンで行う。変更は「保留中の変更」に入れ、確認が通ってから反映する
---   - テスト送信（is_test）の講師は、どの状態でも公開の一覧に出さない
+--   - テスト送信（is_test）の講師は、どの状態でも公開の一覧に出さず、AI の確認もしない
+--   - 写真は公開中の講師の分だけ公開バケットに置く。参照が外れた写真は定期処理（teacher-check）が消す
 -- 既存の掲載データ: frontend/src/data/teachers.ts の publishedTeachers は 0 件だったため、移し替える行はない（シードなし）
 
 -- ── 外部リンクの検査（https のみ・300 文字まで） ─────────────────────
@@ -70,6 +71,8 @@ create table public.teacher_profiles (
   -- 写真: 公開中の写真（公開バケット teacher-photos）と、確認待ちの写真（非公開バケット teacher-photo-uploads）
   photo_public_path text check (photo_public_path is null or photo_public_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.jpg$'),
   photo_upload_path text check (photo_upload_path is null or photo_upload_path ~ '^pending/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9a-f-]{36}\.jpg$'),
+  -- 公開中の写真の元（非公開バケット）。非公開・却下で公開バケットの写真を消したあと、再公開のときにここから複製し直す
+  photo_source_path text check (photo_source_path is null or photo_source_path ~ '^pending/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9a-f-]{36}\.jpg$'),
   -- none / pending（AI の確認待ち）/ approved（承認済み・公開バケットへの複製待ち）/ rejected / needs_admin
   photo_review text not null default 'none' check (photo_review in ('none', 'pending', 'approved', 'rejected', 'needs_admin')),
   photo_reason text check (photo_reason is null or char_length(photo_reason) <= 500),
@@ -259,7 +262,17 @@ begin
   if new.status is not distinct from old.status and new.trashed_at is not distinct from old.trashed_at then
     return new;
   end if;
-  -- ゴミ箱に入れた申請の講師は非公開にする（戻しても自動では公開しない）
+  -- ゴミ箱から戻した: 講師は非公開のまま（自動では公開しない）。申請が「公開中」のままなら「非公開」にそろえる
+  -- （この更新でトリガーがもう一度動くが、講師はすでに非公開なので何も変わらない）
+  if old.trashed_at is not null and new.trashed_at is null then
+    if new.status = 'published' then
+      insert into public.submission_events (submission_id, from_status, to_status, note, changed_by)
+      values (new.id, new.status, 'unpublished', 'ゴミ箱から戻したため非公開にしました（決定 0014）', auth.uid());
+      update public.submissions s set status = 'unpublished', updated_at = now() where s.id = new.id;
+    end if;
+    return new;
+  end if;
+  -- ゴミ箱に入れた申請の講師は非公開にする
   v_status := case
     when new.trashed_at is not null then 'unpublished'
     when new.status = 'published' then 'published'
@@ -272,8 +285,17 @@ begin
     -- 管理人が公開したら、新規申請の確認待ちは終える（保留中の変更があればそのまま残す）
     content_review = case when v_status = 'published' and t.status = 'pending' and t.pending_public is null then 'none' else t.content_review end,
     content_reason = case when v_status = 'published' and t.status = 'pending' and t.pending_public is null then null else t.content_reason end,
+    -- 非公開・却下: 公開の写真の参照を外す（ファイルは定期処理の掃除で消える。元の写真は再公開のために残す）
+    photo_public_path = case when v_status in ('unpublished', 'rejected') then null else t.photo_public_path end,
     updated_at = now()
   where t.submission_id = new.id and t.status is distinct from v_status;
+  -- 公開: 元の写真があれば複製し直す。承認済みで公開を待っていた写真も複製する
+  if v_status = 'published' then
+    update public.teacher_profiles t set photo_upload_path = t.photo_source_path, photo_review = 'approved'
+    where t.submission_id = new.id and t.photo_public_path is null and t.photo_upload_path is null and t.photo_source_path is not null;
+    update public.teacher_profiles t set check_state = 'queued', check_after = now(), check_attempts = 0
+    where t.submission_id = new.id and t.photo_review = 'approved' and t.photo_upload_path is not null and t.check_state <> 'running';
+  end if;
   return new;
 end;
 $$;
@@ -359,7 +381,8 @@ as $$
     'school', t.school,
     'enrollment', t.enrollment,
     'department', t.department,
-    'verified', t.verification in ('ai_verified', 'admin_verified'),
+    -- page: 公開されているページに在籍・卒業の記載がある（AI が原文と照合）／admin: 管理人が確認した／null: 自己申告
+    'verification', case t.verification when 'ai_verified' then 'page' when 'admin_verified' then 'admin' end,
     'intro', t.intro,
     'external_links', to_jsonb(t.external_links),
     'photo', t.photo_public_path
@@ -429,6 +452,7 @@ begin
   with c as (
     select t.id from public.teacher_profiles t
     where (p_id is null or t.id = p_id)
+      and not t.is_test and t.status in ('pending', 'published')
       and ((t.check_state in ('queued', 'deferred') and t.check_after <= now())
            or (t.check_state = 'running' and t.check_lease_until < now()))
     order by t.check_after
@@ -499,8 +523,14 @@ begin
       verification = case when coalesce((p_outcome ->> 'verified')::boolean, false) then 'ai_verified' else x.verification end,
       verification_evidence = case when coalesce((p_outcome ->> 'verified')::boolean, false) then p_outcome -> 'evidence' else x.verification_evidence end
     where x.id = t.id;
-    -- 新規申請の自動公開: 確認待ちの講師で、在籍・卒業を AI が確認できたときだけ
-    if coalesce((p_outcome ->> 'publish')::boolean, false) and t.status = 'pending' and coalesce((p_outcome ->> 'verified')::boolean, false) then
+    -- 新規申請の自動公開: 確認待ちの講師で、在籍・卒業の記載を AI が確かめられたときだけ。
+    -- 管理人が審査を始めた申請（審査中・修正依頼・承認済み）は、管理人の判断を上書きしない
+    if coalesce((p_outcome ->> 'publish')::boolean, false) and t.status = 'pending' and coalesce((p_outcome ->> 'verified')::boolean, false)
+       and t.submission_id is not null
+       and not exists (select 1 from public.submissions s where s.id = t.submission_id and s.status in ('new', 'submitted')) then
+      update public.teacher_profiles x set content_review = 'needs_admin', content_reason = 'admin_reviewing' where x.id = t.id;
+      perform private.teacher_log(t.id, '公開ページに在籍・卒業の記載を AI が確かめました。審査中のため自動では公開していません', jsonb_build_object('evidence', p_outcome -> 'evidence'), true);
+    elsif coalesce((p_outcome ->> 'publish')::boolean, false) and t.status = 'pending' and coalesce((p_outcome ->> 'verified')::boolean, false) then
       if t.submission_id is not null then
         insert into public.submission_events (submission_id, from_status, to_status, note, changed_by)
         select s.id, s.status, 'published', 'AI の確認で自動公開（決定 0014）', null from public.submissions s where s.id = t.submission_id;
@@ -508,7 +538,7 @@ begin
       else
         update public.teacher_profiles x set status = 'published', published_at = coalesce(x.published_at, now()) where x.id = t.id;
       end if;
-      perform private.teacher_log(t.id, '在籍・卒業を AI が確認し、自動で公開しました', jsonb_build_object('evidence', p_outcome -> 'evidence'), true);
+      perform private.teacher_log(t.id, '公開ページに在籍・卒業の記載を AI が確かめ、自動で公開しました', jsonb_build_object('evidence', p_outcome -> 'evidence'), true);
     elsif t.pending_public is not null then
       perform private.teacher_log(t.id, '講師本人の変更を AI の確認のうえ反映しました', '{}'::jsonb, false);
     end if;
@@ -523,8 +553,9 @@ begin
 
   if v_photo = 'approved' then
     if p_outcome ->> 'photo_public_path' is not null then
-      update public.teacher_profiles x set photo_public_path = p_outcome ->> 'photo_public_path', photo_upload_path = null,
-        photo_review = 'none', photo_reason = null where x.id = t.id;
+      -- 前の公開の写真は参照が外れ、定期処理の掃除で消える
+      update public.teacher_profiles x set photo_public_path = p_outcome ->> 'photo_public_path', photo_source_path = x.photo_upload_path,
+        photo_upload_path = null, photo_review = 'none', photo_reason = null where x.id = t.id;
     else
       update public.teacher_profiles x set photo_review = 'approved', photo_reason = null where x.id = t.id;
     end if;
@@ -540,13 +571,16 @@ begin
     check_state = case
       when v_stale then 'queued'
       when v_defer and not v_give_up then 'deferred'
-      -- 承認済みの写真の複製に失敗した: 少し待ってもう一度
-      when t.photo_review = 'approved' and t.photo_upload_path is not null then 'queued'
+      -- 承認済みの写真: 公開中なら複製する（失敗・自動公開の直後）。公開前なら公開を待つ（トリガーが順番待ちに戻す）
+      when t.photo_review = 'approved' and t.photo_upload_path is not null and t.status = 'published' then 'queued'
       when t.content_review = 'pending' or t.photo_review = 'pending' then 'queued'
       else 'idle' end,
     check_after = case
       when v_stale then now()
       when v_defer and not v_give_up then coalesce((p_outcome ->> 'defer_until')::timestamptz, now() + interval '1 hour')
+      -- 自動公開の直後の写真の複製は、すぐ続けて行う（複製に失敗したときは 5 分後）
+      when t.photo_review = 'approved' and t.photo_upload_path is not null and t.status = 'published' and v_photo = 'approved'
+           and p_outcome ->> 'photo_public_path' is null and t.published_at > now() - interval '1 minute' then now()
       else now() + interval '5 minutes' end,
     check_attempts = case when v_defer and not v_give_up then x.check_attempts else 0 end,
     check_lease_until = null,
@@ -726,6 +760,7 @@ begin
     content_reason = case when v_changed then null else x.content_reason end,
     revision = x.revision + 1,
     photo_public_path = case when coalesce(p_remove_photo, false) then null else x.photo_public_path end,
+    photo_source_path = case when coalesce(p_remove_photo, false) then null else x.photo_source_path end,
     photo_upload_path = case when p_photo is not null then p_photo when coalesce(p_remove_photo, false) then null else x.photo_upload_path end,
     photo_review = case when p_photo is not null then 'pending' when coalesce(p_remove_photo, false) then 'none' else x.photo_review end,
     photo_reason = case when p_photo is not null or coalesce(p_remove_photo, false) then null else x.photo_reason end,
@@ -820,8 +855,8 @@ begin
     raise exception 'invalid_decision' using errcode = '22023';
   end if;
   if p_decision = 'remove' then
-    -- 公開中の写真を外す（ファイルは公開バケットに残る。削除は運営者が Supabase の画面で行う）
-    update public.teacher_profiles x set photo_public_path = null, updated_at = now() where x.id = p_id;
+    -- 公開中の写真を外す（ファイルは定期処理の掃除で消える）
+    update public.teacher_profiles x set photo_public_path = null, photo_source_path = null, updated_at = now() where x.id = p_id;
   elsif p_decision = 'approved' then
     update public.teacher_profiles x set photo_review = 'approved', photo_reason = 'admin', check_state = 'queued', check_after = now(), updated_at = now()
     where x.id = p_id and x.photo_upload_path is not null;
@@ -872,3 +907,31 @@ end;
 $$;
 revoke all on function public.admin_teacher_recheck(uuid) from public, anon;
 grant execute on function public.admin_teacher_recheck(uuid) to authenticated;
+
+-- ── 写真の掃除（決定 0014）: どの講師からも参照されていないファイルの名前を返す。削除は Edge Function teacher-check が Storage API で行う ──
+-- 公開バケット: photo_public_path から参照されていないもの／非公開バケット: photo_upload_path・photo_source_path から参照されていないもの
+-- p_min_age より新しいファイルは返さない（複製・アップロードの直後に消さないため）
+create or replace function private.teacher_photo_orphans(p_bucket text, p_min_age interval, p_limit integer)
+returns setof text
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if p_bucket = 'teacher-photos' then
+    return query
+      select o.name from storage.objects o
+      where o.bucket_id = 'teacher-photos' and o.created_at < now() - p_min_age
+        and not exists (select 1 from public.teacher_profiles t where t.photo_public_path = o.name)
+      order by o.created_at limit greatest(1, least(coalesce(p_limit, 100), 1000));
+  elsif p_bucket = 'teacher-photo-uploads' then
+    return query
+      select o.name from storage.objects o
+      where o.bucket_id = 'teacher-photo-uploads' and o.created_at < now() - p_min_age
+        and not exists (select 1 from public.teacher_profiles t where t.photo_upload_path = o.name or t.photo_source_path = o.name)
+      order by o.created_at limit greatest(1, least(coalesce(p_limit, 100), 1000));
+  end if;
+end;
+$$;
+revoke all on function private.teacher_photo_orphans(text, interval, integer) from public, anon, authenticated;
