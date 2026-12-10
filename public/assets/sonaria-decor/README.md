@@ -427,3 +427,11 @@ Both are static, scalable SVGs using approved navy `#182B45` and gold `#B79656`,
 - `seasonal/autumn-inkwell-outline.svg` — September–November <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none"><g stroke="#182B45" stroke-width="3" stroke-linejoin="round" opacity=".32"><path d="M710 212h143l-14 111H725Z"/><path d="M730 190h102l21 22H710Z"/><path d="M742 173h78v17h-78Z"/><path d="M736 323h105"/></g><g stroke="#B79656" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M777 140q16-22 37-13m-36 13q-8-18-24-15"/><path d="M769 244q18 12 35 0"/></g><path d="M61 448h168m-168 13h107" stroke="#182B45" stroke-width="2" opacity=".13"/></svg>; 960×540 viewBox; 530 UTF-8 bytes. Decorative only.
 
 Transparent static SVGs using approved navy `#182B45` and gold `#B79656`. No scripts, fonts, animation, external resources, string instruments or bows. Intended as a single optional background accent behind content; use `alt=""`, `aria-hidden="true"`, and `pointer-events:none`. Test 320px mobile cropping and text/control contrast; avoid stacking overlays or covering interactive elements. No production imports, existing-page changes, main merge, or deployment.
+
+
+## 2026-12-10 seasonal margin illustrations (summer / autumn)
+
+- `seasonal/summer-dragonfly-outline.svg` — June–August; 960×540 transparent viewBox, 612 ASCII bytes. Fine dragonfly silhouette at upper-right with quiet lower-left lines. Optional noninteractive background ornament; distinct from existing summer cicada-wing, shell and daylight motifs.
+- `seasonal/autumn-leaf-bookmark.svg` — September–November; 960×540 transparent viewBox, 511 ASCII bytes. Minimal bookmark outline with a single leaf inside, upper-right. Distinct from standalone leaves, bookends and folding fans. It is not a bookmark button.
+
+Both are static responsive SVGs using approved navy `#182B45` and restrained gold `#B79656`. No JavaScript, fonts, external assets, animation, string instruments or bows. Use only one decorative overlay per section behind content; for `<img>`, use `alt=""` and `aria-hidden="true"`, plus `pointer-events:none`. Test crop at 320px and actual foreground contrast. These are proposal assets only: no production imports, main merge, existing-screen changes or deployment.
