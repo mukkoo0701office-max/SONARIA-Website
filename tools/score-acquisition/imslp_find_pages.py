@@ -41,7 +41,27 @@ def main() -> int:
         except (requests.RequestException, ValueError):
             hits = []
         comp = f"({w['composer']},"
-        picked = next((t for t in hits if comp in t and all(m.lower() in t.lower() for m in w.get("must", []))), "")
+        ok = lambda t: comp in t and all(m.lower() in t.lower() for m in w.get("must", []))  # noqa: E731
+        picked = next((t for t in hits if ok(t)), "")
+        if not picked and w.get("composer_category"):
+            # 検索で見つからないときは、作曲者のカテゴリの作品一覧から、必須の語をすべて含むページを探す
+            members: list[str] = []
+            cont: dict = {}
+            for _ in range(10):
+                time.sleep(DELAY)
+                try:
+                    r = s.get(API, params={"action": "query", "list": "categorymembers", "cmtitle": "Category:" + w["composer_category"], "cmlimit": 500, "cmnamespace": 0, "format": "json", **cont}, timeout=60)
+                    j = r.json() if r.ok else {}
+                except (requests.RequestException, ValueError):
+                    j = {}
+                members += [m["title"] for m in (j.get("query") or {}).get("categorymembers", [])]
+                cont = j.get("continue") or {}
+                if not cont:
+                    break
+            cands = [t for t in members if ok(t)]
+            print("  カテゴリから:", len(members), "件中", cands[:5], flush=True)
+            picked = cands[0] if len(cands) == 1 else ""
+            hits = hits or cands
         print(w["id"], "->", picked or "見つからない", "| 候補:", hits[:5], flush=True)
         items.append({
             "id": w["id"], "composer": w["composer"], "category": w.get("category", "string_orchestra"),

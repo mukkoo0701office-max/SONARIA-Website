@@ -47,7 +47,8 @@
   "must": [
    "Serenade"
   ],
-  "category": "string_orchestra"
+  "category": "string_orchestra",
+  "composer_category": "Suk, Josef"
  },
  {
   "id": "janacek-suite-for-strings",
@@ -55,9 +56,11 @@
   "title": "弦楽のための組曲",
   "query": "Janáček Suite string orchestra",
   "must": [
-   "Suite"
+   "Suite",
+   "String"
   ],
-  "category": "string_orchestra"
+  "category": "string_orchestra",
+  "composer_category": "Janáček, Leoš"
  },
  {
   "id": "nielsen-little-suite",
@@ -85,9 +88,10 @@
   "title": "エレジー（イワン・サマーリンの思い出に）",
   "query": "Tchaikovsky Elegy strings",
   "must": [
-   "Eleg"
+   "Elegy"
   ],
-  "category": "string_orchestra"
+  "category": "string_orchestra",
+  "composer_category": "Tchaikovsky, Pyotr"
  },
  {
   "id": "arensky-variations-op35a",
@@ -125,9 +129,11 @@
   "title": "ロマンス ハ長調 Op.42",
   "query": "Sibelius Romance strings",
   "must": [
-   "Romance"
+   "Romance",
+   "Op.42"
   ],
-  "category": "string_orchestra"
+  "category": "string_orchestra",
+  "composer_category": "Sibelius, Jean"
  },
  {
   "id": "handel-concerti-grossi-op6-1",
