@@ -106,6 +106,50 @@ export function submitTeacherApplication(payload: unknown): Promise<SubmitResult
   return post(payload);
 }
 
+/** ホームページ制作の申込の結果。rejected は申込を作らなかった理由（価格の変更・停止中など。409 の応答） */
+export type WebOrderSlot = { tier: string; label: string; priceJpy: number; heldUntil: string | null };
+export type WebOrderResult =
+  | { status: "sent"; receipt?: string; slot?: WebOrderSlot }
+  | { status: "rejected"; reason: "price_changed" | "duplicate_email" | "paused" | "closed" | "rate_limited"; slot?: WebOrderSlot }
+  | { status: "not_connected" }
+  | { status: "error"; message: string };
+
+function parseSlot(v: unknown): WebOrderSlot | undefined {
+  if (typeof v !== "object" || v === null) return undefined;
+  const s = v as Record<string, unknown>;
+  if (typeof s.tier !== "string" || typeof s.label !== "string" || !Number.isInteger(s.priceJpy)) return undefined;
+  return { tier: s.tier, label: s.label, priceJpy: s.priceJpy as number, heldUntil: typeof s.heldUntil === "string" ? s.heldUntil : null };
+}
+
+/**
+ * ホームページ制作の申込（docs/web-business/02 §2.5）。案件の保存と枠の割り当てはサーバーの 1 つの処理で行う。
+ * 画面で示した段階・価格とサーバーの段階・価格が違えば、申込は作られず rejected（price_changed・新しい段階と価格）が返る
+ */
+export async function submitWebOrder(payload: unknown): Promise<WebOrderResult> {
+  const endpoint = submitEndpoint();
+  if (!endpoint) return { status: "not_connected" };
+  const body = JSON.stringify(payload);
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY, "Idempotency-Key": idempotencyKey(body) },
+      body,
+    });
+    const data = (await res.json().catch(() => ({}))) as { receipt?: unknown; campaign?: unknown; error?: unknown };
+    if (res.status === 409 || res.status === 429) {
+      const reason = res.status === 429 ? "rate_limited" : data.error;
+      if (reason === "price_changed" || reason === "duplicate_email" || reason === "paused" || reason === "closed" || reason === "rate_limited") {
+        return { status: "rejected", reason, slot: parseSlot(data.campaign) };
+      }
+    }
+    if (!res.ok) return { status: "error", message: `HTTP ${res.status}` };
+    trackEvent("generate_lead", { form: "web_order" });
+    return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, slot: parseSlot(data.campaign) };
+  } catch (e) {
+    return { status: "error", message: e instanceof Error ? e.message : "network" };
+  }
+}
+
 /** 一般のお問い合わせ（申し込み・購入ではない。料金・支払いの処理は行わない） */
 export function submitContact(payload: unknown): Promise<SubmitResult> {
   return post(payload);

@@ -37,7 +37,9 @@ const statusTone: Record<PaymentRecordStatus, Tone> = {
   disputed: "warn",
 };
 
-export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry; onChanged: () => void }) {
+// cardOnly: ホームページ制作の案件。銀行振込の案内と、金額の手入力の確定を出さない（金額は枠の価格。範囲の確認は WebSlotPanel で行う）。
+// データベースのトリガーでも、振込の請求と枠の価格と違う確定金額は拒否する
+export default function PaymentPanel({ inquiry, onChanged, cardOnly = false }: { inquiry: Inquiry; onChanged: () => void; cardOnly?: boolean }) {
   const { t, repo } = useAdmin();
   const p = t.pay;
   const b = inquiry.billing ?? {};
@@ -137,7 +139,7 @@ export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry;
         <section aria-labelledby="pay-confirmed" className="border-t border-line pt-3">
           <h3 id="pay-confirmed" className="text-[13px] font-bold">{p.confirmed}</h3>
           <p className="mt-1 text-[16px] font-bold tabular-nums">{b.confirmed ? money(b.confirmed.amount, b.confirmed.currency) : <span className="text-[14px] font-normal text-muted">{p.notConfirmed}</span>}</p>
-          <details className="mt-2">
+          {!cardOnly && <details className="mt-2">
             <summary className="cursor-pointer text-[13px] text-navy underline">{p.confirmTitle}</summary>
             <div className="mt-2 grid gap-3">
               <p className="text-[12px] text-muted">{p.confirmHelp}</p>
@@ -164,7 +166,7 @@ export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry;
                 {p.confirm}
               </button>
             </div>
-          </details>
+          </details>}
           {message && (
             <p role={message.ok ? "status" : "alert"} className={`mt-2 rounded-control border px-3 py-2 text-[13px] ${message.ok ? "border-[#9fd9a9] bg-[#eefaf0]" : "border-[#e0a0a0] bg-[#fdeeee]"}`}>
               {message.text}
@@ -193,7 +195,7 @@ export default function PaymentPanel({ inquiry, onChanged }: { inquiry: Inquiry;
               </li>
             ))}
           </ul>
-          {b.confirmed?.currency === "JPY" && <BankNotice inquiryId={inquiry.id} hasOpen={(payments.data ?? []).some((r) => r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status))} onChanged={() => { payments.reload(); onChanged(); }} />}
+          {!cardOnly && b.confirmed?.currency === "JPY" && <BankNotice inquiryId={inquiry.id} hasOpen={(payments.data ?? []).some((r) => r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status))} onChanged={() => { payments.reload(); onChanged(); }} />}
           {b.confirmed && <CardCheckout inquiryId={inquiry.id} currency={b.confirmed.currency} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
           {!b.confirmed && <p className="mt-3 text-[12px] text-muted">{p.card.needConfirm}</p>}
         </section>

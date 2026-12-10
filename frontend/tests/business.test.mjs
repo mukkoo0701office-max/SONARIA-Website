@@ -39,10 +39,17 @@ function files(dir) {
   });
 }
 
-test("事業紹介のページに申し込み・決済・特商法へのリンクが無い", () => {
+// ホームページ制作（/business/web/ 以下と、その部品）は 2026-12-10 の運営者の決定（docs/decisions/0013）で販売ページになった。
+// その保護は tests/webSales.test.mjs で行い、ここでは残りの事業紹介（事業の一覧・業務DX・商品一覧）に申込の導線が無いことを確かめる
+test("事業紹介のページ（ホームページ制作を除く）に申し込み・決済・特商法へのリンクが無い", () => {
   const root = new URL("../src/", import.meta.url).pathname;
-  const sources = [...files(join(root, "app/[locale]/business")), ...files(join(root, "components/business")), join(root, "data/business.ts")];
-  assert.ok(sources.length >= 5);
+  const web = join(root, "app/[locale]/business/web");
+  const sources = [
+    ...files(join(root, "app/[locale]/business")).filter((f) => !f.startsWith(web)),
+    ...files(join(root, "components/business")).filter((f) => !f.endsWith("WebCampaign.tsx")),
+    join(root, "data/business.ts"),
+  ];
+  assert.ok(sources.length >= 3);
   for (const f of sources) {
     const src = readFileSync(f, "utf8");
     assert.ok(!/\/apply|checkout|stripe|payment|pagePaths\.(apply|commerce)|<form/i.test(src), `${f} に購入・申し込みの導線がある`);

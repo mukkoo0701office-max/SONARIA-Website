@@ -5,6 +5,7 @@ import { libraryPaths } from "@/data/scores/paths";
 import { businessLocales, businessPaths } from "@/data/business";
 import { templateSalesPath } from "@/data/webTemplates";
 import { webConsultPath } from "@/data/webConsult";
+import { webApplyPath } from "@/data/webSales";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
@@ -28,5 +29,7 @@ export function partialLocalePaths(): PartialLocalePaths {
   // ホームページテンプレートの販売ページも日本語・英語だけ（docs/decisions/0006）
   add(templateSalesPath, businessLocales);
   add(webConsultPath, businessLocales);
+  // ホームページ制作の申込フォームは日本語だけ（docs/decisions/0013 #6）
+  add(webApplyPath, ["ja"]);
   return out;
 }

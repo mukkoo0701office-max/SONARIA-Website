@@ -1,4 +1,6 @@
 // ホームページ制作の相談・見積もり依頼フォーム（docs/decisions/0007-web-consult-20261204.md）。日本語・英語だけ。
+// 2026-12-10（0013）: 標準のホームページ制作は販売ページ（/business/web/）の申込フォームで受ける。
+// このフォームは、標準の範囲を超える制作（オーダーメイド）と追加のご相談（AI の活用支援・予約システム）の見積もりに使う。
 //
 // 受付はお問い合わせと同じ受付関数（kind = "contact", topic = "web"）・管理画面の「案件」・管理人への通知を使う。
 // 新しい案件管理は作らない。見積もりの相談であり、購入・決済はここで確定しない。
@@ -12,10 +14,7 @@ export const webConsultTemplates = ["classic", "modern", "natural", "undecided"]
 export type WebConsultTemplate = (typeof webConsultTemplates)[number];
 export const webFeatures = ["booking", "contact", "news", "gallery", "sns", "multilingual", "other"] as const;
 export type WebFeature = (typeof webFeatures)[number];
-// 申込の内容（2026-12-05 運営者の決定）: テンプレート＋説明書（9,800 円）／対面サポート付き（19,800 円）／オーダーメイド（見積もり）。
-// 金額は data/webTemplates.ts の templatePricing を表示に使う（ここには持たない）
-export const webPlans = ["template", "support", "custom", "undecided"] as const;
-export type WebPlan = (typeof webPlans)[number];
+// 旧プランの選択（テンプレート＋説明書／対面サポート付き）は 0013 で廃止した。料金はこのフォームに出さない
 /** よくあるカスタマイズ（選んでもらうと要望を書きやすい） */
 export const webCustomItems = ["colors", "photos", "pages", "writing", "forms", "domain", "other"] as const;
 export type WebCustomItem = (typeof webCustomItems)[number];
@@ -55,7 +54,7 @@ type Copy = {
   lead: string;
   notice: string;
   template: { heading: string; change: string; options: Record<WebConsultTemplate, string>; notes: Record<WebConsultTemplate, string>; demo: string };
-  plan: { heading: string; options: Record<WebPlan, string>; notes: Record<WebPlan, string>; priceNote: string; yen: (n: number) => string; quote: string };
+  priceNote: string;
   project: {
     heading: string;
     purpose: string;
@@ -85,11 +84,11 @@ type Copy = {
 
 const ja: Copy = {
   meta: {
-    title: "ホームページ制作のご相談・お見積もり",
-    description: "STRAURA のホームページ制作のご相談・お見積もり依頼。体験版のデザインをもとに、ご希望に合わせてカスタマイズします。",
+    title: "オーダーメイドの制作のご相談・お見積もり",
+    description: "STRAURA のホームページ制作で、標準の範囲を超える制作や追加のご相談のお見積もり依頼。",
   },
-  title: "ホームページ制作のご相談・お見積もり",
-  lead: "体験版のデザインをもとに、あなたのお店や事業に合わせたホームページをお届けします。わかる範囲でご記入ください。内容を確認して、メールでご連絡します。",
+  title: "オーダーメイドの制作のご相談・お見積もり",
+  lead: "標準の範囲を超える制作（ページの追加・機能の追加・3つ以外のデザインなど）や、AI の活用支援・予約システムのご相談を受け付けています。わかる範囲でご記入ください。内容を確認して、メールでご連絡します。",
   notice: "この時点では、ご購入・お支払いは確定しません。内容を確認したうえで、お支払い方法やお見積もりをメールでご案内します。",
   template: {
     heading: "希望のデザイン",
@@ -103,19 +102,7 @@ const ja: Copy = {
     },
     demo: "体験版を見る",
   },
-  plan: {
-    heading: "ご希望のプラン",
-    options: { template: "テンプレート＋説明書", support: "対面サポート付き", custom: "オーダーメイド", undecided: "相談して決めたい" },
-    notes: {
-      template: "テンプレートのデータと、設定・更新の説明書（AI を使った更新方法を含む）をお渡しします。",
-      support: "テンプレート＋説明書に加えて、対面で細かなカスタマイズを行い、AI などの使い方をレクチャーします。",
-      custom: "デザインや機能を、ご希望に合わせて個別に制作します。お見積もりをお送りします。",
-      undecided: "ご要望をうかがって、合うプランをご提案します。",
-    },
-    priceNote: "料金は予定です。ドメイン・サーバーの費用、AI サービスの利用料金は別途かかります。",
-    yen: (n) => `${n.toLocaleString("ja-JP")}円`,
-    quote: "お見積もり",
-  },
+  priceNote: "標準のホームページ制作は、ホームページ制作のページからお申し込みいただけます。標準の範囲を超える部分は、内容をうかがってお見積もりします。ドメイン・サーバーの費用、AI サービスの利用料金は別途かかります。",
   project: {
     heading: "制作の内容",
     purpose: "ホームページの用途・業種",
@@ -154,11 +141,11 @@ const ja: Copy = {
 
 const en: Copy = {
   meta: {
-    title: "Website design and build: consultation and quote",
-    description: "Ask STRAURA for a quote on a website. We start from one of the demo designs and tailor it to your business.",
+    title: "Custom website: consultation and quote",
+    description: "Ask STRAURA for a quote on a custom website, extra features or AI adoption support.",
   },
-  title: "Website consultation and quote",
-  lead: "We deliver a website for your business, starting from one of the demo designs. Fill in what you can and we will get back to you by email.",
+  title: "Custom website: consultation and quote",
+  lead: "Tell us about work beyond our standard website service (extra pages or features, a different design) or about AI adoption support and booking systems. Fill in what you can and we will get back to you by email.",
   notice: "Nothing is purchased or paid for at this stage. After reviewing your request, we will email you how to pay or a quote.",
   template: {
     heading: "Preferred design",
@@ -172,19 +159,7 @@ const en: Copy = {
     },
     demo: "View the demo",
   },
-  plan: {
-    heading: "Plan",
-    options: { template: "Template + guide", support: "With in-person support", custom: "Custom-made", undecided: "Not sure yet" },
-    notes: {
-      template: "You receive the template files and a guide to setting up and updating your site, including how to update it with AI.",
-      support: "Everything in Template + guide, plus in-person customisation and a lesson on using AI and other tools.",
-      custom: "Design and features made to order. We will send you a quote.",
-      undecided: "Tell us what you need and we will suggest a plan.",
-    },
-    priceNote: "Prices are provisional. Domain and hosting costs and AI service fees are not included.",
-    yen: (n) => `¥${n.toLocaleString("en-US")}`,
-    quote: "Quote",
-  },
+  priceNote: "Standard website production is applied for on the website production page (in Japanese). Work beyond the standard scope is quoted individually. Domain and hosting costs and AI service fees are not included.",
   project: {
     heading: "About the website",
     purpose: "Purpose and type of business",

@@ -29,6 +29,7 @@
 - 枠を戻した場合、その価格の枠は**次に申し込んだ人**に割り当てる（「先着 5 名」は成立した 5 名を指す）[確定 2026-12-10・運営者が一任]
 - 仮受付の期限は **7 日** [確定 2026-12-10・運営者が一任]。管理人が 1 回だけ 7 日延長できる（ヒアリングの日程が合わないときなど）
 - 期限切れの処理は、**新しく作る毎時の定期処理**で行う（未実装。Supabase の pg_cron か GitHub Actions の定期実行）。表示用の集計でも期限を過ぎた仮受付は数えない（定期処理の遅れで人数がずれない）
+  - 実装（feature/web-sales-p0）: GitHub Actions の毎時の定期実行（`.github/workflows/web-campaign-expire.yml`）が `public.web_campaign_expire_due()` を呼ぶ。既存の keepalive.yml と同じ「公開キーで RPC を呼ぶ」形にそろえ、pg_cron の拡張・新しい秘密情報を増やさない。受付時（`private.accept_web_order`）と管理画面の表示時（`admin_web_campaign`）にも同じ処理を行う
 
 ## 2.3 表示（販売ページ・申込フォーム）
 

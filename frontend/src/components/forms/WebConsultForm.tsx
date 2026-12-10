@@ -9,7 +9,6 @@ import {
   webBudgets,
   webConsultCopy,
   webCustomItems,
-  webPlans,
   webConsultTemplates,
   webDeadlines,
   webFeatures,
@@ -17,12 +16,11 @@ import {
   type WebBudget,
   type WebConsultTemplate,
   type WebCustomItem,
-  type WebPlan,
   type WebDeadline,
   type WebFeature,
   type WebFrom,
 } from "@/data/webConsult";
-import { demoPath, previewImage, templatePricing, templateSalesPath } from "@/data/webTemplates";
+import { demoPath, previewImage, templateSalesPath } from "@/data/webTemplates";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { submitContact, withReceipt, type SubmitResult } from "@/lib/orders/submit";
@@ -44,7 +42,6 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
   const [copied, setCopied] = useState(false);
 
   const [template, setTemplate] = useState<WebConsultTemplate>("undecided");
-  const [plan, setPlan] = useState<WebPlan>("undecided");
   const [customItems, setCustomItems] = useState<WebCustomItem[]>([]);
   const [from, setFrom] = useState<WebFrom | null>(null);
   const [purpose, setPurpose] = useState("");
@@ -78,12 +75,9 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
   const err = (k: ErrorKey) => (showErrors ? errors[k] : undefined);
 
   const none = "—";
-  // プランの料金表示（予定価格。data/webTemplates.ts の templatePricing）。オーダーメイドは見積もり
-  const planPrice = (p: WebPlan) => (p === "template" ? t.plan.yen(templatePricing.template) : p === "support" ? t.plan.yen(templatePricing.withSupport) : p === "custom" ? t.plan.quote : "");
   function rows(): [string, string][] {
     return [
       [t.template.heading, t.template.options[template]],
-      [t.plan.heading, `${t.plan.options[plan]}${planPrice(plan) ? `（${planPrice(plan)}）` : ""}`],
       [t.project.purpose, purpose.trim() || none],
       [t.project.features, features.map((x) => t.project.featureOptions[x]).join("、") || none],
       [t.project.customItems, customItems.map((x) => t.project.customItemOptions[x]).join("、") || none],
@@ -109,7 +103,6 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
       consent,
       webConsult: {
         template,
-        plan,
         customItems,
         business: business.trim(),
         phone: phone.trim(),
@@ -221,22 +214,8 @@ export default function WebConsultForm({ locale }: { locale: "ja" | "en" }) {
           </div>
         </section>
 
-        {/* ご希望のプラン（テンプレート＋説明書／対面サポート付き／オーダーメイド） */}
-        <section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6" aria-labelledby="wc-plan">
-          <h2 id="wc-plan" className="sr-only">
-            {t.plan.heading}
-          </h2>
-          <RadioCards
-            name="plan"
-            legend={t.plan.heading}
-            options={webPlans.map((v) => ({ value: v, label: `${t.plan.options[v]}${planPrice(v) ? `　${planPrice(v)}` : ""}`, note: t.plan.notes[v] }))}
-            value={plan}
-            onChange={setPlan}
-            labels={labels}
-            columns="sm:grid-cols-2"
-          />
-          <p className="mt-3 text-[12px] text-muted">{t.plan.priceNote}</p>
-        </section>
+        {/* 料金の案内（旧プランの選択は 0013 で廃止。標準の制作は販売ページの申込フォームから） */}
+        <p className="rounded-control border border-line bg-paper p-3 text-[13px] leading-relaxed">{t.priceNote}</p>
 
         {/* 制作の内容 */}
         <section className="grid min-w-0 gap-5 rounded-card border border-line bg-card p-5 sm:p-6">

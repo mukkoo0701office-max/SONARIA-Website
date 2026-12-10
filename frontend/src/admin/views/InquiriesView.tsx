@@ -16,7 +16,7 @@ import { adminRoutes, Badge, buttonDanger, CountBadge, buttonPrimary, buttonSeco
 
 // 受信箱の種類: フォームの案件 ＋ レッスンの予約申請・生徒登録（どれもここで見る）
 type RowKind = InquiryKind | "lesson_request" | "student";
-const kinds: RowKind[] = ["lesson_request", "student", "lesson", "recording", "performance", "teacher", "bowing", "general"];
+const kinds: RowKind[] = ["lesson_request", "student", "lesson", "recording", "performance", "teacher", "bowing", "web", "general"];
 
 /** 一覧の 1 行（種類によらず同じ形） */
 type Row = {

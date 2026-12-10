@@ -21,6 +21,8 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   TeacherApplication,
   TeacherApplicationStatus,
   TeacherProfile,
+  WebCampaignAdmin,
+  WebSlot,
 } from "../types";
 import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
@@ -30,7 +32,7 @@ import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 type Row = {
   id: string;
   receipt_no: string;
-  kind: "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact";
+  kind: "lesson" | "bowing" | "recording" | "performance_quote" | "teacher_application" | "contact" | "web_order";
   status: string;
   locale: "ja" | "en";
   archived_at?: string | null;
@@ -70,7 +72,20 @@ const toPayment = (r: PaymentRowDb): PaymentRecord => ({
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
 
-const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher", contact: "general" };
+const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher", contact: "general", web_order: "web" };
+
+// ホームページ制作のキャンペーン（データベースの admin_web_campaign() の応答・web_campaign_slots の行）
+type WebSlotJson = { id: string; submission_id: string; receipt_no?: string; name?: string; tier_id: string; tier_label?: string; price_jpy: number; status: WebSlot["status"]; held_until: string | null; extended: boolean; is_test: boolean; created_at: string };
+const toWebSlot = (r: WebSlotJson): WebSlot => ({
+  id: r.id, inquiryId: r.submission_id, receiptNo: r.receipt_no ?? "", name: r.name ?? "", tierId: r.tier_id, tierLabel: r.tier_label ?? r.tier_id, priceJpy: r.price_jpy,
+  status: r.status, heldUntil: r.held_until ?? undefined, extended: r.extended, isTest: r.is_test, createdAt: r.created_at,
+});
+type WebCampaignJson = {
+  status: WebCampaignAdmin["status"]; hold_days: number; revenue_jpy: number;
+  tiers: { id: string; sort: number; label_ja: string; price_jpy: number; capacity: number | null; active: boolean; closed_at: string | null; confirmed: number; pending: number }[];
+  slots: WebSlotJson[];
+  events: { action: WebCampaignAdmin["events"][number]["action"]; data: Record<string, unknown>; note: string | null; created_at: string }[];
+};
 const CASE: readonly string[] = ["new", "scheduling", "quoted", "awaiting_payment", "paid", "booked", "in_progress", "delivered", "completed", "cancelled"];
 const TEACHER: readonly string[] = ["submitted", "under_review", "changes_requested", "approved", "published", "unpublished", "rejected"];
 
@@ -133,7 +148,9 @@ function subjectOf(r: Row): string {
             ? pick(p.recording, "delivery")
             : r.kind === "contact"
               ? contactSubject(p)
-              : pick(p.public, "displayName");
+              : r.kind === "web_order"
+                ? ["ホームページ制作", pick(p.webOrder, "business"), pick(p.campaign, "tier")].filter(Boolean).join(" / ")
+                : pick(p.public, "displayName");
   return s ? `${r.receipt_no} · ${s}` : r.receipt_no;
 }
 
@@ -358,6 +375,44 @@ export function createSupabaseRepository(): AdminRepository {
     },
     async cancelPayment(paymentId, note) {
       return toPayment(await rest<PaymentRowDb>("rpc/admin_cancel_payment", { method: "POST", body: { p_payment: paymentId, p_note: note ?? null } }));
+    },
+
+    // ── ホームページ制作のキャンペーン ──
+    async getWebCampaign() {
+      const r = await rest<WebCampaignJson>("rpc/admin_web_campaign", { method: "POST", body: {} });
+      return {
+        status: r.status,
+        holdDays: r.hold_days,
+        revenueJpy: r.revenue_jpy,
+        tiers: r.tiers.map((t) => ({ id: t.id, sort: t.sort, label: t.label_ja, priceJpy: t.price_jpy, capacity: t.capacity, active: t.active, closedAt: t.closed_at ?? undefined, confirmed: t.confirmed, pending: t.pending })),
+        slots: r.slots.map(toWebSlot),
+        events: r.events.map((e) => ({ action: e.action, data: e.data ?? {}, note: e.note ?? undefined, createdAt: e.created_at })),
+      };
+    },
+    async setWebCampaignStatus(status, note) {
+      await rest("rpc/admin_web_campaign_set_status", { method: "POST", body: { p_status: status, p_note: note ?? null } });
+    },
+    async setWebTierCapacity(tierId, capacity, note) {
+      await rest("rpc/admin_web_tier_set_capacity", { method: "POST", body: { p_tier: tierId, p_capacity: capacity, p_note: note ?? null } });
+    },
+    async setWebRegularPrice(priceJpy, note) {
+      await rest("rpc/admin_web_regular_price", { method: "POST", body: { p_price: priceJpy, p_note: note ?? null } });
+    },
+    async getWebSlot(inquiryId) {
+      const rows = await rest<(WebSlotJson & { web_campaign_tiers: { label_ja: string } | null })[]>(
+        `web_campaign_slots?select=*,web_campaign_tiers(label_ja)&submission_id=eq.${encodeURIComponent(inquiryId)}&limit=1`,
+      );
+      const r = rows[0];
+      return r ? toWebSlot({ ...r, tier_label: r.web_campaign_tiers?.label_ja }) : null;
+    },
+    async extendWebSlot(slotId, note) {
+      await rest("rpc/admin_web_slot_extend", { method: "POST", body: { p_slot: slotId, p_note: note ?? null } });
+    },
+    async setWebSlotStatus(slotId, status, note) {
+      await rest("rpc/admin_web_slot_set_status", { method: "POST", body: { p_slot: slotId, p_status: status, p_note: note ?? null } });
+    },
+    async confirmWebScope(slotId, note) {
+      await rest("rpc/admin_web_slot_confirm_scope", { method: "POST", body: { p_slot: slotId, p_note: note ?? null } });
     },
 
     async listTeacherApplications() {

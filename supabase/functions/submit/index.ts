@@ -1,4 +1,4 @@
-// 申し込み・依頼・講師登録・一般のお問い合わせの受付（公開エンドポイント）
+// 申し込み・依頼・講師登録・一般のお問い合わせ・ホームページ制作の申込の受付（公開エンドポイント）
 // - サイトの Origin だけを受け付ける（ALLOWED_ORIGINS）
 // - 入力を検証し、private.accept_submission で保存する（送信回数制限・二重送信防止はデータベース側）
 // - データベースへはランタイムが自動で渡す SUPABASE_DB_URL で接続する（API キーをコードや GitHub に置かない）
@@ -135,6 +135,49 @@ async function existingPayment(receipt: string): Promise<NextPayment> {
   return { mode: "none" };
 }
 
+// ホームページ制作の申込（kind = "web_order"）: 案件の保存と枠の割り当てを 1 つのデータベース関数で行う
+// （docs/web-business/02-pricing-campaign.md §2.5）。画面の段階・価格とサーバーの段階・価格が違えば申込を作らない。
+// 支払いはヒアリングのあと（管理人が範囲を確認してから決済リンクを作る）。ここでは決済を始めない
+type WebOrderResult = { result: string; receipt_no?: string; tier?: string; label_ja?: string; price_jpy?: number; held_until?: string | null };
+
+async function acceptWebOrder(
+  ip: string, key: string, name: string, email: string, payload: Record<string, unknown>, campaign: { tier: string; priceJpy: number },
+  testing: boolean, origin: string | null,
+): Promise<Response> {
+  if (!sql) return json(503, { error: "not_configured" }, origin);
+  const rows = await sql`
+    select private.accept_web_order(
+      ${ip}, ${key}::uuid, ${name}, ${email}, ${JSON.stringify(payload)}::text::jsonb,
+      ${testing ? TEST_MAX_PER_HOUR : maxPerHour}::int, ${campaign.tier}, ${campaign.priceJpy}::int, ${testing}::boolean
+    ) as r`;
+  const r = (rows[0] as { r: WebOrderResult } | undefined)?.r;
+  if (!r) return json(500, { error: "server_error" }, origin);
+  const slot = r.tier && r.price_jpy != null ? { tier: r.tier, label: r.label_ja ?? "", priceJpy: r.price_jpy, heldUntil: r.held_until ?? null } : undefined;
+  switch (r.result) {
+    case "accepted": {
+      let test: Record<string, unknown> | undefined;
+      if (testing) test = ((await sql`select private.mark_test(${key}::uuid) as t`)[0] as { t: Record<string, unknown> }).t;
+      await dispatchAdminNotifications(sql as never);
+      const sid = test && typeof test.submission_id === "string" ? test.submission_id : null;
+      if (test && sid) test = { ...test, adminUrl: `${adminSiteUrl}/admin/inquiries/detail/?id=${sid}` };
+      return json(200, { status: "accepted", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" }, ...(test ? { test } : {}) }, origin);
+    }
+    case "duplicate":
+      return json(200, { status: "duplicate", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" } }, origin);
+    case "rate_limited":
+      return json(429, { error: "rate_limited" }, origin);
+    // 申込は作っていない（409）。画面は内容を見直してもらう
+    case "price_changed":
+      return json(409, { error: "price_changed", campaign: slot }, origin);
+    case "paused":
+    case "closed":
+    case "duplicate_email":
+      return json(409, { error: r.result }, origin);
+    default:
+      return json(500, { error: "server_error" }, origin);
+  }
+}
+
 function cors(origin: string | null): Record<string, string> {
   const h: Record<string, string> = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -185,6 +228,10 @@ Deno.serve(async (req) => {
   if (!attached.ok) return json(400, { error: "invalid", errors: [attached.error] }, origin);
 
   try {
+    if (v.kind === "web_order") {
+      if (!v.campaign) return json(400, { error: "invalid", errors: ["campaign: required"] }, origin);
+      return await acceptWebOrder(ip, key, v.name, v.email, v.payload, v.campaign, testing, origin);
+    }
     if (attached.files.length) {
       const paths = attached.files.map((f) => f.path);
       const found = await sql`select name from storage.objects where bucket_id = ${FILE_BUCKET} and name = any(${sql.array(paths)})`;

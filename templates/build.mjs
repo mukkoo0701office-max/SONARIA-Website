@@ -102,7 +102,8 @@ export function buildTemplates(opts) {
           demo: true,
           template: id,
           backUrl: opts.backUrl ?? { ja: "../../ja/business/web/templates/#templates", en: "../../en/business/web/templates/#templates" },
-          consultUrl: { ja: `../../ja/business/web/consult/?template=${id}&from=demo`, en: `../../en/business/web/consult/?template=${id}&from=demo` },
+          // 日本語は申込フォーム（デザインを選んだ状態）、英語はオーダーメイドの相談フォーム（申込フォームは日本語だけ。docs/decisions/0013 #6）
+          consultUrl: { ja: `../../ja/business/web/apply/?template=${id}&from=demo`, en: `../../en/business/web/consult/?template=${id}&from=demo` },
         }
       : { demo: false };
     write("mode.js", `// 表示モード。demo: true は STRAURA の体験版（販売ページへ戻るバナーを出し、フォームは送信しない）\nwindow.SITE_MODE = ${JSON.stringify(mode)};\n`);

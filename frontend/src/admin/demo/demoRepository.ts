@@ -3,7 +3,7 @@
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -22,6 +22,19 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
   const bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ストラウラ";
   const seenRequests = new Set<string>();
+  // ホームページ制作のキャンペーン（デモ。マイグレーションの初期値と同じ段階・停止中で始まる。枠は無い）
+  const webCampaign: WebCampaignAdmin = {
+    status: "paused",
+    holdDays: 7,
+    revenueJpy: 0,
+    tiers: [
+      { id: "tier1", sort: 1, label: "第1期", priceJpy: 6000, capacity: 5, active: true, confirmed: 0, pending: 0 },
+      { id: "tier2", sort: 2, label: "第2期", priceJpy: 12000, capacity: 5, active: true, confirmed: 0, pending: 0 },
+      { id: "regular", sort: 3, label: "通常価格", priceJpy: 19800, capacity: null, active: true, confirmed: 0, pending: 0 },
+    ],
+    slots: [],
+    events: [],
+  };
   const paidTotal = (inquiryId: string, currency: string) =>
     payments.filter((p) => p.inquiryId === inquiryId && p.currency === currency && p.purpose === "initial" && ["paid", "overpaid", "partially_refunded"].includes(p.status)).reduce((n, p) => n + (p.receivedAmount ?? p.amount) - p.refundedAmount, 0);
   // 返信文の組み立てを試せるよう、1 件目（演奏依頼）に送信時の原文を付ける（デモ）
@@ -323,6 +336,41 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     },
     listTemplates: () => wait(db.templates),
 
+    getWebCampaign: () => wait(webCampaign),
+    async setWebCampaignStatus(status, note) {
+      if (webCampaign.status !== status) webCampaign.events.unshift({ action: "status", data: { from: webCampaign.status, to: status }, note, createdAt: now() });
+      webCampaign.status = status;
+      await wait(null);
+    },
+    async setWebTierCapacity(tierId, capacity, note) {
+      const t = webCampaign.tiers.find((x) => x.id === tierId && x.active);
+      if (!t || t.capacity == null) throw new Error("invalid_capacity");
+      if (capacity < t.confirmed + t.pending) throw new Error("below_used");
+      webCampaign.events.unshift({ action: "capacity", data: { tier: tierId, from: t.capacity, to: capacity }, note, createdAt: now() });
+      t.capacity = capacity;
+      await wait(null);
+    },
+    async setWebRegularPrice(priceJpy, note) {
+      const old = webCampaign.tiers.find((x) => x.active && x.capacity == null);
+      if (!old || !Number.isInteger(priceJpy) || priceJpy < 1) throw new Error("invalid_amount");
+      if (old.priceJpy === priceJpy) return;
+      old.active = false;
+      old.closedAt = now();
+      const id = nextId("regular");
+      webCampaign.tiers.push({ ...old, id, priceJpy, active: true, closedAt: undefined, confirmed: 0, pending: 0 });
+      webCampaign.events.unshift({ action: "price", data: { from_tier: old.id, to_tier: id, from: old.priceJpy, to: priceJpy }, note, createdAt: now() });
+      await wait(null);
+    },
+    getWebSlot: (inquiryId) => wait(webCampaign.slots.find((x) => x.inquiryId === inquiryId) ?? null),
+    extendWebSlot: async () => {
+      throw new Error("not_found");
+    },
+    setWebSlotStatus: async () => {
+      throw new Error("not_found");
+    },
+    confirmWebScope: async () => {
+      throw new Error("not_found");
+    },
     listTeacherApplications: () => wait([...db.teacherApplications].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))),
     async deleteTeacher(id) {
       db.teacherApplications = db.teacherApplications.filter((a) => a.id !== id);
