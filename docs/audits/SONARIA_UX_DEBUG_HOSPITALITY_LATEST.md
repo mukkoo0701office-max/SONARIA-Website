@@ -1,3 +1,24 @@
+## 2026-12-10 13:19 JST｜差分UX・ホスピタリティ・デバッグ監査
+
+**新規の問題なし（確認範囲）。** 前回12:22のmain `2b042c348d17aaaf53c134893c7fe506af2fff0e` と現行mainをGitHub compareで照合し、status=identical、追加0コミット・変更0ファイル。既存課題は未解決として継承し、解消判定なし。CLAUDE.md、決定0013、visual-check、screenshots、cloudflare-pages、supabase-deployをmainから再取得し、既知のリスクを再確認。公開サイトの実機操作、CI実行、本番決済・メール・予約・Appleカレンダー接続は今回未検証。
+
+### 重要度上位5件（確認済みと推測を区別）
+
+1. **SEC-VISUAL-001｜最優先・継続｜コード確認済み**。対象：`.github/workflows/visual-check.yml`（blob d486d979）。根拠：pull_request起動ジョブにcontents:write、pull-requests:writeを付与し、PR由来のnpm ci/build/PlaywrightとGITHUB_TOKENによるpushを同一ジョブで実施。再現：PRから起動するジョブの権限・ステップを静的追跡（攻撃は行わない）。影響（推測）：PRの実行コードが書込権限を悪用するリスク。**Claude指示**：撮影ジョブをread-onlyにし、artifact検証・push・PRコメントを信頼済み別workflowへ分離。fork PRと同一リポジトリPRを両方テスト。**文面改善前→後**：「画面を撮影して保存しました」→「読み取り専用環境で画面を検証し、保存処理を分離しました」。
+
+2. **OPS-CI-001｜最優先・継続｜設定確認済み**。対象：`.github/workflows/cloudflare-pages.yml`（blob 04e2ca51）、`.github/workflows/ci.yml`（前回確認記録）。根拠：Cloudflare Pagesはmain pushで独立実行され、同一SHAの必須CI成功待機ゲートが明示されない。再現：隔離PRでCI失敗を模擬し、デプロイ条件を静的/テスト環境で確認（本番公開は行わない）。影響（推測）：テスト失敗の変更が公開され得る。**Claude指示**：同一SHAのlint/test/翻訳検査成功を本番公開の必須条件にし、プレビューとは分離。**文面改善前→後**：「ビルド成功で公開」→「必須検査が完了していないため公開を停止しました」。
+
+3. **STRIPE-CONFIG-002｜高・継続｜コード確認済み**。対象：`.github/workflows/supabase-deploy.yml`（blob 8490a126）。根拠：前回記録のStripe秘密鍵・公開鍵の検査とSupabase secretsへの反映順序に関する部分更新リスク。main差分なし。再現：隔離環境でtest/live鍵の不整合と未承認pk_liveを投入し、書込前に失敗するか検証。影響（推測）：決済設定の混在・決済停止。**Claude指示**：鍵・承認・Webhookの整合性を全件事前検証し、不合格時は一切のsecretsを更新しない。**文面改善前→後**：「Stripeの鍵を設定しました」→「決済設定を事前検証し、整合性確認後に反映しました」。
+
+4. **VISUAL-CHECK-002｜高・継続｜コード確認済み**。対象：`frontend/scripts/screenshots.mjs`（blob 51accc35）、`frontend/scripts/admin-screenshots.mjs`（前回確認記録）。根拠：screenshots.mjsのcheckはFAIL文字列をlogへ追加するのみであり、失敗終了コードの保証が前回確認で欠落。再現：存在しない要素などを検査に注入し、checks.txtとプロセス終了コードを比較。影響（推測）：UI検査の偽陽性。**Claude指示**：失敗数を集計し、証跡保存後にexitCode=1、CIの失敗を明示する。**文面改善前→後**：「画面撮影完了」→「画面確認：成功N件・失敗M件。失敗の詳細をご確認ください」。
+
+5. **WEB-PRICE-001｜高・継続（実装混在は未確認）**。対象：`docs/decisions/0013-web-service-redesign-20261210.md`（blob 68a653ef）、`docs/web-business/`、`/business/web/`販売導線。根拠：決定0013はテンプレート単体9,800円を廃止し、制作・サポート込み6,000円（先着5名）/12,000円（次の5名）/19,800円暫定とするが、設計未実装と明記。再現：販売ページ、申込フォーム、決済金額、メールの旧価格・旧文面を検索して照合。影響（推測）：誤価格表示、申込者の誤解。**Claude指示**：実装時に旧販売導線を統一し、受付人数を実データで管理、Stripe決済額と一致検証。**文面改善前→後**：「テンプレートを9,800円で購入」→「ホームページ制作・初期サポート込み。申込時に適用価格をご案内します」。
+
+### 監査範囲と継承
+一般利用者・生徒・講師のスマホ/PC導線・アクセシビリティ、ボタン・フォーム・モーダル・エラー表示、管理画面操作、料金・納期・円/USD・6言語、通知・メール・予約・Appleカレンダー・添付廃止、R2のSHA-256照合、GA4集計、管理ログイン、AdSenseのSPA遷移、ブランド文書混在は過去の未解決課題を継承。今回変更0ファイルのため新規のコード起因不具合は検出せず、未検証事項の正常動作は断定しない。本体コード・main・PRは変更しない。
+
+---
+
 
 
 ## 2026-12-10 12:22 JST｜差分UX・ホスピタリティ・デバッグ監査
