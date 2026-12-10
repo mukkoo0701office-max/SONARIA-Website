@@ -236,7 +236,10 @@ def main() -> int:
         r["color"] = col
         r["color_flag"] = bool(col.get("color"))
         # 2026-12-11: 壊れた PDF（ページ構造・描画エラー・白紙・隅に小さい楽譜）を見つける
-        st = structcheck.inspect(str(p))
+        try:
+            st = structcheck.inspect(str(p))
+        except Exception as ex:  # 時間切れ・読み込みの失敗は「壊れ」として扱う
+            st = {"ok": False, "problems": [f"検査できない（{type(ex).__name__}）"]}
         r["structure"] = st
         if not st["ok"]:
             r["notes"].append("壊れた PDF（受け入れない）: " + " / ".join(st["problems"]))

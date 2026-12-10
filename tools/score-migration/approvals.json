@@ -11580,10 +11580,11 @@
        "filename": "モーツァルト：オーボエ協奏曲　スコア譜.pdf",
        "sha256": "1888dcae06135405bd897ec3ed823327963188c86ef30b8052d8612ac7b7b0ee",
        "pages": 36,
-       "bytes": 11621425,
+       "bytes": 11621826,
        "previousSha256": "c8040a8d1d181d330fd2810b4538f8b495d3a2efb1263fe1777dbd291b631ddb",
        "intake_file": "mozart-oboe-concerto-score.pdf",
-       "note": "2026-12-11: 全ページの MediaBox が CropBox の約 8 倍あり、楽譜がページの隅に小さく表示されていたため、MediaBox を CropBox に合わせたものに差し替え（画像は変更なし）。旧サイトからは取り直さない"
+       "note": "2026-12-11: 全ページの MediaBox が CropBox の約 8 倍あり、楽譜がページの隅に小さく表示されていたため、MediaBox を CropBox に合わせたものに差し替え（画像は変更なし）。旧サイトからは取り直さない",
+       "previousBytes": 11621425
       },
       {
        "id": "solo",

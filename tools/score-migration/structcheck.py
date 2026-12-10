@@ -44,6 +44,21 @@ def pikepdf_pages(pdf: str) -> int:
         return -1
 
 
+def repair(src: str, dst: str) -> bool:
+    """ページの木構造が壊れた PDF を、poppler（pdfseparate / pdfunite）でページを 1 枚ずつ書き出して作り直す。
+    作り直したファイルのページ数が poppler で数えた元のページ数と同じで、inspect に問題がなければ True"""
+    want = poppler_pages(src)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["pdfseparate", src, os.path.join(tmp, "p-%05d.pdf")], capture_output=True, timeout=900)
+        parts = sorted(glob.glob(os.path.join(tmp, "p-*.pdf")))
+        if not parts:
+            return False
+        subprocess.run(["pdfunite", *parts, dst], capture_output=True, timeout=900)
+    if not os.path.exists(dst) or pikepdf_pages(dst) != want:
+        return False
+    return inspect(dst)["ok"]
+
+
 def box_mismatch(pdf: str) -> list[int]:
     # MediaBox が CropBox より極端に大きいページ（表示する道具によって楽譜が隅に小さく出る）
     out = []
