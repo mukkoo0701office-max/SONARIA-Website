@@ -47,8 +47,13 @@ export default async function Page({ params }: Props) {
       {/* 1 最初の画面: いまの価格と申込ボタン（スマホでも最初の画面に入る） */}
       <section aria-labelledby="ws-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
+        {/* 語の切れ目（titleParts）でだけ改行する。390px で「ホームペー／ジ」のように切れないように */}
         <h1 id="ws-title" className="mt-2 text-balance font-brand text-[30px] leading-tight text-navy sm:text-[40px]">
-          {t.hero.title}
+          {t.hero.titleParts.map((part) => (
+            <span key={part} className="inline-block">
+              {part}
+            </span>
+          ))}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
         <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
@@ -76,6 +81,28 @@ export default async function Page({ params }: Props) {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
+        <section aria-labelledby="ws-update" className="mt-12">
+          <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
+          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
+          <ol className="mt-5 grid gap-3 text-[14px] leading-relaxed">
+            {t.update.steps.map((step, i) => (
+              <li key={step} className="flex gap-3">
+                <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-navy text-[12px] font-bold text-navy">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[14px] leading-relaxed">{t.update.recovery}</p>
+          <ul className="mt-4 grid gap-1.5 rounded-control border border-line bg-paper p-4 text-[13px] leading-relaxed">
+            {t.update.caution.map((c) => (
+              <li key={c}>・{c}</li>
+            ))}
+          </ul>
         </section>
 
         {/* 4 含まれないもの・別途の費用（申込の前に必ず目に入る位置） */}
