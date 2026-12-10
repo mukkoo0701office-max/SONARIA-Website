@@ -8,10 +8,10 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 判定 | 件数 |
 |---|---|
-| 総譜＋パート | 29 |
+| 総譜＋パート | 30 |
 | 総譜のみ（パート譜なし） | 2 |
 | 使える版なし | 2 |
-| ページ取得失敗 | 5 |
+| ページ取得失敗 | 4 |
 
 ## Holst
 
@@ -66,7 +66,7 @@ GPT のキューの候補ごとに、IMSLP の作品ページの全ファイル�
 
 | 候補 | 判定 | 総譜 | パート譜 | 同じ版 | GPT 番号 |
 |---|---|---|---|---|---|
-| [チャイコフスキーの主題による変奏曲 Op.35a]()<br>`arensky-variations-op35a` | ページ取得失敗 | — | — | — |  |
+| [チャイコフスキーの主題による変奏曲 Op.35a](https://imslp.org/wiki/Variations_on_a_Theme_of_Tchaikovsky%2C_Op.35a_%28Arensky%2C_Anton%29)<br>`arensky-variations-op35a` | 総譜＋パート | #94157（13p）<br><small>Moscow: P. Jurgenson , n.d.[1904]. Plate 29821.</small> | Vn1 #473648（22p）<br>Vn2 #473648（22p）<br>Va #473648（22p）<br>Vc #473648（22p）<br><small>Moscow: P. Jurgenson , n.d.[1904]. Plate 29822.</small> | ○ |  |
 
 ## Elgar
 

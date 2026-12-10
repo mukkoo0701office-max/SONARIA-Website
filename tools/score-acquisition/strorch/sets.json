@@ -1,8 +1,8 @@
 {
  "counts": {
-  "complete_set": 29,
+  "complete_set": 30,
   "nothing_usable": 2,
-  "page_error": 5,
+  "page_error": 4,
   "score_only": 2
  },
  "results": [
@@ -383,9 +383,59 @@
    "title": "チャイコフスキーの主題による変奏曲 Op.35a",
    "category": "string_orchestra",
    "queue_status": null,
-   "pages": [],
-   "status": "page_error",
-   "gpt_ids": []
+   "pages": [
+    "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)"
+   ],
+   "status": "complete_set",
+   "need": [
+    "violin_1",
+    "violin_2",
+    "viola",
+    "cello"
+   ],
+   "gpt_ids": [],
+   "gpt_ids_missing_on_page": [],
+   "score": {
+    "id": "94157",
+    "desc": "Complete Score",
+    "pages": 13,
+    "publisher": "Moscow: P. Jurgenson , n.d.[1904]. Plate 29821.",
+    "rights": "pd",
+    "page": "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)"
+   },
+   "parts": {
+    "publisher": "Moscow: P. Jurgenson , n.d.[1904]. Plate 29822.",
+    "rights": "pd",
+    "page": "Variations_on_a_Theme_of_Tchaikovsky,_Op.35a_(Arensky,_Anton)",
+    "files": {
+     "violin_1": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "violin_2": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "viola": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     },
+     "cello": {
+      "id": "473648",
+      "desc": "Complete Parts",
+      "pages": 22
+     }
+    },
+    "split_volumes": []
+   },
+   "same_edition": true,
+   "alternatives": {
+    "scores": 1,
+    "part_sets": 3
+   }
   },
   {
    "id": "elgar-introduction-and-allegro",

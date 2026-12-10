@@ -106,8 +106,11 @@
    "category": "string_orchestra",
    "work_title": "チャイコフスキーの主題による変奏曲 Op.35a",
    "opus_catalog": "",
-   "work_url": "",
-   "search_hits": []
+   "work_url": "https://imslp.org/wiki/Variations_on_a_Theme_of_Tchaikovsky%2C_Op.35a_%28Arensky%2C_Anton%29",
+   "search_hits": [
+    "Variations on a Theme of Tchaikovsky, Op.35a (Arensky, Anton)",
+    "Variations on a Theme of Tchaikovsky, Op.35a (Arensky, Anton Stepanovich)"
+   ]
   },
   {
    "id": "elgar-introduction-and-allegro",
