@@ -42557,8 +42557,8 @@
     {
      "id": "imslp-1017964",
      "label": {
-      "ja": "A. E. Bonds の浄書によるパート譜（CC0）",
-      "en": "Parts engraved by A. E. Bonds (CC0)"
+      "ja": "A. E. Bonds の浄書によるパート譜（浄書は CC0）",
+      "en": "Parts engraved by A. E. Bonds (engraving CC0)"
      },
      "source": {
       "type": "imslp",
@@ -42572,7 +42572,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Alan Ernest Bonds",
        "IMSLP の著作権表示: Creative Commons Zero 1.0",
-       "IMSLP の利用者（Alan Ernest Bonds）が浄書したパート譜（CC0。作成者名の表示は不要）",
+       "楽譜の浄書は IMSLP の表示で CC0（Alan Ernest Bonds）。各パート譜の 1〜3 ページは表紙と解説文で、解説は Andrew Filmer の文と「© 2015 William E. Runyan」と書かれた文。解説文の権利が CC0 に含まれるかは未確認（解説ページを外すかは運営者が判断する）",
        "IMSLP ファイル番号: #1017964, #1017965, #1017966, #1017967",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
       ]
@@ -42689,8 +42689,8 @@
     {
      "id": "imslp-57478",
      "label": {
-      "ja": "Mutopia Project の浄書によるパート譜（CC BY）",
-      "en": "Parts engraved by the Mutopia Project (CC BY)"
+      "ja": "Mutopia Project の浄書によるパート譜（Chris Sawer 浄書）",
+      "en": "Parts typeset by Chris Sawer (Mutopia Project)"
      },
      "source": {
       "type": "imslp",
@@ -42704,10 +42704,12 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Mutopia Project , 2004.",
        "IMSLP の著作権表示: Creative Commons Attribution 3.0",
+       "PDF 本文には「typeset and placed in the public domain by Chris Sawer」とあり、IMSLP の表示（CC BY 3.0）と食い違う。表示の厳しい方（CC BY 3.0）に合わせ、作成者名 Chris Sawer（Mutopia Project）を表示する",
        "Mutopia Project の浄書（2004・CC BY 3.0。表示には作成者名が必要）。IMSLP では全パートが 1 ファイル（76 ページ）のため、パートごとに分割して登録（元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "IMSLP ファイル番号: #57478",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY 3.0"
      },
      "assets": [
       {
@@ -42724,11 +42726,7 @@
        "sha256": "2091a498716509de95072b71c5623c824deb9207ef68e44dff441cd8868395fd",
        "originalSha256": "ff4066a1b81737e2918b6e4c4ba1e94e3c853f5dd4598e074ce4658a26ccc419",
        "pages": 8,
-       "bytes": 182132,
-       "label": {
-        "ja": "第1",
-        "en": "I"
-       }
+       "bytes": 182132
       },
       {
        "id": "violin2",
@@ -42744,11 +42742,7 @@
        "sha256": "23e585f4aa775871174e415be395ee013b7459f4f128c77849ded8fdb79c02cc",
        "originalSha256": "2be6ad799ce2098fd766345430b0c0bc75c2c3b40a2b71ff23fe6b558299eae9",
        "pages": 8,
-       "bytes": 156984,
-       "label": {
-        "ja": "第2",
-        "en": "II"
-       }
+       "bytes": 156984
       },
       {
        "id": "violin3",
@@ -42766,7 +42760,7 @@
        "pages": 8,
        "bytes": 144506,
        "label": {
-        "ja": "ヴァイオリン 第3",
+        "ja": "ヴァイオリン第3パート",
         "en": "Violin III"
        }
       },
@@ -42918,8 +42912,8 @@
    "id": "suk-serenade-for-strings",
    "composerId": "suk",
    "title": {
-    "ja": "弦楽セレナード 変ホ長調 Op.6",
-    "en": "Serenade for Strings in E-flat major, Op. 6"
+    "ja": "弦楽セレナード Op.6",
+    "en": "Serenade for Strings, Op. 6"
    },
    "catalog": [
     {
@@ -43084,8 +43078,8 @@
     {
      "id": "imslp-716265",
      "label": {
-      "ja": "筆写のパート譜",
-      "en": "Manuscript parts"
+      "ja": "浄書のパート譜（出版元不明）",
+      "en": "Engraved parts (publisher unknown)"
      },
      "source": {
       "type": "imslp",
@@ -43099,7 +43093,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Manuscript, n.d.",
        "IMSLP の著作権表示: Public Domain",
-       "IMSLP の記載ではパート譜は手稿（筆写譜）",
+       "IMSLP の記載は「Manuscript, n.d.」だが、実物は活字の浄書譜（出版元は不明）",
        "IMSLP ファイル番号: #716265, #716266, #716267, #716268, #716269",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
       ]
@@ -43193,8 +43187,8 @@
    "id": "nielsen-little-suite",
    "composerId": "nielsen",
    "title": {
-    "ja": "弦楽のための小組曲 イ短調 Op.1",
-    "en": "Little Suite for Strings in A minor, Op. 1"
+    "ja": "弦楽のための小組曲 Op.1",
+    "en": "Little Suite for Strings, Op. 1"
    },
    "catalog": [
     {
@@ -44136,8 +44130,8 @@
     {
      "id": "imslp-101942",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44151,10 +44145,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #101942, #101943, #101944, #101945, #101946",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -44280,8 +44275,8 @@
     {
      "id": "imslp-102399",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44295,10 +44290,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #102399, #102400, #102401, #102402, #102403",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -44424,8 +44420,8 @@
     {
      "id": "imslp-102845",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44439,10 +44435,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #102845, #102846, #102847, #102848, #102849",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -44568,8 +44565,8 @@
     {
      "id": "imslp-103319",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44583,10 +44580,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #103319, #103320, #103321, #103322, #103323",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -44712,8 +44710,8 @@
     {
      "id": "imslp-105896",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44727,10 +44725,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #105896, #105897, #105898, #105899, #105900",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -44856,8 +44855,8 @@
     {
      "id": "imslp-109648",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -44871,10 +44870,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #109648, #109649, #109650, #109651, #109652",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -45000,8 +45000,8 @@
     {
      "id": "imslp-134381",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "René の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by René (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -45015,10 +45015,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP, 2011",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: René（IMSLP の利用者）（PDF の作成者欄）。表示には作成者名が必要",
        "IMSLP ファイル番号: #134381, #134382, #134383, #134384, #134385",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
@@ -45275,8 +45276,8 @@
     {
      "id": "imslp-101605",
      "label": {
-      "ja": "IMSLP の浄書によるパート譜（CC BY-SA）",
-      "en": "Parts engraved for IMSLP (CC BY-SA)"
+      "ja": "Philip Legge の浄書によるパート譜（CC BY-SA）",
+      "en": "Parts engraved by Philip Legge (CC BY-SA)"
      },
      "source": {
       "type": "imslp",
@@ -45290,10 +45291,11 @@
       "evidence": [
        "出版情報（IMSLP の記載）: IMSLP , 10 May 2011.",
        "IMSLP の著作権表示: Creative Commons Attribution-ShareAlike 3.0",
-       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。表示には作成者名が必要",
+       "IMSLP の利用者が浄書したパート譜（CC BY-SA 3.0）。作成者: Philip Legge（PDF 本文の「Copyright © 2011 Philip Legge」）。表示には作成者名が必要",
        "IMSLP ファイル番号: #101605, #101606, #101607, #101608, #101609, #101610",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
-      ]
+      ],
+      "license": "CC BY-SA 3.0"
      },
      "assets": [
       {
