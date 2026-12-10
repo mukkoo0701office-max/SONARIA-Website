@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import { pageBanners } from "@/data/images";
 import TeacherRegistrationForm from "@/components/teachers/TeacherRegistrationForm";
+import TeacherRegisterIntro from "@/components/teachers/TeacherRegisterIntro";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
@@ -40,7 +41,9 @@ export default async function TeacherRegisterPage({ params }: Props) {
         ]}
       />}
     >
-      <div className="mb-6 mt-8 grid gap-4 sm:grid-cols-2">
+      <TeacherRegisterIntro t={t} />
+
+      <div className="mb-6 mt-4 grid gap-4 sm:grid-cols-2">
         <section className="rounded-card border border-line bg-card p-5">
           <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold">{t.stepsHeading}</h2>
           <ol className="mt-3 grid list-decimal gap-1.5 pl-5 text-[14px] leading-relaxed">

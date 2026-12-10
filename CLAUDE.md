@@ -15,7 +15,7 @@
 | `docs/SONARIA_SITE_ARCHITECTURE_DRAFT_v0.2.md` | サイトマップ・データモデル・移行・広告・技術選定の検討案 | **ドラフト（未承認）** |
 | `docs/SONARIA_TEACHER_DIRECTORY_UI_SPEC_v1.0.md` | 講師検索・簡易プロフィールの UI 仕様（B案） | 承認済み（2026-11-23） |
 | `docs/SONARIA_FREE_SCORE_LIBRARY_AND_CATALOG_v1.0.md` | 無料楽譜ライブラリ・全作品一覧の UI 仕様 | 採用決定（2026-11-24・未実装） |
-| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0011） | 決定事項 |
+| `docs/decisions/` | 運営者の決定の記録（0001・0002・0004〜0012） | 決定事項 |
 | `docs/payments/`・`docs/admin/`・`docs/lessons/` | お支払い・管理画面・レッスン予約の設計と決定 | 決定事項（各文書の決定区分に従う） |
 | `docs/seo/SEARCH_CONSOLE.md` | 検索エンジン・AI 検索への対応方針と公開時の手順 | 決定事項 |
 | `docs/legal/LEGAL_DEFENSE_AUDIT_20261208.md` | 法的防御・セキュリティの監査結果と要承認事項 | 監査記録（専門家の確認は経ていない） |
@@ -39,6 +39,7 @@
   - 2026-12-08: 将来のブランド名の第一候補は **STRAURA（ストラウラ。Strings × AURA の造語）**（SONG & ARIA は説明的すぎて登録が難しいため見送り）。J-PlatPat の確認・出願は未了。**正式名称は SONARIA のまま**で、改名・ドメイン変更は出願と運営者の承認の後。準備: `docs/brand/BRAND_MIGRATION_PLAN.md`
   - ブランド名はコードに直書きせず `frontend/src/data/brand.ts` から読む（文言の中の名前は辞書のまま）
 - **管理者個人の宣伝サイトにしない。** 主語は常に「SONARIA」。個人名・個人の音楽性は、管理人プロフィールページと法定表示以外で前面に出さない
+  - 2026-12-10 運営者の決定: 例外として、講師登録ページ（`/teachers/register/`）に限り代表メッセージを載せてよい（`docs/decisions/0012-teacher-register-message-20261210.md`）
   - 2026-12-05 運営者の指示: 管理人プロフィールは「SONARIAについて」（`/about/`）の「管理人について」セクション（`#curator`）に統合した。旧 `/profile/` は転送のみ。SONARIA の説明を先に置き、主語は SONARIA のままにする
 - サイトは**中立的な音楽プラットフォーム**。楽曲・楽譜・演奏者／講師・コミュニティ・音楽教育の利便性と品質を優先する
 - **ロゴは最終承認済み画像の原本だけを使う。** 原本が `assets/` などにコミットされるまでは、テキストのロゴで代用する。似た画像を生成・描画して代わりにしない
