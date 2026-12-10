@@ -22,6 +22,8 @@ test("防御のヘッダーは .htaccess と同じものを出す", () => {
     assert.ok(h.includes(`  ${name}: ${value}`), name);
   }
   assert.match(h, /\/_next\/static\/\*\n  Cache-Control: public, max-age=31536000, immutable/);
+  // 旧サイトの移行ウィジェットは短めのキャッシュ（文言の修正を早く反映する）
+  assert.match(h, /\/widgets\/\*\n  Cache-Control: public, max-age=3600/);
   // 確認用ドメインは検索に載せない
   assert.match(h, /https:\/\/:project\.pages\.dev\/\*\n  X-Robots-Tag: noindex/);
 });
