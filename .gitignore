@@ -22,3 +22,7 @@ Thumbs.db
 # ログ
 *.log
 __pycache__/
+
+# Claude Code（検品の印・個人設定）
+.claude/state/
+.claude/settings.local.json
