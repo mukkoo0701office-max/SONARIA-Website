@@ -113,7 +113,7 @@ PR #7 のスキーマとの対応（例）: `applications` ↔ Inquiry、`applic
 3. 配信サーバーでレート制限・AI クローラーの拒否・大量取得の検知。IP はそのまま保存せず、日替わりのソルトでハッシュ化した値だけを記録する（`PdfDownloadEvent.clientHash`）
 4. WAF（Cloudflare など）で既知の Bot を制限。検索エンジンのページ巡回（HTML）は許可し、PDF の取得とは分けて扱う
 5. 図書館・オーケストラなど、事前に申し出のあった相手には `PdfAccessGrant` で上限を上げる
-6. robots.txt に AI クローラー（GPTBot・ClaudeBot・Google-Extended・CCBot など）の拒否を宣言する（本番公開の判断と合わせて運営者が決める。現在は公開前のため全体を拒否している）
+6. robots.txt の AI 学習用クローラー（GPTBot・ClaudeBot・Google-Extended・CCBot など）は、構築中は許可する（2026-12-11 運営者の決定。`frontend/src/data/crawlers.ts`・`docs/seo/SEARCH_CONSOLE.md`）。講師の掲載が増える前と正式公開の判断のときに見直す。上の表と 3 の「AI クローラーの拒否」は PDF の配信サーバー側の保護の話で、robots.txt の方針とは別
 
 ### 限界（画面にも表示）
 

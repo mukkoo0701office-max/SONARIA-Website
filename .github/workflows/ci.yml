@@ -146,6 +146,10 @@ jobs:
           node scripts/check-site.mjs out
           grep -q "Sitemap: https://example.invalid/sitemap.xml" out/robots.txt || { echo "sitemap missing in robots.txt"; exit 1; }
           grep -q "GPTBot" out/robots.txt || { echo "AI crawler policy missing"; exit 1; }
+          # AI の学習用クローラー（GPTBot を含むグループ）：構築中は許可。管理画面などは見せない（2026-12-11 運営者の決定）
+          awk '/^User-Agent: GPTBot/{f=1} f&&/^$/{exit} f' out/robots.txt > /tmp/ai-training.txt
+          grep -q "^Disallow: /admin/" /tmp/ai-training.txt || { echo "AI training group must disallow /admin/"; exit 1; }
+          if grep -qx "Disallow: /" /tmp/ai-training.txt; then echo "AI training group should not be fully disallowed (see crawlers.ts)"; exit 1; fi
           grep -q '<link rel="canonical" href="https://example.invalid/ja/scores/"' out/ja/scores/index.html || { echo "canonical missing"; exit 1; }
           if grep -q 'name="robots" content="noindex' out/ja/scores/index.html; then echo "launch build must be indexable"; exit 1; fi
           grep -q "<loc>https://example.invalid/ja/scores/</loc>" out/sitemap.xml || { echo "sitemap missing pages"; exit 1; }
