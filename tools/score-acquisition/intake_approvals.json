@@ -15220,7 +15220,7 @@
     }
    ],
    "scoring": "solo-orchestra",
-   "players": 2,
+   "players": 5,
    "instruments": [
     "piano",
     "violin"
@@ -15257,7 +15257,7 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: Bosworth & Co., 1909. Plate B. & Co. 13331",
-       "ピアノ伴奏譜（#800017）の表紙は後年のチェロ用の再版のもの（楽譜本体は 1909 年の版で、ヴァイオリン・ヴィオラ・チェロ共通）",
+       "ピアノ伴奏譜（#800017）の 1 ページ目にあった後年のチェロ用の再版（Bosworth, BoE 4551）の表紙は除いて登録（楽譜本体は 1909 年の版で、ヴァイオリン・ヴィオラ・チェロ共通。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録）",
        "IMSLP ファイル番号: #800017, #919873",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
       ]
@@ -15267,13 +15267,14 @@
        "id": "piano",
        "part": "piano",
        "intake_file": "IMSLP800017-PMLP43315-rieding_co35_piano.pdf",
-       "sha256": "9be4537e7f8537c278a4f4e4176f879dc766ea1fcdaf43a349c6398c1aea1b95",
-       "pages": 15,
+       "sha256": "21d5fcb8013171193e9128103bda611a514c8ff168646aad7b93d497ad78a2ca",
+       "pages": 14,
        "imslpFileId": "800017",
        "label": {
         "ja": "ピアノ伴奏（総譜）",
         "en": "Piano accompaniment (score)"
-       }
+       },
+       "previousSha256": "9be4537e7f8537c278a4f4e4176f879dc766ea1fcdaf43a349c6398c1aea1b95"
       },
       {
        "id": "violin",
@@ -15616,7 +15617,7 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "表紙の表記: Schirmer's Library of Musical Classics, Frederic Chopin, Complete Works for the Piano, Edited and Fingered by Carl Mikuli, Historical and Analytical Comments by James Huneker, G. Schirmer",
-       "表紙に G. Schirmer の著作権表記あり（年は運営者が IMSLP の記載で確認する）",
+       "表紙の著作権表記: Copyright 1915, 1934 by G. Schirmer, Inc.／Copyright renewed 1943",
        "表紙・ミクリの序文・ハネカーの解説のページを含む",
        "IMSLP ファイル番号: #50496",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
@@ -15839,8 +15840,8 @@
    "id": "mozart-piano-sonata-k331",
    "composerId": "mozart",
    "title": {
-    "ja": "ピアノ・ソナタ イ長調 K.331「トルコ行進曲付き」",
-    "en": "Piano Sonata in A major, K. 331 “Alla Turca”"
+    "ja": "ピアノ・ソナタ イ長調「トルコ行進曲付き」K.331",
+    "en": "Piano Sonata in A major “Alla Turca”, K. 331"
    },
    "catalog": [
     {
@@ -15907,8 +15908,8 @@
    "id": "beethoven-piano-sonata-23",
    "composerId": "beethoven",
    "title": {
-    "ja": "ピアノ・ソナタ第23番 ヘ短調 Op.57「熱情」",
-    "en": "Piano Sonata No. 23 in F minor, Op. 57 “Appassionata”"
+    "ja": "ピアノ・ソナタ第23番 ヘ短調「熱情」Op.57",
+    "en": "Piano Sonata No. 23 in F minor “Appassionata”, Op. 57"
    },
    "catalog": [
     {
@@ -15975,8 +15976,8 @@
    "id": "beethoven-piano-sonata-14",
    "composerId": "beethoven",
    "title": {
-    "ja": "ピアノ・ソナタ第14番 嬰ハ短調 Op.27-2「月光」",
-    "en": "Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 “Moonlight”"
+    "ja": "ピアノ・ソナタ第14番 嬰ハ短調「月光」Op.27-2",
+    "en": "Piano Sonata No. 14 in C-sharp minor “Moonlight”, Op. 27 No. 2"
    },
    "catalog": [
     {
@@ -16020,7 +16021,7 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "1 ページ目の表記: Copyright, 1894, by G. Schirmer Inc.／Copyright renewal assigned, 1922, to G. Schirmer, Inc.",
+       "1 ページ目の表記: Copyright, 1894, by G. Schirmer Inc.／Copyright renewal assigned, 1923, to G. Schirmer, Inc.",
        "PDF の題: Sonata album; twenty-six favorite sonatas for the piano（曲集からこの曲だけを抜き出したファイル）",
        "編者: 未確認（運営者が IMSLP の記載で確認する）",
        "IMSLP ファイル番号: #472524",
