@@ -169,6 +169,7 @@ const salesJa: WebSalesCopy = {
     heading: "制作内容",
     lead: "料金には、次の内容がすべて含まれます。プランは分けていません。",
     items: [
+      { title: "STRAURA と同じ土台", body: "STRAURA を表示しているのと同じ仕組み（Cloudflare から配信する、表示が速く壊れにくい静的なサイト）で作ります。楽譜・講師の検索、予約、管理画面など STRAURA 独自の機能は含みません。" },
       { title: "デザイン", body: "Classic・Modern・Natural のどれかをもとに、事業に合わせて見出しや並び順、ボタンの文言を整えます。" },
       { title: "文章と写真の配置", body: "ご用意いただいた文章を整え、写真の大きさや形式を調整して配置します。" },
       { title: "スマートフォンとパソコンの表示確認", body: "iPhone・Android・パソコンのブラウザで表示を確かめます。" },
