@@ -6,6 +6,7 @@ export const ja: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "クラシック音楽の楽譜検索、音楽講師検索、ボウイング・運指付け、レッスン、録音・演奏のご依頼まで。中立的な音楽プラットフォーム STRAURA。",
+    homeTitle: "クラシックの無料楽譜・音楽講師検索・ヴァイオリンレッスン",
   },
   common: {
     tagline: "STRINGS × AURA",

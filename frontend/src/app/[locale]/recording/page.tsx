@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { serviceLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
 import ServiceOrderForm from "@/components/orders/ServiceOrderForm";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = getDictionary(locale).contentPages.recording;
-  return { title: copy.title, description: copy.lead };
+  return pageMetadata({ locale, path: pagePaths.recording, title: copy.title, description: copy.lead });
 }
 
 // 旧サイト（https://www.mukkoo0701music.jp/）の文章をもとにしたページ

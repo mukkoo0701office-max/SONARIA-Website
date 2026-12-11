@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pagePaths } from "@/data/site";
 import Container from "@/components/layout/Container";
 import PerformanceQuoteForm from "@/components/orders/PerformanceQuoteForm";
 import { getDictionary } from "@/data/dictionaries";
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).performanceQuote;
   // 送信機能が接続されるまでは検索エンジンに載せない（申込ページと同じ扱い。docs/proposals/performance-quote-and-teacher-registration.md）
-  return { title: t.pageTitle, description: t.pageLead, robots: { index: false, follow: true } };
+  return pageMetadata({ locale, path: pagePaths.performance, title: t.pageTitle, description: t.pageLead, noindex: true });
 }
 
 // 演奏依頼。見出し画像は下層ページ共通の控えめな高さ（PC 6:1・スマホ 3:1）にし、

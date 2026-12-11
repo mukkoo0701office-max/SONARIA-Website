@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pagePaths } from "@/data/site";
 import ContentPage from "@/components/ContentPage";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -9,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = getDictionary(locale).contentPages.commerce;
-  return { title: copy.title, description: copy.lead };
+  return pageMetadata({ locale, path: pagePaths.commerce, title: copy.title, description: copy.lead });
 }
 
 // 特定商取引法に基づく表示（決済導入 Phase 6。docs/payments/PAYMENTS_DESIGN.md）。
