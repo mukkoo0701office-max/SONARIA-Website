@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-11T16:24:11+00:00",
+ "generatedAt": "2026-12-11T16:28:05+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -42981,6 +42981,605 @@
        "originalSha256": "1e9c43edeff8705de759f920da9692f25e732ceddc3b0b1c959b0ae0acff2645",
        "pages": 8,
        "bytes": 3455773
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-preludes-op28",
+   "composerId": "chopin",
+   "title": {
+    "ja": "24の前奏曲 Op.28",
+    "en": "24 Preludes, Op. 28"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "28"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #254000",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/254000"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-254000",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "254000",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/254000",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Friedrich Chopin's Werke, Band VI, Praeludien für das Pianoforte, Leipzig, Verlag von Breitkopf & Härtel",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "第1〜24番を収録（表紙の目次にある Op.45 は含まれない）",
+       "IMSLP ファイル番号: #254000",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-preludes-op28/Chopin_24-Preludes-Op28_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_24-Preludes-Op28_Piano.pdf",
+       "filename": "Chopin_24-Preludes-Op28_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-preludes-op28/piano-p1.jpg",
+        "width": 600,
+        "height": 920
+       },
+       "sha256": "4570dcb22fe61c3b5aac99baece0e0eadd46cefd82b00a49e2516f93dc23b600",
+       "originalSha256": "0384e93fabd9cf0b01a68dfce28483ed7b9e3ef01d8595c5ecc42255ac10e313",
+       "pages": 37,
+       "bytes": 3068946
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturnes-op9",
+   "composerId": "chopin",
+   "title": {
+    "ja": "3つの夜想曲 Op.9",
+    "en": "3 Nocturnes, Op. 9"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "9"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #50496",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/50496"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-50496",
+     "label": {
+      "ja": "G. シルマー社（ミクリ校訂）の楽譜",
+      "en": "G. Schirmer edition (ed. Carl Mikuli)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "50496",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/50496",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Schirmer's Library of Musical Classics, Frederic Chopin, Complete Works for the Piano, Edited and Fingered by Carl Mikuli, Historical and Analytical Comments by James Huneker, G. Schirmer",
+       "表紙に G. Schirmer の著作権表記あり（年は運営者が IMSLP の記載で確認する）",
+       "表紙・ミクリの序文・ハネカーの解説のページを含む",
+       "IMSLP ファイル番号: #50496",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-nocturnes-op9/Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "filename": "Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-nocturnes-op9/piano-p1.jpg",
+        "width": 600,
+        "height": 848
+       },
+       "sha256": "6e615d165b8934f560d6ba898e444949007392dee048aea4c72df3e07ff21ef2",
+       "originalSha256": "143936aa53c4805d54b6d570f93f2d6de09cb7bbc3b0d868508954d1b4b2b3a3",
+       "pages": 25,
+       "bytes": 3185230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-kinderszenen-op15",
+   "composerId": "schumann",
+   "title": {
+    "ja": "子供の情景 Op.15",
+    "en": "Kinderszenen, Op. 15"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "15"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #289791",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/289791"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289791",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289791",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289791",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Robert Schumann's Werke, Serie 7（ブライトコップフ・ウント・ヘルテル）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #289791",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schumann-kinderszenen-op15/Schumann_Kinderszenen-Op15_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_Kinderszenen-Op15_Piano.pdf",
+       "filename": "Schumann_Kinderszenen-Op15_Piano.pdf",
+       "preview": {
+        "file": "/scores/schumann-kinderszenen-op15/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "1dbf78f4f75da5c85ffc612aa27f508ca9e95fc4cb9b928ccee68e3835470ceb",
+       "originalSha256": "f274d10c5567fa10c4f4c7af86ccffb57ea6e7420e8babf1e30bd3a486d28070",
+       "pages": 10,
+       "bytes": 1452260
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-impromptus-op90",
+   "composerId": "schubert",
+   "title": {
+    "ja": "4つの即興曲 Op.90 D.899",
+    "en": "4 Impromptus, Op. 90, D. 899"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "899"
+    },
+    {
+     "type": "op",
+     "value": "90"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #53592",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/53592"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-53592",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "53592",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/53592",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Franz Schubert's Werke, Serie 11（ブライトコップフ・ウント・ヘルテル）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #53592",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schubert-impromptus-op90/Schubert_4-Impromptus-D899_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_4-Impromptus-D899_Piano.pdf",
+       "filename": "Schubert_4-Impromptus-D899_Piano.pdf",
+       "preview": {
+        "file": "/scores/schubert-impromptus-op90/piano-p1.jpg",
+        "width": 600,
+        "height": 792
+       },
+       "sha256": "3bf02fcbdeddced983c6bd56a44a41b282be089c8936040456de5d07ee6993b8",
+       "originalSha256": "4bae2bcf9dbb5dea2712851ad9b3a7b423104de55ca830639f5cfa318556c2ec",
+       "pages": 30,
+       "bytes": 3771538
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-impromptus-op142",
+   "composerId": "schubert",
+   "title": {
+    "ja": "4つの即興曲 Op.142 D.935",
+    "en": "4 Impromptus, Op. 142, D. 935"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "935"
+    },
+    {
+     "type": "op",
+     "value": "142"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #53593",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/53593"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-53593",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "53593",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/53593",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Franz Schubert's Werke, Serie 11（ブライトコップフ・ウント・ヘルテル）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #53593",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schubert-impromptus-op142/Schubert_4-Impromptus-D935_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_4-Impromptus-D935_Piano.pdf",
+       "filename": "Schubert_4-Impromptus-D935_Piano.pdf",
+       "preview": {
+        "file": "/scores/schubert-impromptus-op142/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "2881b74f84456ca01a86e321e184259d2935781a39ac0f57b8c033a691de279f",
+       "originalSha256": "9c9ffcd5c8ef6cf28d536cc45624ccad06cccf0e3bca693f94f320ff3487c817",
+       "pages": 30,
+       "bytes": 4115976
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-piano-sonata-k331",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ピアノ・ソナタ イ長調 K.331「トルコ行進曲付き」",
+    "en": "Piano Sonata in A major, K. 331 “Alla Turca”"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "331"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #56321",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/56321"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56321",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56321",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56321",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Mozart's Werke, Serie 20（ブライトコップフ・ウント・ヘルテル）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #56321",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-piano-sonata-k331/Mozart_Piano-Sonata-K331_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Piano-Sonata-K331_Piano.pdf",
+       "filename": "Mozart_Piano-Sonata-K331_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-piano-sonata-k331/piano-p1.jpg",
+        "width": 600,
+        "height": 747
+       },
+       "sha256": "0f559e56b994e3788fc30d966257ee9f0346dccd6112db061d80e63f605fbf23",
+       "originalSha256": "1707e8bffd4375fa567bdef8137125869dd7d549a39b08e06b6be105e92a2182",
+       "pages": 12,
+       "bytes": 1875459
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-piano-sonata-23",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "ピアノ・ソナタ第23番 ヘ短調 Op.57「熱情」",
+    "en": "Piano Sonata No. 23 in F minor, Op. 57 “Appassionata”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "57"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ヘ短調",
+    "en": "F minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #994767",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/994767"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-994767",
+     "label": {
+      "ja": "ピアノ譜（出版元は IMSLP の記載で確認）",
+      "en": "Piano score (publisher: see IMSLP)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "994767",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/994767",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Beethoven's Werke（出版社の記載は 1 ページ目に無い）",
+       "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #994767",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-piano-sonata-23/Beethoven_Piano-Sonata-No23-Op57_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Piano-Sonata-No23-Op57_Piano.pdf",
+       "filename": "Beethoven_Piano-Sonata-No23-Op57_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-piano-sonata-23/piano-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "2f7c4ccfb145bd9fbb6735f0b0fe6f596a61a5ee7f71a52a2e8b85403d53e0b6",
+       "originalSha256": "8773ce5d3a50193933fdc110a53217c609fbfe309b9c062994a19009629f5015",
+       "pages": 26,
+       "bytes": 2066340
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-piano-sonata-14",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "ピアノ・ソナタ第14番 嬰ハ短調 Op.27-2「月光」",
+    "en": "Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 “Moonlight”"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "27-2"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "嬰ハ短調",
+    "en": "C-sharp minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: ファイル #472524",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/472524"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-472524",
+     "label": {
+      "ja": "G. シルマー社『ソナタ・アルバム』からの抜粋",
+      "en": "From G. Schirmer’s Sonata Album"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "472524",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/472524",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1894, by G. Schirmer Inc.／Copyright renewal assigned, 1922, to G. Schirmer, Inc.",
+       "PDF の題: Sonata album; twenty-six favorite sonatas for the piano（曲集からこの曲だけを抜き出したファイル）",
+       "編者: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #472524",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-piano-sonata-14/Beethoven_Piano-Sonata-No14-No2-Op27-2_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Piano-Sonata-No14-No2-Op27-2_Piano.pdf",
+       "filename": "Beethoven_Piano-Sonata-No14-No2-Op27-2_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-piano-sonata-14/piano-p1.jpg",
+        "width": 600,
+        "height": 845
+       },
+       "sha256": "1418ae6664906d62f8f1978d5280de4b24649ae3ff4546030703bbe995e59c13",
+       "originalSha256": "0e829ced3a9a2290497831a17ba3d4fbec1436dc72b550c4445f434e48458d42",
+       "pages": 18,
+       "bytes": 1286858
       }
      ]
     }
