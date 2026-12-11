@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T21:27:14+00:00",
+ "generatedAt": "2026-12-11T04:36:16+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -31604,7 +31604,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-05",
-   "updatedAt": "2026-12-05",
+   "updatedAt": "2026-12-11",
    "key": {
     "ja": "ヘ短調",
     "en": "F minor"
@@ -31639,6 +31639,7 @@
       "evidence": [
        "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
        "IMSLP ファイル番号: #973811",
+       "2026-12-11: 掲載中の総譜の後半が白紙だった（前回受け取ったファイルが壊れていた）ため、管理人が取り直したファイルに差し替え",
        "管理人が IMSLP からブラウザで取得（2026-12-05）"
       ]
      },
@@ -31654,10 +31655,10 @@
         "width": 600,
         "height": 801
        },
-       "sha256": "e7cd2d63fed867cb99ff756278a65ebb88e034edb705479fa3b4134c14f95bc0",
-       "originalSha256": "a52368fd395b1f5ae56406203217b176d92baad7a920f64bc8c6e318b97039ba",
+       "sha256": "77797b317bf624a4594c0fd968b30a20491cc409e97aa60b4874a608707a2ef6",
+       "originalSha256": "119e5b6c5ebaf039fd1b3be57463e8db280753b311543aab6f1d85eeee50419d",
        "pages": 22,
-       "bytes": 2511503
+       "bytes": 2529923
       }
      ]
     },
@@ -31774,7 +31775,7 @@
    "genre": "chamber",
    "era": "romantic",
    "publishedAt": "2026-12-05",
-   "updatedAt": "2026-12-05",
+   "updatedAt": "2026-12-11",
    "key": {
     "ja": "変ホ長調",
     "en": "E-flat major"
@@ -31809,6 +31810,7 @@
       "evidence": [
        "出版情報: Leipzig: Breitkopf & Härtel, Beethovens Werke Serie 6（ページ上部の表記による）",
        "IMSLP ファイル番号: #973812",
+       "2026-12-11: 掲載中の総譜の後半が白紙だった（前回受け取ったファイルが壊れていた）ため、管理人が取り直したファイルに差し替え",
        "管理人が IMSLP からブラウザで取得（2026-12-05）"
       ]
      },
@@ -31824,10 +31826,10 @@
         "width": 600,
         "height": 799
        },
-       "sha256": "6bd5b75b3f7048f25c5c69b64410f2a8f6ee122570b3800c7b7922e982d51320",
-       "originalSha256": "ded11d1cda53953d41eb5098603b7776026c8a6513106050701f0acecb11ca8d",
+       "sha256": "8996646c5f7a7bb86c0051b8e5c9ca17a81879843db54b719bfb10987afea5ac",
+       "originalSha256": "a9bb0411a5a0d7c267bb7c038bc4534030bcd9436357fbe95b2f9bb4cfbafa69",
        "pages": 32,
-       "bytes": 3918909
+       "bytes": 3939571
       }
      ]
     },
@@ -35854,7 +35856,7 @@
    "genre": "suite",
    "era": "romantic",
    "publishedAt": "2026-12-05",
-   "updatedAt": "2026-12-05",
+   "updatedAt": "2026-12-11",
    "sources": [
     {
      "label": "IMSLP（ファイル #721612）",
@@ -35880,6 +35882,7 @@
       "evidence": [
        "出版情報: 未確認（運営者が IMSLP の記載で確認する）",
        "IMSLP ファイル番号: #721612, #721613, #721614, #721615, #721616, #721617, #721618",
+       "2026-12-11: 掲載中の総譜の後半が白紙だった（前回受け取ったファイルが壊れていた）ため、管理人が取り直したファイルに差し替え",
        "管理人が IMSLP からブラウザで取得（2026-12-05）"
       ]
      },
@@ -35895,10 +35898,10 @@
         "width": 600,
         "height": 790
        },
-       "sha256": "32297f22aaefc8ed7972a44e40c955d26ea452b5f745920803dda5e4089f735c",
-       "originalSha256": "f929548276b9bc6284f8fe06bb9e0c6c1038a4b948a2ef712682df13546c06ba",
+       "sha256": "c4bc029461ec547ac7cddd7aff78e14fd01e004b37824615988c84d2f9cc3cf8",
+       "originalSha256": "2c65ba41b1cfb93ae74064e9b991f616ddbf5d9c731a2a634a270f3db83abdbd",
        "pages": 27,
-       "bytes": 5448865
+       "bytes": 5448372
       },
       {
        "id": "violin1",
