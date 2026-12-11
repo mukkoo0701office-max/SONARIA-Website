@@ -16336,7 +16336,7 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "表紙の表記: Schirmer's Library of Musical Classics Vol. 64, Edited and Fingered by Leo Schulz, New York: G. Schirmer",
-       "G. Schirmer の著作権表記と更新の表記あり（年は運営者が IMSLP の記載で確認する）",
+       "表紙の表記: Copyright, 1903, by G. Schirmer／ピアノ譜 3 ページ目: Copyright renewal assigned, 1930",
        "#252489: 傾いた 4 ページを補正した",
        "#252490: 傾いた 1 ページを補正した",
        "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
@@ -16683,8 +16683,8 @@
     {
      "id": "imslp-44599",
      "label": {
-      "ja": "Breitkopf & Härtel 旧モーツァルト全集のパート譜",
-      "en": "Parts: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+      "ja": "Breitkopf & Härtel のパート譜（第1・第2ヴァイオリンは旧モーツァルト全集）",
+      "en": "Parts: Breitkopf & Härtel (violins from Mozarts Werke, Serie 14)"
      },
      "source": {
       "type": "imslp",
@@ -16696,8 +16696,9 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "1 ページ目の表記: Mozart's Werke, Serie 14 Nr. 3, Drittes Quartett, Köch.-Verz. Nr. 156（Breitkopf & Härtel）",
-       "第1ヴァイオリンの 1 ページ目は全集の表紙、チェロの 1 ページ目は出版社の広告（IMSLP のファイルのまま）",
+       "第1・第2ヴァイオリン（#44599・#44600）の 1 ページ目の表記: Mozart's Werke, Serie 14 Nr. 3, Drittes Quartett, Köch.-Verz. Nr. 156（Breitkopf & Härtel）",
+       "ヴィオラ・チェロ（#44601・#44602）の 1 ページ目は「Werk 156」の表記で、全集の見出しは無い（刷りが違う可能性がある）",
+       "第1ヴァイオリンの 1 ページ目は全集の表紙、チェロの 1 ページ目は Breitkopf & Härtel「Bibliotheken für den Koncertgebrauch」の広告（IMSLP のファイルのまま）",
        "印刷が細く薄めだが、音符は読める（注意付きで登録）",
        "出版年: 未確認（運営者が IMSLP の記載で確認する）",
        "IMSLP ファイル番号: #44599, #44600, #44601, #44602",
@@ -16804,7 +16805,7 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "表紙の表記: Sept Quartetti pour deux Violons, Alto et Basse sur les sept dernières paroles de notre Seigneur Jésus-Christ sur la Croix, Giuseppe Haydn, Œuvre 51e, à Paris chez J.B. Le Duc",
+       "表紙の表記: Sept Quartetti pour deux Violons, Alto et Basse sur les sept dernières paroles de notre Seigneur Jésus-Christ sur la Croix, Giuseppe Haydn, Œuvre 51e, à Paris chez Le Duc, Successeur de Mr de la Chevardière",
        "表紙に所蔵者の名前（Fernand Pollain）の書き込みあり",
        "出版年: 未確認（運営者が IMSLP の記載で確認する）",
        "#477583: カラーのスキャンを白黒にした",
@@ -16992,6 +16993,7 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "総譜（#989449）はファイル名に Dover とある（復刻元の版は運営者が IMSLP の記載で確認する）",
+       "総譜の 2 ページ目の表記: Edited and fingered by Leopold Lichtenberg（校訂者の没年と寄与を運営者が確認する）",
        "ヴァイオリン・パート（#521594）は 1 ページ目に Edition Peters の表記",
        "総譜とパートは版が違う",
        "出版年: 未確認（運営者が IMSLP の記載で確認する）",
