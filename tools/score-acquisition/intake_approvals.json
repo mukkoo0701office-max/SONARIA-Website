@@ -15071,6 +15071,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Paris: J. Hamelle, n.d.[1887]. Plate J. 2634 H.（彫版 Leipzig: C.G. Röder）",
        "総譜は IMSLP の投稿者が小節番号を書き足したファイル（#587214）",
+       "2026-12-12: リトルフ版の追加時にリリースのファイルが同じ名前で上書きされたため、元の PDF から作り直した",
        "IMSLP ファイル番号: #587214, #585157",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
       ]
@@ -15086,7 +15087,8 @@
        "label": {
         "ja": "ピアノ（総譜）",
         "en": "Piano (score)"
-       }
+       },
+       "rebuild": "2026-12-12"
       },
       {
        "id": "violin",
@@ -15094,7 +15096,8 @@
        "intake_file": "IMSLP585157-PMLP4994-franck_sonata_violinpart.pdf",
        "sha256": "2eb0920d06594dfd8c6e73d7387c4eb4a7b5d62e1f3e1069d8fdb0d60c304173",
        "pages": 10,
-       "imslpFileId": "585157"
+       "imslpFileId": "585157",
+       "rebuild": "2026-12-12"
       }
      ]
     },
@@ -15123,24 +15126,28 @@
      },
      "assets": [
       {
-       "id": "piano",
+       "id": "piano-litolff",
        "part": "piano",
        "intake_file": "IMSLP989893-PMLP04994-Franck-Vn-Sonata-Litolff-1921-score.pdf",
        "sha256": "8b3dc0c337e71ef77d9e5c8678cc658fa4d35ac1ef1bb8b4f4fad52a67876606",
        "pages": 38,
        "imslpFileId": "989893",
        "label": {
-        "ja": "ピアノ（総譜）",
-        "en": "Piano (score)"
+        "ja": "ピアノ（総譜・リトルフ版）",
+        "en": "Piano (score, Litolff)"
        }
       },
       {
-       "id": "violin",
+       "id": "violin-litolff",
        "part": "violin",
        "intake_file": "IMSLP989894-PMLP04994-Franck-Vn-Sonata-Litolff-1921-part.pdf",
        "sha256": "c220ab87bae5d723dd0195c7d7a3109d977f664af60e15b7247cdde2c99bc005",
        "pages": 10,
-       "imslpFileId": "989894"
+       "imslpFileId": "989894",
+       "label": {
+        "ja": "ヴァイオリン（リトルフ版）",
+        "en": "Violin (Litolff)"
+       }
       }
      ]
     }
