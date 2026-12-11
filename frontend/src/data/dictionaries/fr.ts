@@ -1341,6 +1341,7 @@ export const fr: Dictionary = {
     placeholder: "Rechercher une partition ou saisir une URL",
     share: "Partager ou ouvrir dans le navigateur",
     copied: "Lien copié",
+    expand: "Afficher la barre d’adresse",
   },
   shareList: {
     add: "Ajouter à la liste",

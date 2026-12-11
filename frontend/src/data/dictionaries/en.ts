@@ -1346,6 +1346,7 @@ export const en: Dictionary = {
     placeholder: "Search scores or enter a URL",
     share: "Share or open in browser",
     copied: "Link copied",
+    expand: "Show address bar",
   },
   shareList: {
     add: "Add to list",

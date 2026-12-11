@@ -820,6 +820,7 @@ export type Dictionary = {
     placeholder: string;
     share: string; // 共有シート（ここから Safari で開ける）。使えないときはリンクをコピー
     copied: string;
+    expand: string; // 縮んだ小さな丸（住所だけ）を押して、バーを広げるボタン
   };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {

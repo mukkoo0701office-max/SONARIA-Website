@@ -1341,6 +1341,7 @@ export const es: Dictionary = {
     placeholder: "Buscar partituras o escribir una URL",
     share: "Compartir o abrir en el navegador",
     copied: "Enlace copiado",
+    expand: "Mostrar la barra de direcciones",
   },
   shareList: {
     add: "Añadir a la lista",

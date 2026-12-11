@@ -1378,6 +1378,7 @@ export const ja: Dictionary = {
     placeholder: "楽譜を検索、または URL を入力",
     share: "共有・ブラウザで開く",
     copied: "リンクをコピーしました",
+    expand: "アドレスバーを表示",
   },
   shareList: {
     add: "リストに追加",
