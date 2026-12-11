@@ -6,6 +6,7 @@ export const fr: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Recherche de partitions classiques, recherche de professeurs de musique, coups d’archet et doigtés, cours, enregistrements et demandes de prestations. STRAURA, une plateforme musicale indépendante.",
+    homeTitle: "Partitions classiques gratuites, professeurs de musique et cours de cordes",
   },
   common: {
     tagline: "STRINGS × AURA",

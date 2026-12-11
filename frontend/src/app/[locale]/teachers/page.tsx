@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pagePaths } from "@/data/site";
 import TeacherSearch from "@/components/teachers/TeacherSearch";
 import PageHero from "@/components/layout/PageHero";
 import { homeCardPhotos } from "@/data/images";
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).teachers;
   // 2026-12-09 審査対策: 掲載中の講師がいない間は、検索エンジンに載せない（中身の無い一覧ページを作らない）。講師を掲載したら自動で外れる
-  return { title: t.pageTitle, description: t.lead, ...(publishedTeachers.length === 0 ? { robots: { index: false, follow: true } } : {}) };
+  return pageMetadata({ locale, path: pagePaths.teachers, title: t.pageTitle, description: t.lead, noindex: publishedTeachers.length === 0 });
 }
 
 // 講師検索。本番では公開済みの講師だけ、プレビューでは表示確認用のデモデータも表示する（src/data/teachers.ts）

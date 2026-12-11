@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { communityHeader } from "@/data/images";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = getDictionary(locale).contentPages.community;
-  return { title: copy.title, description: copy.lead };
+  return pageMetadata({ locale, path: pagePaths.community, title: copy.title, description: copy.lead });
 }
 
 // 旧サイト（https://www.mukkoo0701music.jp/）の文章をもとにしたページ

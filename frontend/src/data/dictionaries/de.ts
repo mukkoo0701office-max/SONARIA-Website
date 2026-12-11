@@ -6,6 +6,7 @@ export const de: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Notensuche für klassische Musik, Suche nach Musiklehrkräften, Bogenstriche und Fingersätze, Unterricht, Aufnahmen und Auftrittsanfragen. STRAURA, eine unabhängige Musikplattform.",
+    homeTitle: "Kostenlose klassische Noten, Musiklehrer und Streicherunterricht",
   },
   common: {
     tagline: "STRINGS × AURA",

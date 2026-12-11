@@ -6,6 +6,7 @@ export const es: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Búsqueda de partituras clásicas, búsqueda de profesores de música, arcos y digitaciones, clases, grabaciones y solicitudes de actuación. STRAURA, una plataforma musical independiente.",
+    homeTitle: "Partituras clásicas gratuitas, profesores de música y clases de cuerda",
   },
   common: {
     tagline: "STRINGS × AURA",

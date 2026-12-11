@@ -37,6 +37,8 @@ export type Dictionary = {
   meta: {
     siteTitle: string;
     siteDescription: string;
+    /** トップページの title（ブランド名の後ろに付ける。検索で何のサイトか分かる語を入れる） */
+    homeTitle: string;
   };
   common: {
     tagline: string;

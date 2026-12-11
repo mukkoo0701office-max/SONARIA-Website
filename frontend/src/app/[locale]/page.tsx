@@ -13,11 +13,23 @@ import { pagePaths } from "@/data/site";
 import { formations } from "@/data/works";
 import { libraryPaths } from "@/data/scores/paths";
 import { getDictionary } from "@/data/dictionaries";
-import { absoluteUrl } from "@/lib/seo";
-import { tr, localizedPath, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { isLocale, tr, localizedPath, type Locale } from "@/lib/i18n";
 import { brand } from "@/data/brand";
 
 type Props = { params: Promise<{ locale: string }> };
+
+// トップページの title・canonical・hreflang（2026-12-11 SEO 監査: それまで title が「STRAURA」だけで、canonical と hreflang が無かった）
+// title はテンプレート（「〇〇 | STRAURA」）を使わず「STRAURA｜何のサイトか」にする
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const meta = getDictionary(locale).meta;
+  const title = `${meta.siteTitle}${locale === "ja" ? "｜" : " | "}${meta.homeTitle}`;
+  const base = pageMetadata({ locale, path: pagePaths.home, title, description: meta.siteDescription });
+  return { ...base, title: { absolute: title } };
+}
 
 // トップページ（トップページ改修指示書 v1.0）
 // 構成: 見出し（h1・主要な入口） → メインビジュアル → 楽譜を探す → 講師を探す → ピックアップ（新着の楽譜・STRAURA Open・音楽サービス・Web・AI）。フッターは共通レイアウト

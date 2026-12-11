@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { aboutLd, curatorPersonLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
 import PageHero from "@/components/layout/PageHero";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).about;
-  return { title: t.pageTitle, description: t.body };
+  return pageMetadata({ locale, path: pagePaths.about, title: t.pageTitle, description: t.body });
 }
 
 // 「STRAURAについて」と「管理人について」を 1 ページにまとめる（2026-12-05 運営者の指示）。

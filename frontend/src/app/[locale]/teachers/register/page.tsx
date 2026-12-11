@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import PageHero from "@/components/layout/PageHero";
 import { pageBanners } from "@/data/images";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale).teacherRegister;
   // 送信機能が接続されるまでは検索エンジンに載せない
-  return { title: t.pageTitle, description: t.pageLead, robots: { index: false, follow: true } };
+  return pageMetadata({ locale, path: pagePaths.teacherRegister, title: t.pageTitle, description: t.pageLead, noindex: true });
 }
 
 // 講師登録の申請ページ（PR #24 §2）。講師ごとのブログではなく、登録フォーム専用のページ。
