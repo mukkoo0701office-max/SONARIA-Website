@@ -811,6 +811,16 @@ export type Dictionary = {
     line: string;
     facebook: string;
   };
+  // ホーム画面から開いたとき（単独表示）だけ出す下の操作バー（2026-12-11 運営者の指示）
+  standaloneNav: {
+    label: string; // nav の名前（読み上げ用）
+    back: string;
+    home: string; // 戻る履歴が無いとき、トップページへ移る
+    address: string; // アドレス欄のラベル
+    placeholder: string;
+    share: string; // 共有シート（ここから Safari で開ける）。使えないときはリンクをコピー
+    copied: string;
+  };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {
     add: string;
