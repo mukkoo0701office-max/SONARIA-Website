@@ -6,7 +6,7 @@ export const en: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Classical score search, music teacher search, bowing and fingering, lessons, recording and performance requests. STRAURA, an independent music platform.",
-    homeTitle: "Free Classical Sheet Music, Music Teachers and String Lessons",
+    homeTitle: "Free classical sheet music · Find music teachers · Violin lessons",
   },
   common: {
     tagline: "STRINGS × AURA",
