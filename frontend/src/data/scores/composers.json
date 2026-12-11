@@ -2363,5 +2363,81 @@
     "position": "A composer and organist active in Paris, known for his Violin Sonata and organ works."
    }
   }
+ },
+ {
+  "id": "holst",
+  "name": {
+   "ja": "グスターヴ・ホルスト",
+   "en": "Gustav Holst",
+   "original": "Gustav Holst"
+  },
+  "short": {
+   "ja": "ホルスト",
+   "en": "Holst"
+  },
+  "aliases": [
+   "Holst",
+   "ホルスト",
+   "グスタフ・ホルスト"
+  ],
+  "born": "1874-09-21",
+  "died": "1934-05-25",
+  "nationality": {
+   "ja": "イギリス",
+   "en": "United Kingdom"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Holst,_Gustav"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスの作曲家で、管弦楽組曲「惑星」や弦楽合奏のための「セント・ポール組曲」で知られます。"
+   },
+   "en": {
+    "position": "An English composer known for the orchestral suite The Planets and the St Paul's Suite for strings."
+   }
+  }
+ },
+ {
+  "id": "rieding",
+  "name": {
+   "ja": "オスカー・リーディング",
+   "en": "Oskar Rieding",
+   "original": "Oskar Rieding"
+  },
+  "short": {
+   "ja": "リーディング",
+   "en": "Rieding"
+  },
+  "aliases": [
+   "Rieding",
+   "Oscar Rieding",
+   "リーディング"
+  ],
+  "born": "1840",
+  "died": "1918",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年: IMSLP（生年は 1846 年とする資料もある）",
+    "url": "https://imslp.org/wiki/Category:Rieding,_Oskar"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヴァイオリン奏者・作曲家で、学習者向けのヴァイオリン協奏曲で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer known for his student violin concertos."
+   }
+  }
  }
 ]

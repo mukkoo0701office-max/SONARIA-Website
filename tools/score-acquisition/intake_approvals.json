@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。 2026-12-12: フランクのヴァイオリン・ソナタ、ホルスト「セント・ポール組曲」、リーディング Op.35、ベートーヴェン「悲愴」、モーツァルト K.545、ブラームスのチェロ・ソナタ第2番の 6 作品を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ブラームスのチェロ・ソナタ第1番は総譜の画質が低いため保留（記録: docs/score-acquisition/excluded-20261212.md）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -15009,6 +15009,497 @@
        "sha256": "b621d6eb006945fceaa39853eba14ca264c98cd0934367c07afa8b5d05b10e04",
        "pages": 11,
        "imslpFileId": "300257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "franck-violin-sonata",
+   "composerId": "franck",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ イ長調",
+    "en": "Violin Sonata in A major"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "FWV 8"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1886",
+   "sources": [
+    {
+     "label": "IMSLP: Violin Sonata (Franck, César)",
+     "url": "https://imslp.org/wiki/Violin_Sonata_(Franck,_C%C3%A9sar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-585157",
+     "label": {
+      "ja": "J. Hamelle 版（初版）の総譜（ピアノ）とヴァイオリン・パート",
+      "en": "J. Hamelle first edition: score (piano) and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "585157",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/585157",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: J. Hamelle, n.d.[1887]. Plate J. 2634 H.（彫版 Leipzig: C.G. Röder）",
+       "総譜は IMSLP の投稿者が小節番号を書き足したファイル（#587214）",
+       "IMSLP ファイル番号: #587214, #585157",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP587214-PMLP4994-franck_sonateviolon_hamelle.pdf",
+       "sha256": "5755295526d17b7458baaa048e14a9b4d35da5c53c0ac3308e7b71154e6b05fd",
+       "pages": 39,
+       "imslpFileId": "587214",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP585157-PMLP4994-franck_sonata_violinpart.pdf",
+       "sha256": "2eb0920d06594dfd8c6e73d7387c4eb4a7b5d62e1f3e1069d8fdb0d60c304173",
+       "pages": 10,
+       "imslpFileId": "585157"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holst-st-pauls-suite",
+   "composerId": "holst",
+   "title": {
+    "ja": "セント・ポール組曲 Op.29-2",
+    "en": "St Paul's Suite, Op. 29 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "29-2"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "modern",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "composed": "1912–13",
+   "sources": [
+    {
+     "label": "IMSLP: St. Paul's Suite, Op.29 No.2 (Holst, Gustav)",
+     "url": "https://imslp.org/wiki/St._Paul's_Suite,_Op.29_No.2_(Holst,_Gustav)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-241900",
+     "label": {
+      "ja": "Goodwin & Tabb 版（1922）の総譜とパート譜（G. Schirmer の再版）",
+      "en": "Goodwin & Tabb (1922) score and parts (G. Schirmer reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "241900",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/241900",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Goodwin & Tabb, 1922. 再版 New York: G. Schirmer, n.d. Plate 42901",
+       "総譜はページの枠（MediaBox）を表示範囲（CropBox）に合わせて修正",
+       "傾いたページを補正: #241900（2 ページ）・#247532（9 ページ）・#247533（6 ページ）・#247536（3 ページ）",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #241900, #247532, #247533, #247534, #247535, #247536",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "intake_file": "IMSLP241900-SIBLEY1802.21393.6d98-39087013816402score.pdf",
+       "sha256": "55d64108cd262de4ac185d997ca82414852cd46d26b5f74e67393dd27c8018d9",
+       "pages": 23,
+       "imslpFileId": "241900"
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP247532-PMLP48902-St_Paul's_Suite_Violin_I-16.pdf",
+       "sha256": "7c3c1e072e45b07a46227c8ebaab6e8eec341d3a3ebcf5266b709de4540fde22",
+       "pages": 10,
+       "imslpFileId": "247532"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP247533-PMLP48902-St_Paul's_Suite_Violin_II-2.pdf",
+       "sha256": "3e4b71d5e221d670ec1308f04a39268ded644dbd2b009815619d5aafa1fca658",
+       "pages": 10,
+       "imslpFileId": "247533"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP247534-PMLP48902-St_Paul's_Suite_Viola-2.pdf",
+       "sha256": "421174441d64d7f6965c19696bd640f890b8081f267f7fddd1950b36e38c8e7f",
+       "pages": 9,
+       "imslpFileId": "247534"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP247535-PMLP48902-St_Paul's_Suite_Cello-2.pdf",
+       "sha256": "6e8556e88170cedf2b1653ee2ba85a7022cecfb7fc8dcdb00e112bf016704cda",
+       "pages": 9,
+       "imslpFileId": "247535"
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "intake_file": "IMSLP247536-PMLP48902-St_Paul's_Suite_Bass-2.pdf",
+       "sha256": "e8b0c0d0f72d596888e2ef539de6729c3ef01372bba451dc2fc8e5b2c8b1529e",
+       "pages": 6,
+       "imslpFileId": "247536"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rieding-violin-concerto-op35",
+   "composerId": "rieding",
+   "title": {
+    "ja": "ヴァイオリン協奏曲 ロ短調 Op.35",
+    "en": "Violin Concerto in B minor, Op. 35"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "35"
+    }
+   ],
+   "scoring": "solo-orchestra",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "concerto",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Violin Concerto No.2, Op.35 (Rieding, Oskar)",
+     "url": "https://imslp.org/wiki/Violin_Concerto_No.2,_Op.35_(Rieding,_Oskar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-800017",
+     "label": {
+      "ja": "Bosworth 版（1909）のピアノ伴奏譜とヴァイオリン・パート",
+      "en": "Bosworth (1909) piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "800017",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/800017",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Bosworth & Co., 1909. Plate B. & Co. 13331",
+       "ピアノ伴奏譜（#800017）の表紙は後年のチェロ用の再版のもの（楽譜本体は 1909 年の版で、ヴァイオリン・ヴィオラ・チェロ共通）",
+       "IMSLP ファイル番号: #800017, #919873",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP800017-PMLP43315-rieding_co35_piano.pdf",
+       "sha256": "9be4537e7f8537c278a4f4e4176f879dc766ea1fcdaf43a349c6398c1aea1b95",
+       "pages": 15,
+       "imslpFileId": "800017",
+       "label": {
+        "ja": "ピアノ伴奏（総譜）",
+        "en": "Piano accompaniment (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP919873-PMLP43315-rieding_concerto_in_b_minor_op.35_vn.pdf",
+       "sha256": "ad06741e4e5eaa4d24f5b5cd94699186848910795914aa7b6a58953ebd406576",
+       "pages": 6,
+       "imslpFileId": "919873"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-piano-sonata-8",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "ピアノ・ソナタ第8番 ハ短調「悲愴」Op.13",
+    "en": "Piano Sonata No. 8 in C minor \"Pathétique\", Op. 13"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "13"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.8, Op.13 (Beethoven, Ludwig van)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.8,_Op.13_(Beethoven,_Ludwig_van)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-994456",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集版（E.F. Kalmus の再版）",
+      "en": "Breitkopf & Härtel complete edition (E.F. Kalmus reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "994456",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/994456",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Ludwig van Beethovens Werke, Serie 16, No.131. Leipzig: Breitkopf und Härtel, n.d.[1862]. Plate B.131. 再版 New York: E.F. Kalmus, n.d.[1933–70]",
+       "IMSLP ファイル番号: #994456",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP994456-PMLP1410-Beethoven,_L._van_-_8._Sonata_for_Piano_in_C_minor,_Op._13_'Pathetique'.pdf",
+       "sha256": "4a0dcddcba8015d84782f577ef1063cb68db694049f125930ac26a0afe41fc22",
+       "pages": 16,
+       "imslpFileId": "994456"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-piano-sonata-k545",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ピアノ・ソナタ ハ長調 K.545",
+    "en": "Piano Sonata in C major, K. 545"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "545"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1788",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.16 in C major, K.545 (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.16_in_C_major,_K.545_(Mozart,_Wolfgang_Amadeus)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56442",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集版",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56442",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56442",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Mozarts Werke, Serie XX. Leipzig: Breitkopf & Härtel, 1878. Plate W.A.M. 545",
+       "IMSLP ファイル番号: #56442",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP56442-PMLP01855-Mozart_Werke_Breitkopf_Serie_20_KV545.pdf",
+       "sha256": "0954bc9547ce98589c9dab56e88e37483a829a0283d25ffcb43105d62ff7cc22",
+       "pages": 8,
+       "imslpFileId": "56442"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-cello-sonata-2",
+   "composerId": "brahms",
+   "title": {
+    "ja": "チェロ・ソナタ第2番 ヘ長調 Op.99",
+    "en": "Cello Sonata No. 2 in F major, Op. 99"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "99"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Cello Sonata No.2, Op.99 (Brahms, Johannes)",
+     "url": "https://imslp.org/wiki/Cello_Sonata_No.2,_Op.99_(Brahms,_Johannes)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-17530",
+     "label": {
+      "ja": "N. Simrock 版（1887）の総譜（ピアノ）とチェロ・パート",
+      "en": "N. Simrock (1887) score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "17530",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/17530",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1887. Plate 8750（再版 Vienna: Universal Edition, No. 2179）",
+       "総譜（#17530）の出版情報は IMSLP の同じ欄の記載による（ファイル単独の記載は無い）",
+       "チェロ・パート（#18362）はカラーのスキャンを白黒にし、傾いた 2 ページを補正",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #17530, #18362",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP17530-Brahms_op_99_Cellosonata_score.pdf",
+       "sha256": "6d3e43900bbff33beca7a30cfa3659aa6e8ca3ed36a3f66feb14362398e0a5e5",
+       "pages": 28,
+       "imslpFileId": "17530",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP18362-Brahms_-_Cello_Sonata_No.2,_Op.99_(1887)_cello.pdf",
+       "sha256": "1e9c43edeff8705de759f920da9692f25e732ceddc3b0b1c959b0ae0acff2645",
+       "pages": 8,
+       "imslpFileId": "18362"
       }
      ]
     }
