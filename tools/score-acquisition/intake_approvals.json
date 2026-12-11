@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。 2026-12-12: フランクのヴァイオリン・ソナタ、ホルスト「セント・ポール組曲」、リーディング Op.35、ベートーヴェン「悲愴」、モーツァルト K.545、ブラームスのチェロ・ソナタ第2番の 6 作品を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ブラームスのチェロ・ソナタ第1番は総譜の画質が低いため保留（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（2回目）: ピアノ独奏曲 8 作品を追加（ショパン前奏曲 Op.28・夜想曲 Op.9、シューマン「子供の情景」、シューベルト即興曲 Op.90・Op.142、モーツァルト K.331、ベートーヴェン「月光」「熱情」）。全ファイルが検査に合格。同じ日の 1 回目と重複するモーツァルト K.545（#56442）は登録しない。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。 2026-12-12: フランクのヴァイオリン・ソナタ、ホルスト「セント・ポール組曲」、リーディング Op.35、ベートーヴェン「悲愴」、モーツァルト K.545、ブラームスのチェロ・ソナタ第2番の 6 作品を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ブラームスのチェロ・ソナタ第1番は総譜の画質が低いため保留（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（2回目）: ピアノ独奏曲 8 作品を追加（ショパン前奏曲 Op.28・夜想曲 Op.9、シューマン「子供の情景」、シューベルト即興曲 Op.90・Op.142、モーツァルト K.331、ベートーヴェン「月光」「熱情」）。全ファイルが検査に合格。同じ日の 1 回目と重複するモーツァルト K.545（#56442）は登録しない。 2026-12-12（3回目）: ハイドン（弦楽四重奏のディヴェルティメント 変ホ長調・「十字架上の7つの言葉」Op.51・チェロ・ソナタ集・ヴァイオリン・ソナタ集）、モーツァルト弦楽四重奏曲第3番 K.156、ショパンのチェロ・ソナタ、シューマンのヴァイオリン・ソナタ第2番、メンデルスゾーンのチェロ・ソナタ第1・2番、グリーグのヴァイオリン・ソナタ第3番の 10 作品を追加し、フランクのヴァイオリン・ソナタにリトルフ版を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ハイドン Op.76 の初期の英国版（#476439〜#476442）は曲ごとの分割が必要なため保留。重複ファイルは登録しない（記録: docs/score-acquisition/excluded-20261212.md）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -15046,6 +15046,10 @@
     {
      "label": "IMSLP: Violin Sonata (Franck, César)",
      "url": "https://imslp.org/wiki/Violin_Sonata_(Franck,_C%C3%A9sar)"
+    },
+    {
+     "label": "IMSLP（ファイル #989893）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/989893"
     }
    ],
    "editions": [
@@ -15091,6 +15095,52 @@
        "sha256": "2eb0920d06594dfd8c6e73d7387c4eb4a7b5d62e1f3e1069d8fdb0d60c304173",
        "pages": 10,
        "imslpFileId": "585157"
+      }
+     ]
+    },
+    {
+     "id": "imslp-989893",
+     "label": {
+      "ja": "リトルフ社（シュルツェ＝ビーザンツ校訂の新版）の総譜（ピアノ）とヴァイオリン・パート",
+      "en": "Collection Litolff (new edition by Schultze-Biesantz): score (piano) and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "989893",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/989893",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Collection Litolff No. 2655, Franck, Sonate in A dur, Violine & Piano, Neuausgabe von Schultze-Biesantz",
+       "ファイル名に 1921 とある（出版年は運営者が IMSLP の記載で確認する）",
+       "校訂者の没年と寄与を運営者が確認する",
+       "IMSLP ファイル番号: #989893, #989894",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP989893-PMLP04994-Franck-Vn-Sonata-Litolff-1921-score.pdf",
+       "sha256": "8b3dc0c337e71ef77d9e5c8678cc658fa4d35ac1ef1bb8b4f4fad52a67876606",
+       "pages": 38,
+       "imslpFileId": "989893",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP989894-PMLP04994-Franck-Vn-Sonata-Litolff-1921-part.pdf",
+       "sha256": "c220ab87bae5d723dd0195c7d7a3109d977f664af60e15b7247cdde2c99bc005",
+       "pages": 10,
+       "imslpFileId": "989894"
       }
      ]
     }
@@ -16036,6 +16086,932 @@
        "sha256": "0e829ced3a9a2290497831a17ba3d4fbec1436dc72b550c4445f434e48458d42",
        "pages": 18,
        "imslpFileId": "472524"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haydn-divertimento-e-flat-string-quartet",
+   "composerId": "haydn",
+   "title": {
+    "ja": "ディヴェルティメント 変ホ長調（弦楽四重奏）",
+    "en": "Divertimento in E-flat major (string quartet)"
+   },
+   "catalog": [],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "変ホ長調",
+    "en": "E-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #100346）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/100346"
+    },
+    {
+     "label": "IMSLP（ファイル #100347）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/100347"
+    },
+    {
+     "label": "IMSLP（ファイル #100348）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/100348"
+    },
+    {
+     "label": "IMSLP（ファイル #100349）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/100349"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-100346",
+     "label": {
+      "ja": "アドルフ・ナーゲル社（ハノーファー）のパート譜",
+      "en": "Parts: Adolph Nagel (Hannover)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "100346",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/100346",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "ページ下部の表記: Copyright 1931 by Adolph Nagel, Hannover（Archiv Nr. 84）",
+       "1931 年の出版のため、編者の寄与と保護期間を運営者が確認する",
+       "ホーボーケン番号: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #100346, #100347, #100348, #100349",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP100346-PMLP205823-Haydn,_Joseph,_Divertimento_in_E-flat_major,_Vl1.pdf",
+       "sha256": "3ee8584cff144b648bb8ba60e518f69e1242af89ad17c278d03a00991fe822d0",
+       "pages": 4,
+       "imslpFileId": "100346"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP100347-PMLP205823-Haydn,_Joseph,_Divertimento_in_E-flat_major,_Vl2.pdf",
+       "sha256": "2a6f9ce25dc3ed962359c1f0675a27fd4a74e8daaf6d61ab08e8ab20d505a0ab",
+       "pages": 4,
+       "imslpFileId": "100347"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP100348-PMLP205823-Haydn,_Joseph,_Divertimento_in_E-flat_major,_Vla.pdf",
+       "sha256": "7e8de8919080e586277e677ffc02de93cadb7a60d94defe6f0c18e8f50017688",
+       "pages": 4,
+       "imslpFileId": "100348"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP100349-PMLP205823-Haydn,_Joseph,_Divertimento_in_E-flat_major,_Vc.pdf",
+       "sha256": "ad53c135e915cfbbd7437e3c75549a538ed669c83c5f195aa8f8cd91a2eb9399",
+       "pages": 4,
+       "imslpFileId": "100349",
+       "label": {
+        "ja": "チェロとコントラバス",
+        "en": "Violoncello e Contrabasso"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haydn-cello-sonatas-grutzmacher",
+   "composerId": "haydn",
+   "title": {
+    "ja": "チェロ・ソナタ集（全8曲・グリュッツマッハー編）",
+    "en": "8 Sonatas for Cello and Piano (arr. Grützmacher)"
+   },
+   "catalog": [],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #141285）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/141285"
+    },
+    {
+     "label": "IMSLP（ファイル #141286）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/141286"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-141285",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル（国民版 No. 482）の総譜（ピアノ）とチェロ・パート",
+      "en": "Breitkopf & Härtel Volksausgabe No. 482: score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "141285",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/141285",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Volksausgabe Breitkopf & Härtel No. 482, Haydn, Sonaten für Pianoforte und Violine, für Pianoforte und Violoncell übertragen von Fr. Grützmacher",
+       "原曲はピアノとヴァイオリンのためのソナタ。第1〜8番を収録（IMSLP が曲ごとに分けた第3〜8番のファイル #141292〜#141303 は同じ内容のため登録しない）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #141285, #141286",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP141285-PMLP28620-Haydn_-_Sonatas_Nos1-8_(Grutzmacher)_for_Cello_and_Piano_PNO.pdf",
+       "sha256": "543a9c12f91643f33fe827ea1f31bc3a037b7de77e43708c98feae06cf06634e",
+       "pages": 96,
+       "imslpFileId": "141285",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP141286-PMLP28620-Haydn_-_Sonatas_Nos1-8_(Grutzmacher)_for_Cello_and_Piano_VC.pdf",
+       "sha256": "f41284c31f5c7878992a12096999fd027ea442ede3267d223d15966b3f7029ca",
+       "pages": 43,
+       "imslpFileId": "141286"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-cello-sonata-op65",
+   "composerId": "chopin",
+   "title": {
+    "ja": "チェロ・ソナタ ト短調 Op.65",
+    "en": "Cello Sonata in G minor, Op. 65"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "65"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ト短調",
+    "en": "G minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #252489）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/252489"
+    },
+    {
+     "label": "IMSLP（ファイル #252490）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/252490"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-252489",
+     "label": {
+      "ja": "G. シルマー社（レオ・シュルツ校訂）の総譜（ピアノ）とチェロ・パート",
+      "en": "G. Schirmer edition (ed. Leo Schulz): score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "252489",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/252489",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Schirmer's Library of Musical Classics Vol. 64, Edited and Fingered by Leo Schulz, New York: G. Schirmer",
+       "G. Schirmer の著作権表記と更新の表記あり（年は運営者が IMSLP の記載で確認する）",
+       "#252489: 傾いた 4 ページを補正した",
+       "#252490: 傾いた 1 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #252489, #252490",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP252489-PMLP05808-Chopin_-_Cello_Sonata_Op65_in_G_minor_(Schultz)_piano.pdf",
+       "sha256": "a71d59ff2efbf415d085fd49d2330c65ba79088d2da23f15945d9735be50badb",
+       "pages": 35,
+       "imslpFileId": "252489",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP252490-PMLP05808-Chopin_-_Cello_Sonata_Op65_in_G_minor_(Schultz)_cello.pdf",
+       "sha256": "b6b722dc475f185ca09f482ee9fbe6f6dc28152d676b73d31e96f4d9738e9343",
+       "pages": 8,
+       "imslpFileId": "252490"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-violin-sonata-2",
+   "composerId": "schumann",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ第2番 ニ短調 Op.121",
+    "en": "Violin Sonata No. 2 in D minor, Op. 121"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "121"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #51529）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/51529"
+    },
+    {
+     "label": "IMSLP（ファイル #256418）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/256418"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-51529",
+     "label": {
+      "ja": "総譜（ピアノ）はブライトコップフ・ウント・ヘルテル旧全集、ヴァイオリン・パートは別の版（ロシア語の表記）",
+      "en": "Score (piano): Breitkopf & Härtel complete edition; violin part: another edition (Russian title)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "51529",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/51529",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "総譜（#51529）の表紙の表記: Robert Schumann's Werke, herausgegeben von Clara Schumann, Serie V Nr. 30, Verlag von Breitkopf & Härtel in Leipzig",
+       "ヴァイオリン・パート（#256418）は 1 ページ目にロシア語の題（ВТОРАЯ БОЛЬШАЯ СОНАТА）。出版社は未確認（運営者が IMSLP の記載で確認する）",
+       "総譜とパートは版が違う",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#51529: 傾いた 1 ページを補正した",
+       "#256418: 傾いた 9 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #51529, #256418",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP51529-PMLP17324-RS30.pdf",
+       "sha256": "70d2ed2e1d95ba41fbc50545199a785a80502d392b79b9c15f0d4f35eaa6cbac",
+       "pages": 36,
+       "imslpFileId": "51529",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP256418-PMLP17324-Schumann_violin_Sonata_no_2_Violin_part.pdf",
+       "sha256": "44cb1e01dc8768f386a16359ca3b174996cdb2245019e45a0347b55fe5150c07",
+       "pages": 13,
+       "imslpFileId": "256418"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-cello-sonata-2",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "チェロ・ソナタ第2番 ニ長調 Op.58",
+    "en": "Cello Sonata No. 2 in D major, Op. 58"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "58"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #269117）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/269117"
+    },
+    {
+     "label": "IMSLP（ファイル #269118）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/269118"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-269117",
+     "label": {
+      "ja": "C.F. ペータース社（グリュッツマッハー校訂）の総譜（ピアノ）とチェロ・パート",
+      "en": "C.F. Peters edition (ed. Grützmacher): score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "269117",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/269117",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Felix Mendelssohn Bartholdy's Sämmtliche Werke, Compositionen für Violoncell und Pianoforte, ... von Friedr. Grützmacher, Leipzig: C.F. Peters",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #269117, #269118",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP269117-PMLP18955-FMendelssohn_Cello_Sonata_No.2,_Op.58_pianoscore_Grutzmacher.pdf",
+       "sha256": "783bf356e200f5960a8efba52b3b7adc783961f0bd5b4bea9d7bdec37b7116ed",
+       "pages": 40,
+       "imslpFileId": "269117",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP269118-PMLP18955-FMendelssohn_Cello_Sonata_No.2,_Op.58_cellopart_Grutzmacher.pdf",
+       "sha256": "6f608924c7bddb43a1168cc715876abf5e857870956f47dc0d547182d9a0688f",
+       "pages": 13,
+       "imslpFileId": "269118"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-cello-sonata-1",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "チェロ・ソナタ第1番 変ロ長調 Op.45",
+    "en": "Cello Sonata No. 1 in B-flat major, Op. 45"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "45"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "変ロ長調",
+    "en": "B-flat major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #854095）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/854095"
+    },
+    {
+     "label": "IMSLP（ファイル #854096）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/854096"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-854095",
+     "label": {
+      "ja": "Fr. キストナー社（ライプツィヒ）の総譜（ピアノ）とチェロ・パート",
+      "en": "Fr. Kistner (Leipzig): score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "854095",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/854095",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Sonate für Pianoforte u. Violoncello ... von Felix Mendelssohn-Bartholdy, Op. 45, Leipzig bei Fr. Kistner（図書館の蔵書印あり）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "紙の地色が灰色で裏写りがあるが、音符は読める（注意付きで登録）",
+       "#854095: カラーのスキャンを白黒にした",
+       "#854096: カラーのスキャンを白黒にした",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #854095, #854096",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP854095-PMLP18953-30116_SO.pdf",
+       "sha256": "56f186f72cef610e03ed55474fcc0c9a0d28f5ebdfe1d141af90f7114f9911dd",
+       "pages": 35,
+       "imslpFileId": "854095",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP854096-PMLP18953-30116_PA.pdf",
+       "sha256": "82329bea9157a3d313dc6f07acda1ae07695f1c64214f49a438a383560cf8d50",
+       "pages": 9,
+       "imslpFileId": "854096"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-string-quartet-no3-k156",
+   "composerId": "mozart",
+   "title": {
+    "ja": "弦楽四重奏曲第3番 ト長調",
+    "en": "String Quartet No. 3 in G major"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "156"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #44599）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/44599"
+    },
+    {
+     "label": "IMSLP（ファイル #44600）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/44600"
+    },
+    {
+     "label": "IMSLP（ファイル #44601）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/44601"
+    },
+    {
+     "label": "IMSLP（ファイル #44602）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/44602"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-44599",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧モーツァルト全集のパート譜",
+      "en": "Parts: Breitkopf & Härtel, Mozarts Werke (Serie 14)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "44599",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/44599",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Mozart's Werke, Serie 14 Nr. 3, Drittes Quartett, Köch.-Verz. Nr. 156（Breitkopf & Härtel）",
+       "第1ヴァイオリンの 1 ページ目は全集の表紙、チェロの 1 ページ目は出版社の広告（IMSLP のファイルのまま）",
+       "印刷が細く薄めだが、音符は読める（注意付きで登録）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #44599, #44600, #44601, #44602",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP44599-SIBLEY1802.8259.d8f4-39087009447766violin1.pdf",
+       "sha256": "ebba37d93b4371ed70611970f088e9957b7ac972bcd7bd08431f1f141a176c98",
+       "pages": 6,
+       "imslpFileId": "44599"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP44600-SIBLEY1802.8259.c496-39087009447766violin2.pdf",
+       "sha256": "aac2c27aa73c491dc782e10087108955359870a928f82ed7244040b94e8dfafe",
+       "pages": 3,
+       "imslpFileId": "44600"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP44601-SIBLEY1802.8259.3994-39087009447766viola.pdf",
+       "sha256": "a7a5fff4c3e5aa304d7021f7c66d23d1dfdafc2679cd056878fd29cefc96f85f",
+       "pages": 3,
+       "imslpFileId": "44601"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP44602-SIBLEY1802.8259.013e-39087009447766cello.pdf",
+       "sha256": "2a95c6cbd830bcdc7f3720e6e371cef61d7e717d932e5db215b3b51c3b3376be",
+       "pages": 3,
+       "imslpFileId": "44602"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haydn-seven-last-words-op51",
+   "composerId": "haydn",
+   "title": {
+    "ja": "十字架上のキリストの最後の7つの言葉 Op.51（弦楽四重奏版）",
+    "en": "The Seven Last Words of Christ, Op. 51 (string quartet version)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "51"
+    },
+    {
+     "type": "hob",
+     "value": "III:50-56"
+    }
+   ],
+   "scoring": "string-quartet",
+   "players": 4,
+   "instruments": [
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "chamber",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #477583）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/477583"
+    },
+    {
+     "label": "IMSLP（ファイル #477584）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/477584"
+    },
+    {
+     "label": "IMSLP（ファイル #477585）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/477585"
+    },
+    {
+     "label": "IMSLP（ファイル #477582）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/477582"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-477582",
+     "label": {
+      "ja": "ル・デュック社（パリ）のパート譜",
+      "en": "Parts: Le Duc (Paris)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "477582",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/477582",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Sept Quartetti pour deux Violons, Alto et Basse sur les sept dernières paroles de notre Seigneur Jésus-Christ sur la Croix, Giuseppe Haydn, Œuvre 51e, à Paris chez J.B. Le Duc",
+       "表紙に所蔵者の名前（Fernand Pollain）の書き込みあり",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#477583: カラーのスキャンを白黒にした",
+       "#477584: カラーのスキャンを白黒にした",
+       "#477585: カラーのスキャンを白黒にした",
+       "#477582: カラーのスキャンを白黒にした",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #477583, #477584, #477585, #477582",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "intake_file": "IMSLP477583-PMLP217600-1_IMSLP472418-PMLP217600-Op51.leduc.pdf",
+       "sha256": "83946a2635de234d487f9fb13e16f1684f3777295f37b72360b0a009012813e5",
+       "pages": 10,
+       "imslpFileId": "477583"
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "intake_file": "IMSLP477584-PMLP217600-17_IMSLP472418-PMLP217600-Op51.leduc.pdf",
+       "sha256": "de41f30da4772445336e9ae20c270015d913e6613b4ba136fc6ea2e88da84eaa",
+       "pages": 10,
+       "imslpFileId": "477584"
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "intake_file": "IMSLP477585-PMLP217600-27_IMSLP472418-PMLP217600-Op51.leduc.pdf",
+       "sha256": "080c9b27a73c81ba010fa2c36d28c398a562cbd845399dfae9afc7fd480419b5",
+       "pages": 10,
+       "imslpFileId": "477585"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP477582-PMLP217600-37_IMSLP472418-PMLP217600-Op51.leduc.pdf",
+       "sha256": "4f50269a5326cd36ecd2464e712d70e8a2614a645a177b6568486fd950a36306",
+       "pages": 10,
+       "imslpFileId": "477582",
+       "label": {
+        "ja": "チェロ（バス）",
+        "en": "Cello (Basso)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haydn-violin-sonatas-david",
+   "composerId": "haydn",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ集（ダーヴィト校訂）",
+    "en": "Sonatas for Piano and Violin (ed. David)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #479521）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479521"
+    },
+    {
+     "label": "IMSLP（ファイル #479522）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/479522"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-479521",
+     "label": {
+      "ja": "C.F. ペータース社（フェルディナント・ダーヴィト校訂）の総譜（ピアノ）とヴァイオリン・パート",
+      "en": "C.F. Peters edition (ed. Ferdinand David): score (piano) and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "479521",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/479521",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Sonaten für Pianoforte und Violine von Jos. Haydn, revidirt und mit Fingersatz versehen von Ferd. David, Leipzig: C.F. Peters",
+       "収録曲数: 未確認（運営者が確認する）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#479521: 傾いた 1 ページを補正した",
+       "#479522: 傾いた 1 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #479521, #479522",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP479521-PMLP28620-1_IMSLP244000-PMLP28620-Haydn_Vl_Sons.pdf",
+       "sha256": "b6364dc27c8d72d20aa4e2f762cd5c1eaf5dcc814ab8cc06daba55f8ebac5b9f",
+       "pages": 93,
+       "imslpFileId": "479521",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP479522-PMLP28620-94_IMSLP244000-PMLP28620-Haydn_Vl_Sons.pdf",
+       "sha256": "a9b88f4af34d0b63d2f19727b9b34f748f5223dc4b6c677440f1b19734171346",
+       "pages": 34,
+       "imslpFileId": "479522"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-violin-sonata-3",
+   "composerId": "grieg",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ第3番 ハ短調 Op.45",
+    "en": "Violin Sonata No. 3 in C minor, Op. 45"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "45"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #989449）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/989449"
+    },
+    {
+     "label": "IMSLP（ファイル #521594）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/521594"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-521594",
+     "label": {
+      "ja": "総譜（ピアノ）は Dover 社の復刻、ヴァイオリン・パートはペータース社",
+      "en": "Score (piano): Dover reprint; violin part: Edition Peters"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "521594",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/521594",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "総譜（#989449）はファイル名に Dover とある（復刻元の版は運営者が IMSLP の記載で確認する）",
+       "ヴァイオリン・パート（#521594）は 1 ページ目に Edition Peters の表記",
+       "総譜とパートは版が違う",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #989449, #521594",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP989449-PMLP14069-Grieg-VlnSon3.Dover.pdf",
+       "sha256": "29802969b6a7e5f09fe73ecbf6fe1ae0dc257527eb13f3251e79ea541dd6c1de",
+       "pages": 45,
+       "imslpFileId": "989449",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP521594-PMLP14069-Grieg_op.45_Violinsonate_Nr.3_piano_and_violin_EP2.pdf",
+       "sha256": "8fc08b5805ccf22b9f86d31af8f4d09a5ef571b99ce5e75156ba5ef0f6667248",
+       "pages": 11,
+       "imslpFileId": "521594"
       }
      ]
     }
