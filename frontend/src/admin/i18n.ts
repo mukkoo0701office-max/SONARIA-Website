@@ -493,7 +493,7 @@ const ja = {
     summaryTitle: (n: number) => `期間の合計（直近 ${n} 日）`,
     pvHint: "ページが表示された回数",
     visitorsHint: "日ごと・ページごとの訪問者数を足した数です。同じ人が別の日や別のページを見ると、重ねて数えます。",
-    visitorsExactHint: "期間中に訪れた人数です（GA4 の「ユーザー数」totalUsers。同じ人は1人と数えます）。日別の表の訪問者を足した数とは一致しません。前の期間との比較だけは、両方の期間を同じ数え方（日別・ページ別の和）にそろえて比べています。",
+    visitorsExactHint: "期間中に訪れた人数です（GA4 の「総ユーザー数」（totalUsers）。同じ人は1人と数えます）。日別の表の訪問者を足した数とは一致しません。前の期間との比較だけは、両方の期間を同じ数え方（日別・ページ別の和）にそろえて比べています。",
     vsPrevious: (n: number, from: string, to: string) => `集計が済んだ ${from}〜${to} の ${n} 日を、その前の ${n} 日と比べて`,
     compareValues: (cur: string, prev: string) => `比べた期間 ${cur}／その前 ${prev}`,
     lagNote: "今日と昨日は GA4 でまだ集計中のため、合計には入れていますが、前の期間との比較からは外しています。",

@@ -455,9 +455,10 @@ export function createSupabaseRepository(): AdminRepository {
       try {
         return await callFunction<{ pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] }>("analytics", { action: "totals", from: fromISO, to: toISO });
       } catch (e) {
-        // 未接続（503）と、関数がまだ古く totals を知らない（400 invalid）ときは null。画面は従来の足し算で出す
-        if (e instanceof SupabaseError && (e.status === 503 || e.status === 400)) return null;
-        throw e;
+        // 未接続（503）・関数がまだ古い（400 invalid）・GA4 のエラーなど、どの失敗でも null にする。
+        // 補助の数字なので、ここで失敗してもアクセスの画面全体は止めず、従来の足し算で出す
+        void e;
+        return null;
       }
     },
     async analyticsConnected() {
