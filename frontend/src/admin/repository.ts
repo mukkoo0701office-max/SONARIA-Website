@@ -136,7 +136,8 @@ export interface AdminRepository {
   listRevenue(): Promise<RevenueEntry[]>;
 
   listAnalytics(fromISO: string, toISO: string): Promise<AnalyticsMetric[]>;
-  trafficBreakdown(kind: "referrer" | "device" | "country"): Promise<TrafficBreakdown>;
+  /** 流入元・デバイス・国の上位 10 件（訪問者）。期間を渡さなければ直近 30 日（supabase/functions/analytics の既定） */
+  trafficBreakdown(kind: "referrer" | "device" | "country", fromISO?: string, toISO?: string): Promise<TrafficBreakdown>;
   /** アクセス解析（GA4）がつながっているか。つながっていなければ画面に「未接続」と出す */
   analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;

@@ -66,3 +66,40 @@ test("GA4 のページのパスを言語・種類に分ける（管理画面の�
   assert.deepEqual(classifyPath("/ja/about/?x=1"), { locale: "ja", category: "other" });
   assert.deepEqual(classifyPath("/"), { locale: "ja", category: "home" });
 });
+
+test("アクセス: 前の期間は同じ長さで、月・年をまたぐ", async () => {
+  const { previousDays } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(previousDays(["2026-03-01", "2026-03-02"]), ["2026-02-27", "2026-02-28"]);
+  assert.deepEqual(previousDays(["2026-01-01"]), ["2025-12-31"]);
+  assert.equal(previousDays(lastDays(new Date(2026, 11, 11), 30)).length, 30);
+  assert.deepEqual(previousDays([]), []);
+});
+
+test("アクセス: 期間の合計を前の期間と比べる（前が 0 なら変化率なし）", async () => {
+  const { comparePeriods } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(comparePeriods([10, 20], [5, 10]), { current: 30, previous: 15, diff: 15, ratio: 1 });
+  assert.deepEqual(comparePeriods([3], [0, 0]), { current: 3, previous: 0, diff: 3, ratio: null });
+  assert.equal(comparePeriods([5], [10]).ratio, -0.5);
+});
+
+test("アクセス: 言語別の PV はパスの先頭で分け、6 言語を多い順に並べる", async () => {
+  const { pageviewsByLocale } = await import("../src/admin/aggregate.ts");
+  const r = pageviewsByLocale([
+    { path: "/en/scores/", pageviews: 5 },
+    { path: "/ja/", pageviews: 3 },
+    { path: "/fr/teachers/", pageviews: 7 },
+    { path: "/en/", pageviews: 4 },
+  ]);
+  assert.deepEqual(r.map((x) => x.locale), ["en", "fr", "ja", "de", "es", "it"]);
+  assert.deepEqual(r.map((x) => x.value), [9, 7, 3, 0, 0, 0]);
+});
+
+test("アクセス: 内訳の割合と、日別の表（新しい日が先）", async () => {
+  const { withShares, dailyRows } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(withShares([{ value: 3 }, { value: 1 }]).map((x) => x.share), [0.75, 0.25]);
+  assert.deepEqual(withShares([{ value: 0 }]).map((x) => x.share), [0]);
+  assert.deepEqual(dailyRows(["2026-12-01", "2026-12-02"], [1, 2], [1, 1]), [
+    { date: "2026-12-02", pv: 2, visitors: 1 },
+    { date: "2026-12-01", pv: 1, visitors: 1 },
+  ]);
+});

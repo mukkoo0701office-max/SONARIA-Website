@@ -119,3 +119,49 @@ export function classifyPath(path: string): { locale: AnalyticsMetric["locale"];
   else if (["lessons", "recording", "performance", "bowing", "business"].includes(a)) category = "service";
   return { locale, category };
 }
+
+// ── 管理画面の「アクセス」を読みやすくするための集計（2026-12-11 運営者の要望） ──
+
+/** 同じ長さの、ひとつ前の期間の日付（古い順）。days は古い順で連続していること */
+export function previousDays(days: readonly string[]): string[] {
+  if (!days.length) return [];
+  const [y, m, d] = days[0].split("-").map(Number);
+  const out: string[] = [];
+  for (let i = days.length; i >= 1; i--) {
+    const x = new Date(y, m - 1, d - i);
+    out.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`);
+  }
+  return out;
+}
+
+export type PeriodComparison = { current: number; previous: number; diff: number; ratio: number | null };
+
+/** 期間の合計を前の期間と比べる（前の期間が 0 なら変化率は出さない） */
+export function comparePeriods(current: readonly number[], previous: readonly number[]): PeriodComparison {
+  const c = current.reduce((a, b) => a + b, 0);
+  const p = previous.reduce((a, b) => a + b, 0);
+  return { current: c, previous: p, diff: c - p, ratio: changeRatio(c, p) };
+}
+
+/** ページのパスの先頭（/ja/・/en/ など）から、言語ごとの PV を数える。6 言語は 0 件でも並べ、多い順（同数は元の順） */
+export function pageviewsByLocale(metrics: readonly Pick<AnalyticsMetric, "path" | "pageviews">[]): { locale: AnalyticsMetric["locale"]; value: number }[] {
+  const sums = new Map<AnalyticsMetric["locale"], number>(SITE_LOCALES.map((l): [AnalyticsMetric["locale"], number] => [l, 0]));
+  for (const m of metrics) {
+    const l = classifyPath(m.path).locale;
+    sums.set(l, (sums.get(l) ?? 0) + m.pageviews);
+  }
+  return SITE_LOCALES.map((locale, i) => ({ locale, value: sums.get(locale) ?? 0, i }))
+    .sort((a, b) => b.value - a.value || a.i - b.i)
+    .map(({ locale, value }) => ({ locale, value }));
+}
+
+/** 内訳の割合（表示した項目の合計に対する割合。合計が 0 なら 0） */
+export function withShares<T extends { value: number }>(items: readonly T[]): (T & { share: number })[] {
+  const total = items.reduce((a, i) => a + i.value, 0);
+  return items.map((i) => ({ ...i, share: total ? i.value / total : 0 }));
+}
+
+/** 日別の表の行（新しい日が先） */
+export function dailyRows(days: readonly string[], pv: readonly number[], visitors: readonly number[]): { date: string; pv: number; visitors: number }[] {
+  return days.map((date, i) => ({ date, pv: pv[i] ?? 0, visitors: visitors[i] ?? 0 })).reverse();
+}

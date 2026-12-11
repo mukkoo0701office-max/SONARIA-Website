@@ -1,9 +1,13 @@
 "use client";
 
+// 管理画面の「アクセス」。2026-12-11 運営者の要望で、人が読みやすい順に組み直した:
+// 期間の合計（PV・訪問者と前の期間との比較）→ 推移（既定は日別）と日別の表 → 内訳（言語・流入元・デバイス・国）→ ページ別（閉じておく）
+// 数字は GA4（supabase/functions/analytics）から。未接続・読み込み中・エラー・データなしは、それぞれそのまま伝える（作った数字は出さない）
+
 import { useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { bucket, lastDays, trafficByDay } from "../aggregate";
-import { BarChart, LineChart, RankBars } from "../charts";
+import { bucket, comparePeriods, dailyRows, lastDays, pageviewsByLocale, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
+import { LineChart, RankBars } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary } from "../theme";
 import type { AnalyticsMetric } from "../types";
@@ -12,6 +16,8 @@ import { Card, inputClass, LoadState, NotConnected, PageTitle, Segmented, Table 
 type Range = 7 | 30 | 90;
 type Cat = "all" | AnalyticsMetric["category"];
 const cats: AnalyticsMetric["category"][] = ["home", "scores", "work", "teachers", "service", "form", "other"];
+// 日別の表で最初に見せる日数（残りは「すべて表示」で開く）
+const DAILY_PREVIEW = 7;
 
 export default function AnalyticsView() {
   const { t, locale } = useAdmin();
@@ -21,36 +27,54 @@ export default function AnalyticsView() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("all");
   const [sort, setSort] = useState<"pageviews" | "visitors" | "path">("pageviews");
+  const [allDays, setAllDays] = useState(false);
   const days = lastDays(today, range);
+  const prevDays = previousDays(days);
 
   const data = useAdminData(
     async (r) => {
-      const [connected, metrics, referrers, devices, countries, downloads, forms] = await Promise.all([
+      const from = days[0];
+      const to = days[days.length - 1];
+      // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）
+      const [connected, metrics, prevMetrics, referrers, devices, countries, downloads, forms] = await Promise.all([
         r.analyticsConnected(),
-        r.listAnalytics(days[0], days[days.length - 1]),
-        r.trafficBreakdown("referrer"),
-        r.trafficBreakdown("device"),
-        r.trafficBreakdown("country"),
+        r.listAnalytics(from, to),
+        r.listAnalytics(prevDays[0], prevDays[prevDays.length - 1]),
+        r.trafficBreakdown("referrer", from, to),
+        r.trafficBreakdown("device", from, to),
+        r.trafficBreakdown("country", from, to),
         r.scoreDownloads(),
         r.formFunnel(),
       ]);
-      return { connected, metrics, referrers, devices, countries, downloads, forms };
+      return { connected, metrics, prevMetrics, referrers, devices, countries, downloads, forms };
     },
     [range],
   );
   const d = data.data;
   const n = (v: number) => fmtNumber(Math.round(v), locale);
 
-  const filtered = (d?.metrics ?? []).filter((m) => cat === "all" || m.category === cat);
-  const traffic = trafficByDay(filtered, days);
+  const metrics = d?.metrics ?? [];
+  const prevMetrics = d?.prevMetrics ?? [];
+  const hasData = metrics.length > 0 || prevMetrics.length > 0;
+
+  // 期間の合計と推移はサイト全体（カテゴリの絞り込みはページ別の表だけに効く）
+  const traffic = trafficByDay(metrics, days);
+  const prevTraffic = trafficByDay(prevMetrics, prevDays);
+  const pvCmp = comparePeriods(traffic.pv, prevTraffic.pv);
+  const visCmp = comparePeriods(traffic.visitors, prevTraffic.visitors);
+  const prevDaysWithData = prevTraffic.pv.filter((v) => v > 0).length;
   const pvB = bucket(days, traffic.pv, gran);
   const visB = bucket(days, traffic.visitors, gran);
-  const totalPv = traffic.pv.reduce((a, b) => a + b, 0);
-  const totalVisitors = traffic.visitors.reduce((a, b) => a + b, 0);
+  const rows = dailyRows(days, traffic.pv, traffic.visitors);
+  const shownRows = allDays ? rows : rows.slice(0, DAILY_PREVIEW);
+
+  const localeItems = pageviewsByLocale(metrics).map((x) => ({ key: x.locale, label: t.analytics.localeNames[x.locale], value: x.value }));
+  const toItems = (list: { label: string; value: number }[] | undefined) => (list ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }));
 
   const pages = useMemo(() => {
     const map = new Map<string, { path: string; category: AnalyticsMetric["category"]; pageviews: number; visitors: number }>();
-    for (const m of filtered) {
+    for (const m of metrics) {
+      if (cat !== "all" && m.category !== cat) continue;
       const row = map.get(m.path) ?? { path: m.path, category: m.category, pageviews: 0, visitors: 0 };
       row.pageviews += m.pageviews;
       row.visitors += m.visitors;
@@ -58,11 +82,22 @@ export default function AnalyticsView() {
     }
     const query = q.trim().toLowerCase();
     return [...map.values()].filter((r) => !query || r.path.toLowerCase().includes(query)).sort((a, b) => (sort === "path" ? a.path.localeCompare(b.path) : b[sort] - a[sort]));
-  }, [filtered, q, sort]);
+  }, [metrics, cat, q, sort]);
+  const pageCount = useMemo(() => new Set(metrics.map((m) => m.path)).size, [metrics]);
 
-  // ページの言語別（公開サイトの 6 言語）
-  const siteLocales = ["ja", "en", "de", "fr", "es", "it"] as const;
-  const byLocale = siteLocales.map((l) => filtered.filter((m) => m.locale === l).reduce((a, m) => a + m.pageviews, 0));
+  // 前の期間との比較の 1 行（前の期間が 0 なら比べない）
+  const changeLine = (c: PeriodComparison) =>
+    c.ratio === null ? (
+      <p className="mt-2 text-[12px] text-muted">{t.analytics.noPrevious}</p>
+    ) : (
+      <>
+        <p className="mt-2 text-[14px]">
+          <strong className="font-bold tabular-nums">{t.analytics.change(fmtPercent(c.ratio, locale, true), `${c.diff > 0 ? "+" : ""}${n(c.diff)}`)}</strong>
+          <span className="ml-1.5 text-[12px] text-muted">{t.analytics.vsPrevious(range)}</span>
+        </p>
+        <p className="mt-0.5 text-[12px] text-muted">{t.analytics.previousValue(n(c.previous))}</p>
+      </>
+    );
 
   return (
     <>
@@ -72,7 +107,10 @@ export default function AnalyticsView() {
           <Segmented
             label={t.common.period}
             value={String(range) as "7" | "30" | "90"}
-            onChange={(v) => setRange(Number(v) as Range)}
+            onChange={(v) => {
+              setRange(Number(v) as Range);
+              setAllDays(false);
+            }}
             options={(["7", "30", "90"] as const).map((v) => ({ value: v, label: t.common.days(Number(v)) }))}
           />
         }
@@ -80,119 +118,220 @@ export default function AnalyticsView() {
       {/* GA4 につながっていれば出典の注記、つながっていなければ「未接続」（supabase/functions/analytics） */}
       {d?.connected ? <p className="mt-2 text-xs text-muted">{t.analytics.ga4Note}</p> : <NotConnected>{t.analytics.connectNote}</NotConnected>}
       <LoadState status={data.status === "loading" && !d ? "loading" : data.status} onRetry={data.reload}>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <label className="sr-only" htmlFor="an-cat">
-            {t.analytics.category}
-          </label>
-          <select id="an-cat" value={cat} onChange={(e) => setCat(e.target.value as Cat)} className={`${inputClass} w-auto`}>
-            <option value="all">
-              {t.analytics.category}: {t.common.all}
-            </option>
-            {cats.map((c) => (
-              <option key={c} value={c}>
-                {t.analytics.categories[c]}
-              </option>
-            ))}
-          </select>
-          <span className="text-[13px] text-muted">
-            {t.analytics.pv} <strong className="text-ink">{n(totalPv)}</strong>・{t.analytics.visitors} <strong className="text-ink">{n(totalVisitors)}</strong>
-          </span>
-        </div>
+        {!hasData ? (
+          // 未接続のときは上の「未接続」の案内だけにする。接続済みで 0 件なら、そのことを書く
+          d?.connected && <p className="mt-4 rounded-card border border-line bg-card p-5 text-center text-[13px] text-muted">{t.analytics.noData}</p>
+        ) : (
+          <>
+            {/* 1. 期間の合計（PV・訪問者） */}
+            <Card title={t.analytics.summaryTitle(range)} id="an-summary" className="mt-4">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
+                  <dt className="text-[13px] font-semibold">
+                    {t.analytics.pv}
+                    <span className="ml-2 font-normal text-muted">{t.analytics.pvHint}</span>
+                  </dt>
+                  <dd>
+                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(pvCmp.current)}</p>
+                    {changeLine(pvCmp)}
+                  </dd>
+                </div>
+                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
+                  <dt className="text-[13px] font-semibold">{t.analytics.visitors}</dt>
+                  <dd>
+                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(visCmp.current)}</p>
+                    {changeLine(visCmp)}
+                    <p className="mt-2 text-[11px] leading-relaxed text-muted">{t.analytics.visitorsHint}</p>
+                  </dd>
+                </div>
+              </dl>
+              {pvCmp.ratio !== null && prevDaysWithData < range && <p className="mt-3 text-[12px] text-muted">{t.analytics.partialPrevious(prevDaysWithData, range)}</p>}
+            </Card>
 
-        <Card title={`${t.analytics.pv}・${t.analytics.visitors}`} id="an-trend" className="mt-3" actions={<Segmented label={t.common.period} value={gran} onChange={setGran} options={(["day", "week", "month"] as const).map((g) => ({ value: g, label: t.analytics.granularity[g] }))} />}>
-          <LineChart
-            title={`${t.analytics.pv}・${t.analytics.visitors}`}
-            labels={pvB.labels.map((l) => (gran === "month" ? l : fmtShortDate(l, locale)))}
-            series={[
-              { key: "pv", label: t.analytics.pv, color: chartPrimary, values: pvB.values },
-              { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: visB.values },
-            ]}
-            format={n}
-          />
+            {/* 2. 推移（既定は日別）と日別の表 */}
+            <Card
+              title={t.analytics.trendTitle(t.analytics.granularity[gran])}
+              id="an-trend"
+              className="mt-4"
+              actions={<Segmented label={t.common.period} value={gran} onChange={setGran} options={(["day", "week", "month"] as const).map((g) => ({ value: g, label: t.analytics.granularity[g] }))} />}
+            >
+              <LineChart
+                title={t.analytics.trendTitle(t.analytics.granularity[gran])}
+                labels={pvB.labels.map((l) => (gran === "month" ? l : fmtShortDate(l, locale)))}
+                series={[
+                  { key: "pv", label: t.analytics.pv, color: chartPrimary, values: pvB.values },
+                  { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: visB.values },
+                ]}
+                format={n}
+              />
+              <h3 className="mt-5 text-[14px] font-bold">{t.analytics.dailyTable}</h3>
+              <table id="an-daily" className="mt-2 w-full border-collapse text-left text-[13px]">
+                <caption className="sr-only">{t.analytics.dailyTable}</caption>
+                <thead className="border-b border-line text-[12px] text-muted">
+                  <tr>
+                    <th scope="col" className="py-2 pr-3 font-semibold">
+                      {t.analytics.date}
+                    </th>
+                    <th scope="col" className="py-2 pr-3 text-right font-semibold">
+                      {t.analytics.pv}
+                    </th>
+                    <th scope="col" className="py-2 text-right font-semibold">
+                      {t.analytics.visitors}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {shownRows.map((r) => (
+                    <tr key={r.date}>
+                      <th scope="row" className="py-2 pr-3 font-normal tabular-nums">
+                        {fmtShortDate(r.date, locale)}
+                      </th>
+                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.pv)}</td>
+                      <td className="py-2 text-right tabular-nums">{n(r.visitors)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {rows.length > DAILY_PREVIEW && (
+                <button
+                  type="button"
+                  aria-expanded={allDays}
+                  aria-controls="an-daily"
+                  onClick={() => setAllDays((v) => !v)}
+                  className="mt-3 min-h-[44px] rounded-button px-2 text-[13px] font-semibold text-navy underline underline-offset-2 hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+                >
+                  {allDays ? t.analytics.showFewer(DAILY_PREVIEW) : t.analytics.showAll(rows.length)}
+                </button>
+              )}
+            </Card>
+
+            {/* 3. 内訳（ページ別より上に置く） */}
+            <section aria-labelledby="an-breakdowns" className="mt-6">
+              <h2 id="an-breakdowns" className="text-[16px] font-bold">
+                {t.analytics.breakdowns}
+              </h2>
+              <p className="mt-1 text-[12px] text-muted">{t.analytics.shareNote}</p>
+              <div className="mt-3 grid gap-4 lg:grid-cols-2">
+                {(
+                  [
+                    { id: "an-locales", title: t.analytics.locales, items: localeItems.some((x) => x.value > 0) ? localeItems : [], unit: t.analytics.unitPv },
+                    { id: "an-ref", title: t.analytics.referrers, items: toItems(d?.referrers), unit: t.analytics.unitVisitors },
+                    { id: "an-dev", title: t.analytics.devices, items: toItems(d?.devices), unit: t.analytics.unitVisitors },
+                    { id: "an-country", title: t.analytics.countries, items: toItems(d?.countries), unit: t.analytics.unitVisitors },
+                  ] as const
+                ).map((b) => (
+                  <Card key={b.id} title={b.title} id={b.id}>
+                    {b.items.length ? <RankBars items={[...b.items]} format={n} showShare /> : <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>}
+                    <p className="mt-3 text-[11px] leading-relaxed text-muted">{b.unit}</p>
+                  </Card>
+                ))}
+              </div>
+            </section>
+
+            {/* 4. ページ別（必要なときに開く。検索・並べ替え・カテゴリはこの中だけに効く） */}
+            <details className="group mt-6 min-w-0 rounded-card border border-line bg-card">
+              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 py-3 hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy sm:px-5 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-bold">{t.analytics.pagesSummary(pageCount)}</span>
+                  <span className="mt-0.5 block text-[12px] text-muted">{t.analytics.pagesHint}</span>
+                </span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div className="border-t border-line p-4 sm:p-5">
+                <div className="mb-3 flex flex-wrap gap-2">
+                  <label className="sr-only" htmlFor="an-q">
+                    {t.common.search}
+                  </label>
+                  <input id="an-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.common.search} className={`${inputClass} max-w-xs`} />
+                  <label className="sr-only" htmlFor="an-sort">
+                    {t.common.sortBy}
+                  </label>
+                  <select id="an-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className={`${inputClass} w-auto`}>
+                    <option value="pageviews">
+                      {t.common.sortBy}: {t.analytics.pv}
+                    </option>
+                    <option value="visitors">{t.analytics.visitors}</option>
+                    <option value="path">{t.analytics.path}</option>
+                  </select>
+                  <label className="sr-only" htmlFor="an-cat">
+                    {t.analytics.category}
+                  </label>
+                  <select id="an-cat" value={cat} onChange={(e) => setCat(e.target.value as Cat)} className={`${inputClass} w-auto`}>
+                    <option value="all">
+                      {t.analytics.category}: {t.common.all}
+                    </option>
+                    {cats.map((c) => (
+                      <option key={c} value={c}>
+                        {t.analytics.categories[c]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {pages.length ? (
+                  <Table
+                    caption={t.analytics.pages}
+                    head={
+                      <tr>
+                        <th className="py-2 pr-3 font-semibold">{t.analytics.path}</th>
+                        <th className="py-2 pr-3 font-semibold">{t.analytics.category}</th>
+                        <th className="py-2 pr-3 text-right font-semibold">{t.analytics.pv}</th>
+                        <th className="py-2 text-right font-semibold">{t.analytics.visitors}</th>
+                      </tr>
+                    }
+                  >
+                    {pages.map((p) => (
+                      <tr key={p.path}>
+                        <td className="break-all py-2 pr-3 font-mono text-[12px]">{p.path}</td>
+                        <td className="py-2 pr-3">{t.analytics.categories[p.category]}</td>
+                        <td className="py-2 pr-3 text-right tabular-nums">{n(p.pageviews)}</td>
+                        <td className="py-2 text-right tabular-nums">{n(p.visitors)}</td>
+                      </tr>
+                    ))}
+                  </Table>
+                ) : (
+                  <p className="py-4 text-center text-[13px] text-muted">{t.common.empty}</p>
+                )}
+              </div>
+            </details>
+          </>
+        )}
+
+        {/* GA4 とは別の集計（人気の楽譜・フォーム） */}
+        <Card title={t.analytics.ranking} id="an-dl" className="mt-6">
+          {d?.downloads.length ? (
+            <RankBars items={d.downloads.map((r) => ({ key: r.workId, label: r.title, value: r.downloads }))} format={n} />
+          ) : (
+            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>
+          )}
         </Card>
 
-        <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_360px]">
-          <Card title={t.analytics.pages} id="an-pages">
-            <div className="mb-3 flex flex-wrap gap-2">
-              <label className="sr-only" htmlFor="an-q">
-                {t.common.search}
-              </label>
-              <input id="an-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.common.search} className={`${inputClass} max-w-xs`} />
-              <label className="sr-only" htmlFor="an-sort">
-                {t.common.sortBy}
-              </label>
-              <select id="an-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className={`${inputClass} w-auto`}>
-                <option value="pageviews">
-                  {t.common.sortBy}: {t.analytics.pv}
-                </option>
-                <option value="visitors">{t.analytics.visitors}</option>
-                <option value="path">{t.analytics.path}</option>
-              </select>
-            </div>
+        <Card title={t.analytics.forms} id="an-forms" className="mt-4">
+          {d?.forms.length ? (
             <Table
-              caption={t.analytics.pages}
+              caption={t.analytics.forms}
               head={
                 <tr>
-                  <th className="py-2 pr-3 font-semibold">{t.analytics.path}</th>
-                  <th className="py-2 pr-3 font-semibold">{t.analytics.category}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.pv}</th>
-                  <th className="py-2 text-right font-semibold">{t.analytics.visitors}</th>
+                  <th className="py-2 pr-3 font-semibold">{t.inquiries.kind}</th>
+                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formViews}</th>
+                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formSubmits}</th>
+                  <th className="py-2 text-right font-semibold">{t.analytics.formRate}</th>
                 </tr>
               }
             >
-              {pages.map((p) => (
-                <tr key={p.path}>
-                  <td className="break-all py-2 pr-3 font-mono text-[12px]">{p.path}</td>
-                  <td className="py-2 pr-3">{t.analytics.categories[p.category]}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(p.pageviews)}</td>
-                  <td className="py-2 text-right tabular-nums">{n(p.visitors)}</td>
+              {d.forms.map((f) => (
+                <tr key={f.kind}>
+                  <td className="py-2 pr-3">{t.kinds[f.kind as keyof typeof t.kinds] ?? f.kind}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{n(f.views)}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{n(f.submissions)}</td>
+                  <td className="py-2 text-right tabular-nums">{fmtPercent(f.views ? f.submissions / f.views : 0, locale)}</td>
                 </tr>
               ))}
             </Table>
-          </Card>
-          <div className="grid content-start gap-4">
-            <Card title={t.analytics.locales} id="an-locales">
-              <BarChart title={t.analytics.locales} labels={["日本語", "English", "Deutsch", "Français", "Español", "Italiano"]} series={[{ key: "pv", label: t.analytics.pv, color: chartPrimary, values: byLocale }]} format={n} height={180} />
-            </Card>
-            <Card title={t.analytics.referrers} id="an-ref">
-              <RankBars items={(d?.referrers ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }))} format={n} />
-            </Card>
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-4 lg:grid-cols-3">
-          <Card title={t.analytics.devices} id="an-dev">
-            <RankBars items={(d?.devices ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }))} format={n} />
-          </Card>
-          <Card title={t.analytics.countries} id="an-country">
-            <RankBars items={(d?.countries ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }))} format={n} />
-          </Card>
-          <Card title={t.analytics.ranking} id="an-dl">
-            <RankBars items={(d?.downloads ?? []).map((r) => ({ key: r.workId, label: r.title, value: r.downloads }))} format={n} />
-          </Card>
-        </div>
-
-        <Card title={t.analytics.forms} id="an-forms" className="mt-4">
-          <Table
-            caption={t.analytics.forms}
-            head={
-              <tr>
-                <th className="py-2 pr-3 font-semibold">{t.inquiries.kind}</th>
-                <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formViews}</th>
-                <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formSubmits}</th>
-                <th className="py-2 text-right font-semibold">{t.analytics.formRate}</th>
-              </tr>
-            }
-          >
-            {(d?.forms ?? []).map((f) => (
-              <tr key={f.kind}>
-                <td className="py-2 pr-3">{t.kinds[f.kind as keyof typeof t.kinds] ?? f.kind}</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{n(f.views)}</td>
-                <td className="py-2 pr-3 text-right tabular-nums">{n(f.submissions)}</td>
-                <td className="py-2 text-right tabular-nums">{fmtPercent(f.views ? f.submissions / f.views : 0, locale)}</td>
-              </tr>
-            ))}
-          </Table>
+          ) : (
+            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>
+          )}
         </Card>
       </LoadState>
     </>

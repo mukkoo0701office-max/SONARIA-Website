@@ -442,9 +442,10 @@ export function createSupabaseRepository(): AdminRepository {
         throw e;
       }
     },
-    async trafficBreakdown(kind) {
+    async trafficBreakdown(kind, fromISO, toISO) {
       try {
-        return (await callFunction<{ rows: { label: string; value: number }[] }>("analytics", { action: "breakdown", kind })).rows;
+        // 画面で選んだ期間に合わせる（関数は from・to を受け取れる。無ければ直近 30 日）
+        return (await callFunction<{ rows: { label: string; value: number }[] }>("analytics", { action: "breakdown", kind, from: fromISO, to: toISO })).rows;
       } catch (e) {
         if (e instanceof SupabaseError && e.status === 503) return [];
         throw e;
