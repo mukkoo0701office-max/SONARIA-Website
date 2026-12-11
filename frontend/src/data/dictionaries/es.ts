@@ -1333,6 +1333,15 @@ export const es: Dictionary = {
     line: "Enviar con LINE",
     facebook: "Compartir en Facebook",
   },
+  standaloneNav: {
+    label: "Navegación de la página",
+    back: "Volver",
+    home: "Ir a la página de inicio",
+    address: "Dirección o búsqueda de partituras",
+    placeholder: "Buscar partituras o escribir una URL",
+    share: "Compartir o abrir en el navegador",
+    copied: "Enlace copiado",
+  },
   shareList: {
     add: "Añadir a la lista",
     added: "Añadido",

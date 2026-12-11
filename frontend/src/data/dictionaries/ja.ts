@@ -1370,6 +1370,15 @@ export const ja: Dictionary = {
     line: "LINE で送る",
     facebook: "Facebook でシェア",
   },
+  standaloneNav: {
+    label: "ページの移動",
+    back: "前のページへ戻る",
+    home: "トップページへ",
+    address: "アドレス・楽譜の検索",
+    placeholder: "楽譜を検索、または URL を入力",
+    share: "共有・ブラウザで開く",
+    copied: "リンクをコピーしました",
+  },
   shareList: {
     add: "リストに追加",
     added: "追加済み",

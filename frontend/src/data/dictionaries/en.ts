@@ -1338,6 +1338,15 @@ export const en: Dictionary = {
     line: "Send with LINE",
     facebook: "Share on Facebook",
   },
+  standaloneNav: {
+    label: "Page navigation",
+    back: "Go back",
+    home: "Go to the home page",
+    address: "Address or score search",
+    placeholder: "Search scores or enter a URL",
+    share: "Share or open in browser",
+    copied: "Link copied",
+  },
   shareList: {
     add: "Add to list",
     added: "Added",
