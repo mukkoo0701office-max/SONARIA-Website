@@ -96,6 +96,14 @@ jobs:
               echo "<img src=\"${base}/${f}\" width=\"300\">"
               echo
             done
+            # ホーム画面から開いたときの下の操作バー（撮影用の表示。広がった状態と縮んだ状態）
+            for f in standalone-390-expanded.png standalone-390-collapsed.png; do
+              [ -f "$f" ] || continue
+              echo "**${f%.png}**"
+              echo
+              echo "<img src=\"${base}/${f}\" width=\"300\">"
+              echo
+            done
             echo "すべての写真（PC 幅を含む）：https://github.com/${GITHUB_REPOSITORY}/tree/${SHOTS_SHA}"
           } > /tmp/comment.md
           id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)

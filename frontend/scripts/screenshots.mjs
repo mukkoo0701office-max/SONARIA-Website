@@ -989,6 +989,62 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホーム画面から開いたときの下の操作バー（StandaloneNavBar）。通常の撮影では出ないので、
+// 確認用ビルドだけで効く ?standalone-preview=1 を付けて、広がった状態と縮んだ状態を撮る（2026-12-11）
+{
+  await section("standalone-nav", async () => {
+    // 付けないときは出ない（通常のブラウザでは表示しない）
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      check("standalone: bar is hidden in a normal browser", (await page.locator('nav[aria-label="ページの移動"]').count()) === 0);
+      await context.close();
+    }
+    const sizes = {
+      "320": { width: 320, height: 640 },
+      "390": { width: 390, height: 844 },
+      "ipad-portrait": { width: 820, height: 1180 },
+      "ipad-landscape": { width: 1180, height: 820 },
+    };
+    for (const [name, viewport] of Object.entries(sizes)) {
+      const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true, reducedMotion: "no-preference", locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`${base}/ja/?standalone-preview=1`, { waitUntil: "networkidle" });
+      const nav = page.locator('nav[aria-label="ページの移動"]');
+      await nav.waitFor();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`standalone ${name}: no horizontal overflow`, overflow <= 0, String(overflow));
+      // 広い画面でも端まで伸ばさない（中央に 600px まで）
+      const bar = await page.locator("#standalone-address").evaluate((el) => {
+        const row = el.closest("form").parentElement.parentElement.getBoundingClientRect();
+        return { width: Math.round(row.width), center: Math.round(row.left + row.width / 2), mid: Math.round(window.innerWidth / 2) };
+      });
+      check(`standalone ${name}: bar is capped and centered`, bar.width <= 600 && Math.abs(bar.center - bar.mid) <= 2, JSON.stringify(bar));
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${outDir}/standalone-${name}-expanded.png` });
+      // 下へスクロールすると、住所だけの小さな丸に縮む
+      for (const y of [40, 160, 420]) {
+        await page.evaluate((v) => window.scrollTo(0, v), y);
+        await page.waitForTimeout(120);
+      }
+      await page.waitForTimeout(500);
+      const pill = page.getByRole("button", { name: "アドレスバーを表示" });
+      check(`standalone ${name}: collapses on scroll down`, await pill.isVisible());
+      await page.screenshot({ path: `${outDir}/standalone-${name}-collapsed.png` });
+      // 上へ戻すと広がる
+      await page.evaluate(() => window.scrollTo(0, window.scrollY - 120));
+      await page.waitForTimeout(500);
+      check(`standalone ${name}: expands on scroll up`, await page.locator("#standalone-address").isVisible());
+      check(`standalone ${name}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+      await context.close();
+    }
+  });
+}
+
 await browser.close();
 writeFileSync(`${outDir}/checks.txt`, log.join("\n") + "\n");
 console.log(log.join("\n"));

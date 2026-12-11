@@ -1,7 +1,7 @@
 // ホーム画面から開いたときの操作バー（戻る・アドレスバー）の判定
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compactAddress, isLocaleHome, nextHistoryStack, nextScrollState, parseAddressInput, readHistoryStack, HISTORY_LIMIT, COLLAPSE_THRESHOLD } from "../src/lib/standaloneNav.ts";
+import { compactAddress, isBackForwardLoad, isLocaleHome, isStandalonePreview, nextHistoryStack, nextScrollState, parseAddressInput, readHistoryStack, HISTORY_LIMIT, COLLAPSE_THRESHOLD } from "../src/lib/standaloneNav.ts";
 
 const ctx = { origin: "https://straura.jp", basePath: "", locale: "ja", scoresPath: "/scores/" };
 const preview = { origin: "https://example.github.io", basePath: "/SONARIA-Website", locale: "en", scoresPath: "/scores/" };
@@ -99,4 +99,25 @@ test("スクロール: 先頭・最後・入力中は広げる", () => {
   assert.equal(nextScrollState(collapsed, 320, { atBottom: true, locked: false }).collapsed, false);
   assert.equal(nextScrollState(collapsed, 400, { atBottom: false, locked: true }).collapsed, false);
   assert.equal(nextScrollState(collapsed, -20, { atBottom: false, locked: false }).collapsed, false);
+});
+
+test("履歴: アドレスバーで読み直して移動したあと、戻るで読み直したページは戻る操作として数える", () => {
+  // /ja/ → （アドレスバーで location.assign）/ja/scores/ → history.back() で /ja/ を読み直し
+  let s = nextHistoryStack([], "/ja/", false);
+  s = nextHistoryStack(s, "/ja/scores/", isBackForwardLoad("navigate"));
+  assert.deepEqual(s, ["/ja/", "/ja/scores/"]);
+  s = nextHistoryStack(s, "/ja/", isBackForwardLoad("back_forward"));
+  assert.deepEqual(s, ["/ja/"]); // 戻れる履歴は無い（「戻る」は出さない）
+  // 読み込み直し（reload）は変えない
+  assert.deepEqual(nextHistoryStack(["/ja/", "/ja/scores/"], "/ja/scores/", isBackForwardLoad("reload")), ["/ja/", "/ja/scores/"]);
+  // 進むで読み直したときは積む
+  assert.deepEqual(nextHistoryStack(["/ja/"], "/ja/scores/", isBackForwardLoad("back_forward")), ["/ja/", "/ja/scores/"]);
+  assert.equal(isBackForwardLoad(undefined), false);
+});
+
+test("撮影用の単独表示は確認用ビルドで ?standalone-preview=1 のときだけ", () => {
+  assert.equal(isStandalonePreview(true, "?standalone-preview=1"), true);
+  assert.equal(isStandalonePreview(true, "?q=bach&standalone-preview=1"), true);
+  assert.equal(isStandalonePreview(true, "?standalone-preview=0"), false);
+  assert.equal(isStandalonePreview(false, "?standalone-preview=1"), false); // 本番ビルドでは効かない
 });

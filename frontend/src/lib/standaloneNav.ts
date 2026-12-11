@@ -154,3 +154,21 @@ export function nextScrollState(s: ScrollTrack, y: number, opts: { atBottom: boo
   }
   return { lastY: y, acc, collapsed };
 }
+
+/**
+ * 読み込みが「戻る／進む」によるものか（performance の navigation の type）。
+ * アドレスバーはページを読み直して移動するため、そこから history.back() で戻ると、新しいページでは popstate が起きない。
+ * その読み込みを戻る操作として数えないと、履歴が [/ja/, /ja/scores/, /ja/] と増え、押しても動かない「戻る」が出てしまう
+ */
+export function isBackForwardLoad(navigationType: string | undefined): boolean {
+  return navigationType === "back_forward";
+}
+
+/**
+ * 撮影用に、通常のブラウザでも単独表示のバーを出すか。
+ * 確認用ビルド（NEXT_PUBLIC_PREVIEW=1）で ?standalone-preview=1 が付いているときだけ。本番ビルドでは常に false
+ */
+export function isStandalonePreview(previewBuild: boolean, search: string): boolean {
+  if (!previewBuild) return false;
+  return new URLSearchParams(search).get("standalone-preview") === "1";
+}
