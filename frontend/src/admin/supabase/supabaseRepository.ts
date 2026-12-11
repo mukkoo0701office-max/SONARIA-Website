@@ -451,6 +451,15 @@ export function createSupabaseRepository(): AdminRepository {
         throw e;
       }
     },
+    async trafficTotals(fromISO, toISO) {
+      try {
+        return await callFunction<{ pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] }>("analytics", { action: "totals", from: fromISO, to: toISO });
+      } catch (e) {
+        // 未接続（503）と、関数がまだ古く totals を知らない（400 invalid）ときは null。画面は従来の足し算で出す
+        if (e instanceof SupabaseError && (e.status === 503 || e.status === 400)) return null;
+        throw e;
+      }
+    },
     async analyticsConnected() {
       try {
         return (await callFunction<{ connected: boolean }>("analytics", { action: "status" })).connected;

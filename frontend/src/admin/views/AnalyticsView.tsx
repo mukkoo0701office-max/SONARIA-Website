@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { bucket, comparePeriods, comparisonWindows, dailyRows, lastDays, pageviewsByLocale, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
+import { bucket, comparePeriods, comparisonWindows, dailyRows, exactDailyVisitors, lastDays, pageviewsByLocale, periodTotals, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
 import { LineChart, RankBars } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary } from "../theme";
@@ -39,17 +39,18 @@ export default function AnalyticsView() {
       const to = days[days.length - 1];
       // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）。
       // 比較の窓は今日・昨日を外すぶん 2 日前へずれるので、合計の期間より前を比較の「その前」の初日から取る
-      const [connected, metrics, prevMetrics, referrers, devices, countries, downloads, forms] = await Promise.all([
+      const [connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms] = await Promise.all([
         r.analyticsConnected(),
         r.listAnalytics(from, to),
         r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]),
+        r.trafficTotals(from, to),
         r.trafficBreakdown("referrer", from, to),
         r.trafficBreakdown("device", from, to),
         r.trafficBreakdown("country", from, to),
         r.scoreDownloads(),
         r.formFunnel(),
       ]);
-      return { connected, metrics, prevMetrics, referrers, devices, countries, downloads, forms };
+      return { connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms };
     },
     [range],
   );
@@ -61,7 +62,12 @@ export default function AnalyticsView() {
   const hasData = metrics.length > 0 || prevMetrics.length > 0;
 
   // 期間の合計と推移はサイト全体（カテゴリの絞り込みはページ別の表だけに効く）
-  const traffic = trafficByDay(metrics, days);
+  // PV は日付×ページの和で日別の表と一致する。訪問者はページごとに重ねて数えないよう、GA4 の日ごとの実数で置き換える
+  const byDay = trafficByDay(metrics, days);
+  const totals = d?.totals ?? null;
+  const traffic = { pv: byDay.pv, visitors: exactDailyVisitors(days, byDay.visitors, totals?.daily ?? null) };
+  // 上部の大きな数字は表示中の期間（今日・昨日を含む）の合計。前の期間との比較だけ、集計の済んだ日の窓で行う
+  const period = periodTotals(traffic, totals);
   const allMetrics = [...metrics, ...prevMetrics];
   const cmpCur = trafficByDay(allMetrics, cmpWin.current);
   const cmpPrev = trafficByDay(allMetrics, cmpWin.previous);
@@ -139,16 +145,16 @@ export default function AnalyticsView() {
                     <span className="ml-2 font-normal text-muted">{t.analytics.pvHint}</span>
                   </dt>
                   <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(pvCmp.current)}</p>
+                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.pv)}</p>
                     {changeLine(pvCmp)}
                   </dd>
                 </div>
                 <div className="min-w-0 rounded-control border border-line bg-paper p-4">
                   <dt className="text-[13px] font-semibold">{t.analytics.visitors}</dt>
                   <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(visCmp.current)}</p>
+                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.visitors)}</p>
                     {changeLine(visCmp)}
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted">{t.analytics.visitorsHint}</p>
+                    <p className="mt-2 text-[11px] leading-relaxed text-muted">{period.exact ? t.analytics.visitorsExactHint : t.analytics.visitorsHint}</p>
                   </dd>
                 </div>
               </dl>
