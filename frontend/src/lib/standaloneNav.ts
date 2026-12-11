@@ -124,3 +124,51 @@ function safeUrl(input: string, base?: string): URL | null {
     return null;
   }
 }
+
+// スクロールでバーを小さくする判定（iOS 26 の Safari と同じく、下へ送ると住所だけの小さな丸に縮み、上へ戻すと広がる）
+export const COLLAPSE_THRESHOLD = 12; // 同じ向きにこれだけ動いたら切り替える（指の小さな揺れでは変えない）
+
+export type ScrollTrack = { lastY: number; acc: number; collapsed: boolean };
+
+/**
+ * スクロール位置から、バーを縮めるかを決める。
+ * - 下へ COLLAPSE_THRESHOLD を超えて動いたら縮める。上へ超えて動いたら広げる
+ * - 向きが変わったら、動いた量を数え直す
+ * - ページの先頭（iOS の引っぱりで負になる場合を含む）と最後では広げる
+ * - locked（入力中・バーにフォーカスがある）のときは縮めない
+ */
+export function nextScrollState(s: ScrollTrack, y: number, opts: { atBottom: boolean; locked: boolean }): ScrollTrack {
+  const delta = y - s.lastY;
+  const base = delta !== 0 && s.acc !== 0 && Math.sign(delta) !== Math.sign(s.acc) ? 0 : s.acc;
+  let acc = base + delta;
+  let collapsed = s.collapsed;
+  if (opts.locked || opts.atBottom || y <= 0) {
+    collapsed = false;
+    acc = 0;
+  } else if (acc > COLLAPSE_THRESHOLD) {
+    collapsed = true;
+    acc = 0;
+  } else if (acc < -COLLAPSE_THRESHOLD) {
+    collapsed = false;
+    acc = 0;
+  }
+  return { lastY: y, acc, collapsed };
+}
+
+/**
+ * 読み込みが「戻る／進む」によるものか（performance の navigation の type）。
+ * アドレスバーはページを読み直して移動するため、そこから history.back() で戻ると、新しいページでは popstate が起きない。
+ * その読み込みを戻る操作として数えないと、履歴が [/ja/, /ja/scores/, /ja/] と増え、押しても動かない「戻る」が出てしまう
+ */
+export function isBackForwardLoad(navigationType: string | undefined): boolean {
+  return navigationType === "back_forward";
+}
+
+/**
+ * 撮影用に、通常のブラウザでも単独表示のバーを出すか。
+ * 確認用ビルド（NEXT_PUBLIC_PREVIEW=1）で ?standalone-preview=1 が付いているときだけ。本番ビルドでは常に false
+ */
+export function isStandalonePreview(previewBuild: boolean, search: string): boolean {
+  if (!previewBuild) return false;
+  return new URLSearchParams(search).get("standalone-preview") === "1";
+}

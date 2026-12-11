@@ -1341,6 +1341,7 @@ export const it: Dictionary = {
     placeholder: "Cerca spartiti o inserisci un URL",
     share: "Condividi o apri nel browser",
     copied: "Link copiato",
+    expand: "Mostra la barra degli indirizzi",
   },
   shareList: {
     add: "Aggiungi alla lista",
