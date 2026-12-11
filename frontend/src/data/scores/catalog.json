@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-11T04:36:16+00:00",
+ "generatedAt": "2026-12-11T16:24:11+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -42378,6 +42378,609 @@
        "originalSha256": "b621d6eb006945fceaa39853eba14ca264c98cd0934367c07afa8b5d05b10e04",
        "pages": 11,
        "bytes": 757506
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "franck-violin-sonata",
+   "composerId": "franck",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ イ長調",
+    "en": "Violin Sonata in A major"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "FWV 8"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1886",
+   "sources": [
+    {
+     "label": "IMSLP: Violin Sonata (Franck, César)",
+     "url": "https://imslp.org/wiki/Violin_Sonata_(Franck,_C%C3%A9sar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-585157",
+     "label": {
+      "ja": "J. Hamelle 版（初版）の総譜（ピアノ）とヴァイオリン・パート",
+      "en": "J. Hamelle first edition: score (piano) and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "585157",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/585157",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: J. Hamelle, n.d.[1887]. Plate J. 2634 H.（彫版 Leipzig: C.G. Röder）",
+       "総譜は IMSLP の投稿者が小節番号を書き足したファイル（#587214）",
+       "IMSLP ファイル番号: #587214, #585157",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/franck-violin-sonata/Franck_Violin-Sonata-FWV-8_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Franck_Violin-Sonata-FWV-8_Piano-Piano-score.pdf",
+       "filename": "Franck_Violin-Sonata-FWV-8_Piano-Piano-score.pdf",
+       "preview": {
+        "file": "/scores/franck-violin-sonata/piano-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "5cf347ba0a3aac89cbdc419482d31ff21490cf27c0cf7a2fbcd6d214d86017f3",
+       "originalSha256": "5755295526d17b7458baaa048e14a9b4d35da5c53c0ac3308e7b71154e6b05fd",
+       "pages": 39,
+       "bytes": 4633632,
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/franck-violin-sonata/Franck_Violin-Sonata-FWV-8_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Franck_Violin-Sonata-FWV-8_Violin.pdf",
+       "filename": "Franck_Violin-Sonata-FWV-8_Violin.pdf",
+       "preview": {
+        "file": "/scores/franck-violin-sonata/violin-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "b8f416ae498700c8cbcf4c7f3c9ebbcb81660e0a5d85b018c2db32dd600bb2d7",
+       "originalSha256": "2eb0920d06594dfd8c6e73d7387c4eb4a7b5d62e1f3e1069d8fdb0d60c304173",
+       "pages": 10,
+       "bytes": 1044000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holst-st-pauls-suite",
+   "composerId": "holst",
+   "title": {
+    "ja": "セント・ポール組曲 Op.29-2",
+    "en": "St Paul's Suite, Op. 29 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "29-2"
+    }
+   ],
+   "scoring": "string-orchestra",
+   "players": 5,
+   "instruments": [
+    "bass",
+    "cello",
+    "viola",
+    "violin"
+   ],
+   "genre": "suite",
+   "era": "modern",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "composed": "1912–13",
+   "sources": [
+    {
+     "label": "IMSLP: St. Paul's Suite, Op.29 No.2 (Holst, Gustav)",
+     "url": "https://imslp.org/wiki/St._Paul's_Suite,_Op.29_No.2_(Holst,_Gustav)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-241900",
+     "label": {
+      "ja": "Goodwin & Tabb 版（1922）の総譜とパート譜（G. Schirmer の再版）",
+      "en": "Goodwin & Tabb (1922) score and parts (G. Schirmer reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "241900",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/241900",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Goodwin & Tabb, 1922. 再版 New York: G. Schirmer, n.d. Plate 42901",
+       "総譜はページの枠（MediaBox）を表示範囲（CropBox）に合わせて修正",
+       "傾いたページを補正: #241900（2 ページ）・#247532（9 ページ）・#247533（6 ページ）・#247536（3 ページ）",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #241900, #247532, #247533, #247534, #247535, #247536",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "score",
+       "part": "score",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Score.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Score.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/score-p1.jpg",
+        "width": 392,
+        "height": 600
+       },
+       "sha256": "c04c107d23954a48a67b2be1908edb3ee3b0ffdb5f855cafd5f943f675e1bbdf",
+       "originalSha256": "55d64108cd262de4ac185d997ca82414852cd46d26b5f74e67393dd27c8018d9",
+       "pages": 23,
+       "bytes": 2156838
+      },
+      {
+       "id": "violin1",
+       "part": "violin1",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Violin1.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Violin1.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Violin1.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/violin1-p1.jpg",
+        "width": 600,
+        "height": 775
+       },
+       "sha256": "0f5f4af16bf46843bada331bf6ea6ef005e46af8f4dbe46f581663a7558ed8d1",
+       "originalSha256": "7c3c1e072e45b07a46227c8ebaab6e8eec341d3a3ebcf5266b709de4540fde22",
+       "pages": 10,
+       "bytes": 8475473
+      },
+      {
+       "id": "violin2",
+       "part": "violin2",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Violin2.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Violin2.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Violin2.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/violin2-p1.jpg",
+        "width": 600,
+        "height": 775
+       },
+       "sha256": "c31bbbc47900f6599aac276022417851ce3bb47c6b7d51c2e3d0a8c3b0e3112b",
+       "originalSha256": "3e4b71d5e221d670ec1308f04a39268ded644dbd2b009815619d5aafa1fca658",
+       "pages": 10,
+       "bytes": 7387883
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Viola.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Viola.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/viola-p1.jpg",
+        "width": 600,
+        "height": 764
+       },
+       "sha256": "a53952a189affa72f7a50575a1deb0388af3e72146d8b1a76565c02f4e5fbae4",
+       "originalSha256": "421174441d64d7f6965c19696bd640f890b8081f267f7fddd1950b36e38c8e7f",
+       "pages": 9,
+       "bytes": 1167352
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Cello.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Cello.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/cello-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "57e4b9cc9f94ab7f38a73bafa622c12b5cdf7b0d994ab8cc2e6bce52a7674a98",
+       "originalSha256": "6e8556e88170cedf2b1653ee2ba85a7022cecfb7fc8dcdb00e112bf016704cda",
+       "pages": 9,
+       "bytes": 1054516
+      },
+      {
+       "id": "bass",
+       "part": "bass",
+       "file": "/scores/holst-st-pauls-suite/Holst_St-Pauls-Suite-No2-Op29-2_Bass.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Holst_St-Pauls-Suite-No2-Op29-2_Bass.pdf",
+       "filename": "Holst_St-Pauls-Suite-No2-Op29-2_Bass.pdf",
+       "preview": {
+        "file": "/scores/holst-st-pauls-suite/bass-p1.jpg",
+        "width": 600,
+        "height": 775
+       },
+       "sha256": "7d8b515e82a6990efa86a034947a634bde10bab37aa0d6bcb48cecc89cc47bc9",
+       "originalSha256": "e8b0c0d0f72d596888e2ef539de6729c3ef01372bba451dc2fc8e5b2c8b1529e",
+       "pages": 6,
+       "bytes": 3568802
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rieding-violin-concerto-op35",
+   "composerId": "rieding",
+   "title": {
+    "ja": "ヴァイオリン協奏曲 ロ短調 Op.35",
+    "en": "Violin Concerto in B minor, Op. 35"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "35"
+    }
+   ],
+   "scoring": "solo-orchestra",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "concerto",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Violin Concerto No.2, Op.35 (Rieding, Oskar)",
+     "url": "https://imslp.org/wiki/Violin_Concerto_No.2,_Op.35_(Rieding,_Oskar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-800017",
+     "label": {
+      "ja": "Bosworth 版（1909）のピアノ伴奏譜とヴァイオリン・パート",
+      "en": "Bosworth (1909) piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "800017",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/800017",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Bosworth & Co., 1909. Plate B. & Co. 13331",
+       "ピアノ伴奏譜（#800017）の表紙は後年のチェロ用の再版のもの（楽譜本体は 1909 年の版で、ヴァイオリン・ヴィオラ・チェロ共通）",
+       "IMSLP ファイル番号: #800017, #919873",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/rieding-violin-concerto-op35/Rieding_Violin-Concerto-Op35_Piano-Piano-accompaniment-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Rieding_Violin-Concerto-Op35_Piano-Piano-accompaniment-score.pdf",
+       "filename": "Rieding_Violin-Concerto-Op35_Piano-Piano-accompaniment-score.pdf",
+       "preview": {
+        "file": "/scores/rieding-violin-concerto-op35/piano-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "a77c7a287a09c861b489c27b1a0e474e01d29d01b1e74d28807904a986a0066d",
+       "originalSha256": "9be4537e7f8537c278a4f4e4176f879dc766ea1fcdaf43a349c6398c1aea1b95",
+       "pages": 15,
+       "bytes": 1823157,
+       "label": {
+        "ja": "ピアノ伴奏（総譜）",
+        "en": "Piano accompaniment (score)"
+       }
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "file": "/scores/rieding-violin-concerto-op35/Rieding_Violin-Concerto-Op35_Violin.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Rieding_Violin-Concerto-Op35_Violin.pdf",
+       "filename": "Rieding_Violin-Concerto-Op35_Violin.pdf",
+       "preview": {
+        "file": "/scores/rieding-violin-concerto-op35/violin-p1.jpg",
+        "width": 600,
+        "height": 772
+       },
+       "sha256": "8afb16e8e088e033c1b4ba2fdb5141d933849f518f8f3bd6bbe95a2e4c9f1938",
+       "originalSha256": "ad06741e4e5eaa4d24f5b5cd94699186848910795914aa7b6a58953ebd406576",
+       "pages": 6,
+       "bytes": 450293
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-piano-sonata-8",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "ピアノ・ソナタ第8番 ハ短調「悲愴」Op.13",
+    "en": "Piano Sonata No. 8 in C minor \"Pathétique\", Op. 13"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "13"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.8, Op.13 (Beethoven, Ludwig van)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.8,_Op.13_(Beethoven,_Ludwig_van)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-994456",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集版（E.F. Kalmus の再版）",
+      "en": "Breitkopf & Härtel complete edition (E.F. Kalmus reprint)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "994456",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/994456",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Ludwig van Beethovens Werke, Serie 16, No.131. Leipzig: Breitkopf und Härtel, n.d.[1862]. Plate B.131. 再版 New York: E.F. Kalmus, n.d.[1933–70]",
+       "IMSLP ファイル番号: #994456",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-piano-sonata-8/Beethoven_Piano-Sonata-No8-Op13_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Piano-Sonata-No8-Op13_Piano.pdf",
+       "filename": "Beethoven_Piano-Sonata-No8-Op13_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-piano-sonata-8/piano-p1.jpg",
+        "width": 600,
+        "height": 801
+       },
+       "sha256": "013be6b09763a4fec286e11d7f24b6fd54c73dd281fdf545ea4da65f1ff3ae9d",
+       "originalSha256": "4a0dcddcba8015d84782f577ef1063cb68db694049f125930ac26a0afe41fc22",
+       "pages": 16,
+       "bytes": 1350723
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-piano-sonata-k545",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ピアノ・ソナタ ハ長調 K.545",
+    "en": "Piano Sonata in C major, K. 545"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "545"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1788",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.16 in C major, K.545 (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.16_in_C_major,_K.545_(Mozart,_Wolfgang_Amadeus)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56442",
+     "label": {
+      "ja": "Breitkopf & Härtel 旧全集版",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56442",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56442",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Mozarts Werke, Serie XX. Leipzig: Breitkopf & Härtel, 1878. Plate W.A.M. 545",
+       "IMSLP ファイル番号: #56442",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-piano-sonata-k545/Mozart_Piano-Sonata-K545_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Piano-Sonata-K545_Piano.pdf",
+       "filename": "Mozart_Piano-Sonata-K545_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-piano-sonata-k545/piano-p1.jpg",
+        "width": 600,
+        "height": 747
+       },
+       "sha256": "cfcce430d480d1d3ecdad551d42cbdffc49311bf5cd474bea1218c41ab82142f",
+       "originalSha256": "0954bc9547ce98589c9dab56e88e37483a829a0283d25ffcb43105d62ff7cc22",
+       "pages": 8,
+       "bytes": 1294698
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-cello-sonata-2",
+   "composerId": "brahms",
+   "title": {
+    "ja": "チェロ・ソナタ第2番 ヘ長調 Op.99",
+    "en": "Cello Sonata No. 2 in F major, Op. 99"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "99"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Cello Sonata No.2, Op.99 (Brahms, Johannes)",
+     "url": "https://imslp.org/wiki/Cello_Sonata_No.2,_Op.99_(Brahms,_Johannes)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-17530",
+     "label": {
+      "ja": "N. Simrock 版（1887）の総譜（ピアノ）とチェロ・パート",
+      "en": "N. Simrock (1887) score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "17530",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/17530",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Berlin: N. Simrock, 1887. Plate 8750（再版 Vienna: Universal Edition, No. 2179）",
+       "総譜（#17530）の出版情報は IMSLP の同じ欄の記載による（ファイル単独の記載は無い）",
+       "チェロ・パート（#18362）はカラーのスキャンを白黒にし、傾いた 2 ページを補正",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #17530, #18362",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/brahms-cello-sonata-2/Brahms_Cello-Sonata-No2-Op99_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Cello-Sonata-No2-Op99_Piano-Piano-score.pdf",
+       "filename": "Brahms_Cello-Sonata-No2-Op99_Piano-Piano-score.pdf",
+       "preview": {
+        "file": "/scores/brahms-cello-sonata-2/piano-p1.jpg",
+        "width": 600,
+        "height": 826
+       },
+       "sha256": "14b1c0a9a8849b35848f6524f96720227b1dc9a1913c05e10e11356b8a2948d4",
+       "originalSha256": "6d3e43900bbff33beca7a30cfa3659aa6e8ca3ed36a3f66feb14362398e0a5e5",
+       "pages": 28,
+       "bytes": 2171062,
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-cello-sonata-2/Brahms_Cello-Sonata-No2-Op99_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Cello-Sonata-No2-Op99_Cello.pdf",
+       "filename": "Brahms_Cello-Sonata-No2-Op99_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-cello-sonata-2/cello-p1.jpg",
+        "width": 600,
+        "height": 726
+       },
+       "sha256": "e8b64dcc19ab046eea1830b777dd4d20ed4075a260d95a9c9610875c330fd4e8",
+       "originalSha256": "1e9c43edeff8705de759f920da9692f25e732ceddc3b0b1c959b0ae0acff2645",
+       "pages": 8,
+       "bytes": 3455773
       }
      ]
     }
