@@ -133,6 +133,19 @@ Deno.serve(async (req) => {
       });
       return json(200, { rows: rows.map((r) => ({ date: ymd(r.dimensionValues[0].value), path: r.dimensionValues[1].value, pageviews: Number(r.metricValues[0].value), visitors: Number(r.metricValues[1].value) })) }, origin);
     }
+    if (b.action === "totals") {
+      // 期間の実数（日付・ページに分けない）と日ごとの実数（日付だけで分ける）。訪問者（totalUsers）を重ねて数えないため
+      const [all, byDay] = await Promise.all([
+        runReport(sa, { dateRanges, metrics: [{ name: "screenPageViews" }, { name: "totalUsers" }] }),
+        runReport(sa, { dateRanges, dimensions: [{ name: "date" }], metrics: [{ name: "screenPageViews" }, { name: "totalUsers" }], limit: 400 }),
+      ]);
+      const first = all[0];
+      return json(200, {
+        pageviews: first ? Number(first.metricValues[0].value) : 0,
+        visitors: first ? Number(first.metricValues[1].value) : 0,
+        daily: byDay.map((r) => ({ date: ymd(r.dimensionValues[0].value), pageviews: Number(r.metricValues[0].value), visitors: Number(r.metricValues[1].value) })),
+      }, origin);
+    }
     if (b.action === "breakdown") {
       const dim = b.kind === "device" ? "deviceCategory" : b.kind === "country" ? "country" : "sessionSource";
       const rows = await runReport(sa, {

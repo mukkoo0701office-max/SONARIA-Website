@@ -451,6 +451,16 @@ export function createSupabaseRepository(): AdminRepository {
         throw e;
       }
     },
+    async trafficTotals(fromISO, toISO) {
+      try {
+        return await callFunction<{ pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] }>("analytics", { action: "totals", from: fromISO, to: toISO });
+      } catch (e) {
+        // 未接続（503）・関数がまだ古い（400 invalid）・GA4 のエラーなど、どの失敗でも null にする。
+        // 補助の数字なので、ここで失敗してもアクセスの画面全体は止めず、従来の足し算で出す
+        void e;
+        return null;
+      }
+    },
     async analyticsConnected() {
       try {
         return (await callFunction<{ connected: boolean }>("analytics", { action: "status" })).connected;

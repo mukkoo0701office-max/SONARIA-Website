@@ -115,3 +115,36 @@ test("アクセス: 比較は今日・昨日を外した直近 n 日と、その
   assert.deepEqual(j.previous, ["2025-12-26", "2025-12-27", "2025-12-28"]);
   assert.equal(comparisonWindows(new Date(2026, 11, 11), 30, 0).current.at(-1), "2026-12-11");
 });
+
+test("期間の合計：今日・昨日を含む表示中の期間の PV を足し、日別の表と一致する（claude-hub #74）", async () => {
+  const { lastDays, trafficByDay, periodTotals, dailyRows } = await import("../src/admin/aggregate.ts");
+  const days = lastDays(new Date(2026, 11, 11), 7);
+  const m = (date, pageviews, visitors) => ({ date, path: "/ja/", pageviews, visitors, locale: "ja", category: "home", source: "analytics_api" });
+  const traffic = trafficByDay([m("2026-12-09", 32, 18), m("2026-12-10", 368, 106), m("2026-12-11", 284, 111)], days);
+  const p = periodTotals(traffic, null);
+  assert.equal(p.pv, 684);
+  assert.equal(p.pv, dailyRows(days, traffic.pv, traffic.visitors).reduce((a, r) => a + r.pv, 0));
+  // 実数が無いときは日別の和（重ねて数える）で、exact=false
+  assert.equal(p.visitors, 235);
+  assert.equal(p.exact, false);
+  // GA4 の期間の実数があれば訪問者はそれを使う（日別の和にはしない）
+  const e = periodTotals(traffic, { pageviews: 684, visitors: 190 });
+  assert.equal(e.visitors, 190);
+  assert.equal(e.exact, true);
+  assert.equal(e.pv, 684);
+});
+
+test("期間の合計：データが無い期間は 0 で、exact は実数の有無で決まる", async () => {
+  const { lastDays, trafficByDay, periodTotals } = await import("../src/admin/aggregate.ts");
+  const days = lastDays(new Date(2026, 11, 11), 30);
+  const t = trafficByDay([], days);
+  assert.deepEqual(periodTotals(t, null), { pv: 0, visitors: 0, exact: false });
+  assert.deepEqual(periodTotals(t, { pageviews: 0, visitors: 0 }), { pv: 0, visitors: 0, exact: true });
+});
+
+test("日ごとの訪問者は GA4 の日別の実数で置き換え、無い日は元の値", async () => {
+  const { exactDailyVisitors } = await import("../src/admin/aggregate.ts");
+  const days = ["2026-12-09", "2026-12-10", "2026-12-11"];
+  assert.deepEqual(exactDailyVisitors(days, [18, 106, 111], [{ date: "2026-12-10", visitors: 90 }]), [18, 90, 111]);
+  assert.deepEqual(exactDailyVisitors(days, [18, 106, 111], null), [18, 106, 111]);
+});

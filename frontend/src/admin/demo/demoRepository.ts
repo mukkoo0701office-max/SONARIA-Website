@@ -390,6 +390,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
 
     listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
     analyticsConnected: () => wait(false),
+    // デモは実数を持たないので null（従来の足し算で表示する経路を見せる）
+    trafficTotals: () => wait(null),
     trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),

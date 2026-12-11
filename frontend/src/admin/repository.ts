@@ -42,6 +42,8 @@ export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "c
 
 import type { LessonRepo } from "./lessons/types";
 
+export type TrafficTotals = { pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] };
+
 export interface AdminRepository {
   /** レッスン予約・生徒管理 */
   lessons: LessonRepo;
@@ -138,6 +140,11 @@ export interface AdminRepository {
   listAnalytics(fromISO: string, toISO: string): Promise<AnalyticsMetric[]>;
   /** 流入元・デバイス・国の上位 10 件（訪問者）。期間を渡さなければ直近 30 日（supabase/functions/analytics の既定） */
   trafficBreakdown(kind: "referrer" | "device" | "country", fromISO?: string, toISO?: string): Promise<TrafficBreakdown>;
+  /**
+   * 期間の実数（GA4 で日付・ページに分けずに数えた PV と訪問者）と、日ごとの実数（日付だけで分けた値）。
+   * 訪問者はページや日をまたいで重ねて数えない。関数が古く対応していなければ null（画面は従来の足し算で出し、そう書く）
+   */
+  trafficTotals(fromISO: string, toISO: string): Promise<TrafficTotals | null>;
   /** アクセス解析（GA4）がつながっているか。つながっていなければ画面に「未接続」と出す */
   analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;

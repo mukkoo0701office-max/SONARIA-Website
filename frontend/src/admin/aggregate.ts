@@ -174,3 +174,24 @@ export function comparisonWindows(today: Date, n: number, lag = 2): { current: s
   const current = lastDays(new Date(today.getFullYear(), today.getMonth(), today.getDate() - lag), n);
   return { current, previous: previousDays(current) };
 }
+
+/**
+ * 期間の合計（画面上部の大きな数字）。PV は表示中の期間（今日・昨日を含む）の日別の和で、日別の表・グラフと必ず一致させる。
+ * 訪問者は GA4 で期間をまとめて数えた実数（totals）があればそれを使い、無ければ日別の和を出して exact=false にする
+ * （日別の和は同じ人を重ねて数えるため、期間の実人数ではない）。2026-12-11 claude-hub #74
+ */
+export function periodTotals(
+  traffic: { pv: readonly number[]; visitors: readonly number[] },
+  totals: { pageviews: number; visitors: number } | null,
+): { pv: number; visitors: number; exact: boolean } {
+  const pv = traffic.pv.reduce((a, b) => a + b, 0);
+  if (totals) return { pv, visitors: totals.visitors, exact: true };
+  return { pv, visitors: traffic.visitors.reduce((a, b) => a + b, 0), exact: false };
+}
+
+/** 日ごとの訪問者を、GA4 で日付だけに分けた実数で置き換える（ページごとの重ねた数えを外す）。実数の無い日は元の値 */
+export function exactDailyVisitors(days: readonly string[], fallback: readonly number[], daily: readonly { date: string; visitors: number }[] | null): number[] {
+  if (!daily) return [...fallback];
+  const m = new Map(daily.map((d) => [d.date, d.visitors]));
+  return days.map((d, i) => m.get(d) ?? fallback[i] ?? 0);
+}
