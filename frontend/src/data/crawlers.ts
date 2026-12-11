@@ -3,14 +3,15 @@
 // - aiAnswer  … AI 検索・AI による回答の参照（利用者の質問に答えるためにページを読む）
 // - aiTraining … 生成 AI のモデル学習用の収集
 //
-// [要決定] aiTraining の方針は運営者が決める。学習に使われると取り消せないため、決まるまでは不許可にしている。
+// 2026-12-11 運営者の決定：構築中は aiTraining も許可する（Cloudflare の AI クローラー設定とそろえる）。
+// 学習に使われると取り消せないため、講師の掲載が増える前と正式公開の判断のときに見直す。管理画面など privatePaths は引き続き見せない。
 // robots.txt は守るクローラーにだけ効くお願いであり、掲載・参照・不使用を保証するものではない。
 
 export type CrawlPolicy = "allow" | "disallow";
 
 export const crawlPolicy: { aiAnswer: CrawlPolicy; aiTraining: CrawlPolicy } = {
   aiAnswer: "allow",
-  aiTraining: "disallow",
+  aiTraining: "allow",
 };
 
 // 各社が公開しているクローラー名（2026 年時点。追加・変更があれば更新する）
