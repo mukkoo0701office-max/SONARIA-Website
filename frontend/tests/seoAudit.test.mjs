@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { looksLikeScorePage, normalizeUrl, parsePage, parseRobots, parseSitemap, summarize, titleKeyword } from "../scripts/lib/seoAudit.mjs";
+import { looksLikeScorePage, normalizeUrl, parsePage, parseRobots, parseSitemap, robotsAllowed, summarize, titleKeyword } from "../scripts/lib/seoAudit.mjs";
 
 const html = `<!doctype html><html lang="ja"><head>
 <title>ベートーヴェン｜スプリング &amp; 楽譜</title>
@@ -50,6 +50,24 @@ test("robots.txt の Crawl-delay と全体ブロックを読む", () => {
   assert.equal(r.disallowAll, false);
   assert.deepEqual(r.sitemaps, ["https://a.jp/sitemap.xml"]);
   assert.equal(parseRobots("User-agent: *\nDisallow: /").disallowAll, true);
+  assert.equal(parseRobots("User-agent: *\nCrawl-delay: abc").crawlDelay, null, "数字でない Crawl-delay は無視する（呼び出し側が既定の 5 秒にする）");
+});
+
+test("Crawl-delay だけのグループを次の User-agent と混ぜない", () => {
+  const r = parseRobots("User-agent: *\nCrawl-delay: 5\n\nUser-agent: AhrefsBot\nDisallow: /");
+  assert.equal(r.groups.length, 2);
+  assert.equal(r.disallowAll, false);
+  assert.equal(r.crawlDelay, 5);
+});
+
+test("robots.txt の判定は RFC 9309（最長一致・Allow 優先・* と $・クエリ）", () => {
+  const { rules } = parseRobots("User-agent: *\nDisallow: /app/\nAllow: /app/download/\nDisallow: /*?\nDisallow: /x$");
+  assert.equal(robotsAllowed(rules, "https://a.jp/app/edit"), false);
+  assert.equal(robotsAllowed(rules, "https://a.jp/app/download/f.pdf"), true);
+  assert.equal(robotsAllowed(rules, "https://a.jp/page?q=1"), false);
+  assert.equal(robotsAllowed(rules, "https://a.jp/x"), false);
+  assert.equal(robotsAllowed(rules, "https://a.jp/xy"), true);
+  assert.equal(robotsAllowed(parseRobots("User-agent: *\nDisallow: /楽譜/").rules, "https://a.jp/%E6%A5%BD%E8%AD%9C/1"), false, "エンコードの違いを吸収する");
 });
 
 test("旧サイトの楽譜ページの見分けと想定キーワード", () => {
@@ -66,4 +84,19 @@ test("重複・孤立・リンク切れを数える", () => {
   assert.deepEqual(s.orphansInSitemap, ["https://a.jp/", "https://a.jp/c/"]);
   assert.deepEqual(s.brokenInternalLinks, [{ from: "https://a.jp/", to: "https://a.jp/404/", status: 404 }]);
   assert.equal(s.missingDescription.length, 3);
+});
+
+test("リダイレクトしたページは重複・canonical に数えず、sitemap の 200 以外に入れる", () => {
+  const data = (url) => ({ title: "T", description: "d", noindex: false, h1: ["h"], canonical: url, hreflang: [], jsonldTypes: [], jsonldErrors: 0, textLength: 1000, internalLinks: [], viewport: true, analytics: [] });
+  const pages = [
+    { url: "https://a.jp/", status: 302, redirected: true, finalStatus: 200, finalUrl: "https://a.jp/ja/", redirectChain: [{ from: "https://a.jp/", status: 302, to: "https://a.jp/ja/" }], data: data("https://a.jp/ja/") },
+    { url: "https://a.jp/ja/", status: 200, finalUrl: "https://a.jp/ja/", redirectChain: [], data: data("https://a.jp/ja/") },
+    { url: "https://a.jp/old/", status: 301, redirected: true, finalStatus: 404, finalUrl: "https://a.jp/gone/", redirectChain: [{}], data: null },
+  ];
+  pages[1].data.internalLinks = ["https://a.jp/old/"];
+  const s = summarize(pages, { sitemapUrls: ["https://a.jp/", "https://a.jp/ja/"] });
+  assert.equal(s.duplicateTitles.length, 0);
+  assert.equal(s.canonicalOther.length, 0);
+  assert.deepEqual(s.sitemapNon200, [{ url: "https://a.jp/", status: 302 }]);
+  assert.equal(s.brokenInternalLinks.length, 1, "リダイレクト先が 404 ならリンク切れ");
 });

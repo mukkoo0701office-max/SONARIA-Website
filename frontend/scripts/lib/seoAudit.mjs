@@ -121,24 +121,87 @@ export function parseSitemap(xml) {
   return { isIndex, locs };
 }
 
-/** robots.txt から Sitemap 行と、すべてのクローラー向けの Disallow を取り出す（監査の参考情報） */
-export function parseRobots(txt) {
+/**
+ * robots.txt を RFC 9309（Google と同じ規則）で読む。tools/score-migration/audit.py の Robots と同じ考え方:
+ * - User-agent 行が続く間だけ同じグループにまとめる（Crawl-delay だけのグループも 1 つのグループ）
+ * - 自分の名前のグループが無ければ * のグループを使う
+ * - 判定は「最も長く一致した規則」。同じ長さなら Allow を優先する。* と末尾の $、クエリ込みのパスに対応
+ */
+export function parseRobots(txt, agent = "straura-seo-audit") {
   const lines = String(txt ?? "").split(/\r?\n/).map((l) => l.replace(/#.*/, "").trim());
-  const sitemaps = lines.filter((l) => /^sitemap:/i.test(l)).map((l) => l.replace(/^sitemap:\s*/i, ""));
+  const sitemaps = [];
   const groups = [];
   let cur = null;
+  let lastWasAgent = false;
   for (const l of lines) {
     const m = /^([a-z-]+)\s*:\s*(.*)$/i.exec(l);
     if (!m) continue;
-    const [, k, v] = m;
-    if (k.toLowerCase() === "user-agent") {
-      if (!cur || cur.rules.length) groups.push((cur = { agents: [], rules: [] }));
+    const k = m[1].toLowerCase();
+    const v = m[2].trim();
+    if (k === "sitemap") {
+      sitemaps.push(v);
+      continue;
+    }
+    if (k === "user-agent") {
+      if (!lastWasAgent || !cur) groups.push((cur = { agents: [], rules: [], crawlDelay: null }));
       cur.agents.push(v.toLowerCase());
-    } else if (cur && /^(dis)?allow$/i.test(k)) cur.rules.push({ type: k.toLowerCase(), path: v });
-    else if (cur && /^crawl-delay$/i.test(k)) cur.crawlDelay = Number(v);
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (!cur) continue;
+    if (k === "allow" || k === "disallow") cur.rules.push({ type: k, path: v });
+    else if (k === "crawl-delay" && Number.isFinite(Number(v))) cur.crawlDelay = Number(v);
   }
-  const star = groups.find((g) => g.agents.includes("*"));
-  return { sitemaps, crawlDelay: star?.crawlDelay ?? null, disallowAll: !!star?.rules.some((r) => r.type === "disallow" && r.path === "/"), groups };
+  const token = agent.toLowerCase();
+  const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && token.includes(a)));
+  const chosen = mine.length ? mine : groups.filter((g) => g.agents.includes("*"));
+  const rules = chosen.flatMap((g) => g.rules);
+  const delays = chosen.map((g) => g.crawlDelay).filter((d) => d != null);
+  return {
+    sitemaps,
+    groups,
+    rules,
+    crawlDelay: delays.length ? Math.max(...delays) : null,
+    disallowAll: !robotsAllowed(rules, "https://x/") && !robotsAllowed(rules, "https://x/a"),
+  };
+}
+
+const enc = (s, safe) => {
+  let d;
+  try {
+    d = decodeURIComponent(s);
+  } catch {
+    d = s;
+  }
+  return [...d].map((c) => (safe.includes(c) || /[A-Za-z0-9\-._~]/.test(c) ? c : encodeURIComponent(c))).join("");
+};
+
+/** 規則が一致すれば規則の長さ、しなければ -1 */
+function ruleMatch(pattern, p) {
+  if (!pattern) return -1;
+  const anchored = pattern.endsWith("$");
+  const body = anchored ? pattern.slice(0, -1) : pattern;
+  const rx = new RegExp("^" + body.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (anchored ? "$" : ""));
+  return rx.test(p) ? pattern.length : -1;
+}
+
+/** robots.txt の規則（parseRobots の rules）でこの URL を取りに行ってよいか */
+export function robotsAllowed(rules, url) {
+  const u = new URL(url);
+  const p = enc(u.pathname, "/%*$") + (u.search ? "?" + enc(u.search.slice(1), "=&%") : "");
+  let bestLen = -1;
+  let bestAllow = true;
+  for (const r of rules) {
+    const n = ruleMatch(enc(r.path, "/%*$?=&"), p);
+    if (n < 0) continue;
+    const allow = r.type === "allow";
+    if (n > bestLen || (n === bestLen && allow)) {
+      bestLen = n;
+      bestAllow = allow;
+    }
+  }
+  return bestAllow;
 }
 
 /** 旧サイトの URL が楽譜ページらしいか（Jimdo のブログ記事 /YYYY/MM/DD/... で、題に「楽譜」を含む） */
@@ -152,8 +215,9 @@ export function titleKeyword(title) {
 }
 
 /** ページの一覧から、サイト全体の問題を数える（重要度は呼び出し側で決める） */
+// リダイレクトしたページ（status が 3xx）は ok に入れない。重複・canonical の判定はリダイレクト先のページで行う
 export function summarize(pages, { sitemapUrls = [] } = {}) {
-  const ok = pages.filter((p) => p.status === 200 && p.data);
+  const ok = pages.filter((p) => p.status === 200 && !p.redirected && p.data);
   const by = (f) => {
     const m = new Map();
     for (const p of ok) {
@@ -167,7 +231,8 @@ export function summarize(pages, { sitemapUrls = [] } = {}) {
   for (const p of ok) for (const l of p.data.internalLinks) if (l !== p.url) inbound.set(l, (inbound.get(l) ?? 0) + 1);
   const smSet = new Set(sitemapUrls);
   const crawled = new Map(pages.map((p) => [p.url, p]));
-  const brokenTargets = new Set(pages.filter((p) => p.status >= 400 || p.status === 0).map((p) => p.url));
+  // リダイレクトの先が 404 などのときも、リンク切れとして数える
+  const brokenTargets = new Set(pages.filter((p) => p.status >= 400 || p.status === 0 || p.finalStatus >= 400).map((p) => p.url));
   const brokenLinks = [];
   for (const p of ok) for (const l of p.data.internalLinks) if (brokenTargets.has(l)) brokenLinks.push({ from: p.url, to: l, status: crawled.get(l)?.status });
   return {

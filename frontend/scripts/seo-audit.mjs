@@ -15,7 +15,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { csvRow, looksLikeScorePage, normalizeUrl, parsePage, parseRobots, parseSitemap, summarize, titleKeyword } from "./lib/seoAudit.mjs";
+import { csvRow, looksLikeScorePage, normalizeUrl, parsePage, parseRobots, parseSitemap, robotsAllowed, summarize, titleKeyword } from "./lib/seoAudit.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => (a.startsWith("--") ? [...acc, [a.slice(2), arr[i + 1]?.startsWith("--") || arr[i + 1] == null ? "1" : arr[i + 1]]] : acc), []),
@@ -29,7 +29,25 @@ const UA = "Mozilla/5.0 (compatible; STRAURA-SEO-Audit/1.0; +https://straura.jp/
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(OUT, { recursive: true });
 
+// ホストごとの間隔（ミリ秒）。robots.txt・サイトマップ・リダイレクトの各段を含め、そのホストへのすべての通信の間をあける
+const hostDelay = new Map();
+const hostLast = new Map();
+async function throttle(url) {
+  let host;
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return;
+  }
+  const delay = hostDelay.get(host) ?? 0;
+  // 並列の worker が同時に来ても順番に間隔があくよう、予約してから待つ
+  const at = Math.max(Date.now(), (hostLast.get(host) ?? 0) + delay);
+  hostLast.set(host, at);
+  if (at > Date.now()) await sleep(at - Date.now());
+}
+
 async function get(url, { redirect = "manual", timeout = 25000 } = {}) {
+  await throttle(url);
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeout);
   const started = Date.now();
@@ -60,7 +78,10 @@ async function fetchPage(url) {
     const xr = (r.headers.get("x-robots-tag") ?? "").toLowerCase();
     return {
       url,
-      status: chain.length ? (r.status === 200 ? 200 : r.status) : r.status,
+      // リダイレクトしたページは最初の段の 3xx を status にする（最終的な 200 と混ぜない）
+      status: chain.length ? chain[0].status : r.status,
+      finalStatus: r.status,
+      redirected: chain.length > 0,
       redirectChain: chain,
       finalUrl: cur,
       ms: r.ms,
@@ -97,19 +118,11 @@ async function readSitemaps(base, robots) {
 }
 
 /** サイトマップの URL ＋ そこから見つかった同じサイトの HTML ページを、上限まで取りに行く */
-async function crawl(base, { max, delayMs, concurrency }) {
-  const robotsRes = await get(`${base}/robots.txt`, { redirect: "follow" });
+async function crawl(base, { max, concurrency, robotsRes }) {
   const robots = parseRobots(robotsRes.status === 200 ? robotsRes.body : "");
   const sm = await readSitemaps(base, robots);
   const host = new URL(base).hostname.replace(/^www\./, "");
-  const disallowed = (robots.groups.find((g) => g.agents.includes("*"))?.rules ?? []).filter((r) => r.type === "disallow" && r.path).map((r) => r.path);
-  const allowed = (robots.groups.find((g) => g.agents.includes("*"))?.rules ?? []).filter((r) => r.type === "allow" && r.path).map((r) => r.path);
-  const crawlable = (u) => {
-    const p = new URL(u).pathname;
-    const d = disallowed.filter((x) => p.startsWith(x)).sort((a, b) => b.length - a.length)[0];
-    const a = allowed.filter((x) => p.startsWith(x)).sort((a, b) => b.length - a.length)[0];
-    return !d || (a && a.length >= d.length);
-  };
+  const crawlable = (u) => robotsAllowed(robots.rules, u);
   const skipExt = /\.(pdf|jpe?g|png|gif|webp|svg|zip|mp3|mp4|css|js|ico|xml|txt|json)$/i;
   const start = normalizeUrl(`${base}/`);
   const queue = [start, ...sm.urls];
@@ -133,9 +146,9 @@ async function crawl(base, { max, delayMs, concurrency }) {
       inflight--;
       p.inSitemap = sm.urls.includes(u);
       pages.push(p);
+      if (p.redirected && p.finalUrl && !seen.has(p.finalUrl)) queue.push(p.finalUrl);
       if (p.data) for (const l of p.data.internalLinks) if (!seen.has(l)) queue.push(l);
       if (pages.length % 50 === 0) console.log(`  ${base}: ${pages.length} ページ`);
-      await sleep(delayMs);
     }
   }
   let inflight = 0;
@@ -182,35 +195,31 @@ function legacyMap(oldPages, newPages) {
   const catalog = JSON.parse(fs.readFileSync(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8")).works;
   // http／https・www の有無の違いは同じページとして扱う（catalog には http:// の URL も残っている）
   const key = (u) => (normalizeUrl(u) ?? "").replace(/^https?:\/\/(www\.)?/, "");
+  // 同じ旧 URL を複数の作品が使っていることがある（例: ポッパーのチェロ協奏曲集）ので、値は配列
   const byOld = new Map();
-  for (const w of catalog) for (const e of w.editions) if (e.oldSiteUrl) byOld.set(key(e.oldSiteUrl), { w, url: e.oldSiteUrl });
-  const lookup = (u) => byOld.get(key(u))?.w;
+  for (const w of catalog) for (const e of w.editions) if (e.oldSiteUrl) byOld.set(key(e.oldSiteUrl), [...(byOld.get(key(e.oldSiteUrl)) ?? []).filter((x) => x.w.id !== w.id), { w, url: e.oldSiteUrl }]);
+  const lookup = (u) => (byOld.get(key(u)) ?? []).map((x) => x.w);
   const newSet = new Map(newPages.map((p) => [p.url, p]));
+  // 新サイトの URL の状態。クロールしていない URL は「未確認」（無いとは言わない）
+  const workCols = (w) => {
+    if (!w) return { work_id: "", new_ja: "", new_ja_status: "", new_en: "", new_en_status: "" };
+    const ja = `${NEW}/ja/scores/${w.id}/`;
+    const en = `${NEW}/en/scores/${w.id}/`;
+    return { work_id: w.id, new_ja: ja, new_ja_status: newSet.get(ja)?.status ?? "未確認（未クロール）", new_en: en, new_en_status: newSet.get(en)?.status ?? "未確認（未クロール）" };
+  };
   const rows = [];
   const seenKeys = new Set();
   for (const p of oldPages) {
-    const w = lookup(p.url) ?? lookup(p.finalUrl ?? "");
-    if (!w && !looksLikeScorePage(p.url, p.data?.title)) continue;
+    const found = [...new Set([...lookup(p.url), ...lookup(p.finalUrl ?? "")])];
+    if (!found.length && !looksLikeScorePage(p.url, p.data?.title)) continue;
     seenKeys.add(key(p.url));
     if (p.finalUrl) seenKeys.add(key(p.finalUrl));
-    const ja = w ? `${NEW}/ja/scores/${w.id}/` : "";
-    const en = w ? `${NEW}/en/scores/${w.id}/` : "";
-    rows.push({
-      old_url: p.url,
-      old_status: p.status,
-      old_title: p.data?.title ?? "",
-      keyword_guess: titleKeyword(p.data?.title ?? ""),
-      work_id: w?.id ?? "",
-      new_ja: ja,
-      new_ja_status: ja ? (newSet.get(ja)?.status ?? "未クロール") : "",
-      new_en: en && newSet.has(en) ? en : "",
-      new_en_status: en ? (newSet.get(en)?.status ?? "英語ページなし") : "",
-      links_to_new: p._html ? ((p._html.includes("straura.jp") ? 1 : 0)) : "",
-      match: w ? "catalog" : "未対応",
-    });
+    const base = { old_url: p.url, old_status: p.status, old_title: p.data?.title ?? "", keyword_guess: titleKeyword(p.data?.title ?? ""), links_to_new: p._html ? (p._html.includes("straura.jp") ? 1 : 0) : "" };
+    if (!found.length) rows.push({ ...base, ...workCols(null), match: "未対応" });
+    for (const w of found) rows.push({ ...base, ...workCols(w), match: "catalog" });
   }
-  // catalog にあるのに旧サイトのクロールで見つからなかった oldSiteUrl
-  for (const [k, { w, url: u }] of byOld) if (!seenKeys.has(k)) rows.push({ old_url: u, old_status: "未クロール", old_title: "", keyword_guess: "", work_id: w.id, new_ja: `${NEW}/ja/scores/${w.id}/`, new_ja_status: newSet.get(`${NEW}/ja/scores/${w.id}/`)?.status ?? "未クロール", new_en: "", new_en_status: "", links_to_new: "", match: "catalog（旧サイトのサイトマップに無い）" });
+  // catalog にあるのに旧サイトのクロールで見つからなかった oldSiteUrl（上限での打ち切りを含む）
+  for (const [k, list] of byOld) if (!seenKeys.has(k)) for (const { w, url } of list) rows.push({ old_url: url, old_status: "未クロール", old_title: "", keyword_guess: "", links_to_new: "", ...workCols(w), match: "catalog（クロールで見つからない）" });
   return rows;
 }
 
@@ -223,10 +232,18 @@ function list(arr, n = 15) {
 async function main() {
   const startedAt = new Date().toISOString();
   console.log(`新サイト ${NEW} をクロール`);
-  const neu = await crawl(NEW, { max: MAX_NEW, delayMs: 100, concurrency: 4 });
+  hostDelay.set(new URL(NEW).hostname, 100);
+  const newRobotsRes = await get(`${NEW}/robots.txt`, { redirect: "follow" });
+  hostDelay.set(new URL(NEW).hostname, Math.max(100, (parseRobots(newRobotsRes.body).crawlDelay ?? 0) * 1000));
+  const neu = await crawl(NEW, { max: MAX_NEW, concurrency: 4, robotsRes: newRobotsRes });
   console.log(`旧サイト ${OLD} をクロール（Crawl-delay を守る）`);
-  const oldRobotsProbe = parseRobots((await get(`${OLD}/robots.txt`, { redirect: "follow" })).body);
-  const old = await crawl(OLD, { max: MAX_OLD, delayMs: Math.max(1000, (oldRobotsProbe.crawlDelay ?? 1) * 1000), concurrency: 1 });
+  // robots.txt を読む前から 5 秒あける。Crawl-delay が数字でない・無いときも 5 秒（旧サイトの robots.txt の値）
+  const oldHosts = [new URL(OLD).hostname, new URL(OLD).hostname.replace(/^www\./, ""), `www.${new URL(OLD).hostname.replace(/^www\./, "")}`];
+  oldHosts.forEach((h) => hostDelay.set(h, 5000));
+  const oldRobotsRes = await get(`${OLD}/robots.txt`, { redirect: "follow" });
+  const oldDelay = Math.max(1000, (parseRobots(oldRobotsRes.body).crawlDelay ?? 5) * 1000);
+  oldHosts.forEach((h) => hostDelay.set(h, oldDelay));
+  const old = await crawl(OLD, { max: MAX_OLD, concurrency: 1, robotsRes: oldRobotsRes });
 
   const sNew = summarize(neu.pages, { sitemapUrls: neu.sitemap.urls });
   const sOld = summarize(old.pages, { sitemapUrls: old.sitemap.urls });
@@ -250,11 +267,11 @@ async function main() {
     new: { base: NEW, robotsStatus: neu.robotsStatus, robots: neu.robots, sitemap: { count: neu.sitemap.urls.length, notes: neu.sitemap.notes }, truncated: neu.truncated, ...sNew },
     old: { base: OLD, robotsStatus: old.robotsStatus, robots: old.robots, sitemap: { count: old.sitemap.urls.length, notes: old.sitemap.notes }, truncated: old.truncated, ...sOld },
     legacy: {
-      scorePagesOnOld: map.filter((r) => r.old_status !== "未クロール").length,
+      scorePagesOnOld: new Set(map.filter((r) => r.old_status !== "未クロール").map((r) => r.old_url)).size,
       mapped: map.filter((r) => r.work_id).length,
       unmapped: map.filter((r) => !r.work_id).map((r) => ({ url: r.old_url, title: r.old_title })),
       newPageMissing: map.filter((r) => r.work_id && r.new_ja_status !== 200).map((r) => ({ old: r.old_url, ja: r.new_ja, status: r.new_ja_status })),
-      oldPagesLinkingToNew: map.filter((r) => r.links_to_new === 1).length,
+      oldPagesLinkingToNew: new Set(map.filter((r) => r.links_to_new === 1).map((r) => r.old_url)).size,
     },
     pagespeed: ps,
     notMeasured: ["Search Console の表示回数・クリック・掲載順位（API の認証情報が無い）", "GA4 の訪問者数（API の認証情報が無い）", "Google のインデックス登録数（Search Console でしか正確に分からない）", "JavaScript 実行後の描画（この監査は HTML だけを見る）"],
@@ -278,7 +295,7 @@ async function main() {
 | hreflang があるページ | ${s.hreflangPages} |
 | 構造化データがあるページ | ${s.jsonldPages}（${JSON.stringify(s.jsonldTypes)}）・壊れた JSON-LD ${s.jsonldErrors.length} |
 | 本文 400 字未満のページ | ${s.thinPages.length} |
-| sitemap にあるが内部リンクが無い（孤立） | ${s.orphansInSitemap.length} |
+| sitemap にあるが内部リンクが無い（孤立） | ${s.orphansInSitemap.length}${site.truncated ? "（上限で打ち切ったため、クロールしていないページからのリンクは未確認）" : ""} |
 | 内部リンク切れ | ${s.brokenInternalLinks.length} |
 | sitemap にあるのに 200 でない／noindex | ${s.sitemapNon200.length}／${s.noindexInSitemap.length} |
 | リダイレクトしたページ | ${s.redirects.length} |
@@ -310,7 +327,7 @@ ${sec("旧サイト", sOld, summary.old)}
 ## 旧サイトの楽譜ページと新サイトの対応
 
 - 旧サイトで見つかった楽譜ページ: ${summary.legacy.scorePagesOnOld}
-- 新サイトの作品と対応づけ済み: ${summary.legacy.mapped}
+- 新サイトの作品と対応づけ済み（行数。1 つの旧ページが複数の作品に対応することがある）: ${summary.legacy.mapped}
 - 対応先が無い旧ページ: ${summary.legacy.unmapped.length}
 - 対応先の新ページが 200 でない: ${summary.legacy.newPageMissing.length}
 - straura.jp へのリンクを含む旧楽譜ページ: ${summary.legacy.oldPagesLinkingToNew}
