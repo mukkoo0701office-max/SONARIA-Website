@@ -1,6 +1,6 @@
 # SEO 監査（自動）2026-12-11
 
-実行: 2026-12-11T06:37:00.084Z 〜 2026-12-11T07:08:09.771Z（scripts/seo-audit.mjs）。HTML だけを取得し、JavaScript は実行していない。
+実行: 2026-12-11T07:34:06.575Z 〜 2026-12-11T08:07:19.216Z（scripts/seo-audit.mjs）。HTML だけを取得し、JavaScript は実行していない。
 
 ## 新サイト（https://straura.jp）
 
@@ -8,16 +8,16 @@
 |---|---|
 | robots.txt | HTTP 200・Crawl-delay なし・全体ブロック なし |
 | sitemap の URL 数 | 2249（https://straura.jp/sitemap.xml: urlset 2249 件） |
-| クロールしたページ | 3002（上限で打ち切り）・200 は 3002・ステータス内訳 {"200":3002} |
-| インデックス可能（noindex なし） | 2323 |
+| クロールしたページ | 3003（上限で打ち切り）・200 は 3002・ステータス内訳 {"200":3002,"302":1} |
+| インデックス可能（noindex なし） | 2322 |
 | title なし／description なし | 0／0 |
-| title 重複／description 重複（グループ数） | 19／19 |
+| title 重複／description 重複（グループ数） | 18／18 |
 | H1 なし／H1 複数 | 0／0 |
-| canonical なし／他 URL を指す | 723／54 |
-| hreflang があるページ | 2266 |
-| 構造化データがあるページ | 2228（{"WebSite":7,"Organization":7,"Service":18,"AboutPage":6,"Person":132,"BreadcrumbList":2197,"MusicComposition":1993,"ItemList":72}）・壊れた JSON-LD 0 |
+| canonical なし／他 URL を指す | 328／377 |
+| hreflang があるページ | 2661 |
+| 構造化データがあるページ | 2227（{"WebSite":6,"Organization":6,"Service":18,"AboutPage":6,"Person":132,"BreadcrumbList":2197,"MusicComposition":1993,"ItemList":72}）・壊れた JSON-LD 0 |
 | 本文 400 字未満のページ | 0 |
-| sitemap にあるが内部リンクが無い（孤立） | 0 |
+| sitemap にあるが内部リンクが無い（孤立） | 0（上限で打ち切ったため、クロールしていないページからのリンクは未確認） |
 | 内部リンク切れ | 0 |
 | sitemap にあるのに 200 でない／noindex | 0／0 |
 | リダイレクトしたページ | 1 |
@@ -25,7 +25,6 @@
 | 所有確認タグ（Google／Bing） | なし（DNS など別の方法で確認済みの可能性あり＝未確認）／なし |
 
 ### title 重複
-- STRAURA（7 ページ）
 - 楽譜を探す | STRAURA（10 ページ）
 - Find scores | STRAURA（10 ページ）
 - Noten finden | STRAURA（10 ページ）
@@ -33,14 +32,15 @@
 - Buscar partituras | STRAURA（10 ページ）
 - Trova spartiti | STRAURA（10 ページ）
 - Mukoyama Strings Community | STRAURA（5 ページ）
-- Contact | STRAURA（110 ページ）
 - お問い合わせ | STRAURA（55 ページ）
+- Contact | STRAURA（110 ページ）
 - Kontakt | STRAURA（55 ページ）
 - Contacto | STRAURA（55 ページ）
 - Contatti | STRAURA（54 ページ）
 - サービスのお申し込み | STRAURA（54 ページ）
 - Service request | STRAURA（54 ページ）
-- …ほか 4 件
+- Dienstleistung anfragen | STRAURA（54 ページ）
+- …ほか 3 件
 
 ### 孤立ページ
 なし
@@ -52,22 +52,22 @@
 なし
 
 ### canonical が他 URL
+- {"url":"https://straura.jp/ja/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/ja/contact/"}
+- {"url":"https://straura.jp/en/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/en/contact/"}
 - {"url":"https://straura.jp/ja/scores/?composer=accolay","canonical":"https://straura.jp/ja/scores/"}
+- {"url":"https://straura.jp/de/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/de/contact/"}
 - {"url":"https://straura.jp/en/scores/?composer=accolay","canonical":"https://straura.jp/en/scores/"}
 - {"url":"https://straura.jp/de/scores/?composer=accolay","canonical":"https://straura.jp/de/scores/"}
+- {"url":"https://straura.jp/fr/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/fr/contact/"}
 - {"url":"https://straura.jp/fr/scores/?composer=accolay","canonical":"https://straura.jp/fr/scores/"}
+- {"url":"https://straura.jp/es/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/es/contact/"}
+- {"url":"https://straura.jp/it/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/it/contact/"}
 - {"url":"https://straura.jp/es/scores/?composer=accolay","canonical":"https://straura.jp/es/scores/"}
 - {"url":"https://straura.jp/it/scores/?composer=accolay","canonical":"https://straura.jp/it/scores/"}
+- {"url":"https://straura.jp/ja/contact/?topic=score-error&work=arensky-piano-trio-1","canonical":"https://straura.jp/ja/contact/"}
 - {"url":"https://straura.jp/ja/scores/?composer=arensky","canonical":"https://straura.jp/ja/scores/"}
-- {"url":"https://straura.jp/en/scores/?composer=arensky","canonical":"https://straura.jp/en/scores/"}
-- {"url":"https://straura.jp/de/scores/?composer=arensky","canonical":"https://straura.jp/de/scores/"}
-- {"url":"https://straura.jp/fr/scores/?composer=arensky","canonical":"https://straura.jp/fr/scores/"}
-- {"url":"https://straura.jp/es/scores/?composer=arensky","canonical":"https://straura.jp/es/scores/"}
-- {"url":"https://straura.jp/it/scores/?composer=arensky","canonical":"https://straura.jp/it/scores/"}
-- {"url":"https://straura.jp/ja/scores/?composer=bach","canonical":"https://straura.jp/ja/scores/"}
-- {"url":"https://straura.jp/en/scores/?composer=bach","canonical":"https://straura.jp/en/scores/"}
-- {"url":"https://straura.jp/de/scores/?composer=bach","canonical":"https://straura.jp/de/scores/"}
-- …ほか 39 件
+- {"url":"https://straura.jp/en/contact/?topic=score-error&work=arensky-piano-trio-1","canonical":"https://straura.jp/en/contact/"}
+- …ほか 362 件
 
 ## 旧サイト（https://www.mukkoo0701music.jp）
 
@@ -75,17 +75,17 @@
 |---|---|
 | robots.txt | HTTP 200・Crawl-delay 5・全体ブロック なし |
 | sitemap の URL 数 | 258（https://www.mukkoo0701music.jp/sitemap.xml: urlset 258 件） |
-| クロールしたページ | 298・200 は 293・ステータス内訳 {"200":296,"404":2} |
-| インデックス可能（noindex なし） | 291 |
-| title なし／description なし | 1／77 |
-| title 重複／description 重複（グループ数） | 37／3 |
-| H1 なし／H1 複数 | 4／7 |
-| canonical なし／他 URL を指す | 1／33 |
+| クロールしたページ | 301・200 は 261・ステータス内訳 {"200":261,"301":32,"302":6,"404":2} |
+| インデックス可能（noindex なし） | 259 |
+| title なし／description なし | 0／65 |
+| title 重複／description 重複（グループ数） | 7／3 |
+| H1 なし／H1 複数 | 3／6 |
+| canonical なし／他 URL を指す | 0／2 |
 | hreflang があるページ | 0 |
 | 構造化データがあるページ | 0（{}）・壊れた JSON-LD 0 |
-| 本文 400 字未満のページ | 1 |
+| 本文 400 字未満のページ | 0 |
 | sitemap にあるが内部リンクが無い（孤立） | 2 |
-| 内部リンク切れ | 285 |
+| 内部リンク切れ | 254 |
 | sitemap にあるのに 200 でない／noindex | 0／0 |
 | リダイレクトしたページ | 38 |
 | 計測タグ | UA-84482708-1 |
@@ -97,17 +97,8 @@
 - ベートーヴェン_弦楽四重奏第9番op59-3 - 向山弦楽器塾（38 ページ）
 - クライスラー_シチリアーノとリゴードン "Sicilienne and Rigaudon in the style of Francoeur" - 向山弦楽器塾（11 ページ）
 - クライスラー_プルチネッラ - 向山弦楽器塾（3 ページ）
-- クライスラー_愛の悲しみ - 向山弦楽器塾（2 ページ）
-- New Cinema Paradise - 向山弦楽器塾（2 ページ）
-- コレルリ：クリスマス協奏曲 - 向山弦楽器塾（2 ページ）
-- ウォーロック：カプリオール組曲 - 向山弦楽器塾（2 ページ）
-- 弦楽四重奏曲第77番Op.76-3 Hob.III:77「皇帝」 - 向山弦楽器塾（2 ページ）
-- ボロディン：弦楽四重奏曲第2番ニ長調 - 向山弦楽器塾（2 ページ）
-- パッフェルベル：カノン - 向山弦楽器塾（3 ページ）
-- ピアノ練習曲 - 向山弦楽器塾（2 ページ）
-- ブラームス：ヴァイオリンソナタ集 - 向山弦楽器塾（2 ページ）
-- ヴィヴァルディ：ヴァイオリンの為の協奏曲 Op.3 No.6 RV356 - 向山弦楽器塾（2 ページ）
-- …ほか 22 件
+- パッフェルベル：カノン - 向山弦楽器塾（2 ページ）
+- パスワード保護領域－ログイン - 向山弦楽器塾（2 ページ）
 
 ### 孤立ページ
 - https://www.mukkoo0701music.jp/%E4%BC%9A%E5%93%A1%E9%99%90%E5%AE%9A%E3%83%9A%E3%83%BC%E3%82%B8/%E5%BC%A6%E5%A1%BE%E3%83%96%E3%83%AD%E3%82%B0/
@@ -129,33 +120,19 @@
 - {"from":"https://www.mukkoo0701music.jp/2025/09/16/%E3%83%96%E3%83%A9%E3%83%BC%E3%83%A0%E3%82%B9%E4%BD%9C%E6%9B%B2-fae%E3%82%BD%E3%83%8A%E3%82%BF-%E7%84%A1%E6%96%99%E6%A5%BD%E8%AD%9C/","to":"https://www.mukkoo0701music.jp/cdn-cgi/l/email-protection","status":404}
 - {"from":"https://www.mukkoo0701music.jp/2025/03/30/%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E7%94%A8%E6%95%99%E6%9D%90/","to":"https://www.mukkoo0701music.jp/cdn-cgi/l/email-protection","status":404}
 - {"from":"https://www.mukkoo0701music.jp/2023/11/16/dq%E2%85%B2-%E7%8E%8B%E5%AE%AE%E3%81%AE%E3%83%AD%E3%83%B3%E3%83%89-%E5%BC%A6%E6%A5%BD%E4%B8%89%E9%87%8D%E5%A5%8F-%E5%9B%9B%E9%87%8D%E5%A5%8F/","to":"https://www.mukkoo0701music.jp/cdn-cgi/l/email-protection","status":404}
-- …ほか 270 件
+- …ほか 239 件
 
 ### sitemap にあるのに 200 でない
 なし
 
 ### canonical が他 URL
-- {"url":"https://www.mukkoo0701music.jp/%E4%BC%9A%E5%93%A1%E9%99%90%E5%AE%9A%E3%83%9A%E3%83%BC%E3%82%B8/","canonical":"https://www.mukkoo0701music.jp/protected/"}
-- {"url":"https://www.mukkoo0701music.jp/%E4%BC%9A%E5%93%A1%E9%99%90%E5%AE%9A%E3%83%9A%E3%83%BC%E3%82%B8/%E9%99%90%E5%AE%9A%E3%83%9A%E3%83%BC%E3%82%B8b/","canonical":"https://www.mukkoo0701music.jp/protected/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/01/24/%E3%82%B7%E3%83%A5%E3%83%A9%E3%83%87%E3%82%A3%E3%83%83%E3%82%AF-%E6%95%99%E6%9C%AC/","canonical":"https://www.mukkoo0701music.jp/2013/01/24/%E3%82%B7%E3%83%A5%E3%83%A9%E3%83%87%E3%82%A3%E3%83%83%E3%82%AF-%E6%95%99%E6%9C%AC/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/28/j-s-%E3%83%90%E3%83%83%E3%83%8F-%E7%84%A1%E4%BC%B4%E5%A5%8F%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%82%BD%E3%83%8A%E3%82%BF%E3%81%A8%E3%83%91%E3%83%AB%E3%83%86%E3%82%A3%E3%83%BC%E3%82%BF/","canonical":"https://www.mukkoo0701music.jp/2013/02/28/j-s-%E3%83%90%E3%83%83%E3%83%8F-%E7%84%A1%E4%BC%B4%E5%A5%8F%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%82%BD%E3%83%8A%E3%82%BF%E3%81%A8%E3%83%91%E3%83%AB%E3%83%86%E3%82%A3%E3%83%BC%E3%82%BF/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/28/%E3%83%91%E3%82%AC%E3%83%8B%E3%83%BC%E3%83%8B-%EF%BC%92%EF%BC%94%E3%81%AE%E3%82%AB%E3%83%97%E3%83%AA%E3%83%BC%E3%82%B9/","canonical":"https://www.mukkoo0701music.jp/2013/02/28/%E3%83%91%E3%82%AC%E3%83%8B%E3%83%BC%E3%83%8B-%EF%BC%92%EF%BC%94%E3%81%AE%E3%82%AB%E3%83%97%E3%83%AA%E3%83%BC%E3%82%B9/"}
-- {"url":"http://www.mukkoo0701music.jp/2016/12/14/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B9%E3%83%A9%E3%83%BC-%E6%84%9B%E3%81%AE%E6%82%B2%E3%81%97%E3%81%BF/","canonical":"https://www.mukkoo0701music.jp/2016/12/14/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%B9%E3%83%A9%E3%83%BC-%E6%84%9B%E3%81%AE%E6%82%B2%E3%81%97%E3%81%BF/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E6%98%A5/","canonical":"https://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E6%98%A5/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E5%A4%8F/","canonical":"https://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E5%A4%8F/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E7%A7%8B/","canonical":"https://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E7%A7%8B/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E5%86%AC/","canonical":"https://www.mukkoo0701music.jp/2013/02/04/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%E5%9B%9B%E5%AD%A3-%E3%82%88%E3%82%8A-%E5%86%AC/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/03/02/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%EF%BC%92%E5%8F%B0%E3%81%AE%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E7%82%BA%E3%81%AE%E5%8D%94%E5%A5%8F%E6%9B%B2-op-3-no-6/","canonical":"https://www.mukkoo0701music.jp/2013/03/02/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%EF%BC%92%E5%8F%B0%E3%81%AE%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E7%82%BA%E3%81%AE%E5%8D%94%E5%A5%8F%E6%9B%B2-op-3-no-6/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/03/01/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%EF%BC%92%E5%8F%B0%E3%81%AE%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E7%82%BA%E3%81%AE%E5%8D%94%E5%A5%8F%E6%9B%B2-op-3-no-8/","canonical":"https://www.mukkoo0701music.jp/2013/03/01/%E3%83%B4%E3%82%A3%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%87%E3%82%A3-%EF%BC%92%E5%8F%B0%E3%81%AE%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E3%81%AE%E7%82%BA%E3%81%AE%E5%8D%94%E5%A5%8F%E6%9B%B2-op-3-no-8/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/04/j-s-%E3%83%90%E3%83%83%E3%83%8F-%E3%83%89%E3%83%83%E3%83%9A%E3%83%AB%E3%82%B3%E3%83%B3%E3%83%81%E3%82%A7%E3%83%AB%E3%83%88/","canonical":"https://www.mukkoo0701music.jp/2013/02/04/j-s-%E3%83%90%E3%83%83%E3%83%8F-%E3%83%89%E3%83%83%E3%83%9A%E3%83%AB%E3%82%B3%E3%83%B3%E3%83%81%E3%82%A7%E3%83%AB%E3%83%88/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/01/21/%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88-%E3%82%A2%E3%82%A4%E3%83%8D-%E3%82%AF%E3%83%A9%E3%82%A4%E3%83%8D-%E3%83%8A%E3%83%8F%E3%83%88%E3%83%A0%E3%82%B8%E3%83%BC%E3%82%AF/","canonical":"https://www.mukkoo0701music.jp/2013/01/21/%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88-%E3%82%A2%E3%82%A4%E3%83%8D-%E3%82%AF%E3%83%A9%E3%82%A4%E3%83%8D-%E3%83%8A%E3%83%8F%E3%83%88%E3%83%A0%E3%82%B8%E3%83%BC%E3%82%AF/"}
-- {"url":"http://www.mukkoo0701music.jp/2013/02/24/%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88-%E3%83%87%E3%82%A3%E3%83%B4%E3%82%A7%E3%83%AB%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88-k137/","canonical":"https://www.mukkoo0701music.jp/2013/02/24/%E3%83%A2%E3%83%BC%E3%83%84%E3%82%A1%E3%83%AB%E3%83%88-%E3%83%87%E3%82%A3%E3%83%B4%E3%82%A7%E3%83%AB%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88-k137/"}
-- …ほか 18 件
+- {"url":"https://www.mukkoo0701music.jp/protected/?comeFrom=https%3A%2F%2Fwww.mukkoo0701music.jp%2F%25E4%25BC%259A%25E5%2593%25A1%25E9%2599%2590%25E5%25AE%259A%25E3%2583%259A%25E3%2583%25BC%25E3%2582%25B8%2F&","canonical":"https://www.mukkoo0701music.jp/protected/"}
+- {"url":"https://www.mukkoo0701music.jp/protected/?comeFrom=https%3A%2F%2Fwww.mukkoo0701music.jp%2F%25E4%25BC%259A%25E5%2593%25A1%25E9%2599%2590%25E5%25AE%259A%25E3%2583%259A%25E3%2583%25BC%25E3%2582%25B8%2F%25E9%2599%2590%25E5%25AE%259A%25E3%2583%259A%25E3%2583%25BC%25E3%2582%25B8b%2F&","canonical":"https://www.mukkoo0701music.jp/protected/"}
 
 ## 旧サイトの楽譜ページと新サイトの対応
 
 - 旧サイトで見つかった楽譜ページ: 235
-- 新サイトの作品と対応づけ済み: 223
+- 新サイトの作品と対応づけ済み（行数。1 つの旧ページが複数の作品に対応することがある）: 224
 - 対応先が無い旧ページ: 12
 - 対応先の新ページが 200 でない: 0
 - straura.jp へのリンクを含む旧楽譜ページ: 235
