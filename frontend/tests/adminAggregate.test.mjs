@@ -103,3 +103,15 @@ test("アクセス: 内訳の割合と、日別の表（新しい日が先）", 
     { date: "2026-12-01", pv: 1, visitors: 1 },
   ]);
 });
+
+test("アクセス: 比較は今日・昨日を外した直近 n 日と、その前の n 日", async () => {
+  const { comparisonWindows } = await import("../src/admin/aggregate.ts");
+  const w = comparisonWindows(new Date(2026, 11, 11), 7);
+  assert.deepEqual(w.current, ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"]);
+  assert.deepEqual(w.previous, ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02"]);
+  // 月初は前の月へ、年初は前の年へまたぐ
+  const j = comparisonWindows(new Date(2026, 0, 2), 3);
+  assert.deepEqual(j.current, ["2025-12-29", "2025-12-30", "2025-12-31"]);
+  assert.deepEqual(j.previous, ["2025-12-26", "2025-12-27", "2025-12-28"]);
+  assert.equal(comparisonWindows(new Date(2026, 11, 11), 30, 0).current.at(-1), "2026-12-11");
+});

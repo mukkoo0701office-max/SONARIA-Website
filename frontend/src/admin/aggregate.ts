@@ -165,3 +165,12 @@ export function withShares<T extends { value: number }>(items: readonly T[]): (T
 export function dailyRows(days: readonly string[], pv: readonly number[], visitors: readonly number[]): { date: string; pv: number; visitors: number }[] {
   return days.map((date, i) => ({ date, pv: pv[i] ?? 0, visitors: visitors[i] ?? 0 })).reverse();
 }
+
+/**
+ * 前の期間との比較に使う日付。GA4 は集計に 24〜48 時間かかるため、今日と昨日（lag 日）を外し、
+ * 集計が済んだ直近 n 日（current）と、その前の n 日（previous）を比べる。どちらも古い順
+ */
+export function comparisonWindows(today: Date, n: number, lag = 2): { current: string[]; previous: string[] } {
+  const current = lastDays(new Date(today.getFullYear(), today.getMonth(), today.getDate() - lag), n);
+  return { current, previous: previousDays(current) };
+}

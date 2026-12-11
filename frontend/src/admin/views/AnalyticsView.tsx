@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { bucket, comparePeriods, dailyRows, lastDays, pageviewsByLocale, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
+import { bucket, comparePeriods, comparisonWindows, dailyRows, lastDays, pageviewsByLocale, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
 import { LineChart, RankBars } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary } from "../theme";
@@ -30,16 +30,19 @@ export default function AnalyticsView() {
   const [allDays, setAllDays] = useState(false);
   const days = lastDays(today, range);
   const prevDays = previousDays(days);
+  // 前の期間との比較は、集計の済んだ日だけで行う（今日・昨日を外す。合計の期間とはずれるので画面に日付を出す）
+  const cmpWin = comparisonWindows(today, range);
 
   const data = useAdminData(
     async (r) => {
       const from = days[0];
       const to = days[days.length - 1];
-      // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）
+      // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）。
+      // 比較の窓は今日・昨日を外すぶん 2 日前へずれるので、合計の期間より前を比較の「その前」の初日から取る
       const [connected, metrics, prevMetrics, referrers, devices, countries, downloads, forms] = await Promise.all([
         r.analyticsConnected(),
         r.listAnalytics(from, to),
-        r.listAnalytics(prevDays[0], prevDays[prevDays.length - 1]),
+        r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]),
         r.trafficBreakdown("referrer", from, to),
         r.trafficBreakdown("device", from, to),
         r.trafficBreakdown("country", from, to),
@@ -59,10 +62,14 @@ export default function AnalyticsView() {
 
   // 期間の合計と推移はサイト全体（カテゴリの絞り込みはページ別の表だけに効く）
   const traffic = trafficByDay(metrics, days);
-  const prevTraffic = trafficByDay(prevMetrics, prevDays);
-  const pvCmp = comparePeriods(traffic.pv, prevTraffic.pv);
-  const visCmp = comparePeriods(traffic.visitors, prevTraffic.visitors);
-  const prevDaysWithData = prevTraffic.pv.filter((v) => v > 0).length;
+  const allMetrics = [...metrics, ...prevMetrics];
+  const cmpCur = trafficByDay(allMetrics, cmpWin.current);
+  const cmpPrev = trafficByDay(allMetrics, cmpWin.previous);
+  const pvCmp = comparePeriods(cmpCur.pv, cmpPrev.pv);
+  const visCmp = comparePeriods(cmpCur.visitors, cmpPrev.visitors);
+  const prevDaysWithData = cmpPrev.pv.filter((v) => v > 0).length;
+  const cmpFrom = fmtShortDate(cmpWin.current[0], locale);
+  const cmpTo = fmtShortDate(cmpWin.current[cmpWin.current.length - 1], locale);
   const pvB = bucket(days, traffic.pv, gran);
   const visB = bucket(days, traffic.visitors, gran);
   const rows = dailyRows(days, traffic.pv, traffic.visitors);
@@ -85,7 +92,7 @@ export default function AnalyticsView() {
   }, [metrics, cat, q, sort]);
   const pageCount = useMemo(() => new Set(metrics.map((m) => m.path)).size, [metrics]);
 
-  // 前の期間との比較の 1 行（前の期間が 0 なら比べない）
+  // 前の期間との比較（前の期間が 0 なら比べない）。比べる窓は合計の期間と違うので、日付と両方の値を出す
   const changeLine = (c: PeriodComparison) =>
     c.ratio === null ? (
       <p className="mt-2 text-[12px] text-muted">{t.analytics.noPrevious}</p>
@@ -93,9 +100,9 @@ export default function AnalyticsView() {
       <>
         <p className="mt-2 text-[14px]">
           <strong className="font-bold tabular-nums">{t.analytics.change(fmtPercent(c.ratio, locale, true), `${c.diff > 0 ? "+" : ""}${n(c.diff)}`)}</strong>
-          <span className="ml-1.5 text-[12px] text-muted">{t.analytics.vsPrevious(range)}</span>
         </p>
-        <p className="mt-0.5 text-[12px] text-muted">{t.analytics.previousValue(n(c.previous))}</p>
+        <p className="mt-0.5 text-[12px] text-muted">{t.analytics.vsPrevious(range, cmpFrom, cmpTo)}</p>
+        <p className="mt-0.5 text-[12px] text-muted tabular-nums">{t.analytics.compareValues(n(c.current), n(c.previous))}</p>
       </>
     );
 
@@ -145,7 +152,8 @@ export default function AnalyticsView() {
                   </dd>
                 </div>
               </dl>
-              {pvCmp.ratio !== null && prevDaysWithData < range && <p className="mt-3 text-[12px] text-muted">{t.analytics.partialPrevious(prevDaysWithData, range)}</p>}
+              <p className="mt-3 text-[12px] text-muted">{t.analytics.lagNote}</p>
+              {pvCmp.ratio !== null && prevDaysWithData < range && <p className="mt-1 text-[12px] text-muted">{t.analytics.partialPrevious(prevDaysWithData, range)}</p>}
             </Card>
 
             {/* 2. 推移（既定は日別）と日別の表 */}
@@ -303,7 +311,7 @@ export default function AnalyticsView() {
           {d?.downloads.length ? (
             <RankBars items={d.downloads.map((r) => ({ key: r.workId, label: r.title, value: r.downloads }))} format={n} />
           ) : (
-            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>
+            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.notCollected}</p>
           )}
         </Card>
 
@@ -330,7 +338,7 @@ export default function AnalyticsView() {
               ))}
             </Table>
           ) : (
-            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>
+            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.notCollected}</p>
           )}
         </Card>
       </LoadState>
