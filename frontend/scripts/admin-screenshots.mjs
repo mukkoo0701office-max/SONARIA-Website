@@ -102,7 +102,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     // ロゴの下のタブ（2026-12-12 に画面の下から上へ移した）→ 「その他」で残りのメニュー
     check(`${vp}: top tabs visible in the header`, await page.locator('header nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).isVisible());
     await page.locator("button", { hasText: "その他" }).click();
-    check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "収益" }).isVisible());
+    check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "料金" }).isVisible());
     await shot(page, `${vp}-more-sheet`, false);
     // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
     check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
@@ -533,7 +533,9 @@ for (const [vp, viewport] of Object.entries({ small: { width: 320, height: 640 }
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   await section(`${vp}-widths`, async () => {
-    await page.goto(`${base}/admin/`, { waitUntil: "networkidle" });
+    // メインの確認と同じ入り方（ホームを開く → ログインへ戻る → デモで入る → ホームへ戻る）
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await page.waitForURL(/\/admin\/\?next=/);
     await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
     await page.waitForURL(/\/admin\/dashboard\//);
     const meta = await page.locator('meta[name="viewport"]').getAttribute("content");
