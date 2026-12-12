@@ -69,3 +69,15 @@ verify_jwt = false
 # 1 日の検索回数・同時実行はデータベースで止めるので、誰が何度呼んでも YouTube の上限を超えない
 [functions.work-videos-refresh]
 verify_jwt = false
+
+# Web・AI 顧問の申込（公開。関数の中で Origin・形式・送信回数制限・二重送信防止を確かめる。docs/payments/ADVISORY_DESIGN.md）
+[functions.advisory]
+verify_jwt = false
+
+# Web・AI 顧問と広告枠の管理人の操作（関数の中で管理人を確かめる）
+[functions.advisory-admin]
+verify_jwt = false
+
+# 楽譜ページの広告枠（公開・個人情報は保存しない）
+[functions.ads]
+verify_jwt = false
