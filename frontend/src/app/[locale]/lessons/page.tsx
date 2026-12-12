@@ -39,19 +39,19 @@ export default async function LessonsPage({ params }: Props) {
               継続中の生徒の予約・管理人のプロフィール・向山弦楽コミュニティ（2026-12-03 の決定で、レッスンと管理人のページから案内する）は小さな文字のリンクにまとめる */}
           <div className="w-full">
             <ButtonLink href="#order">{dict.contentCta.trial}</ButtonLink>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
+            <ul className="mt-3 flex flex-wrap gap-x-5 text-[14px]">
               <li>
-                <Link href={localizedPath(bookingLocale, `${pagePaths.lessons}book/`)} className="text-navy underline">
+                <Link href={localizedPath(bookingLocale, `${pagePaths.lessons}book/`)} className="inline-flex min-h-[44px] items-center text-navy underline">
                   {lc.book.title}
                 </Link>
               </li>
               <li>
-                <Link href={localizedPath(locale, curatorPath)} className="text-navy underline">
+                <Link href={localizedPath(locale, curatorPath)} className="inline-flex min-h-[44px] items-center text-navy underline">
                   {dict.contentCta.profile}
                 </Link>
               </li>
               <li>
-                <Link href={localizedPath(locale, pagePaths.community)} className="text-navy underline">
+                <Link href={localizedPath(locale, pagePaths.community)} className="inline-flex min-h-[44px] items-center text-navy underline">
                   {dict.pages.community}
                 </Link>
               </li>
