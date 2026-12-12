@@ -103,7 +103,8 @@ export default function DashboardView() {
           <StatTile label={t.dashboard.teacherPending} value={fmtNumber(teacherPending.length, locale)} tone={teacherPending.length ? "info" : "neutral"} href={adminRoutes.teachers} />
         </div>
 
-        <div className="mt-4 grid gap-4">
+        {/* アクセスと締切を横に並べる（PC 幅。2026-12-13 に売上のグラフとシステムのお知らせを外したため並びを組み直した） */}
+        <div className="mt-4 grid gap-4 xl:grid-cols-2">
           <Card title={t.dashboard.access7} id="dash-access">
             <LineChart
               title={t.dashboard.access7}
@@ -114,6 +115,23 @@ export default function DashboardView() {
               ]}
               format={(n) => fmtNumber(Math.round(n), locale)}
             />
+          </Card>
+          <Card title={t.dashboard.deadlines} id="dash-actions">
+            <ul className="grid gap-2 text-[13px]">
+              {overdue.map((e) => (
+                <li key={e.id} className="flex flex-wrap items-center gap-2">
+                  <Badge tone="danger">{t.calendar.overdue}</Badge>
+                  {e.inquiryId ? <Link href={adminRoutes.inquiry(e.inquiryId)} className="underline">{e.title}</Link> : e.title}
+                </li>
+              ))}
+              {dueSoon.map((i) => (
+                <li key={i.id} className="flex flex-wrap items-center gap-2">
+                  <Badge tone="warn">{t.inquiries.dueDate} {fmtShortDate(i.dueDate!, locale)}</Badge>
+                  <Link href={adminRoutes.inquiry(i.id)} className="underline">{i.subject}</Link>
+                </li>
+              ))}
+              {overdue.length === 0 && dueSoon.length === 0 && <li className="text-muted">{t.common.empty}</li>}
+            </ul>
           </Card>
         </div>
 
@@ -161,26 +179,6 @@ export default function DashboardView() {
                 ))}
               </ul>
             )}
-          </Card>
-        </div>
-
-        <div className="mt-4 grid gap-4 xl:grid-cols-2">
-          <Card title={t.dashboard.deadlines} id="dash-actions">
-            <ul className="grid gap-2 text-[13px]">
-              {overdue.map((e) => (
-                <li key={e.id} className="flex flex-wrap items-center gap-2">
-                  <Badge tone="danger">{t.calendar.overdue}</Badge>
-                  {e.inquiryId ? <Link href={adminRoutes.inquiry(e.inquiryId)} className="underline">{e.title}</Link> : e.title}
-                </li>
-              ))}
-              {dueSoon.map((i) => (
-                <li key={i.id} className="flex flex-wrap items-center gap-2">
-                  <Badge tone="warn">{t.inquiries.dueDate} {fmtShortDate(i.dueDate!, locale)}</Badge>
-                  <Link href={adminRoutes.inquiry(i.id)} className="underline">{i.subject}</Link>
-                </li>
-              ))}
-              {overdue.length === 0 && dueSoon.length === 0 && <li className="text-muted">{t.common.empty}</li>}
-            </ul>
           </Card>
         </div>
       </LoadState>

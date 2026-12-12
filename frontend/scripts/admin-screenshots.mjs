@@ -37,9 +37,34 @@ async function drag(page, from, to, steps = 8) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 }
+// 横のはみ出し。管理画面は html・body に overflow-x: clip があり scrollWidth に出ないので（2026-12-13）、
+// 右端が画面の外に出ている要素を数える。横に動く箱（overflow-x: auto・scroll）の中と、見えない要素は数えない
 async function noOverflow(page, label) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  check(`${label}: no horizontal overflow`, overflow <= 0, String(overflow));
+  const r = await page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const scrollerOf = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const ox = getComputedStyle(p).overflowX;
+        if (ox === "auto" || ox === "scroll" || ox === "hidden") return p;
+      }
+      return null;
+    };
+    const bad = [];
+    for (const el of document.body.querySelectorAll("*")) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      if (rect.right <= vw + 1 && rect.left >= -1) continue;
+      if (scrollerOf(el)) continue;
+      // 画面の外に隠したもの（スクリーンリーダー用・閉じたシート）は数えない
+      if (el.closest(".sr-only,[aria-hidden='true'],[inert],dialog:not([open])")) continue;
+      if (cs.position === "fixed" && (rect.left >= vw || rect.right <= 0)) continue;
+      bad.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}(${Math.round(rect.left)}–${Math.round(rect.right)})`);
+    }
+    return { page: document.documentElement.scrollWidth - window.innerWidth, bad };
+  });
+  check(`${label}: no horizontal overflow`, r.page <= 0 && r.bad.length === 0, r.bad.length ? r.bad.slice(0, 4).join(" ") : String(r.page));
 }
 
 for (const [vp, viewport] of Object.entries(viewports)) {
