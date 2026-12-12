@@ -100,15 +100,32 @@ export default function AdvisoryApplyForm() {
             {offer.plans.map((p) => (
               <li key={p.plan} className="rounded-card border border-line bg-card p-4">
                 <p className="text-[15px] font-bold">{t.table.names[p.plan]}</p>
-                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[14px]">
-                  <dt className="text-muted">{t.table.perMonth}</dt>
-                  <dd>{yen(p.perMonth)}</dd>
-                  <dt className="text-muted">{t.table.total}</dt>
-                  <dd>
-                    {yen(p.amount)}（{t.table.every[p.plan]}）
-                  </dd>
-                  <dt className="text-muted">{t.table.saving}</dt>
-                  <dd>{p.saving > 0 ? t.table.lessThanMonthly(yen(p.saving)) : t.table.none}</dd>
+                {/* 見出しを上・値を下に重ねる（値を言葉の途中で折り返さない） */}
+                <dl className="mt-2 grid grid-cols-3 gap-3 text-[14px]">
+                  <div className="min-w-0">
+                    <dt className="text-[12px] text-muted">{t.table.perMonth}</dt>
+                    <dd className="mt-0.5 whitespace-nowrap font-bold">{yen(p.perMonth)}</dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-[12px] text-muted">{t.table.total}</dt>
+                    <dd className="mt-0.5">
+                      <span className="block whitespace-nowrap">{yen(p.amount)}</span>
+                      <span className="block whitespace-nowrap text-[12px] text-muted">{t.table.every[p.plan]}</span>
+                    </dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-[12px] text-muted">{t.table.saving}</dt>
+                    <dd className="mt-0.5">
+                      {p.saving > 0 ? (
+                        <>
+                          <span className="block whitespace-nowrap text-[12px] text-muted">{t.table.savingPrefix}</span>
+                          <span className="block whitespace-nowrap">{t.table.savingAmount(yen(p.saving))}</span>
+                        </>
+                      ) : (
+                        t.table.none
+                      )}
+                    </dd>
+                  </div>
                 </dl>
               </li>
             ))}
