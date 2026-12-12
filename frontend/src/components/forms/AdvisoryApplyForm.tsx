@@ -7,7 +7,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ConsentField, emailPattern, HoneypotField, RadioCards, TextField } from "@/components/forms/FormParts";
+import { emailPattern, FieldError, HoneypotField, RadioCards, TextField } from "@/components/forms/FormParts";
 import { advisoryApplyCopy as t, advisoryTermsPath, yen } from "@/data/advisory";
 import { pagePaths } from "@/data/site";
 import { localizedPath } from "@/lib/i18n";
@@ -94,8 +94,27 @@ export default function AdvisoryApplyForm() {
 
       {offer && offer !== "loading" && offer.plans.length === 3 && (
         <section aria-labelledby="advisory-prices">
-          <div className="overflow-x-auto rounded-card border border-line bg-card">
-            <table className="w-full min-w-[520px] text-left text-[14px]">
+          {/* スマホ: 払い方ごとの枠に4つの値を縦に並べる（表を横に動かさなくても全部見える） */}
+          <h2 className="text-[15px] font-bold sm:hidden">{t.table.caption}</h2>
+          <ul className="mt-3 space-y-3 sm:hidden">
+            {offer.plans.map((p) => (
+              <li key={p.plan} className="rounded-card border border-line bg-card p-4">
+                <p className="text-[15px] font-bold">{t.table.names[p.plan]}</p>
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[14px]">
+                  <dt className="text-muted">{t.table.perMonth}</dt>
+                  <dd>{yen(p.perMonth)}</dd>
+                  <dt className="text-muted">{t.table.total}</dt>
+                  <dd>
+                    {yen(p.amount)}（{t.table.every[p.plan]}）
+                  </dd>
+                  <dt className="text-muted">{t.table.saving}</dt>
+                  <dd>{p.saving > 0 ? t.table.lessThanMonthly(yen(p.saving)) : t.table.none}</dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto rounded-card border border-line bg-card sm:block">
+            <table className="w-full text-left text-[14px]">
               <caption id="advisory-prices" className="px-4 pt-4 text-left text-[15px] font-bold">
                 {t.table.caption}
               </caption>
@@ -156,13 +175,31 @@ export default function AdvisoryApplyForm() {
           <TextField id="adv-contact" label={t.form.contact} value={contact} onChange={setContact} required labels={t.form.labels} error={err("contact")} maxLength={80} autoComplete="name" />
           <TextField id="adv-email" type="email" label={t.form.email} help={t.form.emailHelp} value={email} onChange={setEmail} required labels={t.form.labels} error={err("email")} maxLength={254} autoComplete="email" />
           <HoneypotField value={honey} onChange={setHoney} label="URL" />
+          {/* 同意: 利用規約とプライバシーポリシーの両方へのリンクを文の中に置く */}
           <div>
-            <ConsentField id="adv-consent" checked={consent} onChange={setConsent} text={t.form.consent} privacyLabel={t.form.privacyLabel} privacyHref={localizedPath("ja", pagePaths.privacy)} error={err("consent")} locale="ja" />
-            <p className="mt-2 pl-6 text-[13px]">
-              <Link href={advisoryTermsPath} className="underline" target="_blank">
-                {t.form.termsLabel}
-              </Link>
-            </p>
+            <label className="flex items-start gap-2 text-[14px]">
+              <input
+                id="adv-consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                aria-invalid={!!err("consent")}
+                aria-describedby={err("consent") ? "err-adv-consent" : undefined}
+                className="mt-1 h-4 w-4 accent-navy"
+              />
+              <span>
+                {t.form.consentBefore}
+                <Link href={advisoryTermsPath} className="underline" target="_blank">
+                  {t.form.termsLabel}
+                </Link>
+                {t.form.consentMiddle}
+                <Link href={localizedPath("ja", pagePaths.privacy)} className="underline" target="_blank">
+                  {t.form.privacyLabel}
+                </Link>
+                {t.form.consentAfter}
+              </span>
+            </label>
+            <FieldError id="err-adv-consent" text={err("consent")} />
           </div>
           {error && (
             <p role="alert" className="text-[14px] font-bold">

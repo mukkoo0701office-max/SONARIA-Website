@@ -15,10 +15,12 @@ const check = (name, ok, detail = "") => {
 for (const [vp, viewport] of Object.entries({ mobile: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } })) {
   const page = await (await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo" })).newPage();
   await page.goto(`${base}/ja/business/web/advisory/apply/`, { waitUntil: "networkidle" });
-  await page.locator("table").first().waitFor({ timeout: 10000 });
+  await page.locator('section[aria-labelledby="advisory-prices"]').waitFor({ timeout: 10000 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${vp}: 申込ページが横にはみ出さない`, overflow <= 1, `${overflow}px`);
   check(`${vp}: 料金の表に3つの払い方が並ぶ`, (await page.locator("tbody tr").count()) === 3);
+  // スマホは払い方ごとの枠、パソコンは表。見えている方に「月払いとの差額」が出ている
+  check(`${vp}: 月払いとの差額が見える`, await page.getByText("月払いより13,200円少ない").filter({ visible: true }).first().isVisible());
   await page.screenshot({ path: `${outDir}/${vp}-ja-advisory-apply.png`, fullPage: true });
   // 何も選ばずに送ると、誤りが出る
   await page.locator('button[type="submit"]').click();

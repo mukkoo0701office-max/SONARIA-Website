@@ -42,7 +42,10 @@ export const advisoryApplyCopy = {
     contact: "ご担当者のお名前",
     email: "メールアドレス",
     emailHelp: "お支払いの控えと、顧問のご連絡に使います。",
-    consent: "Web・AI 顧問の利用規約と、プライバシーポリシーに同意します",
+    // 同意の文は「Web・AI 顧問の〈利用規約〉と〈プライバシーポリシー〉に同意します」（〈〉はリンク）
+    consentBefore: "Web・AI 顧問の",
+    consentMiddle: "と",
+    consentAfter: "に同意します",
     termsLabel: "利用規約",
     privacyLabel: "プライバシーポリシー",
     submit: (yen: string) => `${yen}のお支払いへ進む`,
