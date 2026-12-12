@@ -99,8 +99,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     const nameSize = await firstCard.locator("p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     check(`${vp}: case card shows the name first and large`, nameSize >= 17, String(nameSize));
     check(`${vp}: case card has a turn badge`, (await firstCard.locator("span", { hasText: /あなたの番|相手待ち|予定あり|完了|入金待ち|入金済み|対応中|納品・実施済み|見積もり提示済み|予約確定/ }).count()) > 0);
-    // 画面下のタブ → 「その他」で残りのメニュー
-    check(`${vp}: bottom tabs visible`, await page.locator('nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).last().isVisible());
+    // ロゴの下のタブ（2026-12-12 に画面の下から上へ移した）→ 「その他」で残りのメニュー
+    check(`${vp}: top tabs visible in the header`, await page.locator('header nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).isVisible());
     await page.locator("button", { hasText: "その他" }).click();
     check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "収益" }).isVisible());
     await shot(page, `${vp}-more-sheet`, false);
