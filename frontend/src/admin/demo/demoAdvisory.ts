@@ -89,7 +89,7 @@ export function createDemoAdvisory(today: Date): AdvisoryPart {
       return wait({
         thisMonth: m(0), prevMonth: m(-1),
         categories: [{ month: m(0), category: "violin-solo", served: 420, direct: 140 }, { month: m(-1), category: "violin-solo", served: 1310, direct: 0 }, { month: m(-1), category: "string-quartet", served: 860, direct: 0 }],
-        placements: [{ month: m(0), placementId: "demo-ad-1", impressions: 140, clicks: 3 }],
+        placements: [{ month: m(0), placementId: "demo-ad-1", impressions: 140, clicks: 3, businessName: "（デモ）架空の弦楽器工房", category: "violin-solo" }],
         adsenseConnected: false,
       });
     },

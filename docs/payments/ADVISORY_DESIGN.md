@@ -109,7 +109,7 @@
 
 | 段階 | 内容 | 状態 |
 |---|---|---|
-| 1 | データベース・申込（公開の関数 `advisory`）・Webhook・管理人の Stripe 操作（関数 `advisory-admin`）・広告の配信（関数 `ads`）・申込ページ（`/ja/business/web/advisory/apply/`）・楽譜ページの広告枠 | この PR |
-| 2 | 管理画面（顧問契約の一覧と詳細・料金の設定・広告枠の作成と中身の登録・表示回数）。管理画面の整理（PR #201）のあとに作る | 次の PR |
+| 1 | データベース・申込（公開の関数 `advisory`）・Webhook・管理人の Stripe 操作（関数 `advisory-admin`）・広告の配信（関数 `ads`）・申込ページ（`/ja/business/web/advisory/apply/`）・楽譜ページの広告枠 | 済み（PR #208） |
+| 2 | 管理画面「顧問・広告枠」（`/admin/advisory/`。契約の一覧と詳細・払い方の変更の予約・料金と受付・広告枠の作成と中身の登録・表示回数）。広告枠ごとの数字に事業者名と分野を足す（`20261213000029_ad_stats_names.sql`。関数の置き換えだけ） | PR #210 |
 
-- 段階 1 のあいだ、価格・受付・広告の単価は管理画面の関数（`admin_advisory_add_price`・`admin_advisory_set_config`）でだけ変えられる。受付は停止中のまま
+- 価格・受付・広告の単価は、管理画面の「顧問・広告枠」→「料金と受付」で変える（中では `admin_advisory_add_price`・`admin_advisory_set_config` を呼ぶ）。受付は停止中のまま

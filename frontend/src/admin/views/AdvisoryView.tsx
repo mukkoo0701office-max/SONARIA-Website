@@ -338,7 +338,7 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
         {categoryName}
         <Badge tone={adTone[ad.status]}>{t.adStatus[ad.status]}</Badge>
         <span className="text-[12px] font-normal text-muted">
-          {fmtMoney(ad.amount, locale)}／{fmtNumber(ad.monthlyCap, locale)}
+          {t.adEdit.priceCap(fmtMoney(ad.amount, locale), fmtNumber(ad.monthlyCap, locale))}
         </span>
       </p>
       {ad.status === "pending" && (
@@ -351,6 +351,7 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
       )}
       {editable && (
         <div className="mt-3 grid gap-3">
+          <h4 className="text-[13px] font-bold">{t.adEdit.title}</h4>
           {(!ad.title || !ad.linkUrl) && <p className="text-[12px] text-muted">{t.adEdit.notShownYet}</p>}
           <Field label={t.adEdit.titleLabel} htmlFor={`ad-title-${ad.id}`}>
             <input id={`ad-title-${ad.id}`} className={inputClass} maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -585,7 +586,10 @@ function Stats() {
               <ul className="divide-y divide-line text-[13px]">
                 {d.placements.map((p) => (
                   <li key={`${p.month}-${p.placementId}`} className="flex flex-wrap justify-between gap-2 py-2">
-                    <span className="break-all">{p.month.slice(0, 7)}・{p.placementId.slice(0, 8)}</span>
+                    <span className="break-all">
+                      {p.month.slice(0, 7)}・{p.businessName ?? p.placementId.slice(0, 8)}
+                      {p.category && `（${catName(p.category)}）`}
+                    </span>
                     <span>
                       {t.impressions} {fmtNumber(p.impressions, locale)}・{t.clicks} {fmtNumber(p.clicks, locale)}
                     </span>

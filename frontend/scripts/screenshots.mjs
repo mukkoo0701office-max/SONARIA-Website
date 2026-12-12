@@ -669,20 +669,23 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator(adSel).first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-amazon-banner`, false);
 
-  // Google AdSense（未接続のためプレビューだけ枠の位置を表示）: 1 枠、表記は「広告」、
+  // 広告枠（未接続のためプレビューだけ枠の位置を表示）: 1 枠、表記は「広告」、
   // ダウンロードボタンの後ろで出典などを挟み、Amazon 枠より前
-  const adsense = page.locator("[data-ad-slot-preview]");
-  check(`${vpName}: work page has 1 AdSense slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
-  check(`${vpName}: AdSense slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
-  const adsenseOrder = await page.evaluate((sel) => {
+  // 日本語の楽譜ページは、顧問のオプションの直販広告が当たればそれ、当たらなければ AdSense を同じ場所に出す
+  // （プレビューは仮の直販広告を出す。docs/payments/ADVISORY_DESIGN.md）
+  const slotSel = "[data-ad-slot-preview], [data-ad-slot-sponsored]";
+  const adsense = page.locator(slotSel);
+  check(`${vpName}: work page has 1 ad slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
+  check(`${vpName}: ad slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
+  const adsenseOrder = await page.evaluate(([sel, slotSel]) => {
     const after = (a, b) => Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const slot = document.querySelector("[data-ad-slot-preview]");
+    const slot = document.querySelector(slotSel);
     const dls = [...document.querySelectorAll("a[download]")];
     const faq = document.querySelector('section[aria-labelledby="sources"]');
     const amazon = document.querySelector(sel);
     return dls.every((d) => after(d, slot)) && after(faq, slot) && after(slot, amazon);
-  }, adSel);
-  check(`${vpName}: AdSense slot is after downloads + sources and before Amazon`, adsenseOrder);
+  }, [adSel, slotSel]);
+  check(`${vpName}: ad slot is after downloads + sources and before Amazon`, adsenseOrder);
   await adsense.first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-adsense`, false);
 

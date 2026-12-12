@@ -39,7 +39,7 @@ export default function SponsoredSlot({ unit, category, direct, t }: Props) {
   if (!ad) return <AdSenseSlot unit={unit} t={t} />;
 
   return (
-    <aside aria-label={t.label} className={`my-10 border-y border-line py-4 ${adsenseUnitReady(unit) ? "min-h-[290px]" : ""}`}>
+    <aside aria-label={t.label} data-ad-slot-sponsored={unit} className={`my-10 border-y border-line py-4 ${adsenseUnitReady(unit) ? "min-h-[290px]" : ""}`}>
       <p className="mb-2 text-[11px] font-semibold tracking-wide text-muted">{t.label}</p>
       <a
         href={ad.link}

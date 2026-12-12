@@ -519,7 +519,7 @@ export type AdStats = {
   thisMonth: string;
   prevMonth: string;
   categories: { month: string; category: string; served: number; direct: number }[];
-  placements: { month: string; placementId: string; impressions: number; clicks: number }[];
+  placements: { month: string; placementId: string; impressions: number; clicks: number; businessName?: string; category?: string }[];
   adsenseConnected: boolean;
 };
 export type AdPlacementPatch = { title?: string | null; body?: string | null; link_url?: string | null; image_path?: string | null; status?: "active" | "paused" };
