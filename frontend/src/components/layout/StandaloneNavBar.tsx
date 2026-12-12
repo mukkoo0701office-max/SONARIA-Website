@@ -38,8 +38,19 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 //   縮むときは、広いバーが下の中央へ向かって縮みながら消え、同じ位置から小さな丸が現れる（iOS の動きの曲線に近い cubic-bezier）
 // - iPad・横向きは中央に 600px まで。左右と下の safe-area を避ける。320px の画面でも住所は … で省略する
 // - Android は manifest が display: browser なので、ホーム画面から開いても Chrome の画面が付き、このバーは出ない
-// - 管理画面には出さない（管理画面は別のレイアウトで、自前の移動手段がある）
-export default function StandaloneNavBar({ copy, locale, scoresPath }: { copy: Copy; locale: string; scoresPath: string }) {
+// - 管理画面にも同じバーを出す（2026-12-12 運営者の指示「アドレスバーは本ホームページと同じようなのを下部に」）。
+//   管理画面のトップは /admin/dashboard/ なので、戻る先のトップは AdminShell から home で差し替える
+export default function StandaloneNavBar({
+  copy,
+  locale,
+  scoresPath,
+  home,
+}: {
+  copy: Copy;
+  locale: string;
+  scoresPath: string;
+  home?: { href: string; isHome: (pathname: string) => boolean };
+}) {
   const pathname = usePathname();
   const [standalone, setStandalone] = useState(false);
   const [address, setAddress] = useState("");
@@ -145,10 +156,10 @@ export default function StandaloneNavBar({ copy, locale, scoresPath }: { copy: C
       scrollRef.current = { lastY: window.scrollY, acc: 0, collapsed: false };
       setCollapsed(false);
       setCanGoBack(stack.length > 1 && window.history.length > 1);
-      setAtHome(isLocaleHome(url, basePath, locale));
+      setAtHome(home ? home.isHome(url) : isLocaleHome(url, basePath, locale));
       setAddress(compactAddress(window.location.href));
     },
-    [locale],
+    [locale, home],
   );
 
   // ページが変わるたびに数え直す。
@@ -177,7 +188,7 @@ export default function StandaloneNavBar({ copy, locale, scoresPath }: { copy: C
 
   if (!standalone) return null;
 
-  const homeHref = withBasePath(`/${locale}/`);
+  const homeHref = home ? home.href : withBasePath(`/${locale}/`);
   const backDisabled = !canGoBack && atHome;
 
   function goBack() {
@@ -311,6 +322,15 @@ export default function StandaloneNavBar({ copy, locale, scoresPath }: { copy: C
                   className={`h-10 w-full truncate rounded-full bg-transparent px-3 text-base text-ink placeholder:text-muted focus:bg-subtle/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-navy ${editing ? "text-left" : "text-center"}`}
                 />
               </form>
+
+              {/* 更新（2026-12-12 運営者の指示。ホーム画面から開くと Safari の更新ボタンが無いため） */}
+              <button type="button" onClick={() => window.location.reload()} aria-label={copy.reload} title={copy.reload} className={iconBtn}>
+                {/* 更新: 丸い矢印（自前で描いたもの） */}
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+                  <path d="M19.5 4.5v4h-4" />
+                </svg>
+              </button>
 
               <button type="button" onClick={share} aria-label={copy.share} title={copy.share} className={iconBtn}>
                 {/* 共有: 3つの点を線で結んだ図形（自前で描いたもの） */}

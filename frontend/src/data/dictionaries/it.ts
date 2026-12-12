@@ -1368,6 +1368,7 @@ export const it: Dictionary = {
     share: "Condividi o apri nel browser",
     copied: "Link copiato",
     expand: "Mostra la barra degli indirizzi",
+    reload: "Ricarica la pagina",
   },
   shareList: {
     add: "Aggiungi alla lista",

@@ -1405,6 +1405,7 @@ export const ja: Dictionary = {
     share: "共有・ブラウザで開く",
     copied: "リンクをコピーしました",
     expand: "アドレスバーを表示",
+    reload: "ページを更新",
   },
   shareList: {
     add: "リストに追加",
