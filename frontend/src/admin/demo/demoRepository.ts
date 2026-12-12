@@ -2,6 +2,7 @@
 // メール送信・外部サービスへの接続は一切しない。返信は status: "not_connected" で記録する
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
+import { createDemoAdvisory } from "./demoAdvisory";
 import type { AdminRepository, InquiryPatch } from "../repository";
 import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WorkVideoAdminRow } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
@@ -105,6 +106,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     })[code] ?? { title: code, steps: [] };
   return {
     kind: "demo",
+    // Web・AI 顧問と広告枠（架空のデータ）
+    ...createDemoAdvisory(today),
     lessons,
 
     listPrices: () => wait([...prices].sort((a, b) => a.service.localeCompare(b.service) || a.item.localeCompare(b.item) || b.effectiveFrom.localeCompare(a.effectiveFrom))),

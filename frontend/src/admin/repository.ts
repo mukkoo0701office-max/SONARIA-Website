@@ -37,6 +37,13 @@ import type { BankAccount, NextAction, InquiryBox,
   WorkVideoAction,
   WorkVideoAdminRow,
   WorkVideoRunToday,
+  AdPlacementPatch,
+  AdStats,
+  AdvisoryConfig,
+  AdvisoryContract,
+  AdvisoryDetail,
+  AdvisoryPlan,
+  AdvisoryPrice,
 } from "./types";
 
 export type RepositoryKind = "demo" | "server";
@@ -138,6 +145,27 @@ export interface AdminRepository {
   listWorkVideos(): Promise<{ rows: WorkVideoAdminRow[]; today: WorkVideoRunToday | null }>;
   /** 固定（pin・動画 ID が要る）・固定を外す・いまの動画を止めて次の予備へ・この作品は出さない／戻す */
   setWorkVideo(workId: string, action: WorkVideoAction, videoId?: string): Promise<void>;
+
+  // Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md）。状態の変化は Stripe の通知だけで起きる
+  /** 受付・最低月数・ポータル・広告の単価と上限、料金の履歴 */
+  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[] }>;
+  /** 料金を足す（有効開始日は今日以降。今日から有効な行は書き換えない） */
+  addAdvisoryPrice(plan: AdvisoryPlan, amount: number, effectiveFrom: string, note?: string): Promise<void>;
+  /** 設定を変える（渡したキーだけ）。受付を始めるのは 3 つの料金がそろってから（サーバーが確かめる） */
+  setAdvisoryConfig(patch: Partial<AdvisoryConfig>): Promise<void>;
+  listAdvisory(): Promise<AdvisoryContract[]>;
+  getAdvisory(id: string): Promise<AdvisoryDetail>;
+  /** 払い方の変更を予約する（今の期間の終わりから） */
+  switchAdvisoryPlan(id: string, plan: AdvisoryPlan): Promise<void>;
+  /** 広告枠を作り、お客さまに送る決済画面の URL を返す */
+  createAdPlacement(contractId: string, category: string): Promise<{ placementId: string; amount: number; url: string }>;
+  /** 支払い前の広告枠の決済画面を作り直す */
+  adCheckoutAgain(placementId: string): Promise<{ placementId: string; amount: number; url: string }>;
+  updateAdPlacement(id: string, patch: AdPlacementPatch): Promise<void>;
+  /** 広告の画像を公開のバケット ad-creatives に置き、保存先のパスを返す（中身の登録は updateAdPlacement で） */
+  uploadAdImage(placementId: string, file: File): Promise<string>;
+  /** 楽譜ページの表示回数（前月・今月）と広告枠ごとの数字 */
+  adStats(): Promise<AdStats>;
 
   listTeacherApplications(): Promise<TeacherApplication[]>;
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;

@@ -28,6 +28,7 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
 } from "../types";
 import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
+import { createAdvisoryRepo } from "./advisoryRepo";
 import { classifyPath } from "../aggregate";
 import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 
@@ -285,6 +286,8 @@ export function createSupabaseRepository(): AdminRepository {
   return {
     kind: "server",
     lessons: createSupabaseLessonRepo(),
+    // Web・AI 顧問と広告枠（docs/payments/ADVISORY_DESIGN.md）
+    ...createAdvisoryRepo(),
 
     async listInquiries(box) {
       // 箱ごとの条件（迷惑な送信だった案件はゴミ箱に入っている）

@@ -22,6 +22,7 @@ export const adminRoutes = {
   prices: "/admin/prices/",
   analytics: "/admin/analytics/",
   videos: "/admin/videos/",
+  advisory: "/admin/advisory/",
 } as const;
 
 export const inputClass = "w-full rounded-control border border-muted bg-card px-3 py-2 text-[14px] text-ink";
