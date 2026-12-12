@@ -21,6 +21,7 @@ export type ContentSection = {
   paragraphs?: readonly string[];
   items?: readonly string[];
   ordered?: boolean; // 手順など番号付きの箇条書きにする
+  links?: readonly { label: string; href: string }[]; // 外部の規約などへのリンク（別のタブで開く）
 };
 
 export type ContentCopy = {
@@ -687,6 +688,15 @@ export type Dictionary = {
       features: string;
       performanceTips: string;
       videos: string;
+      // 演奏動画（YouTube。押したときだけ読み込む。src/components/library/WorkVideo.tsx）
+      performanceVideo: {
+        title: string;
+        play: (title: string) => string; // 再生ボタンの読み上げ
+        iframeTitle: (title: string) => string;
+        channel: string;
+        watchOnYouTube: string;
+        note: string; // 押すと YouTube から読み込むことの説明
+      };
       sources: string;
       published: string;
       updated: string;

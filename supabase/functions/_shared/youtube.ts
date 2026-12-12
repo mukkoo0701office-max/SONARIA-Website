@@ -1,0 +1,343 @@
+// 作品ページの演奏動画（YouTube）の候補の選び方。外部とは通信しない純粋な関数だけを置く（単体テスト: frontend/tests/workVideos.test.mjs）
+// 運営者の承認（2026-12-12）: 作品ごとに YouTube の演奏動画を 1 本、自動で選んで作品ページに添える。
+// 使う側: supabase/functions/work-videos-refresh/index.ts（YouTube Data API v3 を呼び、結果をデータベースに保存する）
+//
+// 点数の考え方（数字が大きいほど良い）:
+//   人気   log10(再生回数 + 1)。1 万回で 4、100 万回で 6。対数なので再生回数だけで決まらない
+//   評価   高評価の割合（高評価 ÷ 再生回数）。4% で満点の 3。再生回数が少ない（100 回未満）・高評価が非公開のときは中立の値
+//   公式   「- Topic」チャンネル（レーベルが配信する公式の音源）+2.5、YouTube が権利つきと判定した動画（licensedContent）+1、
+//          オーケストラ・レーベル・演奏団体らしいチャンネル +1.5
+//   不一致 題名に作曲家が無い -3（説明文にだけある -1）、題名に作品（作品番号・曲名）が無い -3、90 秒未満 -8、3 時間超 -2、
+//          カバー・弾いてみた・解説・カラオケ・ゲーム・MIDI などの語 -10（人気と評価の項の最大より大きく、事実上は選ばれない）
+//   下限 2 点に届かない動画は予備にも入れない
+// 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画
+
+/** 作品の検索に使う項目（サイトが /data/work-videos.json に書き出す。frontend/src/app/data/work-videos.json/route.ts） */
+export type WorkQuery = {
+  id: string;
+  composer: { en: string; short?: string; original?: string; ja?: string; shortJa?: string; aliases?: string[] };
+  title: { en: string; ja?: string; original?: string };
+  catalog: { type: string; value: string }[];
+};
+
+/** YouTube の動画 1 本（videos.list と channels.list の応答から、点数付けに使う項目だけ） */
+export type Candidate = {
+  videoId: string;
+  title: string;
+  description: string;
+  channelId: string;
+  channelTitle: string;
+  channelDescription: string;
+  durationSec: number;
+  views: number;
+  likes: number | null; // 高評価が非公開なら null
+  licensedContent: boolean;
+  embeddable: boolean;
+  ageRestricted: boolean;
+  live: boolean; // liveBroadcastContent が none 以外（配信中・予定）
+  public: boolean; // privacyStatus = public かつ uploadStatus = processed
+};
+
+export type SourceFlag = "topic" | "licensed" | "official_channel";
+export type Ranked = { videoId: string; title: string; channelTitle: string; score: number; flags: SourceFlag[] };
+
+// ── 文字の正規化 ──────────────────────────────────────────
+/** 小文字・ラテン文字のアクセント記号を外す・記号を空白に（日本語の文字はそのまま） */
+export function normalize(s: string): string {
+  return s
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    // かなの濁点・半濁点は分けたままだと記号として消えるので、組み直す（ブ を フ にしない）
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/ß/g, "ss")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+/** 空白も外した形（作品番号の照合・日本語の照合に使う） */
+export const compact = (s: string): string => normalize(s).replace(/\s+/g, "");
+
+// ── 作品番号 ──────────────────────────────────────────
+// サイトの表記（catalogLabel）と同じ接頭辞。検索語には「Op. 18 No. 1」の形で入れる
+const PREFIX: Record<string, string> = { op: "Op.", bwv: "BWV", k: "K.", rv: "RV", hob: "Hob.", d: "D.", woo: "WoO", other: "" };
+// 照合に使う接頭辞（空白・点を外した小文字）。K はケッヘル番号の KV も認める
+const MATCH_PREFIX: Record<string, string[]> = { op: ["op", "opus"], bwv: ["bwv"], k: ["kv", "k"], rv: ["rv"], hob: ["hob"], d: ["d"], woo: ["woo"] };
+
+/** 検索語の作品番号（例 op/"18-1" → "Op. 18 No. 1"、bwv/"1007–1012" → "BWV 1007"） */
+export function catalogText(c: { type: string; value: string }): string {
+  const prefix = PREFIX[c.type] ?? "";
+  const first = c.value.split(/[,，]/)[0].trim().split(/[–—~〜]/)[0].trim();
+  const m = /^(\d+[a-z]?)-(\d+)$/i.exec(first);
+  const value = m ? `${m[1]} No. ${m[2]}` : first;
+  return prefix ? `${prefix} ${value}` : value;
+}
+
+/** 題名に作品番号が入っているか（normalize した題名で照合。「Op.18」が「Op.180」に、「K.525」が「Book 525」に当たらないよう、前後を確かめる） */
+export function hasCatalog(titleNorm: string, catalog: WorkQuery["catalog"]): boolean {
+  for (const c of catalog) {
+    const prefixes = MATCH_PREFIX[c.type];
+    if (!prefixes) continue;
+    const num = /\d+/.exec(c.value)?.[0];
+    if (!num) continue;
+    for (const p of prefixes) {
+      const re = new RegExp(`(^|[^a-z0-9])${p}\\s*0*${num}(?!\\d)`);
+      if (re.test(titleNorm)) return true;
+    }
+  }
+  return false;
+}
+
+// ── 曲名・作曲家の照合 ─────────────────────────────────────
+// 曲名の語のうち、照合に使わない語（調性・番号の語など。どの曲にも出てくる）
+const STOP = new Set([
+  "in", "no", "nr", "op", "for", "and", "the", "of", "a", "an", "major", "minor", "flat", "sharp", "dur", "moll", "with", "from", "on",
+  "b", "c", "d", "e", "f", "g", "h", "bwv", "k", "kv", "rv", "hob", "woo", "de", "la", "le", "et", "pour", "und", "fur",
+]);
+
+/** 曲名の手がかりになる語（3 文字以上・数字は除く） */
+export function titleTokens(title: string): string[] {
+  return [...new Set(normalize(title).split(" ").filter((w) => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)))];
+}
+
+/** 題名に作品が入っているか: 作品番号、英語・原語の曲名の語の 6 割以上、日本語の曲名（空白を外して）のどれか */
+export function matchesWork(videoTitle: string, w: WorkQuery): boolean {
+  const n = normalize(videoTitle);
+  const c = n.replace(/\s+/g, "");
+  if (hasCatalog(n, w.catalog)) return true;
+  const words = new Set(n.split(" "));
+  for (const t of [w.title.en, w.title.original]) {
+    if (!t) continue;
+    const tokens = titleTokens(t);
+    if (tokens.length === 0) continue;
+    const hit = tokens.filter((x) => words.has(x)).length;
+    if (hit / tokens.length >= 0.6) return true;
+  }
+  // 日本語の曲名は「調」より前の部分で照合する（「ヴァイオリン協奏曲第1番 イ短調」→「ヴァイオリン協奏曲第1番」）
+  const ja = w.title.ja ? compact(w.title.ja.split(/[\s　]/)[0]) : "";
+  return ja.length >= 2 && c.includes(ja);
+}
+
+/** 作曲家の名前の候補（姓・短い名前・原語・日本語・別名） */
+export function composerNames(w: WorkQuery): string[] {
+  const last = (s?: string) => (s ? s.trim().split(/\s+/).pop() : undefined);
+  const names = [w.composer.short, last(w.composer.en), last(w.composer.original), w.composer.shortJa, ...(w.composer.aliases ?? [])];
+  return [...new Set(names.filter((x): x is string => !!x).map(compact).filter((x) => x.length >= 3 || /[^\x00-\x7f]/.test(x)))];
+}
+
+export function mentionsComposer(text: string, w: WorkQuery): boolean {
+  const c = compact(text);
+  return composerNames(w).some((name) => c.includes(name));
+}
+
+// ── 不適切な動画の語 ───────────────────────────────────────
+// 演奏ではない・別の楽器の編曲・教材などの動画（題名で判定。大文字小文字・アクセントは区別しない）
+const BAD_WORDS = [
+  "cover", "tutorial", "karaoke", "reaction", "react", "game", "gameplay", "minecraft", "midi", "synthesia", "piano tutorial",
+  "lesson", "how to play", "play along", "playalong", "backing track", "accompaniment track", "8 bit", "8bit", "ringtone",
+  "slowed", "sped up", "nightcore", "remix", "trap", "lofi", "lo fi", "meme", "fortnite", "roblox", "ai cover",
+  "弾いてみた", "ひいてみた", "演奏してみた", "歌ってみた", "カラオケ", "伴奏音源", "マイクラ", "ゲーム", "解説", "レッスン",
+];
+const BAD_RE = new RegExp(`(^|[^\\p{L}\\p{N}])(${BAD_WORDS.map((w) => normalize(w).replace(/\s+/g, "\\s*")).join("|")})(?=$|[^\\p{L}\\p{N}])`, "u");
+// 日本語の語は前後が文字でも当てる（日本語は語の区切りに空白を使わないため）
+const BAD_JA = BAD_WORDS.filter((w) => /[^\x00-\x7f]/.test(w)).map(normalize);
+
+export function hasBadWord(title: string): boolean {
+  const n = normalize(title);
+  return BAD_RE.test(n) || BAD_JA.some((w) => n.includes(w));
+}
+
+// ── 公式らしいチャンネル ─────────────────────────────────────
+const OFFICIAL_RE =
+  /\b(orchestra|orchester|orchestre|orquesta|orchestra|philharmoni\w*|symphon\w*|sinfoni\w*|ensemble|quartet\w*|quartett|quatuor|cuarteto|chamber|kammer\w*|records|recordings|classics|classical|deutsche grammophon|decca|warner|naxos|sony|harmonia mundi|bis records|chandos|hyperion|alpha classics|erato|ecm|medici|arte concert|official|vevo|festival|conservator\w*|hochschule|academy|akademie|radio|wiener|berliner|london)\b|交響楽団|管弦楽団|フィルハーモニー|弦楽四重奏団|合奏団|室内管弦楽団|公式|レーベル|音楽大学/;
+
+/** 「- Topic」チャンネル（YouTube が自動で作るアーティスト・レーベルの公式音源のチャンネル） */
+export const isTopicChannel = (channelTitle: string): boolean => /\s-\s(Topic|トピック)$/i.test(channelTitle.trim());
+
+export function sourceFlags(c: Candidate): SourceFlag[] {
+  const flags: SourceFlag[] = [];
+  if (isTopicChannel(c.channelTitle)) flags.push("topic");
+  if (c.licensedContent) flags.push("licensed");
+  if (!isTopicChannel(c.channelTitle) && (OFFICIAL_RE.test(c.channelTitle.toLowerCase()) || OFFICIAL_RE.test(c.channelDescription.slice(0, 500).toLowerCase()))) {
+    flags.push("official_channel");
+  }
+  return flags;
+}
+
+// ── 除外と点数 ───────────────────────────────────────────
+export const MIN_DURATION_SEC = 90;
+const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** 使えない動画の理由（使えるなら null） */
+export function exclusionReason(c: Candidate, blocked: ReadonlySet<string>): string | null {
+  if (!VIDEO_ID.test(c.videoId)) return "invalid_id";
+  if (blocked.has(c.videoId)) return "blocked";
+  if (!c.embeddable) return "not_embeddable";
+  if (c.ageRestricted) return "age_restricted";
+  if (c.live) return "live";
+  if (!c.public) return "not_public";
+  if (c.durationSec <= 0) return "no_duration";
+  return null;
+}
+
+/** ISO 8601 の長さ（PT1H2M3S）を秒に。読めなければ 0 */
+export function parseDuration(iso: string): number {
+  const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(iso ?? "");
+  if (!m) return 0;
+  const [, d, h, min, s] = m.map((x) => Number(x ?? 0));
+  return d * 86400 + h * 3600 + min * 60 + s;
+}
+
+export function popularityTerm(views: number): number {
+  return Math.log10(Math.max(0, views) + 1);
+}
+
+/** 高評価の割合の項（0〜3）。再生 100 回未満・高評価が非公開は中立の 1 */
+export function likeTerm(views: number, likes: number | null): number {
+  if (likes == null || views < 100) return 1;
+  const ratio = Math.max(0, likes) / views;
+  return 3 * Math.min(ratio, 0.04) / 0.04;
+}
+
+export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; flags: SourceFlag[]; workMatch: boolean; composerMatch: boolean } {
+  const flags = sourceFlags(c);
+  let score = popularityTerm(c.views) + likeTerm(c.views, c.likes);
+  if (flags.includes("topic")) score += 2.5;
+  if (flags.includes("licensed")) score += 1;
+  if (flags.includes("official_channel")) score += 1.5;
+
+  const workMatch = matchesWork(c.title, w);
+  const inTitle = mentionsComposer(c.title, w);
+  // 「- Topic」の動画は題名に作曲家が無く、説明文（Provided to YouTube by …）にだけ書かれることが多い
+  const inDescription = !inTitle && mentionsComposer(c.description.slice(0, 1500), w);
+  if (!workMatch) score -= 3;
+  if (!inTitle) score -= inDescription ? 1 : 3;
+  if (c.durationSec < MIN_DURATION_SEC) score -= 8;
+  if (c.durationSec > 3 * 3600) score -= 2;
+  if (hasBadWord(c.title)) score -= 10;
+  return { score: Math.round(score * 1000) / 1000, flags, workMatch, composerMatch: inTitle || inDescription };
+}
+
+/**
+ * 候補を並べて上位を返す（1 本目を表示、残りは予備）。除外した動画・作曲家も作品も当たらない動画・
+ * 点数が下限（minScore）に届かない動画は入れない。同じ点数なら再生回数の多い順
+ */
+export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterable<string> = [], keep = 3, minScore = 2): Ranked[] {
+  const block = new Set(blocked);
+  const seen = new Set<string>();
+  const scored: (Ranked & { views: number })[] = [];
+  for (const c of cands) {
+    if (seen.has(c.videoId)) continue;
+    seen.add(c.videoId);
+    if (exclusionReason(c, block)) continue;
+    const s = scoreCandidate(w, c);
+    if (!s.workMatch && !s.composerMatch) continue;
+    if (s.score < minScore) continue;
+    scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, views: c.views });
+  }
+  scored.sort((a, b) => b.score - a.score || b.views - a.views);
+  return scored.slice(0, keep).map(({ views: _views, ...r }) => r);
+}
+
+/** search.list の q（作曲家・曲名・作品番号。曲名に作品番号が入っていれば重ねない） */
+export function buildSearchQuery(w: WorkQuery): string {
+  const composer = w.composer.short || w.composer.en.split(/\s+/).pop() || w.composer.en;
+  const parts = [composer, w.title.en];
+  const cat = w.catalog[0] ? catalogText(w.catalog[0]) : "";
+  if (cat && !hasCatalog(normalize(w.title.en), w.catalog)) parts.push(cat);
+  return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 200);
+}
+
+// ── 1 日分の対象の選び方 ─────────────────────────────────────
+export const REFRESH_DAYS = 25; // YouTube API サービスの規約（保存した情報は 30 日以内に更新する）より早めに検索し直す
+export const MAX_AGE_DAYS = 30; // これより古い情報は公開しない・消す
+
+export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null };
+
+/**
+ * 今日検索する作品（未確認 → 確認が古い順）と、固定した動画の情報を取り直す作品を選ぶ。
+ * 動画を止めた作品は検索しない。固定した作品は検索せず、videos.list（1 単位）で題名だけ取り直す
+ */
+export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limit: number): { search: WorkQuery[]; pinned: { work: WorkQuery; videoId: string }[] } {
+  const byId = new Map(rows.map((r) => [r.work_id, r]));
+  const cutoff = now.getTime() - REFRESH_DAYS * 864e5;
+  const old = (iso: string | null) => !iso || Date.parse(iso) < cutoff;
+  const due: { w: WorkQuery; at: number }[] = [];
+  const pinned: { work: WorkQuery; videoId: string }[] = [];
+  for (const w of works) {
+    const r = byId.get(w.id);
+    if (r?.admin_blocked) continue;
+    if (r?.admin_pinned_video_id) {
+      if (old(r.pinned_checked_at)) pinned.push({ work: w, videoId: r.admin_pinned_video_id });
+      continue;
+    }
+    if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : -Infinity });
+  }
+  due.sort((a, b) => a.at - b.at || a.w.id.localeCompare(b.w.id));
+  return { search: due.slice(0, Math.max(0, limit)).map((d) => d.w), pinned };
+}
+
+/** /data/work-videos.json の検査。形の違う行は捨てる */
+export function parseWorkList(v: unknown, max = 5000): WorkQuery[] {
+  const list = (v && typeof v === "object" && Array.isArray((v as { works?: unknown }).works) ? (v as { works: unknown[] }).works : []) as unknown[];
+  const str = (x: unknown, n = 300) => (typeof x === "string" && x.trim() ? x.trim().slice(0, n) : undefined);
+  const out: WorkQuery[] = [];
+  for (const raw of list.slice(0, max)) {
+    if (!raw || typeof raw !== "object") continue;
+    const r = raw as Record<string, unknown>;
+    const c = (r.composer ?? {}) as Record<string, unknown>;
+    const t = (r.title ?? {}) as Record<string, unknown>;
+    const id = str(r.id, 81);
+    const en = str(c.en);
+    const titleEn = str(t.en);
+    if (!id || !/^[a-z0-9][a-z0-9-]{1,80}$/.test(id) || !en || !titleEn) continue;
+    out.push({
+      id,
+      composer: {
+        en,
+        short: str(c.short),
+        original: str(c.original),
+        ja: str(c.ja),
+        shortJa: str(c.shortJa),
+        aliases: Array.isArray(c.aliases) ? c.aliases.map((a) => str(a, 80)).filter((a): a is string => !!a).slice(0, 10) : undefined,
+      },
+      title: { en: titleEn, ja: str(t.ja), original: str(t.original) },
+      catalog: Array.isArray(r.catalog)
+        ? (r.catalog as unknown[]).flatMap((x) => {
+            const o = (x ?? {}) as Record<string, unknown>;
+            const type = str(o.type, 10);
+            const value = str(o.value, 40);
+            return type && value ? [{ type, value }] : [];
+          }).slice(0, 5)
+        : [],
+    });
+  }
+  return out;
+}
+
+/** YouTube の videos.list の 1 件を Candidate に（チャンネルの説明は channels.list から別に渡す） */
+// deno-lint-ignore no-explicit-any
+export function toCandidate(item: any, channelDescription = ""): Candidate | null {
+  if (!item || typeof item.id !== "string") return null;
+  const sn = item.snippet ?? {};
+  const cd = item.contentDetails ?? {};
+  const st = item.statistics ?? {};
+  const status = item.status ?? {};
+  const num = (x: unknown) => (typeof x === "string" || typeof x === "number") && Number.isFinite(Number(x)) ? Number(x) : null;
+  return {
+    videoId: item.id,
+    title: String(sn.title ?? ""),
+    description: String(sn.description ?? ""),
+    channelId: String(sn.channelId ?? ""),
+    channelTitle: String(sn.channelTitle ?? ""),
+    channelDescription,
+    durationSec: parseDuration(String(cd.duration ?? "")),
+    views: num(st.viewCount) ?? 0,
+    likes: num(st.likeCount),
+    licensedContent: cd.licensedContent === true,
+    // status が無い応答（part に status を入れなかった）では埋め込み可否が分からないので、使えないものとして扱う
+    embeddable: status.embeddable === true,
+    ageRestricted: cd.contentRating?.ytRating === "ytAgeRestricted",
+    live: (sn.liveBroadcastContent ?? "none") !== "none",
+    public: status.privacyStatus === "public" && (status.uploadStatus ?? "processed") === "processed",
+  };
+}

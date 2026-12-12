@@ -561,38 +561,51 @@ export const it: Dictionary = {
           ],
         },
         {
-          heading: "6. Informazioni inviate a terzi",
+          heading: "6. Video delle esecuzioni (YouTube)",
+          paragraphs: [
+            "Le pagine delle opere della biblioteca di spartiti presentano video di esecuzioni pubblicati su YouTube. STRAURA utilizza i Servizi API di YouTube per scegliere questi video. I contenuti mostrati tramite i Servizi API di YouTube sono soggetti ai Termini di servizio di YouTube e alle Norme sulla privacy di Google.",
+            "Quando apri la pagina di un’opera, viene caricata solo la miniatura del video dal server di immagini di YouTube (i.ytimg.com). In quel momento l’indirizzo IP del tuo dispositivo e le informazioni sul browser vengono inviati a Google LLC. Il video vero e proprio viene caricato solo quando premi riproduci, tramite l’incorporamento con privacy avanzata (youtube-nocookie.com). Quando lo riproduci, YouTube può registrare informazioni sulla visione tramite cookie e tecnologie simili.",
+            "Dai Servizi API di YouTube, STRAURA conserva solo l’ID, il titolo e il nome del canale del video. Non inviamo alcuna informazione su di te ai Servizi API di YouTube. Le informazioni conservate vengono aggiornate o cancellate entro 30 giorni.",
+          ],
+          links: [
+            { label: "Termini di servizio di YouTube", href: "https://www.youtube.com/t/terms" },
+            { label: "Norme sulla privacy di Google", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. Informazioni inviate a terzi",
           paragraphs: ["Quando usi il Sito, alcune informazioni che ti riguardano vengono inviate alle seguenti società."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): pagine visitate, identificatori come i cookie, indirizzo IP e informazioni sul dispositivo — per l’analisi e per la pubblicazione e la misurazione degli annunci",
             "Cloudflare, Inc. (distribuzione del Sito e degli spartiti PDF): indirizzo IP e informazioni sul browser quando visualizzi pagine o scarichi file — per distribuire il Sito e i file e prevenire accessi non autorizzati",
             "Supabase, Inc. (invio dei moduli, conservazione degli allegati e registrazione dei pagamenti): le informazioni inserite nei nostri moduli, i file allegati e le registrazioni dei pagamenti — per ricevere e gestire domande, richieste e candidature degli insegnanti",
             "Stripe, Inc. (pagamento con carta, una volta introdotto): importo e valuta del pagamento, nome e indirizzo e-mail, dati della carta (ricevuti direttamente da Stripe) — per elaborare i pagamenti e prevenire le frodi",
+            "Google LLC (YouTube, per i video delle esecuzioni nelle pagine delle opere): indirizzo IP e informazioni sul browser al caricamento delle miniature e, se riproduci un video, informazioni sulla visione e identificatori come i cookie — per mostrare e riprodurre il video",
             "Amazon.com, Inc. e società collegate: informazioni sul sito di Amazon se fai clic su un link a un prodotto — per misurare le commissioni di affiliazione",
           ],
         },
         {
-          heading: "7. Comunicazione a terzi",
+          heading: "8. Comunicazione a terzi",
           paragraphs: ["Non comunichiamo dati personali a terzi senza il tuo consenso, salvo quando richiesto dalla legge."],
         },
         {
-          heading: "8. Sicurezza",
+          heading: "9. Sicurezza",
           paragraphs: ["Gestiamo i dati personali in modo adeguato, ad esempio limitando chi può accedervi, per prevenire fughe, perdite o danni. I documenti di verifica e i recapiti degli insegnanti non vengono mai resi pubblici."],
         },
         {
-          heading: "9. Visitatori dal SEE, dal Regno Unito e dalla Svizzera",
+          heading: "10. Visitatori dal SEE, dal Regno Unito e dalla Svizzera",
           paragraphs: ["Per i visitatori da queste regioni, i cookie di Google Analytics e pubblicitari non vengono utilizzati finché non viene dato il consenso (modalità di consenso di Google).", "Quando inizierà la pubblicazione degli annunci, chiederemo il tuo consenso ai cookie tramite uno strumento di gestione del consenso certificato da Google («Privacy e messaggi» di Google). Puoi usare il Sito anche senza dare il consenso; in tal caso potresti vedere annunci non personalizzati o limitati. Puoi modificare o revocare il consenso in qualsiasi momento dallo stesso avviso."],
         },
         {
-          heading: "10. Accesso, rettifica e cancellazione",
+          heading: "11. Accesso, rettifica e cancellazione",
           paragraphs: ["Per richiedere l’accesso ai tuoi dati personali, la loro rettifica, la sospensione dell’uso o la cancellazione, contattaci tramite la pagina dei contatti. Risponderemo dopo aver verificato la tua identità."],
         },
         {
-          heading: "11. Modifiche",
+          heading: "12. Modifiche",
           paragraphs: ["Possiamo aggiornare la presente informativa quando necessario. Le modifiche hanno effetto dalla pubblicazione su questa pagina."],
         },
       ],
-      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni).",
+      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni). Modificata il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube) nelle pagine delle opere).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -1208,6 +1221,14 @@ export const it: Dictionary = {
       features: "Caratteristiche musicali",
       performanceTips: "Note per l’esecuzione",
       videos: "Registrazioni e video",
+      performanceVideo: {
+        title: "Video dell’esecuzione",
+        play: (title) => `Riproduci il video dell’esecuzione di ${title}`,
+        iframeTitle: (title) => `Video dell’esecuzione di ${title} (YouTube)`,
+        channel: "Canale",
+        watchOnYouTube: "Guarda su YouTube",
+        note: "Il video viene caricato da YouTube (youtube-nocookie.com) solo quando premi riproduci. STRAURA lo sceglie automaticamente tra i video pubblicati su YouTube.",
+      },
       sources: "Fonti",
       published: "Pubblicato",
       updated: "Aggiornato",

@@ -561,38 +561,51 @@ export const es: Dictionary = {
           ],
         },
         {
-          heading: "6. Información enviada a terceros",
+          heading: "6. Vídeos de interpretaciones (YouTube)",
+          paragraphs: [
+            "Las páginas de obras de la biblioteca de partituras presentan vídeos de interpretaciones publicados en YouTube. STRAURA utiliza los Servicios de la API de YouTube para elegir estos vídeos. El contenido que se muestra a través de los Servicios de la API de YouTube está sujeto a los Términos del Servicio de YouTube y a la Política de Privacidad de Google.",
+            "Al abrir una página de obra, solo se carga la miniatura del vídeo desde el servidor de imágenes de YouTube (i.ytimg.com). En ese momento se envían a Google LLC la dirección IP de tu dispositivo y la información de tu navegador. El vídeo en sí solo se carga cuando pulsas reproducir, mediante la inserción con privacidad mejorada (youtube-nocookie.com). Al reproducirlo, YouTube puede registrar información de visualización mediante cookies y tecnologías similares.",
+            "De los Servicios de la API de YouTube, STRAURA solo guarda el ID, el título y el nombre del canal del vídeo. No enviamos ninguna información sobre ti a los Servicios de la API de YouTube. La información guardada se actualiza o se elimina en un plazo de 30 días.",
+          ],
+          links: [
+            { label: "Términos del Servicio de YouTube", href: "https://www.youtube.com/t/terms" },
+            { label: "Política de Privacidad de Google", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. Información enviada a terceros",
           paragraphs: ["Cuando usas el Sitio, se envía información sobre ti a las siguientes empresas."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): páginas vistas, identificadores como las cookies, dirección IP e información del dispositivo, para la analítica y para mostrar y medir anuncios",
             "Cloudflare, Inc. (entrega del Sitio y de las partituras en PDF): dirección IP e información del navegador al ver páginas o descargar archivos, para entregar el Sitio y los archivos y evitar accesos no autorizados",
             "Supabase, Inc. (envío de formularios, almacenamiento de adjuntos y registro de pagos): la información que introduces en nuestros formularios, los archivos adjuntos y los registros de pago, para recibir y gestionar consultas, solicitudes y solicitudes de profesores",
             "Stripe, Inc. (pago con tarjeta, una vez implantado): importe y moneda del pago, nombre y correo electrónico, y datos de la tarjeta (recibidos directamente por Stripe), para procesar los pagos y prevenir el fraude",
+            "Google LLC (YouTube, para los vídeos de interpretaciones de las páginas de obras): dirección IP e información del navegador al cargar las miniaturas y, si reproduces un vídeo, información de visualización e identificadores como las cookies, para mostrar y reproducir el vídeo",
             "Amazon.com, Inc. y sus filiales: información en el sitio de Amazon si haces clic en un enlace de producto, para medir las comisiones por recomendación",
           ],
         },
         {
-          heading: "7. Comunicación a terceros",
+          heading: "8. Comunicación a terceros",
           paragraphs: ["No compartimos información personal con terceros sin tu consentimiento, salvo cuando lo exija la ley."],
         },
         {
-          heading: "8. Seguridad",
+          heading: "9. Seguridad",
           paragraphs: ["Gestionamos la información personal de forma adecuada, por ejemplo limitando quién puede acceder a ella, para evitar filtraciones, pérdidas o daños. Los documentos de verificación y los datos de contacto de los profesores nunca se hacen públicos."],
         },
         {
-          heading: "9. Visitantes del EEE, el Reino Unido y Suiza",
+          heading: "10. Visitantes del EEE, el Reino Unido y Suiza",
           paragraphs: ["Para los visitantes de estas regiones, las cookies de Google Analytics y de publicidad no se usan hasta que se otorga el consentimiento (modo de consentimiento de Google).", "Cuando empiece la publicación de anuncios, solicitaremos su consentimiento para las cookies mediante una herramienta de gestión del consentimiento certificada por Google («Privacidad y mensajes» de Google). Puede usar el Sitio sin dar su consentimiento; en ese caso pueden mostrarse anuncios no personalizados o limitados. Puede cambiar o retirar su consentimiento en cualquier momento desde el mismo aviso."],
         },
         {
-          heading: "10. Acceso, rectificación y supresión",
+          heading: "11. Acceso, rectificación y supresión",
           paragraphs: ["Para solicitar el acceso, la rectificación, la suspensión del uso o la supresión de tu información personal, ponte en contacto con nosotros a través de la página de contacto. Responderemos tras verificar tu identidad."],
         },
         {
-          heading: "11. Cambios",
+          heading: "12. Cambios",
           paragraphs: ["Podemos actualizar esta política cuando sea necesario. Los cambios entran en vigor en el momento de su publicación en esta página."],
         },
       ],
-      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares).",
+      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares). Revisada el 12 de diciembre de 2026 (se añaden los vídeos de interpretaciones (YouTube) en las páginas de obras).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -1208,6 +1221,14 @@ export const es: Dictionary = {
       features: "Características musicales",
       performanceTips: "Notas de interpretación",
       videos: "Grabaciones y vídeos",
+      performanceVideo: {
+        title: "Vídeo de la interpretación",
+        play: (title) => `Reproducir el vídeo de la interpretación de ${title}`,
+        iframeTitle: (title) => `Vídeo de la interpretación de ${title} (YouTube)`,
+        channel: "Canal",
+        watchOnYouTube: "Ver en YouTube",
+        note: "El vídeo se carga desde YouTube (youtube-nocookie.com) solo cuando pulsas reproducir. STRAURA lo elige automáticamente entre los vídeos publicados en YouTube.",
+      },
       sources: "Fuentes",
       published: "Publicado",
       updated: "Actualizado",

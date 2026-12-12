@@ -442,3 +442,25 @@ export type AdSettings = {
   googleManaged: { autoAds: boolean; vignette: boolean; anchor: boolean; cmpConfigured: boolean; adsTxt: "missing" | "ok" };
   updatedAt: ISODateTime;
 };
+
+// 作品ページの演奏動画（YouTube。supabase/migrations/20261212000027_work_videos.sql）
+export type WorkVideoSourceFlag = "topic" | "licensed" | "official_channel";
+export type WorkVideoBackup = { videoId: string; title: string; channelTitle: string; score: number };
+export type WorkVideoAdminRow = {
+  workId: string;
+  videoId?: string; // 自動で選んだ動画
+  title?: string;
+  channelTitle?: string;
+  score?: number;
+  sourceFlags: WorkVideoSourceFlag[];
+  backups: WorkVideoBackup[];
+  checkedAt?: string;
+  pinnedVideoId?: string; // 管理人が固定した動画
+  pinnedTitle?: string;
+  pinnedCheckedAt?: string;
+  blocked: boolean; // この作品には動画を出さない
+  blockedVideoIds: string[];
+  shown?: { videoId: string; title?: string; channelTitle?: string }; // いま作品ページに出ている動画（無ければ undefined）
+};
+export type WorkVideoRunToday = { day: string; searchCalls: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
+export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "enable";

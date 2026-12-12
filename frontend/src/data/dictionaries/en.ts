@@ -563,38 +563,51 @@ export const en: Dictionary = {
           ],
         },
         {
-          heading: "6. Information sent to third parties",
+          heading: "6. Performance videos (YouTube)",
+          paragraphs: [
+            "Work pages in the score library feature performance videos published on YouTube. STRAURA uses YouTube API Services to select these videos. Content shown through YouTube API Services is subject to the YouTube Terms of Service and the Google Privacy Policy.",
+            "When you open a work page, only the video’s thumbnail image is loaded from YouTube’s image server (i.ytimg.com). This sends your device’s IP address and browser information to Google LLC. The video itself loads only when you press play, using the privacy-enhanced embed (youtube-nocookie.com). Once you play it, YouTube may record viewing information using cookies and similar technologies.",
+            "From YouTube API Services, STRAURA stores only the video ID, title and channel name. We do not send any information about you to YouTube API Services. Stored information is refreshed or deleted within 30 days.",
+          ],
+          links: [
+            { label: "YouTube Terms of Service", href: "https://www.youtube.com/t/terms" },
+            { label: "Google Privacy Policy", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. Information sent to third parties",
           paragraphs: ["Information about you is sent to the following companies when you use the Site."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): pages viewed, identifiers such as cookies, IP address and device information — for analytics and for serving and measuring ads",
             "Cloudflare, Inc. (delivery of the Site and score PDFs): IP address and browser information when you view pages or download files — to deliver the Site and files and to prevent unauthorised access",
             "Supabase, Inc. (form submissions, attachment storage and payment records): information you enter in our forms, attached files and payment records — to receive and manage inquiries, requests and teacher applications",
             "Stripe, Inc. (credit card payments, once introduced): payment amount and currency, your name and email address, and card details (received directly by Stripe) — to process payments and prevent fraud",
+            "Google LLC (YouTube, for performance videos on work pages): IP address and browser information when thumbnails load, and viewing information and identifiers such as cookies if you play a video — to show and play the video",
             "Amazon.com, Inc. and its affiliates: information on Amazon’s site if you click a product link — to measure referral fees",
           ],
         },
         {
-          heading: "7. Disclosure to third parties",
+          heading: "8. Disclosure to third parties",
           paragraphs: ["We do not share personal information with third parties without your consent, except where required by law."],
         },
         {
-          heading: "8. Security",
+          heading: "9. Security",
           paragraphs: ["We manage personal information appropriately, for example by limiting who can access it, to prevent leaks, loss or damage. Teachers’ verification documents and contact details are never made public."],
         },
         {
-          heading: "9. Visitors from the EEA, the UK and Switzerland",
+          heading: "10. Visitors from the EEA, the UK and Switzerland",
           paragraphs: ["For visitors from these regions, Google Analytics and advertising cookies are not used until consent is given (Google Consent Mode).", "When ad serving begins, we will ask for your consent to cookies through a Google-certified consent management tool (Google’s Privacy & messaging). You can use the Site without consenting; in that case you may see non-personalised or limited ads. You can change or withdraw your consent at any time from the same notice."],
         },
         {
-          heading: "10. Access, correction and deletion",
+          heading: "11. Access, correction and deletion",
           paragraphs: ["To request access to, correction, suspension of use or deletion of your personal information, please contact us through the contact page. We will respond after confirming your identity."],
         },
         {
-          heading: "11. Changes",
+          heading: "12. Changes",
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added).",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -1212,6 +1225,14 @@ export const en: Dictionary = {
       features: "Musical features",
       performanceTips: "Performance notes",
       videos: "Recordings and videos",
+      performanceVideo: {
+        title: "Performance video",
+        play: (title) => `Play the performance video of ${title}`,
+        iframeTitle: (title) => `Performance video of ${title} (YouTube)`,
+        channel: "Channel",
+        watchOnYouTube: "Watch on YouTube",
+        note: "The video loads from YouTube (youtube-nocookie.com) only when you press play. STRAURA selects it automatically from videos published on YouTube.",
+      },
       sources: "Sources",
       published: "Published",
       updated: "Updated",

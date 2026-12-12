@@ -34,6 +34,9 @@ import type { BankAccount, NextAction, InquiryBox,
   WebCampaignAdmin,
   WebSlot,
   WebSlotStatus,
+  WorkVideoAction,
+  WorkVideoAdminRow,
+  WorkVideoRunToday,
 } from "./types";
 
 export type RepositoryKind = "demo" | "server";
@@ -129,6 +132,12 @@ export interface AdminRepository {
   setWebSlotStatus(slotId: string, status: Extract<WebSlotStatus, "withdrawn" | "cancelled" | "consumed">, note?: string): Promise<void>;
   /** 範囲の確認済み（確定金額 = 枠の価格） */
   confirmWebScope(slotId: string, note?: string): Promise<void>;
+
+  // 作品ページの演奏動画（YouTube）。選び直しは毎日の定期処理（supabase/functions/work-videos-refresh）が行う
+  /** 作品ごとの動画と、今日の YouTube の使用量 */
+  listWorkVideos(): Promise<{ rows: WorkVideoAdminRow[]; today: WorkVideoRunToday | null }>;
+  /** 固定（pin・動画 ID が要る）・固定を外す・いまの動画を止めて次の予備へ・この作品は出さない／戻す */
+  setWorkVideo(workId: string, action: WorkVideoAction, videoId?: string): Promise<void>;
 
   listTeacherApplications(): Promise<TeacherApplication[]>;
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;
