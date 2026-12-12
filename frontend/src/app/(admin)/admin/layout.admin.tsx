@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AdminProvider } from "@/admin/AdminContext";
 import { adminIcons } from "@/data/brandIcons";
 import "../../globals.css";
@@ -15,9 +15,18 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
+// 画面の幅は端末の幅に合わせ、ピンチで拡大・縮小しない（2026-12-12 運営者の指示「デバイスのサイズに対してピタッと」）。
+// 管理画面は運営者だけが使う画面なので、公開サイトとは分けてこの設定にする（公開サイトは拡大できるまま）
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
+    <html lang="ja" className="admin-root">
       <body className="min-h-dvh bg-paper text-ink">
         <AdminProvider>{children}</AdminProvider>
       </body>

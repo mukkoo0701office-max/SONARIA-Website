@@ -821,6 +821,7 @@ export type Dictionary = {
     share: string; // 共有シート（ここから Safari で開ける）。使えないときはリンクをコピー
     copied: string;
     expand: string; // 縮んだ小さな丸（住所だけ）を押して、バーを広げるボタン
+    reload: string; // ページを読み込み直すボタン（2026-12-12。ホーム画面から開くと Safari の更新ボタンが無い）
   };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {

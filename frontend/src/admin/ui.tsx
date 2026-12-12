@@ -338,7 +338,7 @@ export function ActionBar({ children, label }: { children: React.ReactNode; labe
     <div
       role="region"
       aria-label={label}
-      className="sticky bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border lg:shadow-sm"
+      className="sticky bottom-[var(--admin-bottom)] z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border lg:shadow-sm"
     >
       {children}
     </div>

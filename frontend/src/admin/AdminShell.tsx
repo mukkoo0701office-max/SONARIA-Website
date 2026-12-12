@@ -7,18 +7,20 @@ import { useAdmin } from "./AdminContext";
 import { badgeText, countBadges, type BadgeCounts } from "./badges";
 import { adminAuth } from "./auth";
 import { adminRoutes, useSheetDrag } from "./ui";
-import StandaloneBar from "./StandaloneBar";
+import StandaloneNavBar from "@/components/layout/StandaloneNavBar";
+import { pagePaths } from "@/data/site";
+import { withBasePath } from "@/lib/paths";
 
 type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
 const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
-// 毎日使うもの（スマホは画面下のタブ、PC はサイドバーの上段）
-// スマホの下タブは 4 つ（ホーム・案件・カレンダー・その他）。生徒の承認待ちは案件とホームに出るので、生徒台帳は「その他」
+// 毎日使うもの（スマホは画面上のタブ、PC はサイドバーの上段。2026-12-12 運営者の指示で下から上へ移した）
+// スマホのタブは 4 つ（ホーム・案件・カレンダー・その他）。生徒の承認待ちは案件とホームに出るので、生徒台帳は「その他」
 const primary: Section[] = ["dashboard", "inquiries", "calendar"];
 // それ以外（スマホは「その他」、PC はサイドバーの下段）
 // レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
 const secondary: Section[] = ["students", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
 
-// 下タブのアイコン（装飾。名前は文字で出す）
+// タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   if (s === "dashboard") return <svg {...common}><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v9.5h13V10" /></svg>;
@@ -27,6 +29,13 @@ function TabIcon({ s }: { s: Section | "more" }) {
   if (s === "students") return <svg {...common}><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></svg>;
   return <svg {...common}><circle cx="5.5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="18.5" cy="12" r="1.4" /></svg>;
 }
+
+// ホーム画面から開いたときの下のアドレスバー（公開サイトと同じ部品）で、「戻る」の行き先にするトップ。
+// 毎回同じものを渡す（作り直すと履歴の数え直しが毎回走るため、部品の外で 1 度だけ作る）
+const adminHome = {
+  href: withBasePath(adminRoutes.dashboard),
+  isHome: (path: string) => path.endsWith(adminRoutes.dashboard),
+};
 
 // 管理画面の共通レイアウト。セッションが無ければログイン画面へ戻す。
 // 注: これは画面の出し分けで、アクセス制御ではない。本当の制御はサーバー側（管理者 API がセッションを検証）で行う
@@ -88,10 +97,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     }
   }, [pathname]);
 
-  // スマホ: 下にスクロールしたら上のバーを隠し、少しでも上に戻したら出す（Safari・X などと同じ）。
-  // 画面を広く使えるようにするため。PC 幅・キーボード操作中（バーの中にフォーカス）は隠さない
+  // スマホ: 下にスクロールしたら上のバーのうちロゴの列だけを隠し、少しでも上に戻したら出す（Safari・X などと同じ）。
+  // タブの列は隠さず、いつでも 1 タップで移れるようにする。PC 幅・キーボード操作中（バーの中にフォーカス）は隠さない
   const [headerHidden, setHeaderHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  // 隠すときに上へずらす量（ロゴの列の高さ）
+  const brandRowRef = useRef<HTMLDivElement>(null);
+  const [brandRowHeight, setBrandRowHeight] = useState(0);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023.98px)");
     let last = window.scrollY;
@@ -114,15 +126,20 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }, []);
   useEffect(() => setHeaderHidden(false), [pathname]);
   // PC 幅のサイドバーをヘッダーの下に止めるため、ヘッダーの高さを CSS 変数にする
-  // （ホーム画面から開いたときは「戻る・更新する」の列の分だけヘッダーが高くなる）
   const [headerHeight, setHeaderHeight] = useState(64);
   useEffect(() => {
     const el = headerRef.current;
+    const row = brandRowRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => setHeaderHeight(el.offsetHeight));
+    const ro = new ResizeObserver(() => {
+      setHeaderHeight(el.offsetHeight);
+      if (row) setBrandRowHeight(row.offsetHeight);
+    });
     ro.observe(el);
+    if (row) ro.observe(row);
     return () => ro.disconnect();
-  }, []);
+    // ログインの確認が済むまでヘッダーは出ないので、出たときに測り直す
+  }, [ready, session]);
 
   // 「その他」を Esc で閉じる
   useEffect(() => {
@@ -185,9 +202,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         onFocusCapture={() => setHeaderHidden(false)}
         data-admin-header=""
         data-hidden={headerHidden ? "true" : undefined}
-        className={`print:hidden sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 ${headerHidden ? "-translate-y-full" : ""}`}
+        style={headerHidden ? { transform: `translateY(-${brandRowHeight}px)` } : undefined}
+        className="print:hidden sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none"
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+        <div ref={brandRowRef} className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
             <Link href={adminRoutes.dashboard} className="font-brand text-lg tracking-[0.12em] text-navy">
@@ -203,13 +221,43 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </button>
           </div>
         </div>
-        {/* ホーム画面から開いたときだけ「戻る・アドレス・更新する」を出す（StandaloneBar.tsx） */}
-        <Suspense fallback={null}>
-          <StandaloneBar />
-        </Suspense>
+        {/* スマホ: ロゴの下のタブ（どのページからでも 1 タップ。2026-12-12 運営者の指示で画面の下から上へ移した） */}
+        <nav aria-label={t.menu} className="border-t border-line lg:hidden">
+          <ul className="mx-auto grid max-w-[560px] grid-cols-4">
+            {primary.map((sec) => (
+              <li key={sec}>
+                <Link
+                  href={adminRoutes[sec]}
+                  aria-current={current === sec ? "page" : undefined}
+                  className={`relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${current === sec ? "font-semibold text-navy" : "text-muted"}`}
+                >
+                  <span className="relative">
+                    <TabIcon s={sec} />
+                    {badge(sec, "absolute -right-3 -top-1.5 ring-2 ring-card")}
+                  </span>
+                  {t.nav[sec]}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                aria-expanded={menuOpen}
+                aria-controls="admin-more"
+                onClick={() => setMenuOpen((o) => !o)}
+                className={`flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${inSecondary || menuOpen ? "font-semibold text-navy" : "text-muted"}`}
+              >
+                <span className="relative">
+                  <TabIcon s="more" />
+                  {badge("more", "absolute -right-3 -top-1.5 ring-2 ring-card")}
+                </span>
+                {t.more}
+              </button>
+            </li>
+          </ul>
+        </nav>
       </header>
-      {/* スマホ: 下のタブの分だけ余白（iPhone の下端の余白も足す） */}
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6 print:block print:max-w-none print:p-0">
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-6 pt-5 lg:grid-cols-[220px_1fr] lg:pt-6 print:block print:max-w-none print:p-0">
         <aside className="hidden lg:block print:!hidden">
           <div className="sticky" style={{ top: headerHeight + 16 }}>{nav}</div>
         </aside>
@@ -218,41 +266,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </main>
       </div>
 
-      {/* スマホ: 画面下のタブ（どのページからでも 1 タップ） */}
-      <nav aria-label={t.menu} className="print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        <ul className="mx-auto grid max-w-[560px] grid-cols-4">
-          {primary.map((sec) => (
-            <li key={sec}>
-              <Link
-                href={adminRoutes[sec]}
-                aria-current={current === sec ? "page" : undefined}
-                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${current === sec ? "font-semibold text-navy" : "text-muted"}`}
-              >
-                <span className="relative">
-                  <TabIcon s={sec} />
-                  {badge(sec, "absolute -right-3 -top-1.5 ring-2 ring-card")}
-                </span>
-                {t.nav[sec]}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="admin-more"
-              onClick={() => setMenuOpen((o) => !o)}
-              className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-0.5 text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${inSecondary || menuOpen ? "font-semibold text-navy" : "text-muted"}`}
-            >
-              <span className="relative">
-                <TabIcon s="more" />
-                {badge("more", "absolute -right-3 -top-1.5 ring-2 ring-card")}
-              </span>
-              {t.more}
-            </button>
-          </li>
-        </ul>
-      </nav>
+      {/* ホーム画面から開いたときだけ、公開サイトと同じ下のアドレスバー（戻る・アドレス・更新・共有）を出す */}
+      <div className="print:hidden">
+        <StandaloneNavBar copy={t.standaloneNav} locale={locale} scoresPath={pagePaths.scores} home={adminHome} />
+      </div>
 
       {/* スマホ: 「その他」のシート */}
       {menuOpen && (

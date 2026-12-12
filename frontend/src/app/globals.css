@@ -53,6 +53,30 @@
 }
 
 /*
+ * 管理画面の幅を端末の画面幅にぴったり固定する（2026-12-12 運営者の指示「横にスワイプするとぐにゃぐにゃ動く」）。
+ * 画面より広い部品があっても、ページ全体が横に動いたり、端でゴムのように伸び縮みしたりしないようにする。
+ * - overflow-x: clip はスクロールの箱を作らないので、上のバーの position: sticky を壊さない（hidden だと壊れる）
+ * - overscroll-behavior-x: none で、横の端で引っぱったときの伸び縮みと「戻る」のスワイプの誤作動を止める
+ * - 横に長い表・カレンダーは、それぞれの箱の中だけで横に動く（ページは動かない）
+ */
+html.admin-root,
+html.admin-root body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+/*
+ * 管理画面の下に張り付く操作の列（保存する・まとめて操作 など）を、下のアドレスバーの上に置く。
+ * アドレスバーはホーム画面から開いたときだけ出る（StandaloneNavBar が html に data-standalone-nav を付ける）
+ */
+html.admin-root {
+  --admin-bottom: 0px;
+}
+html.admin-root[data-standalone-nav] {
+  --admin-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+
+/*
  * 管理画面のダイアログ。スマホ幅では画面下に張り付くシートにし、下から滑り出す。
  * 動きを減らす設定のときは下の一括指定でアニメーションが実質なくなる
  */
