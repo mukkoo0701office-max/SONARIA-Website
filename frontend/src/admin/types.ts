@@ -464,3 +464,62 @@ export type WorkVideoAdminRow = {
 };
 export type WorkVideoRunToday = { day: string; searchCalls: number; searchLimit?: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
 export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "enable";
+
+// ── Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md） ──
+export type AdvisoryPlan = "monthly" | "semiannual" | "annual";
+export type AdvisoryStatus = "applied" | "active" | "payment_failed" | "cancelled" | "abandoned";
+export type AdvisoryCancelReason = "customer" | "payment_failed" | "admin" | "abandoned";
+export type AdvisoryContract = {
+  id: string;
+  contractNo: string;
+  businessName: string;
+  contactName: string;
+  email: string;
+  plan: AdvisoryPlan;
+  months: number;
+  amount: number;
+  status: AdvisoryStatus;
+  minUntil?: string;
+  periodStart?: string;
+  periodEnd?: string;
+  cancelAt?: string;
+  cancelledAt?: string;
+  cancelReason?: AdvisoryCancelReason;
+  pendingPlan?: AdvisoryPlan;
+  pendingAmount?: number;
+  isTest: boolean;
+  createdAt: string;
+  ads: number;
+  opsFailed: number;
+};
+export type AdvisoryConfig = { accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number };
+export type AdvisoryPrice = { id: string; plan: AdvisoryPlan; months: number; amount: number; effectiveFrom: string; note?: string; createdAt: string };
+export type AdPlacementStatus = "pending" | "active" | "paused" | "stopped";
+export type AdPlacement = {
+  id: string;
+  contractId: string;
+  category: string;
+  status: AdPlacementStatus;
+  monthlyCap: number;
+  unitPerMille: number;
+  amount: number;
+  title?: string;
+  body?: string;
+  linkUrl?: string;
+  imagePath?: string;
+  activatedAt?: string;
+  stoppedAt?: string;
+  createdAt: string;
+};
+export type AdvisoryInvoice = { id: string; placementId?: string; status: "paid" | "failed"; amount: number; attemptCount: number; periodStart?: string; periodEnd?: string; paidAt?: string; createdAt: string };
+export type AdvisoryEvent = { action: string; data: Record<string, unknown>; createdAt: string };
+export type AdvisoryStripeOp = { op: "set_cancel_at" | "cancel_now"; subscription: string; status: "pending" | "done" | "failed"; attempts: number; lastError?: string; createdAt: string };
+export type AdvisoryDetail = { contract: AdvisoryContract; invoices: AdvisoryInvoice[]; events: AdvisoryEvent[]; ads: AdPlacement[]; stripeOps: AdvisoryStripeOp[] };
+export type AdStats = {
+  thisMonth: string;
+  prevMonth: string;
+  categories: { month: string; category: string; served: number; direct: number }[];
+  placements: { month: string; placementId: string; impressions: number; clicks: number; businessName?: string; category?: string }[];
+  adsenseConnected: boolean;
+};
+export type AdPlacementPatch = { title?: string | null; body?: string | null; link_url?: string | null; image_path?: string | null; status?: "active" | "paused" };

@@ -18,7 +18,7 @@ async function section(name, fn) {
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
-const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "analytics", "videos"];
+const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "advisory", "analytics", "videos"];
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
@@ -122,6 +122,21 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(400);
     await noOverflow(page, `${vp} ${s}`);
     await shot(page, `${vp}-${s}`);
+  }
+
+  // 顧問・広告枠（docs/payments/ADVISORY_DESIGN.md）: 契約の詳細と、料金と受付・広告枠の数字のタブ
+  await page.goto(`${base}/admin/advisory/`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "詳細" }).first().click();
+  await page.locator("dialog[open]").waitFor();
+  await page.waitForTimeout(300);
+  check(`${vp}: advisory detail shows the ad editor`, (await page.locator("dialog[open]").innerText()).includes("広告の中身"));
+  await page.locator("dialog[open]").screenshot({ path: `${outDir}/admin-${vp}-advisory-detail.png` });
+  await page.keyboard.press("Escape");
+  for (const [tab, name] of [["料金と受付", "advisory-settings"], ["広告枠の数字", "advisory-ads"]]) {
+    await page.getByRole("button", { name: tab }).click();
+    await page.waitForTimeout(400);
+    await noOverflow(page, `${vp} ${name}`);
+    await shot(page, `${vp}-${name}`);
   }
 
   // お問い合わせ: 絞り込み（URL に残る）→ 詳細 → テンプレート → プレビュー → 送信（未接続）

@@ -131,6 +131,18 @@ export async function signedFileUrl(bucket: string, path: string, expiresIn = 30
   return u.startsWith("http") ? u : `${URL_BASE}/storage/v1${u}`;
 }
 
+/** 公開のバケットにファイルを置く（管理人の権限で。書き込めるのは管理人だけ: storage のポリシー）。同じパスへの上書きはしない */
+export async function uploadPublicFile(bucket: string, path: string, file: Blob, contentType: string): Promise<void> {
+  const s = await currentSupabaseSession();
+  if (!s) throw new SupabaseError(401, "no_session");
+  const res = await fetch(`${URL_BASE}/storage/v1/object/${bucket}/${path}`, {
+    method: "POST",
+    headers: { apikey: KEY, Authorization: `Bearer ${s.accessToken}`, "Content-Type": contentType, "x-upsert": "false" },
+    body: file,
+  });
+  if (!res.ok) throw new SupabaseError(res.status, await res.text().catch(() => ""));
+}
+
 /** Edge Function を管理人の権限で呼ぶ（決済リンクの作成など）。失敗時は error の値を message に入れて投げる */
 export async function callFunction<T>(name: string, body: unknown): Promise<T> {
   const s = await currentSupabaseSession();
