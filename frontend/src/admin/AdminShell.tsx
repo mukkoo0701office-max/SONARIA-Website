@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
 import { badgeText, countBadges, type BadgeCounts } from "./badges";
 import { adminAuth } from "./auth";
 import { adminRoutes, useSheetDrag } from "./ui";
+import StandaloneBar from "./StandaloneBar";
 
 type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
 const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
@@ -192,6 +193,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </button>
           </div>
         </div>
+        {/* ホーム画面から開いたときだけ「戻る・アドレス・更新する」を出す（StandaloneBar.tsx） */}
+        <Suspense fallback={null}>
+          <StandaloneBar />
+        </Suspense>
       </header>
       {/* スマホ: 下のタブの分だけ余白（iPhone の下端の余白も足す） */}
       <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6 print:block print:max-w-none print:p-0">
