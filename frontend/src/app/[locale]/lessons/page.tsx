@@ -8,6 +8,7 @@ import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
 import { curatorPath, pagePaths } from "@/data/site";
+import { curatorPortrait } from "@/data/images";
 import { lessonCopy, lessonLocales } from "@/data/lessonBooking";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -31,7 +32,8 @@ export default async function LessonsPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceLd(locale, pagePaths.lessons, dict.contentPages.lessons.title, dict.contentPages.lessons.lead)} />
-      <ContentPage locale={locale} copy={dict.contentPages.lessons} image="lessons" form={{ heading: dict.contentCta.trial, node: <ServiceOrderForm locale={locale} fixedService="lesson" /> }}>
+      {/* 2026-12-13 運営者の決定: 例外として、個人レッスンのページに管理人の写真と名前を出してよい（docs/decisions/0016-lessons-curator-photo-20261213.md）。写真は /about/#curator と同じもの */}
+      <ContentPage locale={locale} copy={dict.contentPages.lessons} image="lessons" portrait={{ image: curatorPortrait, alt: dict.images.curatorPortrait }} form={{ heading: dict.contentCta.trial, node: <ServiceOrderForm locale={locale} fixedService="lesson" /> }}>
           {/* 2026-12-13 運営者の指示「生徒登録とかのボタンいらんかも。もっと整理整頓してほしい」:
               はじめての方の導線は体験レッスンの申込1つに絞る。生徒登録は予約フォームから案内する（機能は残す）。
               継続中の生徒の予約・管理人のプロフィール・向山弦楽コミュニティ（2026-12-03 の決定で、レッスンと管理人のページから案内する）は小さな文字のリンクにまとめる */}
