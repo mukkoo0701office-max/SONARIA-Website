@@ -38,5 +38,7 @@ export function partialLocalePaths(): PartialLocalePaths {
   // Web・AI 顧問の申込と、広告枠の支払いの戻り先も日本語だけ（docs/payments/ADVISORY_DESIGN.md）
   add(advisoryApplyPath, ["ja"]);
   add(advisoryAdReturnPath, ["ja"]);
+  // 顧問のページの親（/business/web/advisory/）は無いので、さらに上（ホームページ制作）へ移動させる
+  add("/business/web/advisory/", []);
   return out;
 }

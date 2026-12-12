@@ -3,7 +3,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md「4. 広告枠」
 import { supabaseRest } from "@/lib/orders/submit";
 
-export type SponsoredAd = { id: string; title: string; body: string | null; link: string; image: string | null };
+export type SponsoredAd = { id: string; title: string; body: string | null; link: string; host: string | null; image: string | null };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -16,10 +16,19 @@ export function parseSponsoredAd(v: unknown, storageOrigin: string | null): Spon
   if (typeof o.id !== "string" || !UUID.test(o.id)) return null;
   if (typeof o.title !== "string" || !o.title.trim() || o.title.length > 60) return null;
   if (typeof o.link !== "string" || !/^https:\/\/[^\s"<>]+$/.test(o.link) || o.link.length > 500) return null;
+  // 形の崩れた URL（正規表現は通るが読めないもの）は出さない
+  let host: string | null = null;
+  try {
+    const u = new URL(o.link);
+    if (u.protocol !== "https:") return null;
+    host = u.hostname || null;
+  } catch {
+    return null;
+  }
   const body = typeof o.body === "string" && o.body.trim() && o.body.length <= 140 ? o.body.trim() : null;
   const image =
     typeof o.image === "string" && storageOrigin && o.image.startsWith(`${storageOrigin}/storage/v1/object/public/ad-creatives/`) ? o.image : null;
-  return { id: o.id, title: o.title.trim(), body, link: o.link, image };
+  return { id: o.id, title: o.title.trim(), body, link: o.link, host, image };
 }
 
 function functionsBase(): { url: string; key: string; origin: string } | null {

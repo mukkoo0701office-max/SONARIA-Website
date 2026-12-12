@@ -233,16 +233,19 @@ export function advisoryChangeFromEvent(event: unknown): AdvisoryChange | null {
 }
 
 /** データベースが返す、Stripe に対して行う操作 */
-export type AdvisoryAction = { type: "set_cancel_at"; subscription: string; at: number } | { type: "cancel_now"; subscription: string };
+// id は待ち行列（public.advisory_stripe_ops）の行。済んだか失敗したかを返して記録する
+export type AdvisoryAction = { id: string; type: "set_cancel_at"; subscription: string; at: number } | { id: string; type: "cancel_now"; subscription: string };
+const OP_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function parseActions(v: unknown): AdvisoryAction[] {
   if (!Array.isArray(v)) return [];
   const out: AdvisoryAction[] = [];
   for (const a of v) {
     const o = obj(a);
     const sub = str(o.subscription);
-    if (!sub || !/^sub_[A-Za-z0-9]+$/.test(sub)) continue;
-    if (o.type === "set_cancel_at" && typeof o.at === "number" && Number.isInteger(o.at)) out.push({ type: "set_cancel_at", subscription: sub, at: o.at });
-    if (o.type === "cancel_now") out.push({ type: "cancel_now", subscription: sub });
+    const id = str(o.id);
+    if (!sub || !/^sub_[A-Za-z0-9_]+$/.test(sub) || !id || !OP_ID.test(id)) continue;
+    if (o.type === "set_cancel_at" && typeof o.at === "number" && Number.isInteger(o.at)) out.push({ id, type: "set_cancel_at", subscription: sub, at: o.at });
+    if (o.type === "cancel_now") out.push({ id, type: "cancel_now", subscription: sub });
   }
   return out;
 }

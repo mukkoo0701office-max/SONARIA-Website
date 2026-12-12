@@ -16,8 +16,8 @@ create table public.advisory_config (
   portal_url text check (portal_url is null or portal_url ~ '^https://billing\.stripe\.com/[A-Za-z0-9/_-]{1,200}$'),  -- カスタマーポータルの入口
   ad_unit_per_mille integer check (ad_unit_per_mille is null or ad_unit_per_mille between 1 and 100000),   -- 表示 1,000 回あたりの単価（円）
   ad_monthly_cap integer check (ad_monthly_cap is null or ad_monthly_cap between 1000 and 10000000),       -- 1 か月の表示回数の上限
-  stripe_product_advisory text check (stripe_product_advisory is null or stripe_product_advisory ~ '^prod_[A-Za-z0-9]{1,60}$'),
-  stripe_product_ad text check (stripe_product_ad is null or stripe_product_ad ~ '^prod_[A-Za-z0-9]{1,60}$'),
+  stripe_product_advisory text check (stripe_product_advisory is null or stripe_product_advisory ~ '^prod_[A-Za-z0-9_]{1,60}$'),
+  stripe_product_ad text check (stripe_product_ad is null or stripe_product_ad ~ '^prod_[A-Za-z0-9_]{1,60}$'),
   updated_at timestamptz not null default now()
 );
 insert into public.advisory_config (id) values (1);
@@ -49,8 +49,8 @@ create table public.advisory_contracts (
   amount_jpy integer not null check (amount_jpy between 50 and 10000000),  -- 申込時の 1 期間の金額（スナップショット）
   min_until date,                                                        -- 月払いの最低期間の終わり（この日より前には解約にならない）
   status text not null default 'applied' check (status in ('applied', 'active', 'payment_failed', 'cancelled', 'abandoned')),
-  stripe_customer text check (stripe_customer is null or stripe_customer ~ '^cus_[A-Za-z0-9]+$'),
-  stripe_subscription text unique check (stripe_subscription is null or stripe_subscription ~ '^sub_[A-Za-z0-9]+$'),
+  stripe_customer text check (stripe_customer is null or stripe_customer ~ '^cus_[A-Za-z0-9_]+$'),
+  stripe_subscription text unique check (stripe_subscription is null or stripe_subscription ~ '^sub_[A-Za-z0-9_]+$'),
   stripe_checkout_session text check (stripe_checkout_session is null or stripe_checkout_session ~ '^cs_[A-Za-z0-9_]+$'),
   current_period_start timestamptz,
   current_period_end timestamptz,                                        -- 次の更新日
@@ -73,7 +73,7 @@ create table public.advisory_invoices (
   id uuid primary key default gen_random_uuid(),
   contract_id uuid not null references public.advisory_contracts (id) on delete restrict,
   placement_id uuid,                                                     -- 広告枠の請求なら広告枠（下で外部キーを付ける）
-  stripe_invoice text not null unique check (stripe_invoice ~ '^in_[A-Za-z0-9]+$'),
+  stripe_invoice text not null unique check (stripe_invoice ~ '^in_[A-Za-z0-9_]+$'),
   status text not null check (status in ('paid', 'failed')),
   amount_jpy integer not null check (amount_jpy >= 0),
   attempt_count integer not null default 0,
@@ -110,7 +110,7 @@ create table public.ad_placements (
   body text check (body is null or char_length(body) between 1 and 140),
   link_url text check (link_url is null or (char_length(link_url) <= 500 and link_url ~ '^https://[^\s"<>]+$')),
   image_path text check (image_path is null or image_path ~ '^[a-f0-9-]{36}/[A-Za-z0-9_-]{1,60}\.(png|jpg|jpeg|webp)$'),
-  stripe_subscription text unique check (stripe_subscription is null or stripe_subscription ~ '^sub_[A-Za-z0-9]+$'),
+  stripe_subscription text unique check (stripe_subscription is null or stripe_subscription ~ '^sub_[A-Za-z0-9_]+$'),
   stripe_checkout_session text check (stripe_checkout_session is null or stripe_checkout_session ~ '^cs_[A-Za-z0-9_]+$'),
   activated_at timestamptz,
   stopped_at timestamptz,
@@ -434,6 +434,81 @@ end;
 $$;
 revoke all on function private.advisory_abandon(uuid, text) from public, anon, authenticated;
 
+-- ── Stripe への操作の待ち行列（最低期間の適用・解約）。失敗しても記録に残り、次の通知のときにやり直す ─────────
+create table public.advisory_stripe_ops (
+  id uuid primary key default gen_random_uuid(),
+  contract_id uuid references public.advisory_contracts (id) on delete restrict,
+  placement_id uuid references public.ad_placements (id) on delete restrict,
+  op text not null check (op in ('set_cancel_at', 'cancel_now')),
+  subscription text not null check (subscription ~ '^sub_[A-Za-z0-9_]+$'),
+  at bigint,
+  status text not null default 'pending' check (status in ('pending', 'done', 'failed')),
+  attempts integer not null default 0,
+  last_error text check (last_error is null or char_length(last_error) <= 300),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index advisory_stripe_ops_due_idx on public.advisory_stripe_ops (status, created_at) where status <> 'done';
+alter table public.advisory_stripe_ops enable row level security;
+create policy "advisory_stripe_ops_admin_read" on public.advisory_stripe_ops for select to authenticated using (public.is_admin());
+revoke all on public.advisory_stripe_ops from public, anon, authenticated;
+grant select on public.advisory_stripe_ops to authenticated;
+
+-- 1 回に試す上限（これを超えた失敗は管理画面に「要対応」として残す）
+create or replace function private.advisory_queue_op(p_contract uuid, p_placement uuid, p_op text, p_sub text, p_at bigint)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if p_sub is null then
+    return;
+  end if;
+  -- 同じサブスクへの同じ操作がまだ済んでいなければ、増やさない
+  if exists (select 1 from public.advisory_stripe_ops o where o.subscription = p_sub and o.op = p_op and o.status <> 'done'
+             and o.at is not distinct from p_at) then
+    return;
+  end if;
+  insert into public.advisory_stripe_ops (contract_id, placement_id, op, subscription, at) values (p_contract, p_placement, p_op, p_sub, p_at);
+end;
+$$;
+revoke all on function private.advisory_queue_op(uuid, uuid, text, text, bigint) from public, anon, authenticated;
+
+-- まだ済んでいない操作を取り出す（古い順・試した回数が 8 回未満）。取り出すたびに回数を数える
+create or replace function private.advisory_take_ops(p_limit integer)
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  with due as (
+    select o.id from public.advisory_stripe_ops o
+    where o.status <> 'done' and o.attempts < 8
+    order by o.created_at
+    limit p_limit
+    for update skip locked
+  ), upd as (
+    update public.advisory_stripe_ops o set attempts = o.attempts + 1, updated_at = now()
+    from due where o.id = due.id
+    returning o.id, o.op, o.subscription, o.at
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('id', upd.id, 'type', upd.op, 'subscription', upd.subscription, 'at', upd.at)), '[]'::jsonb) from upd;
+$$;
+revoke all on function private.advisory_take_ops(integer) from public, anon, authenticated;
+
+create or replace function private.advisory_finish_op(p_id uuid, p_ok boolean, p_error text)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.advisory_stripe_ops set status = case when p_ok then 'done' else 'failed' end,
+    last_error = case when p_ok then null else left(coalesce(p_error, ''), 300) end, updated_at = now()
+  where id = p_id;
+$$;
+revoke all on function private.advisory_finish_op(uuid, boolean, text) from public, anon, authenticated;
+
 -- ════════════════════════════════════════════════════════
 -- Stripe の通知の反映（Edge Function stripe-webhook から）
 -- ════════════════════════════════════════════════════════
@@ -451,7 +526,6 @@ declare
   v_kind text := p ->> 'kind';
   v_c public.advisory_contracts;
   v_pl public.ad_placements;
-  v_actions jsonb := '[]'::jsonb;
   v_sub text := p ->> 'subscription';
   v_status text;
   v_cancel_at timestamptz;
@@ -460,7 +534,8 @@ declare
 begin
   insert into private.stripe_events (id, type) values (p_event_id, p_type) on conflict (id) do nothing;
   if not found then
-    return jsonb_build_object('result', 'duplicate', 'actions', '[]'::jsonb);
+    -- 再送でも、まだ済んでいない Stripe の操作は渡す（前回の失敗のやり直し）
+    return jsonb_build_object('result', 'duplicate', 'actions', private.advisory_take_ops(10));
   end if;
 
   -- 対象を探す: 広告枠（metadata.placement_id かサブスク ID）→ 顧問（metadata.contract_id かサブスク ID）
@@ -480,7 +555,7 @@ begin
   end if;
   if v_c.id is null then
     update private.stripe_events set result = 'unknown' where id = p_event_id;
-    return jsonb_build_object('result', 'unknown', 'actions', '[]'::jsonb);
+    return jsonb_build_object('result', 'unknown', 'actions', private.advisory_take_ops(10));
   end if;
 
   -- ── 広告枠 ──
@@ -510,14 +585,14 @@ begin
         attempt_count = excluded.attempt_count, updated_at = now();
     elsif v_kind = 'subscription_updated' then
       if p ->> 'status' = 'unpaid' then
-        v_actions := v_actions || jsonb_build_array(jsonb_build_object('type', 'cancel_now', 'subscription', v_sub));
+        perform private.advisory_queue_op(v_c.id, v_pl.id, 'cancel_now', v_sub, null);
       end if;
     elsif v_kind = 'subscription_deleted' then
       update public.ad_placements set status = 'stopped', stopped_at = coalesce(stopped_at, now()), updated_at = now() where id = v_pl.id;
       insert into public.advisory_events (contract_id, placement_id, action, data) values (v_c.id, v_pl.id, 'ad_stopped', jsonb_build_object('by', 'stripe'));
     end if;
     update private.stripe_events set result = 'applied' where id = p_event_id;
-    return jsonb_build_object('result', 'applied', 'actions', v_actions);
+    return jsonb_build_object('result', 'applied', 'actions', private.advisory_take_ops(10));
   end if;
 
   -- ── 顧問 ──
@@ -596,13 +671,13 @@ begin
     -- 月払いの最低期間より前の解約は、最低期間の終わりに合わせる
     if v_cancel_at is not null and v_c.min_until is not null and v_c.status not in ('cancelled', 'abandoned')
        and v_cancel_at < (v_c.min_until::timestamp at time zone 'Asia/Tokyo') then
-      v_actions := v_actions || jsonb_build_array(jsonb_build_object('type', 'set_cancel_at', 'subscription', v_c.stripe_subscription,
-        'at', extract(epoch from (v_c.min_until::timestamp at time zone 'Asia/Tokyo'))::bigint));
+      perform private.advisory_queue_op(v_c.id, null, 'set_cancel_at', v_c.stripe_subscription,
+        extract(epoch from (v_c.min_until::timestamp at time zone 'Asia/Tokyo'))::bigint);
       insert into public.advisory_events (contract_id, action, data) values (v_c.id, 'min_term_applied', jsonb_build_object('requested', v_cancel_at, 'min_until', v_c.min_until));
     end if;
     -- 未払いのまま残ったら解約する（Stripe の設定が「未払いのまま」になっていても止める）
     if v_status = 'unpaid' and v_c.stripe_subscription is not null then
-      v_actions := v_actions || jsonb_build_array(jsonb_build_object('type', 'cancel_now', 'subscription', v_c.stripe_subscription));
+      perform private.advisory_queue_op(v_c.id, null, 'cancel_now', v_c.stripe_subscription, null);
     end if;
 
   elsif v_kind = 'subscription_deleted' then
@@ -621,13 +696,13 @@ begin
       update public.ad_placements set status = 'stopped', stopped_at = now(), updated_at = now() where id = r.id;
       insert into public.advisory_events (contract_id, placement_id, action, data) values (v_c.id, r.id, 'ad_stopped', jsonb_build_object('by', 'advisory_cancelled'));
       if r.stripe_subscription is not null then
-        v_actions := v_actions || jsonb_build_array(jsonb_build_object('type', 'cancel_now', 'subscription', r.stripe_subscription));
+        perform private.advisory_queue_op(v_c.id, r.id, 'cancel_now', r.stripe_subscription, null);
       end if;
     end loop;
   end if;
 
   update private.stripe_events set result = 'applied' where id = p_event_id;
-  return jsonb_build_object('result', 'applied', 'actions', v_actions);
+  return jsonb_build_object('result', 'applied', 'actions', private.advisory_take_ops(10));
 end;
 $$;
 revoke all on function private.advisory_stripe(text, text, jsonb) from public, anon, authenticated;
@@ -654,7 +729,8 @@ begin
       'periodStart', c.current_period_start, 'periodEnd', c.current_period_end, 'cancelAt', c.cancel_at,
       'cancelledAt', c.cancelled_at, 'cancelReason', c.cancel_reason, 'pendingPlan', c.pending_plan, 'pendingAmount', c.pending_amount_jpy,
       'isTest', c.is_test, 'createdAt', c.created_at,
-      'ads', (select count(*) from public.ad_placements a where a.contract_id = c.id and a.status in ('active', 'paused'))
+      'ads', (select count(*) from public.ad_placements a where a.contract_id = c.id and a.status in ('active', 'paused')),
+      'opsFailed', (select count(*) from public.advisory_stripe_ops o where o.contract_id = c.id and o.status = 'failed')
     ) order by c.created_at desc) from public.advisory_contracts c), '[]'::jsonb);
 end;
 $$;
@@ -683,7 +759,8 @@ begin
     'contract', to_jsonb(v_c) - 'idempotency_key' - 'email_norm',
     'invoices', coalesce((select jsonb_agg(to_jsonb(i) order by i.created_at desc) from public.advisory_invoices i where i.contract_id = p_id), '[]'::jsonb),
     'events', coalesce((select jsonb_agg(to_jsonb(e) order by e.created_at desc) from public.advisory_events e where e.contract_id = p_id), '[]'::jsonb),
-    'ads', coalesce((select jsonb_agg(to_jsonb(a) order by a.created_at desc) from public.ad_placements a where a.contract_id = p_id), '[]'::jsonb));
+    'ads', coalesce((select jsonb_agg(to_jsonb(a) order by a.created_at desc) from public.ad_placements a where a.contract_id = p_id), '[]'::jsonb),
+    'stripeOps', coalesce((select jsonb_agg(to_jsonb(o) order by o.created_at desc) from public.advisory_stripe_ops o where o.contract_id = p_id), '[]'::jsonb));
 end;
 $$;
 revoke all on function public.admin_advisory_detail(uuid) from public, anon;
@@ -771,6 +848,11 @@ begin
   end if;
   -- 同じ分野の広告枠の作成を順番にする（同時に作っても 3 社を超えない）
   perform pg_advisory_xact_lock(hashtext('ad_category:' || p_category));
+  -- 1 社が同じ分野に持てるのは 1 枠だけ（1 社は分野の表示の 3 分の 1 まで）。会社は契約のメールで見分ける（同じメールの別の契約も同じ会社）
+  if exists (select 1 from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
+             where a.category = p_category and a.status in ('pending', 'active', 'paused') and c.email_norm = v_c.email_norm) then
+    raise exception 'ad_already_in_category' using errcode = '22023';
+  end if;
   if (select count(*) from public.ad_placements a where a.category = p_category and a.status in ('pending', 'active', 'paused')) >= 3 then
     raise exception 'category_full' using errcode = '22023';
   end if;

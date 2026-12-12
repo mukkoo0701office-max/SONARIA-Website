@@ -124,8 +124,11 @@ test("通知: 請求書の支払い・失敗（親のサブスクの印から契
 });
 
 test("データベースが返す操作: 形の正しいものだけを通す", () => {
-  const a = parseActions([{ type: "set_cancel_at", subscription: "sub_1", at: 123 }, { type: "cancel_now", subscription: "sub_2" }, { type: "cancel_now", subscription: "x" }, { type: "other" }, null]);
-  assert.deepEqual(a, [{ type: "set_cancel_at", subscription: "sub_1", at: 123 }, { type: "cancel_now", subscription: "sub_2" }]);
+  const id1 = "11111111-1111-1111-1111-111111111111";
+  const id2 = "22222222-2222-2222-2222-222222222222";
+  const a = parseActions([{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" },
+    { id: id2, type: "cancel_now", subscription: "x" }, { type: "cancel_now", subscription: "sub_3" }, { type: "other" }, null]);
+  assert.deepEqual(a, [{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" }]);
   assert.deepEqual(parseActions(null), []);
 });
 

@@ -40,8 +40,10 @@ Deno.serve(async (req) => {
       const rows = await sql`select private.advisory_stripe(${event.id}, ${event.type}, ${sql.json(adv.p)}) as r`;
       const r = (rows[0] as { r: { result: string; actions: unknown } } | undefined)?.r;
       if (r?.result === "unknown") console.error("stripe webhook: no matching advisory contract", event.type);
-      // 最低期間の適用・未払いの解約・顧問の解約に連動した広告の解約（Stripe への操作）
-      await runActions(parseActions(r?.actions));
+      // 最低期間の適用・未払いの解約・顧問の解約に連動した広告の解約（Stripe への操作）。
+      // 失敗したら 500 を返し、Stripe の再送のときにやり直す（通知そのものは重複として扱われ、操作だけが渡される）
+      const ok = await runActions(sql, parseActions(r?.actions));
+      if (!ok) return json(500, { error: "stripe_action_failed" });
       return json(200, { received: true, result: r?.result ?? "unknown" });
     } catch (e) {
       console.error("stripe webhook (advisory) failed", e instanceof Error ? e.message : "unknown");

@@ -56,24 +56,38 @@ export async function createSubscriptionCheckout(i: {
   return { session, url };
 }
 
-/** データベースが返した操作を Stripe に対して行う（失敗はログに残し、通知の処理は止めない） */
-export async function runActions(actions: AdvisoryAction[]): Promise<void> {
-  // 鍵が無い・本番の鍵が未承認のときは Stripe を操作しない（記録はデータベースに残っている）
-  if (actions.length && stripeState() !== "ok") {
-    console.error("advisory actions skipped: stripe", stripeState());
-    return;
+/**
+ * データベースが返した操作を Stripe に対して行い、結果を待ち行列に記録する。1 つでも失敗したら false
+ * （呼び出し側は 500 を返し、Stripe の再送のときに同じ操作をやり直す。8 回失敗したものは管理画面に「要対応」で残る）
+ */
+export async function runActions(sql: Sql, actions: AdvisoryAction[]): Promise<boolean> {
+  if (!actions.length) return true;
+  // 鍵が無い・本番の鍵が未承認のときは Stripe を操作しない（待ち行列に残り、鍵がそろってからやり直す）
+  if (stripeState() !== "ok") {
+    console.error("advisory actions deferred: stripe", stripeState());
+    for (const a of actions) await sql`select private.advisory_finish_op(${a.id}::uuid, false, ${"stripe_" + stripeState()})`;
+    return true;
   }
+  let allOk = true;
   for (const a of actions) {
+    let r: { ok: boolean; status: number; data: Record<string, unknown> } | null = null;
     if (a.type === "set_cancel_at") {
       // 月払いの最低期間より前の解約は、最低期間の終わりに合わせる（それまでは請求が続く）
-      const r = await stripe(`subscriptions/${a.subscription}`, new URLSearchParams({ cancel_at: String(a.at), proration_behavior: "none" }), `min-term-${a.subscription}-${a.at}`).catch(() => null);
-      if (!r || !r.ok) console.error("set cancel_at failed", r ? stripeErrorText(r.data, r.status) : "network");
-    } else if (a.type === "cancel_now") {
-      const r = await stripe(`subscriptions/${a.subscription}`, undefined, undefined, "DELETE").catch(() => null);
-      // すでに解約済み（404・400）は問題にしない
-      if (r && !r.ok && r.status !== 404 && r.status !== 400) console.error("cancel subscription failed", stripeErrorText(r.data, r.status));
+      r = await stripe(`subscriptions/${a.subscription}`, new URLSearchParams({ cancel_at: String(a.at), proration_behavior: "none" }), `min-term-${a.subscription}-${a.at}`).catch(() => null);
+    } else {
+      r = await stripe(`subscriptions/${a.subscription}`, undefined, undefined, "DELETE").catch(() => null);
+      // すでに解約済み（Stripe が「見つからない・解約済み」と返す）は済んだものとして扱う
+      if (r && !r.ok && (r.status === 404 || /canceled|No such subscription/i.test(stripeErrorText(r.data, r.status)))) r = { ...r, ok: true };
     }
+    const ok = !!r && r.ok;
+    const error = ok ? null : r ? stripeErrorText(r.data, r.status) : "network";
+    if (!ok) {
+      allOk = false;
+      console.error("advisory action failed", a.type, error);
+    }
+    await sql`select private.advisory_finish_op(${a.id}::uuid, ${ok}, ${error})`;
   }
+  return allOk;
 }
 
 /** 払い方の変更を予約する（今の期間の終わりから）。成功すれば Subscription Schedule の ID */

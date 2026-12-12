@@ -118,6 +118,8 @@ await check("月払い: 最低期間より前の解約の予約は、最低期�
   await webhook("customer.subscription.updated", { id: "sub_ci1", customer: "cus_ci1", status: "active", cancel_at: null, cancel_at_period_end: true,
     metadata: { kind: "advisory", contract_id: c1.contract_id }, items: { data: [{ current_period_start: now, current_period_end: now + MONTH, price: { unit_amount: 22000, recurring: { interval: "month", interval_count: 1 } } }] } });
   assert.equal(psql(`select count(*) from public.advisory_events where contract_id = '${c1.contract_id}' and action = 'min_term_applied'`), "1");
+  // Stripe への操作は待ち行列に残る（CI は本番の形のダミー鍵なので、Stripe には送らず「失敗・やり直し待ち」になる）
+  assert.equal(psql(`select op || ':' || status from public.advisory_stripe_ops where subscription = 'sub_ci1'`), "set_cancel_at:failed");
   assert.equal(status(c1.contract_id), "active");
 });
 
@@ -139,6 +141,8 @@ await check("支払いの失敗 → 再請求中 → 自動で解約（理由: �
     metadata: { kind: "advisory", contract_id: c2.contract_id }, items: { data: [] } });
   assert.equal(psql(`select status || ':' || cancel_reason from public.advisory_contracts where id = '${c2.contract_id}'`), "cancelled:payment_failed");
   assert.equal(psql(`select status from public.ad_placements where id = '${pl.placement_id}'`), "stopped");
+  // 広告のサブスクの解約は待ち行列に入る（失敗しても記録に残り、次の通知でやり直す）
+  assert.equal(psql("select op from public.advisory_stripe_ops where subscription = 'sub_ci_ad2'"), "cancel_now");
   assert.equal(psql(`select count(*) from public.advisory_invoices where contract_id = '${c2.contract_id}'`), "2");
   assert.ok(Number(psql(`select count(*) from public.advisory_events where contract_id = '${c2.contract_id}'`)) >= 4);
 });
@@ -180,12 +184,21 @@ await check("広告: 1つの分野で1社が表示の3分の1を超えない／�
   assert.equal(psql("select served || ':' || direct from public.ad_monthly where category = 'violin-solo'"), "90:60");
 });
 
-await check("広告: 1つの分野は最大3社", async () => {
+await check("広告: 1社が同じ分野に持てるのは1枠だけ・1つの分野は最大3社", async () => {
   const userId = psql("select user_id from public.admins limit 1");
-  const c = apply("monthly", 22000, "ci-ad-c@example.com");
-  await webhook("checkout.session.completed", { id: "cs_ci_c", mode: "subscription", payment_status: "paid", customer: "cus_ci_c", subscription: "sub_ci_c", metadata: { kind: "advisory", contract_id: c.contract_id } });
-  psql(`select private.ad_prepare('${c.contract_id}', '${userId}', 'violin-solo')`);
-  assert.throws(() => psql(`select private.ad_prepare('${c.contract_id}', '${userId}', 'violin-solo')`), /category_full/);
+  // a 社の2つ目の枠は断る（1社は分野の表示の3分の1まで）
+  const a = psql("select id from public.advisory_contracts where email = 'ci-ad-a@example.com'");
+  assert.throws(() => psql(`select private.ad_prepare('${a}', '${userId}', 'violin-solo')`), /ad_already_in_category/);
+  const activate = async (email, n) => {
+    const c = apply("monthly", 22000, email);
+    await webhook("checkout.session.completed", { id: `cs_ci_${n}`, mode: "subscription", payment_status: "paid", customer: `cus_ci_${n}`, subscription: `sub_ci_${n}`, metadata: { kind: "advisory", contract_id: c.contract_id } });
+    return c.contract_id;
+  };
+  // 3社目は別の会社なら作れる。4社目は断る
+  const c = await activate("ci-ad-c@example.com", "c");
+  psql(`select private.ad_prepare('${c}', '${userId}', 'violin-solo')`);
+  const d = await activate("ci-ad-d@example.com", "d");
+  assert.throws(() => psql(`select private.ad_prepare('${d}', '${userId}', 'violin-solo')`), /category_full/);
 });
 
 await check("広告: クリックを数える（個人情報は保存しない）", async () => {

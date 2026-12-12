@@ -19,12 +19,12 @@ export const advisoryApplyCopy = {
     caption: "払い方と料金（税込）",
     plan: "払い方",
     perMonth: "1か月あたり",
-    total: "1回にお支払いする額",
+    total: "お支払いの総額（1回分）",
     saving: "月払いとの差額",
     none: "—",
     names: { monthly: "月払い", semiannual: "6か月払い（前払い）", annual: "12か月払い（前払い）" },
     every: { monthly: "毎月", semiannual: "6か月ごと", annual: "12か月ごと" },
-    lessThanMonthly: (yen: string) => `${yen}お得`,
+    lessThanMonthly: (yen: string) => `月払いより${yen}少ない`,
   },
   notes: [
     "どの払い方も、期間ごとに自動で更新します。",
@@ -58,7 +58,8 @@ export const advisoryApplyCopy = {
   },
   result: {
     price_changed: "料金が変わりました。新しい料金を確かめて、もう一度お申し込みください。",
-    already_active: "このメールアドレスでは、すでに顧問のご契約があります。払い方の変更は、お問い合わせからご連絡ください。",
+    // 契約の有無を第三者に知らせないよう、ほかの断りと同じ言い方にする
+    already_active: "このお申し込みはお受けできませんでした。ご契約中の方の払い方の変更は、お問い合わせからご連絡ください。",
     closed: "現在、新しいお申し込みを受け付けていません。",
     card_unavailable: "ただいまカードのお支払いを準備しています。時間をおいてお試しください。",
     rate_limited: "短い時間にお申し込みが続きました。時間をおいてお試しください。",

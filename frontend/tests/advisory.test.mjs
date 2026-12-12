@@ -41,7 +41,8 @@ test("移動先は Stripe の決済画面だけ", () => {
 test("直販広告: 形の正しい広告だけを出す（リンクは https・画像は公開バケットだけ）", () => {
   const origin = "https://x.supabase.co";
   const ad = { id: "11111111-2222-3333-4444-555555555555", title: "架空の弦楽器工房", body: "調整・修理", link: "https://example.com/", image: `${origin}/storage/v1/object/public/ad-creatives/a/b.png` };
-  assert.deepEqual(parseSponsoredAd({ ad }, origin), ad);
+  assert.deepEqual(parseSponsoredAd({ ad }, origin), { ...ad, host: "example.com" });
+  assert.equal(parseSponsoredAd({ ad: { ...ad, link: "https://[" } }, origin), null);
   assert.equal(parseSponsoredAd({ ad: null }, origin), null);
   assert.equal(parseSponsoredAd({ ad: { ...ad, link: "javascript:alert(1)" } }, origin), null);
   assert.equal(parseSponsoredAd({ ad: { ...ad, link: "http://example.com/" } }, origin), null);
