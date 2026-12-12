@@ -517,7 +517,7 @@ export default function InquiriesView() {
 
       {/* 選択中の操作（画面下のタブの上に固定） */}
       {selecting && (
-        <div className="sticky bottom-[var(--admin-bottom)] z-30 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border">
+        <div className="sticky bottom-[var(--admin-bottom)] z-30 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-[calc(0.75rem+var(--admin-bottom))] lg:mx-0 lg:rounded-card lg:border">
           {f.box === "trash" ? (
             <>
               <button type="button" disabled={busy || sel.size === 0} onClick={() => bulk("restore")} className={buttonSecondary}>
@@ -548,7 +548,7 @@ export default function InquiriesView() {
 
       {/* 結果の表示（元に戻せる操作は「元に戻す」つき） */}
       {toast && (
-        <div role="status" className="fixed inset-x-4 bottom-[calc(1rem+var(--admin-bottom))] z-50 mx-auto flex max-w-[520px] items-center gap-3 rounded-card bg-ink px-4 py-3 text-[14px] text-white shadow-lg lg:bottom-6">
+        <div role="status" className="fixed inset-x-4 bottom-[calc(1rem+var(--admin-bottom))] z-50 mx-auto flex max-w-[520px] items-center gap-3 rounded-card bg-ink px-4 py-3 text-[14px] text-white shadow-lg lg:bottom-[calc(1.5rem+var(--admin-bottom))]">
           <span className="min-w-0 flex-1">{toast.msg}</span>
           {toast.undo && (
             <button

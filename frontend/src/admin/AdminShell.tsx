@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
 import { badgeText, countBadges, type BadgeCounts } from "./badges";
 import { adminAuth } from "./auth";
