@@ -8,9 +8,12 @@
 - PC の負荷を抑えるため、一度に開くのは BATCH 個まで。終わったらボタン 1 つで今のウィンドウを閉じて次を開く
 - ウィンドウは同じ大きさで、重ならないように並べる（隠れたウィンドウは Safari がカウントダウンを止めることがあるため。
   リンクの位置もそろうのでマウスの移動が少ない）
-- 最後に、ダウンロードフォルダの対象ファイル（IMSLP<番号>-…）だけを zip にしてデスクトップに置く
+- 最後に、ダウンロードフォルダの対象ファイル（IMSLP<番号>-…）だけを zip にしてデスクトップの ポスト/4_楽譜_送る/ に置き、
+  その PDF と（ポスト/1_やること/楽譜/ から開いたときは）スクリプト自身をゴミ箱へ移す。.済み/ に目印を残す（2026-12-13）
 
-使い方: python make_opener.py <list.json> <出力.applescript> [--batch 12]
+使い方: python make_opener.py <list.json> <出力.applescript> [--batch 12] [--post]
+--post: 仕上げを「ポスト」向けにする（2026-12-13 運営者の指示）。楽譜の自動受け入れが ポスト/4_楽譜_送る/ を見るようになってから使う。
+  付けないときは今までどおり、デスクトップに zip を置くだけ（PDF もスクリプトも消さない）
 list.json: [{"title": "シューマン／ピアノ五重奏曲 Op.44", "files": [{"label": "Vn1", "n": "228047"}, ...]}, ...]
 """
 from __future__ import annotations
@@ -24,11 +27,113 @@ def esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
+def POST_FINISH(zipname: str) -> list[str]:
+    return [
+        "-- 仕上げ（2026-12-13 運営者の指示）：今回の番号のファイルだけを zip にして デスクトップ/ポスト/4_楽譜_送る/ に置き、",
+        "-- ダウンロードフォルダの PDF とこのスクリプト自身をゴミ箱へ移す（完全には消さない）。楽譜の自動受け入れが zip を拾って公開する",
+        "set pats to \"\"",
+        "repeat with num in theNumbers",
+        "\tset pats to pats & \" IMSLP\" & num & \"-*.pdf\"",
+        "end repeat",
+        "set dl to POSIX path of (path to downloads folder)",
+        "set post to (POSIX path of (path to desktop folder)) & \"ポスト/\"",
+        "set sendDir to post & \"4_楽譜_送る/\"",
+        "set doneDir to post & \"1_やること/楽譜/.済み/\"",
+        "-- このスクリプトの名前（ポスト/1_やること/楽譜/ から開いたときだけ、あとでゴミ箱へ移す）",
+        "set myPath to \"\"",
+        "try",
+        "\tset myPath to POSIX path of (path to me)",
+        "end try",
+        f"set baseName to \"{date.today():%Y%m%d}\"",
+        "set isMine to false",
+        "if myPath starts with (post & \"1_やること/楽譜/\") and myPath ends with \".applescript\" then",
+        "\tset isMine to true",
+        "\tset baseName to do shell script \"basename \" & quoted form of myPath & \" .applescript\"",
+        "end if",
+        "set got to (do shell script \"cd \" & quoted form of dl & \" && ls\" & pats & \" 2>/dev/null | sort -u | wc -l\") as integer",
+        "set missing to {}",
+        "repeat with i from 1 to n",
+        "\tset num to item i of theNumbers",
+        "\tif (do shell script \"cd \" & quoted form of dl & \" && ls IMSLP\" & num & \"-*.pdf 2>/dev/null | wc -l\") as integer = 0 then set end of missing to item i of theNames",
+        "end repeat",
+        "set AppleScript's text item delimiters to return",
+        "if got = 0 then",
+        "\tdisplay dialog \"ダウンロードフォルダに今回の楽譜が見つかりません。何もせずに終わります（スクリプトは残します）\" buttons {\"OK\"} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "\treturn",
+        "end if",
+        "if (count of missing) > 0 then",
+        "\tset btn to button returned of (display dialog \"\" & (count of missing) & \" ファイル足りません:\" & return & (missing as text) & return & return & \"このまま送りますか？（足りない分は、スクリプトを残しておけば、もう一度実行してダウンロードできます）\" buttons {\"送らずに終わる\", \"このまま送る\"} default button \"このまま送る\" with title \"楽譜まとめ開き\")",
+        "\tif btn is \"送らずに終わる\" then return",
+        "end if",
+        "set zipPath to sendDir & \"IMSLP_\" & baseName & \"_\" & (do shell script \"date +%H%M%S\") & \".zip\"",
+        "do shell script \"mkdir -p \" & quoted form of sendDir & \" \" & quoted form of doneDir",
+        "do shell script \"cd \" & quoted form of dl & \" && ls\" & pats & \" 2>/dev/null | sort -u | zip -q -j \" & quoted form of zipPath & \" -@\"",
+        "set inZip to (do shell script \"unzip -Z1 \" & quoted form of zipPath & \" | wc -l\") as integer",
+        "if inZip < got then",
+        "\tdisplay dialog \"zip を作れませんでした（\" & inZip & \" / \" & got & \"）。ダウンロードした PDF はそのまま残します\" buttons {\"OK\"} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "\treturn",
+        "end if",
+        "-- zip に入った PDF をゴミ箱へ（ほかのファイルには触れない）",
+        "set pdfs to paragraphs of (do shell script \"cd \" & quoted form of dl & \" && ls\" & pats & \" 2>/dev/null | sort -u\")",
+        "tell application \"Finder\"",
+        "\trepeat with f in pdfs",
+        "\t\ttry",
+        "\t\t\tdelete (POSIX file (dl & (contents of f)) as alias)",
+        "\t\tend try",
+        "\tend repeat",
+        "end tell",
+        "do shell script \"touch \" & quoted form of (doneDir & baseName & \".done\")",
+        "if (count of missing) = 0 then",
+        "\tset msg to \"全 \" & n & \" ファイルを ポスト/4_楽譜_送る/ に送りました。2時間以内にサイトへの受け入れが始まります\"",
+        "else",
+        "\tset msg to \"\" & got & \" ファイルを ポスト/4_楽譜_送る/ に送りました。足りない \" & (count of missing) & \" ファイルは今回は送っていません\"",
+        "end if",
+        "if isMine and (count of missing) = 0 then",
+        "\tdisplay dialog msg & return & return & \"このスクリプトはゴミ箱へ移します\" buttons {\"OK\"} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "\ttell application \"Finder\" to delete (POSIX file myPath as alias)",
+        "else",
+        "\tdisplay dialog msg buttons {\"OK\"} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "end if",
+    ]
+
+
+def LEGACY_FINISH(zipname: str) -> list[str]:
+    return [
+        "-- ダウンロードフォルダから、今回の番号のファイルだけを zip にしてデスクトップに置く",
+        "set pats to \"\"",
+        "repeat with num in theNumbers",
+        "\tset pats to pats & \" IMSLP\" & num & \"-*.pdf\"",
+        "end repeat",
+        f"set zipPath to (POSIX path of (path to desktop folder)) & \"{zipname}\"",
+        "set dl to POSIX path of (path to downloads folder)",
+        "set cmd to \"cd \" & quoted form of dl & \" && ls\" & pats & \" 2>/dev/null | sort -u | zip -q -j \" & quoted form of zipPath & \" -@ ; ls\" & pats & \" 2>/dev/null | sort -u | wc -l\"",
+        "set got to (do shell script cmd) as integer",
+        "set missing to {}",
+        "repeat with i from 1 to n",
+        "\tset num to item i of theNumbers",
+        "\tif (do shell script \"cd \" & quoted form of dl & \" && ls IMSLP\" & num & \"-*.pdf 2>/dev/null | wc -l\") as integer = 0 then set end of missing to item i of theNames",
+        "end repeat",
+        "set AppleScript's text item delimiters to return",
+        "if (count of missing) = 0 then",
+        f"\tdisplay dialog \"全 \" & n & \" ファイルをデスクトップの {zipname} にまとめました。チャットに添付してください\" buttons {{\"OK\"}} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "else",
+        f"\tdisplay dialog \"\" & got & \" ファイルをデスクトップの {zipname} にまとめました。\" & return & \"まだ無いもの:\" & return & (missing as text) buttons {{\"OK\"}} default button \"OK\" with title \"楽譜まとめ開き\"",
+        "end if",
+        "try",
+        "\ttell application \"Finder\"",
+        "\t\treveal (POSIX file zipPath as alias)",
+        "\t\tactivate",
+        "\tend tell",
+        "end try",
+    ]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
     ap.add_argument("out")
     ap.add_argument("--batch", type=int, default=12)
+    ap.add_argument("--post", action="store_true", help="仕上げを「ポスト」向けにする（zip を ポスト/4_楽譜_送る/ へ、PDF とスクリプトをゴミ箱へ）。楽譜の自動受け入れがポストを見るようになってから使う")
     a = ap.parse_args()
     works = json.load(open(a.src, encoding="utf-8"))
     items = [(w["title"], f["label"], str(f["n"])) for w in works for f in w["files"]]
@@ -108,33 +213,8 @@ def main() -> int:
         "\tset startIndex to endIndex + 1",
         "end repeat",
         "",
-        "-- ダウンロードフォルダから、今回の番号のファイルだけを zip にしてデスクトップに置く",
-        "set pats to \"\"",
-        "repeat with num in theNumbers",
-        "\tset pats to pats & \" IMSLP\" & num & \"-*.pdf\"",
-        "end repeat",
-        f"set zipPath to (POSIX path of (path to desktop folder)) & \"{zipname}\"",
-        "set dl to POSIX path of (path to downloads folder)",
-        "set cmd to \"cd \" & quoted form of dl & \" && ls\" & pats & \" 2>/dev/null | sort -u | zip -q -j \" & quoted form of zipPath & \" -@ ; ls\" & pats & \" 2>/dev/null | sort -u | wc -l\"",
-        "set got to (do shell script cmd) as integer",
-        "set missing to {}",
-        "repeat with i from 1 to n",
-        "\tset num to item i of theNumbers",
-        "\tif (do shell script \"cd \" & quoted form of dl & \" && ls IMSLP\" & num & \"-*.pdf 2>/dev/null | wc -l\") as integer = 0 then set end of missing to item i of theNames",
-        "end repeat",
-        "set AppleScript's text item delimiters to return",
-        "if (count of missing) = 0 then",
-        f"\tdisplay dialog \"全 \" & n & \" ファイルをデスクトップの {zipname} にまとめました。チャットに添付してください\" buttons {{\"OK\"}} default button \"OK\" with title \"楽譜まとめ開き\"",
-        "else",
-        f"\tdisplay dialog \"\" & got & \" ファイルをデスクトップの {zipname} にまとめました。\" & return & \"まだ無いもの:\" & return & (missing as text) buttons {{\"OK\"}} default button \"OK\" with title \"楽譜まとめ開き\"",
-        "end if",
-        "try",
-        "\ttell application \"Finder\"",
-        "\t\treveal (POSIX file zipPath as alias)",
-        "\t\tactivate",
-        "\tend tell",
-        "end try",
     ]
+    lines += (POST_FINISH if a.post else LEGACY_FINISH)(zipname)
     open(a.out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(n, "files")
     return 0
