@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T09:59:46+00:00",
+ "generatedAt": "2026-12-12T10:04:39+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -44298,6 +44298,417 @@
        "originalSha256": "a9b88f4af34d0b63d2f19727b9b34f748f5223dc4b6c677440f1b19734171346",
        "pages": 34,
        "bytes": 8058557
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saint-saens-cello-sonata-1",
+   "composerId": "saint-saens",
+   "title": {
+    "ja": "チェロ・ソナタ第1番 ハ短調 Op.32",
+    "en": "Cello Sonata No. 1 in C minor, Op. 32"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "32"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ハ短調",
+    "en": "C minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #519332）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/519332"
+    },
+    {
+     "label": "IMSLP（ファイル #519333）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/519333"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-519332",
+     "label": {
+      "ja": "デュラン社の総譜（ピアノ）とチェロ・パート",
+      "en": "Durand: score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "519332",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/519332",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: A. Durand & Fils, Editeurs, Paris, 4, Place de la Madeleine（プレート番号 D. & F. 1548）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#519332: 傾いた 1 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #519332, #519333",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/saint-saens-cello-sonata-1/Saint-Saens_Cello-Sonata-No1-Op32_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Saint-Saens_Cello-Sonata-No1-Op32_Piano-Piano-score.pdf",
+       "filename": "Saint-Saens_Cello-Sonata-No1-Op32_Piano-Piano-score.pdf",
+       "preview": {
+        "file": "/scores/saint-saens-cello-sonata-1/piano-p1.jpg",
+        "width": 600,
+        "height": 836
+       },
+       "sha256": "486045917a5c3cf9144bdafba8c6707d958369df6ea4587e63c2298a42862338",
+       "originalSha256": "e7549fb7c07689ceab4b4a9093e942dd7b7bb87d48e9b22483160ccf87de0577",
+       "pages": 35,
+       "bytes": 2395692,
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/saint-saens-cello-sonata-1/Saint-Saens_Cello-Sonata-No1-Op32_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Saint-Saens_Cello-Sonata-No1-Op32_Cello.pdf",
+       "filename": "Saint-Saens_Cello-Sonata-No1-Op32_Cello.pdf",
+       "preview": {
+        "file": "/scores/saint-saens-cello-sonata-1/cello-p1.jpg",
+        "width": 600,
+        "height": 836
+       },
+       "sha256": "8a556adb450d1d69cc67a52e835a1077c51e59b9275157431b7d93e43686f133",
+       "originalSha256": "996e9af244a088f1df784c8d44e77ca43edacda21d35a8dfe6757708d3a5f39c",
+       "pages": 11,
+       "bytes": 613462
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-cello-sonata",
+   "composerId": "grieg",
+   "title": {
+    "ja": "チェロ・ソナタ イ短調 Op.36",
+    "en": "Cello Sonata in A minor, Op. 36"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "36"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #521600）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/521600"
+    },
+    {
+     "label": "IMSLP（ファイル #521601）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/521601"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-521600",
+     "label": {
+      "ja": "ペータース社（Edition Peters No. 2157）の総譜（ピアノ）とチェロ・パート",
+      "en": "Edition Peters No. 2157: score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "521600",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/521600",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Edition Peters No. 2157, Grieg, Violoncell-Sonate, Opus 36",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#521600: 傾いた 17 ページを補正した",
+       "#521601: 傾いた 1 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #521600, #521601",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/grieg-cello-sonata/Grieg_Cello-Sonata-Op36_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_Cello-Sonata-Op36_Piano-Piano-score.pdf",
+       "filename": "Grieg_Cello-Sonata-Op36_Piano-Piano-score.pdf",
+       "preview": {
+        "file": "/scores/grieg-cello-sonata/piano-p1.jpg",
+        "width": 600,
+        "height": 792
+       },
+       "sha256": "6e0949f7a2373af090c35fb8f81d48d2b06664d9c2b26d5a98e641144c99bd87",
+       "originalSha256": "38a642d6594f90cfbd349c996c201f62a178b60a69ccb26ebf6d405fdc0ac9ce",
+       "pages": 46,
+       "bytes": 3346795,
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/grieg-cello-sonata/Grieg_Cello-Sonata-Op36_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_Cello-Sonata-Op36_Cello.pdf",
+       "filename": "Grieg_Cello-Sonata-Op36_Cello.pdf",
+       "preview": {
+        "file": "/scores/grieg-cello-sonata/cello-p1.jpg",
+        "width": 600,
+        "height": 792
+       },
+       "sha256": "f0ea1712a8bdea328a5da4368d5abfb563a836bac038df40fd89a8f3cbe47650",
+       "originalSha256": "2ea2770f670a94a1f5dadd71666bd553499597826053e1f7db5510ef0982e3a9",
+       "pages": 13,
+       "bytes": 741285
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-viola-sonata-1",
+   "composerId": "brahms",
+   "title": {
+    "ja": "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1",
+    "en": "Viola Sonata No. 1 in F minor, Op. 120 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "120-1"
+    }
+   ],
+   "scoring": "viola-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "viola"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ヘ短調",
+    "en": "F minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #110277）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/110277"
+    },
+    {
+     "label": "IMSLP（ファイル #110279）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/110279"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-110277",
+     "label": {
+      "ja": "N. ジムロック社の総譜（ピアノ）とヴィオラ・パート",
+      "en": "N. Simrock: score (piano) and viola part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "110277",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/110277",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Zwei Sonaten für Clarinette (oder Bratsche) und Pianoforte von Johannes Brahms, Op. 120, N. Simrock in Berlin",
+       "総譜（#110277）とヴィオラ・パート（#110279）のページ下部: Copyright 1895 by N. Simrock, Berlin",
+       "総譜の独奏の段はクラリネット（in B）の表記。ピアノはヴィオラ版と同じ",
+       "総譜は印刷が細く、コントラストが基準未満と出た。拡大して読めることを目視で確認（注意付きで登録）",
+       "IMSLP ファイル番号: #110277, #110279",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
+       "filename": "Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
+       "preview": {
+        "file": "/scores/brahms-viola-sonata-1/piano-p1.jpg",
+        "width": 600,
+        "height": 875
+       },
+       "sha256": "da57e2a7e72e96c8055b4239ca77053e522d1f9a52428e7b69fcceb24ac4330a",
+       "originalSha256": "533364eed85680118a38c2291c09cd7f4ec4aeda21d36a23be12fa21255a33ec",
+       "pages": 30,
+       "bytes": 1723679,
+       "label": {
+        "ja": "ピアノ（総譜。独奏はクラリネット版の表記）",
+        "en": "Piano (score; solo line printed for clarinet)"
+       }
+      },
+      {
+       "id": "viola",
+       "part": "viola",
+       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
+       "filename": "Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
+       "preview": {
+        "file": "/scores/brahms-viola-sonata-1/viola-p1.jpg",
+        "width": 600,
+        "height": 875
+       },
+       "sha256": "9dfbe379bb016f53b830d3d5b20461a469827928b72937bf1580ae71b643cdee",
+       "originalSha256": "ec47c3180d2ec26f15ec13aa6f3f64f0a5d2d70c4f4de548a025777510c4059b",
+       "pages": 7,
+       "bytes": 536059
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-cello-sonata-1",
+   "composerId": "brahms",
+   "title": {
+    "ja": "チェロ・ソナタ第1番 ホ短調 Op.38",
+    "en": "Cello Sonata No. 1 in E minor, Op. 38"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "38"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2026-12-12",
+   "updatedAt": "2026-12-12",
+   "key": {
+    "ja": "ホ短調",
+    "en": "E minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP（ファイル #84396）",
+     "url": "https://imslp.org/wiki/Special:ReverseLookup/84396"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-84396",
+     "label": {
+      "ja": "N. ジムロック社の総譜（ピアノ）とチェロ・パート",
+      "en": "N. Simrock: score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "84396",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/84396",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Compositionen für Violoncell mit Begleitung des Pianoforte, Verlag und Eigenthum für alle Länder von N. Simrock in Berlin（出版社の目録の表紙）",
+       "IMSLP の 1 ファイル（33 ページ）を、総譜（1〜24 ページ、表紙を含む）とチェロ・パート（25〜33 ページ）に分けた。元ファイルの SHA-256 は記録ファイル",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "#84396: 傾いた 5 ページを補正した",
+       "#84396: 傾いた 5 ページを補正した",
+       "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
+       "IMSLP ファイル番号: #84396",
+       "管理人が IMSLP からブラウザで取得（2026-12-12）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/brahms-cello-sonata-1/Brahms_Cello-Sonata-No1-Op38_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Cello-Sonata-No1-Op38_Piano-Piano-score.pdf",
+       "filename": "Brahms_Cello-Sonata-No1-Op38_Piano-Piano-score.pdf",
+       "preview": {
+        "file": "/scores/brahms-cello-sonata-1/piano-p1.jpg",
+        "width": 600,
+        "height": 788
+       },
+       "sha256": "90fad66fffe23da3ea63b69f05bb407f13b3270e41cc4301ea8750cf5a84c65f",
+       "originalSha256": "0939c9ec1625bd8ff1dcb9fe93f17916b834e0d3c7e6503c698c29fb5c42473e",
+       "pages": 24,
+       "bytes": 2716595,
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "file": "/scores/brahms-cello-sonata-1/Brahms_Cello-Sonata-No1-Op38_Cello.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Cello-Sonata-No1-Op38_Cello.pdf",
+       "filename": "Brahms_Cello-Sonata-No1-Op38_Cello.pdf",
+       "preview": {
+        "file": "/scores/brahms-cello-sonata-1/cello-p1.jpg",
+        "width": 600,
+        "height": 796
+       },
+       "sha256": "49630f926b8f9ad3238e51b00c1da3f530c074b27df7ae93a27f4d4705032583",
+       "originalSha256": "374da218ab389432808260bdea027aae3404d477f424cc5e46052102849fcfb8",
+       "pages": 9,
+       "bytes": 785480
       }
      ]
     }
