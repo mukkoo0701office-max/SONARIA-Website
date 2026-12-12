@@ -20,7 +20,7 @@ for (const [vp, viewport] of Object.entries({ mobile: { width: 390, height: 844 
   check(`${vp}: 申込ページが横にはみ出さない`, overflow <= 1, `${overflow}px`);
   check(`${vp}: 料金の表に3つの払い方が並ぶ`, (await page.locator("tbody tr").count()) === 3);
   // スマホは払い方ごとの枠、パソコンは表。見えている方に「月払いとの差額」が出ている
-  // スマホは払い方ごとの枠（「月払いより」／「13,200円少ない」の2行）、パソコンは表。見えている方に差額が出ている
+  // スマホは払い方ごとの枠、パソコンは表。見えている方に差額が出ている
   check(`${vp}: 月払いとの差額が見える`, await page.getByText(/13,200円少ない/).filter({ visible: true }).first().isVisible());
   if (vp === "mobile") await page.locator("ul.sm\\:hidden").first().screenshot({ path: `${outDir}/${vp}-ja-advisory-prices.png` });
   await page.screenshot({ path: `${outDir}/${vp}-ja-advisory-apply.png`, fullPage: true });

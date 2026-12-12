@@ -25,9 +25,6 @@ export const advisoryApplyCopy = {
     names: { monthly: "月払い", semiannual: "6か月払い（前払い）", annual: "12か月払い（前払い）" },
     every: { monthly: "毎月", semiannual: "6か月ごと", annual: "12か月ごと" },
     lessThanMonthly: (yen: string) => `月払いより${yen}少ない`,
-    // スマホの枠では2行に分けて出す（「月払いより」／「13,200円少ない」）
-    savingPrefix: "月払いより",
-    savingAmount: (yen: string) => `${yen}少ない`,
   },
   notes: [
     "どの払い方も、期間ごとに自動で更新します。",

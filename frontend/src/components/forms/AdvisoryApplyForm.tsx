@@ -101,7 +101,7 @@ export default function AdvisoryApplyForm() {
               <li key={p.plan} className="rounded-card border border-line bg-card p-4">
                 <p className="text-[15px] font-bold">{t.table.names[p.plan]}</p>
                 {/* 見出しを上・値を下に重ねる（値を言葉の途中で折り返さない） */}
-                <dl className="mt-2 grid grid-cols-3 gap-3 text-[14px]">
+                <dl className="mt-2 grid grid-cols-2 gap-3 text-[14px]">
                   <div className="min-w-0">
                     <dt className="text-[12px] text-muted">{t.table.perMonth}</dt>
                     <dd className="mt-0.5 whitespace-nowrap font-bold">{yen(p.perMonth)}</dd>
@@ -113,18 +113,9 @@ export default function AdvisoryApplyForm() {
                       <span className="block whitespace-nowrap text-[12px] text-muted">{t.table.every[p.plan]}</span>
                     </dd>
                   </div>
-                  <div className="min-w-0">
+                  <div className="col-span-2 min-w-0">
                     <dt className="text-[12px] text-muted">{t.table.saving}</dt>
-                    <dd className="mt-0.5">
-                      {p.saving > 0 ? (
-                        <>
-                          <span className="block whitespace-nowrap text-[12px] text-muted">{t.table.savingPrefix}</span>
-                          <span className="block whitespace-nowrap">{t.table.savingAmount(yen(p.saving))}</span>
-                        </>
-                      ) : (
-                        t.table.none
-                      )}
-                    </dd>
+                    <dd className="mt-0.5 whitespace-nowrap">{p.saving > 0 ? t.table.lessThanMonthly(yen(p.saving)) : t.table.none}</dd>
                   </div>
                 </dl>
               </li>
