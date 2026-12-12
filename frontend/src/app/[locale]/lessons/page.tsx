@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { serviceLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
@@ -7,6 +8,7 @@ import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
 import { curatorPath, pagePaths } from "@/data/site";
+import { curatorPortrait } from "@/data/images";
 import { lessonCopy, lessonLocales } from "@/data/lessonBooking";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 
@@ -30,17 +32,31 @@ export default async function LessonsPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceLd(locale, pagePaths.lessons, dict.contentPages.lessons.title, dict.contentPages.lessons.lead)} />
-      <ContentPage locale={locale} copy={dict.contentPages.lessons} image="lessons" form={{ heading: dict.contentCta.trial, node: <ServiceOrderForm locale={locale} fixedService="lesson" /> }}>
-          {/* 2026-11-29: 生徒登録・予約（日本語・英語のページ。ほかの言語は英語のページへ） */}
-          <ButtonLink href={localizedPath(bookingLocale, `${pagePaths.lessons}book/`)}>{lc.book.title}</ButtonLink>
-          <ButtonLink href={localizedPath(bookingLocale, `${pagePaths.lessons}register/`)} variant="secondary">{lc.register.title}</ButtonLink>
-          {/* 2026-12-01: 申込フォームのレッスンは体験レッスンだけ（継続は予約フォーム） */}
-          <ButtonLink href="#order" variant="secondary">{dict.contentCta.trial}</ButtonLink>
-          <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
-          <ButtonLink href={localizedPath(locale, curatorPath)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
-          {/* 2026-12-03 運営者の指示: 向山弦楽コミュニティはトップの主要導線から外し、レッスンと管理人のページから案内する */}
-          <ButtonLink href={localizedPath(locale, pagePaths.community)} variant="secondary">{dict.pages.community}</ButtonLink>
-          <ButtonLink href={localizedPath(locale, pagePaths.teachers)} variant="secondary">{dict.contentCta.teachers}</ButtonLink>
+      {/* 2026-12-13 運営者の決定: 例外として、個人レッスンのページに管理人の写真と名前を出してよい（docs/decisions/0016-lessons-curator-photo-20261213.md）。写真は /about/#curator と同じもの */}
+      <ContentPage locale={locale} copy={dict.contentPages.lessons} image="lessons" portrait={{ image: curatorPortrait, alt: dict.images.curatorPortrait }} form={{ heading: dict.contentCta.trial, node: <ServiceOrderForm locale={locale} fixedService="lesson" /> }}>
+          {/* 2026-12-13 運営者の指示「生徒登録とかのボタンいらんかも。もっと整理整頓してほしい」:
+              はじめての方の導線は体験レッスンの申込1つに絞る。生徒登録は予約フォームから案内する（機能は残す）。
+              継続中の生徒の予約・管理人のプロフィール・向山弦楽コミュニティ（2026-12-03 の決定で、レッスンと管理人のページから案内する）は小さな文字のリンクにまとめる */}
+          <div className="w-full">
+            <ButtonLink href="#order">{dict.contentCta.trial}</ButtonLink>
+            <ul className="mt-3 flex flex-wrap gap-x-5 text-[14px]">
+              <li>
+                <Link href={localizedPath(bookingLocale, `${pagePaths.lessons}book/`)} className="inline-flex min-h-[44px] items-center text-navy underline">
+                  {lc.book.title}
+                </Link>
+              </li>
+              <li>
+                <Link href={localizedPath(locale, curatorPath)} className="inline-flex min-h-[44px] items-center text-navy underline">
+                  {dict.contentCta.profile}
+                </Link>
+              </li>
+              <li>
+                <Link href={localizedPath(locale, pagePaths.community)} className="inline-flex min-h-[44px] items-center text-navy underline">
+                  {dict.pages.community}
+                </Link>
+              </li>
+            </ul>
+          </div>
       </ContentPage>
     </>
   );
