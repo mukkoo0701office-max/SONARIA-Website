@@ -3,7 +3,7 @@
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WorkVideoAdminRow } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -22,6 +22,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
   const bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ストラウラ";
   const seenRequests = new Set<string>();
+  // 作品ページの演奏動画（デモ。架空の動画は作らない）
+  const workVideos: WorkVideoAdminRow[] = [];
   // ホームページ制作のキャンペーン（デモ。マイグレーションの初期値と同じ段階・停止中で始まる。枠は無い）
   const webCampaign: WebCampaignAdmin = {
     status: "paused",
@@ -335,6 +337,25 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       await wait(null);
     },
     listTemplates: () => wait(db.templates),
+
+    // 演奏動画: デモでは YouTube につながないので、架空の動画は作らない（空の一覧。操作はメモリの中だけ）
+    listWorkVideos: () => wait({ rows: workVideos, today: null }),
+    async setWorkVideo(workId, action, videoId) {
+      let r = workVideos.find((x) => x.workId === workId);
+      if (!r) {
+        r = { workId, sourceFlags: [], backups: [], blocked: false, blockedVideoIds: [] };
+        workVideos.push(r);
+      }
+      if (action === "pin" && videoId) r.pinnedVideoId = videoId;
+      if (action === "unpin" || action === "block_current") {
+        if (action === "block_current" && r.pinnedVideoId) r.blockedVideoIds.push(r.pinnedVideoId);
+        r.pinnedVideoId = undefined;
+      }
+      if (action === "disable") r.blocked = true;
+      if (action === "enable") r.blocked = false;
+      r.shown = r.blocked || !r.pinnedVideoId ? undefined : { videoId: r.pinnedVideoId };
+      await wait(null);
+    },
 
     getWebCampaign: () => wait(webCampaign),
     async setWebCampaignStatus(status, note) {

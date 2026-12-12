@@ -9,14 +9,14 @@ import { adminAuth } from "./auth";
 import { adminRoutes, useSheetDrag } from "./ui";
 import StandaloneBar from "./StandaloneBar";
 
-type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "notifications";
-const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "notifications"];
+type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "revenue" | "prices" | "ads" | "analytics" | "pdf" | "videos" | "notifications";
+const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "revenue", "prices", "ads", "analytics", "pdf", "videos", "notifications"];
 // 毎日使うもの（スマホは画面下のタブ、PC はサイドバーの上段）
 // スマホの下タブは 4 つ（ホーム・案件・カレンダー・その他）。生徒の承認待ちは案件とホームに出るので、生徒台帳は「その他」
 const primary: Section[] = ["dashboard", "inquiries", "calendar"];
 // それ以外（スマホは「その他」、PC はサイドバーの下段）
 // レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
-const secondary: Section[] = ["students", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "notifications", "tour"];
+const secondary: Section[] = ["students", "revenue", "prices", "teachers", "ads", "analytics", "pdf", "videos", "notifications", "tour"];
 
 // 下タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {

@@ -2,7 +2,7 @@
 # 必要な Secrets（チャットやコードには書かない）:
 #   SUPABASE_ACCESS_TOKEN … https://supabase.com/dashboard/account/tokens で作るトークン
 #   SUPABASE_DB_PASSWORD  … プロジェクト作成時の Database password
-# 任意の Secrets: RESEND_API_KEY / ADMIN_NOTIFY_EMAIL（管理人への通知メール）
+# 任意の Secrets: RESEND_API_KEY / ADMIN_NOTIFY_EMAIL（管理人への通知メール）、YOUTUBE_API_KEY（作品ページの演奏動画）
 # 任意の Variables: ALLOWED_ORIGINS（カンマ区切り。本番ドメインが決まったら追加）
 name: Supabase deploy
 
@@ -46,6 +46,8 @@ jobs:
       GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
       GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
       STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      # 作品ページの演奏動画（YouTube Data API v3 の API キー。supabase/functions/work-videos-refresh）。未登録なら動画を選ばない
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       # 本番決済の承認（運営者が GitHub の Variables に STRIPE_ALLOW_LIVE=true を登録したときだけ本番の鍵を受け付ける。docs/payments/PAYMENTS_DESIGN.md §13）
       STRIPE_ALLOW_LIVE: ${{ vars.STRIPE_ALLOW_LIVE }}
       STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
@@ -127,6 +129,13 @@ jobs:
           else
             echo "GA4: Secrets（GA4_PROPERTY_ID・GA4_SERVICE_ACCOUNT_JSON）が未登録のため設定しません"
           fi
+          # 作品ページの演奏動画（YouTube）。未登録なら関数は何もしない（作品ページに動画の欄は出ない）
+          if [ -n "$YOUTUBE_API_KEY" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "YOUTUBE_API_KEY=$YOUTUBE_API_KEY"
+            echo "YouTube の鍵: 設定しました"
+          else
+            echo "::notice::YouTube の鍵（Secrets の YOUTUBE_API_KEY）が未登録のため設定しません。作品ページの演奏動画は選ばれません"
+          fi
           # カード決済（Stripe）: 本番の鍵は、運営者の承認（Variables の STRIPE_ALLOW_LIVE=true）があるときだけ登録する。
           # 関数の側でも STRIPE_ALLOW_LIVE=true でなければ本番の鍵を使わない（二重の安全装置）
           LIVE=false; [ "$STRIPE_ALLOW_LIVE" = "true" ] && LIVE=true
@@ -182,6 +191,8 @@ jobs:
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # 作品ページの演奏動画（毎日の選び直し。.github/workflows/work-videos-refresh.yml が呼ぶ）
+          supabase functions deploy work-videos-refresh --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |

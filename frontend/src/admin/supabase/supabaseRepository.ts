@@ -23,6 +23,8 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   TeacherProfile,
   WebCampaignAdmin,
   WebSlot,
+  WorkVideoAdminRow,
+  WorkVideoSourceFlag,
 } from "../types";
 import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
@@ -71,6 +73,33 @@ const toPayment = (r: PaymentRowDb): PaymentRecord => ({
   auto: isObj(r.snapshot) && r.snapshot.auto === true ? true : undefined,
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
+
+// 作品ページの演奏動画（データベースの admin_work_videos() の応答）
+type WorkVideoJson = {
+  rows: {
+    work_id: string; video_id: string | null; title: string | null; channel_title: string | null; score: number | null; source_flags: WorkVideoSourceFlag[] | null;
+    backups: { video_id: string; title: string; channel_title: string; score: number }[] | null; checked_at: string | null;
+    pinned_video_id: string | null; pinned_title: string | null; pinned_checked_at: string | null; blocked: boolean; blocked_video_ids: string[] | null;
+    shown: { video_id: string; title: string | null; channel_title: string | null } | null;
+  }[];
+  today: { day: string; search_calls: number; search_limit: number | null; units: number; works_checked: number; quota_exceeded: boolean; last_error: string | null; updated_at: string } | null;
+};
+const toWorkVideo = (r: WorkVideoJson["rows"][number]): WorkVideoAdminRow => ({
+  workId: r.work_id,
+  videoId: r.video_id ?? undefined,
+  title: r.title ?? undefined,
+  channelTitle: r.channel_title ?? undefined,
+  score: r.score ?? undefined,
+  sourceFlags: r.source_flags ?? [],
+  backups: (r.backups ?? []).map((b) => ({ videoId: b.video_id, title: b.title, channelTitle: b.channel_title, score: b.score })),
+  checkedAt: r.checked_at ?? undefined,
+  pinnedVideoId: r.pinned_video_id ?? undefined,
+  pinnedTitle: r.pinned_title ?? undefined,
+  pinnedCheckedAt: r.pinned_checked_at ?? undefined,
+  blocked: r.blocked,
+  blockedVideoIds: r.blocked_video_ids ?? [],
+  shown: r.shown ? { videoId: r.shown.video_id, title: r.shown.title ?? undefined, channelTitle: r.shown.channel_title ?? undefined } : undefined,
+});
 
 const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher", contact: "general", web_order: "web" };
 
@@ -376,6 +405,19 @@ export function createSupabaseRepository(): AdminRepository {
     },
     async cancelPayment(paymentId, note) {
       return toPayment(await rest<PaymentRowDb>("rpc/admin_cancel_payment", { method: "POST", body: { p_payment: paymentId, p_note: note ?? null } }));
+    },
+
+    // ── 作品ページの演奏動画 ──
+    async listWorkVideos() {
+      const r = await rest<WorkVideoJson>("rpc/admin_work_videos", { method: "POST", body: {} });
+      const t = r.today;
+      return {
+        rows: r.rows.map(toWorkVideo),
+        today: t ? { day: t.day, searchCalls: t.search_calls, searchLimit: t.search_limit ?? undefined, units: t.units, worksChecked: t.works_checked, quotaExceeded: t.quota_exceeded, lastError: t.last_error ?? undefined, updatedAt: t.updated_at } : null,
+      };
+    },
+    async setWorkVideo(workId, action, videoId) {
+      await rest("rpc/admin_work_video_set", { method: "POST", body: { p_work: workId, p_action: action, p_video: videoId ?? null } });
     },
 
     // ── ホームページ制作のキャンペーン ──

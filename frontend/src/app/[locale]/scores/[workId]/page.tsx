@@ -14,6 +14,7 @@ import { amazonItemsFor } from "@/data/affiliate/amazon";
 import BowingBanner from "@/components/library/BowingBanner";
 import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
+import WorkVideo from "@/components/library/WorkVideo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
@@ -333,6 +334,11 @@ export default async function WorkPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      {/* 演奏動画（YouTube。2026-12-12 運営者の承認）: 動画があるときだけ、ページを開いたあとに出る。
+          ページの下の方に置き、出たときに上の内容（楽譜のダウンロード）が動かないようにする。
+          catalog に手で入れた動画（参考音源・演奏動画）がある作品は、見出しが重ならないよう自動の欄を出さない */}
+      {!(work.videos && work.videos.length > 0) && <WorkVideo workId={work.id} workTitle={tr(work.title, locale)} locale={locale} />}
 
       <section aria-labelledby="sources" className="mt-8 text-xs text-muted">
         {work.sources && work.sources.length > 0 && (
