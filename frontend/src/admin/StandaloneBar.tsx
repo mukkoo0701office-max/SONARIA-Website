@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
 
 // ホーム画面に追加した管理画面（admin.webmanifest の display: standalone）は、Safari のアドレスバー・戻る・更新が無い。
@@ -22,6 +22,9 @@ export default function StandaloneBar() {
   const [address, setAddress] = useState("");
   // コピーの結果（成功・失敗）。数秒で消す
   const [copied, setCopied] = useState<"ok" | "error" | null>(null);
+  // 表示を消すタイマー（続けて押したとき・画面を離れたときに片付ける）
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     setStandalone(isStandalone());
@@ -48,7 +51,8 @@ export default function StandaloneBar() {
       // コピーできない環境（権限なし）では、失敗したことを出す。アドレスは画面に出ている
       setCopied("error");
     }
-    window.setTimeout(() => setCopied(null), 2500);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(null), 2500);
   };
 
   return (
