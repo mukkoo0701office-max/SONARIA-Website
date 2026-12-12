@@ -11,7 +11,7 @@ function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
   // iOS の Safari は navigator.standalone、それ以外は display-mode で判定する
   const nav = window.navigator as Navigator & { standalone?: boolean };
-  return nav.standalone === true || window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches;
+  return nav.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
 }
 
 export default function StandaloneBar() {
@@ -20,7 +20,8 @@ export default function StandaloneBar() {
   const search = useSearchParams();
   const [standalone, setStandalone] = useState(false);
   const [address, setAddress] = useState("");
-  const [copied, setCopied] = useState(false);
+  // コピーの結果（成功・失敗）。数秒で消す
+  const [copied, setCopied] = useState<"ok" | "error" | null>(null);
 
   useEffect(() => {
     setStandalone(isStandalone());
@@ -33,7 +34,7 @@ export default function StandaloneBar() {
   // ページを移るたびにアドレスを読み直す（ハッシュも含めて今の場所をそのまま見せる）
   useEffect(() => {
     setAddress(window.location.href);
-    setCopied(false);
+    setCopied(null);
   }, [pathname, search]);
 
   if (!standalone) return null;
@@ -42,15 +43,16 @@ export default function StandaloneBar() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(address);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopied("ok");
     } catch {
-      // コピーできない環境（権限なし）では何もしない。アドレスは画面に出ている
+      // コピーできない環境（権限なし）では、失敗したことを出す。アドレスは画面に出ている
+      setCopied("error");
     }
+    window.setTimeout(() => setCopied(null), 2500);
   };
 
   return (
-    <div role="toolbar" aria-label={t.standalone.label} className="mx-auto flex max-w-[1400px] items-center gap-2 border-t border-line px-3 py-2 sm:px-4">
+    <div role="group" aria-label={t.standalone.label} className="mx-auto flex max-w-[1400px] items-center gap-2 border-t border-line px-3 py-2 sm:px-4">
       <button
         type="button"
         onClick={() => window.history.back()}
@@ -59,17 +61,21 @@ export default function StandaloneBar() {
         <span aria-hidden="true">‹ </span>
         {t.standalone.back}
       </button>
+      {/* 読み上げの名前は画面に見えているアドレスのまま。「押すとコピー」は説明として添える（WCAG 2.5.3） */}
       <button
         type="button"
         onClick={copy}
         title={t.standalone.address}
-        aria-label={t.standalone.address}
-        className="min-w-0 flex-1 truncate rounded-control bg-subtle px-2.5 py-1.5 text-left text-[12px] text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+        aria-describedby="admin-standalone-address-help"
+        className="min-w-0 flex-1 truncate rounded-control border border-line bg-card px-2.5 py-1.5 text-left text-[12px] text-ink hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
       >
-        {copied ? t.standalone.copied : shown}
+        {copied === "ok" ? t.standalone.copied : copied === "error" ? t.standalone.copyFailed : shown}
       </button>
+      <span id="admin-standalone-address-help" className="sr-only">
+        {t.standalone.address}
+      </span>
       <span role="status" className="sr-only">
-        {copied ? t.standalone.copied : ""}
+        {copied === "ok" ? t.standalone.copied : copied === "error" ? t.standalone.copyFailed : ""}
       </span>
       <button
         type="button"

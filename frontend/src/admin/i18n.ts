@@ -45,6 +45,7 @@ const ja = {
     reload: "更新する",
     address: "このページのアドレス（押すとコピー）",
     copied: "アドレスをコピーしました",
+    copyFailed: "コピーできませんでした",
   },
   // 削除の確認（生徒・講師・予約・案件で共通。2026-12-01: 削除 →「本当に削除しますか？」→「削除する」の 1 回だけ）
   del: {
@@ -924,6 +925,7 @@ const en: AdminCopy = {
     reload: "Reload",
     address: "Address of this page (tap to copy)",
     copied: "Address copied",
+    copyFailed: "Could not copy the address",
   },
   del: {
     button: "Delete",

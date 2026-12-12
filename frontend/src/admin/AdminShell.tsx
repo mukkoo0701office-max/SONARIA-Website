@@ -113,6 +113,16 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => setHeaderHidden(false), [pathname]);
+  // PC 幅のサイドバーをヘッダーの下に止めるため、ヘッダーの高さを CSS 変数にする
+  // （ホーム画面から開いたときは「戻る・更新する」の列の分だけヘッダーが高くなる）
+  const [headerHeight, setHeaderHeight] = useState(64);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setHeaderHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // 「その他」を Esc で閉じる
   useEffect(() => {
@@ -201,7 +211,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* スマホ: 下のタブの分だけ余白（iPhone の下端の余白も足す） */}
       <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-[calc(88px+env(safe-area-inset-bottom))] pt-5 lg:grid-cols-[220px_1fr] lg:pb-6 lg:pt-6 print:block print:max-w-none print:p-0">
         <aside className="hidden lg:block print:!hidden">
-          <div className="sticky top-20">{nav}</div>
+          <div className="sticky" style={{ top: headerHeight + 16 }}>{nav}</div>
         </aside>
         <main id="admin-main" className="min-w-0">
           {children}
