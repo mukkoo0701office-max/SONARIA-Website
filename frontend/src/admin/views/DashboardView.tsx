@@ -58,7 +58,7 @@ export default function DashboardView() {
           {next.data && next.data.length === 0 ? (
             <p className="rounded-card border border-line bg-card px-4 py-4 text-[14px] text-muted">{t.dashboard.nextEmpty}</p>
           ) : (
-            <ul className="grid gap-2">
+            <ul className="grid grid-cols-1 gap-2">
               {(next.data ?? []).map((a) => (
                 <li key={`${a.code}-${a.path}`}>
                   <Link href={a.path} className={`flex items-start gap-3 rounded-card border bg-card px-4 py-3 hover:bg-subtle ${a.urgent ? "border-[#dc3c3d]" : "border-line"}`}>

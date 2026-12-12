@@ -465,7 +465,8 @@ export default function InquiriesView() {
           </div>
 
           {/* スマホ: カード。1 行目に氏名（大）、2 行目に要件、3 行目に受付日・締切 */}
-          <ul className={`grid gap-2 ${selecting ? "" : "md:hidden"}`}>
+          {/* grid-cols-1（minmax(0,1fr)）で、長い名前があっても 320px の画面からはみ出さない（2026-12-13） */}
+          <ul className={`grid grid-cols-1 gap-2 ${selecting ? "" : "md:hidden"}`}>
             {rows.map((i) => (
               <li key={i.key}>
                 {selecting ? (
