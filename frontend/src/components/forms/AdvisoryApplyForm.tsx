@@ -107,7 +107,14 @@ export default function AdvisoryApplyForm() {
                     <dd className="mt-0.5 whitespace-nowrap font-bold">{yen(p.perMonth)}</dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-[12px] text-muted">{t.table.total}</dt>
+                    <dt className="text-[12px] text-muted">
+                      {/* 「お支払いの総額」／「（1回分）」の区切りでだけ折り返す */}
+                      {t.table.total.split("（").map((part, i) => (
+                        <span key={part} className="inline-block whitespace-nowrap">
+                          {i > 0 ? `（${part}` : part}
+                        </span>
+                      ))}
+                    </dt>
                     <dd className="mt-0.5">
                       <span className="block whitespace-nowrap">{yen(p.amount)}</span>
                       <span className="block whitespace-nowrap text-[12px] text-muted">{t.table.every[p.plan]}</span>
