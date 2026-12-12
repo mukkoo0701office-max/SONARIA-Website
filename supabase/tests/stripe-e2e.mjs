@@ -160,5 +160,122 @@ await check("返金: 管理画面から Stripe の返金ができる", async () 
   assert.equal(psql(`select status from public.payments where id = '${pid}'`), "refunded");
 });
 
+// ── Web・AI 顧問（サブスク）と広告枠（docs/payments/ADVISORY_DESIGN.md） ──────────────
+// 本物の Stripe（テストモード）でサブスクを作り、Stripe が作った通知を Webhook に流して確かめる。お金は動かない
+const advFn = (body, key = crypto.randomUUID()) =>
+  fetch(`${API_URL}/functions/v1/advisory`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, "Idempotency-Key": key, "X-Forwarded-For": "198.51.100.70" }, body: JSON.stringify(body) });
+const advAdmin = (body) => fetch(`${API_URL}/functions/v1/advisory-admin`, { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+// 価格（結合テストで入っていなければ入れる）と受付
+psql(`insert into public.advisory_prices (plan, months, amount_jpy, effective_from) values
+  ('monthly', 1, 22000, current_date - 1), ('semiannual', 6, 118800, current_date - 1), ('annual', 12, 211200, current_date - 1)
+  on conflict (plan, effective_from) do nothing`);
+psql("update public.advisory_config set accepting = true, ad_unit_per_mille = 300, ad_monthly_cap = 1000 where id = 1");
+const PLAN_AMOUNT = { monthly: [22000, 1], semiannual: [118800, 6], annual: [211200, 12] };
+
+let advProduct = null;
+await check("顧問の申込: 3つの払い方それぞれで、Stripe のサブスクの決済画面が作られる", async () => {
+  for (const [plan, [amount, months]] of Object.entries(PLAN_AMOUNT)) {
+    const r = await advFn({ plan, amountShown: amount, business: "架空の楽器店 E2E", contact: "E2E 担当", email: `e2e-${plan}@example.com`, locale: "ja", consent: true });
+    const j = await r.json();
+    assert.equal(r.status, 200, JSON.stringify(j));
+    assert.match(j.url, /^https:\/\/checkout\.stripe\.com\//);
+    const cs = psql(`select stripe_checkout_session from public.advisory_contracts where contract_no = '${j.contractNo}'`);
+    const s = await stripeApi(`checkout/sessions/${cs}?expand[]=line_items`, null, "GET");
+    assert.equal(s.data.mode, "subscription");
+    const li = s.data.line_items.data[0];
+    assert.equal(li.price.unit_amount, amount);
+    assert.equal(li.price.recurring.interval_count, months);
+    assert.equal(s.data.metadata.kind, "advisory");
+    advProduct = li.price.product;
+    // 使わない決済画面は失効させる（このあと API でサブスクを作って確かめる）
+    await stripeApi(`checkout/sessions/${cs}/expire`, {});
+  }
+});
+
+// お客さまが決済画面で払ったのと同じ状態を、API でサブスクを作って再現する（テスト用のカード）
+async function subscribeLike(contract, plan, pm) {
+  const [amount, months] = PLAN_AMOUNT[plan];
+  const cus = await stripeApi("customers", { email: `e2e-${plan}@example.com`, "metadata[e2e]": "true" });
+  // テスト用のカード（pm_card_visa は成功、pm_card_chargeCustomerFail は登録はできて請求で失敗する）
+  const att = await stripeApi(`payment_methods/${pm}/attach`, { customer: cus.data.id });
+  assert.equal(att.status, 200, JSON.stringify(att.data.error ?? {}));
+  await stripeApi(`customers/${cus.data.id}`, { "invoice_settings[default_payment_method]": att.data.id });
+  return stripeApi("subscriptions", {
+    customer: cus.data.id, "items[0][price_data][currency]": "jpy", "items[0][price_data][product]": advProduct,
+    "items[0][price_data][unit_amount]": String(amount), "items[0][price_data][recurring][interval]": "month",
+    "items[0][price_data][recurring][interval_count]": String(months), "metadata[kind]": "advisory", "metadata[contract_id]": contract,
+    payment_behavior: "allow_incomplete",
+  });
+}
+const newContract = (plan, email) => {
+  const [amount] = PLAN_AMOUNT[plan];
+  return JSON.parse(psql(`select private.advisory_apply(gen_random_uuid(), '198.51.100.71', 50, '${plan}', ${amount}, '架空の事業者 E2E', 'E2E 担当', '${email}', 'ja', false)::text`));
+};
+
+const subs = {};
+await check("顧問: 3つの払い方それぞれで 支払い → 本物の通知（invoice.paid）で有効", async () => {
+  assert.ok(advProduct, "商品がない");
+  for (const plan of Object.keys(PLAN_AMOUNT)) {
+    const c = newContract(plan, `e2e-sub-${plan}@example.com`);
+    const s = await subscribeLike(c.contract_id, plan, "pm_card_visa");
+    assert.equal(s.data.status, "active", JSON.stringify(s.data.error ?? {}));
+    const ev = await findEvent("invoice.paid", (o) => (o.parent?.subscription_details?.subscription ?? o.subscription) === s.data.id);
+    assert.equal((await (await webhookEvent(ev)).json()).result, "applied");
+    assert.equal(psql(`select status from public.advisory_contracts where id = '${c.contract_id}'`), "active");
+    assert.notEqual(psql(`select coalesce(current_period_end::text, '') from public.advisory_contracts where id = '${c.contract_id}'`), "");
+    subs[plan] = { contract: c.contract_id, sub: s.data.id };
+  }
+});
+
+await check("顧問（月払い）: ポータルで最低期間より前に止めても、解約日は最低期間の終わりになる", async () => {
+  const { contract, sub } = subs.monthly;
+  const up = await stripeApi(`subscriptions/${sub}`, { cancel_at_period_end: "true" });
+  assert.equal(up.status, 200);
+  const ev = await findEvent("customer.subscription.updated", (o) => o.id === sub && o.cancel_at_period_end === true);
+  assert.equal((await (await webhookEvent(ev)).json()).result, "applied");
+  const after = await stripeApi(`subscriptions/${sub}`, null, "GET");
+  const minUntil = psql(`select extract(epoch from (min_until::timestamp at time zone 'Asia/Tokyo'))::bigint from public.advisory_contracts where id = '${contract}'`);
+  assert.equal(String(after.data.cancel_at), minUntil);
+});
+
+await check("顧問（6か月払い）: 払い方の変更（12か月払い）を、今の期間の終わりからに予約できる", async () => {
+  const { contract, sub } = subs.semiannual;
+  const r = await advAdmin({ action: "switch_plan", contractId: contract, plan: "annual" });
+  assert.equal(r.status, 200, await r.clone().text());
+  const s = await stripeApi(`subscriptions/${sub}`, null, "GET");
+  assert.match(String(s.data.schedule), /^sub_sched_/);
+  const sched = await stripeApi(`subscription_schedules/${s.data.schedule}`, null, "GET");
+  assert.equal(sched.data.phases.length, 2);
+  assert.equal(psql(`select pending_plan from public.advisory_contracts where id = '${contract}'`), "annual");
+});
+
+await check("広告枠: 顧問が有効な契約に付けられ、月払いの決済画面が作られる", async () => {
+  const { contract } = subs.annual;
+  const r = await advAdmin({ action: "ad_create", contractId: contract, category: "cello-solo" });
+  const j = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(j));
+  assert.equal(j.amount, 300);
+  assert.match(j.url, /^https:\/\/checkout\.stripe\.com\//);
+});
+
+await check("顧問: 支払いの失敗 → 本物の通知で「支払いの失敗」→ 解約（再請求が尽きたのと同じ）で「解約」", async () => {
+  const c = newContract("monthly", "e2e-fail@example.com");
+  const s = await subscribeLike(c.contract_id, "monthly", "pm_card_chargeCustomerFail");
+  assert.equal(s.data.status, "incomplete");
+  const ev = await findEvent("invoice.payment_failed", (o) => (o.parent?.subscription_details?.subscription ?? o.subscription) === s.data.id);
+  assert.equal((await (await webhookEvent(ev)).json()).result, "applied");
+  assert.equal(psql(`select status from public.advisory_contracts where id = '${c.contract_id}'`), "payment_failed");
+  const del = await stripeApi(`subscriptions/${s.data.id}`, null, "DELETE");
+  assert.equal(del.status, 200);
+  const dv = await findEvent("customer.subscription.deleted", (o) => o.id === s.data.id);
+  assert.equal((await (await webhookEvent(dv)).json()).result, "applied");
+  assert.equal(psql(`select status || ':' || cancel_reason from public.advisory_contracts where id = '${c.contract_id}'`), "cancelled:payment_failed");
+  assert.equal(psql(`select count(*) from public.advisory_invoices where contract_id = '${c.contract_id}'`), "1");
+});
+
+// テストのサブスクは止めておく（お金は動かないが、テスト環境に残さない）
+for (const { sub } of Object.values(subs)) await stripeApi(`subscriptions/${sub}`, null, "DELETE").catch(() => null);
+psql("update public.advisory_config set accepting = false where id = 1");
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

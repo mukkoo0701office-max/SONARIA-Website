@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import AdSenseSlot from "@/components/ads/AdSenseSlot";
+import SponsoredSlot from "@/components/ads/SponsoredSlot";
 import adExcluded from "@/data/scores/adExcludedWorks.json";
 import type { Metadata } from "next";
 import { curatorNoteFor } from "@/data/scores/curatorNotes";
@@ -375,7 +375,11 @@ export default async function WorkPage({ params }: Props) {
       {/* Google AdSense（1 枠）。ダウンロードの操作ボタンから離すため、出典・更新日の後に置き、
           ページ最下部の Amazon 枠とは「誤りの報告」・関連作品を挟んで分ける（docs/ads/ADSENSE_PLAN.md）。
           2026-12-09 審査対策: 作品の解説が無いページ（中身が薄い）と、権利の確認を優先する版がある作品（adExcludedWorks.json）には出さない */}
-      {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && <AdSenseSlot unit="work-after-downloads" t={t.adsense} />}
+      {/* 2026-12-13: 同じ枠で、Web・AI 顧問のオプションの直販広告（日本語のページ・作品の最初の分野）を先に当て、当たらなければ AdSense を出す。
+          1 社は分野の表示の 3 分の 1 まで（docs/payments/ADVISORY_DESIGN.md「4. 広告枠」）。出さない作品の条件は AdSense と同じ */}
+      {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && (
+        <SponsoredSlot unit="work-after-downloads" category={categoriesOf(work)[0]?.id ?? null} direct={locale === "ja"} t={t.adsense} />
+      )}
 
       <section aria-labelledby="report" className="mt-8 rounded-card border border-line bg-card p-[17px]">
         <h2 id="report" className="text-[15px] font-bold">

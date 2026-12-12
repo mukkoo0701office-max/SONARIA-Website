@@ -6,6 +6,7 @@ import { businessLocales, businessPaths } from "@/data/business";
 import { templateSalesPath } from "@/data/webTemplates";
 import { webConsultPath } from "@/data/webConsult";
 import { webApplyPath } from "@/data/webSales";
+import { advisoryAdReturnPath, advisoryApplyPath } from "@/data/advisory";
 import { webCompanyGuidePath } from "@/data/webCompany";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
@@ -34,5 +35,10 @@ export function partialLocalePaths(): PartialLocalePaths {
   add(webCompanyGuidePath, ["ja"]);
   // ホームページ制作の申込フォームは日本語だけ（docs/decisions/0013 #6）
   add(webApplyPath, ["ja"]);
+  // Web・AI 顧問の申込と、広告枠の支払いの戻り先も日本語だけ（docs/payments/ADVISORY_DESIGN.md）
+  add(advisoryApplyPath, ["ja"]);
+  add(advisoryAdReturnPath, ["ja"]);
+  // 顧問のページの親（/business/web/advisory/）は無いので、さらに上（ホームページ制作）へ移動させる
+  add("/business/web/advisory/", []);
   return out;
 }
