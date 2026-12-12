@@ -441,7 +441,7 @@ function Settings() {
   const [busy, setBusy] = useState(false);
   // 結果は押したボタンのあるカードに出す（スマホで画面の外に出ないように）
   const [msg, setMsg] = useState<{ where: "accept" | "price" | "config"; tone: Tone; text: string } | null>(null);
-  const note = (where: "accept" | "price" | "config") =>
+  const resultFor = (where: "accept" | "price" | "config") =>
     msg?.where === where ? (
       <p role="status" className="mt-3">
         <Badge tone={msg.tone}>{msg.text}</Badge>
@@ -487,7 +487,7 @@ function Settings() {
               </button>
             </p>
             {!d.config.accepting && <p className="mt-2 text-[12px] text-muted">{s.startHelp}</p>}
-            {note("accept")}
+            {resultFor("accept")}
           </Card>
 
           <Card title={s.prices}>
@@ -528,7 +528,7 @@ function Settings() {
             })}>
               {s.add}
             </button>
-            {note("price")}
+            {resultFor("price")}
             <details className="mt-4 text-[13px]">
               <summary className="cursor-pointer font-semibold">{s.history}</summary>
               <ul className="mt-2 divide-y divide-line">
@@ -565,7 +565,7 @@ function Settings() {
             }))}>
               {s.save}
             </button>
-            {note("config")}
+            {resultFor("config")}
           </Card>
         </div>
       )}
