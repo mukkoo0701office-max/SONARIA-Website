@@ -32,7 +32,7 @@ export const startCopy: Record<
 > = {
   ja: {
     title: "どこへ行きますか",
-    lead: "管理画面と試作品は別のサイトです。試作品は、初めて開くときにメールに届く確認番号で入ります。",
+    lead: "管理画面と試作品は別のサイトです。試作品を開くと、メールに届く確認番号を聞かれます（一度入れば、しばらくはそのまま使えます）。",
     adminTitle: "管理画面",
     adminNote: "問い合わせ・レッスン・講師・売上などを管理します",
     adminButton: "管理画面を開く",
@@ -42,7 +42,7 @@ export const startCopy: Record<
   },
   en: {
     title: "Where to?",
-    lead: "The admin and the prototypes are separate sites. The first time you open a prototype, sign in with the code sent to your email.",
+    lead: "The admin and the prototypes are separate sites. Opening a prototype asks for a code sent to your email (once in, it stays open for a while).",
     adminTitle: "Admin",
     adminNote: "Manage inquiries, lessons, teachers and revenue",
     adminButton: "Open admin",

@@ -8,7 +8,7 @@ import { labApps, startCopy } from "../labEntry";
 import { adminRoutes, buttonPrimary } from "../ui";
 
 // ログイン後の入口。管理画面へ進むか、試作品（別サイト）を開くかを選ぶ。
-// デモ閲覧（確認用ビルドの見本データ）のときは、試作品を見せずに管理画面へそのまま進む
+// デモ閲覧（確認用ビルドの見本データ）でも同じ画面を出す（画面の確認のため）。試作品のサイトは入口制限の内側なので、リンクを見せても中は開けない
 export default function StartView() {
   const { locale, setLocale, t, session, ready } = useAdmin();
   const router = useRouter();
@@ -17,10 +17,9 @@ export default function StartView() {
   useEffect(() => {
     if (!ready) return;
     if (!session) router.replace(adminRoutes.login);
-    else if (session.kind === "demo") router.replace(adminRoutes.dashboard);
   }, [ready, session, router]);
 
-  if (!ready || !session || session.kind === "demo") {
+  if (!ready || !session) {
     return <div className="min-h-dvh bg-paper" aria-busy="true" />;
   }
 
@@ -28,7 +27,7 @@ export default function StartView() {
     <main className="grid min-h-dvh place-items-center bg-paper px-4 py-10">
       <div className="w-full max-w-[520px]">
         <div className="mb-4 flex justify-end">
-          <button type="button" onClick={() => setLocale(locale === "ja" ? "en" : "ja")} className="rounded-control border border-line bg-card px-3 py-1.5 text-[13px]">
+          <button type="button" lang={locale === "ja" ? "en" : "ja"} onClick={() => setLocale(locale === "ja" ? "en" : "ja")} className="rounded-control border border-line bg-card px-3 py-1.5 text-[13px]">
             {t.langSwitch}
           </button>
         </div>
