@@ -117,7 +117,7 @@ export default function DashboardView() {
             />
           </Card>
           <Card title={t.dashboard.deadlines} id="dash-actions">
-            <ul className="grid gap-2 text-[13px]">
+            <ul className="grid grid-cols-1 gap-2 text-[13px]">
               {overdue.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center gap-2">
                   <Badge tone="danger">{t.calendar.overdue}</Badge>
@@ -167,11 +167,11 @@ export default function DashboardView() {
             {upcoming.length === 0 ? (
               <p className="text-[13px] text-muted">{t.calendar.noEvents}</p>
             ) : (
-              <ul className="grid gap-2 text-[13px]">
+              <ul className="grid grid-cols-1 gap-2 text-[13px]">
                 {upcoming.map((e) => (
                   <li key={e.id} className="flex gap-2">
                     <span className="w-16 flex-none tabular-nums text-muted">{fmtShortDate(e.start, locale)}</span>
-                    <span className="min-w-0">
+                    <span className="min-w-0 flex-1">
                       <span className="block truncate">{e.title}</span>
                       <span className="text-[11px] text-muted">{t.calendarKind[e.kind]}</span>
                     </span>
