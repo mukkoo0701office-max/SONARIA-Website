@@ -18,7 +18,7 @@ async function section(name, fn) {
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
-const sections = ["dashboard", "inquiries", "calendar", "teachers", "revenue", "ads", "analytics", "pdf", "notifications"];
+const sections = ["dashboard", "inquiries", "calendar", "teachers", "revenue", "ads", "analytics", "pdf", "videos", "notifications"];
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);

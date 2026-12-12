@@ -64,3 +64,8 @@ verify_jwt = false
 # 管理画面の「アクセス」: GA4 Data API（読み取りのみ。関数の中で管理人を確かめる）
 [functions.analytics]
 verify_jwt = false
+
+# 作品ページの演奏動画（YouTube）の毎日の更新。GitHub Actions から公開キーで呼ぶ。
+# 1 日の検索回数・同時実行はデータベースで止めるので、誰が何度呼んでも YouTube の上限を超えない
+[functions.work-videos-refresh]
+verify_jwt = false

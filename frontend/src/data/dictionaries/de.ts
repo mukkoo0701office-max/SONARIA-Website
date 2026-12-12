@@ -561,38 +561,51 @@ export const de: Dictionary = {
           ],
         },
         {
-          heading: "6. An Dritte übermittelte Informationen",
+          heading: "6. Aufführungsvideos (YouTube)",
+          paragraphs: [
+            "Auf den Werkseiten der Notenbibliothek stellen wir auf YouTube veröffentlichte Aufführungsvideos vor. STRAURA nutzt die YouTube API Services, um diese Videos auszuwählen. Für Inhalte, die über die YouTube API Services angezeigt werden, gelten die Nutzungsbedingungen von YouTube und die Datenschutzerklärung von Google.",
+            "Beim Öffnen einer Werkseite wird nur das Vorschaubild des Videos vom Bildserver von YouTube (i.ytimg.com) geladen. Dabei werden die IP-Adresse Ihres Geräts und Browserinformationen an die Google LLC übermittelt. Das Video selbst wird erst geladen, wenn Sie auf Abspielen drücken, und zwar über die datenschutzfreundliche Einbettung (youtube-nocookie.com). Sobald Sie es abspielen, kann YouTube mithilfe von Cookies und ähnlichen Technologien Informationen zur Wiedergabe erfassen.",
+            "Aus den YouTube API Services speichert STRAURA für jedes Werk die Video-ID, den Titel und den Kanalnamen des ausgewählten Videos und von bis zu 2 Ersatzvideos, eine aus Aufrufen und „Mag ich“-Angaben berechnete Auswahlpunktzahl, Herkunftsmerkmale (etwa ob es sich um offizielles Audio handelt) sowie das Datum der Prüfung. Die Zahl der Aufrufe und „Mag ich“-Angaben selbst wird nicht gespeichert. Wir übermitteln keine Informationen über Sie an die YouTube API Services. Gespeicherte Informationen werden innerhalb von 30 Tagen aktualisiert oder gelöscht.",
+          ],
+          links: [
+            { label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" },
+            { label: "Datenschutzerklärung von Google", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. An Dritte übermittelte Informationen",
           paragraphs: ["Bei der Nutzung der Website werden Informationen über Sie an die folgenden Unternehmen übermittelt."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): aufgerufene Seiten, Kennungen wie Cookies, IP-Adresse und Geräteinformationen – zur Analyse sowie zur Auslieferung und Messung von Anzeigen",
             "Cloudflare, Inc. (Bereitstellung der Website und der Noten-PDFs): IP-Adresse und Browserinformationen beim Aufrufen von Seiten oder Herunterladen von Dateien – zur Auslieferung der Website und der Dateien sowie zur Abwehr unbefugter Zugriffe",
             "Supabase, Inc. (Formularübermittlung, Speicherung von Anhängen und Zahlungsaufzeichnungen): die in unsere Formulare eingegebenen Informationen, angehängte Dateien und Zahlungsaufzeichnungen – zum Empfang und zur Verwaltung von Anfragen, Aufträgen und Bewerbungen von Lehrkräften",
             "Stripe, Inc. (Kreditkartenzahlung, sobald eingeführt): Zahlungsbetrag und Währung, Name und E-Mail-Adresse sowie Kartendaten (direkt von Stripe entgegengenommen) – zur Zahlungsabwicklung und Betrugsvermeidung",
+            "Google LLC (YouTube, für Aufführungsvideos auf Werkseiten): IP-Adresse und Browserinformationen beim Laden der Vorschaubilder sowie Informationen zur Wiedergabe und Kennungen wie Cookies, wenn Sie ein Video abspielen – zur Anzeige und Wiedergabe des Videos",
             "Amazon.com, Inc. und verbundene Unternehmen: Informationen auf der Website von Amazon, wenn Sie einen Produktlink anklicken – zur Messung von Vermittlungsprovisionen",
           ],
         },
         {
-          heading: "7. Weitergabe an Dritte",
+          heading: "8. Weitergabe an Dritte",
           paragraphs: ["Wir geben personenbezogene Daten ohne Ihre Einwilligung nicht an Dritte weiter, es sei denn, dies ist gesetzlich vorgeschrieben."],
         },
         {
-          heading: "8. Sicherheit",
+          heading: "9. Sicherheit",
           paragraphs: ["Wir verwalten personenbezogene Daten angemessen, etwa durch Beschränkung des Zugriffs, um Verlust, Offenlegung oder Beschädigung zu verhindern. Nachweisdokumente und Kontaktdaten von Lehrkräften werden niemals veröffentlicht."],
         },
         {
-          heading: "9. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
+          heading: "10. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
           paragraphs: ["Für Besucher aus diesen Regionen werden Cookies von Google Analytics und für Werbung erst nach Einwilligung verwendet (Google-Einwilligungsmodus).", "Sobald Werbung ausgeliefert wird, fragen wir Ihre Einwilligung zu Cookies über eine von Google zertifizierte Einwilligungsverwaltung (Googles „Datenschutz und Mitteilungen“) ab. Sie können die Website auch ohne Einwilligung nutzen; dann sehen Sie gegebenenfalls nicht personalisierte oder eingeschränkte Anzeigen. Ihre Einwilligung können Sie jederzeit über denselben Hinweis ändern oder widerrufen."],
         },
         {
-          heading: "10. Auskunft, Berichtigung und Löschung",
+          heading: "11. Auskunft, Berichtigung und Löschung",
           paragraphs: ["Wenn Sie Auskunft über Ihre personenbezogenen Daten, deren Berichtigung, die Einschränkung ihrer Nutzung oder ihre Löschung wünschen, wenden Sie sich bitte über die Kontaktseite an uns. Wir antworten, nachdem wir Ihre Identität bestätigt haben."],
         },
         {
-          heading: "11. Änderungen",
+          heading: "12. Änderungen",
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt).",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -626,8 +639,13 @@ export const de: Dictionary = {
             "Wir prüfen die Anfrage und nehmen Ausgaben, deren Rechte wir als fraglich ansehen, aus dem Angebot. Über das Ergebnis informieren wir Sie.",
           ],
         },
+        {
+          heading: "4. Aufführungsvideos (YouTube)",
+          paragraphs: ["Die Funktion für Aufführungsvideos auf den Werkseiten nutzt die YouTube API Services; für das Ansehen von Inhalten auf YouTube gelten die Nutzungsbedingungen von YouTube."],
+          links: [{ label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung.",
+      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung. Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) ergänzt).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -1208,6 +1226,14 @@ export const de: Dictionary = {
       features: "Musikalische Merkmale",
       performanceTips: "Hinweise zur Aufführung",
       videos: "Aufnahmen und Videos",
+      performanceVideo: {
+        title: "Aufführungsvideo",
+        play: (title) => `Aufführungsvideo von ${title} abspielen`,
+        iframeTitle: (title) => `Aufführungsvideo von ${title} (YouTube)`,
+        channel: "Kanal",
+        watchOnYouTube: "Auf YouTube ansehen",
+        note: "Das Video wird erst von YouTube (youtube-nocookie.com) geladen, wenn Sie auf Abspielen drücken. STRAURA wählt es automatisch aus den auf YouTube veröffentlichten Videos aus.",
+      },
       sources: "Quellen",
       published: "Veröffentlicht",
       updated: "Aktualisiert",

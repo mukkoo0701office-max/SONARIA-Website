@@ -24,6 +24,7 @@ export const adminRoutes = {
   ads: "/admin/ads/",
   analytics: "/admin/analytics/",
   pdf: "/admin/pdf/",
+  videos: "/admin/videos/",
   notifications: "/admin/notifications/",
 } as const;
 

@@ -14,10 +14,11 @@ import { amazonItemsFor } from "@/data/affiliate/amazon";
 import BowingBanner from "@/components/library/BowingBanner";
 import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
+import WorkVideo from "@/components/library/WorkVideo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
-import { catalogLabel, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
+import { catalogLabel, catalogSuffix, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { filtersToSearch } from "@/lib/scores/filters";
 import type { Work } from "@/data/scores/types";
@@ -79,8 +80,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/scores/${work.id}/`,
-    title: t.work.metaTitle(tr(c.short ?? c.name, locale), tr(work.title, locale), catalogLabel(work)),
-    description: t.work.metaDescription(tr(c.name, locale), tr(work.title, locale), catalogLabel(work), parts),
+    title: t.work.metaTitle(tr(c.short ?? c.name, locale), tr(work.title, locale), catalogSuffix(work, tr(work.title, locale))),
+    description: t.work.metaDescription(tr(c.name, locale), tr(work.title, locale), catalogSuffix(work, tr(work.title, locale)), parts),
     availableLocales: workLocales(work),
     type: "article",
     image: hasCard
@@ -115,6 +116,8 @@ export default async function WorkPage({ params }: Props) {
   const amazonItems = amazonItemsFor(work.id);
   const note = curatorNoteFor(work.id, locale);
   const catalogText = catalogLabel(work);
+  // 見出しに添える番号（題名にすでにあるものは除く）
+  const headingCatalog = catalogSuffix(work, tr(work.title, locale));
   const pageUrl = absoluteUrl(localizedPath(locale, `/scores/${work.id}/`));
 
   // 事実の表に足す「収録」「印刷の目安」（以前の「この楽譜について」の質問と答えは、表と重複するため廃止。運営者の決定 2026-11-28）
@@ -180,7 +183,7 @@ export default async function WorkPage({ params }: Props) {
       <header className="mt-5">
         <h1 className="text-2xl font-bold leading-snug">
           {tr(work.title, locale)}
-          {catalogText && <span className="ml-2 text-lg font-semibold text-muted">{catalogText}</span>}
+          {headingCatalog && <span className="ml-2 text-lg font-semibold text-muted">{headingCatalog}</span>}
         </h1>
         {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-1 text-sm text-muted" lang="und">{work.title.original}</p>}
         <p className="mt-2 flex items-center gap-2 text-sm">
@@ -333,6 +336,11 @@ export default async function WorkPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      {/* 演奏動画（YouTube。2026-12-12 運営者の承認）: 動画があるときだけ、ページを開いたあとに出る。
+          ページの下の方に置き、出たときに上の内容（楽譜のダウンロード）が動かないようにする。
+          catalog に手で入れた動画（参考音源・演奏動画）がある作品は、見出しが重ならないよう自動の欄を出さない */}
+      {!(work.videos && work.videos.length > 0) && <WorkVideo workId={work.id} workTitle={tr(work.title, locale)} locale={locale} />}
 
       <section aria-labelledby="sources" className="mt-8 text-xs text-muted">
         {work.sources && work.sources.length > 0 && (

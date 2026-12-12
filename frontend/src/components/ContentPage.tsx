@@ -79,6 +79,17 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
                     ))}
                   </ul>
                 ))}
+              {section.links && (
+                <ul className="mt-3 grid gap-1.5 text-[14px] sm:text-[15px]">
+                  {section.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener" className="text-navy underline">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
 
