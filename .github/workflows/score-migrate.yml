@@ -5,12 +5,13 @@ name: Score migrate
 
 on:
   push:
-    branches: [feature/score-migration, feature/haydn-quartets, feature/old-site-remaining, feature/scores-haydn-mozart-sq, feature/scores-batch-20261205b, feature/scores-batch-20261208, feature/scores-batch-20261208b, feature/score-color-check]
+    branches: [feature/score-migration, feature/haydn-quartets, feature/old-site-remaining, feature/scores-haydn-mozart-sq, feature/scores-batch-20261205b, feature/scores-batch-20261208, feature/scores-batch-20261208b, feature/score-color-check, feature/score-structure-check, feature/scores-batch-20261212, feature/scores-batch-20261212b]
     paths:
       - "tools/score-migration/approvals.json"
       - "tools/score-acquisition/intake_approvals.json"
       - "tools/score-migration/migrate.py"
       - "tools/score-migration/naming.py"
+      - "tools/score-migration/structcheck.py"
       - ".github/workflows/score-migrate.yml"
   workflow_dispatch:
 
