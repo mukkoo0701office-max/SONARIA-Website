@@ -38,6 +38,15 @@ const ja = {
   more: "その他",
   badgeCount: (n: number) => `（未対応 ${n} 件）`,
   moreTitle: "その他のメニュー",
+  // ホーム画面から開いたとき（アプリのような専用画面。アドレスバー・戻る・更新が無い）だけ出す操作の列
+  standalone: {
+    label: "ページの操作",
+    back: "戻る",
+    reload: "更新する",
+    address: "このページのアドレス（押すとコピー）",
+    copied: "アドレスをコピーしました",
+    copyFailed: "コピーできませんでした",
+  },
   // 削除の確認（生徒・講師・予約・案件で共通。2026-12-01: 削除 →「本当に削除しますか？」→「削除する」の 1 回だけ）
   del: {
     button: "削除",
@@ -910,6 +919,14 @@ const en: AdminCopy = {
   more: "More",
   badgeCount: (n: number) => ` (${n} to handle)`,
   moreTitle: "More",
+  standalone: {
+    label: "Page controls",
+    back: "Back",
+    reload: "Reload",
+    address: "Address of this page (tap to copy)",
+    copied: "Address copied",
+    copyFailed: "Could not copy the address",
+  },
   del: {
     button: "Delete",
     title: "Delete",
