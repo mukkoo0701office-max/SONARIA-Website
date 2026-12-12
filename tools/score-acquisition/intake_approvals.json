@@ -16803,7 +16803,7 @@
    "composerId": "brahms",
    "title": {
     "ja": "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1",
-    "en": "Viola Sonata No. 1 in F minor, Op. 120 No. 1"
+    "en": "Viola Sonata in F minor, Op. 120 No. 1"
    },
    "catalog": [
     {
@@ -16854,7 +16854,7 @@
       "evidence": [
        "表紙の表記: Zwei Sonaten für Clarinette (oder Bratsche) und Pianoforte von Johannes Brahms, Op. 120, N. Simrock in Berlin",
        "総譜（#110277）とヴィオラ・パート（#110279）のページ下部: Copyright 1895 by N. Simrock, Berlin",
-       "総譜の独奏の段はクラリネット（in B）の表記。ピアノはヴィオラ版と同じ",
+       "総譜の独奏の段はクラリネット（in B）の表記（ピアノはヴィオラ版と同じ）。独奏はヴィオラ・パートを使う",
        "総譜は印刷が細く、コントラストが基準未満と出た。拡大して読めることを目視で確認（注意付きで登録）",
        "IMSLP ファイル番号: #110277, #110279",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
@@ -16869,8 +16869,8 @@
        "pages": 30,
        "imslpFileId": "110277",
        "label": {
-        "ja": "ピアノ（総譜。独奏はクラリネット版の表記）",
-        "en": "Piano (score; solo line printed for clarinet)"
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
        }
       },
       {
@@ -16935,11 +16935,11 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "表紙の表記: Compositionen für Violoncell mit Begleitung des Pianoforte, Verlag und Eigenthum für alle Länder von N. Simrock in Berlin（出版社の目録の表紙）",
-       "IMSLP の 1 ファイル（33 ページ）を、総譜（1〜24 ページ、表紙を含む）とチェロ・パート（25〜33 ページ）に分けた。元ファイルの SHA-256 は記録ファイル",
+       "元ファイル 1 ページ目の表紙の表記: Compositionen für Violoncell mit Begleitung des Pianoforte, Verlag und Eigenthum für alle Länder von N. Simrock in Berlin（出版社の目録の表紙。登録したファイルからは除いた）",
+       "IMSLP の 1 ファイル（33 ページ）を、総譜（2〜24 ページ。1 ページ目の出版社の目録の表紙は除いた）とチェロ・パート（25〜33 ページ）に分けた。元ファイルの SHA-256 は記録ファイル",
        "出版年: 未確認（運営者が IMSLP の記載で確認する）",
-       "#84396: 傾いた 5 ページを補正した",
-       "#84396: 傾いた 5 ページを補正した",
+       "#84396（総譜）: 傾いた 5 ページを補正した",
+       "#84396（チェロ・パート）: 傾いた 5 ページを補正した",
        "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
        "IMSLP ファイル番号: #84396",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
@@ -16950,13 +16950,14 @@
        "id": "piano",
        "part": "piano",
        "intake_file": "IMSLP84396-PMLP43440-brahms_vlcson-1_op38_score.pdf",
-       "sha256": "0939c9ec1625bd8ff1dcb9fe93f17916b834e0d3c7e6503c698c29fb5c42473e",
-       "pages": 24,
+       "sha256": "09acd554fa4f54eacbbfcb5b6806dcbc5cd46d8db07a9ac9e1c33e5015869f0a",
+       "pages": 23,
        "imslpFileId": "84396",
        "label": {
         "ja": "ピアノ（総譜）",
         "en": "Piano (score)"
-       }
+       },
+       "rebuild": "2026-12-12"
       },
       {
        "id": "cello",
