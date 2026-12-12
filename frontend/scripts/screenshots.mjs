@@ -375,9 +375,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-ja-${path}`);
   }
   // 演奏依頼の見積もりフォーム: 未入力では確認へ進まず、送信先が未設定なら「届いていない」と表示する
-  // 個人レッスンのページ（2026-12-13 の整理と管理人の写真を見るため）
-  await page.goto(`${base}/ja/lessons/`, { waitUntil: "networkidle" });
-  await shot(page, `${vpName}-ja-lessons`);
   await page.goto(`${base}/ja/performance/`, { waitUntil: "networkidle" });
   await shot(page, `${vpName}-ja-performance`);
   await shot(page, `${vpName}-ja-performance-top`, false);
