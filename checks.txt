@@ -1,0 +1,472 @@
+OK   desktop: ja home has no horizontal overflow — 0
+OK   desktop: en home has no horizontal overflow — 0
+OK   desktop: de home has no horizontal overflow — 0
+OK   desktop: fr home has no horizontal overflow — 0
+OK   desktop: es home has no horizontal overflow — 0
+OK   desktop: it home has no horizontal overflow — 0
+OK   desktop 1280: ja header nav fits — -1
+OK   desktop 1280: en header nav fits — -1
+OK   desktop 1280: de header nav fits — -1
+OK   desktop 1280: fr header nav fits — -1
+OK   desktop 1280: es header nav fits — -1
+OK   desktop 1280: it header nav fits — -1
+OK   desktop: language dropdown lists 6 languages — 6
+OK   desktop: inactive indicator dot visible — rgba(102, 112, 133, 0.5)
+OK   desktop: sticky header has background — rgb(255, 255, 255)
+OK   desktop: hero arrow visible — rgba(255, 255, 255, 0.9)
+OK   desktop: indicator moves to slide 3
+OK   desktop: exactly one active slide — active=1
+OK   desktop: pause button present
+OK   desktop: language switch in header and footer
+OK   desktop: current language is shown
+OK   desktop: header does not wrap with language switch — h=125
+OK   desktop: current language is marked
+OK   desktop: switching keeps the same page — http://localhost:4173/SONARIA-Website/en/scores/
+OK   desktop: chosen language is remembered
+OK   desktop: autocomplete shows suggestions — options=10
+OK   desktop: autocomplete input is a combobox
+OK   desktop: autocomplete closes on Escape
+OK   desktop: autocomplete arrow selects option
+OK   desktop: picking a composer does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: picked composer becomes a chip — ベートーヴェン
+OK   desktop: forms are suggested next
+OK   desktop: picking a form does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: work numbers listed in order (recorded only) — 第1番 ヘ長調,第2番 ト長調,第3番 ニ長調,第4番 ハ短調,第5番 イ長調,第6番 変ロ長調,第7番 ヘ長調《ラズモフスキー第1番》,第8番 ホ短調《ラズモフスキー第2番》,第9番 ハ長調《ラズモフスキー第3番》,第10番 変ホ長調《ハープ》,第11番 ヘ短調《セリオーソ》,第12番 変ホ長調,第13番 変ロ長調,第14番 嬰ハ短調,第15番 イ短調,第16番 ヘ長調
+OK   desktop: picking a work does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: three chips in the input — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   desktop: home count follows the chips — 344作品中 1作品が該当条件をクリア
+OK   desktop: search button carries composer, form and work id — http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6 → 1
+OK   desktop: the result is Op.18 No.6
+OK   desktop: search page input restores the chips — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   desktop: removing a form chip also removes the work — ベートーヴェン
+OK   desktop: removing a chip does not search — 1 http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   desktop: mid-way selection keeps results — 1
+OK   desktop: typed number + Enter selects that work and searches — http://localhost:4173/SONARIA-Website/ja/scores/?kind=violin-sonata&composer=beethoven&work=beethoven-violin-sonata-9
+OK   desktop: nickname shown in the chip — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   desktop: Backspace removes the last chips — ベートーヴェン
+OK   desktop: composer-only search — http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven → 37
+OK   desktop: suggestion list scrolls by itself — scrollable=true top=300
+OK   desktop: scrolling the list does not pick or search — ベートーヴェン|弦楽四重奏曲 37
+OK   desktop: composer query suggests its forms — 曲種
+ショパン — バラード
+4作品
+OK   desktop: form suggestion only adds chips — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: Enter searches with the chips — http://localhost:4173/SONARIA-Website/ja/scores/?kind=ballade&composer=chopin → 4
+OK   desktop: empty focus shows top composers
+OK   desktop: nickname query lists the work
+OK   desktop: nickname suggestion selects the work — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   desktop: typing does not search by itself — 344
+OK   desktop: multi-word hiragana search finds ballades — 4 http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%81%97%E3%82%87%E3%81%B1%E3%82%93+%E3%81%B0%E3%82%89%E3%83%BC%E3%81%A9
+OK   desktop: typo suggests did-you-mean
+OK   desktop: zero results offer did-you-mean
+OK   desktop: did-you-mean filters by the composer — http://localhost:4173/SONARIA-Website/ja/scores/?composer=chopin
+OK   desktop: English work number label — No. 6 in B-flat major
+Op.18-6
+OK   desktop: English search with chips — http://localhost:4173/SONARIA-Website/en/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   desktop: home genre/players chips are folded
+OK   desktop: home score search shows live count — 344作品中 16作品が該当条件をクリア
+OK   desktop: score quick search carries query — http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3&players=4&fmt=string-quartet → 16
+OK   desktop: quick search carries query — http://localhost:4173/SONARIA-Website/ja/teachers/?category=strings&pref=13
+OK   desktop: teacher results shown — cards=2
+OK   desktop: /ja/scores/ loads — 200
+OK   desktop: /ja/bowing/ loads — 200
+OK   desktop: /ja/lessons/ loads — 200
+OK   desktop: /ja/recording/ loads — 200
+OK   desktop: /ja/performance/ loads — 200
+OK   desktop: /ja/community/ loads — 200
+OK   desktop: /ja/profile/ loads — 200
+OK   desktop: /ja/about/ loads — 200
+OK   desktop: /ja/contact/ loads — 200
+OK   desktop: /ja/legal/privacy/ loads — 200
+OK   desktop: form stepper starts at input — 1入力（いまここ）
+OK   desktop: performance form blocks empty submit
+OK   desktop: form stepper moves to review — 2確認（いまここ）
+OK   desktop: performance form shows not-connected (no fake success)
+OK   desktop: stepper does not claim done when not sent — 2確認（いまここ）
+OK   desktop: contact page has no horizontal overflow — 0
+OK   desktop: contact form has no payment fields
+OK   desktop: contact form blocks empty submit
+OK   desktop: business consult preselects topic
+OK   desktop: contact form shows not-connected (no fake success)
+OK   desktop: en contact form renders
+OK   desktop: en contact page has no horizontal overflow — 0
+OK   desktop: de contact form renders
+OK   desktop: de contact page has no horizontal overflow — 0
+OK   desktop: teacher register CTA links to register page — http://localhost:4173/SONARIA-Website/ja/teachers/register/
+OK   desktop: register page has no horizontal overflow — 0
+OK   desktop: register form has no fee field
+OK   desktop: score filters folded by default
+OK   desktop: library browse sections folded
+OK   desktop: scores page has 1 AdSense slot at the bottom
+OK   desktop: score facets (viola × string quartet) — http://localhost:4173/SONARIA-Website/ja/scores/?inst=viola&fmt=string-quartet → 115
+OK   desktop: scores page has no horizontal overflow — 0
+OK   desktop: scores initial shows all works — 全 344 作品
+OK   desktop: players=4 leaves only 4-player formations — すべて / 弦楽四重奏116 / ピアノ四重奏3
+OK   desktop: filtered count states total — 現在 119 作品を表示中（全 344 作品）
+OK   desktop: active filters listed (2) — 2
+OK   desktop: removing one filter keeps the other — http://localhost:4173/SONARIA-Website/ja/scores/?players=4
+OK   desktop: zero results guidance
+OK   desktop: show all resets to all works — 全 344 作品 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   desktop: back-to-top appears after scrolling
+OK   desktop: back-to-top scrolls to top — 3
+OK   desktop: booking labels say full name or kana, middle 4 digits
+OK   desktop: lesson booking allows up to 5 dates — 6 clicked: 5 / 5 日を選択中選べるのは 5 日までです
+OK   desktop: lesson booking default range is 10:00〜22:00 — 10:00〜22:00
+時間を変える
+OK   desktop: empty name/code shows the identity message near the fields
+OK   desktop: 3-digit code shows the identity message and keeps input
+OK   desktop: range sheet has start/end wheels (44px rows) — 44
+OK   desktop: range sheet opens at the current values — 10:00 / 22:00
+OK   desktop: range wheel changes the start — 10:30〜22:00
+時間を変える
+OK   desktop: choosing in the sheet does not scroll the page — 1037 → 1037
+OK   desktop: editing the code clears the identity message
+OK   desktop: lesson booking shows a confirmation step
+OK   desktop: registration asks for furigana
+OK   desktop: /en/lessons/book/ loads — 200
+OK   desktop: page title size is the same on all nav pages — ["30px"]
+OK   desktop: header image height is the same on all nav pages — [192]
+OK   desktop: header width is the same on all nav pages — [1152]
+OK   desktop: header top spacing is the same on all nav pages — [218]
+OK   desktop: /ja/scores/beethoven-violin-sonata-5/ loads — 200
+OK   desktop: /ja/scores/tchaikovsky-serenade-for-strings/ loads — 200
+OK   desktop: /ja/composers/beethoven/ loads — 200
+OK   desktop: /ja/composers/ loads — 200
+OK   desktop: /ja/scores/category/string-quartet/ loads — 200
+OK   desktop: /ja/scores/haydn-string-quartets-op20/ loads — 200
+OK   desktop: PDF download points to release asset — https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Beethoven_Violin-Sonata-No5-Op24_Violin.pdf
+OK   desktop: work page has exactly 1 Amazon slot — 1
+OK   desktop: Amazon link has tag and sponsored rel — https://www.amazon.co.jp/s?k=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3+%E6%A5%BD%E8%AD%9C+%E5%8E%9F%E5%85%B8%E7%89%88&tag=mukkoo-22 sponsored nofollow noopener noreferrer
+OK   desktop: Amazon slot is at the bottom (after downloads and related works)
+OK   desktop: work page has 1 AdSense slot (preview) — 1
+OK   desktop: AdSense slot labelled 広告
+OK   desktop: AdSense slot is after downloads + sources and before Amazon
+OK   desktop: work page shows summary
+OK   desktop: work facts include contents and printing
+OK   desktop: FAQ section removed
+OK   desktop: en work page shows summary and original title
+OK   desktop: /ja/composers/beethoven/ has 1 AdSense slot (preview)
+OK   desktop: /ja/scores/category/string-quartet/ has 1 AdSense slot (preview)
+OK   desktop: privacy policy covers GA4, AdSense and Amazon
+OK   desktop: privacy policy covers Stripe and attachments
+OK   desktop: footer links to the commerce notice
+OK   desktop: commerce notice has seller, refund policy and disclosure-on-request
+OK   desktop: English commerce notice says Japanese prevails
+OK   desktop: ja profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: ja profile has no horizontal overflow — 0
+OK   desktop: en profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: en profile has no horizontal overflow — 0
+OK   desktop: de profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: de profile has no horizontal overflow — 0
+OK   desktop: ja profile links to ja business page
+OK   desktop: ja footer links to ja business page
+OK   desktop: ja header has no business link
+OK   desktop: en profile links to en business page
+OK   desktop: en footer links to en business page
+OK   desktop: en header has no business link
+OK   desktop: de profile links to en business page
+OK   desktop: de footer links to en business page
+OK   desktop: de header has no business link
+OK   desktop: ja business/ has a heading
+OK   desktop: ja business/ has no horizontal overflow — 0
+OK   desktop: ja business/ has no purchase or application path — 0
+OK   desktop: ja business/dx/ has a heading
+OK   desktop: ja business/dx/ has no horizontal overflow — 0
+OK   desktop: ja business/dx/ has no purchase or application path — 0
+OK   desktop: ja business/dx/ shows product status
+OK   desktop: ja business/dx/ links to contact page
+OK   desktop: en business/ has a heading
+OK   desktop: en business/ has no horizontal overflow — 0
+OK   desktop: en business/ has no purchase or application path — 0
+OK   desktop: en business/dx/ has a heading
+OK   desktop: en business/dx/ has no horizontal overflow — 0
+OK   desktop: en business/dx/ has no purchase or application path — 0
+OK   desktop: en business/dx/ shows product status
+OK   desktop: en business/dx/ links to contact page
+OK   desktop: ja business/web/ has a heading
+OK   desktop: ja business/web/ has no horizontal overflow — 0
+OK   desktop: en business/web/ has a heading
+OK   desktop: en business/web/ has no horizontal overflow — 0
+OK   desktop: ja business/web/personal/ has a heading
+OK   desktop: ja business/web/personal/ has no horizontal overflow — 0
+OK   desktop: en business/web/personal/ has a heading
+OK   desktop: en business/web/personal/ has no horizontal overflow — 0
+OK   desktop: ja business/web/company/ has a heading
+OK   desktop: ja business/web/company/ has no horizontal overflow — 0
+OK   desktop: en business/web/company/ has a heading
+OK   desktop: en business/web/company/ has no horizontal overflow — 0
+OK   desktop: ja business/web/company/guide/ has a heading
+OK   desktop: ja business/web/company/guide/ has no horizontal overflow — 0
+OK   desktop: company feature chip toggles on
+OK   desktop: company feature chip toggles off
+OK   desktop: old /ja/business/web/templates/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   desktop: old /ja/business/web/consult/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/company/#estimate
+OK   desktop: recording Vn2+Va1+Vc1 = ¥41,000 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.0 合計 ¥41,000
+OK   desktop: recording next-day = ¥49,200 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.2 合計 ¥49,200
+OK   desktop: bowing prefill from score page
+OK   desktop: bowing set 1 page = ¥1,500 — 運指＋運弓 ¥1,500 × 1ページ ¥1,500 基本料金 ¥1,500 納期係数 ×1.0 合計 ¥1,500
+OK   desktop: submission shows not-connected
+OK   desktop: apply lesson is trial only
+OK   desktop: apply page has no horizontal overflow — 0
+OK   desktop: lesson candidates listed with priority
+OK   desktop: no page errors
+OK   desktop: add to list toggles
+OK   desktop: list shows the added part
+OK   desktop: share link carries items and names — http://localhost:4173/SONARIA-Website/ja/list/?i=accolay-violin-concerto-1%7Eold-site%7Eviolin%7E1st+%E3%83%86%E3%82%B9%E3%83%88
+OK   desktop: shared list opens read-only
+OK   desktop: shared list has a download
+OK   desktop: shared list has the ad slot at the bottom
+OK   desktop: tuner page has two play buttons
+OK   desktop: only one of tuner and metronome plays — true,false
+OK   desktop: header panels have the same height — 72,72,72
+OK   desktop: /ja/legal/scores/ loads — 200
+OK   desktop: /en/legal/scores/ loads — 200
+OK   desktop: /de/legal/scores/ loads — 200
+OK   desktop: /fr/legal/scores/ loads — 200
+OK   desktop: /es/legal/scores/ loads — 200
+OK   desktop: /it/legal/scores/ loads — 200
+OK   desktop: footer links to score terms
+OK   desktop: share buttons on /ja/
+OK   desktop: share buttons on /ja/scores/
+OK   desktop: share buttons on /ja/about/
+OK   desktop: share buttons on /en/tools/tuner/
+OK   mobile: ja home has no horizontal overflow — 0
+OK   mobile: en home has no horizontal overflow — 0
+OK   mobile: de home has no horizontal overflow — 0
+OK   mobile: fr home has no horizontal overflow — 0
+OK   mobile: es home has no horizontal overflow — 0
+OK   mobile: it home has no horizontal overflow — 0
+OK   mobile: language dropdown lists 6 languages — 6
+OK   mobile: inactive indicator dot visible — rgba(102, 112, 133, 0.5)
+OK   mobile: sticky header has background — rgb(255, 255, 255)
+OK   mobile: indicator moves to slide 3
+OK   mobile: exactly one active slide — active=1
+OK   mobile: pause button present
+OK   mobile: menu opens
+OK   mobile: Esc closes menu
+OK   mobile: swipe left goes to slide 2
+OK   mobile: swipe does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: language switch in header and footer
+OK   mobile: current language is shown
+OK   mobile: header does not wrap with language switch — h=130.5
+OK   mobile: current language is marked
+OK   mobile: switching keeps the same page — http://localhost:4173/SONARIA-Website/en/scores/
+OK   mobile: chosen language is remembered
+OK   mobile: autocomplete shows suggestions — options=10
+OK   mobile: autocomplete input is a combobox
+OK   mobile: autocomplete closes on Escape
+OK   mobile: autocomplete arrow selects option
+OK   mobile: picking a composer does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: picked composer becomes a chip — ベートーヴェン
+OK   mobile: forms are suggested next
+OK   mobile: picking a form does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: work numbers listed in order (recorded only) — 第1番 ヘ長調,第2番 ト長調,第3番 ニ長調,第4番 ハ短調,第5番 イ長調,第6番 変ロ長調,第7番 ヘ長調《ラズモフスキー第1番》,第8番 ホ短調《ラズモフスキー第2番》,第9番 ハ長調《ラズモフスキー第3番》,第10番 変ホ長調《ハープ》,第11番 ヘ短調《セリオーソ》,第12番 変ホ長調,第13番 変ロ長調,第14番 嬰ハ短調,第15番 イ短調,第16番 ヘ長調
+OK   mobile: picking a work does not navigate — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: three chips in the input — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   mobile: home count follows the chips — 344作品中 1作品が該当条件をクリア
+OK   mobile: search button carries composer, form and work id — http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6 → 1
+OK   mobile: the result is Op.18 No.6
+OK   mobile: search page input restores the chips — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   mobile: removing a form chip also removes the work — ベートーヴェン
+OK   mobile: removing a chip does not search — 1 http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   mobile: mid-way selection keeps results — 1
+OK   mobile: typed number + Enter selects that work and searches — http://localhost:4173/SONARIA-Website/ja/scores/?kind=violin-sonata&composer=beethoven&work=beethoven-violin-sonata-9
+OK   mobile: nickname shown in the chip — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   mobile: Backspace removes the last chips — ベートーヴェン
+OK   mobile: composer-only search — http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven → 37
+OK   mobile: suggestion list scrolls by itself — scrollable=true top=300
+OK   mobile: scrolling the list does not pick or search — ベートーヴェン|弦楽四重奏曲 37
+OK   mobile: composer query suggests its forms — 曲種
+ショパン — バラード
+4作品
+OK   mobile: form suggestion only adds chips — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: Enter searches with the chips — http://localhost:4173/SONARIA-Website/ja/scores/?kind=ballade&composer=chopin → 4
+OK   mobile: empty focus shows top composers
+OK   mobile: nickname query lists the work
+OK   mobile: nickname suggestion selects the work — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   mobile: typing does not search by itself — 344
+OK   mobile: multi-word hiragana search finds ballades — 4 http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%81%97%E3%82%87%E3%81%B1%E3%82%93+%E3%81%B0%E3%82%89%E3%83%BC%E3%81%A9
+OK   mobile: typo suggests did-you-mean
+OK   mobile: zero results offer did-you-mean
+OK   mobile: did-you-mean filters by the composer — http://localhost:4173/SONARIA-Website/ja/scores/?composer=chopin
+OK   mobile: English work number label — No. 6 in B-flat major
+Op.18-6
+OK   mobile: English search with chips — http://localhost:4173/SONARIA-Website/en/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   mobile: home genre/players chips are folded
+OK   mobile: home score search shows live count — 344作品中 16作品が該当条件をクリア
+OK   mobile: score quick search carries query — http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3&players=4&fmt=string-quartet → 16
+OK   mobile: quick search carries query — http://localhost:4173/SONARIA-Website/ja/teachers/?category=strings&pref=13
+OK   mobile: teacher results shown — cards=2
+OK   mobile: /ja/scores/ loads — 200
+OK   mobile: /ja/bowing/ loads — 200
+OK   mobile: /ja/lessons/ loads — 200
+OK   mobile: /ja/recording/ loads — 200
+OK   mobile: /ja/performance/ loads — 200
+OK   mobile: /ja/community/ loads — 200
+OK   mobile: /ja/profile/ loads — 200
+OK   mobile: /ja/about/ loads — 200
+OK   mobile: /ja/contact/ loads — 200
+OK   mobile: /ja/legal/privacy/ loads — 200
+OK   mobile: form stepper starts at input — 1入力（いまここ）
+OK   mobile: performance form blocks empty submit
+OK   mobile: form stepper moves to review — 2確認（いまここ）
+OK   mobile: performance form shows not-connected (no fake success)
+OK   mobile: stepper does not claim done when not sent — 2確認（いまここ）
+OK   mobile: contact page has no horizontal overflow — 0
+OK   mobile: contact form has no payment fields
+OK   mobile: contact form blocks empty submit
+OK   mobile: business consult preselects topic
+OK   mobile: contact form shows not-connected (no fake success)
+OK   mobile: en contact form renders
+OK   mobile: en contact page has no horizontal overflow — 0
+OK   mobile: de contact form renders
+OK   mobile: de contact page has no horizontal overflow — 0
+OK   mobile: teacher register CTA links to register page — http://localhost:4173/SONARIA-Website/ja/teachers/register/
+OK   mobile: register page has no horizontal overflow — 0
+OK   mobile: register form has no fee field
+OK   mobile: score filters folded by default
+OK   mobile: library browse sections folded
+OK   mobile: scores page has 1 AdSense slot at the bottom
+OK   mobile: score facets (viola × string quartet) — http://localhost:4173/SONARIA-Website/ja/scores/?inst=viola&fmt=string-quartet → 115
+OK   mobile: scores page has no horizontal overflow — 0
+OK   mobile: scores initial shows all works — 全 344 作品
+OK   mobile: players=4 leaves only 4-player formations — すべて / 弦楽四重奏116 / ピアノ四重奏3
+OK   mobile: filtered count states total — 現在 119 作品を表示中（全 344 作品）
+OK   mobile: active filters listed (2) — 2
+OK   mobile: removing one filter keeps the other — http://localhost:4173/SONARIA-Website/ja/scores/?players=4
+OK   mobile: zero results guidance
+OK   mobile: show all resets to all works — 全 344 作品 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   mobile: back-to-top appears after scrolling
+OK   mobile: back-to-top scrolls to top — 2
+OK   mobile: booking labels say full name or kana, middle 4 digits
+OK   mobile: lesson booking allows up to 5 dates — 6 clicked: 5 / 5 日を選択中選べるのは 5 日までです
+OK   mobile: lesson booking default range is 10:00〜22:00 — 10:00〜22:00
+時間を変える
+OK   mobile: empty name/code shows the identity message near the fields
+OK   mobile: 3-digit code shows the identity message and keeps input
+OK   mobile: range sheet has start/end wheels (44px rows) — 44
+OK   mobile: range sheet sits at the bottom and fits the screen — {"bottom":844,"top":455,"width":390}
+OK   mobile: range sheet opens at the current values — 10:00 / 22:00
+OK   mobile: range wheel changes the start — 10:30〜22:00
+時間を変える
+OK   mobile: choosing in the sheet does not scroll the page — 1112 → 1112
+OK   mobile: editing the code clears the identity message
+OK   mobile: lesson booking shows a confirmation step
+OK   mobile: registration asks for furigana
+OK   mobile: /en/lessons/book/ loads — 200
+OK   mobile: page title size is the same on all nav pages — ["24px"]
+OK   mobile: header image height is the same on all nav pages — [119]
+OK   mobile: header width is the same on all nav pages — [358]
+OK   mobile: header top spacing is the same on all nav pages — [215]
+OK   mobile: /ja/scores/beethoven-violin-sonata-5/ loads — 200
+OK   mobile: /ja/scores/tchaikovsky-serenade-for-strings/ loads — 200
+OK   mobile: /ja/composers/beethoven/ loads — 200
+OK   mobile: /ja/composers/ loads — 200
+OK   mobile: /ja/scores/category/string-quartet/ loads — 200
+OK   mobile: /ja/scores/haydn-string-quartets-op20/ loads — 200
+OK   mobile: PDF download points to release asset — https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Beethoven_Violin-Sonata-No5-Op24_Violin.pdf
+OK   mobile: work page has exactly 1 Amazon slot — 1
+OK   mobile: Amazon link has tag and sponsored rel — https://www.amazon.co.jp/s?k=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3+%E6%A5%BD%E8%AD%9C+%E5%8E%9F%E5%85%B8%E7%89%88&tag=mukkoo-22 sponsored nofollow noopener noreferrer
+OK   mobile: Amazon slot is at the bottom (after downloads and related works)
+OK   mobile: work page has 1 AdSense slot (preview) — 1
+OK   mobile: AdSense slot labelled 広告
+OK   mobile: AdSense slot is after downloads + sources and before Amazon
+OK   mobile: work page shows summary
+OK   mobile: work facts include contents and printing
+OK   mobile: FAQ section removed
+OK   mobile: en work page shows summary and original title
+OK   mobile: /ja/composers/beethoven/ has 1 AdSense slot (preview)
+OK   mobile: /ja/scores/category/string-quartet/ has 1 AdSense slot (preview)
+OK   mobile: privacy policy covers GA4, AdSense and Amazon
+OK   mobile: privacy policy covers Stripe and attachments
+OK   mobile: footer links to the commerce notice
+OK   mobile: commerce notice has seller, refund policy and disclosure-on-request
+OK   mobile: English commerce notice says Japanese prevails
+OK   mobile: ja profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: ja profile has no horizontal overflow — 0
+OK   mobile: en profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: en profile has no horizontal overflow — 0
+OK   mobile: de profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: de profile has no horizontal overflow — 0
+OK   mobile: ja profile links to ja business page
+OK   mobile: ja footer links to ja business page
+OK   mobile: ja header has no business link
+OK   mobile: en profile links to en business page
+OK   mobile: en footer links to en business page
+OK   mobile: en header has no business link
+OK   mobile: de profile links to en business page
+OK   mobile: de footer links to en business page
+OK   mobile: de header has no business link
+OK   mobile: ja business/ has a heading
+OK   mobile: ja business/ has no horizontal overflow — 0
+OK   mobile: ja business/ has no purchase or application path — 0
+OK   mobile: ja business/dx/ has a heading
+OK   mobile: ja business/dx/ has no horizontal overflow — 0
+OK   mobile: ja business/dx/ has no purchase or application path — 0
+OK   mobile: ja business/dx/ shows product status
+OK   mobile: ja business/dx/ links to contact page
+OK   mobile: en business/ has a heading
+OK   mobile: en business/ has no horizontal overflow — 0
+OK   mobile: en business/ has no purchase or application path — 0
+OK   mobile: en business/dx/ has a heading
+OK   mobile: en business/dx/ has no horizontal overflow — 0
+OK   mobile: en business/dx/ has no purchase or application path — 0
+OK   mobile: en business/dx/ shows product status
+OK   mobile: en business/dx/ links to contact page
+OK   mobile: ja business/web/ has a heading
+OK   mobile: ja business/web/ has no horizontal overflow — 0
+OK   mobile: en business/web/ has a heading
+OK   mobile: en business/web/ has no horizontal overflow — 0
+OK   mobile: ja business/web/personal/ has a heading
+OK   mobile: ja business/web/personal/ has no horizontal overflow — 0
+OK   mobile: en business/web/personal/ has a heading
+OK   mobile: en business/web/personal/ has no horizontal overflow — 0
+OK   mobile: ja business/web/company/ has a heading
+OK   mobile: ja business/web/company/ has no horizontal overflow — 0
+OK   mobile: en business/web/company/ has a heading
+OK   mobile: en business/web/company/ has no horizontal overflow — 0
+OK   mobile: ja business/web/company/guide/ has a heading
+OK   mobile: ja business/web/company/guide/ has no horizontal overflow — 0
+OK   mobile: company feature chip toggles on
+OK   mobile: company feature chip toggles off
+OK   mobile: old /ja/business/web/templates/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   mobile: old /ja/business/web/consult/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/company/#estimate
+OK   mobile: recording Vn2+Va1+Vc1 = ¥41,000 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.0 合計 ¥41,000
+OK   mobile: recording next-day = ¥49,200 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.2 合計 ¥49,200
+OK   mobile: bowing prefill from score page
+OK   mobile: bowing set 1 page = ¥1,500 — 運指＋運弓 ¥1,500 × 1ページ ¥1,500 基本料金 ¥1,500 納期係数 ×1.0 合計 ¥1,500
+OK   mobile: submission shows not-connected
+OK   mobile: apply lesson is trial only
+OK   mobile: apply page has no horizontal overflow — 0
+OK   mobile: lesson candidates listed with priority
+OK   mobile: no page errors
+OK   mobile: add to list toggles
+OK   mobile: list shows the added part
+OK   mobile: share link carries items and names — http://localhost:4173/SONARIA-Website/ja/list/?i=accolay-violin-concerto-1%7Eold-site%7Eviolin%7E1st+%E3%83%86%E3%82%B9%E3%83%88
+OK   mobile: shared list opens read-only
+OK   mobile: shared list has a download
+OK   mobile: shared list has the ad slot at the bottom
+OK   mobile: tuner page has two play buttons
+OK   mobile: only one of tuner and metronome plays — true,false
+OK   mobile: header panels have the same height — 300,300,300
+OK   mobile: /ja/legal/scores/ loads — 200
+OK   mobile: /en/legal/scores/ loads — 200
+OK   mobile: /de/legal/scores/ loads — 200
+OK   mobile: /fr/legal/scores/ loads — 200
+OK   mobile: /es/legal/scores/ loads — 200
+OK   mobile: /it/legal/scores/ loads — 200
+OK   mobile: footer links to score terms
+OK   mobile: share buttons on /ja/
+OK   mobile: share buttons on /ja/scores/
+OK   mobile: share buttons on /ja/about/
+OK   mobile: share buttons on /en/tools/tuner/
+OK   iphone: tapping through stages does not navigate —  http://localhost:4173/SONARIA-Website/ja/
+OK   iphone: chips after taps — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   iphone: search button navigates with the work id — http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   iphone: suggestion list scrolls with a finger — scrollable=true top=253
+OK   iphone: list scroll does not move the page — 244 → 244
+OK   iphone: list scroll does not pick or search — ベートーヴェン|弦楽四重奏曲 344 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   iphone: picking a work keeps results until search — 344 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   iphone: chip × removes only that chip — ベートーヴェン|弦楽四重奏曲
+OK   iphone: partial search (composer + form) — http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven → 16
+OK   iphone: no page errors
