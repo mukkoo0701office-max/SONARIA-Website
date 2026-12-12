@@ -1,0 +1,199 @@
+OK   desktop: login shows not-connected
+OK   desktop: password cleared after attempt
+OK   desktop: dashboard redirects to login without session — http://localhost:4173/SONARIA-Website/admin/?next=%2Fadmin%2Fdashboard%2F
+OK   desktop: home shows the to-do list first
+OK   desktop: demo banner visible
+OK   desktop dashboard: no horizontal overflow — 0
+OK   desktop inquiries: no horizontal overflow — 0
+OK   desktop calendar: no horizontal overflow — 0
+OK   desktop teachers: no horizontal overflow — 0
+OK   desktop revenue: no horizontal overflow — 0
+OK   desktop ads: no horizontal overflow — 0
+OK   desktop analytics: no horizontal overflow — 0
+OK   desktop pdf: no horizontal overflow — 0
+OK   desktop notifications: no horizontal overflow — 0
+OK   desktop: inquiry filter kept in URL — http://localhost:4173/SONARIA-Website/admin/inquiries/?unreplied=1
+OK   desktop: inbox lists booking requests
+OK   desktop: delete asks once with the name — 佐藤 花子（デモ）
+OK   desktop: bulk delete shows the result with undo
+OK   desktop: confirmed request shows the confirmed time, not wishes — デモ 花子
+予約申請・確定 12/14(月) 15:00
+OK   desktop: deleting a confirmed request warns about the upcoming lesson
+OK   desktop: booking request can be deleted — 確定 12/14(月) 15:00
+OK   desktop: detail shows the summary first
+OK   desktop: summary shows the next step
+OK   desktop: action bar jumps to the reply
+OK   desktop: reply is built from the submission — 佐藤 花子（デモ） 様
+
+このたびは STRAURA に演奏のご依頼をいただき、ありがとうございます。
+
+2027年1月29日(金) 午後 / 2027年2月5
+OK   desktop: reply does not ask about venue or duration
+OK   desktop: tidy view shows labelled answers
+OK   desktop: raw view shows submitted JSON
+OK   desktop: quote asks for amount until entered
+OK   desktop: quote amount is inserted
+OK   desktop: open-in-mail link is mailto with encoded body
+OK   desktop: sent reply is saved to the timeline
+OK   desktop: bank reply includes the registered account — Demo Composer（デモ） 様
+
+以下の内容でご依頼を承ります。
+
+【ご依頼内容】
+録音・ヴァイオリン 2トラック、チェロ 1トラック
+
+【ご依頼金額】
+￥32,000（税込み）
+
+【お支払い期限】
+2026年12月14日(月) 1
+OK   desktop: bank reply states delivery terms before payment
+OK   desktop: pay-by defaults to 18:00
+OK   desktop: bank reply can be opened in mail
+OK   desktop: edited bank reply without amount is blocked
+OK   desktop: changed deadline with stale body is blocked
+OK   desktop: template fills reply
+OK   desktop: reply is not sent (not connected)
+OK   desktop: archive can be undone
+OK   desktop: detail delete returns to the list — http://localhost:4173/SONARIA-Website/admin/inquiries/
+OK   desktop: permanent delete needs no typing
+OK   desktop: delete returns to the trash list — http://localhost:4173/SONARIA-Website/admin/inquiries/?box=trash
+OK   desktop: teacher status changes
+OK   desktop: teacher filters are the five — すべて/申請中
+3
+（未対応 3 件）/公開中/非公開/却下
+OK   desktop: teacher can be deleted — 3 → 2
+OK   desktop: confirmed request shows only the confirmed lesson
+OK   desktop: confirmed lesson has change and cancel
+OK   desktop: student delete dialog names the student
+OK   desktop: student delete returns to the list — http://localhost:4173/SONARIA-Website/admin/students/
+OK   desktop: calendar legend has 4 color groups — 6
+OK   desktop: calendar day view
+FAIL section calendar-lessons stopped — locator.click: Timeout 5000ms exceeded.
+OK   desktop: revenue table view
+OK   desktop: ads metrics show their origin
+OK   desktop: ad settings separate Google-managed items
+OK   desktop ads settings: no horizontal overflow — 0
+OK   desktop: tour receives the form send (demo, not sent)
+OK   desktop: tour form shows done screen
+OK   desktop tour: no horizontal overflow — 0
+OK   desktop: tour calendar shows the sent name
+OK   desktop: tour opens confirm with the day selected
+OK   desktop: tour wheel moves with the keyboard — 10:30
+OK   desktop: tour confirm shows one confirmed event
+OK   desktop: request page uses the time wheel
+OK   desktop request detail: no horizontal overflow — 0
+OK   desktop: students tabs start with active and show pending last-ish — 在籍 1 | 休止 0 | 承認待ち
+1
+（未対応 1 件） | 却下
+OK   desktop: switches to English
+OK   desktop revenue (en): no horizontal overflow — 0
+OK   desktop: no page errors
+OK   mobile: login shows not-connected
+OK   mobile: password cleared after attempt
+OK   mobile: dashboard redirects to login without session — http://localhost:4173/SONARIA-Website/admin/?next=%2Fadmin%2Fdashboard%2F
+OK   mobile: home shows the to-do list first
+OK   mobile: demo banner visible
+OK   mobile dashboard: no horizontal overflow — 0
+OK   mobile inquiries: no horizontal overflow — 0
+OK   mobile calendar: no horizontal overflow — 0
+OK   mobile teachers: no horizontal overflow — 0
+OK   mobile revenue: no horizontal overflow — 0
+OK   mobile ads: no horizontal overflow — 0
+OK   mobile analytics: no horizontal overflow — 0
+OK   mobile pdf: no horizontal overflow — 0
+OK   mobile notifications: no horizontal overflow — 0
+OK   mobile: case card shows the name first and large — 17
+OK   mobile: case card has a turn badge
+OK   mobile: bottom tabs visible
+OK   mobile: more sheet lists the rest
+OK   mobile: badge on the cases tab
+OK   mobile: badge on students in the more sheet
+OK   mobile: pulling the sheet down closes it
+OK   mobile: inquiry filter kept in URL — http://localhost:4173/SONARIA-Website/admin/inquiries/?unreplied=1
+OK   mobile: inbox lists booking requests
+OK   mobile: delete asks once with the name — 佐藤 花子（デモ）
+OK   mobile: bulk delete shows the result with undo
+OK   mobile: confirmed request shows the confirmed time, not wishes — デモ 花子
+予約申請・確定 12/14(月) 15:00
+OK   mobile: deleting a confirmed request warns about the upcoming lesson
+OK   mobile: booking request can be deleted — 確定 12/14(月) 15:00
+OK   mobile: swipe right archives with undo — http://localhost:4173/SONARIA-Website/admin/inquiries/
+OK   mobile: swipe archive undone
+OK   mobile: vertical drag does not swipe
+OK   mobile: swipe left reveals trash
+OK   mobile: short swipe snaps back
+OK   mobile: header hides on scroll down and returns on scroll up — hidden=true shown=true y=640 room=1290
+OK   mobile: detail shows the summary first
+OK   mobile: summary shows the next step
+OK   mobile: action bar jumps to the reply
+OK   mobile: reply is built from the submission — 佐藤 花子（デモ） 様
+
+このたびは STRAURA に演奏のご依頼をいただき、ありがとうございます。
+
+2027年1月29日(金) 午後 / 2027年2月5
+OK   mobile: reply does not ask about venue or duration
+OK   mobile: request content starts collapsed
+OK   mobile: tidy view shows labelled answers
+OK   mobile: raw view shows submitted JSON
+OK   mobile: quote asks for amount until entered
+OK   mobile: quote amount is inserted
+OK   mobile: open-in-mail link is mailto with encoded body
+OK   mobile: sent reply is saved to the timeline
+OK   mobile: bank reply includes the registered account — Demo Composer（デモ） 様
+
+以下の内容でご依頼を承ります。
+
+【ご依頼内容】
+録音・ヴァイオリン 2トラック、チェロ 1トラック
+
+【ご依頼金額】
+￥32,000（税込み）
+
+【お支払い期限】
+2026年12月14日(月) 1
+OK   mobile: bank reply states delivery terms before payment
+OK   mobile: pay-by defaults to 18:00
+OK   mobile: bank reply can be opened in mail
+OK   mobile: edited bank reply without amount is blocked
+OK   mobile: changed deadline with stale body is blocked
+OK   mobile: template fills reply
+OK   mobile: reply is not sent (not connected)
+OK   mobile: archive can be undone
+OK   mobile: detail delete returns to the list — http://localhost:4173/SONARIA-Website/admin/inquiries/
+OK   mobile: modal is a bottom sheet — {"bottom":844,"width":390}
+OK   mobile: permanent delete needs no typing
+OK   mobile: delete returns to the trash list — http://localhost:4173/SONARIA-Website/admin/inquiries/?box=trash
+OK   mobile: teacher status changes
+OK   mobile: teacher filters are the five — すべて/申請中
+3
+（未対応 3 件）/公開中/非公開/却下
+OK   mobile: teacher can be deleted — 3 → 2
+OK   mobile: confirmed request shows only the confirmed lesson
+OK   mobile: confirmed lesson has change and cancel
+OK   mobile: student delete dialog names the student
+OK   mobile: student delete returns to the list — http://localhost:4173/SONARIA-Website/admin/students/
+OK   mobile: calendar legend has 4 color groups — 6
+OK   mobile: month grid shows on mobile and a day lists its events — cells=42
+OK   mobile: calendar swipes to next and back — 12月7日 – 12月13日 → 12月14日 – 12月20日 → 12月7日 – 12月13日
+OK   mobile: calendar day view
+FAIL section calendar-lessons stopped — locator.click: Timeout 5000ms exceeded.
+OK   mobile: revenue table view
+OK   mobile: ads metrics show their origin
+OK   mobile: ad settings separate Google-managed items
+OK   mobile ads settings: no horizontal overflow — 0
+OK   mobile: tour receives the form send (demo, not sent)
+OK   mobile: tour form shows done screen
+OK   mobile tour: no horizontal overflow — 0
+OK   mobile: tour calendar shows the sent name
+OK   mobile: tour opens confirm with the day selected
+OK   mobile: tour wheel moves with the keyboard — 10:30
+OK   mobile: tour confirm shows one confirmed event
+OK   mobile: request page uses the time wheel
+OK   mobile request detail: no horizontal overflow — 0
+OK   mobile: students tabs start with active and show pending last-ish — 在籍 1 | 休止 0 | 承認待ち
+1
+（未対応 1 件） | 却下
+OK   mobile: switches to English
+OK   mobile revenue (en): no horizontal overflow — 0
+OK   mobile: no page errors
