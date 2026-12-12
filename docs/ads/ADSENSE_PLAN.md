@@ -2,6 +2,7 @@
 
 - 状態: **広告枠・設定（環境変数）・ads.txt・サイトの確認・同意モードは実装済み。AdSense は未接続（アカウント登録・審査・広告ユニットの発行は未実施）**。監査: `docs/ads/ADSENSE_AUDIT_20261209.md`
 - 元の指示: 「SONARIA 追加実装指示 — Google AdSense広告の最適化・管理人ページのSNS導線整備」（2026-11-27）
+- 2026-12-13: 楽譜の詳細の枠は、Web・AI 顧問のオプションの直販広告を先に当て、当たらない表示に AdSense を出す（`docs/payments/ADVISORY_DESIGN.md`「4. 広告枠」）
 - 関連: `frontend/src/data/ads.ts`（設定）、`frontend/src/components/ads/AdSenseSlot.tsx`（広告枠）、`docs/admin/ADMIN_SYSTEM_DESIGN.md`
 
 ## 1. 配置

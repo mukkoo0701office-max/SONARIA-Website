@@ -188,6 +188,9 @@ jobs:
           supabase functions deploy admin-checkout --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy stripe-webhook --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy payment-config --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy advisory --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy advisory-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          supabase functions deploy ads --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y

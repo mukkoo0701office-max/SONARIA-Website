@@ -104,7 +104,7 @@ export async function stripeHealth(): Promise<HealthItem[]> {
   return items;
 }
 
-export async function stripe(path: string, params?: URLSearchParams, idempotencyKey?: string, method: "POST" | "GET" = "POST"): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
+export async function stripe(path: string, params?: URLSearchParams, idempotencyKey?: string, method: "POST" | "GET" | "DELETE" = "POST"): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   const res = await fetch(`${stripeApi}/v1/${path}`, {
     method,
     headers: {
@@ -113,7 +113,7 @@ export async function stripe(path: string, params?: URLSearchParams, idempotency
       "Content-Type": "application/x-www-form-urlencoded",
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
-    body: method === "GET" ? undefined : params?.toString() ?? "",
+    body: method === "POST" ? params?.toString() ?? "" : undefined,
     signal: AbortSignal.timeout(10000),
   });
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
