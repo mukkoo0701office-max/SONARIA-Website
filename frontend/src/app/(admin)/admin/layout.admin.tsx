@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AdminProvider } from "@/admin/AdminContext";
+import NoZoom from "@/admin/NoZoom";
 import { adminIcons } from "@/data/brandIcons";
 import "../../globals.css";
 import { brand } from "@/data/brand";
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-// 画面の幅は端末の幅に合わせ、入力欄に触れたときの自動拡大を止める（iOS の Safari はピンチの禁止は無視する。2026-12-12 運営者の指示「デバイスのサイズに対してピタッと」）。
+// 画面の幅は端末の幅に合わせ、入力欄に触れたときの自動拡大を止める（2026-12-12 運営者の指示「デバイスのサイズに対してピタッと」）。
+// iOS の Safari はピンチの禁止を無視するので、ピンチとダブルタップは NoZoom（JS）と globals.css の touch-action で止める。
 // 管理画面は運営者だけが使う画面なので、公開サイトとは分けてこの設定にする（公開サイトは拡大できるまま）
 export const viewport: Viewport = {
   width: "device-width",
@@ -28,6 +30,7 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
   return (
     <html lang="ja" className="admin-root">
       <body className="min-h-dvh bg-paper text-ink">
+        <NoZoom />
         <AdminProvider>{children}</AdminProvider>
       </body>
     </html>

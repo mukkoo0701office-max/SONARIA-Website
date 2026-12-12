@@ -18,7 +18,7 @@ async function section(name, fn) {
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
-const sections = ["dashboard", "inquiries", "calendar", "teachers", "revenue", "ads", "analytics", "pdf", "videos", "notifications"];
+const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "analytics", "videos"];
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
@@ -451,23 +451,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-receipt`);
 
   });
-  await section("revenue-ads-tour", async () => {
-  // 収益: 年別に切り替え、表で見る
-  await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
-  await page.locator('button[aria-pressed]', { hasText: "年別" }).click();
-  await page.locator("section:has(#r-trend)").locator('button[aria-pressed]', { hasText: "表で見る" }).first().click();
-  check(`${vp}: revenue table view`, (await page.locator("section:has(#r-trend) table").count()) > 0);
-
-  // 広告: 出どころ（AdSense API／サイト内の計測）の区別と、広告管理のタブ
-  await page.goto(`${base}/admin/ads/`, { waitUntil: "networkidle" });
-  await page.locator("h1", { hasText: "広告" }).waitFor();
-  check(`${vp}: ads metrics show their origin`, (await page.locator("text=AdSense API").count()) > 0 && (await page.locator("text=サイト内の計測").count()) > 0);
-  await page.locator('button[aria-pressed]', { hasText: "広告管理" }).click();
-  await page.locator("#ads-google").waitFor();
-  check(`${vp}: ad settings separate Google-managed items`, (await page.locator("#ads-site").count()) === 1 && (await page.locator("text=全画面（ビネット）広告").count()) === 1);
-  await noOverflow(page, `${vp} ads settings`);
-  await shot(page, `${vp}-ads-settings`);
-
+  await section("tour", async () => {
   // ツアー（体験）: 本物の登録フォームが iframe に出て、送信は管理画面が受け取る（デモでは送らない）
   await page.goto(`${base}/admin/tour/`, { waitUntil: "networkidle" });
   await page.locator("h1", { hasText: "ツアー" }).waitFor();
@@ -529,10 +513,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("h1", { hasText: "Home" }).waitFor();
   check(`${vp}: switches to English`, (await page.locator("html").getAttribute("lang")) === "en");
   await shot(page, `${vp}-dashboard-en`);
-  await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
-  await page.locator("h1", { hasText: "Revenue" }).waitFor();
-  await noOverflow(page, `${vp} revenue (en)`);
-  await shot(page, `${vp}-revenue-en`);
+  await page.goto(`${base}/admin/analytics/`, { waitUntil: "networkidle" });
+  await noOverflow(page, `${vp} analytics (en)`);
+  await shot(page, `${vp}-analytics-en`);
 
   if (vp === "mobile") {
     await page.locator('button[aria-controls="admin-more"]').click();
@@ -540,6 +523,32 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   }
 
   check(`${vp}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  });
+  await context.close();
+}
+
+// 小さいスマホ（320）と iPad（縦 820）でも、ページ全体が横にはみ出さないこと。拡大縮小を止める設定が管理画面に効いていること（2026-12-13）
+for (const [vp, viewport] of Object.entries({ small: { width: 320, height: 640 }, ipad: { width: 820, height: 1180 } })) {
+  const context = await browser.newContext({ viewport, locale: "ja-JP", hasTouch: true });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  await section(`${vp}-widths`, async () => {
+    await page.goto(`${base}/admin/`, { waitUntil: "networkidle" });
+    await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
+    await page.waitForURL(/\/admin\/dashboard\//);
+    const meta = await page.locator('meta[name="viewport"]').getAttribute("content");
+    check(`${vp}: admin viewport blocks zoom`, /maximum-scale=1/.test(meta ?? "") && /user-scalable=(no|0)/.test(meta ?? ""), meta ?? "");
+    const ta = await page.evaluate(() => getComputedStyle(document.documentElement).touchAction);
+    check(`${vp}: admin blocks pinch and double-tap (touch-action)`, ta === "pan-x pan-y", ta);
+    for (const s of [...sections, "students", "tour"]) {
+      await page.goto(`${base}/admin/${s}/`, { waitUntil: "networkidle" });
+      await page.locator("h1").first().waitFor();
+      await page.waitForTimeout(300);
+      await noOverflow(page, `${vp} ${s}`);
+    }
+    await shot(page, `${vp}-tour`, false);
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await shot(page, `${vp}-dashboard`, false);
   });
   await context.close();
 }

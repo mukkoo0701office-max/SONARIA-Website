@@ -19,13 +19,9 @@ export const adminRoutes = {
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",
-  revenue: "/admin/revenue/",
   prices: "/admin/prices/",
-  ads: "/admin/ads/",
   analytics: "/admin/analytics/",
-  pdf: "/admin/pdf/",
   videos: "/admin/videos/",
-  notifications: "/admin/notifications/",
 } as const;
 
 export const inputClass = "w-full rounded-control border border-muted bg-card px-3 py-2 text-[14px] text-ink";

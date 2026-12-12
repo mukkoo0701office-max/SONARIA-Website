@@ -66,6 +66,13 @@ html.admin-root body {
   overscroll-behavior-x: none;
 }
 /*
+ * 管理画面では、ダブルタップの拡大とピンチの拡大を止め、縦・横のスクロールだけを残す（2026-12-13 運営者の指示）。
+ * 横に長い表の箱の中の横スクロール（pan-x）は残る。iOS の Safari のピンチは NoZoom（JS）でも止める。公開サイトには効かない
+ */
+html.admin-root {
+  touch-action: pan-x pan-y;
+}
+/*
  * 管理画面の下に張り付く操作の列（保存する・まとめて操作 など）を、下のアドレスバーの上に置く。
  * アドレスバーはホーム画面から開いたときだけ出る（StandaloneNavBar が html に data-standalone-nav を付ける）
  */
