@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T04:47:53+00:00",
+ "generatedAt": "2026-12-12T09:59:46+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -42415,10 +42415,6 @@
     {
      "label": "IMSLP: Violin Sonata (Franck, César)",
      "url": "https://imslp.org/wiki/Violin_Sonata_(Franck,_C%C3%A9sar)"
-    },
-    {
-     "label": "IMSLP（ファイル #989893）",
-     "url": "https://imslp.org/wiki/Special:ReverseLookup/989893"
     }
    ],
    "editions": [
@@ -42483,72 +42479,6 @@
        "pages": 10,
        "bytes": 1044000,
        "rebuildToken": "2026-12-12"
-      }
-     ]
-    },
-    {
-     "id": "imslp-989893",
-     "label": {
-      "ja": "リトルフ社（シュルツェ＝ビーザンツ校訂の新版）の総譜（ピアノ）とヴァイオリン・パート",
-      "en": "Collection Litolff (new edition by Schultze-Biesantz): score (piano) and violin part"
-     },
-     "source": {
-      "type": "imslp",
-      "imslpFileId": "989893",
-      "url": "https://imslp.org/wiki/Special:ReverseLookup/989893",
-      "note": null
-     },
-     "rights": {
-      "status": "pending",
-      "basis": "権利確認前（運営者が公開前に確認する）",
-      "evidence": [
-       "表紙の表記: Collection Litolff No. 2655, Franck, Sonate in A dur, Violine & Piano, Neuausgabe von Schultze-Biesantz",
-       "ファイル名に 1921 とある（出版年は運営者が IMSLP の記載で確認する）",
-       "校訂者の没年と寄与を運営者が確認する",
-       "IMSLP ファイル番号: #989893, #989894",
-       "管理人が IMSLP からブラウザで取得（2026-12-12）"
-      ]
-     },
-     "assets": [
-      {
-       "id": "piano-litolff",
-       "part": "piano",
-       "file": "/scores/franck-violin-sonata/Franck_Violin-Sonata-FWV-8_Piano-Piano-score-Litolff.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Franck_Violin-Sonata-FWV-8_Piano-Piano-score-Litolff.pdf",
-       "filename": "Franck_Violin-Sonata-FWV-8_Piano-Piano-score-Litolff.pdf",
-       "preview": {
-        "file": "/scores/franck-violin-sonata/piano-litolff-p1.jpg",
-        "width": 600,
-        "height": 801
-       },
-       "sha256": "0b51c3ad7379590effa5e6714747a4280981691c0d0a14bc15c754c494cd74fe",
-       "originalSha256": "8b3dc0c337e71ef77d9e5c8678cc658fa4d35ac1ef1bb8b4f4fad52a67876606",
-       "pages": 38,
-       "bytes": 5020405,
-       "label": {
-        "ja": "ピアノ（総譜・リトルフ版）",
-        "en": "Piano (score, Litolff)"
-       }
-      },
-      {
-       "id": "violin-litolff",
-       "part": "violin",
-       "file": "/scores/franck-violin-sonata/Franck_Violin-Sonata-FWV-8_Violin-Violin-Litolff.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Franck_Violin-Sonata-FWV-8_Violin-Violin-Litolff.pdf",
-       "filename": "Franck_Violin-Sonata-FWV-8_Violin-Violin-Litolff.pdf",
-       "preview": {
-        "file": "/scores/franck-violin-sonata/violin-litolff-p1.jpg",
-        "width": 600,
-        "height": 801
-       },
-       "sha256": "c697f2228928169d4226f6d62f7157b094e019bd4dfe26f767f5e432e5ab3e33",
-       "originalSha256": "c220ab87bae5d723dd0195c7d7a3109d977f664af60e15b7247cdde2c99bc005",
-       "pages": 10,
-       "bytes": 1203763,
-       "label": {
-        "ja": "ヴァイオリン（リトルフ版）",
-        "en": "Violin (Litolff)"
-       }
       }
      ]
     }
@@ -44368,110 +44298,6 @@
        "originalSha256": "a9b88f4af34d0b63d2f19727b9b34f748f5223dc4b6c677440f1b19734171346",
        "pages": 34,
        "bytes": 8058557
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "grieg-violin-sonata-3",
-   "composerId": "grieg",
-   "title": {
-    "ja": "ヴァイオリン・ソナタ第3番 ハ短調 Op.45",
-    "en": "Violin Sonata No. 3 in C minor, Op. 45"
-   },
-   "catalog": [
-    {
-     "type": "op",
-     "value": "45"
-    }
-   ],
-   "scoring": "violin-piano",
-   "players": 2,
-   "instruments": [
-    "piano",
-    "violin"
-   ],
-   "genre": "sonata",
-   "era": "romantic",
-   "publishedAt": "2026-12-12",
-   "updatedAt": "2026-12-12",
-   "key": {
-    "ja": "ハ短調",
-    "en": "C minor"
-   },
-   "sources": [
-    {
-     "label": "IMSLP（ファイル #989449）",
-     "url": "https://imslp.org/wiki/Special:ReverseLookup/989449"
-    },
-    {
-     "label": "IMSLP（ファイル #521594）",
-     "url": "https://imslp.org/wiki/Special:ReverseLookup/521594"
-    }
-   ],
-   "editions": [
-    {
-     "id": "imslp-521594",
-     "label": {
-      "ja": "総譜（ピアノ）は Dover 社の復刻、ヴァイオリン・パートはペータース社",
-      "en": "Score (piano): Dover reprint; violin part: Edition Peters"
-     },
-     "source": {
-      "type": "imslp",
-      "imslpFileId": "521594",
-      "url": "https://imslp.org/wiki/Special:ReverseLookup/521594",
-      "note": null
-     },
-     "rights": {
-      "status": "pending",
-      "basis": "権利確認前（運営者が公開前に確認する）",
-      "evidence": [
-       "総譜（#989449）はファイル名に Dover とある（復刻元の版は運営者が IMSLP の記載で確認する）",
-       "総譜の 2 ページ目の表記: Edited and fingered by Leopold Lichtenberg（校訂者の没年と寄与を運営者が確認する）",
-       "ヴァイオリン・パート（#521594）は 1 ページ目に Edition Peters の表記",
-       "総譜とパートは版が違う",
-       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
-       "IMSLP ファイル番号: #989449, #521594",
-       "管理人が IMSLP からブラウザで取得（2026-12-12）"
-      ]
-     },
-     "assets": [
-      {
-       "id": "piano",
-       "part": "piano",
-       "file": "/scores/grieg-violin-sonata-3/Grieg_Violin-Sonata-No3-Op45_Piano-Piano-score.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_Violin-Sonata-No3-Op45_Piano-Piano-score.pdf",
-       "filename": "Grieg_Violin-Sonata-No3-Op45_Piano-Piano-score.pdf",
-       "preview": {
-        "file": "/scores/grieg-violin-sonata-3/piano-p1.jpg",
-        "width": 600,
-        "height": 805
-       },
-       "sha256": "99dff339f89a273b74db14c97159e2f5e6677aa422d21a69bb7cc39a7c81864a",
-       "originalSha256": "29802969b6a7e5f09fe73ecbf6fe1ae0dc257527eb13f3251e79ea541dd6c1de",
-       "pages": 45,
-       "bytes": 4022913,
-       "label": {
-        "ja": "ピアノ（総譜）",
-        "en": "Piano (score)"
-       }
-      },
-      {
-       "id": "violin",
-       "part": "violin",
-       "file": "/scores/grieg-violin-sonata-3/Grieg_Violin-Sonata-No3-Op45_Violin.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Grieg_Violin-Sonata-No3-Op45_Violin.pdf",
-       "filename": "Grieg_Violin-Sonata-No3-Op45_Violin.pdf",
-       "preview": {
-        "file": "/scores/grieg-violin-sonata-3/violin-p1.jpg",
-        "width": 600,
-        "height": 850
-       },
-       "sha256": "bfdd603d4fa968d0ea80b1b212faa9122329e3928357405fc73a3d8cb58cb047",
-       "originalSha256": "8fc08b5805ccf22b9f86d31af8f4d09a5ef571b99ce5e75156ba5ef0f6667248",
-       "pages": 11,
-       "bytes": 2107134
       }
      ]
     }
