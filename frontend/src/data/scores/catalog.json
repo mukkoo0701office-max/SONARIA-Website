@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T10:04:39+00:00",
+ "generatedAt": "2026-12-12T10:30:23+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -44515,7 +44515,7 @@
    "composerId": "brahms",
    "title": {
     "ja": "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1",
-    "en": "Viola Sonata No. 1 in F minor, Op. 120 No. 1"
+    "en": "Viola Sonata in F minor, Op. 120 No. 1"
    },
    "catalog": [
     {
@@ -44566,7 +44566,7 @@
       "evidence": [
        "表紙の表記: Zwei Sonaten für Clarinette (oder Bratsche) und Pianoforte von Johannes Brahms, Op. 120, N. Simrock in Berlin",
        "総譜（#110277）とヴィオラ・パート（#110279）のページ下部: Copyright 1895 by N. Simrock, Berlin",
-       "総譜の独奏の段はクラリネット（in B）の表記。ピアノはヴィオラ版と同じ",
+       "総譜の独奏の段はクラリネット（in B）の表記（ピアノはヴィオラ版と同じ）。独奏はヴィオラ・パートを使う",
        "総譜は印刷が細く、コントラストが基準未満と出た。拡大して読めることを目視で確認（注意付きで登録）",
        "IMSLP ファイル番号: #110277, #110279",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
@@ -44576,38 +44576,38 @@
       {
        "id": "piano",
        "part": "piano",
-       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
-       "filename": "Brahms_Viola-Sonata-No1-No1-Op120-1_Piano-Piano-score-solo-line-printed-for-clarinet.pdf",
+       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-Op120-1_Piano-Piano-score.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-Op120-1_Piano-Piano-score.pdf",
+       "filename": "Brahms_Viola-Sonata-No1-Op120-1_Piano-Piano-score.pdf",
        "preview": {
         "file": "/scores/brahms-viola-sonata-1/piano-p1.jpg",
         "width": 600,
         "height": 875
        },
-       "sha256": "da57e2a7e72e96c8055b4239ca77053e522d1f9a52428e7b69fcceb24ac4330a",
+       "sha256": "ba337404ee5fdbd602dd75eaef78ba6428bb5b28435c800970859f64c8722997",
        "originalSha256": "533364eed85680118a38c2291c09cd7f4ec4aeda21d36a23be12fa21255a33ec",
        "pages": 30,
-       "bytes": 1723679,
+       "bytes": 1723618,
        "label": {
-        "ja": "ピアノ（総譜。独奏はクラリネット版の表記）",
-        "en": "Piano (score; solo line printed for clarinet)"
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
        }
       },
       {
        "id": "viola",
        "part": "viola",
-       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
-       "filename": "Brahms_Viola-Sonata-No1-No1-Op120-1_Viola.pdf",
+       "file": "/scores/brahms-viola-sonata-1/Brahms_Viola-Sonata-No1-Op120-1_Viola.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_Viola-Sonata-No1-Op120-1_Viola.pdf",
+       "filename": "Brahms_Viola-Sonata-No1-Op120-1_Viola.pdf",
        "preview": {
         "file": "/scores/brahms-viola-sonata-1/viola-p1.jpg",
         "width": 600,
         "height": 875
        },
-       "sha256": "9dfbe379bb016f53b830d3d5b20461a469827928b72937bf1580ae71b643cdee",
+       "sha256": "3bdaffd83897568acddb3de6af63bcbcb62aa53f7a6b6c98f7ec914f31ffcd36",
        "originalSha256": "ec47c3180d2ec26f15ec13aa6f3f64f0a5d2d70c4f4de548a025777510c4059b",
        "pages": 7,
-       "bytes": 536059
+       "bytes": 536027
       }
      ]
     }
@@ -44663,11 +44663,11 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "表紙の表記: Compositionen für Violoncell mit Begleitung des Pianoforte, Verlag und Eigenthum für alle Länder von N. Simrock in Berlin（出版社の目録の表紙）",
-       "IMSLP の 1 ファイル（33 ページ）を、総譜（1〜24 ページ、表紙を含む）とチェロ・パート（25〜33 ページ）に分けた。元ファイルの SHA-256 は記録ファイル",
+       "元ファイル 1 ページ目の表紙の表記: Compositionen für Violoncell mit Begleitung des Pianoforte, Verlag und Eigenthum für alle Länder von N. Simrock in Berlin（出版社の目録の表紙。登録したファイルからは除いた）",
+       "IMSLP の 1 ファイル（33 ページ）を、総譜（2〜24 ページ。1 ページ目の出版社の目録の表紙は除いた）とチェロ・パート（25〜33 ページ）に分けた。元ファイルの SHA-256 は記録ファイル",
        "出版年: 未確認（運営者が IMSLP の記載で確認する）",
-       "#84396: 傾いた 5 ページを補正した",
-       "#84396: 傾いた 5 ページを補正した",
+       "#84396（総譜）: 傾いた 5 ページを補正した",
+       "#84396（チェロ・パート）: 傾いた 5 ページを補正した",
        "補正は 2026-12-12 に tools/score-acquisition/clean_scan.py で実施。元ファイルの SHA-256 は docs/score-acquisition/excluded-20261212.md に記録",
        "IMSLP ファイル番号: #84396",
        "管理人が IMSLP からブラウザで取得（2026-12-12）"
@@ -44683,16 +44683,17 @@
        "preview": {
         "file": "/scores/brahms-cello-sonata-1/piano-p1.jpg",
         "width": 600,
-        "height": 788
+        "height": 799
        },
-       "sha256": "90fad66fffe23da3ea63b69f05bb407f13b3270e41cc4301ea8750cf5a84c65f",
-       "originalSha256": "0939c9ec1625bd8ff1dcb9fe93f17916b834e0d3c7e6503c698c29fb5c42473e",
-       "pages": 24,
-       "bytes": 2716595,
+       "sha256": "89a8b96d7ea58d4c6b951a0fd22e97655336386d445df21ca0ea30cd7c28b79f",
+       "originalSha256": "09acd554fa4f54eacbbfcb5b6806dcbc5cd46d8db07a9ac9e1c33e5015869f0a",
+       "pages": 23,
+       "bytes": 2467176,
        "label": {
         "ja": "ピアノ（総譜）",
         "en": "Piano (score)"
-       }
+       },
+       "rebuildToken": "2026-12-12"
       },
       {
        "id": "cello",
