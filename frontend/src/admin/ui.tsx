@@ -332,7 +332,7 @@ export function useScrollRestore(ready: boolean) {
 }
 
 /** 詳細画面の下に固定する操作のバー（その案件で次にやる操作だけを置く）。
- *  スマホは画面下のタブの上、PC はカードの下端に貼り付く */
+ *  画面の下端に貼り付く。ホーム画面から開いたときは、下のアドレスバーの上（--admin-bottom）に置く */
 export function ActionBar({ children, label }: { children: React.ReactNode; label: string }) {
   return (
     <div

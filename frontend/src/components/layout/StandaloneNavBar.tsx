@@ -38,9 +38,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 //   縮むときは、広いバーが下の中央へ向かって縮みながら消え、同じ位置から小さな丸が現れる（iOS の動きの曲線に近い cubic-bezier）
 // - iPad・横向きは中央に 600px まで。左右と下の safe-area を避ける。320px の画面でも住所は … で省略する
 // - Android は manifest が display: browser なので、ホーム画面から開いても Chrome の画面が付き、このバーは出ない
-// - 管理画面にも同じバーを出す（AdminShell から home を渡す。2026-12-12 運営者の指示）
-// 管理画面でも同じバーを使う（2026-12-12 運営者の指示「アドレスバーは本ホームページと同じようなのを下部に」）。
-// 管理画面のトップは /admin/dashboard/ なので、戻る先のトップは home で差し替えられるようにする
+// - 管理画面にも同じバーを出す（2026-12-12 運営者の指示「アドレスバーは本ホームページと同じようなのを下部に」）。
+//   管理画面のトップは /admin/dashboard/ なので、戻る先のトップは AdminShell から home で差し替える
 export default function StandaloneNavBar({
   copy,
   locale,

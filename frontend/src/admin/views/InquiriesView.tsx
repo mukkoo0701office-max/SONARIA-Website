@@ -515,7 +515,7 @@ export default function InquiriesView() {
         </LoadState>
       </div>
 
-      {/* 選択中の操作（画面下のタブの上に固定） */}
+      {/* 選択中の操作（画面の下端に固定。ホーム画面から開いたときは下のアドレスバーの上） */}
       {selecting && (
         <div className="sticky bottom-[var(--admin-bottom)] z-30 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-[calc(0.75rem+var(--admin-bottom))] lg:mx-0 lg:rounded-card lg:border">
           {f.box === "trash" ? (
