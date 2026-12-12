@@ -4,12 +4,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAdmin } from "../AdminContext";
 import { adminAuth, enterDemoSession, isAuthConnected, type LoginResult } from "../auth";
-import { adminRoutes, Badge, buttonPrimary, buttonSecondary, inputClass } from "../ui";
+import { Badge, buttonPrimary, buttonSecondary, inputClass } from "../ui";
+import { startRoute } from "../labEntry";
 
-// ログインの前に開こうとした管理画面のページ（通知メールのリンクなど）へ戻す。管理画面の中のパスだけを許す
+// ログインの前に開こうとした管理画面のページ（通知メールのリンクなど）へ戻す。管理画面の中のパスだけを許す。
+// 行き先が無いときは、管理画面か試作品かを選ぶ入口（/admin/start/）へ
 function nextPath(): string {
   const n = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("next");
-  return n && /^\/admin\/[a-z/-]*\/?(\?[A-Za-z0-9=&%_-]*)?$/.test(n) && !n.startsWith("//") ? n : adminRoutes.dashboard;
+  return n && /^\/admin\/[a-z/-]*\/?(\?[A-Za-z0-9=&%_-]*)?$/.test(n) && !n.startsWith("//") ? n : startRoute;
 }
 
 export default function LoginView() {
