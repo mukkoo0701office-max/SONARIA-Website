@@ -31,6 +31,15 @@ export function parseSponsoredAd(v: unknown, storageOrigin: string | null): Spon
   return { id: o.id, title: o.title.trim(), body, link: o.link, host, image };
 }
 
+const previewAd: SponsoredAd = {
+  id: "00000000-0000-4000-8000-000000000000",
+  title: "（プレビュー）弦楽器の工房の広告",
+  body: "プレビュー用の仮の広告です。本番では、顧問の契約者が登録した広告だけが出ます。",
+  link: "https://example.com/",
+  host: "example.com",
+  image: null,
+};
+
 function functionsBase(): { url: string; key: string; origin: string } | null {
   const api = supabaseRest();
   if (!api) return null;
@@ -40,7 +49,9 @@ function functionsBase(): { url: string; key: string; origin: string } | null {
 
 export async function fetchSponsoredAd(category: string, signal?: AbortSignal): Promise<SponsoredAd | null> {
   const f = functionsBase();
-  if (!f || !/^[a-z0-9-]{1,40}$/.test(category)) return null;
+  // プレビュー用のビルド（公開しない）だけで、枠の見た目を撮るための仮の広告を出す。本番のビルドでは使わない
+  if (!f) return process.env.NEXT_PUBLIC_PREVIEW === "1" ? previewAd : null;
+  if (!/^[a-z0-9-]{1,40}$/.test(category)) return null;
   try {
     const res = await fetch(f.url, {
       method: "POST",

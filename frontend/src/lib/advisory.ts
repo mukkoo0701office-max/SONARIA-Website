@@ -34,9 +34,21 @@ export function parseOffer(v: unknown): Offer | null {
   return { accepting, plans: plans.length === 3 ? plans : [], minMonths: int(o.minMonths, 0, 12) ?? 0, portalUrl };
 }
 
+// プレビュー用のビルド（NEXT_PUBLIC_PREVIEW=1。公開しない）だけで使う仮の料金。画面の写真を撮るためのもので、本番のビルドでは使わない
+const previewOffer: Offer = {
+  accepting: true,
+  minMonths: 3,
+  portalUrl: null,
+  plans: [
+    { plan: "monthly", months: 1, amount: 22000, perMonth: 22000, saving: 0 },
+    { plan: "semiannual", months: 6, amount: 118800, perMonth: 19800, saving: 13200 },
+    { plan: "annual", months: 12, amount: 211200, perMonth: 17600, saving: 52800 },
+  ],
+};
+
 export async function fetchOffer(signal?: AbortSignal): Promise<Offer | null> {
   const api = supabaseRest();
-  if (!api) return null;
+  if (!api) return process.env.NEXT_PUBLIC_PREVIEW === "1" ? previewOffer : null;
   try {
     const res = await fetch(`${api.url}/rpc/advisory_offer`, { method: "POST", headers: { apikey: api.key, "Content-Type": "application/json" }, body: "{}", cache: "no-store", signal });
     if (!res.ok) return null;
