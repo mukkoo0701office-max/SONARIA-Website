@@ -565,7 +565,7 @@ export const it: Dictionary = {
           paragraphs: [
             "Le pagine delle opere della biblioteca di spartiti presentano video di esecuzioni pubblicati su YouTube. STRAURA utilizza i Servizi API di YouTube per scegliere questi video. I contenuti mostrati tramite i Servizi API di YouTube sono soggetti ai Termini di servizio di YouTube e alle Norme sulla privacy di Google.",
             "Quando apri la pagina di un’opera, viene caricata solo la miniatura del video dal server di immagini di YouTube (i.ytimg.com). In quel momento l’indirizzo IP del tuo dispositivo e le informazioni sul browser vengono inviati a Google LLC. Il video vero e proprio viene caricato solo quando premi riproduci, tramite l’incorporamento con privacy avanzata (youtube-nocookie.com). Quando lo riproduci, YouTube può registrare informazioni sulla visione tramite cookie e tecnologie simili.",
-            "Dai Servizi API di YouTube, STRAURA conserva solo l’ID, il titolo e il nome del canale del video. Non inviamo alcuna informazione su di te ai Servizi API di YouTube. Le informazioni conservate vengono aggiornate o cancellate entro 30 giorni.",
+            "Dai Servizi API di YouTube, STRAURA conserva, per ogni opera, l’ID, il titolo e il nome del canale del video scelto e di massimo 2 video di riserva, un punteggio di selezione calcolato da visualizzazioni e «Mi piace», indicatori di provenienza (ad esempio se si tratta di audio ufficiale) e la data del controllo. Il numero di visualizzazioni e di «Mi piace» non viene conservato. Non inviamo alcuna informazione su di te ai Servizi API di YouTube. Le informazioni conservate vengono aggiornate o cancellate entro 30 giorni.",
           ],
           links: [
             { label: "Termini di servizio di YouTube", href: "https://www.youtube.com/t/terms" },
@@ -639,8 +639,13 @@ export const it: Dictionary = {
             "Esamineremo la richiesta e interromperemo la pubblicazione delle edizioni i cui diritti riteniamo dubbi. Ti comunicheremo l'esito.",
           ],
         },
+        {
+          heading: "4. Video delle esecuzioni (YouTube)",
+          paragraphs: ["La funzione dei video delle esecuzioni nelle pagine delle opere utilizza i Servizi API di YouTube, e la visione di contenuti YouTube è soggetta ai Termini di servizio di YouTube."],
+          links: [{ label: "Termini di servizio di YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Redatto l'8 dicembre 2026. In caso di differenze prevale la versione giapponese.",
+      footnote: "Redatto l'8 dicembre 2026. In caso di differenze prevale la versione giapponese. Modificato il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube)).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

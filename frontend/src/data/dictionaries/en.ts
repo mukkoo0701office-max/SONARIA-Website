@@ -567,7 +567,7 @@ export const en: Dictionary = {
           paragraphs: [
             "Work pages in the score library feature performance videos published on YouTube. STRAURA uses YouTube API Services to select these videos. Content shown through YouTube API Services is subject to the YouTube Terms of Service and the Google Privacy Policy.",
             "When you open a work page, only the video’s thumbnail image is loaded from YouTube’s image server (i.ytimg.com). This sends your device’s IP address and browser information to Google LLC. The video itself loads only when you press play, using the privacy-enhanced embed (youtube-nocookie.com). Once you play it, YouTube may record viewing information using cookies and similar technologies.",
-            "From YouTube API Services, STRAURA stores only the video ID, title and channel name. We do not send any information about you to YouTube API Services. Stored information is refreshed or deleted within 30 days.",
+            "From YouTube API Services, STRAURA stores, for each work, the video ID, title and channel name of the chosen video and of up to 2 backup videos; a selection score calculated from view and like counts; source flags (for example, whether it is official audio); and the date it was checked. The view and like counts themselves are not stored. We do not send any information about you to YouTube API Services. Stored information is refreshed or deleted within 30 days.",
           ],
           links: [
             { label: "YouTube Terms of Service", href: "https://www.youtube.com/t/terms" },
@@ -641,8 +641,13 @@ export const en: Dictionary = {
             "We will review the request and stop publishing any edition whose rights we find to be in question. We will tell you the result of our review.",
           ],
         },
+        {
+          heading: "4. Performance videos (YouTube)",
+          paragraphs: ["The performance-video feature on work pages uses YouTube API Services, and watching YouTube content is subject to the YouTube Terms of Service."],
+          links: [{ label: "YouTube Terms of Service", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Established: 8 December 2026. If translations differ, the Japanese version prevails.",
+      footnote: "Established: 8 December 2026. If translations differ, the Japanese version prevails. Revised: 12 December 2026 (performance videos (YouTube) added).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

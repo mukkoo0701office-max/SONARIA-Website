@@ -542,7 +542,7 @@ const ja = {
   },
   videos: {
     title: "演奏動画（YouTube）",
-    lead: "作品ページに出す演奏動画です。毎日の定期処理が、YouTube の検索結果から点数の高い動画を 1 本と予備 2 本を選びます（1 日最大 90 作品、25 日ごとに選び直し）。ここで、別の動画に固定する・いまの動画を止めて予備に進める・作品ごとに動画を出さない、を操作できます。",
+    lead: "作品ページに出す演奏動画です。毎日の定期処理が、YouTube の検索結果から点数の高い動画を 1 本と予備 2 本を選びます（1 日の検索回数に上限があり、25 日ごとに選び直し）。ここで、別の動画に固定する・いまの動画を止めて予備に進める・作品ごとに動画を出さない、を操作できます。",
     today: "今日の YouTube の使用量",
     searches: "検索",
     units: "単位",
@@ -1446,7 +1446,7 @@ const en: AdminCopy = {
   },
   videos: {
     title: "Performance videos (YouTube)",
-    lead: "Performance videos shown on work pages. A daily job picks the top-scoring video plus 2 backups from YouTube search results (up to 90 works a day, re-checked every 25 days). Here you can pin a different video, block the current one and move to the next backup, or turn videos off for a work.",
+    lead: "Performance videos shown on work pages. A daily job picks the top-scoring video plus 2 backups from YouTube search results (with a daily search limit, re-checked every 25 days). Here you can pin a different video, block the current one and move to the next backup, or turn videos off for a work.",
     today: "YouTube usage today",
     searches: "Searches",
     units: "Units",

@@ -82,7 +82,7 @@ type WorkVideoJson = {
     pinned_video_id: string | null; pinned_title: string | null; pinned_checked_at: string | null; blocked: boolean; blocked_video_ids: string[] | null;
     shown: { video_id: string; title: string | null; channel_title: string | null } | null;
   }[];
-  today: { day: string; search_calls: number; units: number; works_checked: number; quota_exceeded: boolean; last_error: string | null; updated_at: string } | null;
+  today: { day: string; search_calls: number; search_limit: number | null; units: number; works_checked: number; quota_exceeded: boolean; last_error: string | null; updated_at: string } | null;
 };
 const toWorkVideo = (r: WorkVideoJson["rows"][number]): WorkVideoAdminRow => ({
   workId: r.work_id,
@@ -413,7 +413,7 @@ export function createSupabaseRepository(): AdminRepository {
       const t = r.today;
       return {
         rows: r.rows.map(toWorkVideo),
-        today: t ? { day: t.day, searchCalls: t.search_calls, units: t.units, worksChecked: t.works_checked, quotaExceeded: t.quota_exceeded, lastError: t.last_error ?? undefined, updatedAt: t.updated_at } : null,
+        today: t ? { day: t.day, searchCalls: t.search_calls, searchLimit: t.search_limit ?? undefined, units: t.units, worksChecked: t.works_checked, quotaExceeded: t.quota_exceeded, lastError: t.last_error ?? undefined, updatedAt: t.updated_at } : null,
       };
     },
     async setWorkVideo(workId, action, videoId) {

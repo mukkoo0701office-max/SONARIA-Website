@@ -118,7 +118,7 @@ export default function WorkVideosView() {
           {today ? (
             <>
               <div className="grid grid-cols-3 gap-3">
-                <StatTile label={t.searches} value={`${n(today.searchCalls)} / 90`} />
+                <StatTile label={t.searches} value={today.searchLimit != null ? `${n(today.searchCalls)} / ${n(today.searchLimit)}` : n(today.searchCalls)} />
                 <StatTile label={t.units} value={`${n(today.units)} / 10,000`} tone={today.quotaExceeded ? "danger" : "neutral"} />
                 <StatTile label={t.checked} value={n(today.worksChecked)} />
               </div>

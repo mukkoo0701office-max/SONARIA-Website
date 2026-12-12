@@ -7,6 +7,11 @@ import {
   exclusionReason,
   hasBadWord,
   hasCatalog,
+  catalogStatus,
+  compareWork,
+  numbersIn,
+  parseCatalog,
+  titleTokens,
   normalize,
   isTopicChannel,
   likeTerm,
@@ -147,6 +152,74 @@ test("並べ替え: 公式の音源が上・カバーと短い切り抜きと無
   // 上位 3 本で切る
   const many = ["V1", "V2", "V3", "V4"].map((v, i) => cand({ videoId: `${v}000000000`, views: 1000 * (i + 1) }));
   assert.deepEqual(rankCandidates(beethoven, many).map((r) => r.videoId), ["V4000000000", "V3000000000", "V2000000000"]);
+});
+
+test("作品番号の枝番・別の番号: Op.18-1 に Op.18 No.4 と Op.131 を選ばない（検品の再現）", () => {
+  const list = [
+    cand({ videoId: "OP18NO10000", title: "Beethoven: String Quartet Op. 18 No. 1 in F major", views: 50_000, likes: 800 }),
+    cand({ videoId: "OP18NO40000", title: "Beethoven: String Quartet Op. 18 No. 4 in C minor", views: 2_000_000, likes: 40_000 }),
+    cand({ videoId: "OP131000000", title: "Beethoven: String Quartet No. 14 in C-sharp minor, Op. 131", views: 3_000_000, likes: 60_000 }),
+  ];
+  const ranked = rankCandidates(beethoven, list);
+  assert.equal(ranked[0].videoId, "OP18NO10000");
+  assert.deepEqual(ranked.map((r) => r.videoId), ["OP18NO10000"], "別の作品は予備にも入らない");
+  // 照合の内訳
+  assert.equal(catalogStatus(normalize("Op. 18 No. 1"), beethoven), "match");
+  assert.equal(catalogStatus(normalize("Opus 18/1"), beethoven), "match");
+  assert.equal(catalogStatus(normalize("Op.18 Nr.1"), beethoven), "match");
+  assert.equal(catalogStatus(normalize("Op. 18, n. 1"), beethoven), "match");
+  assert.equal(catalogStatus(normalize("弦楽四重奏曲第1番 Op.18-1"), beethoven), "match");
+  assert.equal(catalogStatus(normalize("Op. 18 No. 4"), beethoven), "mismatch");
+  assert.equal(catalogStatus(normalize("Op. 131"), beethoven), "mismatch");
+  assert.equal(catalogStatus(normalize("Beethoven Op. 18"), beethoven), "mismatch", "枝番が無いと 6 曲のどれか分からないので外す");
+  assert.equal(catalogStatus(normalize("Beethoven String Quartet"), beethoven), "none");
+  assert.equal(compareWork("Beethoven String Quartet No. 4 in C minor", beethoven).conflict, true);
+});
+
+test("作品そのものの番号: 交響曲第5番の作品に第7番の動画を選ばない", () => {
+  const fifth = {
+    id: "beethoven-symphony-5",
+    composer: { en: "Ludwig van Beethoven", short: "Beethoven", shortJa: "ベートーヴェン" },
+    title: { en: "Symphony No. 5 in C minor", ja: "交響曲第5番 ハ短調" },
+    catalog: [{ type: "op", value: "67" }],
+  };
+  assert.deepEqual(numbersIn(normalize("ベートーヴェン 交響曲第7番")), [7]);
+  assert.equal(compareWork("ベートーヴェン 交響曲第7番 イ長調", fifth).conflict, true);
+  assert.equal(compareWork("ベートーヴェン 交響曲第5番「運命」", fifth).match, true);
+  assert.equal(compareWork("Beethoven Symphony No. 7 in A major, Op. 92", fifth).conflict, true);
+  const ranked = rankCandidates(fifth, [
+    cand({ videoId: "SEVENTH0000", title: "ベートーヴェン 交響曲第7番 イ長調 Op.92", views: 5_000_000, likes: 80_000 }),
+    cand({ videoId: "FIFTH000000", title: "ベートーヴェン 交響曲第5番 ハ短調 Op.67", views: 100_000, likes: 2_000 }),
+  ]);
+  assert.deepEqual(ranked.map((r) => r.videoId), ["FIFTH000000"]);
+  // 枝番のある作品は、作品そのものの番号（第7番）が出ていれば一致（Op.59-1 = 弦楽四重奏曲第7番）
+  const razumovsky = { ...beethoven, id: "b-59-1", title: { en: "String Quartet No. 7 in F major" }, catalog: [{ type: "op", value: "59-1" }] };
+  assert.equal(catalogStatus(normalize("String Quartet No. 7, Op. 59"), razumovsky), "match");
+  assert.equal(compareWork("String Quartet Op. 59 No. 1", razumovsky).match, true);
+  assert.equal(compareWork("String Quartet No. 8, Op. 59 No. 2", razumovsky).conflict, true);
+});
+
+test("番号の範囲・複数の番号: 範囲の中なら一致、外なら別の作品", () => {
+  const suites = { id: "bach-cello-suites", composer: { en: "Johann Sebastian Bach", short: "Bach" }, title: { en: "Six Cello Suites" }, catalog: [{ type: "bwv", value: "1007–1012" }] };
+  assert.deepEqual(parseCatalog(suites.catalog), [{ type: "bwv", lo: 1007, hi: 1012, sub: null, group: null }]);
+  assert.equal(compareWork("Bach: Cello Suite No. 1 in G major, BWV 1007", suites).match, true);
+  assert.equal(compareWork("Bach: Cello Suite No. 6 in D major, BWV 1012", suites).match, true);
+  assert.equal(compareWork("Bach: Concerto for Two Violins, BWV 1043", suites).conflict, true);
+  const ranked = rankCandidates(suites, [
+    cand({ videoId: "BWV10430000", title: "Bach: Concerto for Two Violins BWV 1043", views: 9_000_000, likes: 100_000 }),
+    cand({ videoId: "BWV10070000", title: "Bach: Cello Suite No. 1 BWV 1007", views: 200_000, likes: 3_000 }),
+  ]);
+  assert.deepEqual(ranked.map((r) => r.videoId), ["BWV10070000"]);
+  const pair = { ...beethoven, id: "x", title: { en: "Romances" }, catalog: [{ type: "op", value: "40, 50" }] };
+  assert.equal(catalogStatus(normalize("Romance Op. 50"), pair), "match");
+  assert.equal(catalogStatus(normalize("Romance Op. 40"), pair), "match");
+  assert.equal(catalogStatus(normalize("Romance Op. 61"), pair), "mismatch");
+  // Hob. は群と番号の組で
+  const hob = { ...beethoven, id: "h", title: { en: "String Quartet" }, catalog: [{ type: "hob", value: "III:37" }] };
+  assert.equal(catalogStatus(normalize("Haydn Hob. III:37"), hob), "match");
+  assert.equal(catalogStatus(normalize("Haydn Hob. III:38"), hob), "mismatch");
+  // 番号の数字を語として残す
+  assert.deepEqual(titleTokens("String Quartet No. 12 in F major"), ["string", "quartet", "12"]);
 });
 
 test("候補が無い・全部除外なら空", () => {

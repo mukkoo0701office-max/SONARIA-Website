@@ -565,7 +565,7 @@ export const de: Dictionary = {
           paragraphs: [
             "Auf den Werkseiten der Notenbibliothek stellen wir auf YouTube veröffentlichte Aufführungsvideos vor. STRAURA nutzt die YouTube API Services, um diese Videos auszuwählen. Für Inhalte, die über die YouTube API Services angezeigt werden, gelten die Nutzungsbedingungen von YouTube und die Datenschutzerklärung von Google.",
             "Beim Öffnen einer Werkseite wird nur das Vorschaubild des Videos vom Bildserver von YouTube (i.ytimg.com) geladen. Dabei werden die IP-Adresse Ihres Geräts und Browserinformationen an die Google LLC übermittelt. Das Video selbst wird erst geladen, wenn Sie auf Abspielen drücken, und zwar über die datenschutzfreundliche Einbettung (youtube-nocookie.com). Sobald Sie es abspielen, kann YouTube mithilfe von Cookies und ähnlichen Technologien Informationen zur Wiedergabe erfassen.",
-            "Aus den YouTube API Services speichert STRAURA nur die Video-ID, den Titel und den Kanalnamen. Wir übermitteln keine Informationen über Sie an die YouTube API Services. Gespeicherte Informationen werden innerhalb von 30 Tagen aktualisiert oder gelöscht.",
+            "Aus den YouTube API Services speichert STRAURA für jedes Werk die Video-ID, den Titel und den Kanalnamen des ausgewählten Videos und von bis zu 2 Ersatzvideos, eine aus Aufrufen und „Mag ich“-Angaben berechnete Auswahlpunktzahl, Herkunftsmerkmale (etwa ob es sich um offizielles Audio handelt) sowie das Datum der Prüfung. Die Zahl der Aufrufe und „Mag ich“-Angaben selbst wird nicht gespeichert. Wir übermitteln keine Informationen über Sie an die YouTube API Services. Gespeicherte Informationen werden innerhalb von 30 Tagen aktualisiert oder gelöscht.",
           ],
           links: [
             { label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" },
@@ -639,8 +639,13 @@ export const de: Dictionary = {
             "Wir prüfen die Anfrage und nehmen Ausgaben, deren Rechte wir als fraglich ansehen, aus dem Angebot. Über das Ergebnis informieren wir Sie.",
           ],
         },
+        {
+          heading: "4. Aufführungsvideos (YouTube)",
+          paragraphs: ["Die Funktion für Aufführungsvideos auf den Werkseiten nutzt die YouTube API Services; für das Ansehen von Inhalten auf YouTube gelten die Nutzungsbedingungen von YouTube."],
+          links: [{ label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung.",
+      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung. Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) ergänzt).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

@@ -35,6 +35,7 @@ create index work_videos_checked_idx on public.work_videos (checked_at nulls fir
 create table public.work_video_runs (
   day date primary key,
   search_calls integer not null default 0 check (search_calls >= 0),
+  search_limit integer check (search_limit is null or search_limit between 0 and 95),  -- その日の検索回数の上限（関数の設定 WORK_VIDEOS_DAILY_SEARCHES。管理画面に出す）
   units integer not null default 0 check (units >= 0),  -- 使った単位の合計（search 100・videos 1・channels 1）
   works_checked integer not null default 0,
   quota_exceeded boolean not null default false,  -- YouTube が上限超過を返した（その日はもう呼ばない）
@@ -89,9 +90,13 @@ as $$
 declare
   v_ok boolean;
 begin
-  update public.work_video_runs r set search_calls = r.search_calls + 1, units = r.units + 100, updated_at = now()
+  update public.work_video_runs r set search_calls = r.search_calls + 1, units = r.units + 100, search_limit = least(greatest(p_max, 0), 95), updated_at = now()
   where r.day = private.work_video_day() and not r.quota_exceeded and r.search_calls < least(greatest(p_max, 0), 95)
   returning true into v_ok;
+  if v_ok is null then
+    -- 上限に達したときも、上限の値は記録する（管理画面の表示用）
+    update public.work_video_runs r set search_limit = least(greatest(p_max, 0), 95) where r.day = private.work_video_day();
+  end if;
   return coalesce(v_ok, false);
 end;
 $$;
@@ -223,7 +228,7 @@ begin
       'pinned_video_id', w.admin_pinned_video_id, 'pinned_title', w.pinned_title, 'pinned_checked_at', w.pinned_checked_at,
       'blocked', w.admin_blocked, 'blocked_video_ids', to_jsonb(w.blocked_video_ids), 'shown', public.work_video(w.work_id)) order by w.work_id)
       from public.work_videos w), '[]'::jsonb),
-    'today', (select jsonb_build_object('day', r.day, 'search_calls', r.search_calls, 'units', r.units, 'works_checked', r.works_checked,
+    'today', (select jsonb_build_object('day', r.day, 'search_calls', r.search_calls, 'search_limit', r.search_limit, 'units', r.units, 'works_checked', r.works_checked,
         'quota_exceeded', r.quota_exceeded, 'last_error', r.last_error, 'updated_at', r.updated_at)
       from public.work_video_runs r where r.day = private.work_video_day())
   );

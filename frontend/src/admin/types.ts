@@ -462,5 +462,5 @@ export type WorkVideoAdminRow = {
   blockedVideoIds: string[];
   shown?: { videoId: string; title?: string; channelTitle?: string }; // いま作品ページに出ている動画（無ければ undefined）
 };
-export type WorkVideoRunToday = { day: string; searchCalls: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
+export type WorkVideoRunToday = { day: string; searchCalls: number; searchLimit?: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
 export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "enable";

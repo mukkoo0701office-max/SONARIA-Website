@@ -565,7 +565,7 @@ export const fr: Dictionary = {
           paragraphs: [
             "Les pages d’œuvres de la bibliothèque de partitions présentent des vidéos d’interprétation publiées sur YouTube. STRAURA utilise les services d’API YouTube pour sélectionner ces vidéos. Le contenu affiché au moyen des services d’API YouTube est soumis aux Conditions d’utilisation de YouTube et aux Règles de confidentialité de Google.",
             "Lorsque vous ouvrez une page d’œuvre, seule la miniature de la vidéo est chargée depuis le serveur d’images de YouTube (i.ytimg.com). L’adresse IP de votre appareil et des informations sur votre navigateur sont alors transmises à Google LLC. La vidéo elle-même n’est chargée que lorsque vous appuyez sur lecture, au moyen de l’intégration à confidentialité renforcée (youtube-nocookie.com). Dès que vous la lisez, YouTube peut enregistrer des informations de visionnage à l’aide de cookies et de technologies similaires.",
-            "Des services d’API YouTube, STRAURA ne conserve que l’identifiant, le titre et le nom de la chaîne de la vidéo. Nous ne transmettons aucune information vous concernant aux services d’API YouTube. Les informations conservées sont mises à jour ou supprimées dans un délai de 30 jours.",
+            "Des services d’API YouTube, STRAURA conserve, pour chaque œuvre, l’identifiant, le titre et le nom de la chaîne de la vidéo choisie et de 2 vidéos de remplacement au maximum, un score de sélection calculé à partir du nombre de vues et de « J’aime », des indicateurs de provenance (par exemple s’il s’agit d’un enregistrement officiel) et la date de vérification. Le nombre de vues et de « J’aime » lui-même n’est pas conservé. Nous ne transmettons aucune information vous concernant aux services d’API YouTube. Les informations conservées sont mises à jour ou supprimées dans un délai de 30 jours.",
           ],
           links: [
             { label: "Conditions d’utilisation de YouTube", href: "https://www.youtube.com/t/terms" },
@@ -639,8 +639,13 @@ export const fr: Dictionary = {
             "Nous examinerons la demande et cesserons de publier toute édition dont les droits nous paraissent contestables. Nous vous informerons du résultat.",
           ],
         },
+        {
+          heading: "4. Vidéos d’interprétation (YouTube)",
+          paragraphs: ["La fonction de vidéos d’interprétation des pages d’œuvres utilise les services d’API YouTube, et le visionnage de contenus YouTube est soumis aux Conditions d’utilisation de YouTube."],
+          links: [{ label: "Conditions d’utilisation de YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Établi le 8 décembre 2026. En cas de divergence, la version japonaise prévaut.",
+      footnote: "Établi le 8 décembre 2026. En cas de divergence, la version japonaise prévaut. Modifié le 12 décembre 2026 (ajout des vidéos d’interprétation (YouTube)).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する

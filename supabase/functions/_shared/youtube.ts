@@ -10,7 +10,8 @@
 //   不一致 題名に作曲家が無い -3（説明文にだけある -1）、題名に作品（作品番号・曲名）が無い -3、90 秒未満 -8、3 時間超 -2、
 //          カバー・弾いてみた・解説・カラオケ・ゲーム・MIDI などの語 -10（人気と評価の項の最大より大きく、事実上は選ばれない）
 //   下限 2 点に届かない動画は予備にも入れない
-// 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画
+// 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画・
+//       別の作品と分かる動画（同じ種類の別の作品番号、枝番や「No. N／第N番」の食い違い。catalogStatus・compareWork）
 
 /** 作品の検索に使う項目（サイトが /data/work-videos.json に書き出す。frontend/src/app/data/work-videos.json/route.ts） */
 export type WorkQuery = {
@@ -72,19 +73,103 @@ export function catalogText(c: { type: string; value: string }): string {
   return prefix ? `${prefix} ${value}` : value;
 }
 
-/** 題名に作品番号が入っているか（normalize した題名で照合。「Op.18」が「Op.180」に、「K.525」が「Book 525」に当たらないよう、前後を確かめる） */
-export function hasCatalog(titleNorm: string, catalog: WorkQuery["catalog"]): boolean {
+// 作品番号の照合（検品の指摘 2026-12-12: Op.18-1 の作品に Op.18 No.4 や Op.131 の動画を選ばない）
+// 方針: 同じ種類の作品番号が題名にあって、作品の番号と違えば「別の作品」として候補から外す（迷うときは外す側に倒す）
+//   - 番号の範囲（BWV 1007–1012）・複数の番号（Op. 32, 73）は、範囲・一覧の中のどれかなら一致
+//   - 枝番（Op.18-1 の 1）がある作品は、題名に枝番（No. 1・Nr. 1・n. 1・第1番・1番・「Op. 18/1」）か、
+//     作品そのものの番号（「弦楽四重奏曲第7番」の 7）が出ていなければ一致としない（Op.18 だけでは 6 曲のどれか分からないため）
+//   - Hob. は群（III など）と番号の組で照合する
+type CatalogItem = { type: string; lo: number; hi: number; sub: number | null; group: string | null };
+const NUM_AFTER = "\\s*0*(\\d+)([a-z])?(?![\\p{L}\\p{N}])";
+
+/** 作品番号を照合用に分ける（"18-1" → 18 の枝番 1、"1007–1012" → 範囲、"32, 73" → 2 件、"III:37" → 群 iii の 37） */
+export function parseCatalog(catalog: WorkQuery["catalog"]): CatalogItem[] {
+  const out: CatalogItem[] = [];
   for (const c of catalog) {
-    const prefixes = MATCH_PREFIX[c.type];
-    if (!prefixes) continue;
-    const num = /\d+/.exec(c.value)?.[0];
-    if (!num) continue;
-    for (const p of prefixes) {
-      const re = new RegExp(`(^|[^a-z0-9])${p}\\s*0*${num}(?!\\d)`);
-      if (re.test(titleNorm)) return true;
+    if (!MATCH_PREFIX[c.type]) continue;
+    for (const part of c.value.split(/[,，]/).map((x) => x.trim()).filter(Boolean)) {
+      const hob = /^([ivx]+[a-z]?)\s*:\s*(\d+)/i.exec(part);
+      if (hob) {
+        out.push({ type: c.type, lo: Number(hob[2]), hi: Number(hob[2]), sub: null, group: hob[1].toLowerCase() });
+        continue;
+      }
+      const range = /^(\d+)[a-z]?\s*[–—~〜]\s*(\d+)/i.exec(part);
+      if (range) {
+        out.push({ type: c.type, lo: Number(range[1]), hi: Number(range[2]), sub: null, group: null });
+        continue;
+      }
+      const sub = /^(\d+)[a-z]?-(\d+)$/i.exec(part);
+      if (sub) {
+        out.push({ type: c.type, lo: Number(sub[1]), hi: Number(sub[1]), sub: Number(sub[2]), group: null });
+        continue;
+      }
+      const one = /^(\d+)/.exec(part);
+      if (one) out.push({ type: c.type, lo: Number(one[1]), hi: Number(one[1]), sub: null, group: null });
     }
   }
-  return false;
+  return out;
+}
+
+/** 題名にある「No. N」「Nr. N」「n. N」「第N番」「N番」の N */
+export function numbersIn(titleNorm: string): number[] {
+  const out: number[] = [];
+  for (const m of titleNorm.matchAll(/(?:^|[^\p{L}\p{N}])(?:nos?|n\s*o|nr|n|number|num)\s*0*(\d+)(?!\d)/gu)) out.push(Number(m[1]));
+  for (const m of titleNorm.matchAll(/(\d+)\s*番/gu)) out.push(Number(m[1]));
+  return [...new Set(out)];
+}
+
+/** 作品そのものの番号（曲名の No. N・第N番）。照合の手がかりになる数字 */
+export function workNumbers(w: WorkQuery): number[] {
+  return [...new Set([w.title.en, w.title.ja, w.title.original].flatMap((t) => (t ? numbersIn(normalize(t)) : [])))];
+}
+
+export type CatalogStatus = "match" | "mismatch" | "none";
+
+/**
+ * 題名の作品番号の照合（normalize した題名で）。
+ * match: 作品番号（と必要なら枝番）が一致 / mismatch: 同じ種類の別の番号がある・枝番が無い・違う / none: 作品番号が題名に無い
+ */
+export function catalogStatus(titleNorm: string, w: WorkQuery): CatalogStatus {
+  const items = parseCatalog(w.catalog);
+  if (items.length === 0) return "none";
+  const shown = numbersIn(titleNorm);
+  const own = workNumbers(w);
+  let matched = false;
+  let foreign = false;
+  for (const type of new Set(items.map((i) => i.type))) {
+    const mine = items.filter((i) => i.type === type);
+    for (const p of MATCH_PREFIX[type]) {
+      const re = type === "hob"
+        ? new RegExp(`(?:^|[^\\p{L}\\p{N}])${p}\\s*([ivx]+[a-z]?)\\s*0*(\\d+)(?!\\d)`, "gu")
+        : new RegExp(`(?:^|[^\\p{L}\\p{N}])${p}${NUM_AFTER}(?:\\s+(?:no|nr|n)?\\s*0*(\\d+)(?![\\p{L}\\p{N}]))?`, "gu");
+      for (const m of titleNorm.matchAll(re)) {
+        const num = Number(m[2] && type === "hob" ? m[2] : m[1]);
+        const group = type === "hob" ? m[1] : null;
+        const hit = mine.find((i) => (type === "hob" ? i.group === group && i.lo === num : num >= i.lo && num <= i.hi));
+        if (!hit) {
+          foreign = true;
+          continue;
+        }
+        if (hit.sub == null) {
+          matched = true;
+          continue;
+        }
+        // 枝番: 「Op. 18/1」のように番号の直後にある・No. 1 などで出ている・作品そのものの番号が出ている
+        const adjacent = type !== "hob" && m[3] != null ? Number(m[3]) : null;
+        if (adjacent === hit.sub || shown.includes(hit.sub) || shown.some((n) => own.includes(n))) matched = true;
+        else foreign = true;
+      }
+    }
+  }
+  if (foreign) return "mismatch";
+  return matched ? "match" : "none";
+}
+
+/** 題名に作品番号が出ているか（検索語に作品番号を重ねるかの判定。枝番は見ない） */
+export function hasCatalog(titleNorm: string, catalog: WorkQuery["catalog"]): boolean {
+  return parseCatalog(catalog).some((i) =>
+    MATCH_PREFIX[i.type].some((p) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${p}\\s*0*${i.lo}(?!\\d)`, "u").test(titleNorm)),
+  );
 }
 
 // ── 曲名・作曲家の照合 ─────────────────────────────────────
@@ -94,27 +179,43 @@ const STOP = new Set([
   "b", "c", "d", "e", "f", "g", "h", "bwv", "k", "kv", "rv", "hob", "woo", "de", "la", "le", "et", "pour", "und", "fur",
 ]);
 
-/** 曲名の手がかりになる語（3 文字以上・数字は除く） */
+/** 曲名の手がかりになる語（3 文字以上の語と、番号の数字。番号は作品を見分けるのに要るので残す） */
 export function titleTokens(title: string): string[] {
-  return [...new Set(normalize(title).split(" ").filter((w) => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)))];
+  return [...new Set(normalize(title).split(" ").filter((w) => (/^\d+$/.test(w) ? true : w.length >= 3 && !STOP.has(w))))];
 }
 
-/** 題名に作品が入っているか: 作品番号、英語・原語の曲名の語の 6 割以上、日本語の曲名（空白を外して）のどれか */
-export function matchesWork(videoTitle: string, w: WorkQuery): boolean {
+export type WorkMatch = { match: boolean; conflict: boolean };
+
+/**
+ * 題名と作品の照合。
+ * conflict（別の作品）: 同じ種類の別の作品番号・枝番の食い違い、または題名の番号（No. N・第N番）が作品の番号・枝番のどれとも違う
+ * match: 作品番号が一致、または曲名（英語・原語の語の 6 割以上、日本語の曲名）が一致
+ */
+export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
   const n = normalize(videoTitle);
   const c = n.replace(/\s+/g, "");
-  if (hasCatalog(n, w.catalog)) return true;
+  const cat = catalogStatus(n, w);
+  const acceptable = new Set([...workNumbers(w), ...parseCatalog(w.catalog).flatMap((i) => (i.sub == null ? [] : [i.sub]))]);
+  const shown = numbersIn(n);
+  const numberConflict = acceptable.size > 0 && shown.length > 0 && !shown.some((x) => acceptable.has(x));
+  if (cat === "mismatch" || numberConflict) return { match: false, conflict: true };
+  if (cat === "match") return { match: true, conflict: false };
   const words = new Set(n.split(" "));
   for (const t of [w.title.en, w.title.original]) {
     if (!t) continue;
     const tokens = titleTokens(t);
     if (tokens.length === 0) continue;
     const hit = tokens.filter((x) => words.has(x)).length;
-    if (hit / tokens.length >= 0.6) return true;
+    if (hit / tokens.length >= 0.6) return { match: true, conflict: false };
   }
   // 日本語の曲名は「調」より前の部分で照合する（「ヴァイオリン協奏曲第1番 イ短調」→「ヴァイオリン協奏曲第1番」）
   const ja = w.title.ja ? compact(w.title.ja.split(/[\s　]/)[0]) : "";
-  return ja.length >= 2 && c.includes(ja);
+  return { match: ja.length >= 2 && c.includes(ja), conflict: false };
+}
+
+/** 題名に作品が入っているか（別の作品と分かるものは false） */
+export function matchesWork(videoTitle: string, w: WorkQuery): boolean {
+  return compareWork(videoTitle, w).match;
 }
 
 /** 作曲家の名前の候補（姓・短い名前・原語・日本語・別名） */
@@ -198,14 +299,14 @@ export function likeTerm(views: number, likes: number | null): number {
   return 3 * Math.min(ratio, 0.04) / 0.04;
 }
 
-export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; flags: SourceFlag[]; workMatch: boolean; composerMatch: boolean } {
+export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; flags: SourceFlag[]; workMatch: boolean; workConflict: boolean; composerMatch: boolean } {
   const flags = sourceFlags(c);
   let score = popularityTerm(c.views) + likeTerm(c.views, c.likes);
   if (flags.includes("topic")) score += 2.5;
   if (flags.includes("licensed")) score += 1;
   if (flags.includes("official_channel")) score += 1.5;
 
-  const workMatch = matchesWork(c.title, w);
+  const { match: workMatch, conflict: workConflict } = compareWork(c.title, w);
   const inTitle = mentionsComposer(c.title, w);
   // 「- Topic」の動画は題名に作曲家が無く、説明文（Provided to YouTube by …）にだけ書かれることが多い
   const inDescription = !inTitle && mentionsComposer(c.description.slice(0, 1500), w);
@@ -214,7 +315,7 @@ export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; fla
   if (c.durationSec < MIN_DURATION_SEC) score -= 8;
   if (c.durationSec > 3 * 3600) score -= 2;
   if (hasBadWord(c.title)) score -= 10;
-  return { score: Math.round(score * 1000) / 1000, flags, workMatch, composerMatch: inTitle || inDescription };
+  return { score: Math.round(score * 1000) / 1000, flags, workMatch, workConflict, composerMatch: inTitle || inDescription };
 }
 
 /**
@@ -230,6 +331,8 @@ export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterab
     seen.add(c.videoId);
     if (exclusionReason(c, block)) continue;
     const s = scoreCandidate(w, c);
+    // 別の作品と分かる動画（番号の食い違い）は、再生回数が多くても予備にも入れない
+    if (s.workConflict) continue;
     if (!s.workMatch && !s.composerMatch) continue;
     if (s.score < minScore) continue;
     scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, views: c.views });
