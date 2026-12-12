@@ -37,11 +37,20 @@ async function drag(page, from, to, steps = 8) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 }
-// 横のはみ出し。管理画面は html・body に overflow-x: clip があり scrollWidth に出ないので（2026-12-13）、
-// 右端が画面の外に出ている要素を数える。横に動く箱（overflow-x: auto・scroll）の中と、見えない要素は数えない
+// 横のはみ出し（2026-12-13）。管理画面は html・body に overflow-x: clip があり、そのままでは scrollWidth に出ないので、2つの方法で測る
+// 1. html・body の overflow-x を一時的に visible に戻してページの幅を測る（箱の中の改行できない長い文字のはみ出しも拾う）
+// 2. 右端が画面の外に出ている要素を1つずつ数える。横に動く箱（overflow-x: auto・scroll）と、わざと切る箱（hidden。SwipeRow など）の中、
+//    見えない要素は数えない。overflow-y: auto の箱は計算上 overflow-x も auto になるので、その中（開いたシート・ダイアログ）も数えない
 async function noOverflow(page, label) {
   const r = await page.evaluate(() => {
-    const vw = document.documentElement.clientWidth;
+    const root = document.documentElement;
+    const vw = root.clientWidth;
+    const saved = [root.style.overflowX, document.body.style.overflowX];
+    root.style.overflowX = "visible";
+    document.body.style.overflowX = "visible";
+    const pageOverflow = root.scrollWidth - root.clientWidth;
+    root.style.overflowX = saved[0];
+    document.body.style.overflowX = saved[1];
     const scrollerOf = (el) => {
       for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
         const ox = getComputedStyle(p).overflowX;
@@ -62,7 +71,7 @@ async function noOverflow(page, label) {
       if (cs.position === "fixed" && (rect.left >= vw || rect.right <= 0)) continue;
       bad.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}(${Math.round(rect.left)}–${Math.round(rect.right)})`);
     }
-    return { page: document.documentElement.scrollWidth - window.innerWidth, bad };
+    return { page: pageOverflow, bad };
   });
   check(`${label}: no horizontal overflow`, r.page <= 0 && r.bad.length === 0, r.bad.length ? r.bad.slice(0, 4).join(" ") : String(r.page));
 }
