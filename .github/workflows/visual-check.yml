@@ -88,7 +88,7 @@ jobs:
             echo "撮影：$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')（日本時間）。プレビュー用のビルドを撮ったもので、本番ではありません。"
             echo
             # 日本語の主なページ（スマホ幅・ページ全体）。撮っていないページは飛ばす
-            for name in home scores teachers teacher-profile teacher-register performance lesson-book contact; do
+            for name in home scores teachers teacher-profile teacher-register performance lessons lesson-book contact; do
               f="mobile-ja-${name}.png"
               [ -f "$f" ] || continue
               echo "**${f%.png}**"
