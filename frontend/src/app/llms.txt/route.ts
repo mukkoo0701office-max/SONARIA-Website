@@ -1,4 +1,4 @@
-import { composerOf, catalogLabel, works } from "@/data/scores/catalog";
+import { composerOf, catalogSuffix, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { absoluteUrl } from "@/lib/seo";
 import { brand } from "@/data/brand";
@@ -24,7 +24,7 @@ export function GET() {
     "## 楽譜（作品ページ）",
     ...works.map((w) => {
       const c = composerOf(w);
-      return `- [${c.name.ja}「${w.title.ja}」${catalogLabel(w) ? ` ${catalogLabel(w)}` : ""}](${url(`/ja${libraryPaths.work(w.id)}`)})`;
+      return `- [${c.name.ja}「${w.title.ja}」${catalogSuffix(w, w.title.ja) ? ` ${catalogSuffix(w, w.title.ja)}` : ""}](${url(`/ja${libraryPaths.work(w.id)}`)})`;
     }),
     "",
   ];
