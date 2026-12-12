@@ -15,6 +15,15 @@ import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadSta
 import type { Tone } from "../theme";
 
 type Tab = "contracts" | "settings" | "ads";
+
+/** ログイン中だけ使える保存先。操作はすべて try の中で呼ぶので、未接続なら失敗として出す */
+function useRepo() {
+  const { repo } = useAdmin();
+  return () => {
+    if (!repo) throw new Error("not_connected");
+    return repo;
+  };
+}
 const PLANS: AdvisoryPlan[] = ["monthly", "semiannual", "annual"];
 const statusTone: Record<AdvisoryStatus, Tone> = { applied: "info", active: "good", payment_failed: "warn", cancelled: "neutral", abandoned: "neutral" };
 const adTone: Record<AdPlacement["status"], Tone> = { pending: "info", active: "good", paused: "warn", stopped: "neutral" };
@@ -93,7 +102,8 @@ function Contracts() {
 }
 
 function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; onChanged: () => void }) {
-  const { t: all, locale, repo } = useAdmin();
+  const { t: all, locale } = useAdmin();
+  const need = useRepo();
   const t = all.advisory;
   const catName = useCategoryName();
   const d = useAdminData((r) => r.getAdvisory(id), [id]);
@@ -177,7 +187,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                     </select>
                   </Field>
                   <button type="button" disabled={busy || plan === c.plan} className={buttonPrimary} onClick={() => run(async () => {
-                    await repo.switchAdvisoryPlan(c.id, plan);
+                    await need().switchAdvisoryPlan(c.id, plan);
                     setMsg({ tone: "good", text: t.switchPlan.done });
                   })}>
                     {t.switchPlan.submit}
@@ -209,7 +219,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                       </select>
                     </Field>
                     <button type="button" disabled={busy || !category} className={buttonPrimary} onClick={() => run(async () => {
-                      const r = await repo.createAdPlacement(c.id, category);
+                      const r = await need().createAdPlacement(c.id, category);
                       setLink(r.url);
                       setCopied(false);
                     })}>
@@ -295,7 +305,8 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
 }
 
 function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName: string; onSaved: () => void }) {
-  const { t: all, locale, repo } = useAdmin();
+  const { t: all, locale } = useAdmin();
+  const need = useRepo();
   const t = all.advisory;
   const [title, setTitle] = useState(ad.title ?? "");
   const [body, setBody] = useState(ad.body ?? "");
@@ -332,7 +343,7 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
       </p>
       {ad.status === "pending" && (
         <div className="mt-2 grid gap-2">
-          <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(async () => setAgain((await repo.adCheckoutAgain(ad.id)).url), t.adCreate.copied)}>
+          <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(async () => setAgain((await need().adCheckoutAgain(ad.id)).url), t.adCreate.copied)}>
             {t.adCreate.again}
           </button>
           {again && <input readOnly aria-label={t.adCreate.link} className={inputClass} value={again} onFocus={(e) => e.currentTarget.select()} />}
@@ -360,8 +371,8 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
               className={buttonPrimary}
               onClick={() =>
                 act(async () => {
-                  const image = file ? await repo.uploadAdImage(ad.id, file) : undefined;
-                  await repo.updateAdPlacement(ad.id, {
+                  const image = file ? await need().uploadAdImage(ad.id, file) : undefined;
+                  await need().updateAdPlacement(ad.id, {
                     title: title.trim() || null,
                     body: body.trim() || null,
                     link_url: link.trim() || null,
@@ -374,12 +385,12 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
               {t.adEdit.save}
             </button>
             {ad.status === "active" && (
-              <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(() => repo.updateAdPlacement(ad.id, { status: "paused" }), t.adEdit.saved)}>
+              <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(() => need().updateAdPlacement(ad.id, { status: "paused" }), t.adEdit.saved)}>
                 {t.adEdit.pause}
               </button>
             )}
             {ad.status === "paused" && (
-              <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(() => repo.updateAdPlacement(ad.id, { status: "active" }), t.adEdit.saved)}>
+              <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(() => need().updateAdPlacement(ad.id, { status: "active" }), t.adEdit.saved)}>
                 {t.adEdit.resume}
               </button>
             )}
@@ -396,7 +407,8 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
 }
 
 function Settings() {
-  const { t: all, locale, repo } = useAdmin();
+  const { t: all, locale } = useAdmin();
+  const need = useRepo();
   const t = all.advisory;
   const s = t.settings;
   const data = useAdminData((r) => r.getAdvisorySettings());
@@ -448,7 +460,7 @@ function Settings() {
           <Card title={s.accepting}>
             <p className="flex flex-wrap items-center gap-3 text-[14px]">
               <Badge tone={d.config.accepting ? "good" : "neutral"}>{d.config.accepting ? s.open : s.closed}</Badge>
-              <button type="button" disabled={busy} className={d.config.accepting ? buttonSecondary : buttonPrimary} onClick={() => act(() => repo.setAdvisoryConfig({ accepting: !d.config.accepting }))}>
+              <button type="button" disabled={busy} className={d.config.accepting ? buttonSecondary : buttonPrimary} onClick={() => act(() => need().setAdvisoryConfig({ accepting: !d.config.accepting }))}>
                 {d.config.accepting ? s.stop : s.start}
               </button>
             </p>
@@ -487,7 +499,7 @@ function Settings() {
               </Field>
             </div>
             <button type="button" disabled={busy || !amount || Number(amount) < 50} className={`${buttonPrimary} mt-3`} onClick={() => act(async () => {
-              await repo.addAdvisoryPrice(plan, Number(amount), from, note.trim() || undefined);
+              await need().addAdvisoryPrice(plan, Number(amount), from, note.trim() || undefined);
               setAmount("");
               setNote("");
             })}>
@@ -521,7 +533,7 @@ function Settings() {
                 <input id="adv-cap" inputMode="numeric" className={inputClass} value={form.cap} onChange={(e) => setCfg({ ...form, cap: e.target.value.replace(/[^\d]/g, "") })} />
               </Field>
             </div>
-            <button type="button" disabled={busy || !cfg} className={`${buttonPrimary} mt-3`} onClick={() => act(() => repo.setAdvisoryConfig({
+            <button type="button" disabled={busy || !cfg} className={`${buttonPrimary} mt-3`} onClick={() => act(() => need().setAdvisoryConfig({
               minMonths: num(form.minMonths) ?? 0,
               portalUrl: form.portalUrl.trim(),
               adUnitPerMille: num(form.unit),
