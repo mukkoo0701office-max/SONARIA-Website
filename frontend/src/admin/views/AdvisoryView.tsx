@@ -77,9 +77,9 @@ function Contracts() {
                     {c.isTest && <Badge>{t.test}</Badge>}
                   </p>
                   <p className="mt-1 text-[12px] text-muted">
-                    {c.contractNo}・{t.plans[c.plan]} {fmtMoney(c.amount, locale)}
-                    {c.periodEnd && c.status !== "cancelled" && ` ・${t.nextRenewal} ${fmtDate(c.periodEnd, locale)}`}
-                    {c.cancelReason && ` ・${t.cancelReason[c.cancelReason]}`}
+                    {c.contractNo}{t.sep}{t.plans[c.plan]} {fmtMoney(c.amount, locale)}
+                    {c.periodEnd && c.status !== "cancelled" && `${t.sep}${t.nextRenewal} ${fmtDate(c.periodEnd, locale)}`}
+                    {c.cancelReason && `${t.sep}${t.cancelReason[c.cancelReason]}`}
                   </p>
                   {c.pendingPlan && c.pendingAmount != null && <p className="mt-1 text-[12px]">{t.pending(t.plans[c.pendingPlan], fmtMoney(c.pendingAmount, locale))}</p>}
                   {c.opsFailed > 0 && (
@@ -112,7 +112,6 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
   const [link, setLink] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -128,6 +127,9 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
     }
   };
   const c: AdvisoryContract | undefined = d.data?.contract;
+  // 今の払い方は選べない。選んだ値が今の払い方と同じなら（読み込み前の初期値など）、候補の先頭を使う
+  const choices = PLANS.filter((p) => p !== c?.plan);
+  const target = choices.includes(plan) ? plan : choices[0];
 
   return (
     <Modal open title={t.detail.title} onClose={onClose}>
@@ -141,7 +143,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               </p>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
                 <dt className="text-muted">{t.detail.contact}</dt>
-                <dd className="break-all">{c.contactName}・{c.email}</dd>
+                <dd className="break-all">{c.contactName}{t.sep}{c.email}</dd>
                 <dt className="text-muted">{t.perPeriod(t.plans[c.plan])}</dt>
                 <dd>{fmtMoney(c.amount, locale)}</dd>
                 {c.periodEnd && (
@@ -178,16 +180,16 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                 <p className="mt-1 text-[12px] text-muted">{t.switchPlan.help}</p>
                 <div className="mt-2 flex flex-wrap items-end gap-2">
                   <Field label={t.switchPlan.to} htmlFor="adv-switch">
-                    <select id="adv-switch" className={inputClass} value={plan} onChange={(e) => setPlan(e.target.value as AdvisoryPlan)}>
-                      {PLANS.filter((p) => p !== c.plan).map((p) => (
+                    <select id="adv-switch" className={inputClass} value={target} onChange={(e) => setPlan(e.target.value as AdvisoryPlan)}>
+                      {choices.map((p) => (
                         <option key={p} value={p}>
                           {t.plans[p]}
                         </option>
                       ))}
                     </select>
                   </Field>
-                  <button type="button" disabled={busy || plan === c.plan} className={buttonPrimary} onClick={() => run(async () => {
-                    await need().switchAdvisoryPlan(c.id, plan);
+                  <button type="button" disabled={busy || !target} className={buttonPrimary} onClick={() => run(async () => {
+                    await need().switchAdvisoryPlan(c.id, target);
                     setMsg({ tone: "good", text: t.switchPlan.done });
                   })}>
                     {t.switchPlan.submit}
@@ -221,7 +223,6 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                     <button type="button" disabled={busy || !category} className={buttonPrimary} onClick={() => run(async () => {
                       const r = await need().createAdPlacement(c.id, category);
                       setLink(r.url);
-                      setCopied(false);
                     })}>
                       {t.adCreate.submit}
                     </button>
@@ -231,16 +232,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                       <Field label={t.adCreate.link} htmlFor="adv-link">
                         <input id="adv-link" readOnly className={inputClass} value={link} onFocus={(e) => e.currentTarget.select()} />
                       </Field>
-                      <button type="button" className={buttonSecondary} onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(link);
-                          setCopied(true);
-                        } catch {
-                          setCopied(false);
-                        }
-                      }}>
-                        {copied ? t.adCreate.copied : t.adCreate.copy}
-                      </button>
+                      <CopyButton text={link} />
                     </div>
                   )}
                 </div>
@@ -256,8 +248,8 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                   {d.data.invoices.map((i) => (
                     <li key={i.id} className="flex flex-wrap justify-between gap-2 py-2">
                       <span>
-                        {fmtDate(i.createdAt, locale)}・{fmtMoney(i.amount, locale)}
-                        {i.placementId && `（${t.detail.ads}）`}
+                        {fmtDate(i.createdAt, locale)}{t.sep}{fmtMoney(i.amount, locale)}
+                        {i.placementId && t.paren(t.detail.ads)}
                       </span>
                       <span className="flex items-center gap-2">
                         <Badge tone={i.status === "paid" ? "good" : "warn"}>{t.detail.invoiceStatus[i.status]}</Badge>
@@ -278,7 +270,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                     <li key={`${o.subscription}-${n}`} className="flex flex-wrap justify-between gap-2 py-2">
                       <span>
                         {t.detail.opName[o.op]}
-                        <span className="block break-all text-[11px] text-muted">{o.subscription}{o.lastError ? `・${o.lastError}` : ""}</span>
+                        <span className="block break-all text-[11px] text-muted">{o.subscription}{o.lastError ? `${t.sep}${o.lastError}` : ""}</span>
                       </span>
                       <Badge tone={o.status === "done" ? "good" : o.status === "failed" ? "danger" : "info"}>{t.detail.opStatus[o.status]}</Badge>
                     </li>
@@ -292,7 +284,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               <ul className="mt-1 grid gap-1 text-[12px] text-muted">
                 {d.data.events.map((e, n) => (
                   <li key={n}>
-                    {fmtDate(e.createdAt, locale, true)}・{e.action}
+                    {fmtDate(e.createdAt, locale, true)}{t.sep}{e.action}
                   </li>
                 ))}
               </ul>
@@ -301,6 +293,28 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
         )}
       </LoadState>
     </Modal>
+  );
+}
+
+/** リンクをコピーするボタン（コピーできたときだけ「コピーしました」） */
+function CopyButton({ text }: { text: string }) {
+  const { t } = useAdmin();
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className={buttonSecondary}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+        } catch {
+          setCopied(false);
+        }
+      }}
+    >
+      {copied ? t.advisory.adCreate.copied : t.advisory.adCreate.copy}
+    </button>
   );
 }
 
@@ -343,10 +357,15 @@ function AdEditor({ ad, categoryName, onSaved }: { ad: AdPlacement; categoryName
       </p>
       {ad.status === "pending" && (
         <div className="mt-2 grid gap-2">
-          <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(async () => setAgain((await need().adCheckoutAgain(ad.id)).url), t.adCreate.copied)}>
+          <button type="button" disabled={busy} className={buttonSecondary} onClick={() => act(async () => setAgain((await need().adCheckoutAgain(ad.id)).url), t.adCreate.remade)}>
             {t.adCreate.again}
           </button>
-          {again && <input readOnly aria-label={t.adCreate.link} className={inputClass} value={again} onFocus={(e) => e.currentTarget.select()} />}
+          {again && (
+            <>
+              <input readOnly aria-label={t.adCreate.link} className={inputClass} value={again} onFocus={(e) => e.currentTarget.select()} />
+              <CopyButton text={again} />
+            </>
+          )}
         </div>
       )}
       {editable && (
@@ -420,7 +439,14 @@ function Settings() {
   const [note, setNote] = useState("");
   const [cfg, setCfg] = useState<{ minMonths: string; portalUrl: string; unit: string; cap: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
+  // 結果は押したボタンのあるカードに出す（スマホで画面の外に出ないように）
+  const [msg, setMsg] = useState<{ where: "accept" | "price" | "config"; tone: Tone; text: string } | null>(null);
+  const note = (where: "accept" | "price" | "config") =>
+    msg?.where === where ? (
+      <p role="status" className="mt-3">
+        <Badge tone={msg.tone}>{msg.text}</Badge>
+      </p>
+    ) : null;
 
   const d = data.data;
   const form = cfg ?? (d ? { minMonths: String(d.config.minMonths), portalUrl: d.config.portalUrl ?? "", unit: d.config.adUnitPerMille?.toString() ?? "", cap: d.config.adMonthlyCap?.toString() ?? "" } : null);
@@ -433,16 +459,16 @@ function Settings() {
     return out;
   }, [d, today]);
 
-  const act = async (fn: () => Promise<void>) => {
+  const act = async (where: "accept" | "price" | "config", fn: () => Promise<void>) => {
     setBusy(true);
     setMsg(null);
     try {
       await fn();
-      setMsg({ tone: "good", text: s.saved });
+      setMsg({ where, tone: "good", text: s.saved });
       setCfg(null);
       data.reload();
     } catch (e) {
-      setMsg({ tone: "danger", text: t.errors[advisoryErrorCode(e) as keyof typeof t.errors] ?? t.errors.generic });
+      setMsg({ where, tone: "danger", text: t.errors[advisoryErrorCode(e) as keyof typeof t.errors] ?? t.errors.generic });
     } finally {
       setBusy(false);
     }
@@ -453,19 +479,15 @@ function Settings() {
     <LoadState status={data.status} onRetry={data.reload}>
       {d && form && (
         <div className="grid gap-5">
-          {msg && (
-            <p role="status">
-              <Badge tone={msg.tone}>{msg.text}</Badge>
-            </p>
-          )}
           <Card title={s.accepting}>
             <p className="flex flex-wrap items-center gap-3 text-[14px]">
               <Badge tone={d.config.accepting ? "good" : "neutral"}>{d.config.accepting ? s.open : s.closed}</Badge>
-              <button type="button" disabled={busy} className={d.config.accepting ? buttonSecondary : buttonPrimary} onClick={() => act(() => need().setAdvisoryConfig({ accepting: !d.config.accepting }))}>
+              <button type="button" disabled={busy} className={d.config.accepting ? buttonSecondary : buttonPrimary} onClick={() => act("accept", () => need().setAdvisoryConfig({ accepting: !d.config.accepting }))}>
                 {d.config.accepting ? s.stop : s.start}
               </button>
             </p>
             {!d.config.accepting && <p className="mt-2 text-[12px] text-muted">{s.startHelp}</p>}
+            {note("accept")}
           </Card>
 
           <Card title={s.prices}>
@@ -499,19 +521,20 @@ function Settings() {
                 <input id="adv-price-note" className={inputClass} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
               </Field>
             </div>
-            <button type="button" disabled={busy || !amount || Number(amount) < 50} className={`${buttonPrimary} mt-3`} onClick={() => act(async () => {
+            <button type="button" disabled={busy || !amount || Number(amount) < 50} className={`${buttonPrimary} mt-3`} onClick={() => act("price", async () => {
               await need().addAdvisoryPrice(plan, Number(amount), from, note.trim() || undefined);
               setAmount("");
               setNote("");
             })}>
               {s.add}
             </button>
+            {note("price")}
             <details className="mt-4 text-[13px]">
               <summary className="cursor-pointer font-semibold">{s.history}</summary>
               <ul className="mt-2 divide-y divide-line">
                 {d.prices.map((p) => (
                   <li key={p.id} className="py-2">
-                    {fmtDate(p.effectiveFrom, locale)}〜・{t.plans[p.plan]}・{fmtMoney(p.amount, locale)}
+                    {t.from(fmtDate(p.effectiveFrom, locale))}{t.sep}{t.plans[p.plan]}{t.sep}{fmtMoney(p.amount, locale)}
                     {p.note && <span className="block text-[12px] text-muted">{p.note}</span>}
                   </li>
                 ))}
@@ -534,14 +557,15 @@ function Settings() {
                 <input id="adv-cap" inputMode="numeric" className={inputClass} value={form.cap} onChange={(e) => setCfg({ ...form, cap: e.target.value.replace(/[^\d]/g, "") })} />
               </Field>
             </div>
-            <button type="button" disabled={busy || !cfg} className={`${buttonPrimary} mt-3`} onClick={() => act(() => need().setAdvisoryConfig({
-              minMonths: num(form.minMonths) ?? 0,
+            <button type="button" disabled={busy || !cfg || form.minMonths === ""} className={`${buttonPrimary} mt-3`} onClick={() => act("config", () => need().setAdvisoryConfig({
+              minMonths: Number(form.minMonths),
               portalUrl: form.portalUrl.trim(),
               adUnitPerMille: num(form.unit),
               adMonthlyCap: num(form.cap),
             }))}>
               {s.save}
             </button>
+            {note("config")}
           </Card>
         </div>
       )}
@@ -568,10 +592,10 @@ function Stats() {
                 {d.categories.map((c) => (
                   <li key={`${c.month}-${c.category}`} className="flex flex-wrap justify-between gap-2 py-2">
                     <span>
-                      {c.month.slice(0, 7)}・{catName(c.category)}
+                      {c.month.slice(0, 7)}{all.advisory.sep}{catName(c.category)}
                     </span>
                     <span>
-                      {t.served} {fmtNumber(c.served, locale)}・{t.direct} {fmtNumber(c.direct, locale)}
+                      {t.served} {fmtNumber(c.served, locale)}{all.advisory.sep}{t.direct} {fmtNumber(c.direct, locale)}
                     </span>
                   </li>
                 ))}
@@ -587,11 +611,11 @@ function Stats() {
                 {d.placements.map((p) => (
                   <li key={`${p.month}-${p.placementId}`} className="flex flex-wrap justify-between gap-2 py-2">
                     <span className="break-all">
-                      {p.month.slice(0, 7)}・{p.businessName ?? p.placementId.slice(0, 8)}
-                      {p.category && `（${catName(p.category)}）`}
+                      {p.month.slice(0, 7)}{all.advisory.sep}{p.businessName ?? p.placementId.slice(0, 8)}
+                      {p.category && all.advisory.paren(catName(p.category))}
                     </span>
                     <span>
-                      {t.impressions} {fmtNumber(p.impressions, locale)}・{t.clicks} {fmtNumber(p.clicks, locale)}
+                      {t.impressions} {fmtNumber(p.impressions, locale)}{all.advisory.sep}{t.clicks} {fmtNumber(p.clicks, locale)}
                     </span>
                   </li>
                 ))}
