@@ -113,16 +113,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => setHeaderHidden(false), [pathname]);
-  // PC 幅のサイドバーをヘッダーの下に止めるため、ヘッダーの高さを CSS 変数にする
+  // PC 幅のサイドバーをヘッダーの下に止めるため、ヘッダーの高さを測ってサイドバーのインラインの top に入れる
+  // （読み込み中の画面ではヘッダーがまだ無いので、ready・session が変わったときに付け直す）
   // （ホーム画面から開いたときは「戻る・更新する」の列の分だけヘッダーが高くなる）
   const [headerHeight, setHeaderHeight] = useState(64);
   useEffect(() => {
     const el = headerRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => setHeaderHeight(el.offsetHeight));
+    setHeaderHeight(el.offsetHeight);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [ready, session]);
 
   // 「その他」を Esc で閉じる
   useEffect(() => {
