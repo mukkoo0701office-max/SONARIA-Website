@@ -1347,6 +1347,7 @@ export const en: Dictionary = {
     share: "Share or open in browser",
     copied: "Link copied",
     expand: "Show address bar",
+    reload: "Reload page",
   },
   shareList: {
     add: "Add to list",

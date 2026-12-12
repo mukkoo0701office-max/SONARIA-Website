@@ -1342,6 +1342,7 @@ export const fr: Dictionary = {
     share: "Partager ou ouvrir dans le navigateur",
     copied: "Lien copié",
     expand: "Afficher la barre d’adresse",
+    reload: "Actualiser la page",
   },
   shareList: {
     add: "Ajouter à la liste",
