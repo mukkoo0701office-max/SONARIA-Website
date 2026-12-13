@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
     // 検索エンジンへの掲載可否と公開 URL（lib/seo.ts）。正式公開の判断までは未設定のまま
     NEXT_PUBLIC_INDEXABLE: process.env.NEXT_PUBLIC_INDEXABLE ?? "0",
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+    // 講師検索を検索エンジンに載せるか（lib/seo.ts の teachersIndexable。講師を掲載したら運営者が TEACHERS_INDEXABLE=1 を登録）
+    NEXT_PUBLIC_TEACHERS_INDEXABLE: process.env.NEXT_PUBLIC_TEACHERS_INDEXABLE ?? "0",
     // 楽譜 PDF の配信元（Cloudflare R2 の公開 URL。未設定なら GitHub のリリース。src/data/scores/catalog.ts）
     NEXT_PUBLIC_SCORE_FILES_BASE: process.env.NEXT_PUBLIC_SCORE_FILES_BASE ?? "",
     // Google AdSense（lib/adsense.ts）。ID だけ → サイトの確認（meta・ads.txt）。MODE は審査に通るまで off

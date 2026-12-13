@@ -94,7 +94,7 @@ const scenarios = {
       ["運指・運弓（銀行振込）", { service: "bowing", locale: "ja", pageLocale: "ja", billingRegion: "jp", paymentMethod: "bank_transfer", estimateTotal: 5000, bowing: { type: "bowing", pages: 5, score: "テスト曲", delivery: "threePlus" }, customer: { name, email, remarks: "テスト送信（Claude）" } }],
       ["録音（その他の楽器を含む・見積もり）", { service: "recording", locale: "ja", billingRegion: "jp", paymentMethod: "bank_transfer", estimateTotal: 1, recording: { tracks: { violin: 1, viola: 0, cello: 0, other: 1 }, otherDetail: "フルート", delivery: "threePlus" }, customer: { name, email, remarks: "テスト送信（Claude）" } }],
       ["演奏依頼（見積もり）", { kind: "performance_quote", locale: "ja", schedule: { mode: "undecided", dates: [], period: "spring" }, budget: "100k_200k", ensemble: "quartet", contact: { name, email }, consent: true }],
-      ["講師登録", { kind: "teacher_application", locale: "ja", public: { displayName: name, instruments: ["violin"] }, private: { legalName: name, email }, agreements: { eligibility: true, publish: true, privacy: true } }],
+      ["講師登録", { kind: "teacher_application", locale: "ja", public: { displayName: name, nameKana: "てすと", instruments: ["violin"], prefectureCode: "13", formats: ["online"], audiences: ["beginner"], education: { school: "テスト大学", enrollment: "graduate" }, intro: "テスト送信（Claude）", externalLinks: [] }, private: { legalName: name, email, phone: "090-0000-0000" }, agreements: { eligibility: true, publish: true, privacy: true } }],
     ];
     for (const [label, body] of forms) {
       const r = await send("submit", body);

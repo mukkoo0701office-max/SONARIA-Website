@@ -16,7 +16,14 @@ function demoGaConnected(): boolean {
 }
 
 export function createDemoRepository(today: Date = new Date()): AdminRepository {
-  const db: DemoDataset = createDemoData(today);
+  const db: DemoDataset & { teacherListingOpen?: boolean } = createDemoData(today);
+  // 講師の掲載のスイッチ（2026-12-13 運営者の決定）。デモでは止めた状態から始め、AI の利用額は架空の値
+  const demoDirectoryState = () => ({
+    listingOpen: db.teacherListingOpen === true,
+    threshold: 20,
+    waiting: db.teacherApplications.filter((a) => a.status === "published" && a.directory && a.directory.verification !== "self_declared").length,
+    aiUsage: [{ month: `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-01`, calls: 12, costMicroUsd: 41000 }],
+  });
   let seq = 1000;
   const nextId = (p: string) => `${p}-${++seq}`;
   const now = () => isoDateTime(new Date());
@@ -413,6 +420,48 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       app.updatedAt = now();
       if (note) app.private.reviewerNote = note;
       return wait(app);
+    },
+
+    // 講師ディレクトリ（決定 0014）。デモでは記録だけ残す
+    async applyTeacherPending(teacherId) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory?.pending) {
+        app.profile = app.directory.pending;
+        app.directory = { ...app.directory, pending: undefined, contentReview: "none" };
+      }
+      await wait(null);
+    },
+    async discardTeacherPending(teacherId) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, pending: undefined, contentReview: "none" };
+      await wait(null);
+    },
+    async setTeacherPhoto(teacherId, decision) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, photoReview: decision === "remove" ? app.directory.photoReview : decision === "approved" ? "none" : "rejected" };
+      await wait(null);
+    },
+    async setTeacherVerification(teacherId, value) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, verification: value };
+      await wait(null);
+    },
+    recheckTeacher: async () => {
+      await wait(null);
+    },
+    async setTeacherDocs(teacherId, value) {
+      const app = db.teacherApplications.find((a) => a.directory?.id === teacherId);
+      if (app?.directory) app.directory = { ...app.directory, docStatus: value };
+      await wait(null);
+    },
+    // 掲載のスイッチ（デモ）: 止めた状態から始める。掲載待ちは確かめ済みで公開の状態の講師の数
+    getTeacherDirectory: () => wait(demoDirectoryState()),
+    async setTeacherListing(open) {
+      db.teacherListingOpen = open;
+      return wait(demoDirectoryState());
+    },
+    teacherPhotoPreviewUrl: async () => {
+      throw new Error("not_connected");
     },
 
     listRevenue: () => wait(db.revenue),

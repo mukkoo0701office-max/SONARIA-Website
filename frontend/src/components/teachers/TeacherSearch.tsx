@@ -21,13 +21,13 @@ import {
   instrumentCategoryOf,
   lessonFormats,
   showsDemoTeachers,
-  teachers,
   type Audience,
   type Teacher,
   type LessonFormat,
 } from "@/data/teachers";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
 import { normalizeForSearch } from "@/lib/normalize";
+import { useTeachers } from "@/lib/teachers/useTeachers";
 import {
   buildTeacherQuery,
   initialTeacherFilters,
@@ -49,6 +49,8 @@ function toggle<T>(list: readonly T[], value: T): T[] {
 export default function TeacherSearch({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.teachers;
+  // 掲載中の講師はページを開いたときにデータベースから読む（決定 0014。lib/teachers/useTeachers.ts）
+  const { status, teachers, retry } = useTeachers();
   const [filters, setFilters] = useState<TeacherFilters>(initialTeacherFilters);
   const [ready, setReady] = useState(false);
   // スマホでは楽器・地域などの絞り込みを折りたたみ、検索欄のすぐ下に結果を出す（楽譜検索と同じ。2026-12-05）
@@ -114,8 +116,11 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         return locale === "ja" ? a.nameKana.localeCompare(b.nameKana, "ja") : (a.nameRomaji ?? a.displayName.en).localeCompare(b.nameRomaji ?? b.displayName.en);
       });
   };
-  const results = useMemo(() => filterTeachers(false), [filters, locale, dict]); // eslint-disable-line react-hooks/exhaustive-deps
-  const scoped: readonly Teacher[] = useMemo(() => filterTeachers(true), [filters.category, filters.inst, filters.pref, filters.formats, filters.gender, filters.audiences, locale, dict]); // eslint-disable-line react-hooks/exhaustive-deps
+  const results = useMemo(() => filterTeachers(false), [filters, locale, dict, teachers]); // eslint-disable-line react-hooks/exhaustive-deps
+  const scoped: readonly Teacher[] = useMemo(() => filterTeachers(true), [filters.category, filters.inst, filters.pref, filters.formats, filters.gender, filters.audiences, locale, dict, teachers]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 読み込み中・読めなかったときは「0 人」と言い切らない
+  const loading = status === "loading" && teachers.length === 0;
+  const failed = status === "error" && teachers.length === 0;
 
   const totalPages = Math.max(1, Math.ceil(results.length / PER_PAGE));
   const page = Math.min(filters.page, totalPages);
@@ -227,8 +232,14 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
       </FilterPanel>
 
       <div id="teacher-results" className="mb-3.5 mt-6 flex scroll-mt-32 items-center justify-between gap-3">
-        <div aria-live="polite">
-          <span className="text-[23px] font-bold">{results.length}</span> <span className="text-xs text-muted">{t.count}</span>
+        <div aria-live="polite" aria-busy={loading || undefined}>
+          {loading ? (
+            <span className="text-[13px] text-muted">{t.loading}</span>
+          ) : (
+            <>
+              <span className="text-[23px] font-bold">{results.length}</span> <span className="text-xs text-muted">{t.count}</span>
+            </>
+          )}
         </div>
         <button type="button" onClick={() => setFilters(initialTeacherFilters)} className="text-navy underline">
           {t.reset}
@@ -260,7 +271,20 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           </Fragment>
         ))}
         {/* 2026-12-03: 0 件のときに「次に何をすればよいか」を示す（条件を緩める・管理人のレッスン） */}
-        {teachers.length === 0 ? (
+        {loading ? (
+          <div className="my-6 grid gap-3" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-40 rounded-card border border-line bg-card motion-safe:animate-pulse" />
+            ))}
+          </div>
+        ) : failed ? (
+          <div role="alert" className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">
+            <p className="text-[15px] font-bold">{t.loadError}</p>
+            <button type="button" onClick={retry} className="tactile mt-3 rounded-button border border-navy bg-card px-4 py-2 font-semibold text-navy hover:bg-subtle">
+              {t.retry}
+            </button>
+          </div>
+        ) : teachers.length === 0 ? (
           <div className="my-6 rounded-card border border-line bg-card p-[17px] text-[13px] leading-relaxed">
             <p>{t.noneYet}</p>
             <p className="mt-2">
