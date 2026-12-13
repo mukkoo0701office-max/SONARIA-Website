@@ -1029,6 +1029,38 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
+// 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
+{
+  await section("bowing-banner", async () => {
+    const banner = 'aside[aria-label="この楽譜に運指・ボウイングを付けませんか？"]';
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      for (const [work, expected] of [["beethoven-string-quartet-1", true], ["sibelius-violin-concerto", true], ["chopin-ballade-1", false], ["dvorak-cello-concerto", false]]) {
+        await page.goto(`${base}/ja/scores/${work}/`, { waitUntil: "networkidle" });
+        const count = await page.locator(banner).count();
+        check(`${width}: ${work} bowing banner ${expected ? "shown" : "hidden"}`, count === (expected ? 1 : 0), String(count));
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${width}: ${work} has no horizontal overflow`, overflow <= 0, String(overflow));
+        if (!expected || count !== 1) continue;
+        // すぐ前が「誤りの報告」で、ダウンロードの欄（#scores の section）の中ではない
+        const place = await page.locator(banner).evaluate((el) => ({
+          prev: el.previousElementSibling?.getAttribute("aria-labelledby") ?? el.previousElementSibling?.tagName ?? "",
+          inScores: !!el.closest('section[aria-labelledby="scores"]'),
+        }));
+        check(`${width}: ${work} bowing banner follows the report box`, place.prev === "report" && !place.inScores, JSON.stringify(place));
+        const href = (await page.locator(`${banner} a`).getAttribute("href")) ?? "";
+        check(`${width}: ${work} bowing link carries the title`, href.includes("service=bowing") && href.includes("title="), href.slice(0, 120));
+        await page.locator(banner).scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${outDir}/w${width}-bowing-${work}.png` });
+      }
+      await context.close();
+    }
+  });
+}
+
 // ホーム画面から開いたときの下の操作バー（StandaloneNavBar）。通常の撮影では出ないので、
 // 確認用ビルドだけで効く ?standalone-preview=1 を付けて、広がった状態と縮んだ状態を撮る（2026-12-11）
 {
