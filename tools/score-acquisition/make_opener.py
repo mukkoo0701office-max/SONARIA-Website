@@ -298,6 +298,8 @@ def main() -> int:
     ap.add_argument("src")
     ap.add_argument("out")
     ap.add_argument("--batch", type=int, default=12)
+    # 以前の呼び出し方との互換のため受け付ける（いまは常にポスト向けの仕上げ）
+    ap.add_argument("--post", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
     works = json.load(open(a.src, encoding="utf-8"))
     base = Path(a.out).stem
