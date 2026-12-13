@@ -39,6 +39,41 @@
     canGoBack = false;
   }
 
+  var KNOWN_TLDS = ["jp", "com", "net", "org", "io", "dev", "app", "co", "info", "me", "tv", "fm", "ai", "uk", "us", "de", "fr", "es", "it", "eu", "at", "ch", "nl", "be", "ca", "au", "kr", "cn", "tw", "edu", "gov", "biz", "page", "site", "online", "music", "art"];
+  var HOST_LIKE = /^(localhost|(?:[a-z0-9-]+\.)+([a-z]{2,24}))(:\d{1,5})?([/?#][^\s]*)?$/i;
+  // 本サイトの GitHub Pages の確認用は /SONARIA-Website の下。体験版の場所（/<basePath>/template-demo/）から読み取る
+  var basePath = location.pathname.split("/template-demo/")[0] || "";
+
+  function safeUrl(s, base) {
+    try {
+      return base ? new URL(s, base) : new URL(s);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function parseAddress(raw) {
+    var input = raw.trim();
+    if (!input) return { kind: "none" };
+    if (input.charAt(0) === "/" && input.slice(0, 2) !== "//" && !/\s/.test(input)) {
+      var p = basePath && (input === basePath || input.indexOf(basePath + "/") === 0) ? input : basePath + input;
+      var u = safeUrl(p, location.origin);
+      if (u && u.origin === location.origin) return { kind: "internal", href: u.toString() };
+    }
+    var cand = null;
+    if (/^https?:\/\//i.test(input) && !/\s/.test(input)) cand = safeUrl(input);
+    else {
+      var m = HOST_LIKE.exec(input);
+      if (m && (m[1].toLowerCase() === "localhost" || KNOWN_TLDS.indexOf((m[2] || "").toLowerCase()) >= 0)) cand = safeUrl("https://" + input);
+    }
+    if (cand) {
+      if (cand.host === location.host) return { kind: "internal", href: location.protocol + "//" + cand.host + cand.pathname + cand.search + cand.hash };
+      return { kind: "external", href: cand.toString() };
+    }
+    var params = new URLSearchParams({ q: input });
+    return { kind: "search", href: location.origin + basePath + "/" + lang + "/scores/?" + params.toString() };
+  }
+
   function compact(href) {
     try {
       var u = new URL(href);
@@ -56,27 +91,35 @@
     ".sn-row{display:flex;align-items:center;gap:.5rem;transform-origin:bottom;transition:opacity .3s cubic-bezier(.32,.72,0,1),transform .3s cubic-bezier(.32,.72,0,1),visibility .3s}",
     ".sn-glass{border:1px solid rgba(229,224,214,.7);background:rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(24,43,69,.16),0 1px 3px rgba(24,43,69,.1);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}",
     ".sn-btn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:transparent;color:#182B45;cursor:pointer;padding:0}",
-    ".sn-btn:hover{background:#F2F0EB}.sn-btn:focus-visible,.sn-pill:focus-visible,.sn-input:focus-visible{outline:2px solid #182B45;outline-offset:2px}",
-    ".sn-btn:disabled{color:#98A2B3;cursor:not-allowed;background:transparent}",
+    ".sn-btn:hover{background:#F1F3F5}.sn-btn:focus-visible,.sn-pill:focus-visible,.sn-input:focus-visible{outline:2px solid #182B45;outline-offset:2px}",
+    ".sn-btn:disabled{color:#9AA1AB;cursor:not-allowed;background:transparent}",
     ".sn-back{width:48px;height:48px}",
     ".sn-bar{pointer-events:auto;position:relative;display:flex;flex:1;min-width:0;align-items:center;gap:.25rem;height:48px;border-radius:9999px;padding:2px 2px 2px 4px}",
     ".sn-form{flex:1;min-width:0;margin:0}",
     // テンプレートの入力欄の見た目（枠・白地・高さ）を打ち消す
-    ".sn-nav .sn-input{box-sizing:border-box;width:100%;height:40px;min-height:0;margin:0;border:0;border-radius:9999px;background:transparent;box-shadow:none;padding:0 .75rem;font-size:16px;color:#1D2939;text-align:center;text-overflow:ellipsis;-webkit-appearance:none}",
-    ".sn-nav .sn-input:focus{background:rgba(242,240,235,.8);text-align:left}",
+    ".sn-nav .sn-input{box-sizing:border-box;width:100%;height:40px;min-height:0;margin:0;border:0;border-radius:9999px;background:transparent;box-shadow:none;padding:0 .75rem;font-size:16px;color:#182B45;text-align:center;text-overflow:ellipsis;-webkit-appearance:none}",
+    ".sn-nav .sn-input:focus{background:rgba(241,243,245,.8);text-align:left}",
     // 体験版のスマホの固定ボタン（このデザインで申し込む）をバーの上へずらす
     "html.sn-on .demo-sticky{bottom:calc(5.25rem + 8px + env(safe-area-inset-bottom,0px))}",
     ".sn-input::placeholder{color:#667085}",
     ".sn-toast{position:absolute;top:-2.75rem;right:.5rem;border-radius:9999px;background:#182B45;color:#fff;padding:.375rem .75rem;font-size:.875rem;box-shadow:0 4px 12px rgba(24,43,69,.2)}",
     ".sn-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
     ".sn-pillwrap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none}",
-    ".sn-pill{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;max-width:70%;border-radius:9999px;padding:0 1rem;font-size:.75rem;font-weight:500;color:#1D2939;cursor:pointer;transform-origin:bottom;transition:opacity .3s cubic-bezier(.32,.72,0,1),transform .3s cubic-bezier(.32,.72,0,1),visibility .3s}",
+    ".sn-pill{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;max-width:70%;border-radius:9999px;padding:0 1rem;font-size:.75rem;font-weight:500;color:#182B45;cursor:pointer;transform-origin:bottom;transition:opacity .3s cubic-bezier(.32,.72,0,1),transform .3s cubic-bezier(.32,.72,0,1),visibility .3s}",
     ".sn-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".sn-pill::before{content:'';position:absolute;top:-4px;bottom:-4px;left:0;right:0}",
     ".sn-collapsed .sn-row{visibility:hidden;opacity:0;transform:translateY(.5rem) scale(.5,.7)}",
     ".sn-nav:not(.sn-collapsed) .sn-pill{visibility:hidden;opacity:0;transform:translateY(-.25rem) scale(1.8,1.3)}",
     "@media (prefers-reduced-motion:reduce){.sn-row,.sn-pill{transition:none}}",
   ].join("");
+
+  function focusVisible(el) {
+    try {
+      return el.matches(":focus-visible");
+    } catch (e) {
+      return true;
+    }
+  }
 
   function svg(paths, size) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + "</svg>";
@@ -150,9 +193,14 @@
       } else if (k === "share") {
         share();
       } else if (k === "expand") {
+        // キーボードで丸を押したときはアドレス欄へ、指で押したときは「戻る」へフォーカスを移す（本サイトと同じ）
+        var keyboard = document.activeElement === pill && focusVisible(pill);
         setCollapsed(false);
-        var first = row.querySelector("button");
-        if (first) first.focus({ preventScroll: true });
+        if (keyboard) input.focus({ preventScroll: true });
+        else {
+          var first = row.querySelector("button:not(:disabled)");
+          if (first) first.focus({ preventScroll: true });
+        }
       }
     });
 
@@ -176,20 +224,13 @@
       var v = input.value.trim();
       input.blur();
       if (!v) return;
-      // URL らしいもの（http で始まる・ドメインの形）は開く。同じサイトは同じ画面、ほかのサイトは別の窓。それ以外は STRAURA の楽譜検索
-      var href = null;
-      if (/^https?:\/\//i.test(v)) href = v;
-      else if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v)) href = "https://" + v;
-      if (href) {
-        try {
-          if (new URL(href).origin === location.origin) location.assign(href);
-          else window.open(href, "_blank", "noopener,noreferrer");
-        } catch (err) {
-          /* 読めない形は何もしない */
-        }
-        return;
-      }
-      location.assign(location.origin + "/" + lang + "/scores/?q=" + encodeURIComponent(v));
+      // 行き先の決め方は本サイトの parseAddressInput（frontend/src/lib/standaloneNav.ts）と同じ:
+      // 「/」で始まるパスはサイト内、http(s) の URL とよく使う末尾のドメインは開く（ほかのサイトは別の窓）、それ以外は楽譜検索。
+      // 末尾を絞るのは「Op.64」「K.525」などの作品番号を URL と取り違えないため
+      var target = parseAddress(v);
+      if (target.kind === "internal") location.assign(target.href);
+      else if (target.kind === "external") window.open(target.href, "_blank", "noopener,noreferrer");
+      else if (target.kind === "search") location.assign(target.href);
     });
 
     function share() {
@@ -231,7 +272,8 @@
           var atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 4;
           var d = y - lastY;
           lastY = y;
-          if (editing) return;
+          var a = document.activeElement;
+          if (editing || (a && row.contains(a) && focusVisible(a))) return;
           if (atBottom || y < 24) {
             acc = 0;
             setCollapsed(false);
