@@ -308,7 +308,7 @@ const adsJa: AdsLpCopy = {
   },
   hero: {
     eyebrow: "STRAURA の広告",
-    titleParts: ["楽譜ページに、", "楽器店・工房の広告を"],
+    titleParts: ["楽譜ページに、", "楽器店・", "工房の広告を"],
     lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ広告を届けられます。",
   },
   score: {
@@ -342,7 +342,7 @@ const adsEn: AdsLpCopy = {
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
-    titleParts: ["Ads for instrument shops and workshops", "on the score pages"],
+    titleParts: ["Ads for instrument shops", "and workshops", "on the score pages"],
     lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
   },
   score: {

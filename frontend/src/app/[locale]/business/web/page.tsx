@@ -71,8 +71,8 @@ export default async function Page({ params }: Props) {
                     >
                       <span className="text-[13px] font-semibold text-muted">{c.label}</span>
                       <span className="mt-1 text-[20px] font-bold leading-snug text-navy sm:text-[22px]">
-                        {/* 「、」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
-                        {c.title.split(/(?<=、)/).map((part) => (
+                        {/* 「、」「・」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
+                        {c.title.split(/(?<=[、・])/).map((part) => (
                           <span key={part} className="inline-block">
                             {part}
                           </span>
