@@ -127,10 +127,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // 販売ページの流れ（claude-hub #147）: デモを GA4 につながったように見せて、表を撮る
   await page.goto(`${base}/admin/analytics/?demo_ga=1`, { waitUntil: "networkidle" });
   await page.locator("#an-sales").waitFor();
-  check(`${vp}: sales funnel shows dashes for missing steps`, (await page.locator("#an-sales td", { hasText: "—" }).count()) >= 3);
+  check(`${vp}: sales funnel shows dashes for missing steps`, (await page.locator('section[aria-labelledby="an-sales"] td', { hasText: "—" }).count()) >= 3);
   await noOverflow(page, `${vp} analytics sales`);
-  await page.locator("#an-sales").scrollIntoViewIfNeeded();
-  await page.locator("#an-sales").screenshot({ path: `${outDir}/admin-${vp}-analytics-sales.png` });
+  // #an-sales は見出しの id。表と注記を写すため、見出しを含むカード（section）ごと撮る
+  const salesCard = page.locator('section[aria-labelledby="an-sales"]');
+  await salesCard.scrollIntoViewIfNeeded();
+  await salesCard.screenshot({ path: `${outDir}/admin-${vp}-analytics-sales.png` });
 
   // 顧問・広告枠（docs/payments/ADVISORY_DESIGN.md）: 契約の詳細と、料金と受付・広告枠の数字のタブ
   await page.goto(`${base}/admin/advisory/`, { waitUntil: "networkidle" });
