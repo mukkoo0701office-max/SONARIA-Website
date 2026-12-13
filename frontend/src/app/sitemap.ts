@@ -2,11 +2,10 @@ import type { MetadataRoute } from "next";
 import { businessLocales, businessPaths } from "@/data/business";
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
-import { pagePaths, type PageKey } from "@/data/site";
+import { musicServicesPath, pagePaths, type PageKey } from "@/data/site";
 import { toolPaths } from "@/data/tools";
-import { publishedTeachers } from "@/data/teachers";
 import { alternateLanguages, locales, type Locale } from "@/lib/i18n";
-import { absoluteUrl, isIndexable } from "@/lib/seo";
+import { absoluteUrl, isIndexable, teachersIndexable } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -36,14 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = (ws: readonly { updatedAt?: string }[]) => ws.reduce<string | undefined>((m, w) => (w.updatedAt && (!m || w.updatedAt > m) ? w.updatedAt : m), undefined);
   const allLatest = latest(works);
 
-  // 講師を探すは、掲載中の講師がいるときだけ（いない間は noindex。teachers/page.tsx）
-  for (const key of staticPages.filter((k) => k !== "teachers" || publishedTeachers.length > 0)) add(pagePaths[key], locales, key === "home" || key === "scores" ? allLatest : undefined);
+  // 講師を探すは、運営者が掲載を許可したときだけ（TEACHERS_INDEXABLE。teachers/page.tsx）。
+  // 講師ごとのプロフィール（/teachers/profile/?id=…）は中身がブラウザで決まるため入れない（決定 0014）
+  for (const key of staticPages.filter((k) => k !== "teachers" || teachersIndexable)) add(pagePaths[key], locales, key === "home" || key === "scores" ? allLatest : undefined);
   for (const w of works) add(libraryPaths.work(w.id), workLocales(w), w.updatedAt);
   if (publishedComposers.length > 0) add(libraryPaths.composers, locales, allLatest);
   for (const c of publishedComposers) add(libraryPaths.composer(c.id), composerLocales(c), latest(works.filter((w) => w.composerId === c.id)));
   for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id), latest(cat.works));
   // 楽譜リスト（/list/）は noindex のため入れない
   add(toolPaths.tuner, locales);
+  // 音楽サービスのまとめのページ（2026-12-13 claude-hub Issue #261）
+  add(musicServicesPath, locales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return entries;

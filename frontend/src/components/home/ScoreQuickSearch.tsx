@@ -11,7 +11,7 @@ import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { formationGroups, genres, instruments, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
 import { localizedPath, type Locale } from "@/lib/i18n";
-import { countBy, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, type ScoreFilters } from "@/lib/scores/filters";
+import { countBy, filtersToSearch, initialFilters, looseMode, matchesFilters, playersKey, sheetKeys, type ScoreFilters } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
 import type { SuggestComposer } from "@/lib/scores/suggest";
 import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
@@ -37,16 +37,18 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
   const [filters, setFilters] = useState<ScoreFilters>(initialFilters);
 
   const total = works.length;
-  const count = useMemo(() => works.filter((w) => matchesFilters(w, filters)).length, [works, filters]);
+  // 検索ページと同じ判定（すべての語に当たる作品が無ければ1語でも当たれば数える）で数え、件数をそろえる
+  const loose = useMemo(() => looseMode(works, filters), [works, filters]);
+  const count = useMemo(() => works.filter((w) => matchesFilters(w, filters, undefined, loose)).length, [works, filters, loose]);
   const counts = useMemo(
     () => ({
-      players: countBy(works, filters, "players", playersKey),
-      sheet: countBy(works, filters, "sheet", sheetKeys),
-      inst: countBy(works, filters, "inst", (w) => w.instruments),
-      fmt: countBy(works, filters, "fmt", (w) => [w.formation]),
-      genre: countBy(works, filters, "genre", (w) => [w.genre]),
+      players: countBy(works, filters, "players", playersKey, loose),
+      sheet: countBy(works, filters, "sheet", sheetKeys, loose),
+      inst: countBy(works, filters, "inst", (w) => w.instruments, loose),
+      fmt: countBy(works, filters, "fmt", (w) => [w.formation], loose),
+      genre: countBy(works, filters, "genre", (w) => [w.genre], loose),
     }),
-    [works, filters],
+    [works, filters, loose],
   );
   const dirty = filtersToSearch(filters) !== "";
   const scoresPath = localizedPath(locale, pagePaths.scores);

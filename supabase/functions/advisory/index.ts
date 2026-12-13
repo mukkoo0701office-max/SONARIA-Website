@@ -34,7 +34,7 @@ const json = (status: number, body: unknown, origin: string | null) =>
 
 type Applied = {
   result: string; contract_id?: string; contract_no?: string; status?: string; session?: string | null; plan?: string; months?: number;
-  amount?: number; email?: string; locale?: string; product?: string | null;
+  amount?: number; email?: string; locale?: string; product?: string | null; min_until?: string | null;
 };
 
 Deno.serve(async (req) => {
@@ -90,7 +90,8 @@ Deno.serve(async (req) => {
     const product = support ? await ensureProduct(sql, "support", cfg.s) : await ensureProduct(sql, "advisory", cfg.a);
     const created = product
       ? await createSubscriptionCheckout({
-          kind: "advisory", id: a.contract_id!, contractId: a.contract_id!, product, amount: a.amount!, months: a.months!,
+          kind: "advisory", service: v.value.service, minUntil: a.min_until ?? null,
+          id: a.contract_id!, contractId: a.contract_id!, product, amount: a.amount!, months: a.months!,
           // 通知（Webhook）での扱いは顧問と同じ契約の流れ（metadata の kind は advisory のまま。契約の service で見分ける）
           customer: null, email: a.email!, locale: a.locale!, backPath: BACK_PATH[v.value.service], ref: a.contract_no!,
         })

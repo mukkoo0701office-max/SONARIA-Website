@@ -5,6 +5,7 @@ import type { ImageKey } from "@/data/images";
 import type { ServiceKey } from "@/data/services";
 import type { PageKey } from "@/data/site";
 import type { Audience, Instrument, InstrumentCategory, LessonFormat } from "@/data/teachers";
+import type { PhotoError } from "@/lib/teachers/photo";
 import type { Genre, Part, Scoring } from "@/data/scores/types";
 import type { Era, Formation, Genre as ScoreGenre, Instrument as ScoreInstrument } from "@/data/works";
 
@@ -68,7 +69,22 @@ export type Dictionary = {
     about: string;
     contact: string;
     groups: Record<NavGroupKey, { label: string; lead: string }>;
+    // 2026-12-13 claude-hub Issue #261: 見出しの横の ▼（下の一覧を開閉するボタン）の読み上げ名・サブナビの名前・ヘッダーの楽譜検索
+    groupMenu: (label: string) => string;
+    subnavLabel: (label: string) => string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    searchOpen: string;
+    searchClose: string;
     items: Record<NavItemKey, { label: string; desc: string }>;
+  };
+  // 音楽サービスのまとめのページ（/services/music/。2026-12-13 claude-hub Issue #261）。料金は書かない
+  musicServices: {
+    title: string;
+    lead: string;
+    /** 各サービスのページへのリンクの文言（引数はサービスの見出し） */
+    more: (name: string) => string;
+    items: Record<"lessons" | "bowing" | "recording" | "performance", { heading: string; body: string }>;
   };
   footer: {
     siteLinksHeading: string;
@@ -129,6 +145,9 @@ export type Dictionary = {
     suggestNumbers: string; // 作曲家・曲種を選んだ後の作品の見出し（第6番など）
     suggestOtherWorks: string; // 曲種を判定できない作品の見出し
     suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
+    suggestClear: string; // 検索欄の中身を消す × の読み上げ名（2026-12-13）
+    suggestClose: string; // 予測候補の一覧を畳むボタン（2026-12-13）
+    looseNote: string; // すべての語に当たる作品が無く、一部の語に当たる作品を出しているときの断り（2026-12-13）
   };
   // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
   homeIntro: {
@@ -273,6 +292,10 @@ export type Dictionary = {
     pageNext: string;
     resultsLabel: string;
     demoBadge: string;
+    // 講師はページを開いたときに読む（決定 0014）。読み込み中・失敗の表示
+    loading: string;
+    loadError: string;
+    retry: string;
   };
   teacherProfile: {
     pageTitle: string;
@@ -284,11 +307,16 @@ export type Dictionary = {
     audiences: string;
     education: string;
     selfDeclared: string;
+    // 公開されているページに記載がある（AI の照合）／管理人が確認した、を分けて事実だけを書く（決定 0014）
+    verifiedPage: string;
+    verifiedAdmin: string;
+    ageGroup: string;
     intro: string;
     externalLinks: string;
     externalNote: string;
     noExternalLinks: string;
     backToSearch: string;
+    photoAlt: (name: string) => string;
   };
   about: {
     pageTitle: string;
@@ -429,23 +457,43 @@ export type Dictionary = {
     genderOptions: Record<"undisclosed" | "female" | "male" | "other", string>;
     school: string;
     schoolPlaceholder: string;
+    schoolHelp: string;
     enrollment: string;
     enrollmentOptions: Record<"student" | "graduate", string>;
     department: string;
     departmentPlaceholder: string;
-    gradYear: string;
-    gradYearPlaceholder: string;
     intro: string;
     introHelp: (max: number) => string;
     introPlaceholder: string;
     links: string;
     linksHelp: string;
     linkLabel: (n: number) => string;
+    // AI（Gemini）による確認の説明と、登録内容の変更ページへの案内
+    aiNote: string;
+    editLink: { text: string; link: string };
     legalName: string;
     legalNameHelp: string;
     emailHelp: string;
+    // 電話番号（必須・非公開。決定 0014）
+    phone: string;
+    phoneHelp: string;
+    phonePlaceholder: string;
     documentsNote: string;
-    photoNote: string;
+    // プロフィール写真（任意。確認後に公開。決定 0014）
+    photo: string;
+    photoHelp: string;
+    photoChoose: string;
+    photoChange: string;
+    photoRemove: string;
+    photoUndoRemove: string;
+    photoProcessing: string;
+    photoPreviewAlt: string;
+    photoSelected: string;
+    photoNone: string;
+    /** 写真の権利の確認（写真を選んだときだけ出す。2026-12-13） */
+    photoRights: string;
+    photoUploadFailed: string;
+    photoErrors: Record<PhotoError, string>;
     eligibility: string;
     publish: string;
     review: string;
@@ -466,9 +514,27 @@ export type Dictionary = {
       intro: string;
       links: string;
       legalName: string;
+      photoRights: string;
+      phone: string;
       eligibility: string;
       publish: string;
     };
+  };
+  // 講師登録の内容の変更（/teachers/edit/。決定 0014）
+  teacherEdit: {
+    pageTitle: string;
+    lead: string;
+    sending: string;
+    saving: string;
+    emailStep: { heading: string; lead: string; help: string; submit: string };
+    codeStep: { heading: string; lead: string; label: string; help: string; submit: string; resend: string; back: string };
+    editStep: { heading: string; leadPublished: string; leadPending: string; pendingNote: string; privateHelp: string; save: string; saveNote: string };
+    done: { title: string; body: string; bodyReviewing: string; back: string };
+    photoReviewing: string;
+    photoRejected: string;
+    // 保存のときに時間切れになったら、入力を残したまま、その場でコードを受け取り直す
+    resumeReady: string;
+    errors: { code: string; session: string; rateLimited: string; notConnected: string; mailNotConfigured: string; failed: string };
   };
   paymentResult: { pageTitle: string; successTitle: string; successBody: string; cancelTitle: string; cancelBody: string; unknownBody: string; receipt: string; back: string };
   orderForm: {
@@ -624,6 +690,7 @@ export type Dictionary = {
   };
   library: {
     breadcrumb: string;
+    backToSearch: string; // 作品ページの上の「楽譜検索に戻る」（2026-12-13）
     home: string;
     scores: string;
     composers: string;

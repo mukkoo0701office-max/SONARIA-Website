@@ -4,6 +4,9 @@ import { chromium, devices } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import catalog from "../src/data/scores/catalog.json" with { type: "json" };
 
+// 作品ページの楽譜のダウンロードのリンク（#223 から download 属性を外し、別のタブで開く。紺のボタンがダウンロード、白地は「開く」）
+const DOWNLOAD_SEL = 'a[target="_blank"].bg-navy';
+
 const [base, outDir] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
 const log = [];
@@ -366,13 +369,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
   await section("pages-and-forms", async () => {
   // ナビの全ページが表示できるか（直接アクセス）
-  for (const path of ["scores", "bowing", "lessons", "recording", "performance", "community", "profile", "about", "contact", "legal/privacy"]) {
+  for (const path of ["scores", "bowing", "lessons", "recording", "performance", "community", "profile", "about", "contact", "legal/privacy", "services/music"]) {
     const res = await page.goto(`${base}/ja/${path}/`, { waitUntil: "networkidle" });
     check(`${vpName}: /ja/${path}/ loads`, res && res.status() === 200, String(res && res.status()));
   }
-  for (const path of ["bowing", "lessons", "recording", "community", "profile"]) {
+  for (const path of ["bowing", "lessons", "recording", "community", "profile", "services/music"]) {
     await page.goto(`${base}/ja/${path}/`, { waitUntil: "networkidle" });
-    await shot(page, `${vpName}-ja-${path}`);
+    await shot(page, `${vpName}-ja-${path.replace("/", "-")}`);
   }
   // 演奏依頼の見積もりフォーム: 未入力では確認へ進まず、送信先が未設定なら「届いていない」と表示する
   await page.goto(`${base}/ja/performance/`, { waitUntil: "networkidle" });
@@ -464,13 +467,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
   const openFilters = async () => {
-    const filterToggle = page.locator('button[aria-controls="score-filters"]');
+    // #223 から開閉ボタンは2つ（上の見出しと、パネルの一番下の「閉じる」帯）。上の見出し（先に出る方）を使う
+    const filterToggle = page.locator('button[aria-controls="score-filters"]').first();
     if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
     await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
   };
   // 2026-12-09: 絞り込みは PC でも既定で畳む（検索系の統一）。下の一覧（おすすめ・作曲家など）も畳む。広告は最下部に 1 枠
   {
-    const toggle = page.locator('button[aria-controls="score-filters"]');
+    const toggle = page.locator('button[aria-controls="score-filters"]').first();
     check(`${vpName}: score filters folded by default`, (await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) === "false" && !(await page.locator("#score-filters").isVisible()));
     check(`${vpName}: library browse sections folded`, (await page.locator("details:has(h2#by-composer)").evaluate((d) => !d.open)) === true);
     check(`${vpName}: scores page has 1 AdSense slot at the bottom`, (await page.locator('[data-ad-slot-preview="scores-search-bottom"], aside[aria-label="広告"]').count()) === 1);
@@ -648,7 +652,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
   // プレビュー環境では PDF をリリースの添付ファイルから取得する（ダウンロードのリンクが外部 URL になる）
   await page.goto(`${base}/ja/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
-  const dl = await page.locator("a[download]").first().getAttribute("href");
+  // #223 からダウンロードのリンクは download 属性が無く、別のタブで開く（target=_blank）。紺のボタンがダウンロード（白地は「開く」）
+  const dl = await page.locator(DOWNLOAD_SEL).first().getAttribute("href");
   check(`${vpName}: PDF download points to release asset`, Boolean(dl && dl.includes("/releases/download/scores-v1/")), String(dl));
   // Amazon の広告枠: ページ最下部の 1 枠だけ（運営者の指示 2026-11-27）。トラッキング ID と rel="sponsored"、関連作品より後
   const adSel = 'aside#amazon-search, aside[aria-labelledby="amazon-search"], aside[aria-labelledby="amazon-banner"], aside[aria-labelledby="amazon-related"]';
@@ -657,14 +662,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const adRel = await page.locator(`${adSel}`).first().locator("a").first().getAttribute("rel");
   check(`${vpName}: work page has exactly 1 Amazon slot`, adCount === 1, String(adCount));
   check(`${vpName}: Amazon link has tag and sponsored rel`, Boolean(adHref && adHref.includes("tag=mukkoo-22") && adRel && adRel.includes("sponsored")), `${adHref} ${adRel}`);
-  const order = await page.evaluate((sel) => {
-    const dl = document.querySelector("a[download]");
+  const order = await page.evaluate(([sel, dlSel]) => {
+    const dl = document.querySelector(dlSel);
     const ad = document.querySelector(sel);
     const related = document.querySelector("#related");
     const afterDl = dl && ad ? Boolean(dl.compareDocumentPosition(ad) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
     const afterRelated = related && ad ? Boolean(related.compareDocumentPosition(ad) & Node.DOCUMENT_POSITION_FOLLOWING) : true;
     return afterDl && afterRelated;
-  }, adSel);
+  }, [adSel, DOWNLOAD_SEL]);
   check(`${vpName}: Amazon slot is at the bottom (after downloads and related works)`, order);
   await page.locator(adSel).first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-amazon-banner`, false);
@@ -677,14 +682,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const adsense = page.locator(slotSel);
   check(`${vpName}: work page has 1 ad slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
   check(`${vpName}: ad slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
-  const adsenseOrder = await page.evaluate(([sel, slotSel]) => {
+  const adsenseOrder = await page.evaluate(([sel, slotSel, dlSel]) => {
     const after = (a, b) => Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const slot = document.querySelector(slotSel);
-    const dls = [...document.querySelectorAll("a[download]")];
+    const dls = [...document.querySelectorAll(dlSel)];
     const faq = document.querySelector('section[aria-labelledby="sources"]');
     const amazon = document.querySelector(sel);
     return dls.every((d) => after(d, slot)) && after(faq, slot) && after(slot, amazon);
-  }, [adSel, slotSel]);
+  }, [adSel, slotSel, DOWNLOAD_SEL]);
   check(`${vpName}: ad slot is after downloads + sources and before Amazon`, adsenseOrder);
   await adsense.first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-adsense`, false);
@@ -1029,6 +1034,35 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホームページ制作の販売ページ（個人向け）の見出し：区切り（span）ごとに1行に収まり、単語の途中で折れないか（2026-12-13 claude-hub #147）
+{
+  await section("web-personal-hero", async () => {
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const parts = await page.evaluate(() => {
+        const h1 = document.querySelector("main h1");
+        const lh = h1 ? parseFloat(getComputedStyle(h1).lineHeight) : 0;
+        return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
+      });
+      check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
+      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない
+      const eyebrow = await page.evaluate(() => {
+        const p = document.querySelector("main section[aria-labelledby='ws-title'] > p");
+        return [...(p?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) }));
+      });
+      check(`${width}: web/personal eyebrow is split into words`, eyebrow.length >= 2, String(eyebrow.length));
+      for (const e of eyebrow) check(`${width}: web/personal eyebrow word "${e.text}" stays on one line`, Math.round(e.h / e.lh) === 1, `${e.h}/${e.lh}`);
+      for (const p of parts) check(`${width}: web/personal hero part "${p.text}" stays on one line`, p.lines === 1, String(p.lines));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${width}: web/personal has no horizontal overflow`, overflow <= 0, String(overflow));
+      await page.screenshot({ path: `${outDir}/w${width}-hero-business-web-personal.png` });
+      await context.close();
+    }
+  });
+}
+
 // 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
 // 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
 {
@@ -1055,6 +1089,40 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${width}: ${work} bowing link carries the title`, href.includes("service=bowing") && href.includes("title="), href.slice(0, 120));
         await page.locator(banner).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${outDir}/w${width}-bowing-${work}.png` });
+      }
+      await context.close();
+    }
+  });
+}
+
+// 作品の概要文（2026-12-13 claude-hub #147 の概要の無い作品の穴埋め）。概要の段落と「参考資料」の IMSLP のリンクが出て、
+// 長い日本語・独語の文がスマホの幅 320・390 ではみ出さないか
+{
+  await section("work-summary", async () => {
+    const cases = [
+      ["ja", "schubert-piano-quintet-trout", "D.550"],
+      ["de", "franck-piano-quintet", "Marsick-Quartett"],
+      ["de", "rieding-violin-concerto-op35", "Klavierbegleitung"],
+      ["de", "brahms-viola-sonata-1", "Bratsche"],
+      ["ja", "chopin-cello-sonata-op65", "フランショーム"],
+      ["ja", "haydn-cello-sonatas-grutzmacher", "グリュッツマッハー"],
+      ["de", "arensky-variations-op35a", "Tschaikowskys"],
+    ];
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      for (const [locale, work, phrase] of cases) {
+        await page.goto(`${base}/${locale}/scores/${work}/`, { waitUntil: "networkidle" });
+        const summary = page.locator("p", { hasText: phrase }).first();
+        const shown = (await summary.count()) === 1;
+        check(`${width}: ${locale} ${work} shows the summary`, shown, phrase);
+        const imslp = await page.locator('a[href*="imslp.org"]', { hasText: "IMSLP" }).count();
+        check(`${width}: ${locale} ${work} shows the IMSLP reference`, imslp >= 1, String(imslp));
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${width}: ${locale} ${work} has no horizontal overflow`, overflow <= 0, String(overflow));
+        if (shown) await summary.scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${outDir}/w${width}-summary-${locale}-${work}.png` });
       }
       await context.close();
     }

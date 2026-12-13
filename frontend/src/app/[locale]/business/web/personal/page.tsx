@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import Container from "@/components/layout/Container";
+import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/business/BusinessPage";
 import ContentPicker from "@/components/business/ContentPicker";
@@ -49,11 +51,20 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <SalesViewTracker product="web" />
       {/* 1 メッセージ: 最初の画面に、いまの価格と申込ボタン（申込ボタン 1 か所目） */}
       <section aria-labelledby="ws-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
-        <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
-        {/* 語の切れ目（titleParts）でだけ改行する。390px で単語の途中で切れないように */}
-        <h1 id="ws-title" className="mt-2 text-balance font-brand text-[30px] leading-tight text-navy sm:text-[40px]">
+        {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
+        <p className="text-[13px] font-semibold tracking-wide text-muted">
+          {t.hero.eyebrow.split(" ").map((word, i) => (
+            <Fragment key={`${word}-${i}`}>
+              {i > 0 && " "}
+              <span className="inline-block whitespace-nowrap">{word}</span>
+            </Fragment>
+          ))}
+        </p>
+        {/* 語の切れ目（titleParts）でだけ改行する。320px でも1つの区切りが1行に収まるよう、スマホは 28px */}
+        <h1 id="ws-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">
           {t.hero.titleParts.map((part) => (
             <span key={part} className="inline-block">
               {part}

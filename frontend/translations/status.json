@@ -12,7 +12,7 @@
       "id": "dictionary",
       "locale": "de",
       "source": "dictionary",
-      "sourceHash": "b3b65853e4ccb370",
+      "sourceHash": "171f33379dd91939",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -1441,7 +1441,7 @@
       "id": "dictionary",
       "locale": "fr",
       "source": "dictionary",
-      "sourceHash": "b3b65853e4ccb370",
+      "sourceHash": "171f33379dd91939",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -2870,7 +2870,7 @@
       "id": "dictionary",
       "locale": "es",
       "source": "dictionary",
-      "sourceHash": "b3b65853e4ccb370",
+      "sourceHash": "171f33379dd91939",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -4299,7 +4299,7 @@
       "id": "dictionary",
       "locale": "it",
       "source": "dictionary",
-      "sourceHash": "b3b65853e4ccb370",
+      "sourceHash": "171f33379dd91939",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -9586,6 +9586,790 @@
       "locale": "it",
       "source": "workText:beethoven-piano-sonata-14",
       "sourceHash": "dbcb665fa5a2b7d7",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "de",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "cd7be359b4602e6e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "fr",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "cd7be359b4602e6e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "es",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "cd7be359b4602e6e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "it",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "cd7be359b4602e6e",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "de",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "d05f6515807d9439",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "fr",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "d05f6515807d9439",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "es",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "d05f6515807d9439",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "it",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "d05f6515807d9439",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "de",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "30d8d8511fe3818a",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "fr",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "30d8d8511fe3818a",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "es",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "30d8d8511fe3818a",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "it",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "30d8d8511fe3818a",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "de",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "d76c7cc6593db284",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "fr",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "d76c7cc6593db284",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "es",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "d76c7cc6593db284",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "it",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "d76c7cc6593db284",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "de",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "20b7750ce78e38d6",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "fr",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "20b7750ce78e38d6",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "es",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "20b7750ce78e38d6",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "it",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "20b7750ce78e38d6",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "de",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "4dc00f04a8a27a91",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "fr",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "4dc00f04a8a27a91",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "es",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "4dc00f04a8a27a91",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "it",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "4dc00f04a8a27a91",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "de",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "b0c1f4874884e788",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "fr",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "b0c1f4874884e788",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "es",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "b0c1f4874884e788",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "it",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "b0c1f4874884e788",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "de",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "eaa4c6b88b5750ea",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "fr",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "eaa4c6b88b5750ea",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "es",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "eaa4c6b88b5750ea",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "it",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "eaa4c6b88b5750ea",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "de",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "2865c55b5c5c5650",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "fr",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "2865c55b5c5c5650",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "es",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "2865c55b5c5c5650",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "it",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "2865c55b5c5c5650",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "de",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "4575b8ad4307e92f",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "fr",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "4575b8ad4307e92f",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "es",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "4575b8ad4307e92f",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "it",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "4575b8ad4307e92f",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "de",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "fr",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "es",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "it",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "de",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "fr",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "es",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "it",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "de",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "fr",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "es",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "it",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "de",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "fr",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "es",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "it",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "de",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "fr",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "es",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "it",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "de",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "ad9815f8f4a1d6da",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "fr",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "ad9815f8f4a1d6da",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "es",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "ad9815f8f4a1d6da",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "it",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "ad9815f8f4a1d6da",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "de",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "fr",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "es",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "it",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "de",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "fr",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "es",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "it",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "de",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "fr",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "es",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "it",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "de",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "fr",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "es",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "it",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "de",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "fr",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "es",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "it",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "de",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "fr",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "es",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "it",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "de",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "es",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "it",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "de",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "fr",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "es",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "it",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
       "status": "published"
     },
     {

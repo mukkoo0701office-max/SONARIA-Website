@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>STRAURA シフト管理（体験版）</title>
+  <link rel="stylesheet" href="css/app.css">
+  <!-- STRAURA: ここから tools/scheduler-demo/sync.sh が差し込む（写し元 sonaria-scheduler a05a8fb。直接編集しない） -->
+  <script src="straura-ga.js"></script>
+  <style>
+    /* 業務DX のページへ戻るリンク。色・角丸は体験版の css/app.css の変数と .btn を使う */
+    .straura-back { max-width: 1100px; margin: 0 auto; padding: 16px 16px 48px; border-top: 1px solid var(--line); }
+    .straura-back ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+    .straura-back .btn { text-decoration: none; }
+  </style>
+  <!-- STRAURA: ここまで -->
+</head>
+<body>
+  <div id="app"><p style="padding:24px">読み込み中… / Loading…</p></div>
+  <noscript><p style="padding:24px">JavaScript を有効にしてください。/ Please enable JavaScript.</p></noscript>
+  <!-- ビルド不要。読み込み順に意味がある（engine → i18n → store → app） -->
+  <script src="js/engine.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <!-- STRAURA: ここから tools/scheduler-demo/sync.sh が差し込む（直接編集しない） -->
+  <footer class="straura-back" data-straura-back>
+    <ul>
+      <li><a class="btn" data-straura-link="back" href="../../ja/business/dx/">STRAURA の業務DX のページへ戻る</a></li>
+      <li><a class="btn" data-straura-link="consult" href="../../ja/business/dx/#business-consult">相談する</a></li>
+    </ul>
+  </footer>
+  <script>
+    // 体験版の言語（js/app.js が html の lang を書き換える）に合わせて、戻るリンクの文言と行き先を日英で切り替える。
+    // 行き先は相対パス（GitHub Pages の確認用の /SONARIA-Website の下でも動くように）
+    (function () {
+      var copy = {
+        ja: { back: 'STRAURA の業務DX のページへ戻る', consult: '相談する', path: '../../ja/business/dx/' },
+        en: { back: 'Back to STRAURA Business automation', consult: 'Get in touch', path: '../../en/business/dx/' }
+      };
+      function apply() {
+        var c = document.documentElement.lang === 'en' ? copy.en : copy.ja;
+        var back = document.querySelector('[data-straura-link="back"]');
+        var consult = document.querySelector('[data-straura-link="consult"]');
+        if (!back || !consult) return;
+        back.textContent = c.back;
+        back.setAttribute('href', c.path);
+        consult.textContent = c.consult;
+        consult.setAttribute('href', c.path + '#business-consult');
+      }
+      apply();
+      if (window.MutationObserver) new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    })();
+  </script>
+  <!-- STRAURA: ここまで -->
+</body>
+</html>

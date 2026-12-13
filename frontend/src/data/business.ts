@@ -45,13 +45,16 @@ export type BusinessProduct = {
   id: ProductId;
   unit: BusinessUnit;
   status: ProductStatus;
+  /** 体験版の場所（frontend/public/ の下の静的ファイル。Next のページではない）。体験版は売る導線ではない */
+  demoPath?: string;
 };
 
 // 運営者の決定（2026-12-01）: 3 商品とも「開発中」。シフト希望管理は飲食店に限定しない
 // 2026-12-10（docs/decisions/0013）: ホームページテンプレートの商品はホームページ制作（販売ページ）に置き換えたため、一覧から外した
 export const businessProducts: readonly BusinessProduct[] = [
   { id: "booking", unit: "web", status: "development" },
-  { id: "shift-requests", unit: "dx", status: "development" },
+  // 2026-12-13（docs/decisions/0017）: 体験版を /demo/shift/ に置き、ここから入れる。状態は開発中のまま。売る導線は作らない
+  { id: "shift-requests", unit: "dx", status: "development", demoPath: "/demo/shift/" },
 ];
 
 /**
@@ -64,7 +67,8 @@ export function isPurchasable(product: BusinessProduct): false {
   return false;
 }
 
-type ProductCopy = { name: string; description: string };
+// demo は体験版（BusinessProduct の demoPath）がある商品だけに書く。ボタンの文言と一言の説明
+type ProductCopy = { name: string; description: string; demo?: { button: string; note: string } };
 
 type BusinessCopy = {
   statusLabel: string;
@@ -110,7 +114,11 @@ const ja: BusinessCopy = {
     },
     "shift-requests": {
       name: "シフト希望管理",
-      description: "スタッフがカレンダーで希望の日付と時間帯を提出し、管理者が必要な人数と希望を見ながらシフトを作る仕組みです。確定したシフトは、スタッフが Web で確認できるようにする予定です。",
+      description: "スタッフがカレンダーで希望の日付と時間帯を提出し、管理者が必要な人数と希望を見ながらシフトを作る仕組みです。確定したシフトは、スタッフが Web で確認できます。",
+      demo: {
+        button: "体験版を開く",
+        note: "店長とスタッフの両方の画面を、ブラウザだけで試せます。入力した内容は、お使いのブラウザの中だけに保存されます。",
+      },
     },
   },
   index: {
@@ -164,7 +172,11 @@ const en: BusinessCopy = {
     },
     "shift-requests": {
       name: "Shift request management",
-      description: "Staff pick the dates and time slots they can work on a calendar, and the manager builds the rota from the staffing needs and those requests. Staff will be able to view confirmed shifts on the web.",
+      description: "Staff pick the dates and time slots they can work on a calendar, and the manager builds the rota from the staffing needs and those requests. Staff can view confirmed shifts on the web.",
+      demo: {
+        button: "Try the demo",
+        note: "Try both the manager's and the staff screens right in your browser. Anything you enter is saved only in your browser.",
+      },
     },
   },
   index: {

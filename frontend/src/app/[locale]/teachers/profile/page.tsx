@@ -8,7 +8,8 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).teacherProfile.pageTitle } : {};
+  // 講師の内容はページを開いたときに読む（決定 0014）。静的な HTML はどの講師でも同じで、canonical も 1 つになるため、検索エンジンには載せない
+  return isLocale(locale) ? { title: getDictionary(locale).teacherProfile.pageTitle, robots: { index: false, follow: true } } : {};
 }
 
 // 講師の簡易プロフィール（/teachers/profile/?id=...）

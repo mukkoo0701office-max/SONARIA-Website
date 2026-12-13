@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackSales } from "@/lib/salesFunnel";
 import Stepper from "@/components/forms/Stepper";
 import { ConsentField, HoneypotField, Opt, RadioCards, TextField, copyRows, emailPattern, inputClass, showHeading } from "@/components/forms/FormParts";
 import { useCampaignStatus } from "@/components/business/WebCampaign";
@@ -71,6 +72,7 @@ export default function WebOrderForm() {
     const q = readApplyQuery(window.location.search);
     if (q.template) setTemplate(q.template);
     if (q.from) setFrom(q.from);
+    trackSales("form", "web");
   }, []);
 
   const headingRef = useRef<HTMLHeadingElement>(null);

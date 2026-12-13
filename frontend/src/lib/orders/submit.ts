@@ -3,6 +3,7 @@
 // 静的書き出しのため API Routes は使わない。
 // 注: NEXT_PUBLIC_* はビルド時に文字列へ置き換わるため、process.env.XXX と直接書く（動的に参照すると置き換わらない）
 import { trackEvent } from "@/lib/analytics";
+import { trackSales } from "@/lib/salesFunnel";
 
 /** 申込の直後の支払い（サーバーが決める。none なら運営者が確認してから案内する） */
 export type NextPayment =
@@ -144,6 +145,7 @@ export async function submitWebOrder(payload: unknown): Promise<WebOrderResult> 
     }
     if (!res.ok) return { status: "error", message: `HTTP ${res.status}` };
     trackEvent("generate_lead", { form: "web_order" });
+    trackSales("submit", "web");
     return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, slot: parseSlot(data.campaign) };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "network" };
