@@ -108,8 +108,8 @@ def build_positions(path: Path):
     names = {}
     for props, ring in read_n03_features(path):
         code = str(props.get("N03_007") or "").strip()
-        if not re.fullmatch(r"\d{5}", code):
-            continue  # 所属未定地など
+        if not re.fullmatch(r"\d{5}", code) or code.endswith("000"):
+            continue  # 所属未定地（都道府県のコード）など
         city = (props.get("N03_004") or "").strip()
         ward = (props.get("N03_005") or "").strip()
         name = city + ward if ward and not city.endswith(ward) else city
