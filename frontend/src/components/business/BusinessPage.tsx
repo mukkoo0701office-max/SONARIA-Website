@@ -62,19 +62,33 @@ export function ProductList({ locale, unit, exclude = [] }: { locale: Locale; un
     <section className="mt-10" aria-labelledby={`products-${unit}`}>
       <SectionHeading id={`products-${unit}`}>{t.productsHeading}</SectionHeading>
       <ul className="mt-4 grid gap-4">
-        {products.map((p) => (
-          <li key={p.id} className="rounded-card border border-line bg-paper p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-navy">{t.products[p.id].name}</h3>
-              <span className="inline-flex items-center rounded-full border border-navy px-3 py-1 text-[12px] text-navy">
-                <span className="sr-only">{t.statusLabel}: </span>
-                {t.status[p.status]}
-              </span>
-            </div>
-            <p className="mt-2 text-[14px] leading-relaxed">{t.products[p.id].description}</p>
-            {!isPurchasable(p) && <p className="mt-3 text-[12px] text-muted">{t.notForSale}</p>}
-          </li>
-        ))}
+        {products.map((p) => {
+          const demo = t.products[p.id].demo;
+          return (
+            <li key={p.id} className="rounded-card border border-line bg-paper p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-[15px] font-bold text-navy">{t.products[p.id].name}</h3>
+                <span className="inline-flex items-center rounded-full border border-navy px-3 py-1 text-[12px] text-navy">
+                  <span className="sr-only">{t.statusLabel}: </span>
+                  {t.status[p.status]}
+                </span>
+              </div>
+              <p className="mt-2 text-[14px] leading-relaxed">{t.products[p.id].description}</p>
+              {/* 体験版（2026-12-13 docs/decisions/0017）。試すためのリンクで、申し込み・購入の導線ではない */}
+              {p.demoPath && demo && (
+                <div className="mt-4">
+                  <p className="text-[13px] leading-relaxed text-muted">{demo.note}</p>
+                  <div className="mt-3">
+                    <ButtonLink href={withBasePath(p.demoPath)} staticFile>
+                      {demo.button}
+                    </ButtonLink>
+                  </div>
+                </div>
+              )}
+              {!isPurchasable(p) && <p className="mt-3 text-[12px] text-muted">{t.notForSale}</p>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

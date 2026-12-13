@@ -115,9 +115,9 @@ const ja: AdvisoryLpCopy = {
   pricing: {
     heading: "料金と払い方",
     lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。",
-    notes: ["料金は税込みです。お支払いはクレジットカードだけです。", "どの払い方も、期間ごとに自動で更新します。", "解約は、お支払いの管理画面（Stripe）からいつでも手続きでき、今の期間の終わりで解約になります。", "お支払いが止まった場合は、再請求のあと自動で解約になります。"],
-    minTerm: (months: number) => `月払いは、最初の${months}か月が最低期間です。`,
-    refund: "途中で解約した場合の返金の扱いは準備中です。決まりしだい利用規約に載せ、それまでお申し込みの受付は始めません。",
+    notes: ["料金は税込みです。お支払いはクレジットカードだけです。", "6か月払いと12か月払いは、お申し込みのときにその期間の分を一括でお支払いいただきます。", "どの払い方も、期間ごとに自動で更新し、同じ金額を請求します。", "解約は、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日まで使え、その日で終わります。"],
+    minTerm: (months: number) => `月払いは、最初の${months}か月が契約期間です（最低支払総額は月額の${months}か月分）。途中で解約の手続きをしても、${months}か月目の最後の日まで請求が続きます。`,
+    refund: "お客様のご都合で解約した場合、お支払いいただいた料金は返金しません（前払いの残りの期間の分も同じです）。STRAURA の都合で提供できなくなった場合や、誤った請求の場合は返金します。詳しくは利用規約をご覧ください。",
   },
   flow: {
     heading: "お申し込みから始めるまで",
@@ -135,7 +135,7 @@ const ja: AdvisoryLpCopy = {
       { q: "どの AI を使えばよいですか。", a: "Claude をおすすめしていますが、ほかの AI でもかまいません。AI の利用料はお客様のご負担です。無料のプランで足りるかは、ホームページの作りと更新の量によって変わるので、最初の1か月で一緒に確かめます。" },
       { q: "更新を代わりにやってもらえますか。", a: "毎回の更新の代行はしていません。お客様がご自身で直せるよう、直し方をお伝えし、AI で直したところを公開の前に確認します（月4回まで）。" },
       { q: "ほかの会社で作ったホームページでも申し込めますか。", a: "申し込めます。ホームページの作りによって、AI で直せる範囲が変わります。お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りいただければ、対応できるかをお答えします。" },
-      { q: "途中でやめられますか。", a: "期間ごとに自動で更新し、お支払いの管理画面（Stripe）からいつでも解約の手続きができます。解約は今の期間の終わりになります。月払いに最低期間を設ける場合は、料金の欄に表示します。途中で解約した場合の返金の扱いは準備中です。" },
+      { q: "途中でやめられますか。", a: "次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから解約の手続きができます。今の期間の最後の日まで使え、その日で終わります。月払いは最初の3か月が契約期間です。お客様のご都合で解約した場合、お支払いいただいた料金は返金しません。" },
       { q: "楽譜ページに広告を出せますか。", a: "顧問の料金には広告は含まれません。顧問をご契約の方は、別料金のオプションで STRAURA の楽譜ページに広告を出せます。" },
       { q: "ホームページを新しく作るところから頼めますか。", a: "新しく作る場合は、ホームページ制作のパッケージ、または企業・事業者向けの個別のお見積もりをご覧ください。" },
     ],
@@ -203,9 +203,9 @@ const en: AdvisoryLpCopy = {
   pricing: {
     heading: "Prices and payment options",
     lead: "Choose one of three payment options. The longer the prepaid period, the lower the price per month.",
-    notes: ["Prices include tax. Payment is by credit card only.", "Every option renews automatically at the end of each period.", "You can cancel at any time from the payment management page (Stripe); the cancellation takes effect at the end of the current period.", "If a payment fails, the contract ends automatically after the retry attempts."],
-    minTerm: (months: number) => `With monthly payment, the minimum term is the first ${months} months.`,
-    refund: "Refunds for cancellations during a period are still being decided. We will add the policy to the terms of service once it is decided, and we will not accept applications until then.",
+    notes: ["Prices include tax. Payment is by credit card only.", "With the 6-month and 12-month options, you pay for the whole period in one payment when you apply.", "Every option renews automatically at the end of each period, and the same amount is charged again.", "To cancel, use the payment management page (Stripe) or the contact page by the day before the next billing date. You can use the service until the last day of the current period, and it ends on that day."],
+    minTerm: (months: number) => `With monthly payment, the first contract term is ${months} months (the minimum total is ${months} months of fees). If you cancel during that term, billing continues until the last day of month ${months}.`,
+    refund: "If you cancel for your own reasons, fees already paid are not refunded (including the remaining months of a prepaid period). We refund if STRAURA can no longer provide the service for its own reasons, or if we charged you in error. See the terms of service for details.",
   },
   flow: {
     heading: "From application to the start",
@@ -223,7 +223,7 @@ const en: AdvisoryLpCopy = {
       { q: "Which AI should I use?", a: "We recommend Claude, but other AI tools are fine too. The AI fees are paid by you. Whether a free plan is enough depends on your website and how often you update it; we check this together in the first month." },
       { q: "Can you make the updates for me?", a: "We do not make each update for you. We teach you how to make changes yourself and check your AI-made changes before publishing (up to 4 times a month)." },
       { q: "Can I apply with a website built by another company?", a: "Yes. What your AI can change depends on how the website is built. Before applying, send us your website address through the contact page and we will tell you whether we can help." },
-      { q: "Can I stop partway?", a: "The contract renews automatically each period, and you can cancel at any time from the payment management page (Stripe). The cancellation takes effect at the end of the current period. If monthly payment has a minimum term, it is shown in the prices section. Refunds for cancellations during a period are still being decided." },
+      { q: "Can I stop partway?", a: "You can cancel from the payment management page (Stripe) or the contact page by the day before the next billing date. You can use the service until the last day of the current period, and it ends on that day. With monthly payment, the first contract term is 3 months. If you cancel for your own reasons, fees already paid are not refunded." },
       { q: "Can I place an ad on the score pages?", a: "The advisory price does not include ads. Advisory clients can place ads on STRAURA's score pages as a separately priced option." },
       { q: "Can you build a new website from scratch?", a: "For a new website, see the website production package or the individually quoted plans for companies and businesses." },
     ],
@@ -304,7 +304,7 @@ export type AdsLpCopy = {
 const adsJa: AdsLpCopy = {
   meta: {
     title: "楽譜ページの広告",
-    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります。",
+    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。料金は、1か月に表示する回数の上限を決めた固定の月額です。",
   },
   hero: {
     eyebrow: "STRAURA の広告",
@@ -321,7 +321,7 @@ const adsJa: AdsLpCopy = {
       { title: "載せる前の確認", body: "画像と文は、載せる前に STRAURA が確認します。載せられない業種や表現は、利用規約に書いています。" },
     ],
     priceHeading: "料金",
-    price: ["月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります（上限 ÷ 1,000 × 単価）。", "単価と上限、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、毎月自動で更新します。Web・AI 顧問の契約が終わると、その時点で広告枠も解約になり、広告の表示を止めます。"],
+    price: ["料金は、1か月に表示する回数の上限を決めた、固定の月額です。実際に表示した回数で金額は変わりません。上限は最大の回数で、最低の表示回数を保証するものではありません。", "月額と上限の回数、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、1か月ごとに自動で更新します。広告枠だけをやめるときは、今の1か月の期間の最後の日で止めます。Web・AI 顧問の契約が終わると、その時点で広告枠も終わり、広告を止めます。どちらの場合も、その期間の料金は返金しません。"],
     howHeading: "お申し込みのしかた",
     how: ["Web・AI 顧問をご契約のうえ、お問い合わせから「広告枠を付けたい」とご連絡ください。", "分野と内容をうかがい、お支払いの画面のリンクをお送りします。"],
     toAdvisory: "Web・AI 顧問を見る",
@@ -338,7 +338,7 @@ const adsJa: AdsLpCopy = {
 const adsEn: AdsLpCopy = {
   meta: {
     title: "Ads on the score pages",
-    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The monthly price is set by the monthly impression limit and the price per 1,000 impressions.",
+    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The price is a fixed monthly fee with a set monthly impression limit.",
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
@@ -355,7 +355,7 @@ const adsEn: AdsLpCopy = {
       { title: "Review before publishing", body: "STRAURA reviews the image and text before publishing. Businesses and expressions we cannot accept are listed in the terms of service." },
     ],
     priceHeading: "Price",
-    price: ["The monthly price is set by the monthly impression limit and the price per 1,000 impressions (limit ÷ 1,000 × unit price).", "We tell you the unit price, the limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. When the Web & AI advisory contract ends, the ad slot is cancelled at the same time and the ad stops appearing."],
+    price: ["The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum.", "We tell you the monthly fee, the impression limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. If you stop only the ad slot, it stops on the last day of the current one-month period. When the Web & AI advisory contract ends, the ad slot ends at the same time and the ad stops appearing. In either case, the fee for that period is not refunded."],
     howHeading: "How to apply",
     how: ["Sign up for the Web & AI advisory, then tell us through the contact page that you would like an ad slot.", "After hearing your field and content, we send you a link to the payment page."],
     toAdvisory: "See the Web & AI advisory",
