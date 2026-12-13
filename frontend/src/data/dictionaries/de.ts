@@ -47,6 +47,12 @@ export const de: Dictionary = {
     search: "Noten suchen",
     about: "Über uns",
     contact: "Kontakt",
+    groupMenu: (label) => `Menü „${label}“ öffnen`,
+    subnavLabel: (label) => `Seiten: ${label}`,
+    searchLabel: "Noten suchen",
+    searchPlaceholder: "Titel oder Komponist",
+    searchOpen: "Notensuche öffnen",
+    searchClose: "Notensuche schließen",
     groups: {
       open: { label: "STRAURA Open", lead: "Kostenlose Notenbibliothek und Lehrersuche" },
       music: { label: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
@@ -66,6 +72,17 @@ export const de: Dictionary = {
       company: { label: "Websites für Unternehmen", desc: "Buchung, Zahlungen und mehr, individuell angeboten" },
       webIndex: { label: "Web & KI im Überblick", desc: "Alle Angebote auf einen Blick" },
       dx: { label: "Digitalisierung", desc: "Digitale Werkzeuge für Schulen und Geschäfte" },
+    },
+  },
+  musicServices: {
+    title: "Musik-Services",
+    lead: "Die Musik-Services von STRAURA: Geigenunterricht, Fingersätze und Striche in Ihren Noten, Fernaufnahmen sowie Live-Auftritte bei Konzerten und Veranstaltungen. Wie Sie anfragen, steht auf der jeweiligen Seite.",
+    more: (name) => `Zu: ${name}`,
+    items: {
+      lessons: { heading: "Unterricht", body: "Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen. Der Unterricht findet in Ota-ku (Tokio) oder als Hausbesuch statt." },
+      bowing: { heading: "Striche & Fingersätze", body: "Für alle, die nicht weiterkommen, weil Fingersätze oder Bogenstriche nicht feststehen. Wir tragen sie vorab in Ihre Stimme ein, damit Sie gleich mit dem Üben beginnen können." },
+      recording: { heading: "Aufnahmeanfragen", body: "Für Songs, Film und Video, Hintergrundmusik, Demos und Wettbewerbsaufnahmen, die eine Live-Geige brauchen. Ein Fernaufnahme-Service, der vollständig per Dateiaustausch abläuft. Alle Genres." },
+      performance: { heading: "Auftrittsanfragen", body: "Für Konzerte, Veranstaltungen, Zeremonien und Feiern mit Live-Musik. Nennen Sie uns Datum, Budget und Besetzung; wir prüfen die Einzelheiten und senden Ihnen ein Angebot. Angebote sind kostenlos." },
     },
   },
   footer: {
