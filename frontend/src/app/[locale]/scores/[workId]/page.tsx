@@ -17,6 +17,7 @@ import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
 import WorkVideo from "@/components/library/WorkVideo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import BackToSearchLink from "@/components/library/BackToSearchLink";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
 import { catalogLabel, catalogSuffix, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
@@ -172,10 +173,7 @@ export default async function WorkPage({ params }: Props) {
   return (
     <Container className="pb-12">
       {/* 2026-12-13 運営者の指示: 作品ページの上から、いつでも楽譜検索の画面へ戻れるようにする（パンくずだけでは小さく分かりにくい） */}
-      <Link href={localizedPath(locale, pagePaths.scores)} className="tactile mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle">
-        <span aria-hidden="true">←</span>
-        {t.backToSearch}
-      </Link>
+      <BackToSearchLink href={localizedPath(locale, pagePaths.scores)} label={t.backToSearch} />
       <Breadcrumbs
         label={t.breadcrumb}
         items={[

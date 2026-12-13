@@ -15,6 +15,7 @@ import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/s
 import { sanitizeSelection } from "@/lib/scores/stages";
 import { formLabel } from "@/lib/scores/forms";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
+import { LAST_SEARCH_KEY } from "@/components/library/BackToSearchLink";
 
 // 承認済みプロトタイプ（prototypes/score-search-ui-v1.html）の検索 UI を部品化したもの。
 // 振る舞いの基準: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md「Search page reference interaction contract」
@@ -65,6 +66,12 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   useEffect(() => {
     if (!ready) return;
     const next = `${window.location.pathname}${filtersToSearch(filters)}`;
+    // 作品ページの「楽譜検索に戻る」が同じ条件に戻れるよう、最後の条件をこの端末に覚えておく（2026-12-13）
+    try {
+      window.sessionStorage.setItem(LAST_SEARCH_KEY, filtersToSearch(filters));
+    } catch {
+      // 保存が使えない環境では覚えない
+    }
     if (next !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", next);
     }
