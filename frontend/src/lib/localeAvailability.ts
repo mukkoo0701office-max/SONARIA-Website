@@ -46,6 +46,8 @@ export function partialLocalePaths(): PartialLocalePaths {
   add(advisoryTermsPagePath, ["ja"]);
   // ホームページの更新サポートの申込と利用規約も日本語だけ（claude-hub Issue #206）
   add(supportApplyPath, ["ja"]);
+  // 更新サポートの案内ページはまだ無い（申込ページだけ）。言語の切り替えは /business/web/ まで上がる
+  add("/business/web/support/", []);
   add(supportTermsPagePath, ["ja"]);
   // 法務のページの一覧（/legal/）は無いので、規約が無い言語ではさらに上（トップ）へ移動させる
   add("/legal/", []);
