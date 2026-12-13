@@ -252,22 +252,22 @@ export function hasBadWord(title: string): boolean {
 }
 
 // ── 話す動画（2026-12-13 運営者の指示：純粋な音楽動画だけにする） ─────────────
-// 曲名に出る語（Introduction・Story・Legend など）は入れない。作品の題名に当たらないことは単体テストで全作品を確かめる
+// 英語の複数形（lessons・interviews など）は語のあとの s / es で当てる。曲名に出る語（Introduction・Story・Legend など）は入れない。作品の題名に当たらないことは単体テストで全作品を確かめる
 const TALK_WORDS = [
   // 英語
   "talk", "talks", "podcast", "interview", "lecture", "masterclass", "master class", "analysis", "analyse", "analyze", "analysing", "analyzing",
-  "analyzed", "explained", "explains", "explanation", "documentary", "review", "vlog", "commentary", "q a", "discussion", "webinar",
+  "analyzed", "explained", "explains", "explanation", "documentary", "documentaries", "review", "vlog", "commentary", "q a", "discussion", "webinar",
   "pre concert", "behind the scenes", "making of", "unboxing", "tips", "trailer", "teaser", "reacts", "breakdown", "lesson", "tutorial",
   "how to", "in conversation", "conversation", "speech",
   // ドイツ語・フランス語（アクセントを外した形。題名も normalize でアクセントを外してから照合する）
-  "gesprach", "einfuhrung", "werkeinfuhrung", "vortrag", "analyse", "meisterkurs", "dokumentation", "erklart",
+  "gesprach", "einfuhrung", "werkeinfuhrung", "vortrag", "vortrage", "erklarung", "analyse", "meisterkurs", "dokumentation", "erklart",
   "entretien", "conference", "explication", "lecon", "documentaire", "presentation",
   // 日本語（前後が文字でも当てる）。曲名・楽章名・団体名に出る語（ラジオ・特集・比較・お話・語り・生配信）は入れない
   "トーク", "対談", "インタビュー", "講座", "講義", "講演", "レクチャー", "授業", "解説", "紹介", "語る", "語ります", "雑談", "お話し",
   "お話会", "マスタークラス", "練習法", "弾き方", "コツ", "考察", "聴きどころ", "喋", "しゃべ", "ポッドキャスト", "レビュー", "分析", "予告",
   "メイキング", "ドキュメンタリー", "対話", "質問", "レッスン",
 ];
-const TALK_RE = new RegExp(`(^|[^\\p{L}\\p{N}])(${TALK_WORDS.filter((w) => /^[\x00-\x7f]+$/.test(w)).map((w) => normalize(w).replace(/\s+/g, "\\s*")).join("|")})(?=$|[^\\p{L}\\p{N}])`, "u");
+const TALK_RE = new RegExp(`(^|[^\\p{L}\\p{N}])(${TALK_WORDS.filter((w) => /^[\x00-\x7f]+$/.test(w)).map((w) => normalize(w).replace(/\s+/g, "\\s*")).join("|")})(?:s|es)?(?=$|[^\\p{L}\\p{N}])`, "u");
 const TALK_JA = TALK_WORDS.filter((w) => /[^\x00-\x7f]/.test(w)).map(normalize);
 /** 話すのが中心になりやすい YouTube の分類（ハウツー・ニュース・科学と技術）。教育（27）は音楽大学などが演奏の録画を上げることがあるので外さず、点を下げる */
 const TALK_CATEGORIES = new Set(["25", "26", "28"]);

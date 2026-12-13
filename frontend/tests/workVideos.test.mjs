@@ -317,6 +317,11 @@ test("話す動画は候補にしない（題名の語・分類）", () => {
     "ベートーヴェン Op.18-1 の聴きどころ",
     "ベートーヴェン Op.18-1 講演",
     "ベートーヴェン Op.18-1 を考察",
+    "Beethoven Op.18 No.1 Lessons",
+    "Beethoven Op.18 No.1 Interviews",
+    "Masterclasses: Beethoven Op. 18 No. 1",
+    "Beethoven Op.18 Documentaries",
+    "Beethoven Op. 18 – Vorträge",
   ]) {
     assert.ok(hasTalkWord(t), t);
     assert.deepEqual(rankCandidates(beethoven, [cand({ title: t })]), [], t);
