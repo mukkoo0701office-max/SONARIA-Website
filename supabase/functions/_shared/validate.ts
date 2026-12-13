@@ -228,6 +228,8 @@ export function validateSubmission(input: unknown): Accepted | Rejected {
     const photo = input.photo === undefined || input.photo === null ? null : str(input.photo);
     if (photo !== null && !PHOTO_UPLOAD_PATH.test(photo)) errors.push("photo: invalid path");
     if (ag.eligibility !== true || ag.publish !== true || ag.privacy !== true) errors.push("agreements: all required");
+    // 写真を送るときは、写真の権利の確認が要る（2026-12-13 運営者の決定）
+    if (photo !== null && ag.photoRights !== true) errors.push("agreements.photoRights: required with photo");
     if (pv.ok && phone) teacher = { public: pv.value, phone, photo };
   }
 

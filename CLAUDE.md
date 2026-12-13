@@ -109,7 +109,7 @@
 - フォームの受付・管理画面のデータ・お支払いの記録は **Supabase**（Edge Functions と Postgres。`supabase/`）
 - カード決済は Stripe（**本番の鍵は運営者の承認まで使わない**）。銀行振込は日本国内のみで、振込先は管理画面の「料金」から登録する（リポジトリに置かない）
 - レッスンの予定は Apple カレンダー（CalDAV）に同期する（`docs/lessons/APPLE_CALENDAR.md`）
-- 講師はフォーム（`/teachers/register/`）から申請 → 在籍・卒業を AI（Gemini の無料枠）が公開ページで確認できた講師は自動で掲載し、確認できなければ管理人が確認して承認した講師だけを掲載する。掲載中の講師はデータベース（`public.published_teachers()`）からページを開いたときに読む。管理人はいつでも非公開・却下にできる（2026-12-10 運営者の決定 `docs/decisions/0014-teacher-auto-publish-20261210.md`）
+- 講師はフォーム（`/teachers/register/`）から申請 → 在籍・卒業を AI（Gemini の有料の利用枠。月 5 ドルまで。本名・メール・電話番号は送らない）が公開ページで確認できた講師は自動で掲載の対象にし、確認できなければ管理人が確認書類で確かめた講師だけを掲載の対象にする。自己申告だけでは載せない。サイトに出すのは、管理画面の「掲載の開始」を入れてから（目安は掲載待ち 20 人。2026-12-13 運営者の決定）。掲載中の講師はデータベース（`public.published_teachers()`）からページを開いたときに読む。管理人はいつでも非公開・却下にできる（2026-12-10 運営者の決定 `docs/decisions/0014-teacher-auto-publish-20261210.md`）
 - 詳細: `docs/payments/PAYMENTS_DESIGN.md`、`docs/admin/ADMIN_UX_PLAN.md`、`docs/setup-backend.md`
 
 ---

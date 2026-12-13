@@ -132,6 +132,8 @@ Deno.serve(async (req) => {
         const photo = body.photo === undefined || body.photo === null ? null : str(body.photo);
         if (photo !== null) {
           if (!PHOTO_UPLOAD_PATH.test(photo)) return json(400, { error: "invalid", errors: ["photo: invalid path"] }, origin);
+          // 写真の権利の確認（2026-12-13 運営者の決定）
+          if (body.photoRights !== true) return json(400, { error: "invalid", errors: ["photoRights: required with photo"] }, origin);
           const found = await sql`select 1 from storage.objects where bucket_id = ${PHOTO_UPLOAD_BUCKET} and name = ${photo}`;
           if (found.length !== 1) return json(400, { error: "invalid", errors: ["photo: not uploaded"] }, origin);
         }

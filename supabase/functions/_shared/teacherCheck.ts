@@ -1,9 +1,11 @@
 // 講師の AI 確認（在籍・卒業・文面・写真）を順番待ちから取り出して行う。決定: docs/decisions/0014-teacher-auto-publish-20261210.md
 // 呼ばれる場所: 受付関数 submit（申請の直後）・teacher-edit（変更の保存の直後）・teacher-check（毎時の定期処理・管理画面の写真の承認）
 // - どの呼び出しも「データベースの状態が示す仕事」だけをする。何度呼ばれても結果は同じ（同じ講師を二重に処理しない）
-// - Gemini の 1 日の上限に達したら、その日は呼ばずに延期する。3 回続けて確認できなければ管理人の判断に回す
+// - Gemini は月の金額の上限（既定 5 ドル）に届いたら、その月は呼ばずに翌月へ延期する（申請の受付は止めない）。
+//   混み合いの応答（429）は 1 時間後に回す。3 回続けて確認できなければ管理人の判断に回す
+// - Gemini に送るのは公開予定の情報だけ。在籍・卒業の照合も表示名で行い、本名・メール・電話は送らない（2026-12-13 運営者の決定）
 // - ページの本文・写真は保存しない（要約と根拠の引用だけを残す）
-import { callGemini, buildContentRequest, buildPhotoRequest, buildVerifyRequest, geminiConfig, parseContentResponse, parsePhotoResponse, parseVerifyResponse, type GeminiConfig, type GeminiResult } from "./gemini.ts";
+import { callGemini, buildContentRequest, buildPhotoRequest, buildVerifyRequest, costMicroUsd, geminiConfig, parseContentResponse, parsePhotoResponse, parseVerifyResponse, type GeminiConfig, type GeminiResult } from "./gemini.ts";
 import { MUSIC_SCHOOLS } from "./musicSchools.ts";
 import { sanitizeJpeg } from "./jpeg.ts";
 import { safeFetchText, type FetchedPage } from "./safeFetch.ts";
@@ -19,7 +21,6 @@ type Claimed = {
   is_test: boolean;
   verification: string;
   content_review: "none" | "pending" | "needs_admin";
-  legal_name: string;
   current: TeacherPublic;
   pending: TeacherPublic | null;
   photo_review: "none" | "pending" | "approved" | "rejected" | "needs_admin";
@@ -97,9 +98,23 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(s);
 }
 
-async function aiTake(sql: Sql, max: number): Promise<boolean> {
-  const r = (await sql`select private.ai_take(${max}::int) as ok`)[0] as { ok: boolean } | undefined;
+/** 1 回分の余裕（100 万分の 1 ドル単位）。この分を残して月の上限で止め、上限を超えないようにする */
+const AI_MARGIN_MICRO = 20000;
+
+async function aiTake(sql: Sql, cfg: GeminiConfig): Promise<boolean> {
+  const r = (await sql`select private.ai_take(${cfg.monthlyCapMicro}::bigint, ${AI_MARGIN_MICRO}::bigint) as ok`)[0] as { ok: boolean } | undefined;
   return r?.ok === true;
+}
+
+/** 呼んだ分の金額を月の利用に足す（失敗した応答でも、トークンが数えられていれば足す） */
+async function aiRecord(sql: Sql, cfg: GeminiConfig, r: GeminiResult<unknown>): Promise<void> {
+  const cost = costMicroUsd(r.usage, cfg.price);
+  if (cost > 0) await sql`select private.ai_record(${cost}::bigint)`;
+}
+
+/** 在籍・卒業の照合に渡す名前（公開する表示名だけ。本名は渡さない） */
+export function verifyNames(target: Pick<TeacherPublic, "displayName">): string[] {
+  return [target.displayName];
 }
 
 async function nextReset(sql: Sql): Promise<string> {
@@ -118,9 +133,10 @@ export function contentRequestFor(target: TeacherPublic) {
 /** 1 人分の確認 */
 async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
   const cfg = geminiConfig(env);
-  const dailyMax = Math.max(1, Number(env("GEMINI_DAILY_LIMIT") || "200") || 200);
   const out: Outcome = { content: "skip", photo: "skip", summary: {} };
-  let limitHit = false;
+  // capHit: 月の上限に届いた（翌月まで止める）／busy: 混み合い（1 時間後に回す）
+  let capHit = false;
+  let busy = false;
 
   // ── 内容（文面と在籍・卒業の記載） ──
   // 順番: 1) 機械的な検査（AI なし） 2) 文面の AI 確認（公開プロフィールの全項目だけ） 3) 在籍・卒業の記載の AI 確認（ページの本文だけ）
@@ -143,19 +159,20 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
         out.publish = d.publish;
         return d;
       };
-      // AI の呼び出し（1 日の上限・上限の応答・一時的な失敗を見分ける）。null なら out に延期か管理人行きを書いた
+      // AI の呼び出し（月の上限・混み合い・一時的な失敗を見分ける）。null なら out に延期か管理人行きを書いた
       const ask = async <T,>(cfg: GeminiConfig, req: unknown, parse: (b: unknown) => T | null, key: string): Promise<T | null> => {
-        if (!(await aiTake(sql, dailyMax))) {
+        if (!(await aiTake(sql, cfg))) {
           out.content = "defer";
-          limitHit = true;
+          out.summary[key] = { error: "monthly_cap" };
+          capHit = true;
           return null;
         }
         const r: GeminiResult<T> = await callGemini(cfg, req, parse);
+        await aiRecord(sql, cfg, r as GeminiResult<unknown>);
         if (r.ok) return r.value;
         out.summary[key] = { error: r.error };
         if (r.error === "rate_limited") {
-          await sql`select private.ai_exhaust(${dailyMax}::int)`;
-          limitHit = true;
+          busy = true;
           out.content = "defer";
         } else if (r.error === "bad_response") {
           out.content = "needs_admin";
@@ -199,7 +216,7 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
               out.content = "needs_admin";
               out.content_reason = target.externalLinks.length ? "no_readable_pages" : "no_links";
             } else {
-              const names = [target.displayName, row.legal_name];
+              const names = verifyNames(target);
               const a = await ask(cfg, buildVerifyRequest({ names, school: school.name, faculty: school.faculty, department: target.education.department, enrollment: target.education.enrollment, pages }), parseVerifyResponse, "ai");
               if (a) {
                 const verified = evidenceHolds(a, pages, names, target.education.school, MUSIC_SCHOOLS);
@@ -241,16 +258,14 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
           if (!cfg) {
             out.photo = "needs_admin";
             out.photo_reason = "ai_not_configured";
-          } else if (limitHit || !(await aiTake(sql, dailyMax))) {
+          } else if (capHit || !(await aiTake(sql, cfg))) {
             out.photo = "defer";
-            limitHit = true;
+            capHit = true;
           } else {
             const r = await callGemini(cfg, buildPhotoRequest(toBase64(img.bytes)), parsePhotoResponse);
+            await aiRecord(sql, cfg, r);
             if (!r.ok) {
-              if (r.error === "rate_limited") {
-                await sql`select private.ai_exhaust(${dailyMax}::int)`;
-                limitHit = true;
-              }
+              if (r.error === "rate_limited") busy = true;
               out.photo = r.error === "bad_response" ? "needs_admin" : "defer";
               out.photo_reason = r.error === "bad_response" ? "ai_bad_response" : null;
               out.summary.photo = { error: r.error };
@@ -277,7 +292,8 @@ async function checkOne(sql: Sql, row: Claimed): Promise<Outcome> {
     }
   }
 
-  if (limitHit) out.defer_until = await nextReset(sql);
+  if (capHit) out.defer_until = await nextReset(sql);
+  else if (busy) out.defer_until = new Date(Date.now() + 3600e3).toISOString();
   return out;
 }
 
@@ -299,7 +315,7 @@ export async function cleanupPhotos(sql: Sql): Promise<{ public: number; uploads
 }
 
 /** 順番待ちの講師を処理する。id を渡すとその講師だけ（期限が来ていれば。自動公開の直後の写真の複製のため 2 回まで） */
-export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number; cleaned?: { public: number; uploads: number } }> {
+export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number; cleaned?: { public: number; uploads: number }; notified?: { sent: number; skipped: number } }> {
   const started = Date.now();
   const limit = Math.min(Math.max(opts.limit ?? 5, 1), 20);
   const budget = opts.budgetMs ?? 45000;
@@ -322,14 +338,139 @@ export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; lim
     rounds++;
     if (opts.id && rounds >= 2) break;
   }
-  // 定期処理（id なし）のときだけ写真の掃除をする
+  // 定期処理（id なし）のときだけ写真の掃除と、掲載開始の知らせの送り直しをする
   let cleaned: { public: number; uploads: number } | undefined;
+  let notified: { sent: number; skipped: number } | undefined;
   if (!opts.id && Date.now() - started < budget) {
     try {
       cleaned = await cleanupPhotos(sql);
     } catch (e) {
       console.error("photo cleanup failed", e instanceof Error ? e.message : "unknown");
     }
+    try {
+      notified = await sendListingNotices(sql);
+    } catch (e) {
+      console.error("listing notice failed", e instanceof Error ? e.message : "unknown");
+    }
   }
-  return { processed, ...(cleaned ? { cleaned } : {}) };
+  return { processed, ...(cleaned ? { cleaned } : {}), ...(notified && (notified.sent || notified.skipped) ? { notified } : {}) };
+}
+
+// ── 掲載の開始の知らせと、週 1 回のまとめ（2026-12-13 運営者の決定） ─────────────────
+const siteUrl = () => (env("PUBLIC_SITE_URL") || "https://straura.jp").replace(/\/$/, "");
+
+/** 掲載を始めたときに、掲載待ちだった講師へ送るメール（名前は呼びかけだけ。登録内容は書かない） */
+export function buildListingMail(displayName: string, base: string): { subject: string; text: string } {
+  return {
+    subject: "STRAURA 講師ページの掲載を始めました / Your teacher profile is now listed",
+    text: [
+      `${displayName} 様`,
+      "",
+      "STRAURA の講師検索で、ご登録いただいたプロフィールの掲載を始めました。",
+      `講師検索: ${base}/ja/teachers/`,
+      "",
+      "内容の変更は、講師登録の変更ページから、ご登録のメールアドレスに届く確認コードで行えます。",
+      `変更ページ: ${base}/ja/teachers/edit/`,
+      "",
+      "---",
+      "Your profile is now listed in the STRAURA teacher directory.",
+      `Directory: ${base}/en/teachers/`,
+      `To edit your profile: ${base}/en/teachers/edit/`,
+    ].join("\n"),
+  };
+}
+
+/** 掲載のスイッチを入れたあと、掲載待ちだった講師に 1 回だけ知らせる。送れなかった講師は次の定期処理で送り直す */
+export async function sendListingNotices(sql: Sql, limit = 20): Promise<{ sent: number; skipped: number }> {
+  const resendKey = env("RESEND_API_KEY");
+  const mailFrom = env("TEACHER_MAIL_FROM");
+  const out = { sent: 0, skipped: 0 };
+  const rows = (await sql`select * from private.teacher_listing_notify_targets(${limit}::int)`) as { id: string; email: string; display_name: string }[];
+  if (!rows.length) return out;
+  // 送信の設定が無いときは送らずに待つ（送ったことにしない）
+  if (!resendKey || !mailFrom) {
+    out.skipped = rows.length;
+    return out;
+  }
+  for (const r of rows) {
+    const mail = buildListingMail(r.display_name, siteUrl());
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `teacher-listed-${r.id}` },
+        body: JSON.stringify({ from: mailFrom, to: [r.email], subject: mail.subject, text: mail.text }),
+        signal: AbortSignal.timeout(8000),
+      });
+      await res.body?.cancel().catch(() => {});
+      if (res.ok) {
+        await sql`select private.teacher_listing_notified(${r.id}::uuid)`;
+        out.sent++;
+      } else {
+        // 宛先はログに出さない
+        console.error("teacher listing mail failed", res.status);
+      }
+    } catch (e) {
+      console.error("teacher listing mail error", e instanceof Error ? e.message : "unknown");
+    }
+  }
+  return out;
+}
+
+export type TeacherDigest = {
+  since: string;
+  autoPublished: number;
+  needsAdmin: number;
+  waiting: number;
+  threshold: number;
+  listingOpen: boolean;
+  aiCostMicroUsd: number;
+};
+
+/** 週 1 回のまとめのメール（人数と金額だけ。個人情報は書かない） */
+export function buildDigestMail(d: TeacherDigest, base: string): { subject: string; text: string } {
+  const usd = (d.aiCostMicroUsd / 1_000_000).toFixed(2);
+  const reached = !d.listingOpen && d.waiting >= d.threshold;
+  return {
+    subject: `[STRAURA] 講師登録の週のまとめ（AI で自動公開 ${d.autoPublished} 人${reached ? "・掲載待ちが目安に届きました" : ""}）`,
+    text: [
+      "講師登録の 1 週間のまとめです。",
+      "",
+      `・AI の確認で自動公開した講師: ${d.autoPublished} 人`,
+      `・管理人の確認が要る講師: ${d.needsAdmin} 人`,
+      d.listingOpen ? `・掲載中の講師: ${d.waiting} 人` : `・掲載待ちの講師: ${d.waiting} 人／目安 ${d.threshold} 人（掲載のスイッチは止めています）`,
+      reached ? "  → 目安の人数に届きました。掲載を始めるかを決めてください（管理画面の講師の画面のスイッチ）" : null,
+      `・今月の AI の利用額: ${usd} ドル`,
+      "",
+      "▼ 管理画面（講師）",
+      `${base}/admin/teachers/`,
+      "",
+      "※ このメールには個人情報を載せていません。中身は管理画面で確認してください。",
+    ]
+      .filter((x) => x !== null)
+      .join("\n"),
+  };
+}
+
+/** 週 1 回のまとめを作り、管理人にメールする。6 日以内に送っていれば何もしない（何度呼ばれても週 1 回） */
+export async function weeklyDigest(sql: Sql): Promise<{ digest: TeacherDigest | null; mailed: boolean }> {
+  const row = (await sql`select private.teacher_weekly_digest() as d`)[0] as { d: TeacherDigest | null } | undefined;
+  const d = row?.d ?? null;
+  if (!d) return { digest: null, mailed: false };
+  const resendKey = env("RESEND_API_KEY");
+  const to = env("ADMIN_NOTIFY_EMAIL");
+  const from = env("MAIL_FROM") || "STRAURA <onboarding@resend.dev>";
+  if (!resendKey || !to) return { digest: d, mailed: false };
+  const mail = buildDigestMail(d, siteUrl());
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [to], subject: mail.subject, text: mail.text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    await res.body?.cancel().catch(() => {});
+    return { digest: d, mailed: res.ok };
+  } catch {
+    return { digest: d, mailed: false };
+  }
 }

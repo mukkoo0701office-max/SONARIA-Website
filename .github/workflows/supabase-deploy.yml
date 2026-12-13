@@ -5,7 +5,8 @@
 # 任意の Secrets: RESEND_API_KEY / ADMIN_NOTIFY_EMAIL（管理人への通知メール）、YOUTUBE_API_KEY（作品ページの演奏動画）
 #   GEMINI_API_KEY（講師の AI 確認。決定 0014。未登録なら AI を使わず、すべて管理人の確認になる）
 # 任意の Variables: TEACHER_MAIL_FROM（講師へのコードのメールの送信元。例: STRAURA <teacher@認証済みのドメイン>）
-#   GEMINI_MODEL（既定 gemini-2.5-flash）・GEMINI_DAILY_LIMIT（1 日に AI を呼ぶ上限。既定 200）
+#   GEMINI_MODEL（既定 gemini-2.5-flash）・GEMINI_MONTHLY_LIMIT_USD（AI の月の費用の上限。既定 5 ドル）
+#   GEMINI_PRICE_INPUT_PER_M・GEMINI_PRICE_OUTPUT_PER_M（100 万トークンあたりの単価。既定 0.30・2.50 ドル）
 # 任意の Variables: ALLOWED_ORIGINS（カンマ区切り。本番ドメインが決まったら追加）
 name: Supabase deploy
 
@@ -58,10 +59,12 @@ jobs:
       # Variables・Secrets のどちらに、どちらの名前で登録しても拾う（登録場所の間違いで動かない、を無くす）
       STRIPE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || secrets.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || vars.STRIPE_PUBLISHABLE_KEY || secrets.STRIPE_PUBLISHABLE_KEY }}
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://straura.jp' }}
-      # 講師ディレクトリ（決定 0014）: AI 確認（Gemini の無料枠）と、講師へのコードのメールの送信元
+      # 講師ディレクトリ（決定 0014）: AI 確認（Gemini の有料の利用枠）と、講師へのコードのメールの送信元
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-      GEMINI_DAILY_LIMIT: ${{ vars.GEMINI_DAILY_LIMIT }}
+      GEMINI_MONTHLY_LIMIT_USD: ${{ vars.GEMINI_MONTHLY_LIMIT_USD }}
+      GEMINI_PRICE_INPUT_PER_M: ${{ vars.GEMINI_PRICE_INPUT_PER_M }}
+      GEMINI_PRICE_OUTPUT_PER_M: ${{ vars.GEMINI_PRICE_OUTPUT_PER_M }}
       TEACHER_MAIL_FROM: ${{ vars.TEACHER_MAIL_FROM || secrets.TEACHER_MAIL_FROM }}
     steps:
       - name: Confirm
@@ -133,7 +136,9 @@ jobs:
           if [ -n "$GEMINI_API_KEY" ]; then
             supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_API_KEY=$GEMINI_API_KEY"
             [ -n "$GEMINI_MODEL" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_MODEL=$GEMINI_MODEL"
-            [ -n "$GEMINI_DAILY_LIMIT" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_DAILY_LIMIT=$GEMINI_DAILY_LIMIT"
+            [ -n "$GEMINI_MONTHLY_LIMIT_USD" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_MONTHLY_LIMIT_USD=$GEMINI_MONTHLY_LIMIT_USD"
+            [ -n "$GEMINI_PRICE_INPUT_PER_M" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_PRICE_INPUT_PER_M=$GEMINI_PRICE_INPUT_PER_M"
+            [ -n "$GEMINI_PRICE_OUTPUT_PER_M" ] && supabase secrets set --project-ref "$PROJECT_REF" $Y "GEMINI_PRICE_OUTPUT_PER_M=$GEMINI_PRICE_OUTPUT_PER_M"
             echo "講師の AI 確認（Gemini）: 設定しました"
           else
             echo "::notice::講師の AI 確認（Secrets の GEMINI_API_KEY）が未登録です。講師の申請・変更はすべて管理人の確認になります"

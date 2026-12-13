@@ -21,6 +21,7 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   TeacherApplication,
   TeacherApplicationStatus,
   TeacherDirectoryInfo,
+  TeacherDirectoryState,
   TeacherProfile,
   WebCampaignAdmin,
   WebSlot,
@@ -247,7 +248,7 @@ type ActivityRow = { id: string; submission_id: string; kind: ActivityKind; occu
 // 講師ディレクトリの行（public.teacher_profiles。管理人だけが読める。決定 0014）
 type TeacherDirRow = {
   id: string; submission_id: string | null; status: TeacherDirectoryInfo["status"]; phone: string | null;
-  verification: TeacherDirectoryInfo["verification"]; verification_evidence: Record<string, unknown> | null;
+  verification: TeacherDirectoryInfo["verification"]; verification_evidence: Record<string, unknown> | null; doc_status: TeacherDirectoryInfo["docStatus"] | null;
   pending_public: Record<string, unknown> | null; pending_since: string | null;
   content_review: TeacherDirectoryInfo["contentReview"]; content_reason: string | null;
   photo_public_path: string | null; photo_upload_path: string | null; photo_review: TeacherDirectoryInfo["photoReview"]; photo_reason: string | null;
@@ -278,12 +279,25 @@ function toTeacherProfile(pub: Obj): TeacherProfile {
   };
 }
 
+/** 掲載のスイッチ・掲載待ちの人数・AI の月の利用額（admin_teacher_directory の戻り値） */
+function toDirectoryState(o: Obj): TeacherDirectoryState {
+  const usage = Array.isArray(o.aiUsage) ? o.aiUsage.filter(isObj) : [];
+  return {
+    listingOpen: o.listingOpen === true,
+    threshold: typeof o.threshold === "number" ? o.threshold : 20,
+    openedAt: typeof o.openedAt === "string" ? o.openedAt : undefined,
+    waiting: typeof o.waiting === "number" ? o.waiting : 0,
+    aiUsage: usage.map((u) => ({ month: str(u.month), calls: Number(u.calls) || 0, costMicroUsd: Number(u.costMicroUsd) || 0 })),
+  };
+}
+
 function toDirectory(d: TeacherDirRow): TeacherDirectoryInfo {
   const ev = d.verification_evidence;
   return {
     id: d.id,
     status: d.status,
     verification: d.verification,
+    docStatus: d.doc_status ?? "none",
     evidence: ev && typeof ev.url === "string" ? { url: ev.url, quote: str(ev.quote), model: str(ev.model) || undefined, checkedAt: str(ev.checked_at) || undefined } : undefined,
     contentReview: d.content_review,
     contentReason: d.content_reason ?? undefined,
@@ -518,7 +532,7 @@ export function createSupabaseRepository(): AdminRepository {
       // 講師ディレクトリのデータ（決定 0014）。表がまだ無いデータベース（マイグレーションの反映前）では空として扱う
       let dirs: TeacherDirRow[] = [];
       try {
-        dirs = await rest<TeacherDirRow[]>("teacher_profiles?select=id,submission_id,status,phone,verification,verification_evidence,pending_public,pending_since,content_review,content_reason,photo_public_path,photo_upload_path,photo_review,photo_reason,check_state,last_check,published_at,display_name,name_kana,instruments,prefecture_code,station,travel_minutes,formats,age_group,school,enrollment,department,intro,external_links&limit=1000");
+        dirs = await rest<TeacherDirRow[]>("teacher_profiles?select=id,submission_id,status,phone,verification,verification_evidence,doc_status,pending_public,pending_since,content_review,content_reason,photo_public_path,photo_upload_path,photo_review,photo_reason,check_state,last_check,published_at,display_name,name_kana,instruments,prefecture_code,station,travel_minutes,formats,age_group,school,enrollment,department,intro,external_links&limit=1000");
       } catch (e) {
         if (!(e instanceof SupabaseError && e.status === 404)) throw e;
       }
@@ -546,6 +560,15 @@ export function createSupabaseRepository(): AdminRepository {
     async recheckTeacher(teacherId) {
       await rest("rpc/admin_teacher_recheck", { method: "POST", body: { p_id: teacherId } });
       await callFunction("teacher-check", { id: teacherId }).catch(() => undefined);
+    },
+    async setTeacherDocs(teacherId, value) {
+      await rest("rpc/admin_teacher_docs", { method: "POST", body: { p_id: teacherId, p_value: value } });
+    },
+    async getTeacherDirectory() {
+      return toDirectoryState(await rest<Obj>("rpc/admin_teacher_directory", { method: "POST", body: {} }));
+    },
+    async setTeacherListing(open) {
+      return toDirectoryState(await rest<Obj>("rpc/admin_teacher_set_listing", { method: "POST", body: { p_open: open } }));
     },
     teacherPhotoPreviewUrl: (path) => signedFileUrl("teacher-photo-uploads", path, 300),
     async deleteTeacher(id) {

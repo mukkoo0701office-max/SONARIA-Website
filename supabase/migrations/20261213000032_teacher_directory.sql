@@ -10,6 +10,12 @@
 --   - 講師本人の変更は、メールのワンタイムコード → 短時間の編集トークンで行う。変更は「保留中の変更」に入れ、確認が通ってから反映する
 --   - テスト送信（is_test）の講師は、どの状態でも公開の一覧に出さず、AI の確認もしない
 --   - 写真は公開中の講師の分だけ公開バケットに置く。参照が外れた写真は定期処理（teacher-check）が消す
+--   - 2026-12-13 運営者の決定（0014 の改定）:
+--     ・自己申告だけでは載せない。公開できるのは在籍・卒業を AI（公開ページの記載）か管理人（書類など）が確かめた講師だけ（トリガーで止める）
+--     ・講師の掲載は登録が一定人数（既定 20 人）そろってから。サイト全体のスイッチ（private.teacher_directory_config）が
+--       止まっている間は published_teachers() が何も返さない（画面だけで隠さない）。審査・承認はふだんどおり動き、「掲載待ち」として数える
+--     ・AI の利用は月ごとの金額（既定 5 ドル）で止める。上限に届いたらその月は AI の照合を止め、申請の受付は止めない
+--     ・確認書類の状態（未依頼・依頼済み・受領・確認済み）を管理画面で持つ
 -- 既存の掲載データ: frontend/src/data/teachers.ts の publishedTeachers は 0 件だったため、移し替える行はない（シードなし）
 
 -- ── 外部リンクの検査（https のみ・300 文字まで） ─────────────────────
@@ -60,6 +66,11 @@ create table public.teacher_profiles (
   verification text not null default 'self_declared' check (verification in ('self_declared', 'ai_verified', 'admin_verified')),
   -- 根拠: { url, quote, model, checked_at }（管理画面だけで見る）
   verification_evidence jsonb,
+  -- 確認書類（学生証・卒業証書など。AI で確かめきれないときに管理人が依頼する）: none（未依頼）/ requested（依頼済み）/ received（受領）/ verified（確認済み）
+  -- 書類そのものはここに置かない（案件の添付ファイルとして扱う）
+  doc_status text not null default 'none' check (doc_status in ('none', 'requested', 'received', 'verified')),
+  -- 掲載を始めたときの知らせのメールを送った日時（スイッチを入れる前に承認された講師に 1 回だけ送る）
+  listing_notified_at timestamptz,
 
   -- 講師本人の変更で、確認が済むまで反映しない内容（公開プロフィールの全項目。frontend と同じ形）
   pending_public jsonb,
@@ -123,12 +134,28 @@ create table private.teacher_edit_tokens (
 );
 revoke all on private.teacher_edit_codes, private.teacher_edit_tokens from public, anon, authenticated;
 
--- AI（Gemini の無料枠）の 1 日の利用回数。無料枠の 1 日の上限は太平洋時間の 0 時に戻るため、その日付で数える
+-- AI（Gemini の有料枠）の月ごとの利用。日本時間の月初の日付で数える。金額は 100 万分の 1 ドル単位
+-- 上限（既定 5 ドル。Edge Function の GEMINI_MONTHLY_LIMIT_USD）に届いたら、その月は AI を呼ばない
 create table private.ai_usage (
-  day date primary key,
-  calls integer not null default 0
+  month date primary key,
+  calls integer not null default 0,
+  cost_micro_usd bigint not null default 0
 );
 revoke all on private.ai_usage from public, anon, authenticated;
+
+-- 講師ディレクトリ全体の設定（1 行だけ）。掲載のスイッチと、週 1 回のまとめの知らせ
+create table private.teacher_directory_config (
+  id integer primary key default 1 check (id = 1),
+  -- 講師の掲載（初期値: 止める）。止めている間は published_teachers() が何も返さない
+  listing_open boolean not null default false,
+  -- 掲載を始める目安の人数（管理画面に「掲載待ち N 人／20 人」と出す。届く前にスイッチを入れるときは確かめのひと言を出す）
+  listing_threshold integer not null default 20 check (listing_threshold between 1 and 1000),
+  listing_opened_at timestamptz,
+  -- 週 1 回のまとめの知らせを送った日時（何度呼ばれても週 1 回だけ送る）
+  last_digest_at timestamptz
+);
+insert into private.teacher_directory_config (id) values (1);
+revoke all on private.teacher_directory_config from public, anon, authenticated;
 
 -- ── ストレージ（Storage が有効な環境だけ） ─────────────────────────
 -- teacher-photo-uploads: 非公開。講師が送った写真（確認前）。署名付きアップロードだけで書き込む。読めるのは管理人だけ
@@ -272,6 +299,13 @@ begin
     end if;
     return new;
   end if;
+  -- 自己申告だけの講師は公開しない（2026-12-13 運営者の決定）。在籍・卒業を AI か管理人（書類など）が確かめてから
+  if new.status = 'published' and new.trashed_at is null and exists (
+    select 1 from public.teacher_profiles t where t.submission_id = new.id and t.verification = 'self_declared'
+  ) then
+    raise exception 'teacher_not_verified' using errcode = 'P0001',
+      hint = '在籍・卒業を確かめていない講師は公開できません。AI の確認をやり直すか、確認書類で確かめてから公開してください';
+  end if;
   -- ゴミ箱に入れた申請の講師は非公開にする
   v_status := case
     when new.trashed_at is not null then 'unpublished'
@@ -381,36 +415,38 @@ as $$
     'school', t.school,
     'enrollment', t.enrollment,
     'department', t.department,
-    -- page: 公開されているページに在籍・卒業の記載がある（AI が原文と照合）／admin: 管理人が確認した／null: 自己申告
+    -- page: 公開されているページに在籍・卒業の記載がある（AI が原文と照合）／admin: 管理人が書類などで確認した
     'verification', case t.verification when 'ai_verified' then 'page' when 'admin_verified' then 'admin' end,
     'intro', t.intro,
     'external_links', to_jsonb(t.external_links),
     'photo', t.photo_public_path
   ) order by t.name_kana, t.id), '[]'::jsonb)
   from public.teacher_profiles t
-  where t.status = 'published' and not t.is_test
+  -- 掲載のスイッチが入っているときだけ。在籍・卒業を確かめた講師だけ（自己申告だけの講師は出さない）
+  where t.status = 'published' and not t.is_test and t.verification in ('ai_verified', 'admin_verified')
+    and exists (select 1 from private.teacher_directory_config c where c.id = 1 and c.listing_open)
 $$;
 revoke all on function public.published_teachers() from public;
 grant execute on function public.published_teachers() to anon, authenticated;
 
--- ── AI の利用回数（太平洋時間の日付で数える） ─────────────────────────
-create or replace function private.ai_day()
+-- ── AI の利用（日本時間の月で数える。金額で止める） ─────────────────────────
+create or replace function private.ai_month()
 returns date
 language sql
 stable
 set search_path = ''
-as $$ select (now() at time zone 'America/Los_Angeles')::date $$;
+as $$ select date_trunc('month', now() at time zone 'Asia/Tokyo')::date $$;
 
--- 次に上限が戻る時刻（太平洋時間の翌日 0 時。少し余裕をみて 10 分後）
+-- 次に上限が戻る時刻（日本時間の翌月 1 日 0 時。少し余裕をみて 10 分後）
 create or replace function private.ai_next_reset()
 returns timestamptz
 language sql
 stable
 set search_path = ''
-as $$ select ((private.ai_day() + 1)::timestamp at time zone 'America/Los_Angeles') + interval '10 minutes' $$;
+as $$ select ((private.ai_month() + interval '1 month')::timestamp at time zone 'Asia/Tokyo') + interval '10 minutes' $$;
 
--- 1 回使ってよいか（上限に達していれば false。数えるのは許可したときだけ）
-create or replace function private.ai_take(p_max integer)
+-- 1 回使ってよいか。その月の金額が「上限 − 1 回分の余裕」に届いていれば false（上限を超えないように、1 回分の余裕を見る）
+create or replace function private.ai_take(p_cap_micro bigint, p_margin_micro bigint)
 returns boolean
 language plpgsql
 security definer
@@ -419,25 +455,27 @@ as $$
 declare
   v_calls integer;
 begin
-  insert into private.ai_usage as u (day, calls) values (private.ai_day(), 1)
-    on conflict (day) do update set calls = u.calls + 1 where u.calls < p_max
+  insert into private.ai_usage as u (month, calls) values (private.ai_month(), 0)
+    on conflict (month) do nothing;
+  update private.ai_usage u set calls = u.calls + 1
+    where u.month = private.ai_month() and u.cost_micro_usd + greatest(p_margin_micro, 0) <= p_cap_micro
     returning u.calls into v_calls;
-  return v_calls is not null and v_calls <= p_max;
+  return v_calls is not null;
 end;
 $$;
-revoke all on function private.ai_take(integer) from public, anon, authenticated;
+revoke all on function private.ai_take(bigint, bigint) from public, anon, authenticated;
 
--- Gemini から上限の応答（429）が来たら、その日はもう使わない
-create or replace function private.ai_exhaust(p_max integer)
+-- 1 回分の金額を足す（Gemini の応答の利用トークン数から Edge Function が計算する）
+create or replace function private.ai_record(p_cost_micro bigint)
 returns void
 language sql
 security definer
 set search_path = ''
 as $$
-  insert into private.ai_usage as u (day, calls) values (private.ai_day(), p_max)
-  on conflict (day) do update set calls = greatest(u.calls, p_max)
+  insert into private.ai_usage as u (month, calls, cost_micro_usd) values (private.ai_month(), 0, greatest(p_cost_micro, 0))
+  on conflict (month) do update set cost_micro_usd = u.cost_micro_usd + greatest(p_cost_micro, 0)
 $$;
-revoke all on function private.ai_exhaust(integer) from public, anon, authenticated;
+revoke all on function private.ai_record(bigint) from public, anon, authenticated;
 
 -- ── 確認の順番待ち（Edge Function teacher-check が使う） ──────────────────
 -- 処理する講師を取り出して「処理中」にする（同時に動いても同じ講師を二重に処理しない）
@@ -464,7 +502,8 @@ begin
   from c where t.id = c.id
   returning jsonb_build_object(
     'id', t.id, 'revision', t.revision, 'status', t.status, 'attempts', t.check_attempts, 'is_test', t.is_test,
-    'verification', t.verification, 'content_review', t.content_review, 'legal_name', t.legal_name,
+    -- 本名・メール・電話は渡さない（AI の確認に使うのは公開予定の情報だけ。2026-12-13 運営者の決定）
+    'verification', t.verification, 'content_review', t.content_review,
     'current', private.teacher_public_json(t), 'pending', t.pending_public,
     'photo_review', t.photo_review, 'photo_upload_path', t.photo_upload_path
   );
@@ -798,7 +837,8 @@ end;
 $$;
 revoke all on function private.require_admin() from public, anon, authenticated;
 
--- 保留中の変更を反映する。在籍・卒業に関わる項目が変わったときは「自己申告」に戻す（確認し直すまで確認済みと見せない）
+-- 保留中の変更を反映する。在籍・卒業に関わる項目が変わったときは「自己申告」に戻し、公開中なら非公開にする
+-- （自己申告だけでは載せない。確かめ直してから公開し直す。2026-12-13 運営者の決定）
 create or replace function public.admin_teacher_apply_pending(p_id uuid)
 returns void
 language plpgsql
@@ -815,6 +855,7 @@ begin
   end if;
   if private.teacher_sensitive_changed(t, t.pending_public) then
     update public.teacher_profiles x set verification = 'self_declared', verification_evidence = null where x.id = p_id;
+    perform private.teacher_unpublish(p_id, '在籍・卒業に関わる項目が変わったため非公開にしました（確かめ直してから公開します）');
   end if;
   perform private.teacher_apply_public(p_id, t.pending_public);
   update public.teacher_profiles x set pending_public = null, pending_since = null, content_review = 'none', content_reason = null,
@@ -880,6 +921,13 @@ begin
   if p_value not in ('admin_verified', 'self_declared') then
     raise exception 'invalid_value' using errcode = '22023';
   end if;
+  -- 管理人の確認は、確認書類で確かめたときだけ（自己申告のままの公開の道を作らない）
+  if p_value = 'admin_verified' and not exists (select 1 from public.teacher_profiles x where x.id = p_id and x.doc_status = 'verified') then
+    raise exception 'docs_not_verified' using errcode = 'P0001';
+  end if;
+  if p_value = 'self_declared' then
+    perform private.teacher_unpublish(p_id, '在籍・卒業の確認を「自己申告」に戻したため非公開にしました');
+  end if;
   update public.teacher_profiles x set verification = p_value,
     verification_evidence = case when p_value = 'self_declared' then null else x.verification_evidence end, updated_at = now()
   where x.id = p_id;
@@ -907,6 +955,188 @@ end;
 $$;
 revoke all on function public.admin_teacher_recheck(uuid) from public, anon;
 grant execute on function public.admin_teacher_recheck(uuid) to authenticated;
+
+-- 公開中の講師を非公開にする（申請の状態を変え、トリガーが講師の状態をそろえる）
+create or replace function private.teacher_unpublish(p_id uuid, p_note text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  t public.teacher_profiles;
+begin
+  select * into t from public.teacher_profiles x where x.id = p_id;
+  if not found or t.status <> 'published' then
+    return;
+  end if;
+  if t.submission_id is not null then
+    insert into public.submission_events (submission_id, from_status, to_status, note, changed_by)
+    select s.id, s.status, 'unpublished', p_note, auth.uid() from public.submissions s where s.id = t.submission_id and s.status = 'published';
+    update public.submissions s set status = 'unpublished', updated_at = now() where s.id = t.submission_id and s.status = 'published';
+  else
+    update public.teacher_profiles x set status = 'unpublished', photo_public_path = null, updated_at = now() where x.id = p_id;
+  end if;
+  perform private.teacher_log(p_id, p_note, '{}'::jsonb, true);
+end;
+$$;
+revoke all on function private.teacher_unpublish(uuid, text) from public, anon, authenticated;
+
+-- 確認書類の状態（未依頼・依頼済み・受領・確認済み）。「確認済み」から戻したら、管理人の確認も外す
+create or replace function public.admin_teacher_docs(p_id uuid, p_value text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform private.require_admin();
+  if p_value not in ('none', 'requested', 'received', 'verified') then
+    raise exception 'invalid_value' using errcode = '22023';
+  end if;
+  if p_value <> 'verified' and exists (select 1 from public.teacher_profiles x where x.id = p_id and x.verification = 'admin_verified') then
+    perform private.teacher_unpublish(p_id, '確認書類を「確認済み」から戻したため非公開にしました');
+    update public.teacher_profiles x set verification = 'self_declared' where x.id = p_id;
+  end if;
+  update public.teacher_profiles x set doc_status = p_value, updated_at = now() where x.id = p_id;
+  perform private.teacher_log(p_id, '確認書類: ' || p_value || '（管理人）', '{}'::jsonb, false);
+end;
+$$;
+revoke all on function public.admin_teacher_docs(uuid, text) from public, anon;
+grant execute on function public.admin_teacher_docs(uuid, text) to authenticated;
+
+-- 掲載待ち（公開の状態で、確かめ済みの講師。スイッチが止まっている間はサイトに出ない）の人数
+create or replace function private.teacher_waiting_count()
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*)::integer from public.teacher_profiles t
+  where t.status = 'published' and not t.is_test and t.verification in ('ai_verified', 'admin_verified')
+$$;
+revoke all on function private.teacher_waiting_count() from public, anon, authenticated;
+
+-- 管理画面の講師の画面の上に出す: 掲載のスイッチ・掲載待ちの人数・今月の AI の利用額
+create or replace function public.admin_teacher_directory()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  c private.teacher_directory_config;
+begin
+  perform private.require_admin();
+  select * into c from private.teacher_directory_config where id = 1;
+  return jsonb_build_object(
+    'listingOpen', c.listing_open,
+    'threshold', c.listing_threshold,
+    'openedAt', c.listing_opened_at,
+    'waiting', private.teacher_waiting_count(),
+    'aiUsage', coalesce((select jsonb_agg(jsonb_build_object('month', u.month, 'calls', u.calls, 'costMicroUsd', u.cost_micro_usd) order by u.month desc)
+                         from (select * from private.ai_usage order by month desc limit 12) u), '[]'::jsonb));
+end;
+$$;
+revoke all on function public.admin_teacher_directory() from public, anon;
+grant execute on function public.admin_teacher_directory() to authenticated;
+
+-- 掲載のスイッチを入れる・止める。入れたときは、掲載待ちの講師に知らせるメールを順番待ちに入れる（teacher-check が送る）
+create or replace function public.admin_teacher_set_listing(p_open boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  perform private.require_admin();
+  update private.teacher_directory_config c set
+    listing_open = p_open,
+    listing_opened_at = case when p_open and not c.listing_open then now() else c.listing_opened_at end
+  where c.id = 1;
+  return public.admin_teacher_directory();
+end;
+$$;
+revoke all on function public.admin_teacher_set_listing(boolean) from public, anon;
+grant execute on function public.admin_teacher_set_listing(boolean) to authenticated;
+
+-- 掲載を始めた知らせを送る相手（掲載中で、まだ知らせていない講師）。送ったら teacher_listing_notified で印を付ける
+create or replace function private.teacher_listing_notify_targets(p_limit integer)
+returns table (id uuid, email text, display_name text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select t.id, t.email, t.display_name from public.teacher_profiles t
+  where exists (select 1 from private.teacher_directory_config c where c.id = 1 and c.listing_open)
+    and t.status = 'published' and not t.is_test and t.verification in ('ai_verified', 'admin_verified') and t.listing_notified_at is null
+  order by t.published_at nulls last, t.id
+  limit greatest(1, least(coalesce(p_limit, 20), 100))
+$$;
+revoke all on function private.teacher_listing_notify_targets(integer) from public, anon, authenticated;
+
+create or replace function private.teacher_listing_notified(p_id uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$ update public.teacher_profiles t set listing_notified_at = now() where t.id = p_id $$;
+revoke all on function private.teacher_listing_notified(uuid) from public, anon, authenticated;
+
+-- スイッチを入れたあとに承認された講師は、掲載がそのまま始まるので知らせない（掲載待ちのあいだに承認された人だけに送る）
+create or replace function private.teacher_mark_listed_on_publish()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.status = 'published' and old.status is distinct from 'published'
+     and exists (select 1 from private.teacher_directory_config c where c.id = 1 and c.listing_open) then
+    new.listing_notified_at := coalesce(new.listing_notified_at, now());
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.teacher_mark_listed_on_publish() from public, anon, authenticated;
+create trigger teacher_profiles_mark_listed before update of status on public.teacher_profiles
+  for each row execute function private.teacher_mark_listed_on_publish();
+
+-- 週 1 回のまとめ（管理人へのメールと、GitHub の定期処理の要約に使う。人数と金額だけで、個人情報は入れない）
+-- 6 日以内に送っていれば null（何度呼ばれても週 1 回だけ）
+create or replace function private.teacher_weekly_digest()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  c private.teacher_directory_config;
+  v_since timestamptz;
+begin
+  select * into c from private.teacher_directory_config where id = 1 for update;
+  if c.last_digest_at is not null and c.last_digest_at > now() - interval '6 days' then
+    return null;
+  end if;
+  v_since := coalesce(c.last_digest_at, now() - interval '7 days');
+  update private.teacher_directory_config set last_digest_at = now() where id = 1;
+  return jsonb_build_object(
+    'since', v_since,
+    -- 期間中に AI の確認で自動公開した人数（掲載待ちを含む）
+    'autoPublished', (select count(*) from public.teacher_profiles t where not t.is_test and t.status = 'published'
+                      and t.verification = 'ai_verified' and t.published_at >= v_since),
+    'needsAdmin', (select count(*) from public.teacher_profiles t where not t.is_test and t.status in ('pending', 'published')
+                   and (t.content_review = 'needs_admin' or t.photo_review = 'needs_admin')),
+    'waiting', private.teacher_waiting_count(),
+    'threshold', c.listing_threshold,
+    'listingOpen', c.listing_open,
+    'aiCostMicroUsd', coalesce((select u.cost_micro_usd from private.ai_usage u where u.month = private.ai_month()), 0));
+end;
+$$;
+revoke all on function private.teacher_weekly_digest() from public, anon, authenticated;
 
 -- ── 写真の掃除（決定 0014）: どの講師からも参照されていないファイルの名前を返す。削除は Edge Function teacher-check が Storage API で行う ──
 -- 公開バケット: photo_public_path から参照されていないもの／非公開バケット: photo_upload_path・photo_source_path から参照されていないもの

@@ -59,7 +59,7 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
         <TextField id="tr-kana" label={t.nameKana} value={s.nameKana} onChange={set.setNameKana} required labels={labels} error={err("nameKana")} placeholder={t.nameKanaPlaceholder} maxLength={60} />
       </div>
 
-      <TeacherPhotoField id="tr-photo" dict={dict} value={photo} onChange={onPhoto} status={photoStatus} currentUrl={currentPhotoUrl} />
+      <TeacherPhotoField id="tr-photo" dict={dict} value={photo} onChange={onPhoto} status={photoStatus} currentUrl={currentPhotoUrl} showErrors={showErrors} />
 
       <CheckCards
         name="tr-instruments"

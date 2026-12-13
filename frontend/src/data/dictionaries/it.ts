@@ -596,39 +596,40 @@ export const it: Dictionary = {
           ],
         },
         {
-          heading: "7. Verifica con IA delle iscrizioni degli insegnanti e codici di modifica",
-          paragraphs: ["Per le candidature degli insegnanti e per le modifiche che apportano alla propria iscrizione, usiamo l’IA generativa «Gemini» di Google LLC (Gemini API) per le seguenti verifiche."],
+          heading: "8. Verifiche con IA per la registrazione degli insegnanti e codici di modifica",
+          paragraphs: ["Per le candidature degli insegnanti e per le modifiche che gli insegnanti apportano alla registrazione, possiamo esaminare la candidatura con l’IA generativa «Gemini» (Gemini API) di Google LLC per verificare il profilo."],
           items: [
-            "Il nostro server legge le pagine del sito o dei social indicate e ne invia il contenuto, insieme a nome visualizzato, nome anagrafico, università, facoltà e stato, a Gemini per cercare una menzione dell’iscrizione o del diploma della persona. Se l’università corrisponde a una delle università o facoltà di musica suggerite e la menzione viene confermata, l’insegnante viene inserito automaticamente e registriamo l’URL della pagina e la frase pertinente come prova. Si verifica ciò che riporta una pagina pubblica; non è una verifica dell’identità. In tutti gli altri casi, il curatore esamina la candidatura",
+            "All’IA inviamo solo le informazioni destinate alla pubblicazione (nome visualizzato, strumenti, formazione, presentazione, contenuto delle pagine del sito o dei social indicate e foto del profilo). Non inviamo il nome legale, l’indirizzo e-mail né il numero di telefono",
+            "Il nostro server legge le pagine del sito o dei social indicate e ne invia il contenuto, insieme a nome visualizzato, università, facoltà e stato di iscrizione, a Gemini per cercare una menzione dell’iscrizione o del diploma della persona. Se l’università corrisponde a una delle università o facoltà di musica suggerite e la menzione è confermata, l’insegnante può essere inserito; registriamo come prova l’URL della pagina e la frase pertinente. Si verifica ciò che riporta una pagina pubblica; non è una verifica dell’identità. Se non è possibile confermarla, il curatore esamina la candidatura e può chiedere un documento che attesti l’iscrizione o il diploma. La sola autodichiarazione non basta per essere inseriti",
             "Verifichiamo che tutti i dati del profilo pubblico e la foto siano adatti alla pubblicazione (inviati separatamente dal testo delle pagine). I testi con prezzi, recapiti o URL vengono passati al curatore senza usare l’IA. La posizione e gli altri metadati vengono rimossi dalla foto prima dell’invio",
             "Le foto profilo vengono collocate nello spazio pubblico solo per gli insegnanti inseriti. Quando una foto viene sostituita, rimossa o non approvata, o un profilo viene ritirato, la foto pubblica viene eliminata automaticamente. Le foto non utilizzate in una candidatura o modifica vengono eliminate automaticamente dopo 7 giorni",
-            "Usiamo l’API Gemini nel livello gratuito. Secondo i termini di Google, i contenuti inviati nel livello gratuito vengono usati per fornire e migliorare i servizi di Google e possono essere letti da persone. Non conserviamo il testo delle pagine lette (solo la frase che serve da prova)",
+            "Utilizziamo l’API Gemini nel piano a pagamento. In base ai termini di Google, i contenuti inviati nel piano a pagamento non vengono usati per migliorare i servizi di Google (Google può conservarli per un periodo limitato per prevenire abusi). Non conserviamo il testo delle pagine lette (registriamo solo la frase usata come prova)",
             "Le valutazioni di un’IA possono essere errate. Il curatore può rimuovere un profilo in qualsiasi momento. Le richieste di rettifica o cancellazione di un profilo sono gestite come indicato più sotto in «Accesso, rettifica e cancellazione»",
             "Quando un insegnante modifica la propria iscrizione, inviamo un codice di 6 cifre all’indirizzo e-mail registrato. Il codice scade dopo 10 minuti e non lo conserviamo in forma leggibile",
           ],
         },
         {
-          heading: "8. Comunicazione a terzi",
+          heading: "9. Comunicazione a terzi",
           paragraphs: ["Non comunichiamo dati personali a terzi senza il tuo consenso, salvo quando richiesto dalla legge."],
         },
         {
-          heading: "9. Sicurezza",
+          heading: "10. Sicurezza",
           paragraphs: ["Gestiamo i dati personali in modo adeguato, ad esempio limitando chi può accedervi, per prevenire fughe, perdite o danni. I documenti di verifica e i recapiti degli insegnanti (indirizzo e-mail e telefono) non vengono mai resi pubblici."],
         },
         {
-          heading: "10. Visitatori dal SEE, dal Regno Unito e dalla Svizzera",
+          heading: "11. Visitatori dal SEE, dal Regno Unito e dalla Svizzera",
           paragraphs: ["Per i visitatori da queste regioni, i cookie di Google Analytics e pubblicitari non vengono utilizzati finché non viene dato il consenso (modalità di consenso di Google).", "Quando inizierà la pubblicazione degli annunci, chiederemo il tuo consenso ai cookie tramite uno strumento di gestione del consenso certificato da Google («Privacy e messaggi» di Google). Puoi usare il Sito anche senza dare il consenso; in tal caso potresti vedere annunci non personalizzati o limitati. Puoi modificare o revocare il consenso in qualsiasi momento dallo stesso avviso."],
         },
         {
-          heading: "11. Accesso, rettifica e cancellazione",
+          heading: "12. Accesso, rettifica e cancellazione",
           paragraphs: ["Per richiedere l’accesso ai tuoi dati personali, la loro rettifica, la sospensione dell’uso o la cancellazione, contattaci tramite la pagina dei contatti. Risponderemo dopo aver verificato la tua identità."],
         },
         {
-          heading: "12. Modifiche",
+          heading: "13. Modifiche",
           paragraphs: ["Possiamo aggiornare la presente informativa quando necessario. Le modifiche hanno effetto dalla pubblicazione su questa pagina."],
         },
       ],
-      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni). Modificata il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube) nelle pagine delle opere). Modificata il 13 dicembre 2026 (aggiunto il conteggio di visualizzazioni e clic degli spazi pubblicitari nelle pagine degli spartiti).",
+      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni). Modificata il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube) nelle pagine delle opere). Modificata il 13 dicembre 2026 (aggiunto il conteggio di visualizzazioni e clic degli spazi pubblicitari nelle pagine degli spartiti). / 13 dicembre 2026 (revisione delle informazioni inviate all’IA nella registrazione degli insegnanti, passaggio al piano a pagamento e conferma dei diritti sulla foto)",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -847,8 +848,9 @@ export const it: Dictionary = {
     stepsHeading: "Come funziona",
     steps: [
       "Candidati con questo modulo",
-      "Un’IA (Google Gemini) legge le pagine del sito o dei social che hai indicato e vi cerca una menzione della tua iscrizione o del tuo diploma. Se la tua università corrisponde a una delle università o facoltà di musica suggerite e la menzione viene trovata, vieni inserito automaticamente",
-      "Se non viene trovata alcuna menzione o il tuo istituto non è tra i suggerimenti, il curatore del sito esamina la tua candidatura (potremmo chiederti via e-mail un documento che attesti l’iscrizione o il diploma)",
+      "Per verificare il profilo, possiamo esaminare con un servizio di IA (Google Gemini) le informazioni destinate alla pubblicazione (nome visualizzato, strumenti, formazione, presentazione e le pagine del sito o dei social indicate). Se la tua università corrisponde a una delle università o facoltà di musica suggerite e una pagina pubblica riporta la tua iscrizione o il tuo diploma, il profilo è pronto",
+      "Se non viene trovata alcuna menzione o il tuo istituto non è tra i suggerimenti, il curatore esamina la candidatura. La sola autodichiarazione non basta per essere inseriti. Potremmo chiederti via e-mail un documento che attesti l’iscrizione o il diploma",
+      "I profili vengono pubblicati tutti insieme quando si è registrato un numero sufficiente di insegnanti. Ti avviseremo via e-mail quando inizia la pubblicazione",
     ],
     rulesHeading: "Da sapere",
     rules: [
@@ -915,7 +917,7 @@ export const it: Dictionary = {
     links: "Sito web / social",
     linksHelp: "URL che iniziano con https://. Massimo 3",
     linkLabel: (n) => `URL ${n}`,
-    aiNote: "Le informazioni inviate e le pagine del sito o dei social indicate vengono inviate all’IA di Google (Gemini) per verificare il contenuto del profilo e cercarvi una menzione dell’iscrizione o del diploma. Indicare una pagina che riporta la tua iscrizione o il tuo diploma (come la pagina dell’università o un profilo di concerto) rende la verifica più rapida. I testi con prezzi, recapiti o URL vengono pubblicati solo dopo l’esame del curatore.",
+    aiNote: "Per verificare il profilo, possiamo esaminare con un servizio di IA (Google Gemini) le informazioni destinate alla pubblicazione (nome visualizzato, strumenti, formazione, presentazione, le pagine del sito o dei social indicate e la foto). Il tuo nome legale, l’indirizzo e-mail e il numero di telefono non vengono inviati all’IA. Indicare una pagina che riporta la tua iscrizione o il tuo diploma (come la pagina dell’università o un profilo di concerto) rende la verifica più rapida. I testi con prezzi, recapiti o URL vengono esaminati dal curatore.",
     editLink: {
       text: "Sei già iscritto?",
       link: "Modifica la tua iscrizione",
@@ -937,6 +939,7 @@ export const it: Dictionary = {
     photoPreviewAlt: "Foto profilo scelta",
     photoSelected: "Sì (mostrata dopo la verifica)",
     photoNone: "Nessuna",
+    photoRights: "Questa foto mi ritrae o è stata fornita da me, e ho i diritti necessari per pubblicarla (ad esempio il consenso di chi l’ha scattata)",
     photoUploadFailed: "Impossibile inviare la foto. Riprova oppure rimuovi la foto e invia il modulo.",
     photoErrors: {
       not_image: "Scegli un file immagine (JPEG, PNG, ecc.)",
@@ -951,9 +954,9 @@ export const it: Dictionary = {
     publish: "Accetto che il «Profilo pubblico» qui sopra venga pubblicato su STRAURA quando verrà deciso il mio inserimento",
     review: "Controlla la candidatura",
     submit: "Invia la candidatura",
-    note: "L’invio di questo modulo non ti inserisce ancora nell’elenco. Vieni inserito al termine dell’esame dei tuoi dati.",
+    note: "L’invio di questo modulo non ti inserisce ancora nell’elenco. Esaminiamo la registrazione e iniziamo a pubblicare i profili quando si è registrato un numero sufficiente di insegnanti.",
     confirm: { heading: "Controlla i dati", lead: "Verifica i dati, poi premi «Invia la candidatura»." },
-    result: { sentTitle: "Abbiamo ricevuto la tua candidatura", sentBody: "Se le condizioni sono soddisfatte (ad esempio: la tua università corrisponde ai suggerimenti, le pagine del sito o dei social indicate riportano la tua iscrizione o il tuo diploma e il contenuto del profilo non presenta problemi), verrai inserito automaticamente. Altrimenti, il curatore esaminerà la candidatura e ti scriverà all’indirizzo e-mail indicato." },
+    result: { sentTitle: "Abbiamo ricevuto la tua candidatura", sentBody: "Esamineremo la tua registrazione. Se le condizioni sono soddisfatte (ad esempio: la tua università corrisponde ai suggerimenti e le pagine del sito o dei social indicate riportano la tua iscrizione o il tuo diploma), il profilo sarà pronto. Altrimenti, il curatore esaminerà la candidatura e ti scriverà all’indirizzo e-mail indicato. I profili vengono pubblicati tutti insieme quando si è registrato un numero sufficiente di insegnanti; ti avviseremo allora via e-mail." },
     errors: {
       displayName: "Inserisci un nome visualizzato",
       nameKana: "Inserisci il tuo nome in kana",
@@ -967,6 +970,7 @@ export const it: Dictionary = {
       intro: "Scrivi una breve presentazione",
       links: "Inserisci un URL che inizi con https://",
       legalName: "Inserisci il tuo nome anagrafico",
+      photoRights: "Se aggiungi una foto, conferma i diritti sulla foto",
       phone: "Inserisci un numero di telefono giapponese valido (es. 090-1234-5678)",
       eligibility: "Conferma il requisito di ammissione",
       publish: "Spunta la casella per accettare la pubblicazione",

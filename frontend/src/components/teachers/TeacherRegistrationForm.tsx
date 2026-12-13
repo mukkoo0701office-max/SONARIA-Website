@@ -5,7 +5,7 @@ import Stepper from "@/components/forms/Stepper";
 import { useRef, useState } from "react";
 import { ConsentField, FormReview, HoneypotField, TextField, copyRows, emailPattern, showHeading } from "@/components/forms/FormParts";
 import TeacherPublicFields, { publicRows } from "@/components/teachers/TeacherPublicFields";
-import type { PhotoValue } from "@/components/teachers/TeacherPhotoField";
+import { photoRightsMissing, type PhotoValue } from "@/components/teachers/TeacherPhotoField";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { jaOrEn, localizedPath, type Locale } from "@/lib/i18n";
@@ -18,7 +18,7 @@ type Step = "edit" | "confirm" | "done";
 type PrivateErrorKey = "legalName" | "email" | "phone" | "eligibility" | "publish" | "consent";
 
 // 講師登録の申請フォーム（PR #24 §2・決定 0014）。
-// - 送信後、入力された公式サイト・SNS のページを AI（Gemini）が読み、在籍・卒業を確認できたら自動で掲載する。確認できなければ管理人が確認する
+// - 送信後、公開予定の情報（表示名・学歴・入力された公式サイト・SNS のページ）を AI（Gemini）で調べ、在籍・卒業の記載を確かめられたら掲載の対象にする。確かめられなければ管理人が確認書類で確かめる。サイトに出るのは「掲載の開始」の後（決定 0014・2026-12-13）
 // - 公開用の情報と、審査用の情報（本名・メール・電話番号）を分けて表示・送信する。電話番号は公開しない
 // - レッスン料金の項目は作らない（CLAUDE.md）。確認書類はこのフォームで受け付けない（必要なときは審査時にメールで案内）
 export default function TeacherRegistrationForm({ locale }: { locale: Locale }) {
@@ -54,7 +54,7 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
   if (!eligibility) errors.eligibility = t.errors.eligibility;
   if (!publish) errors.publish = t.errors.publish;
   if (!consent) errors.consent = f.errors.consent;
-  const hasErrors = fields.hasErrors || Object.keys(errors).length > 0;
+  const hasErrors = fields.hasErrors || Object.keys(errors).length > 0 || photoRightsMissing(photo);
   const err = (k: PrivateErrorKey) => showErrors && errors[k];
   const labels = { required: f.required, optional: f.optional };
   const paren = (a: string, b: string) => (locale === "ja" ? `${a}（${b}）` : `${a} (${b})`);
@@ -78,7 +78,7 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
       ...(photoPath ? { photo: photoPath } : {}),
       // 審査用（公開しない）
       private: { legalName: legalName.trim(), email: email.trim(), phone: phone.trim() },
-      agreements: { eligibility, publish, privacy: consent },
+      agreements: { eligibility, publish, privacy: consent, ...(photoPath ? { photoRights: true } : {}) },
     };
   }
 

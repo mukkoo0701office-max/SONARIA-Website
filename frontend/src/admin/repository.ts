@@ -24,6 +24,8 @@ import type { BankAccount, NextAction, InquiryBox,
   SuspiciousClient,
   TeacherApplication,
   TeacherApplicationStatus,
+  TeacherDirectoryState,
+  TeacherDocStatus,
   TrafficBreakdown,
   ActivityKind,
   CaseActivity,
@@ -184,6 +186,12 @@ export interface AdminRepository {
   setTeacherVerification(teacherId: string, value: "admin_verified" | "self_declared"): Promise<void>;
   /** AI の確認をやり直す */
   recheckTeacher(teacherId: string): Promise<void>;
+  /** 確認書類の状態を変える（「確認済み」にすると、管理人の確認ができる） */
+  setTeacherDocs(teacherId: string, value: TeacherDocStatus): Promise<void>;
+  /** 掲載のスイッチ・掲載待ちの人数・AI の月の利用額 */
+  getTeacherDirectory(): Promise<TeacherDirectoryState>;
+  /** 掲載のスイッチを入れる・止める */
+  setTeacherListing(open: boolean): Promise<TeacherDirectoryState>;
   /** 確認待ちの写真を見るための短時間の URL（非公開のバケット） */
   teacherPhotoPreviewUrl(path: string): Promise<string>;
 

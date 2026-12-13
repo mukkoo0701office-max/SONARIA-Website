@@ -472,6 +472,8 @@ export type Dictionary = {
     photoPreviewAlt: string;
     photoSelected: string;
     photoNone: string;
+    /** 写真の権利の確認（写真を選んだときだけ出す。2026-12-13） */
+    photoRights: string;
     photoUploadFailed: string;
     photoErrors: Record<PhotoError, string>;
     eligibility: string;
@@ -494,6 +496,7 @@ export type Dictionary = {
       intro: string;
       links: string;
       legalName: string;
+      photoRights: string;
       phone: string;
       eligibility: string;
       publish: string;

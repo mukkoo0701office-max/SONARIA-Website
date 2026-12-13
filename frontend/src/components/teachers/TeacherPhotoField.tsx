@@ -5,8 +5,14 @@ import { Opt } from "@/components/forms/FormParts";
 import type { Dictionary } from "@/data/dictionaries/types";
 import { squareJpeg, type PhotoError } from "@/lib/teachers/photo";
 
-/** keep: 今のまま / new: 新しい写真（描き直し済み） / remove: 公開中の写真を外す */
-export type PhotoValue = { kind: "keep" } | { kind: "new"; blob: Blob; preview: string } | { kind: "remove" };
+/**
+ * keep: 今のまま / new: 新しい写真（描き直し済み。rights: 写真の権利の確認にチェックしたか） / remove: 公開中の写真を外す
+ * 2026-12-13 運営者の決定: 写真は任意・1 枚。顔が写っていてよい。写真の権利のチェック欄を付ける
+ */
+export type PhotoValue = { kind: "keep" } | { kind: "new"; blob: Blob; preview: string; rights: boolean } | { kind: "remove" };
+
+/** 新しい写真を選んだのに、写真の権利の確認にチェックしていない */
+export const photoRightsMissing = (v: PhotoValue) => v.kind === "new" && !v.rights;
 
 type Props = {
   id: string;
@@ -17,11 +23,13 @@ type Props = {
   currentUrl?: string | null;
   /** 確認中・見送りなどの状態の説明（変更フォーム） */
   status?: string | null;
+  /** 送信を試みたあと（未チェックの写真の権利を知らせる） */
+  showErrors?: boolean;
 };
 
 // プロフィール写真（任意）。選んだ写真はこの端末の中で正方形に切り抜き、約 600px の JPEG に描き直す（位置情報などは消える）。
 // 送信は申請・変更の送信のとき。公開は AI・管理人の確認のあと
-export default function TeacherPhotoField({ id, dict, value, onChange, currentUrl, status }: Props) {
+export default function TeacherPhotoField({ id, dict, value, onChange, currentUrl, status, showErrors }: Props) {
   const t = dict.teacherRegister;
   const f = dict.forms;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -46,7 +54,7 @@ export default function TeacherPhotoField({ id, dict, value, onChange, currentUr
       return;
     }
     release();
-    onChange({ kind: "new", blob: r.blob, preview: URL.createObjectURL(r.blob) });
+    onChange({ kind: "new", blob: r.blob, preview: URL.createObjectURL(r.blob), rights: false });
   }
 
   const shown = value.kind === "new" ? value.preview : value.kind === "remove" ? null : (currentUrl ?? null);
@@ -108,6 +116,27 @@ export default function TeacherPhotoField({ id, dict, value, onChange, currentUr
           )}
         </div>
       </div>
+      {value.kind === "new" && (
+        <div className="mt-3">
+          <label htmlFor={`${id}-rights`} className="flex min-h-[44px] cursor-pointer items-start gap-2 text-[14px] leading-relaxed">
+            <input
+              id={`${id}-rights`}
+              type="checkbox"
+              checked={value.rights}
+              onChange={(e) => onChange({ ...value, rights: e.target.checked })}
+              aria-invalid={showErrors && !value.rights ? true : undefined}
+              aria-describedby={showErrors && !value.rights ? `${id}-rights-error` : undefined}
+              className="mt-1 h-5 w-5 flex-none accent-navy"
+            />
+            <span>{t.photoRights}</span>
+          </label>
+          {showErrors && !value.rights && (
+            <p id={`${id}-rights-error`} data-error="true" className="mt-1 text-[13px] font-bold text-ink">
+              ⚠ {t.errors.photoRights}
+            </p>
+          )}
+        </div>
+      )}
       {status && <p className="mt-2 text-[12px] leading-relaxed text-muted">{status}</p>}
       {error && (
         <p role="alert" className="mt-2 text-[13px] font-bold text-ink">

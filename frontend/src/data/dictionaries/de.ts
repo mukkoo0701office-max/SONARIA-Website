@@ -596,39 +596,40 @@ export const de: Dictionary = {
           ],
         },
         {
-          heading: "7. KI-Prüfung bei der Registrierung als Lehrkraft und Codes zum Bearbeiten",
-          paragraphs: ["Bei Bewerbungen von Lehrkräften und bei Änderungen, die Lehrkräfte an ihrer Registrierung vornehmen, verwenden wir die generative KI „Gemini“ der Google LLC (Gemini API) für folgende Prüfungen."],
+          heading: "8. KI-Prüfung bei der Lehrkräfte-Registrierung und Bestätigungscodes für Änderungen",
+          paragraphs: ["Bei Bewerbungen von Lehrkräften und bei Änderungen, die Lehrkräfte an ihren Angaben vornehmen, können wir die Angaben zur Prüfung des Eintrags mit der generativen KI „Gemini“ (Gemini API) der Google LLC prüfen."],
           items: [
-            "Unser Server liest die angegebenen Website- oder Social-Media-Seiten und sendet deren Inhalt zusammen mit Anzeigename, bürgerlichem Namen, Hochschule, Fakultät und Status an Gemini, um nach einer Angabe zu Studium oder Abschluss der Person zu suchen. Stimmt die Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und wird eine solche Angabe bestätigt, wird die Lehrkraft automatisch eingetragen, und wir speichern die URL der Seite und den betreffenden Satz als Nachweis. Dies prüft, was eine öffentliche Seite angibt; es ist keine Identitätsprüfung. In allen anderen Fällen prüft der Kurator die Bewerbung",
+            "An die KI senden wir nur die zur Veröffentlichung vorgesehenen Angaben (Anzeigename, Instrumente, Ausbildung, Vorstellung, Inhalt der angegebenen Website- oder Social-Media-Seiten und Profilfoto). Bürgerlichen Namen, E-Mail-Adresse und Telefonnummer senden wir nicht",
+            "Unser Server liest die angegebenen Website- oder Social-Media-Seiten und sendet deren Inhalt zusammen mit Anzeigename, Hochschule, Fakultät und Studienstatus an Gemini, um nach einer Angabe zu Studium oder Abschluss der Person zu suchen. Stimmt die Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und wird eine solche Angabe bestätigt, kommt die Lehrkraft für einen Eintrag in Frage; als Nachweis speichern wir die URL der Seite und den betreffenden Satz. Geprüft wird, was eine öffentliche Seite angibt; dies ist keine Identitätsprüfung. Lässt es sich nicht bestätigen, prüft der Kurator die Bewerbung und bittet gegebenenfalls um einen Nachweis über Studium oder Abschluss. Eine reine Selbstauskunft reicht für einen Eintrag nicht aus",
             "Wir prüfen, ob alle Angaben des öffentlichen Profils und das Foto für die Veröffentlichung geeignet sind (getrennt vom Seitentext gesendet). Texte mit Gebühren, Kontaktdaten oder URLs gehen ohne KI an den Kurator zur Prüfung. Standort- und andere Metadaten werden vor dem Senden aus dem Foto entfernt",
             "Profilfotos liegen nur für eingetragene Lehrkräfte im öffentlichen Speicher. Wird ein Foto ersetzt, entfernt oder nicht freigegeben oder ein Eintrag zurückgenommen, wird das öffentliche Foto automatisch gelöscht. Fotos, die in keiner Bewerbung oder Änderung verwendet wurden, werden nach 7 Tagen automatisch gelöscht",
-            "Wir nutzen die Gemini API im kostenlosen Kontingent. Nach den Bedingungen von Google werden Inhalte, die im kostenlosen Kontingent gesendet werden, zur Bereitstellung und Verbesserung der Google-Dienste verwendet und können von Menschen geprüft werden. Den Text der gelesenen Seiten speichern wir nicht (nur den Satz, der als Nachweis dient)",
+            "Wir nutzen die Gemini API im kostenpflichtigen Tarif. Nach den Bedingungen von Google werden im kostenpflichtigen Tarif gesendete Inhalte nicht zur Verbesserung der Google-Dienste verwendet (Google kann sie zur Missbrauchsverhinderung für einen begrenzten Zeitraum speichern). Den Text der gelesenen Seiten speichern wir nicht (nur den als Nachweis verwendeten Satz)",
             "KI-Entscheidungen können falsch sein. Der Kurator kann einen Eintrag jederzeit entfernen. Anträge auf Berichtigung oder Löschung eines Eintrags behandeln wir wie unten unter „Auskunft, Berichtigung und Löschung“ beschrieben",
             "Wenn eine Lehrkraft ihre Registrierung bearbeitet, senden wir einen 6-stelligen Code an die registrierte E-Mail-Adresse. Der Code verfällt nach 10 Minuten, und wir speichern ihn nicht in lesbarer Form",
           ],
         },
         {
-          heading: "8. Weitergabe an Dritte",
+          heading: "9. Weitergabe an Dritte",
           paragraphs: ["Wir geben personenbezogene Daten ohne Ihre Einwilligung nicht an Dritte weiter, es sei denn, dies ist gesetzlich vorgeschrieben."],
         },
         {
-          heading: "9. Sicherheit",
+          heading: "10. Sicherheit",
           paragraphs: ["Wir verwalten personenbezogene Daten angemessen, etwa durch Beschränkung des Zugriffs, um Verlust, Offenlegung oder Beschädigung zu verhindern. Nachweisdokumente und Kontaktdaten von Lehrkräften (E-Mail-Adresse und Telefonnummer) werden niemals veröffentlicht."],
         },
         {
-          heading: "10. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
+          heading: "11. Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz",
           paragraphs: ["Für Besucher aus diesen Regionen werden Cookies von Google Analytics und für Werbung erst nach Einwilligung verwendet (Google-Einwilligungsmodus).", "Sobald Werbung ausgeliefert wird, fragen wir Ihre Einwilligung zu Cookies über eine von Google zertifizierte Einwilligungsverwaltung (Googles „Datenschutz und Mitteilungen“) ab. Sie können die Website auch ohne Einwilligung nutzen; dann sehen Sie gegebenenfalls nicht personalisierte oder eingeschränkte Anzeigen. Ihre Einwilligung können Sie jederzeit über denselben Hinweis ändern oder widerrufen."],
         },
         {
-          heading: "11. Auskunft, Berichtigung und Löschung",
+          heading: "12. Auskunft, Berichtigung und Löschung",
           paragraphs: ["Wenn Sie Auskunft über Ihre personenbezogenen Daten, deren Berichtigung, die Einschränkung ihrer Nutzung oder ihre Löschung wünschen, wenden Sie sich bitte über die Kontaktseite an uns. Wir antworten, nachdem wir Ihre Identität bestätigt haben."],
         },
         {
-          heading: "12. Änderungen",
+          heading: "13. Änderungen",
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt). Geändert am 13. Dezember 2026 (Zählung von Einblendungen und Klicks für Werbeplätze auf den Notenseiten ergänzt).",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt). Geändert am 13. Dezember 2026 (Zählung von Einblendungen und Klicks für Werbeplätze auf den Notenseiten ergänzt). / 13. Dezember 2026 (Umfang der an die KI gesendeten Angaben bei der Lehrkräfte-Registrierung, Umstellung auf den kostenpflichtigen Tarif und Bestätigung der Fotorechte überarbeitet)",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -847,8 +848,9 @@ export const de: Dictionary = {
     stepsHeading: "So funktioniert es",
     steps: [
       "Bewerben Sie sich mit diesem Formular",
-      "Eine KI (Google Gemini) liest die angegebenen Website- oder Social-Media-Seiten und sucht nach einer Angabe zu Ihrem Studium oder Abschluss. Stimmt Ihre Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und wird eine solche Angabe gefunden, werden Sie automatisch eingetragen",
-      "Wird keine Angabe gefunden oder ist Ihre Hochschule nicht unter den Vorschlägen, prüft der Kurator der Website Ihre Bewerbung (gegebenenfalls bitten wir per E-Mail um einen Nachweis über Studium oder Abschluss)",
+      "Zur Prüfung des Eintrags können wir die zur Veröffentlichung vorgesehenen Angaben (Anzeigename, Instrumente, Ausbildung, Vorstellung und die angegebenen Website- oder Social-Media-Seiten) mit einem KI-Dienst (Google Gemini) prüfen. Stimmt Ihre Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und nennt eine öffentliche Seite Ihr Studium oder Ihren Abschluss, ist Ihr Eintrag bereit",
+      "Wird keine Angabe gefunden oder ist Ihre Hochschule nicht unter den Vorschlägen, prüft der Kurator Ihre Bewerbung. Eine reine Selbstauskunft reicht für einen Eintrag nicht aus. Gegebenenfalls bitten wir per E-Mail um einen Nachweis über Studium oder Abschluss",
+      "Die Einträge werden gemeinsam veröffentlicht, sobald sich genügend Lehrkräfte registriert haben. Wir benachrichtigen Sie per E-Mail, wenn es so weit ist",
     ],
     rulesHeading: "Bitte beachten",
     rules: [
@@ -915,7 +917,7 @@ export const de: Dictionary = {
     links: "Website / soziale Medien",
     linksHelp: "URLs, die mit https:// beginnen. Bis zu 3",
     linkLabel: (n) => `URL ${n}`,
-    aiNote: "Ihre Angaben und die angegebenen Website- oder Social-Media-Seiten werden an die KI von Google (Gemini) gesendet, um den Inhalt des Eintrags zu prüfen und nach einer Angabe zu Studium oder Abschluss zu suchen. Eine Seite, die Ihr Studium oder Ihren Abschluss nennt (etwa eine Hochschulseite oder ein Konzertprofil), beschleunigt die Prüfung. Texte mit Gebühren, Kontaktdaten oder URLs werden erst nach Prüfung durch den Kurator veröffentlicht.",
+    aiNote: "Zur Prüfung des Eintrags können wir die zur Veröffentlichung vorgesehenen Angaben (Anzeigename, Instrumente, Ausbildung, Vorstellung, die angegebenen Website- oder Social-Media-Seiten und Ihr Foto) mit einem KI-Dienst (Google Gemini) prüfen. Ihr bürgerlicher Name, Ihre E-Mail-Adresse und Ihre Telefonnummer werden nicht an die KI gesendet. Eine Seite, die Ihr Studium oder Ihren Abschluss nennt (etwa eine Hochschulseite oder ein Konzertprofil), beschleunigt die Prüfung. Texte mit Gebühren, Kontaktdaten oder URLs prüft der Kurator.",
     editLink: {
       text: "Bereits registriert?",
       link: "Eintrag bearbeiten",
@@ -937,6 +939,7 @@ export const de: Dictionary = {
     photoPreviewAlt: "Ausgewähltes Profilfoto",
     photoSelected: "Ja (wird nach der Prüfung angezeigt)",
     photoNone: "Keines",
+    photoRights: "Das Foto zeigt mich oder wurde von mir bereitgestellt, und ich habe die zur Veröffentlichung nötigen Rechte (etwa die Zustimmung der fotografierenden Person)",
     photoUploadFailed: "Das Foto konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder entfernen Sie das Foto und senden Sie das Formular.",
     photoErrors: {
       not_image: "Bitte wählen Sie eine Bilddatei (JPEG, PNG usw.)",
@@ -951,9 +954,9 @@ export const de: Dictionary = {
     publish: "Ich bin einverstanden, dass das obige „Öffentliche Profil“ auf STRAURA veröffentlicht wird, sobald über den Eintrag entschieden ist",
     review: "Bewerbung prüfen",
     submit: "Bewerbung senden",
-    note: "Mit dem Absenden werden Sie noch nicht eingetragen. Der Eintrag erfolgt nach Abschluss der Prüfung Ihrer Angaben.",
+    note: "Mit dem Absenden werden Sie noch nicht eingetragen. Wir prüfen Ihre Angaben und veröffentlichen die Einträge, sobald sich genügend Lehrkräfte registriert haben.",
     confirm: { heading: "Bitte prüfen", lead: "Prüfen Sie die Angaben und klicken Sie dann auf „Bewerbung senden“." },
-    result: { sentTitle: "Wir haben Ihre Bewerbung erhalten", sentBody: "Sind die Bedingungen erfüllt (etwa: Ihre Hochschule stimmt mit den Vorschlägen überein, die angegebenen Website- oder Social-Media-Seiten nennen Ihr Studium oder Ihren Abschluss und der Inhalt des Eintrags ist unbedenklich), werden Sie automatisch eingetragen. Andernfalls prüft der Kurator Ihre Bewerbung und meldet sich unter der angegebenen E-Mail-Adresse." },
+    result: { sentTitle: "Wir haben Ihre Bewerbung erhalten", sentBody: "Wir prüfen Ihre Angaben. Sind die Bedingungen erfüllt (etwa: Ihre Hochschule stimmt mit den Vorschlägen überein und die angegebenen Website- oder Social-Media-Seiten nennen Ihr Studium oder Ihren Abschluss), ist Ihr Eintrag bereit. Andernfalls prüft der Kurator Ihre Bewerbung und meldet sich unter der angegebenen E-Mail-Adresse. Die Einträge werden gemeinsam veröffentlicht, sobald sich genügend Lehrkräfte registriert haben; wir benachrichtigen Sie dann per E-Mail." },
     errors: {
       displayName: "Bitte geben Sie einen Anzeigenamen ein",
       nameKana: "Bitte geben Sie Ihren Namen in Kana ein",
@@ -967,6 +970,7 @@ export const de: Dictionary = {
       intro: "Bitte schreiben Sie eine kurze Vorstellung",
       links: "Bitte geben Sie eine URL ein, die mit https:// beginnt",
       legalName: "Bitte geben Sie Ihren bürgerlichen Namen ein",
+      photoRights: "Wenn Sie ein Foto hinzufügen, bestätigen Sie bitte die Rechte am Foto",
       phone: "Bitte geben Sie eine gültige japanische Telefonnummer ein (z. B. 090-1234-5678)",
       eligibility: "Bitte bestätigen Sie die Teilnahmevoraussetzung",
       publish: "Bitte stimmen Sie der Veröffentlichung zu",

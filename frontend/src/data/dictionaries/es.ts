@@ -596,39 +596,40 @@ export const es: Dictionary = {
           ],
         },
         {
-          heading: "7. Comprobación con IA de los registros de profesores y códigos de modificación",
-          paragraphs: ["En las solicitudes de profesores y en los cambios que estos hacen en su registro, usamos la IA generativa «Gemini» de Google LLC (Gemini API) para las siguientes comprobaciones."],
+          heading: "8. Comprobaciones con IA en el registro de profesores y códigos de modificación",
+          paragraphs: ["En las solicitudes de profesores y en los cambios que los profesores hacen en su registro, podemos revisar la solicitud con la IA generativa «Gemini» (Gemini API) de Google LLC para comprobar el perfil."],
           items: [
-            "Nuestro servidor lee las páginas web o de redes sociales indicadas y envía su contenido, junto con el nombre visible, el nombre legal, la universidad, la facultad y la situación, a Gemini para buscar una mención de los estudios o la titulación de la persona. Si la universidad coincide con una de las universidades o facultades de música sugeridas y se confirma esa mención, el profesor se incluye automáticamente y guardamos la URL de la página y la frase correspondiente como prueba. Esto comprueba lo que dice una página pública; no es una verificación de identidad. En los demás casos, el curador revisa la solicitud",
+            "A la IA solo enviamos la información que se publicará (nombre visible, instrumentos, formación, presentación, contenido de las páginas web o de redes sociales indicadas y foto de perfil). No enviamos el nombre legal, el correo electrónico ni el número de teléfono",
+            "Nuestro servidor lee las páginas web o de redes sociales indicadas y envía su contenido, junto con el nombre visible, la universidad, la facultad y la situación académica, a Gemini para buscar una mención de los estudios o la titulación de la persona. Si la universidad coincide con una de las universidades o facultades de música sugeridas y la mención se confirma, el profesor puede aparecer en el directorio y registramos como prueba la URL de la página y la frase correspondiente. Se comprueba lo que dice una página pública; no es una verificación de identidad. Si no puede confirmarse, el curador revisa la solicitud y puede pedir un documento que acredite los estudios o la titulación. La sola declaración propia no basta para aparecer en el directorio",
             "Comprobamos si todos los datos del perfil público y la foto son adecuados para publicarse (se envían por separado del texto de las páginas). Los textos con precios, datos de contacto o URL pasan a revisión del curador sin usar la IA. La ubicación y otros metadatos se eliminan de la foto antes de enviarla",
             "Las fotos de perfil solo se colocan en el almacenamiento público para los profesores incluidos. Cuando una foto se sustituye, se quita o no se aprueba, o se retira un perfil, la foto pública se elimina automáticamente. Las fotos que no se usan en ninguna solicitud ni cambio se eliminan automáticamente a los 7 días",
-            "Usamos la API de Gemini en su nivel gratuito. Según las condiciones de Google, el contenido enviado en el nivel gratuito se usa para prestar y mejorar los servicios de Google y puede ser leído por personas. No guardamos el texto de las páginas leídas (solo la frase que sirve de prueba)",
+            "Usamos la API de Gemini en su modalidad de pago. Según las condiciones de Google, el contenido enviado en la modalidad de pago no se utiliza para mejorar los servicios de Google (Google puede conservarlo durante un tiempo limitado para evitar abusos). No guardamos el texto de las páginas leídas (solo registramos la frase usada como prueba)",
             "Las decisiones de una IA pueden ser erróneas. El curador puede retirar un perfil en cualquier momento. Las solicitudes de rectificación o supresión de un perfil se atienden como se indica más abajo en «Acceso, rectificación y supresión»",
             "Cuando un profesor modifica su registro, enviamos un código de 6 dígitos al correo registrado. El código caduca a los 10 minutos y no lo guardamos en un formato legible",
           ],
         },
         {
-          heading: "8. Comunicación a terceros",
+          heading: "9. Comunicación a terceros",
           paragraphs: ["No compartimos información personal con terceros sin tu consentimiento, salvo cuando lo exija la ley."],
         },
         {
-          heading: "9. Seguridad",
+          heading: "10. Seguridad",
           paragraphs: ["Gestionamos la información personal de forma adecuada, por ejemplo limitando quién puede acceder a ella, para evitar filtraciones, pérdidas o daños. Los documentos de verificación y los datos de contacto de los profesores (correo y teléfono) nunca se hacen públicos."],
         },
         {
-          heading: "10. Visitantes del EEE, el Reino Unido y Suiza",
+          heading: "11. Visitantes del EEE, el Reino Unido y Suiza",
           paragraphs: ["Para los visitantes de estas regiones, las cookies de Google Analytics y de publicidad no se usan hasta que se otorga el consentimiento (modo de consentimiento de Google).", "Cuando empiece la publicación de anuncios, solicitaremos su consentimiento para las cookies mediante una herramienta de gestión del consentimiento certificada por Google («Privacidad y mensajes» de Google). Puede usar el Sitio sin dar su consentimiento; en ese caso pueden mostrarse anuncios no personalizados o limitados. Puede cambiar o retirar su consentimiento en cualquier momento desde el mismo aviso."],
         },
         {
-          heading: "11. Acceso, rectificación y supresión",
+          heading: "12. Acceso, rectificación y supresión",
           paragraphs: ["Para solicitar el acceso, la rectificación, la suspensión del uso o la supresión de tu información personal, ponte en contacto con nosotros a través de la página de contacto. Responderemos tras verificar tu identidad."],
         },
         {
-          heading: "12. Cambios",
+          heading: "13. Cambios",
           paragraphs: ["Podemos actualizar esta política cuando sea necesario. Los cambios entran en vigor en el momento de su publicación en esta página."],
         },
       ],
-      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares). Revisada el 12 de diciembre de 2026 (se añaden los vídeos de interpretaciones (YouTube) en las páginas de obras). Revisada el 13 de diciembre de 2026 (se añade el recuento de impresiones y clics de los espacios publicitarios en las páginas de partituras).",
+      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares). Revisada el 12 de diciembre de 2026 (se añaden los vídeos de interpretaciones (YouTube) en las páginas de obras). Revisada el 13 de diciembre de 2026 (se añade el recuento de impresiones y clics de los espacios publicitarios en las páginas de partituras). / 13 de diciembre de 2026 (revisión de la información enviada a la IA en el registro de profesores, el paso a la modalidad de pago y la confirmación de los derechos de la foto)",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -847,8 +848,9 @@ export const es: Dictionary = {
     stepsHeading: "Cómo funciona",
     steps: [
       "Envía tu solicitud con este formulario",
-      "Una IA (Google Gemini) lee las páginas web o de redes sociales que indicaste y busca una mención de tus estudios o tu titulación. Si tu universidad coincide con una de las universidades o facultades de música sugeridas y se encuentra esa mención, se te incluye automáticamente",
-      "Si no se encuentra ninguna mención o tu centro no está entre las sugerencias, el curador del sitio revisa tu solicitud (es posible que te pidamos por correo electrónico un documento que acredite tus estudios o tu titulación)",
+      "Para comprobar tu perfil, podemos revisar con un servicio de IA (Google Gemini) la información que se publicará (nombre visible, instrumentos, formación, presentación y las páginas web o de redes sociales que indicaste). Si tu universidad coincide con una de las universidades o facultades de música sugeridas y una página pública menciona tus estudios o tu titulación, tu perfil queda listo",
+      "Si no se encuentra ninguna mención o tu centro no está entre las sugerencias, el curador revisa tu solicitud. La sola declaración propia no basta para aparecer en el directorio. Es posible que te pidamos por correo electrónico un documento que acredite tus estudios o tu titulación",
+      "Los perfiles se publican todos a la vez cuando se haya registrado un número suficiente de profesores. Te avisaremos por correo electrónico cuando empiece",
     ],
     rulesHeading: "Ten en cuenta",
     rules: [
@@ -915,7 +917,7 @@ export const es: Dictionary = {
     links: "Sitio web / redes sociales",
     linksHelp: "URL que empiecen por https://. Hasta 3",
     linkLabel: (n) => `URL ${n}`,
-    aiNote: "Lo que envías y las páginas web o de redes sociales que indicas se envían a la IA de Google (Gemini) para comprobar el contenido de tu perfil y buscar una mención de tus estudios o tu titulación. Si añades una página que mencione tus estudios o tu titulación (como la página de la universidad o un perfil de concierto), la comprobación será más rápida. Los textos con precios, datos de contacto o URL solo se publican tras la revisión del curador.",
+    aiNote: "Para comprobar tu perfil, podemos revisar con un servicio de IA (Google Gemini) la información que se publicará (nombre visible, instrumentos, formación, presentación, las páginas web o de redes sociales que indicaste y la foto). Tu nombre legal, tu correo electrónico y tu número de teléfono no se envían a la IA. Si añades una página que mencione tus estudios o tu titulación (como la página de la universidad o un perfil de concierto), la comprobación será más rápida. Los textos con precios, datos de contacto o URL los revisa el curador.",
     editLink: {
       text: "¿Ya estás registrado?",
       link: "Modificar tu registro",
@@ -937,6 +939,7 @@ export const es: Dictionary = {
     photoPreviewAlt: "Foto de perfil elegida",
     photoSelected: "Sí (se muestra tras la comprobación)",
     photoNone: "Ninguna",
+    photoRights: "Esta foto me muestra a mí o la he aportado yo, y tengo los derechos necesarios para publicarla (por ejemplo, el permiso de quien la tomó)",
     photoUploadFailed: "No se pudo enviar la foto. Inténtalo de nuevo o quita la foto y envía el formulario.",
     photoErrors: {
       not_image: "Elige un archivo de imagen (JPEG, PNG, etc.)",
@@ -951,9 +954,9 @@ export const es: Dictionary = {
     publish: "Acepto que el «Perfil público» anterior se publique en STRAURA cuando se decida mi inclusión",
     review: "Revisar la solicitud",
     submit: "Enviar solicitud",
-    note: "Enviar este formulario no te incluye en el directorio. Se te incluye cuando termina la revisión de tus datos.",
+    note: "Enviar este formulario no te incluye en el directorio. Revisamos tu registro y empezamos a publicar los perfiles cuando se haya registrado un número suficiente de profesores.",
     confirm: { heading: "Revisa los datos", lead: "Comprueba los datos y pulsa «Enviar solicitud»." },
-    result: { sentTitle: "Hemos recibido tu solicitud", sentBody: "Si se cumplen las condiciones (por ejemplo, tu universidad coincide con las sugerencias, las páginas web o de redes sociales que indicaste mencionan tus estudios o tu titulación y el contenido del perfil no presenta problemas), se te incluirá automáticamente. Si no, el curador revisará tu solicitud y te escribirá a la dirección de correo que indicaste." },
+    result: { sentTitle: "Hemos recibido tu solicitud", sentBody: "Revisaremos tu registro. Si se cumplen las condiciones (por ejemplo, tu universidad coincide con las sugerencias y las páginas web o de redes sociales que indicaste mencionan tus estudios o tu titulación), tu perfil quedará listo. Si no, el curador revisará tu solicitud y te escribirá a la dirección de correo que indicaste. Los perfiles se publican todos a la vez cuando se haya registrado un número suficiente de profesores; te avisaremos entonces por correo electrónico." },
     errors: {
       displayName: "Introduce un nombre visible",
       nameKana: "Introduce tu nombre en kana",
@@ -967,6 +970,7 @@ export const es: Dictionary = {
       intro: "Escribe una breve presentación",
       links: "Introduce una URL que empiece por https://",
       legalName: "Introduce tu nombre legal",
+      photoRights: "Si añades una foto, confirma los derechos sobre la foto",
       phone: "Introduce un teléfono japonés válido (p. ej., 090-1234-5678)",
       eligibility: "Confirma el requisito de admisión",
       publish: "Marca la casilla para aceptar la publicación",

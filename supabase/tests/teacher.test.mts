@@ -20,9 +20,9 @@ import {
 } from "../functions/_shared/teacher.ts";
 import { checkUrlShape, detectCharset, htmlToText, isPublicIp, safeFetchText } from "../functions/_shared/safeFetch.ts";
 import { sanitizeJpeg } from "../functions/_shared/jpeg.ts";
-import { buildContentRequest, buildVerifyRequest, parsePhotoResponse, parseVerifyResponse } from "../functions/_shared/gemini.ts";
+import { buildContentRequest, buildVerifyRequest, costMicroUsd, geminiConfig, parsePhotoResponse, parseVerifyResponse, usageOf } from "../functions/_shared/gemini.ts";
 import { MUSIC_SCHOOLS } from "../functions/_shared/musicSchools.ts";
-import { contentRequestFor } from "../functions/_shared/teacherCheck.ts";
+import { buildDigestMail, buildListingMail, contentRequestFor, verifyNames } from "../functions/_shared/teacherCheck.ts";
 import { validateSubmission } from "../functions/_shared/validate.ts";
 
 const pub = {
@@ -328,7 +328,55 @@ test("受付関数: 講師登録は電話番号が必須・公開プロフィー
   assert.equal(validateSubmission({ ...app, private: { ...app.private, phone: "" } }).ok, false);
   assert.equal(validateSubmission({ ...app, private: { ...app.private, phone: "12345" } }).ok, false);
   assert.equal(validateSubmission({ ...app, photo: "../etc/passwd" }).ok, false);
-  const withPhoto = validateSubmission({ ...app, photo: "pending/2026-12-10/11111111-1111-4111-8111-111111111111.jpg" });
+  // 写真を送るときは写真の権利の確認が要る（2026-12-13）
+  const photoPath = "pending/2026-12-10/11111111-1111-4111-8111-111111111111.jpg";
+  assert.equal(validateSubmission({ ...app, photo: photoPath }).ok, false);
+  const withPhoto = validateSubmission({ ...app, photo: photoPath, agreements: { ...app.agreements, photoRights: true } });
   assert.ok(withPhoto.ok && withPhoto.teacher?.photo);
   assert.equal(validateSubmission({ ...app, public: { ...pub, instruments: [] } }).ok, false);
+});
+
+test("AI に送る中身: 在籍・卒業の照合は表示名だけ。本名・メール・電話は依頼に入らない（2026-12-13 運営者の決定）", () => {
+  const v = validateTeacherPublic(pub);
+  assert.ok(v.ok);
+  if (!v.ok) return;
+  const names = verifyNames(v.value);
+  assert.deepEqual(names, [v.value.displayName]);
+  const legal = "本名 太郎";
+  const email = "taro.private@example.com";
+  const phone = "09011112222";
+  const req = buildVerifyRequest({ names, school: "国立音楽大学", faculty: [], department: null, enrollment: "graduate", pages: [{ url: "https://e.example/", text: "国立音楽大学卒業" }] });
+  const sent = JSON.stringify(req) + JSON.stringify(contentRequestFor(v.value));
+  for (const secret of [legal, email, phone]) assert.ok(!sent.includes(secret), `must not send ${secret}`);
+  assert.ok(sent.includes(v.value.displayName));
+});
+
+test("AI の利用額: 応答のトークン数から金額を出し、月 5 ドルを既定の上限にする", () => {
+  const u = usageOf({ usageMetadata: { promptTokenCount: 10000, candidatesTokenCount: 200, thoughtsTokenCount: 300 } });
+  assert.deepEqual(u, { input: 10000, output: 500 });
+  assert.deepEqual(usageOf(null), { input: 0, output: 0 });
+  // 0.30 ドル／100 万入力・2.50 ドル／100 万出力 → 3,000 + 1,250 = 4,250（100 万分の 1 ドル）
+  assert.equal(costMicroUsd(u, { inPerM: 0.3, outPerM: 2.5 }), 4250);
+  const env = (m: Record<string, string>) => (k: string) => m[k] ?? "";
+  assert.equal(geminiConfig(env({})), null, "鍵が無ければ AI を使わない（申請は受け付ける）");
+  const cfg = geminiConfig(env({ GEMINI_API_KEY: "k" }));
+  assert.equal(cfg?.monthlyCapMicro, 5_000_000);
+  assert.equal(geminiConfig(env({ GEMINI_API_KEY: "k", GEMINI_MONTHLY_LIMIT_USD: "2" }))?.monthlyCapMicro, 2_000_000);
+  // 形の悪い値・大きすぎる値は既定の 5 ドルに戻す
+  assert.equal(geminiConfig(env({ GEMINI_API_KEY: "k", GEMINI_MONTHLY_LIMIT_USD: "abc" }))?.monthlyCapMicro, 5_000_000);
+  assert.equal(geminiConfig(env({ GEMINI_API_KEY: "k", GEMINI_MONTHLY_LIMIT_USD: "999" }))?.monthlyCapMicro, 5_000_000);
+});
+
+test("掲載開始の知らせと週のまとめ: まとめには個人情報を書かない", () => {
+  const m = buildListingMail("山田 花子", "https://straura.jp");
+  assert.match(m.text, /山田 花子 様/);
+  assert.match(m.text, /https:\/\/straura\.jp\/ja\/teachers\//);
+  const d = buildDigestMail({ since: "2026-12-07T00:00:00Z", autoPublished: 3, needsAdmin: 1, waiting: 20, threshold: 20, listingOpen: false, aiCostMicroUsd: 1234567 }, "https://straura.jp");
+  assert.match(d.subject, /自動公開 3 人/);
+  assert.match(d.subject, /目安に届きました/);
+  assert.match(d.text, /掲載待ちの講師: 20 人／目安 20 人/);
+  assert.match(d.text, /1\.23 ドル/);
+  assert.ok(!/@|090/.test(d.text));
+  const open = buildDigestMail({ since: "x", autoPublished: 0, needsAdmin: 0, waiting: 25, threshold: 20, listingOpen: true, aiCostMicroUsd: 0 }, "https://straura.jp");
+  assert.ok(!/目安に届きました/.test(open.subject));
 });

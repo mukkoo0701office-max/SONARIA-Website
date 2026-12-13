@@ -1,14 +1,33 @@
-// Google Gemini API（無料枠）の呼び出しと、講師の確認に使う指示文・応答の検査。
-// 決定: docs/decisions/0014-teacher-auto-publish-20261210.md
+// Google Gemini API（有料枠）の呼び出しと、講師の確認に使う指示文・応答の検査。
+// 決定: docs/decisions/0014-teacher-auto-publish-20261210.md（2026-12-13 改定）
 // - 鍵は Secrets の GEMINI_API_KEY（コードに書かない）。モデルは GEMINI_MODEL（既定 gemini-2.5-flash）
+// - 送った内容をサービスの改善に使わない有料の枠（請求先を設定したプロジェクトの鍵）で使う。無料枠は使わない
+// - 送るのは公開予定の情報だけ（表示名・楽器・学歴・紹介文・外部リンクのページ・写真）。本名・メール・電話は送らない
+// - 1 回ごとの金額は応答の利用トークン数から計算し、月の上限（既定 5 ドル）で止める（teacherCheck.ts）
 // - 応答は JSON（スキーマ指定）。形が違えば「判断できない」として管理人に回す
 // - ページの本文は「信用しないデータ」として渡し、中の指示に従わないよう指示する。さらに結果はサーバーで原文と照合する（teacher.ts の evidenceHolds）
-// - 無料枠の上限（429）は rate_limited として返し、その日は呼ばない
+// - 混み合いの応答（429）は rate_limited として返し、しばらく後に回す
 // 純粋な関数（build*・parse*）は Node のテストからも使う
 
 import type { VerifyAnswer } from "./teacher.ts";
 
-export type GeminiResult<T> = { ok: true; value: T } | { ok: false; error: "rate_limited" | "not_configured" | "bad_response" | "http_error" | "network" };
+/** 1 回の利用トークン数（料金の計算に使う。考える分のトークンは出力として数える） */
+export type GeminiUsage = { input: number; output: number };
+export type GeminiResult<T> =
+  | { ok: true; value: T; usage: GeminiUsage }
+  | { ok: false; error: "rate_limited" | "not_configured" | "bad_response" | "http_error" | "network"; usage: GeminiUsage };
+
+/** 応答の usageMetadata から利用トークン数を取り出す（無ければ 0） */
+export function usageOf(body: unknown): GeminiUsage {
+  const u = (body as { usageMetadata?: Record<string, unknown> } | null)?.usageMetadata ?? {};
+  const n = (k: string) => (typeof u[k] === "number" && Number.isFinite(u[k] as number) && (u[k] as number) > 0 ? Math.floor(u[k] as number) : 0);
+  return { input: n("promptTokenCount"), output: n("candidatesTokenCount") + n("thoughtsTokenCount") };
+}
+
+/** 料金（100 万分の 1 ドル単位。切り上げ）。単価は 100 万トークンあたりのドル */
+export function costMicroUsd(usage: GeminiUsage, price: { inPerM: number; outPerM: number }): number {
+  return Math.ceil(usage.input * price.inPerM + usage.output * price.outPerM);
+}
 
 // 依頼は 2 つに分ける（決定 0014）。
 // 1) 在籍・卒業の記載: 信用しないページの本文を渡す。答えは「記載があるか」だけ（文面の判断はさせない）
@@ -74,7 +93,10 @@ export type VerifyInput = {
   pages: { url: string; text: string }[];
 };
 
-/** 在籍・卒業の記載の確認の依頼文（ページの本文はデータとして JSON に入れる） */
+/**
+ * 在籍・卒業の記載の確認の依頼文（ページの本文はデータとして JSON に入れる）。
+ * 名前は公開する表示名だけを渡す（本名・メール・電話は渡さない。2026-12-13 運営者の決定）
+ */
 export function buildVerifyRequest(input: VerifyInput) {
   const data = {
     claim: { names: input.names, school: input.school, faculty: input.faculty.join(" ") || null, department: input.department, enrollment: input.enrollment },
@@ -143,7 +165,19 @@ export function parseAppropriate(body: unknown): { appropriate: boolean; reason:
   return { appropriate: v.appropriate, reason: typeof v.reason === "string" ? v.reason.slice(0, 300) : "" };
 }
 
-export type GeminiConfig = { apiKey: string; model: string };
+export type GeminiConfig = {
+  apiKey: string;
+  model: string;
+  /** 月の上限（100 万分の 1 ドル単位） */
+  monthlyCapMicro: number;
+  /** 100 万トークンあたりの単価（ドル） */
+  price: { inPerM: number; outPerM: number };
+};
+
+const num = (v: string, d: number, min: number, max: number) => {
+  const n = Number(v);
+  return v && Number.isFinite(n) && n >= min && n <= max ? n : d;
+};
 
 export function geminiConfig(env: (k: string) => string): GeminiConfig | null {
   const apiKey = env("GEMINI_API_KEY");
@@ -151,7 +185,13 @@ export function geminiConfig(env: (k: string) => string): GeminiConfig | null {
   const model = env("GEMINI_MODEL") || "gemini-2.5-flash";
   // モデル名は URL に入るので形を確かめる
   if (!/^[a-z0-9.\-]{3,60}$/.test(model)) return null;
-  return { apiKey, model };
+  // 上限は既定 5 ドル（GEMINI_MONTHLY_LIMIT_USD。0〜50 ドル）。単価は gemini-2.5-flash の有料枠の値を既定にする（変わったら変数で直す）
+  return {
+    apiKey,
+    model,
+    monthlyCapMicro: Math.round(num(env("GEMINI_MONTHLY_LIMIT_USD"), 5, 0, 50) * 1_000_000),
+    price: { inPerM: num(env("GEMINI_PRICE_INPUT_PER_M"), 0.3, 0, 100), outPerM: num(env("GEMINI_PRICE_OUTPUT_PER_M"), 2.5, 0, 100) },
+  };
 }
 
 /** Gemini を呼ぶ。鍵はヘッダーで渡す（URL やログに出さない） */
@@ -165,18 +205,20 @@ export async function callGemini<T>(cfg: GeminiConfig, request: unknown, parse: 
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
-    return { ok: false, error: "network" };
+    return { ok: false, error: "network", usage: { input: 0, output: 0 } };
   }
   if (res.status === 429) {
     await res.body?.cancel().catch(() => {});
-    return { ok: false, error: "rate_limited" };
+    return { ok: false, error: "rate_limited", usage: { input: 0, output: 0 } };
   }
   if (!res.ok) {
     await res.body?.cancel().catch(() => {});
-    return { ok: false, error: "http_error" };
+    return { ok: false, error: "http_error", usage: { input: 0, output: 0 } };
   }
-  const value = parse(await res.json().catch(() => null));
-  return value === null ? { ok: false, error: "bad_response" } : { ok: true, value };
+  const body = await res.json().catch(() => null);
+  const usage = usageOf(body);
+  const value = parse(body);
+  return value === null ? { ok: false, error: "bad_response", usage } : { ok: true, value, usage };
 }
 
 export const parsePhotoResponse = parseAppropriate;

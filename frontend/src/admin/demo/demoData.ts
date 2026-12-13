@@ -274,6 +274,7 @@ export function createDemoData(today: Date = new Date()) {
       id: `demo-tp-${i}`,
       status: status === "published" ? "published" : status === "rejected" ? "rejected" : "pending",
       verification: i === 4 ? "ai_verified" : "self_declared",
+      docStatus: i === 2 ? "requested" : "none",
       evidence: i === 4 ? { url: "https://example.com/demo", quote: `${name} 〇〇音楽大学卒業（デモの引用）`, model: "gemini-2.5-flash", checkedAt: T(-6, 12) } : undefined,
       contentReview: i === 1 ? "needs_admin" : "none",
       contentReason: i === 1 ? "no_readable_pages" : undefined,

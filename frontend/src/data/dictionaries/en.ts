@@ -598,39 +598,40 @@ export const en: Dictionary = {
           ],
         },
         {
-          heading: "7. AI checks for teacher registration and edit codes",
-          paragraphs: ["For teacher applications and for changes teachers make to their registration, we use Google LLC’s generative AI “Gemini” (Gemini API) for the following checks."],
+          heading: "8. AI checks for teacher registration and edit codes",
+          paragraphs: ["For teacher applications and for changes teachers make to their registration, we may look up the application with Google LLC’s generative AI “Gemini” (Gemini API) to check the listing."],
           items: [
-            "Our server reads the website or social media pages entered, and sends their content together with the display name, legal name, university, faculty and enrolment status to Gemini to look for a statement of the person’s enrolment or graduation. If the university matches one of the suggested music universities or music faculties and such a statement is confirmed, the teacher is listed automatically and we record the page URL and the relevant sentence as evidence. This checks what a public page says; it is not an identity check. In all other cases, the site curator reviews the application",
+            "We send the AI only the information intended for publication (display name, instruments, education, introduction, the content of the website or social media pages entered, and the profile photo). We do not send the legal name, email address or phone number",
+            "Our server reads the website or social media pages entered and sends their content, together with the display name, university, faculty and enrolment status, to Gemini to look for a statement of the person’s enrolment or graduation. If the university matches one of the suggested music universities or music faculties and such a statement is confirmed, the teacher becomes eligible for listing and we record the page URL and the relevant sentence as evidence. This checks what a public page says; it is not an identity check. If it cannot be confirmed, the site curator reviews the application and may ask for a document confirming enrolment or graduation. Self-declaration alone is not enough to be listed",
             "We check whether all items of the public profile and the photo are suitable for publication (sent separately from the page text). Text that includes fees, contact details or URLs is sent to the site curator for review without using the AI. Location and other metadata are removed from the photo before it is sent",
             "Profile photos are placed in the public storage only for listed teachers. When a photo is replaced, removed or not approved, or a listing is withdrawn, the public photo is deleted automatically. Photos not used in an application or change are deleted automatically after 7 days",
-            "We use the Gemini API under its free tier. Under Google’s terms, content sent under the free tier is used to provide and improve Google’s services and may be read by human reviewers. We do not store the text of the pages we read (we record only the sentence used as evidence)",
+            "We use the Gemini API under its paid tier. Under Google’s terms, content sent under the paid tier is not used to improve Google’s services (Google may keep it for a limited period to prevent misuse). We do not store the text of the pages we read (we record only the sentence used as evidence)",
             "AI judgements can be wrong. The site curator can remove a listing at any time. Requests to correct or delete a listing are handled as described under “Access, correction and deletion” below",
             "When a teacher edits their registration, we send a 6-digit code to the registered email address. The code expires after 10 minutes, and we do not store it in readable form",
           ],
         },
         {
-          heading: "8. Disclosure to third parties",
+          heading: "9. Disclosure to third parties",
           paragraphs: ["We do not share personal information with third parties without your consent, except where required by law."],
         },
         {
-          heading: "9. Security",
+          heading: "10. Security",
           paragraphs: ["We manage personal information appropriately, for example by limiting who can access it, to prevent leaks, loss or damage. Teachers’ verification documents and contact details (email address and phone number) are never made public."],
         },
         {
-          heading: "10. Visitors from the EEA, the UK and Switzerland",
+          heading: "11. Visitors from the EEA, the UK and Switzerland",
           paragraphs: ["For visitors from these regions, Google Analytics and advertising cookies are not used until consent is given (Google Consent Mode).", "When ad serving begins, we will ask for your consent to cookies through a Google-certified consent management tool (Google’s Privacy & messaging). You can use the Site without consenting; in that case you may see non-personalised or limited ads. You can change or withdraw your consent at any time from the same notice."],
         },
         {
-          heading: "11. Access, correction and deletion",
+          heading: "12. Access, correction and deletion",
           paragraphs: ["To request access to, correction, suspension of use or deletion of your personal information, please contact us through the contact page. We will respond after confirming your identity."],
         },
         {
-          heading: "12. Changes",
+          heading: "13. Changes",
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added).",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added). / 13 December 2026 (revised the information sent to the AI for teacher registration, the switch to the paid tier, and the photo rights confirmation)",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -850,8 +851,9 @@ export const en: Dictionary = {
     stepsHeading: "How it works",
     steps: [
       "Apply using this form",
-      "An AI (Google Gemini) reads the website or social media pages you entered and looks for a statement of your enrolment or graduation. If your university matches one of the suggested music universities or music faculties and such a statement is found, you are listed automatically",
-      "If no statement is found, or your school is not among the suggestions, the site curator reviews your application (we may ask by email for a document confirming your enrolment or graduation)",
+      "To check your listing, we may look up the information you plan to publish (display name, instruments, education, introduction and the website or social media pages you enter) with an AI service (Google Gemini). If your university matches one of the suggested music universities or music faculties and a public page states your enrolment or graduation, your listing is ready",
+      "If no statement is found, or your school is not among the suggestions, the site curator reviews your application. Self-declaration alone is not enough to be listed. We may ask by email for a document confirming your enrolment or graduation",
+      "Listing starts for everyone at once when enough teachers have registered. We will let you know by email when it starts",
     ],
     rulesHeading: "Please note",
     rules: [
@@ -918,7 +920,7 @@ export const en: Dictionary = {
     links: "Website / social media",
     linksHelp: "URLs starting with https://. Up to 3",
     linkLabel: (n) => `URL ${n}`,
-    aiNote: "What you send and the website or social media pages you enter are sent to Google’s AI (Gemini) to check the content of your listing and to look for a statement of your enrolment or graduation. Adding a page that mentions your enrolment or graduation (such as a university page or a concert profile) speeds up the check. Text that includes fees, contact details or URLs is listed only after the site curator reviews it.",
+    aiNote: "To check your listing, we may look up the information you plan to publish (display name, instruments, education, introduction, the website or social media pages you enter, and your photo) with an AI service (Google Gemini). Your legal name, email address and phone number are not sent to the AI. Adding a page that mentions your enrolment or graduation (such as a university page or a concert profile) speeds up the check. Text that includes fees, contact details or URLs is reviewed by the site curator.",
     editLink: {
       text: "Already registered?",
       link: "Edit your registration",
@@ -940,6 +942,7 @@ export const en: Dictionary = {
     photoPreviewAlt: "Selected profile photo",
     photoSelected: "Yes (shown after the check)",
     photoNone: "None",
+    photoRights: "This photo shows me or was provided by me, and I have the rights needed to publish it (such as the photographer’s permission)",
     photoUploadFailed: "We could not send your photo. Please try again, or remove the photo and send the form.",
     photoErrors: {
       not_image: "Please choose an image file (JPEG, PNG, etc.)",
@@ -954,9 +957,9 @@ export const en: Dictionary = {
     publish: "I agree that the “Public profile” above will be published on STRAURA once my listing is decided",
     review: "Review your application",
     submit: "Send application",
-    note: "Sending this form does not list you. You are listed once the review of your registration is complete.",
+    note: "Sending this form does not list you. We review your registration and start listing once enough teachers have registered.",
     confirm: { heading: "Please review", lead: "Check the details, then press “Send application”." },
-    result: { sentTitle: "We have received your application", sentBody: "If the conditions are met (for example, your university matches the suggestions, the website or social media pages you entered state your enrolment or graduation, and the listing content raises no issues), you will be listed automatically. Otherwise, the site curator will review your application and contact you at the email address you entered." },
+    result: { sentTitle: "We have received your application", sentBody: "We will review your registration. If the conditions are met (for example, your university matches the suggestions and the website or social media pages you entered state your enrolment or graduation), your listing will be ready. Otherwise, the site curator will review your application and contact you at the email address you entered. Listing starts for everyone at once when enough teachers have registered, and we will let you know by email when it starts." },
     errors: {
       displayName: "Please enter a display name",
       nameKana: "Please enter your name in kana",
@@ -970,6 +973,7 @@ export const en: Dictionary = {
       intro: "Please write a short introduction",
       links: "Please enter a URL starting with https://",
       legalName: "Please enter your legal name",
+      photoRights: "If you add a photo, please confirm the photo rights",
       phone: "Please enter a valid Japanese phone number (e.g. 090-1234-5678)",
       eligibility: "Please confirm the eligibility condition",
       publish: "Please tick the box to agree to publication",

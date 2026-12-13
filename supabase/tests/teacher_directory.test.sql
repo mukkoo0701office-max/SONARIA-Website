@@ -1,4 +1,4 @@
--- 講師ディレクトリ（20261210000027_teacher_directory.sql）のデータベースの検査。
+-- 講師ディレクトリ（20261213000032_teacher_directory.sql）のデータベースの検査。
 -- すべてのマイグレーションを当てたデータベースで実行する（失敗すると例外で止まる）。最後に ROLLBACK するのでデータは残らない。
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/teacher_directory.test.sql
 begin;
@@ -58,6 +58,9 @@ begin
   select c into v_claim from private.teacher_claim(v_id, 1) c;
   assert v_claim ->> 'id' = v_id::text, 'claimed';
   assert (v_claim -> 'current' ->> 'displayName') = '山田 花子', 'current json';
+  -- AI の確認に渡す中身に、本名・メール・電話を入れない
+  assert not (v_claim ? 'legal_name') and not (v_claim ? 'email') and not (v_claim ? 'phone'), 'no private keys in claim';
+  assert v_claim::text !~* '(hanako@example|09012345678)', 'no contact in claim';
   r := private.teacher_finish(v_id, (v_claim ->> 'revision')::int, '{"content":"needs_admin","content_reason":"not_verified"}');
   assert r ->> 'content_review' = 'needs_admin' and r ->> 'status' = 'pending', 'needs admin: ' || r::text;
   assert jsonb_array_length(public.published_teachers()) = 0, 'still unpublished';
@@ -76,6 +79,15 @@ begin
   assert r ->> 'status' = 'published', 'published: ' || r::text;
   assert (select s.status from public.submissions s join public.teacher_profiles t on t.submission_id = s.id where t.id = v_id) = 'published', 'submission synced';
   assert (select verification from public.teacher_profiles where id = v_id) = 'ai_verified', 'ai_verified';
+
+  -- 5b) 掲載のスイッチが止まっている間は、公開の状態でもサイトに出ない（掲載待ちとして数える。2026-12-13 運営者の決定）
+  assert jsonb_array_length(public.published_teachers()) = 0, 'listing closed hides teachers';
+  assert private.teacher_waiting_count() = 1, 'waiting count';
+  assert not exists (select 1 from private.teacher_listing_notify_targets(10)), 'no notify while closed';
+  update private.teacher_directory_config set listing_open = true where id = 1;
+  assert (select count(*) from private.teacher_listing_notify_targets(10)) = 1, 'notify waiting teacher after opening';
+  perform private.teacher_listing_notified(v_id);
+  assert not exists (select 1 from private.teacher_listing_notify_targets(10)), 'notified once';
 
   -- 6) 公開の一覧: 公開項目だけ（本名・メール・電話・根拠を含まない）
   v_list := public.published_teachers();
@@ -192,12 +204,35 @@ declare
   v_id uuid := (select v::uuid from tctx where k = 'id');
   v_sub uuid;
 begin
+  select submission_id into v_sub from public.teacher_profiles where id = v_id;
   perform public.admin_teacher_apply_pending(v_id);
-  assert (public.published_teachers() -> 0 ->> 'school') = '東京藝術大学 音楽学部', 'admin applied';
+  assert (select school from public.teacher_profiles where id = v_id) = '東京藝術大学 音楽学部', 'admin applied';
   assert (select verification from public.teacher_profiles where id = v_id) = 'self_declared', 'back to self-declared';
-  assert public.published_teachers() -> 0 -> 'verification' = 'null'::jsonb, 'not verified publicly';
+  -- 自己申告に戻った講師は非公開になり、サイトから消える（自己申告だけでは載せない）
+  assert (select status from public.teacher_profiles where id = v_id) = 'unpublished', 'unpublished after sensitive change';
+  assert jsonb_array_length(public.published_teachers()) = 0, 'self-declared not listed';
+  -- 自己申告のまま公開しようとしても止まる
+  begin
+    perform public.admin_update_submission(v_sub, '{"status":"published"}'::jsonb, null);
+    raise exception 'self-declared publish must fail';
+  exception when others then
+    assert sqlerrm = 'teacher_not_verified', 'publish guard: ' || sqlerrm;
+  end;
+  -- 管理人の確認は、確認書類が「確認済み」のときだけ
+  begin
+    perform public.admin_teacher_verification(v_id, 'admin_verified');
+    raise exception 'admin verify without docs must fail';
+  exception when others then
+    assert sqlerrm = 'docs_not_verified', 'docs guard: ' || sqlerrm;
+  end;
+  perform public.admin_teacher_docs(v_id, 'requested');
+  perform public.admin_teacher_docs(v_id, 'received');
+  perform public.admin_teacher_docs(v_id, 'verified');
   perform public.admin_teacher_verification(v_id, 'admin_verified');
+  perform public.admin_update_submission(v_sub, '{"status":"published"}'::jsonb, null);
+  assert (public.published_teachers() -> 0 ->> 'school') = '東京藝術大学 音楽学部', 'republished after docs';
   assert public.published_teachers() -> 0 ->> 'verification' = 'admin', 'admin verified';
+  assert (public.admin_teacher_directory() ->> 'waiting')::int = 1, 'admin directory waiting';
 
   -- 写真: 確認待ちの写真を承認 → 複製の順番待ちに入る（公開の写真は複製が終わるまで出ない）
   update public.teacher_profiles set photo_upload_path = 'pending/2026-12-10/11111111-1111-4111-8111-111111111111.jpg', photo_review = 'needs_admin' where id = v_id;
@@ -206,7 +241,6 @@ begin
   assert public.published_teachers() -> 0 -> 'photo' = 'null'::jsonb, 'no photo before copy';
 
   -- 管理人が非公開にする（申請の状態を変える既存の操作）→ 一覧から消える
-  select submission_id into v_sub from public.teacher_profiles where id = v_id;
   perform public.admin_update_submission(v_sub, '{"status":"unpublished"}'::jsonb, null);
   assert jsonb_array_length(public.published_teachers()) = 0, 'unpublished';
   -- 非公開の講師にはコードを送らない
@@ -256,11 +290,14 @@ begin
   update public.teacher_profiles set check_state = 'deferred', check_after = now() + interval '1 hour' where id = v_id;
   assert not exists (select 1 from private.teacher_claim(v_id, 1)), 'deferred not claimed early';
 
-  -- AI の 1 日の利用回数
+  -- AI の月の利用額（上限 5 ドル = 5,000,000。1 回分の余裕 2 万）
   delete from private.ai_usage;
-  assert private.ai_take(2) and private.ai_take(2) and not private.ai_take(2), 'ai daily cap';
-  perform private.ai_exhaust(5);
-  assert not private.ai_take(5), 'exhausted';
+  assert private.ai_take(5000000, 20000), 'first call allowed';
+  perform private.ai_record(4970000);
+  assert private.ai_take(5000000, 20000), 'just under the cap';
+  perform private.ai_record(20000);
+  assert not private.ai_take(5000000, 20000), 'cap reached: no more calls this month';
+  assert (select calls from private.ai_usage where month = private.ai_month()) = 2, 'calls counted only when allowed';
   assert private.ai_next_reset() > now(), 'next reset in future';
 end $$;
 

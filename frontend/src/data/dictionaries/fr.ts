@@ -596,39 +596,40 @@ export const fr: Dictionary = {
           ],
         },
         {
-          heading: "7. Vérification par IA des inscriptions de professeurs et codes de modification",
-          paragraphs: ["Pour les candidatures des professeurs et les modifications qu’ils apportent à leur inscription, nous utilisons l’IA générative « Gemini » de Google LLC (Gemini API) pour les vérifications suivantes."],
+          heading: "8. Vérifications par IA pour l’inscription des professeurs et codes de modification",
+          paragraphs: ["Pour les candidatures des professeurs et les modifications qu’ils apportent à leur inscription, nous pouvons examiner la candidature avec l’IA générative « Gemini » (Gemini API) de Google LLC afin de vérifier le profil."],
           items: [
-            "Notre serveur lit les pages de site ou de réseaux sociaux indiquées et envoie leur contenu, avec le nom affiché, le nom légal, l’université, la faculté et le statut, à Gemini pour y chercher une mention de l’inscription ou du diplôme de la personne. Si l’université correspond à l’une des universités ou facultés de musique proposées et qu’une telle mention est confirmée, le professeur est référencé automatiquement et nous enregistrons l’URL de la page et la phrase concernée comme justificatif. Il s’agit de vérifier ce qu’indique une page publique, et non d’une vérification d’identité. Dans tous les autres cas, le responsable éditorial examine la candidature",
+            "Nous n’envoyons à l’IA que les informations destinées à être publiées (nom affiché, instruments, formation, présentation, contenu des pages de site ou de réseaux sociaux indiquées et photo de profil). Nous n’envoyons ni le nom légal, ni l’adresse e-mail, ni le numéro de téléphone",
+            "Notre serveur lit les pages de site ou de réseaux sociaux indiquées et transmet leur contenu, avec le nom affiché, l’université, la faculté et le statut d’études, à Gemini pour y chercher une mention de l’inscription ou du diplôme de la personne. Si l’université correspond à l’une des universités ou facultés de musique proposées et que la mention est confirmée, le professeur peut être référencé ; nous enregistrons l’URL de la page et la phrase concernée comme justificatif. Il s’agit de vérifier ce qu’indique une page publique, et non de vérifier l’identité. Si la mention ne peut pas être confirmée, le responsable éditorial examine la candidature et peut demander un justificatif d’inscription ou de diplôme. Une simple déclaration ne suffit pas pour être référencé",
             "Nous vérifions que tous les éléments du profil public et la photo conviennent à une publication (envoyés séparément du texte des pages). Un texte comportant des tarifs, des coordonnées ou des URL est transmis au responsable éditorial sans recours à l’IA. Les données de localisation et autres métadonnées sont supprimées de la photo avant l’envoi",
             "Les photos de profil ne sont placées dans l’espace de stockage public que pour les professeurs référencés. Lorsqu’une photo est remplacée, retirée ou non validée, ou qu’un profil est retiré, la photo publique est supprimée automatiquement. Les photos non utilisées dans une candidature ou une modification sont supprimées automatiquement au bout de 7 jours",
-            "Nous utilisons l’API Gemini dans le cadre de son offre gratuite. Selon les conditions de Google, les contenus envoyés dans le cadre de l’offre gratuite servent à fournir et améliorer les services de Google et peuvent être lus par des personnes. Nous ne conservons pas le texte des pages lues (seule la phrase servant de justificatif est enregistrée)",
+            "Nous utilisons l’API Gemini dans son offre payante. Selon les conditions de Google, les contenus envoyés dans l’offre payante ne servent pas à améliorer les services de Google (Google peut les conserver pendant une durée limitée pour prévenir les abus). Nous ne conservons pas le texte des pages lues (seule la phrase servant de justificatif est enregistrée)",
             "Les décisions d’une IA peuvent être erronées. Le responsable éditorial peut retirer un profil à tout moment. Les demandes de rectification ou de suppression d’un profil sont traitées comme indiqué ci-dessous dans « Accès, rectification et suppression »",
             "Lorsqu’un professeur modifie son inscription, nous envoyons un code à 6 chiffres à l’adresse e-mail enregistrée. Le code expire au bout de 10 minutes et nous ne le conservons pas sous une forme lisible",
           ],
         },
         {
-          heading: "8. Communication à des tiers",
+          heading: "9. Communication à des tiers",
           paragraphs: ["Nous ne communiquons pas de données personnelles à des tiers sans votre consentement, sauf obligation légale."],
         },
         {
-          heading: "9. Sécurité",
+          heading: "10. Sécurité",
           paragraphs: ["Nous gérons les données personnelles de manière appropriée, par exemple en limitant les personnes qui y ont accès, afin d’éviter toute fuite, perte ou altération. Les justificatifs et les coordonnées des professeurs (adresse e-mail et numéro de téléphone) ne sont jamais rendus publics."],
         },
         {
-          heading: "10. Visiteurs de l’EEE, du Royaume-Uni et de Suisse",
+          heading: "11. Visiteurs de l’EEE, du Royaume-Uni et de Suisse",
           paragraphs: ["Pour les visiteurs de ces régions, les cookies de Google Analytics et de publicité ne sont pas utilisés tant que le consentement n’a pas été donné (mode Consentement de Google).", "Lorsque la diffusion d’annonces commencera, nous vous demanderons votre consentement aux cookies au moyen d’un outil de gestion du consentement certifié par Google (« Confidentialité et messages » de Google). Vous pouvez utiliser le Site sans donner votre consentement ; des annonces non personnalisées ou limitées peuvent alors s’afficher. Vous pouvez modifier ou retirer votre consentement à tout moment depuis le même avis."],
         },
         {
-          heading: "11. Accès, rectification et suppression",
+          heading: "12. Accès, rectification et suppression",
           paragraphs: ["Pour demander l’accès à vos données personnelles, leur rectification, la suspension de leur utilisation ou leur suppression, contactez-nous via la page de contact. Nous répondrons après avoir vérifié votre identité."],
         },
         {
-          heading: "12. Modifications",
+          heading: "13. Modifications",
           paragraphs: ["Nous pouvons mettre à jour cette politique si nécessaire. Les modifications prennent effet dès leur publication sur cette page."],
         },
       ],
-      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi. Modifiée le 9 décembre 2026 (prestataire de diffusion remplacé par Cloudflare ; ajout du mode Consentement et de la gestion du consentement pour les visiteurs de l’EEE, etc.). Modifiée le 12 décembre 2026 (ajout des vidéos d’interprétation (YouTube) sur les pages d’œuvres). Modifiée le 13 décembre 2026 (ajout du comptage des affichages et des clics des emplacements publicitaires sur les pages de partitions).",
+      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi. Modifiée le 9 décembre 2026 (prestataire de diffusion remplacé par Cloudflare ; ajout du mode Consentement et de la gestion du consentement pour les visiteurs de l’EEE, etc.). Modifiée le 12 décembre 2026 (ajout des vidéos d’interprétation (YouTube) sur les pages d’œuvres). Modifiée le 13 décembre 2026 (ajout du comptage des affichages et des clics des emplacements publicitaires sur les pages de partitions). / 13 décembre 2026 (révision des informations envoyées à l’IA lors de l’inscription des professeurs, passage à l’offre payante et confirmation des droits sur la photo)",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -847,8 +848,9 @@ export const fr: Dictionary = {
     stepsHeading: "Fonctionnement",
     steps: [
       "Postulez à l’aide de ce formulaire",
-      "Une IA (Google Gemini) lit les pages de site ou de réseaux sociaux que vous avez indiquées et y cherche une mention de votre inscription ou de votre diplôme. Si votre université correspond à l’une des universités ou facultés de musique proposées et qu’une telle mention est trouvée, vous êtes référencé automatiquement",
-      "Si aucune mention n’est trouvée ou si votre établissement ne figure pas parmi les suggestions, le responsable éditorial du site examine votre candidature (nous pouvons vous demander par e-mail un justificatif d’inscription ou de diplôme)",
+      "Pour vérifier votre profil, nous pouvons examiner les informations destinées à être publiées (nom affiché, instruments, formation, présentation et pages de site ou de réseaux sociaux indiquées) avec un service d’IA (Google Gemini). Si votre université correspond à l’une des universités ou facultés de musique proposées et qu’une page publique mentionne votre inscription ou votre diplôme, votre profil est prêt",
+      "Si aucune mention n’est trouvée ou si votre établissement ne figure pas parmi les suggestions, le responsable éditorial examine votre candidature. Une simple déclaration ne suffit pas pour être référencé. Nous pouvons vous demander par e-mail un justificatif d’inscription ou de diplôme",
+      "Les profils sont publiés tous ensemble lorsque suffisamment de professeurs se sont inscrits. Nous vous prévenons par e-mail au moment de la publication",
     ],
     rulesHeading: "À noter",
     rules: [
@@ -915,7 +917,7 @@ export const fr: Dictionary = {
     links: "Site web / réseaux sociaux",
     linksHelp: "URL commençant par https://. 3 au maximum",
     linkLabel: (n) => `URL ${n}`,
-    aiNote: "Les informations envoyées et les pages de site ou de réseaux sociaux indiquées sont transmises à l’IA de Google (Gemini) pour vérifier le contenu de votre profil et y chercher une mention de votre inscription ou de votre diplôme. Indiquer une page qui mentionne votre inscription ou votre diplôme (page de l’université, profil de concert, etc.) accélère la vérification. Un texte comportant des tarifs, des coordonnées ou des URL n’est publié qu’après examen par le responsable éditorial.",
+    aiNote: "Pour vérifier votre profil, nous pouvons examiner les informations destinées à être publiées (nom affiché, instruments, formation, présentation, pages de site ou de réseaux sociaux indiquées et photo) avec un service d’IA (Google Gemini). Votre nom légal, votre adresse e-mail et votre numéro de téléphone ne sont pas transmis à l’IA. Indiquer une page qui mentionne votre inscription ou votre diplôme (page de l’université, profil de concert, etc.) accélère la vérification. Un texte comportant des tarifs, des coordonnées ou des URL est examiné par le responsable éditorial.",
     editLink: {
       text: "Déjà inscrit ?",
       link: "Modifier votre inscription",
@@ -937,6 +939,7 @@ export const fr: Dictionary = {
     photoPreviewAlt: "Photo de profil choisie",
     photoSelected: "Oui (affichée après vérification)",
     photoNone: "Aucune",
+    photoRights: "Cette photo me représente ou a été fournie par moi, et je dispose des droits nécessaires à sa publication (par exemple l’accord du photographe)",
     photoUploadFailed: "Impossible d’envoyer la photo. Réessayez, ou retirez la photo et envoyez le formulaire.",
     photoErrors: {
       not_image: "Choisissez un fichier image (JPEG, PNG, etc.)",
@@ -951,9 +954,9 @@ export const fr: Dictionary = {
     publish: "J’accepte que le « Profil public » ci-dessus soit publié sur STRAURA une fois mon référencement décidé",
     review: "Vérifier votre candidature",
     submit: "Envoyer la candidature",
-    note: "L’envoi de ce formulaire ne vous inscrit pas encore dans l’annuaire. Vous êtes référencé une fois l’examen de votre inscription terminé.",
+    note: "L’envoi de ce formulaire ne vous inscrit pas encore dans l’annuaire. Nous examinons votre inscription et publions les profils lorsque suffisamment de professeurs se sont inscrits.",
     confirm: { heading: "Veuillez vérifier", lead: "Vérifiez les informations, puis cliquez sur « Envoyer la candidature »." },
-    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Si les conditions sont remplies (par exemple : votre université correspond aux suggestions, les pages de site ou de réseaux sociaux indiquées mentionnent votre inscription ou votre diplôme, et le contenu du profil ne pose pas de problème), vous serez référencé automatiquement. Sinon, le responsable éditorial examinera votre candidature et vous contactera à l’adresse e-mail indiquée." },
+    result: { sentTitle: "Nous avons bien reçu votre candidature", sentBody: "Nous allons examiner votre inscription. Si les conditions sont remplies (par exemple : votre université correspond aux suggestions et les pages de site ou de réseaux sociaux indiquées mentionnent votre inscription ou votre diplôme), votre profil sera prêt. Sinon, le responsable éditorial examinera votre candidature et vous contactera à l’adresse e-mail indiquée. Les profils sont publiés tous ensemble lorsque suffisamment de professeurs se sont inscrits ; nous vous prévenons alors par e-mail." },
     errors: {
       displayName: "Veuillez saisir un nom affiché",
       nameKana: "Veuillez saisir votre nom en kana",
@@ -967,6 +970,7 @@ export const fr: Dictionary = {
       intro: "Veuillez rédiger une courte présentation",
       links: "Veuillez saisir une URL commençant par https://",
       legalName: "Veuillez saisir votre nom légal",
+      photoRights: "Si vous ajoutez une photo, veuillez confirmer les droits sur la photo",
       phone: "Saisissez un numéro de téléphone japonais valide (ex. 090-1234-5678)",
       eligibility: "Veuillez confirmer la condition d’éligibilité",
       publish: "Veuillez cocher la case pour accepter la publication",

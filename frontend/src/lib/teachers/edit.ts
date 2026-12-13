@@ -60,5 +60,6 @@ export async function loadEditProfile(token: string): Promise<{ ok: true; data: 
   };
 }
 
-export const saveEditProfile = (token: string, pub: TeacherPublicInput, phone: string, photo: string | null, removePhoto: boolean) =>
-  call<{ status: string; reviewing: boolean }>({ action: "save", token, public: pub, phone, photo, removePhoto });
+// photoRights: 新しい写真の権利の確認にチェックしたか（写真を送るときは必須。2026-12-13）
+export const saveEditProfile = (token: string, pub: TeacherPublicInput, phone: string, photo: string | null, removePhoto: boolean, photoRights: boolean) =>
+  call<{ status: string; reviewing: boolean }>({ action: "save", token, public: pub, phone, photo, removePhoto, ...(photo ? { photoRights } : {}) });

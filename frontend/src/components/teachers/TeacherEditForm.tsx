@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { TextField, emailPattern, showHeading } from "@/components/forms/FormParts";
 import TeacherPublicFields from "@/components/teachers/TeacherPublicFields";
-import type { PhotoValue } from "@/components/teachers/TeacherPhotoField";
+import { photoRightsMissing, type PhotoValue } from "@/components/teachers/TeacherPhotoField";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -93,7 +93,7 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
       setExpired((v) => (v === "none" ? "ask" : v));
       return;
     }
-    if (fields.hasErrors || !normalizeJpPhone(phone)) {
+    if (fields.hasErrors || !normalizeJpPhone(phone) || photoRightsMissing(photo)) {
       setShowErrors(true);
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[aria-invalid='true'], [data-error='true']")?.scrollIntoView({ block: "center" }));
       return;
@@ -109,7 +109,7 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
       }
       photoPath = up.path;
     }
-    const r = await saveEditProfile(token, fields.value(), phone.trim(), photoPath, photo.kind === "remove");
+    const r = await saveEditProfile(token, fields.value(), phone.trim(), photoPath, photo.kind === "remove", photoPath !== null);
     setBusy(false);
     if (!r.ok && r.error === "invalid_token") {
       setToken(null);
@@ -263,7 +263,7 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
             </button>
             <p className="text-[12px] leading-relaxed text-muted">{t.editStep.saveNote}</p>
           </div>
-          {showErrors && fields.hasErrors && (
+          {showErrors && (fields.hasErrors || photoRightsMissing(photo)) && (
             <p role="alert" className="rounded-control border border-navy bg-subtle p-3 text-[14px] font-bold">
               {f.fixErrors}
             </p>

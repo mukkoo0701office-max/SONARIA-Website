@@ -277,8 +277,10 @@ export type TeacherApplication = {
 export type TeacherDirectoryInfo = {
   id: string;
   status: "pending" | "published" | "unpublished" | "rejected";
-  /** self_declared: 自己申告 / ai_verified: AI が公開ページの記載で確認 / admin_verified: 管理人が確認 */
+  /** self_declared: 自己申告 / ai_verified: AI が公開ページの記載で確認 / admin_verified: 管理人が確認書類で確認 */
   verification: "self_declared" | "ai_verified" | "admin_verified";
+  /** 確認書類: none 未依頼 / requested 依頼済み / received 受領 / verified 確認済み（2026-12-13） */
+  docStatus: TeacherDocStatus;
   evidence?: { url: string; quote: string; model?: string; checkedAt?: string };
   contentReview: "none" | "pending" | "needs_admin";
   contentReason?: string;
@@ -293,6 +295,20 @@ export type TeacherDirectoryInfo = {
   /** 最後の確認の要約（AI の判断・読めたページなど） */
   lastCheck?: Record<string, unknown>;
   publishedAt?: ISODateTime;
+};
+
+export type TeacherDocStatus = "none" | "requested" | "received" | "verified";
+
+/** 講師ディレクトリ全体の状態（掲載のスイッチ・掲載待ちの人数・AI の月の利用額。2026-12-13 運営者の決定） */
+export type TeacherDirectoryState = {
+  listingOpen: boolean;
+  /** 掲載を始める目安の人数（既定 20） */
+  threshold: number;
+  openedAt?: ISODateTime;
+  /** 掲載待ち（スイッチが入っていれば掲載中）の人数。確かめ済みで公開の状態の講師 */
+  waiting: number;
+  /** 月ごとの AI の利用（新しい順・最大 12 か月）。金額は 100 万分の 1 ドル単位 */
+  aiUsage: { month: string; calls: number; costMicroUsd: number }[];
 };
 
 export type TeacherProfile = {

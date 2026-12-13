@@ -138,7 +138,8 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
             {tr(teacher.education, locale)}
             {teacher.enrollment && <span>{` ${dict.teacherRegister.enrollmentOptions[teacher.enrollment]}`}</span>}
             {/* AI の照合（公開ページに記載がある）と管理人の確認は分けて、事実だけを書く（決定 0014） */}
-            <span className="mt-1 block text-muted">{teacher.verification === "page" ? t.verifiedPage : teacher.verification === "admin" ? t.verifiedAdmin : t.selfDeclared}</span>
+            {/* 掲載するのは在籍・卒業を確かめた講師だけ（2026-12-13）。AI の照合は「確認済み」とは書かず、記載があることだけを書く */}
+            {teacher.verification && <span className="mt-1 block text-muted">{teacher.verification === "page" ? t.verifiedPage : t.verifiedAdmin}</span>}
           </dd>
         </div>
         {teacher.ageGroup && (
