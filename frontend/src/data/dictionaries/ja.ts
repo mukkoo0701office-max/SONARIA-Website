@@ -46,6 +46,12 @@ export const ja: Dictionary = {
     search: "楽譜をさがす",
     about: "STRAURAとは",
     contact: "お問い合わせ",
+    groupMenu: (label) => `${label}のメニューを開く`,
+    subnavLabel: (label) => `${label}のページ`,
+    searchLabel: "楽譜を検索",
+    searchPlaceholder: "曲名・作曲家で探す",
+    searchOpen: "楽譜の検索を開く",
+    searchClose: "楽譜の検索を閉じる",
     groups: {
       open: { label: "STRAURA Open", lead: "無料で使える楽譜ライブラリと講師検索" },
       music: { label: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
@@ -65,6 +71,17 @@ export const ja: Dictionary = {
       company: { label: "ホームページ制作（企業・事業者向け）", desc: "予約・決済などの機能と個別のお見積もり" },
       webIndex: { label: "Web・AI事業のご案内", desc: "サービスの全体像" },
       dx: { label: "業務DX", desc: "教室・お店の業務のデジタル化" },
+    },
+  },
+  musicServices: {
+    title: "音楽サービス",
+    lead: "STRAURA がお受けしている音楽のサービスです。ヴァイオリンのレッスン、楽譜への運指・ボウイングの書き込み、リモート録音、演奏会やイベントでの演奏の4つがあります。ご依頼の流れは、それぞれのページでご案内します。",
+    more: (name) => `${name}のページへ`,
+    items: {
+      lessons: { heading: "レッスン", body: "子どもから学生、社会人まで、年齢や経験を問わず受け付けているヴァイオリンのレッスンです。大人になってから始める方も歓迎します。東京都大田区と出張で行っています。" },
+      bowing: { heading: "ボウイング・運指付け", body: "運指やボウイングが決まらず、練習が進まない方のためのサービスです。楽譜にあらかじめ運指とボウイングを書き込んでお届けします。" },
+      recording: { heading: "レコーディング依頼", body: "歌もの、映像作品、BGM・劇伴、デモやコンペの音源に、生のヴァイオリンの音を加えたい方へ。データのやり取りだけで頼めるリモート録音で、ジャンルは問いません。" },
+      performance: { heading: "演奏依頼", body: "演奏会やイベント、式典、パーティーに生演奏を入れたい方へ。日程・予算・編成をお知らせいただければ、内容を確認してお見積もりをお送りします。お見積もりは無料です。" },
     },
   },
   footer: {

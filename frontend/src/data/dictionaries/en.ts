@@ -47,6 +47,12 @@ export const en: Dictionary = {
     search: "Find scores",
     about: "About",
     contact: "Contact",
+    groupMenu: (label) => `Open the ${label} menu`,
+    subnavLabel: (label) => `${label} pages`,
+    searchLabel: "Search scores",
+    searchPlaceholder: "Title or composer",
+    searchOpen: "Open score search",
+    searchClose: "Close score search",
     groups: {
       open: { label: "STRAURA Open", lead: "Free score library and teacher search" },
       music: { label: "Music services", lead: "Lessons, fingering, recording and performances" },
@@ -66,6 +72,17 @@ export const en: Dictionary = {
       company: { label: "Websites for businesses", desc: "Booking, payments and more, quoted individually" },
       webIndex: { label: "Web & AI overview", desc: "All services at a glance" },
       dx: { label: "Business DX", desc: "Digital tools for studios and shops" },
+    },
+  },
+  musicServices: {
+    title: "Music services",
+    lead: "The music services STRAURA offers: violin lessons, fingerings and bowings marked in your score, remote recording, and live performances for concerts and events. Each page explains how to make a request.",
+    more: (name) => `Go to ${name}`,
+    items: {
+      lessons: { heading: "Lessons", body: "Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome. Lessons take place in Ota-ku, Tokyo, or as home visits." },
+      bowing: { heading: "Bowing & fingering", body: "For players who are stuck because they can't settle on fingerings or bowings. We mark them in your part in advance so you can get on with practicing." },
+      recording: { heading: "Recording requests", body: "For songs, film and video, BGM and scores, demos and competition tracks that need a live violin. A remote recording service handled entirely through file exchange, in any genre." },
+      performance: { heading: "Performance requests", body: "For concerts, events, ceremonies and parties that need live music. Tell us the date, budget and ensemble, and we will review the details and send you a quote. Quotes are free." },
     },
   },
   footer: {

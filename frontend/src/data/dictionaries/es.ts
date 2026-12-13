@@ -47,6 +47,12 @@ export const es: Dictionary = {
     search: "Partituras",
     about: "Acerca de",
     contact: "Contacto",
+    groupMenu: (label) => `Abrir el menú «${label}»`,
+    subnavLabel: (label) => `Páginas: ${label}`,
+    searchLabel: "Buscar partituras",
+    searchPlaceholder: "Título o compositor",
+    searchOpen: "Abrir la búsqueda de partituras",
+    searchClose: "Cerrar la búsqueda de partituras",
     groups: {
       open: { label: "STRAURA Open", lead: "Biblioteca de partituras y búsqueda de profesores gratuitas" },
       music: { label: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
@@ -66,6 +72,17 @@ export const es: Dictionary = {
       company: { label: "Webs para empresas", desc: "Reservas, pagos y más, con presupuesto a medida" },
       webIndex: { label: "Web e IA: resumen", desc: "Todos los servicios de un vistazo" },
       dx: { label: "Transformación digital", desc: "Herramientas digitales para escuelas y tiendas" },
+    },
+  },
+  musicServices: {
+    title: "Servicios musicales",
+    lead: "Los servicios musicales de STRAURA: clases de violín, digitaciones y arcos escritos en tu partitura, grabación a distancia y actuaciones en directo para conciertos y eventos. Cada página explica cómo hacer una solicitud.",
+    more: (name) => `Ver: ${name}`,
+    items: {
+      lessons: { heading: "Clases", body: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. Los principiantes adultos son bienvenidos. Las clases se dan en Ota-ku (Tokio) o a domicilio." },
+      bowing: { heading: "Arcos y digitaciones", body: "Para quien se ha atascado porque no logra decidir digitaciones o arcos. Los anotamos de antemano en tu parte para que puedas centrarte en estudiar." },
+      recording: { heading: "Grabaciones", body: "Para canciones, cine y vídeo, música de fondo, maquetas y temas de concurso que necesitan un violín en directo. Un servicio de grabación a distancia gestionado íntegramente mediante intercambio de archivos. Cualquier género." },
+      performance: { heading: "Actuaciones", body: "Para conciertos, eventos, ceremonias y fiestas con música en directo. Indícanos la fecha, el presupuesto y la formación; revisaremos los detalles y te enviaremos un presupuesto. Los presupuestos son gratuitos." },
     },
   },
   footer: {
