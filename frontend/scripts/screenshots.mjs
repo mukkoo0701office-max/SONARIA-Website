@@ -851,7 +851,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 事前の質問フォーム（docs/web-business/12-questionnaire.md）。確認用ビルドだけの見本（#t=demo など）で表示する
   await section("web-questions", async () => {
     const wq = `${base}/ja/business/web/apply/questions/`;
-    await page.goto(`${wq}#t=demo`, { waitUntil: "networkidle" });
+    // 同じページでハッシュだけ変えると読み込み直さないため、毎回いったん空のページへ移ってから開く
+    const openWq = async (hash = "") => {
+      await page.goto("about:blank");
+      await page.goto(`${wq}${hash}`, { waitUntil: "networkidle" });
+    };
+    await openWq("#t=demo");
     await page.locator("form button[type=submit]").waitFor({ timeout: 5000 });
     check(`${vpName}: questionnaire removes the key from the address bar`, !page.url().includes("#t="), page.url());
     check(`${vpName}: questionnaire is noindex/nofollow and sends no referrer`, (await page.locator('meta[name="robots"][content*="noindex"][content*="nofollow"]').count()) >= 1 && (await page.locator('meta[name="referrer"][content="no-referrer"]').count()) === 1);
@@ -863,15 +868,15 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     // 何も選ばずに送ると、足りない項目を示す（送らない）
     await page.locator("form button[type=submit]").click();
     check(`${vpName}: questionnaire blocks an empty answer`, (await page.locator('[role="alert"]', { hasText: "入力の足りないところ" }).count()) === 1);
-    await page.goto(`${wq}#t=demo-answered`, { waitUntil: "networkidle" });
+    await openWq("#t=demo-answered");
     await page.locator("button", { hasText: "回答を直す" }).waitFor({ timeout: 5000 });
     check(`${vpName}: answered questionnaire shows the summary`, (await page.locator("dl dt", { hasText: "いちばん押してほしいボタン" }).count()) === 1);
     await shot(page, `${vpName}-ja-business-web-apply-questions-answered`);
-    await page.goto(`${wq}#t=demo-readonly`, { waitUntil: "networkidle" });
+    await openWq("#t=demo-readonly");
     check(`${vpName}: confirmed questionnaire is read-only`, (await page.locator("button", { hasText: "回答を直す" }).count()) === 0 && (await page.getByText("読むだけ").count()) >= 1);
-    await page.goto(wq, { waitUntil: "networkidle" });
+    await openWq();
     check(`${vpName}: questionnaire without a link explains how to open it`, (await page.getByText("リンクから開いてください").count()) >= 1);
-    await page.goto(`${wq}#t=bad`, { waitUntil: "networkidle" });
+    await openWq("#t=bad");
     check(`${vpName}: questionnaire with a bad link says so`, (await page.getByText("リンクが正しくないか").count()) === 1);
   });
 
