@@ -8,7 +8,7 @@ export const supportApplyPath = "/business/web/support/apply/";
 
 export const supportApplyCopy = {
   meta: {
-    title: "ホームページの更新サポートのお申し込み | STRAURA",
+    title: "ホームページの更新サポートのお申し込み",
     description: "STRAURA のホームページ制作でお作りしたサイトの、月1回までの文章・写真・料金の差し替えを代わりに行う月額のサポートです。",
   },
   title: "ホームページの更新サポート",
