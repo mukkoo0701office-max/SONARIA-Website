@@ -1,3 +1,4 @@
+import { keyLabel } from "@/lib/musicalKey";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import SponsoredSlot from "@/components/ads/SponsoredSlot";
@@ -149,7 +150,7 @@ export default async function WorkPage({ params }: Props) {
       ...(c.died ? { deathDate: c.died } : {}),
     },
     ...(catalogText ? { musicCompositionForm: t.genre[work.genre], identifier: catalogText } : { musicCompositionForm: t.genre[work.genre] }),
-    ...(work.key ? { musicalKey: tr(work.key, locale) } : {}),
+    ...(work.key ? { musicalKey: keyLabel(work.key, locale) } : {}),
     ...(work.composed ? { dateCreated: work.composed } : {}),
     dateModified: work.updatedAt,
     workExample: work.editions.flatMap((e) =>
@@ -234,7 +235,7 @@ export default async function WorkPage({ params }: Props) {
         <dl className="grid gap-2.5 rounded-card border border-line bg-card p-[17px] text-[13px]">
           <Fact term={tw.composer}>{tr(c.name, locale)}</Fact>
           {catalogText && <Fact term={tw.catalogNumber}>{catalogText}</Fact>}
-          {work.key && <Fact term={tw.key}>{tr(work.key, locale)}</Fact>}
+          {work.key && <Fact term={tw.key}>{keyLabel(work.key, locale)}</Fact>}
           {work.composed && <Fact term={tw.composed}>{work.composed}</Fact>}
           <Fact term={tw.instrumentation}>{instrumentation(t, work)}</Fact>
           {work.movements && work.movements.length > 0 && (
@@ -477,7 +478,7 @@ export default async function WorkPage({ params }: Props) {
 function Fact({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <dt className="w-32 flex-none text-muted">{term}</dt>
+      <dt className="w-32 flex-none text-muted hyphens-auto break-words">{term}</dt>
       <dd className="min-w-0 flex-1">{children}</dd>
     </div>
   );
