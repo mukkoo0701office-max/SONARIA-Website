@@ -24,12 +24,18 @@ const VIOLIN_SCORINGS = new Set([
   "string-orchestra",
 ]);
 
-type Title = string | Partial<Record<string, string>>;
+// 作品（Work）そのものも、テスト用の小さな形も渡せるよう、使う項目だけを受け取る
+type BowingInput = {
+  scoring: Work["scoring"];
+  editions: Work["editions"];
+  instruments?: readonly string[];
+  title?: Work["title"] | string;
+};
 
-export function offersBowing(work: Pick<Work, "scoring" | "editions"> & { instruments?: string[]; title?: Title }): boolean {
+export function offersBowing(work: BowingInput): boolean {
   if ((work.instruments ?? []).includes("violin")) return true;
   if (VIOLIN_SCORINGS.has(work.scoring)) return true;
   if (work.editions.some((e) => e.assets.some((a) => VIOLIN_PARTS.has(a.part)))) return true;
   const titles = typeof work.title === "string" ? [work.title] : Object.values(work.title ?? {});
-  return titles.some((t) => typeof t === "string" && /ヴァイオリン|violin/i.test(t));
+  return titles.some((t: unknown) => typeof t === "string" && /ヴァイオリン|violin/i.test(t));
 }
