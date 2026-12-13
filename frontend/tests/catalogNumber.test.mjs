@@ -53,16 +53,18 @@ function looselyInTitle(title, type, value) {
   const head = first.match(/^[A-Za-z]*[0-9IVXL:]+/)?.[0];
   if (!head) return false;
   const esc = head.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![A-Za-z])${p}\\.?\\s*${esc}(?![0-9])`).test(title);
+  return new RegExp(`(?<![A-Za-z])${p}\\.?\\s*${esc}(?![0-9])`, "i").test(title);
 }
 
 test("実際のカタログで、題名にある番号を添える番号で繰り返さない", () => {
   const { works } = JSON.parse(readFileSync(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  // 独・仏・西・伊の訳題（workTexts.json の titles）も重ねて見る（catalog.ts の withTexts と同じ形。2026-12-14）
+  const texts = JSON.parse(readFileSync(new URL("../src/data/scores/workTexts.json", import.meta.url), "utf8")).works;
   const pre = { op: "Op.", bwv: "BWV ", k: "K.", rv: "RV ", hob: "Hob.", d: "D.", woo: "WoO ", other: "" };
   const problems = [];
   let checked = 0;
   for (const w of works) {
-    for (const [loc, title] of Object.entries(w.title ?? {})) {
+    for (const [loc, title] of Object.entries({ ...(w.title ?? {}), ...(texts[w.id]?.titles ?? {}) })) {
       if (typeof title !== "string" || !title) continue;
       const suffix = catalogSuffixOf(w.catalog, title);
       for (const c of w.catalog ?? []) {
@@ -72,7 +74,7 @@ test("実際のカタログで、題名にある番号を添える番号で繰�
         if (!inSuffix) continue;
         // 「Op.46」の作品で題名が「Op.46-2」のように、題名の番号の方が細かい場合は二重ではない
         const value = c.value.split(/\s*,\s*/)[0];
-        const finer = new RegExp(`${loosePrefix[c.type] ?? "@"}\\.?\\s*${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(?:-|No\\.|Nr\\.)\\s*\\d`).test(title);
+        const finer = new RegExp(`${loosePrefix[c.type] ?? "@"}\\.?\\s*${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(?:-|No\\.|Nr\\.|n°|n\\.º|n\\.)\\s*\\d`, "i").test(title);
         if (looselyInTitle(title, c.type, c.value) && !finer) problems.push(`${w.id}[${loc}]「${title}」＋「${suffix}」`);
       }
     }
