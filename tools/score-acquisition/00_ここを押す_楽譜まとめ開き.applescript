@@ -10,29 +10,28 @@ use scripting additions
 
 property scriptTitle : "楽譜まとめ開き（入口）"
 property launcherPrefix : "00_"
-property v2Mark : "STRAURA_OPENER_V2"
+property v2Mark : "STRAURA_OPENER_V3"
 
--- この入口のあるフォルダ（iCloud 同期のデスクトップでも、実体の場所で扱う）
-set myPath to ""
+-- 2026-12-14 改：path to …（me・home・desktop）と Finder の alias を使わない（iCloud 同期のデスクトップで -43 で止まったため）。
+-- 道筋はシェル（$HOME）で文字として作り、移動は mv。段階ごとに stage を書き換え、止まったら日本語で段階を出す
+set stage to "はじめの準備"
 try
-	set myPath to POSIX path of (path to me)
-end try
-if myPath is "" or myPath does not end with ".applescript" then
-	tell current application to activate
-	display dialog "この入口は、ポストの「1_やること/楽譜」に保存されたファイルから実行してください。" buttons {"OK"} default button "OK" with title scriptTitle
-	return
-end if
-set todoDir to do shell script "cd \"$(dirname " & quoted form of myPath & ")\" && pwd -P"
-set todoDir to todoDir & "/"
+set stage to "ポストの場所を調べる"
+set homeDir to do shell script "printf %s \"$HOME\""
+set post to my findPost(homeDir)
+if post is "" then return
+set todoDir to post & "1_やること/楽譜/"
 set doneDir to todoDir & ".済み/"
+do shell script "test -d " & quoted form of todoDir
 
 -- iCloud でまだ落ちていないスクリプトがあれば、読み込みを頼んでおく（失敗しても先へ進む）
 try
-	do shell script "brctl download " & quoted form of todoDir & " >/dev/null 2>&1; true"
+	do shell script "if command -v brctl >/dev/null 2>&1; then brctl download " & quoted form of todoDir & " >/dev/null 2>&1; fi; true"
 end try
 
 set skipped to {}
 repeat
+	set stage to "次にやる楽譜のスクリプトを探す"
 	-- iCloud でまだ落ちていない（雲のマークの）スクリプトは「.名前.applescript.icloud」の形で置かれている。読み込みを頼み、最大 1 分待つ
 	set cloudLeft to my waitCloud(todoDir)
 	set scriptPath to my nextScript(todoDir, doneDir, skipped)
@@ -52,7 +51,7 @@ repeat
 
 	-- 雲のマークのまま（中身がまだ落ちていない）なら、最大 1 分待つ
 	try
-		do shell script "brctl download " & quoted form of scriptPath & " >/dev/null 2>&1; i=0; while [ ! -s " & quoted form of scriptPath & " ] && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done; [ -s " & quoted form of scriptPath & " ]"
+		do shell script "command -v brctl >/dev/null 2>&1 && brctl download " & quoted form of scriptPath & " >/dev/null 2>&1; i=0; while [ ! -s " & quoted form of scriptPath & " ] && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done; [ -s " & quoted form of scriptPath & " ]"
 	on error
 		tell current application to activate
 		display dialog "止まりました：「" & stem & "」の中身が、まだ iCloud から Mac に落ちてきません。" & return & "少し待ってから、もう一度ここを押してください。" buttons {"OK"} default button "OK" with title scriptTitle
@@ -67,12 +66,9 @@ repeat
 	end try
 	if not isV2 then
 		tell current application to activate
-		set b to button returned of (display dialog "「" & stem & "」は前の形のスクリプトなので、この入口からは動かせません。" & return & "スクリプトエディタで開くので、開いた窓の ▶（実行）を押してください。" buttons {"やめる", "開く"} default button "開く" with title scriptTitle)
+		set b to button returned of (display dialog "「" & stem & "」は古い形のスクリプトなので、この入口からは動かせません。" & return & "スクリプトエディタで開くので、開いた窓の ▶（実行）を押してください。" buttons {"やめる", "開く"} default button "開く" with title scriptTitle)
 		if b is "開く" then
-			tell application "Script Editor"
-				activate
-				open (POSIX file scriptPath)
-			end tell
+			do shell script "open -a 'Script Editor' " & quoted form of scriptPath
 		end if
 		return
 	end if
@@ -84,7 +80,8 @@ repeat
 	-- 動かす（楽譜のスクリプトの中の確認の窓に従って進む）
 	try
 		-- テキストの .applescript を UTF-8 として読んで動かす（日本語が化けないように）
-		run script (read (POSIX file scriptPath) as «class utf8»)
+		set stage to "「" & stem & "」を動かす"
+		run script (do shell script "cat " & quoted form of scriptPath)
 	on error errMsg number errNum
 		if errNum is -128 then return -- 途中で「キャンセル」を押した
 		tell current application to activate
@@ -106,9 +103,7 @@ repeat
 		end try
 		if stillHere then
 			try
-				set srcAlias to (POSIX file scriptPath) as alias
-				set dstAlias to (POSIX file doneDir) as alias
-				tell application "Finder" to move srcAlias to dstAlias with replacing
+				do shell script "mkdir -p " & quoted form of doneDir & " && mv -f " & quoted form of scriptPath & " " & quoted form of doneDir
 			on error errMsg
 				tell current application to activate
 				display dialog "「" & stem & "」は送り終わりましたが、「.済み」へ移せませんでした。" & return & errMsg & return & return & "送るところまでは終わっています。このファイルは手で「.済み」へ移しても大丈夫です。" buttons {"OK"} default button "OK" with title scriptTitle
@@ -136,11 +131,35 @@ repeat
 	set b to button returned of (display dialog head & return & return & "次の楽譜「" & nextName & "」も続けますか？" buttons {"ここでやめる", "続ける"} default button "続ける" with title scriptTitle)
 	if b is "ここでやめる" then return
 end repeat
+on error errMsg number errNum
+	if errNum is -128 then return -- 「キャンセル」で止めた
+	tell current application to activate
+	display dialog "「" & stage & "」の段階で止まりました：" & return & errMsg & "（" & errNum & "）" & return & return & "もう一度ここを押すと、やり直せます。直らないときは、この窓の文字をそのまま伝えてください。" buttons {"OK"} default button "OK" with title scriptTitle
+end try
+
+-- ポストのフォルダを探す。デスクトップ → iCloud Drive の Desktop → iCloud Drive の直下の順。無ければ日本語で場所を聞く
+on findPost(homeDir)
+	set cands to {homeDir & "/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/ポスト/"}
+	repeat with c in cands
+		try
+			do shell script "test -d " & quoted form of (contents of c)
+			return contents of c
+		end try
+	end repeat
+	tell current application to activate
+	try
+		set f to choose folder with prompt "「ポスト」のフォルダが見つかりません。ポストのフォルダ（中に「1_やること」と「4_楽譜_送る」があるフォルダ）を選んでください。"
+		return POSIX path of f
+	on error
+		display dialog "ポストのフォルダが選ばれなかったので、ここで止めました。ポストの場所を確かめてから、もう一度押してください。" buttons {"OK"} default button "OK" with title scriptTitle
+		return ""
+	end try
+end findPost
 
 -- 雲のマークのスクリプトの読み込みを頼み、最大 1 分待つ。待ったあとも残っていれば true
 on waitCloud(todoDir)
 	try
-		do shell script "cd " & quoted form of todoDir & " && for f in .*.applescript.icloud; do [ -e \"$f\" ] || continue; g=\"${f#.}\"; brctl download \"${g%.icloud}\" >/dev/null 2>&1; done; i=0; while ls -A | grep -q '^\\..*\\.applescript\\.icloud$' && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done; ! ls -A | grep -q '^\\..*\\.applescript\\.icloud$'"
+		do shell script "cd " & quoted form of todoDir & " && for f in .*.applescript.icloud; do [ -e \"$f\" ] || continue; g=\"${f#.}\"; command -v brctl >/dev/null 2>&1 && brctl download \"${g%.icloud}\" >/dev/null 2>&1; done; i=0; while ls -A | grep -q '^\\..*\\.applescript\\.icloud$' && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done; ! ls -A | grep -q '^\\..*\\.applescript\\.icloud$'"
 		return false
 	on error
 		return true
