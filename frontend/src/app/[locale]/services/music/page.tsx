@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
+import ButtonLink from "@/components/ui/ButtonLink";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
@@ -53,6 +54,10 @@ export default async function MusicServicesPage({ params }: Props) {
             );
           })}
         </ul>
+        {/* どのサービスか決まっていない方の相談先（効く目標2: まとめのページから申込・相談へ） */}
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={localizedPath(locale, pagePaths.contact)}>{dict.contentCta.contact}</ButtonLink>
+        </div>
       </PageHero>
     </>
   );

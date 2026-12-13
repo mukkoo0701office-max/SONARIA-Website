@@ -85,6 +85,13 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
       setOpen(null);
     }, 250);
   }
+  // PC: カーソルが「STRAURAとは」「お問い合わせ」へ移ったら、カーソルで開いた一覧はすぐ閉じる
+  function hoverAway() {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    if (!openedByHover.current) return;
+    openedByHover.current = false;
+    setOpen(null);
+  }
   function toggle(key: NavGroupKey) {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     openedByHover.current = false;
@@ -166,7 +173,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                     aria-controls={panelId}
                     aria-label={t.groupMenu(label)}
                     onClick={() => toggle(g.key)}
-                    className="flex h-6 w-full flex-none items-center justify-center text-[10px] text-white/85 hover:bg-white/10 hover:text-white sm:h-auto sm:w-8"
+                    className="flex h-11 w-full flex-none items-center justify-center text-[11px] text-white/85 hover:bg-white/10 hover:text-white sm:h-auto sm:w-11"
                   >
                     <span aria-hidden="true">{open === g.key ? "▲" : "▼"}</span>
                   </button>
@@ -176,7 +183,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
             {(["about", "contact"] as const).map((key) => {
               const isCurrent = current.startsWith(pagePaths[key]);
               return (
-                <li key={key} className={cellClass(!open && isCurrent)}>
+                <li key={key} className={cellClass(!open && isCurrent)} onMouseEnter={hoverAway}>
                   <Link href={localizedPath(locale, pagePaths[key])} aria-current={isCurrent ? "page" : undefined} className={`${linkClass(isCurrent)} sm:pb-1`}>
                     <Icon name={key} />
                     <span className="text-center">{t[key]}</span>
