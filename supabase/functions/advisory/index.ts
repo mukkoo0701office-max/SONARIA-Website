@@ -1,4 +1,4 @@
-// Web・AI 顧問の申込（公開エンドポイント）
+// Web・AI 顧問とホームページの更新サポートの申込（公開エンドポイント。body の service で分ける。無ければ顧問）
 // - 払い方・事業者名・担当者名・メール・同意を受け取り、契約を「申込」で作って、Stripe のサブスクの決済画面の URL を返す
 // - 金額はデータベースの今の価格だけを使う。画面で見せた金額と違えば price_changed（作らない）
 // - 受付停止・価格未設定・カード決済の鍵が無いときは申込を受けない（払えるふりをしない）
@@ -17,7 +17,7 @@ const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 const maxPerHour = Number(Deno.env.get("RATE_LIMIT_PER_HOUR") ?? "10") || 10;
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
-const BACK_PATH = "business/web/advisory/apply/";
+const BACK_PATH = { advisory: "business/web/advisory/apply/", support: "business/web/support/apply/" } as const;
 
 function cors(origin: string | null): Record<string, string> {
   const h: Record<string, string> = {
@@ -65,8 +65,14 @@ Deno.serve(async (req) => {
   // テスト送信（合言葉つき）は CI と運営者の確認用。数に入れない
   const test = isTestRequest(req);
   try {
-    const a = ((await sql`select private.advisory_apply(${key}::uuid, ${ip}, ${test ? TEST_MAX_PER_HOUR : maxPerHour}::int, ${v.value.plan},
-        ${v.value.amountShown}::int, ${v.value.business}, ${v.value.contact}, ${v.value.email}, ${v.value.locale}, ${test}) as r`)[0] as { r: Applied }).r;
+    const max = test ? TEST_MAX_PER_HOUR : maxPerHour;
+    const support = v.value.service === "support";
+    // 更新サポートは月払いだけ（private.support_apply）。顧問は払い方を選ぶ（private.advisory_apply）
+    const a = support
+      ? ((await sql`select private.support_apply(${key}::uuid, ${ip}, ${max}::int,
+          ${v.value.amountShown}::int, ${v.value.business}, ${v.value.contact}, ${v.value.email}, ${v.value.locale}, ${test}) as r`)[0] as { r: Applied }).r
+      : ((await sql`select private.advisory_apply(${key}::uuid, ${ip}, ${max}::int, ${v.value.plan},
+          ${v.value.amountShown}::int, ${v.value.business}, ${v.value.contact}, ${v.value.email}, ${v.value.locale}, ${test}) as r`)[0] as { r: Applied }).r;
     if (a.result === "rate_limited") return json(429, { error: "rate_limited" }, origin);
     if (a.result === "closed") return json(409, { error: "closed" }, origin);
     if (a.result === "price_changed") return json(409, { error: "price_changed", amount: a.amount }, origin);
@@ -80,12 +86,13 @@ Deno.serve(async (req) => {
       return json(200, { contractNo: a.contract_no, status: a.status, url }, origin);
     }
 
-    const cfg = (await sql`select stripe_product_advisory as p from public.advisory_config where id = 1`)[0] as { p: string | null };
-    const product = await ensureProduct(sql, "advisory", cfg.p);
+    const cfg = (await sql`select stripe_product_advisory as a, stripe_product_support as s from public.advisory_config where id = 1`)[0] as { a: string | null; s: string | null };
+    const product = support ? await ensureProduct(sql, "support", cfg.s) : await ensureProduct(sql, "advisory", cfg.a);
     const created = product
       ? await createSubscriptionCheckout({
           kind: "advisory", id: a.contract_id!, contractId: a.contract_id!, product, amount: a.amount!, months: a.months!,
-          customer: null, email: a.email!, locale: a.locale!, backPath: BACK_PATH, ref: a.contract_no!,
+          // 通知（Webhook）での扱いは顧問と同じ契約の流れ（metadata の kind は advisory のまま。契約の service で見分ける）
+          customer: null, email: a.email!, locale: a.locale!, backPath: BACK_PATH[v.value.service], ref: a.contract_no!,
         })
       : null;
     if (!created) {

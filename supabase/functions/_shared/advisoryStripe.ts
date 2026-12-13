@@ -10,10 +10,11 @@ type Sql = any;
 const PRODUCT_NAMES = {
   advisory: "STRAURA Web・AI 顧問",
   ad: "STRAURA 楽譜ページの広告枠（Web・AI 顧問のオプション）",
+  support: "STRAURA ホームページの更新サポート",
 } as const;
 
 /** Stripe の商品を用意する（初回だけ作り、ID をデータベースに覚える。同じ操作の再送は Idempotency-Key で 1 回にまとめる） */
-export async function ensureProduct(sql: Sql, kind: "advisory" | "ad", known: string | null): Promise<string | null> {
+export async function ensureProduct(sql: Sql, kind: "advisory" | "ad" | "support", known: string | null): Promise<string | null> {
   if (known && /^prod_[A-Za-z0-9]+$/.test(known)) return known;
   const params = new URLSearchParams({ name: PRODUCT_NAMES[kind], "metadata[kind]": kind });
   const r = await stripe("products", params, `straura-product-${kind}-v1`).catch(() => null);

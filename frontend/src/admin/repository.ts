@@ -44,6 +44,7 @@ import type { BankAccount, NextAction, InquiryBox,
   AdvisoryDetail,
   AdvisoryPlan,
   AdvisoryPrice,
+  SupportPrice,
 } from "./types";
 
 export type RepositoryKind = "demo" | "server";
@@ -148,9 +149,11 @@ export interface AdminRepository {
 
   // Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md）。状態の変化は Stripe の通知だけで起きる
   /** 受付・最低月数・ポータル・広告の単価と上限、料金の履歴 */
-  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[] }>;
+  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[]; supportPrices: SupportPrice[] }>;
   /** 料金を足す（有効開始日は今日以降。今日から有効な行は書き換えない） */
   addAdvisoryPrice(plan: AdvisoryPlan, amount: number, effectiveFrom: string, note?: string): Promise<void>;
+  /** ホームページの更新サポートの月額を足す（今日から有効な行は書き換えない） */
+  addSupportPrice(amount: number, effectiveFrom: string, note?: string): Promise<void>;
   /** 設定を変える（渡したキーだけ）。受付を始めるのは 3 つの料金がそろってから（サーバーが確かめる） */
   setAdvisoryConfig(patch: Partial<AdvisoryConfig>): Promise<void>;
   listAdvisory(): Promise<AdvisoryContract[]>;

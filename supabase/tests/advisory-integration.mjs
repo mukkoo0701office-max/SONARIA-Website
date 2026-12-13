@@ -224,8 +224,59 @@ await check("広告: 分野の形が違えば断る・許可されていない O
   assert.equal(r.status, 403);
 });
 
+// ── ホームページの更新サポート（月3,300円。移行 20261213000031。設計 §9） ──────────────
+await check("更新サポート: 移行で入れた月額 3,300円が料金に出る。受付は停止のまま", async () => {
+  const r = await rpc("support_offer");
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.amount, 3300);
+  assert.equal(j.accepting, false);
+  assert.equal(j.reason, "paused");
+  assert.equal(j.minMonths, 0);
+});
+
+await check("更新サポート: 受付停止の間は申込を作らない（closed）", async () => {
+  const before = psql("select count(*) from public.advisory_contracts");
+  const r = psql(`select private.support_apply(gen_random_uuid(), '198.51.100.30', 50, 3300, '架空の店', 'テスト', 'ci-us0@example.com', 'ja', false) ->> 'result'`);
+  assert.equal(r, "closed");
+  assert.equal(psql("select count(*) from public.advisory_contracts"), before);
+});
+
+psql("update public.advisory_config set support_accepting = true where id = 1");
+const us = JSON.parse(psql(`select private.support_apply(gen_random_uuid(), '198.51.100.31', 50, 3300, '架空の店', 'テスト 担当', 'ci-monthly@example.com', 'ja', false)::text`));
+
+await check("更新サポート: 顧問の契約があるメールでも申し込める。月払い・3,300円・番号は US-・最低期間なし", async () => {
+  assert.equal(us.result, "accepted");
+  assert.match(us.contract_no, /^US-/);
+  assert.equal(psql(`select service || ':' || plan || ':' || amount_jpy || ':' || coalesce(min_until::text, '') from public.advisory_contracts where id = '${us.contract_id}'`), "support:monthly:3300:");
+});
+
+await check("更新サポート: 画面の金額が違えば作らない・同じメールの2つ目は断る", async () => {
+  assert.equal(psql(`select private.support_apply(gen_random_uuid(), '198.51.100.32', 50, 3000, '架空の店', 'テスト', 'ci-us2@example.com', 'ja', false) ->> 'result'`), "price_changed");
+  await webhook("checkout.session.completed", { id: "cs_ci_us", mode: "subscription", payment_status: "paid", customer: "cus_ci_us", subscription: "sub_ci_us", metadata: { kind: "advisory", contract_id: us.contract_id } });
+  assert.equal(status(us.contract_id), "active");
+  assert.equal(psql(`select private.support_apply(gen_random_uuid(), '198.51.100.33', 50, 3300, '架空の店', 'テスト', 'ci-monthly@example.com', 'ja', false) ->> 'result'`), "already_active");
+});
+
+await check("更新サポート: 広告枠・払い方の変更は付けられない（顧問だけ）", async () => {
+  const admin = psql("select user_id from public.admins limit 1");
+  for (const q of [`select private.ad_prepare('${us.contract_id}', '${admin}', 'violin-solo')`, `select private.advisory_prepare_switch('${us.contract_id}', '${admin}', 'annual')`]) {
+    assert.throws(() => execFileSync("psql", [DB_URL, "-v", "ON_ERROR_STOP=1", "-tAc", q], { stdio: "pipe" }), /not_advisory/);
+  }
+});
+
+await check("更新サポート: 申込フォームの入口（Edge Function）も、カード決済が使えないときは作らない", async () => {
+  const before = psql("select count(*) from public.advisory_contracts");
+  const r = await fetch(`${API_URL}/functions/v1/advisory`, {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, "Idempotency-Key": crypto.randomUUID() },
+    body: JSON.stringify({ service: "support", plan: "monthly", amountShown: 3300, business: "架空の店", contact: "テスト 担当", email: "ci-us3@example.com", locale: "ja", consent: true }),
+  });
+  assert.equal(r.status, 503);
+  assert.equal(psql("select count(*) from public.advisory_contracts"), before);
+});
+
 // 後片付けはしない（CI のローカル環境は毎回作り直す）。受付は止めておく
-psql("update public.advisory_config set accepting = false where id = 1");
+psql("update public.advisory_config set accepting = false, support_accepting = false where id = 1");
 
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

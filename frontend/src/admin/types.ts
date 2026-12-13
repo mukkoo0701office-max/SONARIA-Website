@@ -469,9 +469,12 @@ export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "e
 export type AdvisoryPlan = "monthly" | "semiannual" | "annual";
 export type AdvisoryStatus = "applied" | "active" | "payment_failed" | "cancelled" | "abandoned";
 export type AdvisoryCancelReason = "customer" | "payment_failed" | "admin" | "abandoned";
+/** 契約の商品（advisory = Web・AI 顧問、support = ホームページの更新サポート。2026-12-13 claude-hub #206） */
+export type AdvisoryService = "advisory" | "support";
 export type AdvisoryContract = {
   id: string;
   contractNo: string;
+  service: AdvisoryService;
   businessName: string;
   contactName: string;
   email: string;
@@ -492,7 +495,9 @@ export type AdvisoryContract = {
   ads: number;
   opsFailed: number;
 };
-export type AdvisoryConfig = { accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number };
+export type AdvisoryConfig = { accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number; supportAccepting: boolean; supportMinMonths: number };
+/** ホームページの更新サポートの月額の履歴（行を足すだけ） */
+export type SupportPrice = { id: string; amount: number; effectiveFrom: string; note?: string; createdAt: string };
 export type AdvisoryPrice = { id: string; plan: AdvisoryPlan; months: number; amount: number; effectiveFrom: string; note?: string; createdAt: string };
 export type AdPlacementStatus = "pending" | "active" | "paused" | "stopped";
 export type AdPlacement = {

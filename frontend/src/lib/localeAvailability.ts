@@ -8,6 +8,8 @@ import { webConsultPath } from "@/data/webConsult";
 import { webApplyPath } from "@/data/webSales";
 import { advisoryAdReturnPath, advisoryApplyPath } from "@/data/advisory";
 import { advisoryTermsPagePath } from "@/data/advisoryTerms";
+import { supportApplyPath } from "@/data/support";
+import { supportTermsPagePath } from "@/data/supportTerms";
 import { webCompanyGuidePath } from "@/data/webCompany";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
@@ -42,6 +44,11 @@ export function partialLocalePaths(): PartialLocalePaths {
   // 顧問の販売ページ（/business/web/advisory/）は 2026-12-13 に作った（日本語・英語。上の businessPaths で登録済み）
   // Web・AI 顧問の利用規約は日本語だけ（申込が日本語だけのため。claude-hub Issue #177）
   add(advisoryTermsPagePath, ["ja"]);
+  // ホームページの更新サポートの申込と利用規約も日本語だけ（claude-hub Issue #206）
+  add(supportApplyPath, ["ja"]);
+  // 更新サポートの案内ページはまだ無い（申込ページだけ）。言語の切り替えは /business/web/ まで上がる
+  add("/business/web/support/", []);
+  add(supportTermsPagePath, ["ja"]);
   // 法務のページの一覧（/legal/）は無いので、規約が無い言語ではさらに上（トップ）へ移動させる
   add("/legal/", []);
   return out;

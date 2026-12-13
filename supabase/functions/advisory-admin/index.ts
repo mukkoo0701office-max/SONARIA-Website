@@ -41,7 +41,7 @@ async function userIdOf(req: Request): Promise<string | null> {
   return typeof u.id === "string" && UUID.test(u.id) ? u.id : null;
 }
 
-const KNOWN = ["not_admin", "not_found", "invalid_state", "same_plan", "prices_not_set", "advisory_not_active", "ad_price_not_set", "category_full", "ad_already_in_category", "invalid"];
+const KNOWN = ["not_admin", "not_found", "invalid_state", "same_plan", "prices_not_set", "advisory_not_active", "ad_price_not_set", "category_full", "ad_already_in_category", "not_advisory", "invalid"];
 const dbError = (e: unknown) => {
   const m = e instanceof Error ? e.message : "";
   return KNOWN.find((k) => m.includes(k)) ?? null;
