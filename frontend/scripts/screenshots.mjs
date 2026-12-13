@@ -1061,6 +1061,36 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 作品の概要文（2026-12-13 claude-hub #147 の概要の無い作品の穴埋め）。概要の段落と「参考資料」の IMSLP のリンクが出て、
+// 長い日本語・独語の文がスマホの幅 320・390 ではみ出さないか
+{
+  await section("work-summary", async () => {
+    const cases = [
+      ["ja", "schubert-piano-quintet-trout", "D.550"],
+      ["de", "franck-piano-quintet", "Marsick-Quartett"],
+      ["de", "rieding-violin-concerto-op35", "Bosworth"],
+    ];
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      for (const [locale, work, phrase] of cases) {
+        await page.goto(`${base}/${locale}/scores/${work}/`, { waitUntil: "networkidle" });
+        const summary = page.locator("p", { hasText: phrase }).first();
+        const shown = (await summary.count()) === 1;
+        check(`${width}: ${locale} ${work} shows the summary`, shown, phrase);
+        const imslp = await page.locator('a[href*="imslp.org"]', { hasText: "IMSLP" }).count();
+        check(`${width}: ${locale} ${work} shows the IMSLP reference`, imslp >= 1, String(imslp));
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${width}: ${locale} ${work} has no horizontal overflow`, overflow <= 0, String(overflow));
+        if (shown) await summary.scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${outDir}/w${width}-summary-${locale}-${work}.png` });
+      }
+      await context.close();
+    }
+  });
+}
+
 // ホーム画面から開いたときの下の操作バー（StandaloneNavBar）。通常の撮影では出ないので、
 // 確認用ビルドだけで効く ?standalone-preview=1 を付けて、広がった状態と縮んだ状態を撮る（2026-12-11）
 {
