@@ -4,7 +4,8 @@ import ledger from "./achievements.json";
 // 管理人（向山有輝）の実績の台帳。正本は achievements.json（2026-12-13 運営者の YES で導入）。
 // 決まりは JSON の rules に書いてある。要点：
 // - show が true の行だけをサイトに出す。featured が true の行だけをプロフィールに出す
-// - 経歴・所属は台帳の順のまま出す。参加作品は新しい順
+// - 経歴・所属は台帳の順のまま出す（足すときは date の古い順の位置に入れる）。参加作品は新しい順
+// - 冒頭の段落の参加作品の件数（96）は辞書に書いてある。参加作品を足したら、6言語の辞書の件数も同じ PR で直す（rules.count）
 // - 画面の言語の文が無いときは en、それも無いときは ja を出す
 // 新しい実績は JSON に1行足すだけでプロフィールに出る（足す手順は claude-hub の deliverables/2026-12-13 の資料）
 
@@ -43,6 +44,3 @@ export function profileLedgerItems(section: LedgerSection, locale: Locale): stri
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .map((i) => pick(i.display ?? i.title, locale));
 }
-
-/** 台帳に入っている参加作品の数（出どころの作品一覧の件数） */
-export const workCount = items.filter((i) => i.category === "work").length;

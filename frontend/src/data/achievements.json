@@ -8,9 +8,10 @@
   "sourcePublic": "false は出どころが非公開（自分のリポジトリ・本人の申告）。載せるのは本人の YES のあと",
   "title_role": "参加作品（work）以外は、題名が画面に出す文そのまま（年を含む。例「2009年、…」「2017年以降、…」）で、date は並べ替えにだけ使う。参加作品は、title に作品名、artist にアーティスト名を出どころの表記のまま持ち、プロフィールに出す行（featured）だけ display に画面の文をそのまま持つ（例「2018年　STU48「暗闇」」）。言語ごとに {ja, en, de, fr, es, it} で持つ。show・featured が true の行は6言語すべて（参加作品は display を6言語）、ほかの行は ja だけでよい（作品名・アーティスト名は原語のまま、訳さない）",
   "id": "参加作品（work）は rebrast-<発売日 YYYYMMDD>-<同じ日の何件目か>。それ以外は <略号>-<内容の英字>（略号 career・edu・member・perf・creator・eng。年は入れない）。一度付けた id は変えない",
-  "date": "YYYY、YYYY-MM、YYYY-MM-DD のどれか。分からないものは null。経歴・所属は台帳の順にそのまま出す（足すときは時期に合う位置に入れる）。参加作品は新しい順",
+  "date": "YYYY、YYYY-MM、YYYY-MM-DD のどれか。分からないものは null。経歴・所属は台帳の順にそのまま出す。足すときは、date の古い順になる位置に入れる（date が null の行は、経歴の先頭の学歴・師事などの並びに置く）。参加作品は新しい順",
   "category": "career（経歴）・education（学歴）・membership（所属）・performance（演奏）・creator（制作の仕事）・work（参加作品）・engineering（開発）",
-  "locale": "画面の言語の文が無いときは en、それも無いときは ja を出す"
+  "locale": "画面の言語の文が無いときは en、それも無いときは ja を出す",
+  "count": "管理人紹介の冒頭の段落（6言語の辞書 contentPages.profile）に、参加作品の件数（96）と時点・最初の年（2017年以降）を書いている。参加作品の行を足したら、6言語の冒頭の段落の件数と時点も同じ PR で直す"
  },
  "items": [
   {
@@ -95,6 +96,27 @@
    "featured": true
   },
   {
+   "id": "career-recording",
+   "date": null,
+   "category": "career",
+   "title": {
+    "ja": "レコーディングの経験22年（2026年時点）。映画・ドラマなどの録音",
+    "en": "22 years of recording experience (as of 2026), including film and TV",
+    "de": "22 Jahre Erfahrung mit Studioaufnahmen (Stand 2026), unter anderem für Film und Fernsehen",
+    "fr": "22 ans d’expérience en enregistrement (en 2026), notamment pour le cinéma et la télévision",
+    "es": "22 años de experiencia en grabaciones (en 2026), entre ellas para cine y televisión",
+    "it": "22 anni di esperienza in registrazioni (al 2026), anche per cinema e televisione"
+   },
+   "artist": null,
+   "role": null,
+   "source": "本人の申告（2026-12-13 #50「録音22年・映画やドラマなどのレコーディングは書いてよい」）",
+   "sourcePublic": false,
+   "verified": true,
+   "show": true,
+   "featured": false,
+   "note": "管理人紹介の冒頭の段落に書く（経歴の箇条書きには出さない）"
+  },
+  {
    "id": "perf-afghanistan",
    "date": "2009",
    "category": "performance",
@@ -176,6 +198,29 @@
    "featured": true
   },
   {
+   "id": "eng-ios-aura-tuner",
+   "date": "2026-02",
+   "category": "engineering",
+   "title": {
+    "ja": "2026年2月、iOS アプリ「AURA Tuner & Metronome」（チューナーとメトロノーム）を開発し、App Store で公開",
+    "en": "February 2026: Developed the iOS app “AURA Tuner & Metronome” (tuner and metronome), available on the App Store",
+    "de": "Februar 2026: Entwicklung der iOS-App „AURA Tuner & Metronome“ (Stimmgerät und Metronom), erhältlich im App Store",
+    "fr": "Février 2026 : développe l’app iOS « AURA Tuner & Metronome » (accordeur et métronome), disponible sur l’App Store",
+    "es": "Febrero de 2026: desarrolló la app para iOS «AURA Tuner & Metronome» (afinador y metrónomo), disponible en la App Store",
+    "it": "Febbraio 2026: sviluppa l’app iOS «AURA Tuner & Metronome» (accordatore e metronomo), disponibile sull’App Store"
+   },
+   "artist": null,
+   "role": {
+    "ja": "開発"
+   },
+   "source": "https://apps.apple.com/app/id6758015794",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "向山さんのアプリと本人が確認（2026-12-13 #50）。販売元 yuki mukoyama。App Store の履歴で版 1.0 が 2月18日（年の表記なし＝取得した 2026年の日付）"
+  },
+  {
    "id": "eng-straura",
    "date": "2026-12",
    "category": "engineering",
@@ -204,7 +249,7 @@
    "category": "engineering",
    "title": {
     "ja": "2026年12月、Claude Code を中心に ChatGPT、Gemini、Grok と役割を分けた AI の開発体制を構築し、運用",
-    "en": "December 2026: Set up and runs an AI development team centred on Claude Code, with roles shared among ChatGPT, Gemini and Grok",
+    "en": "December 2026: Set up and now runs an AI development team centered on Claude Code, with roles shared among ChatGPT, Gemini and Grok",
     "de": "Dezember 2026: Aufbau und Betrieb eines KI-Entwicklungsteams rund um Claude Code, mit verteilten Rollen für ChatGPT, Gemini und Grok",
     "fr": "Décembre 2026 : met en place et dirige une équipe de développement IA centrée sur Claude Code, avec des rôles répartis entre ChatGPT, Gemini et Grok",
     "es": "Diciembre de 2026: creó y gestiona un equipo de desarrollo con IA centrado en Claude Code, con funciones repartidas entre ChatGPT, Gemini y Grok",
@@ -220,50 +265,6 @@
    "show": true,
    "featured": true,
    "note": "出どころは非公開リポジトリ。2章の案への YES（#50）で載せる"
-  },
-  {
-   "id": "eng-ios-aura-tuner",
-   "date": null,
-   "category": "engineering",
-   "title": {
-    "ja": "iOS アプリ「AURA Tuner & Metronome」（チューナーとメトロノーム）を開発し、App Store で公開",
-    "en": "Developed the iOS app “AURA Tuner & Metronome” (tuner and metronome), available on the App Store",
-    "de": "Entwicklung der iOS-App „AURA Tuner & Metronome“ (Stimmgerät und Metronom), erhältlich im App Store",
-    "fr": "Développe l’app iOS « AURA Tuner & Metronome » (accordeur et métronome), disponible sur l’App Store",
-    "es": "Desarrolló la app para iOS «AURA Tuner & Metronome» (afinador y metrónomo), disponible en la App Store",
-    "it": "Sviluppa l’app iOS «AURA Tuner & Metronome» (accordatore e metronomo), disponibile sull’App Store"
-   },
-   "artist": null,
-   "role": {
-    "ja": "開発"
-   },
-   "source": "https://apps.apple.com/app/id6758015794",
-   "sourcePublic": true,
-   "verified": true,
-   "show": true,
-   "featured": true,
-   "note": "向山さんのアプリと本人が確認（2026-12-13 #50）。販売元 yuki mukoyama"
-  },
-  {
-   "id": "career-recording",
-   "date": null,
-   "category": "career",
-   "title": {
-    "ja": "レコーディングの経験22年（2026年時点）。映画・ドラマなどの録音",
-    "en": "22 years of recording experience (as of 2026), including film and TV",
-    "de": "22 Jahre Erfahrung mit Studioaufnahmen (Stand 2026), unter anderem für Film und Fernsehen",
-    "fr": "22 ans d’expérience en enregistrement (en 2026), notamment pour le cinéma et la télévision",
-    "es": "22 años de experiencia en grabaciones (en 2026), entre ellas para cine y televisión",
-    "it": "22 anni di esperienza in registrazioni (al 2026), anche per cinema e televisione"
-   },
-   "artist": null,
-   "role": null,
-   "source": "本人の申告（2026-12-13 #50「録音22年・映画やドラマなどのレコーディングは書いてよい」）",
-   "sourcePublic": false,
-   "verified": true,
-   "show": true,
-   "featured": false,
-   "note": "管理人紹介の冒頭の段落に書く（経歴の箇条書きには出さない）"
   },
   {
    "id": "member-tgs",
@@ -313,7 +314,7 @@
    "title": {
     "ja": "東京ヴィヴァルディ合奏団 所属",
     "en": "Member of the Tokyo Vivaldi Ensemble",
-    "de": "Mitglied des Tokyo Vivaldi Ensemble",
+    "de": "Mitglied des Tokyo Vivaldi Ensembles",
     "fr": "Membre du Tokyo Vivaldi Ensemble",
     "es": "Miembro del Tokyo Vivaldi Ensemble",
     "it": "Membro del Tokyo Vivaldi Ensemble"
