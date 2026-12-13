@@ -316,7 +316,8 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
                 onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
                 focusInput();
               }}
-              className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
+              // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
+              className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
             >
               <span aria-hidden="true">×</span>
             </button>
