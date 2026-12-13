@@ -1068,7 +1068,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     const cases = [
       ["ja", "schubert-piano-quintet-trout", "D.550"],
       ["de", "franck-piano-quintet", "Marsick-Quartett"],
-      ["de", "rieding-violin-concerto-op35", "Bosworth"],
+      ["de", "rieding-violin-concerto-op35", "Klavierbegleitung"],
     ];
     for (const width of [320, 390]) {
       const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
