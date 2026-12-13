@@ -366,13 +366,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
   await section("pages-and-forms", async () => {
   // ナビの全ページが表示できるか（直接アクセス）
-  for (const path of ["scores", "bowing", "lessons", "recording", "performance", "community", "profile", "about", "contact", "legal/privacy"]) {
+  for (const path of ["scores", "bowing", "lessons", "recording", "performance", "community", "profile", "about", "contact", "legal/privacy", "services/music"]) {
     const res = await page.goto(`${base}/ja/${path}/`, { waitUntil: "networkidle" });
     check(`${vpName}: /ja/${path}/ loads`, res && res.status() === 200, String(res && res.status()));
   }
-  for (const path of ["bowing", "lessons", "recording", "community", "profile"]) {
+  for (const path of ["bowing", "lessons", "recording", "community", "profile", "services/music"]) {
     await page.goto(`${base}/ja/${path}/`, { waitUntil: "networkidle" });
-    await shot(page, `${vpName}-ja-${path}`);
+    await shot(page, `${vpName}-ja-${path.replace("/", "-")}`);
   }
   // 演奏依頼の見積もりフォーム: 未入力では確認へ進まず、送信先が未設定なら「届いていない」と表示する
   await page.goto(`${base}/ja/performance/`, { waitUntil: "networkidle" });

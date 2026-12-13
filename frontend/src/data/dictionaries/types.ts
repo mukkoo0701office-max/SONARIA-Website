@@ -68,7 +68,22 @@ export type Dictionary = {
     about: string;
     contact: string;
     groups: Record<NavGroupKey, { label: string; lead: string }>;
+    // 2026-12-13 claude-hub Issue #261: 見出しの横の ▼（下の一覧を開閉するボタン）の読み上げ名・サブナビの名前・ヘッダーの楽譜検索
+    groupMenu: (label: string) => string;
+    subnavLabel: (label: string) => string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    searchOpen: string;
+    searchClose: string;
     items: Record<NavItemKey, { label: string; desc: string }>;
+  };
+  // 音楽サービスのまとめのページ（/services/music/。2026-12-13 claude-hub Issue #261）。料金は書かない
+  musicServices: {
+    title: string;
+    lead: string;
+    /** 各サービスのページへのリンクの文言（引数はサービスの見出し） */
+    more: (name: string) => string;
+    items: Record<"lessons" | "bowing" | "recording" | "performance", { heading: string; body: string }>;
   };
   footer: {
     siteLinksHeading: string;
