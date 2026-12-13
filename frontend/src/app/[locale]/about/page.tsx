@@ -7,6 +7,7 @@ import CuratorChannels from "@/components/profile/CuratorChannels";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { businessLocale, businessPaths } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
+import { profileLedgerItems } from "@/data/achievements";
 import { curatorPortrait, pageBanners } from "@/data/images";
 import { pagePaths } from "@/data/site";
 import { withBasePath } from "@/lib/paths";
@@ -51,23 +52,28 @@ export default async function AboutPage({ params }: Props) {
             loading="lazy"
             className="mt-6 w-full max-w-[280px] rounded-card border border-line object-cover sm:float-right sm:mb-4 sm:ml-6 sm:w-[240px]"
           />
-          {profile.sections.map((section) => (
-            <section key={section.heading} className="mt-8">
-              <h3 className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h3>
-              {section.paragraphs?.map((p) => (
-                <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
-                  {p}
-                </p>
-              ))}
-              {section.items && (
-                <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed sm:text-[15px]">
-                  {section.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          ))}
+          {profile.sections.map((section) => {
+            // 経歴・所属・主な参加作品は、実績の台帳（data/achievements.json）から出す（2026-12-13）
+            const items = section.ledger ? profileLedgerItems(section.ledger, locale) : section.items;
+            return (
+              <section key={section.heading} className="mt-8">
+                <h3 className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h3>
+                {section.paragraphs?.map((p) => (
+                  <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
+                    {p}
+                  </p>
+                ))}
+                {items && items.length > 0 && (
+                  <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed sm:text-[15px]">
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {section.note && <p className="mt-2 text-[13px] text-muted">{section.note}</p>}
+              </section>
+            );
+          })}
           <div className="clear-both">
             <CuratorChannels locale={locale} />
           </div>

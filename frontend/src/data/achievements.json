@@ -1,0 +1,1907 @@
+{
+ "updated": "2026-12-13",
+ "rules": {
+  "featured": "プロフィール（管理人紹介・経歴・主な参加作品）に出す行。false の行は台帳と全作品の一覧にだけ入る",
+  "show": "サイトに出す行。true にしてよいのは、いまサイトに出ている行と、本人の YES が出た行だけ。「本人の YES」は、2章の文案で新しく出す行なら2章の案への YES、4章で聞いた行ならその問いへの YES（どちらも #50）。向山さんが自分で「実績を足して」と頼んだ行は、その依頼を YES とする。verified が false の行は false のまま",
+  "section": "画面の見出しとの対応：career・education・performance・creator・engineering は「経歴」、membership は「所属」、work は featured の行が「主な参加作品」",
+  "verified": "出どころで本人のものと確かめた。false は本人に確認中（#50）",
+  "sourcePublic": "false は出どころが非公開（自分のリポジトリ・本人の申告）。載せるのは本人の YES のあと",
+  "title_role": "参加作品（work）以外は、題名が画面に出す文そのまま（年を含む。例「2009年、…」「2017年以降、…」）で、date は並べ替えにだけ使う。参加作品は、title に作品名、artist にアーティスト名を出どころの表記のまま持ち、プロフィールに出す行（featured）だけ display に画面の文をそのまま持つ（例「2018年　STU48「暗闇」」）。言語ごとに {ja, en, de, fr, es, it} で持つ。show・featured が true の行は6言語すべて（参加作品は display を6言語）、ほかの行は ja だけでよい（作品名・アーティスト名は原語のまま、訳さない）",
+  "id": "参加作品（work）は rebrast-<発売日 YYYYMMDD>-<同じ日の何件目か>。それ以外は <略号>-<内容の英字>（略号 career・edu・member・perf・creator・eng。年は入れない）。一度付けた id は変えない",
+  "date": "YYYY、YYYY-MM、YYYY-MM-DD のどれか。分からないものは null。経歴・所属は台帳の順にそのまま出す。足すときは、date の古い順になる位置に入れる（date が null の行は、経歴の先頭の学歴・師事などの並びに置く）。参加作品は新しい順",
+  "category": "career（経歴）・education（学歴）・membership（所属）・performance（演奏）・creator（制作の仕事）・work（参加作品）・engineering（開発）",
+  "locale": "画面の言語の文が無いときは en、それも無いときは ja を出す",
+  "count": "管理人紹介の冒頭の段落（6言語の辞書 contentPages.profile）に、参加作品の件数（96）と時点・最初の年（2017年以降）を書いている。参加作品の行を足したら、6言語の冒頭の段落の件数と時点も同じ PR で直す"
+ },
+ "items": [
+  {
+   "id": "career-age5",
+   "date": null,
+   "category": "career",
+   "title": {
+    "ja": "5歳でヴァイオリンを始める",
+    "en": "Began playing the violin at age 5",
+    "de": "Beginn des Violinspiels mit 5 Jahren",
+    "fr": "Commence le violon à 5 ans",
+    "es": "Empezó a tocar el violín a los 5 años",
+    "it": "Inizia a suonare il violino a 5 anni"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "edu-geidai",
+   "date": null,
+   "category": "education",
+   "title": {
+    "ja": "東京藝術大学音楽学部附属音楽高等学校を経て、東京藝術大学音楽学部器楽科を卒業。在学中、室内楽試験で優秀者に選ばれ、室内楽定期演奏会に出演",
+    "en": "Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts, after attending its affiliated high school. Selected as an outstanding performer in the chamber music examination and appeared in the regular chamber music concert",
+    "de": "Nach dem Besuch des angegliederten Gymnasiums Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. In der Kammermusikprüfung als herausragender Interpret ausgewählt und Auftritt im regulären Kammermusikkonzert",
+    "fr": "Après le lycée affilié, diplômé du département de musique instrumentale de la faculté de musique de la Tokyo University of the Arts. Sélectionné comme interprète remarquable lors de l’examen de musique de chambre, il se produit au concert régulier de musique de chambre",
+    "es": "Tras cursar el instituto adscrito, se graduó en el Departamento de Música Instrumental de la Facultad de Música de la Tokyo University of the Arts. Fue seleccionado como intérprete destacado en el examen de música de cámara y participó en el concierto ordinario de música de cámara",
+    "it": "Dopo il liceo annesso, si diploma presso il Dipartimento di Musica strumentale della Facoltà di Musica della Tokyo University of the Arts. Selezionato come esecutore di spicco all’esame di musica da camera, si esibisce nel concerto ordinario di musica da camera"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "椿音楽教室の講師紹介にも同じ記載：https://tsubaki-musicschool.com/instructors/kanagawa/yokohama-area/yokohama/mukoyama-yuki/"
+  },
+  {
+   "id": "edu-teachers",
+   "date": null,
+   "category": "education",
+   "title": {
+    "ja": "松原勝也、景山誠治、景山裕子の各氏に師事",
+    "en": "Studied with Katsuya Matsubara, Seiji Kageyama and Yuko Kageyama",
+    "de": "Studium bei Katsuya Matsubara, Seiji Kageyama und Yuko Kageyama",
+    "fr": "Étudie avec Katsuya Matsubara, Seiji Kageyama et Yuko Kageyama",
+    "es": "Estudió con Katsuya Matsubara, Seiji Kageyama y Yuko Kageyama",
+    "it": "Studia con Katsuya Matsubara, Seiji Kageyama e Yuko Kageyama"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "edu-resonare",
+   "date": null,
+   "category": "education",
+   "title": {
+    "ja": "リゾナーレ室内楽アカデミーでマスタークラスを受講",
+    "en": "Attended master classes at the Risonare Chamber Music Academy",
+    "de": "Teilnahme an Meisterkursen der Risonare Chamber Music Academy",
+    "fr": "Suit les classes de maître de la Risonare Chamber Music Academy",
+    "es": "Asistió a clases magistrales de la Risonare Chamber Music Academy",
+    "it": "Frequenta le masterclass della Risonare Chamber Music Academy"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "career-recording",
+   "date": null,
+   "category": "career",
+   "title": {
+    "ja": "レコーディングの経験22年（2026年時点）。映画・ドラマなどの録音",
+    "en": "22 years of recording experience (as of 2026), including film and TV",
+    "de": "22 Jahre Erfahrung mit Studioaufnahmen (Stand 2026), unter anderem für Film und Fernsehen",
+    "fr": "22 ans d’expérience en enregistrement (en 2026), notamment pour le cinéma et la télévision",
+    "es": "22 años de experiencia en grabaciones (en 2026), entre ellas para cine y televisión",
+    "it": "22 anni di esperienza in registrazioni (al 2026), anche per cinema e televisione"
+   },
+   "artist": null,
+   "role": null,
+   "source": "本人の申告（2026-12-13 #50「録音22年・映画やドラマなどのレコーディングは書いてよい」）",
+   "sourcePublic": false,
+   "verified": true,
+   "show": true,
+   "featured": false,
+   "note": "管理人紹介の冒頭の段落に書く（経歴の箇条書きには出さない）"
+  },
+  {
+   "id": "perf-afghanistan",
+   "date": "2009",
+   "category": "performance",
+   "title": {
+    "ja": "2009年、アフガニスタン大使館に招かれ演奏",
+    "en": "2009: Invited to perform at the Embassy of Afghanistan",
+    "de": "2009: Einladung zu einem Auftritt in der Botschaft Afghanistans",
+    "fr": "2009 : invité à se produire à l’ambassade d’Afghanistan",
+    "es": "2009: invitado a actuar en la Embajada de Afganistán",
+    "it": "2009: invitato a esibirsi presso l’Ambasciata dell’Afghanistan"
+   },
+   "artist": null,
+   "role": {
+    "ja": "ヴァイオリン"
+   },
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "perf-tgs-taito",
+   "date": "2013-09-08",
+   "category": "performance",
+   "title": {
+    "ja": "2013年、東京藝大ストリングス（TGS）台東区ファミリーコンサートに出演"
+   },
+   "artist": null,
+   "role": {
+    "ja": "ヴァイオリン"
+   },
+   "source": "https://www.youtube.com/watch?v=85KrxbPTuNQ",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false
+  },
+  {
+   "id": "creator-rebrast",
+   "date": "2017",
+   "category": "creator",
+   "title": {
+    "ja": "2017年以降、株式会社リブラストの所属クリエイターとして、ヴァイオリン・ヴィオラの演奏と譜面の制作を担当",
+    "en": "Since 2017: violin and viola performance and score preparation as a creator with Rebrast Inc.",
+    "de": "Seit 2017: Violine, Viola und Notensatz als Creator bei Rebrast Inc.",
+    "fr": "Depuis 2017 : violon, alto et préparation de partitions en tant que créateur chez Rebrast Inc.",
+    "es": "Desde 2017: violín, viola y preparación de partituras como creador en Rebrast Inc.",
+    "it": "Dal 2017: violino, viola e preparazione delle partiture come creator presso Rebrast Inc."
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "perf-jacob-collier",
+   "date": "2018",
+   "category": "performance",
+   "title": {
+    "ja": "2018年、JACOB COLLIER with BLUE NOTE 東京JAZZシンフォニックオーケストラに参加",
+    "en": "2018: Performed in JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
+    "de": "2018: Mitwirkung bei JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
+    "fr": "2018 : participe à JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
+    "es": "2018: participó en JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
+    "it": "2018: partecipa a JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra"
+   },
+   "artist": null,
+   "role": {
+    "ja": "ヴァイオリン"
+   },
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "eng-ios-aura-tuner",
+   "date": "2026-02",
+   "category": "engineering",
+   "title": {
+    "ja": "2026年2月、iOS アプリ「AURA Tuner & Metronome」（チューナーとメトロノーム）を開発し、App Store で公開",
+    "en": "February 2026: Developed the iOS app “AURA Tuner & Metronome” (tuner and metronome), available on the App Store",
+    "de": "Februar 2026: Entwicklung der iOS-App „AURA Tuner & Metronome“ (Stimmgerät und Metronom), erhältlich im App Store",
+    "fr": "Février 2026 : développe l’app iOS « AURA Tuner & Metronome » (accordeur et métronome), disponible sur l’App Store",
+    "es": "Febrero de 2026: desarrolló la app para iOS «AURA Tuner & Metronome» (afinador y metrónomo), disponible en la App Store",
+    "it": "Febbraio 2026: sviluppa l’app iOS «AURA Tuner & Metronome» (accordatore e metronomo), disponibile sull’App Store"
+   },
+   "artist": null,
+   "role": {
+    "ja": "開発"
+   },
+   "source": "https://apps.apple.com/app/id6758015794",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "向山さんのアプリと本人が確認（2026-12-13 #50）。販売元 yuki mukoyama。App Store の履歴で版 1.0 が 2月18日（年の表記なし＝取得した 2026年の日付）"
+  },
+  {
+   "id": "eng-straura",
+   "date": "2026-12",
+   "category": "engineering",
+   "title": {
+    "ja": "2026年12月、STRAURA（straura.jp）を設計・開発し公開。Next.js、Supabase、Cloudflare で構築し、6 言語に対応",
+    "en": "December 2026: Designed, built and launched STRAURA (straura.jp) on Next.js, Supabase and Cloudflare, in six languages",
+    "de": "Dezember 2026: Konzeption, Entwicklung und Start von STRAURA (straura.jp) mit Next.js, Supabase und Cloudflare, in sechs Sprachen",
+    "fr": "Décembre 2026 : conçoit, développe et lance STRAURA (straura.jp) avec Next.js, Supabase et Cloudflare, en six langues",
+    "es": "Diciembre de 2026: diseñó, desarrolló y lanzó STRAURA (straura.jp) con Next.js, Supabase y Cloudflare, en seis idiomas",
+    "it": "Dicembre 2026: progetta, sviluppa e pubblica STRAURA (straura.jp) con Next.js, Supabase e Cloudflare, in sei lingue"
+   },
+   "artist": null,
+   "role": {
+    "ja": "設計・開発・運用"
+   },
+   "source": "https://github.com/mukkoo0701office-max/SONARIA-Website",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "カード決済（Stripe）は実装済みだが本番の開始は準備中のため、公開文には入れない"
+  },
+  {
+   "id": "eng-ai-team",
+   "date": "2026-12",
+   "category": "engineering",
+   "title": {
+    "ja": "2026年12月、Claude Code を中心に ChatGPT、Gemini、Grok と役割を分けた AI の開発体制を構築し、運用",
+    "en": "December 2026: Set up and now runs an AI development team centered on Claude Code, with roles shared among ChatGPT, Gemini and Grok",
+    "de": "Dezember 2026: Aufbau und Betrieb eines KI-Entwicklungsteams rund um Claude Code, mit verteilten Rollen für ChatGPT, Gemini und Grok",
+    "fr": "Décembre 2026 : met en place et dirige une équipe de développement IA centrée sur Claude Code, avec des rôles répartis entre ChatGPT, Gemini et Grok",
+    "es": "Diciembre de 2026: creó y gestiona un equipo de desarrollo con IA centrado en Claude Code, con funciones repartidas entre ChatGPT, Gemini y Grok",
+    "it": "Dicembre 2026: crea e gestisce un team di sviluppo IA incentrato su Claude Code, con ruoli suddivisi tra ChatGPT, Gemini e Grok"
+   },
+   "artist": null,
+   "role": {
+    "ja": "設計・運用"
+   },
+   "source": "https://github.com/mukkoo0701office-max/claude-hub",
+   "sourcePublic": false,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "出どころは非公開リポジトリ。2章の案への YES（#50）で載せる"
+  },
+  {
+   "id": "member-tgs",
+   "date": null,
+   "category": "membership",
+   "title": {
+    "ja": "東京藝大ストリングス（TGS）メンバー",
+    "en": "Member of Tokyo Geidai Strings (TGS)",
+    "de": "Mitglied von Tokyo Geidai Strings (TGS)",
+    "fr": "Membre de Tokyo Geidai Strings (TGS)",
+    "es": "Miembro de Tokyo Geidai Strings (TGS)",
+    "it": "Membro dei Tokyo Geidai Strings (TGS)"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://www.mukkoo0701music.jp/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "member-rebrast",
+   "date": null,
+   "category": "membership",
+   "title": {
+    "ja": "株式会社リブラスト 所属クリエイター",
+    "en": "Creator, Rebrast Inc.",
+    "de": "Creator, Rebrast Inc.",
+    "fr": "Créateur, Rebrast Inc.",
+    "es": "Creador, Rebrast Inc.",
+    "it": "Creator, Rebrast Inc."
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "本人のサイトにも記載：https://www.mukkoo0701music.jp/"
+  },
+  {
+   "id": "member-vivaldi",
+   "date": null,
+   "category": "membership",
+   "title": {
+    "ja": "東京ヴィヴァルディ合奏団 所属",
+    "en": "Member of the Tokyo Vivaldi Ensemble",
+    "de": "Mitglied des Tokyo Vivaldi Ensembles",
+    "fr": "Membre du Tokyo Vivaldi Ensemble",
+    "es": "Miembro del Tokyo Vivaldi Ensemble",
+    "it": "Membro del Tokyo Vivaldi Ensemble"
+   },
+   "artist": null,
+   "role": null,
+   "source": "本人の申告（2026-12-13 #50「所属として書いてよい。現在も所属」）",
+   "sourcePublic": false,
+   "verified": true,
+   "show": true,
+   "featured": true
+  },
+  {
+   "id": "rebrast-20261202-1",
+   "date": "2026-12-02",
+   "category": "work",
+   "title": {
+    "ja": "CUTIE LAND[通常版]"
+   },
+   "artist": "CUTIE STREET",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20261202-2",
+   "date": "2026-12-02",
+   "category": "work",
+   "title": {
+    "ja": "CUTIE LAND [DVD付初回限定盤 B]"
+   },
+   "artist": "CUTIE STREET",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20261202-3",
+   "date": "2026-12-02",
+   "category": "work",
+   "title": {
+    "ja": "CUTIE LAND[Blu-ray付初回限定盤 A]"
+   },
+   "artist": "CUTIE STREET",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20260715-1",
+   "date": "2026-07-15",
+   "category": "work",
+   "title": {
+    "ja": "Precious to Me"
+   },
+   "artist": "NEVER END ROLL",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20260121-1",
+   "date": "2026-01-21",
+   "category": "work",
+   "title": {
+    "ja": "REBIRTH"
+   },
+   "artist": "手羽先センセーション",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20251014-1",
+   "date": "2025-10-14",
+   "category": "work",
+   "title": {
+    "ja": "Shooting Star"
+   },
+   "artist": "CUTIE STREET",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20250922-1",
+   "date": "2025-09-22",
+   "category": "work",
+   "title": {
+    "ja": "Dream Ride"
+   },
+   "artist": "SCRAMBLE SMILE",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20250620-1",
+   "date": "2025-06-20",
+   "category": "work",
+   "title": {
+    "ja": "ストレイト・ストライド"
+   },
+   "artist": "fav me",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20250126-1",
+   "date": "2025-01-26",
+   "category": "work",
+   "title": {
+    "ja": "Panorama -Dreamy Reality-"
+   },
+   "artist": "クインテ",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20241204-1",
+   "date": "2024-12-04",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】YUMA UCHIDA 5th Anniversary LIVE 「Y」"
+   },
+   "artist": "内田雄馬",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20241014-1",
+   "date": "2024-10-14",
+   "category": "work",
+   "title": {
+    "ja": "ぼくの描く夢"
+   },
+   "artist": "ぼくはまだしなない",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240925-1",
+   "date": "2024-09-25",
+   "category": "work",
+   "title": {
+    "ja": "涙、ふわり。 ‐SPECIAL EDITION‐"
+   },
+   "artist": "Jams Collection",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240918-1",
+   "date": "2024-09-18",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】1st LIVE FILM at 日本武道館 FRUITS ZIPPER 2nd ANNIVERSARY 超めでたいライブ〜NEW KAWAII〜"
+   },
+   "artist": "FRUITS ZIPPER",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240918-2",
+   "date": "2024-09-18",
+   "category": "work",
+   "title": {
+    "ja": "NEW KAWAII / フルーツバスケット＜初回限定盤＞"
+   },
+   "artist": "FRUITS ZIPPER",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240710-1",
+   "date": "2024-07-10",
+   "category": "work",
+   "title": {
+    "ja": "ARROWS"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240518-1",
+   "date": "2024-05-18",
+   "category": "work",
+   "title": {
+    "ja": "【LIVE】『FRUITS ZIPPER 2nd ANNIVERSARY 超めでたいライブ～NEW KAWAII～』新曲「虹」"
+   },
+   "artist": "FRUITS ZIPPER",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240508-1",
+   "date": "2024-05-08",
+   "category": "work",
+   "title": {
+    "ja": "アンダンテ"
+   },
+   "artist": "ClariS",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240417-1",
+   "date": "2024-04-17",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】舞台「DREAM BOYS」"
+   },
+   "artist": "渡辺翔太（Snow Man）",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240320-1",
+   "date": "2024-03-20",
+   "category": "work",
+   "title": {
+    "ja": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ シャッフルユニットスプリットシングル 「Colorfulness／ハッピー至上主義！／Pleasure Feather」"
+   },
+   "artist": "るりのとゆかいなつづりたち＆かほめぐ♡じぇらーと＆蓮ノ休日",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240223-1",
+   "date": "2024-02-23",
+   "category": "work",
+   "title": {
+    "ja": "東京カラーソニック!! Trust DEP"
+   },
+   "artist": "小宮山嵐（CV：千葉翔也）ほか",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240120-1",
+   "date": "2024-01-20",
+   "category": "work",
+   "title": {
+    "ja": "嘘と愛"
+   },
+   "artist": "swing,sing,ARIS,白石凛 (CV:小見川千明)",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20240106-1",
+   "date": "2024-01-06",
+   "category": "work",
+   "title": {
+    "ja": "電音部×Rebrast Remix Album 「Coming Home」"
+   },
+   "artist": "電音部",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20231217-1",
+   "date": "2023-12-17",
+   "category": "work",
+   "title": {
+    "ja": "XDXD"
+   },
+   "artist": "Z-A",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20230909-1",
+   "date": "2023-09-09",
+   "category": "work",
+   "title": {
+    "ja": "【舞台】DREAM BOYS"
+   },
+   "artist": "渡辺翔太（Snow Man）",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "プロフィールの「主な参加作品」に出す",
+   "display": {
+    "ja": "2023年　舞台「DREAM BOYS」（渡辺翔太〈Snow Man〉）",
+    "en": "2023: Stage production “DREAM BOYS” (Shota Watanabe, Snow Man)",
+    "de": "2023: Bühnenstück „DREAM BOYS“ (Shota Watanabe, Snow Man)",
+    "fr": "2023 : Spectacle « DREAM BOYS » (Shota Watanabe, Snow Man)",
+    "es": "2023: Obra «DREAM BOYS» (Shota Watanabe, Snow Man)",
+    "it": "2023: Spettacolo «DREAM BOYS» (Shota Watanabe, Snow Man)"
+   }
+  },
+  {
+   "id": "rebrast-20230630-1",
+   "date": "2023-06-30",
+   "category": "work",
+   "title": {
+    "ja": "らびゅっ！"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20230329-1",
+   "date": "2023-03-29",
+   "category": "work",
+   "title": {
+    "ja": "ひとひらのキセキ"
+   },
+   "artist": "きみにYORISOERU",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20230127-1",
+   "date": "2023-01-27",
+   "category": "work",
+   "title": {
+    "ja": "東京カラーソニック!! Growing ENDING"
+   },
+   "artist": "小宮山嵐(CV:千葉翔也)ほか",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20221221-1",
+   "date": "2022-12-21",
+   "category": "work",
+   "title": {
+    "ja": "初恋クリスマス-TVサイズ-"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20221126-1",
+   "date": "2022-11-26",
+   "category": "work",
+   "title": {
+    "ja": "Again,Again"
+   },
+   "artist": "BLUU",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20221028-1",
+   "date": "2022-10-28",
+   "category": "work",
+   "title": {
+    "ja": "JUMP! / 君とサイダー（君とサイダー盤）"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20221028-2",
+   "date": "2022-10-28",
+   "category": "work",
+   "title": {
+    "ja": "JUMP! / 君とサイダー（JUMP!盤）"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20221004-1",
+   "date": "2022-10-04",
+   "category": "work",
+   "title": {
+    "ja": "SWEETS AND POP 1"
+   },
+   "artist": "かすみ草とステラ",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220824-1",
+   "date": "2022-08-24",
+   "category": "work",
+   "title": {
+    "ja": "Kind of Harmony"
+   },
+   "artist": "swing,sing",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220815-1",
+   "date": "2022-08-15",
+   "category": "work",
+   "title": {
+    "ja": "何度でも、この場所で"
+   },
+   "artist": "SAISON",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220714-1",
+   "date": "2022-07-14",
+   "category": "work",
+   "title": {
+    "ja": "恋の狂わせ方"
+   },
+   "artist": "ぼくはまだしなない",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220622-1",
+   "date": "2022-06-22",
+   "category": "work",
+   "title": {
+    "ja": "Moments"
+   },
+   "artist": "MARiA",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220622-2",
+   "date": "2022-06-22",
+   "category": "work",
+   "title": {
+    "ja": "未来理想計画(Type-A)"
+   },
+   "artist": "いちぜん！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220325-1",
+   "date": "2022-03-25",
+   "category": "work",
+   "title": {
+    "ja": "Growing!!"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20220315-1",
+   "date": "2022-03-15",
+   "category": "work",
+   "title": {
+    "ja": "僕がここにいる意味"
+   },
+   "artist": "ハープスター",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20211215-1",
+   "date": "2021-12-15",
+   "category": "work",
+   "title": {
+    "ja": "D’PARTURE"
+   },
+   "artist": "DEEP SQUAD",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20211020-1",
+   "date": "2021-10-20",
+   "category": "work",
+   "title": {
+    "ja": "Intermezzo"
+   },
+   "artist": "MEZZO”",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20211013-1",
+   "date": "2021-10-13",
+   "category": "work",
+   "title": {
+    "ja": "変わりゆくもの変わらないもの"
+   },
+   "artist": "DEEP SQUAD",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20210825-1",
+   "date": "2021-08-25",
+   "category": "work",
+   "title": {
+    "ja": "【Blu-ray】OVA「planetarian～雪圏球～」OPテーマ&挿入歌"
+   },
+   "artist": null,
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20210505-1",
+   "date": "2021-05-05",
+   "category": "work",
+   "title": {
+    "ja": "セツナサグラデーション"
+   },
+   "artist": "いちぜん！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20210421-1",
+   "date": "2021-04-21",
+   "category": "work",
+   "title": {
+    "ja": "Comin’ Back"
+   },
+   "artist": "内田雄馬",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20210401-1",
+   "date": "2021-04-01",
+   "category": "work",
+   "title": {
+    "ja": "【楽譜】雨"
+   },
+   "artist": "MEZZO”",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20201230-1",
+   "date": "2020-12-30",
+   "category": "work",
+   "title": {
+    "ja": "AWAKE"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20201223-1",
+   "date": "2020-12-23",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】8th YEAR BIRTHDAY LIVE"
+   },
+   "artist": "乃木坂46",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20201223-2",
+   "date": "2020-12-23",
+   "category": "work",
+   "title": {
+    "ja": "THE IDOLM@STER MILLION THE@TER WAVE 09 Fleuranges"
+   },
+   "artist": "Fleuranges",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200909-1",
+   "date": "2020-09-09",
+   "category": "work",
+   "title": {
+    "ja": "ALL MV COLLECTION2～あの時の彼女たち～ (完全生産限定盤)"
+   },
+   "artist": "乃木坂46",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200808-1",
+   "date": "2020-08-08",
+   "category": "work",
+   "title": {
+    "ja": "【BD】IVVY ONEMAN LIVE～SHOW 昇～"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200715-1",
+   "date": "2020-07-15",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】YUMA UCHIDA 1st LIVE「OVER THE HORIZON」"
+   },
+   "artist": "内田雄馬",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200617-1",
+   "date": "2020-06-17",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】石原夏織 1st LIVE TOUR Face to FACE"
+   },
+   "artist": "石原夏織",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200325-1",
+   "date": "2020-03-25",
+   "category": "work",
+   "title": {
+    "ja": "Cryoni“X”"
+   },
+   "artist": "X4",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20200205-1",
+   "date": "2020-02-05",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】7th YEAR BIRTHDAY LIVE"
+   },
+   "artist": "乃木坂46",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20191127-1",
+   "date": "2019-11-27",
+   "category": "work",
+   "title": {
+    "ja": "ARS THE BEST"
+   },
+   "artist": "アルスマグナ",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20191106-1",
+   "date": "2019-11-06",
+   "category": "work",
+   "title": {
+    "ja": "【DVD/Blu-ray】STU48 2nd Anniversary STU48 2周年記念コンサート 2019.3.31 in 広島国際会議場"
+   },
+   "artist": "STU48",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20191106-2",
+   "date": "2019-11-06",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】LIVE HOUSE TOUR 2019「A」"
+   },
+   "artist": "竹達彩奈",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190925-1",
+   "date": "2019-09-25",
+   "category": "work",
+   "title": {
+    "ja": "【BD】IVVY ONE MAN LIVE ～ Light on fire ～"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190827-1",
+   "date": "2019-08-27",
+   "category": "work",
+   "title": {
+    "ja": "アンバランス(Type-A,B,C)"
+   },
+   "artist": "Reverse Tokyo",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190807-1",
+   "date": "2019-08-07",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】小倉唯 LIVE 2019「Step Apple」"
+   },
+   "artist": "小倉 唯",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190717-1",
+   "date": "2019-07-17",
+   "category": "work",
+   "title": {
+    "ja": "IV"
+   },
+   "artist": "青柳 翔",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190508-1",
+   "date": "2019-05-08",
+   "category": "work",
+   "title": {
+    "ja": "Speechless"
+   },
+   "artist": "内田雄馬",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190417-1",
+   "date": "2019-04-17",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】石原夏織 1st LIVE「Sunny Spot Story」"
+   },
+   "artist": "石原夏織",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190220-1",
+   "date": "2019-02-20",
+   "category": "work",
+   "title": {
+    "ja": "ホップ・ステップ・アップル"
+   },
+   "artist": "小倉唯",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190220-2",
+   "date": "2019-02-20",
+   "category": "work",
+   "title": {
+    "ja": "ビヨンド"
+   },
+   "artist": "松下",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190207-1",
+   "date": "2019-02-07",
+   "category": "work",
+   "title": {
+    "ja": "【GAME】PS4用RPG「アークオブアルケミスト」"
+   },
+   "artist": "松下",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190206-1",
+   "date": "2019-02-06",
+   "category": "work",
+   "title": {
+    "ja": "Innocent Notes"
+   },
+   "artist": "竹達彩奈",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190123-1",
+   "date": "2019-01-23",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】アイドリッシュセブン 1st LIVE「Road To Infinity」"
+   },
+   "artist": "IDOLiSH7,TRIGGER,Re:vale",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20190123-2",
+   "date": "2019-01-23",
+   "category": "work",
+   "title": {
+    "ja": "Wonder Caravan!"
+   },
+   "artist": "水瀬いのり",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20181219-1",
+   "date": "2018-12-19",
+   "category": "work",
+   "title": {
+    "ja": "First&Last"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20181203-1",
+   "date": "2018-12-03",
+   "category": "work",
+   "title": {
+    "ja": "ぼくの窓に、きみの風が吹く。"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20181121-1",
+   "date": "2018-11-21",
+   "category": "work",
+   "title": {
+    "ja": "REBIRTH"
+   },
+   "artist": "LiveRevolt",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20181114-1",
+   "date": "2018-11-14",
+   "category": "work",
+   "title": {
+    "ja": "Sunny Spot"
+   },
+   "artist": "石原夏織",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180926-1",
+   "date": "2018-09-26",
+   "category": "work",
+   "title": {
+    "ja": "アトリエシリーズ×霜月はるかボーカルコレクション「Akkord-アコルト-」"
+   },
+   "artist": "霜月はるか",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180912-1",
+   "date": "2018-09-12",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】小倉唯 LIVE「Cherry×Airline」"
+   },
+   "artist": "小倉唯",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180808-1",
+   "date": "2018-08-08",
+   "category": "work",
+   "title": {
+    "ja": "ジコチューで行こう!"
+   },
+   "artist": "乃木坂46",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "プロフィールの「主な参加作品」に出す",
+   "display": {
+    "ja": "2018年　乃木坂46「ジコチューで行こう!」",
+    "en": "2018: Nogizaka46 “ジコチューで行こう!”",
+    "de": "2018: Nogizaka46 „ジコチューで行こう!“",
+    "fr": "2018 : Nogizaka46 « ジコチューで行こう! »",
+    "es": "2018: Nogizaka46 «ジコチューで行こう!»",
+    "it": "2018: Nogizaka46 «ジコチューで行こう!»"
+   }
+  },
+  {
+   "id": "rebrast-20180627-1",
+   "date": "2018-06-27",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】AKB48グループリクエストアワーセットリストベスト100 2018"
+   },
+   "artist": "AKB48",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180605-1",
+   "date": "2018-06-05",
+   "category": "work",
+   "title": {
+    "ja": "初恋花火/海岸線のマーメイド"
+   },
+   "artist": "なんキニ！",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180522-1",
+   "date": "2018-05-22",
+   "category": "work",
+   "title": {
+    "ja": "One love"
+   },
+   "artist": "IVVY",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180425-1",
+   "date": "2018-04-25",
+   "category": "work",
+   "title": {
+    "ja": "TVアニメ『アイドリッシュセブン』オリジナルサウンドトラック「SOUND OF RAiNBOW」"
+   },
+   "artist": "加藤達也",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180321-1",
+   "date": "2018-03-21",
+   "category": "work",
+   "title": {
+    "ja": "TVアニメ『アイドリッシュセブン』12話ED主題歌「雨」"
+   },
+   "artist": "MEZZO”",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180228-1",
+   "date": "2018-02-28",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】第7回 AKB48紅白対抗歌合戦"
+   },
+   "artist": "AKB48",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180209-1",
+   "date": "2018-02-09",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】渡辺麻友 卒業公演"
+   },
+   "artist": "渡辺麻友",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20180131-1",
+   "date": "2018-01-31",
+   "category": "work",
+   "title": {
+    "ja": "暗闇"
+   },
+   "artist": "STU48",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "プロフィールの「主な参加作品」に出す",
+   "display": {
+    "ja": "2018年　STU48「暗闇」",
+    "en": "2018: STU48 “暗闇”",
+    "de": "2018: STU48 „暗闇“",
+    "fr": "2018 : STU48 « 暗闇 »",
+    "es": "2018: STU48 «暗闇»",
+    "it": "2018: STU48 «暗闇»"
+   }
+  },
+  {
+   "id": "rebrast-20171227-1",
+   "date": "2017-12-27",
+   "category": "work",
+   "title": {
+    "ja": "【BD/DVD】 渡辺麻友卒業コンサート〜みんなの夢が叶いますように〜"
+   },
+   "artist": "渡辺麻友",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20171220-1",
+   "date": "2017-12-20",
+   "category": "work",
+   "title": {
+    "ja": "リディー&スールのアトリエ ～不思議な絵画の錬金術士～ ボーカルアルバム"
+   },
+   "artist": "ゲーム・ミュージック",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20171220-2",
+   "date": "2017-12-20",
+   "category": "work",
+   "title": {
+    "ja": "リディー&スールのアトリエ ～不思議な絵画の錬金術士～ オリジナルサウンドトラック"
+   },
+   "artist": "ゲーム・ミュージック",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20171129-1",
+   "date": "2017-11-29",
+   "category": "work",
+   "title": {
+    "ja": "Snow!"
+   },
+   "artist": "青柳翔",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20171122-1",
+   "date": "2017-11-22",
+   "category": "work",
+   "title": {
+    "ja": "11月のアンクレット"
+   },
+   "artist": "AKB48",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "プロフィールの「主な参加作品」に出す",
+   "display": {
+    "ja": "2017年　AKB48「11月のアンクレット」",
+    "en": "2017: AKB48 “11月のアンクレット”",
+    "de": "2017: AKB48 „11月のアンクレット“",
+    "fr": "2017 : AKB48 « 11月のアンクレット »",
+    "es": "2017: AKB48 «11月のアンクレット»",
+    "it": "2017: AKB48 «11月のアンクレット»"
+   }
+  },
+  {
+   "id": "rebrast-20170830-1",
+   "date": "2017-08-30",
+   "category": "work",
+   "title": {
+    "ja": "Beginning"
+   },
+   "artist": "Boys Republic",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20170726-1",
+   "date": "2017-07-26",
+   "category": "work",
+   "title": {
+    "ja": "Cherry Passport"
+   },
+   "artist": "小倉唯",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": true,
+   "featured": true,
+   "note": "プロフィールの「主な参加作品」に出す",
+   "display": {
+    "ja": "2017年　小倉唯「Cherry Passport」",
+    "en": "2017: Yui Ogura “Cherry Passport”",
+    "de": "2017: Yui Ogura „Cherry Passport“",
+    "fr": "2017 : Yui Ogura « Cherry Passport »",
+    "es": "2017: Yui Ogura «Cherry Passport»",
+    "it": "2017: Yui Ogura «Cherry Passport»"
+   }
+  },
+  {
+   "id": "rebrast-20170628-1",
+   "date": "2017-06-28",
+   "category": "work",
+   "title": {
+    "ja": "全開で行こう"
+   },
+   "artist": "アルスマグナ",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20170524-1",
+   "date": "2017-05-24",
+   "category": "work",
+   "title": {
+    "ja": "流れる星に花束を"
+   },
+   "artist": "Boys Republic",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20170517-1",
+   "date": "2017-05-17",
+   "category": "work",
+   "title": {
+    "ja": "舞台『エンブリオ』 劇中歌"
+   },
+   "artist": "橘亜李彩 (サムライ×オトメ)",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  },
+  {
+   "id": "rebrast-20170329-1",
+   "date": "2017-03-29",
+   "category": "work",
+   "title": {
+    "ja": "デジモンアドベンチャーtri.キャラクターソング「選ばれし子どもたち編」"
+   },
+   "artist": "竹之内 空(CV.三森すずこ)",
+   "role": null,
+   "source": "https://rebrast.com/creators/mukoyamayuki/",
+   "sourcePublic": true,
+   "verified": true,
+   "show": false,
+   "featured": false,
+   "note": "2章の案への YES が出たら show を true にする"
+  }
+ ]
+}
