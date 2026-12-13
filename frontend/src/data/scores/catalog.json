@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-13T04:16:45+00:00",
+ "generatedAt": "2026-12-13T04:27:27+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -45128,7 +45128,7 @@
    "genre": "suite",
    "era": "romantic",
    "publishedAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "updatedAt": "2026-12-13",
    "sources": [
     {
      "label": "IMSLP: Serenade, Op.6 (Suk, Josef)",
@@ -45139,8 +45139,8 @@
     {
      "id": "imslp-376212",
      "label": {
-      "ja": "N. Simrock 版のパート譜（初版）",
-      "en": "N. Simrock parts (first edition)"
+      "ja": "N. Simrock 版のパート譜（E.F. Kalmus の再版）",
+      "en": "N. Simrock parts (E.F. Kalmus reprint)"
      },
      "source": {
       "type": "imslp",
@@ -45153,6 +45153,8 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: Berlin: N. Simrock , 1896. Plate 10586.",
+       "再版 New York: E.F. Kalmus, n.d.[1952]. Catalog A1079（IMSLP の reprinted 欄）",
+       "Kalmus の再版は元の版の写真版で、元の出版社・版番号・出版年が分かる。見た範囲に 1931 年以降の権利表示は無い",
        "IMSLP の著作権表示: Public Domain",
        "鉛筆の書き込み（ボウイング・目印）がある。音符は読める",
        "IMSLP ファイル番号: #376212, #376213, #376214, #376215, #376216",
@@ -45407,7 +45409,7 @@
    "genre": "suite",
    "era": "romantic",
    "publishedAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "updatedAt": "2026-12-13",
    "sources": [
     {
      "label": "IMSLP: 2 Elegiac Melodies, Op.34 (Grieg, Edvard)",
@@ -45418,8 +45420,8 @@
     {
      "id": "imslp-704685",
      "label": {
-      "ja": "C.F. Peters 版のパート譜",
-      "en": "C.F. Peters parts"
+      "ja": "C.F. Peters 版のパート譜（E.F. Kalmus の再版）",
+      "en": "C.F. Peters parts (E.F. Kalmus reprint)"
      },
      "source": {
       "type": "imslp",
@@ -45432,6 +45434,8 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C.F. Peters , n.d.[1881]. Plate 6498.",
+       "再版 New York: E.F. Kalmus, n.d.[1933–70]. Catalog A1041（IMSLP の reprinted 欄。題の英語の併記は Kalmus が足したもの）",
+       "Kalmus の再版は元の版の写真版で、元の出版社・版番号・出版年が分かる。見た範囲に 1931 年以降の権利表示は無い",
        "IMSLP の著作権表示: Public Domain",
        "IMSLP ファイル番号: #704685, #704686, #704687, #704688, #704689",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
@@ -45546,7 +45550,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "updatedAt": "2026-12-13",
    "sources": [
     {
      "label": "IMSLP: Elegy, TH 51 (Tchaikovsky, Pyotr)",
@@ -45557,8 +45561,8 @@
     {
      "id": "imslp-603180",
      "label": {
-      "ja": "P. Jurgenson 版のパート譜",
-      "en": "P. Jurgenson parts"
+      "ja": "P. Jurgenson 版のパート譜（E.F. Kalmus の再版）",
+      "en": "P. Jurgenson parts (E.F. Kalmus reprint)"
      },
      "source": {
       "type": "imslp",
@@ -45571,6 +45575,8 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: Moscow: P. Jurgenson , n.d.[1890]. Plate 14784.",
+       "再版 New York: E.F. Kalmus, n.d.[1933–70]. Catalog A7262（IMSLP の reprinted 欄）",
+       "Kalmus の再版は元の版の写真版で、元の出版社・版番号・出版年が分かる。見た範囲に 1931 年以降の権利表示は無い",
        "IMSLP の著作権表示: Public Domain",
        "IMSLP では全パートが 1 ファイル（10 ページ）のため、パートごとに分割して登録（元ファイルの SHA-256 は docs/score-acquisition/excluded-20261210.md）",
        "IMSLP ファイル番号: #603180",
@@ -45826,7 +45832,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "updatedAt": "2026-12-13",
    "sources": [
     {
      "label": "IMSLP: Introduction and Allegro, Op.47 (Elgar, Edward)",
@@ -45837,8 +45843,8 @@
     {
      "id": "imslp-27950",
      "label": {
-      "ja": "Novello 版のパート譜（初版）",
-      "en": "Novello parts (first edition)"
+      "ja": "Novello 版のパート譜（E.F. Kalmus の再版）",
+      "en": "Novello parts (E.F. Kalmus reprint)"
      },
      "source": {
       "type": "imslp",
@@ -45851,6 +45857,8 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: London: Novello and Co. , 1905.",
+       "再版 New York: Edwin F. Kalmus, n.d.(after 1961)（IMSLP の reprinted 欄。各ページの見出しは Kalmus が足したもの）",
+       "Kalmus の再版は元の版の写真版で、元の出版社・版番号・出版年が分かる。見た範囲に 1931 年以降の権利表示は無い",
        "IMSLP の著作権表示: Public Domain",
        "IMSLP ファイル番号: #47624, #47625, #47626, #47627, #27950, #47628",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
