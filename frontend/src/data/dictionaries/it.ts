@@ -47,6 +47,12 @@ export const it: Dictionary = {
     search: "Spartiti",
     about: "Chi siamo",
     contact: "Contatti",
+    groupMenu: (label) => `Apri il menu «${label}»`,
+    subnavLabel: (label) => `Pagine: ${label}`,
+    searchLabel: "Cerca spartiti",
+    searchPlaceholder: "Titolo o compositore",
+    searchOpen: "Apri la ricerca degli spartiti",
+    searchClose: "Chiudi la ricerca degli spartiti",
     groups: {
       open: { label: "STRAURA Open", lead: "Biblioteca di spartiti e ricerca insegnanti gratuite" },
       music: { label: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
@@ -66,6 +72,17 @@ export const it: Dictionary = {
       company: { label: "Siti web per aziende", desc: "Prenotazioni, pagamenti e altro, su preventivo" },
       webIndex: { label: "Web e IA: panoramica", desc: "Tutti i servizi a colpo d’occhio" },
       dx: { label: "Trasformazione digitale", desc: "Strumenti digitali per scuole e negozi" },
+    },
+  },
+  musicServices: {
+    title: "Servizi musicali",
+    lead: "I servizi musicali di STRAURA: lezioni di violino, diteggiature e arcate scritte sul tuo spartito, registrazione a distanza ed esibizioni dal vivo per concerti ed eventi. Ogni pagina spiega come fare una richiesta.",
+    more: (name) => `Vai a: ${name}`,
+    items: {
+      lessons: { heading: "Lezioni", body: "Lezioni di violino per bambini, studenti e lavoratori, a prescindere da età ed esperienza. I principianti adulti sono i benvenuti. Le lezioni si tengono a Ota-ku (Tokyo) o a domicilio." },
+      bowing: { heading: "Arcate e diteggiature", body: "Per chi è bloccato perché non riesce a decidere diteggiature o arcate. Le annotiamo in anticipo sulla tua parte, così puoi dedicarti allo studio." },
+      recording: { heading: "Registrazioni", body: "Per canzoni, film e video, musica di sottofondo, demo e brani per concorsi che richiedono un violino dal vivo. Un servizio di registrazione a distanza gestito interamente tramite scambio di file. Qualsiasi genere." },
+      performance: { heading: "Esibizioni", body: "Per concerti, eventi, cerimonie e feste con musica dal vivo. Indicaci data, budget e organico: valuteremo i dettagli e ti invieremo un preventivo. I preventivi sono gratuiti." },
     },
   },
   footer: {
