@@ -21,7 +21,8 @@
   - 途中で止まったら、どこで何が起きたかを日本語で出す。もう一度実行すると「続きから」開ける
     （進み具合は ~/Library/Caches/straura_opener_<名前>.txt に残す）
 - ポストの場所（2026-12-14）：デスクトップの ポスト → iCloud Drive の直下の ポスト の順に探し、無ければ日本語で場所を聞く。
-  デスクトップが iCloud 同期でも動くよう、自分が 1_やること/楽譜 にいるかは実体の場所（pwd -P）で比べる
+  道筋はシェル（$HOME）で文字として作り、path to・Finder の alias・POSIX file は使わない（iCloud 同期のデスクトップで -43 で止まったため）。
+  全部そろって送れたら、ポストの 1_やること/楽譜 にある自分と同じ名前のファイルを mv で .済み へ移す
 - 前の回が残っていれば知らせる（~/Library/Caches/straura_opener_<名前>.lock の時刻。6 時間以内なら確認を出す）
 - iCloud で中身がまだ落ちていない PDF（.IMSLP…pdf.icloud）は、zip の前に読み込みを頼んで最大 2 分待つ
 - 楽譜の自動受け入れ（Mac mini の定期タスク）が 4_楽譜_送る/ の zip を拾い、検品・登録・公開まで進める
@@ -34,6 +35,7 @@ list.json: [{"title": "シューマン／ピアノ五重奏曲 Op.44", "files": 
 from __future__ import annotations
 
 import argparse
+import re
 import json
 from pathlib import Path
 
@@ -50,7 +52,7 @@ TEMPLATE = r'''-- 楽譜まとめ開き（Safari）
 -- 形式: STRAURA_OPENER_V3（入口「00_ここを押す_楽譜まとめ開き」から動かせる形の印。消さない。V3 は path to と Finder の alias を使わない形）
 -- {works} 曲・{n} ファイル。1 ページ 1 窓で、左の画面に重ならないように並べます
 -- 使い方: このファイルをダブルクリック →「スクリプトエディタ」の ▶（実行）を押す
--- 初回だけ「スクリプトエディタが Safari / Finder / System Events を操作しようとしています」→「OK」
+-- 初回だけ「スクリプトエディタが Safari / System Events を操作しようとしています」→「OK」
 -- ダウンロードのリンクは向山さんが押します（IMSLP の規約）。押し終わったら、zip にしてポストへ送るまで自動で進みます
 
 use AppleScript version "2.4"
@@ -268,6 +270,9 @@ set stage to "後かたづけ（PDF をゴミ箱へ・このスクリプトを .
 set warn to ""
 try
 	do shell script "cd " & quoted form of dl & " && for f in" & pats & "; do [ -e \"$f\" ] && mv -n \"$f\" \"$HOME/.Trash/\"; done; true"
+	-- 移せずに残った PDF を数える（ゴミ箱に同じ名前があると mv -n は移さない）
+	set leftPdf to (do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | wc -l | tr -d ' '") as integer
+	if leftPdf > 0 then set warn to warn & return & "・" & leftPdf & " ファイルをゴミ箱へ移せませんでした（ダウンロードに残っています）。zip は送れているので、手で消して大丈夫です。"
 on error errMsg
 	set warn to warn & return & "・ダウンロードフォルダの PDF をゴミ箱へ移せませんでした（" & errMsg & "）。zip は送れているので、PDF は手で消して大丈夫です。"
 end try
@@ -434,9 +439,10 @@ def build(works: list, base: str, batch: int) -> str:
         base=esc(base),
     )
     # 2026-12-14: Mac で動かす前提の確かめ。iCloud 同期のデスクトップで -43 になった path to と alias を使っていないこと
-    for bad in ("(path to ", " as alias"):
-        if bad in text:
-            raise SystemExit(f"雛形に使ってはいけない書き方があります: {bad!r}")
+    code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("--"))
+    for bad in (r"\bpath to\b", r"\bas alias\b", r"\bPOSIX file\b", r'application "Finder"'):
+        if re.search(bad, code):
+            raise SystemExit(f"雛形に使ってはいけない書き方があります: {bad}")
     return text
 
 

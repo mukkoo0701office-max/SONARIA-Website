@@ -10,7 +10,7 @@ use scripting additions
 
 property scriptTitle : "楽譜まとめ開き（入口）"
 property launcherPrefix : "00_"
-property v2Mark : "STRAURA_OPENER_V3"
+property v3Mark : "STRAURA_OPENER_V3"
 
 -- 2026-12-14 改：path to …（me・home・desktop）と Finder の alias を使わない（iCloud 同期のデスクトップで -43 で止まったため）。
 -- 道筋はシェル（$HOME）で文字として作り、移動は mv。段階ごとに stage を書き換え、止まったら日本語で段階を出す
@@ -40,7 +40,7 @@ repeat
 		if cloudLeft then
 			display dialog "楽譜のスクリプトが、まだ iCloud から Mac に落ちてきていません。" & return & "少し待ってから、もう一度ここを押してください。" buttons {"OK"} default button "OK" with title scriptTitle
 		else if (count of skipped) = 0 then
-			display dialog "今やる楽譜はありません。" & return & "新しい楽譜のスクリプトが届いたら、またここを押してください。" buttons {"OK"} default button "OK" with title scriptTitle
+			display dialog "今やる楽譜はありません。" & return & "新しい楽譜のスクリプトが届いたら、またここを押してください。" & my oldNote(todoDir) buttons {"OK"} default button "OK" with title scriptTitle
 		else
 			display dialog "ほかに今やる楽譜はありません。" buttons {"OK"} default button "OK" with title scriptTitle
 		end if
@@ -57,21 +57,6 @@ repeat
 		display dialog "止まりました：「" & stem & "」の中身が、まだ iCloud から Mac に落ちてきません。" & return & "少し待ってから、もう一度ここを押してください。" buttons {"OK"} default button "OK" with title scriptTitle
 		return
 	end try
-
-	-- 古い形（入口から動かせない形）のときは、そのスクリプトを開いて ▶ を押してもらう
-	set isV2 to false
-	try
-		do shell script "grep -q " & quoted form of v2Mark & " " & quoted form of scriptPath
-		set isV2 to true
-	end try
-	if not isV2 then
-		tell current application to activate
-		set b to button returned of (display dialog "「" & stem & "」は古い形のスクリプトなので、この入口からは動かせません。" & return & "スクリプトエディタで開くので、開いた窓の ▶（実行）を押してください。" buttons {"やめる", "開く"} default button "開く" with title scriptTitle)
-		if b is "開く" then
-			do shell script "open -a 'Script Editor' " & quoted form of scriptPath
-		end if
-		return
-	end if
 
 	tell current application to activate
 	set b to button returned of (display dialog "いちばん古い楽譜のスクリプトを動かします。" & return & return & "「" & stem & "」" buttons {"やめる", "動かす"} default button "動かす" with title scriptTitle)
@@ -166,8 +151,20 @@ on waitCloud(todoDir)
 	end try
 end waitCloud
 
+-- 古い形（印 STRAURA_OPENER_V3 の無い形。Mac で -43 で止まる）のスクリプトは動かさない。残っていれば一言添える
+on oldNote(todoDir)
+	try
+		set k to (do shell script "cd " & quoted form of todoDir & " && ls -1 | grep '\\.applescript$' | grep -v '^00_' | while IFS= read -r f; do grep -q " & quoted form of v3Mark & " \"$f\" || echo x; done | wc -l | tr -d ' '") as integer
+		if k > 0 then
+			set noteText to return & return & "（古い形のスクリプトが " & k & " 本ありますが、使いません。新しい版が届いています）"
+			return noteText
+		end if
+	end try
+	return ""
+end oldNote
+
 -- まだ済んでいない楽譜のスクリプトのうち、名前の順（＝古い順）でいちばん先の1本の場所を返す。無ければ ""
--- 入口自身（00_ で始まる名前）・隠しファイル・.done のあるもの・今回すでに済まなかったものは飛ばす
+-- 入口自身（00_ で始まる名前）・隠しファイル・.done のあるもの・今回すでに済まなかったもの・古い形（V3 の印が無いもの）は飛ばす
 on nextScript(todoDir, doneDir, skipped)
 	set names to paragraphs of (do shell script "cd " & quoted form of todoDir & " && ls -1 | grep '\\.applescript$' | LC_ALL=C sort; true")
 	repeat with nm in names
@@ -179,7 +176,13 @@ on nextScript(todoDir, doneDir, skipped)
 				do shell script "test -e " & quoted form of (doneDir & st & ".done")
 				set isDone to true
 			end try
-			if not isDone then return todoDir & nm
+			if not isDone then
+				-- 古い形は飛ばす
+				try
+					do shell script "grep -q " & quoted form of v3Mark & " " & quoted form of (todoDir & nm)
+					return todoDir & nm
+				end try
+			end if
 		end if
 	end repeat
 	return ""
