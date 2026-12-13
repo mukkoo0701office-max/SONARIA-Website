@@ -228,6 +228,8 @@ jobs:
           supabase functions deploy teacher-check --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           # 作品ページの演奏動画（毎日の選び直し。.github/workflows/work-videos-refresh.yml が呼ぶ）
           supabase functions deploy work-videos-refresh --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # ホームページ制作の事前の質問フォーム（docs/web-business/12-questionnaire.md）
+          supabase functions deploy web-questions --project-ref "$PROJECT_REF" --no-verify-jwt $Y
 
       - name: Smoke test (no data written)
         run: |
