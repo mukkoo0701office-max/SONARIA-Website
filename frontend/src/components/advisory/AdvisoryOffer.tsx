@@ -9,12 +9,14 @@
 import { useEffect, useState } from "react";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { advisoryApplyPath } from "@/data/advisory";
-import { advisoryOfferCopy } from "@/data/webAdvisory";
+import { advisoryLpCopy, advisoryOfferCopy } from "@/data/webAdvisory";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { fetchOffer, type Offer } from "@/lib/advisory";
 
-export default function AdvisoryOffer({ locale, minTerm, notes }: { locale: Locale; minTerm: (months: number) => string; notes: readonly string[] }) {
+// 文言（関数を含む）は props で受け取らず、ここで言語から読む（サーバーからクライアントの部品へ関数は渡せない）
+export default function AdvisoryOffer({ locale }: { locale: Locale }) {
   const t = advisoryOfferCopy(locale);
+  const { minTerm, notes } = advisoryLpCopy(locale).pricing;
   const [offer, setOffer] = useState<Offer | null | "loading">("loading");
 
   useEffect(() => {

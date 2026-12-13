@@ -137,7 +137,7 @@ export default async function Page({ params }: Props) {
         <SectionHeading id="wa-pricing">{t.pricing.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.pricing.lead}</p>
         <div className="mt-5">
-          <AdvisoryOffer locale={locale} minTerm={t.pricing.minTerm} notes={t.pricing.notes} />
+          <AdvisoryOffer locale={locale} />
         </div>
         <p className="mt-4 text-[13px] leading-relaxed text-muted">{t.pricing.refund}</p>
       </section>
