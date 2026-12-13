@@ -8,10 +8,12 @@
 
 書き出し: frontend/public/data/municipalities.json
   {"source": {...}, "prefs": {"13": [lat, lng], ...},
-   "items": [["13113", "渋谷区", "シブヤク", 35.66, 139.70], ...]}
+   "items": [["13113", "渋谷区", "シブヤク", 35.66, 139.70, ""], ["14118", "横浜市都筑区", "…", 35.5, 139.5, "14100"], ...]}
+  - 6 つ目は政令指定都市の区の親（市全体のコード）。区でなければ ""
   - 政令指定都市は、市全体（例 14100 横浜市）と区（例 14101 横浜市鶴見区）の両方を入れる
   - 座標は小数 3 桁（約 100 m。検索の並べ替えには十分）
-  - 都道府県の位置は、その都道府県の市区町村の位置の平均（地域コードを持たない講師の位置に使う）
+  - 都道府県の位置は、都道府県庁のある市区町村の位置（地域コードを持たない講師の位置に使う。
+    市区町村の位置の平均だと、東京都は伊豆諸島・小笠原に、北海道は北方領土に引っぱられて海の上になるため）
 
 使い方（GitHub Actions の「市区町村データを作る」から動かす。手元では）:
   python3 tools/places/build_municipalities.py --n03 N03-20240101_GML.zip --kana 000925835.xlsx
@@ -151,6 +153,18 @@ def read_kana(path: Path):
     return kana
 
 
+# 都道府県庁のある市区町村（全国地方公共団体コードの 5 桁。東京都は都庁のある新宿区）
+CAPITALS = {
+    "01": "01100", "02": "02201", "03": "03201", "04": "04100", "05": "05201", "06": "06201", "07": "07201",
+    "08": "08201", "09": "09201", "10": "10201", "11": "11100", "12": "12100", "13": "13104", "14": "14100",
+    "15": "15100", "16": "16201", "17": "17201", "18": "18201", "19": "19201", "20": "20201", "21": "21201",
+    "22": "22100", "23": "23100", "24": "24201", "25": "25201", "26": "26100", "27": "27100", "28": "28100",
+    "29": "29201", "30": "30201", "31": "31201", "32": "32201", "33": "33100", "34": "34100", "35": "35203",
+    "36": "36201", "37": "37201", "38": "38201", "39": "39201", "40": "40130", "41": "41201", "42": "42201",
+    "43": "43100", "44": "44201", "45": "45201", "46": "46201", "47": "47201",
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n03", required=True, type=Path, help="国土数値情報 N03（全国）の zip")
@@ -163,28 +177,41 @@ def main():
     pos = build_positions(a.n03)
     kana = read_kana(a.kana) if a.kana else {}
 
-    items = []
-    # 政令指定都市の市全体（区の位置の平均。区は 5 桁コードの下 3 桁が市のコード＋1〜）
+    # 政令指定都市の市全体（区の位置の平均）。区は N03 の「市区町村名＋区名」で市ごとにまとめる
     city_parts = defaultdict(list)
     for code, (pref, name, city, lat, lng) in pos.items():
-        items.append([code, name, kana.get(code, ""), round(lat, 3), round(lng, 3)])
         if city:
-            city_parts[(code[:2], city)].append((lat, lng))
-    # 市全体のコードは、いちばん小さい区のコードの一の位を 0 にしたもの（例 横浜市鶴見区 14101 → 横浜市 14100、相模原市緑区 14151 → 相模原市 14150）
+            city_parts[(code[:2], city)].append(code)
+    # 市全体のコードは、いちばん小さい区のコードの一の位を 0 にしたもの（例 横浜市鶴見区 14101 → 横浜市 14100、相模原市緑区 14151 → 相模原市 14150）。
+    # 区の親は、この市ごとのまとまりで決める（コードの形からは決めない。例 横浜市都筑区 14118 の親は 14100）
+    parent = {}
     city_codes = {}
-    for (pc, city), pts in city_parts.items():
-        ward_codes = sorted(c for c, v in pos.items() if c[:2] == pc and v[2] == city)
-        guess = ward_codes[0][:4] + "0" if ward_codes else None
-        if guess and guess not in pos:
-            city_codes[guess] = (city, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
-    for code, (city, lat, lng) in city_codes.items():
-        items.append([code, city, kana.get(code, ""), round(lat, 3), round(lng, 3)])
-    items.sort(key=lambda r: r[0])
+    for (pc, city), wards in city_parts.items():
+        wards.sort()
+        cc = wards[0][:4] + "0"
+        if cc in pos:
+            sys.exit(f"市全体のコード {cc}（{city}）が区のコードと重なります")
+        lat = sum(pos[w][3] for w in wards) / len(wards)
+        lng = sum(pos[w][4] for w in wards) / len(wards)
+        city_codes[cc] = (city, lat, lng)
+        for w in wards:
+            parent[w] = cc
 
-    prefs = defaultdict(list)
+    items = []
     for code, (pref, name, city, lat, lng) in pos.items():
-        prefs[code[:2]].append((lat, lng))
-    pref_pos = {pc: [round(sum(p[0] for p in v) / len(v), 3), round(sum(p[1] for p in v) / len(v), 3)] for pc, v in sorted(prefs.items())}
+        items.append([code, name, kana.get(code, ""), round(lat, 3), round(lng, 3), parent.get(code, "")])
+    for code, (city, lat, lng) in city_codes.items():
+        items.append([code, city, kana.get(code, ""), round(lat, 3), round(lng, 3), ""])
+    items.sort(key=lambda r: r[0])
+    by_code = {r[0]: r for r in items}
+
+    # 都道府県の位置は、都道府県庁のある市区町村の位置
+    pref_pos = {}
+    for pc, cap in sorted(CAPITALS.items()):
+        row = by_code.get(cap)
+        if not row:
+            sys.exit(f"都道府県庁のある市区町村 {cap} がデータにありません")
+        pref_pos[pc] = [row[3], row[4]]
 
     if len(pref_pos) != 47:
         sys.exit(f"都道府県が 47 そろっていません（{len(pref_pos)}）")
