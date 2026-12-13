@@ -1089,6 +1089,7 @@ export const fr: Dictionary = {
   },
   library: {
     breadcrumb: "Fil d’Ariane",
+    backToSearch: "Retour à la recherche de partitions",
     home: "Accueil",
     scores: "Trouver des partitions",
     composers: "Compositeurs",

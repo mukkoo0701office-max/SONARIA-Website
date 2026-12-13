@@ -1120,6 +1120,7 @@ export const ja: Dictionary = {
   },
   library: {
     breadcrumb: "パンくずリスト",
+    backToSearch: "楽譜検索に戻る",
     home: "ホーム",
     scores: "楽譜を探す",
     composers: "作曲家",

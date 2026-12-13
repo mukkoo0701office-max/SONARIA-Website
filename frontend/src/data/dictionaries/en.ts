@@ -1092,6 +1092,7 @@ export const en: Dictionary = {
   },
   library: {
     breadcrumb: "Breadcrumb",
+    backToSearch: "Back to score search",
     home: "Home",
     scores: "Find Scores",
     composers: "Composers",

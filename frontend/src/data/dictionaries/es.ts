@@ -1089,6 +1089,7 @@ export const es: Dictionary = {
   },
   library: {
     breadcrumb: "Ruta de navegación",
+    backToSearch: "Volver a la búsqueda de partituras",
     home: "Inicio",
     scores: "Buscar partituras",
     composers: "Compositores",

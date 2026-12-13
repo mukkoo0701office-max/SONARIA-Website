@@ -1089,6 +1089,7 @@ export const de: Dictionary = {
   },
   library: {
     breadcrumb: "Brotkrumennavigation",
+    backToSearch: "Zurück zur Notensuche",
     home: "Start",
     scores: "Noten finden",
     composers: "Komponisten",

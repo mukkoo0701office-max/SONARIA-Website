@@ -626,6 +626,7 @@ export type Dictionary = {
   };
   library: {
     breadcrumb: string;
+    backToSearch: string; // 作品ページの上の「楽譜検索に戻る」（2026-12-13）
     home: string;
     scores: string;
     composers: string;

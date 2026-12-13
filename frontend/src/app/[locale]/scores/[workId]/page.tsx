@@ -171,6 +171,11 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <Container className="pb-12">
+      {/* 2026-12-13 運営者の指示: 作品ページの上から、いつでも楽譜検索の画面へ戻れるようにする（パンくずだけでは小さく分かりにくい） */}
+      <Link href={localizedPath(locale, pagePaths.scores)} className="tactile mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle">
+        <span aria-hidden="true">←</span>
+        {t.backToSearch}
+      </Link>
       <Breadcrumbs
         label={t.breadcrumb}
         items={[
