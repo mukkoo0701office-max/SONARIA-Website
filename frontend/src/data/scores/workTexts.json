@@ -6594,6 +6594,225 @@
         "es": "Sonata para piano n.º 14 en do sostenido menor «Claro de luna»",
         "it": "Sonata per pianoforte n. 14 in do diesis minore «Al chiaro di luna»"
       }
+    },
+    "mendelssohn-string-symphony-1": {
+      "original": "Sinfonie für Streicher Nr. 1 C-Dur MWV N 1",
+      "aliases": [
+        "弦楽のための交響曲第1番",
+        "Sinfonia I",
+        "Mendelssohn String Symphony No. 1"
+      ],
+      "summary": {
+        "ja": "1821年に作曲された、弦楽合奏のための3楽章の交響曲です。メンデルスゾーンが残した弦楽のための交響曲の最初の1曲で、楽譜は1959年にライプツィヒで初めて出版されました。",
+        "en": "A three-movement symphony for string orchestra, composed in 1821. It is the first of Mendelssohn’s symphonies for strings, and the score was first published in Leipzig in 1959.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, 1821 komponiert. Sie ist die erste von Mendelssohns Sinfonien für Streicher; die Partitur erschien erstmals 1959 in Leipzig.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en 1821. C’est la première des symphonies pour cordes de Mendelssohn ; la partition ne fut publiée qu’en 1959, à Leipzig.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en 1821. Es la primera de las sinfonías para cuerdas de Mendelssohn; la partitura se publicó por primera vez en Leipzig en 1959.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel 1821. È la prima delle sinfonie per archi di Mendelssohn; la partitura fu pubblicata per la prima volta a Lipsia nel 1959."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 1 C-Dur",
+        "fr": "Symphonie pour cordes n° 1 en do majeur",
+        "es": "Sinfonía para cuerdas n.º 1 en do mayor",
+        "it": "Sinfonia per archi n. 1 in do maggiore"
+      }
+    },
+    "mendelssohn-string-symphony-2": {
+      "original": "Sinfonie für Streicher Nr. 2 D-Dur MWV N 2",
+      "aliases": [
+        "弦楽のための交響曲第2番",
+        "Sinfonia II",
+        "Mendelssohn String Symphony No. 2"
+      ],
+      "summary": {
+        "ja": "1821年に作曲された、弦楽合奏のための3楽章の交響曲です。中間の楽章はロ短調のアンダンテで、楽譜は1959年にライプツィヒで初めて出版されました。",
+        "en": "A three-movement symphony for string orchestra, composed in 1821. The middle movement is an Andante in B minor, and the score was first published in Leipzig in 1959.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, 1821 komponiert. Der Mittelsatz ist ein Andante in h-Moll; die Partitur erschien erstmals 1959 in Leipzig.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en 1821. Le mouvement central est un Andante en si mineur ; la partition ne fut publiée qu’en 1959, à Leipzig.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en 1821. El movimiento central es un Andante en si menor; la partitura se publicó por primera vez en Leipzig en 1959.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel 1821. Il movimento centrale è un Andante in si minore; la partitura fu pubblicata per la prima volta a Lipsia nel 1959."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 2 D-Dur",
+        "fr": "Symphonie pour cordes n° 2 en ré majeur",
+        "es": "Sinfonía para cuerdas n.º 2 en re mayor",
+        "it": "Sinfonia per archi n. 2 in re maggiore"
+      }
+    },
+    "mendelssohn-string-symphony-3": {
+      "original": "Sinfonie für Streicher Nr. 3 e-Moll MWV N 3",
+      "aliases": [
+        "弦楽のための交響曲第3番",
+        "Sinfonia III",
+        "Mendelssohn String Symphony No. 3"
+      ],
+      "summary": {
+        "ja": "1821年に作曲された、弦楽合奏のための3楽章の交響曲です。ホ短調の両端の楽章が、ト長調のアンダンテをはさむ形になっています。",
+        "en": "A three-movement symphony for string orchestra, composed in 1821. Two outer movements in E minor frame an Andante in G major.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, 1821 komponiert. Zwei Ecksätze in e-Moll umrahmen ein Andante in G-Dur.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en 1821. Deux mouvements extrêmes en mi mineur encadrent un Andante en sol majeur.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en 1821. Dos movimientos extremos en mi menor enmarcan un Andante en sol mayor.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel 1821. Due movimenti estremi in mi minore incorniciano un Andante in sol maggiore."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 3 e-Moll",
+        "fr": "Symphonie pour cordes n° 3 en mi mineur",
+        "es": "Sinfonía para cuerdas n.º 3 en mi menor",
+        "it": "Sinfonia per archi n. 3 in mi minore"
+      }
+    },
+    "mendelssohn-string-symphony-4": {
+      "original": "Sinfonie für Streicher Nr. 4 c-Moll MWV N 4",
+      "aliases": [
+        "弦楽のための交響曲第4番",
+        "Sinfonia IV",
+        "Mendelssohn String Symphony No. 4"
+      ],
+      "summary": {
+        "ja": "1821年9月に作曲された、弦楽合奏のための3楽章の交響曲です。第1楽章はゆっくりとした序奏（グラーヴェ）からアレグロへ進みます。",
+        "en": "A three-movement symphony for string orchestra, composed in September 1821. The first movement opens with a slow introduction (Grave) before the Allegro.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, im September 1821 komponiert. Der erste Satz beginnt mit einer langsamen Einleitung (Grave), auf die das Allegro folgt.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en septembre 1821. Le premier mouvement s’ouvre sur une introduction lente (Grave) avant l’Allegro.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en septiembre de 1821. El primer movimiento se abre con una introducción lenta (Grave) antes del Allegro.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel settembre 1821. Il primo movimento si apre con un’introduzione lenta (Grave) prima dell’Allegro."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 4 c-Moll",
+        "fr": "Symphonie pour cordes n° 4 en do mineur",
+        "es": "Sinfonía para cuerdas n.º 4 en do menor",
+        "it": "Sinfonia per archi n. 4 in do minore"
+      }
+    },
+    "mendelssohn-string-symphony-5": {
+      "original": "Sinfonie für Streicher Nr. 5 B-Dur MWV N 5",
+      "aliases": [
+        "弦楽のための交響曲第5番",
+        "Sinfonia V",
+        "Mendelssohn String Symphony No. 5"
+      ],
+      "summary": {
+        "ja": "1821年9月に作曲された、弦楽合奏のための3楽章の交響曲です。変ホ長調のアンダンテをはさみ、終楽章は速いプレストで締めくくられます。",
+        "en": "A three-movement symphony for string orchestra, composed in September 1821. An Andante in E-flat major stands at its centre, and it ends with a fast Presto.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, im September 1821 komponiert. In der Mitte steht ein Andante in Es-Dur, den Abschluss bildet ein schnelles Presto.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en septembre 1821. Un Andante en mi bémol majeur occupe le centre, et l’œuvre se termine par un Presto rapide.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en septiembre de 1821. En el centro hay un Andante en mi bemol mayor, y termina con un rápido Presto.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel settembre 1821. Al centro si trova un Andante in mi bemolle maggiore, e si chiude con un rapido Presto."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 5 B-Dur",
+        "fr": "Symphonie pour cordes n° 5 en si bémol majeur",
+        "es": "Sinfonía para cuerdas n.º 5 en si bemol mayor",
+        "it": "Sinfonia per archi n. 5 in si bemolle maggiore"
+      }
+    },
+    "mendelssohn-string-symphony-6": {
+      "original": "Sinfonie für Streicher Nr. 6 Es-Dur MWV N 6",
+      "aliases": [
+        "弦楽のための交響曲第6番",
+        "Sinfonia VI",
+        "Mendelssohn String Symphony No. 6"
+      ],
+      "summary": {
+        "ja": "1821年に作曲された、弦楽合奏のための3楽章の交響曲です。第2楽章はメヌエットで、2つのトリオをもっています。",
+        "en": "A three-movement symphony for string orchestra, composed in 1821. The second movement is a Minuet with two trios.",
+        "de": "Eine dreisätzige Sinfonie für Streichorchester, 1821 komponiert. Der zweite Satz ist ein Menuett mit zwei Trios.",
+        "fr": "Symphonie en trois mouvements pour orchestre à cordes, composée en 1821. Le deuxième mouvement est un menuet avec deux trios.",
+        "es": "Sinfonía en tres movimientos para orquesta de cuerda, compuesta en 1821. El segundo movimiento es un minueto con dos tríos.",
+        "it": "Sinfonia in tre movimenti per orchestra d’archi, composta nel 1821. Il secondo movimento è un minuetto con due trii."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 6 Es-Dur",
+        "fr": "Symphonie pour cordes n° 6 en mi bémol majeur",
+        "es": "Sinfonía para cuerdas n.º 6 en mi bemol mayor",
+        "it": "Sinfonia per archi n. 6 in mi bemolle maggiore"
+      }
+    },
+    "mendelssohn-string-symphony-7": {
+      "original": "Sinfonie für Streicher Nr. 7 d-Moll MWV N 7",
+      "aliases": [
+        "弦楽のための交響曲第7番",
+        "Sinfonia VII",
+        "Mendelssohn String Symphony No. 7"
+      ],
+      "summary": {
+        "ja": "1821〜22年に作曲された、弦楽合奏のための4楽章の交響曲です。ニ短調で始まり、メヌエットを経て、終楽章はニ長調で終わります。",
+        "en": "A four-movement symphony for string orchestra, composed in 1821–22. It begins in D minor, passes through a Minuet, and ends in D major.",
+        "de": "Eine viersätzige Sinfonie für Streichorchester, 1821–22 komponiert. Sie beginnt in d-Moll, führt über ein Menuett und endet in D-Dur.",
+        "fr": "Symphonie en quatre mouvements pour orchestre à cordes, composée en 1821–1822. Elle commence en ré mineur, passe par un menuet et se termine en ré majeur.",
+        "es": "Sinfonía en cuatro movimientos para orquesta de cuerda, compuesta en 1821–1822. Comienza en re menor, pasa por un minueto y termina en re mayor.",
+        "it": "Sinfonia in quattro movimenti per orchestra d’archi, composta nel 1821–22. Comincia in re minore, passa per un minuetto e si conclude in re maggiore."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 7 d-Moll",
+        "fr": "Symphonie pour cordes n° 7 en ré mineur",
+        "es": "Sinfonía para cuerdas n.º 7 en re menor",
+        "it": "Sinfonia per archi n. 7 in re minore"
+      }
+    },
+    "mendelssohn-string-symphony-10": {
+      "original": "Sinfonie für Streicher Nr. 10 h-Moll MWV N 10",
+      "aliases": [
+        "弦楽のための交響曲第10番",
+        "Sinfonia X",
+        "Mendelssohn String Symphony No. 10"
+      ],
+      "summary": {
+        "ja": "1823年5月に作曲された、弦楽合奏のための単一楽章の交響曲です。ヴィオラが2つのパートに分かれ、ゆっくりした序奏（アダージョ）からアレグロへ進みます。",
+        "en": "A single-movement symphony for string orchestra, composed in May 1823. The violas are divided into two parts, and a slow Adagio introduction leads into the Allegro.",
+        "de": "Eine einsätzige Sinfonie für Streichorchester, im Mai 1823 komponiert. Die Bratschen sind in zwei Stimmen geteilt, und eine langsame Adagio-Einleitung führt ins Allegro.",
+        "fr": "Symphonie en un seul mouvement pour orchestre à cordes, composée en mai 1823. Les altos sont divisés en deux parties, et une introduction lente (Adagio) mène à l’Allegro.",
+        "es": "Sinfonía en un solo movimiento para orquesta de cuerda, compuesta en mayo de 1823. Las violas se dividen en dos partes, y una introducción lenta (Adagio) conduce al Allegro.",
+        "it": "Sinfonia in un solo movimento per orchestra d’archi, composta nel maggio 1823. Le viole sono divise in due parti, e un’introduzione lenta (Adagio) conduce all’Allegro."
+      },
+      "titles": {
+        "de": "Streichersinfonie Nr. 10 h-Moll",
+        "fr": "Symphonie pour cordes n° 10 en si mineur",
+        "es": "Sinfonía para cuerdas n.º 10 en si menor",
+        "it": "Sinfonia per archi n. 10 in si minore"
+      }
+    },
+    "handel-concerti-grossi-op6": {
+      "original": "Twelve Grand Concertos, Op. 6, HWV 319–330",
+      "aliases": [
+        "合奏協奏曲集 作品6",
+        "Concerti Grossi Op. 6",
+        "HWV 319-330"
+      ],
+      "summary": {
+        "ja": "1739〜40年に作曲され、1740年に出版された12曲の合奏協奏曲集です。独奏の弦楽器群と弦楽合奏、通奏低音のために書かれ、作品番号はHWV 319〜330です。",
+        "en": "A set of twelve concerti grossi, composed in 1739–40 and published in 1740. They are written for solo strings, string orchestra and continuo, and are catalogued as HWV 319–330.",
+        "de": "Eine Sammlung von zwölf Concerti grossi, 1739–40 komponiert und 1740 veröffentlicht. Sie sind für Solostreicher, Streichorchester und Basso continuo geschrieben und tragen die Nummern HWV 319–330.",
+        "fr": "Recueil de douze concerti grossi, composés en 1739–1740 et publiés en 1740. Ils sont écrits pour cordes solistes, orchestre à cordes et continuo, et portent les numéros HWV 319–330.",
+        "es": "Colección de doce concerti grossi, compuestos en 1739–1740 y publicados en 1740. Están escritos para cuerdas solistas, orquesta de cuerda y continuo, y llevan los números HWV 319–330.",
+        "it": "Raccolta di dodici concerti grossi, composti nel 1739–40 e pubblicati nel 1740. Sono scritti per archi solisti, orchestra d’archi e continuo, e sono catalogati come HWV 319–330."
+      },
+      "titles": {
+        "de": "12 Concerti grossi op. 6",
+        "fr": "12 Concerti grossi op. 6",
+        "es": "12 concerti grossi op. 6",
+        "it": "12 Concerti grossi op. 6"
+      }
+    },
+    "elgar-introduction-and-allegro": {
+      "original": "Introduction and Allegro for Strings, Op. 47",
+      "aliases": [
+        "序奏とアレグロ",
+        "Introduction and Allegro"
+      ],
+      "summary": {
+        "ja": "1905年に作曲された、弦楽四重奏と弦楽合奏のための作品で、イェール大学のS. S. サンフォード教授に献呈されました。同じ年の3月8日に、ロンドンのクイーンズ・ホールで作曲者自身の指揮、ロンドン交響楽団によって初演されました。",
+        "en": "A work for string quartet and string orchestra, composed in 1905 and dedicated to Professor S. S. Sanford of Yale University. It was first performed on 8 March 1905 at the Queen’s Hall in London by the London Symphony Orchestra under the composer.",
+        "de": "Ein Werk für Streichquartett und Streichorchester, 1905 komponiert und Professor S. S. Sanford von der Yale University gewidmet. Die Uraufführung fand am 8. März 1905 in der Londoner Queen’s Hall mit dem London Symphony Orchestra unter der Leitung des Komponisten statt.",
+        "fr": "Œuvre pour quatuor à cordes et orchestre à cordes, composée en 1905 et dédiée au professeur S. S. Sanford de l’université Yale. Elle fut créée le 8 mars 1905 au Queen’s Hall de Londres par le London Symphony Orchestra sous la direction du compositeur.",
+        "es": "Obra para cuarteto de cuerda y orquesta de cuerda, compuesta en 1905 y dedicada al profesor S. S. Sanford de la Universidad de Yale. Se estrenó el 8 de marzo de 1905 en el Queen’s Hall de Londres, con la Orquesta Sinfónica de Londres dirigida por el compositor.",
+        "it": "Opera per quartetto d’archi e orchestra d’archi, composta nel 1905 e dedicata al professor S. S. Sanford della Yale University. Fu eseguita per la prima volta l’8 marzo 1905 alla Queen’s Hall di Londra dalla London Symphony Orchestra diretta dall’autore."
+      },
+      "titles": {
+        "de": "Introduction and Allegro für Streicher op. 47",
+        "fr": "Introduction et Allegro pour cordes op. 47",
+        "es": "Introducción y Allegro para cuerdas op. 47",
+        "it": "Introduzione e Allegro per archi op. 47"
+      }
     }
   }
 }
