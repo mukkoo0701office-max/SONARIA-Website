@@ -6375,6 +6375,225 @@
         "es": "Quinteto con dos violonchelos terminado en 1828, unos dos meses antes de la muerte de Schubert. No se interpretó en vida del compositor; se estrenó en 1850 y se publicó en 1853.",
         "it": "Quintetto con due violoncelli completato nel 1828, circa due mesi prima della morte di Schubert. Non fu eseguito mentre era in vita; la prima esecuzione avvenne nel 1850 e la pubblicazione nel 1853."
       }
+    },
+    "beethoven-piano-sonata-8": {
+      "original": "Klaviersonate Nr. 8 c-Moll op. 13 „Pathétique“",
+      "aliases": [
+        "悲愴",
+        "Pathétique",
+        "Pathetique"
+      ],
+      "summary": {
+        "ja": "1798年に作曲され、翌1799年にウィーンで出版された3楽章のピアノ・ソナタです。リヒノフスキー侯爵に献呈され、「悲愴（パテティック）」の名で呼ばれます。",
+        "en": "A three-movement piano sonata composed in 1798 and published in Vienna the following year. It is dedicated to Prince Karl Lichnowsky and is known as the “Pathétique”.",
+        "de": "Eine dreisätzige Klaviersonate, komponiert 1798 und im folgenden Jahr in Wien veröffentlicht. Sie ist Fürst Karl Lichnowsky gewidmet und trägt den Beinamen „Pathétique“.",
+        "fr": "Sonate pour piano en trois mouvements composée en 1798 et publiée à Vienne l’année suivante. Dédiée au prince Karl Lichnowsky, elle est connue sous le nom de « Pathétique ».",
+        "es": "Sonata para piano en tres movimientos compuesta en 1798 y publicada en Viena al año siguiente. Está dedicada al príncipe Karl Lichnowsky y se conoce como «Patética».",
+        "it": "Sonata per pianoforte in tre movimenti composta nel 1798 e pubblicata a Vienna l’anno seguente. È dedicata al principe Karl Lichnowsky ed è nota come «Patetica»."
+      },
+      "titles": {
+        "de": "Klaviersonate Nr. 8 c-Moll „Pathétique“",
+        "fr": "Sonate pour piano n° 8 en ut mineur « Pathétique »",
+        "es": "Sonata para piano n.º 8 en do menor «Patética»",
+        "it": "Sonata per pianoforte n. 8 in do minore «Patetica»"
+      }
+    },
+    "mozart-piano-sonata-k545": {
+      "original": "Klaviersonate C-Dur KV 545",
+      "aliases": [
+        "ソナタ・ファチレ",
+        "Sonata facile",
+        "Sonata semplice"
+      ],
+      "summary": {
+        "ja": "1788年に作曲され、モーツァルト自身の作品目録に6月26日付けで記された3楽章のピアノ・ソナタです。「ソナタ・ファチレ（やさしいソナタ）」の別名でも呼ばれ、出版は作曲者の死後の1805年でした。",
+        "en": "A three-movement piano sonata from 1788, entered in Mozart’s own catalogue of his works on 26 June. It is also called “Sonata facile” (easy sonata), and it was not published until 1805, after the composer’s death.",
+        "de": "Eine dreisätzige Klaviersonate aus dem Jahr 1788, die Mozart am 26. Juni in sein eigenes Werkverzeichnis eintrug. Sie wird auch „Sonata facile“ (leichte Sonate) genannt und erschien erst 1805, nach dem Tod des Komponisten.",
+        "fr": "Sonate pour piano en trois mouvements de 1788, inscrite par Mozart dans son propre catalogue le 26 juin. On l’appelle aussi « Sonata facile » (sonate facile) ; elle ne fut publiée qu’en 1805, après la mort du compositeur.",
+        "es": "Sonata para piano en tres movimientos de 1788, que Mozart anotó en su propio catálogo de obras el 26 de junio. También se la llama «Sonata facile» (sonata fácil) y no se publicó hasta 1805, después de la muerte del compositor.",
+        "it": "Sonata per pianoforte in tre movimenti del 1788, annotata da Mozart nel proprio catalogo delle opere il 26 giugno. È chiamata anche «Sonata facile» e fu pubblicata solo nel 1805, dopo la morte del compositore."
+      },
+      "titles": {
+        "de": "Klaviersonate C-Dur",
+        "fr": "Sonate pour piano en ut majeur",
+        "es": "Sonata para piano en do mayor",
+        "it": "Sonata per pianoforte in do maggiore"
+      }
+    },
+    "brahms-cello-sonata-2": {
+      "original": "Sonate für Pianoforte und Violoncell F-Dur op. 99",
+      "aliases": [
+        "ブラームス チェロ・ソナタ第2番",
+        "Brahms Cello Sonata No. 2"
+      ],
+      "summary": {
+        "ja": "1886年の夏、スイスのトゥーンで作曲された4楽章のチェロ・ソナタで、チェロ奏者ロベルト・ハウスマンに献呈されました。同じ年の11月24日にウィーンで、ハウスマンのチェロとブラームス自身のピアノによって初演されました。",
+        "en": "A four-movement cello sonata composed in the summer of 1886 in Thun, Switzerland, and dedicated to the cellist Robert Hausmann. Hausmann gave the first performance in Vienna on 24 November 1886, with Brahms himself at the piano.",
+        "de": "Eine viersätzige Cellosonate, komponiert im Sommer 1886 in Thun (Schweiz) und dem Cellisten Robert Hausmann gewidmet. Hausmann spielte die Uraufführung am 24. November 1886 in Wien, mit Brahms selbst am Klavier.",
+        "fr": "Sonate pour violoncelle en quatre mouvements composée à l’été 1886 à Thoune (Suisse) et dédiée au violoncelliste Robert Hausmann. Celui-ci en donna la création à Vienne le 24 novembre 1886, avec Brahms lui-même au piano.",
+        "es": "Sonata para violonchelo en cuatro movimientos compuesta en el verano de 1886 en Thun (Suiza) y dedicada al violonchelista Robert Hausmann. Hausmann la estrenó en Viena el 24 de noviembre de 1886, con el propio Brahms al piano.",
+        "it": "Sonata per violoncello in quattro movimenti composta nell’estate del 1886 a Thun (Svizzera) e dedicata al violoncellista Robert Hausmann. Hausmann ne diede la prima esecuzione a Vienna il 24 novembre 1886, con lo stesso Brahms al pianoforte."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 2 F-Dur",
+        "fr": "Sonate pour violoncelle n° 2 en fa majeur",
+        "es": "Sonata para violonchelo n.º 2 en fa mayor",
+        "it": "Sonata per violoncello n. 2 in fa maggiore"
+      }
+    },
+    "chopin-preludes-op28": {
+      "original": "24 Préludes op. 28",
+      "aliases": [
+        "前奏曲集",
+        "雨だれ",
+        "Préludes",
+        "Raindrop"
+      ],
+      "summary": {
+        "ja": "1838〜39年に作曲された、ピアノのための24曲の前奏曲集で、長調と短調の24の調をすべて使っています。フランス版はカミーユ・プレイエル、ドイツ版はヨーゼフ・クリストフ・ケスラーに献呈されました。第15番は「雨だれ」の名で知られます。",
+        "en": "A set of 24 preludes for piano, composed in 1838–39, one in each of the 24 major and minor keys. The French edition is dedicated to Camille Pleyel and the German edition to Joseph Christoph Kessler. No. 15 is known as the “Raindrop” prelude.",
+        "de": "Eine Sammlung von 24 Präludien für Klavier, komponiert 1838–39, je eines in jeder der 24 Dur- und Molltonarten. Die französische Ausgabe ist Camille Pleyel gewidmet, die deutsche Joseph Christoph Kessler. Nr. 15 ist als „Regentropfen-Prélude“ bekannt.",
+        "fr": "Recueil de 24 préludes pour piano composés en 1838–1839, un dans chacune des 24 tonalités majeures et mineures. L’édition française est dédiée à Camille Pleyel et l’édition allemande à Joseph Christoph Kessler. Le n° 15 est connu sous le nom de « Goutte d’eau ».",
+        "es": "Colección de 24 preludios para piano compuestos en 1838–1839, uno en cada una de las 24 tonalidades mayores y menores. La edición francesa está dedicada a Camille Pleyel y la alemana a Joseph Christoph Kessler. El n.º 15 se conoce como «Gota de agua».",
+        "it": "Raccolta di 24 preludi per pianoforte composti nel 1838–1839, uno in ciascuna delle 24 tonalità maggiori e minori. L’edizione francese è dedicata a Camille Pleyel e quella tedesca a Joseph Christoph Kessler. Il n. 15 è noto come «Goccia d’acqua»."
+      },
+      "titles": {
+        "de": "24 Präludien",
+        "fr": "24 Préludes",
+        "es": "24 preludios",
+        "it": "24 preludi"
+      }
+    },
+    "schumann-kinderszenen-op15": {
+      "original": "Kinderszenen op. 15",
+      "aliases": [
+        "トロイメライ",
+        "Kinderszenen",
+        "Scenes from Childhood",
+        "Träumerei"
+      ],
+      "summary": {
+        "ja": "1838年に作曲された、ピアノのための13曲の小品集で、1839年にライプツィヒのブライトコプフ・ウント・ヘルテル社から出版されました。第7曲は「トロイメライ（夢）」です。",
+        "en": "A set of 13 short pieces for piano, composed in 1838 and published by Breitkopf & Härtel in Leipzig in 1839. The seventh piece is “Träumerei” (Dreaming).",
+        "de": "Eine Sammlung von 13 kurzen Klavierstücken, komponiert 1838 und 1839 bei Breitkopf & Härtel in Leipzig erschienen. Das siebte Stück ist die „Träumerei“.",
+        "fr": "Recueil de 13 courtes pièces pour piano, composé en 1838 et publié en 1839 à Leipzig chez Breitkopf & Härtel. La septième pièce est « Träumerei » (Rêverie).",
+        "es": "Colección de 13 piezas breves para piano, compuesta en 1838 y publicada en 1839 en Leipzig por Breitkopf & Härtel. La séptima pieza es «Träumerei» (Ensueño).",
+        "it": "Raccolta di 13 brevi pezzi per pianoforte, composta nel 1838 e pubblicata nel 1839 a Lipsia da Breitkopf & Härtel. Il settimo pezzo è «Träumerei» (Sogno)."
+      },
+      "titles": {
+        "fr": "Scènes d’enfants",
+        "es": "Escenas de niños",
+        "it": "Scene infantili"
+      }
+    },
+    "schubert-impromptus-op90": {
+      "original": "Vier Impromptus op. 90 D 899",
+      "aliases": [
+        "シューベルト 即興曲 D.899",
+        "Schubert Impromptus D. 899"
+      ],
+      "summary": {
+        "ja": "1827年に作曲された、ピアノのための4曲の即興曲集です。第1・2曲は1827年に出版されましたが、第3・4曲が出版されたのは作曲者の死後の1857年でした。",
+        "en": "A set of four impromptus for piano, composed in 1827. Nos. 1 and 2 were published in 1827, but Nos. 3 and 4 did not appear until 1857, long after the composer’s death.",
+        "de": "Eine Sammlung von vier Impromptus für Klavier, komponiert 1827. Nr. 1 und 2 erschienen 1827, Nr. 3 und 4 dagegen erst 1857, lange nach dem Tod des Komponisten.",
+        "fr": "Recueil de quatre impromptus pour piano composés en 1827. Les n° 1 et 2 furent publiés en 1827, mais les n° 3 et 4 ne parurent qu’en 1857, bien après la mort du compositeur.",
+        "es": "Colección de cuatro impromptus para piano compuestos en 1827. Los n.º 1 y 2 se publicaron en 1827, pero los n.º 3 y 4 no aparecieron hasta 1857, mucho después de la muerte del compositor.",
+        "it": "Raccolta di quattro improvvisi per pianoforte composti nel 1827. I n. 1 e 2 furono pubblicati nel 1827, mentre i n. 3 e 4 uscirono solo nel 1857, molto dopo la morte del compositore."
+      },
+      "titles": {
+        "de": "Vier Impromptus",
+        "fr": "Quatre impromptus",
+        "es": "Cuatro impromptus",
+        "it": "Quattro improvvisi"
+      }
+    },
+    "schubert-impromptus-op142": {
+      "original": "Vier Impromptus op. 142 D 935",
+      "aliases": [
+        "シューベルト 即興曲 D.935",
+        "Schubert Impromptus D. 935"
+      ],
+      "summary": {
+        "ja": "1827年に作曲された、ピアノのための4曲の即興曲集です。第3曲は変ロ長調の主題と5つの変奏で、4曲がまとめて出版されたのは作曲者の死後の1839年でした。",
+        "en": "A set of four impromptus for piano, composed in 1827. The third is a theme in B-flat major with five variations, and the set was not published until 1839, after the composer’s death.",
+        "de": "Eine Sammlung von vier Impromptus für Klavier, komponiert 1827. Das dritte ist ein Thema in B-Dur mit fünf Variationen; die Sammlung erschien erst 1839, nach dem Tod des Komponisten.",
+        "fr": "Recueil de quatre impromptus pour piano composés en 1827. Le troisième est un thème en si bémol majeur suivi de cinq variations ; le recueil ne fut publié qu’en 1839, après la mort du compositeur.",
+        "es": "Colección de cuatro impromptus para piano compuestos en 1827. El tercero es un tema en si bemol mayor con cinco variaciones, y la colección no se publicó hasta 1839, después de la muerte del compositor.",
+        "it": "Raccolta di quattro improvvisi per pianoforte composti nel 1827. Il terzo è un tema in si bemolle maggiore con cinque variazioni; la raccolta fu pubblicata solo nel 1839, dopo la morte del compositore."
+      },
+      "titles": {
+        "de": "Vier Impromptus",
+        "fr": "Quatre impromptus",
+        "es": "Cuatro impromptus",
+        "it": "Quattro improvvisi"
+      }
+    },
+    "mozart-piano-sonata-k331": {
+      "original": "Klaviersonate A-Dur KV 331",
+      "aliases": [
+        "トルコ行進曲",
+        "Alla Turca",
+        "Turkish March",
+        "Rondo alla turca"
+      ],
+      "summary": {
+        "ja": "1783年ごろに作曲されたとされる、3楽章のピアノ・ソナタです。第1楽章は主題と変奏、第2楽章はメヌエットで、終楽章「アッラ・トゥルカ（トルコ風に）」から「トルコ行進曲付き」の名で呼ばれます。",
+        "en": "A three-movement piano sonata thought to date from around 1783. The first movement is a theme with variations and the second a minuet; the sonata takes its nickname from the finale, “Alla Turca” (in the Turkish style).",
+        "de": "Eine dreisätzige Klaviersonate, vermutlich um 1783 entstanden. Der erste Satz ist ein Thema mit Variationen, der zweite ein Menuett; ihren Beinamen verdankt die Sonate dem Finale „Alla Turca“.",
+        "fr": "Sonate pour piano en trois mouvements, composée vraisemblablement vers 1783. Le premier mouvement est un thème varié et le deuxième un menuet ; la sonate doit son surnom au finale « Alla Turca ».",
+        "es": "Sonata para piano en tres movimientos, compuesta probablemente hacia 1783. El primer movimiento es un tema con variaciones y el segundo un minueto; la sonata debe su sobrenombre al final «Alla Turca».",
+        "it": "Sonata per pianoforte in tre movimenti, composta probabilmente intorno al 1783. Il primo movimento è un tema con variazioni e il secondo un minuetto; la sonata deve il suo soprannome al finale «Alla Turca»."
+      },
+      "titles": {
+        "de": "Klaviersonate A-Dur",
+        "fr": "Sonate pour piano en la majeur",
+        "es": "Sonata para piano en la mayor",
+        "it": "Sonata per pianoforte in la maggiore"
+      }
+    },
+    "beethoven-piano-sonata-23": {
+      "original": "Klaviersonate Nr. 23 f-Moll op. 57 „Appassionata“",
+      "aliases": [
+        "熱情",
+        "Appassionata"
+      ],
+      "summary": {
+        "ja": "1804〜06年に作曲され、1807年に出版された3楽章のピアノ・ソナタで、フランツ・フォン・ブルンスヴィク伯爵に献呈されました。「熱情（アパッショナータ）」の名は、自筆譜には書かれていません。",
+        "en": "A three-movement piano sonata composed in 1804–06, published in 1807 and dedicated to Count Franz von Brunsvik. The nickname “Appassionata” does not appear in Beethoven’s manuscript.",
+        "de": "Eine dreisätzige Klaviersonate, komponiert 1804–06, 1807 veröffentlicht und Graf Franz von Brunsvik gewidmet. Der Beiname „Appassionata“ steht nicht in Beethovens Autograph.",
+        "fr": "Sonate pour piano en trois mouvements composée en 1804–1806, publiée en 1807 et dédiée au comte Franz von Brunsvik. Le surnom « Appassionata » ne figure pas sur le manuscrit de Beethoven.",
+        "es": "Sonata para piano en tres movimientos compuesta en 1804–1806, publicada en 1807 y dedicada al conde Franz von Brunsvik. El sobrenombre «Appassionata» no aparece en el manuscrito de Beethoven.",
+        "it": "Sonata per pianoforte in tre movimenti composta nel 1804–1806, pubblicata nel 1807 e dedicata al conte Franz von Brunsvik. Il soprannome «Appassionata» non compare nel manoscritto di Beethoven."
+      },
+      "titles": {
+        "de": "Klaviersonate Nr. 23 f-Moll „Appassionata“",
+        "fr": "Sonate pour piano n° 23 en fa mineur « Appassionata »",
+        "es": "Sonata para piano n.º 23 en fa menor «Appassionata»",
+        "it": "Sonata per pianoforte n. 23 in fa minore «Appassionata»"
+      }
+    },
+    "beethoven-piano-sonata-14": {
+      "original": "Klaviersonate Nr. 14 cis-Moll op. 27 Nr. 2 „Sonata quasi una fantasia“",
+      "aliases": [
+        "月光",
+        "Moonlight Sonata",
+        "Mondscheinsonate",
+        "Sonata quasi una fantasia"
+      ],
+      "summary": {
+        "ja": "1802年に出版された3楽章のピアノ・ソナタで、ジュリエッタ・グイチャルディ伯爵令嬢に献呈されました。楽譜には「幻想曲風ソナタ（ソナタ・クアジ・ウナ・ファンタジア）」と記され、「月光」の名で広く知られます。",
+        "en": "A three-movement piano sonata published in 1802 and dedicated to Countess Giulietta Guicciardi. Its title reads “Sonata quasi una fantasia”, and it is widely known as the “Moonlight” Sonata.",
+        "de": "Eine dreisätzige Klaviersonate, 1802 veröffentlicht und Gräfin Giulietta Guicciardi gewidmet. Sie trägt den Titel „Sonata quasi una fantasia“ und ist als „Mondscheinsonate“ weithin bekannt.",
+        "fr": "Sonate pour piano en trois mouvements publiée en 1802 et dédiée à la comtesse Giulietta Guicciardi. Elle porte le titre « Sonata quasi una fantasia » et est largement connue sous le nom de « Clair de lune ».",
+        "es": "Sonata para piano en tres movimientos publicada en 1802 y dedicada a la condesa Giulietta Guicciardi. Lleva el título «Sonata quasi una fantasia» y es ampliamente conocida como «Claro de luna».",
+        "it": "Sonata per pianoforte in tre movimenti pubblicata nel 1802 e dedicata alla contessa Giulietta Guicciardi. Reca il titolo «Sonata quasi una fantasia» ed è ampiamente nota come «Al chiaro di luna»."
+      },
+      "titles": {
+        "de": "Klaviersonate Nr. 14 cis-Moll „Mondscheinsonate“",
+        "fr": "Sonate pour piano n° 14 en ut dièse mineur « Clair de lune »",
+        "es": "Sonata para piano n.º 14 en do sostenido menor «Claro de luna»",
+        "it": "Sonata per pianoforte n. 14 in do diesis minore «Al chiaro di luna»"
+      }
     }
   }
 }
