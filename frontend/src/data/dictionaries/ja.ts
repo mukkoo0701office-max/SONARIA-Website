@@ -890,6 +890,25 @@ export const ja: Dictionary = {
     result: { sentTitle: "お見積もりの依頼を受け付けました", sentBody: "内容を確認のうえ、ご入力のメールアドレスへお返事します。" },
     errors: { schedule: "日程の状況を選んでください", dates: "日付を1つ以上入力してください", budget: "予算範囲を選んでください", ensemble: "編成を選んでください" },
   },
+  // 地域の共通の部品（都道府県 → 市区町村。claude-hub #232 段階2）
+  areaPicker: {
+    prefecture: "都道府県",
+    prefectureSelect: "選んでください",
+    municipality: "市区町村",
+    optional: "（任意）",
+    municipalityPlaceholder: "例：世田谷区・さいたま・つるみ",
+    municipalityHint: "文字を入れると候補が出ます。候補から選んでください。",
+    loading: "読み込み中…",
+    unavailable: "市区町村の一覧を読み込めませんでした。都道府県だけで探せます。",
+    tiers: {
+      same_municipality: "同じ市区町村の先生",
+      same_prefecture: "同じ都道府県の先生",
+      near: "近くの地域の先生",
+      other: "そのほかの地域の先生",
+    },
+    sortNote: "地域を選ぶと、近い順に並べます。ほかの地域の先生も、その下に出ます。",
+    credit: "市区町村の位置：「国土数値情報（行政区域データ）」（国土交通省）を加工して作成",
+  },
   teacherRegister: {
     cta: {
       heading: "講師として掲載しませんか",

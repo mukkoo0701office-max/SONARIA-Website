@@ -10,10 +10,12 @@ type Props = {
   locale: Locale;
   t: Dictionary["teachers"];
   profileHref: string;
+  /** 市区町村の名前（日本語のページだけ。データは日本語の名前しか持たないため） */
+  municipalityName?: string | null;
 };
 
 // 講師の検索結果カード。公開項目だけを表示し、料金・評価・順位は出さない（仕様 §5）
-export default function TeacherCard({ teacher, locale, t, profileHref }: Props) {
+export default function TeacherCard({ teacher, locale, t, profileHref, municipalityName }: Props) {
   const pref = findPrefecture(teacher.prefectureCode);
 
   return (
@@ -40,6 +42,7 @@ export default function TeacherCard({ teacher, locale, t, profileHref }: Props) 
           </div>
           <p className="mt-0.5 text-xs text-muted">
             {pref ? tr(pref, locale) : ""}
+            {municipalityName ? ` ${municipalityName}` : ""}
             {teacher.station ? ` · ${t.nearestStation(tr(teacher.station, locale))}` : ""}
           </p>
           {teacher.travel && <p className="mt-0.5 text-xs text-muted">{t.travel(teacher.travel.minutes)}</p>}

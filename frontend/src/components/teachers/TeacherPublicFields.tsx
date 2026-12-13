@@ -5,6 +5,8 @@ import TeacherPhotoField, { type PhotoValue } from "@/components/teachers/Teache
 import type { Dictionary } from "@/data/dictionaries/types";
 import { musicSchools } from "@/data/musicSchools";
 import { prefectures } from "@/data/prefectures";
+import AreaPicker from "@/components/places/AreaPicker";
+import type { PlacesData } from "@/lib/places/areas";
 import { audiences, instrumentCategories, instrumentCategoryOf, lessonFormats, type Instrument } from "@/data/teachers";
 import { tr, type Locale } from "@/lib/i18n";
 import { ageGroups, genders, travels, type PublicErrorKey, type TeacherPublicFieldsState } from "@/lib/teachers/form";
@@ -74,21 +76,24 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
         columns="grid-cols-2 sm:grid-cols-4 lg:grid-cols-5"
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="min-w-0">
-          <label htmlFor="tr-pref" className="text-[14px] font-bold">
-            {t.prefecture} <Req t={f.required} />
-          </label>
-          <select id="tr-pref" value={s.prefecture} onChange={(e) => set.setPrefecture(e.target.value)} aria-invalid={!!err("prefecture")} aria-describedby={err("prefecture") ? "err-tr-pref" : undefined} className={`${inputClass} mt-2`}>
-            <option value="">{t.prefectureSelect}</option>
-            {prefectures.map((p) => (
-              <option key={p.code} value={p.code}>
-                {tr(p, locale)}
-              </option>
-            ))}
-          </select>
-          <FieldError id="err-tr-pref" text={err("prefecture")} />
-        </div>
+      {/* 地域は講師検索と同じ部品（都道府県 → 市区町村の予測入力。claude-hub #232 段階2）。市区町村は任意 */}
+      <AreaPicker
+        locale={locale}
+        idPrefix="tr-area"
+        value={{ pref: s.prefecture, muni: s.municipality }}
+        onChange={(v) => {
+          set.setPrefecture(v.pref);
+          set.setMunicipality(v.muni);
+        }}
+        allLabel={t.prefectureSelect}
+        requiredMark={<Req t={f.required} />}
+        optionalMark={<Opt t={f.optional} />}
+        prefError={err("prefecture")}
+        labelClassName="text-[14px] font-bold"
+        fieldClassName={`${inputClass} mt-2`}
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <TextField id="tr-station" label={t.station} value={s.station} onChange={set.setStation} labels={labels} placeholder={t.stationPlaceholder} maxLength={60} />
         <div className="min-w-0">
           <label htmlFor="tr-travel" className="text-[14px] font-bold">
@@ -213,7 +218,7 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
 }
 
 /** 確認画面の行（公開プロフィール） */
-export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, locale: Locale, photoLabel: string): [string, string][] {
+export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, locale: Locale, photoLabel: string, places: PlacesData | null = null): [string, string][] {
   const t = dict.teacherRegister;
   const tt = dict.teachers;
   const s = fields.state;
@@ -224,6 +229,7 @@ export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, l
     [t.photo, photoLabel],
     [t.instruments, join(s.instruments.map((i) => tt.instruments[i]))],
     [t.prefecture, tr(prefectures.find((p) => p.code === s.prefecture), locale)],
+    [dict.areaPicker.municipality, (s.municipality && places?.byCode.get(s.municipality)?.name) || "—"],
     [t.station, s.station.trim() || "—"],
     [t.travel, t.travelOptions[s.travel]],
     [t.formats, join(s.formats.map((v) => tt.formats[v]))],
