@@ -8,6 +8,7 @@ import { businessCopy, businessProducts, isPurchasable } from "../src/data/busin
 
 const demoDir = new URL("../public/demo/shift/", import.meta.url);
 const html = readFileSync(new URL("index.html", demoDir), "utf8");
+const ga = readFileSync(new URL("straura-ga.js", demoDir), "utf8");
 
 test("体験版の写しがあり、本体（css・js）がそろっている", () => {
   for (const f of ["css/app.css", "js/engine.js", "js/i18n.js", "js/store.js", "js/app.js"]) assert.ok(existsSync(new URL(f, demoDir)), f);
@@ -17,10 +18,13 @@ test("体験版の写しがあり、本体（css・js）がそろっている", 
 
 test("体験版は検索に載せず、STRAURA の GA4 を本番のドメインでだけ読み込む", () => {
   assert.match(html, /<meta name="robots" content="noindex">/);
-  assert.ok(html.includes(`'${analyticsConfig.ga4MeasurementId}'`), "GA4 の測定 ID が data/analytics.ts と違う");
-  assert.ok(html.includes("googletagmanager.com/gtag/js"));
-  assert.ok(html.includes("gtag('consent', 'default'"), "同意モードが無い");
-  assert.ok(html.includes("straura\\.jp"), "本番のドメインの条件が無い");
+  // 測定 ID は HTML に書かない（CI が確認用のビルドの HTML に測定 ID が無いことを確かめるため）。straura-ga.js に置き、HTML から読み込む
+  assert.ok(!html.includes(analyticsConfig.ga4MeasurementId), "HTML に測定 ID がある");
+  assert.ok(html.includes('<script src="straura-ga.js"></script>'));
+  assert.ok(ga.includes(`'${analyticsConfig.ga4MeasurementId}'`), "GA4 の測定 ID が data/analytics.ts と違う");
+  assert.ok(ga.includes("googletagmanager.com/gtag/js"));
+  assert.ok(ga.includes("gtag('consent', 'default'"), "同意モードが無い");
+  assert.ok(ga.includes("straura\\.jp"), "本番のドメインの条件が無い");
 });
 
 test("体験版の一番下に、業務DX のページへ戻るリンクと相談のリンクがある", () => {

@@ -6,26 +6,8 @@
   <meta name="robots" content="noindex">
   <title>STRAURA シフト管理（体験版）</title>
   <link rel="stylesheet" href="css/app.css">
-  <!-- STRAURA: ここから tools/scheduler-demo/sync.sh が差し込む（写し元 sonaria-scheduler a05a8fb（main）。直接編集しない） -->
-  <script>
-    // GA4（サイト本体の components/analytics/GoogleAnalytics.tsx と同じ同意モード）。
-    // サイト本体は本番ビルドだけで計測するので、ここも本番のドメイン（straura.jp）でだけ読み込む。確認用ドメイン・手元のファイルでは計測しない
-    (function () {
-      if (!/^(www\.)?straura\.jp$/.test(location.hostname)) return;
-      var id = 'G-HJT4YXBKPR';
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500, region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"] });
-      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-      gtag('js', new Date());
-      gtag('config', id);
-    })();
-  </script>
+  <!-- STRAURA: ここから tools/scheduler-demo/sync.sh が差し込む（写し元 sonaria-scheduler a05a8fb。直接編集しない） -->
+  <script src="straura-ga.js"></script>
   <style>
     /* 業務DX のページへ戻るリンク。色・角丸は体験版の css/app.css の変数と .btn を使う */
     .straura-back { max-width: 1100px; margin: 0 auto; padding: 16px 16px 48px; border-top: 1px solid var(--line); }

@@ -61,26 +61,28 @@ BODY_BLOCK="$TMP/body.html"
   if ! grep -q '<meta name="robots" content="noindex' "$DEST/index.html"; then
     echo '  <meta name="robots" content="noindex">'
   fi
+  # GA4 は別ファイル straura-ga.js に置く（CI の「確認用のビルドの HTML に測定 ID が無いこと」の検査に合わせる。読み込むのは本番のドメインだけ）
+  cat > "$DEST/straura-ga.js" <<EOF
+// GA4（サイト本体の components/analytics/GoogleAnalytics.tsx と同じ同意モード）。
+// サイト本体は本番ビルドだけで計測するので、ここも本番のドメイン（straura.jp）でだけ読み込む。確認用ドメイン・手元のファイルでは計測しない
+(function () {
+  if (!/^(www\\.)?straura\\.jp\$/.test(location.hostname)) return;
+  var id = '$GA_ID';
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500, region: $REGIONS });
+  gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+  gtag('js', new Date());
+  gtag('config', id);
+})();
+EOF
+  echo '  <script src="straura-ga.js"></script>'
   cat <<EOF
-  <script>
-    // GA4（サイト本体の components/analytics/GoogleAnalytics.tsx と同じ同意モード）。
-    // サイト本体は本番ビルドだけで計測するので、ここも本番のドメイン（straura.jp）でだけ読み込む。確認用ドメイン・手元のファイルでは計測しない
-    (function () {
-      if (!/^(www\\.)?straura\\.jp\$/.test(location.hostname)) return;
-      var id = '$GA_ID';
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500, region: $REGIONS });
-      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-      gtag('js', new Date());
-      gtag('config', id);
-    })();
-  </script>
   <style>
     /* 業務DX のページへ戻るリンク。色・角丸は体験版の css/app.css の変数と .btn を使う */
     .straura-back { max-width: 1100px; margin: 0 auto; padding: 16px 16px 48px; border-top: 1px solid var(--line); }
