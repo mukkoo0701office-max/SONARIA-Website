@@ -6393,7 +6393,7 @@
       },
       "titles": {
         "de": "Klaviersonate Nr. 8 c-Moll „Pathétique“",
-        "fr": "Sonate pour piano n° 8 en ut mineur « Pathétique »",
+        "fr": "Sonate pour piano n° 8 en do mineur « Pathétique »",
         "es": "Sonata para piano n.º 8 en do menor «Patética»",
         "it": "Sonata per pianoforte n. 8 in do minore «Patetica»"
       }
@@ -6415,7 +6415,7 @@
       },
       "titles": {
         "de": "Klaviersonate C-Dur",
-        "fr": "Sonate pour piano en ut majeur",
+        "fr": "Sonate pour piano en do majeur",
         "es": "Sonata para piano en do mayor",
         "it": "Sonata per pianoforte in do maggiore"
       }
@@ -6545,10 +6545,10 @@
         "it": "Sonata per pianoforte in tre movimenti, composta probabilmente intorno al 1783. Il primo movimento è un tema con variazioni e il secondo un minuetto; la sonata deve il suo soprannome al finale «Alla Turca»."
       },
       "titles": {
-        "de": "Klaviersonate A-Dur",
-        "fr": "Sonate pour piano en la majeur",
-        "es": "Sonata para piano en la mayor",
-        "it": "Sonata per pianoforte in la maggiore"
+        "de": "Klaviersonate A-Dur „Alla Turca“",
+        "fr": "Sonate pour piano en la majeur « Alla Turca »",
+        "es": "Sonata para piano en la mayor «Alla Turca»",
+        "it": "Sonata per pianoforte in la maggiore «Alla Turca»"
       }
     },
     "beethoven-piano-sonata-23": {
@@ -6590,7 +6590,7 @@
       },
       "titles": {
         "de": "Klaviersonate Nr. 14 cis-Moll „Mondscheinsonate“",
-        "fr": "Sonate pour piano n° 14 en ut dièse mineur « Clair de lune »",
+        "fr": "Sonate pour piano n° 14 en do dièse mineur « Clair de lune »",
         "es": "Sonata para piano n.º 14 en do sostenido menor «Claro de luna»",
         "it": "Sonata per pianoforte n. 14 in do diesis minore «Al chiaro di luna»"
       }
