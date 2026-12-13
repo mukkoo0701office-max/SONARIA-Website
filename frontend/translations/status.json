@@ -9307,6 +9307,286 @@
       "source": "workText:schubert-string-quintet",
       "sourceHash": "7cd59191de6b8709",
       "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "de",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "4854d0a823a777d6",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "fr",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "4854d0a823a777d6",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "es",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "4854d0a823a777d6",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-piano-quintet",
+      "locale": "it",
+      "source": "workText:schumann-piano-quintet",
+      "sourceHash": "4854d0a823a777d6",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "de",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "f42b3294c69f3ca7",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "fr",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "f42b3294c69f3ca7",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "es",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "f42b3294c69f3ca7",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-piano-quintet-trout",
+      "locale": "it",
+      "source": "workText:schubert-piano-quintet-trout",
+      "sourceHash": "f42b3294c69f3ca7",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "de",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "5a0c79e4dab3347c",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "fr",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "5a0c79e4dab3347c",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "es",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "5a0c79e4dab3347c",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-piano-quintet-2",
+      "locale": "it",
+      "source": "workText:dvorak-piano-quintet-2",
+      "sourceHash": "5a0c79e4dab3347c",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "de",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "79537b559fde946b",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "fr",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "79537b559fde946b",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "es",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "79537b559fde946b",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-piano-quintet",
+      "locale": "it",
+      "source": "workText:franck-piano-quintet",
+      "sourceHash": "79537b559fde946b",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "de",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "497755c0ed08955a",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "fr",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "497755c0ed08955a",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "es",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "497755c0ed08955a",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-piano-quintet-2",
+      "locale": "it",
+      "source": "workText:faure-piano-quintet-2",
+      "sourceHash": "497755c0ed08955a",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "de",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "3b67477bd156c735",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "fr",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "3b67477bd156c735",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "es",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "3b67477bd156c735",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-piano-quintet",
+      "locale": "it",
+      "source": "workText:elgar-piano-quintet",
+      "sourceHash": "3b67477bd156c735",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "de",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "e6aee9be1ff79f42",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "fr",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "e6aee9be1ff79f42",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "es",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "e6aee9be1ff79f42",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-piano-quintet",
+      "locale": "it",
+      "source": "workText:saint-saens-piano-quintet",
+      "sourceHash": "e6aee9be1ff79f42",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "de",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "b7638d30c2af92ae",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "fr",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "b7638d30c2af92ae",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "es",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "b7638d30c2af92ae",
+      "status": "published"
+    },
+    {
+      "id": "work:franck-violin-sonata",
+      "locale": "it",
+      "source": "workText:franck-violin-sonata",
+      "sourceHash": "b7638d30c2af92ae",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "de",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "f978dee0da6f71cf",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "fr",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "f978dee0da6f71cf",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "es",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "f978dee0da6f71cf",
+      "status": "published"
+    },
+    {
+      "id": "work:holst-st-pauls-suite",
+      "locale": "it",
+      "source": "workText:holst-st-pauls-suite",
+      "sourceHash": "f978dee0da6f71cf",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "de",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "67cd13d8f2b6bf09",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "fr",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "67cd13d8f2b6bf09",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "es",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "67cd13d8f2b6bf09",
+      "status": "published"
+    },
+    {
+      "id": "work:rieding-violin-concerto-op35",
+      "locale": "it",
+      "source": "workText:rieding-violin-concerto-op35",
+      "sourceHash": "67cd13d8f2b6bf09",
+      "status": "published"
     }
   ]
 }
