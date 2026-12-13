@@ -27,7 +27,7 @@ export const supportApplyCopy = {
       "ほかの会社で作ったホームページの更新",
     ],
     excludesHeading: "含まれないこと",
-    who: "STRAURA のホームページ制作でお作りした方が対象です。",
+    who: "STRAURA のホームページ制作でホームページをお作りしたお客さまが対象です。",
   },
   price: {
     heading: "料金（税込）",
