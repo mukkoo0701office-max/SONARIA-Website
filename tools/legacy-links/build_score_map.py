@@ -7,7 +7,8 @@
 
 対応の取り方（docs/legacy-site/MIGRATION_WIDGET.md の「曲ごとの案内」）：
   1. 旧サイトの記事の一覧は、ウィジェットの AUTO_PLACE.paths（楽譜の記事164件＋倉庫ページ9件）
-  2. 候補は、catalog.json の版の oldSiteUrl（移行のときに記録した元の記事）がその記事と同じ作品
+  2. 候補は、catalog.json の版の oldSiteUrl（移行のときに記録した元の記事）がその記事と同じ作品。
+     サイトに作品ページがある作品（権利の状態が approved か pending の版にファイルがある）だけ
   3. 記事の題名（URL の最後の部分）と照らし合わせる
        - 作曲家：題名に、その作品の作曲家の名前（composers.json の short・aliases）が入っていること
        - 番号：題名の作品番号（op・K・D・BWV・RV）と「第N番」が、作品の番号・題名と食い違わないこと
@@ -30,6 +31,13 @@ CATALOG = ROOT / "frontend/src/data/scores/catalog.json"
 COMPOSERS = ROOT / "frontend/src/data/scores/composers.json"
 BEGIN = "  // <legacy-score-map> この区切りの中は tools/legacy-links/build_score_map.py が書く。手で直さない"
 END = "  // </legacy-score-map>"
+# サイトに作品ページができる条件（frontend/src/data/scores/catalog.ts の visibleStatuses と同じ。決定 0004）
+VISIBLE_STATUSES = {"approved", "pending"}
+
+
+def is_public(w: dict) -> bool:
+    """権利の状態が approved か pending で、ファイルが1つ以上ある版を持つ作品だけが、サイトに作品ページを持つ。"""
+    return any(e.get("rights", {}).get("status") in VISIBLE_STATUSES and e.get("assets") for e in w.get("editions", []))
 
 
 def norm(s: str) -> str:
@@ -122,6 +130,8 @@ def build() -> dict:
     composers = {c["id"]: c for c in json.loads(COMPOSERS.read_text(encoding="utf-8"))}
     by_old = {}
     for w in works:
+        if not is_public(w):
+            continue  # 作品ページが無い（非公開の）作品へは案内しない
         for e in w["editions"]:
             if e.get("oldSiteUrl"):
                 by_old.setdefault(old_path(e["oldSiteUrl"]), {})[w["id"]] = w
@@ -178,15 +188,20 @@ def embed(js: str, data: dict) -> str:
     raise SystemExit("ウィジェットに対応表の区切り（<legacy-score-map>）が無い")
 
 
+def missing_targets(data: dict, works: list) -> list:
+    """行き先のうち、サイトに作品ページが無いもの（カタログに無い・非公開）。"""
+    public = {w["id"] for w in works if is_public(w)}
+    return [e["work"] for e in data["entries"].values() if e["work"] and e["work"] not in public]
+
+
 def check() -> None:
     data = json.loads(MAP_JSON.read_text(encoding="utf-8"))
     js = WIDGET.read_text(encoding="utf-8")
     if embed(js, data) != js:
         raise SystemExit("ウィジェットに埋め込んだ対応表が legacy-score-map.json とそろっていない。build_score_map.py を実行する")
-    ids = {w["id"] for w in json.loads(CATALOG.read_text(encoding="utf-8"))["works"]}
-    gone = [e["work"] for e in data["entries"].values() if e["work"] and e["work"] not in ids]
+    gone = missing_targets(data, json.loads(CATALOG.read_text(encoding="utf-8"))["works"])
     if gone:
-        raise SystemExit("対応表の行き先の作品がカタログに無い（案内がリンク切れになる）: " + ", ".join(gone) + "。build_score_map.py を実行する")
+        raise SystemExit("対応表の行き先の作品が、カタログに無いか非公開（案内がリンク切れになる）: " + ", ".join(gone) + "。build_score_map.py を実行する")
     missing = set(auto_paths(js)) - set(data["entries"])
     if missing:
         raise SystemExit("AUTO_PLACE にあって対応表に無い記事がある。build_score_map.py を実行する")

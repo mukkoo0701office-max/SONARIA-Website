@@ -20,12 +20,23 @@ def main():
     check(set(e) == set(b.auto_paths(js)), "AUTO_PLACE の全記事が対応表にある")
     # 埋め込みと JSON がそろっている（作り直したあとに実行したか）
     b.check()
-    works = {w["id"] for w in json.loads(b.CATALOG.read_text(encoding="utf-8"))["works"]}
+    catalog = json.loads(b.CATALOG.read_text(encoding="utf-8"))["works"]
+    public = {w["id"] for w in catalog if b.is_public(w)}
     for p, x in e.items():
         if x["confidence"] == "高":
-            check(x["work"] in works, f"{p} の行き先 {x['work']} がカタログに無い")
+            check(x["work"] in public, f"{p} の行き先 {x['work']} がカタログに無いか非公開")
         else:
             check(x["work"] is None, f"{p} は確かさが高くないのに行き先がある")
+    # 行き先の作品が非公開（権利の状態が rejected など）になったら、確かめで止まる
+    import copy
+    some = next(x["work"] for x in e.values() if x["work"])
+    hidden = copy.deepcopy(catalog)
+    for w in hidden:
+        if w["id"] == some:
+            for ed in w["editions"]:
+                ed["rights"]["status"] = "rejected"
+    check(b.missing_targets(data, hidden) == [some], "非公開になった作品への案内を見逃している")
+    check(b.missing_targets(data, catalog) == [], "公開中の作品なのにリンク切れ扱いになっている")
     # 倉庫（一覧）のページは曲ごとにしない
     check(all(x["work"] is None for p, x in e.items() if "倉庫" in p), "倉庫のページに行き先が付いている")
     # 移行の記録が別の曲を指していた例（ドビュッシーの記事 → ベートーヴェンの作品）は対応させない

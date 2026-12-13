@@ -54,10 +54,10 @@
 
 - 対応表: `frontend/public/widgets/legacy-score-map.json`（記事の path → 作品 ID・確かさ・理由）
 - 作り方: `python3 tools/legacy-links/build_score_map.py`。対応表を作り直し、ウィジェットの `WORK_MAP`（`<legacy-score-map>` の区切りの中）に埋め込む。ウィジェットが別のファイルを読みに行かないので、Jimdo 側の貼り直しも、別のサイトからの読み込みの設定（CORS）も要らない
-- 対応の取り方: catalog.json の版の `oldSiteUrl`（移行のときの元の記事）を候補にし、記事の題名の作曲家と番号（op・K・D・BWV・RV・第N番）が食い違わないものだけを「高」とする。確かさ「高」だけを案内に使い、倉庫ページ・記録の無い記事・食い違う記事は、今までどおり楽譜ライブラリの入口へ案内する。旧サイトそのものは読みに行かない
+- 対応の取り方: catalog.json の版の `oldSiteUrl`（移行のときの元の記事）を候補にし（作品ページがある作品だけ）、記事の題名の作曲家と番号（op・K・D・BWV・RV・第N番）が食い違わないものだけを「高」とする。確かさ「高」だけを案内に使い、倉庫ページ・記録の無い記事・食い違う記事は、今までどおり楽譜ライブラリの入口へ案内する。旧サイトそのものは読みに行かない
 - 計測: 主ボタンは `utm_content=scores-work`、入口へのリンクは `scores-scores`
 - 確認: `prototypes/legacy-migration-widget-preview.html` に、`data-legacy-path` で記事を指定した見本を2つ置いた（手で置くときも同じ属性で曲ごとの案内にできる）
-- CI: `tools/legacy-links/test_build_score_map.py` が、埋め込みと対応表がそろっていること・行き先の作品がカタログにあることを確かめる。カタログから作品を外したときは、`build_score_map.py` を実行して対応表を作り直す
+- CI: `tools/legacy-links/test_build_score_map.py` が、埋め込みと対応表がそろっていること・行き先の作品にサイトの作品ページがあること（カタログにあり、権利の状態が approved か pending の版にファイルがある。`catalog.ts` と同じ条件）を確かめる。作品を外した・非公開にしたときは、`build_score_map.py` を実行して対応表を作り直す
 - 2026-12-13 の結果: 記事173件のうち、曲ごとの案内160件、入口のまま13件（倉庫ページ9件・記録の無い記事3件・移行の記録が別の曲を指していた記事1件）
 
 ## Jimdo への貼り方
