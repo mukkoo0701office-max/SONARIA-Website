@@ -143,6 +143,8 @@ export const it: Dictionary = {
     suggestNumbers: "Opere per numero",
     suggestOtherWorks: "Altre opere",
     suggestSubmit: "Cerca con questi criteri",
+    suggestClear: "Cancella la ricerca",
+    looseNote: "Nessuna opera contiene tutte le parole; vengono mostrate opere che ne contengono alcune",
   },
   homeIntro: {
     title: "Spartiti classici e insegnanti di musica, in un unico posto.",

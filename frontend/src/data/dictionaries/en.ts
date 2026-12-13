@@ -143,6 +143,8 @@ export const en: Dictionary = {
     suggestNumbers: "Works by number",
     suggestOtherWorks: "Other works",
     suggestSubmit: "Search with these conditions",
+    suggestClear: "Clear search",
+    looseNote: "No work matches every word, so works matching some of the words are shown",
   },
   homeIntro: {
     title: "Classical scores and music teachers, all in one place.",

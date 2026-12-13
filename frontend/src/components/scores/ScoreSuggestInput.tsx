@@ -160,6 +160,8 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   }, [q, stage, sel, works, scoped, facets, composers, locale, lc, t, recent, countOf, composerName]); // eslint-disable-line react-hooks/exhaustive-deps
   const showList = open && options.length > 0;
 
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
   function focusInput() {
     inputRef.current?.focus();
   }
@@ -307,14 +309,14 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           {(q.trim() || chips.length > 0) && (
             <button
               type="button"
-              aria-label={dict.scores.reset}
+              aria-label={t.suggestClear}
               // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
                 onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
                 focusInput();
               }}
-              className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[18px] leading-none text-muted hover:bg-subtle"
+              className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -354,6 +356,20 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
                 aria-label={[o.group === "dym" ? `${t.suggestDidYouMean} ` : "", o.label, o.note ? ` ${o.note}` : "", o.sub ? (locale === "ja" ? `（${o.sub}）` : ` (${o.sub})`) : ""].join("")}
                 // タップ（指を離したとき）で選ぶ。スクロールのための指の動きでは選ばない
                 onClick={() => choose(o)}
+                // 2026-12-13 運営者の指示「予測検索をタッチしたあと文字カーソルが消え、続けて打てない」:
+                // スマホでは指を離した時点で選び、既定の動き（入力欄のフォーカスが外れる）を止める。指が10px以上動いたらスクロールとみなし選ばない
+                onTouchStart={(e) => {
+                  touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }}
+                onTouchEnd={(e) => {
+                  const st = touchStartRef.current;
+                  touchStartRef.current = null;
+                  if (!st) return;
+                  const tc = e.changedTouches[0];
+                  if (Math.abs(tc.clientX - st.x) > 10 || Math.abs(tc.clientY - st.y) > 10) return;
+                  e.preventDefault();
+                  choose(o);
+                }}
                 onMouseEnter={() => setActive(i)}
                 className={`cursor-pointer ${sep ? "mt-1 border-t border-line" : ""}`}
               >

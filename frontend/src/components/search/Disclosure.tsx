@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSwipeToggle } from "./useSwipeToggle";
 
 // 検索系で共通の「畳める欄」（2026-12-09 運営者の指示: 検索系の仕組みを統一。使う頻度の低い条件・一覧は畳む）。
 // ネイティブの <details> を使うため、JavaScript なしでも開閉でき、中身（リンク）も生成済みの HTML に残る（検索エンジンがたどれる）。
@@ -15,23 +14,9 @@ export default function Disclosure({ summary, note, defaultOpen = false, classNa
   useEffect(() => {
     if (defaultOpen && ref.current) ref.current.open = true;
   }, [defaultOpen]);
-  // 見出しを上下にスワイプして開け閉めできる（2026-12-13 運営者の指示）。開いているかは <details> の実物から読む
-  const swipe = useSwipeToggle(
-    () => ref.current?.open ?? false,
-    (next) => {
-      if (ref.current) ref.current.open = next;
-    },
-  );
   return (
     <details ref={ref} open={initialOpen || undefined} className={`group border-t border-line ${className}`}>
-      <summary
-        onTouchStart={swipe.onTouchStart}
-        onTouchEnd={swipe.onTouchEnd}
-        onClick={(e) => {
-          // スワイプで開け閉めした直後のタップは、details の既定の開閉を止める
-          if (swipe.consumeClick()) e.preventDefault();
-        }}
-        className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-[13px] font-semibold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-[13px] font-semibold [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           {summary}
           {note && <span className="ml-2 font-normal text-muted">{note}</span>}

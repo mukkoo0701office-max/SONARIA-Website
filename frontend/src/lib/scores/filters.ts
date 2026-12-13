@@ -69,10 +69,14 @@ export function filtersToSearch(filters: Partial<ScoreFilters>): string {
 }
 
 /** キーワードと各絞り込みの AND 条件。skip に指定した絞り込みは無視する（選択肢ごとの件数を数えるため） */
-export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey): boolean {
-  // キーワードは空白で区切った語をすべて含むもの（AND）。ひらがな・ヴ・記号・作品番号の書き方の違いはそろえて比べる
+export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey, loose = false): boolean {
+  // キーワードは空白で区切った語をすべて含むもの（AND）。ひらがな・ヴ・記号・作品番号の書き方の違いはそろえて比べる。
+  // loose のときは、どれか1語でも含めば当たりにする（looseMode が決める。2026-12-13 運営者の指示）
   const tokens = searchTokens(f.q);
-  if (tokens.length && !matchesTokens(normTextOf(w), tokens)) return false;
+  if (tokens.length) {
+    const text = normTextOf(w);
+    if (loose ? !tokens.some((tk) => text.includes(tk)) : !matchesTokens(text, tokens)) return false;
+  }
   if (skip !== "players" && !matchesPlayers(w.players, f.players)) return false;
   if (skip !== "inst" && f.inst !== "all" && !w.instruments.includes(f.inst)) return false;
   if (skip !== "fmt" && f.fmt !== "all" && w.formation !== f.fmt) return false;
@@ -102,10 +106,22 @@ export function normTextOf(w: Pick<WorkSummary, "title" | "composer" | "searchTe
 }
 
 /** ある絞り込みの各選択肢の件数（その絞り込み以外の条件をすべて適用した件数） */
-export function countBy(works: readonly WorkSummary[], f: ScoreFilters, facet: FacetKey, keyOf: (w: WorkSummary) => readonly string[]): Map<string, number> {
+/** すべての語に当たる作品が1つも無く、2語以上打っているときは「1語でも当たれば」で探す（トップと検索ページで共通。件数がずれないように） */
+export function looseMode(works: readonly WorkSummary[], f: ScoreFilters): boolean {
+  if (searchTokens(f.q).length < 2) return false;
+  return !works.some((w) => matchesFilters(w, f));
+}
+
+/** 当たった語の数（loose のときの並べ替え用） */
+export function hitCount(w: WorkSummary, q: string): number {
+  const text = normTextOf(w);
+  return searchTokens(q).filter((tk) => text.includes(tk)).length;
+}
+
+export function countBy(works: readonly WorkSummary[], f: ScoreFilters, facet: FacetKey, keyOf: (w: WorkSummary) => readonly string[], loose = false): Map<string, number> {
   const out = new Map<string, number>();
   for (const w of works) {
-    if (!matchesFilters(w, f, facet)) continue;
+    if (!matchesFilters(w, f, facet, loose)) continue;
     for (const k of keyOf(w)) out.set(k, (out.get(k) ?? 0) + 1);
   }
   return out;

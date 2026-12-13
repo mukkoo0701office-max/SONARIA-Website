@@ -8,8 +8,7 @@ import Disclosure from "@/components/search/Disclosure";
 import FilterPanel from "@/components/search/FilterPanel";
 import { getDictionary } from "@/data/dictionaries";
 import { eras, formationGroups, genres, instruments, type Formation, type WorkSummary } from "@/data/works";
-import { countBy, formOf, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, normTextOf, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
-import { searchTokens } from "@/lib/scores/searchNorm";
+import { countBy, formOf, filtersFromSearch, filtersToSearch, hitCount, initialFilters, looseMode, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
@@ -71,30 +70,17 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     }
   }, [filters, ready]);
 
-  // キーワードの語が全部そろう作品が無いときは、どれか1語でも当たる作品を出す（2026-12-13 運営者の指示
-  // 「検索ワードに引っかかる文字があればそれで検索できてほしい」）。当たった語の多い順に並べる
-  const loose = useMemo(() => {
-    const tokens = searchTokens(filters.q);
-    if (tokens.length < 2) return null;
-    if (works.some((w) => matchesFilters(w, filters))) return null;
-    const rest = { ...filters, q: "" };
-    const hits = new Map<number, number>();
-    for (const w of works) {
-      if (!matchesFilters(w, rest)) continue;
-      const text = normTextOf(w);
-      const n = tokens.filter((tk) => text.includes(tk)).length;
-      if (n > 0) hits.set(w.id, n);
-    }
-    return hits;
-  }, [filters, works]);
+  // キーワードの語が全部そろう作品が無いときは、どれか1語でも当たる作品を、当たった語の多い順に出す（2026-12-13 運営者の指示
+  // 「検索ワードに引っかかる文字があればそれで検索できてほしい」）。判定はトップの簡易検索と共通（lib/scores/filters.ts）
+  const loose = useMemo(() => looseMode(works, filters), [works, filters]);
 
   const results = useMemo(
     () =>
       works
-        .filter((w) => (loose ? loose.has(w.id) : matchesFilters(w, filters)))
+        .filter((w) => matchesFilters(w, filters, undefined, loose))
         .sort((a, b) => {
           if (loose) {
-            const d = (loose.get(b.id) ?? 0) - (loose.get(a.id) ?? 0);
+            const d = hitCount(b, filters.q) - hitCount(a, filters.q);
             if (d) return d;
           }
           if (filters.sort === "pdfCount") return b.pdfCount - a.pdfCount;
@@ -106,19 +92,19 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
 
   const counts = useMemo(
     () => ({
-      players: countBy(works, filters, "players", playersKey),
-      sheet: countBy(works, filters, "sheet", sheetKeys),
-      inst: countBy(works, filters, "inst", (w) => w.instruments),
-      fmt: countBy(works, filters, "fmt", (w) => [w.formation]),
-      genre: countBy(works, filters, "genre", (w) => [w.genre]),
+      players: countBy(works, filters, "players", playersKey, loose),
+      sheet: countBy(works, filters, "sheet", sheetKeys, loose),
+      inst: countBy(works, filters, "inst", (w) => w.instruments, loose),
+      fmt: countBy(works, filters, "fmt", (w) => [w.formation], loose),
+      genre: countBy(works, filters, "genre", (w) => [w.genre], loose),
       kind: countBy(works, filters, "kind", (w) => {
         const f = formOf(w);
         return f ? [f] : [];
-      }),
-      composer: countBy(works, filters, "composer", (w) => [w.composerId]),
-      era: countBy(works, filters, "era", (w) => [w.era]),
+      }, loose),
+      composer: countBy(works, filters, "composer", (w) => [w.composerId], loose),
+      era: countBy(works, filters, "era", (w) => [w.era], loose),
     }),
-    [filters, works],
+    [filters, works, loose],
   );
 
   // 作曲家の選択肢（作品数の多い順。表示名は作品データから）
@@ -292,6 +278,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           <p id="score-result-count" aria-live="polite" className="text-[15px]">
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>
           </p>
+          {loose && <p className="w-full text-[13px] text-muted">{dict.homeScoreSearch.looseNote}</p>}
           {filtered && (
             <button type="button" onClick={clearAll} className="tactile rounded-full border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
               {t.reset}

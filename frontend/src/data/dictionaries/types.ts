@@ -129,6 +129,8 @@ export type Dictionary = {
     suggestNumbers: string; // 作曲家・曲種を選んだ後の作品の見出し（第6番など）
     suggestOtherWorks: string; // 曲種を判定できない作品の見出し
     suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
+    suggestClear: string; // 検索欄の中身を消す × の読み上げ名（2026-12-13）
+    looseNote: string; // すべての語に当たる作品が無く、一部の語に当たる作品を出しているときの断り（2026-12-13）
   };
   // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
   homeIntro: {

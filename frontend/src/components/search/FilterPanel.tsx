@@ -19,7 +19,8 @@ type Props = {
 // 以前はスマホだけ畳み PC（lg 以上）は常に表示していたが、画面幅にかかわらず既定で畳む。
 // 開閉ボタンに選択中の数を出し、開いたときの最後に「n 件を表示」（押すと畳んで結果の先頭へ）を置く
 export default function FilterPanel({ id, label, activeLabel, open, onToggle, showResultsLabel, onShowResults, children }: Props) {
-  // 見出しの帯と、開いたときの一番下の帯を上下にスワイプして開け閉めできる（2026-12-13）
+  // 開いたときの一番下の「閉じる」の帯を、上へスワイプするか押して閉じる（2026-12-13 運営者の指示「特に閉じるときにスワイプで」）。
+  // 見出しには付けない（ページのスクロールで勝手に開け閉めしないように）。帯の上ではページをスクロールさせない（touch-action: none）
   const swipe = useSwipeToggle(open, (next) => {
     if (next !== open) onToggle();
   });
@@ -27,11 +28,7 @@ export default function FilterPanel({ id, label, activeLabel, open, onToggle, sh
     <div className="mb-1">
       <button
         type="button"
-        onTouchStart={swipe.onTouchStart}
-        onTouchEnd={swipe.onTouchEnd}
-        onClick={() => {
-          if (!swipe.consumeClick()) onToggle();
-        }}
+        onClick={onToggle}
         aria-expanded={open}
         aria-controls={id}
         className="tactile flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
@@ -57,7 +54,7 @@ export default function FilterPanel({ id, label, activeLabel, open, onToggle, sh
           }}
           aria-controls={id}
           aria-expanded={open}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-control py-2 text-[13px] text-muted"
+          className="mt-2 flex min-h-[44px] w-full touch-none items-center justify-center gap-2 rounded-control text-[13px] text-muted hover:bg-subtle"
         >
           <Chevron open={open} />
           <span>{label}</span>

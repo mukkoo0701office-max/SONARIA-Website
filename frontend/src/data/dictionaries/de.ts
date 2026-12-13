@@ -143,6 +143,8 @@ export const de: Dictionary = {
     suggestNumbers: "Werke nach Nummer",
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
+    suggestClear: "Suche leeren",
+    looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",

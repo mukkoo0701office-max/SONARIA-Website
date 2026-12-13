@@ -143,6 +143,8 @@ export const fr: Dictionary = {
     suggestNumbers: "Œuvres par numéro",
     suggestOtherWorks: "Autres œuvres",
     suggestSubmit: "Rechercher avec ces critères",
+    suggestClear: "Effacer la recherche",
+    looseNote: "Aucune œuvre ne contient tous les mots ; les œuvres contenant certains mots sont affichées",
   },
   homeIntro: {
     title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
