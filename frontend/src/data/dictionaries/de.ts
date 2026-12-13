@@ -1273,7 +1273,7 @@ export const de: Dictionary = {
         `Noten zu ${title}${catalog ? ` (${catalog})` : ""} von ${composer}. PDFs (${files}) kostenlos ansehen und herunterladen.`,
       facts: "Zum Werk",
       composer: "Komponist",
-      catalogNumber: "Werkverzeichnisnummer",
+      catalogNumber: "Werkverzeichnis",
       key: "Tonart",
       composed: "Entstehung",
       instrumentation: "Besetzung",
