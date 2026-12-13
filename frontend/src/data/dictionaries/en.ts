@@ -946,6 +946,7 @@ export const en: Dictionary = {
     visitingOptions: { yes: "Yes", no: "No" },
     formatsOther: "Studio and online lessons",
     formatsOtherHelp: "If you do not offer home visits, choose at least one",
+    formatsOtherOptions: { in_person: "Studio", online: "Online" },
     optionalHeading: "Optional details",
     optionalHelp: "You can register without these. Adding them helps students choose a teacher.",
     audiences: "Students you teach",

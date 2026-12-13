@@ -472,6 +472,8 @@ export type Dictionary = {
     /** 出張以外の形態（教室・オンライン） */
     formatsOther: string;
     formatsOtherHelp: string;
+    /** 教室・オンラインの選択肢の表示（共通の「対面」は出張も含んで見えるので、このフォームでは「教室」と書く） */
+    formatsOtherOptions: { in_person: string; online: string };
     /** 任意の項目のまとまり */
     optionalHeading: string;
     optionalHelp: string;

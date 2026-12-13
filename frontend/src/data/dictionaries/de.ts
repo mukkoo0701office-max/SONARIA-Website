@@ -943,6 +943,7 @@ export const de: Dictionary = {
     visitingOptions: { yes: "Ja", no: "Nein" },
     formatsOther: "Unterricht im Studio und online",
     formatsOtherHelp: "Wenn Sie keine Hausbesuche anbieten, wählen Sie mindestens eine Option",
+    formatsOtherOptions: { in_person: "Im Studio", online: "Online" },
     optionalHeading: "Optionale Angaben",
     optionalHelp: "Sie können sich auch ohne diese Angaben registrieren. Mit ihnen fällt Schülern die Wahl leichter.",
     audiences: "Zielgruppen",

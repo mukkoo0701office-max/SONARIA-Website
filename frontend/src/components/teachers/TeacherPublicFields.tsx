@@ -7,7 +7,7 @@ import { musicSchools } from "@/data/musicSchools";
 import { prefectures } from "@/data/prefectures";
 import AreaPicker from "@/components/places/AreaPicker";
 import type { PlacesData } from "@/lib/places/areas";
-import { audiences, instrumentCategories, instrumentCategoryOf, lessonFormats, type Instrument } from "@/data/teachers";
+import { audiences, instrumentCategories, instrumentCategoryOf, type Instrument } from "@/data/teachers";
 import { tr, type Locale } from "@/lib/i18n";
 import { ageGroups, genders, travels, type PublicErrorKey, type TeacherPublicFieldsState } from "@/lib/teachers/form";
 import { isHttpsUrl, TEACHER_INTRO_MAX, TEACHER_LINKS_MAX } from "@/lib/teachers/rules";
@@ -150,7 +150,7 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
           name="tr-formats"
           legend={t.formatsOther}
           help={t.formatsOtherHelp}
-          options={lessonFormats.filter((v) => v !== "visiting").map((v) => ({ value: v, label: tt.formats[v] }))}
+          options={(["in_person", "online"] as const).map((v) => ({ value: v, label: t.formatsOtherOptions[v] }))}
           values={s.formats}
           onChange={set.setFormats}
           labels={labels}
@@ -260,21 +260,22 @@ export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, l
   const s = fields.state;
   const join = (xs: string[]) => xs.join(locale === "ja" ? "、" : ", ");
   return [
+    // フォームと同じ順（必須が先、任意が後ろ。学歴は 大学名 → 専攻 → 在学・卒業）
     [t.displayName, s.displayName.trim()],
     [t.nameKana, s.nameKana.trim()],
-    [t.photo, photoLabel],
     [t.instruments, join(s.instruments.map((i) => tt.instruments[i]))],
+    [t.school, [s.school.trim(), s.department.trim(), s.enrollment ? t.enrollmentOptions[s.enrollment] : ""].filter(Boolean).join(" / ")],
     [t.prefecture, tr(prefectures.find((p) => p.code === s.prefecture), locale)],
     [dict.areaPicker.municipality, (s.municipality && places?.byCode.get(s.municipality)?.name) || "—"],
-    [t.station, s.station.trim() || "—"],
     [t.visiting, s.visiting ? t.visitingOptions[s.visiting] : "—"],
     ...(s.visiting === "yes" ? ([[t.travel, t.travelOptions[s.travel]]] as [string, string][]) : []),
-    [t.formatsOther, join(s.formats.filter((v) => v !== "visiting").map((v) => tt.formats[v])) || "—"],
+    [t.formatsOther, join((["in_person", "online"] as const).filter((v) => s.formats.includes(v)).map((v) => t.formatsOtherOptions[v])) || "—"],
     [t.audiences, join(s.targets.map((v) => tt.audiences[v]))],
+    [t.intro, s.intro.trim()],
+    [t.photo, photoLabel],
+    [t.station, s.station.trim() || "—"],
     [t.ageGroup, t.ageGroupOptions[s.ageGroup]],
     [t.gender, t.genderOptions[s.gender]],
-    [t.school, [s.school.trim(), s.enrollment ? t.enrollmentOptions[s.enrollment] : "", s.department.trim()].filter(Boolean).join(" / ")],
-    [t.intro, s.intro.trim()],
     [t.links, s.filledLinks.join("\n") || "—"],
   ];
 }
