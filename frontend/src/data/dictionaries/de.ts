@@ -695,20 +695,11 @@ export const de: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Geiger / Systementwickler. Neben klassischen Auftritten tätig bei Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik."],
+          paragraphs: ["Geiger / Systementwickler. Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. Mit 22 Jahren Erfahrung mit Studioaufnahmen (Stand 2026) arbeitet er an Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik. Als Creator bei Rebrast Inc. übernimmt er Violine, Viola und Notensatz; die Werkliste des Unternehmens verzeichnet seit 2017 96 Projekte (Stand Dezember 2026). 2026 hat er STRAURA konzipiert und entwickelt und in sechs Sprachen veröffentlicht, mit Notenbibliothek, Lehrkräftesuche, Unterrichtsbuchung und Verwaltungsbereich. Entwickelt wird mit einem Team von KI-Werkzeugen rund um Claude Code mit verteilten Rollen; veröffentlicht werden nur Änderungen, die Prüfung und automatische Tests bestehen."],
         },
-        {
-          heading: "Werdegang",
-          items: [
-            "Beginn des Violinspiels mit 5 Jahren",
-            "Nach dem Besuch des angegliederten Gymnasiums Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. In der Kammermusikprüfung als herausragender Interpret ausgewählt und Auftritt im regulären Kammermusikkonzert",
-            "Studium bei Katsuya Matsubara, Seiji Kageyama und Yuko Kageyama",
-            "Teilnahme an Meisterkursen der Risonare Chamber Music Academy",
-            "2009: Einladung zu einem Auftritt in der Botschaft Afghanistans",
-            "2018: Mitwirkung bei JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
-          ],
-        },
-        { heading: "Zugehörigkeit", items: ["Mitglied von Tokyo Geidai Strings (TGS)", "Creator, Librast Inc."] },
+        { heading: "Werdegang", ledger: "history" },
+        { heading: "Zugehörigkeit", ledger: "affiliations" },
+        { heading: "Ausgewählte Werke", ledger: "works", note: "Auswahl aus der Werkliste von Rebrast Inc." },
         {
           heading: "Rolle bei STRAURA",
           paragraphs: ["Betreut STRAURA als Kurator. STRAURA ist keine Website zur Werbung für eine Einzelperson, sondern wird als neutrale Musikplattform für Werke, Noten, Lehrkräfte und Gemeinschaften betrieben."],

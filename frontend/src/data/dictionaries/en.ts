@@ -696,22 +696,12 @@ export const en: Dictionary = {
       lead: "Profile of the curator who oversees STRAURA.",
       sections: [
         {
-          // 要確認: ローマ字表記
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinist / System Developer. Alongside classical performance, active in recording for film and TV, live support for artists, composition and arrangement, app development and music education."],
+          paragraphs: ["Violinist / System Developer. Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts. With 22 years of recording experience (as of 2026), he works on recordings for film and TV, live support for artists, composition and arrangement, app development and music education. As a creator with Rebrast Inc., he handles violin and viola performance and score preparation; the company’s works list includes 96 projects since 2017 (as of December 2026). In 2026 he designed and built STRAURA and launched it in six languages, with a score library, teacher search, lesson booking and an admin dashboard. Development runs on a team of AI tools centred on Claude Code, each with its own role, and only changes that pass review and automated checks are published."],
         },
-        {
-          heading: "Background",
-          items: [
-            "Began playing the violin at age 5",
-            "Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts, after attending its affiliated high school. Selected as an outstanding performer in the chamber music examination and appeared in the regular chamber music concert",
-            "Studied with Katsuya Matsubara, Seiji Kageyama and Yuko Kageyama",
-            "Attended master classes at the Risonare Chamber Music Academy",
-            "2009: Invited to perform at the Embassy of Afghanistan",
-            "2018: Performed in JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
-          ],
-        },
-        { heading: "Affiliations", items: ["Member of Tokyo Geidai Strings (TGS)", "Creator, Librast Inc."] },
+        { heading: "Background", ledger: "history" },
+        { heading: "Affiliations", ledger: "affiliations" },
+        { heading: "Selected works", ledger: "works", note: "Selected from the works list of Rebrast Inc." },
         {
           heading: "Role at STRAURA",
           paragraphs: ["Oversees STRAURA as curator. STRAURA is not a site for promoting any individual; it is run as a neutral music platform for works, scores, teachers and communities."],

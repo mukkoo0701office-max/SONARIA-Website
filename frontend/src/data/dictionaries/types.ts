@@ -22,6 +22,8 @@ export type ContentSection = {
   items?: readonly string[];
   ordered?: boolean; // 手順など番号付きの箇条書きにする
   links?: readonly { label: string; href: string }[]; // 外部の規約などへのリンク（別のタブで開く）
+  ledger?: "history" | "affiliations" | "works"; // 管理人の実績の台帳（data/achievements.json）から箇条書きを出す。管理人について（/about/#curator）だけで使う
+  note?: string; // 箇条書きの下に添える注記
 };
 
 export type ContentCopy = {

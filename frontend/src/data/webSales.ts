@@ -266,7 +266,7 @@ const salesJa: WebSalesCopy = {
     creatorHeading: "制作者",
     creatorName: "向山 有輝",
     creatorRole: "STRAURA 代表",
-    creatorBody: "STRAURA のサイトを自ら開発し、運用しています。ホームページ制作でも、ヒアリングから制作、公開後のご説明までを担当します。",
+    creatorBody: "東京藝術大学音楽学部器楽科を卒業したヴァイオリニストです。2026年に STRAURA を設計・開発して公開し、いまも運用しています。ヒアリングから制作、公開後のご説明まで、同じ担当者が対応します。",
   },
   faq: {
     heading: "よくある質問",
