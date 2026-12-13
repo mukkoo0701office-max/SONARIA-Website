@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { advisoryLpCopy, advisoryLpPath, advisoryOfferCopy, adsLpCopy, adsLpPath } from "../src/data/webAdvisory.ts";
-import { advisoryTermsCopy } from "../src/data/advisoryTerms.ts";
+import { advisoryTermsCopy, advisoryTermsPagePath } from "../src/data/advisoryTerms.ts";
 import { advisoryApplyPath, advisoryTermsPath } from "../src/data/advisory.ts";
 import { businessPaths } from "../src/data/business.ts";
 
@@ -17,6 +17,11 @@ test("パス: 販売ページ・広告の案内は businessPaths に入り（sit
   assert.equal(advisoryLpPath, businessPaths.advisory);
   assert.equal(adsLpPath, businessPaths.ads);
   assert.equal(advisoryTermsPath, "/ja/legal/advisory/");
+  assert.equal(`/ja${advisoryTermsPagePath}`, advisoryTermsPath);
+  // 言語の切り替えで、無い言語の規約・あるのに「無い」とされた販売ページへのリンクを作らない
+  const avail = read("../src/lib/localeAvailability.ts");
+  assert.match(avail, /add\(advisoryTermsPagePath, \["ja"\]\)/);
+  assert.ok(!/add\("\/business\/web\/advisory\/", \[\]\)/.test(avail));
   assert.equal(advisoryApplyPath, "/business/web/advisory/apply/");
   assert.match(read("../src/app/[locale]/legal/advisory/page.tsx"), /return \[\{ locale: "ja" \}\];/);
 });

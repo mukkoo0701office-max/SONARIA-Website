@@ -58,22 +58,22 @@ export type AdvisoryOfferCopy = {
 const ja: AdvisoryLpCopy = {
   meta: {
     title: "Web・AI 顧問",
-    description: "STRAURA の Web・AI 顧問。ホームページの更新を業者に頼まず、ご自身の AI で直せるよう、使い方をお伝えして毎月見守ります。楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。",
+    description: "STRAURA の Web・AI 顧問。ホームページの更新を制作会社に頼まず、ご自身の AI で直せるよう、使い方をお伝えして毎月見守ります。楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。",
   },
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
-    lead: "Web・AI 顧問は、お客様がご自身の AI（Claude など）でホームページを更新できるよう、直し方をお伝えし、毎月見守るサービスです。更新を代わりに行うサービスではありません。",
+    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。",
     forWhom: "以前に作ったホームページの更新を、そのたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方に向けています。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
     toPricing: "料金と払い方を見る",
   },
   benefits: {
     heading: "顧問で変わること",
     items: [
-      { title: "更新を待たなくてよくなる", body: "文章や写真の差し替えのたびに業者へ頼む費用と、返事を待つ時間がなくなります。" },
-      { title: "サイト以外の事務も軽くなる", body: "定例の相談では、案内文やメールの下書きなど、ホームページ以外の事務に AI を使う方法もお伝えします。" },
+      { title: "更新を待たなくてよくなる", body: "文章や写真の差し替えのたびに制作会社へ頼み、返事を待つ必要がなくなります。" },
+      { title: "サイト以外の事務にも AI を使える", body: "定例の相談では、案内文やメールの下書きなど、ホームページ以外の事務に AI を使う方法もお伝えします。" },
       { title: "海外向けのページを足せる", body: "英語などのページを、ご自身の AI で作って足していく方法をお伝えします。" },
-      { title: "効き目が毎月数字で分かる", body: "毎月1枚の報告で、訪問者数と問い合わせ数、来月やると良いことを1つお伝えします。" },
+      { title: "毎月、数字で様子が分かる", body: "毎月1枚の報告で、訪問者数と問い合わせ数、来月やると良いことを1つお伝えします。" },
     ],
   },
   start: {
@@ -86,7 +86,7 @@ const ja: AdvisoryLpCopy = {
   },
   monthly: {
     heading: "毎月やること",
-    lead: "2か月目からは、お客様が自分で直すのを見守り、困ったところを一緒に解決します。",
+    lead: "最初の1か月から毎月、お客様がご自身で直すのを見守り、困ったところを一緒に解決します。",
     items: [
       { title: "定例の相談（月1回・オンライン45分）", body: "これからの更新の予定や、AI の使い方の相談に乗ります。" },
       { title: "チャットでの相談（平日）", body: "平日にいただいたご相談には、次の営業日までにお返事します。" },
@@ -120,12 +120,12 @@ const ja: AdvisoryLpCopy = {
   },
   flow: {
     heading: "お申し込みから始めるまで",
-    lead: "ほかの会社で作ったホームページからの乗り換えも、同じ流れで始めます。",
+    lead: "ほかの会社で作ったホームページの場合は、お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りください。対応できるかをお答えしたうえで、同じ流れで始めます。",
     steps: [
       { title: "お申し込み", body: "払い方を選び、カードでお支払いいただきます。" },
       { title: "今のサイトの確認", body: "ホームページがどこに置かれているか、更新できる権限があるかを一緒に確かめます。今の制作会社への確認は、お客様からお願いします。" },
       { title: "取扱説明書のお渡し", body: "確認した内容をもとに、AI 用の取扱説明書を作ってお渡しします。" },
-      { title: "最初の更新", body: "ビデオ通話（60分）で、最初の更新を一緒に行います。翌月からは毎月の顧問に移ります。" },
+      { title: "最初の更新", body: "ビデオ通話（60分）で、最初の更新を一緒に行います。あわせて、毎月の相談や確認が始まります。" },
     ],
   },
   faq: {
@@ -151,7 +151,7 @@ const en: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
     titleParts: ["Update your own website, ", "without waiting ", "for a web company."],
-    lead: "The Web & AI advisory teaches you to update your website with your own AI (such as Claude) and supports you every month. We do not make the updates for you.",
+    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
     toPricing: "See prices and payment options",
   },
@@ -174,7 +174,7 @@ const en: AdvisoryLpCopy = {
   },
   monthly: {
     heading: "Every month",
-    lead: "From the second month, we support you as you make changes yourself and solve problems together.",
+    lead: "Every month, starting from the first, we support you as you make changes yourself and solve problems together.",
     items: [
       { title: "A regular meeting (once a month, 45 minutes online)", body: "We talk about your upcoming updates and how to use AI." },
       { title: "Chat support (weekdays)", body: "Questions sent on a weekday are answered by the next business day." },
@@ -203,17 +203,17 @@ const en: AdvisoryLpCopy = {
     heading: "Prices and payment options",
     lead: "Choose one of three payment options. The longer the prepaid period, the lower the price per month.",
     notes: ["Prices include tax. Payment is by credit card only.", "Every option renews automatically at the end of each period.", "You can cancel at any time from the payment management page (Stripe); the cancellation takes effect at the end of the current period.", "If a payment fails, the contract ends automatically after the retry attempts."],
-    minTerm: (months: number) => `Monthly payment has a minimum term of the first ${months} months.`,
-    refund: "Refunds for cancellations during a period are still being decided. We will add them to the terms of service, and we will not start accepting applications until then.",
+    minTerm: (months: number) => `With monthly payment, the minimum term is the first ${months} months.`,
+    refund: "Refunds for cancellations during a period are still being decided. We will add the policy to the terms of service once it is decided, and we will not accept applications until then.",
   },
   flow: {
     heading: "From application to the start",
-    lead: "Switching from a website built by another company follows the same steps.",
+    lead: "If your website was built by another company, send us its address through the contact page before applying. We will tell you whether we can help, and then you follow the same steps.",
     steps: [
       { title: "Apply", body: "Choose a payment option and pay by card (the application form is in Japanese)." },
       { title: "Check your current website", body: "We check together where your website is hosted and whether you have the rights to update it. Please ask your current web company yourself where needed." },
       { title: "Receive the AI manual", body: "We create the AI manual for your website based on what we checked." },
-      { title: "First update", body: "We do the first update together over a video call (60 minutes). From the next month, the monthly advisory begins." },
+      { title: "First update", body: "We do the first update together over a video call (60 minutes). The monthly meetings and checks start at the same time." },
     ],
   },
   faq: {
@@ -302,7 +302,7 @@ export type AdsLpCopy = {
 const adsJa: AdsLpCopy = {
   meta: {
     title: "楽譜ページの広告",
-    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。料金は表示回数で決まります。",
+    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります。",
   },
   hero: {
     eyebrow: "STRAURA の広告",
@@ -313,13 +313,13 @@ const adsJa: AdsLpCopy = {
     heading: "楽譜ページの広告枠（Web・AI 顧問のオプション）",
     lead: "Web・AI 顧問をご契約の方だけが付けられる、別料金のオプションです。",
     facts: [
-      { title: "出る場所", body: "日本語の楽譜ページの、出典の下にある広告の位置です。「広告」と表示し、ダウンロードのボタンの隣には置きません。" },
+      { title: "出る場所", body: "日本語の楽譜ページの、出典の下にある広告欄です。「広告」と表示し、ダウンロードのボタンの隣には置きません。" },
       { title: "分野ごと", body: "楽器の分野ごとに出します。1社が出せるのは、その分野の表示の3分の1までで、1つの分野に出せるのは3社までです。" },
       { title: "数字のお知らせ", body: "表示回数とクリック数を毎月数えてお知らせします。" },
       { title: "載せる前の確認", body: "画像と文は、載せる前に STRAURA が確認します。載せられない業種や表現は、利用規約に書いています。" },
     ],
     priceHeading: "料金",
-    price: ["月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります（上限 ÷ 1,000 × 単価）。", "単価と上限、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、毎月自動で更新します。Web・AI 顧問を解約すると、広告枠も止まります。"],
+    price: ["月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります（上限 ÷ 1,000 × 単価）。", "単価と上限、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、毎月自動で更新します。Web・AI 顧問の契約が終わると、その時点で広告枠も解約になり、広告の表示を止めます。"],
     howHeading: "お申し込みのしかた",
     how: ["Web・AI 顧問をご契約のうえ、お問い合わせから「広告枠を付けたい」とご連絡ください。", "分野と内容をうかがい、お支払いの画面のリンクをお送りします。"],
     toAdvisory: "Web・AI 顧問を見る",
@@ -336,7 +336,7 @@ const adsJa: AdsLpCopy = {
 const adsEn: AdsLpCopy = {
   meta: {
     title: "Ads on the score pages",
-    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The price is based on the number of impressions.",
+    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The monthly price is set by the monthly impression limit and the price per 1,000 impressions.",
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
@@ -353,7 +353,7 @@ const adsEn: AdsLpCopy = {
       { title: "Review before publishing", body: "STRAURA reviews the image and text before publishing. Businesses and expressions we cannot accept are listed in the terms of service." },
     ],
     priceHeading: "Price",
-    price: ["The monthly price is set by the monthly impression limit and the price per 1,000 impressions (limit ÷ 1,000 × unit price).", "We tell you the unit price, the limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. If you cancel the Web & AI advisory, the ad slot also stops."],
+    price: ["The monthly price is set by the monthly impression limit and the price per 1,000 impressions (limit ÷ 1,000 × unit price).", "We tell you the unit price, the limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. When the Web & AI advisory contract ends, the ad slot is cancelled at the same time and the ad stops appearing."],
     howHeading: "How to apply",
     how: ["Sign up for the Web & AI advisory, then tell us through the contact page that you would like an ad slot.", "After hearing your field and content, we send you a link to the payment page."],
     toAdvisory: "See the Web & AI advisory",

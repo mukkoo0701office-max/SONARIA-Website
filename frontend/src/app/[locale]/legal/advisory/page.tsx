@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContentPage from "@/components/ContentPage";
-import { advisoryTermsCopy } from "@/data/advisoryTerms";
+import { advisoryTermsCopy, advisoryTermsPagePath } from "@/data/advisoryTerms";
 import { pageMetadata } from "@/lib/seo";
 
 // Web・AI 顧問と楽譜ページの広告枠の利用規約（日本語だけ。2026-12-13 claude-hub Issue #177）
@@ -11,7 +11,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata({ locale: "ja", path: "/legal/advisory/", title: advisoryTermsCopy.title, description: advisoryTermsCopy.lead, availableLocales: ["ja"] });
+  return pageMetadata({ locale: "ja", path: advisoryTermsPagePath, title: advisoryTermsCopy.title, description: advisoryTermsCopy.lead, availableLocales: ["ja"] });
 }
 
 export default function Page() {

@@ -412,7 +412,7 @@ const entryEn: WebEntryCopy = {
     advisory: {
       label: "Web & AI advisory (monthly)",
       title: "Update your website yourself",
-      body: "We teach you to update your website with your own AI and support you every month. Websites built by other companies are welcome.",
+      body: "We teach you to update your website with your own AI and support you every month. Websites built by other companies are welcome. Applications in Japanese only.",
       link: "See the Web & AI advisory",
     },
     ads: {
