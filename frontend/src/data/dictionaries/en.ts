@@ -878,7 +878,7 @@ export const en: Dictionary = {
       other: "Teachers in other areas",
     },
     sortNote: "When you choose an area, teachers are sorted by distance. Teachers in other areas are listed below.",
-    credit: "City locations: adapted from the National Land Numerical Information (Administrative Areas), Ministry of Land, Infrastructure, Transport and Tourism",
+    credit: "City locations: adapted from the National Land Numerical Information (Administrative Areas), Ministry of Land, Infrastructure, Transport and Tourism. City name readings: adapted from the Local Government Codes, Ministry of Internal Affairs and Communications",
   },
   teacherRegister: {
     cta: {

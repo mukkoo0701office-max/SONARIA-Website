@@ -101,7 +101,7 @@ export default function AreaPicker({ locale, idPrefix, value, onChange, allLabel
   const errId = `${idPrefix}-pref-err`;
 
   return (
-    <div className={layout === "row" ? "grid grid-cols-1 gap-x-3 min-[421px]:grid-cols-2" : "grid gap-4"}>
+    <div className={layout === "row" ? "grid grid-cols-1 gap-x-3 gap-y-4 min-[421px]:grid-cols-2" : "grid gap-4"}>
       <div className="grid content-start gap-[7px]">
         <label htmlFor={prefId} className={labelClassName}>
           {t.prefecture} {requiredMark}

@@ -280,9 +280,9 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           <Fragment key={teacher.id}>
             {/* 地域を選んでいるときは、段が変わるところに見出しを出す（ページの先頭にも出す） */}
             {ranked.tiers && (i === 0 || ranked.tiers.get(pageItems[i - 1].id) !== ranked.tiers.get(teacher.id)) && (
-              <h3 className="mb-2 mt-6 text-[14px] font-bold text-navy">{dict.areaPicker.tiers[ranked.tiers.get(teacher.id) ?? "other"]}</h3>
+              <h2 className="mb-2 mt-6 text-[14px] font-bold text-navy">{dict.areaPicker.tiers[ranked.tiers.get(teacher.id) ?? "other"]}</h2>
             )}
-            <TeacherCard teacher={teacher} locale={locale} t={t} profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`} municipalityName={locale === "ja" && teacher.municipalityCode ? places?.byCode.get(teacher.municipalityCode)?.name ?? null : null} />
+            <TeacherCard teacher={teacher} locale={locale} t={t} profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`} municipalityName={locale === "ja" && teacher.municipalityCode ? places?.byCode.get(teacher.municipalityCode)?.name ?? null : null} headingLevel={ranked.tiers ? 3 : 2} />
             {/* 2026-12-05 運営者の指示: 講師 3 人ごとに広告 1 枠（「広告」と表記・高さを確保。最後の講師の後には置かない）。
                 並び順は広告と無関係（運営者による優先表示はしない） */}
             {(i + 1) % AD_EVERY === 0 && i < pageItems.length - 1 && <AdSenseSlot unit="teachers-in-list" t={dict.library.adsense} />}

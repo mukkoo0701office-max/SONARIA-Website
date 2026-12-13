@@ -19,6 +19,8 @@ export type Municipality = {
   kana: string;
   lat: number;
   lng: number;
+  /** 政令指定都市の区なら、市全体のコード（例 14118 横浜市都筑区 → 14100）。区でなければ null */
+  parent: string | null;
 };
 
 export type PlacesData = {
@@ -53,9 +55,9 @@ export function parsePlaces(v: unknown): PlacesData | null {
   const items: Municipality[] = [];
   for (const r of itemsIn) {
     if (!Array.isArray(r)) continue;
-    const [code, name, kana, lat, lng] = r as unknown[];
+    const [code, name, kana, lat, lng, parent] = r as unknown[];
     if (typeof code !== "string" || !/^\d{5}$/.test(code) || typeof name !== "string" || !name || !isNum(lat) || !isNum(lng)) continue;
-    items.push({ code, pref: code.slice(0, 2), name, kana: typeof kana === "string" ? kana : "", lat, lng });
+    items.push({ code, pref: code.slice(0, 2), name, kana: typeof kana === "string" ? kana : "", lat, lng, parent: typeof parent === "string" && /^\d{5}$/.test(parent) ? parent : null });
   }
   if (items.length === 0) return null;
   const src = (typeof o.source === "object" && o.source !== null ? o.source : {}) as Record<string, unknown>;
@@ -85,15 +87,12 @@ export function loadPlaces(): Promise<PlacesData | null> {
 }
 
 /**
- * 政令指定都市の区から、市全体のコード（例 14101 横浜市鶴見区 → 14100 横浜市）。区でなければ null。
- * 市全体の行がデータにあり、区の名前がその市の名前で始まるときだけ区とみなす
+ * 政令指定都市の区から、市全体のコード（例 14118 横浜市都筑区 → 14100 横浜市）。区でなければ null。
+ * 親はデータ（build_municipalities.py が市ごとにまとめて書き出したもの）で決める。コードの形からは決めない
  */
 export function parentCityOf(data: PlacesData | null, code: string): string | null {
-  if (!data || !/^\d{5}$/.test(code) || code.endsWith("0")) return null;
-  const parent = `${code.slice(0, 4)}0`;
-  const p = data.byCode.get(parent);
-  const self = data.byCode.get(code);
-  return p && self && self.name.startsWith(p.name) && self.name !== p.name ? parent : null;
+  const p = data?.byCode.get(code)?.parent ?? null;
+  return p && data?.byCode.has(p) ? p : null;
 }
 
 /** 同じ市区町村か（政令指定都市は、市全体と区を同じとみなす。区どうしは別） */
@@ -159,7 +158,8 @@ export function suggestMunicipalities(data: PlacesData | null, query: string, pr
     const name = normalizeForSearch(m.name);
     const kana = normalizeForSearch(m.kana);
     // 「横浜市鶴見区」は「鶴見」でも先頭が合うとみなす（区の名前）
-    const ward = data && parentCityOf(data, m.code) ? normalizeForSearch(m.name.slice((data.byCode.get(`${m.code.slice(0, 4)}0`)?.name ?? "").length)) : "";
+    const parent = parentCityOf(data, m.code);
+    const ward = parent ? normalizeForSearch(m.name.slice((data.byCode.get(parent)?.name ?? "").length)) : "";
     if (name.startsWith(q) || (kana && kana.startsWith(q)) || (ward && ward.startsWith(q))) head.push(m);
     else if (name.includes(q) || (kana && kana.includes(q))) mid.push(m);
     if (head.length >= limit) break;

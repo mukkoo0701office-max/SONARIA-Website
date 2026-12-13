@@ -875,7 +875,7 @@ export const es: Dictionary = {
       other: "Profesores de otras zonas",
     },
     sortNote: "Al elegir una zona, los profesores se ordenan por distancia. Los de otras zonas aparecen debajo.",
-    credit: "Ubicación de las ciudades: elaborada a partir de National Land Numerical Information (áreas administrativas) del Ministerio de Territorio, Infraestructura, Transporte y Turismo de Japón",
+    credit: "Ubicación de las ciudades: elaborada a partir de National Land Numerical Information (áreas administrativas) del Ministerio de Territorio, Infraestructura, Transporte y Turismo de Japón. Lectura de los nombres: elaborada a partir de los códigos de entidades locales del Ministerio del Interior y Comunicaciones de Japón",
   },
   teacherRegister: {
     cta: {

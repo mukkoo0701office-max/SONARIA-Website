@@ -26,6 +26,15 @@ test("政令指定都市: 区から市全体が分かり、市全体と区は同
   assert.equal(parentCityOf(data, "14101"), "14100");
   assert.equal(parentCityOf(data, "14151"), "14150"); // 相模原市緑区
   assert.equal(parentCityOf(data, "13113"), null); // 東京の特別区は区そのもの
+  // 区のコードの形からは親が決まらない区（検品の指摘）。データの親で決まる
+  for (const [ward, city] of [["14118", "14100"], ["01110", "01100"], ["23116", "23100"], ["27128", "27100"], ["26111", "26100"], ["28111", "28100"], ["11110", "11100"], ["22140", "22130"]]) {
+    assert.equal(parentCityOf(data, ward), city, ward);
+    assert.ok(sameMunicipality(data, city, ward), ward);
+  }
+  // 区はすべて親を持ち、親は市全体の行
+  const wards = data.items.filter((m) => m.parent);
+  assert.ok(wards.length >= 170, String(wards.length));
+  assert.ok(wards.every((m) => data.byCode.get(m.parent) && !data.byCode.get(m.parent).parent && m.name.startsWith(data.byCode.get(m.parent).name)));
   assert.ok(sameMunicipality(data, "14100", "14101"));
   assert.ok(!sameMunicipality(data, "14101", "14102"));
 });
@@ -56,6 +65,17 @@ test("並べ替え: 同じ市区町村 → 同じ都道府県 → 近い → そ
   // 同じ都道府県の中は近い順（都の代表点より八王子の方が渋谷から遠い）
   const tokyo = sorted.filter((x) => x.tier === "same_prefecture");
   assert.ok(tokyo[0].km <= tokyo[1].km);
+});
+
+test("都道府県の位置: 都道府県庁のある市区町村（島や北方領土に引っぱられない）", () => {
+  const near = (a, b) => distanceKm(data.prefs[a], [data.byCode.get(b).lat, data.byCode.get(b).lng]);
+  assert.ok(near("13", "13104") < 1, "東京都 = 新宿区");
+  assert.ok(near("01", "01100") < 1, "北海道 = 札幌市");
+  // 東京都だけで探すと、さいたま市・川崎市の先生はどちらも「近い」
+  assert.equal(areaTier(data, { pref: "13" }, { pref: "11", muni: "11100" }).tier, "near");
+  assert.equal(areaTier(data, { pref: "13" }, { pref: "14", muni: "14130" }).tier, "near");
+  // さいたま市から探すと、市区町村を登録していない都内の先生は「近い」
+  assert.equal(areaTier(data, { pref: "11", muni: "11100" }, { pref: "13" }).tier, "near");
 });
 
 test("並べ替え: 都道府県だけ選んだとき・データが読めないときも隠さない", () => {

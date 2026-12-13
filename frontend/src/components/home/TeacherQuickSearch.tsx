@@ -75,7 +75,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
         </div>
       ) : (
         <>
-        <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr] lg:items-start">
+        <form onSubmit={handleSubmit} className="mt-6 grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr] lg:items-start">
           <div className="grid gap-[7px]">
             <label htmlFor="quick-category" className="text-[13px] font-semibold">
               {t.instrument}

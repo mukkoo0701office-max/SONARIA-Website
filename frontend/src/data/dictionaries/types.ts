@@ -419,7 +419,7 @@ export type Dictionary = {
     result: { sentTitle: string; sentBody: string };
     errors: { schedule: string; dates: string; budget: string; ensemble: string };
   };
-  // 講師登録の申請（PR #24 §2）。料金の項目は作らない（CLAUDE.md）
+  // 地域の共通の部品（都道府県 → 市区町村。claude-hub #232 段階2）
   areaPicker: {
     prefecture: string;
     prefectureSelect: string;
@@ -432,9 +432,10 @@ export type Dictionary = {
     /** 講師検索で地域を選んだときの段の見出し（同じ市区町村 → 同じ都道府県 → 近く → そのほか） */
     tiers: Record<"same_municipality" | "same_prefecture" | "near" | "other", string>;
     sortNote: string;
-    /** 国土数値情報（CC BY 4.0）の出典の表示 */
+    /** 国土数値情報（CC BY 4.0）と総務省（政府標準利用規約）の出典の表示 */
     credit: string;
   };
+  // 講師登録の申請（PR #24 §2）。料金の項目は作らない（CLAUDE.md）
   teacherRegister: {
     cta: { heading: string; body: string; button: string };
     pageTitle: string;

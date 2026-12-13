@@ -875,7 +875,7 @@ export const de: Dictionary = {
       other: "Lehrkräfte in anderen Gegenden",
     },
     sortNote: "Wenn Sie eine Gegend wählen, werden die Lehrkräfte nach Entfernung sortiert. Lehrkräfte aus anderen Gegenden erscheinen darunter.",
-    credit: "Lage der Städte: bearbeitet nach den National Land Numerical Information (Verwaltungsgebiete) des japanischen Ministeriums für Land, Infrastruktur, Verkehr und Tourismus",
+    credit: "Lage der Städte: bearbeitet nach den National Land Numerical Information (Verwaltungsgebiete) des japanischen Ministeriums für Land, Infrastruktur, Verkehr und Tourismus. Lesungen der Ortsnamen: bearbeitet nach den Codes der Gebietskörperschaften des japanischen Ministeriums für Innere Angelegenheiten und Kommunikation",
   },
   teacherRegister: {
     cta: {
