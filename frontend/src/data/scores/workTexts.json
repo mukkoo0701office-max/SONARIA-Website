@@ -6375,6 +6375,185 @@
         "es": "Quinteto con dos violonchelos terminado en 1828, unos dos meses antes de la muerte de Schubert. No se interpretó en vida del compositor; se estrenó en 1850 y se publicó en 1853.",
         "it": "Quintetto con due violoncelli completato nel 1828, circa due mesi prima della morte di Schubert. Non fu eseguito mentre era in vita; la prima esecuzione avvenne nel 1850 e la pubblicazione nel 1853."
       }
+    },
+    "schumann-piano-quintet": {
+      "original": "Klavierquintett Es-Dur op. 44",
+      "summary": {
+        "ja": "1842年に作曲され、クララ・シューマンに献呈された、ピアノと弦楽四重奏のための4楽章の五重奏曲です。第2楽章には「行進曲風に」という指示が付いています。",
+        "en": "A four-movement quintet for piano and string quartet, composed in 1842 and dedicated to Clara Schumann. The second movement is marked “In modo d’una marcia” (in the manner of a march).",
+        "de": "Ein viersätziges Quintett für Klavier und Streichquartett, 1842 komponiert und Clara Schumann gewidmet. Der zweite Satz trägt die Anweisung „In modo d’una marcia“ (im Stil eines Marsches).",
+        "fr": "Quintette en quatre mouvements pour piano et quatuor à cordes, composé en 1842 et dédié à Clara Schumann. Le deuxième mouvement porte l’indication « In modo d’una marcia » (à la manière d’une marche).",
+        "es": "Quinteto en cuatro movimientos para piano y cuarteto de cuerda, compuesto en 1842 y dedicado a Clara Schumann. El segundo movimiento lleva la indicación «In modo d’una marcia» (a modo de marcha).",
+        "it": "Quintetto in quattro movimenti per pianoforte e quartetto d’archi, composto nel 1842 e dedicato a Clara Schumann. Il secondo movimento reca l’indicazione «In modo d’una marcia» (a modo di marcia)."
+      },
+      "titles": {
+        "de": "Klavierquintett Es-Dur",
+        "fr": "Quintette avec piano en mi bémol majeur",
+        "es": "Quinteto con piano en mi bemol mayor",
+        "it": "Quintetto con pianoforte in mi bemolle maggiore"
+      }
+    },
+    "schubert-piano-quintet-trout": {
+      "original": "Klavierquintett A-Dur D 667 „Forellenquintett“",
+      "aliases": [
+        "ます",
+        "鱒",
+        "Trout",
+        "Forellenquintett"
+      ],
+      "summary": {
+        "ja": "1819年ごろに書かれたとされる、ピアノとヴァイオリン・ヴィオラ・チェロ・コントラバスのための5楽章の五重奏曲です。第4楽章が自作の歌曲《ます》D.550 の旋律による変奏曲であることから、「ます」の名で呼ばれます。",
+        "en": "A five-movement quintet for piano, violin, viola, cello and double bass, thought to date from around 1819. It is known as the “Trout” because the fourth movement is a set of variations on Schubert’s own song Die Forelle (The Trout), D. 550.",
+        "de": "Ein fünfsätziges Quintett für Klavier, Violine, Viola, Violoncello und Kontrabass, vermutlich um 1819 entstanden. Den Namen „Forellenquintett“ trägt es, weil der vierte Satz Variationen über Schuberts eigenes Lied „Die Forelle“ D 550 enthält.",
+        "fr": "Quintette en cinq mouvements pour piano, violon, alto, violoncelle et contrebasse, probablement composé vers 1819. On l’appelle « La Truite » parce que le quatrième mouvement est une série de variations sur son propre lied « Die Forelle » (La Truite), D 550.",
+        "es": "Quinteto en cinco movimientos para piano, violín, viola, violonchelo y contrabajo, compuesto probablemente hacia 1819. Se le llama «La trucha» porque el cuarto movimiento es una serie de variaciones sobre su propia canción «Die Forelle» (La trucha), D 550.",
+        "it": "Quintetto in cinque movimenti per pianoforte, violino, viola, violoncello e contrabbasso, composto probabilmente intorno al 1819. È detto «La trota» perché il quarto movimento è una serie di variazioni sul suo Lied «Die Forelle» (La trota), D 550."
+      },
+      "titles": {
+        "de": "Forellenquintett",
+        "fr": "Quintette « La Truite »",
+        "es": "Quinteto «La trucha»",
+        "it": "Quintetto «La trota»"
+      }
+    },
+    "dvorak-piano-quintet-2": {
+      "original": "Klavírní kvintet č. 2 A dur op. 81",
+      "summary": {
+        "ja": "1887年8月から10月にかけて作曲された、ピアノと弦楽四重奏のための4楽章の五重奏曲です。第2楽章に「ドゥムカ」、第3楽章に「フリアント」の副題が付き、翌1888年1月にプラハで初演されました。",
+        "en": "A four-movement quintet for piano and string quartet, composed between August and October 1887. The second movement is headed “Dumka” and the third “Furiant”; the work was first performed in Prague in January 1888.",
+        "de": "Ein viersätziges Quintett für Klavier und Streichquartett, zwischen August und Oktober 1887 komponiert. Der zweite Satz trägt die Überschrift „Dumka“, der dritte „Furiant“; die Uraufführung fand im Januar 1888 in Prag statt.",
+        "fr": "Quintette en quatre mouvements pour piano et quatuor à cordes, composé entre août et octobre 1887. Le deuxième mouvement s’intitule « Dumka » et le troisième « Furiant » ; l’œuvre a été créée à Prague en janvier 1888.",
+        "es": "Quinteto en cuatro movimientos para piano y cuarteto de cuerda, compuesto entre agosto y octubre de 1887. El segundo movimiento lleva el título «Dumka» y el tercero «Furiant»; se estrenó en Praga en enero de 1888.",
+        "it": "Quintetto in quattro movimenti per pianoforte e quartetto d’archi, composto tra agosto e ottobre 1887. Il secondo movimento è intitolato «Dumka» e il terzo «Furiant»; la prima esecuzione ebbe luogo a Praga nel gennaio 1888."
+      },
+      "titles": {
+        "de": "Klavierquintett Nr. 2 A-Dur",
+        "fr": "Quintette avec piano n° 2 en la majeur",
+        "es": "Quinteto con piano n.º 2 en la mayor",
+        "it": "Quintetto con pianoforte n. 2 in la maggiore"
+      }
+    },
+    "franck-piano-quintet": {
+      "original": "Quintette en fa mineur",
+      "summary": {
+        "ja": "1879年に作曲され、カミーユ・サン＝サーンスに献呈された、ピアノと弦楽四重奏のための3楽章の五重奏曲です。1880年1月17日にパリで、サン＝サーンスのピアノとマルシック四重奏団によって初演されました。",
+        "en": "A three-movement quintet for piano and string quartet, composed in 1879 and dedicated to Camille Saint-Saëns. It was first performed in Paris on 17 January 1880 by Saint-Saëns at the piano with the Marsick Quartet.",
+        "de": "Ein dreisätziges Quintett für Klavier und Streichquartett, 1879 komponiert und Camille Saint-Saëns gewidmet. Die Uraufführung fand am 17. Januar 1880 in Paris statt, mit Saint-Saëns am Klavier und dem Marsick-Quartett.",
+        "fr": "Quintette en trois mouvements pour piano et quatuor à cordes, composé en 1879 et dédié à Camille Saint-Saëns. Il a été créé à Paris le 17 janvier 1880 par Saint-Saëns au piano et le Quatuor Marsick.",
+        "es": "Quinteto en tres movimientos para piano y cuarteto de cuerda, compuesto en 1879 y dedicado a Camille Saint-Saëns. Se estrenó en París el 17 de enero de 1880, con Saint-Saëns al piano y el Cuarteto Marsick.",
+        "it": "Quintetto in tre movimenti per pianoforte e quartetto d’archi, composto nel 1879 e dedicato a Camille Saint-Saëns. Fu eseguito per la prima volta a Parigi il 17 gennaio 1880 da Saint-Saëns al pianoforte con il Quartetto Marsick."
+      },
+      "titles": {
+        "de": "Klavierquintett f-Moll",
+        "fr": "Quintette avec piano en fa mineur",
+        "es": "Quinteto con piano en fa menor",
+        "it": "Quintetto con pianoforte in fa minore"
+      }
+    },
+    "faure-piano-quintet-2": {
+      "original": "Quintette pour piano et cordes n° 2 en ut mineur, op. 115",
+      "summary": {
+        "ja": "1919〜21年に作曲され、作曲家ポール・デュカスに献呈された、ピアノと弦楽四重奏のための4楽章の五重奏曲です。1921年5月21日にパリ音楽院で初演されました。",
+        "en": "A four-movement quintet for piano and string quartet, composed in 1919–21 and dedicated to the composer Paul Dukas. It was first performed at the Paris Conservatoire on 21 May 1921.",
+        "de": "Ein viersätziges Quintett für Klavier und Streichquartett, 1919–21 komponiert und dem Komponisten Paul Dukas gewidmet. Die Uraufführung fand am 21. Mai 1921 im Pariser Conservatoire statt.",
+        "fr": "Quintette en quatre mouvements pour piano et quatuor à cordes, composé en 1919–21 et dédié au compositeur Paul Dukas. Il a été créé au Conservatoire de Paris le 21 mai 1921.",
+        "es": "Quinteto en cuatro movimientos para piano y cuarteto de cuerda, compuesto en 1919–21 y dedicado al compositor Paul Dukas. Se estrenó en el Conservatorio de París el 21 de mayo de 1921.",
+        "it": "Quintetto in quattro movimenti per pianoforte e quartetto d’archi, composto nel 1919–21 e dedicato al compositore Paul Dukas. Fu eseguito per la prima volta al Conservatorio di Parigi il 21 maggio 1921."
+      },
+      "titles": {
+        "de": "Klavierquintett Nr. 2 c-Moll",
+        "fr": "Quintette avec piano n° 2 en ut mineur",
+        "es": "Quinteto con piano n.º 2 en do menor",
+        "it": "Quintetto con pianoforte n. 2 in do minore"
+      }
+    },
+    "elgar-piano-quintet": {
+      "summary": {
+        "ja": "1918〜19年に作曲され、アーネスト・ニューマンに献呈された、ピアノと弦楽四重奏のための3楽章の五重奏曲です。1919年5月21日に初演され、同じ年に出版されました。",
+        "en": "A three-movement quintet for piano and string quartet, composed in 1918–19 and dedicated to Ernest Newman. It was first performed on 21 May 1919 and published the same year.",
+        "de": "Ein dreisätziges Quintett für Klavier und Streichquartett, 1918–19 komponiert und Ernest Newman gewidmet. Es wurde am 21. Mai 1919 uraufgeführt und im selben Jahr veröffentlicht.",
+        "fr": "Quintette en trois mouvements pour piano et quatuor à cordes, composé en 1918–19 et dédié à Ernest Newman. Il a été créé le 21 mai 1919 et publié la même année.",
+        "es": "Quinteto en tres movimientos para piano y cuarteto de cuerda, compuesto en 1918–19 y dedicado a Ernest Newman. Se estrenó el 21 de mayo de 1919 y se publicó ese mismo año.",
+        "it": "Quintetto in tre movimenti per pianoforte e quartetto d’archi, composto nel 1918–19 e dedicato a Ernest Newman. Fu eseguito per la prima volta il 21 maggio 1919 e pubblicato nello stesso anno."
+      },
+      "titles": {
+        "de": "Klavierquintett a-Moll",
+        "fr": "Quintette avec piano en la mineur",
+        "es": "Quinteto con piano en la menor",
+        "it": "Quintetto con pianoforte in la minore"
+      }
+    },
+    "saint-saens-piano-quintet": {
+      "original": "Quintette pour piano et cordes en la mineur, op. 14",
+      "summary": {
+        "ja": "1853年か1855年に作曲された、4楽章のピアノ五重奏曲です。ピアノと弦楽四重奏に、任意でコントラバスを加えられる編成で書かれ、シャルロット・マッソンに献呈されました。",
+        "en": "A four-movement piano quintet, composed in 1853 or 1855. It is scored for piano and string quartet with an optional double bass, and is dedicated to Charlotte Masson.",
+        "de": "Ein viersätziges Klavierquintett, 1853 oder 1855 komponiert. Es ist für Klavier und Streichquartett mit Kontrabass ad libitum gesetzt und Charlotte Masson gewidmet.",
+        "fr": "Quintette avec piano en quatre mouvements, composé en 1853 ou 1855. Il est écrit pour piano et quatuor à cordes avec contrebasse ad libitum, et dédié à Charlotte Masson.",
+        "es": "Quinteto con piano en cuatro movimientos, compuesto en 1853 o 1855. Está escrito para piano y cuarteto de cuerda con contrabajo ad libitum, y dedicado a Charlotte Masson.",
+        "it": "Quintetto con pianoforte in quattro movimenti, composto nel 1853 o nel 1855. È scritto per pianoforte e quartetto d’archi con contrabbasso ad libitum, ed è dedicato a Charlotte Masson."
+      },
+      "titles": {
+        "de": "Klavierquintett a-Moll",
+        "fr": "Quintette avec piano en la mineur",
+        "es": "Quinteto con piano en la menor",
+        "it": "Quintetto con pianoforte in la minore"
+      }
+    },
+    "franck-violin-sonata": {
+      "original": "Sonate pour piano et violon en la majeur",
+      "aliases": [
+        "フランクのソナタ",
+        "Franck Violin Sonata"
+      ],
+      "summary": {
+        "ja": "1886年に作曲され、ヴァイオリン奏者ウジェーヌ・イザイに献呈された4楽章のソナタです。同じ年の12月16日に、ブリュッセルでイザイのヴァイオリンとマリー＝レオンティーヌ・ボルド＝ペーヌのピアノによって初演されました。",
+        "en": "A four-movement sonata composed in 1886 and dedicated to the violinist Eugène Ysaÿe. Ysaÿe gave the first performance in Brussels on 16 December 1886, with Marie-Léontine Bordes-Pène at the piano.",
+        "de": "Eine viersätzige Sonate, 1886 komponiert und dem Geiger Eugène Ysaÿe gewidmet. Ysaÿe spielte die Uraufführung am 16. Dezember 1886 in Brüssel, mit Marie-Léontine Bordes-Pène am Klavier.",
+        "fr": "Sonate en quatre mouvements composée en 1886 et dédiée au violoniste Eugène Ysaÿe. Ysaÿe l’a créée à Bruxelles le 16 décembre 1886, avec Marie-Léontine Bordes-Pène au piano.",
+        "es": "Sonata en cuatro movimientos compuesta en 1886 y dedicada al violinista Eugène Ysaÿe. Ysaÿe la estrenó en Bruselas el 16 de diciembre de 1886, con Marie-Léontine Bordes-Pène al piano.",
+        "it": "Sonata in quattro movimenti composta nel 1886 e dedicata al violinista Eugène Ysaÿe. Ysaÿe la eseguì per la prima volta a Bruxelles il 16 dicembre 1886, con Marie-Léontine Bordes-Pène al pianoforte."
+      },
+      "titles": {
+        "de": "Violinsonate A-Dur",
+        "fr": "Sonate pour violon et piano en la majeur",
+        "es": "Sonata para violín y piano en la mayor",
+        "it": "Sonata per violino e pianoforte in la maggiore"
+      }
+    },
+    "holst-st-pauls-suite": {
+      "aliases": [
+        "St Paul's Suite",
+        "セントポール組曲"
+      ],
+      "summary": {
+        "ja": "1912〜13年に作曲され、セント・ポール女学校のオーケストラに献呈された、弦楽合奏のための4楽章の組曲です。終楽章には「ダーガソン」という副題が付いています。",
+        "en": "A four-movement suite for string orchestra, composed in 1912–13 and dedicated to the orchestra of St Paul’s Girls’ School. The finale is subtitled “The Dargason”.",
+        "de": "Eine viersätzige Suite für Streichorchester, 1912–13 komponiert und dem Orchester der St Paul’s Girls’ School gewidmet. Das Finale trägt den Untertitel „The Dargason“.",
+        "fr": "Suite en quatre mouvements pour orchestre à cordes, composée en 1912–13 et dédiée à l’orchestre de la St Paul’s Girls’ School. Le finale a pour sous-titre « The Dargason ».",
+        "es": "Suite en cuatro movimientos para orquesta de cuerda, compuesta en 1912–13 y dedicada a la orquesta de la St Paul’s Girls’ School. El final lleva el subtítulo «The Dargason».",
+        "it": "Suite in quattro movimenti per orchestra d’archi, composta nel 1912–13 e dedicata all’orchestra della St Paul’s Girls’ School. Il finale ha il sottotitolo «The Dargason»."
+      }
+    },
+    "rieding-violin-concerto-op35": {
+      "aliases": [
+        "Violin Concerto No.2",
+        "ヴァイオリン協奏曲第2番"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのために書かれた、3楽章の協奏曲です。1909年にライプツィヒのボスワース社から出版され、IMSLP では「ヴァイオリン協奏曲第2番」の題で載っています。",
+        "en": "A three-movement concerto written for violin and piano. It was published in Leipzig by Bosworth & Co. in 1909, and is listed on IMSLP as Violin Concerto No. 2.",
+        "de": "Ein dreisätziges Konzert für Violine und Klavier. Es erschien 1909 in Leipzig bei Bosworth & Co. und ist bei IMSLP als Violinkonzert Nr. 2 verzeichnet.",
+        "fr": "Concerto en trois mouvements écrit pour violon et piano. Publié à Leipzig par Bosworth & Co. en 1909, il figure sur IMSLP sous le titre Concerto pour violon n° 2.",
+        "es": "Concierto en tres movimientos escrito para violín y piano. Se publicó en Leipzig en Bosworth & Co. en 1909 y figura en IMSLP como Concierto para violín n.º 2.",
+        "it": "Concerto in tre movimenti scritto per violino e pianoforte. Fu pubblicato a Lipsia da Bosworth & Co. nel 1909 e su IMSLP è indicato come Concerto per violino n. 2."
+      },
+      "titles": {
+        "de": "Violinkonzert h-Moll",
+        "fr": "Concerto pour violon en si mineur",
+        "es": "Concierto para violín en si menor",
+        "it": "Concerto per violino in si minore"
+      }
     }
   }
 }
