@@ -22,6 +22,23 @@ export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[
   { key: "web", items: ["webIndex", "personal", "company", "dx"] },
 ];
 
+// 2026-12-13 向山さんの YES（claude-hub #261）: 見出しを押したら、そのまとまりのページへ移る。▼ は別のボタンで下のメニューを開閉する
+// - STRAURA Open → ホーム（無料の楽譜・講師検索の入口を兼ねる）
+// - 音楽サービス → まとめのページ（/services/music/。6 言語）
+// - Web・AI → ホームページ制作の入口（/business/web/。作る・作ったあとの 4 つの商品の説明がある。日本語・英語だけ）
+export const musicServicesPath = "/services/music/";
+
+export function groupHref(key: NavGroupKey, locale: Locale): string {
+  switch (key) {
+    case "open":
+      return localizedPath(locale, pagePaths.home);
+    case "music":
+      return localizedPath(locale, musicServicesPath);
+    case "web":
+      return localizedPath(businessLocale(locale), businessPaths.web);
+  }
+}
+
 export function navItemHref(key: NavItemKey, locale: Locale): string {
   const b = businessLocale(locale);
   switch (key) {
@@ -56,6 +73,8 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
 
 /** いま開いているページ（言語を除いたパス）がどのまとまりに属するか（ヘッダーのタブに印を付ける） */
 export function currentGroup(path: string): NavGroupKey | null {
+  if (path === "/") return "open";
+  if (path.startsWith(musicServicesPath)) return "music";
   if (path.startsWith("/scores/") || path.startsWith("/composers/") || path.startsWith("/teachers/") || path.startsWith("/tools/") || path.startsWith("/list/")) return "open";
   if (["/lessons/", "/bowing/", "/recording/", "/performance/", "/apply/"].some((p) => path.startsWith(p))) return "music";
   if (path.startsWith("/business/")) return "web";

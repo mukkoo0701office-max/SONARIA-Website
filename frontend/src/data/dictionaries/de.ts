@@ -67,6 +67,11 @@ export const de: Dictionary = {
       webIndex: { label: "Web & KI im Überblick", desc: "Alle Angebote auf einen Blick" },
       dx: { label: "Digitalisierung", desc: "Digitale Werkzeuge für Schulen und Geschäfte" },
     },
+    groupMenuOpen: (group) => `Menü „${group}“ öffnen`,
+    groupMenuClose: (group) => `Menü „${group}“ schließen`,
+    subNavLabel: (group) => `Seiten: ${group}`,
+    searchOpen: "Notensuche öffnen",
+    searchClose: "Notensuche schließen",
   },
   footer: {
     siteLinksHeading: "Seiten",
@@ -143,6 +148,7 @@ export const de: Dictionary = {
     suggestNumbers: "Werke nach Nummer",
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
+    clearInput: "Eingabe löschen",
   },
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
@@ -731,6 +737,19 @@ export const de: Dictionary = {
   },
   services: {
     priceLater: "Die Preise werden in Kürze bekannt gegeben.",
+  },
+  musicServices: {
+    metaTitle: "Musik-Services",
+    metaDescription: "Die Musik-Services von STRAURA: Geigenunterricht, Fingersätze und Striche in Ihren Noten, Remote-Aufnahmen mit Live-Geige und Auftritte bei Konzerten und Veranstaltungen.",
+    heading: "Musik-Services",
+    lead: "Angebote für Streicherinnen und Streicher und für alle, die einen echten Live-Klang brauchen. Wählen Sie das passende Angebot; Einzelheiten und die Anmeldung finden Sie auf der jeweiligen Seite.",
+    items: {
+      lessons: { title: "Unterricht", body: "Geigenunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Auch Erwachsene, die neu anfangen, sind willkommen. Der Unterricht findet vor Ort in Ota-ku, Tokio, oder als Hausbesuch statt.", cta: "Mehr zum Unterricht" },
+      bowing: { title: "Striche & Fingersätze", body: "Für den Fall, dass offene Fingersätze und Striche das Üben bremsen. Wir tragen Fingersätze und Striche in Ihre Noten ein, die Spielbarkeit und Musikalität verbinden (Violine).", cta: "Mehr zu Strichen & Fingersätzen" },
+      recording: { title: "Aufnahmeanfragen", body: "Live-Geige für Songs, Film- und Videoproduktionen, Hintergrund- und Filmmusik sowie Demo- und Wettbewerbsaufnahmen. Die Aufnahme erfolgt aus der Ferne, allein über den Austausch von Dateien, in jedem Genre.", cta: "Mehr zu Aufnahmeanfragen" },
+      performance: { title: "Auftrittsanfragen", body: "Wir spielen bei Konzerten, Veranstaltungen, Feiern und Empfängen. Nennen Sie uns Datum, Budget und Besetzung; wir prüfen die Angaben und senden Ihnen ein Angebot.", cta: "Mehr zu Auftrittsanfragen" },
+    },
+    priceNote: "Die Preise finden Sie auf der Seite des jeweiligen Angebots.",
   },
   forms: {
     steps: { label: "Fortschritt", edit: "Angaben", confirm: "Prüfen", done: "Fertig", current: "(aktueller Schritt)" },

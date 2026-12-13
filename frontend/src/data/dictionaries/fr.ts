@@ -67,6 +67,11 @@ export const fr: Dictionary = {
       webIndex: { label: "Web & IA : présentation", desc: "Tous les services en un coup d’œil" },
       dx: { label: "Transformation numérique", desc: "Outils numériques pour écoles et boutiques" },
     },
+    groupMenuOpen: (group) => `Ouvrir le menu « ${group} »`,
+    groupMenuClose: (group) => `Fermer le menu « ${group} »`,
+    subNavLabel: (group) => `Pages : ${group}`,
+    searchOpen: "Ouvrir la recherche de partitions",
+    searchClose: "Fermer la recherche de partitions",
   },
   footer: {
     siteLinksHeading: "Pages du site",
@@ -143,6 +148,7 @@ export const fr: Dictionary = {
     suggestNumbers: "Œuvres par numéro",
     suggestOtherWorks: "Autres œuvres",
     suggestSubmit: "Rechercher avec ces critères",
+    clearInput: "Effacer",
   },
   homeIntro: {
     title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
@@ -731,6 +737,19 @@ export const fr: Dictionary = {
   },
   services: {
     priceLater: "Les tarifs seront bientôt annoncés.",
+  },
+  musicServices: {
+    metaTitle: "Services musicaux",
+    metaDescription: "Les services musicaux de STRAURA : cours de violon, doigtés et coups d’archet notés sur votre partition, enregistrement à distance de violon en direct et prestations pour concerts et événements.",
+    heading: "Services musicaux",
+    lead: "Des services pour les instrumentistes à cordes et pour tous ceux qui ont besoin d’un vrai son acoustique. Choisissez celui qui correspond à votre projet ; chaque page présente le détail et la marche à suivre.",
+    items: {
+      lessons: { title: "Cours", body: "Cours de violon pour enfants, étudiants et adultes en activité, quels que soient l’âge et l’expérience. Les adultes débutants sont les bienvenus. Les cours ont lieu en présentiel à Ota-ku, Tokyo, ou à domicile.", cta: "En savoir plus sur les cours" },
+      bowing: { title: "Coups d’archet et doigtés", body: "Pour les moments où des doigtés et des coups d’archet non fixés freinent votre travail. Nous notons sur votre partition des doigtés et des coups d’archet qui allient jouabilité et musicalité (violon).", cta: "En savoir plus sur les doigtés" },
+      recording: { title: "Enregistrement", body: "Ajoutez un vrai violon à vos chansons, vidéos, musiques d’ambiance et de film, maquettes ou morceaux de concours. L’enregistrement se fait à distance, uniquement par échange de fichiers, quel que soit le genre.", cta: "En savoir plus sur l’enregistrement" },
+      performance: { title: "Demandes de concert", body: "Nous jouons lors de concerts, d’événements, de cérémonies et de réceptions. Indiquez-nous la date, le budget et la formation : nous examinons votre demande et vous envoyons un devis.", cta: "En savoir plus sur les concerts" },
+    },
+    priceNote: "Les tarifs figurent sur la page de chaque service.",
   },
   forms: {
     steps: { label: "Progression", edit: "Saisie", confirm: "Vérification", done: "Terminé", current: "(étape actuelle)" },

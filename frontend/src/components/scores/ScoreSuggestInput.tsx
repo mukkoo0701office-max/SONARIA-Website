@@ -15,7 +15,7 @@ import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import { formLabel } from "@/lib/scores/forms";
 import { suggest, type SuggestComposer } from "@/lib/scores/suggest";
 import { facetKinds, facetSuggest, matchesFacets, type FacetKind, type FacetLabels, type FacetSel } from "@/lib/scores/facetSuggest";
-import { formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
+import { emptySelection, formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
 
 /** 検索欄の中身: 選んだ条件（作曲家・曲種・作品）、編成・楽器などの絞り込み（facets）、打っている文字 */
 export type SuggestValue = { sel: Selection; q: string; facets?: FacetSel };
@@ -301,8 +301,27 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
             placeholder={chips.length ? "" : placeholder}
-            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
+            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
+          {/* 2026-12-13（claude-hub #261・#262 ③）: 入力や条件があるあいだは、中身を全部消すボタンを常に出す。
+              ブラウザが出す消すボタン（type="search"）は端末によって出たり出なかったりするので、自前で持つ */}
+          {(q !== "" || chips.length > 0) && (
+            <button
+              type="button"
+              aria-label={t.clearInput}
+              title={t.clearInput}
+              // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                onChange({ sel: emptySelection, q: "", facets: {} });
+                setActive(-1);
+                focusInput();
+              }}
+              className="-my-1 ml-auto flex h-10 w-10 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle hover:text-ink"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
           {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き） */}
           <SearchIconButton label={t.suggestSubmit} onClick={submit} />
         </div>

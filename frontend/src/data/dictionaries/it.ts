@@ -67,6 +67,11 @@ export const it: Dictionary = {
       webIndex: { label: "Web e IA: panoramica", desc: "Tutti i servizi a colpo d’occhio" },
       dx: { label: "Trasformazione digitale", desc: "Strumenti digitali per scuole e negozi" },
     },
+    groupMenuOpen: (group) => `Apri il menu «${group}»`,
+    groupMenuClose: (group) => `Chiudi il menu «${group}»`,
+    subNavLabel: (group) => `Pagine: ${group}`,
+    searchOpen: "Apri la ricerca di spartiti",
+    searchClose: "Chiudi la ricerca di spartiti",
   },
   footer: {
     siteLinksHeading: "Pagine del sito",
@@ -143,6 +148,7 @@ export const it: Dictionary = {
     suggestNumbers: "Opere per numero",
     suggestOtherWorks: "Altre opere",
     suggestSubmit: "Cerca con questi criteri",
+    clearInput: "Cancella",
   },
   homeIntro: {
     title: "Spartiti classici e insegnanti di musica, in un unico posto.",
@@ -731,6 +737,19 @@ export const it: Dictionary = {
   },
   services: {
     priceLater: "I prezzi saranno annunciati a breve.",
+  },
+  musicServices: {
+    metaTitle: "Servizi musicali",
+    metaDescription: "I servizi musicali di STRAURA: lezioni di violino, diteggiature e arcate scritte sul tuo spartito, registrazione a distanza di violino dal vivo ed esibizioni per concerti ed eventi.",
+    heading: "Servizi musicali",
+    lead: "Servizi per chi suona uno strumento ad arco e per chi ha bisogno di un vero suono dal vivo. Scegli quello adatto al tuo scopo; in ogni pagina trovi i dettagli e come fare richiesta.",
+    items: {
+      lessons: { title: "Lezioni", body: "Lezioni di violino per bambini, studenti e adulti che lavorano, a qualunque età e livello di esperienza. Sono benvenuti anche gli adulti che iniziano da zero. Le lezioni si svolgono in presenza a Ota-ku, Tokyo, oppure a domicilio.", cta: "Scopri le lezioni" },
+      bowing: { title: "Arcate e diteggiature", body: "Per quando diteggiature e arcate ancora da decidere rallentano lo studio. Scriviamo sul tuo spartito diteggiature e arcate che uniscono comodità e musicalità (violino).", cta: "Scopri arcate e diteggiature" },
+      recording: { title: "Registrazioni", body: "Aggiungi un violino dal vivo a canzoni, video, musiche di sottofondo e colonne sonore, demo o brani per concorsi. È una registrazione a distanza, fatta solo con lo scambio di file, in qualsiasi genere.", cta: "Scopri le registrazioni" },
+      performance: { title: "Esibizioni", body: "Suoniamo a concerti, eventi, cerimonie e feste. Indicaci data, budget e organico: valuteremo i dettagli e ti invieremo un preventivo.", cta: "Scopri le esibizioni" },
+    },
+    priceNote: "I prezzi sono indicati nella pagina di ciascun servizio.",
   },
   forms: {
     steps: { label: "Avanzamento", edit: "Dati", confirm: "Verifica", done: "Fatto", current: "(passo attuale)" },

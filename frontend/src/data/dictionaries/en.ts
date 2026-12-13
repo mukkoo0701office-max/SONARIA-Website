@@ -67,6 +67,11 @@ export const en: Dictionary = {
       webIndex: { label: "Web & AI overview", desc: "All services at a glance" },
       dx: { label: "Business DX", desc: "Digital tools for studios and shops" },
     },
+    groupMenuOpen: (group) => `Open the ${group} menu`,
+    groupMenuClose: (group) => `Close the ${group} menu`,
+    subNavLabel: (group) => `${group} pages`,
+    searchOpen: "Open score search",
+    searchClose: "Close score search",
   },
   footer: {
     siteLinksHeading: "Site links",
@@ -143,6 +148,7 @@ export const en: Dictionary = {
     suggestNumbers: "Works by number",
     suggestOtherWorks: "Other works",
     suggestSubmit: "Search with these conditions",
+    clearInput: "Clear",
   },
   homeIntro: {
     title: "Classical scores and music teachers, all in one place.",
@@ -733,6 +739,19 @@ export const en: Dictionary = {
   },
   services: {
     priceLater: "Pricing will be announced soon.",
+  },
+  musicServices: {
+    metaTitle: "Music services",
+    metaDescription: "STRAURA’s music services: violin lessons, fingerings and bowings written into your score, remote recording of live violin, and performances for concerts and events.",
+    heading: "Music services",
+    lead: "Services for string players and for anyone who needs a live sound. Choose the one that fits your purpose, then see its page for details and how to apply.",
+    items: {
+      lessons: { title: "Lessons", body: "Violin lessons for children, students and working adults, whatever your age or experience. Adult beginners are welcome. Lessons take place in person in Ota-ku, Tokyo, or as home visits.", cta: "About lessons" },
+      bowing: { title: "Bowing & fingering", body: "For when undecided fingerings and bowings keep your practice from moving forward. We write fingerings and bowings into your score that balance playability and musicality (violin).", cta: "About bowing & fingering" },
+      recording: { title: "Recording requests", body: "Add a live violin to songs, film and video, background music and scores, or demo and competition tracks. It is a remote recording service handled entirely through file exchange, in any genre.", cta: "About recording requests" },
+      performance: { title: "Performance requests", body: "We perform at concerts, events, ceremonies and parties. Tell us the date, budget and ensemble, and we will review the details and send you a quote.", cta: "About performance requests" },
+    },
+    priceNote: "Prices are shown on each service page.",
   },
   forms: {
     steps: { label: "Progress", edit: "Details", confirm: "Review", done: "Done", current: "(current step)" },

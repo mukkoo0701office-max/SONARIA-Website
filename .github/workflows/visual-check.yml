@@ -53,6 +53,8 @@ jobs:
           node scripts/admin-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
           # Web・AI 顧問の申込ページと楽譜ページの直販広告の枠（docs/payments/ADVISORY_DESIGN.md）
           node scripts/advisory-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
+          # 上部メニュー（見出しでページへ・▼で開閉・サブナビ）とヘッダーの楽譜検索（claude-hub #261）
+          node scripts/nav-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
 
       - name: Save to ci/screenshots branch
         if: always()

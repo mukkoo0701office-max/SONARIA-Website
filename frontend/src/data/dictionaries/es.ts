@@ -67,6 +67,11 @@ export const es: Dictionary = {
       webIndex: { label: "Web e IA: resumen", desc: "Todos los servicios de un vistazo" },
       dx: { label: "Transformación digital", desc: "Herramientas digitales para escuelas y tiendas" },
     },
+    groupMenuOpen: (group) => `Abrir el menú «${group}»`,
+    groupMenuClose: (group) => `Cerrar el menú «${group}»`,
+    subNavLabel: (group) => `Páginas: ${group}`,
+    searchOpen: "Abrir la búsqueda de partituras",
+    searchClose: "Cerrar la búsqueda de partituras",
   },
   footer: {
     siteLinksHeading: "Páginas del sitio",
@@ -143,6 +148,7 @@ export const es: Dictionary = {
     suggestNumbers: "Obras por número",
     suggestOtherWorks: "Otras obras",
     suggestSubmit: "Buscar con estas condiciones",
+    clearInput: "Borrar",
   },
   homeIntro: {
     title: "Partituras clásicas y profesores de música, en un solo lugar.",
@@ -731,6 +737,19 @@ export const es: Dictionary = {
   },
   services: {
     priceLater: "Los precios se anunciarán pronto.",
+  },
+  musicServices: {
+    metaTitle: "Servicios musicales",
+    metaDescription: "Los servicios musicales de STRAURA: clases de violín, digitaciones y arcos escritos en tu partitura, grabación a distancia de violín en vivo y actuaciones para conciertos y eventos.",
+    heading: "Servicios musicales",
+    lead: "Servicios para quienes tocan instrumentos de cuerda y para quien necesita un sonido en vivo. Elige el que se ajuste a lo que buscas; en cada página encontrarás los detalles y cómo solicitarlo.",
+    items: {
+      lessons: { title: "Clases", body: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. También son bienvenidos los adultos que empiezan desde cero. Las clases son presenciales en Ota-ku, Tokio, o a domicilio.", cta: "Más sobre las clases" },
+      bowing: { title: "Arcos y digitaciones", body: "Para cuando unas digitaciones y unos arcos sin decidir frenan tu práctica. Escribimos en tu partitura digitaciones y arcos que combinan comodidad y musicalidad (violín).", cta: "Más sobre arcos y digitaciones" },
+      recording: { title: "Grabaciones", body: "Añade un violín en vivo a canciones, vídeos, música de fondo y bandas sonoras, o maquetas y temas de concurso. Es una grabación a distancia que se hace solo con intercambio de archivos, en cualquier género.", cta: "Más sobre las grabaciones" },
+      performance: { title: "Actuaciones", body: "Tocamos en conciertos, eventos, ceremonias y fiestas. Cuéntanos la fecha, el presupuesto y la formación; revisaremos los detalles y te enviaremos un presupuesto.", cta: "Más sobre las actuaciones" },
+    },
+    priceNote: "Los precios aparecen en la página de cada servicio.",
   },
   forms: {
     steps: { label: "Progreso", edit: "Datos", confirm: "Revisión", done: "Listo", current: "(paso actual)" },

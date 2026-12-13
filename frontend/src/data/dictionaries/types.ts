@@ -69,6 +69,12 @@ export type Dictionary = {
     contact: string;
     groups: Record<NavGroupKey, { label: string; lead: string }>;
     items: Record<NavItemKey, { label: string; desc: string }>;
+    // 2026-12-13（claude-hub #261）: 見出しの横の ▼（一覧の開閉）・ページ上部のサブナビ・スマホの検索欄の開閉
+    groupMenuOpen: (group: string) => string;
+    groupMenuClose: (group: string) => string;
+    subNavLabel: (group: string) => string;
+    searchOpen: string;
+    searchClose: string;
   };
   footer: {
     siteLinksHeading: string;
@@ -129,6 +135,7 @@ export type Dictionary = {
     suggestNumbers: string; // 作曲家・曲種を選んだ後の作品の見出し（第6番など）
     suggestOtherWorks: string; // 曲種を判定できない作品の見出し
     suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
+    clearInput: string; // 検索欄の中身（文字と条件）を全部消すボタン（2026-12-13）
   };
   // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
   homeIntro: {
@@ -321,6 +328,16 @@ export type Dictionary = {
   };
   services: {
     priceLater: string;
+  };
+  // 音楽サービスのまとめのページ（/services/music/。2026-12-13 claude-hub #261）
+  musicServices: {
+    metaTitle: string;
+    metaDescription: string;
+    heading: string;
+    lead: string;
+    /** 各サービスの説明（誰の・何の役に立つか、2〜3文）とリンクの文言 */
+    items: Record<"lessons" | "bowing" | "recording" | "performance", { title: string; body: string; cta: string }>;
+    priceNote: string;
   };
   // 楽譜ライブラリ（作品・作曲家・カテゴリの自動生成ページ）
   // 申込・問い合わせフォームの共通の文言（演奏依頼の見積もり・講師登録）
