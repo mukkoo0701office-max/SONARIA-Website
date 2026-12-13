@@ -341,7 +341,7 @@ const adsEn: AdsLpCopy = {
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
-    titleParts: ["Ads for instrument shops ", "and workshops ", "on the score pages"],
+    titleParts: ["Ads for instrument shops and workshops ", "on the score pages"],
     lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
   },
   score: {
