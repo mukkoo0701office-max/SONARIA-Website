@@ -1029,6 +1029,28 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホームページ制作の販売ページ（個人向け）の見出し：区切り（span）ごとに1行に収まり、単語の途中で折れないか（2026-12-13 claude-hub #147）
+{
+  await section("web-personal-hero", async () => {
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const parts = await page.evaluate(() => {
+        const h1 = document.querySelector("main h1");
+        const lh = h1 ? parseFloat(getComputedStyle(h1).lineHeight) : 0;
+        return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
+      });
+      check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
+      for (const p of parts) check(`${width}: web/personal hero part "${p.text}" stays on one line`, p.lines === 1, String(p.lines));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${width}: web/personal has no horizontal overflow`, overflow <= 0, String(overflow));
+      await page.screenshot({ path: `${outDir}/w${width}-hero-business-web-personal.png` });
+      await context.close();
+    }
+  });
+}
+
 // 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
 // 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
 {
