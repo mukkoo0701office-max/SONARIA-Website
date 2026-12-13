@@ -9867,6 +9867,258 @@
       "source": "workText:rieding-violin-concerto-op35",
       "sourceHash": "4575b8ad4307e92f",
       "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "de",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "fr",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "es",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-cello-sonata-op65",
+      "locale": "it",
+      "source": "workText:chopin-cello-sonata-op65",
+      "sourceHash": "4f7e17e065574d11",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "de",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "fr",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "es",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-2",
+      "locale": "it",
+      "source": "workText:mendelssohn-cello-sonata-2",
+      "sourceHash": "68ef89e6295dca17",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:mendelssohn-cello-sonata-1",
+      "sourceHash": "a760e7f7394dc6ea",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "de",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "fr",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "es",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-string-quartet-no3-k156",
+      "locale": "it",
+      "source": "workText:mozart-string-quartet-no3-k156",
+      "sourceHash": "52110f5cc468bcf8",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:saint-saens-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:saint-saens-cello-sonata-1",
+      "sourceHash": "512a6a9853f99c08",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "de",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "fr",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "es",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-cello-sonata",
+      "locale": "it",
+      "source": "workText:grieg-cello-sonata",
+      "sourceHash": "cff6c87ec6f2d4fb",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "de",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "fr",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "es",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-viola-sonata-1",
+      "locale": "it",
+      "source": "workText:brahms-viola-sonata-1",
+      "sourceHash": "19729dab4e9169c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:brahms-cello-sonata-1",
+      "sourceHash": "23f51340ba4fa44a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "de",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "fr",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "es",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-divertimento-k138",
+      "locale": "it",
+      "source": "workText:mozart-divertimento-k138",
+      "sourceHash": "2134143c33273d8a",
+      "status": "published"
     }
   ]
 }
