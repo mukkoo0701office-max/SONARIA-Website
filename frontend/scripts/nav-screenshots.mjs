@@ -49,6 +49,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   if (!mobile) {
     // 4. PC: カーソルを乗せると開き、ヘッダーから外すと閉じる
     await page.locator("#nav-tab-music").hover();
+    await page.waitForTimeout(400); // 通りすがりで開かないよう、少しとどまってから開く作り
     check(`${vp}: カーソルを乗せると一覧が開く`, (await page.locator("#nav-tab-music").getAttribute("aria-expanded")) === "true");
     await page.screenshot({ path: `${outDir}/nav-${vp}-ja-menu-hover.png` });
     await page.mouse.move(640, 840);

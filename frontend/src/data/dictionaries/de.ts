@@ -744,12 +744,12 @@ export const de: Dictionary = {
     heading: "Musik-Services",
     lead: "Angebote für Streicherinnen und Streicher und für alle, die einen echten Live-Klang brauchen. Wählen Sie das passende Angebot; Einzelheiten und die Anmeldung finden Sie auf der jeweiligen Seite.",
     items: {
-      lessons: { title: "Unterricht", body: "Geigenunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Auch Erwachsene, die neu anfangen, sind willkommen. Der Unterricht findet vor Ort in Ota-ku, Tokio, oder als Hausbesuch statt.", cta: "Mehr zum Unterricht" },
-      bowing: { title: "Striche & Fingersätze", body: "Für den Fall, dass offene Fingersätze und Striche das Üben bremsen. Wir tragen Fingersätze und Striche in Ihre Noten ein, die Spielbarkeit und Musikalität verbinden (Violine).", cta: "Mehr zu Strichen & Fingersätzen" },
+      lessons: { title: "Unterricht", body: "Geigenunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Auch Erwachsene, die neu anfangen, sind willkommen. Der Unterricht findet in Ota-ku, Tokio, statt; Hausbesuche sind in Tokio und Kanagawa möglich.", cta: "Mehr zum Unterricht" },
+      bowing: { title: "Striche & Fingersätze", body: "Für den Fall, dass offene Fingersätze und Striche das Üben bremsen. Wir tragen in die Notendaten, die Sie uns senden, Fingersätze und Striche ein, die Spielbarkeit und Musikalität verbinden. Das Angebot gilt für Violine; die Noten müssen frei von Urheberrechtsproblemen sein (etwa von IMSLP).", cta: "Mehr zu Strichen & Fingersätzen" },
       recording: { title: "Aufnahmeanfragen", body: "Live-Geige für Songs, Film- und Videoproduktionen, Hintergrund- und Filmmusik sowie Demo- und Wettbewerbsaufnahmen. Die Aufnahme erfolgt aus der Ferne, allein über den Austausch von Dateien, in jedem Genre.", cta: "Mehr zu Aufnahmeanfragen" },
       performance: { title: "Auftrittsanfragen", body: "Wir spielen bei Konzerten, Veranstaltungen, Feiern und Empfängen. Nennen Sie uns Datum, Budget und Besetzung; wir prüfen die Angaben und senden Ihnen ein Angebot.", cta: "Mehr zu Auftrittsanfragen" },
     },
-    priceNote: "Die Preise finden Sie auf der Seite des jeweiligen Angebots.",
+    priceNote: "Die Preise finden Sie auf der Seite des jeweiligen Angebots. Für Auftritte erstellen wir ein Angebot nach Ihrer Anfrage.",
   },
   forms: {
     steps: { label: "Fortschritt", edit: "Angaben", confirm: "Prüfen", done: "Fertig", current: "(aktueller Schritt)" },

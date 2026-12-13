@@ -72,9 +72,33 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [searchOpen, open]);
 
-  // PC: マウスを見出しに乗せたら一覧を開き、ヘッダーから外れたら閉じる（タッチ・ペンでは開かない。▼ で開閉する）
+  // PC: マウスを見出しに乗せたら一覧を開き、ヘッダーから外れたら閉じる（タッチ・ペンでは開かない。▼ で開閉する）。
+  // 通りすがりで開かないよう、少しとどまったときだけ開く。乗せて開いた直後に ▼ を押しても閉じない（押した人は開いていてほしい）
+  const hoverTimer = useRef<number | null>(null);
+  const openedByHover = useRef<NavGroupKey | null>(null);
+  useEffect(() => () => {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+  }, []);
   const hoverOpen = (key: NavGroupKey | null) => (event: ReactPointerEvent) => {
-    if (event.pointerType === "mouse") setOpen(key);
+    if (event.pointerType !== "mouse") return;
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(
+      () => {
+        openedByHover.current = key;
+        setOpen(key);
+      },
+      key ? 120 : 0,
+    );
+  };
+  const toggleGroup = (key: NavGroupKey) => {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+    setSearchOpen(false);
+    if (open === key && openedByHover.current === key) {
+      openedByHover.current = null;
+      return;
+    }
+    openedByHover.current = null;
+    setOpen((prev) => (prev === key ? null : key));
   };
 
   const openGroup = navGroups.find((g) => g.key === open);
@@ -150,10 +174,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                     aria-expanded={open === g.key}
                     aria-controls={panelId}
                     aria-label={open === g.key ? t.groupMenuClose(label) : t.groupMenuOpen(label)}
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setOpen((prev) => (prev === g.key ? null : g.key));
-                    }}
+                    onClick={() => toggleGroup(g.key)}
                     // スマホ: セルの右上の角に小さく置く（見出しの文字とアイコンは中央のまま）。sm 以上: 文字の横に並べる
                     className="absolute right-0 top-0 flex h-6 w-6 items-center justify-center rounded text-[10px] text-white/85 hover:bg-white/10 hover:text-white sm:static sm:h-auto sm:w-8 sm:flex-none"
                   >

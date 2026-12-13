@@ -744,12 +744,12 @@ export const es: Dictionary = {
     heading: "Servicios musicales",
     lead: "Servicios para quienes tocan instrumentos de cuerda y para quien necesita un sonido en vivo. Elige el que se ajuste a lo que buscas; en cada página encontrarás los detalles y cómo solicitarlo.",
     items: {
-      lessons: { title: "Clases", body: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. También son bienvenidos los adultos que empiezan desde cero. Las clases son presenciales en Ota-ku, Tokio, o a domicilio.", cta: "Más sobre las clases" },
-      bowing: { title: "Arcos y digitaciones", body: "Para cuando unas digitaciones y unos arcos sin decidir frenan tu práctica. Escribimos en tu partitura digitaciones y arcos que combinan comodidad y musicalidad (violín).", cta: "Más sobre arcos y digitaciones" },
+      lessons: { title: "Clases", body: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. También son bienvenidos los adultos que empiezan desde cero. Las clases son en Ota-ku, Tokio, y hay clases a domicilio en Tokio y Kanagawa.", cta: "Más sobre las clases" },
+      bowing: { title: "Arcos y digitaciones", body: "Para cuando unas digitaciones y unos arcos sin decidir frenan tu práctica. Escribimos en las partituras que nos envías digitaciones y arcos que combinan comodidad y musicalidad. El servicio es para violín, y las partituras deben estar libres de problemas de derechos de autor (por ejemplo, de IMSLP).", cta: "Más sobre arcos y digitaciones" },
       recording: { title: "Grabaciones", body: "Añade un violín en vivo a canciones, vídeos, música de fondo y bandas sonoras, o maquetas y temas de concurso. Es una grabación a distancia que se hace solo con intercambio de archivos, en cualquier género.", cta: "Más sobre las grabaciones" },
       performance: { title: "Actuaciones", body: "Tocamos en conciertos, eventos, ceremonias y fiestas. Cuéntanos la fecha, el presupuesto y la formación; revisaremos los detalles y te enviaremos un presupuesto.", cta: "Más sobre las actuaciones" },
     },
-    priceNote: "Los precios aparecen en la página de cada servicio.",
+    priceNote: "Los precios aparecen en la página de cada servicio. Las actuaciones se presupuestan según tu solicitud.",
   },
   forms: {
     steps: { label: "Progreso", edit: "Datos", confirm: "Revisión", done: "Listo", current: "(paso actual)" },

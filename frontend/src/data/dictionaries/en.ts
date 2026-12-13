@@ -746,12 +746,12 @@ export const en: Dictionary = {
     heading: "Music services",
     lead: "Services for string players and for anyone who needs a live sound. Choose the one that fits your purpose, then see its page for details and how to apply.",
     items: {
-      lessons: { title: "Lessons", body: "Violin lessons for children, students and working adults, whatever your age or experience. Adult beginners are welcome. Lessons take place in person in Ota-ku, Tokyo, or as home visits.", cta: "About lessons" },
-      bowing: { title: "Bowing & fingering", body: "For when undecided fingerings and bowings keep your practice from moving forward. We write fingerings and bowings into your score that balance playability and musicality (violin).", cta: "About bowing & fingering" },
+      lessons: { title: "Lessons", body: "Violin lessons for children, students and working adults, whatever your age or experience. Adult beginners are welcome. Lessons are held in Ota-ku, Tokyo, and visiting lessons are available within Tokyo and Kanagawa.", cta: "About lessons" },
+      bowing: { title: "Bowing & fingering", body: "For when undecided fingerings and bowings keep your practice from moving forward. We write fingerings and bowings that balance playability and musicality into the score data you send us. The service is for violin, and scores must be free of copyright issues (for example, from IMSLP).", cta: "About bowing & fingering" },
       recording: { title: "Recording requests", body: "Add a live violin to songs, film and video, background music and scores, or demo and competition tracks. It is a remote recording service handled entirely through file exchange, in any genre.", cta: "About recording requests" },
       performance: { title: "Performance requests", body: "We perform at concerts, events, ceremonies and parties. Tell us the date, budget and ensemble, and we will review the details and send you a quote.", cta: "About performance requests" },
     },
-    priceNote: "Prices are shown on each service page.",
+    priceNote: "Prices are shown on each service page. Performances are quoted to fit your request.",
   },
   forms: {
     steps: { label: "Progress", edit: "Details", confirm: "Review", done: "Done", current: "(current step)" },

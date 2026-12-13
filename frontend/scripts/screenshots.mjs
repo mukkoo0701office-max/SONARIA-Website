@@ -167,7 +167,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
   await page.fill("#quick-score-q", "ベート");
   await page.waitForTimeout(200);
-  const listbox = page.locator('[role="listbox"]').first();
+  // ヘッダーにも楽譜の検索欄がある（2026-12-13 claude-hub #261）ので、トップの欄がつながる一覧を指す
+  const listbox = page.locator(`[id="${await page.getAttribute("#quick-score-q", "aria-controls")}"]`);
   const optCount = await listbox.locator('[role="option"]').count();
   check(`${vpName}: autocomplete shows suggestions`, (await listbox.isVisible()) && optCount >= 2, `options=${optCount}`);
   check(`${vpName}: autocomplete input is a combobox`, (await page.getAttribute("#quick-score-q", "aria-expanded")) === "true");
@@ -623,7 +624,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           const img = document.querySelector("main img");
           const card = img?.closest("div.rounded-card, article.rounded-card") ?? img;
           const r = (el) => (el ? el.getBoundingClientRect() : null);
-          return { h1: h1 ? getComputedStyle(h1).fontSize : null, imgH: Math.round(r(img)?.height ?? -1), cardW: Math.round(r(card)?.width ?? -1), top: Math.round((r(card)?.top ?? -1) + window.scrollY) };
+          // 2026-12-13（claude-hub #261）: まとまりの中のページにはヘッダーの下にサブナビが出るので、本文（main）の上端からの距離で比べる
+          const main = document.querySelector("main");
+          return { h1: h1 ? getComputedStyle(h1).fontSize : null, imgH: Math.round(r(img)?.height ?? -1), cardW: Math.round(r(card)?.width ?? -1), top: Math.round((r(card)?.top ?? -1) - (r(main)?.top ?? 0)) };
         });
         rows.push({ page: `${lang}/${path}`, ...m });
         if (lang === "ja") await shot(page, `${vpName}-nav-${path}`, false);
@@ -739,7 +742,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.goto(`${base}/${lang}/profile/`, { waitUntil: "networkidle" });
     check(`${vpName}: ${lang} profile links to ${target} business page`, (await page.locator(`main a[href$="/${target}/business/"]`).count()) === 1);
     check(`${vpName}: ${lang} footer links to ${target} business page`, (await page.locator(`footer a[href$="/${target}/business/"]`).count()) === 1);
-    check(`${vpName}: ${lang} header has no business link`, (await page.locator('header a[href*="/business/"]').count()) === 0);
+    // 2026-12-13（claude-hub #261・向山さんの YES）: ヘッダーの「Web・AI」の見出しはホームページ制作の入口（/business/web/）へのリンクになった。
+    // 事業紹介（/business/）や業務DX へは、ヘッダーから直接つながない（一覧は ▼ で開いたときだけ）
+    check(`${vpName}: ${lang} header has no business index link`, (await page.locator('header a[href$="/business/"], header a[href*="/business/dx/"]').count()) === 0);
   }
   for (const lang of ["ja", "en"]) {
     for (const sub of ["", "dx/"]) {

@@ -744,12 +744,12 @@ export const it: Dictionary = {
     heading: "Servizi musicali",
     lead: "Servizi per chi suona uno strumento ad arco e per chi ha bisogno di un vero suono dal vivo. Scegli quello adatto al tuo scopo; in ogni pagina trovi i dettagli e come fare richiesta.",
     items: {
-      lessons: { title: "Lezioni", body: "Lezioni di violino per bambini, studenti e adulti che lavorano, a qualunque età e livello di esperienza. Sono benvenuti anche gli adulti che iniziano da zero. Le lezioni si svolgono in presenza a Ota-ku, Tokyo, oppure a domicilio.", cta: "Scopri le lezioni" },
-      bowing: { title: "Arcate e diteggiature", body: "Per quando diteggiature e arcate ancora da decidere rallentano lo studio. Scriviamo sul tuo spartito diteggiature e arcate che uniscono comodità e musicalità (violino).", cta: "Scopri arcate e diteggiature" },
+      lessons: { title: "Lezioni", body: "Lezioni di violino per bambini, studenti e adulti che lavorano, a qualunque età e livello di esperienza. Sono benvenuti anche gli adulti che iniziano da zero. Le lezioni si svolgono a Ota-ku, Tokyo, e sono possibili lezioni a domicilio a Tokyo e Kanagawa.", cta: "Scopri le lezioni" },
+      bowing: { title: "Arcate e diteggiature", body: "Per quando diteggiature e arcate ancora da decidere rallentano lo studio. Scriviamo sugli spartiti che ci invii diteggiature e arcate che uniscono comodità e musicalità. Il servizio è per violino e gli spartiti devono essere privi di problemi di diritto d’autore (per esempio, da IMSLP).", cta: "Scopri arcate e diteggiature" },
       recording: { title: "Registrazioni", body: "Aggiungi un violino dal vivo a canzoni, video, musiche di sottofondo e colonne sonore, demo o brani per concorsi. È una registrazione a distanza, fatta solo con lo scambio di file, in qualsiasi genere.", cta: "Scopri le registrazioni" },
       performance: { title: "Esibizioni", body: "Suoniamo a concerti, eventi, cerimonie e feste. Indicaci data, budget e organico: valuteremo i dettagli e ti invieremo un preventivo.", cta: "Scopri le esibizioni" },
     },
-    priceNote: "I prezzi sono indicati nella pagina di ciascun servizio.",
+    priceNote: "I prezzi sono indicati nella pagina di ciascun servizio. Per le esibizioni prepariamo un preventivo in base alla richiesta.",
   },
   forms: {
     steps: { label: "Avanzamento", edit: "Dati", confirm: "Verifica", done: "Fatto", current: "(passo attuale)" },
