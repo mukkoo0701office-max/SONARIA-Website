@@ -643,6 +643,22 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  await section("music-services", async () => {
+    // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
+    await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });
+    // 写真を全部読み込ませてから数える（要素があるだけでは、読み込まれて写っているか分からない）
+    const imgs = page.locator("main li img");
+    for (let k = 0; k < (await imgs.count()); k++) await imgs.nth(k).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll("main li img")].every((im) => im.complete && im.naturalWidth > 0), null, { timeout: 10000 }).catch(() => {});
+    const loaded = await imgs.evaluateAll((els) => els.filter((im) => im.complete && im.naturalWidth > 0).length);
+    check(`${vpName}: music services cards have loaded photos`, loaded === 4, String(loaded));
+    const navText = await page.locator("nav[aria-label] ul").first().innerText();
+    check(`${vpName}: nav label has no "Open"`, !/Open/.test(navText), navText.replace(/\s+/g, " "));
+    const msOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: music services has no horizontal overflow`, msOverflow <= 0, String(msOverflow));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await shot(page, `${vpName}-ja-music-services`);
+  });
   await section("library", async () => {
   // 独語の作品ページの表（2026-12-14 claude-hub #8）: 見出しが値に重ならない・調が独語の書き方（F-Dur）
   {
