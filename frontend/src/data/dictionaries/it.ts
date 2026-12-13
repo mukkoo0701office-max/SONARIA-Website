@@ -160,6 +160,9 @@ export const it: Dictionary = {
     suggestNumbers: "Opere per numero",
     suggestOtherWorks: "Altre opere",
     suggestSubmit: "Cerca con questi criteri",
+    suggestClear: "Cancella la ricerca",
+    suggestClose: "Chiudi i suggerimenti",
+    looseNote: "Nessuna opera contiene tutte le parole; vengono mostrate opere che ne contengono alcune",
   },
   homeIntro: {
     title: "Spartiti classici e insegnanti di musica, in un unico posto.",
@@ -1105,6 +1108,7 @@ export const it: Dictionary = {
   },
   library: {
     breadcrumb: "Percorso di navigazione",
+    backToSearch: "Torna alla ricerca di spartiti",
     home: "Home",
     scores: "Trova spartiti",
     composers: "Compositori",

@@ -160,6 +160,9 @@ export const es: Dictionary = {
     suggestNumbers: "Obras por número",
     suggestOtherWorks: "Otras obras",
     suggestSubmit: "Buscar con estas condiciones",
+    suggestClear: "Borrar la búsqueda",
+    suggestClose: "Cerrar sugerencias",
+    looseNote: "Ninguna obra contiene todas las palabras; se muestran obras que contienen algunas",
   },
   homeIntro: {
     title: "Partituras clásicas y profesores de música, en un solo lugar.",
@@ -1105,6 +1108,7 @@ export const es: Dictionary = {
   },
   library: {
     breadcrumb: "Ruta de navegación",
+    backToSearch: "Volver a la búsqueda de partituras",
     home: "Inicio",
     scores: "Buscar partituras",
     composers: "Compositores",

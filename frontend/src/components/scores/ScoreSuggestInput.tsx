@@ -160,6 +160,8 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   }, [q, stage, sel, works, scoped, facets, composers, locale, lc, t, recent, countOf, composerName]); // eslint-disable-line react-hooks/exhaustive-deps
   const showList = open && options.length > 0;
 
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
   function focusInput() {
     inputRef.current?.focus();
   }
@@ -303,8 +305,26 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             placeholder={chips.length ? "" : placeholder}
             className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
           />
-          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き） */}
-          <SearchIconButton label={t.suggestSubmit} onClick={submit} />
+          {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
+          {(q.trim() || chips.length > 0) && (
+            <button
+              type="button"
+              aria-label={t.suggestClear}
+              // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
+                focusInput();
+              }}
+              // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
+              className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
+              2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
+          {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
         </div>
         <span id={hintId} className="sr-only">
           {t.suggestHint}
@@ -316,6 +336,28 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           // 一覧をタップ・スクロールしても入力欄のフォーカスを外さない（外れると一覧が閉じる）
           onMouseDown={(e) => e.preventDefault()}
         >
+        {/* 2026-12-13 運営者の指示「予測が邪魔なときに畳みたい」: 一覧の右上に「候補を閉じる」。入力欄のフォーカスは保つので、そのまま打ち続けられる。
+            ほかにも、Esc キー・一覧の外をタップで閉じる（一般的なコンボボックスの作法） */}
+        <div className="flex justify-end border-b border-line">
+          <button
+            type="button"
+            tabIndex={-1}
+            onMouseDown={(e) => e.preventDefault()}
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              setOpen(false);
+              setActive(-1);
+            }}
+            onClick={() => {
+              setOpen(false);
+              setActive(-1);
+            }}
+            className="flex min-h-11 items-center gap-1 px-4 text-[13px] text-muted hover:bg-subtle"
+          >
+            {t.suggestClose}
+            <span aria-hidden="true" className="text-[16px] leading-none">×</span>
+          </button>
+        </div>
         <ul
           id={listId}
           role="listbox"
@@ -337,6 +379,20 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
                 aria-label={[o.group === "dym" ? `${t.suggestDidYouMean} ` : "", o.label, o.note ? ` ${o.note}` : "", o.sub ? (locale === "ja" ? `（${o.sub}）` : ` (${o.sub})`) : ""].join("")}
                 // タップ（指を離したとき）で選ぶ。スクロールのための指の動きでは選ばない
                 onClick={() => choose(o)}
+                // 2026-12-13 運営者の指示「予測検索をタッチしたあと文字カーソルが消え、続けて打てない」:
+                // スマホでは指を離した時点で選び、既定の動き（入力欄のフォーカスが外れる）を止める。指が10px以上動いたらスクロールとみなし選ばない
+                onTouchStart={(e) => {
+                  touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }}
+                onTouchEnd={(e) => {
+                  const st = touchStartRef.current;
+                  touchStartRef.current = null;
+                  if (!st) return;
+                  const tc = e.changedTouches[0];
+                  if (Math.abs(tc.clientX - st.x) > 10 || Math.abs(tc.clientY - st.y) > 10) return;
+                  e.preventDefault();
+                  choose(o);
+                }}
                 onMouseEnter={() => setActive(i)}
                 className={`cursor-pointer ${sep ? "mt-1 border-t border-line" : ""}`}
               >

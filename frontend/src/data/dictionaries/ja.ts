@@ -160,6 +160,9 @@ export const ja: Dictionary = {
     suggestNumbers: "作品番号",
     suggestOtherWorks: "その他の作品",
     suggestSubmit: "この条件で探す",
+    suggestClear: "検索欄を消す",
+    suggestClose: "候補を閉じる",
+    looseNote: "すべての語に当たる作品が無いため、一部の語に当たる作品を表示しています",
   },
   homeIntro: {
     title: "クラシック音楽の楽譜と講師を、ひとつの場所で。",
@@ -1136,6 +1139,7 @@ export const ja: Dictionary = {
   },
   library: {
     breadcrumb: "パンくずリスト",
+    backToSearch: "楽譜検索に戻る",
     home: "ホーム",
     scores: "楽譜を探す",
     composers: "作曲家",

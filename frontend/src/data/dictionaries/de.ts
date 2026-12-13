@@ -160,6 +160,9 @@ export const de: Dictionary = {
     suggestNumbers: "Werke nach Nummer",
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
+    suggestClear: "Suche leeren",
+    suggestClose: "Vorschläge schließen",
+    looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
@@ -1105,6 +1108,7 @@ export const de: Dictionary = {
   },
   library: {
     breadcrumb: "Brotkrumennavigation",
+    backToSearch: "Zurück zur Notensuche",
     home: "Start",
     scores: "Noten finden",
     composers: "Komponisten",

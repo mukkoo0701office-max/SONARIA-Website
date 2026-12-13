@@ -160,6 +160,9 @@ export const fr: Dictionary = {
     suggestNumbers: "Œuvres par numéro",
     suggestOtherWorks: "Autres œuvres",
     suggestSubmit: "Rechercher avec ces critères",
+    suggestClear: "Effacer la recherche",
+    suggestClose: "Fermer les suggestions",
+    looseNote: "Aucune œuvre ne contient tous les mots ; les œuvres contenant certains mots sont affichées",
   },
   homeIntro: {
     title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
@@ -1105,6 +1108,7 @@ export const fr: Dictionary = {
   },
   library: {
     breadcrumb: "Fil d’Ariane",
+    backToSearch: "Retour à la recherche de partitions",
     home: "Accueil",
     scores: "Trouver des partitions",
     composers: "Compositeurs",
