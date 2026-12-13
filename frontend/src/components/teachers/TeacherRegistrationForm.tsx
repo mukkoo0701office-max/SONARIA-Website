@@ -78,7 +78,7 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
       ...(photoPath ? { photo: photoPath } : {}),
       // 審査用（公開しない）
       private: { legalName: legalName.trim(), email: email.trim(), phone: phone.trim() },
-      agreements: { eligibility, publish, privacy: consent, ...(photoPath ? { photoRights: true } : {}) },
+      agreements: { eligibility, publish, privacy: consent, ...(photoPath ? { photoRights: photo.kind === "new" && photo.rights } : {}) },
     };
   }
 

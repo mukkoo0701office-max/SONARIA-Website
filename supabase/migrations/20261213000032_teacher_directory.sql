@@ -1117,6 +1117,10 @@ declare
   c private.teacher_directory_config;
   v_since timestamptz;
 begin
+  -- 日本時間の月曜 9 時以降で、前回から 6 日以上たっているときだけ作る（毎時の定期処理から呼ぶ）
+  if extract(isodow from (now() at time zone 'Asia/Tokyo')) <> 1 or extract(hour from (now() at time zone 'Asia/Tokyo')) < 9 then
+    return null;
+  end if;
   select * into c from private.teacher_directory_config where id = 1 for update;
   if c.last_digest_at is not null and c.last_digest_at > now() - interval '6 days' then
     return null;
@@ -1137,6 +1141,19 @@ begin
 end;
 $$;
 revoke all on function private.teacher_weekly_digest() from public, anon, authenticated;
+
+-- 掲載を始めていない状態で、掲載待ちが目安の人数に届いたか（人数そのものは返さない）
+create or replace function private.teacher_listing_ready()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select not c.listing_open and private.teacher_waiting_count() >= c.listing_threshold
+  from private.teacher_directory_config c where c.id = 1;
+$$;
+revoke all on function private.teacher_listing_ready() from public, anon, authenticated;
 
 -- ── 写真の掃除（決定 0014）: どの講師からも参照されていないファイルの名前を返す。削除は Edge Function teacher-check が Storage API で行う ──
 -- 公開バケット: photo_public_path から参照されていないもの／非公開バケット: photo_upload_path・photo_source_path から参照されていないもの

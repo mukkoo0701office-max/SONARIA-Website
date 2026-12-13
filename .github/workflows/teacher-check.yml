@@ -1,22 +1,15 @@
 # 講師の AI 確認（決定 0014）: 申請・変更の直後の確認が終わらなかった分（時間切れ・一時的な失敗・前日に上限で止まった分）を毎時続ける。
 # 処理は Edge Function teacher-check（Gemini の鍵はそちらだけが持つ）。ここは公開キーで呼ぶだけ（web-campaign-expire.yml と同じ形）
-# 毎週月曜 9:07（日本時間）は、週 1 回のまとめ（AI で自動公開した人数・掲載待ちの人数・今月の AI の利用額）を管理人にメールし、
-# 掲載待ちが目安（既定 20 人）に届いていたら、このリポジトリに Issue「講師の掲載待ちが目安に届いた」を 1 件だけ立てる（2026-12-13 運営者の決定）。
-# 返ってくるのは人数と金額だけ（個人情報は返さない）。
+# 週 1 回のまとめ（AI で自動公開した人数・掲載待ちの人数・今月の AI の利用額）は、関数が月曜 9 時以降の最初の回に管理人へメールする。
+# 掲載を始める前に掲載待ちが目安（既定 20 人）に届いたら、このリポジトリに Issue「講師の掲載待ちが目安に届いた」を立てる。
+# 閉じた Issue も含めて同じ題があれば立てないので、立つのは 1 回だけ（2026-12-13 運営者の決定）。関数が返すのは処理した件数と、届いたかどうかだけ。
 # リポジトリ変数 NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY が未設定なら何もしない。
 name: Teacher check
 
 on:
   schedule:
     - cron: "23 * * * *"
-    # 月曜 0:07 UTC = 日本時間 9:07
-    - cron: "7 0 * * 1"
   workflow_dispatch:
-    inputs:
-      digest:
-        description: "週のまとめを今すぐ作る（6 日以内に送っていれば何もしない）"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -45,26 +38,16 @@ jobs:
           [ "$code" = "200" ] || { echo "HTTP $code $(cat /tmp/r.txt)"; exit 1; }
           echo "処理した講師: $(cat /tmp/r.txt)"
 
-      - name: Weekly digest
-        if: github.event.schedule == '7 0 * * 1' || inputs.digest == true
+      - name: Open an issue once when enough teachers are waiting
         env:
-          URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured; skipping"; exit 0; fi
-          case "$URL" in http*) ;; *) URL="https://$URL" ;; esac
-          code=$(curl -sS -m 30 -o /tmp/d.json -w '%{http_code}' -X POST "${URL%/}/functions/v1/teacher-check" \
-            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{"action":"digest"}')
-          if [ "$code" = "404" ]; then echo "::notice::teacher-check がまだありません（Supabase deploy の前）"; exit 0; fi
-          [ "$code" = "200" ] || { echo "HTTP $code"; exit 1; }
-          if [ "$(jq -r '.digest == null' /tmp/d.json)" = "true" ]; then echo "今週のまとめは送信済み"; exit 0; fi
-          jq -r '.digest | "## 講師登録の週のまとめ\n- AI で自動公開: \(.autoPublished) 人\n- 管理人の確認待ち: \(.needsAdmin) 人\n- 掲載待ち: \(.waiting) 人／目安 \(.threshold) 人（掲載のスイッチ: \(if .listingOpen then "入" else "止" end)）\n- 今月の AI の利用額: \(.aiCostMicroUsd / 1000000) ドル"' /tmp/d.json >> "$GITHUB_STEP_SUMMARY"
-          reached=$(jq -r '.digest | (.listingOpen | not) and .waiting >= .threshold' /tmp/d.json)
-          if [ "$reached" = "true" ]; then
-            title="講師の掲載待ちが目安に届いた"
-            open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq 'length')
-            if [ "$open" = "0" ]; then
-              gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "掲載待ちの講師が目安の人数に届きました（人数は Actions の要約と、管理人へのまとめのメールにあります）。講師登録責任者は claude-hub の #50 に「講師の掲載を始めてよいか」の YES／NO を足してください。YES のあと、管理画面の講師の画面のスイッチで掲載を始めます。"
-            fi
+          [ -f /tmp/r.txt ] || exit 0
+          if [ "$(jq -r '.listingReady == true' /tmp/r.txt 2>/dev/null)" != "true" ]; then exit 0; fi
+          title="講師の掲載待ちが目安に届いた"
+          # 閉じたものも含めて同じ題の Issue があれば立てない（1 回だけ）
+          # 検索ではなく一覧（閉じたもの・PR を含む全件）を題の完全一致で数える。検索の取りこぼしで2回立てないため
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq "[.[] | select(.title == \"$title\")] | length" | awk '{s+=$1} END {print s+0}')
+          if [ "$found" = "0" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "掲載待ちの講師が目安の人数に届きました（人数は管理画面の講師の画面と、管理人への週のまとめのメールにあります）。講師登録責任者は claude-hub の #50 に「講師の掲載を始めてよいか」の YES／NO を足してください。YES のあと、管理画面の講師の画面のボタンで掲載を始めます。掲載を始めるときは、申請の完了画面と案内の「始まるときにメールでお知らせします」を、掲載中の文に差し替えます（決定 0014）。"
           fi

@@ -2,11 +2,11 @@
 // 呼び出し元: 毎時の定期処理（.github/workflows/teacher-check.yml。公開キーで呼ぶ）と、管理画面（写真を承認した直後）
 // - 本文 {} … 期限の来た講師を最大 5 人
 // - 本文 { id } … その講師だけ（期限が来ていれば）
-// - 本文 { action: "digest" } … 週 1 回のまとめ（管理人へのメール。人数と金額だけを返す。6 日以内に送っていれば何もしない）
+// - 週 1 回のまとめ（管理人へのメール）は、本文 {} の定期処理の中で送る。外から呼んで中身を読んだり、送る時刻を動かしたりはできない（検品の指摘 2026-12-13）
 // データベースの状態が示す仕事だけをするので、誰が何度呼んでも結果は同じ。送信元ごとの回数制限を掛ける
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { runTeacherChecks, weeklyDigest } from "../_shared/teacherCheck.ts";
+import { runTeacherChecks } from "../_shared/teacherCheck.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -38,15 +38,10 @@ Deno.serve(async (req) => {
   if (!sql) return json(503, { error: "not_configured" }, origin);
 
   let id: string | null = null;
-  let digest = false;
   try {
     const text = await req.text();
     if (text.length > 500) return json(413, { error: "too_large" }, origin);
-    const body = text ? (JSON.parse(text) as { id?: unknown; action?: unknown }) : {};
-    if (body.action !== undefined) {
-      if (body.action !== "digest") return json(400, { error: "invalid_action" }, origin);
-      digest = true;
-    }
+    const body = text ? (JSON.parse(text) as { id?: unknown }) : {};
     if (body.id !== undefined) {
       if (typeof body.id !== "string" || !UUID.test(body.id)) return json(400, { error: "invalid_id" }, origin);
       id = body.id;
@@ -59,10 +54,6 @@ Deno.serve(async (req) => {
   try {
     const rows = await sql`select private.rate_ok_ns(${ip}, 'teacher_check', ${maxPerHour}::int) as ok`;
     if (!(rows[0] as { ok: boolean } | undefined)?.ok) return json(429, { error: "rate_limited" }, origin);
-    if (digest) {
-      const r = await weeklyDigest(sql as never);
-      return json(200, r, origin);
-    }
     const r = await runTeacherChecks(sql as never, { id, limit: id ? 1 : 5, budgetMs: 50000 });
     return json(200, r, origin);
   } catch (e) {

@@ -84,7 +84,12 @@ begin
   assert jsonb_array_length(public.published_teachers()) = 0, 'listing closed hides teachers';
   assert private.teacher_waiting_count() = 1, 'waiting count';
   assert not exists (select 1 from private.teacher_listing_notify_targets(10)), 'no notify while closed';
+  assert not private.teacher_listing_ready(), 'not ready below threshold';
+  update private.teacher_directory_config set listing_threshold = 1 where id = 1;
+  assert private.teacher_listing_ready(), 'ready at threshold';
+  update private.teacher_directory_config set listing_threshold = 20 where id = 1;
   update private.teacher_directory_config set listing_open = true where id = 1;
+  assert not private.teacher_listing_ready(), 'not ready once open';
   assert (select count(*) from private.teacher_listing_notify_targets(10)) = 1, 'notify waiting teacher after opening';
   perform private.teacher_listing_notified(v_id);
   assert not exists (select 1 from private.teacher_listing_notify_targets(10)), 'notified once';

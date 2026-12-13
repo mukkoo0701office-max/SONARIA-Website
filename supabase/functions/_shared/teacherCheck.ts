@@ -315,7 +315,7 @@ export async function cleanupPhotos(sql: Sql): Promise<{ public: number; uploads
 }
 
 /** 順番待ちの講師を処理する。id を渡すとその講師だけ（期限が来ていれば。自動公開の直後の写真の複製のため 2 回まで） */
-export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number; cleaned?: { public: number; uploads: number }; notified?: { sent: number; skipped: number } }> {
+export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; limit?: number; budgetMs?: number } = {}): Promise<{ processed: number; cleaned?: { public: number; uploads: number }; notified?: { sent: number; skipped: number }; listingReady?: boolean }> {
   const started = Date.now();
   const limit = Math.min(Math.max(opts.limit ?? 5, 1), 20);
   const budget = opts.budgetMs ?? 45000;
@@ -338,9 +338,11 @@ export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; lim
     rounds++;
     if (opts.id && rounds >= 2) break;
   }
-  // 定期処理（id なし）のときだけ写真の掃除と、掲載開始の知らせの送り直しをする
+  // 定期処理（id なし）のときだけ、写真の掃除・掲載開始の知らせの送り直し・週のまとめ（月曜 9 時以降に週 1 回。管理人へのメールだけで、中身は返さない）をする
+  // listingReady: 掲載を始めていない状態で、掲載待ちが目安（既定 20 人）に届いたか。定期処理（GitHub Actions）が Issue を 1 回だけ立てるために使う
   let cleaned: { public: number; uploads: number } | undefined;
   let notified: { sent: number; skipped: number } | undefined;
+  let listingReady: boolean | undefined;
   if (!opts.id && Date.now() - started < budget) {
     try {
       cleaned = await cleanupPhotos(sql);
@@ -352,8 +354,24 @@ export async function runTeacherChecks(sql: Sql, opts: { id?: string | null; lim
     } catch (e) {
       console.error("listing notice failed", e instanceof Error ? e.message : "unknown");
     }
+    try {
+      await weeklyDigest(sql);
+    } catch (e) {
+      console.error("weekly digest failed", e instanceof Error ? e.message : "unknown");
+    }
+    try {
+      const r = (await sql`select private.teacher_listing_ready() as r`)[0] as { r: boolean } | undefined;
+      listingReady = r?.r === true;
+    } catch (e) {
+      console.error("listing ready failed", e instanceof Error ? e.message : "unknown");
+    }
   }
-  return { processed, ...(cleaned ? { cleaned } : {}), ...(notified && (notified.sent || notified.skipped) ? { notified } : {}) };
+  return {
+    processed,
+    ...(cleaned ? { cleaned } : {}),
+    ...(notified && (notified.sent || notified.skipped) ? { notified } : {}),
+    ...(listingReady !== undefined ? { listingReady } : {}),
+  };
 }
 
 // ── 掲載の開始の知らせと、週 1 回のまとめ（2026-12-13 運営者の決定） ─────────────────

@@ -109,7 +109,7 @@ export default function TeacherEditForm({ locale }: { locale: Locale }) {
       }
       photoPath = up.path;
     }
-    const r = await saveEditProfile(token, fields.value(), phone.trim(), photoPath, photo.kind === "remove", photoPath !== null);
+    const r = await saveEditProfile(token, fields.value(), phone.trim(), photoPath, photo.kind === "remove", photo.kind === "new" && photo.rights);
     setBusy(false);
     if (!r.ok && r.error === "invalid_token") {
       setToken(null);

@@ -89,7 +89,7 @@ Supabase の **Table Editor → submissions** に 1 件ずつ保存されます�
 
 ### 5-2. 講師ディレクトリ（AI の確認・講師本人の変更。決定 0014）
 
-1. **Gemini の鍵**: https://aistudio.google.com/apikey で API キーを作り、GitHub の Secrets に `GEMINI_API_KEY` で登録する（**有料の利用枠**。請求先（課金）を設定した Google Cloud のプロジェクトで作った鍵を使う。無料枠の鍵は使わない。未登録の間は AI を使わず、申請はすべて管理人の確認になる。決定 0014 の 2026-12-13 の表）。任意で Variables に `GEMINI_MODEL`（既定 `gemini-2.5-flash`）、`GEMINI_MONTHLY_LIMIT_USD`（AI の月の費用の上限。既定 5 ドル、0〜50）、`GEMINI_PRICE_INPUT_PER_M`・`GEMINI_PRICE_OUTPUT_PER_M`（100 万トークンあたりの単価。既定 0.30・2.50 ドル。料金が変わったら直す）
+1. **Gemini の鍵**: https://aistudio.google.com/apikey で API キーを作り、GitHub の Secrets に `GEMINI_API_KEY` で登録する（claude-hub の調べもの係の鍵は使い回さず、講師用の別のプロジェクトで作る。**有料の利用枠**。請求先（課金）を設定した Google Cloud のプロジェクトで作った鍵を使う。無料枠の鍵は使わない。未登録の間は AI を使わず、申請はすべて管理人の確認になる。決定 0014 の 2026-12-13 の表）。任意で Variables に `GEMINI_MODEL`（既定 `gemini-2.5-flash`）、`GEMINI_MONTHLY_LIMIT_USD`（AI の月の費用の上限。既定 5 ドル、0〜50）、`GEMINI_PRICE_INPUT_PER_M`・`GEMINI_PRICE_OUTPUT_PER_M`（100 万トークンあたりの単価。既定 0.30・2.50 ドル。料金が変わったら直す）
 2. **講師へのコードのメール**: Resend で独自ドメイン（例: straura.jp）を認証する（Resend の「Domains → Add Domain」で出る DNS のレコードを Cloudflare の DNS に追加し、「Verify」）。共用アドレス `onboarding@resend.dev` は Resend アカウント本人にしか届かないため、講師には送れない
 3. Variables に `TEACHER_MAIL_FROM` を登録する（例: `STRAURA <teacher@straura.jp>`。認証したドメインのアドレス）。`RESEND_API_KEY` は通知メールと共通
 4. 手順 2（Supabase deploy）をもう一度実行する。ログに「講師の AI 確認（Gemini）: 設定しました」「講師へのコードのメール: 設定しました」と出れば完了
