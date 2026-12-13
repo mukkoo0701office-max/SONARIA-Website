@@ -303,8 +303,25 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             placeholder={chips.length ? "" : placeholder}
             className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
           />
-          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き） */}
-          <SearchIconButton label={t.suggestSubmit} onClick={submit} />
+          {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
+          {(q.trim() || chips.length > 0) && (
+            <button
+              type="button"
+              aria-label={dict.scores.reset}
+              // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
+                focusInput();
+              }}
+              className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[18px] leading-none text-muted hover:bg-subtle"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
+              2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
+          {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
         </div>
         <span id={hintId} className="sr-only">
           {t.suggestHint}

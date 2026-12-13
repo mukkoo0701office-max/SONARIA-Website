@@ -1,6 +1,7 @@
 "use client";
 
 import { Chevron } from "./Disclosure";
+import { useSwipeToggle } from "./useSwipeToggle";
 
 type Props = {
   id: string; // 中身の要素の id（aria-controls に使う）
@@ -18,11 +19,19 @@ type Props = {
 // 以前はスマホだけ畳み PC（lg 以上）は常に表示していたが、画面幅にかかわらず既定で畳む。
 // 開閉ボタンに選択中の数を出し、開いたときの最後に「n 件を表示」（押すと畳んで結果の先頭へ）を置く
 export default function FilterPanel({ id, label, activeLabel, open, onToggle, showResultsLabel, onShowResults, children }: Props) {
+  // 見出しの帯と、開いたときの一番下の帯を上下にスワイプして開け閉めできる（2026-12-13）
+  const swipe = useSwipeToggle(open, (next) => {
+    if (next !== open) onToggle();
+  });
   return (
     <div className="mb-1">
       <button
         type="button"
-        onClick={onToggle}
+        onTouchStart={swipe.onTouchStart}
+        onTouchEnd={swipe.onTouchEnd}
+        onClick={() => {
+          if (!swipe.consumeClick()) onToggle();
+        }}
         aria-expanded={open}
         aria-controls={id}
         className="tactile flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
@@ -37,6 +46,21 @@ export default function FilterPanel({ id, label, activeLabel, open, onToggle, sh
         {children}
         <button type="button" onClick={onShowResults} className="tactile mt-2 w-full rounded-button border border-navy bg-navy px-5 py-3 text-[15px] font-bold text-white">
           {showResultsLabel}
+        </button>
+        {/* 閉じる帯：押すか上へスワイプで閉じる */}
+        <button
+          type="button"
+          onTouchStart={swipe.onTouchStart}
+          onTouchEnd={swipe.onTouchEnd}
+          onClick={() => {
+            if (!swipe.consumeClick()) onToggle();
+          }}
+          aria-controls={id}
+          aria-expanded={open}
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-control py-2 text-[13px] text-muted"
+        >
+          <Chevron open={open} />
+          <span>{label}</span>
         </button>
       </div>
     </div>
