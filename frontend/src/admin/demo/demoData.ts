@@ -387,6 +387,14 @@ export function createDemoData(today: Date = new Date()) {
     { kind: "general", views: 300, submissions: 14 },
   ];
 
+  // 販売ページの流れ（デモの架空の数字。管理画面の「アクセス」で ?demo_ga=1 のときだけ出る）
+  const salesFunnel = [
+    { product: "web" as const, view: 640, form: 48, submit: 9 },
+    { product: "advisory" as const, view: 210, form: 18, submit: 4 },
+    { product: "support" as const, view: 0, form: 12, submit: 3 },
+    { product: "ads" as const, view: 95, form: 0, submit: 0 },
+  ];
+
   // ── カレンダー ──
   const calendar: CalendarEvent[] = [
     // レッスンの【希望】（デモの予約申請 lr-1 と同じ日。押すとその日を選んだ状態で申請を開く）
@@ -514,6 +522,7 @@ export function createDemoData(today: Date = new Date()) {
     countries,
     scoreDownloads,
     formFunnel,
+    salesFunnel,
     calendar,
     notifications,
     notificationSettings,

@@ -10,6 +10,11 @@ import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
 const wait = <T,>(v: T) => new Promise<T>((resolve) => setTimeout(() => resolve(structuredClone(v)), 120));
 
+/** 撮影・確認用（デモだけ）: URL に ?demo_ga=1 があれば GA4 につながったように見せる */
+function demoGaConnected(): boolean {
+  return typeof window !== "undefined" && new URLSearchParams(window.location.search).has("demo_ga");
+}
+
 export function createDemoRepository(today: Date = new Date()): AdminRepository {
   const db: DemoDataset = createDemoData(today);
   let seq = 1000;
@@ -413,12 +418,15 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     listRevenue: () => wait(db.revenue),
 
     listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
-    analyticsConnected: () => wait(false),
+    // 撮影・確認用: URL に ?demo_ga=1 を付けたときだけ「GA4 につながった」デモにする（販売ページの流れの表を見るため）
+    analyticsConnected: () => wait(demoGaConnected()),
     // デモは実数を持たないので null（従来の足し算で表示する経路を見せる）
     trafficTotals: () => wait(null),
     trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),
+    // デモは GA4 につながっていないので null。?demo_ga=1 のときだけ、デモの架空の数字を出す
+    salesFunnel: () => wait(demoGaConnected() ? db.salesFunnel : null),
 
     listCalendarEvents: () => wait(db.calendar),
     async listNextActions(locale) {

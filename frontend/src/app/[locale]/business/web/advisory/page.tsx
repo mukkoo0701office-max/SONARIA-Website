@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import Container from "@/components/layout/Container";
+import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import { SectionHeading } from "@/components/business/BusinessPage";
 import AdvisoryOffer from "@/components/advisory/AdvisoryOffer";
 import { advisoryTermsPath } from "@/data/advisory";
@@ -40,6 +41,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <SalesViewTracker product="advisory" />
       {/* 1 最初の画面: 何の商品で、何が得られるか */}
       <section aria-labelledby="wa-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>

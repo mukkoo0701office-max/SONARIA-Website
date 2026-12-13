@@ -3,6 +3,7 @@
 // 未接続: 返信メールの送信・収益・アクセス解析・カレンダー・通知・PDF 保護・広告。
 //   未接続の項目は空のデータを返す（架空のデータを本番の管理画面に混ぜない）。保存はエラーにする
 
+import { summarizeSalesFunnel } from "@/lib/salesFunnel";
 import type { AdminRepository, InquiryPatch } from "../repository";
 import type { AnalyticsMetric, NextAction, CalendarEvent,
   ActivityKind,
@@ -515,6 +516,15 @@ export function createSupabaseRepository(): AdminRepository {
     },
     scoreDownloads: async () => [],
     formFunnel: async () => [],
+    async salesFunnel(fromISO, toISO) {
+      try {
+        const r = await callFunction<{ rows: { event: string; users: number; count: number }[] }>("analytics", { action: "funnel", from: fromISO, to: toISO });
+        return summarizeSalesFunnel(r.rows);
+      } catch {
+        // 未接続（503）・関数がまだ古い（400 invalid）・GA4 のエラーは null。画面全体は止めない
+        return null;
+      }
+    },
     async listNextActions(locale) {
       type R = { code: string; urgent: boolean; title_ja: string; steps_ja: string[]; title_en: string; action_en: string; name: string | null; ref: string | null; path: string; since: string; is_test: boolean };
       const rows = (await rest<R[]>("rpc/admin_next_actions", { method: "POST", body: {} })) ?? [];
