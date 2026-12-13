@@ -1,0 +1,27 @@
+# SONARIA score research — 2026-12-03 09:18 JST — main catalog reconciliation
+
+## Scope and immutable safety
+Research only; no PDFs downloaded, no rights status changed, no approval, no publication, no main push. Sources: main CLAUDE.md, docs/workflow.md, frontend/next.config.ts, frontend/src/data/scores/catalog.json; PR #10 docs/score-acquisition/README.md and queue.json. PR #10 was open, head coordination/gpt-claude-score-queue at 1a77d94bd3aa30c01ddeed045e8e8454d7f12200 at start of this run.
+
+## Crucial actual catalog location and branch difference
+**The actual catalog is `frontend/src/data/scores/catalog.json`, not `frontend/data/catalog.json`.** Main catalog blob 4cd09cd46263fbaaf53282aadfb22151c0821d2b: 203 works, generatedAt 2026-11-27T04:22:18Z. PR branch catalog blob df20cbef1ccde3abdba50049318622dfdf6be761: 156 works, generatedAt 2026-11-26T19:11:10Z. The PR's older catalog MUST NOT be treated as current publication inventory; do not overwrite or merge the old catalog over main. A catalog entry is evidence of main data, not proof of live deployment.
+
+**Main contains K.465** as work id `mozart-string-quartet-dissonance`, catalog K.465, with one `old-site` edition, `rights.status=pending`, and four assets: violin1 (8 pp), violin2 (8 pp), viola (7 pp), cello (7 pp). Paths are under `/scores/mozart-string-quartet-dissonance/`, remote URLs under the repository's `releases/download/scores-v1/`. **No full score asset listed for this edition.** Existing main edition is not demonstrated to be identical to any IMSLP edition; compare edition, publisher, editor and SHA-256 before deciding duplicate at edition/file level. The queue's K.465 Breitkopf 1882 candidate is an *existing queue entry* (not a new candidate) and is a different attributed edition from the old-site edition until proven otherwise. Main's old-site edition is NOT rights-approved; do not change its status.
+
+The main catalog work-metadata scan did not find K.458, K.464, K.499 or K.575; this is not a definitive live-site absence. The PR queue already contains all five K.458, K.464, K.465, K.499, K.575 as research_needed. **Do not add duplicate work candidates.** Queue count 196; cursor remains Mozart/string_quartet, next K.458 (stale cursor requiring eventual reconciliation, not guessed advancement).
+
+## IMSLP source metadata cross-check (PDF contents NOT inspected)
+- Mozart K.499 (quartet, Vn I/Vn II/Va/Vc), https://imslp.org/wiki/String_Quartet_No.20_K.499_%28Mozart%2C_Wolfgang_Amadeus%29 . Breitkopf & Härtel 1882, series XIV editors not individually attributable, complete score **#64144**, monochrome converted scan. Bärenreiter 1961, editor Ludwig Finscher, complete score **#484899**; **#484898 is frontmatter, NOT score**. Gory 2010 complete score **#53473** (CC BY 3.0 claimed on IMSLP). Individual four parts: must separately verify file IDs, same-edition matching and completeness; not confirmed here.
+- Mozart K.575 (quartet, Vn I/Vn II/Va/Vc), https://imslp.org/wiki/String_Quartet_No.21_K.575_%28Mozart%2C_Wolfgang_Amadeus%29 . Johann André ca.1824 complete score **#428118**; Breitkopf & Härtel 1882 complete score **#64145**, series XIV editors not individually attributable, monochrome conversion; Bärenreiter 1961 / Ludwig Finscher complete score **#484900**, fragment **#484901** (not complete score); Gory 2010 complete score **#53478**. Four parts **#01886 violin I, #01887 violin II, #01888 viola, #01889 cello**, scanned by bh2000, edition/publisher/editor not established from available excerpt; **do not assert edition match**. Their four movements and page completeness unverified.
+- K.465: main's old-site four-part set is catalog evidence only; compare with IMSLP metadata and do not infer edition identity.
+
+Reliability: Breitkopf historical printed scores and Bärenreiter scholarly editions have identified bibliographic provenance, but accuracy, pages, scan quality, same-edition score/parts and rights are NOT verified. Gory is a modern typeset and needs individual editorial/rights scrutiny. No license inferred from IMSLP access.
+
+## Live deployment and publication state
+main `frontend/next.config.ts` has `NEXT_PUBLIC_SITE_URL` default empty; main CLAUDE.md identifies Sakura production static hosting and GitHub Pages preview path `/SONARIA-Website`. Official production domain cannot be established from these settings. Attempt to access https://mukkoo0701office-max.github.io/SONARIA-Website/ja/scores/ failed via available browsing tool at this run; therefore live page, detail and PDF link verification **incomplete**. Neither main catalog nor PR branch should be labeled live-published without deployed-page checks. GitHub release URL fields in catalog are references, not a verification of release file accessibility.
+
+## Next work
+1. Reconcile queue K.465 entry with main's distinct old-site edition without deleting the candidate; record edition-level duplication as unresolved.
+2. Compare actual `frontend/src/data/scores/catalog.json` in latest main every run, and separately PR version, and identify work/edition/file differences. Never use old PR catalog as latest main.
+3. Verify K.575 four parts and matching historical score edition; then investigate next works in cursor order only after the outstanding K.458 onward audit.
+4. Check actual production URL from deploy secrets/settings or owner-provided URL when available; until then leave live status unknown.
