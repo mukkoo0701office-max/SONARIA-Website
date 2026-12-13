@@ -1140,6 +1140,25 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 作品ページの題名で作品番号が二重にならないか（2026-12-14。訳題の小文字の「op. 46 n° 2」と「Op.46-2」）
+{
+  await section("work-title-catalog", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    for (const locale of ["de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${locale}/scores/dvorak-slavonic-dance-op46-2/`, { waitUntil: "networkidle" });
+      const h1 = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
+      const title = await page.title();
+      const n = (s) => (s.match(/46/g) ?? []).length;
+      check(`${locale} slavonic dance h1 shows the opus once`, n(h1) === 1, h1);
+      check(`${locale} slavonic dance <title> shows the opus once`, n(title) === 1, title);
+      if (locale === "fr") await page.screenshot({ path: `${outDir}/w390-title-catalog-fr-dvorak.png` });
+    }
+    await context.close();
+  });
+}
+
 // ホーム画面から開いたときの下の操作バー（StandaloneNavBar）。通常の撮影では出ないので、
 // 確認用ビルドだけで効く ?standalone-preview=1 を付けて、広がった状態と縮んだ状態を撮る（2026-12-11）
 {
