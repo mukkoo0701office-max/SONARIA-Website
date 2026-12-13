@@ -6929,12 +6929,12 @@
     },
     "haydn-cello-sonatas-grutzmacher": {
       "summary": {
-        "ja": "ハイドンのヴァイオリン・ソナタとして伝わる8曲を、フリードリヒ・グリュッツマッハーがチェロとピアノのために編曲したものです。8曲の多くはピアノ三重奏曲・鍵盤ソナタ・弦楽四重奏曲などからの編曲で、グリュッツマッハー版は1874〜76年にブライトコプフ・ウント・ヘルテル社から出版されました。",
-        "en": "Friedrich Grützmacher’s arrangement for cello and piano of the eight pieces handed down as Haydn’s violin sonatas. Most of the eight are themselves arrangements of piano trios, keyboard sonatas and string quartets; Grützmacher’s versions were published by Breitkopf & Härtel in Leipzig in 1874–76.",
-        "de": "Friedrich Grützmachers Bearbeitung für Violoncello und Klavier der acht als Haydns Violinsonaten überlieferten Stücke. Die meisten davon sind selbst Bearbeitungen von Klaviertrios, Klaviersonaten und Streichquartetten; Grützmachers Fassungen erschienen 1874–76 bei Breitkopf & Härtel in Leipzig.",
-        "fr": "Arrangement pour violoncelle et piano, par Friedrich Grützmacher, des huit pièces transmises comme sonates pour violon de Haydn. La plupart sont elles-mêmes des arrangements de trios avec piano, de sonates pour clavier et de quatuors à cordes ; les versions de Grützmacher ont été publiées par Breitkopf & Härtel à Leipzig en 1874–76.",
-        "es": "Arreglo para violonchelo y piano, de Friedrich Grützmacher, de las ocho piezas transmitidas como sonatas para violín de Haydn. La mayoría son a su vez arreglos de tríos con piano, sonatas para teclado y cuartetos de cuerda; las versiones de Grützmacher se publicaron en Breitkopf & Härtel (Leipzig) en 1874–76.",
-        "it": "Arrangiamento per violoncello e pianoforte, di Friedrich Grützmacher, degli otto brani tramandati come sonate per violino di Haydn. La maggior parte sono a loro volta arrangiamenti di trii con pianoforte, sonate per tastiera e quartetti d’archi; le versioni di Grützmacher furono pubblicate da Breitkopf & Härtel a Lipsia nel 1874–76."
+        "ja": "ハイドンのヴァイオリン・ソナタとして伝わる8曲を、フリードリヒ・グリュッツマッハーがチェロとピアノのために編曲したものです。もとの8曲のうちヴァイオリンとピアノのために書かれたのは第1番だけで、ほかは鍵盤ソナタや弦楽四重奏曲などからの編曲です。グリュッツマッハー版は1874〜76年に出版されました。",
+        "en": "Friedrich Grützmacher’s arrangement for cello and piano of the eight pieces handed down as Haydn’s violin sonatas. Of the original eight, only No. 1 was written for violin and piano; the others are arrangements of keyboard sonatas, string quartets and other works. Grützmacher’s versions were published in 1874–76.",
+        "de": "Friedrich Grützmachers Bearbeitung für Violoncello und Klavier der acht als Haydns Violinsonaten überlieferten Stücke. Von den acht Vorlagen ist nur Nr. 1 für Violine und Klavier geschrieben; die übrigen sind Bearbeitungen von Klaviersonaten, Streichquartetten und anderen Werken. Grützmachers Fassungen erschienen 1874–76.",
+        "fr": "Arrangement pour violoncelle et piano, par Friedrich Grützmacher, des huit pièces transmises comme sonates pour violon de Haydn. Des huit originaux, seule la n° 1 a été écrite pour violon et piano ; les autres sont des arrangements de sonates pour clavier, de quatuors à cordes et d’autres œuvres. Les versions de Grützmacher ont été publiées en 1874–76.",
+        "es": "Arreglo para violonchelo y piano, de Friedrich Grützmacher, de las ocho piezas transmitidas como sonatas para violín de Haydn. De las ocho originales, solo la n.º 1 se escribió para violín y piano; las demás son arreglos de sonatas para teclado, cuartetos de cuerda y otras obras. Las versiones de Grützmacher se publicaron en 1874–76.",
+        "it": "Arrangiamento per violoncello e pianoforte, di Friedrich Grützmacher, degli otto brani tramandati come sonate per violino di Haydn. Degli otto originali, solo la n. 1 fu scritta per violino e pianoforte; le altre sono arrangiamenti di sonate per tastiera, quartetti d’archi e altre opere. Le versioni di Grützmacher furono pubblicate nel 1874–76."
       },
       "titles": {
         "de": "8 Sonaten für Violoncello und Klavier (bearb. Grützmacher)",
@@ -7020,7 +7020,7 @@
         "Lille suite"
       ],
       "summary": {
-        "ja": "1888年に作曲された、弦楽合奏のための組曲です。プレリュード・インテルメッツォ・フィナーレの3曲でできており、同じ年の9月8日に初演され、出版もされました。",
+        "ja": "1888年に作曲された、弦楽合奏のための組曲です。プレリュード・インテルメッツォ・フィナーレの3曲でできており、1888年9月8日に初演され、同じ年に出版されました。",
         "en": "A suite for string orchestra, composed in 1888. It consists of three pieces, Präludium, Intermezzo and Finale, and was first performed on 8 September 1888 and published the same year.",
         "de": "Eine Suite für Streichorchester, 1888 komponiert. Sie besteht aus drei Stücken, Präludium, Intermezzo und Finale, wurde am 8. September 1888 uraufgeführt und im selben Jahr veröffentlicht.",
         "fr": "Suite pour orchestre à cordes, composée en 1888. Elle comprend trois pièces, Präludium, Intermezzo et Finale ; elle a été créée le 8 septembre 1888 et publiée la même année.",
@@ -7036,7 +7036,7 @@
     },
     "grieg-two-elegiac-melodies": {
       "summary": {
-        "ja": "1880年に作曲され、ハインリヒ・フォン・ヘルツォーゲンベルクに献呈された、弦楽合奏のための2曲です。自作の《12の歌》Op.33 の第3曲〈胸の傷〉と第2曲〈春〉を編曲したものです。",
+        "ja": "1880年に作曲され、ハインリヒ・フォン・ヘルツォーゲンベルクに献呈された、弦楽合奏のための2曲です。自作の《12の歌》Op.33 の第3曲「胸の傷」と第2曲「春」を編曲したものです。",
         "en": "Two pieces for string orchestra, composed in 1880 and dedicated to Heinrich von Herzogenberg. They are arrangements of Nos. 3 and 2 of Grieg’s own 12 Songs, Op. 33: “Hjertesår” (The Wounded Heart) and “Våren” (Spring).",
         "de": "Zwei Stücke für Streichorchester, 1880 komponiert und Heinrich von Herzogenberg gewidmet. Es sind Bearbeitungen von Nr. 3 und 2 aus Griegs eigenen 12 Liedern op. 33: „Hjertesår“ (Herzwunden) und „Våren“ (Der Frühling).",
         "fr": "Deux pièces pour orchestre à cordes, composées en 1880 et dédiées à Heinrich von Herzogenberg. Ce sont des arrangements des n° 3 et 2 de ses propres 12 Mélodies op. 33 : « Hjertesår » (Le Cœur blessé) et « Våren » (Le Printemps).",
@@ -7068,7 +7068,7 @@
     },
     "arensky-variations-op35a": {
       "summary": {
-        "ja": "1894年に作曲された、弦楽合奏のための主題と7つの変奏、コーダです。自作の弦楽四重奏曲第2番 Op.35 の緩徐楽章を編曲したもので、主題はチャイコフスキーの《16の子供の歌》Op.54 の第5曲〈伝説〉から取られています。",
+        "ja": "1894年に作曲された、弦楽合奏のための主題と7つの変奏、コーダです。自作の弦楽四重奏曲第2番 Op.35 の緩徐楽章を編曲したもので、主題はチャイコフスキーの《16の子供の歌》Op.54 の第5曲「伝説」から取られています。",
         "en": "A theme, seven variations and coda for string orchestra, composed in 1894. It is an arrangement of the slow movement of Arensky’s own String Quartet No. 2, Op. 35, and the theme comes from “Legend”, No. 5 of Tchaikovsky’s 16 Songs for Children, Op. 54.",
         "de": "Thema, sieben Variationen und Coda für Streichorchester, 1894 komponiert. Es handelt sich um eine Bearbeitung des langsamen Satzes aus Arenskis eigenem Streichquartett Nr. 2 op. 35; das Thema stammt aus „Legende“, Nr. 5 von Tschaikowskys 16 Kinderliedern op. 54.",
         "fr": "Thème, sept variations et coda pour orchestre à cordes, composés en 1894. Il s’agit d’un arrangement du mouvement lent de son propre Quatuor à cordes n° 2, op. 35 ; le thème est tiré de « Légende », n° 5 des 16 Chansons pour enfants op. 54 de Tchaïkovski.",
