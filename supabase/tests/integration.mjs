@@ -1242,7 +1242,7 @@ if (SERVICE_ROLE_KEY) {
     wqA = { receipt: j.receipt, sid, token: j.questions.token };
   });
 
-  await check("Web 制作の申込: 再送は 1 時間以内なら合言葉を作り直す（前のものは使えない）。1 時間を過ぎたら返さない", async () => {
+  await check("Web 制作の申込: 再送は 1 時間以内なら合言葉を作り直す（直前のものも使える）。1 時間を過ぎたら返さない", async () => {
     const key = crypto.randomUUID();
     const body = webOrder("wq-b@example.com");
     const j1 = await (await post(body, { key, ip: "203.0.113.141" })).json();
@@ -1254,7 +1254,8 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(j2.receipt, j1.receipt);
     assert.match(j2.questions?.token ?? "", /^[A-Za-z0-9_-]{43}$/);
     assert.notEqual(j2.questions.token, j1.questions.token);
-    assert.equal((await wqPost({ action: "load", token: j1.questions.token }, { ip: "198.51.100.181" })).status, 401);
+    // 直前の合言葉（最初の応答のもの）も使える
+    assert.equal((await wqPost({ action: "load", token: j1.questions.token }, { ip: "198.51.100.181" })).status, 200);
     assert.equal((await wqPost({ action: "load", token: j2.questions.token }, { ip: "198.51.100.181" })).status, 200);
     const sid = psql(`select id from public.submissions where receipt_no = '${j1.receipt}'`);
     psql(`update public.submissions set created_at = now() - interval '2 hours' where id = '${sid}'`);
@@ -1317,7 +1318,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(last, 429);
   });
 
-  await check("管理人: 回答を読める・出し直すと前の合言葉は拒否され、回答は残る。管理人以外は使えない", async () => {
+  await check("管理人: 回答を読める・出し直したあとも直前のリンクで読める・2 回出し直すと最初のリンクは使えない。回答は残る。管理人以外は使えない", async () => {
     const someone = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     assert.notEqual((await someone("rpc/admin_web_questions", { method: "POST", body: JSON.stringify({ p_submission: wqA.sid }) })).status, 200);
     const anon = await fetch(`${API_URL}/rest/v1/web_questionnaires?select=*`, { headers: { apikey: ANON_KEY } });
@@ -1342,11 +1343,23 @@ if (SERVICE_ROLE_KEY) {
     assert.notEqual((await rpc("admin_web_questions_reissue", { p_submission: wqA.sid, p_hash: "not-a-hash" })).status, 200);
     const re = await rpc("admin_web_questions_reissue", { p_submission: wqA.sid, p_hash: sha256(fresh) });
     assert.equal(re.status, 200, await re.clone().text());
-    assert.equal((await wqPost({ action: "load", token: wqA.token }, { ip: "198.51.100.184" })).status, 401);
+    // 出し直したあとも、前のリンク（完了画面のリンク）で読める
+    const oj = await (await wqPost({ action: "load", token: wqA.token }, { ip: "198.51.100.184" })).json();
+    assert.equal(oj.answered, true);
     const nj = await (await wqPost({ action: "load", token: fresh }, { ip: "198.51.100.184" })).json();
     assert.equal(nj.answered, true);
     assert.equal(nj.answers.logo, "have");
-    wqA.token = fresh;
+    assert.equal(psql(`select prev_token_hash = '${sha256(wqA.token)}' from public.web_questionnaires where submission_id = '${wqA.sid}'`), "t");
+    // 2 回出し直すと、最初のリンクは使えない（直前の 1 つまで）
+    const fresh2 = randomBytes(32).toString("base64url");
+    assert.equal((await rpc("admin_web_questions_reissue", { p_submission: wqA.sid, p_hash: sha256(fresh2) })).status, 200);
+    assert.equal((await wqPost({ action: "load", token: wqA.token }, { ip: "198.51.100.184" })).status, 401);
+    assert.equal((await wqPost({ action: "load", token: fresh }, { ip: "198.51.100.184" })).status, 200);
+    const n2 = await (await wqPost({ action: "load", token: fresh2 }, { ip: "198.51.100.184" })).json();
+    assert.equal(n2.answers.logo, "have");
+    // 直前のリンクでも保存できる
+    assert.equal((await wqPost({ action: "save", token: fresh, answers: { ...wqAnswers, logo: "have" } }, { ip: "198.51.100.184" })).status, 200);
+    wqA.token = fresh2;
     // Web 制作以外の案件には出せない
     const other = psql("select id from public.submissions where kind = 'lesson' limit 1");
     assert.notEqual((await rpc("admin_web_questions_reissue", { p_submission: other, p_hash: sha256(randomBytes(32).toString("base64url")) })).status, 200);
@@ -1377,7 +1390,16 @@ if (SERVICE_ROLE_KEY) {
     psql(`update public.web_campaign_slots set status = 'cancelled' where submission_id = '${wqA.sid}'`);
     assert.equal((await wqPost({ action: "load", token: wqA.token }, { ip: "198.51.100.185" })).status, 410);
     // 枠が終わった案件には出し直せない
-    assert.notEqual((await rpc("admin_web_questions_reissue", { p_submission: wqA.sid, p_hash: sha256(randomBytes(32).toString("base64url")) })).status, 200);
+    const ended = await rpc("admin_web_questions_reissue", { p_submission: wqA.sid, p_hash: sha256(randomBytes(32).toString("base64url")) });
+    assert.notEqual(ended.status, 200);
+    assert.match(await ended.text(), /invalid_state/);
+    // ゴミ箱の申込にも出し直せない（Web 制作でないとは言わない）
+    psql(`update public.submissions set trashed_at = now() where id = '${wqB.sid}'`);
+    const trashed = await rpc("admin_web_questions_reissue", { p_submission: wqB.sid, p_hash: sha256(randomBytes(32).toString("base64url")) });
+    assert.notEqual(trashed.status, 200);
+    const tt = await trashed.text();
+    assert.match(tt, /invalid_state/);
+    assert.ok(!tt.includes("not_web_order"), tt);
   });
 
   await check("テスト送信: Web 制作の申込にも合言葉を返す。テストデータの削除で質問フォームも消える", async () => {

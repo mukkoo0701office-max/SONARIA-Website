@@ -202,6 +202,10 @@ test("質問フォーム: ドメインの形・アドバイスの地域は対面
   assert.equal(wq({ domain: { status: "have", name: "not a domain" } }).ok, false);
   assert.equal(wq({ domain: { status: "have", name: "-bad.jp" } }).ok, false);
   assert.equal(wq({ domain: { status: "have", name: "例え.jp" } }).ok, true);
+  assert.equal(wq({ domain: { status: "have", name: "xn--r8jz45g.jp" } }).ok, true);
+  assert.equal(wq({ domain: { status: "have", name: "example.xn--zckzah" } }).ok, true);
+  assert.equal(wq({ domain: { status: "have", name: "example.xn--" } }).ok, false);
+  assert.equal(wq({ domain: { status: "have", name: "example.j1" } }).ok, false);
   assert.equal(wq({ domain: { status: "have", name: `${"a".repeat(63)}.${"b".repeat(63)}.${"c".repeat(63)}.${"d".repeat(60)}.jp` } }).ok, false);
   assert.equal(wq({ advice: { method: "video", area: "横浜市" } }).ok, false);
   assert.equal(wq({ advice: { method: "video" } }).ok, true);

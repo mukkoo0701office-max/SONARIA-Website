@@ -79,8 +79,9 @@ const has = <T extends string>(list: readonly T[], v: unknown): v is T => typeof
 
 const TOP_KEYS = ["hearing", "site", "pages", "publicContact", "showHours", "showPrices", "highlights", "logo", "photos", "accent", "booking", "sns", "formTo", "domain", "accounts", "advice", "notes"];
 
-// ドメインの形（ラベルは 1〜63 字、ハイフンで始まり・終わらない、最後は 2 字以上の文字）。日本語ドメインも受け付ける
-const DOMAIN = /^(?=.{1,253}$)(?:(?!-)[\p{L}\p{N}-]{1,63}(?<!-)\.)+[\p{L}]{2,63}$/u;
+// ドメインの形（ラベルは 1〜63 字、ハイフンで始まり・終わらない、最後は 2 字以上の文字か xn-- で始まる表記）。
+// 日本語ドメイン（例え.jp）と、その xn-- の表記（xn--r8jz45g.jp）、日本語のトップレベル（例: xn--zckzah）を受け付ける
+const DOMAIN = /^(?=.{1,253}$)(?:(?!-)[\p{L}\p{N}-]{1,63}(?<!-)\.)+(?:\p{L}{2,63}|xn--[a-z0-9-]{1,59}(?<!-))$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** 日本時間の今日（YYYY-MM-DD） */

@@ -2,6 +2,8 @@
 -- 方針:
 --   - 申込（submissions の kind = 'web_order'）ごとに 1 行。申込を削除すると一緒に消える（保存期間は申込と同じ）[提案]
 --   - お客さまは「その人だけが開けるリンク」（合言葉）で開く。データベースには合言葉の SHA-256 だけを保存する
+--   - 出し直し・再送では、今の合言葉を prev_token_hash に移してから新しいものを入れる（直前の 1 つまで使える）。
+--     完了画面のリンクと、メールに載せる出し直したリンクの両方が使える。2 回出し直すと最初のものは使えない
 --   - 合言葉が使えるのは枠（web_campaign_slots）が held・confirmed のあいだ。回答を直せるのは held（期限内）のときだけ。confirmed は読むだけ [提案]
 --   - お客さまに返すのは受付番号・回答済みか・前回の回答・直せるかだけ。氏名・メール・事業者名・価格は返さない
 --   - 表は管理人だけが読める。書き込みは下の関数からだけ
@@ -12,6 +14,8 @@ create table if not exists public.web_questionnaires (
   id uuid primary key default gen_random_uuid(),
   submission_id uuid not null unique references public.submissions (id) on delete cascade,
   token_hash text not null unique check (token_hash ~ '^[0-9a-f]{64}$'),
+  -- 直前の合言葉のハッシュ（出し直す前のリンクも使えるようにする。直前の 1 つだけ）
+  prev_token_hash text unique check (prev_token_hash is null or prev_token_hash ~ '^[0-9a-f]{64}$'),
   token_issued_at timestamptz not null default now(),
   -- 検査済みの回答（supabase/functions/_shared/webQuestions.ts の形）。未回答なら null
   answers jsonb check (answers is null or (jsonb_typeof(answers) = 'object' and octet_length(answers::text) <= 20000)),
@@ -27,8 +31,8 @@ revoke all on public.web_questionnaires from public, anon, authenticated;
 grant select on public.web_questionnaires to authenticated;
 
 -- ── 合言葉の発行・出し直し（受付関数 submit と管理人の出し直しから呼ぶ） ─────────────
--- 戻り値: issued（発行した・置き換えた）／not_web_order／closed（枠が held・confirmed でない）
--- 回答は消さない。前の合言葉は、ハッシュを置き換えた時点で使えなくなる
+-- 戻り値: issued（発行した・置き換えた）／not_web_order／closed（ゴミ箱の申込・枠が held・confirmed でない）
+-- 回答は消さない。今の合言葉は prev_token_hash に移し、直前の 1 つまで使えるようにする（それより前のものは使えなくなる）
 create or replace function private.web_questions_issue(p_submission uuid, p_hash text)
 returns text
 language plpgsql
@@ -37,22 +41,29 @@ set search_path = ''
 as $$
 declare
   v_kind text;
+  v_trashed timestamptz;
   v_status text;
 begin
   if p_hash is null or p_hash !~ '^[0-9a-f]{64}$' then
     raise exception 'invalid_hash' using errcode = '22023';
   end if;
-  select s.kind into v_kind from public.submissions s where s.id = p_submission and s.trashed_at is null;
+  select s.kind, s.trashed_at into v_kind, v_trashed from public.submissions s where s.id = p_submission;
   if v_kind is distinct from 'web_order' then
     return 'not_web_order';
+  end if;
+  if v_trashed is not null then
+    return 'closed';
   end if;
   select w.status into v_status from public.web_campaign_slots w where w.submission_id = p_submission;
   if v_status is null or v_status not in ('held', 'confirmed') then
     return 'closed';
   end if;
-  insert into public.web_questionnaires (submission_id, token_hash, token_issued_at)
+  insert into public.web_questionnaires as q (submission_id, token_hash, token_issued_at)
   values (p_submission, p_hash, now())
-  on conflict (submission_id) do update set token_hash = excluded.token_hash, token_issued_at = now(), updated_at = now();
+  -- 既にあれば、今の合言葉を直前の合言葉に移す（右辺の q.token_hash は置き換える前の値）
+  on conflict (submission_id) do update set
+    prev_token_hash = case when q.token_hash = excluded.token_hash then q.prev_token_hash else q.token_hash end,
+    token_hash = excluded.token_hash, token_issued_at = now(), updated_at = now();
   return 'issued';
 end;
 $$;
@@ -62,7 +73,7 @@ revoke all on function private.web_questions_issue(uuid, text) from public, anon
 -- 戻り値 result:
 --   ok         受付番号・回答済みか・前回の回答・直せるか（editable）
 --   closed     枠が held・confirmed でない（期限切れ・辞退・キャンセルなど）。中身は返さない
---   not_found  合言葉が違う（出し直しで古くなったものを含む）
+--   not_found  合言葉が違う（2 回以上前の出し直しで古くなったものを含む）
 create or replace function private.web_questions_load(p_hash text)
 returns jsonb
 language plpgsql
@@ -80,7 +91,8 @@ begin
   if p_hash is null or p_hash !~ '^[0-9a-f]{64}$' then
     return jsonb_build_object('result', 'not_found');
   end if;
-  select q.* into v_q from public.web_questionnaires q where q.token_hash = p_hash;
+  -- 今の合言葉か、直前の合言葉のどちらかに一致すれば通す
+  select q.* into v_q from public.web_questionnaires q where q.token_hash = p_hash or q.prev_token_hash = p_hash;
   if not found then
     return jsonb_build_object('result', 'not_found');
   end if;
@@ -130,7 +142,7 @@ begin
   if p_answers is null or jsonb_typeof(p_answers) <> 'object' or octet_length(p_answers::text) > 20000 then
     raise exception 'invalid_answers' using errcode = '22023';
   end if;
-  select q.* into v_q from public.web_questionnaires q where q.token_hash = p_hash for update;
+  select q.* into v_q from public.web_questionnaires q where q.token_hash = p_hash or q.prev_token_hash = p_hash for update;
   if not found then
     return jsonb_build_object('result', 'not_found');
   end if;
@@ -173,14 +185,13 @@ as $$
 declare
   v_q public.web_questionnaires;
   v_kind text;
-  v_created timestamptz;
   v_status text;
   v_until timestamptz;
 begin
   if not public.is_admin() then
     raise exception 'not_admin' using errcode = '42501';
   end if;
-  select s.kind, s.created_at into v_kind, v_created from public.submissions s where s.id = p_submission;
+  select s.kind into v_kind from public.submissions s where s.id = p_submission;
   if v_kind is null then
     raise exception 'not_found' using errcode = 'P0002';
   end if;
@@ -202,8 +213,8 @@ begin
     -- お客さまがいま直せるか（枠が期限内の held）
     'editable', coalesce(v_status = 'held' and v_until > now(), false),
     'unanswered_warning', v_q.answered_at is null,
-    -- 催促の目安: リンクを出してから（無ければ申込から）3 日たって未回答 [提案]
-    'reminder_due', v_q.answered_at is null and coalesce(v_q.token_issued_at, v_created) < now() - interval '3 days'
+    -- 催促の目安: リンクを出してから 3 日たって未回答 [提案]（行が無い＝この機能より前の申込は false）
+    'reminder_due', coalesce(v_q.answered_at is null and v_q.token_issued_at < now() - interval '3 days', false)
   );
 end;
 $$;
@@ -211,7 +222,8 @@ revoke all on function public.admin_web_questions(uuid) from public, anon;
 grant execute on function public.admin_web_questions(uuid) to authenticated;
 
 -- リンクの出し直し: 管理画面が新しい合言葉を作り、そのハッシュだけを渡す（合言葉そのものはデータベースに来ない）。
--- 回答済みでも出し直せる。回答は消さない。前のリンクは使えなくなる。申込の前に作られた案件（行が無い）にも発行できる
+-- 回答済みでも出し直せる。回答は消さない。直前のリンク（完了画面のリンクなど）も使えるまま残し、それより前のものは使えなくなる。
+-- この機能より前の申込（行が無い）にも発行できる。ゴミ箱の申込・終わった枠には出せない（invalid_state）
 create or replace function public.admin_web_questions_reissue(p_submission uuid, p_hash text)
 returns jsonb
 language plpgsql
@@ -236,7 +248,7 @@ begin
   end if;
   select q.* into v_q from public.web_questionnaires q where q.submission_id = p_submission;
   insert into public.case_activities (submission_id, kind, recorded_by, note, data, important, request_id)
-  values (p_submission, 'other', auth.uid(), '事前の質問フォームのリンクを出し直しました（前のリンクは使えなくなりました）',
+  values (p_submission, 'other', auth.uid(), '事前の質問フォームのリンクを出し直しました（直前のリンクも使えます。それより前のものは使えません）',
           jsonb_build_object('web_questionnaire', v_q.id), false, gen_random_uuid());
   return jsonb_build_object('token_issued_at', v_q.token_issued_at, 'answered', v_q.answered_at is not null);
 end;
@@ -251,7 +263,7 @@ insert into private.next_action_rules (code, urgency, title_ja, steps_ja, title_
     array['リンクを開き、事前の質問フォームの回答を読む', 'ヒアリングの日程を決めて連絡する', '日程が決まったら、案件の状態を「予約確定」にする'],
     'Questionnaire answered', 'Read the answers and schedule the hearing'),
   ('web_questions_reminder', 'normal', '質問フォームが未回答のままです（3 日）',
-    array['リンクを開き、質問フォームのリンクを出し直す', '新しいリンクをメールで送り、回答をお願いする（前のリンクは使えなくなります）'],
+    array['リンクを開き、質問フォームのリンクを出し直す', '出し直したリンクをメールで送り、回答をお願いする'],
     'Questionnaire not answered (3 days)', 'Reissue the link and send a reminder')
 on conflict (code) do update set urgency = excluded.urgency, title_ja = excluded.title_ja, steps_ja = excluded.steps_ja, title_en = excluded.title_en, action_en = excluded.action_en;
 
@@ -342,17 +354,18 @@ begin
        where wq.answered_at is not null and s.trashed_at is null and s.archived_at is null
          and s.status in ('new', 'scheduling') and w.status = 'held' and w.held_until > now()
       union all
-      -- ホームページ制作: リンクを出してから（無ければ申込から）3 日たって未回答 → リンクを出し直して催促 [提案]
+      -- ホームページ制作: リンクを出してから 3 日たって未回答 → リンクを出し直して催促 [提案]
+      -- 対象は質問フォームの行がある申込（この機能のあとの申込・出し直した申込）だけ
       select r.code, false, r.title_ja, r.steps_ja, r.title_en, r.action_en, s.contact_name, s.receipt_no, '/admin/inquiries/detail/?id=' || s.id,
-             coalesce(wq.token_issued_at, s.created_at) + interval '3 days', s.is_test
-        from public.submissions s
+             wq.token_issued_at + interval '3 days', s.is_test
+        from public.web_questionnaires wq
+        join public.submissions s on s.id = wq.submission_id
         join public.web_campaign_slots w on w.submission_id = s.id
-        left join public.web_questionnaires wq on wq.submission_id = s.id
         join private.next_action_rules r on r.code = 'web_questions_reminder'
        where s.kind = 'web_order' and s.trashed_at is null and s.archived_at is null
          and s.status in ('new', 'scheduling') and w.status = 'held' and w.held_until > now()
          and wq.answered_at is null
-         and coalesce(wq.token_issued_at, s.created_at) < now() - interval '3 days'
+         and wq.token_issued_at < now() - interval '3 days'
     ) x
   ), '[]'::jsonb);
 end;
