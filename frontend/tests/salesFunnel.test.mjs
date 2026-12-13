@@ -44,8 +44,34 @@ test("販売ページ・申込フォーム・送信のそれぞれで送って�
   for (const [f, p] of [["AdvisoryApplyForm.tsx", "advisory"], ["SupportApplyForm.tsx", "support"]]) {
     const s = read(`../src/components/forms/${f}`);
     assert.match(s, new RegExp(`trackSales\\("form", "${p}"\\)`));
-    assert.match(s, new RegExp(`trackSales\\("submit", "${p}"\\)`));
+    assert.match(s, new RegExp(`trackSalesThenGo\\("${p}", r\\.url\\)`));
   }
   // 氏名・連絡先などをイベントに載せない（イベント名だけを送る）
   assert.match(read("../src/lib/salesFunnel.ts"), /trackEvent\(name\);/);
+});
+
+test("gtag がまだ無いときは印を付けずに待ち、できてから1回だけ送る", async () => {
+  const { trackSales } = await import("../src/lib/salesFunnel.ts");
+  const store = new Map();
+  const sent = [];
+  const timers = [];
+  globalThis.window = {
+    location: { pathname: "/ja/business/web/advisory/" },
+    sessionStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    setTimeout: (fn) => timers.push(fn),
+  };
+  trackSales("view", "advisory");
+  assert.equal(store.size, 0, "gtag が無いのに印を付けた");
+  assert.equal(timers.length, 1);
+  window.gtag = (...a) => sent.push(a);
+  timers.shift()();
+  assert.deepEqual(sent, [["event", "sales_view_advisory", {}]]);
+  assert.equal(store.size, 1);
+  trackSales("view", "advisory");
+  assert.equal(sent.length, 1, "同じタブで2回送った");
+  // 送ったは毎回
+  trackSales("submit", "advisory");
+  trackSales("submit", "advisory");
+  assert.equal(sent.length, 3);
+  delete globalThis.window;
 });

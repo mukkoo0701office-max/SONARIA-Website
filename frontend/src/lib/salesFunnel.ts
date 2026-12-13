@@ -4,7 +4,16 @@
 //   管理画面（supabase/functions/analytics の action "funnel"）が組み込みの eventName だけで数えられるようにするため
 // - 送るのはイベント名だけ。氏名・連絡先・入力内容は送らない（lib/analytics.ts の決まりのとおり）
 // - 「見た」「開いた」は、同じタブで同じページを何度開いても1回だけ送る（sessionStorage。使えないときは毎回送る）
+// - GA4 のタグ（components/analytics/GoogleAnalytics.tsx）は画面が動き出したあとに読み込まれる。ページを開いた直後は
+//   gtag がまだ無いことがあるので、gtag ができるまで少し待ってから送り、送れたときだけ印を付ける（入口の数え漏れを防ぐ）
 import { trackEvent } from "./analytics";
+
+const RETRY_MS = 500;
+const RETRY_LIMIT = 20; // 最大 10 秒待つ。それでも無ければ（プレビュー・広告ブロックなど）送らない
+
+function hasGtag(): boolean {
+  return typeof (window as unknown as { gtag?: unknown }).gtag === "function";
+}
 
 export const salesProducts = ["web", "advisory", "support", "ads"] as const;
 export type SalesProduct = (typeof salesProducts)[number];
@@ -23,19 +32,35 @@ export function parseSalesEvent(name: string): { step: SalesStep; product: Sales
   return { step: m[1] as SalesStep, product: m[2] as SalesProduct };
 }
 
-export function trackSales(step: SalesStep, product: SalesProduct) {
+export function trackSales(step: SalesStep, product: SalesProduct, tries = 0) {
   if (typeof window === "undefined") return;
   const name = salesEventName(step, product);
+  const key = `straura_sales_${name}_${window.location.pathname}`;
   if (step !== "submit") {
     try {
-      const key = `straura_sales_${name}_${window.location.pathname}`;
       if (window.sessionStorage.getItem(key)) return;
-      window.sessionStorage.setItem(key, "1");
     } catch {
-      // 保存できないブラウザでは、重ねて数えることがあっても送る
+      // 読めないブラウザでは、重ねて数えることがあっても送る
     }
   }
+  if (!hasGtag()) {
+    if (tries < RETRY_LIMIT) window.setTimeout(() => trackSales(step, product, tries + 1), RETRY_MS);
+    return;
+  }
   trackEvent(name);
+  if (step !== "submit") {
+    try {
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      // 保存できなくても計測は済んでいる
+    }
+  }
+}
+
+/** 決済の画面へ移る前に「送った」を送り、送り出す時間を少しとってから移る（最大 300ms） */
+export function trackSalesThenGo(product: SalesProduct, url: string) {
+  trackSales("submit", product);
+  window.setTimeout(() => window.location.assign(url), 300);
 }
 
 /**
@@ -56,3 +81,6 @@ export function summarizeSalesFunnel(rows: { event: string; users: number }[]): 
     return r && r.view + r.form + r.submit > 0 ? [r] : [];
   });
 }
+
+/** その商品に無い段（広告枠の申込フォーム・更新サポートの販売ページ）。管理画面では「—」と出す */
+export const salesStepMissing: Record<SalesProduct, readonly SalesStep[]> = { web: [], advisory: [], support: ["view"], ads: ["form", "submit"] };

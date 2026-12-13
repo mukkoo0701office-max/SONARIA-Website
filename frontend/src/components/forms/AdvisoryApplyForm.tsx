@@ -7,7 +7,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { trackSales } from "@/lib/salesFunnel";
+import { trackSales, trackSalesThenGo } from "@/lib/salesFunnel";
 import { emailPattern, FieldError, HoneypotField, RadioCards, TextField } from "@/components/forms/FormParts";
 import { advisoryApplyCopy as t, advisoryTermsPath, yen } from "@/data/advisory";
 import { pagePaths } from "@/data/site";
@@ -63,8 +63,7 @@ export default function AdvisoryApplyForm() {
     setSending(true);
     const r = await applyAdvisory({ plan: selected.plan, amountShown: selected.amount, business: business.trim(), contact: contact.trim(), email: email.trim(), consent: true }, key.current);
     if (r.ok && r.url && isCheckoutUrl(r.url)) {
-      trackSales("submit", "advisory");
-      window.location.assign(r.url);
+      trackSalesThenGo("advisory", r.url);
       return;
     }
     setSending(false);

@@ -11,6 +11,7 @@ import { LineChart, RankBars } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary } from "../theme";
 import type { AnalyticsMetric } from "../types";
+import { salesStepMissing } from "@/lib/salesFunnel";
 import { Card, inputClass, LoadState, NotConnected, PageTitle, Segmented, Table } from "../ui";
 
 type Range = 7 | 30 | 90;
@@ -313,38 +314,45 @@ export default function AnalyticsView() {
           </>
         )}
 
-        {/* 販売ページの流れ（GA4。商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2） */}
-        <Card title={t.analytics.salesTitle} id="an-sales" className="mt-6">
-          {d?.sales == null ? (
-            <NotConnected>{t.analytics.connectNote}</NotConnected>
-          ) : d.sales.length ? (
-            <Table
-              caption={t.analytics.salesTitle}
-              head={
-                <tr>
-                  <th className="py-2 pr-3 font-semibold">{t.analytics.salesProduct}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesView}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesForm}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesSubmit}</th>
-                  <th className="py-2 text-right font-semibold">{t.analytics.salesRate}</th>
-                </tr>
-              }
-            >
-              {d.sales.map((s) => (
-                <tr key={s.product}>
-                  <td className="py-2 pr-3">{t.analytics.salesProducts[s.product]}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.view)}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.form)}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.submit)}</td>
-                  <td className="py-2 text-right tabular-nums">{s.view ? fmtPercent(s.submit / s.view, locale) : "—"}</td>
-                </tr>
-              ))}
-            </Table>
-          ) : (
-            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesEmpty}</p>
-          )}
-          <p className="mt-2 text-[12px] text-muted">{t.analytics.salesNote}</p>
-        </Card>
+        {/* 販売ページの流れ（GA4。商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2）。未接続のときは上の案内だけにする */}
+        {d?.connected && (
+          <Card title={t.analytics.salesTitle} id="an-sales" className="mt-6">
+            {d.sales == null ? (
+              <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesError}</p>
+            ) : d.sales.length ? (
+              <Table
+                caption={t.analytics.salesTitle}
+                head={
+                  <tr>
+                    <th className="py-2 pr-3 font-semibold">{t.analytics.salesProduct}</th>
+                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesView}</th>
+                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesForm}</th>
+                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesSubmit}</th>
+                    <th className="py-2 text-right font-semibold">{t.analytics.salesRate}</th>
+                  </tr>
+                }
+              >
+                {d.sales.map((s) => {
+                  const missing = salesStepMissing[s.product];
+                  const cell = (step: "view" | "form" | "submit") => (missing.includes(step) ? "—" : n(s[step]));
+                  const rate = missing.includes("view") || missing.includes("submit") || !s.view ? "—" : fmtPercent(s.submit / s.view, locale);
+                  return (
+                    <tr key={s.product}>
+                      <td className="py-2 pr-3">{t.analytics.salesProducts[s.product]}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{cell("view")}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{cell("form")}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">{cell("submit")}</td>
+                      <td className="py-2 text-right tabular-nums">{rate}</td>
+                    </tr>
+                  );
+                })}
+              </Table>
+            ) : (
+              <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesEmpty}</p>
+            )}
+            <p className="mt-2 text-[12px] text-muted">{t.analytics.salesNote}</p>
+          </Card>
+        )}
 
         {/* GA4 とは別の集計（人気の楽譜・フォーム） */}
         <Card title={t.analytics.ranking} id="an-dl" className="mt-6">
