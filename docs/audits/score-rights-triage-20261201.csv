@@ -1,0 +1,204 @@
+﻿区分,作品ID,作曲者,没年,曲名,版ID,出典,ファイル数,理由（高・要確認）,版を特定できる材料,没後70年の地域（参考）,現在の権利ステータス
+高,bach-air-on-the-g-string,bach,1750,G線上のアリア（管弦楽組曲第3番より）,old-site,other,5,第三者の浄書・配布サイトの PDF（- / LilyPond 2.8.1）,,作品は満了,pending
+高,bach-double-violin-concerto,bach,1750,2つのヴァイオリンのための協奏曲 ニ短調,old-site,other,8,"第三者の浄書・配布サイトの PDF（Bach, Johann Sebastian / Free sheet musi）",出版社: peters,作品は満了,pending
+高,bach-jesu-joy-of-mans-desiring,bach,1750,主よ、人の望みの喜びよ（弦楽合奏版）,old-site,other,5,第三者の浄書・配布サイトの PDF（- / Partition gratuite Free-scores.com） ／ 校訂・編曲の表記（arr.）。校訂者の没年の確認が必要,,作品は満了,pending
+高,bartok-violin-concerto-2,bartok,1945,ヴァイオリン協奏曲第2番,old-site,other,2,初版が 1931 年以降（RIGHTS_CRITERIA.md で保留） ／ 作曲者が 1945 年没。初版が 1930 年以前か確認が必要,,作品は満了,pending
+高,brahms-violin-sonata-2,brahms,1897,ヴァイオリン・ソナタ第2番 イ長調,old-site,other,2,著作権表記に 1954 年（1931 年以降）,出版社: augener,作品は満了,pending
+高,bruch-kol-nidrei,bruch,1920,コル・ニドライ,old-site,other,5,第三者の浄書・配布サイトの PDF（- / Sibelius version 7.1.3 on Mac OS X L）,出版社: schirmer ／ 著作権表記 1897・1910 年,作品は満了,pending
+高,mendelssohn-piano-trio-2,mendelssohn,1847,ピアノ三重奏曲第2番 ハ短調,old-site,other,3,第三者の浄書・配布サイトの PDF（- / dvips(k) 5.96dev Copyright 2007 Radi）,出版社: peters,作品は満了,pending
+高,mozart-preludes-and-fugues-k404a,mozart,1791,6つの前奏曲とフーガ（弦楽三重奏）,old-site,other,18,著作権表記に 1938 年（1931 年以降） ／ 第三者の浄書・配布サイトの PDF（- / dvips(k) 5.96dev Copyright 2007 Radi） ／ 校訂・編曲の表記（herausgegeben）。校訂者の没年の確認が必要,出版社: breitkopf,作品は満了,pending
+高,pachelbel-canon,pachelbel,1706,カノン ニ長調,old-site,other,5,第三者の浄書・配布サイトの PDF（- / LilyPond 2.11.12）,,作品は満了,pending
+高,respighi-ancient-airs-and-dances,respighi,1936,リュートのための古風な舞曲とアリア,old-site,other,6,第 3 組曲は 1932 年（RIGHTS_CRITERIA.md で保留） ／ 作曲者が 1936 年没。初版が 1930 年以前か確認が必要,,作品は満了,pending
+高,roussel-string-trio,roussel,1937,弦楽三重奏曲,old-site,other,3,Op.58 は 1931 年以降（RIGHTS_CRITERIA.md で保留。© 1937 の表記あり） ／ 著作権表記に 1937 年（1931 年以降） ／ 作曲者が 1937 年没。初版が 1930 年以前か確認が必要,出版社: durand,作品は満了,pending
+高,saint-saens-danse-macabre,saint-saens,1921,死の舞踏,old-site,other,2,"第三者の浄書・配布サイトの PDF（- / Sibelius version 23.6.0 on macOS 14.） ／ 校訂・編曲の表記（arr.／arr., arranged, revised）。校訂者の没年の確認が必要",出版社: durand,作品は満了,pending
+高,sibelius-andante-festivo,sibelius,1957,アンダンテ・フェスティーヴォ,old-site,other,6,弦楽版は 1931 年以降（RIGHTS_CRITERIA.md で保留） ／ 作曲者が 1957 年没。初版が 1930 年以前か確認が必要,,保護期間内の可能性,pending
+高,vivaldi-concerto-four-violins-rv580,vivaldi,1741,4つのヴァイオリンのための協奏曲 ロ短調,old-site,other,16,著作権表記に 1965 年（1931 年以降） ／ 新しい校訂を含む場合がある出版社（ricordi）,出版社: ricordi,作品は満了,pending
+要確認,arensky-piano-trio-1,arensky,1906,ピアノ三重奏曲第1番 ニ短調,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,arensky-piano-trio-2,arensky,1906,ピアノ三重奏曲第2番 ヘ短調,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bach-cello-suites,bach,1750,無伴奏チェロ組曲,old-site,other,6,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bach-sonatas-and-partitas,bach,1750,無伴奏ヴァイオリンのためのソナタとパルティータ,old-site,other,6,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bach-violin-concerto-1,bach,1750,ヴァイオリン協奏曲第1番 イ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bach-violin-concerto-2,bach,1750,ヴァイオリン協奏曲第2番 ホ長調,old-site,other,2,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要,出版社: carl fischer,作品は満了,pending
+要確認,beethoven-serenade-op8,beethoven,1827,弦楽三重奏のためのセレナード ニ長調,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-1,beethoven,1827,ヴァイオリン・ソナタ第1番 ニ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-10,beethoven,1827,ヴァイオリン・ソナタ第10番 ト長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-2,beethoven,1827,ヴァイオリン・ソナタ第2番 イ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-3,beethoven,1827,ヴァイオリン・ソナタ第3番 変ホ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-4,beethoven,1827,ヴァイオリン・ソナタ第4番 イ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-6,beethoven,1827,ヴァイオリン・ソナタ第6番 イ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-7,beethoven,1827,ヴァイオリン・ソナタ第7番 ハ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,beethoven-violin-sonata-8,beethoven,1827,ヴァイオリン・ソナタ第8番 ト長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bizet-arlesienne-adagietto,bizet,1875,《アルルの女》第1組曲より アダージェット,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,borodin-string-quartet-2,borodin,1887,弦楽四重奏曲第2番 ニ長調,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,brahms-fae-sonata,brahms,1897,F.A.E.ソナタ（ディートリヒ、シューマン、ブラームス）,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,brahms-piano-quartet-1,brahms,1897,ピアノ四重奏曲第1番 ト短調,old-site,other,4,"校訂・編曲の表記（fingersatz, revision／revision）。校訂者の没年の確認が必要","出版社: breitkopf, simrock, simrock ／ 著作権表記 1927 年",作品は満了,pending
+要確認,brahms-piano-quartet-3,brahms,1897,ピアノ四重奏曲第3番 ハ短調,old-site,other,4,"校訂・編曲の表記（fingersatz, revision／revision）。校訂者の没年の確認が必要","出版社: breitkopf, simrock, simrock ／ 著作権表記 1927 年",作品は満了,pending
+要確認,brahms-violin-concerto,brahms,1897,ヴァイオリン協奏曲 ニ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,brahms-violin-sonata-1,brahms,1897,ヴァイオリン・ソナタ第1番 ト長調《雨の歌》,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,brahms-violin-sonata-3,brahms,1897,ヴァイオリン・ソナタ第3番 ニ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,brahms-violin-sonatas,brahms,1897,ヴァイオリン・ソナタ（第1〜3番）,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,bruch-violin-concerto-1,bruch,1920,ヴァイオリン協奏曲第1番 ト短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-ballade-1,chopin,1849,バラード第1番 ト短調,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-ballade-2,chopin,1849,バラード第2番 ヘ長調,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-ballade-3,chopin,1849,バラード第3番 変イ長調,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-ballade-4,chopin,1849,バラード第4番 ヘ短調,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-piano-trio,chopin,1849,ピアノ三重奏曲 ト短調,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,chopin-scherzo-1,chopin,1849,スケルツォ第1番 ロ短調,old-site,other,1,著作権の更新の表記 1943 年（元の出版年と、校訂者・作曲者の権利の確認が必要）,出版社: schirmer ／ 著作権表記 1915 年,作品は満了,pending
+要確認,corelli-christmas-concerto,corelli,1713,合奏協奏曲 ト短調《クリスマス協奏曲》,old-site,other,7,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,corelli-la-folia,corelli,1713,ラ・フォリア,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dohnanyi-serenade-op10,dohnanyi,1960,弦楽三重奏のためのセレナード ハ長調,old-site,other,3,作曲者が 1960 年没。初版が 1930 年以前か確認が必要 ／ 新しい校訂を含む場合がある出版社（international music）,出版社: international music,保護期間内の可能性,pending
+要確認,dont-24-etudes,dont,1888,24の練習曲と奇想曲,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dvorak-cello-concerto,dvorak,1904,チェロ協奏曲 ロ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dvorak-four-romantic-pieces,dvorak,1904,4つのロマンティックな小品,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dvorak-serenade-for-strings,dvorak,1904,弦楽セレナーデ ホ長調,old-site,other,6,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dvorak-slavonic-dance-op46-2,dvorak,1904,スラヴ舞曲 ホ短調 Op.46-2,old-site,other,2,校訂・編曲の表記（arranged）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,dvorak-slavonic-dance-op72-2,dvorak,1904,スラヴ舞曲 ホ短調 Op.72-2,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,elgar-cello-concerto,elgar,1934,チェロ協奏曲 ホ短調,old-site,other,2,作曲者が 1934 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,elgar-chanson-de-matin,elgar,1934,朝の歌,old-site,other,2,作曲者が 1934 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,elgar-salut-damour,elgar,1934,愛の挨拶,old-site,other,2,作曲者が 1934 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,elgar-serenade-for-strings,elgar,1934,弦楽セレナーデ ホ短調,old-site,other,6,作曲者が 1934 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,faure-elegie,faure,1924,エレジー,old-site,other,2,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要,著作権表記 1914 年,作品は満了,pending
+要確認,faure-piano-quartet-1,faure,1924,ピアノ四重奏曲第1番 ハ短調,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,faure-sicilienne,faure,1924,シシリエンヌ,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,glazunov-violin-concerto,glazunov,1936,ヴァイオリン協奏曲 イ短調,old-site,other,2,作曲者が 1936 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,goltermann-cello-concertos,goltermann,1898,チェロ協奏曲（第1〜6番）,old-site,other,12,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要,出版社: carl fischer,作品は満了,pending
+要確認,gounod-ave-maria,gounod,1893,アヴェ・マリア（バッハの前奏曲による）,old-site,other,4,校訂・編曲の表記（revidiert）。校訂者の没年の確認が必要,出版社: benjamin ／ 著作権表記 1924 年,作品は満了,pending
+要確認,halvorsen-passacaglia,halvorsen,1935,パッサカリア（ヘンデルの主題による）,old-site,other,2,作曲者が 1935 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,haydn-cello-concerto-1,haydn,1809,チェロ協奏曲第1番 ハ長調,old-site,other,13,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,haydn-cello-concerto-c-popper,haydn,1809,チェロ協奏曲 ハ長調（ポッパー編）,old-site,other,2,編曲作品（編曲者の没年の確認が必要）,著作権表記 1899 年,作品は満了,pending
+要確認,kayser-36-etudes,kayser,1888,36の練習曲（第1〜3巻）,old-site,other,3,校訂・編曲の表記（revised）。校訂者の没年の確認が必要,出版社: schirmer ／ 著作権表記 1915 年,作品は満了,pending
+要確認,kreisler-liebesfreud,kreisler,1962,愛の喜び,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-liebesleid,kreisler,1962,愛の悲しみ,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-march-of-the-toy-soldiers,kreisler,1962,おもちゃの兵隊の行進曲,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 校訂・編曲の表記（fingering）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-marche-miniature-viennoise,kreisler,1962,ウィーン風小行進曲,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要,出版社: carl fischer,保護期間内の可能性,pending
+要確認,kreisler-praeludium-and-allegro,kreisler,1962,前奏曲とアレグロ（プニャーニの様式による）,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-pulcinella,kreisler,1962,プルチネッラ,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-romance,kreisler,1962,ロマンス,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 著作権の更新の表記 1938 年（元の出版年と、校訂者・作曲者の権利の確認が必要）,出版社: schott ／ 著作権表記 1910 年,保護期間内の可能性,pending
+要確認,kreisler-rondino-beethoven,kreisler,1962,ベートーヴェンの主題によるロンディーノ,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-schon-rosmarin,kreisler,1962,美しきロスマリン,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-sicilienne-et-rigaudon,kreisler,1962,シチリアーノとリゴードン（フランクールの様式による）,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-syncopation,kreisler,1962,シンコペーション,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 著作権の更新の表記 1954 年（元の出版年と、校訂者・作曲者の権利の確認が必要）,"出版社: carl fischer, schott",保護期間内の可能性,pending
+要確認,kreisler-tambourin-chinois,kreisler,1962,中国の太鼓,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要 ／ 校訂・編曲の表記（arr.）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,保護期間内の可能性,pending
+要確認,kreisler-variations-corelli,kreisler,1962,コレッリの主題による変奏曲,old-site,other,2,作曲者が 1962 年没。初版が 1930 年以前か確認が必要,"出版社: augener, augener, schott ／ 著作権表記 1910 年",保護期間内の可能性,pending
+要確認,lalo-symphonie-espagnole,lalo,1892,スペイン交響曲,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,leclair-sonatas-two-violins-op3,leclair,1764,2つのヴァイオリンのためのソナタ Op.3（全6曲）,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,massenet-meditation-thais,massenet,1912,タイスの瞑想曲,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-string-quartet-1,mendelssohn,1847,弦楽四重奏曲第1番 変ホ長調,old-site,other,5,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-string-quartet-3,mendelssohn,1847,弦楽四重奏曲第3番 ニ長調,old-site,other,5,校訂・編曲の表記（arr.）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-string-quartet-4,mendelssohn,1847,弦楽四重奏曲第4番 ホ短調,old-site,other,5,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-string-quartet-5,mendelssohn,1847,弦楽四重奏曲第5番 変ホ長調,old-site,other,5,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-string-quartet-6,mendelssohn,1847,弦楽四重奏曲第6番 ヘ短調,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mendelssohn-violin-concerto,mendelssohn,1847,ヴァイオリン協奏曲 ホ短調,old-site,other,2,校訂・編曲の表記（revised）。校訂者の没年の確認が必要,出版社: augener ／ 著作権表記 1915 年,作品は満了,pending
+要確認,monti-csardas,monti,1922,チャールダーシュ,old-site,other,2,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要,出版社: carl fischer,作品は満了,pending
+要確認,mozart-clarinet-concerto,mozart,1791,クラリネット協奏曲 イ長調,old-site,other,14,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-divertimento-k136,mozart,1791,ディヴェルティメント ニ長調,old-site,other,5,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-divertimento-k563,mozart,1791,ディヴェルティメント 変ホ長調（弦楽三重奏）,old-site,other,3,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-eine-kleine-nachtmusik,mozart,1791,セレナード第13番 ト長調《アイネ・クライネ・ナハトムジーク》,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-oboe-concerto,mozart,1791,オーボエ協奏曲 ハ長調,old-site,other,8,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-string-quartet-dissonance,mozart,1791,弦楽四重奏曲第19番 ハ長調《不協和音》,old-site,other,4,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-variations-k265,mozart,1791,「ああ、お母さん聞いて」による12の変奏曲（きらきら星変奏曲）,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,mozart-violin-duos-op70,mozart,1791,2つのヴァイオリンのための二重奏曲 Op.70（第1〜3番）,old-site,other,6,校訂・編曲の表記（fingersatz）。校訂者の没年の確認が必要,"出版社: litolff, litolff, peters",作品は満了,pending
+要確認,paganini-24-caprices,paganini,1840,24のカプリース,old-site,other,1,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,paganini-cantabile,paganini,1840,カンタービレ ニ長調,old-site,other,2,新しい校訂を含む場合がある出版社（universal edition）,出版社: universal edition,作品は満了,pending
+要確認,paganini-carnival-of-venice,paganini,1840,ヴェネツィアの謝肉祭,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,paganini-kreisler-la-campanella,paganini,1840,ラ・カンパネッラ（クライスラー編）,old-site,other,2,編曲作品（編曲者の没年の確認が必要） ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,popper-cello-concertos,popper,1913,チェロ協奏曲（第1・2・3・5番）,old-site,other,6,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,prokofiev-violin-concerto-1,prokofiev,1953,ヴァイオリン協奏曲第1番 ニ長調,old-site,other,2,作曲者が 1953 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,rachmaninoff-vocalise,rachmaninoff,1943,ヴォカリーズ,old-site,other,4,作曲者が 1943 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,ravel-string-quartet,ravel,1937,弦楽四重奏曲 ヘ長調,old-site,other,4,作曲者が 1937 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,rode-24-caprices,rode,1830,24のカプリス,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,saint-saens-havanaise,saint-saens,1921,ハバネラ,old-site,other,2,校訂・編曲の表記（fingering）。校訂者の没年の確認が必要,出版社: durand,作品は満了,pending
+要確認,saint-saens-introduction-and-rondo-capriccioso,saint-saens,1921,序奏とロンド・カプリチオーソ,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,sarasate-carmen-fantasy,sarasate,1908,カルメン幻想曲,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,sarasate-zapateado,sarasate,1908,サパテアード,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,sarasate-zigeunerweisen,sarasate,1908,ツィゴイネルワイゼン,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,schradieck-school-of-violin-technics,schradieck,1918,ヴァイオリン技巧の基礎（第1〜3巻）,old-site,other,3,校訂・編曲の表記（revised）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,schubert-arpeggione-sonata-viola,schubert,1828,アルペジオーネ・ソナタ イ短調（ヴィオラ版）,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,schubert-string-trio-d471,schubert,1828,弦楽三重奏曲 変ロ長調（単一楽章）,old-site,other,3,新しい校訂を含む場合がある出版社（international music）,出版社: international music,作品は満了,pending
+要確認,schubert-string-trio-d581,schubert,1828,弦楽三重奏曲 変ロ長調,old-site,other,3,新しい校訂を含む場合がある出版社（international music）,出版社: international music,作品は満了,pending
+要確認,schumann-cello-concerto,schumann,1856,チェロ協奏曲 イ短調,old-site,other,2,校訂・編曲の表記（herausgegeben）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,seitz-student-concerto-2,seitz,1918,生徒のための協奏曲第2番 ト長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,seitz-student-concerto-5,seitz,1918,生徒のための協奏曲第5番 ニ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,sevcik-violin-studies,sevcik,1934,ヴァイオリン技巧の教本 Op.1（第1〜4巻）・Op.2・Op.3,old-site,other,6,作曲者が 1934 年没。初版が 1930 年以前か確認が必要,出版社: schirmer ／ 著作権表記 1901 年,作品は満了,pending
+要確認,sibelius-violin-concerto,sibelius,1957,ヴァイオリン協奏曲 ニ短調,old-site,other,1,作曲者が 1957 年没。初版が 1930 年以前か確認が必要 ／ 著作権の更新の表記 1933 年（元の出版年と、校訂者・作曲者の権利の確認が必要） ／ 校訂・編曲の表記（fingersatz）。校訂者の没年の確認が必要,著作権表記 1905 年,保護期間内の可能性,pending
+要確認,strauss-r-string-quartet-op2,strauss-r,1949,弦楽四重奏曲 イ長調,old-site,other,4,作曲者が 1949 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,tchaikovsky-meditation-op42-1,tchaikovsky,1893,懐かしい土地の思い出 第1曲「瞑想曲」,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,tchaikovsky-rococo-variations,tchaikovsky,1893,ロココの主題による変奏曲,old-site,other,1,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,tchaikovsky-serenade-for-strings,tchaikovsky,1893,弦楽セレナーデ ハ長調,old-site,other,6,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,tchaikovsky-violin-concerto,tchaikovsky,1893,ヴァイオリン協奏曲 ニ長調,old-site,other,1,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,viotti-violin-concerto-22,viotti,1824,ヴァイオリン協奏曲第22番 イ短調,old-site,other,2,"校訂・編曲の表記（edited by, revised）。校訂者の没年の確認が必要",出版社: schirmer ／ 著作権表記 1901・1904 年,作品は満了,pending
+要確認,vivaldi-concerto-two-violins-rv522,vivaldi,1741,2つのヴァイオリンのための協奏曲 イ短調,old-site,other,8,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,vivaldi-four-seasons-autumn,vivaldi,1741,協奏曲集《四季》より「秋」,old-site,other,7,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,vivaldi-four-seasons-spring,vivaldi,1741,協奏曲集《四季》より「春」,old-site,other,7,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,vivaldi-four-seasons-summer,vivaldi,1741,協奏曲集《四季》より「夏」,old-site,other,7,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,vivaldi-four-seasons-winter,vivaldi,1741,協奏曲集《四季》より「冬」,old-site,other,7,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,vivaldi-violin-concerto-rv356,vivaldi,1741,ヴァイオリン協奏曲 イ短調,old-site,other,8,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,wieniawski-legende,wieniawski,1880,伝説曲（レジェンド）,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,wieniawski-polonaise-2,wieniawski,1880,華麗なるポロネーズ第2番 イ長調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,wieniawski-scherzo-tarantelle,wieniawski,1880,スケルツォ・タランテラ,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,wieniawski-violin-concerto-1,wieniawski,1880,ヴァイオリン協奏曲第1番 嬰ヘ短調,old-site,other,2,校訂・編曲の表記（edited by）。校訂者の没年の確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,wieniawski-violin-concerto-2,wieniawski,1880,ヴァイオリン協奏曲第2番 ニ短調,old-site,other,2,版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+要確認,ysaye-six-sonatas,ysaye,1931,無伴奏ヴァイオリン・ソナタ（全6曲）,old-site,other,6,作曲者が 1931 年没。初版が 1930 年以前か確認が必要 ／ 版を特定できる材料（出版社・著作権表記・IMSLP）が見つからない,,作品は満了,pending
+低,accolay-violin-concerto-1,accolay,1900,ヴァイオリン協奏曲第1番 イ短調,old-site,other,2,,出版社: schott,作品は満了,pending
+低,arensky-piano-trios,arensky,1906,ピアノ三重奏曲第1番・第2番,old-site,other,6,,出版社: peters,作品は満了,pending
+低,beethoven-duo-violin-cello,beethoven,1827,ヴァイオリンとチェロのための二重奏曲,old-site,other,2,,出版社: peters,作品は満了,pending
+低,beethoven-piano-trio-1,beethoven,1827,ピアノ三重奏曲第1番 変ホ長調,old-site,other,3,,出版社: breitkopf,作品は満了,pending
+低,beethoven-romance-2,beethoven,1827,ロマンス第2番 ヘ長調,old-site,other,2,,出版社: simrock ／ 著作権表記 1905・1910 年,作品は満了,pending
+低,beethoven-string-quartet-1,beethoven,1827,弦楽四重奏曲第1番 ヘ長調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-2,beethoven,1827,弦楽四重奏曲第2番 ト長調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-3,beethoven,1827,弦楽四重奏曲第3番 ニ長調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-4,beethoven,1827,弦楽四重奏曲第4番 ハ短調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-5,beethoven,1827,弦楽四重奏曲第5番 イ長調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-6,beethoven,1827,弦楽四重奏曲第6番 変ロ長調,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-7,beethoven,1827,弦楽四重奏曲第7番 ヘ長調《ラズモフスキー第1番》,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-8,beethoven,1827,弦楽四重奏曲第8番 ホ短調《ラズモフスキー第2番》,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-quartet-9,beethoven,1827,弦楽四重奏曲第9番 ハ長調《ラズモフスキー第3番》,old-site,other,4,,出版社: breitkopf,作品は満了,pending
+低,beethoven-string-trio-op3,beethoven,1827,弦楽三重奏曲 変ホ長調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,beethoven-violin-sonata-5,beethoven,1827,ヴァイオリン・ソナタ第5番 ヘ長調《春》,old-site,other,2,,出版社: peters,作品は満了,pending
+低,beethoven-violin-sonata-9,beethoven,1827,ヴァイオリン・ソナタ第9番 イ長調《クロイツェル》,old-site,other,2,,出版社: bote,作品は満了,pending
+低,beriot-violin-concerto-9,beriot,1870,ヴァイオリン協奏曲第9番 イ短調,old-site,other,2,,出版社: peters,作品は満了,pending
+低,brahms-piano-trio-1,brahms,1897,ピアノ三重奏曲第1番 ロ長調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,brahms-piano-trio-2,brahms,1897,ピアノ三重奏曲第2番 ハ長調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,brahms-piano-trio-3,brahms,1897,ピアノ三重奏曲第3番 ハ短調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,chopin-scherzo-2,chopin,1849,スケルツォ第2番 変ロ短調,old-site,other,1,,出版社: schirmer ／ 著作権表記 1915 年,作品は満了,pending
+低,chopin-scherzo-3,chopin,1849,スケルツォ第3番 嬰ハ短調,old-site,other,1,,出版社: schirmer ／ 著作権表記 1915 年,作品は満了,pending
+低,chopin-scherzo-4,chopin,1849,スケルツォ第4番 ホ長調,old-site,other,1,,出版社: schirmer ／ 著作権表記 1915 年,作品は満了,pending
+低,dvorak-humoresque,dvorak,1904,ユーモレスク 変ト長調,old-site,other,2,,出版社: simrock ／ 著作権表記 1906 年,作品は満了,pending
+低,dvorak-violin-concerto,dvorak,1904,ヴァイオリン協奏曲 イ短調,old-site,other,1,,出版社: simrock,作品は満了,pending
+低,faure-cello-sonatas,faure,1924,チェロ・ソナタ第1番・第2番,old-site,other,4,,出版社: durand ／ 著作権表記 1918・1922 年,作品は満了,pending
+低,faure-piano-trio,faure,1924,ピアノ三重奏曲 ニ短調,old-site,other,3,,出版社: durand ／ 著作権表記 1923 年,作品は満了,pending
+低,grieg-holberg-suite,grieg,1907,組曲《ホルベアの時代から》（ホルベルク組曲）,old-site,other,6,,"出版社: eulenburg, peters",作品は満了,pending
+低,haydn-string-quartet-emperor,haydn,1809,弦楽四重奏曲 ハ長調《皇帝》,old-site,other,4,,出版社: peters,作品は満了,pending
+低,haydn-string-quartet-lark,haydn,1809,弦楽四重奏曲 ニ長調《ひばり》,old-site,other,4,,出版社: peters,作品は満了,pending
+低,haydn-string-quartet-op20-4,haydn,1809,弦楽四重奏曲 ニ長調,imslp-39679,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op1-1-3,haydn,1809,弦楽四重奏曲集 Op.1（第1〜3番）,imslp-1069092,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op17,haydn,1809,弦楽四重奏曲集 Op.17（全6曲）,imslp-105714,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op2-1-3,haydn,1809,弦楽四重奏曲集 Op.2（第1〜3番）,imslp-1069100,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op2-4-6,haydn,1809,弦楽四重奏曲集 Op.2（第4〜6番）,imslp-1069104,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op20,haydn,1809,弦楽四重奏曲集 Op.20（全6曲）「太陽四重奏曲」,imslp-105765,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,haydn-string-quartets-op9,haydn,1809,弦楽四重奏曲集 Op.9（全6曲）,imslp-106760,imslp,4,,IMSLP: Public Domain,作品は満了,pending
+低,kreutzer-42-etudes,kreutzer,1831,42の練習曲（奇想曲）,old-site,other,1,,出版社: bote,作品は満了,pending
+低,leclair-sonatas-two-violins-op12,leclair,1764,2つのヴァイオリンのためのソナタ Op.12（第1・3・5番）,old-site,other,3,,出版社: schott,作品は満了,pending
+低,mendelssohn-piano-trio-1,mendelssohn,1847,ピアノ三重奏曲第1番 ニ短調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,mendelssohn-string-quartet-2,mendelssohn,1847,弦楽四重奏曲第2番 イ短調,old-site,other,5,,出版社: peters,作品は満了,pending
+低,mozart-12-duos-k487,mozart,1791,12の二重奏曲（ヴァイオリンとヴィオラ版）,old-site,other,1,,出版社: breitkopf,作品は満了,pending
+低,mozart-divertimento-k137,mozart,1791,ディヴェルティメント 変ロ長調,old-site,other,5,,出版社: breitkopf,作品は満了,pending
+低,mozart-duos-violin-viola,mozart,1791,ヴァイオリンとヴィオラのための二重奏曲,old-site,other,1,,"出版社: costallat, jurgenson, peters",作品は満了,pending
+低,mozart-rondo-k373,mozart,1791,ヴァイオリンと管弦楽のためのロンド ハ長調,old-site,other,1,,出版社: peters ／ 著作権表記 1926 年,作品は満了,pending
+低,mozart-violin-concertos-3-5,mozart,1791,ヴァイオリン協奏曲（第3〜5番）,old-site,other,6,,"出版社: peters, simrock ／ 著作権表記 1905・1908 年",作品は満了,pending
+低,paganini-violin-concerto-1,paganini,1840,ヴァイオリン協奏曲第1番 ニ長調,old-site,other,2,,出版社: peters ／ 著作権表記 1913 年,作品は満了,pending
+低,saint-saens-violin-concerto-3,saint-saens,1921,ヴァイオリン協奏曲第3番 ロ短調,old-site,other,2,,出版社: durand,作品は満了,pending
+低,sarasate-introduction-and-tarantella,sarasate,1908,序奏とタランテラ,old-site,other,2,,著作権表記 1899 年,作品は満了,pending
+低,schubert-arpeggione-sonata-cello,schubert,1828,アルペジオーネ・ソナタ イ短調（チェロ版）,old-site,other,2,,出版社: breitkopf,作品は満了,pending
+低,schubert-ave-maria,schubert,1828,アヴェ・マリア,old-site,other,2,,出版社: peters,作品は満了,pending
+低,schubert-piano-trio-2,schubert,1828,ピアノ三重奏曲第2番 変ホ長調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,schumann-marchenbilder,schumann,1856,おとぎの絵本,old-site,other,2,,出版社: peters,作品は満了,pending
+低,schumann-piano-trio-1,schumann,1856,ピアノ三重奏曲第1番 ニ短調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,schumann-piano-trio-2,schumann,1856,ピアノ三重奏曲第2番 ヘ長調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,schumann-piano-trio-3,schumann,1856,ピアノ三重奏曲第3番 ト短調,old-site,other,3,,出版社: peters,作品は満了,pending
+低,schumann-three-romances,schumann,1856,3つのロマンス,old-site,other,2,,出版社: simrock,作品は満了,pending
+低,tchaikovsky-piano-trio,tchaikovsky,1893,ピアノ三重奏曲 イ短調《偉大な芸術家の思い出に》,old-site,other,3,,出版社: jurgenson,作品は満了,pending
+低,vitali-chaconne,vitali,1745,シャコンヌ ト短調,old-site,other,2,,出版社: breitkopf,作品は満了,pending
+低,vivaldi-violin-concerto-g-minor,vivaldi,1741,ヴァイオリン協奏曲 ト短調,old-site,other,2,,出版社: schott ／ 著作権表記 1912 年,作品は満了,pending
+低,warlock-capriol-suite,warlock,1930,カプリオール組曲,old-site,other,6,,著作権表記 1927 年,作品は満了,pending
+低,wieniawski-polonaise-1,wieniawski,1880,華麗なるポロネーズ第1番 ニ長調,old-site,other,2,,出版社: litolff,作品は満了,pending
