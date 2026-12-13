@@ -1,0 +1,82 @@
+name: Build municipality data
+
+# 講師検索の地域の部品（都道府県 → 市区町村の予測入力と、近い順の並べ替え）が使う
+# frontend/public/data/municipalities.json を、公的なデータから作り直して、動かしたブランチにコミットする。
+# 出典と利用条件: docs/teachers/PLACES_DATA.md（claude-hub Issue #232 段階2・2026-12-13 運営者の決定）
+# 作り方（tools/places/）を変えて PR のブランチに push したときと、市町村の合併などで一覧が変わったときに手で動かす（定期実行はしない）。
+# main では動かさない（できたデータは PR で入れる）。
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "tools/places/**"
+      - ".github/workflows/build-places.yml"
+  workflow_dispatch:
+    inputs:
+      n03_url:
+        description: "国土数値情報 行政区域（全国）の zip の URL"
+        default: "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2024/N03-20240101_GML.zip"
+      n03_label:
+        description: "出典に書く版"
+        default: "令和6年（2024年1月1日時点）"
+      kana_page:
+        description: "総務省 全国地方公共団体コードのページ（ここから最新の xlsx を探す）"
+        default: "https://www.soumu.go.jp/denshijiti/code.html"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install readers
+        run: pip install openpyxl==3.1.5 pyshp==2.3.1
+      - name: Download
+        env:
+          N03_URL: ${{ inputs.n03_url || 'https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2024/N03-20240101_GML.zip' }}
+          KANA_PAGE: ${{ inputs.kana_page || 'https://www.soumu.go.jp/denshijiti/code.html' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/places
+          curl -fsSL --retry 3 -o /tmp/places/n03.zip "$N03_URL"
+          ls -l /tmp/places/n03.zip
+          unzip -l /tmp/places/n03.zip | tail -n 20
+          # 総務省のページから「都道府県コード及び市区町村コード」の xlsx を探す（最初に見つかったもの）
+          curl -fsSL --retry 3 -o /tmp/places/code.html "$KANA_PAGE"
+          href=$(grep -oE 'href="[^"]*main_content/[0-9]+\.xlsx"' /tmp/places/code.html | head -n 1 | sed -E 's/^href="//; s/"$//')
+          if [ -n "$href" ]; then
+            case "$href" in
+              http*) url="$href" ;;
+              /*) url="https://www.soumu.go.jp$href" ;;
+              *) url="https://www.soumu.go.jp/denshijiti/$href" ;;
+            esac
+            echo "kana: $url"
+            curl -fsSL --retry 3 -o /tmp/places/kana.xlsx "$url"
+            echo "KANA_LABEL=$(basename "$url")" >> "$GITHUB_ENV"
+          else
+            echo "::warning::総務省の xlsx が見つからないので、読みなしで作ります"
+          fi
+      - name: Build
+        env:
+          N03_LABEL: ${{ inputs.n03_label || '令和6年（2024年1月1日時点）' }}
+        run: |
+          set -euo pipefail
+          args=(--n03 /tmp/places/n03.zip --n03-label "$N03_LABEL")
+          if [ -f /tmp/places/kana.xlsx ]; then args+=(--kana /tmp/places/kana.xlsx --kana-label "${KANA_LABEL:-}"); fi
+          python3 tools/places/build_municipalities.py "${args[@]}"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/municipalities.json
+          if git diff --cached --quiet; then echo "変わりなし"; exit 0; fi
+          git commit -m "市区町村データを作り直す（国土数値情報 行政区域・総務省 全国地方公共団体コード）"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
