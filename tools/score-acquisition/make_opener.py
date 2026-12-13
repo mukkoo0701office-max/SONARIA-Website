@@ -47,6 +47,7 @@ def esc(s: str) -> str:
 
 
 TEMPLATE = r'''-- 楽譜まとめ開き（Safari）
+-- 形式: STRAURA_OPENER_V2（入口「00_ここを押す_楽譜まとめ開き」から動かせる形の印。消さない）
 -- {works} 曲・{n} ファイル。1 ページ 1 窓で、左の画面に重ならないように並べます
 -- 使い方: このファイルをダブルクリック →「スクリプトエディタ」の ▶（実行）を押す
 -- 初回だけ「スクリプトエディタが Safari / Finder / System Events を操作しようとしています」→「OK」
@@ -84,7 +85,9 @@ end try
 set baseName to "{base}"
 -- iCloud では同じフォルダが別の道筋（~/Desktop と ~/Library/Mobile Documents/…）で見えるので、実体の場所で比べる
 set isMine to false
-if myPath ends with ".applescript" then
+-- 入口（00_ここを押す_…）から動かしたときは path to me が入口やスクリプトエディタを指すので、名前が自分と同じときだけ自分とみなす
+-- （入口を .済み へ移さないため。そのときは入口が .done を見て、このスクリプトを .済み へ移す）
+if myPath ends with ("/" & baseName & ".applescript") then
 	try
 		set myDirReal to do shell script "cd \"$(dirname " & quoted form of myPath & ")\" && pwd -P"
 		set todoReal to do shell script "cd " & quoted form of todoDir & " && pwd -P"
