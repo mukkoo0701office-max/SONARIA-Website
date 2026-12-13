@@ -6926,6 +6926,161 @@
         "es": "Divertimento en fa mayor",
         "it": "Divertimento in fa maggiore"
       }
+    },
+    "haydn-cello-sonatas-grutzmacher": {
+      "summary": {
+        "ja": "ハイドンのヴァイオリン・ソナタとして伝わる8曲を、フリードリヒ・グリュッツマッハーがチェロとピアノのために編曲したものです。もとの8曲のうちヴァイオリンとピアノのために書かれたのは第1番だけで、ほかは鍵盤ソナタや弦楽四重奏曲などからの編曲です。グリュッツマッハー版は1874〜76年に出版されました。",
+        "en": "Friedrich Grützmacher’s arrangement for cello and piano of the eight pieces handed down as Haydn’s violin sonatas. Of the original eight, only No. 1 was written for violin and piano; the others are arrangements of keyboard sonatas, string quartets and other works. Grützmacher’s versions were published in 1874–76.",
+        "de": "Friedrich Grützmachers Bearbeitung für Violoncello und Klavier der acht als Haydns Violinsonaten überlieferten Stücke. Von den acht Vorlagen ist nur Nr. 1 für Violine und Klavier geschrieben; die übrigen sind Bearbeitungen von Klaviersonaten, Streichquartetten und anderen Werken. Grützmachers Fassungen erschienen 1874–76.",
+        "fr": "Arrangement pour violoncelle et piano, par Friedrich Grützmacher, des huit pièces transmises comme sonates pour violon de Haydn. Des huit originaux, seule la n° 1 a été écrite pour violon et piano ; les autres sont des arrangements de sonates pour clavier, de quatuors à cordes et d’autres œuvres. Les versions de Grützmacher ont été publiées en 1874–76.",
+        "es": "Arreglo para violonchelo y piano, de Friedrich Grützmacher, de las ocho piezas transmitidas como sonatas para violín de Haydn. De las ocho originales, solo la n.º 1 se escribió para violín y piano; las demás son arreglos de sonatas para teclado, cuartetos de cuerda y otras obras. Las versiones de Grützmacher se publicaron en 1874–76.",
+        "it": "Arrangiamento per violoncello e pianoforte, di Friedrich Grützmacher, degli otto brani tramandati come sonate per violino di Haydn. Degli otto originali, solo la n. 1 fu scritta per violino e pianoforte; le altre sono arrangiamenti di sonate per tastiera, quartetti d’archi e altre opere. Le versioni di Grützmacher furono pubblicate nel 1874–76."
+      },
+      "titles": {
+        "de": "8 Sonaten für Violoncello und Klavier (bearb. Grützmacher)",
+        "fr": "8 sonates pour violoncelle et piano (arr. Grützmacher)",
+        "es": "8 sonatas para violonchelo y piano (arr. Grützmacher)",
+        "it": "8 sonate per violoncello e pianoforte (arr. Grützmacher)"
+      }
+    },
+    "haydn-violin-sonatas-david": {
+      "summary": {
+        "ja": "ハイドンの名で伝わる8曲のヴァイオリン・ソナタを、フェルディナント・ダーヴィトが校訂し、ライプツィヒのペータース社から出した版です。8曲のうちヴァイオリンとピアノのために書かれたのは第1番だけで、ほかは鍵盤ソナタや弦楽四重奏曲などからの編曲です。",
+        "en": "Ferdinand David’s edition, published by Peters in Leipzig, of the eight violin sonatas handed down under Haydn’s name. Only No. 1 was written for violin and piano; the others are arrangements of keyboard sonatas, string quartets and other works.",
+        "de": "Ferdinand Davids bei Peters in Leipzig erschienene Ausgabe der acht unter Haydns Namen überlieferten Violinsonaten. Nur Nr. 1 ist für Violine und Klavier geschrieben; die übrigen sind Bearbeitungen von Klaviersonaten, Streichquartetten und anderen Werken.",
+        "fr": "Édition de Ferdinand David, publiée chez Peters à Leipzig, des huit sonates pour violon transmises sous le nom de Haydn. Seule la n° 1 a été écrite pour violon et piano ; les autres sont des arrangements de sonates pour clavier, de quatuors à cordes et d’autres œuvres.",
+        "es": "Edición de Ferdinand David, publicada por Peters en Leipzig, de las ocho sonatas para violín transmitidas con el nombre de Haydn. Solo la n.º 1 se escribió para violín y piano; las demás son arreglos de sonatas para teclado, cuartetos de cuerda y otras obras.",
+        "it": "Edizione di Ferdinand David, pubblicata da Peters a Lipsia, delle otto sonate per violino tramandate sotto il nome di Haydn. Solo la n. 1 fu scritta per violino e pianoforte; le altre sono arrangiamenti di sonate per tastiera, quartetti d’archi e altre opere."
+      },
+      "titles": {
+        "de": "Violinsonaten (hrsg. David)",
+        "fr": "Sonates pour violon (éd. David)",
+        "es": "Sonatas para violín (ed. David)",
+        "it": "Sonate per violino (ed. David)"
+      }
+    },
+    "haydn-seven-last-words-op51": {
+      "original": "Die sieben letzten Worte unseres Erlösers am Kreuze",
+      "aliases": [
+        "十字架上の七つの言葉",
+        "The Seven Last Words of Christ",
+        "Die sieben letzten Worte"
+      ],
+      "summary": {
+        "ja": "スペイン南部カディスの受難の催しで、キリストの最後の言葉の朗読と交互に演奏する音楽として、はじめはオーケストラのために書かれた作品です。その後、ハイドン自身が弦楽四重奏に編曲しました。",
+        "en": "Written at first for orchestra, as music to alternate with readings of Christ’s last words at a Passion service in Cádiz in southern Spain. Haydn later arranged it himself for string quartet.",
+        "de": "Ursprünglich für Orchester geschrieben, als Musik, die bei einer Passionsandacht im südspanischen Cádiz mit Lesungen der letzten Worte Christi abwechselte. Später bearbeitete Haydn das Werk selbst für Streichquartett.",
+        "fr": "Écrite d’abord pour orchestre, comme une musique alternant avec la lecture des dernières paroles du Christ lors d’un office de la Passion à Cadix, dans le sud de l’Espagne. Haydn l’a ensuite arrangée lui-même pour quatuor à cordes.",
+        "es": "Escrita primero para orquesta, como música que alternaba con la lectura de las últimas palabras de Cristo en un oficio de Pasión en Cádiz. Más tarde Haydn la arregló él mismo para cuarteto de cuerda.",
+        "it": "Scritta dapprima per orchestra, come musica da alternare alla lettura delle ultime parole di Cristo durante una funzione della Passione a Cadice, nel sud della Spagna. In seguito Haydn la arrangiò egli stesso per quartetto d’archi."
+      },
+      "titles": {
+        "de": "Die sieben letzten Worte unseres Erlösers am Kreuze (Streichquartettfassung)",
+        "fr": "Les Sept Dernières Paroles du Christ en croix (version pour quatuor à cordes)",
+        "es": "Las siete últimas palabras de Cristo en la cruz (versión para cuarteto de cuerda)",
+        "it": "Le ultime sette parole del nostro Redentore sulla croce (versione per quartetto d’archi)"
+      }
+    },
+    "bach-brandenburg-concerto-3": {
+      "summary": {
+        "ja": "1718年に作曲された、ヴァイオリン3・ヴィオラ3・チェロ3と通奏低音のための3楽章の協奏曲です。初めて出版されたのは1851年で、ライプツィヒのペータース社からでした。",
+        "en": "A three-movement concerto for three violins, three violas, three cellos and continuo, composed in 1718. It was first published in 1851 by Peters in Leipzig.",
+        "de": "Ein dreisätziges Konzert für drei Violinen, drei Violen, drei Violoncelli und Basso continuo, 1718 komponiert. Es erschien erstmals 1851 bei Peters in Leipzig.",
+        "fr": "Concerto en trois mouvements pour trois violons, trois altos, trois violoncelles et basse continue, composé en 1718. Il a été publié pour la première fois en 1851 chez Peters à Leipzig.",
+        "es": "Concierto en tres movimientos para tres violines, tres violas, tres violonchelos y bajo continuo, compuesto en 1718. Se publicó por primera vez en 1851 en Peters (Leipzig).",
+        "it": "Concerto in tre movimenti per tre violini, tre viole, tre violoncelli e basso continuo, composto nel 1718. Fu pubblicato per la prima volta nel 1851 da Peters a Lipsia."
+      },
+      "titles": {
+        "de": "Brandenburgisches Konzert Nr. 3 G-Dur",
+        "fr": "Concerto brandebourgeois n° 3 en sol majeur",
+        "es": "Concierto de Brandeburgo n.º 3 en sol mayor",
+        "it": "Concerto brandeburghese n. 3 in sol maggiore"
+      }
+    },
+    "suk-serenade-for-strings": {
+      "summary": {
+        "ja": "1892年に作曲され、エマヌエル・フヴァーラに献呈された、弦楽合奏のための4楽章のセレナードです。1894年2月25日にプラハで、アントニーン・ベネヴィッツ指揮の音楽院のオーケストラにより初演されました。",
+        "en": "A four-movement serenade for string orchestra, composed in 1892 and dedicated to Emanuel Chvála. It was first performed in Prague on 25 February 1894 by the Conservatory Orchestra under Antonín Bennewitz.",
+        "de": "Eine viersätzige Serenade für Streichorchester, 1892 komponiert und Emanuel Chvála gewidmet. Die Uraufführung spielte das Konservatoriumsorchester unter Antonín Bennewitz am 25. Februar 1894 in Prag.",
+        "fr": "Sérénade en quatre mouvements pour orchestre à cordes, composée en 1892 et dédiée à Emanuel Chvála. Elle a été créée à Prague le 25 février 1894 par l’orchestre du Conservatoire sous la direction d’Antonín Bennewitz.",
+        "es": "Serenata en cuatro movimientos para orquesta de cuerda, compuesta en 1892 y dedicada a Emanuel Chvála. Se estrenó en Praga el 25 de febrero de 1894, a cargo de la orquesta del Conservatorio dirigida por Antonín Bennewitz.",
+        "it": "Serenata in quattro movimenti per orchestra d’archi, composta nel 1892 e dedicata a Emanuel Chvála. Fu eseguita per la prima volta a Praga il 25 febbraio 1894 dall’orchestra del Conservatorio diretta da Antonín Bennewitz."
+      },
+      "titles": {
+        "de": "Serenade für Streicher Es-Dur",
+        "fr": "Sérénade pour cordes en mi bémol majeur",
+        "es": "Serenata para cuerdas en mi bemol mayor",
+        "it": "Serenata per archi in mi bemolle maggiore"
+      }
+    },
+    "nielsen-little-suite": {
+      "aliases": [
+        "Kleine Suite",
+        "Little Suite",
+        "Lille suite"
+      ],
+      "summary": {
+        "ja": "1888年に作曲された、弦楽合奏のための組曲です。プレリュード・インテルメッツォ・フィナーレの3曲でできており、1888年9月8日に初演され、同じ年に出版されました。",
+        "en": "A suite for string orchestra, composed in 1888. It consists of three pieces, Präludium, Intermezzo and Finale, and was first performed on 8 September 1888 and published the same year.",
+        "de": "Eine Suite für Streichorchester, 1888 komponiert. Sie besteht aus drei Stücken, Präludium, Intermezzo und Finale, wurde am 8. September 1888 uraufgeführt und im selben Jahr veröffentlicht.",
+        "fr": "Suite pour orchestre à cordes, composée en 1888. Elle comprend trois pièces, Präludium, Intermezzo et Finale ; elle a été créée le 8 septembre 1888 et publiée la même année.",
+        "es": "Suite para orquesta de cuerda, compuesta en 1888. Consta de tres piezas, Präludium, Intermezzo y Finale; se estrenó el 8 de septiembre de 1888 y se publicó ese mismo año.",
+        "it": "Suite per orchestra d’archi, composta nel 1888. Comprende tre pezzi, Präludium, Intermezzo e Finale; fu eseguita per la prima volta l’8 settembre 1888 e pubblicata nello stesso anno."
+      },
+      "titles": {
+        "de": "Kleine Suite für Streicher",
+        "fr": "Petite Suite pour cordes",
+        "es": "Pequeña suite para cuerdas",
+        "it": "Piccola suite per archi"
+      }
+    },
+    "grieg-two-elegiac-melodies": {
+      "summary": {
+        "ja": "1880年に作曲され、ハインリヒ・フォン・ヘルツォーゲンベルクに献呈された、弦楽合奏のための2曲です。自作の《12の歌》Op.33 の第3曲「胸の傷」と第2曲「春」を編曲したものです。",
+        "en": "Two pieces for string orchestra, composed in 1880 and dedicated to Heinrich von Herzogenberg. They are arrangements of Nos. 3 and 2 of Grieg’s own 12 Songs, Op. 33: “Hjertesår” (The Wounded Heart) and “Våren” (Spring).",
+        "de": "Zwei Stücke für Streichorchester, 1880 komponiert und Heinrich von Herzogenberg gewidmet. Es sind Bearbeitungen von Nr. 3 und 2 aus Griegs eigenen 12 Liedern op. 33: „Hjertesår“ (Herzwunden) und „Våren“ (Der Frühling).",
+        "fr": "Deux pièces pour orchestre à cordes, composées en 1880 et dédiées à Heinrich von Herzogenberg. Ce sont des arrangements des n° 3 et 2 de ses propres 12 Mélodies op. 33 : « Hjertesår » (Le Cœur blessé) et « Våren » (Le Printemps).",
+        "es": "Dos piezas para orquesta de cuerda, compuestas en 1880 y dedicadas a Heinrich von Herzogenberg. Son arreglos de los n.º 3 y 2 de sus propias 12 canciones op. 33: «Hjertesår» (El corazón herido) y «Våren» (La primavera).",
+        "it": "Due pezzi per orchestra d’archi, composti nel 1880 e dedicati a Heinrich von Herzogenberg. Sono arrangiamenti dei n. 3 e 2 delle sue 12 Canzoni op. 33: «Hjertesår» (Il cuore ferito) e «Våren» (La primavera)."
+      },
+      "titles": {
+        "de": "Zwei elegische Melodien",
+        "fr": "Deux Mélodies élégiaques",
+        "es": "Dos melodías elegíacas",
+        "it": "Due melodie elegiache"
+      }
+    },
+    "tchaikovsky-elegy-for-strings": {
+      "summary": {
+        "ja": "1884年に作曲された、弦楽合奏のための1楽章のエレジーです。同じ年の12月28日にモスクワのボリショイ劇場で初演され、のちに劇付随音楽《ハムレット》Op.67a の第4幕の間奏曲にも使われました。",
+        "en": "A single-movement elegy for string orchestra, composed in 1884. It was first performed at the Bolshoi Theatre in Moscow on 28 December 1884, and was later reused as the entr’acte to Act IV of the incidental music to Hamlet, Op. 67a.",
+        "de": "Eine einsätzige Elegie für Streichorchester, 1884 komponiert. Sie wurde am 28. Dezember 1884 im Moskauer Bolschoi-Theater uraufgeführt und später als Zwischenaktmusik zum IV. Akt der Schauspielmusik zu „Hamlet“ op. 67a wiederverwendet.",
+        "fr": "Élégie en un mouvement pour orchestre à cordes, composée en 1884. Elle a été créée au théâtre Bolchoï de Moscou le 28 décembre 1884, puis reprise comme entracte de l’acte IV de la musique de scène pour « Hamlet », op. 67a.",
+        "es": "Elegía en un movimiento para orquesta de cuerda, compuesta en 1884. Se estrenó en el Teatro Bolshói de Moscú el 28 de diciembre de 1884 y más tarde se reutilizó como entreacto del acto IV de la música incidental para «Hamlet», op. 67a.",
+        "it": "Elegia in un movimento per orchestra d’archi, composta nel 1884. Fu eseguita per la prima volta al Teatro Bol’šoj di Mosca il 28 dicembre 1884 e in seguito riutilizzata come intermezzo dell’atto IV delle musiche di scena per «Amleto», op. 67a."
+      },
+      "titles": {
+        "de": "Elegie für Streichorchester G-Dur",
+        "fr": "Élégie pour orchestre à cordes en sol majeur",
+        "es": "Elegía para orquesta de cuerda en sol mayor",
+        "it": "Elegia per orchestra d’archi in sol maggiore"
+      }
+    },
+    "arensky-variations-op35a": {
+      "summary": {
+        "ja": "1894年に作曲された、弦楽合奏のための主題と7つの変奏、コーダです。自作の弦楽四重奏曲第2番 Op.35 の緩徐楽章を編曲したもので、主題はチャイコフスキーの《16の子供の歌》Op.54 の第5曲「伝説」から取られています。",
+        "en": "A theme, seven variations and coda for string orchestra, composed in 1894. It is an arrangement of the slow movement of Arensky’s own String Quartet No. 2, Op. 35, and the theme comes from “Legend”, No. 5 of Tchaikovsky’s 16 Songs for Children, Op. 54.",
+        "de": "Thema, sieben Variationen und Coda für Streichorchester, 1894 komponiert. Es handelt sich um eine Bearbeitung des langsamen Satzes aus Arenskis eigenem Streichquartett Nr. 2 op. 35; das Thema stammt aus „Legende“, Nr. 5 von Tschaikowskys 16 Kinderliedern op. 54.",
+        "fr": "Thème, sept variations et coda pour orchestre à cordes, composés en 1894. Il s’agit d’un arrangement du mouvement lent de son propre Quatuor à cordes n° 2, op. 35 ; le thème est tiré de « Légende », n° 5 des 16 Chansons pour enfants op. 54 de Tchaïkovski.",
+        "es": "Tema, siete variaciones y coda para orquesta de cuerda, compuestos en 1894. Es un arreglo del movimiento lento de su propio Cuarteto de cuerda n.º 2, op. 35; el tema procede de «Leyenda», n.º 5 de las 16 canciones infantiles op. 54 de Chaikovski.",
+        "it": "Tema, sette variazioni e coda per orchestra d’archi, composti nel 1894. Si tratta di un arrangiamento del movimento lento del suo Quartetto per archi n. 2, op. 35; il tema è tratto da «Leggenda», n. 5 delle 16 Canzoni per bambini op. 54 di Čajkovskij."
+      },
+      "titles": {
+        "de": "Variationen über ein Thema von Tschaikowsky",
+        "fr": "Variations sur un thème de Tchaïkovski",
+        "es": "Variaciones sobre un tema de Chaikovski",
+        "it": "Variazioni su un tema di Čajkovskij"
+      }
     }
   }
 }
