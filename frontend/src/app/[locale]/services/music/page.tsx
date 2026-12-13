@@ -59,12 +59,12 @@ export default async function MusicServicesPage({ params }: Props) {
                   className="aspect-[3/2] w-full object-cover"
                 />
                 <div className="flex flex-1 flex-col p-5">
-                <h2 className="text-lg font-bold text-navy">{copy.heading}</h2>
-                <p className="mt-2 flex-1 text-[14px] leading-relaxed sm:text-[15px]">{copy.body}</p>
-                <Link href={localizedPath(locale, it.path)} className="mt-4 inline-flex min-h-11 items-center gap-1 self-start text-[14px] font-semibold text-navy underline underline-offset-4">
-                  {t.more(copy.heading)}
-                  <span aria-hidden="true">›</span>
-                </Link>
+                  <h2 className="text-lg font-bold text-navy">{copy.heading}</h2>
+                  <p className="mt-2 flex-1 text-[14px] leading-relaxed sm:text-[15px]">{copy.body}</p>
+                  <Link href={localizedPath(locale, it.path)} className="mt-4 inline-flex min-h-11 items-center gap-1 self-start text-[14px] font-semibold text-navy underline underline-offset-4">
+                    {t.more(copy.heading)}
+                    <span aria-hidden="true">›</span>
+                  </Link>
                 </div>
               </li>
             );
