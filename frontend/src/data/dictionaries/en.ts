@@ -144,6 +144,7 @@ export const en: Dictionary = {
     suggestOtherWorks: "Other works",
     suggestSubmit: "Search with these conditions",
     suggestClear: "Clear search",
+    suggestClose: "Close suggestions",
     looseNote: "No work matches every word, so works matching some of the words are shown",
   },
   homeIntro: {

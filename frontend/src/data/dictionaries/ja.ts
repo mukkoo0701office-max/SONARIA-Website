@@ -144,6 +144,7 @@ export const ja: Dictionary = {
     suggestOtherWorks: "その他の作品",
     suggestSubmit: "この条件で探す",
     suggestClear: "検索欄を消す",
+    suggestClose: "候補を閉じる",
     looseNote: "すべての語に当たる作品が無いため、一部の語に当たる作品を表示しています",
   },
   homeIntro: {

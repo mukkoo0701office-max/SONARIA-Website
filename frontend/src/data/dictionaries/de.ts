@@ -144,6 +144,7 @@ export const de: Dictionary = {
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
     suggestClear: "Suche leeren",
+    suggestClose: "Vorschläge schließen",
     looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {

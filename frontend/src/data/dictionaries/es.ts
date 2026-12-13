@@ -144,6 +144,7 @@ export const es: Dictionary = {
     suggestOtherWorks: "Otras obras",
     suggestSubmit: "Buscar con estas condiciones",
     suggestClear: "Borrar la búsqueda",
+    suggestClose: "Cerrar sugerencias",
     looseNote: "Ninguna obra contiene todas las palabras; se muestran obras que contienen algunas",
   },
   homeIntro: {

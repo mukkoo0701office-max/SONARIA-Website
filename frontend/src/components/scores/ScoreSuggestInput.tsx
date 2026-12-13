@@ -335,6 +335,28 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           // 一覧をタップ・スクロールしても入力欄のフォーカスを外さない（外れると一覧が閉じる）
           onMouseDown={(e) => e.preventDefault()}
         >
+        {/* 2026-12-13 運営者の指示「予測が邪魔なときに畳みたい」: 一覧の右上に「候補を閉じる」。入力欄のフォーカスは保つので、そのまま打ち続けられる。
+            ほかにも、Esc キー・一覧の外をタップで閉じる（一般的なコンボボックスの作法） */}
+        <div className="flex justify-end border-b border-line">
+          <button
+            type="button"
+            tabIndex={-1}
+            onMouseDown={(e) => e.preventDefault()}
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              setOpen(false);
+              setActive(-1);
+            }}
+            onClick={() => {
+              setOpen(false);
+              setActive(-1);
+            }}
+            className="flex min-h-11 items-center gap-1 px-4 text-[13px] text-muted hover:bg-subtle"
+          >
+            {t.suggestClose}
+            <span aria-hidden="true" className="text-[16px] leading-none">×</span>
+          </button>
+        </div>
         <ul
           id={listId}
           role="listbox"
