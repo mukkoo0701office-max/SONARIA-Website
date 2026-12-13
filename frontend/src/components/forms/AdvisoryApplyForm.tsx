@@ -216,6 +216,35 @@ export default function AdvisoryApplyForm() {
             </label>
             <FieldError id="err-adv-consent" text={err("consent")} />
           </div>
+          {/* 送る前の確認: 選んだ払い方の金額・期間・更新・解約・返金を、ボタンのすぐ上に出す（特定商取引法 12条の6） */}
+          {selected && (
+            <section aria-labelledby="adv-confirm" className="rounded-card border border-line p-4">
+              <h2 id="adv-confirm" className="text-[15px] font-bold">{t.confirm.heading}</h2>
+              <dl className="mt-3 space-y-2 text-[14px]">
+                {[
+                  [t.confirm.plan, t.table.names[selected.plan]],
+                  [t.confirm.now, yen(selected.amount)],
+                  [t.confirm.next, t.confirm.nextValue(t.table.every[selected.plan], yen(selected.amount))],
+                  [
+                    t.confirm.term,
+                    selected.plan === "monthly"
+                      ? offer.minMonths > 0
+                        ? t.confirm.termMonthly(offer.minMonths, yen(selected.amount * offer.minMonths))
+                        : t.confirm.termNone
+                      : t.confirm.termPrepaid(selected.months, yen(selected.amount)),
+                  ],
+                  [t.confirm.start, t.confirm.startValue],
+                  [t.confirm.cancel, t.confirm.cancelValue],
+                  [t.confirm.refund, t.confirm.refundValue],
+                ].map(([k, v]) => (
+                  <div key={k} className="sm:grid sm:grid-cols-[10em_1fr] sm:gap-3">
+                    <dt className="text-[13px] text-muted">{k}</dt>
+                    <dd className="font-bold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
           {error && (
             <p role="alert" className="text-[14px] font-bold">
               ⚠ {error}

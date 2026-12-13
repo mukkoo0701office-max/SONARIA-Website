@@ -55,7 +55,41 @@ export type SubscriptionCheckoutInput = {
   successUrl: string;
   cancelUrl: string;
   nowSeconds: number;
+  /** 決済のボタンの近くに出す契約の要点（checkoutTermsMessage で作る）。特定商取引法 12条の6 の最終確認画面のため */
+  termsMessage?: string;
 };
+
+/**
+ * 決済画面（Stripe Checkout）のボタンの近くに出す、定期契約の要点（日本語。申込は日本語だけ: 0013 #6）
+ * 利用規約（frontend/src/data/advisoryTerms.ts・supportTerms.ts）と同じ条件を書く。Stripe の上限は 1,200 文字
+ * - minUntil: 最初の契約期間の最後の日（YYYY-MM-DD。月払いの顧問だけ。無ければ書かない）
+ */
+export function checkoutTermsMessage(i: { service: "advisory" | "support" | "ad"; amount: number; months: number; minUntil?: string | null; termsUrl: string }): string {
+  if (!Number.isInteger(i.amount) || i.amount < 1 || ![1, 6, 12].includes(i.months)) throw new Error("invalid_terms_input");
+  const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+  const every = i.months === 1 ? "毎月" : `${i.months}か月ごと`;
+  const now = i.months === 1 ? `今回 ${yen(i.amount)}` : `今回 ${yen(i.amount)}（${i.months}か月分を一括で前払い）`;
+  const parts: string[] = [];
+  if (i.service === "ad") {
+    parts.push(`楽譜ページの広告枠の、自動で更新する定期のご契約です（表示回数の上限を決めた固定の月額）。${now}、その後は1か月ごとに同じ日に${yen(i.amount)}を請求します。上限は表示回数の最大で、最低の表示回数を保証するものではありません。`);
+    parts.push("広告枠だけをやめるときは、次の請求日の前日までにお問い合わせからご連絡ください。今の期間の最後の日で止めます。Web・AI 顧問の契約が終わったときは、その時点で広告も止めます。");
+    parts.push("お支払いいただいた料金は返金しません（STRAURA の都合で広告を出せなかった日や、誤った請求の分を除きます）。");
+  } else {
+    parts.push(`自動で更新する定期のご契約です。${now}、その後は${every}、同じ日に${yen(i.amount)}を請求します。`);
+    // min_until はその日の 0 時（日本時間）に解約になる日なので、使える最後の日はその前の日
+    const m = i.minUntil && /^(\d{4})-(\d{2})-(\d{2})$/.exec(i.minUntil);
+    if (m) {
+      const last = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) - 1));
+      parts.push(`最初の契約期間は${last.getUTCFullYear()}年${last.getUTCMonth() + 1}月${last.getUTCDate()}日までです。途中で解約の手続きをしても、それまでの毎月の請求は続きます。`);
+    }
+    parts.push("解約は、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日まで使え、その日で終わります。");
+    parts.push("お客様のご都合で解約した場合、お支払いいただいた料金は返金しません（前払いの残りの期間の分も同じです）。");
+  }
+  parts.push(`詳しくは利用規約（${i.termsUrl}）をご覧ください。`);
+  const text = parts.join("");
+  if (text.length > 1200) throw new Error("terms_message_too_long");
+  return text;
+}
 
 /** サブスクの決済画面のパラメータ（application/x-www-form-urlencoded） */
 export function subscriptionCheckoutParams(i: SubscriptionCheckoutInput): URLSearchParams {
@@ -78,6 +112,7 @@ export function subscriptionCheckoutParams(i: SubscriptionCheckoutInput): URLSea
   // 販売者は STRAURA（特定商取引法の表示）。Stripe が販売者になる Managed Payments は使わない
   p.set("managed_payments[enabled]", "false");
   p.set("locale", i.locale);
+  if (i.termsMessage) p.set("custom_text[submit][message]", i.termsMessage);
   if (i.customer) p.set("customer", i.customer);
   else if (i.email) p.set("customer_email", i.email);
   const meta: Record<string, string> = { kind: i.kind, contract_id: i.contractId };

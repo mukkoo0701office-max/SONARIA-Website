@@ -165,6 +165,25 @@ export default function SupportApplyForm() {
             </label>
             <FieldError id="err-us-consent" text={err("consent")} />
           </div>
+          {/* 送る前の確認: 金額・期間・更新・解約・返金を、ボタンのすぐ上に出す（特定商取引法 12条の6） */}
+          <section aria-labelledby="us-confirm" className="rounded-card border border-line p-4">
+            <h2 id="us-confirm" className="text-[15px] font-bold">{t.confirm.heading}</h2>
+            <dl className="mt-3 space-y-2 text-[14px]">
+              {[
+                [t.confirm.now, yen(amount)],
+                [t.confirm.next, t.confirm.nextValue(yen(amount))],
+                [t.confirm.term, offer.minMonths > 0 ? t.confirm.termMin(offer.minMonths, yen(amount * offer.minMonths)) : t.confirm.termNone],
+                [t.confirm.start, t.confirm.startValue],
+                [t.confirm.cancel, t.confirm.cancelValue],
+                [t.confirm.refund, t.confirm.refundValue],
+              ].map(([k, v]) => (
+                <div key={k} className="sm:grid sm:grid-cols-[10em_1fr] sm:gap-3">
+                  <dt className="text-[13px] text-muted">{k}</dt>
+                  <dd className="font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
           {error && (
             <p role="alert" className="text-[14px] font-bold">
               ⚠ {error}

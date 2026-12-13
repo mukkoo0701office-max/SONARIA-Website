@@ -3,7 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { advisoryLpCopy, advisoryLpPath, advisoryOfferCopy, adsLpCopy, adsLpPath } from "../src/data/webAdvisory.ts";
-import { advisoryTermsCopy, advisoryTermsPagePath, advisoryTermsTitleParts } from "../src/data/advisoryTerms.ts";
+import { advisoryTermsCopy, advisoryTermsPagePath, advisoryTermsPrices, advisoryTermsTitleParts } from "../src/data/advisoryTerms.ts";
+import { supportTermsCopy } from "../src/data/supportTerms.ts";
+import { ja } from "../src/data/dictionaries/ja.ts";
 import { advisoryApplyPath, advisoryTermsPath } from "../src/data/advisory.ts";
 import { businessPaths } from "../src/data/business.ts";
 
@@ -32,9 +34,25 @@ test("日英は同じ構造", () => {
   assert.deepEqual(keys(advisoryOfferCopy("ja")), keys(advisoryOfferCopy("en")));
 });
 
-test("料金の数字を文言に書かない（正本はデータベースの advisory_offer()）", () => {
-  const all = JSON.stringify([advisoryLpCopy("ja"), advisoryLpCopy("en"), adsLpCopy("ja"), adsLpCopy("en"), advisoryTermsCopy]);
+test("料金の数字を販売ページに書かない（正本はデータベースの advisory_offer()）", () => {
+  const all = JSON.stringify([advisoryLpCopy("ja"), advisoryLpCopy("en"), adsLpCopy("ja"), adsLpCopy("en")]);
   assert.ok(!/\d{1,3},\d{3}\s*円|¥\s?\d|22,?000|19,?800|17,?600|118,?800|211,?200|1,?100\s*円|3,?300|5,?500/.test(all), "文言に料金の数字がある");
+});
+
+test("利用規約の料金は、データベースの移行の価格・最低月数と同じ（#231: 規約に金額と最低支払総額を書く）", () => {
+  const mig = read("../../supabase/migrations/20261213000030_advisory_prices.sql");
+  const p = advisoryTermsPrices;
+  assert.match(mig, new RegExp(`'monthly', 1, ${p.monthly},`));
+  assert.match(mig, new RegExp(`'semiannual', 6, ${p.semiannual},`));
+  assert.match(mig, new RegExp(`'annual', 12, ${p.annual},`));
+  assert.match(mig, new RegExp(`set min_months = ${p.minMonths}`));
+  const y = (n) => `${n.toLocaleString("ja-JP")}円`;
+  for (const s of [`1か月${y(p.monthly)}`, `最初の契約期間は${p.minMonths}か月`, `最低支払総額は${y(p.monthly * p.minMonths)}`, y(p.semiannual), y(p.annual), `1か月あたり${y(p.semiannual / 6)}`, `1か月あたり${y(p.annual / 12)}`]) {
+    assert.ok(terms.includes(s), `利用規約に「${s}」が無い`);
+  }
+  // 規約に出る金額は、この5つだけ（ほかの数字を作らない）
+  const amounts = new Set((terms.match(/\d{1,3}(,\d{3})+円/g) ?? []));
+  assert.deepEqual([...amounts].sort(), [p.monthly, p.monthly * p.minMonths, p.semiannual, p.semiannual / 6, p.annual, p.annual / 12].map(y).sort());
 });
 
 test("販売ページと利用規約で、回数・時間・しないことが同じ", () => {
@@ -51,9 +69,29 @@ test("販売ページと利用規約で、回数・時間・しないことが�
   assert.match(terms, /AI（Claude など）の利用料は、顧問の料金に含まず、お客様のご負担/);
 });
 
-test("決まっていないこと（返金・地域の広告枠）は「準備中」と書き、できているように書かない", () => {
-  assert.match(advisoryLpCopy("ja").pricing.refund, /準備中/);
-  assert.match(terms, /返金の扱い（前払いの残りの期間の扱いを含みます）は準備中/);
+test("返金なし（#231 の決定）を規約・販売ページ・申込・特商法に同じ言い方で書き、規約と特商法に「準備中」を残さない", () => {
+  const commerce = JSON.stringify(ja.contentPages.commerce);
+  for (const [name, text] of [["規約", terms], ["更新サポートの規約", JSON.stringify(supportTermsCopy)], ["特商法", commerce]]) {
+    assert.ok(!/準備中/.test(text), `${name}に「準備中」が残っている`);
+  }
+  assert.match(advisoryLpCopy("ja").pricing.refund, /お客様のご都合で解約した場合、お支払いいただいた料金は返金しません/);
+  assert.match(terms, /お客様のご都合で解約した場合も返金しません/);
+  assert.match(commerce, /お客様のご都合による解約では、お支払いいただいた料金は返金しません/);
+  // 法令上の権利を制限しない・STRAURA の都合と誤請求は返金する
+  assert.match(terms, /法令でお客様に認められた/);
+  assert.match(terms, /STRAURA の都合で契約を終わらせ/);
+  // 解約の申し出の期限・サービスが終わる日・請求が止まることを分けて書く
+  assert.match(terms, /次の請求日の前日までに/);
+  assert.match(terms, /今の期間の最後の日まで顧問をご利用いただけ、その日で終わります。次の請求はありません。/);
+  // 契約の相手は個人（屋号）。法人格を名乗らない
+  assert.match(advisoryTermsCopy.lead, /^この規約は、向山有輝（屋号：STRAURA。以下「STRAURA」）/);
+  assert.match(commerce, /向山有輝（屋号：STRAURA）/);
+  // 責任の範囲: 一律の免責と賠償の上限を書かない（#202）
+  assert.ok(!/上限とします/.test(terms + JSON.stringify(supportTermsCopy)));
+  // 広告は固定の月額。上限は最低保証ではない
+  assert.match(terms, /固定の月額/);
+  assert.match(terms, /最低の表示回数を保証するものではありません/);
+  assert.match(adsJa, /最低の表示回数を保証するものではありません/);
   assert.equal(adsLpCopy("ja").local.label, "準備中");
   assert.ok(!/円|申し込み|お申し込み/.test(JSON.stringify(adsLpCopy("ja").local)), "地域の広告枠に料金・申込の案内がある");
   assert.match(adsLpCopy("ja").local.body.join(""), /講師の方から広告料や掲載料をいただくことはありません/);
@@ -96,5 +134,5 @@ test("見出しの区切り: つなげると題名と同じ・英語の区切り
   for (const parts of [advisoryLpCopy("en").hero.titleParts, adsLpCopy("en").hero.titleParts]) {
     for (const p of parts) assert.equal(p, p.trim(), `区切りの端に空白がある: 「${p}」`);
   }
-  assert.ok(!/最低期間があります/.test(lpJa + terms), "最低期間を決まったこととして書いている");
+  assert.ok(!/1,000回あたりの単価/.test(adsJa + terms), "広告を表示回数の従量課金のように書いている");
 });

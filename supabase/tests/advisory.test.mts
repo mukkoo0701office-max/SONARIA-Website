@@ -146,3 +146,23 @@ test("Webhook で受け取る通知にサブスクの通知が入っている（
     assert.ok((REQUIRED_EVENTS as readonly string[]).includes(e), e);
   }
 });
+
+test("決済画面の契約の要点: 金額・更新・最初の契約期間・解約・返金・規約を書き、1,200 文字に収める", async () => {
+  const { checkoutTermsMessage } = await import("../functions/_shared/advisory.ts");
+  const url = "https://straura.jp/ja/legal/advisory/";
+  const m = checkoutTermsMessage({ service: "advisory", amount: 22000, months: 1, minUntil: "2027-03-13", termsUrl: url });
+  for (const s of ["今回 22,000円", "毎月、同じ日に22,000円", "2027年3月12日まで", "次の請求日の前日までに", "返金しません", url]) assert.ok(m.includes(s), s);
+  const y = checkoutTermsMessage({ service: "advisory", amount: 211200, months: 12, minUntil: null, termsUrl: url });
+  assert.ok(y.includes("12か月分を一括で前払い") && y.includes("12か月ごと") && !y.includes("最初の契約期間"));
+  // 月の初めの日の前の日は、前の月の末日
+  assert.ok(checkoutTermsMessage({ service: "advisory", amount: 22000, months: 1, minUntil: "2027-03-01", termsUrl: url }).includes("2027年2月28日まで"));
+  const ad = checkoutTermsMessage({ service: "ad", amount: 5500, months: 1, termsUrl: url });
+  assert.ok(ad.includes("最低の表示回数を保証するものではありません") && ad.includes("今の期間の最後の日で止めます"));
+  for (const x of [m, y, ad]) assert.ok(x.length <= 1200);
+  assert.throws(() => checkoutTermsMessage({ service: "advisory", amount: 0, months: 1, termsUrl: url }));
+  const p = subscriptionCheckoutParams({
+    kind: "advisory", id: "c1", contractId: "c1", product: "prod_X1", amount: 22000, months: 1, customer: null, email: "test@example.com",
+    locale: "ja", successUrl: "https://x/s", cancelUrl: "https://x/c", nowSeconds: 1_800_000_000, termsMessage: m,
+  });
+  assert.equal(p.get("custom_text[submit][message]"), m);
+});
