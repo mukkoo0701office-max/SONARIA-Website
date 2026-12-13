@@ -54,8 +54,11 @@ export type RepositoryKind = "demo" | "server";
 export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "dueTime" | "quote" | "payment" | "internalMemo">>;
 
 import type { LessonRepo } from "./lessons/types";
+import type { SalesProduct } from "@/lib/salesFunnel";
 
 export type TrafficTotals = { pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] };
+/** 販売ページの流れの1行（商品ごと。数は GA4 の利用者数） */
+export type SalesFunnelRow = { product: SalesProduct; view: number; form: number; submit: number };
 
 export interface AdminRepository {
   /** レッスン予約・生徒管理 */
@@ -209,6 +212,11 @@ export interface AdminRepository {
   analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;
   formFunnel(): Promise<{ kind: string; views: number; submissions: number }[]>;
+  /**
+   * 販売ページの流れ（商品ごとの「見た」「フォームを開いた」「送った」の利用者数。GA4 のイベント sales_<段>_<商品>）。
+   * 未接続・関数が古い・GA4 のエラーは null（画面は「未接続」と出す）
+   */
+  salesFunnel(fromISO: string, toISO: string): Promise<SalesFunnelRow[] | null>;
 
   listCalendarEvents(): Promise<CalendarEvent[]>;
 

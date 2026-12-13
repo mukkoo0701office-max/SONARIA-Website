@@ -32,6 +32,9 @@ test("申込ページと利用規約で、回数・含まないことが同じ",
     assert.ok(JSON.stringify(supportApplyCopy.includes.excludes).includes(x), x);
     assert.ok(terms.includes(x), `規約: ${x}`);
   }
-  // 返金が決まるまで受付を始めないことを規約に書く
-  assert.match(terms, /返金の扱いは準備中/);
+  // 返金なし（#231 の決定）。「準備中」を残さない。最低期間は無い（support_min_months = 0）
+  assert.ok(!/準備中/.test(terms));
+  assert.match(terms, /お客様のご都合で解約した場合も返金しません/);
+  assert.match(terms, /最低期間はありません/);
+  assert.match(read("../../supabase/migrations/20261213000031_update_support.sql"), /support_min_months integer not null default 0/);
 });

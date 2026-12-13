@@ -47,6 +47,12 @@ export const de: Dictionary = {
     search: "Noten suchen",
     about: "Über uns",
     contact: "Kontakt",
+    groupMenu: (label) => `Menü „${label}“ öffnen`,
+    subnavLabel: (label) => `Seiten: ${label}`,
+    searchLabel: "Noten suchen",
+    searchPlaceholder: "Titel oder Komponist",
+    searchOpen: "Notensuche öffnen",
+    searchClose: "Notensuche schließen",
     groups: {
       open: { label: "STRAURA Open", lead: "Kostenlose Notenbibliothek und Lehrersuche" },
       music: { label: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
@@ -66,6 +72,17 @@ export const de: Dictionary = {
       company: { label: "Websites für Unternehmen", desc: "Buchung, Zahlungen und mehr, individuell angeboten" },
       webIndex: { label: "Web & KI im Überblick", desc: "Alle Angebote auf einen Blick" },
       dx: { label: "Digitalisierung", desc: "Digitale Werkzeuge für Schulen und Geschäfte" },
+    },
+  },
+  musicServices: {
+    title: "Musik-Services",
+    lead: "Die Musik-Services von STRAURA: Geigenunterricht, Fingersätze und Striche in Ihren Noten, Fernaufnahmen sowie Live-Auftritte bei Konzerten und Veranstaltungen. Wie Sie anfragen, steht auf der jeweiligen Seite.",
+    more: (name) => `Zu: ${name}`,
+    items: {
+      lessons: { heading: "Unterricht", body: "Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen. Der Unterricht findet in Ota-ku (Tokio) oder als Hausbesuch statt." },
+      bowing: { heading: "Striche & Fingersätze", body: "Für alle, die nicht weiterkommen, weil Fingersätze oder Bogenstriche nicht feststehen. Wir tragen sie vorab in Ihre Stimme ein, damit Sie gleich mit dem Üben beginnen können." },
+      recording: { heading: "Aufnahmeanfragen", body: "Für Songs, Film und Video, Hintergrundmusik, Demos und Wettbewerbsaufnahmen, die eine Live-Geige brauchen. Ein Fernaufnahme-Service, der vollständig per Dateiaustausch abläuft. Alle Genres." },
+      performance: { heading: "Auftrittsanfragen", body: "Für Konzerte, Veranstaltungen, Zeremonien und Feiern mit Live-Musik. Nennen Sie uns Datum, Budget und Besetzung; wir prüfen die Einzelheiten und senden Ihnen ein Angebot. Angebote sind kostenlos." },
     },
   },
   footer: {
@@ -143,6 +160,9 @@ export const de: Dictionary = {
     suggestNumbers: "Werke nach Nummer",
     suggestOtherWorks: "Weitere Werke",
     suggestSubmit: "Mit diesen Angaben suchen",
+    suggestClear: "Suche leeren",
+    suggestClose: "Vorschläge schließen",
+    looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {
     title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
@@ -560,7 +580,7 @@ export const de: Dictionary = {
           paragraphs: [
             "Die Website verwendet Google AdSense, einen Werbedienst eines Drittanbieters. Drittanbieter, darunter Google, verwenden Cookies, um Anzeigen auf Grundlage Ihrer früheren Besuche dieser oder anderer Websites auszuliefern.",
             "Durch die Verwendung von Werbe-Cookies können Google und seine Partner Anzeigen auf Grundlage Ihrer Besuche dieser und/oder anderer Websites im Internet ausliefern. Personalisierte Werbung können Sie im Mein Werbecenter (https://myadcenter.google.com/) deaktivieren. Einzelheiten finden Sie auf der Seite zu den Werberichtlinien von Google (https://policies.google.com/technologies/ads).",
-            "Auf einigen Werbeplätzen der Notenseiten (nur auf den japanischen Seiten) kann neben Google AdSense auch Werbung von Unternehmen erscheinen, die direkt mit STRAURA einen Vertrag schließen. Für diese Werbung zählen wir Einblendungen und Klicks, speichern aber keine Informationen, die die Besucher identifizieren (z. B. Cookies). Um Mehrfachzählungen zu verhindern, zählen wir Anfragen je Quelle; dafür speichern wir die IP-Adresse nur in einer nicht umkehrbar umgewandelten Form.",
+            "Auf einigen Werbeplätzen der Notenseiten (nur auf den japanischen Seiten) kann neben Google AdSense auch Werbung von Unternehmen erscheinen, die direkt mit STRAURA einen Vertrag schließen. Wenn Sie eine japanische Notenseite öffnen, sendet Ihr Browser das Instrumentenfeld dieser Noten an das Werbesystem von STRAURA (es läuft auf Supabase). Wenn Sie auf eine Anzeige klicken, sendet er die Nummer dieser Anzeige. Daraus zählt STRAURA Einblendungen und Klicks je Anzeige. Cookies werden nicht verwendet. Damit wiederholte Anfragen derselben Quelle in kurzer Zeit nicht zu oft gezählt werden, speichern wir nur eine nicht umkehrbar umgewandelte Form der IP-Adresse und stündliche Zählwerte. Anzeigenbilder werden aus dem eigenen Speicher von STRAURA geladen; daher werden keine Nutzungsdaten an den Werbetreibenden gesendet, solange Sie nicht auf die Anzeige klicken (ein Klick führt Sie zur Seite des Werbetreibenden). Werbetreibende erhalten nur die monatlichen Summen der Einblendungen und Klicks.",
           ],
         },
         {
@@ -588,8 +608,9 @@ export const de: Dictionary = {
             "Google LLC (Google Analytics, Google AdSense): aufgerufene Seiten, Kennungen wie Cookies, IP-Adresse und Geräteinformationen – zur Analyse sowie zur Auslieferung und Messung von Anzeigen",
             "Cloudflare, Inc. (Bereitstellung der Website und der Noten-PDFs): IP-Adresse und Browserinformationen beim Aufrufen von Seiten oder Herunterladen von Dateien – zur Auslieferung der Website und der Dateien sowie zur Abwehr unbefugter Zugriffe",
             "Supabase, Inc. (Formularübermittlung, Speicherung von Anhängen und Zahlungsaufzeichnungen): die in unsere Formulare eingegebenen Informationen, angehängte Dateien und Zahlungsaufzeichnungen – zum Empfang und zur Verwaltung von Anfragen, Aufträgen und Bewerbungen von Lehrkräften",
-            "Google LLC (Gemini API, zur Prüfung von Registrierungen als Lehrkraft): alle Angaben des öffentlichen Profils der Lehrkraft (Anzeigename, Name in Kana, Hochschule, Fakultät/Studiengang, Status, Vorstellungstext usw.) und bürgerlicher Name, der Inhalt der angegebenen Website- oder Social-Media-Seiten sowie das Profilfoto – zur Prüfung von Eintragsinhalt und Foto sowie von Angaben zu Studium oder Abschluss",
+            "Google LLC (Gemini API, zur Prüfung von Registrierungen als Lehrkraft): alle Angaben des öffentlichen Profils der Lehrkraft (Anzeigename, Name in Kana, Hochschule, Fakultät/Studiengang, Status, Vorstellungstext usw.), der Inhalt der angegebenen Website- oder Social-Media-Seiten sowie das Profilfoto – zur Prüfung von Eintragsinhalt und Foto sowie von Angaben zu Studium oder Abschluss",
             "Resend (E-Mail-Versand): E-Mail-Adresse der Lehrkraft und Code – zur Bestätigung der Identität beim Bearbeiten der Registrierung",
+            "Supabase, Inc. (Auslieferung und Zählung der direkt verkauften Werbung auf den Notenseiten): das Instrumentenfeld beim Öffnen einer japanischen Notenseite, die Anzeigennummer beim Klick auf eine Anzeige und Ihre IP-Adresse (nur in nicht umkehrbar umgewandelter Form gespeichert) – zur Auslieferung der Werbung, zur Zählung von Einblendungen und Klicks und zur Vermeidung von Mehrfachzählungen",
             "Stripe, Inc. (Kreditkartenzahlung, sobald eingeführt): Zahlungsbetrag und Währung, Name und E-Mail-Adresse sowie Kartendaten (direkt von Stripe entgegengenommen) – zur Zahlungsabwicklung und Betrugsvermeidung",
             "Google LLC (YouTube, für Aufführungsvideos auf Werkseiten): IP-Adresse und Browserinformationen beim Laden der Vorschaubilder sowie Informationen zur Wiedergabe und Kennungen wie Cookies, wenn Sie ein Video abspielen – zur Anzeige und Wiedergabe des Videos",
             "Amazon.com, Inc. und verbundene Unternehmen: Informationen auf der Website von Amazon, wenn Sie einen Produktlink anklicken – zur Messung von Vermittlungsprovisionen",
@@ -629,7 +650,7 @@ export const de: Dictionary = {
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt). Geändert am 13. Dezember 2026 (Zählung von Einblendungen und Klicks für Werbeplätze auf den Notenseiten ergänzt). Geändert am 13. Dezember 2026 (an die KI gesendete Angaben bei der Lehrkräfte-Registrierung, Umstellung auf den kostenpflichtigen Tarif und Bestätigung der Fotorechte).",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt). Geändert am 13. Dezember 2026 (Zählung von Einblendungen und Klicks für Werbeplätze auf den Notenseiten ergänzt; am selben Tag Angaben zu den gesendeten Daten und zu dem, was Werbetreibende erhalten, ergänzt und in die Liste der Übermittlungen an Dritte aufgenommen). Geändert am 13. Dezember 2026 (an die KI gesendete Angaben bei der Lehrkräfte-Registrierung, Umstellung auf den kostenpflichtigen Tarif und Bestätigung der Fotorechte).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -675,10 +696,10 @@ export const de: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Angaben nach dem japanischen Gesetz über bestimmte Handelsgeschäfte",
-      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte, Website-Erstellung, Web- und KI-Beratung, Werbeplätze auf den Notenseiten).",
+      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte, Website-Erstellung, Web- und KI-Beratung, Website-Aktualisierungsservice, Werbeplätze auf den Notenseiten).",
       sections: [
-        { heading: "Anbieter", items: ["STRAURA"] },
-        { heading: "Verantwortliche Person, Anschrift und Telefonnummer", items: ["Wir legen diese Angaben auf Anfrage unverzüglich offen. Bitte wenden Sie sich über die Kontaktseite an uns."] },
+        { heading: "Anbieter und verantwortliche Person", items: ["Yuki Mukoyama (Handelsname: STRAURA)"] },
+        { heading: "Anschrift und Telefonnummer", items: ["Wir legen diese Angaben auf Anfrage unverzüglich offen. Bitte wenden Sie sich über die Kontaktseite an uns."] },
         { heading: "Kontakt", items: ["Bitte nutzen Sie die Kontaktseite. Wir antworten per E-Mail."] },
         { heading: "Preise", items: ["Auf jeder Dienstleistungsseite und im Anfrageformular angegeben (inkl. Steuern). Kunden in Japan zahlen in JPY, Kunden außerhalb Japans in USD.", "Bei Auftritten legen wir den Preis nach Prüfung Ihrer Anfrage mit einem Angebot fest. Unterrichtsgebühren und Zahlungsarten erläutern wir nach der Anmeldung individuell.", "Die Preise für die Website-Erstellung stehen auf der Anmeldeseite (inkl. Steuern, JPY). Frühbucherpreise gelten in der Reihenfolge der Anmeldungen (vorläufige Buchungen); erfolgt die Zahlung nicht innerhalb von 7 Tagen, geht der Platz an die nächste Anmeldung."] },
         { heading: "Weitere Kosten", items: ["Gebühren für Banküberweisungen trägt der Kunde. Kosten für Internetverbindung und Datenübertragung trägt der Kunde.", "Bei der Website-Erstellung trägt der Kunde die Kosten für Domain-Registrierung und -Verlängerung sowie für kostenpflichtige externe Dienste."] },
@@ -689,11 +710,11 @@ export const de: Dictionary = {
         { heading: "Stornierung und Erstattung (Unterricht)", items: ["Wenn Sie bis zum Vortag Bescheid geben, können Sie kostenlos stornieren (bereits gezahlte Beträge erstatten wir vollständig) oder den Termin verlegen.", "Bei einer Absage am Unterrichtstag berechnen wir die Hälfte des Unterrichtspreises."] },
         { heading: "Stornierung und Erstattung (Auftritte)", items: ["Wir erläutern diese individuell mit dem Angebot."] },
         { heading: "Stornierung und Erstattung (Website-Erstellung)", items: ["Vor der Zahlung können Sie jederzeit kostenlos stornieren.", "Nach der Zahlung erstatten wir den vollen Betrag, wenn Sie vor Beginn der Erstellung stornieren. Nach Beginn der Erstellung (nach Festlegung der Spezifikation und Mitteilung per E-Mail) ist keine Erstattung möglich.", "Einzelheiten finden Sie in den Bedingungen für Website-Erstellung."] },
-        { heading: "Web- und KI-Beratung und Werbeplätze auf den Notenseiten (Preise und Zahlung)", items: ["Die Preise der Beratung stehen auf der Anmeldeseite (inkl. Steuern, JPY). Den Preis eines Werbeplatzes auf den Notenseiten teilen wir Ihnen vor der Anmeldung individuell mit (inkl. Steuern, JPY).", "Die Zahlung erfolgt nur per Kreditkarte. Bei der Beratung zahlen Sie bei der Anmeldung für den ersten Zeitraum; danach wird automatisch für jeden Zeitraum (1, 6 oder 12 Monate) abgebucht. Werbeplätze werden monatlich automatisch abgerechnet.", "Bei der Beratung melden wir uns nach Bestätigung der Zahlung, um den ersten Termin zu vereinbaren. Werbung erscheint nach der Zahlung und einer Prüfung des Inhalts.", "Bei der Beratung tragen Sie die Gebühren für die von Ihnen genutzten KI-Dienste selbst."] },
-        { heading: "Kündigung und Erstattung (Web- und KI-Beratung, Werbeplätze)", items: ["Die Web- und KI-Beratung verlängert sich automatisch mit jedem Zeitraum. Sie können über die Zahlungsverwaltung (Stripe) kündigen; die Kündigung wird zum Ende des laufenden Zeitraums wirksam. Die Mindestlaufzeit bei monatlicher Zahlung steht auf der Anmeldeseite.", "Werbeplätze verlängern sich automatisch jeden Monat. Wie sich nur ein Werbeplatz beenden lässt und wie mit der Gebühr für diesen Monat umgegangen wird, wird noch festgelegt.", "Die Erstattung bei einer Kündigung während eines Zeitraums wird noch festgelegt. Bis dahin nehmen wir keine Anmeldungen an.", "Wenn der Vertrag über die Web- und KI-Beratung endet, wird der Werbeplatz zum selben Zeitpunkt gekündigt.", "Einzelheiten finden Sie in den Nutzungsbedingungen der Web- und KI-Beratung (nur auf Japanisch)."] },
+        { heading: "Web- und KI-Beratung, Website-Aktualisierungsservice und Werbeplätze auf den Notenseiten (Preise, Zahlung und Leistungsbeginn)", items: ["Web- und KI-Beratung (inkl. Steuern, JPY): Bei monatlicher Zahlung zahlen Sie einen Monatsbetrag; die erste Vertragslaufzeit beträgt 3 Monate (Mindestgesamtbetrag: 3 Monatsbeträge). Bei 6- und 12-monatiger Zahlung zahlen Sie den gesamten Zeitraum im Voraus in einer Zahlung. Die Preise stehen auf der Anmeldeseite und in den Nutzungsbedingungen der Web- und KI-Beratung.", "Website-Aktualisierungsservice (inkl. Steuern, JPY): ein Monatsbetrag, der auf der Anmeldeseite angegeben ist. Es gibt keine Mindestlaufzeit.", "Werbeplätze auf den Notenseiten (inkl. Steuern, JPY): ein fester Monatsbetrag mit einer festgelegten Obergrenze für die monatlichen Einblendungen. Die Obergrenze ist ein Höchstwert, keine garantierte Mindestzahl. Betrag und Obergrenze teilen wir Ihnen vor der Anmeldung individuell mit; der Betrag wird auch auf der Zahlungsseite angezeigt.", "Die Zahlung erfolgt nur per Kreditkarte. Mit der ersten Zahlung begleichen Sie den ersten Zeitraum; danach buchen wir automatisch in jedem Zeitraum (Beratung: 1, 6 oder 12 Monate; Aktualisierungsservice und Werbeplätze: 1 Monat) am selben Tag wie die erste Zahlung ab.", "Bei der Beratung und dem Aktualisierungsservice beginnt die Leistung an dem Tag, an dem die erste Zahlung abgeschlossen ist. Wir melden uns innerhalb von 3 Werktagen per E-Mail. Die KI-Anleitung der Beratung erhalten Sie innerhalb eines Monats ab Leistungsbeginn. Werbung erscheint nach der Zahlung und der Prüfung des Inhalts.", "Bei der Beratung trägt der Kunde die Kosten für die von ihm genutzten KI-Dienste."] },
+        { heading: "Kündigung und Erstattung (Web- und KI-Beratung, Website-Aktualisierungsservice, Werbeplätze)", items: ["Alle verlängern sich automatisch mit jedem Zeitraum. Kündigen Sie bis zum Tag vor dem nächsten Abrechnungstermin über die Zahlungsverwaltung (Stripe) oder die Kontaktseite (nur einen Werbeplatz beenden Sie über die Kontaktseite). Sie können die Leistung bis zum letzten Tag des laufenden Zeitraums nutzen; an diesem Tag endet sie.", "Bei monatlicher Zahlung der Web- und KI-Beratung läuft die monatliche Abrechnung bei einer Kündigung in den ersten 3 Monaten bis zum letzten Tag des dritten Monats weiter.", "Endet der Vertrag über die Web- und KI-Beratung, endet zugleich der Werbeplatz und die Werbung wird nicht mehr angezeigt.", "Bei einer Kündigung aus eigenen Gründen werden bereits gezahlte Beträge nicht erstattet (einschließlich der verbleibenden Monate eines vorausbezahlten Zeitraums und des laufenden Zeitraums eines Werbeplatzes). Wir erstatten, wenn STRAURA die Leistung aus eigenen Gründen nicht mehr erbringen kann, wenn Werbung aus Gründen von STRAURA einen ganzen Tag oder länger nicht erscheinen konnte oder wenn wir fehlerhaft abgerechnet haben.", "Einzelheiten finden Sie in den Nutzungsbedingungen der Web- und KI-Beratung und des Website-Aktualisierungsservice (nur auf Japanisch)."] },
         { heading: "Voraussetzungen", items: ["Geliefert werden PDF-Dateien (Noten) oder WAV-Dateien (Audio). Bitte stellen Sie sicher, dass Sie diese öffnen bzw. abspielen können."] },
       ],
-      footnote: "Stand: 29. November 2026. Geändert am 10. Dezember 2026 (Website-Erstellung ergänzt). Geändert am 13. Dezember 2026 (Web- und KI-Beratung und Werbeplätze auf den Notenseiten ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 29. November 2026. Geändert am 10. Dezember 2026 (Website-Erstellung ergänzt). Geändert am 13. Dezember 2026 (Web- und KI-Beratung und Werbeplätze auf den Notenseiten ergänzt). Geändert am 13. Dezember 2026 (Name des Anbieters, Website-Aktualisierungsservice sowie Kündigungs- und Erstattungsbedingungen für Abonnements ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
@@ -1188,6 +1209,7 @@ export const de: Dictionary = {
   },
   library: {
     breadcrumb: "Brotkrumennavigation",
+    backToSearch: "Zurück zur Notensuche",
     home: "Start",
     scores: "Noten finden",
     composers: "Komponisten",

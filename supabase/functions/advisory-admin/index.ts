@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
       const product = await ensureProduct(sql, "ad", p.product);
       const created = product
         ? await createSubscriptionCheckout({
-            kind: "ad", id: p.placement_id, contractId: p.contract_id, product, amount: p.amount, months: 1,
+            kind: "ad", service: "ad", id: p.placement_id, contractId: p.contract_id, product, amount: p.amount, months: 1,
             customer: p.customer, email: p.customer ? null : p.email, locale: p.locale, backPath: AD_BACK_PATH, ref: p.contract_no,
           })
         : null;

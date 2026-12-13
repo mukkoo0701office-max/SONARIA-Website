@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { businessLocales, businessPaths } from "@/data/business";
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
-import { pagePaths, type PageKey } from "@/data/site";
+import { musicServicesPath, pagePaths, type PageKey } from "@/data/site";
 import { toolPaths } from "@/data/tools";
 import { alternateLanguages, locales, type Locale } from "@/lib/i18n";
 import { absoluteUrl, isIndexable, teachersIndexable } from "@/lib/seo";
@@ -44,6 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const cat of categories) add(libraryPaths.category(cat.id), categoryLocales(cat.id), latest(cat.works));
   // 楽譜リスト（/list/）は noindex のため入れない
   add(toolPaths.tuner, locales);
+  // 音楽サービスのまとめのページ（2026-12-13 claude-hub Issue #261）
+  add(musicServicesPath, locales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return entries;

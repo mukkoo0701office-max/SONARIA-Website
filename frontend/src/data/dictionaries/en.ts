@@ -47,6 +47,12 @@ export const en: Dictionary = {
     search: "Find scores",
     about: "About",
     contact: "Contact",
+    groupMenu: (label) => `Open the ${label} menu`,
+    subnavLabel: (label) => `${label} pages`,
+    searchLabel: "Search scores",
+    searchPlaceholder: "Title or composer",
+    searchOpen: "Open score search",
+    searchClose: "Close score search",
     groups: {
       open: { label: "STRAURA Open", lead: "Free score library and teacher search" },
       music: { label: "Music services", lead: "Lessons, fingering, recording and performances" },
@@ -66,6 +72,17 @@ export const en: Dictionary = {
       company: { label: "Websites for businesses", desc: "Booking, payments and more, quoted individually" },
       webIndex: { label: "Web & AI overview", desc: "All services at a glance" },
       dx: { label: "Business DX", desc: "Digital tools for studios and shops" },
+    },
+  },
+  musicServices: {
+    title: "Music services",
+    lead: "The music services STRAURA offers: violin lessons, fingerings and bowings marked in your score, remote recording, and live performances for concerts and events. Each page explains how to make a request.",
+    more: (name) => `Go to ${name}`,
+    items: {
+      lessons: { heading: "Lessons", body: "Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome. Lessons take place in Ota-ku, Tokyo, or as home visits." },
+      bowing: { heading: "Bowing & fingering", body: "For players who are stuck because they can't settle on fingerings or bowings. We mark them in your part in advance so you can get on with practicing." },
+      recording: { heading: "Recording requests", body: "For songs, film and video, BGM and scores, demos and competition tracks that need a live violin. A remote recording service handled entirely through file exchange, in any genre." },
+      performance: { heading: "Performance requests", body: "For concerts, events, ceremonies and parties that need live music. Tell us the date, budget and ensemble, and we will review the details and send you a quote. Quotes are free." },
     },
   },
   footer: {
@@ -143,6 +160,9 @@ export const en: Dictionary = {
     suggestNumbers: "Works by number",
     suggestOtherWorks: "Other works",
     suggestSubmit: "Search with these conditions",
+    suggestClear: "Clear search",
+    suggestClose: "Close suggestions",
+    looseNote: "No work matches every word, so works matching some of the words are shown",
   },
   homeIntro: {
     title: "Classical scores and music teachers, all in one place.",
@@ -562,7 +582,7 @@ export const en: Dictionary = {
           paragraphs: [
             "The Site uses Google AdSense, a third-party advertising service. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to the Site or other websites.",
             "Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to the Site and/or other sites on the Internet. You can opt out of personalised advertising in My Ad Center (https://myadcenter.google.com/). For details, see Google’s Advertising policies page (https://policies.google.com/technologies/ads).",
-            "Some ad slots on the score pages (Japanese pages only) may show, in addition to Google AdSense, ads from businesses that contract directly with STRAURA. For these ads we count impressions and clicks, but we do not store information that identifies the viewer (such as cookies). To prevent overcounting, we count requests from each source; for this, we store only an irreversibly converted form of the IP address.",
+            "Some ad positions on the score pages (Japanese pages only) may show, in addition to Google AdSense, ads from businesses that contract directly with STRAURA. When you open a Japanese score page, your browser sends the instrument field of that score to STRAURA’s ad delivery system (which runs on Supabase). When you click an ad, it sends the number of that ad. From this, STRAURA counts impressions and clicks for each ad. No cookies are used. To avoid overcounting repeated requests from the same source in a short time, we store only an irreversibly converted form of the IP address and hourly counts. Ad images are loaded from STRAURA’s own storage, so no browsing information is sent to the advertiser unless you click the ad (clicking takes you to the advertiser’s page). Advertisers receive only monthly totals of impressions and clicks.",
           ],
         },
         {
@@ -590,8 +610,9 @@ export const en: Dictionary = {
             "Google LLC (Google Analytics, Google AdSense): pages viewed, identifiers such as cookies, IP address and device information — for analytics and for serving and measuring ads",
             "Cloudflare, Inc. (delivery of the Site and score PDFs): IP address and browser information when you view pages or download files — to deliver the Site and files and to prevent unauthorised access",
             "Supabase, Inc. (form submissions, attachment storage and payment records): information you enter in our forms, attached files and payment records — to receive and manage inquiries, requests and teacher applications",
-            "Google LLC (Gemini API, for teacher registration checks): all items of the teacher’s public profile (display name, name in kana, university, faculty/major, enrolment status, introduction, etc.) and legal name, the content of the website or social media pages entered, and the profile photo — to check the listing content and photo, and statements of enrolment or graduation",
+            "Google LLC (Gemini API, for teacher registration checks): all items of the teacher’s public profile (display name, name in kana, university, faculty/major, enrolment status, introduction, etc.), the content of the website or social media pages entered, and the profile photo — to check the listing content and photo, and statements of enrolment or graduation",
             "Resend (email delivery): the teacher’s email address and code — to confirm identity when a teacher edits their registration",
+            "Supabase, Inc. (delivery and counting of direct ads on the score pages): the instrument field when you open a Japanese score page, the ad number when you click an ad, and your IP address (stored only in an irreversibly converted form) — to deliver ads, count impressions and clicks, and prevent overcounting",
             "Stripe, Inc. (credit card payments, once introduced): payment amount and currency, your name and email address, and card details (received directly by Stripe) — to process payments and prevent fraud",
             "Google LLC (YouTube, for performance videos on work pages): IP address and browser information when thumbnails load, and viewing information and identifiers such as cookies if you play a video — to show and play the video",
             "Amazon.com, Inc. and its affiliates: information on Amazon’s site if you click a product link — to measure referral fees",
@@ -631,7 +652,7 @@ export const en: Dictionary = {
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added). Revised: 13 December 2026 (information sent to the AI for teacher registration, the switch to the paid tier and the photo rights confirmation).",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added; later the same day, details of the information sent and what advertisers receive were added, and the item was added to the list of external transmissions). Revised: 13 December 2026 (information sent to the AI for teacher registration, the switch to the paid tier and the photo rights confirmation).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -677,10 +698,10 @@ export const en: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Notice under the Specified Commercial Transactions Act",
-      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production, Web & AI advisory, ad slots on the score pages).",
+      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production, Web & AI advisory, website update support, ad slots on the score pages).",
       sections: [
-        { heading: "Seller", items: ["STRAURA"] },
-        { heading: "Person in charge, address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
+        { heading: "Seller and person in charge", items: ["Yuki Mukoyama (trade name: STRAURA)"] },
+        { heading: "Address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
         { heading: "Contact", items: ["Please use the contact page. We reply by email."] },
         { heading: "Prices", items: ["Shown on each service page and in the request form (tax included). Customers in Japan pay in JPY; customers outside Japan pay in USD.", "For performances, we confirm the price after reviewing your request and sending a quote. Lesson fees and payment methods are explained individually after you apply.", "Website production prices are shown on the application page (tax included, JPY). Early-bird prices apply in the order of applications (provisional bookings); if payment is not made within 7 days, the place passes to the next applicant."] },
         { heading: "Other charges", items: ["Bank transfer fees are paid by the customer. Internet connection and data charges are paid by the customer.", "For website production, domain registration and renewal fees and fees for paid third-party services are paid by the customer."] },
@@ -691,11 +712,11 @@ export const en: Dictionary = {
         { heading: "Cancellation and refunds (lessons)", items: ["If you let us know by the day before the lesson, you can cancel free of charge (any amount paid is refunded in full) or reschedule.", "Cancellations on the day of the lesson are charged at half the lesson fee."] },
         { heading: "Cancellation and refunds (performances)", items: ["We explain these individually when we send a quote."] },
         { heading: "Cancellation and refunds (website production)", items: ["You can cancel free of charge at any time before payment.", "After payment, we refund the full amount if you cancel before production starts. Cancellations after production starts (after we finalise the specification and notify you by email) cannot be refunded.", "See the website production terms for details."] },
-        { heading: "Web & AI advisory and ad slots on the score pages (prices and payment)", items: ["The advisory prices are shown on the application page (tax included, JPY). The price of an ad slot on the score pages is given to you individually before you apply (tax included, JPY).", "Payment is by credit card only. For the advisory, you pay for the first period when you apply and are then charged automatically every period (1, 6 or 12 months). Ad slots are charged automatically every month.", "For the advisory, we contact you to schedule the first meeting after your payment is confirmed. Ads start appearing after payment and a review of the ad content.", "For the advisory, the fees for the AI services you use are paid by you."] },
-        { heading: "Cancellation and refunds (Web & AI advisory, ad slots)", items: ["The Web & AI advisory renews automatically each period. You can cancel from the payment management page (Stripe); the cancellation takes effect at the end of the current period. The minimum term for monthly payment is shown on the application page.", "Ad slots renew automatically every month. How to stop only an ad slot, and how that month's fee is handled, are still being decided.", "Refunds for cancellations during a period are still being decided. We will not accept applications until this is settled.", "When the Web & AI advisory contract ends, the ad slot is cancelled at the same time.", "For details, see the Web & AI advisory terms of service (Japanese only)."] },
+        { heading: "Web & AI advisory, website update support and ad slots on the score pages (prices, payment and start of service)", items: ["Web & AI advisory (tax included, JPY): with monthly payment, you pay a monthly fee and the first contract term is 3 months (the minimum total is 3 months of fees). With the 6-month and 12-month options, you prepay the whole period in one payment. The prices are shown on the application page and in the Web & AI advisory terms of service.", "Website update support (tax included, JPY): a monthly fee shown on the application page. There is no minimum term.", "Ad slots on the score pages (tax included, JPY): a fixed monthly fee with a set monthly impression limit. The limit is a maximum, not a guaranteed minimum. We tell you the fee and the limit individually before you apply, and the fee is also shown on the payment page.", "Payment is by credit card only. You pay for the first period with the first payment, and we then charge automatically every period (1, 6 or 12 months for the advisory; 1 month for update support and ad slots) on the same day as the first payment.", "For the advisory and update support, the service starts on the day the first payment is completed. We contact you by email within 3 business days. The advisory’s AI instruction manual is delivered within one month of the start date. Ads start appearing after payment and a review of the ad content.", "For the advisory, the fees for the AI services you use are paid by you."] },
+        { heading: "Cancellation and refunds (Web & AI advisory, website update support, ad slots)", items: ["All of these renew automatically each period. To cancel, use the payment management page (Stripe) or the contact page by the day before the next billing date (to stop only an ad slot, use the contact page). You can use the service until the last day of the current period, and it ends on that day.", "With monthly payment for the Web & AI advisory, if you cancel within the first 3 months, monthly billing continues until the last day of the third month.", "When the Web & AI advisory contract ends, the ad slot ends at the same time and the ad stops appearing.", "If you cancel for your own reasons, fees already paid are not refunded (including the remaining months of a prepaid period and the ad slot’s current period). We refund if STRAURA can no longer provide the service for its own reasons, if an ad could not appear for a full day or more for STRAURA’s reasons, or if we charged you in error.", "For details, see the Web & AI advisory terms of service and the website update support terms of service (Japanese only)."] },
         { heading: "Requirements", items: ["Deliverables are PDF (scores) or WAV (audio) files. Please make sure you can open or play them."] },
       ],
-      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). Revised: 13 December 2026 (Web & AI advisory and ad slots on the score pages added). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). Revised: 13 December 2026 (Web & AI advisory and ad slots on the score pages added). Revised: 13 December 2026 (seller’s name, website update support, and cancellation and refund terms for subscriptions added). This translation is provided for reference only; the Japanese version prevails.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
@@ -1191,6 +1212,7 @@ export const en: Dictionary = {
   },
   library: {
     breadcrumb: "Breadcrumb",
+    backToSearch: "Back to score search",
     home: "Home",
     scores: "Find Scores",
     composers: "Composers",

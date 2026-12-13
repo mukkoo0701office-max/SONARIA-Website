@@ -69,7 +69,22 @@ export type Dictionary = {
     about: string;
     contact: string;
     groups: Record<NavGroupKey, { label: string; lead: string }>;
+    // 2026-12-13 claude-hub Issue #261: 見出しの横の ▼（下の一覧を開閉するボタン）の読み上げ名・サブナビの名前・ヘッダーの楽譜検索
+    groupMenu: (label: string) => string;
+    subnavLabel: (label: string) => string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    searchOpen: string;
+    searchClose: string;
     items: Record<NavItemKey, { label: string; desc: string }>;
+  };
+  // 音楽サービスのまとめのページ（/services/music/。2026-12-13 claude-hub Issue #261）。料金は書かない
+  musicServices: {
+    title: string;
+    lead: string;
+    /** 各サービスのページへのリンクの文言（引数はサービスの見出し） */
+    more: (name: string) => string;
+    items: Record<"lessons" | "bowing" | "recording" | "performance", { heading: string; body: string }>;
   };
   footer: {
     siteLinksHeading: string;
@@ -130,6 +145,9 @@ export type Dictionary = {
     suggestNumbers: string; // 作曲家・曲種を選んだ後の作品の見出し（第6番など）
     suggestOtherWorks: string; // 曲種を判定できない作品の見出し
     suggestSubmit: string; // 検索欄の下の検索ボタン（楽譜検索ページ）
+    suggestClear: string; // 検索欄の中身を消す × の読み上げ名（2026-12-13）
+    suggestClose: string; // 予測候補の一覧を畳むボタン（2026-12-13）
+    looseNote: string; // すべての語に当たる作品が無く、一部の語に当たる作品を出しているときの断り（2026-12-13）
   };
   // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
   homeIntro: {
@@ -672,6 +690,7 @@ export type Dictionary = {
   };
   library: {
     breadcrumb: string;
+    backToSearch: string; // 作品ページの上の「楽譜検索に戻る」（2026-12-13）
     home: string;
     scores: string;
     composers: string;

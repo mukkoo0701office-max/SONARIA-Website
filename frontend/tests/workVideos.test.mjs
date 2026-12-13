@@ -6,6 +6,8 @@ import {
   catalogText,
   exclusionReason,
   hasBadWord,
+  hasTalkWord,
+  isTalkVideo,
   hasCatalog,
   catalogStatus,
   compareWork,
@@ -292,4 +294,85 @@ test("公開 RPC の応答の検査と URL", () => {
   assert.equal(thumbnailUrl("AAAAAAAAAAA"), "https://i.ytimg.com/vi/AAAAAAAAAAA/hqdefault.jpg");
   assert.equal(embedUrl("AAAAAAAAAAA"), "https://www.youtube-nocookie.com/embed/AAAAAAAAAAA?autoplay=1&rel=0");
   assert.equal(watchUrl("AAAAAAAAAAA"), "https://www.youtube.com/watch?v=AAAAAAAAAAA");
+});
+
+// 2026-12-13 運営者の指示「譜面ページに貼る YouTube は純粋な音楽動画だけ。喋り・トークはいらん」
+test("話す動画は候補にしない（題名の語・分類）", () => {
+  for (const t of [
+    "Beethoven String Quartet Op. 18 No. 1 | Talk with the Artists",
+    "Beethoven Op.18 No.1 Analysis",
+    "ベートーヴェン 弦楽四重奏曲 第1番 解説",
+    "ベートーヴェン 弦楽四重奏曲 Op.18-1 について語る",
+    "Beethoven Op. 18 No. 1 - Masterclass",
+    "Beethoven String Quartet Op.18 No.1 Podcast",
+    "【対談】ベートーヴェン 弦楽四重奏曲 Op.18-1",
+    "Beethoven Op.18 No.1 Interview",
+    "Beethoven: Streichquartett op. 18 Nr. 1 – Werkeinführung",
+    "Beethoven Op. 18 No. 1 im Gespräch",
+    "Beethoven Quatuor op. 18 n° 1 : leçon",
+    "Beethoven Quatuor op. 18 n° 1 — entretien",
+    "Beethoven Op.18 No.1 in conversation",
+    "Beethoven explains Op. 18",
+    "ベートーヴェン Op.18-1 レクチャーコンサート",
+    "ベートーヴェン Op.18-1 の聴きどころ",
+    "ベートーヴェン Op.18-1 講演",
+    "ベートーヴェン Op.18-1 を考察",
+    "Beethoven Op.18 No.1 Lessons",
+    "Beethoven Op.18 No.1 Interviews",
+    "Masterclasses: Beethoven Op. 18 No. 1",
+    "Beethoven Op.18 Documentaries",
+    "Beethoven Op. 18 – Vorträge",
+  ]) {
+    assert.ok(hasTalkWord(t), t);
+    assert.deepEqual(rankCandidates(beethoven, [cand({ title: t })]), [], t);
+  }
+  assert.ok(isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "26" }));
+  assert.ok(!isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "27" }));
+  assert.ok(!isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "10" }));
+  assert.deepEqual(rankCandidates(beethoven, [cand({ categoryId: "26" })]), []);
+});
+
+test("演奏の題名は話す動画にしない（全作品の曲名で確かめる）", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const raw = JSON.parse(await readFile(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const works = Array.isArray(raw) ? raw : raw.works;
+  const titles = works.flatMap((w) => Object.values(w.title ?? {}).filter((x) => typeof x === "string"));
+  assert.ok(titles.length > 300);
+  const hit = titles.filter((t) => hasTalkWord(t));
+  assert.deepEqual(hit, []);
+  for (const t of [
+    "Beethoven - String Quartet No. 1 in F major, Op. 18 No. 1 (Full)",
+    "ベートーヴェン 弦楽四重奏曲第1番 ヘ長調 Op.18-1 全楽章",
+    "Saint-Saëns: Introduction and Rondo Capriccioso",
+    "ラジオ・フランス・フィルハーモニー管弦楽団 ベートーヴェン 交響曲第7番",
+    "NHK音楽祭 ベートーヴェン特集 交響曲第5番",
+    "聴き比べ ベートーヴェン 弦楽四重奏曲 Op.18-1",
+    "シューマン 子供の情景 Op.15 第2曲 珍しいお話",
+    "R. シュトラウス ツァラトゥストラはかく語りき Op.30",
+    "【生配信】定期演奏会 ベートーヴェン 交響曲第9番",
+    "Radio-Sinfonieorchester Stuttgart - Beethoven Symphony No. 7",
+    "Mozart: Eine kleine Nachtmusik K. 525 - Wiener Philharmoniker",
+  ]) {
+    assert.ok(!hasTalkWord(t), t);
+  }
+});
+
+test("分類が音楽でない動画は少し下げる・教育は大きく下げる（同じ条件なら音楽を選ぶ）", () => {
+  const music = scoreCandidate(beethoven, cand({ categoryId: "10" })).score;
+  const other = scoreCandidate(beethoven, cand({ categoryId: "24" })).score;
+  assert.equal(Math.round((music - other) * 10) / 10, 1.5);
+  const edu = scoreCandidate(beethoven, cand({ categoryId: "27" })).score;
+  assert.equal(Math.round((music - edu) * 10) / 10, 4);
+  assert.equal(scoreCandidate(beethoven, cand({ categoryId: "" })).score, music);
+});
+
+test("保存済みの動画が話す動画なら、未確認より先に選び直す", () => {
+  const w = (id) => ({ ...beethoven, id });
+  const works = ["b1", "b2", "b3"].map(w);
+  const now = new Date("2026-12-13T00:00:00Z");
+  const rows = [
+    { work_id: "b1", checked_at: now.toISOString(), admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Beethoven Op. 18 No. 1" },
+    { work_id: "b2", checked_at: now.toISOString(), admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "ベートーヴェン Op.18-1 解説" },
+  ];
+  assert.deepEqual(pickDue(works, rows, now, 10).search.map((x) => x.id), ["b2", "b3"]);
 });

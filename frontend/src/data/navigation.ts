@@ -1,6 +1,6 @@
 import { businessLocale, businessPaths } from "@/data/business";
 import { libraryPaths } from "@/data/scores/paths";
-import { pagePaths } from "@/data/site";
+import { musicServicesPath, pagePaths } from "@/data/site";
 import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
@@ -54,10 +54,27 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
   }
 }
 
+/**
+ * まとまりの見出しの行き先（2026-12-13 claude-hub Issue #261: 見出しを押すとそのページへ移り、▼ で下のメニューを開閉する）
+ * - STRAURA Open → ホーム（楽譜検索・講師検索の入口がそろっている）
+ * - 音楽サービス → 音楽サービスのまとめのページ（/services/music/）
+ * - Web・AI → 今の /business/web/（個人向け・企業向け・顧問・広告をすでに説明しているまとめのページ。日本語・英語だけ）
+ */
+export function navGroupHref(key: NavGroupKey, locale: Locale): string {
+  switch (key) {
+    case "open":
+      return localizedPath(locale, pagePaths.home);
+    case "music":
+      return localizedPath(locale, musicServicesPath);
+    case "web":
+      return localizedPath(businessLocale(locale), businessPaths.web);
+  }
+}
+
 /** いま開いているページ（言語を除いたパス）がどのまとまりに属するか（ヘッダーのタブに印を付ける） */
 export function currentGroup(path: string): NavGroupKey | null {
   if (path.startsWith("/scores/") || path.startsWith("/composers/") || path.startsWith("/teachers/") || path.startsWith("/tools/") || path.startsWith("/list/")) return "open";
-  if (["/lessons/", "/bowing/", "/recording/", "/performance/", "/apply/"].some((p) => path.startsWith(p))) return "music";
+  if ([musicServicesPath, "/lessons/", "/bowing/", "/recording/", "/performance/", "/apply/"].some((p) => path.startsWith(p))) return "music";
   if (path.startsWith("/business/")) return "web";
   return null;
 }
