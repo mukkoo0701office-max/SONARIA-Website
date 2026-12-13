@@ -101,7 +101,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
   const openGroup = navGroups.find((g) => g.key === open);
   const subnavGroup = navGroups.find((g) => g.key === activeGroup);
   // タブの下線（選択中は金色）は li に付け、見出しのリンクと ▼ ボタンをまとめて 1 つのタブに見せる
-  const cellClass = (selected: boolean) => `flex h-full flex-col border-b-[3px] sm:flex-row ${selected ? "border-gold" : "border-transparent"}`;
+  const cellClass = (selected: boolean) => `flex h-full flex-1 flex-col border-b-[3px] sm:flex-row ${selected ? "border-gold" : "border-transparent"}`;
   const linkBase = "flex min-h-[44px] flex-1 flex-col items-center justify-center gap-1 px-0.5 pt-1.5 text-[11px] leading-tight sm:flex-row sm:gap-2 sm:pb-1 sm:text-[13px] lg:text-[14px]";
   const linkClass = (selected: boolean) => `${linkBase} ${selected ? "text-white" : "text-white/85 hover:text-white"}`;
 
@@ -155,7 +155,10 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
         )}
 
         <nav aria-label={t.mainNavLabel} className="bg-navy">
-          <ul className="mx-auto grid max-w-wide grid-cols-5 px-1 lg:px-6">
+          {/* 2026-12-14 幅 320px で「音楽サービ／ス」と1字だけ折れたため、5等分の grid をやめ、
+              ラベルの長さに応じて幅を分ける flex にした。日本語の語は途中で折らない（break-keep）。
+              余裕がある幅では flex-1 で今までどおり5等分に見える */}
+          <ul className="mx-auto flex max-w-wide px-1 lg:px-6">
             {navGroups.map((g) => {
               const label = t.groups[g.key].label;
               const href = navGroupHref(g.key, locale);
@@ -164,7 +167,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                 <li key={g.key} className={cellClass(open === g.key || (!open && activeGroup === g.key))} onMouseEnter={() => hoverOpen(g.key)}>
                   <Link href={href} aria-current={isHead ? "page" : undefined} className={linkClass(open === g.key || activeGroup === g.key)}>
                     <Icon name={g.key} />
-                    <span className="text-center">{label}</span>
+                    <span className="break-keep text-center">{label}</span>
                   </Link>
                   <button
                     id={`nav-toggle-${g.key}`}
@@ -186,7 +189,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                 <li key={key} className={cellClass(!open && isCurrent)} onMouseEnter={hoverAway}>
                   <Link href={localizedPath(locale, pagePaths[key])} aria-current={isCurrent ? "page" : undefined} className={`${linkClass(isCurrent)} sm:pb-1`}>
                     <Icon name={key} />
-                    <span className="text-center">{t[key]}</span>
+                    <span className="break-keep text-center">{t[key]}</span>
                   </Link>
                 </li>
               );
