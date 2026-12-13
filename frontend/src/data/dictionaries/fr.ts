@@ -47,6 +47,12 @@ export const fr: Dictionary = {
     search: "Partitions",
     about: "À propos",
     contact: "Contact",
+    groupMenu: (label) => `Ouvrir le menu « ${label} »`,
+    subnavLabel: (label) => `Pages : ${label}`,
+    searchLabel: "Rechercher des partitions",
+    searchPlaceholder: "Titre ou compositeur",
+    searchOpen: "Ouvrir la recherche de partitions",
+    searchClose: "Fermer la recherche de partitions",
     groups: {
       open: { label: "STRAURA Open", lead: "Bibliothèque de partitions et recherche de professeurs gratuites" },
       music: { label: "Services musicaux", lead: "Cours, doigtés, enregistrements et concerts" },
@@ -66,6 +72,17 @@ export const fr: Dictionary = {
       company: { label: "Sites web pour entreprises", desc: "Réservation, paiements et plus, sur devis" },
       webIndex: { label: "Web & IA : présentation", desc: "Tous les services en un coup d’œil" },
       dx: { label: "Transformation numérique", desc: "Outils numériques pour écoles et boutiques" },
+    },
+  },
+  musicServices: {
+    title: "Services musicaux",
+    lead: "Les services musicaux de STRAURA : cours de violon, doigtés et coups d’archet notés sur votre partition, enregistrement à distance et concerts pour vos événements. Chaque page explique comment faire une demande.",
+    more: (name) => `Voir : ${name}`,
+    items: {
+      lessons: { heading: "Cours", body: "Cours de violon pour enfants, étudiants et actifs, quels que soient l’âge et l’expérience. Les débutants adultes sont les bienvenus. Les cours ont lieu à Ota-ku (Tokyo) ou à domicile." },
+      bowing: { heading: "Coups d’archet et doigtés", body: "Pour les musiciens bloqués faute de doigtés ou de coups d’archet arrêtés. Nous les inscrivons à l’avance sur votre partie pour que vous puissiez vous consacrer au travail." },
+      recording: { heading: "Enregistrement", body: "Pour les chansons, films et vidéos, musiques d’ambiance, maquettes et morceaux de concours qui demandent un violon live. Un service d’enregistrement à distance entièrement géré par échange de fichiers. Tous genres." },
+      performance: { heading: "Concerts", body: "Pour les concerts, événements, cérémonies et réceptions avec musique live. Indiquez-nous la date, le budget et la formation : nous étudions les détails et vous envoyons un devis. Les devis sont gratuits." },
     },
   },
   footer: {

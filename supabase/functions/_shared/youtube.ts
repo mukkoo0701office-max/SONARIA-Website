@@ -10,6 +10,9 @@
 //   不一致 題名に作曲家が無い -3（説明文にだけある -1）、題名に作品（作品番号・曲名）が無い -3、90 秒未満 -8、3 時間超 -2、
 //          カバー・弾いてみた・解説・カラオケ・ゲーム・MIDI などの語 -10（人気と評価の項の最大より大きく、事実上は選ばれない）
 //   下限 2 点に届かない動画は予備にも入れない
+// 2026-12-13 運営者の指示「譜面ページに貼る YouTube は純粋な音楽動画だけ。喋り・トークはいらん」:
+//   話す動画（トーク・解説・講座・インタビュー・レビューなど）は題名の語と YouTube の分類（ハウツー・ニュース・科学と技術）で候補から外す（isTalkVideo）。
+//   分類が「教育」（27）は -4 点、「音楽」（10）以外は -1.5 点（演奏の動画は「音楽」が多いため、同点なら音楽を選ぶ）
 // 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画・
 //       別の作品と分かる動画（同じ種類の別の作品番号、枝番や「No. N／第N番」の食い違い。catalogStatus・compareWork）
 
@@ -37,6 +40,7 @@ export type Candidate = {
   ageRestricted: boolean;
   live: boolean; // liveBroadcastContent が none 以外（配信中・予定）
   public: boolean; // privacyStatus = public かつ uploadStatus = processed
+  categoryId: string; // YouTube の分類（10 = 音楽、27 = 教育、26 = ハウツー など）。分からなければ ""
 };
 
 export type SourceFlag = "topic" | "licensed" | "official_channel";
@@ -247,6 +251,40 @@ export function hasBadWord(title: string): boolean {
   return BAD_RE.test(n) || BAD_JA.some((w) => n.includes(w));
 }
 
+// ── 話す動画（2026-12-13 運営者の指示：純粋な音楽動画だけにする） ─────────────
+// 英語の複数形（lessons・interviews など）は語のあとの s / es で当てる。曲名に出る語（Introduction・Story・Legend など）は入れない。作品の題名に当たらないことは単体テストで全作品を確かめる
+const TALK_WORDS = [
+  // 英語
+  "talk", "talks", "podcast", "interview", "lecture", "masterclass", "master class", "analysis", "analyse", "analyze", "analysing", "analyzing",
+  "analyzed", "explained", "explains", "explanation", "documentary", "documentaries", "review", "vlog", "commentary", "q a", "discussion", "webinar",
+  "pre concert", "behind the scenes", "making of", "unboxing", "tips", "trailer", "teaser", "reacts", "breakdown", "lesson", "tutorial",
+  "how to", "in conversation", "conversation", "speech",
+  // ドイツ語・フランス語（アクセントを外した形。題名も normalize でアクセントを外してから照合する）
+  "gesprach", "einfuhrung", "werkeinfuhrung", "vortrag", "vortrage", "erklarung", "analyse", "meisterkurs", "dokumentation", "erklart",
+  "entretien", "conference", "explication", "lecon", "documentaire", "presentation",
+  // 日本語（前後が文字でも当てる）。曲名・楽章名・団体名に出る語（ラジオ・特集・比較・お話・語り・生配信）は入れない
+  "トーク", "対談", "インタビュー", "講座", "講義", "講演", "レクチャー", "授業", "解説", "紹介", "語る", "語ります", "雑談", "お話し",
+  "お話会", "マスタークラス", "練習法", "弾き方", "コツ", "考察", "聴きどころ", "喋", "しゃべ", "ポッドキャスト", "レビュー", "分析", "予告",
+  "メイキング", "ドキュメンタリー", "対話", "質問", "レッスン",
+];
+const TALK_RE = new RegExp(`(^|[^\\p{L}\\p{N}])(${TALK_WORDS.filter((w) => /^[\x00-\x7f]+$/.test(w)).map((w) => normalize(w).replace(/\s+/g, "\\s*")).join("|")})(?:s|es)?(?=$|[^\\p{L}\\p{N}])`, "u");
+const TALK_JA = TALK_WORDS.filter((w) => /[^\x00-\x7f]/.test(w)).map(normalize);
+/** 話すのが中心になりやすい YouTube の分類（ハウツー・ニュース・科学と技術）。教育（27）は音楽大学などが演奏の録画を上げることがあるので外さず、点を下げる */
+const TALK_CATEGORIES = new Set(["25", "26", "28"]);
+const EDUCATION_CATEGORY = "27";
+export const MUSIC_CATEGORY = "10";
+
+/** 題名だけで話す動画と分かるか（保存済みの動画の見直しにも使う） */
+export function hasTalkWord(title: string): boolean {
+  const n = normalize(title);
+  return TALK_RE.test(n) || TALK_JA.some((w) => n.includes(w));
+}
+
+/** 話す動画（トーク・解説・講座など）か。題名の語か、話すのが中心の分類で判定する */
+export function isTalkVideo(c: Pick<Candidate, "title" | "categoryId">): boolean {
+  return hasTalkWord(c.title) || TALK_CATEGORIES.has(c.categoryId);
+}
+
 // ── 公式らしいチャンネル ─────────────────────────────────────
 const OFFICIAL_RE =
   /\b(orchestra|orchester|orchestre|orquesta|orchestra|philharmoni\w*|symphon\w*|sinfoni\w*|ensemble|quartet\w*|quartett|quatuor|cuarteto|chamber|kammer\w*|records|recordings|classics|classical|deutsche grammophon|decca|warner|naxos|sony|harmonia mundi|bis records|chandos|hyperion|alpha classics|erato|ecm|medici|arte concert|official|vevo|festival|conservator\w*|hochschule|academy|akademie|radio|wiener|berliner|london)\b|交響楽団|管弦楽団|フィルハーモニー|弦楽四重奏団|合奏団|室内管弦楽団|公式|レーベル|音楽大学/;
@@ -277,6 +315,7 @@ export function exclusionReason(c: Candidate, blocked: ReadonlySet<string>): str
   if (c.live) return "live";
   if (!c.public) return "not_public";
   if (c.durationSec <= 0) return "no_duration";
+  if (isTalkVideo(c)) return "talk";
   return null;
 }
 
@@ -315,6 +354,8 @@ export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; fla
   if (c.durationSec < MIN_DURATION_SEC) score -= 8;
   if (c.durationSec > 3 * 3600) score -= 2;
   if (hasBadWord(c.title)) score -= 10;
+  if (c.categoryId === EDUCATION_CATEGORY) score -= 4;
+  else if (c.categoryId && c.categoryId !== MUSIC_CATEGORY) score -= 1.5;
   return { score: Math.round(score * 1000) / 1000, flags, workMatch, workConflict, composerMatch: inTitle || inDescription };
 }
 
@@ -354,7 +395,7 @@ export function buildSearchQuery(w: WorkQuery): string {
 export const REFRESH_DAYS = 25; // YouTube API サービスの規約（保存した情報は 30 日以内に更新する）より早めに検索し直す
 export const MAX_AGE_DAYS = 30; // これより古い情報は公開しない・消す
 
-export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null };
+export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null; title?: string | null };
 
 /**
  * 今日検索する作品（未確認 → 確認が古い順）と、固定した動画の情報を取り直す作品を選ぶ。
@@ -364,7 +405,7 @@ export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limi
   const byId = new Map(rows.map((r) => [r.work_id, r]));
   const cutoff = now.getTime() - REFRESH_DAYS * 864e5;
   const old = (iso: string | null) => !iso || Date.parse(iso) < cutoff;
-  const due: { w: WorkQuery; at: number }[] = [];
+  const due: { w: WorkQuery; at: number; pri: number }[] = [];
   const pinned: { work: WorkQuery; videoId: string }[] = [];
   for (const w of works) {
     const r = byId.get(w.id);
@@ -373,9 +414,11 @@ export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limi
       if (old(r.pinned_checked_at)) pinned.push({ work: w, videoId: r.admin_pinned_video_id });
       continue;
     }
-    if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : -Infinity });
+    // 保存済みの動画が話す動画（2026-12-13 の決まり以前に選んだもの）なら、未確認より先に選び直す
+    if (r?.title && hasTalkWord(r.title)) due.push({ w, at: 0, pri: 0 });
+    else if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : 0, pri: r?.checked_at ? 2 : 1 });
   }
-  due.sort((a, b) => a.at - b.at || a.w.id.localeCompare(b.w.id));
+  due.sort((a, b) => a.pri - b.pri || a.at - b.at || a.w.id.localeCompare(b.w.id));
   return { search: due.slice(0, Math.max(0, limit)).map((d) => d.w), pinned };
 }
 
@@ -442,5 +485,6 @@ export function toCandidate(item: any, channelDescription = ""): Candidate | nul
     ageRestricted: cd.contentRating?.ytRating === "ytAgeRestricted",
     live: (sn.liveBroadcastContent ?? "none") !== "none",
     public: status.privacyStatus === "public" && (status.uploadStatus ?? "processed") === "processed",
+    categoryId: typeof sn.categoryId === "string" ? sn.categoryId : "",
   };
 }

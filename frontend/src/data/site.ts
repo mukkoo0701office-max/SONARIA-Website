@@ -76,6 +76,10 @@ export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
 // 「管理人について」への導線は、統合先（STRAURAについて）の管理人のセクションへ
 export const curatorPath = `${pagePaths.about}#curator`;
 
+// 音楽サービスのまとめのページ（2026-12-13 claude-hub Issue #261。上部メニューの「音楽サービス」の見出しの行き先）。
+// PageKey には入れない（入れるとメインビジュアルなど全言語の辞書に項目が要るため）。sitemap には sitemap.ts で足す
+export const musicServicesPath = "/services/music/";
+
 // フッターのサイト内リンク
 export const footerNav: readonly PageKey[] = [
   "scores",
