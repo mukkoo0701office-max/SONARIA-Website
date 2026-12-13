@@ -98,6 +98,8 @@ jobs:
               sk_test_*|rk_test_*) STRIPE_TEST_KEY="$k"; break ;;
             esac
           done
+          # 選び終えたら元の2つは消す（このあと起動する関数やテストに本番の鍵の値を渡さない）
+          unset STRIPE_MAIN_KEY STRIPE_TEST_ONLY_KEY
           if [ -z "$STRIPE_TEST_KEY" ]; then
             echo "::notice::Stripe のテストの鍵（Secrets の STRIPE_TEST_SECRET_KEY）が無いため、Stripe につなぐ確認は省略しました"
             exit 0
