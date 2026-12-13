@@ -34,7 +34,7 @@ test("カタログのすべての調が、独・仏・西・伊で英語のま�
     if (!w.key) continue;
     for (const loc of ["de", "fr", "es", "it"]) {
       const s = musicalKeyName(w.key, loc);
-      assert.ok(!/major|minor|flat|sharp/.test(s), `${w.id} ${loc}: ${s}`);
+      assert.ok(!/\b(major|minor|flat|sharp)\b/.test(s), `${w.id} ${loc}: ${s}`);
     }
   }
 });
