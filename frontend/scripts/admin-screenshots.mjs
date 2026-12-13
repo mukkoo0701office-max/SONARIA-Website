@@ -345,6 +345,24 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: reply is not sent (not connected)`, historyEntry);
   await shot(page, `${vp}-inquiry-detail`);
 
+  // ホームページ制作の事前の質問フォームの欄（デモの申込 demo-inq-web。回答は架空）
+  await section(`${vp} web-questions`, async () => {
+    await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-web`, { waitUntil: "networkidle" });
+    const panel = page.locator('section[aria-labelledby="d-web-questions"]');
+    await panel.waitFor({ timeout: 5000 });
+    await panel.locator("dt", { hasText: "いちばん押してほしいボタン" }).first().waitFor({ timeout: 5000 });
+    check(`${vp}: questionnaire panel shows answers with labels`, (await panel.getByText("回答済み").count()) >= 1);
+    page.once("dialog", (d) => d.accept());
+    await panel.locator("button", { hasText: "新しいリンクを作る" }).click();
+    await panel.locator("#d-web-questions-link").waitFor({ timeout: 5000 });
+    const link = await panel.locator("#d-web-questions-link").inputValue();
+    check(`${vp}: new questionnaire link is shown once`, /\/ja\/business\/web\/apply\/questions\/#t=[A-Za-z0-9_-]{43}$/.test(link), link.replace(/#t=.*/, "#t=…"));
+    check(`${vp}: questionnaire panel explains the previous link`, (await panel.getByText("直前のリンクは使えます").count()) === 1);
+    await panel.scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-questions`);
+    await noOverflow(page, `${vp} inquiry web questions`);
+  });
+
   // 整理: アーカイブ → 元に戻す（1 タップ）。ゴミ箱へ → 完全に削除（受付番号の入力が要る）→ ゴミ箱の一覧へ
   await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "アーカイブ" }).click();
   await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).waitFor();

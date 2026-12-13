@@ -50,8 +50,11 @@ export const purposesByKind: Record<SubmissionKind, Purpose[]> = {
 // bank_account（振込先）と delivery_plan（納品の予定）は画面が自動で入れる（入力欄は出さない）:
 //   - bank_account: 管理画面「料金」に登録した振込先。未登録なら空のまま（送れないようにする）
 //   - delivery_plan: 納期の日時を入れたらその日時まで、空なら「ご入金の確認後 48 時間以内」など申込の納期の条件
-export type InputKey = "quote_amount" | "booking_datetime" | "deadline" | "confirmed_amount" | "pay_by" | "payment_link" | "bank_account" | "delivery_plan";
+// questions_link（事前の質問フォームのリンク）: 管理画面の「事前の質問フォーム」の欄で新しいリンクを作ると画面が入れる（手で貼ってもよい）
+export type InputKey = "quote_amount" | "booking_datetime" | "deadline" | "confirmed_amount" | "pay_by" | "payment_link" | "bank_account" | "delivery_plan" | "questions_link";
 export const inputsByPurpose: Partial<Record<Purpose, InputKey[]>> = {
+  // 使う部品があるときだけ入力欄を出す（質問フォームの部品はホームページ制作の未回答の案件だけ）
+  first_reply: ["questions_link"],
   quote: ["quote_amount", "deadline"],
   booking: ["booking_datetime"],
   reschedule: ["booking_datetime"],
@@ -116,6 +119,21 @@ export const blocks: Block[] = [
     purposes: ["quote", "booking", "reschedule", "delivery", "revision", "thanks", "follow_up", "payment_thanks", "cancel", "decline", "request_info", "approved", "rejected"],
     order: 10,
     text: { ja: "STRAURA です。いつもありがとうございます。", en: "Thank you for getting in touch with STRAURA." },
+  },
+
+  // ── ホームページ制作 ─────────────────────────────────
+  // 事前の質問フォームのお願い（docs/web-business/12-questionnaire.md）。未回答のときだけ自動で選ぶ。回答の中身は返信文に入れない
+  {
+    key: "web_questions",
+    title: { ja: "事前の質問フォームのお願い", en: "Ask to answer the questionnaire" },
+    kinds: ["web_order"],
+    purposes: ["first_reply"],
+    order: 30,
+    when: { missing: ["questions_answered"] },
+    text: {
+      ja: "ヒアリングの前に、事前の質問フォームへのご回答をお願いします。選ぶだけの質問が中心で、10 分ほどで終わります。\n{questions_link}\nこのリンクはお客さまだけが開けるものです。ほかの方には共有しないでください。",
+      en: "Before the hearing, please answer our short questionnaire (about 10 minutes).\n{questions_link}\nThis link is only for you. Please do not share it.",
+    },
   },
 
   // ── 一般のお問い合わせ ───────────────────────────────

@@ -24,6 +24,7 @@ import {
   type WebOrderTemplate,
 } from "@/data/webSales";
 import { demoPath, previewImage } from "@/data/webTemplates";
+import { webQuestionsCopy, webQuestionsLink, webQuestionsPath } from "@/data/webQuestions";
 import { localizedPath } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { submitWebOrder, type WebOrderResult } from "@/lib/orders/submit";
@@ -47,6 +48,7 @@ export default function WebOrderForm() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<WebOrderResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   // 価格が変わった応答のあとは、サーバーが返した新しい段階・価格を使う
   const [override, setOverride] = useState<{ tier: string; label: string; priceJpy: number } | null>(null);
 
@@ -167,6 +169,9 @@ export default function WebOrderForm() {
 
   // ── 完了 ──
   if (step === "done" && result?.status === "sent") {
+    // 事前の質問フォームのリンク（最後に受け取った応答の合言葉。無い応答＝バックエンドが古いときは出さない）
+    const wq = webQuestionsCopy().fromApply;
+    const qLink = result.questions ? webQuestionsLink(window.location.origin, withBasePath(localizedPath("ja", webQuestionsPath)), result.questions.token) : null;
     const held = result.slot?.heldUntil
       ? new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(result.slot.heldUntil))
       : null;
@@ -190,6 +195,35 @@ export default function WebOrderForm() {
             ))}
           </ol>
           <p className="mt-4 text-[12px] text-muted">{t.done.keep}</p>
+          {qLink && (
+            <section aria-labelledby="wo-questions" className="mt-6 rounded-card border border-navy bg-subtle p-5">
+              <h3 id="wo-questions" className="text-[15px] font-bold">
+                {wq.heading}
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed">{wq.body}</p>
+              <p className="mt-3 flex flex-wrap gap-3">
+                {/* ページ全体を読み込み直して開く（解析を読み込まないページのため、画面の切り替えでは開かない） */}
+                <a href={qLink} rel="noreferrer" className="rounded-button bg-navy px-5 py-3 text-[15px] font-bold text-white hover:brightness-110">
+                  {wq.open}
+                </a>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(qLink);
+                      setLinkCopied(true);
+                    } catch {
+                      window.prompt(wq.copy, qLink);
+                    }
+                  }}
+                  className="rounded-button border border-navy bg-card px-5 py-3 text-[15px] text-navy hover:bg-paper"
+                >
+                  {linkCopied ? wq.copied : wq.copy}
+                </button>
+              </p>
+              <p className="mt-3 text-[13px] text-muted">{wq.mail}</p>
+            </section>
+          )}
           <p className="mt-6 text-[13px] leading-relaxed">{t.done.questions}</p>
           <p className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
             <Link href={consultLink} className="text-navy underline">

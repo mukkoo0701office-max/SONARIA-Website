@@ -11,6 +11,7 @@ import type { CaseStatus, Inquiry, InquiryMessage, PaymentStatus } from "../type
 import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import { WebSlotPanel } from "./payments/WebCampaign";
+import { WebQuestionsPanel } from "./payments/WebQuestions";
 import ReplyComposer from "./reply/ReplyComposer";
 import DeleteDialog from "../DeleteDialog";
 import type { Purpose } from "../replies/engine";
@@ -466,6 +467,8 @@ export default function InquiryDetailView() {
 
                 {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払いはカードのみ・金額は枠の価格（docs/web-business/02 §2.6） */}
                 {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={data.reload} />}
+                {/* 事前の質問フォーム（回答・未回答の警告・リンクの出し直し） */}
+                {inq.kind === "web" && <WebQuestionsPanel inquiry={inq} />}
                 {billedOnline && <PaymentPanel inquiry={inq} onChanged={data.reload} cardOnly={inq.kind === "web"} />}
 
                 <Card title={t.detail.attachments} id="d-files">

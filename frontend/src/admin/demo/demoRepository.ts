@@ -4,7 +4,8 @@
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import { createDemoAdvisory } from "./demoAdvisory";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WorkVideoAdminRow } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WebQuestionsAdmin, WorkVideoAdminRow } from "../types";
+import { wqDemoAnswers } from "../../data/webQuestions";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -104,6 +105,69 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     };
   }
 
+  // ホームページ制作の申込（デモ。確認用ビルドだけ）: 仮受付の枠と、事前の質問フォームの回答（架空）
+  const webInqId = "demo-inq-web";
+  const webQuestions = new Map<string, WebQuestionsAdmin>();
+  {
+    const received = isoDateTime(new Date(today.getTime() - 2 * 86400000));
+    const receiptNo = "SN-DEMO-WEB01";
+    const name = "デモ音楽教室（デモ）";
+    db.inquiries.push({
+      id: webInqId,
+      receiptNo,
+      kind: "web",
+      receivedAt: received,
+      updatedAt: received,
+      requester: { name, email: "demo-web@example.com" },
+      subject: "ホームページ制作の申込",
+      fields: [
+        { label: "デザイン", value: "Classic" },
+        { label: "業種", value: "音楽教室" },
+      ],
+      body: "デザイン: Classic\n業種: 音楽教室",
+      readState: "read",
+      replyState: "unreplied",
+      caseStatus: "new",
+      internalMemo: "",
+      attachments: [],
+      source: "demo",
+      questionsAnswered: true,
+      raw: {
+        kind: "web_order",
+        locale: "ja",
+        receiptNo,
+        receivedAt: received,
+        estimate: null,
+        payload: {
+          kind: "web_order", locale: "ja", pageLocale: "ja", contact: { name, email: "demo-web@example.com" }, consent: true, agreements: { terms: true, cancellation: true },
+          campaign: { tier: "tier1", priceJpy: 6000 },
+          webOrder: { template: "classic", business: name, industry: "音楽教室", phone: "", purpose: "生徒募集（デモ）", pages: "トップ・レッスン・講師紹介", materials: "partial", launch: "within3m", message: "", from: "sales" },
+        },
+      },
+    });
+    const heldUntil = isoDateTime(new Date(today.getTime() + 5 * 86400000));
+    webCampaign.slots.push({ id: "demo-slot-web", inquiryId: webInqId, receiptNo, name, tierId: "tier1", tierLabel: "第1期", priceJpy: 6000, status: "held", heldUntil, extended: false, isTest: false, createdAt: received });
+    webCampaign.tiers[0].pending = 1;
+    const answeredAt = isoDateTime(new Date(today.getTime() - 86400000));
+    webQuestions.set(webInqId, {
+      issued: true, tokenIssuedAt: received, answered: true, answers: wqDemoAnswers() as unknown as Record<string, unknown>, answeredAt, updatedAt: answeredAt, version: 1,
+      slotStatus: "held", heldUntil, editable: true, unansweredWarning: false, reminderDue: false,
+    });
+  }
+
+  const demoQuestions = (inquiryId: string): WebQuestionsAdmin => {
+    const inq = db.inquiries.find((i) => i.id === inquiryId);
+    if (!inq) throw new Error("not_found");
+    if (inq.kind !== "web") throw new Error("not_web_order");
+    const slot = webCampaign.slots.find((x) => x.inquiryId === inquiryId);
+    return (
+      webQuestions.get(inquiryId) ?? {
+        issued: false, answered: false, answers: null, version: 0, slotStatus: slot?.status, heldUntil: slot?.heldUntil,
+        editable: slot?.status === "held", unansweredWarning: true, reminderDue: false,
+      }
+    );
+  };
+
   const lessons = createDemoLessonRepo();
   let demoBank: BankAccount | null = { bankName: "デモ銀行", branchName: "本店", accountType: "普通", accountNumber: "0000000", accountHolder: "ストラウラ（デモ）" };
   // デモ用の「やること」の文言（本番はデータベースの next_action_rules）
@@ -115,6 +179,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       payment_overdue: ja ? { title: "支払い期限を過ぎています", steps: ["入金の有無を確認し、案内し直すか取り消す"] } : { title: "Payment overdue", steps: ["Check the payment, then remind or cancel"] },
       delivery_due_soon: ja ? { title: "納期が近づいています", steps: ["納期と進み具合を確認する"] } : { title: "Delivery due soon", steps: ["Check progress and deliver"] },
       student_new: ja ? { title: "新規生徒の登録申請が届きました", steps: ["契約を入れて「承認して生徒番号を発行」"] } : { title: "New student sign-up", steps: ["Set the contract and approve"] },
+      web_questions_answered: ja ? { title: "質問フォームの回答が届きました", steps: ["回答を読み、ヒアリングの日程を決めて連絡する"] } : { title: "Questionnaire answered", steps: ["Read the answers and schedule the hearing"] },
+      web_questions_reminder: ja ? { title: "質問フォームが未回答のままです（3 日）", steps: ["リンクを出し直し、メールで回答をお願いする"] } : { title: "Questionnaire not answered (3 days)", steps: ["Reissue the link and send a reminder"] },
     })[code] ?? { title: code, steps: [] };
   return {
     kind: "demo",
@@ -407,6 +473,16 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     confirmWebScope: async () => {
       throw new Error("not_found");
     },
+    getWebQuestions: async (inquiryId) => wait(demoQuestions(inquiryId)),
+    async reissueWebQuestions(inquiryId, keyHash) {
+      if (!/^[0-9a-f]{64}$/.test(keyHash)) throw new Error("invalid_hash");
+      const cur = demoQuestions(inquiryId);
+      if (cur.slotStatus !== "held" && cur.slotStatus !== "confirmed") throw new Error("invalid_state");
+      // デモでは合言葉のハッシュも保存しない（画面の流れだけを確かめる）
+      webQuestions.set(inquiryId, { ...cur, issued: true, tokenIssuedAt: now(), reminderDue: false });
+      activities.push({ id: nextId("demo-act"), inquiryId, kind: "other", recordedAt: now(), note: "事前の質問フォームのリンクを出し直しました（直前のリンクも使えます）", data: {}, important: false });
+      await wait(null);
+    },
     listTeacherApplications: () => wait([...db.teacherApplications].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))),
     async deleteTeacher(id) {
       db.teacherApplications = db.teacherApplications.filter((a) => a.id !== id);
@@ -499,6 +575,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         if (r.status !== "pending" && r.status !== "unmatched") continue;
         const code = r.status === "unmatched" ? "lesson_request_unmatched" : "lesson_request_new";
         out.push({ code, urgent: false, ...rule(code, ja), name: r.studentName ?? r.enteredName, ref: r.requestNo, path: `/admin/lessons/detail/?id=${r.id}`, since: r.createdAt, isTest: false });
+      }
+      // ホームページ制作: 質問フォームの回答が届いた（日程が決まる前）
+      for (const i of db.inquiries) {
+        if (i.kind !== "web" || i.trashedAt || i.archivedAt || !["new", "scheduling"].includes(i.caseStatus)) continue;
+        const q = webQuestions.get(i.id);
+        if (q?.answered && q.answeredAt) out.push({ code: "web_questions_answered", urgent: false, ...rule("web_questions_answered", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: q.answeredAt, isTest: false });
       }
       for (const st of studs) if (st.status === "pending") out.push({ code: "student_new", urgent: false, ...rule("student_new", ja), name: st.fullName, ref: null, path: `/admin/students/detail/?id=${st.id}`, since: st.createdAt, isTest: false });
       return wait(out.sort((a, b) => Number(b.urgent) - Number(a.urgent) || a.since.localeCompare(b.since)));

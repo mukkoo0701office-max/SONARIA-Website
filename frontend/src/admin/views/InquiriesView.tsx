@@ -453,6 +453,7 @@ export default function InquiriesView() {
                     <span className="block text-[12px] text-muted">
                       {kindLabel(i.kind)}
                       {i.isTest && ` ・${t.inquiries.test}`}
+                      {i.inquiry?.questionsAnswered && ` ・${t.web.questions.listMark}`}
                     </span>
                     {i.subject}
                   </td>
@@ -506,6 +507,7 @@ export default function InquiriesView() {
                     <span>{fmtDate(i.receivedAt, locale, true)}</span>
                     {when(i)}
                     {i.isTest && <span className="font-semibold">【{t.inquiries.test}】</span>}
+                    {i.inquiry?.questionsAnswered && <span>{t.web.questions.listMark}</span>}
                   </p>
                 </Link>
                 </SwipeRow>

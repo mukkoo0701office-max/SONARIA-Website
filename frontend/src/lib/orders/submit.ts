@@ -110,7 +110,7 @@ export function submitTeacherApplication(payload: unknown): Promise<SubmitResult
 /** ホームページ制作の申込の結果。rejected は申込を作らなかった理由（価格の変更・停止中など。409 の応答） */
 export type WebOrderSlot = { tier: string; label: string; priceJpy: number; heldUntil: string | null };
 export type WebOrderResult =
-  | { status: "sent"; receipt?: string; slot?: WebOrderSlot }
+  | { status: "sent"; receipt?: string; slot?: WebOrderSlot; questions?: { token: string } }
   | { status: "rejected"; reason: "price_changed" | "duplicate_email" | "paused" | "closed" | "rate_limited"; slot?: WebOrderSlot }
   | { status: "not_connected" }
   | { status: "error"; message: string };
@@ -136,7 +136,7 @@ export async function submitWebOrder(payload: unknown): Promise<WebOrderResult> 
       headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY, "Idempotency-Key": idempotencyKey(body) },
       body,
     });
-    const data = (await res.json().catch(() => ({}))) as { receipt?: unknown; campaign?: unknown; error?: unknown };
+    const data = (await res.json().catch(() => ({}))) as { receipt?: unknown; campaign?: unknown; error?: unknown; questions?: unknown };
     if (res.status === 409 || res.status === 429) {
       const reason = res.status === 429 ? "rate_limited" : data.error;
       if (reason === "price_changed" || reason === "duplicate_email" || reason === "paused" || reason === "closed" || reason === "rate_limited") {
@@ -146,10 +146,93 @@ export async function submitWebOrder(payload: unknown): Promise<WebOrderResult> 
     if (!res.ok) return { status: "error", message: `HTTP ${res.status}` };
     trackEvent("generate_lead", { form: "web_order" });
     trackSales("submit", "web");
-    return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, slot: parseSlot(data.campaign) };
+    const questions = parseQuestions(data.questions);
+    return { status: "sent", receipt: typeof data.receipt === "string" ? data.receipt : undefined, slot: parseSlot(data.campaign), ...(questions ? { questions } : {}) };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "network" };
   }
+}
+
+/** 応答の質問フォームの合言葉（43 字の base64url だけを受け取る。無い応答＝バックエンドが古いときは undefined） */
+export function parseQuestions(v: unknown): { token: string } | undefined {
+  if (typeof v !== "object" || v === null) return undefined;
+  const t = (v as Record<string, unknown>).token;
+  return typeof t === "string" && /^[A-Za-z0-9_-]{43}$/.test(t) ? { token: t } : undefined;
+}
+
+// ── 事前の質問フォーム（supabase/functions/web-questions。docs/web-business/12-questionnaire.md） ──
+// 合言葉と回答はログ・解析に送らない（trackEvent を呼ばない）
+export type WebQuestionsLoaded = {
+  receipt: string;
+  answered: boolean;
+  answers: Record<string, unknown> | null;
+  editable: boolean;
+  answeredAt: string | null;
+  updatedAt: string | null;
+  version: number;
+};
+export type WebQuestionsError = { status: "invalid_token" | "closed" | "locked" | "rate_limited" | "not_connected" | "error" } | { status: "invalid"; errors: string[] };
+export type WebQuestionsLoadResult = ({ status: "ok" } & WebQuestionsLoaded) | WebQuestionsError;
+export type WebQuestionsSaveResult = { status: "saved"; answeredAt: string | null; updatedAt: string | null; version: number } | WebQuestionsError;
+
+/** 質問フォームの受け口の URL。未設定なら undefined（未接続） */
+export function webQuestionsEndpoint(): string | undefined {
+  if (!SUPABASE_URL || !PUBLISHABLE_KEY) return undefined;
+  return `${SUPABASE_URL.replace(/\/$/, "")}/functions/v1/web-questions`;
+}
+
+async function callWebQuestions(body: Record<string, unknown>): Promise<{ res: Response; data: Record<string, unknown> } | WebQuestionsError> {
+  const endpoint = webQuestionsEndpoint();
+  if (!endpoint) return { status: "not_connected" };
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
+      body: JSON.stringify(body),
+      // 合言葉を含む応答をキャッシュに残さない・リファラーを送らない
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    // 受け口がまだ無い（バックエンドを反映する前）ときは「未接続」として扱う
+    if (res.status === 404) return { status: "not_connected" };
+    if (res.status === 401) return { status: "invalid_token" };
+    if (res.status === 410) return { status: "closed" };
+    if (res.status === 409) return { status: "locked" };
+    if (res.status === 429) return { status: "rate_limited" };
+    if (res.status === 400 && data.error === "invalid") return { status: "invalid", errors: Array.isArray(data.errors) ? data.errors.filter((x): x is string => typeof x === "string") : [] };
+    if (!res.ok) return { status: "error" };
+    return { res, data };
+  } catch {
+    return { status: "error" };
+  }
+}
+
+const strOrNull = (v: unknown) => (typeof v === "string" ? v : null);
+
+/** 質問フォームを読む */
+export async function loadWebQuestions(token: string): Promise<WebQuestionsLoadResult> {
+  const r = await callWebQuestions({ action: "load", token });
+  if ("status" in r) return r;
+  const d = r.data;
+  return {
+    status: "ok",
+    receipt: typeof d.receipt === "string" ? d.receipt : "",
+    answered: d.answered === true,
+    answers: typeof d.answers === "object" && d.answers !== null && !Array.isArray(d.answers) ? (d.answers as Record<string, unknown>) : null,
+    editable: d.editable === true,
+    answeredAt: strOrNull(d.answeredAt),
+    updatedAt: strOrNull(d.updatedAt),
+    version: typeof d.version === "number" ? d.version : 0,
+  };
+}
+
+/** 質問フォームを保存する（直すときも同じ） */
+export async function saveWebQuestions(token: string, answers: unknown): Promise<WebQuestionsSaveResult> {
+  const r = await callWebQuestions({ action: "save", token, answers });
+  if ("status" in r) return r;
+  const d = r.data;
+  return { status: "saved", answeredAt: strOrNull(d.answeredAt), updatedAt: strOrNull(d.updatedAt), version: typeof d.version === "number" ? d.version : 0 };
 }
 
 /** 一般のお問い合わせ（申し込み・購入ではない。料金・支払いの処理は行わない） */

@@ -5,7 +5,7 @@ import type { NextAction } from "./types";
 export type BadgeCounts = { dashboard: number; inquiries: number; calendar: number; students: number; teachers: number; more: number; urgent: number };
 
 // 案件の一覧で対応するもの（講師登録は「講師」の画面で）
-const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual"]);
+const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual", "web_questions_answered", "web_questions_reminder"]);
 
 export function countBadges(list: Pick<NextAction, "code" | "urgent">[]): BadgeCounts {
   const n = (f: (a: Pick<NextAction, "code">) => boolean) => list.filter(f).length;

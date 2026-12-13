@@ -848,6 +848,33 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 
   // 2026-12-08: 楽譜リスト（作品ページで追加 → リンクを作る → 受け取った側で開く → 最下部に広告枠）
+  // 事前の質問フォーム（docs/web-business/12-questionnaire.md）。確認用ビルドだけの見本（#t=demo など）で表示する
+  await section("web-questions", async () => {
+    const wq = `${base}/ja/business/web/apply/questions/`;
+    await page.goto(`${wq}#t=demo`, { waitUntil: "networkidle" });
+    await page.locator("form button[type=submit]").waitFor({ timeout: 5000 });
+    check(`${vpName}: questionnaire removes the key from the address bar`, !page.url().includes("#t="), page.url());
+    check(`${vpName}: questionnaire is noindex/nofollow and sends no referrer`, (await page.locator('meta[name="robots"][content*="noindex"][content*="nofollow"]').count()) >= 1 && (await page.locator('meta[name="referrer"][content="no-referrer"]').count()) === 1);
+    check(`${vpName}: questionnaire loads no analytics tag`, (await page.locator('script[src*="googletagmanager"]').count()) === 0);
+    check(`${vpName}: questionnaire warns not to write passwords`, (await page.locator('[role="note"]', { hasText: "パスワード" }).count()) === 1);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: questionnaire has no horizontal overflow`, overflow <= 0, String(overflow));
+    await shot(page, `${vpName}-ja-business-web-apply-questions`);
+    // 何も選ばずに送ると、足りない項目を示す（送らない）
+    await page.locator("form button[type=submit]").click();
+    check(`${vpName}: questionnaire blocks an empty answer`, (await page.locator('[role="alert"]', { hasText: "入力の足りないところ" }).count()) === 1);
+    await page.goto(`${wq}#t=demo-answered`, { waitUntil: "networkidle" });
+    await page.locator("button", { hasText: "回答を直す" }).waitFor({ timeout: 5000 });
+    check(`${vpName}: answered questionnaire shows the summary`, (await page.locator("dl dt", { hasText: "いちばん押してほしいボタン" }).count()) === 1);
+    await shot(page, `${vpName}-ja-business-web-apply-questions-answered`);
+    await page.goto(`${wq}#t=demo-readonly`, { waitUntil: "networkidle" });
+    check(`${vpName}: confirmed questionnaire is read-only`, (await page.locator("button", { hasText: "回答を直す" }).count()) === 0 && (await page.getByText("読むだけ").count()) >= 1);
+    await page.goto(wq, { waitUntil: "networkidle" });
+    check(`${vpName}: questionnaire without a link explains how to open it`, (await page.getByText("リンクから開いてください").count()) >= 1);
+    await page.goto(`${wq}#t=bad`, { waitUntil: "networkidle" });
+    check(`${vpName}: questionnaire with a bad link says so`, (await page.getByText("リンクが正しくないか").count()) === 1);
+  });
+
   await section("score-list", async () => {
     const work = catalog.works[0].id;
     await page.goto(`${base}/ja/list/`, { waitUntil: "networkidle" });
