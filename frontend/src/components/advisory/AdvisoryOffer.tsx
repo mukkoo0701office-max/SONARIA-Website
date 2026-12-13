@@ -45,7 +45,14 @@ export default function AdvisoryOffer({ locale }: { locale: Locale }) {
                   <dd className="mt-0.5 text-[18px] font-bold text-navy">{t.yen(p.perMonth)}</dd>
                 </div>
                 <div>
-                  <dt className="text-[12px] text-muted">{t.total}</dt>
+                  {/* 「お支払いの総額（1回分）」を括弧の前で折り返す（括弧の中で切れないように） */}
+                  <dt className="text-[12px] text-muted">
+                    {t.total.split("（").map((part, i) => (
+                      <span key={part} className="inline-block">
+                        {i > 0 ? `（${part}` : part}
+                      </span>
+                    ))}
+                  </dt>
                   <dd className="mt-0.5">
                     <span className="block font-semibold">{t.yen(p.amount)}</span>
                     <span className="block text-[12px] text-muted">{t.every[p.plan]}</span>

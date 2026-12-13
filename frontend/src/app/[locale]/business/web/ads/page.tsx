@@ -40,7 +40,11 @@ export default async function Page({ params }: Props) {
       <section aria-labelledby="ad-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         <h1 id="ad-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[36px]">
-          {t.hero.title}
+          {t.hero.titleParts.map((part) => (
+            <span key={part} className="inline-block">
+              {part}
+            </span>
+          ))}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
       </section>

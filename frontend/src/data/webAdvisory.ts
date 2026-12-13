@@ -283,7 +283,8 @@ export function advisoryOfferCopy(locale: Locale): AdvisoryOfferCopy {
 // 講師からは広告料・掲載料を取らない（CLAUDE.md の講師ディレクトリの不変ルール）。講師登録のページにはこの案内を置かない
 export type AdsLpCopy = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; lead: string };
+  /** 見出しは語の切れ目（titleParts）でだけ改行する（320px で単語の途中で切れないように） */
+  hero: { eyebrow: string; titleParts: readonly string[]; lead: string };
   score: {
     heading: string;
     lead: string;
@@ -306,7 +307,7 @@ const adsJa: AdsLpCopy = {
   },
   hero: {
     eyebrow: "STRAURA の広告",
-    title: "楽譜ページに、楽器店・工房の広告を",
+    titleParts: ["楽譜ページに、", "楽器店・工房の広告を"],
     lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ広告を届けられます。",
   },
   score: {
@@ -340,7 +341,7 @@ const adsEn: AdsLpCopy = {
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
-    title: "Ads for instrument shops and workshops on the score pages",
+    titleParts: ["Ads for instrument shops ", "and workshops ", "on the score pages"],
     lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
   },
   score: {
