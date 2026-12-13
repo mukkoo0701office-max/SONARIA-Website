@@ -6773,6 +6773,159 @@
         "es": "Concierto para violín en si menor",
         "it": "Concerto per violino in si minore"
       }
+    },
+    "chopin-cello-sonata-op65": {
+      "summary": {
+        "ja": "1846〜47年に作曲され、オーギュスト・フランショームに献呈された4楽章のチェロ・ソナタです。1848年2月16日にパリで、フランショームのチェロとショパン自身のピアノにより、第2〜4楽章が初演されました。",
+        "en": "A four-movement cello sonata composed in 1846–47 and dedicated to Auguste Franchomme. Franchomme and Chopin at the piano gave the first performance of the second to fourth movements in Paris on 16 February 1848.",
+        "de": "Eine viersätzige Cellosonate, 1846–47 komponiert und Auguste Franchomme gewidmet. Franchomme und Chopin am Klavier spielten am 16. Februar 1848 in Paris die Uraufführung des zweiten bis vierten Satzes.",
+        "fr": "Sonate pour violoncelle en quatre mouvements, composée en 1846–47 et dédiée à Auguste Franchomme. Franchomme et Chopin au piano en ont créé les deuxième à quatrième mouvements à Paris le 16 février 1848.",
+        "es": "Sonata para violonchelo en cuatro movimientos, compuesta en 1846–47 y dedicada a Auguste Franchomme. Franchomme y Chopin al piano estrenaron los movimientos segundo a cuarto en París el 16 de febrero de 1848.",
+        "it": "Sonata per violoncello in quattro movimenti, composta nel 1846–47 e dedicata ad Auguste Franchomme. Franchomme e Chopin al pianoforte ne eseguirono per la prima volta i movimenti dal secondo al quarto a Parigi il 16 febbraio 1848."
+      },
+      "titles": {
+        "de": "Cellosonate g-Moll",
+        "fr": "Sonate pour violoncelle en sol mineur",
+        "es": "Sonata para violonchelo en sol menor",
+        "it": "Sonata per violoncello in sol minore"
+      }
+    },
+    "mendelssohn-cello-sonata-2": {
+      "summary": {
+        "ja": "1843年に作曲され、マチュー・ヴィエルホルスキに献呈された4楽章のチェロ・ソナタです。同じ年の11月18日に、ライプツィヒでカール・ヴィットマンのチェロと作曲者自身のピアノにより初演されました。",
+        "en": "A four-movement cello sonata composed in 1843 and dedicated to Mathieu Wielhorsky. It was first performed in Leipzig on 18 November 1843 by Carl Wittmann with the composer at the piano.",
+        "de": "Eine viersätzige Cellosonate, 1843 komponiert und Mathieu Wielhorsky gewidmet. Die Uraufführung spielten Carl Wittmann und der Komponist am Klavier am 18. November 1843 in Leipzig.",
+        "fr": "Sonate pour violoncelle en quatre mouvements, composée en 1843 et dédiée à Mathieu Wielhorsky. Elle a été créée à Leipzig le 18 novembre 1843 par Carl Wittmann, avec le compositeur au piano.",
+        "es": "Sonata para violonchelo en cuatro movimientos, compuesta en 1843 y dedicada a Mathieu Wielhorsky. Se estrenó en Leipzig el 18 de noviembre de 1843, a cargo de Carl Wittmann con el compositor al piano.",
+        "it": "Sonata per violoncello in quattro movimenti, composta nel 1843 e dedicata a Mathieu Wielhorsky. Fu eseguita per la prima volta a Lipsia il 18 novembre 1843 da Carl Wittmann, con il compositore al pianoforte."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 2 D-Dur",
+        "fr": "Sonate pour violoncelle n° 2 en ré majeur",
+        "es": "Sonata para violonchelo n.º 2 en re mayor",
+        "it": "Sonata per violoncello n. 2 in re maggiore"
+      }
+    },
+    "mendelssohn-cello-sonata-1": {
+      "summary": {
+        "ja": "1838年に作曲された、3楽章のチェロ・ソナタです。翌1839年に、ライプツィヒ・パリ・ロンドンの出版社から出版されました。",
+        "en": "A three-movement cello sonata composed in 1838. It was published the following year by publishers in Leipzig, Paris and London.",
+        "de": "Eine dreisätzige Cellosonate, 1838 komponiert. Sie erschien im folgenden Jahr bei Verlagen in Leipzig, Paris und London.",
+        "fr": "Sonate pour violoncelle en trois mouvements, composée en 1838. Elle a été publiée l’année suivante par des éditeurs de Leipzig, Paris et Londres.",
+        "es": "Sonata para violonchelo en tres movimientos, compuesta en 1838. Se publicó al año siguiente en editoriales de Leipzig, París y Londres.",
+        "it": "Sonata per violoncello in tre movimenti, composta nel 1838. Fu pubblicata l’anno seguente da editori di Lipsia, Parigi e Londra."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 1 B-Dur",
+        "fr": "Sonate pour violoncelle n° 1 en si bémol majeur",
+        "es": "Sonata para violonchelo n.º 1 en si bemol mayor",
+        "it": "Sonata per violoncello n. 1 in si bemolle maggiore"
+      }
+    },
+    "mozart-string-quartet-no3-k156": {
+      "aliases": [
+        "K.156",
+        "K.134b"
+      ],
+      "summary": {
+        "ja": "1772年にミラノで作曲されたとみられる、3楽章の弦楽四重奏曲です。「ディヴェルティメント」の名でも呼ばれ、終楽章はメヌエットのテンポで書かれています。",
+        "en": "A three-movement string quartet, probably composed in Milan in 1772. It is also called a “Divertimento”, and the finale is marked Tempo di Menuetto.",
+        "de": "Ein dreisätziges Streichquartett, vermutlich 1772 in Mailand komponiert. Es wird auch „Divertimento“ genannt; das Finale trägt die Bezeichnung Tempo di Menuetto.",
+        "fr": "Quatuor à cordes en trois mouvements, probablement composé à Milan en 1772. On l’appelle aussi « Divertimento », et le finale porte l’indication Tempo di Menuetto.",
+        "es": "Cuarteto de cuerda en tres movimientos, compuesto probablemente en Milán en 1772. También se le llama «Divertimento», y el final lleva la indicación Tempo di Menuetto.",
+        "it": "Quartetto per archi in tre movimenti, composto probabilmente a Milano nel 1772. È detto anche «Divertimento» e il finale reca l’indicazione Tempo di Menuetto."
+      },
+      "titles": {
+        "de": "Streichquartett Nr. 3 G-Dur",
+        "fr": "Quatuor à cordes n° 3 en sol majeur",
+        "es": "Cuarteto de cuerda n.º 3 en sol mayor",
+        "it": "Quartetto per archi n. 3 in sol maggiore"
+      }
+    },
+    "saint-saens-cello-sonata-1": {
+      "summary": {
+        "ja": "1872年に作曲され、ジュール・ラセールに献呈された3楽章のチェロ・ソナタです。翌1873年に、パリのデュラン社から出版されました。",
+        "en": "A three-movement cello sonata composed in 1872 and dedicated to Jules Lasserre. It was published in Paris by Durand the following year.",
+        "de": "Eine dreisätzige Cellosonate, 1872 komponiert und Jules Lasserre gewidmet. Sie erschien im folgenden Jahr bei Durand in Paris.",
+        "fr": "Sonate pour violoncelle en trois mouvements, composée en 1872 et dédiée à Jules Lasserre. Elle a été publiée à Paris chez Durand l’année suivante.",
+        "es": "Sonata para violonchelo en tres movimientos, compuesta en 1872 y dedicada a Jules Lasserre. Se publicó en París en la editorial Durand al año siguiente.",
+        "it": "Sonata per violoncello in tre movimenti, composta nel 1872 e dedicata a Jules Lasserre. Fu pubblicata a Parigi da Durand l’anno seguente."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 1 c-Moll",
+        "fr": "Sonate pour violoncelle n° 1 en ut mineur",
+        "es": "Sonata para violonchelo n.º 1 en do menor",
+        "it": "Sonata per violoncello n. 1 in do minore"
+      }
+    },
+    "grieg-cello-sonata": {
+      "summary": {
+        "ja": "1882年に作曲され、ジョン・グリーグに献呈された3楽章のチェロ・ソナタです。1883年10月22日にドレスデンで、フリードリヒ・グリュッツマッハーのチェロと作曲者自身のピアノにより初演されました。",
+        "en": "A three-movement cello sonata composed in 1882 and dedicated to John Grieg. It was first performed in Dresden on 22 October 1883 by Friedrich Grützmacher with the composer at the piano.",
+        "de": "Eine dreisätzige Cellosonate, 1882 komponiert und John Grieg gewidmet. Die Uraufführung spielten Friedrich Grützmacher und der Komponist am Klavier am 22. Oktober 1883 in Dresden.",
+        "fr": "Sonate pour violoncelle en trois mouvements, composée en 1882 et dédiée à John Grieg. Elle a été créée à Dresde le 22 octobre 1883 par Friedrich Grützmacher, avec le compositeur au piano.",
+        "es": "Sonata para violonchelo en tres movimientos, compuesta en 1882 y dedicada a John Grieg. Se estrenó en Dresde el 22 de octubre de 1883, a cargo de Friedrich Grützmacher con el compositor al piano.",
+        "it": "Sonata per violoncello in tre movimenti, composta nel 1882 e dedicata a John Grieg. Fu eseguita per la prima volta a Dresda il 22 ottobre 1883 da Friedrich Grützmacher, con il compositore al pianoforte."
+      },
+      "titles": {
+        "de": "Cellosonate a-Moll",
+        "fr": "Sonate pour violoncelle en la mineur",
+        "es": "Sonata para violonchelo en la menor",
+        "it": "Sonata per violoncello in la minore"
+      }
+    },
+    "brahms-viola-sonata-1": {
+      "summary": {
+        "ja": "1894年に作曲された4楽章のソナタで、初版の表紙には「クラリネット（またはヴィオラ）」と書かれています。1895年1月11日にウィーンで、献呈先のリヒャルト・ミュールフェルトのクラリネットと作曲者自身のピアノにより初演されました。",
+        "en": "A four-movement sonata composed in 1894; the title page of the first edition names “clarinet (or viola)”. It was first performed in Vienna on 11 January 1895 by its dedicatee, the clarinettist Richard Mühlfeld, with the composer at the piano.",
+        "de": "Eine viersätzige Sonate, 1894 komponiert; das Titelblatt der Erstausgabe nennt „Klarinette (oder Bratsche)“. Die Uraufführung spielten der Widmungsträger Richard Mühlfeld (Klarinette) und der Komponist am Klavier am 11. Januar 1895 in Wien.",
+        "fr": "Sonate en quatre mouvements composée en 1894 ; la page de titre de la première édition indique « clarinette (ou alto) ». Elle a été créée à Vienne le 11 janvier 1895 par son dédicataire, le clarinettiste Richard Mühlfeld, avec le compositeur au piano.",
+        "es": "Sonata en cuatro movimientos compuesta en 1894; la portada de la primera edición indica «clarinete (o viola)». Se estrenó en Viena el 11 de enero de 1895, a cargo de su dedicatario, el clarinetista Richard Mühlfeld, con el compositor al piano.",
+        "it": "Sonata in quattro movimenti composta nel 1894; il frontespizio della prima edizione indica «clarinetto (o viola)». Fu eseguita per la prima volta a Vienna l’11 gennaio 1895 dal dedicatario, il clarinettista Richard Mühlfeld, con il compositore al pianoforte."
+      },
+      "titles": {
+        "de": "Bratschensonate Nr. 1 f-Moll",
+        "fr": "Sonate pour alto n° 1 en fa mineur",
+        "es": "Sonata para viola n.º 1 en fa menor",
+        "it": "Sonata per viola n. 1 in fa minore"
+      }
+    },
+    "brahms-cello-sonata-1": {
+      "original": "Sonate für Pianoforte und Violoncell Nr. 1 e-Moll op. 38",
+      "summary": {
+        "ja": "1862〜65年に作曲され、ヨーゼフ・ゲンスバッハーに献呈された3楽章のチェロ・ソナタです。第1・2楽章は1862年、終楽章は1865年に書かれ、1866年に出版されました。",
+        "en": "A three-movement cello sonata composed in 1862–65 and dedicated to Josef Gänsbacher. The first two movements date from 1862 and the finale from 1865; the sonata was published in 1866.",
+        "de": "Eine dreisätzige Cellosonate, 1862–65 komponiert und Josef Gänsbacher gewidmet. Die ersten beiden Sätze entstanden 1862, das Finale 1865; veröffentlicht wurde die Sonate 1866.",
+        "fr": "Sonate pour violoncelle en trois mouvements, composée en 1862–65 et dédiée à Josef Gänsbacher. Les deux premiers mouvements datent de 1862 et le finale de 1865 ; elle a été publiée en 1866.",
+        "es": "Sonata para violonchelo en tres movimientos, compuesta en 1862–65 y dedicada a Josef Gänsbacher. Los dos primeros movimientos son de 1862 y el final de 1865; se publicó en 1866.",
+        "it": "Sonata per violoncello in tre movimenti, composta nel 1862–65 e dedicata a Josef Gänsbacher. I primi due movimenti risalgono al 1862 e il finale al 1865; fu pubblicata nel 1866."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 1 e-Moll",
+        "fr": "Sonate pour violoncelle n° 1 en mi mineur",
+        "es": "Sonata para violonchelo n.º 1 en mi menor",
+        "it": "Sonata per violoncello n. 1 in mi minore"
+      }
+    },
+    "mozart-divertimento-k138": {
+      "aliases": [
+        "Salzburg Symphony No.3",
+        "ザルツブルク・シンフォニー第3番"
+      ],
+      "summary": {
+        "ja": "1772年に作曲された、弦楽のための3楽章のディヴェルティメントです。「ザルツブルク・シンフォニー第3番」とも呼ばれます。",
+        "en": "A three-movement divertimento for strings, composed in 1772. It is also known as “Salzburg Symphony No. 3”.",
+        "de": "Ein dreisätziges Divertimento für Streicher, 1772 komponiert. Es ist auch als „Salzburger Sinfonie Nr. 3“ bekannt.",
+        "fr": "Divertimento en trois mouvements pour cordes, composé en 1772. On l’appelle aussi « Symphonie de Salzbourg n° 3 ».",
+        "es": "Divertimento en tres movimientos para cuerda, compuesto en 1772. También se le conoce como «Sinfonía de Salzburgo n.º 3».",
+        "it": "Divertimento in tre movimenti per archi, composto nel 1772. È noto anche come «Sinfonia di Salisburgo n. 3»."
+      },
+      "titles": {
+        "de": "Divertimento F-Dur",
+        "fr": "Divertimento en fa majeur",
+        "es": "Divertimento en fa mayor",
+        "it": "Divertimento in fa maggiore"
+      }
     }
   }
 }
