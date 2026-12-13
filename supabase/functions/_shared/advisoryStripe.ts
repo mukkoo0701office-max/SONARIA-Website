@@ -2,7 +2,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md
 // - 鍵の扱い（本番の鍵は STRIPE_ALLOW_LIVE=true のときだけ）は _shared/checkout.ts の stripeState() に従う
 import { siteUrl, stripe, stripeErrorText, stripeState } from "./checkout.ts";
-import { subscriptionCheckoutParams, switchScheduleParams, type AdvisoryAction } from "./advisory.ts";
+import { checkoutTermsMessage, subscriptionCheckoutParams, switchScheduleParams, type AdvisoryAction } from "./advisory.ts";
 
 // deno-lint-ignore no-explicit-any
 type Sql = any;
@@ -30,6 +30,8 @@ export async function ensureProduct(sql: Sql, kind: "advisory" | "ad" | "support
 /** サブスクの決済画面を作る。作れなければ null（原因はログ） */
 export async function createSubscriptionCheckout(i: {
   kind: "advisory" | "ad";
+  service: "advisory" | "support" | "ad"; // 決済画面に出す契約の要点の種類（利用規約のページも決まる）
+  minUntil?: string | null; // 月払いの顧問の最初の契約期間の最後の日（YYYY-MM-DD）
   id: string;
   contractId: string;
   product: string;
@@ -42,10 +44,13 @@ export async function createSubscriptionCheckout(i: {
   ref: string; // 戻り先に付ける番号（表示だけ。判定には使わない）
 }): Promise<{ session: string; url: string } | null> {
   const back = (status: string) => `${siteUrl}/${i.locale}/${i.backPath}?status=${status}&r=${encodeURIComponent(i.ref)}`;
+  // 利用規約は日本語だけ（顧問と広告枠は同じ規約）
+  const termsUrl = `${siteUrl}/ja/legal/${i.service === "support" ? "support" : "advisory"}/`;
   const params = subscriptionCheckoutParams({
     kind: i.kind, id: i.id, contractId: i.contractId, product: i.product, amount: i.amount, months: i.months,
     customer: i.customer, email: i.email, locale: i.locale, successUrl: back("success"), cancelUrl: back("cancel"),
     nowSeconds: Math.floor(Date.now() / 1000),
+    termsMessage: checkoutTermsMessage({ service: i.service, amount: i.amount, months: i.months, minUntil: i.minUntil ?? null, termsUrl }),
   });
   const r = await stripe("checkout/sessions", params, `sub-checkout-${i.id}`).catch(() => null);
   const session = r && typeof r.data.id === "string" ? r.data.id : null;
