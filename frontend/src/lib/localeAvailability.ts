@@ -42,5 +42,7 @@ export function partialLocalePaths(): PartialLocalePaths {
   // 顧問の販売ページ（/business/web/advisory/）は 2026-12-13 に作った（日本語・英語。上の businessPaths で登録済み）
   // Web・AI 顧問の利用規約は日本語だけ（申込が日本語だけのため。claude-hub Issue #177）
   add(advisoryTermsPagePath, ["ja"]);
+  // 法務のページの一覧（/legal/）は無いので、規約が無い言語ではさらに上（トップ）へ移動させる
+  add("/legal/", []);
   return out;
 }
