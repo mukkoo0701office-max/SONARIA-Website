@@ -58,7 +58,7 @@ SONARIAの無料講師ディレクトリ。検索結果カード → SONARIA内�
   - 自己申告だけでは掲載しない。AI で公開ページの記載を確かめられた講師か、管理人が確認書類で確かめた講師だけを掲載する
   - A 掲載の開始: サイト全体の切り替え（最初は「始めていない」）。始めていない間は講師を1人も出さず、一覧は「講師の掲載は準備中です」。掲載の対象になった講師は「掲載待ち」として数え、管理画面に「掲載待ち N 人／20 人」を出す。始めるときは掲載待ちの講師にメールで知らせる。完了画面には「掲載は、登録された先生が一定の人数そろった時点でまとめて始めます。始まるときにメールでお知らせします」（人数は書かない）
   - B 講師検索の共通の部品（トップの簡易検索と講師検索で同じもの。都道府県 → 市区町村の予測入力。該当する講師を隠さず、同じ市区町村 → 同じ都道府県 → 近い順 → その他の順に並べ、「該当なし」を出さない。位置は公的なデータから作り、出典と利用条件を docs に書く。登録フォームの地域も同じ部品）: 実装済み（Issue #232 段階2。部品は `frontend/src/components/places/AreaPicker.tsx`、並べ方は `frontend/src/lib/places/areas.ts`、データの出典と作り方は [docs/teachers/PLACES_DATA.md](./teachers/PLACES_DATA.md)。「近い」は直線 40 km 以内）
-  - C 登録フォームの並び（必須を先に。出張レッスンの「する／しない」を先に聞き、「する」のときだけ範囲。大学名 → 専攻。在学・卒業は2択のタップ。卒業年は聞かない。連絡先は氏名・メール・電話だけで、どれも非公開・AI に送らない。/teachers/edit/ も同じ並び）: 実装済み（Issue #232 段階3。部品は `frontend/src/components/teachers/TeacherPublicFields.tsx`。必須の項目（表示名・ふりがな・楽器・大学名 → 在学・卒業・地域・出張する／しない・教室・オンライン・対象・自己紹介）。専攻（任意）は大学名のすぐ後ろ、出張の範囲（任意）は「する」のときだけ出張の後ろに置くのあとに「任意の項目」（写真・最寄り駅・年代・性別・リンク）。卒業年の列はデータベースに残し、聞かない）
+  - C 登録フォームの並び（必須を先に。出張レッスンの「する／しない」を先に聞き、「する」のときだけ範囲。大学名 → 専攻。在学・卒業は2択のタップ。卒業年は聞かない。連絡先は氏名・メール・電話だけで、どれも非公開・AI に送らない。/teachers/edit/ も同じ並び）: 実装済み（Issue #232 段階3。部品は `frontend/src/components/teachers/TeacherPublicFields.tsx`。必須の項目（表示名・ふりがな・楽器・大学名 → 在学・卒業・地域・出張する／しない・教室・オンライン・対象・自己紹介）。専攻（任意）は大学名のすぐ後ろ、出張の範囲（任意）は「する」のときだけ出張の後ろに置く。そのあとに「任意の項目」（写真・最寄り駅・年代・性別・リンク）。卒業年の列はデータベースに残し、聞かない）
 
 ## 8. Data entities (draft)
 `Teacher`: stable ID, publication state, display names, kana/romaji, optional pronouns/gender disclosure, education claims + verification status, short bios JA/EN, portrait asset consent, languages, created/updated timestamps.
