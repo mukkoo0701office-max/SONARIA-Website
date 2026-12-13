@@ -10119,6 +10119,258 @@
       "source": "workText:mozart-divertimento-k138",
       "sourceHash": "2134143c33273d8a",
       "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "de",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "f993192e10ca98c5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "fr",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "f993192e10ca98c5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "es",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "f993192e10ca98c5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-cello-sonatas-grutzmacher",
+      "locale": "it",
+      "source": "workText:haydn-cello-sonatas-grutzmacher",
+      "sourceHash": "f993192e10ca98c5",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "de",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "fr",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "es",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-violin-sonatas-david",
+      "locale": "it",
+      "source": "workText:haydn-violin-sonatas-david",
+      "sourceHash": "66f45beea7dfcd3a",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "de",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "fr",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "es",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:haydn-seven-last-words-op51",
+      "locale": "it",
+      "source": "workText:haydn-seven-last-words-op51",
+      "sourceHash": "0028629513a74605",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "de",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "fr",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "es",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-brandenburg-concerto-3",
+      "locale": "it",
+      "source": "workText:bach-brandenburg-concerto-3",
+      "sourceHash": "7e17915d7595982d",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "de",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "fr",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "es",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-serenade-for-strings",
+      "locale": "it",
+      "source": "workText:suk-serenade-for-strings",
+      "sourceHash": "8f6eeda38e198941",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "de",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "fr",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "es",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-little-suite",
+      "locale": "it",
+      "source": "workText:nielsen-little-suite",
+      "sourceHash": "19172e7ec36c545b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "de",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "fr",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "es",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-two-elegiac-melodies",
+      "locale": "it",
+      "source": "workText:grieg-two-elegiac-melodies",
+      "sourceHash": "8029d93fbe0a500b",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "de",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "es",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-elegy-for-strings",
+      "locale": "it",
+      "source": "workText:tchaikovsky-elegy-for-strings",
+      "sourceHash": "a3710710629141c8",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "de",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "fr",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "es",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:arensky-variations-op35a",
+      "locale": "it",
+      "source": "workText:arensky-variations-op35a",
+      "sourceHash": "63f979df25a0ce61",
+      "status": "published"
     }
   ]
 }
