@@ -9307,6 +9307,286 @@
       "source": "workText:schubert-string-quintet",
       "sourceHash": "7cd59191de6b8709",
       "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-8",
+      "locale": "de",
+      "source": "workText:beethoven-piano-sonata-8",
+      "sourceHash": "84dc773420917058",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-8",
+      "locale": "fr",
+      "source": "workText:beethoven-piano-sonata-8",
+      "sourceHash": "84dc773420917058",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-8",
+      "locale": "es",
+      "source": "workText:beethoven-piano-sonata-8",
+      "sourceHash": "84dc773420917058",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-8",
+      "locale": "it",
+      "source": "workText:beethoven-piano-sonata-8",
+      "sourceHash": "84dc773420917058",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k545",
+      "locale": "de",
+      "source": "workText:mozart-piano-sonata-k545",
+      "sourceHash": "5691b8cbe685a749",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k545",
+      "locale": "fr",
+      "source": "workText:mozart-piano-sonata-k545",
+      "sourceHash": "5691b8cbe685a749",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k545",
+      "locale": "es",
+      "source": "workText:mozart-piano-sonata-k545",
+      "sourceHash": "5691b8cbe685a749",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k545",
+      "locale": "it",
+      "source": "workText:mozart-piano-sonata-k545",
+      "sourceHash": "5691b8cbe685a749",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-2",
+      "locale": "de",
+      "source": "workText:brahms-cello-sonata-2",
+      "sourceHash": "123f8f550370d7c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-2",
+      "locale": "fr",
+      "source": "workText:brahms-cello-sonata-2",
+      "sourceHash": "123f8f550370d7c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-2",
+      "locale": "es",
+      "source": "workText:brahms-cello-sonata-2",
+      "sourceHash": "123f8f550370d7c3",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-cello-sonata-2",
+      "locale": "it",
+      "source": "workText:brahms-cello-sonata-2",
+      "sourceHash": "123f8f550370d7c3",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-preludes-op28",
+      "locale": "de",
+      "source": "workText:chopin-preludes-op28",
+      "sourceHash": "78bbcd454d11453c",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-preludes-op28",
+      "locale": "fr",
+      "source": "workText:chopin-preludes-op28",
+      "sourceHash": "78bbcd454d11453c",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-preludes-op28",
+      "locale": "es",
+      "source": "workText:chopin-preludes-op28",
+      "sourceHash": "78bbcd454d11453c",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-preludes-op28",
+      "locale": "it",
+      "source": "workText:chopin-preludes-op28",
+      "sourceHash": "78bbcd454d11453c",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-kinderszenen-op15",
+      "locale": "de",
+      "source": "workText:schumann-kinderszenen-op15",
+      "sourceHash": "45b50bd741c39eb7",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-kinderszenen-op15",
+      "locale": "fr",
+      "source": "workText:schumann-kinderszenen-op15",
+      "sourceHash": "45b50bd741c39eb7",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-kinderszenen-op15",
+      "locale": "es",
+      "source": "workText:schumann-kinderszenen-op15",
+      "sourceHash": "45b50bd741c39eb7",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-kinderszenen-op15",
+      "locale": "it",
+      "source": "workText:schumann-kinderszenen-op15",
+      "sourceHash": "45b50bd741c39eb7",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op90",
+      "locale": "de",
+      "source": "workText:schubert-impromptus-op90",
+      "sourceHash": "576457323969ee2b",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op90",
+      "locale": "fr",
+      "source": "workText:schubert-impromptus-op90",
+      "sourceHash": "576457323969ee2b",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op90",
+      "locale": "es",
+      "source": "workText:schubert-impromptus-op90",
+      "sourceHash": "576457323969ee2b",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op90",
+      "locale": "it",
+      "source": "workText:schubert-impromptus-op90",
+      "sourceHash": "576457323969ee2b",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op142",
+      "locale": "de",
+      "source": "workText:schubert-impromptus-op142",
+      "sourceHash": "4ca6940ca897f7d2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op142",
+      "locale": "fr",
+      "source": "workText:schubert-impromptus-op142",
+      "sourceHash": "4ca6940ca897f7d2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op142",
+      "locale": "es",
+      "source": "workText:schubert-impromptus-op142",
+      "sourceHash": "4ca6940ca897f7d2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-impromptus-op142",
+      "locale": "it",
+      "source": "workText:schubert-impromptus-op142",
+      "sourceHash": "4ca6940ca897f7d2",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k331",
+      "locale": "de",
+      "source": "workText:mozart-piano-sonata-k331",
+      "sourceHash": "0fbd09a55ac30c7e",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k331",
+      "locale": "fr",
+      "source": "workText:mozart-piano-sonata-k331",
+      "sourceHash": "0fbd09a55ac30c7e",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k331",
+      "locale": "es",
+      "source": "workText:mozart-piano-sonata-k331",
+      "sourceHash": "0fbd09a55ac30c7e",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k331",
+      "locale": "it",
+      "source": "workText:mozart-piano-sonata-k331",
+      "sourceHash": "0fbd09a55ac30c7e",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-23",
+      "locale": "de",
+      "source": "workText:beethoven-piano-sonata-23",
+      "sourceHash": "901a8c07c87a2754",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-23",
+      "locale": "fr",
+      "source": "workText:beethoven-piano-sonata-23",
+      "sourceHash": "901a8c07c87a2754",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-23",
+      "locale": "es",
+      "source": "workText:beethoven-piano-sonata-23",
+      "sourceHash": "901a8c07c87a2754",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-23",
+      "locale": "it",
+      "source": "workText:beethoven-piano-sonata-23",
+      "sourceHash": "901a8c07c87a2754",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-14",
+      "locale": "de",
+      "source": "workText:beethoven-piano-sonata-14",
+      "sourceHash": "dbcb665fa5a2b7d7",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-14",
+      "locale": "fr",
+      "source": "workText:beethoven-piano-sonata-14",
+      "sourceHash": "dbcb665fa5a2b7d7",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-14",
+      "locale": "es",
+      "source": "workText:beethoven-piano-sonata-14",
+      "sourceHash": "dbcb665fa5a2b7d7",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-piano-sonata-14",
+      "locale": "it",
+      "source": "workText:beethoven-piano-sonata-14",
+      "sourceHash": "dbcb665fa5a2b7d7",
+      "status": "published"
     }
   ]
 }
