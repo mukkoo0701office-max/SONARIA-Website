@@ -9,6 +9,9 @@ import type { ContentCopy } from "@/data/dictionaries/types";
 /** 利用規約のページ（言語の接頭辞なし）。data/advisory.ts の advisoryTermsPath は、このページの日本語の URL */
 export const advisoryTermsPagePath = "/legal/advisory/";
 
+/** 見出しの区切り（320px で「利／用規約」と切れないように。つなげると advisoryTermsCopy.title と同じ） */
+export const advisoryTermsTitleParts = ["Web・AI 顧問の", "利用規約"] as const;
+
 export const advisoryTermsCopy: ContentCopy = {
   title: "Web・AI 顧問の利用規約",
   lead: "STRAURA の Web・AI 顧問（以下「顧問」）と、顧問をご契約の方が付けられる楽譜ページの広告枠（以下「広告枠」）をお申し込みいただく方との約束ごとです。お申し込みの前にお読みください。",
@@ -54,7 +57,7 @@ export const advisoryTermsCopy: ContentCopy = {
     {
       heading: "5. 最低期間と解約",
       items: [
-        "月払いには最低期間があります。最低期間の月数は申込ページに表示します。最低期間の途中で解約の手続きをした場合は、最低期間の終わりに解約になります。",
+        "月払いに最低期間を設ける場合は、その月数を申込ページに表示します。最低期間の途中で解約の手続きをした場合は、最低期間の終わりに解約になります。",
         "解約は、お支払いの管理画面（Stripe）からいつでも手続きできます。解約は今の期間の終わりになり、それまでは顧問をご利用いただけます。",
         "お客様がこの規約に反した場合、または料金のお支払いがない場合は、STRAURA から解約することがあります。",
       ],

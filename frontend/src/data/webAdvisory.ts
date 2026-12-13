@@ -17,6 +17,7 @@ type Faq = { q: string; a: string };
 
 export type AdvisoryLpCopy = {
   meta: { title: string; description: string };
+  /** titleParts: 見出しの区切り。英語は区切りのあいだに空白を入れて表示する（span の端の空白は消えるため、文字列に空白を含めない） */
   hero: { eyebrow: string; titleParts: readonly string[]; lead: string; forWhom: string; toPricing: string };
   benefits: { heading: string; items: readonly Item[] };
   start: { heading: string; lead: string; items: readonly Item[] };
@@ -134,7 +135,7 @@ const ja: AdvisoryLpCopy = {
       { q: "どの AI を使えばよいですか。", a: "Claude をおすすめしていますが、ほかの AI でもかまいません。AI の利用料はお客様のご負担です。無料のプランで足りるかは、ホームページの作りと更新の量によって変わるので、最初の1か月で一緒に確かめます。" },
       { q: "更新を代わりにやってもらえますか。", a: "毎回の更新の代行はしていません。お客様がご自身で直せるよう、直し方をお伝えし、AI で直したところを公開の前に確認します（月4回まで）。" },
       { q: "ほかの会社で作ったホームページでも申し込めますか。", a: "申し込めます。ホームページの作りによって、AI で直せる範囲が変わります。お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りいただければ、対応できるかをお答えします。" },
-      { q: "途中でやめられますか。", a: "期間ごとに自動で更新し、お支払いの管理画面（Stripe）からいつでも解約の手続きができます。解約は今の期間の終わりになります。月払いには最低期間があります（料金の欄をご覧ください）。途中で解約した場合の返金の扱いは準備中です。" },
+      { q: "途中でやめられますか。", a: "期間ごとに自動で更新し、お支払いの管理画面（Stripe）からいつでも解約の手続きができます。解約は今の期間の終わりになります。月払いに最低期間を設ける場合は、料金の欄に表示します。途中で解約した場合の返金の扱いは準備中です。" },
       { q: "楽譜ページに広告を出せますか。", a: "顧問の料金には広告は含まれません。顧問をご契約の方は、別料金のオプションで STRAURA の楽譜ページに広告を出せます。" },
       { q: "ホームページを新しく作るところから頼めますか。", a: "新しく作る場合は、ホームページ制作のパッケージ、または企業・事業者向けの個別のお見積もりをご覧ください。" },
     ],
@@ -150,7 +151,7 @@ const en: AdvisoryLpCopy = {
   },
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
-    titleParts: ["Update your own website, ", "without waiting ", "for a web company."],
+    titleParts: ["Update your own website,", "without waiting", "for a web company."],
     lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
     toPricing: "See prices and payment options",
@@ -222,7 +223,7 @@ const en: AdvisoryLpCopy = {
       { q: "Which AI should I use?", a: "We recommend Claude, but other AI tools are fine too. The AI fees are paid by you. Whether a free plan is enough depends on your website and how often you update it; we check this together in the first month." },
       { q: "Can you make the updates for me?", a: "We do not make each update for you. We teach you how to make changes yourself and check your AI-made changes before publishing (up to 4 times a month)." },
       { q: "Can I apply with a website built by another company?", a: "Yes. What your AI can change depends on how the website is built. Before applying, send us your website address through the contact page and we will tell you whether we can help." },
-      { q: "Can I stop partway?", a: "The contract renews automatically each period, and you can cancel at any time from the payment management page (Stripe). The cancellation takes effect at the end of the current period. Monthly payment has a minimum term (see the prices section). Refunds for cancellations during a period are still being decided." },
+      { q: "Can I stop partway?", a: "The contract renews automatically each period, and you can cancel at any time from the payment management page (Stripe). The cancellation takes effect at the end of the current period. If monthly payment has a minimum term, it is shown in the prices section. Refunds for cancellations during a period are still being decided." },
       { q: "Can I place an ad on the score pages?", a: "The advisory price does not include ads. Advisory clients can place ads on STRAURA's score pages as a separately priced option." },
       { q: "Can you build a new website from scratch?", a: "For a new website, see the website production package or the individually quoted plans for companies and businesses." },
     ],
@@ -341,7 +342,7 @@ const adsEn: AdsLpCopy = {
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
-    titleParts: ["Ads for instrument shops and workshops ", "on the score pages"],
+    titleParts: ["Ads for instrument shops and workshops", "on the score pages"],
     lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
   },
   score: {

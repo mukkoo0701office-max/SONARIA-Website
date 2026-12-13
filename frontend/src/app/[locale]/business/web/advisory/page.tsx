@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import Container from "@/components/layout/Container";
 import { SectionHeading } from "@/components/business/BusinessPage";
 import AdvisoryOffer from "@/components/advisory/AdvisoryOffer";
@@ -44,10 +45,12 @@ export default async function Page({ params }: Props) {
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         {/* 語の切れ目（titleParts）でだけ改行する。320px で単語の途中で切れないように */}
         <h1 id="wa-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">
-          {t.hero.titleParts.map((part) => (
-            <span key={part} className="inline-block">
-              {part}
-            </span>
+          {t.hero.titleParts.map((part, i) => (
+            <Fragment key={part}>
+              {/* 英語は区切りのあいだに空白を入れる（日本語は詰めて並べる） */}
+              {i > 0 && locale !== "ja" && " "}
+              <span className="inline-block">{part}</span>
+            </Fragment>
           ))}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>

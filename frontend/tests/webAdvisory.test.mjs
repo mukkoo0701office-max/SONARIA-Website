@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { advisoryLpCopy, advisoryLpPath, advisoryOfferCopy, adsLpCopy, adsLpPath } from "../src/data/webAdvisory.ts";
-import { advisoryTermsCopy, advisoryTermsPagePath } from "../src/data/advisoryTerms.ts";
+import { advisoryTermsCopy, advisoryTermsPagePath, advisoryTermsTitleParts } from "../src/data/advisoryTerms.ts";
 import { advisoryApplyPath, advisoryTermsPath } from "../src/data/advisory.ts";
 import { businessPaths } from "../src/data/business.ts";
 
@@ -89,4 +89,12 @@ test("表記: お客様にそろえ、法人格・根拠のない言い過ぎを
   assert.ok(!/株式会社|合同会社|Inc\.|Ltd\.|LLC/.test(JSON.stringify([advisoryLpCopy("ja"), advisoryLpCopy("en"), adsLpCopy("ja"), adsLpCopy("en"), advisoryTermsCopy])));
   // 「日本一」「必ず上達」は掲載基準の禁止例として規約にだけ出る
   assert.ok(!/業界最安|誰でも簡単|日本一|必ず|お客様の声|導入実績/.test(JSON.stringify([advisoryLpCopy("ja"), adsLpCopy("ja")])));
+});
+
+test("見出しの区切り: つなげると題名と同じ・英語の区切りに空白を含めない・最低期間を言い切らない", () => {
+  assert.equal(advisoryTermsTitleParts.join(""), advisoryTermsCopy.title);
+  for (const parts of [advisoryLpCopy("en").hero.titleParts, adsLpCopy("en").hero.titleParts]) {
+    for (const p of parts) assert.equal(p, p.trim(), `区切りの端に空白がある: 「${p}」`);
+  }
+  assert.ok(!/最低期間があります/.test(lpJa + terms), "最低期間を決まったこととして書いている");
 });

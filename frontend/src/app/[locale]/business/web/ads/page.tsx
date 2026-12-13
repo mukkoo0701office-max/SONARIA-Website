@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import Container from "@/components/layout/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/business/BusinessPage";
@@ -40,10 +41,12 @@ export default async function Page({ params }: Props) {
       <section aria-labelledby="ad-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         <h1 id="ad-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[36px]">
-          {t.hero.titleParts.map((part) => (
-            <span key={part} className="inline-block">
-              {part}
-            </span>
+          {t.hero.titleParts.map((part, i) => (
+            <Fragment key={part}>
+              {/* 英語は区切りのあいだに空白を入れる（日本語は詰めて並べる） */}
+              {i > 0 && locale !== "ja" && " "}
+              <span className="inline-block">{part}</span>
+            </Fragment>
           ))}
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>

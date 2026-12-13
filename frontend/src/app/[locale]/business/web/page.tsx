@@ -70,7 +70,14 @@ export default async function Page({ params }: Props) {
                       className="tactile flex h-full flex-col rounded-card border border-line bg-card p-6 hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:p-8"
                     >
                       <span className="text-[13px] font-semibold text-muted">{c.label}</span>
-                      <span className="mt-1 text-[20px] font-bold leading-snug text-navy sm:text-[22px]">{c.title}</span>
+                      <span className="mt-1 text-[20px] font-bold leading-snug text-navy sm:text-[22px]">
+                        {/* 「、」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
+                        {c.title.split(/(?<=、)/).map((part) => (
+                          <span key={part} className="inline-block">
+                            {part}
+                          </span>
+                        ))}
+                      </span>
                       <span className="mt-3 text-[14px] leading-relaxed text-ink">{c.body}</span>
                       <span className="mt-auto pt-5 text-[14px] font-semibold text-navy underline">{c.link}</span>
                     </Link>
