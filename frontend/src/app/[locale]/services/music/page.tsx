@@ -54,7 +54,6 @@ export default async function MusicServicesPage({ params }: Props) {
                   width={it.image.width}
                   height={it.image.height}
                   alt=""
-                  loading="lazy"
                   decoding="async"
                   style={it.image.focus ? { objectPosition: it.image.focus } : undefined}
                   className="aspect-[3/2] w-full object-cover"
