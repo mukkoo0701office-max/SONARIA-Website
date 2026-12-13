@@ -1042,6 +1042,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
       });
       check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
+      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない
+      const eyebrow = await page.evaluate(() => {
+        const p = document.querySelector("main section[aria-labelledby='ws-title'] > p");
+        return [...(p?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) }));
+      });
+      check(`${width}: web/personal eyebrow is split into words`, eyebrow.length >= 2, String(eyebrow.length));
+      for (const e of eyebrow) check(`${width}: web/personal eyebrow word "${e.text}" stays on one line`, Math.round(e.h / e.lh) === 1, `${e.h}/${e.lh}`);
       for (const p of parts) check(`${width}: web/personal hero part "${p.text}" stays on one line`, p.lines === 1, String(p.lines));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       check(`${width}: web/personal has no horizontal overflow`, overflow <= 0, String(overflow));
