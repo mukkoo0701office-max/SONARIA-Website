@@ -103,10 +103,10 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
 
   const openGroup = navGroups.find((g) => g.key === open);
   // 2026-12-13（claude-hub #261）: 見出しの文字はそのまとまりのページへのリンク、▼ は一覧を開閉するボタン。1つのボタンに2つの役目を持たせない
-  const cellBase = "relative flex min-h-[54px] border-b-[3px] sm:items-stretch";
+  const cellBase = "relative flex min-h-[54px] border-b-[3px] sm:items-stretch sm:justify-center";
   const cellClass = (selected: boolean) => `${cellBase} ${selected ? "border-gold" : "border-transparent"}`;
   const linkClass = (selected: boolean) =>
-    `flex w-full flex-col items-center justify-center gap-1 px-0.5 pb-1 pt-1.5 text-[11px] leading-tight sm:flex-row sm:gap-2 sm:text-[13px] lg:text-[14px] ${selected ? "text-white" : "text-white/85 hover:text-white"}`;
+    `flex w-full flex-col items-center justify-center gap-1 px-0.5 pb-1 pt-1.5 sm:w-auto text-[11px] leading-tight sm:flex-row sm:gap-2 sm:text-[13px] lg:text-[14px] ${selected ? "text-white" : "text-white/85 hover:text-white"}`;
 
   return (
     <>
