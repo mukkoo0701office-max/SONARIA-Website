@@ -27,6 +27,7 @@ import { toolPaths } from "@/data/tools";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { licenseUrl } from "@/data/scores/license";
 
 // 作品詳細ページ。catalog.json の公開済み作品（承認済みの版があるもの）から自動で静的生成する。
 // 英語の解説が無い作品は英語ページを作らない。確認できない項目は表示しない（推測で埋めない）。
@@ -282,7 +283,17 @@ export default async function WorkPage({ params }: Props) {
                 )}
                 {e.source.note && <> – {e.source.note}</>}
               </Meta>
-              {e.rights.license && <Meta term={tw.license}>{e.rights.license}</Meta>}
+              {e.rights.license && (
+                <Meta term={tw.license}>
+                  {licenseUrl(e.rights.license) ? (
+                    <a href={licenseUrl(e.rights.license) ?? undefined} target="_blank" rel="license noopener" className="underline">
+                      {e.rights.license}
+                    </a>
+                  ) : (
+                    e.rights.license
+                  )}
+                </Meta>
+              )}
               {e.rights.status === "approved" && <Meta term={tw.rightsBasis}>{e.rights.basis}</Meta>}
             </dl>
             <ul className="mt-3 grid gap-2.5">
