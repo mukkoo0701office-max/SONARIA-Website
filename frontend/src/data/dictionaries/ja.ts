@@ -44,7 +44,8 @@ export const ja: Dictionary = {
     menuClose: "メニューを閉じる",
     homeLinkLabel: "STRAURA ホーム",
     search: "楽譜をさがす",
-    about: "STRAURAとは",
+    // 2026-12-14 スマホの上部メニューで「STRAURA」と「とは」の間で折れるよう半角スペースを入れた
+    about: "STRAURA とは",
     contact: "お問い合わせ",
     groupMenu: (label) => `${label}のメニューを開く`,
     subnavLabel: (label) => `${label}のページ`,
