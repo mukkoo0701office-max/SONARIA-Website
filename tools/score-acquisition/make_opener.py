@@ -128,9 +128,7 @@ if startIndex = 1 then
 	tell current application to activate
 	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
 	if b is "やめる" then
-		try
-			do shell script "/bin/rm -f " & quoted form of lockFile
-		end try
+		my clearLock(lockFile)
 		return
 	end if
 end if
@@ -146,6 +144,7 @@ try
 on error errMsg
 	tell current application to activate
 	display dialog "止まりました：画面の大きさを調べられませんでした。" & return & errMsg buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end try
 set areaLeft to vx as integer
@@ -175,6 +174,7 @@ repeat while startIndex ≤ n
 			my closeWindows(opened)
 			tell current application to activate
 			display dialog "止まりました：「" & item i of theNames & "」（" & i & " / " & n & "）を開くところでエラーが出ました。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「続きから」で ここから開けます。" & return & "「System Events」や「アクセシビリティ」の許可を聞かれたら、システム設定 → プライバシーとセキュリティ → アクセシビリティ で「スクリプトエディタ」をオンにしてください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+			my clearLock(lockFile)
 			return
 		end try
 		set k to k + 1
@@ -192,6 +192,7 @@ repeat while startIndex ≤ n
 	if btn is "ここでやめる" then
 		tell current application to activate
 		display dialog "ここでやめました。このスクリプトをもう一度実行すると、「続きから」で " & (endIndex + 1) & " 番目から開けます。" buttons {{"OK"}} default button "OK" with title scriptTitle
+		my clearLock(lockFile)
 		return
 	end if
 	set startIndex to endIndex + 1
@@ -206,7 +207,7 @@ repeat with num in theNumbers
 end repeat
 -- iCloud にだけあって中身がまだ落ちていない（雲のマークの）PDF は、読み込みを頼んで最大 2 分待つ
 try
-	do shell script "cd " & quoted form of dl & " && for f in" & cloudPats & "; do [ -e \"$f\" ] || continue; g=\"${{f#.}}\"; brctl download \"${{g%.icloud}}\" >/dev/null 2>&1; done; i=0; while ls" & cloudPats & " >/dev/null 2>&1 && [ $i -lt 120 ]; do sleep 1; i=$((i+1)); done; true"
+	do shell script "cd " & quoted form of dl & " && for f in" & cloudPats & "; do [ -e \"$f\" ] || continue; g=\"${{f#.}}\"; brctl download \"${{g%.icloud}}\" >/dev/null 2>&1; done; i=0; while ls" & cloudPats & " 2>/dev/null | grep -q . && [ $i -lt 120 ]; do sleep 1; i=$((i+1)); done; true"
 end try
 set got to 0
 try
@@ -215,6 +216,7 @@ end try
 if got = 0 then
 	tell current application to activate
 	display dialog "止まりました：ダウンロードフォルダに今回の楽譜が見つかりません。" & return & "ダウンロードしてから、このスクリプトをもう一度実行してください（「zip を作る」から始められます）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 set missingNames to {{}}
@@ -226,7 +228,10 @@ set AppleScript's text item delimiters to return
 if (count of missingNames) > 0 then
 	tell current application to activate
 	set btn to button returned of (display dialog "" & (count of missingNames) & " ファイル足りません:" & return & (missingNames as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分は、もう一度実行して「最初から開く」で開き直し、ダウンロードしてから、もう一度実行して「zip を作る」を選んでください。すでに送った分が重なっても、受け入れで番号ごとに1つにまとめます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
-	if btn is "送らずに終わる" then return
+	if btn is "送らずに終わる" then
+		my clearLock(lockFile)
+		return
+	end if
 end if
 try
 	set stamp to do shell script "date +%Y%m%d-%H%M%S"
@@ -237,17 +242,20 @@ try
 on error errMsg
 	tell current application to activate
 	display dialog "止まりました：zip を作るところでエラーが出ました。ダウンロードした PDF はそのまま残しています。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「zip を作る」から始められます。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end try
 if inZip < got then
 	tell current application to activate
 	display dialog "止まりました：zip に入ったのが " & inZip & " / " & got & " ファイルでした。ダウンロードした PDF はそのまま残しています。もう一度実行してください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 
 if (count of missingNames) > 0 then
 	tell current application to activate
 	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 
@@ -266,8 +274,8 @@ end try
 try
 	do shell script "touch " & quoted form of (doneDir & baseName & ".done")
 	my saveProgress(progressFile, 0)
-	do shell script "/bin/rm -f " & quoted form of lockFile
 end try
+my clearLock(lockFile)
 set moved to false
 if isMine then
 	try
@@ -281,6 +289,13 @@ set msg to "全 " & n & " ファイルを ポスト/4_楽譜_送る/ に送り�
 if moved then set msg to msg & return & "このスクリプトは「.済み」へ移しました。"
 tell current application to activate
 display dialog msg & warn buttons {{"OK"}} default button "OK" with title scriptTitle
+
+-- 止まって終わるとき・終わったときに、前の回の印を消す（印が残るのは、確認の窓で止まっている間だけにする）
+on clearLock(p)
+	try
+		do shell script "/bin/rm -f " & quoted form of p
+	end try
+end clearLock
 
 -- ポストのフォルダを探す。デスクトップ → iCloud Drive の直下の順。無ければ日本語で場所を聞く
 on findPost()
