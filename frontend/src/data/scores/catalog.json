@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T12:00:10+00:00",
+ "generatedAt": "2026-12-13T03:34:06+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -44738,7 +44738,7 @@
    "genre": "suite",
    "era": "classical",
    "publishedAt": "2026-12-10",
-   "updatedAt": "2026-12-10",
+   "updatedAt": "2026-12-13",
    "key": {
     "ja": "ヘ長調",
     "en": "F major"
@@ -44768,7 +44768,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Alan Ernest Bonds",
        "IMSLP の著作権表示: Creative Commons Zero 1.0",
-       "楽譜の浄書は IMSLP の表示で CC0（Alan Ernest Bonds）。各パート譜の 1〜3 ページは表紙と解説文で、解説は Andrew Filmer の文と「© 2015 William E. Runyan」と書かれた文。解説文の権利が CC0 に含まれるかは未確認（解説ページを外すかは運営者が判断する）",
+       "楽譜の浄書は IMSLP の表示で CC0（Alan Ernest Bonds）。IMSLP のファイルの 1〜3 ページは表紙と解説文（Andrew Filmer の文と「© 2015 William E. Runyan」と書かれた文）。解説文の権利が CC0 に含まれるか確かめられないため、2026-12-13 に 1〜3 ページを外し、楽譜の 4 ページだけを登録した（qpdf でページを抜き出しただけで、楽譜の中身は変えていない）",
        "IMSLP ファイル番号: #1017964, #1017965, #1017966, #1017967",
        "管理人が IMSLP からブラウザで取得（2026-12-10）"
       ]
@@ -44785,10 +44785,10 @@
         "width": 600,
         "height": 858
        },
-       "sha256": "b5510b81fa98a6d164176796048de02c72060c406c29bdd95a739e8eb47bba1e",
-       "originalSha256": "0c7720f5ab640e710657c81d83eb2de708d0f36993cdbd00ce08a70a3092ec7e",
-       "pages": 7,
-       "bytes": 503148
+       "sha256": "1fc07c04e8d7e57b0ff27e7aba2a9b1d4c12fa6f75e8480b9c55f18b3e27db53",
+       "originalSha256": "ce2da4ccd49cac648962963e01900a29b64952ae35ca26d23236d4c56697ce78",
+       "pages": 4,
+       "bytes": 322310
       },
       {
        "id": "violin2",
@@ -44801,10 +44801,10 @@
         "width": 600,
         "height": 858
        },
-       "sha256": "c7ce04ed44de4e6d552f22b684f382eae18b606b5d18907793472900ae19173a",
-       "originalSha256": "ec01a71f51968fb1ce4bee5799101677d464762d74162d1b3a80f52aca10b95e",
-       "pages": 7,
-       "bytes": 471819
+       "sha256": "8005b916bdf6e9fa04a246eb105310d2d0be24bb4e0391ae5b23e087d7d56991",
+       "originalSha256": "0274436427d93727c74128cee4e95924a075b14c7694d237461120e4d5cc8382",
+       "pages": 4,
+       "bytes": 291278
       },
       {
        "id": "viola",
@@ -44817,10 +44817,10 @@
         "width": 600,
         "height": 858
        },
-       "sha256": "e7ef596d10ea65ede4b9430d2d15235f4f6bb0e0f29c318b9463e38bba4ccc26",
-       "originalSha256": "9474ca7e63299a2c7990259d671ac4732173d0fbae484e4af0825674247e9e93",
-       "pages": 7,
-       "bytes": 400963
+       "sha256": "76b52f66cea416ee2347e33ab7b80b4f953597733ad933a308c76b27950118da",
+       "originalSha256": "9b4e63e3caa41f28f311ba706c49be73e3753beebe907a51c44723722e8c50cf",
+       "pages": 4,
+       "bytes": 220126
       },
       {
        "id": "cello",
@@ -44833,10 +44833,10 @@
         "width": 600,
         "height": 858
        },
-       "sha256": "66fc8e2eb84da6f6b4d917b7d0662f209e741a25500dc81d0d6a214fb9aa8b77",
-       "originalSha256": "5bb76fc725f885cd10de332a01d2d58a90749c929b20016101a281f1ab5c3b0f",
-       "pages": 7,
-       "bytes": 336196,
+       "sha256": "d87b76bd95eb60bd342c5cc34592f61b7582b4ed030ec1621ed3af4af5ee547f",
+       "originalSha256": "07547c354784d42e6268ab22c59e79d096f30ef5dbbda9a2a455c94219f4e181",
+       "pages": 4,
+       "bytes": 154594,
        "label": {
         "ja": "チェロ・コントラバス",
         "en": "Cello & Bass"
