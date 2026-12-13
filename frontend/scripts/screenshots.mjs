@@ -758,7 +758,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     }
   }
   // ホームページ制作（2026-12-10 の整理）: 入口・個人向け・企業・事業者向け・資料（日本語だけ）。旧ページは転送だけ
-  for (const [lang, sub] of [["ja", "web/"], ["en", "web/"], ["ja", "web/personal/"], ["en", "web/personal/"], ["ja", "web/company/"], ["en", "web/company/"], ["ja", "web/company/guide/"]]) {
+  // 2026-12-13（claude-hub Issue #177）: Web・AI 顧問の販売ページ・広告の案内を足した
+  for (const [lang, sub] of [["ja", "web/"], ["en", "web/"], ["ja", "web/personal/"], ["en", "web/personal/"], ["ja", "web/company/"], ["en", "web/company/"], ["ja", "web/company/guide/"], ["ja", "web/advisory/"], ["en", "web/advisory/"], ["ja", "web/ads/"], ["en", "web/ads/"]]) {
     await page.goto(`${base}/${lang}/business/${sub}`, { waitUntil: "networkidle" });
     const name = `${lang} business/${sub}`;
     check(`${vpName}: ${name} has a heading`, (await page.locator("main h1").count()) === 1);
@@ -766,6 +767,21 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: ${name} has no horizontal overflow`, webOverflow <= 0, String(webOverflow));
     await shot(page, `${vpName}-${lang}-business-${sub.replace(/\/$/, "").replaceAll("/", "-")}`);
   }
+  // 入口は 4 枚のカード（作る 2・作ったあと 2）。顧問の販売ページは料金の欄があり、申込へは料金の部品からだけ移る
+  await page.goto(`${base}/ja/business/web/`, { waitUntil: "networkidle" });
+  check(`${vpName}: web entry links to advisory and ads`, (await page.locator('main a[href$="/ja/business/web/advisory/"]').count()) === 1 && (await page.locator('main a[href$="/ja/business/web/ads/"]').count()) === 1);
+  await page.goto(`${base}/ja/business/web/advisory/`, { waitUntil: "networkidle" });
+  check(`${vpName}: advisory LP has the pricing section`, (await page.locator("#pricing").count()) === 1);
+  await page.locator("#pricing").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot(page, `${vpName}-ja-business-web-advisory-pricing`, false);
+  await page.goto(`${base}/ja/business/web/ads/`, { waitUntil: "networkidle" });
+  check(`${vpName}: ads page has no application or payment path`, (await page.locator('main a[href*="/apply"], main a[href*="checkout"], main form').count()) === 0);
+  // 利用規約（日本語だけ）
+  const advTerms = await page.goto(`${base}/ja/legal/advisory/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/legal/advisory/ loads`, advTerms && advTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
+  await shot(page, `${vpName}-ja-legal-advisory`);
+
   // 企業・事業者向け: 機能のチップは押すと選択・もう一度で解除（aria-pressed）
   await page.goto(`${base}/ja/business/web/company/`, { waitUntil: "networkidle" });
   const chip = page.locator("#estimate button[aria-pressed]").first();
@@ -989,6 +1005,21 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });
   check("iphone: no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await context.close();
+  });
+}
+
+// Web・AI 顧問の販売ページ・広告の案内・利用規約を、いちばん狭い 320px でも確かめる（2026-12-13 claude-hub Issue #177）
+{
+  await section("advisory-lp-320", async () => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 640 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    for (const path of ["/ja/business/web/", "/ja/business/web/advisory/", "/en/business/web/advisory/", "/ja/business/web/ads/", "/ja/legal/advisory/"]) {
+      await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`320: ${path} has no horizontal overflow`, overflow <= 0, String(overflow));
+      await page.screenshot({ path: `${outDir}/w320-${path.replace(/^\/|\/$/g, "").replaceAll("/", "-")}.png`, fullPage: true });
+    }
+    await context.close();
   });
 }
 
