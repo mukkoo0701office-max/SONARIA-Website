@@ -419,6 +419,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),
+    // デモは GA4 につながっていないので null（画面は「未接続」と出す。作った数字は見せない）
+    salesFunnel: () => wait(null),
 
     listCalendarEvents: () => wait(db.calendar),
     async listNextActions(locale) {

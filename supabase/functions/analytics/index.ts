@@ -146,6 +146,17 @@ Deno.serve(async (req) => {
         daily: byDay.map((r) => ({ date: ymd(r.dimensionValues[0].value), pageviews: Number(r.metricValues[0].value), visitors: Number(r.metricValues[1].value) })),
       }, origin);
     }
+    if (b.action === "funnel") {
+      // 販売ページの流れ（frontend/src/lib/salesFunnel.ts の sales_<段>_<商品> のイベント）。段ごとの利用者数と回数
+      const rows = await runReport(sa, {
+        dateRanges,
+        dimensions: [{ name: "eventName" }],
+        metrics: [{ name: "totalUsers" }, { name: "eventCount" }],
+        dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { matchType: "BEGINS_WITH", value: "sales_" } } },
+        limit: 100,
+      });
+      return json(200, { rows: rows.map((r) => ({ event: r.dimensionValues[0].value, users: Number(r.metricValues[0].value), count: Number(r.metricValues[1].value) })) }, origin);
+    }
     if (b.action === "breakdown") {
       const dim = b.kind === "device" ? "deviceCategory" : b.kind === "country" ? "country" : "sessionSource";
       const rows = await runReport(sa, {

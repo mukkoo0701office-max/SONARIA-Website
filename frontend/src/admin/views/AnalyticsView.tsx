@@ -39,7 +39,7 @@ export default function AnalyticsView() {
       const to = days[days.length - 1];
       // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）。
       // 比較の窓は今日・昨日を外すぶん 2 日前へずれるので、合計の期間より前を比較の「その前」の初日から取る
-      const [connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms] = await Promise.all([
+      const [connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms, sales] = await Promise.all([
         r.analyticsConnected(),
         r.listAnalytics(from, to),
         r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]),
@@ -49,8 +49,9 @@ export default function AnalyticsView() {
         r.trafficBreakdown("country", from, to),
         r.scoreDownloads(),
         r.formFunnel(),
+        r.salesFunnel(from, to),
       ]);
-      return { connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms };
+      return { connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms, sales };
     },
     [range],
   );
@@ -311,6 +312,39 @@ export default function AnalyticsView() {
             </details>
           </>
         )}
+
+        {/* 販売ページの流れ（GA4。商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2） */}
+        <Card title={t.analytics.salesTitle} id="an-sales" className="mt-6">
+          {d?.sales == null ? (
+            <NotConnected>{t.analytics.connectNote}</NotConnected>
+          ) : d.sales.length ? (
+            <Table
+              caption={t.analytics.salesTitle}
+              head={
+                <tr>
+                  <th className="py-2 pr-3 font-semibold">{t.analytics.salesProduct}</th>
+                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesView}</th>
+                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesForm}</th>
+                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesSubmit}</th>
+                  <th className="py-2 text-right font-semibold">{t.analytics.salesRate}</th>
+                </tr>
+              }
+            >
+              {d.sales.map((s) => (
+                <tr key={s.product}>
+                  <td className="py-2 pr-3">{t.analytics.salesProducts[s.product]}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.view)}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.form)}</td>
+                  <td className="py-2 pr-3 text-right tabular-nums">{n(s.submit)}</td>
+                  <td className="py-2 text-right tabular-nums">{s.view ? fmtPercent(s.submit / s.view, locale) : "—"}</td>
+                </tr>
+              ))}
+            </Table>
+          ) : (
+            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesEmpty}</p>
+          )}
+          <p className="mt-2 text-[12px] text-muted">{t.analytics.salesNote}</p>
+        </Card>
 
         {/* GA4 とは別の集計（人気の楽譜・フォーム） */}
         <Card title={t.analytics.ranking} id="an-dl" className="mt-6">

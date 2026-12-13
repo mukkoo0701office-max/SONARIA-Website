@@ -8,6 +8,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md「9」、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackSales } from "@/lib/salesFunnel";
 import { emailPattern, FieldError, HoneypotField, TextField } from "@/components/forms/FormParts";
 import { yen } from "@/data/advisory";
 import { supportApplyCopy as t } from "@/data/support";
@@ -38,6 +39,8 @@ export default function SupportApplyForm() {
     const s = q.get("status");
     const r = q.get("r");
     if (s === "success" || s === "cancel") setBack({ status: s, ref: r && /^US-\d{6}-[0-9A-F]{4}$/.test(r) ? r : null });
+    // 決済から戻ってきたときは「開いた」に数えない
+    else trackSales("form", "support");
     const ac = new AbortController();
     fetchSupportOffer(ac.signal).then(setOffer);
     return () => ac.abort();
@@ -62,6 +65,7 @@ export default function SupportApplyForm() {
     setSending(true);
     const r = await applySupport({ amountShown: amount, business: business.trim(), contact: contact.trim(), email: email.trim(), consent: true }, key.current);
     if (r.ok && r.url && isCheckoutUrl(r.url)) {
+      trackSales("submit", "support");
       window.location.assign(r.url);
       return;
     }
