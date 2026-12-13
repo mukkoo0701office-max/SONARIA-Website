@@ -59,7 +59,7 @@ ${demo ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="st
 <script src="mode.js"></script>
 <script src="content.js"></script>
 <script src="assets/template.js" defer></script>
-</head>
+${demo ? '<script src="assets/standalone-nav.js" defer></script>\n' : ""}</head>
 <body data-page="${pageId}">
 <div id="site"><noscript><p style="padding:24px">${noscript}</p></noscript></div>
 </body>
@@ -93,6 +93,8 @@ export function buildTemplates(opts) {
     };
     copy(path.join(here, "core", "template.js"), "assets/template.js");
     copy(path.join(here, "core", "base.css"), "assets/base.css");
+    // 体験版だけ: ホーム画面から開いたときの下のアドレスバー（本サイトの StandaloneNavBar と同じ見た目。正式版には入れない）
+    if (demo) copy(path.join(here, "core", "standalone-nav.js"), "assets/standalone-nav.js");
     copy(path.join(here, id, "theme.css"), "assets/theme.css");
     copy(path.join(here, id, "content.js"), "content.js");
     // 体験版かどうかはこのファイルだけで決まる。正式版には販売ページの URL も入れない

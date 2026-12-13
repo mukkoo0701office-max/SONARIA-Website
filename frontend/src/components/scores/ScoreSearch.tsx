@@ -8,13 +8,14 @@ import Disclosure from "@/components/search/Disclosure";
 import FilterPanel from "@/components/search/FilterPanel";
 import { getDictionary } from "@/data/dictionaries";
 import { eras, formationGroups, genres, instruments, type Formation, type WorkSummary } from "@/data/works";
-import { countBy, formOf, filtersFromSearch, filtersToSearch, initialFilters, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
+import { countBy, formOf, filtersFromSearch, filtersToSearch, hitCount, initialFilters, looseMode, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
 import { sanitizeSelection } from "@/lib/scores/stages";
 import { formLabel } from "@/lib/scores/forms";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
+import { LAST_SEARCH_KEY } from "@/components/library/BackToSearchLink";
 
 // 承認済みプロトタイプ（prototypes/score-search-ui-v1.html）の検索 UI を部品化したもの。
 // 振る舞いの基準: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md「Search page reference interaction contract」
@@ -65,38 +66,52 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   useEffect(() => {
     if (!ready) return;
     const next = `${window.location.pathname}${filtersToSearch(filters)}`;
+    // 作品ページの「楽譜検索に戻る」が同じ条件に戻れるよう、最後の条件をこの端末に覚えておく（2026-12-13）
+    try {
+      window.sessionStorage.setItem(LAST_SEARCH_KEY, filtersToSearch(filters));
+    } catch {
+      // 保存が使えない環境では覚えない
+    }
     if (next !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", next);
     }
   }, [filters, ready]);
 
+  // キーワードの語が全部そろう作品が無いときは、どれか1語でも当たる作品を、当たった語の多い順に出す（2026-12-13 運営者の指示
+  // 「検索ワードに引っかかる文字があればそれで検索できてほしい」）。判定はトップの簡易検索と共通（lib/scores/filters.ts）
+  const loose = useMemo(() => looseMode(works, filters), [works, filters]);
+
   const results = useMemo(
     () =>
       works
-        .filter((w) => matchesFilters(w, filters))
+        .filter((w) => matchesFilters(w, filters, undefined, loose))
         .sort((a, b) => {
+          if (loose) {
+            const d = hitCount(b, filters.q) - hitCount(a, filters.q);
+            if (d) return d;
+          }
           if (filters.sort === "pdfCount") return b.pdfCount - a.pdfCount;
           if (filters.sort === "composer") return tr(a.composer, locale).localeCompare(tr(b.composer, locale), locale) || tr(a.title, locale).localeCompare(tr(b.title, locale), locale);
           return tr(a.title, locale).localeCompare(tr(b.title, locale), locale);
         }),
-    [filters, locale, works],
+    [filters, locale, works, loose],
   );
 
   const counts = useMemo(
     () => ({
-      players: countBy(works, filters, "players", playersKey),
-      sheet: countBy(works, filters, "sheet", sheetKeys),
-      inst: countBy(works, filters, "inst", (w) => w.instruments),
-      fmt: countBy(works, filters, "fmt", (w) => [w.formation]),
-      genre: countBy(works, filters, "genre", (w) => [w.genre]),
+      players: countBy(works, filters, "players", playersKey, loose),
+      sheet: countBy(works, filters, "sheet", sheetKeys, loose),
+      inst: countBy(works, filters, "inst", (w) => w.instruments, loose),
+      fmt: countBy(works, filters, "fmt", (w) => [w.formation], loose),
+      genre: countBy(works, filters, "genre", (w) => [w.genre], loose),
       kind: countBy(works, filters, "kind", (w) => {
         const f = formOf(w);
         return f ? [f] : [];
-      }),
-      composer: countBy(works, filters, "composer", (w) => [w.composerId]),
-      era: countBy(works, filters, "era", (w) => [w.era]),
+      }, loose),
+      composer: countBy(works, filters, "composer", (w) => [w.composerId], loose),
+      era: countBy(works, filters, "era", (w) => [w.era], loose),
     }),
-    [filters, works],
+    [filters, works, loose],
   );
 
   // 作曲家の選択肢（作品数の多い順。表示名は作品データから）
@@ -120,8 +135,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     const fx = v.facets ?? {};
     update({ composer: sel.composer || "all", kind: sel.form || "all", work: sel.work, q: v.q, ...(fx.fmt ? { fmt: fx.fmt } : {}), ...(fx.inst ? { inst: fx.inst } : {}), ...(fx.genre ? { genre: fx.genre } : {}), ...(fx.era ? { era: fx.era } : {}), ...(fx.players ? { players: fx.players } : {}) });
     setFiltersOpen(false);
-    // スマホでは検索したら結果の先頭へ（PC は検索欄のすぐ下に結果があるので動かさない）
-    if (window.matchMedia("(max-width: 1023px)").matches) showResultsTop();
+    // 検索したら結果の先頭（件数の枠）へ動かし、探したことが分かるようにする（2026-12-13 運営者の指示で PC も）
+    showResultsTop();
   }
 
   // 結果の先頭（件数の枠）へ移動する。動きを減らす設定ではアニメーションしない
@@ -164,6 +179,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   if (filters.era !== "all") active.push({ key: "era", label: t.eraOptions[filters.era] });
   if (filters.sheet !== "all") active.push({ key: "sheet", label: t.sheetOptions[filters.sheet] });
   const filtered = active.length > 0;
+  // 検索欄の中に出ている条件（キーワード・作曲家・曲種・作品）は、件数の枠では重ねて出さない（2026-12-13 運営者の指示「タグの役割がぶつかっている」）
+  const panelActive = active.filter((a) => a.key !== "q" && a.key !== "composer" && a.key !== "kind" && a.key !== "work");
   const advancedCount = (filters.sheet !== "all" ? 1 : 0) + (filters.era !== "all" ? 1 : 0);
   // 絞り込み（検索欄以外）で選んでいる数。スマホの折りたたみボタンに出す
   const facetActive = (filters.genre !== "all" ? 1 : 0) + (filters.players !== "all" ? 1 : 0) + (filters.fmt !== "all" ? 1 : 0) + (filters.composer !== "all" ? 1 : 0) + (filters.kind !== "all" ? 1 : 0) + (filters.inst !== "all" ? 1 : 0) + advancedCount;
@@ -180,7 +197,12 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           id="score-q"
           locale={locale}
           value={draft}
-          onChange={setDraft}
+          onChange={(v) => {
+            setDraft(v);
+            // × で中身を消した（または文字を全部消した）ら、結果も全件に戻す
+            const empty = !v.q.trim() && !v.sel.composer && !v.sel.form && !v.sel.work && !(v.facets && Object.keys(v.facets).length);
+            if (empty && (filters.q || filters.composer !== "all" || filters.kind !== "all" || filters.work)) update({ q: "", composer: "all", kind: "all", work: "" });
+          }}
           onSubmit={onSubmit}
           works={works}
           composers={suggestComposers}
@@ -263,16 +285,17 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           <p id="score-result-count" aria-live="polite" className="text-[15px]">
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>
           </p>
+          {loose && <p className="w-full text-[13px] text-muted">{dict.homeScoreSearch.looseNote}</p>}
           {filtered && (
             <button type="button" onClick={clearAll} className="tactile rounded-full border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
               {t.reset}
             </button>
           )}
         </div>
-        {filtered && (
+        {panelActive.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-[7px]" role="group" aria-label={t.active}>
             <span className="text-xs text-muted">{t.active}:</span>
-            {active.map((a) => (
+            {panelActive.map((a) => (
               <button
                 key={a.key}
                 type="button"

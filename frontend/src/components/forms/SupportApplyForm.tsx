@@ -8,6 +8,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md「9」、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackSales, trackSalesThenGo } from "@/lib/salesFunnel";
 import { emailPattern, FieldError, HoneypotField, TextField } from "@/components/forms/FormParts";
 import { yen } from "@/data/advisory";
 import { supportApplyCopy as t } from "@/data/support";
@@ -38,6 +39,8 @@ export default function SupportApplyForm() {
     const s = q.get("status");
     const r = q.get("r");
     if (s === "success" || s === "cancel") setBack({ status: s, ref: r && /^US-\d{6}-[0-9A-F]{4}$/.test(r) ? r : null });
+    // 決済から戻ってきたときは「開いた」に数えない
+    else trackSales("form", "support");
     const ac = new AbortController();
     fetchSupportOffer(ac.signal).then(setOffer);
     return () => ac.abort();
@@ -62,7 +65,7 @@ export default function SupportApplyForm() {
     setSending(true);
     const r = await applySupport({ amountShown: amount, business: business.trim(), contact: contact.trim(), email: email.trim(), consent: true }, key.current);
     if (r.ok && r.url && isCheckoutUrl(r.url)) {
-      window.location.assign(r.url);
+      trackSalesThenGo("support", r.url);
       return;
     }
     setSending(false);
@@ -165,6 +168,25 @@ export default function SupportApplyForm() {
             </label>
             <FieldError id="err-us-consent" text={err("consent")} />
           </div>
+          {/* 送る前の確認: 金額・期間・更新・解約・返金を、ボタンのすぐ上に出す（特定商取引法 12条の6） */}
+          <section aria-labelledby="us-confirm" className="rounded-card border border-line p-4">
+            <h2 id="us-confirm" className="text-[15px] font-bold">{t.confirm.heading}</h2>
+            <dl className="mt-3 space-y-2 text-[14px]">
+              {[
+                [t.confirm.now, yen(amount)],
+                [t.confirm.next, t.confirm.nextValue(yen(amount))],
+                [t.confirm.term, offer.minMonths > 0 ? t.confirm.termMin(offer.minMonths, yen(amount * offer.minMonths)) : t.confirm.termNone],
+                [t.confirm.start, t.confirm.startValue],
+                [t.confirm.cancel, t.confirm.cancelValue],
+                [t.confirm.refund, t.confirm.refundValue],
+              ].map(([k, v]) => (
+                <div key={k} className="sm:grid sm:grid-cols-[10em_1fr] sm:gap-3">
+                  <dt className="text-[13px] text-muted">{k}</dt>
+                  <dd className="font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
           {error && (
             <p role="alert" className="text-[14px] font-bold">
               ⚠ {error}

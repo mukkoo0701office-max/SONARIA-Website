@@ -4,10 +4,12 @@
 // - データベースへはランタイムが自動で渡す SUPABASE_DB_URL で接続する（API キーをコードや GitHub に置かない）
 import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
-import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission } from "../_shared/validate.ts";
+import { isAllowedOrigin, MAX_BODY_BYTES, UUID, validateSubmission, type Accepted } from "../_shared/validate.ts";
 import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
 import { createIntent, readiness, retrieveIntent, type PreparedCard } from "../_shared/checkout.ts";
 import { isTestRequest, TEST_MAX_PER_HOUR } from "../_shared/testToken.ts";
+import { PHOTO_UPLOAD_BUCKET } from "../_shared/teacher.ts";
+import { inBackground, runTeacherChecks, withTimeout } from "../_shared/teacherCheck.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
 // 既定の許可 Origin（プレビュー）。本番ドメインが決まったら Secrets の ALLOWED_ORIGINS で追加する
@@ -178,6 +180,18 @@ async function acceptWebOrder(
   }
 }
 
+// 講師のデータを作り、AI の確認を応答のあとに始める（最長 50 秒。終わらなければ毎時の定期処理 teacher-check が続きを行う）
+async function createTeacher(receipt: string, t: NonNullable<Accepted["teacher"]>): Promise<void> {
+  if (!sql) return;
+  try {
+    const r = ((await sql`select private.teacher_from_submission(${receipt}, ${JSON.stringify(t.public)}::text::jsonb, ${t.phone}, ${t.photo}) as r`)[0] as { r: { result: string; id?: string } }).r;
+    if (r.result === "created" && r.id) inBackground(withTimeout(runTeacherChecks(sql as never, { id: r.id, limit: 1, budgetMs: 45000 }), 50000));
+  } catch (e) {
+    // 申請の受付は成立している。講師のデータは管理画面から確認できるよう、ログだけ残す（入力内容は出さない）
+    console.error("teacher create failed", e instanceof Error ? e.message : "unknown");
+  }
+}
+
 function cors(origin: string | null): Record<string, string> {
   const h: Record<string, string> = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -232,6 +246,16 @@ Deno.serve(async (req) => {
       if (!v.campaign) return json(400, { error: "invalid", errors: ["campaign: required"] }, origin);
       return await acceptWebOrder(ip, key, v.name, v.email, v.payload, v.campaign, testing, origin);
     }
+    // 講師登録（決定 0014）: 写真が実際にアップロード済みか確かめ、電話番号は申請の記録（payload）に残さず講師のデータだけに入れる
+    if (v.kind === "teacher_application" && v.teacher) {
+      if (v.teacher.photo) {
+        const found = await sql`select 1 from storage.objects where bucket_id = ${PHOTO_UPLOAD_BUCKET} and name = ${v.teacher.photo}`;
+        if (found.length !== 1) return json(400, { error: "invalid", errors: ["photo: not uploaded"] }, origin);
+      }
+      const priv = v.payload.private as Record<string, unknown>;
+      v.payload.private = { legalName: priv.legalName, email: priv.email };
+      v.payload.public = v.teacher.public;
+    }
     if (attached.files.length) {
       const paths = attached.files.map((f) => f.path);
       const found = await sql`select name from storage.objects where bucket_id = ${FILE_BUCKET} and name = any(${sql.array(paths)})`;
@@ -254,8 +278,9 @@ Deno.serve(async (req) => {
     if (r.result === "accepted" && r.receipt_no) {
       // テストの送信: 先に印を付ける（通知・支払いの記録もテストの案件として残る）
       if (testing) test = ((await sql`select private.mark_test(${key}::uuid) as t`)[0] as { t: Record<string, unknown> }).t;
-      // 一般のお問い合わせは申し込みではないので、金額の計算・地域の判定・支払いをしない
-      if (v.kind !== "contact") {
+      if (v.kind === "teacher_application" && v.teacher) await createTeacher(r.receipt_no, v.teacher);
+      // 一般のお問い合わせ・講師登録は申し込みではないので、金額の計算・地域の判定・支払いをしない
+      if (v.kind !== "contact" && v.kind !== "teacher_application") {
         await saveServerQuote(r.receipt_no, v.payload, detectCountry(req));
         payment = await startPayment(r.receipt_no);
       }
@@ -264,6 +289,8 @@ Deno.serve(async (req) => {
       await dispatchAdminNotifications(sql as never);
       if (test && sid) test = { ...test, adminUrl: `${adminSiteUrl}/admin/inquiries/detail/?id=${sid}` };
     } else if (r.result === "duplicate" && r.receipt_no) {
+      // 講師登録の再送: 前回の送信で講師のデータを作れていなければ作る（作れていれば何もしない）
+      if (v.kind === "teacher_application" && v.teacher) await createTeacher(r.receipt_no, v.teacher);
       payment = await existingPayment(r.receipt_no);
     }
     // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）

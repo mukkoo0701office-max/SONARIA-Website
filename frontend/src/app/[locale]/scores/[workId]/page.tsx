@@ -17,6 +17,7 @@ import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
 import WorkVideo from "@/components/library/WorkVideo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import BackToSearchLink from "@/components/library/BackToSearchLink";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
 import { catalogLabel, catalogSuffix, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
@@ -26,6 +27,7 @@ import type { Work } from "@/data/scores/types";
 import { pagePaths } from "@/data/site";
 import { toolPaths } from "@/data/tools";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
+import { musicalKeyName } from "@/lib/scores/musicalKey";
 import { withBasePath } from "@/lib/paths";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { licenseUrl } from "@/data/scores/license";
@@ -149,7 +151,7 @@ export default async function WorkPage({ params }: Props) {
       ...(c.died ? { deathDate: c.died } : {}),
     },
     ...(catalogText ? { musicCompositionForm: t.genre[work.genre], identifier: catalogText } : { musicCompositionForm: t.genre[work.genre] }),
-    ...(work.key ? { musicalKey: tr(work.key, locale) } : {}),
+    ...(work.key ? { musicalKey: musicalKeyName(work.key, locale) } : {}),
     ...(work.composed ? { dateCreated: work.composed } : {}),
     dateModified: work.updatedAt,
     workExample: work.editions.flatMap((e) =>
@@ -171,6 +173,8 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <Container className="pb-12">
+      {/* 2026-12-13 運営者の指示: 作品ページの上から、いつでも楽譜検索の画面へ戻れるようにする（パンくずだけでは小さく分かりにくい） */}
+      <BackToSearchLink href={localizedPath(locale, pagePaths.scores)} label={t.backToSearch} />
       <Breadcrumbs
         label={t.breadcrumb}
         items={[
@@ -234,7 +238,7 @@ export default async function WorkPage({ params }: Props) {
         <dl className="grid gap-2.5 rounded-card border border-line bg-card p-[17px] text-[13px]">
           <Fact term={tw.composer}>{tr(c.name, locale)}</Fact>
           {catalogText && <Fact term={tw.catalogNumber}>{catalogText}</Fact>}
-          {work.key && <Fact term={tw.key}>{tr(work.key, locale)}</Fact>}
+          {work.key && <Fact term={tw.key}>{musicalKeyName(work.key, locale)}</Fact>}
           {work.composed && <Fact term={tw.composed}>{work.composed}</Fact>}
           <Fact term={tw.instrumentation}>{instrumentation(t, work)}</Fact>
           {work.movements && work.movements.length > 0 && (
@@ -477,7 +481,8 @@ export default async function WorkPage({ params }: Props) {
 function Fact({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <dt className="w-32 flex-none text-muted">{term}</dt>
+      {/* 長い1語（独語など）が値に重ならないよう、見出しの幅の中で折り返す（2026-12-14） */}
+      <dt className="w-32 flex-none text-muted hyphens-auto [overflow-wrap:anywhere]">{term}</dt>
       <dd className="min-w-0 flex-1">{children}</dd>
     </div>
   );

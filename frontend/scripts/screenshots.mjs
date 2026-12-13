@@ -4,6 +4,9 @@ import { chromium, devices } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import catalog from "../src/data/scores/catalog.json" with { type: "json" };
 
+// 作品ページの楽譜のダウンロードのリンク（#223 から download 属性を外し、別のタブで開く。紺のボタンがダウンロード、白地は「開く」）
+const DOWNLOAD_SEL = 'a[target="_blank"].bg-navy';
+
 const [base, outDir] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
 const log = [];
@@ -464,13 +467,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
   const openFilters = async () => {
-    const filterToggle = page.locator('button[aria-controls="score-filters"]');
+    // #223 から開閉ボタンは2つ（上の見出しと、パネルの一番下の「閉じる」帯）。上の見出し（先に出る方）を使う
+    const filterToggle = page.locator('button[aria-controls="score-filters"]').first();
     if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
     await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
   };
   // 2026-12-09: 絞り込みは PC でも既定で畳む（検索系の統一）。下の一覧（おすすめ・作曲家など）も畳む。広告は最下部に 1 枠
   {
-    const toggle = page.locator('button[aria-controls="score-filters"]');
+    const toggle = page.locator('button[aria-controls="score-filters"]').first();
     check(`${vpName}: score filters folded by default`, (await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) === "false" && !(await page.locator("#score-filters").isVisible()));
     check(`${vpName}: library browse sections folded`, (await page.locator("details:has(h2#by-composer)").evaluate((d) => !d.open)) === true);
     check(`${vpName}: scores page has 1 AdSense slot at the bottom`, (await page.locator('[data-ad-slot-preview="scores-search-bottom"], aside[aria-label="広告"]').count()) === 1);
@@ -639,7 +643,34 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  await section("music-services", async () => {
+    // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
+    await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });
+    // 写真を全部読み込ませてから数える（要素があるだけでは、読み込まれて写っているか分からない）
+    const imgs = page.locator("main li img");
+    for (let k = 0; k < (await imgs.count()); k++) await imgs.nth(k).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll("main li img")].every((im) => im.complete && im.naturalWidth > 0), null, { timeout: 10000 }).catch(() => {});
+    const loaded = await imgs.evaluateAll((els) => els.filter((im) => im.complete && im.naturalWidth > 0).length);
+    check(`${vpName}: music services cards have loaded photos`, loaded === 4, String(loaded));
+    const navText = await page.locator("nav[aria-label] ul").first().innerText();
+    check(`${vpName}: nav label has no "Open"`, !/Open/.test(navText), navText.replace(/\s+/g, " "));
+    const msOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: music services has no horizontal overflow`, msOverflow <= 0, String(msOverflow));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await shot(page, `${vpName}-ja-music-services`);
+  });
   await section("library", async () => {
+  // 独語の作品ページの表（2026-12-14 claude-hub #8）: 見出しが値に重ならない・調が独語の書き方（F-Dur）
+  {
+    await page.goto(`${base}/de/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
+    const facts = page.locator("dl").filter({ has: page.locator("dt", { hasText: "Tonart" }) }).first();
+    const overflow = await facts.locator("dt").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+    check(`${vpName}: de work facts headings do not overflow`, overflow.length === 0, overflow.join(" / "));
+    const keyText = (await facts.locator("div", { has: page.locator("dt", { hasText: "Tonart" }) }).locator("dd").innerText()).trim();
+    check(`${vpName}: de work key in German`, keyText === "F-Dur", keyText);
+    await facts.scrollIntoViewIfNeeded();
+    await shot(page, `${vpName}-de-work-facts`, false);
+  }
   // 楽譜ライブラリ（カタログの作品ページ・作曲家ページ）
   for (const [path, name] of [["ja/scores/beethoven-violin-sonata-5", "ja-work"], ["ja/scores/tchaikovsky-serenade-for-strings", "ja-work-strings"], ["ja/composers/beethoven", "ja-composer"], ["ja/composers", "ja-composers"], ["ja/scores/category/string-quartet", "ja-category"], ["ja/scores/haydn-string-quartets-op20", "ja-work-haydn-op20"]]) {
     const res = await page.goto(`${base}/${path}/`, { waitUntil: "networkidle" });
@@ -648,7 +679,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
   // プレビュー環境では PDF をリリースの添付ファイルから取得する（ダウンロードのリンクが外部 URL になる）
   await page.goto(`${base}/ja/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
-  const dl = await page.locator("a[download]").first().getAttribute("href");
+  // #223 からダウンロードのリンクは download 属性が無く、別のタブで開く（target=_blank）。紺のボタンがダウンロード（白地は「開く」）
+  const dl = await page.locator(DOWNLOAD_SEL).first().getAttribute("href");
   check(`${vpName}: PDF download points to release asset`, Boolean(dl && dl.includes("/releases/download/scores-v1/")), String(dl));
   // Amazon の広告枠: ページ最下部の 1 枠だけ（運営者の指示 2026-11-27）。トラッキング ID と rel="sponsored"、関連作品より後
   const adSel = 'aside#amazon-search, aside[aria-labelledby="amazon-search"], aside[aria-labelledby="amazon-banner"], aside[aria-labelledby="amazon-related"]';
@@ -657,14 +689,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const adRel = await page.locator(`${adSel}`).first().locator("a").first().getAttribute("rel");
   check(`${vpName}: work page has exactly 1 Amazon slot`, adCount === 1, String(adCount));
   check(`${vpName}: Amazon link has tag and sponsored rel`, Boolean(adHref && adHref.includes("tag=mukkoo-22") && adRel && adRel.includes("sponsored")), `${adHref} ${adRel}`);
-  const order = await page.evaluate((sel) => {
-    const dl = document.querySelector("a[download]");
+  const order = await page.evaluate(([sel, dlSel]) => {
+    const dl = document.querySelector(dlSel);
     const ad = document.querySelector(sel);
     const related = document.querySelector("#related");
     const afterDl = dl && ad ? Boolean(dl.compareDocumentPosition(ad) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
     const afterRelated = related && ad ? Boolean(related.compareDocumentPosition(ad) & Node.DOCUMENT_POSITION_FOLLOWING) : true;
     return afterDl && afterRelated;
-  }, adSel);
+  }, [adSel, DOWNLOAD_SEL]);
   check(`${vpName}: Amazon slot is at the bottom (after downloads and related works)`, order);
   await page.locator(adSel).first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-amazon-banner`, false);
@@ -677,14 +709,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const adsense = page.locator(slotSel);
   check(`${vpName}: work page has 1 ad slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
   check(`${vpName}: ad slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
-  const adsenseOrder = await page.evaluate(([sel, slotSel]) => {
+  const adsenseOrder = await page.evaluate(([sel, slotSel, dlSel]) => {
     const after = (a, b) => Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const slot = document.querySelector(slotSel);
-    const dls = [...document.querySelectorAll("a[download]")];
+    const dls = [...document.querySelectorAll(dlSel)];
     const faq = document.querySelector('section[aria-labelledby="sources"]');
     const amazon = document.querySelector(sel);
     return dls.every((d) => after(d, slot)) && after(faq, slot) && after(slot, amazon);
-  }, [adSel, slotSel]);
+  }, [adSel, slotSel, DOWNLOAD_SEL]);
   check(`${vpName}: ad slot is after downloads + sources and before Amazon`, adsenseOrder);
   await adsense.first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-adsense`, false);
@@ -1029,6 +1061,35 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホームページ制作の販売ページ（個人向け）の見出し：区切り（span）ごとに1行に収まり、単語の途中で折れないか（2026-12-13 claude-hub #147）
+{
+  await section("web-personal-hero", async () => {
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const parts = await page.evaluate(() => {
+        const h1 = document.querySelector("main h1");
+        const lh = h1 ? parseFloat(getComputedStyle(h1).lineHeight) : 0;
+        return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
+      });
+      check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
+      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない
+      const eyebrow = await page.evaluate(() => {
+        const p = document.querySelector("main section[aria-labelledby='ws-title'] > p");
+        return [...(p?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) }));
+      });
+      check(`${width}: web/personal eyebrow is split into words`, eyebrow.length >= 2, String(eyebrow.length));
+      for (const e of eyebrow) check(`${width}: web/personal eyebrow word "${e.text}" stays on one line`, Math.round(e.h / e.lh) === 1, `${e.h}/${e.lh}`);
+      for (const p of parts) check(`${width}: web/personal hero part "${p.text}" stays on one line`, p.lines === 1, String(p.lines));
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${width}: web/personal has no horizontal overflow`, overflow <= 0, String(overflow));
+      await page.screenshot({ path: `${outDir}/w${width}-hero-business-web-personal.png` });
+      await context.close();
+    }
+  });
+}
+
 // 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
 // 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
 {
@@ -1069,6 +1130,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       ["ja", "schubert-piano-quintet-trout", "D.550"],
       ["de", "franck-piano-quintet", "Marsick-Quartett"],
       ["de", "rieding-violin-concerto-op35", "Klavierbegleitung"],
+      ["de", "brahms-viola-sonata-1", "Bratsche"],
+      ["ja", "chopin-cello-sonata-op65", "フランショーム"],
+      ["ja", "haydn-cello-sonatas-grutzmacher", "グリュッツマッハー"],
+      ["de", "arensky-variations-op35a", "Tschaikowskys"],
     ];
     for (const width of [320, 390]) {
       const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
@@ -1088,6 +1153,25 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       }
       await context.close();
     }
+  });
+}
+
+// 作品ページの題名で作品番号が二重にならないか（2026-12-14。訳題の小文字の「op. 46 n° 2」と「Op.46-2」）
+{
+  await section("work-title-catalog", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    for (const locale of ["de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${locale}/scores/dvorak-slavonic-dance-op46-2/`, { waitUntil: "networkidle" });
+      const h1 = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
+      const title = await page.title();
+      const n = (s) => (s.match(/46/g) ?? []).length;
+      check(`${locale} slavonic dance h1 shows the opus once`, n(h1) === 1, h1);
+      check(`${locale} slavonic dance <title> shows the opus once`, n(title) === 1, title);
+      if (locale === "fr") await page.screenshot({ path: `${outDir}/w390-title-catalog-fr-dvorak.png` });
+    }
+    await context.close();
   });
 }
 

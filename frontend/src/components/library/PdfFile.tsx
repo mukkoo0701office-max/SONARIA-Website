@@ -80,7 +80,8 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
                 {t.open}
               </a>
             )}
-            <a href={src} download={filename} onClick={() => trackEvent("score_download", { item_id: listItem?.w, part: label })} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
+            {/* 2026-12-13 運営者の指示: ダウンロードは必ず別のタブで開く（今のページから離れない） */}
+            <a href={src} target="_blank" rel="noopener" onClick={() => trackEvent("score_download", { item_id: listItem?.w, part: label })} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
               {t.download}
             </a>
           </div>

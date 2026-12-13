@@ -19,13 +19,18 @@ export default function TeacherCard({ teacher, locale, t, profileHref }: Props) 
   return (
     <article className="my-3 rounded-card border border-line bg-card p-[17px]">
       <div className="flex items-start gap-3">
-        {/* 写真は任意。未登録のあいだは汎用アイコン */}
-        <div className="grid h-12 w-12 flex-none place-items-center rounded-full bg-subtle text-muted" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-          </svg>
-        </div>
+        {/* 写真は任意。確認を通った写真だけを出し、無ければ汎用アイコン（名前が隣にあるので alt は空） */}
+        {teacher.photoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={teacher.photoUrl} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 flex-none rounded-full border border-line object-cover" />
+        ) : (
+          <div className="grid h-12 w-12 flex-none place-items-center rounded-full bg-subtle text-muted" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+            </svg>
+          </div>
+        )}
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-bold leading-snug">{tr(teacher.displayName, locale)}</h2>

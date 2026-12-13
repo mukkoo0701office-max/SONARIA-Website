@@ -30,10 +30,17 @@ export function catalogSuffixOf(catalog: readonly CatalogEntry[] | undefined, ti
     .join(", ");
 }
 
-/** 題名を比べやすい形にする。「Op. 42」→「Op.42」、「Op.33 No.5」→「Op.33-5」 */
+/**
+ * 題名を比べやすい形にする。「Op. 42」→「Op.42」、「Op.33 No.5」→「Op.33-5」。
+ * 独・仏・西・伊の訳題は作品番号を小文字で「op. 46 Nr. 2」「op. 46 n° 2」「op. 46 n.º 2」「op. 46 n. 2」と書くので、
+ * 小文字の「op.」も「Op.」とそろえ、番号の印（No.・Nr.・n°・n.º・n.）をどれも同じに扱う（2026-12-14）。
+ * そろえないと、title・見出しが「… op. 46 Nr. 2 Op.46-2」と二重になる。
+ */
 function normalizeTitle(text: string): { plain: string; numbered: string } {
-  const plain = text.replace(/([A-Za-z])\.\s+(?=[0-9IVXL])/g, "$1.");
-  const numbered = plain.replace(/(Op\.\d+[a-z]?)\s*,?\s*(?:No|Nr|n)\.\s*(\d+)/g, "$1-$2");
+  const plain = text
+    .replace(/(?<![A-Za-z])op\.(?=\s*\d)/gi, "Op.")
+    .replace(/([A-Za-z])\.\s+(?=[0-9IVXL])/g, "$1.");
+  const numbered = plain.replace(/(Op\.\d+[a-z]?)\s*,?\s*(?:No\.|Nr\.|n\.º|n°|n\.)\s*(\d+)/g, "$1-$2");
   return { plain, numbered };
 }
 

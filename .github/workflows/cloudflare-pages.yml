@@ -75,6 +75,8 @@ jobs:
               echo "NEXT_PUBLIC_ADSENSE_CLIENT=$ADSENSE_CLIENT"
               echo "NEXT_PUBLIC_ADSENSE_MODE=${ADSENSE_MODE:-off}"
               echo "NEXT_PUBLIC_ADSENSE_SLOTS=$ADSENSE_SLOTS"
+              # 講師検索を検索エンジンに載せる（講師を掲載したら運営者が変数 TEACHERS_INDEXABLE=1 を登録。決定 0014）
+              echo "NEXT_PUBLIC_TEACHERS_INDEXABLE=${TEACHERS_INDEXABLE:-0}"
             } >> "$GITHUB_ENV"
             echo "### 本番ビルド: $SITE_URL（AdSense: ${ADSENSE_MODE:-off}）" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -86,6 +88,7 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_MODE: ${{ vars.ADSENSE_MODE }}
           ADSENSE_SLOTS: ${{ vars.ADSENSE_SLOTS }}
+          TEACHERS_INDEXABLE: ${{ vars.TEACHERS_INDEXABLE }}
 
       # 楽譜 PDF の配信元（docs/decisions/0011）。新しく追加された PDF を GitHub のリリースから R2 に複製し（済みは飛ばす）、
       # R2 の公開 URL（files.straura.jp）から実際に取得できるときだけ R2 に切り替える。取得できなければ GitHub のリリースのまま（リンク切れを作らない）

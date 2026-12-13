@@ -24,6 +24,8 @@ import type { BankAccount, NextAction, InquiryBox,
   SuspiciousClient,
   TeacherApplication,
   TeacherApplicationStatus,
+  TeacherDirectoryState,
+  TeacherDocStatus,
   TrafficBreakdown,
   ActivityKind,
   CaseActivity,
@@ -52,8 +54,11 @@ export type RepositoryKind = "demo" | "server";
 export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "dueTime" | "quote" | "payment" | "internalMemo">>;
 
 import type { LessonRepo } from "./lessons/types";
+import type { SalesProduct } from "@/lib/salesFunnel";
 
 export type TrafficTotals = { pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] };
+/** 販売ページの流れの1行（商品ごと。数は GA4 の利用者数） */
+export type SalesFunnelRow = { product: SalesProduct; view: number; form: number; submit: number };
 
 export interface AdminRepository {
   /** レッスン予約・生徒管理 */
@@ -174,6 +179,24 @@ export interface AdminRepository {
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;
   /** 講師の登録申請を削除（ゴミ箱へ。案件のゴミ箱から戻せる） */
   deleteTeacher(id: string): Promise<void>;
+  // 講師ディレクトリ（決定 0014）。引数の id は講師のデータ（teacher_profiles）の id
+  /** 講師本人の保留中の変更を反映する／取り消す */
+  applyTeacherPending(teacherId: string): Promise<void>;
+  discardTeacherPending(teacherId: string): Promise<void>;
+  /** 写真の判断（承認・見送り・公開中の写真を外す） */
+  setTeacherPhoto(teacherId: string, decision: "approved" | "rejected" | "remove"): Promise<void>;
+  /** 在籍・卒業の確認を管理人が確認済みにする／自己申告に戻す */
+  setTeacherVerification(teacherId: string, value: "admin_verified" | "self_declared"): Promise<void>;
+  /** AI の確認をやり直す */
+  recheckTeacher(teacherId: string): Promise<void>;
+  /** 確認書類の状態を変える（「確認済み」にすると、管理人の確認ができる） */
+  setTeacherDocs(teacherId: string, value: TeacherDocStatus): Promise<void>;
+  /** 掲載のスイッチ・掲載待ちの人数・AI の月の利用額 */
+  getTeacherDirectory(): Promise<TeacherDirectoryState>;
+  /** 掲載のスイッチを入れる・止める */
+  setTeacherListing(open: boolean): Promise<TeacherDirectoryState>;
+  /** 確認待ちの写真を見るための短時間の URL（非公開のバケット） */
+  teacherPhotoPreviewUrl(path: string): Promise<string>;
 
   listRevenue(): Promise<RevenueEntry[]>;
 
@@ -189,6 +212,11 @@ export interface AdminRepository {
   analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;
   formFunnel(): Promise<{ kind: string; views: number; submissions: number }[]>;
+  /**
+   * 販売ページの流れ（商品ごとの「見た」「フォームを開いた」「送った」の利用者数。GA4 のイベント sales_<段>_<商品>）。
+   * 未接続・関数が古い・GA4 のエラーは null（画面は「未接続」と出す）
+   */
+  salesFunnel(fromISO: string, toISO: string): Promise<SalesFunnelRow[] | null>;
 
   listCalendarEvents(): Promise<CalendarEvent[]>;
 
