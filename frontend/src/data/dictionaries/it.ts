@@ -869,7 +869,7 @@ export const it: Dictionary = {
     stepsHeading: "Come funziona",
     steps: [
       "Candidati con questo modulo",
-      "Per verificare il profilo, possiamo esaminare con un servizio di IA (Google Gemini) le informazioni destinate alla pubblicazione (nome visualizzato, strumenti, formazione, presentazione e le pagine del sito o dei social indicate). Se la tua università corrisponde a una delle università o facoltà di musica suggerite e una pagina pubblica riporta la tua iscrizione o il tuo diploma, il profilo è pronto",
+      "Per verificare il profilo, possiamo esaminare con un servizio di IA (Google Gemini) le informazioni destinate alla pubblicazione (nome visualizzato, nome in kana, stazione più vicina, formazione, presentazione, le pagine del sito o dei social indicate e la foto). Se la tua università corrisponde a una delle università o facoltà di musica suggerite e una pagina pubblica riporta la tua iscrizione o il tuo diploma, il profilo è pronto",
       "Se non viene trovata alcuna menzione o il tuo istituto non è tra i suggerimenti, il curatore esamina la candidatura. La sola autodichiarazione non basta per essere inseriti. Potremmo chiederti via e-mail un documento che attesti l’iscrizione o il diploma",
       "I profili vengono pubblicati tutti insieme quando si è registrato un numero sufficiente di insegnanti. Ti avviseremo via e-mail quando inizia la pubblicazione",
     ],

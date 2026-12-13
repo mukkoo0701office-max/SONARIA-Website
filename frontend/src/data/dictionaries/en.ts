@@ -872,7 +872,7 @@ export const en: Dictionary = {
     stepsHeading: "How it works",
     steps: [
       "Apply using this form",
-      "To check your listing, we may look up the information you plan to publish (display name, instruments, education, introduction and the website or social media pages you enter) with an AI service (Google Gemini). If your university matches one of the suggested music universities or music faculties and a public page states your enrolment or graduation, your listing is ready",
+      "To check your listing, we may look up the information you plan to publish (display name, name in kana, nearest station, education, introduction, the website or social media pages you enter, and your photo) with an AI service (Google Gemini). If your university matches one of the suggested music universities or music faculties and a public page states your enrolment or graduation, your listing is ready",
       "If no statement is found, or your school is not among the suggestions, the site curator reviews your application. Self-declaration alone is not enough to be listed. We may ask by email for a document confirming your enrolment or graduation",
       "Listing starts for everyone at once when enough teachers have registered. We will let you know by email when it starts",
     ],

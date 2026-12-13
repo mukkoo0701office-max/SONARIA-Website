@@ -869,7 +869,7 @@ export const es: Dictionary = {
     stepsHeading: "Cómo funciona",
     steps: [
       "Envía tu solicitud con este formulario",
-      "Para comprobar tu perfil, podemos revisar con un servicio de IA (Google Gemini) la información que se publicará (nombre visible, instrumentos, formación, presentación y las páginas web o de redes sociales que indicaste). Si tu universidad coincide con una de las universidades o facultades de música sugeridas y una página pública menciona tus estudios o tu titulación, tu perfil queda listo",
+      "Para comprobar tu perfil, podemos revisar con un servicio de IA (Google Gemini) la información que se publicará (nombre visible, nombre en kana, estación más cercana, formación, presentación, las páginas web o de redes sociales que indicaste y la foto). Si tu universidad coincide con una de las universidades o facultades de música sugeridas y una página pública menciona tus estudios o tu titulación, tu perfil queda listo",
       "Si no se encuentra ninguna mención o tu centro no está entre las sugerencias, el curador revisa tu solicitud. La sola declaración propia no basta para aparecer en el directorio. Es posible que te pidamos por correo electrónico un documento que acredite tus estudios o tu titulación",
       "Los perfiles se publican todos a la vez cuando se haya registrado un número suficiente de profesores. Te avisaremos por correo electrónico cuando empiece",
     ],

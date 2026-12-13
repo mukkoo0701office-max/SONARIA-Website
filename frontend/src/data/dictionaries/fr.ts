@@ -869,7 +869,7 @@ export const fr: Dictionary = {
     stepsHeading: "Fonctionnement",
     steps: [
       "Postulez à l’aide de ce formulaire",
-      "Pour vérifier votre profil, nous pouvons examiner les informations destinées à être publiées (nom affiché, instruments, formation, présentation et pages de site ou de réseaux sociaux indiquées) avec un service d’IA (Google Gemini). Si votre université correspond à l’une des universités ou facultés de musique proposées et qu’une page publique mentionne votre inscription ou votre diplôme, votre profil est prêt",
+      "Pour vérifier votre profil, nous pouvons examiner les informations destinées à être publiées (nom affiché, nom en kana, gare la plus proche, formation, présentation, pages de site ou de réseaux sociaux indiquées et photo) avec un service d’IA (Google Gemini). Si votre université correspond à l’une des universités ou facultés de musique proposées et qu’une page publique mentionne votre inscription ou votre diplôme, votre profil est prêt",
       "Si aucune mention n’est trouvée ou si votre établissement ne figure pas parmi les suggestions, le responsable éditorial examine votre candidature. Une simple déclaration ne suffit pas pour être référencé. Nous pouvons vous demander par e-mail un justificatif d’inscription ou de diplôme",
       "Les profils sont publiés tous ensemble lorsque suffisamment de professeurs se sont inscrits. Nous vous prévenons par e-mail au moment de la publication",
     ],

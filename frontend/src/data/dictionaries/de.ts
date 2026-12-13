@@ -869,7 +869,7 @@ export const de: Dictionary = {
     stepsHeading: "So funktioniert es",
     steps: [
       "Bewerben Sie sich mit diesem Formular",
-      "Zur Prüfung des Eintrags können wir die zur Veröffentlichung vorgesehenen Angaben (Anzeigename, Instrumente, Ausbildung, Vorstellung und die angegebenen Website- oder Social-Media-Seiten) mit einem KI-Dienst (Google Gemini) prüfen. Stimmt Ihre Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und nennt eine öffentliche Seite Ihr Studium oder Ihren Abschluss, ist Ihr Eintrag bereit",
+      "Zur Prüfung des Eintrags können wir die zur Veröffentlichung vorgesehenen Angaben (Anzeigename, Name in Kana, nächster Bahnhof, Ausbildung, Vorstellung, die angegebenen Website- oder Social-Media-Seiten und Ihr Foto) mit einem KI-Dienst (Google Gemini) prüfen. Stimmt Ihre Hochschule mit einer der vorgeschlagenen Musikhochschulen oder Musikfakultäten überein und nennt eine öffentliche Seite Ihr Studium oder Ihren Abschluss, ist Ihr Eintrag bereit",
       "Wird keine Angabe gefunden oder ist Ihre Hochschule nicht unter den Vorschlägen, prüft der Kurator Ihre Bewerbung. Eine reine Selbstauskunft reicht für einen Eintrag nicht aus. Gegebenenfalls bitten wir per E-Mail um einen Nachweis über Studium oder Abschluss",
       "Die Einträge werden gemeinsam veröffentlicht, sobald sich genügend Lehrkräfte registriert haben. Wir benachrichtigen Sie per E-Mail, wenn es so weit ist",
     ],
