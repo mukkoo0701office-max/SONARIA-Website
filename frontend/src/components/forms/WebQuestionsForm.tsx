@@ -550,8 +550,8 @@ export default function WebQuestionsForm() {
         )}
         <div data-error={err("wq-accounts") ? "true" : undefined} className="grid gap-4">
           <p className="text-[13px] text-muted">{t.domain.accountsHelp}</p>
-          <RadioCards name="wq-github" legend={t.domain.github} options={wqAccount.map((v) => ({ value: v, label: t.domain.accounts[v] }))} value={draft.github || null} onChange={(v) => set("github", v)} labels={labels} required columns="grid-cols-3" />
-          <RadioCards name="wq-cloudflare" legend={t.domain.cloudflare} options={wqAccount.map((v) => ({ value: v, label: t.domain.accounts[v] }))} value={draft.cloudflare || null} onChange={(v) => set("cloudflare", v)} labels={labels} required columns="grid-cols-3" />
+          <RadioCards name="wq-github" legend={t.domain.github} options={wqAccount.map((v) => ({ value: v, label: t.domain.accounts[v] }))} value={draft.github || null} onChange={(v) => set("github", v)} labels={labels} required columns="grid-cols-1 sm:grid-cols-3" />
+          <RadioCards name="wq-cloudflare" legend={t.domain.cloudflare} options={wqAccount.map((v) => ({ value: v, label: t.domain.accounts[v] }))} value={draft.cloudflare || null} onChange={(v) => set("cloudflare", v)} labels={labels} required columns="grid-cols-1 sm:grid-cols-3" />
           <FieldError id="err-wq-accounts" text={err("wq-accounts")} />
         </div>
       </section>
@@ -561,7 +561,7 @@ export default function WebQuestionsForm() {
         <h2 id="wq-s-advice" className="text-[15px] font-bold">
           {t.sections.advice}
         </h2>
-        <RadioCards name="wq-advice" legend={t.advice.method} options={wqAdvice.map((v) => ({ value: v, label: t.advice.methods[v] }))} value={draft.adviceMethod || null} onChange={(v) => set("adviceMethod", v)} labels={labels} columns="grid-cols-3" />
+        <RadioCards name="wq-advice" legend={t.advice.method} options={wqAdvice.map((v) => ({ value: v, label: t.advice.methods[v] }))} value={draft.adviceMethod || null} onChange={(v) => set("adviceMethod", v)} labels={labels} columns="grid-cols-1 sm:grid-cols-3" />
         {draft.adviceMethod === "inperson" && (
           <TextField id="wq-advice-area" label={t.advice.area} value={draft.adviceArea} onChange={(v) => set("adviceArea", v)} labels={labels} placeholder={t.advice.areaPlaceholder} maxLength={wqLimits.adviceArea} error={err("wq-advice-area")} />
         )}

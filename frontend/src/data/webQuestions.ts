@@ -175,7 +175,7 @@ const wqJa = {
     nameHelp: "お申し込みの事業者名と同じなら、下のチェックを入れてください。",
     sameAsBusiness: "事業者名と同じでよい",
     audience: "主に見てほしい人",
-    audiencePlaceholder: "例: 近所の小学生と保護者／大人の初心者",
+    audiencePlaceholder: "例: 近所の小学生と保護者",
     mainAction: "いちばん押してほしいボタン",
     mainActions: { contact: "お問い合わせ", booking: "予約", line: "LINE の友だち追加", discord: "Discord への参加", phone: "電話をかける", other: "その他" } satisfies Record<(typeof wqMainActions)[number], string>,
   },

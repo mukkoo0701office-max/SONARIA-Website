@@ -361,6 +361,17 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await panel.scrollIntoViewIfNeeded();
     await shot(page, `${vp}-inquiry-web-questions`);
     await noOverflow(page, `${vp} inquiry web questions`);
+    // 未回答の申込で日程にあたる状態を選ぶと、すぐそばに警告が出る（止めない。決定 0018 #3）
+    await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-web2`, { waitUntil: "networkidle" });
+    await page.locator("#d-status").waitFor({ timeout: 5000 });
+    await page.locator('section[aria-labelledby="d-web-questions"]').getByText("未回答").first().waitFor({ timeout: 5000 });
+    await page.selectOption("#d-status", "booked");
+    const warn = page.locator("#d-status-wq");
+    await warn.waitFor({ timeout: 5000 });
+    check(`${vp}: unanswered questionnaire warns next to the status`, (await warn.innerText()).includes("未回答"));
+    check(`${vp}: the warning does not block saving`, !(await page.locator('section[aria-labelledby="d-case"] button', { hasText: "保存" }).first().isDisabled().catch(() => true)));
+    await warn.scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-questions-warning`, false);
   });
 
   // 整理: アーカイブ → 元に戻す（1 タップ）。ゴミ箱へ → 完全に削除（受付番号の入力が要る）→ ゴミ箱の一覧へ

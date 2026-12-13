@@ -864,6 +864,26 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: questionnaire warns not to write passwords`, (await page.locator('[role="note"]', { hasText: "パスワード" }).count()) === 1);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(`${vpName}: questionnaire has no horizontal overflow`, overflow <= 0, String(overflow));
+    // アカウント・アドバイスの選択肢（「分からない」「ビデオ通話」など）が 1 行に収まる
+    const wrapped = await page.evaluate(() =>
+      [...document.querySelectorAll('input[name="wq-github"], input[name="wq-cloudflare"], input[name="wq-advice"]')]
+        .map((i) => i.closest("label")?.querySelector("span.font-bold"))
+        .filter((x) => x && x.getBoundingClientRect().height >= (parseFloat(getComputedStyle(x).lineHeight) || 21) * 1.5)
+        .map((x) => x.textContent),
+    );
+    check(`${vpName}: questionnaire account and advice options fit on one line`, wrapped.length === 0, wrapped.join("/"));
+    // 入力例（placeholder）の文字の幅を、入力欄の中の幅と比べる
+    const ph = await page.evaluate(() => {
+      const i = document.querySelector("#wq-audience");
+      if (!i) return "none";
+      const cs = getComputedStyle(i);
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const text = ctx.measureText(i.placeholder).width;
+      const room = i.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return text <= room ? "ok" : `${Math.round(text)}>${Math.round(room)}`;
+    });
+    check(`${vpName}: questionnaire audience placeholder is not cut off`, ph === "ok", ph);
     await shot(page, `${vpName}-ja-business-web-apply-questions`);
     // 何も選ばずに送ると、足りない項目を示す（送らない）
     await page.locator("form button[type=submit]").click();

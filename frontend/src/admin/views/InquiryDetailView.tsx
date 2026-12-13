@@ -11,7 +11,7 @@ import type { CaseStatus, Inquiry, InquiryMessage, PaymentStatus } from "../type
 import ActivityTimeline from "./reply/ActivityTimeline";
 import PaymentPanel from "./payments/PaymentPanel";
 import { WebSlotPanel } from "./payments/WebCampaign";
-import { WebQuestionsPanel } from "./payments/WebQuestions";
+import { useWebQuestionsUnanswered, WebQuestionsPanel, WebQuestionsScheduleWarning } from "./payments/WebQuestions";
 import ReplyComposer from "./reply/ReplyComposer";
 import DeleteDialog from "../DeleteDialog";
 import type { Purpose } from "../replies/engine";
@@ -42,6 +42,10 @@ export default function InquiryDetailView() {
   // 運指・運弓・録音・演奏依頼は「料金・お支払い」で金額と決済を管理する（レッスンは従来の項目のまま）
   const billedOnline = !!inq && (inq.kind === "bowing" || inq.kind === "recording" || inq.kind === "performance" || inq.kind === "web");
   const [form, setForm] = useState<InquiryPatch & { note: string }>({ note: "" });
+  // ホームページ制作: 事前の質問フォームが未回答のまま、日程にあたる状態（日程調整中・予約確定）を選ぶ／実施日時を入れると警告する（止めない。決定 0018 #3）
+  const wqUnanswered = useWebQuestionsUnanswered({ id: inq?.id ?? "", kind: inq?.kind ?? "general" });
+  const warnStatus = wqUnanswered && !!inq && form.caseStatus !== inq.caseStatus && (form.caseStatus === "scheduling" || form.caseStatus === "booked");
+  const warnSchedule = wqUnanswered && !!inq && !!form.scheduledAt && form.scheduledAt !== inq.scheduledAt;
   const [flash, setFlash] = useState<string | null>(null);
   const [caseError, setCaseError] = useState<string | null>(null);
   const [subject, setSubject] = useState("");
@@ -380,7 +384,7 @@ export default function InquiryDetailView() {
                 <Card title={t.detail.caseStatus} id="d-case">
                   <div className="grid gap-3">
                     <Field label={t.detail.caseStatus} htmlFor="d-status">
-                      <select id="d-status" value={form.caseStatus} onChange={(e) => setForm((f) => ({ ...f, caseStatus: e.target.value as CaseStatus }))} className={inputClass}>
+                      <select id="d-status" value={form.caseStatus} onChange={(e) => setForm((f) => ({ ...f, caseStatus: e.target.value as CaseStatus }))} aria-describedby={warnStatus ? "d-status-wq" : undefined} className={inputClass}>
                         {caseStatuses.map((s) => (
                           <option key={s} value={s}>
                             {t.caseStatus[s]}
@@ -388,6 +392,8 @@ export default function InquiryDetailView() {
                         ))}
                       </select>
                     </Field>
+                    {/* ホームページ制作: 未回答のまま日程を決めようとしたら警告だけ（止めない。決定 0018 #3） */}
+                    {warnStatus && <WebQuestionsScheduleWarning id="d-status-wq" />}
                     {!billedOnline && (
                     <>
                     <div className="grid grid-cols-2 gap-3">
@@ -404,8 +410,9 @@ export default function InquiryDetailView() {
                     </>
                     )}
                     <Field label={t.detail.scheduledAt} htmlFor="d-scheduled">
-                      <input id="d-scheduled" type="datetime-local" value={toLocalInput(form.scheduledAt)} onChange={(e) => setForm((f) => ({ ...f, scheduledAt: fromLocalInput(e.target.value) }))} className={inputClass} />
+                      <input id="d-scheduled" type="datetime-local" value={toLocalInput(form.scheduledAt)} onChange={(e) => setForm((f) => ({ ...f, scheduledAt: fromLocalInput(e.target.value) }))} aria-describedby={warnSchedule ? "d-scheduled-wq" : undefined} className={inputClass} />
                     </Field>
+                    {warnSchedule && <WebQuestionsScheduleWarning id="d-scheduled-wq" />}
                     <div className="grid grid-cols-2 gap-3">
                       <Field label={t.detail.dueDate} htmlFor="d-due">
                         <input id="d-due" type="date" value={form.dueDate ?? ""} onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value || undefined }))} className={inputClass} />

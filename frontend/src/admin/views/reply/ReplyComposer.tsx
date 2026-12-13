@@ -6,7 +6,7 @@ import { useAdmin } from "../../AdminContext";
 import { describeSubmission, type Facts } from "../../replies/describe";
 import { buildReply, deliveryTerm, inputsByPurpose, mailtoLink, purposesByKind, type InputKey, type Purpose } from "../../replies/engine";
 import { bankLines } from "../../bank";
-import { questionsLinkEvent, questionsLinkKey } from "../payments/WebQuestions";
+import { questionsLinkEvent, questionsLinkKey, useWebQuestionsUnanswered, WebQuestionsScheduleWarning } from "../payments/WebQuestions";
 import { checkReply, joinWhen, splitWhen } from "../../replies/guard";
 import type { InquiryPatch } from "../../repository";
 import type { BankAccount, Inquiry } from "../../types";
@@ -84,6 +84,9 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     };
   }, [repo]);
   const [purpose, setPurpose] = useState<Purpose>(purposes[0]);
+  // ホームページ制作: 未回答のまま予約の確定（日程）を送ろうとしたら警告だけ出す（止めない。決定 0018 #3）。
+  // 注: いまのホームページ制作の返信の目的に「予約の確定」は無い（最初の連絡・フォローだけ）。目的を足したときに効く
+  const wqUnanswered = useWebQuestionsUnanswered({ id: inq.id, kind: inq.kind });
   const [lang, setLang] = useState<"ja" | "en">(raw.locale);
   const [selected, setSelected] = useState<string[] | undefined>(undefined);
   const [inputs, setInputs] = useState<Partial<Record<InputKey, string>>>({});
@@ -458,6 +461,7 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
             </select>
           </Field>
         </div>
+        {wqUnanswered && purpose === "booking" && <WebQuestionsScheduleWarning id="r-purpose-wq" />}
 
         {neededInputs.length > 0 && (
           <div className="grid gap-3 rounded-control border border-line bg-paper p-3 sm:grid-cols-2">

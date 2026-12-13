@@ -149,6 +149,10 @@ test("返信文: ホームページ制作の最初の連絡に、未回答のと
   assert.deepEqual(a.inputs, ["questions_link"]);
   const b = buildReply({ kind: "web_order", purpose: "first_reply", locale: "ja", facts: { ...facts, questions_answered: "1" } });
   assert.ok(!b.body.includes("事前の質問フォーム"));
+  // 回答済み（部品が選ばれていない）なら、リンクの入力欄も出さない。手で部品を選べば出る
+  assert.deepEqual(b.inputs, []);
+  const b2 = buildReply({ kind: "web_order", purpose: "first_reply", locale: "ja", facts: { ...facts, questions_answered: "1" }, selected: b.available.filter((x) => x.selected).map((x) => x.key).concat("web_questions") });
+  assert.deepEqual(b2.inputs, ["questions_link"]);
   // リンクが無ければ「要入力」になる（送れない）
   const c = buildReply({ kind: "web_order", purpose: "first_reply", locale: "ja", facts });
   assert.ok(c.missing.includes("questions_link"));

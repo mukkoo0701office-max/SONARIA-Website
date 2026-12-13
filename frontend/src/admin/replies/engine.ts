@@ -575,8 +575,12 @@ export function buildReply(input: BuildInput): BuildResult {
 
   const used = new Set<string>();
   for (const b of candidates) for (const m of b.text[locale].matchAll(VAR)) used.add(m[1]);
+  // 選ばれている部品の変数（質問フォームのリンクは、お願いの部品が選ばれているとき＝未回答のときだけ入力欄を出す）
+  const usedChosen = new Set<string>();
+  for (const b of candidates) if (chosen.has(b.key)) for (const m of b.text[locale].matchAll(VAR)) usedChosen.add(m[1]);
   // 納期の日時（deadline）は、納品の予定（delivery_plan）を使う返信でも入力欄に出す（空なら納期の条件が入る）
-  const inputKeys = (inputsByPurpose[purpose] ?? []).filter((k) => used.has(k) || (k === "deadline" && used.has("delivery_plan")));
+  // ほかの入力欄は今までどおり、この目的で使える部品全体の変数で決める
+  const inputKeys = (inputsByPurpose[purpose] ?? []).filter((k) => (k === "questions_link" ? usedChosen.has(k) : used.has(k) || (k === "deadline" && used.has("delivery_plan"))));
 
   return {
     subject,

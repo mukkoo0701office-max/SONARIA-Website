@@ -153,6 +153,24 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       issued: true, tokenIssuedAt: received, answered: true, answers: wqDemoAnswers() as unknown as Record<string, unknown>, answeredAt, updatedAt: answeredAt, version: 1,
       slotStatus: "held", heldUntil, editable: true, unansweredWarning: false, reminderDue: false,
     });
+    // 2 件目: まだ回答が無い申込（日程を決めるときの警告を確かめる）
+    const web2 = "demo-inq-web2";
+    const received2 = isoDateTime(new Date(today.getTime() - 86400000));
+    const receipt2 = "SN-DEMO-WEB02";
+    const name2 = "デモ整体院（デモ）";
+    db.inquiries.push({
+      id: web2, receiptNo: receipt2, kind: "web", receivedAt: received2, updatedAt: received2,
+      requester: { name: name2, email: "demo-web2@example.com" }, subject: "ホームページ制作の申込",
+      fields: [{ label: "デザイン", value: "Natural" }, { label: "業種", value: "整体院" }], body: "デザイン: Natural\n業種: 整体院",
+      readState: "read", replyState: "replied", caseStatus: "new", internalMemo: "", attachments: [], source: "demo", questionsAnswered: false,
+    });
+    const heldUntil2 = isoDateTime(new Date(today.getTime() + 6 * 86400000));
+    webCampaign.slots.push({ id: "demo-slot-web2", inquiryId: web2, receiptNo: receipt2, name: name2, tierId: "tier1", tierLabel: "第1期", priceJpy: 6000, status: "held", heldUntil: heldUntil2, extended: false, isTest: false, createdAt: received2 });
+    webCampaign.tiers[0].pending = 2;
+    webQuestions.set(web2, {
+      issued: true, tokenIssuedAt: received2, answered: false, answers: null, version: 0,
+      slotStatus: "held", heldUntil: heldUntil2, editable: true, unansweredWarning: true, reminderDue: false,
+    });
   }
 
   const demoQuestions = (inquiryId: string): WebQuestionsAdmin => {

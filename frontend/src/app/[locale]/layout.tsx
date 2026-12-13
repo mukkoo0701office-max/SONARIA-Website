@@ -98,7 +98,10 @@ export default async function LocaleLayout({ children, params }: Props) {
           {children}
         </main>
         {/* 各ページのシェアボタン（2026-12-07 運営者の指示） */}
-        <ShareButtons copy={dict.share} />
+        {/* 合言葉が URL に入るページ（事前の質問フォーム）では出さない（lib/noTracking.ts） */}
+        <TrackingGate>
+          <ShareButtons copy={dict.share} />
+        </TrackingGate>
         <SiteFooter locale={locale} partial={partial} />
         <BackToTop label={dict.common.backToTop} />
         {/* ホーム画面から開いたときだけ出す、戻る・アドレスバーの操作バー（2026-12-11 運営者の指示）。レッスン予約のページもこのレイアウトの中 */}

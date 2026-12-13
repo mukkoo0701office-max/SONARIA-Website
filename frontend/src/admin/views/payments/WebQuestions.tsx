@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { useAdmin, useAdminData } from "../../AdminContext";
 import { fmtDate } from "../../i18n";
+import { toneClass } from "../../theme";
 import type { Inquiry } from "../../types";
 import { Badge, buttonSecondary, Card, LoadState } from "../../ui";
 import { summarizeWqAnswers, webQuestionsLink, webQuestionsPath } from "@/data/webQuestions";
@@ -19,6 +20,22 @@ import { siteUrl } from "@/lib/seo";
 /** 返信文の入力欄へ渡すための置き場所（このタブの中だけ）と、知らせるイベントの名前 */
 export const questionsLinkKey = (inquiryId: string) => `sonaria-admin-questions-link-${inquiryId}`;
 export const questionsLinkEvent = "sonaria-admin-questions-link";
+
+/** ホームページ制作の案件が、事前の質問フォームに未回答か（admin_web_questions の unanswered_warning）。読めなければ false（警告を出さない） */
+export function useWebQuestionsUnanswered(inquiry: Pick<Inquiry, "id" | "kind">): boolean {
+  const d = useAdminData((r) => (inquiry.kind === "web" ? r.getWebQuestions(inquiry.id) : Promise.resolve(null)), [inquiry.id, inquiry.kind]);
+  return d.status === "ready" && !!d.data && d.data.unansweredWarning;
+}
+
+/** 未回答のままヒアリングの日程を決めようとしたときの警告（止めない。決定 0018 #3）。操作のすぐそばに置く */
+export function WebQuestionsScheduleWarning({ id }: { id?: string }) {
+  const { t } = useAdmin();
+  return (
+    <p id={id} role="note" className={`rounded-control border px-3 py-2 text-[13px] font-semibold ${toneClass.warn}`}>
+      {t.web.questions.scheduleWarning}
+    </p>
+  );
+}
 
 /** 合言葉（32 バイトの乱数を base64url にした 43 字）と、その SHA-256（16 進 64 字） */
 async function newKey(): Promise<{ key: string; hash: string }> {
@@ -84,12 +101,12 @@ export function WebQuestionsPanel({ inquiry }: { inquiry: Inquiry }) {
             </div>
             {/* 未回答の警告（止めない） */}
             {d.unansweredWarning && (
-              <p role="note" className="rounded-control border border-[#e0b46b] bg-[#fff7e6] px-3 py-2 text-[13px] font-semibold">
+              <p role="note" className={`rounded-control border px-3 py-2 text-[13px] font-semibold ${toneClass.warn}`}>
                 {q.warning}
               </p>
             )}
             {d.reminderDue && (
-              <p role="note" className="rounded-control border border-[#e0b46b] bg-[#fff7e6] px-3 py-2 text-[13px]">
+              <p role="note" className={`rounded-control border px-3 py-2 text-[13px] ${toneClass.warn}`}>
                 {q.reminderDue}
               </p>
             )}
@@ -178,7 +195,7 @@ export function WebQuestionsPanel({ inquiry }: { inquiry: Inquiry }) {
               </div>
             )}
             {error && (
-              <p role="alert" className="rounded-control border border-[#e0a0a0] bg-[#fdeeee] px-3 py-2 text-[13px]">
+              <p role="alert" className={`rounded-control border px-3 py-2 text-[13px] ${toneClass.danger}`}>
                 {error}
               </p>
             )}
