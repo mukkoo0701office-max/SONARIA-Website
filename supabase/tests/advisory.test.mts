@@ -166,3 +166,10 @@ test("決済画面の契約の要点: 金額・更新・最初の契約期間・
   });
   assert.equal(p.get("custom_text[submit][message]"), m);
 });
+
+test("決済画面の契約の要点: 前払いの話は 6か月・12か月払いのときだけ", async () => {
+  const { checkoutTermsMessage } = await import("../functions/_shared/advisory.ts");
+  const url = "https://straura.jp/ja/legal/support/";
+  assert.ok(!checkoutTermsMessage({ service: "support", amount: 3300, months: 1, termsUrl: url }).includes("前払い"));
+  assert.ok(checkoutTermsMessage({ service: "advisory", amount: 118800, months: 6, termsUrl: url }).includes("前払いの残りの期間"));
+});

@@ -81,7 +81,7 @@ test("返金なし（#231 の決定）を規約・販売ページ・申込・特
   assert.match(terms, /法令でお客様に認められた/);
   assert.match(terms, /STRAURA の都合で契約を終わらせ/);
   // 解約の申し出の期限・サービスが終わる日・請求が止まることを分けて書く
-  assert.match(terms, /次の請求日の前日までに/);
+  assert.match(terms, /次の請求日の前日（日本時間）までに/);
   assert.match(terms, /今の期間の最後の日まで顧問をご利用いただけ、その日で終わります。次の請求はありません。/);
   // 契約の相手は個人（屋号）。法人格を名乗らない
   assert.match(advisoryTermsCopy.lead, /^この規約は、向山有輝（屋号：STRAURA。以下「STRAURA」）/);

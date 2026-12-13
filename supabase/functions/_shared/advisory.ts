@@ -83,7 +83,7 @@ export function checkoutTermsMessage(i: { service: "advisory" | "support" | "ad"
       parts.push(`最初の契約期間は${last.getUTCFullYear()}年${last.getUTCMonth() + 1}月${last.getUTCDate()}日までです。途中で解約の手続きをしても、それまでの毎月の請求は続きます。`);
     }
     parts.push("解約は、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日まで使え、その日で終わります。");
-    parts.push("お客様のご都合で解約した場合、お支払いいただいた料金は返金しません（前払いの残りの期間の分も同じです）。");
+    parts.push(`お客様のご都合で解約した場合、お支払いいただいた料金は返金しません${i.months > 1 ? "（前払いの残りの期間の分も同じです）" : ""}。`);
   }
   parts.push(`詳しくは利用規約（${i.termsUrl}）をご覧ください。`);
   const text = parts.join("");
