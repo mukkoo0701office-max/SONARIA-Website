@@ -12,7 +12,7 @@ export const advisoryTermsPath = "/ja/legal/advisory/";
 export const privacyPath = "/ja/legal/privacy/";
 
 export const advisoryApplyCopy = {
-  meta: { title: "Web・AI 顧問のお申し込み | STRAURA", description: "Web・AI 顧問（月額）のお申し込み。払い方を選び、カードでお支払いいただきます。" },
+  meta: { title: "Web・AI 顧問のお申し込み", description: "Web・AI 顧問（月額）のお申し込み。払い方を選び、カードでお支払いいただきます。" },
   title: "Web・AI 顧問のお申し込み",
   lead: "払い方を選んで、お申し込みください。お支払いはクレジットカードだけです。お申し込みの後、Stripe の安全な画面でカード情報を入力します。",
   table: {
@@ -77,7 +77,7 @@ export const advisoryApplyCopy = {
 } as const;
 
 export const advisoryAdReturnCopy = {
-  meta: { title: "広告枠のお支払い | STRAURA" },
+  meta: { title: "広告枠のお支払い" },
   title: "広告枠のお支払い",
   success: "お支払いの手続きが終わりました。広告の画像と文の確認ができしだい、楽譜ページに掲載します。",
   cancel: "お支払いは完了していません。お送りしたリンクから、もう一度お手続きいただけます。",
