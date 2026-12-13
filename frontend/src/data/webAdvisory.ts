@@ -1,0 +1,372 @@
+// Web・AI 顧問の販売ページ（LP）と、広告の案内ページの文言（日本語・英語。2026-12-13 claude-hub Issue #177）
+// - 中身は 2026-12-13 に運営者と決めたもの（claude-hub #50・#177）。申込・支払いの仕組みは #175（docs/payments/ADVISORY_DESIGN.md）
+// - 料金の数字はここに書かない。申込ページと同じく、データベースの advisory_offer() をページを開いてから読む（components/advisory/AdvisoryOffer.tsx）
+// - 回数・時間（月4回・45分・60分・4時間など）は利用規約（data/advisoryTerms.ts）と同じにする。tests/webAdvisory.test.mjs で突き合わせる
+// - 申込フォームは日本語だけ（0013 #6）。英語のページからは日本語の申込ページへ案内する
+// - 代表の名前は /business/web/ 以下でだけ出してよい（0013）。このページでは出さない
+// - 実績・お客様の声は、承諾を得た実例ができるまで出さない
+// 注: Node のテストからも読むため、値の import をしない（型だけ）
+import type { Locale } from "@/lib/i18n";
+
+/** Web・AI 顧問の販売ページ・広告の案内ページ（日本語・英語） */
+export const advisoryLpPath = "/business/web/advisory/";
+export const adsLpPath = "/business/web/ads/";
+
+type Item = { title: string; body: string };
+type Faq = { q: string; a: string };
+
+export type AdvisoryLpCopy = {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; titleParts: readonly string[]; lead: string; forWhom: string; toPricing: string };
+  benefits: { heading: string; items: readonly Item[] };
+  start: { heading: string; lead: string; items: readonly Item[] };
+  monthly: { heading: string; lead: string; items: readonly Item[]; build: Item & { examples: readonly string[]; over: string } };
+  excludes: { heading: string; items: readonly string[]; costsHeading: string; costs: readonly string[] };
+  pricing: {
+    heading: string;
+    lead: string;
+    notes: readonly string[];
+    minTerm: (months: number) => string;
+    refund: string;
+  };
+  flow: { heading: string; lead: string; steps: readonly Item[] };
+  faq: { heading: string; items: readonly Faq[]; contact: string };
+  links: { terms: string; commerce: string; ads: string; entry: string };
+};
+
+/** 料金の表（components/advisory/AdvisoryOffer.tsx が使う。数字はデータベースから） */
+export type AdvisoryOfferCopy = {
+  caption: string;
+  plan: string;
+  perMonth: string;
+  total: string;
+  saving: string;
+  none: string;
+  names: { monthly: string; semiannual: string; annual: string };
+  every: { monthly: string; semiannual: string; annual: string };
+  lessThanMonthly: (yen: string) => string;
+  yen: (n: number) => string;
+  loading: string;
+  loadFailed: string;
+  preparing: string;
+  closed: string;
+  apply: string;
+  /** 英語のページだけ: 申込フォームが日本語だけであることの注記（日本語のページは空） */
+  applyJaNote: string;
+};
+
+const ja: AdvisoryLpCopy = {
+  meta: {
+    title: "Web・AI 顧問",
+    description: "STRAURA の Web・AI 顧問。ホームページの更新を業者に頼まず、ご自身の AI で直せるよう、使い方をお伝えして毎月見守ります。楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。",
+  },
+  hero: {
+    eyebrow: "STRAURA Web・AI 顧問",
+    titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
+    lead: "Web・AI 顧問は、お客様がご自身の AI（Claude など）でホームページを更新できるよう、直し方をお伝えし、毎月見守るサービスです。更新を代わりに行うサービスではありません。",
+    forWhom: "以前に作ったホームページの更新を、そのたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方に向けています。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+    toPricing: "料金と払い方を見る",
+  },
+  benefits: {
+    heading: "顧問で変わること",
+    items: [
+      { title: "更新を待たなくてよくなる", body: "文章や写真の差し替えのたびに業者へ頼む費用と、返事を待つ時間がなくなります。" },
+      { title: "サイト以外の事務も軽くなる", body: "定例の相談では、案内文やメールの下書きなど、ホームページ以外の事務に AI を使う方法もお伝えします。" },
+      { title: "海外向けのページを足せる", body: "英語などのページを、ご自身の AI で作って足していく方法をお伝えします。" },
+      { title: "効き目が毎月数字で分かる", body: "毎月1枚の報告で、訪問者数と問い合わせ数、来月やると良いことを1つお伝えします。" },
+    ],
+  },
+  start: {
+    heading: "最初の1か月",
+    lead: "はじめに、お客様のホームページに合わせた道具を用意し、最初の更新を一緒に行います。",
+    items: [
+      { title: "AI 用の取扱説明書（ZIP ファイル）", body: "そのホームページ専用の説明書です。サイトの決まり、直し方の手順、文章の調子、画像の扱いをまとめます。お客様の AI に読ませて使います。" },
+      { title: "ビデオ通話で最初の更新（60分）", body: "画面を見ながら、お客様ご自身の手で最初の更新を終えるところまで一緒に進めます。" },
+    ],
+  },
+  monthly: {
+    heading: "毎月やること",
+    lead: "2か月目からは、お客様が自分で直すのを見守り、困ったところを一緒に解決します。",
+    items: [
+      { title: "定例の相談（月1回・オンライン45分）", body: "これからの更新の予定や、AI の使い方の相談に乗ります。" },
+      { title: "チャットでの相談（平日）", body: "平日にいただいたご相談には、次の営業日までにお返事します。" },
+      { title: "公開前の確認（月4回まで）", body: "AI で直したところを、公開の前に確認します。" },
+      { title: "月1枚の報告", body: "訪問者数・問い合わせ数と、来月やると良いことを1つお伝えします。" },
+    ],
+    build: {
+      title: "3か月に1つ、小さな仕組みづくり（作業4時間まで）",
+      body: "3か月に1つ、ホームページの小さな仕組みを一緒に作ります。",
+      examples: ["予約や修理受付のフォーム", "問い合わせへの自動の返信", "SNS の告知文の下書きの手順", "英語のページ"],
+      over: "4時間を超えるものは、内容をうかがって別にお見積もりします。",
+    },
+  },
+  excludes: {
+    heading: "顧問に含まれないこと",
+    items: [
+      "独自のシステムの開発（STRAURA の楽譜検索や管理画面などの仕組みはお渡ししません）",
+      "毎回の更新の代行",
+      "法律・税金についての助言",
+      "24時間の対応",
+    ],
+    costsHeading: "別にかかる費用",
+    costs: ["お客様がお使いになる AI（Claude など）の利用料は、お客様のご負担です。", "ドメイン・サーバーなど、ホームページを公開しておくための費用は、今までどおりお客様のご負担です。"],
+  },
+  pricing: {
+    heading: "料金と払い方",
+    lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。",
+    notes: ["料金は税込みです。お支払いはクレジットカードだけです。", "どの払い方も、期間ごとに自動で更新します。", "解約は、お支払いの管理画面（Stripe）からいつでも手続きでき、今の期間の終わりで解約になります。", "お支払いが止まった場合は、再請求のあと自動で解約になります。"],
+    minTerm: (months: number) => `月払いは、最初の${months}か月が最低期間です。`,
+    refund: "途中で解約した場合の返金の扱いは準備中です。決まりしだい利用規約に載せ、それまでお申し込みの受付は始めません。",
+  },
+  flow: {
+    heading: "お申し込みから始めるまで",
+    lead: "ほかの会社で作ったホームページからの乗り換えも、同じ流れで始めます。",
+    steps: [
+      { title: "お申し込み", body: "払い方を選び、カードでお支払いいただきます。" },
+      { title: "今のサイトの確認", body: "ホームページがどこに置かれているか、更新できる権限があるかを一緒に確かめます。今の制作会社への確認は、お客様からお願いします。" },
+      { title: "取扱説明書のお渡し", body: "確認した内容をもとに、AI 用の取扱説明書を作ってお渡しします。" },
+      { title: "最初の更新", body: "ビデオ通話（60分）で、最初の更新を一緒に行います。翌月からは毎月の顧問に移ります。" },
+    ],
+  },
+  faq: {
+    heading: "よくある質問",
+    items: [
+      { q: "どの AI を使えばよいですか。", a: "Claude をおすすめしていますが、ほかの AI でもかまいません。AI の利用料はお客様のご負担です。無料のプランで足りるかは、ホームページの作りと更新の量によって変わるので、最初の1か月で一緒に確かめます。" },
+      { q: "更新を代わりにやってもらえますか。", a: "毎回の更新の代行はしていません。お客様がご自身で直せるよう、直し方をお伝えし、AI で直したところを公開の前に確認します（月4回まで）。" },
+      { q: "ほかの会社で作ったホームページでも申し込めますか。", a: "申し込めます。ホームページの作りによって、AI で直せる範囲が変わります。お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りいただければ、対応できるかをお答えします。" },
+      { q: "途中でやめられますか。", a: "期間ごとに自動で更新し、お支払いの管理画面（Stripe）からいつでも解約の手続きができます。解約は今の期間の終わりになります。月払いには最低期間があります（料金の欄をご覧ください）。途中で解約した場合の返金の扱いは準備中です。" },
+      { q: "楽譜ページに広告を出せますか。", a: "顧問の料金には広告は含まれません。顧問をご契約の方は、別料金のオプションで STRAURA の楽譜ページに広告を出せます。" },
+      { q: "ホームページを新しく作るところから頼めますか。", a: "新しく作る場合は、ホームページ制作のパッケージ、または企業・事業者向けの個別のお見積もりをご覧ください。" },
+    ],
+    contact: "対応できるかのご相談は、お問い合わせから",
+  },
+  links: { terms: "Web・AI 顧問の利用規約", commerce: "特定商取引法に基づく表示", ads: "楽譜ページの広告", entry: "ホームページ制作の入口へ" },
+};
+
+const en: AdvisoryLpCopy = {
+  meta: {
+    title: "Web & AI advisory",
+    description: "STRAURA's Web & AI advisory: learn to update your website with your own AI instead of asking a web company each time, with monthly guidance. For small music businesses such as instrument shops, workshops and music schools.",
+  },
+  hero: {
+    eyebrow: "STRAURA Web & AI advisory",
+    titleParts: ["Update your own website, ", "without waiting ", "for a web company."],
+    lead: "The Web & AI advisory teaches you to update your website with your own AI (such as Claude) and supports you every month. We do not make the updates for you.",
+    forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
+    toPricing: "See prices and payment options",
+  },
+  benefits: {
+    heading: "What changes with the advisory",
+    items: [
+      { title: "No more waiting for updates", body: "You no longer pay a web company or wait for a reply each time you change text or photos." },
+      { title: "Lighter office work", body: "In the monthly meeting, we also show how to use AI for work beyond the website, such as notices and email drafts." },
+      { title: "Pages for overseas visitors", body: "We show you how to create pages in English and other languages with your own AI." },
+      { title: "Monthly numbers", body: "A one-page monthly report shows visitors, inquiries and one thing worth doing next month." },
+    ],
+  },
+  start: {
+    heading: "The first month",
+    lead: "We prepare tools made for your website and do the first update together.",
+    items: [
+      { title: "An AI manual for your website (ZIP file)", body: "A manual made only for your website: its rules, how to make changes, the writing tone and how to handle images. You give it to your AI to read." },
+      { title: "First update over a video call (60 minutes)", body: "Looking at the screen together, you finish your first update with your own hands." },
+    ],
+  },
+  monthly: {
+    heading: "Every month",
+    lead: "From the second month, we support you as you make changes yourself and solve problems together.",
+    items: [
+      { title: "A regular meeting (once a month, 45 minutes online)", body: "We talk about your upcoming updates and how to use AI." },
+      { title: "Chat support (weekdays)", body: "Questions sent on a weekday are answered by the next business day." },
+      { title: "Checks before publishing (up to 4 times a month)", body: "We check the changes you made with AI before they go live." },
+      { title: "A one-page monthly report", body: "Visitors, inquiries and one thing worth doing next month." },
+    ],
+    build: {
+      title: "One small feature every 3 months (up to 4 hours of work)",
+      body: "Every 3 months, we build one small feature for your website together.",
+      examples: ["A booking or repair request form", "Automatic replies to inquiries", "Steps for drafting social media announcements", "An English page"],
+      over: "Work beyond 4 hours is quoted separately after we hear the details.",
+    },
+  },
+  excludes: {
+    heading: "Not included",
+    items: [
+      "Custom system development (we do not provide STRAURA's own systems, such as the score search or the admin screens)",
+      "Making each update for you",
+      "Legal or tax advice",
+      "24-hour support",
+    ],
+    costsHeading: "Other costs",
+    costs: ["The fees for the AI you use (such as Claude) are paid by you.", "Costs of keeping your website online, such as the domain and server, remain yours as before."],
+  },
+  pricing: {
+    heading: "Prices and payment options",
+    lead: "Choose one of three payment options. The longer the prepaid period, the lower the price per month.",
+    notes: ["Prices include tax. Payment is by credit card only.", "Every option renews automatically at the end of each period.", "You can cancel at any time from the payment management page (Stripe); the cancellation takes effect at the end of the current period.", "If a payment fails, the contract ends automatically after the retry attempts."],
+    minTerm: (months: number) => `Monthly payment has a minimum term of the first ${months} months.`,
+    refund: "Refunds for cancellations during a period are still being decided. We will add them to the terms of service, and we will not start accepting applications until then.",
+  },
+  flow: {
+    heading: "From application to the start",
+    lead: "Switching from a website built by another company follows the same steps.",
+    steps: [
+      { title: "Apply", body: "Choose a payment option and pay by card (the application form is in Japanese)." },
+      { title: "Check your current website", body: "We check together where your website is hosted and whether you have the rights to update it. Please ask your current web company yourself where needed." },
+      { title: "Receive the AI manual", body: "We create the AI manual for your website based on what we checked." },
+      { title: "First update", body: "We do the first update together over a video call (60 minutes). From the next month, the monthly advisory begins." },
+    ],
+  },
+  faq: {
+    heading: "Frequently asked questions",
+    items: [
+      { q: "Which AI should I use?", a: "We recommend Claude, but other AI tools are fine too. The AI fees are paid by you. Whether a free plan is enough depends on your website and how often you update it; we check this together in the first month." },
+      { q: "Can you make the updates for me?", a: "We do not make each update for you. We teach you how to make changes yourself and check your AI-made changes before publishing (up to 4 times a month)." },
+      { q: "Can I apply with a website built by another company?", a: "Yes. What your AI can change depends on how the website is built. Before applying, send us your website address through the contact page and we will tell you whether we can help." },
+      { q: "Can I stop partway?", a: "The contract renews automatically each period, and you can cancel at any time from the payment management page (Stripe). The cancellation takes effect at the end of the current period. Monthly payment has a minimum term (see the prices section). Refunds for cancellations during a period are still being decided." },
+      { q: "Can I place an ad on the score pages?", a: "The advisory price does not include ads. Advisory clients can place ads on STRAURA's score pages as a separately priced option." },
+      { q: "Can you build a new website from scratch?", a: "For a new website, see the website production package or the individually quoted plans for companies and businesses." },
+    ],
+    contact: "Ask through the contact page whether we can help",
+  },
+  links: { terms: "Web & AI advisory terms of service (Japanese only)", commerce: "Legal notice (Specified Commercial Transactions Act)", ads: "Ads on the score pages", entry: "Back to website production" },
+};
+
+export function advisoryLpCopy(locale: Locale): AdvisoryLpCopy {
+  return locale === "ja" ? ja : en;
+}
+
+const offerJa: AdvisoryOfferCopy = {
+  caption: "払い方と料金（税込）",
+  plan: "払い方",
+  perMonth: "1か月あたり",
+  total: "お支払いの総額（1回分）",
+  saving: "月払いとの差",
+  none: "—",
+  names: { monthly: "月払い", semiannual: "6か月払い（前払い）", annual: "12か月払い（前払い）" },
+  every: { monthly: "毎月", semiannual: "6か月ごと", annual: "12か月ごと" },
+  lessThanMonthly: (yen: string) => `月払いより${yen}少ない`,
+  yen: (n: number) => `${n.toLocaleString("ja-JP")}円`,
+  loading: "料金を読み込んでいます…",
+  loadFailed: "料金を読み込めませんでした。時間をおいて、ページを開き直してください。",
+  preparing: "料金は準備中です。決まりしだい、このページでお知らせします。",
+  closed: "現在、新しいお申し込みを受け付けていません。受付を始めるときは、このページでお知らせします。",
+  apply: "お申し込みへ進む",
+  applyJaNote: "",
+};
+
+const offerEn: AdvisoryOfferCopy = {
+  caption: "Payment options and prices (tax included)",
+  plan: "Payment option",
+  perMonth: "Per month",
+  total: "Total per payment",
+  saving: "Compared with monthly",
+  none: "—",
+  names: { monthly: "Monthly", semiannual: "Every 6 months (prepaid)", annual: "Every 12 months (prepaid)" },
+  every: { monthly: "every month", semiannual: "every 6 months", annual: "every 12 months" },
+  lessThanMonthly: (yen: string) => `${yen} less than monthly`,
+  yen: (n: number) => `¥${n.toLocaleString("en-US")}`,
+  loading: "Loading prices…",
+  loadFailed: "We could not load the prices. Please reopen the page later.",
+  preparing: "Prices are being prepared. We will announce them on this page.",
+  closed: "We are not accepting new applications at the moment. We will announce on this page when we start.",
+  apply: "Apply (Japanese page)",
+  applyJaNote: "The application form is in Japanese only.",
+};
+
+export function advisoryOfferCopy(locale: Locale): AdvisoryOfferCopy {
+  return locale === "ja" ? offerJa : offerEn;
+}
+
+// ── 広告の案内ページ ──
+// 1. 楽譜ページの広告枠（Web・AI 顧問の契約者のオプション。#175 で作った仕組み）
+// 2. 地域の広告枠（講師検索。仕組みはまだ無いので「準備中」とだけ書く。料金も出さない）
+// 講師からは広告料・掲載料を取らない（CLAUDE.md の講師ディレクトリの不変ルール）。講師登録のページにはこの案内を置かない
+export type AdsLpCopy = {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; title: string; lead: string };
+  score: {
+    heading: string;
+    lead: string;
+    facts: readonly Item[];
+    priceHeading: string;
+    price: readonly string[];
+    howHeading: string;
+    how: readonly string[];
+    toAdvisory: string;
+    contact: string;
+  };
+  local: { heading: string; label: string; body: readonly string[] };
+  links: { terms: string; privacy: string };
+};
+
+const adsJa: AdsLpCopy = {
+  meta: {
+    title: "楽譜ページの広告",
+    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。料金は表示回数で決まります。",
+  },
+  hero: {
+    eyebrow: "STRAURA の広告",
+    title: "楽譜ページに、楽器店・工房の広告を",
+    lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ広告を届けられます。",
+  },
+  score: {
+    heading: "楽譜ページの広告枠（Web・AI 顧問のオプション）",
+    lead: "Web・AI 顧問をご契約の方だけが付けられる、別料金のオプションです。",
+    facts: [
+      { title: "出る場所", body: "日本語の楽譜ページの、出典の下にある広告の位置です。「広告」と表示し、ダウンロードのボタンの隣には置きません。" },
+      { title: "分野ごと", body: "楽器の分野ごとに出します。1社が出せるのは、その分野の表示の3分の1までで、1つの分野に出せるのは3社までです。" },
+      { title: "数字のお知らせ", body: "表示回数とクリック数を毎月数えてお知らせします。" },
+      { title: "載せる前の確認", body: "画像と文は、載せる前に STRAURA が確認します。載せられない業種や表現は、利用規約に書いています。" },
+    ],
+    priceHeading: "料金",
+    price: ["月額は、1か月に表示する回数の上限と、表示1,000回あたりの単価で決まります（上限 ÷ 1,000 × 単価）。", "単価と上限、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、毎月自動で更新します。Web・AI 顧問を解約すると、広告枠も止まります。"],
+    howHeading: "お申し込みのしかた",
+    how: ["Web・AI 顧問をご契約のうえ、お問い合わせから「広告枠を付けたい」とご連絡ください。", "分野と内容をうかがい、お支払いの画面のリンクをお送りします。"],
+    toAdvisory: "Web・AI 顧問を見る",
+    contact: "ご契約中の方のお問い合わせ",
+  },
+  local: {
+    heading: "地域の広告枠",
+    label: "準備中",
+    body: ["講師検索で、検索された地域に近い楽器店・工房の広告を出す枠を準備しています。料金と始める時期は、決まりしだいこのページでお知らせします。", "講師の方から広告料や掲載料をいただくことはありません。"],
+  },
+  links: { terms: "広告の掲載基準（Web・AI 顧問の利用規約）", privacy: "プライバシーポリシー" },
+};
+
+const adsEn: AdsLpCopy = {
+  meta: {
+    title: "Ads on the score pages",
+    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The price is based on the number of impressions.",
+  },
+  hero: {
+    eyebrow: "Advertising on STRAURA",
+    title: "Ads for instrument shops and workshops on the score pages",
+    lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
+  },
+  score: {
+    heading: "Ad slots on the score pages (a Web & AI advisory option)",
+    lead: "A separately priced option available only to Web & AI advisory clients.",
+    facts: [
+      { title: "Where ads appear", body: "In the ad position below the source information on the Japanese score pages. Ads are labeled \"Ad\" and are never placed next to the download buttons." },
+      { title: "By field", body: "Ads are shown by instrument field. One company can take up to one third of the impressions in a field, and up to three companies can advertise in one field." },
+      { title: "Monthly numbers", body: "We count impressions and clicks every month and report them to you." },
+      { title: "Review before publishing", body: "STRAURA reviews the image and text before publishing. Businesses and expressions we cannot accept are listed in the terms of service." },
+    ],
+    priceHeading: "Price",
+    price: ["The monthly price is set by the monthly impression limit and the price per 1,000 impressions (limit ÷ 1,000 × unit price).", "We tell you the unit price, the limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. If you cancel the Web & AI advisory, the ad slot also stops."],
+    howHeading: "How to apply",
+    how: ["Sign up for the Web & AI advisory, then tell us through the contact page that you would like an ad slot.", "After hearing your field and content, we send you a link to the payment page."],
+    toAdvisory: "See the Web & AI advisory",
+    contact: "Contact (for advisory clients)",
+  },
+  local: {
+    heading: "Local ad slots",
+    label: "Coming soon",
+    body: ["We are preparing ad slots that show instrument shops and workshops near the area searched in the teacher search. We will announce the prices and start date on this page.", "Teachers are never charged advertising or listing fees."],
+  },
+  links: { terms: "Ad guidelines (Web & AI advisory terms, Japanese only)", privacy: "Privacy policy" },
+};
+
+export function adsLpCopy(locale: Locale): AdsLpCopy {
+  return locale === "ja" ? adsJa : adsEn;
+}

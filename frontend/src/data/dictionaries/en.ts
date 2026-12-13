@@ -554,6 +554,7 @@ export const en: Dictionary = {
           paragraphs: [
             "The Site uses Google AdSense, a third-party advertising service. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to the Site or other websites.",
             "Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to the Site and/or other sites on the Internet. You can opt out of personalised advertising in My Ad Center (https://myadcenter.google.com/). For details, see Google’s Advertising policies page (https://policies.google.com/technologies/ads).",
+            "Some ad slots on the score pages (Japanese pages only) may show, in addition to Google AdSense, ads from businesses that contract directly with STRAURA. For these ads we count impressions and clicks, but we do not store information that identifies the viewer (such as cookies). To prevent overcounting, we count requests from each source; for this, we store only an irreversibly converted form of the IP address.",
           ],
         },
         {
@@ -607,7 +608,7 @@ export const en: Dictionary = {
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added).",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -653,7 +654,7 @@ export const en: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Notice under the Specified Commercial Transactions Act",
-      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production).",
+      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production, Web & AI advisory, ad slots on the score pages).",
       sections: [
         { heading: "Seller", items: ["STRAURA"] },
         { heading: "Person in charge, address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
@@ -667,9 +668,11 @@ export const en: Dictionary = {
         { heading: "Cancellation and refunds (lessons)", items: ["If you let us know by the day before the lesson, you can cancel free of charge (any amount paid is refunded in full) or reschedule.", "Cancellations on the day of the lesson are charged at half the lesson fee."] },
         { heading: "Cancellation and refunds (performances)", items: ["We explain these individually when we send a quote."] },
         { heading: "Cancellation and refunds (website production)", items: ["You can cancel free of charge at any time before payment.", "After payment, we refund the full amount if you cancel before production starts. Cancellations after production starts (after we finalise the specification and notify you by email) cannot be refunded.", "See the website production terms for details."] },
+        { heading: "Web & AI advisory and ad slots on the score pages (prices and payment)", items: ["The advisory prices are shown on the application page (tax included, JPY). The price of an ad slot on the score pages is given to you individually before you apply (tax included, JPY).", "Payment is by credit card only. For the advisory, you pay for the first period when you apply and are then charged automatically every period (1, 6 or 12 months). Ad slots are charged automatically every month.", "For the advisory, we contact you to schedule the first meeting after your payment is confirmed. Ads start appearing after payment and a review of the ad content.", "For the advisory, the fees for the AI services you use are paid by you."] },
+        { heading: "Cancellation and refunds (Web & AI advisory, ad slots)", items: ["Contracts renew automatically each period. You can cancel from the payment management page (Stripe); the cancellation takes effect at the end of the current period. The minimum term for monthly payment is shown on the application page.", "Refunds for cancellations during a period are still being decided. We will not accept applications until this is settled.", "If you cancel the advisory, the ad slot also stops.", "For details, see the Web & AI advisory terms of service (Japanese only)."] },
         { heading: "Requirements", items: ["Deliverables are PDF (scores) or WAV (audio) files. Please make sure you can open or play them."] },
       ],
-      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). Revised: 13 December 2026 (Web & AI advisory and ad slots on the score pages added). This translation is provided for reference only; the Japanese version prevails.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {

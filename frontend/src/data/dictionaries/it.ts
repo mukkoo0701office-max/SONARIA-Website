@@ -552,6 +552,7 @@ export const it: Dictionary = {
           paragraphs: [
             "Il Sito utilizza Google AdSense, un servizio pubblicitario di terze parti. I fornitori di terze parti, tra cui Google, utilizzano cookie per pubblicare annunci basati sulle tue visite precedenti al Sito o ad altri siti web.",
             "Grazie ai cookie pubblicitari, Google e i suoi partner possono pubblicare annunci basati sulle tue visite al Sito e/o ad altri siti Internet. Puoi disattivare la pubblicità personalizzata in Il mio Centro annunci (https://myadcenter.google.com/). Per maggiori dettagli, consulta la pagina delle norme pubblicitarie di Google (https://policies.google.com/technologies/ads).",
+            "Alcuni spazi pubblicitari delle pagine degli spartiti (solo nelle pagine in giapponese) possono mostrare, oltre a Google AdSense, annunci di aziende che hanno un contratto diretto con STRAURA. Per questi annunci contiamo le visualizzazioni e i clic, ma non conserviamo informazioni che identificano chi visita la pagina (come i cookie). Per evitare conteggi eccessivi contiamo le richieste di ciascuna origine; a questo scopo conserviamo l’indirizzo IP solo in una forma convertita in modo irreversibile.",
           ],
         },
         {
@@ -605,7 +606,7 @@ export const it: Dictionary = {
           paragraphs: ["Possiamo aggiornare la presente informativa quando necessario. Le modifiche hanno effetto dalla pubblicazione su questa pagina."],
         },
       ],
-      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni). Modificata il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube) nelle pagine delle opere).",
+      footnote: "Redatta il 28 novembre 2026, modificata il 29 novembre 2026 (aggiunti pagamenti e allegati). Modificata l’8 dicembre 2026 (sezione sull’accesso dal SEE e da altre regioni corretta per rispecchiare la situazione attuale). Modificata il 13 dicembre 2026 (aggiunto il conteggio di visualizzazioni e clic degli spazi pubblicitari nelle pagine degli spartiti). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese. Modificata il 9 dicembre 2026 (fornitore di distribuzione sostituito con Cloudflare; aggiunte la modalità di consenso e la gestione del consenso per i visitatori dal SEE e da altre regioni). Modificata il 12 dicembre 2026 (aggiunti i video delle esecuzioni (YouTube) nelle pagine delle opere).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -651,7 +652,7 @@ export const it: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Informazioni ai sensi della legge giapponese su determinate transazioni commerciali",
-      lead: "Informazioni richieste dalla legge giapponese sui servizi a pagamento di STRAURA (lezioni, diteggiature e arcate, registrazione, esibizioni, creazione di siti web).",
+      lead: "Informazioni richieste dalla legge giapponese sui servizi a pagamento di STRAURA (lezioni, diteggiature e arcate, registrazione, esibizioni, creazione di siti web, consulenza web e IA, spazi pubblicitari nelle pagine degli spartiti).",
       sections: [
         { heading: "Venditore", items: ["STRAURA"] },
         { heading: "Responsabile, indirizzo e numero di telefono", items: ["Li comunichiamo senza indugio su richiesta. Contattaci tramite la pagina dei contatti."] },
@@ -665,9 +666,11 @@ export const it: Dictionary = {
         { heading: "Annullamento e rimborso (lezioni)", items: ["Se avvisi entro il giorno prima della lezione, puoi disdire gratuitamente (rimborsiamo integralmente quanto pagato) o spostarla.", "La disdetta nel giorno della lezione costa la metà della tariffa."] },
         { heading: "Annullamento e rimborso (esibizioni)", items: ["Li comunichiamo individualmente con il preventivo."] },
         { heading: "Annullamento e rimborso (creazione di siti web)", items: ["Prima del pagamento puoi annullare gratuitamente in qualsiasi momento.", "Dopo il pagamento rimborsiamo l’intero importo se annulli prima dell’inizio della creazione. Dopo l’inizio (specifiche definite e avviso via e-mail) non è previsto alcun rimborso.", "Per i dettagli consulta le condizioni per la creazione di siti web."] },
+        { heading: "Consulenza web e IA e spazi pubblicitari nelle pagine degli spartiti (prezzi e pagamento)", items: ["I prezzi della consulenza sono indicati nella pagina di iscrizione (tasse incluse, JPY). Il prezzo di uno spazio pubblicitario nelle pagine degli spartiti ti viene comunicato individualmente prima dell’iscrizione (tasse incluse, JPY).", "Il pagamento è solo con carta di credito. Per la consulenza paghi il primo periodo al momento dell’iscrizione; in seguito l’addebito è automatico a ogni periodo (1, 6 o 12 mesi). Gli spazi pubblicitari sono addebitati automaticamente ogni mese.", "Per la consulenza, dopo la conferma del pagamento ti contattiamo per fissare il primo incontro. L’annuncio viene pubblicato dopo il pagamento e la verifica del contenuto.", "Per la consulenza, i costi dei servizi di IA che usi sono a tuo carico."] },
+        { heading: "Disdetta e rimborso (consulenza web e IA, spazi pubblicitari)", items: ["I contratti si rinnovano automaticamente a ogni periodo. Puoi disdire dalla pagina di gestione dei pagamenti (Stripe); la disdetta ha effetto alla fine del periodo in corso. La durata minima del pagamento mensile è indicata nella pagina di iscrizione.", "Il rimborso in caso di disdetta a metà periodo è ancora in fase di definizione. Fino ad allora non accettiamo iscrizioni.", "Se disdici la consulenza, si ferma anche lo spazio pubblicitario.", "Per i dettagli, consulta le condizioni d’uso della consulenza web e IA (solo in giapponese)."] },
         { heading: "Requisiti", items: ["I file consegnati sono PDF (spartiti) o WAV (audio). Assicurati di poterli aprire o riprodurre."] },
       ],
-      footnote: "Redatta il 29 novembre 2026. Modificata il 10 dicembre 2026 (aggiunta la creazione di siti web). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
+      footnote: "Redatta il 29 novembre 2026. Modificata il 10 dicembre 2026 (aggiunta la creazione di siti web). Modificata il 13 dicembre 2026 (aggiunti la consulenza web e IA e gli spazi pubblicitari nelle pagine degli spartiti). La presente traduzione ha valore puramente informativo; fa fede la versione in giapponese.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
