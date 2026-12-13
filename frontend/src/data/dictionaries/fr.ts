@@ -548,10 +548,11 @@ export const fr: Dictionary = {
           ],
         },
         {
-          heading: "4. Publicité (Google AdSense)",
+          heading: "4. Publicité (Google AdSense et annonces d’entreprises ayant un contrat direct avec STRAURA)",
           paragraphs: [
             "Le Site utilise Google AdSense, un service publicitaire tiers. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites antérieures sur le Site ou sur d’autres sites web.",
             "Grâce aux cookies publicitaires, Google et ses partenaires peuvent diffuser des annonces en fonction de vos visites sur le Site et/ou sur d’autres sites Internet. Vous pouvez désactiver la publicité personnalisée dans Mon centre publicités (https://myadcenter.google.com/). Pour en savoir plus, consultez la page des règles publicitaires de Google (https://policies.google.com/technologies/ads).",
+            "Certains emplacements publicitaires des pages de partitions (pages en japonais uniquement) peuvent afficher, en plus de Google AdSense, des annonces d’entreprises ayant conclu un contrat directement avec STRAURA. Pour ces annonces, nous comptons les affichages et les clics, mais nous ne conservons aucune information permettant d’identifier le visiteur (cookies, etc.). Pour éviter les comptages excessifs, nous comptons les requêtes par source ; à cette fin, nous ne conservons l’adresse IP que sous une forme convertie de manière irréversible.",
           ],
         },
         {
@@ -605,7 +606,7 @@ export const fr: Dictionary = {
           paragraphs: ["Nous pouvons mettre à jour cette politique si nécessaire. Les modifications prennent effet dès leur publication sur cette page."],
         },
       ],
-      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi. Modifiée le 9 décembre 2026 (prestataire de diffusion remplacé par Cloudflare ; ajout du mode Consentement et de la gestion du consentement pour les visiteurs de l’EEE, etc.). Modifiée le 12 décembre 2026 (ajout des vidéos d’interprétation (YouTube) sur les pages d’œuvres).",
+      footnote: "Établie le 28 novembre 2026, modifiée le 29 novembre 2026 (ajout des paiements et des pièces jointes). Modifiée le 8 décembre 2026 (section sur l’accès depuis l’EEE, etc., corrigée pour refléter la situation actuelle). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi. Modifiée le 9 décembre 2026 (prestataire de diffusion remplacé par Cloudflare ; ajout du mode Consentement et de la gestion du consentement pour les visiteurs de l’EEE, etc.). Modifiée le 12 décembre 2026 (ajout des vidéos d’interprétation (YouTube) sur les pages d’œuvres). Modifiée le 13 décembre 2026 (ajout du comptage des affichages et des clics des emplacements publicitaires sur les pages de partitions).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -651,7 +652,7 @@ export const fr: Dictionary = {
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Mentions prévues par la loi japonaise sur certaines transactions commerciales",
-      lead: "Informations exigées par la loi japonaise concernant les services payants de STRAURA (cours, doigtés et coups d’archet, enregistrement, prestations, création de site web).",
+      lead: "Informations exigées par la loi japonaise concernant les services payants de STRAURA (cours, doigtés et coups d’archet, enregistrement, prestations, création de site web, conseil web et IA, emplacements publicitaires sur les pages de partitions).",
       sections: [
         { heading: "Vendeur", items: ["STRAURA"] },
         { heading: "Responsable, adresse et numéro de téléphone", items: ["Nous les communiquons sans délai sur demande. Contactez-nous via la page de contact."] },
@@ -665,9 +666,11 @@ export const fr: Dictionary = {
         { heading: "Annulation et remboursement (cours)", items: ["Si vous prévenez au plus tard la veille du cours, l’annulation est gratuite (tout montant payé est intégralement remboursé) ou le cours peut être reporté.", "Une annulation le jour du cours est facturée la moitié du tarif."] },
         { heading: "Annulation et remboursement (prestations)", items: ["Nous les indiquons individuellement lors du devis."] },
         { heading: "Annulation et remboursement (création de site web)", items: ["Avant le paiement, vous pouvez annuler gratuitement à tout moment.", "Après le paiement, nous remboursons l’intégralité si vous annulez avant le début de la création. Après le début de la création (spécification finalisée et notification par e-mail), aucun remboursement n’est possible.", "Voir les conditions de création de site web pour plus de détails."] },
+        { heading: "Conseil web et IA et emplacements publicitaires sur les pages de partitions (prix et paiement)", items: ["Les prix du conseil figurent sur la page d’inscription (taxes comprises, JPY). Le prix d’un emplacement publicitaire sur les pages de partitions vous est communiqué individuellement avant l’inscription (taxes comprises, JPY).", "Le paiement se fait uniquement par carte bancaire. Pour le conseil, vous payez la première période lors de l’inscription, puis le prélèvement est automatique à chaque période (1, 6 ou 12 mois). Les emplacements publicitaires sont facturés automatiquement chaque mois.", "Pour le conseil, nous vous contactons après confirmation du paiement pour fixer le premier rendez-vous. La publicité est diffusée après le paiement et la vérification de son contenu.", "Pour le conseil, les frais des services d’IA que vous utilisez sont à votre charge."] },
+        { heading: "Résiliation et remboursement (conseil web et IA, emplacements publicitaires)", items: ["Le conseil web et IA est renouvelé automatiquement à chaque période. Vous pouvez résilier depuis la page de gestion des paiements (Stripe) ; la résiliation prend effet à la fin de la période en cours. La durée minimale d’engagement en paiement mensuel est indiquée sur la page d’inscription.", "Les emplacements publicitaires sont renouvelés automatiquement chaque mois. La manière d’arrêter un seul emplacement publicitaire et le traitement des frais du mois en cours sont encore à l’étude.", "Le remboursement en cas de résiliation en cours de période est encore à l’étude. D’ici là, nous n’acceptons pas d’inscriptions.", "Lorsque le contrat de conseil web et IA prend fin, l’emplacement publicitaire est résilié au même moment.", "Pour plus de détails, consultez les conditions d’utilisation du conseil web et IA (en japonais uniquement)."] },
         { heading: "Conditions techniques", items: ["Les livrables sont des fichiers PDF (partitions) ou WAV (audio). Assurez-vous de pouvoir les ouvrir ou les lire."] },
       ],
-      footnote: "Établie le 29 novembre 2026. Modifiée le 10 décembre 2026 (ajout de la création de site web). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
+      footnote: "Établie le 29 novembre 2026. Modifiée le 10 décembre 2026 (ajout de la création de site web). Modifiée le 13 décembre 2026 (ajout du conseil web et IA et des emplacements publicitaires sur les pages de partitions). Cette traduction est fournie à titre informatif ; seule la version japonaise fait foi.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {

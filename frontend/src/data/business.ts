@@ -27,6 +27,9 @@ export const businessPaths = {
   // 2026-12-10 の整理: 入口（web）の下に、個人向け（personal）と企業・事業者向け（company）を置く。sitemap・言語の切り替え・hreflang に自動で入る
   personal: "/business/web/personal/",
   company: "/business/web/company/",
+  // 2026-12-13（claude-hub Issue #177）: Web・AI 顧問の販売ページと、広告の案内ページ
+  advisory: "/business/web/advisory/",
+  ads: "/business/web/ads/",
   dx: "/business/dx/",
 } as const;
 
