@@ -80,3 +80,28 @@ test("実際のカタログで、題名にある番号を添える番号で繰�
   assert.ok(checked > 300);
   assert.deepEqual(problems, []);
 });
+
+// 2026-12-14：独・仏・西・伊の訳題は作品番号を小文字の「op.」と各言語の番号の印で書く。
+// 同じ番号と見なさないと、title・見出しが「… op. 46 Nr. 2 Op.46-2」と二重になる
+test("訳題の小文字の op. と各言語の番号の印を、同じ作品番号と見なす", () => {
+  const op46 = [{ type: "op", value: "46-2" }];
+  for (const t of [
+    "Slawischer Tanz e-Moll op. 46 Nr. 2",
+    "Danse slave en mi mineur op. 46 n° 2",
+    "Danza eslava en mi menor op. 46 n.º 2",
+    "Danza slava in mi minore op. 46 n. 2",
+  ]) assert.equal(catalogSuffixOf(op46, t), "", t);
+  // 題名に無い番号（Hob.）だけは今までどおり添える
+  assert.equal(
+    catalogSuffixOf([{ type: "op", value: "33-1" }, { type: "hob", value: "III:37" }], "Quatuor à cordes en si mineur, op. 33 n° 1"),
+    "Hob.III:37",
+  );
+  // 曲集：「op. 1 Nr. 1–3」は Op.1 を含む
+  assert.equal(catalogSuffixOf([{ type: "op", value: "1" }], "Streichquartette op. 1 Nr. 1–3"), "");
+  // 番号をまとめて書いたもの：「op. 1 (…), op. 2, op. 3」は Op.1, 2, 3 を全部含む
+  assert.equal(catalogSuffixOf([{ type: "op", value: "1, 2, 3" }], "Schule der Violintechnik op. 1 (Hefte 1–4), op. 2, op. 3"), "");
+  // 番号が違えば添える（op. 46 Nr. 2 は Op.46-1 ではない）
+  assert.equal(catalogSuffixOf([{ type: "op", value: "46-1" }], "Slawischer Tanz e-Moll op. 46 Nr. 2"), "Op.46-1");
+  // 単語の途中の「op.」（例 Shop.1）は作品番号と見なさない
+  assert.equal(catalogSuffixOf([{ type: "op", value: "1" }], "Shop.1"), "Op.1");
+});
