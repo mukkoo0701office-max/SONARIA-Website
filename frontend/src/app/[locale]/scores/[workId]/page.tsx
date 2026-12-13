@@ -12,6 +12,7 @@ import AmazonRelated from "@/components/library/AmazonRelated";
 import AmazonSearchBanner from "@/components/library/AmazonSearchBanner";
 import { amazonItemsFor } from "@/data/affiliate/amazon";
 import BowingBanner from "@/components/library/BowingBanner";
+import { offersBowing } from "@/lib/scores/bowingOffer";
 import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
 import WorkVideo from "@/components/library/WorkVideo";
@@ -317,11 +318,6 @@ export default async function WorkPage({ params }: Props) {
             </ul>
           </div>
         ))}
-        <BowingBanner
-          locale={locale}
-          t={t.bowing}
-          context={{ title: tr(work.title, locale), composer: tr(c.name, locale), workId: work.id, parts: partNames, assets: assets.map((a) => a.id) }}
-        />
       </section>
 
 
@@ -403,6 +399,16 @@ export default async function WorkPage({ params }: Props) {
         </Link>
       </section>
 
+      {/* 運指・運弓付け（STRAURA の有料サービス）の案内。広告ではない。2026-12-13 claude-hub #205 で、ダウンロードのボタンのすぐ下から
+          ここ（誤りの報告の後・関連作品の前）へ移した。上の広告枠とは「誤りの報告」を、最下部の Amazon 枠とは関連作品と「探す」を挟み、
+          ダウンロード・広告のどちらの隣にも置かない。受付がヴァイオリンだけなので、ヴァイオリンの楽譜がある作品だけに出す（offersBowing） */}
+      {offersBowing(work) && (
+        <BowingBanner
+          locale={locale}
+          t={t.bowing}
+          context={{ title: tr(work.title, locale), composer: tr(c.name, locale), workId: work.id, parts: partNames, assets: assets.map((a) => a.id) }}
+        />
+      )}
 
       {/* 回遊: 同じ作曲家・同じ編成の作品（生成済み HTML にリンクを含め、検索エンジンも作品ページへたどれるようにする） */}
       {sameComposer.length > 0 && (

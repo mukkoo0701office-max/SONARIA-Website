@@ -18,8 +18,8 @@ export default function BowingBanner({ locale, t, context }: Props) {
   for (const p of context.parts) params.append("part", p);
   for (const a of context.assets) params.append("asset", a);
   return (
-    <aside className="my-6 rounded-card border border-navy bg-subtle p-[17px]">
-      <h3 className="text-base font-bold text-navy">{t.title}</h3>
+    <aside aria-label={t.title} className="mt-8 rounded-card border border-navy bg-subtle p-[17px]">
+      <h3 className="text-base font-bold text-navy [word-break:auto-phrase]">{t.title}</h3>
       <p className="mt-1.5 text-[13px]">{t.lead}</p>
       <BowingPrices t={t} />
       <Link
