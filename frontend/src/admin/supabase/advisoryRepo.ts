@@ -4,25 +4,29 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md
 import type { AdminRepository } from "../repository";
 import type {
-  AdPlacement, AdStats, AdvisoryCancelReason, AdvisoryConfig, AdvisoryContract, AdvisoryDetail, AdvisoryPlan, AdvisoryPrice, AdvisoryStatus,
+  AdPlacement, AdStats, AdvisoryCancelReason, AdvisoryConfig, AdvisoryContract, AdvisoryDetail, AdvisoryPlan, AdvisoryPrice, AdvisoryService, AdvisoryStatus, SupportPrice,
 } from "../types";
 import { callFunction, rest, SupabaseError, uploadPublicFile } from "./client";
 
 type AdvisoryPart = Pick<
   AdminRepository,
-  | "getAdvisorySettings" | "addAdvisoryPrice" | "setAdvisoryConfig" | "listAdvisory" | "getAdvisory" | "switchAdvisoryPlan"
+  | "getAdvisorySettings" | "addAdvisoryPrice" | "addSupportPrice" | "setAdvisoryConfig" | "listAdvisory" | "getAdvisory" | "switchAdvisoryPlan"
   | "createAdPlacement" | "adCheckoutAgain" | "updateAdPlacement" | "uploadAdImage" | "adStats"
 >;
 
-type ConfigRow = { accepting: boolean; min_months: number; portal_url: string | null; ad_unit_per_mille: number | null; ad_monthly_cap: number | null };
+type ConfigRow = {
+  accepting: boolean; min_months: number; portal_url: string | null; ad_unit_per_mille: number | null; ad_monthly_cap: number | null;
+  support_accepting: boolean; support_min_months: number;
+};
+type SupportPriceRow = { id: string; amount_jpy: number; effective_from: string; note: string | null; created_at: string };
 type PriceRow = { id: string; plan: AdvisoryPlan; months: number; amount_jpy: number; effective_from: string; note: string | null; created_at: string };
 type ContractJson = {
-  id: string; contractNo: string; businessName: string; contactName: string; email: string; plan: AdvisoryPlan; months: number; amount: number;
+  id: string; contractNo: string; service?: AdvisoryService; businessName: string; contactName: string; email: string; plan: AdvisoryPlan; months: number; amount: number;
   status: AdvisoryStatus; minUntil: string | null; periodStart: string | null; periodEnd: string | null; cancelAt: string | null; cancelledAt: string | null;
   cancelReason: AdvisoryCancelReason | null; pendingPlan: AdvisoryPlan | null; pendingAmount: number | null; isTest: boolean; createdAt: string; ads: number; opsFailed?: number;
 };
 type ContractRow = {
-  id: string; contract_no: string; business_name: string; contact_name: string; email: string; plan: AdvisoryPlan; months: number; amount_jpy: number;
+  id: string; contract_no: string; service?: AdvisoryService; business_name: string; contact_name: string; email: string; plan: AdvisoryPlan; months: number; amount_jpy: number;
   status: AdvisoryStatus; min_until: string | null; current_period_start: string | null; current_period_end: string | null; cancel_at: string | null;
   cancelled_at: string | null; cancel_reason: AdvisoryCancelReason | null; pending_plan: AdvisoryPlan | null; pending_amount_jpy: number | null; is_test: boolean; created_at: string;
 };
@@ -40,12 +44,12 @@ type DetailJson = {
 
 const u = <T>(v: T | null | undefined) => (v == null ? undefined : v);
 const fromJson = (c: ContractJson): AdvisoryContract => ({
-  id: c.id, contractNo: c.contractNo, businessName: c.businessName, contactName: c.contactName, email: c.email, plan: c.plan, months: c.months, amount: c.amount,
+  id: c.id, contractNo: c.contractNo, service: c.service ?? "advisory", businessName: c.businessName, contactName: c.contactName, email: c.email, plan: c.plan, months: c.months, amount: c.amount,
   status: c.status, minUntil: u(c.minUntil), periodStart: u(c.periodStart), periodEnd: u(c.periodEnd), cancelAt: u(c.cancelAt), cancelledAt: u(c.cancelledAt),
   cancelReason: u(c.cancelReason), pendingPlan: u(c.pendingPlan), pendingAmount: u(c.pendingAmount), isTest: c.isTest, createdAt: c.createdAt, ads: c.ads, opsFailed: c.opsFailed ?? 0,
 });
 const fromRow = (c: ContractRow, ads: number, opsFailed: number): AdvisoryContract => ({
-  id: c.id, contractNo: c.contract_no, businessName: c.business_name, contactName: c.contact_name, email: c.email, plan: c.plan, months: c.months, amount: c.amount_jpy,
+  id: c.id, contractNo: c.contract_no, service: c.service ?? "advisory", businessName: c.business_name, contactName: c.contact_name, email: c.email, plan: c.plan, months: c.months, amount: c.amount_jpy,
   status: c.status, minUntil: u(c.min_until), periodStart: u(c.current_period_start), periodEnd: u(c.current_period_end), cancelAt: u(c.cancel_at),
   cancelledAt: u(c.cancelled_at), cancelReason: u(c.cancel_reason), pendingPlan: u(c.pending_plan), pendingAmount: u(c.pending_amount_jpy), isTest: c.is_test,
   createdAt: c.created_at, ads, opsFailed,
@@ -59,7 +63,7 @@ export const toPlacement = (a: PlacementRow): AdPlacement => ({
 export function advisoryErrorCode(e: unknown): string {
   const m = e instanceof Error ? e.message : "";
   const known = ["not_admin", "prices_not_set", "past_effective_date", "effective_today_locked", "invalid_state", "same_plan", "advisory_not_active",
-    "ad_price_not_set", "category_full", "ad_already_in_category", "stripe_error", "invalid"];
+    "ad_price_not_set", "category_full", "ad_already_in_category", "stripe_error", "support_price_not_set", "not_advisory", "invalid"];
   return known.find((k) => m.includes(k)) ?? "generic";
 }
 
@@ -68,15 +72,23 @@ const IMAGE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": 
 export function createAdvisoryRepo(): AdvisoryPart {
   return {
     async getAdvisorySettings() {
-      const [cfg] = await rest<ConfigRow[]>("advisory_config?select=accepting,min_months,portal_url,ad_unit_per_mille,ad_monthly_cap&id=eq.1");
+      const [cfg] = await rest<ConfigRow[]>("advisory_config?select=accepting,min_months,portal_url,ad_unit_per_mille,ad_monthly_cap,support_accepting,support_min_months&id=eq.1");
       const prices = await rest<PriceRow[]>("advisory_prices?select=*&order=effective_from.desc,created_at.desc");
+      const support = await rest<SupportPriceRow[]>("support_prices?select=*&order=effective_from.desc,created_at.desc");
       return {
-        config: { accepting: cfg?.accepting ?? false, minMonths: cfg?.min_months ?? 3, portalUrl: u(cfg?.portal_url), adUnitPerMille: u(cfg?.ad_unit_per_mille), adMonthlyCap: u(cfg?.ad_monthly_cap) },
+        config: {
+          accepting: cfg?.accepting ?? false, minMonths: cfg?.min_months ?? 3, portalUrl: u(cfg?.portal_url), adUnitPerMille: u(cfg?.ad_unit_per_mille), adMonthlyCap: u(cfg?.ad_monthly_cap),
+          supportAccepting: cfg?.support_accepting ?? false, supportMinMonths: cfg?.support_min_months ?? 0,
+        },
         prices: prices.map((p): AdvisoryPrice => ({ id: p.id, plan: p.plan, months: p.months, amount: p.amount_jpy, effectiveFrom: p.effective_from, note: u(p.note), createdAt: p.created_at })),
+        supportPrices: support.map((p): SupportPrice => ({ id: p.id, amount: p.amount_jpy, effectiveFrom: p.effective_from, note: u(p.note), createdAt: p.created_at })),
       };
     },
     async addAdvisoryPrice(plan, amount, effectiveFrom, note) {
       await rest("rpc/admin_advisory_add_price", { method: "POST", body: { p_plan: plan, p_amount: amount, p_effective_from: effectiveFrom, p_note: note ?? null } });
+    },
+    async addSupportPrice(amount, effectiveFrom, note) {
+      await rest("rpc/admin_support_add_price", { method: "POST", body: { p_amount: amount, p_effective_from: effectiveFrom, p_note: note ?? null } });
     },
     async setAdvisoryConfig(patch) {
       const body: Record<string, unknown> = {};
@@ -85,6 +97,8 @@ export function createAdvisoryRepo(): AdvisoryPart {
       if (patch.portalUrl !== undefined) body.portal_url = patch.portalUrl;
       if (patch.adUnitPerMille !== undefined) body.ad_unit_per_mille = patch.adUnitPerMille;
       if (patch.adMonthlyCap !== undefined) body.ad_monthly_cap = patch.adMonthlyCap;
+      if (patch.supportAccepting !== undefined) body.support_accepting = patch.supportAccepting;
+      if (patch.supportMinMonths !== undefined) body.support_min_months = patch.supportMinMonths;
       await rest("rpc/admin_advisory_set_config", { method: "POST", body: { p_patch: body } });
     },
     async listAdvisory() {

@@ -24,6 +24,15 @@ test("申込の検査: 払い方・金額・メール・同意・言語が違え
   assert.equal(validateApply([]).ok, false);
 });
 
+test("申込の検査: service が無ければ顧問。更新サポートは月払いだけ通る", () => {
+  const a = validateApply(ok);
+  assert.equal(a.ok && a.value.service, "advisory");
+  const s = validateApply({ ...ok, service: "support", plan: "monthly", amountShown: 3300 });
+  assert.equal(s.ok && s.value.service, "support");
+  assert.equal(validateApply({ ...ok, service: "support", plan: "annual" }).ok, false);
+  assert.equal(validateApply({ ...ok, service: "lessons" }).ok, false);
+});
+
 test("申込ページの表: 1か月あたり・月払いとの差額（案の価格）", () => {
   assert.deepEqual(planRow("monthly", 22000, 22000), { plan: "monthly", months: 1, amount: 22000, perMonth: 22000, saving: 0 });
   assert.deepEqual(planRow("semiannual", 118800, 22000), { plan: "semiannual", months: 6, amount: 118800, perMonth: 19800, saving: 13200 });

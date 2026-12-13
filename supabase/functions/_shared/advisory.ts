@@ -10,14 +10,20 @@ export const LOCALES = ["ja", "en", "de", "fr", "es", "it"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** 申込の入力の検査。通れば整えた値、だめなら誤りの一覧 */
-export type ApplyInput = { plan: Plan; amountShown: number; business: string; contact: string; email: string; locale: Locale; consent: true };
+export type Service = "advisory" | "support";
+export const SERVICES: readonly Service[] = ["advisory", "support"];
+export type ApplyInput = { service: Service; plan: Plan; amountShown: number; business: string; contact: string; email: string; locale: Locale; consent: true };
 export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { ok: false; errors: string[] } {
   const errors: string[] = [];
   if (typeof v !== "object" || v === null || Array.isArray(v)) return { ok: false, errors: ["invalid"] };
   const o = v as Record<string, unknown>;
   const str = (x: unknown) => (typeof x === "string" ? x.trim() : "");
+  // service が無いときは顧問（今までの申込ページとの互換）。更新サポートは月払いだけ
+  const service = o.service === undefined ? "advisory" : o.service;
+  if (typeof service !== "string" || !SERVICES.includes(service as Service)) errors.push("service");
   const plan = o.plan;
   if (typeof plan !== "string" || !PLANS.includes(plan as Plan)) errors.push("plan");
+  else if (service === "support" && plan !== "monthly") errors.push("plan");
   const amount = o.amountShown;
   if (typeof amount !== "number" || !Number.isInteger(amount) || amount < 50 || amount > 10_000_000) errors.push("amountShown");
   const business = str(o.business);
@@ -30,7 +36,7 @@ export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { o
   if (!locale) errors.push("locale");
   if (o.consent !== true) errors.push("consent");
   if (errors.length) return { ok: false, errors };
-  return { ok: true, value: { plan: plan as Plan, amountShown: amount as number, business, contact, email, locale: locale as Locale, consent: true } };
+  return { ok: true, value: { service: service as Service, plan: plan as Plan, amountShown: amount as number, business, contact, email, locale: locale as Locale, consent: true } };
 }
 
 /** 決済画面（Checkout）の有効期限。Stripe の上限は 24 時間 */

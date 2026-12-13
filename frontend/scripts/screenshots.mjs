@@ -781,6 +781,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const advTerms = await page.goto(`${base}/ja/legal/advisory/`, { waitUntil: "networkidle" });
   check(`${vpName}: /ja/legal/advisory/ loads`, advTerms && advTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
   await shot(page, `${vpName}-ja-legal-advisory`);
+  // ホームページの更新サポート（受付停止の間はフォームを出さない。料金はデータベースから。claude-hub Issue #206）
+  const sup = await page.goto(`${base}/ja/business/web/support/apply/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/business/web/support/apply/ loads`, sup && sup.status() === 200 && (await page.locator("main h1").count()) === 1);
+  await shot(page, `${vpName}-ja-business-web-support-apply`);
+  const supTerms = await page.goto(`${base}/ja/legal/support/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/legal/support/ loads`, supTerms && supTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
 
   // 企業・事業者向け: 機能のチップは押すと選択・もう一度で解除（aria-pressed）
   await page.goto(`${base}/ja/business/web/company/`, { waitUntil: "networkidle" });

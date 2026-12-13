@@ -25,6 +25,7 @@ function useRepo() {
   };
 }
 const PLANS: AdvisoryPlan[] = ["monthly", "semiannual", "annual"];
+type Where = "accept" | "price" | "config" | "supportAccept" | "supportPrice" | "supportConfig";
 const statusTone: Record<AdvisoryStatus, Tone> = { applied: "info", active: "good", payment_failed: "warn", cancelled: "neutral", abandoned: "neutral" };
 const adTone: Record<AdPlacement["status"], Tone> = { pending: "info", active: "good", paused: "warn", stopped: "neutral" };
 
@@ -73,6 +74,7 @@ function Contracts() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-semibold">
                     <span className="break-all">{c.businessName}</span>
+                    <Badge tone={c.service === "support" ? "info" : "neutral"}>{t.service[c.service]}</Badge>
                     <Badge tone={statusTone[c.status]}>{t.status[c.status]}</Badge>
                     {c.isTest && <Badge>{t.test}</Badge>}
                   </p>
@@ -139,6 +141,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
             <section>
               <p className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
                 <span className="break-all">{c.businessName}</span>
+                <Badge tone={c.service === "support" ? "info" : "neutral"}>{t.service[c.service]}</Badge>
                 <Badge tone={statusTone[c.status]}>{t.status[c.status]}</Badge>
               </p>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -174,7 +177,8 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               </p>
             )}
 
-            {c.status === "active" && (
+            {/* 払い方の変更と広告枠は顧問だけ。更新サポートは月払いだけで、広告枠も付かない */}
+            {c.status === "active" && c.service === "advisory" && (
               <section className="rounded-control border border-line p-3">
                 <h3 className="font-bold">{t.switchPlan.title}</h3>
                 <p className="mt-1 text-[12px] text-muted">{t.switchPlan.help}</p>
@@ -198,6 +202,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               </section>
             )}
 
+            {c.service === "advisory" && (
             <section>
               <h3 className="font-bold">{t.detail.ads}</h3>
               {d.data.ads.length === 0 && <p className="mt-1 text-muted">{t.detail.noAds}</p>}
@@ -238,6 +243,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                 </div>
               )}
             </section>
+            )}
 
             <section>
               <h3 className="font-bold">{t.detail.invoices}</h3>
@@ -438,10 +444,14 @@ function Settings() {
   const [from, setFrom] = useState(today);
   const [note, setNote] = useState("");
   const [cfg, setCfg] = useState<{ minMonths: string; portalUrl: string; unit: string; cap: string } | null>(null);
+  const [supAmount, setSupAmount] = useState("");
+  const [supFrom, setSupFrom] = useState(today);
+  const [supNote, setSupNote] = useState("");
+  const [supMin, setSupMin] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // 結果は押したボタンのあるカードに出す（スマホで画面の外に出ないように）
-  const [msg, setMsg] = useState<{ where: "accept" | "price" | "config"; tone: Tone; text: string } | null>(null);
-  const resultFor = (where: "accept" | "price" | "config") =>
+  const [msg, setMsg] = useState<{ where: Where; tone: Tone; text: string } | null>(null);
+  const resultFor = (where: Where) =>
     msg?.where === where ? (
       <p role="status" className="mt-3">
         <Badge tone={msg.tone}>{msg.text}</Badge>
@@ -459,13 +469,21 @@ function Settings() {
     return out;
   }, [d, today]);
 
-  const act = async (where: "accept" | "price" | "config", fn: () => Promise<void>) => {
+  // 更新サポートのいまの月額（今日までに有効になった最新の行）
+  const supCurrent = useMemo(
+    () => [...(d?.supportPrices ?? [])].sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom)).find((p) => p.effectiveFrom <= today)?.amount,
+    [d, today],
+  );
+  const supMinValue = supMin ?? (d ? String(d.config.supportMinMonths) : "");
+
+  const act = async (where: Where, fn: () => Promise<void>) => {
     setBusy(true);
     setMsg(null);
     try {
       await fn();
       setMsg({ where, tone: "good", text: s.saved });
       setCfg(null);
+      setSupMin(null);
       data.reload();
     } catch (e) {
       setMsg({ where, tone: "danger", text: t.errors[advisoryErrorCode(e) as keyof typeof t.errors] ?? t.errors.generic });
@@ -566,6 +584,61 @@ function Settings() {
               {s.save}
             </button>
             {resultFor("config")}
+          </Card>
+
+          {/* ホームページの更新サポート（月払いだけ・広告枠なし。設計: docs/payments/ADVISORY_DESIGN.md §9） */}
+          <Card title={s.support.title}>
+            <p className="text-[12px] text-muted">{s.support.help}</p>
+            <p className="mt-3 flex flex-wrap items-center gap-3 text-[14px]">
+              <Badge tone={d.config.supportAccepting ? "good" : "neutral"}>{d.config.supportAccepting ? s.open : s.closed}</Badge>
+              <button type="button" disabled={busy} className={d.config.supportAccepting ? buttonSecondary : buttonPrimary} onClick={() => act("supportAccept", () => need().setAdvisoryConfig({ supportAccepting: !d.config.supportAccepting }))}>
+                {d.config.supportAccepting ? s.stop : s.start}
+              </button>
+            </p>
+            {!d.config.supportAccepting && <p className="mt-2 text-[12px] text-muted">{s.support.startHelp}</p>}
+            {resultFor("supportAccept")}
+            <p className="mt-4 text-[12px] text-muted">{t.plans.monthly}</p>
+            <p className="mt-1 text-[14px] font-bold">{supCurrent != null ? fmtMoney(supCurrent, locale) : s.notSet}</p>
+            <h3 className="mt-5 text-[14px] font-bold">{s.support.addPrice}</h3>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <Field label={s.amount} htmlFor="sup-price-amount">
+                <input id="sup-price-amount" inputMode="numeric" className={inputClass} value={supAmount} onChange={(e) => setSupAmount(e.target.value.replace(/[^\d]/g, ""))} />
+              </Field>
+              <Field label={s.effectiveFrom} htmlFor="sup-price-from">
+                <input id="sup-price-from" type="date" min={today} className={inputClass} value={supFrom} onChange={(e) => setSupFrom(e.target.value)} />
+              </Field>
+              <Field label={s.note} htmlFor="sup-price-note">
+                <input id="sup-price-note" className={inputClass} maxLength={500} value={supNote} onChange={(e) => setSupNote(e.target.value)} />
+              </Field>
+            </div>
+            <button type="button" disabled={busy || !supAmount || Number(supAmount) < 50} className={`${buttonPrimary} mt-3`} onClick={() => act("supportPrice", async () => {
+              await need().addSupportPrice(Number(supAmount), supFrom, supNote.trim() || undefined);
+              setSupAmount("");
+              setSupNote("");
+            })}>
+              {s.add}
+            </button>
+            {resultFor("supportPrice")}
+            <details className="mt-4 text-[13px]">
+              <summary className="cursor-pointer font-semibold">{s.history}</summary>
+              <ul className="mt-2 divide-y divide-line">
+                {d.supportPrices.map((p) => (
+                  <li key={p.id} className="py-2">
+                    {t.from(fmtDate(p.effectiveFrom, locale))}{t.sep}{fmtMoney(p.amount, locale)}
+                    {p.note && <span className="block text-[12px] text-muted">{p.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <Field label={s.support.minMonths} htmlFor="sup-min">
+                <input id="sup-min" inputMode="numeric" className={inputClass} value={supMinValue} onChange={(e) => setSupMin(e.target.value.replace(/[^\d]/g, ""))} />
+              </Field>
+            </div>
+            <button type="button" disabled={busy || supMin === null || supMinValue === ""} className={`${buttonPrimary} mt-3`} onClick={() => act("supportConfig", () => need().setAdvisoryConfig({ supportMinMonths: Number(supMinValue) }))}>
+              {s.save}
+            </button>
+            {resultFor("supportConfig")}
           </Card>
         </div>
       )}
