@@ -19,12 +19,10 @@ export const adminRoutes = {
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",
-  revenue: "/admin/revenue/",
   prices: "/admin/prices/",
-  ads: "/admin/ads/",
   analytics: "/admin/analytics/",
-  pdf: "/admin/pdf/",
-  notifications: "/admin/notifications/",
+  videos: "/admin/videos/",
+  advisory: "/admin/advisory/",
 } as const;
 
 export const inputClass = "w-full rounded-control border border-muted bg-card px-3 py-2 text-[14px] text-ink";
@@ -332,13 +330,13 @@ export function useScrollRestore(ready: boolean) {
 }
 
 /** 詳細画面の下に固定する操作のバー（その案件で次にやる操作だけを置く）。
- *  スマホは画面下のタブの上、PC はカードの下端に貼り付く */
+ *  画面の下端に貼り付く。ホーム画面から開いたときは、下のアドレスバーの上（--admin-bottom）に置く */
 export function ActionBar({ children, label }: { children: React.ReactNode; label: string }) {
   return (
     <div
       role="region"
       aria-label={label}
-      className="sticky bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-3 lg:mx-0 lg:rounded-card lg:border lg:shadow-sm"
+      className="sticky bottom-[var(--admin-bottom)] z-30 -mx-4 mt-4 flex flex-wrap items-center gap-2 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:bottom-[calc(0.75rem+var(--admin-bottom))] lg:mx-0 lg:rounded-card lg:border lg:shadow-sm"
     >
       {children}
     </div>

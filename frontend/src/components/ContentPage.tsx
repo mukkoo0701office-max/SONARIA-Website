@@ -16,10 +16,11 @@ type Props = {
   // 本文のカードの下に出す申込フォーム（2026-12-05 運営者の指示: 体験レッスン・各サービスのフォームを畳まずに出す）
   form?: { heading: string; node: React.ReactNode };
   banner?: { image: SiteImage; alt: string }; // 文字入りの見出し画像（切り抜かずに全体を出す。image より優先）
+  titleParts?: readonly string[]; // 見出しを語の切れ目でだけ改行するときの区切り（つなげると copy.title と同じ）
 };
 
 // サービス・紹介ページの共通レイアウト（見出しごとの段落・箇条書き）
-export default function ContentPage({ locale, copy, image, children, portrait, after, banner, form }: Props) {
+export default function ContentPage({ locale, copy, image, children, portrait, after, banner, form, titleParts }: Props) {
   const dict = getDictionary(locale);
   const img = image ? siteImages[image] : null;
 
@@ -43,7 +44,15 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
           />
         )}
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-2xl font-bold sm:text-3xl">{copy.title}</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">
+            {titleParts
+              ? titleParts.map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))
+              : copy.title}
+          </h1>
           <p className="mt-4 text-sm leading-relaxed sm:text-base">{copy.lead}</p>
           {portrait && (
             // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない
@@ -79,6 +88,17 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
                     ))}
                   </ul>
                 ))}
+              {section.links && (
+                <ul className="mt-3 grid gap-1.5 text-[14px] sm:text-[15px]">
+                  {section.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener" className="text-navy underline">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
 

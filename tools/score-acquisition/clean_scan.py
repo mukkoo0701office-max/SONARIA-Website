@@ -4,11 +4,14 @@
 
 - カラーのスキャン（colorcheck.py の判定）は、グレーにして紙の黄ばみを白に寄せる
 - 各ページの傾きを測り、DESKEW_MIN 度以上なら回転して補正する（ImageMagick の -deskew）
-- どちらも不要なファイルは、そのまま（変更しない）
+- --erase-pencil を付けたときは、鉛筆の書き込みなど薄い手書きの跡を控えめに消す（2026-12-13 運営者の指示）。
+  グレーのページで、明るさ PENCIL_WHITE 以上の画素を白にする。印刷の音符・記号・指番号・強弱（濃い黒）は残る。
+  白黒 2 値のスキャンは鉛筆と印刷の区別がつかないので触らない。消しすぎていないか、直す前と後を数ページ見比べて検品すること
+- どれも不要なファイルは、そのまま（変更しない）
 - ページの大きさ（寸法）は元の PDF と同じにする。解像度はスキャンの解像度（上限 400dpi）
 - 元のファイルは変更しない。出力は別ファイル（同じファイル名で別のフォルダ）
 
-使い方: python clean_scan.py <入力PDF> <出力フォルダ>
+使い方: python clean_scan.py <入力PDF> <出力フォルダ> [--erase-pencil]
 出力: 変更した場合だけ JSON（何をしたか・元の SHA-256）を標準出力に出す
 """
 from __future__ import annotations
@@ -27,6 +30,7 @@ import colorcheck  # noqa: E402
 
 DESKEW_MIN = 0.5  # 度。これ未満の傾きは直さない（直すと線がわずかににじむだけで得が無い）
 DESKEW_MAX = 3.0  # 度。これを超える値は表紙の飾りなどの誤検出とみなして直さない
+PENCIL_WHITE = "60%"  # これより明るい灰色（薄い鉛筆・紙のしみ）を白にする。上げるほど控えめ（消える量が減る）
 
 
 def run(cmd: list[str]) -> str:
@@ -67,7 +71,9 @@ def bilevel(pdf: str, page: int) -> bool:
 
 
 def main() -> int:
-    src, out_dir = sys.argv[1], sys.argv[2]
+    args_in = [a for a in sys.argv[1:] if not a.startswith("--")]
+    erase_pencil = "--erase-pencil" in sys.argv[1:]
+    src, out_dir = args_in[0], args_in[1]
     col = colorcheck.inspect(src)
     sizes = page_info(src)
     with tempfile.TemporaryDirectory() as tmp:
@@ -79,10 +85,12 @@ def main() -> int:
             angles.append(angle_of(stem + ".png"))
             os.remove(stem + ".png")
         fix_pages = [i + 1 for i, a in enumerate(angles) if DESKEW_MIN <= abs(a) <= DESKEW_MAX]
-        if not col.get("color") and not fix_pages:
+        # 鉛筆の跡を消すのは、2 値ではないページだけ（2 値は鉛筆と印刷の区別がつかない）
+        pencil_pages = [i for i in range(1, len(sizes) + 1) if erase_pencil and (col.get("color") or not bilevel(src, i))]
+        if not col.get("color") and not fix_pages and not pencil_pages:
             return 0
-        # 作り直すページ: カラーなら全ページ、そうでなければ傾いたページだけ（ほかのページは元のまま残す）
-        redo = list(range(1, len(sizes) + 1)) if col.get("color") else fix_pages
+        # 作り直すページ: カラーなら全ページ、そうでなければ傾いたページと鉛筆を消すページだけ（ほかのページは元のまま残す）
+        redo = list(range(1, len(sizes) + 1)) if col.get("color") else sorted(set(fix_pages) | set(pencil_pages))
         images = {}
         for i in redo:
             ppi = scan_ppi(src, i)
@@ -94,6 +102,9 @@ def main() -> int:
             ops = []
             if i in fix_pages:
                 ops += ["-background", "white", "-deskew", "40%", "+repage"]
+            if i in pencil_pages:
+                # 薄い灰色（鉛筆の書き込み）を白に。濃い印刷は残す。カラーの -level より先にかけ、元の明るさで判定する
+                ops += ["-white-threshold", PENCIL_WHITE]
             if col.get("color"):
                 # 紙の黄ばみ（明るい灰色）を白に、インクを黒に寄せる
                 ops += ["-level", "8%,82%"]
@@ -127,6 +138,7 @@ def main() -> int:
         "original_sha256": hashlib.sha256(open(src, "rb").read()).hexdigest(),
         "grayscale": bool(col.get("color")),
         "deskewed_pages": fix_pages,
+        "pencil_erased_pages": pencil_pages,
         "max_angle": round(max((abs(a) for a in angles), default=0), 2),
     }, ensure_ascii=False))
     return 0

@@ -18,7 +18,7 @@ async function section(name, fn) {
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
-const sections = ["dashboard", "inquiries", "calendar", "teachers", "revenue", "ads", "analytics", "pdf", "notifications"];
+const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "advisory", "analytics", "videos"];
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
@@ -37,9 +37,43 @@ async function drag(page, from, to, steps = 8) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 }
+// 横のはみ出し（2026-12-13）。管理画面は html・body に overflow-x: clip があり、そのままでは scrollWidth に出ないので、2つの方法で測る
+// 1. html・body の overflow-x を一時的に visible に戻してページの幅を測る（箱の中の改行できない長い文字のはみ出しも拾う）
+// 2. 右端が画面の外に出ている要素を1つずつ数える。横に動く箱（overflow-x: auto・scroll）と、わざと切る箱（hidden。SwipeRow など）の中、
+//    見えない要素は数えない。overflow-y: auto の箱は計算上 overflow-x も auto になるので、その中（開いたシート・ダイアログ）も数えない
 async function noOverflow(page, label) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  check(`${label}: no horizontal overflow`, overflow <= 0, String(overflow));
+  const r = await page.evaluate(() => {
+    const root = document.documentElement;
+    const vw = root.clientWidth;
+    const saved = [root.style.overflowX, document.body.style.overflowX];
+    root.style.overflowX = "visible";
+    document.body.style.overflowX = "visible";
+    const pageOverflow = root.scrollWidth - root.clientWidth;
+    root.style.overflowX = saved[0];
+    document.body.style.overflowX = saved[1];
+    const scrollerOf = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const ox = getComputedStyle(p).overflowX;
+        if (ox === "auto" || ox === "scroll" || ox === "hidden") return p;
+      }
+      return null;
+    };
+    const bad = [];
+    for (const el of document.body.querySelectorAll("*")) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      if (rect.right <= vw + 1 && rect.left >= -1) continue;
+      if (scrollerOf(el)) continue;
+      // 画面の外に隠したもの（スクリーンリーダー用・閉じたシート）は数えない
+      if (el.closest(".sr-only,[aria-hidden='true'],[inert],dialog:not([open])")) continue;
+      if (cs.position === "fixed" && (rect.left >= vw || rect.right <= 0)) continue;
+      bad.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}(${Math.round(rect.left)}–${Math.round(rect.right)})`);
+    }
+    return { page: pageOverflow, bad };
+  });
+  check(`${label}: no horizontal overflow`, r.page <= 0 && r.bad.length === 0, r.bad.length ? r.bad.slice(0, 4).join(" ") : String(r.page));
 }
 
 for (const [vp, viewport] of Object.entries(viewports)) {
@@ -90,6 +124,21 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-${s}`);
   }
 
+  // 顧問・広告枠（docs/payments/ADVISORY_DESIGN.md）: 契約の詳細と、料金と受付・広告枠の数字のタブ
+  await page.goto(`${base}/admin/advisory/`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "詳細" }).first().click();
+  await page.locator("dialog[open]").waitFor();
+  await page.waitForTimeout(300);
+  check(`${vp}: advisory detail shows the ad editor`, (await page.locator("dialog[open]").innerText()).includes("広告の中身"));
+  await page.locator("dialog[open]").screenshot({ path: `${outDir}/admin-${vp}-advisory-detail.png` });
+  await page.keyboard.press("Escape");
+  for (const [tab, name] of [["料金と受付", "advisory-settings"], ["広告枠の数字", "advisory-ads"]]) {
+    await page.getByRole("button", { name: tab }).click();
+    await page.waitForTimeout(400);
+    await noOverflow(page, `${vp} ${name}`);
+    await shot(page, `${vp}-${name}`);
+  }
+
   // お問い合わせ: 絞り込み（URL に残る）→ 詳細 → テンプレート → プレビュー → 送信（未接続）
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
   await page.locator("#inq-q").waitFor();
@@ -99,10 +148,10 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     const nameSize = await firstCard.locator("p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     check(`${vp}: case card shows the name first and large`, nameSize >= 17, String(nameSize));
     check(`${vp}: case card has a turn badge`, (await firstCard.locator("span", { hasText: /あなたの番|相手待ち|予定あり|完了|入金待ち|入金済み|対応中|納品・実施済み|見積もり提示済み|予約確定/ }).count()) > 0);
-    // 画面下のタブ → 「その他」で残りのメニュー
-    check(`${vp}: bottom tabs visible`, await page.locator('nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).last().isVisible());
+    // ロゴの下のタブ（2026-12-12 に画面の下から上へ移した）→ 「その他」で残りのメニュー
+    check(`${vp}: top tabs visible in the header`, await page.locator('header nav[aria-label="メニュー"] a', { hasText: "カレンダー" }).isVisible());
     await page.locator("button", { hasText: "その他" }).click();
-    check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "収益" }).isVisible());
+    check(`${vp}: more sheet lists the rest`, await page.locator('#admin-more a', { hasText: "料金" }).isVisible());
     await shot(page, `${vp}-more-sheet`, false);
     // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
     check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
@@ -451,23 +500,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-receipt`);
 
   });
-  await section("revenue-ads-tour", async () => {
-  // 収益: 年別に切り替え、表で見る
-  await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
-  await page.locator('button[aria-pressed]', { hasText: "年別" }).click();
-  await page.locator("section:has(#r-trend)").locator('button[aria-pressed]', { hasText: "表で見る" }).first().click();
-  check(`${vp}: revenue table view`, (await page.locator("section:has(#r-trend) table").count()) > 0);
-
-  // 広告: 出どころ（AdSense API／サイト内の計測）の区別と、広告管理のタブ
-  await page.goto(`${base}/admin/ads/`, { waitUntil: "networkidle" });
-  await page.locator("h1", { hasText: "広告" }).waitFor();
-  check(`${vp}: ads metrics show their origin`, (await page.locator("text=AdSense API").count()) > 0 && (await page.locator("text=サイト内の計測").count()) > 0);
-  await page.locator('button[aria-pressed]', { hasText: "広告管理" }).click();
-  await page.locator("#ads-google").waitFor();
-  check(`${vp}: ad settings separate Google-managed items`, (await page.locator("#ads-site").count()) === 1 && (await page.locator("text=全画面（ビネット）広告").count()) === 1);
-  await noOverflow(page, `${vp} ads settings`);
-  await shot(page, `${vp}-ads-settings`);
-
+  await section("tour", async () => {
   // ツアー（体験）: 本物の登録フォームが iframe に出て、送信は管理画面が受け取る（デモでは送らない）
   await page.goto(`${base}/admin/tour/`, { waitUntil: "networkidle" });
   await page.locator("h1", { hasText: "ツアー" }).waitFor();
@@ -529,10 +562,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("h1", { hasText: "Home" }).waitFor();
   check(`${vp}: switches to English`, (await page.locator("html").getAttribute("lang")) === "en");
   await shot(page, `${vp}-dashboard-en`);
-  await page.goto(`${base}/admin/revenue/`, { waitUntil: "networkidle" });
-  await page.locator("h1", { hasText: "Revenue" }).waitFor();
-  await noOverflow(page, `${vp} revenue (en)`);
-  await shot(page, `${vp}-revenue-en`);
+  await page.goto(`${base}/admin/analytics/`, { waitUntil: "networkidle" });
+  await noOverflow(page, `${vp} analytics (en)`);
+  await shot(page, `${vp}-analytics-en`);
 
   if (vp === "mobile") {
     await page.locator('button[aria-controls="admin-more"]').click();
@@ -540,6 +572,34 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   }
 
   check(`${vp}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+  });
+  await context.close();
+}
+
+// 小さいスマホ（320）と iPad（縦 820）でも、ページ全体が横にはみ出さないこと。拡大縮小を止める設定が管理画面に効いていること（2026-12-13）
+for (const [vp, viewport] of Object.entries({ small: { width: 320, height: 640 }, ipad: { width: 820, height: 1180 } })) {
+  const context = await browser.newContext({ viewport, locale: "ja-JP", hasTouch: true });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  await section(`${vp}-widths`, async () => {
+    // メインの確認と同じ入り方（ホームを開く → ログインへ戻る → デモで入る → ホームへ戻る）
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await page.waitForURL(/\/admin\/\?next=/);
+    await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
+    await page.waitForURL(/\/admin\/dashboard\//);
+    const meta = await page.locator('meta[name="viewport"]').getAttribute("content");
+    check(`${vp}: admin viewport blocks zoom`, /maximum-scale=1/.test(meta ?? "") && /user-scalable=(no|0)/.test(meta ?? ""), meta ?? "");
+    const ta = await page.evaluate(() => getComputedStyle(document.documentElement).touchAction);
+    check(`${vp}: admin blocks pinch and double-tap (touch-action)`, ta === "pan-x pan-y", ta);
+    for (const s of [...sections, "students", "tour"]) {
+      await page.goto(`${base}/admin/${s}/`, { waitUntil: "networkidle" });
+      await page.locator("h1").first().waitFor();
+      await page.waitForTimeout(300);
+      await noOverflow(page, `${vp} ${s}`);
+    }
+    await shot(page, `${vp}-tour`, false);
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await shot(page, `${vp}-dashboard`, false);
   });
   await context.close();
 }

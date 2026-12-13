@@ -468,3 +468,89 @@ export type AdSettings = {
   googleManaged: { autoAds: boolean; vignette: boolean; anchor: boolean; cmpConfigured: boolean; adsTxt: "missing" | "ok" };
   updatedAt: ISODateTime;
 };
+
+// 作品ページの演奏動画（YouTube。supabase/migrations/20261212000027_work_videos.sql）
+export type WorkVideoSourceFlag = "topic" | "licensed" | "official_channel";
+export type WorkVideoBackup = { videoId: string; title: string; channelTitle: string; score: number };
+export type WorkVideoAdminRow = {
+  workId: string;
+  videoId?: string; // 自動で選んだ動画
+  title?: string;
+  channelTitle?: string;
+  score?: number;
+  sourceFlags: WorkVideoSourceFlag[];
+  backups: WorkVideoBackup[];
+  checkedAt?: string;
+  pinnedVideoId?: string; // 管理人が固定した動画
+  pinnedTitle?: string;
+  pinnedCheckedAt?: string;
+  blocked: boolean; // この作品には動画を出さない
+  blockedVideoIds: string[];
+  shown?: { videoId: string; title?: string; channelTitle?: string }; // いま作品ページに出ている動画（無ければ undefined）
+};
+export type WorkVideoRunToday = { day: string; searchCalls: number; searchLimit?: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
+export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "enable";
+
+// ── Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md） ──
+export type AdvisoryPlan = "monthly" | "semiannual" | "annual";
+export type AdvisoryStatus = "applied" | "active" | "payment_failed" | "cancelled" | "abandoned";
+export type AdvisoryCancelReason = "customer" | "payment_failed" | "admin" | "abandoned";
+/** 契約の商品（advisory = Web・AI 顧問、support = ホームページの更新サポート。2026-12-13 claude-hub #206） */
+export type AdvisoryService = "advisory" | "support";
+export type AdvisoryContract = {
+  id: string;
+  contractNo: string;
+  service: AdvisoryService;
+  businessName: string;
+  contactName: string;
+  email: string;
+  plan: AdvisoryPlan;
+  months: number;
+  amount: number;
+  status: AdvisoryStatus;
+  minUntil?: string;
+  periodStart?: string;
+  periodEnd?: string;
+  cancelAt?: string;
+  cancelledAt?: string;
+  cancelReason?: AdvisoryCancelReason;
+  pendingPlan?: AdvisoryPlan;
+  pendingAmount?: number;
+  isTest: boolean;
+  createdAt: string;
+  ads: number;
+  opsFailed: number;
+};
+export type AdvisoryConfig = { accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number; supportAccepting: boolean; supportMinMonths: number };
+/** ホームページの更新サポートの月額の履歴（行を足すだけ） */
+export type SupportPrice = { id: string; amount: number; effectiveFrom: string; note?: string; createdAt: string };
+export type AdvisoryPrice = { id: string; plan: AdvisoryPlan; months: number; amount: number; effectiveFrom: string; note?: string; createdAt: string };
+export type AdPlacementStatus = "pending" | "active" | "paused" | "stopped";
+export type AdPlacement = {
+  id: string;
+  contractId: string;
+  category: string;
+  status: AdPlacementStatus;
+  monthlyCap: number;
+  unitPerMille: number;
+  amount: number;
+  title?: string;
+  body?: string;
+  linkUrl?: string;
+  imagePath?: string;
+  activatedAt?: string;
+  stoppedAt?: string;
+  createdAt: string;
+};
+export type AdvisoryInvoice = { id: string; placementId?: string; status: "paid" | "failed"; amount: number; attemptCount: number; periodStart?: string; periodEnd?: string; paidAt?: string; createdAt: string };
+export type AdvisoryEvent = { action: string; data: Record<string, unknown>; createdAt: string };
+export type AdvisoryStripeOp = { op: "set_cancel_at" | "cancel_now"; subscription: string; status: "pending" | "done" | "failed"; attempts: number; lastError?: string; createdAt: string };
+export type AdvisoryDetail = { contract: AdvisoryContract; invoices: AdvisoryInvoice[]; events: AdvisoryEvent[]; ads: AdPlacement[]; stripeOps: AdvisoryStripeOp[] };
+export type AdStats = {
+  thisMonth: string;
+  prevMonth: string;
+  categories: { month: string; category: string; served: number; direct: number }[];
+  placements: { month: string; placementId: string; impressions: number; clicks: number; businessName?: string; category?: string }[];
+  adsenseConnected: boolean;
+};
+export type AdPlacementPatch = { title?: string | null; body?: string | null; link_url?: string | null; image_path?: string | null; status?: "active" | "paused" };

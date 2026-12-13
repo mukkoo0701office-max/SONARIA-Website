@@ -6,6 +6,7 @@ export const de: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Notensuche für klassische Musik, Suche nach Musiklehrkräften, Bogenstriche und Fingersätze, Unterricht, Aufnahmen und Auftrittsanfragen. STRAURA, eine unabhängige Musikplattform.",
+    homeTitle: "Kostenlose klassische Noten · Musiklehrkräfte finden · Geigenunterricht",
   },
   common: {
     tagline: "STRINGS × AURA",
@@ -555,10 +556,11 @@ export const de: Dictionary = {
           ],
         },
         {
-          heading: "4. Werbung (Google AdSense)",
+          heading: "4. Werbung (Google AdSense und Werbung von Unternehmen mit direktem Vertrag mit STRAURA)",
           paragraphs: [
             "Die Website verwendet Google AdSense, einen Werbedienst eines Drittanbieters. Drittanbieter, darunter Google, verwenden Cookies, um Anzeigen auf Grundlage Ihrer früheren Besuche dieser oder anderer Websites auszuliefern.",
             "Durch die Verwendung von Werbe-Cookies können Google und seine Partner Anzeigen auf Grundlage Ihrer Besuche dieser und/oder anderer Websites im Internet ausliefern. Personalisierte Werbung können Sie im Mein Werbecenter (https://myadcenter.google.com/) deaktivieren. Einzelheiten finden Sie auf der Seite zu den Werberichtlinien von Google (https://policies.google.com/technologies/ads).",
+            "Auf einigen Werbeplätzen der Notenseiten (nur auf den japanischen Seiten) kann neben Google AdSense auch Werbung von Unternehmen erscheinen, die direkt mit STRAURA einen Vertrag schließen. Für diese Werbung zählen wir Einblendungen und Klicks, speichern aber keine Informationen, die die Besucher identifizieren (z. B. Cookies). Um Mehrfachzählungen zu verhindern, zählen wir Anfragen je Quelle; dafür speichern wir die IP-Adresse nur in einer nicht umkehrbar umgewandelten Form.",
           ],
         },
         {
@@ -568,7 +570,19 @@ export const de: Dictionary = {
           ],
         },
         {
-          heading: "6. An Dritte übermittelte Informationen",
+          heading: "6. Aufführungsvideos (YouTube)",
+          paragraphs: [
+            "Auf den Werkseiten der Notenbibliothek stellen wir auf YouTube veröffentlichte Aufführungsvideos vor. STRAURA nutzt die YouTube API Services, um diese Videos auszuwählen. Für Inhalte, die über die YouTube API Services angezeigt werden, gelten die Nutzungsbedingungen von YouTube und die Datenschutzerklärung von Google.",
+            "Beim Öffnen einer Werkseite wird nur das Vorschaubild des Videos vom Bildserver von YouTube (i.ytimg.com) geladen. Dabei werden die IP-Adresse Ihres Geräts und Browserinformationen an die Google LLC übermittelt. Das Video selbst wird erst geladen, wenn Sie auf Abspielen drücken, und zwar über die datenschutzfreundliche Einbettung (youtube-nocookie.com). Sobald Sie es abspielen, kann YouTube mithilfe von Cookies und ähnlichen Technologien Informationen zur Wiedergabe erfassen.",
+            "Aus den YouTube API Services speichert STRAURA für jedes Werk die Video-ID, den Titel und den Kanalnamen des ausgewählten Videos und von bis zu 2 Ersatzvideos, eine aus Aufrufen und „Mag ich“-Angaben berechnete Auswahlpunktzahl, Herkunftsmerkmale (etwa ob es sich um offizielles Audio handelt) sowie das Datum der Prüfung. Die Zahl der Aufrufe und „Mag ich“-Angaben selbst wird nicht gespeichert. Wir übermitteln keine Informationen über Sie an die YouTube API Services. Gespeicherte Informationen werden innerhalb von 30 Tagen aktualisiert oder gelöscht.",
+          ],
+          links: [
+            { label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" },
+            { label: "Datenschutzerklärung von Google", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. An Dritte übermittelte Informationen",
           paragraphs: ["Bei der Nutzung der Website werden Informationen über Sie an die folgenden Unternehmen übermittelt."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): aufgerufene Seiten, Kennungen wie Cookies, IP-Adresse und Geräteinformationen – zur Analyse sowie zur Auslieferung und Messung von Anzeigen",
@@ -577,6 +591,7 @@ export const de: Dictionary = {
             "Google LLC (Gemini API, zur Prüfung von Registrierungen als Lehrkraft): alle Angaben des öffentlichen Profils der Lehrkraft (Anzeigename, Name in Kana, Hochschule, Fakultät/Studiengang, Status, Vorstellungstext usw.) und bürgerlicher Name, der Inhalt der angegebenen Website- oder Social-Media-Seiten sowie das Profilfoto – zur Prüfung von Eintragsinhalt und Foto sowie von Angaben zu Studium oder Abschluss",
             "Resend (E-Mail-Versand): E-Mail-Adresse der Lehrkraft und Code – zur Bestätigung der Identität beim Bearbeiten der Registrierung",
             "Stripe, Inc. (Kreditkartenzahlung, sobald eingeführt): Zahlungsbetrag und Währung, Name und E-Mail-Adresse sowie Kartendaten (direkt von Stripe entgegengenommen) – zur Zahlungsabwicklung und Betrugsvermeidung",
+            "Google LLC (YouTube, für Aufführungsvideos auf Werkseiten): IP-Adresse und Browserinformationen beim Laden der Vorschaubilder sowie Informationen zur Wiedergabe und Kennungen wie Cookies, wenn Sie ein Video abspielen – zur Anzeige und Wiedergabe des Videos",
             "Amazon.com, Inc. und verbundene Unternehmen: Informationen auf der Website von Amazon, wenn Sie einen Produktlink anklicken – zur Messung von Vermittlungsprovisionen",
           ],
         },
@@ -613,7 +628,7 @@ export const de: Dictionary = {
           paragraphs: ["Wir können diese Erklärung bei Bedarf aktualisieren. Änderungen werden mit der Veröffentlichung auf dieser Seite wirksam."],
         },
       ],
-      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 10. Dezember 2026 (Telefonnummer und Foto bei der Registrierung als Lehrkraft, KI-Prüfung und Codes zum Bearbeiten ergänzt).",
+      footnote: "Stand: 28. November 2026, geändert am 29. November 2026 (Zahlungen und Anhänge ergänzt). Geändert am 8. Dezember 2026 (Abschnitt zu Zugriffen aus dem EWR u. a. an den tatsächlichen Stand angepasst). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung. Geändert am 9. Dezember 2026 (Bereitstellung auf Cloudflare umgestellt; Einwilligungsmodus und Einwilligungsverwaltung für Besucher aus dem EWR u. a. ergänzt). Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) auf Werkseiten ergänzt). Geändert am 13. Dezember 2026 (Zählung von Einblendungen und Klicks für Werbeplätze auf den Notenseiten ergänzt).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -647,14 +662,19 @@ export const de: Dictionary = {
             "Wir prüfen die Anfrage und nehmen Ausgaben, deren Rechte wir als fraglich ansehen, aus dem Angebot. Über das Ergebnis informieren wir Sie.",
           ],
         },
+        {
+          heading: "4. Aufführungsvideos (YouTube)",
+          paragraphs: ["Die Funktion für Aufführungsvideos auf den Werkseiten nutzt die YouTube API Services; für das Ansehen von Inhalten auf YouTube gelten die Nutzungsbedingungen von YouTube."],
+          links: [{ label: "Nutzungsbedingungen von YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung.",
+      footnote: "Erstellt am 8. Dezember 2026. Bei Abweichungen gilt die japanische Fassung. Geändert am 12. Dezember 2026 (Aufführungsvideos (YouTube) ergänzt).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Angaben nach dem japanischen Gesetz über bestimmte Handelsgeschäfte",
-      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte, Website-Erstellung).",
+      lead: "Nach japanischem Recht vorgeschriebene Angaben zu den kostenpflichtigen Dienstleistungen von STRAURA (Unterricht, Fingersätze und Bogenstriche, Aufnahmen, Auftritte, Website-Erstellung, Web- und KI-Beratung, Werbeplätze auf den Notenseiten).",
       sections: [
         { heading: "Anbieter", items: ["STRAURA"] },
         { heading: "Verantwortliche Person, Anschrift und Telefonnummer", items: ["Wir legen diese Angaben auf Anfrage unverzüglich offen. Bitte wenden Sie sich über die Kontaktseite an uns."] },
@@ -668,9 +688,11 @@ export const de: Dictionary = {
         { heading: "Stornierung und Erstattung (Unterricht)", items: ["Wenn Sie bis zum Vortag Bescheid geben, können Sie kostenlos stornieren (bereits gezahlte Beträge erstatten wir vollständig) oder den Termin verlegen.", "Bei einer Absage am Unterrichtstag berechnen wir die Hälfte des Unterrichtspreises."] },
         { heading: "Stornierung und Erstattung (Auftritte)", items: ["Wir erläutern diese individuell mit dem Angebot."] },
         { heading: "Stornierung und Erstattung (Website-Erstellung)", items: ["Vor der Zahlung können Sie jederzeit kostenlos stornieren.", "Nach der Zahlung erstatten wir den vollen Betrag, wenn Sie vor Beginn der Erstellung stornieren. Nach Beginn der Erstellung (nach Festlegung der Spezifikation und Mitteilung per E-Mail) ist keine Erstattung möglich.", "Einzelheiten finden Sie in den Bedingungen für Website-Erstellung."] },
+        { heading: "Web- und KI-Beratung und Werbeplätze auf den Notenseiten (Preise und Zahlung)", items: ["Die Preise der Beratung stehen auf der Anmeldeseite (inkl. Steuern, JPY). Den Preis eines Werbeplatzes auf den Notenseiten teilen wir Ihnen vor der Anmeldung individuell mit (inkl. Steuern, JPY).", "Die Zahlung erfolgt nur per Kreditkarte. Bei der Beratung zahlen Sie bei der Anmeldung für den ersten Zeitraum; danach wird automatisch für jeden Zeitraum (1, 6 oder 12 Monate) abgebucht. Werbeplätze werden monatlich automatisch abgerechnet.", "Bei der Beratung melden wir uns nach Bestätigung der Zahlung, um den ersten Termin zu vereinbaren. Werbung erscheint nach der Zahlung und einer Prüfung des Inhalts.", "Bei der Beratung tragen Sie die Gebühren für die von Ihnen genutzten KI-Dienste selbst."] },
+        { heading: "Kündigung und Erstattung (Web- und KI-Beratung, Werbeplätze)", items: ["Die Web- und KI-Beratung verlängert sich automatisch mit jedem Zeitraum. Sie können über die Zahlungsverwaltung (Stripe) kündigen; die Kündigung wird zum Ende des laufenden Zeitraums wirksam. Die Mindestlaufzeit bei monatlicher Zahlung steht auf der Anmeldeseite.", "Werbeplätze verlängern sich automatisch jeden Monat. Wie sich nur ein Werbeplatz beenden lässt und wie mit der Gebühr für diesen Monat umgegangen wird, wird noch festgelegt.", "Die Erstattung bei einer Kündigung während eines Zeitraums wird noch festgelegt. Bis dahin nehmen wir keine Anmeldungen an.", "Wenn der Vertrag über die Web- und KI-Beratung endet, wird der Werbeplatz zum selben Zeitpunkt gekündigt.", "Einzelheiten finden Sie in den Nutzungsbedingungen der Web- und KI-Beratung (nur auf Japanisch)."] },
         { heading: "Voraussetzungen", items: ["Geliefert werden PDF-Dateien (Noten) oder WAV-Dateien (Audio). Bitte stellen Sie sicher, dass Sie diese öffnen bzw. abspielen können."] },
       ],
-      footnote: "Stand: 29. November 2026. Geändert am 10. Dezember 2026 (Website-Erstellung ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
+      footnote: "Stand: 29. November 2026. Geändert am 10. Dezember 2026 (Website-Erstellung ergänzt). Geändert am 13. Dezember 2026 (Web- und KI-Beratung und Werbeplätze auf den Notenseiten ergänzt). Diese Übersetzung dient nur der Information; maßgeblich ist die japanische Fassung.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
@@ -695,20 +717,11 @@ export const de: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Geiger / Systementwickler. Neben klassischen Auftritten tätig bei Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik."],
+          paragraphs: ["Geiger / Systementwickler. Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. Er blickt auf 22 Jahre Erfahrung mit Studioaufnahmen zurück (Stand 2026) und arbeitet an Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik. Als Creator bei Rebrast Inc. übernimmt er Violine, Viola und Notensatz; die Werkliste des Unternehmens verzeichnet seit 2017 insgesamt 96 Projekte (Stand Dezember 2026). 2026 hat er STRAURA konzipiert und entwickelt und in sechs Sprachen veröffentlicht, mit Notenbibliothek, Lehrkräftesuche, Unterrichtsbuchung und Verwaltungsbereich. Entwickelt wird mit einem Team von KI-Werkzeugen rund um Claude Code mit verteilten Rollen; veröffentlicht werden nur Änderungen, die Prüfung und automatische Tests bestehen."],
         },
-        {
-          heading: "Werdegang",
-          items: [
-            "Beginn des Violinspiels mit 5 Jahren",
-            "Nach dem Besuch des angegliederten Gymnasiums Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. In der Kammermusikprüfung als herausragender Interpret ausgewählt und Auftritt im regulären Kammermusikkonzert",
-            "Studium bei Katsuya Matsubara, Seiji Kageyama und Yuko Kageyama",
-            "Teilnahme an Meisterkursen der Risonare Chamber Music Academy",
-            "2009: Einladung zu einem Auftritt in der Botschaft Afghanistans",
-            "2018: Mitwirkung bei JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
-          ],
-        },
-        { heading: "Zugehörigkeit", items: ["Mitglied von Tokyo Geidai Strings (TGS)", "Creator, Librast Inc."] },
+        { heading: "Werdegang", ledger: "history" },
+        { heading: "Zugehörigkeit", ledger: "affiliations" },
+        { heading: "Ausgewählte Werke", ledger: "works", note: "Auswahl aus der Werkliste von Rebrast Inc." },
         {
           heading: "Rolle bei STRAURA",
           paragraphs: ["Betreut STRAURA als Kurator. STRAURA ist keine Website zur Werbung für eine Einzelperson, sondern wird als neutrale Musikplattform für Werke, Noten, Lehrkräfte und Gemeinschaften betrieben."],
@@ -1304,6 +1317,14 @@ export const de: Dictionary = {
       features: "Musikalische Merkmale",
       performanceTips: "Hinweise zur Aufführung",
       videos: "Aufnahmen und Videos",
+      performanceVideo: {
+        title: "Aufführungsvideo",
+        play: (title) => `Aufführungsvideo von ${title} abspielen`,
+        iframeTitle: (title) => `Aufführungsvideo von ${title} (YouTube)`,
+        channel: "Kanal",
+        watchOnYouTube: "Auf YouTube ansehen",
+        note: "Das Video wird erst von YouTube (youtube-nocookie.com) geladen, wenn Sie auf Abspielen drücken. STRAURA wählt es automatisch aus den auf YouTube veröffentlichten Videos aus.",
+      },
       sources: "Quellen",
       published: "Veröffentlicht",
       updated: "Aktualisiert",
@@ -1428,6 +1449,17 @@ export const de: Dictionary = {
     x: "Auf X teilen",
     line: "Mit LINE senden",
     facebook: "Auf Facebook teilen",
+  },
+  standaloneNav: {
+    label: "Seitennavigation",
+    back: "Zurück",
+    home: "Zur Startseite",
+    address: "Adresse oder Notensuche",
+    placeholder: "Noten suchen oder URL eingeben",
+    share: "Teilen oder im Browser öffnen",
+    copied: "Link kopiert",
+    expand: "Adressleiste anzeigen",
+    reload: "Seite neu laden",
   },
   shareList: {
     add: "Zur Liste hinzufügen",

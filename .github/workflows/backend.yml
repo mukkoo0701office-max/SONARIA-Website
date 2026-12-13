@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "supabase/**"
+  # テストの鍵を登録したあとに、Stripe につなぐ確認を手で動かすため（2026-12-13）
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,14 +29,14 @@ jobs:
           node-version: 22
 
       - name: Unit tests (validation)
-        run: node --experimental-strip-types --test supabase/tests/validate.test.mts supabase/tests/teacher.test.mts
+        run: node --experimental-strip-types --test supabase/tests/validate.test.mts supabase/tests/advisory.test.mts supabase/tests/teacher.test.mts
 
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
 
       - name: Type-check Edge Function
-        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts supabase/functions/lesson/index.ts supabase/functions/lesson-admin/index.ts supabase/functions/analytics/index.ts supabase/functions/teacher-photo-url/index.ts supabase/functions/teacher-edit/index.ts supabase/functions/teacher-check/index.ts
+        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts supabase/functions/lesson/index.ts supabase/functions/lesson-admin/index.ts supabase/functions/analytics/index.ts supabase/functions/work-videos-refresh/index.ts supabase/functions/advisory/index.ts supabase/functions/advisory-admin/index.ts supabase/functions/ads/index.ts supabase/functions/teacher-photo-url/index.ts supabase/functions/teacher-edit/index.ts supabase/functions/teacher-check/index.ts
 
       # 「latest」の解決は認証なしの GitHub API を使い、回数制限で失敗することがあるため、
       # 認証つきで最新版の番号を調べてから指定する
@@ -76,20 +78,38 @@ jobs:
           export API_URL DB_URL ANON_KEY SERVICE_ROLE_KEY
           ORIGIN=http://localhost:4173 RATE_LIMIT_PER_HOUR=5 node supabase/tests/integration.mjs
 
+      # Web・AI 顧問と広告枠（docs/payments/ADVISORY_DESIGN.md）。管理人は上の結合テストが作っている
+      - name: Integration tests (advisory and ads)
+        run: |
+          eval "$(supabase status -o env)"
+          export API_URL DB_URL ANON_KEY
+          ORIGIN=http://localhost:4173 node supabase/tests/advisory-integration.mjs
+
       - name: Function logs
         if: always()
         run: tail -n 100 /tmp/functions.log || true
 
-      # Stripe のテスト環境に実際につないで、カード払いの流れを通しで確かめる（お金は動かない）。
-      # テストの鍵（Secrets の STRIPE_SECRET_KEY が sk_test_…）があるときだけ動く。本番の鍵では動かさない
+      # Stripe のテスト環境に実際につないで、カード払いと Web・AI 顧問の流れを通しで確かめる（お金は動かない）。
+      # 2026-12-13: 本番の切り替えのあと Secrets の STRIPE_SECRET_KEY は本番の鍵（本番の Supabase に送る値）になったため、
+      # テストの鍵は別の名前 STRIPE_TEST_SECRET_KEY（sk_test_…）で持つ。無いときは前と同じく STRIPE_SECRET_KEY がテストの鍵なら使う。
+      # 本番の鍵では動かさない
       - name: Stripe end-to-end (test mode)
         env:
-          STRIPE_TEST_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_TEST_ONLY_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+          STRIPE_MAIN_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
         run: |
-          case "$STRIPE_TEST_KEY" in
-            sk_test_*|rk_test_*) ;;
-            *) echo "::notice::Stripe のテストの鍵が無いため、Stripe につなぐ確認は省略しました"; exit 0 ;;
-          esac
+          STRIPE_TEST_KEY=""
+          for k in "$STRIPE_TEST_ONLY_KEY" "$STRIPE_MAIN_KEY"; do
+            case "$k" in
+              sk_test_*|rk_test_*) STRIPE_TEST_KEY="$k"; break ;;
+            esac
+          done
+          # 選び終えたら元の2つは消す（このあと起動する関数やテストに本番の鍵の値を渡さない）
+          unset STRIPE_MAIN_KEY STRIPE_TEST_ONLY_KEY
+          if [ -z "$STRIPE_TEST_KEY" ]; then
+            echo "::notice::Stripe のテストの鍵（Secrets の STRIPE_TEST_SECRET_KEY）が無いため、Stripe につなぐ確認は省略しました"
+            exit 0
+          fi
           # 前の関数（本番の形のダミー鍵）を止めて、テストの鍵で起動し直す
           pkill -f "supabase functions serve" || true
           docker rm -f supabase_edge_runtime_sonaria >/dev/null 2>&1 || true

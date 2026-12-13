@@ -1,0 +1,106 @@
+# SEO の技術監査（旧サイト www.mukkoo0701music.jp と新サイト straura.jp を同じ物差しでクロールして比べる）
+# 中身: frontend/scripts/seo-audit.mjs（解析は frontend/scripts/lib/seoAudit.mjs）
+# - 両サイトとも読むだけ。旧サイトは robots.txt の Crawl-delay（5 秒）を守って 1 本ずつ取りに行く
+# - 結果はブランチ seo-audit-results に保存する（latest/ に最新、runs/日付/ に要約の履歴）。main には書かない
+# - PR のときは少数のページで動作確認だけ行い、保存しない。本番の監査は週 1 回の定期実行か、Actions の画面から手動で動かす
+#   作業環境（Claude のクラウド実行）からは両サイトにも Actions の添付ファイルにも直接つながらないため、ブランチ経由で受け取る
+# - 任意: Actions Secrets の PAGESPEED_API_KEY（PageSpeed Insights の API キー。無くても少数なら動く。失敗したら「未確認」）
+name: SEO audit
+
+on:
+  schedule:
+    # 毎週月曜 3:17（日本時間）
+    - cron: "17 18 * * 0"
+  workflow_dispatch:
+  # 監査の中身を変えて main に入れたときも、すぐに全体を測り直す
+  push:
+    branches: [main]
+    paths:
+      - "frontend/scripts/seo-audit.mjs"
+      - "frontend/scripts/lib/seoAudit.mjs"
+      - ".github/workflows/seo-audit.yml"
+  pull_request:
+    paths:
+      - "frontend/scripts/seo-audit.mjs"
+      - "frontend/scripts/lib/seoAudit.mjs"
+      - ".github/workflows/seo-audit.yml"
+
+permissions:
+  contents: read
+
+# 結果のブランチへ書くジョブは SEO metrics と同じグループにして、同時に push しない
+concurrency:
+  group: seo-audit-results
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Unit tests
+        working-directory: frontend
+        run: node --test tests/seoAudit.test.mjs
+
+      # PR のときは動作確認だけ（旧サイトに負荷をかけない少数のページ。結果は保存しない）
+      - name: Crawl old and new sites
+        working-directory: frontend
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/seo-audit.mjs --out "$RUNNER_TEMP/seo-audit-out" --max-old 5 --max-new 20
+          else
+            node scripts/seo-audit.mjs --out "$RUNNER_TEMP/seo-audit-out"
+          fi
+
+      - name: Job summary
+        run: cat "$RUNNER_TEMP/seo-audit-out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-out
+          path: ${{ runner.temp }}/seo-audit-out
+          retention-days: 30
+
+  save:
+    needs: audit
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-audit-out
+          path: ${{ runner.temp }}/seo-audit-out
+
+      - name: Save results to branch seo-audit-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin seo-audit-results > /dev/null; then
+            git fetch --depth 1 origin seo-audit-results
+            git worktree add -B seo-audit-results "$RUNNER_TEMP/res" FETCH_HEAD
+          else
+            git worktree add --orphan -b seo-audit-results "$RUNNER_TEMP/res"
+          fi
+          cd "$RUNNER_TEMP/res"
+          day=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          mkdir -p latest "runs/$day"
+          cp "$RUNNER_TEMP"/seo-audit-out/* latest/
+          cp "$RUNNER_TEMP/seo-audit-out/summary.json" "$RUNNER_TEMP/seo-audit-out/summary.md" "runs/$day/"
+          echo "source: ${{ github.event_name }} ${{ github.sha }}" > latest/SOURCE.txt
+          git add -A
+          git commit -q -m "SEO audit $day (${{ github.event_name }})" || { echo "変更なし"; exit 0; }
+          git push origin seo-audit-results

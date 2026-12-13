@@ -1,0 +1,148 @@
+// Web・AI 顧問と広告枠の純粋関数の単体テスト（node --experimental-strip-types --test）
+// 設計: docs/payments/ADVISORY_DESIGN.md
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  adMonthlyAmount, advisoryChangeFromEvent, parseActions, planRow, subscriptionCheckoutParams, switchScheduleParams, validateApply,
+} from "../functions/_shared/advisory.ts";
+import { REQUIRED_EVENTS } from "../functions/_shared/stripe.ts";
+
+const ok = { plan: "semiannual", amountShown: 118800, business: "架空の楽器店", contact: "テスト 担当", email: "test@example.com", locale: "ja", consent: true };
+
+test("申込の検査: 正しい入力は通る（前後の空白は除く）", () => {
+  const r = validateApply({ ...ok, business: "  架空の楽器店 " });
+  assert.equal(r.ok, true);
+  if (r.ok) assert.equal(r.value.business, "架空の楽器店");
+});
+
+test("申込の検査: 払い方・金額・メール・同意・言語が違えば通らない", () => {
+  for (const [k, v] of [["plan", "weekly"], ["amountShown", 1.5], ["amountShown", 10], ["email", "x"], ["consent", false], ["locale", "zh"], ["business", ""], ["contact", "a".repeat(81)]] as const) {
+    const r = validateApply({ ...ok, [k]: v });
+    assert.equal(r.ok, false, `${k}=${String(v)}`);
+  }
+  assert.equal(validateApply(null).ok, false);
+  assert.equal(validateApply([]).ok, false);
+});
+
+test("申込の検査: service が無ければ顧問。更新サポートは月払いだけ通る", () => {
+  const a = validateApply(ok);
+  assert.equal(a.ok && a.value.service, "advisory");
+  const s = validateApply({ ...ok, service: "support", plan: "monthly", amountShown: 3300 });
+  assert.equal(s.ok && s.value.service, "support");
+  assert.equal(validateApply({ ...ok, service: "support", plan: "annual" }).ok, false);
+  assert.equal(validateApply({ ...ok, service: "lessons" }).ok, false);
+});
+
+test("申込ページの表: 1か月あたり・月払いとの差額（案の価格）", () => {
+  assert.deepEqual(planRow("monthly", 22000, 22000), { plan: "monthly", months: 1, amount: 22000, perMonth: 22000, saving: 0 });
+  assert.deepEqual(planRow("semiannual", 118800, 22000), { plan: "semiannual", months: 6, amount: 118800, perMonth: 19800, saving: 13200 });
+  assert.deepEqual(planRow("annual", 211200, 22000), { plan: "annual", months: 12, amount: 211200, perMonth: 17600, saving: 52800 });
+});
+
+test("広告の月額 = 上限 / 1,000 × 単価（切り上げ）", () => {
+  assert.equal(adMonthlyAmount(10000, 300), 3000);
+  assert.equal(adMonthlyAmount(1500, 333), 500); // 499.5 → 500
+});
+
+test("サブスクの決済画面: 払い方の月数・金額・印（契約 ID）がそろう", () => {
+  const p = subscriptionCheckoutParams({
+    kind: "advisory", id: "c1", contractId: "c1", product: "prod_ABC", amount: 211200, months: 12, customer: null, email: "test@example.com",
+    locale: "ja", successUrl: "https://example.com/s", cancelUrl: "https://example.com/c", nowSeconds: 1000,
+  });
+  assert.equal(p.get("mode"), "subscription");
+  assert.equal(p.get("line_items[0][price_data][unit_amount]"), "211200");
+  assert.equal(p.get("line_items[0][price_data][recurring][interval]"), "month");
+  assert.equal(p.get("line_items[0][price_data][recurring][interval_count]"), "12");
+  assert.equal(p.get("subscription_data[metadata][contract_id]"), "c1");
+  assert.equal(p.get("subscription_data[metadata][kind]"), "advisory");
+  assert.equal(p.get("customer_email"), "test@example.com");
+  assert.equal(p.get("managed_payments[enabled]"), "false");
+  assert.equal(p.get("expires_at"), String(1000 + 23 * 3600));
+});
+
+test("広告枠の決済画面: 顧問と同じ顧客・広告枠の印・月払い", () => {
+  const p = subscriptionCheckoutParams({
+    kind: "ad", id: "p1", contractId: "c1", product: "prod_AD", amount: 3000, months: 1, customer: "cus_X", email: "x@example.com",
+    locale: "ja", successUrl: "https://example.com/s", cancelUrl: "https://example.com/c", nowSeconds: 0,
+  });
+  assert.equal(p.get("customer"), "cus_X");
+  assert.equal(p.get("customer_email"), null);
+  assert.equal(p.get("subscription_data[metadata][placement_id]"), "p1");
+  assert.equal(p.get("subscription_data[metadata][contract_id]"), "c1");
+});
+
+test("サブスクの決済画面: 金額・月数・商品が不正なら作らない", () => {
+  const base = { kind: "advisory" as const, id: "c", contractId: "c", product: "prod_A", amount: 22000, months: 1, customer: null, email: null, locale: "ja", successUrl: "s", cancelUrl: "c", nowSeconds: 0 };
+  assert.throws(() => subscriptionCheckoutParams({ ...base, amount: 10 }));
+  assert.throws(() => subscriptionCheckoutParams({ ...base, months: 3 }));
+  assert.throws(() => subscriptionCheckoutParams({ ...base, product: "x" }));
+});
+
+test("払い方の変更: 今の期間の終わりから新しい払い方（日割りなし）", () => {
+  const p = switchScheduleParams({ currentPrice: "price_1", phaseStart: 100, phaseEnd: 200, product: "prod_A", amount: 211200, months: 12 });
+  assert.equal(p.get("phases[0][end_date]"), "200");
+  assert.equal(p.get("phases[1][items][0][price_data][unit_amount]"), "211200");
+  assert.equal(p.get("phases[1][items][0][price_data][recurring][interval_count]"), "12");
+  assert.equal(p.get("proration_behavior"), "none");
+  assert.equal(p.get("end_behavior"), "release");
+  assert.throws(() => switchScheduleParams({ currentPrice: "price_1", phaseStart: 200, phaseEnd: 100, product: "prod_A", amount: 22000, months: 1 }));
+});
+
+const sub = (over: Record<string, unknown> = {}) => ({
+  id: "sub_1", customer: "cus_1", status: "active", cancel_at: null, cancel_at_period_end: false, metadata: { kind: "advisory", contract_id: "c1" },
+  items: { data: [{ current_period_start: 100, current_period_end: 200, price: { unit_amount: 118800, recurring: { interval: "month", interval_count: 6 } } }] },
+  ...over,
+});
+
+test("通知: 顧問の決済画面の完了（サブスク）を取り出す。単発の決済の完了は取り出さない", () => {
+  const c = advisoryChangeFromEvent({ type: "checkout.session.completed", data: { object: { id: "cs_1", mode: "subscription", payment_status: "paid", customer: "cus_1", subscription: "sub_1", metadata: { kind: "advisory", contract_id: "c1" } } } });
+  assert.deepEqual(c?.p, { kind: "checkout_completed", contract_id: "c1", placement_id: null, customer: "cus_1", subscription: "sub_1", session: "cs_1", paid: true });
+  assert.equal(advisoryChangeFromEvent({ type: "checkout.session.completed", data: { object: { id: "cs_2", mode: "payment", payment_status: "paid", metadata: { payment_id: "x" } } } }), null);
+  assert.equal(advisoryChangeFromEvent({ type: "checkout.session.completed", data: { object: { id: "cs_3", mode: "subscription", metadata: {} } } }), null);
+});
+
+test("通知: サブスクの更新（新しい形の期間・払い方の月数・解約の予約）", () => {
+  const c = advisoryChangeFromEvent({ type: "customer.subscription.updated", data: { object: sub({ cancel_at_period_end: true }) } });
+  assert.equal(c?.p.kind, "subscription_updated");
+  assert.equal(c?.p.period_end, 200);
+  assert.equal(c?.p.interval_months, 6);
+  assert.equal(c?.p.unit_amount, 118800);
+  assert.equal(c?.p.cancel_at_period_end, true);
+  // 古い形（期間がサブスクの直下・年単位）も読む
+  const old = advisoryChangeFromEvent({ type: "customer.subscription.updated", data: { object: sub({ current_period_end: 300, items: { data: [{ price: { unit_amount: 211200, recurring: { interval: "year", interval_count: 1 } } }] } }) } });
+  assert.equal(old?.p.period_end, 300);
+  assert.equal(old?.p.interval_months, 12);
+});
+
+test("通知: サブスクの解約（理由つき）", () => {
+  const c = advisoryChangeFromEvent({ type: "customer.subscription.deleted", data: { object: sub({ status: "canceled", cancellation_details: { reason: "payment_failed" } }) } });
+  assert.equal(c?.p.kind, "subscription_deleted");
+  assert.equal(c?.p.reason, "payment_failed");
+});
+
+test("通知: 請求書の支払い・失敗（親のサブスクの印から契約を見つける）", () => {
+  const inv = { id: "in_1", customer: "cus_1", amount_paid: 22000, amount_due: 22000, attempt_count: 2,
+    parent: { subscription_details: { subscription: "sub_1", metadata: { kind: "advisory", contract_id: "c1" } } },
+    lines: { data: [{ period: { start: 100, end: 200 } }] } };
+  const paid = advisoryChangeFromEvent({ type: "invoice.paid", data: { object: inv } });
+  assert.deepEqual(paid?.p, { kind: "invoice_paid", contract_id: "c1", placement_id: null, subscription: "sub_1", customer: "cus_1", invoice: "in_1", amount: 22000, attempt_count: 2, period_start: 100, period_end: 200 });
+  const failed = advisoryChangeFromEvent({ type: "invoice.payment_failed", data: { object: inv } });
+  assert.equal(failed?.p.kind, "invoice_failed");
+  // 顧問・広告でない請求書は扱わない
+  assert.equal(advisoryChangeFromEvent({ type: "invoice.paid", data: { object: { ...inv, parent: { subscription_details: { metadata: {} } } } } }), null);
+});
+
+test("データベースが返す操作: 形の正しいものだけを通す", () => {
+  const id1 = "11111111-1111-1111-1111-111111111111";
+  const id2 = "22222222-2222-2222-2222-222222222222";
+  const a = parseActions([{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" },
+    { id: id2, type: "cancel_now", subscription: "x" }, { type: "cancel_now", subscription: "sub_3" }, { type: "other" }, null]);
+  assert.deepEqual(a, [{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" }]);
+  assert.deepEqual(parseActions(null), []);
+});
+
+test("Webhook で受け取る通知にサブスクの通知が入っている（決済の設定チェックで足りないと出る）", () => {
+  for (const e of ["customer.subscription.updated", "customer.subscription.deleted", "invoice.paid", "invoice.payment_failed"]) {
+    assert.ok((REQUIRED_EVENTS as readonly string[]).includes(e), e);
+  }
+});

@@ -24,9 +24,12 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   TeacherProfile,
   WebCampaignAdmin,
   WebSlot,
+  WorkVideoAdminRow,
+  WorkVideoSourceFlag,
 } from "../types";
 import { getDictionary } from "@/data/dictionaries";
 import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
+import { createAdvisoryRepo } from "./advisoryRepo";
 import { classifyPath } from "../aggregate";
 import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
 
@@ -72,6 +75,33 @@ const toPayment = (r: PaymentRowDb): PaymentRecord => ({
   auto: isObj(r.snapshot) && r.snapshot.auto === true ? true : undefined,
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
+
+// 作品ページの演奏動画（データベースの admin_work_videos() の応答）
+type WorkVideoJson = {
+  rows: {
+    work_id: string; video_id: string | null; title: string | null; channel_title: string | null; score: number | null; source_flags: WorkVideoSourceFlag[] | null;
+    backups: { video_id: string; title: string; channel_title: string; score: number }[] | null; checked_at: string | null;
+    pinned_video_id: string | null; pinned_title: string | null; pinned_checked_at: string | null; blocked: boolean; blocked_video_ids: string[] | null;
+    shown: { video_id: string; title: string | null; channel_title: string | null } | null;
+  }[];
+  today: { day: string; search_calls: number; search_limit: number | null; units: number; works_checked: number; quota_exceeded: boolean; last_error: string | null; updated_at: string } | null;
+};
+const toWorkVideo = (r: WorkVideoJson["rows"][number]): WorkVideoAdminRow => ({
+  workId: r.work_id,
+  videoId: r.video_id ?? undefined,
+  title: r.title ?? undefined,
+  channelTitle: r.channel_title ?? undefined,
+  score: r.score ?? undefined,
+  sourceFlags: r.source_flags ?? [],
+  backups: (r.backups ?? []).map((b) => ({ videoId: b.video_id, title: b.title, channelTitle: b.channel_title, score: b.score })),
+  checkedAt: r.checked_at ?? undefined,
+  pinnedVideoId: r.pinned_video_id ?? undefined,
+  pinnedTitle: r.pinned_title ?? undefined,
+  pinnedCheckedAt: r.pinned_checked_at ?? undefined,
+  blocked: r.blocked,
+  blockedVideoIds: r.blocked_video_ids ?? [],
+  shown: r.shown ? { videoId: r.shown.video_id, title: r.shown.title ?? undefined, channelTitle: r.shown.channel_title ?? undefined } : undefined,
+});
 
 const KIND: Record<Row["kind"], InquiryKind> = { lesson: "lesson", bowing: "bowing", recording: "recording", performance_quote: "performance", teacher_application: "teacher", contact: "general", web_order: "web" };
 
@@ -307,6 +337,8 @@ export function createSupabaseRepository(): AdminRepository {
   return {
     kind: "server",
     lessons: createSupabaseLessonRepo(),
+    // Web・AI 顧問と広告枠（docs/payments/ADVISORY_DESIGN.md）
+    ...createAdvisoryRepo(),
 
     async listInquiries(box) {
       // 箱ごとの条件（迷惑な送信だった案件はゴミ箱に入っている）
@@ -429,6 +461,19 @@ export function createSupabaseRepository(): AdminRepository {
       return toPayment(await rest<PaymentRowDb>("rpc/admin_cancel_payment", { method: "POST", body: { p_payment: paymentId, p_note: note ?? null } }));
     },
 
+    // ── 作品ページの演奏動画 ──
+    async listWorkVideos() {
+      const r = await rest<WorkVideoJson>("rpc/admin_work_videos", { method: "POST", body: {} });
+      const t = r.today;
+      return {
+        rows: r.rows.map(toWorkVideo),
+        today: t ? { day: t.day, searchCalls: t.search_calls, searchLimit: t.search_limit ?? undefined, units: t.units, worksChecked: t.works_checked, quotaExceeded: t.quota_exceeded, lastError: t.last_error ?? undefined, updatedAt: t.updated_at } : null,
+      };
+    },
+    async setWorkVideo(workId, action, videoId) {
+      await rest("rpc/admin_work_video_set", { method: "POST", body: { p_work: workId, p_action: action, p_video: videoId ?? null } });
+    },
+
     // ── ホームページ制作のキャンペーン ──
     async getWebCampaign() {
       const r = await rest<WebCampaignJson>("rpc/admin_web_campaign", { method: "POST", body: {} });
@@ -524,12 +569,23 @@ export function createSupabaseRepository(): AdminRepository {
         throw e;
       }
     },
-    async trafficBreakdown(kind) {
+    async trafficBreakdown(kind, fromISO, toISO) {
       try {
-        return (await callFunction<{ rows: { label: string; value: number }[] }>("analytics", { action: "breakdown", kind })).rows;
+        // 画面で選んだ期間に合わせる（関数は from・to を受け取れる。無ければ直近 30 日）
+        return (await callFunction<{ rows: { label: string; value: number }[] }>("analytics", { action: "breakdown", kind, from: fromISO, to: toISO })).rows;
       } catch (e) {
         if (e instanceof SupabaseError && e.status === 503) return [];
         throw e;
+      }
+    },
+    async trafficTotals(fromISO, toISO) {
+      try {
+        return await callFunction<{ pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] }>("analytics", { action: "totals", from: fromISO, to: toISO });
+      } catch (e) {
+        // 未接続（503）・関数がまだ古い（400 invalid）・GA4 のエラーなど、どの失敗でも null にする。
+        // 補助の数字なので、ここで失敗してもアクセスの画面全体は止めず、従来の足し算で出す
+        void e;
+        return null;
       }
     },
     async analyticsConnected() {

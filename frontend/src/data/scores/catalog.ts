@@ -1,6 +1,7 @@
 import rawCatalog from "./catalog.json";
 import rawWorkTexts from "./workTexts.json";
 import { sheetTypeOf } from "@/lib/scores/sheetType";
+import { catalogLabelOf, catalogSuffixOf } from "@/lib/scores/catalogNumber";
 import rawComposers from "./composers.json";
 import rawPortraits from "./portraits.json";
 import { categoryDefs, MIN_CATEGORY_WORKS, type CategoryDef } from "./categories";
@@ -220,8 +221,15 @@ export const featuredWorks: Work[] = works.filter((w) => w.featured);
 export const partOrder: Part[] = ["score", "solo", "violin", "violin1", "violin2", "viola", "cello", "bass", "piano", "other"];
 
 export function catalogLabel(w: Work): string {
-  const prefix: Record<string, string> = { op: "Op.", bwv: "BWV ", k: "K.", rv: "RV ", hob: "Hob.", d: "D.", woo: "WoO ", other: "" };
-  return (w.catalog ?? []).map((c) => `${prefix[c.type]}${c.value}`).join(", ");
+  return catalogLabelOf(w.catalog);
+}
+
+/**
+ * 題名のうしろに添える作品番号（題名にすでにある番号は除く。src/lib/scores/catalogNumber.ts）。
+ * title・説明文・見出し・一覧に使う。構造化データの identifier と「作品の基本情報」の欄は catalogLabel（全部）のまま。
+ */
+export function catalogSuffix(w: Work, title: string): string {
+  return catalogSuffixOf(w.catalog, title);
 }
 
 // カタログの scoring → 検索の「編成」

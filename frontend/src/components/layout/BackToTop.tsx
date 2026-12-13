@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 
 // ページの先頭へ戻るボタン（2026-11-29 運営者の要望。楽譜一覧など長いページ向け・全ページ共通）。
 // - 画面の高さの 1.5 倍ほどスクロールしたら右下に出す。押しやすい 48px、iPhone の下端の余白（safe-area）を避ける
-// - ほかに画面に固定した部品は無い（重ならない）。動きを減らす設定ならスクロールを瞬時にする
+// - ホーム画面から開いて下の操作バー（StandaloneNavBar）が出ているときは、その上へずらす（html[data-standalone-nav]）
+// - 動きを減らす設定ならスクロールを瞬時にする
 export default function BackToTop({ label }: { label: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function BackToTop({ label }: { label: string }) {
         // キーボード操作の人のために、先頭（本文へ飛ぶリンク）へフォーカスを戻す
         document.querySelector<HTMLElement>("a[href='#main']")?.focus({ preventScroll: true });
       }}
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full border border-navy bg-card text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:right-6"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] [html[data-standalone-nav]_&]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full border border-navy bg-card text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:right-6"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 19V5" />

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import AdSenseSlot from "@/components/ads/AdSenseSlot";
+import SponsoredSlot from "@/components/ads/SponsoredSlot";
 import adExcluded from "@/data/scores/adExcludedWorks.json";
 import type { Metadata } from "next";
 import { curatorNoteFor } from "@/data/scores/curatorNotes";
@@ -12,12 +12,14 @@ import AmazonRelated from "@/components/library/AmazonRelated";
 import AmazonSearchBanner from "@/components/library/AmazonSearchBanner";
 import { amazonItemsFor } from "@/data/affiliate/amazon";
 import BowingBanner from "@/components/library/BowingBanner";
+import { offersBowing } from "@/lib/scores/bowingOffer";
 import PdfFile from "@/components/library/PdfFile";
 import WorkList from "@/components/library/WorkList";
+import WorkVideo from "@/components/library/WorkVideo";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { getDictionary } from "@/data/dictionaries";
-import { catalogLabel, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
+import { catalogLabel, catalogSuffix, categoriesOf, categoryLocales, composerLocales, usesRemotePdf, composerOf, getWork, isSampleCatalog, partOrder, workLocales, worksByComposer, worksForLocale, works as allWorks } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { filtersToSearch } from "@/lib/scores/filters";
 import type { Work } from "@/data/scores/types";
@@ -26,6 +28,7 @@ import { toolPaths } from "@/data/tools";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { licenseUrl } from "@/data/scores/license";
 
 // 作品詳細ページ。catalog.json の公開済み作品（承認済みの版があるもの）から自動で静的生成する。
 // 英語の解説が無い作品は英語ページを作らない。確認できない項目は表示しない（推測で埋めない）。
@@ -79,8 +82,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/scores/${work.id}/`,
-    title: t.work.metaTitle(tr(c.short ?? c.name, locale), tr(work.title, locale), catalogLabel(work)),
-    description: t.work.metaDescription(tr(c.name, locale), tr(work.title, locale), catalogLabel(work), parts),
+    title: t.work.metaTitle(tr(c.short ?? c.name, locale), tr(work.title, locale), catalogSuffix(work, tr(work.title, locale))),
+    description: t.work.metaDescription(tr(c.name, locale), tr(work.title, locale), catalogSuffix(work, tr(work.title, locale)), parts),
     availableLocales: workLocales(work),
     type: "article",
     image: hasCard
@@ -115,6 +118,8 @@ export default async function WorkPage({ params }: Props) {
   const amazonItems = amazonItemsFor(work.id);
   const note = curatorNoteFor(work.id, locale);
   const catalogText = catalogLabel(work);
+  // 見出しに添える番号（題名にすでにあるものは除く）
+  const headingCatalog = catalogSuffix(work, tr(work.title, locale));
   const pageUrl = absoluteUrl(localizedPath(locale, `/scores/${work.id}/`));
 
   // 事実の表に足す「収録」「印刷の目安」（以前の「この楽譜について」の質問と答えは、表と重複するため廃止。運営者の決定 2026-11-28）
@@ -180,7 +185,7 @@ export default async function WorkPage({ params }: Props) {
       <header className="mt-5">
         <h1 className="text-2xl font-bold leading-snug">
           {tr(work.title, locale)}
-          {catalogText && <span className="ml-2 text-lg font-semibold text-muted">{catalogText}</span>}
+          {headingCatalog && <span className="ml-2 text-lg font-semibold text-muted">{headingCatalog}</span>}
         </h1>
         {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-1 text-sm text-muted" lang="und">{work.title.original}</p>}
         <p className="mt-2 flex items-center gap-2 text-sm">
@@ -279,7 +284,17 @@ export default async function WorkPage({ params }: Props) {
                 )}
                 {e.source.note && <> – {e.source.note}</>}
               </Meta>
-              {e.rights.license && <Meta term={tw.license}>{e.rights.license}</Meta>}
+              {e.rights.license && (
+                <Meta term={tw.license}>
+                  {licenseUrl(e.rights.license) ? (
+                    <a href={licenseUrl(e.rights.license) ?? undefined} target="_blank" rel="license noopener" className="underline">
+                      {e.rights.license}
+                    </a>
+                  ) : (
+                    e.rights.license
+                  )}
+                </Meta>
+              )}
               {e.rights.status === "approved" && <Meta term={tw.rightsBasis}>{e.rights.basis}</Meta>}
             </dl>
             <ul className="mt-3 grid gap-2.5">
@@ -303,11 +318,6 @@ export default async function WorkPage({ params }: Props) {
             </ul>
           </div>
         ))}
-        <BowingBanner
-          locale={locale}
-          t={t.bowing}
-          context={{ title: tr(work.title, locale), composer: tr(c.name, locale), workId: work.id, parts: partNames, assets: assets.map((a) => a.id) }}
-        />
       </section>
 
 
@@ -333,6 +343,11 @@ export default async function WorkPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      {/* 演奏動画（YouTube。2026-12-12 運営者の承認）: 動画があるときだけ、ページを開いたあとに出る。
+          ページの下の方に置き、出たときに上の内容（楽譜のダウンロード）が動かないようにする。
+          catalog に手で入れた動画（参考音源・演奏動画）がある作品は、見出しが重ならないよう自動の欄を出さない */}
+      {!(work.videos && work.videos.length > 0) && <WorkVideo workId={work.id} workTitle={tr(work.title, locale)} locale={locale} />}
 
       <section aria-labelledby="sources" className="mt-8 text-xs text-muted">
         {work.sources && work.sources.length > 0 && (
@@ -367,7 +382,11 @@ export default async function WorkPage({ params }: Props) {
       {/* Google AdSense（1 枠）。ダウンロードの操作ボタンから離すため、出典・更新日の後に置き、
           ページ最下部の Amazon 枠とは「誤りの報告」・関連作品を挟んで分ける（docs/ads/ADSENSE_PLAN.md）。
           2026-12-09 審査対策: 作品の解説が無いページ（中身が薄い）と、権利の確認を優先する版がある作品（adExcludedWorks.json）には出さない */}
-      {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && <AdSenseSlot unit="work-after-downloads" t={t.adsense} />}
+      {/* 2026-12-13: 同じ枠で、Web・AI 顧問のオプションの直販広告（日本語のページ・作品の最初の分野）を先に当て、当たらなければ AdSense を出す。
+          1 社は分野の表示の 3 分の 1 まで（docs/payments/ADVISORY_DESIGN.md「4. 広告枠」）。出さない作品の条件は AdSense と同じ */}
+      {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && (
+        <SponsoredSlot unit="work-after-downloads" category={categoriesOf(work)[0]?.id ?? null} direct={locale === "ja"} t={t.adsense} />
+      )}
 
       <section aria-labelledby="report" className="mt-8 rounded-card border border-line bg-card p-[17px]">
         <h2 id="report" className="text-[15px] font-bold">
@@ -380,6 +399,16 @@ export default async function WorkPage({ params }: Props) {
         </Link>
       </section>
 
+      {/* 運指・運弓付け（STRAURA の有料サービス）の案内。広告ではない。2026-12-13 claude-hub #205 で、ダウンロードのボタンのすぐ下から
+          ここ（誤りの報告の後・関連作品の前）へ移した。上の広告枠とは「誤りの報告」を、最下部の Amazon 枠とは関連作品と「探す」を挟み、
+          ダウンロード・広告のどちらの隣にも置かない。受付がヴァイオリンだけなので、ヴァイオリンの楽譜がある作品だけに出す（offersBowing） */}
+      {offersBowing(work) && (
+        <BowingBanner
+          locale={locale}
+          t={t.bowing}
+          context={{ title: tr(work.title, locale), composer: tr(c.name, locale), workId: work.id, parts: partNames, assets: assets.map((a) => a.id) }}
+        />
+      )}
 
       {/* 回遊: 同じ作曲家・同じ編成の作品（生成済み HTML にリンクを含め、検索エンジンも作品ページへたどれるようにする） */}
       {sameComposer.length > 0 && (

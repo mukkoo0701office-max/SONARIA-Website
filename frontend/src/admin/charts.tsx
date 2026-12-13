@@ -7,6 +7,8 @@
 
 import { useId, useMemo, useState } from "react";
 import { useAdmin } from "./AdminContext";
+import { withShares } from "./aggregate";
+import { fmtPercent } from "./i18n";
 import { chartAxis, chartGrid, chartPrimary } from "./theme";
 import { Segmented } from "./ui";
 
@@ -340,19 +342,24 @@ export function DonutChart({ title, items, format }: { title: string; items: { k
 }
 
 /** 横棒の順位表（人気の楽譜など）。数値は棒の右に文字で出す */
-export function RankBars({ items, format }: { items: { key: string; label: string; value: number }[]; format: (n: number) => string }) {
+export function RankBars({ items, format, showShare = false }: { items: { key: string; label: string; value: number }[]; format: (n: number) => string; showShare?: boolean }) {
+  const { locale } = useAdmin();
   const max = Math.max(1, ...items.map((i) => i.value));
+  // 割合は表示した項目の合計に対する値（上位 10 件だけのときは、全体に対する割合ではない）
   return (
     <ol className="grid gap-2">
-      {items.map((i, n) => (
+      {withShares(items).map((i, n) => (
         <li key={i.key} className="grid grid-cols-[1.5rem_1fr] items-center gap-2 text-[13px]">
           <span className="text-right tabular-nums text-muted">{n + 1}</span>
           <div className="min-w-0">
             <div className="flex justify-between gap-2">
               <span className="truncate">{i.label}</span>
-              <span className="tabular-nums text-muted">{format(i.value)}</span>
+              <span className="shrink-0 tabular-nums text-muted">
+                {format(i.value)}
+                {showShare && <span className="ml-2 inline-block min-w-[3.5em] text-right font-semibold text-ink">{fmtPercent(i.share, locale)}</span>}
+              </span>
             </div>
-            <div className="mt-1 h-1.5 rounded-full bg-subtle">
+            <div className="mt-1 h-1.5 rounded-full bg-subtle" aria-hidden="true">
               <div className="h-1.5 rounded-full" style={{ width: `${(i.value / max) * 100}%`, background: chartPrimary }} />
             </div>
           </div>

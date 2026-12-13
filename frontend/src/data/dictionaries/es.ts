@@ -6,6 +6,7 @@ export const es: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Búsqueda de partituras clásicas, búsqueda de profesores de música, arcos y digitaciones, clases, grabaciones y solicitudes de actuación. STRAURA, una plataforma musical independiente.",
+    homeTitle: "Partituras clásicas gratuitas · Buscar profesores de música · Clases de violín",
   },
   common: {
     tagline: "STRINGS × AURA",
@@ -555,10 +556,11 @@ export const es: Dictionary = {
           ],
         },
         {
-          heading: "4. Publicidad (Google AdSense)",
+          heading: "4. Publicidad (Google AdSense y anuncios de empresas con contrato directo con STRAURA)",
           paragraphs: [
             "El Sitio utiliza Google AdSense, un servicio publicitario de terceros. Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en tus visitas anteriores al Sitio o a otros sitios web.",
             "Gracias a las cookies de publicidad, Google y sus socios pueden mostrar anuncios basados en tus visitas al Sitio y/o a otros sitios de Internet. Puedes desactivar la publicidad personalizada en Mi Centro de Anuncios (https://myadcenter.google.com/). Para más información, consulta la página de políticas de publicidad de Google (https://policies.google.com/technologies/ads).",
+            "Algunos espacios publicitarios de las páginas de partituras (solo en las páginas en japonés) pueden mostrar, además de Google AdSense, anuncios de empresas que contratan directamente con STRAURA. En estos anuncios contamos las impresiones y los clics, pero no guardamos información que identifique a quien visita la página (como cookies). Para evitar recuentos excesivos, contamos las solicitudes de cada origen; para ello solo guardamos la dirección IP convertida de forma irreversible.",
           ],
         },
         {
@@ -568,7 +570,19 @@ export const es: Dictionary = {
           ],
         },
         {
-          heading: "6. Información enviada a terceros",
+          heading: "6. Vídeos de interpretaciones (YouTube)",
+          paragraphs: [
+            "Las páginas de obras de la biblioteca de partituras presentan vídeos de interpretaciones publicados en YouTube. STRAURA utiliza los Servicios de la API de YouTube para elegir estos vídeos. El contenido que se muestra a través de los Servicios de la API de YouTube está sujeto a los Términos del Servicio de YouTube y a la Política de Privacidad de Google.",
+            "Al abrir una página de obra, solo se carga la miniatura del vídeo desde el servidor de imágenes de YouTube (i.ytimg.com). En ese momento se envían a Google LLC la dirección IP de tu dispositivo y la información de tu navegador. El vídeo en sí solo se carga cuando pulsas reproducir, mediante la inserción con privacidad mejorada (youtube-nocookie.com). Al reproducirlo, YouTube puede registrar información de visualización mediante cookies y tecnologías similares.",
+            "De los Servicios de la API de YouTube, STRAURA guarda, para cada obra, el ID, el título y el nombre del canal del vídeo elegido y de hasta 2 vídeos de reserva; una puntuación de selección calculada a partir de las visualizaciones y los «Me gusta»; indicadores de procedencia (por ejemplo, si es audio oficial), y la fecha de comprobación. No se guardan las cifras de visualizaciones ni de «Me gusta». No enviamos ninguna información sobre ti a los Servicios de la API de YouTube. La información guardada se actualiza o se elimina en un plazo de 30 días.",
+          ],
+          links: [
+            { label: "Términos del Servicio de YouTube", href: "https://www.youtube.com/t/terms" },
+            { label: "Política de Privacidad de Google", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. Información enviada a terceros",
           paragraphs: ["Cuando usas el Sitio, se envía información sobre ti a las siguientes empresas."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): páginas vistas, identificadores como las cookies, dirección IP e información del dispositivo, para la analítica y para mostrar y medir anuncios",
@@ -577,6 +591,7 @@ export const es: Dictionary = {
             "Google LLC (Gemini API, para comprobar los registros de profesores): todos los datos del perfil público del profesor (nombre visible, nombre en kana, universidad, facultad/especialidad, situación, presentación, etc.) y nombre legal, el contenido de las páginas web o de redes sociales indicadas y la foto de perfil, para comprobar el contenido del perfil y la foto, y las menciones de estudios o titulación",
             "Resend (envío de correos): correo del profesor y código, para confirmar su identidad cuando modifica su registro",
             "Stripe, Inc. (pago con tarjeta, una vez implantado): importe y moneda del pago, nombre y correo electrónico, y datos de la tarjeta (recibidos directamente por Stripe), para procesar los pagos y prevenir el fraude",
+            "Google LLC (YouTube, para los vídeos de interpretaciones de las páginas de obras): dirección IP e información del navegador al cargar las miniaturas y, si reproduces un vídeo, información de visualización e identificadores como las cookies, para mostrar y reproducir el vídeo",
             "Amazon.com, Inc. y sus filiales: información en el sitio de Amazon si haces clic en un enlace de producto, para medir las comisiones por recomendación",
           ],
         },
@@ -613,7 +628,7 @@ export const es: Dictionary = {
           paragraphs: ["Podemos actualizar esta política cuando sea necesario. Los cambios entran en vigor en el momento de su publicación en esta página."],
         },
       ],
-      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares). Revisada el 10 de diciembre de 2026 (se añaden el teléfono y la foto del registro de profesores, la comprobación con IA y los códigos de modificación).",
+      footnote: "Fecha de establecimiento: 28 de noviembre de 2026; revisada el 29 de noviembre de 2026 (se añaden pagos y adjuntos). Revisada el 8 de diciembre de 2026 (se corrigió la sección sobre el acceso desde el EEE y otras regiones para reflejar la situación actual). Esta traducción es meramente informativa; prevalece la versión en japonés. Revisada el 9 de diciembre de 2026 (el proveedor de entrega pasa a ser Cloudflare; se añaden el modo de consentimiento y la gestión del consentimiento para visitantes del EEE y regiones similares). Revisada el 12 de diciembre de 2026 (se añaden los vídeos de interpretaciones (YouTube) en las páginas de obras). Revisada el 13 de diciembre de 2026 (se añade el recuento de impresiones y clics de los espacios publicitarios en las páginas de partituras).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -647,14 +662,19 @@ export const es: Dictionary = {
             "Revisaremos la solicitud y dejaremos de publicar las ediciones cuyos derechos consideremos dudosos. Le comunicaremos el resultado.",
           ],
         },
+        {
+          heading: "4. Vídeos de interpretaciones (YouTube)",
+          paragraphs: ["La función de vídeos de interpretaciones de las páginas de obras utiliza los Servicios de la API de YouTube, y ver contenido de YouTube está sujeto a los Términos del Servicio de YouTube."],
+          links: [{ label: "Términos del Servicio de YouTube", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Establecido el 8 de diciembre de 2026. En caso de discrepancia, prevalece la versión japonesa.",
+      footnote: "Establecido el 8 de diciembre de 2026. En caso de discrepancia, prevalece la versión japonesa. Revisado el 12 de diciembre de 2026 (se añaden los vídeos de interpretaciones (YouTube)).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Aviso conforme a la Ley japonesa de Transacciones Comerciales Específicas",
-      lead: "Información exigida por la ley japonesa sobre los servicios de pago de STRAURA (clases, digitaciones y arcos, grabación, actuaciones, creación de sitios web).",
+      lead: "Información exigida por la ley japonesa sobre los servicios de pago de STRAURA (clases, digitaciones y arcos, grabación, actuaciones, creación de sitios web, asesoría web e IA, espacios publicitarios en las páginas de partituras).",
       sections: [
         { heading: "Vendedor", items: ["STRAURA"] },
         { heading: "Responsable, dirección y teléfono", items: ["Los facilitaremos sin demora si se solicitan. Ponte en contacto a través de la página de contacto."] },
@@ -668,9 +688,11 @@ export const es: Dictionary = {
         { heading: "Cancelación y reembolso (clases)", items: ["Si avisas hasta el día anterior a la clase, puedes cancelar sin coste (reembolsamos íntegramente lo pagado) o cambiar la fecha.", "Las cancelaciones el mismo día de la clase se cobran a la mitad del precio."] },
         { heading: "Cancelación y reembolso (actuaciones)", items: ["Se indican de forma individual con el presupuesto."] },
         { heading: "Cancelación y reembolso (creación de sitios web)", items: ["Antes del pago puedes cancelar gratis en cualquier momento.", "Tras el pago, reembolsamos el importe íntegro si cancelas antes de empezar la creación. Después de empezar (especificación cerrada y aviso por correo electrónico) no hay reembolso.", "Consulta las condiciones de creación de sitios web para más detalles."] },
+        { heading: "Asesoría web e IA y espacios publicitarios en las páginas de partituras (precios y pago)", items: ["Los precios de la asesoría se indican en la página de solicitud (impuestos incluidos, JPY). El precio de un espacio publicitario en las páginas de partituras te lo comunicamos de forma individual antes de la solicitud (impuestos incluidos, JPY).", "El pago es solo con tarjeta de crédito. En la asesoría, pagas el primer periodo al hacer la solicitud y después se cobra automáticamente en cada periodo (1, 6 o 12 meses). Los espacios publicitarios se cobran automáticamente cada mes.", "En la asesoría, una vez confirmado el pago, te contactamos para fijar la primera reunión. El anuncio se publica después del pago y de revisar su contenido.", "En la asesoría, las tarifas de los servicios de IA que uses corren a tu cargo."] },
+        { heading: "Cancelación y reembolso (asesoría web e IA, espacios publicitarios)", items: ["La asesoría web e IA se renueva automáticamente en cada periodo. Puedes cancelar desde la página de gestión de pagos (Stripe); la cancelación se hace efectiva al final del periodo en curso. El periodo mínimo de permanencia con pago mensual se indica en la página de solicitud.", "Los espacios publicitarios se renuevan automáticamente cada mes. Aún se está definiendo cómo dar de baja solo un espacio publicitario y qué ocurre con la tarifa de ese mes.", "El reembolso por cancelación a mitad de un periodo aún se está definiendo. Hasta entonces no aceptamos solicitudes.", "Cuando termina el contrato de la asesoría web e IA, el espacio publicitario se cancela en ese mismo momento.", "Consulta las condiciones de uso de la asesoría web e IA para más detalles (solo en japonés)."] },
         { heading: "Requisitos", items: ["Los entregables son archivos PDF (partituras) o WAV (audio). Asegúrate de poder abrirlos o reproducirlos."] },
       ],
-      footnote: "Fecha de establecimiento: 29 de noviembre de 2026. Revisada el 10 de diciembre de 2026 (se añade la creación de sitios web). Esta traducción es meramente informativa; prevalece la versión en japonés.",
+      footnote: "Fecha de establecimiento: 29 de noviembre de 2026. Revisada el 10 de diciembre de 2026 (se añade la creación de sitios web). Revisada el 13 de diciembre de 2026 (se añaden la asesoría web e IA y los espacios publicitarios en las páginas de partituras). Esta traducción es meramente informativa; prevalece la versión en japonés.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
@@ -695,20 +717,11 @@ export const es: Dictionary = {
       sections: [
         {
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinista / desarrollador de sistemas. Además de su actividad como intérprete clásico, trabaja en grabaciones para cine y televisión, acompañamiento en directo de artistas, composición y arreglos, desarrollo de aplicaciones y educación musical."],
+          paragraphs: ["Violinista / desarrollador de sistemas. Graduado en el Departamento de Música Instrumental de la Facultad de Música de la Tokyo University of the Arts. Con 22 años de experiencia en grabaciones (en 2026), trabaja en grabaciones para cine y televisión, acompañamiento en directo de artistas, composición y arreglos, desarrollo de aplicaciones y educación musical. Como creador en Rebrast Inc., se encarga del violín, la viola y la preparación de partituras; la lista de obras de la empresa recoge 96 proyectos desde 2017 (a diciembre de 2026). En 2026 diseñó y desarrolló STRAURA y la publicó en seis idiomas, con biblioteca de partituras, búsqueda de profesores, reserva de clases y panel de administración. El desarrollo se apoya en un equipo de herramientas de IA centrado en Claude Code, cada una con su función, y solo se publican los cambios que superan la revisión y las comprobaciones automáticas."],
         },
-        {
-          heading: "Trayectoria",
-          items: [
-            "Empezó a tocar el violín a los 5 años",
-            "Tras cursar el instituto adscrito, se graduó en el Departamento de Música Instrumental de la Facultad de Música de la Tokyo University of the Arts. Fue seleccionado como intérprete destacado en el examen de música de cámara y participó en el concierto ordinario de música de cámara",
-            "Estudió con Katsuya Matsubara, Seiji Kageyama y Yuko Kageyama",
-            "Asistió a clases magistrales de la Risonare Chamber Music Academy",
-            "2009: invitado a actuar en la Embajada de Afganistán",
-            "2018: participó en JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
-          ],
-        },
-        { heading: "Afiliaciones", items: ["Miembro de Tokyo Geidai Strings (TGS)", "Creador, Librast Inc."] },
+        { heading: "Trayectoria", ledger: "history" },
+        { heading: "Afiliaciones", ledger: "affiliations" },
+        { heading: "Obras destacadas", ledger: "works", note: "Selección de la lista de obras de Rebrast Inc." },
         {
           heading: "Papel en STRAURA",
           paragraphs: ["Supervisa STRAURA como curador. STRAURA no es un sitio para promocionar a ninguna persona; se gestiona como una plataforma musical neutral dedicada a obras, partituras, profesores y comunidades."],
@@ -1304,6 +1317,14 @@ export const es: Dictionary = {
       features: "Características musicales",
       performanceTips: "Notas de interpretación",
       videos: "Grabaciones y vídeos",
+      performanceVideo: {
+        title: "Vídeo de la interpretación",
+        play: (title) => `Reproducir el vídeo de la interpretación de ${title}`,
+        iframeTitle: (title) => `Vídeo de la interpretación de ${title} (YouTube)`,
+        channel: "Canal",
+        watchOnYouTube: "Ver en YouTube",
+        note: "El vídeo se carga desde YouTube (youtube-nocookie.com) solo cuando pulsas reproducir. STRAURA lo elige automáticamente entre los vídeos publicados en YouTube.",
+      },
       sources: "Fuentes",
       published: "Publicado",
       updated: "Actualizado",
@@ -1428,6 +1449,17 @@ export const es: Dictionary = {
     x: "Compartir en X",
     line: "Enviar con LINE",
     facebook: "Compartir en Facebook",
+  },
+  standaloneNav: {
+    label: "Navegación de la página",
+    back: "Volver",
+    home: "Ir a la página de inicio",
+    address: "Dirección o búsqueda de partituras",
+    placeholder: "Buscar partituras o escribir una URL",
+    share: "Compartir o abrir en el navegador",
+    copied: "Enlace copiado",
+    expand: "Mostrar la barra de direcciones",
+    reload: "Recargar la página",
   },
   shareList: {
     add: "Añadir a la lista",

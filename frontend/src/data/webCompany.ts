@@ -153,7 +153,7 @@ const ja: CompanyCopy = {
     creatorHeading: "制作者",
     creatorName: "向山 有輝",
     creatorRole: "STRAURA 代表",
-    creatorBody: "STRAURA のサイトを自ら開発し、運用しています。ご相談から公開まで、同じ担当者が対応します。",
+    creatorBody: "東京藝術大学音楽学部器楽科を卒業したヴァイオリニストです。2026年に STRAURA を設計・開発して公開し、いまも運用しています。ご相談から公開まで、同じ担当者が対応します。",
   },
   flow: {
     heading: "ご依頼の流れ",
@@ -253,7 +253,7 @@ const en: CompanyCopy = {
     creatorHeading: "Built by",
     creatorName: "Yuki Mukoyama",
     creatorRole: "Founder of STRAURA",
-    creatorBody: "Develops and runs the STRAURA website. The same person looks after your project from the first conversation to launch.",
+    creatorBody: "A violinist who graduated from the Tokyo University of the Arts. He designed, built and launched STRAURA in 2026 and still runs it. The same person looks after your project from the first conversation to launch.",
   },
   flow: {
     heading: "How it works",

@@ -6,6 +6,7 @@ import AdSenseLoader from "@/components/ads/AdSenseLoader";
 import { adsenseEnv } from "@/data/ads";
 import SiteFooter from "@/components/layout/SiteFooter";
 import BackToTop from "@/components/layout/BackToTop";
+import StandaloneNavBar from "@/components/layout/StandaloneNavBar";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TranslationNotice from "@/components/layout/TranslationNotice";
 import Seasonal from "@/components/layout/Seasonal";
@@ -99,6 +100,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ShareButtons copy={dict.share} />
         <SiteFooter locale={locale} partial={partial} />
         <BackToTop label={dict.common.backToTop} />
+        {/* ホーム画面から開いたときだけ出す、戻る・アドレスバーの操作バー（2026-12-11 運営者の指示）。レッスン予約のページもこのレイアウトの中 */}
+        <StandaloneNavBar copy={dict.standaloneNav} locale={locale} scoresPath={pagePaths.scores} />
         <GoogleAnalytics />
         <AdSenseLoader />
       </body>

@@ -285,10 +285,11 @@ test("個人向け: 申込ボタンは最初の画面と最後の 2 か所だけ
   assert.ok(!/通常価格は暫定/.test(JSON.stringify(webSalesCopy())), "確定した料金を暫定と書いている");
 });
 
-test("入口: 個人向け・企業・事業者向けの 2 択だけで、日英は同じ構造", () => {
+// 2026-12-13（claude-hub Issue #177）: 入口に Web・AI 顧問と広告を足し、「作る」「作ったあと」の 2 つのまとまりにした
+test("入口: 作る（個人向け・企業・事業者向け）と作ったあと（Web・AI 顧問・広告）の 4 枚で、日英は同じ構造", () => {
   const keys = (o) => (o && typeof o === "object" ? Object.keys(o).sort().map((k) => [k, keys(o[k])]) : typeof o);
   assert.deepEqual(keys(webEntryCopy("ja")), keys(webEntryCopy("en")));
-  assert.deepEqual(Object.keys(webEntryCopy("ja").choices), ["personal", "company"]);
+  assert.deepEqual(Object.keys(webEntryCopy("ja").choices), ["personal", "company", "advisory", "ads"]);
   const page = read("../src/app/[locale]/business/web/page.tsx");
   assert.ok(!/HeroPrice|PriceTable|WebConsultForm|applyHref/.test(page), "入口に料金・フォームがある");
 });

@@ -34,6 +34,17 @@ import type { BankAccount, NextAction, InquiryBox,
   WebCampaignAdmin,
   WebSlot,
   WebSlotStatus,
+  WorkVideoAction,
+  WorkVideoAdminRow,
+  WorkVideoRunToday,
+  AdPlacementPatch,
+  AdStats,
+  AdvisoryConfig,
+  AdvisoryContract,
+  AdvisoryDetail,
+  AdvisoryPlan,
+  AdvisoryPrice,
+  SupportPrice,
 } from "./types";
 
 export type RepositoryKind = "demo" | "server";
@@ -41,6 +52,8 @@ export type RepositoryKind = "demo" | "server";
 export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "dueTime" | "quote" | "payment" | "internalMemo">>;
 
 import type { LessonRepo } from "./lessons/types";
+
+export type TrafficTotals = { pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] };
 
 export interface AdminRepository {
   /** レッスン予約・生徒管理 */
@@ -128,6 +141,35 @@ export interface AdminRepository {
   /** 範囲の確認済み（確定金額 = 枠の価格） */
   confirmWebScope(slotId: string, note?: string): Promise<void>;
 
+  // 作品ページの演奏動画（YouTube）。選び直しは毎日の定期処理（supabase/functions/work-videos-refresh）が行う
+  /** 作品ごとの動画と、今日の YouTube の使用量 */
+  listWorkVideos(): Promise<{ rows: WorkVideoAdminRow[]; today: WorkVideoRunToday | null }>;
+  /** 固定（pin・動画 ID が要る）・固定を外す・いまの動画を止めて次の予備へ・この作品は出さない／戻す */
+  setWorkVideo(workId: string, action: WorkVideoAction, videoId?: string): Promise<void>;
+
+  // Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md）。状態の変化は Stripe の通知だけで起きる
+  /** 受付・最低月数・ポータル・広告の単価と上限、料金の履歴 */
+  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[]; supportPrices: SupportPrice[] }>;
+  /** 料金を足す（有効開始日は今日以降。今日から有効な行は書き換えない） */
+  addAdvisoryPrice(plan: AdvisoryPlan, amount: number, effectiveFrom: string, note?: string): Promise<void>;
+  /** ホームページの更新サポートの月額を足す（今日から有効な行は書き換えない） */
+  addSupportPrice(amount: number, effectiveFrom: string, note?: string): Promise<void>;
+  /** 設定を変える（渡したキーだけ）。受付を始めるのは 3 つの料金がそろってから（サーバーが確かめる） */
+  setAdvisoryConfig(patch: Partial<AdvisoryConfig>): Promise<void>;
+  listAdvisory(): Promise<AdvisoryContract[]>;
+  getAdvisory(id: string): Promise<AdvisoryDetail>;
+  /** 払い方の変更を予約する（今の期間の終わりから） */
+  switchAdvisoryPlan(id: string, plan: AdvisoryPlan): Promise<void>;
+  /** 広告枠を作り、お客さまに送る決済画面の URL を返す */
+  createAdPlacement(contractId: string, category: string): Promise<{ placementId: string; amount: number; url: string }>;
+  /** 支払い前の広告枠の決済画面を作り直す */
+  adCheckoutAgain(placementId: string): Promise<{ placementId: string; amount: number; url: string }>;
+  updateAdPlacement(id: string, patch: AdPlacementPatch): Promise<void>;
+  /** 広告の画像を公開のバケット ad-creatives に置き、保存先のパスを返す（中身の登録は updateAdPlacement で） */
+  uploadAdImage(placementId: string, file: File): Promise<string>;
+  /** 楽譜ページの表示回数（前月・今月）と広告枠ごとの数字 */
+  adStats(): Promise<AdStats>;
+
   listTeacherApplications(): Promise<TeacherApplication[]>;
   setTeacherStatus(id: string, status: TeacherApplicationStatus, note?: string): Promise<TeacherApplication>;
   /** 講師の登録申請を削除（ゴミ箱へ。案件のゴミ箱から戻せる） */
@@ -148,7 +190,13 @@ export interface AdminRepository {
   listRevenue(): Promise<RevenueEntry[]>;
 
   listAnalytics(fromISO: string, toISO: string): Promise<AnalyticsMetric[]>;
-  trafficBreakdown(kind: "referrer" | "device" | "country"): Promise<TrafficBreakdown>;
+  /** 流入元・デバイス・国の上位 10 件（訪問者）。期間を渡さなければ直近 30 日（supabase/functions/analytics の既定） */
+  trafficBreakdown(kind: "referrer" | "device" | "country", fromISO?: string, toISO?: string): Promise<TrafficBreakdown>;
+  /**
+   * 期間の実数（GA4 で日付・ページに分けずに数えた PV と訪問者）と、日ごとの実数（日付だけで分けた値）。
+   * 訪問者はページや日をまたいで重ねて数えない。関数が古く対応していなければ null（画面は従来の足し算で出し、そう書く）
+   */
+  trafficTotals(fromISO: string, toISO: string): Promise<TrafficTotals | null>;
   /** アクセス解析（GA4）がつながっているか。つながっていなければ画面に「未接続」と出す */
   analyticsConnected(): Promise<boolean>;
   scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;

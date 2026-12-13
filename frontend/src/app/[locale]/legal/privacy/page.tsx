@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pagePaths } from "@/data/site";
 import ContentPage from "@/components/ContentPage";
 import { getDictionary } from "@/data/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -9,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const copy = getDictionary(locale).contentPages.privacy;
-  return { title: copy.title, description: copy.lead };
+  return pageMetadata({ locale, path: pagePaths.privacy, title: copy.title, description: copy.lead });
 }
 
 // プライバシーポリシー（運営者の決定 2026-11-28: Claude が作成しそのまま掲載。根拠は docs/ads/ADSENSE_PLAN.md §6）

@@ -51,6 +51,11 @@ export const REQUIRED_EVENTS = [
   "charge.refunded",
   "charge.dispute.created",
   "charge.dispute.closed",
+  // Web・AI 顧問と広告枠（サブスク。docs/payments/ADVISORY_DESIGN.md）
+  "customer.subscription.updated",
+  "customer.subscription.deleted",
+  "invoice.paid",
+  "invoice.payment_failed",
 ] as const;
 
 /** 送信先に登録された通知のうち、足りないもの（"*" はすべて） */

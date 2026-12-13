@@ -669,20 +669,23 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.locator(adSel).first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-amazon-banner`, false);
 
-  // Google AdSense（未接続のためプレビューだけ枠の位置を表示）: 1 枠、表記は「広告」、
+  // 広告枠（未接続のためプレビューだけ枠の位置を表示）: 1 枠、表記は「広告」、
   // ダウンロードボタンの後ろで出典などを挟み、Amazon 枠より前
-  const adsense = page.locator("[data-ad-slot-preview]");
-  check(`${vpName}: work page has 1 AdSense slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
-  check(`${vpName}: AdSense slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
-  const adsenseOrder = await page.evaluate((sel) => {
+  // 日本語の楽譜ページは、顧問のオプションの直販広告が当たればそれ、当たらなければ AdSense を同じ場所に出す
+  // （プレビューは仮の直販広告を出す。docs/payments/ADVISORY_DESIGN.md）
+  const slotSel = "[data-ad-slot-preview], [data-ad-slot-sponsored]";
+  const adsense = page.locator(slotSel);
+  check(`${vpName}: work page has 1 ad slot (preview)`, (await adsense.count()) === 1, String(await adsense.count()));
+  check(`${vpName}: ad slot labelled 広告`, (await adsense.first().locator("p").first().innerText()).trim() === "広告");
+  const adsenseOrder = await page.evaluate(([sel, slotSel]) => {
     const after = (a, b) => Boolean(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const slot = document.querySelector("[data-ad-slot-preview]");
+    const slot = document.querySelector(slotSel);
     const dls = [...document.querySelectorAll("a[download]")];
     const faq = document.querySelector('section[aria-labelledby="sources"]');
     const amazon = document.querySelector(sel);
     return dls.every((d) => after(d, slot)) && after(faq, slot) && after(slot, amazon);
-  }, adSel);
-  check(`${vpName}: AdSense slot is after downloads + sources and before Amazon`, adsenseOrder);
+  }, [adSel, slotSel]);
+  check(`${vpName}: ad slot is after downloads + sources and before Amazon`, adsenseOrder);
   await adsense.first().scrollIntoViewIfNeeded();
   await shot(page, `${vpName}-ja-work-adsense`, false);
 
@@ -755,7 +758,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     }
   }
   // ホームページ制作（2026-12-10 の整理）: 入口・個人向け・企業・事業者向け・資料（日本語だけ）。旧ページは転送だけ
-  for (const [lang, sub] of [["ja", "web/"], ["en", "web/"], ["ja", "web/personal/"], ["en", "web/personal/"], ["ja", "web/company/"], ["en", "web/company/"], ["ja", "web/company/guide/"]]) {
+  // 2026-12-13（claude-hub Issue #177）: Web・AI 顧問の販売ページ・広告の案内を足した
+  for (const [lang, sub] of [["ja", "web/"], ["en", "web/"], ["ja", "web/personal/"], ["en", "web/personal/"], ["ja", "web/company/"], ["en", "web/company/"], ["ja", "web/company/guide/"], ["ja", "web/advisory/"], ["en", "web/advisory/"], ["ja", "web/ads/"], ["en", "web/ads/"]]) {
     await page.goto(`${base}/${lang}/business/${sub}`, { waitUntil: "networkidle" });
     const name = `${lang} business/${sub}`;
     check(`${vpName}: ${name} has a heading`, (await page.locator("main h1").count()) === 1);
@@ -763,6 +767,27 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: ${name} has no horizontal overflow`, webOverflow <= 0, String(webOverflow));
     await shot(page, `${vpName}-${lang}-business-${sub.replace(/\/$/, "").replaceAll("/", "-")}`);
   }
+  // 入口は 4 枚のカード（作る 2・作ったあと 2）。顧問の販売ページは料金の欄があり、申込へは料金の部品からだけ移る
+  await page.goto(`${base}/ja/business/web/`, { waitUntil: "networkidle" });
+  check(`${vpName}: web entry links to advisory and ads`, (await page.locator('main a[href$="/ja/business/web/advisory/"]').count()) === 1 && (await page.locator('main a[href$="/ja/business/web/ads/"]').count()) === 1);
+  await page.goto(`${base}/ja/business/web/advisory/`, { waitUntil: "networkidle" });
+  check(`${vpName}: advisory LP has the pricing section`, (await page.locator("#pricing").count()) === 1);
+  await page.locator("#pricing").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot(page, `${vpName}-ja-business-web-advisory-pricing`, false);
+  await page.goto(`${base}/ja/business/web/ads/`, { waitUntil: "networkidle" });
+  check(`${vpName}: ads page has no application or payment path`, (await page.locator('main a[href*="/apply"], main a[href*="checkout"], main form').count()) === 0);
+  // 利用規約（日本語だけ）
+  const advTerms = await page.goto(`${base}/ja/legal/advisory/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/legal/advisory/ loads`, advTerms && advTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
+  await shot(page, `${vpName}-ja-legal-advisory`);
+  // ホームページの更新サポート（受付停止の間はフォームを出さない。料金はデータベースから。claude-hub Issue #206）
+  const sup = await page.goto(`${base}/ja/business/web/support/apply/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/business/web/support/apply/ loads`, sup && sup.status() === 200 && (await page.locator("main h1").count()) === 1);
+  await shot(page, `${vpName}-ja-business-web-support-apply`);
+  const supTerms = await page.goto(`${base}/ja/legal/support/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/legal/support/ loads`, supTerms && supTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
+
   // 企業・事業者向け: 機能のチップは押すと選択・もう一度で解除（aria-pressed）
   await page.goto(`${base}/ja/business/web/company/`, { waitUntil: "networkidle" });
   const chip = page.locator("#estimate button[aria-pressed]").first();
@@ -986,6 +1011,109 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.screenshot({ path: `${outDir}/iphone-ja-scores-partial.png`, fullPage: false });
   check("iphone: no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await context.close();
+  });
+}
+
+// Web・AI 顧問の販売ページ・広告の案内・利用規約を、いちばん狭い 320px でも確かめる（2026-12-13 claude-hub Issue #177）
+{
+  await section("advisory-lp-320", async () => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 640 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    for (const path of ["/ja/business/web/", "/ja/business/web/advisory/", "/en/business/web/advisory/", "/ja/business/web/ads/", "/ja/legal/advisory/"]) {
+      await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`320: ${path} has no horizontal overflow`, overflow <= 0, String(overflow));
+      await page.screenshot({ path: `${outDir}/w320-${path.replace(/^\/|\/$/g, "").replaceAll("/", "-")}.png`, fullPage: true });
+    }
+    await context.close();
+  });
+}
+
+// 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
+// 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
+{
+  await section("bowing-banner", async () => {
+    const banner = 'aside[aria-label="この楽譜に運指・ボウイングを付けませんか？"]';
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      for (const [work, expected] of [["beethoven-string-quartet-1", true], ["sibelius-violin-concerto", true], ["chopin-ballade-1", false], ["dvorak-cello-concerto", false]]) {
+        await page.goto(`${base}/ja/scores/${work}/`, { waitUntil: "networkidle" });
+        const count = await page.locator(banner).count();
+        check(`${width}: ${work} bowing banner ${expected ? "shown" : "hidden"}`, count === (expected ? 1 : 0), String(count));
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${width}: ${work} has no horizontal overflow`, overflow <= 0, String(overflow));
+        if (!expected || count !== 1) continue;
+        // すぐ前が「誤りの報告」で、ダウンロードの欄（#scores の section）の中ではない
+        const place = await page.locator(banner).evaluate((el) => ({
+          prev: el.previousElementSibling?.getAttribute("aria-labelledby") ?? el.previousElementSibling?.tagName ?? "",
+          inScores: !!el.closest('section[aria-labelledby="scores"]'),
+        }));
+        check(`${width}: ${work} bowing banner follows the report box`, place.prev === "report" && !place.inScores, JSON.stringify(place));
+        const href = (await page.locator(`${banner} a`).getAttribute("href")) ?? "";
+        check(`${width}: ${work} bowing link carries the title`, href.includes("service=bowing") && href.includes("title="), href.slice(0, 120));
+        await page.locator(banner).scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${outDir}/w${width}-bowing-${work}.png` });
+      }
+      await context.close();
+    }
+  });
+}
+
+// ホーム画面から開いたときの下の操作バー（StandaloneNavBar）。通常の撮影では出ないので、
+// 確認用ビルドだけで効く ?standalone-preview=1 を付けて、広がった状態と縮んだ状態を撮る（2026-12-11）
+{
+  await section("standalone-nav", async () => {
+    // 付けないときは出ない（通常のブラウザでは表示しない）
+    {
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      check("standalone: bar is hidden in a normal browser", (await page.locator('nav[aria-label="ページの移動"]').count()) === 0);
+      await context.close();
+    }
+    const sizes = {
+      "320": { width: 320, height: 640 },
+      "390": { width: 390, height: 844 },
+      "ipad-portrait": { width: 820, height: 1180 },
+      "ipad-landscape": { width: 1180, height: 820 },
+    };
+    for (const [name, viewport] of Object.entries(sizes)) {
+      const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true, reducedMotion: "no-preference", locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`${base}/ja/?standalone-preview=1`, { waitUntil: "networkidle" });
+      const nav = page.locator('nav[aria-label="ページの移動"]');
+      await nav.waitFor();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`standalone ${name}: no horizontal overflow`, overflow <= 0, String(overflow));
+      // 広い画面でも端まで伸ばさない（中央に 600px まで）
+      const bar = await page.locator("#standalone-address").evaluate((el) => {
+        const row = el.closest("form").parentElement.parentElement.getBoundingClientRect();
+        return { width: Math.round(row.width), center: Math.round(row.left + row.width / 2), mid: Math.round(window.innerWidth / 2) };
+      });
+      check(`standalone ${name}: bar is capped and centered`, bar.width <= 600 && Math.abs(bar.center - bar.mid) <= 2, JSON.stringify(bar));
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${outDir}/standalone-${name}-expanded.png` });
+      // 下へスクロールすると、住所だけの小さな丸に縮む
+      for (const y of [40, 160, 420]) {
+        await page.evaluate((v) => window.scrollTo(0, v), y);
+        await page.waitForTimeout(120);
+      }
+      await page.waitForTimeout(500);
+      const pill = page.getByRole("button", { name: "アドレスバーを表示" });
+      check(`standalone ${name}: collapses on scroll down`, await pill.isVisible());
+      await page.screenshot({ path: `${outDir}/standalone-${name}-collapsed.png` });
+      // 上へ戻すと広がる
+      await page.evaluate(() => window.scrollTo(0, window.scrollY - 120));
+      await page.waitForTimeout(500);
+      check(`standalone ${name}: expands on scroll up`, await page.locator("#standalone-address").isVisible());
+      check(`standalone ${name}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+      await context.close();
+    }
   });
 }
 

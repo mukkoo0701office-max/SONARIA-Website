@@ -22,6 +22,9 @@ export type ContentSection = {
   paragraphs?: readonly string[];
   items?: readonly string[];
   ordered?: boolean; // 手順など番号付きの箇条書きにする
+  links?: readonly { label: string; href: string }[]; // 外部の規約などへのリンク（別のタブで開く）
+  ledger?: "history" | "affiliations" | "works"; // 管理人の実績の台帳（data/achievements.json）から箇条書きを出す。管理人について（/about/#curator）だけで使う
+  note?: string; // 箇条書きの下に添える注記
 };
 
 export type ContentCopy = {
@@ -38,6 +41,8 @@ export type Dictionary = {
   meta: {
     siteTitle: string;
     siteDescription: string;
+    /** トップページの title（ブランド名の後ろに付ける。検索で何のサイトか分かる語を入れる） */
+    homeTitle: string;
   };
   common: {
     tagline: string;
@@ -730,6 +735,15 @@ export type Dictionary = {
       features: string;
       performanceTips: string;
       videos: string;
+      // 演奏動画（YouTube。押したときだけ読み込む。src/components/library/WorkVideo.tsx）
+      performanceVideo: {
+        title: string;
+        play: (title: string) => string; // 再生ボタンの読み上げ
+        iframeTitle: (title: string) => string;
+        channel: string;
+        watchOnYouTube: string;
+        note: string; // 押すと YouTube から読み込むことの説明
+      };
       sources: string;
       published: string;
       updated: string;
@@ -853,6 +867,18 @@ export type Dictionary = {
     x: string;
     line: string;
     facebook: string;
+  };
+  // ホーム画面から開いたとき（単独表示）だけ出す下の操作バー（2026-12-11 運営者の指示）
+  standaloneNav: {
+    label: string; // nav の名前（読み上げ用）
+    back: string;
+    home: string; // 戻る履歴が無いとき、トップページへ移る
+    address: string; // アドレス欄のラベル
+    placeholder: string;
+    share: string; // 共有シート（ここから Safari で開ける）。使えないときはリンクをコピー
+    copied: string;
+    expand: string; // 縮んだ小さな丸（住所だけ）を押して、バーを広げるボタン
+    reload: string; // ページを読み込み直すボタン（2026-12-12。ホーム画面から開くと Safari の更新ボタンが無い）
   };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {

@@ -169,6 +169,7 @@ const salesJa: WebSalesCopy = {
     heading: "制作内容",
     lead: "料金には、次の内容がすべて含まれます。プランは分けていません。",
     items: [
+      { title: "STRAURA と同じ土台", body: "STRAURA を表示しているのと同じ仕組み（Cloudflare から配信する、表示が速く壊れにくい静的なサイト）で作ります。" },
       { title: "デザイン", body: "Classic・Modern・Natural のどれかをもとに、事業に合わせて見出しや並び順、ボタンの文言を整えます。" },
       { title: "文章と写真の配置", body: "ご用意いただいた文章を整え、写真の大きさや形式を調整して配置します。" },
       { title: "スマートフォンとパソコンの表示確認", body: "iPhone・Android・パソコンのブラウザで表示を確かめます。" },
@@ -217,6 +218,7 @@ const salesJa: WebSalesCopy = {
       "予約・会員・ネットショップの決済など、独自のシステム開発",
       "2 回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
       "AI が自動でサイトを書き換える仕組み（有料の機能を前提にしないため）",
+      "楽譜・講師の検索とライブラリ、レッスンの予約、管理画面など、STRAURA 独自の仕組み（追加のお見積もりでもお渡ししません。予約などが必要な場合は、別に作るか外部のサービスを使う形でお見積もりします）",
     ],
     costsHeading: "お客様のご負担になる費用",
     costs: [
@@ -264,7 +266,7 @@ const salesJa: WebSalesCopy = {
     creatorHeading: "制作者",
     creatorName: "向山 有輝",
     creatorRole: "STRAURA 代表",
-    creatorBody: "STRAURA のサイトを自ら開発し、運用しています。ホームページ制作でも、ヒアリングから制作、公開後のご説明までを担当します。",
+    creatorBody: "東京藝術大学音楽学部器楽科を卒業したヴァイオリニストです。2026年に STRAURA を設計・開発して公開し、いまも運用しています。ヒアリングから制作、公開後のご説明まで、同じ担当者が対応します。",
   },
   faq: {
     heading: "よくある質問",
@@ -341,18 +343,21 @@ export type WebEntryCopy = {
   eyebrow: string;
   title: string;
   lead: string;
-  choices: Record<"personal" | "company", { label: string; title: string; body: string; link: string }>;
+  /** 2026-12-13（claude-hub Issue #177）: 商品を「作る」と「作ったあと」の2つのまとまりに分けて並べる */
+  groups: { make: string; grow: string };
+  choices: Record<"personal" | "company" | "advisory" | "ads", { label: string; title: string; body: string; link: string }>;
   note: string;
 };
 
 const entryJa: WebEntryCopy = {
   meta: {
     title: "ホームページ制作",
-    description: "STRAURA のホームページ制作。個人向けの一律料金のホームページ制作と、企業・事業者向けの個別のお見積もりをご案内しています。",
+    description: "STRAURA のホームページ制作。個人向けの一律料金の制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
   },
   eyebrow: "STRAURA ホームページ制作",
   title: "ホームページ制作",
-  lead: "どちらに当てはまるかを選んでください。",
+  lead: "作るところから、作ったあとの更新まで。当てはまるものを選んでください。",
+  groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
       label: "個人向け",
@@ -366,6 +371,18 @@ const entryJa: WebEntryCopy = {
       body: "ホームページから予約管理、業務の効率化、AI の導入まで。事業に合わせて構成をご提案し、個別にお見積もりします。",
       link: "企業・事業者向けを見る",
     },
+    advisory: {
+      label: "Web・AI 顧問（月額）",
+      title: "更新を業者に頼まず、自分で",
+      body: "ご自身の AI でホームページを直せるよう、直し方をお伝えし、毎月見守ります。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+      link: "Web・AI 顧問を見る",
+    },
+    ads: {
+      label: "広告",
+      title: "楽譜ページに広告を出す",
+      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。Web・AI 顧問をご契約の方のオプションです。",
+      link: "広告の案内を見る",
+    },
   },
   note: "迷ったときは、企業・事業者向けの見積もりフォームからご相談ください。",
 };
@@ -373,11 +390,12 @@ const entryJa: WebEntryCopy = {
 const entryEn: WebEntryCopy = {
   meta: {
     title: "Website production",
-    description: "Website production by STRAURA: one-price websites for individuals, and individually quoted websites for companies and businesses.",
+    description: "Website production by STRAURA: one-price websites for individuals, individually quoted websites for companies and businesses, a Web & AI advisory for updating your website with your own AI, and ads on the score pages.",
   },
   eyebrow: "STRAURA website production",
   title: "Website production",
-  lead: "Choose the option that fits you.",
+  lead: "From building your website to updating it afterwards. Choose the option that fits you.",
+  groups: { make: "Build a website", grow: "After launch" },
   choices: {
     personal: {
       label: "For individuals",
@@ -390,6 +408,18 @@ const entryEn: WebEntryCopy = {
       title: "Businesses that need booking, payments and more",
       body: "From the website itself to booking management, streamlined operations and AI adoption. We propose a structure that fits your business and quote it individually.",
       link: "See the business service",
+    },
+    advisory: {
+      label: "Web & AI advisory (monthly)",
+      title: "Update your website yourself",
+      body: "We teach you to update your website with your own AI and support you every month. Websites built by other companies are welcome. Applications in Japanese only.",
+      link: "See the Web & AI advisory",
+    },
+    ads: {
+      label: "Advertising",
+      title: "Ads on the score pages",
+      body: "Instrument shops and workshops can place ads on STRAURA's score pages. An option for Web & AI advisory clients.",
+      link: "See advertising",
     },
   },
   note: "Not sure which one? Ask us through the quote form on the business page.",

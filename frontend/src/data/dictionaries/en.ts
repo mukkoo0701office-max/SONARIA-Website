@@ -6,6 +6,7 @@ export const en: Dictionary = {
   meta: {
     siteTitle: "STRAURA",
     siteDescription: "Classical score search, music teacher search, bowing and fingering, lessons, recording and performance requests. STRAURA, an independent music platform.",
+    homeTitle: "Free classical sheet music · Find music teachers · Violin lessons",
   },
   common: {
     tagline: "STRINGS × AURA",
@@ -557,10 +558,11 @@ export const en: Dictionary = {
           ],
         },
         {
-          heading: "4. Advertising (Google AdSense)",
+          heading: "4. Advertising (Google AdSense and ads from businesses contracting directly with STRAURA)",
           paragraphs: [
             "The Site uses Google AdSense, a third-party advertising service. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to the Site or other websites.",
             "Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to the Site and/or other sites on the Internet. You can opt out of personalised advertising in My Ad Center (https://myadcenter.google.com/). For details, see Google’s Advertising policies page (https://policies.google.com/technologies/ads).",
+            "Some ad slots on the score pages (Japanese pages only) may show, in addition to Google AdSense, ads from businesses that contract directly with STRAURA. For these ads we count impressions and clicks, but we do not store information that identifies the viewer (such as cookies). To prevent overcounting, we count requests from each source; for this, we store only an irreversibly converted form of the IP address.",
           ],
         },
         {
@@ -570,7 +572,19 @@ export const en: Dictionary = {
           ],
         },
         {
-          heading: "6. Information sent to third parties",
+          heading: "6. Performance videos (YouTube)",
+          paragraphs: [
+            "Work pages in the score library feature performance videos published on YouTube. STRAURA uses YouTube API Services to select these videos. Content shown through YouTube API Services is subject to the YouTube Terms of Service and the Google Privacy Policy.",
+            "When you open a work page, only the video’s thumbnail image is loaded from YouTube’s image server (i.ytimg.com). This sends your device’s IP address and browser information to Google LLC. The video itself loads only when you press play, using the privacy-enhanced embed (youtube-nocookie.com). Once you play it, YouTube may record viewing information using cookies and similar technologies.",
+            "From YouTube API Services, STRAURA stores, for each work, the video ID, title and channel name of the chosen video and of up to 2 backup videos; a selection score calculated from view and like counts; source flags (for example, whether it is official audio); and the date it was checked. The view and like counts themselves are not stored. We do not send any information about you to YouTube API Services. Stored information is refreshed or deleted within 30 days.",
+          ],
+          links: [
+            { label: "YouTube Terms of Service", href: "https://www.youtube.com/t/terms" },
+            { label: "Google Privacy Policy", href: "https://policies.google.com/privacy" },
+          ],
+        },
+        {
+          heading: "7. Information sent to third parties",
           paragraphs: ["Information about you is sent to the following companies when you use the Site."],
           items: [
             "Google LLC (Google Analytics, Google AdSense): pages viewed, identifiers such as cookies, IP address and device information — for analytics and for serving and measuring ads",
@@ -579,6 +593,7 @@ export const en: Dictionary = {
             "Google LLC (Gemini API, for teacher registration checks): all items of the teacher’s public profile (display name, name in kana, university, faculty/major, enrolment status, introduction, etc.) and legal name, the content of the website or social media pages entered, and the profile photo — to check the listing content and photo, and statements of enrolment or graduation",
             "Resend (email delivery): the teacher’s email address and code — to confirm identity when a teacher edits their registration",
             "Stripe, Inc. (credit card payments, once introduced): payment amount and currency, your name and email address, and card details (received directly by Stripe) — to process payments and prevent fraud",
+            "Google LLC (YouTube, for performance videos on work pages): IP address and browser information when thumbnails load, and viewing information and identifiers such as cookies if you play a video — to show and play the video",
             "Amazon.com, Inc. and its affiliates: information on Amazon’s site if you click a product link — to measure referral fees",
           ],
         },
@@ -615,7 +630,7 @@ export const en: Dictionary = {
           paragraphs: ["We may update this policy when necessary. Changes take effect when they are posted on this page."],
         },
       ],
-      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 10 December 2026 (phone number and photo for teacher registration, AI checks and edit codes added).",
+      footnote: "Established: 28 November 2026. Revised: 29 November 2026 (payments and attachments added). Revised: 8 December 2026 (the section on access from the EEA and similar regions was corrected to match the current situation). This translation is provided for reference only; the Japanese version prevails. Revised: 9 December 2026 (delivery provider changed to Cloudflare; Consent Mode and consent management for visitors from the EEA and similar regions added). Revised: 12 December 2026 (performance videos (YouTube) on work pages added). Revised: 13 December 2026 (counting of impressions and clicks for ad slots on the score pages added).",
     },
     // 楽譜の利用条件・権利者の方へ（2026-12-08。運営者の決定 0004「権利確認前の版も公開・問題のある版は非公開」に沿う）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
@@ -649,14 +664,19 @@ export const en: Dictionary = {
             "We will review the request and stop publishing any edition whose rights we find to be in question. We will tell you the result of our review.",
           ],
         },
+        {
+          heading: "4. Performance videos (YouTube)",
+          paragraphs: ["The performance-video feature on work pages uses YouTube API Services, and watching YouTube content is subject to the YouTube Terms of Service."],
+          links: [{ label: "YouTube Terms of Service", href: "https://www.youtube.com/t/terms" }],
+        },
       ],
-      footnote: "Established: 8 December 2026. If translations differ, the Japanese version prevails.",
+      footnote: "Established: 8 December 2026. If translations differ, the Japanese version prevails. Revised: 12 December 2026 (performance videos (YouTube) added).",
     },
     // 特定商取引法に基づく表示（2026-11-29 運営者決定: 氏名・住所・電話番号は請求時に開示。キャンセル規定は作業開始前は全額返金・開始後は不可）。
     // 法律の専門家の確認は経ていない。翻訳版は日本語版が優先する
     commerce: {
       title: "Notice under the Specified Commercial Transactions Act",
-      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production).",
+      lead: "Information required by Japanese law about the paid services STRAURA provides (lessons, fingering and bowing, recording, performances, website production, Web & AI advisory, ad slots on the score pages).",
       sections: [
         { heading: "Seller", items: ["STRAURA"] },
         { heading: "Person in charge, address and phone number", items: ["We will disclose these without delay upon request. Please contact us through the contact page."] },
@@ -670,9 +690,11 @@ export const en: Dictionary = {
         { heading: "Cancellation and refunds (lessons)", items: ["If you let us know by the day before the lesson, you can cancel free of charge (any amount paid is refunded in full) or reschedule.", "Cancellations on the day of the lesson are charged at half the lesson fee."] },
         { heading: "Cancellation and refunds (performances)", items: ["We explain these individually when we send a quote."] },
         { heading: "Cancellation and refunds (website production)", items: ["You can cancel free of charge at any time before payment.", "After payment, we refund the full amount if you cancel before production starts. Cancellations after production starts (after we finalise the specification and notify you by email) cannot be refunded.", "See the website production terms for details."] },
+        { heading: "Web & AI advisory and ad slots on the score pages (prices and payment)", items: ["The advisory prices are shown on the application page (tax included, JPY). The price of an ad slot on the score pages is given to you individually before you apply (tax included, JPY).", "Payment is by credit card only. For the advisory, you pay for the first period when you apply and are then charged automatically every period (1, 6 or 12 months). Ad slots are charged automatically every month.", "For the advisory, we contact you to schedule the first meeting after your payment is confirmed. Ads start appearing after payment and a review of the ad content.", "For the advisory, the fees for the AI services you use are paid by you."] },
+        { heading: "Cancellation and refunds (Web & AI advisory, ad slots)", items: ["The Web & AI advisory renews automatically each period. You can cancel from the payment management page (Stripe); the cancellation takes effect at the end of the current period. The minimum term for monthly payment is shown on the application page.", "Ad slots renew automatically every month. How to stop only an ad slot, and how that month's fee is handled, are still being decided.", "Refunds for cancellations during a period are still being decided. We will not accept applications until this is settled.", "When the Web & AI advisory contract ends, the ad slot is cancelled at the same time.", "For details, see the Web & AI advisory terms of service (Japanese only)."] },
         { heading: "Requirements", items: ["Deliverables are PDF (scores) or WAV (audio) files. Please make sure you can open or play them."] },
       ],
-      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). This translation is provided for reference only; the Japanese version prevails.",
+      footnote: "Established: 29 November 2026. Revised: 10 December 2026 (website production added). Revised: 13 December 2026 (Web & AI advisory and ad slots on the score pages added). This translation is provided for reference only; the Japanese version prevails.",
     },
     // ホームページ制作は日本語のみで提供（0013）。本文は日本語のまま
     webTerms: {
@@ -696,22 +718,12 @@ export const en: Dictionary = {
       lead: "Profile of the curator who oversees STRAURA.",
       sections: [
         {
-          // 要確認: ローマ字表記
           heading: "Yuki Mukoyama",
-          paragraphs: ["Violinist / System Developer. Alongside classical performance, active in recording for film and TV, live support for artists, composition and arrangement, app development and music education."],
+          paragraphs: ["Violinist / System Developer. Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts. With 22 years of recording experience (as of 2026), he works on recordings for film and TV, live support for artists, composition and arrangement, app development and music education. As a creator with Rebrast Inc., he handles violin and viola performance and score preparation; the company’s works list includes 96 projects since 2017 (as of December 2026). In 2026 he designed and built STRAURA and launched it in six languages, with a score library, teacher search, lesson booking and an admin dashboard. Development runs on a team of AI tools centered on Claude Code, each with its own role, and only changes that pass review and automated checks are published."],
         },
-        {
-          heading: "Background",
-          items: [
-            "Began playing the violin at age 5",
-            "Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts, after attending its affiliated high school. Selected as an outstanding performer in the chamber music examination and appeared in the regular chamber music concert",
-            "Studied with Katsuya Matsubara, Seiji Kageyama and Yuko Kageyama",
-            "Attended master classes at the Risonare Chamber Music Academy",
-            "2009: Invited to perform at the Embassy of Afghanistan",
-            "2018: Performed in JACOB COLLIER with BLUE NOTE Tokyo JAZZ Symphonic Orchestra",
-          ],
-        },
-        { heading: "Affiliations", items: ["Member of Tokyo Geidai Strings (TGS)", "Creator, Librast Inc."] },
+        { heading: "Background", ledger: "history" },
+        { heading: "Affiliations", ledger: "affiliations" },
+        { heading: "Selected works", ledger: "works", note: "Selected from the works list of Rebrast Inc." },
         {
           heading: "Role at STRAURA",
           paragraphs: ["Oversees STRAURA as curator. STRAURA is not a site for promoting any individual; it is run as a neutral music platform for works, scores, teachers and communities."],
@@ -1308,6 +1320,14 @@ export const en: Dictionary = {
       features: "Musical features",
       performanceTips: "Performance notes",
       videos: "Recordings and videos",
+      performanceVideo: {
+        title: "Performance video",
+        play: (title) => `Play the performance video of ${title}`,
+        iframeTitle: (title) => `Performance video of ${title} (YouTube)`,
+        channel: "Channel",
+        watchOnYouTube: "Watch on YouTube",
+        note: "The video loads from YouTube (youtube-nocookie.com) only when you press play. STRAURA selects it automatically from videos published on YouTube.",
+      },
       sources: "Sources",
       published: "Published",
       updated: "Updated",
@@ -1433,6 +1453,17 @@ export const en: Dictionary = {
     x: "Share on X",
     line: "Send with LINE",
     facebook: "Share on Facebook",
+  },
+  standaloneNav: {
+    label: "Page navigation",
+    back: "Go back",
+    home: "Go to the home page",
+    address: "Address or score search",
+    placeholder: "Search scores or enter a URL",
+    share: "Share or open in browser",
+    copied: "Link copied",
+    expand: "Show address bar",
+    reload: "Reload page",
   },
   shareList: {
     add: "Add to list",

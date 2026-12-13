@@ -1,0 +1,39 @@
+# 作品ページの演奏動画（YouTube）: 毎日 1 回、関数 work-videos-refresh を呼んで 1 日分（最大 90 作品）を選び直す（2026-12-12 運営者の承認）。
+# 選び方・保存・上限: supabase/functions/work-videos-refresh/index.ts、supabase/migrations/20261212000027_work_videos.sql
+# web-campaign-expire.yml と同じく公開キーだけで呼ぶ（新しい秘密情報を GitHub に増やさない）。YouTube の鍵は Supabase の secrets にだけある。
+# 1 日の検索回数・同時実行はデータベースで止めるので、手で何度実行しても YouTube の上限を超えない。
+# YouTube の上限は太平洋時間の 0 時に戻る。日本時間 18:23（太平洋時間の深夜 1〜2 時）に実行する。
+# リポジトリ変数 NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY が未設定なら何もしない。
+name: Work videos refresh
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: work-videos-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh work videos
+        env:
+          URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured; skipping"; exit 0; fi
+          case "$URL" in http*) ;; *) URL="https://$URL" ;; esac
+          code=$(curl -sS -m 170 -o /tmp/r.txt -w '%{http_code}' -X POST "${URL%/}/functions/v1/work-videos-refresh" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+          # 関数がまだ無い（Supabase deploy の前）ときは 404。失敗にせず知らせるだけにする
+          if [ "$code" = "404" ]; then echo "::notice::work-videos-refresh がまだありません（Supabase deploy の前）"; exit 0; fi
+          [ "$code" = "200" ] || { echo "HTTP $code $(head -c 300 /tmp/r.txt)"; exit 1; }
+          echo "結果: $(head -c 500 /tmp/r.txt)"
+          if grep -q '"skipped":"youtube_api_key_not_set"' /tmp/r.txt; then echo "::notice::YouTube の鍵（YOUTUBE_API_KEY）が未登録のため、動画の選び直しはしていません"; fi

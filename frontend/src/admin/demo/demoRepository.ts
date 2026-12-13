@@ -2,8 +2,9 @@
 // メール送信・外部サービスへの接続は一切しない。返信は status: "not_connected" で記録する
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
+import { createDemoAdvisory } from "./demoAdvisory";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WorkVideoAdminRow } from "../types";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
@@ -22,6 +23,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
   const bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ストラウラ";
   const seenRequests = new Set<string>();
+  // 作品ページの演奏動画（デモ。架空の動画は作らない）
+  const workVideos: WorkVideoAdminRow[] = [];
   // ホームページ制作のキャンペーン（デモ。マイグレーションの初期値と同じ段階・停止中で始まる。枠は無い）
   const webCampaign: WebCampaignAdmin = {
     status: "paused",
@@ -103,6 +106,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     })[code] ?? { title: code, steps: [] };
   return {
     kind: "demo",
+    // Web・AI 顧問と広告枠（架空のデータ）
+    ...createDemoAdvisory(today),
     lessons,
 
     listPrices: () => wait([...prices].sort((a, b) => a.service.localeCompare(b.service) || a.item.localeCompare(b.item) || b.effectiveFrom.localeCompare(a.effectiveFrom))),
@@ -336,6 +341,25 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     },
     listTemplates: () => wait(db.templates),
 
+    // 演奏動画: デモでは YouTube につながないので、架空の動画は作らない（空の一覧。操作はメモリの中だけ）
+    listWorkVideos: () => wait({ rows: workVideos, today: null }),
+    async setWorkVideo(workId, action, videoId) {
+      let r = workVideos.find((x) => x.workId === workId);
+      if (!r) {
+        r = { workId, sourceFlags: [], backups: [], blocked: false, blockedVideoIds: [] };
+        workVideos.push(r);
+      }
+      if (action === "pin" && videoId) r.pinnedVideoId = videoId;
+      if (action === "unpin" || action === "block_current") {
+        if (action === "block_current" && r.pinnedVideoId) r.blockedVideoIds.push(r.pinnedVideoId);
+        r.pinnedVideoId = undefined;
+      }
+      if (action === "disable") r.blocked = true;
+      if (action === "enable") r.blocked = false;
+      r.shown = r.blocked || !r.pinnedVideoId ? undefined : { videoId: r.pinnedVideoId };
+      await wait(null);
+    },
+
     getWebCampaign: () => wait(webCampaign),
     async setWebCampaignStatus(status, note) {
       if (webCampaign.status !== status) webCampaign.events.unshift({ action: "status", data: { from: webCampaign.status, to: status }, note, createdAt: now() });
@@ -421,6 +445,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
 
     listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
     analyticsConnected: () => wait(false),
+    // デモは実数を持たないので null（従来の足し算で表示する経路を見せる）
+    trafficTotals: () => wait(null),
     trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),

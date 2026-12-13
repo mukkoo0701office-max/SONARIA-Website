@@ -16,7 +16,7 @@
 |---|---|---|
 | 通常の検索 | Googlebot・Bingbot など | 許可 |
 | AI 検索・ユーザーの質問への回答 | OAI-SearchBot・ChatGPT-User・Claude-SearchBot・Claude-User・PerplexityBot・Perplexity-User | 許可 |
-| AI の学習 | GPTBot・ClaudeBot・Google-Extended など | **[要決定]** 決まるまで不許可 |
+| AI の学習 | GPTBot・ClaudeBot・Google-Extended など | 構築中は許可（2026-12-11 運営者の決定。講師の掲載が増える前と正式公開の判断のときに見直す） |
 
 公式: [OpenAI](https://developers.openai.com/api/docs/bots)／[Anthropic](https://support.claude.com/en/articles/8896518)／[Perplexity](https://docs.perplexity.ai/guides/bots)。robots.txt の変更が反映されるまで最大 24 時間ほどかかる。
 
