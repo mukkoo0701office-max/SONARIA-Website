@@ -54,7 +54,7 @@ export const ja: Dictionary = {
     searchOpen: "楽譜の検索を開く",
     searchClose: "楽譜の検索を閉じる",
     groups: {
-      open: { label: "STRAURA Open", lead: "無料で使える楽譜ライブラリと講師検索" },
+      open: { label: "STRAURA", lead: "無料で使える楽譜ライブラリと講師検索" },
       music: { label: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
       web: { label: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },
     },
@@ -186,7 +186,7 @@ export const ja: Dictionary = {
     noneYetBody: "音楽大学の在学生・卒業生の講師を、登録内容を確認したうえで順次掲載します。掲載が始まると、楽器・地域・レッスン形態から探せるようになります。",
   },
   homePickups: {
-    open: { heading: "STRAURA Open", lead: "誰でも無料で使えるサービス" },
+    open: { heading: "STRAURA", lead: "誰でも無料で使えるサービス" },
     newest: { heading: "新着の楽譜", lead: "最近追加した楽譜", more: "楽譜をもっと見る" },
     music: { heading: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
     web: { heading: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },

@@ -644,6 +644,17 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 
   });
   await section("library", async () => {
+  // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
+  {
+    await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });
+    const cardImgs = await page.locator("main li img").count();
+    check(`${vpName}: music services cards have photos`, cardImgs === 4, String(cardImgs));
+    const navText = await page.locator('nav[aria-label] ul').first().innerText();
+    check(`${vpName}: nav label has no "Open"`, !/Open/.test(navText), navText.replace(/\s+/g, " "));
+    const msOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: music services has no horizontal overflow`, msOverflow <= 0, String(msOverflow));
+    await shot(page, `${vpName}-ja-music-services`);
+  }
   // 独語の作品ページの表（2026-12-14 claude-hub #8）: 見出しが値に重ならない・調が独語の書き方（F-Dur）
   {
     await page.goto(`${base}/de/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
