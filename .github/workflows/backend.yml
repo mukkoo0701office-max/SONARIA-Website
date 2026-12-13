@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "supabase/**"
+  # テストの鍵を登録したあとに、Stripe につなぐ確認を手で動かすため（2026-12-13）
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -81,16 +83,25 @@ jobs:
         if: always()
         run: tail -n 100 /tmp/functions.log || true
 
-      # Stripe のテスト環境に実際につないで、カード払いの流れを通しで確かめる（お金は動かない）。
-      # テストの鍵（Secrets の STRIPE_SECRET_KEY が sk_test_…）があるときだけ動く。本番の鍵では動かさない
+      # Stripe のテスト環境に実際につないで、カード払いと Web・AI 顧問の流れを通しで確かめる（お金は動かない）。
+      # 2026-12-13: 本番の切り替えのあと Secrets の STRIPE_SECRET_KEY は本番の鍵（本番の Supabase に送る値）になったため、
+      # テストの鍵は別の名前 STRIPE_TEST_SECRET_KEY（sk_test_…）で持つ。無いときは前と同じく STRIPE_SECRET_KEY がテストの鍵なら使う。
+      # 本番の鍵では動かさない
       - name: Stripe end-to-end (test mode)
         env:
-          STRIPE_TEST_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_TEST_ONLY_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+          STRIPE_MAIN_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
         run: |
-          case "$STRIPE_TEST_KEY" in
-            sk_test_*|rk_test_*) ;;
-            *) echo "::notice::Stripe のテストの鍵が無いため、Stripe につなぐ確認は省略しました"; exit 0 ;;
-          esac
+          STRIPE_TEST_KEY=""
+          for k in "$STRIPE_TEST_ONLY_KEY" "$STRIPE_MAIN_KEY"; do
+            case "$k" in
+              sk_test_*|rk_test_*) STRIPE_TEST_KEY="$k"; break ;;
+            esac
+          done
+          if [ -z "$STRIPE_TEST_KEY" ]; then
+            echo "::notice::Stripe のテストの鍵（Secrets の STRIPE_TEST_SECRET_KEY）が無いため、Stripe につなぐ確認は省略しました"
+            exit 0
+          fi
           # 前の関数（本番の形のダミー鍵）を止めて、テストの鍵で起動し直す
           pkill -f "supabase functions serve" || true
           docker rm -f supabase_edge_runtime_sonaria >/dev/null 2>&1 || true
