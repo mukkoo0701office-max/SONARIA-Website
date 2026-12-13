@@ -307,13 +307,24 @@ test("話す動画は候補にしない（題名の語・分類）", () => {
     "Beethoven String Quartet Op.18 No.1 Podcast",
     "【対談】ベートーヴェン 弦楽四重奏曲 Op.18-1",
     "Beethoven Op.18 No.1 Interview",
+    "Beethoven: Streichquartett op. 18 Nr. 1 – Werkeinführung",
+    "Beethoven Op. 18 No. 1 im Gespräch",
+    "Beethoven Quatuor op. 18 n° 1 : leçon",
+    "Beethoven Quatuor op. 18 n° 1 — entretien",
+    "Beethoven Op.18 No.1 in conversation",
+    "Beethoven explains Op. 18",
+    "ベートーヴェン Op.18-1 レクチャーコンサート",
+    "ベートーヴェン Op.18-1 の聴きどころ",
+    "ベートーヴェン Op.18-1 講演",
+    "ベートーヴェン Op.18-1 を考察",
   ]) {
     assert.ok(hasTalkWord(t), t);
     assert.deepEqual(rankCandidates(beethoven, [cand({ title: t })]), [], t);
   }
-  assert.ok(isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "27" }));
+  assert.ok(isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "26" }));
+  assert.ok(!isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "27" }));
   assert.ok(!isTalkVideo({ title: "Beethoven String Quartet Op. 18 No. 1", categoryId: "10" }));
-  assert.deepEqual(rankCandidates(beethoven, [cand({ categoryId: "27" })]), []);
+  assert.deepEqual(rankCandidates(beethoven, [cand({ categoryId: "26" })]), []);
 });
 
 test("演奏の題名は話す動画にしない（全作品の曲名で確かめる）", async () => {
@@ -324,15 +335,29 @@ test("演奏の題名は話す動画にしない（全作品の曲名で確か�
   assert.ok(titles.length > 300);
   const hit = titles.filter((t) => hasTalkWord(t));
   assert.deepEqual(hit, []);
-  for (const t of ["Beethoven - String Quartet No. 1 in F major, Op. 18 No. 1 (Full)", "ベートーヴェン 弦楽四重奏曲第1番 ヘ長調 Op.18-1 全楽章", "Saint-Saëns: Introduction and Rondo Capriccioso"]) {
+  for (const t of [
+    "Beethoven - String Quartet No. 1 in F major, Op. 18 No. 1 (Full)",
+    "ベートーヴェン 弦楽四重奏曲第1番 ヘ長調 Op.18-1 全楽章",
+    "Saint-Saëns: Introduction and Rondo Capriccioso",
+    "ラジオ・フランス・フィルハーモニー管弦楽団 ベートーヴェン 交響曲第7番",
+    "NHK音楽祭 ベートーヴェン特集 交響曲第5番",
+    "聴き比べ ベートーヴェン 弦楽四重奏曲 Op.18-1",
+    "シューマン 子供の情景 Op.15 第2曲 珍しいお話",
+    "R. シュトラウス ツァラトゥストラはかく語りき Op.30",
+    "【生配信】定期演奏会 ベートーヴェン 交響曲第9番",
+    "Radio-Sinfonieorchester Stuttgart - Beethoven Symphony No. 7",
+    "Mozart: Eine kleine Nachtmusik K. 525 - Wiener Philharmoniker",
+  ]) {
     assert.ok(!hasTalkWord(t), t);
   }
 });
 
-test("分類が音楽でない動画は少し下げる（同じ条件なら音楽を選ぶ）", () => {
+test("分類が音楽でない動画は少し下げる・教育は大きく下げる（同じ条件なら音楽を選ぶ）", () => {
   const music = scoreCandidate(beethoven, cand({ categoryId: "10" })).score;
   const other = scoreCandidate(beethoven, cand({ categoryId: "24" })).score;
   assert.equal(Math.round((music - other) * 10) / 10, 1.5);
+  const edu = scoreCandidate(beethoven, cand({ categoryId: "27" })).score;
+  assert.equal(Math.round((music - edu) * 10) / 10, 4);
   assert.equal(scoreCandidate(beethoven, cand({ categoryId: "" })).score, music);
 });
 

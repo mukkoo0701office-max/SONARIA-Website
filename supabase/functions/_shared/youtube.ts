@@ -11,8 +11,8 @@
 //          カバー・弾いてみた・解説・カラオケ・ゲーム・MIDI などの語 -10（人気と評価の項の最大より大きく、事実上は選ばれない）
 //   下限 2 点に届かない動画は予備にも入れない
 // 2026-12-13 運営者の指示「譜面ページに貼る YouTube は純粋な音楽動画だけ。喋り・トークはいらん」:
-//   話す動画（トーク・解説・講座・インタビュー・レビューなど）は題名の語と YouTube の分類で候補から外す（isTalkVideo）。
-//   分類が「音楽」（categoryId 10）でない動画は -1.5 点（演奏の動画は「音楽」が多いため、同点なら音楽を選ぶ）
+//   話す動画（トーク・解説・講座・インタビュー・レビューなど）は題名の語と YouTube の分類（ハウツー・ニュース・科学と技術）で候補から外す（isTalkVideo）。
+//   分類が「教育」（27）は -4 点、「音楽」（10）以外は -1.5 点（演奏の動画は「音楽」が多いため、同点なら音楽を選ぶ）
 // 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画・
 //       別の作品と分かる動画（同じ種類の別の作品番号、枝番や「No. N／第N番」の食い違い。catalogStatus・compareWork）
 
@@ -254,16 +254,24 @@ export function hasBadWord(title: string): boolean {
 // ── 話す動画（2026-12-13 運営者の指示：純粋な音楽動画だけにする） ─────────────
 // 曲名に出る語（Introduction・Story・Legend など）は入れない。作品の題名に当たらないことは単体テストで全作品を確かめる
 const TALK_WORDS = [
-  "talk", "talks", "podcast", "interview", "lecture", "masterclass", "master class", "analysis", "analyzed", "explained", "explanation",
-  "documentary", "review", "vlog", "commentary", "q a", "discussion", "webinar", "pre concert", "behind the scenes", "making of",
-  "unboxing", "tips", "trailer", "teaser", "reacts", "breakdown", "lesson", "tutorial", "how to",
-  "トーク", "対談", "インタビュー", "講座", "講義", "解説", "紹介", "語る", "語り", "雑談", "お話", "ラジオ", "生配信", "マスタークラス",
-  "練習法", "弾き方", "コツ", "レビュー", "比較", "分析", "特集", "予告", "メイキング", "ドキュメンタリー", "対話", "質問", "レッスン",
+  // 英語
+  "talk", "talks", "podcast", "interview", "lecture", "masterclass", "master class", "analysis", "analyse", "analyze", "analysing", "analyzing",
+  "analyzed", "explained", "explains", "explanation", "documentary", "review", "vlog", "commentary", "q a", "discussion", "webinar",
+  "pre concert", "behind the scenes", "making of", "unboxing", "tips", "trailer", "teaser", "reacts", "breakdown", "lesson", "tutorial",
+  "how to", "in conversation", "conversation", "speech",
+  // ドイツ語・フランス語（アクセントを外した形。題名も normalize でアクセントを外してから照合する）
+  "gesprach", "einfuhrung", "werkeinfuhrung", "vortrag", "analyse", "meisterkurs", "dokumentation", "erklart",
+  "entretien", "conference", "explication", "lecon", "documentaire", "presentation",
+  // 日本語（前後が文字でも当てる）。曲名・楽章名・団体名に出る語（ラジオ・特集・比較・お話・語り・生配信）は入れない
+  "トーク", "対談", "インタビュー", "講座", "講義", "講演", "レクチャー", "授業", "解説", "紹介", "語る", "語ります", "雑談", "お話し",
+  "お話会", "マスタークラス", "練習法", "弾き方", "コツ", "考察", "聴きどころ", "喋", "しゃべ", "ポッドキャスト", "レビュー", "分析", "予告",
+  "メイキング", "ドキュメンタリー", "対話", "質問", "レッスン",
 ];
 const TALK_RE = new RegExp(`(^|[^\\p{L}\\p{N}])(${TALK_WORDS.filter((w) => /^[\x00-\x7f]+$/.test(w)).map((w) => normalize(w).replace(/\s+/g, "\\s*")).join("|")})(?=$|[^\\p{L}\\p{N}])`, "u");
 const TALK_JA = TALK_WORDS.filter((w) => /[^\x00-\x7f]/.test(w)).map(normalize);
-/** 話すのが中心になりやすい YouTube の分類（教育・ハウツー・ニュース・科学と技術） */
-const TALK_CATEGORIES = new Set(["25", "26", "27", "28"]);
+/** 話すのが中心になりやすい YouTube の分類（ハウツー・ニュース・科学と技術）。教育（27）は音楽大学などが演奏の録画を上げることがあるので外さず、点を下げる */
+const TALK_CATEGORIES = new Set(["25", "26", "28"]);
+const EDUCATION_CATEGORY = "27";
 export const MUSIC_CATEGORY = "10";
 
 /** 題名だけで話す動画と分かるか（保存済みの動画の見直しにも使う） */
@@ -346,7 +354,8 @@ export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; fla
   if (c.durationSec < MIN_DURATION_SEC) score -= 8;
   if (c.durationSec > 3 * 3600) score -= 2;
   if (hasBadWord(c.title)) score -= 10;
-  if (c.categoryId && c.categoryId !== MUSIC_CATEGORY) score -= 1.5;
+  if (c.categoryId === EDUCATION_CATEGORY) score -= 4;
+  else if (c.categoryId && c.categoryId !== MUSIC_CATEGORY) score -= 1.5;
   return { score: Math.round(score * 1000) / 1000, flags, workMatch, workConflict, composerMatch: inTitle || inDescription };
 }
 
