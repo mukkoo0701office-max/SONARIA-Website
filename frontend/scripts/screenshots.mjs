@@ -821,9 +821,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: /ja/legal/support/ loads`, supTerms && supTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
 
   // 企業・事業者向け: 機能のチップは押すと選択・もう一度で解除（aria-pressed）
-  // 個人向けの販売ページ（含まれないもの・よくある質問の月額の言い方を目で確かめるため。2026-12-14）
-  await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
-  await shot(page, `${vpName}-ja-web-personal`);
   await page.goto(`${base}/ja/business/web/company/`, { waitUntil: "networkidle" });
   const chip = page.locator("#estimate button[aria-pressed]").first();
   await chip.click();
