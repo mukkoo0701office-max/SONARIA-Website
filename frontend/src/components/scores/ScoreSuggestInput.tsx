@@ -303,8 +303,10 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
             placeholder={chips.length ? "" : placeholder}
-            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none"
+            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
+          {/* 2026-12-14: type="search" のため Chrome・Safari が自前の × を出し、下の「検索欄を消す」と × が2つ並んでいた。
+              ブラウザの × は消し、こちらの × だけにする（楽譜検索ページ・トップ・ヘッダーの3か所に効く） */}
           {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
           {(q.trim() || chips.length > 0) && (
             <button
