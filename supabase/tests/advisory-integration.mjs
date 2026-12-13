@@ -34,6 +34,16 @@ const MONTH = 31 * 24 * 3600;
 // 価格と受付は管理画面の関数を経ずに直接入れる（管理画面の関数は下で別に確かめる）
 psql("update public.advisory_config set accepting = false, ad_unit_per_mille = null, ad_monthly_cap = null where id = 1");
 
+await check("移行（20261213000030）で入れた価格：3つの払い方の1か月あたり・総額・月払いとの差額。受付は停止のまま", async () => {
+  const j = await (await rpc("advisory_offer")).json();
+  assert.equal(j.accepting, false);
+  assert.deepEqual(j.plans.map((p) => [p.plan, p.amount, p.perMonth, p.saving]), [["monthly", 22000, 22000, 0], ["semiannual", 118800, 19800, 13200], ["annual", 211200, 17600, 52800]]);
+  assert.equal(j.minMonths, 3);
+});
+
+// 「価格が未設定」を確かめるため、CI のローカルのデータベースでだけ、移行で入れた価格の有効日を先へずらす（本番のデータには触れない）
+psql("update public.advisory_prices set effective_from = effective_from + 3650");
+
 await check("価格が未設定の間は、申込ページの表に数字を出さず受け付けない", async () => {
   const r = await rpc("advisory_offer");
   assert.equal(r.status, 200);
