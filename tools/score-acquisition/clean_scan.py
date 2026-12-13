@@ -102,12 +102,12 @@ def main() -> int:
             ops = []
             if i in fix_pages:
                 ops += ["-background", "white", "-deskew", "40%", "+repage"]
+            if i in pencil_pages:
+                # 薄い灰色（鉛筆の書き込み）を白に。濃い印刷は残す。カラーの -level より先にかけ、元の明るさで判定する
+                ops += ["-white-threshold", PENCIL_WHITE]
             if col.get("color"):
                 # 紙の黄ばみ（明るい灰色）を白に、インクを黒に寄せる
                 ops += ["-level", "8%,82%"]
-            if i in pencil_pages:
-                # 薄い灰色（鉛筆の書き込み）を白に。濃い印刷は残す
-                ops += ["-white-threshold", PENCIL_WHITE]
             # 回転で広がった分を元の寸法に戻す（中央で切り抜く）
             ops += ["-gravity", "center", "-background", "white", "-extent", f"{W}x{H}"]
             if bilevel(src, i) and not col.get("color"):

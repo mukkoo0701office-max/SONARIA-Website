@@ -101,14 +101,12 @@ end if
 
 -- 左の画面（メニューバーのある画面）の、Dock とメニューバーを除いた範囲を、その場で調べる
 try
-	set scr to (current application's NSScreen's screens()'s objectAtIndex:0)
-	set fr to scr's frame()
-	set vf to scr's visibleFrame()
-	set fh to (current application's NSHeight(fr)) as real
-	set vx to (current application's NSMinX(vf)) as real
-	set vy to (current application's NSMinY(vf)) as real
-	set vw to (current application's NSWidth(vf)) as real
-	set vh to (current application's NSHeight(vf)) as real
+	set {{fullRect, usableRect}} to my screenArea()
+	set fh to item 4 of fullRect
+	set vx to item 1 of usableRect
+	set vy to item 2 of usableRect
+	set vw to item 3 of usableRect
+	set vh to item 4 of usableRect
 on error errMsg
 	display dialog "止まりました：画面の大きさを調べられませんでした。" & return & errMsg buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
@@ -131,10 +129,10 @@ repeat while startIndex ≤ n
 	repeat with i from startIndex to endIndex
 		try
 			set wid to my openWindow(item i of theURLs)
+			set end of opened to wid
 			set x to areaLeft + (k mod cols) * minW
 			set y to areaTop + (k div cols) * minH
 			tell application "Safari" to set bounds of (first window whose id is wid) to {{x, y, x + minW, y + minH}}
-			set end of opened to wid
 		on error errMsg
 			my saveProgress(progressFile, i)
 			my closeWindows(opened)
@@ -171,14 +169,14 @@ if got = 0 then
 	display dialog "止まりました：ダウンロードフォルダに今回の楽譜が見つかりません。" & return & "ダウンロードしてから、このスクリプトをもう一度実行してください（「zip を作る」から始められます）。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end if
-set missing to {{}}
+set missingNames to {{}}
 repeat with i from 1 to n
 	set num to item i of theNumbers
-	if (do shell script "cd " & quoted form of dl & " && ls IMSLP" & num & "-*.pdf 2>/dev/null | wc -l") as integer = 0 then set end of missing to item i of theNames
+	if (do shell script "cd " & quoted form of dl & " && ls IMSLP" & num & "-*.pdf 2>/dev/null | wc -l") as integer = 0 then set end of missingNames to item i of theNames
 end repeat
 set AppleScript's text item delimiters to return
-if (count of missing) > 0 then
-	set btn to button returned of (display dialog "" & (count of missing) & " ファイル足りません:" & return & (missing as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分をダウンロードしてからもう一度実行すると、「続きから」や「最初から」で開き直せます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
+if (count of missingNames) > 0 then
+	set btn to button returned of (display dialog "" & (count of missingNames) & " ファイル足りません:" & return & (missingNames as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分をダウンロードしてからもう一度実行すると、「続きから」や「最初から」で開き直せます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
 	if btn is "送らずに終わる" then return
 end if
 try
@@ -196,8 +194,8 @@ if inZip < got then
 	return
 end if
 
-if (count of missing) > 0 then
-	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missing) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+if (count of missingNames) > 0 then
+	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end if
 
@@ -234,20 +232,62 @@ display dialog msg & warn buttons {{"OK"}} default button "OK" with title script
 on openWindow(theURL)
 	tell application "Safari"
 		activate
-		set before to count of windows
+		set idsBefore to id of every window
 		make new document with properties {{URL:theURL}}
 		delay 0.4
-		set after to count of windows
+		set idsAfter to id of every window
 	end tell
-	if after = before then
-		-- Safari の設定でタブとして開かれた。そのタブを閉じて、新しい窓（⌘N）で開き直す
-		tell application "Safari" to close current tab of front window
-		tell application "System Events" to tell process "Safari" to keystroke "n" using command down
-		delay 0.6
-		tell application "Safari" to set URL of current tab of front window to theURL
-	end if
-	tell application "Safari" to return id of front window
+	-- 新しくできた窓があれば、それを使う
+	repeat with wid in idsAfter
+		if idsBefore does not contain (contents of wid) then return (contents of wid)
+	end repeat
+	-- Safari の設定（ページをタブで開く）でタブとして開かれた。今開いたタブだと確かめてから閉じ、新しい窓（⌘N）で開き直す
+	tell application "Safari"
+		set tabURL to ""
+		try
+			set tabURL to URL of current tab of front window
+		end try
+		if tabURL is not theURL then error "新しい窓を開けませんでした（Safari が今開いたページを見つけられません）"
+		close current tab of front window
+	end tell
+	tell application "System Events"
+		set frontmost of process "Safari" to true
+		delay 0.2
+		tell process "Safari" to keystroke "n" using command down
+	end tell
+	delay 0.6
+	tell application "Safari"
+		set idsNow to id of every window
+		set newID to missing value
+		repeat with wid in idsNow
+			if idsBefore does not contain (contents of wid) then set newID to (contents of wid)
+		end repeat
+		if newID is missing value then error "新しい窓を開けませんでした（⌘N が Safari に届きませんでした）"
+		set URL of current tab of (first window whose id is newID) to theURL
+	end tell
+	return newID
 end openWindow
+
+-- 左の画面（メニューバーのある画面）の全体と、Dock・メニューバーを除いた範囲を {{x, y, 幅, 高さ}} で返す（左下原点）
+on screenArea()
+	set scr to (current application's NSScreen's screens()'s objectAtIndex:0)
+	return {{my rectValues(scr's frame()), my rectValues(scr's visibleFrame())}}
+end screenArea
+
+-- NSRect は macOS によってリスト {{{{x, y}}, {{w, h}}}} かレコード {{origin:…, size:…}} で返る。どちらでも読む
+on rectValues(r)
+	try
+		set {{{{x, y}}, {{w, h}}}} to r
+	on error
+		set o to origin of r
+		set s to |size| of r
+		set x to x of o
+		set y to y of o
+		set w to width of s
+		set h to height of s
+	end try
+	return {{x as real, y as real, w as real, h as real}}
+end rectValues
 
 -- このスクリプトで開いた窓だけを閉じる（ほかの窓には触れない）
 on closeWindows(ids)
