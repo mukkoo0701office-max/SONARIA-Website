@@ -88,14 +88,17 @@ try
 	set saved to (do shell script "cat " & quoted form of progressFile) as integer
 end try
 if saved > n then
+	tell current application to activate
 	set b to button returned of (display dialog "前回はすべての窓を開き終わっています。" & return & "zip を作ってポストへ送るところから始めますか？" buttons {{"最初から開く", "zip を作る"}} default button "zip を作る" with title scriptTitle)
 	if b is "zip を作る" then set startIndex to n + 1
 else if saved > 1 then
+	tell current application to activate
 	set b to button returned of (display dialog "前回は " & (saved - 1) & " / " & n & " まで開きました。続きから開きますか？" buttons {{"最初から", "続きから"}} default button "続きから" with title scriptTitle)
 	if b is "続きから" then set startIndex to saved
 end if
 if startIndex = 1 then
-	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
+	tell current application to activate
+	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
 	if b is "やめる" then return
 end if
 
@@ -108,6 +111,7 @@ try
 	set vw to item 3 of usableRect
 	set vh to item 4 of usableRect
 on error errMsg
+	tell current application to activate
 	display dialog "止まりました：画面の大きさを調べられませんでした。" & return & errMsg buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end try
@@ -136,6 +140,7 @@ repeat while startIndex ≤ n
 		on error errMsg
 			my saveProgress(progressFile, i)
 			my closeWindows(opened)
+			tell current application to activate
 			display dialog "止まりました：「" & item i of theNames & "」（" & i & " / " & n & "）を開くところでエラーが出ました。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「続きから」で ここから開けます。" & return & "「System Events」や「アクセシビリティ」の許可を聞かれたら、システム設定 → プライバシーとセキュリティ → アクセシビリティ で「スクリプトエディタ」をオンにしてください。" buttons {{"OK"}} default button "OK" with title scriptTitle
 			return
 		end try
@@ -144,12 +149,15 @@ repeat while startIndex ≤ n
 	my saveProgress(progressFile, endIndex + 1)
 	set msg to "" & startIndex & "〜" & endIndex & " / " & n & " を開きました（" & item startIndex of theNames & " から）"
 	if endIndex < n then
+		tell current application to activate
 		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「次へ」。今の窓を閉じて、次の分を開きます" buttons {{"ここでやめる", "次へ"}} default button "次へ" with title scriptTitle)
 	else
+		tell current application to activate
 		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「完了」。窓を閉じて、zip にしてポストへ送ります" buttons {{"完了"}} default button "完了" with title scriptTitle)
 	end if
 	my closeWindows(opened)
 	if btn is "ここでやめる" then
+		tell current application to activate
 		display dialog "ここでやめました。このスクリプトをもう一度実行すると、「続きから」で " & (endIndex + 1) & " 番目から開けます。" buttons {{"OK"}} default button "OK" with title scriptTitle
 		return
 	end if
@@ -166,6 +174,7 @@ try
 	set got to (do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | wc -l") as integer
 end try
 if got = 0 then
+	tell current application to activate
 	display dialog "止まりました：ダウンロードフォルダに今回の楽譜が見つかりません。" & return & "ダウンロードしてから、このスクリプトをもう一度実行してください（「zip を作る」から始められます）。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end if
@@ -176,7 +185,8 @@ repeat with i from 1 to n
 end repeat
 set AppleScript's text item delimiters to return
 if (count of missingNames) > 0 then
-	set btn to button returned of (display dialog "" & (count of missingNames) & " ファイル足りません:" & return & (missingNames as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分をダウンロードしてからもう一度実行すると、「続きから」や「最初から」で開き直せます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
+	tell current application to activate
+	set btn to button returned of (display dialog "" & (count of missingNames) & " ファイル足りません:" & return & (missingNames as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分は、もう一度実行して「最初から開く」で開き直し、ダウンロードしてから、もう一度実行して「zip を作る」を選んでください。すでに送った分が重なっても、受け入れで番号ごとに1つにまとめます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
 	if btn is "送らずに終わる" then return
 end if
 try
@@ -186,15 +196,18 @@ try
 	do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | zip -q -j " & quoted form of zipPath & " -@"
 	set inZip to (do shell script "unzip -Z1 " & quoted form of zipPath & " | wc -l") as integer
 on error errMsg
+	tell current application to activate
 	display dialog "止まりました：zip を作るところでエラーが出ました。ダウンロードした PDF はそのまま残しています。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「zip を作る」から始められます。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end try
 if inZip < got then
+	tell current application to activate
 	display dialog "止まりました：zip に入ったのが " & inZip & " / " & got & " ファイルでした。ダウンロードした PDF はそのまま残しています。もう一度実行してください。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end if
 
 if (count of missingNames) > 0 then
+	tell current application to activate
 	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	return
 end if
@@ -226,6 +239,7 @@ if isMine then
 end if
 set msg to "全 " & n & " ファイルを ポスト/4_楽譜_送る/ に送りました。数時間以内にサイトへの受け入れが進みます。"
 if moved then set msg to msg & return & "このスクリプトは「.済み」へ移しました。"
+tell current application to activate
 display dialog msg & warn buttons {{"OK"}} default button "OK" with title scriptTitle
 
 -- 1 ページを新しい窓で開き、その窓の id を返す
@@ -241,13 +255,13 @@ on openWindow(theURL)
 	repeat with wid in idsAfter
 		if idsBefore does not contain (contents of wid) then return (contents of wid)
 	end repeat
-	-- Safari の設定（ページをタブで開く）でタブとして開かれた。今開いたタブだと確かめてから閉じ、新しい窓（⌘N）で開き直す
+	-- Safari の設定（ページをタブで開く）でタブとして開かれた。いちばん前の窓のタブが1つ増え、そのタブが IMSLP のページだと確かめてから閉じ、新しい窓（⌘N）で開き直す
 	tell application "Safari"
 		set tabURL to ""
 		try
 			set tabURL to URL of current tab of front window
 		end try
-		if tabURL is not theURL then error "新しい窓を開けませんでした（Safari が今開いたページを見つけられません）"
+		if (count of tabs of front window) < 2 or tabURL does not start with "https://imslp.org/" then error "新しい窓を開けませんでした（Safari が今開いたページを見つけられません）"
 		close current tab of front window
 	end tell
 	tell application "System Events"
