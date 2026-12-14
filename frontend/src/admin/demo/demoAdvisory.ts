@@ -1,5 +1,5 @@
 // 管理画面のデモ（プレビュー用のビルドだけ）の Web・AI 顧問と広告枠。架空の事業者・架空の金額で、本番には混ぜない
-// 動きはデータベースの関数（supabase/migrations/20261213000028_advisory_ads.sql・20261214000036_ad_standalone.sql）に合わせた簡易版
+// 動きはデータベースの関数（supabase/migrations/20261213000028_advisory_ads.sql・20261214000037_ad_standalone.sql）に合わせた簡易版
 // 広告枠だけの契約（service = "ad"。決定 0019）の料金は決まっていない（claude-hub #50）ので、デモの料金は本番の値を思わせない仮の数字にする
 import type { AdminRepository } from "../repository";
 import type { AdPlacement, AdPrice, AdvisoryConfig, AdvisoryContract, AdvisoryEvent, AdvisoryPlan, AdvisoryPrice, SupportPrice } from "../types";
