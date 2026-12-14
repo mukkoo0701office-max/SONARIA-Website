@@ -4,31 +4,34 @@
 // 作曲家の数と、収録作品の多い作曲家の名前（上位3人）はカタログから入れる（増えても文を直さなくてよい）
 import type { Locale } from "@/lib/i18n";
 
+// 名前は各言語の並べ方でつなぐ（en "A, B and C"・ja「A、B、C」）
+const list = (locale: Locale, names: string[]) => new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
+
 export type ComposersMeta = { title: string; description: (count: number, top: string[]) => string };
 
 export const composersMeta: Record<Locale, ComposersMeta> = {
   ja: {
     title: "作曲家から探す　無料のクラシック楽譜（PDF）",
-    description: (n, top) => `${top.join("、")}など ${n} 人の作曲家の一覧。作曲家ごとに、無料でダウンロードできるクラシックの楽譜（PDF）をまとめて探せます。`,
+    description: (n, top) => `${list("ja", top)}など ${n} 人の作曲家の一覧。作曲家ごとに、無料でダウンロードできるクラシックの楽譜（PDF）をまとめて探せます。`,
   },
   en: {
     title: "Browse free classical sheet music by composer",
-    description: (n, top) => `${n} composers, including ${top.join(", ")}. Find each composer’s free classical sheet music (PDF) in one place.`,
+    description: (n, top) => `${n} composers, including ${list("en", top)}. Find each composer’s free classical sheet music (PDF) in one place.`,
   },
   de: {
     title: "Kostenlose klassische Noten nach Komponist",
-    description: (n, top) => `${n} Komponisten, darunter ${top.join(", ")}. Kostenlose klassische Noten (PDF) jedes Komponisten auf einen Blick.`,
+    description: (n, top) => `${n} Komponisten, darunter ${list("de", top)}. Kostenlose klassische Noten (PDF) jedes Komponisten auf einen Blick.`,
   },
   fr: {
     title: "Partitions classiques gratuites par compositeur",
-    description: (n, top) => `${n} compositeurs, dont ${top.join(", ")}. Retrouvez les partitions classiques gratuites (PDF) de chaque compositeur au même endroit.`,
+    description: (n, top) => `${n} compositeurs, dont ${list("fr", top)}. Retrouvez les partitions classiques gratuites (PDF) de chaque compositeur au même endroit.`,
   },
   es: {
     title: "Partituras clásicas gratis por compositor",
-    description: (n, top) => `${n} compositores, entre ellos ${top.join(", ")}. Encuentra las partituras clásicas gratis (PDF) de cada compositor en un solo lugar.`,
+    description: (n, top) => `${n} compositores, entre ellos ${list("es", top)}. Encuentra las partituras clásicas gratis (PDF) de cada compositor en un solo lugar.`,
   },
   it: {
     title: "Spartiti classici gratuiti per compositore",
-    description: (n, top) => `${n} compositori, tra cui ${top.join(", ")}. Trova in un unico posto gli spartiti classici gratuiti (PDF) di ogni compositore.`,
+    description: (n, top) => `${n} compositori, tra cui ${list("it", top)}. Trova in un unico posto gli spartiti classici gratuiti (PDF) di ogni compositore.`,
   },
 };

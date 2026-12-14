@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { composersMeta } from "../src/data/seo/composersMeta.ts";
 
 test("6言語とも、title は短く、description は検索結果で切れにくい長さで、作曲家の数と名前が入る", () => {
-  const top = ["Beethoven", "Mozart", "Haydn"];
+  const top = ["Mozart", "Haydn", "Beethoven"];
   for (const [loc, m] of Object.entries(composersMeta)) {
     assert.ok(m.title.length <= 50, `${loc} title ${m.title.length}`);
     const d = m.description(68, top);
@@ -13,6 +13,7 @@ test("6言語とも、title は短く、description は検索結果で切れに�
     assert.ok(d.length >= min && d.length <= max, `${loc} description ${d.length}`);
     assert.match(d, /68/);
     for (const n of top) assert.ok(d.includes(n), `${loc}: ${n}`);
+    if (loc !== "ja") assert.doesNotMatch(d, /Mozart, Haydn, Beethoven/, `${loc}: 最後の2人を接続詞でつなぐ`);
     assert.match(d, /PDF/);
   }
   assert.deepEqual(Object.keys(composersMeta).sort(), ["de", "en", "es", "fr", "it", "ja"]);
