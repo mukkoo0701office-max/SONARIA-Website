@@ -118,7 +118,7 @@
 | 2 | 管理画面「顧問・広告枠」（`/admin/advisory/`。契約の一覧と詳細・払い方の変更の予約・料金と受付・広告枠の作成と中身の登録・表示回数）。広告枠ごとの数字に事業者名と分野を足す（`20261213000029_ad_stats_names.sql`。関数の置き換えだけ） | PR #210 |
 | 3 | 顧問の価格を入れる（`20261213000030_advisory_prices.sql`）・地域の広告枠の料金の置き場所（§8） | PR #216 |
 | 4 | ホームページの更新サポート（§9。`20261213000031_update_support.sql`・申込ページ・規約の文案・管理画面） | 済み |
-| 5 | 広告枠だけの申込（§10。`20261214000036_ad_standalone.sql`・Edge Function・テスト・この文書と決定 0019） | この PR |
+| 5 | 広告枠だけの申込（§10。`20261214000037_ad_standalone.sql`・Edge Function・テスト・この文書と決定 0019） | この PR |
 | 6 | 広告枠だけの申込の申込ページ（`/ja/business/web/ads/apply/`）・規約（`/ja/legal/ads/`）・特定商取引法の表示・管理画面（審査・不合格・月の終わりで止める・料金と受付） | 次の PR |
 
 - 価格・受付・広告の単価は、管理画面の「顧問・広告枠」→「料金と受付」で変える（中では `admin_advisory_add_price`・`admin_advisory_set_config` を呼ぶ）。受付は停止中のまま
@@ -200,5 +200,5 @@
 2. 規約（`/ja/legal/ads/`）・特定商取引法の表示・申込ページを固める（次の PR。法務の確認の扱いは顧問と同じ）
 3. カスタマーポータルの設定は顧問と同じ（§5。「キャンセル（期間の終わり）」を許可）
 4. 不合格のときに返す額（全額か）を向山さんが決め、決済画面の要点の文（`checkoutTermsMessage` の `ad`。今は「お支払いいただいた料金をお返しします」）と広告枠の規約をそれに合わせる
-5. 移行 `20261214000036_ad_standalone.sql` は、`advisory_contracts` の service の check を付け直す（DROP CONSTRAINT → ADD CONSTRAINT。データは消えない）のと、`ad_placements.unit_per_mille` の NOT NULL を外す。supabase-deploy の前に向山さんの YES が要る
+5. 移行 `20261214000037_ad_standalone.sql` は、`advisory_contracts` の service の check を付け直す（DROP CONSTRAINT → ADD CONSTRAINT。データは消えない）のと、`ad_placements.unit_per_mille` の NOT NULL を外す。supabase-deploy の前に向山さんの YES が要る
 6. 受付を始める
