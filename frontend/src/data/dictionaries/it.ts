@@ -170,7 +170,7 @@ export const it: Dictionary = {
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
-    lead: "Trova insegnanti che studiano o si sono diplomati in un’università di musica, per strumento e zona.",
+    lead: "Trova insegnanti che studiano o si sono diplomati in un’università di musica, per strumento e zona, e contattali direttamente.",
     instrument: "Strumento",
     region: "Prefettura",
     format: "Modalità",
@@ -182,7 +182,7 @@ export const it: Dictionary = {
     detailLink: "Altre opzioni di ricerca",
     freeNote: "Comparire nell’elenco e cercare insegnanti è gratuito. I prezzi delle lezioni non sono indicati.",
     noneYetHeading: "L’elenco degli insegnanti arriverà presto",
-    noneYetBody: "Inseriamo gradualmente studenti e diplomati di università di musica, dopo aver esaminato i dati di iscrizione. Quando l’elenco sarà attivo, potrai cercare per strumento, zona e tipo di lezione.",
+    noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Gratis per tutti" },
@@ -292,7 +292,7 @@ export const it: Dictionary = {
   teachers: {
     pageTitle: "Trova insegnanti",
     headline: "Trova insegnanti",
-    lead: "Trova insegnanti che studiano o si sono diplomati in un’università di musica, per strumento, zona e modalità.",
+    lead: "Trova insegnanti che studiano o si sono diplomati in un’università di musica, per strumento, zona e modalità, e contattali direttamente.",
     keyword: "Parola chiave",
     keywordPlaceholder: "es. violino, Shinjuku, Yamada",
     showResults: (n) => `Mostra ${n} insegnanti`,
@@ -330,7 +330,7 @@ export const it: Dictionary = {
     viewProfile: "Vedi il profilo",
     empty: "Nessun insegnante corrisponde a questi filtri",
     emptyHint: "Prova con meno filtri o aggiungi «Online» come modalità di lezione.",
-    noneYet: "Al momento non ci sono insegnanti nell’elenco. Accettiamo le candidature e inseriamo gli insegnanti dopo aver esaminato i dati di iscrizione.",
+    noneYet: "Al momento non ci sono insegnanti nell’elenco. Accettiamo le candidature. Dopo aver esaminato ogni iscrizione, pubblicheremo i profili insieme quando ci saranno abbastanza insegnanti pronti.",
     lessonFallback: { text: "Vuoi iniziare subito? STRAURA offre anche lezioni di violino.", link: "Vedi le lezioni STRAURA" },
     howItWorks: {
       heading: "Come funziona",
@@ -880,11 +880,11 @@ export const it: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Vuoi comparire come insegnante?",
-      body: "Studenti e diplomati di università di musica possono chiedere gratuitamente di essere inseriti. Inseriamo gli insegnanti dopo aver esaminato i dati di iscrizione.",
+      body: "Studenti e diplomati di università di musica possono chiedere gratuitamente di essere inseriti. Inseriamo gli insegnanti dopo aver esaminato i dati di iscrizione. Quando il tuo profilo sarà inserito, gli allievi potranno contattarti direttamente.",
       button: "Iscriviti come insegnante (gratuito)",
     },
     pageTitle: "Iscrizione insegnanti",
-    pageLead: "Chiedi di essere inserito nell’elenco insegnanti di STRAURA. Iscrizione, inserimento e contatti sono completamente gratuiti.",
+    pageLead: "Chiedi di essere inserito nella ricerca insegnanti di STRAURA. Iscrizione, inserimento e segnalazioni sono completamente gratuiti.",
     stepsHeading: "Come funziona",
     steps: [
       "Candidati con questo modulo",
@@ -902,10 +902,11 @@ export const it: Dictionary = {
     // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
     meritsHeading: "Essere presenti su STRAURA",
     merits: [
-      "Iscrizione, inserimento e richieste completamente gratuiti (nessuna commissione)",
-      "Indirizziamo gli allievi al tuo sito e ai tuoi social",
+      "Iscrizione, inserimento, richieste e segnalazioni completamente gratuiti, senza commissioni",
+      "Contatto diretto con gli allievi, con link al tuo sito e ai tuoi social",
+      "Il prezzo delle lezioni lo decidi tu (STRAURA non lo mostra)",
       "Nessuna iscrizione a STRAURA richiesta",
-      "Ideale per chi insegna in proprio",
+      "Ideale per chi insegna in proprio o vuole far crescere la propria attività",
     ],
     message: {
       label: "Un messaggio dal fondatore",

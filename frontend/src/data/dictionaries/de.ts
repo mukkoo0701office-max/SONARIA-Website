@@ -170,7 +170,7 @@ export const de: Dictionary = {
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
-    lead: "Finden Sie Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben – nach Instrument und Region.",
+    lead: "Finden Sie Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben – nach Instrument und Region – und nehmen Sie direkt Kontakt auf.",
     instrument: "Instrument",
     region: "Präfektur",
     format: "Unterrichtsform",
@@ -182,7 +182,7 @@ export const de: Dictionary = {
     detailLink: "Weitere Suchoptionen",
     freeNote: "Eintrag und Suche sind kostenlos. Unterrichtsgebühren werden nicht angezeigt.",
     noneYetHeading: "Das Lehrkräfteverzeichnis startet in Kürze",
-    noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach und nach ein, nachdem wir ihre Angaben geprüft haben. Danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
+    noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald genügend Lehrkräfte bereit sind; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Kostenlos für alle" },
@@ -292,7 +292,7 @@ export const de: Dictionary = {
   teachers: {
     pageTitle: "Lehrkräfte finden",
     headline: "Lehrkräfte finden",
-    lead: "Finden Sie Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben – nach Instrument, Region und Unterrichtsform.",
+    lead: "Finden Sie Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben – nach Instrument, Region und Unterrichtsform – und nehmen Sie direkt Kontakt auf.",
     keyword: "Stichwort",
     keywordPlaceholder: "z. B. Violine, Shinjuku, Yamada",
     showResults: (n) => `${n} Lehrkräfte anzeigen`,
@@ -330,7 +330,7 @@ export const de: Dictionary = {
     viewProfile: "Profil ansehen",
     empty: "Keine Lehrkräfte entsprechen diesen Filtern",
     emptyHint: "Wählen Sie weniger Filter oder nehmen Sie „Online“ als Unterrichtsform hinzu.",
-    noneYet: "Derzeit sind keine Lehrkräfte eingetragen. Wir nehmen Bewerbungen von Lehrkräften an und tragen sie nach Prüfung der Angaben ein.",
+    noneYet: "Derzeit sind keine Lehrkräfte eingetragen. Wir nehmen Bewerbungen von Lehrkräften an. Nach Prüfung der Angaben veröffentlichen wir die Einträge gemeinsam, sobald genügend Lehrkräfte bereit sind.",
     lessonFallback: { text: "Möchten Sie sofort beginnen? STRAURA bietet auch Violinunterricht an.", link: "Zum Unterricht von STRAURA" },
     howItWorks: {
       heading: "So funktioniert es",
@@ -880,11 +880,11 @@ export const de: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Möchten Sie als Lehrkraft eingetragen werden?",
-      body: "Studierende und Absolventinnen und Absolventen von Musikhochschulen können sich kostenlos eintragen lassen. Wir tragen Lehrkräfte nach Prüfung ihrer Angaben ein.",
+      body: "Studierende und Absolventinnen und Absolventen von Musikhochschulen können sich kostenlos eintragen lassen. Wir tragen Lehrkräfte nach Prüfung ihrer Angaben ein. Danach können Schülerinnen und Schüler Sie direkt erreichen.",
       button: "Als Lehrkraft registrieren (kostenlos)",
     },
     pageTitle: "Registrierung für Lehrkräfte",
-    pageLead: "Bewerben Sie sich für einen Eintrag im Lehrkräfteverzeichnis von STRAURA. Registrierung, Eintrag und Anfragen sind vollständig kostenlos.",
+    pageLead: "Bewerben Sie sich für einen Eintrag in der Lehrkräftesuche von STRAURA. Registrierung, Eintrag und Vermittlung sind vollständig kostenlos.",
     stepsHeading: "So funktioniert es",
     steps: [
       "Bewerben Sie sich mit diesem Formular",
@@ -902,10 +902,11 @@ export const de: Dictionary = {
     // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
     meritsHeading: "Eintrag bei STRAURA",
     merits: [
-      "Registrierung, Eintrag und Anfragen sind völlig kostenlos (keine Provision)",
-      "Wir verweisen auf Ihre eigene Website und Ihre sozialen Medien",
+      "Registrierung, Eintrag, Anfragen und Vermittlung sind völlig kostenlos, ohne Provision",
+      "Direkter Kontakt zu Schülerinnen und Schülern, mit Links zu Ihrer eigenen Website und Ihren sozialen Medien",
+      "Ihre Unterrichtsgebühren legen Sie selbst fest (STRAURA zeigt sie nicht an)",
       "Keine Mitgliedschaft bei STRAURA nötig",
-      "Ideal für selbstständig Unterrichtende",
+      "Ideal für selbstständig Unterrichtende und alle, die ihre eigene Tätigkeit ausbauen möchten",
     ],
     message: {
       label: "Eine Nachricht des Gründers",
