@@ -20,6 +20,7 @@
 | 9 | [09-roadmap.md](./09-roadmap.md) | 優先順位つきの開発ロードマップ |
 | 10 | [10-ui-structure.md](./10-ui-structure.md) | ホームページ制作のページ（入口・個人向け・企業向け・資料）と申込・見積もりフォームの画面構成 |
 | 11 | [11-free-plan-research.md](./11-free-plan-research.md) | 無料プラン（ChatGPT・Claude・GitHub・Cloudflare）で回る範囲の調査 |
+| 12 | [12-questionnaire.md](./12-questionnaire.md) | 事前の質問フォーム（項目・開き方・合言葉・保存。回答は GPT に渡さない。0018） |
 
 ## 実装済みと未実装（2026-12-10 時点の main）
 
@@ -34,6 +35,7 @@
 | カード決済（Stripe Checkout・フォーム内のカード入力・Webhook・返金） | **実装済み・テストモード**（本番の鍵は未承認） | `docs/payments/PAYMENTS_DESIGN.md` §9〜11 |
 | 申込者への自動の受付メール | **未実装**（独自ドメインの送信元が未設定。管理人が返信） | — |
 | キャンペーン（定員・仮受付・受付状況の表示） | **未実装**（この設計） | 02 |
+| 事前の質問フォーム（その人だけが開けるリンク） | **バックエンドだけ実装**（2026-12-14。お客さまのページ・管理画面の欄は未実装） | 12、`supabase/functions/web-questions/`、`public.web_questionnaires` |
 | 制作実績・お客様の声 | **未実装**（この設計） | 03 |
 | マスター仕様書・制作の自動化（Claude Code） | **未実装**（この設計） | 05・06 |
 | Discord サロン連携 | **未実装**（追加サービスの案） | 07 |

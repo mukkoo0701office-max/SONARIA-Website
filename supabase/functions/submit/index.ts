@@ -9,6 +9,7 @@ import { attachedFiles, FILE_BUCKET } from "../_shared/files.ts";
 import { createIntent, readiness, retrieveIntent, type PreparedCard } from "../_shared/checkout.ts";
 import { isTestRequest, TEST_MAX_PER_HOUR } from "../_shared/testToken.ts";
 import { PHOTO_UPLOAD_BUCKET } from "../_shared/teacher.ts";
+import { hashQuestionsToken, newQuestionsToken } from "../_shared/webQuestions.ts";
 import { inBackground, runTeacherChecks, withTimeout } from "../_shared/teacherCheck.ts";
 import { computeQuote, currencyOf, quoteInputFromPayload, regionFromPayload, type PriceRow, type Region } from "../_shared/pricing.ts";
 
@@ -142,6 +143,32 @@ async function existingPayment(receipt: string): Promise<NextPayment> {
 // 支払いはヒアリングのあと（管理人が範囲を確認してから決済リンクを作る）。ここでは決済を始めない
 type WebOrderResult = { result: string; receipt_no?: string; tier?: string; label_ja?: string; price_jpy?: number; held_until?: string | null };
 
+// 事前の質問フォームの合言葉（docs/web-business/12-questionnaire.md・決定 0018）。
+// 申込の完了画面と、管理人が送る最初の連絡メールに「その人だけが開けるリンク」として載せる。データベースにはハッシュだけを保存する。
+// - accepted: 新しく作る
+// - duplicate（同じ送信 ID の再送）: 申込から 1 時間以内なら作り直して返す（前の応答が届かなかった場合の救済）[提案]。
+//   作り直しても直前の合言葉は使える（データベースが直前の 1 つまで残す）。1 時間を過ぎた再送には返さない（管理人が出し直す）
+// 失敗しても申込は成立している。合言葉を返さないだけ（管理人が管理画面から出し直せる）
+const QUESTIONS_REISSUE_WINDOW = "1 hour";
+
+async function issueQuestions(receipt: string | undefined, fresh: boolean): Promise<{ token: string } | undefined> {
+  if (!sql || !receipt) return undefined;
+  try {
+    const row = (await sql`
+      select id, created_at > now() - ${QUESTIONS_REISSUE_WINDOW}::interval as recent
+      from public.submissions where receipt_no = ${receipt} and kind = 'web_order'`)[0] as { id: string; recent: boolean } | undefined;
+    if (!row || (!fresh && !row.recent)) return undefined;
+    const token = newQuestionsToken();
+    const hash = await hashQuestionsToken(token);
+    const r = ((await sql`select private.web_questions_issue(${row.id}::uuid, ${hash}) as r`)[0] as { r: string }).r;
+    return r === "issued" ? { token } : undefined;
+  } catch (e) {
+    // 合言葉はログに出さない
+    console.error("web questions issue failed", e instanceof Error ? e.name : "unknown");
+    return undefined;
+  }
+}
+
 async function acceptWebOrder(
   ip: string, key: string, name: string, email: string, payload: Record<string, unknown>, campaign: { tier: string; priceJpy: number },
   testing: boolean, origin: string | null,
@@ -162,10 +189,13 @@ async function acceptWebOrder(
       await dispatchAdminNotifications(sql as never);
       const sid = test && typeof test.submission_id === "string" ? test.submission_id : null;
       if (test && sid) test = { ...test, adminUrl: `${adminSiteUrl}/admin/inquiries/detail/?id=${sid}` };
-      return json(200, { status: "accepted", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" }, ...(test ? { test } : {}) }, origin);
+      const questions = await issueQuestions(r.receipt_no, true);
+      return json(200, { status: "accepted", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" }, ...(questions ? { questions } : {}), ...(test ? { test } : {}) }, origin);
     }
-    case "duplicate":
-      return json(200, { status: "duplicate", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" } }, origin);
+    case "duplicate": {
+      const questions = await issueQuestions(r.receipt_no, false);
+      return json(200, { status: "duplicate", receipt: r.receipt_no, campaign: slot, payment: { mode: "none" }, ...(questions ? { questions } : {}) }, origin);
+    }
     case "rate_limited":
       return json(429, { error: "rate_limited" }, origin);
     // 申込は作っていない（409）。画面は内容を見直してもらう
