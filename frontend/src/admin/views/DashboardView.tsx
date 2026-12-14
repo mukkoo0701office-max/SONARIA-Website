@@ -21,12 +21,14 @@ export default function DashboardView() {
 
   const data = useAdminData(async (repo) => {
     // 売上・PDF の不審なアクセス・システムのお知らせは、本番でデータの入口が無い（いつも空）ので出さない（2026-12-13 管理画面の整理）
+    // 案件の一覧だけは必須。アクセス数・講師の申請・予定は、読めなくても空として出し、画面全体を止めない（2026-12-14。
+    // 講師の表の列が本番に無かったときに、ダッシュボードごと読み込めなくなったため）。各画面では今までどおりエラーを出す
     const [inquiries, analytics, teachers, calendar, analyticsConnected] = await Promise.all([
       repo.listInquiries(),
-      repo.listAnalytics(lastDays(today, 7)[0], lastDays(today, 1)[0]),
-      repo.listTeacherApplications(),
-      repo.listCalendarEvents(),
-      repo.analyticsConnected(),
+      repo.listAnalytics(lastDays(today, 7)[0], lastDays(today, 1)[0]).catch(() => []),
+      repo.listTeacherApplications().catch(() => []),
+      repo.listCalendarEvents().catch(() => []),
+      repo.analyticsConnected().catch(() => false),
     ]);
     return { inquiries, analytics, teachers, calendar, analyticsConnected };
   });
@@ -42,7 +44,7 @@ export default function DashboardView() {
     return n !== null && n <= 7 && !["completed", "cancelled", "delivered"].includes(i.caseStatus);
   }) ?? [];
   const teacherPending = d?.teachers.filter((a) => ["submitted", "under_review", "changes_requested"].includes(a.status)) ?? [];
-  const upcoming = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? -1) >= 0).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 6);
+  const upcoming = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? -1) >= 0).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()).slice(0, 6);
   const overdue = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? 0) < 0 && (e.kind === "payment_due" || e.kind === "delivery_due"));
   const todo = todoCounts(d?.inquiries ?? []);
 
@@ -59,8 +61,8 @@ export default function DashboardView() {
             <p className="rounded-card border border-line bg-card px-4 py-4 text-[14px] text-muted">{t.dashboard.nextEmpty}</p>
           ) : (
             <ul className="grid grid-cols-1 gap-2">
-              {(next.data ?? []).map((a) => (
-                <li key={`${a.code}-${a.path}`}>
+              {(next.data ?? []).map((a, i) => (
+                <li key={`${a.code}-${a.path}-${a.ref ?? ""}-${i}`}>
                   <Link href={a.path} className={`flex items-start gap-3 rounded-card border bg-card px-4 py-3 hover:bg-subtle ${a.urgent ? "border-[#dc3c3d]" : "border-line"}`}>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] font-semibold">{a.name ?? a.title}</span>

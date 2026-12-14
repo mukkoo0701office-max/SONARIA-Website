@@ -151,7 +151,8 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
         setInputs(d.inputs);
         setSubject(d.subject);
         setBody(d.body);
-        setEdited(true);
+        // 本文は手で直したときだけ保存している。空なら、今のデータで組み立て直す（古い金額や決済リンクのまま固まらないように）
+        setEdited(Boolean(d.body));
         setNotice(t.reply.restored);
       }
       try {
@@ -209,6 +210,10 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     setBody(built.body);
   }, [built, edited, loaded]);
 
+  // 下書きに残す中身。件名・本文は手で直したときだけ残す（自動で組んだ本文を残すと、次に開いたとき手で直した扱いになり、
+  // 金額・口座・決済リンクが変わっても組み立て直されなくなるため。2026-12-14）
+  const draftOf = () => ({ purpose, locale: lang, selected: selected ?? [], inputs: inputs as Record<string, string>, subject: edited ? subject : "", body: edited ? body : "" });
+
   // 自動保存（変更から 1.2 秒後）
   const firstSave = useRef(true);
   useEffect(() => {
@@ -220,20 +225,22 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     setSave({ state: "saving" });
     const timer = setTimeout(async () => {
       try {
-        await repo.saveReplyDraft(inq.id, { purpose, locale: lang, selected: selected ?? [], inputs: inputs as Record<string, string>, subject, body });
+        await repo.saveReplyDraft(inq.id, draftOf());
         setSave({ state: "saved", at: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) });
       } catch {
         setSave({ state: "failed" });
       }
     }, 1200);
     return () => clearTimeout(timer);
-  }, [purpose, lang, selected, inputs, subject, body, loaded, repo, inq.id]);
+    // draftOf は下の値から作るので、値そのものを並べる
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [purpose, lang, selected, inputs, subject, body, edited, loaded, repo, inq.id]);
 
   // 別のアプリへ移る・画面を閉じるときは、待たずにすぐ保存する（iPhone で書きかけが消えないように）
   const latest = useRef<() => void>(() => {});
   latest.current = () => {
     if (!loaded || !repo || firstSave.current) return;
-    void repo.saveReplyDraft(inq.id, { purpose, locale: lang, selected: selected ?? [], inputs: inputs as Record<string, string>, subject, body }).catch(() => undefined);
+    void repo.saveReplyDraft(inq.id, draftOf()).catch(() => undefined);
   };
   useEffect(() => {
     const flush = () => document.visibilityState === "hidden" && latest.current();
