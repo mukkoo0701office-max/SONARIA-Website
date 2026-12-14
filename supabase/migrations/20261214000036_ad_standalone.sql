@@ -5,10 +5,13 @@
 --   - 契約は顧問・更新サポートと同じ表 advisory_contracts に service = 'ad' で入れる（1 申込 = 1 分野 = 1 契約。番号は SA-。月払いだけ・最低期間なし）
 --   - 料金は履歴の表 ad_prices（月額と月の表示回数の上限）から読む。値は未定（#50）なので行は入れない。行が無い間は受け付けない
 --   - 申込と同時に Stripe Checkout（月払いのサブスク）で支払う。支払っても広告は「審査待ち」で表示しない。
---     管理人の承認（admin_ad_approve）で初めて表示する。不合格（private.ad_reject）はサブスクを即時解約する。返金は向山さんが Stripe で行う（返金の処理は作らない）
+--     管理人の承認（private.ad_approve。Edge Function advisory-admin の ad_approve）で初めて表示する。
+--     期間は掲載を始めた日から数える（2026-12-14 向山さんの答え）。承認のとき、Stripe の次の請求日を承認の日の1か月後へ動かす（待ち行列の set_trial_end。日割りの返金・請求はしない）。
+--     不合格（private.ad_reject）はサブスクを即時解約する。返金は向山さんが Stripe で行う（返金の処理は作らない）
 --   - 顧問に付ける広告枠（private.ad_prepare）はもう作らない。既にある顧問付きの枠は今の条件のまま動く
 -- このファイルの注意（supabase-deploy の前に向山さんの YES が要る）:
 --   - advisory_contracts の service の check を付け直す（DROP CONSTRAINT → ADD CONSTRAINT。行・列のデータは消えない）
+--   - advisory_stripe_ops の op の check も付け直す（DROP CONSTRAINT → ADD CONSTRAINT。set_trial_end を足すだけ。行のデータは消えない）
 --   - ad_placements.unit_per_mille の NOT NULL を外す（広告枠だけの申込は単価を持たないため。データは消えない）
 --   - 表・行・列を消す文は無い
 
@@ -16,6 +19,9 @@
 alter table public.advisory_contracts drop constraint if exists advisory_contracts_service_check;
 alter table public.advisory_contracts add constraint advisory_contracts_service_check check (service in ('advisory', 'support', 'ad'));
 -- 広告枠だけの契約は月払いだけ（顧問だけが 6・12 か月払いを持つ）。今の check（service = 'advisory' or plan = 'monthly'）がそのまま効く
+-- Stripe の操作の待ち行列に「次の請求日を動かす」を足す（広告の承認のとき）
+alter table public.advisory_stripe_ops drop constraint if exists advisory_stripe_ops_op_check;
+alter table public.advisory_stripe_ops add constraint advisory_stripe_ops_op_check check (op in ('set_cancel_at', 'cancel_now', 'set_trial_end'));
 
 -- ── 設定（受付・Stripe の商品 ID） ────────────────────────────
 alter table public.advisory_config add column if not exists ad_accepting boolean not null default false;
@@ -365,9 +371,12 @@ revoke all on function private.ad_prepare(uuid, uuid, text) from public, anon, a
 -- 審査（管理画面）
 -- ════════════════════════════════════════════════════════
 
--- 合格: 分野の満枠を確かめ直し、下書きを表示用の列に写して表示を始める（支払い済み＝契約が有効なときだけ）
-create or replace function public.admin_ad_approve(p_id uuid)
-returns public.ad_placements
+-- 合格: 分野の満枠を確かめ直し、下書きを表示用の列に写して表示を始める（支払い済み＝契約が有効なときだけ）。
+-- 期間は掲載を始めた日から数えるので、Stripe の次の請求日を「今日の1か月後」へ動かす操作を待ち行列に入れ、その操作を返す
+-- （Edge Function advisory-admin が実行する。失敗しても承認の記録は残り、待ち行列に残って次の Stripe の通知のときにやり直す。8 回失敗したら「要対応」）。
+-- 日割りの請求・返金はしない（proration_behavior = none）。すでに払った1か月分が、掲載を始めた日から1か月分になる
+create or replace function private.ad_approve(p_id uuid, p_user uuid)
+returns jsonb
 language plpgsql
 security definer
 set search_path = ''
@@ -375,8 +384,10 @@ as $$
 declare
   v_pl public.ad_placements;
   v_c public.advisory_contracts;
+  v_at bigint := extract(epoch from (now() + interval '1 month'))::bigint;
+  v_ops jsonb;
 begin
-  if not public.is_admin() then
+  if not exists (select 1 from public.admins a where a.user_id = p_user) then
     raise exception 'not_admin' using errcode = '42501';
   end if;
   select * into v_pl from public.ad_placements where id = p_id;
@@ -398,16 +409,28 @@ begin
   end if;
   update public.ad_placements set
     title = draft_title, body = draft_body, link_url = draft_link_url,
-    status = 'active', activated_at = now(), review_status = 'approved', reviewed_at = now(), reviewed_by = auth.uid(), updated_at = now()
+    status = 'active', activated_at = now(), review_status = 'approved', reviewed_at = now(), reviewed_by = p_user, updated_at = now()
   where id = p_id
   returning * into v_pl;
   insert into public.advisory_events (contract_id, placement_id, action, data, created_by)
-  values (v_c.id, p_id, 'ad_approved', jsonb_build_object('category', v_pl.category), auth.uid());
-  return v_pl;
+  values (v_c.id, p_id, 'ad_approved', jsonb_build_object('category', v_pl.category, 'next_billing_at', v_at), p_user);
+  perform private.advisory_queue_op(v_c.id, p_id, 'set_trial_end', v_c.stripe_subscription, v_at);
+  -- この契約の操作だけを取り出す（回数を数える）
+  with due as (
+    select o.id from public.advisory_stripe_ops o
+    where o.subscription = v_c.stripe_subscription and o.op = 'set_trial_end' and o.status <> 'done' and o.attempts < 8
+    for update skip locked
+  ), upd as (
+    update public.advisory_stripe_ops o set attempts = o.attempts + 1, updated_at = now()
+    from due where o.id = due.id
+    returning o.id, o.op, o.subscription, o.at
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('id', upd.id, 'type', upd.op, 'subscription', upd.subscription, 'at', upd.at)), '[]'::jsonb)
+    into v_ops from upd;
+  return jsonb_build_object('contract_id', v_c.id, 'contract_no', v_c.contract_no, 'placement_id', v_pl.id, 'actions', v_ops);
 end;
 $$;
-revoke all on function public.admin_ad_approve(uuid) from public, anon;
-grant execute on function public.admin_ad_approve(uuid) to authenticated;
+revoke all on function private.ad_approve(uuid, uuid) from public, anon, authenticated;
 
 -- 不合格: 理由を残して枠を止め、Stripe のサブスクを即時解約する（待ち行列に入れ、その操作を返す。Edge Function advisory-admin が行う）。
 -- 返金はしない（向山さんが Stripe の画面で行う）。出来事に「返金は Stripe で手動」と、支払いを特定できる情報（請求書・サブスク・顧客の ID）を残す

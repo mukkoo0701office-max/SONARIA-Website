@@ -4,7 +4,7 @@
 // - ad_checkout: 支払い前の顧問のオプションの広告枠の決済画面を作り直す（期限切れのとき。既にある枠だけ）
 // - ad_reject: 広告枠だけの申込の不合格。枠を止め、Stripe のサブスクを即時解約する（返金はしない。向山さんが Stripe で行う）
 // - ad_cancel_period_end: 広告枠だけの契約を「月の終わりで止める」（Stripe の cancel_at_period_end）
-// 広告枠だけの申込の合格は Stripe を使わないので、データベースの関数 public.admin_ad_approve を管理画面から直接呼ぶ
+// - ad_approve: 広告枠だけの申込の合格。広告を出し始め、Stripe の次の請求日を「今日の1か月後」へ動かす（期間は掲載を始めた日から数える。日割りの請求・返金はしない）
 // ログイン中のトークンで本人を確かめ、public.admins にいる人だけを通す。金額はデータベースの値だけを使う
 // 設計: docs/payments/ADVISORY_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
@@ -138,6 +138,17 @@ Deno.serve(async (req) => {
       // 解約に失敗しても不合格の記録は残る（待ち行列に残り、次の Stripe の通知のときにやり直す。8 回失敗したら「要対応」）
       const ok = await runActions(sql, parseActions(r.actions));
       return json(200, { status: "rejected", contractNo: r.contract_no, stripe: ok ? "cancelled" : "retry", refund: "manual_stripe" }, origin);
+    }
+
+    // 広告枠だけの申込の合格（決定 0019）。広告を出し始め、Stripe の次の請求日を動かす
+    if (body.action === "ad_approve") {
+      if (typeof body.placementId !== "string" || !UUID.test(body.placementId)) return json(400, { error: "invalid" }, origin);
+      const r = ((await sql`select private.ad_approve(${body.placementId}::uuid, ${userId}::uuid) as r`)[0] as {
+        r: { contract_id: string; contract_no: string; placement_id: string; actions: unknown };
+      }).r;
+      // 請求日を動かせなくても合格の記録は残る（待ち行列に残り、次の Stripe の通知のときにやり直す。8 回失敗したら「要対応」）
+      const ok = await runActions(sql, parseActions(r.actions));
+      return json(200, { status: "approved", contractNo: r.contract_no, stripe: ok ? "billing_moved" : "retry" }, origin);
     }
 
     // 広告枠だけの契約を「月の終わりで止める」（お客さまの問い合わせを受けて。ポータルで止めたのと同じ）
