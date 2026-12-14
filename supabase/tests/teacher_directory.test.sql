@@ -23,7 +23,7 @@ end $$;
 create or replace function pg_temp.pub(p_intro text default '子どもから大人まで教えています。', p_school text default '桐朋学園大学') returns jsonb language sql as $$
   select jsonb_build_object(
     'displayName', '山田 花子', 'nameKana', 'やまだ はなこ', 'instruments', jsonb_build_array('violin', 'viola'),
-    'prefectureCode', '13', 'station', '新宿', 'travelMinutes', 30, 'formats', jsonb_build_array('in_person', 'online'),
+    'prefectureCode', '13', 'municipalityCode', '13104', 'station', '新宿', 'travelMinutes', 30, 'formats', jsonb_build_array('in_person', 'online'),
     'audiences', jsonb_build_array('beginner', 'children'), 'ageGroup', '20s', 'gender', 'female',
     'education', jsonb_build_object('school', p_school, 'enrollment', 'graduate', 'department', null),
     'intro', p_intro, 'externalLinks', jsonb_build_array('https://example.com/hanako'))
@@ -98,10 +98,11 @@ begin
   v_list := public.published_teachers();
   assert jsonb_array_length(v_list) = 1, 'one published (test row excluded)';
   select array_agg(k order by k) into v_keys from jsonb_object_keys(v_list -> 0) k;
-  assert v_keys = array['age_group','audiences','department','display_name','enrollment','external_links','formats','gender','id','instruments','intro','name_kana','photo','prefecture_code','school','station','travel_minutes','verification'],
+  assert v_keys = array['age_group','audiences','department','display_name','enrollment','external_links','formats','gender','id','instruments','intro','municipality_code','name_kana','photo','prefecture_code','school','station','travel_minutes','verification'],
     'public keys: ' || v_keys::text;
   assert v_list::text !~* '(hanako@example|09012345678|山田 花子@|evidence|legal)', 'no PII in public list';
   assert v_list -> 0 ->> 'verification' = 'page', 'verification kind page';
+  assert v_list -> 0 ->> 'municipality_code' = '13104', 'municipality code published';
 end $$;
 
 -- 7) 公開キー（anon）は表を読めず、公開の関数だけ使える
@@ -398,5 +399,17 @@ begin
   assert (select photo_upload_path = v_up1 and photo_review = 'approved' and check_state = 'queued' from public.teacher_profiles where id = v_id), 'recopy on republish';
 end $$;
 
+-- 9) 市区町村は都道府県と先頭 2 桁がそろっていなければ保存できない（claude-hub #232 段階2）
+do $$
+begin
+  begin
+    update public.teacher_profiles set municipality_code = '14101' where prefecture_code = '13' and not is_test;
+    if not found then raise exception 'no row to test'; end if;
+    raise exception 'municipality prefix mismatch accepted';
+  exception when check_violation then null;
+  end;
+end $$;
+
 select 'teacher_directory tests passed' as result;
 rollback;
+

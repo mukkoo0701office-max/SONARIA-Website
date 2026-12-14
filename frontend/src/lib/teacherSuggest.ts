@@ -60,7 +60,8 @@ function candidates(labels: TeacherLabels): Candidate[] {
 
 /** その条件を加えたときに当てはまるか（講師検索ページと同じ判定） */
 export function matchesTeacherOption(t: Teacher, kind: TeacherSuggestKind, value: string): boolean {
-  if (kind === "pref") return t.prefectureCode === value || (t.formats.length === 1 && t.formats[0] === "online"); // オンライン専用は地域を問わない（仕様 §3-3）
+  // 地域では講師を隠さず近い順に並べるので、都道府県を選んでも全員が出る（2026-12-13 運営者の決定・claude-hub #232 段階2）
+  if (kind === "pref") return true;
   if (kind === "inst") return t.instruments.includes(value as Instrument);
   if (kind === "category") return t.instruments.some((i) => instrumentCategoryOf[i] === value);
   if (kind === "format") return t.formats.includes(value as LessonFormat);

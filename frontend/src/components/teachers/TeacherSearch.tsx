@@ -11,9 +11,9 @@ import Chip from "@/components/ui/Chip";
 import Disclosure from "@/components/search/Disclosure";
 import FilterPanel from "@/components/search/FilterPanel";
 import Pagination from "@/components/ui/Pagination";
-import SelectField from "@/components/ui/SelectField";
+import AreaPicker from "@/components/places/AreaPicker";
 import { getDictionary } from "@/data/dictionaries";
-import { findPrefecture, prefectures } from "@/data/prefectures";
+import { findPrefecture } from "@/data/prefectures";
 import { pagePaths } from "@/data/site";
 import {
   audiences,
@@ -25,9 +25,11 @@ import {
   type Teacher,
   type LessonFormat,
 } from "@/data/teachers";
-import { tr, localizedPath, type Locale } from "@/lib/i18n";
+import { localizedPath, type Locale } from "@/lib/i18n";
 import { normalizeForSearch } from "@/lib/normalize";
 import { useTeachers } from "@/lib/teachers/useTeachers";
+import { sortByArea, type AreaTier } from "@/lib/places/areas";
+import { usePlaces } from "@/lib/places/usePlaces";
 import {
   buildTeacherQuery,
   initialTeacherFilters,
@@ -51,6 +53,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
   const t = dict.teachers;
   // 掲載中の講師はページを開いたときにデータベースから読む（決定 0014。lib/teachers/useTeachers.ts）
   const { status, teachers, retry } = useTeachers();
+  // 市区町村の位置（近い順の並べ替えに使う。読めなければ都道府県だけで並べる）
+  const places = usePlaces();
   const [filters, setFilters] = useState<TeacherFilters>(initialTeacherFilters);
   const [ready, setReady] = useState(false);
   // スマホでは楽器・地域などの絞り込みを折りたたみ、検索欄のすぐ下に結果を出す（楽譜検索と同じ。2026-12-05）
@@ -100,9 +104,7 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         }
         // 個別の楽器（検索欄の入力補完で選んだとき）
         if (filters.inst !== "all" && !teacher.instruments.includes(filters.inst)) return false;
-        // オンライン専用の講師は地域を問わず表示する（仕様 §3-3）
-        const onlineOnly = teacher.formats.length === 1 && teacher.formats[0] === "online";
-        if (filters.pref !== "all" && teacher.prefectureCode !== filters.pref && !onlineOnly) return false;
+        // 地域では隠さない（下で近い順に並べる。2026-12-13 運営者の決定・claude-hub #232 段階2）
         if (!filters.formats.every((f) => teacher.formats.includes(f))) return false;
         // 「指定なし」は全員。性別を公開していない講師は性別の絞り込みに含めない（仕様 §9）
         if (filters.gender !== "any" && teacher.gender !== filters.gender) return false;
@@ -116,8 +118,16 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         return locale === "ja" ? a.nameKana.localeCompare(b.nameKana, "ja") : (a.nameRomaji ?? a.displayName.en).localeCompare(b.nameRomaji ?? b.displayName.en);
       });
   };
-  const results = useMemo(() => filterTeachers(false), [filters, locale, dict, teachers]); // eslint-disable-line react-hooks/exhaustive-deps
-  const scoped: readonly Teacher[] = useMemo(() => filterTeachers(true), [filters.category, filters.inst, filters.pref, filters.formats, filters.gender, filters.audiences, locale, dict, teachers]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 地域を選んでいれば、同じ市区町村 → 同じ都道府県 → 近い → その他 の順に並べ替える（隠さない）。段の中は近い順、同じ距離なら上の並び順
+  const ranked = useMemo(() => {
+    const list = filterTeachers(false);
+    if (filters.pref === "all") return { results: list, tiers: null as Map<string, AreaTier> | null };
+    const origin = { pref: filters.pref, muni: filters.muni === "all" ? null : filters.muni };
+    const sorted = sortByArea(list, places, origin, (t) => ({ pref: t.prefectureCode, muni: t.municipalityCode ?? null }));
+    return { results: sorted.map((x) => x.item), tiers: new Map(sorted.map((x) => [x.item.id, x.tier])) };
+  }, [filters, locale, dict, teachers, places]); // eslint-disable-line react-hooks/exhaustive-deps
+  const results = ranked.results;
+  const scoped: readonly Teacher[] = useMemo(() => filterTeachers(true), [filters.category, filters.inst, filters.formats, filters.gender, filters.audiences, locale, dict, teachers]); // eslint-disable-line react-hooks/exhaustive-deps
   // 読み込み中・読めなかったときは「0 人」と言い切らない
   const loading = status === "loading" && teachers.length === 0;
   const failed = status === "error" && teachers.length === 0;
@@ -186,14 +196,18 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
         </div>
       </fieldset>
 
-      <div className="grid grid-cols-1 gap-x-3 min-[421px]:grid-cols-2">
-        <SelectField
-          id="teacher-pref"
-          label={t.prefecture}
-          value={filters.pref}
-          options={[{ value: "all", label: t.prefectureAll }, ...prefectures.map((p) => ({ value: p.code, label: tr(p, locale) }))]}
-          onChange={(v) => update({ pref: v })}
+      {/* 地域（講師登録・トップの簡易検索と同じ部品）。選ぶと近い順に並べ替える（隠さない） */}
+      <div className="my-4">
+        <AreaPicker
+          locale={locale}
+          idPrefix="teacher-area"
+          value={{ pref: filters.pref === "all" ? "" : filters.pref, muni: filters.muni === "all" ? null : filters.muni }}
+          onChange={(v) => update({ pref: v.pref || "all", muni: v.muni ?? "all" })}
+          allLabel={t.prefectureAll}
         />
+        {filters.pref !== "all" && <p className="mt-2 text-[12px] leading-relaxed text-muted">{dict.areaPicker.sortNote}</p>}
+      </div>
+      <div>
         <fieldset className="my-4">
           <legend className="mb-[7px] text-[13px] font-semibold">{t.format}</legend>
           <div className="flex flex-wrap gap-[7px]">
@@ -264,7 +278,11 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
       <section aria-label={t.resultsLabel}>
         {pageItems.map((teacher, i) => (
           <Fragment key={teacher.id}>
-            <TeacherCard teacher={teacher} locale={locale} t={t} profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`} />
+            {/* 地域を選んでいるときは、段が変わるところに見出しを出す（ページの先頭にも出す） */}
+            {ranked.tiers && (i === 0 || ranked.tiers.get(pageItems[i - 1].id) !== ranked.tiers.get(teacher.id)) && (
+              <h2 className="mb-2 mt-6 text-[14px] font-bold text-navy">{dict.areaPicker.tiers[ranked.tiers.get(teacher.id) ?? "other"]}</h2>
+            )}
+            <TeacherCard teacher={teacher} locale={locale} t={t} profileHref={`${profileBase}?id=${encodeURIComponent(teacher.id)}`} municipalityName={locale === "ja" && teacher.municipalityCode ? places?.byCode.get(teacher.municipalityCode)?.name ?? null : null} headingLevel={ranked.tiers ? 3 : 2} />
             {/* 2026-12-05 運営者の指示: 講師 3 人ごとに広告 1 枠（「広告」と表記・高さを確保。最後の講師の後には置かない）。
                 並び順は広告と無関係（運営者による優先表示はしない） */}
             {(i + 1) % AD_EVERY === 0 && i < pageItems.length - 1 && <AdSenseSlot unit="teachers-in-list" t={dict.library.adsense} />}
@@ -328,6 +346,8 @@ export default function TeacherSearch({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      {/* 国土数値情報（CC BY 4.0）の出典の表示 */}
+      <p className="mt-3 text-[11px] leading-relaxed text-muted">{dict.areaPicker.credit}</p>
     </div>
   );
 }

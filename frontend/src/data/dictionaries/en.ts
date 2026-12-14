@@ -861,6 +861,25 @@ export const en: Dictionary = {
     result: { sentTitle: "We have received your request", sentBody: "We will review the details and reply to the email address you entered." },
     errors: { schedule: "Please choose the status of the date", dates: "Please enter at least one date", budget: "Please choose a budget range", ensemble: "Please choose an ensemble" },
   },
+  // 地域の共通の部品（都道府県 → 市区町村。claude-hub #232 段階2）
+  areaPicker: {
+    prefecture: "Prefecture",
+    prefectureSelect: "Please choose",
+    municipality: "City / ward",
+    optional: "(optional)",
+    municipalityPlaceholder: "e.g. 世田谷区, さいたま",
+    municipalityHint: "Type to see suggestions, then choose one from the list.",
+    loading: "Loading…",
+    unavailable: "The list of cities could not be loaded. You can still search by prefecture.",
+    tiers: {
+      same_municipality: "Teachers in the same city or ward",
+      same_prefecture: "Teachers in the same prefecture",
+      near: "Teachers nearby",
+      other: "Teachers in other areas",
+    },
+    sortNote: "When you choose an area, teachers are sorted by distance. Teachers in other areas are listed below.",
+    credit: "City locations: adapted from the National Land Numerical Information (Administrative Areas), Ministry of Land, Infrastructure, Transport and Tourism. City name readings: adapted from the Local Government Codes, Ministry of Internal Affairs and Communications",
+  },
   teacherRegister: {
     cta: {
       heading: "Would you like to be listed as a teacher?",

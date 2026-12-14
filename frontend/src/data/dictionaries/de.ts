@@ -858,6 +858,25 @@ export const de: Dictionary = {
     result: { sentTitle: "Wir haben Ihre Anfrage erhalten", sentBody: "Wir prüfen die Einzelheiten und antworten an die angegebene E-Mail-Adresse." },
     errors: { schedule: "Bitte wählen Sie den Stand des Datums", dates: "Bitte geben Sie mindestens ein Datum ein", budget: "Bitte wählen Sie einen Budgetrahmen", ensemble: "Bitte wählen Sie eine Besetzung" },
   },
+  // 地域の共通の部品（都道府県 → 市区町村。claude-hub #232 段階2）
+  areaPicker: {
+    prefecture: "Präfektur",
+    prefectureSelect: "Bitte wählen",
+    municipality: "Stadt / Bezirk",
+    optional: "(optional)",
+    municipalityPlaceholder: "z. B. 世田谷区, さいたま",
+    municipalityHint: "Tippen Sie, um Vorschläge zu sehen, und wählen Sie einen aus der Liste.",
+    loading: "Wird geladen …",
+    unavailable: "Die Liste der Städte konnte nicht geladen werden. Sie können weiterhin nach Präfektur suchen.",
+    tiers: {
+      same_municipality: "Lehrkräfte in derselben Stadt bzw. demselben Bezirk",
+      same_prefecture: "Lehrkräfte in derselben Präfektur",
+      near: "Lehrkräfte in der Nähe",
+      other: "Lehrkräfte in anderen Gegenden",
+    },
+    sortNote: "Wenn Sie eine Gegend wählen, werden die Lehrkräfte nach Entfernung sortiert. Lehrkräfte aus anderen Gegenden erscheinen darunter.",
+    credit: "Lage der Städte: bearbeitet nach den National Land Numerical Information (Verwaltungsgebiete) des japanischen Ministeriums für Land, Infrastruktur, Verkehr und Tourismus. Lesungen der Ortsnamen: bearbeitet nach den Codes der Gebietskörperschaften des japanischen Ministeriums für Innere Angelegenheiten und Kommunikation",
+  },
   teacherRegister: {
     cta: {
       heading: "Möchten Sie als Lehrkraft eingetragen werden?",

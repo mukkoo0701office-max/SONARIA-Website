@@ -16,6 +16,8 @@ export type TeacherPublic = {
   nameKana: string;
   instruments: string[];
   prefectureCode: string;
+  /** 市区町村（全国地方公共団体コードの 5 桁。任意。先頭 2 桁は都道府県コード。claude-hub #232 段階2） */
+  municipalityCode: string | null;
   station: string | null;
   travelMinutes: number | null;
   formats: string[];
@@ -74,6 +76,11 @@ export function validateTeacherPublic(v: unknown, prefix = "public"): { ok: true
   const audiences = pickList(v.audiences, TEACHER_AUDIENCES, 1, `${prefix}.audiences`, errors);
   const prefectureCode = str(v.prefectureCode);
   if (!/^(0[1-9]|[1-3][0-9]|4[0-7])$/.test(prefectureCode)) errors.push(`${prefix}.prefectureCode: invalid`);
+  const muniIn = v.municipalityCode;
+  const municipalityCode = muniIn === undefined || muniIn === null || muniIn === "" ? null : str(muniIn);
+  if (municipalityCode !== null && (!/^\d{5}$/.test(municipalityCode) || !municipalityCode.startsWith(prefectureCode) || municipalityCode.endsWith("000"))) {
+    errors.push(`${prefix}.municipalityCode: invalid`);
+  }
   const travel = v.travelMinutes;
   if (travel !== null && travel !== undefined && !(TEACHER_TRAVEL as readonly unknown[]).includes(travel)) errors.push(`${prefix}.travelMinutes: invalid`);
   const ageGroup = v.ageGroup === undefined ? "undisclosed" : str(v.ageGroup);
@@ -104,6 +111,7 @@ export function validateTeacherPublic(v: unknown, prefix = "public"): { ok: true
       nameKana,
       instruments,
       prefectureCode,
+      municipalityCode,
       station,
       travelMinutes: typeof travel === "number" ? travel : null,
       formats,

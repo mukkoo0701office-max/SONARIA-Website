@@ -15,6 +15,8 @@ export type TeacherPublicInput = {
   nameKana: string;
   instruments: Instrument[];
   prefectureCode: string;
+  /** 市区町村（全国地方公共団体コードの 5 桁。任意。claude-hub #232 段階2） */
+  municipalityCode: string | null;
   station: string | null;
   travelMinutes: number | null;
   formats: LessonFormat[];
@@ -37,6 +39,7 @@ export function useTeacherPublicFields() {
   const [nameKana, setNameKana] = useState("");
   const [instruments, setInstruments] = useState<Instrument[]>([]);
   const [prefecture, setPrefecture] = useState("");
+  const [municipality, setMunicipality] = useState<string | null>(null);
   const [station, setStation] = useState("");
   const [travel, setTravel] = useState<Travel>("none");
   const [formats, setFormats] = useState<LessonFormat[]>([]);
@@ -68,6 +71,8 @@ export function useTeacherPublicFields() {
       nameKana: nameKana.trim(),
       instruments,
       prefectureCode: prefecture,
+      // 都道府県と食い違う市区町村は送らない（受付でも拒否する）
+      municipalityCode: municipality && municipality.startsWith(prefecture) ? municipality : null,
       station: station.trim() || null,
       travelMinutes: travel === "none" ? null : Number(travel),
       formats,
@@ -86,6 +91,7 @@ export function useTeacherPublicFields() {
     setNameKana(p.nameKana ?? "");
     setInstruments([...(p.instruments ?? [])]);
     setPrefecture(p.prefectureCode ?? "");
+    setMunicipality(typeof p.municipalityCode === "string" && /^\d{5}$/.test(p.municipalityCode) ? p.municipalityCode : null);
     setStation(p.station ?? "");
     setTravel(p.travelMinutes === 30 || p.travelMinutes === 60 || p.travelMinutes === 90 ? (String(p.travelMinutes) as Travel) : "none");
     setFormats([...(p.formats ?? [])]);
@@ -101,8 +107,8 @@ export function useTeacherPublicFields() {
   }
 
   return {
-    state: { displayName, nameKana, instruments, prefecture, station, travel, formats, targets, ageGroup, gender, school, enrollment, department, intro, links, filledLinks },
-    set: { setDisplayName, setNameKana, setInstruments, setPrefecture, setStation, setTravel, setFormats, setTargets, setAgeGroup, setGender, setSchool, setEnrollment, setDepartment, setIntro, setLinks },
+    state: { displayName, nameKana, instruments, prefecture, municipality, station, travel, formats, targets, ageGroup, gender, school, enrollment, department, intro, links, filledLinks },
+    set: { setDisplayName, setNameKana, setInstruments, setPrefecture, setMunicipality, setStation, setTravel, setFormats, setTargets, setAgeGroup, setGender, setSchool, setEnrollment, setDepartment, setIntro, setLinks },
     errors,
     hasErrors: Object.keys(errors).length > 0,
     value,

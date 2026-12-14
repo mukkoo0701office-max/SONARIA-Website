@@ -342,6 +342,8 @@ export type TeacherProfile = {
   career?: string;
   instruments: string[];
   prefectureCode: string;
+  /** 市区町村（全国地方公共団体コードの 5 桁。任意。claude-hub #232 段階2） */
+  municipalityCode?: string;
   station?: string;
   travel: { available: boolean; minutes?: number };
   formats: ("in_person" | "visiting" | "online")[];

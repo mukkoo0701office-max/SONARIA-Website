@@ -11,6 +11,7 @@ import { pagePaths } from "@/data/site";
 import { jaOrEn, localizedPath, type Locale } from "@/lib/i18n";
 import { submitTeacherApplication, withReceipt, type SubmitResult } from "@/lib/orders/submit";
 import { useTeacherPublicFields } from "@/lib/teachers/form";
+import { usePlaces } from "@/lib/places/usePlaces";
 import { uploadTeacherPhoto } from "@/lib/teachers/photo";
 import { normalizeJpPhone } from "@/lib/teachers/rules";
 
@@ -34,6 +35,7 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
   const [photoFailed, setPhotoFailed] = useState(false);
 
   const fields = useTeacherPublicFields();
+  const places = usePlaces();
   const [photo, setPhoto] = useState<PhotoValue>({ kind: "keep" });
 
   // 審査用（公開しない）
@@ -61,7 +63,7 @@ export default function TeacherRegistrationForm({ locale }: { locale: Locale }) 
 
   function rows(): [string, string][] {
     return [
-      ...publicRows(fields, dict, locale, photo.kind === "new" ? t.photoSelected : t.photoNone),
+      ...publicRows(fields, dict, locale, photo.kind === "new" ? t.photoSelected : t.photoNone, places),
       [paren(t.legalName, t.privateHeading), legalName.trim()],
       [paren(f.email, t.privateHeading), email.trim()],
       [paren(t.phone, t.privateHeading), phone.trim()],

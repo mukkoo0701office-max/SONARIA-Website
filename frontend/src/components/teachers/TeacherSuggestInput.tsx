@@ -54,7 +54,7 @@ export default function TeacherSuggestInput({ id, locale, filters, onChange, sco
 
   function add(kind: TeacherSuggestKind, value: string) {
     // 条件を加えたら、打っていた文字は消す（キーワードとしては使わない）
-    if (kind === "pref") onChange({ pref: value, q: "" });
+    if (kind === "pref") onChange({ pref: value, muni: "all", q: "" });
     else if (kind === "inst") onChange({ inst: value as TeacherFilters["inst"], category: "all", q: "" });
     else if (kind === "category") onChange({ category: value as TeacherFilters["category"], inst: "all", q: "" });
     else if (kind === "format") onChange({ formats: [...filters.formats, value as LessonFormat], q: "" });
@@ -64,7 +64,7 @@ export default function TeacherSuggestInput({ id, locale, filters, onChange, sco
     inputRef.current?.focus();
   }
   function remove(c: ChipKey) {
-    if (c.kind === "pref") onChange({ pref: "all" });
+    if (c.kind === "pref") onChange({ pref: "all", muni: "all" });
     else if (c.kind === "inst") onChange({ inst: "all" });
     else if (c.kind === "category") onChange({ category: "all" });
     else if (c.kind === "format") onChange({ formats: filters.formats.filter((f) => f !== c.value) });

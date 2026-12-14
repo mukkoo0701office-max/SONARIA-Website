@@ -56,6 +56,8 @@ export type Teacher = {
   nameRomaji?: string; // 2026-12-01 運営者決定: 登録フォームでは聞かない（英語の並べ替えは無ければ英語の表示名）
   instruments: readonly Instrument[];
   prefectureCode: string;
+  /** 市区町村（全国地方公共団体コードの 5 桁。任意。講師検索の近い順の並べ替えに使う。claude-hub #232 段階2） */
+  municipalityCode?: string | null;
   station: { ja: string; en: string } | null;
   // 対応範囲。将来「最寄り駅から公共交通機関で約○分圏内」を扱うための項目
   travel: { mode: "transit"; minutes: number } | null;

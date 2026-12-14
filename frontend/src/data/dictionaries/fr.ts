@@ -858,6 +858,25 @@ export const fr: Dictionary = {
     result: { sentTitle: "Nous avons bien reçu votre demande", sentBody: "Nous allons étudier les détails et vous répondre à l’adresse e-mail indiquée." },
     errors: { schedule: "Veuillez indiquer l’état de la date", dates: "Veuillez saisir au moins une date", budget: "Veuillez choisir une fourchette de budget", ensemble: "Veuillez choisir une formation" },
   },
+  // 地域の共通の部品（都道府県 → 市区町村。claude-hub #232 段階2）
+  areaPicker: {
+    prefecture: "Préfecture",
+    prefectureSelect: "Veuillez choisir",
+    municipality: "Ville / arrondissement",
+    optional: "(facultatif)",
+    municipalityPlaceholder: "ex. 世田谷区, さいたま",
+    municipalityHint: "Saisissez quelques caractères pour voir des suggestions, puis choisissez-en une dans la liste.",
+    loading: "Chargement…",
+    unavailable: "La liste des villes n’a pas pu être chargée. Vous pouvez toujours chercher par préfecture.",
+    tiers: {
+      same_municipality: "Professeurs de la même ville ou du même arrondissement",
+      same_prefecture: "Professeurs de la même préfecture",
+      near: "Professeurs à proximité",
+      other: "Professeurs d’autres régions",
+    },
+    sortNote: "Lorsque vous choisissez une zone, les professeurs sont classés par distance. Ceux des autres régions apparaissent ensuite.",
+    credit: "Position des villes : d’après les National Land Numerical Information (zones administratives) du ministère japonais du Territoire, des Infrastructures, des Transports et du Tourisme. Lecture des noms de villes : d’après les codes des collectivités locales du ministère japonais des Affaires intérieures et des Communications",
+  },
   teacherRegister: {
     cta: {
       heading: "Vous souhaitez figurer dans l’annuaire des professeurs ?",
