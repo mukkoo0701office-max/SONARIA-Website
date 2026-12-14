@@ -42,7 +42,11 @@ export default function CalendarView() {
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
 
   const isOverdue = (e: CalendarEvent) => !e.done && (e.kind === "delivery_due" || e.kind === "payment_due") && (daysUntil(e.start) ?? 0) < 0;
-  const eventsOn = (key: string) => events.filter((e) => e.start.slice(0, 10) === key).sort((a, b) => a.start.localeCompare(b.start));
+  // レッスンの予定は UTC の日時で届くので、日付だけの予定（締切など）以外は、この端末の時刻に直してから日を決める
+  // （先頭 10 文字で決めると、日本時間の 0:00〜8:59 のレッスンが前日に出てしまう。2026-12-14）
+  const keyOf = (e: CalendarEvent) => (e.start.includes("T") ? dayKey(new Date(e.start)) : e.start.slice(0, 10));
+  const timeOf = (e: CalendarEvent) => (e.start.includes("T") ? new Date(e.start).getTime() : new Date(`${e.start}T00:00:00`).getTime());
+  const eventsOn = (key: string) => events.filter((e) => keyOf(e) === key).sort((a, b) => timeOf(a) - timeOf(b));
   const time = (iso: string) => new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
   const [slide, setSlide] = useState<-1 | 0 | 1>(0);

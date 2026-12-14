@@ -2,7 +2,7 @@
 
 - 日付: 2026-12-14
 - 状態: **決定**（運営者の YES／NO 2026-12-14。claude-hub #8 の親玉の振り分け。目標の木の「目標2」）
-- 関連: [docs/payments/ADVISORY_DESIGN.md](../payments/ADVISORY_DESIGN.md) §1・§4・§8・§10、移行 `supabase/migrations/20261214000036_ad_standalone.sql`
+- 関連: [docs/payments/ADVISORY_DESIGN.md](../payments/ADVISORY_DESIGN.md) §1・§4・§8・§10、移行 `supabase/migrations/20261214000037_ad_standalone.sql`
 
 ## 決定 [確定]
 
