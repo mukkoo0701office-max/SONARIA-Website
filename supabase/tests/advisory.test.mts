@@ -156,8 +156,8 @@ test("決済画面の契約の要点: 金額・更新・最初の契約期間・
   assert.ok(y.includes("12か月分を一括で前払い") && y.includes("12か月ごと") && !y.includes("最初の契約期間"));
   // 月の初めの日の前の日は、前の月の末日
   assert.ok(checkoutTermsMessage({ service: "advisory", amount: 22000, months: 1, minUntil: "2027-03-01", termsUrl: url }).includes("2027年2月28日まで"));
-  const ad = checkoutTermsMessage({ service: "ad", amount: 5500, months: 1, termsUrl: url });
-  assert.ok(ad.includes("最低の表示回数を保証するものではありません") && ad.includes("今の期間の最後の日で止めます"));
+  const ad = checkoutTermsMessage({ service: "ad_option", amount: 5500, months: 1, termsUrl: url });
+  assert.ok(ad.includes("最低の表示回数を保証するものではありません") && ad.includes("今の期間の最後の日で止めます") && ad.includes("Web・AI 顧問"));
   for (const x of [m, y, ad]) assert.ok(x.length <= 1200);
   assert.throws(() => checkoutTermsMessage({ service: "advisory", amount: 0, months: 1, termsUrl: url }));
   const p = subscriptionCheckoutParams({
@@ -172,4 +172,74 @@ test("決済画面の契約の要点: 前払いの話は 6か月・12か月払�
   const url = "https://straura.jp/ja/legal/support/";
   assert.ok(!checkoutTermsMessage({ service: "support", amount: 3300, months: 1, termsUrl: url }).includes("前払い"));
   assert.ok(checkoutTermsMessage({ service: "advisory", amount: 118800, months: 6, termsUrl: url }).includes("前払いの残りの期間"));
+});
+
+// ── 広告枠だけの申込（決定 0019。設計 §10） ──────────────
+const adOk = { service: "ad", amountShown: 5500, business: "架空の楽器店", contact: "テスト 担当", email: "test@example.com", locale: "ja", consent: true,
+  category: "violin-solo", title: "架空の弦楽器店の弓の調整", body: "毛替えと調整を承ります。", link: "https://example.com/bow" };
+
+test("広告枠の申込の検査: 正しい入力は通り、払い方は月払い・中身は下書きとして返す", () => {
+  const r = validateApply(adOk);
+  assert.equal(r.ok, true);
+  if (r.ok) {
+    assert.equal(r.value.service, "ad");
+    assert.equal(r.value.plan, "monthly");
+    assert.deepEqual(r.value.ad, { category: "violin-solo", title: "架空の弦楽器店の弓の調整", body: "毛替えと調整を承ります。", link: "https://example.com/bow" });
+  }
+  // 本文は空でもよい（null にする）
+  const e = validateApply({ ...adOk, body: "  " });
+  assert.equal(e.ok && e.value.ad?.body, null);
+  // 顧問・更新サポートには ad が付かない
+  const a = validateApply(ok);
+  assert.equal(a.ok && a.value.ad, undefined);
+});
+
+test("広告枠の申込の検査: 分野・見出し・本文・リンク先・払い方が違えば通らない", () => {
+  const bad: [string, unknown][] = [
+    ["category", "../x"], ["category", ""], ["category", undefined],
+    ["title", ""], ["title", "あ".repeat(61)], ["title", "改行\nあり"],
+    ["body", "あ".repeat(141)], ["body", "タブ\tあり"],
+    ["link", "http://example.com/"], ["link", "https://example.com/a b"], ["link", 'https://example.com/"x'], ["link", "javascript:alert(1)"],
+    ["link", "https://user:pass@example.com/"], ["link", "https://localhost/"], ["link", "https://example.com/" + "a".repeat(500)],
+    ["plan", "annual"],
+  ];
+  for (const [k, v] of bad) {
+    const r = validateApply({ ...adOk, [k]: v });
+    assert.equal(r.ok, false, `${k}=${String(v)}`);
+  }
+  // 見出しはちょうど 60 字・本文は 140 字・改行は本文だけ許す
+  assert.equal(validateApply({ ...adOk, title: "あ".repeat(60), body: "あ".repeat(139) + "\n" }).ok, true);
+  // 絵文字などはデータベースと同じくコードポイントで数える（60 字ちょうどは通る）
+  assert.equal(validateApply({ ...adOk, title: "🎻".repeat(60) }).ok, true);
+});
+
+test("広告枠だけの決済画面: 契約に結ぶ（広告枠の印は付けない）・商品の種類の印・月払い", () => {
+  const p = subscriptionCheckoutParams({
+    kind: "advisory", service: "ad", id: "c9", contractId: "c9", product: "prod_ADONLY", amount: 5500, months: 1, customer: null, email: "x@example.com",
+    locale: "ja", successUrl: "https://example.com/s", cancelUrl: "https://example.com/c", nowSeconds: 0,
+  });
+  assert.equal(p.get("subscription_data[metadata][kind]"), "advisory");
+  assert.equal(p.get("subscription_data[metadata][contract_id]"), "c9");
+  assert.equal(p.get("subscription_data[metadata][service]"), "ad");
+  assert.equal(p.get("subscription_data[metadata][placement_id]"), null);
+  assert.equal(p.get("line_items[0][price_data][recurring][interval_count]"), "1");
+  // 顧問の決済画面には service の印を付けない（今までと同じ）
+  const q = subscriptionCheckoutParams({
+    kind: "advisory", id: "c1", contractId: "c1", product: "prod_A", amount: 22000, months: 1, customer: null, email: null,
+    locale: "ja", successUrl: "s", cancelUrl: "c", nowSeconds: 0,
+  });
+  assert.equal(q.get("metadata[service]"), null);
+});
+
+test("決済画面の契約の要点（広告枠だけ）: 支払いのあとの審査・不合格なら返す・月の終わりで止める・管理画面から止められる", async () => {
+  const { checkoutTermsMessage } = await import("../functions/_shared/advisory.ts");
+  const url = "https://straura.jp/ja/legal/ads/";
+  const m = checkoutTermsMessage({ service: "ad", amount: 5500, months: 1, termsUrl: url });
+  for (const s of ["今回 5,500円", "毎月、同じ日に5,500円", "最低の表示回数を保証するものではありません", "STRAURA が広告の中身を確かめ",
+    "料金をお返しします", "お支払いの管理画面（Stripe）かお問い合わせ", "今の期間の最後の日で止めます", "返金しません", url]) assert.ok(m.includes(s), s);
+  // 顧問のことは書かない（顧問と関係なく続く）
+  assert.ok(!m.includes("顧問"));
+  assert.ok(m.length <= 1200);
+  // 広告枠は月払いだけ
+  assert.throws(() => checkoutTermsMessage({ service: "ad", amount: 33000, months: 6, termsUrl: url }));
 });

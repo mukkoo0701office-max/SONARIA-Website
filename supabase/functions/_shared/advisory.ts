@@ -10,20 +10,39 @@ export const LOCALES = ["ja", "en", "de", "fr", "es", "it"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** 申込の入力の検査。通れば整えた値、だめなら誤りの一覧 */
-export type Service = "advisory" | "support";
-export const SERVICES: readonly Service[] = ["advisory", "support"];
-export type ApplyInput = { service: Service; plan: Plan; amountShown: number; business: string; contact: string; email: string; locale: Locale; consent: true };
+// ad = 楽譜ページの広告枠だけの申込（2026-12-14 向山さんの決定。docs/decisions/0019）。月払いだけ・1 申込 = 1 分野
+export type Service = "advisory" | "support" | "ad";
+export const SERVICES: readonly Service[] = ["advisory", "support", "ad"];
+/** 広告枠だけの申込の中身（表示用とは別の下書きとして保存し、管理人の承認で表示する。画像はフォームで受けない） */
+export type AdDraft = { category: string; title: string; body: string | null; link: string };
+export type ApplyInput = { service: Service; plan: Plan; amountShown: number; business: string; contact: string; email: string; locale: Locale; consent: true; ad?: AdDraft };
+/** 文字数（データベースの char_length と同じく、コードポイントで数える） */
+const chars = (s: string) => [...s].length;
+// 見出しは 1 行。本文は改行だけ許す（ほかの制御文字は断る）
+const CTRL_TITLE = /[\u0000-\u001f\u007f]/;
+const CTRL_BODY = /[\u0000-\u0009\u000b-\u001f\u007f]/;
+/** リンク先: https だけ・500 文字まで・空白や引用符や山かっこを含まない（データベースの check と同じ） */
+export function isAdLink(v: string): boolean {
+  if (v.length > 500 || !/^https:\/\/[^\s"<>]+$/.test(v)) return false;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
 export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { ok: false; errors: string[] } {
   const errors: string[] = [];
   if (typeof v !== "object" || v === null || Array.isArray(v)) return { ok: false, errors: ["invalid"] };
   const o = v as Record<string, unknown>;
   const str = (x: unknown) => (typeof x === "string" ? x.trim() : "");
-  // service が無いときは顧問（今までの申込ページとの互換）。更新サポートは月払いだけ
+  // service が無いときは顧問（今までの申込ページとの互換）。更新サポートと広告枠は月払いだけ
   const service = o.service === undefined ? "advisory" : o.service;
   if (typeof service !== "string" || !SERVICES.includes(service as Service)) errors.push("service");
-  const plan = o.plan;
+  // 広告枠は払い方を選ばない（送られてこなければ月払い）
+  const plan = service === "ad" && o.plan === undefined ? "monthly" : o.plan;
   if (typeof plan !== "string" || !PLANS.includes(plan as Plan)) errors.push("plan");
-  else if (service === "support" && plan !== "monthly") errors.push("plan");
+  else if ((service === "support" || service === "ad") && plan !== "monthly") errors.push("plan");
   const amount = o.amountShown;
   if (typeof amount !== "number" || !Number.isInteger(amount) || amount < 50 || amount > 10_000_000) errors.push("amountShown");
   const business = str(o.business);
@@ -35,8 +54,22 @@ export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { o
   const locale = typeof o.locale === "string" && (LOCALES as readonly string[]).includes(o.locale) ? (o.locale as Locale) : null;
   if (!locale) errors.push("locale");
   if (o.consent !== true) errors.push("consent");
+  let ad: AdDraft | undefined;
+  if (service === "ad") {
+    const category = typeof o.category === "string" ? o.category : "";
+    if (!CATEGORY.test(category)) errors.push("category");
+    const title = str(o.title);
+    if (chars(title) < 1 || chars(title) > 60 || CTRL_TITLE.test(title)) errors.push("title");
+    const body = str(o.body);
+    if (chars(body) > 140 || CTRL_BODY.test(body)) errors.push("body");
+    const link = str(o.link);
+    if (!isAdLink(link)) errors.push("link");
+    ad = { category, title, body: body || null, link };
+  }
   if (errors.length) return { ok: false, errors };
-  return { ok: true, value: { service: service as Service, plan: plan as Plan, amountShown: amount as number, business, contact, email, locale: locale as Locale, consent: true } };
+  const value: ApplyInput = { service: service as Service, plan: plan as Plan, amountShown: amount as number, business, contact, email, locale: locale as Locale, consent: true };
+  if (ad) value.ad = ad;
+  return { ok: true, value };
 }
 
 /** 決済画面（Checkout）の有効期限。Stripe の上限は 24 時間 */
@@ -57,20 +90,30 @@ export type SubscriptionCheckoutInput = {
   nowSeconds: number;
   /** 決済のボタンの近くに出す契約の要点（checkoutTermsMessage で作る）。特定商取引法 12条の6 の最終確認画面のため */
   termsMessage?: string;
+  /** 印に足す商品の種類（広告枠だけの契約は "ad"。Stripe の画面で見分けるためだけ。通知の振り分けには使わない） */
+  service?: "ad";
 };
 
 /**
  * 決済画面（Stripe Checkout）のボタンの近くに出す、定期契約の要点（日本語。申込は日本語だけ: 0013 #6）
- * 利用規約（frontend/src/data/advisoryTerms.ts・supportTerms.ts）と同じ条件を書く。Stripe の上限は 1,200 文字
+ * 利用規約（frontend/src/data/advisoryTerms.ts・supportTerms.ts、広告枠は次の PR の規約）と同じ条件を書く。Stripe の上限は 1,200 文字
+ * - service: advisory（顧問）／support（更新サポート）／ad（広告枠だけの申込。0019）／ad_option（顧問のオプションの広告枠。新しくは作らない）
  * - minUntil: 最初の契約期間の最後の日（YYYY-MM-DD。月払いの顧問だけ。無ければ書かない）
  */
-export function checkoutTermsMessage(i: { service: "advisory" | "support" | "ad"; amount: number; months: number; minUntil?: string | null; termsUrl: string }): string {
+export function checkoutTermsMessage(i: { service: "advisory" | "support" | "ad" | "ad_option"; amount: number; months: number; minUntil?: string | null; termsUrl: string }): string {
   if (!Number.isInteger(i.amount) || i.amount < 1 || ![1, 6, 12].includes(i.months)) throw new Error("invalid_terms_input");
   const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
   const every = i.months === 1 ? "毎月" : `${i.months}か月ごと`;
   const now = i.months === 1 ? `今回 ${yen(i.amount)}` : `今回 ${yen(i.amount)}（${i.months}か月分を一括で前払い）`;
   const parts: string[] = [];
   if (i.service === "ad") {
+    if (i.months !== 1) throw new Error("invalid_terms_input");
+    // 0019: 申込と同時に支払い → STRAURA が中身を確かめる → 合格で掲載。不合格なら契約を止めて返金（返金は向山さんが Stripe で行う）
+    parts.push(`楽譜ページの広告枠の、自動で更新する定期のご契約です（表示回数の上限を決めた固定の月額）。${now}、その後は毎月、同じ日に${yen(i.amount)}を請求します。上限は表示回数の最大で、最低の表示回数を保証するものではありません。`);
+    parts.push("お支払いのあと、STRAURA が広告の中身を確かめ、問題がなければ掲載を始めます。掲載できないと判断したときは契約を止め、お支払いいただいた料金をお返しします。");
+    parts.push("やめるときは、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日で止めます。");
+    parts.push("お客様のご都合でやめた場合、お支払いいただいた料金は返金しません（STRAURA の都合で広告を出せなかった日や、誤った請求の分を除きます）。");
+  } else if (i.service === "ad_option") {
     parts.push(`楽譜ページの広告枠の、自動で更新する定期のご契約です（表示回数の上限を決めた固定の月額）。${now}、その後は1か月ごとに同じ日に${yen(i.amount)}を請求します。上限は表示回数の最大で、最低の表示回数を保証するものではありません。`);
     parts.push("広告枠だけをやめるときは、次の請求日の前日までにお問い合わせからご連絡ください。今の期間の最後の日で止めます。Web・AI 顧問の契約が終わったときは、その時点で広告も止めます。");
     parts.push("お支払いいただいた料金は返金しません（STRAURA の都合で広告を出せなかった日や、誤った請求の分を除きます）。");
@@ -117,6 +160,7 @@ export function subscriptionCheckoutParams(i: SubscriptionCheckoutInput): URLSea
   else if (i.email) p.set("customer_email", i.email);
   const meta: Record<string, string> = { kind: i.kind, contract_id: i.contractId };
   if (i.kind === "ad") meta.placement_id = i.id;
+  if (i.service === "ad") meta.service = "ad";
   for (const [k, v] of Object.entries(meta)) {
     p.set(`metadata[${k}]`, v);
     // どの通知（サブスク・請求書）からも契約・広告枠を見つけられるよう、サブスクにも同じ印を付ける

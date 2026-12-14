@@ -249,13 +249,56 @@ await check("顧問（6か月払い）: 払い方の変更（12か月払い）�
   assert.equal(psql(`select pending_plan from public.advisory_contracts where id = '${contract}'`), "annual");
 });
 
-await check("広告枠: 顧問が有効な契約に付けられ、月払いの決済画面が作られる", async () => {
+await check("広告枠: 顧問のオプションの広告枠はもう作れない（決定 0019。ad_option_closed）", async () => {
   const { contract } = subs.annual;
   const r = await advAdmin({ action: "ad_create", contractId: contract, category: "cello-solo" });
   const j = await r.json();
+  assert.equal(r.status, 409, JSON.stringify(j));
+  assert.equal(j.error, "ad_option_closed");
+});
+
+// 広告枠だけの申込（決定 0019）。料金はまだ決まっていない（#50）ので、CI のローカルのデータベースにだけ仮の値を入れる
+psql("insert into public.ad_prices (amount_jpy, monthly_cap, effective_from, note) values (5500, 3000, current_date - 1, 'CI の仮の値') on conflict (effective_from) do nothing");
+psql("update public.advisory_config set ad_accepting = true where id = 1");
+const adAmount = Number(psql("select amount_jpy from public.ad_prices where effective_from <= current_date order by effective_from desc limit 1"));
+
+await check("広告枠だけ: 申込で、広告枠の商品・月払い・データベースの料金の決済画面が作られる（契約に結ぶ印）", async () => {
+  const r = await advFn({ service: "ad", amountShown: adAmount, business: "架空の楽器店 E2E", contact: "E2E 担当", email: "e2e-ad@example.com", locale: "ja", consent: true,
+    category: "double-bass-solo", title: "架空の広告 E2E", body: "架空の本文", link: "https://example.com/e2e" });
+  const j = await r.json();
   assert.equal(r.status, 200, JSON.stringify(j));
-  assert.equal(j.amount, 300);
+  assert.match(j.contractNo, /^SA-/);
   assert.match(j.url, /^https:\/\/checkout\.stripe\.com\//);
+  const cs = psql(`select stripe_checkout_session from public.advisory_contracts where contract_no = '${j.contractNo}'`);
+  const s = await stripeApi(`checkout/sessions/${cs}?expand[]=line_items`, null, "GET");
+  const li = s.data.line_items.data[0];
+  assert.equal(li.price.unit_amount, adAmount);
+  assert.equal(li.price.recurring.interval_count, 1);
+  assert.equal(s.data.metadata.kind, "advisory");
+  assert.equal(s.data.metadata.service, "ad");
+  assert.equal(s.data.metadata.placement_id, undefined);
+  // 顧問のオプションの商品とは別の商品
+  assert.notEqual(li.price.product, advProduct);
+  assert.match(String(s.data.custom_text?.submit?.message ?? ""), /STRAURA が広告の中身を確かめ/);
+  await stripeApi(`checkout/sessions/${cs}/expire`, {});
+});
+
+await check("広告枠だけ: 支払い済みの申込の不合格 → Stripe のサブスクが即時解約になる（返金はしない）", async () => {
+  const c = JSON.parse(psql(`select private.ad_apply(gen_random_uuid(), '198.51.100.72', 50, 'harp-solo', ${adAmount}, '架空の事業者 E2E', 'E2E 担当', 'e2e-ad2@example.com', 'ja',
+    '架空の広告 E2E 2', null, 'https://example.com/e2e2', false)::text`));
+  assert.equal(c.result, "accepted");
+  const s = await subscribeLike(c.contract_id, "monthly", "pm_card_visa");
+  assert.equal(s.data.status, "active", JSON.stringify(s.data.error ?? {}));
+  const ev = await findEvent("invoice.paid", (o) => (o.parent?.subscription_details?.subscription ?? o.subscription) === s.data.id);
+  assert.equal((await (await webhookEvent(ev)).json()).result, "applied");
+  assert.equal(psql(`select status from public.advisory_contracts where id = '${c.contract_id}'`), "active");
+  const r = await advAdmin({ action: "ad_reject", placementId: c.placement_id, reason: "E2E の確認" });
+  const j = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(j));
+  assert.equal(j.stripe, "cancelled");
+  assert.equal(j.refund, "manual_stripe");
+  const after = await stripeApi(`subscriptions/${s.data.id}`, null, "GET");
+  assert.equal(after.data.status, "canceled");
 });
 
 await check("顧問: 支払いの失敗 → 本物の通知で「支払いの失敗」→ 解約（再請求が尽きたのと同じ）で「解約」", async () => {
@@ -275,7 +318,7 @@ await check("顧問: 支払いの失敗 → 本物の通知で「支払いの失
 
 // テストのサブスクは止めておく（お金は動かないが、テスト環境に残さない）
 for (const { sub } of Object.values(subs)) await stripeApi(`subscriptions/${sub}`, null, "DELETE").catch(() => null);
-psql("update public.advisory_config set accepting = false where id = 1");
+psql("update public.advisory_config set accepting = false, ad_accepting = false where id = 1");
 
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

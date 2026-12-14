@@ -1,14 +1,17 @@
 // Web・AI 顧問と広告枠の、Stripe を伴う管理人の操作（管理画面からだけ呼ぶ）
 // - switch_plan: 払い方の変更を予約する（今の期間の終わりから。Subscription Schedule）
-// - ad_create: 広告枠を作り、お客さまに送る決済画面（月払いのサブスク）の URL を返す
-// - ad_checkout: 支払い前の広告枠の決済画面を作り直す（期限切れのとき）
+// - ad_create: 顧問のオプションの広告枠を作る → 2026-12-14 からは作らない（データベースが ad_option_closed で断る。決定 0019）
+// - ad_checkout: 支払い前の顧問のオプションの広告枠の決済画面を作り直す（期限切れのとき。既にある枠だけ）
+// - ad_reject: 広告枠だけの申込の不合格。枠を止め、Stripe のサブスクを即時解約する（返金はしない。向山さんが Stripe で行う）
+// - ad_cancel_period_end: 広告枠だけの契約を「月の終わりで止める」（Stripe の cancel_at_period_end）
+// 広告枠だけの申込の合格は Stripe を使わないので、データベースの関数 public.admin_ad_approve を管理画面から直接呼ぶ
 // ログイン中のトークンで本人を確かめ、public.admins にいる人だけを通す。金額はデータベースの値だけを使う
 // 設計: docs/payments/ADVISORY_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
 import { stripeState } from "../_shared/checkout.ts";
-import { CATEGORY, PLANS } from "../_shared/advisory.ts";
-import { createSubscriptionCheckout, ensureProduct, scheduleSwitch } from "../_shared/advisoryStripe.ts";
+import { CATEGORY, parseActions, PLANS } from "../_shared/advisory.ts";
+import { cancelAtPeriodEnd, createSubscriptionCheckout, ensureProduct, runActions, scheduleSwitch } from "../_shared/advisoryStripe.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -41,7 +44,8 @@ async function userIdOf(req: Request): Promise<string | null> {
   return typeof u.id === "string" && UUID.test(u.id) ? u.id : null;
 }
 
-const KNOWN = ["not_admin", "not_found", "invalid_state", "same_plan", "prices_not_set", "advisory_not_active", "ad_price_not_set", "category_full", "ad_already_in_category", "not_advisory", "invalid"];
+const KNOWN = ["not_admin", "not_found", "invalid_state", "same_plan", "prices_not_set", "advisory_not_active", "ad_price_not_set", "category_full", "ad_already_in_category", "not_advisory",
+  "ad_option_closed", "not_paid", "not_ad", "invalid"];
 const dbError = (e: unknown) => {
   const m = e instanceof Error ? e.message : "";
   return KNOWN.find((k) => m.includes(k)) ?? null;
@@ -62,7 +66,7 @@ Deno.serve(async (req) => {
   const admin = await sql`select 1 from public.admins where user_id = ${userId}::uuid`;
   if (admin.length === 0) return json(403, { error: "not_admin" }, origin);
 
-  let body: { action?: unknown; contractId?: unknown; placementId?: unknown; plan?: unknown; category?: unknown };
+  let body: { action?: unknown; contractId?: unknown; placementId?: unknown; plan?: unknown; category?: unknown; reason?: unknown };
   try {
     body = JSON.parse(await req.text());
   } catch {
@@ -103,14 +107,14 @@ Deno.serve(async (req) => {
           select a.id as placement_id, a.contract_id, a.amount_jpy as amount, c.stripe_customer as customer, c.email, c.locale, c.contract_no,
                  (select stripe_product_ad from public.advisory_config where id = 1) as product
           from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
-          where a.id = ${body.placementId}::uuid and a.status = 'pending' and c.status = 'active'`;
+          where a.id = ${body.placementId}::uuid and a.status = 'pending' and c.status = 'active' and c.service = 'advisory'`;
         if (rows.length === 0) return json(409, { error: "invalid_state" }, origin);
         p = rows[0] as Prepared;
       }
       const product = await ensureProduct(sql, "ad", p.product);
       const created = product
         ? await createSubscriptionCheckout({
-            kind: "ad", service: "ad", id: p.placement_id, contractId: p.contract_id, product, amount: p.amount, months: 1,
+            kind: "ad", service: "ad_option", id: p.placement_id, contractId: p.contract_id, product, amount: p.amount, months: 1,
             customer: p.customer, email: p.customer ? null : p.email, locale: p.locale, backPath: AD_BACK_PATH, ref: p.contract_no,
           })
         : null;
@@ -120,6 +124,33 @@ Deno.serve(async (req) => {
       }
       await sql`select private.ad_attach_checkout(${p.placement_id}::uuid, ${created.session})`;
       return json(200, { placementId: p.placement_id, amount: p.amount, url: created.url }, origin);
+    }
+
+    // 広告枠だけの申込の不合格（決定 0019）。返金の Stripe API は呼ばない
+    if (body.action === "ad_reject") {
+      const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+      if (typeof body.placementId !== "string" || !UUID.test(body.placementId) || reason.length < 1 || reason.length > 500) {
+        return json(400, { error: "invalid" }, origin);
+      }
+      const r = ((await sql`select private.ad_reject(${body.placementId}::uuid, ${userId}::uuid, ${reason}) as r`)[0] as {
+        r: { contract_id: string; contract_no: string; actions: unknown };
+      }).r;
+      // 解約に失敗しても不合格の記録は残る（待ち行列に残り、次の Stripe の通知のときにやり直す。8 回失敗したら「要対応」）
+      const ok = await runActions(sql, parseActions(r.actions));
+      return json(200, { status: "rejected", contractNo: r.contract_no, stripe: ok ? "cancelled" : "retry", refund: "manual_stripe" }, origin);
+    }
+
+    // 広告枠だけの契約を「月の終わりで止める」（お客さまの問い合わせを受けて。ポータルで止めたのと同じ）
+    if (body.action === "ad_cancel_period_end") {
+      if (typeof body.contractId !== "string" || !UUID.test(body.contractId)) return json(400, { error: "invalid" }, origin);
+      const p = ((await sql`select private.ad_cancel_prepare(${body.contractId}::uuid, ${userId}::uuid) as p`)[0] as { p: { subscription: string } }).p;
+      const r = await cancelAtPeriodEnd(p.subscription);
+      if ("error" in r) {
+        console.error("ad cancel at period end failed", r.error);
+        return json(502, { error: "stripe_error" }, origin);
+      }
+      await sql`select private.ad_cancel_record(${body.contractId}::uuid, ${userId}::uuid)`;
+      return json(200, { status: "cancel_scheduled", cancelAt: r.cancelAt }, origin);
     }
     return json(400, { error: "invalid" }, origin);
   } catch (e) {
