@@ -54,7 +54,7 @@ export const it: Dictionary = {
     searchOpen: "Apri la ricerca degli spartiti",
     searchClose: "Chiudi la ricerca degli spartiti",
     groups: {
-      open: { label: "STRAURA Open", lead: "Biblioteca di spartiti e ricerca insegnanti gratuite" },
+      open: { label: "STRAURA", lead: "Biblioteca di spartiti e ricerca insegnanti gratuite" },
       music: { label: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
       web: { label: "Web e IA", lead: "Siti web e strumenti digitali" },
     },
@@ -185,7 +185,7 @@ export const it: Dictionary = {
     noneYetBody: "Inseriamo gradualmente studenti e diplomati di università di musica, dopo aver esaminato i dati di iscrizione. Quando l’elenco sarà attivo, potrai cercare per strumento, zona e tipo di lezione.",
   },
   homePickups: {
-    open: { heading: "STRAURA Open", lead: "Gratis per tutti" },
+    open: { heading: "STRAURA", lead: "Gratis per tutti" },
     newest: { heading: "Nuovi spartiti", lead: "Spartiti aggiunti di recente", more: "Altri spartiti" },
     music: { heading: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
     web: { heading: "Web e IA", lead: "Siti web e strumenti digitali" },

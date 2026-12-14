@@ -54,7 +54,7 @@ export const de: Dictionary = {
     searchOpen: "Notensuche öffnen",
     searchClose: "Notensuche schließen",
     groups: {
-      open: { label: "STRAURA Open", lead: "Kostenlose Notenbibliothek und Lehrersuche" },
+      open: { label: "STRAURA", lead: "Kostenlose Notenbibliothek und Lehrersuche" },
       music: { label: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
       web: { label: "Web & KI", lead: "Websites und digitale Werkzeuge" },
     },
@@ -185,7 +185,7 @@ export const de: Dictionary = {
     noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach und nach ein, nachdem wir ihre Angaben geprüft haben. Danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
   homePickups: {
-    open: { heading: "STRAURA Open", lead: "Kostenlos für alle" },
+    open: { heading: "STRAURA", lead: "Kostenlos für alle" },
     newest: { heading: "Neue Noten", lead: "Zuletzt hinzugefügte Noten", more: "Weitere Noten" },
     music: { heading: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
     web: { heading: "Web & KI", lead: "Websites und digitale Werkzeuge" },
@@ -1292,7 +1292,7 @@ export const de: Dictionary = {
         `Noten zu ${title}${catalog ? ` (${catalog})` : ""} von ${composer}. PDFs (${files}) kostenlos ansehen und herunterladen.`,
       facts: "Zum Werk",
       composer: "Komponist",
-      catalogNumber: "Werkverzeichnisnummer",
+      catalogNumber: "Werkverzeichnis",
       key: "Tonart",
       composed: "Entstehung",
       instrumentation: "Besetzung",

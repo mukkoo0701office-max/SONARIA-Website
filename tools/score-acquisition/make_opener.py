@@ -20,6 +20,11 @@
   - 足りないファイルがあるときは、そろった分だけ送り、PDF とスクリプトは残す
   - 途中で止まったら、どこで何が起きたかを日本語で出す。もう一度実行すると「続きから」開ける
     （進み具合は ~/Library/Caches/straura_opener_<名前>.txt に残す）
+- ポストの場所（2026-12-14）：デスクトップの ポスト → iCloud Drive の直下の ポスト の順に探し、無ければ日本語で場所を聞く。
+  道筋はシェル（$HOME）で文字として作り、path to・Finder の alias・POSIX file は使わない（iCloud 同期のデスクトップで -43 で止まったため）。
+  全部そろって送れたら、ポストの 1_やること/楽譜 にある自分と同じ名前のファイルを mv で .済み へ移す
+- 前の回が残っていれば知らせる（~/Library/Caches/straura_opener_<名前>.lock の時刻。6 時間以内なら確認を出す）
+- iCloud で中身がまだ落ちていない PDF（.IMSLP…pdf.icloud）は、zip の前に読み込みを頼んで最大 2 分待つ
 - 楽譜の自動受け入れ（Mac mini の定期タスク）が 4_楽譜_送る/ の zip を拾い、検品・登録・公開まで進める
 
 使い方: python make_opener.py <list.json> <出力.applescript> [--batch 12]
@@ -30,6 +35,7 @@ list.json: [{"title": "シューマン／ピアノ五重奏曲 Op.44", "files": 
 from __future__ import annotations
 
 import argparse
+import re
 import json
 from pathlib import Path
 
@@ -43,9 +49,10 @@ def esc(s: str) -> str:
 
 
 TEMPLATE = r'''-- 楽譜まとめ開き（Safari）
+-- 形式: STRAURA_OPENER_V3（入口「00_ここを押す_楽譜まとめ開き」から動かせる形の印。消さない。V3 は path to と Finder の alias を使わない形）
 -- {works} 曲・{n} ファイル。1 ページ 1 窓で、左の画面に重ならないように並べます
 -- 使い方: このファイルをダブルクリック →「スクリプトエディタ」の ▶（実行）を押す
--- 初回だけ「スクリプトエディタが Safari / Finder / System Events を操作しようとしています」→「OK」
+-- 初回だけ「スクリプトエディタが Safari / System Events を操作しようとしています」→「OK」
 -- ダウンロードのリンクは向山さんが押します（IMSLP の規約）。押し終わったら、zip にしてポストへ送るまで自動で進みます
 
 use AppleScript version "2.4"
@@ -64,23 +71,46 @@ set theNumbers to {{{numbers}}}
 set n to count of theURLs
 set maxPerRound to {batch}
 
--- 置き場所
-set post to (POSIX path of (path to desktop folder)) & "ポスト/"
+-- 2026-12-14 改：path to …（home・desktop・downloads・library・me）と Finder の alias を使わない。
+-- デスクトップが iCloud 同期の Mac で「ファイル“不特定のオブジェクト”が見つかりませんでした（-43）」で止まったため。
+-- 道筋はシェル（$HOME）で文字として作り、ファイルの移動もシェルの mv で行う。
+-- 段階ごとに stage を書き換え、止まったら「〇〇の段階で止まりました」と日本語で出す
+set stage to "はじめの準備"
+try
+set stage to "ポストの場所を調べる"
+set homeDir to do shell script "printf %s \"$HOME\""
+set post to my findPost(homeDir)
+if post is "" then return
 set sendDir to post & "4_楽譜_送る/"
 set todoDir to post & "1_やること/楽譜/"
 set doneDir to todoDir & ".済み/"
-set dl to POSIX path of (path to downloads folder)
+set dl to homeDir & "/Downloads/"
 
--- このスクリプトの名前と場所（zip・.done・進み具合の名前に使う）
-set myPath to ""
-try
-	set myPath to POSIX path of (path to me)
-end try
+-- このスクリプトの名前（zip・.done・進み具合の名前に使う）
 set baseName to "{base}"
-set isMine to false
-if myPath starts with todoDir and myPath ends with ".applescript" then set isMine to true
-set progressFile to (POSIX path of (path to library folder from user domain)) & "Caches/straura_opener_" & baseName & ".txt"
+-- ポストの 1_やること/楽譜 にある自分と同じ名前のファイル。全部そろって送れたら、これを .済み へ移す
+-- （直接ダブルクリックしても、入口から動かしても同じ。入口は名前が 00_ で始まるので、ここでは動かない）
+set myFile to todoDir & baseName & ".applescript"
+set cacheDir to homeDir & "/Library/Caches/"
+set progressFile to cacheDir & "straura_opener_" & baseName & ".txt"
+set lockFile to cacheDir & "straura_opener_" & baseName & ".lock"
 
+set stage to "前の回が残っていないかを見る"
+-- 前の回が残っていないか（確認の窓が別のデスクトップやスクリプトエディタの別の窓に隠れていることがある）
+set lockAge to -1
+try
+	set lockAge to (do shell script "echo $(( $(date +%s) - $(stat -f %m " & quoted form of lockFile & ") ))") as integer
+end try
+if lockAge ≥ 0 and lockAge < 21600 then
+	tell current application to activate
+	set b to button returned of (display dialog "このスクリプトは " & (lockAge div 60) & " 分前にも動き出しています。" & return & "前の回の確認の窓が、スクリプトエディタのほかの窓や、ほかのデスクトップに残っているかもしれません。残っていたら、その窓は閉じてかまいません（どこまで開いたかは覚えています）。" & return & return & "このまま進めますか？" buttons {{"やめる", "このまま進める"}} default button "このまま進める" with title scriptTitle)
+	if b is "やめる" then return
+end if
+try
+	do shell script "mkdir -p " & quoted form of cacheDir & " && touch " & quoted form of lockFile
+end try
+
+set stage to "前回の続きを調べる"
 -- 前回の続きがあるか
 set startIndex to 1
 set saved to 0
@@ -99,9 +129,13 @@ end if
 if startIndex = 1 then
 	tell current application to activate
 	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
-	if b is "やめる" then return
+	if b is "やめる" then
+		my clearLock(lockFile)
+		return
+	end if
 end if
 
+set stage to "画面の大きさを調べる"
 -- 左の画面（メニューバーのある画面）の、Dock とメニューバーを除いた範囲を、その場で調べる
 try
 	set {{fullRect, usableRect}} to my screenArea()
@@ -113,6 +147,7 @@ try
 on error errMsg
 	tell current application to activate
 	display dialog "止まりました：画面の大きさを調べられませんでした。" & return & errMsg buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end try
 set areaLeft to vx as integer
@@ -124,6 +159,7 @@ if rows < 1 then set rows to 1
 set perRound to cols * rows
 if perRound > maxPerRound then set perRound to maxPerRound
 
+set stage to "IMSLP の窓を開く"
 -- 窓を開く
 repeat while startIndex ≤ n
 	set endIndex to startIndex + perRound - 1
@@ -142,6 +178,7 @@ repeat while startIndex ≤ n
 			my closeWindows(opened)
 			tell current application to activate
 			display dialog "止まりました：「" & item i of theNames & "」（" & i & " / " & n & "）を開くところでエラーが出ました。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「続きから」で ここから開けます。" & return & "「System Events」や「アクセシビリティ」の許可を聞かれたら、システム設定 → プライバシーとセキュリティ → アクセシビリティ で「スクリプトエディタ」をオンにしてください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+			my clearLock(lockFile)
 			return
 		end try
 		set k to k + 1
@@ -159,16 +196,24 @@ repeat while startIndex ≤ n
 	if btn is "ここでやめる" then
 		tell current application to activate
 		display dialog "ここでやめました。このスクリプトをもう一度実行すると、「続きから」で " & (endIndex + 1) & " 番目から開けます。" buttons {{"OK"}} default button "OK" with title scriptTitle
+		my clearLock(lockFile)
 		return
 	end if
 	set startIndex to endIndex + 1
 end repeat
 
+set stage to "ダウンロードした楽譜を数える"
 -- 仕上げ：zip にしてポストへ送る
 set pats to ""
+set cloudPats to ""
 repeat with num in theNumbers
 	set pats to pats & " IMSLP" & num & "-*.pdf"
+	set cloudPats to cloudPats & " .IMSLP" & num & "-*.pdf.icloud"
 end repeat
+-- iCloud にだけあって中身がまだ落ちていない（雲のマークの）PDF は、読み込みを頼んで最大 2 分待つ
+try
+	do shell script "cd " & quoted form of dl & " && for f in" & cloudPats & "; do [ -e \"$f\" ] || continue; g=\"${{f#.}}\"; command -v brctl >/dev/null 2>&1 && brctl download \"${{g%.icloud}}\" >/dev/null 2>&1; done; i=0; while ls" & cloudPats & " 2>/dev/null | grep -q . && [ $i -lt 120 ]; do sleep 1; i=$((i+1)); done; true"
+end try
 set got to 0
 try
 	set got to (do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | wc -l") as integer
@@ -176,6 +221,7 @@ end try
 if got = 0 then
 	tell current application to activate
 	display dialog "止まりました：ダウンロードフォルダに今回の楽譜が見つかりません。" & return & "ダウンロードしてから、このスクリプトをもう一度実行してください（「zip を作る」から始められます）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 set missingNames to {{}}
@@ -187,8 +233,12 @@ set AppleScript's text item delimiters to return
 if (count of missingNames) > 0 then
 	tell current application to activate
 	set btn to button returned of (display dialog "" & (count of missingNames) & " ファイル足りません:" & return & (missingNames as text) & return & return & "そろった " & got & " ファイルだけを送りますか？（PDF とこのスクリプトは残します。足りない分は、もう一度実行して「最初から開く」で開き直し、ダウンロードしてから、もう一度実行して「zip を作る」を選んでください。すでに送った分が重なっても、受け入れで番号ごとに1つにまとめます）" buttons {{"送らずに終わる", "そろった分を送る"}} default button "そろった分を送る" with title scriptTitle)
-	if btn is "送らずに終わる" then return
+	if btn is "送らずに終わる" then
+		my clearLock(lockFile)
+		return
+	end if
 end if
+set stage to "zip を作ってポストへ送る"
 try
 	set stamp to do shell script "date +%Y%m%d-%H%M%S"
 	set zipPath to sendDir & baseName & "_" & stamp & ".zip"
@@ -198,29 +248,31 @@ try
 on error errMsg
 	tell current application to activate
 	display dialog "止まりました：zip を作るところでエラーが出ました。ダウンロードした PDF はそのまま残しています。" & return & return & errMsg & return & return & "このスクリプトをもう一度実行すると、「zip を作る」から始められます。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end try
 if inZip < got then
 	tell current application to activate
 	display dialog "止まりました：zip に入ったのが " & inZip & " / " & got & " ファイルでした。ダウンロードした PDF はそのまま残しています。もう一度実行してください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 
 if (count of missingNames) > 0 then
 	tell current application to activate
 	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	my clearLock(lockFile)
 	return
 end if
 
--- 全部そろった：PDF をゴミ箱へ、このスクリプトを .済み へ移して印を置く
+set stage to "後かたづけ（PDF をゴミ箱へ・このスクリプトを .済み へ）"
+-- 全部そろった：PDF をゴミ箱へ、このスクリプトを .済み へ移して印を置く（どちらもシェルの mv。同じ名前がゴミ箱にあれば上書きせず残す）
 set warn to ""
 try
-	set pdfs to paragraphs of (do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u")
-	tell application "Finder"
-		repeat with f in pdfs
-			delete (POSIX file (dl & (contents of f)) as alias)
-		end repeat
-	end tell
+	do shell script "cd " & quoted form of dl & " && for f in" & pats & "; do [ -e \"$f\" ] && mv -n \"$f\" \"$HOME/.Trash/\"; done; true"
+	-- 移せずに残った PDF を数える（ゴミ箱に同じ名前があると mv -n は移さない）
+	set leftPdf to (do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | wc -l | tr -d ' '") as integer
+	if leftPdf > 0 then set warn to warn & return & "・" & leftPdf & " ファイルをゴミ箱へ移せませんでした（ダウンロードに残っています）。zip は送れているので、手で消して大丈夫です。"
 on error errMsg
 	set warn to warn & return & "・ダウンロードフォルダの PDF をゴミ箱へ移せませんでした（" & errMsg & "）。zip は送れているので、PDF は手で消して大丈夫です。"
 end try
@@ -228,19 +280,60 @@ try
 	do shell script "touch " & quoted form of (doneDir & baseName & ".done")
 	my saveProgress(progressFile, 0)
 end try
+my clearLock(lockFile)
 set moved to false
-if isMine then
+try
+	do shell script "test -e " & quoted form of myFile
 	try
-		tell application "Finder" to move (POSIX file myPath as alias) to (POSIX file doneDir as alias) with replacing
+		do shell script "mkdir -p " & quoted form of doneDir & " && mv -f " & quoted form of myFile & " " & quoted form of doneDir
 		set moved to true
 	on error errMsg
 		set warn to warn & return & "・このスクリプトを .済み へ移せませんでした（" & errMsg & "）。送るところまでは終わっています。"
 	end try
-end if
+end try
 set msg to "全 " & n & " ファイルを ポスト/4_楽譜_送る/ に送りました。数時間以内にサイトへの受け入れが進みます。"
 if moved then set msg to msg & return & "このスクリプトは「.済み」へ移しました。"
 tell current application to activate
 display dialog msg & warn buttons {{"OK"}} default button "OK" with title scriptTitle
+
+on error errMsg number errNum
+	if errNum is -128 then return -- 「キャンセル」で止めた
+	try
+		my clearLock(cacheDir & "straura_opener_" & baseName & ".lock")
+	end try
+	tell current application to activate
+	display dialog "「" & stage & "」の段階で止まりました：" & return & errMsg & "（" & errNum & "）" & return & return & "このスクリプトをもう一度実行すると、続きから始められます。直らないときは、この窓の文字をそのまま伝えてください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+end try
+
+-- 止まって終わるとき・終わったときに、前の回の印を消す（印が残るのは、確認の窓で止まっている間だけにする）
+on clearLock(p)
+	try
+		do shell script "/bin/rm -f " & quoted form of p
+	end try
+end clearLock
+
+-- ポストのフォルダを探す。デスクトップ → iCloud Drive の直下の順。無ければ日本語で場所を聞く
+on findPost(homeDir)
+	set cands to {{homeDir & "/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/ポスト/"}}
+	repeat with c in cands
+		try
+			do shell script "test -d " & quoted form of (contents of c)
+			-- iCloud で中身がまだ落ちていないフォルダでも使えるよう、読み込みを頼んでおく（失敗しても先へ進む）
+			try
+				do shell script "if command -v brctl >/dev/null 2>&1; then brctl download " & quoted form of (contents of c) & " >/dev/null 2>&1; fi; true"
+			end try
+			return contents of c
+		end try
+	end repeat
+	tell current application to activate
+	try
+		set f to choose folder with prompt "「ポスト」のフォルダが見つかりません。ポストのフォルダ（中に「1_やること」と「4_楽譜_送る」があるフォルダ）を選んでください。"
+		return POSIX path of f
+	on error
+		display dialog "ポストのフォルダが選ばれなかったので、ここで止めました。ポストの場所を確かめてから、もう一度実行してください。" buttons {{"OK"}} default button "OK" with title scriptTitle
+		return ""
+	end try
+end findPost
 
 -- 1 ページを新しい窓で開き、その窓の id を返す
 on openWindow(theURL)
@@ -335,7 +428,7 @@ def build(works: list, base: str, batch: int) -> str:
             last = title
         data.append(f'set end of theURLs to "https://imslp.org/wiki/Special:ImagefromIndex/{num}"')
         data.append(f'set end of theNames to "{esc(title)}　{esc(label)}"')
-    return TEMPLATE.format(
+    text = TEMPLATE.format(
         works=len(works),
         n=len(items),
         min_w=MIN_W,
@@ -345,6 +438,12 @@ def build(works: list, base: str, batch: int) -> str:
         batch=batch,
         base=esc(base),
     )
+    # 2026-12-14: Mac で動かす前提の確かめ。iCloud 同期のデスクトップで -43 になった path to と alias を使っていないこと
+    code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("--"))
+    for bad in (r"\bpath to\b", r"\bas alias\b", r"\bPOSIX file\b", r'application "Finder"'):
+        if re.search(bad, code):
+            raise SystemExit(f"雛形に使ってはいけない書き方があります: {bad}")
+    return text
 
 
 def main() -> int:
@@ -358,7 +457,8 @@ def main() -> int:
     works = json.load(open(a.src, encoding="utf-8"))
     base = Path(a.out).stem
     text = build(works, base, a.batch)
-    Path(a.out).write_text(text, encoding="utf-8")
+    # 2026-12-14: 必ず UTF-8（BOM なし・改行 LF）で書く。郵便屋はバイトのまま写す（スクリプトエディタで開いて保存し直さない）
+    Path(a.out).write_bytes(text.encode("utf-8"))
     print(sum(len(w["files"]) for w in works), "files")
     return 0
 
