@@ -436,11 +436,12 @@ export const it: Dictionary = {
     },
     lessons: {
       title: "Lezioni",
-      lead: "Lezioni di violino per bambini, studenti e lavoratori, a prescindere da età ed esperienza. I principianti adulti sono i benvenuti.",
+      lead: "Per chi vuole semplicemente godersi la musica e per chi vuole migliorare. Lezioni di violino per bambini, studenti e lavoratori, a prescindere da età ed esperienza. I principianti adulti sono i benvenuti.",
       sections: [
         {
           heading: "Il nostro approccio",
           items: [
+            "La nostra priorità è incoraggiare chi pensa «voglio suonare» o «voglio migliorare»",
             "Partiamo dai tuoi obiettivi per fissare compiti concreti e pianifichiamo le lezioni insieme a te",
             "Puoi imparare dalle basi, compresa la lettura della musica",
             "Oltre alla tecnica, affrontiamo il contesto e la storia dei brani, la teoria musicale e approcci scientifici",
@@ -471,11 +472,11 @@ export const it: Dictionary = {
         },
         {
           heading: "Noleggio di violini frazionari",
-          paragraphs: ["Sono disponibili le misure 1/8, 1/4, 1/2 e 3/4 (con astuccio, archetto e spalliera). Segnalalo al momento dell’iscrizione."],
+          paragraphs: ["Uno strumento è fatto per essere suonato. Sono disponibili le misure 1/8, 1/4, 1/2 e 3/4 (con astuccio, archetto e spalliera). Segnalalo al momento dell’iscrizione."],
         },
         { heading: "Costo delle lezioni", paragraphs: ["6.000 yen a lezione (60 minuti, tasse incluse)."] },
         { heading: "Lezione di prova", paragraphs: ["La lezione di prova costa 1.000 yen (tasse incluse). Iscriviti con il modulo della lezione di prova qui sotto."] },
-        { heading: "Insegnante", paragraphs: ["Le lezioni sono tenute direttamente da un diplomato della Tokyo University of the Arts (il curatore di STRAURA)."] },
+        { heading: "Insegnante", paragraphs: ["Le lezioni sono tenute direttamente da un diplomato della Tokyo University of the Arts (il curatore di STRAURA). Luoghi in cui studiare, strumenti prestati e il sostegno di allievi e ascoltatori gli hanno permesso di continuare a fare musica. Ora vuole offrire nelle sue lezioni ciò che a lui ha fatto tanto piacere ricevere."] },
       ],
       footnote: "I nuovi allievi richiedono una lezione di prova dal modulo d’ordine; gli allievi abituali si registrano e prenotano dal modulo di prenotazione. Per trovare insegnanti che studiano o si sono diplomati in un’università di musica, prova anche «Trova insegnanti» (gratis).",
     },
@@ -526,7 +527,7 @@ export const it: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Un ensemble d’archi con sede nella zona di Tama e Kawasaki. Vogliamo goderci la musica d’insieme con un suono davvero bello, come una comunità in cui continuare a fare musica con gioia.",
+      lead: "Un ensemble d’archi con sede nella zona di Tama e Kawasaki. Appassionati dilettanti suonano insieme al violinista professionista che guida l’ensemble. Vogliamo goderci la musica d’insieme con un suono davvero bello, come una comunità in cui continuare a fare musica con gioia.",
       sections: [
         {
           heading: "Attività",
@@ -540,7 +541,7 @@ export const it: Dictionary = {
         { heading: "Dove proviamo", paragraphs: ["Centri civici di Kawasaki (come Takatsu e Tama Shimin-kan)."] },
         { heading: "Strumenti", paragraphs: ["Violino, viola, violoncello e contrabbasso. Principianti e chi riprende lo strumento sono i benvenuti."] },
         { heading: "Come partecipare", paragraphs: ["Al momento l’ammissione avviene su presentazione di un membro. Quote e dettagli sono sul sito ufficiale."] },
-        { heading: "Organizzazione", paragraphs: ["Organizzato dal curatore di STRAURA."] },
+        { heading: "Organizzazione", paragraphs: ["Organizzato dal curatore di STRAURA, violinista. Nell’ensemble diamo valore al tempo lontano dagli schermi, per incontrarci e suonare insieme. Vogliamo essere un ensemble che risponda al desiderio «se solo esistesse un posto così»."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する

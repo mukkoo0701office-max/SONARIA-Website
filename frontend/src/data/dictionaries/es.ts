@@ -436,11 +436,12 @@ export const es: Dictionary = {
     },
     lessons: {
       title: "Clases",
-      lead: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. Los principiantes adultos son bienvenidos.",
+      lead: "Para quienes quieren disfrutar de la música sin más y para quienes quieren mejorar. Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. Los principiantes adultos son bienvenidos.",
       sections: [
         {
           heading: "Nuestro enfoque",
           items: [
+            "Lo primero para nosotros es animar a quien piensa «quiero tocar» o «quiero mejorar»",
             "Partimos de tus objetivos para fijar tareas concretas y planificamos las clases contigo",
             "Puedes aprender desde lo más básico, incluida la lectura musical",
             "Además de la técnica, abordamos el contexto y la historia de las obras, la teoría musical y perspectivas científicas",
@@ -471,11 +472,11 @@ export const es: Dictionary = {
         },
         {
           heading: "Alquiler de violines fraccionados",
-          paragraphs: ["Disponemos de tamaños 1/8, 1/4, 1/2 y 3/4 (con estuche, arco y almohadilla). Indícalo al solicitarlo."],
+          paragraphs: ["Un instrumento está hecho para tocarse. Disponemos de tamaños 1/8, 1/4, 1/2 y 3/4 (con estuche, arco y almohadilla). Indícalo al solicitarlo."],
         },
         { heading: "Precio de las clases", paragraphs: ["6.000 yenes por clase (60 minutos, impuestos incluidos)."] },
         { heading: "Clase de prueba", paragraphs: ["La clase de prueba cuesta 1.000 yenes (impuestos incluidos). Solicítala con el formulario de clase de prueba de abajo."] },
-        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA)."] },
+        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA). Lugares para aprender, instrumentos prestados y el apoyo de alumnos y oyentes le han permitido seguir con la música. Ahora quiere ofrecer en sus clases lo que tanto le alegró recibir."] },
       ],
       footnote: "Los nuevos alumnos solicitan una clase de prueba en el formulario de pedido; los alumnos habituales se registran y reservan en el formulario de reservas. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
     },
@@ -526,7 +527,7 @@ export const es: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Una agrupación de cuerda con sede en la zona de Tama y Kawasaki. Queremos disfrutar tocando en grupo con un sonido realmente bueno, como una comunidad en la que se pueda seguir haciendo música con alegría.",
+      lead: "Una agrupación de cuerda con sede en la zona de Tama y Kawasaki. Aficionados a la música tocan junto al violinista profesional que dirige el grupo. Queremos disfrutar tocando en grupo con un sonido realmente bueno, como una comunidad en la que se pueda seguir haciendo música con alegría.",
       sections: [
         {
           heading: "Actividades",
@@ -540,7 +541,7 @@ export const es: Dictionary = {
         { heading: "Dónde ensayamos", paragraphs: ["Centros cívicos de Kawasaki (como Takatsu y Tama Shimin-kan)."] },
         { heading: "Instrumentos", paragraphs: ["Violín, viola, violonchelo y contrabajo. Principiantes y quienes retoman el instrumento son bienvenidos."] },
         { heading: "Cómo unirse", paragraphs: ["Actualmente la admisión es por recomendación de un miembro. Consulta el sitio oficial para cuotas y detalles."] },
-        { heading: "Organización", paragraphs: ["Organizado por el curador de STRAURA."] },
+        { heading: "Organización", paragraphs: ["Organizado por el curador de STRAURA, violinista. En el grupo valoramos el tiempo lejos de las pantallas para encontrarnos y tocar juntos. Queremos ser una agrupación que responda al deseo de «ojalá existiera un lugar así»."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する

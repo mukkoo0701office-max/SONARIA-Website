@@ -436,11 +436,12 @@ export const fr: Dictionary = {
     },
     lessons: {
       title: "Cours",
-      lead: "Cours de violon pour enfants, étudiants et actifs, quels que soient l’âge et l’expérience. Les débutants adultes sont les bienvenus.",
+      lead: "Pour celles et ceux qui veulent simplement profiter de la musique, comme pour ceux qui veulent progresser. Cours de violon pour enfants, étudiants et actifs, quels que soient l’âge et l’expérience. Les débutants adultes sont les bienvenus.",
       sections: [
         {
           heading: "Notre approche",
           items: [
+            "Notre priorité est d’encourager celles et ceux qui se disent « j’ai envie de jouer » ou « je veux progresser »",
             "Nous partons de vos objectifs pour fixer des tâches concrètes et construisons les cours avec vous",
             "Vous pouvez apprendre depuis les bases, y compris la lecture de partitions",
             "Au-delà de la technique, nous abordons le contexte et l’histoire des œuvres, la théorie musicale et des approches scientifiques",
@@ -471,11 +472,11 @@ export const fr: Dictionary = {
         },
         {
           heading: "Location de violons fractionnaires",
-          paragraphs: ["Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
+          paragraphs: ["Un instrument est fait pour être joué. Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
         },
         { heading: "Tarif des cours", paragraphs: ["6 000 yens par cours (60 minutes, taxes comprises)."] },
         { heading: "Cours d’essai", paragraphs: ["Le cours d’essai coûte 1 000 yens (taxes comprises). Inscrivez-vous avec le formulaire du cours d’essai ci-dessous."] },
-        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA)."] },
+        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA). Des lieux pour apprendre, des instruments prêtés et le soutien d’élèves et d’auditeurs lui ont permis de continuer la musique. Ce qui lui a fait tant de bien, il souhaite à son tour l’offrir dans ses cours."] },
       ],
       footnote: "Les nouveaux élèves demandent un cours d’essai via le formulaire de commande ; les élèves réguliers s’inscrivent puis réservent via le formulaire de réservation. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
     },
@@ -526,7 +527,7 @@ export const fr: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Un ensemble à cordes basé dans la région de Tama et Kawasaki. Nous voulons prendre plaisir à jouer ensemble avec un très beau son, au sein d’une communauté où l’on peut continuer à faire de la musique avec bonheur.",
+      lead: "Un ensemble à cordes basé dans la région de Tama et Kawasaki. Des amateurs passionnés jouent aux côtés du violoniste professionnel qui dirige l’ensemble. Nous voulons prendre plaisir à jouer ensemble avec un très beau son, au sein d’une communauté où l’on peut continuer à faire de la musique avec bonheur.",
       sections: [
         {
           heading: "Activités",
@@ -540,7 +541,7 @@ export const fr: Dictionary = {
         { heading: "Lieux de répétition", paragraphs: ["Centres communautaires de Kawasaki (comme Takatsu et Tama Shimin-kan)."] },
         { heading: "Instruments", paragraphs: ["Violon, alto, violoncelle et contrebasse. Débutants et musiciens qui reprennent l’instrument sont les bienvenus."] },
         { heading: "Rejoindre l’ensemble", paragraphs: ["L’adhésion se fait actuellement sur recommandation d’un membre. Consultez le site officiel pour les cotisations et les détails."] },
-        { heading: "Organisation", paragraphs: ["Organisé par le responsable éditorial de STRAURA."] },
+        { heading: "Organisation", paragraphs: ["Organisé par le responsable éditorial de STRAURA, violoniste. L’ensemble tient à ces moments loin des écrans, où l’on se retrouve pour jouer ensemble. Nous voulons être un ensemble qui répond au souhait « si seulement un tel lieu existait »."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
