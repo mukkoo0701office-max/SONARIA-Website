@@ -380,7 +380,7 @@ const entryJa: WebEntryCopy = {
     ads: {
       label: "広告",
       title: "楽譜ページに広告を出す",
-      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。Web・AI 顧問をご契約の方のオプションです。",
+      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。ほかのサービスのご契約がなくても、お申し込みいただけます。",
       link: "広告の案内を見る",
     },
   },
@@ -418,7 +418,7 @@ const entryEn: WebEntryCopy = {
     ads: {
       label: "Advertising",
       title: "Ads on the score pages",
-      body: "Instrument shops and workshops can place ads on STRAURA's score pages. An option for Web & AI advisory clients.",
+      body: "Instrument shops and workshops can place ads on STRAURA's score pages. You can apply without any other STRAURA contract. Applications in Japanese only.",
       link: "See advertising",
     },
   },
