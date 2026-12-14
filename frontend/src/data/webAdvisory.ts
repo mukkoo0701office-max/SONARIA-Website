@@ -324,7 +324,7 @@ const adsJa: AdsLpCopy = {
     ],
     priceHeading: "料金",
     price: [
-      "料金は、1か月に表示する回数の上限を決めた、固定の月額です。実際に表示した回数で金額は変わりません。上限は最大の回数で、最低の表示回数を保証するものではありません。",
+      "料金は、1か月に表示する回数の上限を決めた、固定の月額です。実際に表示した回数で金額は変わりません。上限は最大の回数で、最低の表示回数を保証するものではありません。上限は、暦の月（毎月1日から月末まで）ごとに数えます。月の途中から掲載が始まった月も同じで、日割りはしません。",
       "月額と上限の回数は、申込ページに表示します。申込ページには、分野ごとの前の月の表示回数も載せています。",
       "お支払いはクレジットカードです。お申し込みのときに最初の1か月分をお支払いいただきます。この1か月は掲載を始めた日から数え、その後は1か月ごとに自動で更新します。",
       "やめるときは、お支払いの管理画面（Stripe）かお問い合わせから手続きでき、今の1か月の期間の最後の日で止めます。お客様のご都合でやめた場合、その期間の料金は返金しません。",
@@ -367,15 +367,15 @@ const adsEn: AdsLpCopy = {
     ],
     priceHeading: "Price",
     price: [
-      "The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum.",
+      "The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum. The limit is counted per calendar month (the 1st to the end of the month), including a month in which publication starts partway through; it is not prorated.",
       "The monthly fee and the impression limit are shown on the application page.",
-      "Payment is by credit card. You pay for the first month when you apply, and the slot then renews automatically every month.",
+      "Payment is by credit card. You pay for the first month when you apply. This first month is counted from the day publication starts, and the slot then renews automatically every month from that day.",
       "To stop, use the payment management page (Stripe) or the contact page; the ad stops on the last day of the current one-month period. If you stop for your own reasons, the fee for that period is not refunded.",
     ],
     howHeading: "From application to publication",
     how: [
       "Apply and pay: enter your field and ad content on the application page and pay by card.",
-      "Review: STRAURA checks the ad content and the link. If you would like an image, send it by email after we contact you about the review.",
+      "Review: within 3 business days of your payment, STRAURA checks the ad content and the link and emails you the result. If you would like an image, send it by email after we contact you about the review.",
       "Publication: if there is no problem, the ad goes live and we let you know by email. If we cannot publish it, we stop the contract and return the fee you paid.",
     ],
     contact: "Questions about ads",
