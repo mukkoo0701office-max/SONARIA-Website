@@ -64,7 +64,7 @@ const ja: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
-    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。",
+    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。更新の手間はご自身の AI に任せ、空いた時間を楽器やお客様に向けていただくための顧問です。",
     forWhom: "以前に作ったホームページの更新を、そのたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方に向けています。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
     toPricing: "料金と払い方を見る",
   },
@@ -152,7 +152,7 @@ const en: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
-    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you.",
+    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you. It is designed so that your own AI takes care of the website chores, and you can spend the time you get back on instruments and customers.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
     toPricing: "See prices and payment options",
   },
@@ -311,11 +311,11 @@ const adsJa: AdsLpCopy = {
   hero: {
     eyebrow: "STRAURA の広告",
     titleParts: ["楽譜ページに、", "楽器店・", "工房の広告を"],
-    lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ広告を届けられます。",
+    lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ、まっすぐ広告を届けられます。",
   },
   score: {
     heading: "楽譜ページの広告枠",
-    lead: "広告枠は、Web・AI 顧問とは別のサービスです。ほかのサービスのご契約がなくても、広告枠だけでお申し込みいただけます。",
+    lead: "広告枠は、Web・AI 顧問とは別のサービスです。ほかのサービスのご契約がなくても、広告枠だけでお申し込みいただけます。代理店を通さず、STRAURA と直接ご契約いただきます。",
     facts: [
       { title: "出る場所", body: "日本語の楽譜ページの、出典の下にある広告欄です。「広告」と表示し、ダウンロードのボタンの隣には置きません。" },
       { title: "分野ごと", body: "楽器の分野ごとに出します。1社が出せるのは、その分野の表示の3分の1までで、1つの分野に出せるのは3社までです。" },
@@ -354,11 +354,11 @@ const adsEn: AdsLpCopy = {
   hero: {
     eyebrow: "Advertising on STRAURA",
     titleParts: ["Ads for instrument shops", "and workshops", "on the score pages"],
-    lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
+    lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad goes straight to the people who open scores in your instrument field.",
   },
   score: {
     heading: "Ad slots on the score pages",
-    lead: "Ad slots are a separate service from the Web & AI advisory. You can apply for an ad slot on its own, without any other STRAURA contract.",
+    lead: "Ad slots are a separate service from the Web & AI advisory. You can apply for an ad slot on its own, without any other STRAURA contract. You contract directly with STRAURA, with no agency in between.",
     facts: [
       { title: "Where ads appear", body: "In the ad position below the source information on the Japanese score pages. Ads are labeled \"Ad\" and are never placed next to the download buttons." },
       { title: "By field", body: "Ads are shown by instrument field. One company can take up to one third of the impressions in a field, and up to three companies can advertise in one field." },
@@ -368,7 +368,7 @@ const adsEn: AdsLpCopy = {
     priceHeading: "Price",
     price: [
       "The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum. The limit is counted per calendar month (the 1st to the end of the month), including a month in which publication starts partway through; it is not prorated.",
-      "The monthly fee and the impression limit are shown on the application page.",
+      "The monthly fee and the impression limit are shown on the application page. The application page also shows last month's impressions for each field.",
       "Payment is by credit card. You pay for the first month when you apply. This first month is counted from the day publication starts, and the slot then renews automatically every month from that day.",
       "To stop, use the payment management page (Stripe) or the contact page; the ad stops on the last day of the current one-month period. If you stop for your own reasons, the fee for that period is not refunded.",
     ],
