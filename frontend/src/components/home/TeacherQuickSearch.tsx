@@ -7,11 +7,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import TeacherRegisterCta from "@/components/teachers/TeacherRegisterCta";
 import { getDictionary } from "@/data/dictionaries";
-import { prefectures } from "@/data/prefectures";
+import AreaPicker, { type AreaValue } from "@/components/places/AreaPicker";
 import { pagePaths } from "@/data/site";
 import { instrumentCategories, type InstrumentCategory, type LessonFormat } from "@/data/teachers";
 import TeacherHowItWorks from "@/components/teachers/TeacherHowItWorks";
-import { tr, localizedPath, type Locale } from "@/lib/i18n";
+import { localizedPath, type Locale } from "@/lib/i18n";
 import { buildTeacherQuery } from "@/lib/teacherQuery";
 import { useTeachers } from "@/lib/teachers/useTeachers";
 
@@ -28,7 +28,8 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
   const noneYet = status === "ready" || status === "offline" ? teachers.length === 0 : false;
 
   const [category, setCategory] = useState<"all" | InstrumentCategory>("all");
-  const [pref, setPref] = useState("all");
+  // 地域は講師検索・講師登録と同じ部品（都道府県 → 市区町村の予測入力。claude-hub #232 段階2）
+  const [area, setArea] = useState<AreaValue>({ pref: "", muni: null });
   const [format, setFormat] = useState<"any" | "in_person" | "online">("any");
   const [visiting, setVisiting] = useState(false);
 
@@ -37,7 +38,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
     const formats: LessonFormat[] = [];
     if (format !== "any") formats.push(format);
     if (visiting) formats.push("visiting");
-    const query = buildTeacherQuery({ category, pref, formats });
+    const query = buildTeacherQuery({ category, pref: area.pref || "all", muni: area.muni ?? "all", formats });
     router.push(`${localizedPath(locale, pagePaths.teachers)}${query}`);
   }
 
@@ -74,7 +75,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
         </div>
       ) : (
         <>
-        <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto] lg:items-end">
+        <form onSubmit={handleSubmit} className="mt-6 grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_2fr_1fr] lg:items-start">
           <div className="grid gap-[7px]">
             <label htmlFor="quick-category" className="text-[13px] font-semibold">
               {t.instrument}
@@ -94,18 +95,8 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
             </select>
           </div>
 
-          <div className="grid gap-[7px]">
-            <label htmlFor="quick-pref" className="text-[13px] font-semibold">
-              {t.region}
-            </label>
-            <select id="quick-pref" value={pref} onChange={(e) => setPref(e.target.value)} className={fieldClass}>
-              <option value="all">{dict.teachers.prefectureAll}</option>
-              {prefectures.map((p) => (
-                <option key={p.code} value={p.code}>
-                  {tr(p, locale)}
-                </option>
-              ))}
-            </select>
+          <div className="sm:col-span-2 lg:col-span-1">
+            <AreaPicker locale={locale} idPrefix="quick-area" value={area} onChange={setArea} allLabel={dict.teachers.prefectureAll} fieldClassName={fieldClass} />
           </div>
 
           <div className="grid gap-[7px]">
@@ -136,7 +127,7 @@ export default function TeacherQuickSearch({ locale }: { locale: Locale }) {
 
           <button
             type="submit"
-            className="tactile min-h-[50px] rounded-button border border-navy bg-navy px-6 text-[14px] font-semibold text-white sm:col-span-2 lg:col-span-1"
+            className="tactile min-h-[50px] rounded-button border border-navy bg-navy px-6 text-[14px] font-semibold text-white sm:col-span-2 lg:col-span-1 lg:col-start-3"
           >
             {t.submit}
           </button>

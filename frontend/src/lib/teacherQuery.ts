@@ -22,7 +22,8 @@ export type TeacherFilters = {
   q: string;
   category: "all" | InstrumentCategory;
   inst: "all" | Instrument; // 個別の楽器（入力補完で選ぶ）
-  pref: string; // "all" または都道府県コード
+  pref: string; // "all" または都道府県コード（地域で講師を隠さず、近い順に並べる。claude-hub #232 段階2）
+  muni: string; // "all" または市区町村コード（5 桁。先頭 2 桁は pref と同じ）
   formats: LessonFormat[]; // 選んだ形態すべてに対応する講師を表示
   gender: GenderFilter;
   audiences: Audience[]; // 選んだ対象すべてに対応する講師を表示
@@ -35,6 +36,7 @@ export const initialTeacherFilters: TeacherFilters = {
   category: "all",
   inst: "all",
   pref: "all",
+  muni: "all",
   formats: [],
   gender: "any",
   audiences: [],
@@ -64,6 +66,10 @@ export function teacherFiltersFromSearch(search: string): TeacherFilters {
     category: pickOne<"all" | InstrumentCategory>(params.get("category"), ["all", ...instrumentCategories], "all"),
     inst: pickOne<"all" | Instrument>(params.get("inst"), ["all", ...instrumentValues], "all"),
     pref: pref && prefectures.some((p) => p.code === pref) ? pref : "all",
+    muni: (() => {
+      const m = params.get("muni");
+      return m && /^\d{5}$/.test(m) && pref && m.startsWith(pref) ? m : "all";
+    })(),
     formats: pickMany(params.get("formats"), lessonFormats),
     gender: pickOne(params.get("gender"), genderValues, "any"),
     audiences: pickMany(params.get("audiences"), audiences),
@@ -80,6 +86,7 @@ export function buildTeacherQuery(partial: Partial<TeacherFilters>): string {
   if (filters.category !== "all") params.set("category", filters.category);
   if (filters.inst !== "all") params.set("inst", filters.inst);
   if (filters.pref !== "all") params.set("pref", filters.pref);
+  if (filters.pref !== "all" && filters.muni !== "all" && filters.muni.startsWith(filters.pref)) params.set("muni", filters.muni);
   if (filters.formats.length) params.set("formats", filters.formats.join(","));
   if (filters.gender !== "any") params.set("gender", filters.gender);
   if (filters.audiences.length) params.set("audiences", filters.audiences.join(","));
