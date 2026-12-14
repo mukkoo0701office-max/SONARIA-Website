@@ -170,7 +170,7 @@ export const es: Dictionary = {
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",
-    lead: "Encuentra profesores que estudian o se han graduado en universidades de música, por instrumento y zona.",
+    lead: "Encuentra profesores que estudian o se han graduado en universidades de música, por instrumento y zona, y contacta con ellos directamente.",
     instrument: "Instrumento",
     region: "Prefectura",
     format: "Modalidad",
@@ -182,7 +182,7 @@ export const es: Dictionary = {
     detailLink: "Más opciones de búsqueda",
     freeNote: "Aparecer en el directorio y buscar profesores es gratis. No se muestran los precios de las clases.",
     noneYetHeading: "El directorio de profesores llegará pronto",
-    noneYetBody: "Incluimos poco a poco a estudiantes y graduados de universidades de música, tras revisar sus datos de registro. Cuando empiecen las inclusiones, podrás buscar por instrumento, zona y modalidad de clase.",
+    noneYetBody: "Incluimos a estudiantes y graduados de universidades de música tras revisar sus datos de registro. Los perfiles se publicarán cuando se haya registrado un número suficiente de profesores; entonces podrás buscar por instrumento, zona y modalidad de clase.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Gratis para todos" },
@@ -292,7 +292,7 @@ export const es: Dictionary = {
   teachers: {
     pageTitle: "Buscar profesores",
     headline: "Buscar profesores",
-    lead: "Encuentra profesores que estudian o se han graduado en universidades de música, por instrumento, zona y modalidad.",
+    lead: "Encuentra profesores que estudian o se han graduado en universidades de música, por instrumento, zona y modalidad, y contacta con ellos directamente.",
     keyword: "Palabra clave",
     keywordPlaceholder: "p. ej. violín, Shinjuku, Yamada",
     showResults: (n) => `Mostrar ${n} profesores`,
@@ -330,7 +330,7 @@ export const es: Dictionary = {
     viewProfile: "Ver perfil",
     empty: "Ningún profesor coincide con estos filtros",
     emptyHint: "Prueba con menos filtros o añade «En línea» como modalidad de clase.",
-    noneYet: "Todavía no hay profesores en el directorio. Aceptamos solicitudes de profesores y los incluimos tras revisar sus datos de registro.",
+    noneYet: "Todavía no hay profesores en el directorio. Aceptamos solicitudes y publicaremos todos los perfiles a la vez cuando se haya registrado un número suficiente de profesores.",
     lessonFallback: { text: "¿Quieres empezar ya? STRAURA también ofrece clases de violín.", link: "Ver las clases de STRAURA" },
     howItWorks: {
       heading: "Cómo funciona",
@@ -880,11 +880,11 @@ export const es: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "¿Quieres aparecer como profesor?",
-      body: "Los estudiantes y graduados de universidades de música pueden solicitar aparecer en el directorio de forma gratuita. Incluimos a los profesores tras revisar sus datos de registro.",
+      body: "Los estudiantes y graduados de universidades de música pueden solicitar aparecer en el directorio de forma gratuita. Incluimos a los profesores tras revisar sus datos de registro. Una vez publicado, los alumnos podrán contactarte directamente.",
       button: "Registrarse como profesor (gratis)",
     },
     pageTitle: "Registro de profesores",
-    pageLead: "Solicita aparecer en el directorio de profesores de STRAURA. El registro, la inclusión y las consultas son totalmente gratuitos.",
+    pageLead: "Solicita aparecer en la búsqueda de profesores de STRAURA. Desde el registro hasta la publicación, no tiene ningún coste.",
     stepsHeading: "Cómo funciona",
     steps: [
       "Envía tu solicitud con este formulario",
@@ -902,10 +902,11 @@ export const es: Dictionary = {
     // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
     meritsHeading: "Aparecer en STRAURA",
     merits: [
-      "Registro, publicación y consultas totalmente gratuitos (sin comisión)",
-      "Dirigimos a los alumnos a tu propio sitio web y redes sociales",
+      "Registro, publicación, consultas y presentaciones totalmente gratuitos, sin comisión",
+      "Contacto directo con los alumnos, con enlaces a tu propio sitio web y redes sociales",
+      "Tú decides el precio de tus clases (STRAURA no lo muestra)",
       "No necesitas afiliarte a STRAURA",
-      "Ideal para profesores que dan clases por su cuenta",
+      "Ideal para profesores que dan clases por su cuenta o quieren ampliar su propia actividad",
     ],
     message: {
       label: "Mensaje del fundador",

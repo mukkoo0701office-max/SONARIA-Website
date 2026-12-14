@@ -170,7 +170,7 @@ export const en: Dictionary = {
   },
   homeTeacherSearch: {
     heading: "Find teachers",
-    lead: "Find teachers who are current students or graduates of music universities, by instrument and area.",
+    lead: "Find teachers who are current students or graduates of music universities by instrument and area, and connect with them directly.",
     instrument: "Instrument",
     region: "Prefecture",
     format: "Lesson format",
@@ -182,7 +182,7 @@ export const en: Dictionary = {
     detailLink: "More search options",
     freeNote: "Listing and searching for teachers are free. Lesson fees are not listed.",
     noneYetHeading: "Teacher listings are coming soon",
-    noneYetBody: "We list current students and graduates of music universities one by one after reviewing their registration. Once listings begin, you can search by instrument, area and lesson format.",
+    noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers have registered; you will then be able to search by instrument, area and lesson format.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Free for everyone" },
@@ -292,7 +292,7 @@ export const en: Dictionary = {
   teachers: {
     pageTitle: "Find teachers",
     headline: "Find teachers",
-    lead: "Find teachers who are current students or graduates of music universities by instrument, area and lesson format.",
+    lead: "Find teachers who are current students or graduates of music universities by instrument, area and lesson format, and connect with them directly.",
     keyword: "Keyword",
     keywordPlaceholder: "e.g. violin, Shinjuku, Yamada",
     showResults: (n) => `Show ${n} teachers`,
@@ -330,7 +330,7 @@ export const en: Dictionary = {
     viewProfile: "View profile",
     empty: "No teachers match these filters",
     emptyHint: "Try fewer filters, or add “Online” as a lesson format.",
-    noneYet: "No teachers are listed yet. We are accepting teacher applications and list teachers after reviewing their registration.",
+    noneYet: "No teachers are listed yet. We are accepting teacher applications and will start listing all registered teachers at once when enough have joined.",
     lessonFallback: { text: "Want to start right away? STRAURA also offers violin lessons.", link: "See STRAURA lessons" },
     howItWorks: {
       heading: "How it works",
@@ -883,11 +883,11 @@ export const en: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Would you like to be listed as a teacher?",
-      body: "Current students and graduates of music universities can apply to be listed for free. We list teachers after reviewing their registration.",
+      body: "Current students and graduates of music universities can apply to be listed for free. We list teachers after reviewing their registration. Once listed, you can use STRAURA as a way for students to reach you directly.",
       button: "Register as a teacher (free)",
     },
     pageTitle: "Teacher registration",
-    pageLead: "Apply to be listed in the STRAURA teacher directory. Registration, listing and enquiries are all free.",
+    pageLead: "Apply to be listed in the STRAURA teacher search. There is no charge from registration through listing.",
     stepsHeading: "How it works",
     steps: [
       "Apply using this form",
@@ -905,10 +905,11 @@ export const en: Dictionary = {
     // 講師登録ページの代表メッセージ（docs/decisions/0012。管理人を前に出す例外）
     meritsHeading: "Listing on STRAURA",
     merits: [
-      "Registration, listing and enquiries are completely free (no commission)",
-      "We point students to your own website and social media",
+      "Registration, listing, enquiries and referrals are completely free, with no commission",
+      "Connect with students directly, with links to your own website and social media",
+      "You set your own lesson fees (STRAURA does not show them)",
       "No membership of STRAURA required",
-      "Ideal for teachers who give lessons independently",
+      "Ideal for teachers who give lessons independently or want to grow their own activities",
     ],
     message: {
       label: "A message from our founder",
