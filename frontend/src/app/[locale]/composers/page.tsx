@@ -9,15 +9,29 @@ import { composerLocales, publishedComposers, worksByComposer } from "@/data/sco
 import { libraryPaths } from "@/data/scores/paths";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { composersMeta } from "@/data/seo/composersMeta";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = getDictionary(locale).library.composer;
+  // 検索結果に出る title・description は画面の見出しとは別に持つ（data/seo/composersMeta.ts）。収録作品の多い3人の名前を入れる
+  const m = composersMeta[locale];
+  const top = [...publishedComposers]
+    .sort((a, b) => worksByComposer(b.id).length - worksByComposer(a.id).length || a.name.en.localeCompare(b.name.en))
+    .slice(0, 3)
+    .map((c) => tr(c.short ?? c.name, locale));
+  const img = pageBanners.composers;
   // 収録作品が無いあいだは中身の無いページなので検索エンジンに載せない
-  return pageMetadata({ locale, path: libraryPaths.composers, title: t.indexTitle, description: t.indexLead, noindex: publishedComposers.length === 0 });
+  return pageMetadata({
+    locale,
+    path: libraryPaths.composers,
+    title: m.title,
+    description: m.description(publishedComposers.length, top),
+    image: { url: img.src, width: img.width, height: img.height, alt: m.title },
+    noindex: publishedComposers.length === 0,
+  });
 }
 
 // 作曲家の一覧（収録作品がある作曲家だけ）

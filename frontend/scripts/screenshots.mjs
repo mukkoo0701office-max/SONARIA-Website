@@ -643,7 +643,34 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  await section("music-services", async () => {
+    // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
+    await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });
+    // 写真を全部読み込ませてから数える（要素があるだけでは、読み込まれて写っているか分からない）
+    const imgs = page.locator("main li img");
+    for (let k = 0; k < (await imgs.count()); k++) await imgs.nth(k).scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll("main li img")].every((im) => im.complete && im.naturalWidth > 0), null, { timeout: 10000 }).catch(() => {});
+    const loaded = await imgs.evaluateAll((els) => els.filter((im) => im.complete && im.naturalWidth > 0).length);
+    check(`${vpName}: music services cards have loaded photos`, loaded === 4, String(loaded));
+    const navText = await page.locator("nav[aria-label] ul").first().innerText();
+    check(`${vpName}: nav label has no "Open"`, !/Open/.test(navText), navText.replace(/\s+/g, " "));
+    const msOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: music services has no horizontal overflow`, msOverflow <= 0, String(msOverflow));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await shot(page, `${vpName}-ja-music-services`);
+  });
   await section("library", async () => {
+  // 独語の作品ページの表（2026-12-14 claude-hub #8）: 見出しが値に重ならない・調が独語の書き方（F-Dur）
+  {
+    await page.goto(`${base}/de/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
+    const facts = page.locator("dl").filter({ has: page.locator("dt", { hasText: "Tonart" }) }).first();
+    const overflow = await facts.locator("dt").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+    check(`${vpName}: de work facts headings do not overflow`, overflow.length === 0, overflow.join(" / "));
+    const keyText = (await facts.locator("div", { has: page.locator("dt", { hasText: "Tonart" }) }).locator("dd").innerText()).trim();
+    check(`${vpName}: de work key in German`, keyText === "F-Dur", keyText);
+    await facts.scrollIntoViewIfNeeded();
+    await shot(page, `${vpName}-de-work-facts`, false);
+  }
   // 楽譜ライブラリ（カタログの作品ページ・作曲家ページ）
   for (const [path, name] of [["ja/scores/beethoven-violin-sonata-5", "ja-work"], ["ja/scores/tchaikovsky-serenade-for-strings", "ja-work-strings"], ["ja/composers/beethoven", "ja-composer"], ["ja/composers", "ja-composers"], ["ja/scores/category/string-quartet", "ja-category"], ["ja/scores/haydn-string-quartets-op20", "ja-work-haydn-op20"]]) {
     const res = await page.goto(`${base}/${path}/`, { waitUntil: "networkidle" });
@@ -1178,6 +1205,25 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       }
       await context.close();
     }
+  });
+}
+
+// 作品ページの題名で作品番号が二重にならないか（2026-12-14。訳題の小文字の「op. 46 n° 2」と「Op.46-2」）
+{
+  await section("work-title-catalog", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    for (const locale of ["de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${locale}/scores/dvorak-slavonic-dance-op46-2/`, { waitUntil: "networkidle" });
+      const h1 = (await page.locator("h1").first().innerText()).replace(/\s+/g, " ");
+      const title = await page.title();
+      const n = (s) => (s.match(/46/g) ?? []).length;
+      check(`${locale} slavonic dance h1 shows the opus once`, n(h1) === 1, h1);
+      check(`${locale} slavonic dance <title> shows the opus once`, n(title) === 1, title);
+      if (locale === "fr") await page.screenshot({ path: `${outDir}/w390-title-catalog-fr-dvorak.png` });
+    }
+    await context.close();
   });
 }
 

@@ -12,7 +12,7 @@
       "id": "dictionary",
       "locale": "de",
       "source": "dictionary",
-      "sourceHash": "171f33379dd91939",
+      "sourceHash": "29fe28deea98da43",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -1441,7 +1441,7 @@
       "id": "dictionary",
       "locale": "fr",
       "source": "dictionary",
-      "sourceHash": "171f33379dd91939",
+      "sourceHash": "29fe28deea98da43",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -2870,7 +2870,7 @@
       "id": "dictionary",
       "locale": "es",
       "source": "dictionary",
-      "sourceHash": "171f33379dd91939",
+      "sourceHash": "29fe28deea98da43",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -4299,7 +4299,7 @@
       "id": "dictionary",
       "locale": "it",
       "source": "dictionary",
-      "sourceHash": "171f33379dd91939",
+      "sourceHash": "29fe28deea98da43",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -10370,6 +10370,286 @@
       "locale": "it",
       "source": "workText:arensky-variations-op35a",
       "sourceHash": "63f979df25a0ce61",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-introduction-and-allegro",
+      "locale": "de",
+      "source": "workText:elgar-introduction-and-allegro",
+      "sourceHash": "f8627b5aaeb2bb3b",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-introduction-and-allegro",
+      "locale": "fr",
+      "source": "workText:elgar-introduction-and-allegro",
+      "sourceHash": "f8627b5aaeb2bb3b",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-introduction-and-allegro",
+      "locale": "es",
+      "source": "workText:elgar-introduction-and-allegro",
+      "sourceHash": "f8627b5aaeb2bb3b",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-introduction-and-allegro",
+      "locale": "it",
+      "source": "workText:elgar-introduction-and-allegro",
+      "sourceHash": "f8627b5aaeb2bb3b",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-concerti-grossi-op6",
+      "locale": "de",
+      "source": "workText:handel-concerti-grossi-op6",
+      "sourceHash": "712be44c7f80ae2b",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-concerti-grossi-op6",
+      "locale": "fr",
+      "source": "workText:handel-concerti-grossi-op6",
+      "sourceHash": "712be44c7f80ae2b",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-concerti-grossi-op6",
+      "locale": "es",
+      "source": "workText:handel-concerti-grossi-op6",
+      "sourceHash": "712be44c7f80ae2b",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-concerti-grossi-op6",
+      "locale": "it",
+      "source": "workText:handel-concerti-grossi-op6",
+      "sourceHash": "712be44c7f80ae2b",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-1",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-1",
+      "sourceHash": "a45b5e5885f1206c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-1",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-1",
+      "sourceHash": "a45b5e5885f1206c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-1",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-1",
+      "sourceHash": "a45b5e5885f1206c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-1",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-1",
+      "sourceHash": "a45b5e5885f1206c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-2",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-2",
+      "sourceHash": "2c9a38be767e64b6",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-2",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-2",
+      "sourceHash": "2c9a38be767e64b6",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-2",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-2",
+      "sourceHash": "2c9a38be767e64b6",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-2",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-2",
+      "sourceHash": "2c9a38be767e64b6",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-3",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-3",
+      "sourceHash": "17836eb2373e83b4",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-3",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-3",
+      "sourceHash": "17836eb2373e83b4",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-3",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-3",
+      "sourceHash": "17836eb2373e83b4",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-3",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-3",
+      "sourceHash": "17836eb2373e83b4",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-4",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-4",
+      "sourceHash": "97565429cba1fb6f",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-4",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-4",
+      "sourceHash": "97565429cba1fb6f",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-4",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-4",
+      "sourceHash": "97565429cba1fb6f",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-4",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-4",
+      "sourceHash": "97565429cba1fb6f",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-5",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-5",
+      "sourceHash": "e86f02c1824a5e1c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-5",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-5",
+      "sourceHash": "e86f02c1824a5e1c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-5",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-5",
+      "sourceHash": "e86f02c1824a5e1c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-5",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-5",
+      "sourceHash": "e86f02c1824a5e1c",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-6",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-6",
+      "sourceHash": "ed21322a55cabbbc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-6",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-6",
+      "sourceHash": "ed21322a55cabbbc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-6",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-6",
+      "sourceHash": "ed21322a55cabbbc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-6",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-6",
+      "sourceHash": "ed21322a55cabbbc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-7",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-7",
+      "sourceHash": "29663c2f3364a4cc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-7",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-7",
+      "sourceHash": "29663c2f3364a4cc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-7",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-7",
+      "sourceHash": "29663c2f3364a4cc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-7",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-7",
+      "sourceHash": "29663c2f3364a4cc",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-10",
+      "locale": "de",
+      "source": "workText:mendelssohn-string-symphony-10",
+      "sourceHash": "d92418c49a8aecbd",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-10",
+      "locale": "fr",
+      "source": "workText:mendelssohn-string-symphony-10",
+      "sourceHash": "d92418c49a8aecbd",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-10",
+      "locale": "es",
+      "source": "workText:mendelssohn-string-symphony-10",
+      "sourceHash": "d92418c49a8aecbd",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-string-symphony-10",
+      "locale": "it",
+      "source": "workText:mendelssohn-string-symphony-10",
+      "sourceHash": "d92418c49a8aecbd",
       "status": "published"
     }
   ]
