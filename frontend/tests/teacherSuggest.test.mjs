@@ -16,9 +16,9 @@ const teachers = [
 const kinds = (q, f = initialTeacherFilters) => teacherSuggest(q, teachers, f, labels).map((o) => `${o.kind}:${o.value}:${o.count}`);
 
 test("都道府県は「都・府・県」なしでも当たり、オンライン専用の講師も数える", () => {
-  assert.ok(kinds("東京").includes("pref:13:2"));
-  assert.ok(kinds("おおさか").length === 0 || kinds("大阪").includes("pref:27:2"));
-  assert.ok(kinds("Tokyo").includes("pref:13:2"));
+  assert.ok(kinds("東京").includes("pref:13:3"));
+  assert.ok(kinds("おおさか").length === 0 || kinds("大阪").includes("pref:27:3"));
+  assert.ok(kinds("Tokyo").includes("pref:13:3"));
 });
 
 test("楽器・形態・対象・性別の候補（別名でも当たる）", () => {
@@ -34,7 +34,8 @@ test("選んだ種類はもう出さない（形態・対象は別の値なら�
   const f = { ...initialTeacherFilters, pref: "13", formats: ["online"] };
   assert.equal(kinds("東京", f).filter((k) => k.startsWith("pref:")).length, 0);
   assert.equal(kinds("オンライン", f).filter((k) => k.startsWith("format:online")).length, 0);
-  assert.ok(matchesTeacherOption(teachers[2], "pref", "13"), "オンライン専用は地域を問わない");
+  assert.ok(matchesTeacherOption(teachers[2], "pref", "13"), "地域では隠さない");
+  assert.ok(matchesTeacherOption(teachers[1], "pref", "13"), "地域では隠さない（ほかの都道府県の先生も数える）");
 });
 
 test("楽器（個別）は URL に残り、不正な値は無視する", () => {

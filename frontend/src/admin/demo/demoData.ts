@@ -405,7 +405,7 @@ export function createDemoData(today: Date = new Date()) {
     { product: "web" as const, view: 640, form: 48, submit: 9 },
     { product: "advisory" as const, view: 210, form: 18, submit: 4 },
     { product: "support" as const, view: 0, form: 12, submit: 3 },
-    { product: "ads" as const, view: 95, form: 0, submit: 0 },
+    { product: "ads" as const, view: 95, form: 7, submit: 2 },
   ];
 
   // ── カレンダー ──
