@@ -273,6 +273,9 @@ await check("更新サポート: 申込フォームの入口（Edge Function）�
 const ADMIN = psql("select user_id from public.admins limit 1");
 const psqlAll = (q) => execFileSync("psql", [DB_URL, "-v", "ON_ERROR_STOP=1", "-tAc", q], { encoding: "utf8", stdio: "pipe" }).trim().split("\n").map((x) => x.trim()).filter(Boolean);
 // 管理人として呼ぶ（auth.uid() が読む値を同じ接続の中で設定する）。最後の結果の行を返す
+// 広告枠の合格（Edge Function advisory-admin の ad_approve が呼ぶ関数）。戻りに Stripe へ行う操作（次の請求日を動かす）が入る
+const approveAd = (id) => JSON.parse(psql(`select private.ad_approve('${id}', '${ADMIN}')::text`));
+const placementOf = (id) => JSON.parse(psql(`select to_jsonb(p)::text from public.ad_placements p where p.id = '${id}'`));
 const asAdmin = (q) => psqlAll(`select set_config('request.jwt.claim.sub', '${ADMIN}', false); ${q}`).at(-1);
 let adIp = 0;
 const adApply = (o = {}) => {
@@ -380,7 +383,15 @@ await check("広告枠だけ: 支払い（Webhook）で契約は有効。枠は�
 });
 
 await check("広告枠だけ: 管理人の承認で下書きが表示用に写り、楽譜ページに出る（分野の表示の3分の1）。2回目の承認は断る", async () => {
-  const pl = JSON.parse(asAdmin(`select to_jsonb(public.admin_ad_approve('${sa1.placement_id}'))::text`));
+  // 確認待ちは、管理人のホームの「やること」に出る（承認すると消える）
+  const refNo = psql(`select c.contract_no from public.advisory_contracts c join public.ad_placements a on a.contract_id = c.id where a.id = '${sa1.placement_id}'`);
+  const todo = () => JSON.parse(asAdmin("select public.admin_next_actions()::text")).filter((x) => x.code === "ad_review_waiting" && x.ref === refNo);
+  assert.equal(todo().length, 1);
+  assert.equal(todo()[0].path, "/admin/advisory/");
+  const t0 = Math.floor(Date.now() / 1000);
+  const ap = approveAd(sa1.placement_id);
+  assert.equal(todo().length, 0);
+  const pl = placementOf(sa1.placement_id);
   assert.equal(pl.status, "active");
   assert.equal(pl.review_status, "approved");
   assert.equal(pl.title, "架空の店の広告");
@@ -388,7 +399,15 @@ await check("広告枠だけ: 管理人の承認で下書きが表示用に写�
   const t = await serveTitles("violin-piano", 3);
   assert.equal(t.filter((x) => x === "架空の店の広告").length, 1);
   assert.equal(t.filter((x) => x === null).length, 2);
-  assert.throws(() => asAdmin(`select public.admin_ad_approve('${sa1.placement_id}')`), /invalid_state/);
+  // 期間は掲載を始めた日から数える: 次の請求日を「承認の日の1か月後」へ動かす操作が待ち行列に入り、返る（日割りはしない）
+  assert.equal(ap.actions.length, 1);
+  assert.equal(ap.actions[0].type, "set_trial_end");
+  assert.match(ap.actions[0].subscription, /^sub_/);
+  const month = 28 * 86400;
+  assert.ok(ap.actions[0].at >= t0 + month && ap.actions[0].at <= t0 + 32 * 86400, "承認の日の1か月後");
+  assert.equal(psql(`select op || ':' || status from public.advisory_stripe_ops where placement_id = '${sa1.placement_id}'`), "set_trial_end:pending");
+  assert.throws(() => psql(`select private.ad_approve('${sa1.placement_id}', '${ADMIN}')`), /invalid_state/);
+  assert.throws(() => psql(`select private.ad_approve('${sa1.placement_id}', '00000000-0000-0000-0000-000000000009')`), /not_admin/);
 });
 
 await check("広告枠だけ: 支払いの失敗中は表示から外れ、支払われたら戻る", async () => {
@@ -464,7 +483,7 @@ await check("広告枠だけ: 不合格 → 枠は止まり表示しない・Str
     where placement_id = '${c.placement_id}' and action = 'ad_rejected'`), "manual_stripe:in_ci_sa2:sub_ci_sa2");
   assert.equal(psql("select op || ':' || status from public.advisory_stripe_ops where subscription = 'sub_ci_sa2'"), "cancel_now:pending");
   assert.deepEqual(await serveTitles("cello", 3), [null, null, null]);
-  assert.throws(() => asAdmin(`select public.admin_ad_approve('${c.placement_id}')`), /invalid_state/);
+  assert.throws(() => psql(`select private.ad_approve('${c.placement_id}', '${ADMIN}')`), /invalid_state/);
   // Stripe の解約の通知で契約も解約（理由: 管理人）
   await webhook("customer.subscription.deleted", { id: "sub_ci_sa2", customer: "cus_ci_sa2", status: "canceled", cancellation_details: { reason: "cancellation_requested" },
     metadata: { kind: "advisory", contract_id: c.contract_id }, items: { data: [] } });
@@ -507,8 +526,17 @@ await check("広告枠だけ: 支払い前の申込が1時間を過ぎると満�
   assert.equal(adApply({ category: "piano-chamber", email: "ci-sa-h4@example.com" }).result, "accepted");
   // 承認の確かめ直しも同じ数え方: 3社がふさいでいても、承認する枠そのものは数えない
   assert.equal(psql("select private.ad_category_used('piano-chamber')"), "3");
-  const pl = JSON.parse(asAdmin(`select to_jsonb(public.admin_ad_approve('${paid.placement_id}'))::text`));
-  assert.equal(pl.status, "active");
+  approveAd(paid.placement_id);
+  assert.equal(placementOf(paid.placement_id).status, "active");
+});
+
+await check("広告枠だけ: 申込ページの提示に、分野ごとの前の月の表示回数が入る（数えた記録が無い分野は入らない）", async () => {
+  psql(`insert into public.ad_monthly (month, category, served) values ((date_trunc('month', now() at time zone 'Asia/Tokyo') - interval '1 month')::date, 'cello', 4321)
+        on conflict (month, category) do update set served = 4321`);
+  const j = await (await rpc("ad_offer")).json();
+  assert.match(j.lastMonth, /^\d{4}-\d{2}$/);
+  assert.equal(j.lastMonthServed.cello, 4321);
+  assert.equal(j.lastMonthServed["no-such-category"], undefined);
 });
 
 await check("広告枠だけ: 楽譜ライブラリの分野の一覧に無い分野は断る", async () => {

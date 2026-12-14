@@ -84,6 +84,9 @@ export async function runActions(sql: Sql, actions: AdvisoryAction[]): Promise<b
     if (a.type === "set_cancel_at") {
       // 月払いの最低期間より前の解約は、最低期間の終わりに合わせる（それまでは請求が続く）
       r = await stripe(`subscriptions/${a.subscription}`, new URLSearchParams({ cancel_at: String(a.at), proration_behavior: "none" }), `min-term-${a.subscription}-${a.at}`).catch(() => null);
+    } else if (a.type === "set_trial_end") {
+      // 広告枠の承認: 次の請求日を「掲載を始めた日の1か月後」へ動かす。日割りの請求・返金はしない（すでに払った1か月分を、掲載を始めた日から数える）
+      r = await stripe(`subscriptions/${a.subscription}`, new URLSearchParams({ trial_end: String(a.at), proration_behavior: "none" }), `ad-trial-end-${a.subscription}-${a.at}`).catch(() => null);
     } else {
       r = await stripe(`subscriptions/${a.subscription}`, undefined, undefined, "DELETE").catch(() => null);
       // すでに解約済み（Stripe が「見つからない・解約済み」と返す）は済んだものとして扱う

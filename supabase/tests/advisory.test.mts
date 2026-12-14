@@ -138,6 +138,9 @@ test("データベースが返す操作: 形の正しいものだけを通す", 
   const a = parseActions([{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" },
     { id: id2, type: "cancel_now", subscription: "x" }, { type: "cancel_now", subscription: "sub_3" }, { type: "other" }, null]);
   assert.deepEqual(a, [{ id: id1, type: "set_cancel_at", subscription: "sub_1", at: 123 }, { id: id2, type: "cancel_now", subscription: "sub_test_2" }]);
+  // 広告枠の承認: 次の請求日を動かす操作（時刻が整数のときだけ通す）
+  assert.deepEqual(parseActions([{ id: id1, type: "set_trial_end", subscription: "sub_9", at: 1790000000 }, { id: id2, type: "set_trial_end", subscription: "sub_9", at: 1.5 }, { id: id2, type: "set_trial_end", subscription: "sub_9" }]),
+    [{ id: id1, type: "set_trial_end", subscription: "sub_9", at: 1790000000 }]);
   assert.deepEqual(parseActions(null), []);
 });
 

@@ -179,7 +179,7 @@
 | 申込 | 公開の関数 `advisory` に `service: "ad"` で送る（分野・見出し 60 字・本文 140 字まで（空でもよい）・リンク先 https・金額・事業者名・担当者名・メール・同意）。分野は楽譜ライブラリの分野の一覧（`frontend/src/data/scores/categories.ts` の id）にあるものだけ。同じ一覧を `_shared/advisory.ts` の `AD_CATEGORIES` とデータベースの `private.ad_categories()` に持ち、食い違いはテスト（`advisory.test.mts`）が見つける。中では `private.ad_apply`：回数の制限 → 受付中か・料金があるか → 画面の金額が今の料金と同じか → 分野の鍵をかけて満枠（3社）か → 同じメールでその分野に枠が無いか → 契約（`applied`）と枠（`pending`・審査待ち）を作る。申込の中身は表示用とは別の下書きの列（`draft_title`・`draft_body`・`draft_link_url`）に入れる。画像はフォームで受けない |
 | 支払い | そのまま Stripe Checkout（月払いのサブスク。金額はデータベースの値だけ。決済画面の有効期限は約 30 分。顧問・更新サポートは今までどおり 23 時間）。商品は「STRAURA 楽譜ページの広告枠」（`stripe_product_ad_only`。顧問のオプションの商品とは別）。サブスクの印は `kind=advisory`・`contract_id`・`service=ad`（通知は契約の流れで扱う。枠にはサブスクを結ばない）。決済画面の要点は `checkoutTermsMessage` の `ad`、規約は `/ja/legal/ads/`（`frontend/src/data/adTerms.ts`。要点と規約の突き合わせは `frontend/tests/adSlot.test.mjs`） |
 | 支払いのあと | Webhook で契約は `active`。枠は審査待ちのままで表示しない |
-| 合格 | 管理人が `public.admin_ad_approve(枠の ID)` を呼ぶ（Stripe は使わない）。支払い済み（契約が `active`）のときだけ。分野の鍵をかけて満枠を確かめ直し、下書きを表示用の列に写して枠を `active` にする。ここで初めて `ad_serve` に出る |
+| 合格 | 管理画面から `advisory-admin` の `ad_approve` を呼ぶ（中で `private.ad_approve(枠の ID, 管理人)`）。支払い済み（契約が `active`）のときだけ。分野の鍵をかけて満枠を確かめ直し、下書きを表示用の列に写して枠を `active` にする。ここで初めて `ad_serve` に出る。**期間は掲載を始めた日から数える**（2026-12-14 向山さんの答え）ため、同じ処理で Stripe の次の請求日を「合格の日の1か月後」へ動かす（待ち行列の `set_trial_end` → サブスクの `trial_end` ＋ `proration_behavior=none`。日割りの請求・返金はしない）。動かせなくても合格の記録は残り、待ち行列から次の Stripe の通知のときにやり直す（8 回失敗したら「要対応」）。サブスクは Stripe 上で `trialing` になるが、契約の状態は `active` のまま（Webhook は `trialing` では契約の状態を変えない） |
 | 不合格 | 管理画面から関数 `advisory-admin` の `ad_reject`（理由が要る）。中では `private.ad_reject`：枠を `stopped`・審査を `rejected` にして理由を残し、Stripe のサブスクの即時解約を待ち行列に入れてその場で行う（返金はしない）。出来事 `ad_rejected` に「返金は Stripe で手動」（`refund: manual_stripe`）と、支払いを特定できる情報（請求書の ID と金額・サブスク・顧客の ID）を残す。管理画面はこれを見せて「Stripe で返金してください」と案内する（§10.5）。返金の Stripe API を呼ぶ処理は作らない。支払い前の申込は断れない（決済画面の期限切れで自動で取りやめ） |
 | 支払いの失敗 | 契約は `payment_failed` になり、表示から外れる（`ad_serve` の条件は今のまま）。支払われたら戻る |
 | 月の終わりで止める | お客さまはカスタマーポータルで。管理人は `advisory-admin` の `ad_cancel_period_end`（Stripe の `cancel_at_period_end`。記録は出来事 `ad_admin_cancel`）。期間の終わりの `customer.subscription.deleted` で契約は `cancelled`、枠は `stopped`。理由は、管理人が止めた（不合格・月の終わりで止める）ときは `admin`、ポータルなら `customer` |
@@ -191,7 +191,7 @@
 - 危険: 1 分野は 3 社までで、申込の時点で枠を取る。支払わずに放っておかれた申込が分野の枠を持ち続けると、払う気のある別の会社が申し込めない。決済画面の有効期限が長い（顧問と同じ 23 時間）と、悪意が無くても 1 日近くふさがる。期限切れの通知（`checkout.session.expired`）が届かなかったときは、ずっとふさがる
 - 対策 1: 広告枠だけの申込の決済画面は約 30 分で切れる（`AD_CHECKOUT_TTL_SECONDS`。Stripe の下限が 30 分のため、時計のずれに備えて 31 分）。期限切れの通知で契約は `abandoned`、枠は `stopped` になり、分野が空く
 - 対策 2: 満枠の数え方（`private.ad_holds_slot`）。表示中・一時停止は数える。審査待ち（`pending`）は、支払い済み（契約が `active`・`payment_failed`）か顧問のオプションの枠なら数え、支払い前（広告枠だけの契約が `applied`）は**作ってから 1 時間以内だけ**数える。通知が届かなくても、1 時間で分野が空く
-- 同じ数え方を、申込の満枠の判定（`private.ad_category_used`）・同じ会社の 1 枠の判定・申込ページの満枠の一覧（`ad_offer`）・承認のときの確かめ直し（`admin_ad_approve`。承認する枠そのものは数えない）に使う
+- 同じ数え方を、申込の満枠の判定（`private.ad_category_used`）・同じ会社の 1 枠の判定・申込ページの満枠の一覧（`ad_offer`）・承認のときの確かめ直し（`private.ad_approve`。承認する枠そのものは数えない）に使う
 - 残る危険: 同じ人が 1 時間ごとに申込を繰り返せば、支払わずに枠をふさぎ続けられる。申込の回数の制限（送信元ごと 1 時間あたり）で抑える。目立つようなら管理画面で見て対処する
 
 ### 10.4 本番の前に（運営者）
