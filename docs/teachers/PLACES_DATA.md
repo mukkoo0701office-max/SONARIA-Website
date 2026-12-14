@@ -36,6 +36,6 @@ claude-hub Issue #232 段階2（2026-12-13 運営者の決定）で作った、�
 
 ## 講師のデータ
 
-- `public.teacher_profiles.municipality_code`（全国地方公共団体コードの 5 桁。任意。先頭 2 桁は都道府県コードと同じでなければ保存できない）。移行 `supabase/migrations/20261214000033_teacher_municipality.sql`
+- `public.teacher_profiles.municipality_code`（全国地方公共団体コードの 5 桁。任意。先頭 2 桁は都道府県コードと同じでなければ保存できない）。移行 `supabase/migrations/20261214000036_teacher_municipality.sql`（35 が先に本番へ入ったため、33 から付け替えた）
 - 講師が登録・変更のフォームの地域欄（同じ部品）で選ぶ。公開プロフィールの項目で、`published_teachers()` が返す。AI の確認には送らない
 - 市区町村の名前の表示は日本語のページだけ（データは日本語の名前しか持たない）
