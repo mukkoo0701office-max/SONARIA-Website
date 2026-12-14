@@ -119,7 +119,7 @@ export function RadioCards<T extends string>({
   columns?: string;
 }) {
   return (
-    <fieldset className="min-w-0" aria-describedby={error ? `err-${name}` : undefined}>
+    <fieldset className="min-w-0" aria-describedby={error ? `err-${name}` : undefined} data-error={error ? true : undefined}>
       <legend className="text-[15px] font-bold">
         {legend} {required ? <Req t={labels.required} /> : <Opt t={labels.optional} />}
       </legend>

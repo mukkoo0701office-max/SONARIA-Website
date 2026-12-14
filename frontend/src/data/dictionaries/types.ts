@@ -466,6 +466,17 @@ export type Dictionary = {
     travel: string;
     travelOptions: Record<"none" | "30" | "60" | "90", string>;
     formats: string;
+    /** 出張レッスンを先に「する／しない」で聞く（claude-hub #232 段階3） */
+    visiting: string;
+    visitingOptions: { yes: string; no: string };
+    /** 出張以外の形態（教室・オンライン） */
+    formatsOther: string;
+    formatsOtherHelp: string;
+    /** 教室・オンラインの選択肢の表示（共通の「対面」は出張も含んで見えるので、このフォームでは「教室」と書く） */
+    formatsOtherOptions: { in_person: string; online: string };
+    /** 任意の項目のまとまり */
+    optionalHeading: string;
+    optionalHelp: string;
     audiences: string;
     ageGroup: string;
     ageGroupOptions: Record<"undisclosed" | "10s" | "20s" | "30s" | "40s" | "50s" | "60plus", string>;
@@ -524,6 +535,7 @@ export type Dictionary = {
       instruments: string;
       prefecture: string;
       formats: string;
+      visiting: string;
       audiences: string;
       school: string;
       enrollment: string;

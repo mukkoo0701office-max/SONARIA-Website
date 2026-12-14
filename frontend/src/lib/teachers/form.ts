@@ -4,6 +4,8 @@
 import { useState } from "react";
 import type { Audience, Instrument, LessonFormat } from "@/data/teachers";
 import { isHttpsUrl, TEACHER_LINKS_MAX } from "./rules";
+import { lessonPublic, type Visiting } from "./lesson";
+export type { Visiting } from "./lesson";
 
 export type Travel = "none" | "30" | "60" | "90";
 export type AgeGroup = "undisclosed" | "10s" | "20s" | "30s" | "40s" | "50s" | "60plus";
@@ -28,7 +30,7 @@ export type TeacherPublicInput = {
   externalLinks: string[];
 };
 
-export type PublicErrorKey = "displayName" | "nameKana" | "instruments" | "prefecture" | "formats" | "audiences" | "school" | "enrollment" | "intro" | "links";
+export type PublicErrorKey = "displayName" | "nameKana" | "instruments" | "prefecture" | "visiting" | "formats" | "audiences" | "school" | "enrollment" | "intro" | "links";
 
 export const travels: readonly Travel[] = ["none", "30", "60", "90"];
 export const ageGroups: readonly AgeGroup[] = ["undisclosed", "10s", "20s", "30s", "40s", "50s", "60plus"];
@@ -42,6 +44,9 @@ export function useTeacherPublicFields() {
   const [municipality, setMunicipality] = useState<string | null>(null);
   const [station, setStation] = useState("");
   const [travel, setTravel] = useState<Travel>("none");
+  // 出張レッスンは「する／しない」で先に聞き、「する」のときだけ範囲を聞く（2026-12-13 運営者の決定・claude-hub #232 段階3）。
+  // 形態のチェック（formats）は教室・オンラインだけを持ち、送るときに出張を足す
+  const [visiting, setVisitingRaw] = useState<Visiting | null>(null);
   const [formats, setFormats] = useState<LessonFormat[]>([]);
   const [targets, setTargets] = useState<Audience[]>([]);
   const [ageGroup, setAgeGroup] = useState<AgeGroup>("undisclosed");
@@ -58,12 +63,20 @@ export function useTeacherPublicFields() {
   if (!nameKana.trim()) errors.nameKana = true;
   if (instruments.length === 0) errors.instruments = true;
   if (!prefecture) errors.prefecture = true;
-  if (formats.length === 0) errors.formats = true;
+  if (!visiting) errors.visiting = true;
+  // 出張しないなら、教室かオンラインのどちらかが要る（出張だけの先生は、教室・オンラインを選ばなくてよい）
+  if (lessonPublic(visiting, formats, travel).formatsMissing) errors.formats = true;
   if (targets.length === 0) errors.audiences = true;
   if (!school.trim()) errors.school = true;
   if (!enrollment) errors.enrollment = true;
   if (!intro.trim()) errors.intro = true;
   if (filledLinks.some((l) => !isHttpsUrl(l))) errors.links = true;
+
+  // 「しない」に変えたら範囲は消す
+  function setVisiting(v: Visiting) {
+    setVisitingRaw(v);
+    if (v === "no") setTravel("none");
+  }
 
   function value(): TeacherPublicInput {
     return {
@@ -74,8 +87,8 @@ export function useTeacherPublicFields() {
       // 都道府県と食い違う市区町村は送らない（受付でも拒否する）
       municipalityCode: municipality && municipality.startsWith(prefecture) ? municipality : null,
       station: station.trim() || null,
-      travelMinutes: travel === "none" ? null : Number(travel),
-      formats,
+      travelMinutes: lessonPublic(visiting, formats, travel).travelMinutes,
+      formats: lessonPublic(visiting, formats, travel).formats,
       audiences: targets,
       ageGroup,
       gender,
@@ -94,7 +107,8 @@ export function useTeacherPublicFields() {
     setMunicipality(typeof p.municipalityCode === "string" && /^\d{5}$/.test(p.municipalityCode) ? p.municipalityCode : null);
     setStation(p.station ?? "");
     setTravel(p.travelMinutes === 30 || p.travelMinutes === 60 || p.travelMinutes === 90 ? (String(p.travelMinutes) as Travel) : "none");
-    setFormats([...(p.formats ?? [])]);
+    setFormats([...(p.formats ?? [])].filter((f) => f !== "visiting"));
+    setVisitingRaw((p.formats ?? []).includes("visiting") ? "yes" : "no");
     setTargets([...(p.audiences ?? [])]);
     setAgeGroup(ageGroups.includes(p.ageGroup) ? p.ageGroup : "undisclosed");
     setGender(genders.includes(p.gender) ? p.gender : "undisclosed");
@@ -107,8 +121,8 @@ export function useTeacherPublicFields() {
   }
 
   return {
-    state: { displayName, nameKana, instruments, prefecture, municipality, station, travel, formats, targets, ageGroup, gender, school, enrollment, department, intro, links, filledLinks },
-    set: { setDisplayName, setNameKana, setInstruments, setPrefecture, setMunicipality, setStation, setTravel, setFormats, setTargets, setAgeGroup, setGender, setSchool, setEnrollment, setDepartment, setIntro, setLinks },
+    state: { displayName, nameKana, instruments, prefecture, municipality, station, travel, visiting, formats, targets, ageGroup, gender, school, enrollment, department, intro, links, filledLinks },
+    set: { setDisplayName, setNameKana, setInstruments, setPrefecture, setMunicipality, setStation, setTravel, setVisiting, setFormats, setTargets, setAgeGroup, setGender, setSchool, setEnrollment, setDepartment, setIntro, setLinks },
     errors,
     hasErrors: Object.keys(errors).length > 0,
     value,
