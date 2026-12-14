@@ -1,6 +1,6 @@
 # SEO 監査（自動）2026-12-14
 
-実行: 2026-12-14T03:17:01.895Z 〜 2026-12-14T03:50:15.639Z（scripts/seo-audit.mjs）。HTML だけを取得し、JavaScript は実行していない。
+実行: 2026-12-14T08:00:25.008Z 〜 2026-12-14T08:33:36.424Z（scripts/seo-audit.mjs）。HTML だけを取得し、JavaScript は実行していない。
 
 ## 新サイト（https://straura.jp）
 
@@ -12,7 +12,7 @@
 | インデックス可能（noindex なし） | 2599 |
 | title なし／description なし | 0／0 |
 | title 重複／description 重複（グループ数） | 18／18 |
-| H1 なし／H1 複数 | 6／0 |
+| H1 なし／H1 複数 | 0／0 |
 | canonical なし／他 URL を指す | 158／240 |
 | hreflang があるページ | 2838 |
 | 構造化データがあるページ | 2524（{"WebSite":6,"Organization":6,"Service":24,"AboutPage":6,"Person":142,"BreadcrumbList":2488,"MusicComposition":2274,"ItemList":72}）・壊れた JSON-LD 0 |
@@ -35,8 +35,8 @@
 - お問い合わせ | STRAURA（36 ページ）
 - Contact | STRAURA（72 ページ）
 - Kontakt | STRAURA（36 ページ）
-- Contacto | STRAURA（36 ページ）
 - Contatti | STRAURA（36 ページ）
+- Contacto | STRAURA（36 ページ）
 - サービスのお申し込み | STRAURA（26 ページ）
 - Service request | STRAURA（26 ページ）
 - Dienstleistung anfragen | STRAURA（26 ページ）
@@ -55,18 +55,18 @@
 - {"url":"https://straura.jp/ja/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/ja/contact/"}
 - {"url":"https://straura.jp/ja/scores/?composer=accolay","canonical":"https://straura.jp/ja/scores/"}
 - {"url":"https://straura.jp/en/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/en/contact/"}
-- {"url":"https://straura.jp/en/scores/?composer=accolay","canonical":"https://straura.jp/en/scores/"}
 - {"url":"https://straura.jp/de/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/de/contact/"}
-- {"url":"https://straura.jp/de/scores/?composer=accolay","canonical":"https://straura.jp/de/scores/"}
-- {"url":"https://straura.jp/fr/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/fr/contact/"}
-- {"url":"https://straura.jp/fr/scores/?composer=accolay","canonical":"https://straura.jp/fr/scores/"}
+- {"url":"https://straura.jp/en/scores/?composer=accolay","canonical":"https://straura.jp/en/scores/"}
 - {"url":"https://straura.jp/es/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/es/contact/"}
-- {"url":"https://straura.jp/es/scores/?composer=accolay","canonical":"https://straura.jp/es/scores/"}
-- {"url":"https://straura.jp/it/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/it/contact/"}
-- {"url":"https://straura.jp/it/scores/?composer=accolay","canonical":"https://straura.jp/it/scores/"}
+- {"url":"https://straura.jp/de/scores/?composer=accolay","canonical":"https://straura.jp/de/scores/"}
 - {"url":"https://straura.jp/ja/contact/?topic=score-error&work=arensky-piano-trio-1","canonical":"https://straura.jp/ja/contact/"}
+- {"url":"https://straura.jp/es/scores/?composer=accolay","canonical":"https://straura.jp/es/scores/"}
 - {"url":"https://straura.jp/ja/scores/?composer=arensky","canonical":"https://straura.jp/ja/scores/"}
+- {"url":"https://straura.jp/fr/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/fr/contact/"}
+- {"url":"https://straura.jp/it/contact/?topic=score-error&work=accolay-violin-concerto-1","canonical":"https://straura.jp/it/contact/"}
+- {"url":"https://straura.jp/fr/scores/?composer=accolay","canonical":"https://straura.jp/fr/scores/"}
 - {"url":"https://straura.jp/en/contact/?topic=score-error&work=arensky-piano-trio-1","canonical":"https://straura.jp/en/contact/"}
+- {"url":"https://straura.jp/it/scores/?composer=accolay","canonical":"https://straura.jp/it/scores/"}
 - …ほか 225 件
 
 ## 旧サイト（https://www.mukkoo0701music.jp）
