@@ -147,7 +147,7 @@ const salesJa: WebSalesCopy = {
     eyebrow: "STRAURA ホームページ制作 個人向け",
     title: "あなたのホームページを、あなたのAIで。",
     titleParts: ["あなたの", "ホームページを、", "あなたのAIで。"],
-    lead: "ホームページの制作はお任せください。完成後は、ご自身の AI に頼んで、文章・料金・お知らせなどを直していけます。写真の差し替えもできます。",
+    lead: "ホームページの制作はお任せください。完成後は、ご自身の AI に頼んで、文章・料金・お知らせなどを直していけます。写真の差し替えもできます。誰かの手を待たずに、日々の活動をご自身の言葉で伝え続けられます。",
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
@@ -356,7 +356,7 @@ const entryJa: WebEntryCopy = {
   },
   eyebrow: "STRAURA ホームページ制作",
   title: "ホームページ制作",
-  lead: "作るところから、作ったあとの更新まで。当てはまるものを選んでください。",
+  lead: "教室や演奏家、音楽に関わるお店が、ご自身で発信を続けられるように。作るところから、作ったあとの更新までお手伝いします。当てはまるものを選んでください。",
   groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
@@ -380,7 +380,7 @@ const entryJa: WebEntryCopy = {
     ads: {
       label: "広告",
       title: "楽譜ページに広告を出す",
-      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。Web・AI 顧問をご契約の方のオプションです。",
+      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。ほかのサービスのご契約がなくても、お申し込みいただけます。",
       link: "広告の案内を見る",
     },
   },
@@ -394,7 +394,7 @@ const entryEn: WebEntryCopy = {
   },
   eyebrow: "STRAURA website production",
   title: "Website production",
-  lead: "From building your website to updating it afterwards. Choose the option that fits you.",
+  lead: "We help studios, performers and music shops keep sharing their work on their own, from building a website to updating it afterwards. Choose the option that fits you.",
   groups: { make: "Build a website", grow: "After launch" },
   choices: {
     personal: {
@@ -418,7 +418,7 @@ const entryEn: WebEntryCopy = {
     ads: {
       label: "Advertising",
       title: "Ads on the score pages",
-      body: "Instrument shops and workshops can place ads on STRAURA's score pages. An option for Web & AI advisory clients.",
+      body: "Instrument shops and workshops can place ads on STRAURA's score pages. You can apply without any other STRAURA contract. Applications in Japanese only.",
       link: "See advertising",
     },
   },

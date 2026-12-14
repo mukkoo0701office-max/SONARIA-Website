@@ -44,7 +44,7 @@ export const categoryDefs: CategoryDef[] = [
     id: "violin-duo",
     name: { ja: "ヴァイオリン二重奏", en: "Violin duo", de: "Violinduo", fr: "Duo de violons", es: "Dúo de violines", it: "Duo di violini" },
     intro: {
-      ja: "ヴァイオリン2本のための作品です。レッスンでの先生と生徒の合奏や、アンサンブルの入門にも向いています。",
+      ja: "ヴァイオリン2本のための作品です。レッスンでの講師と生徒の合奏や、アンサンブルの入門にも向いています。",
       en: "Works for two violins, suited to teacher–student playing in lessons and to a first step into ensemble playing.",
       de: "Werke für zwei Violinen, geeignet zum gemeinsamen Spiel von Lehrkraft und Schüler im Unterricht und als erster Schritt ins Ensemblespiel.",
       fr: "Œuvres pour deux violons, idéales pour jouer à deux entre professeur et élève en cours, et comme premier pas vers la pratique d’ensemble.",

@@ -43,11 +43,12 @@ export default function AnalyticsView() {
       const [connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms, sales] = await Promise.all([
         r.analyticsConnected(),
         r.listAnalytics(from, to),
-        r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]),
+        // 比較・内訳は読めなくても空にして、今の期間の数字は出す（GA4 の一時的なエラーで画面ごと止めない）
+        r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]).catch(() => []),
         r.trafficTotals(from, to),
-        r.trafficBreakdown("referrer", from, to),
-        r.trafficBreakdown("device", from, to),
-        r.trafficBreakdown("country", from, to),
+        r.trafficBreakdown("referrer", from, to).catch(() => []),
+        r.trafficBreakdown("device", from, to).catch(() => []),
+        r.trafficBreakdown("country", from, to).catch(() => []),
         r.scoreDownloads(),
         r.formFunnel(),
         r.salesFunnel(from, to),

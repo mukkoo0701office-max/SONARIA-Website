@@ -342,6 +342,8 @@ export type TeacherProfile = {
   career?: string;
   instruments: string[];
   prefectureCode: string;
+  /** 市区町村（全国地方公共団体コードの 5 桁。任意。claude-hub #232 段階2） */
+  municipalityCode?: string;
   station?: string;
   travel: { available: boolean; minutes?: number };
   formats: ("in_person" | "visiting" | "online")[];
@@ -533,8 +535,9 @@ export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "e
 export type AdvisoryPlan = "monthly" | "semiannual" | "annual";
 export type AdvisoryStatus = "applied" | "active" | "payment_failed" | "cancelled" | "abandoned";
 export type AdvisoryCancelReason = "customer" | "payment_failed" | "admin" | "abandoned";
-/** 契約の商品（advisory = Web・AI 顧問、support = ホームページの更新サポート。2026-12-13 claude-hub #206） */
-export type AdvisoryService = "advisory" | "support";
+/** 契約の商品（advisory = Web・AI 顧問、support = ホームページの更新サポート（2026-12-13 claude-hub #206）、
+ *  ad = 楽譜ページの広告枠だけの契約（2026-12-14 決定 0019。1 契約 = 1 分野 = 1 枠）） */
+export type AdvisoryService = "advisory" | "support" | "ad";
 export type AdvisoryContract = {
   id: string;
   contractNo: string;
@@ -556,10 +559,20 @@ export type AdvisoryContract = {
   pendingAmount?: number;
   isTest: boolean;
   createdAt: string;
+  /** Stripe の顧客・サブスクの ID（詳細だけ。広告枠の不合格のとき、返金する支払いを Stripe の画面で探すため） */
+  stripeCustomer?: string;
+  stripeSubscription?: string;
   ads: number;
+  /** 支払い済みで、STRAURA の確認（審査）を待っている広告枠の数（広告枠だけの契約） */
+  adReview: number;
   opsFailed: number;
 };
-export type AdvisoryConfig = { accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number; supportAccepting: boolean; supportMinMonths: number };
+/** adUnitPerMille・adMonthlyCap は顧問のオプションの広告枠（2026-12-14 から新しく作らない）の単価と上限。広告枠だけの申込は adPrices を使う */
+export type AdvisoryConfig = {
+  accepting: boolean; minMonths: number; portalUrl?: string; adUnitPerMille?: number; adMonthlyCap?: number; supportAccepting: boolean; supportMinMonths: number; adAccepting: boolean;
+};
+/** 楽譜ページの広告枠だけの申込の料金の履歴（月額と1か月の表示回数の上限。行を足すだけ。決定 0019） */
+export type AdPrice = { id: string; amount: number; monthlyCap: number; effectiveFrom: string; note?: string; createdAt: string };
 /** ホームページの更新サポートの月額の履歴（行を足すだけ） */
 export type SupportPrice = { id: string; amount: number; effectiveFrom: string; note?: string; createdAt: string };
 export type AdvisoryPrice = { id: string; plan: AdvisoryPlan; months: number; amount: number; effectiveFrom: string; note?: string; createdAt: string };
@@ -570,8 +583,17 @@ export type AdPlacement = {
   category: string;
   status: AdPlacementStatus;
   monthlyCap: number;
-  unitPerMille: number;
+  /** 顧問のオプションの枠だけ（広告枠だけの契約は持たない） */
+  unitPerMille?: number;
   amount: number;
+  /** 審査（広告枠だけの契約）。undefined = 顧問のオプションの枠（審査なし） */
+  reviewStatus?: "waiting" | "approved" | "rejected";
+  /** 申込の中身（下書き）。承認のときに表示用の title・body・linkUrl に写る */
+  draftTitle?: string;
+  draftBody?: string;
+  draftLinkUrl?: string;
+  rejectReason?: string;
+  reviewedAt?: string;
   title?: string;
   body?: string;
   linkUrl?: string;
@@ -580,7 +602,7 @@ export type AdPlacement = {
   stoppedAt?: string;
   createdAt: string;
 };
-export type AdvisoryInvoice = { id: string; placementId?: string; status: "paid" | "failed"; amount: number; attemptCount: number; periodStart?: string; periodEnd?: string; paidAt?: string; createdAt: string };
+export type AdvisoryInvoice = { id: string; stripeInvoice?: string; placementId?: string; status: "paid" | "failed"; amount: number; attemptCount: number; periodStart?: string; periodEnd?: string; paidAt?: string; createdAt: string };
 export type AdvisoryEvent = { action: string; data: Record<string, unknown>; createdAt: string };
 export type AdvisoryStripeOp = { op: "set_cancel_at" | "cancel_now"; subscription: string; status: "pending" | "done" | "failed"; attempts: number; lastError?: string; createdAt: string };
 export type AdvisoryDetail = { contract: AdvisoryContract; invoices: AdvisoryInvoice[]; events: AdvisoryEvent[]; ads: AdPlacement[]; stripeOps: AdvisoryStripeOp[] };

@@ -17,11 +17,11 @@ export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export type FormLabels = { required: string; optional: string };
 
 export function Req({ t }: { t: string }) {
-  return <span className="ml-1 rounded-tag bg-navy px-1.5 py-0.5 align-middle text-[11px] font-normal text-white">{t}</span>;
+  return <span className="ml-1 whitespace-nowrap rounded-tag bg-navy px-1.5 py-0.5 align-middle text-[11px] font-normal text-white">{t}</span>;
 }
 
 export function Opt({ t }: { t: string }) {
-  return <span className="ml-1 rounded-tag border border-muted px-1.5 py-0.5 align-middle text-[11px] font-normal text-muted">{t}</span>;
+  return <span className="ml-1 whitespace-nowrap rounded-tag border border-muted px-1.5 py-0.5 align-middle text-[11px] font-normal text-muted">{t}</span>;
 }
 
 export function FieldError({ id, text }: { id: string; text?: string | false }) {
@@ -119,7 +119,7 @@ export function RadioCards<T extends string>({
   columns?: string;
 }) {
   return (
-    <fieldset className="min-w-0" aria-describedby={error ? `err-${name}` : undefined}>
+    <fieldset className="min-w-0" aria-describedby={error ? `err-${name}` : undefined} data-error={error ? true : undefined}>
       <legend className="text-[15px] font-bold">
         {legend} {required ? <Req t={labels.required} /> : <Opt t={labels.optional} />}
       </legend>

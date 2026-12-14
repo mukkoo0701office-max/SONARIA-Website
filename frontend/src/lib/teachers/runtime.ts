@@ -42,6 +42,8 @@ export function parsePublishedTeacher(v: unknown, photoUrl: (p: unknown) => stri
   const audiences = list<Audience>(v.audiences, (y) => AUDIENCES.includes(y));
   if (instruments.length === 0 || formats.length === 0) return null;
   const station = s(v.station);
+  // 市区町村は先頭 2 桁が都道府県と同じ 5 桁のときだけ使う
+  const muni = s(v.municipality_code);
   const minutes = typeof v.travel_minutes === "number" && [30, 60, 90].includes(v.travel_minutes) ? v.travel_minutes : null;
   const school = s(v.school);
   const department = s(v.department);
@@ -58,6 +60,7 @@ export function parsePublishedTeacher(v: unknown, photoUrl: (p: unknown) => stri
     nameKana: s(v.name_kana) || name,
     instruments,
     prefectureCode: pref,
+    municipalityCode: /^\d{5}$/.test(muni) && muni.startsWith(pref) ? muni : null,
     station: station ? { ja: station, en: station } : null,
     travel: minutes ? { mode: "transit", minutes } : null,
     formats,

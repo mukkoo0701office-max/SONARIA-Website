@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlaces } from "@/lib/places/usePlaces";
 import { useEffect, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { prefectures } from "@/data/prefectures";
@@ -29,6 +30,7 @@ const profileRows = (p: TeacherProfile): [string, string][] => [
   ["school", [p.education.school, p.education.department, p.education.enrollment].filter(Boolean).join(" / ")],
   ["instruments", p.instruments.join(", ")],
   ["prefecture", p.prefectureCode],
+  ["municipality", p.municipalityCode ?? ""],
   ["station", p.station ?? ""],
   ["travel", p.travel.minutes ? String(p.travel.minutes) : ""],
   ["formats", p.formats.join(", ")],
@@ -54,6 +56,8 @@ export default function TeachersView() {
   const data = useAdminData((r) => r.listTeacherApplications());
   const [filter, setFilter] = useState<Filter>("pending");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // 市区町村の名前（講師検索と同じデータ。読めなければコードのまま出す）
+  const places = usePlaces();
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -159,7 +163,7 @@ export default function TeachersView() {
                   {(
                     [
                       [t.teachers.instruments, current.profile.instruments.map(instName).join("、")],
-                      [t.teachers.area, `${prefectures.find((p) => p.code === current.profile.prefectureCode)?.[locale] ?? ""} ${current.profile.station ?? ""}`],
+                      [t.teachers.area, [prefectures.find((p) => p.code === current.profile.prefectureCode)?.[locale] ?? "", current.profile.municipalityCode ? places?.byCode.get(current.profile.municipalityCode)?.name ?? current.profile.municipalityCode : "", current.profile.station ?? ""].filter(Boolean).join(" ")],
                       [t.teachers.education, [current.profile.education.school, current.profile.education.department, current.profile.education.enrollment === "student" ? "在学中 / student" : "卒業 / graduate"].filter(Boolean).join(" / ")],
                       [t.teachers.formats, current.profile.formats.map(formatName).join("、")],
                       [t.teachers.travel, current.profile.travel.available ? `○ ${current.profile.travel.minutes ?? ""}min` : "—"],
