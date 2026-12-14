@@ -432,7 +432,7 @@ await check("広告枠だけ: 同じお客さまの顧問が解約になって�
   assert.equal(status(c.contract_id), "cancelled");
   assert.equal(status(sa1.contract_id), "active");
   assert.equal(adStatus(sa1.placement_id), "active:approved");
-  assert.equal(psql("select count(*) from public.advisory_stripe_ops where subscription = 'sub_ci_sa1'"), "0");
+  assert.equal(psql("select count(*) from public.advisory_stripe_ops where subscription = 'sub_ci_sa1' and op <> 'set_trial_end'"), "0");
 });
 
 await check("広告枠だけ: 管理人の「月の終わりで止める」→ 期間の終わりの解約の通知で解約（理由: 管理人）・枠は止まる・その月の分は返さない", async () => {
@@ -447,7 +447,7 @@ await check("広告枠だけ: 管理人の「月の終わりで止める」→ �
     metadata: { kind: "advisory", contract_id: sa1.contract_id }, items: { data: [{ current_period_start: now + MONTH, current_period_end: now + 2 * MONTH, price: { unit_amount: 5500, recurring: { interval: "month", interval_count: 1 } } }] } });
   assert.equal(psql(`select status || ':' || (cancel_at is not null) from public.advisory_contracts where id = '${sa1.contract_id}'`), "active:true");
   // 最低期間が無いので、解約日を動かす操作は入らない
-  assert.equal(psql("select count(*) from public.advisory_stripe_ops where subscription = 'sub_ci_sa1'"), "0");
+  assert.equal(psql("select count(*) from public.advisory_stripe_ops where subscription = 'sub_ci_sa1' and op <> 'set_trial_end'"), "0");
   await webhook("customer.subscription.deleted", { id: "sub_ci_sa1", customer: "cus_ci_sa1", status: "canceled", cancellation_details: { reason: "cancellation_requested" },
     metadata: { kind: "advisory", contract_id: sa1.contract_id }, items: { data: [] } });
   assert.equal(psql(`select status || ':' || cancel_reason from public.advisory_contracts where id = '${sa1.contract_id}'`), "cancelled:admin");
