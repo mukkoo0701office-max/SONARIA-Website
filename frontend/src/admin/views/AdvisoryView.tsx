@@ -116,6 +116,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
   const t = all.advisory;
   const catName = useCategoryName();
   const d = useAdminData((r) => r.getAdvisory(id), [id]);
+  const detail: AdvisoryDetail | undefined = d.data;
   const [plan, setPlan] = useState<AdvisoryPlan>("annual");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
@@ -214,8 +215,8 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
                 {d.data.ads.length === 0 && <p className="mt-1 text-muted">{t.detail.noAds}</p>}
                 <div className="mt-2 grid gap-3">
                   {d.data.ads.map((a) =>
-                    isAdOnly(a) && a.reviewStatus !== "approved" ? (
-                      <AdReview key={a.id} ad={a} detail={d.data!} categoryName={catName(a.category)} onDone={() => { d.reload(); onChanged(); }} />
+                    isAdOnly(a) && a.reviewStatus !== "approved" && detail ? (
+                      <AdReview key={a.id} ad={a} detail={detail} categoryName={catName(a.category)} onDone={() => { d.reload(); onChanged(); }} />
                     ) : (
                       <AdEditor key={a.id} ad={a} categoryName={catName(a.category)} onSaved={d.reload} />
                     ),

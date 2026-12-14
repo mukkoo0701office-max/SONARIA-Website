@@ -127,7 +127,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // 販売ページの流れ（claude-hub #147）: デモを GA4 につながったように見せて、表を撮る
   await page.goto(`${base}/admin/analytics/?demo_ga=1`, { waitUntil: "networkidle" });
   await page.locator("#an-sales").waitFor();
-  check(`${vp}: sales funnel shows dashes for missing steps`, (await page.locator('section[aria-labelledby="an-sales"] td', { hasText: "—" }).count()) >= 3);
+  // 「—」は更新サポートの販売ページだけ（広告枠は 2026-12-14 から申込ページがあるので3つの段を数える）
+  check(`${vp}: sales funnel shows dashes for missing steps`, (await page.locator('section[aria-labelledby="an-sales"] td', { hasText: "—" }).count()) >= 1);
   await noOverflow(page, `${vp} analytics sales`);
   // #an-sales は見出しの id。表と注記を写すため、見出しを含むカード（section）ごと撮る
   const salesCard = page.locator('section[aria-labelledby="an-sales"]');
@@ -142,12 +143,42 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: advisory detail shows the ad editor`, (await page.locator("dialog[open]").innerText()).includes("広告の中身"));
   await page.locator("dialog[open]").screenshot({ path: `${outDir}/admin-${vp}-advisory-detail.png` });
   await page.keyboard.press("Escape");
+  // 広告枠だけの契約（決定 0019）: 確認待ちの印 → 詳細で下書き・合格・不合格（押す前の確認に返金の案内と支払いの情報）・月の終わりで止める
+  check(`${vp}: advisory list shows the ad review badge`, (await page.getByText(/広告の確認待ち 1 件/).count()) >= 1);
+  const adRow = page.locator("li", { hasText: "（デモ）架空の楽譜店" });
+  await adRow.getByRole("button", { name: "詳細" }).click();
+  await page.locator("dialog[open]").waitFor();
+  await page.waitForTimeout(300);
+  const adDialog = page.locator("dialog[open]");
+  check(`${vp}: ad review shows the draft`, (await adDialog.innerText()).includes("（デモ）弦楽四重奏の楽譜をそろえています"));
+  check(`${vp}: ad review has approve`, (await adDialog.getByRole("button", { name: "合格にして掲載を始める" }).count()) === 1);
+  check(`${vp}: ad contract can stop at period end`, (await adDialog.getByRole("button", { name: "月の終わりで止める…" }).count()) === 1);
+  await adDialog.locator("textarea").first().fill("（デモ）掲載の基準に合わないため");
+  await adDialog.getByRole("button", { name: "不合格にする…" }).click();
+  const adText = await adDialog.innerText();
+  check(`${vp}: reject confirm explains the manual refund`, adText.includes("向山さんが Stripe の管理画面で") && adText.includes("SA-261214-C1D2") && adText.includes("請求書"));
+  await adDialog.screenshot({ path: `${outDir}/admin-${vp}-advisory-ad-review.png` });
+  await page.keyboard.press("Escape");
+  // 顧問の詳細には「広告枠を作る」を出さない
+  await page.locator("li", { hasText: "（デモ）架空の弦楽器工房" }).getByRole("button", { name: "詳細" }).click();
+  await page.locator("dialog[open]").waitFor();
+  await page.waitForTimeout(300);
+  check(`${vp}: advisory detail has no ad creation`, (await page.locator("dialog[open]").getByRole("button", { name: "広告枠を作る" }).count()) === 0);
+  await page.keyboard.press("Escape");
   for (const [tab, name] of [["料金と受付", "advisory-settings"], ["広告枠の数字", "advisory-ads"]]) {
     await page.getByRole("button", { name: tab }).click();
     await page.waitForTimeout(400);
     await noOverflow(page, `${vp} ${name}`);
     await shot(page, `${vp}-${name}`);
   }
+  // 料金と受付の「楽譜ページの広告枠」のカード（受付・料金の追加・履歴）
+  await page.getByRole("button", { name: "料金と受付" }).click();
+  await page.waitForTimeout(300);
+  const adCard = page.getByRole("heading", { name: "楽譜ページの広告枠" }).locator("xpath=ancestor::section[1]");
+  check(`${vp}: settings has the ad slot card`, (await page.getByRole("heading", { name: "楽譜ページの広告枠" }).count()) === 1 && (await page.locator("#ad-price-cap").count()) === 1);
+  check(`${vp}: settings has no legacy ad unit field`, (await page.locator("#adv-unit, #adv-cap").count()) === 0);
+  await adCard.scrollIntoViewIfNeeded();
+  await adCard.screenshot({ path: `${outDir}/admin-${vp}-advisory-settings-ad.png` });
 
   // お問い合わせ: 絞り込み（URL に残る）→ 詳細 → テンプレート → プレビュー → 送信（未接続）
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
