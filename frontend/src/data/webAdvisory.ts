@@ -64,7 +64,7 @@ const ja: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
-    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。",
+    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。更新の手間はご自身の AI に任せ、空いた時間を楽器やお客様に向けていただくための顧問です。",
     forWhom: "以前に作ったホームページの更新を、そのたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方に向けています。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
     toPricing: "料金と払い方を見る",
   },
@@ -152,7 +152,7 @@ const en: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
-    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you.",
+    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you. It is designed so that your own AI takes care of the website chores, and you can spend the time you get back on instruments and customers.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
     toPricing: "See prices and payment options",
   },
