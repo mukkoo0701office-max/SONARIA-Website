@@ -69,7 +69,15 @@ export default function ShareListView({ copy, locale, links, ad }: { copy: Copy;
     window.history.replaceState(null, "", window.location.pathname);
   }
 
-  if (!ready) return <p className="text-sm text-muted">{copy.loading}</p>;
+  // 読み込み中も大見出しを出す（静的な HTML に h1 が無いと、検索エンジンと読み上げに見出しが届かない。2026-12-14 の SEO 点検）
+  // 共有か自分のリストかは開くまで分からないので、ここでは「楽譜リスト」の見出しにする
+  if (!ready)
+    return (
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-2xl font-bold text-navy sm:text-3xl">{copy.pageTitle}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{copy.loading}</p>
+      </div>
+    );
 
   const list = shared ?? mine;
   const btn =

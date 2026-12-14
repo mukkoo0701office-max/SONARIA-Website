@@ -20,7 +20,7 @@
   - 足りないファイルがあるときは、そろった分だけ送り、PDF とスクリプトは残す
   - 途中で止まったら、どこで何が起きたかを日本語で出す。もう一度実行すると「続きから」開ける
     （進み具合は ~/Library/Caches/straura_opener_<名前>.txt に残す）
-- ポストの場所（2026-12-14）：デスクトップの ポスト → iCloud Drive の直下の ポスト の順に探し、無ければ日本語で場所を聞く。
+- ポストの場所（2026-12-14）：デスクトップの ポスト → iCloud Drive の直下の ポスト の順に探す。見つからない Mac（MacBook Pro など）では止めずに進め、zip をダウンロードのフォルダに置いて、置いた場所を日本語で出す。
   道筋はシェル（$HOME）で文字として作り、path to・Finder の alias・POSIX file は使わない（iCloud 同期のデスクトップで -43 で止まったため）。
   全部そろって送れたら、ポストの 1_やること/楽譜 にある自分と同じ名前のファイルを mv で .済み へ移す
 - 前の回が残っていれば知らせる（~/Library/Caches/straura_opener_<名前>.lock の時刻。6 時間以内なら確認を出す）
@@ -80,17 +80,27 @@ try
 set stage to "ポストの場所を調べる"
 set homeDir to do shell script "printf %s \"$HOME\""
 set post to my findPost(homeDir)
-if post is "" then return
-set sendDir to post & "4_楽譜_送る/"
-set todoDir to post & "1_やること/楽譜/"
-set doneDir to todoDir & ".済み/"
 set dl to homeDir & "/Downloads/"
+-- 2026-12-14：ポストが見つからない Mac（MacBook Pro など）では止まらずに進め、zip はダウンロードのフォルダに置く
+set noPost to (post is "")
+if noPost then
+	set sendDir to dl
+	set sendLabel to "ダウンロードのフォルダ（" & dl & "）"
+	set todoDir to ""
+	set doneDir to ""
+else
+	set sendDir to post & "4_楽譜_送る/"
+	set sendLabel to "ポスト/4_楽譜_送る/"
+	set todoDir to post & "1_やること/楽譜/"
+	set doneDir to todoDir & ".済み/"
+end if
 
 -- このスクリプトの名前（zip・.done・進み具合の名前に使う）
 set baseName to "{base}"
 -- ポストの 1_やること/楽譜 にある自分と同じ名前のファイル。全部そろって送れたら、これを .済み へ移す
 -- （直接ダブルクリックしても、入口から動かしても同じ。入口は名前が 00_ で始まるので、ここでは動かない）
-set myFile to todoDir & baseName & ".applescript"
+set myFile to ""
+if not noPost then set myFile to todoDir & baseName & ".applescript"
 set cacheDir to homeDir & "/Library/Caches/"
 set progressFile to cacheDir & "straura_opener_" & baseName & ".txt"
 set lockFile to cacheDir & "straura_opener_" & baseName & ".lock"
@@ -119,7 +129,7 @@ try
 end try
 if saved > n then
 	tell current application to activate
-	set b to button returned of (display dialog "前回はすべての窓を開き終わっています。" & return & "zip を作ってポストへ送るところから始めますか？" buttons {{"最初から開く", "zip を作る"}} default button "zip を作る" with title scriptTitle)
+	set b to button returned of (display dialog "前回はすべての窓を開き終わっています。" & return & "zip を作って" & sendLabel & " へ送るところから始めますか？" buttons {{"最初から開く", "zip を作る"}} default button "zip を作る" with title scriptTitle)
 	if b is "zip を作る" then set startIndex to n + 1
 else if saved > 1 then
 	tell current application to activate
@@ -128,7 +138,7 @@ else if saved > 1 then
 end if
 if startIndex = 1 then
 	tell current application to activate
-	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
+	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にして" & sendLabel & " へ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
 	if b is "やめる" then
 		my clearLock(lockFile)
 		return
@@ -190,7 +200,7 @@ repeat while startIndex ≤ n
 		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「次へ」。今の窓を閉じて、次の分を開きます" buttons {{"ここでやめる", "次へ"}} default button "次へ" with title scriptTitle)
 	else
 		tell current application to activate
-		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「完了」。窓を閉じて、zip にしてポストへ送ります" buttons {{"完了"}} default button "完了" with title scriptTitle)
+		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「完了」。窓を閉じて、zip にして" & sendLabel & " へ送ります" buttons {{"完了"}} default button "完了" with title scriptTitle)
 	end if
 	my closeWindows(opened)
 	if btn is "ここでやめる" then
@@ -242,7 +252,8 @@ set stage to "zip を作ってポストへ送る"
 try
 	set stamp to do shell script "date +%Y%m%d-%H%M%S"
 	set zipPath to sendDir & baseName & "_" & stamp & ".zip"
-	do shell script "mkdir -p " & quoted form of sendDir & " " & quoted form of doneDir
+	do shell script "mkdir -p " & quoted form of sendDir
+	if not noPost then do shell script "mkdir -p " & quoted form of doneDir
 	do shell script "cd " & quoted form of dl & " && ls" & pats & " 2>/dev/null | sort -u | zip -q -j " & quoted form of zipPath & " -@"
 	set inZip to (do shell script "unzip -Z1 " & quoted form of zipPath & " | wc -l") as integer
 on error errMsg
@@ -260,7 +271,7 @@ end if
 
 if (count of missingNames) > 0 then
 	tell current application to activate
-	display dialog "" & got & " ファイルを ポスト/4_楽譜_送る/ に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
+	display dialog "" & got & " ファイルを " & sendLabel & " に送りました。" & return & "足りない " & (count of missingNames) & " ファイルをダウンロードしてから、もう一度実行してください（PDF とこのスクリプトは残しています）。" buttons {{"OK"}} default button "OK" with title scriptTitle
 	my clearLock(lockFile)
 	return
 end if
@@ -277,12 +288,13 @@ on error errMsg
 	set warn to warn & return & "・ダウンロードフォルダの PDF をゴミ箱へ移せませんでした（" & errMsg & "）。zip は送れているので、PDF は手で消して大丈夫です。"
 end try
 try
-	do shell script "touch " & quoted form of (doneDir & baseName & ".done")
+	if not noPost then do shell script "touch " & quoted form of (doneDir & baseName & ".done")
 	my saveProgress(progressFile, 0)
 end try
 my clearLock(lockFile)
 set moved to false
 try
+	if noPost then error "ポストが無いので移さない"
 	do shell script "test -e " & quoted form of myFile
 	try
 		do shell script "mkdir -p " & quoted form of doneDir & " && mv -f " & quoted form of myFile & " " & quoted form of doneDir
@@ -292,6 +304,7 @@ try
 	end try
 end try
 set msg to "全 " & n & " ファイルを ポスト/4_楽譜_送る/ に送りました。数時間以内にサイトへの受け入れが進みます。"
+if noPost then set msg to "ポストのフォルダが見つからなかったので、zip を " & sendLabel & " に置きました（" & zipPath & "）。" & return & "この zip を Mac mini のポスト/4_楽譜_送る/ に入れると、サイトへの受け入れが進みます。" & return & "Mac mini のポストにある同じ名前のスクリプト（" & baseName & "）は、その zip が届いたら Mac mini 側で「.済み」へ移します。"
 if moved then set msg to msg & return & "このスクリプトは「.済み」へ移しました。"
 tell current application to activate
 display dialog msg & warn buttons {{"OK"}} default button "OK" with title scriptTitle
@@ -312,7 +325,7 @@ on clearLock(p)
 	end try
 end clearLock
 
--- ポストのフォルダを探す。デスクトップ → iCloud Drive の直下の順。無ければ日本語で場所を聞く
+-- ポストのフォルダを探す。デスクトップ → iCloud Drive の Desktop → iCloud Drive の直下の順。無ければ "" を返す（聞かずに進み、zip はダウンロードのフォルダに置く）
 on findPost(homeDir)
 	set cands to {{homeDir & "/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/ポスト/"}}
 	repeat with c in cands
@@ -325,14 +338,8 @@ on findPost(homeDir)
 			return contents of c
 		end try
 	end repeat
-	tell current application to activate
-	try
-		set f to choose folder with prompt "「ポスト」のフォルダが見つかりません。ポストのフォルダ（中に「1_やること」と「4_楽譜_送る」があるフォルダ）を選んでください。"
-		return POSIX path of f
-	on error
-		display dialog "ポストのフォルダが選ばれなかったので、ここで止めました。ポストの場所を確かめてから、もう一度実行してください。" buttons {{"OK"}} default button "OK" with title scriptTitle
-		return ""
-	end try
+	-- 見つからなければ "" を返す（止めない。zip はダウンロードのフォルダに置く）
+	return ""
 end findPost
 
 -- 1 ページを新しい窓で開き、その窓の id を返す
