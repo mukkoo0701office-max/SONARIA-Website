@@ -77,8 +77,8 @@ test("リンク先の検査は、サーバー（validateApply の isAdLink）と
   // 文字数の上限はデータベースの check と同じ
   assert.equal(adTitleMax, 60);
   assert.equal(adBodyMax, 140);
-  assert.match(read("../../supabase/migrations/20261214000036_ad_standalone.sql"), /draft_title text check \(draft_title is null or char_length\(draft_title\) between 1 and 60\)/);
-  assert.match(read("../../supabase/migrations/20261214000036_ad_standalone.sql"), /draft_body text check \(draft_body is null or char_length\(draft_body\) between 1 and 140\)/);
+  assert.match(read("../../supabase/migrations/20261214000037_ad_standalone.sql"), /draft_title text check \(draft_title is null or char_length\(draft_title\) between 1 and 60\)/);
+  assert.match(read("../../supabase/migrations/20261214000037_ad_standalone.sql"), /draft_body text check \(draft_body is null or char_length\(draft_body\) between 1 and 140\)/);
 });
 
 test("決済画面の要点と規約・申込ページが食い違わない（申込と同時に支払い・確認のあとに掲載・不合格は返金・月の終わりで止める）", () => {
