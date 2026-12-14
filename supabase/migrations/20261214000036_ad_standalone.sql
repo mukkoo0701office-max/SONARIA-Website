@@ -69,17 +69,46 @@ as $$
 $$;
 revoke all on function private.ad_current_price() from public, anon, authenticated;
 
--- 分野の枠を使っている広告枠の数（審査待ち・表示中・一時停止。支払い前の申込も、決済画面の期限が切れるまで数える）
-create or replace function private.ad_category_used(p_category text)
+-- 広告枠だけの申込で選べる分野（楽譜ライブラリの分野の一覧 frontend/src/data/scores/categories.ts の id と同じ。
+-- _shared/advisory.ts の AD_CATEGORIES と同じ並び。食い違いは supabase/tests/advisory.test.mts が見つける）
+create or replace function private.ad_categories()
+returns text[]
+language sql
+immutable
+set search_path = ''
+as $$
+  select array['violin-solo', 'violin-piano', 'violin-duo', 'string-trio', 'string-quartet', 'string-orchestra', 'piano-chamber', 'concerto', 'viola', 'cello', 'etudes'];
+$$;
+revoke all on function private.ad_categories() from public, anon, authenticated;
+
+-- 分野の枠をふさいでいる広告枠か
+-- 表示中・一時停止は数える。pending は、支払い済み（契約が有効・支払いの失敗中）か、顧問のオプションの枠なら数える。
+-- 支払い前の申込（広告枠だけの契約が applied）は、作ってから 1 時間以内だけ数える。
+-- 決済画面の期限（30 分）を過ぎた申込が、期限切れの通知が届かないままでも分野をふさぎ続けないため（§10.2「支払い前の申込で分野がふさがる危険」）
+create or replace function private.ad_holds_slot(p_status text, p_created timestamptz, p_service text, p_contract_status text)
+returns boolean
+language sql
+stable
+set search_path = ''
+as $$
+  select p_status in ('active', 'paused')
+      or (p_status = 'pending' and (p_service <> 'ad' or p_contract_status in ('active', 'payment_failed') or p_created > now() - interval '1 hour'));
+$$;
+revoke all on function private.ad_holds_slot(text, timestamptz, text, text) from public, anon, authenticated;
+
+-- 分野の枠をふさいでいる広告枠の数（p_exclude の枠は数えない。承認のときの確かめ直し用）
+create or replace function private.ad_category_used(p_category text, p_exclude uuid default null)
 returns integer
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select count(*)::integer from public.ad_placements a where a.category = p_category and a.status in ('pending', 'active', 'paused');
+  select count(*)::integer from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
+  where a.category = p_category and a.id is distinct from p_exclude
+    and private.ad_holds_slot(a.status, a.created_at, c.service, c.status);
 $$;
-revoke all on function private.ad_category_used(text) from public, anon, authenticated;
+revoke all on function private.ad_category_used(text, uuid) from public, anon, authenticated;
 
 -- 申込ページの料金（誰でも読める）。返すのは「受付中か・月額・上限・満枠の分野」だけ（個人情報・他社の数は返さない）
 create or replace function public.ad_offer()
@@ -100,7 +129,8 @@ begin
     'reason', case when v_price.amount_jpy is null then 'prices_not_set' when not v_cfg.ad_accepting then 'paused' end,
     'amount', v_price.amount_jpy, 'monthlyCap', v_price.monthly_cap, 'portalUrl', v_cfg.portal_url,
     'full', coalesce((select jsonb_agg(x.category order by x.category) from (
-        select a.category from public.ad_placements a where a.status in ('pending', 'active', 'paused')
+        select a.category from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
+        where private.ad_holds_slot(a.status, a.created_at, c.service, c.status)
         group by a.category having count(*) >= 3) x), '[]'::jsonb));
 end;
 $$;
@@ -247,7 +277,8 @@ begin
       'session', v_row.stripe_checkout_session, 'plan', v_row.plan, 'months', v_row.months, 'amount', v_row.amount_jpy,
       'email', v_row.email, 'locale', v_row.locale);
   end if;
-  if coalesce(p_category, '') !~ '^[a-z0-9-]{1,40}$' then
+  -- 楽譜ライブラリの分野の一覧にある分野だけ
+  if p_category is null or not (p_category = any (private.ad_categories())) then
     raise exception 'invalid' using errcode = '22023';
   end if;
   if not private.tagged_rate_ok('ad_apply', p_ip, p_max) then
@@ -266,9 +297,10 @@ begin
   if private.ad_category_used(p_category) >= 3 then
     return jsonb_build_object('result', 'category_full');
   end if;
-  -- 1 社が同じ分野に持てるのは 1 枠だけ（会社は契約のメールで見分ける。顧問のオプションの枠も数える）
+  -- 1 社が同じ分野に持てるのは 1 枠だけ（会社は契約のメールで見分ける。顧問のオプションの枠も数える。数え方は満枠と同じ）
   if not p_test and exists (select 1 from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
-                            where a.category = p_category and a.status in ('pending', 'active', 'paused') and c.email_norm = v_email and not c.is_test) then
+                            where a.category = p_category and private.ad_holds_slot(a.status, a.created_at, c.service, c.status)
+                              and c.email_norm = v_email and not c.is_test) then
     return jsonb_build_object('result', 'already_active');
   end if;
   v_no := 'SA-' || to_char(now() at time zone 'Asia/Tokyo', 'YYMMDD') || '-' || upper(substr(md5(gen_random_uuid()::text), 1, 4));
@@ -360,7 +392,8 @@ begin
   if v_c.status <> 'active' then
     raise exception 'not_paid' using errcode = '22023';
   end if;
-  if (select count(*) from public.ad_placements a where a.category = v_pl.category and a.status in ('active', 'paused') and a.id <> v_pl.id) >= 3 then
+  -- 満枠の確かめ直し（数え方は申込と同じ。この枠は数えない）
+  if private.ad_category_used(v_pl.category, v_pl.id) >= 3 then
     raise exception 'category_full' using errcode = '22023';
   end if;
   update public.ad_placements set

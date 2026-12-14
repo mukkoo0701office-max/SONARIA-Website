@@ -176,8 +176,8 @@
 | 料金 | 履歴の表 `ad_prices`（`amount_jpy` 月額・`monthly_cap` 1か月の表示回数の上限・`effective_from`・`note`・`created_by`・`created_at`）。今日までに有効になった最新の行がいまの料金。管理人は `admin_ad_add_price` で行を足す。**値はまだ決まっていない（claude-hub #50）ので、移行では行を入れない** |
 | 受付 | `advisory_config.ad_accepting`（初期は停止）。料金の行が無い間は受付を始められない（`ad_price_not_set`）。受付停止・料金なしの間、申込は `closed` |
 | 申込ページの数字 | 公開の関数 `public.ad_offer()`。返すのは「受付中か・月額・上限・満枠の分野の一覧・ポータルの入口」だけ（個人情報・他社の数は返さない） |
-| 申込 | 公開の関数 `advisory` に `service: "ad"` で送る（分野・見出し 60 字・本文 140 字まで（空でもよい）・リンク先 https・金額・事業者名・担当者名・メール・同意）。中では `private.ad_apply`：回数の制限 → 受付中か・料金があるか → 画面の金額が今の料金と同じか → 分野の鍵をかけて満枠（3社）か → 同じメールでその分野に枠が無いか → 契約（`applied`）と枠（`pending`・審査待ち）を作る。申込の中身は表示用とは別の下書きの列（`draft_title`・`draft_body`・`draft_link_url`）に入れる。画像はフォームで受けない |
-| 支払い | そのまま Stripe Checkout（月払いのサブスク。金額はデータベースの値だけ）。商品は「STRAURA 楽譜ページの広告枠」（`stripe_product_ad_only`。顧問のオプションの商品とは別）。サブスクの印は `kind=advisory`・`contract_id`・`service=ad`（通知は契約の流れで扱う。枠にはサブスクを結ばない）。決済画面の要点は `checkoutTermsMessage` の `ad`、規約は `/ja/legal/ads/`（次の PR） |
+| 申込 | 公開の関数 `advisory` に `service: "ad"` で送る（分野・見出し 60 字・本文 140 字まで（空でもよい）・リンク先 https・金額・事業者名・担当者名・メール・同意）。分野は楽譜ライブラリの分野の一覧（`frontend/src/data/scores/categories.ts` の id）にあるものだけ。同じ一覧を `_shared/advisory.ts` の `AD_CATEGORIES` とデータベースの `private.ad_categories()` に持ち、食い違いはテスト（`advisory.test.mts`）が見つける。中では `private.ad_apply`：回数の制限 → 受付中か・料金があるか → 画面の金額が今の料金と同じか → 分野の鍵をかけて満枠（3社）か → 同じメールでその分野に枠が無いか → 契約（`applied`）と枠（`pending`・審査待ち）を作る。申込の中身は表示用とは別の下書きの列（`draft_title`・`draft_body`・`draft_link_url`）に入れる。画像はフォームで受けない |
+| 支払い | そのまま Stripe Checkout（月払いのサブスク。金額はデータベースの値だけ。決済画面の有効期限は約 30 分。顧問・更新サポートは今までどおり 23 時間）。商品は「STRAURA 楽譜ページの広告枠」（`stripe_product_ad_only`。顧問のオプションの商品とは別）。サブスクの印は `kind=advisory`・`contract_id`・`service=ad`（通知は契約の流れで扱う。枠にはサブスクを結ばない）。決済画面の要点は `checkoutTermsMessage` の `ad`、規約は `/ja/legal/ads/`（次の PR） |
 | 支払いのあと | Webhook で契約は `active`。枠は審査待ちのままで表示しない |
 | 合格 | 管理人が `public.admin_ad_approve(枠の ID)` を呼ぶ（Stripe は使わない）。支払い済み（契約が `active`）のときだけ。分野の鍵をかけて満枠を確かめ直し、下書きを表示用の列に写して枠を `active` にする。ここで初めて `ad_serve` に出る |
 | 不合格 | 管理画面から関数 `advisory-admin` の `ad_reject`（理由が要る）。中では `private.ad_reject`：枠を `stopped`・審査を `rejected` にして理由を残し、Stripe のサブスクの即時解約を待ち行列に入れてその場で行う（返金はしない）。出来事 `ad_rejected` に「返金は Stripe で手動」（`refund: manual_stripe`）と、支払いを特定できる情報（請求書の ID と金額・サブスク・顧客の ID）を残す。管理画面はこれを見せて「Stripe で返金してください」と案内する（次の PR）。返金の Stripe API を呼ぶ処理は作らない。支払い前の申込は断れない（決済画面の期限切れで自動で取りやめ） |
@@ -186,10 +186,19 @@
 | 支払われなかった申込 | 決済画面の期限切れで契約は `abandoned`、枠は `stopped`（分野の枠が空く）。決済画面を作れなかったときも同じ（`private.ad_apply_abandon`） |
 | 管理画面の一覧 | `admin_advisory_list` に `adReview`（支払い済みで審査待ちの枠の数）を足した。詳細（`admin_advisory_detail`）は枠の審査・下書き・不合格の理由と出来事を今までどおり返す |
 
-### 10.3 本番の前に（運営者）
+### 10.3 支払い前の申込で分野がふさがる危険と対策 [提案]
+
+- 危険: 1 分野は 3 社までで、申込の時点で枠を取る。支払わずに放っておかれた申込が分野の枠を持ち続けると、払う気のある別の会社が申し込めない。決済画面の有効期限が長い（顧問と同じ 23 時間）と、悪意が無くても 1 日近くふさがる。期限切れの通知（`checkout.session.expired`）が届かなかったときは、ずっとふさがる
+- 対策 1: 広告枠だけの申込の決済画面は約 30 分で切れる（`AD_CHECKOUT_TTL_SECONDS`。Stripe の下限が 30 分のため、時計のずれに備えて 31 分）。期限切れの通知で契約は `abandoned`、枠は `stopped` になり、分野が空く
+- 対策 2: 満枠の数え方（`private.ad_holds_slot`）。表示中・一時停止は数える。審査待ち（`pending`）は、支払い済み（契約が `active`・`payment_failed`）か顧問のオプションの枠なら数え、支払い前（広告枠だけの契約が `applied`）は**作ってから 1 時間以内だけ**数える。通知が届かなくても、1 時間で分野が空く
+- 同じ数え方を、申込の満枠の判定（`private.ad_category_used`）・同じ会社の 1 枠の判定・申込ページの満枠の一覧（`ad_offer`）・承認のときの確かめ直し（`admin_ad_approve`。承認する枠そのものは数えない）に使う
+- 残る危険: 同じ人が 1 時間ごとに申込を繰り返せば、支払わずに枠をふさぎ続けられる。申込の回数の制限（送信元ごと 1 時間あたり）で抑える。目立つようなら管理画面で見て対処する
+
+### 10.4 本番の前に（運営者）
 
 1. 月額と1か月の表示回数の上限を決める（claude-hub #50）。管理画面の「料金と受付」で入れる（次の PR）
 2. 規約（`/ja/legal/ads/`）・特定商取引法の表示・申込ページを固める（次の PR。法務の確認の扱いは顧問と同じ）
 3. カスタマーポータルの設定は顧問と同じ（§5。「キャンセル（期間の終わり）」を許可）
-4. 移行 `20261214000036_ad_standalone.sql` は、`advisory_contracts` の service の check を付け直す（DROP CONSTRAINT → ADD CONSTRAINT。データは消えない）のと、`ad_placements.unit_per_mille` の NOT NULL を外す。supabase-deploy の前に向山さんの YES が要る
-5. 受付を始める
+4. 不合格のときに返す額（全額か）を向山さんが決め、決済画面の要点の文（`checkoutTermsMessage` の `ad`。今は「お支払いいただいた料金をお返しします」）と広告枠の規約をそれに合わせる
+5. 移行 `20261214000036_ad_standalone.sql` は、`advisory_contracts` の service の check を付け直す（DROP CONSTRAINT → ADD CONSTRAINT。データは消えない）のと、`ad_placements.unit_per_mille` の NOT NULL を外す。supabase-deploy の前に向山さんの YES が要る
+6. 受付を始める

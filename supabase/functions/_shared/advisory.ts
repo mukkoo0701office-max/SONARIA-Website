@@ -16,6 +16,13 @@ export const SERVICES: readonly Service[] = ["advisory", "support", "ad"];
 /** 広告枠だけの申込の中身（表示用とは別の下書きとして保存し、管理人の承認で表示する。画像はフォームで受けない） */
 export type AdDraft = { category: string; title: string; body: string | null; link: string };
 export type ApplyInput = { service: Service; plan: Plan; amountShown: number; business: string; contact: string; email: string; locale: Locale; consent: true; ad?: AdDraft };
+/**
+ * 広告枠だけの申込で選べる分野。楽譜ライブラリの分野の一覧（frontend/src/data/scores/categories.ts の id）と同じ並び。
+ * データベースの private.ad_categories() も同じ一覧で確かめる。食い違いは supabase/tests/advisory.test.mts が見つける
+ */
+export const AD_CATEGORIES = [
+  "violin-solo", "violin-piano", "violin-duo", "string-trio", "string-quartet", "string-orchestra", "piano-chamber", "concerto", "viola", "cello", "etudes",
+] as const;
 /** 文字数（データベースの char_length と同じく、コードポイントで数える） */
 const chars = (s: string) => [...s].length;
 // 見出しは 1 行。本文は改行だけ許す（ほかの制御文字は断る）
@@ -57,7 +64,7 @@ export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { o
   let ad: AdDraft | undefined;
   if (service === "ad") {
     const category = typeof o.category === "string" ? o.category : "";
-    if (!CATEGORY.test(category)) errors.push("category");
+    if (!(AD_CATEGORIES as readonly string[]).includes(category)) errors.push("category");
     const title = str(o.title);
     if (chars(title) < 1 || chars(title) > 60 || CTRL_TITLE.test(title)) errors.push("title");
     const body = str(o.body);
@@ -74,6 +81,12 @@ export function validateApply(v: unknown): { ok: true; value: ApplyInput } | { o
 
 /** 決済画面（Checkout）の有効期限。Stripe の上限は 24 時間 */
 export const SUB_CHECKOUT_TTL_SECONDS = 23 * 60 * 60;
+/**
+ * 広告枠だけの申込の決済画面の有効期限（約 30 分）。支払い前の申込が分野の枠を長くふさがないため（設計 §10.2）。
+ * Stripe の下限は「作ってから 30 分」で、ちょうど 30 分だと時計のずれで断られることがあるので 1 分の余裕をとる。
+ * データベースは支払い前の申込を作ってから 1 時間まで満枠に数える（private.ad_holds_slot）
+ */
+export const AD_CHECKOUT_TTL_SECONDS = 31 * 60;
 
 export type SubscriptionCheckoutInput = {
   kind: "advisory" | "ad";
@@ -92,6 +105,8 @@ export type SubscriptionCheckoutInput = {
   termsMessage?: string;
   /** 印に足す商品の種類（広告枠だけの契約は "ad"。Stripe の画面で見分けるためだけ。通知の振り分けには使わない） */
   service?: "ad";
+  /** 決済画面の有効期限（秒）。無ければ SUB_CHECKOUT_TTL_SECONDS */
+  ttlSeconds?: number;
 };
 
 /**
@@ -150,7 +165,9 @@ export function subscriptionCheckoutParams(i: SubscriptionCheckoutInput): URLSea
   p.set("client_reference_id", i.id);
   p.set("success_url", i.successUrl);
   p.set("cancel_url", i.cancelUrl);
-  p.set("expires_at", String(i.nowSeconds + SUB_CHECKOUT_TTL_SECONDS));
+  const ttl = i.ttlSeconds ?? SUB_CHECKOUT_TTL_SECONDS;
+  if (!Number.isInteger(ttl) || ttl < 30 * 60 || ttl > 24 * 60 * 60) throw new Error("invalid_ttl");
+  p.set("expires_at", String(i.nowSeconds + ttl));
   p.set("allowed_payment_method_types[0]", "card");
   // 販売者は STRAURA（特定商取引法の表示）。Stripe が販売者になる Managed Payments は使わない
   p.set("managed_payments[enabled]", "false");
