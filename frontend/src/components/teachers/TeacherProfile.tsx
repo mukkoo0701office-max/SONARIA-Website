@@ -9,6 +9,7 @@ import { pagePaths } from "@/data/site";
 import type { Teacher } from "@/data/teachers";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
 import { useTeachers } from "@/lib/teachers/useTeachers";
+import { usePlaces } from "@/lib/places/usePlaces";
 
 // 講師の簡易プロフィール（承認済み B案）。
 // 静的書き出しのため、URL は /teachers/profile/?id=... とし、id はマウント後に読む。
@@ -19,6 +20,7 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
   const t = dict.teacherProfile;
   const tt = dict.teachers;
   const { status, teachers, retry } = useTeachers();
+  const places = usePlaces();
   const [id, setId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,6 +63,8 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
   }
 
   const pref = findPrefecture(teacher.prefectureCode);
+  // 市区町村は日本語のページだけ（データは日本語の名前しか持たない）
+  const municipalityName = locale === "ja" && teacher.municipalityCode ? places?.byCode.get(teacher.municipalityCode)?.name ?? null : null;
   // https:// のリンクだけを表示する（仕様 §6）
   const safeLinks = teacher.externalLinks.filter((l) => l.url.startsWith("https://"));
 
@@ -112,6 +116,7 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
           <dt className="mb-1.5 font-semibold">{t.area}</dt>
           <dd>
             {pref ? tr(pref, locale) : ""}
+            {municipalityName ? ` ${municipalityName}` : ""}
             {teacher.station ? ` · ${tt.nearestStation(tr(teacher.station, locale))}` : ""}
             {teacher.travel && <span className="block text-muted">{tt.travel(teacher.travel.minutes)}</span>}
           </dd>

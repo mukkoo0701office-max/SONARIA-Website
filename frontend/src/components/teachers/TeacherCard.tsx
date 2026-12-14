@@ -10,10 +10,15 @@ type Props = {
   locale: Locale;
   t: Dictionary["teachers"];
   profileHref: string;
+  /** 市区町村の名前（日本語のページだけ。データは日本語の名前しか持たないため） */
+  municipalityName?: string | null;
+  /** 名前の見出しの階層。地域の段の見出し（h2）の下に並ぶときは 3 */
+  headingLevel?: 2 | 3;
 };
 
 // 講師の検索結果カード。公開項目だけを表示し、料金・評価・順位は出さない（仕様 §5）
-export default function TeacherCard({ teacher, locale, t, profileHref }: Props) {
+export default function TeacherCard({ teacher, locale, t, profileHref, municipalityName, headingLevel = 2 }: Props) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   const pref = findPrefecture(teacher.prefectureCode);
 
   return (
@@ -33,13 +38,14 @@ export default function TeacherCard({ teacher, locale, t, profileHref }: Props) 
         )}
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-bold leading-snug">{tr(teacher.displayName, locale)}</h2>
+            <Heading className="text-base font-bold leading-snug">{tr(teacher.displayName, locale)}</Heading>
             {teacher.isDemo && (
               <span className="rounded-tag border border-line px-1.5 py-0.5 text-[10px] text-muted">{t.demoBadge}</span>
             )}
           </div>
           <p className="mt-0.5 text-xs text-muted">
             {pref ? tr(pref, locale) : ""}
+            {municipalityName ? ` ${municipalityName}` : ""}
             {teacher.station ? ` · ${t.nearestStation(tr(teacher.station, locale))}` : ""}
           </p>
           {teacher.travel && <p className="mt-0.5 text-xs text-muted">{t.travel(teacher.travel.minutes)}</p>}

@@ -47,7 +47,8 @@ test("公開プロフィール: 正しい形を受け付け、空の任意項目
   if (r.ok) {
     assert.equal(r.value.station, null);
     assert.equal(r.value.education.department, null);
-    assert.deepEqual(Object.keys(r.value).sort(), ["ageGroup", "audiences", "displayName", "education", "externalLinks", "formats", "gender", "instruments", "intro", "nameKana", "prefectureCode", "station", "travelMinutes"]);
+    assert.deepEqual(Object.keys(r.value).sort(), ["ageGroup", "audiences", "displayName", "education", "externalLinks", "formats", "gender", "instruments", "intro", "municipalityCode", "nameKana", "prefectureCode", "station", "travelMinutes"]);
+    assert.equal(r.value.municipalityCode, null);
   }
 });
 
@@ -57,6 +58,12 @@ test("公開プロフィール: 不正な値・料金の項目・卒業年を拒
   assert.equal(bad({ instruments: ["guitar"] }), false);
   assert.equal(bad({ instruments: ["violin", "violin"] }), false);
   assert.equal(bad({ prefectureCode: "48" }), false);
+  // 市区町村は任意。5 桁で、先頭 2 桁が都道府県と同じもの（claude-hub #232 段階2）
+  assert.equal(bad({ municipalityCode: "13113" }), true);
+  assert.equal(bad({ municipalityCode: "" }), true);
+  assert.equal(bad({ municipalityCode: "14101" }), false);
+  assert.equal(bad({ municipalityCode: "1311" }), false);
+  assert.equal(bad({ municipalityCode: "13000" }), false);
   assert.equal(bad({ travelMinutes: 45 }), false);
   assert.equal(bad({ externalLinks: ["http://example.com"] }), false);
   assert.equal(bad({ externalLinks: ["javascript:alert(1)"] }), false);
