@@ -5,7 +5,9 @@ import TeacherPhotoField, { type PhotoValue } from "@/components/teachers/Teache
 import type { Dictionary } from "@/data/dictionaries/types";
 import { musicSchools } from "@/data/musicSchools";
 import { prefectures } from "@/data/prefectures";
-import { audiences, instrumentCategories, instrumentCategoryOf, lessonFormats, type Instrument } from "@/data/teachers";
+import AreaPicker from "@/components/places/AreaPicker";
+import type { PlacesData } from "@/lib/places/areas";
+import { audiences, instrumentCategories, instrumentCategoryOf, type Instrument } from "@/data/teachers";
 import { tr, type Locale } from "@/lib/i18n";
 import { ageGroups, genders, travels, type PublicErrorKey, type TeacherPublicFieldsState } from "@/lib/teachers/form";
 import { isHttpsUrl, TEACHER_INTRO_MAX, TEACHER_LINKS_MAX } from "@/lib/teachers/rules";
@@ -39,6 +41,7 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
     nameKana: t.errors.nameKana,
     instruments: t.errors.instruments,
     prefecture: t.errors.prefecture,
+    visiting: t.errors.visiting,
     formats: t.errors.formats,
     audiences: t.errors.audiences,
     school: t.errors.school,
@@ -48,6 +51,9 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
   };
   const err = (k: PublicErrorKey) => showErrors && errors[k] && errorText[k];
 
+  // 並び（2026-12-13 運営者の決定・claude-hub #232 段階3）: 必須の項目を先に、任意の項目を後ろにまとめる。
+  // 学歴は 大学名 → 専攻 → 在学・卒業（2択のタップ）。レッスンは 出張する／しない を先に聞き、「する」のときだけ範囲を聞く。
+  // 登録フォームと変更フォーム（/teachers/edit/）は、この部品を共有するので同じ並びになる
   return (
     <section className="grid min-w-0 gap-5 rounded-card border border-line bg-card p-5 sm:p-6">
       <div>
@@ -58,8 +64,6 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
         <TextField id="tr-display" label={t.displayName} value={s.displayName} onChange={set.setDisplayName} required labels={labels} error={err("displayName")} placeholder={t.displayNamePlaceholder} maxLength={60} />
         <TextField id="tr-kana" label={t.nameKana} value={s.nameKana} onChange={set.setNameKana} required labels={labels} error={err("nameKana")} placeholder={t.nameKanaPlaceholder} maxLength={60} />
       </div>
-
-      <TeacherPhotoField id="tr-photo" dict={dict} value={photo} onChange={onPhoto} status={photoStatus} currentUrl={currentPhotoUrl} showErrors={showErrors} />
 
       <CheckCards
         name="tr-instruments"
@@ -74,23 +78,60 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
         columns="grid-cols-2 sm:grid-cols-4 lg:grid-cols-5"
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="min-w-0">
-          <label htmlFor="tr-pref" className="text-[14px] font-bold">
-            {t.prefecture} <Req t={f.required} />
-          </label>
-          <select id="tr-pref" value={s.prefecture} onChange={(e) => set.setPrefecture(e.target.value)} aria-invalid={!!err("prefecture")} aria-describedby={err("prefecture") ? "err-tr-pref" : undefined} className={`${inputClass} mt-2`}>
-            <option value="">{t.prefectureSelect}</option>
-            {prefectures.map((p) => (
-              <option key={p.code} value={p.code}>
-                {tr(p, locale)}
-              </option>
-            ))}
-          </select>
-          <FieldError id="err-tr-pref" text={err("prefecture")} />
-        </div>
-        <TextField id="tr-station" label={t.station} value={s.station} onChange={set.setStation} labels={labels} placeholder={t.stationPlaceholder} maxLength={60} />
-        <div className="min-w-0">
+      {/* 学歴: 大学名 → 専攻 → 在学・卒業 */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {/* 大学名: 候補（音楽大学・音楽学部）から選ぶか、そのまま入力する。候補にない学校もそのまま送れる */}
+        <TextField id="tr-school" label={t.school} value={s.school} onChange={set.setSchool} required labels={labels} error={err("school")} placeholder={t.schoolPlaceholder} help={t.schoolHelp} maxLength={100} list="tr-school-list" />
+        <datalist id="tr-school-list">
+          {musicSchools.map((name) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
+        <TextField id="tr-dept" label={t.department} value={s.department} onChange={set.setDepartment} labels={labels} placeholder={t.departmentPlaceholder} maxLength={100} />
+      </div>
+      <RadioCards
+        name="tr-enrollment"
+        legend={t.enrollment}
+        options={(["student", "graduate"] as const).map((v) => ({ value: v, label: t.enrollmentOptions[v] }))}
+        value={s.enrollment}
+        onChange={set.setEnrollment}
+        labels={labels}
+        required
+        error={err("enrollment")}
+        columns="grid-cols-2 sm:max-w-md"
+      />
+
+      {/* 地域は講師検索と同じ部品（都道府県 → 市区町村の予測入力。claude-hub #232 段階2）。市区町村は任意 */}
+      <AreaPicker
+        locale={locale}
+        idPrefix="tr-area"
+        value={{ pref: s.prefecture, muni: s.municipality }}
+        onChange={(v) => {
+          set.setPrefecture(v.pref);
+          set.setMunicipality(v.muni);
+        }}
+        allLabel={t.prefectureSelect}
+        requiredMark={<Req t={f.required} />}
+        optionalMark={<Opt t={f.optional} />}
+        prefError={err("prefecture")}
+        labelClassName="text-[14px] font-bold"
+        fieldClassName={`${inputClass} mt-2`}
+      />
+
+      {/* レッスン: 出張する／しない を先に。「する」のときだけ範囲 */}
+      <RadioCards
+        name="tr-visiting"
+        legend={t.visiting}
+        options={(["yes", "no"] as const).map((v) => ({ value: v, label: t.visitingOptions[v] }))}
+        value={s.visiting}
+        onChange={set.setVisiting}
+        labels={labels}
+        required
+        error={err("visiting")}
+        columns="grid-cols-2 sm:max-w-md"
+      />
+      {s.visiting === "yes" && (
+        <div className="min-w-0 sm:max-w-md">
           <label htmlFor="tr-travel" className="text-[14px] font-bold">
             {t.travel} <Opt t={f.optional} />
           </label>
@@ -102,11 +143,55 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
             ))}
           </select>
         </div>
-      </div>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <CheckCards name="tr-formats" legend={t.formats} options={lessonFormats.map((v) => ({ value: v, label: tt.formats[v] }))} values={s.formats} onChange={set.setFormats} labels={labels} required error={err("formats")} columns="grid-cols-1 sm:grid-cols-3" />
+        <CheckCards
+          name="tr-formats"
+          legend={t.formatsOther}
+          help={t.formatsOtherHelp}
+          options={(["in_person", "online"] as const).map((v) => ({ value: v, label: t.formatsOtherOptions[v] }))}
+          values={s.formats}
+          onChange={set.setFormats}
+          labels={labels}
+          required={s.visiting !== "yes"}
+          error={err("formats")}
+          columns="grid-cols-2"
+        />
         <CheckCards name="tr-audiences" legend={t.audiences} options={audiences.map((v) => ({ value: v, label: tt.audiences[v] }))} values={s.targets} onChange={set.setTargets} labels={labels} required error={err("audiences")} columns="grid-cols-2" />
+      </div>
+
+      <div className="min-w-0">
+        <label htmlFor="tr-intro" className="text-[14px] font-bold">
+          {t.intro} <Req t={f.required} />
+        </label>
+        <p className="mt-1 text-[12px] text-muted">{t.introHelp(TEACHER_INTRO_MAX)}</p>
+        <textarea
+          id="tr-intro"
+          rows={4}
+          maxLength={TEACHER_INTRO_MAX}
+          value={s.intro}
+          onChange={(e) => set.setIntro(e.target.value)}
+          placeholder={t.introPlaceholder}
+          aria-invalid={!!err("intro")}
+          aria-describedby={err("intro") ? "err-tr-intro" : undefined}
+          className={`${inputClass} mt-2`}
+        />
+        <p className="mt-1 text-right text-[12px] tabular-nums text-muted" aria-live="polite">
+          {s.intro.length} / {TEACHER_INTRO_MAX}
+        </p>
+        <FieldError id="err-tr-intro" text={err("intro")} />
+      </div>
+
+      {/* ここから任意の項目 */}
+      <div className="border-t border-line pt-5">
+        <h3 className="text-[15px] font-bold">{t.optionalHeading}</h3>
+        <p className="mt-1 text-[13px] text-muted">{t.optionalHelp}</p>
+      </div>
+      <TeacherPhotoField id="tr-photo" dict={dict} value={photo} onChange={onPhoto} status={photoStatus} currentUrl={currentPhotoUrl} showErrors={showErrors} />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField id="tr-station" label={t.station} value={s.station} onChange={set.setStation} labels={labels} placeholder={t.stationPlaceholder} maxLength={60} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -134,50 +219,6 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
             ))}
           </select>
         </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        {/* 大学名: 候補（音楽大学・音楽学部）から選ぶか、そのまま入力する。候補にない学校もそのまま送れる */}
-        <TextField id="tr-school" label={t.school} value={s.school} onChange={set.setSchool} required labels={labels} error={err("school")} placeholder={t.schoolPlaceholder} help={t.schoolHelp} maxLength={100} list="tr-school-list" />
-        <datalist id="tr-school-list">
-          {musicSchools.map((name) => (
-            <option key={name} value={name} />
-          ))}
-        </datalist>
-        <RadioCards
-          name="tr-enrollment"
-          legend={t.enrollment}
-          options={(["student", "graduate"] as const).map((v) => ({ value: v, label: t.enrollmentOptions[v] }))}
-          value={s.enrollment}
-          onChange={set.setEnrollment}
-          labels={labels}
-          required
-          error={err("enrollment")}
-          columns="grid-cols-2"
-        />
-        <TextField id="tr-dept" label={t.department} value={s.department} onChange={set.setDepartment} labels={labels} placeholder={t.departmentPlaceholder} maxLength={100} />
-      </div>
-
-      <div className="min-w-0">
-        <label htmlFor="tr-intro" className="text-[14px] font-bold">
-          {t.intro} <Req t={f.required} />
-        </label>
-        <p className="mt-1 text-[12px] text-muted">{t.introHelp(TEACHER_INTRO_MAX)}</p>
-        <textarea
-          id="tr-intro"
-          rows={4}
-          maxLength={TEACHER_INTRO_MAX}
-          value={s.intro}
-          onChange={(e) => set.setIntro(e.target.value)}
-          placeholder={t.introPlaceholder}
-          aria-invalid={!!err("intro")}
-          aria-describedby={err("intro") ? "err-tr-intro" : undefined}
-          className={`${inputClass} mt-2`}
-        />
-        <p className="mt-1 text-right text-[12px] tabular-nums text-muted" aria-live="polite">
-          {s.intro.length} / {TEACHER_INTRO_MAX}
-        </p>
-        <FieldError id="err-tr-intro" text={err("intro")} />
       </div>
 
       <fieldset className="min-w-0" data-error={!!err("links") || undefined}>
@@ -213,25 +254,28 @@ export default function TeacherPublicFields({ locale, dict, fields, showErrors, 
 }
 
 /** 確認画面の行（公開プロフィール） */
-export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, locale: Locale, photoLabel: string): [string, string][] {
+export function publicRows(fields: TeacherPublicFieldsState, dict: Dictionary, locale: Locale, photoLabel: string, places: PlacesData | null = null): [string, string][] {
   const t = dict.teacherRegister;
   const tt = dict.teachers;
   const s = fields.state;
   const join = (xs: string[]) => xs.join(locale === "ja" ? "、" : ", ");
   return [
+    // フォームと同じ順（必須が先、任意が後ろ。学歴は 大学名 → 専攻 → 在学・卒業）
     [t.displayName, s.displayName.trim()],
     [t.nameKana, s.nameKana.trim()],
-    [t.photo, photoLabel],
     [t.instruments, join(s.instruments.map((i) => tt.instruments[i]))],
+    [t.school, [s.school.trim(), s.department.trim(), s.enrollment ? t.enrollmentOptions[s.enrollment] : ""].filter(Boolean).join(" / ")],
     [t.prefecture, tr(prefectures.find((p) => p.code === s.prefecture), locale)],
-    [t.station, s.station.trim() || "—"],
-    [t.travel, t.travelOptions[s.travel]],
-    [t.formats, join(s.formats.map((v) => tt.formats[v]))],
+    [dict.areaPicker.municipality, (s.municipality && places?.byCode.get(s.municipality)?.name) || "—"],
+    [t.visiting, s.visiting ? t.visitingOptions[s.visiting] : "—"],
+    ...(s.visiting === "yes" ? ([[t.travel, t.travelOptions[s.travel]]] as [string, string][]) : []),
+    [t.formatsOther, join((["in_person", "online"] as const).filter((v) => s.formats.includes(v)).map((v) => t.formatsOtherOptions[v])) || "—"],
     [t.audiences, join(s.targets.map((v) => tt.audiences[v]))],
+    [t.intro, s.intro.trim()],
+    [t.photo, photoLabel],
+    [t.station, s.station.trim() || "—"],
     [t.ageGroup, t.ageGroupOptions[s.ageGroup]],
     [t.gender, t.genderOptions[s.gender]],
-    [t.school, [s.school.trim(), s.enrollment ? t.enrollmentOptions[s.enrollment] : "", s.department.trim()].filter(Boolean).join(" / ")],
-    [t.intro, s.intro.trim()],
     [t.links, s.filledLinks.join("\n") || "—"],
   ];
 }

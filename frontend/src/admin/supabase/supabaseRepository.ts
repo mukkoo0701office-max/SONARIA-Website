@@ -256,7 +256,7 @@ type TeacherDirRow = {
   photo_public_path: string | null; photo_upload_path: string | null; photo_review: TeacherDirectoryInfo["photoReview"]; photo_reason: string | null;
   check_state: TeacherDirectoryInfo["checkState"]; last_check: Record<string, unknown> | null; published_at: string | null;
   // 今の公開プロフィール（講師本人の変更・管理人の反映が入った値）
-  display_name: string; name_kana: string; instruments: string[]; prefecture_code: string; station: string | null; travel_minutes: number | null;
+  display_name: string; name_kana: string; instruments: string[]; prefecture_code: string; municipality_code: string | null; station: string | null; travel_minutes: number | null;
   formats: string[]; age_group: string; school: string; enrollment: "student" | "graduate"; department: string | null; intro: string; external_links: string[];
 };
 
@@ -271,6 +271,7 @@ function toTeacherProfile(pub: Obj): TeacherProfile {
     education: { school: str(edu.school), enrollment: edu.enrollment === "student" ? "student" : "graduate", department: str(edu.department) || undefined, gradYear: str(edu.gradYear) || undefined },
     instruments: Array.isArray(pub.instruments) ? pub.instruments.map(str) : [],
     prefectureCode: str(pub.prefectureCode),
+    municipalityCode: str(pub.municipalityCode) || undefined,
     station: str(pub.station) || undefined,
     travel: { available: minutes != null, minutes },
     formats: (Array.isArray(pub.formats) ? pub.formats.map(str) : []) as TeacherProfile["formats"],
@@ -336,7 +337,7 @@ function toTeacher(row: Row, dir?: TeacherDirRow): TeacherApplication {
 /** 講師のデータの今の公開プロフィール（申請の内容ではなく、反映済みの値） */
 function currentProfileOf(d: TeacherDirRow): Partial<TeacherProfile> {
   return toTeacherProfile({
-    displayName: d.display_name, nameKana: d.name_kana, instruments: d.instruments, prefectureCode: d.prefecture_code, station: d.station,
+    displayName: d.display_name, nameKana: d.name_kana, instruments: d.instruments, prefectureCode: d.prefecture_code, municipalityCode: d.municipality_code, station: d.station,
     travelMinutes: d.travel_minutes, formats: d.formats, ageGroup: d.age_group, intro: d.intro, externalLinks: d.external_links,
     education: { school: d.school, enrollment: d.enrollment, department: d.department },
   });
@@ -566,7 +567,7 @@ export function createSupabaseRepository(): AdminRepository {
       // 講師ディレクトリのデータ（決定 0014）。表がまだ無いデータベース（マイグレーションの反映前）では空として扱う
       let dirs: TeacherDirRow[] = [];
       try {
-        dirs = await rest<TeacherDirRow[]>("teacher_profiles?select=id,submission_id,status,phone,verification,verification_evidence,doc_status,pending_public,pending_since,content_review,content_reason,photo_public_path,photo_upload_path,photo_review,photo_reason,check_state,last_check,published_at,display_name,name_kana,instruments,prefecture_code,station,travel_minutes,formats,age_group,school,enrollment,department,intro,external_links&limit=1000");
+        dirs = await rest<TeacherDirRow[]>("teacher_profiles?select=id,submission_id,status,phone,verification,verification_evidence,doc_status,pending_public,pending_since,content_review,content_reason,photo_public_path,photo_upload_path,photo_review,photo_reason,check_state,last_check,published_at,display_name,name_kana,instruments,prefecture_code,municipality_code,station,travel_minutes,formats,age_group,school,enrollment,department,intro,external_links&limit=1000");
       } catch (e) {
         if (!(e instanceof SupabaseError && e.status === 404)) throw e;
       }
