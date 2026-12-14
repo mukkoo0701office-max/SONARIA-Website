@@ -196,7 +196,7 @@ test("広告枠の申込の検査: 正しい入力は通り、払い方は月払
 
 test("広告枠の申込の検査: 分野・見出し・本文・リンク先・払い方が違えば通らない", () => {
   const bad: [string, unknown][] = [
-    ["category", "../x"], ["category", ""], ["category", undefined],
+    ["category", "../x"], ["category", ""], ["category", undefined], ["category", "piano-solo"], ["category", "Violin-solo"],
     ["title", ""], ["title", "あ".repeat(61)], ["title", "改行\nあり"],
     ["body", "あ".repeat(141)], ["body", "タブ\tあり"],
     ["link", "http://example.com/"], ["link", "https://example.com/a b"], ["link", 'https://example.com/"x'], ["link", "javascript:alert(1)"],
@@ -242,4 +242,31 @@ test("決済画面の契約の要点（広告枠だけ）: 支払いのあとの
   assert.ok(m.length <= 1200);
   // 広告枠は月払いだけ
   assert.throws(() => checkoutTermsMessage({ service: "ad", amount: 33000, months: 6, termsUrl: url }));
+});
+
+test("広告枠の分野: 楽譜ライブラリの分野の一覧（frontend）・データベースの一覧と同じ", async () => {
+  const { AD_CATEGORIES } = await import("../functions/_shared/advisory.ts");
+  const { categoryDefs } = await import("../../frontend/src/data/scores/categories.ts");
+  assert.deepEqual([...AD_CATEGORIES], categoryDefs.map((c: { id: string }) => c.id));
+  // データベースの private.ad_categories()（移行の中の配列）も同じ並び
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const dir = new URL("../migrations/", import.meta.url);
+  const latest = readdirSync(dir).filter((f) => /\.sql$/.test(f)).sort()
+    .map((f) => readFileSync(new URL(f, dir), "utf8"))
+    .filter((t) => t.includes("function private.ad_categories()")).at(-1);
+  assert.ok(latest, "private.ad_categories() が見つからない");
+  const m = /function private\.ad_categories\(\)[\s\S]*?select array\[([^\]]*)\]/.exec(latest!);
+  assert.ok(m);
+  assert.deepEqual(m![1].split(",").map((x) => x.trim().replace(/^'|'$/g, "")), [...AD_CATEGORIES]);
+});
+
+test("広告枠だけの決済画面の有効期限は約 30 分（Stripe の下限 30 分を割らない）。顧問は今のまま 23 時間", async () => {
+  const { AD_CHECKOUT_TTL_SECONDS, SUB_CHECKOUT_TTL_SECONDS } = await import("../functions/_shared/advisory.ts");
+  const base = { kind: "advisory" as const, id: "c", contractId: "c", product: "prod_A", amount: 5500, months: 1, customer: null, email: null, locale: "ja", successUrl: "s", cancelUrl: "c", nowSeconds: 1000 };
+  assert.ok(AD_CHECKOUT_TTL_SECONDS >= 30 * 60 && AD_CHECKOUT_TTL_SECONDS <= 32 * 60);
+  // データベースは支払い前の申込を 1 時間まで満枠に数えるので、決済画面はそれより先に切れる
+  assert.ok(AD_CHECKOUT_TTL_SECONDS < 60 * 60);
+  assert.equal(subscriptionCheckoutParams({ ...base, service: "ad", ttlSeconds: AD_CHECKOUT_TTL_SECONDS }).get("expires_at"), String(1000 + AD_CHECKOUT_TTL_SECONDS));
+  assert.equal(subscriptionCheckoutParams(base).get("expires_at"), String(1000 + SUB_CHECKOUT_TTL_SECONDS));
+  assert.throws(() => subscriptionCheckoutParams({ ...base, ttlSeconds: 60 }));
 });

@@ -200,7 +200,7 @@ await check("広告: 顧問のオプションの広告枠はもう作れない�
   const userId = psql("select user_id from public.admins limit 1");
   const a = psql("select id from public.advisory_contracts where email = 'ci-ad-a@example.com'");
   const before = psql("select count(*) from public.ad_placements");
-  assert.throws(() => execFileSync("psql", [DB_URL, "-v", "ON_ERROR_STOP=1", "-tAc", `select private.ad_prepare('${a}', '${userId}', 'cello-duo')`], { stdio: "pipe" }), /ad_option_closed/);
+  assert.throws(() => execFileSync("psql", [DB_URL, "-v", "ON_ERROR_STOP=1", "-tAc", `select private.ad_prepare('${a}', '${userId}', 'piano-chamber')`], { stdio: "pipe" }), /ad_option_closed/);
   assert.equal(psql("select count(*) from public.ad_placements"), before);
 });
 
@@ -276,7 +276,7 @@ const psqlAll = (q) => execFileSync("psql", [DB_URL, "-v", "ON_ERROR_STOP=1", "-
 const asAdmin = (q) => psqlAll(`select set_config('request.jwt.claim.sub', '${ADMIN}', false); ${q}`).at(-1);
 let adIp = 0;
 const adApply = (o = {}) => {
-  const v = { category: "piano-solo", amount: 5500, email: "ci-sa1@example.com", title: "架空の店の広告", body: "架空の本文", link: "https://example.com/sa", test: false, ...o };
+  const v = { category: "violin-piano", amount: 5500, email: "ci-sa1@example.com", title: "架空の店の広告", body: "架空の本文", link: "https://example.com/sa", test: false, ...o };
   const body = v.body === null ? "null" : `'${v.body}'`;
   return JSON.parse(psql(`select private.ad_apply(gen_random_uuid(), '198.51.100.${100 + (adIp++ % 100)}', 50, '${v.category}', ${v.amount}, '架空の楽器店', 'テスト 担当',
     '${v.email}', 'ja', '${v.title}', ${body}, '${v.link}', ${v.test})::text`));
@@ -341,7 +341,7 @@ await check("広告枠だけ: 受付を始める → 申込フォームの入口
   const r = await fetch(`${API_URL}/functions/v1/advisory`, {
     method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, apikey: ANON_KEY, "Idempotency-Key": crypto.randomUUID() },
     body: JSON.stringify({ service: "ad", amountShown: 5500, business: "架空の店", contact: "テスト 担当", email: "ci-sa0@example.com", locale: "ja", consent: true,
-      category: "piano-solo", title: "架空の広告", body: "架空の本文", link: "https://example.com/" }),
+      category: "violin-piano", title: "架空の広告", body: "架空の本文", link: "https://example.com/" }),
   });
   assert.equal(r.status, 503);
   assert.equal((await r.json()).error, "card_unavailable");
@@ -363,7 +363,7 @@ await check("広告枠だけ: 申込 → 契約（SA-・月払い・最低期間
   assert.equal(adStatus(sa1.placement_id), "pending:waiting");
   assert.equal(psql(`select coalesce(title, '-') || ':' || draft_title || ':' || draft_link_url || ':' || monthly_cap || ':' || amount_jpy from public.ad_placements where id = '${sa1.placement_id}'`),
     "-:架空の店の広告:https://example.com/sa:3000:5500");
-  assert.deepEqual(await serveTitles("piano-solo", 3), [null, null, null]);
+  assert.deepEqual(await serveTitles("violin-piano", 3), [null, null, null]);
 });
 
 await check("広告枠だけ: 支払い（Webhook）で契約は有効。枠は審査待ちのままで表示しない。管理画面の一覧に審査待ちが出る", async () => {
@@ -371,7 +371,7 @@ await check("広告枠だけ: 支払い（Webhook）で契約は有効。枠は�
   assert.equal(status(sa1.contract_id), "active");
   assert.equal(adStatus(sa1.placement_id), "pending:waiting");
   assert.equal(psql(`select stripe_subscription || ':' || coalesce((select a.stripe_subscription from public.ad_placements a where a.id = '${sa1.placement_id}'), '') from public.advisory_contracts where id = '${sa1.contract_id}'`), "sub_ci_sa1:");
-  assert.deepEqual(await serveTitles("piano-solo", 3), [null, null, null]);
+  assert.deepEqual(await serveTitles("violin-piano", 3), [null, null, null]);
   const list = JSON.parse(asAdmin("select public.admin_advisory_list()::text"));
   const row = list.find((x) => x.id === sa1.contract_id);
   assert.equal(row.service, "ad");
@@ -385,7 +385,7 @@ await check("広告枠だけ: 管理人の承認で下書きが表示用に写�
   assert.equal(pl.review_status, "approved");
   assert.equal(pl.title, "架空の店の広告");
   assert.equal(pl.link_url, "https://example.com/sa");
-  const t = await serveTitles("piano-solo", 3);
+  const t = await serveTitles("violin-piano", 3);
   assert.equal(t.filter((x) => x === "架空の店の広告").length, 1);
   assert.equal(t.filter((x) => x === null).length, 2);
   assert.throws(() => asAdmin(`select public.admin_ad_approve('${sa1.placement_id}')`), /invalid_state/);
@@ -396,11 +396,11 @@ await check("広告枠だけ: 支払いの失敗中は表示から外れ、支�
   await webhook("invoice.payment_failed", { id: "in_ci_sa1f", customer: "cus_ci_sa1", amount_due: 5500, attempt_count: 1,
     parent: { subscription_details: { subscription: "sub_ci_sa1", metadata: meta } }, lines: { data: [{ period: { start: now + MONTH, end: now + 2 * MONTH } }] } });
   assert.equal(status(sa1.contract_id), "payment_failed");
-  assert.deepEqual(await serveTitles("piano-solo", 3), [null, null, null]);
+  assert.deepEqual(await serveTitles("violin-piano", 3), [null, null, null]);
   await webhook("invoice.paid", { id: "in_ci_sa1f", customer: "cus_ci_sa1", amount_paid: 5500, attempt_count: 2,
     parent: { subscription_details: { subscription: "sub_ci_sa1", metadata: meta } }, lines: { data: [{ period: { start: now + MONTH, end: now + 2 * MONTH } }] } });
   assert.equal(status(sa1.contract_id), "active");
-  assert.equal((await serveTitles("piano-solo", 3)).filter((x) => x === "架空の店の広告").length, 1);
+  assert.equal((await serveTitles("violin-piano", 3)).filter((x) => x === "架空の店の広告").length, 1);
 });
 
 await check("広告枠だけ: 同じお客さまの顧問が解約になっても、広告枠だけの契約は止まらない", async () => {
@@ -433,12 +433,12 @@ await check("広告枠だけ: 管理人の「月の終わりで止める」→ �
     metadata: { kind: "advisory", contract_id: sa1.contract_id }, items: { data: [] } });
   assert.equal(psql(`select status || ':' || cancel_reason from public.advisory_contracts where id = '${sa1.contract_id}'`), "cancelled:admin");
   assert.equal(adStatus(sa1.placement_id), "stopped:approved");
-  assert.deepEqual(await serveTitles("piano-solo", 3), [null, null, null]);
+  assert.deepEqual(await serveTitles("violin-piano", 3), [null, null, null]);
   assert.equal(psql(`select count(*) from public.advisory_invoices where contract_id = '${sa1.contract_id}' and status = 'paid'`), "2");
 });
 
 await check("広告枠だけ: お客さまがポータルで止めた解約は、理由: お客さま", async () => {
-  const c = adApply({ category: "viola-solo", email: "ci-sa3@example.com" });
+  const c = adApply({ category: "viola", email: "ci-sa3@example.com" });
   await payAd(c.contract_id, 3);
   await webhook("customer.subscription.deleted", { id: "sub_ci_sa3", customer: "cus_ci_sa3", status: "canceled", cancellation_details: { reason: "cancellation_requested" },
     metadata: { kind: "advisory", contract_id: c.contract_id }, items: { data: [] } });
@@ -447,7 +447,7 @@ await check("広告枠だけ: お客さまがポータルで止めた解約は�
 });
 
 await check("広告枠だけ: 不合格 → 枠は止まり表示しない・Stripe のサブスクの即時解約が待ち行列に入る・返金は Stripe で手動（記録に支払いの情報）", async () => {
-  const c = adApply({ category: "cello-solo", email: "ci-sa2@example.com", title: "架空の不合格の広告", body: null });
+  const c = adApply({ category: "cello", email: "ci-sa2@example.com", title: "架空の不合格の広告", body: null });
   assert.equal(c.result, "accepted");
   assert.equal(psql(`select coalesce(draft_body, '-') from public.ad_placements where id = '${c.placement_id}'`), "-");
   // 支払い前は断れない（決済画面の期限切れで自動で取りやめになる）
@@ -463,7 +463,7 @@ await check("広告枠だけ: 不合格 → 枠は止まり表示しない・Str
   assert.equal(psql(`select data ->> 'refund' || ':' || (data -> 'invoices' -> 0 ->> 'invoice') || ':' || (data ->> 'subscription') from public.advisory_events
     where placement_id = '${c.placement_id}' and action = 'ad_rejected'`), "manual_stripe:in_ci_sa2:sub_ci_sa2");
   assert.equal(psql("select op || ':' || status from public.advisory_stripe_ops where subscription = 'sub_ci_sa2'"), "cancel_now:pending");
-  assert.deepEqual(await serveTitles("cello-solo", 3), [null, null, null]);
+  assert.deepEqual(await serveTitles("cello", 3), [null, null, null]);
   assert.throws(() => asAdmin(`select public.admin_ad_approve('${c.placement_id}')`), /invalid_state/);
   // Stripe の解約の通知で契約も解約（理由: 管理人）
   await webhook("customer.subscription.deleted", { id: "sub_ci_sa2", customer: "cus_ci_sa2", status: "canceled", cancellation_details: { reason: "cancellation_requested" },
@@ -472,19 +472,49 @@ await check("広告枠だけ: 不合格 → 枠は止まり表示しない・Str
 });
 
 await check("広告枠だけ: 1つの分野は3社まで・同じ会社は1枠まで。満枠は申込ページに出る。決済画面の期限切れで枠が空く", async () => {
-  const xs = ["ci-sa-x1@example.com", "ci-sa-x2@example.com", "ci-sa-x3@example.com"].map((email) => adApply({ category: "flute-solo", email }));
+  const xs = ["ci-sa-x1@example.com", "ci-sa-x2@example.com", "ci-sa-x3@example.com"].map((email) => adApply({ category: "string-trio", email }));
   for (const x of xs) assert.equal(x.result, "accepted");
-  assert.equal(adApply({ category: "flute-solo", email: "ci-sa-x1@example.com" }).result, "category_full");
-  assert.deepEqual((await (await rpc("ad_offer")).json()).full, ["flute-solo"]);
+  assert.equal(adApply({ category: "string-trio", email: "ci-sa-x1@example.com" }).result, "category_full");
+  assert.deepEqual((await (await rpc("ad_offer")).json()).full, ["string-trio"]);
   // 支払われなかった申込（決済画面の期限切れ）は取りやめ・枠も止まり、分野が空く
   await webhook("checkout.session.expired", { id: "cs_ci_sa_x3", mode: "subscription", payment_status: "unpaid", metadata: { kind: "advisory", contract_id: xs[2].contract_id } });
   assert.equal(status(xs[2].contract_id), "abandoned");
   assert.equal(adStatus(xs[2].placement_id), "stopped:waiting");
   assert.deepEqual((await (await rpc("ad_offer")).json()).full, []);
   // 同じ会社（同じメール）が同じ分野にもう1枠は断る。別の分野なら申し込める
-  assert.equal(adApply({ category: "flute-solo", email: "ci-sa-x1@example.com" }).result, "already_active");
-  assert.equal(adApply({ category: "oboe-solo", email: "ci-sa-x1@example.com" }).result, "accepted");
-  assert.equal(adApply({ category: "flute-solo", email: "ci-sa-x4@example.com" }).result, "accepted");
+  assert.equal(adApply({ category: "string-trio", email: "ci-sa-x1@example.com" }).result, "already_active");
+  assert.equal(adApply({ category: "string-orchestra", email: "ci-sa-x1@example.com" }).result, "accepted");
+  assert.equal(adApply({ category: "string-trio", email: "ci-sa-x4@example.com" }).result, "accepted");
+});
+
+await check("広告枠だけ: 支払い前の申込が1時間を過ぎると満枠に数えない（期限切れの通知が届かなくても分野がふさがらない）。支払い済みの審査待ちは数える", async () => {
+  // piano-chamber に3社。1社は支払い済み（審査待ち）、2社は支払い前
+  const paid = adApply({ category: "piano-chamber", email: "ci-sa-h1@example.com" });
+  await payAd(paid.contract_id, "h1");
+  const u1 = adApply({ category: "piano-chamber", email: "ci-sa-h2@example.com" });
+  const u2 = adApply({ category: "piano-chamber", email: "ci-sa-h3@example.com" });
+  assert.equal(adApply({ category: "piano-chamber", email: "ci-sa-h4@example.com" }).result, "category_full");
+  // 支払い前の2社を「作ってから1時間を過ぎた」ことにする（CI のローカルのデータベースだけ。期限切れの通知は送らない）
+  assert.ok((await (await rpc("ad_offer")).json()).full.includes("piano-chamber"));
+  psql(`update public.ad_placements set created_at = now() - interval '61 minutes' where id in ('${u1.placement_id}', '${u2.placement_id}')`);
+  // 前の確認の string-trio は3社のまま。piano-chamber は満枠の一覧から外れる
+  assert.deepEqual((await (await rpc("ad_offer")).json()).full, ["string-trio"]);
+  // 支払い済みの審査待ちは古くても数える
+  psql(`update public.ad_placements set created_at = now() - interval '3 hours' where id = '${paid.placement_id}'`);
+  assert.equal(psql("select private.ad_category_used('piano-chamber')"), "1");
+  // 同じ会社の判定も同じ数え方（1時間を過ぎた支払い前の申込があっても、同じメールで申し込み直せる）
+  assert.equal(adApply({ category: "piano-chamber", email: "ci-sa-h2@example.com" }).result, "accepted");
+  assert.equal(adApply({ category: "piano-chamber", email: "ci-sa-h4@example.com" }).result, "accepted");
+  // 承認の確かめ直しも同じ数え方: 3社がふさいでいても、承認する枠そのものは数えない
+  assert.equal(psql("select private.ad_category_used('piano-chamber')"), "3");
+  const pl = JSON.parse(asAdmin(`select to_jsonb(public.admin_ad_approve('${paid.placement_id}'))::text`));
+  assert.equal(pl.status, "active");
+});
+
+await check("広告枠だけ: 楽譜ライブラリの分野の一覧に無い分野は断る", async () => {
+  for (const c of ["piano-solo", "flute-solo"]) {
+    assert.throws(() => psqlAll(`select private.ad_apply(gen_random_uuid(), '198.51.100.250', 50, '${c}', 5500, '架空の店', 'テスト', 'ci-sa-z@example.com', 'ja', '架空', null, 'https://example.com/', false)`), /invalid/);
+  }
 });
 
 // 後片付けはしない（CI のローカル環境は毎回作り直す）。受付は止めておく

@@ -264,7 +264,7 @@ const adAmount = Number(psql("select amount_jpy from public.ad_prices where effe
 
 await check("広告枠だけ: 申込で、広告枠の商品・月払い・データベースの料金の決済画面が作られる（契約に結ぶ印）", async () => {
   const r = await advFn({ service: "ad", amountShown: adAmount, business: "架空の楽器店 E2E", contact: "E2E 担当", email: "e2e-ad@example.com", locale: "ja", consent: true,
-    category: "double-bass-solo", title: "架空の広告 E2E", body: "架空の本文", link: "https://example.com/e2e" });
+    category: "concerto", title: "架空の広告 E2E", body: "架空の本文", link: "https://example.com/e2e" });
   const j = await r.json();
   assert.equal(r.status, 200, JSON.stringify(j));
   assert.match(j.contractNo, /^SA-/);
@@ -284,7 +284,7 @@ await check("広告枠だけ: 申込で、広告枠の商品・月払い・デ�
 });
 
 await check("広告枠だけ: 支払い済みの申込の不合格 → Stripe のサブスクが即時解約になる（返金はしない）", async () => {
-  const c = JSON.parse(psql(`select private.ad_apply(gen_random_uuid(), '198.51.100.72', 50, 'harp-solo', ${adAmount}, '架空の事業者 E2E', 'E2E 担当', 'e2e-ad2@example.com', 'ja',
+  const c = JSON.parse(psql(`select private.ad_apply(gen_random_uuid(), '198.51.100.72', 50, 'etudes', ${adAmount}, '架空の事業者 E2E', 'E2E 担当', 'e2e-ad2@example.com', 'ja',
     '架空の広告 E2E 2', null, 'https://example.com/e2e2', false)::text`));
   assert.equal(c.result, "accepted");
   const s = await subscribeLike(c.contract_id, "monthly", "pm_card_visa");

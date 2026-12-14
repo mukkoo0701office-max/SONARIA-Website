@@ -2,7 +2,7 @@
 // 設計: docs/payments/ADVISORY_DESIGN.md
 // - 鍵の扱い（本番の鍵は STRIPE_ALLOW_LIVE=true のときだけ）は _shared/checkout.ts の stripeState() に従う
 import { siteUrl, stripe, stripeErrorText, stripeState } from "./checkout.ts";
-import { checkoutTermsMessage, subscriptionCheckoutParams, switchScheduleParams, type AdvisoryAction } from "./advisory.ts";
+import { AD_CHECKOUT_TTL_SECONDS, checkoutTermsMessage, subscriptionCheckoutParams, switchScheduleParams, type AdvisoryAction } from "./advisory.ts";
 
 // deno-lint-ignore no-explicit-any
 type Sql = any;
@@ -52,6 +52,8 @@ export async function createSubscriptionCheckout(i: {
     kind: i.kind, id: i.id, contractId: i.contractId, product: i.product, amount: i.amount, months: i.months,
     customer: i.customer, email: i.email, locale: i.locale, successUrl: back("success"), cancelUrl: back("cancel"),
     nowSeconds: Math.floor(Date.now() / 1000), service: i.service === "ad" ? "ad" : undefined,
+    // 広告枠だけの申込は約 30 分（支払い前の申込が分野の枠を長くふさがないため）。顧問・更新サポート・顧問のオプションの枠は今のまま
+    ttlSeconds: i.service === "ad" ? AD_CHECKOUT_TTL_SECONDS : undefined,
     termsMessage: checkoutTermsMessage({ service: i.service, amount: i.amount, months: i.months, minUntil: i.minUntil ?? null, termsUrl }),
   });
   const r = await stripe("checkout/sessions", params, `sub-checkout-${i.id}`).catch(() => null);

@@ -10,7 +10,8 @@ import { adTermsCopy, adTermsPagePath, adTermsPath, adTermsTitleParts } from "..
 import { adsLpCopy } from "../src/data/webAdvisory.ts";
 import { isAdLinkUrl, parseAdOffer } from "../src/lib/adSlot.ts";
 import { salesStepMissing } from "../src/lib/salesFunnel.ts";
-import { checkoutTermsMessage, isAdLink } from "../../supabase/functions/_shared/advisory.ts";
+import { AD_CATEGORIES, checkoutTermsMessage, isAdLink } from "../../supabase/functions/_shared/advisory.ts";
+import { categoryDefs } from "../src/data/scores/categories.ts";
 import { createDemoAdvisory } from "../src/admin/demo/demoAdvisory.ts";
 import { ja } from "../src/data/dictionaries/ja.ts";
 import { en } from "../src/data/dictionaries/en.ts";
@@ -144,8 +145,9 @@ test("申込フォーム: 画像を受けない・受付中で料金があると
   assert.match(src, /trackSalesThenGo\("ads", r\.url\)/);
   assert.match(src, /\^SA-/);
   assert.deepEqual(salesStepMissing.ads, []);
-  // 分野は楽譜ページの分野（広告を出す分野と同じ一覧）
-  assert.match(read("../src/app/[locale]/business/web/ads/apply/page.tsx"), /categories\.map\(\(c\) => \(\{ id: c\.id, name: c\.name\.ja \}\)\)/);
+  // 分野は楽譜ライブラリの 11 分野。サーバー（AD_CATEGORIES）と同じ一覧
+  assert.match(read("../src/app/[locale]/business/web/ads/apply/page.tsx"), /categoryDefs\.map\(\(c\) => \(\{ id: c\.id, name: c\.name\.ja \}\)\)/);
+  assert.deepEqual(categoryDefs.map((c) => c.id), [...AD_CATEGORIES]);
 });
 
 test("特定商取引法の表示とプライバシーポリシー: 6 言語で広告枠を顧問から切り離し、改定日を足した", () => {
