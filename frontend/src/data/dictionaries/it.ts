@@ -166,7 +166,7 @@ export const it: Dictionary = {
   },
   homeIntro: {
     title: "Collegare direttamente appassionati e musicisti professionisti.",
-    lead: (n) => `STRAURA collega chi ama la musica con i musicisti, con un’attenzione particolare agli strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica (iscrizione, pubblicazione e segnalazione sono gratuite), oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
+    lead: (n) => `STRAURA collega chi ama la musica con i musicisti, con un’attenzione particolare agli strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica (iscrizione, inserimento e segnalazioni sono gratuiti), oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -745,7 +745,7 @@ export const it: Dictionary = {
           heading: "Un messaggio dal curatore",
           paragraphs: [
             "Persone che mi hanno offerto luoghi dove imparare e prestato strumenti, allievi e pubblico che mi hanno incoraggiato: tante persone mi hanno aiutato a continuare con la musica. Ora voglio fare per gli altri ciò che ha reso felice me. STRAURA nasce da questo sentimento.",
-            "Desidero un mondo in cui i musicisti motivati, che si muovono in prima persona, ne traggano davvero vantaggio. Perché insegnanti e allievi possano incontrarsi direttamente, iscrizione, pubblicazione e segnalazione sono gratuite per gli insegnanti. Gli strumenti sono fatti per essere suonati, e vorrei anche aiutare gli strumenti dimenticati a tornare sul palco.",
+            "Desidero un mondo in cui i musicisti motivati, che si muovono in prima persona, ne traggano davvero vantaggio. Perché insegnanti e allievi possano incontrarsi direttamente, iscrizione, inserimento e segnalazioni sono gratuiti per gli insegnanti. Gli strumenti sono fatti per essere suonati, e vorrei anche aiutare gli strumenti dimenticati a tornare sul palco.",
             "Credo che proprio i musicisti debbano imparare a conoscere l’IA e usarla in modo da rendere felici le persone, e comincio da me stesso. Lasciare all’IA ciò che può fare, perché le persone dedichino il loro tempo a suonare, ascoltare e fare musica insieme: è questa la vita musicale a cui aspiro.",
             "Perché gli interpreti e i servizi musicali giapponesi raggiungano anche chi vive all’estero, STRAURA è pubblicato in sei lingue.",
           ],

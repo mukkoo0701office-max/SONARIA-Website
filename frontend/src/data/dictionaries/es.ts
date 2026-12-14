@@ -166,7 +166,7 @@ export const es: Dictionary = {
   },
   homeIntro: {
     title: "Conectar directamente a aficionados y músicos profesionales.",
-    lead: (n) => `STRAURA conecta a quienes disfrutan de la música con los músicos, con especial atención a los instrumentos de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música (el registro, la publicación y la recomendación son gratuitos), además de clases, grabaciones y actuaciones por encargo.`,
+    lead: (n) => `STRAURA conecta a quienes disfrutan de la música con los músicos, con especial atención a los instrumentos de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música (el registro, la publicación y las presentaciones son gratuitos), además de clases, grabaciones y actuaciones por encargo.`,
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",
@@ -745,7 +745,7 @@ export const es: Dictionary = {
           heading: "Unas palabras del curador",
           paragraphs: [
             "Personas que me dieron lugares para aprender y me prestaron instrumentos, alumnos y público que me animaron: mucha gente me ha ayudado a seguir con la música. Ahora quiero hacer por los demás lo que a mí me hizo feliz. STRAURA nace de ese sentimiento.",
-            "Quiero un mundo en el que los músicos con iniciativa, que se mueven por sí mismos, salgan ganando. Para que profesores y alumnos puedan conectar directamente, el registro, la publicación y la recomendación son gratuitos para los profesores. Los instrumentos están para tocarse, y también quiero ayudar a que los instrumentos olvidados vuelvan al escenario.",
+            "Quiero un mundo en el que los músicos con iniciativa, que se mueven por sí mismos, salgan ganando. Para que profesores y alumnos puedan conectar directamente, el registro, la publicación y las presentaciones son gratuitos para los profesores. Los instrumentos están para tocarse, y también quiero ayudar a que los instrumentos olvidados vuelvan al escenario.",
             "Creo que los músicos, más que nadie, deberían aprender sobre la IA y usarla de forma que haga feliz a la gente, y empiezo por mí mismo. Que la IA se encargue de lo que pueda, para que las personas dediquen su tiempo a tocar, escuchar y hacer música juntas. Esa es la vida musical a la que aspiro.",
             "Para que los intérpretes y los servicios musicales de Japón también lleguen a la gente de otros países, STRAURA se publica en seis idiomas.",
           ],
