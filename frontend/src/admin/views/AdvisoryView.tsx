@@ -1,8 +1,10 @@
 "use client";
 
-// 管理画面「顧問・広告枠」。Web・AI 顧問の契約の一覧と詳細、料金と受付、広告枠の中身と表示回数
+// 管理画面「顧問・広告枠」。Web・AI 顧問・更新サポート・楽譜ページの広告枠（広告枠だけの契約）の一覧と詳細、料金と受付、広告枠の中身と表示回数
 // - 契約の状態（申込・有効・支払いの失敗・解約）は Stripe の通知で自動で変わる。ここで手で変えるのは
-//   料金・受付・払い方の変更の予約・広告の中身と停止だけ（手で変える操作は最小限: claude-hub #175）
+//   料金・受付・払い方の変更の予約・広告の確認（合格・不合格）・月の終わりで止める予約・広告の中身と停止だけ（手で変える操作は最小限: claude-hub #175）
+// - 広告枠だけの契約（2026-12-14 決定 0019）: 申込と同時に支払い済み → ここで合格（admin_ad_approve）なら掲載、不合格（ad_reject）なら
+//   Stripe の定期の支払いをすぐ止める。返金はこの画面ではしない（向山さんが Stripe の画面で行う）。顧問に付ける広告枠はもう作らない
 // - 事業者名・メールは管理画面だけで使う
 // 設計: docs/payments/ADVISORY_DESIGN.md、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 import { useMemo, useState } from "react";
@@ -10,8 +12,8 @@ import { categoryDefs } from "@/data/scores/categories";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtDate, fmtMoney, fmtNumber } from "../i18n";
 import { advisoryErrorCode } from "../supabase/advisoryRepo";
-import type { AdPlacement, AdvisoryContract, AdvisoryPlan, AdvisoryStatus } from "../types";
-import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle, Segmented } from "../ui";
+import type { AdPlacement, AdvisoryContract, AdvisoryDetail, AdvisoryPlan, AdvisoryService, AdvisoryStatus } from "../types";
+import { Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle, Segmented } from "../ui";
 import type { Tone } from "../theme";
 
 type Tab = "contracts" | "settings" | "ads";
@@ -25,9 +27,13 @@ function useRepo() {
   };
 }
 const PLANS: AdvisoryPlan[] = ["monthly", "semiannual", "annual"];
-type Where = "accept" | "price" | "config" | "supportAccept" | "supportPrice" | "supportConfig";
+type Where = "accept" | "price" | "config" | "supportAccept" | "supportPrice" | "supportConfig" | "adAccept" | "adPrice";
 const statusTone: Record<AdvisoryStatus, Tone> = { applied: "info", active: "good", payment_failed: "warn", cancelled: "neutral", abandoned: "neutral" };
 const adTone: Record<AdPlacement["status"], Tone> = { pending: "info", active: "good", paused: "warn", stopped: "neutral" };
+const serviceTone: Record<AdvisoryService, Tone> = { advisory: "neutral", support: "info", ad: "navy" };
+const reviewTone: Record<NonNullable<AdPlacement["reviewStatus"]>, Tone> = { waiting: "warn", approved: "good", rejected: "danger" };
+/** 広告枠だけの契約の枠（審査あり）か。顧問のオプションの枠は reviewStatus が無い */
+const isAdOnly = (a: AdPlacement) => a.reviewStatus !== undefined;
 
 export default function AdvisoryView() {
   const { t: all } = useAdmin();
@@ -74,9 +80,10 @@ function Contracts() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-semibold">
                     <span className="break-all">{c.businessName}</span>
-                    <Badge tone={c.service === "support" ? "info" : "neutral"}>{t.service[c.service]}</Badge>
+                    <Badge tone={serviceTone[c.service]}>{t.service[c.service]}</Badge>
                     <Badge tone={statusTone[c.status]}>{t.status[c.status]}</Badge>
                     {c.isTest && <Badge>{t.test}</Badge>}
+                    {c.adReview > 0 && <Badge tone="warn">{t.adReviewBadge(c.adReview)}</Badge>}
                   </p>
                   <p className="mt-1 text-[12px] text-muted">
                     {c.contractNo}{t.sep}{t.plans[c.plan]} {fmtMoney(c.amount, locale)}
@@ -110,10 +117,8 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
   const catName = useCategoryName();
   const d = useAdminData((r) => r.getAdvisory(id), [id]);
   const [plan, setPlan] = useState<AdvisoryPlan>("annual");
-  const [category, setCategory] = useState<string>(categoryDefs[0]?.id ?? "");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
-  const [link, setLink] = useState<string | null>(null);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -141,7 +146,7 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
             <section>
               <p className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
                 <span className="break-all">{c.businessName}</span>
-                <Badge tone={c.service === "support" ? "info" : "neutral"}>{t.service[c.service]}</Badge>
+                <Badge tone={serviceTone[c.service]}>{t.service[c.service]}</Badge>
                 <Badge tone={statusTone[c.status]}>{t.status[c.status]}</Badge>
               </p>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -202,47 +207,51 @@ function Detail({ id, onClose, onChanged }: { id: string; onClose: () => void; o
               </section>
             )}
 
-            {c.service === "advisory" && (
-            <section>
-              <h3 className="font-bold">{t.detail.ads}</h3>
-              {d.data.ads.length === 0 && <p className="mt-1 text-muted">{t.detail.noAds}</p>}
-              <div className="mt-2 grid gap-3">
-                {d.data.ads.map((a) => (
-                  <AdEditor key={a.id} ad={a} categoryName={catName(a.category)} onSaved={d.reload} />
-                ))}
-              </div>
-              {c.status === "active" && (
-                <div className="mt-3 rounded-control border border-line p-3">
-                  <h4 className="font-bold">{t.adCreate.title}</h4>
-                  <p className="mt-1 text-[12px] text-muted">{t.adCreate.help}</p>
-                  <div className="mt-2 flex flex-wrap items-end gap-2">
-                    <Field label={t.adCreate.category} htmlFor="adv-cat">
-                      <select id="adv-cat" className={inputClass} value={category} onChange={(e) => setCategory(e.target.value)}>
-                        {categoryDefs.map((k) => (
-                          <option key={k.id} value={k.id}>
-                            {k.name[locale]}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-                    <button type="button" disabled={busy || !category} className={buttonPrimary} onClick={() => run(async () => {
-                      const r = await need().createAdPlacement(c.id, category);
-                      setLink(r.url);
-                    })}>
-                      {t.adCreate.submit}
-                    </button>
-                  </div>
-                  {link && (
-                    <div className="mt-3 grid gap-2">
-                      <Field label={t.adCreate.link} htmlFor="adv-link">
-                        <input id="adv-link" readOnly className={inputClass} value={link} onFocus={(e) => e.currentTarget.select()} />
-                      </Field>
-                      <CopyButton text={link} />
-                    </div>
+            {/* 顧問・広告枠だけの契約の広告枠。更新サポートには付かない */}
+            {(c.service === "advisory" || c.service === "ad") && (
+              <section>
+                <h3 className="font-bold">{t.detail.ads}</h3>
+                {d.data.ads.length === 0 && <p className="mt-1 text-muted">{t.detail.noAds}</p>}
+                <div className="mt-2 grid gap-3">
+                  {d.data.ads.map((a) =>
+                    isAdOnly(a) && a.reviewStatus !== "approved" ? (
+                      <AdReview key={a.id} ad={a} detail={d.data!} categoryName={catName(a.category)} onDone={() => { d.reload(); onChanged(); }} />
+                    ) : (
+                      <AdEditor key={a.id} ad={a} categoryName={catName(a.category)} onSaved={d.reload} />
+                    ),
                   )}
                 </div>
-              )}
-            </section>
+                {/* 顧問に付ける広告枠は 2026-12-14（決定 0019）から作れない */}
+                {c.service === "advisory" && <p className="mt-3 rounded-control border border-dashed border-muted p-3 text-[12px] text-muted">{t.adCreate.closed}</p>}
+              </section>
+            )}
+
+            {/* 広告枠だけの契約を「月の終わりで止める」（お客さまの問い合わせを受けて。Stripe の cancel_at_period_end） */}
+            {c.service === "ad" && (c.status === "active" || c.status === "payment_failed") && (
+              <section className="rounded-control border border-line p-3">
+                <h3 className="font-bold">{t.adCancel.title}</h3>
+                <p className="mt-1 text-[12px] text-muted">{t.adCancel.help}</p>
+                {c.cancelAt ? (
+                  <p className="mt-2">
+                    <Badge tone="info">{t.adCancel.already(fmtDate(c.cancelAt, locale))}</Badge>
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className={`${buttonSecondary} mt-2`}
+                    onClick={() => {
+                      if (!window.confirm(t.adCancel.confirm(fmtDate(c.periodEnd, locale)))) return;
+                      void run(async () => {
+                        const r = await need().cancelAdAtPeriodEnd(c.id);
+                        setMsg({ tone: "good", text: t.adCancel.done(fmtDate(r.cancelAt ?? c.periodEnd, locale)) });
+                      });
+                    }}
+                  >
+                    {t.adCancel.submit}
+                  </button>
+                )}
+              </section>
             )}
 
             <section>
@@ -321,6 +330,177 @@ function CopyButton({ text }: { text: string }) {
     >
       {copied ? t.advisory.adCreate.copied : t.advisory.adCreate.copy}
     </button>
+  );
+}
+
+/** 広告枠だけの契約の確認（審査）。支払い済みなら合格・不合格を選べる。不合格の前に、返金する支払いを特定できる情報を出す */
+function AdReview({ ad, detail, categoryName, onDone }: { ad: AdPlacement; detail: AdvisoryDetail; categoryName: string; onDone: () => void }) {
+  const { t: all, locale } = useAdmin();
+  const need = useRepo();
+  const t = all.advisory;
+  const r = t.adReview;
+  const c = detail.contract;
+  const [reason, setReason] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
+  // 支払い済み（有効・支払いの失敗中）のときだけ確認できる（データベースの admin_ad_approve・private.ad_reject と同じ条件。合格は有効のときだけ）
+  const paid = c.status === "active" || c.status === "payment_failed";
+  const waiting = ad.reviewStatus === "waiting" && ad.status === "pending";
+  const paidInvoices = detail.invoices.filter((i) => i.status === "paid");
+
+  const act = async (fn: () => Promise<string>) => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      setMsg({ tone: "good", text: await fn() });
+      setConfirming(false);
+      onDone();
+    } catch (e) {
+      const code = e instanceof Error && e.message === "reason" ? "reason" : advisoryErrorCode(e);
+      setMsg({ tone: "danger", text: t.errors[code as keyof typeof t.errors] ?? t.errors.generic });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const draft: { key: string; label: string; value?: string; link?: boolean }[] = [
+    { key: "category", label: r.category, value: categoryName },
+    { key: "title", label: r.headline, value: ad.draftTitle },
+    { key: "body", label: r.body, value: ad.draftBody },
+    { key: "link", label: r.link, value: ad.draftLinkUrl, link: true },
+  ];
+
+  return (
+    <div className="rounded-control border border-line p-3">
+      <p className="flex flex-wrap items-center gap-2 font-semibold">
+        {r.title}
+        {ad.reviewStatus && <Badge tone={reviewTone[ad.reviewStatus]}>{t.review[ad.reviewStatus]}</Badge>}
+        <span className="text-[12px] font-normal text-muted">{t.adEdit.priceCap(fmtMoney(ad.amount, locale), fmtNumber(ad.monthlyCap, locale))}</span>
+      </p>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+        {draft.map((x) => (
+          <div key={x.key} className="contents">
+            <dt className="text-muted">{x.label}</dt>
+            <dd className="whitespace-pre-line break-all">
+              {x.link && x.value ? (
+                // 確かめるために開くリンク（広告主のページ）。管理画面の情報を渡さない
+                <a href={x.value} target="_blank" rel="noopener noreferrer nofollow" className="text-navy underline">
+                  {x.value}
+                </a>
+              ) : (
+                x.value || r.none
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {ad.reviewStatus === "rejected" && <p className="mt-2 text-[12px]">{r.rejectedNote(ad.rejectReason ?? "")}</p>}
+      {waiting && !paid && <p className="mt-2 text-[12px] text-muted">{r.waitingPayment}</p>}
+      {waiting && paid && (
+        <div className="mt-3 grid gap-3">
+          <p className="text-[12px] text-muted">{r.help}</p>
+          <p className="text-[12px] text-muted">{r.imageNote}</p>
+          <div>
+            <button
+              type="button"
+              disabled={busy || c.status !== "active"}
+              className={buttonPrimary}
+              onClick={() => {
+                if (!window.confirm(r.approveConfirm)) return;
+                void act(async () => {
+                  await need().approveAd(ad.id);
+                  return r.approved;
+                });
+              }}
+            >
+              {r.approve}
+            </button>
+          </div>
+          <div className="rounded-control border border-line p-3">
+            <h4 className="font-bold">{r.rejectTitle}</h4>
+            <div className="mt-2">
+              <Field label={r.reasonLabel} htmlFor={`ad-reason-${ad.id}`}>
+                <textarea id={`ad-reason-${ad.id}`} className={inputClass} rows={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
+              </Field>
+            </div>
+            {!confirming ? (
+              <button
+                type="button"
+                disabled={busy || reason.trim() === ""}
+                className={`${buttonDanger} mt-2 disabled:cursor-not-allowed disabled:opacity-50`}
+                onClick={() => setConfirming(true)}
+              >
+                {r.reject}
+              </button>
+            ) : (
+              // 押す前の確認: すぐ止まること・返金は Stripe の画面で向山さんが行うこと・どの支払いか
+              <div role="group" aria-labelledby={`ad-rej-${ad.id}`} className="mt-3 rounded-control border border-error bg-error-bg p-3">
+                <h5 id={`ad-rej-${ad.id}`} className="font-bold">{r.confirmTitle}</h5>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {r.confirmPoints.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <h6 className="mt-3 text-[12px] font-bold">{r.paymentHeading}</h6>
+                <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px]">
+                  <dt className="text-muted">{r.contractNo}</dt>
+                  <dd className="break-all">{c.contractNo}</dd>
+                  <dt className="text-muted">{r.email}</dt>
+                  <dd className="break-all">{c.email}</dd>
+                  {c.stripeSubscription && (
+                    <>
+                      <dt className="text-muted">{r.subscription}</dt>
+                      <dd className="break-all font-mono">{c.stripeSubscription}</dd>
+                    </>
+                  )}
+                  {c.stripeCustomer && (
+                    <>
+                      <dt className="text-muted">{r.customer}</dt>
+                      <dd className="break-all font-mono">{c.stripeCustomer}</dd>
+                    </>
+                  )}
+                </dl>
+                {paidInvoices.length === 0 ? (
+                  <p className="mt-1 text-[12px]">{r.noPaid}</p>
+                ) : (
+                  <ul className="mt-1 grid gap-1 text-[12px]">
+                    {paidInvoices.map((i) => (
+                      <li key={i.id} className="break-all">
+                        {r.invoice(i.stripeInvoice ?? i.id, fmtMoney(i.amount, locale), fmtDate(i.paidAt ?? i.createdAt, locale))}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    className={`${buttonDanger} disabled:cursor-not-allowed disabled:opacity-50`}
+                    onClick={() =>
+                      act(async () => {
+                        if (reason.trim() === "") throw new Error("reason");
+                        const res = await need().rejectAd(ad.id, reason.trim());
+                        return res.stripe === "cancelled" ? r.done : r.doneRetry;
+                      })
+                    }
+                  >
+                    {r.confirm}
+                  </button>
+                  <button type="button" disabled={busy} className={buttonSecondary} onClick={() => setConfirming(false)}>
+                    {r.cancel}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {msg && (
+        <p role="status" className="mt-2">
+          <Badge tone={msg.tone}>{msg.text}</Badge>
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -443,11 +623,15 @@ function Settings() {
   const [amount, setAmount] = useState("");
   const [from, setFrom] = useState(today);
   const [note, setNote] = useState("");
-  const [cfg, setCfg] = useState<{ minMonths: string; portalUrl: string; unit: string; cap: string } | null>(null);
+  const [cfg, setCfg] = useState<{ minMonths: string; portalUrl: string } | null>(null);
   const [supAmount, setSupAmount] = useState("");
   const [supFrom, setSupFrom] = useState(today);
   const [supNote, setSupNote] = useState("");
   const [supMin, setSupMin] = useState<string | null>(null);
+  const [adAmount, setAdAmount] = useState("");
+  const [adCap, setAdCap] = useState("");
+  const [adFrom, setAdFrom] = useState(today);
+  const [adNote, setAdNote] = useState("");
   const [busy, setBusy] = useState(false);
   // 結果は押したボタンのあるカードに出す（スマホで画面の外に出ないように）
   const [msg, setMsg] = useState<{ where: Where; tone: Tone; text: string } | null>(null);
@@ -459,7 +643,8 @@ function Settings() {
     ) : null;
 
   const d = data.data;
-  const form = cfg ?? (d ? { minMonths: String(d.config.minMonths), portalUrl: d.config.portalUrl ?? "", unit: d.config.adUnitPerMille?.toString() ?? "", cap: d.config.adMonthlyCap?.toString() ?? "" } : null);
+  // 顧問に付ける広告枠の単価と上限（ad_unit_per_mille・ad_monthly_cap）は 2026-12-14（決定 0019）から使わないので、欄を出さない
+  const form = cfg ?? (d ? { minMonths: String(d.config.minMonths), portalUrl: d.config.portalUrl ?? "" } : null);
   // いまの料金（払い方ごとに、今日までに有効になった最新の行）
   const current = useMemo(() => {
     const out: Partial<Record<AdvisoryPlan, number>> = {};
@@ -475,6 +660,11 @@ function Settings() {
     [d, today],
   );
   const supMinValue = supMin ?? (d ? String(d.config.supportMinMonths) : "");
+  // 広告枠だけの申込のいまの料金（今日までに有効になった最新の行）
+  const adCurrent = useMemo(
+    () => [...(d?.adPrices ?? [])].sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom)).find((p) => p.effectiveFrom <= today),
+    [d, today],
+  );
 
   const act = async (where: Where, fn: () => Promise<void>) => {
     setBusy(true);
@@ -491,8 +681,6 @@ function Settings() {
       setBusy(false);
     }
   };
-  const num = (v: string) => (v.trim() === "" ? undefined : Number(v));
-
   return (
     <LoadState status={data.status} onRetry={data.reload}>
       {d && form && (
@@ -568,18 +756,10 @@ function Settings() {
               <Field label={s.portalUrl} htmlFor="adv-portal">
                 <input id="adv-portal" type="url" className={inputClass} value={form.portalUrl} onChange={(e) => setCfg({ ...form, portalUrl: e.target.value })} />
               </Field>
-              <Field label={s.adUnit} htmlFor="adv-unit">
-                <input id="adv-unit" inputMode="numeric" className={inputClass} value={form.unit} onChange={(e) => setCfg({ ...form, unit: e.target.value.replace(/[^\d]/g, "") })} />
-              </Field>
-              <Field label={s.adCap} htmlFor="adv-cap">
-                <input id="adv-cap" inputMode="numeric" className={inputClass} value={form.cap} onChange={(e) => setCfg({ ...form, cap: e.target.value.replace(/[^\d]/g, "") })} />
-              </Field>
             </div>
             <button type="button" disabled={busy || !cfg || form.minMonths === ""} className={`${buttonPrimary} mt-3`} onClick={() => act("config", () => need().setAdvisoryConfig({
               minMonths: Number(form.minMonths),
               portalUrl: form.portalUrl.trim(),
-              adUnitPerMille: num(form.unit),
-              adMonthlyCap: num(form.cap),
             }))}>
               {s.save}
             </button>
@@ -639,6 +819,71 @@ function Settings() {
               {s.save}
             </button>
             {resultFor("supportConfig")}
+          </Card>
+
+          {/* 楽譜ページの広告枠（広告枠だけの申込。月払いだけ・最低期間なし。決定 0019、設計: docs/payments/ADVISORY_DESIGN.md §10） */}
+          <Card title={s.adSlot.title}>
+            <p className="text-[12px] text-muted">{s.adSlot.help}</p>
+            <p className="mt-3 flex flex-wrap items-center gap-3 text-[14px]">
+              <Badge tone={d.config.adAccepting ? "good" : "neutral"}>{d.config.adAccepting ? s.open : s.closed}</Badge>
+              {/* 料金が無い間は受付を始められない（サーバーも ad_price_not_set で断る） */}
+              <button
+                type="button"
+                disabled={busy || (!d.config.adAccepting && !adCurrent)}
+                className={d.config.adAccepting ? buttonSecondary : buttonPrimary}
+                onClick={() => act("adAccept", () => need().setAdvisoryConfig({ adAccepting: !d.config.adAccepting }))}
+              >
+                {d.config.adAccepting ? s.stop : s.start}
+              </button>
+            </p>
+            {!d.config.adAccepting && <p className="mt-2 text-[12px] text-muted">{s.adSlot.startHelp}</p>}
+            {resultFor("adAccept")}
+            <p className="mt-4 text-[12px] text-muted">{s.adSlot.current}</p>
+            <p className="mt-1 text-[14px] font-bold">{adCurrent ? s.adSlot.priceCap(fmtMoney(adCurrent.amount, locale), fmtNumber(adCurrent.monthlyCap, locale)) : s.notSet}</p>
+            <h3 className="mt-5 text-[14px] font-bold">{s.adSlot.addPrice}</h3>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <Field label={s.adSlot.amount} htmlFor="ad-price-amount">
+                <input id="ad-price-amount" inputMode="numeric" className={inputClass} value={adAmount} onChange={(e) => setAdAmount(e.target.value.replace(/[^\d]/g, ""))} />
+              </Field>
+              <Field label={s.adSlot.cap} htmlFor="ad-price-cap">
+                <input id="ad-price-cap" inputMode="numeric" className={inputClass} value={adCap} onChange={(e) => setAdCap(e.target.value.replace(/[^\d]/g, ""))} />
+              </Field>
+              <Field label={s.effectiveFrom} htmlFor="ad-price-from">
+                <input id="ad-price-from" type="date" min={today} className={inputClass} value={adFrom} onChange={(e) => setAdFrom(e.target.value)} />
+              </Field>
+              <Field label={s.note} htmlFor="ad-price-note">
+                <input id="ad-price-note" className={inputClass} maxLength={500} value={adNote} onChange={(e) => setAdNote(e.target.value)} />
+              </Field>
+            </div>
+            <button
+              type="button"
+              disabled={busy || !adAmount || Number(adAmount) < 50 || !adCap || Number(adCap) < 1000}
+              className={`${buttonPrimary} mt-3`}
+              onClick={() => act("adPrice", async () => {
+                await need().addAdPrice(Number(adAmount), Number(adCap), adFrom, adNote.trim() || undefined);
+                setAdAmount("");
+                setAdCap("");
+                setAdNote("");
+              })}
+            >
+              {s.add}
+            </button>
+            {resultFor("adPrice")}
+            <details className="mt-4 text-[13px]">
+              <summary className="cursor-pointer font-semibold">{s.history}</summary>
+              {d.adPrices.length === 0 ? (
+                <p className="mt-2 text-[12px] text-muted">{s.notSet}</p>
+              ) : (
+                <ul className="mt-2 divide-y divide-line">
+                  {d.adPrices.map((p) => (
+                    <li key={p.id} className="py-2">
+                      {t.from(fmtDate(p.effectiveFrom, locale))}{t.sep}{s.adSlot.priceCap(fmtMoney(p.amount, locale), fmtNumber(p.monthlyCap, locale))}
+                      {p.note && <span className="block text-[12px] text-muted">{p.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
           </Card>
         </div>
       )}

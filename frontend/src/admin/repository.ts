@@ -41,6 +41,7 @@ import type { BankAccount, NextAction, InquiryBox,
   WorkVideoAdminRow,
   WorkVideoRunToday,
   AdPlacementPatch,
+  AdPrice,
   AdStats,
   AdvisoryConfig,
   AdvisoryContract,
@@ -160,20 +161,28 @@ export interface AdminRepository {
 
   // Web・AI 顧問と楽譜ページの広告枠（docs/payments/ADVISORY_DESIGN.md）。状態の変化は Stripe の通知だけで起きる
   /** 受付・最低月数・ポータル・広告の単価と上限、料金の履歴 */
-  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[]; supportPrices: SupportPrice[] }>;
+  getAdvisorySettings(): Promise<{ config: AdvisoryConfig; prices: AdvisoryPrice[]; supportPrices: SupportPrice[]; adPrices: AdPrice[] }>;
   /** 料金を足す（有効開始日は今日以降。今日から有効な行は書き換えない） */
   addAdvisoryPrice(plan: AdvisoryPlan, amount: number, effectiveFrom: string, note?: string): Promise<void>;
   /** ホームページの更新サポートの月額を足す（今日から有効な行は書き換えない） */
   addSupportPrice(amount: number, effectiveFrom: string, note?: string): Promise<void>;
+  /** 楽譜ページの広告枠だけの申込の料金（月額と1か月の表示回数の上限）を足す（今日から有効な行は書き換えない。決定 0019） */
+  addAdPrice(amount: number, monthlyCap: number, effectiveFrom: string, note?: string): Promise<void>;
   /** 設定を変える（渡したキーだけ）。受付を始めるのは 3 つの料金がそろってから（サーバーが確かめる） */
   setAdvisoryConfig(patch: Partial<AdvisoryConfig>): Promise<void>;
   listAdvisory(): Promise<AdvisoryContract[]>;
   getAdvisory(id: string): Promise<AdvisoryDetail>;
   /** 払い方の変更を予約する（今の期間の終わりから） */
   switchAdvisoryPlan(id: string, plan: AdvisoryPlan): Promise<void>;
-  /** 広告枠を作り、お客さまに送る決済画面の URL を返す */
+  /** 顧問のオプションの広告枠を作る（2026-12-14 からはサーバーが ad_option_closed で断る。画面からは呼ばない） */
   createAdPlacement(contractId: string, category: string): Promise<{ placementId: string; amount: number; url: string }>;
-  /** 支払い前の広告枠の決済画面を作り直す */
+  /** 広告枠だけの申込の合格: 下書きを表示用に写して掲載を始める（Stripe は使わない。public.admin_ad_approve） */
+  approveAd(placementId: string): Promise<void>;
+  /** 広告枠だけの申込の不合格: 理由を残して枠を止め、Stripe のサブスクを即時解約する。返金はしない（向山さんが Stripe の画面で行う） */
+  rejectAd(placementId: string, reason: string): Promise<{ stripe: "cancelled" | "retry" }>;
+  /** 広告枠だけの契約を「月の終わりで止める」（Stripe の cancel_at_period_end。お客さまの問い合わせを受けて） */
+  cancelAdAtPeriodEnd(contractId: string): Promise<{ cancelAt?: string }>;
+  /** 支払い前の顧問のオプションの広告枠の決済画面を作り直す */
   adCheckoutAgain(placementId: string): Promise<{ placementId: string; amount: number; url: string }>;
   updateAdPlacement(id: string, patch: AdPlacementPatch): Promise<void>;
   /** 広告の画像を公開のバケット ad-creatives に置き、保存先のパスを返す（中身の登録は updateAdPlacement で） */

@@ -18,7 +18,7 @@ const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 const maxPerHour = Number(Deno.env.get("RATE_LIMIT_PER_HOUR") ?? "10") || 10;
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
-// 広告枠の申込ページ（/business/web/ads/apply/）は次の PR で作る
+// 広告枠の申込ページは frontend/src/app/[locale]/business/web/ads/apply/（data/adApply.ts の adApplyPath）
 const BACK_PATH = { advisory: "business/web/advisory/apply/", support: "business/web/support/apply/", ad: "business/web/ads/apply/" } as const;
 
 function cors(origin: string | null): Record<string, string> {

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { advisoryLpCopy, advisoryLpPath, advisoryOfferCopy, adsLpCopy, adsLpPath } from "../src/data/webAdvisory.ts";
 import { advisoryTermsCopy, advisoryTermsPagePath, advisoryTermsPrices, advisoryTermsTitleParts } from "../src/data/advisoryTerms.ts";
 import { supportTermsCopy } from "../src/data/supportTerms.ts";
+import { adTermsCopy, adTermsPath } from "../src/data/adTerms.ts";
 import { ja } from "../src/data/dictionaries/ja.ts";
 import { advisoryApplyPath, advisoryTermsPath } from "../src/data/advisory.ts";
 import { businessPaths } from "../src/data/business.ts";
@@ -14,6 +15,7 @@ const keys = (o) => (o && typeof o === "object" ? Object.keys(o).sort().map((k) 
 const lpJa = JSON.stringify(advisoryLpCopy("ja"));
 const terms = JSON.stringify(advisoryTermsCopy);
 const adsJa = JSON.stringify(adsLpCopy("ja"));
+const adTerms = JSON.stringify(adTermsCopy);
 
 test("パス: 販売ページ・広告の案内は businessPaths に入り（sitemap・hreflang）、規約は申込フォームのリンク先と同じ", () => {
   assert.equal(advisoryLpPath, businessPaths.advisory);
@@ -88,10 +90,15 @@ test("返金なし（#231 の決定）を規約・販売ページ・申込・特
   assert.match(commerce, /向山有輝（屋号：STRAURA）/);
   // 責任の範囲: 一律の免責と賠償の上限を書かない（#202）
   assert.ok(!/上限とします/.test(terms + JSON.stringify(supportTermsCopy)));
-  // 広告は固定の月額。上限は最低保証ではない
-  assert.match(terms, /固定の月額/);
-  assert.match(terms, /最低の表示回数を保証するものではありません/);
+  // 広告は固定の月額。上限は最低保証ではない（2026-12-14 決定 0019 で広告枠の規約は /legal/ads/ に分けた）
+  assert.match(adTerms, /固定の月額/);
+  assert.match(adTerms, /最低の表示回数を保証するものではありません/);
   assert.match(adsJa, /最低の表示回数を保証するものではありません/);
+  // 顧問の規約には、もう広告枠の条件を書かない（別の契約であることだけ）
+  assert.ok(!/3分の1まで|表示回数|掲載の基準/.test(terms), "顧問の規約に広告枠の条件が残っている");
+  assert.match(advisoryTermsCopy.lead, /楽譜ページの広告枠は、顧問とは別の契約/);
+  assert.deepEqual(advisoryTermsCopy.sections.map((x) => Number(x.heading.split(".")[0])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.match(advisoryTermsCopy.footnote ?? "", /2026年12月14日/);
   assert.equal(adsLpCopy("ja").local.label, "準備中");
   assert.ok(!/円|申し込み|お申し込み/.test(JSON.stringify(adsLpCopy("ja").local)), "地域の広告枠に料金・申込の案内がある");
   assert.match(adsLpCopy("ja").local.body.join(""), /講師の方から広告料や掲載料をいただくことはありません/);
@@ -112,19 +119,40 @@ test("料金が未設定のときは「準備中」だけを出し、申込の�
   assert.match(lp, /<AdvisoryOffer /);
 });
 
-test("広告の案内: 申込・決済の直リンクを置かず、顧問の契約者のオプションと書く", () => {
+test("広告の案内: 顧問とは別のサービスで、広告枠だけで申し込めると書く。申込のボタンは受付中のときだけ（決定 0019）", () => {
   const page = read("../src/app/[locale]/business/web/ads/page.tsx");
-  assert.ok(!/\/apply|checkout|stripe\.com|<form/i.test(page), "広告の案内ページに申込・決済の導線がある");
-  assert.match(adsJa, /Web・AI 顧問をご契約の方だけ/);
+  // 決済の直リンク・フォームはページに置かない。申込へは AdsApplyLink を通してだけ移る
+  assert.ok(!/checkout|stripe\.com|<form|\/apply\//i.test(page), "広告の案内ページに決済・申込の直リンクがある");
+  assert.match(page, /<AdsApplyLink locale=\{locale\} \/>/);
+  assert.match(page, /href=\{adTermsPath\}/);
+  assert.ok(!/advisoryTermsPath|advisoryLpPath/.test(page), "広告の案内が顧問の規約・顧問のページへ案内している");
+  assert.equal(adTermsPath, "/ja/legal/ads/");
+  for (const l of ["ja", "en"]) {
+    const all = JSON.stringify(adsLpCopy(l));
+    assert.ok(!/オプション|ご契約の方だけ|option|advisory clients/i.test(all), `${l}: 顧問のオプションの言い方が残っている`);
+  }
+  assert.match(adsLpCopy("ja").score.lead, /Web・AI 顧問とは別のサービス/);
+  assert.match(adsLpCopy("ja").score.lead, /広告枠だけでお申し込みいただけます/);
+  assert.deepEqual(adsLpCopy("ja").score.how.map((x) => x.split("：")[0]), ["申込とお支払い", "内容の確認", "掲載"]);
+  assert.equal(adsLpCopy("ja").apply.label, "申し込む");
+  assert.match(adsLpCopy("ja").apply.preparing, /準備中/);
   assert.match(adsJa, /3分の1まで/);
-  assert.match(terms, /3分の1まで/);
-  assert.match(terms, /講師個人のレッスンの宣伝/);
+  assert.match(adTerms, /3分の1まで/);
+  assert.match(adTerms, /講師個人のレッスンの宣伝/);
+  // 申込のボタンは受付中のときだけ。止まっている・読めないときは「準備中」
+  const link = read("../src/components/advisory/AdsApplyLink.tsx");
+  const prep = link.indexOf("!offer.accepting) return");
+  assert.ok(prep > 0 && link.indexOf("<ButtonLink") > prep, "受付中でないときに先に返していない");
+  assert.equal((link.match(/<ButtonLink/g) ?? []).length, 1);
+  assert.match(link, /localizedPath\("ja", adApplyPath\)/);
+  // 顧問の販売ページのよくある質問も、広告枠は別のサービスと書く
+  assert.match(lpJa, /広告枠だけでお申し込みいただけます/);
 });
 
 test("表記: お客様にそろえ、法人格・根拠のない言い過ぎを書かない", () => {
-  const all = JSON.stringify([advisoryLpCopy("ja"), adsLpCopy("ja"), advisoryTermsCopy]);
+  const all = JSON.stringify([advisoryLpCopy("ja"), adsLpCopy("ja"), advisoryTermsCopy, adTermsCopy]);
   assert.ok(!/お客さま/.test(all));
-  assert.ok(!/株式会社|合同会社|Inc\.|Ltd\.|LLC/.test(JSON.stringify([advisoryLpCopy("ja"), advisoryLpCopy("en"), adsLpCopy("ja"), adsLpCopy("en"), advisoryTermsCopy])));
+  assert.ok(!/株式会社|合同会社|Inc\.|Ltd\.|LLC/.test(JSON.stringify([advisoryLpCopy("ja"), advisoryLpCopy("en"), adsLpCopy("ja"), adsLpCopy("en"), advisoryTermsCopy, adTermsCopy])));
   // 「日本一」「必ず上達」は掲載基準の禁止例として規約にだけ出る
   assert.ok(!/業界最安|誰でも簡単|日本一|必ず|お客様の声|導入実績/.test(JSON.stringify([advisoryLpCopy("ja"), adsLpCopy("ja")])));
 });
@@ -134,5 +162,5 @@ test("見出しの区切り: つなげると題名と同じ・英語の区切り
   for (const parts of [advisoryLpCopy("en").hero.titleParts, adsLpCopy("en").hero.titleParts]) {
     for (const p of parts) assert.equal(p, p.trim(), `区切りの端に空白がある: 「${p}」`);
   }
-  assert.ok(!/1,000回あたりの単価/.test(adsJa + terms), "広告を表示回数の従量課金のように書いている");
+  assert.ok(!/1,000回あたりの単価/.test(adsJa + terms + adTerms), "広告を表示回数の従量課金のように書いている");
 });
