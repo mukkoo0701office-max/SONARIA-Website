@@ -136,7 +136,7 @@ const ja: AdvisoryLpCopy = {
       { q: "更新を代わりにやってもらえますか。", a: "毎回の更新の代行はしていません。お客様がご自身で直せるよう、直し方をお伝えし、AI で直したところを公開の前に確認します（月4回まで）。" },
       { q: "ほかの会社で作ったホームページでも申し込めますか。", a: "申し込めます。ホームページの作りによって、AI で直せる範囲が変わります。お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りいただければ、対応できるかをお答えします。" },
       { q: "途中でやめられますか。", a: "次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから解約の手続きができます。今の期間の最後の日まで使え、その日で終わります。月払いは最初の3か月が契約期間です。お客様のご都合で解約した場合、お支払いいただいた料金は返金しません。" },
-      { q: "楽譜ページに広告を出せますか。", a: "顧問の料金には広告は含まれません。顧問をご契約の方は、別料金のオプションで STRAURA の楽譜ページに広告を出せます。" },
+      { q: "楽譜ページに広告を出せますか。", a: "顧問の料金には広告は含まれません。楽譜ページの広告枠は顧問とは別のサービスで、顧問のご契約がなくても、広告枠だけでお申し込みいただけます。" },
       { q: "ホームページを新しく作るところから頼めますか。", a: "新しく作る場合は、ホームページ制作のパッケージ、または企業・事業者向けの個別のお見積もりをご覧ください。" },
     ],
     contact: "対応できるかのご相談は、お問い合わせから",
@@ -224,7 +224,7 @@ const en: AdvisoryLpCopy = {
       { q: "Can you make the updates for me?", a: "We do not make each update for you. We teach you how to make changes yourself and check your AI-made changes before publishing (up to 4 times a month)." },
       { q: "Can I apply with a website built by another company?", a: "Yes. What your AI can change depends on how the website is built. Before applying, send us your website address through the contact page and we will tell you whether we can help." },
       { q: "Can I stop partway?", a: "You can cancel from the payment management page (Stripe) or the contact page by the day before the next billing date. You can use the service until the last day of the current period, and it ends on that day. With monthly payment, the first contract term is 3 months. If you cancel for your own reasons, fees already paid are not refunded." },
-      { q: "Can I place an ad on the score pages?", a: "The advisory price does not include ads. Advisory clients can place ads on STRAURA's score pages as a separately priced option." },
+      { q: "Can I place an ad on the score pages?", a: "The advisory price does not include ads. Ad slots on the score pages are a separate service; you can apply for an ad slot on its own, with or without the advisory." },
       { q: "Can you build a new website from scratch?", a: "For a new website, see the website production package or the individually quoted plans for companies and businesses." },
     ],
     contact: "Ask through the contact page whether we can help",
@@ -279,8 +279,9 @@ export function advisoryOfferCopy(locale: Locale): AdvisoryOfferCopy {
 }
 
 // ── 広告の案内ページ ──
-// 1. 楽譜ページの広告枠（Web・AI 顧問の契約者のオプション。#175 で作った仕組み）
-// 2. 地域の広告枠（講師検索。仕組みはまだ無いので「準備中」とだけ書く。料金も出さない）
+// 1. 楽譜ページの広告枠: 2026-12-14 の決定（docs/decisions/0019）で Web・AI 顧問から切り離し、広告枠だけで申し込める別のサービスにした。
+//    流れは「申込とお支払い → 内容の確認 → 掲載」。申込のボタンは受付中のときだけ出す（components/advisory/AdsApplyLink.tsx。料金はデータベースの ad_offer()）
+// 2. 地域の広告枠（講師検索。仕組みはまだ無いので「準備中」とだけ書く。料金の数字も出さない）
 // 講師からは広告料・掲載料を取らない（CLAUDE.md の講師ディレクトリの不変ルール）。講師登録のページにはこの案内を置かない
 export type AdsLpCopy = {
   meta: { title: string; description: string };
@@ -294,9 +295,10 @@ export type AdsLpCopy = {
     price: readonly string[];
     howHeading: string;
     how: readonly string[];
-    toAdvisory: string;
     contact: string;
   };
+  /** 申込のボタン（受付中のときだけ）。止まっている間は preparing だけを出す */
+  apply: { label: string; jaNote: string; preparing: string };
   local: { heading: string; label: string; body: readonly string[] };
   links: { terms: string; privacy: string };
 };
@@ -304,7 +306,7 @@ export type AdsLpCopy = {
 const adsJa: AdsLpCopy = {
   meta: {
     title: "楽譜ページの広告",
-    description: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます（Web・AI 顧問のご契約者のオプション）。料金は、1か月に表示する回数の上限を決めた固定の月額です。",
+    description: "STRAURA の楽譜ページに、楽器店・工房などの広告を、楽器の分野ごとに出せます。料金は、1か月に表示する回数の上限を決めた固定の月額です。",
   },
   hero: {
     eyebrow: "STRAURA の広告",
@@ -312,33 +314,42 @@ const adsJa: AdsLpCopy = {
     lead: "STRAURA の楽譜ページは、楽譜を探して練習する人が開くページです。楽器の分野ごとに、その分野の楽譜を開いた人へ広告を届けられます。",
   },
   score: {
-    heading: "楽譜ページの広告枠（Web・AI 顧問のオプション）",
-    lead: "Web・AI 顧問をご契約の方だけが付けられる、別料金のオプションです。",
+    heading: "楽譜ページの広告枠",
+    lead: "広告枠は、Web・AI 顧問とは別のサービスです。ほかのサービスのご契約がなくても、広告枠だけでお申し込みいただけます。",
     facts: [
       { title: "出る場所", body: "日本語の楽譜ページの、出典の下にある広告欄です。「広告」と表示し、ダウンロードのボタンの隣には置きません。" },
       { title: "分野ごと", body: "楽器の分野ごとに出します。1社が出せるのは、その分野の表示の3分の1までで、1つの分野に出せるのは3社までです。" },
       { title: "数字のお知らせ", body: "表示回数とクリック数を毎月数えてお知らせします。" },
-      { title: "載せる前の確認", body: "画像と文は、載せる前に STRAURA が確認します。載せられない業種や表現は、利用規約に書いています。" },
+      { title: "載せる前の確認", body: "見出し・本文・リンク先と画像は、載せる前に STRAURA が確認します。載せられない業種や表現は、利用規約に書いています。" },
     ],
     priceHeading: "料金",
-    price: ["料金は、1か月に表示する回数の上限を決めた、固定の月額です。実際に表示した回数で金額は変わりません。上限は最大の回数で、最低の表示回数を保証するものではありません。", "月額と上限の回数、分野ごとの前月の表示回数は、お申し込みの前にお伝えします。", "お支払いはクレジットカードで、1か月ごとに自動で更新します。広告枠だけをやめるときは、今の1か月の期間の最後の日で止めます。Web・AI 顧問の契約が終わると、その時点で広告枠も終わり、広告を止めます。どちらの場合も、その期間の料金は返金しません。"],
-    howHeading: "お申し込みのしかた",
-    how: ["Web・AI 顧問をご契約のうえ、お問い合わせから「広告枠を付けたい」とご連絡ください。", "分野と内容をうかがい、お支払いの画面のリンクをお送りします。"],
-    toAdvisory: "Web・AI 顧問を見る",
-    contact: "ご契約中の方のお問い合わせ",
+    price: [
+      "料金は、1か月に表示する回数の上限を決めた、固定の月額です。実際に表示した回数で金額は変わりません。上限は最大の回数で、最低の表示回数を保証するものではありません。上限は、暦の月（毎月1日から月末まで）ごとに数えます。月の途中から掲載が始まった月も同じで、日割りはしません。",
+      "月額と上限の回数は、申込ページに表示します。申込ページには、分野ごとの前の月の表示回数も載せています。",
+      "お支払いはクレジットカードです。お申し込みのときに最初の1か月分をお支払いいただきます。この1か月は掲載を始めた日から数え、その後は1か月ごとに自動で更新します。",
+      "やめるときは、お支払いの管理画面（Stripe）かお問い合わせから手続きでき、今の1か月の期間の最後の日で止めます。お客様のご都合でやめた場合、その期間の料金は返金しません。",
+    ],
+    howHeading: "お申し込みから掲載まで",
+    how: [
+      "申込とお支払い：申込ページで分野と広告の内容を入力し、カードでお支払いいただきます。",
+      "内容の確認：お支払いから3営業日以内に、STRAURA が広告の内容とリンク先を確かめ、結果をメールでお知らせします。画像を載せる場合は、確認の結果のご連絡のあとにメールでお送りください。",
+      "掲載：問題がなければ掲載を始め、メールでお知らせします。1か月の期間は、掲載を始めた日から数えます。掲載できないときは契約を止め、お支払いいただいた料金をお返しします。",
+    ],
+    contact: "広告についてのお問い合わせ",
   },
+  apply: { label: "申し込む", jaNote: "", preparing: "お申し込みの受付は準備中です。始めるときは、このページでお知らせします。" },
   local: {
     heading: "地域の広告枠",
     label: "準備中",
     body: ["講師検索で、検索された地域に近い楽器店・工房の広告を出す枠を準備しています。料金と始める時期は、決まりしだいこのページでお知らせします。", "講師の方から広告料や掲載料をいただくことはありません。"],
   },
-  links: { terms: "広告の掲載基準（Web・AI 顧問の利用規約）", privacy: "プライバシーポリシー" },
+  links: { terms: "楽譜ページの広告枠の利用規約", privacy: "プライバシーポリシー" },
 };
 
 const adsEn: AdsLpCopy = {
   meta: {
     title: "Ads on the score pages",
-    description: "Instrument shops and workshops can place ads on STRAURA's score pages (an option for Web & AI advisory clients). The price is a fixed monthly fee with a set monthly impression limit.",
+    description: "Instrument shops, workshops and other businesses can place ads on STRAURA's score pages, by instrument field. The price is a fixed monthly fee with a set monthly impression limit.",
   },
   hero: {
     eyebrow: "Advertising on STRAURA",
@@ -346,27 +357,36 @@ const adsEn: AdsLpCopy = {
     lead: "STRAURA's score pages are opened by people looking for sheet music to practice. Your ad reaches people who open scores in your instrument field.",
   },
   score: {
-    heading: "Ad slots on the score pages (a Web & AI advisory option)",
-    lead: "A separately priced option available only to Web & AI advisory clients.",
+    heading: "Ad slots on the score pages",
+    lead: "Ad slots are a separate service from the Web & AI advisory. You can apply for an ad slot on its own, without any other STRAURA contract.",
     facts: [
       { title: "Where ads appear", body: "In the ad position below the source information on the Japanese score pages. Ads are labeled \"Ad\" and are never placed next to the download buttons." },
       { title: "By field", body: "Ads are shown by instrument field. One company can take up to one third of the impressions in a field, and up to three companies can advertise in one field." },
       { title: "Monthly numbers", body: "We count impressions and clicks every month and report them to you." },
-      { title: "Review before publishing", body: "STRAURA reviews the image and text before publishing. Businesses and expressions we cannot accept are listed in the terms of service." },
+      { title: "Review before publishing", body: "STRAURA reviews the headline, text, link and image before publishing. Businesses and expressions we cannot accept are listed in the terms of service." },
     ],
     priceHeading: "Price",
-    price: ["The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum.", "We tell you the monthly fee, the impression limit and the previous month's impressions in your field before you apply.", "Payment is by credit card and renews automatically every month. If you stop only the ad slot, it stops on the last day of the current one-month period. When the Web & AI advisory contract ends, the ad slot ends at the same time and the ad stops appearing. In either case, the fee for that period is not refunded."],
-    howHeading: "How to apply",
-    how: ["Sign up for the Web & AI advisory, then tell us through the contact page that you would like an ad slot.", "After hearing your field and content, we send you a link to the payment page."],
-    toAdvisory: "See the Web & AI advisory",
-    contact: "Contact (for advisory clients)",
+    price: [
+      "The price is a fixed monthly fee with a set monthly impression limit. It does not change with the actual number of impressions. The limit is a maximum, not a guaranteed minimum. The limit is counted per calendar month (the 1st to the end of the month), including a month in which publication starts partway through; it is not prorated.",
+      "The monthly fee and the impression limit are shown on the application page.",
+      "Payment is by credit card. You pay for the first month when you apply. This first month is counted from the day publication starts, and the slot then renews automatically every month from that day.",
+      "To stop, use the payment management page (Stripe) or the contact page; the ad stops on the last day of the current one-month period. If you stop for your own reasons, the fee for that period is not refunded.",
+    ],
+    howHeading: "From application to publication",
+    how: [
+      "Apply and pay: enter your field and ad content on the application page and pay by card.",
+      "Review: within 3 business days of your payment, STRAURA checks the ad content and the link and emails you the result. If you would like an image, send it by email after we contact you about the review.",
+      "Publication: if there is no problem, the ad goes live and we let you know by email. If we cannot publish it, we stop the contract and return the fee you paid.",
+    ],
+    contact: "Questions about ads",
   },
+  apply: { label: "Apply (Japanese page)", jaNote: "The application form is in Japanese only.", preparing: "Applications are not open yet. We will announce on this page when we start." },
   local: {
     heading: "Local ad slots",
     label: "Coming soon",
     body: ["We are preparing ad slots that show instrument shops and workshops near the area searched in the teacher search. We will announce the prices and start date on this page.", "Teachers are never charged advertising or listing fees."],
   },
-  links: { terms: "Ad guidelines (Web & AI advisory terms, Japanese only)", privacy: "Privacy policy" },
+  links: { terms: "Terms of service for ad slots on the score pages (Japanese only)", privacy: "Privacy policy" },
 };
 
 export function adsLpCopy(locale: Locale): AdsLpCopy {

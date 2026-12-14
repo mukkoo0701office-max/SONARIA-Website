@@ -82,5 +82,5 @@ export function summarizeSalesFunnel(rows: { event: string; users: number }[]): 
   });
 }
 
-/** その商品に無い段（広告枠の申込フォーム・更新サポートの販売ページ）。管理画面では「—」と出す */
-export const salesStepMissing: Record<SalesProduct, readonly SalesStep[]> = { web: [], advisory: [], support: ["view"], ads: ["form", "submit"] };
+/** その商品に無い段（更新サポートの販売ページ）。管理画面では「—」と出す。広告枠は 2026-12-14（決定 0019）から申込ページ（/business/web/ads/apply/）があるので、3つの段を数える */
+export const salesStepMissing: Record<SalesProduct, readonly SalesStep[]> = { web: [], advisory: [], support: ["view"], ads: [] };

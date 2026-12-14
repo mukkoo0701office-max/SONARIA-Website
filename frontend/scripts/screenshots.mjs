@@ -823,7 +823,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   await shot(page, `${vpName}-ja-business-web-advisory-pricing`, false);
   await page.goto(`${base}/ja/business/web/ads/`, { waitUntil: "networkidle" });
-  check(`${vpName}: ads page has no application or payment path`, (await page.locator('main a[href*="/apply"], main a[href*="checkout"], main form').count()) === 0);
+  // 広告の案内（決定 0019）: 決済の直リンク・フォームは置かない。申込へは受付中のときだけのボタン1つ（プレビューのデモは受付中）。規約は /ja/legal/ads/
+  check(`${vpName}: ads page has no payment path`, (await page.locator('main a[href*="checkout"], main form').count()) === 0);
+  check(`${vpName}: ads page links only to the ad application`, (await page.locator('main a[href*="/apply"]').count()) <= 1 && (await page.locator('main a[href*="/apply"]:not([href$="/ja/business/web/ads/apply/"])').count()) === 0);
+  check(`${vpName}: ads page links to the ad terms`, (await page.locator('main a[href$="/ja/legal/ads/"]').count()) === 1);
+  // 広告枠の申込ページ（日本語だけ。料金はプレビューの仮の値）と規約
+  const adApply = await page.goto(`${base}/ja/business/web/ads/apply/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/business/web/ads/apply/ loads`, adApply && adApply.status() === 200 && (await page.locator("main h1").count()) === 1);
+  check(`${vpName}: ad apply form has no image field`, (await page.locator('main input[type="file"]').count()) === 0);
+  check(`${vpName}: ad apply form lists 11 categories`, (await page.locator("#sa-category option").count()) === 12);
+  await shot(page, `${vpName}-ja-business-web-ads-apply`);
+  const adTermsRes = await page.goto(`${base}/ja/legal/ads/`, { waitUntil: "networkidle" });
+  check(`${vpName}: /ja/legal/ads/ loads`, adTermsRes && adTermsRes.status() === 200 && (await page.locator("main h1").count()) === 1);
+  await shot(page, `${vpName}-ja-legal-ads`);
   // 利用規約（日本語だけ）
   const advTerms = await page.goto(`${base}/ja/legal/advisory/`, { waitUntil: "networkidle" });
   check(`${vpName}: /ja/legal/advisory/ loads`, advTerms && advTerms.status() === 200 && (await page.locator("main h1").count()) === 1);
@@ -1118,7 +1130,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await section("advisory-lp-320", async () => {
     const context = await browser.newContext({ viewport: { width: 320, height: 640 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
     const page = await context.newPage();
-    for (const path of ["/ja/business/web/", "/ja/business/web/advisory/", "/en/business/web/advisory/", "/ja/business/web/ads/", "/ja/legal/advisory/"]) {
+    for (const path of ["/ja/business/web/", "/ja/business/web/advisory/", "/en/business/web/advisory/", "/ja/business/web/ads/", "/ja/legal/advisory/", "/ja/business/web/ads/apply/", "/ja/legal/ads/"]) {
       await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       check(`320: ${path} has no horizontal overflow`, overflow <= 0, String(overflow));

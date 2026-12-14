@@ -3,20 +3,21 @@ import Link from "next/link";
 import { Fragment } from "react";
 import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
-import ButtonLink from "@/components/ui/ButtonLink";
+import AdsApplyLink from "@/components/advisory/AdsApplyLink";
 import { SectionHeading } from "@/components/business/BusinessPage";
-import { advisoryTermsPath } from "@/data/advisory";
+import { adTermsPath } from "@/data/adTerms";
 import { businessLocales } from "@/data/business";
 import { pagePaths } from "@/data/site";
-import { adsLpCopy, adsLpPath, advisoryLpPath } from "@/data/webAdvisory";
+import { adsLpCopy, adsLpPath } from "@/data/webAdvisory";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 // 広告の案内ページ（日本語・英語。2026-12-13 claude-hub Issue #177）
-// 1. 楽譜ページの広告枠: Web・AI 顧問の契約者のオプション（仕組みは #175。docs/payments/ADVISORY_DESIGN.md「4. 広告枠」）。
-//    単価・上限は料金の設定（データベース）にあり、公開の読み出し口が無いので、ここには数字を出さない（申込の前に個別に伝える）
+// 1. 楽譜ページの広告枠: 2026-12-14 の決定 0019 で Web・AI 顧問から切り離し、広告枠だけで申し込める別のサービスにした
+//    （docs/payments/ADVISORY_DESIGN.md「10」）。料金の数字は申込ページに出し、ここには書かない。
+//    申込のボタンは受付中のときだけ（AdsApplyLink がデータベースの ad_offer() を読む）。止まっている間は「準備中」
 // 2. 地域の広告枠: 仕組みがまだ無いので「準備中」とだけ書き、料金・申込の導線を出さない（できていない機能を、できているように書かない）
 // 講師から広告料・掲載料を取らない。講師登録のページからこのページへはリンクしない
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
@@ -85,7 +86,7 @@ export default async function Page({ params }: Props) {
           ))}
         </ol>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <ButtonLink href={localizedPath(locale, advisoryLpPath)}>{t.score.toAdvisory}</ButtonLink>
+          <AdsApplyLink locale={locale} />
           <Link href={localizedPath(locale, pagePaths.contact)} className="text-[13px] text-navy underline">
             {t.score.contact}
           </Link>
@@ -106,7 +107,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-        <Link href={advisoryTermsPath} className="text-navy underline" hrefLang="ja">
+        <Link href={adTermsPath} className="text-navy underline" hrefLang="ja">
           {t.links.terms}
         </Link>
         <Link href={localizedPath(locale, pagePaths.privacy)} className="text-navy underline">

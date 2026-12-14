@@ -11,6 +11,8 @@ import { advisoryAdReturnPath, advisoryApplyPath } from "@/data/advisory";
 import { advisoryTermsPagePath } from "@/data/advisoryTerms";
 import { supportApplyPath } from "@/data/support";
 import { supportTermsPagePath } from "@/data/supportTerms";
+import { adApplyPath } from "@/data/adApply";
+import { adTermsPagePath } from "@/data/adTerms";
 import { webCompanyGuidePath } from "@/data/webCompany";
 import { lessonLocales } from "@/data/lessonBooking";
 import { locales, type Locale } from "@/lib/i18n";
@@ -52,6 +54,9 @@ export function partialLocalePaths(): PartialLocalePaths {
   // 更新サポートの案内ページはまだ無い（申込ページだけ）。言語の切り替えは /business/web/ まで上がる
   add("/business/web/support/", []);
   add(supportTermsPagePath, ["ja"]);
+  // 楽譜ページの広告枠（広告枠だけの申込。決定 0019）の申込と利用規約も日本語だけ。案内ページ（/business/web/ads/）は businessPaths で登録済み
+  add(adApplyPath, ["ja"]);
+  add(adTermsPagePath, ["ja"]);
   // 法務のページの一覧（/legal/）は無いので、規約が無い言語ではさらに上（トップ）へ移動させる
   add("/legal/", []);
   return out;

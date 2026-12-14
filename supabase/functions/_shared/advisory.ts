@@ -111,7 +111,7 @@ export type SubscriptionCheckoutInput = {
 
 /**
  * 決済画面（Stripe Checkout）のボタンの近くに出す、定期契約の要点（日本語。申込は日本語だけ: 0013 #6）
- * 利用規約（frontend/src/data/advisoryTerms.ts・supportTerms.ts、広告枠は次の PR の規約）と同じ条件を書く。Stripe の上限は 1,200 文字
+ * 利用規約（frontend/src/data/advisoryTerms.ts・supportTerms.ts・adTerms.ts）と同じ条件を書く。広告枠の要点と規約は frontend/tests/adSlot.test.mjs で突き合わせる。Stripe の上限は 1,200 文字
  * - service: advisory（顧問）／support（更新サポート）／ad（広告枠だけの申込。0019）／ad_option（顧問のオプションの広告枠。新しくは作らない）
  * - minUntil: 最初の契約期間の最後の日（YYYY-MM-DD。月払いの顧問だけ。無ければ書かない）
  */
