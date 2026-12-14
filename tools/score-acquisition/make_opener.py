@@ -129,7 +129,7 @@ try
 end try
 if saved > n then
 	tell current application to activate
-	set b to button returned of (display dialog "前回はすべての窓を開き終わっています。" & return & "zip を作ってポストへ送るところから始めますか？" buttons {{"最初から開く", "zip を作る"}} default button "zip を作る" with title scriptTitle)
+	set b to button returned of (display dialog "前回はすべての窓を開き終わっています。" & return & "zip を作って" & sendLabel & " へ送るところから始めますか？" buttons {{"最初から開く", "zip を作る"}} default button "zip を作る" with title scriptTitle)
 	if b is "zip を作る" then set startIndex to n + 1
 else if saved > 1 then
 	tell current application to activate
@@ -138,7 +138,7 @@ else if saved > 1 then
 end if
 if startIndex = 1 then
 	tell current application to activate
-	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にしてポストへ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
+	set b to button returned of (display dialog "{n} ファイルを、1 ページ 1 窓で開きます。" & return & return & "・各窓で 15 秒ほど待つと出るリンクを、option キーを押しながらクリックしてください（そのままダウンロードされます）" & return & "・最初の 1 枚で注意書き（disclaimer）が出たら同意してください" & return & "・押し終わったら「次へ」か「完了」。zip にして" & sendLabel & " へ送るまで自動で進みます" & return & "・この確認の画面が Safari の窓に隠れたら、Dock の「スクリプトエディタ」を押すと戻ります" buttons {{"やめる", "開始"}} default button "開始" with title scriptTitle)
 	if b is "やめる" then
 		my clearLock(lockFile)
 		return
@@ -200,7 +200,7 @@ repeat while startIndex ≤ n
 		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「次へ」。今の窓を閉じて、次の分を開きます" buttons {{"ここでやめる", "次へ"}} default button "次へ" with title scriptTitle)
 	else
 		tell current application to activate
-		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「完了」。窓を閉じて、zip にしてポストへ送ります" buttons {{"完了"}} default button "完了" with title scriptTitle)
+		set btn to button returned of (display dialog msg & return & return & "ダウンロードが終わったら「完了」。窓を閉じて、zip にして" & sendLabel & " へ送ります" buttons {{"完了"}} default button "完了" with title scriptTitle)
 	end if
 	my closeWindows(opened)
 	if btn is "ここでやめる" then
@@ -304,7 +304,7 @@ try
 	end try
 end try
 set msg to "全 " & n & " ファイルを ポスト/4_楽譜_送る/ に送りました。数時間以内にサイトへの受け入れが進みます。"
-if noPost then set msg to "ポストのフォルダが見つからなかったので、zip を " & sendLabel & " に置きました（" & zipPath & "）。" & return & "この zip を Mac mini のポスト/4_楽譜_送る/ に入れると、サイトへの受け入れが進みます。"
+if noPost then set msg to "ポストのフォルダが見つからなかったので、zip を " & sendLabel & " に置きました（" & zipPath & "）。" & return & "この zip を Mac mini のポスト/4_楽譜_送る/ に入れると、サイトへの受け入れが進みます。" & return & "Mac mini のポストにある同じ名前のスクリプト（" & baseName & "）は、その zip が届いたら Mac mini 側で「.済み」へ移します。"
 if moved then set msg to msg & return & "このスクリプトは「.済み」へ移しました。"
 tell current application to activate
 display dialog msg & warn buttons {{"OK"}} default button "OK" with title scriptTitle
@@ -325,7 +325,7 @@ on clearLock(p)
 	end try
 end clearLock
 
--- ポストのフォルダを探す。デスクトップ → iCloud Drive の直下の順。無ければ日本語で場所を聞く
+-- ポストのフォルダを探す。デスクトップ → iCloud Drive の Desktop → iCloud Drive の直下の順。無ければ "" を返す（聞かずに進み、zip はダウンロードのフォルダに置く）
 on findPost(homeDir)
 	set cands to {{homeDir & "/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/Desktop/ポスト/", homeDir & "/Library/Mobile Documents/com~apple~CloudDocs/ポスト/"}}
 	repeat with c in cands
