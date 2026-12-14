@@ -771,3 +771,52 @@ end;
 $$;
 revoke all on function public.admin_advisory_list() from public, anon;
 grant execute on function public.admin_advisory_list() to authenticated;
+
+-- ════════════════════════════════════════════════════════
+-- 管理人の「やること」（ホームの一覧。メールは送らない）
+-- ════════════════════════════════════════════════════════
+-- 支払い済みで確認待ちの広告枠を、ホームの「やること」に出す（確認の結果は、お支払いから3営業日以内に知らせる。決定 0019 #5）。
+-- ほかの申込の「やること」の定義（admin_next_actions）は書き直さず、今の関数を private に移して包む（ほかの PR が定義を変えても食い違わない）
+insert into private.next_action_rules (code, urgency, title_ja, steps_ja, title_en, action_en) values
+  ('ad_review_waiting', 'normal', '楽譜ページの広告の確認待ちがあります（お支払い済み）',
+    array['リンクを開き、広告の分野・見出し・本文・リンク先を読む',
+          'お支払いから3営業日以内に、合格（掲載を始める）か不合格（理由を入れる）を決める',
+          '決めたら、お客さまに結果をメールで知らせる'],
+    'Ad awaiting review (paid)', 'Review the ad and approve or reject within 3 business days')
+on conflict (code) do update set urgency = excluded.urgency, title_ja = excluded.title_ja, steps_ja = excluded.steps_ja, title_en = excluded.title_en, action_en = excluded.action_en;
+
+alter function public.admin_next_actions() set schema private;
+alter function private.admin_next_actions() rename to admin_next_actions_base;
+revoke all on function private.admin_next_actions_base() from public, anon, authenticated;
+
+create or replace function public.admin_next_actions()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'not_admin' using errcode = '42501';
+  end if;
+  return coalesce((
+    select jsonb_agg(y.j order by (y.j ->> 'urgent')::boolean desc, (y.j ->> 'since')::timestamptz asc)
+    from (
+      select e.j from jsonb_array_elements(coalesce(private.admin_next_actions_base(), '[]'::jsonb)) as e(j)
+      union all
+      -- 広告枠だけの申込: 支払い済み（契約が有効・支払いの失敗中）で、確認がまだのもの。お支払いから3営業日以内に結果を知らせる
+      select to_jsonb(z) from (
+        select r.code, false as urgent, r.title_ja, r.steps_ja, r.title_en, r.action_en,
+               c.business_name as name, c.contract_no as ref, '/admin/advisory/' as path, c.created_at as since, c.is_test
+          from public.ad_placements a
+          join public.advisory_contracts c on c.id = a.contract_id
+          join private.next_action_rules r on r.code = 'ad_review_waiting'
+         where c.service = 'ad' and c.status in ('active', 'payment_failed') and a.status = 'pending' and a.review_status = 'waiting'
+      ) z
+    ) y
+  ), '[]'::jsonb);
+end;
+$$;
+revoke all on function public.admin_next_actions() from public, anon;
+grant execute on function public.admin_next_actions() to authenticated;

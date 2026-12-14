@@ -383,8 +383,14 @@ await check("広告枠だけ: 支払い（Webhook）で契約は有効。枠は�
 });
 
 await check("広告枠だけ: 管理人の承認で下書きが表示用に写り、楽譜ページに出る（分野の表示の3分の1）。2回目の承認は断る", async () => {
+  // 確認待ちは、管理人のホームの「やること」に出る（承認すると消える）
+  const refNo = psql(`select c.contract_no from public.advisory_contracts c join public.ad_placements a on a.contract_id = c.id where a.id = '${sa1.placement_id}'`);
+  const todo = () => JSON.parse(asAdmin("select public.admin_next_actions()::text")).filter((x) => x.code === "ad_review_waiting" && x.ref === refNo);
+  assert.equal(todo().length, 1);
+  assert.equal(todo()[0].path, "/admin/advisory/");
   const t0 = Math.floor(Date.now() / 1000);
   const ap = approveAd(sa1.placement_id);
+  assert.equal(todo().length, 0);
   const pl = placementOf(sa1.placement_id);
   assert.equal(pl.status, "active");
   assert.equal(pl.review_status, "approved");
