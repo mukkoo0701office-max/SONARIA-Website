@@ -110,7 +110,7 @@ export const ja: Dictionary = {
     goTo: (index, title) => `スライド ${index}：${title}`,
     slideOf: (index, total) => `${index} / ${total}`,
     slides: {
-      home: { title: "音楽を楽しむ人と音楽家が、出会うところ。", catchCopy: "楽譜・講師・サービスを、ひとつの場所から。", cta: "STRAURAについて" },
+      home: { title: "音楽を楽しむ人と\u200b音楽家が、\u200b出会うところ。", catchCopy: "楽譜・講師・サービスを、ひとつの場所から。", cta: "STRAURAについて" },
       scores: { title: "楽譜を探す", catchCopy: "作品名・作曲家・編成から、クラシックの楽譜を。", cta: "楽譜を探す" },
       bowing: { title: "ボウイング・運指付け", catchCopy: "弾きやすさと音楽性を両立する、書き込み入りの楽譜を。", cta: "詳しく見る" },
       lessons: { title: "レッスン", catchCopy: "目的やレベルに合わせた、音楽のレッスン。", cta: "詳しく見る" },
@@ -166,7 +166,7 @@ export const ja: Dictionary = {
     looseNote: "すべての語に当たる作品が無いため、一部の語に当たる作品を表示しています",
   },
   homeIntro: {
-    title: "音楽の愛好家とプロの音楽家を、まっすぐつなぐ。",
+    title: "音楽の愛好家と\u200bプロの音楽家を、\u200bまっすぐつなぐ。",
     lead: (n) => `STRAURA は、弦楽器を中心に、音楽を楽しむ人と音楽家をつなぐサイトです。パート譜のそろった${n}作品の無料楽譜、ボウイング・運指の監修、音楽大学出身の講師探し（登録・掲載・紹介は無料）、レッスンや録音・演奏のご依頼まで。`,
   },
   homeTeacherSearch: {

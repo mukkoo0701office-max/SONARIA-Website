@@ -15,7 +15,8 @@ export default function HomeIntro({ locale, scoreCount }: Props) {
 
   return (
     <div>
-      <h1 className="max-w-4xl text-balance font-brand text-[26px] leading-tight text-navy sm:text-[34px] lg:text-[40px]">{t.title}</h1>
+      {/* 日本語の見出しは語の切れ目（辞書の \u200b と読点）でだけ折り返す。入りきらないときだけ途中で折る */}
+      <h1 className="max-w-4xl text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[26px] leading-tight text-navy sm:text-[34px] lg:text-[40px]">{t.title}</h1>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">{t.lead(scoreCount)}</p>
     </div>
   );

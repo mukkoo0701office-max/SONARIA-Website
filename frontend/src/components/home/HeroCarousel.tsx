@@ -165,7 +165,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                     <p className="text-[11px] tracking-[0.25em] text-gold" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                     </p>
-                    <p className="mt-2 text-balance font-brand text-[26px] leading-tight sm:text-[34px] lg:text-[42px]">{copy.title}</p>
+                    <p className="mt-2 text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[26px] leading-tight sm:text-[34px] lg:text-[42px]">{copy.title}</p>
                     <p className="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">{copy.catchCopy}</p>
                     <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-card px-5 py-2.5 text-[13px] font-semibold text-navy transition-colors group-hover:bg-paper">
                       {copy.cta}
