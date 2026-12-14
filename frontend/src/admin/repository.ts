@@ -176,8 +176,8 @@ export interface AdminRepository {
   switchAdvisoryPlan(id: string, plan: AdvisoryPlan): Promise<void>;
   /** 顧問のオプションの広告枠を作る（2026-12-14 からはサーバーが ad_option_closed で断る。画面からは呼ばない） */
   createAdPlacement(contractId: string, category: string): Promise<{ placementId: string; amount: number; url: string }>;
-  /** 広告枠だけの申込の合格: 下書きを表示用に写して掲載を始める（Stripe は使わない。public.admin_ad_approve） */
-  approveAd(placementId: string): Promise<void>;
+  /** 広告枠だけの申込の合格: 下書きを表示用に写して掲載を始め、Stripe の次の請求日を今日の1か月後へ動かす（期間は掲載を始めた日から数える。advisory-admin の ad_approve）。動かせなかったときは "retry"（待ち行列に残り、自動でやり直す） */
+  approveAd(placementId: string): Promise<{ stripe: "billing_moved" | "retry" }>;
   /** 広告枠だけの申込の不合格: 理由を残して枠を止め、Stripe のサブスクを即時解約する。返金はしない（向山さんが Stripe の画面で行う） */
   rejectAd(placementId: string, reason: string): Promise<{ stripe: "cancelled" | "retry" }>;
   /** 広告枠だけの契約を「月の終わりで止める」（Stripe の cancel_at_period_end。お客さまの問い合わせを受けて） */

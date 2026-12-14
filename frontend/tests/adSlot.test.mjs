@@ -48,11 +48,17 @@ test("料金の数字を文に書かない（正本はデータベースの ad_o
 
 test("申込ページの料金: 月額と上限がそろわない・形が違うときは受け付けず、数字を出さない", () => {
   const ok = parseAdOffer({ accepting: true, reason: null, amount: 5500, monthlyCap: 10000, full: ["violin-solo"], portalUrl: "https://billing.stripe.com/p/login/x" });
-  assert.deepEqual(ok, { accepting: true, amount: 5500, monthlyCap: 10000, full: ["violin-solo"], portalUrl: "https://billing.stripe.com/p/login/x" });
+  assert.deepEqual(ok, { accepting: true, amount: 5500, monthlyCap: 10000, full: ["violin-solo"], portalUrl: "https://billing.stripe.com/p/login/x", lastMonth: null, lastMonthServed: {} });
   // 料金が無い（移行では行を入れない）: 受け付けず、数字も出さない
   assert.deepEqual(parseAdOffer({ accepting: false, reason: "prices_not_set", amount: null, monthlyCap: null, full: [], portalUrl: null }), {
-    accepting: false, amount: null, monthlyCap: null, full: [], portalUrl: null,
+    accepting: false, amount: null, monthlyCap: null, full: [], portalUrl: null, lastMonth: null, lastMonthServed: {},
   });
+  // 分野ごとの前の月の表示回数: 形の正しい月と分野と整数だけを通す（作った数字を出さない）
+  const lm = parseAdOffer({ accepting: true, amount: 5500, monthlyCap: 10000, full: [], lastMonth: "2026-11", lastMonthServed: { cello: 4321, "<b>": 5, "violin-solo": -1, "piano-chamber": 1.5, "string-trio": 0 } });
+  assert.equal(lm?.lastMonth, "2026-11");
+  assert.deepEqual(lm?.lastMonthServed, { cello: 4321, "string-trio": 0 });
+  assert.equal(parseAdOffer({ accepting: true, amount: 5500, monthlyCap: 10000, full: [], lastMonth: "2026-13", lastMonthServed: { cello: 1 } })?.lastMonth, null);
+  assert.deepEqual(parseAdOffer({ accepting: true, amount: 5500, monthlyCap: 10000, full: [], lastMonth: "2026-13", lastMonthServed: { cello: 1 } })?.lastMonthServed, {});
   // 受付中でも上限が欠けていれば受け付けない
   assert.equal(parseAdOffer({ accepting: true, amount: 5500, monthlyCap: null, full: [] })?.accepting, false);
   assert.equal(parseAdOffer({ accepting: true, amount: "5500", monthlyCap: 10000, full: [] }), null);
@@ -85,12 +91,13 @@ test("決済画面の要点と規約・申込ページが食い違わない（�
     assert.ok(apply.includes(s), `申込ページ: ${s}`);
   }
   // 毎月同じ日に自動で請求
-  assert.match(msg, /毎月、同じ日に/);
+  assert.match(msg, /毎月同じ日に/);
   assert.match(terms, /1か月ごとに自動で更新し、同じ日/);
   assert.match(apply, /毎月、同じ日に/);
   // 支払いのあとに STRAURA が確かめ、問題がなければ掲載
-  assert.match(msg, /お支払いのあと、STRAURA が広告の中身を確かめ、問題がなければ掲載を始めます/);
-  assert.match(terms, /お支払いのあと、STRAURA が広告の内容とリンク先を「2\. 掲載の基準」に照らして確かめます。問題がなければ掲載を始め/);
+  assert.match(msg, /お支払いのあと、STRAURA が広告の中身を確かめ、お支払いから3営業日以内に結果をメールでお知らせします。問題がなければ掲載を始め/);
+  assert.match(terms, /お支払いのあと、STRAURA が広告の内容とリンク先を「2\. 掲載の基準」に照らして確かめ、お支払いから3営業日以内に結果をメールでお知らせします/);
+  assert.match(terms, /問題がなければ掲載を始め/);
   // 不合格のとき: 止めて返金（返す額は [要決定]。要点と同じ「お支払いいただいた料金をお返しします」で書く）
   const refundOnReject = "お支払いいただいた料金をお返しします";
   assert.match(msg, /掲載できないと判断したときは契約を止め、お支払いいただいた料金をお返しします/);
@@ -132,7 +139,7 @@ test("規約: 顧問の前提を書かない・番号と参照がそろう・表
   assert.equal(count?.items?.length, 5);
   assert.match(count?.items?.[3] ?? "", /^機械による閲覧を取り除く処理はしていません/);
   // 画像はフォームで受けない
-  assert.match(terms, /画像は確認のご連絡のあとにメールでお送りください/);
+  assert.match(terms, /画像は、確認の結果のご連絡のあとにメールでお送りください。掲載は画像を待たずに始まり/);
 });
 
 test("申込フォーム: 画像を受けない・受付中で料金があるときだけ欄を出す・満枠の分野は選べない・計測する", () => {
@@ -155,7 +162,7 @@ test("特定商取引法の表示とプライバシーポリシー: 6 言語で�
   assert.ok(!/顧問の契約が終わると、その時点で広告枠も終わり|広告枠だけをやめるときは、お問い合わせページから|お申し込みの前に個別にお知らせ/.test(commerceJa));
   assert.match(commerceJa, /月額と上限は、申込ページに表示し/);
   assert.match(commerceJa, /広告枠は、お申し込みのときに最初の1か月分をお支払いいただきます/);
-  assert.match(commerceJa, /STRAURA が広告の内容を確かめてから掲載を始めます/);
+  assert.match(commerceJa, /STRAURA が広告の内容を確かめ、お支払いから3営業日以内に結果をメールでお知らせします。問題がなければ掲載を始めます/);
   assert.match(commerceJa, /「楽譜ページの広告枠の利用規約」/);
   const privacyJa = JSON.stringify(ja.contentPages.privacy);
   assert.match(privacyJa, /楽譜ページの広告枠のお申し込みで入力された情報（事業者名、ご担当者のお名前、メールアドレス、広告の見出し・本文・リンク先）/);
@@ -226,9 +233,31 @@ test("管理画面: 不合格の確認に「返金は Stripe で向山さんが�
   assert.match(i18n, /返金はこの画面では行いません。向山さんが Stripe の管理画面で、下の支払いを返金してください。/);
   for (const k of ["c.contractNo", "c.email", "c.stripeSubscription", "c.stripeCustomer", "i.stripeInvoice"]) assert.ok(view.includes(k), k);
   const repo = read("../src/admin/supabase/advisoryRepo.ts");
-  assert.match(repo, /rest\("rpc\/admin_ad_approve"/);
+  assert.match(repo, /action: "ad_approve"/);
+  assert.ok(!/admin_ad_approve/.test(repo), "合格は Stripe の次の請求日を動かすので、関数の直接呼び出しは使わない");
   assert.match(repo, /action: "ad_reject"/);
   assert.match(repo, /action: "ad_cancel_period_end"/);
   assert.match(repo, /rest\("rpc\/admin_ad_add_price"/);
   assert.match(repo, /ad_prices\?select=/);
+});
+
+test("確認の結果は3営業日以内・期間は掲載を始めた日から数える: 申込ページ・規約・決済画面の要点・販売ページ・特商法・管理画面で食い違わない", () => {
+  const lp = JSON.stringify(adsLpCopy("ja"));
+  for (const [name, text] of [["申込ページ", apply], ["規約", terms], ["決済画面の要点", msg], ["販売ページ", lp]]) {
+    assert.match(text, /3営業日以内/, `${name}: 3営業日以内`);
+    assert.match(text, /掲載を始めた日/, `${name}: 掲載を始めた日から数える`);
+  }
+  // 特商法（6 言語）: 結果の連絡と期間の数え方、2回目以降の請求
+  assert.match(JSON.stringify(ja.contentPages.commerce), /お支払いから3営業日以内に結果をメールでお知らせします/);
+  assert.match(JSON.stringify(ja.contentPages.commerce), /掲載を始めた日から数え、確認にかかった日数は含めません/);
+  assert.match(JSON.stringify(ja.contentPages.commerce), /広告枠の2回目以降は、掲載を始めた日の1か月後から/);
+  for (const [name, d, re] of [["en", en, /within 3 business days of payment/], ["de", de, /innerhalb von 3 Werktagen nach der Zahlung/], ["fr", fr, /sous 3 jours ouvrés après le paiement/],
+    ["es", es, /en un plazo de 3 días hábiles desde el pago/], ["it", itDict, /entro 3 giorni lavorativi dal pagamento/]]) {
+    assert.match(JSON.stringify(d.contentPages.commerce), re, `${name}: 3営業日以内の結果`);
+  }
+  // 管理画面の案内（画像の受け取り時期・合格で次の請求日が動く・返す額が未定のあいだは受付を始めない）
+  const i18n = read("../src/admin/i18n.ts");
+  assert.match(i18n, /お客さまに合格か不合格かをメールでお知らせしたあとに、お客さまからメールで届きます/);
+  assert.match(i18n, /不合格のときに返す額（全額かどうか。claude-hub #50/);
+  assert.match(i18n, /Stripe の次の請求日は、今日の1か月後に動きます/);
 });

@@ -6,7 +6,16 @@
 import { supabaseRest } from "@/lib/orders/submit";
 import { isCheckoutUrl } from "@/lib/advisory";
 
-export type AdOffer = { accepting: boolean; amount: number | null; monthlyCap: number | null; full: string[]; portalUrl: string | null };
+/** lastMonth は「YYYY-MM」、lastMonthServed は分野ごとの前の月の表示回数（広告の位置が出た回数。記録が無い分野は入らない） */
+export type AdOffer = {
+  accepting: boolean;
+  amount: number | null;
+  monthlyCap: number | null;
+  full: string[];
+  portalUrl: string | null;
+  lastMonth: string | null;
+  lastMonthServed: Record<string, number>;
+};
 
 export type AdApplyError = "price_changed" | "already_active" | "category_full" | "closed" | "card_unavailable" | "rate_limited" | "invalid" | "error";
 export type AdApplyResult = { ok: true; url: string | null; contractNo: string } | { ok: false; error: AdApplyError };
@@ -26,9 +35,18 @@ export function parseAdOffer(v: unknown): AdOffer | null {
   if (o.full !== undefined && !Array.isArray(o.full)) return null;
   const full = ((o.full as unknown[] | undefined) ?? []).filter((c): c is string => typeof c === "string" && CATEGORY.test(c));
   const portalUrl = typeof o.portalUrl === "string" && /^https:\/\/billing\.stripe\.com\//.test(o.portalUrl) ? o.portalUrl : null;
+  // 前の月の表示回数: 形が違うものは入れない（数字を作らない。入らない分野は画面で「記録なし」と出す）
+  const lastMonth = typeof o.lastMonth === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(o.lastMonth) ? o.lastMonth : null;
+  const lastMonthServed: Record<string, number> = {};
+  if (lastMonth && typeof o.lastMonthServed === "object" && o.lastMonthServed !== null && !Array.isArray(o.lastMonthServed)) {
+    for (const [k, n] of Object.entries(o.lastMonthServed as Record<string, unknown>)) {
+      const c = CATEGORY.test(k) ? int(n, 0, 1_000_000_000) : null;
+      if (c !== null) lastMonthServed[k] = c;
+    }
+  }
   // 月額と上限の両方がそろわないときは受け付けない（数字も出さない）
   const priced = amount !== null && monthlyCap !== null;
-  return { accepting: o.accepting && priced, amount: priced ? amount : null, monthlyCap: priced ? monthlyCap : null, full, portalUrl };
+  return { accepting: o.accepting && priced, amount: priced ? amount : null, monthlyCap: priced ? monthlyCap : null, full, portalUrl, lastMonth, lastMonthServed };
 }
 
 /** 文字数（データベースの char_length と同じく、コードポイントで数える） */
@@ -47,7 +65,7 @@ export function isAdLinkUrl(v: string): boolean {
 
 // プレビュー用のビルド（NEXT_PUBLIC_PREVIEW=1。公開しない）だけで使う仮の値。画面の写真を撮るためのもので、本番のビルドでは使わない。
 // 料金は決まっていない（claude-hub #50）ので、本番の値を思わせないよう切りのよい仮の数字にする
-const previewOffer: AdOffer = { accepting: true, amount: 1000, monthlyCap: 1000, full: [], portalUrl: null };
+const previewOffer: AdOffer = { accepting: true, amount: 1000, monthlyCap: 1000, full: [], portalUrl: null, lastMonth: "2026-11", lastMonthServed: { "violin-solo": 10000, cello: 5000 } };
 
 export async function fetchAdOffer(signal?: AbortSignal): Promise<AdOffer | null> {
   const api = supabaseRest();

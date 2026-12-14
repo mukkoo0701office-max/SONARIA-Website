@@ -1,6 +1,6 @@
 // Web・AI 顧問と広告枠の、管理画面のデータの窓口（Supabase）。画面は AdminRepository を通して使う
 // - 読み取り: 表（RLS で管理人だけ）と管理人用の関数（admin_advisory_list・admin_advisory_detail・admin_ad_stats）
-// - 書き込み: 管理人用の関数（料金・設定・広告の中身・広告枠だけの申込の合格 admin_ad_approve）と、Stripe を伴う操作は Edge Function advisory-admin
+// - 書き込み: 管理人用の関数（料金・設定・広告の中身）と、Stripe を伴う操作（広告枠だけの申込の合格・不合格を含む）は Edge Function advisory-admin
 //   （払い方の変更・広告枠だけの申込の不合格 ad_reject・月の終わりで止める ad_cancel_period_end。決定 0019）
 // 設計: docs/payments/ADVISORY_DESIGN.md
 import type { AdminRepository } from "../repository";
@@ -139,7 +139,8 @@ export function createAdvisoryRepo(): AdvisoryPart {
     },
     createAdPlacement: (contractId, category) => callFunction("advisory-admin", { action: "ad_create", contractId, category }),
     async approveAd(placementId) {
-      await rest("rpc/admin_ad_approve", { method: "POST", body: { p_id: placementId } });
+      const r = await callFunction<{ stripe?: string }>("advisory-admin", { action: "ad_approve", placementId });
+      return { stripe: r.stripe === "billing_moved" ? "billing_moved" : "retry" };
     },
     async rejectAd(placementId, reason) {
       const r = await callFunction<{ stripe?: string }>("advisory-admin", { action: "ad_reject", placementId, reason });

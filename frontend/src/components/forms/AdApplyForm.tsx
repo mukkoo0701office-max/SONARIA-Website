@@ -147,6 +147,23 @@ export default function AdApplyForm({ categories }: { categories: readonly AdCat
                 <li key={n}>{n}</li>
               ))}
             </ul>
+            {loaded.lastMonth && (
+              <div className="mt-4 rounded-control border border-line bg-paper p-4">
+                <h3 className="text-[14px] font-bold">{t.lastMonth.heading(t.lastMonth.monthLabel(loaded.lastMonth))}</h3>
+                <dl className="mt-2 grid gap-x-6 text-[14px] sm:grid-cols-2">
+                  {categories.map((c) => {
+                    const n = loaded.lastMonthServed[c.id];
+                    return (
+                      <div key={c.id} className="flex min-w-0 items-baseline justify-between gap-3 border-b border-line py-1.5">
+                        <dt className="min-w-0">{c.name}</dt>
+                        <dd className="shrink-0 font-bold">{n === undefined ? t.lastMonth.none : t.lastMonth.count(num(n))}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <p className="mt-2 text-[12px] leading-relaxed text-muted">{t.lastMonth.note}</p>
+              </div>
+            )}
             {loaded.portalUrl && (
               <p className="mt-3 text-[14px]">
                 <a href={loaded.portalUrl} className="underline" rel="noopener noreferrer">

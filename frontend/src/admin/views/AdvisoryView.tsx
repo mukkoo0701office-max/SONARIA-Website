@@ -3,7 +3,7 @@
 // 管理画面「顧問・広告枠」。Web・AI 顧問・更新サポート・楽譜ページの広告枠（広告枠だけの契約）の一覧と詳細、料金と受付、広告枠の中身と表示回数
 // - 契約の状態（申込・有効・支払いの失敗・解約）は Stripe の通知で自動で変わる。ここで手で変えるのは
 //   料金・受付・払い方の変更の予約・広告の確認（合格・不合格）・月の終わりで止める予約・広告の中身と停止だけ（手で変える操作は最小限: claude-hub #175）
-// - 広告枠だけの契約（2026-12-14 決定 0019）: 申込と同時に支払い済み → ここで合格（admin_ad_approve）なら掲載、不合格（ad_reject）なら
+// - 広告枠だけの契約（2026-12-14 決定 0019）: 申込と同時に支払い済み → ここで合格（advisory-admin の ad_approve）なら掲載、不合格（ad_reject）なら
 //   Stripe の定期の支払いをすぐ止める。返金はこの画面ではしない（向山さんが Stripe の画面で行う）。顧問に付ける広告枠はもう作らない
 // - 事業者名・メールは管理画面だけで使う
 // 設計: docs/payments/ADVISORY_DESIGN.md、デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
@@ -345,7 +345,7 @@ function AdReview({ ad, detail, categoryName, onDone }: { ad: AdPlacement; detai
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: Tone; text: string } | null>(null);
-  // 支払い済み（有効・支払いの失敗中）のときだけ確認できる（データベースの admin_ad_approve・private.ad_reject と同じ条件。合格は有効のときだけ）
+  // 支払い済み（有効・支払いの失敗中）のときだけ確認できる（データベースの private.ad_approve・private.ad_reject と同じ条件。合格は有効のときだけ）
   const paid = c.status === "active" || c.status === "payment_failed";
   const waiting = ad.reviewStatus === "waiting" && ad.status === "pending";
   const paidInvoices = detail.invoices.filter((i) => i.status === "paid");
@@ -409,8 +409,8 @@ function AdReview({ ad, detail, categoryName, onDone }: { ad: AdPlacement; detai
               onClick={() => {
                 if (!window.confirm(r.approveConfirm)) return;
                 void act(async () => {
-                  await need().approveAd(ad.id);
-                  return r.approved;
+                  const res = await need().approveAd(ad.id);
+                  return res.stripe === "billing_moved" ? r.approved : r.approvedRetry;
                 });
               }}
             >

@@ -121,6 +121,7 @@ export function createDemoAdvisory(today: Date): AdvisoryPart {
       Object.assign(a, { title: a.draftTitle, body: a.draftBody, linkUrl: a.draftLinkUrl, status: "active", activatedAt: iso(new Date()), reviewStatus: "approved", reviewedAt: iso(new Date()) });
       log(c.id, "ad_approved", { category: a.category });
       await wait(null);
+      return { stripe: "billing_moved" as const };
     },
     async rejectAd(placementId, reason) {
       const a = ads.find((x) => x.id === placementId);
