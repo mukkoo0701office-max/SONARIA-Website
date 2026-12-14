@@ -75,7 +75,7 @@ export default function ShareListView({ copy, locale, links, ad }: { copy: Copy;
     return (
       <div className="mx-auto max-w-3xl">
         <h1 className="text-2xl font-bold text-navy sm:text-3xl">{copy.pageTitle}</h1>
-        <p className="mt-3 text-sm text-muted">{copy.loading}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{copy.loading}</p>
       </div>
     );
 

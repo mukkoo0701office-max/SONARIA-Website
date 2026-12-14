@@ -463,6 +463,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
   await shot(page, `${vpName}-ja-scores`, false);
   });
+  await section("share-list", async () => {
+  // 楽譜リスト（/list/）：スクリプトを動かす前の HTML にも大見出しがあること（2026-12-14 の SEO 点検で h1 が無かった）
+  for (const lang of ["ja", "en"]) {
+    const res = await page.request.get(`${base}/${lang}/list/`);
+    const html = await res.text();
+    check(`${vpName}: ${lang} list page static HTML has h1`, /<h1[\s>]/.test(html), String(res.status()));
+    await page.goto(`${base}/${lang}/list/`, { waitUntil: "networkidle" });
+    check(`${vpName}: ${lang} list page shows one h1 after load`, (await page.locator("h1").count()) === 1);
+    const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: ${lang} list page has no horizontal overflow`, o <= 0, String(o));
+    await shot(page, `${vpName}-${lang}-list`);
+  }
+  });
   await section("filters", async () => {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
