@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAdmin } from "../../AdminContext";
-import { describeSubmission } from "../../replies/describe";
+import { describeSubmission, type Facts } from "../../replies/describe";
 import { buildReply, deliveryTerm, inputsByPurpose, mailtoLink, purposesByKind, type InputKey, type Purpose } from "../../replies/engine";
 import { bankLines } from "../../bank";
+import { questionsLinkEvent, questionsLinkKey, useWebQuestionsUnanswered, WebQuestionsScheduleWarning } from "../payments/WebQuestions";
 import { checkReply, joinWhen, splitWhen } from "../../replies/guard";
 import type { InquiryPatch } from "../../repository";
 import type { BankAccount, Inquiry } from "../../types";
@@ -40,6 +41,7 @@ function formatInputs(inputs: Partial<Record<InputKey, string>>, lang: "ja" | "e
   }
   if (inputs.pay_by) out.pay_by = fmtWhen(inputs.pay_by, lang);
   if (inputs.payment_link?.trim()) out.payment_link = inputs.payment_link.trim();
+  if (inputs.questions_link?.trim()) out.questions_link = inputs.questions_link.trim();
   if (bank) out.bank_account = bankLines(bank, lang);
   const amount = Number(inputs.quote_amount);
   if (inputs.quote_amount && Number.isFinite(amount) && amount >= 0) out.quote_amount = new Intl.NumberFormat(loc, { style: "currency", currency: "JPY", maximumFractionDigits: 0 }).format(amount);
@@ -82,6 +84,9 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     };
   }, [repo]);
   const [purpose, setPurpose] = useState<Purpose>(purposes[0]);
+  // ホームページ制作: 未回答のまま予約の確定（日程）を送ろうとしたら警告だけ出す（止めない。決定 0018 #3）。
+  // 注: いまのホームページ制作の返信の目的に「予約の確定」は無い（最初の連絡・フォローだけ）。目的を足したときに効く
+  const wqUnanswered = useWebQuestionsUnanswered({ id: inq.id, kind: inq.kind });
   const [lang, setLang] = useState<"ja" | "en">(raw.locale);
   const [selected, setSelected] = useState<string[] | undefined>(undefined);
   const [inputs, setInputs] = useState<Partial<Record<InputKey, string>>>({});
@@ -101,7 +106,12 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
   }, [askSent]);
 
   // お客さんの言語で差し込む値を作る（表示の言語とは別）
-  const facts = useMemo(() => describeSubmission({ ...raw, locale: lang }, lang).facts, [raw, lang]);
+  // 事前の質問フォームに回答済みなら、お願いの部品を自動では選ばない（回答の中身は差し込まない）
+  const facts = useMemo<Facts>(() => {
+    const f: Facts = { ...describeSubmission({ ...raw, locale: lang }, lang).facts };
+    if (inq.questionsAnswered) f.questions_answered = "1";
+    return f;
+  }, [raw, lang, inq.questionsAnswered]);
   const deliveryHours = Number(facts.delivery_hours) || undefined;
   const formatted = useMemo(() => formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), [inputs, lang, inq.billing?.confirmed, bank, deliveryHours]);
   const built = useMemo(() => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatted, selected }), [raw.kind, purpose, lang, facts, formatted, selected]);
@@ -156,6 +166,22 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inq.id, repo]);
+
+  // 事前の質問フォーム: 管理画面で作ったばかりのリンク（このタブの中だけに置いたもの）を入れる。合言葉はデータベースから取り出せないため
+  useEffect(() => {
+    if (!loaded || raw.kind !== "web_order") return;
+    const fill = () => {
+      try {
+        const link = sessionStorage.getItem(questionsLinkKey(inq.id));
+        if (link) setInputs((x) => (x.questions_link === link ? x : { ...x, questions_link: link }));
+      } catch {
+        // 何もしない
+      }
+    };
+    fill();
+    window.addEventListener(questionsLinkEvent, fill);
+    return () => window.removeEventListener(questionsLinkEvent, fill);
+  }, [loaded, raw.kind, inq.id]);
 
   // カード決済の案内: 作成済みの決済リンク（未払い）と有効期限の日付を入れる（運営者が入力していなければ）
   useEffect(() => {
@@ -435,12 +461,13 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
             </select>
           </Field>
         </div>
+        {wqUnanswered && purpose === "booking" && <WebQuestionsScheduleWarning id="r-purpose-wq" />}
 
         {neededInputs.length > 0 && (
           <div className="grid gap-3 rounded-control border border-line bg-paper p-3 sm:grid-cols-2">
             {neededInputs.map((k) => (
               <Field key={k} label={t.reply.inputs[k]} htmlFor={`r-in-${k}`}>
-                {k === "payment_link" ? (
+                {k === "payment_link" || k === "questions_link" ? (
                   <input id={`r-in-${k}`} type="url" inputMode="url" placeholder="https://" value={inputs[k] ?? ""} onChange={(e) => setInputs((x) => ({ ...x, [k]: e.target.value }))} className={inputClass} />
                 ) : (
                 <input

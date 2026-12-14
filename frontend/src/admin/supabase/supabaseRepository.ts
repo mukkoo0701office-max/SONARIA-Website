@@ -25,6 +25,7 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   TeacherDirectoryState,
   TeacherProfile,
   WebCampaignAdmin,
+  WebQuestionsAdmin,
   WebSlot,
   WorkVideoAdminRow,
   WorkVideoSourceFlag,
@@ -343,6 +344,23 @@ function currentProfileOf(d: TeacherDirRow): Partial<TeacherProfile> {
 
 const notConnected = () => Promise.reject(new SupabaseError(501, "not_connected"));
 
+// 事前の質問フォームに回答済みの申込（一覧の印）。表がまだ無いデータベースでも一覧は出す（読めなければ印を付けない）
+async function answeredQuestions(ids?: string[]): Promise<Set<string> | null> {
+  try {
+    const filter = ids ? `&submission_id=in.(${ids.map(encodeURIComponent).join(",")})` : "";
+    const rows = await rest<{ submission_id: string }[]>(`web_questionnaires?select=submission_id&answered_at=not.is.null${filter}&limit=1000`);
+    return new Set(rows.map((r) => r.submission_id));
+  } catch {
+    return null;
+  }
+}
+const withAnswered = (inq: Inquiry, answered: Set<string> | null): Inquiry => (inq.kind === "web" && answered ? { ...inq, questionsAnswered: answered.has(inq.id) } : inq);
+
+type WebQuestionsJson = {
+  issued: boolean; token_issued_at: string | null; answered: boolean; answers: Record<string, unknown> | null; answered_at: string | null; updated_at: string | null;
+  version: number; slot_status: WebSlot["status"] | null; held_until: string | null; editable: boolean; unanswered_warning: boolean; reminder_due: boolean;
+};
+
 async function update(id: string, patch: Obj, note?: string): Promise<Row> {
   return rest<Row>("rpc/admin_update_submission", { method: "POST", body: { p_id: id, p_patch: patch, p_note: note ?? null } });
 }
@@ -359,11 +377,13 @@ export function createSupabaseRepository(): AdminRepository {
       // 箱ごとの条件（迷惑な送信だった案件はゴミ箱に入っている）
       const where = box === "trash" ? "trashed_at=not.is.null" : box === "archive" ? "trashed_at=is.null&archived_at=not.is.null" : box === "active" ? "trashed_at=is.null&archived_at=is.null" : "trashed_at=is.null";
       const rows = await rest<Row[]>(`submissions?${select}&kind=neq.teacher_application&${where}&order=created_at.desc&limit=500`);
-      return rows.map(toInquiry);
+      const answered = rows.some((r) => r.kind === "web_order") ? await answeredQuestions() : null;
+      return rows.map((r) => withAnswered(toInquiry(r), answered));
     },
     async getInquiry(id) {
       const rows = await rest<Row[]>(`submissions?${select}&id=eq.${encodeURIComponent(id)}&limit=1`);
-      return rows[0] ? toInquiry(rows[0]) : null;
+      if (!rows[0]) return null;
+      return withAnswered(toInquiry(rows[0]), rows[0].kind === "web_order" ? await answeredQuestions([rows[0].id]) : null);
     },
     async updateInquiry(id, patch: InquiryPatch, note) {
       const p: Obj = {};
@@ -525,6 +545,19 @@ export function createSupabaseRepository(): AdminRepository {
     },
     async confirmWebScope(slotId, note) {
       await rest("rpc/admin_web_slot_confirm_scope", { method: "POST", body: { p_slot: slotId, p_note: note ?? null } });
+    },
+    async getWebQuestions(inquiryId): Promise<WebQuestionsAdmin> {
+      const r = await rest<WebQuestionsJson>("rpc/admin_web_questions", { method: "POST", body: { p_submission: inquiryId } });
+      return {
+        issued: r.issued, tokenIssuedAt: r.token_issued_at ?? undefined, answered: r.answered, answers: r.answers ?? null,
+        answeredAt: r.answered_at ?? undefined, updatedAt: r.updated_at ?? undefined, version: r.version ?? 0,
+        slotStatus: r.slot_status ?? undefined, heldUntil: r.held_until ?? undefined, editable: r.editable === true,
+        unansweredWarning: r.unanswered_warning === true, reminderDue: r.reminder_due === true,
+      };
+    },
+    async reissueWebQuestions(inquiryId, keyHash) {
+      // 合言葉そのものは送らない（ハッシュだけ）
+      await rest("rpc/admin_web_questions_reissue", { method: "POST", body: { p_submission: inquiryId, p_hash: keyHash } });
     },
 
     async listTeacherApplications() {

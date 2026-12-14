@@ -34,6 +34,7 @@ import type { BankAccount, NextAction, InquiryBox,
   PriceItem,
   Currency,
   WebCampaignAdmin,
+  WebQuestionsAdmin,
   WebSlot,
   WebSlotStatus,
   WorkVideoAction,
@@ -145,6 +146,11 @@ export interface AdminRepository {
   setWebSlotStatus(slotId: string, status: Extract<WebSlotStatus, "withdrawn" | "cancelled" | "consumed">, note?: string): Promise<void>;
   /** 範囲の確認済み（確定金額 = 枠の価格） */
   confirmWebScope(slotId: string, note?: string): Promise<void>;
+  // 事前の質問フォーム（docs/web-business/12-questionnaire.md）
+  /** 案件の質問フォームの状態と回答 */
+  getWebQuestions(inquiryId: string): Promise<WebQuestionsAdmin>;
+  /** リンクの出し直し。合言葉は画面で作り、SHA-256（16 進 64 字）だけを渡す。直前のリンクは使えるまま残る */
+  reissueWebQuestions(inquiryId: string, keyHash: string): Promise<void>;
 
   // 作品ページの演奏動画（YouTube）。選び直しは毎日の定期処理（supabase/functions/work-videos-refresh）が行う
   /** 作品ごとの動画と、今日の YouTube の使用量 */

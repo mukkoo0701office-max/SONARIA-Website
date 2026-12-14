@@ -47,6 +47,26 @@ export type WebSlot = {
   isTest: boolean;
   createdAt: string;
 };
+/** 事前の質問フォーム（docs/web-business/12-questionnaire.md。データベースの admin_web_questions()）。合言葉そのものは持たない */
+export type WebQuestionsAdmin = {
+  /** リンクを発行済みか（この機能より前の申込は false） */
+  issued: boolean;
+  tokenIssuedAt?: string;
+  answered: boolean;
+  /** 検査済みの回答（未回答なら null） */
+  answers: Record<string, unknown> | null;
+  answeredAt?: string;
+  updatedAt?: string;
+  version: number;
+  slotStatus?: WebSlotStatus;
+  heldUntil?: string;
+  /** お客さまがいま直せるか（枠が期限内の仮受付） */
+  editable: boolean;
+  /** 未回答（ヒアリングの日程を決める前の警告に使う。止めない。0018 #3） */
+  unansweredWarning: boolean;
+  /** リンクを出してから 3 日たって未回答 */
+  reminderDue: boolean;
+};
 export type WebCampaignAdmin = {
   status: "open" | "paused" | "closed";
   holdDays: number;
@@ -155,6 +175,8 @@ export type Inquiry = {
   trashedAt?: string;
   /** テスト送信（Claude のテスト・ツアー）。一覧では既定で隠す */
   isTest?: boolean;
+  /** ホームページ制作: 事前の質問フォームに回答済みか（読めないときは undefined） */
+  questionsAnswered?: boolean;
   receiptNo: string; // 受付番号（例: SNR-20261127-0001）
   kind: InquiryKind;
   receivedAt: ISODateTime;
