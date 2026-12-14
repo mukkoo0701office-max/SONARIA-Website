@@ -54,7 +54,7 @@ export const en: Dictionary = {
     searchOpen: "Open score search",
     searchClose: "Close score search",
     groups: {
-      open: { label: "STRAURA Open", lead: "Free score library and teacher search" },
+      open: { label: "STRAURA", lead: "Free score library and teacher search" },
       music: { label: "Music services", lead: "Lessons, fingering, recording and performances" },
       web: { label: "Web & AI", lead: "Websites and digital tools for your business" },
     },
@@ -185,7 +185,7 @@ export const en: Dictionary = {
     noneYetBody: "We list current students and graduates of music universities one by one after reviewing their registration. Once listings begin, you can search by instrument, area and lesson format.",
   },
   homePickups: {
-    open: { heading: "STRAURA Open", lead: "Free for everyone" },
+    open: { heading: "STRAURA", lead: "Free for everyone" },
     newest: { heading: "New scores", lead: "Recently added scores", more: "See more scores" },
     music: { heading: "Music services", lead: "Lessons, fingering, recording and performances" },
     web: { heading: "Web & AI", lead: "Websites and digital tools for your business" },

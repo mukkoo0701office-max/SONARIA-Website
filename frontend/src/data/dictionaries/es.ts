@@ -54,7 +54,7 @@ export const es: Dictionary = {
     searchOpen: "Abrir la búsqueda de partituras",
     searchClose: "Cerrar la búsqueda de partituras",
     groups: {
-      open: { label: "STRAURA Open", lead: "Biblioteca de partituras y búsqueda de profesores gratuitas" },
+      open: { label: "STRAURA", lead: "Biblioteca de partituras y búsqueda de profesores gratuitas" },
       music: { label: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
       web: { label: "Web e IA", lead: "Sitios web y herramientas digitales" },
     },
@@ -185,7 +185,7 @@ export const es: Dictionary = {
     noneYetBody: "Incluimos poco a poco a estudiantes y graduados de universidades de música, tras revisar sus datos de registro. Cuando empiecen las inclusiones, podrás buscar por instrumento, zona y modalidad de clase.",
   },
   homePickups: {
-    open: { heading: "STRAURA Open", lead: "Gratis para todos" },
+    open: { heading: "STRAURA", lead: "Gratis para todos" },
     newest: { heading: "Partituras nuevas", lead: "Partituras añadidas recientemente", more: "Ver más partituras" },
     music: { heading: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
     web: { heading: "Web e IA", lead: "Sitios web y herramientas digitales" },

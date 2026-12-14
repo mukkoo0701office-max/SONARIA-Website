@@ -7,6 +7,7 @@ import { isSampleCatalog, suggestComposerList, workSummaries } from "@/data/scor
 import { works as demoWorks } from "@/data/works";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { scoresMeta } from "@/data/seo/scoresMeta";
 import { siteImages } from "@/data/images";
 import PageHero from "@/components/layout/PageHero";
 
@@ -15,8 +16,16 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = getDictionary(locale).scores;
-  return pageMetadata({ locale, path: "/scores/", title: t.pageTitle, description: t.subtitle });
+  // 検索結果に出る title・description は画面の見出しとは別に持つ（data/seo/scoresMeta.ts）。共有用の画像も付ける
+  const m = scoresMeta[locale];
+  const img = siteImages.scores;
+  return pageMetadata({
+    locale,
+    path: "/scores/",
+    title: m.title,
+    description: m.description(workSummaries.length, new Set(workSummaries.map((w) => w.composerId)).size),
+    image: { url: img.src, width: img.width, height: img.height, alt: m.title },
+  });
 }
 
 // 公開できる作品があればカタログ、まだ無いあいだはプレビューだけで説明用のデモデータ（画面に明記）。
