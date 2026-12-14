@@ -238,8 +238,9 @@ test("決済画面の契約の要点（広告枠だけ）: 支払いのあとの
   const { checkoutTermsMessage } = await import("../functions/_shared/advisory.ts");
   const url = "https://straura.jp/ja/legal/ads/";
   const m = checkoutTermsMessage({ service: "ad", amount: 5500, months: 1, termsUrl: url });
-  for (const s of ["今回 5,500円", "毎月、同じ日に5,500円", "最低の表示回数を保証するものではありません", "STRAURA が広告の中身を確かめ",
-    "料金をお返しします", "お支払いの管理画面（Stripe）かお問い合わせ", "今の期間の最後の日で止めます", "返金しません", url]) assert.ok(m.includes(s), s);
+  for (const s of ["今回 5,500円", "掲載を始めた日の1か月後から、毎月同じ日に5,500円", "最低の表示回数を保証するものではありません", "STRAURA が広告の中身を確かめ",
+    "お支払いから3営業日以内に結果をメールでお知らせします", "1か月の期間は掲載を始めた日から数えます（確認にかかった日数は含めません）",
+    "料金をお返しします", "お支払いの管理画面（Stripe）かお問い合わせ", "今の1か月の期間の最後の日で止めます", "返金しません", url]) assert.ok(m.includes(s), s);
   // 顧問のことは書かない（顧問と関係なく続く）
   assert.ok(!m.includes("顧問"));
   assert.ok(m.length <= 1200);
