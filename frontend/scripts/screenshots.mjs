@@ -476,6 +476,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-${lang}-list`);
   }
   });
+  // 次の filters は日本語の楽譜検索のページから始まる前提なので、楽譜リストから戻しておく
+  await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
   await section("filters", async () => {
   // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
   // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
