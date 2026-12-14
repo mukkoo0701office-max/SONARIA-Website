@@ -147,8 +147,10 @@ Deno.serve(async (req) => {
         r: { contract_id: string; contract_no: string; placement_id: string; actions: unknown };
       }).r;
       // 請求日を動かせなくても合格の記録は残る（待ち行列に残り、次の Stripe の通知のときにやり直す。8 回失敗したら「要対応」）
+      // 鍵が無い・本番の鍵が未承認のときは runActions が操作を見送って true を返すので、実際に Stripe を呼べたかは鍵の状態も見て決める
+      const ready = stripeState() === "ok";
       const ok = await runActions(sql, parseActions(r.actions));
-      return json(200, { status: "approved", contractNo: r.contract_no, stripe: ok ? "billing_moved" : "retry" }, origin);
+      return json(200, { status: "approved", contractNo: r.contract_no, stripe: ready && ok ? "billing_moved" : "retry" }, origin);
     }
 
     // 広告枠だけの契約を「月の終わりで止める」（お客さまの問い合わせを受けて。ポータルで止めたのと同じ）
