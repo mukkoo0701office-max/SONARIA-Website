@@ -182,7 +182,7 @@ export const es: Dictionary = {
     detailLink: "Más opciones de búsqueda",
     freeNote: "Aparecer en el directorio y buscar profesores es gratis. No se muestran los precios de las clases.",
     noneYetHeading: "El directorio de profesores llegará pronto",
-    noneYetBody: "Incluimos a estudiantes y graduados de universidades de música tras revisar sus datos de registro. Los perfiles se publicarán cuando se haya registrado un número suficiente de profesores; entonces podrás buscar por instrumento, zona y modalidad de clase.",
+    noneYetBody: "Incluimos a estudiantes y graduados de universidades de música tras revisar sus datos de registro. Los perfiles se publicarán cuando haya suficientes profesores listos; entonces podrás buscar por instrumento, zona y modalidad de clase.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Gratis para todos" },
@@ -330,7 +330,7 @@ export const es: Dictionary = {
     viewProfile: "Ver perfil",
     empty: "Ningún profesor coincide con estos filtros",
     emptyHint: "Prueba con menos filtros o añade «En línea» como modalidad de clase.",
-    noneYet: "Todavía no hay profesores en el directorio. Aceptamos solicitudes y publicaremos todos los perfiles a la vez cuando se haya registrado un número suficiente de profesores.",
+    noneYet: "Todavía no hay profesores en el directorio. Aceptamos solicitudes de profesores. Tras revisar cada registro, publicaremos los perfiles a la vez cuando haya suficientes profesores listos.",
     lessonFallback: { text: "¿Quieres empezar ya? STRAURA también ofrece clases de violín.", link: "Ver las clases de STRAURA" },
     howItWorks: {
       heading: "Cómo funciona",
@@ -880,11 +880,11 @@ export const es: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "¿Quieres aparecer como profesor?",
-      body: "Los estudiantes y graduados de universidades de música pueden solicitar aparecer en el directorio de forma gratuita. Incluimos a los profesores tras revisar sus datos de registro. Una vez publicado, los alumnos podrán contactarte directamente.",
+      body: "Los estudiantes y graduados de universidades de música pueden solicitar aparecer en el directorio de forma gratuita. Incluimos a los profesores tras revisar sus datos de registro. Cuando tu perfil esté publicado, los alumnos podrán contactarte directamente.",
       button: "Registrarse como profesor (gratis)",
     },
     pageTitle: "Registro de profesores",
-    pageLead: "Solicita aparecer en la búsqueda de profesores de STRAURA. Desde el registro hasta la publicación, no tiene ningún coste.",
+    pageLead: "Solicita aparecer en la búsqueda de profesores de STRAURA. El registro, la publicación y las presentaciones son totalmente gratuitos.",
     stepsHeading: "Cómo funciona",
     steps: [
       "Envía tu solicitud con este formulario",

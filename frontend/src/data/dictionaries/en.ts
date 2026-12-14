@@ -182,7 +182,7 @@ export const en: Dictionary = {
     detailLink: "More search options",
     freeNote: "Listing and searching for teachers are free. Lesson fees are not listed.",
     noneYetHeading: "Teacher listings are coming soon",
-    noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers have registered; you will then be able to search by instrument, area and lesson format.",
+    noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers are ready; you will then be able to search by instrument, area and lesson format.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Free for everyone" },
@@ -330,7 +330,7 @@ export const en: Dictionary = {
     viewProfile: "View profile",
     empty: "No teachers match these filters",
     emptyHint: "Try fewer filters, or add “Online” as a lesson format.",
-    noneYet: "No teachers are listed yet. We are accepting teacher applications and will start listing all registered teachers at once when enough have joined.",
+    noneYet: "No teachers are listed yet. We are accepting teacher applications. After reviewing each registration, we will start listing teachers together once enough are ready.",
     lessonFallback: { text: "Want to start right away? STRAURA also offers violin lessons.", link: "See STRAURA lessons" },
     howItWorks: {
       heading: "How it works",
@@ -887,7 +887,7 @@ export const en: Dictionary = {
       button: "Register as a teacher (free)",
     },
     pageTitle: "Teacher registration",
-    pageLead: "Apply to be listed in the STRAURA teacher search. There is no charge from registration through listing.",
+    pageLead: "Apply to be listed in the STRAURA teacher search. Registration, listing and referrals are all free.",
     stepsHeading: "How it works",
     steps: [
       "Apply using this form",

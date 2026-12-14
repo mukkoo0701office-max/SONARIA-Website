@@ -182,7 +182,7 @@ export const de: Dictionary = {
     detailLink: "Weitere Suchoptionen",
     freeNote: "Eintrag und Suche sind kostenlos. Unterrichtsgebühren werden nicht angezeigt.",
     noneYetHeading: "Das Lehrkräfteverzeichnis startet in Kürze",
-    noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald sich genügend Lehrkräfte registriert haben; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
+    noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald genügend Lehrkräfte bereit sind; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Kostenlos für alle" },
@@ -330,7 +330,7 @@ export const de: Dictionary = {
     viewProfile: "Profil ansehen",
     empty: "Keine Lehrkräfte entsprechen diesen Filtern",
     emptyHint: "Wählen Sie weniger Filter oder nehmen Sie „Online“ als Unterrichtsform hinzu.",
-    noneYet: "Derzeit sind keine Lehrkräfte eingetragen. Wir nehmen Bewerbungen von Lehrkräften an und veröffentlichen die Einträge gemeinsam, sobald sich genügend Lehrkräfte registriert haben.",
+    noneYet: "Derzeit sind keine Lehrkräfte eingetragen. Wir nehmen Bewerbungen von Lehrkräften an. Nach Prüfung der Angaben veröffentlichen wir die Einträge gemeinsam, sobald genügend Lehrkräfte bereit sind.",
     lessonFallback: { text: "Möchten Sie sofort beginnen? STRAURA bietet auch Violinunterricht an.", link: "Zum Unterricht von STRAURA" },
     howItWorks: {
       heading: "So funktioniert es",
@@ -884,7 +884,7 @@ export const de: Dictionary = {
       button: "Als Lehrkraft registrieren (kostenlos)",
     },
     pageTitle: "Registrierung für Lehrkräfte",
-    pageLead: "Bewerben Sie sich für einen Eintrag in der Lehrkräftesuche von STRAURA. Von der Registrierung bis zum Eintrag entstehen keine Kosten.",
+    pageLead: "Bewerben Sie sich für einen Eintrag in der Lehrkräftesuche von STRAURA. Registrierung, Eintrag und Vermittlung sind vollständig kostenlos.",
     stepsHeading: "So funktioniert es",
     steps: [
       "Bewerben Sie sich mit diesem Formular",

@@ -182,7 +182,7 @@ export const it: Dictionary = {
     detailLink: "Altre opzioni di ricerca",
     freeNote: "Comparire nell’elenco e cercare insegnanti è gratuito. I prezzi delle lezioni non sono indicati.",
     noneYetHeading: "L’elenco degli insegnanti arriverà presto",
-    noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando si sarà registrato un numero sufficiente di insegnanti; potrai allora cercare per strumento, zona e tipo di lezione.",
+    noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Gratis per tutti" },
@@ -330,7 +330,7 @@ export const it: Dictionary = {
     viewProfile: "Vedi il profilo",
     empty: "Nessun insegnante corrisponde a questi filtri",
     emptyHint: "Prova con meno filtri o aggiungi «Online» come modalità di lezione.",
-    noneYet: "Al momento non ci sono insegnanti nell’elenco. Accettiamo le candidature e pubblicheremo tutti i profili insieme quando si sarà registrato un numero sufficiente di insegnanti.",
+    noneYet: "Al momento non ci sono insegnanti nell’elenco. Accettiamo le candidature. Dopo aver esaminato ogni iscrizione, pubblicheremo i profili insieme quando ci saranno abbastanza insegnanti pronti.",
     lessonFallback: { text: "Vuoi iniziare subito? STRAURA offre anche lezioni di violino.", link: "Vedi le lezioni STRAURA" },
     howItWorks: {
       heading: "Come funziona",
@@ -880,11 +880,11 @@ export const it: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Vuoi comparire come insegnante?",
-      body: "Studenti e diplomati di università di musica possono chiedere gratuitamente di essere inseriti. Inseriamo gli insegnanti dopo aver esaminato i dati di iscrizione. Una volta inserito, gli allievi potranno contattarti direttamente.",
+      body: "Studenti e diplomati di università di musica possono chiedere gratuitamente di essere inseriti. Inseriamo gli insegnanti dopo aver esaminato i dati di iscrizione. Quando il tuo profilo sarà inserito, gli allievi potranno contattarti direttamente.",
       button: "Iscriviti come insegnante (gratuito)",
     },
     pageTitle: "Iscrizione insegnanti",
-    pageLead: "Chiedi di essere inserito nella ricerca insegnanti di STRAURA. Dall’iscrizione all’inserimento non ci sono costi.",
+    pageLead: "Chiedi di essere inserito nella ricerca insegnanti di STRAURA. Iscrizione, inserimento e segnalazioni sono completamente gratuiti.",
     stepsHeading: "Come funziona",
     steps: [
       "Candidati con questo modulo",

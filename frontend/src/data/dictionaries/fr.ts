@@ -182,7 +182,7 @@ export const fr: Dictionary = {
     detailLink: "Plus d’options de recherche",
     freeNote: "L’inscription et la recherche sont gratuites. Les tarifs des cours ne sont pas affichés.",
     noneYetHeading: "L’annuaire des professeurs arrive bientôt",
-    noneYetBody: "Nous référençons des étudiants et diplômés d’universités de musique après examen de leur inscription. Les profils seront publiés lorsque suffisamment de professeurs se seront inscrits ; vous pourrez alors chercher par instrument, région et type de cours.",
+    noneYetBody: "Nous référençons des étudiants et diplômés d’universités de musique après examen de leur inscription. Les profils seront publiés lorsque suffisamment de professeurs seront prêts ; vous pourrez alors chercher par instrument, région et type de cours.",
   },
   homePickups: {
     open: { heading: "STRAURA", lead: "Gratuit pour tous" },
@@ -330,7 +330,7 @@ export const fr: Dictionary = {
     viewProfile: "Voir le profil",
     empty: "Aucun professeur ne correspond à ces filtres",
     emptyHint: "Essayez avec moins de filtres, ou ajoutez « En ligne » comme format de cours.",
-    noneYet: "Aucun professeur n’est référencé pour le moment. Nous acceptons les candidatures et publierons tous les profils en même temps lorsque suffisamment de professeurs se seront inscrits.",
+    noneYet: "Aucun professeur n’est référencé pour le moment. Nous acceptons les candidatures. Après examen de chaque inscription, nous publierons les profils ensemble lorsque suffisamment de professeurs seront prêts.",
     lessonFallback: { text: "Vous souhaitez commencer tout de suite ? STRAURA propose aussi des cours de violon.", link: "Voir les cours STRAURA" },
     howItWorks: {
       heading: "Comment ça marche",
@@ -880,11 +880,11 @@ export const fr: Dictionary = {
   teacherRegister: {
     cta: {
       heading: "Vous souhaitez figurer dans l’annuaire des professeurs ?",
-      body: "Les étudiants et diplômés d’universités de musique peuvent demander gratuitement à y figurer. Nous référençons les professeurs après examen de leur inscription. Une fois référencé, les élèves peuvent vous contacter directement.",
+      body: "Les étudiants et diplômés d’universités de musique peuvent demander gratuitement à y figurer. Nous référençons les professeurs après examen de leur inscription. Une fois votre profil référencé, les élèves peuvent vous contacter directement.",
       button: "S’inscrire comme professeur (gratuit)",
     },
     pageTitle: "Inscription des professeurs",
-    pageLead: "Demandez à figurer dans la recherche de professeurs de STRAURA. De l’inscription au référencement, rien n’est facturé.",
+    pageLead: "Demandez à figurer dans la recherche de professeurs de STRAURA. L’inscription, le référencement et la mise en relation sont entièrement gratuits.",
     stepsHeading: "Fonctionnement",
     steps: [
       "Postulez à l’aide de ce formulaire",
