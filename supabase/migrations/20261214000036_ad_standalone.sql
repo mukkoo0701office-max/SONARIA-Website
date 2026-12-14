@@ -134,6 +134,11 @@ begin
     'accepting', v_cfg.ad_accepting and v_price.amount_jpy is not null,
     'reason', case when v_price.amount_jpy is null then 'prices_not_set' when not v_cfg.ad_accepting then 'paused' end,
     'amount', v_price.amount_jpy, 'monthlyCap', v_price.monthly_cap, 'portalUrl', v_cfg.portal_url,
+    -- 分野ごとの前の月の表示回数（広告の位置が出た回数。数え方は規約の「表示回数とクリック数の数え方」と同じ。2026-12-14 向山さんの「はい」）。
+    -- 申込ページに載せる。数えた記録が無い分野は入れない（画面は「記録なし」と出す）
+    'lastMonth', to_char(date_trunc('month', now() at time zone 'Asia/Tokyo') - interval '1 month', 'YYYY-MM'),
+    'lastMonthServed', coalesce((select jsonb_object_agg(m.category, m.served)
+        from public.ad_monthly m where m.month = (date_trunc('month', now() at time zone 'Asia/Tokyo') - interval '1 month')::date), '{}'::jsonb),
     'full', coalesce((select jsonb_agg(x.category order by x.category) from (
         select a.category from public.ad_placements a join public.advisory_contracts c on c.id = a.contract_id
         where private.ad_holds_slot(a.status, a.created_at, c.service, c.status)

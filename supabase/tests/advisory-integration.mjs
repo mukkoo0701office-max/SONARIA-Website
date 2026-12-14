@@ -524,6 +524,15 @@ await check("広告枠だけ: 支払い前の申込が1時間を過ぎると満�
   assert.equal(placementOf(paid.placement_id).status, "active");
 });
 
+await check("広告枠だけ: 申込ページの提示に、分野ごとの前の月の表示回数が入る（数えた記録が無い分野は入らない）", async () => {
+  psql(`insert into public.ad_monthly (month, category, served) values ((date_trunc('month', now() at time zone 'Asia/Tokyo') - interval '1 month')::date, 'cello', 4321)
+        on conflict (month, category) do update set served = 4321`);
+  const j = await (await rpc("ad_offer")).json();
+  assert.match(j.lastMonth, /^\d{4}-\d{2}$/);
+  assert.equal(j.lastMonthServed.cello, 4321);
+  assert.equal(j.lastMonthServed["no-such-category"], undefined);
+});
+
 await check("広告枠だけ: 楽譜ライブラリの分野の一覧に無い分野は断る", async () => {
   for (const c of ["piano-solo", "flute-solo"]) {
     assert.throws(() => psqlAll(`select private.ad_apply(gen_random_uuid(), '198.51.100.250', 50, '${c}', 5500, '架空の店', 'テスト', 'ci-sa-z@example.com', 'ja', '架空', null, 'https://example.com/', false)`), /invalid/);
