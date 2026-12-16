@@ -78,5 +78,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add frontend/public/data/municipalities.json
           if git diff --cached --quiet; then echo "変わりなし"; exit 0; fi
+          # 作った日（source.built）だけが変わったときはコミットしない。
+          # main を取り込んだ push でもこのワークフローが動き、日付だけのコミットが PR の先頭に乗ると、
+          # そのコミットでは自動チェックが走らずマージできなくなるため（2026-12-17 点検係。SONARIA-Website #259）
+          if git cat-file -e HEAD:frontend/public/data/municipalities.json 2>/dev/null; then
+            git show HEAD:frontend/public/data/municipalities.json > /tmp/places/old.json
+            if python3 -c 'import json,sys
+          a=json.load(open(sys.argv[1],encoding="utf-8")); b=json.load(open(sys.argv[2],encoding="utf-8"))
+          a.get("source",{}).pop("built",None); b.get("source",{}).pop("built",None)
+          sys.exit(0 if a==b else 1)' /tmp/places/old.json frontend/public/data/municipalities.json; then
+              echo "作った日だけの違いなのでコミットしない"
+              git reset -q
+              exit 0
+            fi
+          fi
           git commit -m "市区町村データを作り直す（国土数値情報 行政区域・総務省 全国地方公共団体コード）"
           git push origin "HEAD:${GITHUB_REF_NAME}"
