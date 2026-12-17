@@ -78,7 +78,7 @@ export default async function Page({ params }: Props) {
         <ConditionBadges items={t.hero.badges} className="mt-4" />
         <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
           </div>
-          {/* 写真は装飾（既存のサイト写真。新しい画像は Issue #435 の頼み文で差し替え予定） */}
+          {/* 写真は装飾（既存のサイト写真。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定） */}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
           <img
             src={withBasePath(siteImages.web.src)}

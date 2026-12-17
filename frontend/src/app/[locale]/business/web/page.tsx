@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = raw === "ja" ? "ja" : "en";
   const t = webEntryCopy(locale);
-  // カードの写真は既存のサイト写真を使う（装飾。弦楽器本体・顔・文字なし。新しい画像は Issue #435 の頼み文で差し替え予定）
+  // カードの写真は既存のサイト写真を使う（装飾。スマホでは縦に伸びないよう出さない。弦楽器本体・顔・文字なし。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定）
   const groups = [
     {
       id: "make",
@@ -59,19 +59,24 @@ export default async function Page({ params }: Props) {
             <div className="px-6 py-7 sm:px-10 sm:py-9">
               <p className="text-[13px] font-semibold tracking-wide text-white/70">{t.eyebrow}</p>
               <h1 id="wi-title" className="mt-2 font-brand text-[28px] leading-tight sm:text-[36px]">
-                {t.title}
+                {/* 「、」のあとでだけ折り返す（言葉の途中で切れないように） */}
+                {t.title.split(/(?<=、)/).map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))}
               </h1>
               <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-white/85 sm:text-[15px]">{t.lead}</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
             <img
-              src={withBasePath(siteImages.web.src)}
-              width={siteImages.web.width}
-              height={siteImages.web.height}
+              src={withBasePath(siteImages.lessons.src)}
+              width={siteImages.lessons.width}
+              height={siteImages.lessons.height}
               alt=""
               decoding="async"
-              style={siteImages.web.focus ? { objectPosition: siteImages.web.focus } : undefined}
-              className="hidden h-full max-h-64 w-full object-cover lg:block"
+              style={{ objectPosition: "60% 50%" }}
+              className="hidden h-full w-full object-cover lg:block"
             />
           </div>
         </div>
@@ -88,7 +93,7 @@ export default async function Page({ params }: Props) {
                       href={href}
                       className="tactile group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                     >
-                      <span className="block overflow-hidden">
+                      <span className="hidden overflow-hidden sm:block">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                         <img
                           src={withBasePath(image.src)}

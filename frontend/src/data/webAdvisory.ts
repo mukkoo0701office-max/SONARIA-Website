@@ -65,8 +65,8 @@ const ja: AdvisoryLpCopy = {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
     lead: "お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにする顧問です。更新の代行ではありません。空いた時間を、楽器やお客様に向けていただくためのサービスです。",
-    forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。料金は下の表でご確認いただけます。",
-    badges: ["月額・3つの払い方", "定例相談 月1回45分", "公開前確認 月4回まで", "月払いは最低契約期間あり"],
+    forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+    badges: ["相談 月1回45分", "公開前確認 月4回まで", "月払いは最低契約期間あり"],
     toPricing: "料金と払い方を見る",
   },
   benefits: {
@@ -114,8 +114,8 @@ const ja: AdvisoryLpCopy = {
     costs: ["お客様がお使いになる AI（Claude など）の利用料は、お客様のご負担です。", "ドメイン・サーバーなど、ホームページを公開しておくための費用は、今までどおりお客様のご負担です。"],
   },
   pricing: {
-    heading: "料金と払い方。金額はこの表で",
-    lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。表示は税込みで、お支払いはクレジットカードだけです。",
+    heading: "料金と払い方",
+    lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。",
     notes: ["料金は税込みです。お支払いはクレジットカードだけです。", "6か月払いと12か月払いは、お申し込みのときにその期間の分を一括でお支払いいただきます。", "どの払い方も、期間ごとに自動で更新し、同じ金額を請求します。", "解約は、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日まで使え、その日で終わります。"],
     minTerm: (months: number) => `月払いは、最初の${months}か月が契約期間です（最低支払総額は月額の${months}か月分）。途中で解約の手続きをしても、${months}か月目の最後の日まで請求が続きます。`,
     refund: "お客様のご都合で解約した場合、お支払いいただいた料金は返金しません（前払いの残りの期間の分も同じです）。STRAURA の都合で提供できなくなった場合や、誤った請求の場合は返金します。詳しくは利用規約をご覧ください。",
@@ -153,9 +153,9 @@ const en: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
-    lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you. It is designed so that your own AI takes care of the website chores, and you can spend the time you get back on instruments and customers.",
-    forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
-    badges: ["Monthly, 3 ways to pay", "45-minute consultation monthly", "Pre-publish checks: up to 4 a month", "Minimum term for monthly billing"],
+    lead: "An AI manual made for your website and monthly consultations, so you can update it with your own AI (such as Claude). We do not make the updates for you. The advisory is there so you can spend the time you get back on instruments and customers.",
+    forWhom: "For small music businesses, such as instrument shops, workshops and music schools, that ask a web company each time their website needs a change. Websites built by other companies are welcome.",
+    badges: ["45-min consultation monthly", "Up to 4 checks a month", "Minimum term for monthly billing"],
     toPricing: "See prices and payment options",
   },
   benefits: {
@@ -203,7 +203,7 @@ const en: AdvisoryLpCopy = {
     costs: ["The fees for the AI you use (such as Claude) are paid by you.", "Costs of keeping your website online, such as the domain and server, remain yours as before."],
   },
   pricing: {
-    heading: "Prices and payment options: see the table",
+    heading: "Prices and payment options",
     lead: "Choose one of three payment options. The longer the prepaid period, the lower the price per month.",
     notes: ["Prices include tax. Payment is by credit card only.", "With the 6-month and 12-month options, you pay for the whole period in one payment when you apply.", "Every option renews automatically at the end of each period, and the same amount is charged again.", "To cancel, use the payment management page (Stripe) or the contact page by the day before the next billing date. You can use the service until the last day of the current period, and it ends on that day."],
     minTerm: (months: number) => `With monthly payment, the first contract term is ${months} months (the minimum total is ${months} months of fees). If you cancel during that term, billing continues until the last day of month ${months}.`,

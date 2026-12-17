@@ -68,7 +68,7 @@ export default async function Page({ params }: Props) {
           )}
         </div>
           </div>
-          {/* 写真は装飾（既存のサイト写真。新しい画像は Issue #435 の頼み文で差し替え予定） */}
+          {/* 写真は装飾（既存のサイト写真。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定） */}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
           <img
             src={withBasePath(siteImages.performance.src)}

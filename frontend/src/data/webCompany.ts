@@ -123,7 +123,7 @@ const ja: CompanyCopy = {
     title: "ビジネスに合わせたWebサイトを。",
     titleParts: ["ビジネスに合わせた", "Webサイトを。"],
     lead: "ホームページ制作から予約管理、業務の効率化、AI の導入まで。事業に必要な機能を組み合わせて構成をご提案します。料金は構成を決めてから個別にお見積もりします。見積もりのご依頼に費用はかかりません。",
-    badges: ["個別お見積もり", "見積もり無料", "送信しても料金は発生しません", "予約・決済・管理画面・6言語"],
+    badges: ["個別お見積もり（無料）", "予約・決済・管理画面・6言語"],
     estimate: "見積もりを依頼する",
     guide: "サービス資料（印刷・PDF 保存用）",
   },
@@ -144,7 +144,7 @@ const ja: CompanyCopy = {
     label: "料金",
     custom: "個別お見積もり",
     from: (yen) => `目安：${yen}円〜`,
-    body: "ご要望をうかがい、構成と金額をご提案します。お見積もりのご依頼に費用はかかりません。内容にご納得いただいてから、ご契約に進みます。サーバーや外部サービスの利用料と、公開後の運用費は別途かかります。",
+    body: "ご要望をうかがい、構成と金額をご提案します。お見積もりのご依頼に費用はかかりません。内容にご納得いただいてから、ご契約に進みます。",
   },
   works: {
     heading: "作っているのは、STRAURA を動かす担当者です",
@@ -223,8 +223,8 @@ const en: CompanyCopy = {
     eyebrow: "STRAURA website production for businesses",
     title: "A website built around your business.",
     titleParts: ["A website built", "around your business."],
-    lead: "From the website itself to booking management, streamlined operations and AI adoption. We combine the features your business needs and propose a structure. Admin tasks that systems can handle are left to them, so you have more time for your core business.",
-    badges: ["Individual quote", "Free estimate", "No charge for sending a request", "Booking, payments, admin, 6 languages"],
+    lead: "From the website itself to booking management, streamlined operations and AI adoption. We combine the features your business needs and propose a structure. The price is quoted individually once the structure is set. Requesting a quote is free.",
+    badges: ["Free individual quote", "Booking, payments, admin, 6 languages"],
     estimate: "Request a quote",
     guide: "Service overview (printable, Japanese)",
   },
@@ -245,7 +245,7 @@ const en: CompanyCopy = {
     label: "Pricing",
     custom: "Quoted individually",
     from: (yen) => `From ¥${yen}`,
-    body: "We listen to what you need and propose a structure and a price. Requesting a quote is free.",
+    body: "We listen to what you need and propose a structure and a price. Requesting a quote is free. You sign a contract only once you are happy with the proposal.",
   },
   works: {
     heading: "Built by the person who runs STRAURA",
@@ -270,7 +270,7 @@ const en: CompanyCopy = {
   },
   estimate: {
     heading: "Request a quote (free)",
-    lead: "Choose the features you need and fill in what you can. We will review your request and reply by email.",
+    lead: "Choose the features you need and fill in what you can. Sending a request costs nothing. We will review it and reply by email.",
     guideLink: "Open the service overview (printable, Japanese)",
   },
   form: {
