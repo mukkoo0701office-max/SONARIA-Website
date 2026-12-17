@@ -47,9 +47,23 @@ export function BusinessShell({ locale, title, lead, children }: { locale: Local
 
 export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">
+    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-lg font-bold leading-snug text-navy sm:text-xl">
       {children}
     </h2>
+  );
+}
+
+/** 売り場ページ共通の条件バッジ（料金の数字は入れない。静的な条件だけを最初の画面で一望できるようにする） */
+export function ConditionBadges({ items, className = "" }: { items: readonly string[]; className?: string }) {
+  return (
+    <span className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((item) => (
+        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 bg-paper px-3 py-1.5 text-[12px] font-semibold leading-none text-navy">
+          <span aria-hidden="true" className="text-gold">✓</span>
+          {item}
+        </span>
+      ))}
+    </span>
   );
 }
 

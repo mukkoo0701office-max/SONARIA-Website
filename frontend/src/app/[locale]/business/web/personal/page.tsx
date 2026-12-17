@@ -4,7 +4,8 @@ import { Fragment } from "react";
 import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { SectionHeading } from "@/components/business/BusinessPage";
+import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
+import { siteImages } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
 import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales } from "@/data/business";
@@ -47,13 +48,15 @@ export default async function Page({ params }: Props) {
   const apply = localizedPath("ja", webApplyPath);
   const company = localizedPath("ja", webCompanyPath);
   const estimate = `${company}#${webEstimateAnchor}`;
-  const card = "rounded-card border border-line bg-card px-6 py-8 sm:px-10";
+  const card = "rounded-card border border-line bg-card px-6 py-6 sm:px-10 sm:py-8";
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
       <SalesViewTracker product="web" />
       {/* 1 メッセージ: 最初の画面に、いまの価格と申込ボタン（申込ボタン 1 か所目） */}
-      <section aria-labelledby="ws-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
+      <section aria-labelledby="ws-title" className="overflow-hidden rounded-card border border-line bg-card">
+        <div className="grid lg:grid-cols-[1.2fr_1fr]">
+          <div className="px-6 py-7 sm:px-10 sm:py-9">
         {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
         <p className="text-[13px] font-semibold tracking-wide text-muted">
           {t.hero.eyebrow.split(" ").map((word, i) => (
@@ -71,12 +74,26 @@ export default async function Page({ params }: Props) {
             </span>
           ))}
         </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.hero.lead}</p>
+        <ConditionBadges items={t.hero.badges} className="mt-4" />
         <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
+          </div>
+          {/* 写真は装飾（既存のサイト写真。新しい画像は Issue #435 の頼み文で差し替え予定） */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+          <img
+            src={withBasePath(siteImages.web.src)}
+            width={siteImages.web.width}
+            height={siteImages.web.height}
+            alt=""
+            decoding="async"
+            style={siteImages.web.focus ? { objectPosition: siteImages.web.focus } : undefined}
+            className="hidden h-full w-full object-cover lg:block"
+          />
+        </div>
       </section>
 
       {/* 2 AI の使用例（架空の例と明示。動きは付けない） */}
-      <section aria-labelledby="ws-ai" className={`mt-8 ${card}`}>
+      <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
         <SectionHeading id="ws-ai">{t.aiExamples.heading}</SectionHeading>
         <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{t.aiExamples.lead}</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
@@ -97,7 +114,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       {/* 3 制作内容: 含まれるもの・載せたい内容の選択・3つのデザイン・含まれないもの */}
-      <div className={`mt-8 ${card}`}>
+      <div className={`mt-6 ${card}`}>
         <section aria-labelledby="ws-includes">
           <SectionHeading id="ws-includes">{t.includes.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.includes.lead}</p>
@@ -116,7 +133,7 @@ export default async function Page({ params }: Props) {
           </dl>
         </section>
 
-        <section aria-labelledby="ws-contents" className="mt-12">
+        <section aria-labelledby="ws-contents" className="mt-8">
           <SectionHeading id="ws-contents">{t.contents.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.contents.lead}</p>
           <ContentPicker
@@ -133,7 +150,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 含まれないもの・別途の費用（申込の前に必ず目に入る位置） */}
-        <section aria-labelledby="ws-excludes" className="mt-12">
+        <section aria-labelledby="ws-excludes" className="mt-8">
           <SectionHeading id="ws-excludes">{t.excludes.heading}</SectionHeading>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <div className="rounded-control border border-line p-5">
@@ -165,7 +182,7 @@ export default async function Page({ params }: Props) {
         forLabel={tpl.labels.for}
       />
 
-      <div className={`mt-12 ${card}`}>
+      <div className={`mt-6 ${card}`}>
         {/* 4 一律料金（受付状況と料金表。数字はデータベースの実数だけ） */}
         <section id="pricing" aria-labelledby="ws-pricing" className="scroll-mt-32">
           <SectionHeading id="ws-pricing">{t.pricing.heading}</SectionHeading>
@@ -184,7 +201,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 5 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
-        <section aria-labelledby="ws-update" className="mt-12">
+        <section aria-labelledby="ws-update" className="mt-8">
           <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
           <ol className="mt-5 grid gap-3 text-[14px] leading-relaxed">
@@ -206,7 +223,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 6 事例（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
-        <section aria-labelledby="ws-works" className="mt-12">
+        <section aria-labelledby="ws-works" className="mt-8">
           <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -226,7 +243,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 7 よくある質問 */}
-        <section aria-labelledby="ws-faq" className="mt-12">
+        <section aria-labelledby="ws-faq" className="mt-8">
           <SectionHeading id="ws-faq">{t.faq.heading}</SectionHeading>
           <div className="mt-4 grid gap-2">
             {t.faq.items.map((f) => (
@@ -239,7 +256,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 8 お申し込み: 流れと申込ボタン（申込ボタン 2 か所目） */}
-        <section aria-labelledby="ws-flow" className="mt-12">
+        <section aria-labelledby="ws-flow" className="mt-8">
           <SectionHeading id="ws-flow">{t.flow.heading}</SectionHeading>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {t.flow.steps.map((s, i) => (
@@ -256,14 +273,14 @@ export default async function Page({ params }: Props) {
           </ol>
         </section>
 
-        <section aria-labelledby="ws-cta" className="mt-8 rounded-control border border-navy bg-subtle p-5">
+        <section aria-labelledby="ws-cta" className="mt-8 rounded-control border-2 border-navy bg-subtle p-5 sm:p-6">
           <h2 id="ws-cta" className="text-[16px] font-bold">
             {t.cta.heading}
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed">{t.cta.body}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={applyHref(apply, undefined, "sales")}>{t.cta.button}</ButtonLink>
-            <Link href={company} className="text-[13px] text-navy underline">
+            <Link href={company} className="text-[13px] font-semibold text-navy underline">
               {t.cta.custom}
             </Link>
           </div>
@@ -287,7 +304,7 @@ export default async function Page({ params }: Props) {
 function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
   return (
-    <section id="designs" aria-labelledby="ws-designs" className="mt-12 scroll-mt-32">
+    <section id="designs" aria-labelledby="ws-designs" className="mt-8 scroll-mt-32">
       <SectionHeading id="ws-designs">{heading}</SectionHeading>
       <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{lead}</p>
       <ul className="mt-6 grid gap-5 lg:grid-cols-3">

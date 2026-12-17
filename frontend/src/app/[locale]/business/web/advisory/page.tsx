@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
-import { SectionHeading } from "@/components/business/BusinessPage";
+import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
+import { siteImages } from "@/data/images";
+import { withBasePath } from "@/lib/paths";
 import AdvisoryOffer from "@/components/advisory/AdvisoryOffer";
 import { advisoryTermsPath } from "@/data/advisory";
 import { businessLocales } from "@/data/business";
@@ -36,14 +38,16 @@ export default async function Page({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = raw === "ja" ? "ja" : "en";
   const t = advisoryLpCopy(locale);
-  const card = "rounded-card border border-line bg-card px-6 py-8 sm:px-10";
+  const card = "rounded-card border border-line bg-card px-6 py-6 sm:px-10 sm:py-8";
   const contact = localizedPath(locale, pagePaths.contact);
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
       <SalesViewTracker product="advisory" />
       {/* 1 最初の画面: 何の商品で、何が得られるか */}
-      <section aria-labelledby="wa-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
+      <section aria-labelledby="wa-title" className="overflow-hidden rounded-card border border-line bg-card">
+        <div className="grid lg:grid-cols-[1.2fr_1fr]">
+          <div className="px-6 py-7 sm:px-10 sm:py-9">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         {/* 語の切れ目（titleParts）でだけ改行する。320px で単語の途中で切れないように */}
         <h1 id="wa-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">
@@ -55,18 +59,32 @@ export default async function Page({ params }: Props) {
             </Fragment>
           ))}
         </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
-        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted">{t.hero.forWhom}</p>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.hero.lead}</p>
+        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">{t.hero.forWhom}</p>
+        <ConditionBadges items={t.hero.badges} className="mt-4" />
         <a
           href="#pricing"
-          className="mt-6 inline-flex min-h-12 items-center rounded-button border border-navy bg-navy px-5 text-[14px] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="tactile mt-5 inline-flex min-h-12 items-center justify-center rounded-button border border-navy bg-navy px-6 text-[14px] font-semibold text-white hover:bg-navy/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         >
           {t.hero.toPricing}
         </a>
+          </div>
+          {/* 写真は装飾（既存のサイト写真。新しい画像は Issue #435 の頼み文で差し替え予定） */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+          <img
+            src={withBasePath(siteImages.scores.src)}
+            width={siteImages.scores.width}
+            height={siteImages.scores.height}
+            alt=""
+            decoding="async"
+            style={siteImages.scores.focus ? { objectPosition: siteImages.scores.focus } : undefined}
+            className="hidden h-full w-full object-cover lg:block"
+          />
+        </div>
       </section>
 
       {/* 2 得られるもの */}
-      <section aria-labelledby="wa-benefits" className={`mt-8 ${card}`}>
+      <section aria-labelledby="wa-benefits" className={`mt-6 ${card}`}>
         <SectionHeading id="wa-benefits">{t.benefits.heading}</SectionHeading>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {t.benefits.items.map((it) => (
@@ -79,7 +97,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       {/* 3 やること（最初の1か月・毎月・3か月に1つ）と、含まれないこと */}
-      <div className={`mt-8 ${card}`}>
+      <div className={`mt-6 ${card}`}>
         <section aria-labelledby="wa-start">
           <SectionHeading id="wa-start">{t.start.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.start.lead}</p>
@@ -93,7 +111,7 @@ export default async function Page({ params }: Props) {
           </dl>
         </section>
 
-        <section aria-labelledby="wa-monthly" className="mt-12">
+        <section aria-labelledby="wa-monthly" className="mt-8">
           <SectionHeading id="wa-monthly">{t.monthly.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.monthly.lead}</p>
           <dl className="mt-5 grid gap-4 md:grid-cols-2">
@@ -117,7 +135,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 含まれないこと・別にかかる費用（料金の前に必ず目に入る位置） */}
-        <section aria-labelledby="wa-excludes" className="mt-12">
+        <section aria-labelledby="wa-excludes" className="mt-8">
           <SectionHeading id="wa-excludes">{t.excludes.heading}</SectionHeading>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <ul className="grid content-start gap-1.5 rounded-control border border-line p-5 text-[14px] leading-relaxed">
@@ -138,7 +156,7 @@ export default async function Page({ params }: Props) {
       </div>
 
       {/* 4 料金と払い方（数字はデータベースから。未設定なら「準備中」で申込のボタンなし） */}
-      <section id="pricing" aria-labelledby="wa-pricing" className={`mt-8 scroll-mt-32 ${card}`}>
+      <section id="pricing" aria-labelledby="wa-pricing" className={`mt-6 scroll-mt-32 ${card}`}>
         <SectionHeading id="wa-pricing">{t.pricing.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.pricing.lead}</p>
         <div className="mt-5">
@@ -147,7 +165,7 @@ export default async function Page({ params }: Props) {
         <p className="mt-4 text-[13px] leading-relaxed text-muted">{t.pricing.refund}</p>
       </section>
 
-      <div className={`mt-8 ${card}`}>
+      <div className={`mt-6 ${card}`}>
         {/* 5 お申し込みから始めるまで（乗り換えも同じ流れ） */}
         <section aria-labelledby="wa-flow">
           <SectionHeading id="wa-flow">{t.flow.heading}</SectionHeading>
@@ -168,7 +186,7 @@ export default async function Page({ params }: Props) {
         </section>
 
         {/* 6 よくある質問 */}
-        <section aria-labelledby="wa-faq" className="mt-12">
+        <section aria-labelledby="wa-faq" className="mt-8">
           <SectionHeading id="wa-faq">{t.faq.heading}</SectionHeading>
           <div className="mt-4 grid gap-2">
             {t.faq.items.map((f) => (

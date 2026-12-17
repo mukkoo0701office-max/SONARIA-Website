@@ -18,7 +18,7 @@ type Faq = { q: string; a: string };
 export type AdvisoryLpCopy = {
   meta: { title: string; description: string };
   /** titleParts: 見出しの区切り。英語は区切りのあいだに空白を入れて表示する（span の端の空白は消えるため、文字列に空白を含めない） */
-  hero: { eyebrow: string; titleParts: readonly string[]; lead: string; forWhom: string; toPricing: string };
+  hero: { eyebrow: string; titleParts: readonly string[]; lead: string; forWhom: string; badges: readonly string[]; toPricing: string };
   benefits: { heading: string; items: readonly Item[] };
   start: { heading: string; lead: string; items: readonly Item[] };
   monthly: { heading: string; lead: string; items: readonly Item[]; build: Item & { examples: readonly string[]; over: string } };
@@ -64,12 +64,13 @@ const ja: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
-    lead: "Web・AI 顧問は、お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにするサービスです。更新を代わりに行うサービスではありません。更新の手間はご自身の AI に任せ、空いた時間を楽器やお客様に向けていただくための顧問です。",
-    forWhom: "以前に作ったホームページの更新を、そのたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方に向けています。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+    lead: "お客様のホームページ専用の「AI用の取扱説明書」と毎月の相談で、ご自身のAI（Claudeなど）で更新できるようにする顧問です。更新の代行ではありません。空いた時間を、楽器やお客様に向けていただくためのサービスです。",
+    forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。料金は下の表でご確認いただけます。",
+    badges: ["月額・3つの払い方", "定例相談 月1回45分", "公開前確認 月4回まで", "月払いは最初の3か月が契約期間"],
     toPricing: "料金と払い方を見る",
   },
   benefits: {
-    heading: "顧問で変わること",
+    heading: "更新を待つ時間を、楽器とお客様へ",
     items: [
       { title: "更新を待たなくてよくなる", body: "文章や写真の差し替えのたびに制作会社へ頼み、返事を待つ必要がなくなります。" },
       { title: "サイト以外の事務にも AI を使える", body: "定例の相談では、案内文やメールの下書きなど、ホームページ以外の事務に AI を使う方法もお伝えします。" },
@@ -78,7 +79,7 @@ const ja: AdvisoryLpCopy = {
     ],
   },
   start: {
-    heading: "最初の1か月",
+    heading: "最初の1か月で、直し方を身につける",
     lead: "はじめに、お客様のホームページに合わせた道具を用意し、最初の更新を一緒に行います。",
     items: [
       { title: "AI 用の取扱説明書（ZIP ファイル）", body: "そのホームページ専用の説明書です。サイトの決まり、直し方の手順、文章の調子、画像の扱いをまとめます。お客様の AI に読ませて使います。" },
@@ -86,7 +87,7 @@ const ja: AdvisoryLpCopy = {
     ],
   },
   monthly: {
-    heading: "毎月やること",
+    heading: "毎月、相談と確認で見守ります",
     lead: "最初の1か月から毎月、お客様がご自身で直すのを見守り、困ったところを一緒に解決します。",
     items: [
       { title: "定例の相談（月1回・オンライン45分）", body: "これからの更新の予定や、AI の使い方の相談に乗ります。" },
@@ -102,7 +103,7 @@ const ja: AdvisoryLpCopy = {
     },
   },
   excludes: {
-    heading: "顧問に含まれないこと",
+    heading: "含まれないことと、別にかかる費用",
     items: [
       "独自のシステムの開発（STRAURA の楽譜検索や管理画面などの仕組みはお渡ししません）",
       "毎回の更新の代行",
@@ -113,14 +114,14 @@ const ja: AdvisoryLpCopy = {
     costs: ["お客様がお使いになる AI（Claude など）の利用料は、お客様のご負担です。", "ドメイン・サーバーなど、ホームページを公開しておくための費用は、今までどおりお客様のご負担です。"],
   },
   pricing: {
-    heading: "料金と払い方",
-    lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。",
+    heading: "料金と払い方。金額はこの表で",
+    lead: "払い方は3つから選べます。長い期間で前払いにするほど、1か月あたりの金額が下がります。表示は税込みで、お支払いはクレジットカードだけです。",
     notes: ["料金は税込みです。お支払いはクレジットカードだけです。", "6か月払いと12か月払いは、お申し込みのときにその期間の分を一括でお支払いいただきます。", "どの払い方も、期間ごとに自動で更新し、同じ金額を請求します。", "解約は、次の請求日の前日までに、お支払いの管理画面（Stripe）かお問い合わせから手続きできます。今の期間の最後の日まで使え、その日で終わります。"],
     minTerm: (months: number) => `月払いは、最初の${months}か月が契約期間です（最低支払総額は月額の${months}か月分）。途中で解約の手続きをしても、${months}か月目の最後の日まで請求が続きます。`,
     refund: "お客様のご都合で解約した場合、お支払いいただいた料金は返金しません（前払いの残りの期間の分も同じです）。STRAURA の都合で提供できなくなった場合や、誤った請求の場合は返金します。詳しくは利用規約をご覧ください。",
   },
   flow: {
-    heading: "お申し込みから始めるまで",
+    heading: "申し込みから、最初の更新まで",
     lead: "ほかの会社で作ったホームページの場合は、お申し込みの前に、お問い合わせから今のホームページのアドレスをお送りください。対応できるかをお答えしたうえで、同じ流れで始めます。",
     steps: [
       { title: "お申し込み", body: "払い方を選び、カードでお支払いいただきます。" },
@@ -130,7 +131,7 @@ const ja: AdvisoryLpCopy = {
     ],
   },
   faq: {
-    heading: "よくある質問",
+    heading: "申し込む前の、よくある質問",
     items: [
       { q: "どの AI を使えばよいですか。", a: "Claude をおすすめしていますが、ほかの AI でもかまいません。AI の利用料はお客様のご負担です。無料のプランで足りるかは、ホームページの作りと更新の量によって変わるので、最初の1か月で一緒に確かめます。" },
       { q: "更新を代わりにやってもらえますか。", a: "毎回の更新の代行はしていません。お客様がご自身で直せるよう、直し方をお伝えし、AI で直したところを公開の前に確認します（月4回まで）。" },
@@ -154,6 +155,7 @@ const en: AdvisoryLpCopy = {
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
     lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you. It is designed so that your own AI takes care of the website chores, and you can spend the time you get back on instruments and customers.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
+    badges: ["Monthly plans", "Monthly consultation"],
     toPricing: "See prices and payment options",
   },
   benefits: {

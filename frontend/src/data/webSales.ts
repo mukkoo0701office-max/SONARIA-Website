@@ -106,7 +106,7 @@ const statusJa: CampaignStatusCopy = {
 export type WebSalesCopy = {
   meta: { title: string; description: string };
   /** titleParts は見出しの改行できる切れ目（スマホで単語の途中で切れないように。つなげると title と同じ） */
-  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; apply: string; pausedNote: string };
+  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; badges: readonly string[]; apply: string; pausedNote: string };
   status: CampaignStatusCopy;
   /** AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする */
   aiExamples: { heading: string; lead: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
@@ -147,13 +147,14 @@ const salesJa: WebSalesCopy = {
     eyebrow: "STRAURA ホームページ制作 個人向け",
     title: "あなたのホームページを、あなたのAIで。",
     titleParts: ["あなたの", "ホームページを、", "あなたのAIで。"],
-    lead: "ホームページの制作はお任せください。完成後は、ご自身の AI に頼んで、文章・料金・お知らせなどを直していけます。写真の差し替えもできます。誰かの手を待たずに、日々の活動をご自身の言葉で伝え続けられます。",
+    lead: "制作はSTRAURAにお任せください。完成後は、ご自身のAIに変更案を作ってもらい、文章・料金・お知らせを自分の手で直していけます。更新を待たずに、日々の活動をご自身の言葉で伝え続けられます。",
+    badges: ["一律料金（税込み）", "STRAURAへの月額なし", "修正 1 回・アドバイス 1 回込み", "お支払い前はキャンセル無料"],
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
   status: statusJa,
   aiExamples: {
-    heading: "AI への頼み方の例",
+    heading: "頼み方は、話しかけるだけです",
     lead: "無料の ChatGPT や Claude に、お渡しする指示書とファイルを貼り付けて、変えたいところを伝えます。AI が変更後の内容を作り、ご自身が GitHub の画面で貼り替えて保存します。",
     note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
     userLabel: "あなた",
@@ -166,8 +167,8 @@ const salesJa: WebSalesCopy = {
     ],
   },
   includes: {
-    heading: "制作内容",
-    lead: "料金には、次の内容がすべて含まれます。プランは分けていません。",
+    heading: "料金に含まれるもの",
+    lead: "次の内容がすべて含まれます。プランは分けていません。あとから必要なものが増えたときは、見積もりでご相談いただけます。",
     items: [
       { title: "STRAURA と同じ土台", body: "STRAURA を表示しているのと同じ仕組み（Cloudflare から配信する、表示が速く壊れにくい静的なサイト）で作ります。" },
       { title: "デザイン", body: "Classic・Modern・Natural のどれかをもとに、事業に合わせて見出しや並び順、ボタンの文言を整えます。" },
@@ -181,7 +182,7 @@ const salesJa: WebSalesCopy = {
     ],
   },
   contents: {
-    heading: "載せたい内容を選んでみる",
+    heading: "載せたい内容が、標準に入るか確かめる",
     lead: "載せたい内容を押すと、標準の料金に含まれるかどうかがわかります。ここで選んだ内容は送信されません。",
     standardHeading: "標準に含む",
     standard: ["プロフィール", "写真ギャラリー", "活動実績", "お知らせ", "料金案内", "SNS リンク", "お問い合わせ（1つ）", "レッスン案内"],
@@ -193,7 +194,7 @@ const salesJa: WebSalesCopy = {
     extraLink: "企業・事業者向けのページで見積もりを依頼する",
   },
   update: {
-    heading: "公開後の更新のしかた",
+    heading: "公開後も、自分の手で直せます",
     lead: "無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する運用です。GitHub と Cloudflare の無料プランで公開・更新でき、月額のサーバー代は通常かかりません（独自ドメインの費用は別です）。",
     // 手順はお渡しする手順書（web-kit/guide/update.html の「流れ」）と同じ順番にする
     steps: [
@@ -211,7 +212,7 @@ const salesJa: WebSalesCopy = {
     ],
   },
   excludes: {
-    heading: "含まれないもの・別途かかる費用",
+    heading: "含まれないものと、別にかかる費用",
     notIncludedHeading: "含まれないもの",
     notIncluded: [
       "月額の保守や、継続的な更新の代行（文章・写真・料金の差し替えを任せたい方向けに、別のお申し込みで月額の「更新サポート」を準備しています。受付の開始は、このページでお知らせします）",
@@ -229,12 +230,12 @@ const salesJa: WebSalesCopy = {
     ],
   },
   designs: {
-    heading: "3つのデザイン",
+    heading: "3つのデザインから、雰囲気に合うものを",
     lead: "体験版で実際に操作して選べます。どのデザインも、業種に合わせて文言や並び順を整えます。",
     demo: "体験版を見る",
   },
   flow: {
-    heading: "お申し込みから公開までの流れ",
+    heading: "申し込みから公開まで、順番にご案内します",
     steps: [
       { title: "お申し込み", body: "フォームを送ると仮受付になり、枠を確保します。この時点ではお支払いは発生しません。" },
       { title: "ヒアリング", body: "ご要望をうかがい、標準の範囲に収まるかを確かめます。" },
@@ -246,8 +247,8 @@ const salesJa: WebSalesCopy = {
     ],
   },
   pricing: {
-    heading: "一律料金",
-    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。",
+    heading: "一律料金。いまの価格はこの表で",
+    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。いま申し込む場合の金額は、下の表と最初の画面でご確認いただけます。",
     tier: "段階",
     price: "価格（税込み）",
     seats: "定員",
@@ -259,7 +260,7 @@ const salesJa: WebSalesCopy = {
     note: "お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
   },
   works: {
-    heading: "制作の事例",
+    heading: "作っているのは、STRAURAを動かす担当者です",
     lead: "いまご紹介できるのは、STRAURA 自身のサイトです。お客様の案件ではなく、自社サイトの事例です。",
     siteName: "STRAURA（straura.jp）",
     siteBody: "楽譜と講師の検索、レッスンの予約、カード決済の仕組み、管理画面を備えたサイトです。日本語・英語など 6 言語で公開しています。",
@@ -269,7 +270,7 @@ const salesJa: WebSalesCopy = {
     creatorBody: "東京藝術大学音楽学部器楽科を卒業したヴァイオリニストです。2026年に STRAURA を設計・開発して公開し、いまも運用しています。ヒアリングから制作、公開後のご説明まで、同じ担当者が対応します。",
   },
   faq: {
-    heading: "よくある質問",
+    heading: "申し込む前の、よくある質問",
     items: [
       { q: "無料の AI で足りますか。", a: "文章・料金・お知らせの書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。写真の差し替えは、写真をご自身で GitHub に入れてから、AI にファイル名を伝えます。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
       { q: "AI の有料プランは必要ですか。", a: "前提にしていません。有料プランを使うかどうかは、お客様がお決めください。使う場合の利用料はお客様のご負担です。" },
@@ -284,8 +285,8 @@ const salesJa: WebSalesCopy = {
     ],
   },
   cta: {
-    heading: "お申し込み",
-    body: "フォームの送信で仮受付になります。お支払いはヒアリングのあとです。",
+    heading: "まずは仮受付から。お支払いはヒアリングのあとです",
+    body: "フォームの送信で仮受付になります。内容をうかがって範囲を確認してから、お支払いのご案内をします。",
     button: "申込フォームへ進む",
     custom: "予約・決済などの機能が必要な方は、企業・事業者向けのページへ",
   },
@@ -345,7 +346,7 @@ export type WebEntryCopy = {
   lead: string;
   /** 2026-12-13（claude-hub Issue #177）: 商品を「作る」と「作ったあと」の2つのまとまりに分けて並べる */
   groups: { make: string; grow: string };
-  choices: Record<"personal" | "company" | "advisory" | "ads", { label: string; title: string; body: string; link: string }>;
+  choices: Record<"personal" | "company" | "advisory" | "ads", { label: string; title: string; body: string; badges: readonly string[]; link: string }>;
   note: string;
 };
 
@@ -355,36 +356,40 @@ const entryJa: WebEntryCopy = {
     description: "STRAURA のホームページ制作。個人向けの一律料金の制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
   },
   eyebrow: "STRAURA ホームページ制作",
-  title: "ホームページ制作",
-  lead: "教室や演奏家、音楽に関わるお店が、ご自身で発信を続けられるように。作るところから、作ったあとの更新までお手伝いします。当てはまるものを選んでください。",
+  title: "作って終わりではなく、更新まで自分の手で。",
+  lead: "教室・演奏家・楽器店など、音楽に関わる小さな事業者のためのホームページ制作です。料金の決まり方と申し込み先が分かるよう、4つの入り口に分けました。当てはまるものをお選びください。",
   groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
       label: "個人向け",
-      title: "教室・演奏家・個人のお店に",
-      body: "3つのデザインから選ぶ、一律料金のホームページ制作です。公開後は、ご自身の AI に頼んで直していけます。",
+      title: "更新を待たずに、自分の言葉で発信を続ける",
+      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作で、公開後はご自身のAIで直していけます。いまの価格は個人向けのページでご確認いただけます。",
+      badges: ["一律料金", "月額なし", "修正 1 回込み"],
       link: "個人向けを見る",
     },
     company: {
       label: "企業・事業者向け",
-      title: "予約や決済など、機能が必要な事業に",
-      body: "ホームページから予約管理、業務の効率化、AI の導入まで。事業に合わせて構成をご提案し、個別にお見積もりします。",
+      title: "予約も決済も、事業の形に合わせて作る",
+      body: "ホームページから予約管理、業務の効率化、AIの導入まで。必要な機能に合わせて構成をご提案し、個別にお見積もりします。",
+      badges: ["個別お見積もり", "見積もり無料", "送信しても料金なし"],
       link: "企業・事業者向けを見る",
     },
     advisory: {
       label: "Web・AI 顧問（月額）",
-      title: "更新を業者に頼まず、自分で",
-      body: "ご自身の AI でホームページを直せるよう、直し方をお伝えし、毎月見守ります。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+      title: "いまのサイトを、業者に頼まず自分で直す",
+      body: "ご自身のAIでホームページを直せるよう、直し方をお伝えして毎月見守ります。ほかの会社で作ったホームページからの乗り換えも歓迎します。料金は顧問のページの表でご確認いただけます。",
+      badges: ["月額", "月1回45分の相談", "公開前確認 月4回まで"],
       link: "Web・AI 顧問を見る",
     },
     ads: {
       label: "広告",
-      title: "楽譜ページに広告を出す",
-      body: "STRAURA の楽譜ページに、楽器店・工房の広告を出せます。ほかのサービスのご契約がなくても、お申し込みいただけます。",
+      title: "楽譜を探す人に、お店の名前を届ける",
+      body: "STRAURAの楽譜ページに、楽器店・工房の広告を出せます。ほかのサービスのご契約がなくても、広告だけでお申し込みいただけます。",
+      badges: ["広告だけで申込可", "楽器店・工房向け"],
       link: "広告の案内を見る",
     },
   },
-  note: "迷ったときは、企業・事業者向けの見積もりフォームからご相談ください。",
+  note: "どれが合うか迷ったときは、企業・事業者向けの見積もりフォームからご相談ください（見積もりは無料です）。",
 };
 
 const entryEn: WebEntryCopy = {
@@ -401,24 +406,28 @@ const entryEn: WebEntryCopy = {
       label: "For individuals",
       title: "Studios, performers and small shops",
       body: "A one-price website built from three designs. After launch, you can ask your own AI assistant to draft updates. Applications in Japanese only.",
+      badges: ["One price", "No monthly fee", "One revision included"],
       link: "See the individual package",
     },
     company: {
       label: "For companies and businesses",
       title: "Businesses that need booking, payments and more",
       body: "From the website itself to booking management, streamlined operations and AI adoption. We propose a structure that fits your business and quote it individually.",
+      badges: ["Individual quote", "Free estimate"],
       link: "See the business service",
     },
     advisory: {
       label: "Web & AI advisory (monthly)",
       title: "Update your website yourself",
       body: "We teach you to update your website with your own AI and support you every month. Websites built by other companies are welcome. Applications in Japanese only.",
+      badges: ["Monthly", "Monthly consultation"],
       link: "See the Web & AI advisory",
     },
     ads: {
       label: "Advertising",
       title: "Ads on the score pages",
       body: "Instrument shops and workshops can place ads on STRAURA's score pages. You can apply without any other STRAURA contract. Applications in Japanese only.",
+      badges: ["Ads only, no other contract"],
       link: "See advertising",
     },
   },
