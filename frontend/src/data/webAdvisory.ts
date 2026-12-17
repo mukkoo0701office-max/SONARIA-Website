@@ -64,9 +64,9 @@ const ja: AdvisoryLpCopy = {
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
-    lead: "お客様のホームページ専用の「AI用の取扱説明書」と毎月の相談で、ご自身のAI（Claudeなど）で更新できるようにする顧問です。更新の代行ではありません。空いた時間を、楽器やお客様に向けていただくためのサービスです。",
+    lead: "お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにする顧問です。更新の代行ではありません。空いた時間を、楽器やお客様に向けていただくためのサービスです。",
     forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。料金は下の表でご確認いただけます。",
-    badges: ["月額・3つの払い方", "定例相談 月1回45分", "公開前確認 月4回まで", "月払いは最初の3か月が契約期間"],
+    badges: ["月額・3つの払い方", "定例相談 月1回45分", "公開前確認 月4回まで", "月払いは最低契約期間あり"],
     toPricing: "料金と払い方を見る",
   },
   benefits: {
@@ -155,11 +155,11 @@ const en: AdvisoryLpCopy = {
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
     lead: "The Web & AI advisory gives you an AI manual made for your website and monthly support, so you can update it with your own AI (such as Claude). We do not make the updates for you. It is designed so that your own AI takes care of the website chores, and you can spend the time you get back on instruments and customers.",
     forWhom: "It is for small music businesses, such as instrument shops, workshops and music schools, that still ask a web company each time their website needs a change. Websites built by other companies are welcome.",
-    badges: ["Monthly plans", "Monthly consultation"],
+    badges: ["Monthly, 3 ways to pay", "45-minute consultation monthly", "Pre-publish checks: up to 4 a month", "Minimum term for monthly billing"],
     toPricing: "See prices and payment options",
   },
   benefits: {
-    heading: "What changes with the advisory",
+    heading: "Spend the waiting time on instruments and customers",
     items: [
       { title: "No more waiting for updates", body: "You no longer pay a web company or wait for a reply each time you change text or photos." },
       { title: "Lighter office work", body: "In the monthly meeting, we also show how to use AI for work beyond the website, such as notices and email drafts." },
@@ -168,7 +168,7 @@ const en: AdvisoryLpCopy = {
     ],
   },
   start: {
-    heading: "The first month",
+    heading: "Learn how to make changes in the first month",
     lead: "We prepare tools made for your website and do the first update together.",
     items: [
       { title: "An AI manual for your website (ZIP file)", body: "A manual made only for your website: its rules, how to make changes, the writing tone and how to handle images. You give it to your AI to read." },
@@ -176,7 +176,7 @@ const en: AdvisoryLpCopy = {
     ],
   },
   monthly: {
-    heading: "Every month",
+    heading: "Every month, we consult and check with you",
     lead: "Every month, starting from the first, we support you as you make changes yourself and solve problems together.",
     items: [
       { title: "A regular meeting (once a month, 45 minutes online)", body: "We talk about your upcoming updates and how to use AI." },
@@ -192,7 +192,7 @@ const en: AdvisoryLpCopy = {
     },
   },
   excludes: {
-    heading: "Not included",
+    heading: "Not included, and other costs",
     items: [
       "Custom system development (we do not provide STRAURA's own systems, such as the score search or the admin screens)",
       "Making each update for you",
@@ -203,14 +203,14 @@ const en: AdvisoryLpCopy = {
     costs: ["The fees for the AI you use (such as Claude) are paid by you.", "Costs of keeping your website online, such as the domain and server, remain yours as before."],
   },
   pricing: {
-    heading: "Prices and payment options",
+    heading: "Prices and payment options: see the table",
     lead: "Choose one of three payment options. The longer the prepaid period, the lower the price per month.",
     notes: ["Prices include tax. Payment is by credit card only.", "With the 6-month and 12-month options, you pay for the whole period in one payment when you apply.", "Every option renews automatically at the end of each period, and the same amount is charged again.", "To cancel, use the payment management page (Stripe) or the contact page by the day before the next billing date. You can use the service until the last day of the current period, and it ends on that day."],
     minTerm: (months: number) => `With monthly payment, the first contract term is ${months} months (the minimum total is ${months} months of fees). If you cancel during that term, billing continues until the last day of month ${months}.`,
     refund: "If you cancel for your own reasons, fees already paid are not refunded (including the remaining months of a prepaid period). We refund if STRAURA can no longer provide the service for its own reasons, or if we charged you in error. See the terms of service for details.",
   },
   flow: {
-    heading: "From application to the start",
+    heading: "From application to your first update",
     lead: "If your website was built by another company, send us its address through the contact page before applying. We will tell you whether we can help, and then you follow the same steps.",
     steps: [
       { title: "Apply", body: "Choose a payment option and pay by card (the application form is in Japanese)." },
