@@ -81,7 +81,7 @@ export function companyMessage(selected: readonly CompanyFeatureId[], text: stri
 // ── 文言 ──
 type CompanyCopy = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; estimate: string; guide: string };
+  hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; badges: readonly string[]; estimate: string; guide: string };
   capabilities: { heading: string; lead: string; items: readonly { title: string; body: string }[]; note: string };
   price: { heading: string; label: string; custom: string; from: (yen: string) => string; body: string };
   works: { heading: string; lead: string; siteName: string; siteBody: string; creatorHeading: string; creatorName: string; creatorRole: string; creatorBody: string };
@@ -122,12 +122,13 @@ const ja: CompanyCopy = {
     eyebrow: "STRAURA ホームページ制作 企業・事業者向け",
     title: "ビジネスに合わせたWebサイトを。",
     titleParts: ["ビジネスに合わせた", "Webサイトを。"],
-    lead: "ホームページ制作から予約管理、業務の効率化、AI の導入まで。事業に必要な機能を組み合わせて、構成をご提案します。仕組みに任せられる事務は任せて、本業に使える時間を増やすことを目指します。",
+    lead: "ホームページ制作から予約管理、業務の効率化、AI の導入まで。事業に必要な機能を組み合わせて構成をご提案します。料金は構成を決めてから個別にお見積もりします。見積もりのご依頼に費用はかかりません。",
+    badges: ["個別お見積もり（無料）", "予約・決済・管理画面・6言語"],
     estimate: "見積もりを依頼する",
     guide: "サービス資料（印刷・PDF 保存用）",
   },
   capabilities: {
-    heading: "対応できること",
+    heading: "STRAURA で動いている仕組みまで、対応します",
     lead: "最大で、このサイト（straura.jp）と同じ水準まで対応します。STRAURA に組み込んである仕組みは、次のとおりです。",
     items: [
       { title: "6 言語の表示", body: "日本語・英語・ドイツ語・フランス語・スペイン語・イタリア語。言語ごとの URL と、検索エンジン向けの設定を含みます。" },
@@ -139,14 +140,14 @@ const ja: CompanyCopy = {
     note: "サーバーや外部サービス（決済・メールの配信など）の利用料と、公開後の運用費は別途かかります。",
   },
   price: {
-    heading: "料金",
+    heading: "料金は、構成を決めてから個別に",
     label: "料金",
     custom: "個別お見積もり",
     from: (yen) => `目安：${yen}円〜`,
-    body: "ご要望をうかがい、構成と金額をご提案します。お見積もりのご依頼に費用はかかりません。",
+    body: "ご要望をうかがい、構成と金額をご提案します。お見積もりのご依頼に費用はかかりません。内容にご納得いただいてから、ご契約に進みます。",
   },
   works: {
-    heading: "制作の事例",
+    heading: "作っているのは、STRAURA を動かす担当者です",
     lead: "いまご紹介できるのは、STRAURA 自身のサイトです。お客様の案件ではなく、自社サイトの事例です。",
     siteName: "STRAURA（straura.jp）",
     siteBody: "楽譜と講師の検索、レッスンの予約、カード決済の仕組み、管理画面を備えたサイトです。日本語・英語など 6 言語で公開しています。",
@@ -156,7 +157,7 @@ const ja: CompanyCopy = {
     creatorBody: "東京藝術大学音楽学部器楽科を卒業したヴァイオリニストです。2026年に STRAURA を設計・開発して公開し、いまも運用しています。ご相談から公開まで、同じ担当者が対応します。",
   },
   flow: {
-    heading: "ご依頼の流れ",
+    heading: "相談から公開まで、順番にご案内します",
     steps: [
       { title: "ご相談", body: "見積もりフォームから、必要な機能とご要望をお送りください。" },
       { title: "ヒアリング", body: "事業の内容と、いまの業務の進め方をうかがいます。" },
@@ -167,8 +168,8 @@ const ja: CompanyCopy = {
     ],
   },
   estimate: {
-    heading: "見積もりの依頼",
-    lead: "必要な機能を選んで、わかる範囲でご記入ください。内容を確かめて、メールでご連絡します。",
+    heading: "見積もりの依頼（無料）",
+    lead: "必要な機能を選んで、わかる範囲でご記入ください。送信しても料金は発生しません。内容を確かめて、メールでご連絡します。",
     guideLink: "サービス資料を開く（印刷・PDF 保存用）",
   },
   form: {
@@ -222,12 +223,13 @@ const en: CompanyCopy = {
     eyebrow: "STRAURA website production for businesses",
     title: "A website built around your business.",
     titleParts: ["A website built", "around your business."],
-    lead: "From the website itself to booking management, streamlined operations and AI adoption. We combine the features your business needs and propose a structure. Admin tasks that systems can handle are left to them, so you have more time for your core business.",
+    lead: "From the website itself to booking management, streamlined operations and AI adoption. We combine the features your business needs and propose a structure. The price is quoted individually once the structure is set. Requesting a quote is free.",
+    badges: ["Free individual quote", "Booking, payments, admin, 6 languages"],
     estimate: "Request a quote",
     guide: "Service overview (printable, Japanese)",
   },
   capabilities: {
-    heading: "What we can build",
+    heading: "Up to the systems running on STRAURA",
     lead: "Up to the same level as this site (straura.jp). These are the systems built into STRAURA:",
     items: [
       { title: "Six languages", body: "Japanese, English, German, French, Spanish and Italian, with a URL for each language and search-engine settings." },
@@ -239,14 +241,14 @@ const en: CompanyCopy = {
     note: "Fees for servers and external services (payments, email delivery and so on) and running costs after launch are charged separately.",
   },
   price: {
-    heading: "Pricing",
+    heading: "Quoted individually, once the plan is set",
     label: "Pricing",
     custom: "Quoted individually",
     from: (yen) => `From ¥${yen}`,
-    body: "We listen to what you need and propose a structure and a price. Requesting a quote is free.",
+    body: "We listen to what you need and propose a structure and a price. Requesting a quote is free. You sign a contract only once you are happy with the proposal.",
   },
   works: {
-    heading: "Our work",
+    heading: "Built by the person who runs STRAURA",
     lead: "The example we can show today is STRAURA's own website. It is our own site, not a client project.",
     siteName: "STRAURA (straura.jp)",
     siteBody: "A site with score and teacher search, lesson booking, card payments and an admin dashboard, published in six languages including Japanese and English.",
@@ -256,7 +258,7 @@ const en: CompanyCopy = {
     creatorBody: "A violinist who graduated from the Tokyo University of the Arts. He designed, built and launched STRAURA in 2026 and still runs it. The same person looks after your project from the first conversation to launch.",
   },
   flow: {
-    heading: "How it works",
+    heading: "From consultation to launch, step by step",
     steps: [
       { title: "Enquiry", body: "Send the features you need and your requests through the quote form." },
       { title: "Consultation call", body: "We learn about your business and how your work runs today." },
@@ -267,8 +269,8 @@ const en: CompanyCopy = {
     ],
   },
   estimate: {
-    heading: "Request a quote",
-    lead: "Choose the features you need and fill in what you can. We will review your request and reply by email.",
+    heading: "Request a quote (free)",
+    lead: "Choose the features you need and fill in what you can. Sending a request costs nothing. We will review it and reply by email.",
     guideLink: "Open the service overview (printable, Japanese)",
   },
   form: {

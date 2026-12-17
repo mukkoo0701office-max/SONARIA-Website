@@ -46,10 +46,30 @@ export function BusinessShell({ locale, title, lead, children }: { locale: Local
 }
 
 export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
+  // 日本語の見出しは「、」のあとでだけ折り返す（スマホで言葉の途中で切れたり、1字だけの行が残ったりしないように。iPhone の Safari は word-break: auto-phrase に未対応）
+  const body = typeof children === "string" ? children.split(/(?<=、)/).map((part) => (
+    <span key={part} className="inline-block">
+      {part}
+    </span>
+  )) : children;
   return (
-    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">
-      {children}
+    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-base font-bold leading-snug text-navy sm:text-xl">
+      {body}
     </h2>
+  );
+}
+
+/** 売り場ページ共通の条件バッジ（料金の数字は入れない。静的な条件だけを最初の画面で一望できるようにする） */
+export function ConditionBadges({ items, className = "" }: { items: readonly string[]; className?: string }) {
+  return (
+    <span className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((item) => (
+        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 bg-paper px-3 py-1.5 text-[12px] font-semibold leading-tight text-navy">
+          <span aria-hidden="true" className="text-gold">✓</span>
+          {item}
+        </span>
+      ))}
+    </span>
   );
 }
 
