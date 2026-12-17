@@ -109,7 +109,7 @@ export const it: Dictionary = {
     goTo: (index, title) => `Slide ${index}: ${title}`,
     slideOf: (index, total) => `${index} di ${total}`,
     slides: {
-      home: { title: "Tutte le strade verso la musica.", catchCopy: "Spartiti, insegnanti e servizi in un unico posto.", cta: "Chi è STRAURA" },
+      home: { title: "Dove chi ama la musica incontra i musicisti.", catchCopy: "Spartiti, insegnanti e servizi in un unico posto.", cta: "Chi è STRAURA" },
       scores: { title: "Trova spartiti", catchCopy: "Spartiti classici per titolo, compositore o organico.", cta: "Trova spartiti" },
       bowing: { title: "Arcate e diteggiature", catchCopy: "Parti annotate che uniscono comodità esecutiva e musicalità.", cta: "Scopri di più" },
       lessons: { title: "Lezioni", catchCopy: "Lezioni di musica su misura per i tuoi obiettivi e il tuo livello.", cta: "Scopri di più" },
@@ -165,8 +165,8 @@ export const it: Dictionary = {
     looseNote: "Nessuna opera contiene tutte le parole; vengono mostrate opere che ne contengono alcune",
   },
   homeIntro: {
-    title: "Spartiti classici e insegnanti di musica, in un unico posto.",
-    lead: (n) => `Un sito di musica pensato soprattutto per chi suona strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica, oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
+    title: "Collegare direttamente appassionati e musicisti professionisti.",
+    lead: (n) => `STRAURA collega chi ama la musica con i musicisti, con un’attenzione particolare agli strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica (iscrizione, inserimento e segnalazioni sono gratuiti), oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -742,6 +742,15 @@ export const it: Dictionary = {
         {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violinista / sviluppatore di sistemi. Diplomato presso il Dipartimento di Musica strumentale della Facoltà di Musica della Tokyo University of the Arts. Con 22 anni di esperienza in registrazioni (al 2026), lavora a registrazioni per cinema e televisione, accompagnamento dal vivo di artisti, composizione e arrangiamento, sviluppo di app ed educazione musicale. Come creator presso Rebrast Inc. si occupa di violino, viola e preparazione delle partiture; l’elenco dei lavori della società conta 96 progetti dal 2017 (a dicembre 2026). Nel 2026 ha progettato e sviluppato STRAURA, pubblicato in sei lingue con biblioteca di spartiti, ricerca di insegnanti, prenotazione delle lezioni e pannello di amministrazione. Lo sviluppo si basa su un team di strumenti di IA incentrato su Claude Code, ognuno con il proprio ruolo, e vengono pubblicate solo le modifiche che superano la revisione e i controlli automatici."],
+        },
+        {
+          heading: "Un messaggio dal curatore",
+          paragraphs: [
+            "Persone che mi hanno offerto luoghi dove imparare e prestato strumenti, allievi e pubblico che mi hanno incoraggiato: tante persone mi hanno aiutato a continuare con la musica. Ora voglio fare per gli altri ciò che ha reso felice me. STRAURA nasce da questo sentimento.",
+            "Desidero un mondo in cui i musicisti motivati, che si muovono in prima persona, ne traggano davvero vantaggio. Perché insegnanti e allievi possano incontrarsi direttamente, iscrizione, inserimento e segnalazioni sono gratuiti per gli insegnanti. Gli strumenti sono fatti per essere suonati, e vorrei anche aiutare gli strumenti dimenticati a tornare sul palco.",
+            "Credo che proprio i musicisti debbano imparare a conoscere l’IA e usarla in modo da rendere felici le persone, e comincio da me stesso. Lasciare all’IA ciò che può fare, perché le persone dedichino il loro tempo a suonare, ascoltare e fare musica insieme: è questa la vita musicale a cui aspiro.",
+            "Perché gli interpreti e i servizi musicali giapponesi raggiungano anche chi vive all’estero, STRAURA è pubblicato in sei lingue.",
+          ],
         },
         { heading: "Percorso", ledger: "history" },
         { heading: "Affiliazioni", ledger: "affiliations" },

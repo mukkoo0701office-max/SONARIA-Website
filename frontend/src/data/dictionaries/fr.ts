@@ -109,7 +109,7 @@ export const fr: Dictionary = {
     goTo: (index, title) => `Diapositive ${index} : ${title}`,
     slideOf: (index, total) => `${index} sur ${total}`,
     slides: {
-      home: { title: "Tous les chemins vers la musique.", catchCopy: "Partitions, professeurs et services réunis en un seul lieu.", cta: "À propos de STRAURA" },
+      home: { title: "Là où les amateurs de musique rencontrent les musiciens.", catchCopy: "Partitions, professeurs et services réunis en un seul lieu.", cta: "À propos de STRAURA" },
       scores: { title: "Trouver des partitions", catchCopy: "Partitions classiques par titre, compositeur ou formation.", cta: "Trouver des partitions" },
       bowing: { title: "Coups d’archet & doigtés", catchCopy: "Des parties annotées qui allient jouabilité et musicalité.", cta: "En savoir plus" },
       lessons: { title: "Cours", catchCopy: "Des cours de musique adaptés à vos objectifs et à votre niveau.", cta: "En savoir plus" },
@@ -165,8 +165,8 @@ export const fr: Dictionary = {
     looseNote: "Aucune œuvre ne contient tous les mots ; les œuvres contenant certains mots sont affichées",
   },
   homeIntro: {
-    title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
-    lead: (n) => `Un site de musique pensé avant tout pour les instrumentistes à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande.`,
+    title: "Relier directement les amateurs et les musiciens professionnels.",
+    lead: (n) => `STRAURA relie celles et ceux qui aiment la musique aux musiciens, en mettant l’accent sur les instruments à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique (inscription, référencement et mise en relation gratuits), ainsi que des cours, enregistrements et prestations sur demande.`,
   },
   homeTeacherSearch: {
     heading: "Trouver un professeur",
@@ -742,6 +742,15 @@ export const fr: Dictionary = {
         {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violoniste / développeur de systèmes. Diplômé du département de musique instrumentale de la faculté de musique de la Tokyo University of the Arts. Fort de 22 ans d’expérience en enregistrement (en 2026), il travaille sur des enregistrements pour le cinéma et la télévision, l’accompagnement live d’artistes, la composition et l’arrangement, le développement d’applications et l’enseignement musical. Créateur chez Rebrast Inc., il assure le violon, l’alto et la préparation des partitions ; la liste des œuvres de la société compte 96 projets depuis 2017 (en décembre 2026). En 2026, il a conçu et développé STRAURA, lancé en six langues avec une bibliothèque de partitions, une recherche de professeurs, la réservation de cours et un espace d’administration. Le développement s’appuie sur une équipe d’outils d’IA centrée sur Claude Code, chacun avec son rôle, et seules les modifications validées par la relecture et les contrôles automatiques sont publiées."],
+        },
+        {
+          heading: "Le mot du responsable éditorial",
+          paragraphs: [
+            "Des personnes qui m’ont offert des lieux pour apprendre et prêté des instruments, des élèves et un public qui m’ont encouragé : beaucoup de gens m’ont aidé à continuer la musique. Ce qui m’a rendu heureux, je veux maintenant le faire à mon tour pour les autres. C’est dans cet esprit que je construis STRAURA.",
+            "Je souhaite un monde où les musiciens motivés, qui prennent les devants, y gagnent vraiment. Pour que professeurs et élèves puissent se rencontrer directement, l’inscription, le référencement et la mise en relation sont gratuits pour les professeurs. Un instrument est fait pour être joué, et j’aimerais aussi aider les instruments qui dorment à retrouver le chemin de la scène.",
+            "Je crois que les musiciens, plus que quiconque, doivent apprendre à utiliser l’IA d’une manière qui fasse plaisir aux gens, et je commence par moi-même. Confier à l’IA ce qu’elle peut faire, pour que chacun consacre son temps à jouer, à écouter et à faire de la musique ensemble : voilà la vie musicale que je vise.",
+            "Pour que les interprètes et les services musicaux japonais attirent aussi l’attention à l’étranger, STRAURA est publié en six langues.",
+          ],
         },
         { heading: "Parcours", ledger: "history" },
         { heading: "Affiliations", ledger: "affiliations" },

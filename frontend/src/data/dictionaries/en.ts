@@ -109,7 +109,7 @@ export const en: Dictionary = {
     goTo: (index, title) => `Slide ${index}: ${title}`,
     slideOf: (index, total) => `${index} of ${total}`,
     slides: {
-      home: { title: "Every way into music.", catchCopy: "Scores, teachers and services, all in one place.", cta: "About STRAURA" },
+      home: { title: "Where music lovers meet musicians.", catchCopy: "Scores, teachers and services, all in one place.", cta: "About STRAURA" },
       scores: { title: "Find scores", catchCopy: "Classical scores by title, composer or instrumentation.", cta: "Find scores" },
       bowing: { title: "Bowing & fingering", catchCopy: "Marked-up parts that balance playability and musicality.", cta: "Learn more" },
       lessons: { title: "Lessons", catchCopy: "Music lessons tailored to your goals and level.", cta: "Learn more" },
@@ -165,8 +165,8 @@ export const en: Dictionary = {
     looseNote: "No work matches every word, so works matching some of the words are shown",
   },
   homeIntro: {
-    title: "Classical scores and music teachers, all in one place.",
-    lead: (n) => `A music site built first and foremost for string players: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities, plus lessons and recording or performance requests.`,
+    title: "Connecting music lovers and professional musicians, directly.",
+    lead: (n) => `STRAURA connects people who enjoy music with musicians, with a focus on string instruments: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities (registration, listing and referrals are free), plus lessons and recording or performance requests.`,
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -744,6 +744,15 @@ export const en: Dictionary = {
         {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violinist / System Developer. Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts. With 22 years of recording experience (as of 2026), he works on recordings for film and TV, live support for artists, composition and arrangement, app development and music education. As a creator with Rebrast Inc., he handles violin and viola performance and score preparation; the company’s works list includes 96 projects since 2017 (as of December 2026). In 2026 he designed and built STRAURA and launched it in six languages, with a score library, teacher search, lesson booking and an admin dashboard. Development runs on a team of AI tools centered on Claude Code, each with its own role, and only changes that pass review and automated checks are published."],
+        },
+        {
+          heading: "From the curator",
+          paragraphs: [
+            "People who gave me places to learn and lent me instruments, students and audiences who cheered me on: many people have helped me keep making music. Now I want to do for others what made me happy. STRAURA is built on that feeling.",
+            "I want a world where motivated musicians who take the initiative come out ahead. So that teachers and students can connect directly, registration, listing and referrals for teachers are free. Instruments are meant to be played, and I also want to help instruments that sit unused find their way back to the stage.",
+            "I believe musicians, of all people, should learn about AI and use it in ways that make people happy, and I am starting with myself. Let AI take care of what it can, so that people can spend their time playing, listening and making music together. That is the musical life I am aiming for.",
+            "So that Japanese performers and music services can catch the eye of people overseas too, STRAURA is published in six languages.",
+          ],
         },
         { heading: "Background", ledger: "history" },
         { heading: "Affiliations", ledger: "affiliations" },
