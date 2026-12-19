@@ -216,7 +216,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
       <FilterPanel
         id="score-filters"
         label={t.filterToggle}
-        activeLabel={facetActive > 0 ? t.filterActive(facetActive) : null}
+        // 横の「条件をクリア」と1行に収まるよう、選んでいる数は数字だけにする（2026-12-19。括弧と数字だけなので辞書には置かない）
+        activeLabel={facetActive > 0 ? (locale === "ja" ? `（${facetActive}）` : ` (${facetActive})`) : null}
         open={filtersOpen}
         onToggle={() => setFiltersOpen((v) => !v)}
         showResultsLabel={t.showResults(results.length)}
