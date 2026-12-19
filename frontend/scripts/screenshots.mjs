@@ -624,6 +624,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, `${vpName}-ja-lesson-book-confirm`, false);
     await page.goto(`${base}/ja/lessons/register/`, { waitUntil: "networkidle" });
     check(`${vpName}: registration asks for furigana`, (await page.locator("#reg-kana").count()) === 1);
+    check(`${vpName}: registration asks new or current student`, (await page.locator('input[name="reg-type"]').count()) === 2);
     await shot(page, `${vpName}-ja-lesson-register`);
     const res = await page.goto(`${base}/en/lessons/book/`, { waitUntil: "networkidle" });
     check(`${vpName}: /en/lessons/book/ loads`, res && res.status() === 200, String(res && res.status()));
@@ -885,16 +886,16 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.getByRole("button", { name: "この内容で申し込む" }).click();
   check(`${vpName}: submission shows not-connected`, await page.getByRole("heading", { name: "オンライン送信は準備中です" }).isVisible());
   await shot(page, `${vpName}-ja-apply-not-connected`);
+  // 2026-12-19: 申込フォームからレッスン（体験レッスン）の入り口をなくした。タブは運指・運弓付けと録音の2つ。レッスンは生徒登録 → 予約フォーム
   await page.goto(`${base}/ja/apply/?service=lesson`, { waitUntil: "networkidle" });
-  // 申込フォームのレッスンは体験レッスンだけ（2026-12-01）。プランの選択は無く、継続の方は予約フォームへ
-  check(`${vpName}: apply lesson is trial only`, (await page.locator('input[name="plan"]').count()) === 0 && (await page.locator('[role="tabpanel"]', { hasText: "体験レッスン" }).count()) === 1 && (await page.locator('[role="tabpanel"] a[href*="/lessons/book/"]').count()) === 1);
-  await page.locator('[role="tabpanel"] button[aria-pressed]').nth(1).click();
-  await page.locator('[role="tabpanel"] [role="group"] button:not([disabled])').first().click();
-  await page.locator('[role="tabpanel"] [role="group"] button:not([disabled])').nth(2).click();
+  const applyTabs = await page.locator('[role="tab"]').allInnerTexts();
+  check(`${vpName}: apply has no lesson tab`, applyTabs.length === 2 && !applyTabs.some((x) => x.includes("レッスン")), applyTabs.join(" / "));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${vpName}: apply page has no horizontal overflow`, overflow <= 0, String(overflow));
-  check(`${vpName}: lesson candidates listed with priority`, (await page.locator("text=第2希望").count()) === 1);
-  await shot(page, `${vpName}-ja-apply-lesson`);
+  await shot(page, `${vpName}-ja-apply-default`);
+  await page.goto(`${base}/ja/lessons/`, { waitUntil: "networkidle" });
+  check(`${vpName}: lessons page leads to student registration, no trial`, (await page.locator('main a[href*="/lessons/register/"]').count()) >= 1 && (await page.locator("main", { hasText: "体験レッスン" }).count()) === 0 && (await page.locator("main", { hasText: "初回のレッスンが1,000円" }).count()) === 1);
+  await shot(page, `${vpName}-ja-lessons-cta`);
   await page.goto(`${base}/en/apply/?service=recording`, { waitUntil: "networkidle" });
   await shot(page, `${vpName}-en-apply-recording`);
 

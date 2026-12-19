@@ -338,7 +338,7 @@ export type Dictionary = {
     contactCta: string;
   };
   contentCta: {
-    trial: string; // レッスンのページ: 体験レッスンの申込（申込フォーム）
+    register: string; // レッスンのページ: 生徒登録へ（2026-12-19 体験レッスンの入り口をなくした）
     contact: string;
     profile: string;
     teachers: string;
