@@ -28,21 +28,22 @@ export default function FilterPanel({ id, label, activeLabel, open, onToggle, sh
   return (
     <div className="mb-1">
       {/* 2026-12-19 運営者の指示: 絞り込みの畳みの近くに「条件をクリア」を置く（aside）。開閉ボタンと横に並べる */}
-      <div className="flex items-stretch gap-2">
+      {/* 横に並びきらない幅（長い言語・狭い画面）では、aside を次の行の右へ回す（文字を途中で割らない） */}
+      <div className="flex flex-wrap items-stretch gap-2">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={id}
-          className="tactile flex min-w-0 flex-1 items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
+          className="tactile flex min-w-0 grow items-center justify-between gap-2 rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
         >
-          <span className="min-w-0">
+          <span className="whitespace-nowrap">
             {label}
             {activeLabel && <span className="ml-1 font-normal text-muted">{activeLabel}</span>}
           </span>
           <Chevron open={open} />
         </button>
-        {aside}
+        {aside && <div className="ml-auto flex">{aside}</div>}
       </div>
       <div id={id} hidden={!open} className="px-1">
         {children}

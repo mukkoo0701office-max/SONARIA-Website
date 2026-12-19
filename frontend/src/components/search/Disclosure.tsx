@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 // - defaultOpen: 開いておく（選択中の条件があるときなど）。false → true に変わったら開く。
 //   true → false に変わっても閉じない（「すべて」を押した途端に欄が閉じて見失わないように）。開閉は利用者の操作を優先する
 // - aside: 見出しの行の右（矢印の左）に置くボタンなど（トップの楽譜検索の「条件をクリア」。2026-12-19 運営者の指示）。
-//   <summary> の中にボタンを入れると開閉とぶつかるので、外に置いて見出しの行に重ね、見出しの文字はその分だけ右を空ける
+//   <summary> の中に押せるボタンを入れると開閉とぶつかるので、外に置いて見出しの行に重ねる
 export default function Disclosure({ summary, note, aside, defaultOpen = false, className = "", children }: { summary: React.ReactNode; note?: React.ReactNode; aside?: React.ReactNode; defaultOpen?: boolean; className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
   // 最初の描画の値だけを属性にする（以後 React が open 属性を付け外ししないように）
@@ -18,17 +18,24 @@ export default function Disclosure({ summary, note, aside, defaultOpen = false, 
   }, [defaultOpen]);
   return (
     <div className={`relative ${className}`}>
+      {/* 本物の aside は details より前に置き（Tab の順番を見た目に近づける）、見出しの行に重ねる。
+          見出しの中には同じものを見えない形で置き、ちょうどその幅だけ空ける（文字と重ならず、余計に折り返さない） */}
+      {aside && <div className="absolute right-7 top-2 z-[1] flex">{aside}</div>}
       <details ref={ref} open={initialOpen || undefined} className="group border-t border-line">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-[13px] font-semibold [&::-webkit-details-marker]:hidden">
-          <span className={`min-w-0 ${aside ? "pr-[10.5rem]" : ""}`}>
+          <span className="min-w-0 flex-1">
             {summary}
-            {note && <span className="ml-2 font-normal text-muted">{note}</span>}
+            {note && <span className="ml-2 whitespace-nowrap font-normal text-muted">{note}</span>}
           </span>
+          {aside && (
+            <span aria-hidden="true" className="invisible flex flex-none" inert>
+              {aside}
+            </span>
+          )}
           <Chevron />
         </summary>
         <div className="pb-3">{children}</div>
       </details>
-      {aside && <div className="absolute right-7 top-[6px] flex">{aside}</div>}
     </div>
   );
 }

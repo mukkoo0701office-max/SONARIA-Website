@@ -226,7 +226,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
         }}
         aside={
           filtered ? (
-            <button type="button" onClick={clearAll} className="tactile flex-none whitespace-nowrap rounded-control border border-navy bg-card px-[13px] text-[13px] font-semibold text-navy hover:bg-subtle">
+            <button type="button" onClick={clearAll} className="tactile min-h-[44px] whitespace-nowrap rounded-control border border-navy bg-card px-3 text-[13px] font-semibold text-navy hover:bg-subtle">
               {t.reset}
             </button>
           ) : null
