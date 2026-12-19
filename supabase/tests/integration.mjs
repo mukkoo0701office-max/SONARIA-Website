@@ -1190,8 +1190,9 @@ if (SERVICE_ROLE_KEY) {
     const r = await testPost("lesson", { action: "test_summary" });
     assert.equal(r.status, 200);
     const s = (await r.json()).summary;
-    assert.equal(s.students.length, 2);
-    assert.equal(s.requests.length, 1);
+    // 2026-12-19: 「生徒登録と一緒の希望日」のテスト送信で、生徒と申請が 1 件ずつ増えた
+    assert.equal(s.students.length, 3);
+    assert.equal(s.requests.length, 2);
     assert.ok(s.submissions.every((x) => x.receipt));
     assert.equal(s.submissions.length, 1);
   });
@@ -1201,7 +1202,7 @@ if (SERVICE_ROLE_KEY) {
     assert.notEqual((await someone("rpc/admin_delete_test_data", { method: "POST", body: "{}" })).status, 200);
     const before = Number(psql("select count(*) from public.submissions where not is_test")) + Number(psql("select count(*) from public.students where not is_test"));
     const c = await (await rpc("admin_test_data_counts", {})).json();
-    assert.deepEqual(c, { submissions: 1, students: 2, requests: 1 });
+    assert.deepEqual(c, { submissions: 1, students: 3, requests: 2 });
     const d = await rpc("admin_delete_test_data", {});
     assert.equal(d.status, 200, await d.clone().text());
     assert.deepEqual(await (await rpc("admin_test_data_counts", {})).json(), { submissions: 0, students: 0, requests: 0 });
