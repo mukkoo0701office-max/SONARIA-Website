@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { useScrollRestore, Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
+import { useScrollRestore, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import { welcomeDefault, type WelcomeMail } from "./welcomeMail";
 
@@ -187,6 +187,23 @@ function WelcomeCard() {
           }}
         >
           {t.inviteSave}
+        </button>
+        {/* 前に保存した文例が標準の文面を隠すので、いつでも標準の文面に戻せるようにする（2026-12-20） */}
+        <button
+          type="button"
+          className={`${buttonSecondary} justify-self-start`}
+          onClick={async () => {
+            setMsg("");
+            try {
+              const saved = await repo?.lessons.setWelcome(welcomeDefault);
+              setV(saved && saved.body.trim() ? saved : welcomeDefault);
+              setMsg(t.inviteResetDone);
+            } catch {
+              setMsg(t.inviteSaveFailed);
+            }
+          }}
+        >
+          {t.inviteReset}
         </button>
         {msg && <p role="status" className="text-[13px]">{msg}</p>}
       </div>

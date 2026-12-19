@@ -479,8 +479,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   });
   // 生徒登録への返事の文例「登録のお礼」（2026-12-19。2026-12-20 運営者が採用した文を標準にした）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
   await section("welcome", async () => {
+  // 既存の生徒（デモの花子）には「初回1,000円」の文が入る登録のお礼を出さない
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
-  // 文例を保存していなくても、標準の文面で送れる（自宅の場所と署名を差し込む）
+  await page.locator("h1").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: welcome is not offered to an existing student`, (await page.locator("a", { hasText: "登録のお礼を送る" }).count()) === 0);
+  // 新規の生徒（デモの太郎）: 文例を保存していなくても、標準の文面で送れる（自宅の場所と署名を差し込む）
+  await page.goto(`${base}/admin/students/detail/?id=st-b`, { waitUntil: "networkidle" });
   const send = page.locator("a", { hasText: "登録のお礼を送る" });
   await send.first().waitFor({ timeout: 5000 }).catch(() => {});
   const href = (await send.first().getAttribute("href")) ?? "";
@@ -488,7 +492,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   const body = decodeURIComponent(href.split("&body=")[1] ?? "");
   check(
     `${vp}: welcome opens mail with the standard text, name, home place and signature`,
-    href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("レッスンは、デモ教室にて行います。") && body.includes("初回のレッスンは1,000円です。") && body.trimEnd().endsWith("STRAURA") && !body.includes("lessons/book"),
+    href.startsWith("mailto:demo-taro@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 太郎さま\r\n\r\nこの度は") && body.includes("レッスンは、デモ教室にて行います。") && body.includes("初回のレッスンは1,000円です。") && body.trimEnd().endsWith("STRAURA") && !body.includes("lessons/book"),
     `${subject} / ${body.slice(0, 20)}`,
   );
   await shot(page, `${vp}-welcome-student`, false);
@@ -497,6 +501,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("#welcome-body").waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
   check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
+  // 保存した文例は「標準の文面に戻す」で戻せる
+  await page.fill("#welcome-body", "（デモの古い文例）");
+  await page.locator("button", { hasText: "文例を保存" }).click();
+  await page.locator("button", { hasText: "標準の文面に戻す" }).click();
+  await page.locator("text=標準の文面に戻して保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: welcome card restores the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("初回のレッスンは1,000円です。"));
   await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
   await shot(page, `${vp}-welcome-settings`, false);
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });

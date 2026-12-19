@@ -85,7 +85,8 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
-                {invite.data && (
+                {/* 登録のお礼は「初回1,000円」の文が入るので、既存の生徒には出さない（2026-12-20） */}
+                {invite.data && d.student.studentType !== "existing" && (
                   <a
                     href={mailtoLink(d.student.email, fillWelcome(invite.data.mail.subject, d.student.fullName), fillWelcome(invite.data.mail.body, d.student.fullName, invite.data))}
                     className={`${buttonSecondary} min-h-[44px]`}
@@ -94,7 +95,7 @@ export default function StudentDetailView() {
                   </a>
                 )}
               </div>
-              {invite.data && !invite.data.home.trim() && (
+              {invite.data && d.student.studentType !== "existing" && !invite.data.home.trim() && (
                 <p className="text-[12px] text-muted">
                   <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
                     {t.inviteNone}
