@@ -477,29 +477,29 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
   });
-  // 生徒登録への返事の文例「登録のお礼と予約のご案内」（2026-12-19）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
+  // 生徒登録への返事の文例「登録のお礼」（2026-12-19。2026-12-20 運営者が採用した文を標準にした）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
   await section("welcome", async () => {
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
-  const none = page.locator("a", { hasText: "登録のお礼と予約の案内の文例が未登録です" });
-  await none.waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: welcome shows the not-saved note`, (await none.count()) === 1 && (await page.locator("a", { hasText: "登録のお礼と予約の案内を送る" }).count()) === 0);
-  await none.click();
-  await page.locator("#welcome-body").waitFor({ timeout: 5000 });
-  check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
-  await page.fill("#welcome-subject", "");
-  await page.fill("#welcome-body", "○○ ○○○さま\n\nこの度は、レッスンにご興味をお持ちいただき、ありがとうございます！\n\n【予約リンク】\nhttps://straura.jp/ja/lessons/book/\n\n（デモの文例）");
-  await page.locator("button", { hasText: "文例を保存" }).click();
-  await page.locator("text=保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
-  await page.locator("#welcome-body").scrollIntoViewIfNeeded();
-  await shot(page, `${vp}-welcome-settings`, false);
-  await page.locator('a[href*="/admin/students/detail/?id=st-a"]:visible').first().click();
-  const send = page.locator("a", { hasText: "登録のお礼と予約の案内を送る" });
-  await send.waitFor({ timeout: 5000 }).catch(() => {});
+  // 文例を保存していなくても、標準の文面で送れる（自宅の場所と署名を差し込む）
+  const send = page.locator("a", { hasText: "登録のお礼を送る" });
+  await send.first().waitFor({ timeout: 5000 }).catch(() => {});
   const href = (await send.first().getAttribute("href")) ?? "";
   const subject = decodeURIComponent((href.split("subject=")[1] ?? "").split("&")[0]);
   const body = decodeURIComponent(href.split("&body=")[1] ?? "");
-  check(`${vp}: welcome opens mail to the student with the name filled`, href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("https://straura.jp/ja/lessons/book/"), `${subject} / ${body.slice(0, 20)}`);
+  check(
+    `${vp}: welcome opens mail with the standard text, name, home place and signature`,
+    href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("レッスンは、デモ教室にて行います。") && body.includes("初回のレッスンは1,000円です。") && body.trimEnd().endsWith("STRAURA") && !body.includes("lessons/book"),
+    `${subject} / ${body.slice(0, 20)}`,
+  );
   await shot(page, `${vp}-welcome-student`, false);
+  // 生徒管理の下の文例の欄にも標準の文面が見える
+  await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
+  await page.locator("#welcome-body").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
+  check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
+  await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
+  await shot(page, `${vp}-welcome-settings`, false);
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
   // 新規／既存（2026-12-19）。デモの花子は既存の生徒
   check(`${vp}: student page shows new or current student`, (await page.locator('button[aria-pressed="true"]', { hasText: "既存の生徒" }).count()) === 1 && (await page.locator('button[aria-pressed="false"]', { hasText: "新規の生徒" }).count()) === 1);
   });
@@ -658,7 +658,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await shot(page, `${vp}-lesson-request-place`);
   await page.locator("button", { hasText: "確定する（メールを確認）" }).click();
   await page.locator("#mail-body").waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("#mail-body").inputValue().catch(() => "")) ?? "").includes("【レッスン場所】\nデモ会館 第1練習室"));
+  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("#mail-body").inputValue().catch(() => "")) ?? "").includes("【レッスン場所】デモ会館 第1練習室"));
   await shot(page, `${vp}-lesson-request-place-mail`, false);
   await page.locator('[role="dialog"] button, dialog[open] button', { hasText: "閉じる" }).first().click().catch(() => {});
 

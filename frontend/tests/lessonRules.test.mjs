@@ -61,9 +61,10 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.match(l.dateLabel, /2026年12月10日（木）/);
   const m = srv.buildLessonMail({ kind: "confirm", locale: "ja", name: "山田花子", ...l, signature: "STRAURA代表" });
   assert.equal(m.subject, "【STRAURA】レッスン日時確定のお知らせ");
-  assert.match(m.body, /^山田花子 様/);
-  assert.match(m.body, /【レッスン日時】\n2026年12月10日（木）\n13:00〜14:00/);
-  assert.match(m.body, /STRAURA代表$/);
+  assert.match(m.body, /^山田花子さま\n\nご希望の日程から、レッスンの日時が決まりましたのでお知らせします。/);
+  assert.match(m.body, /【レッスン日時】2026年12月10日（木） 13:00〜14:00\n【レッスン内容】ヴァイオリンレッスン（60分）\n\nご都合が悪くなった場合は/);
+  assert.match(m.body, /日付けが当日となってからのキャンセルは、1回分として扱わせていただきます。/);
+  assert.match(m.body, /当日はどうぞよろしくお願いいたします。\n\nSTRAURA代表$/);
   const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田花子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
   assert.equal(r.subject, "【STRAURA】レッスン日程の再調整について");
   assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
@@ -98,21 +99,32 @@ test("日時の変更のお知らせ: 変更前と変更後の日時を書く（
 
 test("取り消しのお知らせ: キャンセル料ありのときだけ「1 回分」と書く", () => {
   const l = srv.confirmLabels("2026-12-12T06:00:00.000Z", "2026-12-12T07:00:00.000Z", 60, "violin", "ja");
-  assert.match(srv.buildLessonMail({ kind: "cancel", locale: "ja", name: "山田花子", ...l, charged: true, signature: "S" }).body, /1 回分のレッスンとして/);
-  assert.doesNotMatch(srv.buildLessonMail({ kind: "cancel", locale: "ja", name: "山田花子", ...l, charged: false, signature: "S" }).body, /1 回分/);
+  assert.match(srv.buildLessonMail({ kind: "cancel", locale: "ja", name: "山田花子", ...l, charged: true, signature: "S" }).body, /日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。/);
+  assert.doesNotMatch(srv.buildLessonMail({ kind: "cancel", locale: "ja", name: "山田花子", ...l, charged: false, signature: "S" }).body, /1回分/);
 });
 
 test("確定のメール: レッスン場所を【レッスン内容】のあとに入れる。空なら書かない（2026-12-19）", () => {
   const base = { kind: "confirm", locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", signature: "STRAURA" };
   const withPlace = srv.buildLessonMail({ ...base, placeLabel: "デモ教室\n東京都デモ区1-2-3" });
-  assert.match(withPlace.body, /【レッスン内容】\nヴァイオリンレッスン（60分）\n\n【レッスン場所】\nデモ教室\n東京都デモ区1-2-3\n\n当日は/);
+  assert.match(withPlace.body, /【レッスン内容】ヴァイオリンレッスン（60分）\n【レッスン場所】デモ教室\n東京都デモ区1-2-3\n\nご都合が悪くなった場合は/);
   assert.doesNotMatch(srv.buildLessonMail({ ...base, placeLabel: "  " }).body, /レッスン場所/);
-  assert.match(srv.buildLessonMail({ ...base, locale: "en", placeLabel: "Hall A" }).body, /\[Place\]\nHall A/);
+  assert.match(srv.buildLessonMail({ ...base, locale: "en", placeLabel: "Hall A" }).body, /\[Place\] Hall A/);
 });
 
 test("メールの署名の下に管理人の住所（確定・変更・取り消しだけ。2026-12-19）", () => {
   const base = { locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", oldLabel: "x", signature: "STRAURA", footer: "デモ教室\n東京都デモ区1-2-3" };
-  for (const kind of ["confirm", "move", "cancel"]) assert.match(srv.buildLessonMail({ ...base, kind }).body, /――――――――――\nSTRAURA\nデモ教室\n東京都デモ区1-2-3$/);
+  for (const kind of ["confirm", "move", "cancel"]) assert.match(srv.buildLessonMail({ ...base, kind }).body, /\n\nSTRAURA\nデモ教室\n東京都デモ区1-2-3$/);
   for (const kind of ["reschedule", "message"]) assert.doesNotMatch(srv.buildLessonMail({ ...base, kind, message: "m", formUrl: "u" }).body, /デモ教室/);
   assert.match(srv.buildLessonMail({ ...base, kind: "confirm", footer: "" }).body, /STRAURA$/);
+});
+
+test("確定のメールの【料金】: 初回は「1,000円（初回）」、それ以外は 1 回の額、額が無ければ書かない（2026-12-20）", () => {
+  assert.equal(srv.lessonPriceLabel("ja", true, 1000), "1,000円（初回）");
+  assert.equal(srv.lessonPriceLabel("ja", false, 6000), "6,000円");
+  assert.equal(srv.lessonPriceLabel("ja", false, 0), "");
+  assert.equal(srv.lessonPriceLabel("ja", false, null), "");
+  assert.equal(srv.lessonPriceLabel("en", true, 1000), "¥1,000 (first lesson)");
+  const base = { kind: "confirm", locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", signature: "S" };
+  assert.match(srv.buildLessonMail({ ...base, placeLabel: "向山の自宅レッスン室\n〒000-0000 デモ", priceLabel: "1,000円（初回）" }).body, /【レッスン場所】向山の自宅レッスン室\n〒000-0000 デモ\n【料金】1,000円（初回）\n\n/);
+  assert.doesNotMatch(srv.buildLessonMail(base).body, /【料金】/);
 });

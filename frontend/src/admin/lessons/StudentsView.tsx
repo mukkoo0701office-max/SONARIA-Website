@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { useScrollRestore, Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
-import type { WelcomeMail } from "./welcomeMail";
+import { welcomeDefault, type WelcomeMail } from "./welcomeMail";
 
 type Tab = "active" | "archived" | "pending" | "rejected";
 
@@ -153,14 +153,14 @@ function HomePlaceCard() {
   );
 }
 
-// 生徒登録への返事の文例「登録のお礼と予約のご案内」（2026-12-19）。サーバーの設定に保存し、プログラムには置かない
+// 生徒登録への返事の文例「登録のお礼」（2026-12-19）。保存した文面はサーバーの設定に置く。未保存なら標準の文面を見せる（住所・署名は差し込み）
 function WelcomeCard() {
   const { locale, repo } = useAdmin();
   const t = lessonAdminCopy(locale).students;
   const [v, setV] = useState<WelcomeMail>({ subject: "", body: "" });
   const [msg, setMsg] = useState("");
   useEffect(() => {
-    repo?.lessons.getWelcome().then((x) => x && setV(x), () => {});
+    repo?.lessons.getWelcome().then((x) => setV(x && x.body.trim() ? x : welcomeDefault), () => setV(welcomeDefault));
   }, [repo]);
   return (
     <Card title={t.inviteTitle}>
