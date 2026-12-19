@@ -1,25 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
 import { curatorPath, heroSlides, pagePaths, type PageKey } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 
-// トップページのメインビジュアル（トップページ改修指示書 §3）。
-// ページ全体ではなく、この枠の中だけでスライドを切り替えるカルーセル。
-//
-// 自動切替の仕様:
-// - 6 秒ごとに次へ
-// - 矢印・インジケーター・スワイプで操作したら、12 秒間は自動切替を止める
-// - マウスを載せている間、キーボードのフォーカスがある間は止める
-// - 「動きを減らす」設定の端末では最初から止めておく（再生ボタンで開始できる）
-// - 5 秒を超えて自動で動くため、一時停止ボタンを必ず置く（WCAG 2.2.2）
-const AUTOPLAY_MS = 3500; // 運営者の決定（2026-11-28。PR #25 の仕様どおり 3.5 秒ごと）
-const HOLD_AFTER_MANUAL_MS = 12000;
-const SWIPE_THRESHOLD_PX = 50;
+// トップページのメインビジュアル。
+// 2026-12-19 運営者の指示で、3.5 秒ごとに切り替わるスライドをやめ、指でスワイプする形に作り直した。
+// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋連動するサムネイル列。
+// - スマホは正方形、パソコン幅（md 以上）は 16:9 の横長
+// - 自動では進まない（自分でスワイプ・矢印・サムネイルで動かす）。自動で動かないので一時停止ボタンは要らない
+// - 前後に複製の組を1つずつ並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
+// - 下のサムネイル列も同じ位置で動き、今の画像のサムネイルが常に真ん中に来る。押すとその画像へ移る
+
+const DRAG_START_PX = 8; // これより動いたら、横か縦かを決める
+const SWIPE_RATIO = 0.15; // 画像の幅の 15% 以上動かしたら次へ
+const FLICK_SPEED = 0.4; // 速く払ったら（px/ms）短くても次へ
 
 // スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
 const slideTarget = (key: PageKey) => (key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
@@ -28,146 +27,215 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.hero;
   const total = heroSlides.length;
+  // 複製の組・本物の組・複製の組の 3 組を並べる。本物の組は total〜2*total-1
+  const loop = [...heroSlides, ...heroSlides, ...heroSlides];
+  const last = loop.length - 1;
 
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
-  const [holdUntil, setHoldUntil] = useState(0);
+  const [pos, setPos] = useState(total);
+  const [animate, setAnimate] = useState(true);
+  const [dragX, setDragX] = useState(0);
+  const [thumbRatio, setThumbRatio] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const rootRef = useRef<HTMLElement>(null);
-  const pointerStart = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const thumbTrackRef = useRef<HTMLUListElement>(null);
+  const drag = useRef<{ id: number; x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null);
+  const suppressClick = useRef(false);
 
-  // 「動きを減らす」設定なら自動再生しない
+  const current = ((pos % total) + total) % total;
+
+  // 「動きを減らす」設定なら、動きのアニメーションを付けない
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (query.matches) setPlaying(false);
-    const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setPlaying(false);
-    };
+    setReduceMotion(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setReduceMotion(event.matches);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  const autoplayActive = playing && !hovered && !focusWithin;
+  // 見えないまま位置を移す（アニメーションを切って移し、次の描画で戻す）
+  const jumpTo = useCallback((next: number) => {
+    setAnimate(false);
+    setPos(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+  }, []);
 
-  useEffect(() => {
-    if (!autoplayActive) return;
-    const delay = Math.max(AUTOPLAY_MS, holdUntil - Date.now());
-    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % total), delay);
-    return () => window.clearTimeout(timer);
-  }, [autoplayActive, index, holdUntil, total]);
+  const goTo = useCallback(
+    (target: number) => {
+      if (reduceMotion) {
+        // アニメーションが無いので、本物の組の中の同じ画像へそのまま移す
+        setPos(total + (((target % total) + total) % total));
+        return;
+      }
+      if (target < 0 || target > last) {
+        // 連打で端を越えそうなときは、先に真ん中の組へ戻してから動かす
+        const shift = target < 0 ? total : -total;
+        setAnimate(false);
+        setPos(pos + shift);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            setAnimate(true);
+            setPos(target + shift);
+          }),
+        );
+        return;
+      }
+      setAnimate(true);
+      setPos(target);
+    },
+    [last, pos, reduceMotion, total],
+  );
 
-  function goTo(next: number) {
-    setIndex(((next % total) + total) % total);
-    setHoldUntil(Date.now() + HOLD_AFTER_MANUAL_MS);
+  // 動き終わって複製の組にいたら、真ん中の組の同じ画像へ見えないまま戻す
+  function handleTransitionEnd(event: React.TransitionEvent) {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    if (pos < total) jumpTo(pos + total);
+    else if (pos >= total * 2) jumpTo(pos - total);
+  }
+
+  // 1 枚ぶんの移動量（px）。スワイプの判定とサムネイルの連動に使う
+  function measureStep(track: HTMLElement | null) {
+    const items = track?.children;
+    if (!items || items.length < 2) return 0;
+    return (items[1] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft;
   }
 
   function handlePointerDown(event: React.PointerEvent) {
-    pointerStart.current = { x: event.clientX, y: event.clientY };
-    swiped.current = false;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), axis: null };
+    suppressClick.current = false;
   }
 
-  function handlePointerUp(event: React.PointerEvent) {
-    const start = pointerStart.current;
-    pointerStart.current = null;
-    if (!start) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    // 横方向に十分動いたときだけスワイプとみなす（縦スクロールの邪魔をしない）
-    if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
-      swiped.current = true;
-      goTo(index + (dx < 0 ? 1 : -1));
+  function handlePointerMove(event: React.PointerEvent) {
+    const d = drag.current;
+    if (!d || d.id !== event.pointerId) return;
+    const dx = event.clientX - d.x;
+    const dy = event.clientY - d.y;
+    if (!d.axis) {
+      if (Math.abs(dx) < DRAG_START_PX && Math.abs(dy) < DRAG_START_PX) return;
+      // 縦に動かしたときはページのスクロールに任せる
+      d.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (d.axis === "y") {
+        drag.current = null;
+        return;
+      }
+      event.currentTarget.setPointerCapture(event.pointerId);
+      const mainStep = measureStep(trackRef.current);
+      setThumbRatio(mainStep ? measureStep(thumbTrackRef.current) / mainStep : 0);
+      setAnimate(false);
+      suppressClick.current = true;
     }
+    setDragX(dx);
   }
 
-  // スワイプ直後のクリックでリンクに飛ばないようにする
+  function finishDrag(event: React.PointerEvent) {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.id !== event.pointerId || d.axis !== "x") return;
+    const dx = event.clientX - d.x;
+    const speed = Math.abs(dx) / Math.max(1, performance.now() - d.t);
+    const step = measureStep(trackRef.current) || 1;
+    const slideWidth = (trackRef.current?.children[0] as HTMLElement | undefined)?.offsetWidth ?? step;
+    let moved = 0;
+    if (Math.abs(dx) > slideWidth * SWIPE_RATIO || (speed > FLICK_SPEED && Math.abs(dx) > 20)) {
+      moved = Math.max(1, Math.min(2, Math.round(Math.abs(dx) / step)));
+      moved *= dx < 0 ? 1 : -1;
+    }
+    setDragX(0);
+    goTo(pos + moved);
+  }
+
+  // スワイプの直後のクリックでリンクに飛ばないようにする
   function handleClickCapture(event: React.MouseEvent) {
-    if (swiped.current) {
+    if (suppressClick.current) {
       event.preventDefault();
       event.stopPropagation();
-      swiped.current = false;
+      suppressClick.current = false;
     }
   }
 
   function handleKeyDown(event: React.KeyboardEvent) {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goTo(index - 1);
+      goTo(pos - 1);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      goTo(index + 1);
+      goTo(pos + 1);
     }
   }
 
-  const currentSlide = heroSlides[index];
+  const moving = animate && !reduceMotion;
+  // --w は画像の幅、--g は画像の間。% は列の幅（＝画面の幅）に対する割合
+  const trackStyle = {
+    transform: `translateX(calc(50% - var(--w) / 2 - ${pos} * (var(--w) + var(--g)) + ${dragX}px))`,
+  };
+  const thumbStyle = {
+    transform: `translateX(calc(50% - var(--tw) / 2 - ${pos} * (var(--tw) + var(--tg)) + ${dragX * thumbRatio}px))`,
+  };
 
   return (
-    <section
-      ref={rootRef}
-      aria-roledescription="carousel"
-      aria-label={t.label}
-      className="relative"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocusWithin(true)}
-      onBlur={(event) => {
-        if (!rootRef.current?.contains(event.relatedTarget as Node | null)) setFocusWithin(false);
-      }}
-      onKeyDown={handleKeyDown}
-    >
-      <div className="relative overflow-hidden rounded-card bg-navy">
+    <section aria-roledescription="carousel" aria-label={t.label} className="relative bg-navy py-5 md:py-8" onKeyDown={handleKeyDown}>
+      <div className="relative overflow-hidden">
         <div
-          className="flex touch-pan-y select-none transition-transform duration-500 ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
+          ref={trackRef}
+          className={`flex touch-pan-y select-none gap-[var(--g)] [--g:10px] [--w:min(68.5%,420px)] md:[--g:20px] md:[--w:min(49%,720px)] ${
+            moving ? "transition-transform duration-500 ease-out" : ""
+          }`}
+          style={trackStyle}
+          onTransitionEnd={handleTransitionEnd}
           onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            pointerStart.current = null;
-          }}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
           onClickCapture={handleClickCapture}
         >
-          {heroSlides.map((slide, i) => {
+          {loop.map((slide, k) => {
+            const i = k % total;
             const copy = t.slides[slide.key];
             const image = siteImages[slide.image];
-            const active = i === index;
+            const active = k === pos;
+            const real = k >= total && k < total * 2;
             return (
               <div
-                key={slide.key}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={t.slideOf(i + 1, total)}
-                inert={!active}
-                className="relative w-full shrink-0"
+                key={k}
+                role={real ? "group" : undefined}
+                aria-roledescription={real ? "slide" : undefined}
+                aria-label={real ? t.slideOf(i + 1, total) : undefined}
+                aria-hidden={active ? undefined : true}
+                className="relative w-[var(--w)] shrink-0"
               >
-                <Link href={localizedPath(locale, slideTarget(slide.key))} draggable={false} className="group relative block">
+                <Link
+                  href={localizedPath(locale, slideTarget(slide.key))}
+                  draggable={false}
+                  tabIndex={active ? undefined : -1}
+                  onClick={(event) => {
+                    // 端からのぞく画像を押したら、その画像を真ん中へ持ってくる
+                    if (!active) {
+                      event.preventDefault();
+                      goTo(k);
+                    }
+                  }}
+                  className="group relative block overflow-hidden rounded-lg bg-navy"
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
                     src={withBasePath(image.src)}
                     width={image.width}
                     height={image.height}
-                    alt={dict.images.alt[slide.image]}
+                    alt={real ? dict.images.alt[slide.image] : ""}
                     draggable={false}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    fetchPriority={i === 0 ? "high" : "auto"}
+                    loading={k >= total - 1 && k <= total + 1 ? "eager" : "lazy"}
+                    fetchPriority={k === total ? "high" : "auto"}
                     decoding="async"
                     style={image.focus ? { objectPosition: image.focus } : undefined}
-                    className="aspect-[5/6] w-full object-cover min-[400px]:aspect-[1/1] min-[480px]:aspect-[3/2] sm:aspect-[2/1] lg:aspect-[5/2]"
+                    className="aspect-square w-full object-cover md:aspect-video"
                   />
-                  {/* 2026-12-09 運営者の指示で縦幅を少し減らした（スマホ 4:5→1:1。320px 前後の狭い画面は文字が収まるよう 5:6。PC 21:9→5:2） */}
-                  {/* 文字を読みやすくするための暗いグラデーション */}
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent sm:bg-gradient-to-r sm:from-navy/85 sm:via-navy/45 sm:to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 px-6 pb-16 pt-6 text-white sm:inset-y-0 sm:flex sm:max-w-[68%] sm:flex-col sm:justify-center sm:px-12 sm:pb-12 lg:px-16">
-                    <p className="text-[11px] tracking-[0.25em] text-gold" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                    </p>
-                    <p className="mt-2 text-balance font-brand text-[26px] leading-tight sm:text-[34px] lg:text-[42px]">{copy.title}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-white/90 sm:text-base">{copy.catchCopy}</p>
-                    <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-card px-5 py-2.5 text-[13px] font-semibold text-navy transition-colors group-hover:bg-paper">
+                  {/* 文字を読みやすくするための暗いグラデーション（画像の下側だけ） */}
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy/90 via-navy/45 to-transparent" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6">
+                    <p className="text-balance font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
+                    <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-white/90 md:text-sm">{copy.catchCopy}</p>
+                    <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-card px-4 py-2 text-[12px] font-semibold text-navy transition-colors group-hover:bg-paper md:mt-4 md:px-5 md:text-[13px]">
                       {copy.cta}
                       <span aria-hidden="true">→</span>
                     </span>
@@ -178,83 +246,73 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
           })}
         </div>
 
-        {/* 左右の矢印 */}
+        {/* 左右の矢印（パソコン幅だけ。画面の端に半分かかる白い丸） */}
         <button
           type="button"
-          onClick={() => goTo(index - 1)}
+          onClick={() => goTo(pos - 1)}
           aria-label={t.prev}
-          className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-navy shadow-sm hover:bg-card sm:flex"
+          className="absolute left-0 top-1/2 hidden h-16 w-16 -translate-x-1/4 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper md:flex"
         >
-          <span aria-hidden="true">‹</span>
+          <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor" className="ml-3">
+            <path d="M1 9 15 1v16z" />
+          </svg>
         </button>
         <button
           type="button"
-          onClick={() => goTo(index + 1)}
+          onClick={() => goTo(pos + 1)}
           aria-label={t.next}
-          className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-navy shadow-sm hover:bg-card sm:flex"
+          className="absolute right-0 top-1/2 hidden h-16 w-16 -translate-y-1/2 translate-x-1/4 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper md:flex"
         >
-          <span aria-hidden="true">›</span>
-        </button>
-      </div>
-
-      {/* インジケーター・矢印（スマホ）・一時停止 */}
-      <div className="mt-3 flex items-center justify-center gap-1">
-        <button
-          type="button"
-          onClick={() => goTo(index - 1)}
-          aria-label={t.prev}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-subtle sm:hidden"
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        <ul className="flex items-center">
-          {heroSlides.map((slide, i) => (
-            <li key={slide.key}>
-              <button
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={t.goTo(i + 1, t.slides[slide.key].title)}
-                aria-current={i === index ? "true" : undefined}
-                className="flex h-8 w-6 items-center justify-center"
-              >
-                <span
-                  aria-hidden="true"
-                  className={i === index ? "block h-2 w-5 rounded-full bg-navy" : "block h-2 w-2 rounded-full bg-muted/50"}
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          onClick={() => goTo(index + 1)}
-          aria-label={t.next}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-subtle sm:hidden"
-        >
-          <span aria-hidden="true">›</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setPlaying((prev) => !prev)}
-          aria-label={playing ? t.pause : t.play}
-          className="ml-2 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-navy hover:bg-subtle"
-        >
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-            {playing ? (
-              <>
-                <rect x="2" y="1" width="3.5" height="12" rx="1" />
-                <rect x="8.5" y="1" width="3.5" height="12" rx="1" />
-              </>
-            ) : (
-              <path d="M3 1.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 3 1.5z" />
-            )}
+          <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor" className="mr-3">
+            <path d="M15 9 1 1v16z" />
           </svg>
         </button>
       </div>
 
-      {/* 手動で切り替えたときだけ読み上げる（自動切替中は読み上げない） */}
-      <p className="sr-only" aria-live={autoplayActive ? "off" : "polite"} aria-atomic="true">
-        {t.slideOf(index + 1, total)}: {t.slides[currentSlide.key].title}
+      {/* 下のサムネイル列。メインと同じ位置で動き、今の画像が常に真ん中に来る */}
+      <div className="mt-1.5 overflow-hidden py-1 md:mt-6">
+        <ul
+          ref={thumbTrackRef}
+          className={`flex gap-[var(--tg)] [--tg:10px] [--tw:75px] md:[--tg:20px] md:[--tw:176px] ${moving ? "transition-transform duration-500 ease-out" : ""}`}
+          style={thumbStyle}
+        >
+          {loop.map((slide, k) => {
+            const i = k % total;
+            const image = siteImages[slide.image];
+            const real = k >= total && k < total * 2;
+            const active = k === pos;
+            return (
+              <li key={k} className="w-[var(--tw)] shrink-0" aria-hidden={real ? undefined : true}>
+                <button
+                  type="button"
+                  tabIndex={real ? undefined : -1}
+                  onClick={() => goTo(real ? total + i + (pos - total - current) : k)}
+                  aria-label={t.goTo(i + 1, t.slides[slide.key].title)}
+                  aria-current={real && i === current ? "true" : undefined}
+                  className={`block w-full overflow-hidden rounded-lg transition-opacity ${active ? "ring-2 ring-white" : "opacity-80 hover:opacity-100"}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                  <img
+                    src={withBasePath(image.src)}
+                    width={image.width}
+                    height={image.height}
+                    alt=""
+                    draggable={false}
+                    loading="lazy"
+                    decoding="async"
+                    style={image.focus ? { objectPosition: image.focus } : undefined}
+                    className="aspect-square w-full object-cover md:aspect-video"
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* 切り替えたら、今の画像を読み上げる */}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {t.slideOf(current + 1, total)}: {t.slides[heroSlides[current].key].title}
       </p>
     </section>
   );
