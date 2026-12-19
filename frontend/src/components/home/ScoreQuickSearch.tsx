@@ -188,7 +188,19 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
         </fieldset>
 
         {/* 3. 種類・演奏人数（2026-12-09 運営者の指示: 畳む。選択中は開いておき、選んだものを見出しに出す。components/search/Disclosure） */}
-        <Disclosure summary={genrePlayersLabel} note={chipNote || undefined} defaultOpen={chipNote !== ""}>
+        {/* 「条件をクリア」は畳みの見出しの右に置く（2026-12-19 運営者の指示。楽譜検索ページの絞り込みと同じ） */}
+        <Disclosure
+          summary={genrePlayersLabel}
+          note={chipNote || undefined}
+          defaultOpen={chipNote !== ""}
+          aside={
+            dirty ? (
+              <button type="button" onClick={() => setFilters(initialFilters)} className="tactile whitespace-nowrap rounded-control border border-navy bg-card px-3 py-[6px] text-[13px] font-semibold text-navy hover:bg-subtle">
+                {t.clear}
+              </button>
+            ) : null
+          }
+        >
           <div className="grid gap-4 lg:grid-cols-2">
             <ChipRow
               legend={s.genre}
@@ -207,15 +219,10 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           </div>
         </Disclosure>
 
-        {/* 件数と 2 つの導線（条件から探す／すべて見る） */}
+        {/* 件数と「この条件で探す」。「すべての楽譜を見る」は使わないので外した（2026-12-19 運営者の指示） */}
         <div className="grid gap-3 border-t border-line pt-4 sm:flex sm:flex-wrap sm:items-center">
           <p aria-live="polite" className="text-[14px] sm:mr-auto">
             {count === 0 ? <span className="font-bold">{t.noMatch}</span> : <span className="font-bold tabular-nums">{t.resultCount(count, total)}</span>}
-            {dirty && (
-              <button type="button" onClick={() => setFilters(initialFilters)} className="ml-3 text-[13px] text-navy underline">
-                {t.clear}
-              </button>
-            )}
           </p>
           <button
             type="submit"
@@ -224,9 +231,6 @@ export default function ScoreQuickSearch({ locale, works, composers, formations,
           >
             {t.submitWithCount(count)}
           </button>
-          <Link href={scoresPath} className="tactile rounded-button border border-navy bg-card px-6 py-[13px] text-center text-[15px] font-semibold text-navy hover:bg-subtle">
-            {t.viewAll(total)}
-          </Link>
         </div>
       </form>
 
