@@ -302,7 +302,8 @@ grant execute on function public.admin_lesson_set_student_place(uuid, text, text
 
 -- ── 6) 生徒登録と一緒に希望日を受け付ける（2026-12-19 運営者の指示）──────
 -- 登録したらそのまま予約へ。照合（氏名＋中 4 桁）は要らない（登録した本人の送信のため）。生徒は承認待ちのまま、
--- 管理人は予約申請の画面で承認と確定を 1 度にする。公開の Edge Function（lesson）からだけ呼ぶ
+-- 管理人は予約申請の画面で承認と確定を 1 度にする。公開の Edge Function（lesson）からだけ呼ぶ。
+-- 送り直し（同じ登録の送信 ID）では申請を増やさない。【希望】の予定は承認のときに作る
 create or replace function private.lesson_request_for_student(p_student uuid, p_key uuid, p_candidates jsonb, p_locale text, p_max_days integer)
 returns text
 language plpgsql
@@ -352,10 +353,7 @@ begin
     end if;
     insert into public.lesson_candidates (request_id, day, from_time, to_time) values (v_req.id, v_day, v_from, v_to);
     v_n := v_n + 1;
-    insert into public.calendar_events (request_id, kind, uid, summary, starts_at, ends_at)
-    values (v_req.id, 'tentative', 'sonaria-' || v_req.request_no || '-' || to_char(v_day, 'YYYYMMDD') || '@sonaria',
-            '【希望】' || v_student.full_name || '｜レッスン',
-            (v_day + v_from) at time zone 'Asia/Tokyo', (v_day + v_to) at time zone 'Asia/Tokyo');
+    -- 【希望】の予定は、承認したときに作る（承認前の人の名前をカレンダーに入れない。7) のトリガー）
   end loop;
   insert into public.lesson_activities (student_id, request_id, kind, note, data)
   values (v_student.id, v_req.id, 'requested', '生徒登録と一緒に予約申請', jsonb_build_object('candidates', v_n));
@@ -363,3 +361,35 @@ begin
 end;
 $$;
 revoke all on function private.lesson_request_for_student(uuid, uuid, jsonb, text, integer) from public, anon, authenticated;
+
+-- ── 7) 承認・却下のとき（2026-12-19）────────────────────────────
+-- 承認したら、承認前に届いた希望日（6) の申請）を【希望】の予定にする（照合できた申請だけを予定にする今までの決まりと同じ）。
+-- 却下したら、その生徒の回答待ちの申請を閉じる（やることに残さない）
+create or replace function private.lesson_student_status_changed()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.status = 'pending' and new.status = 'active' then
+    insert into public.calendar_events (request_id, kind, uid, summary, starts_at, ends_at)
+    select r.id, 'tentative', 'sonaria-' || r.request_no || '-' || to_char(c.day, 'YYYYMMDD') || '@sonaria',
+           case when r.is_test then '【テスト】' else '' end || '【希望】' || new.full_name || '｜レッスン',
+           (c.day + c.from_time) at time zone 'Asia/Tokyo', (c.day + c.to_time) at time zone 'Asia/Tokyo'
+      from public.lesson_requests r
+      join public.lesson_candidates c on c.request_id = r.id
+     where r.student_id = new.id and r.status = 'pending' and r.deleted_at is null
+    on conflict (uid) do nothing;
+  elsif old.status = 'pending' and new.status = 'rejected' then
+    update public.lesson_requests r set status = 'closed', updated_at = now()
+     where r.student_id = new.id and r.status = 'pending';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.lesson_student_status_changed() from public, anon, authenticated;
+create trigger students_lesson_status_changed
+  after update of status on public.students
+  for each row when (old.status is distinct from new.status)
+  execute function private.lesson_student_status_changed();

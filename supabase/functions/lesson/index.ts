@@ -95,23 +95,28 @@ Deno.serve(async (req) => {
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };
       if (r.r === "rate_limited") return json(429, { error: "rate_limited" }, origin);
+      let testStudent: string | null = null;
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         if (kana) await sql`update public.students set name_kana = ${kana} where idempotency_key = ${key}::uuid`;
         if (studentType) await sql`update public.students set student_type = ${studentType} where idempotency_key = ${key}::uuid`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
-        if (s && withDates) {
-          const dates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
-          await sql`select private.lesson_request_for_student(${s.id}::uuid, ${key}::uuid, ${JSON.stringify(dates)}::text::jsonb, ${locale}, ${LESSON_RULES.maxDaysAhead}::int)`;
-          if (testing) await sql`select private.mark_test(md5(${key} || ':request')::uuid)`;
-          // 【希望】の予定を Apple カレンダーへ（未設定なら何もしない）
-          await syncCalendar(sql as never).catch(() => undefined);
-        }
         // 管理人への通知（送り出し口から。文言は next_action_rules）
         await dispatchAdminNotifications(sql as never);
-        // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
-        if (testing && s) return json(200, { status: "accepted", test: { studentId: s.id, adminUrl: `${siteUrl}/admin/students/detail/?id=${s.id}` } }, origin);
+        testStudent = testing && s ? s.id : null;
       }
+      // 登録と一緒に送った希望日の申請を作る（送り直し＝duplicate でも、申請がまだ無ければ作る。関数が送信 ID で重複を防ぐ）
+      if (withDates && (r.r === "accepted" || r.r === "duplicate")) {
+        const st = (await sql`select id from public.students where idempotency_key = ${key}::uuid and deleted_at is null`)[0] as { id: string } | undefined;
+        if (st) {
+          const dates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
+          const made = ((await sql`select private.lesson_request_for_student(${st.id}::uuid, ${key}::uuid, ${JSON.stringify(dates)}::text::jsonb, ${locale}, ${LESSON_RULES.maxDaysAhead}::int) as r`)[0] as { r: string }).r;
+          if (made === "accepted" && testing) await sql`select private.mark_test(md5(${key.toLowerCase()} || ':request')::uuid)`;
+          if (made === "accepted") await dispatchAdminNotifications(sql as never);
+        }
+      }
+      // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
+      if (testStudent) return json(200, { status: "accepted", test: { studentId: testStudent, adminUrl: `${siteUrl}/admin/students/detail/?id=${testStudent}` } }, origin);
       return json(200, { status: "accepted" }, origin);
     }
 

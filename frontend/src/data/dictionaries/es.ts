@@ -474,10 +474,10 @@ export const es: Dictionary = {
           paragraphs: ["Disponemos de tamaños 1/8, 1/4, 1/2 y 3/4 (con estuche, arco y almohadilla). Indícalo al solicitarlo."],
         },
         { heading: "Precio de las clases", paragraphs: ["6.000 yenes por clase (60 minutos, impuestos incluidos)."] },
-        { heading: "Alumnos nuevos", paragraphs: ["Para los alumnos nuevos en STRAURA, la primera clase cuesta 1.000 yenes (impuestos incluidos). Desde la segunda clase se aplica el precio que te indicamos al aprobar tu registro (normalmente, el precio de arriba). Regístrate como alumno y envía tus fechas preferidas con el formulario de reservas."] },
+        { heading: "Alumnos nuevos", paragraphs: ["Para los alumnos nuevos en STRAURA, la primera clase cuesta 1.000 yenes (impuestos incluidos). Desde la segunda clase se aplica el precio que te indicamos al aprobar tu registro (normalmente, el precio de arriba). Para la primera clase, envía tus fechas preferidas junto con tu registro de alumno. Desde la segunda clase, usa el formulario de reservas."] },
         { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA)."] },
       ],
-      footnote: "Para tomar clases, regístrate como alumno y reserva en el formulario de reservas. Los alumnos actuales también se registran para reservar. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
+      footnote: "Para la primera clase, envía tus fechas preferidas junto con tu registro de alumno. Desde la segunda clase, usa el formulario de reservas. Los alumnos actuales también se registran primero. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
     },
     recording: {
       title: "Grabación",
@@ -1088,7 +1088,7 @@ export const es: Dictionary = {
   },
   orderForm: {
     pageTitle: "Solicitar un servicio",
-    pageLead: "Solicita anotación de digitaciones/arcos o grabación. El precio se calcula a medida que rellenas el formulario. Para las clases, regístrate como alumno y reserva en el formulario de reservas.",
+    pageLead: "Solicita anotación de digitaciones/arcos o grabación. El precio se calcula a medida que rellenas el formulario. Para las clases, solicítalas con tus fechas preferidas en la página de registro de alumnos.",
     tabsLabel: "Elige un servicio",
     tabs: { lesson: "Clase de prueba", bowing: "Digitaciones y arcos", recording: "Grabación" },
     estimateNote: "Los precios mostrados son estimaciones. Tras el envío, el operador confirma los detalles y el calendario (tu solicitud aún no es un pedido ni una reserva en firme).",

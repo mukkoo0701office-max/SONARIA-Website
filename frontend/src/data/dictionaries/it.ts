@@ -474,10 +474,10 @@ export const it: Dictionary = {
           paragraphs: ["Sono disponibili le misure 1/8, 1/4, 1/2 e 3/4 (con astuccio, archetto e spalliera). Segnalalo al momento dell’iscrizione."],
         },
         { heading: "Costo delle lezioni", paragraphs: ["6.000 yen a lezione (60 minuti, tasse incluse)."] },
-        { heading: "Nuovi allievi", paragraphs: ["Per i nuovi allievi di STRAURA, la prima lezione costa 1.000 yen (tasse incluse). Dalla seconda lezione si applica il costo che ti comunichiamo all’approvazione della registrazione (di norma, il costo indicato sopra). Registrati come allievo e invia le date preferite con il modulo di prenotazione."] },
+        { heading: "Nuovi allievi", paragraphs: ["Per i nuovi allievi di STRAURA, la prima lezione costa 1.000 yen (tasse incluse). Dalla seconda lezione si applica il costo che ti comunichiamo all’approvazione della registrazione (di norma, il costo indicato sopra). Per la prima lezione, invia le date preferite insieme alla registrazione come allievo. Dalla seconda lezione usa il modulo di prenotazione."] },
         { heading: "Insegnante", paragraphs: ["Le lezioni sono tenute direttamente da un diplomato della Tokyo University of the Arts (il curatore di STRAURA)."] },
       ],
-      footnote: "Per seguire le lezioni, registrati come allievo e prenota dal modulo di prenotazione. Anche gli allievi attuali si registrano per prenotare. Per trovare insegnanti che studiano o si sono diplomati in un’università di musica, prova anche «Trova insegnanti» (gratis).",
+      footnote: "Per la prima lezione, invia le date preferite insieme alla registrazione come allievo. Dalla seconda lezione usa il modulo di prenotazione. Anche gli allievi attuali si registrano prima. Per trovare insegnanti che studiano o si sono diplomati in un’università di musica, prova anche «Trova insegnanti» (gratis).",
     },
     recording: {
       title: "Registrazione",
@@ -1088,7 +1088,7 @@ export const it: Dictionary = {
   },
   orderForm: {
     pageTitle: "Richiedi un servizio",
-    pageLead: "Richiedi l’annotazione di diteggiature/arcate o una registrazione. Il prezzo viene calcolato mentre compili il modulo. Per le lezioni, registrati come allievo e prenota dal modulo di prenotazione.",
+    pageLead: "Richiedi l’annotazione di diteggiature/arcate o una registrazione. Il prezzo viene calcolato mentre compili il modulo. Per le lezioni, fai richiesta con le date preferite nella pagina di registrazione degli allievi.",
     tabsLabel: "Scegli un servizio",
     tabs: { lesson: "Lezione di prova", bowing: "Diteggiature e arcate", recording: "Registrazione" },
     estimateNote: "I prezzi mostrati sono stime. Dopo l’invio, il gestore conferma dettagli e calendario (la tua richiesta non è ancora un ordine o una prenotazione definitiva).",

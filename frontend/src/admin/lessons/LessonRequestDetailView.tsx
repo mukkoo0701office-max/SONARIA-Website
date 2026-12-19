@@ -172,7 +172,7 @@ export default function LessonRequestDetailView() {
                   <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>{d.student.studentNo ? `（${d.student.studentNo}）` : `（${c.studentStatus[d.student.status]}）`}</dd>
                   <dt className="text-muted">{c.student.email}</dt><dd className="break-all">{d.student.email}</dd>
                   <dt className="text-muted">{t.plan}</dt>
-                  <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{t.noContract}</span>}</dd>
+                  <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{d.student.status === "pending" ? t.noContractPending : t.noContract}</span>}</dd>
                   <dt className="text-muted">{t.price}</dt>
                   <dd>{d.contract ? (d.contract.plan === "monthly" ? `${c.contract.monthlyFee}: ${yen(d.contract.monthlyFee)}` : `${c.contract.unitPrice}: ${yen(d.contract.unitPrice)}${d.contract.discount ? ` −${yen(d.contract.discount)}` : ""}`) : "—"}</dd>
                 </dl>
@@ -249,7 +249,7 @@ export default function LessonRequestDetailView() {
                       {start && <p className="pb-2 text-[16px] font-semibold tabular-nums">{t.end(plusMin(start, minutes))}</p>}
                     </div>
                   ) : (
-                    <p className="text-[13px] font-bold">{minutes ? t.noStart : t.noContract}</p>
+                    <p className="text-[13px] font-bold">{minutes ? t.noStart : d.student?.status === "pending" ? t.noContractPending : t.noContract}</p>
                   )}
                   {overlaps.map((b) => <p key={b.id} role="alert" className="text-[13px] font-bold">{t.overlap(`${b.studentName} ${tokyoHm(b.startsAt)}〜${tokyoHm(b.endsAt)}`)}</p>)}
                   {minutes && starts.length > 0 && d.request.status === "pending" && (
