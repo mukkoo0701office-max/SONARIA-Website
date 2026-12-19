@@ -1161,6 +1161,17 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q.test.requestId}' and summary like '%【テスト】%【テスト】%'`), "0");
   });
 
+  await check("テスト送信: 生徒登録と一緒の希望日 → 承認で【希望】の予定。【テスト】は 1 回だけ", async () => {
+    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 二郎", email: "t4@example.com", phone: "090-0000-8765", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(8), from: "10:00", to: "20:00" }, { day: jstDay(9), from: "12:00", to: "18:00" }] })).json();
+    assert.ok(reg.test?.studentId, JSON.stringify(reg));
+    const rid = psql(`select id from public.lesson_requests where student_id = '${reg.test.studentId}'`);
+    assert.equal(psql(`select is_test from public.lesson_requests where id = '${rid}'`), "t");
+    const args = { p_student: reg.test.studentId, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${rid}' and summary like '%【テスト】%'`), "2");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${rid}' and summary like '%【テスト】%【テスト】%'`), "0");
+  });
+
   await check("ツアー: 管理人のログインで送るとテスト。管理人でない人は断る", async () => {
     const asTour = async (email, pass) =>
       fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}`, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.252", "x-sonaria-test": "admin" }, body: JSON.stringify({ action: "register", locale: "ja", name: "ツアー 花子", email: "tour@example.com", phone: "090-0000-7777", instrument: "cello", consent: true }) });

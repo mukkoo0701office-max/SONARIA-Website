@@ -375,7 +375,8 @@ begin
   if old.status = 'pending' and new.status = 'active' then
     insert into public.calendar_events (request_id, kind, uid, summary, starts_at, ends_at)
     select r.id, 'tentative', 'sonaria-' || r.request_no || '-' || to_char(c.day, 'YYYYMMDD') || '@sonaria',
-           case when r.is_test then '【テスト】' else '' end || '【希望】' || new.full_name || '｜レッスン',
+           -- テストの印（【テスト】）は既存のトリガー calendar_test_prefix が 1 回だけ付ける
+           '【希望】' || new.full_name || '｜レッスン',
            (c.day + c.from_time) at time zone 'Asia/Tokyo', (c.day + c.to_time) at time zone 'Asia/Tokyo'
       from public.lesson_requests r
       join public.lesson_candidates c on c.request_id = r.id
