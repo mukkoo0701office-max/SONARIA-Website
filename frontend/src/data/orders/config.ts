@@ -7,6 +7,8 @@
 
 export type ServiceId = "lesson" | "bowing" | "recording";
 export const services: readonly ServiceId[] = ["lesson", "bowing", "recording"];
+/** 申込フォーム（/apply/）のタブ。2026-12-19 運営者の指示でレッスン（体験レッスン）の入り口をなくした。レッスンは生徒登録 → 予約フォーム */
+export const orderTabServices: readonly ServiceId[] = ["bowing", "recording"];
 
 /** 申込フォームのパス（言語を除く） */
 export const orderPath = "/apply/";
@@ -43,8 +45,9 @@ export const recordingTracksMax = 50; // [要決定] 楽器ごとのトラック
 // 料金: Issue #13 の参考値（運営者が「指示書の数字」を採用と決定済み）。所要時間が不明なものは null
 export type LessonPlanId = "trial" | "single" | "intensive" | "visiting";
 export const lessonPlans: { id: LessonPlanId; price: number; minutes: number | null; firstTimeOnly: boolean }[] = [
-  // 2026-12-01 運営者決定: 申込フォーム（/apply/）のレッスンは体験レッスンだけ。ほかのプランは生徒の予約（/lessons/book/）と料金の表示用に残す
-  { id: "trial", price: 1000, minutes: null, firstTimeOnly: true }, // [要決定] 体験レッスンの所要時間
+  // 2026-12-19 運営者決定: 体験レッスンの入り口（/apply/ のレッスン）はなくした。trial は「新規の生徒の初回のレッスン」の料金として残す
+  // （サーバーの private.lesson_first_price() と同じ額。変えるときは両方を直す）。ほかのプランは料金の表示用に残す
+  { id: "trial", price: 1000, minutes: null, firstTimeOnly: true },
   { id: "single", price: 6000, minutes: 60, firstTimeOnly: false },
   { id: "intensive", price: 11000, minutes: 150, firstTimeOnly: false },
   { id: "visiting", price: 10000, minutes: 120, firstTimeOnly: false },

@@ -23,6 +23,8 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [instrument, setInstrument] = useState<LessonInstrument>("violin");
+  // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。選ぶまでは空
+  const [studentType, setStudentType] = useState<"new" | "existing" | "">("");
   const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // 迷惑送信の対策（画面には出さない）
@@ -37,6 +39,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
     kana: kanaRequired && !kana.trim() ? c.errors.required : "",
     email: !EMAIL.test(email.trim()) ? c.errors.email : "",
     phone: !phoneDigits(phone) ? c.errors.phone : "",
+    studentType: !studentType ? c.errors.studentType : "",
     consent: !consent ? c.errors.consent : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
@@ -44,7 +47,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
 
   async function submit() {
     setSending(true);
-    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), kana: kana.trim(), email: email.trim(), phone: phone.trim(), instrument, note: note.trim(), consent, website });
+    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), kana: kana.trim(), email: email.trim(), phone: phone.trim(), studentType, instrument, note: note.trim(), consent, website });
     setSending(false);
     setResult(r);
     if (r === "sent") setStep("done");
@@ -72,6 +75,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       [t.kana, kana.trim() || "—"],
       [t.email, email.trim()],
       [t.phone, phone.trim()],
+      [t.studentType, studentType ? t.studentTypes[studentType] : "—"],
       [t.instrument, t.instruments[instrument]],
       [t.note, note.trim() || "—"],
     ];
@@ -136,6 +140,17 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       <Field id="reg-phone" label={t.phone} help={t.phoneHelp} error={err("phone")}>
         <input id="reg-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={!!err("phone")} className={field} />
       </Field>
+      <fieldset className="grid gap-[7px]" aria-describedby="reg-type-help">
+        <legend className="text-[14px] font-semibold">{t.studentType}</legend>
+        {(["new", "existing"] as const).map((k) => (
+          <label key={k} className="flex min-h-[44px] items-center gap-2 text-[15px]">
+            <input type="radio" name="reg-type" value={k} checked={studentType === k} onChange={() => setStudentType(k)} aria-invalid={!!err("studentType")} className="h-5 w-5 accent-navy" />
+            {t.studentTypes[k]}
+          </label>
+        ))}
+        <p id="reg-type-help" className="text-[13px] text-muted">{t.studentTypeHelp}</p>
+        {err("studentType") && <p className="text-[13px] font-bold">{err("studentType")}</p>}
+      </fieldset>
       <Field id="reg-instrument" label={t.instrument}>
         <select id="reg-instrument" value={instrument} onChange={(e) => setInstrument(e.target.value as LessonInstrument)} className={field}>
           {INSTRUMENTS.map((i) => (

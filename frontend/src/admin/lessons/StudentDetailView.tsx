@@ -15,7 +15,7 @@ import LessonActionSheet from "./LessonActionSheet";
 import ReceiptPanel from "./ReceiptPanel";
 import { lessonAdminCopy } from "./copy";
 import { mailtoLink } from "../replies/engine";
-import { fillTrialInvite, hasTrialInvite, trialInviteDefaultSubject } from "./trialInvite";
+import { fillWelcome, hasWelcome, welcomeDefaultSubject } from "./welcomeMail";
 import type { Booking, Contract } from "./types";
 
 export default function StudentDetailView() {
@@ -24,8 +24,8 @@ export default function StudentDetailView() {
   const c = lessonAdminCopy(locale);
   const t = c.student;
   const data = useAdminData((r) => r.lessons.getStudent(id), [id]);
-  // 生徒登録への返事の文例「体験レッスンのご案内」（2026-12-19）。管理画面「生徒管理」で登録したもの
-  const invite = useAdminData((r) => r.lessons.getTrialInvite(), []);
+  // 生徒登録への返事の文例「登録のお礼と予約のご案内」（2026-12-19）。管理画面「生徒管理」で登録したもの
+  const invite = useAdminData((r) => r.lessons.getWelcome(), []);
   const [msg, setMsg] = useState("");
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -51,7 +51,8 @@ export default function StudentDetailView() {
   const counts = (() => {
     if (!d || !current) return null;
     const month = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date()).slice(0, 7);
-    const counted = d.bookings.filter((b) => b.status !== "cancelled" || b.cancelCharged);
+    // 新規の生徒の初回（1,000 円）は契約の回数に数えない（2026-12-19）
+    const counted = d.bookings.filter((b) => !b.firstLesson && (b.status !== "cancelled" || b.cancelCharged));
     const inMonth = counted.filter((b) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(b.startsAt)).startsWith(month)).length;
     const sinceStart = counted.filter((b) => b.startsAt.slice(0, 10) >= current.startDate).length;
     return [current.plan === "monthly" || current.monthlyCount ? t.thisMonth(inMonth, current.monthlyCount) : null, current.plan === "ticket" && current.ticketCount != null ? t.ticketsLeft(Math.max(current.ticketCount - sinceStart, 0)) : null].filter(Boolean).join(" ／ ");
@@ -77,16 +78,16 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
-                {hasTrialInvite(invite.data) && (
+                {hasWelcome(invite.data) && (
                   <a
-                    href={mailtoLink(d.student.email, fillTrialInvite(invite.data.subject.trim() || trialInviteDefaultSubject.ja, d.student.fullName), fillTrialInvite(invite.data.body, d.student.fullName))}
+                    href={mailtoLink(d.student.email, fillWelcome(invite.data.subject.trim() || welcomeDefaultSubject.ja, d.student.fullName), fillWelcome(invite.data.body, d.student.fullName))}
                     className={`${buttonSecondary} min-h-[44px]`}
                   >
                     ✉ {t.invite}
                   </a>
                 )}
               </div>
-              {invite.status === "ready" && !hasTrialInvite(invite.data) && (
+              {invite.status === "ready" && !hasWelcome(invite.data) && (
                 <p className="text-[12px] text-muted">
                   <Link href={adminRoutes.students} className="underline">
                     {t.inviteNone}
@@ -118,6 +119,29 @@ export default function StudentDetailView() {
                 </button>
                 <p className="w-full text-[12px] text-muted">{t.kanaHelp}</p>
               </form>
+            </section>
+
+            {/* 新規／既存（2026-12-19）。生徒が登録で選んだもの。管理人が直せる */}
+            <section aria-label={t.typeTitle} className="grid gap-2 rounded-card border border-line bg-card px-4 py-3">
+              <p className="text-[13px] font-semibold">{t.typeTitle}</p>
+              <div role="group" aria-label={t.typeTitle} className="flex flex-wrap gap-2">
+                {(["new", "existing"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={d.student.studentType === k}
+                    onClick={async () => {
+                      await repo!.lessons.setStudentType(d.student.id, k);
+                      setMsg(t.typeSaved);
+                      data.reload();
+                    }}
+                    className={`min-h-[44px] rounded-full border px-4 text-[14px] ${d.student.studentType === k ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card"}`}
+                  >
+                    {t.types[k]}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[12px] text-muted">{d.student.studentType ? t.typeHelp : `${t.typeUnset}${t.typeHelp}`}</p>
             </section>
 
             {d.student.status === "pending" && (
@@ -156,7 +180,13 @@ export default function StudentDetailView() {
                       const ended = new Date(b.endsAt).getTime() < now;
                       return (
                         <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2.5">
-                          <span className="text-[16px] font-semibold tabular-nums">{fmtWhen(b)}</span>
+                          <span className="grid gap-0.5">
+                            <span className="text-[16px] font-semibold tabular-nums">
+                              {fmtWhen(b)}
+                              {b.firstLesson && <span className="ml-2 text-[13px] font-normal">（{c.place.first}）</span>}
+                            </span>
+                            {b.placeKind && <span className="text-[12px] text-muted">{b.placeKind === "home" ? c.place.home : (b.placeText ?? "").split("\n")[0]}</span>}
+                          </span>
                           <span className="flex gap-2">
                             {ended ? (
                               <button
@@ -213,7 +243,10 @@ export default function StudentDetailView() {
                 <ul className="grid gap-1 text-[14px] tabular-nums">
                   {past.slice(0, 12).map((b) => (
                     <li key={b.id} className="flex justify-between gap-2">
-                      <span>{fmtWhen(b)}</span>
+                      <span>
+                        {fmtWhen(b)}
+                        {b.firstLesson && <span className="ml-1 text-[12px]">（{c.place.first}）</span>}
+                      </span>
                       <span className={b.status === "held" ? "" : "text-muted"}>{statusText(b)}</span>
                     </li>
                   ))}

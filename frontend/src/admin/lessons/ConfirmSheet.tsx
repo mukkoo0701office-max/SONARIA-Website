@@ -11,7 +11,8 @@ import TimeWheel from "../TimeWheel";
 import { buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import ManualMail from "./ManualMail";
-import type { Booking, MailPreview } from "./types";
+import PlacePicker, { placeReady } from "./PlacePicker";
+import type { Booking, LessonPlaceChoice, MailPreview } from "./types";
 
 const plus = (hm: string, m: number) => {
   const x = toMinutes(hm) + m;
@@ -40,6 +41,9 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ text: string; manual?: { id: string; toEmail: string; subject: string; body: string } } | null>(null);
   const [opKey] = useState(() => crypto.randomUUID());
+  // レッスン場所（基本は自宅。2026-12-19）
+  const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
+  const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
 
   useEffect(() => {
@@ -62,7 +66,7 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     if (!repo || !d || !day || !start) return;
     setError("");
     try {
-      const mail = await repo.lessons.preview(d.request.id, "confirm", { day, start });
+      const mail = await repo.lessons.preview(d.request.id, "confirm", { day, start, place });
       setPreview(mail);
       setSubject(mail.subject);
       setBody(mail.body);
@@ -76,7 +80,7 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     setBusy(true);
     setError("");
     try {
-      const r = await repo.lessons.respond("confirm", d.request.id, opKey, { day, start, subject, body });
+      const r = await repo.lessons.respond("confirm", d.request.id, opKey, { day, start, place, subject, body });
       if (r.mail?.status === "manual") setDone({ text: `${t.done.confirm}`, manual: { id: r.mail.id, toEmail: preview.to, subject, body } });
       else setDone({ text: `${t.done.confirm}${r.mail ? ` ／ ${r.mail.status === "sent" ? t.mailSent : t.mailFailed(r.mail.error ?? "")}` : ""}` });
       onDone();
@@ -190,12 +194,17 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
               ) : (
                 <p className="text-[13px]">{t.noStart}</p>
               ))}
+            {cand && starts.length > 0 && (
+              <div className="border-t border-line pt-3">
+                <PlacePicker idPrefix="sheet" value={place} onChange={setPlace} onHome={setHome} />
+              </div>
+            )}
             {error && <p role="alert" className="text-[13px] text-[#8a1c1c]">{error}</p>}
             <div className="flex flex-wrap gap-2">
               <Link href={requestHref} className={buttonSecondary}>
                 {t.sheetOpen}
               </Link>
-              <button type="button" disabled={!day || !start || overlaps.length > 0} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
+              <button type="button" disabled={!day || !start || overlaps.length > 0 || !placeReady(place, home)} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
                 {t.sheetNext}
               </button>
             </div>

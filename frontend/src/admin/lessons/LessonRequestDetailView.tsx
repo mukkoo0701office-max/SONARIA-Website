@@ -15,7 +15,8 @@ import DeleteDialog from "../DeleteDialog";
 import LessonActionSheet from "./LessonActionSheet";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
-import type { Booking, MailPreview } from "./types";
+import PlacePicker, { placeReady } from "./PlacePicker";
+import type { Booking, LessonPlaceChoice, MailPreview } from "./types";
 
 type Action = "confirm" | "reschedule" | "message" | "cancel";
 const yen = (n: number | null | undefined) => (n == null ? "—" : `¥${n.toLocaleString("ja-JP")}`);
@@ -51,6 +52,9 @@ export default function LessonRequestDetailView() {
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
   const [opKey, setOpKey] = useState(() => crypto.randomUUID());
   const [linkTo, setLinkTo] = useState("");
+  // レッスン場所（基本は自宅。2026-12-19）
+  const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
+  const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
 
   // 開いたとき・データが変わったときに、Apple カレンダーへの同期と通知の送り直しを促す（未設定なら何もしない）
@@ -78,7 +82,7 @@ export default function LessonRequestDetailView() {
     if (!repo || !d) return;
     setFlash(null);
     try {
-      const mail = await repo.lessons.preview(d.request.id, action, { day: day ?? undefined, start: start || undefined, message });
+      const mail = await repo.lessons.preview(d.request.id, action, { day: day ?? undefined, start: start || undefined, message, place: action === "confirm" ? place : undefined });
       setSubject(mail.subject);
       setBody(mail.body);
       setPreview({ action, mail });
@@ -91,7 +95,7 @@ export default function LessonRequestDetailView() {
     if (!repo || !d || !preview) return;
     setBusy(true);
     try {
-      const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body });
+      const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body, place: preview.action === "confirm" ? place : undefined });
       const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : r.mail.status === "manual" ? t.mailManual : t.mailFailed(r.mail.error ?? "");
       setFlash({ ok: true, text: `${t.done[preview.action]}${mailText ? ` ／ ${mailText}` : ""}` });
       setPreview(null);
@@ -219,6 +223,11 @@ export default function LessonRequestDetailView() {
                     <p className="text-[13px] font-bold">{minutes ? t.noStart : t.noContract}</p>
                   )}
                   {overlaps.map((b) => <p key={b.id} role="alert" className="text-[13px] font-bold">{t.overlap(`${b.studentName} ${tokyoHm(b.startsAt)}〜${tokyoHm(b.endsAt)}`)}</p>)}
+                  {minutes && starts.length > 0 && d.request.status === "pending" && (
+                    <div className="mt-2 border-t border-line pt-3">
+                      <PlacePicker idPrefix="detail" value={place} onChange={setPlace} onHome={setHome} />
+                    </div>
+                  )}
                 </div>
               )}
               <ul className="mt-3 grid gap-1 text-[13px] tabular-nums">
@@ -232,7 +241,7 @@ export default function LessonRequestDetailView() {
                 <div className="flex flex-wrap gap-2">
                   {d.request.status === "pending" && (
                     <>
-                      <button type="button" disabled={!day || !start || !d.contract || overlaps.length > 0} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
+                      <button type="button" disabled={!day || !start || !d.contract || overlaps.length > 0 || !placeReady(place, home)} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
                       <button type="button" onClick={() => openPreview("reschedule")} className={buttonSecondary}>{t.reschedule}</button>
                     </>
                   )}

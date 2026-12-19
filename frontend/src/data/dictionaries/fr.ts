@@ -474,10 +474,10 @@ export const fr: Dictionary = {
           paragraphs: ["Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
         },
         { heading: "Tarif des cours", paragraphs: ["6 000 yens par cours (60 minutes, taxes comprises)."] },
-        { heading: "Cours d’essai", paragraphs: ["Le cours d’essai coûte 1 000 yens (taxes comprises). Inscrivez-vous avec le formulaire du cours d’essai ci-dessous."] },
+        { heading: "Nouveaux élèves", paragraphs: ["Pour les nouveaux élèves, le premier cours coûte 1 000 yens (taxes comprises). À partir du deuxième cours, le tarif ci-dessus s’applique. Inscrivez-vous comme élève, puis envoyez vos dates souhaitées avec le formulaire de réservation."] },
         { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA)."] },
       ],
-      footnote: "Les nouveaux élèves demandent un cours d’essai via le formulaire de commande ; les élèves réguliers s’inscrivent puis réservent via le formulaire de réservation. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
+      footnote: "Pour suivre des cours, inscrivez-vous comme élève puis réservez via le formulaire de réservation. Les élèves actuels s’inscrivent aussi pour réserver. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
     },
     recording: {
       title: "Enregistrement",
@@ -766,7 +766,7 @@ export const fr: Dictionary = {
     contactCta: "Aller à la page de contact",
   },
   contentCta: {
-    trial: "Demander un cours d’essai",
+    register: "S’inscrire comme élève",
     contact: "Contact",
     profile: "À propos du responsable éditorial",
     teachers: "Trouver un professeur (gratuit)",
@@ -1088,7 +1088,7 @@ export const fr: Dictionary = {
   },
   orderForm: {
     pageTitle: "Demande de service",
-    pageLead: "Demandez des cours, l’annotation de doigtés/coups d’archet ou un enregistrement. Le prix est calculé au fur et à mesure de votre saisie.",
+    pageLead: "Demandez l’annotation de doigtés/coups d’archet ou un enregistrement. Le prix est calculé au fur et à mesure de votre saisie. Pour les cours, inscrivez-vous comme élève et réservez via le formulaire de réservation.",
     tabsLabel: "Choisir un service",
     tabs: { lesson: "Cours d’essai", bowing: "Doigtés & coups d’archet", recording: "Enregistrement" },
     estimateNote: "Les prix affichés sont des estimations. Après l’envoi, l’exploitant confirme les détails et le planning (votre demande n’est pas encore une commande ou une réservation ferme).",

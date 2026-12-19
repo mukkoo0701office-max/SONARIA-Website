@@ -1,5 +1,5 @@
 // レッスン予約・生徒管理（管理画面）の型。データベースの表（supabase/migrations/20261129000012_lessons.sql）に対応
-import type { TrialInvite } from "./trialInvite";
+import type { WelcomeMail } from "./welcomeMail";
 export type PlanType = "single" | "monthly" | "ticket" | "custom";
 export type StudentStatus = "pending" | "active" | "archived" | "rejected";
 export type RequestStatus = "pending" | "unmatched" | "confirmed" | "reschedule" | "cancelled" | "closed";
@@ -21,7 +21,10 @@ export type Student = {
   locale: "ja" | "en";
   createdAt: string;
   approvedAt: string | null;
+  /** 新規の生徒か、STRAURA の前から習っている生徒（既存）か（2026-12-19）。null はこの仕組みの前に登録した生徒 */
+  studentType?: StudentType | null;
 };
+export type StudentType = "new" | "existing";
 
 export type ContractInput = {
   plan: PlanType;
@@ -51,7 +54,16 @@ export type Booking = {
   /** 取り消し: キャンセル料あり（1 回分として扱う） */
   cancelCharged?: boolean;
   cancelReason?: "student" | "teacher" | null;
+  /** 新規の生徒の初回のレッスン（1,000 円。2026-12-19） */
+  firstLesson?: boolean;
+  /** レッスン場所（確定のときに選ぶ。自宅／その他） */
+  placeKind?: "home" | "other" | null;
+  placeText?: string | null;
 };
+
+/** 確定のときのレッスン場所。自宅は管理画面の設定の文章、その他は管理人が打つ（打ったものは覚えて次から選べる） */
+export type LessonPlaceChoice = { kind: "home" } | { kind: "other"; text: string };
+export type SavedPlace = { id: string; label: string };
 
 /** 領収書の発行者（屋号・運営者の氏名・住所。管理画面で登録し、リポジトリには置かない） */
 export type ReceiptIssuer = { name: string; owner: string; address: string; contact?: string };
@@ -117,7 +129,7 @@ export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "m
 /** move: 確定したレッスンの日時を変える（先生からのリスケ） */
 export type MailAction = "confirm" | "reschedule" | "message" | "cancel" | "move";
 /** charge・reason は取り消しのとき（キャンセル料の有無と理由。その都度先生が選ぶ） */
-export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher" };
+export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher"; place?: LessonPlaceChoice };
 
 export interface LessonRepo {
   listStudents(): Promise<Student[]>;
@@ -145,9 +157,18 @@ export interface LessonRepo {
   getReceiptIssuer(): Promise<ReceiptIssuer | null>;
   setReceiptIssuer(v: ReceiptIssuer): Promise<ReceiptIssuer>;
   setSignature(text: string): Promise<string | null>;
-  /** 生徒登録への返事の文例「体験レッスンのご案内」（未登録なら null） */
-  getTrialInvite(): Promise<TrialInvite | null>;
-  setTrialInvite(v: TrialInvite): Promise<TrialInvite>;
+  /** 生徒登録への返事の文例「登録のお礼と予約のご案内」（未登録なら null） */
+  getWelcome(): Promise<WelcomeMail | null>;
+  setWelcome(v: WelcomeMail): Promise<WelcomeMail>;
+  /** 新規／既存を直す */
+  setStudentType(id: string, type: StudentType): Promise<void>;
+  /** 自宅のレッスン場所（場所の名前と住所の文章。確定のメールにそのまま入る）。未登録なら null */
+  getLessonHome(): Promise<string | null>;
+  setLessonHome(text: string): Promise<string>;
+  /** その他で打ったことのある場所（新しく使った順） */
+  listPlaces(): Promise<SavedPlace[]>;
+  /** 覚えた場所を一覧から外す */
+  hidePlace(id: string): Promise<void>;
   /** 予約申請の削除（ソフトデリート。これからの確定レッスンは取り消し・メールは送らない）。取り消した件数を返す */
   deleteRequest(id: string): Promise<{ cancelled: number }>;
   /** 生徒の削除（その生徒の予約申請も削除。領収書・実施済みの記録は残す） */

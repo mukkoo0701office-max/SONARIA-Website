@@ -1037,6 +1037,52 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(r.status, 400);
   });
 
+  await check("レッスン: 新規の生徒の初回は 1,000 円・2 回目から契約の値段。確定のメールにレッスン場所（自宅／その他）。その他は覚える", async () => {
+    const body = { action: "register", locale: "ja", name: "鈴木 三郎", kana: "すずき さぶろう", email: "saburo@example.com", phone: "070-7777-8888", instrument: "violin", studentType: "new", consent: true };
+    assert.equal((await lessonPost(body, { ip: "198.51.100.230" })).status, 200);
+    const sid = psql("select id from public.students where email = 'saburo@example.com'");
+    assert.equal(psql(`select student_type from public.students where id = '${sid}'`), "new");
+    // 新規／既存は管理人が直せる。決まった値だけ
+    assert.ok(![200, 204].includes((await rpc("admin_lesson_set_student_type", { p_id: sid, p_type: "trial" })).status));
+    assert.ok([200, 204].includes((await rpc("admin_lesson_set_student_type", { p_id: sid, p_type: "new" })).status));
+    const args = { p_student: sid, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    // 自宅のレッスン場所（管理画面の設定。管理人だけ）
+    const someoneH = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someoneH("rpc/admin_set_lesson_home", { method: "POST", body: JSON.stringify({ p_text: "x" }) })).status, 200);
+    assert.equal((await rpc("admin_set_lesson_home", { p_text: "テスト教室\n東京都テスト区1-2-3" })).status, 200);
+    // 1 回目: 自宅 → 初回 1,000 円
+    await lessonPost({ action: "request", name: "鈴木三郎", digits: "7777", candidates: [{ day: jstDay(30), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.231" });
+    const q1 = psql(`select id from public.lesson_requests where student_id = '${sid}' order by created_at desc limit 1`);
+    const pv = await (await lessonAdmin({ action: "preview", requestId: q1, kind: "confirm", day: jstDay(30), start: "15:00", place: { kind: "home" } })).json();
+    assert.match(pv.body, /【レッスン場所】\nテスト教室\n東京都テスト区1-2-3/);
+    const c1 = await lessonAdmin({ action: "confirm", requestId: q1, requestKey: crypto.randomUUID(), day: jstDay(30), start: "15:00", place: { kind: "home" } });
+    assert.equal(c1.status, 200, await c1.clone().text());
+    assert.equal(psql(`select booked_amount || '/' || first_lesson || '/' || place_kind from public.lesson_bookings where request_id = '${q1}'`), "1000/true/home");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q1}' and kind = 'confirmed' and summary = '【確定】鈴木 三郎｜ヴァイオリンレッスン（初回）'`), "1");
+    // 2 回目: その他の場所 → 契約の値段。打った場所は覚える
+    await lessonPost({ action: "request", name: "鈴木三郎", digits: "7777", candidates: [{ day: jstDay(32), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.232" });
+    const q2 = psql(`select id from public.lesson_requests where student_id = '${sid}' order by created_at desc limit 1`);
+    const pv2 = await (await lessonAdmin({ action: "preview", requestId: q2, kind: "confirm", day: jstDay(32), start: "15:00", place: { kind: "other", text: "テスト会館 第1練習室" } })).json();
+    assert.match(pv2.body, /【レッスン場所】\nテスト会館 第1練習室/);
+    const c2 = await lessonAdmin({ action: "confirm", requestId: q2, requestKey: crypto.randomUUID(), day: jstDay(32), start: "15:00", place: { kind: "other", text: "テスト会館 第1練習室" } });
+    assert.equal(c2.status, 200, await c2.clone().text());
+    assert.equal(psql(`select booked_amount || '/' || first_lesson || '/' || place_kind || '/' || place_text from public.lesson_bookings where request_id = '${q2}'`), "6000/false/other/テスト会館 第1練習室");
+    assert.equal(psql("select use_count || '/' || hidden from public.lesson_places where label = 'テスト会館 第1練習室'"), "1/false");
+    // 覚えた場所は管理人だけが読める・一覧から外せる
+    assert.equal(await (await fetch(`${API_URL}/rest/v1/lesson_places?select=*`, { headers: { apikey: ANON_KEY } })).text().then((t) => (t.startsWith("[") ? t : "[]")), "[]");
+    const admin = asUser(await signIn("admin@example.com", "admin-pass-123456"));
+    const places = await (await admin("lesson_places?select=id,label&hidden=eq.false")).json();
+    assert.equal(places.length, 1);
+    assert.ok([200, 204].includes((await rpc("admin_lesson_hide_place", { p_id: places[0].id })).status));
+    assert.equal(psql("select hidden from public.lesson_places where label = 'テスト会館 第1練習室'"), "t");
+    // 生徒登録への返事の文例（管理人だけ。長さの上限）
+    assert.equal((await rpc("admin_set_lesson_welcome", { p_subject: "件名", p_body: "○○ ○○○さま\n本文" })).status, 200);
+    assert.deepEqual(await (await rpc("admin_get_lesson_welcome", {})).json(), { subject: "件名", body: "○○ ○○○さま\n本文" });
+    assert.notEqual((await someoneH("rpc/admin_get_lesson_welcome", { method: "POST", body: "{}" })).status, 200);
+    assert.notEqual((await rpc("admin_set_lesson_welcome", { p_subject: "", p_body: "あ".repeat(4001) })).status, 200);
+  });
+
   await check("テスト送信: 合言葉つきの申込はテストの印・件名に【テスト】・管理画面のリンクを返す。違う合言葉は一般扱い", async () => {
     const r = await testPost("submit", { ...lesson, customer: { ...lesson.customer, email: "t1@example.com" } });
     const j = await r.json();

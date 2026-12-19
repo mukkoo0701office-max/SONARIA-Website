@@ -470,28 +470,31 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
   });
-  // 生徒登録への返事の文例「体験レッスンのご案内」（2026-12-19）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
-  await section("trial-invite", async () => {
+  // 生徒登録への返事の文例「登録のお礼と予約のご案内」（2026-12-19）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
+  await section("welcome", async () => {
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
-  const none = page.locator("a", { hasText: "体験レッスンの案内の文例が未登録です" });
+  const none = page.locator("a", { hasText: "登録のお礼と予約の案内の文例が未登録です" });
   await none.waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: trial invite shows the not-saved note`, (await none.count()) === 1 && (await page.locator("a", { hasText: "体験レッスンの案内を送る" }).count()) === 0);
+  check(`${vp}: welcome shows the not-saved note`, (await none.count()) === 1 && (await page.locator("a", { hasText: "登録のお礼と予約の案内を送る" }).count()) === 0);
   await none.click();
-  await page.locator("#trial-invite-body").waitFor({ timeout: 5000 });
-  await page.fill("#trial-invite-subject", "");
-  await page.fill("#trial-invite-body", "○○ ○○○さま\n\nこの度は、レッスンにご興味をお持ちいただき、ありがとうございます！\n\n【予約リンク】\nhttps://straura.jp/ja/lessons/book/\n\n（デモの文例）");
+  await page.locator("#welcome-body").waitFor({ timeout: 5000 });
+  check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
+  await page.fill("#welcome-subject", "");
+  await page.fill("#welcome-body", "○○ ○○○さま\n\nこの度は、レッスンにご興味をお持ちいただき、ありがとうございます！\n\n【予約リンク】\nhttps://straura.jp/ja/lessons/book/\n\n（デモの文例）");
   await page.locator("button", { hasText: "文例を保存" }).click();
   await page.locator("text=保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
-  await page.locator("#trial-invite-body").scrollIntoViewIfNeeded();
-  await shot(page, `${vp}-trial-invite-settings`, false);
+  await page.locator("#welcome-body").scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-welcome-settings`, false);
   await page.locator('a[href*="/admin/students/detail/?id=st-a"]:visible').first().click();
-  const send = page.locator("a", { hasText: "体験レッスンの案内を送る" });
+  const send = page.locator("a", { hasText: "登録のお礼と予約の案内を送る" });
   await send.waitFor({ timeout: 5000 }).catch(() => {});
   const href = (await send.first().getAttribute("href")) ?? "";
   const subject = decodeURIComponent((href.split("subject=")[1] ?? "").split("&")[0]);
   const body = decodeURIComponent(href.split("&body=")[1] ?? "");
-  check(`${vp}: trial invite opens mail to the student with the name filled`, href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】体験レッスンのご案内" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("https://straura.jp/ja/lessons/book/"), `${subject} / ${body.slice(0, 20)}`);
-  await shot(page, `${vp}-trial-invite-student`, false);
+  check(`${vp}: welcome opens mail to the student with the name filled`, href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("https://straura.jp/ja/lessons/book/"), `${subject} / ${body.slice(0, 20)}`);
+  await shot(page, `${vp}-welcome-student`, false);
+  // 新規／既存（2026-12-19）。デモの花子は既存の生徒
+  check(`${vp}: student page shows new or current student`, (await page.locator('button[aria-pressed="true"]', { hasText: "既存の生徒" }).count()) === 1 && (await page.locator('button[aria-pressed="false"]', { hasText: "新規の生徒" }).count()) === 1);
   });
   await section("calendar-lessons", async () => {
   // カレンダー: 週・日に切り替え
@@ -532,9 +535,14 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
   await page.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: calendar wish opens the confirm sheet with the day selected`, (await page.locator('dialog[open] button[aria-pressed="true"]').count()) === 1 && (await page.locator("dialog[open] #sheet-start").count()) === 1);
-  await shot(page, `${vp}-calendar-sheet`, false);
+  // レッスン場所（2026-12-19）: 基本は自宅（登録した文章が見える）。その他は前に使った場所を選べる
+  check(`${vp}: confirm sheet asks the lesson place, home by default`, (await page.locator('dialog[open] input[name="sheet-place"]').first().isChecked()) && (await page.locator("dialog[open] p", { hasText: "デモ教室" }).count()) === 1);
+  await page.locator("dialog[open] label", { hasText: /^その他$/ }).click();
+  await page.locator("dialog[open] button", { hasText: "デモ会館 第1練習室" }).click();
+  await shot(page, `${vp}-calendar-sheet-place`, false);
   await page.locator("dialog[open] button", { hasText: "確定の内容を確認" }).click();
-  await page.locator("dialog[open] textarea").waitFor({ timeout: 5000 }).catch(() => {});
+  await page.locator("dialog[open] button", { hasText: /^確定する$/ }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("dialog[open] textarea").last().inputValue()) ?? "").includes("【レッスン場所】\nデモ会館 第1練習室"));
   await page.locator("dialog[open] button", { hasText: /^確定する$/ }).click();
   await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: sheet confirms and offers the mail app`, (await page.locator('dialog[open] [role="status"]', { hasText: "予約を確定しました" }).count()) === 1 && (await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).count()) === 1);
@@ -602,6 +610,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await tf.locator("#reg-kana").fill("たいけん たろう");
   await tf.locator("#reg-email").fill("taiken@example.com");
   await tf.locator("#reg-phone").fill("090-0000-1234");
+  await tf.locator('input[name="reg-type"][value="new"]').check();
   await tf.locator('input[type="checkbox"]').first().check();
   await tf.locator('button[type="submit"]').click();
   await tf.locator("button", { hasText: "登録を申請する" }).click();

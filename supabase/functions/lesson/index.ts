@@ -86,6 +86,8 @@ Deno.serve(async (req) => {
       const instrument = typeof body.instrument === "string" && (INSTRUMENTS as readonly string[]).includes(body.instrument) ? body.instrument : "";
       const note = str(body.note, 2000);
       const kana = str(body.kana, 100); // ふりがな（任意。予約のときの照合に使う）
+      // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。古い画面からの送信は空のまま
+      const studentType = body.studentType === "new" || body.studentType === "existing" ? body.studentType : null;
       const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent"].filter(Boolean);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };
@@ -93,6 +95,7 @@ Deno.serve(async (req) => {
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         if (kana) await sql`update public.students set name_kana = ${kana} where idempotency_key = ${key}::uuid`;
+        if (studentType) await sql`update public.students set student_type = ${studentType} where idempotency_key = ${key}::uuid`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
         // 管理人への通知（送り出し口から。文言は next_action_rules）
         await dispatchAdminNotifications(sql as never);

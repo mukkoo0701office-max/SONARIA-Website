@@ -474,10 +474,10 @@ export const de: Dictionary = {
           paragraphs: ["Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
         },
         { heading: "Unterrichtsgebühr", paragraphs: ["6.000 Yen pro Unterrichtsstunde (60 Minuten, inkl. Steuer)."] },
-        { heading: "Probestunde", paragraphs: ["Eine Probestunde kostet 1.000 Yen (inkl. Steuer). Bitte melden Sie sich über das Formular für die Probestunde unten an."] },
+        { heading: "Neue Schülerinnen und Schüler", paragraphs: ["Für neue Schülerinnen und Schüler kostet die erste Unterrichtsstunde 1.000 Yen (inkl. Steuer). Ab der zweiten Stunde gilt die oben genannte Unterrichtsgebühr. Registrieren Sie sich als Schüler und senden Sie dann Ihre Wunschtermine über das Buchungsformular."] },
         { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt."] },
       ],
-      footnote: "Neue Schüler buchen eine Probestunde über das Bestellformular; regelmäßige Schüler registrieren sich und buchen über das Buchungsformular. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
+      footnote: "Für den Unterricht registrieren Sie sich als Schüler und buchen dann über das Buchungsformular. Auch bisherige Schüler registrieren sich zum Buchen. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
     },
     recording: {
       title: "Aufnahmen",
@@ -766,7 +766,7 @@ export const de: Dictionary = {
     contactCta: "Zur Kontaktseite",
   },
   contentCta: {
-    trial: "Probestunde anfragen",
+    register: "Als Schüler registrieren",
     contact: "Kontakt",
     profile: "Über den Kurator",
     teachers: "Lehrkräfte finden (kostenlos)",
@@ -1088,7 +1088,7 @@ export const de: Dictionary = {
   },
   orderForm: {
     pageTitle: "Dienstleistung anfragen",
-    pageLead: "Fragen Sie Unterricht, das Eintragen von Fingersätzen/Bogenstrichen oder Aufnahmen an. Der Preis wird während der Eingabe berechnet.",
+    pageLead: "Fragen Sie das Eintragen von Fingersätzen/Bogenstrichen oder Aufnahmen an. Der Preis wird während der Eingabe berechnet. Für Unterricht registrieren Sie sich als Schüler und buchen über das Buchungsformular.",
     tabsLabel: "Dienstleistung wählen",
     tabs: { lesson: "Probestunde", bowing: "Fingersätze & Bogenstriche", recording: "Aufnahmen" },
     estimateNote: "Die angezeigten Preise sind Schätzungen. Nach dem Absenden bestätigt der Betreiber Einzelheiten und Termine (Ihre Anfrage ist noch kein verbindlicher Auftrag und keine Buchung).",
