@@ -90,7 +90,6 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
             const d = hitCount(b, filters.q) - hitCount(a, filters.q);
             if (d) return d;
           }
-          if (filters.sort === "pdfCount") return b.pdfCount - a.pdfCount;
           if (filters.sort === "composer") return tr(a.composer, locale).localeCompare(tr(b.composer, locale), locale) || tr(a.title, locale).localeCompare(tr(b.title, locale), locale);
           return tr(a.title, locale).localeCompare(tr(b.title, locale), locale);
         }),
@@ -225,6 +224,13 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           setFiltersOpen(false);
           showResultsTop();
         }}
+        aside={
+          filtered ? (
+            <button type="button" onClick={clearAll} className="tactile flex-none whitespace-nowrap rounded-control border border-navy bg-card px-[13px] text-[13px] font-semibold text-navy hover:bg-subtle">
+              {t.reset}
+            </button>
+          ) : null
+        }
       >
         <FacetChips
           legend={t.genre}
@@ -286,11 +292,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>
           </p>
           {loose && <p className="w-full text-[13px] text-muted">{dict.homeScoreSearch.looseNote}</p>}
-          {filtered && (
-            <button type="button" onClick={clearAll} className="tactile rounded-full border border-navy bg-card px-4 py-2 text-[13px] font-semibold text-navy hover:bg-subtle">
-              {t.reset}
-            </button>
-          )}
+          {/* 「条件をクリア」は絞り込みの開閉ボタンの横へ移した（2026-12-19 運営者の指示） */}
         </div>
         {panelActive.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-[7px]" role="group" aria-label={t.active}>

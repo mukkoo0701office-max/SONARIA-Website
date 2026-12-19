@@ -11,6 +11,7 @@ type Props = {
   onToggle: () => void;
   showResultsLabel: string; // 「n 件を表示」
   onShowResults: () => void; // 畳んで結果の先頭へ移る処理（呼び出し側）
+  aside?: React.ReactNode; // 開閉ボタンの右に並べるもの（楽譜検索の「条件をクリア」など）。無ければボタンが全幅
   children: React.ReactNode;
 };
 
@@ -18,7 +19,7 @@ type Props = {
 // 2026-12-09 運営者の指示: 検索系の仕組みを統一し、余計なものは畳む。
 // 以前はスマホだけ畳み PC（lg 以上）は常に表示していたが、画面幅にかかわらず既定で畳む。
 // 開閉ボタンに選択中の数を出し、開いたときの最後に「n 件を表示」（押すと畳んで結果の先頭へ）を置く
-export default function FilterPanel({ id, label, activeLabel, open, onToggle, showResultsLabel, onShowResults, children }: Props) {
+export default function FilterPanel({ id, label, activeLabel, open, onToggle, showResultsLabel, onShowResults, aside, children }: Props) {
   // 開いたときの一番下の「閉じる」の帯を、上へスワイプするか押して閉じる（2026-12-13 運営者の指示「特に閉じるときにスワイプで」）。
   // 見出しには付けない（ページのスクロールで勝手に開け閉めしないように）。帯の上ではページをスクロールさせない（touch-action: none）
   const swipe = useSwipeToggle(open, (next) => {
@@ -26,19 +27,23 @@ export default function FilterPanel({ id, label, activeLabel, open, onToggle, sh
   });
   return (
     <div className="mb-1">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-controls={id}
-        className="tactile flex w-full items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
-      >
-        <span>
-          {label}
-          {activeLabel && <span className="ml-1 font-normal text-muted">{activeLabel}</span>}
-        </span>
-        <Chevron open={open} />
-      </button>
+      {/* 2026-12-19 運営者の指示: 絞り込みの畳みの近くに「条件をクリア」を置く（aside）。開閉ボタンと横に並べる */}
+      <div className="flex items-stretch gap-2">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={id}
+          className="tactile flex min-w-0 flex-1 items-center justify-between rounded-control border border-muted bg-card px-[13px] py-[11px] text-[14px] font-semibold text-ink"
+        >
+          <span className="min-w-0">
+            {label}
+            {activeLabel && <span className="ml-1 font-normal text-muted">{activeLabel}</span>}
+          </span>
+          <Chevron open={open} />
+        </button>
+        {aside}
+      </div>
       <div id={id} hidden={!open} className="px-1">
         {children}
         <button type="button" onClick={onShowResults} className="tactile mt-2 w-full rounded-button border border-navy bg-navy px-5 py-3 text-[15px] font-bold text-white">
