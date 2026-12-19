@@ -16,7 +16,7 @@ import ReceiptPanel from "./ReceiptPanel";
 import PlacePicker, { placeReady } from "./PlacePicker";
 import { lessonAdminCopy } from "./copy";
 import { mailtoLink } from "../replies/engine";
-import { fillWelcome, welcomeToUse } from "./welcomeMail";
+import { fillWelcome, welcomeOffered, welcomeToUse } from "./welcomeMail";
 import type { Booking, Contract, LessonPlaceChoice } from "./types";
 
 export default function StudentDetailView() {
@@ -85,8 +85,8 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
-                {/* 登録のお礼は「初回1,000円」の文が入るので、既存の生徒には出さない（2026-12-20） */}
-                {invite.data && d.student.studentType !== "existing" && (
+                {/* 登録のお礼は「初回1,000円」の文が入るので、新規の生徒にだけ出す（2026-12-20） */}
+                {invite.data && welcomeOffered(d.student.studentType) && (
                   <a
                     href={mailtoLink(d.student.email, fillWelcome(invite.data.mail.subject, d.student.fullName), fillWelcome(invite.data.mail.body, d.student.fullName, invite.data))}
                     className={`${buttonSecondary} min-h-[44px]`}
@@ -95,7 +95,8 @@ export default function StudentDetailView() {
                   </a>
                 )}
               </div>
-              {invite.data && d.student.studentType !== "existing" && !invite.data.home.trim() && (
+              {!d.student.studentType && <p className="text-[12px] text-muted">{t.inviteNeedsType}</p>}
+              {invite.data && welcomeOffered(d.student.studentType) && !invite.data.home.trim() && (
                 <p className="text-[12px] text-muted">
                   <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
                     {t.inviteNone}

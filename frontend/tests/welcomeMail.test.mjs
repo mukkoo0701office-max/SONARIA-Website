@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fillWelcome, hasWelcome, homePlaceSentence, welcomeDefault, welcomeToUse } from "../src/admin/lessons/welcomeMail.ts";
+import { fillWelcome, hasWelcome, homePlaceSentence, welcomeDefault, welcomeOffered, welcomeToUse } from "../src/admin/lessons/welcomeMail.ts";
 
 test("文例の「○○ ○○○さま」に生徒の氏名が入る", () => {
   assert.equal(fillWelcome("○○ ○○○さま\n\nこの度は", "山田 花子"), "山田 花子さま\n\nこの度は");
@@ -47,4 +47,11 @@ test("自宅の場所が未登録なら、その段落ごと外す（空行を�
 test("保存した文面が無ければ標準の文面を使う", () => {
   assert.equal(welcomeToUse(null), welcomeDefault);
   assert.deepEqual(welcomeToUse({ subject: "", body: "本文" }), { subject: "【STRAURA】生徒登録ありがとうございます", body: "本文" });
+});
+
+test("登録のお礼は新規の生徒だけ（未選択・既存には出さない。初回1,000円の文が入るため）", () => {
+  assert.equal(welcomeOffered("new"), true);
+  assert.equal(welcomeOffered("existing"), false);
+  assert.equal(welcomeOffered(null), false);
+  assert.equal(welcomeOffered(undefined), false);
 });

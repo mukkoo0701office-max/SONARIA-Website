@@ -59,6 +59,11 @@ export function fillWelcome(text: string, fullName: string, extra: { home?: stri
     .trim();
 }
 
+/** 登録のお礼を出す生徒か: 「初回1,000円」の文が入るので、データベースが初回にする生徒（新規の印）だけ。未選択・既存には出さない */
+export function welcomeOffered(studentType: string | null | undefined): boolean {
+  return studentType === "new";
+}
+
 /** 送れる文面か（本文が空なら送れない） */
 export function hasWelcome(v: WelcomeMail | null | undefined): v is WelcomeMail {
   return !!v && v.body.trim().length > 0;
