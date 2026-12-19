@@ -5,7 +5,7 @@
 //     定期実行（schedule）か手動実行（workflow_dispatch）で発行したトークンだけ（下の checkClaims）
 //     METRICS_OIDC_REPO・METRICS_OIDC_WORKFLOW（Supabase の secrets。任意）で受け付ける先を変えられる
 // - GA4 の鍵は管理画面の「アクセス」（functions/analytics）と同じ GA4_PROPERTY_ID・GA4_SERVICE_ACCOUNT_JSON を使う。未登録なら GA4 の欄は null
-// - テストの印（is_test）の付いた行と、迷惑（spam）の申込は数えない
+// - テストの印（is_test）の付いた行と、迷惑（spam）・ゴミ箱に入れた申込は数えない
 import postgres from "npm:postgres@3.4.5";
 import { checkClaims, type Claims, OIDC_ISSUER as ISSUER, periods } from "../_shared/metricsAuth.ts";
 
