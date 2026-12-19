@@ -44,6 +44,20 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
 
   const current = ((pos % total) + total) % total;
 
+  // キーボードで動かしたとき、フォーカスを新しい今の画像（またはそのサムネイル）へ移す。
+  // 隠れた画像やサムネイルにフォーカスが残らないようにするため
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (!focused || focused === document.body) return;
+    if (trackRef.current?.contains(focused)) {
+      const link = trackRef.current.children[pos]?.querySelector("a");
+      if (link && link !== focused) link.focus({ preventScroll: true });
+    } else if (thumbTrackRef.current?.contains(focused)) {
+      const button = thumbTrackRef.current.children[total + current]?.querySelector("button");
+      if (button && button !== focused) button.focus({ preventScroll: true });
+    }
+  }, [pos, current, total]);
+
   // 「動きを減らす」設定なら、動きのアニメーションを付けない
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -143,6 +157,10 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     }
     setDragX(0);
     goTo(pos + moved);
+    // クリックが起きなかったときに、次のキーボード操作を止めないよう戻しておく
+    window.setTimeout(() => {
+      suppressClick.current = false;
+    }, 0);
   }
 
   // スワイプの直後のクリックでリンクに飛ばないようにする
@@ -175,7 +193,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
 
   return (
     <section aria-roledescription="carousel" aria-label={t.label} className="relative bg-navy py-5 md:py-8" onKeyDown={handleKeyDown}>
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-clip">
         <div
           ref={trackRef}
           className={`flex touch-pan-y select-none gap-[var(--g)] [--g:10px] [--w:min(68.5%,420px)] md:[--g:20px] md:[--w:min(49%,720px)] ${
@@ -215,7 +233,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       goTo(k);
                     }
                   }}
-                  className="group relative block overflow-hidden rounded-lg bg-navy"
+                  className="group relative block overflow-hidden rounded-tag bg-navy"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
@@ -270,7 +288,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       </div>
 
       {/* 下のサムネイル列。メインと同じ位置で動き、今の画像が常に真ん中に来る */}
-      <div className="mt-1.5 overflow-hidden py-1 md:mt-6">
+      <div className="mt-1.5 overflow-clip py-1 md:mt-6">
         <ul
           ref={thumbTrackRef}
           className={`flex gap-[var(--tg)] [--tg:10px] [--tw:75px] md:[--tg:20px] md:[--tw:176px] ${moving ? "transition-transform duration-500 ease-out" : ""}`}
@@ -285,11 +303,13 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
               <li key={k} className="w-[var(--tw)] shrink-0" aria-hidden={real ? undefined : true}>
                 <button
                   type="button"
-                  tabIndex={real ? undefined : -1}
+                  // Tab で止まるのは今の画像のサムネイルだけ（画面の外のサムネイルにフォーカスが行かないように）。
+                  // ほかへは左右の矢印キーで移る
+                  tabIndex={real && i === current ? 0 : -1}
                   onClick={() => goTo(real ? total + i + (pos - total - current) : k)}
                   aria-label={t.goTo(i + 1, t.slides[slide.key].title)}
                   aria-current={real && i === current ? "true" : undefined}
-                  className={`block w-full overflow-hidden rounded-lg transition-opacity ${active ? "ring-2 ring-white" : "opacity-80 hover:opacity-100"}`}
+                  className={`block w-full overflow-hidden rounded-tag transition-opacity ${active ? "ring-2 ring-card" : "opacity-80 hover:opacity-100"}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
