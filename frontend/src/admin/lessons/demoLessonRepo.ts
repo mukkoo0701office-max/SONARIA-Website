@@ -23,6 +23,8 @@ export function createDemoLessonRepo(): LessonRepo {
   ];
   const requests: LessonRequest[] = [
     { id: "lr-1", requestNo: "LR-DEMO-0001", status: "pending", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(3), from: "10:00", to: "20:00" }, { day: dayAfter(5), from: "12:00", to: "18:00" }, { day: dayAfter(9), from: "14:00", to: "20:00" }] },
+    // 生徒登録と一緒に届いた希望日（承認待ちの生徒。申請の画面で承認と確定を 1 度にする。2026-12-19）
+    { id: "lr-5", requestNo: "LR-DEMO-0005", status: "pending", enteredName: "デモ 太郎", enteredDigits: "0000", studentId: "st-b", createdAt: iso(), candidates: [{ day: dayAfter(6), from: "10:00", to: "18:00" }] },
     { id: "lr-2", requestNo: "LR-DEMO-0002", status: "unmatched", enteredName: "デモ はなこ", enteredDigits: "9999", studentId: null, createdAt: iso(), candidates: [{ day: dayAfter(4), from: "10:00", to: "20:00" }] },
     // 確定済み（これからのレッスン）と、実施済み（過去）
     { id: "lr-3", requestNo: "LR-DEMO-0003", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(2), from: "13:00", to: "18:00" }] },
@@ -228,6 +230,16 @@ export function createDemoLessonRepo(): LessonRepo {
       return wait(signature);
     },
     getWelcome: async () => wait(welcome),
+    async setStudentPlace(sid, p) {
+      const s = students.find((x) => x.id === sid);
+      if (s) Object.assign(s, { placeKind: p.kind, placeText: p.kind === "other" ? p.text.trim() : null });
+      if (p.kind === "other" && p.text.trim()) {
+        const hit = places.find((x) => x.label === p.text.trim());
+        if (hit) Object.assign(hit, { hidden: false, usedAt: Date.now() });
+        else places.push({ id: id("pl"), label: p.text.trim(), hidden: false, usedAt: Date.now() });
+      }
+      await wait(null);
+    },
     async setStudentType(sid, type) {
       const s = students.find((x) => x.id === sid);
       if (s) s.studentType = type;

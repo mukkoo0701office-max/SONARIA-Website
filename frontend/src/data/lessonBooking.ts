@@ -7,7 +7,7 @@ export type LessonCopy = typeof ja;
 const ja = {
   register: {
     title: "レッスンの生徒登録",
-    lead: "レッスンを受ける方の登録フォームです。登録が承認されると、予約フォームからレッスンを予約できます。内容を確認して、管理人からメールでご連絡します。",
+    lead: "レッスンを受ける方の登録フォームです。登録と一緒にレッスンの希望日を送れます。日時が決まったら、管理人からメールでお知らせします。",
     name: "氏名（フルネーム）",
     nameHelp: "予約のときは、この氏名かふりがなを入力します",
     kana: "ふりがな",
@@ -28,8 +28,10 @@ const ja = {
     submit: "登録を申請する",
     submitting: "送信しています…",
     confirmTitle: "入力内容の確認",
-    doneTitle: "登録の申請を受け付けました",
-    doneBody: "内容を確認のうえ、管理人からメールでご連絡します。承認されると、レッスンの予約ができるようになります。",
+    datesTitle: "レッスンの希望日",
+    datesHelp: "登録と一緒に、レッスンを受けたい日を選んでください（最大 5 日）。日時が決まったらメールでお知らせします。",
+    doneTitle: "登録とレッスンの希望を受け付けました",
+    doneBody: "内容を確認のうえ、レッスンの日時が決まったらメールでお知らせします。2 回目からは、予約フォームから希望日を送れます。",
     bookLink: "レッスンを予約する",
     bookPrompt: "すでに生徒登録がお済みの方",
   },
@@ -68,7 +70,7 @@ const ja = {
     doneBody: "レッスン希望を受け付けました。日時が確定しましたらメールにてお知らせします。",
     registerLink: "生徒登録へ進む",
     registerPrompt: "まだ生徒登録をしていない方",
-    registerNote: "予約の前に、生徒登録（お名前・連絡先・楽器）をお願いします。すでに習っている方も登録してください。承認されると予約できるようになります。",
+    registerNote: "はじめての予約は、生徒登録と一緒に希望日を送ってください。すでに習っている方も、まず生徒登録をお願いします。",
   },
   errors: {
     required: "入力してください",
@@ -93,7 +95,7 @@ const ja = {
 const en: LessonCopy = {
   register: {
     title: "Lesson student registration",
-    lead: "Registration form for lessons. Once your registration is approved, you can book lessons with the booking form. We will review your details and contact you by email.",
+    lead: "Registration form for lessons. You can send your preferred lesson dates along with your registration. We will email you when the date and time are confirmed.",
     name: "Full name",
     nameHelp: "When booking, enter this name (or its kana reading)",
     kana: "Name reading in kana (optional)",
@@ -114,8 +116,10 @@ const en: LessonCopy = {
     submit: "Submit registration",
     submitting: "Sending…",
     confirmTitle: "Please check your details",
-    doneTitle: "Registration received",
-    doneBody: "We will review your details and contact you by email. Once approved, you can book lessons.",
+    datesTitle: "Preferred lesson dates",
+    datesHelp: "Along with your registration, choose the days you would like a lesson (up to 5). We will email you when the date and time are confirmed.",
+    doneTitle: "Registration and lesson request received",
+    doneBody: "We will review your details and email you when the lesson date and time are confirmed. From your second lesson, you can send preferred dates with the booking form.",
     bookLink: "Book a lesson",
     bookPrompt: "Already registered as a student?",
   },
@@ -154,7 +158,7 @@ const en: LessonCopy = {
     doneBody: "We have received your lesson request. We will email you when the date and time are confirmed.",
     registerLink: "Register as a student",
     registerPrompt: "Not registered yet?",
-    registerNote: "Please register (name, contact details, instrument) before booking, including current students. Once approved, you can book lessons.",
+    registerNote: "For your first booking, send your preferred dates along with your student registration. Current students also need to register first.",
   },
   errors: {
     required: "Required",

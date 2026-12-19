@@ -438,6 +438,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: delete returns to the trash list`, /\/admin\/inquiries\/\?box=trash$/.test(page.url()), page.url());
 
   });
+  // 生徒登録と一緒に届いた希望日（承認待ちの生徒 st-b の申請 lr-5）: 同じ画面で承認してから確定する（2026-12-19）
+  await section("register-and-book", async () => {
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-5`, { waitUntil: "networkidle" });
+  await page.locator("h2", { hasText: "まず承認" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: request from a pending student shows approval on the same page`, (await page.locator("h2", { hasText: "まず承認" }).count()) === 1);
+  await shot(page, `${vp}-request-approve-and-book`);
+  });
   await section("teachers-students", async () => {
   // 講師: 審査を始める → 状態が変わる
   await page.goto(`${base}/admin/teachers/`, { waitUntil: "networkidle" });
@@ -605,6 +612,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await tf.locator("#reg-email").fill("taiken@example.com");
   await tf.locator("#reg-phone").fill("090-0000-1234");
   await tf.locator('input[name="reg-type"][value="new"]').check();
+  await tf.locator('button[aria-pressed="false"]:not([disabled])').first().click();
   await tf.locator('input[type="checkbox"]').first().check();
   await tf.locator('button[type="submit"]').click();
   await tf.locator("button", { hasText: "登録を申請する" }).click();

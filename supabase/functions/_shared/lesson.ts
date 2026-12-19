@@ -113,13 +113,16 @@ export type MailInput = {
   oldLabel?: string;
   /** 取り消し: キャンセル料あり（1 回分として扱う） */
   charged?: boolean;
+  /** 確定・日時の変更・取り消し: 署名の下に付ける管理人の住所（2026-12-19 運営者の指示。管理画面の「自宅のレッスン場所」）。空なら付けない */
+  footer?: string;
   /** 確定: レッスン場所（自宅の場所の文章、またはその他で管理人が打った場所。2026-12-19）。空なら書かない */
   placeLabel?: string;
   signature: string; // 管理画面の設定（未設定なら「STRAURA」）
 };
 
 export function buildLessonMail(i: MailInput): { subject: string; body: string } {
-  const sig = `\n\n――――――――――\n${i.signature.trim() || "STRAURA"}`;
+  const foot = (i.footer ?? "").trim();
+  const sig = `\n\n――――――――――\n${i.signature.trim() || "STRAURA"}${foot && ["confirm", "move", "cancel"].includes(i.kind) ? `\n${foot}` : ""}`;
   const place = (i.placeLabel ?? "").trim();
   if (i.locale === "en") {
     const hello = `Dear ${i.name},\n\n`;

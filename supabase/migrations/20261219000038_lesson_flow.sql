@@ -264,3 +264,102 @@ end;
 $$;
 revoke all on function public.admin_set_lesson_welcome(text, text) from public, anon;
 grant execute on function public.admin_set_lesson_welcome(text, text) to authenticated;
+
+-- ── 5) 生徒ごとのレッスン場所（2026-12-19 運営者の指示）──────────────
+-- 管理人が生徒の情報に「自宅」か「出張（場所を記入）」を入れておく。確定のときの初期値になる。
+-- place_kind の other は出張（画面の表記）。出張先は lesson_places に覚えて、次から選べる
+alter table public.students add column if not exists place_kind text check (place_kind is null or place_kind in ('home', 'other'));
+alter table public.students add column if not exists place_text text check (place_text is null or char_length(place_text) <= 300);
+
+create or replace function public.admin_lesson_set_student_place(p_id uuid, p_kind text, p_text text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v text := nullif(btrim(coalesce(p_text, '')), '');
+begin
+  if not public.is_admin() then
+    raise exception 'not_admin' using errcode = '42501';
+  end if;
+  if p_kind is null or p_kind not in ('home', 'other') or (p_kind = 'other' and (v is null or char_length(v) > 300)) then
+    raise exception 'invalid' using errcode = '22023';
+  end if;
+  update public.students s set place_kind = p_kind, place_text = case when p_kind = 'other' then v end, updated_at = now()
+   where s.id = p_id and s.deleted_at is null;
+  if not found then
+    raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  if p_kind = 'other' then
+    insert into public.lesson_places (label) values (v)
+      on conflict (label) do update set use_count = public.lesson_places.use_count + 1, last_used_at = now(), hidden = false;
+  end if;
+end;
+$$;
+revoke all on function public.admin_lesson_set_student_place(uuid, text, text) from public, anon;
+grant execute on function public.admin_lesson_set_student_place(uuid, text, text) to authenticated;
+
+-- ── 6) 生徒登録と一緒に希望日を受け付ける（2026-12-19 運営者の指示）──────
+-- 登録したらそのまま予約へ。照合（氏名＋中 4 桁）は要らない（登録した本人の送信のため）。生徒は承認待ちのまま、
+-- 管理人は予約申請の画面で承認と確定を 1 度にする。公開の Edge Function（lesson）からだけ呼ぶ
+create or replace function private.lesson_request_for_student(p_student uuid, p_key uuid, p_candidates jsonb, p_locale text, p_max_days integer)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  -- 登録の送信 ID から、予約申請の送信 ID を決める（送り直しで申請が増えない）
+  v_key uuid := md5(p_key::text || ':request')::uuid;
+  v_student public.students;
+  v_req public.lesson_requests;
+  v_no text;
+  c jsonb;
+  v_day date;
+  v_from time;
+  v_to time;
+  v_n integer := 0;
+begin
+  if exists (select 1 from public.lesson_requests r where r.idempotency_key = v_key) then
+    return 'duplicate';
+  end if;
+  select * into v_student from public.students s where s.id = p_student and s.deleted_at is null;
+  if not found then
+    return 'not_found';
+  end if;
+  if jsonb_typeof(p_candidates) <> 'array' or jsonb_array_length(p_candidates) not between 1 and 5 then
+    return 'invalid';
+  end if;
+  loop
+    v_no := 'LR-' || to_char(now() at time zone 'Asia/Tokyo', 'YYMMDD') || '-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 5));
+    exit when not exists (select 1 from public.lesson_requests r where r.request_no = v_no);
+  end loop;
+  insert into public.lesson_requests (request_no, student_id, status, entered_name, entered_digits, locale, idempotency_key)
+  values (v_no, v_student.id, 'pending', left(v_student.full_name, 100), coalesce(private.phone_middle(v_student.phone_digits), '0000'), case when p_locale = 'en' then 'en' else 'ja' end, v_key)
+  on conflict (idempotency_key) do nothing
+  returning * into v_req;
+  if v_req.id is null then
+    return 'duplicate';
+  end if;
+  for c in select * from jsonb_array_elements(p_candidates) loop
+    v_day := (c ->> 'day')::date;
+    v_from := (c ->> 'from')::time;
+    v_to := (c ->> 'to')::time;
+    if v_day < v_today or v_day > v_today + p_max_days or v_from >= v_to then
+      raise exception 'invalid_candidate' using errcode = '22023';
+    end if;
+    insert into public.lesson_candidates (request_id, day, from_time, to_time) values (v_req.id, v_day, v_from, v_to);
+    v_n := v_n + 1;
+    insert into public.calendar_events (request_id, kind, uid, summary, starts_at, ends_at)
+    values (v_req.id, 'tentative', 'sonaria-' || v_req.request_no || '-' || to_char(v_day, 'YYYYMMDD') || '@sonaria',
+            '【希望】' || v_student.full_name || '｜レッスン',
+            (v_day + v_from) at time zone 'Asia/Tokyo', (v_day + v_to) at time zone 'Asia/Tokyo');
+  end loop;
+  insert into public.lesson_activities (student_id, request_id, kind, note, data)
+  values (v_student.id, v_req.id, 'requested', '生徒登録と一緒に予約申請', jsonb_build_object('candidates', v_n));
+  return 'accepted';
+end;
+$$;
+revoke all on function private.lesson_request_for_student(uuid, uuid, jsonb, text, integer) from public, anon, authenticated;

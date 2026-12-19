@@ -23,6 +23,9 @@ export type Student = {
   approvedAt: string | null;
   /** 新規の生徒か、STRAURA の前から習っている生徒（既存）か（2026-12-19）。null はこの仕組みの前に登録した生徒 */
   studentType?: StudentType | null;
+  /** 生徒ごとのレッスン場所（自宅／出張。管理人が入れる。確定のときの初期値。2026-12-19） */
+  placeKind?: "home" | "other" | null;
+  placeText?: string | null;
 };
 export type StudentType = "new" | "existing";
 
@@ -160,6 +163,8 @@ export interface LessonRepo {
   /** 生徒登録への返事の文例「登録のお礼と予約のご案内」（未登録なら null） */
   getWelcome(): Promise<WelcomeMail | null>;
   setWelcome(v: WelcomeMail): Promise<WelcomeMail>;
+  /** 生徒ごとのレッスン場所（自宅／出張。出張先は覚える） */
+  setStudentPlace(id: string, place: LessonPlaceChoice): Promise<void>;
   /** 新規／既存を直す */
   setStudentType(id: string, type: StudentType): Promise<void>;
   /** 自宅のレッスン場所（場所の名前と住所の文章。確定のメールにそのまま入る）。未登録なら null */

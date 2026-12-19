@@ -88,7 +88,10 @@ Deno.serve(async (req) => {
       const kana = str(body.kana, 100); // ふりがな（任意。予約のときの照合に使う）
       // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。古い画面からの送信は空のまま
       const studentType = body.studentType === "new" || body.studentType === "existing" ? body.studentType : null;
-      const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent"].filter(Boolean);
+      // 登録と一緒に送る希望日（2026-12-19。登録したらそのまま予約へ）。古い画面からの送信は希望日なし
+      const withDates = Array.isArray(body.candidates) && body.candidates.length > 0;
+      const badDates = withDates ? checkCandidates(body.candidates, todayInTokyo(new Date())) : null;
+      const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent", badDates && `candidates:${badDates}`].filter(Boolean);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };
       if (r.r === "rate_limited") return json(429, { error: "rate_limited" }, origin);
@@ -97,6 +100,13 @@ Deno.serve(async (req) => {
         if (kana) await sql`update public.students set name_kana = ${kana} where idempotency_key = ${key}::uuid`;
         if (studentType) await sql`update public.students set student_type = ${studentType} where idempotency_key = ${key}::uuid`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
+        if (s && withDates) {
+          const dates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
+          await sql`select private.lesson_request_for_student(${s.id}::uuid, ${key}::uuid, ${JSON.stringify(dates)}::text::jsonb, ${locale}, ${LESSON_RULES.maxDaysAhead}::int)`;
+          if (testing) await sql`select private.mark_test(md5(${key} || ':request')::uuid)`;
+          // 【希望】の予定を Apple カレンダーへ（未設定なら何もしない）
+          await syncCalendar(sql as never).catch(() => undefined);
+        }
         // 管理人への通知（送り出し口から。文言は next_action_rules）
         await dispatchAdminNotifications(sql as never);
         // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）

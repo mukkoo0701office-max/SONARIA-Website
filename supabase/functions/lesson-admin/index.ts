@@ -75,7 +75,7 @@ async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   const labels = extra.startsAt && extra.endsAt ? confirmLabels(extra.startsAt, extra.endsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : {};
   // 日時の変更: 変更前の日時の表示
   const old = extra.oldStartsAt && extra.oldEndsAt ? confirmLabels(extra.oldStartsAt, extra.oldEndsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : null;
-  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), signature: await signature() });
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), footer: await placeLabel({ kind: "home" }), signature: await signature() });
 }
 
 /** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */

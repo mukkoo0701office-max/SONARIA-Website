@@ -13,10 +13,11 @@ import { BackButton, adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSeco
 import ContractForm from "./ContractForm";
 import LessonActionSheet from "./LessonActionSheet";
 import ReceiptPanel from "./ReceiptPanel";
+import PlacePicker, { placeReady } from "./PlacePicker";
 import { lessonAdminCopy } from "./copy";
 import { mailtoLink } from "../replies/engine";
 import { fillWelcome, hasWelcome, welcomeDefaultSubject } from "./welcomeMail";
-import type { Booking, Contract } from "./types";
+import type { Booking, Contract, LessonPlaceChoice } from "./types";
 
 export default function StudentDetailView() {
   const id = useSearchParams()?.get("id") ?? "";
@@ -147,6 +148,18 @@ export default function StudentDetailView() {
               </div>
               <p className="text-[12px] text-muted">{d.student.studentType ? t.typeHelp : `${t.typeUnset}${t.typeHelp}`}</p>
             </section>
+
+            {/* 生徒ごとのレッスン場所（自宅／出張。2026-12-19）。確定のときの初期値になる */}
+            <StudentPlaceCard key={d.student.id} studentId={d.student.id} initial={d.student.placeKind === "other" && d.student.placeText ? { kind: "other", text: d.student.placeText } : { kind: "home" }} onSaved={(m) => { setMsg(m); data.reload(); }} />
+
+            {d.student.status === "pending" && pending.length > 0 && (
+              <Card title={c.place.approveHere}>
+                <p className="text-[13px]">{c.place.approveHereHelp}</p>
+                <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(pending[0].id)}`} className={`${buttonPrimary} mt-3`}>
+                  {t.confirmOpen}
+                </Link>
+              </Card>
+            )}
 
             {d.student.status === "pending" && (
               <Card title={t.approveTitle}>
@@ -338,5 +351,37 @@ export default function StudentDetailView() {
         )}
       </LoadState>
     </div>
+  );
+}
+
+// 生徒ごとのレッスン場所（自宅／出張）。保存すると、出張先は覚えて次から一覧で選べる
+function StudentPlaceCard({ studentId, initial, onSaved }: { studentId: string; initial: LessonPlaceChoice; onSaved: (msg: string) => void }) {
+  const { locale, repo } = useAdmin();
+  const c = lessonAdminCopy(locale);
+  const [place, setPlace] = useState<LessonPlaceChoice>(initial);
+  const [home, setHome] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  return (
+    <Card title={c.place.studentTitle}>
+      <p className="mb-2 text-[12px] text-muted">{c.place.studentHelp}</p>
+      <PlacePicker idPrefix="student" value={place} onChange={setPlace} onHome={setHome} />
+      {error && <p role="alert" className="mt-2 text-[13px] text-[#8a1c1c]">{error}</p>}
+      <button
+        type="button"
+        disabled={!placeReady(place, home)}
+        className={`${buttonSecondary} mt-3 disabled:opacity-50`}
+        onClick={async () => {
+          setError("");
+          try {
+            await repo!.lessons.setStudentPlace(studentId, place);
+            onSaved(c.place.saved_);
+          } catch {
+            setError(c.student.typeFailed);
+          }
+        }}
+      >
+        {c.place.studentSave}
+      </button>
+    </Card>
   );
 }

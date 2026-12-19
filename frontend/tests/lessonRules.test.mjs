@@ -109,3 +109,10 @@ test("確定のメール: レッスン場所を【レッスン内容】のあと
   assert.doesNotMatch(srv.buildLessonMail({ ...base, placeLabel: "  " }).body, /レッスン場所/);
   assert.match(srv.buildLessonMail({ ...base, locale: "en", placeLabel: "Hall A" }).body, /\[Place\]\nHall A/);
 });
+
+test("メールの署名の下に管理人の住所（確定・変更・取り消しだけ。2026-12-19）", () => {
+  const base = { locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", oldLabel: "x", signature: "STRAURA", footer: "デモ教室\n東京都デモ区1-2-3" };
+  for (const kind of ["confirm", "move", "cancel"]) assert.match(srv.buildLessonMail({ ...base, kind }).body, /――――――――――\nSTRAURA\nデモ教室\n東京都デモ区1-2-3$/);
+  for (const kind of ["reschedule", "message"]) assert.doesNotMatch(srv.buildLessonMail({ ...base, kind, message: "m", formUrl: "u" }).body, /デモ教室/);
+  assert.match(srv.buildLessonMail({ ...base, kind: "confirm", footer: "" }).body, /STRAURA$/);
+});

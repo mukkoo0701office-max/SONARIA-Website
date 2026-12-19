@@ -45,6 +45,12 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
   const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
   const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
+  // 場所の初期値は、生徒の情報に入れた場所（無ければ自宅）
+  useEffect(() => {
+    const st = d?.student;
+    if (!st) return;
+    setPlace(st.placeKind === "other" && st.placeText ? { kind: "other", text: st.placeText } : { kind: "home" });
+  }, [d?.student?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!repo || !d || d.request.candidates.length === 0) return;

@@ -1083,6 +1083,41 @@ if (SERVICE_ROLE_KEY) {
     assert.notEqual((await rpc("admin_set_lesson_welcome", { p_subject: "", p_body: "あ".repeat(4001) })).status, 200);
   });
 
+  await check("レッスン: 生徒登録と一緒に希望日を送る → 承認待ちの生徒の申請。承認してから確定。メールの署名の下に住所。生徒ごとの場所（出張）を覚える", async () => {
+    const key = crypto.randomUUID();
+    const body = { action: "register", locale: "ja", name: "高橋 四郎", kana: "たかはし しろう", email: "shiro@example.com", phone: "080-4444-9999", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(40), from: "10:00", to: "22:00" }, { day: jstDay(41), from: "13:00", to: "18:00" }] };
+    // 希望日の形式違いは登録ごと受け付けない
+    assert.equal((await lessonPost({ ...body, candidates: [{ day: jstDay(-1), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.240" })).status, 400);
+    assert.equal(psql("select count(*) from public.students where email = 'shiro@example.com'"), "0");
+    assert.equal((await lessonPost(body, { key, ip: "198.51.100.241" })).status, 200);
+    assert.equal((await lessonPost(body, { key, ip: "198.51.100.241" })).status, 200); // 送り直しで増えない
+    const sid = psql("select id from public.students where email = 'shiro@example.com'");
+    assert.equal(psql(`select status from public.students where id = '${sid}'`), "pending");
+    assert.equal(psql(`select count(*) from public.lesson_requests where student_id = '${sid}'`), "1");
+    const q = psql(`select id from public.lesson_requests where student_id = '${sid}'`);
+    assert.equal(psql(`select status || '/' || entered_digits || '/' || (select count(*) from public.lesson_candidates c where c.request_id = r.id) from public.lesson_requests r where r.id = '${q}'`), "pending/4444/2");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${q}' and kind = 'tentative' and desired = 'present'`), "2");
+    // 承認前は契約が無いので確定できない → 承認してから確定
+    assert.equal((await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(40), start: "15:00", place: { kind: "home" } })).status, 409);
+    const args = { p_student: sid, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    // 生徒ごとの場所（出張）。管理人だけ・出張先は覚える
+    assert.ok(![200, 204].includes((await rpc("admin_lesson_set_student_place", { p_id: sid, p_kind: "other", p_text: "" })).status));
+    assert.ok([200, 204].includes((await rpc("admin_lesson_set_student_place", { p_id: sid, p_kind: "other", p_text: "高橋さんのお宅" })).status));
+    assert.equal(psql(`select place_kind || '/' || place_text from public.students where id = '${sid}'`), "other/高橋さんのお宅");
+    assert.equal(psql("select count(*) from public.lesson_places where label = '高橋さんのお宅'"), "1");
+    const pv = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(40), start: "15:00", place: { kind: "other", text: "高橋さんのお宅" } })).json();
+    assert.match(pv.body, /【レッスン場所】\n高橋さんのお宅/);
+    assert.match(pv.body, /――――――――――\nSTRAURA\nテスト教室\n東京都テスト区1-2-3$/);
+    const c = await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(40), start: "15:00", place: { kind: "other", text: "高橋さんのお宅" } });
+    assert.equal(c.status, 200, await c.clone().text());
+    assert.equal(psql(`select booked_amount || '/' || first_lesson from public.lesson_bookings where request_id = '${q}'`), "1000/true");
+    // 確定済みの送り直しでは、覚えた場所の回数を増やさない
+    const before = psql("select use_count from public.lesson_places where label = '高橋さんのお宅'");
+    assert.equal((await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(40), start: "15:00", place: { kind: "other", text: "高橋さんのお宅" } })).status, 200);
+    assert.equal(psql("select use_count from public.lesson_places where label = '高橋さんのお宅'"), before);
+  });
+
   await check("テスト送信: 合言葉つきの申込はテストの印・件名に【テスト】・管理画面のリンクを返す。違う合言葉は一般扱い", async () => {
     const r = await testPost("submit", { ...lesson, customer: { ...lesson.customer, email: "t1@example.com" } });
     const j = await r.json();

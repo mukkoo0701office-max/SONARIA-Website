@@ -13,6 +13,7 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import ManualMail from "./ManualMail";
 import DeleteDialog from "../DeleteDialog";
 import LessonActionSheet from "./LessonActionSheet";
+import ContractForm from "./ContractForm";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import PlacePicker, { placeReady } from "./PlacePicker";
@@ -56,6 +57,12 @@ export default function LessonRequestDetailView() {
   const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
   const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
+  // 場所の初期値は、生徒の情報に入れた場所（無ければ自宅）
+  useEffect(() => {
+    const st = d?.student;
+    if (!st) return;
+    setPlace(st.placeKind === "other" && st.placeText ? { kind: "other", text: st.placeText } : { kind: "home" });
+  }, [d?.student?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 開いたとき・データが変わったときに、Apple カレンダーへの同期と通知の送り直しを促す（未設定なら何もしない）
   useEffect(() => {
@@ -162,7 +169,7 @@ export default function LessonRequestDetailView() {
               <Card title={t.student}>
                 <dl className="grid gap-1 text-[14px] sm:grid-cols-[140px_1fr]">
                   <dt className="text-muted">{c.students.cols.name}</dt>
-                  <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>（{d.student.studentNo}）</dd>
+                  <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>{d.student.studentNo ? `（${d.student.studentNo}）` : `（${c.studentStatus[d.student.status]}）`}</dd>
                   <dt className="text-muted">{c.student.email}</dt><dd className="break-all">{d.student.email}</dd>
                   <dt className="text-muted">{t.plan}</dt>
                   <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{t.noContract}</span>}</dd>
@@ -178,6 +185,22 @@ export default function LessonRequestDetailView() {
               </Card>
             )}
 
+            {/* 生徒登録と一緒に届いた希望日（生徒は承認待ち）: ここで承認してから、下で確定する（2026-12-19 運営者の指示「承認とレッスン予約兼用の画面」） */}
+            {d.student && d.student.status === "pending" && d.request.status === "pending" && (
+              <Card title={c.place.approveHere}>
+                <p className="mb-3 text-[12px] text-muted">{c.place.approveHereHelp}</p>
+                <ContractForm
+                  idPrefix="req-approve"
+                  submitLabel={c.student.approve}
+                  onSubmit={async (v) => {
+                    const s = await repo!.lessons.approveStudent(d.student!.id, v);
+                    setFlash({ ok: true, text: `${c.student.approve}: ${s.studentNo}` });
+                    data.reload();
+                  }}
+                />
+              </Card>
+            )}
+
             {/* 確定後: 確定の内容だけ（日時・レッスン・操作）。選ばなかった希望日は出さない */}
             {d.booking && d.booking.status !== "cancelled" && (
               <Card title={t.confirmedTitle}>
@@ -188,7 +211,13 @@ export default function LessonRequestDetailView() {
                     {d.booking.status === "held" && <span className="ml-2 align-middle"><Badge tone="good">{t.heldLabel}</Badge></span>}
                   </dd>
                   <dt className="text-muted">{t.lessonKind}</dt>
-                  <dd>{t.lessonKindValue(c.instruments[d.student?.instrument ?? ""] ?? "", Math.round((new Date(d.booking.endsAt).getTime() - new Date(d.booking.startsAt).getTime()) / 60000))}</dd>
+                  <dd>{t.lessonKindValue(c.instruments[d.student?.instrument ?? ""] ?? "", Math.round((new Date(d.booking.endsAt).getTime() - new Date(d.booking.startsAt).getTime()) / 60000))}{d.booking.firstLesson ? `（${c.place.first}）` : ""}</dd>
+                  {d.booking.placeKind && (
+                    <>
+                      <dt className="text-muted">{c.place.bookingPlace}</dt>
+                      <dd className="whitespace-pre-wrap">{d.booking.placeKind === "home" ? c.place.home : d.booking.placeText}</dd>
+                    </>
+                  )}
                 </dl>
                 {d.booking.status === "booked" && (
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">

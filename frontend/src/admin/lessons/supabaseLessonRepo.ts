@@ -3,7 +3,7 @@ import { callFunction, rest } from "../supabase/client";
 import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, SavedPlace, Student } from "./types";
 // 削除した生徒・予約申請は、読み取りの権限（RLS）で管理画面に出ない（migration 20261201000024）
 
-type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; name_kana?: string | null; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean; student_type?: "new" | "existing" | null };
+type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; name_kana?: string | null; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean; student_type?: "new" | "existing" | null; place_kind?: "home" | "other" | null; place_text?: string | null };
 type ContractRow = { id: string; version: number; plan_type: Contract["plan"]; unit_price: number | null; monthly_fee: number | null; discount: number; discount_reason: string | null; lesson_minutes: number; monthly_count: number | null; ticket_count: number | null; start_date: string; note: string | null; created_at: string; superseded_at: string | null };
 type CandRow = { day: string; from_time: string; to_time: string };
 type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null; is_test?: boolean; lesson_bookings?: { starts_at: string; ends_at: string; status: Booking["status"] }[] | { starts_at: string; ends_at: string; status: Booking["status"] } | null };
@@ -11,7 +11,7 @@ type BookingRow = { id: string; request_id: string; student_id: string; starts_a
 type ReceiptRow = { id: string; receipt_no: string; student_id: string; issued_on: string; payer_name: string; amount: number; description: string; paid_on: string | null; paid_method: Receipt["paidMethod"]; booking_ids: string[] | null; issuer: ReceiptIssuer; created_at: string; voided_at: string | null; void_reason: string | null; students?: { full_name: string; email: string } | null };
 const toReceipt = (r: ReceiptRow): Receipt => ({ id: r.id, receiptNo: r.receipt_no, studentId: r.student_id, issuedOn: r.issued_on, payerName: r.payer_name, amount: r.amount, description: r.description, paidOn: r.paid_on, paidMethod: r.paid_method, bookingIds: r.booking_ids ?? [], issuer: r.issuer, createdAt: r.created_at, voidedAt: r.voided_at, voidReason: r.void_reason });
 
-const toStudent = (r: StudentRow): Student => ({ id: r.id, studentNo: r.student_no, status: r.status, fullName: r.full_name, nameKana: r.name_kana ?? null, email: r.email, phone: r.phone, instrument: r.instrument, applicantNote: r.applicant_note, adminNote: r.admin_note, locale: r.locale, createdAt: r.created_at, approvedAt: r.approved_at, isTest: r.is_test === true, studentType: r.student_type ?? null });
+const toStudent = (r: StudentRow): Student => ({ id: r.id, studentNo: r.student_no, status: r.status, fullName: r.full_name, nameKana: r.name_kana ?? null, email: r.email, phone: r.phone, instrument: r.instrument, applicantNote: r.applicant_note, adminNote: r.admin_note, locale: r.locale, createdAt: r.created_at, approvedAt: r.approved_at, isTest: r.is_test === true, studentType: r.student_type ?? null, placeKind: r.place_kind ?? null, placeText: r.place_text ?? null });
 const toContract = (r: ContractRow): Contract => ({ id: r.id, version: r.version, plan: r.plan_type, unitPrice: r.unit_price, monthlyFee: r.monthly_fee, discount: r.discount, discountReason: r.discount_reason ?? "", minutes: r.lesson_minutes, monthlyCount: r.monthly_count, ticketCount: r.ticket_count, startDate: r.start_date, note: r.note ?? "", createdAt: r.created_at, supersededAt: r.superseded_at });
 const hm = (t: string) => t.slice(0, 5);
 const bookingOf = (r: RequestRow) => {
@@ -149,6 +149,9 @@ export function createSupabaseLessonRepo(): LessonRepo {
     async setWelcome(t) {
       const v = await rest<{ subject?: string; body?: string }>("rpc/admin_set_lesson_welcome", { method: "POST", body: { p_subject: t.subject, p_body: t.body } });
       return { subject: v?.subject ?? "", body: v?.body ?? "" };
+    },
+    async setStudentPlace(id, place) {
+      await rest("rpc/admin_lesson_set_student_place", { method: "POST", body: { p_id: id, p_kind: place.kind, p_text: place.kind === "other" ? place.text : null } });
     },
     async setStudentType(id, type) {
       await rest("rpc/admin_lesson_set_student_type", { method: "POST", body: { p_id: id, p_type: type } });

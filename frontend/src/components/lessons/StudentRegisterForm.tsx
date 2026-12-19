@@ -1,13 +1,15 @@
 "use client";
 import Stepper from "@/components/forms/Stepper";
 
-// レッスンの新規生徒登録（料金・契約は入力させない。承認のときに管理人が設定する）
+// レッスンの生徒登録（料金・契約は入力させない。承認のときに管理人が設定する）
+// 2026-12-19 運営者の指示: 登録したらそのまま予約へ。登録と一緒にレッスンの希望日（最大 5 日）を送り、管理人は 1 つの画面で承認と確定をする
 import Link from "next/link";
 import { useRef, useState } from "react";
+import CandidatePicker, { candidateErrors } from "./CandidatePicker";
 import { lessonCopy } from "@/data/lessonBooking";
 import { pagePaths } from "@/data/site";
 import { sendLesson, type LessonSendResult } from "@/lib/lessons/api";
-import { INSTRUMENTS, phoneDigits, type LessonInstrument } from "@/lib/lessons/rules";
+import { INSTRUMENTS, phoneDigits, type Candidate, type LessonInstrument } from "@/lib/lessons/rules";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
 const field = "w-full rounded-control border border-muted bg-card p-[13px] text-ink";
@@ -26,6 +28,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
   // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。選ぶまでは空
   const [studentType, setStudentType] = useState<"new" | "existing" | "">("");
   const [note, setNote] = useState("");
+  const [picked, setPicked] = useState<Candidate[]>([]);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // 迷惑送信の対策（画面には出さない）
   const [step, setStep] = useState<"edit" | "confirm" | "done">("edit");
@@ -41,13 +44,14 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
     phone: !phoneDigits(phone) ? c.errors.phone : "",
     studentType: !studentType ? c.errors.studentType : "",
     consent: !consent ? c.errors.consent : "",
+    ...candidateErrors(picked, c),
   };
   const hasErrors = Object.values(errors).some(Boolean);
   const err = (k: keyof typeof errors) => (showErrors ? errors[k] : "");
 
   async function submit() {
     setSending(true);
-    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), kana: kana.trim(), email: email.trim(), phone: phone.trim(), studentType, instrument, note: note.trim(), consent, website });
+    const r = await sendLesson({ action: "register", locale: locale === "en" ? "en" : "ja", name: name.trim(), kana: kana.trim(), email: email.trim(), phone: phone.trim(), studentType, instrument, note: note.trim(), consent, website, candidates: picked });
     setSending(false);
     setResult(r);
     if (r === "sent") setStep("done");
@@ -78,6 +82,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       [t.studentType, studentType ? t.studentTypes[studentType] : "—"],
       [t.instrument, t.instruments[instrument]],
       [t.note, note.trim() || "—"],
+      ...picked.map((p): [string, string] => [new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "UTC", month: "long", day: "numeric", weekday: "short" }).format(new Date(`${p.day}T00:00:00Z`)), `${p.from}〜${p.to}`]),
     ];
     return (
       <>
@@ -161,6 +166,12 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
       <Field id="reg-note" label={t.note}>
         <textarea id="reg-note" rows={4} maxLength={2000} placeholder={t.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} className={field} />
       </Field>
+      {/* レッスンの希望日（登録と一緒に送る） */}
+      <div className="grid gap-1 border-t border-line pt-5">
+        <p className="text-[16px] font-bold">{t.datesTitle}</p>
+        <p className="text-[13px] text-muted">{t.datesHelp}</p>
+      </div>
+      <CandidatePicker locale={locale} picked={picked} onChange={setPicked} errorDays={err("days")} errorRange={err("range")} />
       <div className="hidden" aria-hidden="true">
         <label htmlFor="reg-website">website</label>
         <input id="reg-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
