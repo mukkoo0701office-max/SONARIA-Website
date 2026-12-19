@@ -192,6 +192,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   };
 
   return (
+    // 紺の地では共通のフォーカスの印（紺の線）が見えないため、この中の部品は内側にゴールドの線を引く（紺の地で 5.11:1）
     <section aria-roledescription="carousel" aria-label={t.label} className="relative bg-navy py-5 md:py-8" onKeyDown={handleKeyDown}>
       <div className="relative overflow-clip">
         <div
@@ -233,7 +234,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       goTo(k);
                     }
                   }}
-                  className="group relative block overflow-hidden rounded-tag bg-navy"
+                  className="group relative block overflow-hidden rounded-tag bg-navy focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
@@ -269,7 +270,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
           type="button"
           onClick={() => goTo(pos - 1)}
           aria-label={t.prev}
-          className="absolute left-0 top-1/2 hidden h-16 w-16 -translate-x-1/4 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper md:flex"
+          className="absolute left-0 top-1/2 hidden h-16 w-16 -translate-x-1/4 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-navy md:flex"
         >
           <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor" className="ml-3">
             <path d="M1 9 15 1v16z" />
@@ -279,7 +280,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
           type="button"
           onClick={() => goTo(pos + 1)}
           aria-label={t.next}
-          className="absolute right-0 top-1/2 hidden h-16 w-16 -translate-y-1/2 translate-x-1/4 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper md:flex"
+          className="absolute right-0 top-1/2 hidden h-16 w-16 -translate-y-1/2 translate-x-1/4 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-navy md:flex"
         >
           <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor" className="mr-3">
             <path d="M15 9 1 1v16z" />
@@ -309,7 +310,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   onClick={() => goTo(real ? total + i + (pos - total - current) : k)}
                   aria-label={t.goTo(i + 1, t.slides[slide.key].title)}
                   aria-current={real && i === current ? "true" : undefined}
-                  className={`block w-full overflow-hidden rounded-tag transition-opacity ${active ? "ring-2 ring-card" : "opacity-80 hover:opacity-100"}`}
+                  className={`block w-full overflow-hidden rounded-tag transition-opacity focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold ${active ? "ring-2 ring-card" : "opacity-80 hover:opacity-100"}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
