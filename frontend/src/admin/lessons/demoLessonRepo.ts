@@ -111,7 +111,7 @@ export function createDemoLessonRepo(): LessonRepo {
       const s = students.find((x) => x.id === r.studentId)!;
       const subject = kind === "confirm" ? "【STRAURA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【STRAURA】レッスン日程の再調整について" : kind === "move" ? "【STRAURA】レッスン日時変更のお知らせ" : kind === "cancel" ? "【STRAURA】レッスン取り消しのお知らせ" : "【STRAURA】レッスンについてのご連絡";
       const where = kind === "confirm" ? placeText(opts.place) : "";
-      const body = `${s.fullName} 様\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n今回は 1 回分のレッスンとして扱わせていただきます。" : ""}${where ? `\n\n【レッスン場所】\n${where}` : ""}\n\n――――――――――\n${signature ?? "STRAURA"}`;
+      const body = `${s.fullName}さま\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。" : ""}${where ? `\n\n【レッスン場所】${where}` : ""}\n\n${signature ?? "STRAURA"}`;
       return wait({ to: s.email, subject, body, mailReady: false });
     },
     async respond(action, rid, _key, opts) {

@@ -848,9 +848,10 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: crypto.randomUUID(), day: jstDay(5), start: "13:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
     const pv = await (await lessonAdmin({ action: "preview", requestId: reqId, kind: "confirm", day: jstDay(5), start: "13:00" })).json();
     assert.equal(pv.subject, "【STRAURA】レッスン日時確定のお知らせ");
-    assert.match(pv.body, /山田　花子 様/);
+    assert.match(pv.body, /^山田　花子さま\n\nご希望の日程から/);
+    assert.match(pv.body, /日付けが当日となってからのキャンセルは、1回分として扱わせていただきます。/);
     assert.match(pv.body, /13:00〜14:00/);
-    assert.match(pv.body, /ヴァイオリンレッスン（60分）/);
+    assert.match(pv.body, /【レッスン内容】ヴァイオリンレッスン（60分）\n【料金】5,500円\n/); // 単価 6,000 − 割引 500
     assert.equal(pv.mailReady, false);
     const key = crypto.randomUUID();
     const r = await lessonAdmin({ action: "confirm", requestId: reqId, requestKey: key, day: jstDay(5), start: "13:00" });
@@ -915,7 +916,7 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await lessonAdmin({ action: "move", requestId: r3, requestKey: crypto.randomUUID(), day: jstDay(15), start: "10:00" }, "someone@example.com", "someone-pass-123456")).status, 403);
     // 取り消し: 理由とキャンセル料（その都度選ぶ）を記録し、お知らせに「1 回分」
     const cpv = await (await lessonAdmin({ action: "preview", requestId: r3, kind: "cancel", charge: true })).json();
-    assert.match(cpv.body, /1 回分のレッスンとして/);
+    assert.match(cpv.body, /日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。/);
     const res = await lessonAdmin({ action: "cancel", requestId: r3, requestKey: crypto.randomUUID(), charge: true, reason: "student" });
     assert.equal(res.status, 200, await res.clone().text());
     assert.equal(psql(`select status || ':' || cancel_charged || ':' || cancel_reason from public.lesson_bookings where request_id = '${r3}'`), "cancelled:true:student");
@@ -1055,7 +1056,9 @@ if (SERVICE_ROLE_KEY) {
     await lessonPost({ action: "request", name: "鈴木三郎", digits: "7777", candidates: [{ day: jstDay(30), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.231" });
     const q1 = psql(`select id from public.lesson_requests where student_id = '${sid}' order by created_at desc limit 1`);
     const pv = await (await lessonAdmin({ action: "preview", requestId: q1, kind: "confirm", day: jstDay(30), start: "15:00", place: { kind: "home" } })).json();
-    assert.match(pv.body, /【レッスン場所】\nテスト教室\n東京都テスト区1-2-3/);
+    assert.match(pv.body, /【レッスン場所】テスト教室\n東京都テスト区1-2-3\n【料金】1,000円（初回）/);
+    // 自宅で確定するときは、住所を署名の下に重ねない
+    assert.match(pv.body, /STRAURA$/);
     const c1 = await lessonAdmin({ action: "confirm", requestId: q1, requestKey: crypto.randomUUID(), day: jstDay(30), start: "15:00", place: { kind: "home" } });
     assert.equal(c1.status, 200, await c1.clone().text());
     assert.equal(psql(`select booked_amount || '/' || first_lesson || '/' || place_kind from public.lesson_bookings where request_id = '${q1}'`), "1000/true/home");
@@ -1064,7 +1067,7 @@ if (SERVICE_ROLE_KEY) {
     await lessonPost({ action: "request", name: "鈴木三郎", digits: "7777", candidates: [{ day: jstDay(32), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.232" });
     const q2 = psql(`select id from public.lesson_requests where student_id = '${sid}' order by created_at desc limit 1`);
     const pv2 = await (await lessonAdmin({ action: "preview", requestId: q2, kind: "confirm", day: jstDay(32), start: "15:00", place: { kind: "other", text: "テスト会館 第1練習室" } })).json();
-    assert.match(pv2.body, /【レッスン場所】\nテスト会館 第1練習室/);
+    assert.match(pv2.body, /【レッスン場所】テスト会館 第1練習室\n【料金】6,000円\n/);
     const c2 = await lessonAdmin({ action: "confirm", requestId: q2, requestKey: crypto.randomUUID(), day: jstDay(32), start: "15:00", place: { kind: "other", text: "テスト会館 第1練習室" } });
     assert.equal(c2.status, 200, await c2.clone().text());
     assert.equal(psql(`select booked_amount || '/' || first_lesson || '/' || place_kind || '/' || place_text from public.lesson_bookings where request_id = '${q2}'`), "6000/false/other/テスト会館 第1練習室");
@@ -1109,8 +1112,8 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select place_kind || '/' || place_text from public.students where id = '${sid}'`), "other/高橋さんのお宅");
     assert.equal(psql("select count(*) from public.lesson_places where label = '高橋さんのお宅'"), "1");
     const pv = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(40), start: "15:00", place: { kind: "other", text: "高橋さんのお宅" } })).json();
-    assert.match(pv.body, /【レッスン場所】\n高橋さんのお宅/);
-    assert.match(pv.body, /――――――――――\nSTRAURA\nテスト教室\n東京都テスト区1-2-3$/);
+    assert.match(pv.body, /【レッスン場所】高橋さんのお宅\n【料金】1,000円（初回）/);
+    assert.match(pv.body, /\n\nSTRAURA\nテスト教室\n東京都テスト区1-2-3$/);
     const c = await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(40), start: "15:00", place: { kind: "other", text: "高橋さんのお宅" } });
     assert.equal(c.status, 200, await c.clone().text());
     assert.equal(psql(`select booked_amount || '/' || first_lesson from public.lesson_bookings where request_id = '${q}'`), "1000/true");

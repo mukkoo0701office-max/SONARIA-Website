@@ -16,7 +16,7 @@ import ReceiptPanel from "./ReceiptPanel";
 import PlacePicker, { placeReady } from "./PlacePicker";
 import { lessonAdminCopy } from "./copy";
 import { mailtoLink } from "../replies/engine";
-import { fillWelcome, hasWelcome, welcomeDefaultSubject } from "./welcomeMail";
+import { fillWelcome, welcomeOffered, welcomeToUse } from "./welcomeMail";
 import type { Booking, Contract, LessonPlaceChoice } from "./types";
 
 export default function StudentDetailView() {
@@ -25,8 +25,14 @@ export default function StudentDetailView() {
   const c = lessonAdminCopy(locale);
   const t = c.student;
   const data = useAdminData((r) => r.lessons.getStudent(id), [id]);
-  // 生徒登録への返事の文例「登録のお礼と予約のご案内」（2026-12-19）。管理画面「生徒管理」で登録したもの
-  const invite = useAdminData((r) => r.lessons.getWelcome(), []);
+  // 生徒登録への返事の文例「登録のお礼」（2026-12-19）。保存した文面が無ければ標準の文面。住所と署名は管理画面の設定から差し込む
+  const invite = useAdminData(
+    async (r) => {
+      const [w, home, sig] = await Promise.all([r.lessons.getWelcome(), r.lessons.getLessonHome(), r.lessons.getSignature()]);
+      return { mail: welcomeToUse(w), home: home ?? "", signature: sig ?? "" };
+    },
+    [],
+  );
   const [msg, setMsg] = useState("");
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -79,18 +85,20 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
-                {hasWelcome(invite.data) && (
+                {/* 登録のお礼は「初回1,000円」の文が入るので、新規の生徒にだけ出す（2026-12-20） */}
+                {invite.data && welcomeOffered(d.student.studentType) && (
                   <a
-                    href={mailtoLink(d.student.email, fillWelcome(invite.data.subject.trim() || welcomeDefaultSubject.ja, d.student.fullName), fillWelcome(invite.data.body, d.student.fullName))}
+                    href={mailtoLink(d.student.email, fillWelcome(invite.data.mail.subject, d.student.fullName), fillWelcome(invite.data.mail.body, d.student.fullName, invite.data))}
                     className={`${buttonSecondary} min-h-[44px]`}
                   >
                     ✉ {t.invite}
                   </a>
                 )}
               </div>
-              {invite.status === "ready" && !hasWelcome(invite.data) && (
+              {!d.student.studentType && <p className="text-[12px] text-muted">{t.inviteNeedsType}</p>}
+              {invite.data && welcomeOffered(d.student.studentType) && !invite.data.home.trim() && (
                 <p className="text-[12px] text-muted">
-                  <Link href={adminRoutes.students} className="underline">
+                  <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
                     {t.inviteNone}
                   </Link>
                 </p>
