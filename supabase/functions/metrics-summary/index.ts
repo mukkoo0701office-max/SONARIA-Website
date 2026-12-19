@@ -15,6 +15,9 @@ const propertyId = (Deno.env.get("GA4_PROPERTY_ID") ?? "").replace(/^properties\
 const saRaw = Deno.env.get("GA4_SERVICE_ACCOUNT_JSON") ?? "";
 
 const REPO = (Deno.env.get("METRICS_OIDC_REPO") ?? "mukkoo0701office-max/claude-hub").trim();
+// 名前に加えて、リポジトリと持ち主の番号も照らし合わせる（改名や削除のあとに別の人が同じ名前を取っても通さない）
+const REPO_ID = (Deno.env.get("METRICS_OIDC_REPO_ID") ?? "1490486590").trim();
+const OWNER_ID = (Deno.env.get("METRICS_OIDC_OWNER_ID") ?? "265386353").trim();
 const WORKFLOW = (Deno.env.get("METRICS_OIDC_WORKFLOW") ?? ".github/workflows/straura-report.yml").trim();
 
 const json = (status: number, body: unknown) =>
@@ -29,8 +32,10 @@ const b64urlDecode = (s: string) => {
 type Jwk = JsonWebKey & { kid?: string };
 let jwksCache: { keys: Jwk[]; at: number } | null = null;
 
+// force（知らない鍵の番号が来たとき）の取り直しは5分に1回まで。でたらめな番号を連発されても GitHub へ何度も取りに行かない
 async function jwks(force = false): Promise<Jwk[]> {
-  if (!force && jwksCache && Date.now() - jwksCache.at < 3600_000) return jwksCache.keys;
+  const age = jwksCache ? Date.now() - jwksCache.at : Infinity;
+  if (jwksCache && (force ? age < 300_000 : age < 3600_000)) return jwksCache.keys;
   const res = await fetch(`${ISSUER}/.well-known/jwks`, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error(`jwks_${res.status}`);
   const body = (await res.json()) as { keys?: Jwk[] };
@@ -56,7 +61,7 @@ async function verifyOidc(token: string): Promise<string | null> {
   const key = await crypto.subtle.importKey("jwk", { kty: jwk.kty, n: jwk.n, e: jwk.e }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
   if (!ok) return "signature";
-  return checkClaims(claims, Math.floor(Date.now() / 1000), REPO, WORKFLOW);
+  return checkClaims(claims, Math.floor(Date.now() / 1000), REPO, WORKFLOW, REPO_ID, OWNER_ID);
 }
 
 // ── データベースの集計（件数と金額だけ） ──
@@ -81,12 +86,12 @@ async function dbBlock(db: Sql, from: string, to: string) {
     const rows = await db`
       select kind, coalesce(case when kind = 'contact' then payload->>'topic' end, '') as topic, count(*)::int as n
       from public.submissions
-      where not is_test and status <> 'spam' and created_at >= ${s} and created_at < ${e}
+      where not is_test and status <> 'spam' and trashed_at is null and created_at >= ${s} and created_at < ${e}
       group by 1, 2 order by 1, 2`;
     return rows.map((r) => ({ kind: r.kind, topic: r.topic || null, n: r.n }));
   });
 
-  // 入金（カード・振込）。支払いが確かめられた日で数える。円だけ合計し、ドルは件数だけ
+  // 入金（カード・振込）。支払いが確かめられた日で数え、通貨ごとに合計する
   await run("payments", async () => {
     const rows = await db`
       select s.kind, p.currency, count(*)::int as n,
@@ -160,10 +165,13 @@ async function stockBlock(db: Sql) {
     errors.push(`advisory_by_status: ${err instanceof Error ? err.message.slice(0, 120) : "error"}`);
   }
   try {
+    // 対応中（終わっていない・ゴミ箱やしまった箱に入れていない）申込を、種類と状態ごとに
     const o = await db`
-      select kind, count(*)::int as n from public.submissions
-      where not is_test and status in ('new', 'in_progress', 'quoted') group by 1 order by 1`;
-    out.open_submissions = Object.fromEntries(o.map((r) => [r.kind, r.n]));
+      select kind, status, count(*)::int as n from public.submissions
+      where not is_test and trashed_at is null and archived_at is null
+        and status in ('new', 'scheduling', 'quoted', 'awaiting_payment', 'paid', 'booked', 'in_progress', 'submitted', 'under_review', 'changes_requested')
+      group by 1, 2 order by 1, 2`;
+    out.open_submissions = o.map((r) => ({ kind: r.kind, status: r.status, n: r.n }));
   } catch (err) {
     errors.push(`open_submissions: ${err instanceof Error ? err.message.slice(0, 120) : "error"}`);
   }

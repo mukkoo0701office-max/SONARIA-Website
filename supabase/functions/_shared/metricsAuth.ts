@@ -8,7 +8,7 @@ export const MAX_PERIOD_DAYS = 62;
 export type Claims = Record<string, unknown>;
 
 // 発行元・宛先・期限・リポジトリ・ブランチ・ワークフロー・きっかけ。合わなければ理由を返す（null は合格）
-export function checkClaims(c: Claims, now: number, repo: string, workflow: string): string | null {
+export function checkClaims(c: Claims, now: number, repo: string, workflow: string, repoId: string, ownerId: string): string | null {
   if (c.iss !== OIDC_ISSUER) return "iss";
   const aud = Array.isArray(c.aud) ? c.aud : [c.aud];
   if (!aud.includes(METRICS_AUDIENCE)) return "aud";
@@ -16,6 +16,8 @@ export function checkClaims(c: Claims, now: number, repo: string, workflow: stri
   if (typeof c.nbf === "number" && c.nbf > now + 60) return "nbf";
   if (typeof c.iat === "number" && c.iat > now + 60) return "iat";
   if (!repo || c.repository !== repo) return "repository";
+  if (!repoId || String(c.repository_id) !== repoId) return "repository_id";
+  if (!ownerId || String(c.repository_owner_id) !== ownerId) return "repository_owner_id";
   if (c.ref !== "refs/heads/main") return "ref";
   if (c.workflow_ref !== `${repo}/${workflow}@refs/heads/main`) return "workflow_ref";
   if (c.event_name !== "schedule" && c.event_name !== "workflow_dispatch") return "event_name";
