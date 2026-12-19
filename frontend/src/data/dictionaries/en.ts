@@ -475,7 +475,7 @@ export const en: Dictionary = {
           paragraphs: ["1/8, 1/4, 1/2 and 3/4 sizes are available (with case, bow and shoulder rest). Let us know when you apply."],
         },
         { heading: "Lesson fee", paragraphs: ["¥6,000 per lesson (60 minutes, tax included)."] },
-        { heading: "New students", paragraphs: ["For new students, the first lesson is ¥1,000 (tax included). From the second lesson, the lesson fee above applies. After registering as a student, send your preferred dates with the booking form."] },
+        { heading: "New students", paragraphs: ["For students new to STRAURA, the first lesson is ¥1,000 (tax included). From the second lesson, the fee we tell you when your registration is approved applies (normally the lesson fee above). After registering as a student, send your preferred dates with the booking form."] },
         { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the STRAURA curator)."] },
       ],
       footnote: "To take lessons, register as a student and then book on the booking form. Current students also need to register to book. To find teachers who are music university students or graduates, also try Find teachers (free).",

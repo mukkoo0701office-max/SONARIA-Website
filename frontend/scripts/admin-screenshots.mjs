@@ -535,14 +535,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
   await page.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: calendar wish opens the confirm sheet with the day selected`, (await page.locator('dialog[open] button[aria-pressed="true"]').count()) === 1 && (await page.locator("dialog[open] #sheet-start").count()) === 1);
-  // レッスン場所（2026-12-19）: 基本は自宅（登録した文章が見える）。その他は前に使った場所を選べる
-  check(`${vp}: confirm sheet asks the lesson place, home by default`, (await page.locator('dialog[open] input[name="sheet-place"]').first().isChecked()) && (await page.locator("dialog[open] p", { hasText: "デモ教室" }).count()) === 1);
-  await page.locator("dialog[open] label", { hasText: /^その他$/ }).click();
-  await page.locator("dialog[open] button", { hasText: "デモ会館 第1練習室" }).click();
-  await shot(page, `${vp}-calendar-sheet-place`, false);
   await page.locator("dialog[open] button", { hasText: "確定の内容を確認" }).click();
-  await page.locator("dialog[open] button", { hasText: /^確定する$/ }).waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("dialog[open] textarea").last().inputValue()) ?? "").includes("【レッスン場所】\nデモ会館 第1練習室"));
+  await page.locator("dialog[open] textarea").waitFor({ timeout: 5000 }).catch(() => {});
   await page.locator("dialog[open] button", { hasText: /^確定する$/ }).click();
   await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: sheet confirms and offers the mail app`, (await page.locator('dialog[open] [role="status"]', { hasText: "予約を確定しました" }).count()) === 1 && (await page.locator("dialog[open] a", { hasText: "メールアプリで送る" }).count()) === 1);
@@ -648,6 +642,17 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: request page uses the time wheel`, (await page.locator('#start-time [role="option"]').count()) > 3 && (await page.locator('#start-time [aria-selected="true"]').innerText()) === "10:00");
   await noOverflow(page, `${vp} request detail`);
   await shot(page, `${vp}-lesson-request-wheel`);
+  // レッスン場所（2026-12-19）: 基本は自宅（登録した文章が見える）。その他は前に使った場所を選べ、確定のメールに入る
+  check(`${vp}: request page asks the lesson place, home by default`, (await page.locator('input[name="detail-place"]').first().isChecked()) && (await page.locator("p", { hasText: "デモ教室" }).count()) === 1);
+  await page.locator("label", { has: page.locator('input[name="detail-place"]') }).nth(1).click();
+  await page.locator("button", { hasText: "デモ会館 第1練習室" }).click();
+  check(`${vp}: saved place fills the other place`, (await page.locator("#detail-place-text").inputValue()) === "デモ会館 第1練習室");
+  await shot(page, `${vp}-lesson-request-place`);
+  await page.locator("button", { hasText: "確定する（メールを確認）" }).click();
+  await page.locator("#mail-body").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("#mail-body").inputValue().catch(() => "")) ?? "").includes("【レッスン場所】\nデモ会館 第1練習室"));
+  await shot(page, `${vp}-lesson-request-place-mail`, false);
+  await page.locator('[role="dialog"] button, dialog[open] button', { hasText: "閉じる" }).first().click().catch(() => {});
 
   // 生徒管理: 在籍 → 休止 → 承認待ち（バッジ）→ 却下
   await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });

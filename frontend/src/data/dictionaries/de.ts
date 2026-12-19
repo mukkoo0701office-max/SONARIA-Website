@@ -474,7 +474,7 @@ export const de: Dictionary = {
           paragraphs: ["Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
         },
         { heading: "Unterrichtsgebühr", paragraphs: ["6.000 Yen pro Unterrichtsstunde (60 Minuten, inkl. Steuer)."] },
-        { heading: "Neue Schülerinnen und Schüler", paragraphs: ["Für neue Schülerinnen und Schüler kostet die erste Unterrichtsstunde 1.000 Yen (inkl. Steuer). Ab der zweiten Stunde gilt die oben genannte Unterrichtsgebühr. Registrieren Sie sich als Schüler und senden Sie dann Ihre Wunschtermine über das Buchungsformular."] },
+        { heading: "Neue Schülerinnen und Schüler", paragraphs: ["Für Schülerinnen und Schüler, die neu bei STRAURA sind, kostet die erste Unterrichtsstunde 1.000 Yen (inkl. Steuer). Ab der zweiten Stunde gilt die Gebühr, die wir Ihnen bei der Bestätigung Ihrer Registrierung mitteilen (in der Regel die oben genannte Unterrichtsgebühr). Registrieren Sie sich als Schüler und senden Sie dann Ihre Wunschtermine über das Buchungsformular."] },
         { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt."] },
       ],
       footnote: "Für den Unterricht registrieren Sie sich als Schüler und buchen dann über das Buchungsformular. Auch bisherige Schüler registrieren sich zum Buchen. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",

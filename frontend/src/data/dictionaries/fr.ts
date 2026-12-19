@@ -474,7 +474,7 @@ export const fr: Dictionary = {
           paragraphs: ["Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
         },
         { heading: "Tarif des cours", paragraphs: ["6 000 yens par cours (60 minutes, taxes comprises)."] },
-        { heading: "Nouveaux élèves", paragraphs: ["Pour les nouveaux élèves, le premier cours coûte 1 000 yens (taxes comprises). À partir du deuxième cours, le tarif ci-dessus s’applique. Inscrivez-vous comme élève, puis envoyez vos dates souhaitées avec le formulaire de réservation."] },
+        { heading: "Nouveaux élèves", paragraphs: ["Pour les nouveaux élèves de STRAURA, le premier cours coûte 1 000 yens (taxes comprises). À partir du deuxième cours, le tarif applicable est celui que nous vous indiquons à l’approbation de votre inscription (en général, le tarif ci-dessus). Inscrivez-vous comme élève, puis envoyez vos dates souhaitées avec le formulaire de réservation."] },
         { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA)."] },
       ],
       footnote: "Pour suivre des cours, inscrivez-vous comme élève puis réservez via le formulaire de réservation. Les élèves actuels s’inscrivent aussi pour réserver. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",

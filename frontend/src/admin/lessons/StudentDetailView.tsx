@@ -131,9 +131,13 @@ export default function StudentDetailView() {
                     type="button"
                     aria-pressed={d.student.studentType === k}
                     onClick={async () => {
-                      await repo!.lessons.setStudentType(d.student.id, k);
-                      setMsg(t.typeSaved);
-                      data.reload();
+                      try {
+                        await repo!.lessons.setStudentType(d.student.id, k);
+                        setMsg(t.typeSaved);
+                        data.reload();
+                      } catch {
+                        setMsg(t.typeFailed);
+                      }
                     }}
                     className={`min-h-[44px] rounded-full border px-4 text-[14px] ${d.student.studentType === k ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card"}`}
                   >

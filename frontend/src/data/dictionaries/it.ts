@@ -474,7 +474,7 @@ export const it: Dictionary = {
           paragraphs: ["Sono disponibili le misure 1/8, 1/4, 1/2 e 3/4 (con astuccio, archetto e spalliera). Segnalalo al momento dell’iscrizione."],
         },
         { heading: "Costo delle lezioni", paragraphs: ["6.000 yen a lezione (60 minuti, tasse incluse)."] },
-        { heading: "Nuovi allievi", paragraphs: ["Per i nuovi allievi, la prima lezione costa 1.000 yen (tasse incluse). Dalla seconda lezione si applica il costo indicato sopra. Registrati come allievo e invia le date preferite con il modulo di prenotazione."] },
+        { heading: "Nuovi allievi", paragraphs: ["Per i nuovi allievi di STRAURA, la prima lezione costa 1.000 yen (tasse incluse). Dalla seconda lezione si applica il costo che ti comunichiamo all’approvazione della registrazione (di norma, il costo indicato sopra). Registrati come allievo e invia le date preferite con il modulo di prenotazione."] },
         { heading: "Insegnante", paragraphs: ["Le lezioni sono tenute direttamente da un diplomato della Tokyo University of the Arts (il curatore di STRAURA)."] },
       ],
       footnote: "Per seguire le lezioni, registrati come allievo e prenota dal modulo di prenotazione. Anche gli allievi attuali si registrano per prenotare. Per trovare insegnanti che studiano o si sono diplomati in un’università di musica, prova anche «Trova insegnanti» (gratis).",

@@ -113,7 +113,7 @@ async function deliver(id: string, to: string, mail: { subject: string; body: st
   }
 }
 
-const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours"];
+const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours", "no_home_place"];
 
 // 確定・日時の変更の前の確認（2026-12-01 運営者の指示）: レッスン提供時間（10:00〜22:00）に収まり、ほかの確定レッスンと重ならないこと
 async function checkSlot(requestId: string, day: string, start: string, minutes: number) {
@@ -219,9 +219,11 @@ Deno.serve(async (req) => {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
       // 同じ操作の送り直し（確定済み）は確認しない
       if (info.status !== "confirmed") await checkSlot(id, day, start, info.minutes ?? 60);
-      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { starts_at: string; ends_at: string; minutes?: number; amount?: number } }).r;
-      // 場所を予約に記録する（その他は覚えて、次から選べるようにする）。同じ操作の送り直しでも同じ値なので問題ない
-      if (place) await sql`select private.lesson_set_place(${id}::uuid, ${place.kind}, ${place.kind === "other" ? place.text : null})`;
+      // 自宅を選んだのに自宅の場所が未登録なら、確定しない（場所の無いメールを送らない）
+      if (info.status !== "confirmed" && place?.kind === "home" && !(await placeLabel(place))) throw new Error("no_home_place");
+      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { already?: boolean; starts_at: string; ends_at: string; minutes?: number; amount?: number } }).r;
+      // 場所を予約に記録する（その他は覚えて、次から選べるようにする）。確定済みの送り直しでは記録し直さない（使った回数を増やさない）
+      if (place && !r.already) await sql`select private.lesson_set_place(${id}::uuid, ${place.kind}, ${place.kind === "other" ? place.text : null})`;
       const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60, place }));
       return json(200, { booking: r, mail: await recordAndSend(key, user, info, "confirm", mail) }, origin);
     }
