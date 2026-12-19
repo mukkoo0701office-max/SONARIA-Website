@@ -1,4 +1,5 @@
 // レッスン予約・生徒管理（管理画面）の型。データベースの表（supabase/migrations/20261129000012_lessons.sql）に対応
+import type { TrialInvite } from "./trialInvite";
 export type PlanType = "single" | "monthly" | "ticket" | "custom";
 export type StudentStatus = "pending" | "active" | "archived" | "rejected";
 export type RequestStatus = "pending" | "unmatched" | "confirmed" | "reschedule" | "cancelled" | "closed";
@@ -144,6 +145,9 @@ export interface LessonRepo {
   getReceiptIssuer(): Promise<ReceiptIssuer | null>;
   setReceiptIssuer(v: ReceiptIssuer): Promise<ReceiptIssuer>;
   setSignature(text: string): Promise<string | null>;
+  /** 生徒登録への返事の文例「体験レッスンのご案内」（未登録なら null） */
+  getTrialInvite(): Promise<TrialInvite | null>;
+  setTrialInvite(v: TrialInvite): Promise<TrialInvite>;
   /** 予約申請の削除（ソフトデリート。これからの確定レッスンは取り消し・メールは送らない）。取り消した件数を返す */
   deleteRequest(id: string): Promise<{ cancelled: number }>;
   /** 生徒の削除（その生徒の予約申請も削除。領収書・実施済みの記録は残す） */

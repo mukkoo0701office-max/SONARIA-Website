@@ -1,6 +1,7 @@
 // レッスン予約・生徒管理のデモ（管理画面のデモモードだけ。架空のデータ。本番のビルドには管理画面ごと含まれない）
 import { startOptions } from "@/lib/lessons/rules";
 import type { Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
+import type { TrialInvite } from "./trialInvite";
 
 const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 120));
 const iso = () => new Date().toISOString();
@@ -37,6 +38,8 @@ export function createDemoLessonRepo(): LessonRepo {
   const mails: (MailRecord & { requestId: string })[] = [];
   const calendar: (CalendarSync & { requestId: string })[] = [];
   let signature: string | null = "STRAURA";
+  // デモでは文例を入れておかない（住所・連絡先の入った文面を作らない）
+  let trialInvite: TrialInvite | null = null;
   const current = (sid: string) => contracts.find((c) => c.studentId === sid && !c.supersededAt) ?? null;
   const addContract = (sid: string, c: ContractInput) => {
     const prev = contracts.filter((x) => x.studentId === sid);
@@ -210,6 +213,11 @@ export function createDemoLessonRepo(): LessonRepo {
     async setSignature(text) {
       signature = text.trim() || null;
       return wait(signature);
+    },
+    getTrialInvite: async () => wait(trialInvite),
+    async setTrialInvite(v) {
+      trialInvite = { subject: v.subject.trim(), body: v.body.trim() };
+      return wait(trialInvite);
     },
   };
 }

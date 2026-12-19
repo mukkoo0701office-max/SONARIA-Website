@@ -142,5 +142,13 @@ export function createSupabaseLessonRepo(): LessonRepo {
     async setSignature(text) {
       return (await rest<string | null>("rpc/admin_set_setting", { method: "POST", body: { p_key: "mail_signature", p_value: text } })) ?? null;
     },
+    async getTrialInvite() {
+      const v = await rest<{ subject?: string; body?: string } | null>("rpc/admin_get_trial_invite", { method: "POST", body: {} });
+      return v ? { subject: v.subject ?? "", body: v.body ?? "" } : null;
+    },
+    async setTrialInvite(t) {
+      const v = await rest<{ subject?: string; body?: string }>("rpc/admin_set_trial_invite", { method: "POST", body: { p_subject: t.subject, p_body: t.body } });
+      return { subject: v?.subject ?? "", body: v?.body ?? "" };
+    },
   };
 }

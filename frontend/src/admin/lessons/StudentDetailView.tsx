@@ -14,6 +14,8 @@ import ContractForm from "./ContractForm";
 import LessonActionSheet from "./LessonActionSheet";
 import ReceiptPanel from "./ReceiptPanel";
 import { lessonAdminCopy } from "./copy";
+import { mailtoLink } from "../replies/engine";
+import { fillTrialInvite, hasTrialInvite, trialInviteDefaultSubject } from "./trialInvite";
 import type { Booking, Contract } from "./types";
 
 export default function StudentDetailView() {
@@ -22,6 +24,8 @@ export default function StudentDetailView() {
   const c = lessonAdminCopy(locale);
   const t = c.student;
   const data = useAdminData((r) => r.lessons.getStudent(id), [id]);
+  // 生徒登録への返事の文例「体験レッスンのご案内」（2026-12-19）。管理画面「生徒管理」で登録したもの
+  const invite = useAdminData((r) => r.lessons.getTrialInvite(), []);
   const [msg, setMsg] = useState("");
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -73,7 +77,22 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
+                {hasTrialInvite(invite.data) && (
+                  <a
+                    href={mailtoLink(d.student.email, fillTrialInvite(invite.data.subject.trim() || trialInviteDefaultSubject.ja, d.student.fullName), fillTrialInvite(invite.data.body, d.student.fullName))}
+                    className={`${buttonSecondary} min-h-[44px]`}
+                  >
+                    ✉ {t.invite}
+                  </a>
+                )}
               </div>
+              {invite.status === "ready" && !hasTrialInvite(invite.data) && (
+                <p className="text-[12px] text-muted">
+                  <Link href={adminRoutes.students} className="underline">
+                    {t.inviteNone}
+                  </Link>
+                </p>
+              )}
               <p className="text-[14px]">
                 {c.instruments[d.student.instrument] ?? d.student.instrument}
                 {current && <span className="text-muted">・{contractLine(current)}</span>}

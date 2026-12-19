@@ -470,6 +470,29 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
   });
+  // 生徒登録への返事の文例「体験レッスンのご案内」（2026-12-19）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
+  await section("trial-invite", async () => {
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  const none = page.locator("a", { hasText: "体験レッスンの案内の文例が未登録です" });
+  await none.waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: trial invite shows the not-saved note`, (await none.count()) === 1 && (await page.locator("a", { hasText: "体験レッスンの案内を送る" }).count()) === 0);
+  await none.click();
+  await page.locator("#trial-invite-body").waitFor({ timeout: 5000 });
+  await page.fill("#trial-invite-subject", "");
+  await page.fill("#trial-invite-body", "○○ ○○○さま\n\nこの度は、レッスンにご興味をお持ちいただき、ありがとうございます！\n\n【予約リンク】\nhttps://straura.jp/ja/lessons/book/\n\n（デモの文例）");
+  await page.locator("button", { hasText: "文例を保存" }).click();
+  await page.locator("text=保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
+  await page.locator("#trial-invite-body").scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-trial-invite-settings`, false);
+  await page.locator('a[href*="/admin/students/detail/?id=st-a"]:visible').first().click();
+  const send = page.locator("a", { hasText: "体験レッスンの案内を送る" });
+  await send.waitFor({ timeout: 5000 }).catch(() => {});
+  const href = (await send.first().getAttribute("href")) ?? "";
+  const subject = decodeURIComponent((href.split("subject=")[1] ?? "").split("&")[0]);
+  const body = decodeURIComponent(href.split("&body=")[1] ?? "");
+  check(`${vp}: trial invite opens mail to the student with the name filled`, href.startsWith("mailto:demo-hanako@example.com?subject=") && subject === "【STRAURA】体験レッスンのご案内" && body.startsWith("デモ 花子さま\r\n\r\nこの度は") && body.includes("https://straura.jp/ja/lessons/book/"), `${subject} / ${body.slice(0, 20)}`);
+  await shot(page, `${vp}-trial-invite-student`, false);
+  });
   await section("calendar-lessons", async () => {
   // カレンダー: 週・日に切り替え
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
