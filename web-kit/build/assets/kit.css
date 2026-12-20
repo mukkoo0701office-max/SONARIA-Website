@@ -244,8 +244,6 @@ input[type="date"], input[type="tel"] { width: 100%; min-height: 48px; padding: 
 .kit-work-body { margin: 6px 0 0; font-size: 14px; color: var(--muted); max-width: 38em; }
 .kit-work-action { margin: 0; }
 .kit-work-action .btn { min-height: 44px; padding: 0 20px; }
-/* 外のサイトへ出る印（右上向きのかぎ） */
-.kit-work-action .btn::after { content: ""; width: 7px; height: 7px; margin-left: 4px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
 @media (min-width: 760px) { .kit-work { grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 28px 0; } }
 .layout-modern .kit-work-title { font-size: 26px; letter-spacing: -.02em; }
 
