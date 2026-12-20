@@ -36,7 +36,12 @@
       <tbody>
         <tr><td>文章・料金・営業時間・お知らせ・よくある質問の変更</td><td><code>content.js</code> を直す（AI に頼むか、直接直す）</td></tr>
         <tr><td>写真の追加・差し替え</td><td>images フォルダに入れて、<code>content.js</code> にファイル名を書く</td></tr>
-        <tr><td>部品（紹介・料金表・ギャラリーなど 14 種類）の追加・並び替え</td><td><code>content.js</code> の <code>sections</code></td></tr>
+        <tr><td>部品（紹介・料金表・ギャラリー・予定・時間割・取り扱いなど 21 種類）の追加・並び替え</td><td><code>content.js</code> の <code>sections</code></td></tr>
+        <tr><td>公演・行事の予定の追加（過ぎた予定は自動で「これまで」に回ります）</td><td><code>content.js</code> の <code>events</code></td></tr>
+        <tr><td>時間割の空き、取り扱いの品と価格、音源・動画のリンクの変更</td><td><code>content.js</code> の <code>timetable</code>・<code>catalog</code>・<code>works</code></td></tr>
+        <tr><td>予約・相談フォームの時間帯や種類の変更</td><td><code>content.js</code> の <code>booking-form</code></td></tr>
+        <tr><td>いちばん上の帯のお知らせ（臨時休業など）を出す・消す</td><td><code>content.js</code> の <code>notice</code></td></tr>
+        <tr><td>ホームのいちばん上の型を選び直す（左右に分ける・中央に寄せる・全幅の写真）</td><td><code>content.js</code> の <code>hero</code></td></tr>
         <tr><td>ページの追加・入れ替え（5 ページまで）</td><td><code>content.js</code> の <code>pages</code></td></tr>
         <tr><td>ボタンとリンクの色を 1 色だけ変える</td><td><code>content.js</code> の <code>accentColor</code>（濃い色だけ）</td></tr>
         <tr><td>デザインを 3 種類（classic・modern・natural）から選び直す</td><td><code>content.js</code> の <code>template</code></td></tr>
@@ -48,8 +53,9 @@
   <h2 id="cannot">この作りではできないこと</h2>
   <ul>
     <li>6 ページ目以降のページ（STRAURA の追加の見積もり）</li>
-    <li>予約システム・会員のログイン・ネットショップの決済・ブログの仕組み</li>
-    <li>14 種類以外の部品や、デザインそのものの作り替え</li>
+    <li>空き枠を自動で管理する予約システム・会員のログイン・ネットショップの決済・ブログの仕組み（予約・相談フォームは、候補の日時が届くだけです。日時はお返事で確定します）</li>
+    <li>ページの中への動画・音源・地図の埋め込み（外のサイトへのリンクは置けます）</li>
+    <li>21 種類以外の部品や、デザインそのものの作り替え</li>
     <li>3 種類のデザインの用意した配色以外の色づかい（1 色の差し替えを除く）</li>
   </ul>
   <p>必要になったときは、STRAURA にご相談ください。</p>

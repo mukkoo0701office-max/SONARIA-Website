@@ -45,6 +45,13 @@
     <li><a href="#price">料金を変える</a></li>
     <li><a href="#news">お知らせを足す</a></li>
     <li><a href="#photo">写真を差し替える</a></li>
+    <li><a href="#event">公演・行事の予定を足す</a></li>
+    <li><a href="#timetable">時間割の空きを変える</a></li>
+    <li><a href="#catalog">取り扱い（商品）を足す・変える</a></li>
+    <li><a href="#works">音源・動画のリンクを足す</a></li>
+    <li><a href="#people">講師・スタッフを足す</a></li>
+    <li><a href="#booking">予約・相談フォームの時間帯を変える</a></li>
+    <li><a href="#notice">いちばん上の帯にお知らせを出す・消す</a></li>
     <li><a href="#page">ページを足す（5 つまで）</a></li>
     <li><a href="#wording">文章の言い回しを整える</a></li>
     <li><a href="#layout">レイアウトの並び替え</a></li>
@@ -96,6 +103,94 @@
 写真の説明（alt）は、写っているものをもとに短く書いてください。</pre>
   </div>
   <p>ファイル名は、GitHub の images フォルダに表示されている名前を、大文字・小文字まで同じに書いてください。</p>
+
+  <h2 id="event">公演・行事の予定を足す</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>予定</span><button type="button" class="copy-btn" aria-controls="p-event">コピー</button></div>
+    <pre id="p-event">【直したい内容】
+予定を 1 件足してください。
+・日付：［2027-03-20］
+・時間：［14:00 開演（13:30 開場）］
+・題名：［春の発表会］
+・会場：［○○ホール］
+・料金：［入場無料］
+・説明：［生徒のみなさんがピアノとうたを披露します。］
+［・プログラム：1 行に 1 曲で書きます］
+曜日は書かないでください（自動で付きます）。書いていない項目は、空のままにしてください。</pre>
+  </div>
+  <p>日付が過ぎた予定は、自動で「これまで」に回ります。古い予定を消したいときは「［2026-07-19］の予定を消して」と書き加えます。予定は 30 件まで載せられます。</p>
+
+  <h2 id="timetable">時間割の空きを変える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>時間割</span><button type="button" class="copy-btn" aria-controls="p-timetable">コピー</button></div>
+    <pre id="p-timetable">【直したい内容】
+時間割を次のとおりに変えてください。
+・［火曜 16:15〜17:00 のこどもピアノ］を［満席］に
+・［水曜 10:30〜11:15 に「大人の月2回」（担当：○○）］を足して、空きは［空きあり］に
+書いていない枠は変えないでください。</pre>
+  </div>
+  <p>空きの表示は「空きあり」「残りわずか」「満席」の 3 つです。表示しない枠は「空きの表示なし」と書きます。</p>
+
+  <h2 id="catalog">取り扱い（商品）を足す・変える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>取り扱い</span><button type="button" class="copy-btn" aria-controls="p-catalog">コピー</button></div>
+    <pre id="p-catalog">【直したい内容】
+取り扱いの［アップライトピアノ］に、次の 1 点を足してください。
+・名前：［国産アップライト 高さ125cm・黒］
+・説明：［1990年代製。鍵盤を調整済みです。］
+・価格：［420000］円（「お問い合わせください」のように文字で出すときは、そう書きます）
+・札：［新入荷］（不要なら書かない）
+また、［国産アップライト 高さ121cm・木目］は売れたので消してください。</pre>
+  </div>
+  <p>購入のボタンやカートは作れません。一覧の下のボタンから、お問い合わせや予約のページへ進む形になります。</p>
+
+  <h2 id="works">音源・動画のリンクを足す</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>音源・動画</span><button type="button" class="copy-btn" aria-controls="p-works">コピー</button></div>
+    <pre id="p-works">【直したい内容】
+音源・動画の一覧に、次の 1 件を足してください。
+・種類：［動画］（音源・動画・楽譜・記事のどれか）
+・題名：［夜想曲 第2番］
+・補足：［2026年10月のリサイタル・5分］
+・リンク先：［https://…（YouTube などの URL をそのまま貼ります）］
+・ボタンの文字：［動画を見る］
+リンク先の URL は、私が書いたものをそのまま使ってください。</pre>
+  </div>
+  <p>ページの中に動画や音源を埋め込むことはできません。ボタンを押すと、外のサイトが開きます。</p>
+
+  <h2 id="people">講師・スタッフを足す</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>人の紹介</span><button type="button" class="copy-btn" aria-controls="p-people">コピー</button></div>
+    <pre id="p-people">【直したい内容】
+［講師紹介］に、次の 1 人を足してください。
+・名前：［○○ ○○］（ふりがな：［○○ ○○］）
+・肩書き：［ピアノ］
+・札：［こどもピアノ］［火・木］
+・紹介文：［ここに紹介文を書きます］
+［・写真：images/teacher-3.jpg（写っているもの：○○）］
+経歴や資格は、私が書いたものだけを使い、足りなければ質問してください。</pre>
+  </div>
+  <p>写真は無くても表示できます。写真を載せるときは、ご本人の承諾を得てください。</p>
+
+  <h2 id="booking">予約・相談フォームの時間帯を変える</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>予約フォーム</span><button type="button" class="copy-btn" aria-controls="p-booking">コピー</button></div>
+    <pre id="p-booking">【直したい内容】
+予約・相談フォームで選べる時間帯を、次のとおりに変えてください。
+［10:00〜12:00、13:00〜15:00、15:00〜17:00］
+選べる「ご用件」に［出張の相談］を足してください。
+フォームの送信先（forms）は変えないでください。</pre>
+  </div>
+  <p>このフォームは、候補の日時を 3 つまで送ってもらうものです。空き枠の管理はしません。日時は、お返事で確定します。</p>
+
+  <h2 id="notice">いちばん上の帯にお知らせを出す・消す</h2>
+  <div class="prompt">
+    <div class="prompt-bar"><span>帯のお知らせ</span><button type="button" class="copy-btn" aria-controls="p-notice">コピー</button></div>
+    <pre id="p-notice">【直したい内容】
+ページのいちばん上の帯（notice）に、次の 1 行を出してください。
+［1月1日から3日はお休みです。］</pre>
+  </div>
+  <p>消すときは「いちばん上の帯（notice）を消してください」と頼みます。帯は 60 文字までです。</p>
 
   <h2 id="page">ページを足す（5 つまで）</h2>
   <p>ページは 5 つまでです。見本のように 5 つあるときは、足す代わりにどれかと入れ替えるか、まとめます。6 つ目からは STRAURA の追加の見積もりになります。</p>
