@@ -13,8 +13,11 @@ import { BackButton, adminRoutes, Badge, buttonDanger, buttonPrimary, buttonSeco
 import ContractForm from "./ContractForm";
 import LessonActionSheet from "./LessonActionSheet";
 import ReceiptPanel from "./ReceiptPanel";
+import PlacePicker, { placeReady } from "./PlacePicker";
 import { lessonAdminCopy } from "./copy";
-import type { Booking, Contract } from "./types";
+import { mailtoLink } from "../replies/engine";
+import { fillWelcome, welcomeOffered, welcomeToUse } from "./welcomeMail";
+import type { Booking, Contract, LessonPlaceChoice } from "./types";
 
 export default function StudentDetailView() {
   const id = useSearchParams()?.get("id") ?? "";
@@ -22,6 +25,14 @@ export default function StudentDetailView() {
   const c = lessonAdminCopy(locale);
   const t = c.student;
   const data = useAdminData((r) => r.lessons.getStudent(id), [id]);
+  // 生徒登録への返事の文例「登録のお礼」（2026-12-19）。保存した文面が無ければ標準の文面。住所と署名は管理画面の設定から差し込む
+  const invite = useAdminData(
+    async (r) => {
+      const [w, home, sig] = await Promise.all([r.lessons.getWelcome(), r.lessons.getLessonHome(), r.lessons.getSignature()]);
+      return { mail: welcomeToUse(w), home: home ?? "", signature: sig ?? "" };
+    },
+    [],
+  );
   const [msg, setMsg] = useState("");
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -47,7 +58,8 @@ export default function StudentDetailView() {
   const counts = (() => {
     if (!d || !current) return null;
     const month = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date()).slice(0, 7);
-    const counted = d.bookings.filter((b) => b.status !== "cancelled" || b.cancelCharged);
+    // 新規の生徒の初回（1,000 円）は契約の回数に数えない（2026-12-19）
+    const counted = d.bookings.filter((b) => !b.firstLesson && (b.status !== "cancelled" || b.cancelCharged));
     const inMonth = counted.filter((b) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(b.startsAt)).startsWith(month)).length;
     const sinceStart = counted.filter((b) => b.startsAt.slice(0, 10) >= current.startDate).length;
     return [current.plan === "monthly" || current.monthlyCount ? t.thisMonth(inMonth, current.monthlyCount) : null, current.plan === "ticket" && current.ticketCount != null ? t.ticketsLeft(Math.max(current.ticketCount - sinceStart, 0)) : null].filter(Boolean).join(" ／ ");
@@ -73,7 +85,24 @@ export default function StudentDetailView() {
                     ☎ {t.call}
                   </a>
                 )}
+                {/* 登録のお礼は「初回1,000円」の文が入るので、新規の生徒にだけ出す（2026-12-20） */}
+                {invite.data && welcomeOffered(d.student.studentType) && (
+                  <a
+                    href={mailtoLink(d.student.email, fillWelcome(invite.data.mail.subject, d.student.fullName), fillWelcome(invite.data.mail.body, d.student.fullName, invite.data))}
+                    className={`${buttonSecondary} min-h-[44px]`}
+                  >
+                    ✉ {t.invite}
+                  </a>
+                )}
               </div>
+              {!d.student.studentType && <p className="text-[12px] text-muted">{t.inviteNeedsType}</p>}
+              {invite.data && welcomeOffered(d.student.studentType) && !invite.data.home.trim() && (
+                <p className="text-[12px] text-muted">
+                  <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
+                    {t.inviteNone}
+                  </Link>
+                </p>
+              )}
               <p className="text-[14px]">
                 {c.instruments[d.student.instrument] ?? d.student.instrument}
                 {current && <span className="text-muted">・{contractLine(current)}</span>}
@@ -100,6 +129,45 @@ export default function StudentDetailView() {
                 <p className="w-full text-[12px] text-muted">{t.kanaHelp}</p>
               </form>
             </section>
+
+            {/* 新規／既存（2026-12-19）。生徒が登録で選んだもの。管理人が直せる */}
+            <section aria-label={t.typeTitle} className="grid gap-2 rounded-card border border-line bg-card px-4 py-3">
+              <p className="text-[13px] font-semibold">{t.typeTitle}</p>
+              <div role="group" aria-label={t.typeTitle} className="flex flex-wrap gap-2">
+                {(["new", "existing"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={d.student.studentType === k}
+                    onClick={async () => {
+                      try {
+                        await repo!.lessons.setStudentType(d.student.id, k);
+                        setMsg(t.typeSaved);
+                        data.reload();
+                      } catch {
+                        setMsg(t.typeFailed);
+                      }
+                    }}
+                    className={`min-h-[44px] rounded-full border px-4 text-[14px] ${d.student.studentType === k ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card"}`}
+                  >
+                    {t.types[k]}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[12px] text-muted">{d.student.studentType ? t.typeHelp : `${t.typeUnset}${t.typeHelp}`}</p>
+            </section>
+
+            {/* 生徒ごとのレッスン場所（自宅／出張。2026-12-19）。確定のときの初期値になる */}
+            <StudentPlaceCard key={d.student.id} studentId={d.student.id} initial={d.student.placeKind === "other" && d.student.placeText ? { kind: "other", text: d.student.placeText } : { kind: "home" }} onSaved={(m) => { setMsg(m); data.reload(); }} />
+
+            {d.student.status === "pending" && pending.length > 0 && (
+              <Card title={c.place.approveHere}>
+                <p className="text-[13px]">{c.place.approveHereHelp}</p>
+                <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(pending[0].id)}`} className={`${buttonPrimary} mt-3`}>
+                  {t.confirmOpen}
+                </Link>
+              </Card>
+            )}
 
             {d.student.status === "pending" && (
               <Card title={t.approveTitle}>
@@ -137,7 +205,13 @@ export default function StudentDetailView() {
                       const ended = new Date(b.endsAt).getTime() < now;
                       return (
                         <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2.5">
-                          <span className="text-[16px] font-semibold tabular-nums">{fmtWhen(b)}</span>
+                          <span className="grid gap-0.5">
+                            <span className="text-[16px] font-semibold tabular-nums">
+                              {fmtWhen(b)}
+                              {b.firstLesson && <span className="ml-2 text-[13px] font-normal">（{c.place.first}）</span>}
+                            </span>
+                            {b.placeKind && <span className="text-[12px] text-muted">{b.placeKind === "home" ? c.place.home : (b.placeText ?? "").split("\n")[0]}</span>}
+                          </span>
                           <span className="flex gap-2">
                             {ended ? (
                               <button
@@ -194,7 +268,10 @@ export default function StudentDetailView() {
                 <ul className="grid gap-1 text-[14px] tabular-nums">
                   {past.slice(0, 12).map((b) => (
                     <li key={b.id} className="flex justify-between gap-2">
-                      <span>{fmtWhen(b)}</span>
+                      <span>
+                        {fmtWhen(b)}
+                        {b.firstLesson && <span className="ml-1 text-[12px]">（{c.place.first}）</span>}
+                      </span>
                       <span className={b.status === "held" ? "" : "text-muted"}>{statusText(b)}</span>
                     </li>
                   ))}
@@ -282,5 +359,37 @@ export default function StudentDetailView() {
         )}
       </LoadState>
     </div>
+  );
+}
+
+// 生徒ごとのレッスン場所（自宅／出張）。保存すると、出張先は覚えて次から一覧で選べる
+function StudentPlaceCard({ studentId, initial, onSaved }: { studentId: string; initial: LessonPlaceChoice; onSaved: (msg: string) => void }) {
+  const { locale, repo } = useAdmin();
+  const c = lessonAdminCopy(locale);
+  const [place, setPlace] = useState<LessonPlaceChoice>(initial);
+  const [home, setHome] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  return (
+    <Card title={c.place.studentTitle}>
+      <p className="mb-2 text-[12px] text-muted">{c.place.studentHelp}</p>
+      <PlacePicker idPrefix="student" value={place} onChange={setPlace} onHome={setHome} />
+      {error && <p role="alert" className="mt-2 text-[13px] text-[#8a1c1c]">{error}</p>}
+      <button
+        type="button"
+        disabled={!placeReady(place, home)}
+        className={`${buttonSecondary} mt-3 disabled:opacity-50`}
+        onClick={async () => {
+          setError("");
+          try {
+            await repo!.lessons.setStudentPlace(studentId, place);
+            onSaved(c.place.saved_);
+          } catch {
+            setError(c.student.typeFailed);
+          }
+        }}
+      >
+        {c.place.studentSave}
+      </button>
+    </Card>
   );
 }

@@ -113,23 +113,59 @@ export type MailInput = {
   oldLabel?: string;
   /** 取り消し: キャンセル料あり（1 回分として扱う） */
   charged?: boolean;
+  /** 署名の下に付ける管理人の住所（2026-12-19 運営者の指示。管理画面の「自宅のレッスン場所」）。空なら付けない。
+   *  確定・日時の変更・取り消しのメールだけに付く。自宅で確定するときは【レッスン場所】に入るので、呼ぶ側で空にする */
+  footer?: string;
+  /** 確定: レッスン場所（自宅の場所の文章、またはその他で管理人が打った場所。2026-12-19）。空なら書かない */
+  placeLabel?: string;
+  /** 確定: 料金（例「1,000円（初回）」「6,000円」）。空なら書かない（月額・回数券など） */
+  priceLabel?: string;
   signature: string; // 管理画面の設定（未設定なら「STRAURA」）
 };
 
+/** 初回のレッスンの料金（円・税込み）。データベースの private.lesson_first_price() と同じ額 */
+export const LESSON_FIRST_PRICE = 1000;
+
+/** 確定のメールの【料金】: 初回は「1,000円（初回）」、それ以外は 1 回の額。額が無い（月額・回数券）なら空 */
+export function lessonPriceLabel(locale: "ja" | "en", first: boolean, amount: number | null | undefined): string {
+  const yen = (n: number) => (locale === "ja" ? `${n.toLocaleString("ja-JP")}円` : `¥${n.toLocaleString("en-US")}`);
+  if (first) return locale === "ja" ? `${yen(LESSON_FIRST_PRICE)}（初回）` : `${yen(LESSON_FIRST_PRICE)} (first lesson)`;
+  return amount && amount > 0 ? yen(amount) : "";
+}
+
+// 「【見出し】値」の 1 行。値が複数行なら 2 行目からはそのまま下に続ける（運営者の文面の形。2026-12-20）
+function labelLine(label: string, value: string): string {
+  const v = value.trim();
+  return v ? `${label}${v}` : "";
+}
+
+// 確定のメールは運営者が決めた文面（2026-12-20）。宛名は「〇〇さま」、署名は管理画面の設定をそのまま付ける
 export function buildLessonMail(i: MailInput): { subject: string; body: string } {
-  const sig = `\n\n――――――――――\n${i.signature.trim() || "STRAURA"}`;
+  const foot = (i.footer ?? "").trim();
+  const sig = `\n\n${i.signature.trim() || "STRAURA"}${foot && ["confirm", "move", "cancel"].includes(i.kind) ? `\n${foot}` : ""}`;
+  const place = (i.placeLabel ?? "").trim();
+  const price = (i.priceLabel ?? "").trim();
   if (i.locale === "en") {
     const hello = `Dear ${i.name},\n\n`;
-    if (i.kind === "confirm") return { subject: "[STRAURA] Your lesson is confirmed", body: `${hello}Thank you for your lesson request.\nYour lesson has been confirmed for the following date and time.\n\n[Date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}\n\nWe look forward to seeing you.${sig}` };
+    if (i.kind === "confirm") {
+      const lines = [labelLine("[Date and time] ", `${i.dateLabel} ${i.timeLabel}`), labelLine("[Lesson] ", i.lessonLabel ?? ""), labelLine("[Place] ", place), labelLine("[Fee] ", price)].filter(Boolean).join("\n");
+      return { subject: "[STRAURA] Your lesson is confirmed", body: `${hello}We have set your lesson from the dates you suggested.\n\n${lines}\n\nIf anything comes up, please let us know as early as possible.\nCancellations made on the day of the lesson are counted as one lesson.\n\nWe look forward to seeing you.${sig}` };
+    }
     if (i.kind === "reschedule") return { subject: "[STRAURA] About rescheduling your lesson", body: `${hello}Thank you for your lesson request.\nUnfortunately, we are unable to arrange a lesson on the dates you suggested.\n\nCould you please let us know other dates that suit you using the booking form below?\n\n[Lesson booking form]\n${i.formUrl}\n\nWe apologise for the inconvenience.${sig}` };
-    if (i.kind === "cancel") return { subject: "[STRAURA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.charged ? "\nAs this is a late cancellation, it will be counted as one lesson." : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
+    if (i.kind === "cancel") return { subject: "[STRAURA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.charged ? "\nAs this cancellation was made on the day of the lesson, it will be counted as one lesson." : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
     if (i.kind === "move") return { subject: "[STRAURA] Your lesson time has changed", body: `${hello}Your lesson has been moved to the following date and time.\n\n[Before]\n${i.oldLabel}\n\n[New date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}\n\nWe look forward to seeing you.${sig}` };
     return { subject: "[STRAURA] Message about your lesson", body: `${hello}${i.message ?? ""}${sig}` };
   }
-  const hello = `${i.name} 様\n\n`;
-  if (i.kind === "confirm") return { subject: "【STRAURA】レッスン日時確定のお知らせ", body: `${hello}レッスンのお申し込みありがとうございます。\n\n以下の日程でレッスンが確定いたしました。\n\n【レッスン日時】\n${i.dateLabel}\n${i.timeLabel}\n\n【レッスン内容】\n${i.lessonLabel}\n\n当日はどうぞよろしくお願いいたします。${sig}` };
+  const hello = `${i.name}さま\n\n`;
+  if (i.kind === "confirm") {
+    const lines = [labelLine("【レッスン日時】", `${i.dateLabel} ${i.timeLabel}`), labelLine("【レッスン内容】", i.lessonLabel ?? ""), labelLine("【レッスン場所】", place), labelLine("【料金】", price)].filter(Boolean).join("\n");
+    return {
+      subject: "【STRAURA】レッスン日時確定のお知らせ",
+      body: `${hello}ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。\n\n${lines}\n\nご都合が悪くなった場合は、お早めにご連絡ください。\n日付けが当日となってからのキャンセルは、1回分として扱わせていただきます。\n\nお会いできることを楽しみにしております！\n当日はどうぞよろしくお願いいたします。${sig}`,
+    };
+  }
   if (i.kind === "reschedule") return { subject: "【STRAURA】レッスン日程の再調整について", body: `${hello}レッスンのお申し込みありがとうございます。\n\nご希望いただいた日程を確認いたしましたが、あいにく今回の候補日時では調整が難しい状況です。\n\n恐れ入りますが、以下の予約フォームより、改めてご都合のよい日時をお知らせいただけますでしょうか。\n\n【レッスン予約フォーム】\n${i.formUrl}\n\nお手数をおかけしますが、どうぞよろしくお願いいたします。${sig}` };
-  if (i.kind === "cancel") return { subject: "【STRAURA】レッスン取り消しのお知らせ", body: `${hello}${i.dateLabel} ${i.timeLabel} のレッスンを取り消しました。${i.charged ? "\n恐れ入りますが、今回は 1 回分のレッスンとして扱わせていただきます。" : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
+  if (i.kind === "cancel") return { subject: "【STRAURA】レッスン取り消しのお知らせ", body: `${hello}${i.dateLabel} ${i.timeLabel} のレッスンを取り消しました。${i.charged ? "\n日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。" : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
   if (i.kind === "move") return { subject: "【STRAURA】レッスン日時変更のお知らせ", body: `${hello}以下のとおり、レッスンの日時を変更いたしました。\n\n【変更前】\n${i.oldLabel}\n\n【変更後】\n${i.dateLabel}\n${i.timeLabel}\n\n【レッスン内容】\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}\n\n当日はどうぞよろしくお願いいたします。${sig}` };
   return { subject: "【STRAURA】レッスンについてのご連絡", body: `${hello}${i.message ?? ""}${sig}` };
 }

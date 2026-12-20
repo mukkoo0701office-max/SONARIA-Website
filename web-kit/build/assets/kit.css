@@ -34,3 +34,258 @@
 /* スタッフ */
 .kit-staff-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px; }
 .layout-modern .kit-staff-photo { filter: grayscale(1) contrast(1.08); }
+
+/* =====================================================================
+   ここから下は、足した部品（2026-12）。色・書体・角丸は theme.css の変数だけを使う
+   ===================================================================== */
+[hidden] { display: none !important; }
+/* ページの中の移動で、上に固定したヘッダーに見出しが隠れないようにする */
+.section[id], .kit-catalog-group[id] { scroll-margin-top: 96px; }
+.kit-after-note { margin-top: 20px; max-width: 44em; }
+.kit-subtitle { font-size: 20px; margin-bottom: 20px; }
+input[type="date"], input[type="tel"] { width: 100%; min-height: 48px; padding: 10px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--radius-input); font-size: 16px; }
+
+/* ---------- いちばん上の帯（site.notice）---------- */
+.kit-notice { margin: 0; padding: 8px 0; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.5; text-align: center; text-wrap: balance; }
+.kit-notice .wrap { display: block; }
+
+/* ---------- フッターの下の行 ---------- */
+.copyright { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.kit-top { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.kit-top:hover { text-decoration: underline; }
+.footer-contact a { text-decoration: none; }
+/* SNS の名前が長くても、せまい画面で横にはみ出さないように折り返す */
+.footer-sns { display: flex; flex-wrap: wrap; }
+.footer-contact a:hover { text-decoration: underline; }
+
+/* ---------- ページ内の移動・カテゴリへの移動（チップ）---------- */
+.kit-chips { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); font-size: 14px; text-decoration: none; transition: border-color .15s ease; }
+.kit-chip:hover { border-color: var(--text); }
+.kit-toc { margin-bottom: 48px; }
+.kit-toc .kit-chips { margin: 0; }
+.kit-toc + .section { padding-top: 0; }
+.hero + .kit-toc, .kit-hero + .kit-toc { margin-top: 40px; }
+.layout-classic .kit-toc .kit-chips { justify-content: center; }
+
+/* ---------- ホームのいちばん上（design.hero で型を選んだとき）---------- */
+.kit-hero { position: relative; }
+.kit-hero + .section { padding-top: var(--section-space); }
+.kit-hero-title { font-size: clamp(34px, 5.4vw, 62px); line-height: 1.28; }
+.kit-eyebrow { margin: 0 0 16px; font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+.kit-hero-lead { margin: 20px 0 0; font-size: 16px; max-width: 30em; }
+.kit-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* split … 左に文、右に写真（雑誌の見開きのように、文は下にそろえる） */
+.kit-hero-split { width: min(100% - 40px, var(--max)); margin-inline: auto; padding: clamp(28px, 6vw, 64px) 0 0; display: grid; gap: 32px; }
+.kit-hero-split .kit-hero-text { order: 1; }
+.kit-hero-split .kit-hero-media { order: 2; }
+.kit-hero-split .kit-hero-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.kit-hero-split .kit-eyebrow { display: flex; align-items: center; gap: 12px; }
+.kit-hero-split .kit-eyebrow::before { content: ""; flex: none; width: 32px; height: 1px; background: var(--line-strong); }
+@media (min-width: 900px) {
+  .kit-hero-split { width: min(100% - 80px, var(--max)); grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 5vw, 80px); align-items: end; }
+  .kit-hero-split .kit-hero-text { padding-bottom: 28px; }
+  .kit-hero-split .kit-hero-media img { aspect-ratio: 4 / 5; max-height: min(76vh, 680px); }
+}
+
+/* center … 中央寄せ＋丸く抜いた写真 */
+.kit-hero-center { width: min(100% - 40px, 780px); margin-inline: auto; padding: clamp(32px, 6vw, 64px) 0 0; display: grid; gap: 28px; justify-items: center; text-align: center; }
+.kit-hero-center .kit-hero-media { position: relative; width: min(62vw, 340px); }
+.kit-hero-center .kit-hero-media::before { content: ""; position: absolute; right: -10%; top: -4%; width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--sun, var(--surface-alt)); opacity: .6; }
+.kit-hero-center .kit-hero-media::after { content: ""; position: absolute; left: -8%; bottom: 2%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--surface-alt); }
+.kit-hero-center .kit-hero-media img { position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; }
+.kit-hero-center .kit-eyebrow { display: inline-block; padding: 4px 14px; background: var(--surface-alt); color: var(--accent-strong); border-radius: var(--radius-btn); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.kit-hero-center .kit-hero-title { color: var(--accent-strong); }
+.kit-hero-center .kit-hero-lead { margin-inline: auto; }
+.kit-hero-center .kit-hero-actions { justify-content: center; }
+
+/* cover … 全幅の写真に大きな見出し（写真の上の文字は白。下に暗い幕を敷く） */
+.kit-hero-cover { min-height: min(88vh, 760px); display: grid; align-items: end; overflow: hidden; background: #000; color: #fff; }
+.kit-hero-cover .kit-hero-media { position: absolute; inset: 0; }
+.kit-hero-cover .kit-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.kit-hero-cover .kit-hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .5) 42%, rgba(0, 0, 0, .12) 100%); }
+.kit-hero-cover .kit-hero-text { position: relative; width: min(100% - 40px, var(--max)); margin-inline: auto; padding: 120px 0 clamp(32px, 6vw, 64px); }
+@media (min-width: 900px) { .kit-hero-cover .kit-hero-text { width: min(100% - 80px, var(--max)); } }
+.kit-hero-cover .kit-hero-title { font-size: clamp(40px, 8.4vw, 112px); line-height: 1.08; }
+.kit-hero-cover .kit-eyebrow { color: rgba(255, 255, 255, .86); }
+.kit-hero-cover .kit-hero-lead { color: rgba(255, 255, 255, .92); }
+.kit-hero-cover .btn-primary { background: #fff; color: #000; }
+.kit-hero-cover .btn-primary:hover { background: #e6e6e6; }
+.kit-hero-cover .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .7); }
+.kit-hero-cover .btn-ghost:hover { border-color: #fff; }
+.kit-hero-cover :focus-visible { outline-color: #fff; }
+
+/* ---------- 人の紹介（staff）---------- */
+.kit-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.kit-person { display: grid; gap: 20px; align-content: start; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.kit-person-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.kit-person-role { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.kit-person-name { font-size: 22px; }
+.kit-person-kana { margin-left: 12px; font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: .08em; }
+.kit-person-body { margin-top: 14px; font-size: 15px; max-width: 36em; }
+.kit-tags { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-tags li, .kit-tag { font-size: 12px; line-height: 1.6; padding: 1px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-btn); color: var(--text); white-space: nowrap; }
+@media (min-width: 760px) {
+  .kit-people-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+  .kit-people-wide .kit-person.has-photo { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+  .kit-people-wide .kit-person-name { font-size: 26px; }
+}
+.layout-modern .kit-person-photo img, .layout-modern .kit-catalog-photo img { filter: grayscale(1) contrast(1.08); }
+
+/* ---------- 特長・数字の見せ場（highlights）---------- */
+.kit-highlights { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
+.kit-highlight { display: grid; grid-template-columns: 6.5em 1fr; column-gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.kit-highlight-value { grid-row: 1 / span 2; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1; color: var(--accent-strong); white-space: nowrap; }
+.kit-highlight-num { font-size: 48px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kit-highlight-unit { margin-left: 4px; font-size: 15px; letter-spacing: 0; }
+.kit-highlight-label { font-family: var(--font-body); font-size: 17px; font-weight: 700; letter-spacing: 0; }
+.kit-highlight-body { grid-column: 2; margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+@media (min-width: 760px) {
+  .kit-highlights { grid-template-columns: repeat(var(--cols, 3), 1fr); border-bottom: 1px solid var(--line); }
+  .kit-highlight { display: block; padding: 32px 28px 32px 0; border-bottom: 0; }
+  .kit-highlight + .kit-highlight { padding-left: 28px; border-left: 1px solid var(--line); }
+  .kit-highlight-num { font-size: 64px; }
+  .kit-highlight-label { margin-top: 18px; }
+}
+
+/* ---------- 経歴・あゆみ（history）---------- */
+.kit-history { margin: 0; max-width: 46em; border-top: 1px solid var(--line-strong); }
+.kit-history-row { display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.kit-history dt { padding-top: 2px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kit-history dd { margin: 0; }
+.layout-classic .kit-history, .layout-classic .kit-faq, .layout-classic .kit-news { margin-inline: auto; }
+
+/* ---------- 予定の一覧（events）---------- */
+.kit-events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.kit-event { display: grid; gap: 14px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.kit-event-date { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; align-content: start; line-height: 1; }
+.kit-event-year { grid-column: 1 / -1; margin-bottom: 8px; font-size: 13px; color: var(--muted); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.kit-event-md { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(48px, 14vw, 68px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kit-event-dot { margin: 0 .04em; }
+.kit-event-dow { font-size: 15px; font-weight: 600; }
+.kit-event-title { font-size: 22px; }
+.kit-event-ended { margin-left: 10px; padding: 2px 10px; background: var(--text); color: var(--bg); border-radius: var(--radius-btn); font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0; vertical-align: 3px; white-space: nowrap; }
+.kit-event-meta { margin: 12px 0 0; display: grid; gap: 4px; font-size: 15px; }
+.kit-event-meta > div { display: grid; grid-template-columns: 3.5em 1fr; gap: 12px; align-items: baseline; }
+.kit-event-meta dt { font-size: 13px; color: var(--muted); }
+.kit-event-meta dd { margin: 0; }
+.kit-event-text { margin-top: 12px; font-size: 15px; max-width: 38em; }
+.kit-event-program { margin-top: 8px; }
+.kit-event-action { margin: 16px 0 0; }
+@media (min-width: 760px) { .kit-event { grid-template-columns: 220px 1fr; gap: 40px; padding: 36px 0; } }
+/* 過ぎた予定は小さく静かに見せる。申し込みのボタンは出さない */
+.kit-events-past { margin-top: 64px; }
+.kit-event.is-past { padding: 20px 0; }
+.kit-event.is-past .kit-event-md { font-size: 32px; color: var(--muted); }
+.kit-event.is-past .kit-event-dow { color: var(--muted); }
+.kit-event.is-past .kit-event-title { font-size: 18px; }
+.kit-event.is-past .kit-event-action { display: none; }
+.kit-events-empty { margin: 0 0 8px; padding: 24px 28px; background: var(--surface-alt); border-radius: var(--radius); }
+.kit-events-empty + .kit-events-coming:empty { display: none; }
+.layout-modern .kit-event-md { font-size: clamp(56px, 15vw, 92px); font-weight: 800; letter-spacing: -.05em; }
+.layout-modern .kit-event.is-past .kit-event-md { font-size: 36px; }
+@media (min-width: 760px) { .layout-modern .kit-event { grid-template-columns: 300px 1fr; } }
+.layout-natural .kit-event-md { color: var(--accent-strong); }
+
+/* ---------- 週の時間割（timetable）---------- */
+.kit-timetable { display: grid; gap: 20px; }
+.kit-day { display: grid; grid-template-columns: 2.6em 1fr; gap: 12px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.kit-day-name { font-size: 20px; line-height: 1.6; }
+.kit-day-none { margin: 0; color: var(--muted); line-height: 2; }
+.kit-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kit-slot { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-input); font-size: 14px; line-height: 1.6; }
+.kit-slot-time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kit-slot-label { grid-column: 1 / -1; }
+.kit-slot-note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.kit-slot-status { grid-column: 2; grid-row: 1; padding: 0 8px; border: 1px solid currentColor; border-radius: var(--radius-btn); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.kit-slot.is-open .kit-slot-status { color: var(--accent-strong); }
+.kit-slot.is-full { background: transparent; color: var(--muted); }
+@media (min-width: 900px) {
+  .kit-timetable { grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .kit-day { display: block; }
+  .kit-day-name { margin-bottom: 12px; text-align: center; }
+  .kit-day-none { text-align: center; }
+  .kit-slot { grid-template-columns: 1fr; }
+  .kit-slot-status { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 4px; }
+}
+
+/* ---------- 取り扱い・商品の一覧（catalog）---------- */
+.kit-catalog { display: grid; gap: 56px; }
+.kit-catalog-group { display: grid; gap: 20px; }
+.kit-catalog-name { font-size: 26px; }
+.kit-catalog-lead { margin: 10px 0 0; font-size: 14px; color: var(--muted); max-width: 30em; }
+.kit-catalog-items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.kit-catalog-item { display: grid; gap: 8px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.kit-catalog-item.has-photo { grid-template-columns: 88px 1fr; }
+.kit-catalog-item.has-photo .kit-catalog-photo { grid-row: 1 / span 2; }
+.kit-catalog-item.has-photo .kit-catalog-price { grid-column: 2; }
+.kit-catalog-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); }
+.kit-catalog-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.kit-catalog-title .kit-tag { margin-left: 10px; font-weight: 600; color: var(--muted); vertical-align: 2px; }
+.kit-catalog-body { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 36em; }
+.kit-catalog-price { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) {
+  .kit-catalog-item { grid-template-columns: 1fr auto; align-items: baseline; }
+  .kit-catalog-item.has-photo { grid-template-columns: 120px 1fr auto; align-items: start; }
+  .kit-catalog-item.has-photo .kit-catalog-photo { grid-row: auto; }
+  .kit-catalog-item.has-photo .kit-catalog-price { grid-column: auto; }
+  .kit-catalog-price { white-space: nowrap; text-align: right; }
+}
+@media (min-width: 900px) {
+  .kit-catalog-group { grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+  .kit-catalog-head { position: sticky; top: 96px; }
+}
+.layout-classic .kit-catalog-section .kit-chips { justify-content: center; }
+
+/* ---------- 作品・音源・動画の一覧（works）---------- */
+.kit-works { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.kit-work { display: grid; gap: 14px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.kit-work-kind { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent-strong); }
+.kit-work-meta { margin-left: 12px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.kit-work-title { font-size: 20px; }
+.kit-work-body { margin: 6px 0 0; font-size: 14px; color: var(--muted); max-width: 38em; }
+.kit-work-action { margin: 0; }
+.kit-work-action .btn { min-height: 44px; padding: 0 20px; }
+@media (min-width: 760px) { .kit-work { grid-template-columns: 1fr auto; gap: 32px; align-items: center; padding: 28px 0; } }
+.layout-modern .kit-work-title { font-size: 26px; letter-spacing: -.02em; }
+
+/* ---------- 予約・相談フォーム（booking-form）---------- */
+.kit-cands { display: grid; gap: 16px; padding: 20px; background: var(--surface-alt); border-radius: var(--radius); }
+.kit-cands .hint { margin: 0; }
+.kit-cand { min-width: 0; margin: 0; padding: 0; border: 0; }
+.kit-cand .label { padding: 0; margin-bottom: 8px; }
+.kit-cand-row { display: grid; gap: 10px; }
+@media (min-width: 560px) { .kit-cand-row { grid-template-columns: 1fr 1fr; } }
+.kit-sublabel { display: block; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
+.kit-cand .error { margin-top: 8px; }
+
+/* ---------- スクロールで現れる動き（見せ場の部品だけ。動きを減らす設定では動かさない）---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .kit-js [data-reveal] > .wrap > :not(.section-title) { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.23, 1, .32, 1), transform .7s cubic-bezier(.23, 1, .32, 1); }
+  .kit-js [data-reveal].is-in > .wrap > :not(.section-title) { opacity: 1; transform: none; }
+}
+@media print { .kit-js [data-reveal] > .wrap > * { opacity: 1 !important; transform: none !important; } .site-header { position: static; } }
+
+/* いちばん下の部品とフッターのあいだは、フッターの上の余白だけにする（余白が二重にならないように） */
+main > .section:last-child { padding-bottom: 0; }
+.kit-nb { display: inline-block; }
+.table-wrap + .note { margin-top: 16px; }
+.contact-grid > .contact-info { align-self: start; }
+@media (min-width: 760px) { .kit-people-wide.no-photo { grid-template-columns: repeat(2, 1fr); gap: 40px 56px; } }
+
+/* Classic は見出しが中央に来るので、幅のせまい中身（文章・補足・営業時間・フォーム）も中央の列に置く */
+.layout-classic .section > .wrap > .lead { margin-inline: auto; text-align: center; }
+.layout-classic .kit-prose, .layout-classic .kit-narrow, .layout-classic .kit-form-solo .form-flow { margin-inline: auto; }
+.layout-classic .kit-hours .hours { width: fit-content; margin-inline: auto; }
+.layout-classic .kit-hours .note, .layout-classic .kit-after-note { margin-inline: auto; text-align: center; }
+.layout-classic .kit-catalog-section > .wrap > .kit-cta-action { text-align: center; }
+.layout-classic .about-text { margin-inline: auto; }
+.layout-classic .callout { text-align: center; }
+/* 入力の誤りの印: 日付・電話の欄にも付ける。候補の日時のまとまりでは、誤りのある欄だけに付ける */
+.has-error input[type="date"], .has-error input[type="tel"] { border-color: var(--error); }
+.kit-cand.has-error input, .kit-cand.has-error select { border-color: var(--input-border); }
+.kit-cand.has-error [aria-invalid="true"] { border-color: var(--error); }
+.form input, .form select, .form textarea { scroll-margin-top: 112px; }
+/* Natural のいちばん上の飾りの円が、タブレットの幅で横にはみ出さないようにする */
+.layout-natural .hero { overflow-x: clip; }

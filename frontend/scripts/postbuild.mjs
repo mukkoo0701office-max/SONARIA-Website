@@ -8,6 +8,7 @@ import path from "node:path";
 import { buildHtaccess } from "./htaccess.mjs";
 import { buildHeaders, buildRedirects } from "./cloudflare.mjs";
 import { buildTemplates } from "../../templates/build.mjs";
+import { buildSampleSites, SAMPLE_SITE_DIR } from "./sampleSites.mjs";
 import { locales, LOCALE_COOKIE } from "../src/lib/i18n.ts";
 import { buildAdsTxt, parseAdSenseEnv } from "../src/lib/adsense.ts";
 
@@ -39,6 +40,11 @@ console.log("postbuild: wrote _headers and _redirects for Cloudflare Pages");
 // 体験版は noindex・販売ページへ戻るバナー付き。フォームは送信せず、決済・外部送信もしない
 const demos = buildTemplates({ mode: "demo", out: path.join(out, "template-demo") });
 console.log(`postbuild: built template demos ${demos.map((d) => d.id).join(", ")}`);
+
+// 対象別の見本サイト（楽器店・工房／音楽教室・講師／若手の音楽家）を out/sample-site/<名前>/ に組み立てる。
+// 架空の内容で、noindex。フォームは送信しない。体験版（/template-demo/）とは別の場所に置く
+const samples = buildSampleSites({ out: path.join(out, SAMPLE_SITE_DIR) });
+console.log(`postbuild: built sample sites ${samples.map((s) => `${s.name}(${s.pages})`).join(", ")}`);
 
 // ads.txt（AdSense。2026-12-09）: サイト運営者 ID（NEXT_PUBLIC_ADSENSE_CLIENT）が設定されたときだけ作る。
 // 未設定なら作らない（架空の行を公開しない）。形式は AdSense 公式のとおり（lib/adsense.ts の buildAdsTxt）

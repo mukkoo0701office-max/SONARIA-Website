@@ -4,8 +4,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { useScrollRestore, Badge, buttonPrimary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
+import { useScrollRestore, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
+import { welcomeDefault, type WelcomeMail } from "./welcomeMail";
 
 type Tab = "active" | "archived" | "pending" | "rejected";
 
@@ -77,6 +78,8 @@ export default function StudentsView() {
       </LoadState>
       {repo && <IssuerCard />}
       {repo && <SignatureCard />}
+      {repo && <HomePlaceCard />}
+      {repo && <WelcomeCard />}
     </div>
   );
 }
@@ -105,6 +108,102 @@ function SignatureCard() {
           }}
         >
           {t.signatureSave}
+        </button>
+        {msg && <p role="status" className="text-[13px]">{msg}</p>}
+      </div>
+    </Card>
+  );
+}
+
+// 自宅のレッスン場所（2026-12-19）。確定のメールの【レッスン場所】に入る。住所はサーバーの設定に保存し、プログラムには置かない
+function HomePlaceCard() {
+  const { locale, repo } = useAdmin();
+  const t = lessonAdminCopy(locale).place;
+  const saved = lessonAdminCopy(locale).students;
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    repo?.lessons.getLessonHome().then((v) => setText(v ?? ""), () => {});
+  }, [repo]);
+  return (
+    <Card title={t.homeTitle} id="lesson-home">
+      <div className="grid gap-2">
+        <p className="text-[12px] text-muted">{t.homeHelp}</p>
+        <Field label={t.homeTitle} htmlFor="lesson-home-text">
+          <textarea id="lesson-home-text" rows={4} maxLength={300} value={text} onChange={(e) => setText(e.target.value)} className={inputClass} />
+        </Field>
+        <button
+          type="button"
+          className={`${buttonPrimary} justify-self-start`}
+          onClick={async () => {
+            setMsg("");
+            try {
+              setText(await repo!.lessons.setLessonHome(text));
+              setMsg(saved.saved);
+            } catch {
+              setMsg(saved.inviteSaveFailed);
+            }
+          }}
+        >
+          {t.homeSave}
+        </button>
+        {msg && <p role="status" className="text-[13px]">{msg}</p>}
+      </div>
+    </Card>
+  );
+}
+
+// 生徒登録への返事の文例「登録のお礼」（2026-12-19）。保存した文面はサーバーの設定に置く。未保存なら標準の文面を見せる（住所・署名は差し込み）
+function WelcomeCard() {
+  const { locale, repo } = useAdmin();
+  const t = lessonAdminCopy(locale).students;
+  const [v, setV] = useState<WelcomeMail>({ subject: "", body: "" });
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    repo?.lessons.getWelcome().then((x) => setV(x && x.body.trim() ? x : welcomeDefault), () => setV(welcomeDefault));
+  }, [repo]);
+  return (
+    <Card title={t.inviteTitle}>
+      <div className="grid gap-2">
+        <p className="text-[12px] text-muted">{t.inviteHelp}</p>
+        <Field label={t.inviteSubject} htmlFor="welcome-subject">
+          <input id="welcome-subject" maxLength={200} value={v.subject} onChange={(e) => setV({ ...v, subject: e.target.value })} className={inputClass} />
+        </Field>
+        <Field label={t.inviteBody} htmlFor="welcome-body">
+          <textarea id="welcome-body" rows={14} maxLength={4000} value={v.body} onChange={(e) => setV({ ...v, body: e.target.value })} className={inputClass} />
+        </Field>
+        <button
+          type="button"
+          className={`${buttonPrimary} justify-self-start`}
+          onClick={async () => {
+            setMsg("");
+            try {
+              const saved = await repo?.lessons.setWelcome(v);
+              if (saved) setV(saved);
+              setMsg(t.saved);
+            } catch {
+              setMsg(t.inviteSaveFailed);
+            }
+          }}
+        >
+          {t.inviteSave}
+        </button>
+        {/* 前に保存した文例が標準の文面を隠すので、いつでも標準の文面に戻せるようにする（2026-12-20） */}
+        <button
+          type="button"
+          className={`${buttonSecondary} justify-self-start`}
+          onClick={async () => {
+            setMsg("");
+            try {
+              const saved = await repo?.lessons.setWelcome(welcomeDefault);
+              setV(saved && saved.body.trim() ? saved : welcomeDefault);
+              setMsg(t.inviteResetDone);
+            } catch {
+              setMsg(t.inviteSaveFailed);
+            }
+          }}
+        >
+          {t.inviteReset}
         </button>
         {msg && <p role="status" className="text-[13px]">{msg}</p>}
       </div>

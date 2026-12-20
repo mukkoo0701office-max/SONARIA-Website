@@ -13,9 +13,11 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import ManualMail from "./ManualMail";
 import DeleteDialog from "../DeleteDialog";
 import LessonActionSheet from "./LessonActionSheet";
+import ContractForm from "./ContractForm";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
-import type { Booking, MailPreview } from "./types";
+import PlacePicker, { placeReady } from "./PlacePicker";
+import type { Booking, LessonPlaceChoice, MailPreview } from "./types";
 
 type Action = "confirm" | "reschedule" | "message" | "cancel";
 const yen = (n: number | null | undefined) => (n == null ? "—" : `¥${n.toLocaleString("ja-JP")}`);
@@ -51,7 +53,16 @@ export default function LessonRequestDetailView() {
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
   const [opKey, setOpKey] = useState(() => crypto.randomUUID());
   const [linkTo, setLinkTo] = useState("");
+  // レッスン場所（基本は自宅。2026-12-19）
+  const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
+  const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
+  // 場所の初期値は、生徒の情報に入れた場所（無ければ自宅）
+  useEffect(() => {
+    const st = d?.student;
+    if (!st) return;
+    setPlace(st.placeKind === "other" && st.placeText ? { kind: "other", text: st.placeText } : { kind: "home" });
+  }, [d?.student?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 開いたとき・データが変わったときに、Apple カレンダーへの同期と通知の送り直しを促す（未設定なら何もしない）
   useEffect(() => {
@@ -78,7 +89,7 @@ export default function LessonRequestDetailView() {
     if (!repo || !d) return;
     setFlash(null);
     try {
-      const mail = await repo.lessons.preview(d.request.id, action, { day: day ?? undefined, start: start || undefined, message });
+      const mail = await repo.lessons.preview(d.request.id, action, { day: day ?? undefined, start: start || undefined, message, place: action === "confirm" ? place : undefined });
       setSubject(mail.subject);
       setBody(mail.body);
       setPreview({ action, mail });
@@ -91,7 +102,7 @@ export default function LessonRequestDetailView() {
     if (!repo || !d || !preview) return;
     setBusy(true);
     try {
-      const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body });
+      const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body, place: preview.action === "confirm" ? place : undefined });
       const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : r.mail.status === "manual" ? t.mailManual : t.mailFailed(r.mail.error ?? "");
       setFlash({ ok: true, text: `${t.done[preview.action]}${mailText ? ` ／ ${mailText}` : ""}` });
       setPreview(null);
@@ -158,10 +169,10 @@ export default function LessonRequestDetailView() {
               <Card title={t.student}>
                 <dl className="grid gap-1 text-[14px] sm:grid-cols-[140px_1fr]">
                   <dt className="text-muted">{c.students.cols.name}</dt>
-                  <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>（{d.student.studentNo}）</dd>
+                  <dd><Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{d.student.fullName}</Link>{d.student.studentNo ? `（${d.student.studentNo}）` : `（${c.studentStatus[d.student.status]}）`}</dd>
                   <dt className="text-muted">{c.student.email}</dt><dd className="break-all">{d.student.email}</dd>
                   <dt className="text-muted">{t.plan}</dt>
-                  <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{t.noContract}</span>}</dd>
+                  <dd>{d.contract ? `${c.contract.plans[d.contract.plan]} ／ ${t.minutes(d.contract.minutes)}` : <span className="font-bold">{d.student.status === "pending" ? t.noContractPending : t.noContract}</span>}</dd>
                   <dt className="text-muted">{t.price}</dt>
                   <dd>{d.contract ? (d.contract.plan === "monthly" ? `${c.contract.monthlyFee}: ${yen(d.contract.monthlyFee)}` : `${c.contract.unitPrice}: ${yen(d.contract.unitPrice)}${d.contract.discount ? ` −${yen(d.contract.discount)}` : ""}`) : "—"}</dd>
                 </dl>
@@ -171,6 +182,22 @@ export default function LessonRequestDetailView() {
                     <ul className="mt-1 grid gap-0.5 tabular-nums">{d.history.map((b) => <li key={b.id}>{tokyoDay(b.startsAt)} {tokyoHm(b.startsAt)}〜{tokyoHm(b.endsAt)} — {b.status}</li>)}</ul>
                   </details>
                 )}
+              </Card>
+            )}
+
+            {/* 生徒登録と一緒に届いた希望日（生徒は承認待ち）: ここで承認してから、下で確定する（2026-12-19 運営者の指示「承認とレッスン予約兼用の画面」） */}
+            {d.student && d.student.status === "pending" && d.request.status === "pending" && (
+              <Card title={c.place.approveHere}>
+                <p className="mb-3 text-[12px] text-muted">{c.place.approveHereHelp}</p>
+                <ContractForm
+                  idPrefix="req-approve"
+                  submitLabel={c.student.approve}
+                  onSubmit={async (v) => {
+                    const s = await repo!.lessons.approveStudent(d.student!.id, v);
+                    setFlash({ ok: true, text: `${c.student.approve}: ${s.studentNo}` });
+                    data.reload();
+                  }}
+                />
               </Card>
             )}
 
@@ -184,7 +211,13 @@ export default function LessonRequestDetailView() {
                     {d.booking.status === "held" && <span className="ml-2 align-middle"><Badge tone="good">{t.heldLabel}</Badge></span>}
                   </dd>
                   <dt className="text-muted">{t.lessonKind}</dt>
-                  <dd>{t.lessonKindValue(c.instruments[d.student?.instrument ?? ""] ?? "", Math.round((new Date(d.booking.endsAt).getTime() - new Date(d.booking.startsAt).getTime()) / 60000))}</dd>
+                  <dd>{t.lessonKindValue(c.instruments[d.student?.instrument ?? ""] ?? "", Math.round((new Date(d.booking.endsAt).getTime() - new Date(d.booking.startsAt).getTime()) / 60000))}{d.booking.firstLesson ? `（${c.place.first}）` : ""}</dd>
+                  {d.booking.placeKind && (
+                    <>
+                      <dt className="text-muted">{c.place.bookingPlace}</dt>
+                      <dd className="whitespace-pre-wrap">{d.booking.placeKind === "home" ? c.place.home : d.booking.placeText}</dd>
+                    </>
+                  )}
                 </dl>
                 {d.booking.status === "booked" && (
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
@@ -216,9 +249,14 @@ export default function LessonRequestDetailView() {
                       {start && <p className="pb-2 text-[16px] font-semibold tabular-nums">{t.end(plusMin(start, minutes))}</p>}
                     </div>
                   ) : (
-                    <p className="text-[13px] font-bold">{minutes ? t.noStart : t.noContract}</p>
+                    <p className="text-[13px] font-bold">{minutes ? t.noStart : d.student?.status === "pending" ? t.noContractPending : t.noContract}</p>
                   )}
                   {overlaps.map((b) => <p key={b.id} role="alert" className="text-[13px] font-bold">{t.overlap(`${b.studentName} ${tokyoHm(b.startsAt)}〜${tokyoHm(b.endsAt)}`)}</p>)}
+                  {minutes && starts.length > 0 && d.request.status === "pending" && (
+                    <div className="mt-2 border-t border-line pt-3">
+                      <PlacePicker idPrefix="detail" value={place} onChange={setPlace} onHome={setHome} />
+                    </div>
+                  )}
                 </div>
               )}
               <ul className="mt-3 grid gap-1 text-[13px] tabular-nums">
@@ -232,7 +270,7 @@ export default function LessonRequestDetailView() {
                 <div className="flex flex-wrap gap-2">
                   {d.request.status === "pending" && (
                     <>
-                      <button type="button" disabled={!day || !start || !d.contract || overlaps.length > 0} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
+                      <button type="button" disabled={!day || !start || !d.contract || overlaps.length > 0 || !placeReady(place, home)} onClick={() => openPreview("confirm")} className={buttonPrimary}>{t.confirm}</button>
                       <button type="button" onClick={() => openPreview("reschedule")} className={buttonSecondary}>{t.reschedule}</button>
                     </>
                   )}

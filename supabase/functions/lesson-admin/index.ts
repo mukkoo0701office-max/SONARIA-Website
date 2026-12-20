@@ -8,7 +8,7 @@ import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { buildLessonMail, confirmLabels, LESSON_RULES, toMinutes, type MailKind } from "../_shared/lesson.ts";
+import { buildLessonMail, confirmLabels, LESSON_FIRST_PRICE, LESSON_RULES, lessonPriceLabel, toMinutes, type MailKind } from "../_shared/lesson.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -60,13 +60,41 @@ async function signature(): Promise<string> {
   return (r[0] as { value: string } | undefined)?.value ?? "STRAURA";
 }
 
+// レッスン場所（2026-12-19）: 自宅は管理画面の設定の文章（リポジトリに置かない）、その他は管理人が打った場所
+type Place = { kind: "home" } | { kind: "other"; text: string };
+async function placeLabel(p: Place | null): Promise<string> {
+  if (!p) return "";
+  if (p.kind === "other") return p.text;
+  const r = await sql!`select value from private.settings where key = 'lesson_home_place'`;
+  return ((r[0] as { value: string } | undefined)?.value ?? "").trim();
+}
+
+// 確定のメールの【料金】（2026-12-20 運営者の文面）。確定する前の確認では、確定のときと同じ決め方で額を出す（private.lesson_confirm と同じ）
+type Price = { first: boolean; amount: number | null };
+async function previewPrice(requestId: string): Promise<Price> {
+  const r = (await sql!`
+    select coalesce(s.student_type = 'new', false) and not exists (
+             select 1 from public.lesson_bookings b
+              where b.student_id = s.id and (b.status in ('booked', 'held') or (b.status = 'cancelled' and b.cancel_charged))) as first,
+           c.plan_type, greatest(coalesce(c.unit_price, 0) - coalesce(c.discount, 0), 0) as unit
+      from public.lesson_requests r join public.students s on s.id = r.student_id
+      left join public.lesson_contracts c on c.student_id = s.id and c.superseded_at is null
+     where r.id = ${requestId}::uuid`)[0] as { first: boolean; plan_type: string | null; unit: number } | undefined;
+  if (!r) return { first: false, amount: null };
+  if (r.first) return { first: true, amount: LESSON_FIRST_PRICE };
+  return { first: false, amount: r.plan_type === "single" || r.plan_type === "custom" ? Number(r.unit) : null };
+}
+
 /** 送る文面を作る（確定は日時を入れる） */
-type Extra = { startsAt?: string; endsAt?: string; minutes?: number; message?: string; oldStartsAt?: string; oldEndsAt?: string; charged?: boolean };
+type Extra = { startsAt?: string; endsAt?: string; minutes?: number; message?: string; oldStartsAt?: string; oldEndsAt?: string; charged?: boolean; place?: Place | null; price?: Price };
 async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   const labels = extra.startsAt && extra.endsAt ? confirmLabels(extra.startsAt, extra.endsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : {};
   // 日時の変更: 変更前の日時の表示
   const old = extra.oldStartsAt && extra.oldEndsAt ? confirmLabels(extra.oldStartsAt, extra.oldEndsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : null;
-  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, signature: await signature() });
+  // 自宅で確定するときは、住所が【レッスン場所】に入るので署名の下には重ねて付けない
+  const footer = kind === "confirm" && extra.place?.kind === "home" ? "" : await placeLabel({ kind: "home" });
+  const priceLabel = kind === "confirm" && extra.price ? lessonPriceLabel(info.locale, extra.price.first, extra.price.amount) : "";
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), priceLabel, footer, signature: await signature() });
 }
 
 /** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */
@@ -104,7 +132,7 @@ async function deliver(id: string, to: string, mail: { subject: string; body: st
   }
 }
 
-const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours"];
+const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours", "no_home_place"];
 
 // 確定・日時の変更の前の確認（2026-12-01 運営者の指示）: レッスン提供時間（10:00〜22:00）に収まり、ほかの確定レッスンと重ならないこと
 async function checkSlot(requestId: string, day: string, start: string, minutes: number) {
@@ -147,6 +175,10 @@ Deno.serve(async (req) => {
   // 取り消し: キャンセル料の有無と理由（その都度先生が選ぶ）
   const charge = b.charge === true;
   const reason = b.reason === "student" || b.reason === "teacher" ? b.reason : null;
+  // 確定のレッスン場所（自宅／その他）。その他は 1〜300 文字
+  const rawPlace = (b.place ?? null) as { kind?: unknown; text?: unknown } | null;
+  const otherText = typeof rawPlace?.text === "string" ? rawPlace.text.trim().slice(0, 300) : "";
+  const place: Place | null = rawPlace?.kind === "home" ? { kind: "home" } : rawPlace?.kind === "other" && otherText ? { kind: "other", text: otherText } : null;
 
   try {
     // 管理人への通知で送れていない分を送り直す（ホームを開いたときに呼ぶ）
@@ -183,7 +215,7 @@ Deno.serve(async (req) => {
       if (kind === "confirm") {
         if (!day || !start || !info.minutes) return json(400, { error: "invalid" }, origin);
         const startsAt = new Date(`${day}T${start}:00+09:00`);
-        extra = { startsAt: startsAt.toISOString(), endsAt: new Date(startsAt.getTime() + info.minutes * 60000).toISOString(), minutes: info.minutes };
+        extra = { startsAt: startsAt.toISOString(), endsAt: new Date(startsAt.getTime() + info.minutes * 60000).toISOString(), minutes: info.minutes, place, price: await previewPrice(id) };
       }
       if (kind === "cancel") {
         const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid`)[0] as { starts_at: Date; ends_at: Date } | undefined;
@@ -206,8 +238,12 @@ Deno.serve(async (req) => {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
       // 同じ操作の送り直し（確定済み）は確認しない
       if (info.status !== "confirmed") await checkSlot(id, day, start, info.minutes ?? 60);
-      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { starts_at: string; ends_at: string; minutes?: number; amount?: number } }).r;
-      const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60 }));
+      // 自宅を選んだのに自宅の場所が未登録なら、確定しない（場所の無いメールを送らない）
+      if (info.status !== "confirmed" && place?.kind === "home" && !(await placeLabel(place))) throw new Error("no_home_place");
+      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { already?: boolean; starts_at: string; ends_at: string; minutes?: number; amount?: number; first_lesson?: boolean } }).r;
+      // 場所を予約に記録する（その他は覚えて、次から選べるようにする）。確定済みの送り直しでは記録し直さない（使った回数を増やさない）
+      if (place && !r.already) await sql`select private.lesson_set_place(${id}::uuid, ${place.kind}, ${place.kind === "other" ? place.text : null})`;
+      const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60, place, price: { first: !!r.first_lesson, amount: r.amount ?? null } }));
       return json(200, { booking: r, mail: await recordAndSend(key, user, info, "confirm", mail) }, origin);
     }
     if (b.action === "reschedule") {

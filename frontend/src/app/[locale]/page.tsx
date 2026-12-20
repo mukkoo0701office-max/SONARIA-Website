@@ -89,9 +89,10 @@ export default async function HomePage({ params }: Props) {
         <HomeIntro locale={locale} scoreCount={workSummaries.length} />
       </Container>
 
-      <Container width="wide" className="mt-6 lg:mt-8">
+      {/* メインビジュアルは画面の端から端まで（2026-12-19 運営者の指示。左右の次の画像が端からのぞく形） */}
+      <div className="mt-6 lg:mt-8">
         <HeroCarousel locale={locale} />
-      </Container>
+      </div>
 
       {/* id はトップの見出しにある入口リンクの飛び先。固定ヘッダーに隠れないよう scroll-mt を付ける */}
       <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-32 lg:mt-20 ">

@@ -438,6 +438,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: delete returns to the trash list`, /\/admin\/inquiries\/\?box=trash$/.test(page.url()), page.url());
 
   });
+  // 生徒登録と一緒に届いた希望日（承認待ちの生徒 st-b の申請 lr-5）: 同じ画面で承認してから確定する（2026-12-19）
+  await section("register-and-book", async () => {
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-5`, { waitUntil: "networkidle" });
+  await page.locator("h2", { hasText: "まず承認" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: request from a pending student shows approval on the same page`, (await page.locator("h2", { hasText: "まず承認" }).count()) === 1);
+  await shot(page, `${vp}-request-approve-and-book`);
+  });
   await section("teachers-students", async () => {
   // 講師: 審査を始める → 状態が変わる
   await page.goto(`${base}/admin/teachers/`, { waitUntil: "networkidle" });
@@ -469,6 +476,42 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForURL(/\/admin\/students\/$/, { timeout: 5000 }).catch(() => {});
   check(`${vp}: student delete returns to the list`, /\/admin\/students\/$/.test(page.url()) && (await page.locator("text=デモ 太郎").count()) === 0, page.url());
 
+  });
+  // 生徒登録への返事の文例「登録のお礼」（2026-12-19。2026-12-20 運営者が採用した文を標準にした）。デモの状態は再読み込みで消えるので、画面の中のリンクで移る
+  await section("welcome", async () => {
+  // 既存の生徒（デモの花子）には「初回1,000円」の文が入る登録のお礼を出さない
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  await page.locator("h1").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: welcome is not offered to an existing student`, (await page.locator("a", { hasText: "登録のお礼を送る" }).count()) === 0);
+  // 新規の生徒（デモの太郎）: 文例を保存していなくても、標準の文面で送れる（自宅の場所と署名を差し込む）
+  await page.goto(`${base}/admin/students/detail/?id=st-b`, { waitUntil: "networkidle" });
+  const send = page.locator("a", { hasText: "登録のお礼を送る" });
+  await send.first().waitFor({ timeout: 5000 }).catch(() => {});
+  const href = (await send.first().getAttribute("href")) ?? "";
+  const subject = decodeURIComponent((href.split("subject=")[1] ?? "").split("&")[0]);
+  const body = decodeURIComponent(href.split("&body=")[1] ?? "");
+  check(
+    `${vp}: welcome opens mail with the standard text, name, home place and signature`,
+    href.startsWith("mailto:demo-taro@example.com?subject=") && subject === "【STRAURA】生徒登録ありがとうございます" && body.startsWith("デモ 太郎さま\r\n\r\nこの度は") && body.includes("レッスンは、デモ教室にて行います。") && body.includes("初回のレッスンは1,000円です。") && body.trimEnd().endsWith("STRAURA") && !body.includes("lessons/book"),
+    `${subject} / ${body.slice(0, 20)}`,
+  );
+  await shot(page, `${vp}-welcome-student`, false);
+  // 生徒管理の下の文例の欄にも標準の文面が見える
+  await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
+  await page.locator("#welcome-body").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
+  check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
+  // 保存した文例は「標準の文面に戻す」で戻せる
+  await page.fill("#welcome-body", "（デモの古い文例）");
+  await page.locator("button", { hasText: "文例を保存" }).click();
+  await page.locator("button", { hasText: "標準の文面に戻す" }).click();
+  await page.locator("text=標準の文面に戻して保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: welcome card restores the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("初回のレッスンは1,000円です。"));
+  await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
+  await shot(page, `${vp}-welcome-settings`, false);
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  // 新規／既存（2026-12-19）。デモの花子は既存の生徒
+  check(`${vp}: student page shows new or current student`, (await page.locator('button[aria-pressed="true"]', { hasText: "既存の生徒" }).count()) === 1 && (await page.locator('button[aria-pressed="false"]', { hasText: "新規の生徒" }).count()) === 1);
   });
   await section("calendar-lessons", async () => {
   // カレンダー: 週・日に切り替え
@@ -509,7 +552,6 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "【希望】デモ 花子" }).first().click();
   await page.locator("dialog[open] #sheet-start").waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: calendar wish opens the confirm sheet with the day selected`, (await page.locator('dialog[open] button[aria-pressed="true"]').count()) === 1 && (await page.locator("dialog[open] #sheet-start").count()) === 1);
-  await shot(page, `${vp}-calendar-sheet`, false);
   await page.locator("dialog[open] button", { hasText: "確定の内容を確認" }).click();
   await page.locator("dialog[open] textarea").waitFor({ timeout: 5000 }).catch(() => {});
   await page.locator("dialog[open] button", { hasText: /^確定する$/ }).click();
@@ -579,6 +621,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await tf.locator("#reg-kana").fill("たいけん たろう");
   await tf.locator("#reg-email").fill("taiken@example.com");
   await tf.locator("#reg-phone").fill("090-0000-1234");
+  await tf.locator('input[name="reg-type"][value="new"]').check();
+  await tf.locator('button[aria-pressed="false"]:not([disabled])').first().click();
   await tf.locator('input[type="checkbox"]').first().check();
   await tf.locator('button[type="submit"]').click();
   await tf.locator("button", { hasText: "登録を申請する" }).click();
@@ -616,6 +660,17 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: request page uses the time wheel`, (await page.locator('#start-time [role="option"]').count()) > 3 && (await page.locator('#start-time [aria-selected="true"]').innerText()) === "10:00");
   await noOverflow(page, `${vp} request detail`);
   await shot(page, `${vp}-lesson-request-wheel`);
+  // レッスン場所（2026-12-19）: 基本は自宅（登録した文章が見える）。その他は前に使った場所を選べ、確定のメールに入る
+  check(`${vp}: request page asks the lesson place, home by default`, (await page.locator('input[name="detail-place"]').first().isChecked()) && (await page.locator("p", { hasText: "デモ教室" }).count()) === 1);
+  await page.locator("label", { has: page.locator('input[name="detail-place"]') }).nth(1).click();
+  await page.locator("button", { hasText: "デモ会館 第1練習室" }).click();
+  check(`${vp}: saved place fills the other place`, (await page.locator("#detail-place-text").inputValue()) === "デモ会館 第1練習室");
+  await shot(page, `${vp}-lesson-request-place`);
+  await page.locator("button", { hasText: "確定する（メールを確認）" }).click();
+  await page.locator("#mail-body").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirm mail includes the chosen place`, ((await page.locator("#mail-body").inputValue().catch(() => "")) ?? "").includes("【レッスン場所】デモ会館 第1練習室"));
+  await shot(page, `${vp}-lesson-request-place-mail`, false);
+  await page.locator('[role="dialog"] button, dialog[open] button', { hasText: "閉じる" }).first().click().catch(() => {});
 
   // 生徒管理: 在籍 → 休止 → 承認待ち（バッジ）→ 却下
   await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });

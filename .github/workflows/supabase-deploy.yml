@@ -222,6 +222,8 @@ jobs:
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # 事業の数字のまとめ（件数と金額だけ。claude-hub の GPT の定期報告が GitHub の OIDC トークンで呼ぶ）
+          supabase functions deploy metrics-summary --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           # 講師ディレクトリ（決定 0014）: 写真のアップロード URL・本人の変更・AI 確認の順番待ち
           supabase functions deploy teacher-photo-url --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy teacher-edit --project-ref "$PROJECT_REF" --no-verify-jwt $Y
