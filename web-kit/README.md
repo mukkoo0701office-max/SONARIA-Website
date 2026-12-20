@@ -8,6 +8,7 @@
 |---|---|---|
 | `content.js` | 店名・紹介・サービス・料金・営業時間・住所・写真・SNS・フォームの送信先・ページの構成。**お客さまが直すのはこのファイルだけ** | 触る |
 | `images/` | 写真。`content.js` に `"images/ファイル名.jpg"` と書いて使う | 触る |
+| `samples/` | 対象別の見本（shop・school・artist）。それぞれ `content.js`・`images/`・`about.txt`。お客さまのリポジトリには入れない | 触らない |
 | `build/` | 組み立てと検査のしくみ。3 つのデザイン（classic・modern・natural）の見た目も入っている | 触らない |
 | `.github/workflows/check.yml` | GitHub に送るたびに検査と組み立てを試す | 触らない |
 | `dist/` | 組み立てた結果。Cloudflare Pages が毎回作り直すので、リポジトリには入れない | 触らない |
@@ -33,6 +34,7 @@ npm test        # 雛形そのもののテスト（制作する側が使う）
 
 - ページごとの完成した HTML（1 番目のページが `/`、ほかは `/slug/`）。体験版のバナー・制作の案内・固定ボタンは作らない
 - ページごとの title・description・OGP、ホームに事業者の構造化データ（JSON-LD。`site.businessType`）
+- `site.noindex: true` のあいだは、全ページに「検索に載せない」印（noindex）が付き、`sitemap.xml` は作らない（準備中・見本向け。検査で注意が出る）
 - `robots.txt`、`404.html`（Cloudflare Pages は 404.html が無いと、無い URL にホームを返してしまうため）
 - `sitemap.xml`（`site.siteUrl` があるときだけ。空なら作らず、検査で注意を出す）
 
@@ -74,12 +76,44 @@ npm test        # 雛形そのもののテスト（制作する側が使う）
 
 購入者向けの手順書は `guide/`（HTML。目次は guide/index.html）、AI 向けの決まりは `AI_INSTRUCTIONS.md`。
 
+## 部品の一覧（`content.js` の `sections` の `type`）
+
+| 種類 | type |
+|---|---|
+| 見出し・文章 | `hero`・`intro`・`text`・`cta` |
+| 一覧 | `services`・`highlights`（特長・数字の見せ場）・`prices`・`catalog`（取り扱い。カテゴリつき）・`faq`・`news`・`flow`・`history`（経歴・あゆみ） |
+| 人・予定 | `staff`（人の紹介）・`events`（予定。日付を大きく見せ、過ぎた予定は「これまで」へ回す）・`timetable`（週の時間割） |
+| 写真・作品 | `gallery`・`works`（作品・音源・動画。外のサイトへのリンクだけ） |
+| 場所・連絡 | `access`・`hours`・`contact-form`・`booking-form`（候補の日時を 3 つまで選ぶ） |
+
+- ホームのいちばん上の型は `design.hero`（`split`・`center`・`cover`。空ならデザインごとの決まった形）
+- ページのいちばん上の帯は `site.notice`、ページ内の移動は各ページの `toc: true`
+- 予定（`events`）は、組み立てた日を基準に分ける。日がたっても古い予定が先頭に残らないよう、ページを開いたときにも同じ分け方をし直す（`build/assets/site.js`）
+- 外部のフォント・スクリプト・画像・埋め込みは読み込まない。スクロールで現れる動きは `highlights`・`events` だけで、動きを減らす設定のときは動かさない
+
+## 対象別の見本（`samples/`）
+
+| 名前 | 対象 | 型 |
+|---|---|---|
+| `shop` | 楽器店・工房 | classic ＋ `hero: "split"`。取り扱いのカタログ・料金の目安・仕事の流れ・予約フォーム |
+| `school` | 音楽教室・講師 | natural ＋ `hero: "center"`。コース・講師紹介・週の時間割・行事・申込フォーム |
+| `artist` | 若手の音楽家 | modern（全幅の写真と大きな名前）。公演の予定・プロフィール・音源と動画・演奏依頼のフォーム |
+
+```sh
+node build/check.mjs --root samples/shop                    # 見本の検査
+node build/build.mjs --root samples/shop --out /tmp/shop    # 見本の組み立て
+```
+
+- 見本の人物・店・教室・公演・商品はすべて架空。電話は 03-0000-0000、メールと URL は example.com だけを使う（テストで確かめている）
+- 見本の先頭の説明（書き方の決まり・部品の一覧）は、ひな形の `content.js` と同じ文にそろえる（テストで確かめている）
+- 見本を 1 つのリポジトリにするときは、STRAURA のリポジトリで `node tools/make-sample-repo.mjs <名前> <出力先>` を実行する
+
 ## 制作する側へ（STRAURA）
 
 - 3 つのデザインの見た目（`build/themes/`）は、STRAURA のリポジトリの `templates/` から複製したもの。`templates/` を直したら、STRAURA のリポジトリで `node tools/sync-web-kit.mjs` を実行して複製を更新する（食い違うと STRAURA の CI が失敗する）
-- `build/assets/kit.css` は汎用の部品（よくある質問・お知らせ・写真ギャラリーなど）の並べ方だけ。色・書体・角丸は足さず、theme.css の変数を使う
+- `build/assets/kit.css` は汎用の部品（よくある質問・お知らせ・写真ギャラリー・予定・時間割・取り扱いなど）の並べ方と、`design.hero` の型。色・書体・角丸は足さず、theme.css の変数を使う
 - 6 ページ目からの追加見積もりを受けた案件では、そのお客さまのリポジトリの `build/lib/schema.mjs` の `MAX_PAGES` を受けたページ数に書き換え、仕様書（site-spec.yaml）の `extras` に記録する
 - お客様の声の部品は入れていない。実際の声だけを承諾を得て載せる決まり（docs/decisions/0013・docs/web-business/03）があり、見本や雛形から架空の声が入る余地を残さないため
 - 置き場所は当面 STRAURA のリポジトリの `web-kit/`。06 §6.1 の案（独立した非公開リポジトリ `straura-web-kit`）とは違うが、将来は独立させる前提で、`web-kit/` の外を参照しない作りにしている
-- 部品（セクション）を足すときは `build/lib/schema.mjs`（項目の決まり）と `build/lib/render.mjs`（HTML）の両方に書き、`content.js` の説明にも 1 行足す
+- 部品（セクション）を足すときは `build/lib/schema.mjs`（項目の決まり）と `build/lib/render.mjs`（HTML）の両方に書き、`content.js` の説明・`AI_INSTRUCTIONS.md` の表・`guide/` の手順書・`tests/` にも足す
 - 見本の `content.js` の教室・地名はすべて架空。お客さまの情報は、お客さまのリポジトリにだけ置く

@@ -244,3 +244,171 @@ test("書き出す base.css に体験版の部品と STRAURA の説明を入れ�
   assert.match(css, /\.layout-natural/);
   assert.match(fs.readFileSync(path.join(kit, "build/themes/base.css"), "utf8"), /demo-banner/);
 });
+
+// ---------- 足した部品（2026-12）と、対象別の見本（samples/）----------
+/** ひな形の見本の「営業時間」の部品のあとに、部品を 1 つ足す */
+const addSection = (js) => (s) => replaceOnce(s, '{ type: "hours", heading: "営業時間" },', `{ type: "hours", heading: "営業時間" },\n        ${js},`);
+const buildWith = (edit, opts = {}) => {
+  const root = makeKit(edit);
+  const out = path.join(root, "dist");
+  const res = buildSite({ root, out, ...opts });
+  return { root, out, res, page: (rel) => fs.readFileSync(path.join(out, rel), "utf8") };
+};
+
+test("events: 組み立てた日で「これから」と「これまで」に分け、日付を大きく出す", () => {
+  const sec = '{ type: "events", heading: "行事", items: [ { date: "2027-03-20", title: "春の発表会", time: "13:30 開演", place: "市民会館", program: ["第1部", "第2部"], button: { label: "申し込む", page: "contact" } }, { date: "2027-01-10", title: "冬の体験会" } ] }';
+  let { res, page } = buildWith(addSection(sec), { today: "2027-02-01" });
+  assert.equal(res.ok, true);
+  let html = page("access/index.html");
+  const [coming, past] = html.split('class="kit-events-past"');
+  assert.match(coming, /data-date="2027-03-20"/);
+  assert.ok(!/data-date="2027-01-10"/.test(coming), "過ぎた予定が「これから」に残っている");
+  assert.match(past, /class="kit-event is-past" data-date="2027-01-10"/);
+  assert.match(html, /<time class="kit-event-date" datetime="2027-03-20"><span class="sr-only">2027年3月20日 土曜日<\/span>/);
+  assert.match(html, /<span class="kit-event-md" aria-hidden="true">3<span class="kit-event-dot">\.<\/span>20<\/span>/);
+  // 予定がすべて過ぎたら、「いま決まっている予定はありません」を出す
+  ({ res, page } = buildWith(addSection(sec), { today: "2027-06-01" }));
+  html = page("access/index.html");
+  assert.match(html, /<p class="kit-events-empty">いま決まっている予定はありません/);
+  // past: "hide" なら、過ぎた予定を出さない
+  ({ page } = buildWith(addSection(sec.replace('heading: "行事",', 'heading: "行事", past: "hide",')), { today: "2027-02-01" }));
+  html = page("access/index.html");
+  assert.ok(!/2027-01-10|kit-events-past/.test(html));
+});
+
+test("timetable: 曜日ごとに時刻の早い順で並べる。days にない曜日・時刻の形・前後の逆は行番号つきで止める", () => {
+  const sec = (slots) => `{ type: "timetable", heading: "時間割", days: ["火", "水"], slots: [ ${slots} ] }`;
+  const { res, page } = buildWith(addSection(sec('{ day: "火", start: "17:00", end: "17:45", label: "ピアノ", status: "full" }, { day: "火", start: "9:30", label: "うた", status: "open" }')));
+  assert.equal(res.ok, true);
+  const html = page("access/index.html");
+  const table = html.slice(html.indexOf('class="kit-timetable"'));
+  assert.ok(table.indexOf("9:30") < table.indexOf("17:00"), "時刻の順に並んでいない");
+  assert.match(html, /<span class="kit-slot-status">満席<\/span>/);
+  assert.match(html, /<span class="kit-slot-status">空きあり<\/span>/);
+  let src;
+  let r = runCheck({ root: makeKit((s) => (src = addSection(sec('{ day: "木", start: "15:00", label: "ピアノ" }'))(s))) });
+  assert.equal(r.ok, false);
+  assert.match(r.text, /曜日 "木" が、days の一覧にありません/);
+  assert.match(r.text, new RegExp(`content\\.js の ${lineOfText(src, 'day: "木"')} 行目`));
+  r = runCheck({ root: makeKit(addSection(sec('{ day: "火", start: "15時", label: "ピアノ" }'))) });
+  assert.match(r.text, /時刻の形が正しくありません.*\n.*"15:00" のように/);
+  r = runCheck({ root: makeKit(addSection(sec('{ day: "火", start: "15:00", end: "14:30", label: "ピアノ" }'))) });
+  assert.match(r.text, /終わりの時刻（14:30）が、始まり（15:00）より前/);
+});
+
+test("catalog・works・highlights・history・staff: HTML に書き出し、決まりに合わない書き方は止める", () => {
+  const ok = [
+    '{ type: "catalog", heading: "取り扱い", groups: [ { name: "ピアノ", items: [ { name: "アップライト", tag: "新入荷", price: 385000 }, { name: "グランド", priceText: "お問い合わせください" } ] }, { name: "小物", items: [ { name: "椅子", price: 0 } ] } ], button: { label: "問い合わせる", page: "contact" } }',
+    '{ type: "works", heading: "音源", items: [ { kind: "video", title: "夜想曲", url: "https://example.com/v" } ] }',
+    '{ type: "highlights", heading: "あらまし", items: [ { value: "45", unit: "分", label: "1回のレッスン" }, { value: "3", unit: "回", label: "ひと月" } ] }',
+    '{ type: "history", heading: "歩み", items: [ { year: "2025", text: "教室を開く" } ] }',
+    '{ type: "staff", heading: "講師", items: [ { name: "見本 花子", kana: "みほん はなこ", role: "ピアノ", tags: ["火", "木"] } ] }',
+  ];
+  const { res, page } = buildWith(addSection(ok.join(",\n        ")));
+  assert.equal(res.ok, true, JSON.stringify(res.issues));
+  const html = page("access/index.html");
+  assert.match(html, /<a class="kit-chip" href="#catalog-g2">小物<\/a>/);
+  assert.match(html, /<p class="kit-catalog-price">385,000円<\/p>/);
+  assert.match(html, /<p class="kit-catalog-price">無料<\/p>/);
+  // 作品は外のサイトへのリンクだけ（埋め込まない）
+  assert.match(html, /<a class="btn btn-ghost" href="https:\/\/example\.com\/v" rel="noopener">見る<span class="sr-only">：夜想曲（外部のサイトへ移動します）<\/span><\/a>/);
+  assert.ok(!/<iframe|<audio|<video|<embed|<object/.test(html));
+  assert.match(html, /<span class="kit-highlight-num">45<\/span><span class="kit-highlight-unit">分<\/span>/);
+  assert.match(html, /<h3 class="kit-person-name">見本 花子<span class="kit-person-kana">みほん はなこ<\/span><\/h3>/);
+  // 止めるもの
+  let r = runCheck({ root: makeKit(addSection('{ type: "works", heading: "音源", items: [ { title: "夜想曲", url: "http://example.com/v" } ] }')) });
+  assert.match(r.text, /URL の形が正しくありません/);
+  r = runCheck({ root: makeKit(addSection('{ type: "highlights", heading: "あらまし", items: [ { value: "45", label: "1回" } ] }')) });
+  assert.match(r.text, /2 個以上が必要です/);
+  r = runCheck({ root: makeKit(addSection('{ type: "catalog", heading: "取り扱い", groups: [ { name: "ピアノ", items: [ { name: "アップライト", image: "images/piano-hands.jpg" } ] } ] }')) });
+  assert.match(r.text, /写真 "images\/piano-hands\.jpg" の説明（alt）がありません/);
+});
+
+test("booking-form: 候補の日時は 3 つ（第 1 希望だけ必須）。送信先は forms のまま、初期値は送信しない", () => {
+  const sec = '{ type: "booking-form", heading: "予約", types: ["試弾"], timeSlots: ["10:00〜11:00", "13:00〜14:00"], phone: "optional" }';
+  let { res, page } = buildWith(addSection(sec), { today: "2027-02-01" });
+  assert.equal(res.ok, true);
+  let html = page("access/index.html");
+  for (const n of [1, 2, 3]) assert.match(html, new RegExp(`<label class="kit-sublabel" for="b-date${n}">日付</label><input type="date" id="b-date${n}" name="date${n}" min="2027-02-01" data-kit-date${n === 1 ? " required" : ""}>`));
+  assert.match(html, /<select id="b-time1" name="time1" required>/);
+  assert.match(html, /<input type="tel" id="b-tel" name="tel" autocomplete="tel" inputmode="tel">/);
+  assert.match(html, /<button type="submit" class="btn btn-primary" disabled>/);
+  assert.ok(!/action=/.test(html));
+  ({ page } = buildWith((s) => replaceOnce(addSection(sec)(s), 'forms: { method: "none", to: "", endpoint: "" }', 'forms: { method: "post", to: "", endpoint: "https://forms.example.jp/f/abc" }')));
+  html = page("access/index.html");
+  assert.match(html, /<form class="form" id="booking-form-body" data-kit-form data-method="post"[^>]* action="https:\/\/forms\.example\.jp\/f\/abc" method="post"/);
+  // 同じページに同じ種類のフォームを 2 つ置くと止める。時間帯（timeSlots）は必ず書く
+  let r = runCheck({ root: makeKit(addSection(`${sec},\n        ${sec}`)) });
+  assert.match(r.text, /同じページに、同じ種類のフォームが 2 つあります/);
+  r = runCheck({ root: makeKit(addSection('{ type: "booking-form", heading: "予約" }')) });
+  assert.match(r.text, /「timeSlots」が空です/);
+});
+
+test("design.hero・site.notice・site.noindex・pages の toc", () => {
+  for (const h of ["split", "center", "cover"]) {
+    const { res, page } = buildWith((s) => replaceOnce(s, 'hero: "",', `hero: "${h}",`));
+    assert.equal(res.ok, true);
+    assert.match(page("index.html"), new RegExp(`<section class="kit-hero kit-hero-${h} has-image" aria-labelledby="hero-title">`));
+    assert.match(page("index.html"), /<h1 class="kit-hero-title" id="hero-title">/);
+  }
+  assert.match(runCheck({ root: makeKit((s) => replaceOnce(s, 'hero: "",', 'hero: "wide",')) }).text, /次のどれかにしてください: "split" \/ "center" \/ "cover"/);
+
+  const edit = (s) => replaceOnce(replaceOnce(replaceOnce(replaceOnce(s, 'notice: "",', 'notice: "1月1日から3日はお休みです。",'), "noindex: false,", "noindex: true,"), 'siteUrl: "",', 'siteUrl: "https://example.jp/",'), '      title: "コースと料金",\n', '      title: "コースと料金",\n      toc: true,\n');
+  const { res, out, page } = buildWith(edit);
+  assert.equal(res.ok, true);
+  const html = page("lessons/index.html");
+  assert.match(html, /<p class="kit-notice"><span class="wrap">1月1日から3日はお休みです。<\/span><\/p>/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(!fs.existsSync(path.join(out, "sitemap.xml")), "noindex なのに sitemap がある");
+  assert.ok(!/Sitemap:/.test(fs.readFileSync(path.join(out, "robots.txt"), "utf8")));
+  assert.match(html, /<nav class="kit-toc" aria-label="このページの内容">.*<a class="kit-chip" href="#prices">月謝<\/a>.*<a class="kit-chip" href="#faq">よくある質問<\/a>/);
+  assert.match(runCheck({ root: makeKit(edit) }).text, /noindex が true です。このホームページは検索エンジンに載りません/);
+  assert.match(runCheck({ root: makeKit((s) => replaceOnce(s, "noindex: false,", 'noindex: "true",')) }).text, /「noindex」は true か false で書いてください/);
+});
+
+const SAMPLES = { shop: "classic", school: "natural", artist: "modern" };
+for (const [name, template] of Object.entries(SAMPLES)) {
+  test(`見本 ${name}: 検査に合格し、5 ページ以内で組み立てられる。架空の内容と分かり、外へ通信しない`, () => {
+    const root = path.join(kit, "samples", name);
+    assert.ok(fs.existsSync(path.join(root, "about.txt")), "説明（about.txt）がない");
+    const check = runCheck({ root });
+    assert.equal(check.ok, true, check.text);
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), `web-kit-sample-${name}-`));
+    made.push(out);
+    const res = buildSite({ root, out });
+    assert.equal(res.ok, true);
+    assert.ok(res.content.pages.length <= MAX_PAGES);
+    assert.equal(res.content.design.template, template);
+    // 初期値は送信しない・検索に載せない
+    assert.equal(res.content.forms.method, "none");
+    assert.equal(res.content.site.noindex, true);
+    const htmls = res.files.filter((f) => f.endsWith(".html")).map((f) => fs.readFileSync(path.join(out, f), "utf8"));
+    for (const html of htmls) {
+      assert.match(html, /<meta name="robots" content="noindex">/);
+      assert.match(html, /<p class="kit-notice"><span class="wrap">見本です。[^<]*すべて架空です。<\/span><\/p>/);
+      // 外部のフォント・スクリプト・画像・埋め込みを読み込まない（外へ出るのは、押したときのリンクだけ）
+      assert.ok(!/<(?:script|img|link|iframe|audio|video|source|embed|object)\b[^>]*\s(?:src|href)="(?:https?:)?\/\//.test(html), `${name}: 外部のファイルを読み込んでいる`);
+      assert.ok(!/<iframe|@import|url\(\s*["']?https?:/.test(html));
+    }
+    // 架空の連絡先だけを使う。作り物の信用（お客様の声・受賞・実績の数字）を書かない
+    const src = fs.readFileSync(path.join(root, "content.js"), "utf8");
+    const body = src.slice(src.indexOf("export default"));
+    for (const m of body.matchAll(/"(https:\/\/[^"]+)"/g)) assert.match(m[1], /^https:\/\/(example\.com\/|example\.jp\/|www\.instagram\.com\/アカウント名\/|…)/, `${name}: 見本に example 以外の URL がある（${m[1]}）`);
+    for (const m of body.matchAll(/[\w.+-]+@[\w-]+\.[\w.-]+/g)) assert.match(m[0], /@example\.(com|jp)$/, `${name}: 見本に example 以外のメールアドレスがある`);
+    for (const m of body.matchAll(/0\d{1,3}-\d{2,4}-\d{4}/g)) assert.equal(m[0], "03-0000-0000", `${name}: 見本に 03-0000-0000 以外の電話番号がある`);
+    assert.ok(!/お客様の声|お客さまの声|口コミ|受賞|コンクール|満足度|No\.\s?1|ナンバーワン|実績\d|合格者/.test(body), `${name}: 作り物の信用にあたる言葉がある`);
+    // 写真は images/ にあるものだけ（組み立てた結果に全部入る）
+    for (const img of res.images) assert.ok(fs.existsSync(path.join(out, img)), `${name}: ${img} がない`);
+  });
+}
+
+test("見本の先頭の説明（書き方の決まり・部品の一覧）は、ひな形の content.js と同じ", () => {
+  const head = (s) => s.slice(0, s.indexOf("export default")).replace(/^ \* ※ .*$/m, "");
+  const pagesNote = (s) => s.slice(s.indexOf("   * ---------- ページ（5 ページまで）"), s.indexOf("  pages: ["));
+  const base = fs.readFileSync(path.join(kit, "content.js"), "utf8");
+  for (const name of Object.keys(SAMPLES)) {
+    const src = fs.readFileSync(path.join(kit, "samples", name, "content.js"), "utf8");
+    assert.equal(head(src), head(base), `samples/${name}/content.js の先頭の説明が、ひな形と違います`);
+    assert.equal(pagesNote(src), pagesNote(base), `samples/${name}/content.js の部品の一覧が、ひな形と違います`);
+  }
+});
