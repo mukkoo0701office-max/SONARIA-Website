@@ -97,8 +97,7 @@
       wrap.classList.remove("has-error");
       field.removeAttribute("aria-invalid");
       field.removeAttribute("aria-describedby");
-      var old = wrap.querySelector(".error");
-      if (old) old.parentNode.removeChild(old);
+      [].forEach.call(wrap.querySelectorAll(".error"), function (old) { old.parentNode.removeChild(old); });
     }
     function mark(field, message) {
       var wrap = field.closest(".field");
@@ -107,7 +106,8 @@
       p.className = "error";
       p.id = field.id + "-err";
       p.textContent = message;
-      wrap.appendChild(p);
+      // 1 つのまとまりに欄が 2 つあるとき（予約の候補の日付と時間帯）は、その欄のすぐ下に出す
+      (field.closest(".kit-cand-cell") || wrap).appendChild(p);
       field.setAttribute("aria-invalid", "true");
       field.setAttribute("aria-describedby", p.id);
     }
@@ -115,8 +115,10 @@
     [].forEach.call(form.querySelectorAll("[data-kit-date]"), function (d) { d.min = today; });
     function validate() {
       var first = null;
-      [].forEach.call(form.querySelectorAll(".field input, .field select, .field textarea"), function (f) {
-        clear(f);
+      var fields = form.querySelectorAll(".field input, .field select, .field textarea");
+      // 先に前回の印をすべて消す（1 つのまとまりに欄が 2 つあるとき、あとの欄が先の欄の印を消さないように）
+      [].forEach.call(fields, clear);
+      [].forEach.call(fields, function (f) {
         var v = (f.value || "").trim();
         var msg = "";
         if (f.required && !v) msg = f.tagName === "SELECT" ? T.select : T.required;

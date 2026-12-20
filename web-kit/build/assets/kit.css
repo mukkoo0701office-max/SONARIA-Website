@@ -46,7 +46,7 @@
 input[type="date"], input[type="tel"] { width: 100%; min-height: 48px; padding: 10px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--radius-input); font-size: 16px; }
 
 /* ---------- いちばん上の帯（site.notice）---------- */
-.kit-notice { margin: 0; padding: 8px 0; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.5; text-align: center; }
+.kit-notice { margin: 0; padding: 8px 0; background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.5; text-align: center; text-wrap: balance; }
 .kit-notice .wrap { display: block; }
 
 /* ---------- フッターの下の行 ---------- */
@@ -54,6 +54,8 @@ input[type="date"], input[type="tel"] { width: 100%; min-height: 48px; padding: 
 .kit-top { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .kit-top:hover { text-decoration: underline; }
 .footer-contact a { text-decoration: none; }
+/* SNS の名前が長くても、せまい画面で横にはみ出さないように折り返す */
+.footer-sns { display: flex; flex-wrap: wrap; }
 .footer-contact a:hover { text-decoration: underline; }
 
 /* ---------- ページ内の移動・カテゴリへの移動（チップ）---------- */
@@ -192,10 +194,11 @@ input[type="date"], input[type="tel"] { width: 100%; min-height: 48px; padding: 
 .kit-day-name { font-size: 20px; line-height: 1.6; }
 .kit-day-none { margin: 0; color: var(--muted); line-height: 2; }
 .kit-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.kit-slot { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: baseline; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-input); font-size: 14px; line-height: 1.6; }
+.kit-slot { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-input); font-size: 14px; line-height: 1.6; }
 .kit-slot-time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kit-slot-label { grid-column: 1 / -1; }
 .kit-slot-note { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
-.kit-slot-status { grid-column: 3; grid-row: 1; padding: 0 8px; border: 1px solid currentColor; border-radius: var(--radius-btn); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.kit-slot-status { grid-column: 2; grid-row: 1; padding: 0 8px; border: 1px solid currentColor; border-radius: var(--radius-btn); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .kit-slot.is-open .kit-slot-status { color: var(--accent-strong); }
 .kit-slot.is-full { background: transparent; color: var(--muted); }
 @media (min-width: 900px) {
@@ -279,3 +282,10 @@ main > .section:last-child { padding-bottom: 0; }
 .layout-classic .kit-catalog-section > .wrap > .kit-cta-action { text-align: center; }
 .layout-classic .about-text { margin-inline: auto; }
 .layout-classic .callout { text-align: center; }
+/* 入力の誤りの印: 日付・電話の欄にも付ける。候補の日時のまとまりでは、誤りのある欄だけに付ける */
+.has-error input[type="date"], .has-error input[type="tel"] { border-color: var(--error); }
+.kit-cand.has-error input, .kit-cand.has-error select { border-color: var(--input-border); }
+.kit-cand.has-error [aria-invalid="true"] { border-color: var(--error); }
+.form input, .form select, .form textarea { scroll-margin-top: 112px; }
+/* Natural のいちばん上の飾りの円が、タブレットの幅で横にはみ出さないようにする */
+.layout-natural .hero { overflow-x: clip; }
