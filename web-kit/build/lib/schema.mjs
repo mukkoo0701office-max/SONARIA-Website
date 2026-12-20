@@ -7,6 +7,14 @@ export const MAX_PAGES = 5;
 export const TEMPLATES = ["classic", "modern", "natural"];
 // 配色はデザインごとに用意したものだけ。いまは各デザインに 1 つ（default）
 export const PALETTES = { classic: ["default"], modern: ["default"], natural: ["default"] };
+// ホームのいちばん上（hero）の型。"" はデザインごとの決まった形
+//   split … 左に文・右に写真 / center … 中央寄せ＋丸く抜いた写真 / cover … 全幅の写真に大きな見出し
+export const HERO_STYLES = ["split", "center", "cover"];
+// 予定（events）の過ぎた分の扱い・時間割（timetable）の空き・作品（works）の種類・予約フォームの電話の欄
+export const PAST_MODES = ["show", "hide"];
+export const SLOT_STATUS = ["open", "few", "full"];
+export const WORK_KINDS = ["audio", "video", "score", "text"];
+export const PHONE_MODES = ["none", "optional", "required"];
 // 構造化データ（JSON-LD）の @type。迷ったら LocalBusiness
 export const BUSINESS_TYPES = [
   "LocalBusiness", "MusicSchool", "School", "EducationalOrganization", "HairSalon", "BeautySalon", "DaySpa", "HealthAndBeautyBusiness",
@@ -28,6 +36,8 @@ const LINK = (o = {}) => ({ kind: "link", ...o });         // { label, page } �
 const OBJ = (fields, o = {}) => ({ kind: "object", fields, ...o });
 const LIST = (item, o = {}) => ({ kind: "list", item, ...o });
 const SLUG = (o = {}) => ({ kind: "slug", ...o });
+const BOOL = (o = {}) => ({ kind: "boolean", ...o });       // true か false
+const TIME = (o = {}) => ({ kind: "time", ...o });          // 15:00 の形
 
 const req = { required: true };
 
@@ -42,11 +52,18 @@ export const SECTIONS = {
   faq: { label: "よくある質問", fields: { heading: S(req), items: LIST(OBJ({ q: S(req), a: P(req) }), { required: true, min: 1, max: 30 }) } },
   news: { label: "お知らせ", fields: { heading: S(req), items: LIST(OBJ({ date: DATE(req), title: S(req), body: P() }), { required: true, min: 1, max: 30 }) } },
   gallery: { label: "写真ギャラリー", fields: { heading: S(req), items: LIST(OBJ({ image: IMG(req), alt: S(req), caption: S() }), { required: true, min: 1, max: 20 }) } },
-  staff: { label: "スタッフ紹介", fields: { heading: S(req), items: LIST(OBJ({ name: S(req), role: S(), body: P(), image: IMG(), alt: S() }), { required: true, min: 1, max: 12 }) } },
+  staff: { label: "人の紹介（講師・職人・奏者・スタッフ）", fields: { heading: S(req), lead: S(), items: LIST(OBJ({ name: S(req), kana: S(), role: S(), tags: LIST(S(), { max: 6 }), body: P(), image: IMG(), alt: S() }), { required: true, min: 1, max: 12 }) } },
+  highlights: { label: "特長・数字の見せ場", fields: { heading: S(req), lead: S(), items: LIST(OBJ({ value: S({ required: true, maxLen: 8 }), unit: S({ maxLen: 6 }), label: S(req), body: S() }), { required: true, min: 2, max: 4 }) } },
+  history: { label: "経歴・あゆみ（年と出来事）", fields: { heading: S(req), items: LIST(OBJ({ year: S(req), text: S(req) }), { required: true, min: 1, max: 20 }), note: S() } },
+  events: { label: "予定の一覧（公演・発表会・イベント）", fields: { heading: S(req), lead: S(), past: ENUM(PAST_MODES), pastHeading: S(), emptyText: S(), items: LIST(OBJ({ date: DATE(req), time: S(), title: S(req), place: S(), price: S(), body: P(), program: LIST(S(), { max: 12 }), button: LINK() }), { required: true, min: 1, max: 30 }), note: S() } },
+  timetable: { label: "週の時間割", fields: { heading: S(req), lead: S(), days: LIST(S({ maxLen: 4 }), { required: true, min: 1, max: 7 }), slots: LIST(OBJ({ day: S(req), start: TIME(req), end: TIME(), label: S(req), note: S(), status: ENUM(SLOT_STATUS) }), { required: true, min: 1, max: 60 }), note: S() } },
+  catalog: { label: "取り扱い・商品の一覧（カテゴリつき）", fields: { heading: S(req), lead: S(), groups: LIST(OBJ({ name: S(req), body: S(), items: LIST(OBJ({ name: S(req), tag: S({ maxLen: 10 }), body: S(), price: N(), priceText: S(), image: IMG(), alt: S() }), { required: true, min: 1, max: 20 }) }), { required: true, min: 1, max: 8 }), note: S(), button: LINK() } },
+  works: { label: "作品・音源・動画の一覧（外のサイトへのリンク）", fields: { heading: S(req), lead: S(), items: LIST(OBJ({ kind: ENUM(WORK_KINDS), title: S(req), meta: S(), body: S(), url: URL_(req), linkLabel: S({ maxLen: 16 }) }), { required: true, min: 1, max: 20 }), note: S() } },
   flow: { label: "ご利用の流れ", fields: { heading: S(req), steps: LIST(S(), { required: true, min: 2, max: 6 }) } },
   cta: { label: "お問い合わせへの案内", fields: { heading: S(req), body: P(), button: LINK(req) } },
   text: { label: "文章だけの段落", fields: { heading: S(req), body: P(req) } },
   "contact-form": { label: "お問い合わせフォーム", fields: { heading: S(req), lead: S(), types: LIST(S(), { max: 10 }), doneText: S() } },
+  "booking-form": { label: "予約・相談フォーム（候補の日時を 3 つまで）", fields: { heading: S(req), lead: S(), typeLabel: S(), types: LIST(S(), { max: 10 }), timeSlots: LIST(S(), { required: true, min: 1, max: 12 }), dateNote: S(), phone: ENUM(PHONE_MODES), messageLabel: S(), doneText: S() } },
 };
 
 export const SCHEMA = OBJ({
@@ -60,11 +77,14 @@ export const SCHEMA = OBJ({
     ogImage: IMG(),
     favicon: IMG(),
     footerNote: S(),
+    notice: S({ maxLen: 60 }),
+    noindex: BOOL(),
   }, req),
   design: OBJ({
     template: ENUM(TEMPLATES, req),
     palette: ENUM(["default"]),
     accentColor: COLOR(),
+    hero: ENUM(HERO_STYLES),
   }, req),
   business: OBJ({
     phone: S(),
@@ -85,6 +105,7 @@ export const SCHEMA = OBJ({
     title: S({ required: true, maxLen: 40 }),
     description: S(req),
     intro: OBJ({ heading: S(req), lead: P(), image: IMG(), alt: S() }),
+    toc: BOOL(),
     sections: LIST({ kind: "section" }, { required: true, min: 1, max: 15 }),
   }), { required: true, min: 1, max: MAX_PAGES }),
 }, req);
@@ -93,7 +114,7 @@ export const SCHEMA = OBJ({
 const KIND_WORD = {
   string: "文字（\" \" で囲む）", paragraphs: "文字、または文字の一覧（[ \"段落1\", \"段落2\" ]）", number: "数字", image: "写真のファイル名（例: \"images/photo.jpg\"）",
   url: "URL（例: \"https://example.jp/\"）", email: "メールアドレス", date: "日付（例: \"2027-03-20\"）", enum: "決められた値", color: "色（例: \"#7D6330\"）",
-  link: "ボタン（例: { label: \"お問い合わせ\", page: \"contact\" }）", object: "まとまり（{ }）", list: "一覧（[ ]）", slug: "ページの名前（半角の英小文字）",
+  link: "ボタン（例: { label: \"お問い合わせ\", page: \"contact\" }）", boolean: "true か false", time: "時刻（例: \"15:00\"）", object: "まとまり（{ }）", list: "一覧（[ ]）", slug: "ページの名前（半角の英小文字）",
 };
 
 function typeName(v) {
@@ -155,6 +176,14 @@ export function validateContent(content, { root }) {
       case "date":
         if (typeof v !== "string" || !realDate(v)) err(p, `${label}の日付の形が正しくありません（${typeName(v)}）。`, "年-月-日 を半角で、\"2027-03-20\" のように書いてください。その月にある日付か（2月30日などになっていないか）も確認してください。");
         return;
+      case "boolean":
+        if (typeof v !== "boolean") err(p, `${label}は true か false で書いてください。今は ${typeName(v)} になっています。`, "\" \" で囲まずに、true（する）か false（しない）と書きます。");
+        return;
+      case "time": {
+        const m = typeof v === "string" ? /^(\d{1,2}):(\d{2})$/.exec(v) : null;
+        if (!m || +m[1] > 24 || +m[2] > 59) err(p, `${label}の時刻の形が正しくありません（${typeName(v)}）。`, "半角で \"15:00\" のように、時:分 で書いてください。");
+        return;
+      }
       case "color":
         if (typeof v !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(v)) err(p, `${label}の色の形が正しくありません（${typeName(v)}）。`, "# と 6 けたの英数字で、\"#7D6330\" のように書いてください。");
         return;
@@ -229,6 +258,17 @@ export function validateContent(content, { root }) {
       if (!s || typeof s !== "object") return;
       altCheck(s, base);
       if (s.type === "staff" && Array.isArray(s.items)) s.items.forEach((it, k) => altCheck(it, `${base}.items[${k}]`));
+      if (s.type === "catalog" && Array.isArray(s.groups)) s.groups.forEach((g, gi) => {
+        if (g && Array.isArray(g.items)) g.items.forEach((it, k) => altCheck(it, `${base}.groups[${gi}].items[${k}]`));
+      });
+      if (s.type === "timetable" && Array.isArray(s.days) && Array.isArray(s.slots)) s.slots.forEach((sl, k) => {
+        if (!sl || typeof sl !== "object") return;
+        if (typeof sl.day === "string" && !s.days.includes(sl.day)) err(`${base}.slots[${k}].day`, `時間割の ${k + 1} 番目の曜日 "${sl.day}" が、days の一覧にありません。`, `days に書いた曜日（${s.days.map((d) => `"${d}"`).join(" / ")}）のどれかにするか、days に "${sl.day}" を足してください。`);
+        if (typeof sl.start === "string" && typeof sl.end === "string" && toMinutes(sl.end) <= toMinutes(sl.start)) err(`${base}.slots[${k}].end`, `時間割の ${k + 1} 番目の終わりの時刻（${sl.end}）が、始まり（${sl.start}）より前になっています。`, "end は start よりあとの時刻にしてください。");
+      });
+      if (s.type === "works" && Array.isArray(s.items)) s.items.forEach((it, k) => {
+        if (it && typeof it.url === "string" && /^https:\/\/(bit\.ly|t\.co|tinyurl\.com|goo\.gl|ow\.ly)\//.test(it.url)) warn(`${base}.items[${k}].url`, "短縮 URL が書かれています。", "見た人が行き先を確かめられるよう、もとの長い URL を書いてください。");
+      });
       if (s.type === "hero" && idx !== 0) warn(`${base}.type`, "hero（最初の大きな見出し）はホーム（1 番目のページ）で使う部品です。", "ほかのページでは intro（ページの見出し）を使ってください。");
       if (s.type === "hero" && j !== 0) err(`${base}.type`, "hero はページのいちばん上（sections の 1 番目）に置いてください。", "見出しの順番（h1 → h2）が崩れるためです。");
       if (s.type === "prices" && Array.isArray(s.items)) s.items.forEach((it, k) => {
@@ -244,8 +284,17 @@ export function validateContent(content, { root }) {
     }
   });
   if (pages[0] && Array.isArray(pages[0].sections) && pages[0].sections[0] && pages[0].sections[0].type !== "hero") warn("pages[0].sections[0]", "ホーム（1 番目のページ）のいちばん上が hero ではありません。", "ホームは hero から始めると、最初の画面で何のお店かが伝わります。");
-  const formSections = pages.flatMap((pg, idx) => (Array.isArray(pg?.sections) ? pg.sections : []).map((s, j) => ({ s, p: `pages[${idx}].sections[${j}]` }))).filter((x) => x.s && x.s.type === "contact-form");
-  if (formSections.length > 1) warn(formSections[1].p, "お問い合わせフォームが 2 つ以上あります。", "標準のフォームは 1 つです。");
+  const FORM_TYPES = ["contact-form", "booking-form"];
+  const formSections = pages.flatMap((pg, idx) => (Array.isArray(pg?.sections) ? pg.sections : []).map((s, j) => ({ s, idx, p: `pages[${idx}].sections[${j}]` }))).filter((x) => x.s && FORM_TYPES.includes(x.s.type));
+  // 同じ種類のフォームは、サイトに 1 つ（お問い合わせ 1 つ＋予約 1 つは置ける）。同じページには 1 つだけ
+  for (const t of FORM_TYPES) {
+    const same = formSections.filter((x) => x.s.type === t);
+    if (same.length > 1) warn(same[1].p, `${t === "contact-form" ? "お問い合わせフォーム" : "予約・相談フォーム"}が 2 つ以上あります。`, "標準では、同じ種類のフォームはサイトに 1 つです。");
+  }
+  formSections.forEach((x, i) => {
+    const first = formSections.findIndex((y) => y.idx === x.idx && y.s.type === x.s.type);
+    if (first !== i) err(x.p, "同じページに、同じ種類のフォームが 2 つあります。", "どちらか一方を消してください（入力欄の名前が重なり、正しく送れなくなります）。");
+  });
 
   const f = content.forms || {};
   if (f.method === "none" && formSections.length) warn("forms.method", "フォームの送信先が \"none\"（送信しない）のままです。公開しても、お問い合わせが届きません。", "受け取り方を決めて、method を \"post\"（フォームサービス）か \"mailto\"（メールアプリ）に変えてください。");
@@ -263,10 +312,13 @@ export function validateContent(content, { root }) {
   }
 
   const site = content.site || {};
+  if (site.noindex === true) warn("site.noindex", "noindex が true です。このホームページは検索エンジンに載りません。", "公開の準備ができたら、noindex: false に変えてください（見本・準備中のあいだは true のままでかまいません）。");
   if (empty(site.siteUrl)) warn("site.siteUrl", "サイトの URL（siteUrl）が空です。sitemap.xml を作らず、SNS で共有したときの写真（og:image）も出ません。", "公開する URL が決まったら siteUrl: \"https://example.jp/\" のように書いてください。");
   else if (typeof site.siteUrl === "string" && /pages\.dev/.test(site.siteUrl)) warn("site.siteUrl", "siteUrl が Cloudflare の仮の URL（pages.dev）になっています。", "独自ドメインを使うときは、そのドメインの URL に書き換えてください。");
   return issues;
 }
+
+const toMinutes = (t) => { const m = /^(\d{1,2}):(\d{2})$/.exec(t); return m ? +m[1] * 60 + +m[2] : NaN; };
 
 // 実在する日付か（"2027-02-30" のような日付は、組み立て直すと別の日になるので通さない）
 function realDate(v) {

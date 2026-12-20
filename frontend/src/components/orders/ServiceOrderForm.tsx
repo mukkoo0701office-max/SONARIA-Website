@@ -14,7 +14,7 @@ import {
   lessonTimeZone,
   recordingInstruments,
   recordingTracksMax,
-  services,
+  orderTabServices,
   type BowingType,
   type DeliveryId,
   type LessonPlanId,
@@ -62,7 +62,7 @@ export default function ServiceOrderForm({ locale, fixedService }: Props) {
   const dict = getDictionary(locale);
   const t = dict.orderForm;
 
-  const [service, setService] = useState<ServiceId>(fixedService ?? "lesson");
+  const [service, setService] = useState<ServiceId>(fixedService ?? orderTabServices[0]);
   const [step, setStep] = useState<Step>("edit");
   const [showErrors, setShowErrors] = useState(false);
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -127,7 +127,7 @@ export default function ServiceOrderForm({ locale, fixedService }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const s = q.get("service");
-    if (!fixedService && s && (services as readonly string[]).includes(s)) setService(s as ServiceId);
+    if (!fixedService && s && (orderTabServices as readonly string[]).includes(s)) setService(s as ServiceId);
     const parts = q.getAll("part").filter(Boolean);
     const prefill = [q.get("composer"), q.get("title"), parts.length ? `(${parts.join(", ")})` : null].filter(Boolean).join(" ");
     if (prefill) setScore(prefill.slice(0, 200));
@@ -371,7 +371,7 @@ export default function ServiceOrderForm({ locale, fixedService }: Props) {
   function onTabKey(event: React.KeyboardEvent, index: number) {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
-    const next = services[(index + (event.key === "ArrowRight" ? 1 : services.length - 1)) % services.length];
+    const next = orderTabServices[(index + (event.key === "ArrowRight" ? 1 : orderTabServices.length - 1)) % orderTabServices.length];
     selectService(next);
     tabRefs.current[next]?.focus();
   }
@@ -546,8 +546,8 @@ export default function ServiceOrderForm({ locale, fixedService }: Props) {
       {/* fieldset の既定 min-inline-size: min-content で横スクロール行がページ幅を広げないよう min-w-0 を付ける */}
       <div className="grid min-w-0 gap-6">
         {!fixedService && (
-        <div role="tablist" aria-label={t.tabsLabel} className="grid grid-cols-3 gap-1 rounded-card border border-line bg-card p-1">
-          {services.map((s, i) => (
+        <div role="tablist" aria-label={t.tabsLabel} className="grid grid-cols-2 gap-1 rounded-card border border-line bg-card p-1">
+          {orderTabServices.map((s, i) => (
             <button
               key={s}
               ref={(el) => { tabRefs.current[s] = el; }}

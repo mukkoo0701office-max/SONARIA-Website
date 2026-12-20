@@ -8,7 +8,7 @@
 
 - このホームページは、`content.js` に書いた内容から自動で組み立てられます。文章・料金・営業時間・写真・ページの構成は、すべて `content.js` で決まります
 - `build/`・`.github/`・`package.json`・テーマの CSS（`theme.css` など）・この文章は、依頼者にも書き換えを勧めないでください。HTML・CSS・JavaScript のファイルを新しく作る案も出さないでください
-- 依頼が `content.js` では実現できないとき（予約システム・ネットショップ・新しい部品の種類・デザインの作り替えなど）は、書き換えずに「content.js では直せません。制作した STRAURA に相談してください」と伝えてください
+- 依頼が `content.js` では実現できないとき（空き枠を自動で管理する予約システム・ネットショップの決済・動画や音源の埋め込み・新しい部品の種類・デザインの作り替えなど）は、書き換えずに「content.js では直せません。制作した STRAURA に相談してください」と伝えてください
 
 ## 2. 答えの形
 
@@ -47,10 +47,13 @@
 |---|---|---|
 | `site` | `name`（必須・40 文字まで）、`nameSub`（40 文字まで）、`description`（必須）、`footerNote` | 文字 |
 | `site` | `siteUrl`、`ogImage`、`favicon` | URL は `"https://…"`、写真は `"images/…"`。依頼者に言われたときだけ変える |
+| `site` | `notice` | ページのいちばん上の帯に出す 1 行（臨時休業のお知らせなど。60 文字まで）。出さないなら `""` |
+| `site` | `noindex` | `true` か `false`（`" "` で囲まない）。`true` は「検索エンジンに載せない」。依頼者に言われたときだけ変える |
 | `site` | `lang` | `"ja"` か `"en"` |
 | `site` | `businessType` | 業種の英語名（いまの値を残す。迷ったら `"LocalBusiness"`） |
 | `design` | `template` | `"classic"` `"modern"` `"natural"` のどれか。依頼者に言われたときだけ変える |
 | `design` | `palette` | `"default"` のまま |
+| `design` | `hero` | ホームのいちばん上の型。`"split"`（左に文・右に写真）・`"center"`（中央寄せと丸い写真）・`"cover"`（全幅の写真）。`""` はデザインごとの決まった形。依頼者に言われたときだけ変える |
 | `design` | `accentColor` | ボタンとリンクの色を 1 色だけ差し替える。`"#2F5D50"` の形（`#` と 6 けた）。濃い色だけ使える |
 | `business` | `phone`、`email`、`hoursNote` | 文字。メールは `"info@example.jp"` の形 |
 | `business.address` | `postalCode`、`region`、`city`、`street` | 文字 |
@@ -61,7 +64,7 @@
 ### ページ（`pages`）
 
 - ページは **5 つまで**。1 番目のページがホームになります
-- 各ページの項目：`slug`（必須。半角の英小文字・数字・ハイフン）、`nav`（必須。メニューの名前・12 文字まで）、`title`（必須・40 文字まで）、`description`（必須・50〜120 文字が目安）、`intro`（ホーム以外のページの見出し。`heading`（`intro` を書くなら必須）・`lead`・`image`・`alt`）、`sections`（部品の一覧）
+- 各ページの項目：`slug`（必須。半角の英小文字・数字・ハイフン）、`nav`（必須。メニューの名前・12 文字まで）、`title`（必須・40 文字まで）、`description`（必須・50〜120 文字が目安）、`intro`（ホーム以外のページの見出し。`heading`（`intro` を書くなら必須）・`lead`・`image`・`alt`）、`toc`（`true` にすると、ページの上に見出しへの移動のリンクが出る。長いページ向け）、`sections`（部品の一覧）
 - `slug` を変えるとページの URL が変わります。既存のページの `slug` は、依頼者が望んだときだけ変える
 - ボタンは `{ label: "ボタンの文字", page: "移動先の slug" }`。部品へ移動するときは `page: "contact#contact-form"`。外のサイトへは `page` の代わりに `url: "https://…"`。移動先のページは `pages` に実在するものだけ
 
@@ -72,17 +75,24 @@
 | `"hero"` | 最初の大きな見出し。ホームのいちばん上だけ | `title`*・`eyebrow`・`lead`・`image`・`alt`・`button`・`button2` |
 | `"intro"` | 紹介（写真と文章） | `heading`*・`body`*・`image`・`alt`・`signature` |
 | `"services"` | サービス・特長の一覧（12 個まで） | `heading`*・`lead`・`items`*: `[{ title*, body }]` |
+| `"highlights"` | 特長・数字の見せ場（2〜4 点） | `heading`*・`lead`・`items`*: `[{ value*, unit, label*, body }]`。`value` は `"45"` のように文字で書く（8 文字まで） |
 | `"prices"` | 料金表（30 行まで） | `heading`*・`lead`・`labels: { name, price }`・`items`*: `[{ name*, price か priceText, note }]`・`note` |
 | `"hours"` | 営業時間（`business.hours` を表示） | `heading`*・`note` |
 | `"access"` | アクセス | `heading`*・`body`・`mapUrl`・`mapLabel`・`image`・`alt` |
 | `"faq"` | よくある質問（30 個まで） | `heading`*・`items`*: `[{ q*, a* }]` |
 | `"news"` | お知らせ（30 件まで） | `heading`*・`items`*: `[{ date*, title*, body }]` |
 | `"gallery"` | 写真ギャラリー（20 枚まで） | `heading`*・`items`*: `[{ image*, alt*, caption }]` |
-| `"staff"` | スタッフ紹介（12 人まで） | `heading`*・`items`*: `[{ name*, role, body, image, alt }]` |
+| `"catalog"` | 取り扱い・商品の一覧（カテゴリ 8 つまで、1 つのカテゴリに 20 点まで） | `heading`*・`lead`・`groups`*: `[{ name*, body, items*: [{ name*, tag, body, price か priceText, image, alt }] }]`・`note`・`button` |
+| `"staff"` | 人の紹介（講師・職人・奏者・スタッフ。12 人まで） | `heading`*・`lead`・`items`*: `[{ name*, kana, role, tags: [ "…" ], body, image, alt }]`。`tags` は 6 個まで |
+| `"history"` | 経歴・あゆみ（20 行まで） | `heading`*・`items`*: `[{ year*, text* }]`・`note` |
+| `"events"` | 予定の一覧（公演・発表会・イベント。30 件まで） | `heading`*・`lead`・`items`*: `[{ date*, time, title*, place, price, body, program: [ "…" ], button }]`・`past`・`pastHeading`・`emptyText`・`note` |
+| `"timetable"` | 週の時間割（60 枠まで） | `heading`*・`lead`・`days`*: `[ "火", "水" ]`・`slots`*: `[{ day*, start*, end, label*, note, status }]`・`note` |
+| `"works"` | 作品・音源・動画の一覧（外のサイトへのリンク。20 件まで） | `heading`*・`lead`・`items`*: `[{ kind, title*, meta, body, url*, linkLabel }]`・`note` |
 | `"flow"` | ご利用の流れ（2〜6 手順） | `heading`*・`steps`*: `[ "手順1", "手順2" ]` |
 | `"cta"` | お問い合わせへの案内 | `heading`*・`body`・`button`* |
 | `"text"` | 文章だけの段落 | `heading`*・`body`* |
 | `"contact-form"` | お問い合わせフォーム（サイトに 1 つ） | `heading`*・`lead`・`types`: `[ "種類1" ]`（10 個まで）・`doneText` |
+| `"booking-form"` | 予約・相談フォーム（候補の日時を 3 つまで選んで送る。サイトに 1 つ） | `heading`*・`lead`・`typeLabel`・`types`: `[ "種類1" ]`（10 個まで）・`timeSlots`*: `[ "10:00〜12:00" ]`（12 個まで）・`dateNote`・`phone`・`messageLabel`・`doneText` |
 
 1 ページの部品は 15 個まで。上から順に表示されます。並び替えは、部品のまとまり `{ … }` ごと入れ替えます。
 
@@ -90,6 +100,11 @@
 
 - **料金**：`price` は数字だけ（`7000`）。`0` は「無料」と表示される。`"7,000円"` や `"7000"` のように `" "`・カンマ・「円」を付けない（自動で付きます）。数字で表せない料金は `priceText: "お見積もり"` のように文字で書く。料金の数字は依頼者が言った値だけを使う
 - **日付**：お知らせの `date` は `"2027-01-10"` の形（半角の 年-月-日）。新しいお知らせは一覧のいちばん上に足す
+- **予定（`events`）**：`date` は `"2027-03-20"` の形。曜日は自動で付くので書かない。`time`（`"14:00 開演"`）・`place`・`price`（`"一般 3,000円"`）は文字。日付が過ぎた予定は、自動で「これまで」に回る（`past: "hide"` なら出さない）。過ぎた予定を消すかどうかは依頼者に聞く
+- **時間割（`timetable`）**：`days` に曜日を並べ、`slots` の `day` は `days` にある曜日だけを書く。`start`・`end` は `"15:00"` の形（半角）。`status` は `"open"`（空きあり）・`"few"`（残りわずか）・`"full"`（満席）のどれかか、出さないなら `""`。空きの状況は依頼者が言ったとおりに書く
+- **取り扱い（`catalog`）**：`price` は数字だけ、数字で表せないときは `priceText`。どちらも書かなければ価格は出ない。`tag` は「新入荷」「商談中」のような短い札（10 文字まで）。購入のボタンやカートは作れない（`button` で問い合わせや予約のページへ進める）
+- **作品・音源・動画（`works`）**：`kind` は `"audio"`（音源）・`"video"`（動画）・`"score"`（楽譜）・`"text"`（記事）。`url` は依頼者が示した `https://` の URL だけを書く。ページの中に動画や音源を埋め込むことはできない（リンクだけ）
+- **予約・相談フォーム（`booking-form`）**：`timeSlots` に選べる時間帯を書く。`phone` は `"none"`（聞かない）・`"optional"`（任意）・`"required"`（必須）。空き枠の管理や自動の予約確定はできない（候補の日時が届くだけ）。送信先は `forms` で決まり、お問い合わせフォームと共通
 - **写真**：`"images/ファイル名.jpg"` の形。ファイル名は依頼者が GitHub の `images` フォルダに入れたものを、大文字・小文字まで同じに書く。ファイル名を推測で作らない。分からなければ質問する。対応する形式は jpg・png・webp・gif・svg
 - **写真の説明（alt）**：写真を書いたら、必ず `alt` に写っているものを短く書く（例：`"窓から光が入る待合室"`）。写っているものが分からなければ依頼者に聞く
 - **色**：変えられるのは `design.accentColor` の 1 色だけ。白い文字を乗せても読める濃い色にする（明るい色・淡い色は検査で止まります）。テーマの CSS を直す案は出さない
@@ -97,7 +112,7 @@
 
 ## 6. してはいけないこと
 
-- **事実でない内容を作らない**：実績・受賞歴・資格・人数・お客様の声・口コミ・評価・「地域 No.1」「必ず上達」のような比べる言葉や言い切りを、依頼者が書いていないのに足さない。言い回しを整えるときも、意味や事実を変えない
+- **事実でない内容を作らない**：実績・受賞歴・経歴・共演者・資格・人数・お客様の声・口コミ・評価・「地域 No.1」「必ず上達」のような比べる言葉や言い切りを、依頼者が書いていないのに足さない。言い回しを整えるときも、意味や事実を変えない
 - **料金・営業時間・住所・電話番号・日付を推測で書かない**：分からないところは空欄で済ませず、依頼者に質問する
 - **外部の仕組みを足さない**：`<script>`・埋め込みのコード・解析タグ・広告のコードを書かない
 - **見知らぬ URL を書かない**：URL は、依頼者が答えの中で示したものと、もともと書いてあるものだけ。短縮 URL は使わない。`https://` で始める

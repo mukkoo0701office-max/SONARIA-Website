@@ -65,6 +65,10 @@ verify_jwt = false
 [functions.analytics]
 verify_jwt = false
 
+# 事業の数字のまとめ（件数と金額の集計だけ）。claude-hub の定期報告が GitHub Actions の OIDC トークンで呼ぶ。関数の中で確かめる
+[functions.metrics-summary]
+verify_jwt = false
+
 # 講師ディレクトリ（決定 0014）。どれも公開。関数の中で Origin・回数制限・ワンタイムコード／編集トークンで守る
 [functions.teacher-photo-url]
 verify_jwt = false

@@ -143,7 +143,6 @@ export const ja: Dictionary = {
     narrow: "編成・楽器・譜面で絞る",
     resultCount: (n, total) => `${total}作品中 ${n}作品が該当`,
     submitWithCount: (n) => `この条件で探す（${n}件）`,
-    viewAll: (total) => `すべての楽譜を見る（${total}作品）`,
     clear: "条件をクリア",
     noMatch: "条件に合う楽譜がありません。条件を減らしてみてください。",
     suggestLabel: "入力候補",
@@ -274,7 +273,7 @@ export const ja: Dictionary = {
     works: "作品",
     reset: "条件をクリア",
     sort: "並び替え",
-    sortOptions: { title: "作品名", composer: "作曲家", pdfCount: "PDF数" },
+    sortOptions: { title: "作品名", composer: "作曲家" },
     view: "作品詳細を見る",
     viewShort: "詳細",
     close: "閉じる",
@@ -477,8 +476,8 @@ export const ja: Dictionary = {
           paragraphs: ["1レッスン（60分）6,000円（税込み）です。"],
         },
         {
-          heading: "体験レッスン",
-          paragraphs: ["体験レッスンは1,000円（税込み）です。下の体験レッスンのフォームからお申し込みください。"],
+          heading: "新規の生徒の方",
+          paragraphs: ["STRAURA ではじめてレッスンを受ける方は、初回のレッスンが1,000円（税込み）です。2回目からは、登録の承認のときにお知らせする料金です（標準は上のレッスン料金）。はじめてのレッスンは、生徒登録と一緒に希望日をお送りください。2回目からは予約フォームから送れます。"],
         },
         {
           heading: "キャンセル・振替",
@@ -492,7 +491,7 @@ export const ja: Dictionary = {
           paragraphs: ["東京藝術大学を卒業した講師（STRAURA 管理人）が直接指導します。"],
         },
       ],
-      footnote: "初めての方は体験レッスン（申込フォーム）、継続して受ける方は生徒登録のうえ予約フォームからお申し込みください。音楽大学の在学生・卒業生の講師を探したい方は「講師を探す」（無料）もご利用ください。",
+      footnote: "はじめてのレッスンは、生徒登録と一緒に希望日をお送りください。2回目からは予約フォームから送れます。すでに習っている方も、まず生徒登録をお願いします。音楽大学の在学生・卒業生の講師を探したい方は「講師を探す」（無料）もご利用ください。",
     },
     recording: {
       title: "レコーディング依頼",
@@ -806,7 +805,7 @@ export const ja: Dictionary = {
     contactCta: "お問い合わせページへ",
   },
   contentCta: {
-    trial: "体験レッスンを申し込む",
+    register: "生徒登録をする",
     contact: "お問い合わせ",
     profile: "管理人について",
     teachers: "講師を探す（無料）",
@@ -1129,7 +1128,7 @@ export const ja: Dictionary = {
   },
   orderForm: {
     pageTitle: "サービスのお申し込み",
-    pageLead: "レッスン・運指／運弓付け・録音のお申し込みはこちらから。料金は入力内容に合わせてその場で計算されます。",
+    pageLead: "運指／運弓付け・録音のお申し込みはこちらから。料金は入力内容に合わせてその場で計算されます。レッスンは、生徒登録のページから希望日と一緒にお申し込みください。",
     tabsLabel: "サービスを選ぶ",
     tabs: { lesson: "体験レッスン", bowing: "運指・運弓付け", recording: "録音" },
     estimateNote: "表示の金額はお見積もりです。お申し込み後に運営者が内容・納期を確認し、確定のご連絡をします（この時点では受注・予約は確定しません）。",

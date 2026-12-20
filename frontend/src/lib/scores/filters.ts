@@ -9,8 +9,9 @@ import { detectForm, formIds, formSearchWords } from "@/lib/scores/forms";
 import { matchesTokens, searchNorm, searchTokens } from "@/lib/scores/searchNorm";
 import { matchesPlayers, matchesSheet, playersFilters, sheetFilters, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
 
-export type SortKey = "title" | "composer" | "pdfCount";
-export const sortValues: readonly SortKey[] = ["title", "composer", "pdfCount"];
+// 2026-12-19 運営者の指示: 「PDF数」の並びは使わないので外し、最初は作曲家順にする
+export type SortKey = "composer" | "title";
+export const sortValues: readonly SortKey[] = ["composer", "title"];
 
 export type ScoreFilters = {
   q: string;
@@ -28,7 +29,7 @@ export type ScoreFilters = {
 };
 export type FacetKey = "players" | "inst" | "fmt" | "genre" | "kind" | "sheet" | "composer" | "era";
 
-export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", work: "", era: "all", sort: "title", page: 1 };
+export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", work: "", era: "all", sort: "composer", page: 1 };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -51,7 +52,7 @@ export function filtersFromSearch(search: string): ScoreFilters {
     composer: /^[a-z0-9-]{1,60}$/.test(params.get("composer") ?? "") ? (params.get("composer") as string) : "all",
     work: /^[a-z0-9-]{1,100}$/.test(params.get("work") ?? "") ? (params.get("work") as string) : "",
     era: pick<"all" | Era>(params.get("era"), ["all", ...eras], "all"),
-    sort: pick<SortKey>(params.get("sort"), sortValues, "title"),
+    sort: pick<SortKey>(params.get("sort"), sortValues, "composer"),
     page: Number.isInteger(page) && page > 0 ? page : 1,
   };
 }
