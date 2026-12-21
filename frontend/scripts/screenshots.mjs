@@ -1350,9 +1350,11 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           const at = await centered();
           check(`${name} thumbnail ${i + 1} centers its card`, at.i === i && Math.abs(at.off) <= 2 && (await marked()) === String(i), `${JSON.stringify(at)} marked=${await marked()}`);
           await page.waitForTimeout(150);
-          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png` });
+          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png`, style: "header, button.fixed { visibility: hidden !important; }" });
         }
         // 端からのぞくカードを押すと、開かずに真ん中へ来る
+        // 小窓を押すと画面が下へ動き、カードの上のほうが上の帯に隠れることがあるので、先頭にそろえ直してから押す
+        await page.evaluate(() => document.getElementById("designs").scrollIntoView());
         const before = page.url();
         const peek = await cards.nth(1).boundingBox();
         const left = await all.nth(2).boundingBox();
@@ -1383,20 +1385,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
         await thumbs.nth(0).click();
         await page.waitForTimeout(300);
+        check(`${name} fits the screen under the header`, vp === "w320" || size.h <= viewport.height - 100, String(size.h));
         await cards.nth(0).locator("a").click();
         await page.waitForURL(/sample-site\/shop\//);
         check(`${name} center card opens the sample`, page.url().includes("/sample-site/shop/"), page.url());
         await context.close();
       }
     }
-    // デザインを選ぶ所の画像の元（スマホの画面を 2 倍の細かさで。assets/photos/build_design_slides.py が読む）
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
-    const page = await context.newPage();
-    for (const sample of ["shop", "artist", "school"]) {
-      await page.goto(`${base}/sample-site/${sample}/`, { waitUntil: "networkidle" });
-      await page.screenshot({ path: `${outDir}/design-phone-${sample}.png` });
-    }
-    await context.close();
   });
 }
 

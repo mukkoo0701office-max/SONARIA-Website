@@ -99,7 +99,7 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
         <ul
           ref={trackRef}
           onScroll={handleScroll}
-          className="relative flex snap-x snap-mandatory gap-[var(--g)] overflow-x-auto overscroll-x-contain [--g:12px] [--w:min(70%,300px)] [scrollbar-width:none] md:[--g:20px] md:[--w:min(50%,540px)] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory gap-[var(--g)] overflow-x-auto overscroll-x-contain [--g:12px] [--w:min(68%,300px)] [scrollbar-width:none] md:[--g:20px] md:[--w:min(50%,540px)] [&::-webkit-scrollbar]:hidden"
         >
           {loop.map((s, k) => {
             const real = k >= total && k < total * 2;
@@ -121,12 +121,12 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                   <picture>
                     <source media="(min-width: 768px)" srcSet={s.desktop.src} width={s.desktop.width} height={s.desktop.height} />
                     {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                    <img src={s.phone.src} width={s.phone.width} height={s.phone.height} alt={real ? s.alt : ""} loading="lazy" decoding="async" draggable={false} className="aspect-[2/3] w-full object-cover object-top md:aspect-[16/10]" />
+                    <img src={s.phone.src} width={s.phone.width} height={s.phone.height} alt={real ? s.alt : ""} loading="lazy" decoding="async" draggable={false} className="aspect-[5/7] w-full object-cover object-top md:aspect-[16/10]" />
                   </picture>
-                  <span className="flex flex-1 flex-col gap-3 border-t border-line p-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
+                  <span className="flex flex-1 flex-col gap-2.5 border-t border-line p-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-4">
                     <span className="min-w-0">
                       <span className="block font-brand text-[20px] leading-tight text-navy md:text-[22px]">{s.name}</span>
-                      <span className="mt-1 block text-[13px] font-semibold leading-snug md:text-[14px]">{s.tagline}</span>
+                      <span className="mt-1 block text-[12px] font-semibold leading-snug md:text-[14px]">{s.tagline}</span>
                       <span className="mt-1 block text-[12px] leading-relaxed text-muted md:text-[13px]">
                         {labels.suits}: {s.suits}
                       </span>

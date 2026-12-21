@@ -33,7 +33,7 @@ export function previewImage(id: TemplateId): { src: string; width: number; heig
 
 /** スマホ幅で見せる、見本サイトのスマホの画面（assets/photos/build_design_slides.py で切り出す） */
 export function phoneImage(id: TemplateId): { src: string; width: number; height: number } {
-  return { src: `/images/templates/${id}-phone.jpg`, width: 720, height: 1080 };
+  return { src: `/images/templates/${id}-phone.jpg`, width: 485, height: 679 };
 }
 /** デザインを選ぶ小窓の画像（同上） */
 export function thumbImage(id: TemplateId): { src: string; width: number; height: number } {
@@ -83,7 +83,7 @@ const ja: Copy = {
       for: "クラシックの演奏家・音楽講師・楽器店・工房",
       sample: "見本：楽器店・工房のホームページ（架空）",
       features: ["アイボリーと白に、控えめなゴールド", "細い罫線と、余白を広くとった落ち着いた配置", "左に見出し、右に写真のカタログのような見せ方"],
-      previewAlt: "Classic で作った見本（楽器店・工房）のトップページ。左に大きな見出し、右に明るい試弾室のピアノの写真",
+      previewAlt: "Classic で作った見本（楽器店・工房）のトップページ。大きな見出しと、明るい試弾室のピアノの写真",
     },
     modern: {
       name: "Modern",
