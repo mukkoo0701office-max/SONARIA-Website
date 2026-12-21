@@ -1364,6 +1364,7 @@ export const es: Dictionary = {
       scoresTitle: "Partituras (PDF)",
       scoresLead: "Los PDF no se cargan hasta que abres una vista previa. En el móvil, lo más cómodo es «Abrir en el navegador».",
       scoresLeadRemote: "Se muestra la primera página de cada archivo. Descarga el PDF para ver la partitura completa.",
+      arrangementsNav: "Elige tu instrumento",
       publisher: "Editorial",
       year: "Año",
       editor: "Editor",

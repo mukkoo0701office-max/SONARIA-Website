@@ -4,6 +4,7 @@ import { sheetTypeOf } from "@/lib/scores/sheetType";
 import { catalogLabelOf, catalogSuffixOf } from "@/lib/scores/catalogNumber";
 import rawComposers from "./composers.json";
 import rawPortraits from "./portraits.json";
+import { workInstruments, workScorings } from "./arrangements";
 import { categoryDefs, MIN_CATEGORY_WORKS, type CategoryDef } from "./categories";
 import type { Catalog, Composer, Era, Part, Scoring, Work } from "./types";
 import { detectForm } from "@/lib/scores/forms";
@@ -198,7 +199,7 @@ export function relatedWorks(w: Work, limit = 6): Work[] {
     .map((o) => {
       let score = 0;
       if (o.composerId === w.composerId) score += 4;
-      if (o.scoring === w.scoring) score += 3;
+      if (workScorings(o).some((x) => workScorings(w).includes(x))) score += 3;
       if (o.genre === w.genre) score += 2;
       if (o.era === w.era) score += 1;
       if (o.difficulty && w.difficulty && Math.abs(o.difficulty.level - w.difficulty.level) <= 1) score += 1;
@@ -267,7 +268,9 @@ export function toSummary(w: Work, index: number): WorkSummary {
     players: w.players,
     composerId: w.composerId,
     formation: formationOfScoring[w.scoring] ?? "other",
-    instruments: (w.instruments ?? []).filter((i): i is Instrument => (instruments as readonly string[]).includes(i)),
+    // 楽器違いの版がある作品は、その版の編成・楽器でも見つかるようにする（2026-12-21）
+    formations: [...new Set(workScorings(w).map((s) => formationOfScoring[s] ?? "other"))],
+    instruments: workInstruments(w).filter((i): i is Instrument => (instruments as readonly string[]).includes(i)),
     genre: (genres as readonly string[]).includes(w.genre) ? (w.genre as SearchGenre) : "other",
     era: w.era as Era,
     pdfCount: w.editions.reduce((n, e) => n + e.assets.length, 0),

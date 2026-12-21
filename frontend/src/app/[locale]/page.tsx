@@ -97,7 +97,7 @@ export default async function HomePage({ params }: Props) {
       {/* id はトップの見出しにある入口リンクの飛び先。固定ヘッダーに隠れないよう scroll-mt を付ける */}
       <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-32 lg:mt-20 ">
         <Container width="wide">
-          <ScoreQuickSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} formations={formations.filter((f) => workSummaries.some((w) => w.formation === f))} />
+          <ScoreQuickSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} formations={formations.filter((f) => workSummaries.some((w) => (w.formations ?? [w.formation]).includes(f)))} />
         </Container>
       </section>
 

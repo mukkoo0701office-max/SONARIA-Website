@@ -188,6 +188,11 @@ def main() -> int:
                     tag = args.release_tag
                 released = released_by_tag[tag]
                 name = names[(work["id"], asset["id"])]
+                prev_name = previous.get((work["id"], asset["id"]), {}).get("filename")
+                if tag == args.release_tag and args.intake_release_tag and name not in released and prev_name in released:
+                    # 2026-12-21: scores-v1 は添付ファイルの上限（1000 個）に達していて、名前を変えて置き直せない
+                    # （パートの種類を直したときなど）。置き直さず、前の名前のファイルをそのまま使う
+                    name = prev_name
                 old_name = f"{work['id']}--{asset['id']}.pdf"
                 remote = f"https://github.com/{repo}/releases/download/{tag}/{name}"
                 jpg_rel = f"/scores/{work['id']}/{asset['id']}-p1.jpg"

@@ -1327,6 +1327,34 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 楽器違いの版（2026-12-21 運営者の指示「各楽器のアレンジを1ページに」）。コル・ニドライで「楽器を選ぶ」のボタンが楽器の数だけ出て、
+// 押すとその楽器の見出しがヘッダーに隠れずに見え、スマホの幅ではみ出さないか
+{
+  await section("work-arrangements", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.goto(`${base}/ja/scores/bruch-kol-nidrei/`, { waitUntil: "networkidle" });
+    const nav = page.locator('nav[aria-labelledby="arrangements-nav"]');
+    const links = await nav.locator("a").count();
+    check("390: kol nidrei shows 3 instrument links", links === 3, String(links));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check("390: kol nidrei has no horizontal overflow", overflow <= 0, String(overflow));
+    await nav.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${outDir}/mobile-ja-work-arrangements.png` });
+    await nav.locator("a", { hasText: "ヴィオラとピアノ" }).click();
+    await page.waitForTimeout(400);
+    const pos = await page.evaluate(() => {
+      const h = document.querySelector("#arr-viola-piano h3")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return { top: h ? h.top : -1, headerBottom: header ? header.bottom : 0 };
+    });
+    check("390: viola heading is not hidden under the header", pos.top >= pos.headerBottom && pos.top < 844, JSON.stringify(pos));
+    await page.screenshot({ path: `${outDir}/mobile-ja-work-arrangements-jump.png` });
+    await context.close();
+  });
+}
+
 // 作品ページの題名で作品番号が二重にならないか（2026-12-14。訳題の小文字の「op. 46 n° 2」と「Op.46-2」）
 {
   await section("work-title-catalog", async () => {
