@@ -27,7 +27,14 @@ test("旧プラン（テンプレート単体 9,800 円・対面サポート付�
 test("販売ページのテンプレートと、組み立てるテンプレートが一致する", () => {
   assert.deepEqual([...templateIds], [...builtIds]);
   assert.equal(templateSalesPath, "/business/web/templates/");
-  for (const id of templateIds) assert.equal(demoPath(id), `/template-demo/${id}/`);
+  // 体験版は対象別の見本サイト（web-kit/samples/）へ。見本はそのデザインで作っている
+  const samples = { classic: "shop", modern: "artist", natural: "school" };
+  for (const id of templateIds) assert.equal(demoPath(id), `/sample-site/${samples[id]}/`);
+  // 見本の中身のデザインが、カードのデザインと同じか（見本を作り替えたときに食い違わないように）
+  for (const id of templateIds) {
+    const src = fs.readFileSync(new URL(`../../web-kit/samples/${samples[id]}/content.js`, import.meta.url), "utf8");
+    assert.match(src, new RegExp(`template: "${id}"`), `見本 ${samples[id]} のデザインが ${id} ではない`);
+  }
 });
 
 test("日英の文言は同じ構造", () => {
