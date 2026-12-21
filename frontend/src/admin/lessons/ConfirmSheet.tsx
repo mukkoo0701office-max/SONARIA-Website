@@ -65,8 +65,10 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     if (!day || !start || !minutes) return [];
     const s = new Date(`${day}T${start}:00+09:00`).getTime();
     const e = s + minutes * 60000;
-    return others.filter((b) => b.requestId !== requestId && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
-  }, [day, start, minutes, others, requestId]);
+    // 変更の依頼の元の予約は、確定のときに取り消すので重なりに数えない（2026-12-21）
+    const replaced = d?.request.replaces?.bookingId ?? null;
+    return others.filter((b) => b.requestId !== requestId && b.id !== replaced && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
+  }, [day, start, minutes, others, requestId, d]);
 
   async function openPreview() {
     if (!repo || !d || !day || !start) return;
@@ -87,7 +89,8 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     setError("");
     try {
       const r = await repo.lessons.respond("confirm", d.request.id, opKey, { day, start, place, subject, body });
-      if (r.mail?.status === "manual") setDone({ text: `${t.done.confirm}`, manual: { id: r.mail.id, toEmail: preview.to, subject, body } });
+      // メールアプリで送る文面は、サーバーが記録したもの（確認の仮の文を変更・キャンセルのリンクに置き換えたもの。2026-12-21）
+      if (r.mail?.status === "manual") setDone({ text: `${t.done.confirm}`, manual: { id: r.mail.id, toEmail: preview.to, subject: r.sent?.subject ?? subject, body: r.sent?.body ?? body } });
       else setDone({ text: `${t.done.confirm}${r.mail ? ` ／ ${r.mail.status === "sent" ? t.mailSent : t.mailFailed(r.mail.error ?? "")}` : ""}` });
       onDone();
     } catch (e) {

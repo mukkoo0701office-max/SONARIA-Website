@@ -6,7 +6,8 @@ import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRe
 type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; name_kana?: string | null; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean; student_type?: "new" | "existing" | null; place_kind?: "home" | "other" | null; place_text?: string | null };
 type ContractRow = { id: string; version: number; plan_type: Contract["plan"]; unit_price: number | null; monthly_fee: number | null; discount: number; discount_reason: string | null; lesson_minutes: number; monthly_count: number | null; ticket_count: number | null; start_date: string; note: string | null; created_at: string; superseded_at: string | null };
 type CandRow = { day: string; from_time: string; to_time: string };
-type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null; is_test?: boolean; lesson_bookings?: { starts_at: string; ends_at: string; status: Booking["status"] }[] | { starts_at: string; ends_at: string; status: Booking["status"] } | null };
+type ReplacedRow = { id: string; request_id: string; starts_at: string; ends_at: string; status: Booking["status"] };
+type RequestRow = { id: string; request_no: string; status: LessonRequest["status"]; entered_name: string; entered_digits: string; student_id: string | null; created_at: string; lesson_candidates?: CandRow[]; students?: { full_name: string } | null; is_test?: boolean; lesson_bookings?: { starts_at: string; ends_at: string; status: Booking["status"] }[] | { starts_at: string; ends_at: string; status: Booking["status"] } | null; replaced?: ReplacedRow | null };
 type BookingRow = { id: string; request_id: string; student_id: string; starts_at: string; ends_at: string; status: Booking["status"]; booked_amount: number; cancel_charged?: boolean; cancel_reason?: "student" | "teacher" | null; first_lesson?: boolean; place_kind?: "home" | "other" | null; place_text?: string | null; students?: { full_name: string } | null };
 type ReceiptRow = { id: string; receipt_no: string; student_id: string; issued_on: string; payer_name: string; amount: number; description: string; paid_on: string | null; paid_method: Receipt["paidMethod"]; booking_ids: string[] | null; issuer: ReceiptIssuer; created_at: string; voided_at: string | null; void_reason: string | null; students?: { full_name: string; email: string } | null };
 const toReceipt = (r: ReceiptRow): Receipt => ({ id: r.id, receiptNo: r.receipt_no, studentId: r.student_id, issuedOn: r.issued_on, payerName: r.payer_name, amount: r.amount, description: r.description, paidOn: r.paid_on, paidMethod: r.paid_method, bookingIds: r.booking_ids ?? [], issuer: r.issuer, createdAt: r.created_at, voidedAt: r.voided_at, voidReason: r.void_reason });
@@ -18,9 +19,14 @@ const bookingOf = (r: RequestRow) => {
   const b = Array.isArray(r.lesson_bookings) ? r.lesson_bookings[0] : r.lesson_bookings;
   return b ? { startsAt: b.starts_at, endsAt: b.ends_at, status: b.status } : null;
 };
-const toRequest = (r: RequestRow): LessonRequest => ({ id: r.id, requestNo: r.request_no, status: r.status, enteredName: r.entered_name, enteredDigits: r.entered_digits, studentId: r.student_id, createdAt: r.created_at, isTest: r.is_test === true, booking: bookingOf(r), candidates: (r.lesson_candidates ?? []).map((c) => ({ day: c.day, from: hm(c.from_time), to: hm(c.to_time) })).sort((a, b) => a.day.localeCompare(b.day)) });
+const toRequest = (r: RequestRow): LessonRequest => ({ id: r.id, requestNo: r.request_no, status: r.status, enteredName: r.entered_name, enteredDigits: r.entered_digits, studentId: r.student_id, createdAt: r.created_at, isTest: r.is_test === true, booking: bookingOf(r), replaces: r.replaced ? { bookingId: r.replaced.id, requestId: r.replaced.request_id, startsAt: r.replaced.starts_at, endsAt: r.replaced.ends_at, status: r.replaced.status } : null, candidates: (r.lesson_candidates ?? []).map((c) => ({ day: c.day, from: hm(c.from_time), to: hm(c.to_time) })).sort((a, b) => a.day.localeCompare(b.day)) });
 const toBooking = (r: BookingRow): Booking => ({ id: r.id, requestId: r.request_id, studentId: r.student_id, startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, bookedAmount: r.booked_amount, cancelCharged: r.cancel_charged === true, cancelReason: r.cancel_reason ?? null, firstLesson: r.first_lesson === true, placeKind: r.place_kind ?? null, placeText: r.place_text ?? null });
 const enc = encodeURIComponent;
+// 予約申請と予約の間には 2 つのつながり（予約 → その申請、変更の依頼 → 元の予約。2026-12-21）があるので、埋め込みでは制約の名前で指定する。
+// 合言葉（manage_token）は読まない（リンクにだけ使う）
+const OWN_BOOKING = "lesson_bookings!lesson_bookings_request_id_fkey(starts_at,ends_at,status)";
+const REPLACED = "replaced:lesson_bookings!lesson_requests_replaces_booking_fkey(id,request_id,starts_at,ends_at,status)";
+const BOOKING_COLS = "id,request_id,student_id,starts_at,ends_at,status,booked_amount,cancel_charged,cancel_reason,first_lesson,place_kind,place_text";
 
 const contractArgs = (id: string, c: ContractInput) => ({
   p_student: id, p_plan: c.plan, p_unit_price: c.unitPrice, p_monthly_fee: c.monthlyFee, p_discount: c.discount, p_discount_reason: c.discountReason,
@@ -36,8 +42,8 @@ export function createSupabaseLessonRepo(): LessonRepo {
       const [s, cs, rs, bs, as, rcs] = await Promise.all([
         rest<StudentRow[]>(`students?select=*&id=eq.${enc(id)}`),
         rest<ContractRow[]>(`lesson_contracts?select=*&student_id=eq.${enc(id)}&order=version.desc`),
-        rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time)&student_id=eq.${enc(id)}&order=created_at.desc`),
-        rest<BookingRow[]>(`lesson_bookings?select=*&student_id=eq.${enc(id)}&order=starts_at.desc`),
+        rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time),${REPLACED}&student_id=eq.${enc(id)}&order=created_at.desc`),
+        rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&student_id=eq.${enc(id)}&order=starts_at.desc`),
         rest<{ id: string; kind: string; note: string | null; created_at: string; request_id: string | null }[]>(`lesson_activities?select=id,kind,note,created_at,request_id&student_id=eq.${enc(id)}&order=created_at.desc&limit=200`),
         rest<ReceiptRow[]>(`lesson_receipts?select=*&student_id=eq.${enc(id)}&order=created_at.desc`),
       ]);
@@ -61,21 +67,21 @@ export function createSupabaseLessonRepo(): LessonRepo {
       await rest("rpc/admin_lesson_set_student_status", { method: "POST", body: { p_student: id, p_status: status, p_note: note ?? null } });
     },
     async listRequests() {
-      const rows = await rest<RequestRow[]>("lesson_requests?select=*,lesson_candidates(day,from_time,to_time),students(full_name),lesson_bookings(starts_at,ends_at,status)&order=created_at.desc&limit=500");
+      const rows = await rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time),students(full_name),${OWN_BOOKING},${REPLACED}&order=created_at.desc&limit=500`);
       return rows.map((r) => ({ ...toRequest(r), studentName: r.students?.full_name ?? null }));
     },
     async getRequest(id) {
-      const rows = await rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time)&id=eq.${enc(id)}`);
+      const rows = await rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time),${REPLACED}&id=eq.${enc(id)}`);
       if (!rows[0]) throw new Error("not_found");
       const request = toRequest(rows[0]);
       const sid = request.studentId;
       const [s, c, b, mails, cal, hist] = await Promise.all([
         sid ? rest<StudentRow[]>(`students?select=*&id=eq.${enc(sid)}`) : Promise.resolve([]),
         sid ? rest<ContractRow[]>(`lesson_contracts?select=*&student_id=eq.${enc(sid)}&superseded_at=is.null`) : Promise.resolve([]),
-        rest<BookingRow[]>(`lesson_bookings?select=*&request_id=eq.${enc(id)}`),
+        rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&request_id=eq.${enc(id)}`),
         rest<{ id: string; kind: string; to_email: string; subject: string; body: string; status: MailRecord["status"]; error: string | null; created_at: string; sent_at: string | null }[]>(`email_notifications?select=*&request_id=eq.${enc(id)}&order=created_at.desc`),
         rest<{ id: string; kind: CalendarSync["kind"]; summary: string; starts_at: string; ends_at: string; desired: CalendarSync["desired"]; sync_status: CalendarSync["syncStatus"]; last_error: string | null }[]>(`calendar_events?select=id,kind,summary,starts_at,ends_at,desired,sync_status,last_error&request_id=eq.${enc(id)}&order=starts_at.asc`),
-        sid ? rest<BookingRow[]>(`lesson_bookings?select=*&student_id=eq.${enc(sid)}&order=starts_at.desc&limit=50`) : Promise.resolve([]),
+        sid ? rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&student_id=eq.${enc(sid)}&order=starts_at.desc&limit=50`) : Promise.resolve([]),
       ]);
       return {
         request,
@@ -88,7 +94,7 @@ export function createSupabaseLessonRepo(): LessonRepo {
       };
     },
     async listBookings(fromIso, toIso) {
-      const rows = await rest<(BookingRow & { lesson_requests?: { id: string } | null })[]>(`lesson_bookings?select=*,students(full_name),lesson_requests(id)&status=neq.cancelled&starts_at=gte.${enc(fromIso)}&starts_at=lt.${enc(toIso)}&order=starts_at.asc`);
+      const rows = await rest<(BookingRow & { lesson_requests?: { id: string } | null })[]>(`lesson_bookings?select=${BOOKING_COLS},students(full_name),lesson_requests!lesson_bookings_request_id_fkey(id)&status=neq.cancelled&starts_at=gte.${enc(fromIso)}&starts_at=lt.${enc(toIso)}&order=starts_at.asc`);
       // 削除した生徒・申請の予約は出さない（読み取りの権限で生徒・申請が見えない＝null）
       return rows.filter((r) => r.students && r.lesson_requests).map((r) => ({ ...toBooking(r), studentName: r.students?.full_name ?? "" }));
     },

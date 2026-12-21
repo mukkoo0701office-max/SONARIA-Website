@@ -130,7 +130,7 @@ export default function InquiriesView() {
         subject:
           r.booking && r.booking.status !== "cancelled"
             ? t.inquiries.confirmedAt(new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(r.booking.startsAt)))
-            : `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
+            : `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${r.replaces ? `${t.inquiries.changeRequest}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
         receiptNo: r.requestNo,
         turn: requestTurn(r.status, last, today),
         receivedAt: r.createdAt,

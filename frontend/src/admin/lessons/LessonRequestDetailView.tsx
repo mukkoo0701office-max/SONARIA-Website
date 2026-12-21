@@ -23,6 +23,9 @@ type Action = "confirm" | "reschedule" | "message" | "cancel";
 const yen = (n: number | null | undefined) => (n == null ? "—" : `¥${n.toLocaleString("ja-JP")}`);
 const tokyoHm = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
 const tokyoDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+// 例「12月24日(水) 15:00」（日本時間）
+const whenLabel = (iso: string, locale: "ja" | "en") =>
+  `${new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "Asia/Tokyo", month: "long", day: "numeric", weekday: "short" }).format(new Date(iso))} ${tokyoHm(iso)}`;
 const plusMin = (hm: string, m: number) => {
   const x = toMinutes(hm) + m;
   return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
@@ -78,12 +81,14 @@ export default function LessonRequestDetailView() {
 
   const cand = d?.request.candidates.find((x) => x.day === day) ?? null;
   const starts = cand && minutes ? startOptions(cand.from, cand.to, minutes) : [];
+  // 変更の依頼の元の予約は、確定のときに取り消すので重なりに数えない（サーバーの確認も同じ）
+  const replacedId = d?.request.replaces?.bookingId ?? null;
   const overlaps = useMemo(() => {
     if (!day || !start || !minutes) return [];
     const s = new Date(`${day}T${start}:00+09:00`).getTime();
     const e = s + minutes * 60000;
-    return others.filter((b) => b.requestId !== id && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
-  }, [day, start, minutes, others, id]);
+    return others.filter((b) => b.requestId !== id && b.id !== replacedId && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
+  }, [day, start, minutes, others, id, replacedId]);
 
   async function openPreview(action: Action) {
     if (!repo || !d) return;
@@ -104,7 +109,9 @@ export default function LessonRequestDetailView() {
     try {
       const r = await repo.lessons.respond(preview.action, d.request.id, opKey, { day: day ?? undefined, start: start || undefined, message, subject, body, place: preview.action === "confirm" ? place : undefined });
       const mailText = !r.mail ? "" : r.mail.status === "sent" ? t.mailSent : r.mail.status === "manual" ? t.mailManual : t.mailFailed(r.mail.error ?? "");
-      setFlash({ ok: true, text: `${t.done[preview.action]}${mailText ? ` ／ ${mailText}` : ""}` });
+      // 変更の依頼を確定したときは「日時を変更しました」
+      const doneText = preview.action === "confirm" && d.request.replaces ? t.done.move ?? t.done.confirm : t.done[preview.action];
+      setFlash({ ok: true, text: `${doneText}${mailText ? ` ／ ${mailText}` : ""}` });
       setPreview(null);
       setOpKey(crypto.randomUUID());
       data.reload();
@@ -162,6 +169,17 @@ export default function LessonRequestDetailView() {
                   </Field>
                   <button type="button" disabled={!linkTo} className={buttonSecondary} onClick={async () => { await repo!.lessons.linkRequest(d.request.id, linkTo); data.reload(); }}>{t.link}</button>
                 </div>
+              </Card>
+            )}
+
+            {/* 生徒が確定メールのリンクから出した日程の変更の依頼（2026-12-21）。元の予約の日時を出す */}
+            {d.request.replaces && (
+              <Card title={t.changeTitle}>
+                <p className="text-[15px] font-bold tabular-nums">{t.changeFrom(whenLabel(d.request.replaces.startsAt, locale))}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">{d.request.replaces.status === "booked" ? t.changeHelp : t.changeOldGone}</p>
+                <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(d.request.replaces.requestId)}`} className="mt-2 inline-flex min-h-[44px] items-center text-[14px] text-navy underline">
+                  {t.changeOpenOld}
+                </Link>
               </Card>
             )}
 

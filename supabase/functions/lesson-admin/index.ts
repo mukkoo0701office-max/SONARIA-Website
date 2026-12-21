@@ -3,12 +3,17 @@
 // - メール: 送信前に preview で文面を確かめ、確定などの操作と一緒に送る。操作 ID（requestKey）で二重送信を防ぐ
 // - 生徒へのメールは、認証済みのドメインの送信元（LESSON_MAIL_FROM）が必要。未設定なら送らずに「失敗（未設定）」と記録し、画面に出す
 // - Apple カレンダーへの反映は calendar_events に「あるべき状態」を書くだけ（同期は別の処理）
+// - 確定・日時の変更のお知らせには、生徒が自分で取り消し・日程の変更の依頼をするページへのリンクを入れる（2026-12-21）。
+//   確定する前の確認では予約の合言葉がまだ無いので仮の文を入れ、送るときに（管理人が直した文面の中でも）本物の URL に置き換える
+// - 生徒がリンクから出した「変更の依頼」（replaces_booking のある申請）を確定すると、元の予約をキャンセル料なしで取り消してから
+//   新しい予約を確定し（private.lesson_confirm_change。1 つのトランザクション）、生徒には「日時の変更のお知らせ」を送る
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { buildLessonMail, confirmLabels, LESSON_FIRST_PRICE, LESSON_RULES, lessonPriceLabel, toMinutes, type LessonMailTemplate, type LessonTemplateKind, type MailKind } from "../_shared/lesson.ts";
+import { buildLessonMail, confirmLabels, LESSON_FIRST_PRICE, LESSON_MANAGE_PLACEHOLDER, LESSON_RULES, lessonManageUrl, lessonPriceLabel, toMinutes, withManageLink, type LessonMailTemplate, type LessonTemplateKind, type MailKind } from "../_shared/lesson.ts";
+import { deliverLessonMail, lessonMailReady } from "../_shared/lessonMailer.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -17,9 +22,6 @@ const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
-const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
-const lessonFrom = Deno.env.get("LESSON_MAIL_FROM") ?? "";
-const resendApi = (Deno.env.get("RESEND_API_BASE") ?? "https://api.resend.com").replace(/\/$/, "");
 const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") || "https://mukkoo0701office-max.github.io/SONARIA-Website").replace(/\/$/, "");
 
 function cors(origin: string | null): Record<string, string> {
@@ -44,11 +46,11 @@ async function userIdOf(req: Request): Promise<string | null> {
   return typeof u.id === "string" && UUID.test(u.id) ? u.id : null;
 }
 
-type ReqInfo = { id: string; request_no: string; status: string; locale: "ja" | "en"; name: string; email: string; instrument: string; minutes: number | null };
+type ReqInfo = { id: string; request_no: string; status: string; locale: "ja" | "en"; name: string; email: string; instrument: string; minutes: number | null; replaces_booking: string | null };
 
 async function requestInfo(id: string): Promise<ReqInfo | null> {
   const rows = await sql!`
-    select r.id, r.request_no, r.status, s.locale, s.full_name as name, s.email, s.instrument, c.lesson_minutes as minutes
+    select r.id, r.request_no, r.status, s.locale, s.full_name as name, s.email, s.instrument, c.lesson_minutes as minutes, r.replaces_booking
     from public.lesson_requests r join public.students s on s.id = r.student_id
     left join public.lesson_contracts c on c.student_id = s.id and c.superseded_at is null
     where r.id = ${id}::uuid and r.deleted_at is null and s.deleted_at is null`;
@@ -96,7 +98,7 @@ async function previewPrice(requestId: string): Promise<Price> {
 }
 
 /** 送る文面を作る（確定は日時を入れる） */
-type Extra = { startsAt?: string; endsAt?: string; minutes?: number; message?: string; oldStartsAt?: string; oldEndsAt?: string; charged?: boolean; place?: Place | null; price?: Price };
+type Extra = { startsAt?: string; endsAt?: string; minutes?: number; message?: string; oldStartsAt?: string; oldEndsAt?: string; charged?: boolean; place?: Place | null; price?: Price; manageUrl?: string; formUrl?: string };
 async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   const labels = extra.startsAt && extra.endsAt ? confirmLabels(extra.startsAt, extra.endsAt, extra.minutes ?? info.minutes ?? 60, info.instrument, info.locale) : {};
   // 日時の変更: 変更前の日時の表示
@@ -104,8 +106,26 @@ async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   // 自宅で確定するときは、住所が【レッスン場所】に入るので署名の下には重ねて付けない
   const footer = kind === "confirm" && extra.place?.kind === "home" ? "" : await placeLabel({ kind: "home" });
   const priceLabel = kind === "confirm" && extra.price ? lessonPriceLabel(info.locale, extra.price.first, extra.price.amount) : "";
-  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), priceLabel, footer, signature: await signature(), templates: await mailTemplates() });
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: extra.formUrl ?? `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), priceLabel, footer, manageUrl: extra.manageUrl, signature: await signature(), templates: await mailTemplates() });
 }
+
+// ── 生徒が自分で取り消し・日程の変更の依頼をするページ（2026-12-21）──────────────
+/** 予約の管理ページの URL（その申請の予約の合言葉）。予約が無ければ空 */
+async function manageUrlOf(requestId: string, locale: "ja" | "en"): Promise<string> {
+  const r = (await sql!`select manage_token from public.lesson_bookings where request_id = ${requestId}::uuid`)[0] as { manage_token: string } | undefined;
+  return r ? lessonManageUrl(siteUrl, locale, r.manage_token) : "";
+}
+/** 予約（ID）の管理ページの URL。確定のまま（booked）の予約だけ */
+async function manageUrlOfBooking(bookingId: string, locale: "ja" | "en"): Promise<string> {
+  const r = (await sql!`select manage_token from public.lesson_bookings where id = ${bookingId}::uuid and status = 'booked'`)[0] as { manage_token: string } | undefined;
+  return r ? lessonManageUrl(siteUrl, locale, r.manage_token) : "";
+}
+/** 変更の依頼の元の予約の日時 */
+async function bookingTimes(bookingId: string): Promise<{ starts_at: Date; ends_at: Date } | undefined> {
+  return (await sql!`select starts_at, ends_at from public.lesson_bookings where id = ${bookingId}::uuid`)[0] as { starts_at: Date; ends_at: Date } | undefined;
+}
+/** 送る文面の仮の文を、本物の URL に置き換える（管理人が直した文面にも） */
+const linked = (mail: { subject: string; body: string }, url: string) => (url ? { subject: mail.subject, body: withManageLink(mail.body, url) } : mail);
 
 /** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */
 async function recordAndSend(key: string, user: string, info: ReqInfo, kind: MailKind, mail: { subject: string; body: string }) {
@@ -114,45 +134,21 @@ async function recordAndSend(key: string, user: string, info: ReqInfo, kind: Mai
   return deliver(row.id, info.email, mail);
 }
 
-async function deliver(id: string, to: string, mail: { subject: string; body: string }) {
-  // 送信元（独自ドメイン）が用意できるまでは、管理人がメールアプリで送る（status = manual。送ったことにしない）
-  if (!resendKey || !lessonFrom) {
-    await sql!`select private.lesson_mail_manual(${id}::uuid)`;
-    return { id, status: "manual" as const };
-  }
-  try {
-    const res = await fetch(`${resendApi}/emails`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `lesson-mail-${id}` },
-      body: JSON.stringify({ from: lessonFrom, to: [to], subject: mail.subject, text: mail.body }),
-      signal: AbortSignal.timeout(10000),
-    });
-    const data = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
-    if (!res.ok) {
-      const error = `Resend ${res.status}${data.message ? `: ${data.message}` : ""}`;
-      await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
-      return { id, status: "failed" as const, error };
-    }
-    await sql!`select private.lesson_mail_result(${id}::uuid, true, ${data.id ?? ""}, ${""})`;
-    return { id, status: "sent" as const };
-  } catch {
-    const error = "network";
-    await sql!`select private.lesson_mail_result(${id}::uuid, false, null, ${error})`;
-    return { id, status: "failed" as const, error };
-  }
-}
+// 送信の本体は生徒の取り消し（lesson）と同じもの（_shared/lessonMailer.ts）
+const deliver = (id: string, to: string, mail: { subject: string; body: string }) => deliverLessonMail(sql as never, id, to, mail);
 
 const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours", "no_home_place"];
 
 // 確定・日時の変更の前の確認（2026-12-01 運営者の指示）: レッスン提供時間（10:00〜22:00）に収まり、ほかの確定レッスンと重ならないこと
-async function checkSlot(requestId: string, day: string, start: string, minutes: number) {
+// exclude: 変更の依頼の元の予約（確定のときに取り消すので、重なりに数えない。2026-12-21）
+async function checkSlot(requestId: string, day: string, start: string, minutes: number, exclude: string | null = null) {
   const from = toMinutes(start);
   if (from < toMinutes(LESSON_RULES.earliest) || from + minutes > toMinutes(LESSON_RULES.latest)) throw new Error("out_of_hours");
   const s = new Date(`${day}T${start}:00+09:00`);
   const e = new Date(s.getTime() + minutes * 60000);
   const clash = await sql!`
     select 1 from public.lesson_bookings b join public.lesson_requests r on r.id = b.request_id
-    where b.status = 'booked' and b.request_id <> ${requestId}::uuid and r.deleted_at is null
+    where b.status = 'booked' and b.request_id <> ${requestId}::uuid and b.id is distinct from ${exclude}::uuid and r.deleted_at is null
       and b.starts_at < ${e.toISOString()}::timestamptz and b.ends_at > ${s.toISOString()}::timestamptz
     limit 1`;
   if (clash.length) throw new Error("overlap");
@@ -222,10 +218,24 @@ Deno.serve(async (req) => {
     if (b.action === "preview") {
       const kind = (["confirm", "reschedule", "message", "cancel", "move"] as const).find((k) => k === b.kind) ?? "message";
       let extra: Extra = { message };
+      // 確定・日時の変更のお知らせのリンクは、確認の段階では仮の文（送るときに本物の URL に置き換える。
+      // 確定する前は合言葉がまだ無い。日時の変更でも、管理画面に合言葉を出さないよう仮の文にそろえる）
+      const placeholder = LESSON_MANAGE_PLACEHOLDER[info.locale];
       if (kind === "confirm") {
         if (!day || !start || !info.minutes) return json(400, { error: "invalid" }, origin);
         const startsAt = new Date(`${day}T${start}:00+09:00`);
-        extra = { startsAt: startsAt.toISOString(), endsAt: new Date(startsAt.getTime() + info.minutes * 60000).toISOString(), minutes: info.minutes, place, price: await previewPrice(id) };
+        extra = { startsAt: startsAt.toISOString(), endsAt: new Date(startsAt.getTime() + info.minutes * 60000).toISOString(), minutes: info.minutes, place, price: await previewPrice(id), manageUrl: placeholder };
+        // 変更の依頼を確定するときは「日時の変更のお知らせ」（変更前＝元の予約の日時）
+        const old = info.replaces_booking ? await bookingTimes(info.replaces_booking) : undefined;
+        if (old) {
+          const mail = await compose(info, "move", { ...extra, oldStartsAt: new Date(old.starts_at).toISOString(), oldEndsAt: new Date(old.ends_at).toISOString() });
+          return json(200, { to: info.email, ...mail, mailReady: lessonMailReady, kind: "move" }, origin);
+        }
+      }
+      // 再調整のお願い: 変更の依頼なら、予約フォームではなく元の予約の管理ページから出し直してもらう
+      if (kind === "reschedule" && info.replaces_booking) {
+        const url = await manageUrlOfBooking(info.replaces_booking, info.locale);
+        if (url) extra = { ...extra, formUrl: url };
       }
       if (kind === "cancel") {
         const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid`)[0] as { starts_at: Date; ends_at: Date } | undefined;
@@ -236,10 +246,10 @@ Deno.serve(async (req) => {
         if (!bk || !day || !start) return json(400, { error: "invalid" }, origin);
         const len = new Date(bk.ends_at).getTime() - new Date(bk.starts_at).getTime();
         const s0 = new Date(`${day}T${start}:00+09:00`);
-        extra = { ...extra, startsAt: s0.toISOString(), endsAt: new Date(s0.getTime() + len).toISOString(), minutes: Math.round(len / 60000), oldStartsAt: new Date(bk.starts_at).toISOString(), oldEndsAt: new Date(bk.ends_at).toISOString() };
+        extra = { ...extra, startsAt: s0.toISOString(), endsAt: new Date(s0.getTime() + len).toISOString(), minutes: Math.round(len / 60000), oldStartsAt: new Date(bk.starts_at).toISOString(), oldEndsAt: new Date(bk.ends_at).toISOString(), manageUrl: placeholder };
       }
       const mail = await compose(info, kind, extra);
-      return json(200, { to: info.email, ...mail, mailReady: Boolean(resendKey && lessonFrom) }, origin);
+      return json(200, { to: info.email, ...mail, mailReady: lessonMailReady }, origin);
     }
 
     if (!key) return json(400, { error: "invalid" }, origin);
@@ -247,18 +257,28 @@ Deno.serve(async (req) => {
     if (b.action === "confirm") {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
       // 同じ操作の送り直し（確定済み）は確認しない
-      if (info.status !== "confirmed") await checkSlot(id, day, start, info.minutes ?? 60);
+      if (info.status !== "confirmed") await checkSlot(id, day, start, info.minutes ?? 60, info.replaces_booking);
       // 自宅を選んだのに自宅の場所が未登録なら、確定しない（場所の無いメールを送らない）
       if (info.status !== "confirmed" && place?.kind === "home" && !(await placeLabel(place))) throw new Error("no_home_place");
-      const r = ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { already?: boolean; starts_at: string; ends_at: string; minutes?: number; amount?: number; first_lesson?: boolean } }).r;
+      type Confirmed = { already?: boolean; starts_at: string; ends_at: string; minutes?: number; amount?: number; first_lesson?: boolean; old_starts_at?: string | null; old_ends_at?: string | null };
+      // 変更の依頼は、元の予約を取り消してから確定する（1 つのトランザクション。失敗したら元の予約は残る）
+      const r = info.replaces_booking
+        ? ((await sql`select private.lesson_confirm_change(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: Confirmed }).r
+        : ((await sql`select private.lesson_confirm(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: Confirmed }).r;
       // 場所を予約に記録する（その他は覚えて、次から選べるようにする）。確定済みの送り直しでは記録し直さない（使った回数を増やさない）
       if (place && !r.already) await sql`select private.lesson_set_place(${id}::uuid, ${place.kind}, ${place.kind === "other" ? place.text : null})`;
-      const mail = edited ?? (await compose(info, "confirm", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60, place, price: { first: !!r.first_lesson, amount: r.amount ?? null } }));
-      return json(200, { booking: r, mail: await recordAndSend(key, user, info, "confirm", mail) }, origin);
+      const manageUrl = await manageUrlOf(id, info.locale);
+      const moved = Boolean(info.replaces_booking && r.old_starts_at && r.old_ends_at);
+      const kind: MailKind = moved ? "move" : "confirm";
+      const extra: Extra = { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes ?? info.minutes ?? 60, place, price: { first: !!r.first_lesson, amount: r.amount ?? null }, manageUrl };
+      const mail = linked(edited ?? (await compose(info, kind, moved ? { ...extra, oldStartsAt: new Date(r.old_starts_at as string).toISOString(), oldEndsAt: new Date(r.old_ends_at as string).toISOString() } : extra)), manageUrl);
+      return json(200, { booking: r, mail: await recordAndSend(key, user, info, kind, mail), sent: mail }, origin);
     }
     if (b.action === "reschedule") {
       await sql`select private.lesson_reschedule(${id}::uuid, ${user}::uuid)`;
-      const mail = edited ?? (await compose(info, "reschedule", {}));
+      // 変更の依頼なら、元の予約の管理ページから出し直してもらう（元の予約はそのまま）
+      const formUrl = info.replaces_booking ? await manageUrlOfBooking(info.replaces_booking, info.locale) : "";
+      const mail = edited ?? (await compose(info, "reschedule", formUrl ? { formUrl } : {}));
       return json(200, { mail: await recordAndSend(key, user, info, "reschedule", mail) }, origin);
     }
     if (b.action === "message") {
@@ -281,8 +301,9 @@ Deno.serve(async (req) => {
       if (cur) await checkSlot(id, day, start, cur.m);
       const r = ((await sql`select private.lesson_move(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { unchanged: boolean; starts_at: string; ends_at: string; old_starts_at: string; old_ends_at: string; minutes?: number } }).r;
       if (r.unchanged) return json(200, { booking: r, mail: null }, origin);
-      const mail = edited ?? (await compose(info, "move", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at, message }));
-      return json(200, { booking: r, mail: await recordAndSend(key, user, info, "move", mail) }, origin);
+      const manageUrl = await manageUrlOf(id, info.locale);
+      const mail = linked(edited ?? (await compose(info, "move", { startsAt: r.starts_at, endsAt: r.ends_at, minutes: r.minutes, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at, message, manageUrl })), manageUrl);
+      return json(200, { booking: r, mail: await recordAndSend(key, user, info, "move", mail), sent: mail }, origin);
     }
     return json(400, { error: "invalid" }, origin);
   } catch (e) {

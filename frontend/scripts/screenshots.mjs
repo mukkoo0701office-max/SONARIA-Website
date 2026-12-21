@@ -631,6 +631,63 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  // 予約の管理ページ（確定のメールのリンクから開く。2026-12-21）。確認用ビルドだけの見本（?t=demo など）で表示する（送信しない）
+  await section("lesson-manage", async () => {
+    const manage = `${base}/ja/lessons/manage/`;
+    const openManage = async (q = "") => {
+      await page.goto("about:blank");
+      await page.goto(`${manage}${q}`, { waitUntil: "networkidle" });
+    };
+    await openManage("?t=demo");
+    await page.locator("button", { hasText: "日を変えたい" }).waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson manage removes the key from the address bar`, !page.url().includes("?t="), page.url());
+    check(`${vpName}: lesson manage is noindex/nofollow and sends no referrer`, (await page.locator('meta[name="robots"][content*="noindex"][content*="nofollow"]').count()) >= 1 && (await page.locator('meta[name="referrer"][content="no-referrer"]').count()) === 1);
+    check(`${vpName}: lesson manage loads no analytics tag`, (await page.locator('script[src*="googletagmanager"]').count()) === 0);
+    check(`${vpName}: lesson manage shows the lesson and both actions`, (await page.locator("dd", { hasText: "ヴァイオリンレッスン（60分）" }).count()) === 1 && (await page.locator("button", { hasText: "日を変えたい（希望日を出し直す）" }).count()) === 1 && (await page.locator("button", { hasText: /^キャンセルする$/ }).count()) === 1);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: lesson manage has no horizontal overflow`, overflow <= 0, String(overflow));
+    await shot(page, `${vpName}-ja-lesson-manage`);
+    // キャンセルは確かめの一段を挟む（前日までは 1 回分として扱わない）
+    await page.locator("button", { hasText: /^キャンセルする$/ }).click();
+    check(`${vpName}: lesson manage asks before cancelling`, (await page.getByText("このレッスンをキャンセルしますか？").count()) === 1 && (await page.getByText("前日までのキャンセルのため").count()) === 1);
+    await page.locator("button", { hasText: "やめる" }).click();
+    // 希望日の出し直し（予約フォームと同じカレンダー）→ 送ると「受け取りました」
+    await page.locator("button", { hasText: "日を変えたい" }).click();
+    await page.locator("text=新しい希望日").waitFor({ timeout: 5000 }).catch(() => {});
+    await page.locator("button", { hasText: "希望日を送る" }).click();
+    check(`${vpName}: lesson manage requires a preferred date`, (await page.locator('[role="alert"]', { hasText: "入力内容を確認してください" }).count()) >= 1);
+    await page.locator('fieldset button[aria-pressed="false"]:not([disabled])').first().click().catch(() => {});
+    await shot(page, `${vpName}-ja-lesson-manage-change`);
+    await page.locator("button", { hasText: "希望日を送る" }).click();
+    await page.locator("text=受け取りました。日時が決まったらメールでお知らせします。").waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson manage change is received`, (await page.getByText("受け取りました。日時が決まったらメールでお知らせします。").count()) === 1);
+    // レッスンの日: 変更はできず、キャンセルだけ。キャンセルの確かめに「当日のキャンセルは1回分として扱います」
+    await openManage("?t=demo-today");
+    await page.locator("button", { hasText: /^キャンセルする$/ }).waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson day offers only cancelling`, (await page.locator("button", { hasText: "日を変えたい" }).count()) === 0);
+    await page.locator("button", { hasText: /^キャンセルする$/ }).click();
+    check(`${vpName}: lesson day cancel warns it counts as one lesson`, (await page.getByText("当日のキャンセルは1回分として扱います。").count()) === 1);
+    await shot(page, `${vpName}-ja-lesson-manage-today`, false);
+    await page.locator('[role="group"] button', { hasText: /^キャンセルする$/ }).click();
+    await page.locator("text=キャンセルを受け付けました").waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson day cancel is received and counted`, (await page.getByText("キャンセルを受け付けました").count()) >= 1 && (await page.getByText("当日のキャンセルのため、1回分として扱います。").count()) === 1);
+    // 変更の依頼が回答待ち・取り消し済み・終わったレッスン・日程を変更したもの・リンクの間違い・リンク無し
+    await openManage("?t=demo-pending");
+    check(`${vpName}: lesson manage shows a pending change`, (await page.getByText("日程の変更のご希望を受け付けています").count()) === 1);
+    await openManage("?t=demo-cancelled");
+    check(`${vpName}: cancelled lesson says so`, (await page.getByText("このレッスンはキャンセル済みです。").count()) === 1 && (await page.locator("button", { hasText: "キャンセルする" }).count()) === 0);
+    await openManage("?t=demo-past");
+    check(`${vpName}: past lesson says so`, (await page.getByText("このレッスンは終わっています。").count()) === 1);
+    await openManage("?t=demo-replaced");
+    check(`${vpName}: replaced lesson points to the new email`, (await page.getByText("このレッスンは日程を変更しました。").count()) === 1);
+    await openManage("?t=bad");
+    check(`${vpName}: lesson manage with a bad link says so`, (await page.getByText("リンクが正しくないか").count()) === 1);
+    await page.evaluate(() => sessionStorage.clear());
+    await openManage();
+    check(`${vpName}: lesson manage without a link explains how to open it`, (await page.getByText("メールにあるリンクから開いてください").count()) === 1);
+    const en = await page.goto(`${base}/en/lessons/manage/`, { waitUntil: "networkidle" });
+    check(`${vpName}: /en/lessons/manage/ loads`, en && en.status() === 200, String(en && en.status()));
+  });
   await section("page-heroes", async () => {
   // 上部メニューの全ページの見出しの寸法（ホーム以外）。画像の高さ・タイトルの文字の大きさ・本文の幅がそろっているか
   {

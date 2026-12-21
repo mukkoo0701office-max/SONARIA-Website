@@ -172,6 +172,8 @@ const ja = {
     studentSignup: "生徒登録",
     unmatched: "未照合",
     wishDays: (n: number, days: string) => `希望 ${n} 日（${days}）`,
+    // 生徒が確定メールのリンクから出した日程の変更の依頼（2026-12-21）
+    changeRequest: "変更の依頼",
     moreFilters: "条件を追加",
     showTests: "テストも表示",
     test: "テスト",
@@ -1379,6 +1381,7 @@ const en: AdminCopy = {
     studentSignup: "Student sign-up",
     unmatched: "Unmatched",
     wishDays: (n: number, days: string) => `${n} preferred day${n === 1 ? "" : "s"} (${days})`,
+    changeRequest: "Change request",
     moreFilters: "More filters",
     showTests: "Show tests",
     test: "Test",

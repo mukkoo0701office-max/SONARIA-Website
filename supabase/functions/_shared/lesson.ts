@@ -120,13 +120,17 @@ export type MailInput = {
   placeLabel?: string;
   /** 確定: 料金（例「1,000円（初回）」「6,000円」）。空なら書かない（月額・回数券など） */
   priceLabel?: string;
+  /** 確定・日時の変更: 生徒が自分で取り消し・日程の変更の依頼をするページの URL（予約ごとの合言葉つき。2026-12-21）。
+   *  確定する前の確認では合言葉がまだ無いので、仮の文（LESSON_MANAGE_PLACEHOLDER）を入れ、送るときに URL に置き換える */
+  manageUrl?: string;
   signature: string; // 管理画面の設定（未設定なら「STRAURA」）
   /** 管理画面「メールの設定」で保存した文例（日本語のメールだけ。2026-12-21）。無い種類は標準の文例 */
   templates?: Partial<Record<LessonTemplateKind, LessonMailTemplate>> | null;
 };
 
 // ── 生徒へのメールの文例（2026-12-21 運営者の指示で、管理画面「メールの設定」で直せるようにした）──
-// 差し込み: {お名前} {日時} {レッスン内容} {レッスン場所} {料金} {変更前} {予約フォーム} {メッセージ} {キャンセル料} {署名}
+// 差し込み: {お名前} {日時} {レッスン内容} {レッスン場所} {料金} {変更前} {予約フォーム} {メッセージ} {キャンセル料} {変更・キャンセル} {署名}
+// {変更・キャンセル} は、生徒が自分で取り消し・日程の変更の依頼をするページの URL（確定・日時の変更のお知らせ。2026-12-21）
 // 差し込む値が空の行は、行ごと外す（例: 料金の無い月額の生徒の【料金】の行）。
 // 標準の文例は運営者が決めた文面（確定 2026-12-20）。frontend/src/admin/lessons/mailTemplates.ts と同じにそろえる（テストで確かめる）
 export type LessonTemplateKind = "confirm" | "move" | "cancel" | "reschedule";
@@ -134,11 +138,11 @@ export type LessonMailTemplate = { subject: string; body: string };
 export const LESSON_MAIL_DEFAULTS: Record<LessonTemplateKind, LessonMailTemplate> = {
   confirm: {
     subject: "【STRAURA】レッスン日時確定のお知らせ",
-    body: "{お名前}さま\n\nご希望の日程から、レッスンの日時が決まりましたのでお知らせします。\n\n【レッスン日時】{日時}\n【レッスン内容】{レッスン内容}\n【レッスン場所】{レッスン場所}\n【料金】{料金}\n\nご都合が悪くなった場合は、お早めにご連絡ください。\n日付けが当日となってからのキャンセルは、1回分として扱わせていただきます。\n\nお会いできることを楽しみにしております！\n当日はどうぞよろしくお願いいたします。\n\n{署名}",
+    body: "{お名前}さま\n\nご希望の日程から、レッスンの日時が決まりましたのでお知らせします。\n\n【レッスン日時】{日時}\n【レッスン内容】{レッスン内容}\n【レッスン場所】{レッスン場所}\n【料金】{料金}\n\nご都合が悪くなった場合は、お早めにご連絡ください。\n日付けが当日となってからのキャンセルは、1回分として扱わせていただきます。\n\n日程の変更・キャンセルはこちらから：\n{変更・キャンセル}\n\nお会いできることを楽しみにしております！\n当日はどうぞよろしくお願いいたします。\n\n{署名}",
   },
   move: {
     subject: "【STRAURA】レッスン日時変更のお知らせ",
-    body: "{お名前}さま\n\n以下のとおり、レッスンの日時を変更いたしました。\n\n【変更前】{変更前}\n【変更後】{日時}\n【レッスン内容】{レッスン内容}\n\n{メッセージ}\n\n当日はどうぞよろしくお願いいたします。\n\n{署名}",
+    body: "{お名前}さま\n\n以下のとおり、レッスンの日時を変更いたしました。\n\n【変更前】{変更前}\n【変更後】{日時}\n【レッスン内容】{レッスン内容}\n\n{メッセージ}\n\n日程の変更・キャンセルはこちらから：\n{変更・キャンセル}\n\n当日はどうぞよろしくお願いいたします。\n\n{署名}",
   },
   cancel: {
     subject: "【STRAURA】レッスン取り消しのお知らせ",
@@ -150,18 +154,44 @@ export const LESSON_MAIL_DEFAULTS: Record<LessonTemplateKind, LessonMailTemplate
   },
 };
 
-/** 文例に値を差し込む。値が空の差し込みがある行は行ごと外し、空行が 3 つ以上続けば 2 つにする */
+/** 文例に値を差し込む。値が空の差し込みがある行は行ごと外し、空行が 3 つ以上続けば 2 つにする。
+ *  外した行のすぐ上が「〜こちらから：」のようにコロンで終わる見出しの行なら、その行も外す（値の無い見出しだけが残らないように） */
 export function fillLessonTemplate(text: string, values: Record<string, string>): string {
   const token = /\{([^{}\n]+)\}/g;
-  const lines = text.replace(/\r\n?/g, "\n").split("\n").filter((line) => {
+  const lines: string[] = [];
+  for (const line of text.replace(/\r\n?/g, "\n").split("\n")) {
     const names = [...line.matchAll(token)].map((m) => m[1]);
-    return !names.some((n) => n in values && !values[n].trim());
-  });
+    if (names.some((n) => n in values && !values[n].trim())) {
+      if (lines.length && /[：:]\s*$/.test(lines[lines.length - 1])) lines.pop();
+      continue;
+    }
+    lines.push(line);
+  }
   return lines
     .join("\n")
     .replace(token, (all, n: string) => (n in values ? values[n].trim() : all))
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+// ── 生徒が自分で取り消し・日程の変更の依頼をするページ（2026-12-21）────────────
+/** 合言葉の形（UUID）。形の違うものはデータベースに問い合わせない */
+export const MANAGE_TOKEN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** 予約の管理ページの URL（例 https://straura.jp/ja/lessons/manage/?t=<合言葉>） */
+export function lessonManageUrl(siteUrl: string, locale: "ja" | "en", token: string): string {
+  return `${siteUrl.replace(/\/$/, "")}/${locale}/lessons/manage/?t=${token}`;
+}
+
+/** 確定する前の確認の文面に入れる仮の文。送るときに、管理人が直した文面の中でも本物の URL に置き換える */
+export const LESSON_MANAGE_PLACEHOLDER = {
+  ja: "（確定すると、ここに変更・キャンセルのリンクが入ります）",
+  en: "(The link to change or cancel will be added here when the lesson is confirmed)",
+} as const;
+
+/** 仮の文を本物の URL に置き換える（日本語・英語のどちらの仮の文も） */
+export function withManageLink(text: string, url: string): string {
+  return text.split(LESSON_MANAGE_PLACEHOLDER.ja).join(url).split(LESSON_MANAGE_PLACEHOLDER.en).join(url);
 }
 
 /** 初回のレッスンの料金（円・税込み）。データベースの private.lesson_first_price() と同じ額 */
@@ -186,15 +216,18 @@ export function buildLessonMail(i: MailInput): { subject: string; body: string }
   const sig = `\n\n${i.signature.trim() || "STRAURA"}${foot && ["confirm", "move", "cancel"].includes(i.kind) ? `\n${foot}` : ""}`;
   const place = (i.placeLabel ?? "").trim();
   const price = (i.priceLabel ?? "").trim();
+  const manage = (i.manageUrl ?? "").trim();
   if (i.locale === "en") {
     const hello = `Dear ${i.name},\n\n`;
+    // 生徒が自分で取り消し・日程の変更の依頼をするページ（日本語の文例の {変更・キャンセル} と同じ）
+    const manageEn = manage ? `\n\nTo change or cancel your lesson:\n${manage}` : "";
     if (i.kind === "confirm") {
       const lines = [labelLine("[Date and time] ", `${i.dateLabel} ${i.timeLabel}`), labelLine("[Lesson] ", i.lessonLabel ?? ""), labelLine("[Place] ", place), labelLine("[Fee] ", price)].filter(Boolean).join("\n");
-      return { subject: "[STRAURA] Your lesson is confirmed", body: `${hello}We have set your lesson from the dates you suggested.\n\n${lines}\n\nIf anything comes up, please let us know as early as possible.\nCancellations made on the day of the lesson are counted as one lesson.\n\nWe look forward to seeing you.${sig}` };
+      return { subject: "[STRAURA] Your lesson is confirmed", body: `${hello}We have set your lesson from the dates you suggested.\n\n${lines}\n\nIf anything comes up, please let us know as early as possible.\nCancellations made on the day of the lesson are counted as one lesson.${manageEn}\n\nWe look forward to seeing you.${sig}` };
     }
     if (i.kind === "reschedule") return { subject: "[STRAURA] About rescheduling your lesson", body: `${hello}Thank you for your lesson request.\nUnfortunately, we are unable to arrange a lesson on the dates you suggested.\n\nCould you please let us know other dates that suit you using the booking form below?\n\n[Lesson booking form]\n${i.formUrl}\n\nWe apologise for the inconvenience.${sig}` };
     if (i.kind === "cancel") return { subject: "[STRAURA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.charged ? "\nAs this cancellation was made on the day of the lesson, it will be counted as one lesson." : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
-    if (i.kind === "move") return { subject: "[STRAURA] Your lesson time has changed", body: `${hello}Your lesson has been moved to the following date and time.\n\n[Before]\n${i.oldLabel}\n\n[New date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}\n\nWe look forward to seeing you.${sig}` };
+    if (i.kind === "move") return { subject: "[STRAURA] Your lesson time has changed", body: `${hello}Your lesson has been moved to the following date and time.\n\n[Before]\n${i.oldLabel}\n\n[New date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}${manageEn}\n\nWe look forward to seeing you.${sig}` };
     return { subject: "[STRAURA] Message about your lesson", body: `${hello}${i.message ?? ""}${sig}` };
   }
   // 日本語: 文例（保存したもの、無ければ標準）に差し込む。「その他の連絡」は管理人の文章そのまま
@@ -210,6 +243,7 @@ export function buildLessonMail(i: MailInput): { subject: string; body: string }
     予約フォーム: i.formUrl ?? "",
     メッセージ: i.message ?? "",
     キャンセル料: i.kind === "cancel" && i.charged ? "日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。" : "",
+    "変更・キャンセル": i.kind === "confirm" || i.kind === "move" ? manage : "",
     署名: sig.trim(),
   };
   return { subject: fillLessonTemplate(tpl.subject, values) || LESSON_MAIL_DEFAULTS[i.kind].subject, body: fillLessonTemplate(tpl.body, values) };

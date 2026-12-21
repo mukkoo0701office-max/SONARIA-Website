@@ -445,6 +445,29 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: request from a pending student shows approval on the same page`, (await page.locator("h2", { hasText: "まず承認" }).count()) === 1);
   await shot(page, `${vp}-request-approve-and-book`);
   });
+  // 生徒が確定メールのリンクから出した日程の変更の依頼（デモの lr-6。元の予約は lr-3 の bk-3。2026-12-21）
+  await section("change-request", async () => {
+  await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
+  await page.locator('a[href*="/admin/lessons/detail/?id=lr-6"]').first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: inbox marks the change request`, (await page.locator('a[href*="/admin/lessons/detail/?id=lr-6"]', { hasText: "変更の依頼" }).count()) >= 1);
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-6`, { waitUntil: "networkidle" });
+  await page.locator("h2", { hasText: "日程の変更の依頼" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: change request shows the original booking`, (await page.locator("p", { hasText: /^変更の依頼：元の予約 .+ 15:00$/ }).count()) === 1 && (await page.locator('a[href*="/admin/lessons/detail/?id=lr-3"]', { hasText: "元の予約を開く" }).count()) === 1);
+  await noOverflow(page, `${vp} change request`);
+  await shot(page, `${vp}-lesson-change-request`);
+  // 確定の前の確認は「日時の変更のお知らせ」。変更・キャンセルのリンクは確定のときに入る（仮の文）
+  await page.locator("ul.tabular-nums button").first().click();
+  await page.locator("#start-time").waitFor({ timeout: 5000 }).catch(() => {});
+  await page.locator("button", { hasText: "確定する（メールを確認）" }).click();
+  await page.locator("#mail-body").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: change request confirm sends the change notice with the link placeholder`, (await page.locator("#mail-subject").inputValue().catch(() => "")) === "【STRAURA】レッスン日時変更のお知らせ" && ((await page.locator("#mail-body").inputValue().catch(() => "")) ?? "").includes("ここに変更・キャンセルのリンクが入ります"));
+  await shot(page, `${vp}-lesson-change-request-mail`, false);
+  await page.locator("button", { hasText: "送信して実行" }).click();
+  await page.locator('[role="status"]', { hasText: "日時を変更しました" }).first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: confirming a change request cancels the original booking`, (await page.locator('[role="status"]', { hasText: "元の予約は取り消しました" }).count()) === 1 && (await page.locator("p", { hasText: "元の予約は、すでに取り消されているか実施済みです。" }).count()) === 1);
+  // メールアプリで送る文面には、仮の文ではなく本物のリンク
+  check(`${vp}: manual mail has the real manage link`, (await page.locator('a[href^="mailto:"][href*="lessons%2Fmanage"]').count()) >= 1 && (await page.locator('a[href^="mailto:"][href*="%E3%81%93%E3%81%93%E3%81%AB%E5%A4%89%E6%9B%B4"]').count()) === 0);
+  });
   await section("teachers-students", async () => {
   // 講師: 審査を始める → 状態が変わる
   await page.goto(`${base}/admin/teachers/`, { waitUntil: "networkidle" });
@@ -508,6 +531,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // 生徒へのメールの文例（確定・変更・取り消し・再調整）も直せる。標準の確定の文例が入っている
   await page.locator("summary", { hasText: "レッスン日時確定のお知らせ" }).click().catch(() => {});
   check(`${vp}: email settings has lesson mail templates`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。") && (await page.locator("summary").filter({ hasText: /お知らせ|お願い/ }).count()) === 4);
+  // 確定の文例に、生徒が自分で変更・キャンセルするページのリンクの差し込み（2026-12-21）
+  check(`${vp}: confirm template has the change/cancel link`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("日程の変更・キャンセルはこちらから：\n{変更・キャンセル}"));
   await shot(page, `${vp}-mail-settings`);
   check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
   // 保存した文例は「標準の文面に戻す」で戻せる
