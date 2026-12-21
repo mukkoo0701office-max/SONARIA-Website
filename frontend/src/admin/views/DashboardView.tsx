@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { todoCounts, lastDays, trafficByDay } from "../aggregate";
 import { LineChart } from "../charts";
+import { labApps, startCopy } from "../labEntry";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary, caseTone } from "../theme";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
@@ -44,7 +45,13 @@ export default function DashboardView() {
     return n !== null && n <= 7 && !["completed", "cancelled", "delivered"].includes(i.caseStatus);
   }) ?? [];
   const teacherPending = d?.teachers.filter((a) => ["submitted", "under_review", "changes_requested"].includes(a.status)) ?? [];
-  const upcoming = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? -1) >= 0).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()).slice(0, 6);
+  // 今後の予定は確定した物だけ。【希望】（1件の申請で何日分も出る）は1行にまとめ、確定したレッスンが枠から押し出されないようにする（2026-12-21）
+  const future = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? -1) >= 0).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+  const upcoming = future.filter((e) => e.kind !== "lesson_wish").slice(0, 6);
+  const wishRequests = new Set(future.filter((e) => e.kind === "lesson_wish").map((e) => e.requestId ?? e.id)).size;
+  // 予定の題名を押したときの行き先（確定レッスンは申請の画面、ほかは案件の画面。無ければカレンダーのその日）
+  const eventHref = (e: (typeof future)[number]) =>
+    e.kind === "lesson" && e.requestId ? `${adminRoutes.lessons}detail/?id=${encodeURIComponent(e.requestId)}` : e.href ?? (e.inquiryId ? adminRoutes.inquiry(e.inquiryId) : adminRoutes.calendarDay(e.start));
   const overdue = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? 0) < 0 && (e.kind === "payment_due" || e.kind === "delivery_due"));
   const todo = todoCounts(d?.inquiries ?? []);
 
@@ -86,22 +93,22 @@ export default function DashboardView() {
         <section aria-labelledby="todo-title" className="mb-4">
           <h2 id="todo-title" className="mb-2 text-[15px] font-bold">{t.todo.title}</h2>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <StatTile label={t.todo.new} value={fmtNumber(todo.new, locale)} tone={todo.new ? "info" : "neutral"} href={adminRoutes.inquiries} />
-            <StatTile label={t.todo.scheduling} value={fmtNumber(todo.scheduling, locale)} tone={todo.scheduling ? "warn" : "neutral"} href={adminRoutes.inquiries} />
-            <StatTile label={t.todo.priceToConfirm} value={fmtNumber(todo.priceToConfirm, locale)} tone={todo.priceToConfirm ? "warn" : "neutral"} href={adminRoutes.inquiries} />
-            <StatTile label={t.todo.awaitingCard} value={fmtNumber(todo.awaitingCard, locale)} tone={todo.awaitingCard ? "info" : "neutral"} href={adminRoutes.inquiries} />
-            <StatTile label={t.todo.awaitingBank} value={fmtNumber(todo.awaitingBank, locale)} tone={todo.awaitingBank ? "warn" : "neutral"} href={adminRoutes.inquiries} />
-            <StatTile label={t.todo.inProgress} value={fmtNumber(todo.inProgress, locale)} tone="neutral" href={adminRoutes.inquiries} />
+            <StatTile label={t.todo.new} value={fmtNumber(todo.new, locale)} tone={todo.new ? "info" : "neutral"} href={`${adminRoutes.inquiries}?todo=new`} />
+            <StatTile label={t.todo.scheduling} value={fmtNumber(todo.scheduling, locale)} tone={todo.scheduling ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?todo=scheduling`} />
+            <StatTile label={t.todo.priceToConfirm} value={fmtNumber(todo.priceToConfirm, locale)} tone={todo.priceToConfirm ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?todo=priceToConfirm`} />
+            <StatTile label={t.todo.awaitingCard} value={fmtNumber(todo.awaitingCard, locale)} tone={todo.awaitingCard ? "info" : "neutral"} href={`${adminRoutes.inquiries}?todo=awaitingCard`} />
+            <StatTile label={t.todo.awaitingBank} value={fmtNumber(todo.awaitingBank, locale)} tone={todo.awaitingBank ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?todo=awaitingBank`} />
+            <StatTile label={t.todo.inProgress} value={fmtNumber(todo.inProgress, locale)} tone="neutral" href={`${adminRoutes.inquiries}?todo=inProgress`} />
           </div>
         </section>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
           {/* GA4 につながっていないときだけ「未接続」を出す（0 を本当の数字と取り違えないため。以前は接続の有無に関係なく「デモ」と出ていた） */}
           <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
           <StatTile label={t.dashboard.todayVisitors} value={fmtNumber(traffic.visitors[traffic.visitors.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
-          <StatTile label={t.dashboard.unread} value={fmtNumber(unread.length, locale)} tone={unread.length ? "info" : "neutral"} href={adminRoutes.inquiries} />
-          <StatTile label={t.dashboard.unreplied} value={fmtNumber(unreplied.length, locale)} tone={unreplied.length ? "warn" : "neutral"} href={adminRoutes.inquiries} />
-          <StatTile label={t.dashboard.booked} value={fmtNumber(booked.length, locale)} href={adminRoutes.calendar} />
-          <StatTile label={t.dashboard.dueSoon} value={fmtNumber(dueSoon.length, locale)} sub={t.dashboard.within7} tone={dueSoon.length ? "warn" : "neutral"} href={adminRoutes.calendar} />
+          <StatTile label={t.dashboard.unread} value={fmtNumber(unread.length, locale)} tone={unread.length ? "info" : "neutral"} href={`${adminRoutes.inquiries}?unread=1`} />
+          <StatTile label={t.dashboard.unreplied} value={fmtNumber(unreplied.length, locale)} tone={unreplied.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?unreplied=1`} />
+          <StatTile label={t.dashboard.booked} value={fmtNumber(booked.length, locale)} href={`${adminRoutes.inquiries}?status=booked`} />
+          <StatTile label={t.dashboard.dueSoon} value={fmtNumber(dueSoon.length, locale)} sub={t.dashboard.within7} tone={dueSoon.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?due=soon&sort=dueDate`} />
           <StatTile label={t.dashboard.teacherPending} value={fmtNumber(teacherPending.length, locale)} tone={teacherPending.length ? "info" : "neutral"} href={adminRoutes.teachers} />
         </div>
 
@@ -166,23 +173,39 @@ export default function DashboardView() {
             </ul>
           </Card>
           <Card title={t.dashboard.upcoming} id="dash-upcoming" actions={<Link href={adminRoutes.calendar} className="text-[13px] text-navy underline">{t.dashboard.viewAll}</Link>}>
-            {upcoming.length === 0 ? (
+            {upcoming.length === 0 && wishRequests === 0 ? (
               <p className="text-[13px] text-muted">{t.calendar.noEvents}</p>
             ) : (
               <ul className="grid grid-cols-1 gap-2 text-[13px]">
                 {upcoming.map((e) => (
                   <li key={e.id} className="flex gap-2">
-                    <span className="w-16 flex-none tabular-nums text-muted">{fmtShortDate(e.start, locale)}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate">{e.title}</span>
+                    {/* 日付はカレンダーのその日、題名はその予定の画面へ */}
+                    <Link href={adminRoutes.calendarDay(e.start)} className="w-16 flex-none tabular-nums text-navy underline">{fmtShortDate(e.start, locale)}</Link>
+                    <Link href={eventHref(e)} className="min-w-0 flex-1 hover:bg-paper">
+                      <span className="block truncate text-navy underline">{e.title}</span>
                       <span className="text-[11px] text-muted">{t.calendarKind[e.kind]}</span>
-                    </span>
+                    </Link>
                   </li>
                 ))}
+                {wishRequests > 0 && (
+                  <li>
+                    <Link href={`${adminRoutes.inquiries}?kind=lesson_request`} className="text-navy underline">{t.dashboard.wishCount(wishRequests)}</Link>
+                  </li>
+                )}
               </ul>
             )}
           </Card>
         </div>
+        {/* 試作品（別サイト）への入口。ログインのあとは毎回ホームへ直行するので、ここから開く（2026-12-21） */}
+        <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
+          <span>{startCopy[locale].labTitle}:</span>
+          {labApps.map((app) => (
+            <a key={app.id} href={app.url} target="_blank" rel="noopener noreferrer" className="text-navy underline">
+              {app.name[locale]}
+              <span className="sr-only">{startCopy[locale].newTab}</span>
+            </a>
+          ))}
+        </p>
       </LoadState>
     </>
   );

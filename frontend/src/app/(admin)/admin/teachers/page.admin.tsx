@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AdminShell from "@/admin/AdminShell";
 import TeachersView from "@/admin/views/TeachersView";
 
@@ -5,7 +6,10 @@ import TeachersView from "@/admin/views/TeachersView";
 export default function Page() {
   return (
     <AdminShell>
-      <TeachersView />
+      {/* 絞り込み・開く日などを URL のクエリから読む（useSearchParams）ため */}
+      <Suspense>
+        <TeachersView />
+      </Suspense>
     </AdminShell>
   );
 }

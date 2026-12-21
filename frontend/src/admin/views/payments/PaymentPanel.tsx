@@ -55,9 +55,11 @@ export default function PaymentPanel({ inquiry, onChanged, cardOnly = false }: {
 
   useEffect(() => {
     setCurrency(defaultCurrency);
-    setAmount(b.confirmed ? toInput(b.confirmed.amount, b.confirmed.currency) : "");
+    // 確定前は、返信で送った見積金額（円）を最初から入れておく（確定は今までどおり手で押す。2026-12-21）
+    const quoted = inquiry.quote && inquiry.quote.currency === "JPY" && defaultCurrency === "JPY" ? toInput(inquiry.quote.amount, "JPY") : "";
+    setAmount(b.confirmed ? toInput(b.confirmed.amount, b.confirmed.currency) : quoted);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inquiry.id, b.confirmed?.at]);
+  }, [inquiry.id, b.confirmed?.at, inquiry.quote?.amount]);
 
   const parsed = parseAmount(amount, currency);
   // 自動判定の 2 つの手がかり（アクセス元の国と端末のタイムゾーン）が食い違うときは、請求の前に確認を促す

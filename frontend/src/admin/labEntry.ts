@@ -1,6 +1,6 @@
 import type { Locale } from "./types";
 
-// ログイン後の入口（/admin/start/）の設定と文言。
+// 管理画面と試作品の入口（/admin/start/）の設定と文言。ログインのあとはホームへ直行し、試作品はホームの下からも開ける（2026-12-21）。
 // 試作品は別の非公開リポジトリ（ruby-calendar-lab）にあり、Cloudflare Pages で配信する。
 // 入口制限（Cloudflare Access）で運営者のメールアドレスだけが開ける。STRAURA には試作品のコードを入れず、リンクだけを置く。
 export const startRoute = "/admin/start/";

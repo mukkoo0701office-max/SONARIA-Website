@@ -8,11 +8,24 @@ import { buildReply, deliveryTerm, inputsByPurpose, mailtoLink, purposesByKind, 
 import { bankLines } from "../../bank";
 import { questionsLinkEvent, questionsLinkKey, useWebQuestionsUnanswered, WebQuestionsScheduleWarning } from "../payments/WebQuestions";
 import { checkReply, joinWhen, splitWhen } from "../../replies/guard";
-import type { InquiryPatch } from "../../repository";
-import type { BankAccount, Inquiry } from "../../types";
+import { caseStatuses, type InquiryPatch } from "../../repository";
+import type { BankAccount, CaseStatus, Inquiry } from "../../types";
 import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 
 type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void; request?: { purpose: Purpose; n: number } };
+
+// 返信の目的ごとの、送ったあとの案件の状態（前へ進めるときだけ使う。お礼・フォローなどは変えない）
+const statusAfterReply: Partial<Record<Purpose, CaseStatus>> = {
+  quote: "quoted",
+  payment_card: "awaiting_payment",
+  payment_bank: "awaiting_payment",
+  booking: "booked",
+  reschedule: "booked",
+  work_started: "in_progress",
+  delivery: "delivered",
+  cancel: "cancelled",
+  decline: "cancelled",
+};
 
 // 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 const pendingKey = (id: string) => `sonaria-admin-pending-send-${id}`;
@@ -302,7 +315,30 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
         patch.dueDate = due.date;
         patch.dueTime = due.time;
       }
-      if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限を記録");
+      // 返信に入れた日時・見積金額を案件にも残す（カレンダー・料金欄で打ち直さない。2026-12-21）
+      if ((p === "booking" || p === "reschedule") && inp.booking_datetime) {
+        // 入力は日本時間（メール本文と同じ）。端末の時間帯に関係なく日本時間として読む
+        const when = new Date(`${inp.booking_datetime.slice(0, 16)}:00+09:00`);
+        if (!Number.isNaN(when.getTime())) patch.scheduledAt = when.toISOString();
+      }
+      const amount = Number(inp.quote_amount);
+      if (p === "quote" && inp.quote_amount && Number.isFinite(amount) && amount >= 0) {
+        // メール本文の金額は円なので、円として残す
+        patch.quote = { ...(inq.quote ?? {}), amount, currency: "JPY", issuedAt: new Date().toISOString() };
+      }
+      if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限・日時・金額を記録");
+      // 送った返信の目的に合わせて、案件の状態を前へ進める（戻しはしない。手で選び直さなくて済むように。2026-12-21）
+      const next = statusAfterReply[p];
+      // 入金待ちのあいだは、入金済みより先（予約確定・納品など）へ自動で進めない（ホームの「入金待ち」から消えないように）。取り消しは進める
+      const holdForPayment = inq.caseStatus === "awaiting_payment" && next !== "cancelled" && !!next && caseStatuses.indexOf(next) > caseStatuses.indexOf("paid");
+      if (next && !holdForPayment && caseStatuses.indexOf(next) > caseStatuses.indexOf(inq.caseStatus) && inq.caseStatus !== "cancelled") {
+        try {
+          await repo.updateInquiry(inq.id, { caseStatus: next }, "返信の目的から状態を自動で更新");
+        } catch (e) {
+          // 入金の確認前は「制作中」に進めない決まり（サーバーが断る）。そのときは状態をそのままにする
+          if (!String((e as Error)?.message ?? e).includes("payment_required")) throw e;
+        }
+      }
       if (p === "payment_bank" && inq.billing?.confirmed?.currency === "JPY") {
         try {
           await repo.recordBankNotice(inq.id, noticeRid);
@@ -312,7 +348,7 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
         }
       }
     },
-    [repo, inq.id, inq.payment, inq.billing?.confirmed?.currency],
+    [repo, inq.id, inq.payment, inq.billing?.confirmed?.currency, inq.quote, inq.caseStatus],
   );
 
   const recordSent = useCallback(async () => {

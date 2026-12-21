@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtDate, fmtMoney, fmtNumber } from "../i18n";
 import { caseStatuses, type InquiryPatch } from "../repository";
@@ -64,6 +64,14 @@ export default function InquiryDetailView() {
   const pays = useAdminData((r) => (id ? r.listPayments(id) : Promise.resolve([])), [id]);
   // 同じメールアドレスの過去の案件（名前では結び付けない。誤った名寄せを避ける）
   const others = useAdminData((r) => r.listInquiries(), []);
+  // 同じメールアドレスの生徒・講師（名前の下から、その人の画面へ飛ぶため。2026-12-21）
+  const people = useAdminData(
+    async (r) => {
+      const [students, teachers] = await Promise.all([r.lessons.listStudents().catch(() => []), r.listTeacherApplications().catch(() => [])]);
+      return { students, teachers };
+    },
+    [],
+  );
   const hasPayments = (pays.data?.length ?? 0) > 0;
   async function organize(action: "archive" | "unarchive" | "trash" | "restore") {
     if (!repo || !inq) return;
@@ -95,9 +103,23 @@ export default function InquiryDetailView() {
     }
   }
 
+  // 読み直しても、保存前に書き換えた欄はそのまま残す（返信の記録などで読み直すと消えていた。2026-12-21）
+  const lastInq = useRef<{ id: string; vals: InquiryPatch } | null>(null);
   useEffect(() => {
     if (!inq) return;
-    setForm({ caseStatus: inq.caseStatus, quote: inq.quote, payment: inq.payment, scheduledAt: inq.scheduledAt, dueDate: inq.dueDate, internalMemo: inq.internalMemo, note: "" });
+    const vals: InquiryPatch = { caseStatus: inq.caseStatus, quote: inq.quote, payment: inq.payment, scheduledAt: inq.scheduledAt, dueDate: inq.dueDate, internalMemo: inq.internalMemo };
+    const prev = lastInq.current;
+    lastInq.current = { id: inq.id, vals };
+    if (!prev || prev.id !== inq.id) setForm({ ...vals, note: "" });
+    else
+      setForm((f) => {
+        const next: InquiryPatch & { note: string } = { ...f };
+        for (const k of Object.keys(vals) as (keyof InquiryPatch)[]) {
+          // 前の値のままの欄だけ新しい値にする（書き換えた欄は残す）
+          if (JSON.stringify(f[k]) === JSON.stringify(prev.vals[k])) (next as Record<string, unknown>)[k] = vals[k];
+        }
+        return next;
+      });
     const draft = data.data?.messages.find((m) => m.status === "draft");
     setSubject(draft?.subject ?? "");
     setBody(draft?.body ?? "");
@@ -133,6 +155,8 @@ export default function InquiryDetailView() {
       setCaseError(e instanceof Error && e.message.includes("payment_required") ? t.pay.paymentRequired : t.pay.errorGeneric);
       return;
     }
+    // 保存したら欄を読み直した値で作り直す（変更メモも空に。同じメモが二度入らないように）
+    lastInq.current = null;
     setFlash(t.common.saved);
     data.reload();
   }
@@ -187,6 +211,9 @@ export default function InquiryDetailView() {
     if (x.caseStatus === "delivered" || x.caseStatus === "in_progress" || x.caseStatus === "booked" || x.caseStatus === "paid") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
     if (x.caseStatus === "awaiting_payment") return { label: t.detail.nextWaitPay };
     if (x.caseStatus === "quoted") return { label: t.detail.nextWaitReply };
+    // 一般のお問い合わせは、返信したら「完了にする」を勧める。ほかの新規の案件は相手の返事待ち
+    if (x.kind === "general" && x.caseStatus === "new") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
+    if (x.caseStatus === "new") return { label: t.detail.nextWaitReply };
     return null;
   };
   const step = inq ? nextStep(inq) : null;
@@ -211,6 +238,27 @@ export default function InquiryDetailView() {
                 }
               />
             </div>
+            {(() => {
+              // 名前のすぐ下に、その人の生徒・講師の画面、ほかの案件、メール・電話（押すとメール・電話のアプリ）
+              const email = inq.requester.email.trim().toLowerCase();
+              const student = email ? people.data?.students.find((x) => x.email.trim().toLowerCase() === email) : undefined;
+              const teacher = email ? people.data?.teachers.find((x) => x.private.email.trim().toLowerCase() === email) : undefined;
+              const sameCount = email ? (others.data ?? []).filter((x) => x.id !== inq.id && x.requester.email.trim().toLowerCase() === email).length : 0;
+              const pl = (inq.raw?.payload ?? {}) as Record<string, unknown>;
+              const pick = (o: unknown) => (o && typeof o === "object" && typeof (o as Record<string, unknown>).phone === "string" ? ((o as Record<string, unknown>).phone as string) : "");
+              const phone = (pick(pl) || pick(pl.webConsult) || pick(pl.webOrder)).trim();
+              const link = "inline-flex min-h-[36px] items-center rounded-button border border-navy bg-card px-3 text-[13px] text-navy hover:bg-subtle";
+              if (!email && !phone) return null;
+              return (
+                <div className="-mt-3 mb-4 flex flex-wrap gap-2">
+                  {student && <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(student.id)}`} className={link}>{t.detail.studentPage}</Link>}
+                  {teacher && <Link href={adminRoutes.teacher(teacher.id)} className={link}>{t.detail.teacherPage}</Link>}
+                  {sameCount > 0 && <a href="#d-same-email" className={link}>{t.detail.otherCases(sameCount)}</a>}
+                  {email && <a href={`mailto:${inq.requester.email.trim()}`} className={`${link} break-all`}>{inq.requester.email.trim()}</a>}
+                  {phone && <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className={link}>{phone}</a>}
+                </div>
+              );
+            })()}
             {/* アーカイブ・ゴミ箱の状態と、元に戻すボタン（1 タップで戻せる） */}
             {(inq.trashedAt || inq.archivedAt) && (
               <div role="status" className="mb-3 flex flex-wrap items-center gap-3 rounded-control border border-line bg-subtle px-4 py-3 text-[14px]">
@@ -272,8 +320,10 @@ export default function InquiryDetailView() {
                     {row(t.detail.sAmount, amount)}
                     {b?.paymentMethod && row(t.detail.sMethod, t.detail.sMethods[b.paymentMethod])}
                     {(billedOnline || lastPay) && row(t.detail.sPay, lastPay ? t.pay.status[lastPay.status] : t.detail.sPayNone, lastPay?.status === "disputed")}
-                    {row(t.detail.sPayDue, payDue ? `${fmtDate(payDue, locale)}${inq.payment?.dueTime ? ` ${inq.payment.dueTime}` : ""}${payOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, payOver)}
-                    {row(t.detail.sDue, inq.dueDate ? `${fmtDate(inq.dueDate, locale)}${inq.dueTime ? ` ${inq.dueTime}` : ""}${dueOver ? `・${t.detail.sOverdue}` : ""}` : t.detail.sUnset, dueOver)}
+                    {/* 日付は押すとカレンダーのその日へ（2026-12-21） */}
+                    {inq.scheduledAt && row(t.detail.sScheduled, <Link href={adminRoutes.calendarDay(inq.scheduledAt)} className="underline">{fmtDate(inq.scheduledAt, locale, inq.scheduledAt.includes("T"))}</Link>)}
+                    {row(t.detail.sPayDue, payDue ? <Link href={adminRoutes.calendarDay(payDue)} className="underline">{`${fmtDate(payDue, locale)}${inq.payment?.dueTime ? ` ${inq.payment.dueTime}` : ""}${payOver ? `・${t.detail.sOverdue}` : ""}`}</Link> : t.detail.sUnset, payOver)}
+                    {row(t.detail.sDue, inq.dueDate ? <Link href={adminRoutes.calendarDay(inq.dueDate)} className="underline">{`${fmtDate(inq.dueDate, locale)}${inq.dueTime ? ` ${inq.dueTime}` : ""}${dueOver ? `・${t.detail.sOverdue}` : ""}`}</Link> : t.detail.sUnset, dueOver)}
                   </dl>
                   <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                     {inq.attachments.length > 0 ? (
@@ -464,7 +514,7 @@ export default function InquiryDetailView() {
                         {inq.replyState === "replied" ? t.detail.markUnreplied : t.detail.markReplied}
                       </button>
                       {(inq.scheduledAt || inq.dueDate) && (
-                        <Link href={adminRoutes.calendar} className="text-navy underline">
+                        <Link href={adminRoutes.calendarDay((inq.scheduledAt ?? inq.dueDate)!)} className="text-navy underline">
                           {t.detail.calendarLink}
                         </Link>
                       )}

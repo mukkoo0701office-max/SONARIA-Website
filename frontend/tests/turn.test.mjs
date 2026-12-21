@@ -17,7 +17,12 @@ test("見積もり・支払い待ち・納品後は相手待ち", () => {
 });
 test("予約確定は予定、ほかは管理人の番", () => {
   assert.equal(turnOf(c("booked")), "scheduled");
-  for (const s of ["new", "scheduling", "paid", "in_progress"]) assert.equal(turnOf(c(s)), "mine");
+  for (const s of ["scheduling", "paid", "in_progress"]) assert.equal(turnOf(c(s)), "mine");
+});
+test("新規のまま返信したら相手待ち（未読・未返信なら管理人の番）", () => {
+  assert.equal(turnOf(c("new")), "waiting");
+  assert.equal(turnOf(c("new", "read", "unreplied")), "mine");
+  assert.equal(turnOf(c("new", "unread")), "mine");
 });
 
 test("予約申請の番", () => {

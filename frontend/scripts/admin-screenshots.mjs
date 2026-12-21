@@ -109,6 +109,29 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
   await page.waitForURL(/\/admin\/dashboard\//);
   await page.locator("h1", { hasText: "ホーム" }).waitFor();
+  // 画面の中のリンクで移っても、URL のクエリ（絞り込み・開く日）が効く（2026-12-21）
+  {
+    await page.locator('a[href*="?todo=new"]').first().click();
+    await page.waitForURL(/\/admin\/inquiries\/\?todo=new/);
+    await page.locator("#inq-q").waitFor();
+    await page.waitForTimeout(400);
+    check(`${vp}: home tile opens the filtered case list`, (await page.locator("p", { hasText: "で絞り込み中" }).count()) === 1 && page.url().includes("todo=new"), page.url());
+    await page.goBack();
+    await page.locator("h1", { hasText: "ホーム" }).waitFor();
+    const dayLink = page.locator('section[aria-labelledby="dash-upcoming"] a[href*="/admin/calendar/?date="]').first();
+    // 今後の予定のカードはデータを読んでから出るので、出るまで待つ
+    await dayLink.waitFor({ timeout: 8000 }).catch(() => {});
+    if ((await dayLink.count()) > 0) {
+      const href = await dayLink.getAttribute("href");
+      const date = /date=(\d{4}-\d{2}-\d{2})/.exec(href ?? "")?.[1] ?? "";
+      await dayLink.click();
+      await page.waitForURL(/\/admin\/calendar\/\?date=/);
+      await page.waitForTimeout(600);
+      check(`${vp}: upcoming date opens that day in the calendar`, page.url().includes(`date=${date}`) && page.url().includes("view=day"), page.url());
+    } else check(`${vp}: upcoming date opens that day in the calendar`, false, "no date link");
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await page.locator("h1", { hasText: "ホーム" }).waitFor();
+  }
   });
   await section("inbox", async () => {
   // ホームの最上段に「やること」（押すとその案件へ）
@@ -196,7 +219,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-more-sheet`, false);
     // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
     check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
-    check(`${vp}: badge on students in the more sheet`, (await page.locator('#admin-more a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
+    // 生徒は 2026-12-21 に上のタブへ移した
+    check(`${vp}: badge on the students tab`, (await page.locator('header nav[aria-label="メニュー"] a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
     // つまみを下に引くと閉じる
     await page.waitForTimeout(300);
     const grip = await page.locator("#admin-more .admin-sheet-grip").boundingBox();
@@ -445,12 +469,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: request from a pending student shows approval on the same page`, (await page.locator("h2", { hasText: "まず承認" }).count()) === 1);
   await shot(page, `${vp}-request-approve-and-book`);
   });
-  // 生徒が確定メールのリンクから出した日程の変更の依頼（デモの lr-6。元の予約は lr-3 の bk-3。2026-12-21）
+  // 生徒が確定メールのリンクから出した日程の変更の依頼（デモの lr-8。元の予約は lr-3 の bk-3。2026-12-21）
   await section("change-request", async () => {
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
-  await page.locator('a[href*="/admin/lessons/detail/?id=lr-6"]').first().waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: inbox marks the change request`, (await page.locator('a[href*="/admin/lessons/detail/?id=lr-6"]', { hasText: "変更の依頼" }).count()) >= 1);
-  await page.goto(`${base}/admin/lessons/detail/?id=lr-6`, { waitUntil: "networkidle" });
+  await page.locator('a[href*="/admin/lessons/detail/?id=lr-8"]').first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: inbox marks the change request`, (await page.locator('a[href*="/admin/lessons/detail/?id=lr-8"]', { hasText: "変更の依頼" }).count()) >= 1);
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-8`, { waitUntil: "networkidle" });
   await page.locator("h2", { hasText: "日程の変更の依頼" }).waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: change request shows the original booking`, (await page.locator("p", { hasText: /^変更の依頼：元の予約 .+ 15:00$/ }).count()) === 1 && (await page.locator('a[href*="/admin/lessons/detail/?id=lr-3"]', { hasText: "元の予約を開く" }).count()) === 1);
   await noOverflow(page, `${vp} change request`);
@@ -544,13 +568,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: welcome card restores the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("初回のレッスンは1,000円です。"));
   await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
   await shot(page, `${vp}-welcome-settings`, false);
+  // 次のレッスン日を押すと、その日のカレンダー（日の表示）へ（2026-12-21。URL は ?date=…&view=day にそろえた）
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
-  // 次のレッスン日を押すと、その日のカレンダー（日の表示）へ（2026-12-21）
-  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
-  await page.locator('a[href*="/admin/calendar/?day="]').first().click();
-  await page.waitForURL(/\/admin\/calendar\/\?day=/, { timeout: 5000 }).catch(() => {});
+  await page.locator('a[href*="/admin/calendar/?date="]').first().click();
+  await page.waitForURL(/\/admin\/calendar\/\?date=/, { timeout: 5000 }).catch(() => {});
   await page.locator("main").first().waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: next lesson opens the calendar on that day`, /\/admin\/calendar\/\?day=\d{4}-\d{2}-\d{2}/.test(page.url()) && (await page.locator('[aria-pressed="true"]', { hasText: /^日$/ }).count()) >= 1, page.url());
+  check(`${vp}: next lesson opens the calendar on that day`, /\/admin\/calendar\/\?date=\d{4}-\d{2}-\d{2}&view=day/.test(page.url()) && (await page.locator('[aria-pressed="true"]', { hasText: /^日$/ }).count()) >= 1, page.url());
   await shot(page, `${vp}-calendar-from-student`);
   // 承認待ちの生徒（デモの太郎）の予約申請は、案件の一覧から生徒のページへ飛ぶ（2026-12-21）
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
