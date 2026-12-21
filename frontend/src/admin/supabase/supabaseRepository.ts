@@ -419,6 +419,15 @@ export function createSupabaseRepository(): AdminRepository {
       // keepalive は 64KB まで（それより長い下書きは通常の送信）
       await rest("rpc/admin_save_reply_draft", { method: "POST", body, keepalive: JSON.stringify(body).length < 60000 });
     },
+    async replyMailReady() {
+      try {
+        return (await callFunction<{ ready: boolean }>("reply-admin", { action: "status" })).ready === true;
+      } catch {
+        // 関数がまだ無い・読めないときは、メールアプリで開く形のまま
+        return false;
+      }
+    },
+    sendReplyMail: (inquiryId, mail) => callFunction("reply-admin", { action: "send", submissionId: inquiryId, ...mail }),
     async addActivity(id, a) {
       await rest("rpc/admin_add_activity", {
         method: "POST",

@@ -221,6 +221,8 @@ jobs:
           supabase functions deploy ads --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # 案件への返信を管理画面から送る（2026-12-21）
+          supabase functions deploy reply-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           # 事業の数字のまとめ（件数と金額だけ。claude-hub の GPT の定期報告が GitHub の OIDC トークンで呼ぶ）
           supabase functions deploy metrics-summary --project-ref "$PROJECT_REF" --no-verify-jwt $Y
