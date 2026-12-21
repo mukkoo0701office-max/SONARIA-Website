@@ -73,7 +73,7 @@ export const heroSlides: readonly { key: HeroSlideKey; image: ImageKey }[] = [
   { key: "performance", image: "performance" },
   // 「向山弦楽コミュニティ」は 2026-12-03 運営者の指示でメインビジュアルから外した（レッスン・管理人のページから案内）
   { key: "profile", image: "profile" },
-  // 2026-12-22 運営者の指示（docs/decisions/0022）: ホームページ制作・AI導入を載せる。
+  // 2026-12-22 運営者の指示（docs/decisions/0023）: ホームページ制作・AI導入を載せる。
   // 終わりなく回る並びなので、いちばん後ろに置くと、開いた画面で最初の画像のすぐ左に見える（音楽のサービスより前には出さない）
   { key: "web", image: "webAi" },
 ];

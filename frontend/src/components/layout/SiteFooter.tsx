@@ -39,7 +39,7 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
               </li>
             ))}
             {/* 事業紹介（Web/DX）への入口はフッターと管理人プロフィールだけ。メインナビには出さない（PR #93 §1）。
-                例外: ホームページ制作・AI導入は、トップのスライドにも 1 枚載せる（docs/decisions/0022）。
+                例外: ホームページ制作・AI導入は、トップのスライドにも 1 枚載せる（docs/decisions/0023）。
                 日本語・英語以外では英語のページへ案内する */}
             <li>
               <Link href={localizedPath(businessLocale(locale), businessPaths.index)} className="text-ink hover:underline">

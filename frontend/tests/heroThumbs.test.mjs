@@ -1,4 +1,4 @@
-// トップの小窓（決定 0022）: すべてのスライドに、専用の画像と 6 言語の短い名前がある
+// トップの小窓（決定 0023）: すべてのスライドに、専用の画像と 6 言語の短い名前がある
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
