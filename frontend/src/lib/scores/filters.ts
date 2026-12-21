@@ -80,7 +80,7 @@ export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey,
   }
   if (skip !== "players" && !matchesPlayers(w.players, f.players)) return false;
   if (skip !== "inst" && f.inst !== "all" && !w.instruments.includes(f.inst)) return false;
-  if (skip !== "fmt" && f.fmt !== "all" && w.formation !== f.fmt) return false;
+  if (skip !== "fmt" && f.fmt !== "all" && !(w.formations ?? [w.formation]).includes(f.fmt)) return false;
   if (skip !== "genre" && f.genre !== "all" && w.genre !== f.genre) return false;
   if (skip !== "kind" && f.kind !== "all" && formOf(w) !== f.kind) return false;
   if (skip !== "sheet" && !matchesSheet(w.sheet, f.sheet)) return false;

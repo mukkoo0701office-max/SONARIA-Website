@@ -1355,6 +1355,7 @@ export const it: Dictionary = {
       scoresTitle: "Spartiti (PDF)",
       scoresLead: "I PDF vengono caricati solo quando apri un’anteprima. Su smartphone è più comodo «Apri nel browser».",
       scoresLeadRemote: "Viene mostrata la prima pagina di ogni file. Scarica il PDF per vedere lo spartito completo.",
+      arrangementsNav: "Scegli lo strumento",
       publisher: "Editore",
       year: "Anno",
       editor: "Curatore",

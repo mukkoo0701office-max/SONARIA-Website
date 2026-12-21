@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import SponsoredSlot from "@/components/ads/SponsoredSlot";
+import { arrangementGroups, workScorings } from "@/data/scores/arrangements";
 import adExcluded from "@/data/scores/adExcludedWorks.json";
 import type { Metadata } from "next";
 import { curatorNoteFor } from "@/data/scores/curatorNotes";
@@ -65,8 +66,9 @@ function partLabel(t: ReturnType<typeof getDictionary>["library"], locale: Local
   return a.part !== "other" && a.label ? `${base}（${tr(a.label, locale)}）` : base;
 }
 
-function instrumentation(t: ReturnType<typeof getDictionary>["library"], w: Work): string {
-  return t.scoring[w.scoring];
+function instrumentation(t: ReturnType<typeof getDictionary>["library"], w: Work, locale: Locale): string {
+  // 楽器違いの版がある作品は全部の編成を並べる（元の編成が先）
+  return workScorings(w).map((s) => t.scoring[s]).join(locale === "ja" ? "・" : " / ");
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -112,7 +114,7 @@ export default async function WorkPage({ params }: Props) {
   const byComposer = worksByComposer(c.id);
   const sameComposer = byComposer.filter((o) => o.id !== work.id).slice(0, 6);
   const sameScoring = allWorks
-    .filter((o) => o.scoring === work.scoring && o.composerId !== work.composerId)
+    .filter((o) => workScorings(o).some((x) => workScorings(work).includes(x)) && o.composerId !== work.composerId)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id))
     .slice(0, 6);
   const workCategories = categoriesOf(work);
@@ -122,6 +124,9 @@ export default async function WorkPage({ params }: Props) {
   const catalogText = catalogLabel(work);
   // 見出しに添える番号（題名にすでにあるものは除く）
   const headingCatalog = catalogSuffix(work, tr(work.title, locale));
+  // 楽器違いの版（2026-12-21）。2 つ以上あれば、楽器ごとに見出しを立て、上に楽器を選ぶリンクを並べる
+  const groups = arrangementGroups(work);
+  const multi = groups.length > 1;
   const pageUrl = absoluteUrl(localizedPath(locale, `/scores/${work.id}/`));
 
   // 事実の表に足す「収録」「印刷の目安」（以前の「この楽譜について」の質問と答えは、表と重複するため廃止。運営者の決定 2026-11-28）
@@ -240,7 +245,7 @@ export default async function WorkPage({ params }: Props) {
           {catalogText && <Fact term={tw.catalogNumber}>{catalogText}</Fact>}
           {work.key && <Fact term={tw.key}>{musicalKeyName(work.key, locale)}</Fact>}
           {work.composed && <Fact term={tw.composed}>{work.composed}</Fact>}
-          <Fact term={tw.instrumentation}>{instrumentation(t, work)}</Fact>
+          <Fact term={tw.instrumentation}>{instrumentation(t, work, locale)}</Fact>
           {work.movements && work.movements.length > 0 && (
             <Fact term={tw.movements}>
               <ol className="grid gap-0.5">
@@ -267,59 +272,78 @@ export default async function WorkPage({ params }: Props) {
           {tw.scoresTitle}
         </h2>
         <p className="mt-1 text-xs text-muted">{usesRemotePdf ? tw.scoresLeadRemote : tw.scoresLead}</p>
-        {work.editions.map((e) => (
-          <div key={e.id} className="mt-4">
-            <h3 className="text-[15px] font-bold">{tr(e.label, locale)}</h3>
-            {/* 運営者の決定（2026-11-28）: 本番では権利確認前の表示をしない。プレビューだけ運営者向けに表示 */}
-            {e.rights.status === "pending" && process.env.NEXT_PUBLIC_PREVIEW === "1" && (
-              <p className="mt-1.5 rounded-button border border-navy bg-subtle px-2.5 py-1.5 text-xs font-semibold text-navy">{tw.pendingRights}</p>
-            )}
-            <dl className="mt-1 grid gap-0.5 text-xs text-muted">
-              {e.publisher && <Meta term={tw.publisher}>{e.publisher}</Meta>}
-              {e.year && <Meta term={tw.year}>{e.year}</Meta>}
-              {e.editor && <Meta term={tw.editor}>{e.editor}</Meta>}
-              <Meta term={tw.source}>
-                {e.source.url ? (
-                  <a href={e.source.url} target="_blank" rel="noopener" className="underline">
-                    {tw.sourceTypes[e.source.type]}
+        {multi && (
+          <nav aria-label={tw.arrangementsNav} className="mt-3">
+            <p className="text-xs font-semibold text-muted">{tw.arrangementsNav}</p>
+            <ul className="mt-1.5 flex flex-wrap gap-2">
+              {groups.map((g) => (
+                <li key={g.scoring}>
+                  <a href={`#arr-${g.scoring}`} className="inline-block rounded-full border border-navy px-3 py-1.5 text-[13px] font-semibold text-navy hover:bg-navy hover:text-card focus-visible:bg-navy focus-visible:text-card">
+                    {t.scoring[g.scoring]}
                   </a>
-                ) : (
-                  tw.sourceTypes[e.source.type]
-                )}
-                {e.source.note && <> – {e.source.note}</>}
-              </Meta>
-              {e.rights.license && (
-                <Meta term={tw.license}>
-                  {licenseUrl(e.rights.license) ? (
-                    <a href={licenseUrl(e.rights.license) ?? undefined} target="_blank" rel="license noopener" className="underline">
-                      {e.rights.license}
-                    </a>
-                  ) : (
-                    e.rights.license
-                  )}
-                </Meta>
-              )}
-              {e.rights.status === "approved" && <Meta term={tw.rightsBasis}>{e.rights.basis}</Meta>}
-            </dl>
-            <ul className="mt-3 grid gap-2.5">
-              {[...e.assets]
-                .sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part))
-                .map((a) => (
-                  <PdfFile
-                    key={a.id}
-                    label={partLabel(t, locale, a)}
-                    file={a.file}
-                    remote={usesRemotePdf ? a.remote : null}
-                    filename={a.filename}
-                    pages={a.pages}
-                    bytes={a.bytes}
-                    preview={a.preview}
-                    locale={locale}
-                    listItem={{ w: work.id, e: e.id, a: a.id }}
-                    listHref={localizedPath(locale, toolPaths.list)}
-                  />
-                ))}
+                </li>
+              ))}
             </ul>
+          </nav>
+        )}
+        {groups.map((g) => (
+          <div key={g.scoring} id={multi ? `arr-${g.scoring}` : undefined} className={multi ? "mt-6 scroll-mt-4 border-t border-line pt-4" : undefined}>
+            {multi && <h3 className="text-base font-bold">{t.scoring[g.scoring]}</h3>}
+            {g.editions.map((e) => (
+              <div key={e.id} className="mt-4">
+                {multi ? <h4 className="text-[15px] font-bold">{tr(e.label, locale)}</h4> : <h3 className="text-[15px] font-bold">{tr(e.label, locale)}</h3>}
+                {/* 運営者の決定（2026-11-28）: 本番では権利確認前の表示をしない。プレビューだけ運営者向けに表示 */}
+                {e.rights.status === "pending" && process.env.NEXT_PUBLIC_PREVIEW === "1" && (
+                  <p className="mt-1.5 rounded-button border border-navy bg-subtle px-2.5 py-1.5 text-xs font-semibold text-navy">{tw.pendingRights}</p>
+                )}
+                <dl className="mt-1 grid gap-0.5 text-xs text-muted">
+                  {e.publisher && <Meta term={tw.publisher}>{e.publisher}</Meta>}
+                  {e.year && <Meta term={tw.year}>{e.year}</Meta>}
+                  {e.editor && <Meta term={tw.editor}>{e.editor}</Meta>}
+                  <Meta term={tw.source}>
+                    {e.source.url ? (
+                      <a href={e.source.url} target="_blank" rel="noopener" className="underline">
+                        {tw.sourceTypes[e.source.type]}
+                      </a>
+                    ) : (
+                      tw.sourceTypes[e.source.type]
+                    )}
+                    {e.source.note && <> – {e.source.note}</>}
+                  </Meta>
+                  {e.rights.license && (
+                    <Meta term={tw.license}>
+                      {licenseUrl(e.rights.license) ? (
+                        <a href={licenseUrl(e.rights.license) ?? undefined} target="_blank" rel="license noopener" className="underline">
+                          {e.rights.license}
+                        </a>
+                      ) : (
+                        e.rights.license
+                      )}
+                    </Meta>
+                  )}
+                  {e.rights.status === "approved" && <Meta term={tw.rightsBasis}>{e.rights.basis}</Meta>}
+                </dl>
+                <ul className="mt-3 grid gap-2.5">
+                  {[...e.assets]
+                    .sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part))
+                    .map((a) => (
+                      <PdfFile
+                        key={a.id}
+                        label={partLabel(t, locale, a)}
+                        file={a.file}
+                        remote={usesRemotePdf ? a.remote : null}
+                        filename={a.filename}
+                        pages={a.pages}
+                        bytes={a.bytes}
+                        preview={a.preview}
+                        locale={locale}
+                        listItem={{ w: work.id, e: e.id, a: a.id }}
+                        listHref={localizedPath(locale, toolPaths.list)}
+                      />
+                    ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))}
       </section>
@@ -426,7 +450,7 @@ export default async function WorkPage({ params }: Props) {
       {sameScoring.length > 0 && (
         <section aria-labelledby="same-scoring" className="mt-8">
           <h2 id="same-scoring" className="mb-3 text-lg font-bold">
-            {tw.sameScoringTitle(instrumentation(t, work))}
+            {tw.sameScoringTitle(instrumentation(t, work, locale))}
           </h2>
           <WorkList works={sameScoring} locale={locale} />
         </section>

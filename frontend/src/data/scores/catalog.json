@@ -5952,12 +5952,11 @@
      "value": "47"
     }
    ],
-   "scoring": "other",
-   "players": 5,
+   "scoring": "cello-piano",
+   "players": 2,
    "instruments": [
-    "piano",
-    "viola",
-    "violin"
+    "cello",
+    "piano"
    ],
    "genre": "piece",
    "era": "romantic",
@@ -5998,6 +5997,71 @@
      "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
      "assets": [
       {
+       "id": "other",
+       "part": "cello",
+       "file": "/scores/bruch-kol-nidrei/Bruch_Kol-Nidrei-Op47_Other.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Bruch_Kol-Nidrei-Op47_Other.pdf",
+       "filename": "Bruch_Kol-Nidrei-Op47_Other.pdf",
+       "preview": {
+        "file": "/scores/bruch-kol-nidrei/other-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "8a62b5c20c5ba154819b49bc28a80db3c46bf9c4e77a2c6b45be188ba96cd124",
+       "originalSha256": "50b418812f72bba5c589a9e9ab47a22d47f5a83904101fdc651bffd234ad177e",
+       "pages": 2,
+       "bytes": 914768
+      },
+      {
+       "id": "piano-vc-pf",
+       "part": "piano",
+       "file": "/scores/bruch-kol-nidrei/Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
+       "filename": "Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
+       "preview": {
+        "file": "/scores/bruch-kol-nidrei/piano-vc-pf-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "eed0eee4a54d06846664dee695063c46979b986e1353e8480bf0f72691113d0b",
+       "originalSha256": "c503db961b5c7c467322a6aef74e2e732abeebb0aa854c5aea74ef0c4a004922",
+       "pages": 10,
+       "bytes": 2762775,
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       }
+      }
+     ]
+    },
+    {
+     "id": "old-site-violin",
+     "label": {
+      "ja": "旧サイト掲載の楽譜",
+      "en": "Score from the former SONARIA site"
+     },
+     "source": {
+      "type": "other",
+      "note": "旧サイトの無料楽譜ライブラリから移行"
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "PDF の作成情報: - / Sibelius version 7.1.3 on Mac OS X Lion",
+       "PDF の作成情報: Stephen / PScript5.dll Version 5.2.2",
+       "出版社: schirmer",
+       "著作権表記: ! FT iy | Peo ewe te ore goite |» JI lt@e@rv alte ©: of Boe etre|| F Ore Oo: = | My De a 2 yon _ V — ~ rs ae A ot ae Dom",
+       "著作権表記: 1-10 800010 72000000070 N Lg, 07T on gm I 11 Rn ‘Copyright for the British Empire assigned to Alfred Lengnick & CO Ltd. A.L.& C9 / 188 Kol Nidrei. Kol Nidrei. a ee a a a t - + - ‘Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& C9",
+       "著作権表記: g — pu AE ーー IT I uf の ーーー 。 n _ * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nid / * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nidrei. Edited and fingered by Hebre",
+       "著作権表記: ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& CO / ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Violoncell Solo. 3 15— 4 —_ gf 2 ~",
+       "著作権表記: | _ ニー 一 、 pf. H _ I E LN ト ズ = ーー a . + _ CT Pr © —— Me es Sane A. > > D a, 2 r 1: . Kol Nidrei. Kdited and fingered"
+      ]
+     },
+     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
+     "arrangement": "violin-piano",
+     "assets": [
+      {
        "id": "violin",
        "part": "violin",
        "file": "/scores/bruch-kol-nidrei/Bruch_Kol-Nidrei-Op47_Violin.pdf",
@@ -6032,7 +6096,36 @@
         "ja": "Vn & Pf",
         "en": "Vn & Pf"
        }
-      },
+      }
+     ]
+    },
+    {
+     "id": "old-site-viola",
+     "label": {
+      "ja": "旧サイト掲載の楽譜（ピアノ譜はチェロとピアノの版と共通）",
+      "en": "Score from the former SONARIA site (use the piano part of the cello and piano version)"
+     },
+     "source": {
+      "type": "other",
+      "note": "旧サイトの無料楽譜ライブラリから移行"
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "PDF の作成情報: - / Sibelius version 7.1.3 on Mac OS X Lion",
+       "PDF の作成情報: Stephen / PScript5.dll Version 5.2.2",
+       "出版社: schirmer",
+       "著作権表記: ! FT iy | Peo ewe te ore goite |» JI lt@e@rv alte ©: of Boe etre|| F Ore Oo: = | My De a 2 yon _ V — ~ rs ae A ot ae Dom",
+       "著作権表記: 1-10 800010 72000000070 N Lg, 07T on gm I 11 Rn ‘Copyright for the British Empire assigned to Alfred Lengnick & CO Ltd. A.L.& C9 / 188 Kol Nidrei. Kol Nidrei. a ee a a a t - + - ‘Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& C9",
+       "著作権表記: g — pu AE ーー IT I uf の ーーー 。 n _ * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nid / * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nidrei. Edited and fingered by Hebre",
+       "著作権表記: ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& CO / ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Violoncell Solo. 3 15— 4 —_ gf 2 ~",
+       "著作権表記: | _ ニー 一 、 pf. H _ I E LN ト ズ = ーー a . + _ CT Pr © —— Me es Sane A. > > D a, 2 r 1: . Kol Nidrei. Kdited and fingered"
+      ]
+     },
+     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
+     "arrangement": "viola-piano",
+     "assets": [
       {
        "id": "viola",
        "part": "viola",
@@ -6048,42 +6141,6 @@
        "originalSha256": "c4327cac7ed8c8b3929034a5384db0f5d123ff4eecb2f5bc61baec2754d13d76",
        "pages": 2,
        "bytes": 79345
-      },
-      {
-       "id": "other",
-       "part": "other",
-       "file": "/scores/bruch-kol-nidrei/Bruch_Kol-Nidrei-Op47_Other.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Bruch_Kol-Nidrei-Op47_Other.pdf",
-       "filename": "Bruch_Kol-Nidrei-Op47_Other.pdf",
-       "preview": {
-        "file": "/scores/bruch-kol-nidrei/other-p1.jpg",
-        "width": 600,
-        "height": 850
-       },
-       "sha256": "8a62b5c20c5ba154819b49bc28a80db3c46bf9c4e77a2c6b45be188ba96cd124",
-       "originalSha256": "50b418812f72bba5c589a9e9ab47a22d47f5a83904101fdc651bffd234ad177e",
-       "pages": 2,
-       "bytes": 914768
-      },
-      {
-       "id": "piano-vc-pf",
-       "part": "piano",
-       "file": "/scores/bruch-kol-nidrei/Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
-       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
-       "filename": "Bruch_Kol-Nidrei-Op47_Piano-Vc-Pf.pdf",
-       "preview": {
-        "file": "/scores/bruch-kol-nidrei/piano-vc-pf-p1.jpg",
-        "width": 600,
-        "height": 850
-       },
-       "sha256": "eed0eee4a54d06846664dee695063c46979b986e1353e8480bf0f72691113d0b",
-       "originalSha256": "c503db961b5c7c467322a6aef74e2e732abeebb0aa854c5aea74ef0c4a004922",
-       "pages": 10,
-       "bytes": 2762775,
-       "label": {
-        "ja": "Vc & Pf",
-        "en": "Vc & Pf"
-       }
       }
      ]
     }

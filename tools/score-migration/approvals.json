@@ -4860,12 +4860,11 @@
      "value": "47"
     }
    ],
-   "scoring": "other",
-   "players": 5,
+   "scoring": "cello-piano",
+   "players": 2,
    "instruments": [
-    "piano",
-    "viola",
-    "violin"
+    "cello",
+    "piano"
    ],
    "genre": "piece",
    "era": "romantic",
@@ -4896,6 +4895,58 @@
        "著作権表記: | _ ニー 一 、 pf. H _ I E LN ト ズ = ーー a . + _ CT Pr © —— Me es Sane A. > > D a, 2 r 1: . Kol Nidrei. Kdited and fingered"
       ]
      },
+     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
+     "assets": [
+      {
+       "id": "other",
+       "part": "cello",
+       "url": "https://www.mukkoo0701music.jp/app/download/11284476074/MGJ_%E3%83%96%E3%83%AB%E3%83%83%E3%83%95_%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4_Vc%E8%AD%9C.pdf.pdf?t=1757992946",
+       "filename": "MGJ_ブルッフ_コルニドライ_Vc譜.pdf.pdf",
+       "sha256": "50b418812f72bba5c589a9e9ab47a22d47f5a83904101fdc651bffd234ad177e",
+       "pages": 2,
+       "bytes": 914612
+      },
+      {
+       "id": "piano-vc-pf",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "url": "https://www.mukkoo0701music.jp/app/download/11284476174/MGJ_%E3%83%96%E3%83%AB%E3%83%83%E3%83%95_%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4_Vc%26pf%E8%AD%9C.pdf?t=1757992946",
+       "filename": "MGJ_ブルッフ_コルニドライ_Vc&pf譜.pdf",
+       "sha256": "c503db961b5c7c467322a6aef74e2e732abeebb0aa854c5aea74ef0c4a004922",
+       "pages": 10,
+       "bytes": 2763275
+      }
+     ]
+    },
+    {
+     "id": "old-site-violin",
+     "label": {
+      "ja": "旧サイト掲載の楽譜",
+      "en": "Score from the former SONARIA site"
+     },
+     "source": {
+      "type": "other",
+      "note": "旧サイトの無料楽譜ライブラリから移行"
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "PDF の作成情報: - / Sibelius version 7.1.3 on Mac OS X Lion",
+       "PDF の作成情報: Stephen / PScript5.dll Version 5.2.2",
+       "出版社: schirmer",
+       "著作権表記: ! FT iy | Peo ewe te ore goite |» JI lt@e@rv alte ©: of Boe etre|| F Ore Oo: = | My De a 2 yon _ V — ~ rs ae A ot ae Dom",
+       "著作権表記: 1-10 800010 72000000070 N Lg, 07T on gm I 11 Rn ‘Copyright for the British Empire assigned to Alfred Lengnick & CO Ltd. A.L.& C9 / 188 Kol Nidrei. Kol Nidrei. a ee a a a t - + - ‘Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& C9",
+       "著作権表記: g — pu AE ーー IT I uf の ーーー 。 n _ * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nid / * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nidrei. Edited and fingered by Hebre",
+       "著作権表記: ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& CO / ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Violoncell Solo. 3 15— 4 —_ gf 2 ~",
+       "著作権表記: | _ ニー 一 、 pf. H _ I E LN ト ズ = ーー a . + _ CT Pr © —— Me es Sane A. > > D a, 2 r 1: . Kol Nidrei. Kdited and fingered"
+      ]
+     },
+     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
+     "arrangement": "violin-piano",
      "assets": [
       {
        "id": "violin",
@@ -4918,7 +4969,36 @@
        "sha256": "d866b813633147f86b4172561789162dec51a8629254ee46e9f86bbe141a0703",
        "pages": 8,
        "bytes": 1515416
-      },
+      }
+     ]
+    },
+    {
+     "id": "old-site-viola",
+     "label": {
+      "ja": "旧サイト掲載の楽譜（ピアノ譜はチェロとピアノの版と共通）",
+      "en": "Score from the former SONARIA site (use the piano part of the cello and piano version)"
+     },
+     "source": {
+      "type": "other",
+      "note": "旧サイトの無料楽譜ライブラリから移行"
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "PDF の作成情報: - / Sibelius version 7.1.3 on Mac OS X Lion",
+       "PDF の作成情報: Stephen / PScript5.dll Version 5.2.2",
+       "出版社: schirmer",
+       "著作権表記: ! FT iy | Peo ewe te ore goite |» JI lt@e@rv alte ©: of Boe etre|| F Ore Oo: = | My De a 2 yon _ V — ~ rs ae A ot ae Dom",
+       "著作権表記: 1-10 800010 72000000070 N Lg, 07T on gm I 11 Rn ‘Copyright for the British Empire assigned to Alfred Lengnick & CO Ltd. A.L.& C9 / 188 Kol Nidrei. Kol Nidrei. a ee a a a t - + - ‘Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& C9",
+       "著作権表記: g — pu AE ーー IT I uf の ーーー 。 n _ * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nid / * ten. —— 21855 Copyright. 1897, by 6. Schirmer Copyright, 1910, by G. Schirmer 2 . . Kol Nidrei. Edited and fingered by Hebre",
+       "著作権表記: ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Alfred Lengnick & C9 Ltd. A.L.& CO / ungsrecht vorbehalten. Performing right reserved. Copyright for the British Empire assigned to Violoncell Solo. 3 15— 4 —_ gf 2 ~",
+       "著作権表記: | _ ニー 一 、 pf. H _ I E LN ト ズ = ーー a . + _ CT Pr © —— Me es Sane A. > > D a, 2 r 1: . Kol Nidrei. Kdited and fingered"
+      ]
+     },
+     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/",
+     "arrangement": "viola-piano",
+     "assets": [
       {
        "id": "viola",
        "part": "viola",
@@ -4927,31 +5007,8 @@
        "sha256": "c4327cac7ed8c8b3929034a5384db0f5d123ff4eecb2f5bc61baec2754d13d76",
        "pages": 2,
        "bytes": 80635
-      },
-      {
-       "id": "other",
-       "part": "other",
-       "url": "https://www.mukkoo0701music.jp/app/download/11284476074/MGJ_%E3%83%96%E3%83%AB%E3%83%83%E3%83%95_%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4_Vc%E8%AD%9C.pdf.pdf?t=1757992946",
-       "filename": "MGJ_ブルッフ_コルニドライ_Vc譜.pdf.pdf",
-       "sha256": "50b418812f72bba5c589a9e9ab47a22d47f5a83904101fdc651bffd234ad177e",
-       "pages": 2,
-       "bytes": 914612
-      },
-      {
-       "id": "piano-vc-pf",
-       "part": "piano",
-       "label": {
-        "ja": "Vc & Pf",
-        "en": "Vc & Pf"
-       },
-       "url": "https://www.mukkoo0701music.jp/app/download/11284476174/MGJ_%E3%83%96%E3%83%AB%E3%83%83%E3%83%95_%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4_Vc%26pf%E8%AD%9C.pdf?t=1757992946",
-       "filename": "MGJ_ブルッフ_コルニドライ_Vc&pf譜.pdf",
-       "sha256": "c503db961b5c7c467322a6aef74e2e732abeebb0aa854c5aea74ef0c4a004922",
-       "pages": 10,
-       "bytes": 2763275
       }
-     ],
-     "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%83%96%E3%83%AB%E3%83%83%E3%83%95-%E3%82%B3%E3%83%AB%E3%83%8B%E3%83%89%E3%83%A9%E3%82%A4/"
+     ]
     }
    ],
    "composed": "1880",
