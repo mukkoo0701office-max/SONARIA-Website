@@ -34,6 +34,7 @@ export default function StudentDetailView() {
     [],
   );
   const [msg, setMsg] = useState("");
+  const [changedRequest, setChangedRequest] = useState<string | null>(null);
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [kana, setKana] = useState("");
@@ -73,7 +74,17 @@ export default function StudentDetailView() {
         {d && (
           <>
             <PageTitle title={`${d.student.fullName}${d.student.studentNo ? `（${d.student.studentNo}）` : ""}`} actions={<Badge tone={d.student.status === "active" ? "good" : d.student.status === "pending" ? "warn" : "neutral"}>{c.studentStatus[d.student.status]}</Badge>} />
-            {msg && <p role="status" className="rounded-control border border-[#9fd9a9] bg-[#eefaf0] px-3 py-2 text-[13px]">{msg}</p>}
+            {msg && (
+              <p role="status" className="whitespace-pre-wrap rounded-control border border-[#9fd9a9] bg-[#eefaf0] px-3 py-2 text-[13px]">
+                {msg}
+                {changedRequest && (
+                  <>
+                    {" "}
+                    <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(changedRequest)}`} className="text-navy underline">{t.priceChangedLink}</Link>
+                  </>
+                )}
+              </p>
+            )}
             {/* 連絡と契約の要点（よく使うものを先頭に） */}
             <section aria-label={t.info} className="grid gap-2 rounded-card border border-line bg-card px-4 py-3">
               <div className="flex flex-wrap gap-2">
@@ -141,8 +152,13 @@ export default function StudentDetailView() {
                     aria-pressed={d.student.studentType === k}
                     onClick={async () => {
                       try {
+                        // 新規／既存を変えると、まだ受けていない初回の料金が変わることがある（2026-12-21）。変わった予約を管理人に知らせる
+                        const before = new Map(d.bookings.filter((b) => b.status === "booked").map((b) => [b.id, b.bookedAmount]));
                         await repo!.lessons.setStudentType(d.student.id, k);
-                        setMsg(t.typeSaved);
+                        const fresh = await repo!.lessons.getStudent(d.student.id).catch(() => null);
+                        const changed = (fresh?.bookings ?? []).filter((b) => b.status === "booked" && before.has(b.id) && before.get(b.id) !== b.bookedAmount);
+                        setMsg(changed.length ? changed.map((b) => t.priceChanged(fmtWhen(b), yen(b.bookedAmount), b.firstLesson)).join("\n") : t.typeSaved);
+                        setChangedRequest(changed[0]?.requestId ?? null);
                         data.reload();
                       } catch {
                         setMsg(t.typeFailed);

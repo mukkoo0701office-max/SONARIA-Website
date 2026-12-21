@@ -240,9 +240,21 @@ export function createDemoLessonRepo(): LessonRepo {
       }
       await wait(null);
     },
+    // 本番の admin_lesson_set_student_type（20261221000039）と同じ: まだ受けていない最初のレッスンの初回の料金を合わせる
     async setStudentType(sid, type) {
       const s = students.find((x) => x.id === sid);
       if (s) s.studentType = type;
+      const mine = bookings.filter((b) => b.studentId === sid);
+      if (type === "new") {
+        const done = mine.some((b) => (b.firstLesson && (b.status === "booked" || b.status === "held")) || b.status === "held" || (b.status === "cancelled" && b.cancelCharged));
+        const next = mine.filter((b) => b.status === "booked").sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
+        if (!done && next) Object.assign(next, { firstLesson: true, bookedAmount: 1000 });
+      } else {
+        const ct = current(sid);
+        for (const b of mine.filter((x) => x.firstLesson && x.status === "booked")) {
+          Object.assign(b, { firstLesson: false, bookedAmount: ct && (ct.plan === "single" || ct.plan === "custom") ? Math.max((ct.unitPrice ?? 0) - ct.discount, 0) : 0 });
+        }
+      }
       await wait(null);
     },
     getLessonHome: async () => wait(home),

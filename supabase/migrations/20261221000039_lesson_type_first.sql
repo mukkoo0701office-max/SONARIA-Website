@@ -29,10 +29,11 @@ begin
   end if;
 
   if p_type = 'new' then
-    -- 初回がまだ無く、受け終わったレッスン・キャンセル料ありの取り消しも無いときだけ、いちばん早い確定済みのレッスンを初回にする
+    -- 初回（取り消していないもの）がまだ無く、受け終わったレッスン・キャンセル料ありの取り消しも無いときだけ、いちばん早い確定済みのレッスンを初回にする
+    -- （private.lesson_confirm の判定とそろえる。キャンセル料なしで取り消した初回は数えない）
     if not exists (
       select 1 from public.lesson_bookings b
-       where b.student_id = p_id and (b.first_lesson or b.status = 'held' or (b.status = 'cancelled' and b.cancel_charged))
+       where b.student_id = p_id and ((b.first_lesson and b.status in ('booked', 'held')) or b.status = 'held' or (b.status = 'cancelled' and b.cancel_charged))
     ) then
       select * into v_booking from public.lesson_bookings b
        where b.student_id = p_id and b.status = 'booked'
