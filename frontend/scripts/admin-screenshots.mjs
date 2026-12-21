@@ -363,6 +363,20 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator('[role="alertdialog"] button', { hasText: "送った" }).first().click();
   await page.waitForTimeout(500);
   check(`${vp}: sent reply is saved to the timeline`, await page.locator('section[aria-labelledby="d-timeline"]', { hasText: "返信を送った（見積を送る）" }).isVisible());
+  // 見積を送ったら案件は「見積もり提示済み」へ進む（2026-12-21）
+  check(`${vp}: quote reply moves the case to quoted`, (await page.locator("span", { hasText: "見積もり提示済み" }).count()) > 0);
+  // 管理画面から直接送る（デモは送ったことにするだけ）。宛先を確かめてから送り、対応記録に残る（2026-12-21）
+  await page.selectOption("#r-purpose", "follow_up");
+  await page.waitForTimeout(300);
+  const sendBtn = page.locator("#r-send");
+  check(`${vp}: send-now button is shown when the sender is set`, (await sendBtn.count()) === 1);
+  if ((await sendBtn.count()) === 1 && (await sendBtn.isEnabled())) {
+    page.once("dialog", (d) => void d.accept());
+    await sendBtn.click();
+    await page.waitForTimeout(800);
+    check(`${vp}: send-now records the reply`, (await page.locator('section[aria-labelledby="d-timeline"] li', { hasText: "返信を送った" }).count()) >= 2);
+    await shot(page, `${vp}-reply-sent-direct`, false);
+  }
 
   // 銀行振込の返信: 振込先（登録済み）・納期の条件・支払い期限（2 日後 18:00）が自動で入る（demo-inq-8 = 録音・銀行振込・円）
   await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-8`, { waitUntil: "networkidle" });

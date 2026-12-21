@@ -402,6 +402,41 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repo, record.busy, inq.id, purpose, lang, subject, body, inq.requester.email, onRecorded, t, inputs, followUp]);
 
+  // 管理画面から直接送る（2026-12-21）。送信元が設定済みのときだけ出す。送れたら、これまでの「送った」の記録をそのまま続ける
+  const [mailReady, setMailReady] = useState(false);
+  const [sending, setSending] = useState<{ busy: boolean; error?: string }>({ busy: false });
+  useEffect(() => {
+    let alive = true;
+    void repo?.replyMailReady().then((v) => alive && setMailReady(v), () => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [repo]);
+  const sendDirect = async () => {
+    if (!repo || sending.busy || record.busy) return;
+    // 送ると取り消せないので、宛先を見せて 1 回だけ確かめる
+    if (!window.confirm(t.reply.sendConfirm(inq.requester.name, inq.requester.email))) return;
+    markPending();
+    setSending({ busy: true });
+    let r: { status: "sent" | "not_ready" | "failed"; error?: string };
+    try {
+      r = await repo.sendReplyMail(inq.id, { subject, body, requestId: requestId.current });
+    } catch (e) {
+      r = { status: "failed", error: String((e as Error)?.message ?? e) };
+    }
+    if (r.status === "sent") {
+      setSending({ busy: false });
+      // 記録に失敗したときに「送った」を押し直せるよう、確認を出しておく（記録できたら閉じる。メールはもう送れている）
+      setAskSent(true);
+      await recordSent();
+      return;
+    }
+    // 送れなかった。送信 ID は残す（押し直しても 2 通にならない）。「送りましたか？」は出さない
+    clearPending();
+    if (r.status === "not_ready") setMailReady(false);
+    setSending({ busy: false, error: r.status === "not_ready" ? t.reply.sendNotReady : t.reply.sendFailed(r.error ?? "") });
+  };
+
   const copy = async (what: "subject" | "body") => {
     try {
       await navigator.clipboard.writeText(what === "subject" ? subject : body);
@@ -623,12 +658,26 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
             {copied === "body" ? t.reply.copied : t.reply.copyBody}
           </button>
         </div>
+        {mailReady && (
+          <>
+            <button type="button" id="r-send" disabled={blocked || sending.busy || record.busy} onClick={() => void sendDirect()} className={`${buttonPrimary} block w-full py-3 text-center text-[15px] disabled:opacity-50`}>
+              {sending.busy ? t.reply.sending : t.reply.sendDirect}
+            </button>
+            <p className="text-[12px] text-muted">{t.reply.sendDirectNote(inq.requester.email)}</p>
+            {sending.error && (
+              <p role="alert" className="rounded-control border border-[#e0a0a0] bg-[#fdeeee] px-3 py-2 text-[13px]">
+                {sending.error}
+              </p>
+            )}
+          </>
+        )}
+        {/* 送信元が無いとき・送れなかったときの予備: メールアプリで開いて送り、戻って記録する */}
         {blocked ? (
-          <button type="button" id="r-open-mail" disabled className={`${buttonPrimary} block w-full py-3 text-center text-[15px] opacity-50`}>
+          <button type="button" id="r-open-mail" disabled className={`${mailReady ? buttonSecondary : buttonPrimary} block w-full py-3 text-center text-[15px] opacity-50`}>
             {t.reply.openMail}
           </button>
         ) : (
-          <a id="r-open-mail" href={mailtoLink(inq.requester.email, subject, body)} onClick={markPending} className={`${buttonPrimary} block py-3 text-center text-[15px]`}>
+          <a id="r-open-mail" href={mailtoLink(inq.requester.email, subject, body)} onClick={markPending} className={`${mailReady ? buttonSecondary : buttonPrimary} block py-3 text-center text-[15px]`}>
             {t.reply.openMail}
           </a>
         )}

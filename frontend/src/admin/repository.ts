@@ -80,6 +80,10 @@ export interface AdminRepository {
   getReplyDraft(inquiryId: string): Promise<ReplyDraft | null>;
   saveReplyDraft(inquiryId: string, draft: Omit<ReplyDraft, "updatedAt">): Promise<void>;
   /** 対応記録（requestId で二重保存を防ぐ） */
+  /** 返信を管理画面から直接送れるか（送信元が設定済みか）。2026-12-21 */
+  replyMailReady(): Promise<boolean>;
+  /** 返信を送る。宛先はサーバーが案件の行から読む。requestId は記録と同じ送信 ID（押し直しても 2 通にならない） */
+  sendReplyMail(inquiryId: string, mail: { subject: string; body: string; requestId: string }): Promise<{ status: "sent" | "not_ready" | "failed"; error?: string }>;
   addActivity(inquiryId: string, a: { kind: ActivityKind; requestId: string; note?: string; amount?: number; occurredAt?: string; data?: Record<string, unknown> }): Promise<void>;
   listActivities(inquiryId: string): Promise<CaseActivity[]>;
   /** アーカイブ（on = false で戻す） */
