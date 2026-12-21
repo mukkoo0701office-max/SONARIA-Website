@@ -537,8 +537,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
   // 保存した文例は「標準の文面に戻す」で戻せる
   await page.fill("#welcome-body", "（デモの古い文例）");
-  await page.locator("button", { hasText: "文例を保存" }).click();
-  await page.locator("button", { hasText: "標準の文面に戻す" }).click();
+  // 「この文例を保存」（生徒へのメールの文例）と見分けるため、名前がぴったり同じボタンを押す
+  await page.getByRole("button", { name: "文例を保存", exact: true }).click();
+  await page.getByRole("button", { name: "標準の文面に戻す", exact: true }).click();
   await page.locator("text=標準の文面に戻して保存しました").first().waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: welcome card restores the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("初回のレッスンは1,000円です。"));
   await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
