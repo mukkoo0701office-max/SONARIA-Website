@@ -289,7 +289,7 @@ export default async function WorkPage({ params }: Props) {
           </nav>
         )}
         {groups.map((g) => (
-          <div key={g.scoring} id={multi ? `arr-${g.scoring}` : undefined} className={multi ? "mt-6 scroll-mt-32 border-t border-line pt-4" : undefined}>
+          <div key={g.scoring} id={multi ? `arr-${g.scoring}` : undefined} className={multi ? "mt-6 scroll-mt-48 border-t border-line pt-4" : undefined}>
             {multi && <h3 className="text-base font-bold">{t.scoring[g.scoring]}</h3>}
             {g.editions.map((e) => (
               <div key={e.id} className="mt-4">
