@@ -1227,6 +1227,40 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホームページ制作の「3つのデザイン」の体験版：対象別の見本サイト（/sample-site/<名前>/）へ向くか、見本が崩れずに開くか（2026-12-21）
+{
+  await section("web-design-samples", async () => {
+    const samples = { classic: "shop", modern: "artist", natural: "school" };
+    for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      // スクロールで出てくる部品も全体の画像に写るよう、動きを止めて撮る
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const hrefs = await page.locator("#designs a").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")))]);
+      check(`${vp}: web/personal designs link to the 3 sample sites`, Object.values(samples).every((n) => hrefs.some((h) => h.endsWith(`/sample-site/${n}/`))) && !hrefs.some((h) => h.includes("/template-demo/")), hrefs.join(" "));
+      await page.locator("#designs").scrollIntoViewIfNeeded();
+      await page.locator("#designs").screenshot({ path: `${outDir}/${vp}-ja-web-designs.png` });
+      for (const name of Object.values(samples)) {
+        const res = await page.goto(`${base}/sample-site/${name}/`, { waitUntil: "networkidle" });
+        check(`${vp}: sample ${name} opens`, res?.status() === 200, String(res?.status()));
+        check(`${vp}: sample ${name} is noindex`, (await page.locator('meta[name="robots"][content="noindex"]').count()) === 1);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${vp}: sample ${name} has no horizontal overflow`, overflow <= 0, String(overflow));
+        // 体験版の帯から、デザインを選んだ申込フォームと、制作のページへ戻れる
+        const design = Object.keys(samples).find((k) => samples[k] === name);
+        check(`${vp}: sample ${name} band links to apply (${design}) and back`, (await page.locator(`.straura-demo-band a[href*="/ja/business/web/apply/?template=${design}&from=demo"]`).count()) === 1 && (await page.locator('.straura-demo-band a[href$="/ja/business/web/personal/#designs"]').count()) === 1);
+        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}-top.png` });
+        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}.png`, fullPage: true });
+      }
+      check(`${vp}: design samples have no errors`, errors.length === 0, errors.join(" | "));
+      await context.close();
+    }
+  });
+}
+
 // 縦に長い案内ページの目次（2026-12-22）：全部の項目を押して、飛んだ先の見出しが上の帯に隠れず、すぐ下に来るか
 {
   await section("page-toc", async () => {
@@ -1285,37 +1319,72 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
-// ホームページ制作の「3つのデザイン」の体験版：対象別の見本サイト（/sample-site/<名前>/）へ向くか、見本が崩れずに開くか（2026-12-21）
+// ホームページのデザインを選ぶ横スワイプと小窓（2026-12-22）：小窓・矢印・スワイプで移り、真ん中のカードから見本が開くか
 {
-  await section("web-design-samples", async () => {
-    const samples = { classic: "shop", modern: "artist", natural: "school" };
-    for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
-      // スクロールで出てくる部品も全体の画像に写るよう、動きを止めて撮る
-      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
-      const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
-      page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
-      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
-      const hrefs = await page.locator("#designs a").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")))]);
-      check(`${vp}: web/personal designs link to the 3 sample sites`, Object.values(samples).every((n) => hrefs.some((h) => h.endsWith(`/sample-site/${n}/`))) && !hrefs.some((h) => h.includes("/template-demo/")), hrefs.join(" "));
-      await page.locator("#designs").scrollIntoViewIfNeeded();
-      await page.locator("#designs").screenshot({ path: `${outDir}/${vp}-ja-web-designs.png` });
-      for (const name of Object.values(samples)) {
-        const res = await page.goto(`${base}/sample-site/${name}/`, { waitUntil: "networkidle" });
-        check(`${vp}: sample ${name} opens`, res?.status() === 200, String(res?.status()));
-        check(`${vp}: sample ${name} is noindex`, (await page.locator('meta[name="robots"][content="noindex"]').count()) === 1);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        check(`${vp}: sample ${name} has no horizontal overflow`, overflow <= 0, String(overflow));
-        // 体験版の帯から、デザインを選んだ申込フォームと、制作のページへ戻れる
-        const design = Object.keys(samples).find((k) => samples[k] === name);
-        check(`${vp}: sample ${name} band links to apply (${design}) and back`, (await page.locator(`.straura-demo-band a[href*="/ja/business/web/apply/?template=${design}&from=demo"]`).count()) === 1 && (await page.locator('.straura-demo-band a[href$="/ja/business/web/personal/#designs"]').count()) === 1);
-        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}-top.png` });
-        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}.png`, fullPage: true });
+  await section("web-design-carousel", async () => {
+    for (const [vp, viewport] of [["w320", { width: 320, height: 640 }], ["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      for (const lang of ["ja", "en"]) {
+        const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce", hasTouch: vp !== "desktop", isMobile: vp !== "desktop" });
+        const page = await context.newPage();
+        page.setDefaultTimeout(5000);
+        const name = `${vp}: ${lang} design carousel`;
+        await page.goto(`${base}/${lang}/business/web/personal/#designs`, { waitUntil: "networkidle" });
+        const box = page.locator('#designs [aria-roledescription="carousel"]');
+        const cards = box.locator("ul").first().locator("li");
+        const thumbs = box.locator("ul").nth(1).locator("button");
+        // いま真ん中にあるカードの番号と、真ん中からのずれ（px）
+        const centered = () => cards.evaluateAll((els) => {
+          const mid = els[0].parentElement.getBoundingClientRect();
+          const off = els.map((e) => Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2 - (mid.left + mid.width / 2)));
+          const i = off.reduce((best, v, k) => (Math.abs(v) < Math.abs(off[best]) ? k : best), 0);
+          return { i, off: off[i] };
+        });
+        const marked = () => thumbs.evaluateAll((els) => els.map((e, i) => (e.getAttribute("aria-current") === "true" ? i : -1)).filter((i) => i >= 0).join(","));
+        check(`${name} has 3 cards and 3 thumbnails`, (await cards.count()) === 3 && (await thumbs.count()) === 3);
+        const size = await box.evaluate((el) => ({ h: Math.round(el.getBoundingClientRect().height), over: document.documentElement.scrollWidth - window.innerWidth }));
+        check(`${name} has no horizontal overflow`, size.over <= 0, JSON.stringify(size));
+        for (const i of [2, 1, 0]) {
+          await thumbs.nth(i).click();
+          await page.waitForTimeout(250);
+          const at = await centered();
+          check(`${name} thumbnail ${i + 1} centers its card`, at.i === i && Math.abs(at.off) <= 2 && (await marked()) === String(i), `${JSON.stringify(at)} marked=${await marked()}`);
+          await page.waitForTimeout(150);
+          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png` });
+        }
+        // 端からのぞくカードを押すと、開かずに真ん中へ来る
+        const before = page.url();
+        const peek = await cards.nth(1).boundingBox();
+        await page.mouse.click(peek.x + 8, peek.y + 60);
+        await page.waitForTimeout(250);
+        check(`${name} peeking card moves to the center without opening`, page.url() === before && (await centered()).i === 1, page.url());
+        if (vp === "desktop") {
+          await box.locator("button").nth(1).click();
+          await page.waitForTimeout(250);
+          check(`${name} next arrow`, (await centered()).i === 2);
+          await box.locator("button").nth(1).click();
+          await page.waitForTimeout(250);
+          check(`${name} next arrow wraps to the first`, (await centered()).i === 0);
+        } else {
+          // 横に送って指を離すと、次のカードで止まる
+          await box.locator("ul").first().evaluate((el) => el.scrollBy({ left: -el.clientWidth * 0.5 }));
+          await page.waitForTimeout(400);
+          const at = await centered();
+          check(`${name} swipe snaps to a card`, at.i === 0 && Math.abs(at.off) <= 2 && (await marked()) === "0", JSON.stringify(at));
+        }
+        await cards.nth(0).locator("a").click();
+        await page.waitForURL(/sample-site\/shop\//);
+        check(`${name} center card opens the sample`, page.url().includes("/sample-site/shop/"), page.url());
+        await context.close();
       }
-      check(`${vp}: design samples have no errors`, errors.length === 0, errors.join(" | "));
-      await context.close();
     }
+    // デザインを選ぶ所の画像の元（スマホの画面を 2 倍の細かさで。assets/photos/build_design_slides.py が読む）
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+    const page = await context.newPage();
+    for (const sample of ["shop", "artist", "school"]) {
+      await page.goto(`${base}/sample-site/${sample}/`, { waitUntil: "networkidle" });
+      await page.screenshot({ path: `${outDir}/design-phone-${sample}.png` });
+    }
+    await context.close();
   });
 }
 
