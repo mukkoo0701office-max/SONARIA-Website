@@ -1,7 +1,7 @@
 "use client";
 
 import { useAdmin } from "../../AdminContext";
-import { fmtDate } from "../../i18n";
+import { fmtDate, fmtMoney } from "../../i18n";
 import type { CaseActivity, Inquiry } from "../../types";
 import { Card } from "../../ui";
 
@@ -20,7 +20,17 @@ export default function ActivityTimeline({ inq, activities }: { inq: Inquiry; ac
           return (
             <li key={a.id} className="border-t border-line pt-2">
               <span className="text-muted">{fmtDate(a.occurredAt ?? a.recordedAt, locale, true)}</span>
-              <span className="ml-2 font-semibold">{a.kind === "reply_sent" ? t.reply.sentReply(purpose) : a.kind}</span>
+              {/* 返信以外の記録も日本語の名前で出し、メモと金額を添える（英語の記号のまま出ていた。2026-12-21） */}
+              <span className="ml-2 font-semibold">{a.kind === "reply_sent" ? t.reply.sentReply(purpose) : t.reply.activityKinds[a.kind] ?? t.reply.activityKinds.other}</span>
+              {a.kind !== "reply_sent" && typeof a.amount === "number" && (
+                <span className="ml-2 tabular-nums">
+                  {(() => {
+                    const cur = typeof a.data.currency === "string" ? a.data.currency.toUpperCase() : "JPY";
+                    return fmtMoney(cur === "JPY" ? a.amount : a.amount / 100, locale, cur);
+                  })()}
+                </span>
+              )}
+              {a.kind !== "reply_sent" && a.note && <span className="block break-words text-muted">{a.note}</span>}
               {!a.occurredAt && a.kind === "reply_sent" && <span className="block text-[11px] text-muted">{t.reply.occurredUnknown}</span>}
               {typeof a.data.subject === "string" && <span className="block break-words">{a.data.subject}</span>}
               {typeof a.data.body === "string" && (

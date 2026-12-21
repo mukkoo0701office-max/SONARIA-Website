@@ -8,6 +8,14 @@ import { useEffect, useRef } from "react";
 import { useAdmin } from "./AdminContext";
 import { toneClass, type Tone } from "./theme";
 
+/** 日付（YYYY-MM-DD）か日時の文字列を、この端末の日付 YYYY-MM-DD にする（UTC の日時でも日本時間の日になるように） */
+function localDayOf(v: string) {
+  if (!v.includes("T")) return v.slice(0, 10);
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return v.slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export const adminRoutes = {
   login: "/admin/",
   dashboard: "/admin/dashboard/",
@@ -15,10 +23,14 @@ export const adminRoutes = {
   inquiries: "/admin/inquiries/",
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",
+  /** カレンダーのその日（YYYY-MM-DD。日時の文字列でも先頭の日付を使う）を開く */
+  calendarDay: (date: string, view: "day" | "week" | "month" = "day") => `/admin/calendar/?date=${localDayOf(date)}&view=${view}`,
   students: "/admin/students/",
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",
+  /** 講師の申請をその人の画面で開く */
+  teacher: (id: string) => `/admin/teachers/?id=${encodeURIComponent(id)}`,
   prices: "/admin/prices/",
   analytics: "/admin/analytics/",
   videos: "/admin/videos/",

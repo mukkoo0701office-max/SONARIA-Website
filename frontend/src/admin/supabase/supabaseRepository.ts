@@ -703,6 +703,10 @@ export function createSupabaseRepository(): AdminRepository {
         const kind: CalendarEvent["kind"] = i.kind === "lesson" ? "lesson" : i.kind === "performance" ? "performance" : i.kind === "recording" ? "recording" : "other";
         if (i.scheduledAt) out.push({ id: `sch-${i.id}`, kind, title: `${i.requester.name}｜${i.subject}`, start: i.scheduledAt, allDay: !i.scheduledAt.includes("T"), inquiryId: i.id, isTest: i.isTest, done: closed(i) });
         if (i.dueDate) out.push({ id: `due-${i.id}`, kind: "delivery_due", title: `${i.requester.name}｜${i.subject}`, start: i.dueDate, allDay: true, inquiryId: i.id, isTest: i.isTest, done: closed(i) || i.caseStatus === "delivered" });
+        // 支払期限も予定に出す（ホームの「期限切れ」はこの予定で数えるのに、作っていなかった。2026-12-21）
+        const pay = i.payment;
+        if (pay?.dueDate && pay.status !== "none" && pay.status !== "unbilled")
+          out.push({ id: `pay-${i.id}`, kind: "payment_due", title: `${i.requester.name}｜${i.subject}`, start: pay.dueDate, allDay: true, inquiryId: i.id, isTest: i.isTest, done: closed(i) || pay.status === "paid" || pay.status === "refunded" || i.caseStatus === "paid" || i.caseStatus === "in_progress" || i.caseStatus === "delivered" });
       }
       return out;
     },

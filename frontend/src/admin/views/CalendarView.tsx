@@ -27,16 +27,34 @@ function overlaps(e: CalendarEvent, all: CalendarEvent[]) {
   return all.some((o) => o.id !== e.id && !o.allDay && o.kind !== "lesson_wish" && new Date(o.start).getTime() < en && new Date(o.end ?? o.start).getTime() > s);
 }
 
+// 開く日と表示の形は URL のクエリで渡せる（?date=YYYY-MM-DD&view=day）。ほかの画面の日付からその日へ飛ぶため（2026-12-21）
+function readQuery(): { view: View; date: Date | null } {
+  const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const v = p.get("view");
+  const raw = p.get("date") ?? "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  const date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  return { view: v === "week" || v === "day" || v === "month" ? v : date ? "day" : "month", date: date && !Number.isNaN(date.getTime()) ? date : null };
+}
+
 export default function CalendarView() {
   const { t, locale } = useAdmin();
   const data = useAdminData((r) => r.listCalendarEvents());
-  const [view, setView] = useState<View>("month");
-  const [cursor, setCursor] = useState(() => new Date());
+  const [initial] = useState(readQuery);
+  const [view, setView] = useState<View>(initial.view);
+  const [cursor, setCursor] = useState(() => initial.date ?? new Date());
   const [sheet, setSheet] = useState<{ requestId: string; day?: string } | null>(null);
   // スマホの月表示: 選んだ日（その日の予定をマス目の下に出す）
-  const [selDay, setSelDay] = useState(() => dayKey(new Date()));
+  const [selDay, setSelDay] = useState(() => dayKey(initial.date ?? new Date()));
   // 確定したレッスンを押すと、日時の変更・キャンセルのシート
   const [manage, setManage] = useState<string | null>(null);
+  // 表示中の日と形を URL に書き戻す（案件を開いて戻っても同じ所に戻る）
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    p.set("date", view === "month" ? selDay : dayKey(cursor));
+    p.set("view", view);
+    window.history.replaceState(null, "", `${window.location.pathname}?${p.toString()}`);
+  }, [view, cursor, selDay]);
   const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
@@ -286,6 +304,8 @@ export default function CalendarView() {
             onChange={(v) => {
               // 月のマス目で選んだ日を、週・日の表示の起点にする
               if (view === "month" && v !== "month") setCursor(new Date(`${selDay}T00:00:00`));
+              // 週・日の表示から月に戻すときは、見ていた日を選ぶ（前に選んだ別の月の日が残らないように）
+              if (view !== "month" && v === "month") setSelDay(dayKey(cursor));
               setView(v);
             }} options={(["month", "week", "day"] as const).map((v) => ({ value: v, label: t.calendar.views[v] }))} />
         </div>

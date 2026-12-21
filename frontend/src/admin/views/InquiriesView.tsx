@@ -5,6 +5,7 @@ import SwipeRow, { type SwipeAction } from "../SwipeRow";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import DeleteDialog from "../DeleteDialog";
+import { matchesTodo, todoKeys, type TodoKey } from "../aggregate";
 import { fmtDate } from "../i18n";
 import { caseStatuses } from "../repository";
 import type { Tone } from "../theme";
@@ -55,6 +56,8 @@ function readQuery() {
     sort: (["turn", "receivedAt", "updatedAt", "dueDate", "scheduledAt"].includes(p.get("sort") ?? "") ? p.get("sort") : "turn") as Sort,
     box: ((boxes as string[]).includes(p.get("box") ?? "") ? p.get("box") : "active") as InquiryBox,
     tests: p.get("tests") === "1",
+    // ホームの「やること」の数字から来たときの絞り込み
+    todo: ((todoKeys as readonly string[]).includes(p.get("todo") ?? "") ? p.get("todo") : null) as TodoKey | null,
   };
 }
 
@@ -89,6 +92,7 @@ export default function InquiriesView() {
     if (f.sort !== "turn") p.set("sort", f.sort);
     if (f.box !== "active") p.set("box", f.box);
     if (f.tests) p.set("tests", "1");
+    if (f.todo) p.set("todo", f.todo);
     const qs = p.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f]);
@@ -161,12 +165,12 @@ export default function InquiriesView() {
   const rows = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     // 状態・未読・未返信はフォームの案件だけが持つ。指定したらフォームの案件だけにする
-    const inquiryOnly = f.status !== "all" || f.unread || f.unreplied;
+    const inquiryOnly = f.status !== "all" || f.unread || f.unreplied || !!f.todo;
     const list = allRows.filter(
       (r) =>
         (!q || `${r.name} ${r.subject} ${r.receiptNo ?? ""}`.toLowerCase().includes(q)) &&
         (f.kind === "all" || r.kind === f.kind) &&
-        (!inquiryOnly || (!!r.inquiry && (f.status === "all" || r.inquiry.caseStatus === f.status) && (!f.unread || r.inquiry.readState === "unread") && (!f.unreplied || r.inquiry.replyState === "unreplied"))) &&
+        (!inquiryOnly || (!!r.inquiry && (f.status === "all" || r.inquiry.caseStatus === f.status) && (!f.unread || r.inquiry.readState === "unread") && (!f.unreplied || r.inquiry.replyState === "unreplied") && (!f.todo || matchesTodo(r.inquiry, f.todo)))) &&
         (f.tests || !r.isTest),
     );
     if (f.sort === "turn") return list.sort((a, b) => turnOrder[a.turn] - turnOrder[b.turn] || b.receivedAt.localeCompare(a.receivedAt));
@@ -368,6 +372,14 @@ export default function InquiriesView() {
             </button>
           ))}
         </div>
+        {f.todo && (
+          <p className="flex flex-wrap items-center gap-2 rounded-card border border-navy bg-subtle px-4 py-2 text-[14px] text-navy">
+            <span className="font-semibold">{t.inquiries.todoFilter(t.todo[f.todo])}</span>
+            <button type="button" onClick={() => set({ todo: null })} className="min-h-[36px] rounded-button border border-navy bg-card px-3 text-[13px]">
+              {t.inquiries.clearTodo}
+            </button>
+          </p>
+        )}
         {/* 細かい条件は閉じておく */}
         <details className="rounded-card border border-line bg-card px-4 py-2" open={f.status !== "all" || f.unread || f.unreplied || f.sort !== "turn" || f.tests}>
           <summary className="min-h-[36px] cursor-pointer py-1.5 text-[14px] font-semibold text-navy">{t.inquiries.moreFilters}</summary>
