@@ -496,14 +496,19 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     `${subject} / ${body.slice(0, 20)}`,
   );
   await shot(page, `${vp}-welcome-student`, false);
-  // 署名・自宅の場所・文例は生徒の一覧には出さず、設定の画面に置く（2026-12-21）。一覧の下のリンクから移る
+  // 署名・自宅の場所・文例は生徒の一覧には出さず、「メールの設定」に置く（2026-12-21）
   await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
   await page.locator("h1").first().waitFor({ timeout: 5000 }).catch(() => {});
   check(`${vp}: students list has no settings cards`, (await page.locator("#lesson-home-text, #welcome-body, #mail-signature").count()) === 0);
-  await page.locator("a", { hasText: "メールの署名・自宅の場所・登録のお礼・領収書の設定" }).click();
-  await page.waitForURL(/\/admin\/students\/settings\/$/, { timeout: 5000 }).catch(() => {});
+  // 「メールの設定」はメニューから開く（生徒管理にはその生徒の情報だけ。2026-12-21）
+  if (vp === "desktop") check(`${vp}: menu has email settings`, (await page.locator('a[href$="/admin/mail/"]').count()) >= 1);
+  await page.goto(`${base}/admin/mail/`, { waitUntil: "networkidle" });
   await page.locator("#welcome-body").waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: student settings has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1 && (await page.locator("#mail-signature").count()) === 1);
+  check(`${vp}: email settings has the home lesson place and signature`, (await page.locator("#lesson-home-text").count()) === 1 && (await page.locator("#mail-signature").count()) === 1);
+  // 生徒へのメールの文例（確定・変更・取り消し・再調整）も直せる。標準の確定の文例が入っている
+  await page.locator("summary", { hasText: "レッスン日時確定のお知らせ" }).click().catch(() => {});
+  check(`${vp}: email settings has lesson mail templates`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。") && (await page.locator("summary").filter({ hasText: /お知らせ|お願い/ }).count()) === 4);
+  await shot(page, `${vp}-mail-settings`);
   check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
   // 保存した文例は「標準の文面に戻す」で戻せる
   await page.fill("#welcome-body", "（デモの古い文例）");
@@ -514,6 +519,13 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
   await shot(page, `${vp}-welcome-settings`, false);
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  // 次のレッスン日を押すと、その日のカレンダー（日の表示）へ（2026-12-21）
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  await page.locator('a[href*="/admin/calendar/?day="]').first().click();
+  await page.waitForURL(/\/admin\/calendar\/\?day=/, { timeout: 5000 }).catch(() => {});
+  await page.locator("main").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: next lesson opens the calendar on that day`, /\/admin\/calendar\/\?day=\d{4}-\d{2}-\d{2}/.test(page.url()) && (await page.locator('[aria-pressed="true"]', { hasText: /^日$/ }).count()) >= 1, page.url());
+  await shot(page, `${vp}-calendar-from-student`);
   // 承認待ちの生徒（デモの太郎）の予約申請は、案件の一覧から生徒のページへ飛ぶ（2026-12-21）
   await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
   const taroReq = page.locator('a[href*="/admin/students/detail/?id=st-b"]', { hasText: "デモ 太郎" });

@@ -1139,6 +1139,29 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.calendar_events e join public.lesson_requests r on r.id = e.request_id where r.student_id = '${sid}'`), "0");
   });
 
+  await check("レッスン: メールの設定で保存した文例で確定のメールを作る。空で保存すると標準に戻る。管理人だけ（2026-12-21）", async () => {
+    const someoneT = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someoneT("rpc/admin_set_lesson_mail_template", { method: "POST", body: JSON.stringify({ p_kind: "confirm", p_subject: "x", p_body: "x" }) })).status, 200);
+    assert.ok(![200, 204].includes((await rpc("admin_set_lesson_mail_template", { p_kind: "trial", p_subject: "x", p_body: "x" })).status));
+    assert.equal((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "【STRAURA】{お名前}さま 確定", p_body: "{お名前}さま\n{日時}\n【料金】{料金}\n持ち物: 楽譜\n\n{署名}" })).status, 200);
+    assert.deepEqual(Object.keys(await (await rpc("admin_get_lesson_mail_templates", {})).json()), ["confirm"]);
+    // 回答待ちの申請を 1 つ作って確定の前の確認を見る
+    const body = { action: "register", locale: "ja", name: "加藤 七子", kana: "かとう ななこ", email: "nanako@example.com", phone: "080-7777-1414", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(50), from: "10:00", to: "22:00" }] };
+    assert.equal((await lessonPost(body, { ip: "198.51.100.251" })).status, 200);
+    const sid = psql("select id from public.students where email = 'nanako@example.com'");
+    const args = { p_student: sid, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    const q = psql(`select id from public.lesson_requests where student_id = '${sid}'`);
+    const pv = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(50), start: "15:00", place: { kind: "other", text: "加藤さんのお宅" } })).json();
+    assert.equal(pv.subject, "【STRAURA】加藤 七子さま 確定");
+    assert.match(pv.body, /^加藤 七子さま\n\d{4}年\d+月\d+日（.） 15:00〜16:00\n【料金】1,000円（初回）\n持ち物: 楽譜\n\nSTRAURA/);
+    // 空で保存すると標準の文例に戻る
+    assert.equal((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "", p_body: "" })).status, 200);
+    assert.deepEqual(await (await rpc("admin_get_lesson_mail_templates", {})).json(), {});
+    const pv2 = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(50), start: "15:00", place: { kind: "other", text: "加藤さんのお宅" } })).json();
+    assert.match(pv2.body, /ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。/);
+  });
+
   await check("テスト送信: 合言葉つきの申込はテストの印・件名に【テスト】・管理画面のリンクを返す。違う合言葉は一般扱い", async () => {
     const r = await testPost("submit", { ...lesson, customer: { ...lesson.customer, email: "t1@example.com" } });
     const j = await r.json();

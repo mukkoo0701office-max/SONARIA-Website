@@ -150,6 +150,12 @@ export function createSupabaseLessonRepo(): LessonRepo {
       const v = await rest<{ subject?: string; body?: string }>("rpc/admin_set_lesson_welcome", { method: "POST", body: { p_subject: t.subject, p_body: t.body } });
       return { subject: v?.subject ?? "", body: v?.body ?? "" };
     },
+    async getMailTemplates() {
+      return (await rest<Record<string, { subject: string; body: string }> | null>("rpc/admin_get_lesson_mail_templates", { method: "POST", body: {} })) ?? {};
+    },
+    async setMailTemplate(kind, v) {
+      return (await rest<Record<string, { subject: string; body: string }> | null>("rpc/admin_set_lesson_mail_template", { method: "POST", body: { p_kind: kind, p_subject: v.subject, p_body: v.body } })) ?? {};
+    },
     async setStudentPlace(id, place) {
       await rest("rpc/admin_lesson_set_student_place", { method: "POST", body: { p_id: id, p_kind: place.kind, p_text: place.kind === "other" ? place.text : null } });
     },

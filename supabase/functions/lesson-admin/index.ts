@@ -8,7 +8,7 @@ import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, UUID } from "../_shared/validate.ts";
-import { buildLessonMail, confirmLabels, LESSON_FIRST_PRICE, LESSON_RULES, lessonPriceLabel, toMinutes, type MailKind } from "../_shared/lesson.ts";
+import { buildLessonMail, confirmLabels, LESSON_FIRST_PRICE, LESSON_RULES, lessonPriceLabel, toMinutes, type LessonMailTemplate, type LessonTemplateKind, type MailKind } from "../_shared/lesson.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -60,6 +60,16 @@ async function signature(): Promise<string> {
   return (r[0] as { value: string } | undefined)?.value ?? "STRAURA";
 }
 
+// 「メールの設定」で保存した文例（2026-12-21）。無い種類は標準の文例
+async function mailTemplates(): Promise<Partial<Record<LessonTemplateKind, LessonMailTemplate>>> {
+  const r = await sql!`select value from private.settings where key = 'lesson_mail_templates'`;
+  try {
+    return JSON.parse((r[0] as { value: string } | undefined)?.value ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
 // レッスン場所（2026-12-19）: 自宅は管理画面の設定の文章（リポジトリに置かない）、その他は管理人が打った場所
 type Place = { kind: "home" } | { kind: "other"; text: string };
 async function placeLabel(p: Place | null): Promise<string> {
@@ -94,7 +104,7 @@ async function compose(info: ReqInfo, kind: MailKind, extra: Extra) {
   // 自宅で確定するときは、住所が【レッスン場所】に入るので署名の下には重ねて付けない
   const footer = kind === "confirm" && extra.place?.kind === "home" ? "" : await placeLabel({ kind: "home" });
   const priceLabel = kind === "confirm" && extra.price ? lessonPriceLabel(info.locale, extra.price.first, extra.price.amount) : "";
-  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), priceLabel, footer, signature: await signature() });
+  return buildLessonMail({ kind, locale: info.locale, name: info.name, ...labels, oldLabel: old ? `${old.dateLabel} ${old.timeLabel}` : undefined, charged: extra.charged, formUrl: `${siteUrl}/${info.locale}/lessons/book/`, message: extra.message, placeLabel: await placeLabel(extra.place ?? null), priceLabel, footer, signature: await signature(), templates: await mailTemplates() });
 }
 
 /** 記録してから送る。同じ操作 ID なら、送信済みのものは送り直さない */

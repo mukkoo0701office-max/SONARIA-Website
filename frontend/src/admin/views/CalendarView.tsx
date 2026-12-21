@@ -37,7 +37,18 @@ export default function CalendarView() {
   const [selDay, setSelDay] = useState(() => dayKey(new Date()));
   // 確定したレッスンを押すと、日時の変更・キャンセルのシート
   const [manage, setManage] = useState<string | null>(null);
-  const events = data.data ?? [];
+  // 「?day=YYYY-MM-DD」で開いたら、その日の日表示にする（生徒の画面の次のレッスンなどから。2026-12-21）
+  useEffect(() => {
+    const d = new URLSearchParams(window.location.search).get("day");
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    const [y, m, dd] = d.split("-").map(Number);
+    const at = new Date(y, m - 1, dd);
+    if (Number.isNaN(at.getTime())) return;
+    setCursor(at);
+    setSelDay(d);
+    setView("day");
+  }, []);
+    const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
 

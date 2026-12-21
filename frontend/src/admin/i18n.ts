@@ -33,6 +33,7 @@ const ja = {
     videos: "演奏動画",
     advisory: "顧問・広告枠",
     notifications: "通知・メール",
+    mail: "メールの設定",
   },
   logout: "ログアウト",
   langSwitch: "English",
@@ -1242,7 +1243,7 @@ export type AdminCopy = typeof ja;
 const en: AdminCopy = {
   brand: "STRAURA Admin",
   demoBanner: "Showing DEMO data. These are not real people, cases or revenue. External services (authentication, database, email, payments, analytics) are not connected.",
-  nav: { dashboard: "Home", tour: "Tour", inquiries: "Cases", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", videos: "Videos", advisory: "Advisory & ads", notifications: "Notifications" },
+  nav: { dashboard: "Home", tour: "Tour", inquiries: "Cases", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", videos: "Videos", advisory: "Advisory & ads", notifications: "Notifications", mail: "Email settings" },
   logout: "Log out",
   langSwitch: "日本語",
   menu: "Menu",

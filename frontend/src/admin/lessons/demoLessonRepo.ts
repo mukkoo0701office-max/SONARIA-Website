@@ -1,6 +1,7 @@
 // レッスン予約・生徒管理のデモ（管理画面のデモモードだけ。架空のデータ。本番のビルドには管理画面ごと含まれない）
 import { startOptions } from "@/lib/lessons/rules";
 import type { ActionOpts, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
+import type { LessonMailTemplate, LessonTemplateKind } from "./mailTemplates";
 import type { WelcomeMail } from "./welcomeMail";
 
 const wait = <T,>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), 120));
@@ -42,6 +43,7 @@ export function createDemoLessonRepo(): LessonRepo {
   let signature: string | null = "STRAURA";
   // デモでは文例を入れておかない（住所・連絡先の入った文面を作らない）
   let welcome: WelcomeMail | null = null;
+  let mailTemplates: Partial<Record<LessonTemplateKind, LessonMailTemplate>> = {};
   // 自宅のレッスン場所と、その他で打った場所（デモの架空の場所）
   let home: string | null = "デモ教室\n東京都デモ区1-2-3";
   const places: { id: string; label: string; hidden: boolean; usedAt: number }[] = [{ id: "pl-1", label: "デモ会館 第1練習室", hidden: false, usedAt: 1 }];
@@ -259,6 +261,15 @@ export function createDemoLessonRepo(): LessonRepo {
     async setWelcome(v) {
       welcome = { subject: v.subject.trim(), body: v.body.trim() };
       return wait(welcome);
+    },
+    getMailTemplates: async () => wait({ ...mailTemplates }),
+    async setMailTemplate(kind, v) {
+      if (!v.subject.trim() && !v.body.trim()) {
+        const rest = { ...mailTemplates };
+        delete rest[kind];
+        mailTemplates = rest;
+      } else mailTemplates = { ...mailTemplates, [kind]: { subject: v.subject.trim(), body: v.body.trim() } };
+      return wait({ ...mailTemplates });
     },
   };
 }

@@ -1,4 +1,5 @@
 // レッスン予約・生徒管理（管理画面）の型。データベースの表（supabase/migrations/20261129000012_lessons.sql）に対応
+import type { LessonMailTemplate, LessonTemplateKind } from "./mailTemplates";
 import type { WelcomeMail } from "./welcomeMail";
 export type PlanType = "single" | "monthly" | "ticket" | "custom";
 export type StudentStatus = "pending" | "active" | "archived" | "rejected";
@@ -163,6 +164,10 @@ export interface LessonRepo {
   /** 生徒登録への返事の文例「登録のお礼と予約のご案内」（未登録なら null） */
   getWelcome(): Promise<WelcomeMail | null>;
   setWelcome(v: WelcomeMail): Promise<WelcomeMail>;
+  /** 生徒へのメールの文例（確定・変更・取り消し・再調整）。保存した種類だけ。無い種類は標準（2026-12-21） */
+  getMailTemplates(): Promise<Partial<Record<LessonTemplateKind, LessonMailTemplate>>>;
+  /** 1 種類を保存する。件名と本文が空なら標準に戻す */
+  setMailTemplate(kind: LessonTemplateKind, v: LessonMailTemplate): Promise<Partial<Record<LessonTemplateKind, LessonMailTemplate>>>;
   /** 生徒ごとのレッスン場所（自宅／出張。出張先は覚える） */
   setStudentPlace(id: string, place: LessonPlaceChoice): Promise<void>;
   /** 新規／既存を直す */
