@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // ホームページのデザインを選ぶ所（個人向けのページの #designs。2026-12-22 運営者の指示で、縦に並べたカードをやめた）。
-// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋ 画像が主役の小窓の列。見た目はトップの HeroCarousel にそろえる。
-// - 動きはブラウザの横スクロール（scroll-snap）に任せる。3 枚だけなので、トップのような複製の組で終わりなく回す作りは要らない
+// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ ＋ 画像が主役の小窓の列。見た目はトップの HeroCarousel にそろえる。
+// - 動きはブラウザの横スクロール（scroll-snap）に任せる。同じ並びを 3 組置き、止まったときに端の組にいたら、
+//   見た目が同じ真ん中の組へ戻す（どこまでめくっても終わりが無く、左右にいつも次の画像がのぞく）
 // - 小窓・矢印・端からのぞくカードを押すと、そのデザインが真ん中に来る。真ん中のカードを押すと見本のホームページが開く
 // - スクリプトが動かなくても、横にスクロールでき、どのカードからも見本を開ける
 export type DesignSlide = {
@@ -24,35 +25,67 @@ export type DesignSlide = {
 
 type Labels = { carousel: string; prev: string; next: string; demo: string; suits: string };
 
-export default function DesignCarousel({ slides, labels }: { slides: readonly DesignSlide[]; labels: Labels }) {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [current, setCurrent] = useState(0);
-  const total = slides.length;
+// カード k を真ん中に置くときの、横スクロールの位置
+function leftOf(track: HTMLElement, k: number) {
+  const el = track.children[k] as HTMLElement;
+  return el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2;
+}
 
-  // 真ん中にいちばん近いカードを「いま」にする
+// いま真ん中にいちばん近いカード
+function nearest(track: HTMLElement) {
+  let best = 0;
+  for (let k = 1; k < track.children.length; k++) {
+    if (Math.abs(leftOf(track, k) - track.scrollLeft) < Math.abs(leftOf(track, best) - track.scrollLeft)) best = k;
+  }
+  return best;
+}
+
+export default function DesignCarousel({ slides, labels }: { slides: readonly DesignSlide[]; labels: Labels }) {
+  const total = slides.length;
+  // 本物の組は真ん中（total〜2*total-1）。前後の組は見た目だけの複製（読み上げず、Tab でも止まらない）
+  const loop = [...slides, ...slides, ...slides];
+  const trackRef = useRef<HTMLUListElement>(null);
+  const idle = useRef<number | undefined>(undefined);
+  const [pos, setPos] = useState(total);
+  const current = pos % total;
+
+  // 端の組にいたら、見えないうちに真ん中の組の同じカードへ移す。戻り値は移したあとの番号
+  function recenter(track: HTMLElement) {
+    const k = nearest(track);
+    const home = total + (k % total);
+    if (k !== home) track.scrollLeft += leftOf(track, home) - leftOf(track, k);
+    return home;
+  }
+
+  // 最初は真ん中の組の 1 枚目から
+  useEffect(() => {
+    const track = trackRef.current;
+    if (track) track.scrollLeft = leftOf(track, total);
+    return () => window.clearTimeout(idle.current);
+  }, [total]);
+
   function handleScroll() {
     const track = trackRef.current;
     if (!track) return;
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let nearest = 0;
-    let distance = Infinity;
-    Array.from(track.children).forEach((item, i) => {
-      const el = item as HTMLElement;
-      const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center);
-      if (d < distance) {
-        distance = d;
-        nearest = i;
-      }
-    });
-    setCurrent(nearest);
+    setPos(nearest(track));
+    // スクロールが止まってから真ん中の組へ戻す
+    window.clearTimeout(idle.current);
+    idle.current = window.setTimeout(() => setPos(recenter(track)), 150);
   }
 
-  function goTo(index: number) {
+  // いまのカードから step 枚ぶん動かす（負は左）
+  function move(step: number) {
     const track = trackRef.current;
-    const el = track?.children[index] as HTMLElement | undefined;
-    if (!track || !el) return;
+    if (!track || step === 0) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    track.scrollTo({ left: leftOf(track, recenter(track) + step), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  // 小窓を押したとき。左右の近い方から回る
+  function select(i: number) {
+    let step = (i - current + total) % total;
+    if (step > total / 2) step -= total;
+    move(step);
   }
 
   const arrow =
@@ -62,55 +95,59 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
     // 紺の地では共通のフォーカスの印（紺の線）が見えないため、小窓にはゴールドの線を引く（紺の地で 5.11:1）
     <div role="group" aria-roledescription="carousel" aria-label={labels.carousel} className="mt-5 overflow-hidden rounded-card bg-navy py-4 md:py-6">
       <div className="relative">
-        {/* --w はカードの幅、--g は間。両端の ::before / ::after は、最初と最後のカードも真ん中に来られるようにする余白 */}
+        {/* --w はカードの幅、--g は間 */}
         <ul
           ref={trackRef}
           onScroll={handleScroll}
-          className="relative flex snap-x snap-mandatory gap-[var(--g)] overflow-x-auto overscroll-x-contain [--g:12px] [--w:min(70%,300px)] [scrollbar-width:none] before:w-[calc((100%-var(--w))/2-var(--g))] before:shrink-0 before:content-[''] after:w-[calc((100%-var(--w))/2-var(--g))] after:shrink-0 after:content-[''] md:[--g:20px] md:[--w:min(56%,600px)] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory gap-[var(--g)] overflow-x-auto overscroll-x-contain [--g:12px] [--w:min(70%,300px)] [scrollbar-width:none] md:[--g:20px] md:[--w:min(50%,540px)] [&::-webkit-scrollbar]:hidden"
         >
-          {slides.map((s, i) => (
-            <li key={s.id} className="w-[var(--w)] shrink-0 snap-center">
-              <a
-                href={s.href}
-                onClick={(event) => {
-                  // 端からのぞくカードを押したら、開く前にそのカードを真ん中へ持ってくる
-                  if (i !== current) {
-                    event.preventDefault();
-                    goTo(i);
-                  }
-                }}
-                className="group flex h-full flex-col overflow-hidden rounded-tag bg-card text-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
-              >
-                {/* スマホではスマホの画面、パソコン幅ではパソコンの画面を見せる（どちらも見本を実際に撮ったもの） */}
-                <picture>
-                  <source media="(min-width: 768px)" srcSet={s.desktop.src} width={s.desktop.width} height={s.desktop.height} />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                  <img src={s.phone.src} width={s.phone.width} height={s.phone.height} alt={s.alt} loading="lazy" decoding="async" draggable={false} className="aspect-[2/3] w-full object-cover object-top md:aspect-[16/10]" />
-                </picture>
-                <span className="flex flex-1 flex-col gap-3 border-t border-line p-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
-                  <span className="min-w-0">
-                    <span className="block font-brand text-[20px] leading-tight text-navy md:text-[22px]">{s.name}</span>
-                    <span className="mt-1 block text-[13px] font-semibold leading-snug md:text-[14px]">{s.tagline}</span>
-                    <span className="mt-1 block text-[12px] leading-relaxed text-muted md:text-[13px]">
-                      {labels.suits}: {s.suits}
+          {loop.map((s, k) => {
+            const real = k >= total && k < total * 2;
+            return (
+              <li key={k} aria-hidden={real ? undefined : true} className="w-[var(--w)] shrink-0 snap-center">
+                <a
+                  href={s.href}
+                  tabIndex={real ? undefined : -1}
+                  onClick={(event) => {
+                    // 端からのぞくカードを押したら、開く前にそのカードを真ん中へ持ってくる
+                    if (k !== pos) {
+                      event.preventDefault();
+                      move(k - pos);
+                    }
+                  }}
+                  className="group flex h-full flex-col overflow-hidden rounded-tag bg-card text-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                >
+                  {/* スマホではスマホの画面、パソコン幅ではパソコンの画面を見せる（どちらも見本を実際に撮ったもの） */}
+                  <picture>
+                    <source media="(min-width: 768px)" srcSet={s.desktop.src} width={s.desktop.width} height={s.desktop.height} />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                    <img src={s.phone.src} width={s.phone.width} height={s.phone.height} alt={real ? s.alt : ""} loading="lazy" decoding="async" draggable={false} className="aspect-[2/3] w-full object-cover object-top md:aspect-[16/10]" />
+                  </picture>
+                  <span className="flex flex-1 flex-col gap-3 border-t border-line p-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
+                    <span className="min-w-0">
+                      <span className="block font-brand text-[20px] leading-tight text-navy md:text-[22px]">{s.name}</span>
+                      <span className="mt-1 block text-[13px] font-semibold leading-snug md:text-[14px]">{s.tagline}</span>
+                      <span className="mt-1 block text-[12px] leading-relaxed text-muted md:text-[13px]">
+                        {labels.suits}: {s.suits}
+                      </span>
+                    </span>
+                    <span className="mt-auto flex min-h-11 shrink-0 items-center justify-center rounded-button border border-navy bg-navy px-5 text-[14px] font-semibold text-white md:mt-0">
+                      {labels.demo}
                     </span>
                   </span>
-                  <span className="mt-auto flex min-h-11 shrink-0 items-center justify-center rounded-button border border-navy bg-navy px-5 text-[14px] font-semibold text-white md:mt-0">
-                    {labels.demo}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        {/* 左右の矢印（パソコン幅だけ。端に半分かかる白い丸。最後の次は最初へ戻る） */}
-        <button type="button" onClick={() => goTo((current - 1 + total) % total)} aria-label={labels.prev} className={`${arrow} left-0 -translate-x-1/4`}>
+        {/* 左右の矢印（パソコン幅だけ。端に半分かかる白い丸） */}
+        <button type="button" onClick={() => move(-1)} aria-label={labels.prev} className={`${arrow} left-0 -translate-x-1/4`}>
           <svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="currentColor" className="ml-3">
             <path d="M1 9 15 1v16z" />
           </svg>
         </button>
-        <button type="button" onClick={() => goTo((current + 1) % total)} aria-label={labels.next} className={`${arrow} right-0 translate-x-1/4`}>
+        <button type="button" onClick={() => move(1)} aria-label={labels.next} className={`${arrow} right-0 translate-x-1/4`}>
           <svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 18" fill="currentColor" className="mr-3">
             <path d="M15 9 1 1v16z" />
           </svg>
@@ -118,14 +155,14 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
       </div>
 
       {/* 小窓。3 つとも一度に見える */}
-      <ul className="mx-auto mt-4 grid max-w-[560px] grid-cols-3 gap-2 px-3 md:gap-4">
+      <ul className="mx-auto mt-4 grid max-w-[480px] grid-cols-3 gap-2 px-3 md:gap-4">
         {slides.map((s, i) => {
           const active = i === current;
           return (
             <li key={s.id} className="min-w-0">
               <button
                 type="button"
-                onClick={() => goTo(i)}
+                onClick={() => select(i)}
                 aria-current={active ? "true" : undefined}
                 className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold"
               >

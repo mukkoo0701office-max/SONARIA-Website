@@ -1330,14 +1330,15 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         const name = `${vp}: ${lang} design carousel`;
         await page.goto(`${base}/${lang}/business/web/personal/#designs`, { waitUntil: "networkidle" });
         const box = page.locator('#designs [aria-roledescription="carousel"]');
-        const cards = box.locator("ul").first().locator("li");
+        const cards = box.locator("ul").first().locator("li:not([aria-hidden])");
+        const all = box.locator("ul").first().locator("li");
         const thumbs = box.locator("ul").nth(1).locator("button");
         // いま真ん中にあるカードの番号と、真ん中からのずれ（px）
-        const centered = () => cards.evaluateAll((els) => {
+        const centered = () => all.evaluateAll((els) => {
           const mid = els[0].parentElement.getBoundingClientRect();
           const off = els.map((e) => Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2 - (mid.left + mid.width / 2)));
           const i = off.reduce((best, v, k) => (Math.abs(v) < Math.abs(off[best]) ? k : best), 0);
-          return { i, off: off[i] };
+          return { i: i % 3, off: off[i], at: i };
         });
         const marked = () => thumbs.evaluateAll((els) => els.map((e, i) => (e.getAttribute("aria-current") === "true" ? i : -1)).filter((i) => i >= 0).join(","));
         check(`${name} has 3 cards and 3 thumbnails`, (await cards.count()) === 3 && (await thumbs.count()) === 3);
@@ -1354,6 +1355,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         // 端からのぞくカードを押すと、開かずに真ん中へ来る
         const before = page.url();
         const peek = await cards.nth(1).boundingBox();
+        const left = await all.nth(2).boundingBox();
+        check(`${name} neighbours peek on both sides`, !!peek && !!left && peek.x < viewport.width && left.x + left.width > 0, JSON.stringify({ left, peek }));
         await page.mouse.click(peek.x + 8, peek.y + 60);
         await page.waitForTimeout(250);
         check(`${name} peeking card moves to the center without opening`, page.url() === before && (await centered()).i === 1, page.url());
@@ -1367,10 +1370,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         } else {
           // 横に送って指を離すと、次のカードで止まる
           await box.locator("ul").first().evaluate((el) => el.scrollBy({ left: -el.clientWidth * 0.5 }));
-          await page.waitForTimeout(400);
+          await page.waitForTimeout(500);
           const at = await centered();
           check(`${name} swipe snaps to a card`, at.i === 0 && Math.abs(at.off) <= 2 && (await marked()) === "0", JSON.stringify(at));
         }
+        // 同じ向きにめくり続けても終わらず、止まると真ん中の組に戻っている
+        for (let n = 0; n < 5; n++) {
+          await box.locator("ul").first().evaluate((el) => el.scrollBy({ left: el.children[1].offsetLeft - el.children[0].offsetLeft }));
+          await page.waitForTimeout(300);
+        }
+        const looped = await centered();
+        check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
+        await thumbs.nth(0).click();
+        await page.waitForTimeout(300);
         await cards.nth(0).locator("a").click();
         await page.waitForURL(/sample-site\/shop\//);
         check(`${name} center card opens the sample`, page.url().includes("/sample-site/shop/"), page.url());

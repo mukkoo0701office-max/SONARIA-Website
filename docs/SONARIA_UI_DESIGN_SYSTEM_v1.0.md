@@ -95,4 +95,4 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - 部品: `components/business/DesignCarousel`。大きな画像を横にめくり、下の小窓（画像・デザインの名前・見本の業種）を押すとそのデザインに移る。真ん中のカードを押すと見本のホームページが開く。
 - 選ぶ単位はデザイン（Classic・Modern・Natural）。見本サイトは 1 デザインにつき 1 業種なので、デザインを選べば見本も決まる。
 - 画像は見本サイトの実物の画面だけ（`assets/photos/build_design_slides.py`）。スマホではスマホの画面、パソコン幅ではパソコンの画面を見せる。
-- 動きはブラウザの横スクロール（scroll-snap）。自動では進まない。
+- 動きはブラウザの横スクロール（scroll-snap）。同じ並びを 3 組置いて終わりなく回り、左右にいつも次の画像がのぞく。自動では進まない。
