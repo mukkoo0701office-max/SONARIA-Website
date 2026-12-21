@@ -26,6 +26,8 @@ export const adminRoutes = {
   /** カレンダーのその日（YYYY-MM-DD。日時の文字列でも先頭の日付を使う）を開く */
   calendarDay: (date: string, view: "day" | "week" | "month" = "day") => `/admin/calendar/?date=${localDayOf(date)}&view=${view}`,
   students: "/admin/students/",
+  // メールの設定（文例・署名・自宅の場所・領収書の発行者。めったに変えないので生徒管理とは別の画面。2026-12-21 運営者の指示）
+  mail: "/admin/mail/",
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",

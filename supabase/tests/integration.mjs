@@ -1139,6 +1139,174 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.calendar_events e join public.lesson_requests r on r.id = e.request_id where r.student_id = '${sid}'`), "0");
   });
 
+  await check("レッスン: メールの設定で保存した文例で確定のメールを作る。空で保存すると標準に戻る。管理人だけ（2026-12-21）", async () => {
+    const someoneT = asUser(await signIn("someone@example.com", "someone-pass-123456"));
+    assert.notEqual((await someoneT("rpc/admin_set_lesson_mail_template", { method: "POST", body: JSON.stringify({ p_kind: "confirm", p_subject: "x", p_body: "x" }) })).status, 200);
+    assert.ok(![200, 204].includes((await rpc("admin_set_lesson_mail_template", { p_kind: "trial", p_subject: "x", p_body: "x" })).status));
+    // 件名だけで本文の空な文例は保存しない
+    assert.ok(![200, 204].includes((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "x", p_body: "  " })).status));
+    assert.equal((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "【STRAURA】{お名前}さま 確定", p_body: "{お名前}さま\n{日時}\n【料金】{料金}\n持ち物: 楽譜\n\n{署名}" })).status, 200);
+    assert.deepEqual(Object.keys(await (await rpc("admin_get_lesson_mail_templates", {})).json()), ["confirm"]);
+    // 回答待ちの申請を 1 つ作って確定の前の確認を見る
+    const body = { action: "register", locale: "ja", name: "加藤 七子", kana: "かとう ななこ", email: "nanako@example.com", phone: "080-7777-1414", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(50), from: "10:00", to: "22:00" }] };
+    assert.equal((await lessonPost(body, { ip: "198.51.100.251" })).status, 200);
+    const sid = psql("select id from public.students where email = 'nanako@example.com'");
+    const args = { p_student: sid, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    const q = psql(`select id from public.lesson_requests where student_id = '${sid}'`);
+    const pv = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(50), start: "15:00", place: { kind: "other", text: "加藤さんのお宅" } })).json();
+    assert.equal(pv.subject, "【STRAURA】加藤 七子さま 確定");
+    assert.match(pv.body, /^加藤 七子さま\n\d{4}年\d+月\d+日（.） 15:00〜16:00\n【料金】1,000円（初回）\n持ち物: 楽譜\n\nSTRAURA/);
+    // 空で保存すると標準の文例に戻る
+    assert.equal((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "", p_body: "" })).status, 200);
+    assert.deepEqual(await (await rpc("admin_get_lesson_mail_templates", {})).json(), {});
+    const pv2 = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(50), start: "15:00", place: { kind: "other", text: "加藤さんのお宅" } })).json();
+    assert.match(pv2.body, /ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。/);
+  });
+
+  // ── 生徒がリンクから取り消し・日程の変更の依頼（2026-12-21）───────────────────
+  const managePost = (body, opts = {}) => lessonPost(body, { ip: "198.51.100.252", ...opts });
+  let manageStudent = null;
+  let manageToken = null;
+  let manageBooking = null;
+  await check("レッスン: 確定のメールに管理ページのリンク。合言葉で予約を読める（連絡先・料金は返さない）。間違った合言葉は同じ not_found", async () => {
+    const body = { action: "register", locale: "ja", name: "伊藤 八郎", kana: "いとう はちろう", email: "hachiro@example.com", phone: "080-8888-2323", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(52), from: "10:00", to: "22:00" }] };
+    assert.equal((await lessonPost(body, { ip: "198.51.100.253" })).status, 200);
+    manageStudent = psql("select id from public.students where email = 'hachiro@example.com'");
+    const args = { p_student: manageStudent, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
+    assert.equal((await rpc("admin_lesson_approve_student", args)).status, 200);
+    const q = psql(`select id from public.lesson_requests where student_id = '${manageStudent}'`);
+    // 確定する前の確認では合言葉がまだ無いので、仮の文
+    const pv = await (await lessonAdmin({ action: "preview", requestId: q, kind: "confirm", day: jstDay(52), start: "15:00", place: { kind: "other", text: "伊藤さんのお宅" } })).json();
+    assert.match(pv.body, /日程の変更・キャンセルはこちらから：\n（確定すると、ここに変更・キャンセルのリンクが入ります）\n/);
+    // 管理人が直した文面（仮の文を含む）で送っても、仮の文は本物のリンクになる
+    const c = await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(52), start: "15:00", place: { kind: "other", text: "伊藤さんのお宅" }, subject: pv.subject, body: pv.body });
+    assert.equal(c.status, 200, await c.clone().text());
+    manageBooking = psql(`select id from public.lesson_bookings where request_id = '${q}'`);
+    manageToken = psql(`select manage_token from public.lesson_bookings where id = '${manageBooking}'`);
+    const mail = psql(`select body from public.email_notifications where request_id = '${q}' and kind = 'confirm'`);
+    assert.ok(mail.includes(`/ja/lessons/manage/?t=${manageToken}`), mail);
+    assert.ok(!mail.includes("確定すると、ここに"), mail);
+    const j = await (await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(52), start: "15:00" })).json();
+    assert.ok(j.sent?.body?.includes(manageToken));
+    // 読む
+    const g = await managePost({ action: "manage_get", token: manageToken });
+    assert.equal(g.status, 200);
+    const gj = await g.json();
+    assert.equal(gj.lesson.state, "booked");
+    assert.equal(gj.lesson.name, "伊藤 八郎");
+    assert.equal(gj.lesson.lessonDay, false);
+    assert.equal(gj.lesson.changePending, false);
+    assert.equal(gj.lesson.minutes, 60);
+    const raw = JSON.stringify(gj);
+    for (const leak of ["hachiro@example.com", "8888", "6000", "1000", manageBooking]) assert.ok(!raw.includes(leak), leak);
+    // 間違った合言葉（知らない UUID・形の違うもの・空）は、どれも同じ not_found
+    for (const token of [crypto.randomUUID(), "not-a-token", "", manageToken.slice(0, 30)]) {
+      const r = await managePost({ action: "manage_get", token });
+      assert.equal(r.status, 404, token);
+      assert.deepEqual(await r.json(), { error: "not_found" });
+    }
+  });
+
+  await check("レッスン: リンクから変更の依頼 → 回答待ちの申請（元の予約は残る）。出し直すと前の依頼は閉じる。管理人の確定で元の予約は取り消し・初回を引き継ぎ・日時の変更のお知らせ", async () => {
+    const before = psql(`select count(*) from public.lesson_requests where replaces_booking = '${manageBooking}'`);
+    assert.equal(before, "0");
+    // 希望日の形が違えば受け付けない
+    assert.equal((await managePost({ action: "manage_change", token: manageToken, candidates: [{ day: jstDay(-1), from: "10:00", to: "22:00" }] })).status, 400);
+    const key1 = crypto.randomUUID();
+    const r1 = await managePost({ action: "manage_change", token: manageToken, candidates: [{ day: jstDay(53), from: "10:00", to: "18:00" }] }, { key: key1 });
+    assert.equal(r1.status, 200, await r1.clone().text());
+    assert.deepEqual(await r1.json(), { status: "accepted" });
+    // 同じ送信の送り直しで増えない
+    assert.equal((await managePost({ action: "manage_change", token: manageToken, candidates: [{ day: jstDay(53), from: "10:00", to: "18:00" }] }, { key: key1 })).status, 200);
+    assert.equal(psql(`select count(*) from public.lesson_requests where replaces_booking = '${manageBooking}'`), "1");
+    const first = psql(`select id from public.lesson_requests where replaces_booking = '${manageBooking}'`);
+    assert.equal(psql(`select status || '/' || student_id from public.lesson_requests where id = '${first}'`), `pending/${manageStudent}`);
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${first}' and kind = 'tentative' and desired = 'present'`), "1");
+    // 管理人への通知は「変更の依頼」。通知・記録に合言葉を出さない
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${first}' and code = 'lesson_change_new'`), "1");
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where path like '%${manageToken}%' or coalesce(ref, '') like '%${manageToken}%'`), "0");
+    assert.equal(psql(`select count(*) from public.lesson_activities where data::text like '%${manageToken}%' or coalesce(note, '') like '%${manageToken}%'`), "0");
+    assert.equal((await (await managePost({ action: "manage_get", token: manageToken })).json()).lesson.changePending, true);
+    // 元の予約はそのまま
+    assert.equal(psql(`select status from public.lesson_bookings where id = '${manageBooking}'`), "booked");
+    // 出し直し: 前の依頼は閉じ、【希望】の予定も消す
+    const r2 = await managePost({ action: "manage_change", token: manageToken, candidates: [{ day: jstDay(52), from: "13:00", to: "20:00" }, { day: jstDay(55), from: "10:00", to: "22:00" }] });
+    assert.equal(r2.status, 200);
+    assert.equal(psql(`select status from public.lesson_requests where id = '${first}'`), "closed");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${first}' and desired = 'present'`), "0");
+    const second = psql(`select id from public.lesson_requests where replaces_booking = '${manageBooking}' and status = 'pending'`);
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${second}' and kind = 'tentative' and desired = 'present'`), "2");
+    // 確定の前の確認は「日時の変更のお知らせ」（変更前＝元の予約）
+    const pv = await (await lessonAdmin({ action: "preview", requestId: second, kind: "confirm", day: jstDay(52), start: "15:30", place: { kind: "other", text: "伊藤さんのお宅" } })).json();
+    assert.equal(pv.subject, "【STRAURA】レッスン日時変更のお知らせ");
+    assert.match(pv.body, /【変更前】\d{4}年\d+月\d+日（.） 15:00〜16:00\n【変更後】\d{4}年\d+月\d+日（.） 15:30〜16:30/);
+    assert.match(pv.body, /（確定すると、ここに変更・キャンセルのリンクが入ります）/);
+    // 元の予約（同じ日の 15:00〜16:00）と重なっても、元の予約は数えない（確定のときに取り消すため）
+    const c = await lessonAdmin({ action: "confirm", requestId: second, requestKey: crypto.randomUUID(), day: jstDay(52), start: "15:30", place: { kind: "other", text: "伊藤さんのお宅" }, subject: pv.subject, body: pv.body });
+    assert.equal(c.status, 200, await c.clone().text());
+    const cj = await c.json();
+    assert.equal(cj.mail.status, "manual");
+    // 元の予約: キャンセル料なしで取り消し。元の申請も取り消し
+    assert.equal(psql(`select status || '/' || cancel_charged || '/' || booked_amount || '/' || cancel_reason from public.lesson_bookings where id = '${manageBooking}'`), "cancelled/false/0/student");
+    assert.equal(psql(`select r.status from public.lesson_requests r join public.lesson_bookings b on b.request_id = r.id where b.id = '${manageBooking}'`), "cancelled");
+    // 新しい予約: 初回（1,000 円）を引き継ぐ
+    assert.equal(psql(`select status || '/' || first_lesson || '/' || booked_amount from public.lesson_bookings where request_id = '${second}'`), "booked/true/1000");
+    // 生徒へのメールは「日時の変更のお知らせ」。新しい予約の管理ページのリンク入り
+    const newToken = psql(`select manage_token from public.lesson_bookings where request_id = '${second}'`);
+    assert.notEqual(newToken, manageToken);
+    const mail = JSON.parse(psql(`select json_build_object('k', kind, 'b', body)::text from public.email_notifications where request_id = '${second}'`));
+    assert.equal(mail.k, "move");
+    assert.ok(mail.b.includes(`/ja/lessons/manage/?t=${newToken}`) && !mail.b.includes("確定すると、ここに"), mail.b);
+    // 古いリンク: 「日程を変更しました」
+    assert.equal((await (await managePost({ action: "manage_get", token: manageToken })).json()).lesson.state, "replaced");
+    manageToken = newToken;
+    manageBooking = psql(`select id from public.lesson_bookings where request_id = '${second}'`);
+  });
+
+  await check("レッスン: リンクから取り消し（前日まで＝料金なし）→ 生徒へ取り消しのお知らせ・管理人へ通知。2 回目は取り消し済み。取り消したあとは変更できない", async () => {
+    const r = await managePost({ action: "manage_cancel", token: manageToken });
+    assert.equal(r.status, 200, await r.clone().text());
+    assert.deepEqual(await r.json(), { status: "cancelled", charged: false });
+    assert.equal(psql(`select status || '/' || cancel_charged || '/' || booked_amount || '/' || cancel_reason from public.lesson_bookings where id = '${manageBooking}'`), "cancelled/false/0/student");
+    const req = psql(`select request_id from public.lesson_bookings where id = '${manageBooking}'`);
+    assert.equal(psql(`select status from public.lesson_requests where id = '${req}'`), "cancelled");
+    assert.equal(psql(`select count(*) from public.calendar_events where request_id = '${req}' and desired = 'present'`), "0");
+    // 生徒への取り消しのお知らせ（送信元が未設定の CI では、管理人がメールアプリで送る分）
+    assert.equal(psql(`select kind || '/' || status || '/' || to_email from public.email_notifications where request_id = '${req}' and kind = 'cancel'`), "cancel/manual/hachiro@example.com");
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${req}' and code = 'lesson_cancelled_by_student'`), "1");
+    assert.equal(psql(`select recorded_by is null from public.lesson_activities where request_id = '${req}' and kind = 'cancelled' order by created_at desc limit 1`), "t");
+    // 2 回目: 取り消し済み（メールも通知も増えない）
+    const again = await managePost({ action: "manage_cancel", token: manageToken });
+    assert.equal(again.status, 200);
+    assert.equal((await again.json()).status, "already_cancelled");
+    assert.equal(psql(`select count(*) from public.email_notifications where request_id = '${req}' and kind = 'cancel'`), "1");
+    assert.equal(psql(`select count(*) from private.admin_notify_outbox where entity_id = '${req}' and code = 'lesson_cancelled_by_student'`), "1");
+    assert.equal((await (await managePost({ action: "manage_get", token: manageToken })).json()).lesson.state, "cancelled");
+    assert.equal((await managePost({ action: "manage_change", token: manageToken, candidates: [{ day: jstDay(56), from: "10:00", to: "22:00" }] })).status, 409);
+  });
+
+  await check("レッスン: レッスンの日（日本時間）の取り消しはキャンセル料あり（金額は残す）。当日は変更の依頼を受け付けない", async () => {
+    // 次のレッスンを確定し、日時を今日の 23:59（日本時間）にする。これまでのレッスンはどれも料金なしの取り消しなので、まだ初回（1,000 円）
+    await lessonPost({ action: "request", name: "伊藤八郎", digits: "8888", candidates: [{ day: jstDay(57), from: "10:00", to: "22:00" }] }, { ip: "198.51.100.254" });
+    const q = psql(`select id from public.lesson_requests where student_id = '${manageStudent}' and replaces_booking is null and status = 'pending' order by created_at desc limit 1`);
+    const c = await lessonAdmin({ action: "confirm", requestId: q, requestKey: crypto.randomUUID(), day: jstDay(57), start: "15:00", place: { kind: "other", text: "伊藤さんのお宅" } });
+    assert.equal(c.status, 200, await c.clone().text());
+    psql(`update public.lesson_bookings set starts_at = (((now() at time zone 'Asia/Tokyo')::date + time '23:59') at time zone 'Asia/Tokyo'), ends_at = (((now() at time zone 'Asia/Tokyo')::date + time '23:59') at time zone 'Asia/Tokyo') + interval '60 minutes' where request_id = '${q}'`);
+    const token = psql(`select manage_token from public.lesson_bookings where request_id = '${q}'`);
+    const g = (await (await managePost({ action: "manage_get", token })).json()).lesson;
+    assert.equal(g.state, "booked");
+    assert.equal(g.lessonDay, true);
+    const ch = await managePost({ action: "manage_change", token, candidates: [{ day: jstDay(58), from: "10:00", to: "22:00" }] });
+    assert.equal(ch.status, 409);
+    assert.deepEqual(await ch.json(), { error: "too_late" });
+    const r = await managePost({ action: "manage_cancel", token });
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { status: "cancelled", charged: true });
+    assert.equal(psql(`select status || '/' || cancel_charged || '/' || booked_amount from public.lesson_bookings where request_id = '${q}'`), "cancelled/true/1000");
+    assert.match(psql(`select body from public.email_notifications where request_id = '${q}' and kind = 'cancel'`), /日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。/);
+  });
+
   await check("レッスン: 新規／既存が未選択のまま確定したレッスンは、あとで「新規」を選ぶと初回 1,000 円に、「既存」に戻すと契約の値段に戻る（2026-12-21）", async () => {
     const body = { action: "register", locale: "ja", name: "小林 六郎", kana: "こばやし ろくろう", email: "rokuro@example.com", phone: "080-6666-1313", instrument: "violin", consent: true, candidates: [{ day: jstDay(45), from: "10:00", to: "22:00" }, { day: jstDay(46), from: "10:00", to: "22:00" }] };
     assert.equal((await lessonPost(body, { ip: "198.51.100.250" })).status, 200);

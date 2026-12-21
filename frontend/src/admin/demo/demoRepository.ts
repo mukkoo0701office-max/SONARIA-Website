@@ -592,7 +592,9 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       for (const r of reqs) {
         if (r.status !== "pending" && r.status !== "unmatched") continue;
         const code = r.status === "unmatched" ? "lesson_request_unmatched" : "lesson_request_new";
-        out.push({ code, urgent: false, ...rule(code, ja), name: r.studentName ?? r.enteredName, ref: r.requestNo, path: `/admin/lessons/detail/?id=${r.id}`, since: r.createdAt, isTest: false });
+        // 承認待ちの生徒の申請は、まずその生徒のページへ（本番の listNextActions と同じ）
+        const pendingStudent = r.studentId && studs.some((st) => st.id === r.studentId && st.status === "pending");
+        out.push({ code, urgent: false, ...rule(code, ja), name: r.studentName ?? r.enteredName, ref: r.requestNo, path: pendingStudent ? `/admin/students/detail/?id=${r.studentId}` : `/admin/lessons/detail/?id=${r.id}`, since: r.createdAt, isTest: false });
       }
       // ホームページ制作: 質問フォームの回答が届いた（日程が決まる前）
       for (const i of db.inquiries) {

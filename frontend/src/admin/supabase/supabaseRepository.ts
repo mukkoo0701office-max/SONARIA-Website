@@ -667,7 +667,18 @@ export function createSupabaseRepository(): AdminRepository {
     async listNextActions(locale) {
       type R = { code: string; urgent: boolean; title_ja: string; steps_ja: string[]; title_en: string; action_en: string; name: string | null; ref: string | null; path: string; since: string; is_test: boolean };
       const rows = (await rest<R[]>("rpc/admin_next_actions", { method: "POST", body: {} })) ?? [];
-      return rows.map((r) => ({ code: r.code, urgent: r.urgent, title: locale === "en" ? r.title_en : r.title_ja, steps: locale === "en" ? [r.action_en] : r.steps_ja, name: r.name, ref: r.ref, path: r.path, since: r.since, isTest: r.is_test }));
+      // 承認待ちの生徒（生徒登録と一緒に希望日を送った人）の予約申請は、まずその生徒のページへ（2026-12-21 運営者の指示。案件の一覧と同じ）
+      const reqIds = rows.filter((r) => r.code === "lesson_request_new").map((r) => /[?&]id=([0-9a-f-]{36})/.exec(r.path)?.[1]).filter((x): x is string => !!x);
+      const toStudent = new Map<string, string>();
+      if (reqIds.length) {
+        const found = await rest<{ id: string; student_id: string | null; students: { status: string } | null }[]>(`lesson_requests?select=id,student_id,students(status)&id=in.(${reqIds.join(",")})`).catch(() => []);
+        for (const q of found) if (q.student_id && q.students?.status === "pending") toStudent.set(q.id, `/admin/students/detail/?id=${q.student_id}`);
+      }
+      const pathOf = (r: R) => {
+        const id = r.code === "lesson_request_new" ? /[?&]id=([0-9a-f-]{36})/.exec(r.path)?.[1] : undefined;
+        return (id && toStudent.get(id)) || r.path;
+      };
+      return rows.map((r) => ({ code: r.code, urgent: r.urgent, title: locale === "en" ? r.title_en : r.title_ja, steps: locale === "en" ? [r.action_en] : r.steps_ja, name: r.name, ref: r.ref, path: pathOf(r), since: r.since, isTest: r.is_test }));
     },
     async dispatchNotifications() {
       await callFunction("lesson-admin", { action: "dispatch_notifications" }).catch(() => undefined);
