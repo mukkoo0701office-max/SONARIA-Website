@@ -12,7 +12,8 @@ import { withBasePath } from "@/lib/paths";
 // トップページのメインビジュアル。
 // 2026-12-19 運営者の指示で、3.5 秒ごとに切り替わるスライドをやめ、指でスワイプする形に作り直した。
 // 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋サービスの小窓（全部を一度に見せる固定の並び）。
-// - スマホは正方形、パソコン幅（md 以上）は 16:9 の横長
+// - スマホと iPad の縦（lg 未満）は正方形、パソコン幅（lg 以上）は 16:9 の横長。
+//   幅 768〜1023 で横長にすると画像が低くなり、文字が画像の主役に重なるため、正方形にそろえた（2026-12-22）
 // - 自動では進まない（自分でスワイプ・矢印・小窓で動かす）。自動で動かないので一時停止ボタンは要らない
 // - 前後に複製の組を1つずつ並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
 // - 下の小窓は「どんなサービスがあるか」が一目で分かる入口（2026-12-22 運営者の指示）。専用の切り抜きに短い名前を付け、
@@ -243,8 +244,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   className="group relative block overflow-hidden rounded-tag bg-navy focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                 >
                   <picture>
-                    {image.srcMobile && <source media="(max-width: 767px)" srcSet={withBasePath(image.srcMobile)} />}
-                    {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                    {image.srcMobile && <source media="(max-width: 1023px)" srcSet={withBasePath(image.srcMobile)} />}
+                    {/* 静的書き出しのため next/image の最適化は使えない */}
                     <img
                       src={withBasePath(image.src)}
                       width={image.width}
@@ -255,13 +256,13 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       fetchPriority={k === total ? "high" : "auto"}
                       decoding="async"
                       style={image.focus ? { objectPosition: image.focus } : undefined}
-                      className="aspect-square w-full object-cover md:aspect-video"
+                      className="aspect-square w-full object-cover lg:aspect-video"
                     />
                   </picture>
                   {/* 文字を読みやすくするための暗いグラデーション。スマホは見出しが3行になることがあるので画像の上まで伸ばし、パソコンは下側だけ */}
-                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent md:h-2/3 md:via-navy/45" aria-hidden="true" />
-                  <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6">
-                    <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
+                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent lg:h-2/3 lg:via-navy/45" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6 lg:pb-5 xl:pb-6">
+                    <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px] lg:text-[24px] xl:text-[30px]">{copy.title}</p>
                     <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-white/90 md:text-sm">{copy.catchCopy}</p>
                     <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-card px-4 py-2 text-[12px] font-semibold text-navy transition-colors group-hover:bg-paper md:mt-4 md:px-5 md:text-[13px]">
                       {copy.cta}
@@ -321,7 +322,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   decoding="async"
                   className={`aspect-[4/3] w-full rounded-tag object-cover ring-card transition-shadow group-hover:ring-2 ${active ? "ring-[3px]" : ""}`}
                 />
-                <span className={`mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white md:text-[13px] ${active ? "font-bold" : ""}`}>{name}</span>
+                <span className={`mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white lg:text-[13px] ${active ? "font-bold" : ""}`}>{name}</span>
               </button>
             </li>
           );

@@ -1211,7 +1211,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 // トップのスライド「ホームページ制作・AI導入」（docs/decisions/0022）：真ん中に出したとき、説明文が 2 行に収まるか・行き先が合っているか
 {
   await section("hero-web-ai", async () => {
-    for (const [width, height] of [[360, 740], [375, 812], [1280, 800]]) {
+    for (const [width, height] of [[360, 740], [375, 812], [768, 1024], [820, 1180], [1024, 768], [1280, 800]]) {
       // 撮影は、上に貼り付くヘッダーがスライドに重ならないよう縦に長い画面で行う。height は端末の高さ（1 画面に収まるかの判定に使う）
       const context = await browser.newContext({ viewport: { width, height: 1600 }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
       const page = await context.newPage();
@@ -1244,6 +1244,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${width}: ${lang} hero web slide goes to business/web`, href.endsWith(`/${lang === "ja" ? "ja" : "en"}/business/web/`), href);
         const cut = await link.locator("p").nth(1).evaluate((el) => el.scrollHeight - el.clientHeight);
         check(`${width}: ${lang} hero web slide text is not cut`, cut <= 1, String(cut));
+        // 見出しが、画像の中のパソコン・スマホの絵に重ならない（絵の下端は、正方形で上から 34%、横長で 55%。文字の行間の余白ぶんだけ手前まで許す）
+        const titleTop = await link.evaluate((a) => (a.querySelector("p").getBoundingClientRect().top - a.getBoundingClientRect().top) / a.getBoundingClientRect().height);
+        check(`${width}: ${lang} hero web title is below the devices`, titleTop >= (width < 1024 ? 0.33 : 0.52), titleTop.toFixed(3));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
         // 小窓を押すと、その画像が真ん中に来る（ページは移らない）
         await carousel.locator("ul button").nth(4).click();
