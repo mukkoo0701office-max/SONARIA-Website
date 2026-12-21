@@ -14,7 +14,6 @@ import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } 
 
 type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void; request?: { purpose: Purpose; n: number } };
 
-// 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 // 返信の目的ごとの、送ったあとの案件の状態（前へ進めるときだけ使う。お礼・フォローなどは変えない）
 const statusAfterReply: Partial<Record<Purpose, CaseStatus>> = {
   quote: "quoted",
@@ -28,6 +27,7 @@ const statusAfterReply: Partial<Record<Purpose, CaseStatus>> = {
   decline: "cancelled",
 };
 
+// 「送りましたか？」の確認を、メールアプリから戻ったときにも出せるよう、案件ごとに覚えておく
 const pendingKey = (id: string) => `sonaria-admin-pending-send-${id}`;
 // 振込案内の記録（支払い記録）に使う ID。返信の記録とは別の ID にし、再試行しても 1 件にまとめる
 const noticeKey = (id: string) => `sonaria-admin-pending-notice-${id}`;
@@ -317,17 +317,21 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
       }
       // 返信に入れた日時・見積金額を案件にも残す（カレンダー・料金欄で打ち直さない。2026-12-21）
       if ((p === "booking" || p === "reschedule") && inp.booking_datetime) {
-        const when = new Date(inp.booking_datetime);
+        // 入力は日本時間（メール本文と同じ）。端末の時間帯に関係なく日本時間として読む
+        const when = new Date(`${inp.booking_datetime.slice(0, 16)}:00+09:00`);
         if (!Number.isNaN(when.getTime())) patch.scheduledAt = when.toISOString();
       }
       const amount = Number(inp.quote_amount);
       if (p === "quote" && inp.quote_amount && Number.isFinite(amount) && amount >= 0) {
-        patch.quote = { ...(inq.quote ?? { currency: "JPY" }), amount, currency: inq.quote?.currency ?? "JPY", issuedAt: new Date().toISOString() };
+        // メール本文の金額は円なので、円として残す
+        patch.quote = { ...(inq.quote ?? {}), amount, currency: "JPY", issuedAt: new Date().toISOString() };
       }
       if (Object.keys(patch).length) await repo.updateInquiry(inq.id, patch, "返信の内容から期限・日時・金額を記録");
       // 送った返信の目的に合わせて、案件の状態を前へ進める（戻しはしない。手で選び直さなくて済むように。2026-12-21）
       const next = statusAfterReply[p];
-      if (next && caseStatuses.indexOf(next) > caseStatuses.indexOf(inq.caseStatus) && inq.caseStatus !== "cancelled") {
+      // 入金待ちのあいだは、入金済みより先（予約確定・納品など）へ自動で進めない（ホームの「入金待ち」から消えないように）。取り消しは進める
+      const holdForPayment = inq.caseStatus === "awaiting_payment" && next !== "cancelled" && !!next && caseStatuses.indexOf(next) > caseStatuses.indexOf("paid");
+      if (next && !holdForPayment && caseStatuses.indexOf(next) > caseStatuses.indexOf(inq.caseStatus) && inq.caseStatus !== "cancelled") {
         try {
           await repo.updateInquiry(inq.id, { caseStatus: next }, "返信の目的から状態を自動で更新");
         } catch (e) {

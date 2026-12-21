@@ -1,6 +1,7 @@
 "use client";
 
 import { usePlaces } from "@/lib/places/usePlaces";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { prefectures } from "@/data/prefectures";
@@ -54,8 +55,9 @@ export default function TeachersView() {
   const { t, locale, repo } = useAdmin();
   const site = getDictionary(locale).teachers; // 楽器・形式の表示名は公開サイトの辞書と共通
   const data = useAdminData((r) => r.listTeacherApplications());
-  // ?id= で開いた講師（ホームの「やること」・通知メールから）。その人が見えるよう絞り込みは「すべて」にする（2026-12-21）
-  const [linkedId] = useState(() => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("id")));
+  // ?id= で開いた講師（ホームの「やること」・案件の画面から）。その人が見えるよう絞り込みは「すべて」にする（2026-12-21）
+  const sp = useSearchParams();
+  const [linkedId] = useState(() => sp?.get("id") ?? null);
   const [filter, setFilter] = useState<Filter>(linkedId ? "all" : "pending");
   const [confirmDelete, setConfirmDelete] = useState(false);
   // 市区町村の名前（講師検索と同じデータ。読めなければコードのまま出す）
@@ -78,12 +80,15 @@ export default function TeachersView() {
     if (waiting === 0 && attention > 0) setFilter("attention");
   }, [autoFilter, data.data, waiting, attention]);
   // 選んだ講師を URL に残す（戻る・再読み込みで同じ人）
+  // 開いた直後は書き戻さない（移ってきた直後は URL がまだ前の画面のことがあるため。選び直したときだけ書く）
+  const [touched, setTouched] = useState(false);
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    if (selected) p.set("id", selected);
-    else p.delete("id");
-    const qs = p.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+    if (!touched) {
+      setTouched(true);
+      return;
+    }
+    window.history.replaceState(null, "", `${window.location.pathname}${selected ? `?id=${encodeURIComponent(selected)}` : ""}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
   // ?id= で開いたら、スマホでは詳しい内容まで動かす
   const [jumped, setJumped] = useState(false);

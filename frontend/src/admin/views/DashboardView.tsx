@@ -108,7 +108,7 @@ export default function DashboardView() {
           <StatTile label={t.dashboard.unread} value={fmtNumber(unread.length, locale)} tone={unread.length ? "info" : "neutral"} href={`${adminRoutes.inquiries}?unread=1`} />
           <StatTile label={t.dashboard.unreplied} value={fmtNumber(unreplied.length, locale)} tone={unreplied.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?unreplied=1`} />
           <StatTile label={t.dashboard.booked} value={fmtNumber(booked.length, locale)} href={`${adminRoutes.inquiries}?status=booked`} />
-          <StatTile label={t.dashboard.dueSoon} value={fmtNumber(dueSoon.length, locale)} sub={t.dashboard.within7} tone={dueSoon.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?sort=dueDate`} />
+          <StatTile label={t.dashboard.dueSoon} value={fmtNumber(dueSoon.length, locale)} sub={t.dashboard.within7} tone={dueSoon.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?due=soon&sort=dueDate`} />
           <StatTile label={t.dashboard.teacherPending} value={fmtNumber(teacherPending.length, locale)} tone={teacherPending.length ? "info" : "neutral"} href={adminRoutes.teachers} />
         </div>
 

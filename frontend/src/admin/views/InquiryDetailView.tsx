@@ -155,6 +155,8 @@ export default function InquiryDetailView() {
       setCaseError(e instanceof Error && e.message.includes("payment_required") ? t.pay.paymentRequired : t.pay.errorGeneric);
       return;
     }
+    // 保存したら欄を読み直した値で作り直す（変更メモも空に。同じメモが二度入らないように）
+    lastInq.current = null;
     setFlash(t.common.saved);
     data.reload();
   }
@@ -209,7 +211,7 @@ export default function InquiryDetailView() {
     if (x.caseStatus === "delivered" || x.caseStatus === "in_progress" || x.caseStatus === "booked" || x.caseStatus === "paid") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
     if (x.caseStatus === "awaiting_payment") return { label: t.detail.nextWaitPay };
     if (x.caseStatus === "quoted") return { label: t.detail.nextWaitReply };
-    // 一般のお問い合わせ・ホームページ制作以外の申し込みでない物は、返信したら「完了にする」を勧める
+    // 一般のお問い合わせは、返信したら「完了にする」を勧める。ほかの新規の案件は相手の返事待ち
     if (x.kind === "general" && x.caseStatus === "new") return { label: t.detail.complete, run: () => saveCase({ caseStatus: "completed" }) };
     if (x.caseStatus === "new") return { label: t.detail.nextWaitReply };
     return null;

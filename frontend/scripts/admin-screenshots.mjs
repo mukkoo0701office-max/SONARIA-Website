@@ -109,6 +109,27 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator("button", { hasText: "デモデータで画面を確認する" }).click();
   await page.waitForURL(/\/admin\/dashboard\//);
   await page.locator("h1", { hasText: "ホーム" }).waitFor();
+  // 画面の中のリンクで移っても、URL のクエリ（絞り込み・開く日）が効く（2026-12-21）
+  {
+    await page.locator('a[href*="?todo=new"]').first().click();
+    await page.waitForURL(/\/admin\/inquiries\/\?todo=new/);
+    await page.locator("#inq-q").waitFor();
+    await page.waitForTimeout(400);
+    check(`${vp}: home tile opens the filtered case list`, (await page.locator("p", { hasText: "で絞り込み中" }).count()) === 1 && page.url().includes("todo=new"), page.url());
+    await page.goBack();
+    await page.locator("h1", { hasText: "ホーム" }).waitFor();
+    const dayLink = page.locator('#dash-upcoming a[href*="/admin/calendar/?date="]').first();
+    if ((await dayLink.count()) > 0) {
+      const href = await dayLink.getAttribute("href");
+      const date = /date=(\d{4}-\d{2}-\d{2})/.exec(href ?? "")?.[1] ?? "";
+      await dayLink.click();
+      await page.waitForURL(/\/admin\/calendar\/\?date=/);
+      await page.waitForTimeout(600);
+      check(`${vp}: upcoming date opens that day in the calendar`, page.url().includes(`date=${date}`) && page.url().includes("view=day"), page.url());
+    } else check(`${vp}: upcoming date opens that day in the calendar`, false, "no date link");
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    await page.locator("h1", { hasText: "ホーム" }).waitFor();
+  }
   });
   await section("inbox", async () => {
   // ホームの最上段に「やること」（押すとその案件へ）
@@ -196,7 +217,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-more-sheet`, false);
     // バッジ: 未対応があるとき、下のタブ（案件）と「その他」の中（生徒）に件数が出る
     check(`${vp}: badge on the cases tab`, (await page.locator('nav[aria-label="メニュー"] a', { hasText: "案件" }).last().locator('[class*="bg-[#b42318]"]').count()) > 0);
-    check(`${vp}: badge on students in the more sheet`, (await page.locator('#admin-more a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
+    // 生徒は 2026-12-21 に上のタブへ移した
+    check(`${vp}: badge on the students tab`, (await page.locator('header nav[aria-label="メニュー"] a', { hasText: "生徒" }).locator('[class*="bg-[#b42318]"]').count()) > 0);
     // つまみを下に引くと閉じる
     await page.waitForTimeout(300);
     const grip = await page.locator("#admin-more .admin-sheet-grip").boundingBox();

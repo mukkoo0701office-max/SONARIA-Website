@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ConfirmSheet from "../lessons/ConfirmSheet";
 import LessonActionSheet from "../lessons/LessonActionSheet";
@@ -28,8 +29,9 @@ function overlaps(e: CalendarEvent, all: CalendarEvent[]) {
 }
 
 // 開く日と表示の形は URL のクエリで渡せる（?date=YYYY-MM-DD&view=day）。ほかの画面の日付からその日へ飛ぶため（2026-12-21）
-function readQuery(): { view: View; date: Date | null } {
-  const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+// 画面の中のリンクで移ったときは window.location がまだ前の URL のことがあるので、useSearchParams の値から読む
+function readQuery(search: string): { view: View; date: Date | null } {
+  const p = new URLSearchParams(search);
   const v = p.get("view");
   const raw = p.get("date") ?? "";
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
@@ -40,7 +42,8 @@ function readQuery(): { view: View; date: Date | null } {
 export default function CalendarView() {
   const { t, locale } = useAdmin();
   const data = useAdminData((r) => r.listCalendarEvents());
-  const [initial] = useState(readQuery);
+  const sp = useSearchParams();
+  const [initial] = useState(() => readQuery(sp?.toString() ?? ""));
   const [view, setView] = useState<View>(initial.view);
   const [cursor, setCursor] = useState(() => initial.date ?? new Date());
   const [sheet, setSheet] = useState<{ requestId: string; day?: string } | null>(null);
@@ -49,11 +52,18 @@ export default function CalendarView() {
   // 確定したレッスンを押すと、日時の変更・キャンセルのシート
   const [manage, setManage] = useState<string | null>(null);
   // 表示中の日と形を URL に書き戻す（案件を開いて戻っても同じ所に戻る）
+  // 開いた直後は書き戻さない（移ってきた直後は URL がまだ前の画面のことがあるため。動かしたときだけ書く）
+  const [moved, setMoved] = useState(false);
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
+    if (!moved) {
+      setMoved(true);
+      return;
+    }
+    const p = new URLSearchParams();
     p.set("date", view === "month" ? selDay : dayKey(cursor));
     p.set("view", view);
     window.history.replaceState(null, "", `${window.location.pathname}?${p.toString()}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, cursor, selDay]);
   const events = data.data ?? [];
   const todayKey = dayKey(new Date());
