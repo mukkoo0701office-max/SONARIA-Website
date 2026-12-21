@@ -157,7 +157,7 @@ export default function StudentDetailView() {
                         await repo!.lessons.setStudentType(d.student.id, k);
                         const fresh = await repo!.lessons.getStudent(d.student.id).catch(() => null);
                         const changed = (fresh?.bookings ?? []).filter((b) => b.status === "booked" && before.has(b.id) && before.get(b.id) !== b.bookedAmount);
-                        setMsg(changed.length ? changed.map((b) => t.priceChanged(fmtWhen(b), yen(b.bookedAmount), b.firstLesson)).join("\n") : t.typeSaved);
+                        setMsg(changed.length ? changed.map((b) => t.priceChanged(fmtWhen(b), yen(b.bookedAmount), b.firstLesson === true)).join("\n") : t.typeSaved);
                         setChangedRequest(changed[0]?.requestId ?? null);
                         data.reload();
                       } catch {
