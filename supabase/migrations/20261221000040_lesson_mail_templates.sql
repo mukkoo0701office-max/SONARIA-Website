@@ -40,6 +40,10 @@ begin
   if length(v_subject) > 200 or length(v_body) > 4000 then
     raise exception 'too_long' using errcode = '22023';
   end if;
+  -- 件名だけで本文の空な文例は保存しない（空のメールを送らない）
+  if v_subject <> '' and v_body = '' then
+    raise exception 'empty_body' using errcode = '22023';
+  end if;
   v_all := coalesce((select st.value::jsonb from private.settings st where st.key = 'lesson_mail_templates'), '{}'::jsonb);
   if v_subject = '' and v_body = '' then
     v_all := v_all - p_kind;

@@ -1143,6 +1143,8 @@ if (SERVICE_ROLE_KEY) {
     const someoneT = asUser(await signIn("someone@example.com", "someone-pass-123456"));
     assert.notEqual((await someoneT("rpc/admin_set_lesson_mail_template", { method: "POST", body: JSON.stringify({ p_kind: "confirm", p_subject: "x", p_body: "x" }) })).status, 200);
     assert.ok(![200, 204].includes((await rpc("admin_set_lesson_mail_template", { p_kind: "trial", p_subject: "x", p_body: "x" })).status));
+    // 件名だけで本文の空な文例は保存しない
+    assert.ok(![200, 204].includes((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "x", p_body: "  " })).status));
     assert.equal((await rpc("admin_set_lesson_mail_template", { p_kind: "confirm", p_subject: "【STRAURA】{お名前}さま 確定", p_body: "{お名前}さま\n{日時}\n【料金】{料金}\n持ち物: 楽譜\n\n{署名}" })).status, 200);
     assert.deepEqual(Object.keys(await (await rpc("admin_get_lesson_mail_templates", {})).json()), ["confirm"]);
     // 回答待ちの申請を 1 つ作って確定の前の確認を見る

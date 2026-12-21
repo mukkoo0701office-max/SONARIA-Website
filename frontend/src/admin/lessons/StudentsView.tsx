@@ -1,6 +1,6 @@
 "use client";
 
-// 生徒管理: 在籍 → 休止 → 承認待ち（未承認があればバッジ）→ 却下 の一覧と、メールの署名の設定
+// 生徒管理: 在籍 → 休止 → 承認待ち（未承認があればバッジ）→ 却下 の一覧。メールの設定（文例・署名・自宅の場所・領収書の発行者）の画面もここに置く
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
@@ -331,7 +331,7 @@ function LessonMailTemplatesCard() {
                 <textarea id={`tpl-${kind}-body`} rows={12} maxLength={4000} value={edit[kind].body} onChange={(e) => setEdit({ ...edit, [kind]: { ...edit[kind], body: e.target.value } })} className={inputClass} />
               </Field>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className={buttonPrimary} onClick={() => save(kind, edit[kind], t.templateSaved)}>
+                <button type="button" className={buttonPrimary} disabled={!edit[kind].body.trim()} onClick={() => save(kind, edit[kind], t.templateSaved)}>
                   {t.templateSave}
                 </button>
                 <button type="button" className={buttonSecondary} onClick={() => save(kind, { subject: "", body: "" }, t.templateResetDone)}>

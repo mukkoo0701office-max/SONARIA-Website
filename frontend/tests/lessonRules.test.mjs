@@ -140,7 +140,11 @@ test("メールの文例（2026-12-21）: 保存した文例に差し込む。�
   assert.match(srv.buildLessonMail({ ...base, kind: "cancel", templates: custom }).body, /のレッスンを取り消しました。/);
   // 件名を空で保存しても標準の件名
   assert.equal(srv.buildLessonMail({ ...base, templates: { confirm: { subject: "", body: "x" } } }).subject, "【STRAURA】レッスン日時確定のお知らせ");
-  // 知らない差し込みはそのまま残す
+  // 本文が空になる文例なら標準の本文を使う（空のメールを送らない）
+  assert.match(srv.buildLessonMail({ ...base, templates: { confirm: { subject: "x", body: "  " } } }).body, /ご希望の日程から/);
+  // {constructor} などの名前でも壊れない
+  assert.equal(srv.fillLessonTemplate("{constructor}{toString}と{お名前}", { お名前: "A" }), "{constructor}{toString}とA");
+    // 知らない差し込みはそのまま残す
   assert.equal(srv.fillLessonTemplate("{知らない}と{お名前}", { お名前: "A" }), "{知らない}とA");
   const web = await import("../src/admin/lessons/mailTemplates.ts");
   assert.deepEqual(web.lessonMailDefaults, srv.LESSON_MAIL_DEFAULTS);

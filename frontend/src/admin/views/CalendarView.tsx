@@ -48,7 +48,7 @@ export default function CalendarView() {
     setSelDay(d);
     setView("day");
   }, []);
-    const events = data.data ?? [];
+  const events = data.data ?? [];
   const todayKey = dayKey(new Date());
   const loc = locale === "ja" ? "ja-JP" : "en-GB";
 

@@ -161,7 +161,7 @@ export function fillLessonTemplate(text: string, values: Record<string, string>)
   const lines: string[] = [];
   for (const line of text.replace(/\r\n?/g, "\n").split("\n")) {
     const names = [...line.matchAll(token)].map((m) => m[1]);
-    if (names.some((n) => n in values && !values[n].trim())) {
+    if (names.some((n) => Object.hasOwn(values, n) && !values[n].trim())) {
       if (lines.length && /[：:]\s*$/.test(lines[lines.length - 1])) lines.pop();
       continue;
     }
@@ -169,7 +169,7 @@ export function fillLessonTemplate(text: string, values: Record<string, string>)
   }
   return lines
     .join("\n")
-    .replace(token, (all, n: string) => (n in values ? values[n].trim() : all))
+    .replace(token, (all, n: string) => (Object.hasOwn(values, n) ? values[n].trim() : all))
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
@@ -246,7 +246,11 @@ export function buildLessonMail(i: MailInput): { subject: string; body: string }
     "変更・キャンセル": i.kind === "confirm" || i.kind === "move" ? manage : "",
     署名: sig.trim(),
   };
-  return { subject: fillLessonTemplate(tpl.subject, values) || LESSON_MAIL_DEFAULTS[i.kind].subject, body: fillLessonTemplate(tpl.body, values) };
+  // 件名・本文が空になったら標準の文例を使う（空のメールを生徒に送らない）
+  return {
+    subject: fillLessonTemplate(tpl.subject, values) || fillLessonTemplate(LESSON_MAIL_DEFAULTS[i.kind].subject, values),
+    body: fillLessonTemplate(tpl.body, values) || fillLessonTemplate(LESSON_MAIL_DEFAULTS[i.kind].body, values),
+  };
 }
 
 const INSTRUMENT_LABELS: Record<LessonInstrument, { ja: string; en: string }> = {
