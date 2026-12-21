@@ -89,8 +89,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   // 透明になってはいけない部分（色の透明度指定が効いているか）
   const transparent = "rgba(0, 0, 0, 0)";
-  const dotBg = await page.locator('[aria-roledescription="carousel"] ul button span').nth(1).evaluate((el) => getComputedStyle(el).backgroundColor);
-  check(`${vpName}: inactive indicator dot visible`, dotBg !== transparent, dotBg);
   const headerBg = await page.locator("header").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   check(`${vpName}: sticky header has background`, headerBg !== transparent, headerBg);
   if (vpName === "desktop") {
@@ -102,18 +100,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scrolled`, false);
   await page.mouse.wheel(0, -2000);
 
-  // スライダー: 次へ・インジケーター
+  // スライダー: 下の小窓（2026-12-22 から 8 つを固定で並べる。押すとその画像へ移り、ページは移らない）
   const indicator = page.locator('[aria-roledescription="carousel"] ul button').nth(2);
   await indicator.click();
   await page.waitForTimeout(700);
-  check(`${vpName}: indicator moves to slide 3`, (await indicator.getAttribute("aria-current")) === "true");
-  const activeSlides = await page.locator('[aria-roledescription="slide"]:not([inert])').count();
+  check(`${vpName}: hero thumb moves to slide 3`, (await indicator.getAttribute("aria-current")) === "true");
+  const activeSlides = await page.locator('[aria-roledescription="slide"]:not([aria-hidden])').count();
   check(`${vpName}: exactly one active slide`, activeSlides === 1, `active=${activeSlides}`);
   await shot(page, `${vpName}-ja-hero-slide3`, false);
-
-  // 一時停止ボタン
-  const pause = page.locator('[aria-roledescription="carousel"] button[aria-label="自動再生を停止"]');
-  check(`${vpName}: pause button present`, (await pause.count()) === 1);
 
   // スマホ: ハンバーガー
   if (vpName === "mobile") {
@@ -1236,6 +1230,18 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
         await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
         const carousel = page.locator('[aria-roledescription="carousel"]');
+        // 小窓は、開いた瞬間（スクロールなし）に 8 つとも見え、短い名前が 1 行に収まる
+        const thumbs = await carousel.locator("ul button").evaluateAll((els) =>
+          els.map((el) => {
+            const span = el.querySelector("span");
+            const img = el.querySelector("img");
+            return { bottom: el.getBoundingClientRect().bottom, cut: span.scrollWidth - span.clientWidth, name: span.textContent, loaded: img.naturalWidth > 0 };
+          }),
+        );
+        check(`${width}: ${lang} hero shows 8 thumbs without scrolling`, thumbs.length === 8 && thumbs.every((t) => t.bottom <= height), `bottom=${Math.max(...thumbs.map((t) => t.bottom))}/${height}`);
+        check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
+        check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
+        await page.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
         // いちばん後ろのスライドなので、「前へ」1 回で真ん中に来る
         await carousel.locator('ul button[aria-current="true"]').focus();
         await page.keyboard.press("ArrowLeft");
@@ -1246,6 +1252,11 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         const cut = await link.locator("p").nth(1).evaluate((el) => el.scrollHeight - el.clientHeight);
         check(`${width}: ${lang} hero web slide text is not cut`, cut <= 1, String(cut));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
+        // 小窓を押すと、その画像が真ん中に来る（ページは移らない）
+        await carousel.locator("ul button").nth(4).click();
+        await page.waitForTimeout(200);
+        const slideHref = (await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a').getAttribute("href")) ?? "";
+        check(`${width}: ${lang} hero thumb 5 brings recording slide`, slideHref.endsWith("/recording/") && page.url().endsWith(`/${lang}/`), slideHref);
       }
       await context.close();
     }

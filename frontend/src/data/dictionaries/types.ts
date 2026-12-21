@@ -111,6 +111,8 @@ export type Dictionary = {
     goTo: (index: number, title: string) => string;
     slideOf: (index: number, total: number) => string;
     slides: Record<HeroSlideKey, { title: string; catchCopy: string; cta: string }>;
+    // 下の小窓に付ける短い名前（スマホで 1 行・幅 75px ほどに収まる長さ）。heroSlides に載せるものだけ
+    thumbs: Partial<Record<HeroSlideKey, string>>;
   };
   homeScoreSearch: {
     heading: string;

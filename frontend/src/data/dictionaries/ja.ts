@@ -129,6 +129,7 @@ export const ja: Dictionary = {
       scoreTerms: { title: "楽譜の利用条件", catchCopy: "", cta: "詳しく見る" },
       webTerms: { title: "ホームページ制作の利用規約", catchCopy: "", cta: "詳しく見る" },
     },
+    thumbs: { home: "STRAURA", scores: "楽譜", lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "ホームページ" },
   },
   homeScoreSearch: {
     heading: "楽譜を探す",

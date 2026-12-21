@@ -128,6 +128,7 @@ export const es: Dictionary = {
       scoreTerms: { title: "Condiciones de uso de las partituras", catchCopy: "", cta: "Más información" },
       webTerms: { title: "Condiciones de creación de sitios web", catchCopy: "", cta: "Ver más" },
     },
+    thumbs: { home: "STRAURA", scores: "Partituras", lessons: "Clases", bowing: "Digitación", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Sitios web" },
   },
   homeScoreSearch: {
     heading: "Buscar partituras",

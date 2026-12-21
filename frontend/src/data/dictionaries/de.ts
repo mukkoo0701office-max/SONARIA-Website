@@ -128,6 +128,7 @@ export const de: Dictionary = {
       scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
       webTerms: { title: "Bedingungen für Website-Erstellung", catchCopy: "", cta: "Mehr erfahren" },
     },
+    thumbs: { home: "STRAURA", scores: "Noten", lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Websites" },
   },
   homeScoreSearch: {
     heading: "Noten finden",

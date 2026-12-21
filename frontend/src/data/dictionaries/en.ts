@@ -128,6 +128,7 @@ export const en: Dictionary = {
       scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
       webTerms: { title: "Website production terms", catchCopy: "", cta: "Learn more" },
     },
+    thumbs: { home: "STRAURA", scores: "Scores", lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Websites" },
   },
   homeScoreSearch: {
     heading: "Find Scores",

@@ -78,6 +78,12 @@ export const heroSlides: readonly { key: HeroSlideKey; image: ImageKey }[] = [
   { key: "web", image: "webAi" },
 ];
 
+// メインビジュアルの下に並ぶ小窓の画像（2026-12-22 運営者の指示「小窓を見れば、どんなサービスがあるか分かるように」）。
+// 大きな画像の縮小ではなく、サービスの目印になる物だけに寄った専用の切り抜き（assets/photos/build_hero_thumbs.py）。
+// 小窓の短い名前は dictionaries の hero.thumbs
+export const heroThumbSize = { width: 480, height: 360 };
+export const heroThumbSrc = (key: HeroSlideKey) => `/images/site/hero-thumbs/${key}.jpg`;
+
 // 「管理人について」への導線は、統合先（STRAURAについて）の管理人のセクションへ
 export const curatorPath = `${pagePaths.about}#curator`;
 

@@ -128,6 +128,7 @@ export const it: Dictionary = {
       scoreTerms: { title: "Condizioni d'uso degli spartiti", catchCopy: "", cta: "Scopri di più" },
       webTerms: { title: "Condizioni per la creazione di siti web", catchCopy: "", cta: "Scopri di più" },
     },
+    thumbs: { home: "STRAURA", scores: "Spartiti", lessons: "Lezioni", bowing: "Diteggiature", recording: "Registrazione", performance: "Esibizioni", profile: "Curatore", web: "Siti web" },
   },
   homeScoreSearch: {
     heading: "Trova spartiti",

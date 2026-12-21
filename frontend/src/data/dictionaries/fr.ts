@@ -128,6 +128,7 @@ export const fr: Dictionary = {
       scoreTerms: { title: "Conditions d'utilisation des partitions", catchCopy: "", cta: "En savoir plus" },
       webTerms: { title: "Conditions de création de site web", catchCopy: "", cta: "En savoir plus" },
     },
+    thumbs: { home: "STRAURA", scores: "Partitions", lessons: "Cours", bowing: "Doigtés", recording: "Studio", performance: "Prestations", profile: "Responsable", web: "Sites web" },
   },
   homeScoreSearch: {
     heading: "Trouver des partitions",

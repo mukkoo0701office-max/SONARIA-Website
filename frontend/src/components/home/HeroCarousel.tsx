@@ -5,17 +5,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
 import { navGroupHref } from "@/data/navigation";
-import { curatorPath, heroSlides, pagePaths, type HeroSlideKey } from "@/data/site";
+import { curatorPath, heroSlides, heroThumbSize, heroThumbSrc, pagePaths, type HeroSlideKey } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 
 // トップページのメインビジュアル。
 // 2026-12-19 運営者の指示で、3.5 秒ごとに切り替わるスライドをやめ、指でスワイプする形に作り直した。
-// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋連動するサムネイル列。
+// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋サービスの小窓（全部を一度に見せる固定の並び）。
 // - スマホは正方形、パソコン幅（md 以上）は 16:9 の横長
-// - 自動では進まない（自分でスワイプ・矢印・サムネイルで動かす）。自動で動かないので一時停止ボタンは要らない
+// - 自動では進まない（自分でスワイプ・矢印・小窓で動かす）。自動で動かないので一時停止ボタンは要らない
 // - 前後に複製の組を1つずつ並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
-// - 下のサムネイル列も同じ位置で動き、今の画像のサムネイルが常に真ん中に来る。押すとその画像へ移る
+// - 下の小窓は「どんなサービスがあるか」が一目で分かる入口（2026-12-22 運営者の指示）。専用の切り抜きに短い名前を付け、
+//   めくらなくても全部見えるように並べる（スマホは 4 列 2 段、パソコン幅は 1 列）。
+//   押すとその画像へ移り、大きな画像の説明とボタンから各ページへ進む（見本にした店の小窓と同じ。説明を読む前に飛ばさない）
 
 const DRAG_START_PX = 8; // これより動いたら、横か縦かを決める
 const SWIPE_RATIO = 0.15; // 画像の幅の 15% 以上動かしたら次へ
@@ -37,29 +39,28 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   const [pos, setPos] = useState(total);
   const [animate, setAnimate] = useState(true);
   const [dragX, setDragX] = useState(0);
-  const [thumbRatio, setThumbRatio] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const trackRef = useRef<HTMLDivElement>(null);
-  const thumbTrackRef = useRef<HTMLUListElement>(null);
+  const thumbsRef = useRef<HTMLUListElement>(null);
   const drag = useRef<{ id: number; x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null);
   const suppressClick = useRef(false);
 
   const current = ((pos % total) + total) % total;
 
-  // キーボードで動かしたとき、フォーカスを新しい今の画像（またはそのサムネイル）へ移す。
-  // 隠れた画像やサムネイルにフォーカスが残らないようにするため
+  // キーボードで動かしたとき、フォーカスを新しい今の画像（またはその小窓）へ移す。
+  // 隠れた画像にフォーカスが残らないようにするため
   useEffect(() => {
     const focused = document.activeElement;
     if (!focused || focused === document.body) return;
     if (trackRef.current?.contains(focused)) {
       const link = trackRef.current.children[pos]?.querySelector("a");
       if (link && link !== focused) link.focus({ preventScroll: true });
-    } else if (thumbTrackRef.current?.contains(focused)) {
-      const button = thumbTrackRef.current.children[total + current]?.querySelector("button");
+    } else if (thumbsRef.current?.contains(focused)) {
+      const button = thumbsRef.current.children[current]?.querySelector("button");
       if (button && button !== focused) button.focus({ preventScroll: true });
     }
-  }, [pos, current, total]);
+  }, [pos, current]);
 
   // 「動きを減らす」設定なら、動きのアニメーションを付けない
   useEffect(() => {
@@ -103,6 +104,13 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     [last, pos, reduceMotion, total],
   );
 
+  // 小窓を押したとき。左右の近い方から回って、その画像へ移る
+  function goToSlide(i: number) {
+    let step = (i - current + total) % total;
+    if (step > total / 2) step -= total;
+    if (step !== 0) goTo(pos + step);
+  }
+
   // 動き終わって複製の組にいたら、真ん中の組の同じ画像へ見えないまま戻す
   function handleTransitionEnd(event: React.TransitionEvent) {
     if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
@@ -110,7 +118,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     else if (pos >= total * 2) jumpTo(pos - total);
   }
 
-  // 1 枚ぶんの移動量（px）。スワイプの判定とサムネイルの連動に使う
+  // 1 枚ぶんの移動量（px）。スワイプの判定に使う
   function measureStep(track: HTMLElement | null) {
     const items = track?.children;
     if (!items || items.length < 2) return 0;
@@ -137,8 +145,6 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
         return;
       }
       event.currentTarget.setPointerCapture(event.pointerId);
-      const mainStep = measureStep(trackRef.current);
-      setThumbRatio(mainStep ? measureStep(thumbTrackRef.current) / mainStep : 0);
       setAnimate(false);
       suppressClick.current = true;
     }
@@ -189,9 +195,6 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   // --w は画像の幅、--g は画像の間。% は列の幅（＝画面の幅）に対する割合
   const trackStyle = {
     transform: `translateX(calc(50% - var(--w) / 2 - ${pos} * (var(--w) + var(--g)) + ${dragX}px))`,
-  };
-  const thumbStyle = {
-    transform: `translateX(calc(50% - var(--tw) / 2 - ${pos} * (var(--tw) + var(--tg)) + ${dragX * thumbRatio}px))`,
   };
 
   return (
@@ -291,48 +294,36 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
         </button>
       </div>
 
-      {/* 下のサムネイル列。メインと同じ位置で動き、今の画像が常に真ん中に来る */}
-      <div className="mt-1.5 overflow-clip py-1 md:mt-6">
-        <ul
-          ref={thumbTrackRef}
-          className={`flex gap-[var(--tg)] [--tg:10px] [--tw:75px] md:[--tg:20px] md:[--tw:176px] ${moving ? "transition-transform duration-500 ease-out" : ""}`}
-          style={thumbStyle}
-        >
-          {loop.map((slide, k) => {
-            const i = k % total;
-            const image = siteImages[slide.image];
-            const real = k >= total && k < total * 2;
-            const active = k === pos;
-            return (
-              <li key={k} className="w-[var(--tw)] shrink-0" aria-hidden={real ? undefined : true}>
-                <button
-                  type="button"
-                  // Tab で止まるのは今の画像のサムネイルだけ（画面の外のサムネイルにフォーカスが行かないように）。
-                  // ほかへは左右の矢印キーで移る
-                  tabIndex={real && i === current ? 0 : -1}
-                  onClick={() => goTo(real ? total + i + (pos - total - current) : k)}
-                  aria-label={t.goTo(i + 1, t.slides[slide.key].title)}
-                  aria-current={real && i === current ? "true" : undefined}
-                  className={`block w-full overflow-hidden rounded-tag transition-opacity focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold ${active ? "ring-2 ring-card" : "opacity-80 hover:opacity-100"}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                  <img
-                    src={withBasePath(image.src)}
-                    width={image.width}
-                    height={image.height}
-                    alt=""
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                    style={image.focus ? { objectPosition: image.focus } : undefined}
-                    className="aspect-square w-full object-cover md:aspect-video"
-                  />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      {/* サービスの小窓。8 つとも一度に見える（スマホは 4 列 2 段） */}
+      <ul ref={thumbsRef} className="mx-auto mt-4 grid max-w-[1120px] grid-cols-4 gap-x-2 gap-y-2.5 px-3 md:mt-6 md:grid-cols-8 md:gap-x-4 md:px-6">
+        {heroSlides.map((slide, i) => {
+          const active = i === current;
+          const name = t.thumbs[slide.key];
+          return (
+            <li key={slide.key} className="min-w-0">
+              <button
+                type="button"
+                onClick={() => goToSlide(i)}
+                aria-label={`${name} ${t.goTo(i + 1, t.slides[slide.key].title)}`}
+                aria-current={active ? "true" : undefined}
+                className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                <img
+                  src={withBasePath(heroThumbSrc(slide.key))}
+                  width={heroThumbSize.width}
+                  height={heroThumbSize.height}
+                  alt=""
+                  draggable={false}
+                  decoding="async"
+                  className={`aspect-[4/3] w-full rounded-tag object-cover ring-card transition-shadow group-hover:ring-2 ${active ? "ring-[3px]" : ""}`}
+                />
+                <span className={`mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white md:text-[13px] ${active ? "font-bold" : ""}`}>{name}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
       {/* 切り替えたら、今の画像を読み上げる */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">
