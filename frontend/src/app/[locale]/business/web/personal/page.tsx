@@ -15,6 +15,8 @@ import { demoPath, previewImage, templateCopy, templateIds } from "@/data/webTem
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
+import PageToc from "@/components/layout/PageToc";
+import { personalToc } from "@/data/pageToc";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -51,6 +53,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <PageToc locale="ja" items={personalToc} />
       <SalesViewTracker product="web" />
       {/* 1 メッセージ: 最初の画面に、いまの価格と申込ボタン（申込ボタン 1 か所目） */}
       <section aria-labelledby="ws-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">

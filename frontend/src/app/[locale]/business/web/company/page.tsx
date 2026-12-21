@@ -12,6 +12,8 @@ import { pagePaths } from "@/data/site";
 import { previewImage } from "@/data/webTemplates";
 import { isLocale, localizedPath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import PageToc from "@/components/layout/PageToc";
+import { companyToc } from "@/data/pageToc";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -42,6 +44,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <PageToc locale={locale} items={companyToc[locale]} />
       <SalesViewTracker product="web" />
       {/* 1 価値提案 */}
       <section aria-labelledby="wc-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">

@@ -1227,6 +1227,64 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 縦に長い案内ページの目次（2026-12-22）：全部の項目を押して、飛んだ先の見出しが上の帯に隠れず、すぐ下に来るか
+{
+  await section("page-toc", async () => {
+    const all = ["ja", "en", "de", "fr", "es", "it"];
+    const pages = [["business/web/personal", ["ja"]], ["business/web/advisory", ["ja", "en"]], ["business/web/company", ["ja", "en"]], ["bowing", all], ["recording", all]];
+    for (const [vp, viewport] of [["w320", { width: 320, height: 640 }], ["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const button = page.locator('button.fixed[aria-haspopup="dialog"]');
+      const dialog = page.locator("main dialog[open]");
+      for (const [path, langs] of pages) {
+        for (const lang of langs) {
+          const name = `${vp}: ${lang}/${path} toc`;
+          await page.goto(`${base}/${lang}/${path}/`, { waitUntil: "networkidle" });
+          const screens = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
+          if (vp === "mobile") check(`${name} is on a long page`, screens > 6, screens.toFixed(1));
+          await button.click();
+          const links = await dialog.locator("ol a").count();
+          check(`${name} opens with items`, links >= 5, String(links));
+          const fit = await dialog.evaluate((d) => ({ wide: d.scrollWidth - d.clientWidth, right: Math.round(d.getBoundingClientRect().right - window.innerWidth) }));
+          check(`${name} has no horizontal overflow`, fit.wide <= 0 && fit.right <= 0, JSON.stringify(fit));
+          if (lang === "ja" || path === "bowing") await shot(page, `${vp}-${lang}-toc-${path.replaceAll("/", "-")}`, false);
+          const bad = [];
+          for (let i = 0; i < links; i++) {
+            if (i > 0) await button.click();
+            await dialog.locator("ol a").nth(i).click();
+            await page.waitForTimeout(80);
+            const r = await page.evaluate(() => {
+              const id = decodeURIComponent(location.hash.slice(1));
+              const el = document.getElementById(id);
+              const head = document.querySelector("header").getBoundingClientRect().bottom;
+              const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+              return { id, gap: el ? Math.round(el.getBoundingClientRect().top - head) : null, atEnd, focused: document.activeElement === el, open: !!document.querySelector("main dialog[open]") };
+            });
+            if (r.gap === null || r.gap < 0 || (r.gap > 40 && !r.atEnd) || !r.focused || r.open) bad.push(JSON.stringify(r));
+          }
+          check(`${name} jumps to every heading below the header`, bad.length === 0, bad.join(" "));
+          // もう一度開くと、今いる所に印が付く。Esc で閉じる
+          await button.click();
+          check(`${name} marks the current section`, (await dialog.locator('a[aria-current="location"]').count()) === 1);
+          await page.keyboard.press("Escape");
+          check(`${name} closes with Esc`, (await dialog.count()) === 0);
+        }
+      }
+      // 区切りごと飛ぶリンク（体験版からの戻り先 #designs など）も、上の帯に隠れない
+      for (const [path, id] of [["business/web/personal", "designs"], ["business/web/personal", "pricing"], ["business/web/company", "estimate"], ["bowing", "order"]]) {
+        await page.goto(`${base}/ja/${path}/#${id}`, { waitUntil: "networkidle" });
+        const gap = await page.evaluate((x) => Math.round(document.getElementById(x).getBoundingClientRect().top - document.querySelector("header").getBoundingClientRect().bottom), id);
+        check(`${vp}: ja/${path} #${id} is not under the header`, gap >= 0, String(gap));
+      }
+      await page.goto(`${base}/ja/lessons/`, { waitUntil: "networkidle" });
+      check(`${vp}: short page (lessons) has no toc`, (await button.count()) === 0);
+      await context.close();
+    }
+  });
+}
+
 // ホームページ制作の「3つのデザイン」の体験版：対象別の見本サイト（/sample-site/<名前>/）へ向くか、見本が崩れずに開くか（2026-12-21）
 {
   await section("web-design-samples", async () => {

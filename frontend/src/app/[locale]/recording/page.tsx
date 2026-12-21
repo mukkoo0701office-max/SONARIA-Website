@@ -27,7 +27,7 @@ export default async function RecordingPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceLd(locale, pagePaths.recording, dict.contentPages.recording.title, dict.contentPages.recording.lead)} />
-      <ContentPage locale={locale} copy={dict.contentPages.recording} image="recording" form={{ heading: dict.contentCta.apply, node: <ServiceOrderForm locale={locale} fixedService="recording" /> }}>
+      <ContentPage locale={locale} copy={dict.contentPages.recording} image="recording" toc form={{ heading: dict.contentCta.apply, node: <ServiceOrderForm locale={locale} fixedService="recording" /> }}>
           <ButtonLink href="#order">{dict.contentCta.apply}</ButtonLink>
           <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
           <ButtonLink href={localizedPath(locale, curatorPath)} variant="secondary">{dict.contentCta.profile}</ButtonLink>
