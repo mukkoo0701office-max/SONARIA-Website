@@ -18,14 +18,19 @@ export function createDemoLessonRepo(): LessonRepo {
   const students: Student[] = [
     { id: "st-a", studentNo: "ST-0001", status: "active", fullName: "デモ 花子", nameKana: "でも はなこ", email: "demo-hanako@example.com", phone: "090-0000-1234", instrument: "violin", applicantNote: null, adminNote: null, locale: "ja", createdAt: iso(), approvedAt: iso(), studentType: "existing" },
     { id: "st-b", studentNo: null, status: "pending", fullName: "デモ 太郎", email: "demo-taro@example.com", phone: "080-0000-5678", instrument: "cello", applicantNote: "大人の初心者です", adminNote: null, locale: "ja", createdAt: iso(), approvedAt: null, studentType: "new" },
+    // 「新規／既存」が未選択の生徒（レッスンの作り直しの前に登録。2026-12-21）。確定の前の知らせと、あとから新規にしたときの料金の付け替えを見る
+    { id: "st-c", studentNo: "ST-0002", status: "active", fullName: "デモ 次郎", nameKana: "でも じろう", email: "demo-jiro@example.com", phone: "090-0000-2468", instrument: "violin", applicantNote: null, adminNote: null, locale: "ja", createdAt: iso(), approvedAt: iso() },
   ];
   const contracts: (Contract & { studentId: string })[] = [
     { id: "ct-a1", studentId: "st-a", version: 1, plan: "monthly", unitPrice: null, monthlyFee: 20000, discount: 0, discountReason: "", minutes: 60, monthlyCount: 3, ticketCount: null, startDate: dayAfter(-30), note: "", createdAt: iso(), supersededAt: null },
+    { id: "ct-c1", studentId: "st-c", version: 1, plan: "single", unitPrice: 6000, monthlyFee: null, discount: 0, discountReason: "", minutes: 60, monthlyCount: null, ticketCount: null, startDate: dayAfter(-1), note: "", createdAt: iso(), supersededAt: null },
   ];
   const requests: LessonRequest[] = [
     { id: "lr-1", requestNo: "LR-DEMO-0001", status: "pending", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(3), from: "10:00", to: "20:00" }, { day: dayAfter(5), from: "12:00", to: "18:00" }, { day: dayAfter(9), from: "14:00", to: "20:00" }] },
     // 生徒登録と一緒に届いた希望日（承認待ちの生徒。申請の画面で承認と確定を 1 度にする。2026-12-19）
     { id: "lr-5", requestNo: "LR-DEMO-0005", status: "pending", enteredName: "デモ 太郎", enteredDigits: "0000", studentId: "st-b", createdAt: iso(), candidates: [{ day: dayAfter(6), from: "10:00", to: "18:00" }] },
+    { id: "lr-6", requestNo: "LR-DEMO-0006", status: "pending", enteredName: "デモ 次郎", enteredDigits: "2468", studentId: "st-c", createdAt: iso(), candidates: [{ day: dayAfter(8), from: "10:00", to: "18:00" }] },
+    { id: "lr-7", requestNo: "LR-DEMO-0007", status: "confirmed", enteredName: "デモ 次郎", enteredDigits: "2468", studentId: "st-c", createdAt: iso(), candidates: [{ day: dayAfter(10), from: "13:00", to: "18:00" }] },
     { id: "lr-2", requestNo: "LR-DEMO-0002", status: "unmatched", enteredName: "デモ はなこ", enteredDigits: "9999", studentId: null, createdAt: iso(), candidates: [{ day: dayAfter(4), from: "10:00", to: "20:00" }] },
     // 確定済み（これからのレッスン）と、実施済み（過去）
     { id: "lr-3", requestNo: "LR-DEMO-0003", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(2), from: "13:00", to: "18:00" }] },
@@ -39,6 +44,7 @@ export function createDemoLessonRepo(): LessonRepo {
   const bookings: Booking[] = [
     { id: "bk-3", requestId: "lr-3", studentId: "st-a", startsAt: at(dayAfter(2), "15:00"), endsAt: at(dayAfter(2), "16:00"), status: "booked", bookedAmount: 0 },
     { id: "bk-4", requestId: "lr-4", studentId: "st-a", startsAt: at(dayAfter(-5), "15:00"), endsAt: at(dayAfter(-5), "16:00"), status: "held", bookedAmount: 0 },
+    { id: "bk-7", requestId: "lr-7", studentId: "st-c", startsAt: at(dayAfter(10), "15:00"), endsAt: at(dayAfter(10), "16:00"), status: "booked", bookedAmount: 6000 },
   ];
   const receipts: Receipt[] = [];
   let issuer: ReceiptIssuer | null = { name: "STRAURA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };
@@ -264,9 +270,21 @@ export function createDemoLessonRepo(): LessonRepo {
       }
       await wait(null);
     },
+    // 本番の admin_lesson_set_student_type（20261221000039）と同じ: まだ受けていない最初のレッスンの初回の料金を合わせる
     async setStudentType(sid, type) {
       const s = students.find((x) => x.id === sid);
       if (s) s.studentType = type;
+      const mine = bookings.filter((b) => b.studentId === sid);
+      if (type === "new") {
+        const done = mine.some((b) => (b.firstLesson && (b.status === "booked" || b.status === "held")) || b.status === "held" || (b.status === "cancelled" && b.cancelCharged));
+        const next = mine.filter((b) => b.status === "booked").sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0];
+        if (!done && next) Object.assign(next, { firstLesson: true, bookedAmount: 1000 });
+      } else {
+        const ct = current(sid);
+        for (const b of mine.filter((x) => x.firstLesson && x.status === "booked")) {
+          Object.assign(b, { firstLesson: false, bookedAmount: ct && (ct.plan === "single" || ct.plan === "custom") ? Math.max((ct.unitPrice ?? 0) - ct.discount, 0) : 0 });
+        }
+      }
       await wait(null);
     },
     getLessonHome: async () => wait(home),

@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import { useAdmin, useAdminData } from "../AdminContext";
 import TimeWheel from "../TimeWheel";
-import { buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
+import { adminRoutes, buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import ManualMail from "./ManualMail";
 import PlacePicker, { placeReady } from "./PlacePicker";
@@ -203,6 +203,13 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
               ) : (
                 <p className="text-[13px]">{t.noStart}</p>
               ))}
+            {/* 「新規／既存」が未選択の生徒は初回の 1,000 円が付かないので、確定の前に知らせる（2026-12-21） */}
+            {d.student && !d.student.studentType && (
+              <p role="alert" className="text-[13px] font-bold">
+                {t.typeUnset}{" "}
+                <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{t.typeUnsetLink}</Link>
+              </p>
+            )}
             {cand && starts.length > 0 && (
               <div className="border-t border-line pt-3">
                 <PlacePicker idPrefix="sheet" value={place} onChange={setPlace} onHome={setHome} />

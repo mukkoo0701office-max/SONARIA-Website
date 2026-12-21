@@ -34,6 +34,12 @@ export default function StudentDetailView() {
     [],
   );
   const [msg, setMsg] = useState("");
+  const [changedRequest, setChangedRequest] = useState<string | null>(null);
+  // ふつうの知らせ。料金を付け替えたときのリンクは、その知らせのときだけ付ける（ほかの操作の文に残さない）
+  const say = (m: string) => {
+    setMsg(m);
+    setChangedRequest(null);
+  };
   const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [kana, setKana] = useState("");
@@ -73,7 +79,17 @@ export default function StudentDetailView() {
         {d && (
           <>
             <PageTitle title={`${d.student.fullName}${d.student.studentNo ? `（${d.student.studentNo}）` : ""}`} actions={<Badge tone={d.student.status === "active" ? "good" : d.student.status === "pending" ? "warn" : "neutral"}>{c.studentStatus[d.student.status]}</Badge>} />
-            {msg && <p role="status" className="rounded-control border border-[#9fd9a9] bg-[#eefaf0] px-3 py-2 text-[13px]">{msg}</p>}
+            {msg && (
+              <p role="status" className="whitespace-pre-wrap rounded-control border border-[#9fd9a9] bg-[#eefaf0] px-3 py-2 text-[13px]">
+                {msg}
+                {changedRequest && (
+                  <>
+                    {" "}
+                    <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(changedRequest)}`} className="text-navy underline">{t.priceChangedLink}</Link>
+                  </>
+                )}
+              </p>
+            )}
             {/* 連絡と契約の要点（よく使うものを先頭に） */}
             <section aria-label={t.info} className="grid gap-2 rounded-card border border-line bg-card px-4 py-3">
               <div className="flex flex-wrap gap-2">
@@ -115,7 +131,7 @@ export default function StudentDetailView() {
                 onSubmit={async (e) => {
                   e.preventDefault();
                   await repo!.lessons.setStudentKana(d.student.id, kana);
-                  setMsg(t.kanaSaved);
+                  say(t.kanaSaved);
                   data.reload();
                 }}
               >
@@ -141,11 +157,16 @@ export default function StudentDetailView() {
                     aria-pressed={d.student.studentType === k}
                     onClick={async () => {
                       try {
+                        // 新規／既存を変えると、まだ受けていない初回の料金が変わることがある（2026-12-21）。変わった予約を管理人に知らせる
+                        const before = new Map(d.bookings.filter((b) => b.status === "booked").map((b) => [b.id, b.bookedAmount]));
                         await repo!.lessons.setStudentType(d.student.id, k);
-                        setMsg(t.typeSaved);
+                        const fresh = await repo!.lessons.getStudent(d.student.id).catch(() => null);
+                        const changed = (fresh?.bookings ?? []).filter((b) => b.status === "booked" && before.has(b.id) && before.get(b.id) !== b.bookedAmount);
+                        setMsg(changed.length ? changed.map((b) => t.priceChanged(fmtWhen(b), b.bookedAmount, b.firstLesson === true)).join("\n") : t.typeSaved);
+                        setChangedRequest(changed[0]?.requestId ?? null);
                         data.reload();
                       } catch {
-                        setMsg(t.typeFailed);
+                        say(t.typeFailed);
                       }
                     }}
                     className={`min-h-[44px] rounded-full border px-4 text-[14px] ${d.student.studentType === k ? "border-navy bg-navy font-semibold text-white" : "border-line bg-card"}`}
@@ -158,7 +179,7 @@ export default function StudentDetailView() {
             </section>
 
             {/* 生徒ごとのレッスン場所（自宅／出張。2026-12-19）。確定のときの初期値になる */}
-            <StudentPlaceCard key={d.student.id} studentId={d.student.id} initial={d.student.placeKind === "other" && d.student.placeText ? { kind: "other", text: d.student.placeText } : { kind: "home" }} onSaved={(m) => { setMsg(m); data.reload(); }} />
+            <StudentPlaceCard key={d.student.id} studentId={d.student.id} initial={d.student.placeKind === "other" && d.student.placeText ? { kind: "other", text: d.student.placeText } : { kind: "home" }} onSaved={(m) => { say(m); data.reload(); }} />
 
             {d.student.status === "pending" && pending.length > 0 && (
               <Card title={c.place.approveHere}>
@@ -177,7 +198,7 @@ export default function StudentDetailView() {
                   submitLabel={t.approve}
                   onSubmit={async (v) => {
                     const s = await repo!.lessons.approveStudent(d.student.id, v);
-                    setMsg(`${t.approve}: ${s.studentNo}`);
+                    say(`${t.approve}: ${s.studentNo}`);
                     data.reload();
                   }}
                 />
@@ -220,7 +241,7 @@ export default function StudentDetailView() {
                                 className={buttonPrimary}
                                 onClick={async () => {
                                   await repo!.lessons.markHeld(b.requestId);
-                                  setMsg(c.manage.heldDone);
+                                  say(c.manage.heldDone);
                                   data.reload();
                                 }}
                               >
@@ -293,7 +314,7 @@ export default function StudentDetailView() {
                   <details className="mt-3">
                     <summary className="cursor-pointer text-[13px] font-bold">{t.contractChange}</summary>
                     <div className="mt-3">
-                      <ContractForm idPrefix="change" initial={current} submitLabel={t.save} onSubmit={async (v) => { await repo!.lessons.saveContract(d.student.id, v); setMsg(t.save); data.reload(); }} />
+                      <ContractForm idPrefix="change" initial={current} submitLabel={t.save} onSubmit={async (v) => { await repo!.lessons.saveContract(d.student.id, v); say(t.save); data.reload(); }} />
                     </div>
                   </details>
                 )}

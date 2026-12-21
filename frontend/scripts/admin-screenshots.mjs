@@ -560,6 +560,22 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   // 新規／既存（2026-12-19）。デモの花子は既存の生徒
   check(`${vp}: student page shows new or current student`, (await page.locator('button[aria-pressed="true"]', { hasText: "既存の生徒" }).count()) === 1 && (await page.locator('button[aria-pressed="false"]', { hasText: "新規の生徒" }).count()) === 1);
   });
+  // 「新規／既存」が未選択の生徒（2026-12-21）: 確定の前に知らせる。あとから新規にすると、まだ受けていない最初のレッスンが初回（1,000 円）になり、知らせが出る
+  await section("type-unset", async () => {
+  await page.goto(`${base}/admin/lessons/detail/?id=lr-6`, { waitUntil: "networkidle" });
+  await page.locator("ul.tabular-nums button").first().click().catch(() => {});
+  await page.locator("#start-time").waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: request warns when new or current is not chosen`, (await page.locator('[role="alert"]', { hasText: "「新規／既存」が未選択です" }).count()) === 1);
+  await noOverflow(page, `${vp} request type unset`);
+  await shot(page, `${vp}-lesson-request-type-unset`);
+  await page.goto(`${base}/admin/students/detail/?id=st-c`, { waitUntil: "networkidle" });
+  await page.locator("button", { hasText: "新規の生徒" }).first().click();
+  const changedMsg = page.locator('[role="status"]', { hasText: "初回（¥1,000）にしました" });
+  await changedMsg.waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: choosing new later makes the first lesson ¥1,000 and asks to tell the student`, (await changedMsg.count()) === 1 && (await changedMsg.locator("a", { hasText: "その予約を開く" }).count()) === 1);
+  await noOverflow(page, `${vp} student type changed`);
+  await shot(page, `${vp}-student-type-changed`);
+  });
   await section("calendar-lessons", async () => {
   // カレンダー: 週・日に切り替え
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });

@@ -270,6 +270,13 @@ export default function LessonRequestDetailView() {
                     <p className="text-[13px] font-bold">{minutes ? t.noStart : d.student?.status === "pending" ? t.noContractPending : t.noContract}</p>
                   )}
                   {overlaps.map((b) => <p key={b.id} role="alert" className="text-[13px] font-bold">{t.overlap(`${b.studentName} ${tokyoHm(b.startsAt)}〜${tokyoHm(b.endsAt)}`)}</p>)}
+                  {/* 「新規／既存」が未選択の生徒（作り直しの前に登録）は初回の 1,000 円が付かないので、確定の前に知らせる（2026-12-21） */}
+                  {d.request.status === "pending" && d.student && !d.student.studentType && (
+                    <p role="alert" className="text-[13px] font-bold">
+                      {t.typeUnset}{" "}
+                      <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{t.typeUnsetLink}</Link>
+                    </p>
+                  )}
                   {minutes && starts.length > 0 && d.request.status === "pending" && (
                     <div className="mt-2 border-t border-line pt-3">
                       <PlacePicker idPrefix="detail" value={place} onChange={setPlace} onHome={setHome} />
