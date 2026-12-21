@@ -6,7 +6,9 @@
 // 不変ルール:
 //   - 旧プラン（テンプレート＋説明書 9,800 円・対面サポート付き 19,800 円）の価格・文言を出さない（0013）
 //   - 料金はここに持たない（正本はデータベース。表示は data/webSales.ts と販売ページ）
-//   - 体験版（/template-demo/<id>/）は templates/ から postbuild で組み立てる。フォームは送信しない
+//   - 体験版のリンクは、そのデザインで作った対象別の見本サイト（/sample-site/<名前>/。web-kit/samples/ から postbuild で組み立てる。
+//     実際の制作と同じ部品で動く。架空の内容・noindex・フォームは送信しない）へ向ける（2026-12-21 向山さんの指示）。
+//     旧体験版（/template-demo/<id>/。templates/ から組み立て）は、外からのリンクのために組み立てだけ残す
 //   - 未完成の機能を完成済みとして書かない（AI による更新は「編集・確認・公開の手順が要る」と明記する）
 //   - 法人は未設立。法人格を名乗らない
 // 注: Node のテストからも読むため、値の import をしない（型だけ）
@@ -18,15 +20,18 @@ export const templateSalesPath = "/business/web/templates/";
 export type TemplateId = "classic" | "modern" | "natural";
 export const templateIds: readonly TemplateId[] = ["classic", "modern", "natural"];
 
-/** 体験版の URL（basePath なし。リンクでは withBasePath を通す） */
+/** デザインごとの見本サイト（web-kit/samples/ の名前）。見本はそれぞれこのデザインで作っている */
+export const sampleSiteOf: Record<TemplateId, string> = { classic: "shop", modern: "artist", natural: "school" };
+
+/** 体験版（見本サイト）の URL（basePath なし。リンクでは withBasePath を通す） */
 export function demoPath(id: TemplateId): string {
-  return `/template-demo/${id}/`;
+  return `/sample-site/${sampleSiteOf[id]}/`;
 }
 export function previewImage(id: TemplateId): { src: string; width: number; height: number } {
   return { src: `/images/templates/${id}-preview.jpg`, width: 960, height: 600 };
 }
 
-type TemplateCopy = { name: string; tagline: string; for: string; features: readonly string[]; previewAlt: string };
+type TemplateCopy = { name: string; tagline: string; for: string; sample: string; features: readonly string[]; previewAlt: string };
 
 type Copy = {
   meta: { title: string; description: string };
@@ -63,23 +68,26 @@ const ja: Copy = {
     classic: {
       name: "Classic",
       tagline: "上品で落ち着いた、正統派のデザイン",
-      for: "クラシックの演奏家・音楽講師・個人音楽教室",
-      features: ["アイボリーと白に、控えめなゴールド", "縦書きの見出しと五線の罫", "額装したような写真の見せ方"],
-      previewAlt: "Classic テンプレートのトップページ。額装したヴァイオリンの写真と縦書きの見出し",
+      for: "クラシックの演奏家・音楽講師・楽器店・工房",
+      sample: "見本：楽器店・工房のホームページ（架空）",
+      features: ["アイボリーと白に、控えめなゴールド", "細い罫線と、余白を広くとった落ち着いた配置", "左に見出し、右に写真のカタログのような見せ方"],
+      previewAlt: "Classic で作った見本（楽器店・工房）のトップページ。左に大きな見出し、右に明るい試弾室のピアノの写真",
     },
     modern: {
       name: "Modern",
       tagline: "大胆な写真と、シャープな文字組み",
       for: "ソリスト・アーティスト・現代的な演奏家",
+      sample: "見本：若手の音楽家のホームページ（架空）",
       features: ["白と黒だけのモノトーン", "画面いっぱいの白黒写真に大きな名前", "公演の日付を大きな数字で"],
-      previewAlt: "Modern テンプレートのトップページ。白黒のホールの写真に大きな名前",
+      previewAlt: "Modern で作った見本（若手の音楽家）のトップページ。白黒のホールの写真に、画面いっぱいの名前",
     },
     natural: {
       name: "Natural",
       tagline: "明るく、親しみやすい雰囲気",
       for: "初心者向けの音楽教室・個人レッスン・地域の教室",
+      sample: "見本：音楽教室・講師のホームページ（架空）",
       features: ["はちみつ色と日だまりの黄色", "やわらかい形の写真と丸いボタン", "安心感のある、わかりやすい画面"],
-      previewAlt: "Natural テンプレートのトップページ。やわらかい形に切り抜いたレッスン室の写真と丸ゴシックの見出し",
+      previewAlt: "Natural で作った見本（音楽教室・講師）のトップページ。丸く切り抜いたピアノを弾く手元の写真と、中央寄せの見出し",
     },
   },
   ai: {
@@ -115,23 +123,26 @@ const en: Copy = {
     classic: {
       name: "Classic",
       tagline: "Elegant, calm and timeless",
-      for: "Classical performers, music teachers and private studios",
-      features: ["Ivory and white with a touch of gold", "Vertical headings and stave-line rules", "Photos presented like framed prints"],
-      previewAlt: "Home page of the Classic template, with a framed violin photo and a vertical heading",
+      for: "Classical performers, music teachers, instrument shops and workshops",
+      sample: "Sample: a piano shop and workshop (fictional, in Japanese)",
+      features: ["Ivory and white with a touch of gold", "Fine rules and a calm, spacious layout", "Heading on the left, photo on the right, like a catalogue"],
+      previewAlt: "Home page of the Classic sample (a piano shop and workshop), with a large heading and a bright piano room photo",
     },
     modern: {
       name: "Modern",
       tagline: "Bold photos, sharp typography",
       for: "Soloists, artists and contemporary performers",
+      sample: "Sample: a young musician (fictional, in Japanese)",
       features: ["Strictly black and white", "Full-width monochrome photo with your name at full size", "Concert dates set in large figures"],
-      previewAlt: "Home page of the Modern template, with a monochrome concert hall photo and a large name",
+      previewAlt: "Home page of the Modern sample (a young musician), with a monochrome concert hall photo and a full-width name",
     },
     natural: {
       name: "Natural",
       tagline: "Bright, warm and welcoming",
       for: "Beginner-friendly music schools, private lessons and local studios",
+      sample: "Sample: a music school and teacher (fictional, in Japanese)",
       features: ["Honey and sunshine-yellow tones", "Softly shaped photos and rounded buttons", "Clear, reassuring layout"],
-      previewAlt: "Home page of the Natural template, with a softly shaped lesson room photo and rounded headings",
+      previewAlt: "Home page of the Natural sample (a music school), with a round photo of hands at the piano and a centred heading",
     },
   },
   ai: {

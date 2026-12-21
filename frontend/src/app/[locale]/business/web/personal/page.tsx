@@ -283,7 +283,7 @@ export default async function Page({ params }: Props) {
 }
 
 // 3つのデザインのカード（日英で共通）。申込ボタンは最初の画面と最後の 2 か所だけにするため、ここには体験版へのリンクだけを置く
-// （体験版からの申込は、デザインを選んだ状態で申込フォームを開く。templates/build.mjs）
+// 体験版は、そのデザインで作った対象別の見本サイト（/sample-site/<名前>/。data/webTemplates.ts の sampleSiteOf）
 function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
   return (
@@ -307,6 +307,7 @@ function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Lo
                   <span className="font-semibold text-muted">{forLabel}: </span>
                   {c.for}
                 </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.sample}</p>
                 <div className="mt-auto pt-5">
                   <a href={withBasePath(demoPath(id))} className="flex min-h-12 w-full items-center justify-center rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
                     {demoLabel}

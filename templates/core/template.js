@@ -790,7 +790,9 @@
       renderCart();
     }
     showProducts();
-    var how = o.howTo ? section("shop-how", o.howTo.heading, h("ol", { class: "steps steps-cards" }, o.howTo.steps.map(function (s) { return h("li", { text: s }); }))) : null;
+    // ご注文の流れは content.js の shop.howTo に書く（以前は order.howTo を読んでいて表示されなかった）
+    var hw = x.howTo || o.howTo;
+    var how = hw ? section("shop-how", hw.heading, h("ol", { class: "steps steps-cards" }, hw.steps.map(function (s) { return h("li", { text: s }); }))) : null;
     return [pageHead("shop"), h("section", { class: "section shop", "aria-label": C.nav.shop }, main), how, dialog, live];
   }
 
