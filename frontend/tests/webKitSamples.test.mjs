@@ -76,6 +76,8 @@ test("sample-site: 3 つの見本を out/sample-site/<名前>/ に組み立て�
       assert.ok(!/\s(?:href|src)="\//.test(html), `${name}/${f}: / で始まるリンクがある`);
       assert.ok(!/<(?:script|img|link|iframe)\b[^>]*\s(?:src|href)="(?:https?:)?\/\//.test(html), `${name}/${f}: 外部のファイルを読み込んでいる`);
       assert.ok(!/<form[^>]*\saction=/.test(html), `${name}/${f}: フォームに送信先がある`);
+      // STRAURA の体験版の帯：制作のページへ戻る・このデザインで申し込む（相対のパス）
+      assert.match(html, /<aside class="straura-demo-band"[\s\S]*href="(?:\.\.\/)+ja\/business\/web\/apply\/\?template=(?:classic|modern|natural)&amp;from=demo"[\s\S]*href="(?:\.\.\/)+ja\/business\/web\/personal\/#designs"/, `${name}/${f}: 体験版の帯がない`);
     }
   }
 });

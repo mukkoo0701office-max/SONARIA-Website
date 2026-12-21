@@ -1227,6 +1227,40 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// ホームページ制作の「3つのデザイン」の体験版：対象別の見本サイト（/sample-site/<名前>/）へ向くか、見本が崩れずに開くか（2026-12-21）
+{
+  await section("web-design-samples", async () => {
+    const samples = { classic: "shop", modern: "artist", natural: "school" };
+    for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      // スクロールで出てくる部品も全体の画像に写るよう、動きを止めて撮る
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const hrefs = await page.locator("#designs a").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")))]);
+      check(`${vp}: web/personal designs link to the 3 sample sites`, Object.values(samples).every((n) => hrefs.some((h) => h.endsWith(`/sample-site/${n}/`))) && !hrefs.some((h) => h.includes("/template-demo/")), hrefs.join(" "));
+      await page.locator("#designs").scrollIntoViewIfNeeded();
+      await page.locator("#designs").screenshot({ path: `${outDir}/${vp}-ja-web-designs.png` });
+      for (const name of Object.values(samples)) {
+        const res = await page.goto(`${base}/sample-site/${name}/`, { waitUntil: "networkidle" });
+        check(`${vp}: sample ${name} opens`, res?.status() === 200, String(res?.status()));
+        check(`${vp}: sample ${name} is noindex`, (await page.locator('meta[name="robots"][content="noindex"]').count()) === 1);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${vp}: sample ${name} has no horizontal overflow`, overflow <= 0, String(overflow));
+        // 体験版の帯から、デザインを選んだ申込フォームと、制作のページへ戻れる
+        const design = Object.keys(samples).find((k) => samples[k] === name);
+        check(`${vp}: sample ${name} band links to apply (${design}) and back`, (await page.locator(`.straura-demo-band a[href*="/ja/business/web/apply/?template=${design}&from=demo"]`).count()) === 1 && (await page.locator('.straura-demo-band a[href$="/ja/business/web/personal/#designs"]').count()) === 1);
+        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}-top.png` });
+        await page.screenshot({ path: `${outDir}/${vp}-sample-${name}.png`, fullPage: true });
+      }
+      check(`${vp}: design samples have no errors`, errors.length === 0, errors.join(" | "));
+      await context.close();
+    }
+  });
+}
+
 // 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
 // 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
 {
