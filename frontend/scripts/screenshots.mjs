@@ -1175,7 +1175,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await section("web-design-samples", async () => {
     const samples = { classic: "shop", modern: "artist", natural: "school" };
     for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
-      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      // スクロールで出てくる部品も全体の画像に写るよう、動きを止めて撮る
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -1191,6 +1192,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${vp}: sample ${name} is noindex`, (await page.locator('meta[name="robots"][content="noindex"]').count()) === 1);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         check(`${vp}: sample ${name} has no horizontal overflow`, overflow <= 0, String(overflow));
+        // 体験版の帯から、デザインを選んだ申込フォームと、制作のページへ戻れる
+        const design = Object.keys(samples).find((k) => samples[k] === name);
+        check(`${vp}: sample ${name} band links to apply (${design}) and back`, (await page.locator(`.straura-demo-band a[href*="/ja/business/web/apply/?template=${design}&from=demo"]`).count()) === 1 && (await page.locator('.straura-demo-band a[href$="/ja/business/web/personal/#designs"]').count()) === 1);
         await page.screenshot({ path: `${outDir}/${vp}-sample-${name}-top.png` });
         await page.screenshot({ path: `${outDir}/${vp}-sample-${name}.png`, fullPage: true });
       }

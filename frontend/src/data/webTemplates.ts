@@ -68,9 +68,9 @@ const ja: Copy = {
     classic: {
       name: "Classic",
       tagline: "上品で落ち着いた、正統派のデザイン",
-      for: "クラシックの演奏家・音楽講師・個人音楽教室",
+      for: "クラシックの演奏家・音楽講師・楽器店・工房",
       sample: "見本：楽器店・工房のホームページ（架空）",
-      features: ["アイボリーと白に、控えめなゴールド", "縦書きの見出しと五線の罫", "額装したような写真の見せ方"],
+      features: ["アイボリーと白に、控えめなゴールド", "細い罫線と、余白を広くとった落ち着いた配置", "左に見出し、右に写真のカタログのような見せ方"],
       previewAlt: "Classic で作った見本（楽器店・工房）のトップページ。左に大きな見出し、右に明るい試弾室のピアノの写真",
     },
     modern: {
@@ -123,9 +123,9 @@ const en: Copy = {
     classic: {
       name: "Classic",
       tagline: "Elegant, calm and timeless",
-      for: "Classical performers, music teachers and private studios",
+      for: "Classical performers, music teachers, instrument shops and workshops",
       sample: "Sample: a piano shop and workshop (fictional, in Japanese)",
-      features: ["Ivory and white with a touch of gold", "Vertical headings and stave-line rules", "Photos presented like framed prints"],
+      features: ["Ivory and white with a touch of gold", "Fine rules and a calm, spacious layout", "Heading on the left, photo on the right, like a catalogue"],
       previewAlt: "Home page of the Classic sample (a piano shop and workshop), with a large heading and a bright piano room photo",
     },
     modern: {
