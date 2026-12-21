@@ -119,6 +119,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.goBack();
     await page.locator("h1", { hasText: "ホーム" }).waitFor();
     const dayLink = page.locator('section[aria-labelledby="dash-upcoming"] a[href*="/admin/calendar/?date="]').first();
+    // 今後の予定のカードはデータを読んでから出るので、出るまで待つ
+    await dayLink.waitFor({ timeout: 8000 }).catch(() => {});
     if ((await dayLink.count()) > 0) {
       const href = await dayLink.getAttribute("href");
       const date = /date=(\d{4}-\d{2}-\d{2})/.exec(href ?? "")?.[1] ?? "";
