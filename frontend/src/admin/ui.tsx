@@ -16,6 +16,8 @@ export const adminRoutes = {
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",
   students: "/admin/students/",
+  // 生徒管理の設定（メールの署名・自宅の場所・登録のお礼・領収書の発行者。めったに変えないので一覧とは別の画面。2026-12-21）
+  studentSettings: "/admin/students/settings/",
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",

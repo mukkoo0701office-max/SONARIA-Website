@@ -496,10 +496,14 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     `${subject} / ${body.slice(0, 20)}`,
   );
   await shot(page, `${vp}-welcome-student`, false);
-  // 生徒管理の下の文例の欄にも標準の文面が見える
+  // 署名・自宅の場所・文例は生徒の一覧には出さず、設定の画面に置く（2026-12-21）。一覧の下のリンクから移る
   await page.goto(`${base}/admin/students/`, { waitUntil: "networkidle" });
+  await page.locator("h1").first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: students list has no settings cards`, (await page.locator("#lesson-home-text, #welcome-body, #mail-signature").count()) === 0);
+  await page.locator("a", { hasText: "メールの署名・自宅の場所・登録のお礼・領収書の設定" }).click();
+  await page.waitForURL(/\/admin\/students\/settings\/$/, { timeout: 5000 }).catch(() => {});
   await page.locator("#welcome-body").waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: students page has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1);
+  check(`${vp}: student settings has the home lesson place`, (await page.locator("#lesson-home-text").count()) === 1 && (await page.locator("#mail-signature").count()) === 1);
   check(`${vp}: welcome card shows the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("{レッスン場所の案内}"));
   // 保存した文例は「標準の文面に戻す」で戻せる
   await page.fill("#welcome-body", "（デモの古い文例）");
@@ -509,6 +513,12 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: welcome card restores the standard text`, ((await page.locator("#welcome-body").inputValue().catch(() => "")) ?? "").includes("初回のレッスンは1,000円です。"));
   await page.locator("#welcome-body").scrollIntoViewIfNeeded().catch(() => {});
   await shot(page, `${vp}-welcome-settings`, false);
+  await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
+  // 承認待ちの生徒（デモの太郎）の予約申請は、案件の一覧から生徒のページへ飛ぶ（2026-12-21）
+  await page.goto(`${base}/admin/inquiries/`, { waitUntil: "networkidle" });
+  const taroReq = page.locator('a[href*="/admin/students/detail/?id=st-b"]', { hasText: "デモ 太郎" });
+  await taroReq.first().waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: pending student's request opens the student page`, (await taroReq.count()) >= 1 && (await page.locator('a[href*="/admin/lessons/detail/?id=lr-5"]').count()) === 0);
   await page.goto(`${base}/admin/students/detail/?id=st-a`, { waitUntil: "networkidle" });
   // 新規／既存（2026-12-19）。デモの花子は既存の生徒
   check(`${vp}: student page shows new or current student`, (await page.locator('button[aria-pressed="true"]', { hasText: "既存の生徒" }).count()) === 1 && (await page.locator('button[aria-pressed="false"]', { hasText: "新規の生徒" }).count()) === 1);

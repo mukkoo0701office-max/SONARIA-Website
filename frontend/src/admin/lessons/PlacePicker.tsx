@@ -2,7 +2,7 @@
 
 // 確定のときのレッスン場所（2026-12-19 運営者の指示）。
 // 「自宅」か「その他」の2択で、基本は自宅。その他は管理人が場所の名前や住所を打ち、打ったものは覚えて次から選べる（確定したときにサーバーが覚える）。
-// 自宅の文章は「生徒管理」の下で登録する（住所はリポジトリに置かない）。未登録のまま自宅は選べない
+// 自宅の文章は「生徒管理」の設定の画面で登録する（住所はリポジトリに置かない）。未登録のまま自宅は選べない
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin } from "../AdminContext";
@@ -55,7 +55,7 @@ export default function PlacePicker({ idPrefix, value, onChange, onHome }: { idP
         ) : (
           <p role="alert" className="text-[13px] font-semibold text-[#8a1c1c]">
             {t.homeMissing}{" "}
-            <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
+            <Link href={`${adminRoutes.studentSettings}#lesson-home`} className="underline">
               {t.homeSet}
             </Link>
           </p>

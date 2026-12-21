@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { useScrollRestore, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
+import { useScrollRestore, BackButton, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented, Table, adminRoutes } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import { welcomeDefault, type WelcomeMail } from "./welcomeMail";
 
@@ -76,10 +76,26 @@ export default function StudentsView() {
         </div>
         {list.length === 0 && <p className="text-[13px] text-muted">{t.empty}</p>}
       </LoadState>
-      {repo && <IssuerCard />}
-      {repo && <SignatureCard />}
+      {/* 署名・自宅の場所・登録のお礼・領収書の発行者はめったに変えないので、別の画面に置く（2026-12-21 運営者の指示） */}
+      <p className="text-[13px]">
+        <Link href={adminRoutes.studentSettings} className="text-navy underline">{t.settingsLink}</Link>
+      </p>
+    </div>
+  );
+}
+
+/** 生徒管理の設定（メールの署名・自宅のレッスン場所・登録のお礼・領収書の発行者） */
+export function StudentSettingsView() {
+  const { locale, repo } = useAdmin();
+  const t = lessonAdminCopy(locale).students;
+  return (
+    <div className="grid gap-4">
+      <BackButton fallback={adminRoutes.students} label={t.settingsBack} />
+      <PageTitle title={t.settingsTitle} lead={t.settingsLead} />
       {repo && <HomePlaceCard />}
+      {repo && <SignatureCard />}
       {repo && <WelcomeCard />}
+      {repo && <IssuerCard />}
     </div>
   );
 }

@@ -98,7 +98,7 @@ export default function StudentDetailView() {
               {!d.student.studentType && <p className="text-[12px] text-muted">{t.inviteNeedsType}</p>}
               {invite.data && welcomeOffered(d.student.studentType) && !invite.data.home.trim() && (
                 <p className="text-[12px] text-muted">
-                  <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
+                  <Link href={`${adminRoutes.studentSettings}#lesson-home`} className="underline">
                     {t.inviteNone}
                   </Link>
                 </p>
