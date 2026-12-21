@@ -768,6 +768,7 @@ export type Dictionary = {
       scoresTitle: string;
       scoresLead: string;
       scoresLeadRemote: string;
+      arrangementsNav: string; // 楽器違いの版がある作品の、楽器ごとの欄へ飛ぶリンクの見出し
       publisher: string;
       year: string;
       editor: string;

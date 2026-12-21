@@ -1369,6 +1369,7 @@ export const en: Dictionary = {
       scoresTitle: "Sheet music (PDF)",
       scoresLead: "PDFs are not loaded until you open a preview. On a smartphone, “Open in browser” works best.",
       scoresLeadRemote: "The first page of each file is shown. Download the PDF to view the full score.",
+      arrangementsNav: "Choose your instrument",
       publisher: "Publisher",
       year: "Year",
       editor: "Editor",

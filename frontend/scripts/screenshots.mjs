@@ -1192,9 +1192,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
       });
       check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
-      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない
+      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない（ヒーローは左右2列の div で包むので、section の中の最初の p を見る）
       const eyebrow = await page.evaluate(() => {
-        const p = document.querySelector("main section[aria-labelledby='ws-title'] > p");
+        const p = document.querySelector("main section[aria-labelledby='ws-title'] p");
         return [...(p?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) }));
       });
       check(`${width}: web/personal eyebrow is split into words`, eyebrow.length >= 2, String(eyebrow.length));
@@ -1380,6 +1380,34 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       }
       await context.close();
     }
+  });
+}
+
+// 楽器違いの版（2026-12-21 運営者の指示「各楽器のアレンジを1ページに」）。コル・ニドライで「楽器を選ぶ」のボタンが楽器の数だけ出て、
+// 押すとその楽器の見出しがヘッダーに隠れずに見え、スマホの幅ではみ出さないか
+{
+  await section("work-arrangements", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.goto(`${base}/ja/scores/bruch-kol-nidrei/`, { waitUntil: "networkidle" });
+    const nav = page.locator('nav[aria-labelledby="arrangements-nav"]');
+    const links = await nav.locator("a").count();
+    check("390: kol nidrei shows 3 instrument links", links === 3, String(links));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check("390: kol nidrei has no horizontal overflow", overflow <= 0, String(overflow));
+    await nav.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${outDir}/mobile-ja-work-arrangements.png` });
+    await nav.locator("a", { hasText: "ヴィオラとピアノ" }).click();
+    await page.waitForTimeout(400);
+    const pos = await page.evaluate(() => {
+      const h = document.querySelector("#arr-viola-piano h3")?.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      return { top: h ? h.top : -1, headerBottom: header ? header.bottom : 0 };
+    });
+    check("390: viola heading is not hidden under the header", pos.top >= pos.headerBottom && pos.top < 844, JSON.stringify(pos));
+    await page.screenshot({ path: `${outDir}/mobile-ja-work-arrangements-jump.png` });
+    await context.close();
   });
 }
 

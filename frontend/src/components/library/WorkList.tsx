@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDictionary } from "@/data/dictionaries";
+import { workScorings } from "@/data/scores/arrangements";
 import { catalogSuffix, composerOf, workLocales } from "@/data/scores/catalog";
 import type { Work } from "@/data/scores/types";
 import { tr, localizedPath, type Locale } from "@/lib/i18n";
@@ -24,7 +25,7 @@ export default function WorkList({ works, locale, showComposer = true }: { works
               <span className="block text-[15px] font-bold leading-snug">{tr(w.title, locale)}</span>
               <span className="mt-1 block text-xs text-muted">
                 {showComposer && <>{tr(c.short ?? c.name, locale)} ・ </>}
-                {t.scoring[w.scoring]}
+                {workScorings(w).map((s) => t.scoring[s]).join(locale === "ja" ? "・" : " / ")}
                 {catalogSuffix(w, tr(w.title, locale)) && <> ・ {catalogSuffix(w, tr(w.title, locale))}</>} ・ PDF {files}
                 {jaOnly && <> ・ {t.onlyJapanese}</>}
               </span>

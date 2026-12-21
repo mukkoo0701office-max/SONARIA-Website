@@ -107,7 +107,8 @@ export default function ShareListView({ copy, locale, links, ad }: { copy: Copy;
           <ul className="mt-2 grid gap-2.5">
             {list.items.map((it, i) => {
               const w = index?.[it.w];
-              const asset = w?.e[it.e]?.a[it.a];
+              // 版の分け方が変わっても（楽器違いの版を分けたときなど）、同じファイルを作品の中から探す
+              const asset = w?.e[it.e]?.a[it.a] ?? (w ? Object.values(w.e).map((x) => x.a[it.a]).find(Boolean) : undefined);
               const url = asset ? (asset[1].startsWith("/") ? withBasePath(asset[1]) : asset[1]) : null;
               return (
                 <li key={`${it.w}~${it.e}~${it.a}~${i}`} className="rounded-card border border-line bg-card p-4">

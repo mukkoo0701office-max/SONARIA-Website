@@ -1400,6 +1400,7 @@ export const ja: Dictionary = {
       scoresTitle: "楽譜（PDF）",
       scoresLead: "プレビューを開くまで PDF は読み込みません。スマートフォンでは「ブラウザで開く」が便利です。",
       scoresLeadRemote: "各ファイルの1ページ目を表示しています。PDF はダウンロードしてご覧ください。",
+      arrangementsNav: "楽器を選ぶ",
       publisher: "出版社",
       year: "出版年",
       editor: "校訂・編集",

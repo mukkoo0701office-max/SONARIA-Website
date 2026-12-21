@@ -24,13 +24,13 @@ export default function CompanyOverview({ locale, className }: { locale: Locale;
         <p className="mt-4 text-[13px] leading-relaxed text-muted">{t.capabilities.note}</p>
       </section>
 
-      <section aria-labelledby="wc-price" className="mt-12 print:break-inside-avoid">
+      <section aria-labelledby="wc-price" className="mt-8 print:break-inside-avoid">
         <SectionHeading id="wc-price">{t.price.heading}</SectionHeading>
         <p className="mt-4 text-[20px] font-bold text-navy">{companyPriceLabel(priceRange, locale)}</p>
         <p className="mt-2 text-[14px] leading-relaxed">{t.price.body}</p>
       </section>
 
-      <section aria-labelledby="wc-works" className="mt-12 print:break-inside-avoid">
+      <section aria-labelledby="wc-works" className="mt-8 print:break-inside-avoid">
         <SectionHeading id="wc-works">{t.works.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 print:grid-cols-2">
@@ -49,7 +49,7 @@ export default function CompanyOverview({ locale, className }: { locale: Locale;
         </div>
       </section>
 
-      <section aria-labelledby="wc-flow" className="mt-12 print:break-inside-avoid">
+      <section aria-labelledby="wc-flow" className="mt-8 print:break-inside-avoid">
         <SectionHeading id="wc-flow">{t.flow.heading}</SectionHeading>
         <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-3">
           {t.flow.steps.map((s, i) => (

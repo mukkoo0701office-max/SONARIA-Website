@@ -45,6 +45,8 @@ jobs:
       APPLE_CALDAV_CALENDAR: ${{ vars.APPLE_CALDAV_CALENDAR }}
       # 生徒へのメールの送信元（例: SONARIA <lesson@認証済みのドメイン>）。公開してよい値なので Variables
       LESSON_MAIL_FROM: ${{ vars.LESSON_MAIL_FROM }}
+      # 任意: 管理画面から送る案件の返信に、お客さまが返事をしたときの届き先（Reply-To）。無ければ ADMIN_NOTIFY_EMAIL を使う
+      REPLY_MAIL_REPLY_TO: ${{ vars.REPLY_MAIL_REPLY_TO }}
       # 任意: カード決済（Stripe）。本番の鍵（sk_live_…）は Variables の STRIPE_ALLOW_LIVE=true があるときだけ登録する（関数の側でも同じ条件で拒否する）
       # 管理画面の「アクセス」（GA4 Data API・読み取りのみ。supabase/functions/analytics）
       GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID || vars.GA4_PROPERTY_ID }}
@@ -118,6 +120,10 @@ jobs:
             echo "テスト送信の合言葉: 設定しました"
           else
             echo "::notice::テスト送信の合言葉（Secrets の TEST_SUBMIT_TOKEN）が未登録です。テスト送信は使えません"
+          fi
+          if [ -n "$REPLY_MAIL_REPLY_TO" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" $Y "REPLY_MAIL_REPLY_TO=$REPLY_MAIL_REPLY_TO"
+            echo "案件の返信の返事の届き先: 設定しました"
           fi
           if [ -n "$LESSON_MAIL_FROM" ]; then
             supabase secrets set --project-ref "$PROJECT_REF" $Y "LESSON_MAIL_FROM=$LESSON_MAIL_FROM"
@@ -221,6 +227,8 @@ jobs:
           supabase functions deploy ads --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy lesson-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
+          # 案件への返信を管理画面から送る（2026-12-21）
+          supabase functions deploy reply-admin --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           supabase functions deploy analytics --project-ref "$PROJECT_REF" --no-verify-jwt $Y
           # 事業の数字のまとめ（件数と金額だけ。claude-hub の GPT の定期報告が GitHub の OIDC トークンで呼ぶ）
           supabase functions deploy metrics-summary --project-ref "$PROJECT_REF" --no-verify-jwt $Y
