@@ -1354,7 +1354,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           const at = await centered();
           check(`${name} thumbnail ${i + 1} centers its card`, at.i === i && Math.abs(at.off) <= 2 && (await marked()) === String(i), `${JSON.stringify(at)} marked=${await marked()}`);
           await page.waitForTimeout(150);
-          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png`, style: "header, button.fixed { visibility: hidden !important; }" });
+          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png`, style: "header, button.fixed { opacity: 0 !important; transition: none !important; }" });
         }
         // 端からのぞくカードを押すと、開かずに真ん中へ来る
         // 小窓を押すと画面が下へ動き、カードの上のほうが上の帯に隠れることがあるので、先頭にそろえ直してから押す
