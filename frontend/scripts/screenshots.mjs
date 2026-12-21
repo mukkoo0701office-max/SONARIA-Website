@@ -1211,9 +1211,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         return [...(h1?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, lines: Math.round(el.getBoundingClientRect().height / lh) }));
       });
       check(`${width}: web/personal hero has title parts`, parts.length >= 2, String(parts.length));
-      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない
+      // 見出しの上の小見出し（STRAURA ホームページ制作 個人向け）も、語の途中で折れない（ヒーローは左右2列の div で包むので、section の中の最初の p を見る）
       const eyebrow = await page.evaluate(() => {
-        const p = document.querySelector("main section[aria-labelledby='ws-title'] > p");
+        const p = document.querySelector("main section[aria-labelledby='ws-title'] p");
         return [...(p?.querySelectorAll("span") ?? [])].map((el) => ({ text: el.textContent, h: el.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(el).lineHeight) }));
       });
       check(`${width}: web/personal eyebrow is split into words`, eyebrow.length >= 2, String(eyebrow.length));
