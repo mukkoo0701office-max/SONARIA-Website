@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { pageTocCopy, type TocItem } from "@/data/pageToc";
+import { coversClearArea } from "@/lib/floating";
 import type { Locale } from "@/lib/i18n";
 
 // 縦に長い案内ページの目次（2026-12-22 運営者の指示）。
@@ -14,14 +15,22 @@ export default function PageToc({ locale, items }: { locale: Locale; items: read
   const t = pageTocCopy(locale);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<string | null>(null);
-  const [atEnd, setAtEnd] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [hidden, setHidden] = useState(false);
 
-  // ページのいちばん下では、フッターの著作権表示に重なるのでボタンを隠す
+  // 隠す所: ページのいちばん下（フッターの著作権表示に重なる）と、体験版の小窓に重なる間（lib/floating）
   useEffect(() => {
-    const onScroll = () => setAtEnd(window.scrollY > 0 && window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 100);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const update = () => {
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 100;
+      setHidden(atEnd || coversClearArea(buttonRef.current));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   function open() {
@@ -48,10 +57,11 @@ export default function PageToc({ locale, items }: { locale: Locale; items: read
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         aria-haspopup="dialog"
         onClick={open}
-        className={`${atEnd ? "invisible" : ""} fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-navy bg-card px-4 text-[13px] font-semibold text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy print:hidden sm:left-6 [html[data-standalone-nav]_&]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]`}
+        className={`${hidden ? "invisible" : ""} fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-navy bg-card px-4 text-[13px] font-semibold text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy print:hidden sm:left-6 [html[data-standalone-nav]_&]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />

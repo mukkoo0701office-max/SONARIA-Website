@@ -1286,6 +1286,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           if (lang === "ja" || path === "bowing") await shot(page, `${vp}-${lang}-toc-${path.replaceAll("/", "-")}`, false);
           const bad = [];
           for (let i = 0; i < links; i++) {
+            // 体験版の小窓に重なる間はボタンが隠れるので、出ている所まで戻してから押す
+            if (i > 0 && !(await button.isVisible())) await page.evaluate(() => window.scrollTo(0, 0));
             if (i > 0) await button.click();
             await dialog.locator("ol a").nth(i).click();
             await page.waitForTimeout(80);
@@ -1300,6 +1302,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           }
           check(`${name} jumps to every heading below the header`, bad.length === 0, bad.join(" "));
           // もう一度開くと、今いる所に印が付く。Esc で閉じる
+          if (!(await button.isVisible())) await page.evaluate(() => window.scrollBy(0, -300));
           await button.click();
           check(`${name} marks the current section`, (await dialog.locator('a[aria-current="location"]').count()) === 1);
           await page.keyboard.press("Escape");
@@ -1411,6 +1414,25 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
         await thumbs.nth(0).click();
         await page.waitForTimeout(300);
+        // 画面の隅に浮かぶボタン（目次・先頭へ戻る）は、小窓に重ならない
+        const hits = [];
+        for (let y = 0; y <= viewport.height; y += 40) {
+          await box.locator("ul").nth(1).evaluate((el, to) => window.scrollBy(0, el.getBoundingClientRect().bottom - to), y + 40);
+          await page.waitForTimeout(60);
+          hits.push(...(await box.locator("ul").nth(1).evaluate((el) => {
+            const t = el.getBoundingClientRect();
+            return [...document.querySelectorAll("button.fixed")].filter((b) => {
+              const r = b.getBoundingClientRect();
+              return getComputedStyle(b).visibility === "visible" && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
+            }).map((b) => `${b.textContent.trim() || b.title}@${Math.round(t.bottom)}`);
+          })));
+        }
+        check(`${name} floating buttons never cover the thumbnails`, hits.length === 0, hits.join(" "));
+        if (vp !== "desktop") {
+          await page.evaluate(() => document.getElementById("designs").scrollIntoView());
+          await page.waitForTimeout(150);
+          await shot(page, `${vp}-${lang}-design-carousel-screen`, false);
+        }
         check(`${name} fits the screen under the header`, vp === "w320" || size.h <= viewport.height - 100, String(size.h));
         await cards.nth(0).locator("a").click();
         await page.waitForURL(/sample-site\/shop\//);

@@ -121,6 +121,9 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
         <ul
           ref={trackRef}
           onScroll={handleScroll}
+          // 指やホイールで割り込んだら、ボタンで決めた行き先は忘れる
+          onPointerDown={() => (goal.current = null)}
+          onWheel={() => (goal.current = null)}
           className="relative flex snap-x snap-mandatory gap-[var(--g)] overflow-x-auto overscroll-x-contain [--g:12px] [--w:min(68%,300px)] [scrollbar-width:none] md:[--g:20px] md:[--w:min(50%,540px)] [&::-webkit-scrollbar]:hidden"
         >
           {loop.map((s, k) => {
@@ -180,8 +183,8 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
         </button>
       </div>
 
-      {/* 小窓。3 つとも一度に見える */}
-      <ul className="mx-auto mt-4 grid max-w-[480px] grid-cols-3 gap-2 px-3 md:gap-4">
+      {/* 小窓。3 つとも一度に見える。重なる間は、画面の隅に浮かぶボタンが隠れる（lib/floating） */}
+      <ul data-float-clear className="mx-auto mt-4 grid max-w-[480px] grid-cols-3 gap-2 px-3 md:gap-4">
         {slides.map((s, i) => {
           const active = i === current;
           return (
