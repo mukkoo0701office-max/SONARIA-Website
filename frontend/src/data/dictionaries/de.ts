@@ -435,11 +435,12 @@ export const de: Dictionary = {
     },
     lessons: {
       title: "Unterricht",
-      lead: "Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen.",
+      lead: "Für alle, die einfach Freude an der Musik haben möchten, und für alle, die besser werden wollen. Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen.",
       sections: [
         {
           heading: "Unser Ansatz",
           items: [
+            "Am wichtigsten ist uns, alle zu bestärken, die denken: „Ich möchte spielen“ oder „Ich möchte besser werden“",
             "Ausgehend von Ihren Zielen legen wir konkrete Aufgaben fest und planen den Unterricht gemeinsam mit Ihnen",
             "Sie können von Grund auf lernen, einschließlich Notenlesen",
             "Neben der Technik behandeln wir Hintergrund und Geschichte der Stücke, Musiktheorie und naturwissenschaftliche Sichtweisen",
@@ -470,11 +471,11 @@ export const de: Dictionary = {
         },
         {
           heading: "Verleih von Teilgeigen",
-          paragraphs: ["Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
+          paragraphs: ["Ein Instrument ist zum Spielen da. Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
         },
         { heading: "Unterrichtsgebühr", paragraphs: ["6.000 Yen pro Unterrichtsstunde (60 Minuten, inkl. Steuer)."] },
         { heading: "Neue Schülerinnen und Schüler", paragraphs: ["Für Schülerinnen und Schüler, die neu bei STRAURA sind, kostet die erste Unterrichtsstunde 1.000 Yen (inkl. Steuer). Ab der zweiten Stunde gilt die Gebühr, die wir Ihnen bei der Bestätigung Ihrer Registrierung mitteilen (in der Regel die oben genannte Unterrichtsgebühr). Für die erste Stunde senden Sie Ihre Wunschtermine zusammen mit der Schülerregistrierung. Ab der zweiten Stunde nutzen Sie das Buchungsformular."] },
-        { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt."] },
+        { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt. Lernorte, geliehene Instrumente und die Unterstützung von Schülern und Zuhörern haben es dem Lehrer ermöglicht, bei der Musik zu bleiben. Was ihm damals so viel bedeutet hat, möchte er nun im Unterricht weitergeben."] },
       ],
       footnote: "Für die erste Stunde senden Sie Ihre Wunschtermine zusammen mit der Schülerregistrierung. Ab der zweiten Stunde nutzen Sie das Buchungsformular. Auch bisherige Schüler registrieren sich zuerst. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
     },
@@ -525,7 +526,7 @@ export const de: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Ein Streicherensemble in der Region Tama und Kawasaki. Wir möchten Ensemblespiel mit wirklich gutem Klang genießen – als Gemeinschaft, in der man dauerhaft mit Freude musizieren kann.",
+      lead: "Ein Streicherensemble in der Region Tama und Kawasaki. Musikbegeisterte Amateure spielen gemeinsam mit dem professionellen Geiger, der das Ensemble leitet. Wir möchten Ensemblespiel mit wirklich gutem Klang genießen – als Gemeinschaft, in der man dauerhaft mit Freude musizieren kann.",
       sections: [
         {
           heading: "Aktivitäten",
@@ -539,7 +540,7 @@ export const de: Dictionary = {
         { heading: "Probenorte", paragraphs: ["Bürgerzentren in Kawasaki (etwa Takatsu und Tama Shimin-kan)."] },
         { heading: "Instrumente", paragraphs: ["Violine, Viola, Violoncello und Kontrabass. Anfänger und Wiedereinsteiger sind willkommen."] },
         { heading: "Mitmachen", paragraphs: ["Die Aufnahme erfolgt derzeit auf Empfehlung bestehender Mitglieder. Beiträge und Einzelheiten finden Sie auf der offiziellen Website."] },
-        { heading: "Leitung", paragraphs: ["Geleitet vom Kurator von STRAURA."] },
+        { heading: "Leitung", paragraphs: ["Geleitet vom Kurator von STRAURA, einem Geiger. Im Ensemble ist uns die Zeit wichtig, in der wir den Bildschirm hinter uns lassen, uns treffen und gemeinsam musizieren. Wir möchten ein Ensemble sein, das dem Wunsch „So einen Ort müsste es geben“ gerecht wird."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
