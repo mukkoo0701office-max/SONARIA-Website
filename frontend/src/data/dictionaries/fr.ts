@@ -1364,6 +1364,7 @@ export const fr: Dictionary = {
       scoresTitle: "Partitions (PDF)",
       scoresLead: "Les PDF ne sont chargés que lorsque vous ouvrez un aperçu. Sur smartphone, « Ouvrir dans le navigateur » est le plus pratique.",
       scoresLeadRemote: "La première page de chaque fichier est affichée. Téléchargez le PDF pour voir la partition complète.",
+      arrangementsNav: "Choisir l’instrument",
       publisher: "Éditeur",
       year: "Année",
       editor: "Éditeur scientifique",

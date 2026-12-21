@@ -10,7 +10,7 @@ export type FacetSel = { fmt?: Formation; inst?: Instrument; genre?: Genre; era?
 export type FacetKind = keyof FacetSel;
 export const facetKinds: readonly FacetKind[] = ["fmt", "inst", "genre", "era", "players"];
 
-export type FacetWork = { formation: Formation; instruments: readonly Instrument[]; genre: Genre; era: Era; players: number };
+export type FacetWork = { formation: Formation; formations?: readonly Formation[]; instruments: readonly Instrument[]; genre: Genre; era: Era; players: number };
 
 export type FacetLabels = {
   fmt: Record<Formation, string>;
@@ -54,7 +54,7 @@ export type FacetOption = { kind: FacetKind; value: string; label: string; count
 
 /** 作品がその絞り込みに当てはまるか */
 export function matchesFacet(w: FacetWork, kind: FacetKind, value: string): boolean {
-  if (kind === "fmt") return w.formation === value;
+  if (kind === "fmt") return (w.formations ?? [w.formation]).includes(value as Formation);
   if (kind === "inst") return w.instruments.includes(value as Instrument);
   if (kind === "genre") return w.genre === value;
   if (kind === "era") return w.era === value;

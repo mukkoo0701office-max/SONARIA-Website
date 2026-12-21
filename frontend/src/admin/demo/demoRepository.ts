@@ -405,6 +405,9 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       drafts.set(id, { ...draft, updatedAt: now() });
       await wait(null);
     },
+    // デモ: 送ったことにする（本当には送らない。画面の確認用）
+    replyMailReady: () => wait(true),
+    sendReplyMail: () => wait({ status: "sent" as const }),
     async addActivity(id, a) {
       if (activities.some((x) => x.data.requestId === a.requestId)) return;
       const important = ["quote_sent", "quote_changed", "booked", "invoiced", "paid", "refunded", "completed", "cancelled"].includes(a.kind);

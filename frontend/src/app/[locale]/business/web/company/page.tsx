@@ -3,7 +3,9 @@ import Link from "next/link";
 import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { SectionHeading } from "@/components/business/BusinessPage";
+import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
+import { siteImages } from "@/data/images";
+import { withBasePath } from "@/lib/paths";
 import CompanyOverview from "@/components/business/CompanyOverview";
 import WebConsultForm from "@/components/forms/WebConsultForm";
 import { businessLocales } from "@/data/business";
@@ -40,14 +42,16 @@ export default async function Page({ params }: Props) {
   const locale: "ja" | "en" = raw === "ja" ? "ja" : "en";
   const t = companyCopy(locale);
   const guide = locale === "ja" ? localizedPath("ja", webCompanyGuidePath) : null;
-  const card = "rounded-card border border-line bg-card px-6 py-8 sm:px-10";
+  const card = "rounded-card border border-line bg-card px-6 py-6 sm:px-10 sm:py-8";
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
       <PageToc locale={locale} items={companyToc[locale]} />
       <SalesViewTracker product="web" />
       {/* 1 価値提案 */}
-      <section aria-labelledby="wc-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
+      <section aria-labelledby="wc-title" className="overflow-hidden rounded-card border border-line bg-card">
+        <div className="grid lg:grid-cols-[1.2fr_1fr]">
+          <div className="px-6 py-7 sm:px-10 sm:py-9">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         <h1 id="wc-title" className="mt-2 text-balance font-brand text-[30px] leading-tight text-navy sm:text-[40px]">
           {t.hero.titleParts.map((part) => (
@@ -56,8 +60,9 @@ export default async function Page({ params }: Props) {
             </span>
           ))}
         </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed sm:text-base">{t.hero.lead}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.hero.lead}</p>
+        <ConditionBadges items={t.hero.badges} className="mt-4" />
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <ButtonLink href={`#${webEstimateAnchor}`}>{t.hero.estimate}</ButtonLink>
           {guide && (
             <Link href={guide} className="text-[13px] text-navy underline">
@@ -65,12 +70,25 @@ export default async function Page({ params }: Props) {
             </Link>
           )}
         </div>
+          </div>
+          {/* 写真は装飾（既存のサイト写真。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定） */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+          <img
+            src={withBasePath(siteImages.performance.src)}
+            width={siteImages.performance.width}
+            height={siteImages.performance.height}
+            alt=""
+            decoding="async"
+            style={siteImages.performance.focus ? { objectPosition: siteImages.performance.focus } : undefined}
+            className="hidden h-full w-full object-cover lg:block"
+          />
+        </div>
       </section>
 
-      <CompanyOverview locale={locale} className={`mt-8 ${card}`} />
+      <CompanyOverview locale={locale} className={`mt-6 ${card}`} />
 
       {/* 5 見積もりフォーム（旧 /business/web/consult/。受付は同じ受付関数・管理画面の案件） */}
-      <section id={webEstimateAnchor} aria-labelledby="wc-estimate" className="mt-12 scroll-mt-32">
+      <section id={webEstimateAnchor} aria-labelledby="wc-estimate" className="mt-8 scroll-mt-32">
         <SectionHeading id="wc-estimate">{t.estimate.heading}</SectionHeading>
         <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{t.estimate.lead}</p>
         {guide && (

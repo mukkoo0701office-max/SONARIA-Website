@@ -1364,6 +1364,7 @@ export const de: Dictionary = {
       scoresTitle: "Noten (PDF)",
       scoresLead: "PDFs werden erst geladen, wenn Sie eine Vorschau öffnen. Auf dem Smartphone funktioniert „Im Browser öffnen“ am besten.",
       scoresLeadRemote: "Angezeigt wird die erste Seite jeder Datei. Laden Sie das PDF herunter, um die vollständigen Noten zu sehen.",
+      arrangementsNav: "Instrument wählen",
       publisher: "Verlag",
       year: "Jahr",
       editor: "Herausgeber",

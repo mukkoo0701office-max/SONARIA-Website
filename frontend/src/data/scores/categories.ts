@@ -1,3 +1,4 @@
+import { hasScoring } from "./arrangements";
 import type { Localized, Work } from "./types";
 
 // 編成別・曲種別のカテゴリ。ページは収録作品から自動で作る（catalog.ts の categories）。
@@ -25,7 +26,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para violín sin acompañamiento. Gran parte de este repertorio exige que un solo instrumento sostenga acordes y varias voces a la vez, por lo que la afinación y la distribución del arco marcan el resultado.",
       it: "Opere per violino senza accompagnamento. Gran parte di questo repertorio chiede a un solo strumento di sostenere accordi e più voci contemporaneamente: intonazione e distribuzione dell’arco determinano il risultato.",
     },
-    match: (w) => w.scoring === "violin",
+    match: (w) => hasScoring(w, "violin"),
   },
   {
     id: "violin-piano",
@@ -38,7 +39,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para violín y piano, desde sonatas en las que ambos instrumentos son compañeros en pie de igualdad hasta piezas breves con acompañamiento de piano. Use la partitura de piano junto con la parte de violín.",
       it: "Opere per violino e pianoforte, dalle sonate in cui i due strumenti sono partner alla pari ai brevi pezzi con accompagnamento pianistico. Usate la partitura del pianoforte insieme alla parte del violino.",
     },
-    match: (w) => w.scoring === "violin-piano",
+    match: (w) => hasScoring(w, "violin-piano"),
   },
   {
     id: "violin-duo",
@@ -51,7 +52,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para dos violines, adecuadas para tocar profesor y alumno juntos en clase y como primer paso hacia la música de conjunto.",
       it: "Opere per due violini, adatte a suonare insieme tra insegnante e allievo a lezione e come primo passo verso la musica d’insieme.",
     },
-    match: (w) => w.scoring === "violin-duo",
+    match: (w) => hasScoring(w, "violin-duo"),
   },
   {
     id: "string-trio",
@@ -64,7 +65,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para tres instrumentos de cuerda, casi siempre violín, viola y violonchelo: música de cámara para cuando no hay cuatro intérpretes.",
       it: "Opere per tre strumenti ad arco, il più delle volte violino, viola e violoncello: musica da camera per quando non si è in quattro.",
     },
-    match: (w) => w.scoring === "string-trio",
+    match: (w) => hasScoring(w, "string-trio"),
   },
   {
     id: "string-quartet",
@@ -77,7 +78,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para dos violines, viola y violonchelo. Cada página de obra indica si están disponibles la partitura y todas las partes.",
       it: "Opere per due violini, viola e violoncello. Ogni pagina indica se sono disponibili la partitura e tutte le parti.",
     },
-    match: (w) => w.scoring === "string-quartet",
+    match: (w) => hasScoring(w, "string-quartet"),
   },
   {
     id: "string-orchestra",
@@ -90,7 +91,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras para orquesta de cuerda, escritas para varios intérpretes por parte.",
       it: "Opere per orchestra d’archi, scritte per più esecutori per parte.",
     },
-    match: (w) => w.scoring === "string-orchestra",
+    match: (w) => hasScoring(w, "string-orchestra"),
   },
   {
     id: "piano-chamber",
@@ -103,7 +104,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Tríos, cuartetos y quintetos con piano: música de cámara para piano y cuerdas.",
       it: "Trii, quartetti e quintetti con pianoforte: musica da camera per pianoforte e archi.",
     },
-    match: (w) => w.scoring === "piano-trio" || w.scoring === "piano-quartet" || w.scoring === "piano-quintet",
+    match: (w) => hasScoring(w, "piano-trio") || hasScoring(w, "piano-quartet") || hasScoring(w, "piano-quintet"),
   },
   {
     id: "concerto",
@@ -129,7 +130,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras protagonizadas por la viola, tanto sin acompañamiento como con piano.",
       it: "Opere con la viola protagonista, sia senza accompagnamento sia con pianoforte.",
     },
-    match: (w) => w.scoring === "viola" || w.scoring === "viola-piano" || (w.genre === "concerto" && w.instruments[0] === "viola"),
+    match: (w) => hasScoring(w, "viola") || hasScoring(w, "viola-piano") || (w.genre === "concerto" && w.instruments[0] === "viola"),
   },
   {
     id: "cello",
@@ -142,7 +143,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras protagonizadas por el violonchelo: piezas sin acompañamiento, obras con piano y conciertos.",
       it: "Opere con il violoncello protagonista: brani senza accompagnamento, opere con pianoforte e concerti.",
     },
-    match: (w) => w.scoring === "cello" || w.scoring === "cello-piano" || (w.genre === "concerto" && w.instruments[0] === "cello"),
+    match: (w) => hasScoring(w, "cello") || hasScoring(w, "cello-piano") || (w.genre === "concerto" && w.instruments[0] === "cello"),
   },
   {
     id: "etudes",

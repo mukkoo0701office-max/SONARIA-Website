@@ -61,6 +61,10 @@ verify_jwt = false
 [functions.lesson-admin]
 verify_jwt = false
 
+# 案件への返信を管理画面から送る（関数の中で管理人を確かめる。宛先は案件の行から読む）
+[functions.reply-admin]
+verify_jwt = false
+
 # 管理画面の「アクセス」: GA4 Data API（読み取りのみ。関数の中で管理人を確かめる）
 [functions.analytics]
 verify_jwt = false

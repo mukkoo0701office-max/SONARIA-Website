@@ -71,6 +71,7 @@ export type WorkSummary = {
   composerId: string;
   players: number;
   formation: Formation;
+  formations?: readonly Formation[]; // 楽器違いの版を含む全部の編成（無ければ formation だけ）
   instruments: readonly Instrument[];
   genre: Genre;
   era: Era;

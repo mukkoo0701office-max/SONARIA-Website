@@ -119,6 +119,9 @@ export type Edition = {
   };
   assets: ScoreAsset[];
   oldSiteUrl?: string | null; // 旧サイトでの掲載ページ（移行の追跡用）
+  // 楽器違いの版（2026-12-21 運営者の指示：同じ曲のヴァイオリンとピアノ・ヴィオラとピアノ・チェロとピアノを 1 ページに載せてよい）。
+  // 作品の scoring と違う楽器の版のときだけ書く。無ければ作品の scoring の版。作品ページで楽器ごとにまとめ、検索・カテゴリにも出す
+  arrangement?: Scoring | null;
 };
 
 export type Work = {

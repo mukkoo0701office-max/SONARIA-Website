@@ -101,7 +101,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
       players: countBy(works, filters, "players", playersKey, loose),
       sheet: countBy(works, filters, "sheet", sheetKeys, loose),
       inst: countBy(works, filters, "inst", (w) => w.instruments, loose),
-      fmt: countBy(works, filters, "fmt", (w) => [w.formation], loose),
+      fmt: countBy(works, filters, "fmt", (w) => w.formations ?? [w.formation], loose),
       genre: countBy(works, filters, "genre", (w) => [w.genre], loose),
       kind: countBy(works, filters, "kind", (w) => {
         const f = formOf(w);
