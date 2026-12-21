@@ -4,8 +4,9 @@
 - 画面の中は、体験版として公開している見本サイト（web-kit/samples/ の shop・artist・school）を実際に撮ったもの（assets/photos/web-ai/sample-*.jpg）
 - 背景は、運営者が生成 AI で作った写真（generated/studio-desk-piano-original.jpg）を、ぼかして紺に寄せたもの
 - 人物の顔・弦楽器の本体は入れない。文字は見本サイトの中の文字だけ
-- スマホは真ん中の正方形（x 256〜1280）、パソコンは 16:9（y 80〜944）で切り抜かれる。下の 4 割は文字が重なるので、物を置かない
-出力: frontend/public/images/site/web-ai-devices.jpg（1536×1024）
+- パソコン用は 16:9（y 80〜944）で切り抜かれる。下の 4 割は文字が重なるので、物を置かない
+- スマホ用は正方形。見出しが 2 行になり、下の 6 割に文字が重なるので、機器を小さくして上の 3 分の 1 に収める
+出力: frontend/public/images/site/web-ai-devices.jpg（1536×1024）と web-ai-devices-sp.jpg（800×800。スマホ幅）
 """
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "assets" / "photos"
 OUT = ROOT / "frontend" / "public" / "images" / "site" / "web-ai-devices.jpg"
+OUT_SP = OUT.with_name("web-ai-devices-sp.jpg")
 K = 2  # 2 倍で描いて最後に縮める
 W, H = 1536 * K, 1024 * K
 NAVY = np.array([24, 43, 69], dtype=np.float32)  # #182B45
@@ -108,6 +110,14 @@ def main():
     img = img.resize((1536, 1024), Image.LANCZOS)
     img.save(OUT, quality=84, optimize=True, progressive=True)
     print(OUT.relative_to(ROOT), img.size, OUT.stat().st_size // 1024, "KB")
+
+    sp = background()
+    window(sp, 366, 96, 300)
+    laptop(sp, 548, 52, 430)
+    phone(sp, 1026, 74, 128)
+    sp = sp.crop(s(256, 0, 1280, 1024)).resize((800, 800), Image.LANCZOS)
+    sp.save(OUT_SP, quality=84, optimize=True, progressive=True)
+    print(OUT_SP.relative_to(ROOT), sp.size, OUT_SP.stat().st_size // 1024, "KB")
 
 
 if __name__ == "__main__":

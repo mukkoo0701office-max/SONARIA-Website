@@ -7,6 +7,7 @@ export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | 
 
 export type SiteImage = {
   src: string; // public/ からのパス（basePath は withBasePath で付ける）
+  srcMobile?: string; // トップのスライドで、スマホ幅（768px 未満）だけ別の構図にするときの正方形の画像
   width: number;
   height: number;
   // 細長く切り抜くとき（下層ページの見出し画像）に残したい位置（CSS の object-position。例: "50% 30%"）
@@ -29,7 +30,7 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   // ピックアップ「ホームページ制作」（Web 事業。生成 AI・顔なし）
   web: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "55% 60%" },
   // トップのスライド「ホームページ制作・AI導入」（2026-12-22）。画面の中は、公開している見本サイトの実物（assets/photos/build_web_ai_hero.py で組む）
-  webAi: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024 },
+  webAi: { src: "/images/site/web-ai-devices.jpg", srcMobile: "/images/site/web-ai-devices-sp.jpg", width: 1536, height: 1024 },
 };
 
 // トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py

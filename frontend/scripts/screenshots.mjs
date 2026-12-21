@@ -118,19 +118,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, "mobile-ja-menu-open", false);
     await page.keyboard.press("Escape");
     check("mobile: Esc closes menu", (await menuBtn.getAttribute("aria-expanded")) === "false");
-
-    // スワイプ
-    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-    const track = page.locator('[aria-roledescription="carousel"] .touch-pan-y');
-    const box = await track.boundingBox();
-    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 8 });
-    await page.mouse.up();
-    await page.waitForTimeout(700);
-    const second = page.locator('[aria-roledescription="carousel"] ul button').nth(1);
-    check("mobile: swipe left goes to slide 2", (await second.getAttribute("aria-current")) === "true");
-    check("mobile: swipe does not navigate", page.url().endsWith("/ja/"), page.url());
   }
 
   // 言語の切り替え: 6 言語なのでヘッダー・フッターともドロップダウン。今の言語を強調し、同じページの英語版へ移動する
@@ -1225,21 +1212,26 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 {
   await section("hero-web-ai", async () => {
     for (const [width, height] of [[360, 740], [375, 812], [1280, 800]]) {
-      const context = await browser.newContext({ viewport: { width, height }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      // 撮影は、上に貼り付くヘッダーがスライドに重ならないよう縦に長い画面で行う。height は端末の高さ（1 画面に収まるかの判定に使う）
+      const context = await browser.newContext({ viewport: { width, height: 1600 }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
       const page = await context.newPage();
       for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
         await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
         const carousel = page.locator('[aria-roledescription="carousel"]');
-        // 大きな画像と 8 つの小窓が 1 画面にまとまって見え（スマホの見える高さ 560px 以内）、短い名前が 1 行に収まる
+        // 大きな画像と 8 つの小窓が 1 画面にまとまって見え（端末の高さから、上に貼り付くヘッダーを引いた分）、短い名前が、選んだときの太字でも 1 行に収まる
         const thumbs = await carousel.locator("ul button").evaluateAll((els) =>
           els.map((el) => {
             const span = el.querySelector("span");
+            span.style.fontWeight = "700";
+            const cut = span.scrollWidth - span.clientWidth;
+            span.style.fontWeight = "";
             const img = el.querySelector("img");
-            return { cut: span.scrollWidth - span.clientWidth, name: span.textContent, loaded: img.naturalWidth > 0 };
+            return { cut, name: span.textContent, loaded: img.naturalWidth > 0 };
           }),
         );
         const heroHeight = (await carousel.boundingBox())?.height ?? 9999;
-        check(`${width}: ${lang} hero image and 8 thumbs fit one screen`, thumbs.length === 8 && heroHeight <= (width < 768 ? 560 : height), `h=${heroHeight}`);
+        const headerHeight = (await page.locator("header").first().boundingBox())?.height ?? 0;
+        check(`${width}: ${lang} hero image and 8 thumbs fit one screen`, thumbs.length === 8 && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
         check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
         check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
@@ -1261,6 +1253,33 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       }
       await context.close();
     }
+  });
+}
+
+// トップのスライドのスワイプ（スマホ）。ほかの確認が途中で止まっても必ず動くよう、別のまとまりにする
+{
+  await section("hero-swipe", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 1200 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+    // 列そのものは動くので、動かない外側の枠の高さで指の位置を決める
+    const box = await page.locator('[aria-roledescription="carousel"]').boundingBox();
+    const y = box.y + 150;
+    const thumb = (n) => page.locator('[aria-roledescription="carousel"] ul button').nth(n);
+    const swipe = async (from, to) => {
+      await page.mouse.move(from, y);
+      await page.mouse.down();
+      await page.mouse.move(to, y, { steps: 8 });
+      await page.mouse.up();
+      await page.waitForTimeout(700);
+    };
+    await swipe(280, 110);
+    check("mobile: swipe left goes to slide 2", (await thumb(1).getAttribute("aria-current")) === "true");
+    await swipe(110, 280);
+    await swipe(110, 280);
+    check("mobile: swipe right twice wraps to the last slide", (await thumb(7).getAttribute("aria-current")) === "true");
+    check("mobile: swipe does not navigate", page.url().endsWith("/ja/"), page.url());
+    await context.close();
   });
 }
 

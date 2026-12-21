@@ -5,7 +5,7 @@
   サイトで使っている写真から、サービスの目印になる物（マイク・譜面・弓など）だけに寄って切り出す
 - 人物の顔は入れない。弦楽器は、サイトですでに使っている写真の切り抜きだけ（新しく描かせない）
 - ほかの AI の絵が届いたら、同じ名前・同じ大きさのファイルを置けば差し替わる
-出力: frontend/public/images/site/hero-thumbs/<スライドの key>.jpg（480×360）
+出力: frontend/public/images/site/hero-thumbs/<スライドの key>.jpg（360×270）
 """
 from pathlib import Path
 
@@ -13,7 +13,7 @@ from PIL import Image, ImageEnhance
 
 SITE = Path(__file__).resolve().parents[2] / "frontend" / "public" / "images" / "site"
 OUT = SITE / "hero-thumbs"
-SIZE = (480, 360)
+SIZE = (360, 270)
 
 # key: (元の写真, 左, 上, 幅, 明るさ)。高さは幅の 3/4
 CROPS = {
