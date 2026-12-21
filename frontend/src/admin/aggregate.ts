@@ -90,17 +90,32 @@ export function bucket(days: readonly string[], values: readonly number[], by: "
 }
 
 /** 今日やること（案件の件数）。運指・運弓・録音・演奏依頼は金額の確定と入金の確認を区別する。銀行振込の入金待ちは管理人の確認が必要なので別に数える */
-export function todoCounts(inquiries: readonly Pick<Inquiry, "kind" | "caseStatus" | "billing">[]) {
-  const open = inquiries.filter((i) => !["completed", "cancelled", "delivered"].includes(i.caseStatus));
-  const billed = (i: Pick<Inquiry, "kind">) => i.kind === "bowing" || i.kind === "recording" || i.kind === "performance";
-  const awaiting = open.filter((i) => i.caseStatus === "awaiting_payment");
+/** ホームの「やること」の数字の種類。案件の一覧でも同じ条件で絞り込む（?todo=…。2026-12-21） */
+export type TodoKey = "new" | "scheduling" | "priceToConfirm" | "awaitingCard" | "awaitingBank" | "inProgress";
+export const todoKeys: readonly TodoKey[] = ["new", "scheduling", "priceToConfirm", "awaitingCard", "awaitingBank", "inProgress"];
+type TodoTarget = Pick<Inquiry, "kind" | "caseStatus" | "billing">;
+export function matchesTodo(i: TodoTarget, key: TodoKey): boolean {
+  if (["completed", "cancelled", "delivered"].includes(i.caseStatus)) return false;
+  const billed = i.kind === "bowing" || i.kind === "recording" || i.kind === "performance";
+  switch (key) {
+    case "new": return i.caseStatus === "new";
+    case "scheduling": return i.caseStatus === "scheduling";
+    case "priceToConfirm": return billed && !i.billing?.confirmed;
+    case "awaitingCard": return i.caseStatus === "awaiting_payment" && i.billing?.paymentMethod !== "bank_transfer";
+    case "awaitingBank": return i.caseStatus === "awaiting_payment" && i.billing?.paymentMethod === "bank_transfer";
+    case "inProgress": return i.caseStatus === "in_progress" || i.caseStatus === "paid";
+  }
+}
+
+export function todoCounts(inquiries: readonly TodoTarget[]) {
+  const n = (key: TodoKey) => inquiries.filter((i) => matchesTodo(i, key)).length;
   return {
-    new: open.filter((i) => i.caseStatus === "new").length,
-    scheduling: open.filter((i) => i.caseStatus === "scheduling").length,
-    priceToConfirm: open.filter((i) => billed(i) && !i.billing?.confirmed).length,
-    awaitingCard: awaiting.filter((i) => i.billing?.paymentMethod !== "bank_transfer").length,
-    awaitingBank: awaiting.filter((i) => i.billing?.paymentMethod === "bank_transfer").length,
-    inProgress: open.filter((i) => i.caseStatus === "in_progress" || i.caseStatus === "paid").length,
+    new: n("new"),
+    scheduling: n("scheduling"),
+    priceToConfirm: n("priceToConfirm"),
+    awaitingCard: n("awaitingCard"),
+    awaitingBank: n("awaitingBank"),
+    inProgress: n("inProgress"),
   };
 }
 

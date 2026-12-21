@@ -1,6 +1,7 @@
 "use client";
 
 import { usePlaces } from "@/lib/places/usePlaces";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { prefectures } from "@/data/prefectures";
@@ -9,7 +10,7 @@ import { fmtDate } from "../i18n";
 import { teacherTone } from "../theme";
 import type { TeacherApplication, TeacherApplicationStatus, TeacherDirectoryState, TeacherDocStatus, TeacherProfile } from "../types";
 import { teacherPhotoUrl } from "@/lib/teachers/runtime";
-import { Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, PageTitle, Segmented } from "../ui";
+import { Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, Field, inputClass, jumpTo, LoadState, PageTitle, Segmented } from "../ui";
 import DeleteDialog from "../DeleteDialog";
 
 // 絞り込み（2026-12-01 運営者の指示）: すべて・申請中・公開中・非公開・却下。
@@ -54,11 +55,14 @@ export default function TeachersView() {
   const { t, locale, repo } = useAdmin();
   const site = getDictionary(locale).teachers; // 楽器・形式の表示名は公開サイトの辞書と共通
   const data = useAdminData((r) => r.listTeacherApplications());
-  const [filter, setFilter] = useState<Filter>("pending");
+  // ?id= で開いた講師（ホームの「やること」・案件の画面から）。その人が見えるよう絞り込みは「すべて」にする（2026-12-21）
+  const sp = useSearchParams();
+  const [linkedId] = useState(() => sp?.get("id") ?? null);
+  const [filter, setFilter] = useState<Filter>(linkedId ? "all" : "pending");
   const [confirmDelete, setConfirmDelete] = useState(false);
   // 市区町村の名前（講師検索と同じデータ。読めなければコードのまま出す）
   const places = usePlaces();
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(linkedId);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState(false);
@@ -68,6 +72,31 @@ export default function TeachersView() {
   const waiting = (data.data ?? []).filter((a) => inFilter(a, "pending")).length;
   const attention = (data.data ?? []).filter((a) => inFilter(a, "attention")).length;
   const list = (data.data ?? []).filter((a) => inFilter(a, filter));
+  // 申請中が無く要確認だけあるときは、要確認から開く（気づけるように）
+  const [autoFilter, setAutoFilter] = useState(!linkedId);
+  useEffect(() => {
+    if (!autoFilter || !data.data) return;
+    setAutoFilter(false);
+    if (waiting === 0 && attention > 0) setFilter("attention");
+  }, [autoFilter, data.data, waiting, attention]);
+  // 選んだ講師を URL に残す（戻る・再読み込みで同じ人）
+  // 開いた直後は書き戻さない（移ってきた直後は URL がまだ前の画面のことがあるため。選び直したときだけ書く）
+  const [touched, setTouched] = useState(false);
+  useEffect(() => {
+    if (!touched) {
+      setTouched(true);
+      return;
+    }
+    window.history.replaceState(null, "", `${window.location.pathname}${selected ? `?id=${encodeURIComponent(selected)}` : ""}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+  // ?id= で開いたら、スマホでは詳しい内容まで動かす
+  const [jumped, setJumped] = useState(false);
+  useEffect(() => {
+    if (jumped || !linkedId || !data.data) return;
+    setJumped(true);
+    if (window.innerWidth < 1024 && data.data.some((a) => a.id === linkedId)) window.setTimeout(() => jumpTo("t-public"), 50);
+  }, [jumped, linkedId, data.data]);
   const current: TeacherApplication | undefined = (data.data ?? []).find((a) => a.id === selected) ?? list[0];
   useEffect(() => setNote(current?.private.reviewerNote ?? ""), [current?.id, current?.private.reviewerNote]);
   useEffect(() => setPreviewUrl(null), [current?.id, current?.directory?.photoUploadPath]);
@@ -89,7 +118,9 @@ export default function TeachersView() {
   }
 
   async function act(status: TeacherApplicationStatus) {
-    if (!repo || !current) return;
+    // 処理中は二度押しを受けない（2回送られていた。2026-12-21）
+    if (!repo || !current || busy) return;
+    setBusy(true);
     setActionError(false);
     try {
       await repo.setTeacherStatus(current.id, status, note || undefined);
@@ -97,6 +128,7 @@ export default function TeachersView() {
       // データベースが止めた操作（在籍・卒業を確かめていない講師の公開など）も、画面に出す
       setActionError(true);
     }
+    setBusy(false);
     setSelected(current.id);
     data.reload();
   }
@@ -111,7 +143,6 @@ export default function TeachersView() {
   return (
     <>
       <PageTitle title={t.teachers.title} lead={t.teachers.lead} />
-      <ListingPanel onChanged={data.reload} />
       <div className="mb-4 overflow-x-auto">
         <Segmented
           label={t.inquiries.status}
@@ -137,7 +168,11 @@ export default function TeachersView() {
               <li key={a.id}>
                 <button
                   type="button"
-                  onClick={() => setSelected(a.id)}
+                  onClick={() => {
+                    setSelected(a.id);
+                    // スマホは一覧の下に詳しい内容が出るので、そこまで動かす（押しても何も変わらないように見えていた）
+                    if (window.innerWidth < 1024) window.setTimeout(() => jumpTo("t-public"), 50);
+                  }}
                   aria-pressed={current?.id === a.id}
                   className={`w-full rounded-card border p-3 text-left ${current?.id === a.id ? "border-navy bg-card" : "border-line bg-card hover:border-muted"}`}
                 >
@@ -221,7 +256,7 @@ export default function TeachersView() {
                       key={s}
                       type="button"
                       onClick={() => act(s)}
-                      disabled={s === "published" && cannotPublish}
+                      disabled={busy || (s === "published" && cannotPublish)}
                       aria-describedby={s === "published" && cannotPublish ? "t-publish-blocked" : undefined}
                       className={s === "rejected" || s === "unpublished" ? buttonDanger : s === "approved" || s === "published" ? buttonPrimary : buttonSecondary}
                     >
@@ -261,6 +296,10 @@ export default function TeachersView() {
           )}
         </div>
       </LoadState>
+      {/* 掲載のスイッチ・AI の利用額はめったに触らないので、一覧の下に置く（2026-12-21） */}
+      <div className="mt-6">
+        <ListingPanel onChanged={data.reload} />
+      </div>
     </>
   );
 }

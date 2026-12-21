@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import SwipeRow, { type SwipeAction } from "../SwipeRow";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import DeleteDialog from "../DeleteDialog";
+import { matchesTodo, todoKeys, type TodoKey } from "../aggregate";
 import { fmtDate } from "../i18n";
 import { caseStatuses } from "../repository";
 import type { Tone } from "../theme";
@@ -43,8 +45,9 @@ const boxes: InquiryBox[] = ["active", "archive", "trash"];
 const turnTone: Record<Turn, Tone> = { mine: "navy", scheduled: "info", waiting: "neutral", done: "good" };
 
 // 絞り込みの状態は URL のクエリに残す（再読み込み・戻る操作で保たれる）
-function readQuery() {
-  const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+// 画面の中のリンクで移ったときは window.location がまだ前の URL のことがあるので、useSearchParams の値から読む（2026-12-21）
+function readQuery(search: string) {
+  const p = new URLSearchParams(search);
   return {
     q: p.get("q") ?? "",
     kind: (kinds as string[]).includes(p.get("kind") ?? "") ? (p.get("kind") as RowKind) : "all",
@@ -55,6 +58,10 @@ function readQuery() {
     sort: (["turn", "receivedAt", "updatedAt", "dueDate", "scheduledAt"].includes(p.get("sort") ?? "") ? p.get("sort") : "turn") as Sort,
     box: ((boxes as string[]).includes(p.get("box") ?? "") ? p.get("box") : "active") as InquiryBox,
     tests: p.get("tests") === "1",
+    // ホームの「やること」の数字から来たときの絞り込み
+    todo: ((todoKeys as readonly string[]).includes(p.get("todo") ?? "") ? p.get("todo") : null) as TodoKey | null,
+    // ホームの「期限が近い」（7 日以内・過ぎた物も含む。終わった案件は除く）
+    dueSoon: p.get("due") === "soon",
   };
 }
 
@@ -68,7 +75,8 @@ export default function InquiriesView() {
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ msg: string; undo?: () => Promise<void> } | null>(null);
   const [confirmDel, setConfirmDel] = useState(false);
-  const [f, setF] = useState(readQuery);
+  const sp = useSearchParams();
+  const [f, setF] = useState(() => readQuery(sp?.toString() ?? ""));
   const lc = lessonAdminCopy(locale === "en" ? "en" : "ja");
   const data = useAdminData((repo) => repo.listInquiries(f.box), [f.box]);
   // レッスンの予約申請・生徒登録（読めなくても案件の一覧は出す）
@@ -89,6 +97,8 @@ export default function InquiriesView() {
     if (f.sort !== "turn") p.set("sort", f.sort);
     if (f.box !== "active") p.set("box", f.box);
     if (f.tests) p.set("tests", "1");
+    if (f.todo) p.set("todo", f.todo);
+    if (f.dueSoon) p.set("due", "soon");
     const qs = p.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f]);
@@ -163,12 +173,16 @@ export default function InquiriesView() {
   const rows = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     // 状態・未読・未返信はフォームの案件だけが持つ。指定したらフォームの案件だけにする
-    const inquiryOnly = f.status !== "all" || f.unread || f.unreplied;
+    const inquiryOnly = f.status !== "all" || f.unread || f.unreplied || !!f.todo || f.dueSoon;
+    const isDueSoon = (i: Inquiry) => {
+      const n = daysUntil(i.dueDate);
+      return n !== null && n <= 7 && !["completed", "cancelled", "delivered"].includes(i.caseStatus);
+    };
     const list = allRows.filter(
       (r) =>
         (!q || `${r.name} ${r.subject} ${r.receiptNo ?? ""}`.toLowerCase().includes(q)) &&
         (f.kind === "all" || r.kind === f.kind) &&
-        (!inquiryOnly || (!!r.inquiry && (f.status === "all" || r.inquiry.caseStatus === f.status) && (!f.unread || r.inquiry.readState === "unread") && (!f.unreplied || r.inquiry.replyState === "unreplied"))) &&
+        (!inquiryOnly || (!!r.inquiry && (f.status === "all" || r.inquiry.caseStatus === f.status) && (!f.unread || r.inquiry.readState === "unread") && (!f.unreplied || r.inquiry.replyState === "unreplied") && (!f.todo || matchesTodo(r.inquiry, f.todo)) && (!f.dueSoon || isDueSoon(r.inquiry)))) &&
         (f.tests || !r.isTest),
     );
     if (f.sort === "turn") return list.sort((a, b) => turnOrder[a.turn] - turnOrder[b.turn] || b.receivedAt.localeCompare(a.receivedAt));
@@ -370,6 +384,14 @@ export default function InquiriesView() {
             </button>
           ))}
         </div>
+        {(f.todo || f.dueSoon) && (
+          <p className="flex flex-wrap items-center gap-2 rounded-card border border-navy bg-subtle px-4 py-2 text-[14px] text-navy">
+            <span className="font-semibold">{t.inquiries.todoFilter(f.todo ? t.todo[f.todo] : t.dashboard.dueSoon)}</span>
+            <button type="button" onClick={() => set({ todo: null, dueSoon: false })} className="min-h-[36px] rounded-button border border-navy bg-card px-3 text-[13px]">
+              {t.inquiries.clearTodo}
+            </button>
+          </p>
+        )}
         {/* 細かい条件は閉じておく */}
         <details className="rounded-card border border-line bg-card px-4 py-2" open={f.status !== "all" || f.unread || f.unreplied || f.sort !== "turn" || f.tests}>
           <summary className="min-h-[36px] cursor-pointer py-1.5 text-[14px] font-semibold text-navy">{t.inquiries.moreFilters}</summary>

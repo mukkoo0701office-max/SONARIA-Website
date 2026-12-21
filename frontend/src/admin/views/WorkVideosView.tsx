@@ -198,7 +198,7 @@ export default function WorkVideosView() {
                     </button>
                   )}
                   {r?.shown && !r.blocked && (
-                    <button type="button" disabled={busy === w.id} title={t.blockConfirm} onClick={() => act(w.id, "block_current")} className={buttonDanger}>
+                    <button type="button" disabled={busy === w.id} title={t.blockConfirm} onClick={() => window.confirm(t.blockConfirm) && act(w.id, "block_current")} className={buttonDanger}>
                       {t.block}
                     </button>
                   )}

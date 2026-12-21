@@ -13,6 +13,8 @@ export function turnOf(c: { caseStatus: CaseStatus; readState: ReadState; replyS
   if (c.readState === "unread" || c.replyState === "unreplied") return "mine";
   if (c.caseStatus === "quoted" || c.caseStatus === "awaiting_payment" || c.caseStatus === "delivered") return "waiting";
   if (c.caseStatus === "booked") return "scheduled";
+  // 新規のまま返信した案件は、相手の返事を待つ番（「あなたの番」に残さない。2026-12-21）
+  if (c.caseStatus === "new") return "waiting";
   return "mine";
 }
 

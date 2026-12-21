@@ -35,11 +35,11 @@ export function createDemoLessonRepo(): LessonRepo {
     // 確定済み（これからのレッスン）と、実施済み（過去）
     { id: "lr-3", requestNo: "LR-DEMO-0003", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(2), from: "13:00", to: "18:00" }] },
     { id: "lr-4", requestNo: "LR-DEMO-0004", status: "confirmed", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(-5), from: "13:00", to: "18:00" }] },
-    // 生徒が確定メールのリンクから出した日程の変更の依頼（元の予約は lr-3 の bk-3。2026-12-21）
-    { id: "lr-6", requestNo: "LR-DEMO-0006", status: "pending", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(4), from: "13:00", to: "19:00" }, { day: dayAfter(7), from: "10:00", to: "16:00" }] },
+    // 生徒が確定メールのリンクから出した日程の変更の依頼（元の予約は lr-3 の bk-3。2026-12-21。次郎の lr-6 と番号が重なっていたので lr-8 に）
+    { id: "lr-8", requestNo: "LR-DEMO-0008", status: "pending", enteredName: "デモ 花子", enteredDigits: "1234", studentId: "st-a", createdAt: iso(), candidates: [{ day: dayAfter(4), from: "13:00", to: "19:00" }, { day: dayAfter(7), from: "10:00", to: "16:00" }] },
   ];
   // 変更の依頼 → 元の予約
-  const replacesOf: Record<string, string> = { "lr-6": "bk-3" };
+  const replacesOf: Record<string, string> = { "lr-8": "bk-3" };
   const at = (day: string, hm: string) => new Date(`${day}T${hm}:00+09:00`).toISOString();
   const bookings: Booking[] = [
     { id: "bk-3", requestId: "lr-3", studentId: "st-a", startsAt: at(dayAfter(2), "15:00"), endsAt: at(dayAfter(2), "16:00"), status: "booked", bookedAmount: 0 },

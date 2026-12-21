@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AdminShell from "@/admin/AdminShell";
 import CalendarView from "@/admin/views/CalendarView";
 
@@ -5,7 +6,10 @@ import CalendarView from "@/admin/views/CalendarView";
 export default function Page() {
   return (
     <AdminShell>
-      <CalendarView />
+      {/* 絞り込み・開く日などを URL のクエリから読む（useSearchParams）ため */}
+      <Suspense>
+        <CalendarView />
+      </Suspense>
     </AdminShell>
   );
 }
