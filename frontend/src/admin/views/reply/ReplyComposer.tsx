@@ -426,6 +426,8 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     }
     if (r.status === "sent") {
       setSending({ busy: false });
+      // 記録に失敗したときに「送った」を押し直せるよう、確認を出しておく（記録できたら閉じる。メールはもう送れている）
+      setAskSent(true);
       await recordSent();
       return;
     }

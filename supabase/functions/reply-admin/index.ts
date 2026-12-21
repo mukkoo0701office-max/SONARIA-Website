@@ -2,7 +2,8 @@
 // - 認証: ログインのトークンを Supabase Auth で確かめ、public.admins に登録された人だけ
 // - 宛先は画面から受け取らず、案件の行（public.submissions.contact_email）から読む（ほかの宛先へ送れないように）
 // - 送信元はレッスンのメールと同じ認証済みドメインの送信元（LESSON_MAIL_FROM）。未設定なら送らず not_ready を返す（画面はメールアプリで開く形に戻る）
-// - お客さまの返事の届き先は REPLY_MAIL_REPLY_TO（任意。未設定なら送信元に届く）
+// - お客さまの返事の届き先（Reply-To）は REPLY_MAIL_REPLY_TO、無ければ管理人への通知先 ADMIN_NOTIFY_EMAIL。
+//   どちらも無いと返事が送信元（受け取らない宛先のことがある）に届いてしまうので、送れない状態（ready = false）にする
 // - 送信 ID（requestId）を Resend の Idempotency-Key にし、記録に失敗して押し直しても同じメールは 2 通にならない
 // - 送ったことの記録（対応記録・状態）は、送信が成功したあと画面がこれまでどおり記録する
 // - 鍵は環境変数から読む（ファイルに書かない）
@@ -18,9 +19,9 @@ const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
 const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
 const mailFrom = Deno.env.get("LESSON_MAIL_FROM") ?? "";
-const replyTo = (Deno.env.get("REPLY_MAIL_REPLY_TO") ?? "").trim();
+const replyTo = (Deno.env.get("REPLY_MAIL_REPLY_TO") || Deno.env.get("ADMIN_NOTIFY_EMAIL") || "").trim();
 const resendApi = (Deno.env.get("RESEND_API_BASE") ?? "https://api.resend.com").replace(/\/$/, "");
-const ready = Boolean(resendKey && mailFrom);
+const ready = Boolean(resendKey && mailFrom && replyTo);
 
 const SUBJECT_MAX = 300;
 const BODY_MAX = 20000;
@@ -73,7 +74,8 @@ Deno.serve(async (req) => {
   const requestId = typeof b.requestId === "string" && UUID.test(b.requestId) ? b.requestId : null;
   const subject = typeof b.subject === "string" ? b.subject.trim() : "";
   const body = typeof b.body === "string" ? b.body : "";
-  if (!submissionId || !requestId || !subject || subject.length > SUBJECT_MAX || !body.trim() || body.length > BODY_MAX) return json(400, { error: "invalid" }, origin);
+  // 件名の改行はヘッダーを壊すので断る
+  if (!submissionId || !requestId || !subject || subject.length > SUBJECT_MAX || /[\r\n]/.test(subject) || !body.trim() || body.length > BODY_MAX) return json(400, { error: "invalid" }, origin);
   if (!ready) return json(200, { status: "not_ready" }, origin);
 
   // 宛先は案件の行から（ゴミ箱の案件には送らない）
@@ -85,7 +87,7 @@ Deno.serve(async (req) => {
     const res = await fetch(`${resendApi}/emails`, {
       method: "POST",
       headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `case-reply-${requestId}` },
-      body: JSON.stringify({ from: mailFrom, to: [to], subject, text: body, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: mailFrom, to: [to], subject, text: body, reply_to: replyTo }),
       signal: AbortSignal.timeout(10000),
     });
     const data = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
