@@ -382,7 +382,7 @@ const ja = {
     requestChanges: "修正を依頼",
     reject: "却下",
     startReview: "審査を始める",
-    publishNote: "公開できるのは、在籍・卒業を確かめた講師だけです（自己申告だけでは載せません。2026-12-13）。大学名が候補と一致し、公開ページに在籍・卒業の記載を AI が確かめられた申請は自動で公開の状態になります。これは本人確認ではありません（講師が自分で書いたページでも通ります）。AI で確かめきれない申請は、確認書類で確かめてから「確認書類」を「確認済み」にし、「在籍・卒業を確認済みにする」を押してから公開します。サイトに載るのは、上の掲載のスイッチが入っているときだけです。",
+    publishNote: "公開できるのは、在籍・卒業を確かめた講師だけです（自己申告だけでは載せません。2026-12-13）。大学名が候補と一致し、公開ページに在籍・卒業の記載を AI が確かめられた申請は自動で公開の状態になります。これは本人確認ではありません（講師が自分で書いたページでも通ります）。AI で確かめきれない申請は、確認書類で確かめてから「確認書類」を「確認済み」にし、「在籍・卒業を確認済みにする」を押してから公開します。サイトに載るのは、ページのいちばん下の「講師の掲載」のスイッチが入っているときだけです。",
     publishNeedsVerify: "在籍・卒業を確かめていないため、公開できません。AI の確認をやり直すか、確認書類で確かめてください。",
     // 掲載のスイッチ（2026-12-13 運営者の決定: 講師の掲載は登録が一定人数そろってから）
     listing: "講師の掲載",
@@ -1597,7 +1597,7 @@ const en: AdminCopy = {
     requestChanges: "Request changes",
     reject: "Reject",
     startReview: "Start review",
-    publishNote: "Only teachers whose enrolment or graduation has been verified can be published; self-declaration alone is not enough (2026-12-13). Applications whose university matches the suggestions and whose enrolment or graduation the AI finds stated on a public page are set to published automatically. This is not an identity check (a page the teacher wrote also passes). For applications the AI cannot confirm, check documents, set “Documents” to “Verified”, press “Mark enrolment / graduation as verified”, then publish. Teachers appear on the site only while the listing switch above is on.",
+    publishNote: "Only teachers whose enrolment or graduation has been verified can be published; self-declaration alone is not enough (2026-12-13). Applications whose university matches the suggestions and whose enrolment or graduation the AI finds stated on a public page are set to published automatically. This is not an identity check (a page the teacher wrote also passes). For applications the AI cannot confirm, check documents, set “Documents” to “Verified”, press “Mark enrolment / graduation as verified”, then publish. Teachers appear on the site only while the listing switch at the bottom of this page is on.",
     publishNeedsVerify: "Enrolment or graduation has not been verified, so this teacher cannot be published. Re-run the AI check or verify documents.",
     listing: "Teacher listing",
     listingOpen: "Listed (shown in the site’s teacher search)",
