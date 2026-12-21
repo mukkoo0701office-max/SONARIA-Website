@@ -85,7 +85,8 @@ const ja = {
     typeUnset: "未選択です（この仕組みの前に登録した生徒）。",
     typeSaved: "保存しました",
     typeHelp: "新規の生徒は、初回のレッスンが 1,000 円になります（2 回目から契約の値段）。まだ1回もレッスンを受けていない生徒（キャンセル料のある取り消しも無い）をあとから「新規の生徒」にすると、確定済みの最初のレッスンが初回（1,000 円）になります。「既存の生徒」に戻すと、まだ受けていない初回は契約の値段に戻ります。確定メールは送り直さないので、料金が変わったら生徒に知らせてください。",
-    priceChanged: (when: string, amount: string, first: boolean) => `${when} のレッスンを${first ? "初回" : "契約の値段"}（${amount}）にしました。確定メールは前の料金のままなので、生徒に知らせてください。`,
+    // 月額・回数券はレッスンごとの額が 0（確定のメールにも料金を書かない）ので、「¥0」とは出さない
+    priceChanged: (when: string, amount: number, first: boolean) => `${when} のレッスンを${first ? `初回（¥${amount.toLocaleString("ja-JP")}）` : amount > 0 ? `契約の値段（¥${amount.toLocaleString("ja-JP")}）` : "契約の値段（月額・回数券）"}にしました。確定メールは前の料金のままなので、生徒に知らせてください。`,
     priceChangedLink: "その予約を開く（「その他の連絡」で知らせる）",
     inviteNone: "自宅のレッスン場所が未登録のため、登録のお礼に場所が入りません（生徒管理の下で登録）",
     call: "電話",
@@ -360,7 +361,7 @@ const en: LessonAdminCopy = {
     typeUnset: "Not chosen (registered before this option). ",
     typeSaved: "Saved",
     typeHelp: "For new students, the first lesson is ¥1,000 (contract price from the second lesson). If a student who has not taken any lesson yet (and has no charged cancellation) is later set to “New student”, the earliest confirmed lesson becomes the first lesson (¥1,000). Setting “Current student” returns a first lesson not yet taken to the contract price. Confirmation emails are not resent, so tell the student when the price changes.",
-    priceChanged: (when: string, amount: string, first: boolean) => `The lesson on ${when} is now ${first ? "the first lesson" : "at the contract price"} (${amount}). The confirmation email still shows the old price, so please tell the student.`,
+    priceChanged: (when: string, amount: number, first: boolean) => `The lesson on ${when} is now ${first ? `the first lesson (¥${amount.toLocaleString("en-US")})` : amount > 0 ? `at the contract price (¥${amount.toLocaleString("en-US")})` : "at the contract price (monthly or ticket plan)"}. The confirmation email still shows the old price, so please tell the student.`,
     priceChangedLink: "Open the booking (tell them with “Other message”)",
     inviteNone: "Your home lesson place is not set, so the welcome message has no place (set it at the bottom of Students)",
     call: "Call",
