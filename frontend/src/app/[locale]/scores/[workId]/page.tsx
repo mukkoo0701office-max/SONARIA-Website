@@ -273,8 +273,10 @@ export default async function WorkPage({ params }: Props) {
         </h2>
         <p className="mt-1 text-xs text-muted">{usesRemotePdf ? tw.scoresLeadRemote : tw.scoresLead}</p>
         {multi && (
-          <nav aria-label={tw.arrangementsNav} className="mt-3">
-            <p className="text-xs font-semibold text-muted">{tw.arrangementsNav}</p>
+          <nav aria-labelledby="arrangements-nav" className="mt-3">
+            <p id="arrangements-nav" className="text-xs font-semibold text-muted">
+              {tw.arrangementsNav}
+            </p>
             <ul className="mt-1.5 flex flex-wrap gap-2">
               {groups.map((g) => (
                 <li key={g.scoring}>
@@ -287,7 +289,7 @@ export default async function WorkPage({ params }: Props) {
           </nav>
         )}
         {groups.map((g) => (
-          <div key={g.scoring} id={multi ? `arr-${g.scoring}` : undefined} className={multi ? "mt-6 scroll-mt-4 border-t border-line pt-4" : undefined}>
+          <div key={g.scoring} id={multi ? `arr-${g.scoring}` : undefined} className={multi ? "mt-6 scroll-mt-32 border-t border-line pt-4" : undefined}>
             {multi && <h3 className="text-base font-bold">{t.scoring[g.scoring]}</h3>}
             {g.editions.map((e) => (
               <div key={e.id} className="mt-4">
@@ -339,6 +341,7 @@ export default async function WorkPage({ params }: Props) {
                         locale={locale}
                         listItem={{ w: work.id, e: e.id, a: a.id }}
                         listHref={localizedPath(locale, toolPaths.list)}
+                        headingLevel={multi ? 5 : 4}
                       />
                     ))}
                 </ul>

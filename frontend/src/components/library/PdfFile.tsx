@@ -18,6 +18,7 @@ type Props = {
   locale: Locale; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
   listItem?: { w: string; e: string; a: string }; // 楽譜リストに入れるときの ID（2026-12-08）
   listHref?: string;
+  headingLevel?: 4 | 5; // ファイル名の見出しの階層。楽器違いの版がある作品は、楽器（h3）→版（h4）の下なので 5
 };
 
 function formatSize(bytes: number): string {
@@ -26,7 +27,7 @@ function formatSize(bytes: number): string {
 
 // 1 ファイル（1 パート）の表示。PDF は「プレビュー」を押すまで読み込まない（通信量と表示速度のため）。
 // 1 ページ目の画像があれば先に表示する（幅・高さを指定してレイアウトのずれを防ぐ）
-export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale, listItem, listHref }: Props) {
+export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale, listItem, listHref, headingLevel = 4 }: Props) {
   const t = getDictionary(locale).library.work;
   const sl = getDictionary(locale).shareList;
   const [open, setOpen] = useState(false);
@@ -58,7 +59,7 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
           />
         )}
         <div className="min-w-0 flex-1">
-          <h4 className="text-sm font-bold">{label}</h4>
+          {headingLevel === 5 ? <h5 className="text-sm font-bold">{label}</h5> : <h4 className="text-sm font-bold">{label}</h4>}
           <p className="mt-0.5 break-all text-xs text-muted">{filename}</p>
           <p className="mt-0.5 text-xs text-muted">
             {t.pages(pages)} ・ {formatSize(bytes)}
