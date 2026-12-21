@@ -48,37 +48,67 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
   const idle = useRef<number | undefined>(undefined);
   // 動いている途中の行き先（続けて押したとき、いま見えている位置ではなく行き先から数える）
   const goal = useRef<number | null>(null);
+  // 最後に止まったカード（真ん中の組の番号）。大きさが変わったときに戻る先
+  const home = useRef(total);
   const [pos, setPos] = useState(total);
   const current = pos % total;
 
-  // 端の組にいたら、見えないうちに真ん中の組の同じカードへ移す。戻り値は移したあとの番号
+  // 端の組にいたら、見えないうちに真ん中の組の同じカードへ移す
   function recenter(track: HTMLElement) {
     const k = nearest(track);
-    const home = total + (k % total);
-    if (k !== home) {
-      track.scrollLeft += leftOf(track, home) - leftOf(track, k);
+    const same = total + (k % total);
+    if (k !== same) {
+      track.scrollLeft += leftOf(track, same) - leftOf(track, k);
       // 複製のカードにフォーカスがあったら、同じ見た目の本物へ移す
-      if (track.children[k].contains(document.activeElement)) track.children[home].querySelector("a")?.focus({ preventScroll: true });
+      if (track.children[k].contains(document.activeElement)) track.children[same].querySelector("a")?.focus({ preventScroll: true });
     }
-    return home;
+    home.current = same;
+    setPos(same);
   }
 
-  // 最初は真ん中の組の 1 枚目から
+  // 最初は真ん中の組の 1 枚目から。画面の大きさが変わったら（回転・印刷・窓の変更）、最後に止まったカードを動きなしで真ん中へ置き直す
+  // （幅が一瞬ゼロになると、ブラウザが横の位置を縮めてしまい、放っておくと隣のカードにずれたまま残る）
   useEffect(() => {
     const track = trackRef.current;
-    if (track) track.scrollLeft = leftOf(track, total);
-    return () => window.clearTimeout(idle.current);
-  }, [total]);
+    if (!track) return;
+    let width = 0;
+    const place = () => {
+      if (!track.clientWidth) return;
+      window.clearTimeout(idle.current);
+      idle.current = undefined;
+      goal.current = null;
+      track.scrollLeft = leftOf(track, home.current);
+      setPos(home.current);
+    };
+    // 高さだけの変化（スマホのアドレスバーの出入り）では、めくっている途中なら邪魔をしない
+    const onResize = () => {
+      if (idle.current === undefined) place();
+    };
+    const observer = new ResizeObserver(() => {
+      if (track.clientWidth === width) return;
+      width = track.clientWidth;
+      place();
+    });
+    place();
+    observer.observe(track);
+    window.addEventListener("resize", onResize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(idle.current);
+    };
+  }, []);
 
   function handleScroll() {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !track.clientWidth) return;
     setPos(nearest(track));
     // スクロールが止まってから真ん中の組へ戻す
     window.clearTimeout(idle.current);
     idle.current = window.setTimeout(() => {
+      idle.current = undefined;
       goal.current = null;
-      setPos(recenter(track));
+      recenter(track);
     }, 150);
   }
 
@@ -152,18 +182,18 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                     {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                     <img src={s.phone.src} width={s.phone.width} height={s.phone.height} alt={real ? s.alt : ""} loading="lazy" decoding="async" draggable={false} className="aspect-[5/7] w-full object-cover object-top md:aspect-[16/10]" />
                   </picture>
-                  <span className="flex flex-1 flex-col gap-2.5 border-t border-line p-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-4">
-                    <span className="min-w-0">
-                      <span className="block font-brand text-[20px] leading-tight text-navy md:text-[22px]">{s.name}</span>
-                      <span className="mt-1 block text-[12px] font-semibold leading-snug md:text-[14px]">{s.tagline}</span>
-                      <span className="mt-1 block text-[12px] leading-relaxed text-muted md:text-[13px]">
+                  <div className="flex flex-1 flex-col gap-2.5 border-t border-line p-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-4">
+                    <div className="min-w-0">
+                      <h3 className="font-brand text-[20px] leading-tight text-navy md:text-[22px]">{s.name}</h3>
+                      <p className="mt-1 text-[12px] font-semibold leading-snug md:text-[14px]">{s.tagline}</p>
+                      <p className="mt-1 text-[12px] leading-relaxed text-muted md:text-[13px]">
                         {labels.suits}: {s.suits}
-                      </span>
-                    </span>
+                      </p>
+                    </div>
                     <span className="mt-auto flex min-h-11 shrink-0 items-center justify-center rounded-button border border-navy bg-navy px-5 text-[14px] font-semibold text-white md:mt-0">
                       {labels.demo}
                     </span>
-                  </span>
+                  </div>
                 </a>
               </li>
             );

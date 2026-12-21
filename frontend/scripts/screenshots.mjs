@@ -1440,6 +1440,40 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         await context.close();
       }
     }
+    // 開いた直後と、画面の大きさが変わったあとも、選んでいるデザインが真ん中のまま（2026-12-22 の検品: 全体の撮影のあと隣へずれていた）
+    for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1440, height: 900 }]]) {
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const name = `${vp}: design carousel stays centered`;
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const box = page.locator('#designs [aria-roledescription="carousel"]');
+      const state = () => box.evaluate((el) => {
+        const track = el.querySelector("ul");
+        const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+        const off = [...track.children].slice(3, 6).map((li) => Math.round(li.getBoundingClientRect().left + li.offsetWidth / 2 - mid));
+        const marked = [...el.querySelectorAll(":scope > ul button")].findIndex((b) => b.getAttribute("aria-current") === "true");
+        return { off, marked };
+      });
+      const stays = async (when, i) => {
+        await page.waitForTimeout(1000);
+        const r = await state();
+        check(`${name} ${when}`, Math.abs(r.off[i]) <= 2 && r.marked === i, JSON.stringify(r));
+      };
+      await stays("after opening", 0);
+      await page.setViewportSize({ width: viewport.width, height: viewport.height + 300 });
+      await stays("after a height change", 0);
+      await page.setViewportSize({ width: viewport.width + 180, height: viewport.height });
+      await stays("after a width change", 0);
+      await page.setViewportSize(viewport);
+      await page.screenshot({ fullPage: true });
+      await stays("after a full-page capture", 0);
+      await box.locator("ul").nth(1).locator("button").nth(2).click();
+      await page.waitForTimeout(1200);
+      await page.setViewportSize({ width: viewport.height, height: viewport.width });
+      await stays("on the chosen design after rotating", 2);
+      await context.close();
+    }
   });
 }
 
