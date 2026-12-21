@@ -118,7 +118,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     check(`${vp}: home tile opens the filtered case list`, (await page.locator("p", { hasText: "で絞り込み中" }).count()) === 1 && page.url().includes("todo=new"), page.url());
     await page.goBack();
     await page.locator("h1", { hasText: "ホーム" }).waitFor();
-    const dayLink = page.locator('#dash-upcoming a[href*="/admin/calendar/?date="]').first();
+    const dayLink = page.locator('section[aria-labelledby="dash-upcoming"] a[href*="/admin/calendar/?date="]').first();
     if ((await dayLink.count()) > 0) {
       const href = await dayLink.getAttribute("href");
       const date = /date=(\d{4}-\d{2}-\d{2})/.exec(href ?? "")?.[1] ?? "";

@@ -33,7 +33,8 @@ function overlaps(e: CalendarEvent, all: CalendarEvent[]) {
 function readQuery(search: string): { view: View; date: Date | null } {
   const p = new URLSearchParams(search);
   const v = p.get("view");
-  const raw = p.get("date") ?? "";
+  // ?day= も同じ意味で受ける（生徒管理の画面のリンクが使う形。2026-12-21）
+  const raw = p.get("date") ?? p.get("day") ?? "";
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
   const date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
   return { view: v === "week" || v === "day" || v === "month" ? v : date ? "day" : "month", date: date && !Number.isNaN(date.getTime()) ? date : null };
