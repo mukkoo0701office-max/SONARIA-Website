@@ -109,7 +109,7 @@ export const de: Dictionary = {
     goTo: (index, title) => `Folie ${index}: ${title}`,
     slideOf: (index, total) => `${index} von ${total}`,
     slides: {
-      home: { title: "Alle Wege zur Musik.", catchCopy: "Noten, Lehrkräfte und Dienstleistungen an einem Ort.", cta: "Über STRAURA" },
+      home: { title: "Wo Musikbegeisterte und Profis einander begegnen.", catchCopy: "Noten, Lehrkräfte und Dienstleistungen an einem Ort.", cta: "Über STRAURA" },
       scores: { title: "Noten finden", catchCopy: "Klassische Noten nach Titel, Komponist oder Besetzung.", cta: "Noten finden" },
       bowing: { title: "Bogenstriche & Fingersätze", catchCopy: "Eingerichtete Stimmen, die Spielbarkeit und Musikalität verbinden.", cta: "Mehr erfahren" },
       lessons: { title: "Unterricht", catchCopy: "Musikunterricht passend zu Ihren Zielen und Ihrem Niveau.", cta: "Mehr erfahren" },
@@ -164,8 +164,8 @@ export const de: Dictionary = {
     looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {
-    title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
-    lead: (n) => `Eine Musikseite, die vor allem Streicherinnen und Streichern helfen soll: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
+    title: "Musikbegeisterte und professionelle Musikschaffende direkt verbinden.",
+    lead: (n) => `STRAURA verbindet Menschen, die Musik lieben, mit Musikschaffenden, mit Schwerpunkt auf Streichinstrumenten: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung (Registrierung, Eintrag und Vermittlung sind kostenlos) sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
@@ -742,6 +742,15 @@ export const de: Dictionary = {
         {
           heading: "Yuki Mukoyama",
           paragraphs: ["Geiger / Systementwickler. Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. Er blickt auf 22 Jahre Erfahrung mit Studioaufnahmen zurück (Stand 2026) und arbeitet an Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik. Als Creator bei Rebrast Inc. übernimmt er Violine, Viola und Notensatz; die Werkliste des Unternehmens verzeichnet seit 2017 insgesamt 96 Projekte (Stand Dezember 2026). 2026 hat er STRAURA konzipiert und entwickelt und in sechs Sprachen veröffentlicht, mit Notenbibliothek, Lehrkräftesuche, Unterrichtsbuchung und Verwaltungsbereich. Entwickelt wird mit einem Team von KI-Werkzeugen rund um Claude Code mit verteilten Rollen; veröffentlicht werden nur Änderungen, die Prüfung und automatische Tests bestehen."],
+        },
+        {
+          heading: "Vom Kurator",
+          paragraphs: [
+            "Menschen, die mir Orte zum Lernen gaben und Instrumente liehen, Schülerinnen, Schüler und Publikum, die mich anfeuerten: Viele haben mich dabei unterstützt, Musik zu machen. Was mich damals gefreut hat, möchte ich nun selbst für andere tun. Aus diesem Gefühl heraus entsteht STRAURA.",
+            "Ich wünsche mir eine Welt, in der engagierte Musikerinnen und Musiker, die selbst etwas bewegen, auch etwas davon haben. Damit Lehrkräfte und Lernende direkt zueinanderfinden, sind Registrierung, Eintrag und Vermittlung für Lehrkräfte kostenlos. Instrumente sind zum Spielen da, und ich möchte auch ungenutzten Instrumenten den Weg zurück auf die Bühne öffnen.",
+            "Gerade Musikerinnen und Musiker sollten sich mit KI befassen und sie so einsetzen, dass sie Menschen Freude macht. Ich fange bei mir selbst an. Was KI übernehmen kann, soll sie übernehmen, damit Menschen ihre Zeit dem Spielen, dem Zuhören und dem gemeinsamen Musizieren widmen können. Dieses Musikleben ist mein Ziel.",
+            "Damit japanische Musikerinnen, Musiker und Musikangebote auch im Ausland wahrgenommen werden, erscheint STRAURA in sechs Sprachen.",
+          ],
         },
         { heading: "Werdegang", ledger: "history" },
         { heading: "Zugehörigkeit", ledger: "affiliations" },
