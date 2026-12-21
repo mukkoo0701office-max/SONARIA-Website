@@ -5974,7 +5974,7 @@
      "id": "old-site",
      "label": {
       "ja": "旧サイト掲載の楽譜",
-      "en": "Score from the former SONARIA site"
+      "en": "Score from our former site"
      },
      "source": {
       "type": "other",
@@ -6038,7 +6038,7 @@
      "id": "old-site-violin",
      "label": {
       "ja": "旧サイト掲載の楽譜",
-      "en": "Score from the former SONARIA site"
+      "en": "Score from our former site"
      },
      "source": {
       "type": "other",
@@ -6103,7 +6103,7 @@
      "id": "old-site-viola",
      "label": {
       "ja": "旧サイト掲載の楽譜（ピアノ譜はチェロとピアノの版と共通）",
-      "en": "Score from the former SONARIA site (use the piano part of the cello and piano version)"
+      "en": "Score from our former site (use the piano part of the cello and piano version)"
      },
      "source": {
       "type": "other",
