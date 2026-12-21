@@ -20,9 +20,11 @@ test("どの商品も購入・申し込みの導線を出さない（状態が�
   assert.equal(isPurchasable({ id: "booking", unit: "web", status: "selling" }), false);
 });
 
-test("事業紹介はメインナビ・トップのスライドに出さない", () => {
-  const nav = JSON.stringify([headerNav, heroSlides]);
-  assert.ok(!/business/.test(nav));
+test("事業紹介はメインナビに出さない。トップのスライドはホームページ制作・AI導入の 1 枚だけ（決定 0022）で、音楽のサービスより後ろに置く", () => {
+  assert.ok(!/business|web/.test(JSON.stringify(headerNav)));
+  assert.equal(heroSlides.filter((s) => s.key === "web").length, 1);
+  assert.equal(heroSlides.at(-1).key, "web");
+  assert.ok(!heroSlides.some((s) => /business|dx/.test(s.key)));
 });
 
 test("事業紹介のページは日本語・英語だけ。他の言語は英語のページへ案内する", () => {

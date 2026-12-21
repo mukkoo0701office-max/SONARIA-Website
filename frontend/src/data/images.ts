@@ -3,7 +3,7 @@
 // lesson-desk-music-stand / recording-studio-mic / concert-hall-stage は運営者から提供された写真（2026-11-27）。
 // public/images/placeholders/ は抽象的な仮画像。写真に替えるときは、この一覧の src・width・height（と focus）だけを書き換える。
 // 画像の代替テキスト（alt）は dictionaries 側（images.alt）で日英それぞれ管理する。
-export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | "performance" | "community" | "profile" | "web";
+export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | "performance" | "community" | "profile" | "web" | "webAi";
 
 export type SiteImage = {
   src: string; // public/ からのパス（basePath は withBasePath で付ける）
@@ -28,6 +28,8 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   profile: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 45%" },
   // ピックアップ「ホームページ制作」（Web 事業。生成 AI・顔なし）
   web: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "55% 60%" },
+  // トップのスライド「ホームページ制作・AI導入」（2026-12-22）。画面の中は、公開している見本サイトの実物（assets/photos/build_web_ai_hero.py で組む）
+  webAi: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024 },
 };
 
 // トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py

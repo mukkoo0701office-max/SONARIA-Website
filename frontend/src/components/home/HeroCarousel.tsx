@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import { siteImages } from "@/data/images";
-import { curatorPath, heroSlides, pagePaths, type PageKey } from "@/data/site";
+import { navGroupHref } from "@/data/navigation";
+import { curatorPath, heroSlides, pagePaths, type HeroSlideKey } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 
@@ -21,7 +22,9 @@ const SWIPE_RATIO = 0.15; // 画像の幅の 15% 以上動かしたら次へ
 const FLICK_SPEED = 0.4; // 速く払ったら（px/ms）短くても次へ
 
 // スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
-const slideTarget = (key: PageKey) => (key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
+// 「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
+const slideHref = (key: HeroSlideKey, locale: Locale) =>
+  key === "web" ? navGroupHref("web", locale) : localizedPath(locale, key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
 
 export default function HeroCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -224,7 +227,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                 className="relative w-[var(--w)] shrink-0"
               >
                 <Link
-                  href={localizedPath(locale, slideTarget(slide.key))}
+                  href={slideHref(slide.key, locale)}
                   draggable={false}
                   tabIndex={active ? undefined : -1}
                   onClick={(event) => {
