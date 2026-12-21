@@ -1230,18 +1230,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
         await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
         const carousel = page.locator('[aria-roledescription="carousel"]');
-        // 小窓は、開いた瞬間（スクロールなし）に 8 つとも見え、短い名前が 1 行に収まる
+        // 大きな画像と 8 つの小窓が 1 画面にまとまって見え（スマホの見える高さ 560px 以内）、短い名前が 1 行に収まる
         const thumbs = await carousel.locator("ul button").evaluateAll((els) =>
           els.map((el) => {
             const span = el.querySelector("span");
             const img = el.querySelector("img");
-            return { bottom: el.getBoundingClientRect().bottom, cut: span.scrollWidth - span.clientWidth, name: span.textContent, loaded: img.naturalWidth > 0 };
+            return { cut: span.scrollWidth - span.clientWidth, name: span.textContent, loaded: img.naturalWidth > 0 };
           }),
         );
-        check(`${width}: ${lang} hero shows 8 thumbs without scrolling`, thumbs.length === 8 && thumbs.every((t) => t.bottom <= height), `bottom=${Math.max(...thumbs.map((t) => t.bottom))}/${height}`);
+        const heroHeight = (await carousel.boundingBox())?.height ?? 9999;
+        check(`${width}: ${lang} hero image and 8 thumbs fit one screen`, thumbs.length === 8 && heroHeight <= (width < 768 ? 560 : height), `h=${heroHeight}`);
         check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
         check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
-        await page.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
+        await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
         // いちばん後ろのスライドなので、「前へ」1 回で真ん中に来る
         await carousel.locator('ul button[aria-current="true"]').focus();
         await page.keyboard.press("ArrowLeft");
