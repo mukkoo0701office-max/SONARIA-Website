@@ -249,10 +249,10 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                     style={image.focus ? { objectPosition: image.focus } : undefined}
                     className="aspect-square w-full object-cover md:aspect-video"
                   />
-                  {/* 文字を読みやすくするための暗いグラデーション（画像の下側だけ） */}
-                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy/90 via-navy/45 to-transparent" aria-hidden="true" />
+                  {/* 文字を読みやすくするための暗いグラデーション。スマホは見出しが3行になることがあるので画像の上まで伸ばし、パソコンは下側だけ */}
+                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent md:h-2/3 md:via-navy/45" aria-hidden="true" />
                   <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6">
-                    <p className="text-balance font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
+                    <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
                     <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-white/90 md:text-sm">{copy.catchCopy}</p>
                     <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-card px-4 py-2 text-[12px] font-semibold text-navy transition-colors group-hover:bg-paper md:mt-4 md:px-5 md:text-[13px]">
                       {copy.cta}
