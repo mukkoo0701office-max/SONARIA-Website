@@ -1,6 +1,7 @@
 // レッスンの公開窓口（Edge Function lesson）への送信。氏名・確認コードが登録と一致しなければ no_match（どちらが違うかは返らない）
 import { trackEvent } from "@/lib/analytics";
 import { submitEndpoint, supabaseRest } from "@/lib/orders/submit";
+import type { ManagedLesson } from "./manage";
 
 export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "no_match" | "error";
 
@@ -76,5 +77,44 @@ export async function sendLesson(payload: Record<string, unknown>): Promise<Less
     return "error";
   } catch {
     return "error";
+  }
+}
+
+// ── 予約の管理ページ（確定メールのリンク。2026-12-21）────────────────────
+// 合言葉は本文で送る（URL に載せない）。解析のイベントは送らない（このページは解析を読み込まない）
+export type ManageResult =
+  | { kind: "ok"; lesson: ManagedLesson }
+  | { kind: "cancelled"; charged: boolean }
+  | { kind: "already_cancelled"; charged: boolean }
+  | { kind: "accepted" }
+  | { kind: "not_found" | "rate_limited" | "invalid" | "error" | "not_connected" | "past" | "too_late" };
+
+export async function manageLesson(action: "manage_get" | "manage_cancel" | "manage_change", token: string, extra: Record<string, unknown> = {}): Promise<ManageResult> {
+  const submit = submitEndpoint();
+  const rest = supabaseRest();
+  if (!submit || !rest) return { kind: "not_connected" };
+  const body = JSON.stringify({ action, token, ...extra });
+  try {
+    const res = await fetch(submit.replace(/\/submit$/, "/lesson"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: rest.key, "Idempotency-Key": keyFor(body) },
+      body,
+    });
+    const j = (await res.json().catch(() => ({}))) as { status?: string; error?: string; charged?: boolean; lesson?: ManagedLesson };
+    if (res.ok) {
+      if (action === "manage_get" && j.lesson) return { kind: "ok", lesson: j.lesson };
+      if (j.status === "cancelled") return { kind: "cancelled", charged: j.charged === true };
+      if (j.status === "already_cancelled") return { kind: "already_cancelled", charged: j.charged === true };
+      if (j.status === "accepted") return { kind: "accepted" };
+      return { kind: "error" };
+    }
+    if (res.status === 404) return { kind: "not_found" };
+    if (res.status === 429) return { kind: "rate_limited" };
+    if (res.status === 409 && (j.error === "past" || j.error === "too_late")) return { kind: j.error };
+    if (res.status === 409 && j.error === "already_cancelled") return { kind: "already_cancelled", charged: false };
+    if (res.status === 400) return { kind: "invalid" };
+    return { kind: "error" };
+  } catch {
+    return { kind: "error" };
   }
 }

@@ -33,6 +33,7 @@ const ja = {
     videos: "演奏動画",
     advisory: "顧問・広告枠",
     notifications: "通知・メール",
+    mail: "メールの設定",
   },
   logout: "ログアウト",
   langSwitch: "English",
@@ -171,6 +172,8 @@ const ja = {
     studentSignup: "生徒登録",
     unmatched: "未照合",
     wishDays: (n: number, days: string) => `希望 ${n} 日（${days}）`,
+    // 生徒が確定メールのリンクから出した日程の変更の依頼（2026-12-21）
+    changeRequest: "変更の依頼",
     moreFilters: "条件を追加",
     showTests: "テストも表示",
     test: "テスト",
@@ -1242,7 +1245,7 @@ export type AdminCopy = typeof ja;
 const en: AdminCopy = {
   brand: "STRAURA Admin",
   demoBanner: "Showing DEMO data. These are not real people, cases or revenue. External services (authentication, database, email, payments, analytics) are not connected.",
-  nav: { dashboard: "Home", tour: "Tour", inquiries: "Cases", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", videos: "Videos", advisory: "Advisory & ads", notifications: "Notifications" },
+  nav: { dashboard: "Home", tour: "Tour", inquiries: "Cases", lessons: "Lesson bookings", students: "Students", calendar: "Calendar", teachers: "Teacher approval", revenue: "Revenue", prices: "Prices", ads: "Ads", analytics: "Analytics", pdf: "PDF protection", videos: "Videos", advisory: "Advisory & ads", notifications: "Notifications", mail: "Email settings" },
   logout: "Log out",
   langSwitch: "日本語",
   menu: "Menu",
@@ -1378,6 +1381,7 @@ const en: AdminCopy = {
     studentSignup: "Student sign-up",
     unmatched: "Unmatched",
     wishDays: (n: number, days: string) => `${n} preferred day${n === 1 ? "" : "s"} (${days})`,
+    changeRequest: "Change request",
     moreFilters: "More filters",
     showTests: "Show tests",
     test: "Test",

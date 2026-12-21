@@ -67,7 +67,7 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.match(m.body, /当日はどうぞよろしくお願いいたします。\n\nSTRAURA代表$/);
   const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田花子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
   assert.equal(r.subject, "【STRAURA】レッスン日程の再調整について");
-  assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
+  assert.match(r.body, /【日時のご希望はこちら】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
   assert.match(r.body, /STRAURA$/);
   assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[STRAURA] Your lesson is confirmed");
 });
@@ -91,8 +91,7 @@ test("日時の変更のお知らせ: 変更前と変更後の日時を書く（
   const l = srv.confirmLabels("2026-12-12T06:00:00.000Z", "2026-12-12T07:00:00.000Z", 60, "violin", "ja");
   const m = srv.buildLessonMail({ kind: "move", locale: "ja", name: "山田花子", ...l, oldLabel: "2026年12月10日（木） 13:00〜14:00", signature: "STRAURA" });
   assert.equal(m.subject, "【STRAURA】レッスン日時変更のお知らせ");
-  assert.match(m.body, /【変更前】\n2026年12月10日（木） 13:00〜14:00/);
-  assert.match(m.body, /【変更後】\n2026年12月12日（土）\n15:00〜16:00/);
+  assert.match(m.body, /【変更前】2026年12月10日（木） 13:00〜14:00\n【変更後】2026年12月12日（土） 15:00〜16:00\n【レッスン内容】ヴァイオリンレッスン（60分）/);
   const e = srv.buildLessonMail({ kind: "move", locale: "en", name: "A", ...srv.confirmLabels("2026-12-12T06:00:00.000Z", "2026-12-12T07:00:00.000Z", 60, "violin", "en"), oldLabel: "x", signature: "S" });
   assert.equal(e.subject, "[STRAURA] Your lesson time has changed");
 });
@@ -127,4 +126,26 @@ test("確定のメールの【料金】: 初回は「1,000円（初回）」、�
   const base = { kind: "confirm", locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", signature: "S" };
   assert.match(srv.buildLessonMail({ ...base, placeLabel: "向山の自宅レッスン室\n〒000-0000 デモ", priceLabel: "1,000円（初回）" }).body, /【レッスン場所】向山の自宅レッスン室\n〒000-0000 デモ\n【料金】1,000円（初回）\n\n/);
   assert.doesNotMatch(srv.buildLessonMail(base).body, /【料金】/);
+});
+
+test("メールの文例（2026-12-21）: 保存した文例に差し込む。値の無い行は外す。画面の標準の文例はサーバーと同じ", async () => {
+  const base = { kind: "confirm", locale: "ja", name: "山田花子", dateLabel: "2026年12月10日（木）", timeLabel: "13:00〜14:00", lessonLabel: "ヴァイオリンレッスン（60分）", signature: "S" };
+  const custom = { confirm: { subject: "【STRAURA】{お名前}さま 確定", body: "{お名前}さま\n{日時}\n【料金】{料金}\n持ち物: 楽譜\n\n{署名}" } };
+  const m = srv.buildLessonMail({ ...base, priceLabel: "1,000円（初回）", templates: custom });
+  assert.equal(m.subject, "【STRAURA】山田花子さま 確定");
+  assert.equal(m.body, "山田花子さま\n2026年12月10日（木） 13:00〜14:00\n【料金】1,000円（初回）\n持ち物: 楽譜\n\nS");
+  // 料金が空なら【料金】の行ごと外す
+  assert.doesNotMatch(srv.buildLessonMail({ ...base, templates: custom }).body, /料金/);
+  // 保存していない種類は標準の文例
+  assert.match(srv.buildLessonMail({ ...base, kind: "cancel", templates: custom }).body, /のレッスンを取り消しました。/);
+  // 件名を空で保存しても標準の件名
+  assert.equal(srv.buildLessonMail({ ...base, templates: { confirm: { subject: "", body: "x" } } }).subject, "【STRAURA】レッスン日時確定のお知らせ");
+  // 本文が空になる文例なら標準の本文を使う（空のメールを送らない）
+  assert.match(srv.buildLessonMail({ ...base, templates: { confirm: { subject: "x", body: "  " } } }).body, /ご希望の日程から/);
+  // {constructor} などの名前でも壊れない
+  assert.equal(srv.fillLessonTemplate("{constructor}{toString}と{お名前}", { お名前: "A" }), "{constructor}{toString}とA");
+  // 知らない差し込みはそのまま残す
+  assert.equal(srv.fillLessonTemplate("{知らない}と{お名前}", { お名前: "A" }), "{知らない}とA");
+  const web = await import("../src/admin/lessons/mailTemplates.ts");
+  assert.deepEqual(web.lessonMailDefaults, srv.LESSON_MAIL_DEFAULTS);
 });

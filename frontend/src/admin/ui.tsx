@@ -15,7 +15,11 @@ export const adminRoutes = {
   inquiries: "/admin/inquiries/",
   inquiry: (id: string) => `/admin/inquiries/detail/?id=${encodeURIComponent(id)}`,
   calendar: "/admin/calendar/",
+  // その日を開いたカレンダー（日の表示。YYYY-MM-DD は日本時間の日付。2026-12-21）
+  calendarDay: (day: string) => `/admin/calendar/?day=${encodeURIComponent(day)}`,
   students: "/admin/students/",
+  // メールの設定（文例・署名・自宅の場所・領収書の発行者。めったに変えないので生徒管理とは別の画面。2026-12-21 運営者の指示）
+  mail: "/admin/mail/",
   receipt: (id: string) => `/admin/students/receipt/?id=${encodeURIComponent(id)}`,
   lessons: "/admin/lessons/",
   teachers: "/admin/teachers/",

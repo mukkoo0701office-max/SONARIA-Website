@@ -114,7 +114,7 @@ export default function StudentDetailView() {
               {!d.student.studentType && <p className="text-[12px] text-muted">{t.inviteNeedsType}</p>}
               {invite.data && welcomeOffered(d.student.studentType) && !invite.data.home.trim() && (
                 <p className="text-[12px] text-muted">
-                  <Link href={`${adminRoutes.students}#lesson-home`} className="underline">
+                  <Link href={`${adminRoutes.mail}#lesson-home`} className="underline">
                     {t.inviteNone}
                   </Link>
                 </p>
@@ -228,7 +228,8 @@ export default function StudentDetailView() {
                         <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2.5">
                           <span className="grid gap-0.5">
                             <span className="text-[16px] font-semibold tabular-nums">
-                              {fmtWhen(b)}
+                              {/* 日時を押すとその日のカレンダー（2026-12-21） */}
+                              <Link href={adminRoutes.calendarDay(new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(b.startsAt)))} className="text-navy underline">{fmtWhen(b)}</Link>
                               {b.firstLesson && <span className="ml-2 text-[13px] font-normal">（{c.place.first}）</span>}
                             </span>
                             {b.placeKind && <span className="text-[12px] text-muted">{b.placeKind === "home" ? c.place.home : (b.placeText ?? "").split("\n")[0]}</span>}

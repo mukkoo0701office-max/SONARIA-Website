@@ -32,6 +32,8 @@ export function partialLocalePaths(): PartialLocalePaths {
   // レッスンの生徒登録・予約（日本語・英語だけ）
   add("/lessons/register/", lessonLocales);
   add("/lessons/book/", lessonLocales);
+  // 予約の管理ページ（確定のメールのリンクから開く。2026-12-21）
+  add("/lessons/manage/", lessonLocales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   // 旧ホームページテンプレートの比較ページ・旧制作相談のページ（2026-12-10 に統合して転送だけ。日本語・英語だけ）
