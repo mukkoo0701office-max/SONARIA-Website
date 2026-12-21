@@ -91,7 +91,7 @@ PR #7 のスキーマとの対応（例）: `applications` ↔ Inquiry、`applic
 - 通知の種類: 新規問い合わせ・講師登録申請・未返信（48 時間）・予約確定・納品期限の接近・支払期限の接近・システムエラー・不審な PDF 取得
 - 流れ: 送信 → サーバーで検証・保存 → 管理者へ通知 → 詳細画面で確認 → 返信フォームから回答 → 利用者へ送信 → 送信履歴を保存
 - 候補: Resend（PR #7）。送信元ドメインの認証（SPF・DKIM）が済むまで、利用者への送信は止める
-- 2026-12-21 運営者の選び（管理画面の点検の 7）：案件の返信は、管理画面の「このまま送る」から Edge Function `reply-admin` で送る。宛先は画面から受け取らず案件の行（`submissions.contact_email`）から読む。送信元はレッスンのメールと同じ `LESSON_MAIL_FROM`、お客さまの返事の届き先（Reply-To）は Variables の `REPLY_MAIL_REPLY_TO`、無ければ `ADMIN_NOTIFY_EMAIL`。どちらかが無い・送信元が無いときは送らず、今までどおりメールアプリで開いて送り「送ったので記録する」で記録する。送信 ID は対応記録と同じで、Resend の Idempotency-Key にする（押し直しても2通にならない）
+- 2026-12-21 運営者の選び（管理画面の点検の 7）：案件の返信は、管理画面の「このまま送る」から Edge Function `reply-admin` で送る。宛先は画面から受け取らず案件の行（`submissions.contact_email`）から読む。送信元はレッスンのメールと同じ `LESSON_MAIL_FROM`、お客さまの返事の届き先（Reply-To）は Variables の `REPLY_MAIL_REPLY_TO`、無ければ `ADMIN_NOTIFY_EMAIL`。どちらも無い・送信元（`LESSON_MAIL_FROM`）か `RESEND_API_KEY` が無いときは送らず、今までどおりメールアプリで開いて送り「送ったので記録する」で記録する。送信 ID は対応記録と同じで、Resend の Idempotency-Key にする（押し直しても2通にならない）
 
 ## 6. PDF の大量取得への対策
 
