@@ -67,7 +67,7 @@ test("メールの文面（指示書 9 のひな形）と署名", () => {
   assert.match(m.body, /当日はどうぞよろしくお願いいたします。\n\nSTRAURA代表$/);
   const r = srv.buildLessonMail({ kind: "reschedule", locale: "ja", name: "山田花子", formUrl: "https://example.com/ja/lessons/book/", signature: "" });
   assert.equal(r.subject, "【STRAURA】レッスン日程の再調整について");
-  assert.match(r.body, /【レッスン予約フォーム】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
+  assert.match(r.body, /【日時のご希望はこちら】\nhttps:\/\/example\.com\/ja\/lessons\/book\//);
   assert.match(r.body, /STRAURA$/);
   assert.equal(srv.buildLessonMail({ kind: "confirm", locale: "en", name: "A", ...srv.confirmLabels("2026-12-10T04:00:00.000Z", "2026-12-10T05:00:00.000Z", 60, "cello", "en"), signature: "S" }).subject, "[STRAURA] Your lesson is confirmed");
 });
@@ -144,7 +144,7 @@ test("メールの文例（2026-12-21）: 保存した文例に差し込む。�
   assert.match(srv.buildLessonMail({ ...base, templates: { confirm: { subject: "x", body: "  " } } }).body, /ご希望の日程から/);
   // {constructor} などの名前でも壊れない
   assert.equal(srv.fillLessonTemplate("{constructor}{toString}と{お名前}", { お名前: "A" }), "{constructor}{toString}とA");
-    // 知らない差し込みはそのまま残す
+  // 知らない差し込みはそのまま残す
   assert.equal(srv.fillLessonTemplate("{知らない}と{お名前}", { お名前: "A" }), "{知らない}とA");
   const web = await import("../src/admin/lessons/mailTemplates.ts");
   assert.deepEqual(web.lessonMailDefaults, srv.LESSON_MAIL_DEFAULTS);

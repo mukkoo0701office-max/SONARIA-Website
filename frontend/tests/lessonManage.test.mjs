@@ -24,7 +24,7 @@ test("リンクが無いときは、見出しの行ごと外す（古い呼び�
   const c = srv.buildLessonMail({ ...base, kind: "confirm" });
   assert.doesNotMatch(c.body, /日程の変更・キャンセル/);
   assert.match(c.body, /1回分として扱わせていただきます。\n\nお会いできることを/);
-  // コロンで終わらない見出しは今までどおり残す（再調整の【レッスン予約フォーム】は値と一緒に使う前提）
+  // コロンで終わらない見出しは今までどおり残す（再調整の【日時のご希望はこちら】は値と一緒に使う前提）
   assert.equal(srv.fillLessonTemplate("A\n見出し：\n{x}\nB", { x: "" }), "A\nB");
   assert.equal(srv.fillLessonTemplate("A\n【見出し】\n{x}\nB", { x: "" }), "A\n【見出し】\nB");
 });

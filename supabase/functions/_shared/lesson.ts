@@ -150,7 +150,7 @@ export const LESSON_MAIL_DEFAULTS: Record<LessonTemplateKind, LessonMailTemplate
   },
   reschedule: {
     subject: "【STRAURA】レッスン日程の再調整について",
-    body: "{お名前}さま\n\nレッスンのお申し込みありがとうございます。\n\nご希望いただいた日程を確認いたしましたが、あいにく今回の候補日時では調整が難しい状況です。\n\n恐れ入りますが、以下の予約フォームより、改めてご都合のよい日時をお知らせいただけますでしょうか。\n\n【レッスン予約フォーム】\n{予約フォーム}\n\nお手数をおかけしますが、どうぞよろしくお願いいたします。\n\n{署名}",
+    body: "{お名前}さま\n\nレッスンのお申し込みありがとうございます。\n\nご希望いただいた日程を確認いたしましたが、あいにく今回の候補日時では調整が難しい状況です。\n\n恐れ入りますが、以下のページより、改めてご都合のよい日時をお知らせいただけますでしょうか。\n\n【日時のご希望はこちら】\n{予約フォーム}\n\nお手数をおかけしますが、どうぞよろしくお願いいたします。\n\n{署名}",
   },
 };
 
@@ -225,7 +225,7 @@ export function buildLessonMail(i: MailInput): { subject: string; body: string }
       const lines = [labelLine("[Date and time] ", `${i.dateLabel} ${i.timeLabel}`), labelLine("[Lesson] ", i.lessonLabel ?? ""), labelLine("[Place] ", place), labelLine("[Fee] ", price)].filter(Boolean).join("\n");
       return { subject: "[STRAURA] Your lesson is confirmed", body: `${hello}We have set your lesson from the dates you suggested.\n\n${lines}\n\nIf anything comes up, please let us know as early as possible.\nCancellations made on the day of the lesson are counted as one lesson.${manageEn}\n\nWe look forward to seeing you.${sig}` };
     }
-    if (i.kind === "reschedule") return { subject: "[STRAURA] About rescheduling your lesson", body: `${hello}Thank you for your lesson request.\nUnfortunately, we are unable to arrange a lesson on the dates you suggested.\n\nCould you please let us know other dates that suit you using the booking form below?\n\n[Lesson booking form]\n${i.formUrl}\n\nWe apologise for the inconvenience.${sig}` };
+    if (i.kind === "reschedule") return { subject: "[STRAURA] About rescheduling your lesson", body: `${hello}Thank you for your lesson request.\nUnfortunately, we are unable to arrange a lesson on the dates you suggested.\n\nCould you please let us know other dates that suit you using the page below?\n\n[Send your preferred dates]\n${i.formUrl}\n\nWe apologise for the inconvenience.${sig}` };
     if (i.kind === "cancel") return { subject: "[STRAURA] Your lesson has been cancelled", body: `${hello}Your lesson on ${i.dateLabel} ${i.timeLabel} has been cancelled.${i.charged ? "\nAs this cancellation was made on the day of the lesson, it will be counted as one lesson." : ""}${i.message ? `\n\n${i.message}` : ""}${sig}` };
     if (i.kind === "move") return { subject: "[STRAURA] Your lesson time has changed", body: `${hello}Your lesson has been moved to the following date and time.\n\n[Before]\n${i.oldLabel}\n\n[New date and time]\n${i.dateLabel}\n${i.timeLabel}\n\n[Lesson]\n${i.lessonLabel}${i.message ? `\n\n${i.message}` : ""}${manageEn}\n\nWe look forward to seeing you.${sig}` };
     return { subject: "[STRAURA] Message about your lesson", body: `${hello}${i.message ?? ""}${sig}` };
