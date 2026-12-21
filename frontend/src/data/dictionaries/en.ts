@@ -436,11 +436,12 @@ export const en: Dictionary = {
     },
     lessons: {
       title: "Lessons",
-      lead: "Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome.",
+      lead: "For those who simply want to enjoy music, and for those who want to improve. Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome.",
       sections: [
         {
           heading: "Our approach",
           items: [
+            "Our first priority is to encourage anyone who thinks “I want to try playing” or “I want to get better”",
             "We work back from your goals to set concrete tasks, and plan lessons together with you",
             "You can learn from the basics, including reading music",
             "Beyond technique, we cover the background and history of pieces, music theory and scientific perspectives",
@@ -471,11 +472,11 @@ export const en: Dictionary = {
         },
         {
           heading: "Fractional violin rental",
-          paragraphs: ["1/8, 1/4, 1/2 and 3/4 sizes are available (with case, bow and shoulder rest). Let us know when you apply."],
+          paragraphs: ["An instrument is meant to be played. 1/8, 1/4, 1/2 and 3/4 sizes are available (with case, bow and shoulder rest). Let us know when you apply."],
         },
         { heading: "Lesson fee", paragraphs: ["¥6,000 per lesson (60 minutes, tax included)."] },
         { heading: "New students", paragraphs: ["For students new to STRAURA, the first lesson is ¥1,000 (tax included). From the second lesson, the fee we tell you when your registration is approved applies (normally the lesson fee above). For your first lesson, send your preferred dates along with your student registration. From the second lesson, use the booking form."] },
-        { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the STRAURA curator)."] },
+        { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the STRAURA curator). Places to learn, borrowed instruments and the encouragement of students and listeners have kept the instructor making music. Now the lessons are a chance to do for others what meant so much back then."] },
       ],
       footnote: "For your first lesson, send your preferred dates along with your student registration. From the second lesson, use the booking form. Current students also need to register first. To find teachers who are music university students or graduates, also try Find teachers (free).",
     },
@@ -527,7 +528,7 @@ export const en: Dictionary = {
     community: {
       // 要確認: 「向山」のローマ字表記
       title: "Mukoyama Strings Community",
-      lead: "A string ensemble based in the Tama and Kawasaki area. We aim to enjoy ensemble playing with genuinely good sound, as a community where people can keep making music happily.",
+      lead: "A string ensemble based in the Tama and Kawasaki area. Amateur music lovers play together with the professional violinist who leads the group. We aim to enjoy ensemble playing with genuinely good sound, as a community where people can keep making music happily.",
       sections: [
         {
           heading: "Activities",
@@ -541,7 +542,7 @@ export const en: Dictionary = {
         { heading: "Where we rehearse", paragraphs: ["Community centers in Kawasaki (such as Takatsu and Tama Shimin-kan)."] },
         { heading: "Instruments", paragraphs: ["Violin, viola, cello and double bass. Beginners and returning players are welcome."] },
         { heading: "Joining", paragraphs: ["Membership is currently by referral from existing members. See the official site for fees and details."] },
-        { heading: "Organizer", paragraphs: ["Organized by the STRAURA curator."] },
+        { heading: "Organizer", paragraphs: ["Organized by the STRAURA curator, a violinist. The ensemble values time away from screens, meeting in person and making music together. We want to be an ensemble that answers the wish “I wish there were a place like this.”"] },
       ],
     },
     // Privacy policy (operator decision 2026-11-28: written by Claude and published as is; not reviewed by a lawyer)
