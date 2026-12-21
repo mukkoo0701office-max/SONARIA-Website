@@ -109,7 +109,7 @@ export const en: Dictionary = {
     goTo: (index, title) => `Slide ${index}: ${title}`,
     slideOf: (index, total) => `${index} of ${total}`,
     slides: {
-      home: { title: "Every way into music.", catchCopy: "Scores, teachers and services, all in one place.", cta: "About STRAURA" },
+      home: { title: "Where music lovers meet musicians.", catchCopy: "Scores, teachers and services, all in one place.", cta: "About STRAURA" },
       scores: { title: "Find scores", catchCopy: "Classical scores by title, composer or instrumentation.", cta: "Find scores" },
       bowing: { title: "Bowing & fingering", catchCopy: "Marked-up parts that balance playability and musicality.", cta: "Learn more" },
       lessons: { title: "Lessons", catchCopy: "Music lessons tailored to your goals and level.", cta: "Learn more" },
@@ -142,7 +142,6 @@ export const en: Dictionary = {
     narrow: "Narrow by formation, instrument or sheet type",
     resultCount: (n, total) => `${n} of ${total} works match`,
     submitWithCount: (n) => `Search with these filters (${n})`,
-    viewAll: (total) => `See all scores (${total} works)`,
     clear: "Clear filters",
     noMatch: "No scores match. Try removing a filter.",
     suggestLabel: "Suggestions",
@@ -165,8 +164,8 @@ export const en: Dictionary = {
     looseNote: "No work matches every word, so works matching some of the words are shown",
   },
   homeIntro: {
-    title: "Classical scores and music teachers, all in one place.",
-    lead: (n) => `A music site built first and foremost for string players: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities, plus lessons and recording or performance requests.`,
+    title: "Connecting music lovers and professional musicians, directly.",
+    lead: (n) => `STRAURA connects people who enjoy music with musicians, with a focus on string instruments: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities (registration, listing and referrals are free), plus lessons and recording or performance requests.`,
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -273,7 +272,7 @@ export const en: Dictionary = {
     works: "works",
     reset: "Reset filters",
     sort: "Sort by",
-    sortOptions: { title: "Title", composer: "Composer", pdfCount: "PDF count" },
+    sortOptions: { title: "Title", composer: "Composer" },
     view: "View details",
     viewShort: "Details",
     close: "Close",
@@ -437,11 +436,12 @@ export const en: Dictionary = {
     },
     lessons: {
       title: "Lessons",
-      lead: "Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome.",
+      lead: "For those who simply want to enjoy music, and for those who want to improve. Violin lessons for children, students and working adults, regardless of age or experience. Adult beginners are welcome.",
       sections: [
         {
           heading: "Our approach",
           items: [
+            "Our first priority is to encourage anyone who thinks “I want to try playing” or “I want to get better”",
             "We work back from your goals to set concrete tasks, and plan lessons together with you",
             "You can learn from the basics, including reading music",
             "Beyond technique, we cover the background and history of pieces, music theory and scientific perspectives",
@@ -472,13 +472,13 @@ export const en: Dictionary = {
         },
         {
           heading: "Fractional violin rental",
-          paragraphs: ["1/8, 1/4, 1/2 and 3/4 sizes are available (with case, bow and shoulder rest). Let us know when you apply."],
+          paragraphs: ["An instrument is meant to be played. 1/8, 1/4, 1/2 and 3/4 sizes are available (with case, bow and shoulder rest). Let us know when you apply."],
         },
         { heading: "Lesson fee", paragraphs: ["¥6,000 per lesson (60 minutes, tax included)."] },
-        { heading: "Trial lesson", paragraphs: ["A trial lesson costs ¥1,000 (tax included). Please apply using the trial lesson form below."] },
-        { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the STRAURA curator)."] },
+        { heading: "New students", paragraphs: ["For students new to STRAURA, the first lesson is ¥1,000 (tax included). From the second lesson, the fee we tell you when your registration is approved applies (normally the lesson fee above). For your first lesson, send your preferred dates along with your student registration. From the second lesson, use the booking form."] },
+        { heading: "Teacher", paragraphs: ["Lessons are taught directly by a graduate of Tokyo University of the Arts (the STRAURA curator). Places to learn, borrowed instruments and the encouragement of students and listeners have kept the instructor making music. Now the lessons are a chance to do for others what meant so much back then."] },
       ],
-      footnote: "New students can apply for a trial lesson on the order form; regular students register and then book on the booking form. To find teachers who are music university students or graduates, also try Find teachers (free).",
+      footnote: "For your first lesson, send your preferred dates along with your student registration. From the second lesson, use the booking form. Current students also need to register first. To find teachers who are music university students or graduates, also try Find teachers (free).",
     },
     recording: {
       title: "Recording",
@@ -528,7 +528,7 @@ export const en: Dictionary = {
     community: {
       // 要確認: 「向山」のローマ字表記
       title: "Mukoyama Strings Community",
-      lead: "A string ensemble based in the Tama and Kawasaki area. We aim to enjoy ensemble playing with genuinely good sound, as a community where people can keep making music happily.",
+      lead: "A string ensemble based in the Tama and Kawasaki area. Amateur music lovers play together with the professional violinist who leads the group. We aim to enjoy ensemble playing with genuinely good sound, as a community where people can keep making music happily.",
       sections: [
         {
           heading: "Activities",
@@ -542,7 +542,7 @@ export const en: Dictionary = {
         { heading: "Where we rehearse", paragraphs: ["Community centers in Kawasaki (such as Takatsu and Tama Shimin-kan)."] },
         { heading: "Instruments", paragraphs: ["Violin, viola, cello and double bass. Beginners and returning players are welcome."] },
         { heading: "Joining", paragraphs: ["Membership is currently by referral from existing members. See the official site for fees and details."] },
-        { heading: "Organizer", paragraphs: ["Organized by the STRAURA curator."] },
+        { heading: "Organizer", paragraphs: ["Organized by the STRAURA curator, a violinist. The ensemble values time away from screens, meeting in person and making music together. We want to be an ensemble that answers the wish “I wish there were a place like this.”"] },
       ],
     },
     // Privacy policy (operator decision 2026-11-28: written by Claude and published as is; not reviewed by a lawyer)
@@ -745,6 +745,15 @@ export const en: Dictionary = {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violinist / System Developer. Graduated from the Department of Instrumental Music, Faculty of Music, Tokyo University of the Arts. With 22 years of recording experience (as of 2026), he works on recordings for film and TV, live support for artists, composition and arrangement, app development and music education. As a creator with Rebrast Inc., he handles violin and viola performance and score preparation; the company’s works list includes 96 projects since 2017 (as of December 2026). In 2026 he designed and built STRAURA and launched it in six languages, with a score library, teacher search, lesson booking and an admin dashboard. Development runs on a team of AI tools centered on Claude Code, each with its own role, and only changes that pass review and automated checks are published."],
         },
+        {
+          heading: "From the curator",
+          paragraphs: [
+            "People who gave me places to learn and lent me instruments, students and audiences who cheered me on: many people have helped me keep making music. Now I want to do for others what made me happy. STRAURA is built on that feeling.",
+            "I want a world where motivated musicians who take the initiative come out ahead. So that teachers and students can connect directly, registration, listing and referrals for teachers are free. Instruments are meant to be played, and I also want to help instruments that sit unused find their way back to the stage.",
+            "I believe musicians, of all people, should learn about AI and use it in ways that make people happy, and I am starting with myself. Let AI take care of what it can, so that people can spend their time playing, listening and making music together. That is the musical life I am aiming for.",
+            "So that Japanese performers and music services can catch the eye of people overseas too, STRAURA is published in six languages.",
+          ],
+        },
         { heading: "Background", ledger: "history" },
         { heading: "Affiliations", ledger: "affiliations" },
         { heading: "Selected works", ledger: "works", note: "Selected from the works list of Rebrast Inc." },
@@ -768,7 +777,7 @@ export const en: Dictionary = {
     contactCta: "Go to the contact page",
   },
   contentCta: {
-    trial: "Apply for a trial lesson",
+    register: "Register as a student",
     contact: "Contact",
     profile: "About the curator",
     teachers: "Find teachers (free)",
@@ -1091,7 +1100,7 @@ export const en: Dictionary = {
   },
   orderForm: {
     pageTitle: "Service request",
-    pageLead: "Request lessons, fingering/bowing markup or recording. The price is calculated as you fill in the form.",
+    pageLead: "Request fingering/bowing markup or recording. The price is calculated as you fill in the form. For lessons, apply with your preferred dates on the student registration page.",
     tabsLabel: "Choose a service",
     tabs: { lesson: "Trial lesson", bowing: "Fingering & bowing", recording: "Recording" },
     estimateNote: "Prices shown are estimates. After you submit, the operator confirms the details and schedule (your request is not yet a confirmed order or booking).",

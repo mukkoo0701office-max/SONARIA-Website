@@ -33,6 +33,8 @@ export default {
     ogImage: "", // SNS で共有したときの写真。"" ならホームの最初の写真を使います
     favicon: "", // ブラウザのタブに出る小さな画像（例: "images/favicon.png"）。不要なら ""
     footerNote: "はじめての楽器でも大丈夫。一人ひとりのペースに合わせたレッスンをしています。", // ページの最下部に出る一言
+    notice: "", // ページのいちばん上の帯に出す 1 行（臨時休業のお知らせなど。60 文字まで）。不要なら ""
+    noindex: false, // true にすると検索エンジンに載りません（準備中・見本のとき）。公開するときは false
   },
 
   // ---------- デザイン ----------
@@ -40,6 +42,7 @@ export default {
     template: "natural", // "classic"（落ち着いた冊子風）・"modern"（白黒の大きな写真）・"natural"（やわらかい色と丸い形）
     palette: "default", // 配色。いまは "default" だけです
     accentColor: "", // ボタンとリンクの色を 1 色だけ差し替えるとき。例: "#2F5D50"（濃い色だけ使えます）。そのままなら ""
+    hero: "", // ホームのいちばん上の型。"split"（左に文・右に写真）・"center"（中央寄せと丸い写真）・"cover"（全幅の写真）。"" ならデザインごとの決まった形
   },
 
   // ---------- お店の基本情報（ページの下部・アクセス・検索エンジン向けの情報に使います）----------
@@ -81,23 +84,37 @@ export default {
    *   title       … ページの題名（タブの名前・検索結果に出ます）
    *   description … ページの説明文（検索結果に出ます。50〜120 文字が目安）
    *   intro       … ページの最初の見出し（ホーム以外）。heading・lead・image・alt
+   *   toc         … true にすると、ページの上に「ページ内の移動」（見出しへのリンク）が出ます。長いページ向け
    *   sections    … ページに並べる部品。上から順に表示されます。type で部品の種類を選びます
    *
    * 部品の種類（type）
    *   "hero"         最初の大きな見出し（ホームの一番上）     title・eyebrow・lead・image・alt・button・button2
    *   "intro"        紹介（写真と文章）                         heading・body・image・alt・signature
    *   "services"     サービス・特長の一覧                       heading・lead・items: [{ title, body }]
+   *   "highlights"   特長・数字の見せ場（2〜4 点）              heading・lead・items: [{ value: "45", unit: "分", label, body }]
    *   "prices"       料金表                                     heading・lead・items: [{ name, price（数字）か priceText（文字）, note }]・note
+   *   "catalog"      取り扱い・商品の一覧（カテゴリつき）       heading・lead・groups: [{ name, body, items: [{ name, tag, body, price か priceText, image, alt }] }]・note・button
+   *   "staff"        人の紹介（講師・職人・奏者・スタッフ）     heading・lead・items: [{ name, kana, role, tags: [ … ], body, image, alt }]
+   *   "history"      経歴・あゆみ                               heading・items: [{ year: "2024", text }]・note
+   *   "events"       予定の一覧（公演・発表会・イベント）       heading・lead・items: [{ date: "2027-03-20", time, title, place, price, body, program: [ … ], button }]・past・pastHeading・emptyText・note
+   *   "timetable"    週の時間割                                 heading・lead・days: [ "火", "水" ]・slots: [{ day: "火", start: "15:00", end: "15:30", label, note, status }]・note
+   *   "works"        作品・音源・動画の一覧（外のサイトへのリンク） heading・lead・items: [{ kind, title, meta, body, url, linkLabel }]・note
    *   "hours"        営業時間（上の business.hours を表示）     heading・note
    *   "access"       アクセス（住所・営業時間・地図のリンク）   heading・body・mapUrl・mapLabel・image・alt
    *   "faq"          よくある質問                               heading・items: [{ q, a }]
    *   "news"         お知らせ                                   heading・items: [{ date: "2027-01-10", title, body }]
    *   "gallery"      写真ギャラリー                             heading・items: [{ image, alt, caption }]
-   *   "staff"        スタッフ紹介                               heading・items: [{ name, role, body, image, alt }]
    *   "flow"         ご利用の流れ                               heading・steps: [ "手順1", "手順2", … ]
    *   "cta"          お問い合わせへの案内                       heading・body・button
    *   "text"         文章だけの段落                             heading・body
    *   "contact-form" お問い合わせフォーム                       heading・lead・types: [ "種類1", … ]・doneText
+   *   "booking-form" 予約・相談フォーム（候補の日時を 3 つまで） heading・lead・typeLabel・types: [ … ]・timeSlots: [ "10:00〜12:00", … ]・dateNote・phone・messageLabel・doneText
+   *
+   * 決まった値を選ぶ項目
+   *   events の past      … "show"（過ぎた予定を「これまで」として残す）か "hide"（過ぎた予定を出さない）。日付が過ぎると自動で切り替わります
+   *   timetable の status … "open"（空きあり）・"few"（残りわずか）・"full"（満席）。出さないなら ""
+   *   works の kind       … "audio"（音源）・"video"（動画）・"score"（楽譜）・"text"（記事）
+   *   booking-form の phone … "none"（電話番号を聞かない）・"optional"（任意）・"required"（必須）
    *
    * ボタン（button）は { label: "ボタンの文字", page: "移動先の slug" } と書きます。
    *   ページの中の部品へ移動するときは page: "contact#contact-form" のように # のあとに部品の種類を書きます。

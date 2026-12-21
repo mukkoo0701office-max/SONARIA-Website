@@ -249,7 +249,8 @@ export default function WebConsultForm({ locale, variant = "default" }: { locale
               <p className="font-brand text-[20px] text-navy">{t.template.options[template]}</p>
               <p className="text-[13px] text-muted">{t.template.notes[template]}</p>
               {template !== "undecided" && (
-                <a href={withBasePath(demoPath(template))} className="mt-1 inline-block text-[13px] text-navy underline">
+                // 入力の途中で見本を開いても入力が消えないよう、新しいタブで開く
+                <a href={withBasePath(demoPath(template))} target="_blank" rel="noopener" className="mt-1 inline-block text-[13px] text-navy underline">
                   {t.template.demo}
                 </a>
               )}

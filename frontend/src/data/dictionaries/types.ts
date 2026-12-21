@@ -126,7 +126,6 @@ export type Dictionary = {
     narrow: string; // 「楽器・編成・種類で絞る」
     resultCount: (n: number, total: number) => string;
     submitWithCount: (n: number) => string;
-    viewAll: (total: number) => string;
     clear: string;
     noMatch: string;
     // 入力補完
@@ -235,7 +234,7 @@ export type Dictionary = {
     works: string;
     reset: string;
     sort: string;
-    sortOptions: { title: string; composer: string; pdfCount: string };
+    sortOptions: { title: string; composer: string };
     view: string;
     viewShort: string; // 検索結果カードのボタン（狭い場所用）
     close: string;
@@ -338,7 +337,7 @@ export type Dictionary = {
     contactCta: string;
   };
   contentCta: {
-    trial: string; // レッスンのページ: 体験レッスンの申込（申込フォーム）
+    register: string; // レッスンのページ: 生徒登録へ（2026-12-19 体験レッスンの入り口をなくした）
     contact: string;
     profile: string;
     teachers: string;

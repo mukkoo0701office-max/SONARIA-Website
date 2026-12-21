@@ -109,7 +109,7 @@ export const de: Dictionary = {
     goTo: (index, title) => `Folie ${index}: ${title}`,
     slideOf: (index, total) => `${index} von ${total}`,
     slides: {
-      home: { title: "Alle Wege zur Musik.", catchCopy: "Noten, Lehrkräfte und Dienstleistungen an einem Ort.", cta: "Über STRAURA" },
+      home: { title: "Wo Musikbegeisterte und Profis einander begegnen.", catchCopy: "Noten, Lehrkräfte und Dienstleistungen an einem Ort.", cta: "Über STRAURA" },
       scores: { title: "Noten finden", catchCopy: "Klassische Noten nach Titel, Komponist oder Besetzung.", cta: "Noten finden" },
       bowing: { title: "Bogenstriche & Fingersätze", catchCopy: "Eingerichtete Stimmen, die Spielbarkeit und Musikalität verbinden.", cta: "Mehr erfahren" },
       lessons: { title: "Unterricht", catchCopy: "Musikunterricht passend zu Ihren Zielen und Ihrem Niveau.", cta: "Mehr erfahren" },
@@ -142,7 +142,6 @@ export const de: Dictionary = {
     narrow: "Nach Besetzung, Instrument oder Notenart filtern",
     resultCount: (n, total) => `${n} von ${total} Werken passen`,
     submitWithCount: (n) => `Mit diesen Filtern suchen (${n})`,
-    viewAll: (total) => `Alle Noten ansehen (${total} Werke)`,
     clear: "Filter zurücksetzen",
     noMatch: "Keine passenden Noten. Entfernen Sie einen Filter.",
     suggestLabel: "Vorschläge",
@@ -165,8 +164,8 @@ export const de: Dictionary = {
     looseNote: "Kein Werk enthält alle Wörter. Angezeigt werden Werke, die einige der Wörter enthalten",
   },
   homeIntro: {
-    title: "Klassische Noten und Musiklehrkräfte an einem Ort.",
-    lead: (n) => `Eine Musikseite, die vor allem Streicherinnen und Streichern helfen soll: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
+    title: "Musikbegeisterte und professionelle Musikschaffende direkt verbinden.",
+    lead: (n) => `STRAURA verbindet Menschen, die Musik lieben, mit Musikschaffenden, mit Schwerpunkt auf Streichinstrumenten: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung (Registrierung, Eintrag und Vermittlung sind kostenlos) sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
@@ -273,7 +272,7 @@ export const de: Dictionary = {
     works: "Werke",
     reset: "Filter zurücksetzen",
     sort: "Sortieren nach",
-    sortOptions: { title: "Titel", composer: "Komponist", pdfCount: "Anzahl PDFs" },
+    sortOptions: { title: "Titel", composer: "Komponist" },
     view: "Details ansehen",
     viewShort: "Details",
     close: "Schließen",
@@ -436,11 +435,12 @@ export const de: Dictionary = {
     },
     lessons: {
       title: "Unterricht",
-      lead: "Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen.",
+      lead: "Für alle, die einfach Freude an der Musik haben möchten, und für alle, die besser werden wollen. Violinunterricht für Kinder, Studierende und Berufstätige, unabhängig von Alter und Erfahrung. Erwachsene Anfänger sind willkommen.",
       sections: [
         {
           heading: "Unser Ansatz",
           items: [
+            "Am wichtigsten ist uns, alle zu bestärken, die denken: „Ich möchte spielen“ oder „Ich möchte besser werden“",
             "Ausgehend von Ihren Zielen legen wir konkrete Aufgaben fest und planen den Unterricht gemeinsam mit Ihnen",
             "Sie können von Grund auf lernen, einschließlich Notenlesen",
             "Neben der Technik behandeln wir Hintergrund und Geschichte der Stücke, Musiktheorie und naturwissenschaftliche Sichtweisen",
@@ -471,13 +471,13 @@ export const de: Dictionary = {
         },
         {
           heading: "Verleih von Teilgeigen",
-          paragraphs: ["Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
+          paragraphs: ["Ein Instrument ist zum Spielen da. Die Größen 1/8, 1/4, 1/2 und 3/4 sind verfügbar (mit Etui, Bogen und Schulterstütze). Bitte geben Sie dies bei der Anmeldung an."],
         },
         { heading: "Unterrichtsgebühr", paragraphs: ["6.000 Yen pro Unterrichtsstunde (60 Minuten, inkl. Steuer)."] },
-        { heading: "Probestunde", paragraphs: ["Eine Probestunde kostet 1.000 Yen (inkl. Steuer). Bitte melden Sie sich über das Formular für die Probestunde unten an."] },
-        { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt."] },
+        { heading: "Neue Schülerinnen und Schüler", paragraphs: ["Für Schülerinnen und Schüler, die neu bei STRAURA sind, kostet die erste Unterrichtsstunde 1.000 Yen (inkl. Steuer). Ab der zweiten Stunde gilt die Gebühr, die wir Ihnen bei der Bestätigung Ihrer Registrierung mitteilen (in der Regel die oben genannte Unterrichtsgebühr). Für die erste Stunde senden Sie Ihre Wunschtermine zusammen mit der Schülerregistrierung. Ab der zweiten Stunde nutzen Sie das Buchungsformular."] },
+        { heading: "Lehrkraft", paragraphs: ["Der Unterricht wird direkt von einem Absolventen der Tokyo University of the Arts (dem Kurator von STRAURA) erteilt. Lernorte, geliehene Instrumente und die Unterstützung von Schülern und Zuhörern haben es dem Lehrer ermöglicht, bei der Musik zu bleiben. Was ihm damals so viel bedeutet hat, möchte er nun im Unterricht weitergeben."] },
       ],
-      footnote: "Neue Schüler buchen eine Probestunde über das Bestellformular; regelmäßige Schüler registrieren sich und buchen über das Buchungsformular. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
+      footnote: "Für die erste Stunde senden Sie Ihre Wunschtermine zusammen mit der Schülerregistrierung. Ab der zweiten Stunde nutzen Sie das Buchungsformular. Auch bisherige Schüler registrieren sich zuerst. Lehrkräfte, die an einer Musikhochschule studieren oder dort abgeschlossen haben, finden Sie auch unter „Lehrkräfte finden“ (kostenlos).",
     },
     recording: {
       title: "Aufnahmen",
@@ -526,7 +526,7 @@ export const de: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Ein Streicherensemble in der Region Tama und Kawasaki. Wir möchten Ensemblespiel mit wirklich gutem Klang genießen – als Gemeinschaft, in der man dauerhaft mit Freude musizieren kann.",
+      lead: "Ein Streicherensemble in der Region Tama und Kawasaki. Musikbegeisterte Amateure spielen gemeinsam mit dem professionellen Geiger, der das Ensemble leitet. Wir möchten Ensemblespiel mit wirklich gutem Klang genießen – als Gemeinschaft, in der man dauerhaft mit Freude musizieren kann.",
       sections: [
         {
           heading: "Aktivitäten",
@@ -540,7 +540,7 @@ export const de: Dictionary = {
         { heading: "Probenorte", paragraphs: ["Bürgerzentren in Kawasaki (etwa Takatsu und Tama Shimin-kan)."] },
         { heading: "Instrumente", paragraphs: ["Violine, Viola, Violoncello und Kontrabass. Anfänger und Wiedereinsteiger sind willkommen."] },
         { heading: "Mitmachen", paragraphs: ["Die Aufnahme erfolgt derzeit auf Empfehlung bestehender Mitglieder. Beiträge und Einzelheiten finden Sie auf der offiziellen Website."] },
-        { heading: "Leitung", paragraphs: ["Geleitet vom Kurator von STRAURA."] },
+        { heading: "Leitung", paragraphs: ["Geleitet vom Kurator von STRAURA, einem Geiger. Im Ensemble ist uns die Zeit wichtig, in der wir den Bildschirm hinter uns lassen, uns treffen und gemeinsam musizieren. Wir möchten ein Ensemble sein, das dem Wunsch „So einen Ort müsste es geben“ gerecht wird."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
@@ -743,6 +743,15 @@ export const de: Dictionary = {
           heading: "Yuki Mukoyama",
           paragraphs: ["Geiger / Systementwickler. Abschluss an der Abteilung für Instrumentalmusik der Musikfakultät der Tokyo University of the Arts. Er blickt auf 22 Jahre Erfahrung mit Studioaufnahmen zurück (Stand 2026) und arbeitet an Aufnahmen für Film und Fernsehen, als Live-Begleitung für Künstler, in Komposition und Arrangement, App-Entwicklung und Musikpädagogik. Als Creator bei Rebrast Inc. übernimmt er Violine, Viola und Notensatz; die Werkliste des Unternehmens verzeichnet seit 2017 insgesamt 96 Projekte (Stand Dezember 2026). 2026 hat er STRAURA konzipiert und entwickelt und in sechs Sprachen veröffentlicht, mit Notenbibliothek, Lehrkräftesuche, Unterrichtsbuchung und Verwaltungsbereich. Entwickelt wird mit einem Team von KI-Werkzeugen rund um Claude Code mit verteilten Rollen; veröffentlicht werden nur Änderungen, die Prüfung und automatische Tests bestehen."],
         },
+        {
+          heading: "Vom Kurator",
+          paragraphs: [
+            "Menschen, die mir Orte zum Lernen gaben und Instrumente liehen, Schülerinnen, Schüler und Publikum, die mich anfeuerten: Viele haben mich dabei unterstützt, Musik zu machen. Was mich damals gefreut hat, möchte ich nun selbst für andere tun. Aus diesem Gefühl heraus entsteht STRAURA.",
+            "Ich wünsche mir eine Welt, in der engagierte Musikerinnen und Musiker, die selbst etwas bewegen, auch etwas davon haben. Damit Lehrkräfte und Lernende direkt zueinanderfinden, sind Registrierung, Eintrag und Vermittlung für Lehrkräfte kostenlos. Instrumente sind zum Spielen da, und ich möchte auch ungenutzten Instrumenten den Weg zurück auf die Bühne öffnen.",
+            "Gerade Musikerinnen und Musiker sollten sich mit KI befassen und sie so einsetzen, dass sie Menschen Freude macht. Ich fange bei mir selbst an. Was KI übernehmen kann, soll sie übernehmen, damit Menschen ihre Zeit dem Spielen, dem Zuhören und dem gemeinsamen Musizieren widmen können. Dieses Musikleben ist mein Ziel.",
+            "Damit japanische Musikerinnen, Musiker und Musikangebote auch im Ausland wahrgenommen werden, erscheint STRAURA in sechs Sprachen.",
+          ],
+        },
         { heading: "Werdegang", ledger: "history" },
         { heading: "Zugehörigkeit", ledger: "affiliations" },
         { heading: "Ausgewählte Werke", ledger: "works", note: "Auswahl aus der Werkliste von Rebrast Inc." },
@@ -766,7 +775,7 @@ export const de: Dictionary = {
     contactCta: "Zur Kontaktseite",
   },
   contentCta: {
-    trial: "Probestunde anfragen",
+    register: "Als Schüler registrieren",
     contact: "Kontakt",
     profile: "Über den Kurator",
     teachers: "Lehrkräfte finden (kostenlos)",
@@ -1088,7 +1097,7 @@ export const de: Dictionary = {
   },
   orderForm: {
     pageTitle: "Dienstleistung anfragen",
-    pageLead: "Fragen Sie Unterricht, das Eintragen von Fingersätzen/Bogenstrichen oder Aufnahmen an. Der Preis wird während der Eingabe berechnet.",
+    pageLead: "Fragen Sie das Eintragen von Fingersätzen/Bogenstrichen oder Aufnahmen an. Der Preis wird während der Eingabe berechnet. Für Unterricht melden Sie sich mit Ihren Wunschterminen auf der Seite der Schülerregistrierung an.",
     tabsLabel: "Dienstleistung wählen",
     tabs: { lesson: "Probestunde", bowing: "Fingersätze & Bogenstriche", recording: "Aufnahmen" },
     estimateNote: "Die angezeigten Preise sind Schätzungen. Nach dem Absenden bestätigt der Betreiber Einzelheiten und Termine (Ihre Anfrage ist noch kein verbindlicher Auftrag und keine Buchung).",

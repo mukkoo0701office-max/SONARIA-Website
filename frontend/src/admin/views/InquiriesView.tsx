@@ -114,6 +114,8 @@ export default function InquiriesView() {
     const [requests, students] = les.data ?? [[], []];
     const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+    // 承認待ちの生徒（生徒登録と一緒に希望日を送った人）の申請は、まずその生徒のページへ（2026-12-21 運営者の指示）
+    const pendingStudent = new Set(students.filter((st) => st.status === "pending").map((st) => st.id));
     for (const r of requests) {
       // 申し直し・取り消しはアーカイブの箱に、それ以外は対応中に
       const closed = r.status === "closed" || r.status === "cancelled";
@@ -121,14 +123,14 @@ export default function InquiriesView() {
       const last = r.candidates.length ? r.candidates[r.candidates.length - 1].day : null;
       out.push({
         key: `req-${r.id}`,
-        href: `/admin/lessons/detail/?id=${encodeURIComponent(r.id)}`,
+        href: r.studentId && pendingStudent.has(r.studentId) ? `/admin/students/detail/?id=${encodeURIComponent(r.studentId)}` : `/admin/lessons/detail/?id=${encodeURIComponent(r.id)}`,
         kind: "lesson_request",
         name: r.studentName ?? r.enteredName,
         // 確定後は確定の日時だけ（選ばなかった希望日は出さない）
         subject:
           r.booking && r.booking.status !== "cancelled"
             ? t.inquiries.confirmedAt(new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(r.booking.startsAt)))
-            : `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
+            : `${r.status === "unmatched" ? `${t.inquiries.unmatched}・` : ""}${r.replaces ? `${t.inquiries.changeRequest}・` : ""}${t.inquiries.wishDays(r.candidates.length, r.candidates.map((c) => md(c.day)).join(", "))}`,
         receiptNo: r.requestNo,
         turn: requestTurn(r.status, last, today),
         receivedAt: r.createdAt,

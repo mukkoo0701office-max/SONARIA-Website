@@ -109,7 +109,7 @@ export const fr: Dictionary = {
     goTo: (index, title) => `Diapositive ${index} : ${title}`,
     slideOf: (index, total) => `${index} sur ${total}`,
     slides: {
-      home: { title: "Tous les chemins vers la musique.", catchCopy: "Partitions, professeurs et services réunis en un seul lieu.", cta: "À propos de STRAURA" },
+      home: { title: "Là où les amateurs de musique rencontrent les musiciens.", catchCopy: "Partitions, professeurs et services réunis en un seul lieu.", cta: "À propos de STRAURA" },
       scores: { title: "Trouver des partitions", catchCopy: "Partitions classiques par titre, compositeur ou formation.", cta: "Trouver des partitions" },
       bowing: { title: "Coups d’archet & doigtés", catchCopy: "Des parties annotées qui allient jouabilité et musicalité.", cta: "En savoir plus" },
       lessons: { title: "Cours", catchCopy: "Des cours de musique adaptés à vos objectifs et à votre niveau.", cta: "En savoir plus" },
@@ -142,7 +142,6 @@ export const fr: Dictionary = {
     narrow: "Filtrer par formation, instrument ou type de partition",
     resultCount: (n, total) => `${n} œuvre${n > 1 ? "s" : ""} sur ${total} correspond${n > 1 ? "ent" : ""}`,
     submitWithCount: (n) => `Rechercher avec ces filtres (${n})`,
-    viewAll: (total) => `Voir toutes les partitions (${total} œuvres)`,
     clear: "Effacer les filtres",
     noMatch: "Aucune partition ne correspond. Essayez de retirer un filtre.",
     suggestLabel: "Suggestions",
@@ -165,8 +164,8 @@ export const fr: Dictionary = {
     looseNote: "Aucune œuvre ne contient tous les mots ; les œuvres contenant certains mots sont affichées",
   },
   homeIntro: {
-    title: "Partitions classiques et professeurs de musique, réunis en un seul lieu.",
-    lead: (n) => `Un site de musique pensé avant tout pour les instrumentistes à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique, ainsi que des cours, enregistrements et prestations sur demande.`,
+    title: "Relier directement les amateurs et les musiciens professionnels.",
+    lead: (n) => `STRAURA relie celles et ceux qui aiment la musique aux musiciens, en mettant l’accent sur les instruments à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique (inscription, référencement et mise en relation gratuits), ainsi que des cours, enregistrements et prestations sur demande.`,
   },
   homeTeacherSearch: {
     heading: "Trouver un professeur",
@@ -273,7 +272,7 @@ export const fr: Dictionary = {
     works: "œuvres",
     reset: "Réinitialiser les filtres",
     sort: "Trier par",
-    sortOptions: { title: "Titre", composer: "Compositeur", pdfCount: "Nombre de PDF" },
+    sortOptions: { title: "Titre", composer: "Compositeur" },
     view: "Voir le détail",
     viewShort: "Détail",
     close: "Fermer",
@@ -436,11 +435,12 @@ export const fr: Dictionary = {
     },
     lessons: {
       title: "Cours",
-      lead: "Cours de violon pour enfants, étudiants et actifs, quels que soient l’âge et l’expérience. Les débutants adultes sont les bienvenus.",
+      lead: "Pour celles et ceux qui veulent simplement profiter de la musique, comme pour ceux qui veulent progresser. Cours de violon pour enfants, étudiants et actifs, quels que soient l’âge et l’expérience. Les débutants adultes sont les bienvenus.",
       sections: [
         {
           heading: "Notre approche",
           items: [
+            "Notre priorité est d’encourager celles et ceux qui se disent « j’ai envie de jouer » ou « je veux progresser »",
             "Nous partons de vos objectifs pour fixer des tâches concrètes et construisons les cours avec vous",
             "Vous pouvez apprendre depuis les bases, y compris la lecture de partitions",
             "Au-delà de la technique, nous abordons le contexte et l’histoire des œuvres, la théorie musicale et des approches scientifiques",
@@ -471,13 +471,13 @@ export const fr: Dictionary = {
         },
         {
           heading: "Location de violons fractionnaires",
-          paragraphs: ["Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
+          paragraphs: ["Un instrument est fait pour être joué. Les tailles 1/8, 1/4, 1/2 et 3/4 sont disponibles (avec étui, archet et coussin). Précisez-le lors de votre inscription."],
         },
         { heading: "Tarif des cours", paragraphs: ["6 000 yens par cours (60 minutes, taxes comprises)."] },
-        { heading: "Cours d’essai", paragraphs: ["Le cours d’essai coûte 1 000 yens (taxes comprises). Inscrivez-vous avec le formulaire du cours d’essai ci-dessous."] },
-        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA)."] },
+        { heading: "Nouveaux élèves", paragraphs: ["Pour les nouveaux élèves de STRAURA, le premier cours coûte 1 000 yens (taxes comprises). À partir du deuxième cours, le tarif applicable est celui que nous vous indiquons à l’approbation de votre inscription (en général, le tarif ci-dessus). Pour le premier cours, envoyez vos dates souhaitées avec votre inscription d’élève. À partir du deuxième cours, utilisez le formulaire de réservation."] },
+        { heading: "Professeur", paragraphs: ["Les cours sont donnés directement par un diplômé de la Tokyo University of the Arts (le responsable éditorial de STRAURA). Des lieux pour apprendre, des instruments prêtés et le soutien d’élèves et d’auditeurs lui ont permis de continuer la musique. Ce qui lui a fait tant de bien, il souhaite à son tour l’offrir dans ses cours."] },
       ],
-      footnote: "Les nouveaux élèves demandent un cours d’essai via le formulaire de commande ; les élèves réguliers s’inscrivent puis réservent via le formulaire de réservation. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
+      footnote: "Pour le premier cours, envoyez vos dates souhaitées avec votre inscription d’élève. À partir du deuxième cours, utilisez le formulaire de réservation. Les élèves actuels s’inscrivent aussi d’abord. Pour trouver des professeurs étudiants ou diplômés d’universités de musique, essayez aussi « Trouver un professeur » (gratuit).",
     },
     recording: {
       title: "Enregistrement",
@@ -526,7 +526,7 @@ export const fr: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Un ensemble à cordes basé dans la région de Tama et Kawasaki. Nous voulons prendre plaisir à jouer ensemble avec un très beau son, au sein d’une communauté où l’on peut continuer à faire de la musique avec bonheur.",
+      lead: "Un ensemble à cordes basé dans la région de Tama et Kawasaki. Des amateurs passionnés jouent aux côtés du violoniste professionnel qui dirige l’ensemble. Nous voulons prendre plaisir à jouer ensemble avec un très beau son, au sein d’une communauté où l’on peut continuer à faire de la musique avec bonheur.",
       sections: [
         {
           heading: "Activités",
@@ -540,7 +540,7 @@ export const fr: Dictionary = {
         { heading: "Lieux de répétition", paragraphs: ["Centres communautaires de Kawasaki (comme Takatsu et Tama Shimin-kan)."] },
         { heading: "Instruments", paragraphs: ["Violon, alto, violoncelle et contrebasse. Débutants et musiciens qui reprennent l’instrument sont les bienvenus."] },
         { heading: "Rejoindre l’ensemble", paragraphs: ["L’adhésion se fait actuellement sur recommandation d’un membre. Consultez le site officiel pour les cotisations et les détails."] },
-        { heading: "Organisation", paragraphs: ["Organisé par le responsable éditorial de STRAURA."] },
+        { heading: "Organisation", paragraphs: ["Organisé par le responsable éditorial de STRAURA, violoniste. L’ensemble tient à ces moments loin des écrans, où l’on se retrouve pour jouer ensemble. Nous voulons être un ensemble qui répond au souhait « si seulement un tel lieu existait »."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
@@ -743,6 +743,15 @@ export const fr: Dictionary = {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violoniste / développeur de systèmes. Diplômé du département de musique instrumentale de la faculté de musique de la Tokyo University of the Arts. Fort de 22 ans d’expérience en enregistrement (en 2026), il travaille sur des enregistrements pour le cinéma et la télévision, l’accompagnement live d’artistes, la composition et l’arrangement, le développement d’applications et l’enseignement musical. Créateur chez Rebrast Inc., il assure le violon, l’alto et la préparation des partitions ; la liste des œuvres de la société compte 96 projets depuis 2017 (en décembre 2026). En 2026, il a conçu et développé STRAURA, lancé en six langues avec une bibliothèque de partitions, une recherche de professeurs, la réservation de cours et un espace d’administration. Le développement s’appuie sur une équipe d’outils d’IA centrée sur Claude Code, chacun avec son rôle, et seules les modifications validées par la relecture et les contrôles automatiques sont publiées."],
         },
+        {
+          heading: "Le mot du responsable éditorial",
+          paragraphs: [
+            "Des personnes qui m’ont offert des lieux pour apprendre et prêté des instruments, des élèves et un public qui m’ont encouragé : beaucoup de gens m’ont aidé à continuer la musique. Ce qui m’a rendu heureux, je veux maintenant le faire à mon tour pour les autres. C’est dans cet esprit que je construis STRAURA.",
+            "Je souhaite un monde où les musiciens motivés, qui prennent les devants, y gagnent vraiment. Pour que professeurs et élèves puissent se rencontrer directement, l’inscription, le référencement et la mise en relation sont gratuits pour les professeurs. Un instrument est fait pour être joué, et j’aimerais aussi aider les instruments qui dorment à retrouver le chemin de la scène.",
+            "Je crois que les musiciens, plus que quiconque, doivent apprendre à utiliser l’IA d’une manière qui fasse plaisir aux gens, et je commence par moi-même. Confier à l’IA ce qu’elle peut faire, pour que chacun consacre son temps à jouer, à écouter et à faire de la musique ensemble : voilà la vie musicale que je vise.",
+            "Pour que les interprètes et les services musicaux japonais attirent aussi l’attention à l’étranger, STRAURA est publié en six langues.",
+          ],
+        },
         { heading: "Parcours", ledger: "history" },
         { heading: "Affiliations", ledger: "affiliations" },
         { heading: "Principales participations", ledger: "works", note: "Sélection tirée de la liste des œuvres de Rebrast Inc." },
@@ -766,7 +775,7 @@ export const fr: Dictionary = {
     contactCta: "Aller à la page de contact",
   },
   contentCta: {
-    trial: "Demander un cours d’essai",
+    register: "S’inscrire comme élève",
     contact: "Contact",
     profile: "À propos du responsable éditorial",
     teachers: "Trouver un professeur (gratuit)",
@@ -1088,7 +1097,7 @@ export const fr: Dictionary = {
   },
   orderForm: {
     pageTitle: "Demande de service",
-    pageLead: "Demandez des cours, l’annotation de doigtés/coups d’archet ou un enregistrement. Le prix est calculé au fur et à mesure de votre saisie.",
+    pageLead: "Demandez l’annotation de doigtés/coups d’archet ou un enregistrement. Le prix est calculé au fur et à mesure de votre saisie. Pour les cours, faites votre demande avec vos dates souhaitées sur la page d’inscription des élèves.",
     tabsLabel: "Choisir un service",
     tabs: { lesson: "Cours d’essai", bowing: "Doigtés & coups d’archet", recording: "Enregistrement" },
     estimateNote: "Les prix affichés sont des estimations. Après l’envoi, l’exploitant confirme les détails et le planning (votre demande n’est pas encore une commande ou une réservation ferme).",

@@ -8,10 +8,11 @@ import { useEffect, useMemo, useState } from "react";
 import { startOptions, toMinutes } from "@/lib/lessons/rules";
 import { useAdmin, useAdminData } from "../AdminContext";
 import TimeWheel from "../TimeWheel";
-import { buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
+import { adminRoutes, buttonPrimary, buttonSecondary, inputClass, Modal } from "../ui";
 import { lessonAdminCopy } from "./copy";
 import ManualMail from "./ManualMail";
-import type { Booking, MailPreview } from "./types";
+import PlacePicker, { placeReady } from "./PlacePicker";
+import type { Booking, LessonPlaceChoice, MailPreview } from "./types";
 
 const plus = (hm: string, m: number) => {
   const x = toMinutes(hm) + m;
@@ -40,7 +41,16 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ text: string; manual?: { id: string; toEmail: string; subject: string; body: string } } | null>(null);
   const [opKey] = useState(() => crypto.randomUUID());
+  // レッスン場所（基本は自宅。2026-12-19）
+  const [place, setPlace] = useState<LessonPlaceChoice>({ kind: "home" });
+  const [home, setHome] = useState<string | null>(null);
   const minutes = d?.contract?.minutes ?? null;
+  // 場所の初期値は、生徒の情報に入れた場所（無ければ自宅）
+  useEffect(() => {
+    const st = d?.student;
+    if (!st) return;
+    setPlace(st.placeKind === "other" && st.placeText ? { kind: "other", text: st.placeText } : { kind: "home" });
+  }, [d?.student?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!repo || !d || d.request.candidates.length === 0) return;
@@ -55,14 +65,16 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     if (!day || !start || !minutes) return [];
     const s = new Date(`${day}T${start}:00+09:00`).getTime();
     const e = s + minutes * 60000;
-    return others.filter((b) => b.requestId !== requestId && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
-  }, [day, start, minutes, others, requestId]);
+    // 変更の依頼の元の予約は、確定のときに取り消すので重なりに数えない（2026-12-21）
+    const replaced = d?.request.replaces?.bookingId ?? null;
+    return others.filter((b) => b.requestId !== requestId && b.id !== replaced && new Date(b.startsAt).getTime() < e && new Date(b.endsAt).getTime() > s);
+  }, [day, start, minutes, others, requestId, d]);
 
   async function openPreview() {
     if (!repo || !d || !day || !start) return;
     setError("");
     try {
-      const mail = await repo.lessons.preview(d.request.id, "confirm", { day, start });
+      const mail = await repo.lessons.preview(d.request.id, "confirm", { day, start, place });
       setPreview(mail);
       setSubject(mail.subject);
       setBody(mail.body);
@@ -76,8 +88,9 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
     setBusy(true);
     setError("");
     try {
-      const r = await repo.lessons.respond("confirm", d.request.id, opKey, { day, start, subject, body });
-      if (r.mail?.status === "manual") setDone({ text: `${t.done.confirm}`, manual: { id: r.mail.id, toEmail: preview.to, subject, body } });
+      const r = await repo.lessons.respond("confirm", d.request.id, opKey, { day, start, place, subject, body });
+      // メールアプリで送る文面は、サーバーが記録したもの（確認の仮の文を変更・キャンセルのリンクに置き換えたもの。2026-12-21）
+      if (r.mail?.status === "manual") setDone({ text: `${t.done.confirm}`, manual: { id: r.mail.id, toEmail: preview.to, subject: r.sent?.subject ?? subject, body: r.sent?.body ?? body } });
       else setDone({ text: `${t.done.confirm}${r.mail ? ` ／ ${r.mail.status === "sent" ? t.mailSent : t.mailFailed(r.mail.error ?? "")}` : ""}` });
       onDone();
     } catch (e) {
@@ -190,12 +203,24 @@ export default function ConfirmSheet({ requestId, initialDay, onClose, onDone }:
               ) : (
                 <p className="text-[13px]">{t.noStart}</p>
               ))}
+            {/* 「新規／既存」が未選択の生徒は初回の 1,000 円が付かないので、確定の前に知らせる（2026-12-21） */}
+            {d.student && !d.student.studentType && (
+              <p role="alert" className="text-[13px] font-bold">
+                {t.typeUnset}{" "}
+                <Link href={`${adminRoutes.students}detail/?id=${encodeURIComponent(d.student.id)}`} className="text-navy underline">{t.typeUnsetLink}</Link>
+              </p>
+            )}
+            {cand && starts.length > 0 && (
+              <div className="border-t border-line pt-3">
+                <PlacePicker idPrefix="sheet" value={place} onChange={setPlace} onHome={setHome} />
+              </div>
+            )}
             {error && <p role="alert" className="text-[13px] text-[#8a1c1c]">{error}</p>}
             <div className="flex flex-wrap gap-2">
               <Link href={requestHref} className={buttonSecondary}>
                 {t.sheetOpen}
               </Link>
-              <button type="button" disabled={!day || !start || overlaps.length > 0} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
+              <button type="button" disabled={!day || !start || overlaps.length > 0 || !placeReady(place, home)} className={`${buttonPrimary} flex-1 justify-center`} onClick={openPreview}>
                 {t.sheetNext}
               </button>
             </div>

@@ -12,15 +12,16 @@ import { pagePaths } from "@/data/site";
 import { withBasePath } from "@/lib/paths";
 
 // 収益・広告・PDF の保護・通知の設定は、本番でデータの入口が無く動かないので、メニューと画面から外した（2026-12-13 管理画面の整理）
-type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "prices" | "advisory" | "analytics" | "videos";
-const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "prices", "advisory", "analytics", "videos"];
+type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "prices" | "advisory" | "analytics" | "videos" | "mail";
+const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "prices", "advisory", "analytics", "videos", "mail"];
 // 毎日使うもの（スマホは画面上のタブ、PC はサイドバーの上段。2026-12-12 運営者の指示で下から上へ移した）
 // スマホのタブは 4 つ（ホーム・案件・カレンダー・その他）。生徒の承認待ちは案件とホームに出るので、生徒台帳は「その他」
 const primary: Section[] = ["dashboard", "inquiries", "calendar"];
 // それ以外（スマホは「その他」、PC はサイドバーの下段）
 // レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
 // 顧問・広告枠（Web・AI 顧問の契約と広告枠。docs/payments/ADVISORY_DESIGN.md）は料金の隣に置く
-const secondary: Section[] = ["students", "prices", "advisory", "teachers", "analytics", "videos", "tour"];
+// メールの設定（文例・署名・自宅の場所）は生徒の隣に置く（2026-12-21）
+const secondary: Section[] = ["students", "mail", "prices", "advisory", "teachers", "analytics", "videos", "tour"];
 
 // タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {

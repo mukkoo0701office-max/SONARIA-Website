@@ -4,13 +4,17 @@
 // - verify: 予約フォームの「入力内容を確認する」で、一致するかどうかだけを確かめる（申請は作らない・生徒の情報は返さない）
 // - 生徒の個人情報・契約・履歴は返さない。申請は必ず管理人の承認待ち
 // - 書き込みは private.lesson_register / private.lesson_request だけ（送信回数の制限・送信 ID での二重防止つき）
+// - manage_get / manage_cancel / manage_change（2026-12-21 運営者の指示）: 確定メールのリンク（予約ごとの合言葉）から、
+//   生徒が自分で予約を見る・取り消す・日程の変更を依頼する。合言葉は UUID の形だけ受け付け、間違った合言葉は形の違いも含めて
+//   同じ not_found を返す。送信回数の制限（送信元ごと）をかける。合言葉はログ・管理人への通知に出さない
 // 設計: docs/lessons/LESSON_BOOKING_DESIGN.md
 import postgres from "npm:postgres@3.4.5";
 import { dispatchAdminNotifications } from "../_shared/adminNotify.ts";
 import { syncCalendar } from "../_shared/caldav.ts";
 import { isAllowedOrigin, MAX_BODY_BYTES, UUID } from "../_shared/validate.ts";
 import { TEST_MAX_PER_HOUR, testMode } from "../_shared/testToken.ts";
-import { checkCandidates, INSTRUMENTS, LESSON_RULES, nameKey, phoneDigits, todayInTokyo } from "../_shared/lesson.ts";
+import { buildLessonMail, checkCandidates, confirmLabels, INSTRUMENTS, LESSON_RULES, MANAGE_TOKEN, nameKey, phoneDigits, todayInTokyo } from "../_shared/lesson.ts";
+import { deliverLessonMail, lessonMailSettings } from "../_shared/lessonMailer.ts";
 
 const DEFAULT_ORIGINS = ["https://mukkoo0701office-max.github.io"];
 const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -23,6 +27,8 @@ const maxMatchTriesPerHour = Number(Deno.env.get("MATCH_TRIES_PER_HOUR") ?? "60"
 // 同じ氏名への照合の上限（1 時間・送信元を問わず。2026-12-08）。IP を変えながらの総当たりを遅らせる。
 // 本人が入力を何度か間違えても届かない回数にする。上限に達するとその氏名は 1 時間照合できない（本人も含む）ので、低すぎる値にしない
 const maxMatchTriesPerName = Number(Deno.env.get("MATCH_TRIES_PER_NAME_PER_HOUR") ?? "20") || 20;
+// 予約の管理ページ（合言葉のリンク）の操作の上限（1 時間・1 IP あたり。読む・取り消す・変更の依頼をまとめて数える）[提案]
+const maxManagePerHour = Number(Deno.env.get("MANAGE_PER_HOUR") ?? "30") || 30;
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,6 +51,23 @@ const json = (status: number, body: unknown, origin: string | null) =>
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 // 管理人への通知（その申請の管理画面へのリンクと、やること。個人情報は書かない）
+
+// 生徒がリンクから取り消したときの「取り消しのお知らせ」（管理人の取り消しと同じ文例・同じ送り方。送信元が未設定なら
+// 管理人がメールアプリで送る分として残る）。同じ予約では 1 通だけ（操作 ID を予約から決める）。失敗しても取り消しは戻さない
+async function mailStudentCancel(requestId: string, startsAt: string, endsAt: string, charged: boolean) {
+  const st = (await sql!`
+    select s.full_name as name, s.email, s.instrument, s.locale, b.id as booking_id
+      from public.lesson_bookings b join public.students s on s.id = b.student_id
+     where b.request_id = ${requestId}::uuid`)[0] as { name: string; email: string; instrument: string; locale: "ja" | "en"; booking_id: string } | undefined;
+  if (!st) return;
+  const minutes = Math.round((new Date(endsAt).getTime() - new Date(startsAt).getTime()) / 60000);
+  const labels = confirmLabels(new Date(startsAt).toISOString(), new Date(endsAt).toISOString(), minutes, st.instrument, st.locale);
+  const m = await lessonMailSettings(sql as never);
+  const mail = buildLessonMail({ kind: "cancel", locale: st.locale, name: st.name, ...labels, charged, footer: m.home, signature: m.signature, templates: m.templates });
+  const row = (await sql!`select * from private.lesson_mail_record_system(md5(${`student-cancel:${st.booking_id}`})::uuid, ${requestId}::uuid, 'cancel', ${st.email}, ${mail.subject}, ${mail.body})`)[0] as { id: string; status: string };
+  if (row.status === "sent" || row.status === "manual") return;
+  await deliverLessonMail(sql as never, row.id, st.email, mail);
+}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -86,18 +109,96 @@ Deno.serve(async (req) => {
       const instrument = typeof body.instrument === "string" && (INSTRUMENTS as readonly string[]).includes(body.instrument) ? body.instrument : "";
       const note = str(body.note, 2000);
       const kana = str(body.kana, 100); // ふりがな（任意。予約のときの照合に使う）
-      const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent"].filter(Boolean);
+      // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。古い画面からの送信は空のまま
+      const studentType = body.studentType === "new" || body.studentType === "existing" ? body.studentType : null;
+      // 登録と一緒に送る希望日（2026-12-19。登録したらそのまま予約へ）。古い画面からの送信は希望日なし
+      const withDates = Array.isArray(body.candidates) && body.candidates.length > 0;
+      const badDates = withDates ? checkCandidates(body.candidates, todayInTokyo(new Date())) : null;
+      const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent", badDates && `candidates:${badDates}`].filter(Boolean);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };
       if (r.r === "rate_limited") return json(429, { error: "rate_limited" }, origin);
+      let testStudent: string | null = null;
       if (r.r === "accepted") {
         if (testing) await sql`select private.mark_test(${key}::uuid)`;
         if (kana) await sql`update public.students set name_kana = ${kana} where idempotency_key = ${key}::uuid`;
+        if (studentType) await sql`update public.students set student_type = ${studentType} where idempotency_key = ${key}::uuid`;
         const s = (await sql`select id from public.students where idempotency_key = ${key}::uuid`)[0] as { id: string } | undefined;
         // 管理人への通知（送り出し口から。文言は next_action_rules）
         await dispatchAdminNotifications(sql as never);
-        // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
-        if (testing && s) return json(200, { status: "accepted", test: { studentId: s.id, adminUrl: `${siteUrl}/admin/students/detail/?id=${s.id}` } }, origin);
+        testStudent = testing && s ? s.id : null;
+      }
+      // 登録と一緒に送った希望日の申請を作る（送り直し＝duplicate でも、申請がまだ無ければ作る。関数が送信 ID で重複を防ぐ）
+      if (withDates && (r.r === "accepted" || r.r === "duplicate")) {
+        const st = (await sql`select id from public.students where idempotency_key = ${key}::uuid and deleted_at is null`)[0] as { id: string } | undefined;
+        if (st) {
+          const dates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
+          const made = ((await sql`select private.lesson_request_for_student(${st.id}::uuid, ${key}::uuid, ${JSON.stringify(dates)}::text::jsonb, ${locale}, ${LESSON_RULES.maxDaysAhead}::int) as r`)[0] as { r: string }).r;
+          if (made === "accepted" && testing) await sql`select private.mark_test(md5(${key.toLowerCase()} || ':request')::uuid)`;
+          if (made === "accepted") await dispatchAdminNotifications(sql as never);
+        }
+      }
+      // テストの送信にだけ、管理画面のリンクを返す（一般の送信には返さない）
+      if (testStudent) return json(200, { status: "accepted", test: { studentId: testStudent, adminUrl: `${siteUrl}/admin/students/detail/?id=${testStudent}` } }, origin);
+      return json(200, { status: "accepted" }, origin);
+    }
+
+    // ── 予約の管理ページ（確定メールのリンク。2026-12-21）────────────────
+    if (body.action === "manage_get" || body.action === "manage_cancel" || body.action === "manage_change") {
+      const ok = ((await sql`select private.rate_ok(${`${ip}:manage`}, ${testing ? TEST_MAX_PER_HOUR : maxManagePerHour}::int) as ok`)[0] as { ok: boolean }).ok;
+      if (!ok) return json(429, { error: "rate_limited" }, origin);
+      // 形の違う合言葉も、知らない合言葉と同じ応答（データベースには問い合わせない）
+      const token = typeof body.token === "string" && MANAGE_TOKEN.test(body.token) ? body.token.toLowerCase() : null;
+      if (!token) return json(404, { error: "not_found" }, origin);
+
+      if (body.action === "manage_get") {
+        const r = ((await sql`select private.lesson_manage_get(${token}::uuid) as r`)[0] as { r: Record<string, unknown> }).r;
+        if (r.result !== "ok") return json(404, { error: "not_found" }, origin);
+        // 連絡先・契約・料金は返さない（日時・長さ・状態・表示名・楽器・言語・レッスンの日か・変更の依頼が回答待ちか）
+        return json(200, {
+          status: "ok",
+          lesson: {
+            state: r.state,
+            startsAt: r.starts_at,
+            endsAt: r.ends_at,
+            minutes: r.minutes,
+            name: r.name,
+            instrument: r.instrument,
+            locale: r.locale,
+            lessonDay: r.lesson_day === true,
+            charged: r.charged === true,
+            changePending: r.change_pending === true,
+          },
+        }, origin);
+      }
+
+      if (body.action === "manage_cancel") {
+        const r = ((await sql`select private.lesson_manage_cancel(${token}::uuid) as r`)[0] as { r: { result: string; charged?: boolean; request_id?: string; starts_at?: string; ends_at?: string } }).r;
+        if (r.result === "not_found") return json(404, { error: "not_found" }, origin);
+        if (r.result === "already_cancelled") return json(200, { status: "already_cancelled", charged: r.charged === true }, origin);
+        if (r.result === "past") return json(409, { error: "past" }, origin);
+        // 取り消しのお知らせ（生徒へ）と、管理人への通知。どちらかが失敗しても、取り消しは済んでいる
+        if (r.request_id && r.starts_at && r.ends_at) {
+          await mailStudentCancel(r.request_id, r.starts_at, r.ends_at, r.charged === true).catch((e) => console.error("lesson manage mail failed", e instanceof Error ? e.message : "unknown"));
+        }
+        await dispatchAdminNotifications(sql as never);
+        // 確定の予定を Apple カレンダーから消す（未設定なら何もしない）
+        await syncCalendar(sql as never).catch(() => undefined);
+        return json(200, { status: "cancelled", charged: r.charged === true }, origin);
+      }
+
+      // manage_change: 新しい希望日（予約フォームと同じ形と決まり）
+      const bad = checkCandidates(body.candidates, todayInTokyo(new Date()));
+      if (bad) return json(400, { error: "invalid", errors: [`candidates:${bad}`] }, origin);
+      const dates = (body.candidates as { day: string; from: string; to: string }[]).map((c) => ({ day: c.day, from: c.from, to: c.to }));
+      const r = ((await sql`select private.lesson_manage_change(${token}::uuid, ${key}::uuid, ${JSON.stringify(dates)}::text::jsonb, ${LESSON_RULES.maxDaysAhead}::int) as r`)[0] as { r: { result: string; request_id?: string } }).r;
+      if (r.result === "not_found") return json(404, { error: "not_found" }, origin);
+      if (r.result === "invalid") return json(400, { error: "invalid", errors: ["candidates"] }, origin);
+      if (r.result === "already_cancelled" || r.result === "past" || r.result === "too_late") return json(409, { error: r.result }, origin);
+      if (r.result === "accepted") {
+        await dispatchAdminNotifications(sql as never);
+        // 【希望】の予定を Apple カレンダーへ（未設定なら何もしない）
+        await syncCalendar(sql as never).catch(() => undefined);
       }
       return json(200, { status: "accepted" }, origin);
     }

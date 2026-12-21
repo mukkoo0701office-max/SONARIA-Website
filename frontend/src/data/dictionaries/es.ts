@@ -109,7 +109,7 @@ export const es: Dictionary = {
     goTo: (index, title) => `Diapositiva ${index}: ${title}`,
     slideOf: (index, total) => `${index} de ${total}`,
     slides: {
-      home: { title: "Todos los caminos hacia la música.", catchCopy: "Partituras, profesores y servicios en un solo lugar.", cta: "Sobre STRAURA" },
+      home: { title: "Donde los amantes de la música conocen a los músicos.", catchCopy: "Partituras, profesores y servicios en un solo lugar.", cta: "Sobre STRAURA" },
       scores: { title: "Buscar partituras", catchCopy: "Partituras clásicas por título, compositor o plantilla.", cta: "Buscar partituras" },
       bowing: { title: "Arcos y digitaciones", catchCopy: "Partes anotadas que equilibran facilidad de ejecución y musicalidad.", cta: "Más información" },
       lessons: { title: "Clases", catchCopy: "Clases de música adaptadas a tus objetivos y tu nivel.", cta: "Más información" },
@@ -142,7 +142,6 @@ export const es: Dictionary = {
     narrow: "Filtrar por formación, instrumento o tipo de partitura",
     resultCount: (n, total) => `${n} de ${total} obras coinciden`,
     submitWithCount: (n) => `Buscar con estos filtros (${n})`,
-    viewAll: (total) => `Ver todas las partituras (${total} obras)`,
     clear: "Borrar filtros",
     noMatch: "No hay partituras que coincidan. Prueba a quitar un filtro.",
     suggestLabel: "Sugerencias",
@@ -165,8 +164,8 @@ export const es: Dictionary = {
     looseNote: "Ninguna obra contiene todas las palabras; se muestran obras que contienen algunas",
   },
   homeIntro: {
-    title: "Partituras clásicas y profesores de música, en un solo lugar.",
-    lead: (n) => `Un sitio de música pensado sobre todo para intérpretes de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música, además de clases, grabaciones y actuaciones por encargo.`,
+    title: "Conectar directamente a aficionados y músicos profesionales.",
+    lead: (n) => `STRAURA conecta a quienes disfrutan de la música con los músicos, con especial atención a los instrumentos de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música (el registro, la publicación y las presentaciones son gratuitos), además de clases, grabaciones y actuaciones por encargo.`,
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",
@@ -273,7 +272,7 @@ export const es: Dictionary = {
     works: "obras",
     reset: "Restablecer filtros",
     sort: "Ordenar por",
-    sortOptions: { title: "Título", composer: "Compositor", pdfCount: "Número de PDF" },
+    sortOptions: { title: "Título", composer: "Compositor" },
     view: "Ver detalles",
     viewShort: "Detalles",
     close: "Cerrar",
@@ -436,11 +435,12 @@ export const es: Dictionary = {
     },
     lessons: {
       title: "Clases",
-      lead: "Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. Los principiantes adultos son bienvenidos.",
+      lead: "Para quienes quieren disfrutar de la música sin más y para quienes quieren mejorar. Clases de violín para niños, estudiantes y adultos que trabajan, sin importar la edad ni la experiencia. Los principiantes adultos son bienvenidos.",
       sections: [
         {
           heading: "Nuestro enfoque",
           items: [
+            "Lo primero para nosotros es animar a quien piensa «quiero tocar» o «quiero mejorar»",
             "Partimos de tus objetivos para fijar tareas concretas y planificamos las clases contigo",
             "Puedes aprender desde lo más básico, incluida la lectura musical",
             "Además de la técnica, abordamos el contexto y la historia de las obras, la teoría musical y perspectivas científicas",
@@ -471,13 +471,13 @@ export const es: Dictionary = {
         },
         {
           heading: "Alquiler de violines fraccionados",
-          paragraphs: ["Disponemos de tamaños 1/8, 1/4, 1/2 y 3/4 (con estuche, arco y almohadilla). Indícalo al solicitarlo."],
+          paragraphs: ["Un instrumento está hecho para tocarse. Disponemos de tamaños 1/8, 1/4, 1/2 y 3/4 (con estuche, arco y almohadilla). Indícalo al solicitarlo."],
         },
         { heading: "Precio de las clases", paragraphs: ["6.000 yenes por clase (60 minutos, impuestos incluidos)."] },
-        { heading: "Clase de prueba", paragraphs: ["La clase de prueba cuesta 1.000 yenes (impuestos incluidos). Solicítala con el formulario de clase de prueba de abajo."] },
-        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA)."] },
+        { heading: "Alumnos nuevos", paragraphs: ["Para los alumnos nuevos en STRAURA, la primera clase cuesta 1.000 yenes (impuestos incluidos). Desde la segunda clase se aplica el precio que te indicamos al aprobar tu registro (normalmente, el precio de arriba). Para la primera clase, envía tus fechas preferidas junto con tu registro de alumno. Desde la segunda clase, usa el formulario de reservas."] },
+        { heading: "Profesor", paragraphs: ["Las clases las imparte directamente un graduado de la Tokyo University of the Arts (el curador de STRAURA). Lugares para aprender, instrumentos prestados y el apoyo de alumnos y oyentes le han permitido seguir con la música. Ahora quiere ofrecer en sus clases lo que tanto le alegró recibir."] },
       ],
-      footnote: "Los nuevos alumnos solicitan una clase de prueba en el formulario de pedido; los alumnos habituales se registran y reservan en el formulario de reservas. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
+      footnote: "Para la primera clase, envía tus fechas preferidas junto con tu registro de alumno. Desde la segunda clase, usa el formulario de reservas. Los alumnos actuales también se registran primero. Para encontrar profesores que estudian o se han graduado en universidades de música, prueba también «Buscar profesores» (gratis).",
     },
     recording: {
       title: "Grabación",
@@ -526,7 +526,7 @@ export const es: Dictionary = {
     },
     community: {
       title: "Mukoyama Strings Community",
-      lead: "Una agrupación de cuerda con sede en la zona de Tama y Kawasaki. Queremos disfrutar tocando en grupo con un sonido realmente bueno, como una comunidad en la que se pueda seguir haciendo música con alegría.",
+      lead: "Una agrupación de cuerda con sede en la zona de Tama y Kawasaki. Aficionados a la música tocan junto al violinista profesional que dirige el grupo. Queremos disfrutar tocando en grupo con un sonido realmente bueno, como una comunidad en la que se pueda seguir haciendo música con alegría.",
       sections: [
         {
           heading: "Actividades",
@@ -540,7 +540,7 @@ export const es: Dictionary = {
         { heading: "Dónde ensayamos", paragraphs: ["Centros cívicos de Kawasaki (como Takatsu y Tama Shimin-kan)."] },
         { heading: "Instrumentos", paragraphs: ["Violín, viola, violonchelo y contrabajo. Principiantes y quienes retoman el instrumento son bienvenidos."] },
         { heading: "Cómo unirse", paragraphs: ["Actualmente la admisión es por recomendación de un miembro. Consulta el sitio oficial para cuotas y detalles."] },
-        { heading: "Organización", paragraphs: ["Organizado por el curador de STRAURA."] },
+        { heading: "Organización", paragraphs: ["Organizado por el curador de STRAURA, violinista. En el grupo valoramos el tiempo lejos de las pantallas para encontrarnos y tocar juntos. Queremos ser una agrupación que responda al deseo de «ojalá existiera un lugar así»."] },
       ],
     },
     // 運営者の決定（2026-11-28）: Claude が作成しそのまま公開（弁護士の確認なし）。翻訳版は日本語版が優先する旨を明記する
@@ -743,6 +743,15 @@ export const es: Dictionary = {
           heading: "Yuki Mukoyama",
           paragraphs: ["Violinista / desarrollador de sistemas. Graduado en el Departamento de Música Instrumental de la Facultad de Música de la Tokyo University of the Arts. Con 22 años de experiencia en grabaciones (en 2026), trabaja en grabaciones para cine y televisión, acompañamiento en directo de artistas, composición y arreglos, desarrollo de aplicaciones y educación musical. Como creador en Rebrast Inc., se encarga del violín, la viola y la preparación de partituras; la lista de obras de la empresa recoge 96 proyectos desde 2017 (a diciembre de 2026). En 2026 diseñó y desarrolló STRAURA y la publicó en seis idiomas, con biblioteca de partituras, búsqueda de profesores, reserva de clases y panel de administración. El desarrollo se apoya en un equipo de herramientas de IA centrado en Claude Code, cada una con su función, y solo se publican los cambios que superan la revisión y las comprobaciones automáticas."],
         },
+        {
+          heading: "Unas palabras del curador",
+          paragraphs: [
+            "Personas que me dieron lugares para aprender y me prestaron instrumentos, alumnos y público que me animaron: mucha gente me ha ayudado a seguir con la música. Ahora quiero hacer por los demás lo que a mí me hizo feliz. STRAURA nace de ese sentimiento.",
+            "Quiero un mundo en el que los músicos con iniciativa, que se mueven por sí mismos, salgan ganando. Para que profesores y alumnos puedan conectar directamente, el registro, la publicación y las presentaciones son gratuitos para los profesores. Los instrumentos están para tocarse, y también quiero ayudar a que los instrumentos olvidados vuelvan al escenario.",
+            "Creo que los músicos, más que nadie, deberían aprender sobre la IA y usarla de forma que haga feliz a la gente, y empiezo por mí mismo. Que la IA se encargue de lo que pueda, para que las personas dediquen su tiempo a tocar, escuchar y hacer música juntas. Esa es la vida musical a la que aspiro.",
+            "Para que los intérpretes y los servicios musicales de Japón también lleguen a la gente de otros países, STRAURA se publica en seis idiomas.",
+          ],
+        },
         { heading: "Trayectoria", ledger: "history" },
         { heading: "Afiliaciones", ledger: "affiliations" },
         { heading: "Obras destacadas", ledger: "works", note: "Selección de la lista de obras de Rebrast Inc." },
@@ -766,7 +775,7 @@ export const es: Dictionary = {
     contactCta: "Ir a la página de contacto",
   },
   contentCta: {
-    trial: "Solicitar una clase de prueba",
+    register: "Registrarse como alumno",
     contact: "Contacto",
     profile: "Sobre el curador",
     teachers: "Buscar profesores (gratis)",
@@ -1088,7 +1097,7 @@ export const es: Dictionary = {
   },
   orderForm: {
     pageTitle: "Solicitar un servicio",
-    pageLead: "Solicita clases, anotación de digitaciones/arcos o grabación. El precio se calcula a medida que rellenas el formulario.",
+    pageLead: "Solicita anotación de digitaciones/arcos o grabación. El precio se calcula a medida que rellenas el formulario. Para las clases, solicítalas con tus fechas preferidas en la página de registro de alumnos.",
     tabsLabel: "Elige un servicio",
     tabs: { lesson: "Clase de prueba", bowing: "Digitaciones y arcos", recording: "Grabación" },
     estimateNote: "Los precios mostrados son estimaciones. Tras el envío, el operador confirma los detalles y el calendario (tu solicitud aún no es un pedido ni una reserva en firme).",

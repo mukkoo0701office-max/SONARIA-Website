@@ -231,7 +231,7 @@ const salesJa: WebSalesCopy = {
   },
   designs: {
     heading: "3つのデザインから、雰囲気に合うものを",
-    lead: "体験版で実際に操作して選べます。どのデザインも、業種に合わせて文言や並び順を整えます。",
+    lead: "デザインごとに、実際の制作と同じ作りの見本のホームページを用意しています。見本の店・教室・人物はすべて架空です。どのデザインも、業種に合わせて文言や並び順を整えます。",
     demo: "体験版を見る",
   },
   flow: {
@@ -325,7 +325,7 @@ const salesEn: WebSalesEnNotice = {
   japanese: "Open the Japanese page",
   consult: "Need booking, payments or other features? Ask for a quote",
   designsHeading: "Three designs",
-  designsLead: "Each design has a working demo you can click through. Forms in the demos do not send anything.",
+  designsLead: "Each design has a sample website built the same way as the sites we deliver (in Japanese; all names are fictional). Forms in the samples do not send anything.",
   demo: "View the demo",
   terms: "Terms for website production (Japanese)",
   commerce: "Specified Commercial Transactions Act notice",

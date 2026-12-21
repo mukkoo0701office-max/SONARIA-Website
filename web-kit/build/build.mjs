@@ -58,9 +58,9 @@ export function stripDemoCss(css) {
 /**
  * 組み立て。content.js の誤り・秘密情報・組み立てた HTML の誤りがあれば、公開物を残さずに返す
  * （Cloudflare Pages は npm run build だけを実行するため、検査と同じ基準でここでも止める）
- * @param {{ root?: string, out?: string }} opts
+ * @param {{ root?: string, out?: string, today?: string }} opts today は予定（events）を分ける基準の日。ふつうは渡さない（組み立てた日になる）
  */
-export function buildSite({ root = kitRoot, out = path.join(root, "dist") } = {}) {
+export function buildSite({ root = kitRoot, out = path.join(root, "dist"), today } = {}) {
   const secrets = secretIssues(root);
   const loaded = loadContent(root);
   if (loaded.syntaxError) {
@@ -73,7 +73,7 @@ export function buildSite({ root = kitRoot, out = path.join(root, "dist") } = {}
     return { ok: false, ...loaded, issues };
   }
   const { content } = loaded;
-  const { files, images } = renderSite(content, { root });
+  const { files, images } = renderSite(content, { root, ...(today ? { today } : {}) });
   for (const [rel, data] of renderSeoFiles(content)) files.set(rel, data);
 
   // 書き出し先を空にしてから作る（消したページが残らないように）
@@ -131,6 +131,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   if (report.warns) console.log(report.text);
-  console.log(`\n組み立てました: ${displayPath(res.out)}/ に ${res.content.pages.length} ページ（ほかに 404.html・robots.txt${res.content.site.siteUrl ? "・sitemap.xml" : ""}）、写真 ${res.images.length} 枚`);
+  console.log(`\n組み立てました: ${displayPath(res.out)}/ に ${res.content.pages.length} ページ（ほかに 404.html・robots.txt${res.content.site.siteUrl && res.content.site.noindex !== true ? "・sitemap.xml" : ""}）、写真 ${res.images.length} 枚`);
+  if (res.content.site.siteUrl && res.content.site.noindex === true) console.log("※ noindex が true のため、sitemap.xml は作っていません。");
   if (!res.content.site.siteUrl) console.log("※ siteUrl が空のため、sitemap.xml は作っていません。");
 }

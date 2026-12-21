@@ -102,7 +102,8 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
           ? await repo.lessons.respond("move", requestId, opKey, { day, start, subject, body })
           : await repo.lessons.respond("cancel", requestId, opKey, { charge, reason, subject, body });
       const text = mode === "move" ? t.moved : t.cancelled;
-      if (r.mail?.status === "manual") setDone({ text, manual: { id: r.mail.id, toEmail: preview.to, subject, body } });
+      // メールアプリで送る文面は、サーバーが記録したもの（2026-12-21）
+      if (r.mail?.status === "manual") setDone({ text, manual: { id: r.mail.id, toEmail: preview.to, subject: r.sent?.subject ?? subject, body: r.sent?.body ?? body } });
       else setDone({ text: `${text}${r.mail ? ` ／ ${r.mail.status === "sent" ? c.request.mailSent : c.request.mailFailed(r.mail.error ?? "")}` : ""}` });
       onDone();
     } catch (e) {
