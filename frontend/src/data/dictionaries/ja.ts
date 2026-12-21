@@ -118,7 +118,7 @@ export const ja: Dictionary = {
       performance: { title: "演奏依頼", catchCopy: "演奏会・イベント・式典での演奏を承ります。", cta: "詳しく見る" },
       community: { title: "向山弦楽コミュニティ", catchCopy: "弦楽器を楽しむ仲間と、アンサンブルを。", cta: "詳しく見る" },
       profile: { title: "管理人について", catchCopy: "STRAURAを監修する管理人のご紹介。", cta: "詳しく見る" },
-      web: { title: "ホームページ制作・\u200bAI導入", catchCopy: "作るところから、ご自身の AI で直せるようになるまで。個人向けは一律料金です。", cta: "詳しく見る" },
+      web: { title: "ホームページ制作・\u200bAI導入", catchCopy: "作ったあとも、ご自身の AI で直せます。個人向けは一律料金。", cta: "詳しく見る" },
       teachers: { title: "講師を探す", catchCopy: "", cta: "講師を探す" },
       teacherRegister: { title: "講師登録", catchCopy: "", cta: "申請する" },
       about: { title: "STRAURAについて", catchCopy: "", cta: "詳しく見る" },

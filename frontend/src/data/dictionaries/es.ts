@@ -117,7 +117,7 @@ export const es: Dictionary = {
       performance: { title: "Actuaciones", catchCopy: "Música en directo para conciertos, eventos y ceremonias.", cta: "Más información" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Toca en grupo con otros intérpretes de cuerda.", cta: "Más información" },
       profile: { title: "Sobre el curador", catchCopy: "Conoce al curador que supervisa STRAURA.", cta: "Más información" },
-      web: { title: "Sitios web y puesta en marcha de la IA", catchCopy: "Creamos tu sitio web y te enseñamos a actualizarlo con tu propia IA (página en inglés).", cta: "Más información" },
+      web: { title: "Sitios web y puesta en marcha de la IA", catchCopy: "Un sitio que actualizas con tu propia IA (página en inglés).", cta: "Más información" },
       teachers: { title: "Buscar profesores", catchCopy: "", cta: "Buscar profesores" },
       teacherRegister: { title: "Registro de profesores", catchCopy: "", cta: "Solicitar" },
       about: { title: "Sobre STRAURA", catchCopy: "", cta: "Más información" },

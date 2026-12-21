@@ -1227,6 +1227,31 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// トップのスライド「ホームページ制作・AI導入」（docs/decisions/0022）：真ん中に出したとき、説明文が 2 行に収まるか・行き先が合っているか
+{
+  await section("hero-web-ai", async () => {
+    for (const [width, height] of [[360, 740], [375, 812], [1280, 800]]) {
+      const context = await browser.newContext({ viewport: { width, height }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+        await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+        const carousel = page.locator('[aria-roledescription="carousel"]');
+        // いちばん後ろのスライドなので、「前へ」1 回で真ん中に来る
+        await carousel.locator('ul button[aria-current="true"]').focus();
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForTimeout(400);
+        const link = carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a');
+        const href = (await link.getAttribute("href")) ?? "";
+        check(`${width}: ${lang} hero web slide goes to business/web`, href.endsWith(`/${lang === "ja" ? "ja" : "en"}/business/web/`), href);
+        const cut = await link.locator("p").nth(1).evaluate((el) => el.scrollHeight - el.clientHeight);
+        check(`${width}: ${lang} hero web slide text is not cut`, cut <= 1, String(cut));
+        await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
+      }
+      await context.close();
+    }
+  });
+}
+
 // ホームページ制作の「3つのデザイン」の体験版：対象別の見本サイト（/sample-site/<名前>/）へ向くか、見本が崩れずに開くか（2026-12-21）
 {
   await section("web-design-samples", async () => {

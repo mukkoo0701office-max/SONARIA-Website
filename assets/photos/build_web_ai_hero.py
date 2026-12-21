@@ -85,7 +85,7 @@ def phone(img: Image.Image, x, y, w):
     h = w * 992 / 484
     b = 8
     box = s(x - b, y - b, x + w + b, y + h + b)
-    shadow(img, box, 30 * K, 24 * K, 210, 14 * K)
+    shadow(img, box, 30 * K, 9 * K, 150, 10 * K)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle(box, radius=30 * K, fill=(16, 18, 22), outline=(120, 126, 136), width=3)
     img.paste(shot("sample-school-phone", w, h), s(x, y), rounded(s(w, h), 23 * K))
