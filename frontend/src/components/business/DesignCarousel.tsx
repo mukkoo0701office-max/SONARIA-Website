@@ -46,6 +46,8 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
   const loop = [...slides, ...slides, ...slides];
   const trackRef = useRef<HTMLUListElement>(null);
   const idle = useRef<number | undefined>(undefined);
+  // 動いている途中の行き先（続けて押したとき、いま見えている位置ではなく行き先から数える）
+  const goal = useRef<number | null>(null);
   const [pos, setPos] = useState(total);
   const current = pos % total;
 
@@ -53,7 +55,11 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
   function recenter(track: HTMLElement) {
     const k = nearest(track);
     const home = total + (k % total);
-    if (k !== home) track.scrollLeft += leftOf(track, home) - leftOf(track, k);
+    if (k !== home) {
+      track.scrollLeft += leftOf(track, home) - leftOf(track, k);
+      // 複製のカードにフォーカスがあったら、同じ見た目の本物へ移す
+      if (track.children[k].contains(document.activeElement)) track.children[home].querySelector("a")?.focus({ preventScroll: true });
+    }
     return home;
   }
 
@@ -70,20 +76,36 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
     setPos(nearest(track));
     // スクロールが止まってから真ん中の組へ戻す
     window.clearTimeout(idle.current);
-    idle.current = window.setTimeout(() => setPos(recenter(track)), 150);
+    idle.current = window.setTimeout(() => {
+      goal.current = null;
+      setPos(recenter(track));
+    }, 150);
   }
 
-  // いまのカードから step 枚ぶん動かす（負は左）
-  function move(step: number) {
+  // カード k を真ん中へ動かす
+  function goTo(k: number) {
     const track = trackRef.current;
-    if (!track || step === 0) return;
+    if (!track) return;
+    let next = k;
+    if (k < 1 || k > loop.length - 2) {
+      // 端を越えそうなときは、1 組ぶん戻してから動かす
+      const shift = k < 1 ? total : -total;
+      track.scrollLeft += leftOf(track, total) - leftOf(track, total - shift);
+      next = k + shift;
+    }
+    goal.current = next;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({ left: leftOf(track, recenter(track) + step), behavior: reduce ? "auto" : "smooth" });
+    track.scrollTo({ left: leftOf(track, next), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  // いまの（動いている途中なら行き先の）カードから step 枚ぶん動かす（負は左）
+  function move(step: number) {
+    if (step !== 0) goTo((goal.current ?? pos) + step);
   }
 
   // 小窓を押したとき。左右の近い方から回る
   function select(i: number) {
-    let step = (i - current + total) % total;
+    let step = (i - ((goal.current ?? pos) % total) + total) % total;
     if (step > total / 2) step -= total;
     move(step);
   }
@@ -112,8 +134,12 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                     // 端からのぞくカードを押したら、開く前にそのカードを真ん中へ持ってくる
                     if (k !== pos) {
                       event.preventDefault();
-                      move(k - pos);
+                      goTo(k);
                     }
+                  }}
+                  onFocus={(event) => {
+                    // キーボードで隣のカードへ移ったら、そのカードを真ん中へ（指やマウスで押したときは onClick に任せる）
+                    if (k !== pos && event.currentTarget.matches(":focus-visible")) goTo(k);
                   }}
                   className="group flex h-full flex-col overflow-hidden rounded-tag bg-card text-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                 >

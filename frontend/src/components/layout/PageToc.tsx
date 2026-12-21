@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pageTocCopy, type TocItem } from "@/data/pageToc";
 import type { Locale } from "@/lib/i18n";
 
@@ -14,6 +14,15 @@ export default function PageToc({ locale, items }: { locale: Locale; items: read
   const t = pageTocCopy(locale);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<string | null>(null);
+  const [atEnd, setAtEnd] = useState(false);
+
+  // ページのいちばん下では、フッターの著作権表示に重なるのでボタンを隠す
+  useEffect(() => {
+    const onScroll = () => setAtEnd(window.scrollY > 0 && window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 100);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function open() {
     // 今いる所: 上の帯のすぐ下（飛んだときに止まる位置）を過ぎた見出しのうち、いちばん後のもの
@@ -42,7 +51,7 @@ export default function PageToc({ locale, items }: { locale: Locale; items: read
         type="button"
         aria-haspopup="dialog"
         onClick={open}
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-navy bg-card px-4 text-[13px] font-semibold text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy print:hidden sm:left-6 [html[data-standalone-nav]_&]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
+        className={`${atEnd ? "invisible" : ""} fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-navy bg-card px-4 text-[13px] font-semibold text-navy shadow-md hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy print:hidden sm:left-6 [html[data-standalone-nav]_&]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
@@ -57,7 +66,7 @@ export default function PageToc({ locale, items }: { locale: Locale; items: read
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[75dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-card border border-line bg-card p-0 text-ink shadow-lg backdrop:bg-navy/40 sm:bottom-6 sm:left-6 sm:right-auto sm:w-80 sm:rounded-card"
+        className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[75dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-card border border-line bg-card p-0 text-ink shadow-lg backdrop:bg-navy/40 sm:bottom-4 sm:left-6 sm:right-auto sm:w-80 sm:rounded-card"
       >
         <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
           <div className="flex items-center justify-between gap-3">

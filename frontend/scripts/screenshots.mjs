@@ -1304,6 +1304,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           check(`${name} marks the current section`, (await dialog.locator('a[aria-current="location"]').count()) === 1);
           await page.keyboard.press("Escape");
           check(`${name} closes with Esc`, (await dialog.count()) === 0);
+          // いちばん下では、フッターの文字に重ならないよう隠れる
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForTimeout(100);
+          check(`${name} button hides at the very end`, !(await button.isVisible()));
         }
       }
       // 区切りごと飛ぶリンク（体験版からの戻り先 #designs など）も、上の帯に隠れない
@@ -1382,6 +1386,28 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           await page.waitForTimeout(300);
         }
         const looped = await centered();
+        // 動いている途中に続けて押しても、押した回数ぶん進む（動きを減らさない設定で確かめる）
+        if (vp === "desktop") {
+          await page.emulateMedia({ reducedMotion: "no-preference" });
+          await thumbs.nth(0).click();
+          await page.waitForTimeout(1200);
+          for (let n = 0; n < 5; n++) {
+            await box.locator("button").nth(1).click();
+            await page.waitForTimeout(60);
+          }
+          await page.waitForTimeout(1500);
+          const quick = await centered();
+          check(`${name} counts quick arrow presses`, quick.i === 2 && quick.at >= 3 && quick.at <= 5 && Math.abs(quick.off) <= 2, JSON.stringify(quick));
+          // キーボードで隣のカードへ移ると、そのカードが真ん中に来る
+          await thumbs.nth(0).click();
+          await page.waitForTimeout(1200);
+          await cards.nth(0).locator("a").focus();
+          await page.keyboard.press("Tab");
+          await page.waitForTimeout(1200);
+          const tabbed = await centered();
+          check(`${name} Tab centers the next card`, tabbed.i === 1 && Math.abs(tabbed.off) <= 2, JSON.stringify(tabbed));
+          await page.emulateMedia({ reducedMotion: "reduce" });
+        }
         check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
         await thumbs.nth(0).click();
         await page.waitForTimeout(300);

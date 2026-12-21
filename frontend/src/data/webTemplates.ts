@@ -40,7 +40,7 @@ export function thumbImage(id: TemplateId): { src: string; width: number; height
   return { src: `/images/templates/${id}-thumb.jpg`, width: 360, height: 270 };
 }
 
-type TemplateCopy = { name: string; /** 見本の業種（小窓の 2 行目） */ kind: string; tagline: string; for: string; sample: string; features: readonly string[]; previewAlt: string };
+type TemplateCopy = { name: string; /** 見本の業種（小窓の 2 行目） */ kind: string; tagline: string; for: string; features: readonly string[]; previewAlt: string };
 
 type Copy = {
   meta: { title: string; description: string };
@@ -81,7 +81,6 @@ const ja: Copy = {
       kind: "楽器店・工房",
       tagline: "上品で落ち着いた、正統派のデザイン",
       for: "クラシックの演奏家・音楽講師・楽器店・工房",
-      sample: "見本：楽器店・工房のホームページ（架空）",
       features: ["アイボリーと白に、控えめなゴールド", "細い罫線と、余白を広くとった落ち着いた配置", "左に見出し、右に写真のカタログのような見せ方"],
       previewAlt: "Classic で作った見本（楽器店・工房）のトップページ。大きな見出しと、明るい試弾室のピアノの写真",
     },
@@ -90,7 +89,6 @@ const ja: Copy = {
       kind: "音楽家",
       tagline: "大胆な写真と、シャープな文字組み",
       for: "ソリスト・アーティスト・現代的な演奏家",
-      sample: "見本：若手の音楽家のホームページ（架空）",
       features: ["白と黒だけのモノトーン", "画面いっぱいの白黒写真に大きな名前", "公演の日付を大きな数字で"],
       previewAlt: "Modern で作った見本（若手の音楽家）のトップページ。白黒のホールの写真に、画面いっぱいの名前",
     },
@@ -99,7 +97,6 @@ const ja: Copy = {
       kind: "音楽教室",
       tagline: "明るく、親しみやすい雰囲気",
       for: "初心者向けの音楽教室・個人レッスン・地域の教室",
-      sample: "見本：音楽教室・講師のホームページ（架空）",
       features: ["はちみつ色と日だまりの黄色", "やわらかい形の写真と丸いボタン", "安心感のある、わかりやすい画面"],
       previewAlt: "Natural で作った見本（音楽教室・講師）のトップページ。丸く切り抜いたピアノを弾く手元の写真と、中央寄せの見出し",
     },
@@ -140,7 +137,6 @@ const en: Copy = {
       kind: "Shop & workshop",
       tagline: "Elegant, calm and timeless",
       for: "Classical performers, music teachers, instrument shops and workshops",
-      sample: "Sample: a piano shop and workshop (fictional, in Japanese)",
       features: ["Ivory and white with a touch of gold", "Fine rules and a calm, spacious layout", "Heading on the left, photo on the right, like a catalogue"],
       previewAlt: "Home page of the Classic sample (a piano shop and workshop), with a large heading and a bright piano room photo",
     },
@@ -149,7 +145,6 @@ const en: Copy = {
       kind: "Musician",
       tagline: "Bold photos, sharp typography",
       for: "Soloists, artists and contemporary performers",
-      sample: "Sample: a young musician (fictional, in Japanese)",
       features: ["Strictly black and white", "Full-width monochrome photo with your name at full size", "Concert dates set in large figures"],
       previewAlt: "Home page of the Modern sample (a young musician), with a monochrome concert hall photo and a full-width name",
     },
@@ -158,7 +153,6 @@ const en: Copy = {
       kind: "Music school",
       tagline: "Bright, warm and welcoming",
       for: "Beginner-friendly music schools, private lessons and local studios",
-      sample: "Sample: a music school and teacher (fictional, in Japanese)",
       features: ["Honey and sunshine-yellow tones", "Softly shaped photos and rounded buttons", "Clear, reassuring layout"],
       previewAlt: "Home page of the Natural sample (a music school), with a round photo of hands at the piano and a centred heading",
     },
