@@ -127,7 +127,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   }
 
   function handlePointerDown(event: React.PointerEvent, row: Row) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    // 2 本目の指は無視する（流している途中で触れても、1 本目の動きを最後まで続ける）
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
     drag.current = { row, id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), axis: null };
     suppressClick.current = false;
   }
@@ -135,6 +136,11 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   function handlePointerMove(event: React.PointerEvent) {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
+    if (event.pointerType === "mouse" && event.buttons === 0) {
+      // 流し始める前に、列の外でボタンを離していた
+      drag.current = null;
+      return;
+    }
     const dx = event.clientX - d.x;
     const dy = event.clientY - d.y;
     if (!d.axis) {
@@ -154,13 +160,16 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
 
   function finishDrag(event: React.PointerEvent) {
     const d = drag.current;
+    if (!d || d.id !== event.pointerId) return;
     drag.current = null;
-    if (!d || d.id !== event.pointerId || d.axis !== "x") return;
+    if (d.axis !== "x") return;
     const dx = event.clientX - d.x;
     const speed = Math.abs(dx) / Math.max(1, performance.now() - d.t);
     // どれだけ流しても、1 回で進むのは 1 枚（見本と同じ）
     const far = d.row === "main" ? measureStep(trackRef.current) * SWIPE_RATIO : measureStep(thumbsRef.current) * THUMB_SWIPE_RATIO;
-    const moved = Math.abs(dx) > far || (speed > FLICK_SPEED && Math.abs(dx) > 20) ? (dx < 0 ? 1 : -1) : 0;
+    // 端末の都合で途中で取り消されたとき（pointercancel）は、指の位置が当てにならないので元の 1 枚に戻す
+    const swiped = event.type !== "pointercancel" && (Math.abs(dx) > far || (speed > FLICK_SPEED && Math.abs(dx) > 20));
+    const moved = swiped ? (dx < 0 ? 1 : -1) : 0;
     setDragged(null);
     goTo(pos + moved);
     // クリックが起きなかったときに、次のキーボード操作を止めないよう戻しておく

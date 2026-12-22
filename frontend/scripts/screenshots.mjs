@@ -1364,6 +1364,31 @@ async function heroThumbRow(page) {
       let last = e2;
       for (let i = 0; i < 9; i++) last = await swipe("thumbs", -120);
       check(`${width}: thumb row never ends (9 more swipes)`, ok(last, 1), say(last));
+      if (touch) {
+        // 小窓を流している途中で 2 本目の指が大きな画像に触れても、ずれたまま固まらない（1 本目を先に離す）
+        const small = await carousel.locator('ul li:not([aria-hidden]) button[aria-current="true"]').boundingBox();
+        const big = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
+        const first = { x: width / 2 + 30, y: small.y + small.height / 3, id: 1 };
+        const second = { x: width / 2 - 60, y: big.y + 60, id: 2 };
+        const send = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+        await send("touchStart", [first]);
+        for (let i = 1; i <= 6; i++) {
+          await send("touchMove", [{ ...first, x: first.x - i * 9 }]);
+          await page.waitForTimeout(25);
+        }
+        const held = { ...first, x: first.x - 54 };
+        await send("touchStart", [held, second]);
+        await page.waitForTimeout(100);
+        await send("touchEnd", [second]);
+        await page.waitForTimeout(50);
+        await send("touchEnd", []);
+        await page.waitForTimeout(800);
+        const two = { ...(await state()), ...(await heroThumbRow(page)) };
+        const centered = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').evaluate((el) => Math.round(el.getBoundingClientRect().left + el.offsetWidth / 2 - document.documentElement.clientWidth / 2));
+        check(`${width}: a second finger never leaves the rows off center`, Math.abs(two.centerOff) <= 2 && Math.abs(centered) <= 2, JSON.stringify({ now: two.now, thumb: two.centerOff, slide: centered }));
+        // どちらの指の扱いでも、次の確かめは 1 枚目から始める
+        for (let i = 0; i < 8 && (await state()).now !== 1; i++) await swipe("thumbs", 120);
+      }
       // 端に近い小窓（複製も含む）を押すと、それが真ん中に来る
       const step = width < 768 ? 85 : 196;
       const thumbBox = await carousel.locator("ul").boundingBox();
