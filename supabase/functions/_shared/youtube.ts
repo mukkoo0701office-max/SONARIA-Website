@@ -256,7 +256,7 @@ export type WorkMatch = { match: boolean; conflict: boolean };
  * conflict（別の作品）: 同じ種類の別の作品番号・枝番の食い違い、または題名の番号（No. N・第N番）が作品の番号・枝番のどれとも違う
  *   題名の調（イ短調・A minor・a-Moll）が作品の調と違うものも別の作品とみる
  * match: 作品番号が一致、または曲名（英語・原語の語の 6 割以上、日本語の曲名）が一致。
- *   曲名が「ヴァイオリン・ソナタ」のように種類と楽器の語だけの作品は、その語が全部あり、番号か調（どちらかを持つ作品なら）も合うときだけ一致
+ *   曲名が「ヴァイオリン・ソナタ」のように種類と楽器の語だけの作品は、その語が全部あり、番号か調も合うときだけ一致（番号も調も持たない作品は、動画の題名に番号か調があるときだけ）
  */
 export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
   const n = normalize(videoTitle);
@@ -287,6 +287,8 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
     const names = tokens.filter((x) => !/^\d+$/.test(x) && !COUNT.has(x));
     const own = names.filter((x) => !FORM.has(x)); // 「Emperor」「Seasons」のように、その曲を見分ける語
     if (names.length > 0 && own.length === 0) {
+      // 番号も調も持たない作品は、動画の題名に番号か調があるときだけ（「Violin & Cello Duet - Rage Over a Lost Penny」は別の小品の編曲。2026-12-22）
+      if (acceptable.size === 0 && ownKeys.length === 0 && shown.length === 0 && shownKeys.length === 0) continue;
       // 番号と調の両方が合えば、楽器の語が抜けていてもよい（「Bériot Concerto No. 9 in A minor」）
       if (identified && (names.every((x) => words.has(x)) || (numberHit && keyHit && names.some((x) => words.has(x))))) return { match: true, conflict: false };
       continue;
@@ -313,6 +315,8 @@ const JOIN = "\\s*(?:\\band\\b|&|\\+|\\bwith\\b|\\bund\\b|\\bet\\b|と|・|＆|�
 const FOREIGN_JA = /ギター|サックス|サクソフォン|サキソフォン|オルガン|アコーディオン|マリンバ|ウクレレ|ハーモニカ|オルゴール/;
 const PAIR_RE = new RegExp(`${STRING_NAME}${JOIN}${OTHER_NAME}|${OTHER_NAME}${JOIN}${STRING_NAME}`, "i");
 const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano version|for piano solo)(?= |$)|ピアノソロ|ピアノ独奏/;
+/** 「Transcr. Hess for Piano」のように、ピアノのための編曲と書かれた題名（「for Violin and Piano」「for Piano Trio」は当たらない） */
+const PIANO_ARR_RE = /(?:^| )(?:arr|arranged|transcr|transcribed|transcription)(?: [^ ]+){0,3} for (?:solo )?piano(?! (?:trio|quartet|quintet|and|with|four|violin|cello|viola))(?= |$)/;
 /** ピアノ独奏の編曲だけを載せるチャンネル（題名に「ピアノ」と書かれないことがある） */
 const PIANO_CHANNELS = new Set(["rousseau", "kassia"]);
 
@@ -322,7 +326,7 @@ export function isForeignInstrument(videoTitle: string, channelTitle: string, w:
   const m = FOREIGN_RE.exec(n);
   if (FOREIGN_JA.test(videoTitle) && !PAIR_RE.test(videoTitle)) return true;
   if (m && !PAIR_RE.test(videoTitle) && !normalize(w.title.en).includes(m[1])) return true;
-  return PIANO_SOLO_RE.test(n) || PIANO_CHANNELS.has(normalize(channelTitle));
+  return PIANO_SOLO_RE.test(n) || PIANO_ARR_RE.test(n) || PIANO_CHANNELS.has(normalize(channelTitle));
 }
 
 /**
@@ -376,7 +380,7 @@ const TALK_WORDS = [
   "pre concert", "behind the scenes", "making of", "unboxing", "tips", "trailer", "teaser", "reacts", "breakdown", "lesson", "tutorial",
   "how to", "in conversation", "conversation", "speech",
   // 2026-12-22 の検査で残っていたもの（指揮者の講座・聴き比べの話・弓の使い方の講座・話の入った演奏）
-  "interpretation class", "performer comments", "greatest recordings", "best recordings", "if i could choose", "bow technique", "funniest",
+  "interpretation class", "performer comments", "greatest recordings", "best recordings", "if i could choose", "bow technique", "funniest", "recommendation",
   // ドイツ語・フランス語（アクセントを外した形。題名も normalize でアクセントを外してから照合する）
   "gesprach", "einfuhrung", "werkeinfuhrung", "vortrag", "vortrage", "erklarung", "analyse", "meisterkurs", "dokumentation", "erklart",
   "entretien", "conference", "explication", "lecon", "documentaire", "presentation",

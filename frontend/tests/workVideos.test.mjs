@@ -421,6 +421,8 @@ test("同じ作曲家の別の曲は、題名に作曲家がいても選ばな�
     [work({ composer: COMPOSER.mozart, title: { en: "Violin Sonata in D major, K. 7" }, catalog: [{ type: "k", value: "7" }] }), "David Garrett Sonata for Violin and Piano by W.A.Mozart"],
     // 楽器の組が違う二重奏
     [work({ composer: beethoven.composer, title: { en: "Duo for Violin and Cello" } }), "Beethoven - Eyeglasses Duo for Viola and Cello"],
+    // 番号も調も無い二重奏曲は、どの曲か分からない（別の小品の編曲）
+    [work({ composer: beethoven.composer, title: { en: "Duo for Violin and Cello", original: "Duo für Violine und Violoncello" } }), "Beethoven Violin & Cello Duet - Rage Over a Lost Penny"],
     // 番号は同じでも調が違う
     [work({ composer: COMPOSER.mendelssohn, title: { en: "String Quartet No. 4 in E minor" }, catalog: [{ type: "op", value: "44-2" }] }), "Felix Mendelssohn: String Quartet No. 4 in A minor / Schumann Quartett"],
   ];
@@ -479,6 +481,11 @@ test("別の楽器だけの編曲は外す。伴奏の編成の違い・ピア�
   assert.ok(!isForeignInstrument("愛の悲しみ ビオラとギター", "Someone", vn));
   assert.ok(!isForeignInstrument("愛の悲しみ ヴァイオリン＆ギター", "Someone", vn));
   assert.ok(!isForeignInstrument("Vitali: Chaconne for Strings and Organ", "Someone", vn));
+  // ピアノのための編曲
+  const jesu = work({ title: { en: "Jesu, Joy of Man’s Desiring (for strings)" }, catalog: [{ type: "bwv", value: "147" }], scoring: "string-orchestra" });
+  assert.ok(isForeignInstrument("Daniil Trifonov – Bach: Cantata BWV 147: Jesu, Joy of Man’s Desiring (Transcr. Hess for Piano)", "Deutsche Grammophon - DG", jesu));
+  assert.ok(!isForeignInstrument("Bach: Jesu, Joy of Man's Desiring (Arr. for Violin and Piano)", "Someone", jesu));
+  assert.ok(!isForeignInstrument("Bach: Jesu, Joy of Man's Desiring (arr. Smith for Piano Trio)", "Someone", jesu));
   // 編成の無い古い一覧では判定しない
   assert.ok(!isForeignInstrument("Liebesleid", "Rousseau", { ...vn, scoring: undefined }));
 });
@@ -501,8 +508,9 @@ test("別の作曲家の同じ名前の曲は選ばない（作曲家が題名�
   ];
   for (const [w, title] of cases) {
     assert.deepEqual(rankCandidates(w, [cand({ title, views: 5_000_000, likes: 200_000, licensedContent: true })]), [], title);
-    // 説明文に作曲家があれば候補に入る（レーベルの公式音源は題名に作曲家が無いことが多い）
-    assert.equal(rankCandidates(w, [cand({ title: w.title.en.replace(/^8 | \(.*/g, ""), description: `Composer: ${w.composer.en}` })]).length, 1, w.title.en);
+    // 説明文に作曲家があれば候補に入る（レーベルの公式音源は題名に作曲家が無いことが多い）。種類と楽器の語だけの曲名は、題名に番号か調も要る
+    const own = `${w.title.en.replace(/^8 | \(.*/g, "")}${w.title.en === "Pulcinella" ? "" : " No. 1"}`;
+    assert.equal(rankCandidates(w, [cand({ title: own, description: `Composer: ${w.composer.en}` })]).length, 1, w.title.en);
   }
 });
 
