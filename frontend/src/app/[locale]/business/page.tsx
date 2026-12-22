@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BusinessShell, SectionHeading } from "@/components/business/BusinessPage";
 import { businessCopy, businessLocales, businessPaths } from "@/data/business";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
+import { businessHeroImages } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -30,7 +31,7 @@ export default async function Page({ params }: Props) {
   ] as const;
 
   return (
-    <BusinessShell locale={locale} title={t.title} lead={t.lead}>
+    <BusinessShell locale={locale} title={t.title} lead={t.lead} image={businessHeroImages.hub}>
       {units.map((u) => (
         <section key={u.key} className="mt-8" aria-labelledby={`unit-${u.key}`}>
           <SectionHeading id={`unit-${u.key}`}>{u.copy.heading}</SectionHeading>

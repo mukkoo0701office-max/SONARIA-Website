@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
-import { siteImages } from "@/data/images";
+import { businessHeroImages, siteImages } from "@/data/images";
 import { withBasePath } from "@/lib/paths";
 import { businessLocales, businessPaths } from "@/data/business";
 import { webEstimateAnchor } from "@/data/webCompany";
@@ -32,21 +32,21 @@ export default async function Page({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = raw === "ja" ? "ja" : "en";
   const t = webEntryCopy(locale);
-  // カードの写真は既存のサイト写真を使う（装飾。スマホでは縦に伸びないよう出さない。弦楽器本体・顔・文字なし。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定）
+  // カードの写真は、行き先のページの見出し画像と同じ（装飾。スマホでは縦に伸びないよう出さない。弦楽器本体・顔・文字なし）
   const groups = [
     {
       id: "make",
       heading: t.groups.make,
       items: [
-        { key: "personal" as const, href: localizedPath(locale, businessPaths.personal), image: siteImages.web },
-        { key: "company" as const, href: localizedPath(locale, businessPaths.company), image: siteImages.performance },
+        { key: "personal" as const, href: localizedPath(locale, businessPaths.personal), image: businessHeroImages.personal },
+        { key: "company" as const, href: localizedPath(locale, businessPaths.company), image: businessHeroImages.company },
       ],
     },
     {
       id: "grow",
       heading: t.groups.grow,
       items: [
-        { key: "advisory" as const, href: localizedPath(locale, businessPaths.advisory), image: siteImages.scores },
+        { key: "advisory" as const, href: localizedPath(locale, businessPaths.advisory), image: businessHeroImages.advisory },
         { key: "ads" as const, href: localizedPath(locale, businessPaths.ads), image: siteImages.home },
       ],
     },
@@ -68,15 +68,16 @@ export default async function Page({ params }: Props) {
               </h1>
               <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-white/85 sm:text-[15px]">{t.lead}</p>
             </div>
+            {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
             {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
             <img
-              src={withBasePath(siteImages.lessons.src)}
-              width={siteImages.lessons.width}
-              height={siteImages.lessons.height}
+              src={withBasePath(businessHeroImages.entry.src)}
+              width={businessHeroImages.entry.width}
+              height={businessHeroImages.entry.height}
               alt=""
               decoding="async"
-              style={{ objectPosition: "60% 50%" }}
-              className="hidden h-full w-full object-cover lg:block"
+              style={businessHeroImages.entry.focus ? { objectPosition: businessHeroImages.entry.focus } : undefined}
+              className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
             />
           </div>
         </div>

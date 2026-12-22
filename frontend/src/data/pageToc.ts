@@ -27,13 +27,14 @@ export function pageTocCopy(locale: Locale): TocCopy {
 /** 個人向けのホームページ制作（日本語だけ。英語のページは短い案内なので付けない） */
 export const personalToc: readonly TocItem[] = [
   { id: "ws-ai", label: "AI への頼み方" },
+  { id: "ws-consult", label: "相談できること" },
+  { id: "ws-works", label: "作っている人" },
+  { id: "ws-designs", label: "3つのデザインと体験版" },
+  { id: "ws-pricing", label: "料金" },
   { id: "ws-includes", label: "料金に含まれるもの" },
   { id: "ws-contents", label: "載せたい内容を確かめる" },
   { id: "ws-excludes", label: "含まれないもの" },
-  { id: "ws-designs", label: "3つのデザインと体験版" },
-  { id: "ws-pricing", label: "料金" },
   { id: "ws-update", label: "公開後の更新" },
-  { id: "ws-works", label: "事例と制作者" },
   { id: "ws-faq", label: "よくある質問" },
   { id: "ws-flow", label: "流れとお申し込み" },
 ];

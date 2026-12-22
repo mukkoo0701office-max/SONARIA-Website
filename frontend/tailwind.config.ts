@@ -19,6 +19,10 @@ const config: Config = {
         "icon-muted": "rgb(var(--rgb-icon-muted) / <alpha-value>)",
         error: "rgb(var(--rgb-error) / <alpha-value>)",
         "error-bg": "rgb(var(--rgb-error-bg) / <alpha-value>)",
+        // 個人向けの LP だけの色（globals.css の --rgb-lp-*。docs/decisions/0024）
+        "lp-coral": "rgb(var(--rgb-lp-coral) / <alpha-value>)",
+        "lp-glow": "rgb(var(--rgb-lp-glow) / <alpha-value>)",
+        "lp-cream": "rgb(var(--rgb-lp-cream) / <alpha-value>)",
       },
       borderRadius: {
         card: "17px",

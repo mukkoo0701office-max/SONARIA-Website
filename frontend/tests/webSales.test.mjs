@@ -226,7 +226,12 @@ test("表記: 「お客様」にそろえる・体験版の案内は標準の範
 test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書く", () => {
   const t = webSalesCopy();
   const all = JSON.stringify([t, webApplyCopy(), webSalesEnNotice(), webEntryCopy("ja"), webEntryCopy("en"), companyCopy("ja"), companyCopy("en")]);
-  assert.equal(t.hero.title, "あなたのホームページを、あなたのAIで。");
+  // 2026-12-22 向山さんの依頼で見出しを「自分で思いどおりに直せる」約束に（docs/decisions/0024）
+  assert.equal(t.hero.title, "自分のホームページを、自分のAIで、思いどおりに。");
+  // 最初の画面の約束は3つ。相談は料金に込みの 1 回の範囲だけを書く
+  assert.equal(t.promise.items.length, 3);
+  assert.match(t.consult.scope, /アドバイス 1 回/);
+  assert.ok(!/何度でも|無制限|いつでも相談|自由自在|必ず/.test(JSON.stringify([t.promise, t.consult, t.hero])), "相談・約束で言い過ぎている");
   assert.match(t.meta.title, /AI対応ホームページ制作パッケージ/);
   assert.equal(t.hero.titleParts.join(""), t.hero.title, "見出しの切れ目をつなげると題名と同じ");
   assert.equal(webSalesEnNotice().title, "AI-ready website package");

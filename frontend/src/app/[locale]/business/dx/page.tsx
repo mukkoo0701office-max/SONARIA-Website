@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BusinessShell, ConsultSection, ProductList } from "@/components/business/BusinessPage";
 import { businessCopy, businessLocales, businessPaths } from "@/data/business";
 import { isLocale, type Locale } from "@/lib/i18n";
+import { businessHeroImages } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -24,7 +25,7 @@ export default async function Page({ params }: Props) {
   const t = businessCopy(locale).dx;
 
   return (
-    <BusinessShell locale={locale} title={t.title} lead={t.lead}>
+    <BusinessShell locale={locale} title={t.title} lead={t.lead} image={businessHeroImages.dx}>
       <ProductList locale={locale} unit="dx" />
       <ConsultSection locale={locale} />
     </BusinessShell>

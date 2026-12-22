@@ -107,6 +107,16 @@ export type WebSalesCopy = {
   meta: { title: string; description: string };
   /** titleParts は見出しの改行できる切れ目（スマホで単語の途中で切れないように。つなげると title と同じ） */
   hero: { eyebrow: string; title: string; titleParts: readonly string[]; lead: string; badges: readonly string[]; apply: string; pausedNote: string };
+  /**
+   * 最初の画面の「何をしたら、何が手に入るか」（2026-12-22 向山さんの依頼。いちばん伝えたい約束を最初に、単純明快に）。
+   * when は順番を言う短い言葉（番号ではなく「申し込むと」など）。get が手に入ること。言い過ぎない（tests/webSales.test.mjs）
+   */
+  promise: { heading: string; items: readonly { when: string; get: string }[] };
+  /**
+   * 頼み方・アイデアの相談（制作者の向山）。料金に込みの「アドバイス 1 回」の範囲だけを約束する。
+   * 回数を増やす・別料金の相談は、運営者が決めるまで書かない
+   */
+  consult: { heading: string; lead: string; topics: readonly string[]; scope: string; more: string; moreLink: string };
   status: CampaignStatusCopy;
   /** AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする */
   aiExamples: { heading: string; lead: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
@@ -145,12 +155,28 @@ const salesJa: WebSalesCopy = {
   },
   hero: {
     eyebrow: "STRAURA ホームページ制作 個人向け",
-    title: "あなたのホームページを、あなたのAIで。",
-    titleParts: ["あなたの", "ホームページを、", "あなたのAIで。"],
-    lead: "制作は STRAURA にお任せください。完成後は、ご自身の AI に変更案を作ってもらい、文章・料金・お知らせを自分の手で直していけます。更新を待たずに、日々の活動をご自身の言葉で伝え続けられます。",
+    title: "自分のホームページを、自分のAIで、思いどおりに。",
+    titleParts: ["自分の", "ホームページを、", "自分のAIで、", "思いどおりに。"],
+    lead: "作るのは STRAURA。直すのは、あなた。業者の更新を待つ必要はありません。",
     badges: ["税込みの一律料金", "STRAURA への月額なし", "お支払い前はキャンセル無料"],
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
+  },
+  promise: {
+    heading: "することと、手に入るもの",
+    items: [
+      { when: "申し込むと", get: "STRAURA があなたのホームページを作り、公開まで一緒に進めます" },
+      { when: "公開したら", get: "AI に話しかけて変更案を作ってもらい、自分の手で直せます" },
+      { when: "迷ったら", get: "AI への頼み方やアイデアを、制作者に相談できます" },
+    ],
+  },
+  consult: {
+    heading: "頼み方に迷ったら、作った本人に相談できます",
+    lead: "どう頼めば思いどおりになるのか。どんなホームページにしたいのか。AI への頼み文の書き方や、デザイン・載せる内容のアイデアを、制作者の向山に相談できます。",
+    topics: ["AI への頼み文の書き方", "デザインや載せる内容のアイデア", "更新の手順でつまずいたところ"],
+    scope: "料金には、通話・ビデオ通話・対面のいずれかで 1 回分の相談（アドバイス 1 回）が含まれます。",
+    more: "毎月続けて相談したい方には、月額の Web・AI 顧問があります。",
+    moreLink: "Web・AI 顧問のページへ",
   },
   status: statusJa,
   aiExamples: {
@@ -357,13 +383,14 @@ const entryJa: WebEntryCopy = {
   },
   eyebrow: "STRAURA ホームページ制作",
   title: "音楽の仕事を、届けたい人へ。",
-  lead: "教室・演奏家・楽器店など、音楽に関わる小さな事業者のためのホームページ制作です。料金の決まり方と申し込み先が分かるよう、4つの入り口に分けました。当てはまるものをお選びください。",
+  // 2026-12-22 向山さんの依頼：個人向けの LP と同じ約束（公開したあとは自分の AI で直せる・頼み方は相談できる）を先頭で伝える（docs/decisions/0024）
+  lead: "教室・演奏家・楽器店など、音楽に関わる小さな事業者のためのホームページ制作です。個人向けは、公開したあとも、あなたが AI に話しかけて自分の手で直していけます。頼み方は、作った本人に相談できます。当てはまる入り口をお選びください。",
   groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
       label: "個人向け",
-      title: "更新を待たずに、自分の言葉で発信を続ける",
-      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作で、公開後はご自身の AI で直していけます。",
+      title: "自分の AI で、思いどおりに直せるホームページ",
+      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
       badges: ["一律料金", "STRAURA への月額なし"],
       link: "個人向けを見る",
     },
@@ -399,13 +426,13 @@ const entryEn: WebEntryCopy = {
   },
   eyebrow: "STRAURA website production",
   title: "Bring your music work to the people you want to reach.",
-  lead: "Website production for small music businesses such as studios, performers and instrument shops. We split it into four options so you can see how each price is set and where to apply. Choose the one that fits you.",
+  lead: "Website production for small music businesses such as studios, performers and instrument shops. With the individual package, you can keep updating your site yourself after launch by asking your own AI assistant, and you can ask the person who built it how to word your requests. Choose the option that fits you.",
   groups: { make: "Build a website", grow: "After launch" },
   choices: {
     personal: {
       label: "For individuals",
-      title: "Keep sharing in your own words, without waiting",
-      body: "A one-price website built from three designs. After launch, you can ask your own AI assistant to draft updates. Applications in Japanese only.",
+      title: "A website you can update the way you want, with your own AI",
+      body: "A one-price website built from three designs. You can ask the person who built it how to word your requests. Applications in Japanese only.",
       badges: ["One price", "No monthly fee to STRAURA"],
       link: "See the individual package",
     },
