@@ -112,23 +112,23 @@ export default async function HomePage({ params }: Props) {
         </Container>
       </section>
 
-      {/* ピックアップ: まとまりごとの横スクロールの列 */}
-      <section aria-labelledby="pickup-newest" className="mt-14 lg:mt-20">
+      {/* ピックアップ: まとまりごとの横スクロールの列。1 つおきに淡い面の帯に載せて、区切りを見えやすくする（2026-12-23 docs/decisions/0026） */}
+      <section aria-labelledby="pickup-newest" className="mt-14 border-y border-line bg-paper py-10 lg:mt-20 lg:py-14">
         <Container width="wide">
           <PickupRow id="pickup-newest" heading={p.newest.heading} lead={p.newest.lead} items={newest} more={{ href: `${localizedPath(locale, pagePaths.scores)}#newest`, label: p.newest.more }} {...rowLabels} />
         </Container>
       </section>
-      <section aria-labelledby="pickup-open" className="mt-12 lg:mt-16">
+      <section aria-labelledby="pickup-open" className="mt-10 lg:mt-14">
         <Container width="wide">
           <PickupRow id="pickup-open" heading={p.open.heading} lead={p.open.lead} items={openItems} {...rowLabels} />
         </Container>
       </section>
-      <section aria-labelledby="pickup-music" className="mt-12 lg:mt-16">
+      <section aria-labelledby="pickup-music" className="mt-10 border-y border-line bg-paper py-10 lg:mt-14 lg:py-14">
         <Container width="wide">
           <PickupRow id="pickup-music" heading={p.music.heading} lead={p.music.lead} items={musicItems} note={dict.servicesPickup.note} {...rowLabels} />
         </Container>
       </section>
-      <section aria-labelledby="pickup-web" className="mt-12 lg:mt-16">
+      <section aria-labelledby="pickup-web" className="mt-10 lg:mt-14">
         <Container width="wide">
           <PickupRow id="pickup-web" heading={p.web.heading} lead={p.web.lead} items={webItems} {...rowLabels} />
         </Container>

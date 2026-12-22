@@ -31,7 +31,10 @@ const beethovenWorks = catalog.works.filter((w) => w.composerId === "beethoven")
 const beethovenQuartets = catalog.works.filter((w) => w.composerId === "beethoven" && w.scoring === "string-quartet").length;
 
 async function shot(page, name, fullPage = true) {
+  // ページ全体を撮るときは、下の区画（data-reveal。画面に入ると浮かぶ）が隠れたまま写らないよう、その間だけ「動きを減らす」にする
+  if (fullPage) await page.emulateMedia({ reducedMotion: "reduce" });
   await page.screenshot({ path: `${outDir}/${name}.png`, fullPage });
+  if (fullPage) await page.emulateMedia({ reducedMotion: "no-preference" });
 }
 
 for (const [vpName, viewport] of Object.entries(viewports)) {

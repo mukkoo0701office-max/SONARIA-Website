@@ -49,11 +49,11 @@ export default async function Page({ params }: Props) {
       <PageToc locale={locale} items={companyToc[locale]} />
       <SalesViewTracker product="web" />
       {/* 1 価値提案 */}
-      <section aria-labelledby="wc-title" className="overflow-hidden rounded-card border border-line bg-card">
+      <section aria-labelledby="wc-title" className="overflow-hidden rounded-card border border-line bg-paper">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
           <div className="px-6 py-7 sm:px-10 sm:py-9">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
-        <h1 id="wc-title" className="mt-2 text-balance font-brand text-[30px] leading-tight text-navy sm:text-[40px]">
+        <h1 id="wc-title" className="mt-2 text-balance font-brand text-[30px] leading-snug text-navy sm:text-[40px]">
           {t.hero.titleParts.map((part) => (
             <span key={part} className="inline-block">
               {part}

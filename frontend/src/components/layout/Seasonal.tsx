@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import SeasonalBackdrop from "@/components/layout/SeasonalBackdrop";
 import type { Dictionary } from "@/data/dictionaries/types";
-import { previewDate, seasonalState, type SeasonalState } from "@/lib/seasonal";
+import { previewDate, seasonColorsOn, seasonTone, seasonalState, type SeasonalState } from "@/lib/seasonal";
 
 type Copy = Dictionary["seasonal"];
 export type BirthdayComposer = { id: string; born: string; name: string; href: string };
@@ -23,6 +23,8 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
     setState(s);
     // 季節のなかま（SeasonalFriend）に音符を付ける日。誕生日の判定に要る作曲家の一覧を、置く場所ごとに渡さずに済むよう、ここから知らせる
     document.documentElement.toggleAttribute("data-seasonal-note", s.weekend || s.special !== null);
+    // 季節の差し色（細い線と淡い面の色味だけ。app/season-colors.css）。試し表示では URL の ?seasonal=off で、差し色なし（ふだんの金と淡い青灰）を見られる
+    if (seasonColorsOn && !/[?&]seasonal=off\b/.test(window.location.search)) document.documentElement.dataset.seasonTone = seasonTone(s.month);
     try {
       setDismissed(window.localStorage.getItem(DISMISS_KEY) === s.dateKey);
     } catch {
@@ -70,7 +72,7 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
       {message && !dismissed && (
         <div className="border-b border-line bg-card">
           <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-1.5 text-[13px] text-navy">
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 fill-gold">
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 fill-accent">
               <path d="M7 2v8.2A2.6 2.2 0 1 0 8.4 12V5.2c1.8.4 3.4 1.3 3.6 3 .5-2.6-1.6-4.8-5-6.2Z" />
             </svg>
             <p className="min-w-0 flex-1">{message}</p>

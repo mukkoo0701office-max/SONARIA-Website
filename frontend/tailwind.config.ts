@@ -10,7 +10,12 @@ const config: Config = {
       colors: {
         navy: "rgb(var(--rgb-navy) / <alpha-value>)",
         gold: "rgb(var(--rgb-gold) / <alpha-value>)",
+        // ページの地（白）
+        page: "rgb(var(--rgb-page) / <alpha-value>)",
+        // 淡い面（最初の画面・カードの中の囲み・指を乗せたとき）
         paper: "rgb(var(--rgb-bg) / <alpha-value>)",
+        // 細い飾りの線（ふだんは金。季節で変わる）
+        accent: "rgb(var(--rgb-accent) / <alpha-value>)",
         card: "rgb(var(--rgb-card) / <alpha-value>)",
         muted: "rgb(var(--rgb-muted) / <alpha-value>)",
         line: "rgb(var(--rgb-border) / <alpha-value>)",
@@ -19,21 +24,21 @@ const config: Config = {
         "icon-muted": "rgb(var(--rgb-icon-muted) / <alpha-value>)",
         error: "rgb(var(--rgb-error) / <alpha-value>)",
         "error-bg": "rgb(var(--rgb-error-bg) / <alpha-value>)",
-        // 個人向けの LP だけの色（globals.css の --rgb-lp-*。docs/decisions/0024）
-        "lp-coral": "rgb(var(--rgb-lp-coral) / <alpha-value>)",
-        "lp-glow": "rgb(var(--rgb-lp-glow) / <alpha-value>)",
-        "lp-cream": "rgb(var(--rgb-lp-cream) / <alpha-value>)",
+      },
+      // 入力欄などの枠（border-muted）は、文字の補助色より薄い専用の色にする（枠が重く見えないように。白地で 3.9:1）
+      borderColor: {
+        muted: "rgb(var(--rgb-field) / <alpha-value>)",
       },
       borderRadius: {
-        card: "17px",
-        control: "11px",
-        button: "10px",
-        tag: "7px",
+        card: "var(--radius-card)",
+        control: "var(--radius-control)",
+        button: "var(--radius-button)",
+        tag: "var(--radius-tag)",
       },
       fontFamily: {
         sans: ["system-ui", "-apple-system", '"Noto Sans JP"', "sans-serif"],
-        // 仮: ロゴ原本が来るまでのブランド表記用
-        brand: ["Georgia", "serif"],
+        // 見出しと、ロゴ原本が来るまでのブランド表記用の明朝（中身は globals.css）
+        brand: ["var(--font-brand)"],
       },
       maxWidth: {
         content: "780px",

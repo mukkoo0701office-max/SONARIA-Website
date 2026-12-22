@@ -29,7 +29,7 @@ type Props = { params: Promise<{ locale: string }> };
 // - 申込フォーム（/business/web/apply/）は日本語だけ。英語のページは概要・3つのデザイン・日本語のページへの案内だけ
 // - AI の訴求は「無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する」の範囲だけ（docs/web-business/11）
 // - 事例は STRAURA 自身のサイトだけ（自社サイトの事例と明記）。お客様の声は 0 件のため出さない
-// デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md のカード・ネイビーに、この LP だけの色（lp-*。docs/decisions/0024）を足す
+// デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md。2026-12-23 から、この LP もサイト全体と同じ「白と深い青」で組む（この LP だけの色はやめた。docs/decisions/0026）
 export function generateStaticParams() {
   return businessLocales.map((locale) => ({ locale }));
 }
@@ -60,15 +60,15 @@ export default async function Page({ params }: Props) {
       {/*
         2026-12-22 向山さんの依頼で組み直した LP（docs/decisions/0024）。
         読む順：1 約束（することと、手に入るもの）→ 2 AI への頼み方 → 3 相談できる → 4 作っている人 → 5 デザイン → 6 料金と範囲 → 7 公開後の手順 → 8 質問・流れ・申し込み
-        使った型（web-design-review の型の辞書）：最初の画面「手書き風下線」（見せ場はここだけ）、スクロール「マーカーを引く」（動かさない印）、乗せたとき「画像ズーム」（デザインのカード）
-        見た目の一言：「夜明けの練習室」＝深い紺に、朝焼けのオレンジがさす。色はこの LP だけの lp-coral・lp-glow・lp-cream
+        使った型（web-design-review の型の辞書）：最初の画面「スタッガー」（見出し → 説明 → 金の線）、スクロール「スタッガー」（カードが少しずつずれて浮かぶ）と「マーカーを引く」（動かさない印）、乗せたとき「画像ズーム」（デザインのカード）
+        見た目の一言：「朝の光が入る練習室」＝白い壁に、深い青の文字と細い金の線（docs/decisions/0026）
       */}
       {/* 1 約束：最初の画面で「何をしたら、何が手に入るか」と、いまの価格・申込ボタン（申込ボタン 1 か所目） */}
-      <section aria-labelledby="ws-title" className="overflow-hidden rounded-card bg-navy text-white">
+      <section aria-labelledby="ws-title" className="overflow-hidden rounded-card border border-line bg-paper">
         <div className="grid lg:grid-cols-[1.5fr_1fr]">
           <div className="px-6 py-8 sm:px-10 sm:py-12">
             {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
-            <p className="text-[13px] font-semibold tracking-wide text-white/75">
+            <p className="text-[13px] font-semibold tracking-wide text-muted">
               {t.hero.eyebrow.split(" ").map((word, i) => (
                 <Fragment key={`${word}-${i}`}>
                   {i > 0 && " "}
@@ -77,25 +77,16 @@ export default async function Page({ params }: Props) {
               ))}
             </p>
             {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・幅 360 未満は 28px で1区切りを1行に・PC 52px） */}
-            <h1 id="ws-title" className="mt-3 text-balance text-[28px] font-bold leading-[1.18] tracking-[-0.01em] min-[360px]:text-[34px] sm:text-[48px] lg:text-[52px]">
-              {t.hero.titleParts.map((part, i) =>
-                i === t.hero.titleParts.length - 1 ? (
-                  // 型：手書き風下線（最後の一語の下に、朝焼けの色の線を一度だけ引く。動きを減らす設定では最初から引いてある）
-                  <span key={part} className="relative inline-block text-lp-glow">
-                    {part}
-                    <svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" className="lp-underline absolute -bottom-1.5 left-0 h-3 w-full">
-                      <path d="M2 8 C 50 2, 120 2, 198 6" pathLength="1" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                ) : (
-                  <span key={part} className="inline-block">
-                    {part}
-                  </span>
-                ),
-              )}
+            <h1 id="ws-title" className="mt-3 text-balance font-brand text-[28px] leading-[1.32] min-[360px]:text-[34px] sm:text-[48px] lg:text-[52px]">
+              {t.hero.titleParts.map((part, i) => (
+                // 最後の一語だけ深い青。下の金の線は h1 に共通（globals.css。型：下線のドロー）
+                <span key={part} className={`inline-block ${i === t.hero.titleParts.length - 1 ? "text-navy" : ""}`}>
+                  {part}
+                </span>
+              ))}
             </h1>
             {/* 行末に1〜2字だけ残らないよう、幅 640 以上では「。」の切れ目でだけ改行する（スマホは幅が狭いので普通の改行） */}
-            <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-[1.8] text-white/90 sm:text-[17px]">
+            <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-[1.8] sm:text-[17px]">
               {t.hero.lead.split(/(?<=。)/).map((sentence) => (
                 <span key={sentence} className="sm:inline-block">
                   {sentence}
@@ -105,8 +96,8 @@ export default async function Page({ params }: Props) {
             <h2 className="sr-only">{t.promise.heading}</h2>
             <ul className="mt-6 grid gap-3">
               {t.promise.items.map((p) => (
-                <li key={p.when} className="grid gap-0.5 border-t border-white/15 pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
-                  <span className="text-[14px] font-bold text-lp-glow">{p.when}</span>
+                <li key={p.when} className="grid gap-0.5 border-t border-line pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
+                  <span className="text-[14px] font-bold leading-relaxed text-navy">{p.when}</span>
                   {/* 文節の切れ目（<wbr>）でだけ折り返す。keep-all は Safari でも効くので、iPhone でも 1〜2 字だけの行が出ない */}
                   <span className="text-[17px] font-bold leading-snug [word-break:keep-all] sm:text-[19px]">
                     {p.get.map((part, i) => (
@@ -115,7 +106,7 @@ export default async function Page({ params }: Props) {
                         <wbr />
                       </Fragment>
                     ))}
-                    {p.note ? <span className="mt-1 block text-[13px] font-semibold text-white/75">{p.note}</span> : null}
+                    {p.note ? <span className="mt-1 block text-[13px] font-semibold text-muted">{p.note}</span> : null}
                   </span>
                 </li>
               ))}
@@ -133,7 +124,7 @@ export default async function Page({ params }: Props) {
             className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
           />
         </div>
-        <div className="bg-lp-cream px-6 py-5 text-ink sm:px-10">
+        <div className="border-t border-line bg-card px-6 py-5 sm:px-10">
           <ConditionBadges items={t.hero.badges} />
           <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
         </div>
@@ -145,7 +136,7 @@ export default async function Page({ params }: Props) {
         <LeadWithImage image={personalLpImages.ask}>{t.aiExamples.lead}</LeadWithImage>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.map((ex) => (
-            <li key={ex.user} className="grid gap-2 rounded-control bg-lp-cream p-4 text-[14px] leading-relaxed">
+            <li key={ex.user} data-reveal="" className="grid gap-2 rounded-control border border-line bg-paper p-4 text-[14px] leading-relaxed">
               <p className="ml-auto max-w-[90%] rounded-control bg-navy px-3 py-2 text-white">
                 <span className="sr-only">{t.aiExamples.userLabel}: </span>
                 {ex.user}
@@ -162,23 +153,23 @@ export default async function Page({ params }: Props) {
       </section>
 
       {/* 3 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
-      <section aria-labelledby="ws-consult" className="mt-6 rounded-card border-2 border-lp-coral bg-card px-6 py-6 sm:px-10 sm:py-8">
+      <section aria-labelledby="ws-consult" className="mt-6 rounded-card border border-navy bg-card px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-consult">{t.consult.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.consult}>{t.consult.lead}</LeadWithImage>
         <ul className="mt-4 flex flex-wrap gap-2">
           {t.consult.topics.map((topic) => (
-            <li key={topic} className="rounded-full bg-lp-cream px-4 py-2 text-[14px] font-bold text-navy">
+            <li key={topic} className="rounded-full border border-line bg-paper px-4 py-2 text-[14px] font-bold text-navy">
               {topic}
             </li>
           ))}
         </ul>
         {/* 型：マーカーを引く（動かさない。約束の範囲を示す一文だけ） */}
         <p className="mt-5 text-[15px] leading-[1.8]">
-          <mark className="box-decoration-clone bg-lp-glow/35 px-1 font-bold text-ink">{t.consult.scope}</mark>
+          <mark className="box-decoration-clone bg-accent/25 px-1 font-bold text-ink">{t.consult.scope}</mark>
         </p>
         <p className="mt-2 text-[14px] leading-relaxed">
           {t.consult.more}{" "}
-          <Link href={localizedPath("ja", businessPaths.advisory)} className="font-semibold text-lp-coral underline">
+          <Link href={localizedPath("ja", businessPaths.advisory)} className="font-semibold text-navy underline">
             {t.consult.moreLink}
           </Link>
         </p>
@@ -189,11 +180,11 @@ export default async function Page({ params }: Props) {
         <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-control border border-line bg-paper p-5">
+          <div data-reveal="" className="rounded-control border border-line bg-paper p-5">
             <h3 className="text-[15px] font-bold">{t.works.siteName}</h3>
             <p className="mt-2 text-[14px] leading-relaxed">{t.works.siteBody}</p>
           </div>
-          <div className="rounded-control border border-line p-5">
+          <div data-reveal="" className="rounded-control border border-line p-5">
             <h3 className="text-[13px] font-semibold text-muted">{t.works.creatorHeading}</h3>
             <p className="mt-1 text-[15px] font-bold">
               {t.works.creatorName}
@@ -330,7 +321,7 @@ export default async function Page({ params }: Props) {
           <SectionHeading id="ws-flow">{t.flow.heading}</SectionHeading>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {t.flow.steps.map((s, i) => (
-              <li key={s.title} className="rounded-control border border-line bg-paper p-4">
+              <li key={s.title} data-reveal="" className="rounded-control border border-line bg-paper p-4">
                 <p className="flex items-center gap-2 text-[15px] font-bold">
                   <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[13px] text-white">
                     {i + 1}
@@ -343,16 +334,15 @@ export default async function Page({ params }: Props) {
           </ol>
         </section>
 
-        <section aria-labelledby="ws-cta" className="mt-8 rounded-control bg-lp-cream p-5 sm:p-7">
+        <section aria-labelledby="ws-cta" className="mt-8 rounded-control border border-line bg-paper p-5 sm:p-7">
           <h2 id="ws-cta" className="text-[19px] font-bold leading-snug text-navy sm:text-[22px]">
             {t.cta.heading}
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed">{t.cta.body}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {/* 申し込みのボタンだけ朝焼けのオレンジ（Muse の案 #531：オレンジは見出しの下線・ボタン・約束の頭の言葉だけに絞る）。白文字 5.18:1。指を乗せたときは暗くして、明るくしない */}
             <Link
               href={applyHref(apply, undefined, "sales")}
-              className="tactile inline-flex min-h-12 items-center justify-center gap-1 rounded-button border border-lp-coral bg-lp-coral px-6 py-3 text-[14px] font-semibold text-white hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="tactile inline-flex min-h-12 items-center justify-center gap-1 rounded-button border border-navy bg-navy px-6 py-3 text-[14px] font-semibold text-white hover:bg-navy/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               {t.cta.button}
             </Link>
@@ -401,7 +391,7 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
 // この LP の大きな見出し（区画の主役。本文との差を大きく：スマホ 22px・PC 30px）。「、」のあとでだけ折り返す
 function LpHeading({ id, children }: { id: string; children: string }) {
   return (
-    <h2 id={id} className="text-[22px] font-bold leading-snug text-navy sm:text-[30px]">
+    <h2 id={id} data-reveal="" className="heading-rule text-[22px] font-bold leading-snug text-navy sm:text-[30px]">
       {children.split(/(?<=、)/).map((part) => (
         <span key={part} className="inline-block">
           {part}

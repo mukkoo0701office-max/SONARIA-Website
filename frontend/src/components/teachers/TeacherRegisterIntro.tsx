@@ -10,7 +10,7 @@ export default function TeacherRegisterIntro({ t }: Props) {
   return (
     <div className="mt-8 grid gap-4 lg:grid-cols-[2fr_3fr]">
       <section className="rounded-card border border-line bg-card p-5">
-        <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold">{t.meritsHeading}</h2>
+        <h2 data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy">{t.meritsHeading}</h2>
         <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed">
           {t.merits.map((m) => (
             <li key={m}>{m}</li>

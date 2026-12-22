@@ -41,7 +41,7 @@ export default async function PerformancePage({ params }: Props) {
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="p-6 sm:p-8">
-          <h1 className="text-2xl font-bold sm:text-3xl">{t.pageTitle}</h1>
+          <h1 className="text-[26px] leading-snug text-navy sm:text-[34px]">{t.pageTitle}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{t.pageLead}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {t.points.map((p) => (

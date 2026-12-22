@@ -54,7 +54,7 @@ export default function WorkVideo({ workId, workTitle, locale }: Props) {
               type="button"
               onClick={() => setPlaying(true)}
               aria-label={t.play(label)}
-              className="group absolute inset-0 h-full w-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+              className="group absolute inset-0 h-full w-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-navy focus-visible:after:absolute focus-visible:after:inset-1 focus-visible:after:border-2 focus-visible:after:border-card"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
               <img src={thumbnailUrl(video.videoId)} width={480} height={360} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />

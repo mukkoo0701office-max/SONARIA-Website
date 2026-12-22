@@ -48,12 +48,12 @@ export default async function Page({ params }: Props) {
       <PageToc locale={locale} items={advisoryToc[locale === "ja" ? "ja" : "en"]} />
       <SalesViewTracker product="advisory" />
       {/* 1 最初の画面: 何の商品で、何が得られるか */}
-      <section aria-labelledby="wa-title" className="overflow-hidden rounded-card border border-line bg-card">
+      <section aria-labelledby="wa-title" className="overflow-hidden rounded-card border border-line bg-paper">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
           <div className="px-6 py-7 sm:px-10 sm:py-9">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
         {/* 語の切れ目（titleParts）でだけ改行する。320px で単語の途中で切れないように */}
-        <h1 id="wa-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">
+        <h1 id="wa-title" className="mt-2 text-balance font-brand text-[28px] leading-snug text-navy sm:text-[40px]">
           {t.hero.titleParts.map((part, i) => (
             <Fragment key={part}>
               {/* 英語は区切りのあいだに空白を入れる（日本語は詰めて並べる） */}
@@ -91,7 +91,7 @@ export default async function Page({ params }: Props) {
         <SectionHeading id="wa-benefits">{t.benefits.heading}</SectionHeading>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {t.benefits.items.map((it) => (
-            <li key={it.title} className="rounded-control border border-line bg-paper p-4">
+            <li key={it.title} data-reveal="" className="rounded-control border border-line bg-paper p-4">
               <h3 className="text-[15px] font-bold">{it.title}</h3>
               <p className="mt-1 text-[14px] leading-relaxed">{it.body}</p>
             </li>

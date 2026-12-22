@@ -36,6 +36,24 @@ export function seasonalState(date: Date, composers: readonly BornComposer[] = [
   return { month, weekend, special, dateKey: `${date.getFullYear()}-${mm}-${dd}` };
 }
 
+/**
+ * 季節の差し色（app/season-colors.css。docs/decisions/0026）。月ごとの飾りと同じ日付で決める。
+ * 区切り：春 3〜5 月・夏 6〜8 月・秋 9〜11 月・冬 12〜2 月
+ */
+export type SeasonTone = "spring" | "summer" | "autumn" | "winter";
+export function seasonTone(month: SeasonMonth): SeasonTone {
+  if (month >= 3 && month <= 5) return "spring";
+  if (month >= 6 && month <= 8) return "summer";
+  if (month >= 9 && month <= 11) return "autumn";
+  return "winter";
+}
+
+/**
+ * 季節の差し色を付けるか。採用はまだ決まっていないので、試し表示（NEXT_PUBLIC_PREVIEW=1）だけで付け、本番では付けない。
+ * 本番でも付けると決まったら、この 1 行を true にする。やめると決まったら、この関数と season-colors.css を消す。
+ */
+export const seasonColorsOn: boolean = process.env.NEXT_PUBLIC_PREVIEW === "1";
+
 /** その月の「季節のなかま」の絵（public/images/seasonal/01.svg〜12.svg） */
 export function seasonalFriendSrc(month: SeasonMonth): string {
   return `/images/seasonal/${String(month).padStart(2, "0")}.svg`;

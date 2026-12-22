@@ -68,10 +68,10 @@ export default function PickupRow({ id, heading, lead, items, linkLabel, prevLab
     <div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 id={id} className="font-brand text-2xl tracking-[0.04em] sm:text-3xl">
+          <h2 id={id} data-reveal="" className="heading-rule font-brand text-2xl sm:text-3xl">
             {heading}
           </h2>
-          <p className="mt-1 text-sm text-muted">{lead}</p>
+          <p className="mt-2 text-sm text-muted">{lead}</p>
         </div>
         <div className="flex flex-none items-center gap-2">
           {more && (
@@ -92,10 +92,10 @@ export default function PickupRow({ id, heading, lead, items, linkLabel, prevLab
         </div>
       </div>
 
-      <ul ref={scrollerRef} className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-3 lg:mx-0 lg:scroll-px-0 lg:px-0">
+      <ul ref={scrollerRef} data-reveal="" className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 pt-1 lg:mx-0 lg:scroll-px-0 lg:px-0">
         {items.map((item) => (
           <li key={item.key} className="w-[78%] shrink-0 snap-start min-[560px]:w-[46%] lg:w-[calc((100%-48px)/4)]">
-            <Link href={item.href} className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition-shadow hover:border-navy hover:shadow-md">
+            <Link href={item.href} className="card-lift group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card">
               {item.image && (
                 // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない
                 <img
@@ -110,7 +110,7 @@ export default function PickupRow({ id, heading, lead, items, linkLabel, prevLab
                 />
               )}
               <div className="flex flex-1 flex-col p-[17px]">
-                <h3 className="text-base font-bold leading-snug">{item.title}</h3>
+                <h3 className="text-base font-bold leading-snug text-navy">{item.title}</h3>
                 <p className="mt-2 flex-1 text-[13px] leading-relaxed text-muted">{item.body}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-navy group-hover:underline">
                   {linkLabel}

@@ -232,8 +232,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   const rowMotion = moving ? "transition-transform duration-500 ease-out" : "";
 
   return (
-    // 紺の地では共通のフォーカスの印（紺の線）が見えないため、この中の部品は内側にゴールドの線を引く（紺の地で 5.11:1）
-    <section aria-roledescription="carousel" aria-label={t.label} className="relative bg-navy py-5 md:py-8" onKeyDown={handleKeyDown}>
+    // 地は淡い面（2026-12-23 紺の帯をやめた。docs/decisions/0026。並びと動きは変えていない）。画像の上のフォーカスの印は、明るい写真でも暗い写真でも見えるよう、深い青と白の二重の線にする
+    <section aria-roledescription="carousel" aria-label={t.label} className="relative border-y border-line bg-paper py-5 md:py-8" onKeyDown={handleKeyDown}>
       <div className="relative overflow-clip">
         <div
           ref={trackRef}
@@ -268,7 +268,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       goTo(k);
                     }
                   }}
-                  className="group relative block overflow-hidden rounded-tag bg-navy focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                  className="group relative block overflow-hidden rounded-tag bg-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-navy focus-visible:after:absolute focus-visible:after:inset-1 focus-visible:after:rounded-sm focus-visible:after:border-2 focus-visible:after:border-card"
                 >
                   <picture>
                     {image.srcMobile && <source media="(max-width: 767px)" srcSet={withBasePath(image.srcMobile)} />}
@@ -287,7 +287,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                     />
                   </picture>
                   {/* 文字を読みやすくするための暗いグラデーション。スマホは見出しが3行になることがあるので画像の上まで伸ばし、パソコンは下側だけ */}
-                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent md:h-2/3 md:via-navy/45" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-ink/90 via-ink/60 to-transparent md:h-2/3 md:via-ink/45" aria-hidden="true" />
                   <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6">
                     <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
                     <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-white/90 md:text-sm">{copy.catchCopy}</p>
@@ -346,7 +346,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   onClick={() => goTo(k - total)}
                   aria-label={`${name} ${t.goTo(i + 1, t.slides[slide.key].title)}`}
                   aria-current={real && i === current ? "true" : undefined}
-                  className="group block w-full rounded-tag pb-1.5 text-center focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold"
+                  className="group block w-full rounded-tag pb-1.5 text-center focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-navy"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img
@@ -359,7 +359,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                     className="aspect-square w-full rounded-tag object-cover transition-opacity group-hover:opacity-85 md:aspect-video"
                   />
                   {/* 長い言語の名前は、小窓より左右に 4px ずつはみ出してよい（間は 10px） */}
-                  <span className={`-mx-1 mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white md:text-[13px] ${k === thumbPos ? "font-bold" : ""}`}>{name}</span>
+                  <span className={`-mx-1 mt-1.5 block whitespace-nowrap text-[11px] leading-tight md:text-[13px] ${k === thumbPos ? "font-bold text-navy" : "text-muted"}`}>{name}</span>
                 </button>
               </li>
             );

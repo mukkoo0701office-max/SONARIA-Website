@@ -43,12 +43,18 @@ jobs:
       - name: Serve and capture
         id: capture
         working-directory: frontend
+        env:
+          BEFORE_AFTER: ${{ contains(github.event.pull_request.body, '[前後の撮影]') }}
         run: |
           mkdir -p /tmp/site && cp -r out /tmp/site/SONARIA-Website
           npx -y serve@14 /tmp/site -l 4173 >/tmp/serve.log 2>&1 &
           npm install --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
+          # 見出しの明朝を写すため（撮影の機械には明朝が入っていない。実際の端末では iPhone・Mac はヒラギノ、Windows は游明朝になる）
+          sudo apt-get install -y -qq fonts-noto-cjk
           sleep 2
+          # 見た目を大きく変える PR だけ：直す前（本番）と後を、320・390・1280 の幅で撮り比べる。PR の本文に [前後の撮影] と書くと動く
+          if [ "$BEFORE_AFTER" = "true" ]; then node scripts/theme-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots; fi
           node scripts/screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
           node scripts/admin-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
           # Web・AI 顧問の申込ページと楽譜ページの直販広告の枠（docs/payments/ADVISORY_DESIGN.md）

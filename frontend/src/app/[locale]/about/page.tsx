@@ -57,7 +57,7 @@ export default async function AboutPage({ params }: Props) {
             const items = section.ledger ? profileLedgerItems(section.ledger, locale) : section.items;
             return (
               <section key={section.heading} className="mt-8">
-                <h3 className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h3>
+                <h3 data-reveal="" className="heading-rule text-base font-bold leading-snug text-navy sm:text-lg">{section.heading}</h3>
                 {section.paragraphs?.map((p) => (
                   <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
                     {p}
