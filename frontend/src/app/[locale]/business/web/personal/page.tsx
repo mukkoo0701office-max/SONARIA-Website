@@ -76,8 +76,8 @@ export default async function Page({ params }: Props) {
                 </Fragment>
               ))}
             </p>
-            {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・PC 52px） */}
-            <h1 id="ws-title" className="mt-3 text-balance text-[34px] font-bold leading-[1.18] tracking-[-0.01em] sm:text-[48px] lg:text-[52px]">
+            {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・幅 360 未満は 28px で1区切りを1行に・PC 52px） */}
+            <h1 id="ws-title" className="mt-3 text-balance text-[28px] font-bold leading-[1.18] tracking-[-0.01em] min-[360px]:text-[34px] sm:text-[48px] lg:text-[52px]">
               {t.hero.titleParts.map((part, i) =>
                 i === t.hero.titleParts.length - 1 ? (
                   // 型：手書き風下線（最後の一語の下に、朝焼けの色の線を一度だけ引く。動きを減らす設定では最初から引いてある）

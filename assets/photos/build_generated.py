@@ -34,6 +34,8 @@ def save_jpg(img: Image.Image, path: Path, width: int | None = None, quality: in
 for name in ["studio-desk-piano", "hall-piano-chairs", "piano-hands", "lounge-bookshelf", "dark-lounge-piano", "recital-room-bright", "desk-headphones-laptop", "daw-studio-desk"]:
     save_jpg(load(name), TPL / f"{name}.jpg")
 save_jpg(load("marble-desk-violin").crop((420, 0, 1536, 640)), TPL / "marble-desk-flowers.jpg")
+# SONARIA 本体: ホームページ制作（個人向け）の見出し画像（2026-12-22）。バイオリンのケースと生成の楽譜が入らない右上だけ
+save_jpg(load("marble-desk-violin").crop((480, 0, 1536, 515)), SITE / "web-personal-desk.jpg", quality=82)
 
 # SONARIA 本体: トップのスライド（home）と演奏依頼（performance）
 save_jpg(load("recital-room-bright"), SITE / "recital-room-bright.jpg", quality=82)

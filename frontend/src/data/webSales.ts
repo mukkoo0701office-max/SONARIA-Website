@@ -157,7 +157,7 @@ const salesJa: WebSalesCopy = {
     eyebrow: "STRAURA ホームページ制作 個人向け",
     title: "自分のホームページを、自分のAIで、思いどおりに。",
     titleParts: ["自分の", "ホームページを、", "自分のAIで、", "思いどおりに。"],
-    lead: "作るのは STRAURA。公開したあとは、あなたが AI に話しかけて、文章も料金も色も、自分の手で直していけます。業者の更新を待つ必要はありません。",
+    lead: "作るのは STRAURA。直すのは、あなた。業者の更新を待つ必要はありません。",
     badges: ["税込みの一律料金", "STRAURA への月額なし", "お支払い前はキャンセル無料"],
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
@@ -167,7 +167,7 @@ const salesJa: WebSalesCopy = {
     items: [
       { when: "申し込むと", get: "STRAURA があなたのホームページを作り、公開まで一緒に進めます" },
       { when: "公開したら", get: "AI に話しかけて変更案を作ってもらい、自分の手で直せます" },
-      { when: "迷ったら", get: "AI への頼み方やアイデアを、作った本人に相談できます" },
+      { when: "迷ったら", get: "AI への頼み方やアイデアを、制作者に相談できます" },
     ],
   },
   consult: {
@@ -384,7 +384,7 @@ const entryJa: WebEntryCopy = {
   eyebrow: "STRAURA ホームページ制作",
   title: "音楽の仕事を、届けたい人へ。",
   // 2026-12-22 向山さんの依頼：個人向けの LP と同じ約束（公開したあとは自分の AI で直せる・頼み方は相談できる）を先頭で伝える（docs/decisions/0024）
-  lead: "作って終わりにしません。公開したあとは、あなたが AI に話しかけて、自分のホームページを自分の手で直していけます。頼み方は、作った本人に相談できます。教室・演奏家・楽器店など、音楽に関わる小さな事業者向けに、4つの入り口に分けました。",
+  lead: "教室・演奏家・楽器店など、音楽に関わる小さな事業者のためのホームページ制作です。個人向けは、公開したあとも、あなたが AI に話しかけて自分の手で直していけます。頼み方は、作った本人に相談できます。当てはまる入り口をお選びください。",
   groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
@@ -426,7 +426,7 @@ const entryEn: WebEntryCopy = {
   },
   eyebrow: "STRAURA website production",
   title: "Bring your music work to the people you want to reach.",
-  lead: "We do not stop at building your site. After launch, you can ask your own AI assistant for changes and update your website yourself, and you can ask the person who built it how to word your requests. For small music businesses such as studios, performers and instrument shops, in four options.",
+  lead: "Website production for small music businesses such as studios, performers and instrument shops. With the individual package, you can keep updating your site yourself after launch by asking your own AI assistant, and you can ask the person who built it how to word your requests. Choose the option that fits you.",
   groups: { make: "Build a website", grow: "After launch" },
   choices: {
     personal: {

@@ -35,7 +35,7 @@ export const siteImages: Record<ImageKey, SiteImage> = {
 
 // Web・AI の売り場ごとの見出し画像（2026-12-22 向山さんの依頼「ヘッダーに中身に合う画像を」）。
 // 何の売り場か分かるよう、ページごとに別の絵にする。どれも人物の顔・弦楽器の本体・読める文字なし。装飾なので alt は空。
-// web-ai-devices は見本サイトの実物の画面。ほかの4枚は運営者が生成 AI で作った写真（templates/IMAGE_CREDITS.md）。
+// web-ai-devices は見本サイトの実物の画面。ほかは運営者が生成 AI で作った写真（templates/IMAGE_CREDITS.md）。
 // 新しい画像が届いたら、ここの src・width・height・focus だけを書き換える（頼み文は claude-hub の Issue）。
 export type BusinessHeroKey = "hub" | "entry" | "personal" | "company" | "advisory" | "dx";
 export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
@@ -43,8 +43,8 @@ export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
   hub: { src: "/images/site/lounge-bookshelf.jpg", width: 1536, height: 1024, focus: "45% 62%" },
   // ホームページ制作の入口：パソコンとスマホに映る見本のホームページ
   entry: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024, focus: "50% 36%" },
-  // 個人向け：楽譜とノートパソコンのある机（教室・演奏家が自分で発信する）
-  personal: { src: "/images/site/marble-desk-flowers.jpg", width: 1116, height: 640, focus: "62% 48%" },
+  // 個人向け：窓辺の机の花とノートパソコン（教室・演奏家が自分で発信する）。marble-desk-violin の元画像から、バイオリンと生成の楽譜が入らない右上だけを切り抜いた（assets/photos/build_generated.py）
+  personal: { src: "/images/site/web-personal-desk.jpg", width: 1056, height: 515, focus: "68% 55%" },
   // 企業・事業者向け：ピアノのある事業所の机
   company: { src: "/images/site/studio-desk-piano.jpg", width: 1536, height: 1024, focus: "58% 52%" },
   // Web・AI 顧問：窓辺の机のノートパソコン（自分の手で直す）
