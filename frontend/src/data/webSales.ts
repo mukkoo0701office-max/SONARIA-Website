@@ -180,7 +180,7 @@ const salesJa: WebSalesCopy = {
   },
   status: statusJa,
   aiExamples: {
-    heading: "直すのは、言葉で頼むだけ",
+    heading: "直したいことが、そのまま頼み文になる",
     lead: "無料の ChatGPT や Claude に、お渡しする指示書とファイルを貼り付けて、変えたいところを伝えます。AI が変更後の内容を作り、ご自身が GitHub の画面で貼り替えて保存します。",
     saveNote: "頼んだ内容は、あなたの GitHub の画面で確かめて保存します。保存するまで、公開中のページは変わりません。",
     note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
@@ -287,7 +287,7 @@ const salesJa: WebSalesCopy = {
     note: "お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
   },
   works: {
-    heading: "作るのは、音楽家の現場を知っている人間です",
+    heading: "作るのは、現場を知る演奏家です",
     lead: "いまご紹介できるのは、STRAURA 自身のサイトです。お客様の案件ではなく、自社サイトの事例です。",
     siteName: "STRAURA（straura.jp）",
     siteBody: "楽譜と講師の検索、レッスンの予約、カード決済の仕組み、管理画面を備えたサイトです。日本語・英語など 6 言語で公開しています。",

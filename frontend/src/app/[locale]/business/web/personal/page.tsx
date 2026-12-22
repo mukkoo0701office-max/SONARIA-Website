@@ -340,10 +340,10 @@ export default async function Page({ params }: Props) {
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed">{t.cta.body}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {/* 申し込みのボタンだけ朝焼けのオレンジ（Muse の案 #531：オレンジは見出しの下線・ボタン・約束の頭の言葉だけに絞る）。白文字 5.18:1 */}
+            {/* 申し込みのボタンだけ朝焼けのオレンジ（Muse の案 #531：オレンジは見出しの下線・ボタン・約束の頭の言葉だけに絞る）。白文字 5.18:1。指を乗せたときは暗くして、明るくしない */}
             <Link
               href={applyHref(apply, undefined, "sales")}
-              className="tactile inline-flex min-h-12 items-center justify-center gap-1 rounded-button border border-lp-coral bg-lp-coral px-6 py-3 text-[14px] font-semibold text-white hover:bg-lp-coral/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="tactile inline-flex min-h-12 items-center justify-center gap-1 rounded-button border border-lp-coral bg-lp-coral px-6 py-3 text-[14px] font-semibold text-white hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               {t.cta.button}
             </Link>
