@@ -192,11 +192,11 @@ export default async function WorkPage({ params }: Props) {
       {isSampleCatalog && <p className="mt-4 rounded-card border border-line bg-subtle p-3 text-xs">{t.sampleNotice}</p>}
 
       <header className="mt-5">
-        <h1 className="text-[26px] leading-snug text-navy sm:text-[32px]">
+        <h1 className="text-2xl leading-snug text-navy sm:text-[32px]">
           {tr(work.title, locale)}
           {headingCatalog && <span className="ml-2 text-lg text-muted">{headingCatalog}</span>}
         </h1>
-        {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-1 text-sm text-muted" lang="und">{work.title.original}</p>}
+        {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-2 text-sm text-muted" lang="und">{work.title.original}</p>}
         <p className="mt-2 flex items-center gap-2 text-sm">
           {c.portrait && (
             // eslint-disable-next-line @next/next/no-img-element

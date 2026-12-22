@@ -126,7 +126,7 @@ export default async function ComposerPage({ params }: Props) {
           </figure>
         )}
         <div>
-          <h1 className="text-[26px] leading-snug text-navy sm:text-[32px]">{tr(c.name, locale)}</h1>
+          <h1 className="text-2xl leading-snug text-navy sm:text-[32px]">{tr(c.name, locale)}</h1>
           {c.name.original !== tr(c.name, locale) && <p className="mt-1 text-sm text-muted">{c.name.original}</p>}
           <dl className="mt-3 grid gap-1 text-[13px]">
             {span && (

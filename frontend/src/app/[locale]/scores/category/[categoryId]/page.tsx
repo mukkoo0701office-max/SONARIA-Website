@@ -75,7 +75,7 @@ export default async function CategoryPage({ params }: Props) {
           { label: tr(cat.name, locale) },
         ]}
       />
-      <h1 className="mt-5 text-[26px] leading-snug text-navy">{tr(cat.name, locale)}</h1>
+      <h1 className="mt-5 text-2xl leading-snug text-navy">{tr(cat.name, locale)}</h1>
       <p className="mt-2 text-[15px] leading-[1.9]">{tr(cat.intro, locale)}</p>
       {/* Google AdSense（1 枠）。ページ下部の広告・アフィリエイト枠と並ばないよう、作品一覧の前に置く */}
       <AdSenseSlot unit="category-before-list" t={lib.adsense} />

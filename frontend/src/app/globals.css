@@ -110,6 +110,9 @@ html.admin-root {
   }
   html:not(.admin-root) main h1 {
     font-weight: 500;
+    /* 行末に 1〜2 字だけ残さない。文節で折り返す指定は、効かないブラウザでは普通の折り返しになるだけ */
+    text-wrap: balance;
+    word-break: auto-phrase;
   }
   html:not(.admin-root) main :is(h1, h2) {
     letter-spacing: 0.02em;

@@ -49,7 +49,7 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
           />
         )}
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-[26px] leading-snug text-navy sm:text-[34px]">
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">
             {titleParts
               ? titleParts.map((part) => (
                   <span key={part} className="inline-block">

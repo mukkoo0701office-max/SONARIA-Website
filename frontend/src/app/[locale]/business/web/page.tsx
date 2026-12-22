@@ -58,7 +58,7 @@ export default async function Page({ params }: Props) {
           <div className="grid lg:grid-cols-[1.15fr_1fr]">
             <div className="px-6 py-7 sm:px-10 sm:py-9">
               <p className="text-[13px] font-semibold tracking-wide text-muted">{t.eyebrow}</p>
-              <h1 id="wi-title" className="mt-2 font-brand text-[28px] leading-snug sm:text-[36px]">
+              <h1 id="wi-title" className="mt-2 font-brand text-[28px] leading-snug text-navy sm:text-[36px]">
                 {/* 「、」のあとでだけ折り返す（言葉の途中で切れないように） */}
                 {t.title.split(/(?<=、)/).map((part) => (
                   <span key={part} className="inline-block">

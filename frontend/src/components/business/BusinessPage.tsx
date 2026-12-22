@@ -29,7 +29,7 @@ export function BusinessShell({ locale, title, lead, image = pageBanners.busines
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-[26px] leading-snug text-navy sm:text-[34px]">{title}</h1>
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">{title}</h1>
           <p className="mt-4 text-sm leading-relaxed sm:text-base">{lead}</p>
           {children}
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[13px]">

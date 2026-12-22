@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import catalog from "../src/data/scores/catalog.json" with { type: "json" };
 
 // 作品ページの楽譜のダウンロードのリンク（#223 から download 属性を外し、別のタブで開く。紺のボタンがダウンロード、白地は「開く」）
-const DOWNLOAD_SEL = 'a[target="_blank"].bg-navy';
+const DOWNLOAD_SEL = 'a[target="_blank"].bg-navy:not([rel~="sponsored"])'; // 広告（Amazon）のボタンも同じ深い青なので外す
 
 const [base, outDir] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });

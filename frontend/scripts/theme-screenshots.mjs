@@ -30,6 +30,18 @@ const seasons = { spring: "2027-04-07", summer: "2027-07-07", autumn: "2027-10-0
 
 const browser = await chromium.launch();
 
+// 画面の下の方の画像は、近づくまで読み込まれない。ページ全体を撮る前に一度下まで送って、読み込ませてから上へ戻す
+async function loadImages(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+}
+
 async function open(width, reducedMotion) {
   const context = await browser.newContext({ viewport: { width: Number(width), height: widths[width] }, reducedMotion, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
   // 本番を開いても、アクセス解析に数えさせない
@@ -59,6 +71,7 @@ for (const width of Object.keys(widths)) {
         // 後は、季節の差し色なし（本番に出す形）で撮る
         await visit(page, `${base}/${path}${side === "after" ? "?seasonal=off" : ""}`);
         await page.screenshot({ path: `${outDir}/theme-${side}-${width}-${name}-top.png` });
+        await loadImages(page);
         await page.screenshot({ path: `${outDir}/theme-${side}-${width}-${name}.png`, fullPage: true });
         if (side === "after") {
           const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -80,6 +93,7 @@ for (const width of ["390", "1280"]) {
         const got = await page.evaluate(() => document.documentElement.dataset.seasonTone);
         check(`${width} ${name}: ${date} は ${tone}`, got === tone, String(got));
         await page.screenshot({ path: `${outDir}/theme-season-${tone}-${width}-${name}.png` });
+        await loadImages(page);
         await page.screenshot({ path: `${outDir}/theme-season-${tone}-${width}-${name}-full.png`, fullPage: true });
       });
     }
