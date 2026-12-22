@@ -1,0 +1,29 @@
+# 作品ページの点検（読むだけ。手で動かす）：全作品のページ・PDF のリンク・演奏動画（YouTube）が生きているかを調べ、結果を添付ファイルに残す。
+name: Work video audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit
+        env:
+          URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          LIST: "1"
+          KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: node --experimental-strip-types tools/work-video-audit/audit.mjs audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: work-video-audit
+          path: audit.json
+          retention-days: 14

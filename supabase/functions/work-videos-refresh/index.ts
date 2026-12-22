@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
   let quotaExceeded = false;
   let lastError: string | null = null;
   try {
-    const rows = (await sql`select work_id, checked_at, admin_blocked, admin_pinned_video_id, pinned_checked_at, title from public.work_videos`) as unknown as StoredState[];
+    const rows = (await sql`select work_id, checked_at, admin_blocked, admin_pinned_video_id, pinned_checked_at, title, channel_title from public.work_videos`) as unknown as StoredState[];
     const norm = rows.map((r) => ({
       ...r,
       checked_at: r.checked_at ? new Date(r.checked_at).toISOString() : null,
