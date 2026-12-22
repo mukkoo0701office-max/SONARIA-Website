@@ -3,6 +3,7 @@ import HeroCarousel from "@/components/home/HeroCarousel";
 import PickupRow, { type PickupItem } from "@/components/home/PickupRow";
 import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
 import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
+import SeasonalFriend from "@/components/layout/SeasonalFriend";
 import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
 import { composerLocales, composerOf, newestWorks, publishedComposers, suggestComposerList, workLocales, workSummaries, worksByComposer } from "@/data/scores/catalog";
@@ -90,7 +91,11 @@ export default async function HomePage({ params }: Props) {
       </Container>
 
       {/* メインビジュアルは画面の端から端まで（2026-12-19 運営者の指示。左右の次の画像が端からのぞく形） */}
-      <div className="mt-6 lg:mt-8">
+      {/* その上の縁に、季節のなかまが立つ。スマホは紹介文に重ならないよう専用の高さを取り、PC は紹介文の右の空きに立つ */}
+      <Container width="wide" className="relative h-12 lg:h-8">
+        <SeasonalFriend className="absolute bottom-0 right-4 h-12 lg:right-6 lg:h-28" />
+      </Container>
+      <div>
         <HeroCarousel locale={locale} />
       </div>
 
