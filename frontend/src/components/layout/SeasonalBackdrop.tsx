@@ -25,7 +25,7 @@ const FRIEND_SPOTS = [
   { x: 128, y: 138 },
   { x: 328, y: 338 },
 ] as const;
-const FRIEND_OPACITY = 0.13; // 線がいちばん濃い所でも、もとの模様のゴールドの線と同じくらいの薄さ
+const FRIEND_OPACITY = 0.09; // もとの模様のネイビー（下の navy）と同じ薄さ。文字の後ろに来ても、今までの模様より濃くしない
 
 const navy = "rgb(var(--rgb-navy) / 0.09)";
 const gold = "rgb(var(--rgb-gold) / 0.16)";
