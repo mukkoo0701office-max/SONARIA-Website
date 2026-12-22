@@ -100,8 +100,7 @@ export function weekRecord(days: readonly DailyTraffic[]): RecordResult | null {
 }
 
 /**
- * 型：実績解除（強弱記号バッジ）。1日の訪問者の最高が段に届くと、pp から fff へ順に埋まる。
- * f＝500・ff＝1,000・fff＝3,000 は、運営者の訪問者数の目標（第1段階・第2段階・長期）に合わせた
+ * 型：実績解除（強弱記号バッジ）。1日の訪問者の最高が段に届くと、pp から fff へ順に灯る
  */
 export const dynamicsLevels = [
   { mark: "pp", at: 10 },

@@ -58,7 +58,7 @@ const PIECES = Array.from({ length: 48 }, (_, i) => {
     dx: ((i * 41) % 90) - 45,
     turn: ((i * 67) % 2 ? 1 : -1) * (180 + ((i * 59) % 300)),
     shape: i % 3,
-    color: ["text-gold", "text-white", "text-[#9dc8f7]"][(i * 7 + Math.floor(i / 3)) % 3],
+    color: (i * 7 + Math.floor(i / 3)) % 3 === 0 ? "text-white" : "text-gold",
   };
 });
 const CONFETTI_MS = 3200;

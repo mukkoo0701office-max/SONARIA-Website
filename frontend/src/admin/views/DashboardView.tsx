@@ -132,7 +132,7 @@ export default function DashboardView() {
                 { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: traffic.visitors },
               ]}
               format={(n) => fmtNumber(Math.round(n), locale)}
-              pending={{ points: 2, label: recordCopy[locale].pending }}
+              pending={d?.analyticsConnected ? { points: 2, label: recordCopy[locale].pending } : undefined}
             />
           </Card>
           <Card title={t.dashboard.deadlines} id="dash-actions">

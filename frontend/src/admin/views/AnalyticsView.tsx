@@ -227,7 +227,7 @@ export default function AnalyticsView() {
                 ]}
                 format={n}
                 marks={marks}
-                pending={gran === "day" ? { points: 2, label: rc.pending } : undefined}
+                pending={d?.connected && gran === "day" ? { points: 2, label: rc.pending } : undefined}
               />
               <h3 className="mt-5 text-[14px] font-bold">{t.analytics.dailyTable}</h3>
               <table id="an-daily" className="mt-2 w-full border-collapse text-left text-[13px]">
@@ -288,7 +288,7 @@ export default function AnalyticsView() {
                     { id: "an-locales", title: t.analytics.locales, items: localeItems.some((x) => x.value > 0) ? localeItems : [], unit: t.analytics.unitPv },
                     { id: "an-ref", title: t.analytics.referrers, items: toItems(d?.referrers), unit: t.analytics.unitVisitors },
                     { id: "an-dev", title: t.analytics.devices, items: toItems(d?.devices), unit: t.analytics.unitVisitors },
-                    { id: "an-country", title: t.analytics.countries, items: toItems(d?.countries), unit: t.analytics.unitVisitors },
+                    { id: "an-country", title: t.analytics.countries, items: toItems(d?.countries).map((x) => ({ ...x, label: rc.countries[x.label] ?? x.label })), unit: t.analytics.unitVisitors },
                   ] as const
                 ).map((b) => (
                   <Card key={b.id} title={b.title} id={b.id}>

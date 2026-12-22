@@ -594,7 +594,15 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     analyticsConnected: () => wait(demoGaConnected()),
     // ふだんのデモは実数を持たないので null（従来の足し算で表示する経路を見せる）。?demo_ga= のときだけ架空の実数を出す
     trafficTotals: (fromISO, toISO) => wait(demoGaConnected() ? demoGaTotals(demoGaMetrics(db.analytics), fromISO, toISO) : null),
-    trafficBreakdown: (kind) => wait((kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries).map((x) => (demoGaConnected() ? { ...x, value: Math.round(x.value * 0.07) } : x))),
+    trafficBreakdown: (kind, fromISO, toISO) => {
+      const items = kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries;
+      if (!demoGaConnected() || !fromISO || !toISO) return wait(items);
+      // 内訳の合計が、その期間の架空の訪問者数と合うように割り振る
+      const { visitors, daily } = demoGaTotals(demoGaMetrics(db.analytics), fromISO, toISO);
+      const people = daily.length === 1 ? daily[0].visitors : visitors;
+      const sum = items.reduce((a, x) => a + x.value, 0);
+      return wait(items.map((x) => ({ ...x, value: Math.round((x.value / sum) * people) })));
+    },
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),
     // デモは GA4 につながっていないので null。?demo_ga=1 のときだけ、デモの架空の数字を出す

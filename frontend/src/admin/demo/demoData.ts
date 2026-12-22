@@ -375,11 +375,11 @@ export function createDemoData(today: Date = new Date()) {
     { label: "Tablet", value: 400 },
   ];
   const countries = [
-    { label: "JP", value: 7600 },
-    { label: "US", value: 520 },
-    { label: "TW", value: 210 },
-    { label: "KR", value: 180 },
-    { label: "DE", value: 120 },
+    { label: "Japan", value: 7600 },
+    { label: "United States", value: 520 },
+    { label: "Taiwan", value: 210 },
+    { label: "South Korea", value: 180 },
+    { label: "Germany", value: 120 },
     { label: "Other", value: 370 },
   ];
   const scoreDownloads = [

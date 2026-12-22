@@ -7,12 +7,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAdmin } from "../AdminContext";
+import { useAdmin, useAdminData } from "../AdminContext";
 import { fmtNumber, fmtShortDate } from "../i18n";
 import { adminRoutes } from "../ui";
 import { recordCopy } from "./copy";
 import { CountUp, NoteConfetti } from "./motion";
-import { dayRecord, dynamicsProgress, MIN_DAYS_FOR_NEW, shiftDay, weekRecord, type DailyTraffic, type RecordResult } from "./records";
+import { dayRecord, dynamicsProgress, MIN_DAYS_FOR_NEW, mondayOf, shiftDay, weekRecord, type DailyTraffic, type RecordResult } from "./records";
 
 const SEEN_KEY = "sonaria-admin-record-seen";
 
@@ -92,7 +92,6 @@ function Dynamics({ days }: { days: DailyTraffic[] }) {
       </ol>
       <p className="mt-4 text-[15px] font-bold">{next ? c.next(next.mark, people(next.at), people(next.gap)) : c.allDone}</p>
       {latest?.reachedOn && <p className="mt-1 text-[12px] text-white/75">{c.latest(latest.mark, date(latest.reachedOn))}</p>}
-      <span className="sr-only">{n(Math.round(fill * 100))}%</span>
     </div>
   );
 }
@@ -119,6 +118,7 @@ function SubRecord({ label, record, when, pace }: { label: string; record: Recor
 /** 「アクセス」のいちばん上に置く記録の板 */
 export function RecordBoard({ days }: { days: DailyTraffic[] }) {
   const { c, n, people, date, dateLong } = useRecordFormat();
+  const today = days[days.length - 1].date;
   const visitors = dayRecord(days, "visitors");
   const pv = dayRecord(days, "pageviews");
   const week = weekRecord(days);
@@ -128,6 +128,9 @@ export function RecordBoard({ days }: { days: DailyTraffic[] }) {
   useEffect(() => {
     if (newDate && firstSight(newDate)) setRun((r) => r + 1);
   }, [newDate]);
+  // 最高の日の国の内訳（上位3つ）。機械による自動のアクセスで増えた日かどうかを見分けるため。読めなければ出さない
+  const bestDate = visitors?.best.date;
+  const countries = useAdminData(async (r) => (bestDate ? (await r.trafficBreakdown("country", bestDate, bestDate).catch(() => [])).slice(0, 3) : []), [bestDate]);
   if (!visitors || !pv || !week) return null;
   const short = MIN_DAYS_FOR_NEW + 1 - days.length;
 
@@ -158,7 +161,9 @@ export function RecordBoard({ days }: { days: DailyTraffic[] }) {
           {visitors.isNew && visitors.before && (
             <p className="mt-1 text-[13px] text-white/80">{c.beat(people(visitors.before.value), date(visitors.before.date), people(visitors.best.value - visitors.before.value))}</p>
           )}
-          <p className="mt-1 text-[13px] text-white/80">{visitors.gap > 0 ? c.todayGap(people(visitors.now), people(visitors.gap)) : `${c.todayBest}${c.people ? "。" : ". "}${c.settling}`}</p>
+          <p className="mt-1 text-[13px] text-white/80">{visitors.gap > 0 ? c.todayGap(people(visitors.now), people(visitors.gap)) : visitors.best.date === today ? `${c.todayBest}${c.people ? "。" : ". "}${c.settling}` : c.todayTie}</p>
+          {/* 読み込み中は同じ高さを空けておく */}
+          {countries.data === undefined ? <p aria-hidden="true" className="mt-1 text-[13px]">&nbsp;</p> : countries.data.length > 0 && <p className="mt-1 text-[13px] text-white/80">{c.byCountry(countries.data.map((x) => c.countryItem(c.countries[x.label] ?? x.label, n(x.value))).join(c.people ? "・" : ", "))}</p>}
           {short > 0 && <p className="mt-1 text-[13px] text-white/80">{c.young(short)}</p>}
           {newDate && (
             <button type="button" onClick={() => setRun((r) => r + 1)} className="mt-2 min-h-[44px] text-[13px] font-semibold text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden">
@@ -170,8 +175,8 @@ export function RecordBoard({ days }: { days: DailyTraffic[] }) {
       </div>
 
       <dl className="mt-7 grid gap-5 border-t border-white/20 pt-5 sm:grid-cols-2">
-        <SubRecord label={c.dayPv} record={pv} when={dateLong(pv.best.date)} pace={pv.gap > 0 ? c.todayGap(n(pv.now), n(pv.gap)) : c.todayBest} />
-        <SubRecord label={c.weekPv} record={week} when={c.weekRange(date(week.best.date), date(shiftDay(week.best.date, 6)))} pace={week.gap > 0 ? c.weekGap(n(week.now), n(week.gap)) : c.weekBest} />
+        <SubRecord label={c.dayPv} record={pv} when={dateLong(pv.best.date)} pace={pv.gap > 0 ? c.todayGap(n(pv.now), n(pv.gap)) : pv.best.date === today ? c.todayBest : c.todayTie} />
+        <SubRecord label={c.weekPv} record={week} when={c.weekRange(date(week.best.date), date(shiftDay(week.best.date, 6)))} pace={week.gap > 0 ? c.weekGap(n(week.now), n(week.gap)) : week.best.date === mondayOf(today) ? c.weekBest : c.weekTie} />
       </dl>
       <p className="mt-5 text-[12px] leading-relaxed text-white/75">{c.note}</p>
       <NoteConfetti run={run} />
@@ -183,7 +188,7 @@ export function RecordBoard({ days }: { days: DailyTraffic[] }) {
 export function RecordBoardLoading() {
   const { c } = useRecordFormat();
   return (
-    <div role="status" className="mt-4 h-[640px] rounded-card bg-navy p-5 text-[13px] text-white/75 sm:p-7 lg:h-[440px]">
+    <div role="status" className="mt-4 h-[860px] rounded-card bg-navy p-5 text-[13px] text-white/75 sm:h-[760px] sm:p-7 lg:h-[540px]">
       {c.loading}
     </div>
   );
@@ -205,7 +210,7 @@ export function RecordStrip({ days }: { days: DailyTraffic[] }) {
             {r.isNew && <NewMark />}
           </span>
         </span>
-        <span className="text-[13px] text-white/80">{r.gap > 0 ? c.todayGap(people(r.now), people(r.gap)) : c.todayBest}</span>
+        <span className="text-[13px] text-white/80">{r.gap > 0 ? c.todayGap(people(r.now), people(r.gap)) : r.best.date === days[days.length - 1].date ? c.todayBest : c.todayTie}</span>
       </span>
       <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-full bg-white/15">
         <span className="block h-full rounded-full bg-gold" style={{ width: `${(r.now / r.best.value) * 100}%` }} />
