@@ -94,8 +94,14 @@ export default async function Page({ params }: Props) {
                 ),
               )}
             </h1>
-            {/* 行末に1〜2字だけ残らないよう text-wrap: pretty（効かないブラウザでは普通の改行） */}
-            <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-[1.8] text-white/90 sm:text-[17px]">{t.hero.lead}</p>
+            {/* 行末に1〜2字だけ残らないよう、幅 640 以上では「。」の切れ目でだけ改行する（スマホは幅が狭いので普通の改行） */}
+            <p className="mt-5 max-w-2xl text-pretty text-[16px] leading-[1.8] text-white/90 sm:text-[17px]">
+              {t.hero.lead.split(/(?<=。)/).map((sentence) => (
+                <span key={sentence} className="sm:inline-block">
+                  {sentence}
+                </span>
+              ))}
+            </p>
             <h2 className="sr-only">{t.promise.heading}</h2>
             <ul className="mt-6 grid gap-3">
               {t.promise.items.map((p) => (
