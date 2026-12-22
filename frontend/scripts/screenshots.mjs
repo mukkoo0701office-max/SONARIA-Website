@@ -1409,8 +1409,13 @@ async function heroThumbRow(page) {
         const key = row === "main" ? "slide" : "thumb";
         const moved = Math.round(during[key] - before[key]);
         check(`${width}: an interrupted swipe on the ${row} row comes back to the center`, moved < -100 && cut.now === from && Math.abs(cut.centerOff) <= 2 && Math.abs(centered) <= 2, JSON.stringify({ from, now: cut.now, moved, thumb: cut.centerOff, slide: centered }));
-        if (!touch) await page.mouse.up();
+        if (!touch) {
+          // スライドの外で離す（同じスライドの上で離すと、点検の都合だけでクリックになり、リンクが開く）
+          await page.mouse.move(2, 2);
+          await page.mouse.up();
+        }
       }
+      check(`${width}: interrupted swipes never leave the page`, page.url().endsWith("/ja/"), page.url());
       // 端に近い小窓（複製も含む）を押すと、それが真ん中に来る
       const step = width < 768 ? 85 : 196;
       const thumbBox = await carousel.locator("ul").boundingBox();

@@ -129,6 +129,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   function handlePointerDown(event: React.PointerEvent, row: Row) {
     // 2 本目の指は無視する（流している途中で触れても、1 本目の動きを最後まで続ける）
     if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // 前の「離した」が届いていなければ、先に元の 1 枚へ戻す
+    cancelDrag();
     drag.current = { row, id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), axis: null };
     suppressClick.current = false;
   }
