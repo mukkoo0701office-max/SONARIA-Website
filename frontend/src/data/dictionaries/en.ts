@@ -94,7 +94,7 @@ export const en: Dictionary = {
     copyright: "© STRAURA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "", webAi: "" },
     curatorPortrait: "Photo of Yuki Mukoyama, the site curator",
     communityHeader: "Mukouyama String Ensemble logo with string instrument scrolls and waves",
     homeCardScores: "A violin bow resting on sheet music over blue velvet",
@@ -117,6 +117,7 @@ export const en: Dictionary = {
       performance: { title: "Performance", catchCopy: "Live music for concerts, events and ceremonies.", cta: "Learn more" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Play in an ensemble with fellow string players.", cta: "Learn more" },
       profile: { title: "About the curator", catchCopy: "Meet the curator who oversees STRAURA.", cta: "Learn more" },
+      web: { title: "Websites & AI setup", catchCopy: "We build your site. You keep it updated with your own AI.", cta: "Learn more" },
       teachers: { title: "Find teachers", catchCopy: "", cta: "Find teachers" },
       teacherRegister: { title: "Teacher registration", catchCopy: "", cta: "Apply" },
       about: { title: "About STRAURA", catchCopy: "", cta: "Learn more" },
@@ -127,6 +128,7 @@ export const en: Dictionary = {
       scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
       webTerms: { title: "Website production terms", catchCopy: "", cta: "Learn more" },
     },
+    thumbs: { home: "STRAURA", scores: "Scores", lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Web & AI" },
   },
   homeScoreSearch: {
     heading: "Find Scores",

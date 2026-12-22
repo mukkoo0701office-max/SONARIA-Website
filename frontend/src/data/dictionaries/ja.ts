@@ -95,7 +95,7 @@ export const ja: Dictionary = {
   },
   images: {
     // 仮画像は装飾なので alt は空。本番画像に替えたら内容を説明する文を入れる
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "", webAi: "" },
     curatorPortrait: "管理人 向山有輝の写真",
     communityHeader: "向山弦楽合奏団（MUKOUYAMA STRING ENSEMBLE）のロゴ。弦楽器の渦巻きと波の線",
     homeCardScores: "青いベルベットの上に置かれたヴァイオリンの弓と楽譜",
@@ -118,6 +118,7 @@ export const ja: Dictionary = {
       performance: { title: "演奏依頼", catchCopy: "演奏会・イベント・式典での演奏を承ります。", cta: "詳しく見る" },
       community: { title: "向山弦楽コミュニティ", catchCopy: "弦楽器を楽しむ仲間と、アンサンブルを。", cta: "詳しく見る" },
       profile: { title: "管理人について", catchCopy: "STRAURAを監修する管理人のご紹介。", cta: "詳しく見る" },
+      web: { title: "ホームページ制作・\u200bAI導入", catchCopy: "作ったあとも、ご自身の AI で直せます。個人向けは一律料金。", cta: "詳しく見る" },
       teachers: { title: "講師を探す", catchCopy: "", cta: "講師を探す" },
       teacherRegister: { title: "講師登録", catchCopy: "", cta: "申請する" },
       about: { title: "STRAURAについて", catchCopy: "", cta: "詳しく見る" },
@@ -128,6 +129,7 @@ export const ja: Dictionary = {
       scoreTerms: { title: "楽譜の利用条件", catchCopy: "", cta: "詳しく見る" },
       webTerms: { title: "ホームページ制作の利用規約", catchCopy: "", cta: "詳しく見る" },
     },
+    thumbs: { home: "STRAURA", scores: "楽譜", lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "HP・AI導入" },
   },
   homeScoreSearch: {
     heading: "楽譜を探す",

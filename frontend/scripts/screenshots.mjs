@@ -89,8 +89,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   // 透明になってはいけない部分（色の透明度指定が効いているか）
   const transparent = "rgba(0, 0, 0, 0)";
-  const dotBg = await page.locator('[aria-roledescription="carousel"] ul button span').nth(1).evaluate((el) => getComputedStyle(el).backgroundColor);
-  check(`${vpName}: inactive indicator dot visible`, dotBg !== transparent, dotBg);
   const headerBg = await page.locator("header").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   check(`${vpName}: sticky header has background`, headerBg !== transparent, headerBg);
   if (vpName === "desktop") {
@@ -102,18 +100,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scrolled`, false);
   await page.mouse.wheel(0, -2000);
 
-  // スライダー: 次へ・インジケーター
+  // スライダー: 下の小窓（2026-12-22 から 8 つを固定で並べる。押すとその画像へ移り、ページは移らない）
   const indicator = page.locator('[aria-roledescription="carousel"] ul button').nth(2);
   await indicator.click();
   await page.waitForTimeout(700);
-  check(`${vpName}: indicator moves to slide 3`, (await indicator.getAttribute("aria-current")) === "true");
-  const activeSlides = await page.locator('[aria-roledescription="slide"]:not([inert])').count();
+  check(`${vpName}: hero thumb moves to slide 3`, (await indicator.getAttribute("aria-current")) === "true");
+  const activeSlides = await page.locator('[aria-roledescription="slide"]:not([aria-hidden])').count();
   check(`${vpName}: exactly one active slide`, activeSlides === 1, `active=${activeSlides}`);
   await shot(page, `${vpName}-ja-hero-slide3`, false);
-
-  // 一時停止ボタン
-  const pause = page.locator('[aria-roledescription="carousel"] button[aria-label="自動再生を停止"]');
-  check(`${vpName}: pause button present`, (await pause.count()) === 1);
 
   // スマホ: ハンバーガー
   if (vpName === "mobile") {
@@ -124,19 +118,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await shot(page, "mobile-ja-menu-open", false);
     await page.keyboard.press("Escape");
     check("mobile: Esc closes menu", (await menuBtn.getAttribute("aria-expanded")) === "false");
-
-    // スワイプ
-    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-    const track = page.locator('[aria-roledescription="carousel"] .touch-pan-y');
-    const box = await track.boundingBox();
-    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 8 });
-    await page.mouse.up();
-    await page.waitForTimeout(700);
-    const second = page.locator('[aria-roledescription="carousel"] ul button').nth(1);
-    check("mobile: swipe left goes to slide 2", (await second.getAttribute("aria-current")) === "true");
-    check("mobile: swipe does not navigate", page.url().endsWith("/ja/"), page.url());
   }
 
   // 言語の切り替え: 6 言語なのでヘッダー・フッターともドロップダウン。今の言語を強調し、同じページの英語版へ移動する
@@ -1224,6 +1205,84 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       await page.screenshot({ path: `${outDir}/w${width}-hero-business-web-personal.png` });
       await context.close();
     }
+  });
+}
+
+// トップのスライド「ホームページ制作・AI導入」（docs/decisions/0023）：真ん中に出したとき、説明文が 2 行に収まるか・行き先が合っているか
+{
+  await section("hero-web-ai", async () => {
+    for (const [width, height] of [[360, 740], [375, 812], [768, 1024], [820, 1180], [1024, 768], [1280, 800]]) {
+      // 撮影は、上に貼り付くヘッダーがスライドに重ならないよう縦に長い画面で行う。height は端末の高さ（1 画面に収まるかの判定に使う）
+      const context = await browser.newContext({ viewport: { width, height: 1600 }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+        await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+        const carousel = page.locator('[aria-roledescription="carousel"]');
+        // 大きな画像と 8 つの小窓が 1 画面にまとまって見え（端末の高さから、上に貼り付くヘッダーを引いた分）、短い名前が、選んだときの太字でも 1 行に収まる
+        const thumbs = await carousel.locator("ul button").evaluateAll((els) =>
+          els.map((el) => {
+            const span = el.querySelector("span");
+            span.style.fontWeight = "700";
+            const cut = span.scrollWidth - span.clientWidth;
+            span.style.fontWeight = "";
+            const img = el.querySelector("img");
+            return { cut, name: span.textContent, loaded: img.naturalWidth > 0 };
+          }),
+        );
+        const heroHeight = (await carousel.boundingBox())?.height ?? 9999;
+        const headerHeight = (await page.locator("header").first().boundingBox())?.height ?? 0;
+        check(`${width}: ${lang} hero image and 8 thumbs fit one screen`, thumbs.length === 8 && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
+        check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
+        check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
+        await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
+        // いちばん後ろのスライドなので、「前へ」1 回で真ん中に来る
+        await carousel.locator('ul button[aria-current="true"]').focus();
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForTimeout(400);
+        const link = carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a');
+        const href = (await link.getAttribute("href")) ?? "";
+        check(`${width}: ${lang} hero web slide goes to business/web`, href.endsWith(`/${lang === "ja" ? "ja" : "en"}/business/web/`), href);
+        const cut = await link.locator("p").nth(1).evaluate((el) => el.scrollHeight - el.clientHeight);
+        check(`${width}: ${lang} hero web slide text is not cut`, cut <= 1, String(cut));
+        // 見出しが、画像の中のパソコン・スマホの絵に重ならない（絵の下端は、正方形で上から 34%、横長ではパソコンの台が 55%・右のスマホが 59%。文字の行間の余白ぶんだけ手前まで許す。横長の見出しを右のスマホの下まで伸ばすときは、右端も確かめる）
+        const titleTop = await link.evaluate((a) => (a.querySelector("p").getBoundingClientRect().top - a.getBoundingClientRect().top) / a.getBoundingClientRect().height);
+        check(`${width}: ${lang} hero web title is below the devices`, titleTop >= (width < 1024 ? 0.33 : 0.52), titleTop.toFixed(3));
+        await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
+        // 小窓を押すと、その画像が真ん中に来る（ページは移らない）
+        await carousel.locator("ul button").nth(4).click();
+        await page.waitForTimeout(200);
+        const slideHref = (await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a').getAttribute("href")) ?? "";
+        check(`${width}: ${lang} hero thumb 5 brings recording slide`, slideHref.endsWith("/recording/") && page.url().endsWith(`/${lang}/`), slideHref);
+      }
+      await context.close();
+    }
+  });
+}
+
+// トップのスライドのスワイプ（スマホ）。ほかの確認が途中で止まっても必ず動くよう、別のまとまりにする
+{
+  await section("hero-swipe", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 1200 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+    // 列そのものは動くので、動かない外側の枠の高さで指の位置を決める
+    const box = await page.locator('[aria-roledescription="carousel"]').boundingBox();
+    const y = box.y + 150;
+    const thumb = (n) => page.locator('[aria-roledescription="carousel"] ul button').nth(n);
+    const swipe = async (from, to) => {
+      await page.mouse.move(from, y);
+      await page.mouse.down();
+      await page.mouse.move(to, y, { steps: 8 });
+      await page.mouse.up();
+      await page.waitForTimeout(700);
+    };
+    await swipe(280, 110);
+    check("mobile: swipe left goes to slide 2", (await thumb(1).getAttribute("aria-current")) === "true");
+    await swipe(110, 280);
+    await swipe(110, 280);
+    check("mobile: swipe right twice wraps to the last slide", (await thumb(7).getAttribute("aria-current")) === "true");
+    check("mobile: swipe does not navigate", page.url().endsWith("/ja/"), page.url());
+    await context.close();
   });
 }
 

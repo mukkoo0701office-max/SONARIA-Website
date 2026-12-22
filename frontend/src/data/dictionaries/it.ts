@@ -94,7 +94,7 @@ export const it: Dictionary = {
     copyright: "© STRAURA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "", webAi: "" },
     curatorPortrait: "Foto di Yuki Mukoyama, curatore del sito",
     communityHeader: "Logo del Mukouyama String Ensemble con riccioli di strumenti ad arco e onde",
     homeCardScores: "Un archetto di violino appoggiato su uno spartito e velluto blu",
@@ -117,6 +117,7 @@ export const it: Dictionary = {
       performance: { title: "Esibizioni", catchCopy: "Musica dal vivo per concerti, eventi e cerimonie.", cta: "Scopri di più" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Suona in gruppo con altri strumentisti ad arco.", cta: "Scopri di più" },
       profile: { title: "Il curatore", catchCopy: "Conosci il curatore che segue STRAURA.", cta: "Scopri di più" },
+      web: { title: "Siti web e IA", catchCopy: "Un sito che aggiorni con la tua IA (pagina in inglese).", cta: "Scopri di più" },
       teachers: { title: "Trova insegnanti", catchCopy: "", cta: "Trova insegnanti" },
       teacherRegister: { title: "Iscrizione insegnanti", catchCopy: "", cta: "Candidati" },
       about: { title: "Chi è STRAURA", catchCopy: "", cta: "Scopri di più" },
@@ -127,6 +128,7 @@ export const it: Dictionary = {
       scoreTerms: { title: "Condizioni d'uso degli spartiti", catchCopy: "", cta: "Scopri di più" },
       webTerms: { title: "Condizioni per la creazione di siti web", catchCopy: "", cta: "Scopri di più" },
     },
+    thumbs: { home: "STRAURA", scores: "Spartiti", lessons: "Lezioni", bowing: "Diteggiature", recording: "In studio", performance: "Esibizioni", profile: "Curatore", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Trova spartiti",

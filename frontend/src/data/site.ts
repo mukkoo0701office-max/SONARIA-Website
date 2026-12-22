@@ -61,7 +61,9 @@ export const headerNav: readonly PageKey[] = [
 ];
 
 // トップページのメインビジュアル（指示書 §3 の順序）。文言は dictionaries の hero.slides
-export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
+// "web" はホームページ制作・AI導入（Web 事業）。日本語・英語のページしかないため、ほかの言語では英語のページへ（ピックアップと同じ）
+export type HeroSlideKey = PageKey | "web";
+export const heroSlides: readonly { key: HeroSlideKey; image: ImageKey }[] = [
   { key: "home", image: "home" },
   { key: "scores", image: "scores" },
   // 2026-12-03: 管理人のレッスンを有料サービスの先頭にする（運営者の決定）
@@ -71,7 +73,16 @@ export const heroSlides: readonly { key: PageKey; image: ImageKey }[] = [
   { key: "performance", image: "performance" },
   // 「向山弦楽コミュニティ」は 2026-12-03 運営者の指示でメインビジュアルから外した（レッスン・管理人のページから案内）
   { key: "profile", image: "profile" },
+  // 2026-12-22 運営者の指示（docs/decisions/0023）: ホームページ制作・AI導入を載せる。
+  // 終わりなく回る並びなので、いちばん後ろに置くと、開いた画面で最初の画像のすぐ左に見える（音楽のサービスより前には出さない）
+  { key: "web", image: "webAi" },
 ];
+
+// メインビジュアルの下に並ぶ小窓の画像（2026-12-22 運営者の指示「小窓を見れば、どんなサービスがあるか分かるように」）。
+// 大きな画像の縮小ではなく、サービスの目印になる物だけに寄った専用の切り抜き（assets/photos/build_hero_thumbs.py）。
+// 小窓の短い名前は dictionaries の hero.thumbs
+export const heroThumbSize = { width: 360, height: 270 };
+export const heroThumbSrc = (key: HeroSlideKey) => `/images/site/hero-thumbs/${key}.jpg`;
 
 // 「管理人について」への導線は、統合先（STRAURAについて）の管理人のセクションへ
 export const curatorPath = `${pagePaths.about}#curator`;

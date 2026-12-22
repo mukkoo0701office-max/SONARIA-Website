@@ -94,7 +94,7 @@ export const de: Dictionary = {
     copyright: "© STRAURA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "", webAi: "" },
     curatorPortrait: "Foto von Yuki Mukoyama, dem Kurator der Website",
     communityHeader: "Logo des Mukouyama String Ensemble mit Schnecken von Streichinstrumenten und Wellen",
     homeCardScores: "Ein Geigenbogen auf Noten über blauem Samt",
@@ -117,6 +117,7 @@ export const de: Dictionary = {
       performance: { title: "Auftritte", catchCopy: "Live-Musik für Konzerte, Veranstaltungen und Feiern.", cta: "Mehr erfahren" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Im Ensemble mit anderen Streicherinnen und Streichern spielen.", cta: "Mehr erfahren" },
       profile: { title: "Über den Kurator", catchCopy: "Lernen Sie den Kurator kennen, der STRAURA betreut.", cta: "Mehr erfahren" },
+      web: { title: "Websites & KI-Einrichtung", catchCopy: "Ihre Website, mit eigener KI gepflegt (Seite auf Englisch).", cta: "Mehr erfahren" },
       teachers: { title: "Lehrkräfte finden", catchCopy: "", cta: "Lehrkräfte finden" },
       teacherRegister: { title: "Registrierung für Lehrkräfte", catchCopy: "", cta: "Bewerben" },
       about: { title: "Über STRAURA", catchCopy: "", cta: "Mehr erfahren" },
@@ -127,6 +128,7 @@ export const de: Dictionary = {
       scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
       webTerms: { title: "Bedingungen für Website-Erstellung", catchCopy: "", cta: "Mehr erfahren" },
     },
+    thumbs: { home: "STRAURA", scores: "Noten", lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Web & KI" },
   },
   homeScoreSearch: {
     heading: "Noten finden",

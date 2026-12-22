@@ -3,7 +3,7 @@ import type { ContactTopic } from "@/data/contact";
 import type { BudgetRange, PerformanceEnsemble, ScheduleMode, TimeSlot } from "@/data/orders/performance";
 import type { ImageKey } from "@/data/images";
 import type { ServiceKey } from "@/data/services";
-import type { PageKey } from "@/data/site";
+import type { HeroSlideKey, PageKey } from "@/data/site";
 import type { Audience, Instrument, InstrumentCategory, LessonFormat } from "@/data/teachers";
 import type { PhotoError } from "@/lib/teachers/photo";
 import type { Genre, Part, Scoring } from "@/data/scores/types";
@@ -110,7 +110,9 @@ export type Dictionary = {
     play: string;
     goTo: (index: number, title: string) => string;
     slideOf: (index: number, total: number) => string;
-    slides: Record<PageKey, { title: string; catchCopy: string; cta: string }>;
+    slides: Record<HeroSlideKey, { title: string; catchCopy: string; cta: string }>;
+    // 下の小窓に付ける短い名前（スマホで 1 行・幅 75px ほどに収まる長さ）。heroSlides に載せるものだけ
+    thumbs: Partial<Record<HeroSlideKey, string>>;
   };
   homeScoreSearch: {
     heading: string;

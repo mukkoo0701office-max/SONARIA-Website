@@ -94,7 +94,7 @@ export const es: Dictionary = {
     copyright: "© STRAURA",
   },
   images: {
-    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "" },
+    alt: { home: "", scores: "", bowing: "", lessons: "", recording: "", performance: "", community: "", profile: "", web: "", webAi: "" },
     curatorPortrait: "Foto de Yuki Mukoyama, curador del sitio",
     communityHeader: "Logotipo del Mukouyama String Ensemble con volutas de instrumentos de cuerda y ondas",
     homeCardScores: "Un arco de violín sobre una partitura y terciopelo azul",
@@ -117,6 +117,7 @@ export const es: Dictionary = {
       performance: { title: "Actuaciones", catchCopy: "Música en directo para conciertos, eventos y ceremonias.", cta: "Más información" },
       community: { title: "Mukoyama Strings Community", catchCopy: "Toca en grupo con otros intérpretes de cuerda.", cta: "Más información" },
       profile: { title: "Sobre el curador", catchCopy: "Conoce al curador que supervisa STRAURA.", cta: "Más información" },
+      web: { title: "Sitios web e IA", catchCopy: "Un sitio que actualizas con tu propia IA (página en inglés).", cta: "Más información" },
       teachers: { title: "Buscar profesores", catchCopy: "", cta: "Buscar profesores" },
       teacherRegister: { title: "Registro de profesores", catchCopy: "", cta: "Solicitar" },
       about: { title: "Sobre STRAURA", catchCopy: "", cta: "Más información" },
@@ -127,6 +128,7 @@ export const es: Dictionary = {
       scoreTerms: { title: "Condiciones de uso de las partituras", catchCopy: "", cta: "Más información" },
       webTerms: { title: "Condiciones de creación de sitios web", catchCopy: "", cta: "Ver más" },
     },
+    thumbs: { home: "STRAURA", scores: "Partituras", lessons: "Clases", bowing: "Digitaciones", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Buscar partituras",
