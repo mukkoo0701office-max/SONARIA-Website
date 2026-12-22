@@ -100,8 +100,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scrolled`, false);
   await page.mouse.wheel(0, -2000);
 
-  // スライダー: 下の小窓（2026-12-22 から 8 つを固定で並べる。押すとその画像へ移り、ページは移らない）
-  const indicator = page.locator('[aria-roledescription="carousel"] ul button').nth(2);
+  // スライダー: 下の小窓（1 列で流れる。aria-hidden の付いた前後の複製を除いた 8 つが本物。押すとその画像へ移り、ページは移らない）
+  const indicator = page.locator('[aria-roledescription="carousel"] ul li:not([aria-hidden]) button').nth(2);
   await indicator.click();
   await page.waitForTimeout(700);
   check(`${vpName}: hero thumb moves to slide 3`, (await indicator.getAttribute("aria-current")) === "true");
@@ -1239,6 +1239,22 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// トップの小窓の列の形：何段か、画面の左右の端まで続いているか、今の 1 枚が画面の真ん中からどれだけずれているか
+async function heroThumbRow(page) {
+  return page.evaluate(() => {
+    const items = [...document.querySelectorAll('[aria-roledescription="carousel"] ul li')].map((li) => ({ box: li.getBoundingClientRect(), now: li.querySelector('button[aria-current="true"]') }));
+    const width = document.documentElement.clientWidth;
+    const now = items.find((x) => x.now)?.box;
+    return {
+      width,
+      rows: new Set(items.map((x) => Math.round(x.box.top))).size,
+      left: Math.round(Math.min(...items.map((x) => x.box.left))),
+      right: Math.round(Math.max(...items.map((x) => x.box.right))),
+      centerOff: now ? Math.round((now.left + now.right) / 2 - width / 2) : 9999,
+    };
+  });
+}
+
 // トップのスライド「ホームページ制作・AI導入」（docs/decisions/0023）：真ん中に出したとき、説明文が 2 行に収まるか・行き先が合っているか
 {
   await section("hero-web-ai", async () => {
@@ -1249,8 +1265,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
         await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
         const carousel = page.locator('[aria-roledescription="carousel"]');
-        // 大きな画像と 8 つの小窓が 1 画面にまとまって見え（端末の高さから、上に貼り付くヘッダーを引いた分）、短い名前が、選んだときの太字でも 1 行に収まる
-        const thumbs = await carousel.locator("ul button").evaluateAll((els) =>
+        // 大きな画像と小窓の列が 1 画面にまとまって見え（端末の高さから、上に貼り付くヘッダーを引いた分）、短い名前が、選んだときの太字でも 1 行に収まる
+        const thumbs = await carousel.locator("ul li:not([aria-hidden]) button").evaluateAll((els) =>
           els.map((el) => {
             const span = el.querySelector("span");
             span.style.fontWeight = "700";
@@ -1262,9 +1278,12 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         );
         const heroHeight = (await carousel.boundingBox())?.height ?? 9999;
         const headerHeight = (await page.locator("header").first().boundingBox())?.height ?? 0;
-        check(`${width}: ${lang} hero image and 8 thumbs fit one screen`, thumbs.length === 8 && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
+        check(`${width}: ${lang} hero image and thumb row fit one screen`, thumbs.length === 8 && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
         check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
         check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
+        // 小窓は 1 列で、画面の端から端まで続き、今の 1 枚が真ん中（運営者の指示。決定 0023。2 段や固定の並びに戻さない）
+        const row = await heroThumbRow(page);
+        check(`${width}: ${lang} hero thumbs are one row, edge to edge, current in the center`, row.rows === 1 && row.left <= 0 && row.right >= row.width && Math.abs(row.centerOff) <= 2, JSON.stringify(row));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-thumbs.png` });
         // いちばん後ろのスライドなので、「前へ」1 回で真ん中に来る
         await carousel.locator('ul button[aria-current="true"]').focus();
@@ -1277,43 +1296,94 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         check(`${width}: ${lang} hero web slide text is not cut`, cut <= 1, String(cut));
         // 見出しが、画像の中のパソコン・スマホの絵に重ならない（絵の下端は、正方形で上から 34%、横長ではパソコンの台が 55%・右のスマホが 59%。文字の行間の余白ぶんだけ手前まで許す。横長の見出しを右のスマホの下まで伸ばすときは、右端も確かめる）
         const titleTop = await link.evaluate((a) => (a.querySelector("p").getBoundingClientRect().top - a.getBoundingClientRect().top) / a.getBoundingClientRect().height);
-        check(`${width}: ${lang} hero web title is below the devices`, titleTop >= (width < 1024 ? 0.33 : 0.52), titleTop.toFixed(3));
+        check(`${width}: ${lang} hero web title is below the devices`, titleTop >= (width < 768 ? 0.33 : 0.52), titleTop.toFixed(3));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
-        // 小窓を押すと、その画像が真ん中に来る（ページは移らない）
-        await carousel.locator("ul button").nth(4).click();
+        // 今の小窓（web）の 2 つ左を押すと、その画像（演奏依頼）が真ん中に来る（ページは移らない）
+        await carousel.locator("ul li:not([aria-hidden]) button").nth(5).click();
         await page.waitForTimeout(200);
         const slideHref = (await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a').getAttribute("href")) ?? "";
-        check(`${width}: ${lang} hero thumb 5 brings recording slide`, slideHref.endsWith("/recording/") && page.url().endsWith(`/${lang}/`), slideHref);
+        check(`${width}: ${lang} hero thumb 6 brings performance slide`, slideHref.endsWith("/performance/") && page.url().endsWith(`/${lang}/`), slideHref);
       }
       await context.close();
     }
   });
 }
 
-// トップのスライドのスワイプ（スマホ）。ほかの確認が途中で止まっても必ず動くよう、別のまとまりにする
+// トップのスライドと小窓のスワイプ。ほかの確認が途中で止まっても必ず動くよう、別のまとまりにする。
+// スマホ幅は本物の指の操作（touch）、パソコン幅はマウスで、動かしている途中の位置まで確かめる
 {
   await section("hero-swipe", async () => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 1200 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
-    const page = await context.newPage();
-    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-    // 列そのものは動くので、動かない外側の枠の高さで指の位置を決める
-    const box = await page.locator('[aria-roledescription="carousel"]').boundingBox();
-    const y = box.y + 150;
-    const thumb = (n) => page.locator('[aria-roledescription="carousel"] ul button').nth(n);
-    const swipe = async (from, to) => {
-      await page.mouse.move(from, y);
-      await page.mouse.down();
-      await page.mouse.move(to, y, { steps: 8 });
-      await page.mouse.up();
-      await page.waitForTimeout(700);
-    };
-    await swipe(280, 110);
-    check("mobile: swipe left goes to slide 2", (await thumb(1).getAttribute("aria-current")) === "true");
-    await swipe(110, 280);
-    await swipe(110, 280);
-    check("mobile: swipe right twice wraps to the last slide", (await thumb(7).getAttribute("aria-current")) === "true");
-    check("mobile: swipe does not navigate", page.url().endsWith("/ja/"), page.url());
-    await context.close();
+    for (const [width, height, touch] of [[390, 1200, true], [820, 1180, true], [1280, 900, false], [1800, 900, false]]) {
+      const context = await browser.newContext({ viewport: { width, height }, locale: "ja-JP", timezoneId: "Asia/Tokyo", hasTouch: touch, isMobile: touch });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      const carousel = page.locator('[aria-roledescription="carousel"]');
+      await carousel.scrollIntoViewIfNeeded();
+      const cdp = await context.newCDPSession(page);
+      const down = (x, y) => (touch ? cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }) : page.mouse.move(x, y).then(() => page.mouse.down()));
+      const move = (x, y) => (touch ? cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] }) : page.mouse.move(x, y));
+      const up = () => (touch ? cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }) : page.mouse.up());
+      const state = async () => ({
+        now: await carousel.locator("ul li:not([aria-hidden]) button").evaluateAll((els) => els.findIndex((el) => el.getAttribute("aria-current") === "true") + 1),
+        slide: await carousel.locator('[aria-roledescription="slide"]').first().evaluate((el) => el.getBoundingClientRect().left),
+        thumb: await carousel.locator("ul li:not([aria-hidden])").first().evaluate((el) => el.getBoundingClientRect().left),
+      });
+      // row の高さで、画面の真ん中から dx だけ動かす。離す前の位置も返す
+      const swipe = async (row, dx, shotName) => {
+        const box = await (row === "main" ? carousel.locator('[aria-roledescription="slide"]').first() : carousel.locator("ul li:not([aria-hidden])").first()).boundingBox();
+        const x = width / 2 - dx / 2;
+        const y = box.y + (row === "main" ? 60 : box.height / 3);
+        const before = await state();
+        await down(x, y);
+        for (let i = 1; i <= 12; i++) {
+          await move(x + (dx * i) / 12, y);
+          await page.waitForTimeout(25);
+        }
+        const during = await state();
+        if (shotName) await carousel.screenshot({ path: `${outDir}/${shotName}.png` });
+        await up();
+        await page.waitForTimeout(800);
+        const after = await state();
+        const aligned = await heroThumbRow(page);
+        return { before, during, after, moved: { slide: Math.round(during.slide - before.slide), thumb: Math.round(during.thumb - before.thumb) }, centerOff: aligned.centerOff, edges: aligned.left <= 0 && aligned.right >= aligned.width };
+      };
+      const say = (r) => JSON.stringify({ from: r.before.now, to: r.after.now, moved: r.moved, centerOff: r.centerOff, edges: r.edges });
+      const ok = (r, to) => r.after.now === to && Math.abs(r.centerOff) <= 2 && r.edges;
+
+      const a = await swipe("thumbs", -120, `w${width}-hero-thumb-swipe`);
+      check(`${width}: swiping the thumb row moves it under the finger, then both go to slide 2`, ok(a, 2) && Math.abs(a.moved.thumb + 120) <= 3 && a.moved.slide === 0, say(a));
+      const b = await swipe("thumbs", -Math.min(300, width * 0.7));
+      check(`${width}: a long swipe on the thumb row still moves one`, ok(b, 3), say(b));
+      const c = await swipe("thumbs", -14);
+      check(`${width}: a tiny swipe on the thumb row comes back`, ok(c, 3), say(c));
+      const d = await swipe("main", 170);
+      check(`${width}: swiping the big image moves the thumb row too`, ok(d, 2) && Math.abs(d.moved.slide - 170) <= 3, say(d));
+      const e1 = await swipe("thumbs", 120);
+      const e2 = await swipe("thumbs", 120);
+      check(`${width}: thumb row wraps from the first to the last`, ok(e1, 1) && ok(e2, 8), `${say(e1)} ${say(e2)}`);
+      let last = e2;
+      for (let i = 0; i < 9; i++) last = await swipe("thumbs", -120);
+      check(`${width}: thumb row never ends (9 more swipes)`, ok(last, 1), say(last));
+      // 端に近い小窓（複製も含む）を押すと、それが真ん中に来る
+      const step = width < 768 ? 85 : 196;
+      const thumbBox = await carousel.locator("ul").boundingBox();
+      const count = Math.min(3, Math.floor((width / 2 - 20) / step));
+      const press = [width / 2 - step * count, thumbBox.y + thumbBox.height / 3];
+      await (touch ? page.touchscreen.tap(...press) : page.mouse.click(...press));
+      await page.waitForTimeout(800);
+      const f = { ...(await state()), ...(await heroThumbRow(page)) };
+      check(`${width}: pressing a thumb ${count} to the left centers it`, f.now === 9 - count && Math.abs(f.centerOff) <= 2, JSON.stringify(f));
+      check(`${width}: swipes and presses never leave the page`, page.url().endsWith("/ja/"), page.url());
+      if (touch) {
+        // 小窓の上で縦に指を動かしたら、ページがスクロールする
+        const y0 = await page.evaluate(() => window.scrollY);
+        await cdp.send("Input.synthesizeScrollGesture", { x: width / 2, y: press[1], yDistance: -200, gestureSourceType: "touch" });
+        await page.waitForTimeout(300);
+        const y1 = await page.evaluate(() => window.scrollY);
+        check(`${width}: vertical swipe on the thumb row scrolls the page`, y1 > y0 + 100, `${y0} -> ${y1}`);
+      }
+      await context.close();
+    }
   });
 }
 
