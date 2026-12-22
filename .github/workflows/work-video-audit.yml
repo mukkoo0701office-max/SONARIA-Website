@@ -2,11 +2,6 @@
 name: Work video audit
 
 on:
-  push:
-    branches: [claude/project-thread-5cxq2v]
-    paths:
-      - "tools/work-video-audit/**"
-      - ".github/workflows/work-video-audit.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,8 +19,9 @@ jobs:
       - name: Audit
         env:
           URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          LIST: "1"
           KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-        run: node tools/work-video-audit/audit.mjs audit.json
+        run: node --experimental-strip-types tools/work-video-audit/audit.mjs audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: work-video-audit

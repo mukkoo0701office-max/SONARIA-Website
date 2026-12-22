@@ -8,6 +8,10 @@ import {
   hasBadWord,
   hasTalkWord,
   isTalkVideo,
+  isTalkChannel,
+  isForeignInstrument,
+  fitsWork,
+  keysIn,
   hasCatalog,
   catalogStatus,
   compareWork,
@@ -375,4 +379,95 @@ test("保存済みの動画が話す動画なら、未確認より先に選び�
     { work_id: "b2", checked_at: now.toISOString(), admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "ベートーヴェン Op.18-1 解説" },
   ];
   assert.deepEqual(pickDue(works, rows, now, 10).search.map((x) => x.id), ["b2", "b3"]);
+});
+
+// ── 2026-12-22 の全作品の検査で見つかった取り違え ─────────────────────
+const work = (over) => ({ id: "x", composer: { en: "X" }, title: { en: "X" }, catalog: [], ...over });
+const COMPOSER = {
+  haydn: { en: "Joseph Haydn", short: "Haydn" },
+  kreisler: { en: "Fritz Kreisler", short: "Kreisler" },
+  mendelssohn: { en: "Felix Mendelssohn", short: "Mendelssohn" },
+  mozart: { en: "Wolfgang Amadeus Mozart", short: "Mozart" },
+  popper: { en: "David Popper", short: "Popper" },
+};
+
+test("調の読み取り（英語・ドイツ語・日本語。♭・♯ の記号も）", () => {
+  assert.deepEqual(keysIn("String Quartet No. 4 in E minor"), ["4m"]);
+  assert.deepEqual(keysIn("Streichquartett Es-Dur"), ["3M"]);
+  assert.deepEqual(keysIn("Klavierkonzert h-Moll"), ["11m"]);
+  assert.deepEqual(keysIn("Sonata in B♭ major"), ["10M"]);
+  assert.deepEqual(keysIn("Sonate in B-Dur"), ["10M"]);
+  assert.deepEqual(keysIn("弦楽四重奏曲第1番 変ロ長調"), ["10M"]);
+  assert.deepEqual(keysIn("協奏曲 嬰ヘ短調"), ["6m"]);
+  assert.deepEqual(keysIn("Suite for cello"), []);
+});
+
+test("同じ作曲家の別の曲は、題名に作曲家がいても選ばない", () => {
+  const cases = [
+    [work({ composer: COMPOSER.haydn, title: { en: "8 Sonatas for Cello and Piano (arr. Grützmacher)" } }), "Haydn: 2. Cellokonzert D-Dur ∙ hr-Sinfonieorchester ∙ Steven Isserlis"],
+    [work({ composer: COMPOSER.kreisler, title: { en: "Pulcinella" } }), "Kohán plays - Kreisler - Liebesleid (Love's Sorrow) / Shota Kaya - piano"],
+    [work({ composer: COMPOSER.kreisler, title: { en: "Romance" } }), "Liebesleid (Love's Sorrow) - Kreisler (arr. Rachmaninoff)"],
+    [work({ composer: COMPOSER.mendelssohn, title: { en: "String Symphony No. 3 in E minor, MWV N 3" }, catalog: [{ type: "other", value: "MWV N 3" }] }), "Mendelssohn: 3. Sinfonie (»Schottische«) ∙ hr-Sinfonieorchester"],
+    [work({ composer: COMPOSER.popper, title: { en: "Cello Concertos Nos. 1, 2, 3 and 5" } }), "Popper: Hungarian Rhapsody - Kian Soltani & Zagreb Soloists"],
+    // 番号も調も無い「ヴァイオリン・ソナタ」は、どのソナタか分からない
+    [work({ composer: COMPOSER.mozart, title: { en: "Violin Sonata in D major, K. 7" }, catalog: [{ type: "k", value: "7" }] }), "David Garrett Sonata for Violin and Piano by W.A.Mozart"],
+    // 楽器の組が違う二重奏
+    [work({ composer: beethoven.composer, title: { en: "Duo for Violin and Cello" } }), "Beethoven - Eyeglasses Duo for Viola and Cello"],
+    // 番号は同じでも調が違う
+    [work({ composer: COMPOSER.mendelssohn, title: { en: "String Quartet No. 4 in E minor" }, catalog: [{ type: "op", value: "44-2" }] }), "Felix Mendelssohn: String Quartet No. 4 in A minor / Schumann Quartett"],
+  ];
+  for (const [w, title] of cases) {
+    assert.ok(!fitsWork(title, "", w), title);
+    assert.deepEqual(rankCandidates(w, [cand({ title })]), [], title);
+  }
+});
+
+test("正しい曲は、書き方が違っても外さない", () => {
+  const cases = [
+    [work({ composer: { en: "Max Bruch" }, title: { en: "Violin Concerto No. 1 in G minor" }, catalog: [{ type: "op", value: "26" }] }), "Bruch: 1. Violinkonzert ∙ hr-Sinfonieorchester ∙ Hilary Hahn"],
+    [work({ composer: { en: "Charles de Bériot" }, title: { en: "Violin Concerto No. 9 in A minor" }, catalog: [{ type: "op", value: "104" }] }), "Ria Kang (8) - de Bériot Concerto No. 9 in A minor, 1st Movement"],
+    [work({ composer: { en: "Georg Goltermann" }, title: { en: "Cello Concertos Nos. 1–6" } }), "G.Goltermann Cello Concerto No.1 in A minor, op.14 1st mov"],
+    [work({ composer: COMPOSER.popper, title: { en: "Cello Concertos Nos. 1, 2, 3 and 5" } }), "Popper: Cello Concerto No. 2 in E minor, Op. 24"],
+    [work({ composer: { en: "César Franck" }, title: { en: "Violin Sonata in A major" } }), "César Franck - Janine Jansen, Kathryn Stott - Sonata for Violin and Piano in A major"],
+    [work({ composer: beethoven.composer, title: { en: "Duo for Violin and Cello" } }), "Beethoven: Duo No. 1 for Violin and Cello, WoO 27"],
+    [work({ composer: COMPOSER.mozart, title: { en: "String Quartet No. 14 in G major \"Spring\"" }, catalog: [{ type: "k", value: "387" }] }), "Mozart: String Quartet No. 14, Spring | Gewandhaus Quartet"],
+    [work({ composer: COMPOSER.kreisler, title: { en: "Romance" } }), "Kreisler: Romance, Op. 4"],
+  ];
+  for (const [w, title] of cases) assert.ok(fitsWork(title, "", w), title);
+  // 曲集に無い番号は別の曲
+  assert.ok(!fitsWork("Popper: Cello Concerto No. 4 in B minor", "", cases[3][0]));
+});
+
+test("話す動画: 講座・聴き比べの話・話の入った演奏と、話すだけのチャンネル", () => {
+  for (const t of [
+    "Elgar: Cello Concerto - 1st movement (Benjamin Zander - Interpretation Class)",
+    "The Greatest Recordings EVER! Handel: Concerti grossi, Op. 6",
+    "Lindsay Quartet: Haydn - String Quartet in C major, Op 54 No 2 (with Performer Comments)",
+    "Perfect Bow Technique: Sevcik’s Formula for violin, viola, cello",
+  ]) assert.ok(hasTalkWord(t), t);
+  assert.ok(isTalkChannel("The Ultimate Classical Music Guide by Dave Hurwitz"));
+  assert.ok(!isTalkChannel("Emerson String Quartet - Topic"));
+  assert.ok(isTalkVideo({ title: "Handel Op. 6", channelTitle: "The Ultimate Classical Music Guide by Dave Hurwitz", categoryId: "10" }));
+});
+
+test("別の楽器だけの編曲は外す。伴奏の編成の違い・ピアノの曲は外さない", () => {
+  const vn = { ...work({ composer: COMPOSER.kreisler, title: { en: "Liebesleid" } }), scoring: "violin-piano" };
+  assert.ok(isForeignInstrument("Liebesleid (Love's Sorrow) - Kreisler (arr. Rachmaninoff)", "Rousseau", vn));
+  assert.ok(isForeignInstrument("Passacaglia – Handel/Halvorsen (Piano Solo)", "Someone", vn));
+  assert.ok(isForeignInstrument("Fauré - Sicilienne op.78 arr. for Electric guitar and Soprano Sax", "Someone", vn));
+  assert.ok(!isForeignInstrument("Kreisler: Liebesleid for violin and orchestra", "Berliner Philharmoniker - Topic", vn));
+  assert.ok(!isForeignInstrument("Kreisler - Liebesleid (violin & piano)", "Itzhak Perlman - Topic", vn));
+  assert.ok(!isForeignInstrument("Chopin - Ballade No. 1 in G Minor", "Rousseau", { ...vn, scoring: "piano" }));
+  // 編成の無い古い一覧では判定しない
+  assert.ok(!isForeignInstrument("Liebesleid", "Rousseau", { ...vn, scoring: undefined }));
+});
+
+test("保存済みの動画が今の基準に合わなければ選び直し、合っていれば選び直さない", () => {
+  const w = { ...work({ composer: COMPOSER.kreisler, title: { en: "Romance" } }), id: "k1", scoring: "violin-piano" };
+  const now = new Date("2026-12-22T00:00:00Z");
+  const row = (title, channel_title) => [{ work_id: "k1", checked_at: now.toISOString(), admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title, channel_title }];
+  assert.deepEqual(pickDue([w], row("Liebesleid - Kreisler", "Topic"), now, 10).search.map((x) => x.id), ["k1"]);
+  assert.deepEqual(pickDue([w], row("Kreisler: Romance, Op. 4", "Topic"), now, 10).search, []);
+  // 見つからなかった（題名なし）作品も、毎日は選び直さない
+  assert.deepEqual(pickDue([w], row(null, null), now, 10).search, []);
 });
