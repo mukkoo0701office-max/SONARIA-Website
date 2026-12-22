@@ -1,7 +1,8 @@
 // 月替わりの背景・土日・記念日の判定
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { previewDate, seasonalState } from "../src/lib/seasonal.ts";
+import { readFileSync } from "node:fs";
+import { previewDate, seasonalFriendSrc, seasonalState } from "../src/lib/seasonal.ts";
 
 test("月と土日を判定する", () => {
   const sat = seasonalState(new Date(2026, 11, 5)); // 2026-12-05 は土曜
@@ -27,4 +28,17 @@ test("確認用の ?seasonal=YYYY-MM-DD", () => {
   assert.equal(previewDate("?seasonal=2026-04-04")?.getMonth(), 3);
   assert.equal(previewDate("?seasonal=2026-02-31"), null);
   assert.equal(previewDate("?q=x"), null);
+});
+
+test("季節のなかま: 12 か月ぶんの絵があり、軽く、サイトの色だけを使う", () => {
+  // SVG の中では CSS 変数が使えないため、globals.css のトークンの値と突き合わせる（LP だけの色は除く）
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const tokens = new Set([...css.matchAll(/--color-[a-z-]+: (#[0-9a-f]{6});/g)].map((m) => m[1]));
+  for (let month = 1; month <= 12; month++) {
+    const svg = readFileSync(new URL(`../public${seasonalFriendSrc(month)}`, import.meta.url), "utf8");
+    assert.ok(svg.length < 5000, `${month} 月の絵が重い（${svg.length} バイト）`);
+    assert.match(svg, /viewBox="0 0 140 100"/);
+    assert.doesNotMatch(svg, /<script|<text|<image|href=/);
+    for (const [hex] of svg.matchAll(/#[0-9a-f]{3,8}/gi)) assert.ok(tokens.has(hex), `${month} 月の絵にトークンに無い色 ${hex}`);
+  }
 });

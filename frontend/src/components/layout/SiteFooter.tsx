@@ -3,6 +3,7 @@ import { getDictionary } from "@/data/dictionaries";
 import { businessLocale, businessPaths } from "@/data/business";
 import { footerNav, pagePaths, socialLinks } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
+import SeasonalFriend from "./SeasonalFriend";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type { PartialLocalePaths } from "@/lib/localeSwitch";
 import { brand } from "@/data/brand";
@@ -15,6 +16,10 @@ export default function SiteFooter({ locale, partial = {} }: { locale: Locale; p
 
   return (
     <footer className="mt-20 border-t border-line bg-card">
+      {/* 季節のなかまが、フッターの線の上に立つ。高さは上の余白（mt-20 = 80px）に収め、本文やボタンに重ねない */}
+      <div className="relative mx-auto max-w-wide">
+        <SeasonalFriend className="absolute bottom-full right-4 h-16 sm:h-[74px] lg:right-6" />
+      </div>
       <div className="mx-auto grid max-w-wide gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_2fr_1fr_1fr] lg:px-6">
         <div>
           <Link href={localizedPath(locale, "/")} aria-label={dict.header.homeLinkLabel} className="inline-block">

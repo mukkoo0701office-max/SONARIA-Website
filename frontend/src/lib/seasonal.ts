@@ -36,6 +36,11 @@ export function seasonalState(date: Date, composers: readonly BornComposer[] = [
   return { month, weekend, special, dateKey: `${date.getFullYear()}-${mm}-${dd}` };
 }
 
+/** その月の「季節のなかま」の絵（public/images/seasonal/01.svg〜12.svg） */
+export function seasonalFriendSrc(month: SeasonMonth): string {
+  return `/images/seasonal/${String(month).padStart(2, "0")}.svg`;
+}
+
 /** 確認用: URL の ?seasonal=2026-04-04 でその日の表示にする（運営者が各月の見た目を確かめるため） */
 export function previewDate(search: string): Date | null {
   const m = /[?&]seasonal=(\d{4})-(\d{2})-(\d{2})/.exec(search);

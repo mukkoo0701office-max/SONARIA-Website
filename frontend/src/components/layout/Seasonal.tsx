@@ -21,6 +21,8 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
   useEffect(() => {
     const s = seasonalState(previewDate(window.location.search) ?? new Date(), composers);
     setState(s);
+    // 季節のなかま（SeasonalFriend）に音符を付ける日。誕生日の判定に要る作曲家の一覧を、置く場所ごとに渡さずに済むよう、ここから知らせる
+    document.documentElement.toggleAttribute("data-seasonal-note", s.weekend || s.special !== null);
     try {
       setDismissed(window.localStorage.getItem(DISMISS_KEY) === s.dateKey);
     } catch {
