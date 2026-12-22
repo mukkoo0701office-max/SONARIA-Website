@@ -2,14 +2,21 @@
 
 // 管理画面の「アクセス」。2026-12-11 運営者の要望で、人が読みやすい順に組み直した:
 // 期間の合計（PV・訪問者と前の期間との比較）→ 推移（既定は日別）と日別の表 → 内訳（言語・流入元・デバイス・国）→ ページ別（閉じておく）
+// 2026-12-23 運営者の依頼「ワクワクする・直近の最高数字」で、いちばん上に記録の板（自己ベスト型。records/RecordBoard.tsx）を置き、
+// 期間の合計はカウントアップ・小さな折れ線・前の期間との差の札で見せる。期間の既定は、週ごとの伸びが見える 7 日にした
 // 数字は GA4（supabase/functions/analytics）から。未接続・読み込み中・エラー・データなしは、それぞれそのまま伝える（作った数字は出さない）
 
 import { useMemo, useState } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { bucket, comparePeriods, comparisonWindows, dailyRows, exactDailyVisitors, lastDays, pageviewsByLocale, periodTotals, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
-import { LineChart, RankBars } from "../charts";
+import { LineChart, RankBars, Sparkline, type ChartMark } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
-import { chartPrimary, chartSecondary } from "../theme";
+import { recordCopy } from "../records/copy";
+import { CountUp } from "../records/motion";
+import { RecordBoard, RecordBoardLoading } from "../records/RecordBoard";
+import { dayRecord } from "../records/records";
+import { useTrafficHistory } from "../records/useHistory";
+import { chartPrimary, chartSecondary, toneClass } from "../theme";
 import type { AnalyticsMetric } from "../types";
 import { salesStepMissing } from "@/lib/salesFunnel";
 import { Card, inputClass, LoadState, NotConnected, PageTitle, Segmented, Table } from "../ui";
@@ -23,7 +30,7 @@ const DAILY_PREVIEW = 7;
 export default function AnalyticsView() {
   const { t, locale } = useAdmin();
   const today = new Date();
-  const [range, setRange] = useState<Range>(30);
+  const [range, setRange] = useState<Range>(7);
   const [gran, setGran] = useState<"day" | "week" | "month">("day");
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat>("all");
@@ -58,6 +65,9 @@ export default function AnalyticsView() {
     [range],
   );
   const d = data.data;
+  // 記録（数え始めから今日まで）。期間の切り替えとは別に1回だけ読む
+  const history = useTrafficHistory();
+  const rc = recordCopy[locale];
   const n = (v: number) => fmtNumber(Math.round(v), locale);
 
   const metrics = d?.metrics ?? [];
@@ -82,6 +92,22 @@ export default function AnalyticsView() {
   const pvB = bucket(days, traffic.pv, gran);
   const visB = bucket(days, traffic.visitors, gran);
   const rows = dailyRows(days, traffic.pv, traffic.visitors);
+  // 小さな折れ線は、集計の済んだ日だけ（比較と同じ窓）。今日の途中の数字で下がって見えないようにする
+  const exact = new Map((history.days ?? []).map((x) => [x.date, x.visitors]));
+  const spark = { pv: cmpCur.pv, visitors: cmpWin.current.map((day, i) => exact.get(day) ?? cmpCur.visitors[i]) };
+  // 自己ベストの日が表示中の期間にあれば、日別のグラフと表に印を付ける
+  const bestPv = history.days ? dayRecord(history.days, "pageviews")?.best.date : undefined;
+  const bestVisitors = history.days ? dayRecord(history.days, "visitors")?.best.date : undefined;
+  const marks: ChartMark[] =
+    gran !== "day"
+      ? []
+      : [
+          { seriesKey: "pv", index: days.indexOf(bestPv ?? ""), values: traffic.pv },
+          { seriesKey: "visitors", index: days.indexOf(bestVisitors ?? ""), values: traffic.visitors },
+        ]
+          .filter((m) => m.index >= 0)
+          .map((m) => ({ seriesKey: m.seriesKey, index: m.index, label: rc.mark(n(m.values[m.index])) }));
+  const bestTag = <span className="mr-2 rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-navy">{rc.best}</span>;
   const shownRows = allDays ? rows : rows.slice(0, DAILY_PREVIEW);
 
   const localeItems = pageviewsByLocale(metrics).map((x) => ({ key: x.locale, label: t.analytics.localeNames[x.locale], value: x.value }));
@@ -107,10 +133,18 @@ export default function AnalyticsView() {
       <p className="mt-2 text-[12px] text-muted">{t.analytics.noPrevious}</p>
     ) : (
       <>
-        <p className="mt-2 text-[14px]">
-          <strong className="font-bold tabular-nums">{t.analytics.change(fmtPercent(c.ratio, locale, true), `${c.diff > 0 ? "+" : ""}${n(c.diff)}`)}</strong>
+        {/* 増えたら緑の札、減ったら灰の札（赤で責めない）。向きは三角と符号でも示す */}
+        <p className="mt-2">
+          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[14px] font-bold tabular-nums ${c.diff > 0 ? toneClass.good : toneClass.neutral}`}>
+            {c.diff !== 0 && (
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+                <path d={c.diff > 0 ? "M5 1.5 9 8.5H1z" : "M5 8.5 1 1.5h8z"} />
+              </svg>
+            )}
+            {t.analytics.change(fmtPercent(c.ratio, locale, true), `${c.diff > 0 ? "+" : ""}${n(c.diff)}`)}
+          </span>
         </p>
-        <p className="mt-0.5 text-[12px] text-muted">{t.analytics.vsPrevious(range, cmpFrom, cmpTo)}</p>
+        <p className="mt-1.5 text-[12px] text-muted">{t.analytics.vsPrevious(range, cmpFrom, cmpTo)}</p>
         <p className="mt-0.5 text-[12px] text-muted tabular-nums">{t.analytics.compareValues(n(c.current), n(c.previous))}</p>
       </>
     );
@@ -134,6 +168,8 @@ export default function AnalyticsView() {
       {/* GA4 につながっていれば出典の注記、つながっていなければ「未接続」（supabase/functions/analytics） */}
       {d?.connected ? <p className="mt-2 text-xs text-muted">{t.analytics.ga4Note}</p> : <NotConnected>{t.analytics.connectNote}</NotConnected>}
       <LoadState status={data.status === "loading" && !d ? "loading" : data.status} onRetry={data.reload}>
+        {/* 0. 自己ベスト（主役）。記録が読めないときは出さない */}
+        {d?.connected && (history.days ? <RecordBoard days={history.days} /> : history.loading ? <RecordBoardLoading /> : null)}
         {!hasData ? (
           // 未接続のときは上の「未接続」の案内だけにする。接続済みで 0 件なら、そのことを書く
           d?.connected && <p className="mt-4 rounded-card border border-line bg-card p-5 text-center text-[13px] text-muted">{t.analytics.noData}</p>
@@ -141,21 +177,31 @@ export default function AnalyticsView() {
           <>
             {/* 1. 期間の合計（PV・訪問者） */}
             <Card title={t.analytics.summaryTitle(range)} id="an-summary" className="mt-4">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
+              <dl className="grid gap-5 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-line">
+                <div className="min-w-0 sm:pr-5">
                   <dt className="text-[13px] font-semibold">
                     {t.analytics.pv}
                     <span className="ml-2 font-normal text-muted">{t.analytics.pvHint}</span>
                   </dt>
                   <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.pv)}</p>
+                    <p className="mt-1 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                      <span className="text-[44px] font-bold leading-tight text-navy">
+                        <CountUp value={period.pv} format={n} />
+                      </span>
+                      <Sparkline values={spark.pv} />
+                    </p>
                     {changeLine(pvCmp)}
                   </dd>
                 </div>
-                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
+                <div className="min-w-0 border-t border-line pt-5 sm:border-t-0 sm:pl-5 sm:pt-0">
                   <dt className="text-[13px] font-semibold">{t.analytics.visitors}</dt>
                   <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.visitors)}</p>
+                    <p className="mt-1 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                      <span className="text-[44px] font-bold leading-tight text-navy">
+                        <CountUp value={period.visitors} format={n} />
+                      </span>
+                      <Sparkline values={spark.visitors} />
+                    </p>
                     {changeLine(visCmp)}
                     <p className="mt-2 text-[11px] leading-relaxed text-muted">{period.exact ? t.analytics.visitorsExactHint : t.analytics.visitorsHint}</p>
                   </dd>
@@ -180,6 +226,7 @@ export default function AnalyticsView() {
                   { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: visB.values },
                 ]}
                 format={n}
+                marks={marks}
               />
               <h3 className="mt-5 text-[14px] font-bold">{t.analytics.dailyTable}</h3>
               <table id="an-daily" className="mt-2 w-full border-collapse text-left text-[13px]">
@@ -203,8 +250,14 @@ export default function AnalyticsView() {
                       <th scope="row" className="py-2 pr-3 font-normal tabular-nums">
                         {fmtShortDate(r.date, locale)}
                       </th>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.pv)}</td>
-                      <td className="py-2 text-right tabular-nums">{n(r.visitors)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums">
+                        {r.date === bestPv && bestTag}
+                        {n(r.pv)}
+                      </td>
+                      <td className="py-2 text-right tabular-nums">
+                        {r.date === bestVisitors && bestTag}
+                        {n(r.visitors)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

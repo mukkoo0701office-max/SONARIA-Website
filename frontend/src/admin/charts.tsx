@@ -5,11 +5,11 @@
 // 2 系列以上は凡例を必ず出す・ホバー／フォーカスで値を表示・「表で見る」で同じ数値を表でも確認できる・
 // 縦軸は 1 本だけ（2 軸グラフにしない）。文字は ink / muted で書き、系列の色は文字に使わない
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
 import { withShares } from "./aggregate";
 import { fmtPercent } from "./i18n";
-import { chartAxis, chartGrid, chartPrimary } from "./theme";
+import { chartAxis, chartGrid, chartPrimary, chartRecord } from "./theme";
 import { Segmented } from "./ui";
 
 export type Series = { key: string; label: string; color: string; values: number[] };
@@ -100,16 +100,47 @@ function showTick(i: number, n: number, every: number) {
 const W = 640;
 const PAD = { top: 12, right: 12, bottom: 26, left: 52 };
 
-/** 折れ線（時系列）。十字線とツールチップ付き */
-export function LineChart({ title, labels, series, format, height = 220 }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number }) {
+/** 置かれた場所の幅（px）。折れ線を実寸で描き、スマホで目盛りの文字が縮まないようにする */
+function useBoxWidth(initial: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setWidth(Math.max(260, Math.round(el.clientWidth)));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return { ref, width };
+}
+
+/** グラフの中の記録の印（その系列の index の点に、金の輪と短い文字を付ける） */
+export type ChartMark = { seriesKey: string; index: number; label: string };
+
+/** 折れ線（時系列）。十字線とツールチップ付き。実寸で描く。1 本目の下は薄く塗る */
+export function LineChart(props: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[] }) {
+  const { title, labels, series, format } = props;
+  return (
+    <ChartFrame title={title} table={<DataTable labels={labels} series={series} format={format} />}>
+      <LinePlot {...props} />
+      <Legend series={series} />
+    </ChartFrame>
+  );
+}
+
+function LinePlot({ title, labels, series, format, height = 220, marks = [] }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const id = useId();
+  const { ref, width: W } = useBoxWidth(640);
+  const PAD = { top: marks.length ? 26 : 12, right: 16, bottom: 26, left: 46 };
   const max = niceMax(Math.max(1, ...series.flatMap((s) => s.values)));
   const iw = W - PAD.left - PAD.right;
   const ih = height - PAD.top - PAD.bottom;
   const x = (i: number) => PAD.left + (labels.length <= 1 ? iw / 2 : (i / (labels.length - 1)) * iw);
   const y = (v: number) => PAD.top + ih - (v / max) * ih;
-  const tickEvery = Math.max(1, Math.ceil(labels.length / 7));
+  const tickEvery = Math.max(1, Math.ceil(labels.length / Math.max(3, Math.floor(iw / 62))));
 
   function onMove(e: React.PointerEvent<SVGRectElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -118,73 +149,88 @@ export function LineChart({ title, labels, series, format, height = 220 }: { tit
   }
 
   return (
-    <ChartFrame title={title} table={<DataTable labels={labels} series={series} format={format} />}>
-      <div className="relative">
-        <svg viewBox={`0 0 ${W} ${height}`} className="h-auto w-full" role="img" aria-labelledby={`${id}-t`}>
-          <title id={`${id}-t`}>{title}</title>
-          {[0, 0.5, 1].map((f) => (
-            <g key={f}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(max * f)} y2={y(max * f)} stroke={chartGrid} strokeWidth={1} />
-              <text x={PAD.left - 8} y={y(max * f) + 4} textAnchor="end" fontSize={11} fill={chartAxis}>
-                {format(max * f)}
-              </text>
-            </g>
-          ))}
-          {labels.map((l, i) =>
-            showTick(i, labels.length, tickEvery) ? (
-              <text key={`${l}-${i}`} x={x(i)} y={height - 8} textAnchor="middle" fontSize={11} fill={chartAxis}>
-                {l}
-              </text>
-            ) : null,
-          )}
-          {series.map((s) => (
-            <polyline key={s.key} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
-          ))}
-          {hover !== null && (
-            <g>
-              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + ih} stroke={chartAxis} strokeWidth={1} strokeDasharray="3 3" />
-              {series.map((s) => (
-                <circle key={s.key} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r={4.5} fill={s.color} stroke="#fff" strokeWidth={2} />
-              ))}
-            </g>
-          )}
-          <rect
-            x={PAD.left}
-            y={PAD.top}
-            width={iw}
-            height={ih}
-            fill="transparent"
-            tabIndex={0}
-            aria-label={title}
-            onPointerMove={onMove}
-            onPointerLeave={() => setHover(null)}
-            onFocus={() => setHover(labels.length - 1)}
-            onBlur={() => setHover(null)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowLeft") setHover((h) => Math.max(0, (h ?? 0) - 1));
-              if (e.key === "ArrowRight") setHover((h) => Math.min(labels.length - 1, (h ?? 0) + 1));
-            }}
-            className="focus:outline-none"
-          />
-        </svg>
-        {hover !== null && (
-          <div
-            className="pointer-events-none absolute top-0 z-10 rounded-control border border-line bg-card px-3 py-2 text-[12px] shadow-sm"
-            style={{ left: `${(x(hover) / W) * 100}%`, transform: x(hover) > W * 0.6 ? "translateX(-105%)" : "translateX(8px)" }}
-            role="status"
-          >
-            <p className="font-semibold">{labels[hover]}</p>
-            {series.map((s) => (
-              <p key={s.key} className="flex items-center gap-1.5 tabular-nums">
-                <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />
-                {s.label}: {format(s.values[hover] ?? 0)}
-              </p>
-            ))}
-          </div>
+    <div ref={ref} className="relative">
+      <svg viewBox={`0 0 ${W} ${height}`} className="h-auto w-full" role="img" aria-labelledby={`${id}-t`}>
+        <title id={`${id}-t`}>{title}</title>
+        {[0, 0.5, 1].map((f) => (
+          <g key={f}>
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(max * f)} y2={y(max * f)} stroke={chartGrid} strokeWidth={1} />
+            <text x={PAD.left - 8} y={y(max * f) + 4} textAnchor="end" fontSize={11} fill={chartAxis}>
+              {format(max * f)}
+            </text>
+          </g>
+        ))}
+        {labels.map((l, i) =>
+          showTick(i, labels.length, tickEvery) ? (
+            <text key={`${l}-${i}`} x={x(i)} y={height - 8} textAnchor="middle" fontSize={11} fill={chartAxis}>
+              {l}
+            </text>
+          ) : null,
         )}
-      </div>
-      <Legend series={series} />
-    </ChartFrame>
+        {series[0] && series[0].values.length > 1 && (
+          <polygon fill={series[0].color} opacity={0.08} points={`${x(0)},${PAD.top + ih} ${series[0].values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} ${x(series[0].values.length - 1)},${PAD.top + ih}`} />
+        )}
+        {series.map((s) => (
+          <polyline key={s.key} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
+        ))}
+        {marks.map((m) => {
+          const s = series.find((x) => x.key === m.seriesKey);
+          if (!s || m.index < 0 || m.index >= s.values.length) return null;
+          const cx = x(m.index);
+          const cy = y(s.values[m.index]);
+          const anchor = cx > W - 60 ? "end" : cx < PAD.left + 40 ? "start" : "middle";
+          return (
+            <g key={m.seriesKey} data-chart-mark={m.seriesKey}>
+              <circle cx={cx} cy={cy} r={6} fill={chartRecord} stroke="#fff" strokeWidth={2} />
+              <text x={cx} y={cy - 12} textAnchor={anchor} fontSize={12} fontWeight={700} fill={chartPrimary} stroke="#fff" strokeWidth={4} paintOrder="stroke">
+                {m.label}
+              </text>
+            </g>
+          );
+        })}
+        {hover !== null && (
+          <g>
+            <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + ih} stroke={chartAxis} strokeWidth={1} strokeDasharray="3 3" />
+            {series.map((s) => (
+              <circle key={s.key} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r={4.5} fill={s.color} stroke="#fff" strokeWidth={2} />
+            ))}
+          </g>
+        )}
+        <rect
+          x={PAD.left}
+          y={PAD.top}
+          width={iw}
+          height={ih}
+          fill="transparent"
+          tabIndex={0}
+          aria-label={title}
+          onPointerMove={onMove}
+          onPointerLeave={() => setHover(null)}
+          onFocus={() => setHover(labels.length - 1)}
+          onBlur={() => setHover(null)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") setHover((h) => Math.max(0, (h ?? 0) - 1));
+            if (e.key === "ArrowRight") setHover((h) => Math.min(labels.length - 1, (h ?? 0) + 1));
+          }}
+          className="focus:outline-none"
+        />
+      </svg>
+      {hover !== null && (
+        <div
+          className="pointer-events-none absolute top-0 z-10 rounded-control border border-line bg-card px-3 py-2 text-[12px] shadow-sm"
+          style={{ left: `${(x(hover) / W) * 100}%`, transform: x(hover) > W * 0.6 ? "translateX(-105%)" : "translateX(8px)" }}
+          role="status"
+        >
+          <p className="font-semibold">{labels[hover]}</p>
+          {series.map((s) => (
+            <p key={s.key} className="flex items-center gap-1.5 tabular-nums">
+              <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ background: s.color }} />
+              {s.label}: {format(s.values[hover] ?? 0)}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -366,5 +412,24 @@ export function RankBars({ items, format, showShare = false }: { items: { key: s
         </li>
       ))}
     </ol>
+  );
+}
+
+/** 小さな折れ線（数字の横に添える）。動きの形だけを見せ、値は下のグラフと表で読む */
+export function Sparkline({ values }: { values: number[] }) {
+  const w = 132;
+  const h = 40;
+  const max = Math.max(1, ...values);
+  if (values.length < 2) return null;
+  const x = (i: number) => 5 + (i / (values.length - 1)) * (w - 10);
+  const y = (v: number) => h - 5 - (v / max) * (h - 10);
+  const line = values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+  const last = values.length - 1;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" className="max-w-full shrink-0">
+      <polygon points={`${x(0)},${h - 5} ${line} ${x(last)},${h - 5}`} fill={chartPrimary} opacity={0.08} />
+      <polyline points={line} fill="none" stroke={chartAxis} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(last)} cy={y(values[last])} r={4} fill={chartPrimary} stroke="#fff" strokeWidth={2} />
+    </svg>
   );
 }

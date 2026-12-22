@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { todoCounts, lastDays, trafficByDay } from "../aggregate";
+import { exactDailyVisitors, todoCounts, lastDays, trafficByDay } from "../aggregate";
 import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
+import { RecordStrip } from "../records/RecordBoard";
+import { useTrafficHistory } from "../records/useHistory";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSecondary, caseTone } from "../theme";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
@@ -35,7 +37,10 @@ export default function DashboardView() {
   });
 
   const d = data.data;
-  const traffic = d ? trafficByDay(d.analytics, days) : { pv: [], visitors: [] };
+  const history = useTrafficHistory();
+  const byDay = d ? trafficByDay(d.analytics, days) : { pv: [], visitors: [] };
+  // 訪問者は、読めていれば日ごとの実数にする（ページごとに重ねて数えた数と、記録の帯の数が食い違わないように）
+  const traffic = { pv: byDay.pv, visitors: d ? exactDailyVisitors(days, byDay.visitors, history.days) : [] };
 
   const unread = d?.inquiries.filter((i) => i.readState === "unread") ?? [];
   const unreplied = d?.inquiries.filter((i) => i.replyState === "unreplied" && i.caseStatus !== "cancelled") ?? [];
@@ -101,6 +106,8 @@ export default function DashboardView() {
             <StatTile label={t.todo.inProgress} value={fmtNumber(todo.inProgress, locale)} tone="neutral" href={`${adminRoutes.inquiries}?todo=inProgress`} />
           </div>
         </section>
+        {/* 型：自己ベストの帯。やることの下に置き、操作の邪魔をしない。記録が読めないときは出さない */}
+        {history.days && <RecordStrip days={history.days} />}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
           {/* GA4 につながっていないときだけ「未接続」を出す（0 を本当の数字と取り違えないため。以前は接続の有無に関係なく「デモ」と出ていた） */}
           <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />

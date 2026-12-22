@@ -169,6 +169,28 @@ html.admin-root[data-standalone-nav] {
 }
 
 /*
+ * 型：紙吹雪（音符の紙吹雪）。管理画面「アクセス」の記録の板で、新記録の日に1回だけ降る（src/admin/records/motion.tsx）。
+ * 動きを減らす設定のときは、部品ごと出さない
+ */
+.note-confetti {
+  opacity: 0;
+  animation: note-confetti linear both;
+}
+@keyframes note-confetti {
+  0% {
+    transform: translate3d(0, -24px, 0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 520px, 0) rotate(var(--turn));
+    opacity: 0;
+  }
+}
+
+/*
  * 押した手応えのあるボタン（2026-12-09 運営者の指示: 検索などのボタンに、よくある押せる質感を）。
  * 使い方: ボタンに class="tactile" を足す。紺のボタン（bg-navy）は上に薄い光沢を重ねる。
  * - 通常: 下に小さな影（浮いて見える） / hover: 影を少し濃く / 押した瞬間: 1px 沈み、影を内側に

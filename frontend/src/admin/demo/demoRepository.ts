@@ -11,9 +11,35 @@ import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
 const wait = <T,>(v: T) => new Promise<T>((resolve) => setTimeout(() => resolve(structuredClone(v)), 120));
 
-/** 撮影・確認用（デモだけ）: URL に ?demo_ga=1 があれば GA4 につながったように見せる */
+/**
+ * 撮影・確認用（デモだけ）: URL に ?demo_ga=1 があれば GA4 につながったように見せる。
+ * 数字は全部架空。1＝数え始めて17日目のふつうの日／new＝今日が新記録／young＝数え始めて3日目
+ */
 function demoGaConnected(): boolean {
   return typeof window !== "undefined" && new URLSearchParams(window.location.search).has("demo_ga");
+}
+
+type DemoMetrics = DemoDataset["analytics"];
+/** 架空のアクセスを、公開してまもないサイトの大きさと日数に直す（?demo_ga= のときだけ。合計・日別・記録がどれも同じ元から出るように） */
+function demoGaMetrics(all: DemoMetrics): DemoMetrics {
+  if (!demoGaConnected()) return all;
+  const mode = new URLSearchParams(window.location.search).get("demo_ga");
+  const dates = [...new Set(all.map((m) => m.date))].sort().slice(mode === "young" ? -3 : -17);
+  const today = dates[dates.length - 1];
+  return all
+    .filter((m) => m.date >= dates[0])
+    .map((m) => {
+      const at = dates.indexOf(m.date);
+      const k = 0.16 * (1 + at * 0.045) * (m.date === today ? (mode === "new" ? 1.7 : 0.45) : at % 5 === 2 ? 1.25 : 1);
+      const pageviews = Math.round(m.pageviews * k);
+      return { ...m, pageviews, visitors: Math.round(pageviews * 0.6) };
+    });
+}
+function demoGaTotals(metrics: DemoMetrics, from: string, to: string) {
+  const days = new Map<string, number>();
+  for (const m of metrics) if (m.date >= from && m.date <= to) days.set(m.date, (days.get(m.date) ?? 0) + m.pageviews);
+  const daily = [...days].map(([date, pageviews]) => ({ date, pageviews, visitors: Math.round(pageviews * 0.26) }));
+  return { pageviews: daily.reduce((a, d) => a + d.pageviews, 0), visitors: Math.round(daily.reduce((a, d) => a + d.visitors, 0) * 0.85), daily };
 }
 
 export function createDemoRepository(today: Date = new Date()): AdminRepository {
@@ -563,12 +589,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
 
     listRevenue: () => wait(db.revenue),
 
-    listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
+    listAnalytics: (fromISO, toISO) => wait(demoGaMetrics(db.analytics).filter((m) => m.date >= fromISO && m.date <= toISO)),
     // 撮影・確認用: URL に ?demo_ga=1 を付けたときだけ「GA4 につながった」デモにする（販売ページの流れの表を見るため）
     analyticsConnected: () => wait(demoGaConnected()),
-    // デモは実数を持たないので null（従来の足し算で表示する経路を見せる）
-    trafficTotals: () => wait(null),
-    trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
+    // ふだんのデモは実数を持たないので null（従来の足し算で表示する経路を見せる）。?demo_ga= のときだけ架空の実数を出す
+    trafficTotals: (fromISO, toISO) => wait(demoGaConnected() ? demoGaTotals(demoGaMetrics(db.analytics), fromISO, toISO) : null),
+    trafficBreakdown: (kind) => wait((kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries).map((x) => (demoGaConnected() ? { ...x, value: Math.round(x.value * 0.07) } : x))),
     scoreDownloads: () => wait(db.scoreDownloads),
     formFunnel: () => wait(db.formFunnel),
     // デモは GA4 につながっていないので null。?demo_ga=1 のときだけ、デモの架空の数字を出す

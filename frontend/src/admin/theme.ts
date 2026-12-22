@@ -10,6 +10,8 @@ export const chartPalette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fa
 /** 1 系列のグラフはサイトのネイビー */
 export const chartPrimary = "#182B45";
 export const chartSecondary = "#257de0";
+/** 自己ベストの印（グラフの点の塗りだけ。文字には使わない） */
+export const chartRecord = "#B79656";
 export const chartGrid = "#E5E0D6";
 export const chartAxis = "#667085";
 

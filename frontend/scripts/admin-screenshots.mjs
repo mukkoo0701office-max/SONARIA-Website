@@ -22,6 +22,8 @@ const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "a
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
+  // 数字が駆け上がる途中（カウントアップ）では撮らない
+  await page.waitForFunction(() => !document.querySelector("[data-counting]")).catch(() => {});
   await page.screenshot({ path: `${outDir}/admin-${name}.png`, fullPage });
 }
 // 指で払う（Chrome の本物のタッチ入力。pointer イベントも本物と同じに出る）
@@ -146,6 +148,44 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await noOverflow(page, `${vp} ${s}`);
     await shot(page, `${vp}-${s}`);
   }
+
+  // 自己ベスト（記録の板）。数字は架空。ふつうの日・新記録の日・数え始めて3日目の3つを撮る
+  const board = page.locator('section[aria-labelledby="an-record"]');
+  for (const mode of ["1", "young", "new"]) {
+    await page.evaluate(() => localStorage.removeItem("sonaria-admin-record-seen"));
+    await page.goto(`${base}/admin/analytics/?demo_ga=${mode}`, { waitUntil: "domcontentloaded" });
+    await board.waitFor();
+    if (mode === "new") {
+      await page.locator("[data-note-confetti]").waitFor();
+      await page.waitForTimeout(950);
+      await page.screenshot({ path: `${outDir}/admin-${vp}-record-confetti.png` });
+      await page.locator("[data-note-confetti]").waitFor({ state: "detached" });
+      check(`${vp}: record day shows the new-record mark`, (await board.locator("span", { hasText: /^新記録$/ }).count()) >= 1);
+      await page.getByRole("button", { name: "もう一度祝う" }).click();
+      check(`${vp}: celebrate again replays`, (await page.locator("[data-note-confetti]").count()) === 1);
+      await page.locator("[data-note-confetti]").waitFor({ state: "detached" });
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await board.waitFor();
+      await page.waitForTimeout(500);
+      check(`${vp}: the same record is celebrated only once`, (await page.locator("[data-note-confetti]").count()) === 0);
+    } else {
+      await page.waitForTimeout(500);
+      check(`${vp}: no celebration on demo_ga=${mode}`, (await page.locator("[data-note-confetti]").count()) === 0 && (await board.getByText("新記録", { exact: true }).count()) === 0);
+    }
+    await noOverflow(page, `${vp} analytics record ${mode}`);
+    await shot(page, `${vp}-record-${mode}`);
+  }
+  await page.goto(`${base}/admin/dashboard/?demo_ga=1`, { waitUntil: "networkidle" });
+  check(`${vp}: home shows the record strip`, (await page.locator('a[href$="/admin/analytics/"]', { hasText: "自己ベスト" }).count()) === 1);
+  await noOverflow(page, `${vp} dashboard record`);
+  await shot(page, `${vp}-record-home`);
+  // 動きを減らす設定では、数字は最初から最後の値・紙吹雪なし
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => localStorage.removeItem("sonaria-admin-record-seen"));
+  await page.goto(`${base}/admin/analytics/?demo_ga=new`, { waitUntil: "domcontentloaded" });
+  await board.waitFor();
+  check(`${vp}: reduced motion skips counting and confetti`, (await page.locator("[data-counting],[data-note-confetti]").count()) === 0);
+  await page.emulateMedia({ reducedMotion: null });
 
   // 販売ページの流れ（claude-hub #147）: デモを GA4 につながったように見せて、表を撮る
   await page.goto(`${base}/admin/analytics/?demo_ga=1`, { waitUntil: "networkidle" });
@@ -791,6 +831,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.goto(`${base}/admin/analytics/`, { waitUntil: "networkidle" });
   await noOverflow(page, `${vp} analytics (en)`);
   await shot(page, `${vp}-analytics-en`);
+  await page.goto(`${base}/admin/analytics/?demo_ga=1`, { waitUntil: "networkidle" });
+  await noOverflow(page, `${vp} analytics record (en)`);
+  await shot(page, `${vp}-record-en`);
 
   if (vp === "mobile") {
     await page.locator('button[aria-controls="admin-more"]').click();
