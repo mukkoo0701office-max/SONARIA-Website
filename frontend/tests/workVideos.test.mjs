@@ -402,12 +402,20 @@ test("調の読み取り（英語・ドイツ語・日本語。♭・♯ の記�
   assert.deepEqual(keysIn("Suite for cello"), []);
 });
 
+test("弦楽のための交響曲は、弦楽と分かる題名なら選ぶ", () => {
+  const w = work({ composer: COMPOSER.mendelssohn, title: { en: "String Symphony No. 10 in B minor, MWV N 10", original: "Sinfonie für Streicher Nr. 10 h-Moll MWV N 10" }, catalog: [{ type: "other", value: "MWV N 10" }] });
+  assert.ok(fitsWork("Mendelssohn: String Symphony No. 10", "", w));
+  assert.ok(fitsWork("Mendelssohn: Sinfonie für Streicher Nr. 10 h-Moll", "", w));
+  assert.ok(!fitsWork("Mendelssohn: String Symphony No. 9", "", w));
+});
+
 test("同じ作曲家の別の曲は、題名に作曲家がいても選ばない", () => {
   const cases = [
     [work({ composer: COMPOSER.haydn, title: { en: "8 Sonatas for Cello and Piano (arr. Grützmacher)" } }), "Haydn: 2. Cellokonzert D-Dur ∙ hr-Sinfonieorchester ∙ Steven Isserlis"],
     [work({ composer: COMPOSER.kreisler, title: { en: "Pulcinella" } }), "Kohán plays - Kreisler - Liebesleid (Love's Sorrow) / Shota Kaya - piano"],
     [work({ composer: COMPOSER.kreisler, title: { en: "Romance" } }), "Liebesleid (Love's Sorrow) - Kreisler (arr. Rachmaninoff)"],
-    [work({ composer: COMPOSER.mendelssohn, title: { en: "String Symphony No. 3 in E minor, MWV N 3" }, catalog: [{ type: "other", value: "MWV N 3" }] }), "Mendelssohn: 3. Sinfonie (»Schottische«) ∙ hr-Sinfonieorchester"],
+    [work({ composer: COMPOSER.mendelssohn, title: { en: "String Symphony No. 3 in E minor, MWV N 3", original: "Sinfonie für Streicher Nr. 3 e-Moll MWV N 3" }, catalog: [{ type: "other", value: "MWV N 3" }] }), "Mendelssohn: 3. Sinfonie (»Schottische«) ∙ hr-Sinfonieorchester"],
+    [work({ composer: COMPOSER.mendelssohn, title: { en: "String Symphony No. 4 in C minor, MWV N 4", original: "Sinfonie für Streicher Nr. 4 c-Moll MWV N 4" }, catalog: [{ type: "other", value: "MWV N 4" }] }), "Mendelssohn: Symphony No. 4 \"Italian\" / Berliner Philharmoniker"],
     [work({ composer: COMPOSER.popper, title: { en: "Cello Concertos Nos. 1, 2, 3 and 5" } }), "Popper: Hungarian Rhapsody - Kian Soltani & Zagreb Soloists"],
     // 番号も調も無い「ヴァイオリン・ソナタ」は、どのソナタか分からない
     [work({ composer: COMPOSER.mozart, title: { en: "Violin Sonata in D major, K. 7" }, catalog: [{ type: "k", value: "7" }] }), "David Garrett Sonata for Violin and Piano by W.A.Mozart"],
@@ -469,6 +477,7 @@ test("別の楽器だけの編曲は外す。伴奏の編成の違い・ピア�
   assert.ok(!fitsWork("バッハ 無伴奏チェロ組曲 第1番 BWV 1007 ギター", "Someone", suite));
   assert.ok(isForeignInstrument("Guitar, Cello Suite No. 1", "Someone", suite));
   assert.ok(!isForeignInstrument("愛の悲しみ ビオラとギター", "Someone", vn));
+  assert.ok(!isForeignInstrument("愛の悲しみ ヴァイオリン＆ギター", "Someone", vn));
   assert.ok(!isForeignInstrument("Vitali: Chaconne for Strings and Organ", "Someone", vn));
   // 編成の無い古い一覧では判定しない
   assert.ok(!isForeignInstrument("Liebesleid", "Rousseau", { ...vn, scoring: undefined }));

@@ -225,7 +225,7 @@ const COUNT = new Set(["two", "three", "four", "nos"]);
 // ほかの言い方をそろえる（複数形・ドイツ語）
 const SAME: Record<string, string> = {
   sonatas: "sonata", concertos: "concerto", concerti: "concerto", quartets: "quartet", quintets: "quintet", trios: "trio", duos: "duo", duets: "duo", duet: "duo",
-  symphonies: "symphony", strings: "string", violins: "violin", violas: "viola", cellos: "cello", violine: "violin", violon: "violin", violoncello: "cello", sonate: "sonata", sinfonie: "symphony", symphonie: "symphony", konzert: "concerto",
+  symphonies: "symphony", strings: "string", streicher: "string", violins: "violin", violas: "viola", cellos: "cello", violine: "violin", violon: "violin", violoncello: "cello", sonate: "sonata", sinfonie: "symphony", symphonie: "symphony", konzert: "concerto",
   violinkonzert: "violin concerto", cellokonzert: "cello concerto", klavierkonzert: "piano concerto", klarinettenkonzert: "clarinet concerto", oboenkonzert: "oboe concerto",
   violinsonate: "violin sonata", cellosonate: "cello sonata", streichquartett: "string quartet", streichquintett: "string quintet", streichtrio: "string trio",
   klaviertrio: "piano trio", klavierquartett: "piano quartet", klavierquintett: "piano quintet",
@@ -309,7 +309,7 @@ const FOREIGN_RE = /(?:^| )(electric guitar|guitars?|sax|saxophones?|ukulele|mar
 /** 弦楽器が別の楽器と組で書かれている題名（「Violin and Guitar」「guitar & cello」「ヴァイオリンとギター」） */
 const STRING_NAME = "(?:violins?|violas?|cellos?|strings?|violoncello|violine|violon|ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ|弦楽合奏|弦楽)";
 const OTHER_NAME = "(?:(?:electric |classical )?guitar|sax|saxophone|marimba|accordion|harmonica|organ|ギター|サックス|サクソフォン|オルガン|アコーディオン|マリンバ|ハーモニカ)";
-const JOIN = "\\s*(?:\\band\\b|&|\\+|\\bwith\\b|\\bund\\b|\\bet\\b|と|・)\\s*";
+const JOIN = "\\s*(?:\\band\\b|&|\\+|\\bwith\\b|\\bund\\b|\\bet\\b|と|・|＆|×|、)\\s*";
 const FOREIGN_JA = /ギター|サックス|サクソフォン|サキソフォン|オルガン|アコーディオン|マリンバ|ウクレレ|ハーモニカ|オルゴール/;
 const PAIR_RE = new RegExp(`${STRING_NAME}${JOIN}${OTHER_NAME}|${OTHER_NAME}${JOIN}${STRING_NAME}`, "i");
 const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano version|for piano solo)(?= |$)|ピアノソロ|ピアノ独奏/;
