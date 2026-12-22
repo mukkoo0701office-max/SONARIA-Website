@@ -459,6 +459,13 @@ test("別の楽器だけの編曲は外す。伴奏の編成の違い・ピア�
   assert.ok(!isForeignInstrument("Kreisler - Liebesleid (violin & piano)", "Itzhak Perlman - Topic", vn));
   assert.ok(!isForeignInstrument("Chopin - Ballade No. 1 in G Minor", "Rousseau", { ...vn, scoring: "piano" }));
   assert.ok(!isForeignInstrument("Kreisler: Liebesleid for Violin and Guitar", "Someone", vn));
+  // 曲名に楽器の名前が入る作品でも、別の楽器だけの演奏は外す
+  const suite = { ...work({ composer: { en: "J. S. Bach" }, title: { en: "Cello Suites" }, catalog: [{ type: "bwv", value: "1007–1012" }] }), scoring: "cello" };
+  assert.ok(!fitsWork("Bach: Cello Suite No. 1 in G Major, BWV 1007 (Guitar)", "Someone", suite));
+  assert.ok(isForeignInstrument("Mendelssohn Violin Concerto Electric Guitar", "Someone", vn));
+  assert.ok(isForeignInstrument("Haydn: String Quartet Op. 76 No. 3 (Saxophone Quartet)", "Someone", { ...vn, scoring: "string-quartet" }));
+  assert.ok(!isForeignInstrument("Bach Cello Suite No. 1 for Cello and Guitar", "Someone", suite));
+  assert.ok(!isForeignInstrument("クライスラー 愛の悲しみ ヴァイオリンとギター", "Someone", vn));
   // 編成の無い古い一覧では判定しない
   assert.ok(!isForeignInstrument("Liebesleid", "Rousseau", { ...vn, scoring: undefined }));
 });
@@ -486,11 +493,19 @@ test("別の作曲家の同じ名前の曲は選ばない（作曲家が題名�
   }
 });
 
+test("作曲家の分からない動画は、Op. の番号が同じだけでは選ばない（BWV などなら選ぶ）", () => {
+  const op = work({ composer: { en: "Antonín Dvořák", short: "Dvořák" }, title: { en: "Romance" }, catalog: [{ type: "op", value: "11" }] });
+  assert.deepEqual(rankCandidates(op, [cand({ title: "Romance, Op. 11", views: 5_000_000 })]), []);
+  const bwv = work({ composer: { en: "Johann Sebastian Bach", short: "Bach" }, title: { en: "Violin Concerto No. 1 in A minor" }, catalog: [{ type: "bwv", value: "1041" }] });
+  assert.equal(rankCandidates(bwv, [cand({ title: "Violin Concerto in A Minor, BWV 1041" })]).length, 1);
+});
+
 test("《四季》の別の季節・愛称の無い別の四重奏曲は選ばない", () => {
   const summer = work({ composer: { en: "Antonio Vivaldi" }, title: { en: "The Four Seasons: Summer", ja: "協奏曲集《四季》より「夏」" }, catalog: [{ type: "op", value: "8-2" }, { type: "rv", value: "315" }] });
   assert.ok(!fitsWork("Vivaldi: The Four Seasons – Winter", "", summer));
   assert.ok(!fitsWork("ヴィヴァルディ「四季」より「冬」", "", summer));
   assert.ok(fitsWork("Vivaldi: The Four Seasons – Summer (L'estate)", "", summer));
+  assert.ok(!fitsWork("Vivaldi Four Seasons 冬", "", summer));
   assert.ok(fitsWork("Vivaldi: The Four Seasons (complete)", "", summer));
   assert.ok(fitsWork("Vivaldi Four Seasons: Spring, Summer, Autumn, Winter", "", summer));
   const emperor = work({ composer: COMPOSER.haydn, title: { en: 'String Quartet in C major "Emperor"' }, catalog: [{ type: "op", value: "76-3" }] });

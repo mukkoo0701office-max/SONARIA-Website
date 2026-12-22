@@ -238,10 +238,10 @@ export function titleTokens(title: string): string[] {
 }
 
 const SEASONS: [string, RegExp][] = [
-  ["spring", /(?:^| )(spring|primavera|printemps|fruhling)(?= |$)|[「『《]春|春[」』》]/],
-  ["summer", /(?:^| )(summer|estate|ete|sommer)(?= |$)|[「『《]夏|夏[」』》]/],
-  ["autumn", /(?:^| )(autumn|fall|autunno|automne|herbst)(?= |$)|[「『《]秋|秋[」』》]/],
-  ["winter", /(?:^| )(winter|inverno|hiver)(?= |$)|[「『《]冬|冬[」』》]/],
+  ["spring", /(?:^| )(spring|primavera|printemps|fruhling)(?= |$)|[「『《]春|春[」』》]|(?:四季|seasons)[^春夏秋冬]*春/i],
+  ["summer", /(?:^| )(summer|estate|ete|sommer)(?= |$)|[「『《]夏|夏[」』》]|(?:四季|seasons)[^春夏秋冬]*夏/i],
+  ["autumn", /(?:^| )(autumn|fall|autunno|automne|herbst)(?= |$)|[「『《]秋|秋[」』》]|(?:四季|seasons)[^春夏秋冬]*秋/i],
+  ["winter", /(?:^| )(winter|inverno|hiver)(?= |$)|[「『《]冬|冬[」』》]|(?:四季|seasons)[^春夏秋冬]*冬/i],
 ];
 /** 題名にある季節の名前 */
 function seasonsIn(title: string): string[] {
@@ -304,9 +304,13 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
 
 // ── 別の楽器のための編曲 ───────────────────────────────────────
 // 楽譜の編成と違う楽器だけの演奏（ヴァイオリンの曲のピアノ独奏・電気ギターなど）は、楽譜を見に来た人の役に立たないので外す。
-// 原曲や伴奏の編成の違い（管弦楽の伴奏・弦楽合奏への編曲・歌の原曲・「ヴァイオリンとギター」など、弦楽器の名前が題名にあるもの）は外さない
+// 原曲や伴奏の編成の違い（管弦楽の伴奏・弦楽合奏への編曲・歌の原曲・「ヴァイオリンとギター」など、弦楽器と組で書かれたもの）は外さない
 const FOREIGN_RE = /(?:^| )(electric guitar|guitars?|sax|saxophones?|ukulele|marimba|accordion|harmonica|music box|organ|theremin|handpan|kalimba)(?= |$)/;
-const STRINGS_RE = /(?:^| )(violins?|violas?|cellos?|violoncello|violine|violon|strings?|geige|bratsche)(?= |$)|ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ|弦楽/;
+/** 弦楽器が別の楽器と組で書かれている題名（「Violin and Guitar」「guitar & cello」「ヴァイオリンとギター」） */
+const STRING_NAME = "(?:violin|viola|cello|violoncello|violine|violon|ヴァイオリン|バイオリン|ヴィオラ|チェロ)";
+const OTHER_NAME = "(?:electric guitar|guitar|sax|saxophone|marimba|accordion|harmonica|organ|ギター|サックス|オルガン|アコーディオン|マリンバ)";
+const JOIN = "\\s*(?:\\band\\b|&|\\+|,|/|\\bwith\\b|\\bund\\b|\\bet\\b|と|・)\\s*";
+const PAIR_RE = new RegExp(`${STRING_NAME}${JOIN}${OTHER_NAME}|${OTHER_NAME}${JOIN}${STRING_NAME}`, "i");
 const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano version|for piano solo)(?= |$)|ピアノソロ|ピアノ独奏/;
 /** ピアノ独奏の編曲だけを載せるチャンネル（題名に「ピアノ」と書かれないことがある） */
 const PIANO_CHANNELS = new Set(["rousseau", "kassia"]);
@@ -315,7 +319,7 @@ export function isForeignInstrument(videoTitle: string, channelTitle: string, w:
   if (!w.scoring || w.scoring === "piano") return false;
   const n = normalize(videoTitle);
   const m = FOREIGN_RE.exec(n);
-  if (m && !STRINGS_RE.test(n) && !normalize(w.title.en).includes(m[1])) return true;
+  if (m && !PAIR_RE.test(videoTitle) && !normalize(w.title.en).includes(m[1])) return true;
   return PIANO_SOLO_RE.test(n) || PIANO_CHANNELS.has(normalize(channelTitle));
 }
 
@@ -492,8 +496,8 @@ export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterab
     if (s.workConflict) continue;
     // 作曲家だけが合う動画（同じ作曲家の別の曲）は出さない（2026-12-22。違う曲を出すより、出さない方がよい）
     if (!fitsWork(c.title, c.channelTitle, w)) continue;
-    // 作曲家が題名にも説明文にも無い動画は、作品番号が合うときだけ（ストラヴィンスキーの「プルチネッラ」など、同じ名前の別の曲を選ばない）
-    if (!s.composerMatch && catalogStatus(normalize(c.title), w) !== "match") continue;
+    // 作曲家が題名にも説明文にも無い動画は、作曲家ごとの番号（BWV・K. など。Op. は作曲家をまたいで重なる）が合うときだけ（ストラヴィンスキーの「プルチネッラ」など、同じ名前の別の曲を選ばない）
+    if (!s.composerMatch && catalogStatus(normalize(c.title), { ...w, catalog: w.catalog.filter((x) => x.type !== "op" && x.type !== "woo") }) !== "match") continue;
     if (s.score < minScore) continue;
     scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, views: c.views });
   }
