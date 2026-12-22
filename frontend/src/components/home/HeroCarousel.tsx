@@ -9,25 +9,28 @@ import { curatorPath, heroSlides, heroThumbSize, heroThumbSrc, pagePaths, type H
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 
-// トップページのメインビジュアル。
-// 2026-12-19 運営者の指示で、3.5 秒ごとに切り替わるスライドをやめ、指でスワイプする形に作り直した。
-// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋サービスの小窓（全部を一度に見せる固定の並び）。
-// - スマホと iPad の縦（lg 未満）は正方形、パソコン幅（lg 以上）は 16:9 の横長。
-//   幅 768〜1023 で横長にすると画像が低くなり、文字が画像の主役に重なるため、正方形にそろえた（2026-12-22）
+// トップページのメインビジュアル。見本はホロライブの公式ショップ（shop.hololivepro.com）のトップ。
+// 【運営者の指示】この動きと見え方を変えない（2026-12-22「この感じは無くすな」。docs/decisions/0023）。
+// 特に、下の小窓は「1 列・指で横に流せる・今の 1 枚が真ん中・端が切れて続きがある」形を守る。2 段や固定の並びにしない。
+// 型: センターモードのカルーセル（左右の次の画像が端からのぞく）＋無限ループ＋同じ動きで連動する小窓の列。
+// - 大きな画像は、スマホ（md 未満）は正方形、md 以上は 16:9 の横長で幅 626px（見本と同じ）
 // - 自動では進まない（自分でスワイプ・矢印・小窓で動かす）。自動で動かないので一時停止ボタンは要らない
-// - 前後に複製の組を1つずつ並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
-// - 下の小窓は「どんなサービスがあるか」が一目で分かる入口（2026-12-22 運営者の指示）。専用の切り抜きに短い名前を付け、
-//   めくらなくても全部見えるように並べる（スマホは 4 列 2 段、パソコン幅は 1 列）。
-//   押すとその画像へ移り、大きな画像の説明とボタンから各ページへ進む（見本にした店の小窓と同じ。説明を読む前に飛ばさない）
+// - 大きな画像も小窓も、指で流すとその列だけがついて動き、離すと 1 枚進んで、もう片方も一緒に動く
+// - 前後に複製の組を並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
+// - 小窓は「どんなサービスがあるか」が一目で分かる入口。専用の切り抜きに短い名前を添える。
+//   押すとその画像へ移り、大きな画像の説明とボタンから各ページへ進む（説明を読む前に飛ばさない）
 
 const DRAG_START_PX = 8; // これより動いたら、横か縦かを決める
-const SWIPE_RATIO = 0.15; // 画像の幅の 15% 以上動かしたら次へ
+const SWIPE_RATIO = 0.15; // 大きな画像: 幅の 15% 以上動かしたら次へ
+const THUMB_SWIPE_RATIO = 0.35; // 小窓: 1 つぶんの 35% 以上流したら次へ（小さいので、押したつもりの指のぶれで動かない広さにする）
 const FLICK_SPEED = 0.4; // 速く払ったら（px/ms）短くても次へ
 
 // スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
 // 「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
 const slideHref = (key: HeroSlideKey, locale: Locale) =>
   key === "web" ? navGroupHref("web", locale) : localizedPath(locale, key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
+
+type Row = "main" | "thumbs";
 
 export default function HeroCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -36,18 +39,22 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   // 複製の組・本物の組・複製の組の 3 組を並べる。本物の組は total〜2*total-1
   const loop = [...heroSlides, ...heroSlides, ...heroSlides];
   const last = loop.length - 1;
+  // 小窓は小さく、広い画面では左右に何個も見えるので、さらに外側へ 1 組ずつ足す（どの位置でも端が途切れない）。
+  // 小窓 k は、大きな画像の k - total と同じ位置
+  const thumbLoop = [...heroSlides, ...loop, ...heroSlides];
 
   const [pos, setPos] = useState(total);
   const [animate, setAnimate] = useState(true);
-  const [dragX, setDragX] = useState(0);
+  const [dragged, setDragged] = useState<{ row: Row; x: number } | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLUListElement>(null);
-  const drag = useRef<{ id: number; x: number; y: number; t: number; axis: "x" | "y" | null } | null>(null);
+  const drag = useRef<{ row: Row; id: number; x: number; y: number; t: number; axis: "x" | null } | null>(null);
   const suppressClick = useRef(false);
 
   const current = ((pos % total) + total) % total;
+  const thumbPos = pos + total;
 
   // キーボードで動かしたとき、フォーカスを新しい今の画像（またはその小窓）へ移す。
   // 隠れた画像にフォーカスが残らないようにするため
@@ -58,10 +65,10 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       const link = trackRef.current.children[pos]?.querySelector("a");
       if (link && link !== focused) link.focus({ preventScroll: true });
     } else if (thumbsRef.current?.contains(focused)) {
-      const button = thumbsRef.current.children[current]?.querySelector("button");
+      const button = thumbsRef.current.children[total * 2 + current]?.querySelector("button");
       if (button && button !== focused) button.focus({ preventScroll: true });
     }
-  }, [pos, current]);
+  }, [pos, current, total]);
 
   // 「動きを減らす」設定なら、動きのアニメーションを付けない
   useEffect(() => {
@@ -86,9 +93,9 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
         setPos(total + (((target % total) + total) % total));
         return;
       }
-      if (target < 0 || target > last) {
-        // 連打で端を越えそうなときは、先に真ん中の組へ戻してから動かす
-        const shift = target < 0 ? total : -total;
+      if (target < 1 || target > last - 1) {
+        // 連打で端に着きそうなときは、先に真ん中の組へ戻してから動かす（いちばん端では、隣にのぞく画像が無いため）
+        const shift = target < 1 ? total : -total;
         setAnimate(false);
         setPos(pos + shift);
         requestAnimationFrame(() =>
@@ -105,13 +112,6 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     [last, pos, reduceMotion, total],
   );
 
-  // 小窓を押したとき。左右の近い方から回って、その画像へ移る
-  function goToSlide(i: number) {
-    let step = (i - current + total) % total;
-    if (step > total / 2) step -= total;
-    if (step !== 0) goTo(pos + step);
-  }
-
   // 動き終わって複製の組にいたら、真ん中の組の同じ画像へ見えないまま戻す
   function handleTransitionEnd(event: React.TransitionEvent) {
     if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
@@ -126,46 +126,51 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     return (items[1] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft;
   }
 
-  function handlePointerDown(event: React.PointerEvent) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), axis: null };
+  function handlePointerDown(event: React.PointerEvent, row: Row) {
+    // 2 本目の指は無視する（流している途中で触れても、1 本目の動きを最後まで続ける）
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // 前の「離した」が届いていなければ、先に元の 1 枚へ戻す
+    cancelDrag();
+    drag.current = { row, id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now(), axis: null };
     suppressClick.current = false;
   }
 
   function handlePointerMove(event: React.PointerEvent) {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
+    if (event.pointerType !== "touch" && event.buttons === 0) {
+      // 「離した」が届かないまま、マウスのボタンやペンが離れていた（列の外で離した・右クリックのメニューが開いたなど）
+      cancelDrag();
+      return;
+    }
     const dx = event.clientX - d.x;
     const dy = event.clientY - d.y;
     if (!d.axis) {
       if (Math.abs(dx) < DRAG_START_PX && Math.abs(dy) < DRAG_START_PX) return;
       // 縦に動かしたときはページのスクロールに任せる
-      d.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (d.axis === "y") {
+      if (Math.abs(dy) >= Math.abs(dx)) {
         drag.current = null;
         return;
       }
+      d.axis = "x";
       event.currentTarget.setPointerCapture(event.pointerId);
       setAnimate(false);
       suppressClick.current = true;
     }
-    setDragX(dx);
+    setDragged({ row: d.row, x: dx });
   }
 
-  function finishDrag(event: React.PointerEvent) {
+  // 流すのをやめて、元の 1 枚を真ん中に戻す（どこでやめても、列がずれたまま止まらないようにする）
+  function cancelDrag() {
     const d = drag.current;
     drag.current = null;
-    if (!d || d.id !== event.pointerId || d.axis !== "x") return;
-    const dx = event.clientX - d.x;
-    const speed = Math.abs(dx) / Math.max(1, performance.now() - d.t);
-    const step = measureStep(trackRef.current) || 1;
-    const slideWidth = (trackRef.current?.children[0] as HTMLElement | undefined)?.offsetWidth ?? step;
-    let moved = 0;
-    if (Math.abs(dx) > slideWidth * SWIPE_RATIO || (speed > FLICK_SPEED && Math.abs(dx) > 20)) {
-      moved = Math.max(1, Math.min(2, Math.round(Math.abs(dx) / step)));
-      moved *= dx < 0 ? 1 : -1;
-    }
-    setDragX(0);
+    if (d?.axis !== "x") return;
+    settle(0);
+  }
+
+  // 指の分のずれを消し、moved 枚だけ動かす
+  function settle(moved: number) {
+    setDragged(null);
     goTo(pos + moved);
     // クリックが起きなかったときに、次のキーボード操作を止めないよう戻しておく
     window.setTimeout(() => {
@@ -173,7 +178,26 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     }, 0);
   }
 
-  // スワイプの直後のクリックでリンクに飛ばないようにする
+  // 端末の都合で途中で取り消されたとき。流し始めに中の画像から列へ受け持ちを移したときの知らせは、列自身のものではないので数えない
+  function handleInterrupted(event: React.PointerEvent) {
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
+    if (drag.current?.id === event.pointerId) cancelDrag();
+  }
+
+  function finishDrag(event: React.PointerEvent) {
+    const d = drag.current;
+    if (!d || d.id !== event.pointerId) return;
+    drag.current = null;
+    if (d.axis !== "x") return;
+    const dx = event.clientX - d.x;
+    const speed = Math.abs(dx) / Math.max(1, performance.now() - d.t);
+    // どれだけ流しても、1 回で進むのは 1 枚（見本と同じ）
+    const far = d.row === "main" ? measureStep(trackRef.current) * SWIPE_RATIO : measureStep(thumbsRef.current) * THUMB_SWIPE_RATIO;
+    const swiped = Math.abs(dx) > far || (speed > FLICK_SPEED && Math.abs(dx) > 20);
+    settle(swiped ? (dx < 0 ? 1 : -1) : 0);
+  }
+
+  // スワイプの直後のクリックで、リンクに飛んだり小窓を押したことになったりしないようにする
   function handleClickCapture(event: React.MouseEvent) {
     if (suppressClick.current) {
       event.preventDefault();
@@ -193,10 +217,19 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   }
 
   const moving = animate && !reduceMotion;
-  // --w は画像の幅、--g は画像の間。% は列の幅（＝画面の幅）に対する割合
-  const trackStyle = {
-    transform: `translateX(calc(50% - var(--w) / 2 - ${pos} * (var(--w) + var(--g)) + ${dragX}px))`,
-  };
+  // --w は 1 枚の幅、--g は間。% は列の幅（＝画面の幅）に対する割合。k 番目を真ん中に置く
+  const rowStyle = (row: Row, k: number) => ({
+    transform: `translateX(calc(50% - var(--w) / 2 - ${k} * (var(--w) + var(--g)) + ${dragged?.row === row ? dragged.x : 0}px))`,
+  });
+  const rowHandlers = (row: Row) => ({
+    onPointerDown: (event: React.PointerEvent) => handlePointerDown(event, row),
+    onPointerMove: handlePointerMove,
+    onPointerUp: finishDrag,
+    onPointerCancel: handleInterrupted,
+    onLostPointerCapture: handleInterrupted,
+    onClickCapture: handleClickCapture,
+  });
+  const rowMotion = moving ? "transition-transform duration-500 ease-out" : "";
 
   return (
     // 紺の地では共通のフォーカスの印（紺の線）が見えないため、この中の部品は内側にゴールドの線を引く（紺の地で 5.11:1）
@@ -204,16 +237,10 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       <div className="relative overflow-clip">
         <div
           ref={trackRef}
-          className={`flex touch-pan-y select-none gap-[var(--g)] [--g:10px] [--w:min(68.5%,420px)] md:[--g:20px] md:[--w:min(49%,720px)] ${
-            moving ? "transition-transform duration-500 ease-out" : ""
-          }`}
-          style={trackStyle}
+          className={`flex touch-pan-y select-none gap-[var(--g)] [--g:10px] [--w:min(68.5%,333px)] md:[--g:20px] md:[--w:626px] ${rowMotion}`}
+          style={rowStyle("main", pos)}
           onTransitionEnd={handleTransitionEnd}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
-          onClickCapture={handleClickCapture}
+          {...rowHandlers("main")}
         >
           {loop.map((slide, k) => {
             const i = k % total;
@@ -244,7 +271,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   className="group relative block overflow-hidden rounded-tag bg-navy focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
                 >
                   <picture>
-                    {image.srcMobile && <source media="(max-width: 1023px)" srcSet={withBasePath(image.srcMobile)} />}
+                    {image.srcMobile && <source media="(max-width: 767px)" srcSet={withBasePath(image.srcMobile)} />}
                     {/* 静的書き出しのため next/image の最適化は使えない */}
                     <img
                       src={withBasePath(image.src)}
@@ -256,13 +283,13 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       fetchPriority={k === total ? "high" : "auto"}
                       decoding="async"
                       style={image.focus ? { objectPosition: image.focus } : undefined}
-                      className="aspect-square w-full object-cover lg:aspect-video"
+                      className="aspect-square w-full object-cover md:aspect-video"
                     />
                   </picture>
                   {/* 文字を読みやすくするための暗いグラデーション。スマホは見出しが3行になることがあるので画像の上まで伸ばし、パソコンは下側だけ */}
-                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent lg:h-2/3 lg:via-navy/45" aria-hidden="true" />
-                  <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6 lg:pb-5 xl:pb-6">
-                    <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px] lg:text-[24px] xl:text-[30px]">{copy.title}</p>
+                  <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-navy/90 via-navy/60 to-transparent md:h-2/3 md:via-navy/45" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white md:px-7 md:pb-6">
+                    <p className="text-balance [overflow-wrap:anywhere] [word-break:keep-all] font-brand text-[21px] leading-tight md:text-[30px]">{copy.title}</p>
                     <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-white/90 md:text-sm">{copy.catchCopy}</p>
                     <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-card px-4 py-2 text-[12px] font-semibold text-navy transition-colors group-hover:bg-paper md:mt-4 md:px-5 md:text-[13px]">
                       {copy.cta}
@@ -298,36 +325,47 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
         </button>
       </div>
 
-      {/* サービスの小窓。8 つとも一度に見える（スマホは 4 列 2 段） */}
-      <ul ref={thumbsRef} className="mx-auto mt-4 grid max-w-[1120px] grid-cols-4 gap-x-2 gap-y-2.5 px-3 md:mt-6 md:grid-cols-8 md:gap-x-4 md:px-6">
-        {heroSlides.map((slide, i) => {
-          const active = i === current;
-          const name = t.thumbs[slide.key];
-          return (
-            <li key={slide.key} className="min-w-0">
-              <button
-                type="button"
-                onClick={() => goToSlide(i)}
-                aria-label={`${name} ${t.goTo(i + 1, t.slides[slide.key].title)}`}
-                aria-current={active ? "true" : undefined}
-                className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                <img
-                  src={withBasePath(heroThumbSrc(slide.key))}
-                  width={heroThumbSize.width}
-                  height={heroThumbSize.height}
-                  alt=""
-                  draggable={false}
-                  decoding="async"
-                  className={`aspect-[4/3] w-full rounded-tag object-cover ring-card transition-shadow group-hover:ring-2 ${active ? "ring-[3px]" : ""}`}
-                />
-                <span className={`mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white lg:text-[13px] ${active ? "font-bold" : ""}`}>{name}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {/* サービスの小窓。大きな画像と同じ動きで流れ、今の 1 枚がいつも真ん中に来る（1 列。端は切れて続きが見える） */}
+      <div className="mt-2.5 overflow-clip md:mt-7">
+        <ul
+          ref={thumbsRef}
+          className={`flex touch-pan-y select-none gap-[var(--g)] [--g:10px] [--w:75px] md:[--g:20px] md:[--w:176px] ${rowMotion}`}
+          style={rowStyle("thumbs", thumbPos)}
+          {...rowHandlers("thumbs")}
+        >
+          {thumbLoop.map((slide, k) => {
+            const i = k % total;
+            const real = k >= total * 2 && k < total * 3;
+            const name = t.thumbs[slide.key];
+            return (
+              <li key={k} className="w-[var(--w)] shrink-0" aria-hidden={real ? undefined : true}>
+                <button
+                  type="button"
+                  // Tab で止まるのは今の 1 枚だけ（画面の外の小窓にフォーカスが行かないように）。ほかへは左右の矢印キーで移る
+                  tabIndex={real && i === current ? 0 : -1}
+                  onClick={() => goTo(k - total)}
+                  aria-label={`${name} ${t.goTo(i + 1, t.slides[slide.key].title)}`}
+                  aria-current={real && i === current ? "true" : undefined}
+                  className="group block w-full rounded-tag pb-1.5 text-center focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                  <img
+                    src={withBasePath(heroThumbSrc(slide.key))}
+                    width={heroThumbSize.width}
+                    height={heroThumbSize.height}
+                    alt=""
+                    draggable={false}
+                    decoding="async"
+                    className="aspect-square w-full rounded-tag object-cover transition-opacity group-hover:opacity-85 md:aspect-video"
+                  />
+                  {/* 長い言語の名前は、小窓より左右に 4px ずつはみ出してよい（間は 10px） */}
+                  <span className={`-mx-1 mt-1.5 block whitespace-nowrap text-[11px] leading-tight text-white md:text-[13px] ${k === thumbPos ? "font-bold" : ""}`}>{name}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       {/* 切り替えたら、今の画像を読み上げる */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">

@@ -7,7 +7,7 @@ export type ImageKey = "home" | "scores" | "bowing" | "lessons" | "recording" | 
 
 export type SiteImage = {
   src: string; // public/ からのパス（basePath は withBasePath で付ける）
-  srcMobile?: string; // トップのスライドで、正方形で出す幅（1024px 未満）だけ別の構図にするときの正方形の画像
+  srcMobile?: string; // トップのスライドで、正方形で出す幅（768px 未満）だけ別の構図にするときの正方形の画像
   width: number;
   height: number;
   // 細長く切り抜くとき（下層ページの見出し画像）に残したい位置（CSS の object-position。例: "50% 30%"）
