@@ -8,7 +8,7 @@ import { ConditionBadges, SectionHeading } from "@/components/business/BusinessP
 import { businessHeroImages } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
 import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
-import { businessLocales } from "@/data/business";
+import { businessLocales, businessPaths } from "@/data/business";
 import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
 import { pagePaths } from "@/data/site";
@@ -23,13 +23,13 @@ import { personalToc } from "@/data/pageToc";
 type Props = { params: Promise<{ locale: string }> };
 
 // 個人向けのホームページ制作（2026-12-10 の整理で /business/web/ の販売ページの中身をここへ移した。決定は docs/decisions/0013）。
-// 並び: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 一律料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
+// 並び（2026-12-22 に組み直し。docs/decisions/0024）: 1 約束 → 2 AI への頼み方 → 3 相談 → 4 作っている人 → 5 デザイン → 6 料金と範囲 → 7 公開後の手順 → 8 質問・流れ・申し込み
 // - 申込ボタンは最初の画面と最後の 2 か所だけ（デザインのカードには体験版へのリンクだけを置く）
 // - 受付状況・いまの価格はデータベースの実数だけ（部品 WebCampaign がページを開いたときに読む）。読み込めないときは数字を出さない
 // - 申込フォーム（/business/web/apply/）は日本語だけ。英語のページは概要・3つのデザイン・日本語のページへの案内だけ
 // - AI の訴求は「無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する」の範囲だけ（docs/web-business/11）
 // - 事例は STRAURA 自身のサイトだけ（自社サイトの事例と明記）。お客様の声は 0 件のため出さない
-// デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md（カード・ネイビー・ゴールドは見出しの線だけ）
+// デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md のカード・ネイビーに、この LP だけの色（lp-*。docs/decisions/0024）を足す
 export function generateStaticParams() {
   return businessLocales.map((locale) => ({ locale }));
 }
@@ -57,30 +57,53 @@ export default async function Page({ params }: Props) {
     <Container width="wide" className="py-8 lg:py-12">
       <PageToc locale="ja" items={personalToc} />
       <SalesViewTracker product="web" />
-      {/* 1 メッセージ: 最初の画面に、いまの価格と申込ボタン（申込ボタン 1 か所目） */}
-      <section aria-labelledby="ws-title" className="overflow-hidden rounded-card border border-line bg-card">
-        <div className="grid lg:grid-cols-[1.2fr_1fr]">
-          <div className="px-6 py-7 sm:px-10 sm:py-9">
-        {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
-        <p className="text-[13px] font-semibold tracking-wide text-muted">
-          {t.hero.eyebrow.split(" ").map((word, i) => (
-            <Fragment key={`${word}-${i}`}>
-              {i > 0 && " "}
-              <span className="inline-block whitespace-nowrap">{word}</span>
-            </Fragment>
-          ))}
-        </p>
-        {/* 語の切れ目（titleParts）でだけ改行する。320px でも1つの区切りが1行に収まるよう、スマホは 28px */}
-        <h1 id="ws-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[40px]">
-          {t.hero.titleParts.map((part) => (
-            <span key={part} className="inline-block">
-              {part}
-            </span>
-          ))}
-        </h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.hero.lead}</p>
-        <ConditionBadges items={t.hero.badges} className="mt-4" />
-        <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
+      {/*
+        2026-12-22 向山さんの依頼で組み直した LP（docs/decisions/0024）。
+        読む順：1 約束（することと、手に入るもの）→ 2 AI への頼み方 → 3 相談できる → 4 作っている人 → 5 デザイン → 6 料金と範囲 → 7 公開後の手順 → 8 質問・流れ・申し込み
+        使った型（web-design-review の型の辞書）：最初の画面「手書き風下線」（見せ場はここだけ）、スクロール「マーカーを引く」（動かさない印）、乗せたとき「画像ズーム」（デザインのカード）
+        見た目の一言：「夜明けの練習室」＝深い紺に、朝焼けのオレンジがさす。色はこの LP だけの lp-coral・lp-glow・lp-cream
+      */}
+      {/* 1 約束：最初の画面で「何をしたら、何が手に入るか」と、いまの価格・申込ボタン（申込ボタン 1 か所目） */}
+      <section aria-labelledby="ws-title" className="overflow-hidden rounded-card bg-navy text-white">
+        <div className="grid lg:grid-cols-[1.25fr_1fr]">
+          <div className="px-6 py-8 sm:px-10 sm:py-12">
+            {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
+            <p className="text-[13px] font-semibold tracking-wide text-white/75">
+              {t.hero.eyebrow.split(" ").map((word, i) => (
+                <Fragment key={`${word}-${i}`}>
+                  {i > 0 && " "}
+                  <span className="inline-block whitespace-nowrap">{word}</span>
+                </Fragment>
+              ))}
+            </p>
+            {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・PC 56px） */}
+            <h1 id="ws-title" className="mt-3 text-balance text-[34px] font-bold leading-[1.18] tracking-[-0.01em] sm:text-[48px] lg:text-[56px]">
+              {t.hero.titleParts.map((part, i) =>
+                i === t.hero.titleParts.length - 1 ? (
+                  // 型：手書き風下線（最後の一語の下に、朝焼けの色の線を一度だけ引く。動きを減らす設定では最初から引いてある）
+                  <span key={part} className="relative inline-block text-lp-glow">
+                    {part}
+                    <svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none" className="lp-underline absolute -bottom-1.5 left-0 h-3 w-full">
+                      <path d="M2 8 C 50 2, 120 2, 198 6" pathLength="1" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                ) : (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ),
+              )}
+            </h1>
+            <p className="mt-5 max-w-2xl text-[16px] leading-[1.8] text-white/90 sm:text-[17px]">{t.hero.lead}</p>
+            <h2 className="sr-only">{t.promise.heading}</h2>
+            <ul className="mt-6 grid gap-3">
+              {t.promise.items.map((p) => (
+                <li key={p.when} className="grid gap-0.5 border-t border-white/15 pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
+                  <span className="text-[14px] font-bold text-lp-glow">{p.when}</span>
+                  <span className="text-[17px] font-bold leading-snug sm:text-[19px]">{p.get}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
@@ -94,15 +117,19 @@ export default async function Page({ params }: Props) {
             className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
           />
         </div>
+        <div className="bg-lp-cream px-6 py-5 text-ink sm:px-10">
+          <ConditionBadges items={t.hero.badges} />
+          <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
+        </div>
       </section>
 
-      {/* 2 AI の使用例（架空の例と明示。動きは付けない） */}
+      {/* 2 AI への頼み方（架空の例と明示。動きは付けない） */}
       <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
-        <SectionHeading id="ws-ai">{t.aiExamples.heading}</SectionHeading>
-        <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{t.aiExamples.lead}</p>
+        <LpHeading id="ws-ai">{t.aiExamples.heading}</LpHeading>
+        <p className="mt-3 max-w-3xl text-[15px] leading-[1.8] sm:text-[16px]">{t.aiExamples.lead}</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.map((ex) => (
-            <li key={ex.user} className="grid gap-2 rounded-control border border-line bg-paper p-4 text-[14px] leading-relaxed">
+            <li key={ex.user} className="grid gap-2 rounded-control bg-lp-cream p-4 text-[14px] leading-relaxed">
               <p className="ml-auto max-w-[90%] rounded-control bg-navy px-3 py-2 text-white">
                 <span className="sr-only">{t.aiExamples.userLabel}: </span>
                 {ex.user}
@@ -117,9 +144,77 @@ export default async function Page({ params }: Props) {
         <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
       </section>
 
-      {/* 3 制作内容: 含まれるもの・載せたい内容の選択・3つのデザイン・含まれないもの */}
+      {/* 3 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
+      <section aria-labelledby="ws-consult" className="mt-6 rounded-card border-2 border-lp-coral bg-card px-6 py-6 sm:px-10 sm:py-8">
+        <LpHeading id="ws-consult">{t.consult.heading}</LpHeading>
+        <p className="mt-3 max-w-3xl text-[15px] leading-[1.8] sm:text-[16px]">{t.consult.lead}</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {t.consult.topics.map((topic) => (
+            <li key={topic} className="rounded-full bg-lp-cream px-4 py-2 text-[14px] font-bold text-navy">
+              {topic}
+            </li>
+          ))}
+        </ul>
+        {/* 型：マーカーを引く（動かさない。約束の範囲を示す一文だけ） */}
+        <p className="mt-5 text-[15px] leading-[1.8]">
+          <mark className="box-decoration-clone bg-lp-glow/35 px-1 font-bold text-ink">{t.consult.scope}</mark>
+        </p>
+        <p className="mt-2 text-[14px] leading-relaxed">
+          {t.consult.more}{" "}
+          <Link href={localizedPath("ja", businessPaths.advisory)} className="font-semibold text-lp-coral underline">
+            {t.consult.moreLink}
+          </Link>
+        </p>
+      </section>
+
+      {/* 4 作っている人（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
+      <section aria-labelledby="ws-works" className={`mt-6 ${card}`}>
+        <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
+        <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="rounded-control border border-line bg-paper p-5">
+            <h3 className="text-[15px] font-bold">{t.works.siteName}</h3>
+            <p className="mt-2 text-[14px] leading-relaxed">{t.works.siteBody}</p>
+          </div>
+          <div className="rounded-control border border-line p-5">
+            <h3 className="text-[13px] font-semibold text-muted">{t.works.creatorHeading}</h3>
+            <p className="mt-1 text-[15px] font-bold">
+              {t.works.creatorName}
+              <span className="ml-2 text-[13px] font-normal text-muted">{t.works.creatorRole}</span>
+            </p>
+            <p className="mt-2 text-[14px] leading-relaxed">{t.works.creatorBody}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
+      <DesignList
+        locale="ja"
+        heading={t.designs.heading}
+        lead={t.designs.lead}
+        demoLabel={t.designs.demo}
+        forLabel={tpl.labels.for}
+      />
+
+      {/* 6 料金と範囲：一律料金（数字はデータベースの実数だけ）・含まれるもの・載せたい内容の確かめ・含まれないもの */}
       <div className={`mt-6 ${card}`}>
-        <section aria-labelledby="ws-includes">
+        <section id="pricing" aria-labelledby="ws-pricing" className="scroll-mt-32">
+          <LpHeading id="ws-pricing">{t.pricing.heading}</LpHeading>
+          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.pricing.lead}</p>
+          <div className="mt-5">
+            <CampaignStatusBlock />
+          </div>
+          <PriceTable />
+          <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.pricing.note}</p>
+          <p className="mt-4 text-[14px] leading-relaxed">
+            {t.pricing.custom}{" "}
+            <Link href={company} className="font-semibold text-navy underline">
+              {t.pricing.customLink}
+            </Link>
+          </p>
+        </section>
+
+        <section aria-labelledby="ws-includes" className="mt-8">
           <SectionHeading id="ws-includes">{t.includes.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.includes.lead}</p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -177,35 +272,9 @@ export default async function Page({ params }: Props) {
         </section>
       </div>
 
-      {/* 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
-      <DesignList
-        locale="ja"
-        heading={t.designs.heading}
-        lead={t.designs.lead}
-        demoLabel={t.designs.demo}
-        forLabel={tpl.labels.for}
-      />
-
       <div className={`mt-6 ${card}`}>
-        {/* 4 一律料金（受付状況と料金表。数字はデータベースの実数だけ） */}
-        <section id="pricing" aria-labelledby="ws-pricing" className="scroll-mt-32">
-          <SectionHeading id="ws-pricing">{t.pricing.heading}</SectionHeading>
-          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.pricing.lead}</p>
-          <div className="mt-5">
-            <CampaignStatusBlock />
-          </div>
-          <PriceTable />
-          <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.pricing.note}</p>
-          <p className="mt-4 text-[14px] leading-relaxed">
-            {t.pricing.custom}{" "}
-            <Link href={company} className="font-semibold text-navy underline">
-              {t.pricing.customLink}
-            </Link>
-          </p>
-        </section>
-
-        {/* 5 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
-        <section aria-labelledby="ws-update" className="mt-8">
+        {/* 7 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
+        <section aria-labelledby="ws-update">
           <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
           <ol className="mt-5 grid gap-3 text-[14px] leading-relaxed">
@@ -226,27 +295,7 @@ export default async function Page({ params }: Props) {
           </ul>
         </section>
 
-        {/* 6 事例（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
-        <section aria-labelledby="ws-works" className="mt-8">
-          <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
-          <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="rounded-control border border-line bg-paper p-5">
-              <h3 className="text-[15px] font-bold">{t.works.siteName}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed">{t.works.siteBody}</p>
-            </div>
-            <div className="rounded-control border border-line p-5">
-              <h3 className="text-[13px] font-semibold text-muted">{t.works.creatorHeading}</h3>
-              <p className="mt-1 text-[15px] font-bold">
-                {t.works.creatorName}
-                <span className="ml-2 text-[13px] font-normal text-muted">{t.works.creatorRole}</span>
-              </p>
-              <p className="mt-2 text-[14px] leading-relaxed">{t.works.creatorBody}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 7 よくある質問 */}
+        {/* 8 よくある質問 */}
         <section aria-labelledby="ws-faq" className="mt-8">
           <SectionHeading id="ws-faq">{t.faq.heading}</SectionHeading>
           <div className="mt-4 grid gap-2">
@@ -277,8 +326,8 @@ export default async function Page({ params }: Props) {
           </ol>
         </section>
 
-        <section aria-labelledby="ws-cta" className="mt-8 rounded-control border-2 border-navy bg-subtle p-5 sm:p-6">
-          <h2 id="ws-cta" className="text-[16px] font-bold">
+        <section aria-labelledby="ws-cta" className="mt-8 rounded-control bg-lp-cream p-5 sm:p-7">
+          <h2 id="ws-cta" className="text-[19px] font-bold leading-snug text-navy sm:text-[22px]">
             {t.cta.heading}
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed">{t.cta.body}</p>
@@ -300,6 +349,19 @@ export default async function Page({ params }: Props) {
         </p>
       </div>
     </Container>
+  );
+}
+
+// この LP の大きな見出し（区画の主役。本文との差を大きく：スマホ 22px・PC 30px）。「、」のあとでだけ折り返す
+function LpHeading({ id, children }: { id: string; children: string }) {
+  return (
+    <h2 id={id} className="text-[22px] font-bold leading-snug text-navy sm:text-[30px]">
+      {children.split(/(?<=、)/).map((part) => (
+        <span key={part} className="inline-block">
+          {part}
+        </span>
+      ))}
+    </h2>
   );
 }
 

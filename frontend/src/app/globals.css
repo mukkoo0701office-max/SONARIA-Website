@@ -35,6 +35,18 @@
   /* 入力の誤り（文字・枠）。白地で 6.6:1、誤りの背景 --rgb-error-bg の上で 6.1:1 */
   --rgb-error: 180 35 24;
   --rgb-error-bg: 253 238 238;
+
+  /*
+   * 個人向けホームページ制作の LP（/business/web/personal/）だけで使う色（2026-12-22 向山さんの依頼。docs/decisions/0024）。
+   * サイト全体の色の決まりは変えない。ほかのページでは使わない（tests/lpColors.test.mjs）。
+   * 見た目の一言：「夜明けの練習室」＝深い紺に、朝焼けのオレンジがさす
+   * - lp-coral #c2410c：申込ボタンの地・大事な一語。白い文字と 5.2:1、lp-cream の上の文字として 4.8:1
+   * - lp-glow #ff9a6b：紺の地の上の強調の文字・手書き風の下線。紺 #182b45 の上で 6.9:1
+   * - lp-cream #fff4e6：区画の地。紺の文字と 13.2:1
+   */
+  --rgb-lp-coral: 194 65 12;
+  --rgb-lp-glow: 255 154 107;
+  --rgb-lp-cream: 255 244 230;
 }
 
 @layer base {
@@ -228,4 +240,26 @@ html.admin-root[data-standalone-nav] {
  */
 aside:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;
+}
+
+/*
+ * 個人向けの LP（/business/web/personal/）の見せ場：型「手書き風下線」（docs/decisions/0024）。
+ * 見出しの最後の一語の下に、線を一度だけ引く（700ms・cubic-bezier(0.23,1,0.32,1)・300ms 待ってから）。
+ * 動かすのは線の描きはじめの位置（stroke-dashoffset）だけ。動きを減らす設定では、最初から引いてある。
+ */
+.lp-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lp-underline-draw 700ms cubic-bezier(0.23, 1, 0.32, 1) 300ms forwards;
+}
+@keyframes lp-underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-underline path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

@@ -22,9 +22,11 @@ test("売り場の目次の行き先は、ページの見出しの id と同じ�
   ];
   for (const [name, items, src] of pages) {
     assert.equal(new Set(items.map((i) => i.id)).size, items.length, `${name}: id が重なっている`);
-    for (const { id } of items) assert.equal(src.split(`<SectionHeading id="${id}">`).length, 2, `${name}: 見出し ${id} が 1 つではない`);
+    // 見出しは SectionHeading か、個人向けの LP の大きな見出し LpHeading（2026-12-22。docs/decisions/0024）
+    const heading = (id) => [`<SectionHeading id="${id}">`, `<LpHeading id="${id}">`].find((h) => src.includes(h)) ?? `<SectionHeading id="${id}">`;
+    for (const { id } of items) assert.equal(src.split(heading(id)).length, 2, `${name}: 見出し ${id} が 1 つではない`);
     // 個人向けのデザインの一覧は、日英で共通の部品（ファイルの後ろ）にあるので、呼び出している場所で並びを比べる
-    const at = items.map(({ id }) => src.indexOf(id === "ws-designs" ? "<DesignList" : `<SectionHeading id="${id}">`));
+    const at = items.map(({ id }) => src.indexOf(id === "ws-designs" ? "<DesignList" : heading(id)));
     assert.deepEqual(at, [...at].sort((a, b) => a - b), `${name}: 目次の並びが本文と違う`);
   }
 });
