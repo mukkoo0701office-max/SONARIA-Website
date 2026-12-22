@@ -764,9 +764,9 @@ if (SERVICE_ROLE_KEY) {
   let studentId = null;
 
   await check("レッスン: 新規登録は承認待ちで保存。必須の検査・二重送信は 1 件", async () => {
-    assert.equal((await lessonPost({ action: "register", name: "", email: "x", phone: "1", instrument: "violin", consent: true })).status, 400);
+    assert.equal((await lessonPost({ action: "register", name: "", email: "x", phone: "1", instrument: "violin", consent: true, candidates: [{ day: jstDay(57), from: "10:00", to: "22:00" }] })).status, 400);
     const key = crypto.randomUUID();
-    const body = { action: "register", locale: "ja", name: "山田　花子", email: "hanako@example.com", phone: "090-1234-5678", instrument: "violin", note: "初めてです", consent: true };
+    const body = { action: "register", locale: "ja", name: "山田　花子", email: "hanako@example.com", phone: "090-1234-5678", instrument: "violin", note: "初めてです", consent: true, candidates: [{ day: jstDay(57), from: "10:00", to: "22:00" }] };
     assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
     assert.equal((await lessonPost(body, { key, ip: "198.51.100.201" })).status, 200);
     assert.equal(psql("select count(*) from public.students where email = 'hanako@example.com'"), "1");
@@ -1011,7 +1011,7 @@ if (SERVICE_ROLE_KEY) {
     fetch(`${API_URL}/functions/v1/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.250", "x-sonaria-test": token }, body: JSON.stringify(body) });
 
   await check("レッスン: 生徒の削除。予約申請も削除・これからの確定レッスンは取り消し。領収書は残る", async () => {
-    const body = { action: "register", locale: "ja", name: "佐藤 次郎", kana: "さとう じろう", email: "jiro@example.com", phone: "080-5555-6666", instrument: "cello", consent: true };
+    const body = { action: "register", locale: "ja", name: "佐藤 次郎", kana: "さとう じろう", email: "jiro@example.com", phone: "080-5555-6666", instrument: "cello", consent: true, candidates: [{ day: jstDay(55), from: "10:00", to: "22:00" }] };
     assert.equal((await lessonPost(body, { ip: "198.51.100.220" })).status, 200);
     const sid = psql("select id from public.students where email = 'jiro@example.com'");
     assert.equal(psql(`select name_kana from public.students where id = '${sid}'`), "さとう じろう");
@@ -1039,7 +1039,7 @@ if (SERVICE_ROLE_KEY) {
   });
 
   await check("レッスン: 新規の生徒の初回は 1,000 円・2 回目から契約の値段。確定のメールにレッスン場所（自宅／その他）。その他は覚える", async () => {
-    const body = { action: "register", locale: "ja", name: "鈴木 三郎", kana: "すずき さぶろう", email: "saburo@example.com", phone: "070-7777-8888", instrument: "violin", studentType: "new", consent: true };
+    const body = { action: "register", locale: "ja", name: "鈴木 三郎", kana: "すずき さぶろう", email: "saburo@example.com", phone: "070-7777-8888", instrument: "violin", studentType: "new", consent: true, candidates: [{ day: jstDay(56), from: "10:00", to: "22:00" }] };
     assert.equal((await lessonPost(body, { ip: "198.51.100.230" })).status, 200);
     const sid = psql("select id from public.students where email = 'saburo@example.com'");
     assert.equal(psql(`select student_type from public.students where id = '${sid}'`), "new");
@@ -1123,15 +1123,19 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql("select use_count from public.lesson_places where label = '高橋さんのお宅'"), before);
   });
 
-  await check("レッスン: 希望日の無い古い登録を同じ送信で送り直すと申請ができる。却下すると回答待ちの申請を閉じる", async () => {
+  await check("レッスン: 希望日の無い登録は受付で断る（2026-12-22）。同じ送信で希望日を付けて送り直すと登録と申請ができる。却下すると回答待ちの申請を閉じる", async () => {
     const key = crypto.randomUUID();
     const base = { action: "register", locale: "ja", name: "中村 五郎", kana: "なかむら ごろう", email: "goro@example.com", phone: "090-5555-1212", instrument: "cello", studentType: "existing", consent: true };
-    assert.equal((await lessonPost(base, { key, ip: "198.51.100.250" })).status, 200);
-    const sid = psql("select id from public.students where email = 'goro@example.com'");
-    assert.equal(psql(`select count(*) from public.lesson_requests where student_id = '${sid}'`), "0");
+    for (const candidates of [undefined, []]) {
+      const r = await lessonPost(candidates ? { ...base, candidates } : base, { key, ip: "198.51.100.250" });
+      assert.equal(r.status, 400);
+      assert.deepEqual(await r.json(), { error: "invalid", errors: ["candidates:no_candidates"] });
+    }
+    assert.equal(psql("select count(*) from public.students where email = 'goro@example.com'"), "0");
     const withDates = { ...base, candidates: [{ day: jstDay(45), from: "10:00", to: "22:00" }] };
     assert.equal((await lessonPost(withDates, { key, ip: "198.51.100.250" })).status, 200);
     assert.equal((await lessonPost(withDates, { key, ip: "198.51.100.250" })).status, 200);
+    const sid = psql("select id from public.students where email = 'goro@example.com'");
     assert.equal(psql(`select count(*) from public.lesson_requests where student_id = '${sid}'`), "1");
     assert.equal(psql("select count(*) from public.students where email = 'goro@example.com'"), "1");
     assert.equal([200, 204].includes((await rpc("admin_lesson_set_student_status", { p_student: sid, p_status: "rejected", p_note: null })).status), true);
@@ -1349,7 +1353,7 @@ if (SERVICE_ROLE_KEY) {
   });
 
   await check("テスト送信: 生徒登録 → 承認で TS-0001（一般の番号を消費しない）。予約申請の予定に【テスト】", async () => {
-    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 一郎", email: "t3@example.com", phone: "090-0000-4321", instrument: "viola", consent: true })).json();
+    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 一郎", email: "t3@example.com", phone: "090-0000-4321", instrument: "viola", consent: true, candidates: [{ day: jstDay(14), from: "10:00", to: "20:00" }] })).json();
     assert.ok(reg.test?.studentId, JSON.stringify(reg));
     const args = { p_student: reg.test.studentId, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
     const a = await rpc("admin_lesson_approve_student", args);
@@ -1375,7 +1379,7 @@ if (SERVICE_ROLE_KEY) {
 
   await check("ツアー: 管理人のログインで送るとテスト。管理人でない人は断る", async () => {
     const asTour = async (email, pass) =>
-      fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}`, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.252", "x-sonaria-test": "admin" }, body: JSON.stringify({ action: "register", locale: "ja", name: "ツアー 花子", email: "tour@example.com", phone: "090-0000-7777", instrument: "cello", consent: true }) });
+      fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}`, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.252", "x-sonaria-test": "admin" }, body: JSON.stringify({ action: "register", locale: "ja", name: "ツアー 花子", email: "tour@example.com", phone: "090-0000-7777", instrument: "cello", consent: true, candidates: [{ day: jstDay(15), from: "10:00", to: "20:00" }] }) });
     assert.equal((await asTour("someone@example.com", "someone-pass-123456")).status, 403);
     assert.equal(psql("select count(*) from public.students where email = 'tour@example.com'"), "0");
     const r = await asTour("admin@example.com", "admin-pass-123456");
@@ -1392,8 +1396,9 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(r.status, 200);
     const s = (await r.json()).summary;
     // 2026-12-19: 「生徒登録と一緒の希望日」のテスト送信で、生徒と申請が 1 件ずつ増えた
+    // 2026-12-22: 登録には希望日が要るので、試験 一郎とツアー 花子の登録でも申請が 1 件ずつできる（一郎は予約の分と合わせて 2 件）
     assert.equal(s.students.length, 3);
-    assert.equal(s.requests.length, 2);
+    assert.equal(s.requests.length, 4);
     assert.ok(s.submissions.every((x) => x.receipt));
     assert.equal(s.submissions.length, 1);
   });
@@ -1403,7 +1408,7 @@ if (SERVICE_ROLE_KEY) {
     assert.notEqual((await someone("rpc/admin_delete_test_data", { method: "POST", body: "{}" })).status, 200);
     const before = Number(psql("select count(*) from public.submissions where not is_test")) + Number(psql("select count(*) from public.students where not is_test"));
     const c = await (await rpc("admin_test_data_counts", {})).json();
-    assert.deepEqual(c, { submissions: 1, students: 3, requests: 2 });
+    assert.deepEqual(c, { submissions: 1, students: 3, requests: 4 });
     const d = await rpc("admin_delete_test_data", {});
     assert.equal(d.status, 200, await d.clone().text());
     assert.deepEqual(await (await rpc("admin_test_data_counts", {})).json(), { submissions: 0, students: 0, requests: 0 });

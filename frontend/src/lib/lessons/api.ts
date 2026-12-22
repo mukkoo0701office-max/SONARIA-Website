@@ -3,7 +3,7 @@ import { trackEvent } from "@/lib/analytics";
 import { submitEndpoint, supabaseRest } from "@/lib/orders/submit";
 import type { ManagedLesson } from "./manage";
 
-export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "no_match" | "error";
+export type LessonSendResult = "sent" | "not_connected" | "rate_limited" | "invalid" | "no_dates" | "no_match" | "error";
 
 // 同じ内容の再送（連打・通信エラー後の再試行）は同じ送信 ID にして、サーバー側で 1 件にまとめる
 const keys = new Map<string, string>();
@@ -71,8 +71,10 @@ export async function sendLesson(payload: Record<string, unknown>): Promise<Less
     }
     if (res.status === 429) return "rate_limited";
     if (res.status === 400) {
-      const j = (await res.json().catch(() => ({}))) as { error?: string };
-      return j.error === "no_match" ? "no_match" : "invalid";
+      const j = (await res.json().catch(() => ({}))) as { error?: string; errors?: unknown };
+      if (j.error === "no_match") return "no_match";
+      // 希望日なしの登録は受付で断る（2026-12-22）。何が足りないかを画面に出すため分けて返す
+      return Array.isArray(j.errors) && j.errors.includes("candidates:no_candidates") ? "no_dates" : "invalid";
     }
     return "error";
   } catch {

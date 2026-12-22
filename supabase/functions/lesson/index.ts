@@ -111,9 +111,11 @@ Deno.serve(async (req) => {
       const kana = str(body.kana, 100); // ふりがな（任意。予約のときの照合に使う）
       // 新規の生徒か、STRAURA の前から習っている生徒か（2026-12-19。新規だけ初回のレッスンが 1,000 円）。古い画面からの送信は空のまま
       const studentType = body.studentType === "new" || body.studentType === "existing" ? body.studentType : null;
-      // 登録と一緒に送る希望日（2026-12-19。登録したらそのまま予約へ）。古い画面からの送信は希望日なし
-      const withDates = Array.isArray(body.candidates) && body.candidates.length > 0;
-      const badDates = withDates ? checkCandidates(body.candidates, todayInTokyo(new Date())) : null;
+      // 登録と一緒に送る希望日（2026-12-19。登録したらそのまま予約へ）。
+      // 2026-12-22 運営者の決定: 受付の側でも希望日を必須にする。希望日なしの新しい登録は断る（candidates:no_candidates）。
+      // 登録済みの生徒の予約（request）と、確定メールのリンク（manage_*）は今までどおり
+      const badDates = checkCandidates(body.candidates, todayInTokyo(new Date()));
+      const withDates = !badDates;
       const errors = [!name && "name", !EMAIL.test(email) && "email", !digits && "phone", !instrument && "instrument", body.consent !== true && "consent", badDates && `candidates:${badDates}`].filter(Boolean);
       if (errors.length) return json(400, { error: "invalid", errors }, origin);
       const r = (await sql`select private.lesson_register(${ip}, ${key}::uuid, ${name}, ${nameKey(name)}, ${email}, ${phone}, ${digits}, ${instrument}, ${note}, ${locale}, ${max}::int) as r`)[0] as { r: string };

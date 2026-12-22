@@ -61,8 +61,11 @@ function parseDays(s) {
 
 const scenarios = {
   async register() {
-    const r = await send("lesson", { action: "register", locale: "ja", name, email, phone, instrument: "violin", note: "テスト送信（Claude）", consent: true });
+    // 登録には希望日が要る（2026-12-22 受付でも必須）
+    const days = parseDays(env.DAYS);
+    const r = await send("lesson", { action: "register", locale: "ja", name, email, phone, instrument: "violin", note: "テスト送信（Claude）", consent: true, candidates: days });
     out(`### 生徒登録（${name}・電話 ${phone}）`);
+    out(`- 希望日: ${days.map((x) => `${x.day} ${x.from}〜${x.to}`).join(" ／ ")}`);
     out(`- 管理画面: ${r.test.adminUrl}`);
     out(`- 次にやること: 契約を入れて「承認して生徒番号を発行」（テストの番号は TS-xxxx）`);
   },

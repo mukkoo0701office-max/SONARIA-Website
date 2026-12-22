@@ -132,6 +132,7 @@ const ja = {
     notConnected: "送信の準備中です。お手数ですが、お問い合わせからご連絡ください。",
     rateLimited: "短い時間に送信が続いたため、受け付けを止めています。時間をおいてお試しください。",
     invalid: "入力内容を受け付けられませんでした。内容を確認してください。",
+    noDates: "レッスンの希望日が入っていません。「修正する」を押して、希望日を 1 日以上選んでください。",
     error: "送信できませんでした。通信状況を確認して、もう一度お試しください。",
   },
 };
@@ -263,6 +264,7 @@ const en: LessonCopy = {
     notConnected: "Sending is not available yet. Please contact us instead.",
     rateLimited: "Too many submissions in a short time. Please try again later.",
     invalid: "We could not accept the request. Please check your details.",
+    noDates: "No preferred lesson dates were included. Press \"Edit\" and choose at least one date.",
     error: "Could not send. Please check your connection and try again.",
   },
 };
