@@ -60,3 +60,6 @@ for (const r of rows) r.pdfs = r.pdfLinks.map((u) => ({ u, ...size.get(u) }));
 writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), live, rows }));
 const c = (f) => rows.filter(f).length;
 console.log(JSON.stringify({ works: rows.length, live: live?.length, page200: c((r) => r.page === 200), video: vids.length, noVideo: c((r) => !r.video), rpcError: c((r) => r.videoStatus !== 200), oembedNg: c((r) => r.oembed && r.oembed.status !== 200), pdfs: links.length, pdfNg: [...size.values()].filter((s) => s.status !== 200).length }));
+// ログにも 1 作品 1 行で出す（添付ファイルを取り出せない環境から読むため）。公開ページに出ている情報だけ
+for (const r of rows) console.log(["ROW", r.id, r.video?.video_id ?? "-", r.oembed?.title ?? r.video?.title ?? "-", r.oembed?.author ?? "-"].join("\t").replace(/[\r\n]+/g, " "));
+for (const r of rows) for (const f of r.pdfs) console.log(["PDF", r.id, f.u, f.bytes, f.type].join("\t"));
