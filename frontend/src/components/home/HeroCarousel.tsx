@@ -317,7 +317,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                   onClick={() => goTo(k - total)}
                   aria-label={`${name} ${t.goTo(i + 1, t.slides[slide.key].title)}`}
                   aria-current={real && i === current ? "true" : undefined}
-                  className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold"
+                  className="group block w-full rounded-tag pb-1.5 text-center focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-gold"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                   <img

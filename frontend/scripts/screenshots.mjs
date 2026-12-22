@@ -1375,12 +1375,24 @@ async function heroThumbRow(page) {
       check(`${width}: pressing a thumb ${count} to the left centers it`, f.now === 9 - count && Math.abs(f.centerOff) <= 2, JSON.stringify(f));
       check(`${width}: swipes and presses never leave the page`, page.url().endsWith("/ja/"), page.url());
       if (touch) {
-        // 小窓の上で縦に指を動かしたら、ページがスクロールする
-        const y0 = await page.evaluate(() => window.scrollY);
-        await cdp.send("Input.synthesizeScrollGesture", { x: width / 2, y: press[1], yDistance: -200, gestureSourceType: "touch" });
-        await page.waitForTimeout(300);
-        const y1 = await page.evaluate(() => window.scrollY);
-        check(`${width}: vertical swipe on the thumb row scrolls the page`, y1 > y0 + 100, `${y0} -> ${y1}`);
+        // 小窓・大きな画像の上で縦に指を動かしたら、ページがスクロールする（横に流す仕組みが、縦の動きを止めていない）。
+        // 見出しの上は、この確かめ方そのものが効いているかの比べ用
+        const imageBox = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
+        const headBox = await page.locator("h1").boundingBox();
+        for (const [name, y] of [["heading (control)", headBox.y + 20], ["thumb row", press[1]], ["big image", imageBox.y + imageBox.height / 2]]) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+          await page.waitForTimeout(200);
+          await down(width / 2, y);
+          for (let i = 1; i <= 12; i++) {
+            await move(width / 2, y - i * 12);
+            await page.waitForTimeout(25);
+          }
+          const scrolled = await page.evaluate(() => window.scrollY);
+          await up();
+          await page.waitForTimeout(600);
+          const g = await state();
+          check(`${width}: vertical swipe on the ${name} scrolls the page and keeps the slide`, scrolled > 60 && g.now === f.now, `scrollY=${scrolled} now=${g.now}/${f.now}`);
+        }
       }
       await context.close();
     }

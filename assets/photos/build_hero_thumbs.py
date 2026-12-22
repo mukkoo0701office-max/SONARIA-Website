@@ -18,7 +18,7 @@ SIZE = (360, 270)
 
 # key: (元の写真, 左, 上, 幅, 明るさ)。高さは幅の 3/4
 CROPS = {
-    "home": ("recital-room-bright.jpg", 660, 250, 700, 1.0),
+    "home": ("recital-room-bright.jpg", 560, 165, 900, 1.0),
     "scores": ("home-card-scores.jpg", 330, 60, 440, 1.0),
     "lessons": ("lesson-desk-music-stand.jpg", 0, 0, 640, 1.35),
     "bowing": ("violin-and-bow-on-score.jpg", 0, 480, 750, 1.0),
