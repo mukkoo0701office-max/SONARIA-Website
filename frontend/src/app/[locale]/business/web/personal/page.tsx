@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
-import { businessHeroImages } from "@/data/images";
+import { businessHeroImages, personalLpImages, type SiteImage } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
 import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales, businessPaths } from "@/data/business";
@@ -107,7 +107,16 @@ export default async function Page({ params }: Props) {
               {t.promise.items.map((p) => (
                 <li key={p.when} className="grid gap-0.5 border-t border-white/15 pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
                   <span className="text-[14px] font-bold text-lp-glow">{p.when}</span>
-                  <span className="text-[17px] font-bold leading-snug sm:text-[19px]">{p.get}</span>
+                  {/* 文節の切れ目（<wbr>）でだけ折り返す。keep-all は Safari でも効くので、iPhone でも 1〜2 字だけの行が出ない */}
+                  <span className="text-[17px] font-bold leading-snug [word-break:keep-all] sm:text-[19px]">
+                    {p.get.map((part, i) => (
+                      <Fragment key={`${p.when}-${i}`}>
+                        {part}
+                        <wbr />
+                      </Fragment>
+                    ))}
+                    {p.note ? <span className="mt-1 block text-[13px] font-semibold text-white/75">{p.note}</span> : null}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -133,7 +142,7 @@ export default async function Page({ params }: Props) {
       {/* 2 AI への頼み方（架空の例と明示。動きは付けない） */}
       <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
         <LpHeading id="ws-ai">{t.aiExamples.heading}</LpHeading>
-        <p className="mt-3 max-w-3xl text-[15px] leading-[1.8] sm:text-[16px]">{t.aiExamples.lead}</p>
+        <LeadWithImage image={personalLpImages.ask}>{t.aiExamples.lead}</LeadWithImage>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.map((ex) => (
             <li key={ex.user} className="grid gap-2 rounded-control bg-lp-cream p-4 text-[14px] leading-relaxed">
@@ -148,13 +157,14 @@ export default async function Page({ params }: Props) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
+        <p className="mt-4 text-[14px] font-semibold leading-relaxed">{t.aiExamples.saveNote}</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
       </section>
 
       {/* 3 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
       <section aria-labelledby="ws-consult" className="mt-6 rounded-card border-2 border-lp-coral bg-card px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-consult">{t.consult.heading}</LpHeading>
-        <p className="mt-3 max-w-3xl text-[15px] leading-[1.8] sm:text-[16px]">{t.consult.lead}</p>
+        <LeadWithImage image={personalLpImages.consult}>{t.consult.lead}</LeadWithImage>
         <ul className="mt-4 flex flex-wrap gap-2">
           {t.consult.topics.map((topic) => (
             <li key={topic} className="rounded-full bg-lp-cream px-4 py-2 text-[14px] font-bold text-navy">
@@ -339,7 +349,13 @@ export default async function Page({ params }: Props) {
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed">{t.cta.body}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <ButtonLink href={applyHref(apply, undefined, "sales")}>{t.cta.button}</ButtonLink>
+            {/* 申し込みのボタンだけ朝焼けのオレンジ（Muse の案 #531：オレンジは見出しの下線・ボタン・約束の頭の言葉だけに絞る）。白文字 5.18:1。指を乗せたときは暗くして、明るくしない */}
+            <Link
+              href={applyHref(apply, undefined, "sales")}
+              className="tactile inline-flex min-h-12 items-center justify-center gap-1 rounded-button border border-lp-coral bg-lp-coral px-6 py-3 text-[14px] font-semibold text-white hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              {t.cta.button}
+            </Link>
             <Link href={company} className="text-[13px] font-semibold text-navy underline">
               {t.cta.custom}
             </Link>
@@ -356,6 +372,29 @@ export default async function Page({ params }: Props) {
         </p>
       </div>
     </Container>
+  );
+}
+
+/**
+ * 区画の説明文と挿絵（2026-12-23 Muse の画像）。スマホは説明文の上に横長の帯（3:1）、
+ * md 以上は説明文の右に小さく置く。スクロールを長くしないため、帯は低く保つ。
+ */
+function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }; children: ReactNode }) {
+  return (
+    <div className="mt-3 grid gap-4 md:grid-cols-[minmax(0,1fr)_16rem] md:items-center">
+      <p className="max-w-3xl text-[15px] leading-[1.8] sm:text-[16px]">{children}</p>
+      {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+      <img
+        src={withBasePath(image.src)}
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        style={image.focus ? { objectPosition: image.focus } : undefined}
+        className="order-first aspect-[3/1] w-full rounded-control object-cover md:order-none md:aspect-[3/2]"
+      />
+    </div>
   );
 }
 
