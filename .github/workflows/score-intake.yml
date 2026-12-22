@@ -10,9 +10,8 @@ on:
       - "tools/score-acquisition/**"
       - ".github/workflows/score-intake.yml"
   workflow_dispatch:
-  # GPT がキューを毎時更新するため、照合と取得リストも定期的に作り直す（main にマージ後に有効）
-  schedule:
-    - cron: "17 */3 * * *"
+  # 3時間ごとの定期の起動は 2026-12-22 に止めた（運営者の「はい」。キューは 12/6 から更新がなく、12/13 から失敗が続いていた）。
+  # 手動の起動（Run workflow）は残す。戻すときは、先に Tools の段で pikepdf を入れる（intake.py が structcheck.py 経由で使う）
 
 permissions:
   contents: write
