@@ -162,7 +162,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
       await page.locator("[data-note-confetti]").waitFor({ state: "detached" });
       check(`${vp}: record day shows the new-record mark`, (await board.locator("span", { hasText: /^新記録$/ }).count()) >= 1);
       await page.getByRole("button", { name: "もう一度祝う" }).click();
-      check(`${vp}: celebrate again replays`, (await page.locator("[data-note-confetti]").count()) === 1);
+      const replayed = await page.locator("[data-note-confetti]").waitFor({ timeout: 2000 }).then(() => true, () => false);
+      check(`${vp}: celebrate again replays`, replayed);
       await page.locator("[data-note-confetti]").waitFor({ state: "detached" });
       await page.reload({ waitUntil: "domcontentloaded" });
       await board.waitFor();

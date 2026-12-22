@@ -227,6 +227,7 @@ export default function AnalyticsView() {
                 ]}
                 format={n}
                 marks={marks}
+                pending={gran === "day" ? { points: 2, label: rc.pending } : undefined}
               />
               <h3 className="mt-5 text-[14px] font-bold">{t.analytics.dailyTable}</h3>
               <table id="an-daily" className="mt-2 w-full border-collapse text-left text-[13px]">

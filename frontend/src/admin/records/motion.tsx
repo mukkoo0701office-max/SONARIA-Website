@@ -49,11 +49,11 @@ export function CountUp({ value, format, ms = 900 }: { value: number; format: (n
 }
 
 // 音符2種と紙片。並びは番号から決める（開くたびに同じ。乱数を使わない）
-const PIECES = Array.from({ length: 30 }, (_, i) => {
-  const k = (i * 37) % 30;
+const PIECES = Array.from({ length: 48 }, (_, i) => {
+  const k = (i * 37) % 48;
   return {
-    left: (k / 30) * 100 + ((i * 7) % 3),
-    delay: (i * 53) % 500,
+    left: (k / 48) * 100 + ((i * 7) % 3),
+    delay: (i * 53) % 700,
     ms: 1700 + ((i * 97) % 800),
     dx: ((i * 41) % 90) - 45,
     turn: ((i * 67) % 2 ? 1 : -1) * (180 + ((i * 59) % 300)),

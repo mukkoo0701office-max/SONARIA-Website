@@ -6,6 +6,7 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import { exactDailyVisitors, todoCounts, lastDays, trafficByDay } from "../aggregate";
 import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
+import { recordCopy } from "../records/copy";
 import { RecordStrip } from "../records/RecordBoard";
 import { useTrafficHistory } from "../records/useHistory";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
@@ -106,8 +107,6 @@ export default function DashboardView() {
             <StatTile label={t.todo.inProgress} value={fmtNumber(todo.inProgress, locale)} tone="neutral" href={`${adminRoutes.inquiries}?todo=inProgress`} />
           </div>
         </section>
-        {/* 型：自己ベストの帯。やることの下に置き、操作の邪魔をしない。記録が読めないときは出さない */}
-        {history.days && <RecordStrip days={history.days} />}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
           {/* GA4 につながっていないときだけ「未接続」を出す（0 を本当の数字と取り違えないため。以前は接続の有無に関係なく「デモ」と出ていた） */}
           <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
@@ -118,6 +117,9 @@ export default function DashboardView() {
           <StatTile label={t.dashboard.dueSoon} value={fmtNumber(dueSoon.length, locale)} sub={t.dashboard.within7} tone={dueSoon.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?due=soon&sort=dueDate`} />
           <StatTile label={t.dashboard.teacherPending} value={fmtNumber(teacherPending.length, locale)} tone={teacherPending.length ? "info" : "neutral"} href={adminRoutes.teachers} />
         </div>
+
+        {/* 型：自己ベストの帯。あとから読めて割り込んでも、上の「やること」と件数のタイルが動かない位置に置く。記録が読めないときは出さない */}
+        {history.days && <RecordStrip days={history.days} />}
 
         {/* アクセスと締切を横に並べる（PC 幅。2026-12-13 に売上のグラフとシステムのお知らせを外したため並びを組み直した） */}
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
@@ -130,6 +132,7 @@ export default function DashboardView() {
                 { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: traffic.visitors },
               ]}
               format={(n) => fmtNumber(Math.round(n), locale)}
+              pending={{ points: 2, label: recordCopy[locale].pending }}
             />
           </Card>
           <Card title={t.dashboard.deadlines} id="dash-actions">

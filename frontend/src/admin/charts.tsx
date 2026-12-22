@@ -119,18 +119,19 @@ function useBoxWidth(initial: number) {
 /** グラフの中の記録の印（その系列の index の点に、金の輪と短い文字を付ける） */
 export type ChartMark = { seriesKey: string; index: number; label: string };
 
-/** 折れ線（時系列）。十字線とツールチップ付き。実寸で描く。1 本目の下は薄く塗る */
-export function LineChart(props: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[] }) {
-  const { title, labels, series, format } = props;
+/** 折れ線（時系列）。十字線とツールチップ付き。実寸で描く。1 本目の下は薄く塗る。pending は末尾の集計中の点の数（そこへ向かう線を点線にして、途中の数字を「落ちた」と見せない） */
+export function LineChart(props: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[]; pending?: { points: number; label: string } }) {
+  const { title, labels, series, format, pending } = props;
   return (
     <ChartFrame title={title} table={<DataTable labels={labels} series={series} format={format} />}>
       <LinePlot {...props} />
       <Legend series={series} />
+      {pending && pending.points > 0 && <p className="mt-1 text-[12px] text-muted">{pending.label}</p>}
     </ChartFrame>
   );
 }
 
-function LinePlot({ title, labels, series, format, height = 220, marks = [] }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[] }) {
+function LinePlot({ title, labels, series, format, height = 220, marks = [], pending }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; marks?: ChartMark[]; pending?: { points: number; label: string } }) {
   const [hover, setHover] = useState<number | null>(null);
   const id = useId();
   const { ref, width: W } = useBoxWidth(640);
@@ -141,6 +142,9 @@ function LinePlot({ title, labels, series, format, height = 220, marks = [] }: {
   const x = (i: number) => PAD.left + (labels.length <= 1 ? iw / 2 : (i / (labels.length - 1)) * iw);
   const y = (v: number) => PAD.top + ih - (v / max) * ih;
   const tickEvery = Math.max(1, Math.ceil(labels.length / Math.max(3, Math.floor(iw / 62))));
+
+  // 実線で描く最後の点
+  const solid = Math.max(0, labels.length - 1 - (pending?.points ?? 0));
 
   function onMove(e: React.PointerEvent<SVGRectElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -170,9 +174,16 @@ function LinePlot({ title, labels, series, format, height = 220, marks = [] }: {
         {series[0] && series[0].values.length > 1 && (
           <polygon fill={series[0].color} opacity={0.08} points={`${x(0)},${PAD.top + ih} ${series[0].values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} ${x(series[0].values.length - 1)},${PAD.top + ih}`} />
         )}
-        {series.map((s) => (
-          <polyline key={s.key} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
-        ))}
+        {series.map((s) => {
+          const pt = (v: number, i: number) => `${x(i)},${y(v)}`;
+          const line = { fill: "none", stroke: s.color, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" } as const;
+          return (
+            <g key={s.key}>
+              <polyline {...line} points={s.values.slice(0, solid + 1).map(pt).join(" ")} />
+              {solid < s.values.length - 1 && <polyline {...line} strokeDasharray="1 5" points={s.values.map(pt).slice(solid).join(" ")} />}
+            </g>
+          );
+        })}
         {marks.map((m) => {
           const s = series.find((x) => x.key === m.seriesKey);
           if (!s || m.index < 0 || m.index >= s.values.length) return null;

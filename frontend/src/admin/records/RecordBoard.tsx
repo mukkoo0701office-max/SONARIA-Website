@@ -85,7 +85,7 @@ function Dynamics({ days }: { days: DailyTraffic[] }) {
             >
               {s.mark}
             </span>
-            <span className={`whitespace-nowrap text-[11px] tabular-nums ${s.reachedOn ? "text-white" : "text-white/75"}`}>{people(s.at)}</span>
+            <span className={`whitespace-nowrap text-[11px] tabular-nums ${s.reachedOn ? "text-white" : "text-white/75"}`}>{n(s.at)}</span>
             <span className="sr-only">{s.reachedOn ? c.reached(date(s.reachedOn)) : c.notReached}</span>
           </li>
         ))}
@@ -195,12 +195,10 @@ export function RecordStrip({ days }: { days: DailyTraffic[] }) {
   const r = dayRecord(days, "visitors");
   if (!r) return null;
   return (
-    <Link href={adminRoutes.analytics} className="mb-4 block min-w-0 rounded-card bg-navy px-5 py-4 text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+    <Link href={adminRoutes.analytics} className="mt-4 block min-w-0 rounded-card bg-navy px-5 py-4 text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
       <span className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <span className="min-w-0">
-          <span className="block text-[13px] text-white/80">
-            {c.title}・{c.dayVisitors}
-          </span>
+          <span className="block text-[13px] text-white/80">{c.strip}</span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-[34px] font-bold leading-tight">{people(r.best.value)}</span>
             <span className="text-[13px] text-white/80">{date(r.best.date)}</span>
