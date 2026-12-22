@@ -180,6 +180,19 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: home shows the record strip`, (await page.locator('a[href$="/admin/analytics/"]', { hasText: "自己ベスト" }).count()) === 1);
   await noOverflow(page, `${vp} dashboard record`);
   await shot(page, `${vp}-record-home`);
+  // 動き（数字が駆け上がる・紙吹雪）は写真では伝わらないので、スマホ幅だけ短い動画にも残す
+  if (vp === "mobile") {
+    const film = await browser.newContext({ viewport, locale: "ja-JP", recordVideo: { dir: "/tmp/film", size: viewport } });
+    const p = await film.newPage();
+    await p.goto(`${base}/admin/`, { waitUntil: "networkidle" });
+    await p.locator("button", { hasText: "デモデータで画面を確認する" }).click();
+    await p.waitForURL(/\/admin\/dashboard\//);
+    await p.goto(`${base}/admin/analytics/?demo_ga=new`, { waitUntil: "domcontentloaded" });
+    await p.locator('section[aria-labelledby="an-record"]').waitFor();
+    await p.waitForTimeout(4000);
+    await film.close();
+    await p.video().saveAs(`${outDir}/admin-mobile-record-new.webm`);
+  }
   // 動きを減らす設定では、数字は最初から最後の値・紙吹雪なし
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => localStorage.removeItem("sonaria-admin-record-seen"));
