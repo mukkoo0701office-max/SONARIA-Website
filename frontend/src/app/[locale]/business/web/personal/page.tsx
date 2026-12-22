@@ -65,7 +65,7 @@ export default async function Page({ params }: Props) {
       */}
       {/* 1 約束：最初の画面で「何をしたら、何が手に入るか」と、いまの価格・申込ボタン（申込ボタン 1 か所目） */}
       <section aria-labelledby="ws-title" className="overflow-hidden rounded-card bg-navy text-white">
-        <div className="grid lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid lg:grid-cols-[1.5fr_1fr]">
           <div className="px-6 py-8 sm:px-10 sm:py-12">
             {/* 空白の位置でだけ改行する（幅320で「個人向／け」と1字だけ残らないように） */}
             <p className="text-[13px] font-semibold tracking-wide text-white/75">
@@ -76,8 +76,8 @@ export default async function Page({ params }: Props) {
                 </Fragment>
               ))}
             </p>
-            {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・PC 56px） */}
-            <h1 id="ws-title" className="mt-3 text-balance text-[34px] font-bold leading-[1.18] tracking-[-0.01em] sm:text-[48px] lg:text-[56px]">
+            {/* 語の切れ目（titleParts）でだけ改行する。いちばん伝えたい一行なので、本文との差を大きく（スマホ 34px・PC 52px） */}
+            <h1 id="ws-title" className="mt-3 text-balance text-[34px] font-bold leading-[1.18] tracking-[-0.01em] sm:text-[48px] lg:text-[52px]">
               {t.hero.titleParts.map((part, i) =>
                 i === t.hero.titleParts.length - 1 ? (
                   // 型：手書き風下線（最後の一語の下に、朝焼けの色の線を一度だけ引く。動きを減らす設定では最初から引いてある）

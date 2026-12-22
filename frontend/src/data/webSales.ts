@@ -390,7 +390,7 @@ const entryJa: WebEntryCopy = {
     personal: {
       label: "個人向け",
       title: "自分の AI で、思いどおりに直せるホームページ",
-      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作で、公開後はご自身の AI で直していけます。",
+      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
       badges: ["一律料金", "STRAURA への月額なし"],
       link: "個人向けを見る",
     },
@@ -432,7 +432,7 @@ const entryEn: WebEntryCopy = {
     personal: {
       label: "For individuals",
       title: "A website you can update the way you want, with your own AI",
-      body: "A one-price website built from three designs. After launch, you can ask your own AI assistant to draft updates. Applications in Japanese only.",
+      body: "A one-price website built from three designs. You can ask the person who built it how to word your requests. Applications in Japanese only.",
       badges: ["One price", "No monthly fee to STRAURA"],
       link: "See the individual package",
     },
