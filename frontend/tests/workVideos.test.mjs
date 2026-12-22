@@ -466,6 +466,10 @@ test("別の楽器だけの編曲は外す。伴奏の編成の違い・ピア�
   assert.ok(isForeignInstrument("Haydn: String Quartet Op. 76 No. 3 (Saxophone Quartet)", "Someone", { ...vn, scoring: "string-quartet" }));
   assert.ok(!isForeignInstrument("Bach Cello Suite No. 1 for Cello and Guitar", "Someone", suite));
   assert.ok(!isForeignInstrument("クライスラー 愛の悲しみ ヴァイオリンとギター", "Someone", vn));
+  assert.ok(!fitsWork("バッハ 無伴奏チェロ組曲 第1番 BWV 1007 ギター", "Someone", suite));
+  assert.ok(isForeignInstrument("Guitar, Cello Suite No. 1", "Someone", suite));
+  assert.ok(!isForeignInstrument("愛の悲しみ ビオラとギター", "Someone", vn));
+  assert.ok(!isForeignInstrument("Vitali: Chaconne for Strings and Organ", "Someone", vn));
   // 編成の無い古い一覧では判定しない
   assert.ok(!isForeignInstrument("Liebesleid", "Rousseau", { ...vn, scoring: undefined }));
 });
@@ -506,6 +510,8 @@ test("《四季》の別の季節・愛称の無い別の四重奏曲は選ば�
   assert.ok(!fitsWork("ヴィヴァルディ「四季」より「冬」", "", summer));
   assert.ok(fitsWork("Vivaldi: The Four Seasons – Summer (L'estate)", "", summer));
   assert.ok(!fitsWork("Vivaldi Four Seasons 冬", "", summer));
+  assert.ok(fitsWork("Vivaldi Four Seasons 四季 春夏秋冬 全曲", "", summer));
+  assert.ok(fitsWork("Vivaldi Four Seasons 四季 春・夏・秋・冬", "", summer));
   assert.ok(fitsWork("Vivaldi: The Four Seasons (complete)", "", summer));
   assert.ok(fitsWork("Vivaldi Four Seasons: Spring, Summer, Autumn, Winter", "", summer));
   const emperor = work({ composer: COMPOSER.haydn, title: { en: 'String Quartet in C major "Emperor"' }, catalog: [{ type: "op", value: "76-3" }] });

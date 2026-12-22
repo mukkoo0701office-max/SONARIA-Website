@@ -238,10 +238,10 @@ export function titleTokens(title: string): string[] {
 }
 
 const SEASONS: [string, RegExp][] = [
-  ["spring", /(?:^| )(spring|primavera|printemps|fruhling)(?= |$)|[「『《]春|春[」』》]|(?:四季|seasons)[^春夏秋冬]*春/i],
-  ["summer", /(?:^| )(summer|estate|ete|sommer)(?= |$)|[「『《]夏|夏[」』》]|(?:四季|seasons)[^春夏秋冬]*夏/i],
-  ["autumn", /(?:^| )(autumn|fall|autunno|automne|herbst)(?= |$)|[「『《]秋|秋[」』》]|(?:四季|seasons)[^春夏秋冬]*秋/i],
-  ["winter", /(?:^| )(winter|inverno|hiver)(?= |$)|[「『《]冬|冬[」』》]|(?:四季|seasons)[^春夏秋冬]*冬/i],
+  ["spring", /(?:^| )(spring|primavera|printemps|fruhling)(?= |$)|[「『《]春|春[」』》]|(?:四季|seasons).*春/i],
+  ["summer", /(?:^| )(summer|estate|ete|sommer)(?= |$)|[「『《]夏|夏[」』》]|(?:四季|seasons).*夏/i],
+  ["autumn", /(?:^| )(autumn|fall|autunno|automne|herbst)(?= |$)|[「『《]秋|秋[」』》]|(?:四季|seasons).*秋/i],
+  ["winter", /(?:^| )(winter|inverno|hiver)(?= |$)|[「『《]冬|冬[」』》]|(?:四季|seasons).*冬/i],
 ];
 /** 題名にある季節の名前 */
 function seasonsIn(title: string): string[] {
@@ -307,9 +307,10 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
 // 原曲や伴奏の編成の違い（管弦楽の伴奏・弦楽合奏への編曲・歌の原曲・「ヴァイオリンとギター」など、弦楽器と組で書かれたもの）は外さない
 const FOREIGN_RE = /(?:^| )(electric guitar|guitars?|sax|saxophones?|ukulele|marimba|accordion|harmonica|music box|organ|theremin|handpan|kalimba)(?= |$)/;
 /** 弦楽器が別の楽器と組で書かれている題名（「Violin and Guitar」「guitar & cello」「ヴァイオリンとギター」） */
-const STRING_NAME = "(?:violin|viola|cello|violoncello|violine|violon|ヴァイオリン|バイオリン|ヴィオラ|チェロ)";
-const OTHER_NAME = "(?:electric guitar|guitar|sax|saxophone|marimba|accordion|harmonica|organ|ギター|サックス|オルガン|アコーディオン|マリンバ)";
-const JOIN = "\\s*(?:\\band\\b|&|\\+|,|/|\\bwith\\b|\\bund\\b|\\bet\\b|と|・)\\s*";
+const STRING_NAME = "(?:violins?|violas?|cellos?|strings?|violoncello|violine|violon|ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ|弦楽合奏|弦楽)";
+const OTHER_NAME = "(?:(?:electric |classical )?guitar|sax|saxophone|marimba|accordion|harmonica|organ|ギター|サックス|サクソフォン|オルガン|アコーディオン|マリンバ|ハーモニカ)";
+const JOIN = "\\s*(?:\\band\\b|&|\\+|\\bwith\\b|\\bund\\b|\\bet\\b|と|・)\\s*";
+const FOREIGN_JA = /ギター|サックス|サクソフォン|サキソフォン|オルガン|アコーディオン|マリンバ|ウクレレ|ハーモニカ|オルゴール/;
 const PAIR_RE = new RegExp(`${STRING_NAME}${JOIN}${OTHER_NAME}|${OTHER_NAME}${JOIN}${STRING_NAME}`, "i");
 const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano version|for piano solo)(?= |$)|ピアノソロ|ピアノ独奏/;
 /** ピアノ独奏の編曲だけを載せるチャンネル（題名に「ピアノ」と書かれないことがある） */
@@ -319,6 +320,7 @@ export function isForeignInstrument(videoTitle: string, channelTitle: string, w:
   if (!w.scoring || w.scoring === "piano") return false;
   const n = normalize(videoTitle);
   const m = FOREIGN_RE.exec(n);
+  if (FOREIGN_JA.test(videoTitle) && !PAIR_RE.test(videoTitle)) return true;
   if (m && !PAIR_RE.test(videoTitle) && !normalize(w.title.en).includes(m[1])) return true;
   return PIANO_SOLO_RE.test(n) || PIANO_CHANNELS.has(normalize(channelTitle));
 }
