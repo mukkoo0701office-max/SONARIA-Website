@@ -1353,7 +1353,7 @@ if (SERVICE_ROLE_KEY) {
   });
 
   await check("テスト送信: 生徒登録 → 承認で TS-0001（一般の番号を消費しない）。予約申請の予定に【テスト】", async () => {
-    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 一郎", email: "t3@example.com", phone: "090-0000-4321", instrument: "viola", consent: true })).json();
+    const reg = await (await testPost("lesson", { action: "register", locale: "ja", name: "【テスト】試験 一郎", email: "t3@example.com", phone: "090-0000-4321", instrument: "viola", consent: true, candidates: [{ day: jstDay(14), from: "10:00", to: "20:00" }] })).json();
     assert.ok(reg.test?.studentId, JSON.stringify(reg));
     const args = { p_student: reg.test.studentId, p_plan: "single", p_unit_price: 6000, p_monthly_fee: null, p_discount: 0, p_discount_reason: "", p_minutes: 60, p_monthly_count: null, p_ticket_count: null, p_start: jstDay(0), p_note: "" };
     const a = await rpc("admin_lesson_approve_student", args);
@@ -1379,7 +1379,7 @@ if (SERVICE_ROLE_KEY) {
 
   await check("ツアー: 管理人のログインで送るとテスト。管理人でない人は断る", async () => {
     const asTour = async (email, pass) =>
-      fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}`, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.252", "x-sonaria-test": "admin" }, body: JSON.stringify({ action: "register", locale: "ja", name: "ツアー 花子", email: "tour@example.com", phone: "090-0000-7777", instrument: "cello", consent: true }) });
+      fetch(`${API_URL}/functions/v1/lesson`, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${await signIn(email, pass)}`, "Idempotency-Key": crypto.randomUUID(), Origin: ORIGIN, "X-Forwarded-For": "198.51.100.252", "x-sonaria-test": "admin" }, body: JSON.stringify({ action: "register", locale: "ja", name: "ツアー 花子", email: "tour@example.com", phone: "090-0000-7777", instrument: "cello", consent: true, candidates: [{ day: jstDay(15), from: "10:00", to: "20:00" }] }) });
     assert.equal((await asTour("someone@example.com", "someone-pass-123456")).status, 403);
     assert.equal(psql("select count(*) from public.students where email = 'tour@example.com'"), "0");
     const r = await asTour("admin@example.com", "admin-pass-123456");
@@ -1396,8 +1396,9 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(r.status, 200);
     const s = (await r.json()).summary;
     // 2026-12-19: 「生徒登録と一緒の希望日」のテスト送信で、生徒と申請が 1 件ずつ増えた
+    // 2026-12-22: 登録には希望日が要るので、試験 一郎とツアー 花子の登録でも申請が 1 件ずつできる（一郎は予約の分と合わせて 2 件）
     assert.equal(s.students.length, 3);
-    assert.equal(s.requests.length, 2);
+    assert.equal(s.requests.length, 4);
     assert.ok(s.submissions.every((x) => x.receipt));
     assert.equal(s.submissions.length, 1);
   });

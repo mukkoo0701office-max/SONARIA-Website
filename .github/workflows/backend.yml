@@ -29,7 +29,7 @@ jobs:
           node-version: 22
 
       - name: Unit tests (validation)
-        run: node --experimental-strip-types --test supabase/tests/validate.test.mts supabase/tests/advisory.test.mts supabase/tests/teacher.test.mts supabase/tests/metricsAuth.test.mts
+        run: node --experimental-strip-types --import ./frontend/tests/resolve-ts.mjs --test supabase/tests/validate.test.mts supabase/tests/advisory.test.mts supabase/tests/teacher.test.mts supabase/tests/metricsAuth.test.mts
 
       - uses: denoland/setup-deno@v2
         with:
