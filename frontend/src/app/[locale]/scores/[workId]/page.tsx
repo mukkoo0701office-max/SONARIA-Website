@@ -268,7 +268,7 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
       <section aria-labelledby="scores" className="mt-8">
-        <h2 id="scores" className="text-lg font-bold">
+        <h2 id="scores" className="heading-rule text-lg font-bold leading-snug text-navy">
           {tw.scoresTitle}
         </h2>
         <p className="mt-1 text-xs text-muted">{usesRemotePdf ? tw.scoresLeadRemote : tw.scoresLead}</p>
@@ -359,7 +359,7 @@ export default async function WorkPage({ params }: Props) {
 
       {work.videos && work.videos.length > 0 && (
         <section aria-labelledby="videos" className="mt-8">
-          <h2 id="videos" className="text-lg font-bold">
+          <h2 id="videos" className="heading-rule text-lg font-bold leading-snug text-navy">
             {tw.videos}
           </h2>
           <ul className="mt-2 grid gap-1 text-sm">
@@ -444,7 +444,7 @@ export default async function WorkPage({ params }: Props) {
       {/* 回遊: 同じ作曲家・同じ編成の作品（生成済み HTML にリンクを含め、検索エンジンも作品ページへたどれるようにする） */}
       {sameComposer.length > 0 && (
         <section aria-labelledby="same-composer" className="mt-8">
-          <h2 id="same-composer" className="mb-3 text-lg font-bold">
+          <h2 id="same-composer" className="heading-rule text-lg font-bold leading-snug text-navy mb-3">
             {tw.sameComposerTitle(tr(c.short ?? c.name, locale))}
           </h2>
           <WorkList works={sameComposer} locale={locale} />
@@ -452,7 +452,7 @@ export default async function WorkPage({ params }: Props) {
       )}
       {sameScoring.length > 0 && (
         <section aria-labelledby="same-scoring" className="mt-8">
-          <h2 id="same-scoring" className="mb-3 text-lg font-bold">
+          <h2 id="same-scoring" className="heading-rule text-lg font-bold leading-snug text-navy mb-3">
             {tw.sameScoringTitle(instrumentation(t, work, locale))}
           </h2>
           <WorkList works={sameScoring} locale={locale} />
@@ -527,7 +527,7 @@ function Meta({ term, children }: { term: string; children: React.ReactNode }) {
 function Prose({ id, title, body }: { id: string; title: string; body: string }) {
   return (
     <section aria-labelledby={id} className="mt-8">
-      <h2 id={id} className="text-lg font-bold">
+      <h2 id={id} className="heading-rule text-lg font-bold leading-snug text-navy">
         {title}
       </h2>
       {body.split(/\n{2,}/).map((p, i) => (

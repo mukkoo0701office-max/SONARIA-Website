@@ -35,7 +35,7 @@ export default function WorkVideo({ workId, workTitle, locale }: Props) {
 
   return (
     <section aria-labelledby="performance-video" className="mt-8">
-      <h2 id="performance-video" className="text-lg font-bold">
+      <h2 id="performance-video" className="heading-rule text-lg font-bold leading-snug text-navy">
         {t.title}
       </h2>
       <div className="mt-3 max-w-[720px] overflow-hidden rounded-card border border-line bg-card">

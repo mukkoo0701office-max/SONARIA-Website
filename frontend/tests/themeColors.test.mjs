@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { seasonTone } from "../src/lib/seasonal.ts";
+import { seasonColorsOn, seasonTone } from "../src/lib/seasonal.ts";
 
 const src = new URL("../src/", import.meta.url).pathname;
 const read = (p) => fs.readFileSync(path.join(src, p), "utf8");
@@ -57,6 +57,18 @@ test("文字の読みやすさ：白・淡い面・タグの面の上で 4.5:1 �
 
 test("季節で変わるのは、細い飾りの線と淡い面の色味だけ（深い青・ロゴ・文字・ボタンは変えない）", () => {
   for (const t of tones) assert.deepEqual(Object.keys(block(seasons, `html[data-season-tone="${t}"]`)).sort(), ["--rgb-accent", "--rgb-bg"], t);
+});
+
+test("季節の差し色は、試し表示（NEXT_PUBLIC_PREVIEW=1）だけで付く。本番で付けると決まったら、この確かめも一緒に直す", () => {
+  assert.equal(seasonColorsOn, false);
+  assert.match(read("lib/seasonal.ts"), /seasonColorsOn: boolean = process\.env\.NEXT_PUBLIC_PREVIEW === "1";/);
+});
+
+test("チューナーのページ：写真の上の白い幕は、写真が真っ黒でも見出しと説明が 4.5:1 以上になる濃さ", () => {
+  const veil = /from-page\/(\d+) via-page\/(\d+) to-page"/.exec(read("app/[locale]/tools/tuner/page.tsx"));
+  assert.ok(veil);
+  const v = Math.round(255 * (Math.min(Number(veil[1]), Number(veil[2])) / 100));
+  for (const text of ["navy", "ink"]) assert.ok(ratio(base[`--rgb-${text}`], `${v} ${v} ${v}`) >= 4.5, text);
 });
 
 test("季節の区切り", () => {

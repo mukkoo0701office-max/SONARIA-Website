@@ -27,11 +27,12 @@ export default async function TunerPage({ params }: Props) {
     <div className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <img src={withBasePath(pageBanners.tuner.src)} alt="" className="h-full w-full scale-125 object-cover opacity-80 blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-paper/30 via-paper/60 to-paper" />
+        {/* 写真の上に白い幕を重ねる。見出しと説明は写真の上に直に載るので、写真のどんなに暗い所でも 4.5:1 以上になる濃さ（75%）から始め、下はページの地（白）に溶かす */}
+        <div className="absolute inset-0 bg-gradient-to-b from-page/75 via-page/80 to-page" />
       </div>
       <div className="mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12">
         <h1 className="text-[34px] font-bold leading-tight tracking-tight text-navy sm:text-[40px]">{t.pageTitle}</h1>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/80">{t.lead}</p>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed">{t.lead}</p>
         <div className="mt-7">
           <TunerMetronome copy={t} />
         </div>

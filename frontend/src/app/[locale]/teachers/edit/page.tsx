@@ -32,7 +32,7 @@ export default async function TeacherEditPage({ params }: Props) {
           { label: t.pageTitle },
         ]}
       />
-      <h1 className="mt-5 text-2xl font-bold">{t.pageTitle}</h1>
+      <h1 className="mt-5 text-2xl leading-snug text-navy">{t.pageTitle}</h1>
       <p className="mb-6 mt-2 text-[14px] leading-relaxed text-muted">{t.lead}</p>
       <TeacherEditForm locale={locale} />
     </Container>

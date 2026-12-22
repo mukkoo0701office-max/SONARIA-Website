@@ -57,7 +57,7 @@ export default async function PerformancePage({ params }: Props) {
       </div>
 
       <section aria-labelledby="quote-heading" className="mt-6">
-        <h2 id="quote-heading" className="mb-4 text-xl font-bold">
+        <h2 id="quote-heading" data-reveal="" className="heading-rule mb-4 text-xl font-bold leading-snug text-navy">
           {t.formHeading}
         </h2>
         <PerformanceQuoteForm locale={locale} />

@@ -34,7 +34,18 @@ async function shot(page, name, fullPage = true) {
   // ページ全体を撮るときは、下の区画（data-reveal。画面に入ると浮かぶ）が隠れたまま写らないよう、その間だけ「動きを減らす」にする
   if (fullPage) await page.emulateMedia({ reducedMotion: "reduce" });
   await page.screenshot({ path: `${outDir}/${name}.png`, fullPage });
-  if (fullPage) await page.emulateMedia({ reducedMotion: "no-preference" });
+  if (!fullPage) return;
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // 戻すと見出しの動きが最初から始まるので、続けて撮る写真で見出しが消えないよう、動きを終わりまで進めておく
+  await page.evaluate(() => {
+    for (const a of document.getAnimations()) {
+      try {
+        a.finish();
+      } catch {
+        // 終わりの無い動き（読み込み中の印など）は進められない。そのままでよい
+      }
+    }
+  });
 }
 
 for (const [vpName, viewport] of Object.entries(viewports)) {

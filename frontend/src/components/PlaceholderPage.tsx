@@ -34,7 +34,7 @@ export default function PlaceholderPage({ locale, copy, image, children }: Props
         )}
         <div className="p-6 sm:p-10">
           <span className="inline-block rounded-tag bg-subtle px-2 py-[3px] text-[11px]">{dict.common.comingSoon}</span>
-          <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{copy.title}</h1>
+          <h1 className="mt-3 text-2xl leading-snug text-navy sm:text-[34px]">{copy.title}</h1>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">{copy.lead}</p>
           <div className="mt-6 grid max-w-2xl gap-3 text-[13px] leading-relaxed text-muted sm:text-sm">
             {copy.body.map((paragraph) => (

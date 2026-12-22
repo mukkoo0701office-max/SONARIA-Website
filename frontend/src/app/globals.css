@@ -110,7 +110,10 @@ html.admin-root {
   }
   html:not(.admin-root) main h1 {
     font-weight: 500;
-    /* 行末に 1〜2 字だけ残さない。文節で折り返す指定は、効かないブラウザでは普通の折り返しになるだけ */
+  }
+  /* 行末に 1〜2 字だけ残さない。文節で折り返す指定は、効かないブラウザでは普通の折り返しになるだけ。
+     ページ側で折り返しを決めている見出し（[word-break:keep-all] など）を優先するため、:where で弱くする */
+  :where(html:not(.admin-root) main) h1 {
     text-wrap: balance;
     word-break: auto-phrase;
   }

@@ -23,6 +23,7 @@ const pages = {
   contact: "ja/contact/",
   performance: "ja/performance/",
   about: "ja/about/",
+  tuner: "ja/tools/tuner/",
 };
 const widths = { 320: 640, 390: 844, 1280: 800 };
 // 季節の差し色（平日を選ぶ。土日は「ひとこと」の帯が出て比べにくいため）
