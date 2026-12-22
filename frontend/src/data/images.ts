@@ -43,8 +43,8 @@ export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
   hub: { src: "/images/site/lounge-bookshelf.jpg", width: 1536, height: 1024, focus: "45% 62%" },
   // ホームページ制作の入口：パソコンとスマホに映る見本のホームページ
   entry: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024, focus: "50% 36%" },
-  // 個人向け：窓辺の机の花とノートパソコン（教室・演奏家が自分で発信する）。marble-desk-violin の元画像から、バイオリンと生成の楽譜が入らない右上だけを切り抜いた（assets/photos/build_generated.py）
-  personal: { src: "/images/site/web-personal-desk.jpg", width: 1056, height: 515, focus: "68% 55%" },
+  // 個人向け：窓辺の机でノートパソコンに自分のホームページを開いている手元。2026-12-23 Muse の生成画像（claude-hub #531。顔なし・文字なし、ケースと弓だけで弦楽器の本体なし）
+  personal: { src: "/images/site/web-lp-hero-desk.jpg", width: 1536, height: 1024, focus: "42% 56%" },
   // 企業・事業者向け：ピアノのある事業所の机
   company: { src: "/images/site/studio-desk-piano.jpg", width: 1536, height: 1024, focus: "58% 52%" },
   // Web・AI 顧問：窓辺の机のノートパソコン（自分の手で直す）
@@ -85,3 +85,24 @@ export const pageBanners: Record<BannerKey, SiteImage> = {
 
 // トップのピックアップ「講師を探す」の写真（ピアノを弾く手元。生成 AI・顔なし）
 export const pickupTeachersImage: SiteImage = { src: "/images/site/home-card-piano-hands.jpg", width: 1536, height: 1024, focus: "45% 60%" };
+
+/**
+ * 個人向けホームページ制作の LP の中の挿絵（2026-12-23 Muse の生成画像。claude-hub #531）。
+ * 顔なし・文字なし・弦楽器の本体なし。生成画像なので、実在の人物や場所の写真として扱わない。
+ */
+export const personalLpImages: Record<"ask" | "consult", SiteImage & { alt: string }> = {
+  ask: {
+    src: "/images/site/web-lp-ask-ai.jpg",
+    width: 1536,
+    height: 1024,
+    focus: "50% 34%",
+    alt: "ノートパソコンで AI に言葉で頼んでいる手元。画面は対話の吹き出しの形だけ",
+  },
+  consult: {
+    src: "/images/site/web-lp-consult.jpg",
+    width: 1536,
+    height: 1024,
+    focus: "50% 42%",
+    alt: "机をはさんで、ホームページを見ながら相談している2人の手元とノート",
+  },
+};

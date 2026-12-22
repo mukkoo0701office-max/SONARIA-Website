@@ -119,7 +119,7 @@ export type WebSalesCopy = {
   consult: { heading: string; lead: string; topics: readonly string[]; scope: string; more: string; moreLink: string };
   status: CampaignStatusCopy;
   /** AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする */
-  aiExamples: { heading: string; lead: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
+  aiExamples: { heading: string; lead: string; saveNote: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
   includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
   /** 載せたい内容の選択（表示のためだけの選択。送信しない） */
   contents: {
@@ -165,13 +165,13 @@ const salesJa: WebSalesCopy = {
   promise: {
     heading: "することと、手に入るもの",
     items: [
-      { when: "申し込むと", get: "STRAURA があなたのホームページを作り、公開まで一緒に進めます" },
-      { when: "公開したら", get: "AI に話しかけて変更案を作ってもらい、自分の手で直せます" },
-      { when: "迷ったら", get: "AI への頼み方やアイデアを、制作者に相談できます" },
+      { when: "申し込むと", get: "あなたの活動に合わせたホームページが、あなたの持ち物として公開されます" },
+      { when: "公開したら", get: "直したいところは、あなたの AI に言葉で頼んで直せます" },
+      { when: "迷ったら", get: "頼み方やアイデアは、作った向山に相談できます（料金に含まれる相談 1 回）" },
     ],
   },
   consult: {
-    heading: "頼み方に迷ったら、作った本人に相談できます",
+    heading: "頼み方に迷ったら、作った本人に聞ける",
     lead: "どう頼めば思いどおりになるのか。どんなホームページにしたいのか。AI への頼み文の書き方や、デザイン・載せる内容のアイデアを、制作者の向山に相談できます。",
     topics: ["AI への頼み文の書き方", "デザインや載せる内容のアイデア", "更新の手順でつまずいたところ"],
     scope: "料金には、通話・ビデオ通話・対面のいずれかで 1 回分の相談（アドバイス 1 回）が含まれます。",
@@ -180,8 +180,9 @@ const salesJa: WebSalesCopy = {
   },
   status: statusJa,
   aiExamples: {
-    heading: "頼み方は、話しかけるだけです",
+    heading: "直すのは、言葉で頼むだけ",
     lead: "無料の ChatGPT や Claude に、お渡しする指示書とファイルを貼り付けて、変えたいところを伝えます。AI が変更後の内容を作り、ご自身が GitHub の画面で貼り替えて保存します。",
+    saveNote: "頼んだ内容は、あなたの GitHub の画面で確かめて保存します。保存するまで、公開中のページは変わりません。",
     note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
     userLabel: "あなた",
     aiLabel: "AI",
@@ -220,7 +221,7 @@ const salesJa: WebSalesCopy = {
     extraLink: "企業・事業者向けのページで見積もりを依頼する",
   },
   update: {
-    heading: "公開後も、自分の手で直せます",
+    heading: "公開したあとの直し方",
     lead: "無料の ChatGPT・Claude に変更案を作ってもらい、ご自身が GitHub の画面で反映する運用です。GitHub と Cloudflare の無料プランで公開・更新でき、月額のサーバー代は通常かかりません（独自ドメインの費用は別です）。",
     // 手順はお渡しする手順書（web-kit/guide/update.html の「流れ」）と同じ順番にする
     steps: [
@@ -273,8 +274,8 @@ const salesJa: WebSalesCopy = {
     ],
   },
   pricing: {
-    heading: "一律料金と、いまの価格",
-    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。",
+    heading: "いくらで、何が入って、何が入らないか",
+    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。作った本人への相談 1 回（アドバイス 1 回）も、この料金に含まれます。",
     tier: "段階",
     price: "価格（税込み）",
     seats: "定員",
@@ -286,7 +287,7 @@ const salesJa: WebSalesCopy = {
     note: "お申し込みの金額は、送信の時点でサーバーが確定し、確認画面と同じ金額でご請求します。",
   },
   works: {
-    heading: "作っているのは、STRAURA を動かす担当者です",
+    heading: "作るのは、音楽家の現場を知っている人間です",
     lead: "いまご紹介できるのは、STRAURA 自身のサイトです。お客様の案件ではなく、自社サイトの事例です。",
     siteName: "STRAURA（straura.jp）",
     siteBody: "楽譜と講師の検索、レッスンの予約、カード決済の仕組み、管理画面を備えたサイトです。日本語・英語など 6 言語で公開しています。",
@@ -311,7 +312,7 @@ const salesJa: WebSalesCopy = {
     ],
   },
   cta: {
-    heading: "まずは仮受付から。お支払いはヒアリングのあとです",
+    heading: "申し込みは、ここから",
     body: "フォームの送信で仮受付になります。内容をうかがって範囲を確認してから、お支払いのご案内をします。",
     button: "申込フォームへ進む",
     custom: "予約・決済などの機能が必要な方は、企業・事業者向けのページへ",
