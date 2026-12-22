@@ -607,6 +607,37 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: registration asks for furigana`, (await page.locator("#reg-kana").count()) === 1);
     check(`${vpName}: registration asks new or current student`, (await page.locator('input[name="reg-type"]').count()) === 2);
     await shot(page, `${vpName}-ja-lesson-register`);
+    // 受付が希望日なしの登録を断ったとき（2026-12-22）の案内。確認用ビルドは送信先を持たないので、
+    // 管理画面の案内と同じ仕組み（iframe の中のフォーム → 親が結果を返す）で「no_dates」を返させて表示を撮る（送信しない）
+    for (const [lang, title, submitLabel, expected] of [
+      ["ja", "入力内容の確認", "登録を申請する", "レッスンの希望日が入っていません"],
+      ["en", "Please check your details", "Submit registration", "No preferred lesson dates were included"],
+    ]) {
+      await page.goto(`${base}/${lang}/lessons/`, { waitUntil: "networkidle" });
+      await page.evaluate((src) => {
+        document.body.innerHTML = `<iframe id="reg-frame" src="${src}" style="display:block;width:100%;height:3000px;border:0"></iframe>`;
+        window.addEventListener("message", (e) => {
+          if (e.data?.type === "sonaria-tour-send") e.source.postMessage({ type: "sonaria-tour-result", id: e.data.id, result: "no_dates" }, location.origin);
+        });
+      }, `${base}/${lang}/lessons/register/?tour=1`);
+      const fr = page.frameLocator("#reg-frame");
+      await fr.locator("#reg-name").waitFor();
+      await fr.locator("#reg-name").fill(lang === "ja" ? "テスト 花子" : "Test Hanako");
+      await fr.locator("#reg-kana").fill("てすと はなこ");
+      await fr.locator("#reg-email").fill("test@example.com");
+      await fr.locator("#reg-phone").fill("090-0000-1234");
+      await fr.locator('input[name="reg-type"]').first().check();
+      await fr.locator('form fieldset button[aria-pressed="false"]:not([disabled])').first().click();
+      await fr.locator('form input[type="checkbox"]').last().check();
+      await fr.locator("form button[type=submit]").click();
+      await fr.locator("h2", { hasText: title }).waitFor({ timeout: 5000 }).catch(() => {});
+      await fr.locator("button", { hasText: submitLabel }).click();
+      const alert = fr.locator('[role="alert"]', { hasText: expected });
+      await alert.waitFor({ timeout: 5000 }).catch(() => {});
+      check(`${vpName}: ${lang} registration without dates shows what is missing`, await alert.isVisible());
+      const card = fr.locator("h2", { hasText: title }).locator("..");
+      if (await card.isVisible()) await card.screenshot({ path: `${outDir}/${vpName}-${lang}-lesson-register-no-dates.png` });
+    }
     const res = await page.goto(`${base}/en/lessons/book/`, { waitUntil: "networkidle" });
     check(`${vpName}: /en/lessons/book/ loads`, res && res.status() === 200, String(res && res.status()));
   }
