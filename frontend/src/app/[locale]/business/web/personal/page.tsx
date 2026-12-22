@@ -107,7 +107,15 @@ export default async function Page({ params }: Props) {
               {t.promise.items.map((p) => (
                 <li key={p.when} className="grid gap-0.5 border-t border-white/15 pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
                   <span className="text-[14px] font-bold text-lp-glow">{p.when}</span>
-                  <span className="text-[17px] font-bold leading-snug sm:text-[19px]">{p.get}</span>
+                  {/* 「、」の切れ目でだけ折り返し、行末に 1〜2 字だけ残らないようにする */}
+                  <span className="text-[17px] font-bold leading-snug sm:text-[19px]">
+                    {p.get.split(/(?<=、)/).map((part) => (
+                      <span key={part} className="inline-block">
+                        {part}
+                      </span>
+                    ))}
+                    {p.note ? <span className="mt-1 block text-[13px] font-semibold text-white/75">{p.note}</span> : null}
+                  </span>
                 </li>
               ))}
             </ul>
