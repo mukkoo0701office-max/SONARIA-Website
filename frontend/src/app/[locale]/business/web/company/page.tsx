@@ -4,7 +4,7 @@ import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
-import { siteImages } from "@/data/images";
+import { businessHeroImages } from "@/data/images";
 import { withBasePath } from "@/lib/paths";
 import CompanyOverview from "@/components/business/CompanyOverview";
 import WebConsultForm from "@/components/forms/WebConsultForm";
@@ -71,16 +71,16 @@ export default async function Page({ params }: Props) {
           )}
         </div>
           </div>
-          {/* 写真は装飾（既存のサイト写真。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定） */}
+          {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
           <img
-            src={withBasePath(siteImages.performance.src)}
-            width={siteImages.performance.width}
-            height={siteImages.performance.height}
+            src={withBasePath(businessHeroImages.company.src)}
+            width={businessHeroImages.company.width}
+            height={businessHeroImages.company.height}
             alt=""
             decoding="async"
-            style={siteImages.performance.focus ? { objectPosition: siteImages.performance.focus } : undefined}
-            className="hidden h-full w-full object-cover lg:block"
+            style={businessHeroImages.company.focus ? { objectPosition: businessHeroImages.company.focus } : undefined}
+            className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
           />
         </div>
       </section>

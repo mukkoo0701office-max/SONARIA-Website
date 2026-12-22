@@ -5,7 +5,7 @@ import Container from "@/components/layout/Container";
 import SalesViewTracker from "@/components/analytics/SalesViewTracker";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
-import { siteImages } from "@/data/images";
+import { businessHeroImages } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
 import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales } from "@/data/business";
@@ -82,16 +82,16 @@ export default async function Page({ params }: Props) {
         <ConditionBadges items={t.hero.badges} className="mt-4" />
         <HeroPrice applyHref={applyHref(apply, undefined, "sales")} />
           </div>
-          {/* 写真は装飾（既存のサイト写真。新しい画像は claude-hub Issue #435 の頼み文で差し替え予定） */}
+          {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
           <img
-            src={withBasePath(siteImages.web.src)}
-            width={siteImages.web.width}
-            height={siteImages.web.height}
+            src={withBasePath(businessHeroImages.personal.src)}
+            width={businessHeroImages.personal.width}
+            height={businessHeroImages.personal.height}
             alt=""
             decoding="async"
-            style={siteImages.web.focus ? { objectPosition: siteImages.web.focus } : undefined}
-            className="hidden h-full w-full object-cover lg:block"
+            style={businessHeroImages.personal.focus ? { objectPosition: businessHeroImages.personal.focus } : undefined}
+            className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
           />
         </div>
       </section>

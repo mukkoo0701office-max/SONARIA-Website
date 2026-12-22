@@ -33,6 +33,26 @@ export const siteImages: Record<ImageKey, SiteImage> = {
   webAi: { src: "/images/site/web-ai-devices.jpg", srcMobile: "/images/site/web-ai-devices-sp.jpg", width: 1536, height: 1024 },
 };
 
+// Web・AI の売り場ごとの見出し画像（2026-12-22 向山さんの依頼「ヘッダーに中身に合う画像を」）。
+// 何の売り場か分かるよう、ページごとに別の絵にする。どれも人物の顔・弦楽器の本体・読める文字なし。装飾なので alt は空。
+// web-ai-devices は見本サイトの実物の画面。ほかの4枚は運営者が生成 AI で作った写真（templates/IMAGE_CREDITS.md）。
+// 新しい画像が届いたら、ここの src・width・height・focus だけを書き換える（頼み文は claude-hub の Issue）。
+export type BusinessHeroKey = "hub" | "entry" | "personal" | "company" | "advisory" | "dx";
+export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
+  // Web・AI 事業のご案内：相談の席（本棚のあるラウンジの机）
+  hub: { src: "/images/site/lounge-bookshelf.jpg", width: 1536, height: 1024, focus: "45% 62%" },
+  // ホームページ制作の入口：パソコンとスマホに映る見本のホームページ
+  entry: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024, focus: "50% 36%" },
+  // 個人向け：楽譜とノートパソコンのある机（教室・演奏家が自分で発信する）
+  personal: { src: "/images/site/marble-desk-flowers.jpg", width: 1116, height: 640, focus: "62% 48%" },
+  // 企業・事業者向け：ピアノのある事業所の机
+  company: { src: "/images/site/studio-desk-piano.jpg", width: 1536, height: 1024, focus: "58% 52%" },
+  // Web・AI 顧問：窓辺の机のノートパソコン（自分の手で直す）
+  advisory: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "62% 58%" },
+  // 業務DX：画面とスピーカーのある仕事机
+  dx: { src: "/images/site/daw-studio-desk.jpg", width: 1536, height: 1024, focus: "42% 42%" },
+};
+
 // トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py
 // base に「-640.webp / -640.jpg / .webp / .jpg」が付いたファイルがある
 export type CardPhoto = { base: string; width: number; height: number; focus?: string };

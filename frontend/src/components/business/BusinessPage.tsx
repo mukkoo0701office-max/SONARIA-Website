@@ -3,14 +3,15 @@ import Container from "@/components/layout/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { businessCopy, businessProducts, isPurchasable, type BusinessUnit, type ProductId } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
-import { pageBanners } from "@/data/images";
+import { pageBanners, type SiteImage } from "@/data/images";
 import { curatorPath, pagePaths } from "@/data/site";
 import { withBasePath } from "@/lib/paths";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
 // Web 事業・業務DX 事業の紹介ページの共通レイアウト（docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md のカード・余白にそろえる）。
 // 購入・申し込み・決済のリンクは置かない。相談はお問い合わせページへ案内するだけ（運営者の決定 2026-12-01）
-export function BusinessShell({ locale, title, lead, children }: { locale: Locale; title: string; lead: string; children: React.ReactNode }) {
+// image：ページごとの見出し画像（data/images.ts の businessHeroImages）。無ければ共通の帯
+export function BusinessShell({ locale, title, lead, image = pageBanners.business, children }: { locale: Locale; title: string; lead: string; image?: SiteImage; children: React.ReactNode }) {
   const dict = getDictionary(locale);
   const t = businessCopy(locale);
   return (
@@ -19,12 +20,12 @@ export function BusinessShell({ locale, title, lead, children }: { locale: Local
         {/* 2026-12-05: 他の下層ページと同じ写真のバナー（装飾。PC 6:1・スマホ 3:1） */}
         {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
         <img
-          src={withBasePath(pageBanners.business.src)}
-          width={pageBanners.business.width}
-          height={pageBanners.business.height}
+          src={withBasePath(image.src)}
+          width={image.width}
+          height={image.height}
           alt=""
           decoding="async"
-          style={pageBanners.business.focus ? { objectPosition: pageBanners.business.focus } : undefined}
+          style={image.focus ? { objectPosition: image.focus } : undefined}
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
