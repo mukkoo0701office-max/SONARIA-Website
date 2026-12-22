@@ -50,6 +50,26 @@
     outline: 2px solid var(--color-navy);
     outline-offset: 2px;
   }
+
+  /*
+   * ページ内リンクで飛んだとき、見出しが上に固定した帯（SiteHeader）に隠れないための余白（2026-12-22）。
+   * 帯の高さの実測は、スマホ 156px（日本語）・170px（ほかの 5 言語。メニューの文字が 2 行になる）、パソコン 117px
+   */
+  h2[id] {
+    scroll-margin-top: 11.5rem;
+  }
+  @media (min-width: 640px) {
+    h2[id] {
+      scroll-margin-top: 8.5rem;
+    }
+  }
+}
+
+/* 区切りごと飛ぶリンク（#designs など）は scroll-mt-32（128px）で、スマホの帯より低く見出しが隠れるため、スマホだけ広げる */
+@media (max-width: 639.98px) {
+  main :is(#designs, #pricing, #estimate, #order) {
+    scroll-margin-top: 11.5rem;
+  }
 }
 
 /*

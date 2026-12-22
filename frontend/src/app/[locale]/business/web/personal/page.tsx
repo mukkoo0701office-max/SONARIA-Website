@@ -12,10 +12,13 @@ import { businessLocales } from "@/data/business";
 import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
 import { pagePaths } from "@/data/site";
-import { demoPath, previewImage, templateCopy, templateIds } from "@/data/webTemplates";
+import { demoPath, phoneImage, previewImage, templateCopy, templateIds, thumbImage } from "@/data/webTemplates";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
+import DesignCarousel from "@/components/business/DesignCarousel";
+import PageToc from "@/components/layout/PageToc";
+import { personalToc } from "@/data/pageToc";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -52,6 +55,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <PageToc locale="ja" items={personalToc} />
       <SalesViewTracker product="web" />
       {/* 1 メッセージ: 最初の画面に、いまの価格と申込ボタン（申込ボタン 1 か所目） */}
       <section aria-labelledby="ws-title" className="overflow-hidden rounded-card border border-line bg-card">
@@ -299,7 +303,7 @@ export default async function Page({ params }: Props) {
   );
 }
 
-// 3つのデザインのカード（日英で共通）。申込ボタンは最初の画面と最後の 2 か所だけにするため、ここには体験版へのリンクだけを置く
+// 3つのデザインを横にめくって選ぶ所（日英で共通。components/business/DesignCarousel）。申込ボタンは最初の画面と最後の 2 か所だけにするため、ここには体験版へのリンクだけを置く
 // 体験版は、そのデザインで作った対象別の見本サイト（/sample-site/<名前>/。data/webTemplates.ts の sampleSiteOf）
 function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
@@ -307,34 +311,25 @@ function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Lo
     <section id="designs" aria-labelledby="ws-designs" className="mt-8 scroll-mt-32">
       <SectionHeading id="ws-designs">{heading}</SectionHeading>
       <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{lead}</p>
-      <ul className="mt-6 grid gap-5 lg:grid-cols-3">
-        {templateIds.map((id) => {
+      <DesignCarousel
+        labels={{ ...tpl.carousel, demo: demoLabel, suits: forLabel }}
+        slides={templateIds.map((id) => {
           const c = tpl.templates[id];
-          const img = previewImage(id);
-          return (
-            <li key={id} className="flex flex-col overflow-hidden rounded-card border border-line bg-card">
-              <a href={withBasePath(demoPath(id))} className="block border-b border-line" aria-label={`${c.name}: ${demoLabel}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                <img src={withBasePath(img.src)} alt={c.previewAlt} width={img.width} height={img.height} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
-              </a>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-brand text-[22px] text-navy">{c.name}</h3>
-                <p className="mt-1 text-[14px] font-semibold">{c.tagline}</p>
-                <p className="mt-2 text-[13px] leading-relaxed">
-                  <span className="font-semibold text-muted">{forLabel}: </span>
-                  {c.for}
-                </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.sample}</p>
-                <div className="mt-auto pt-5">
-                  <a href={withBasePath(demoPath(id))} className="flex min-h-12 w-full items-center justify-center rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-                    {demoLabel}
-                  </a>
-                </div>
-              </div>
-            </li>
-          );
+          const image = (img: { src: string; width: number; height: number }) => ({ ...img, src: withBasePath(img.src) });
+          return {
+            id,
+            name: c.name,
+            kind: c.kind,
+            tagline: c.tagline,
+            suits: c.for,
+            href: withBasePath(demoPath(id)),
+            alt: c.previewAlt,
+            desktop: image(previewImage(id)),
+            phone: image(phoneImage(id)),
+            thumb: image(thumbImage(id)),
+          };
         })}
-      </ul>
+      />
     </section>
   );
 }

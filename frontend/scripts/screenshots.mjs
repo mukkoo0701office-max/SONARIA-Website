@@ -1320,6 +1320,222 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 }
 
+// 縦に長い案内ページの目次（2026-12-22）：全部の項目を押して、飛んだ先の見出しが上の帯に隠れず、すぐ下に来るか
+{
+  await section("page-toc", async () => {
+    const all = ["ja", "en", "de", "fr", "es", "it"];
+    const pages = [["business/web/personal", ["ja"]], ["business/web/advisory", ["ja", "en"]], ["business/web/company", ["ja", "en"]], ["bowing", all], ["recording", all]];
+    for (const [vp, viewport] of [["w320", { width: 320, height: 640 }], ["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const button = page.locator('button.fixed[aria-haspopup="dialog"]');
+      const dialog = page.locator("main dialog[open]");
+      for (const [path, langs] of pages) {
+        for (const lang of langs) {
+          const name = `${vp}: ${lang}/${path} toc`;
+          await page.goto(`${base}/${lang}/${path}/`, { waitUntil: "networkidle" });
+          const screens = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
+          if (vp === "mobile") check(`${name} is on a long page`, screens > 6, screens.toFixed(1));
+          await button.click();
+          const links = await dialog.locator("ol a").count();
+          check(`${name} opens with items`, links >= 5, String(links));
+          const fit = await dialog.evaluate((d) => ({ wide: d.scrollWidth - d.clientWidth, right: Math.round(d.getBoundingClientRect().right - window.innerWidth) }));
+          check(`${name} has no horizontal overflow`, fit.wide <= 0 && fit.right <= 0, JSON.stringify(fit));
+          if (lang === "ja" || path === "bowing") await shot(page, `${vp}-${lang}-toc-${path.replaceAll("/", "-")}`, false);
+          const bad = [];
+          for (let i = 0; i < links; i++) {
+            // 体験版の小窓に重なる間はボタンが隠れるので、出ている所まで戻してから押す
+            if (i > 0 && !(await button.isVisible())) await page.evaluate(() => window.scrollTo(0, 0));
+            if (i > 0) await button.click();
+            await dialog.locator("ol a").nth(i).click();
+            await page.waitForTimeout(80);
+            const r = await page.evaluate(() => {
+              const id = decodeURIComponent(location.hash.slice(1));
+              const el = document.getElementById(id);
+              const head = document.querySelector("header").getBoundingClientRect().bottom;
+              const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+              return { id, gap: el ? Math.round(el.getBoundingClientRect().top - head) : null, atEnd, focused: document.activeElement === el, open: !!document.querySelector("main dialog[open]") };
+            });
+            if (r.gap === null || r.gap < 0 || (r.gap > 40 && !r.atEnd) || !r.focused || r.open) bad.push(JSON.stringify(r));
+          }
+          check(`${name} jumps to every heading below the header`, bad.length === 0, bad.join(" "));
+          // もう一度開くと、今いる所に印が付く。Esc で閉じる
+          if (!(await button.isVisible())) await page.evaluate(() => window.scrollBy(0, -300));
+          await button.click();
+          check(`${name} marks the current section`, (await dialog.locator('a[aria-current="location"]').count()) === 1);
+          await page.keyboard.press("Escape");
+          check(`${name} closes with Esc`, (await dialog.count()) === 0);
+          // いちばん下では、フッターの文字に重ならないよう隠れる
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForTimeout(100);
+          check(`${name} button hides at the very end`, !(await button.isVisible()));
+        }
+      }
+      // 区切りごと飛ぶリンク（体験版からの戻り先 #designs など）も、上の帯に隠れない
+      for (const [path, id] of [["business/web/personal", "designs"], ["business/web/personal", "pricing"], ["business/web/company", "estimate"], ["bowing", "order"]]) {
+        await page.goto(`${base}/ja/${path}/#${id}`, { waitUntil: "networkidle" });
+        const gap = await page.evaluate((x) => Math.round(document.getElementById(x).getBoundingClientRect().top - document.querySelector("header").getBoundingClientRect().bottom), id);
+        check(`${vp}: ja/${path} #${id} is not under the header`, gap >= 0, String(gap));
+      }
+      await page.goto(`${base}/ja/lessons/`, { waitUntil: "networkidle" });
+      check(`${vp}: short page (lessons) has no toc`, (await button.count()) === 0);
+      await context.close();
+    }
+  });
+}
+
+// ホームページのデザインを選ぶ横スワイプと小窓（2026-12-22）：小窓・矢印・スワイプで移り、真ん中のカードから見本が開くか
+{
+  await section("web-design-carousel", async () => {
+    for (const [vp, viewport] of [["w320", { width: 320, height: 640 }], ["mobile", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 800 }]]) {
+      for (const lang of ["ja", "en"]) {
+        const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce", hasTouch: vp !== "desktop", isMobile: vp !== "desktop" });
+        const page = await context.newPage();
+        page.setDefaultTimeout(5000);
+        const name = `${vp}: ${lang} design carousel`;
+        await page.goto(`${base}/${lang}/business/web/personal/#designs`, { waitUntil: "networkidle" });
+        const box = page.locator('#designs [aria-roledescription="carousel"]');
+        const cards = box.locator("ul").first().locator("li:not([aria-hidden])");
+        const all = box.locator("ul").first().locator("li");
+        const thumbs = box.locator("ul").nth(1).locator("button");
+        // いま真ん中にあるカードの番号と、真ん中からのずれ（px）
+        const centered = () => all.evaluateAll((els) => {
+          const mid = els[0].parentElement.getBoundingClientRect();
+          const off = els.map((e) => Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2 - (mid.left + mid.width / 2)));
+          const i = off.reduce((best, v, k) => (Math.abs(v) < Math.abs(off[best]) ? k : best), 0);
+          return { i: i % 3, off: off[i], at: i };
+        });
+        const marked = () => thumbs.evaluateAll((els) => els.map((e, i) => (e.getAttribute("aria-current") === "true" ? i : -1)).filter((i) => i >= 0).join(","));
+        check(`${name} has 3 cards and 3 thumbnails`, (await cards.count()) === 3 && (await thumbs.count()) === 3);
+        const size = await box.evaluate((el) => ({ h: Math.round(el.getBoundingClientRect().height), over: document.documentElement.scrollWidth - window.innerWidth }));
+        check(`${name} has no horizontal overflow`, size.over <= 0, JSON.stringify(size));
+        for (const i of [2, 1, 0]) {
+          await thumbs.nth(i).click();
+          await page.waitForTimeout(250);
+          const at = await centered();
+          check(`${name} thumbnail ${i + 1} centers its card`, at.i === i && Math.abs(at.off) <= 2 && (await marked()) === String(i), `${JSON.stringify(at)} marked=${await marked()}`);
+          await page.waitForTimeout(150);
+          await box.screenshot({ path: `${outDir}/${vp}-${lang}-design-carousel-${i + 1}.png`, style: "header, button.fixed { opacity: 0 !important; transition: none !important; }" });
+        }
+        // 端からのぞくカードを押すと、開かずに真ん中へ来る
+        // 小窓を押すと画面が下へ動き、カードの上のほうが上の帯に隠れることがあるので、先頭にそろえ直してから押す
+        await page.evaluate(() => document.getElementById("designs").scrollIntoView());
+        const before = page.url();
+        const peek = await cards.nth(1).boundingBox();
+        const left = await all.nth(2).boundingBox();
+        check(`${name} neighbours peek on both sides`, !!peek && !!left && peek.x < viewport.width && left.x + left.width > 0, JSON.stringify({ left, peek }));
+        await page.mouse.click(peek.x + 8, peek.y + 60);
+        await page.waitForTimeout(250);
+        check(`${name} peeking card moves to the center without opening`, page.url() === before && (await centered()).i === 1, page.url());
+        if (vp === "desktop") {
+          await box.locator("button").nth(1).click();
+          await page.waitForTimeout(250);
+          check(`${name} next arrow`, (await centered()).i === 2);
+          await box.locator("button").nth(1).click();
+          await page.waitForTimeout(250);
+          check(`${name} next arrow wraps to the first`, (await centered()).i === 0);
+        } else {
+          // 横に送って指を離すと、次のカードで止まる
+          await box.locator("ul").first().evaluate((el) => el.scrollBy({ left: -el.clientWidth * 0.5 }));
+          await page.waitForTimeout(500);
+          const at = await centered();
+          check(`${name} swipe snaps to a card`, at.i === 0 && Math.abs(at.off) <= 2 && (await marked()) === "0", JSON.stringify(at));
+        }
+        // 同じ向きにめくり続けても終わらず、止まると真ん中の組に戻っている
+        for (let n = 0; n < 5; n++) {
+          await box.locator("ul").first().evaluate((el) => el.scrollBy({ left: el.children[1].offsetLeft - el.children[0].offsetLeft }));
+          await page.waitForTimeout(300);
+        }
+        const looped = await centered();
+        // 動いている途中に続けて押しても、押した回数ぶん進む（動きを減らさない設定で確かめる）
+        if (vp === "desktop") {
+          await page.emulateMedia({ reducedMotion: "no-preference" });
+          await thumbs.nth(0).click();
+          await page.waitForTimeout(1200);
+          for (let n = 0; n < 5; n++) {
+            await box.locator("button").nth(1).click();
+            await page.waitForTimeout(60);
+          }
+          await page.waitForTimeout(1500);
+          const quick = await centered();
+          check(`${name} counts quick arrow presses`, quick.i === 2 && quick.at >= 3 && quick.at <= 5 && Math.abs(quick.off) <= 2, JSON.stringify(quick));
+          // キーボードで隣のカードへ移ると、そのカードが真ん中に来る
+          await thumbs.nth(0).click();
+          await page.waitForTimeout(1200);
+          await cards.nth(0).locator("a").focus();
+          await page.keyboard.press("Tab");
+          await page.waitForTimeout(1200);
+          const tabbed = await centered();
+          check(`${name} Tab centers the next card`, tabbed.i === 1 && Math.abs(tabbed.off) <= 2, JSON.stringify(tabbed));
+          await page.emulateMedia({ reducedMotion: "reduce" });
+        }
+        check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
+        await thumbs.nth(0).click();
+        await page.waitForTimeout(300);
+        // 画面の隅に浮かぶボタン（目次・先頭へ戻る）は、小窓に重ならない
+        const hits = [];
+        for (let y = 0; y <= viewport.height; y += 40) {
+          await box.locator("ul").nth(1).evaluate((el, to) => window.scrollBy(0, el.getBoundingClientRect().bottom - to), y + 40);
+          await page.waitForTimeout(60);
+          hits.push(...(await box.locator("ul").nth(1).evaluate((el) => {
+            const t = el.getBoundingClientRect();
+            return [...document.querySelectorAll("button.fixed")].filter((b) => {
+              const r = b.getBoundingClientRect();
+              return getComputedStyle(b).visibility === "visible" && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
+            }).map((b) => `${b.textContent.trim() || b.title}@${Math.round(t.bottom)}`);
+          })));
+        }
+        check(`${name} floating buttons never cover the thumbnails`, hits.length === 0, hits.join(" "));
+        if (vp !== "desktop") {
+          await page.evaluate(() => document.getElementById("designs").scrollIntoView());
+          await page.waitForTimeout(150);
+          await shot(page, `${vp}-${lang}-design-carousel-screen`, false);
+        }
+        check(`${name} fits the screen under the header`, vp === "w320" || size.h <= viewport.height - 100, String(size.h));
+        await cards.nth(0).locator("a").click();
+        await page.waitForURL(/sample-site\/shop\//);
+        check(`${name} center card opens the sample`, page.url().includes("/sample-site/shop/"), page.url());
+        await context.close();
+      }
+    }
+    // 開いた直後と、画面の大きさが変わったあとも、選んでいるデザインが真ん中のまま（2026-12-22 の検品: 全体の撮影のあと隣へずれていた）
+    for (const [vp, viewport] of [["mobile", { width: 390, height: 844 }], ["desktop", { width: 1440, height: 900 }]]) {
+      const context = await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const name = `${vp}: design carousel stays centered`;
+      await page.goto(`${base}/ja/business/web/personal/`, { waitUntil: "networkidle" });
+      const box = page.locator('#designs [aria-roledescription="carousel"]');
+      const state = () => box.evaluate((el) => {
+        const track = el.querySelector("ul");
+        const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+        const off = [...track.children].slice(3, 6).map((li) => Math.round(li.getBoundingClientRect().left + li.offsetWidth / 2 - mid));
+        const marked = [...el.querySelectorAll(":scope > ul button")].findIndex((b) => b.getAttribute("aria-current") === "true");
+        return { off, marked };
+      });
+      const stays = async (when, i) => {
+        await page.waitForTimeout(1000);
+        const r = await state();
+        check(`${name} ${when}`, Math.abs(r.off[i]) <= 2 && r.marked === i, JSON.stringify(r));
+      };
+      await stays("after opening", 0);
+      await page.setViewportSize({ width: viewport.width, height: viewport.height + 300 });
+      await stays("after a height change", 0);
+      await page.setViewportSize({ width: viewport.width + 180, height: viewport.height });
+      await stays("after a width change", 0);
+      await page.setViewportSize(viewport);
+      await page.screenshot({ fullPage: true });
+      await stays("after a full-page capture", 0);
+      await box.locator("ul").nth(1).locator("button").nth(2).click();
+      await page.waitForTimeout(1200);
+      await page.setViewportSize({ width: viewport.height, height: viewport.width });
+      await stays("on the chosen design after rotating", 2);
+      await context.close();
+    }
+  });
+}
+
 // 楽譜の作品ページの運指・運弓の案内（2026-12-13 claude-hub #205）。ヴァイオリンの楽譜がある作品だけに出て、
 // 「誤りの報告」のすぐ後（ダウンロードと広告枠の隣ではない所）にあり、スマホの幅 320・390 で崩れないか
 {

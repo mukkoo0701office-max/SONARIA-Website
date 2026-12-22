@@ -27,7 +27,7 @@ export default async function BowingPage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceLd(locale, pagePaths.bowing, dict.contentPages.bowing.title, dict.contentPages.bowing.lead)} />
-      <ContentPage locale={locale} copy={dict.contentPages.bowing} image="bowing" form={{ heading: dict.contentCta.apply, node: <ServiceOrderForm locale={locale} fixedService="bowing" /> }}>
+      <ContentPage locale={locale} copy={dict.contentPages.bowing} image="bowing" toc form={{ heading: dict.contentCta.apply, node: <ServiceOrderForm locale={locale} fixedService="bowing" /> }}>
           <ButtonLink href="#order">{dict.contentCta.apply}</ButtonLink>
           <ButtonLink href={localizedPath(locale, pagePaths.contact)} variant="secondary">{dict.contentCta.contact}</ButtonLink>
           <ButtonLink href={localizedPath(locale, pagePaths.scores)} variant="secondary">{dict.pages.scores}</ButtonLink>

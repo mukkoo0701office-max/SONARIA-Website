@@ -14,6 +14,8 @@ import { advisoryLpCopy, advisoryLpPath, adsLpPath } from "@/data/webAdvisory";
 import { webIndexPath } from "@/data/webSales";
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import PageToc from "@/components/layout/PageToc";
+import { advisoryToc } from "@/data/pageToc";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -43,6 +45,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      <PageToc locale={locale} items={advisoryToc[locale === "ja" ? "ja" : "en"]} />
       <SalesViewTracker product="advisory" />
       {/* 1 最初の画面: 何の商品で、何が得られるか */}
       <section aria-labelledby="wa-title" className="overflow-hidden rounded-card border border-line bg-card">

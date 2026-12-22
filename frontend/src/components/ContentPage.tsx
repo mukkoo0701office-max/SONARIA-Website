@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/layout/Container";
+import PageToc from "@/components/layout/PageToc";
 import { getDictionary } from "@/data/dictionaries";
 import type { ContentCopy } from "@/data/dictionaries/types";
 import { siteImages, type ImageKey, type SiteImage } from "@/data/images";
@@ -16,16 +17,20 @@ type Props = {
   // 本文のカードの下に出す申込フォーム（2026-12-05 運営者の指示: 体験レッスン・各サービスのフォームを畳まずに出す）
   form?: { heading: string; node: React.ReactNode };
   banner?: { image: SiteImage; alt: string }; // 文字入りの見出し画像（切り抜かずに全体を出す。image より優先）
+  toc?: boolean; // 縦に長いページだけ、見出しへ飛べる目次を付ける（基準は data/pageToc.ts）
   titleParts?: readonly string[]; // 見出しを語の切れ目でだけ改行するときの区切り（つなげると copy.title と同じ）
 };
 
 // サービス・紹介ページの共通レイアウト（見出しごとの段落・箇条書き）
-export default function ContentPage({ locale, copy, image, children, portrait, after, banner, form, titleParts }: Props) {
+export default function ContentPage({ locale, copy, image, children, portrait, after, banner, form, titleParts, toc = false }: Props) {
   const dict = getDictionary(locale);
   const img = image ? siteImages[image] : null;
+  const sectionId = (index: number) => `section-${index + 1}`;
+  const tocItems = [...copy.sections.map((s, i) => ({ id: sectionId(i), label: s.heading })), ...(form ? [{ id: "order-heading", label: form.heading }] : [])];
 
   return (
     <Container width="wide" className="py-8 lg:py-12">
+      {toc && <PageToc locale={locale} items={tocItems} />}
       <article className="overflow-hidden rounded-card border border-line bg-card">
         {banner ? (
           // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない
@@ -66,9 +71,9 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
             />
           )}
 
-          {copy.sections.map((section) => (
+          {copy.sections.map((section, index) => (
             <section key={section.heading} className="mt-8">
-              <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h2>
+              <h2 id={sectionId(index)} className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
                   {paragraph}
