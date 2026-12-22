@@ -99,7 +99,7 @@ export default function StudentRegisterForm({ locale }: { locale: Locale }) {
         </dl>
         {result && result !== "sent" && (
           <p role="alert" className="mt-4 rounded-control border border-navy bg-subtle px-3 py-2 text-[14px]">
-            {result === "not_connected" ? c.result.notConnected : result === "rate_limited" ? c.result.rateLimited : result === "invalid" ? c.result.invalid : c.result.error}
+            {result === "not_connected" ? c.result.notConnected : result === "rate_limited" ? c.result.rateLimited : result === "invalid" ? c.result.invalid : result === "no_dates" ? c.result.noDates : c.result.error}
           </p>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
