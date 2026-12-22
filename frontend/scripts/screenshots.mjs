@@ -1389,6 +1389,28 @@ async function heroThumbRow(page) {
         // どちらの指の扱いでも、次の確かめは 1 枚目から始める
         for (let i = 0; i < 8 && (await state()).now !== 1; i++) await swipe("thumbs", 120);
       }
+      // 流している途中で「離した」が届かずに切れても、元の 1 枚に戻り、ずれたまま固まらない（指は取り消し、マウスはボタンの離れた動き）
+      for (const row of ["thumbs", "main"]) {
+        const from = (await state()).now;
+        const box = await (row === "main" ? carousel.locator('[aria-roledescription="slide"]').first() : carousel.locator("ul li:not([aria-hidden])").first()).boundingBox();
+        const y = box.y + (row === "main" ? 60 : box.height / 3);
+        const before = await state();
+        await down(width / 2 + 60, y);
+        for (let i = 1; i <= 6; i++) {
+          await move(width / 2 + 60 - i * 20, y);
+          await page.waitForTimeout(25);
+        }
+        const during = await state();
+        if (touch) await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+        else await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: width / 2 - 70, y, button: "none", buttons: 0 });
+        await page.waitForTimeout(800);
+        const cut = { from, ...(await state()), ...(await heroThumbRow(page)) };
+        const centered = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').evaluate((el) => Math.round(el.getBoundingClientRect().left + el.offsetWidth / 2 - document.documentElement.clientWidth / 2));
+        const key = row === "main" ? "slide" : "thumb";
+        const moved = Math.round(during[key] - before[key]);
+        check(`${width}: an interrupted swipe on the ${row} row comes back to the center`, moved < -100 && cut.now === from && Math.abs(cut.centerOff) <= 2 && Math.abs(centered) <= 2, JSON.stringify({ from, now: cut.now, moved, thumb: cut.centerOff, slide: centered }));
+        if (!touch) await page.mouse.up();
+      }
       // 端に近い小窓（複製も含む）を押すと、それが真ん中に来る
       const step = width < 768 ? 85 : 196;
       const thumbBox = await carousel.locator("ul").boundingBox();

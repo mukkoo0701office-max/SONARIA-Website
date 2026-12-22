@@ -136,9 +136,9 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   function handlePointerMove(event: React.PointerEvent) {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
-    if (event.pointerType === "mouse" && event.buttons === 0) {
-      // 流し始める前に、列の外でボタンを離していた
-      drag.current = null;
+    if (event.pointerType !== "touch" && event.buttons === 0) {
+      // 「離した」が届かないまま、マウスのボタンやペンが離れていた（列の外で離した・右クリックのメニューが開いたなど）
+      cancelDrag();
       return;
     }
     const dx = event.clientX - d.x;
@@ -158,6 +158,30 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     setDragged({ row: d.row, x: dx });
   }
 
+  // 流すのをやめて、元の 1 枚を真ん中に戻す（どこでやめても、列がずれたまま止まらないようにする）
+  function cancelDrag() {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.axis !== "x") return;
+    settle(0);
+  }
+
+  // 指の分のずれを消し、moved 枚だけ動かす
+  function settle(moved: number) {
+    setDragged(null);
+    goTo(pos + moved);
+    // クリックが起きなかったときに、次のキーボード操作を止めないよう戻しておく
+    window.setTimeout(() => {
+      suppressClick.current = false;
+    }, 0);
+  }
+
+  // 端末の都合で途中で取り消されたとき。流し始めに中の画像から列へ受け持ちを移したときの知らせは、列自身のものではないので数えない
+  function handleInterrupted(event: React.PointerEvent) {
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
+    if (drag.current?.id === event.pointerId) cancelDrag();
+  }
+
   function finishDrag(event: React.PointerEvent) {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
@@ -167,15 +191,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     const speed = Math.abs(dx) / Math.max(1, performance.now() - d.t);
     // どれだけ流しても、1 回で進むのは 1 枚（見本と同じ）
     const far = d.row === "main" ? measureStep(trackRef.current) * SWIPE_RATIO : measureStep(thumbsRef.current) * THUMB_SWIPE_RATIO;
-    // 端末の都合で途中で取り消されたとき（pointercancel）は、指の位置が当てにならないので元の 1 枚に戻す
-    const swiped = event.type !== "pointercancel" && (Math.abs(dx) > far || (speed > FLICK_SPEED && Math.abs(dx) > 20));
-    const moved = swiped ? (dx < 0 ? 1 : -1) : 0;
-    setDragged(null);
-    goTo(pos + moved);
-    // クリックが起きなかったときに、次のキーボード操作を止めないよう戻しておく
-    window.setTimeout(() => {
-      suppressClick.current = false;
-    }, 0);
+    const swiped = Math.abs(dx) > far || (speed > FLICK_SPEED && Math.abs(dx) > 20);
+    settle(swiped ? (dx < 0 ? 1 : -1) : 0);
   }
 
   // スワイプの直後のクリックで、リンクに飛んだり小窓を押したことになったりしないようにする
@@ -206,7 +223,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     onPointerDown: (event: React.PointerEvent) => handlePointerDown(event, row),
     onPointerMove: handlePointerMove,
     onPointerUp: finishDrag,
-    onPointerCancel: finishDrag,
+    onPointerCancel: handleInterrupted,
+    onLostPointerCapture: handleInterrupted,
     onClickCapture: handleClickCapture,
   });
   const rowMotion = moving ? "transition-transform duration-500 ease-out" : "";
