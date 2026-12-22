@@ -38,18 +38,26 @@ export default function SeasonalFriend({ className = "" }: { className?: string 
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" className={`pointer-events-none aspect-[7/5] select-none overflow-hidden ${className}`}>
+    <div ref={ref} aria-hidden="true" className={`pointer-events-none aspect-[7/5] select-none ${className}`}>
       {state && (
-        <div
-          data-seasonal-friend={state.month}
-          className={`relative h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${loaded ? "translate-y-0" : "translate-y-full"}`}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-          <img src={withBasePath(seasonalFriendSrc(state.month))} alt="" width={140} height={100} onLoad={() => setLoaded(true)} className="h-full w-full" />
-          <svg viewBox="0 0 16 16" className="absolute left-0 top-0 hidden h-[22%] fill-gold [html[data-seasonal-note]_&]:block">
+        <>
+          <div className="h-full overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+            <img
+              data-seasonal-friend={state.month}
+              src={withBasePath(seasonalFriendSrc(state.month))}
+              alt=""
+              width={140}
+              height={100}
+              onLoad={() => setLoaded(true)}
+              className={`h-full w-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${loaded ? "translate-y-0" : "translate-y-full"}`}
+            />
+          </div>
+          {/* 音符は絵の左の外に置く（月によって、絵の左上に太陽や葉があるため） */}
+          <svg viewBox="0 0 16 16" className="absolute right-full top-[12%] hidden h-[24%] fill-gold [html[data-seasonal-note]_&]:block">
             <path d="M7 2v8.2A2.6 2.2 0 1 0 8.4 12V5.2c1.8.4 3.4 1.3 3.6 3 .5-2.6-1.6-4.8-5-6.2Z" />
           </svg>
-        </div>
+        </>
       )}
     </div>
   );
