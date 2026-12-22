@@ -7,13 +7,13 @@
 //   評価   高評価の割合（高評価 ÷ 再生回数）。4% で満点の 3。再生回数が少ない（100 回未満）・高評価が非公開のときは中立の値
 //   公式   「- Topic」チャンネル（レーベルが配信する公式の音源）+2.5、YouTube が権利つきと判定した動画（licensedContent）+1、
 //          オーケストラ・レーベル・演奏団体らしいチャンネル +1.5
-//   不一致 題名に作曲家が無い -3（説明文にだけある -1）、題名に作品（作品番号・曲名）が無い -3、90 秒未満 -8、3 時間超 -2、
+//   不一致 題名に作曲家が無い -3（説明文にだけある -1）、90 秒未満 -8、3 時間超 -2、
 //          カバー・弾いてみた・解説・カラオケ・ゲーム・MIDI などの語 -10（人気と評価の項の最大より大きく、事実上は選ばれない）
 //   下限 2 点に届かない動画は予備にも入れない
 // 2026-12-13 運営者の指示「譜面ページに貼る YouTube は純粋な音楽動画だけ。喋り・トークはいらん」:
 //   話す動画（トーク・解説・講座・インタビュー・レビューなど）は題名の語と YouTube の分類（ハウツー・ニュース・科学と技術）で候補から外す（isTalkVideo）。
 //   分類が「教育」（27）は -4 点、「音楽」（10）以外は -1.5 点（演奏の動画は「音楽」が多いため、同点なら音楽を選ぶ）
-// 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・作曲家も作品も題名に無い動画・
+// 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・題名に作品が無い動画・作曲家が題名にも説明文にも無い動画（作品番号が合うときを除く）・別の楽器だけの編曲・
 //       別の作品と分かる動画（同じ種類の別の作品番号、枝番や「No. N／第N番」の食い違い。catalogStatus・compareWork）
 
 /** 作品の検索に使う項目（サイトが /data/work-videos.json に書き出す。frontend/src/app/data/work-videos.json/route.ts） */
@@ -126,7 +126,7 @@ export function numbersIn(titleNorm: string): number[] {
     else out.push(...list);
   }
   // ドイツ語の「1. Violinkonzert」「3. Sinfonie」
-  for (const m of titleNorm.matchAll(/(?:^| )(\d{1,2}) (?=(?:violin|cello|klavier|oboen|klarinetten|viola|bratschen)?(?:konzert|sonate|sinfonie|symphonie)|streich(?:quartett|quintett|trio))/gu)) out.push(Number(m[1]));
+  for (const m of titleNorm.matchAll(/(?:^| )(\d{1,2}) (?=(?:violin|cello|klavier|oboen|klarinetten|viola|bratschen)?(?:konzert|sonate|sinfonie|symphonie)(?![\p{L}])|streich(?:quartett|quintett|trio)(?![\p{L}]))/gu)) out.push(Number(m[1]));
   for (const m of titleNorm.matchAll(/(?:^|[^\p{L}\p{N}])(?:nos?|n\s*o|nr|n|number|num)\s*0*(\d+)(?!\d)/gu)) out.push(Number(m[1]));
   for (const m of titleNorm.matchAll(/(\d+)\s*番/gu)) out.push(Number(m[1]));
   return [...new Set(out)];
@@ -212,18 +212,20 @@ export function keysIn(title: string): string[] {
 // 曲名の語のうち、照合に使わない語（調性・番号の語など。どの曲にも出てくる）
 const STOP = new Set([
   "in", "no", "nr", "op", "for", "and", "the", "of", "a", "an", "major", "minor", "flat", "sharp", "dur", "moll", "with", "from", "on",
-  "b", "c", "d", "e", "f", "g", "h", "bwv", "k", "kv", "rv", "hob", "woo", "de", "la", "le", "et", "pour", "und", "fur",
+  "b", "c", "d", "e", "f", "g", "h", "bwv", "k", "kv", "rv", "hob", "woo", "wab", "fwv", "mwv", "de", "la", "le", "et", "pour", "und", "fur",
 ]);
 
 /** 曲の種類と楽器の語（どの作曲家にもある名前）。曲名がこれだけでできた作品は、番号か調まで合わないと別の作品かもしれない */
 const FORM = new Set([
   "sonata", "concerto", "quartet", "quintet", "trio", "duo", "duet", "symphony", "string", "piano", "violin", "viola", "cello", "clarinet", "oboe",
-  "orchestra", "solo", "two", "three", "four", "violins",
+  "orchestra", "solo",
 ]);
+/** 人数・曲数の語（「2 Violins」と「Two Violins」のように書き方が分かれるので、あるかどうかを求めない） */
+const COUNT = new Set(["two", "three", "four", "nos"]);
 // ほかの言い方をそろえる（複数形・ドイツ語）
 const SAME: Record<string, string> = {
   sonatas: "sonata", concertos: "concerto", concerti: "concerto", quartets: "quartet", quintets: "quintet", trios: "trio", duos: "duo", duets: "duo", duet: "duo",
-  symphonies: "symphony", strings: "string", sonate: "sonata", sinfonie: "symphony", symphonie: "symphony", konzert: "concerto",
+  symphonies: "symphony", strings: "string", violins: "violin", violas: "viola", cellos: "cello", violine: "violin", violon: "violin", violoncello: "cello", sonate: "sonata", sinfonie: "symphony", symphonie: "symphony", konzert: "concerto",
   violinkonzert: "violin concerto", cellokonzert: "cello concerto", klavierkonzert: "piano concerto", klarinettenkonzert: "clarinet concerto", oboenkonzert: "oboe concerto",
   violinsonate: "violin sonata", cellosonate: "cello sonata", streichquartett: "string quartet", streichquintett: "string quintet", streichtrio: "string trio",
   klaviertrio: "piano trio", klavierquartett: "piano quartet", klavierquintett: "piano quintet",
@@ -233,6 +235,18 @@ const unify = (words: string[]): string[] => words.flatMap((w) => (SAME[w] ?? w)
 /** 曲名の手がかりになる語（3 文字以上の語と、番号の数字。番号は作品を見分けるのに要るので残す） */
 export function titleTokens(title: string): string[] {
   return [...new Set(normalize(title).split(" ").filter((w) => (/^\d+$/.test(w) ? true : w.length >= 3 && !STOP.has(w))))];
+}
+
+const SEASONS: [string, RegExp][] = [
+  ["spring", /(?:^| )(spring|primavera|printemps|fruhling)(?= |$)|[「『《]春|春[」』》]/],
+  ["summer", /(?:^| )(summer|estate|ete|sommer)(?= |$)|[「『《]夏|夏[」』》]/],
+  ["autumn", /(?:^| )(autumn|fall|autunno|automne|herbst)(?= |$)|[「『《]秋|秋[」』》]/],
+  ["winter", /(?:^| )(winter|inverno|hiver)(?= |$)|[「『《]冬|冬[」』》]/],
+];
+/** 題名にある季節の名前 */
+function seasonsIn(title: string): string[] {
+  const n = normalize(title);
+  return SEASONS.filter(([, re]) => re.test(n) || re.test(title)).map(([k]) => k);
 }
 
 export type WorkMatch = { match: boolean; conflict: boolean };
@@ -258,6 +272,10 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
   const keyHit = shownKeys.some((k) => ownKeys.includes(k));
   if (ownKeys.length > 0 && shownKeys.length > 0 && !keyHit) return { match: false, conflict: true };
   const numberHit = shown.some((x) => acceptable.has(x));
+  // 《四季》の別の季節だけの動画（全曲の動画は、季節の名前が無いか全部あるので外れない）
+  const ownSeasons = seasonsIn([w.title.en, w.title.ja ?? "", w.title.original ?? ""].join(" "));
+  const shownSeasons = seasonsIn(videoTitle);
+  if (ownSeasons.length > 0 && shownSeasons.length > 0 && !shownSeasons.some((x) => ownSeasons.includes(x))) return { match: false, conflict: true };
   // 見分ける手がかり（番号か調）を作品が持つなら、動画の題名にもどれかが要る。どちらも持たない作品は語だけで決める
   const identified = numberHit || keyHit || (acceptable.size === 0 && ownKeys.length === 0);
   const words = new Set(unify(n.split(" ")));
@@ -266,12 +284,15 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
     // 「(arr. …)」「(ed. …)」は曲を見分ける手がかりにしない。番号の数字は identified で見る
     const tokens = [...new Set(unify(titleTokens(t.replace(/\((?:arr|ed)\.[^)]*\)/gi, " "))))];
     if (tokens.length === 0) continue;
-    const names = tokens.filter((x) => !/^\d+$/.test(x) && x !== "nos");
-    if (names.length > 0 && names.every((x) => FORM.has(x))) {
+    const names = tokens.filter((x) => !/^\d+$/.test(x) && !COUNT.has(x));
+    const own = names.filter((x) => !FORM.has(x)); // 「Emperor」「Seasons」のように、その曲を見分ける語
+    if (names.length > 0 && own.length === 0) {
       // 番号と調の両方が合えば、楽器の語が抜けていてもよい（「Bériot Concerto No. 9 in A minor」）
       if (identified && (names.every((x) => words.has(x)) || (numberHit && keyHit && names.some((x) => words.has(x))))) return { match: true, conflict: false };
       continue;
     }
+    // 愛称などの見分ける語が 1 つも出ていなければ、番号が合うときだけ（「String Quartet in C major」だけでは《皇帝》と決められない）
+    if (own.length > 0 && !own.some((x) => words.has(x)) && !numberHit) continue;
     const hit = tokens.filter((x) => words.has(x)).length;
     if (hit / tokens.length >= 0.6) return { match: true, conflict: false };
   }
@@ -283,8 +304,9 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
 
 // ── 別の楽器のための編曲 ───────────────────────────────────────
 // 楽譜の編成と違う楽器だけの演奏（ヴァイオリンの曲のピアノ独奏・電気ギターなど）は、楽譜を見に来た人の役に立たないので外す。
-// 原曲や伴奏の編成の違い（管弦楽の伴奏・弦楽合奏への編曲・歌の原曲など）は外さない
+// 原曲や伴奏の編成の違い（管弦楽の伴奏・弦楽合奏への編曲・歌の原曲・「ヴァイオリンとギター」など、弦楽器の名前が題名にあるもの）は外さない
 const FOREIGN_RE = /(?:^| )(electric guitar|guitars?|sax|saxophones?|ukulele|marimba|accordion|harmonica|music box|organ|theremin|handpan|kalimba)(?= |$)/;
+const STRINGS_RE = /(?:^| )(violins?|violas?|cellos?|violoncello|violine|violon|strings?|geige|bratsche)(?= |$)|ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ|弦楽/;
 const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano version|for piano solo)(?= |$)|ピアノソロ|ピアノ独奏/;
 /** ピアノ独奏の編曲だけを載せるチャンネル（題名に「ピアノ」と書かれないことがある） */
 const PIANO_CHANNELS = new Set(["rousseau", "kassia"]);
@@ -293,7 +315,7 @@ export function isForeignInstrument(videoTitle: string, channelTitle: string, w:
   if (!w.scoring || w.scoring === "piano") return false;
   const n = normalize(videoTitle);
   const m = FOREIGN_RE.exec(n);
-  if (m && !normalize(w.title.en).includes(m[1])) return true;
+  if (m && !STRINGS_RE.test(n) && !normalize(w.title.en).includes(m[1])) return true;
   return PIANO_SOLO_RE.test(n) || PIANO_CHANNELS.has(normalize(channelTitle));
 }
 
@@ -454,7 +476,7 @@ export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; fla
 }
 
 /**
- * 候補を並べて上位を返す（1 本目を表示、残りは予備）。除外した動画・作曲家も作品も当たらない動画・
+ * 候補を並べて上位を返す（1 本目を表示、残りは予備）。除外した動画・題名に作品が無い動画・作曲家の分からない動画・
  * 点数が下限（minScore）に届かない動画は入れない。同じ点数なら再生回数の多い順
  */
 export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterable<string> = [], keep = 3, minScore = 2): Ranked[] {
@@ -470,6 +492,8 @@ export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterab
     if (s.workConflict) continue;
     // 作曲家だけが合う動画（同じ作曲家の別の曲）は出さない（2026-12-22。違う曲を出すより、出さない方がよい）
     if (!fitsWork(c.title, c.channelTitle, w)) continue;
+    // 作曲家が題名にも説明文にも無い動画は、作品番号が合うときだけ（ストラヴィンスキーの「プルチネッラ」など、同じ名前の別の曲を選ばない）
+    if (!s.composerMatch && catalogStatus(normalize(c.title), w) !== "match") continue;
     if (s.score < minScore) continue;
     scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, views: c.views });
   }

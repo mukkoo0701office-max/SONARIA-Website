@@ -11,6 +11,7 @@ let base = process.env.URL ?? "";
 const key = process.env.KEY ?? "";
 if (base && !base.startsWith("http")) base = `https://${base}`;
 base = base.replace(/\/$/, "");
+if (!base || !key) { console.error("Supabase の URL か公開キーがありません"); process.exit(1); }
 const works = JSON.parse(readFileSync(new URL("../../frontend/src/data/scores/catalog.json", import.meta.url), "utf8")).works;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -71,7 +72,9 @@ const line = (...x) => console.log(x.join("\t").replace(/[\r\n]+/g, " "));
 for (const r of rows) {
   if (r.page !== 200) line("NG", "page", r.id, r.page);
   if (r.fits === false || (r.oembed && r.oembed.status !== 200)) line("NG", "video", r.id, r.video.video_id, r.oembed?.status, r.oembed?.title ?? r.video.title ?? "-", r.oembed?.author ?? "-");
-  if (!r.video) line("--", "no-video", r.id);
+  if (r.videoStatus !== 200) line("NG", "rpc", r.id, r.videoStatus);
+  else if (!r.video) line("--", "no-video", r.id);
+  if (r.fits === null) line("--", "not-in-list", r.id);
   for (const f of r.pdfs) if (f.status !== 200) line("NG", "pdf", r.id, f.u, f.status);
 }
 if (process.env.LIST === "1") for (const r of vids) line("ROW", r.id, r.video.video_id, r.oembed?.title ?? "-", r.oembed?.author ?? "-");
