@@ -111,7 +111,8 @@ export type WebSalesCopy = {
    * 最初の画面の「何をしたら、何が手に入るか」（2026-12-22 向山さんの依頼。いちばん伝えたい約束を最初に、単純明快に）。
    * when は順番を言う短い言葉（番号ではなく「申し込むと」など）。get が手に入ること。言い過ぎない（tests/webSales.test.mjs）
    */
-  promise: { heading: string; items: readonly { when: string; get: string; note?: string }[] };
+  /** get は文節ごとに分けた文。画面では文節の切れ目でだけ折り返す（つなげると1文。Safari でも1〜2字だけの行が出ないように） */
+  promise: { heading: string; items: readonly { when: string; get: readonly string[]; note?: string }[] };
   /**
    * 頼み方・アイデアの相談（制作者の向山）。料金に込みの「アドバイス 1 回」の範囲だけを約束する。
    * 回数を増やす・別料金の相談は、運営者が決めるまで書かない
@@ -165,9 +166,9 @@ const salesJa: WebSalesCopy = {
   promise: {
     heading: "することと、手に入るもの",
     items: [
-      { when: "申し込むと", get: "あなたの活動に合わせたホームページが、あなたの持ち物として公開されます" },
-      { when: "公開したら", get: "直したいところは、あなたの AI に言葉で頼んで直せます" },
-      { when: "迷ったら", get: "頼み方やアイデアは、作った向山に相談できます", note: "料金に含まれる相談 1 回" },
+      { when: "申し込むと", get: ["あなたの活動に", "合わせた", "ホームページが、", "あなたの", "持ち物として", "公開されます"] },
+      { when: "公開したら", get: ["直したいところは、", "あなたの AI に", "言葉で頼んで", "直せます"] },
+      { when: "迷ったら", get: ["頼み方や", "アイデアは、", "作った向山に", "相談できます"], note: "料金に含まれる相談 1 回" },
     ],
   },
   consult: {
