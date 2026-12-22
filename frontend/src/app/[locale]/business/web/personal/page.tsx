@@ -107,10 +107,10 @@ export default async function Page({ params }: Props) {
               {t.promise.items.map((p) => (
                 <li key={p.when} className="grid gap-0.5 border-t border-white/15 pt-3 sm:grid-cols-[7.5em_1fr] sm:gap-4">
                   <span className="text-[14px] font-bold text-lp-glow">{p.when}</span>
-                  {/* 「、」の切れ目でだけ折り返し、行末に 1〜2 字だけ残らないようにする */}
-                  <span className="text-[17px] font-bold leading-snug sm:text-[19px]">
+                  {/* PC は「、」の切れ目でだけ折り返す。スマホは普通の改行（文節で切れるブラウザでは文節で）。行末に 1〜2 字だけ残らないように */}
+                  <span className="text-[17px] font-bold leading-snug [word-break:auto-phrase] sm:text-[19px]">
                     {p.get.split(/(?<=、)/).map((part) => (
-                      <span key={part} className="inline-block">
+                      <span key={part} className="sm:inline-block">
                         {part}
                       </span>
                     ))}
