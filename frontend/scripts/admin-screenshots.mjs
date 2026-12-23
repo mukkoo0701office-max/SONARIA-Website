@@ -159,6 +159,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await salesCard.screenshot({ path: `${outDir}/admin-${vp}-analytics-sales.png` });
   // アクセス（2026-12-24 業務用の作り直し）: 記録が 90 日ある状態。値の吹き出し・表の切り替え・全部見る・期間の切り替え
   const chart = page.locator('section[aria-labelledby="an-trend"]');
+  await chart.scrollIntoViewIfNeeded();
   const plot = await chart.locator("svg rect").last().boundingBox();
   await page.mouse.move(plot.x + plot.width * 0.7, plot.y + plot.height * 0.5);
   await page.locator("[data-chart-tip]").waitFor();

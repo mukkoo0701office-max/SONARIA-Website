@@ -123,43 +123,43 @@ export default function AnalyticsView() {
               <table className="w-full border-collapse tabular-nums md:hidden">
                 <thead>
                   <tr className="border-b border-line text-[12px] text-muted">
-                    <th scope="col" className="pb-2 text-left font-normal">
+                    <th scope="col" className="px-0 pb-2 text-left font-normal">
                       <span className="sr-only">{all.common.period}</span>
                     </th>
-                    <th scope="col" className="pb-2 text-right font-normal">
+                    <th scope="col" className="px-0 pb-2 text-right font-normal">
                       {t.visitors}
                     </th>
-                    <th scope="col" className="w-[30%] pb-2 text-right font-normal">
+                    <th scope="col" className="w-[30%] px-0 pb-2 text-right font-normal">
                       {t.pv}
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-line/60">
-                    <th scope="row" className="py-4 text-left align-bottom font-normal">
+                    <th scope="row" className="px-0 py-4 text-left align-bottom font-normal">
                       <span className="block text-[16px] font-semibold">{now.label}</span>
                       <span className="mt-1.5 block text-[12px] text-muted">{now.span}</span>
                     </th>
-                    <td className="py-4 text-right align-bottom">
+                    <td className="px-0 py-4 text-right align-bottom">
                       <span className="block text-[42px] font-semibold leading-none tracking-tight">{n(now.visitors)}</span>
                       <span className="mt-2 block text-[12px] text-muted">{past("visitors")}</span>
                     </td>
-                    <td className="py-4 text-right align-bottom">
+                    <td className="px-0 py-4 text-right align-bottom">
                       <span className="block text-[22px] font-medium leading-none">{n(now.pageviews)}</span>
                       <span className="mt-2 block text-[12px] text-muted">{past("pageviews")}</span>
                     </td>
                   </tr>
                   {periods.map((p, i) => (
                     <tr key={p.len} className={`border-b ${i === periods.length - 1 ? "border-line" : "border-line/60"}`}>
-                      <th scope="row" className="py-3.5 text-left align-top font-normal">
+                      <th scope="row" className="px-0 py-3.5 text-left align-top font-normal">
                         <span className="block text-[15px] font-semibold leading-6">{p.label}</span>
                         <span className="mt-1 block text-[12px] text-muted">{p.dVisitors === null && p.dPageviews === null ? p.span : t.comparedWith(p.len)}</span>
                       </th>
-                      <td className="py-3.5 text-right align-top">
+                      <td className="px-0 py-3.5 text-right align-top">
                         <span className="block text-[24px] font-semibold leading-6">{p.visitors}</span>
                         <Delta ratio={p.dVisitors} className="mt-1 text-[12.5px]" />
                       </td>
-                      <td className="py-3.5 text-right align-top">
+                      <td className="px-0 py-3.5 text-right align-top">
                         <span className="block text-[18px] font-medium leading-6">{p.pageviews}</span>
                         <Delta ratio={p.dPageviews} className="mt-1 text-[12.5px]" />
                       </td>
@@ -173,14 +173,14 @@ export default function AnalyticsView() {
                   { ...now, len: 0, visitors: n(now.visitors), pageviews: n(now.pageviews), noteV: past("visitors"), noteP: past("pageviews"), dVisitors: null, dPageviews: null },
                   ...periods.map((p) => ({ ...p, noteV: "", noteP: "" })),
                 ].map((p, i) => (
-                  <div key={p.len} className={`min-w-0 ${i ? "border-l border-line pl-5 lg:pl-7" : ""} pr-4`}>
+                  <div key={p.len} className={`min-w-0 ${i ? "border-l border-line pl-5 lg:pl-7" : ""} pr-1`}>
                     <dt className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] font-semibold">
                       {p.label}
                       <span className="text-[12px] font-normal text-muted">{p.span}</span>
                     </dt>
                     <dd className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
                       <span className="sr-only">{t.visitors}</span>
-                      <span className="text-[42px] font-semibold leading-none tracking-tight">{p.visitors}</span>
+                      <span className="text-[40px] font-semibold leading-none tracking-tight">{p.visitors}</span>
                       <span className="text-[14px] text-muted">{t.people}</span>
                       <Note len={p.len} text={p.noteV} ratio={p.dVisitors} label={t.than(p.len)} />
                     </dd>
@@ -264,6 +264,9 @@ export default function AnalyticsView() {
   );
 }
 
+/** 増減の割合。小数は必ず 1 けた出して、上下でけたをそろえる */
+const rate1 = (v: number, locale: Names) => new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+
 /** 12月21日（月） */
 function longDate(iso: string, locale: Names) {
   const at = new Date(`${iso}T00:00:00`);
@@ -285,16 +288,16 @@ function Delta({ ratio, className = "" }: { ratio: number | null; className?: st
           <span className="sr-only">{ratio > 0 ? t.analytics.up : t.analytics.down}</span>
         </>
       )}
-      {fmtPercent(Math.abs(ratio), locale)}
+      {rate1(Math.abs(ratio), locale)}
     </span>
   );
 }
 
 function Note({ len, text, ratio, label }: { len: number; text: string; ratio: number | null; label: string }) {
-  if (!len) return <span className="ml-2 text-[13px] text-muted">{text}</span>;
+  if (!len) return <span className="ml-1 text-[13px] text-muted">{text}</span>;
   if (ratio === null) return null;
   return (
-    <span className="ml-2 inline-flex items-baseline gap-1.5 text-[13px]">
+    <span className="ml-1 inline-flex items-baseline gap-1.5 whitespace-nowrap text-[13px]">
       <span className="text-muted">{label}</span>
       <Delta ratio={ratio} />
     </span>
@@ -333,7 +336,7 @@ function Figures({ caption, head, rows, mono = false }: { caption: string; head:
       <thead>
         <tr className="border-b border-line text-[12px] text-muted">
           {head.map((h, i) => (
-            <th key={h} scope="col" className={`py-2.5 font-normal ${i ? `text-right ${i === 1 ? "w-[96px]" : "w-[64px]"}` : "text-left"}`}>
+            <th key={h} scope="col" className={`px-0 py-2.5 font-normal ${i ? `text-right ${i === 1 ? "w-[96px]" : "w-[64px]"}` : "text-left"}`}>
               {h}
             </th>
           ))}
@@ -342,12 +345,14 @@ function Figures({ caption, head, rows, mono = false }: { caption: string; head:
       <tbody className="divide-y divide-line/60 border-b border-line/60">
         {rows.map((r) => (
           <tr key={r.key} className="text-[14px]">
-            <th scope="row" className="py-2.5 pr-3 text-left font-normal leading-snug">
-              <span className={`[overflow-wrap:anywhere] ${mono ? "text-[13px]" : "font-medium"}`}>{r.name}</span>
-              {r.sub && <span className="block text-[12px] text-muted sm:ml-2.5 sm:inline">{r.sub}</span>}
+            <th scope="row" className="py-2.5 pl-0 pr-3 text-left font-normal leading-snug">
+              <span className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5">
+                <span className={`min-w-0 [overflow-wrap:anywhere] ${mono ? "text-[13px]" : "font-medium"}`}>{r.name}</span>
+                {r.sub && <span className="text-[12px] text-muted">{r.sub}</span>}
+              </span>
             </th>
             {r.cells.map((c, i) => (
-              <td key={i} className={`py-2.5 text-right tabular-nums ${i ? "" : "font-medium"}`}>
+              <td key={i} className={`px-0 py-2.5 text-right tabular-nums ${i ? "" : "font-medium"}`}>
                 {c}
               </td>
             ))}
@@ -481,7 +486,7 @@ function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesSte
             <thead>
               <tr className="border-b border-line text-[12px] text-muted">
                 {[t.salesProduct, t.salesView, t.salesForm, t.salesSubmit, t.salesRate].map((h, i) => (
-                  <th key={h} scope="col" className={`py-2.5 align-bottom font-normal ${i ? "pl-3 text-right" : "min-w-[7em] text-left"}`}>
+                  <th key={h} scope="col" className={`py-2.5 align-bottom font-normal ${i ? "min-w-[3.6em] pl-2 pr-0 text-right sm:pl-3" : "min-w-[7em] pl-0 text-left"}`}>
                     {h}
                   </th>
                 ))}
@@ -494,11 +499,11 @@ function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesSte
                 const rate = missing.includes("view") || missing.includes("submit") || !s.view ? "—" : fmtPercent(s.submit / s.view, locale);
                 return (
                   <tr key={s.product}>
-                    <th scope="row" className="py-2.5 text-left font-medium leading-snug">
+                    <th scope="row" className="py-2.5 pl-0 text-left font-medium leading-snug">
                       {t.salesProducts[s.product]}
                     </th>
                     {[cell("view"), cell("form"), cell("submit"), rate].map((c, i) => (
-                      <td key={i} className="py-2.5 pl-3 text-right tabular-nums">
+                      <td key={i} className="py-2.5 pl-2 pr-0 text-right tabular-nums sm:pl-3">
                         {c}
                       </td>
                     ))}
