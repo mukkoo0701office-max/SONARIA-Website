@@ -486,7 +486,7 @@ function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesSte
             <thead>
               <tr className="border-b border-line text-[12px] text-muted">
                 {[t.salesProduct, t.salesView, t.salesForm, t.salesSubmit, t.salesRate].map((h, i) => (
-                  <th key={h} scope="col" className={`py-2.5 align-bottom font-normal ${i ? "min-w-[3.6em] pl-2 pr-0 text-right sm:pl-3" : "min-w-[7em] pl-0 text-left"}`}>
+                  <th key={h} scope="col" className={`py-2.5 align-bottom font-normal ${i ? "min-w-[3.6em] pl-2 pr-0 text-right sm:pl-3" : "min-w-[7em] pl-0 text-left"} ${i === 3 ? "whitespace-nowrap" : ""}`}>
                     {h}
                   </th>
                 ))}
