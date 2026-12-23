@@ -1569,23 +1569,11 @@ async function heroThumbRow(page) {
       await context.close();
     }
 
-    // パソコン：自動で進む・止まる・めくる。動きが分かるよう動画も残す（マウスの位置は丸い点で写す）
+    // パソコン：自動で進む・止まる・めくる
     const size = { width: 1280, height: 900 };
-    const context = await browser.newContext({ viewport: size, locale: "ja-JP", timezoneId: "Asia/Tokyo", recordVideo: { dir: `${outDir}/video-tmp`, size } });
+    const context = await browser.newContext({ viewport: size, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
     const page = await context.newPage();
     await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-    await page.evaluate(() => {
-      const dot = document.createElement("div");
-      dot.style.cssText = "position:fixed;left:-40px;top:-40px;width:22px;height:22px;margin:-11px;border-radius:50%;background:rgba(220,60,60,.75);border:2px solid #fff;z-index:9999;pointer-events:none";
-      document.body.append(dot);
-      const follow = (e) => {
-        dot.style.left = `${e.clientX}px`;
-        dot.style.top = `${e.clientY}px`;
-      };
-      addEventListener("pointermove", follow, true);
-      addEventListener("pointerdown", (e) => (follow(e), (dot.style.background = "rgba(31,78,121,.95)")), true);
-      addEventListener("pointerup", () => (dot.style.background = "rgba(220,60,60,.75)"), true);
-    });
     const carousel = page.locator('[aria-roledescription="carousel"]');
     const box = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
     const mid = { x: size.width / 2, y: box.y + 80 };
@@ -1732,10 +1720,7 @@ async function heroThumbRow(page) {
     });
     check("desktop: hero waits while the tab is hidden, then goes on", stay === s0 && (await reach(wrap(s0 + 1), 9000)), `${s0} -> ${stay} -> ${await nowOf(page)}`);
 
-    const video = page.video();
     await context.close();
-    await video?.saveAs(`${outDir}/desktop-hero-auto.webm`);
-    await video?.delete();
   });
 }
 
