@@ -14,7 +14,12 @@ const photoClass: Record<TopicPhoto, string> = {
   piano: "-left-6 top-0 h-full w-auto sm:left-0",
 };
 // 名前の下に写真が来ないよう、写真は右へ行くほど薄くして消す（長い名前・幅 320px のスマホ・6 言語でも読めるように）
-const photoFade = "[mask-image:linear-gradient(to_right,#000_30%,transparent_56%)] sm:[mask-image:linear-gradient(to_right,#000_44%,transparent_72%)]";
+const photoFade: Record<TopicPhoto, string> = {
+  violin: "[mask-image:linear-gradient(to_right,#000_30%,transparent_56%)] sm:[mask-image:linear-gradient(to_right,#000_44%,transparent_72%)]",
+  cello: "[mask-image:linear-gradient(to_right,#000_30%,transparent_56%)] sm:[mask-image:linear-gradient(to_right,#000_40%,transparent_62%)]",
+  // 鍵盤は横に広く続くので、いちばん早く消す
+  piano: "[mask-image:linear-gradient(to_right,#000_24%,transparent_52%)] sm:[mask-image:linear-gradient(to_right,#000_28%,transparent_56%)]",
+};
 
 // 楽譜検索の「編成から選ぶ」入口（2026-12-24 運営者の指示。docs/decisions/0027）。
 // 旧サイトで親しまれていた、編成ごとに色の違う写真の入口を、角の丸いバナーにした物。型: ホバーリフト（card-lift。globals.css）。
@@ -44,7 +49,7 @@ export default function TopicBanners({ t, value, counts, selectedCount, onSelect
                 className={`topic-${id} topic-surface card-lift relative block h-[84px] w-full overflow-hidden rounded-banner border text-right disabled:pointer-events-none disabled:opacity-50 sm:h-[104px]`}
               >
                 {/* 飾りの写真（何の入口かは右の文字で伝える） */}
-                <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ${photoFade}`}>
+                <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ${photoFade[kind]}`}>
                   {/* 横いっぱいの先頭は場所に余裕があるので、楽器を枠で切らない */}
                   <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} decoding="async" className={`absolute max-w-none ${photoClass[kind]} ${i === 0 ? "translate-x-4 sm:translate-x-0" : ""}`} />
                 </span>

@@ -7,6 +7,7 @@ import { getDictionary } from "../src/data/dictionaries/index.ts";
 import { matchesTopic, topicIds, topicPhotoOf, topicPhotos } from "../src/data/scores/topics.ts";
 import { filtersFromSearch, filtersToSearch, initialFilters, matchesFilters } from "../src/lib/scores/filters.ts";
 import { detectForm } from "../src/lib/scores/forms.ts";
+import { workOptions } from "../src/lib/scores/stages.ts";
 
 const css = fs.readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
 const work = (o) => ({ title: { ja: "", en: "" }, composer: { ja: "", en: "" }, composerId: "x", players: 1, formation: "other", instruments: [], genre: "piece", era: "romantic", ...o });
@@ -78,4 +79,10 @@ test("入口の条件は URL に残り、知らない値は無視する", () => 
   const w = work({ formation: "string-trio", instruments: ["violin", "viola", "cello"], title: { ja: "弦楽三重奏曲", en: "" } });
   assert.ok(matchesFilters(w, { ...initialFilters, topic: "string-trio" }));
   assert.ok(!matchesFilters(w, { ...initialFilters, topic: "string-quartet" }));
+});
+
+test("曲種を「ヴァイオリン協奏曲」に足した作品も、検索の候補に曲名が残る（《四季》を削らない）", () => {
+  const ws = ["協奏曲集《四季》より「春」", "スペイン交響曲", "生徒のための協奏曲第2番 ト長調"].map((ja, i) => ({ slug: `w${i}`, title: { ja, en: "" }, composerId: "x" }));
+  const labels = workOptions(ws, "x", "violin-concerto", "ja").map((o) => o.label);
+  assert.deepEqual([...labels].sort(), ["《四季》より「春」", "スペイン交響曲", "第2番 ト長調"].sort());
 });

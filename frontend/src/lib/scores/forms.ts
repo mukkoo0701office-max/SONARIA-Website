@@ -18,7 +18,7 @@ export type FormDef = {
 export const FORMS: readonly FormDef[] = [
   { id: "concerto-grosso", ja: "合奏協奏曲", en: "Concerto grosso", reJa: /合奏協奏曲/, reEn: /concerto grosso/i },
   // 《四季》・スペイン交響曲・ザイツの生徒のための協奏曲は、題名に楽器名が無いが独奏はヴァイオリン
-  { id: "violin-concerto", ja: "ヴァイオリン協奏曲", en: "Violin Concerto", reJa: /ヴァイオリン協奏曲|ヴァイオリンのための協奏曲|協奏曲集《四季》|スペイン交響曲|生徒のための協奏曲/, reEn: /violin concerto|concerto for (?:\w+ )?violins?/i, aliases: ["バイオリン協奏曲", "vn協奏曲", "コンチェルト"] },
+  { id: "violin-concerto", ja: "ヴァイオリン協奏曲", en: "Violin Concerto", reJa: /ヴァイオリン協奏曲|ヴァイオリンのための協奏曲|協奏曲集(?=《四季》)|スペイン交響曲|生徒のための協奏曲/, reEn: /violin concerto|concerto for (?:\w+ )?violins?/i, aliases: ["バイオリン協奏曲", "vn協奏曲", "コンチェルト"] },
   { id: "cello-concerto", ja: "チェロ協奏曲", en: "Cello Concerto", reJa: /チェロ協奏曲/, reEn: /cello concerto/i },
   { id: "piano-concerto", ja: "ピアノ協奏曲", en: "Piano Concerto", reJa: /ピアノ協奏曲/, reEn: /piano concerto/i },
   { id: "concerto", ja: "協奏曲", en: "Concerto", reJa: /協奏曲/, reEn: /concerto/i, aliases: ["コンチェルト"] },
