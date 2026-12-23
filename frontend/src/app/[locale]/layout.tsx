@@ -11,6 +11,7 @@ import StandaloneNavBar from "@/components/layout/StandaloneNavBar";
 import SiteHeader from "@/components/layout/SiteHeader";
 import TranslationNotice from "@/components/layout/TranslationNotice";
 import Seasonal from "@/components/layout/Seasonal";
+import Reveal from "@/components/layout/Reveal";
 import ShareButtons from "@/components/layout/ShareButtons";
 import { composerLocales, publishedComposers } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
@@ -21,6 +22,7 @@ import { getDictionary } from "@/data/dictionaries";
 import { isLocale, localeConfig, localizedPath, locales } from "@/lib/i18n";
 import { isIndexable, siteUrl, siteVerification } from "@/lib/seo";
 import "../globals.css";
+import "../season-colors.css";
 
 // 静的書き出しのため、/ja と /en だけを事前に生成し、それ以外の言語は 404 にする
 export const dynamicParams = false;
@@ -103,6 +105,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           <ShareButtons copy={dict.share} />
         </TrackingGate>
         <SiteFooter locale={locale} partial={partial} />
+        {/* 下の区画のカードが、画面に入ったときに浮かぶ（2026-12-23） */}
+        <Reveal />
         <BackToTop label={dict.common.backToTop} />
         {/* ホーム画面から開いたときだけ出す、戻る・アドレスバーの操作バー（2026-12-11 運営者の指示）。レッスン予約のページもこのレイアウトの中 */}
         <StandaloneNavBar copy={dict.standaloneNav} locale={locale} scoresPath={pagePaths.scores} />

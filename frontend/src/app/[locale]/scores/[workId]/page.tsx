@@ -192,11 +192,12 @@ export default async function WorkPage({ params }: Props) {
       {isSampleCatalog && <p className="mt-4 rounded-card border border-line bg-subtle p-3 text-xs">{t.sampleNotice}</p>}
 
       <header className="mt-5">
-        <h1 className="text-2xl font-bold leading-snug">
+        {/* 曲名は「第6番」の途中で折れやすいので、行の長さをそろえる指定（globals.css の h1）を外し、入るだけ1行に入れる */}
+        <h1 className="text-2xl leading-snug text-navy [text-wrap:wrap] [word-break:normal] sm:text-[32px]">
           {tr(work.title, locale)}
-          {headingCatalog && <span className="ml-2 text-lg font-semibold text-muted">{headingCatalog}</span>}
+          {headingCatalog && <span className="ml-2 text-lg text-muted">{headingCatalog}</span>}
         </h1>
-        {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-1 text-sm text-muted" lang="und">{work.title.original}</p>}
+        {work.title.original && work.title.original !== tr(work.title, locale) && <p className="mt-2 text-sm text-muted" lang="und">{work.title.original}</p>}
         <p className="mt-2 flex items-center gap-2 text-sm">
           {c.portrait && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -268,7 +269,7 @@ export default async function WorkPage({ params }: Props) {
       </section>
 
       <section aria-labelledby="scores" className="mt-8">
-        <h2 id="scores" className="text-lg font-bold">
+        <h2 id="scores" className="heading-rule text-lg font-bold leading-snug text-navy">
           {tw.scoresTitle}
         </h2>
         <p className="mt-1 text-xs text-muted">{usesRemotePdf ? tw.scoresLeadRemote : tw.scoresLead}</p>
@@ -359,7 +360,7 @@ export default async function WorkPage({ params }: Props) {
 
       {work.videos && work.videos.length > 0 && (
         <section aria-labelledby="videos" className="mt-8">
-          <h2 id="videos" className="text-lg font-bold">
+          <h2 id="videos" className="heading-rule text-lg font-bold leading-snug text-navy">
             {tw.videos}
           </h2>
           <ul className="mt-2 grid gap-1 text-sm">
@@ -444,7 +445,7 @@ export default async function WorkPage({ params }: Props) {
       {/* 回遊: 同じ作曲家・同じ編成の作品（生成済み HTML にリンクを含め、検索エンジンも作品ページへたどれるようにする） */}
       {sameComposer.length > 0 && (
         <section aria-labelledby="same-composer" className="mt-8">
-          <h2 id="same-composer" className="mb-3 text-lg font-bold">
+          <h2 id="same-composer" className="heading-rule text-lg font-bold leading-snug text-navy mb-3">
             {tw.sameComposerTitle(tr(c.short ?? c.name, locale))}
           </h2>
           <WorkList works={sameComposer} locale={locale} />
@@ -452,7 +453,7 @@ export default async function WorkPage({ params }: Props) {
       )}
       {sameScoring.length > 0 && (
         <section aria-labelledby="same-scoring" className="mt-8">
-          <h2 id="same-scoring" className="mb-3 text-lg font-bold">
+          <h2 id="same-scoring" className="heading-rule text-lg font-bold leading-snug text-navy mb-3">
             {tw.sameScoringTitle(instrumentation(t, work, locale))}
           </h2>
           <WorkList works={sameScoring} locale={locale} />
@@ -527,7 +528,7 @@ function Meta({ term, children }: { term: string; children: React.ReactNode }) {
 function Prose({ id, title, body }: { id: string; title: string; body: string }) {
   return (
     <section aria-labelledby={id} className="mt-8">
-      <h2 id={id} className="text-lg font-bold">
+      <h2 id={id} className="heading-rule text-lg font-bold leading-snug text-navy">
         {title}
       </h2>
       {body.split(/\n{2,}/).map((p, i) => (

@@ -46,7 +46,7 @@ export default async function MusicServicesPage({ params }: Props) {
           {items.map((it) => {
             const copy = t.items[it.key];
             return (
-              <li key={it.key} className="flex flex-col overflow-hidden rounded-card border border-line">
+              <li key={it.key} data-reveal="" className="flex flex-col overflow-hidden rounded-card border border-line">
                 {/* 写真は飾り（見出しで内容が分かる）。サービスごとに主役が残る位置で 3:2 に切り抜く */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                 <img

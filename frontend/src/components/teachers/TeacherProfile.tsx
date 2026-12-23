@@ -100,7 +100,7 @@ export default function TeacherProfile({ locale }: { locale: Locale }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={teacher.photoUrl} alt={t.photoAlt(tr(teacher.displayName, locale))} width={96} height={96} loading="lazy" className="h-24 w-24 flex-none rounded-full border border-line object-cover" />
         )}
-        <h1 className="text-2xl font-bold">{tr(teacher.displayName, locale)}</h1>
+        <h1 className="text-2xl leading-snug text-navy">{tr(teacher.displayName, locale)}</h1>
       </div>
 
       <dl className="mt-6 grid gap-5 rounded-card border border-line bg-card p-[17px] text-[13px]">

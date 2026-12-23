@@ -13,7 +13,7 @@ export default function CuratorChannels({ locale }: { locale: Locale }) {
   return (
     <>
       <section aria-labelledby="curator-channels" className="mt-10">
-        <h2 id="curator-channels" className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">
+        <h2 id="curator-channels" data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy sm:text-xl">
           {t.heading}
         </h2>
         <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.lead}</p>
@@ -46,7 +46,7 @@ export default function CuratorChannels({ locale }: { locale: Locale }) {
       </section>
 
       <section aria-labelledby="curator-contact" className="mt-10">
-        <h2 id="curator-contact" className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">
+        <h2 id="curator-contact" data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy sm:text-xl">
           {t.contactHeading}
         </h2>
         <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.contactBody}</p>

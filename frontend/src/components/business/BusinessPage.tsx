@@ -29,7 +29,7 @@ export function BusinessShell({ locale, title, lead, image = pageBanners.busines
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">{title}</h1>
           <p className="mt-4 text-sm leading-relaxed sm:text-base">{lead}</p>
           {children}
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[13px]">
@@ -54,7 +54,7 @@ export function SectionHeading({ id, children }: { id?: string; children: React.
     </span>
   )) : children;
   return (
-    <h2 id={id} className="border-l-[3px] border-gold pl-3 text-base font-bold leading-snug text-navy sm:text-xl">
+    <h2 id={id} data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy sm:text-xl">
       {body}
     </h2>
   );
@@ -65,8 +65,8 @@ export function ConditionBadges({ items, className = "" }: { items: readonly str
   return (
     <span className={`flex flex-wrap gap-2 ${className}`}>
       {items.map((item) => (
-        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-navy/30 bg-paper px-3 py-1.5 text-[12px] font-semibold leading-tight text-navy">
-          <span aria-hidden="true" className="text-gold">✓</span>
+        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-[12px] font-semibold leading-tight text-navy">
+          <span aria-hidden="true" className="text-navy">✓</span>
           {item}
         </span>
       ))}

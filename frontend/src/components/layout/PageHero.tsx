@@ -24,7 +24,7 @@ export default function PageHero({ image, alt, title, lead, children, before }: 
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">{title}</h1>
           {lead && <p className="mt-4 text-sm leading-relaxed sm:text-base">{lead}</p>}
           {children}
         </div>

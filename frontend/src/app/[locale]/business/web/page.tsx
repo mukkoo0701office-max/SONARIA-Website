@@ -54,11 +54,11 @@ export default async function Page({ params }: Props) {
   return (
     <Container width="wide" className="py-6 lg:py-10">
       <section aria-labelledby="wi-title">
-        <div className="overflow-hidden rounded-card border border-line bg-navy text-white">
+        <div className="overflow-hidden rounded-card border border-line bg-paper">
           <div className="grid lg:grid-cols-[1.15fr_1fr]">
             <div className="px-6 py-7 sm:px-10 sm:py-9">
-              <p className="text-[13px] font-semibold tracking-wide text-white/70">{t.eyebrow}</p>
-              <h1 id="wi-title" className="mt-2 font-brand text-[28px] leading-tight sm:text-[36px]">
+              <p className="text-[13px] font-semibold tracking-wide text-muted">{t.eyebrow}</p>
+              <h1 id="wi-title" className="mt-2 font-brand text-[28px] leading-snug text-navy sm:text-[36px]">
                 {/* 「、」のあとでだけ折り返す（言葉の途中で切れないように） */}
                 {t.title.split(/(?<=、)/).map((part) => (
                   <span key={part} className="inline-block">
@@ -66,7 +66,7 @@ export default async function Page({ params }: Props) {
                   </span>
                 ))}
               </h1>
-              <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-white/85 sm:text-[15px]">{t.lead}</p>
+              <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink sm:text-[15px]">{t.lead}</p>
             </div>
             {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
             {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
@@ -89,10 +89,10 @@ export default async function Page({ params }: Props) {
               {g.items.map(({ key, href, image }) => {
                 const c = t.choices[key];
                 return (
-                  <li key={key}>
+                  <li key={key} data-reveal="">
                     <Link
                       href={href}
-                      className="tactile group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card hover:border-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className="card-lift group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                     >
                       <span className="hidden overflow-hidden sm:block">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
@@ -109,7 +109,7 @@ export default async function Page({ params }: Props) {
                       </span>
                       <span className="flex flex-1 flex-col p-5 sm:p-6">
                       <span className="text-[12px] font-bold tracking-wide text-muted">{c.label}</span>
-                      <span className="mt-1 text-[19px] font-bold leading-snug text-navy sm:text-[21px]">
+                      <span className="mt-1 font-brand text-[20px] font-bold leading-snug text-navy sm:text-[21px]">
                         {/* 「、」「・」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
                         {c.title.split(/(?<=[、・])/).map((part) => (
                           <span key={part} className="inline-block">

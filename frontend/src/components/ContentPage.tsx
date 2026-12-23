@@ -49,7 +49,7 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
           />
         )}
         <div className="mx-auto max-w-3xl p-6 sm:p-10">
-          <h1 className="text-2xl font-bold sm:text-3xl">
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">
             {titleParts
               ? titleParts.map((part) => (
                   <span key={part} className="inline-block">
@@ -73,7 +73,7 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
 
           {copy.sections.map((section, index) => (
             <section key={section.heading} className="mt-8">
-              <h2 id={sectionId(index)} className="border-l-[3px] border-gold pl-3 text-base font-bold sm:text-lg">{section.heading}</h2>
+              <h2 id={sectionId(index)} data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy sm:text-xl">{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
                   {paragraph}
@@ -120,7 +120,7 @@ export default function ContentPage({ locale, copy, image, children, portrait, a
       </article>
       {form && (
         <section id="order" aria-labelledby="order-heading" className="mt-8 scroll-mt-32">
-          <h2 id="order-heading" className="mb-4 text-xl font-bold sm:text-2xl">
+          <h2 id="order-heading" data-reveal="" className="heading-rule mb-4 text-xl font-bold leading-snug text-navy sm:text-2xl">
             {form.heading}
           </h2>
           {form.node}

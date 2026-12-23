@@ -41,9 +41,9 @@ export default async function Page({ params }: Props) {
   return (
     <Container width="wide" className="py-8 lg:py-12">
       <SalesViewTracker product="ads" />
-      <section aria-labelledby="ad-title" className="rounded-card border border-line bg-card px-6 py-10 sm:px-10 sm:py-14">
+      <section aria-labelledby="ad-title" className="rounded-card border border-line bg-paper px-6 py-10 sm:px-10 sm:py-14">
         <p className="text-[13px] font-semibold tracking-wide text-muted">{t.hero.eyebrow}</p>
-        <h1 id="ad-title" className="mt-2 text-balance font-brand text-[28px] leading-tight text-navy sm:text-[36px]">
+        <h1 id="ad-title" className="mt-2 text-balance font-brand text-[28px] leading-snug text-navy sm:text-[36px]">
           {t.hero.titleParts.map((part, i) => (
             <Fragment key={part}>
               {/* 英語は区切りのあいだに空白を入れる（日本語は詰めて並べる） */}

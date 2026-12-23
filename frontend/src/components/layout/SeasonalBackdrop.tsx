@@ -3,8 +3,8 @@
 import { withBasePath } from "@/lib/paths";
 import { seasonalFriendSrc, type SeasonMonth, type SeasonalState } from "@/lib/seasonal";
 
-// 月替わりの背景模様。ページの背景（オフホワイト）の上に、ごく薄い季節の模様を敷く。
-// - 配色は承認済みのトークン（ネイビー・ゴールド）を薄くしたものだけ。文字の読みやすさに影響しない濃さにする
+// 月替わりの背景模様。ページの背景（白）の上に、ごく薄い季節の模様を敷く。
+// - 配色は承認済みのトークン（深い青と、飾りの線の色 accent。ふだんは金）を薄くしたものだけ。文字の読みやすさに影響しない濃さにする
 // - 土日は小さな音符が加わる。記念日はゴールドの音符が少し増える
 // - 模様のすき間に、その月の「季節のなかま」（雪だるま・パラソルなど）をごく薄く混ぜる（2026-12-23 運営者の指示。docs/decisions/0025）
 // - 装飾なので aria-hidden・クリックを通す。動きは付けない（prefers-reduced-motion の配慮が不要な静止画）
@@ -28,8 +28,8 @@ const FRIEND_SPOTS = [
 const FRIEND_OPACITY = 0.09; // もとの模様のネイビー（下の navy）と同じ薄さ。文字の後ろに来ても、今までの模様より濃くしない
 
 const navy = "rgb(var(--rgb-navy) / 0.09)";
-const gold = "rgb(var(--rgb-gold) / 0.16)";
-const goldLine = "rgb(var(--rgb-gold) / 0.28)";
+const gold = "rgb(var(--rgb-accent) / 0.16)";
+const goldLine = "rgb(var(--rgb-accent) / 0.28)";
 
 function Motif({ month }: { month: SeasonMonth }) {
   switch (month) {

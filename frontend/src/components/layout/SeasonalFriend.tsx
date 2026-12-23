@@ -54,7 +54,7 @@ export default function SeasonalFriend({ className = "" }: { className?: string 
             />
           </div>
           {/* 音符は絵の左の外に置く（月によって、絵の左上に太陽や葉があるため） */}
-          <svg viewBox="0 0 16 16" className="absolute right-full top-[12%] hidden h-[24%] fill-gold [html[data-seasonal-note]_&]:block">
+          <svg viewBox="0 0 16 16" className="absolute right-full top-[12%] hidden h-[24%] fill-accent [html[data-seasonal-note]_&]:block">
             <path d="M7 2v8.2A2.6 2.2 0 1 0 8.4 12V5.2c1.8.4 3.4 1.3 3.6 3 .5-2.6-1.6-4.8-5-6.2Z" />
           </svg>
         </>

@@ -22,15 +22,15 @@ export default function AmazonSearchWidget({ locale, work }: Props) {
   const s = lib.amazonSearch;
   return (
     <aside aria-labelledby="amazon-search" className="my-8 overflow-hidden rounded-card border border-line bg-card">
-      <div className="relative bg-navy px-5 py-5 text-white sm:px-6">
-        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 select-none text-[110px] leading-none text-gold/25">
+      <div className="relative border-b border-line bg-paper px-5 py-5 sm:px-6">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 select-none text-[110px] leading-none text-accent/25">
           ♫
         </span>
-        <span className="relative inline-block rounded-full border border-white/50 px-2 py-0.5 text-xs font-semibold">{t.label}</span>
-        <h2 id="amazon-search" className="relative mt-2 text-lg font-bold">
+        <span className="relative inline-block rounded-full border border-muted bg-card px-2 py-0.5 text-xs font-semibold">{t.label}</span>
+        <h2 id="amazon-search" className="relative mt-2 text-lg font-bold text-navy">
           {s.heading}
         </h2>
-        <p className="relative mt-1 text-[13px] text-white/85">{s.lead}</p>
+        <p className="relative mt-1 text-[13px] text-muted">{s.lead}</p>
       </div>
       <div className="grid gap-3 p-5 sm:p-6">
         <div role="group" aria-label={s.kindsLabel} className="flex flex-wrap gap-2">

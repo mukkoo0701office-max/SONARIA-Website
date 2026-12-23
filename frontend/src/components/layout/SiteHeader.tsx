@@ -14,7 +14,7 @@ import { brand } from "@/data/brand";
 
 // 画面上部に固定するヘッダー（2026-12-07 運営者の指示で作り直し）:
 // - 1 段目: ロゴ・楽譜検索・言語
-// - 2 段目: ネイビーの帯にアイコン付きのメニューを 5 つ（スマホでも常に表示。ハンバーガーメニューはやめた）
+// - 2 段目: アイコン付きのメニューを 5 つ（スマホでも常に表示。ハンバーガーメニューはやめた）。2026-12-23 に紺の帯をやめ、白地に細い線にした（docs/decisions/0026）
 //   「STRAURA Open」「音楽サービス」「Web・AI」はまとまり、「STRAURAとは」「お問い合わせ」は直接のリンク
 // 2026-12-13 claude-hub Issue #261（向山さんの YES）:
 // - まとまりの見出しの文字はそのページへのリンク（行き先は data/navigation.ts の navGroupHref）。横の ▼ ボタンで下の一覧を開閉する。
@@ -100,10 +100,10 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
 
   const openGroup = navGroups.find((g) => g.key === open);
   const subnavGroup = navGroups.find((g) => g.key === activeGroup);
-  // タブの下線（選択中は金色）は li に付け、見出しのリンクと ▼ ボタンをまとめて 1 つのタブに見せる
-  const cellClass = (selected: boolean) => `flex h-full flex-1 flex-col border-b-[3px] sm:flex-row ${selected ? "border-gold" : "border-transparent"}`;
+  // タブの下線（選択中は深い青）は li に付け、見出しのリンクと ▼ ボタンをまとめて 1 つのタブに見せる
+  const cellClass = (selected: boolean) => `flex h-full flex-1 flex-col border-b-[3px] sm:flex-row ${selected ? "border-navy" : "border-transparent"}`;
   const linkBase = "flex min-h-[44px] flex-1 flex-col items-center justify-center gap-1 px-0.5 pt-1.5 text-[11px] leading-tight sm:flex-row sm:gap-2 sm:pb-1 sm:text-[13px] lg:text-[14px]";
-  const linkClass = (selected: boolean) => `${linkBase} ${selected ? "text-white" : "text-white/85 hover:text-white"}`;
+  const linkClass = (selected: boolean) => `${linkBase} ${selected ? "font-semibold text-navy" : "text-muted hover:text-navy"}`;
 
   return (
     <>
@@ -154,7 +154,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
           </div>
         )}
 
-        <nav aria-label={t.mainNavLabel} className="bg-navy">
+        <nav aria-label={t.mainNavLabel} className="border-b border-line bg-card">
           {/* 2026-12-14 幅 320px で「音楽サービ／ス」と1字だけ折れたため、5等分の grid をやめ、
               ラベルの長さに応じて幅を分ける flex にした。日本語の語は途中で折らない（break-keep）。
               余裕がある幅では flex-1 で今までどおり5等分に見える */}
@@ -176,7 +176,7 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
                     aria-controls={panelId}
                     aria-label={t.groupMenu(label)}
                     onClick={() => toggle(g.key)}
-                    className="flex h-11 w-full flex-none items-center justify-center text-[11px] text-white/85 hover:bg-white/10 hover:text-white sm:h-auto sm:w-11"
+                    className="flex h-11 w-full flex-none items-center justify-center text-[11px] text-muted hover:bg-paper hover:text-navy sm:h-auto sm:w-11"
                   >
                     <span aria-hidden="true">{open === g.key ? "▲" : "▼"}</span>
                   </button>

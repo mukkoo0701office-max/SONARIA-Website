@@ -1,0 +1,29 @@
+/*
+ * 季節の差し色（2026-12-23 向山さんの「季節ごと少しカラーが変わるのはどう思う？」を受けた案。docs/decisions/0026 の「季節の色」）。
+ * 変わるのは 2 つだけ：細い飾りの線と背景の飾り（--rgb-accent）、淡い面の色味（--rgb-bg）。
+ * 変えない物：深い青・ロゴ・文字の色と形・ボタン・線（カードの枠）。ここに書き足さない（tests/themeColors.test.mjs が確かめる）。
+ *
+ * 付け外し：html の data-season-tone。付けるかどうかは lib/seasonal.ts の seasonColorsOn だけで決まる。
+ * どの淡い面でも、文字・深い青・補助の文字は 4.5:1 以上（同じテストで計算している）。accent は飾りだけで、文字には使わない
+ */
+html[data-season-tone="spring"] {
+  --rgb-bg: 251 241 244; /* 桜の淡い面 #fbf1f4 */
+  --rgb-accent: 204 127 149; /* 桜 #cc7f95 */
+}
+html[data-season-tone="summer"] {
+  --rgb-bg: 234 245 250; /* 水色の淡い面 #eaf5fa */
+  --rgb-accent: 74 159 196; /* 水 #4a9fc4 */
+}
+html[data-season-tone="autumn"] {
+  --rgb-bg: 250 243 230; /* 琥珀の淡い面 #faf3e6 */
+  --rgb-accent: 196 129 43; /* 琥珀 #c4812b */
+}
+html[data-season-tone="winter"] {
+  --rgb-bg: 239 243 248; /* 雪の淡い面 #eff3f8 */
+  --rgb-accent: 148 166 184; /* 雪の銀 #94a6b8 */
+}
+
+/* 日付はブラウザで分かるので、色味は開いた直後に付く。ぱっと変わって見えないよう、淡い面だけなめらかに移す */
+html[data-season-tone] .bg-paper {
+  transition: background-color 0.5s ease-out;
+}

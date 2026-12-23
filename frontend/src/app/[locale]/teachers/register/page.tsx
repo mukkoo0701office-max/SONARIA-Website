@@ -46,7 +46,7 @@ export default async function TeacherRegisterPage({ params }: Props) {
 
       <div className="mb-6 mt-4 grid gap-4 sm:grid-cols-2">
         <section className="rounded-card border border-line bg-card p-5">
-          <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold">{t.stepsHeading}</h2>
+          <h2 data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy">{t.stepsHeading}</h2>
           <ol className="mt-3 grid list-decimal gap-1.5 pl-5 text-[14px] leading-relaxed">
             {t.steps.map((s) => (
               <li key={s}>{s}</li>
@@ -54,7 +54,7 @@ export default async function TeacherRegisterPage({ params }: Props) {
           </ol>
         </section>
         <section className="rounded-card border border-line bg-card p-5">
-          <h2 className="border-l-[3px] border-gold pl-3 text-base font-bold">{t.rulesHeading}</h2>
+          <h2 data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy">{t.rulesHeading}</h2>
           <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed">
             {t.rules.map((s) => (
               <li key={s}>{s}</li>

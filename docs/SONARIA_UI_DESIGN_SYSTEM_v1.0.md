@@ -10,6 +10,8 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - Brand logo in prototype is text-only. Replace with the actual approved logo asset once supplied; do not fabricate the original graphic.
 
 ## Design tokens (approved direction)
+> **2026-12-23 改訂（試し表示。運営者の「はい」で確定）**：色・角の丸み・見出しの書体は「白と深い青」に変わった。いまの値は下の「2026-12-23 白と深い青」と `docs/decisions/0026`。次の行の色と角の値は、前の版の記録として残す。
+
 - Primary navy: `#182B45`; accent gold: `#B79656`; page background: `#FAF9F6`.
 - White cards: `#FFFFFF`; muted text: `#667085`; subtle borders: `#E5E0D6`.
 - Cards: ~16–17px rounded corners, 1px borders, white on warm off-white background.
@@ -97,3 +99,13 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - 選ぶ単位はデザイン（Classic・Modern・Natural）。見本サイトは 1 デザインにつき 1 業種なので、デザインを選べば見本も決まる。
 - 画像は見本サイトの実物の画面だけ（`assets/photos/build_design_slides.py`）。スマホではスマホの画面、パソコン幅ではパソコンの画面を見せる。
 - 動きはブラウザの横スクロール（scroll-snap）。同じ並びを 3 組置いて終わりなく回り、左右にいつも次の画像がのぞく。自動では進まない。
+
+### 2026-12-23 白と深い青（運営者が選んだ組。`docs/decisions/0026`）
+- 理由：色合いが濃く見える（個人向けのページのスマホの最初の画面は、紺が画面の半分以上だった）。カード・文字・動きも単調。好感と安心感があり、フォーマルな見た目にしたい。
+- 色：地 `#FFFFFF`、淡い面 `#F1F5F9`、主 `#1F4E79`、金 `#C2994B`、文字 `#1D2B3A`、補助の文字 `#4A5A6A`、線 `#CFDAE5`、入力欄の枠 `#6F839A`。値の置き場は `frontend/src/app/globals.css` の `:root` だけ。
+- 使い分け：深い青はボタン・見出し・選んだ札・細い印だけ。広い面（最初の画面・帯・囲み）は淡い面。金は細い線と飾りだけで、文字には使わない（白地で 2.64:1）。
+- 角：カード 10px、入力欄とボタン 8px、札 6px。カードは 1px の線。
+- 書体：見出しは端末に入っている明朝（読み込みなし）、本文は今までどおりのゴシック。h1 の下に 56×2px、区画の見出しの下に 40×2px の細い線。
+- 動き：最初の画面の見出しが浮かんで線が伸びる。下の区画のカードは、画面に入ると 0.12 秒ずつずれて浮かぶ（`data-reveal`）。どれも 1 回だけ、動きを減らす設定では動かさない。フォーム・検索結果・管理画面には付けない。
+- 文字の読みやすさ：文字・深い青・補助の文字は、白・淡い面・札の面のどれでも 4.5:1 以上（`frontend/tests/themeColors.test.mjs` が毎回計算する）。
+- 季節の差し色（未決定）：細い線と淡い面の色味だけを季節で変える案。

@@ -23,7 +23,7 @@ export type CardPaymentHandle = {
 function tokens() {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-  return { navy: v("--color-navy", "#182b45"), muted: v("--color-muted", "#667085"), card: v("--color-card", "#ffffff"), ink: v("--color-ink", "#182b45") };
+  return { navy: v("--color-navy", "#1f4e79"), field: v("--color-field", "#6f839a"), card: v("--color-card", "#ffffff"), ink: v("--color-ink", "#1d2b3a") };
 }
 
 const CardPayment = forwardRef<CardPaymentHandle, {
@@ -56,9 +56,9 @@ const CardPayment = forwardRef<CardPaymentHandle, {
           locale,
           appearance: {
             theme: "stripe",
-            variables: { colorPrimary: c.navy, colorText: c.ink, colorBackground: c.card, borderRadius: "10px", fontFamily: 'system-ui, -apple-system, "Noto Sans JP", sans-serif' },
-            // 入力欄の枠は 3:1 以上（WCAG 1.4.11）。補足色（#667085）を使う
-            rules: { ".Input": { border: `1px solid ${c.muted}` }, ".Input:focus": { border: `1px solid ${c.navy}`, boxShadow: `0 0 0 2px ${c.navy}` } },
+            variables: { colorPrimary: c.navy, colorText: c.ink, colorBackground: c.card, borderRadius: "8px", fontFamily: 'system-ui, -apple-system, "Noto Sans JP", sans-serif' },
+            // 入力欄の枠は 3:1 以上（WCAG 1.4.11）。専用の色（--color-field）を使う
+            rules: { ".Input": { border: `1px solid ${c.field}` }, ".Input:focus": { border: `1px solid ${c.navy}`, boxShadow: `0 0 0 2px ${c.navy}` } },
           },
         });
         const el = elements.create("payment", { layout: "tabs", fields: { billingDetails: { name: "never", email: "never" } }, terms: { card: "never" } });

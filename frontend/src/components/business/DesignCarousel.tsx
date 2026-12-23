@@ -144,8 +144,8 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
     "absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md hover:bg-paper focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-navy md:flex";
 
   return (
-    // 紺の地では共通のフォーカスの印（紺の線）が見えないため、小窓にはゴールドの線を引く（紺の地で 5.11:1）
-    <div role="group" aria-roledescription="carousel" aria-label={labels.carousel} className="mt-5 overflow-hidden rounded-card bg-navy py-4 md:py-6">
+    // 地は淡い面（2026-12-23 紺の面をやめた。docs/decisions/0026。並びと動きは変えていない）
+    <div role="group" aria-roledescription="carousel" aria-label={labels.carousel} className="mt-5 overflow-hidden rounded-card border border-line bg-paper py-4 md:py-6">
       <div className="relative">
         {/* --w はカードの幅、--g は間 */}
         <ul
@@ -174,7 +174,7 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                     // キーボードで隣のカードへ移ったら、そのカードを真ん中へ（指やマウスで押したときは onClick に任せる）
                     if (k !== pos && event.currentTarget.matches(":focus-visible")) goTo(k);
                   }}
-                  className="group flex h-full flex-col overflow-hidden rounded-tag bg-card text-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                  className="group flex h-full flex-col overflow-hidden rounded-tag border border-line bg-card text-ink focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-navy"
                 >
                   {/* スマホではスマホの画面、パソコン幅ではパソコンの画面を見せる（どちらも見本を実際に撮ったもの） */}
                   <picture>
@@ -223,7 +223,7 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                 type="button"
                 onClick={() => select(i)}
                 aria-current={active ? "true" : undefined}
-                className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="group block w-full rounded-tag text-center focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
                 <img
@@ -234,10 +234,10 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className={`aspect-[4/3] w-full rounded-tag object-cover ring-card transition-shadow group-hover:ring-2 ${active ? "ring-[3px]" : ""}`}
+                  className={`aspect-[4/3] w-full rounded-tag border border-line object-cover ring-navy transition-shadow group-hover:ring-1 ${active ? "ring-2" : ""}`}
                 />
-                <span className={`mt-1.5 block text-[12px] leading-tight text-white md:text-[13px] ${active ? "font-bold" : ""}`}>{s.name}</span>
-                <span className="mt-0.5 block text-[11px] leading-tight text-white/85 md:text-[12px]">{s.kind}</span>
+                <span className={`mt-1.5 block text-[12px] leading-tight md:text-[13px] ${active ? "font-bold text-navy" : "text-ink"}`}>{s.name}</span>
+                <span className="mt-0.5 block text-[11px] leading-tight text-muted md:text-[12px]">{s.kind}</span>
               </button>
             </li>
           );

@@ -41,7 +41,7 @@ export default async function PerformancePage({ params }: Props) {
           className="aspect-[3/1] w-full object-cover sm:aspect-[6/1]"
         />
         <div className="p-6 sm:p-8">
-          <h1 className="text-2xl font-bold sm:text-3xl">{t.pageTitle}</h1>
+          <h1 className="text-2xl leading-snug text-navy sm:text-[34px]">{t.pageTitle}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">{t.pageLead}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {t.points.map((p) => (
@@ -57,7 +57,7 @@ export default async function PerformancePage({ params }: Props) {
       </div>
 
       <section aria-labelledby="quote-heading" className="mt-6">
-        <h2 id="quote-heading" className="mb-4 text-xl font-bold">
+        <h2 id="quote-heading" data-reveal="" className="heading-rule mb-4 text-xl font-bold leading-snug text-navy">
           {t.formHeading}
         </h2>
         <PerformanceQuoteForm locale={locale} />
