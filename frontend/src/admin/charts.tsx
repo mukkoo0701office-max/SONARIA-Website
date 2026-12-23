@@ -98,7 +98,7 @@ function showTick(i: number, n: number, every: number) {
 }
 
 const W = 640;
-const PAD = { top: 12, right: 12, bottom: 26, left: 52 };
+const PAD = { top: 12, right: 18, bottom: 26, left: 52 };
 
 /** 折れ線（時系列）。十字線とツールチップ付き */
 export function LineChart({ title, labels, series, format, height = 220 }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number }) {

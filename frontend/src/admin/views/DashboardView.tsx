@@ -119,15 +119,20 @@ export default function DashboardView() {
         {/* アクセスと締切を横に並べる（PC 幅。2026-12-13 に売上のグラフとシステムのお知らせを外したため並びを組み直した） */}
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
           <Card title={t.dashboard.access7} id="dash-access">
-            <LineChart
-              title={t.dashboard.access7}
-              labels={days.map((x) => fmtShortDate(x, locale))}
-              series={[
-                { key: "visitors", label: t.analytics.visitors, color: chartPrimary, values: byDay.map((r) => r.visitors) },
-                { key: "pv", label: t.analytics.pv, color: chartSoft, values: byDay.map((r) => r.pageviews) },
-              ]}
-              format={(n) => fmtNumber(Math.round(n), locale)}
-            />
+            {/* 読めなかったときに 0 の線を引かない */}
+            {!d || d.analytics ? (
+              <LineChart
+                title={t.dashboard.access7}
+                labels={days.map((x) => fmtShortDate(x, locale))}
+                series={[
+                  { key: "visitors", label: t.analytics.visitors, color: chartPrimary, values: byDay.map((r) => r.visitors) },
+                  { key: "pv", label: t.analytics.pv, color: chartSoft, values: byDay.map((r) => r.pageviews) },
+                ]}
+                format={(n) => fmtNumber(Math.round(n), locale)}
+              />
+            ) : (
+              <p className="py-8 text-center text-[13px] text-muted">{d.analyticsConnected ? t.analytics.loadFailed : t.common.notConnected}</p>
+            )}
           </Card>
           <Card title={t.dashboard.deadlines} id="dash-actions">
             <ul className="grid grid-cols-1 gap-2 text-[13px]">
