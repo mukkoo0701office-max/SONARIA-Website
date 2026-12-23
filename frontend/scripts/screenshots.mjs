@@ -516,6 +516,20 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       await topics.scrollIntoViewIfNeeded();
       await topics.screenshot({ path: `${outDir}/${vpName}-${lang}-scores-topics.png` });
     }
+    if (vpName === "mobile") {
+      // いちばん狭いスマホ（幅 320px）でも、名前が枠に収まる
+      const size = page.viewportSize();
+      await page.setViewportSize({ width: 320, height: 640 });
+      for (const lang of ["ja", "de"]) {
+        await page.goto(`${base}/${lang}/scores/`, { waitUntil: "networkidle" });
+        const topics = page.locator('section[aria-labelledby="score-topics"]');
+        const over = await topics.locator("button").evaluateAll((bs) => bs.filter((b) => [...b.querySelectorAll("span")].some((x) => { const q = x.getBoundingClientRect(), r = b.getBoundingClientRect(); return q.left < r.left || q.right > r.right + 1 || q.top < r.top || q.bottom > r.bottom + 1; })).map((b) => b.innerText.replace(/\s+/g, " ")));
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${vpName}: ${lang} score topics fit at 320px`, over.length === 0 && wide <= 0, `${over.join(" / ")} ${wide}`);
+        await topics.screenshot({ path: `${outDir}/320-${lang}-scores-topics.png` });
+      }
+      if (size) await page.setViewportSize(size);
+    }
     await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
     const cello = page.locator('section[aria-labelledby="score-topics"] button', { hasText: "チェロ曲" });
     const expected = Number(((await cello.innerText()).match(/(\d+)作品/) ?? [])[1]);

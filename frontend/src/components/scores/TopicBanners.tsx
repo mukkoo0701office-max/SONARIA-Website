@@ -12,7 +12,7 @@ const photoClass: Record<TopicPhoto, string> = {
   violin: "left-3 top-[-16%] h-[150%] w-auto rotate-[24deg] sm:left-4",
   // スマホは名前の場所を空けるため、少し左へ寄せる
   cello: "-left-5 top-0 h-full w-auto sm:left-0",
-  piano: "-left-4 top-0 h-full w-auto [mask-image:linear-gradient(to_right,#000_30%,transparent_85%)] sm:left-0 sm:[mask-image:linear-gradient(to_right,#000_45%,transparent)]",
+  piano: "-left-4 top-0 h-full w-auto [mask-image:linear-gradient(to_right,#000_30%,transparent_85%)] sm:left-0 sm:[mask-image:linear-gradient(to_right,#000_35%,transparent_82%)]",
 };
 
 // 楽譜検索の「編成から選ぶ」入口（2026-12-24 運営者の指示。docs/decisions/0027）。
@@ -45,8 +45,9 @@ export default function TopicBanners({ t, value, counts, onSelect }: { t: Dictio
                 <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} decoding="async" className={`pointer-events-none absolute max-w-none ${photoClass[kind]}`} />
                 {/* 選んだ印の枠。指を乗せたときの影（card-lift）やフォーカスの枠と取り合わないよう、内側に重ねる */}
                 {pressed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] border-[3px] border-[color:var(--topic-ink)]" />}
-                <span className="absolute inset-y-0 right-3 flex max-w-[60%] flex-col items-end justify-center gap-1 sm:right-4">
-                  <span className="text-[14px] font-bold leading-[1.35] [word-break:keep-all] sm:text-[15px]">{t.topicOptions[id]}</span>
+                <span className="absolute inset-y-0 right-3 flex max-w-[64%] flex-col items-end justify-center gap-1 max-[359px]:right-2.5 max-[359px]:max-w-[70%] sm:right-4">
+                  {/* 幅 360px 未満のスマホは「ヴァイオリン」が 1 行に収まる大きさにする */}
+                  <span className="text-[14px] font-bold leading-[1.35] [word-break:keep-all] max-[359px]:text-[12px] sm:text-[15px]">{t.topicOptions[id]}</span>
                   <span className="text-[12px] font-semibold tabular-nums">
                     {pressed && <span aria-hidden="true">✓ </span>}
                     {t.topicCount(n)}
