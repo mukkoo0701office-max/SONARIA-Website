@@ -45,7 +45,8 @@ export default function TopicBanners({ t, value, counts, selectedCount, onSelect
               >
                 {/* 飾りの写真（何の入口かは右の文字で伝える） */}
                 <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ${photoFade}`}>
-                  <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} decoding="async" className={`absolute max-w-none ${photoClass[kind]}`} />
+                  {/* 横いっぱいの先頭は場所に余裕があるので、楽器を枠で切らない */}
+                  <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} decoding="async" className={`absolute max-w-none ${photoClass[kind]} ${i === 0 ? "translate-x-4 sm:translate-x-0" : ""}`} />
                 </span>
                 {/* 選んだ印の枠。指を乗せたときの影（card-lift）やフォーカスの枠と取り合わないよう、内側に重ねる */}
                 {pressed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] border-[3px] border-[color:var(--topic-ink)]" />}
