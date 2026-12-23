@@ -192,7 +192,8 @@ export default async function WorkPage({ params }: Props) {
       {isSampleCatalog && <p className="mt-4 rounded-card border border-line bg-subtle p-3 text-xs">{t.sampleNotice}</p>}
 
       <header className="mt-5">
-        <h1 className="text-2xl leading-snug text-navy sm:text-[32px]">
+        {/* 曲名は「第6番」の途中で折れやすいので、行の長さをそろえる指定（globals.css の h1）を外し、入るだけ1行に入れる */}
+        <h1 className="text-2xl leading-snug text-navy [text-wrap:wrap] [word-break:normal] sm:text-[32px]">
           {tr(work.title, locale)}
           {headingCatalog && <span className="ml-2 text-lg text-muted">{headingCatalog}</span>}
         </h1>
