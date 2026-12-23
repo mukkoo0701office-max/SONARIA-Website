@@ -23,7 +23,7 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
     setState(s);
     // 季節のなかま（SeasonalFriend）に音符を付ける日。誕生日の判定に要る作曲家の一覧を、置く場所ごとに渡さずに済むよう、ここから知らせる
     document.documentElement.toggleAttribute("data-seasonal-note", s.weekend || s.special !== null);
-    // 季節の差し色（細い線と淡い面の色味だけ。app/season-colors.css）。試し表示では URL の ?seasonal=off で、差し色なし（ふだんの金と淡い青灰）を見られる
+    // 季節の差し色（細い線と淡い面の色味だけ。app/season-colors.css）。確認用：URL の ?seasonal=off で、差し色なし（ふだんの金と淡い青灰）を見られる
     if (seasonColorsOn && !/[?&]seasonal=off\b/.test(window.location.search)) document.documentElement.dataset.seasonTone = seasonTone(s.month);
     try {
       setDismissed(window.localStorage.getItem(DISMISS_KEY) === s.dateKey);

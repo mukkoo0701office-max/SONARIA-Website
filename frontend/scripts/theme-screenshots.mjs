@@ -69,7 +69,7 @@ for (const width of Object.keys(widths)) {
     const { context, page } = await open(width, "reduce");
     for (const [name, path] of Object.entries(pages)) {
       await step(`${side} ${width} ${name}`, async () => {
-        // 後は、季節の差し色なし（本番に出す形）で撮る
+        // 後は、季節の差し色なし（ふだんの金と淡い青灰）で撮る
         await visit(page, `${base}/${path}${side === "after" ? "?seasonal=off" : ""}`);
         await page.screenshot({ path: `${outDir}/theme-${side}-${width}-${name}-top.png` });
         await loadImages(page);

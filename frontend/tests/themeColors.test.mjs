@@ -59,9 +59,9 @@ test("季節で変わるのは、細い飾りの線と淡い面の色味だけ�
   for (const t of tones) assert.deepEqual(Object.keys(block(seasons, `html[data-season-tone="${t}"]`)).sort(), ["--rgb-accent", "--rgb-bg"], t);
 });
 
-test("季節の差し色は、試し表示（NEXT_PUBLIC_PREVIEW=1）だけで付く。本番で付けると決まったら、この確かめも一緒に直す", () => {
-  assert.equal(seasonColorsOn, false);
-  assert.match(read("lib/seasonal.ts"), /seasonColorsOn: boolean = process\.env\.NEXT_PUBLIC_PREVIEW === "1";/);
+test("季節の差し色は、本番でも付く（2026-12-24 運営者の決定。試し表示だけの条件に戻さない）", () => {
+  assert.equal(seasonColorsOn, true);
+  assert.doesNotMatch(read("lib/seasonal.ts"), /process\.env/);
 });
 
 test("チューナーのページ：写真の上の白い幕は、写真が真っ黒でも見出しと説明が 4.5:1 以上になる濃さ", () => {

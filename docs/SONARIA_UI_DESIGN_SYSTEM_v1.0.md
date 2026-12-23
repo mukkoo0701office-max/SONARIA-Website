@@ -10,7 +10,7 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - Brand logo in prototype is text-only. Replace with the actual approved logo asset once supplied; do not fabricate the original graphic.
 
 ## Design tokens (approved direction)
-> **2026-12-23 改訂（試し表示。運営者の「はい」で確定）**：色・角の丸み・見出しの書体は「白と深い青」に変わった。いまの値は下の「2026-12-23 白と深い青」と `docs/decisions/0026`。次の行の色と角の値は、前の版の記録として残す。
+> **2026-12-23 改訂（2026-12-24 運営者の「はい」で確定）**：色・角の丸み・見出しの書体は「白と深い青」に変わった。いまの値は下の「2026-12-23 白と深い青」と `docs/decisions/0026`。次の行の色と角の値は、前の版の記録として残す。その節の最後にある「季節の差し色（未決定）」も、2026-12-24 に採用が決まり、本番で付けている（細い線・背景の飾り・淡い面の色味だけ。値と切り替わる日は 0026）。
 
 - Primary navy: `#182B45`; accent gold: `#B79656`; page background: `#FAF9F6`.
 - White cards: `#FFFFFF`; muted text: `#667085`; subtle borders: `#E5E0D6`.
