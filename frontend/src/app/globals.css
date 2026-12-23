@@ -50,6 +50,7 @@
   --radius-control: 8px;
   --radius-button: 8px;
   --radius-tag: 6px;
+  --radius-banner: 20px; /* 楽譜検索の「編成から選ぶ」の写真バナーだけ（0027） */
 
   /*
    * 見出しとロゴの明朝。文字のファイルは読み込まない（端末に入っている明朝を使うので、表示が遅くならず、途中で字が替わらない）。
@@ -290,6 +291,31 @@ html.admin-root[data-standalone-nav] {
   .card-lift:active {
     transform: none;
   }
+}
+
+/*
+ * 楽譜検索の「編成から選ぶ」バナーの色（2026-12-24。docs/decisions/0027。名前は data/scores/topics.ts の id）。
+ * 旧サイトの入口の色分け（赤・青紫・紫）を引き継ぎ、白と深い青に合う明るさにして、灰色だった入口にも 1 色ずつ付けた。
+ * from = 上の明るい色、to = 下の色、ink = その上の文字。文字はどちらの色の上でも 4.5:1 以上（tests/scoreTopics.test.mjs）。
+ * この色は、入口と、選んだ後の件数の枠だけに使う。ほかの所には使わない
+ */
+.topic-string-quartet { --topic-from: #f7c3b8; --topic-to: #f09c8c; --topic-ink: #7a2318; }
+.topic-string-trio { --topic-from: #c9cdf1; --topic-to: #a3a9e3; --topic-ink: #2e3480; }
+.topic-string-duo { --topic-from: #ebcbe8; --topic-to: #d6a0d3; --topic-ink: #6b2368; }
+.topic-violin-pieces { --topic-from: #c3ddf3; --topic-to: #94c0e6; --topic-ink: #17456e; }
+.topic-string-orchestra { --topic-from: #c6e5d2; --topic-to: #97cdad; --topic-ink: #1b5136; }
+.topic-violin-concerto { --topic-from: #f8e1a9; --topic-to: #efc76b; --topic-ink: #64430c; }
+.topic-viola { --topic-from: #bfe4e2; --topic-to: #8ccbc8; --topic-ink: #12504d; }
+.topic-cello { --topic-from: #ebcdb8; --topic-to: #d8a585; --topic-ink: #5e2f16; }
+.topic-piano { --topic-from: #e6decb; --topic-to: #cdbf9f; --topic-ink: #4a3d24; }
+.topic-surface {
+  background: linear-gradient(180deg, var(--topic-from), var(--topic-to));
+  border-color: var(--topic-to);
+  color: var(--topic-ink);
+}
+.topic-tint {
+  background: color-mix(in srgb, var(--topic-from) 45%, rgb(var(--rgb-card)));
+  border-color: var(--topic-to);
 }
 
 /*

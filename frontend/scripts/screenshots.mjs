@@ -501,6 +501,38 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: scores page has no horizontal overflow`, scoresOverflow <= 0, String(scoresOverflow));
   await shot(page, `${vpName}-ja-scores-facets`, false);
 
+  // 2026-12-24: 編成から選ぶ入口（色つきの写真バナー。docs/decisions/0027）
+  {
+    // 6 言語とも、名前が枠からはみ出さないか（ドイツ語・フランス語が長い）
+    for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${lang}/scores/`, { waitUntil: "networkidle" });
+      const topics = page.locator('section[aria-labelledby="score-topics"]');
+      const over = await topics.locator("button").evaluateAll((bs) =>
+        bs.filter((b) => {
+          const r = b.getBoundingClientRect();
+          return [...b.querySelectorAll("span")].some((x) => { const q = x.getBoundingClientRect(); return q.left < r.left || q.right > r.right + 1 || q.top < r.top || q.bottom > r.bottom + 1 || x.scrollWidth > x.clientWidth + 1; });
+        }).map((b) => b.innerText.replace(/\s+/g, " ")));
+      check(`${vpName}: ${lang} score topics fit in 9 banners`, (await topics.locator("button").count()) === 9 && over.length === 0, over.join(" / "));
+      await topics.scrollIntoViewIfNeeded();
+      await topics.screenshot({ path: `${outDir}/${vpName}-${lang}-scores-topics.png` });
+    }
+    await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+    const cello = page.locator('section[aria-labelledby="score-topics"] button', { hasText: "チェロ曲" });
+    const expected = Number(((await cello.innerText()).match(/(\d+)作品/) ?? [])[1]);
+    await cello.click();
+    await page.waitForTimeout(900);
+    const text = await page.locator("#score-result-count").innerText();
+    check(`${vpName}: topic banner filters the results`, page.url().includes("topic=cello") && expected > 0 && text.includes(`現在 ${expected} 作品`) && (await cello.getAttribute("aria-pressed")) === "true", `${page.url()} ${expected} → ${text}`);
+    const [headerBottom, countTop] = await page.evaluate(() => [document.querySelector("header").getBoundingClientRect().bottom, document.querySelector("#score-result-count").getBoundingClientRect().top]);
+    check(`${vpName}: result count is not hidden under the header`, countTop >= headerBottom && countTop < (page.viewportSize()?.height ?? 800), `${headerBottom} / ${countTop}`);
+    await shot(page, `${vpName}-ja-scores-topic-cello`, false);
+    await cello.scrollIntoViewIfNeeded();
+    await page.locator('section[aria-labelledby="score-topics"]').screenshot({ path: `${outDir}/${vpName}-ja-scores-topics-selected.png` });
+    await cello.click();
+    await page.waitForTimeout(200);
+    check(`${vpName}: pressing the banner again clears it`, !page.url().includes("topic="), page.url());
+  }
+
   // 2026-11-29: 件数の表示（総数の併記）・選択中の条件の個別解除・人数と編成の連動・0 件の案内・全件へ戻る・先頭へ戻る
   {
     await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });

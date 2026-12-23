@@ -1,10 +1,11 @@
 // 楽譜検索の絞り込み条件（トップページの簡易検索と楽譜検索ページで共通）。
 // 同じ条件・同じデータで判定するため、トップで見えた件数と検索ページの件数が一致する（PR #24 §3）。
-// URL のクエリ名: q / players / inst / fmt / genre / kind / sheet / composer / work / era / sort / page
+// URL のクエリ名: q / topic / players / inst / fmt / genre / kind / sheet / composer / work / era / sort / page
 // work は作品 ID（slug）。入力補完で作品番号まで選んだときに付く（文字列の部分一致ではなく ID で 1 作品に絞る）
 // kind は曲種（バラード・ヴァイオリン協奏曲など。lib/scores/forms.ts）。form は旧形式の genre の別名なので使わない
 
 import { eras, formations, genres, instruments, type Era, type Formation, type Genre, type Instrument, type WorkSummary } from "@/data/works";
+import { matchesTopic, topicIds, type TopicId } from "@/data/scores/topics";
 import { detectForm, formIds, formSearchWords } from "@/lib/scores/forms";
 import { matchesTokens, searchNorm, searchTokens } from "@/lib/scores/searchNorm";
 import { matchesPlayers, matchesSheet, playersFilters, sheetFilters, type PlayersFilter, type SheetFilter } from "@/lib/scores/sheetType";
@@ -15,6 +16,7 @@ export const sortValues: readonly SortKey[] = ["composer", "title"];
 
 export type ScoreFilters = {
   q: string;
+  topic: "all" | TopicId; // 編成から選ぶ入口（data/scores/topics.ts）
   players: PlayersFilter;
   inst: "all" | Instrument;
   fmt: "all" | Formation;
@@ -27,9 +29,9 @@ export type ScoreFilters = {
   sort: SortKey;
   page: number;
 };
-export type FacetKey = "players" | "inst" | "fmt" | "genre" | "kind" | "sheet" | "composer" | "era";
+export type FacetKey = "topic" | "players" | "inst" | "fmt" | "genre" | "kind" | "sheet" | "composer" | "era";
 
-export const initialFilters: ScoreFilters = { q: "", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", work: "", era: "all", sort: "composer", page: 1 };
+export const initialFilters: ScoreFilters = { q: "", topic: "all", players: "all", inst: "all", fmt: "all", genre: "all", kind: "all", sheet: "all", composer: "all", work: "", era: "all", sort: "composer", page: 1 };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
@@ -43,6 +45,7 @@ export function filtersFromSearch(search: string): ScoreFilters {
   const legacyFmt: Record<string, Formation> = { piano: "piano", orchestra: "solo-orchestra" };
   return {
     q: params.get("q") ?? "",
+    topic: pick<"all" | TopicId>(params.get("topic"), ["all", ...topicIds], "all"),
     players: pick<PlayersFilter>(params.get("players"), playersFilters, "all"),
     inst: pick<"all" | Instrument>(params.get("inst"), ["all", ...instruments], "all"),
     fmt: pick<"all" | Formation>(params.get("fmt") ?? legacyFmt[params.get("ensemble") ?? ""] ?? null, ["all", ...formations], "all"),
@@ -78,6 +81,7 @@ export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey,
     const text = normTextOf(w);
     if (loose ? !tokens.some((tk) => text.includes(tk)) : !matchesTokens(text, tokens)) return false;
   }
+  if (skip !== "topic" && f.topic !== "all" && !matchesTopic(w, formOf(w), f.topic)) return false;
   if (skip !== "players" && !matchesPlayers(w.players, f.players)) return false;
   if (skip !== "inst" && f.inst !== "all" && !w.instruments.includes(f.inst)) return false;
   if (skip !== "fmt" && f.fmt !== "all" && !(w.formations ?? [w.formation]).includes(f.fmt)) return false;

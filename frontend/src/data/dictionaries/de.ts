@@ -226,6 +226,9 @@ export const de: Dictionary = {
     instrument: "Instrument",
     instrumentHelp: "Werke mit einer Stimme für dieses Instrument",
     instrumentOptions: { violin: "Violine", viola: "Viola", cello: "Violoncello", bass: "Kontrabass", piano: "Klavier" },
+    topicHeading: "Nach Besetzung wählen",
+    topicOptions: { "string-quartet": "Streich\u00adquartett", "string-trio": "Streichtrio", "string-duo": "Streichduo", "violin-pieces": "Violinsonaten & Stücke", "string-orchestra": "Streich\u00adorchester", "violin-concerto": "Violin\u00adkonzerte", viola: "Viola", cello: "Violoncello", piano: "Klavier" },
+    topicCount: (n) => (n === 1 ? "1 Werk" : `${n} Werke`),
     formation: "Besetzung",
     formationOptions: {
       "solo-string": "Ohne Begleitung",
