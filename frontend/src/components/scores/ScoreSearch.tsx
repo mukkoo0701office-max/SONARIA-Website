@@ -53,8 +53,16 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
 
   // 静的書き出しのため、クエリはマウント後にブラウザから読む
   useEffect(() => {
-    setFilters(filtersFromSearch(window.location.search));
+    const first = filtersFromSearch(window.location.search);
+    setFilters(first);
     setReady(true);
+    // 条件つきで開いたとき（トップや上の帯の検索・「楽譜検索に戻る」・共有された URL）は、結果の先頭から見せる。
+    // 入口のバナーのぶん結果が下がったため（2026-12-24）。戻る操作などで、もう途中まで送られているときは動かさない
+    if (filtersToSearch({ ...first, sort: initialFilters.sort, page: 1 }) !== "") {
+      requestAnimationFrame(() => {
+        if (window.scrollY < 5) resultsRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+    }
     const onPopState = () => setFilters(filtersFromSearch(window.location.search));
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -164,11 +172,16 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     });
   }
 
-  // 編成から選ぶ入口を押したとき。前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）
+  // 編成から選ぶ入口を押したとき。前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）。
+  // 外すときは入口の条件だけを外し、後から選んだほかの条件は残す（件数の枠の × と同じ）
   function selectTopic(topic: "all" | TopicId) {
-    update({ topic, fmt: "all", kind: "all", work: "" });
     setOpenId(null);
-    if (topic !== "all") showResultsTop();
+    if (topic === "all") {
+      update({ topic });
+      return;
+    }
+    update({ topic, fmt: "all", kind: "all", work: "" });
+    showResultsTop();
   }
 
   function toggleFavorite(id: number) {
@@ -229,7 +242,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
         />
       </div>
 
-      <TopicBanners t={t} value={filters.topic} counts={topicCounts} onSelect={selectTopic} />
+      <TopicBanners t={t} value={filters.topic} counts={topicCounts} selectedCount={results.length} onSelect={selectTopic} />
 
       {/* 絞り込みは画面幅にかかわらず畳む（2026-12-09 運営者の指示: 検索系を統一。components/search/FilterPanel） */}
       <FilterPanel

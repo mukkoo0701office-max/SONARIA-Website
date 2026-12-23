@@ -513,7 +513,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
           return [...b.querySelectorAll("span")].some((x) => { const q = x.getBoundingClientRect(); return q.left < r.left || q.right > r.right + 1 || q.top < r.top || q.bottom > r.bottom + 1 || x.scrollWidth > x.clientWidth + 1; });
         }).map((b) => b.innerText.replace(/\s+/g, " ")));
       check(`${vpName}: ${lang} score topics fit in 9 banners`, (await topics.locator("button").count()) === 9 && over.length === 0, over.join(" / "));
-      await topics.scrollIntoViewIfNeeded();
+      await topics.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "end" }));
       await topics.screenshot({ path: `${outDir}/${vpName}-${lang}-scores-topics.png` });
     }
     if (vpName === "mobile") {
@@ -526,6 +526,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         const over = await topics.locator("button").evaluateAll((bs) => bs.filter((b) => [...b.querySelectorAll("span")].some((x) => { const q = x.getBoundingClientRect(), r = b.getBoundingClientRect(); return q.left < r.left || q.right > r.right + 1 || q.top < r.top || q.bottom > r.bottom + 1; })).map((b) => b.innerText.replace(/\s+/g, " ")));
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         check(`${vpName}: ${lang} score topics fit at 320px`, over.length === 0 && wide <= 0, `${over.join(" / ")} ${wide}`);
+        await topics.evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "end" }));
         await topics.screenshot({ path: `${outDir}/320-${lang}-scores-topics.png` });
       }
       if (size) await page.setViewportSize(size);
@@ -545,6 +546,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await cello.click();
     await page.waitForTimeout(200);
     check(`${vpName}: pressing the banner again clears it`, !page.url().includes("topic="), page.url());
+    // 条件つきで開いたときは、バナーの下にある結果まで送る
+    await page.goto(`${base}/ja/scores/?q=${encodeURIComponent("バッハ")}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300);
+    const at = await page.evaluate(() => { const r = document.querySelector("#score-result-count").getBoundingClientRect(); return [document.querySelector("header").getBoundingClientRect().bottom, r.top, window.innerHeight]; });
+    check(`${vpName}: opening with a query shows the results first`, at[1] >= at[0] && at[1] < at[2] / 2, at.join(" / "));
+    await shot(page, `${vpName}-ja-scores-open-with-query`, false);
+    await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+    check(`${vpName}: opening without a query stays at the top`, (await page.evaluate(() => window.scrollY)) === 0);
   }
 
   // 2026-11-29: 件数の表示（総数の併記）・選択中の条件の個別解除・人数と編成の連動・0 件の案内・全件へ戻る・先頭へ戻る

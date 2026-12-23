@@ -312,6 +312,8 @@ html.admin-root[data-standalone-nav] {
   background: linear-gradient(180deg, var(--topic-from), var(--topic-to));
   border-color: var(--topic-to);
   color: var(--topic-ink);
+  /* 写真の端に名前がかかっても輪郭が沈まないよう、地の色でごく薄く縁取る */
+  text-shadow: 0 0 2px var(--topic-from), 0 0 4px var(--topic-from);
 }
 .topic-tint {
   background: color-mix(in srgb, var(--topic-from) 45%, rgb(var(--rgb-card)));
