@@ -224,13 +224,11 @@ export interface AdminRepository {
   trafficBreakdown(kind: "referrer" | "device" | "country", fromISO?: string, toISO?: string): Promise<TrafficBreakdown>;
   /**
    * 期間の実数（GA4 で日付・ページに分けずに数えた PV と訪問者）と、日ごとの実数（日付だけで分けた値）。
-   * 訪問者はページや日をまたいで重ねて数えない。関数が古く対応していなければ null（画面は従来の足し算で出し、そう書く）
+   * 訪問者はページや日をまたいで重ねて数えない。読めなければ null（画面はエラーか「—」で伝え、0 とは見せない）
    */
   trafficTotals(fromISO: string, toISO: string): Promise<TrafficTotals | null>;
   /** アクセス解析（GA4）がつながっているか。つながっていなければ画面に「未接続」と出す */
   analyticsConnected(): Promise<boolean>;
-  scoreDownloads(): Promise<{ workId: string; title: string; downloads: number }[]>;
-  formFunnel(): Promise<{ kind: string; views: number; submissions: number }[]>;
   /**
    * 販売ページの流れ（商品ごとの「見た」「フォームを開いた」「送った」の利用者数。GA4 のイベント sales_<段>_<商品>）。
    * 未接続・関数が古い・GA4 のエラーは null（画面は「未接続」と出す）

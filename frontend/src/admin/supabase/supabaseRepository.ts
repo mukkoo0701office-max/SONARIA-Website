@@ -650,7 +650,7 @@ export function createSupabaseRepository(): AdminRepository {
         return await callFunction<{ pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] }>("analytics", { action: "totals", from: fromISO, to: toISO });
       } catch (e) {
         // 未接続（503）・関数がまだ古い（400 invalid）・GA4 のエラーなど、どの失敗でも null にする。
-        // 補助の数字なので、ここで失敗してもアクセスの画面全体は止めず、従来の足し算で出す
+        // 画面の側で、エラーか「—」にして伝える（0 とは見せない）
         void e;
         return null;
       }
@@ -658,12 +658,12 @@ export function createSupabaseRepository(): AdminRepository {
     async analyticsConnected() {
       try {
         return (await callFunction<{ connected: boolean }>("analytics", { action: "status" })).connected;
-      } catch {
-        return false;
+      } catch (e) {
+        // 「未接続」は鍵が無いとき（503）だけ。通信切れ・ログイン切れなどは、未接続と言わずにエラーのまま返す
+        if (e instanceof SupabaseError && e.status === 503) return false;
+        throw e;
       }
     },
-    scoreDownloads: async () => [],
-    formFunnel: async () => [],
     async salesFunnel(fromISO, toISO) {
       try {
         const r = await callFunction<{ rows: { event: string; users: number; count: number }[] }>("analytics", { action: "funnel", from: fromISO, to: toISO });

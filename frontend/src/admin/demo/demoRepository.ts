@@ -593,8 +593,6 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       const { visitors } = demoTraffic(fromISO, toISO);
       return wait(base.map((b) => ({ label: b.label, value: Math.round((b.value / all) * visitors) })));
     },
-    scoreDownloads: () => wait(db.scoreDownloads),
-    formFunnel: () => wait(db.formFunnel),
     // デモは GA4 につながっていないので null。?demo_ga=1 のときだけ、デモの架空の数字を出す
     salesFunnel: () => wait(demoGaConnected() ? db.salesFunnel : null),
 

@@ -170,14 +170,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     router.replace(adminRoutes.login);
   }
 
-  const item = (sec: Section) => (
+  const item = (sec: Section, icon: boolean) => (
     <li key={sec}>
       <Link
         href={adminRoutes[sec]}
         aria-current={current === sec ? "page" : undefined}
         className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy/10 font-semibold text-navy" : "text-ink hover:bg-subtle"}`}
       >
-        <span>{t.nav[sec]}</span>
+        <span className={`flex min-w-0 items-center gap-3 ${icon ? "" : "pl-[34px]"}`}>
+          {icon && <span className={`flex-none ${current === sec ? "" : "text-muted"}`}><TabIcon s={sec} /></span>}
+          {t.nav[sec]}
+        </span>
         {badge(sec)}
       </Link>
     </li>
@@ -185,9 +188,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   // PC のサイドバー: 毎日使うもの → 区切り → その他
   const nav = (
     <nav aria-label={t.menu}>
-      <ul className="grid gap-0.5">{primary.map(item)}</ul>
-      <p className="mt-4 px-3 pb-1 text-[11px] font-semibold tracking-wide text-muted">{t.more}</p>
-      <ul className="grid gap-0.5">{secondary.map(item)}</ul>
+      <ul className="grid gap-0.5">{primary.map((s) => item(s, true))}</ul>
+      <p className="mx-3 mb-2 mt-4 border-t border-line">
+        <span className="sr-only">{t.more}</span>
+      </p>
+      <ul className="grid gap-0.5">{secondary.map((s) => item(s, false))}</ul>
     </nav>
   );
   const inSecondary = secondary.includes(current);

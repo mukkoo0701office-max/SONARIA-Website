@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { todoCounts, lastDays, trafficByDay } from "../aggregate";
+import { todoCounts, lastDays } from "../aggregate";
 import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
-import { chartPrimary, chartSecondary, caseTone } from "../theme";
+import { chartPrimary, chartSoft, caseTone } from "../theme";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
 
 export default function DashboardView() {
@@ -26,16 +26,20 @@ export default function DashboardView() {
     // 講師の表の列が本番に無かったときに、ダッシュボードごと読み込めなくなったため）。各画面では今までどおりエラーを出す
     const [inquiries, analytics, teachers, calendar, analyticsConnected] = await Promise.all([
       repo.listInquiries(),
-      repo.listAnalytics(lastDays(today, 7)[0], lastDays(today, 1)[0]).catch(() => []),
+      // 「アクセス」の画面と同じ実人数（ページごとに重ねて数えない）
+      repo.trafficTotals(lastDays(today, 7)[0], lastDays(today, 1)[0]).catch(() => null),
       repo.listTeacherApplications().catch(() => []),
       repo.listCalendarEvents().catch(() => []),
-      repo.analyticsConnected().catch(() => false),
+      repo.analyticsConnected().catch(() => true), // 確かめられないだけなら「未接続」と言わない（数字は「—」になる）
     ]);
     return { inquiries, analytics, teachers, calendar, analyticsConnected };
   });
 
   const d = data.data;
-  const traffic = d ? trafficByDay(d.analytics, days) : { pv: [], visitors: [] };
+  const byDay = days.map((date) => d?.analytics?.daily.find((r) => r.date === date) ?? { date, pageviews: 0, visitors: 0 });
+  const todayTraffic = byDay[byDay.length - 1];
+  // 読めなかったときは 0 と見せない
+  const count = (v: number) => (d?.analytics ? fmtNumber(v, locale) : "—");
 
   const unread = d?.inquiries.filter((i) => i.readState === "unread") ?? [];
   const unreplied = d?.inquiries.filter((i) => i.replyState === "unreplied" && i.caseStatus !== "cancelled") ?? [];
@@ -103,8 +107,8 @@ export default function DashboardView() {
         </section>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
           {/* GA4 につながっていないときだけ「未接続」を出す（0 を本当の数字と取り違えないため。以前は接続の有無に関係なく「デモ」と出ていた） */}
-          <StatTile label={t.dashboard.todayPv} value={fmtNumber(traffic.pv[traffic.pv.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
-          <StatTile label={t.dashboard.todayVisitors} value={fmtNumber(traffic.visitors[traffic.visitors.length - 1] ?? 0, locale)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
+          <StatTile label={t.dashboard.todayPv} value={count(todayTraffic.pageviews)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
+          <StatTile label={t.dashboard.todayVisitors} value={count(todayTraffic.visitors)} sub={d && !d.analyticsConnected ? <Badge tone="neutral">{t.common.notConnected}</Badge> : undefined} href={adminRoutes.analytics} />
           <StatTile label={t.dashboard.unread} value={fmtNumber(unread.length, locale)} tone={unread.length ? "info" : "neutral"} href={`${adminRoutes.inquiries}?unread=1`} />
           <StatTile label={t.dashboard.unreplied} value={fmtNumber(unreplied.length, locale)} tone={unreplied.length ? "warn" : "neutral"} href={`${adminRoutes.inquiries}?unreplied=1`} />
           <StatTile label={t.dashboard.booked} value={fmtNumber(booked.length, locale)} href={`${adminRoutes.inquiries}?status=booked`} />
@@ -119,8 +123,8 @@ export default function DashboardView() {
               title={t.dashboard.access7}
               labels={days.map((x) => fmtShortDate(x, locale))}
               series={[
-                { key: "pv", label: t.analytics.pv, color: chartPrimary, values: traffic.pv },
-                { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: traffic.visitors },
+                { key: "visitors", label: t.analytics.visitors, color: chartPrimary, values: byDay.map((r) => r.visitors) },
+                { key: "pv", label: t.analytics.pv, color: chartSoft, values: byDay.map((r) => r.pageviews) },
               ]}
               format={(n) => fmtNumber(Math.round(n), locale)}
             />

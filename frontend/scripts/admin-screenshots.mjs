@@ -182,6 +182,20 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: short record says how many days`, (await page.locator("#an-summary").innerText()).includes("から17日分"));
   check(`${vp}: 90 days is off while the record is short`, await page.locator('section[aria-labelledby="an-trend"]').getByRole("button", { name: "90日" }).isDisabled());
   await noOverflow(page, `${vp} analytics new`);
+  if (vp === "desktop") {
+    // 小さめのパソコン・iPad の横向き（左のメニューが出る、いちばん狭い幅）
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await shot(page, "narrow-analytics");
+    await noOverflow(page, "narrow analytics");
+    for (const s of ["dashboard", "inquiries", "calendar", "students"]) {
+      await page.goto(`${base}/admin/${s}/`, { waitUntil: "networkidle" });
+      await noOverflow(page, `narrow ${s}`);
+      await shot(page, `narrow-${s}`, false);
+    }
+    await page.setViewportSize(viewport);
+    await page.goto(`${base}/admin/analytics/?demo_ga=new`, { waitUntil: "networkidle" });
+    await page.locator("#an-sales").waitFor();
+  }
   await shot(page, `${vp}-analytics-new-top`, false);
   await shot(page, `${vp}-analytics-new`);
 

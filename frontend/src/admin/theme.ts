@@ -11,7 +11,6 @@ export const chartPalette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fa
 export const chartPrimary = "#1f4e79";
 /** 「アクセス」の折れ線の 2 本目（PV）。主役の訪問者より一段薄い青。白地で 3.2:1 */
 export const chartSoft = "#6e93b4";
-export const chartSecondary = "#257de0";
 export const chartGrid = "#e4eaf1";
 export const chartAxis = "#4a5a6a";
 

@@ -396,15 +396,6 @@ export function createDemoData(today: Date = new Date()) {
     { workId: "dvorak-american", title: "ドヴォルザーク 弦楽四重奏曲「アメリカ」", downloads: 160 },
     { workId: "elgar-salut-damour", title: "エルガー 愛の挨拶", downloads: 142 },
   ];
-  const formFunnel = [
-    { kind: "lesson", views: 820, submissions: 31 },
-    { kind: "recording", views: 540, submissions: 12 },
-    { kind: "performance", views: 410, submissions: 9 },
-    { kind: "teacher", views: 260, submissions: 7 },
-    { kind: "bowing", views: 330, submissions: 10 },
-    { kind: "general", views: 300, submissions: 14 },
-  ];
-
   // 販売ページの流れ（デモの架空の数字。管理画面の「アクセス」で ?demo_ga=1 のときだけ出る）
   const salesFunnel = [
     { product: "web" as const, view: 640, form: 48, submit: 9 },
@@ -538,8 +529,6 @@ export function createDemoData(today: Date = new Date()) {
     referrers,
     devices,
     countries,
-    scoreDownloads,
-    formFunnel,
     salesFunnel,
     calendar,
     notifications,

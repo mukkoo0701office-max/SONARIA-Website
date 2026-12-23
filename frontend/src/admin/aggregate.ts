@@ -59,20 +59,6 @@ export function revenueByPeriod(entries: readonly RevenueEntry[], keys: readonly
   return table;
 }
 
-/** 日ごとの PV・訪問者 */
-export function trafficByDay(metrics: readonly AnalyticsMetric[], days: readonly string[]) {
-  const index = new Map(days.map((d, i) => [d, i]));
-  const pv = days.map(() => 0);
-  const visitors = days.map(() => 0);
-  for (const m of metrics) {
-    const i = index.get(m.date);
-    if (i === undefined) continue;
-    pv[i] += m.pageviews;
-    visitors[i] += m.visitors;
-  }
-  return { pv, visitors };
-}
-
 /** 今日やること（案件の件数）。運指・運弓・録音・演奏依頼は金額の確定と入金の確認を区別する。銀行振込の入金待ちは管理人の確認が必要なので別に数える */
 /** ホームの「やること」の数字の種類。案件の一覧でも同じ条件で絞り込む（?todo=…。2026-12-21） */
 export type TodoKey = "new" | "scheduling" | "priceToConfirm" | "awaitingCard" | "awaitingBank" | "inProgress";
@@ -112,7 +98,7 @@ export function classifyPath(path: string): { locale: AnalyticsMetric["locale"];
   const [a, b] = rest;
   let category: AnalyticsMetric["category"] = "other";
   if (!a) category = "home";
-  else if (a === "scores") category = b ? "work" : "scores";
+  else if (a === "scores") category = b && b !== "category" ? "work" : "scores"; // /scores/category/<種類>/ は編成・曲種の一覧で、作品ではない
   else if (a === "teachers") category = b === "register" ? "form" : "teachers";
   else if (a === "apply" || a === "contact" || (a === "lessons" && (b === "book" || b === "register"))) category = "form";
   else if (["lessons", "recording", "performance", "bowing", "business"].includes(a)) category = "service";

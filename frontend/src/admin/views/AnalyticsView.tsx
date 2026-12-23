@@ -24,27 +24,43 @@ type Names = "ja" | "en";
 export default function AnalyticsView() {
   const { t: all, locale } = useAdmin();
   const t = all.analytics;
-  const [today] = useState(() => new Date());
+  // 開きっぱなしで日をまたいだら、画面に戻ったときに日付を進めて読み直す
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => {
+    const onVisible = () => document.visibilityState === "visible" && setToday((d) => (d.toDateString() === new Date().toDateString() ? d : new Date()));
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
   const [range, setRange] = useState<Range>(30);
   const n = (v: number) => fmtNumber(Math.round(v), locale);
   const md = (iso: string) => fmtShortDate(iso, locale);
 
-  // 1. 上の数字と折れ線の元（1 年分の日ごとの実数と、期間の人数）。期間の切り替えでは読み直さない
+  // 1. 上の数字と折れ線の元（1 年分の日ごとの実数と、期間の人数）。期間の切り替えでは読み直さない。
+  // GA4 は同時に受けられる数に上限があるので、一度に全部は頼まない（履歴 → 期間 → 前の期間 → 下の表の順）
   const overview = useAdminData(async (r) => {
     const iso = lastDays(today, 365);
     const w7 = closedDays(today, 7);
     const w30 = closedDays(today, 30);
     const total = (days: string[]) => r.trafficTotals(days[0], days[days.length - 1]);
-    const [connected, history, cur7, prev7, cur30, prev30] = await Promise.all([r.analyticsConnected(), total(iso), total(w7), total(previousDays(w7)), total(w30), total(previousDays(w30))]);
+    const [connected, history] = await Promise.all([r.analyticsConnected(), total(iso)]);
     // つながっているのに日ごとの数字が読めないときは、0 と見せずにエラーにする
     if (connected && !history) throw new Error("analytics_history");
-    return { connected, daily: history?.daily ?? [], cur7, prev7, cur30, prev30 };
-  });
+    const daily = history?.daily ?? [];
+    const first = firstRecordDay(daily);
+    if (first === null) return { connected, daily, cur7: null, prev7: null, cur30: null, prev30: null };
+    const [cur7, cur30] = await Promise.all([total(w7), total(w30)]);
+    // 前の期間は、比べられるときだけ読む
+    const prev = (days: string[]) => (periodCoverage(days, first).comparable ? total(previousDays(days)) : null);
+    const [prev7, prev30] = await Promise.all([prev(w7), prev(w30)]);
+    return { connected, daily, cur7, prev7, cur30, prev30 };
+  }, [today]);
+  const ready = overview.data !== undefined && overview.status !== "loading" && firstRecordDay(overview.data.daily) !== null;
 
   // 2. 下の表（選んだ期間）。1 つが読めなくても、ほかの表は出す（読めなかった表は null）
   const days = closedDays(today, range);
   const detail = useAdminData(
     async (r) => {
+      if (!ready) return undefined;
       const [from, to] = [days[0], days[days.length - 1]];
       const [pages, referrers, countries, devices, sales] = await Promise.all([
         r.listAnalytics(from, to).catch(() => null),
@@ -55,7 +71,7 @@ export default function AnalyticsView() {
       ]);
       return { range, pages, referrers, countries, devices, sales };
     },
-    [range],
+    [range, today, ready],
   );
 
   const o = overview.data;
@@ -78,7 +94,7 @@ export default function AnalyticsView() {
     return {
       len,
       label: t.lastDays(len),
-      span: cover.full ? `${md(days[0])}–${md(days[days.length - 1])}` : first ? t.since(md(first), cover.recorded) : "",
+      span: cover.full ? `${md(days[0])}–${md(days[days.length - 1])}` : first && cover.recorded ? t.since(md(first), cover.recorded) : "",
       visitors: cur ? n(cur.visitors) : "—",
       pageviews: cur ? n(cur.pageviews) : "—",
       dVisitors: ratio("visitors"),
@@ -86,7 +102,8 @@ export default function AnalyticsView() {
     };
   });
   const now = { ...on(todayISO), label: t.today, span: `${md(todayISO)}　${t.counting}` };
-  const yesterday = on(yesterdayISO);
+  // 記録が今日からなら、昨日の数字は無い
+  const past = (key: "visitors" | "pageviews") => t.yesterday(first !== null && first <= yesterdayISO ? n(on(yesterdayISO)[key]) : "—");
 
   return (
     <>
@@ -96,7 +113,7 @@ export default function AnalyticsView() {
           <NotConnected>{t.connectNote}</NotConnected>
         </div>
       )}
-      <LoadState status={overview.status === "loading" && !o ? "loading" : overview.status} onRetry={overview.reload}>
+      <LoadState status={overview.status === "loading" && o ? "ready" : overview.status} onRetry={overview.reload}>
         {first === null ? (
           o?.connected && <p className="border-y border-line py-10 text-center text-[14px] text-muted">{t.noData}</p>
         ) : (
@@ -125,11 +142,11 @@ export default function AnalyticsView() {
                     </th>
                     <td className="py-4 text-right align-bottom">
                       <span className="block text-[42px] font-semibold leading-none tracking-tight">{n(now.visitors)}</span>
-                      <span className="mt-2 block text-[12px] text-muted">{t.yesterday(n(yesterday.visitors))}</span>
+                      <span className="mt-2 block text-[12px] text-muted">{past("visitors")}</span>
                     </td>
                     <td className="py-4 text-right align-bottom">
                       <span className="block text-[22px] font-medium leading-none">{n(now.pageviews)}</span>
-                      <span className="mt-2 block text-[12px] text-muted">{t.yesterday(n(yesterday.pageviews))}</span>
+                      <span className="mt-2 block text-[12px] text-muted">{past("pageviews")}</span>
                     </td>
                   </tr>
                   {periods.map((p, i) => (
@@ -153,7 +170,7 @@ export default function AnalyticsView() {
 
               <dl className="hidden border-y border-line py-5 md:grid md:grid-cols-3">
                 {[
-                  { ...now, len: 0, visitors: n(now.visitors), pageviews: n(now.pageviews), noteV: t.yesterday(n(yesterday.visitors)), noteP: t.yesterday(n(yesterday.pageviews)), dVisitors: null, dPageviews: null },
+                  { ...now, len: 0, visitors: n(now.visitors), pageviews: n(now.pageviews), noteV: past("visitors"), noteP: past("pageviews"), dVisitors: null, dPageviews: null },
                   ...periods.map((p) => ({ ...p, noteV: "", noteP: "" })),
                 ].map((p, i) => (
                   <div key={p.len} className={`min-w-0 ${i ? "border-l border-line pl-5 lg:pl-7" : ""} pr-4`}>
@@ -207,6 +224,7 @@ export default function AnalyticsView() {
               </div>
               {series.length ? (
                 <TrendChart
+                  key={range}
                   title={t.trend}
                   dayLabel={t.date}
                   labels={series.map((r) => md(r.date))}

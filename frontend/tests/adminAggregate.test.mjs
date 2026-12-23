@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changeRatio, todoCounts, lastDays, lastMonths, revenueByPeriod, summarizeRevenue, trafficByDay } from "../src/admin/aggregate.ts";
+import { changeRatio, todoCounts, lastDays, lastMonths, revenueByPeriod, summarizeRevenue } from "../src/admin/aggregate.ts";
 
 const entry = (o) => ({ id: "x", category: "lesson", amount: 0, currency: "JPY", occurredOn: "2026-11-01", fee: 0, expense: 0, refund: 0, paymentStatus: "paid", source: "manual", certainty: "confirmed", ...o });
 
@@ -51,6 +51,7 @@ test("GA4 のページのパスを言語・種類に分ける（管理画面の�
   assert.deepEqual(classifyPath("/ja/"), { locale: "ja", category: "home" });
   assert.deepEqual(classifyPath("/en/scores/"), { locale: "en", category: "scores" });
   assert.deepEqual(classifyPath("/de/scores/bach-cello-suites/"), { locale: "de", category: "work" });
+  assert.deepEqual(classifyPath("/ja/scores/category/string-quartet/"), { locale: "ja", category: "scores" });
   assert.deepEqual(classifyPath("/ja/teachers/register/"), { locale: "ja", category: "form" });
   assert.deepEqual(classifyPath("/ja/teachers/"), { locale: "ja", category: "teachers" });
   assert.deepEqual(classifyPath("/ja/lessons/book/"), { locale: "ja", category: "form" });
@@ -124,7 +125,7 @@ test("アクセス: 前の期間が全部記録されているときだけ比べ
 test("アクセス: 楽譜は 6 言語のページを 1 作品にまとめ、ほかのページは数えない", async () => {
   const { workRows, pageRows } = await import("../src/admin/aggregate.ts");
   const m = (path, pageviews, visitors) => ({ path, pageviews, visitors });
-  const rows = [m("/ja/scores/elgar-salut/", 5, 3), m("/en/scores/elgar-salut/", 2, 2), m("/ja/scores/", 50, 40), m("/ja/", 9, 9), m("/ja/scores/bach-air/?x=1", 4, 4), m("/ja/", 1, 1)];
+  const rows = [m("/ja/scores/elgar-salut/", 5, 3), m("/en/scores/elgar-salut/", 2, 2), m("/ja/scores/", 50, 40), m("/ja/", 9, 9), m("/ja/scores/bach-air/?x=1", 4, 4), m("/ja/", 1, 1), m("/ja/scores/category/string-quartet/", 8, 8)];
   assert.deepEqual(workRows(rows), [
     { key: "elgar-salut", pageviews: 7, visitors: 5 },
     { key: "bach-air", pageviews: 4, visitors: 4 },

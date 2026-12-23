@@ -214,6 +214,13 @@ export function TrendChart({ title, dayLabel, labels, tips, series, format }: { 
   const n = labels.length;
   // 期間を短くした直後は、選んでいた日が範囲の外になる（指で触れた後など）。そのときは選んでいない扱いにする
   const hover = picked !== null && picked < n ? picked : null;
+  // 指で出した吹き出しは、グラフの外に触れたら消す（縦に送ったときは pointercancel で消える）
+  useEffect(() => {
+    if (picked === null) return;
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setHover(null);
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [picked, ref]);
   const wide = w >= 560;
   const height = wide ? 310 : 252;
   const ticks = axisTicks(Math.max(0, ...series.flatMap((s) => s.values)));
@@ -287,7 +294,7 @@ export function TrendChart({ title, dayLabel, labels, tips, series, format }: { 
               {m.s.label}
             </text>
           ))}
-          <rect x={pad.left} y={pad.top} width={iw} height={ih} fill="transparent" style={{ touchAction: "pan-y" }} onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)} />
+          <rect x={pad.left} y={pad.top} width={iw} height={ih} fill="transparent" style={{ touchAction: "pan-y" }} onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)} onPointerCancel={() => setHover(null)} />
         </svg>
         {/* キーボードで日を選ぶ所。読み上げでは、選んだ日の値を読む */}
         <div
