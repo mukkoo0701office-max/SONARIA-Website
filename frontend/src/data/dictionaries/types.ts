@@ -7,6 +7,7 @@ import type { HeroSlideKey, PageKey } from "@/data/site";
 import type { Audience, Instrument, InstrumentCategory, LessonFormat } from "@/data/teachers";
 import type { PhotoError } from "@/lib/teachers/photo";
 import type { Genre, Part, Scoring } from "@/data/scores/types";
+import type { TopicId } from "@/data/scores/topics";
 import type { Era, Formation, Genre as ScoreGenre, Instrument as ScoreInstrument } from "@/data/works";
 
 // 仮ページ（未完成のページ）の文言
@@ -200,6 +201,10 @@ export type Dictionary = {
     instrument: string; // 「自分の楽器」で探す
     instrumentHelp: string;
     instrumentOptions: Record<ScoreInstrument, string>;
+    /** 編成から選ぶ入口（色つきの写真バナー。data/scores/topics.ts）。\u200b は折り返してよい所、\u00ad は語の途中で切ってよい所 */
+    topicHeading: string;
+    topicOptions: Record<TopicId, string>;
+    topicCount: (n: number) => string;
     formation: string;
     formationOptions: Record<Formation, string>;
     /** 編成のまとまり（弦楽器だけ／ピアノと／管弦楽・その他） */

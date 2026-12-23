@@ -33,6 +33,7 @@ const config: Config = {
       },
       borderRadius: {
         card: "var(--radius-card)",
+        banner: "var(--radius-banner)",
         control: "var(--radius-control)",
         button: "var(--radius-button)",
         tag: "var(--radius-tag)",

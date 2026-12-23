@@ -226,6 +226,9 @@ export const es: Dictionary = {
     instrument: "Instrumento",
     instrumentHelp: "Obras con una parte para este instrumento",
     instrumentOptions: { violin: "Violín", viola: "Viola", cello: "Violonchelo", bass: "Contrabajo", piano: "Piano" },
+    topicHeading: "Elegir por plantilla",
+    topicOptions: { "string-quartet": "Cuarteto de cuerda", "string-trio": "Trío de cuerda", "string-duo": "Dúo de cuerda", "violin-pieces": "Sonatas y piezas para violín", "string-orchestra": "Orquesta de cuerda", "violin-concerto": "Conciertos para violín", viola: "Viola", cello: "Violonchelo", piano: "Piano" },
+    topicCount: (n) => (n === 1 ? "1 obra" : `${n} obras`),
     formation: "Plantilla",
     formationOptions: {
       "solo-string": "Sin acompañamiento",

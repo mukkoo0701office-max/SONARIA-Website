@@ -226,6 +226,9 @@ export const fr: Dictionary = {
     instrument: "Instrument",
     instrumentHelp: "Œuvres comportant une partie pour cet instrument",
     instrumentOptions: { violin: "Violon", viola: "Alto", cello: "Violoncelle", bass: "Contrebasse", piano: "Piano" },
+    topicHeading: "Choisir par formation",
+    topicOptions: { "string-quartet": "Quatuor à cordes", "string-trio": "Trio à cordes", "string-duo": "Duo à cordes", "violin-pieces": "Sonates et pièces pour violon", "string-orchestra": "Orchestre à cordes", "violin-concerto": "Concertos pour violon", viola: "Alto", cello: "Violoncelle", piano: "Piano" },
+    topicCount: (n) => (n === 1 ? "1 œuvre" : `${n} œuvres`),
     formation: "Formation",
     formationOptions: {
       "solo-string": "Sans accompagnement",
