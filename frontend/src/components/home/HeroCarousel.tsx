@@ -114,7 +114,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     onVisibility();
     query.addEventListener("change", onDevice);
     document.addEventListener("visibilitychange", onVisibility);
-    const observer = new IntersectionObserver((entries) => setOnScreen(entries[entries.length - 1].isIntersecting), { threshold: 0.5 });
+    // 窓の低いノートパソコンでも、開いてすぐ動くよう、4 分の 1 見えていればよい
+    const observer = new IntersectionObserver((entries) => setOnScreen(entries[entries.length - 1].isIntersecting), { threshold: 0.25 });
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
       query.removeEventListener("change", onDevice);

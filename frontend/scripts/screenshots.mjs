@@ -1569,6 +1569,17 @@ async function heroThumbRow(page) {
       await context.close();
     }
 
+    // 窓の低いノートパソコン（スライドの下が切れて見える）でも、開いてすぐ自動で進む
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 580 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      const before = await nowOf(page);
+      await page.waitForTimeout(HOLD);
+      check("low window 1280x580: hero moves by itself", (await nowOf(page)) !== before, `${before} -> ${await nowOf(page)}`);
+      await context.close();
+    }
+
     // パソコン：自動で進む・止まる・めくる
     const size = { width: 1280, height: 900 };
     const context = await browser.newContext({ viewport: size, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
