@@ -49,10 +49,10 @@ export function seasonTone(month: SeasonMonth): SeasonTone {
 }
 
 /**
- * 季節の差し色を付けるか。採用はまだ決まっていないので、試し表示（NEXT_PUBLIC_PREVIEW=1）だけで付け、本番では付けない。
- * 本番でも付けると決まったら、この 1 行を true にする。やめると決まったら、この関数と season-colors.css を消す。
+ * 季節の差し色を付けるか。2026-12-24 運営者の「はい、季節の色を付ける」で、本番でも付ける（docs/decisions/0026）。
+ * 一時的に外すときは、この 1 行を false にする（ふだんの金と淡い青灰に戻る）。
  */
-export const seasonColorsOn: boolean = process.env.NEXT_PUBLIC_PREVIEW === "1";
+export const seasonColorsOn: boolean = true;
 
 /** その月の「季節のなかま」の絵（public/images/seasonal/01.svg〜12.svg） */
 export function seasonalFriendSrc(month: SeasonMonth): string {
