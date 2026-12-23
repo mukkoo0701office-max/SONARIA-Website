@@ -170,14 +170,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     router.replace(adminRoutes.login);
   }
 
-  const item = (sec: Section) => (
+  const item = (sec: Section, icon: boolean) => (
     <li key={sec}>
       <Link
         href={adminRoutes[sec]}
         aria-current={current === sec ? "page" : undefined}
-        className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
+        className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy/10 font-semibold text-navy" : "text-ink hover:bg-subtle"}`}
       >
-        <span>{t.nav[sec]}</span>
+        <span className={`flex min-w-0 items-center gap-3 ${icon ? "" : "pl-[34px]"}`}>
+          {icon && <span className={`flex-none ${current === sec ? "" : "text-muted"}`}><TabIcon s={sec} /></span>}
+          {t.nav[sec]}
+        </span>
         {badge(sec)}
       </Link>
     </li>
@@ -185,15 +188,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   // PC のサイドバー: 毎日使うもの → 区切り → その他
   const nav = (
     <nav aria-label={t.menu}>
-      <ul className="grid gap-0.5">{primary.map(item)}</ul>
-      <p className="mt-4 px-3 pb-1 text-[11px] font-semibold tracking-wide text-muted">{t.more}</p>
-      <ul className="grid gap-0.5">{secondary.map(item)}</ul>
+      <ul className="grid gap-0.5">{primary.map((s) => item(s, true))}</ul>
+      <p className="mx-3 mb-2 mt-4 border-t border-line">
+        <span className="sr-only">{t.more}</span>
+      </p>
+      <ul className="grid gap-0.5">{secondary.map((s) => item(s, false))}</ul>
     </nav>
   );
   const inSecondary = secondary.includes(current);
 
   return (
-    <div className="min-h-dvh bg-paper print:bg-white">
+    <div className="min-h-dvh bg-page print:bg-white">
       {session.kind === "demo" && (
         <div role="note" className="print:hidden border-b border-[#f5cf7a] bg-[#fff8e6] px-4 py-2 text-[12px] leading-relaxed text-[#6b4a00]">
           <span className="mr-2 rounded-full border border-[#f5cf7a] bg-card px-2 py-0.5 font-bold">{t.common.demo}</span>
@@ -208,7 +213,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         style={headerHidden ? { transform: `translateY(-${brandRowHeight}px)` } : undefined}
         className="print:hidden sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none"
       >
-        <div ref={brandRowRef} className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+        <div ref={brandRowRef} className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 lg:max-w-none lg:px-7">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
             <Link href={adminRoutes.dashboard} className="font-brand text-lg tracking-[0.12em] text-navy">
@@ -260,11 +265,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </ul>
         </nav>
       </header>
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-6 pt-5 lg:grid-cols-[220px_1fr] lg:pt-6 print:block print:max-w-none print:p-0">
-        <aside className="hidden lg:block print:!hidden">
-          <div className="sticky" style={{ top: headerHeight + 16 }}>{nav}</div>
+      {/* PC: 左に淡い面のメニュー、右に白い地の本文（2026-12-24）。メニューの面は、本文が短くても画面の下まで続ける */}
+      <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] print:block" style={{ minHeight: `calc(100dvh - ${headerHeight}px)` }}>
+        <aside className="hidden border-r border-line bg-paper lg:block print:!hidden">
+          <div className="sticky overflow-y-auto px-4 py-6" style={{ top: headerHeight, maxHeight: `calc(100dvh - ${headerHeight}px)` }}>{nav}</div>
         </aside>
-        <main id="admin-main" className="min-w-0">
+        <main id="admin-main" className="min-w-0 px-4 pb-6 pt-5 lg:mx-auto lg:w-full lg:max-w-[1208px] lg:px-12 lg:pb-12 lg:pt-8 print:max-w-none print:p-0">
           {children}
         </main>
       </div>

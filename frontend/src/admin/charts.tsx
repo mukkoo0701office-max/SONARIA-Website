@@ -5,9 +5,9 @@
 // 2 系列以上は凡例を必ず出す・ホバー／フォーカスで値を表示・「表で見る」で同じ数値を表でも確認できる・
 // 縦軸は 1 本だけ（2 軸グラフにしない）。文字は ink / muted で書き、系列の色は文字に使わない
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useAdmin } from "./AdminContext";
-import { withShares } from "./aggregate";
+import { axisTicks, withShares } from "./aggregate";
 import { fmtPercent } from "./i18n";
 import { chartAxis, chartGrid, chartPrimary } from "./theme";
 import { Segmented } from "./ui";
@@ -98,7 +98,7 @@ function showTick(i: number, n: number, every: number) {
 }
 
 const W = 640;
-const PAD = { top: 12, right: 12, bottom: 26, left: 52 };
+const PAD = { top: 12, right: 18, bottom: 26, left: 52 };
 
 /** 折れ線（時系列）。十字線とツールチップ付き */
 export function LineChart({ title, labels, series, format, height = 220 }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number }) {
@@ -188,6 +188,177 @@ export function LineChart({ title, labels, series, format, height = 220 }: { tit
   );
 }
 
+/** 箱の横幅（画面の幅が変わったら測り直す）。グラフを実寸で描き、文字の大きさが画面の幅で変わらないようにする */
+function useBoxWidth(initial: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setWidth(Math.max(240, Math.round(el.clientWidth)));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return { ref, width };
+}
+
+/**
+ * 「アクセス」の折れ線（日ごと。1〜2 系列）。実寸で描き、線の名前は右端の点の横に直接書く（凡例は出さない）。
+ * マウスを乗せる・指で触れる・左右キーで、その日の値を出す。同じ数字は読み上げ用の表にも入れる
+ */
+export function TrendChart({ title, dayLabel, labels, tips, series, format }: { title: string; dayLabel: string; labels: string[]; tips: string[]; series: Series[]; format: (n: number) => string }) {
+  const [picked, setHover] = useState<number | null>(null);
+  const { ref, width: w } = useBoxWidth(640);
+  const n = labels.length;
+  // 期間を短くした直後は、選んでいた日が範囲の外になる（指で触れた後など）。そのときは選んでいない扱いにする
+  const hover = picked !== null && picked < n ? picked : null;
+  // 指で出した吹き出しは、グラフの外に触れたら消す（縦に送ったときは pointercancel で消える）
+  useEffect(() => {
+    if (picked === null) return;
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setHover(null);
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [picked, ref]);
+  const wide = w >= 560;
+  const height = wide ? 310 : 252;
+  const ticks = axisTicks(Math.max(0, ...series.flatMap((s) => s.values)));
+  const max = ticks[ticks.length - 1];
+  const left = Math.max(26, format(max).length * 7.5 + 10);
+  // 線の名前を書く幅（全角は 13px、半角は 8px で見積もる）
+  const nameW = Math.max(...series.map((s) => [...s.label].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 13 : 8), 0)));
+  const pad = { top: 10, right: nameW + 14, bottom: 32, left: left + 10 };
+  const iw = Math.max(40, w - pad.left - pad.right);
+  const ih = height - pad.top - pad.bottom;
+  const x = (i: number) => pad.left + (n <= 1 ? iw : (i / (n - 1)) * iw);
+  const y = (v: number) => pad.top + ih - (v / max) * ih;
+  // 日付は右端（いちばん新しい日）をかならず出し、そこから左へ同じ間隔で並べる
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 58))));
+  // 右端の名前どうしが近いときは、上下に離す
+  const names = series.map((s) => ({ s, y: y(s.values[n - 1] ?? 0) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < names.length; i++) names[i].y = Math.max(names[i].y, names[i - 1].y + 17);
+  const overflow = names.length ? Math.max(0, names[names.length - 1].y - (pad.top + ih - 2)) : 0;
+  if (overflow) names.forEach((m) => (m.y -= overflow));
+
+  function onMove(e: React.PointerEvent<SVGRectElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const r = rect.width ? (e.clientX - rect.left) / rect.width : 0;
+    setHover(Math.max(0, Math.min(n - 1, Math.round(r * (n - 1)))));
+  }
+
+  // 吹き出し。2 本の線の間が空いていればそこに、狭ければ上の端に置く。右半分では左側に出す
+  const tipH = 36 + series.length * 22;
+  const tipW = 156;
+  const tip = (() => {
+    if (hover === null) return null;
+    const onLeft = x(hover) + 14 + tipW > w;
+    // 吹き出しがかぶる横幅の中にある日
+    const span = n <= 1 ? 0 : Math.ceil((tipW + 14) / (iw / (n - 1)));
+    const near = labels.map((_, k) => k).filter((k) => (onLeft ? k <= hover && k >= hover - span : k >= hover && k <= hover + span));
+    const upper = Math.max(...near.map((k) => y(Math.max(...series.map((s) => s.values[k] ?? 0)))));
+    const lower = Math.min(...near.map((k) => y(Math.min(...series.map((s) => s.values[k] ?? 0)))));
+    const top = lower - upper >= tipH + 12 ? (upper + lower - tipH) / 2 : pad.top;
+    return { top, left: Math.max(0, onLeft ? x(hover) - 14 - tipW : x(hover) + 14) };
+  })();
+
+  return (
+    <figure className="min-w-0">
+      <div ref={ref} className="relative">
+        <svg width={w} height={height} viewBox={`0 0 ${w} ${height}`} className="block max-w-full" aria-hidden="true">
+          {ticks.map((v) => (
+            <g key={v}>
+              <line x1={left} x2={w} y1={y(v)} y2={y(v)} stroke={v === 0 ? "rgb(var(--rgb-border))" : chartGrid} strokeWidth={1} />
+              <text x={left - 8} y={y(v) + 4} textAnchor="end" fontSize={12} fill={chartAxis} style={{ fontVariantNumeric: "tabular-nums" }}>
+                {format(v)}
+              </text>
+            </g>
+          ))}
+          {labels.map((l, i) =>
+            (n - 1 - i) % every === 0 ? (
+              <text key={l} x={x(i)} y={height - 10} textAnchor="middle" fontSize={12} fill={chartAxis} style={{ fontVariantNumeric: "tabular-nums" }}>
+                {l}
+              </text>
+            ) : null,
+          )}
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + ih} stroke="rgb(var(--rgb-icon-muted))" strokeWidth={1} />}
+          {series.map((s) => (
+            <g key={s.key}>
+              <polyline fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
+              <circle cx={x(n - 1)} cy={y(s.values[n - 1] ?? 0)} r={3.5} fill={s.color} />
+              {hover !== null && <circle cx={x(hover)} cy={y(s.values[hover] ?? 0)} r={4.5} fill={s.color} stroke="rgb(var(--rgb-card))" strokeWidth={2} />}
+            </g>
+          ))}
+          {names.map((m) => (
+            <text key={m.s.key} x={x(n - 1) + 10} y={m.y + 4.5} fontSize={13} fontWeight={m.s.key === series[0].key ? 700 : 500} fill={m.s.key === series[0].key ? "rgb(var(--rgb-navy))" : "rgb(var(--rgb-muted))"}>
+              {m.s.label}
+            </text>
+          ))}
+          <rect x={pad.left} y={pad.top} width={iw} height={ih} fill="transparent" style={{ touchAction: "pan-y" }} onPointerDown={onMove} onPointerMove={onMove} onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)} onPointerCancel={() => setHover(null)} />
+        </svg>
+        {/* キーボードで日を選ぶ所。読み上げでは、選んだ日の値を読む */}
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label={title}
+          aria-valuemin={1}
+          aria-valuemax={n}
+          aria-valuenow={(hover ?? n - 1) + 1}
+          aria-valuetext={[tips[hover ?? n - 1], ...series.map((s) => `${s.label} ${format(s.values[hover ?? n - 1] ?? 0)}`)].join("、")}
+          onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHover((h) => h ?? n - 1)}
+          onBlur={() => setHover(null)}
+          onKeyDown={(e) => {
+            const cur = hover ?? n - 1;
+            const moves: Record<string, number | undefined> = { ArrowLeft: cur - 1, ArrowDown: cur - 1, ArrowRight: cur + 1, ArrowUp: cur + 1, Home: 0, End: n - 1 };
+            const next = moves[e.key];
+            if (next === undefined) return;
+            e.preventDefault();
+            setHover(Math.max(0, Math.min(n - 1, next)));
+          }}
+          className="pointer-events-none absolute inset-0 rounded-control"
+        />
+        {hover !== null && tip && (
+          <div className="pointer-events-none absolute z-10 rounded-control border border-line bg-card px-3.5 py-2 text-[13px] shadow-[0_6px_18px_-6px_rgb(var(--rgb-ink)/0.25)]" style={{ width: tipW, top: tip.top, left: tip.left }} data-chart-tip="">
+            <p className="text-[12px] text-muted">{tips[hover]}</p>
+            {series.map((s) => (
+              <p key={s.key} className="mt-0.5 flex items-center gap-2">
+                <span aria-hidden="true" className="h-2 w-2 flex-none rounded-[2px]" style={{ background: s.color }} />
+                <span>{s.label}</span>
+                <span className="ml-auto font-semibold tabular-nums">{format(s.values[hover] ?? 0)}</span>
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{dayLabel}</th>
+              {series.map((s) => (
+                <th key={s.key} scope="col">
+                  {s.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tips.map((l, i) => (
+              <tr key={l}>
+                <th scope="row">{l}</th>
+                {series.map((s) => (
+                  <td key={s.key}>{format(s.values[i] ?? 0)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
 /** 棒グラフ（1 系列または積み上げ） */
 export function BarChart({ title, labels, series, format, height = 220, stacked = false }: { title: string; labels: string[]; series: Series[]; format: (n: number) => string; height?: number; stacked?: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -246,7 +417,7 @@ export function BarChart({ title, labels, series, format, height = 220, stacked 
                   y={PAD.top}
                   width={band}
                   height={ih}
-                  fill={hover === i ? "rgba(24,43,69,0.05)" : "transparent"}
+                  fill={hover === i ? "rgba(31,78,121,0.06)" : "transparent"}
                   tabIndex={0}
                   aria-label={`${l}: ${format(totals[i])}`}
                   onPointerEnter={() => setHover(i)}
@@ -319,7 +490,7 @@ export function DonutChart({ title, items, format }: { title: string; items: { k
           <text x={100} y={96} textAnchor="middle" fontSize={11} fill={chartAxis}>
             {hover ? items.find((i) => i.key === hover)?.label.slice(0, 12) : ""}
           </text>
-          <text x={100} y={114} textAnchor="middle" fontSize={15} fontWeight={700} fill="#182B45">
+          <text x={100} y={114} textAnchor="middle" fontSize={15} fontWeight={700} fill={chartPrimary}>
             {hover ? pct(items.find((i) => i.key === hover)?.value ?? 0) : format(total)}
           </text>
         </svg>

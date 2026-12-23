@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bucket, changeRatio, todoCounts, lastDays, lastMonths, revenueByPeriod, summarizeRevenue, trafficByDay } from "../src/admin/aggregate.ts";
+import { changeRatio, todoCounts, lastDays, lastMonths, revenueByPeriod, summarizeRevenue } from "../src/admin/aggregate.ts";
 
 const entry = (o) => ({ id: "x", category: "lesson", amount: 0, currency: "JPY", occurredOn: "2026-11-01", fee: 0, expense: 0, refund: 0, paymentStatus: "paid", source: "manual", certainty: "confirmed", ...o });
 
@@ -33,14 +33,6 @@ test("カテゴリー別・月別の集計は範囲外を数えない", () => {
   assert.deepEqual(t.adsense, [0, 0]);
 });
 
-test("日別のアクセスを週・月にまとめる", () => {
-  const days = lastDays(new Date(2026, 10, 14), 14);
-  const { pv } = trafficByDay([{ date: days[0], pageviews: 5, visitors: 3 }, { date: days[13], pageviews: 7, visitors: 4 }], days);
-  assert.equal(pv[0], 5);
-  assert.deepEqual(bucket(days, pv, "week").values, [5, 7]);
-  assert.deepEqual(bucket(days, pv, "month").values, [12]);
-});
-
 test("今日やること: 新規・金額の確定待ち・入金待ち（カード／振込）・制作中を数える", () => {
   const c = todoCounts([
     { kind: "bowing", caseStatus: "new" },
@@ -59,6 +51,7 @@ test("GA4 のページのパスを言語・種類に分ける（管理画面の�
   assert.deepEqual(classifyPath("/ja/"), { locale: "ja", category: "home" });
   assert.deepEqual(classifyPath("/en/scores/"), { locale: "en", category: "scores" });
   assert.deepEqual(classifyPath("/de/scores/bach-cello-suites/"), { locale: "de", category: "work" });
+  assert.deepEqual(classifyPath("/ja/scores/category/string-quartet/"), { locale: "ja", category: "scores" });
   assert.deepEqual(classifyPath("/ja/teachers/register/"), { locale: "ja", category: "form" });
   assert.deepEqual(classifyPath("/ja/teachers/"), { locale: "ja", category: "teachers" });
   assert.deepEqual(classifyPath("/ja/lessons/book/"), { locale: "ja", category: "form" });
@@ -75,13 +68,6 @@ test("アクセス: 前の期間は同じ長さで、月・年をまたぐ", asy
   assert.deepEqual(previousDays([]), []);
 });
 
-test("アクセス: 期間の合計を前の期間と比べる（前が 0 なら変化率なし）", async () => {
-  const { comparePeriods } = await import("../src/admin/aggregate.ts");
-  assert.deepEqual(comparePeriods([10, 20], [5, 10]), { current: 30, previous: 15, diff: 15, ratio: 1 });
-  assert.deepEqual(comparePeriods([3], [0, 0]), { current: 3, previous: 0, diff: 3, ratio: null });
-  assert.equal(comparePeriods([5], [10]).ratio, -0.5);
-});
-
 test("アクセス: 言語別の PV はパスの先頭で分け、6 言語を多い順に並べる", async () => {
   const { pageviewsByLocale } = await import("../src/admin/aggregate.ts");
   const r = pageviewsByLocale([
@@ -94,57 +80,76 @@ test("アクセス: 言語別の PV はパスの先頭で分け、6 言語を多
   assert.deepEqual(r.map((x) => x.value), [9, 7, 3, 0, 0, 0]);
 });
 
-test("アクセス: 内訳の割合と、日別の表（新しい日が先）", async () => {
-  const { withShares, dailyRows } = await import("../src/admin/aggregate.ts");
+test("アクセス: 内訳の割合", async () => {
+  const { withShares } = await import("../src/admin/aggregate.ts");
   assert.deepEqual(withShares([{ value: 3 }, { value: 1 }]).map((x) => x.share), [0.75, 0.25]);
   assert.deepEqual(withShares([{ value: 0 }]).map((x) => x.share), [0]);
-  assert.deepEqual(dailyRows(["2026-12-01", "2026-12-02"], [1, 2], [1, 1]), [
-    { date: "2026-12-02", pv: 2, visitors: 1 },
-    { date: "2026-12-01", pv: 1, visitors: 1 },
+});
+
+const day = (date, pageviews, visitors) => ({ date, pageviews, visitors });
+
+test("アクセス: 期間は昨日まで。今日は入れない", async () => {
+  const { closedDays } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(closedDays(new Date(2026, 0, 2), 3), ["2025-12-30", "2025-12-31", "2026-01-01"]);
+  assert.equal(closedDays(new Date(2026, 11, 24), 7).at(-1), "2026-12-23");
+});
+
+test("アクセス: 折れ線は記録が始まった日から。抜けた日は 0、記録が無ければ空", async () => {
+  const { dailySeries, firstRecordDay } = await import("../src/admin/aggregate.ts");
+  const daily = [day("2026-12-03", 9, 4), day("2026-12-01", 0, 0), day("2026-12-05", 5, 2)];
+  assert.equal(firstRecordDay(daily), "2026-12-03");
+  const days = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"];
+  assert.deepEqual(dailySeries(days, daily), [day("2026-12-03", 9, 4), day("2026-12-04", 0, 0), day("2026-12-05", 5, 2)]);
+  assert.deepEqual(dailySeries(days, []), []);
+});
+
+test("アクセス: 1 日の最高は訪問者で決め、同じ数なら先の日", async () => {
+  const { bestDay } = await import("../src/admin/aggregate.ts");
+  assert.equal(bestDay([day("2026-12-05", 5, 8), day("2026-12-03", 90, 7), day("2026-12-04", 9, 8)]).date, "2026-12-04");
+  assert.equal(bestDay([]), null);
+  assert.equal(bestDay([day("2026-12-05", 0, 0)]), null);
+});
+
+test("アクセス: 前の期間が全部記録されているときだけ比べる", async () => {
+  const { closedDays, periodCoverage } = await import("../src/admin/aggregate.ts");
+  const today = new Date(2026, 11, 24);
+  const w7 = closedDays(today, 7); // 12/17〜12/23。前は 12/10〜12/16
+  const w30 = closedDays(today, 30);
+  assert.deepEqual(periodCoverage(w7, "2026-12-07"), { recorded: 7, full: true, comparable: true });
+  assert.deepEqual(periodCoverage(w7, "2026-12-10"), { recorded: 7, full: true, comparable: true });
+  assert.deepEqual(periodCoverage(w7, "2026-12-11"), { recorded: 7, full: true, comparable: false });
+  assert.deepEqual(periodCoverage(w30, "2026-12-07"), { recorded: 17, full: false, comparable: false });
+  assert.deepEqual(periodCoverage(w30, null), { recorded: 0, full: false, comparable: false });
+});
+
+test("アクセス: 楽譜は 6 言語のページを 1 作品にまとめ、ほかのページは数えない", async () => {
+  const { workRows, pageRows } = await import("../src/admin/aggregate.ts");
+  const m = (path, pageviews, visitors) => ({ path, pageviews, visitors });
+  const rows = [m("/ja/scores/elgar-salut/", 5, 3), m("/en/scores/elgar-salut/", 2, 2), m("/ja/scores/", 50, 40), m("/ja/", 9, 9), m("/ja/scores/bach-air/?x=1", 4, 4), m("/ja/", 1, 1), m("/ja/scores/category/string-quartet/", 8, 8)];
+  assert.deepEqual(workRows(rows), [
+    { key: "elgar-salut", pageviews: 7, visitors: 5 },
+    { key: "bach-air", pageviews: 4, visitors: 4 },
+  ]);
+  assert.deepEqual(pageRows(rows)[0], { key: "/ja/scores/", pageviews: 50, visitors: 40 });
+  assert.deepEqual(pageRows(rows)[1], { key: "/ja/", pageviews: 10, visitors: 10 });
+});
+
+test("アクセス: 縦の目盛りは 0 から、5 段以内の整数", async () => {
+  const { axisTicks } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(axisTicks(497), [0, 100, 200, 300, 400, 500]);
+  assert.deepEqual(axisTicks(0), [0, 1]);
+  for (const v of [1, 3, 7, 10, 12, 26, 60, 99, 101, 251, 999, 1000, 1700, 7300]) {
+    const k = axisTicks(v);
+    assert.ok(k.length <= 6 && k.at(-1) >= v && k.every(Number.isInteger), `${v}: ${k}`);
+  }
+});
+
+test("アクセス: 流入元は同じサイトの別の名前を 1 つにまとめる", async () => {
+  const { knownSource, mergeByLabel } = await import("../src/admin/aggregate.ts");
+  assert.deepEqual(["google", "(direct)", "t.co", "x.com", "l.instagram.com", "chatgpt.com", "(not set)", "example.com", "googleblog.example"].map(knownSource), ["google", "direct", "x", "x", "instagram", "chatgpt", "unknown", null, null]);
+  assert.deepEqual(mergeByLabel([{ label: "t.co", value: 3 }, { label: "example.com", value: 9 }, { label: "x.com", value: 8 }], (r) => knownSource(r) ?? r), [
+    { label: "x", value: 11 },
+    { label: "example.com", value: 9 },
   ]);
 });
 
-test("アクセス: 比較は今日・昨日を外した直近 n 日と、その前の n 日", async () => {
-  const { comparisonWindows } = await import("../src/admin/aggregate.ts");
-  const w = comparisonWindows(new Date(2026, 11, 11), 7);
-  assert.deepEqual(w.current, ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"]);
-  assert.deepEqual(w.previous, ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02"]);
-  // 月初は前の月へ、年初は前の年へまたぐ
-  const j = comparisonWindows(new Date(2026, 0, 2), 3);
-  assert.deepEqual(j.current, ["2025-12-29", "2025-12-30", "2025-12-31"]);
-  assert.deepEqual(j.previous, ["2025-12-26", "2025-12-27", "2025-12-28"]);
-  assert.equal(comparisonWindows(new Date(2026, 11, 11), 30, 0).current.at(-1), "2026-12-11");
-});
-
-test("期間の合計：今日・昨日を含む表示中の期間の PV を足し、日別の表と一致する（claude-hub #74）", async () => {
-  const { lastDays, trafficByDay, periodTotals, dailyRows } = await import("../src/admin/aggregate.ts");
-  const days = lastDays(new Date(2026, 11, 11), 7);
-  const m = (date, pageviews, visitors) => ({ date, path: "/ja/", pageviews, visitors, locale: "ja", category: "home", source: "analytics_api" });
-  const traffic = trafficByDay([m("2026-12-09", 32, 18), m("2026-12-10", 368, 106), m("2026-12-11", 284, 111)], days);
-  const p = periodTotals(traffic, null);
-  assert.equal(p.pv, 684);
-  assert.equal(p.pv, dailyRows(days, traffic.pv, traffic.visitors).reduce((a, r) => a + r.pv, 0));
-  // 実数が無いときは日別の和（重ねて数える）で、exact=false
-  assert.equal(p.visitors, 235);
-  assert.equal(p.exact, false);
-  // GA4 の期間の実数があれば訪問者はそれを使う（日別の和にはしない）
-  const e = periodTotals(traffic, { pageviews: 684, visitors: 190 });
-  assert.equal(e.visitors, 190);
-  assert.equal(e.exact, true);
-  assert.equal(e.pv, 684);
-});
-
-test("期間の合計：データが無い期間は 0 で、exact は実数の有無で決まる", async () => {
-  const { lastDays, trafficByDay, periodTotals } = await import("../src/admin/aggregate.ts");
-  const days = lastDays(new Date(2026, 11, 11), 30);
-  const t = trafficByDay([], days);
-  assert.deepEqual(periodTotals(t, null), { pv: 0, visitors: 0, exact: false });
-  assert.deepEqual(periodTotals(t, { pageviews: 0, visitors: 0 }), { pv: 0, visitors: 0, exact: true });
-});
-
-test("日ごとの訪問者は GA4 の日別の実数で置き換え、無い日は元の値", async () => {
-  const { exactDailyVisitors } = await import("../src/admin/aggregate.ts");
-  const days = ["2026-12-09", "2026-12-10", "2026-12-11"];
-  assert.deepEqual(exactDailyVisitors(days, [18, 106, 111], [{ date: "2026-12-10", visitors: 90 }]), [18, 90, 111]);
-  assert.deepEqual(exactDailyVisitors(days, [18, 106, 111], null), [18, 106, 111]);
-});

@@ -59,36 +59,6 @@ export function revenueByPeriod(entries: readonly RevenueEntry[], keys: readonly
   return table;
 }
 
-/** 日ごとの PV・訪問者 */
-export function trafficByDay(metrics: readonly AnalyticsMetric[], days: readonly string[]) {
-  const index = new Map(days.map((d, i) => [d, i]));
-  const pv = days.map(() => 0);
-  const visitors = days.map(() => 0);
-  for (const m of metrics) {
-    const i = index.get(m.date);
-    if (i === undefined) continue;
-    pv[i] += m.pageviews;
-    visitors[i] += m.visitors;
-  }
-  return { pv, visitors };
-}
-
-/** 日ごとの値を週（7 日ずつ）・月にまとめる */
-export function bucket(days: readonly string[], values: readonly number[], by: "day" | "week" | "month") {
-  if (by === "day") return { labels: [...days], values: [...values] };
-  const labels: string[] = [];
-  const out: number[] = [];
-  days.forEach((d, i) => {
-    const key = by === "month" ? d.slice(0, 7) : days[Math.floor(i / 7) * 7];
-    if (labels[labels.length - 1] !== key) {
-      labels.push(key);
-      out.push(0);
-    }
-    out[out.length - 1] += values[i];
-  });
-  return { labels, values: out };
-}
-
 /** 今日やること（案件の件数）。運指・運弓・録音・演奏依頼は金額の確定と入金の確認を区別する。銀行振込の入金待ちは管理人の確認が必要なので別に数える */
 /** ホームの「やること」の数字の種類。案件の一覧でも同じ条件で絞り込む（?todo=…。2026-12-21） */
 export type TodoKey = "new" | "scheduling" | "priceToConfirm" | "awaitingCard" | "awaitingBank" | "inProgress";
@@ -128,7 +98,7 @@ export function classifyPath(path: string): { locale: AnalyticsMetric["locale"];
   const [a, b] = rest;
   let category: AnalyticsMetric["category"] = "other";
   if (!a) category = "home";
-  else if (a === "scores") category = b ? "work" : "scores";
+  else if (a === "scores") category = b && b !== "category" ? "work" : "scores"; // /scores/category/<種類>/ は編成・曲種の一覧で、作品ではない
   else if (a === "teachers") category = b === "register" ? "form" : "teachers";
   else if (a === "apply" || a === "contact" || (a === "lessons" && (b === "book" || b === "register"))) category = "form";
   else if (["lessons", "recording", "performance", "bowing", "business"].includes(a)) category = "service";
@@ -149,15 +119,6 @@ export function previousDays(days: readonly string[]): string[] {
   return out;
 }
 
-export type PeriodComparison = { current: number; previous: number; diff: number; ratio: number | null };
-
-/** 期間の合計を前の期間と比べる（前の期間が 0 なら変化率は出さない） */
-export function comparePeriods(current: readonly number[], previous: readonly number[]): PeriodComparison {
-  const c = current.reduce((a, b) => a + b, 0);
-  const p = previous.reduce((a, b) => a + b, 0);
-  return { current: c, previous: p, diff: c - p, ratio: changeRatio(c, p) };
-}
-
 /** ページのパスの先頭（/ja/・/en/ など）から、言語ごとの PV を数える。6 言語は 0 件でも並べ、多い順（同数は元の順） */
 export function pageviewsByLocale(metrics: readonly Pick<AnalyticsMetric, "path" | "pageviews">[]): { locale: AnalyticsMetric["locale"]; value: number }[] {
   const sums = new Map<AnalyticsMetric["locale"], number>(SITE_LOCALES.map((l): [AnalyticsMetric["locale"], number] => [l, 0]));
@@ -176,37 +137,104 @@ export function withShares<T extends { value: number }>(items: readonly T[]): (T
   return items.map((i) => ({ ...i, share: total ? i.value / total : 0 }));
 }
 
-/** 日別の表の行（新しい日が先） */
-export function dailyRows(days: readonly string[], pv: readonly number[], visitors: readonly number[]): { date: string; pv: number; visitors: number }[] {
-  return days.map((date, i) => ({ date, pv: pv[i] ?? 0, visitors: visitors[i] ?? 0 })).reverse();
+// ── 「アクセス」の画面（2026-12-24 業務用の作り直し。今日／直近 7 日／直近 30 日、日ごとの折れ線、楽譜・流入元の表） ──
+
+export type DailyTraffic = { date: string; pageviews: number; visitors: number };
+
+/** 昨日までの直近 n 日（古い順）。今日は集計の途中なので、期間の合計・比較・折れ線には入れない */
+export function closedDays(today: Date, n: number): string[] {
+  return lastDays(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1), n);
+}
+
+/** 記録が始まった日（PV か訪問者が 1 以上の、いちばん古い日）。記録が無ければ null */
+export function firstRecordDay(daily: readonly DailyTraffic[]): string | null {
+  return daily.reduce<string | null>((a, r) => (r.pageviews > 0 || r.visitors > 0) && (a === null || r.date < a) ? r.date : a, null);
+}
+
+/** 折れ線に出す日。記録が始まる前の日は出さない。アクセスが無かった日（GA4 が行を返さない日）は 0 */
+export function dailySeries(days: readonly string[], daily: readonly DailyTraffic[]): DailyTraffic[] {
+  const first = firstRecordDay(daily);
+  if (first === null) return [];
+  const byDate = new Map(daily.map((r) => [r.date, r]));
+  return days.filter((d) => d >= first).map((date) => byDate.get(date) ?? { date, pageviews: 0, visitors: 0 });
+}
+
+/** 1 日の訪問者の最高（同じ数なら先に出した日）。記録が無ければ null */
+export function bestDay(daily: readonly DailyTraffic[]): DailyTraffic | null {
+  return [...daily].sort((a, b) => a.date.localeCompare(b.date)).reduce<DailyTraffic | null>((a, r) => (r.visitors > (a?.visitors ?? 0) ? r : a), null);
 }
 
 /**
- * 前の期間との比較に使う日付。GA4 は集計に 24〜48 時間かかるため、今日と昨日（lag 日）を外し、
- * 集計が済んだ直近 n 日（current）と、その前の n 日（previous）を比べる。どちらも古い順
+ * 期間のうち記録がある日数と、前の期間と比べてよいか。
+ * 記録が前の期間の途中から始まっているときは比べない（記録の短い期間と比べると、伸びが大きく見えすぎる）
  */
-export function comparisonWindows(today: Date, n: number, lag = 2): { current: string[]; previous: string[] } {
-  const current = lastDays(new Date(today.getFullYear(), today.getMonth(), today.getDate() - lag), n);
-  return { current, previous: previousDays(current) };
+export function periodCoverage(days: readonly string[], first: string | null): { recorded: number; full: boolean; comparable: boolean } {
+  if (first === null) return { recorded: 0, full: false, comparable: false };
+  const recorded = days.filter((d) => d >= first).length;
+  const prev = previousDays(days);
+  return { recorded, full: recorded === days.length, comparable: prev.length > 0 && first <= prev[0] };
 }
 
-/**
- * 期間の合計（画面上部の大きな数字）。PV は表示中の期間（今日・昨日を含む）の日別の和で、日別の表・グラフと必ず一致させる。
- * 訪問者は GA4 で期間をまとめて数えた実数（totals）があればそれを使い、無ければ日別の和を出して exact=false にする
- * （日別の和は同じ人を重ねて数えるため、期間の実人数ではない）。2026-12-11 claude-hub #74
- */
-export function periodTotals(
-  traffic: { pv: readonly number[]; visitors: readonly number[] },
-  totals: { pageviews: number; visitors: number } | null,
-): { pv: number; visitors: number; exact: boolean } {
-  const pv = traffic.pv.reduce((a, b) => a + b, 0);
-  if (totals) return { pv, visitors: totals.visitors, exact: true };
-  return { pv, visitors: traffic.visitors.reduce((a, b) => a + b, 0), exact: false };
+export type PageRow = { key: string; pageviews: number; visitors: number };
+
+/** ページごとの PV と訪問者（日ごとの人数を足した延べ人数）。多い順 */
+export function pageRows(metrics: readonly Pick<AnalyticsMetric, "path" | "pageviews" | "visitors">[]): PageRow[] {
+  return sumBy(metrics, (m) => m.path.split("?")[0]);
 }
 
-/** 日ごとの訪問者を、GA4 で日付だけに分けた実数で置き換える（ページごとの重ねた数えを外す）。実数の無い日は元の値 */
-export function exactDailyVisitors(days: readonly string[], fallback: readonly number[], daily: readonly { date: string; visitors: number }[] | null): number[] {
-  if (!daily) return [...fallback];
-  const m = new Map(daily.map((d) => [d.date, d.visitors]));
-  return days.map((d, i) => m.get(d) ?? fallback[i] ?? 0);
+/** 楽譜（作品ページ）ごとの PV と訪問者。6 言語のページは 1 つの作品にまとめる。key は作品 ID（/ja/scores/<ID>/） */
+export function workRows(metrics: readonly Pick<AnalyticsMetric, "path" | "pageviews" | "visitors">[]): PageRow[] {
+  return sumBy(metrics, (m) => (classifyPath(m.path).category === "work" ? (/\/scores\/([^/?]+)/.exec(m.path)?.[1] ?? null) : null));
+}
+
+function sumBy(metrics: readonly Pick<AnalyticsMetric, "path" | "pageviews" | "visitors">[], keyOf: (m: Pick<AnalyticsMetric, "path">) => string | null): PageRow[] {
+  const map = new Map<string, PageRow>();
+  for (const m of metrics) {
+    const key = keyOf(m);
+    if (!key) continue;
+    const row = map.get(key) ?? { key, pageviews: 0, visitors: 0 };
+    row.pageviews += m.pageviews;
+    row.visitors += m.visitors;
+    map.set(key, row);
+  }
+  return [...map.values()].sort((a, b) => b.visitors - a.visitors || b.pageviews - a.pageviews || a.key.localeCompare(b.key));
+}
+
+/** 縦の目盛り。0 から始め、5 段以内のきりのよい数で区切る */
+export function axisTicks(max: number): number[] {
+  const top = Math.max(1, max);
+  const p = Math.pow(10, Math.floor(Math.log10(top)));
+  const step = Math.max(1, [0.2, 0.25, 0.5, 1, 2].map((k) => k * p).find((k) => Number.isInteger(k) && top / k <= 5) ?? p);
+  const out = [0];
+  while (out[out.length - 1] < top) out.push(out[out.length - 1] + step);
+  return out;
+}
+
+/** GA4 の流入元の名前を、同じサイトでまとめるための短い名前にする（知らない名前は null） */
+export function knownSource(raw: string): string | null {
+  const s = raw.toLowerCase();
+  if (s === "(direct)" || s === "direct") return "direct";
+  if (s === "(not set)" || s === "") return "unknown";
+  if (s === "other") return "other";
+  const rules: [RegExp, string][] = [
+    [/^google(\.|$)/, "google"],
+    [/(^|\.)bing(\.|$)/, "bing"],
+    [/(^|\.)yahoo(\.|$)/, "yahoo"],
+    [/duckduckgo/, "duckduckgo"],
+    [/^(t\.co|x\.com|twitter(\.com)?|x \(twitter\))$/, "x"],
+    [/(^|\.)instagram(\.|$)/, "instagram"],
+    [/(^|\.)facebook(\.|$)/, "facebook"],
+    [/(^|\.)youtube(\.|$)/, "youtube"],
+    [/(^|\.)tiktok(\.|$)/, "tiktok"],
+    [/chatgpt|openai/, "chatgpt"],
+    [/(^|\.)imslp(\.|$)/, "imslp"],
+  ];
+  return rules.find(([re]) => re.test(s))?.[1] ?? null;
+}
+
+/** 名前を付け替えた結果、同じ名前になった行を足し合わせる（多い順） */
+export function mergeByLabel(rows: readonly { label: string; value: number }[], labelOf: (raw: string) => string): { label: string; value: number }[] {
+  const map = new Map<string, number>();
+  for (const r of rows) map.set(labelOf(r.label), (map.get(labelOf(r.label)) ?? 0) + r.value);
+  return [...map].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
 }

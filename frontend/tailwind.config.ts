@@ -24,6 +24,8 @@ const config: Config = {
         "icon-muted": "rgb(var(--rgb-icon-muted) / <alpha-value>)",
         error: "rgb(var(--rgb-error) / <alpha-value>)",
         "error-bg": "rgb(var(--rgb-error-bg) / <alpha-value>)",
+        // 数字が増えた印（管理画面）
+        up: "rgb(var(--rgb-up) / <alpha-value>)",
       },
       // 入力欄などの枠（border-muted）は、文字の補助色より薄い専用の色にする（枠が重く見えないように。白地で 3.9:1）
       borderColor: {

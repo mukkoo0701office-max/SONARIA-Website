@@ -7,14 +7,16 @@ import type { AdminRepository, InquiryPatch } from "../repository";
 import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WebQuestionsAdmin, WorkVideoAdminRow } from "../types";
 import { wqDemoAnswers } from "../../data/webQuestions";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
-import { createDemoData, isoDateTime, type DemoDataset } from "./demoData";
+import { addDays, createDemoData, isoDateTime, type DemoDataset } from "./demoData";
 
 const wait = <T,>(v: T) => new Promise<T>((resolve) => setTimeout(() => resolve(structuredClone(v)), 120));
 
-/** 撮影・確認用（デモだけ）: URL に ?demo_ga=1 があれば GA4 につながったように見せる */
-function demoGaConnected(): boolean {
-  return typeof window !== "undefined" && new URLSearchParams(window.location.search).has("demo_ga");
-}
+/**
+ * 撮影・確認用（デモだけ）: URL に ?demo_ga=1 があれば GA4 につながったように見せる。
+ * ?demo_ga=new は、記録が 17 日前に始まったばかりの状態（前の 30 日と比べられない・90 日を選べない）を見せる
+ */
+const demoGa = () => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("demo_ga"));
+const demoGaConnected = () => demoGa() !== null;
 
 export function createDemoRepository(today: Date = new Date()): AdminRepository {
   const db: DemoDataset & { teacherListingOpen?: boolean } = createDemoData(today);
@@ -33,6 +35,23 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   // 料金マスタ（初期値）と決済の記録（デモ）
   const prices: PriceItem[] = SEED_PRICES.map((r, i) => ({ id: `demo-price-${i}`, service: r.service, item: r.item, mode: r.mode, jpy: r.jpy, usdCents: r.usd_cents, effectiveFrom: r.effective_from, active: r.active, createdAt: isoDateTime(today) }));
   const payments: PaymentRecord[] = [];
+  // アクセス（デモの架空の数字）。同じ人が何ページも見る・別の日にも来る分を、決まった割合で差し引く
+  const demoAnalytics = (fromISO: string, toISO: string) => {
+    const start = demoGa() === "new" ? isoDateTime(addDays(today, -17)).slice(0, 10) : "";
+    return db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO && m.date >= start);
+  };
+  const demoTraffic = (fromISO: string, toISO: string) => {
+    const byDate = new Map<string, { date: string; pageviews: number; visitors: number }>();
+    for (const m of demoAnalytics(fromISO, toISO)) {
+      const row = byDate.get(m.date) ?? { date: m.date, pageviews: 0, visitors: 0 };
+      row.pageviews += m.pageviews;
+      row.visitors += m.visitors * 0.52;
+      byDate.set(m.date, row);
+    }
+    const daily = [...byDate.values()].map((d) => ({ ...d, visitors: Math.round(d.visitors) })).sort((a, b) => a.date.localeCompare(b.date));
+    const sum = (k: "pageviews" | "visitors") => daily.reduce((a, d) => a + d[k], 0);
+    return { pageviews: sum("pageviews"), visitors: Math.round(sum("visitors") * 0.86), daily };
+  };
   // 振込先（デモ用の架空の文面。本物の口座は管理画面の「料金」でデータベースにだけ保存する）
   const bankInfo: string | null = "デモ銀行 デモ支店（普通）0000000 ストラウラ";
   const seenRequests = new Set<string>();
@@ -563,14 +582,17 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
 
     listRevenue: () => wait(db.revenue),
 
-    listAnalytics: (fromISO, toISO) => wait(db.analytics.filter((m) => m.date >= fromISO && m.date <= toISO)),
+    listAnalytics: (fromISO, toISO) => wait(demoAnalytics(fromISO, toISO)),
     // 撮影・確認用: URL に ?demo_ga=1 を付けたときだけ「GA4 につながった」デモにする（販売ページの流れの表を見るため）
     analyticsConnected: () => wait(demoGaConnected()),
-    // デモは実数を持たないので null（従来の足し算で表示する経路を見せる）
-    trafficTotals: () => wait(null),
-    trafficBreakdown: (kind) => wait(kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries),
-    scoreDownloads: () => wait(db.scoreDownloads),
-    formFunnel: () => wait(db.formFunnel),
+    trafficTotals: (fromISO, toISO) => wait(demoTraffic(fromISO, toISO)),
+    // 期間の訪問者の数に合わせて、架空の割合で分ける
+    trafficBreakdown: (kind, fromISO = "", toISO = "9999") => {
+      const base = kind === "referrer" ? db.referrers : kind === "device" ? db.devices : db.countries;
+      const all = base.reduce((a, b) => a + b.value, 0);
+      const { visitors } = demoTraffic(fromISO, toISO);
+      return wait(base.map((b) => ({ label: b.label, value: Math.round((b.value / all) * visitors) })));
+    },
     // デモは GA4 につながっていないので null。?demo_ga=1 のときだけ、デモの架空の数字を出す
     salesFunnel: () => wait(demoGaConnected() ? db.salesFunnel : null),
 

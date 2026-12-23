@@ -47,7 +47,7 @@ export function isoDate(d: Date): string {
 export function isoDateTime(d: Date): string {
   return `${isoDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:00+09:00`;
 }
-function addDays(base: Date, days: number, hour = 10, minute = 0): Date {
+export function addDays(base: Date, days: number, hour = 10, minute = 0): Date {
   const d = new Date(base);
   d.setDate(d.getDate() + days);
   d.setHours(hour, minute, 0, 0);
@@ -330,9 +330,14 @@ export function createDemoData(today: Date = new Date()) {
   const pages: { path: string; category: AnalyticsMetric["category"]; weight: number }[] = [
     { path: "/", category: "home", weight: 1 },
     { path: "/scores/", category: "scores", weight: 0.9 },
-    { path: "/scores/haydn-string-quartet-op76-3/", category: "work", weight: 0.35 },
-    { path: "/scores/beethoven-violin-sonata-5/", category: "work", weight: 0.3 },
-    { path: "/scores/bach-double-violin-concerto/", category: "work", weight: 0.25 },
+    { path: "/scores/elgar-salut-damour/", category: "work", weight: 0.3 },
+    { path: "/scores/sarasate-zigeunerweisen/", category: "work", weight: 0.26 },
+    { path: "/scores/tchaikovsky-serenade-for-strings/", category: "work", weight: 0.22 },
+    { path: "/scores/beethoven-violin-sonata-5/", category: "work", weight: 0.19 },
+    { path: "/scores/kreisler-liebesleid/", category: "work", weight: 0.16 },
+    { path: "/scores/mozart-eine-kleine-nachtmusik/", category: "work", weight: 0.13 },
+    { path: "/scores/pachelbel-canon/", category: "work", weight: 0.1 },
+    { path: "/scores/bach-double-violin-concerto/", category: "work", weight: 0.07 },
     { path: "/teachers/", category: "teachers", weight: 0.3 },
     { path: "/lessons/", category: "service", weight: 0.22 },
     { path: "/recording/", category: "service", weight: 0.18 },
@@ -391,15 +396,6 @@ export function createDemoData(today: Date = new Date()) {
     { workId: "dvorak-american", title: "ドヴォルザーク 弦楽四重奏曲「アメリカ」", downloads: 160 },
     { workId: "elgar-salut-damour", title: "エルガー 愛の挨拶", downloads: 142 },
   ];
-  const formFunnel = [
-    { kind: "lesson", views: 820, submissions: 31 },
-    { kind: "recording", views: 540, submissions: 12 },
-    { kind: "performance", views: 410, submissions: 9 },
-    { kind: "teacher", views: 260, submissions: 7 },
-    { kind: "bowing", views: 330, submissions: 10 },
-    { kind: "general", views: 300, submissions: 14 },
-  ];
-
   // 販売ページの流れ（デモの架空の数字。管理画面の「アクセス」で ?demo_ga=1 のときだけ出る）
   const salesFunnel = [
     { product: "web" as const, view: 640, form: 48, submit: 9 },
@@ -533,8 +529,6 @@ export function createDemoData(today: Date = new Date()) {
     referrers,
     devices,
     countries,
-    scoreDownloads,
-    formFunnel,
     salesFunnel,
     calendar,
     notifications,
