@@ -1,10 +1,10 @@
 """ホームページ制作の入口（/business/web/）のカードの写真を作る（2026-12-24 向山さんの依頼「内容1つに画像1枚。個人向けと企業向けの差が分かる、リアルな物」）。
-実行: python3 assets/photos/build_web_entry_cards.py（リポジトリのルートで。Pillow と numpy だけ）
+実行: python3 assets/photos/build_web_entry_cards.py（リポジトリのルートで。Pillow と numpy、日本語の文字に IPA ゴシックの ipag.ttf が要る）
 
 元の写真は、向山さんが ChatGPT で作った素材（素材 PR #283・claude-hub #524）。人物の顔・弦楽器の本体なし。
 - web-entry-personal（個人向け）：自宅のピアノの部屋。パソコンの画面は、崩れた文字と予約の表が写っていたので、公開している見本サイト（/sample-site/school/）の実物に差し替える
 - web-entry-company（企業・事業者向け）：教室の明るい受付。画面は崩れた文字だったので、曜日と時刻だけの予定表に描き直し、予約票などの読めない文字を消す
-- web-entry-ads（広告）：楽譜を探す人の手元。画面は、広告が載る STRAURA の楽譜検索（/scores/）の実物に差し替える
+- web-entry-ads（広告）：楽譜を探す人の手元。画面は、その人が使う STRAURA の楽譜検索（/scores/）の実物に差し替える（広告枠が出るのは検索の先の作品ページ）
 顧問のカードは、相談の手元の写真（web-lp-consult。Muse の生成画像）をそのまま使うので、ここでは作らない。
 screen-*.jpg は本番のページをブラウザで開いて撮ったもの（2026-12-24）。ページを作り替えたら撮り直して差し替える
 出力: frontend/public/images/site/web-entry-*.jpg・.webp・-640.jpg・-640.webp（撮影情報なし）
