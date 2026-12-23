@@ -209,9 +209,11 @@ function useBoxWidth(initial: number) {
  * マウスを乗せる・指で触れる・左右キーで、その日の値を出す。同じ数字は読み上げ用の表にも入れる
  */
 export function TrendChart({ title, dayLabel, labels, tips, series, format }: { title: string; dayLabel: string; labels: string[]; tips: string[]; series: Series[]; format: (n: number) => string }) {
-  const [hover, setHover] = useState<number | null>(null);
+  const [picked, setHover] = useState<number | null>(null);
   const { ref, width: w } = useBoxWidth(640);
   const n = labels.length;
+  // 期間を短くした直後は、選んでいた日が範囲の外になる（指で触れた後など）。そのときは選んでいない扱いにする
+  const hover = picked !== null && picked < n ? picked : null;
   const wide = w >= 560;
   const height = wide ? 310 : 252;
   const ticks = axisTicks(Math.max(0, ...series.flatMap((s) => s.values)));

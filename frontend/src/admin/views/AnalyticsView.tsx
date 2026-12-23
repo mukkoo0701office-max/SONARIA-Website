@@ -444,7 +444,7 @@ function SourcesPanel({ data, period }: { data: { pages: { path: string; pagevie
 
 const shareText = (v: number, locale: Names) => (v > 0 && v < 0.005 ? `<${fmtPercent(0.01, locale)}` : new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", { style: "percent", maximumFractionDigits: 0 }).format(v));
 
-/** 販売ページの流れ（商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2） */
+/** 販売ページの流れ（商品ごとの「見た → フォームを開いた → 送った」） */
 function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesStepMissing; view: number; form: number; submit: number }[] | null; period: string }) {
   const { t: all, locale } = useAdmin();
   const t = all.analytics;
