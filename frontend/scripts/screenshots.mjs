@@ -1553,6 +1553,9 @@ async function heroThumbRow(page) {
       const page = await context.newPage();
       await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
       const carousel = page.locator('[aria-roledescription="carousel"]');
+      // 測っている途中で自動で進まないよう、先に止める
+      await carousel.locator('button[aria-label="自動再生を停止"]').click();
+      await page.waitForTimeout(1000);
       const slide = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
       const prev = await carousel.locator('button[aria-label="前のスライド"]').boundingBox();
       const next = await carousel.locator('button[aria-label="次のスライド"]').boundingBox();
@@ -1626,11 +1629,16 @@ async function heroThumbRow(page) {
     check("desktop: hero shows the grab cursor", cursor === "grab" && grabbing === "grabbing", `${cursor} / ${grabbing}`);
 
     // 4. トラックパッドの横送り。1 回の送り（余韻まで）で 1 枚。縦はページのスクロール
-    const flick = async (sign) => {
-      for (const d of [4, 12, 30, 44, 38, 30, 22, 15, 9, 5, 3, 2, 1]) {
-        await page.mouse.wheel(sign * d, 0);
+    const send = async (sizes) => {
+      const from = Date.now();
+      for (const d of sizes) {
+        await page.mouse.wheel(d, 0);
         await page.waitForTimeout(16);
       }
+      return Date.now() - from;
+    };
+    const flick = async (sign) => {
+      await send([4, 12, 30, 44, 38, 30, 22, 15, 9, 5, 3, 2, 1].map((d) => sign * d));
       await page.waitForTimeout(900);
       return nowOf(page);
     };
@@ -1639,10 +1647,26 @@ async function heroThumbRow(page) {
     const w2 = await flick(1);
     const w3 = await flick(-1);
     check("desktop: one sideways trackpad swipe turns one slide", w1 === wrap(w0 + 1) && w2 === wrap(w0 + 2) && w3 === w1, `${w0} -> ${w1} -> ${w2} -> ${w3}`);
+    // 長い余韻：だんだん弱まる間に、量の揺れと、2 つ分がまとまった大きな知らせ（35・24）が混ざっても 1 枚
+    const longTail = [6, 20, 45, 60, 55, 48, 42, 37, 33, 30, 28, 26, 25, 24, 23, 22, 21, 20, 19, 19, 35, 18, 17, 19, 16, 15, 14, 15, 13, 12, 24, 11, 11, 10, 11, 9, 8, 9, 7, 7, 6, 7, 5, 5, 4, 5, 3, 3, 2, 3, 2, 1, 2, 1, 1];
+    const tailMs = await send(longTail);
+    await page.waitForTimeout(900);
+    const w4 = await nowOf(page);
+    check("desktop: a long fading trackpad swipe still turns one slide", tailMs > 800 && w4 === wrap(w3 + 1), `${tailMs}ms ${w3} -> ${w4}`);
+    // 指を付けたまま、ゆっくり送っても 1 枚
+    const slowMs = await send(Array.from({ length: 50 }, (_, i) => -(i % 9 === 8 ? 6 : 10)));
+    await page.waitForTimeout(900);
+    const w5 = await nowOf(page);
+    check("desktop: a slow sideways trackpad drag turns one slide", slowMs > 800 && w5 === w3, `${slowMs}ms ${w4} -> ${w5}`);
+    // 余韻が消える前にもう一度送ったら、続けて次へ
+    await send([...longTail.slice(0, 48), 12, 30, 44, 38, 30, 22, 15, 9, 5, 3, 2, 1]);
+    await page.waitForTimeout(900);
+    const w6 = await nowOf(page);
+    check("desktop: a second swipe during the fade turns the next slide", w6 === wrap(w5 + 2), `${w5} -> ${w6}`);
     await page.mouse.wheel(3, 200);
     await page.waitForTimeout(400);
     const scrolled = await page.evaluate(() => window.scrollY);
-    check("desktop: vertical wheel on the hero scrolls the page and keeps the slide", scrolled > 100 && (await nowOf(page)) === w3, `scrollY=${scrolled}`);
+    check("desktop: vertical wheel on the hero scrolls the page and keeps the slide", scrolled > 100 && (await nowOf(page)) === w6, `scrollY=${scrolled}`);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(300);
 
@@ -1653,12 +1677,12 @@ async function heroThumbRow(page) {
     const n1 = await nowOf(page);
     await page.mouse.click(90, mid.y);
     await page.waitForTimeout(900);
-    check("desktop: pressing a side image centers it", n1 === wrap(w3 + 1) && (await nowOf(page)) === w3 && page.url().endsWith("/ja/"), `${w3} -> ${n1} -> ${await nowOf(page)}`);
+    check("desktop: pressing a side image centers it", n1 === wrap(w6 + 1) && (await nowOf(page)) === w6 && page.url().endsWith("/ja/"), `${w6} -> ${n1} -> ${await nowOf(page)}`);
 
     // 6. 矢印
     await carousel.locator('button[aria-label="次のスライド"]').click();
     await page.waitForTimeout(900);
-    check("desktop: next arrow turns one slide", (await nowOf(page)) === wrap(w3 + 1));
+    check("desktop: next arrow turns one slide", (await nowOf(page)) === wrap(w6 + 1));
     await carousel.screenshot({ path: `${outDir}/desktop-hero-arrow-hover.png` });
 
     // 7. 最後の次は最初へ続く
@@ -1693,6 +1717,20 @@ async function heroThumbRow(page) {
     const s0 = await nowOf(page);
     await page.waitForTimeout(HOLD);
     check("desktop: hero waits while it is off screen", (await nowOf(page)) === s0, `${s0} -> ${await nowOf(page)}`);
+
+    // 11. タブの裏にある間は進まない（裏に回った知らせを、見せかけで送る）
+    await page.evaluate(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await page.waitForTimeout(HOLD);
+    const stay = await nowOf(page);
+    await page.evaluate(() => {
+      delete document.hidden;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    check("desktop: hero waits while the tab is hidden, then goes on", stay === s0 && (await reach(wrap(s0 + 1), 9000)), `${s0} -> ${stay} -> ${await nowOf(page)}`);
 
     const video = page.video();
     await context.close();

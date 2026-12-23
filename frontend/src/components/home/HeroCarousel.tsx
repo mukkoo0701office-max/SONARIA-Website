@@ -35,7 +35,11 @@ const AUTO_QUERY = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
 
 const WHEEL_STEP_PX = 30; // トラックパッドで横にこれだけ送ったら次へ
 const WHEEL_IDLE_MS = 150; // これだけ知らせが途切れたら、1 回の送りが終わったとみなす
-const WHEEL_REPUSH_MS = 400; // 指を離した後の余韻の間でも、これより後に勢いが増したら、新しい送りとみなす
+// 指を離した後の余韻（1 秒ほど続く）の間に、もう一度送ったかの見分け。めくってから 400ms より後に、
+// いちばん弱まった量の 3 倍を超える知らせが 2 回続いたら、新しい送りとみなす（量の揺れや、まとめて届いた 1 回だけの大きな知らせでは進めない）
+const WHEEL_REPUSH_MS = 400;
+const WHEEL_REPUSH_RATIO = 3;
+const WHEEL_REPUSH_COUNT = 2;
 
 // スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
 // 「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
@@ -110,7 +114,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     onVisibility();
     query.addEventListener("change", onDevice);
     document.addEventListener("visibilitychange", onVisibility);
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.5 });
+    const observer = new IntersectionObserver((entries) => setOnScreen(entries[entries.length - 1].isIntersecting), { threshold: 0.5 });
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
       query.removeEventListener("change", onDevice);
@@ -176,24 +180,29 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     let done = 0; // 今の送りで、もうめくった向き（0 はまだ）
     let doneAt = 0;
     let lastAt = 0;
-    let lastSize = 0;
+    let weakest = Infinity; // めくって 400ms たってから、いちばん弱まったときの量
+    let stronger = 0; // それより、はっきり強い知らせが続いた回数
     const onWheel = (event: WheelEvent) => {
       // ctrlKey はピンチでの拡大
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
       const dx = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? event.deltaX : event.deltaX * WHEEL_STEP_PX;
       const size = Math.abs(dx);
-      const now = performance.now();
+      const now = event.timeStamp;
       const fresh = now - lastAt > WHEEL_IDLE_MS;
       const turned = sum !== 0 && Math.sign(dx) !== Math.sign(sum);
-      const pushedAgain = done !== 0 && now - doneAt > WHEEL_REPUSH_MS && size > lastSize * 1.5 && size > 8;
-      if (fresh || turned || pushedAgain) {
+      if (done !== 0 && now - doneAt > WHEEL_REPUSH_MS) {
+        stronger = size > Math.max(weakest, 3) * WHEEL_REPUSH_RATIO ? stronger + 1 : 0;
+        weakest = Math.min(weakest, size);
+      }
+      if (fresh || turned || stronger >= WHEEL_REPUSH_COUNT) {
         sum = 0;
         done = 0;
+        weakest = Infinity;
+        stronger = 0;
       }
       sum += dx;
       lastAt = now;
-      lastSize = size;
       if (done === 0 && Math.abs(sum) >= WHEEL_STEP_PX) {
         done = Math.sign(sum);
         doneAt = now;
@@ -322,15 +331,16 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     onClickCapture: handleClickCapture,
   });
   const rowMotion = !moving ? "" : slow ? "transition-transform duration-[800ms] ease-[cubic-bezier(0.77,0,0.175,1)]" : "transition-transform duration-500 ease-out";
-  // 自動で進むのを止める場所（画像・小窓・矢印）。止めるボタンには付けない（ボタンを押したあと、動き出したことがその場で分かるように）
+  // 自動で進むのを止める場所（画像・小窓・矢印）。止めるボタンには付けない（マウスでもキーボードでも、押したあと動き出したことがその場で分かるように）
   const holdHandlers = {
     onPointerEnter: () => setHovered(true),
     onPointerLeave: () => setHovered(false),
     onFocus: (event: React.FocusEvent) => setKeyboardInside(event.target.matches(":focus-visible")),
     onBlur: () => setKeyboardInside(false),
   };
+  // 深い青に変わるのは、マウスを乗せたときだけ（指で押したあとに色が残らないように）
   const arrowClass =
-    "absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md transition-colors hover:bg-navy hover:text-card focus-visible:outline-[3px] focus-visible:-outline-offset-[6px] focus-visible:outline-current md:flex";
+    "absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-card text-navy shadow-md transition-colors [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-card focus-visible:outline-[3px] focus-visible:-outline-offset-[6px] focus-visible:outline-current md:flex";
 
   return (
     // 地は淡い面（2026-12-23 紺の帯をやめた。docs/decisions/0026。並びと動きは変えていない）。画像の上のフォーカスの印は、明るい写真でも暗い写真でも見えるよう、深い青と白の二重の線にする
@@ -341,6 +351,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
           <button
             type="button"
             onClick={() => setStopped(!stopped)}
+            // このボタンの上では、左右の矢印キーでめくらない（自動で進んでいる間は読み上げを黙らせているので、めくっても伝わらないため）
+            onKeyDown={(event) => event.stopPropagation()}
             aria-label={stopped ? t.play : t.pause}
             title={stopped ? t.play : t.pause}
             className="absolute left-[calc(50%+257px)] top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-card text-navy shadow-md transition-colors hover:bg-navy hover:text-card focus-visible:outline-[3px] focus-visible:-outline-offset-[6px] focus-visible:outline-current"
