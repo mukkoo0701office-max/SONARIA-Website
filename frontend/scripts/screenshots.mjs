@@ -956,6 +956,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 入口は 4 枚のカード（作る 2・作ったあと 2）。顧問の販売ページは料金の欄があり、申込へは料金の部品からだけ移る
   await page.goto(`${base}/ja/business/web/`, { waitUntil: "networkidle" });
   check(`${vpName}: web entry links to advisory and ads`, (await page.locator('main a[href$="/ja/business/web/advisory/"]').count()) === 1 && (await page.locator('main a[href$="/ja/business/web/ads/"]').count()) === 1);
+  // カード 1 枚に写真 1 枚。スマホでも出し、同じ写真を使い回さない（2026-12-24 向山さんの依頼。docs/decisions/0030）
+  for (const card of await page.locator("main li > a").all()) {
+    await card.scrollIntoViewIfNeeded();
+    await card.locator("img").evaluate((el) => el.decode().catch(() => {}));
+  }
+  const cardPhotos = await page.locator("main li > a img").evaluateAll((els) => els.map((el) => ({ src: el.currentSrc.replace(/(-640)?\.(webp|jpg)$/, ""), ok: el.naturalWidth > 0 && el.clientWidth >= 100 && el.clientHeight >= 100 })));
+  check(`${vpName}: web entry shows one distinct photo per card`, cardPhotos.length === 4 && cardPhotos.every((p) => p.ok) && new Set(cardPhotos.map((p) => p.src)).size === 4, JSON.stringify(cardPhotos));
   await page.goto(`${base}/ja/business/web/advisory/`, { waitUntil: "networkidle" });
   check(`${vpName}: advisory LP has the pricing section`, (await page.locator("#pricing").count()) === 1);
   await page.locator("#pricing").scrollIntoViewIfNeeded();
