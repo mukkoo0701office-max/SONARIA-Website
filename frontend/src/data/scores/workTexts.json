@@ -7500,12 +7500,12 @@
         "Three-Part Inventions"
       ],
       "summary": {
-        "ja": "2声のインヴェンション15曲と3声のシンフォニア15曲からなる鍵盤楽器のための曲集で、自筆の清書譜には1723年の日付があります。もとは息子ヴィルヘルム・フリーデマンのための音楽帳に「プレアンブルム」「ファンタジア」の名で書かれていました。",
-        "en": "A collection for keyboard of 15 two-part inventions and 15 three-part sinfonias; Bach’s autograph fair copy is dated 1723. The pieces first appeared as “Praeambula” and “Fantasias” in the notebook for his son Wilhelm Friedemann.",
-        "de": "Eine Sammlung für Tasteninstrument mit 15 zweistimmigen Inventionen und 15 dreistimmigen Sinfonien; Bachs autographe Reinschrift ist auf 1723 datiert. Zuvor standen die Stücke als „Praeambula“ und „Fantasien“ im Klavierbüchlein für seinen Sohn Wilhelm Friedemann.",
-        "fr": "Recueil pour clavier de 15 inventions à deux voix et 15 sinfonies à trois voix ; la mise au net autographe de Bach est datée de 1723. Ces pièces figuraient d’abord, sous les noms de « Praeambula » et « Fantasias », dans le petit livre de clavier destiné à son fils Wilhelm Friedemann.",
-        "es": "Colección para teclado de 15 invenciones a dos voces y 15 sinfonías a tres voces; la copia en limpio autógrafa de Bach está fechada en 1723. Las piezas figuraban antes, con los nombres de «Praeambula» y «Fantasias», en el cuaderno de teclado para su hijo Wilhelm Friedemann.",
-        "it": "Raccolta per tastiera di 15 invenzioni a due voci e 15 sinfonie a tre voci; la bella copia autografa di Bach è datata 1723. I brani comparivano in precedenza, con i nomi di «Praeambula» e «Fantasias», nel quaderno per tastiera destinato al figlio Wilhelm Friedemann."
+        "ja": "2声のインヴェンション15曲と3声のシンフォニア15曲からなる鍵盤楽器のための曲集で、自筆の清書譜には1723年の日付があります。その多くは、もとは息子ヴィルヘルム・フリーデマンのための音楽帳に「プレアンブルム」「ファンタジア」の名で書かれていました。",
+        "en": "A collection for keyboard of 15 two-part inventions and 15 three-part sinfonias; Bach’s autograph fair copy is dated 1723. Most of the pieces first appeared as “Praeambula” and “Fantasias” in the notebook for his son Wilhelm Friedemann.",
+        "de": "Eine Sammlung für Tasteninstrument mit 15 zweistimmigen Inventionen und 15 dreistimmigen Sinfonien; Bachs autographe Reinschrift ist auf 1723 datiert. Zuvor standen die meisten Stücke als „Praeambula“ und „Fantasien“ im Klavierbüchlein für seinen Sohn Wilhelm Friedemann.",
+        "fr": "Recueil pour clavier de 15 inventions à deux voix et 15 sinfonies à trois voix ; la mise au net autographe de Bach est datée de 1723. La plupart de ces pièces figuraient d’abord, sous les noms de « Praeambula » et « Fantasias », dans le petit livre de clavier destiné à son fils Wilhelm Friedemann.",
+        "es": "Colección para teclado de 15 invenciones a dos voces y 15 sinfonías a tres voces; la copia en limpio autógrafa de Bach está fechada en 1723. La mayoría de las piezas figuraba antes, con los nombres de «Praeambula» y «Fantasias», en el cuaderno de teclado para su hijo Wilhelm Friedemann.",
+        "it": "Raccolta per tastiera di 15 invenzioni a due voci e 15 sinfonie a tre voci; la bella copia autografa di Bach è datata 1723. La maggior parte dei brani compariva in precedenza, con i nomi di «Praeambula» e «Fantasias», nel quaderno per tastiera destinato al figlio Wilhelm Friedemann."
       },
       "titles": {
         "de": "Inventionen und Sinfonien",
@@ -7717,29 +7717,6 @@
         "fr": "Deux arabesques",
         "es": "Dos arabescos",
         "it": "Due arabeschi"
-      }
-    },
-    "debussy-childrens-corner": {
-      "original": "Children’s Corner",
-      "aliases": [
-        "ゴリウォーグのケークウォーク",
-        "グラドゥス・アド・パルナッスム博士",
-        "Golliwogg’s Cakewalk",
-        "Doctor Gradus ad Parnassum"
-      ],
-      "summary": {
-        "ja": "1906〜08年に作曲された、ピアノのための6曲の組曲で、「シュシュ」と呼ばれた娘クロード＝エマに献呈されました。1908年に出版され、同じ年の12月にハロルド・バウアーが初演しました。",
-        "en": "A suite of six pieces for piano, composed in 1906–08 and dedicated to Debussy’s daughter Claude-Emma, known as “Chouchou”. It was published in 1908 and first performed by Harold Bauer in December of that year.",
-        "de": "Eine Suite aus sechs Klavierstücken, komponiert 1906–08 und Debussys Tochter Claude-Emma, genannt „Chouchou“, gewidmet. Sie erschien 1908 und wurde im Dezember desselben Jahres von Harold Bauer uraufgeführt.",
-        "fr": "Suite de six pièces pour piano composée en 1906–1908 et dédiée à la fille de Debussy, Claude-Emma, surnommée « Chouchou ». Elle fut publiée en 1908 et créée par Harold Bauer en décembre de la même année.",
-        "es": "Suite de seis piezas para piano compuesta en 1906–1908 y dedicada a la hija de Debussy, Claude-Emma, llamada «Chouchou». Se publicó en 1908 y la estrenó Harold Bauer en diciembre de ese mismo año.",
-        "it": "Suite di sei pezzi per pianoforte composta nel 1906–1908 e dedicata alla figlia di Debussy, Claude-Emma, detta «Chouchou». Fu pubblicata nel 1908 ed eseguita per la prima volta da Harold Bauer nel dicembre dello stesso anno."
-      },
-      "titles": {
-        "de": "Children’s Corner",
-        "fr": "Children’s Corner",
-        "es": "El rincón de los niños",
-        "it": "L’angolo dei bambini"
       }
     },
     "schumann-carnaval-op9": {

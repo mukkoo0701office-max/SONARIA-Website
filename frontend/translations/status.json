@@ -10908,28 +10908,28 @@
       "id": "work:bach-inventions-sinfonias-bwv772-801",
       "locale": "de",
       "source": "workText:bach-inventions-sinfonias-bwv772-801",
-      "sourceHash": "0741dfd10ec81a71",
+      "sourceHash": "6f4afe23a3e6203a",
       "status": "published"
     },
     {
       "id": "work:bach-inventions-sinfonias-bwv772-801",
       "locale": "fr",
       "source": "workText:bach-inventions-sinfonias-bwv772-801",
-      "sourceHash": "0741dfd10ec81a71",
+      "sourceHash": "6f4afe23a3e6203a",
       "status": "published"
     },
     {
       "id": "work:bach-inventions-sinfonias-bwv772-801",
       "locale": "es",
       "source": "workText:bach-inventions-sinfonias-bwv772-801",
-      "sourceHash": "0741dfd10ec81a71",
+      "sourceHash": "6f4afe23a3e6203a",
       "status": "published"
     },
     {
       "id": "work:bach-inventions-sinfonias-bwv772-801",
       "locale": "it",
       "source": "workText:bach-inventions-sinfonias-bwv772-801",
-      "sourceHash": "0741dfd10ec81a71",
+      "sourceHash": "6f4afe23a3e6203a",
       "status": "published"
     },
     {
@@ -11182,34 +11182,6 @@
       "locale": "it",
       "source": "workText:debussy-deux-arabesques",
       "sourceHash": "21d17a775783771a",
-      "status": "published"
-    },
-    {
-      "id": "work:debussy-childrens-corner",
-      "locale": "de",
-      "source": "workText:debussy-childrens-corner",
-      "sourceHash": "50ed5d2faee334da",
-      "status": "published"
-    },
-    {
-      "id": "work:debussy-childrens-corner",
-      "locale": "fr",
-      "source": "workText:debussy-childrens-corner",
-      "sourceHash": "50ed5d2faee334da",
-      "status": "published"
-    },
-    {
-      "id": "work:debussy-childrens-corner",
-      "locale": "es",
-      "source": "workText:debussy-childrens-corner",
-      "sourceHash": "50ed5d2faee334da",
-      "status": "published"
-    },
-    {
-      "id": "work:debussy-childrens-corner",
-      "locale": "it",
-      "source": "workText:debussy-childrens-corner",
-      "sourceHash": "50ed5d2faee334da",
       "status": "published"
     },
     {
