@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-13T04:27:27+00:00",
+ "generatedAt": "2026-12-23T22:58:17+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -47396,6 +47396,1838 @@
        "originalSha256": "501154f0aee1a4ce07341666c81eab43374128fa8eb7c1170dce6bf863cee243",
        "pages": 6,
        "bytes": 92343
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op20-1",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ハ長調 Op.20-1",
+    "en": "Sonatina in C major, Op. 20 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "20-1"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in C major, Op.20 No.1 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_C_major,_Op.20_No.1_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481782",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481782",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481782",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481782",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op20-1/Kuhlau_Sonatina-No1-Op20-1_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No1-Op20-1_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No1-Op20-1_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op20-1/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "433571e255af147f961362cb66634178bead103261870597573d4a4002cfdb5b",
+       "originalSha256": "733420a82dd7a92da28b5e0d0a5335c5d36fd9b4c5a3793feb7b1f94d7358bb0",
+       "pages": 5,
+       "bytes": 468519
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op20-2",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ト長調 Op.20-2",
+    "en": "Sonatina in G major, Op. 20 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "20-2"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in G major, Op.20 No.2 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_G_major,_Op.20_No.2_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481783",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481783",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481783",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481783",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op20-2/Kuhlau_Sonatina-No2-Op20-2_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No2-Op20-2_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No2-Op20-2_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op20-2/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "3ada1c3b36b84d3a7e9944b28beb7ca79fb09c322d5903796e461d8855878324",
+       "originalSha256": "86375a0fd075ff5d1e8158568e1327e166d71b6eb710212f2ac7f6bc90b2e63b",
+       "pages": 7,
+       "bytes": 636128
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op20-3",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ヘ長調 Op.20-3",
+    "en": "Sonatina in F major, Op. 20 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "20-3"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in F major, Op.20 No.3 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_F_major,_Op.20_No.3_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481784",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481784",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481784",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481784",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op20-3/Kuhlau_Sonatina-No3-Op20-3_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No3-Op20-3_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No3-Op20-3_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op20-3/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "240f7704b7733363bd552370477acebc8db1221ca1ea213aeb37b0ff5310e832",
+       "originalSha256": "13760dfbbd352cf0ebe046a00ab2e8eafa130da164f851eecfbfb6a0b84839a4",
+       "pages": 7,
+       "bytes": 670127
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-1",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ハ長調 Op.55-1",
+    "en": "Sonatina in C major, Op. 55 No. 1"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-1"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in C major, Op.55 No.1 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_C_major,_Op.55_No.1_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481790",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481790",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481790",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481790",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-1/Kuhlau_Sonatina-No1-Op55-1_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No1-Op55-1_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No1-Op55-1_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-1/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "1af628f78d8ed43e73384dcf5c894997d5f8f50a0b1b602a3a304cf15776cf75",
+       "originalSha256": "d8cc12cb3487e34af681ce7d0d7df41e87e799aaa1475153a7db4ad25cd1817b",
+       "pages": 3,
+       "bytes": 263626
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-2",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ト長調 Op.55-2",
+    "en": "Sonatina in G major, Op. 55 No. 2"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-2"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ト長調",
+    "en": "G major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in G major, Op.55 No.2 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_G_major,_Op.55_No.2_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481791",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481791",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481791",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481791",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-2/Kuhlau_Sonatina-No2-Op55-2_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No2-Op55-2_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No2-Op55-2_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-2/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "7a4fae1832cd86d4836d00312295ab32f9d23b151c6012779883108d698fdb4e",
+       "originalSha256": "8b51d59ac1336aa2c20cfc6c2861edcb106142ceb5c4399f7ad0653e42b56050",
+       "pages": 4,
+       "bytes": 358169
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-3",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ハ長調 Op.55-3",
+    "en": "Sonatina in C major, Op. 55 No. 3"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-3"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in C major, Op.55 No.3 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_C_major,_Op.55_No.3_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481792",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481792",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481792",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481792",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-3/Kuhlau_Sonatina-No3-Op55-3_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No3-Op55-3_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No3-Op55-3_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-3/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "9c8b31c009a9ab204fbd47fff3fb20be03969ce836ef88893050241e9ee7e980",
+       "originalSha256": "a03eec2b136f48738c2c602921ae7766ba2e31d934b89ead2443c5b185d7e901",
+       "pages": 4,
+       "bytes": 353602
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-4",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ヘ長調 Op.55-4",
+    "en": "Sonatina in F major, Op. 55 No. 4"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-4"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in F major, Op.55 No.4 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_F_major,_Op.55_No.4_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481793",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481793",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481793",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481793",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-4/Kuhlau_Sonatina-No4-Op55-4_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No4-Op55-4_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No4-Op55-4_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-4/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "588edf82e8d11e14c6aba82a6f0cc818bd36ff2f00b62009b5da606557b3afb2",
+       "originalSha256": "7fe37755c17af833fc49c78f22a17513f1cb089271c26ba70cf22ba6dc6014f3",
+       "pages": 5,
+       "bytes": 427366
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-5",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ニ長調 Op.55-5",
+    "en": "Sonatina in D major, Op. 55 No. 5"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-5"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in D major, Op.55 No.5 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_D_major,_Op.55_No.5_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481801",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481801",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481801",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer, Inc.／Printed in the U.S.A.／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481801",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-5/Kuhlau_Sonatina-No5-Op55-5_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No5-Op55-5_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No5-Op55-5_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-5/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "91b573d4fb59865296c1f055ce33dfa10e151bc5e9dd60e18d657b5a3f2d39a8",
+       "originalSha256": "37c15c1f3e1e471cfbf170465d9fa3c1591899b608645c6a1191ee7ccb32d798",
+       "pages": 4,
+       "bytes": 345025
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuhlau-sonatina-op55-6",
+   "composerId": "kuhlau",
+   "title": {
+    "ja": "ソナチネ ハ長調 Op.55-6",
+    "en": "Sonatina in C major, Op. 55 No. 6"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-6"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "composed": "1823",
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonatina in C major, Op.55 No.6 (Kuhlau, Friedrich)",
+     "url": "https://imslp.org/wiki/Piano_Sonatina_in_C_major,_Op.55_No.6_(Kuhlau,_Friedrich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-481804",
+     "label": {
+      "ja": "シャーマー版の楽譜（ルートヴィヒ・クレー校訂）",
+      "en": "G. Schirmer edition (ed. Ludwig Klee)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "481804",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/481804",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright, 1893, by G. Schirmer／Fingered and phrased by Ludwig Klee",
+       "校訂者: ルートヴィヒ・クレー（1920 年没）",
+       "出版情報（IMSLP の記載）: G. Schirmer, 1893",
+       "IMSLP ファイル番号: #481804",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/kuhlau-sonatina-op55-6/Kuhlau_Sonatina-No6-Op55-6_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Kuhlau_Sonatina-No6-Op55-6_Piano.pdf",
+       "filename": "Kuhlau_Sonatina-No6-Op55-6_Piano.pdf",
+       "preview": {
+        "file": "/scores/kuhlau-sonatina-op55-6/piano-p1.jpg",
+        "width": 600,
+        "height": 828
+       },
+       "sha256": "a5d81422c3b942b494cb04b196c764b7b9ca657fd978ed6068362a8969a19cab",
+       "originalSha256": "231c2f632d26a4a3856530dc03fc2ba0b92325e700c455da00fc3b398f7ad79f",
+       "pages": 5,
+       "bytes": 452732
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bach-inventions-sinfonias-bwv772-801",
+   "composerId": "bach",
+   "title": {
+    "ja": "インヴェンションとシンフォニア BWV 772–801",
+    "en": "Inventions and Sinfonias, BWV 772–801"
+   },
+   "catalog": [
+    {
+     "type": "bwv",
+     "value": "772–801"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "baroque",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: Inventions and Sinfonias, BWV 772-801 (Bach, Johann Sebastian)",
+     "url": "https://imslp.org/wiki/Inventions_and_Sinfonias,_BWV_772-801_(Bach,_Johann_Sebastian)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-454125",
+     "label": {
+      "ja": "カール・フィッシャー版の楽譜（カール・チェルニー校訂）",
+      "en": "Carl Fischer edition (ed. Carl Czerny)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454125",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454125",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "ページの表記: Published 1903 by Carl Fischer, New York（46 ページは Published MCMXII〔1912〕）",
+       "楽譜の下の番号: 7158-62",
+       "校訂者: カール・チェルニー（1857 年没）",
+       "カラーの写しを白黒に直し、鉛筆の書き込みを薄くした（消してはいない）。表紙・白紙・広告の 5 ページを外した（記録: docs/score-acquisition/excluded-20261224.md）",
+       "出版情報（IMSLP の記載）: New York: Carl Fischer, 1903. Plate 7158",
+       "IMSLP ファイル番号: #454125",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/bach-inventions-sinfonias-bwv772-801/Bach_Inventions-and-Sinfonias-BWV-772-801-BWV772-801_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Bach_Inventions-and-Sinfonias-BWV-772-801-BWV772-801_Piano.pdf",
+       "filename": "Bach_Inventions-and-Sinfonias-BWV-772-801-BWV772-801_Piano.pdf",
+       "preview": {
+        "file": "/scores/bach-inventions-sinfonias-bwv772-801/piano-p1.jpg",
+        "width": 600,
+        "height": 800
+       },
+       "sha256": "00d3b3576ed31ea65c37c12357c3e488c85e135c7d7286daade0c2c81fbd21b9",
+       "originalSha256": "8b623c4e9c9fa79579f5146b3c8ba061df2129eebfa01e8f5a4e9a04ead7696a",
+       "pages": 63,
+       "bytes": 17237146
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-etudes-op10",
+   "composerId": "chopin",
+   "title": {
+    "ja": "12の練習曲 Op.10",
+    "en": "12 Études, Op. 10"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "10"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "etude",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "composed": "1829–32",
+   "sources": [
+    {
+     "label": "IMSLP: Études, Op.10 (Chopin, Frédéric)",
+     "url": "https://imslp.org/wiki/Etudes,_Op.10_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-113278",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "113278",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/113278",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: C. II. 1–12",
+       "ページの表記: Friedrich Chopin’s Werke, Band II, No. 1（第 1 曲）／Ausgegeben 188…（最後の数字はかすれて読めない）",
+       "出版年: 未確認（運営者が IMSLP の記載で確認する）",
+       "IMSLP ファイル番号: #113278",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-etudes-op10/Chopin_12-Etudes-Op10_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_12-Etudes-Op10_Piano.pdf",
+       "filename": "Chopin_12-Etudes-Op10_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-etudes-op10/piano-p1.jpg",
+        "width": 600,
+        "height": 765
+       },
+       "sha256": "2026f355f254c593818527c33dbe1ba1630fcb7ae05e884e6c6b64d1395dd273",
+       "originalSha256": "69ce5a09f0eb077661cedaebbb09c677e1975117c22c6690e182937d77d3e121",
+       "pages": 43,
+       "bytes": 5734188
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-etudes-op25",
+   "composerId": "chopin",
+   "title": {
+    "ja": "12の練習曲 Op.25",
+    "en": "12 Études, Op. 25"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "25"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "etude",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: Études, Op.25 (Chopin, Frédéric)",
+     "url": "https://imslp.org/wiki/%C3%89tudes,_Op.25_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-113725",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "113725",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/113725",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: C. II. 13–24",
+       "校訂者: エルンスト・ルードルフ（1916 年没）",
+       "1 ページ目の表記: Ausgegeben 1879",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1879",
+       "IMSLP ファイル番号: #113725",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-etudes-op25/Chopin_12-Etudes-Op25_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_12-Etudes-Op25_Piano.pdf",
+       "filename": "Chopin_12-Etudes-Op25_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-etudes-op25/piano-p1.jpg",
+        "width": 600,
+        "height": 765
+       },
+       "sha256": "5d58c8179ec0a5bffb9b582e76c5753c1c1a8db3a2817d7a65374daa2c0eb02f",
+       "originalSha256": "b91a8ce668a3cd3da269b55913999ee75c3f577ee3af17cf60419ffffbe806f2",
+       "pages": 50,
+       "bytes": 6471052
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-fantaisie-impromptu-op66",
+   "composerId": "chopin",
+   "title": {
+    "ja": "幻想即興曲 嬰ハ短調 Op.66",
+    "en": "Fantaisie-Impromptu in C-sharp minor, Op. 66"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "66"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "嬰ハ短調",
+    "en": "C-sharp minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Fantaisie-impromptu, Op.66 (Chopin, Frédéric)",
+     "url": "https://imslp.org/wiki/Fantaisie-impromptu,_Op.66_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-139195",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "139195",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/139195",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: C. XIII. 30",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1880",
+       "IMSLP ファイル番号: #139195",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-fantaisie-impromptu-op66/Chopin_Fantaisie-Impromptu-Op66_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_Fantaisie-Impromptu-Op66_Piano.pdf",
+       "filename": "Chopin_Fantaisie-Impromptu-Op66_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-fantaisie-impromptu-op66/piano-p1.jpg",
+        "width": 600,
+        "height": 765
+       },
+       "sha256": "a7a87c44182de369597b9bb7adef9e7f7fb9d63a33132f526e0d09441c976ed2",
+       "originalSha256": "b153108b89fce9756c14b22d977e1451d7301047c65cd5e4ef1354c46a4fc80f",
+       "pages": 8,
+       "bytes": 1191553
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-nocturnes-op9",
+   "composerId": "chopin",
+   "title": {
+    "ja": "3つの夜想曲 Op.9",
+    "en": "3 Nocturnes, Op. 9"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "9"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: Nocturnes, Op.9 (Chopin, Frédéric)",
+     "url": "https://imslp.org/wiki/Nocturnes,_Op.9_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-113996",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "113996",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/113996",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: C. IV. 1–3",
+       "校訂者: ヴォルデマール・バルギール（1897 年没）",
+       "1 ページ目の表記: Ausgegeben 1880",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1880",
+       "IMSLP ファイル番号: #113996",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/chopin-nocturnes-op9/Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "filename": "Chopin_3-Nocturnes-Op9_Piano.pdf",
+       "preview": {
+        "file": "/scores/chopin-nocturnes-op9/piano-p1.jpg",
+        "width": 600,
+        "height": 771
+       },
+       "sha256": "7245aefe60bbce595597d1d7fc2646001a31eedd6546a9006def7a66856abdaf",
+       "originalSha256": "4fb138ff95c8e4d39a0d025c5e99e8f6e2bed0c962ca61846b5e25d6c43103eb",
+       "pages": 12,
+       "bytes": 1556453
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beethoven-fur-elise-woo59",
+   "composerId": "beethoven",
+   "title": {
+    "ja": "エリーゼのために イ短調 WoO 59",
+    "en": "Für Elise in A minor, WoO 59"
+   },
+   "catalog": [
+    {
+     "type": "woo",
+     "value": "59"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "イ短調",
+    "en": "A minor"
+   },
+   "composed": "1810",
+   "sources": [
+    {
+     "label": "IMSLP: Für Elise, WoO 59 (Beethoven, Ludwig van)",
+     "url": "https://imslp.org/wiki/F%C3%BCr_Elise,_WoO_59_(Beethoven,_Ludwig_van)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-318757",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "318757",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/318757",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: B. 298",
+       "旧全集を写した Kalmus の再版（ファイル名の表記）。右上の巻の表記は英語の VOLUME XXXII",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1888 年ごろ",
+       "IMSLP ファイル番号: #318757",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/beethoven-fur-elise-woo59/Beethoven_Fur-Elise-WoO-59-WoO59_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Beethoven_Fur-Elise-WoO-59-WoO59_Piano.pdf",
+       "filename": "Beethoven_Fur-Elise-WoO-59-WoO59_Piano.pdf",
+       "preview": {
+        "file": "/scores/beethoven-fur-elise-woo59/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "689dc916ae3cddc967745db252f2f1e28ab6d75eb8bc229be6e668320631945a",
+       "originalSha256": "d29a4d536bc0416591ded402b34c93c139505aff6d6bd9085fb73c5684e17d26",
+       "pages": 3,
+       "bytes": 424969
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-fantasia-k397",
+   "composerId": "mozart",
+   "title": {
+    "ja": "幻想曲 ニ短調 K.397",
+    "en": "Fantasia in D minor, K. 397"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "397"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Fantasia in D minor, K.397/385g (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Fantasia_in_D_minor,_K.397/385g_(Mozart,_Wolfgang_Amadeus)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56448",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56448",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56448",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: W. A. M. 397",
+       "校訂者: 旧全集第 20 篇の編者（ゴルトシュミット、ヨアヒム、ライネッケ、ルードルフ、ヴァルダーゼー）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1878",
+       "IMSLP ファイル番号: #56448",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-fantasia-k397/Mozart_Fantasia-K397_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Fantasia-K397_Piano.pdf",
+       "filename": "Mozart_Fantasia-K397_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-fantasia-k397/piano-p1.jpg",
+        "width": 600,
+        "height": 747
+       },
+       "sha256": "b4fa496a471e6ad6a8b972642254ee01c2d9c9f6d5479b5842486cf4b3be7981",
+       "originalSha256": "f0c86f012b2d3ea3ed1469390015d71750d578b20a0a666ab1a4d686bf2921e9",
+       "pages": 4,
+       "bytes": 609188
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-piano-sonata-k330",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ピアノ・ソナタ ハ長調 K.330",
+    "en": "Piano Sonata in C major, K. 330"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "330"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.10 in C major, K.330/300h (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.10_in_C_major,_K.330/300h_(Mozart,_Wolfgang_Amadeus)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56319",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56319",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56319",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: W. A. M. 330",
+       "校訂者: 旧全集第 20 篇の編者（全員 1916 年以前に没）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1878",
+       "IMSLP ファイル番号: #56319",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-piano-sonata-k330/Mozart_Piano-Sonata-K330_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Piano-Sonata-K330_Piano.pdf",
+       "filename": "Mozart_Piano-Sonata-K330_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-piano-sonata-k330/piano-p1.jpg",
+        "width": 600,
+        "height": 747
+       },
+       "sha256": "46df2255c9747a7f2263aa0a060732dd87729aa75d4a5952708252f73193766f",
+       "originalSha256": "f0b0b96394394f0eecbf2acf01450fbfb206bc0b3a0bf7d8f50f39d000466003",
+       "pages": 12,
+       "bytes": 1900468
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mozart-piano-sonata-k332",
+   "composerId": "mozart",
+   "title": {
+    "ja": "ピアノ・ソナタ ヘ長調 K.332",
+    "en": "Piano Sonata in F major, K. 332"
+   },
+   "catalog": [
+    {
+     "type": "k",
+     "value": "332"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "classical",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ヘ長調",
+    "en": "F major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Piano Sonata No.12 in F major, K.332/300k (Mozart, Wolfgang Amadeus)",
+     "url": "https://imslp.org/wiki/Piano_Sonata_No.12_in_F_major,_K.332/300k_(Mozart,_Wolfgang_Amadeus)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-56438",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "56438",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/56438",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: W. A. M. 332",
+       "校訂者: 旧全集第 20 篇の編者（全員 1916 年以前に没）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1878",
+       "IMSLP ファイル番号: #56438",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mozart-piano-sonata-k332/Mozart_Piano-Sonata-K332_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mozart_Piano-Sonata-K332_Piano.pdf",
+       "filename": "Mozart_Piano-Sonata-K332_Piano.pdf",
+       "preview": {
+        "file": "/scores/mozart-piano-sonata-k332/piano-p1.jpg",
+        "width": 600,
+        "height": 747
+       },
+       "sha256": "a97c974f28b3dcc4bfe5e473abf9ca2261f4bae99fd8a4b6b6231cce16c2ae5a",
+       "originalSha256": "61759af942c922c5b7ec6e8aee45290cadcde5f3b35c92aac89de37da9f4c592",
+       "pages": 16,
+       "bytes": 2253485
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debussy-deux-arabesques",
+   "composerId": "debussy",
+   "title": {
+    "ja": "2つのアラベスク",
+    "en": "Deux arabesques"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "CD 74"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "modern",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: 2 Arabesques, CD 74 (Debussy, Claude)",
+     "url": "https://imslp.org/wiki/2_Arabesques,_CD_74_(Debussy,_Claude)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-255354",
+     "label": {
+      "ja": "デュラン版の楽譜",
+      "en": "Durand edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "255354",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/255354",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1 ページ目の表記: Copyright by A. Durand & Fils 1904",
+       "楽譜の下の番号: D. & F. 4395・4396",
+       "最後のページの表記: Gravure-Imp. Mounot, Nicolas fils & Cie, Paris（刷りの年は書かれていない）",
+       "出版情報（IMSLP の記載）: Paris: Durand & Fils, 1904（第 2 版）",
+       "IMSLP ファイル番号: #255354",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/debussy-deux-arabesques/Debussy_Deux-arabesques-CD-74_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Debussy_Deux-arabesques-CD-74_Piano.pdf",
+       "filename": "Debussy_Deux-arabesques-CD-74_Piano.pdf",
+       "preview": {
+        "file": "/scores/debussy-deux-arabesques/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "534facf385bf08f907f006252b48d397cf77a40f2aebbb2269b236a42488a98c",
+       "originalSha256": "eda87fde3d2b9c05c519e9cffe4d7d26dd9f77118f7b53b6de0a09c053dcd26f",
+       "pages": 11,
+       "bytes": 1116459
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-carnaval-op9",
+   "composerId": "schumann",
+   "title": {
+    "ja": "謝肉祭 Op.9",
+    "en": "Carnaval, Op. 9"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "9"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: Carnaval, Op.9 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/Carnaval,_Op.9_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289796",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289796",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289796",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: R. S. 47",
+       "校訂者: クララ・シューマン（1896 年没）",
+       "旧全集を写した Gregg の復刻（ファイル名の表記）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1879",
+       "IMSLP ファイル番号: #289796",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schumann-carnaval-op9/Schumann_Carnaval-Op9_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_Carnaval-Op9_Piano.pdf",
+       "filename": "Schumann_Carnaval-Op9_Piano.pdf",
+       "preview": {
+        "file": "/scores/schumann-carnaval-op9/piano-p1.jpg",
+        "width": 600,
+        "height": 873
+       },
+       "sha256": "547effb09cc5b49a292d242ff218771e1b1586746b90b8bc8bd436db77da297a",
+       "originalSha256": "a9881b8acaa223b9a6b8beebf03138f9385999ff53745d0768b56da3eb135ddb",
+       "pages": 29,
+       "bytes": 4069643
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-arabeske-op18",
+   "composerId": "schumann",
+   "title": {
+    "ja": "アラベスク ハ長調 Op.18",
+    "en": "Arabeske in C major, Op. 18"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "18"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Arabeske, Op.18 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/Arabeske,_Op.18_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-289794",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "289794",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/289794",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: R. S. 56",
+       "校訂者: クララ・シューマン（1896 年没）",
+       "旧全集を写した Gregg の復刻（ファイル名の表記）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1887",
+       "IMSLP ファイル番号: #289794",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schumann-arabeske-op18/Schumann_Arabeske-Op18_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schumann_Arabeske-Op18_Piano.pdf",
+       "filename": "Schumann_Arabeske-Op18_Piano.pdf",
+       "preview": {
+        "file": "/scores/schumann-arabeske-op18/piano-p1.jpg",
+        "width": 600,
+        "height": 873
+       },
+       "sha256": "01a0f9be55a9c30f44149bfbfe601a8bae9b777447c4b494210815e40de96ef2",
+       "originalSha256": "a110d7185f9c58b113559a0eeff3145207018b2add156d9db5b56ba633f099c5",
+       "pages": 6,
+       "bytes": 811886
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-moments-musicaux-d780",
+   "composerId": "schubert",
+   "title": {
+    "ja": "楽興の時 Op.94 D.780",
+    "en": "Moments musicaux, Op. 94, D. 780"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "780"
+    },
+    {
+     "type": "op",
+     "value": "94"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "sources": [
+    {
+     "label": "IMSLP: Moments musicaux, D.780 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/Moments_musicaux,_D.780_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-53594",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル旧全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "53594",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/53594",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: F. S. 111",
+       "校訂者: ユリウス・エプシュタイン（1926 年没）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1888",
+       "IMSLP ファイル番号: #53594",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/schubert-moments-musicaux-d780/Schubert_Moments-musicaux-D780_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Schubert_Moments-musicaux-D780_Piano.pdf",
+       "filename": "Schubert_Moments-musicaux-D780_Piano.pdf",
+       "preview": {
+        "file": "/scores/schubert-moments-musicaux-d780/piano-p1.jpg",
+        "width": 600,
+        "height": 790
+       },
+       "sha256": "5621f8a85ae7bd2ba0b1426e883e586e4a56a27a1c7543d86b11365d21d5df1d",
+       "originalSha256": "fbbd14be86f4e58f59ff79db067d7c5d943dc9d90226a82e5f1c7964b1ce3e2f",
+       "pages": 16,
+       "bytes": 2086866
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-rondo-capriccioso-op14",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "ロンド・カプリチオーソ Op.14",
+    "en": "Rondo capriccioso, Op. 14"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "14"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "composed": "1828–30",
+   "sources": [
+    {
+     "label": "IMSLP: Rondo capriccioso, Op.14 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/Rondo_capriccioso,_Op.14_(Mendelssohn,_Felix)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-53954",
+     "label": {
+      "ja": "ペータース版の楽譜（フェルディナント・ロイチュ校訂）",
+      "en": "C.F. Peters edition (ed. Ferdinand Roitzsch)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "53954",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/53954",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: 6000",
+       "校訂者: フェルディナント・ロイチュ（1889 年没）",
+       "出版情報（IMSLP の記載）: Leipzig: C.F. Peters, 1880 年ごろ",
+       "IMSLP ファイル番号: #53954",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/mendelssohn-rondo-capriccioso-op14/Mendelssohn_Rondo-capriccioso-Op14_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Mendelssohn_Rondo-capriccioso-Op14_Piano.pdf",
+       "filename": "Mendelssohn_Rondo-capriccioso-Op14_Piano.pdf",
+       "preview": {
+        "file": "/scores/mendelssohn-rondo-capriccioso-op14/piano-p1.jpg",
+        "width": 600,
+        "height": 850
+       },
+       "sha256": "5234c8514f2a174ef9628bd1f9fe14897227375df76cdd8ab7135935d48074fe",
+       "originalSha256": "c1787afac7b68858147c6ce13a3d54c1ffcbf4f83fb61b116f328e8ff02fb3d4",
+       "pages": 7,
+       "bytes": 962271
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brahms-intermezzi-op117",
+   "composerId": "brahms",
+   "title": {
+    "ja": "3つの間奏曲 Op.117",
+    "en": "3 Intermezzi, Op. 117"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "117"
+    }
+   ],
+   "scoring": "piano",
+   "players": 1,
+   "instruments": [
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2026-12-24",
+   "updatedAt": "2026-12-24",
+   "composed": "1892",
+   "sources": [
+    {
+     "label": "IMSLP: 3 Intermezzi, Op.117 (Brahms, Johannes)",
+     "url": "https://imslp.org/wiki/3_Intermezzi,_Op.117_(Brahms,_Johannes)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-84694",
+     "label": {
+      "ja": "ブライトコップフ・ウント・ヘルテル全集版の楽譜",
+      "en": "Breitkopf & Härtel complete edition"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "84694",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/84694",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "楽譜の下の番号: J. B. 65",
+       "校訂者: オイゼビウス・マンディチェフスキ（1929 年没）",
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1926–27",
+       "IMSLP ファイル番号: #84694",
+       "管理人が IMSLP からブラウザで取得（2026-12-24 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "file": "/scores/brahms-intermezzi-op117/Brahms_3-Intermezzi-Op117_Piano.pdf",
+       "remote": "https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v2/Brahms_3-Intermezzi-Op117_Piano.pdf",
+       "filename": "Brahms_3-Intermezzi-Op117_Piano.pdf",
+       "preview": {
+        "file": "/scores/brahms-intermezzi-op117/piano-p1.jpg",
+        "width": 600,
+        "height": 848
+       },
+       "sha256": "0ab3a31afb59966692fe117be6c69856abafe4bd27d6758e00e1212eb8c0e14f",
+       "originalSha256": "75ae36d7a9a263aedcd273c4dffc0b28fcfa232fea64fa9789d709be48562d44",
+       "pages": 12,
+       "bytes": 1642423
       }
      ]
     }
