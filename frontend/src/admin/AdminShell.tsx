@@ -175,7 +175,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <Link
         href={adminRoutes[sec]}
         aria-current={current === sec ? "page" : undefined}
-        className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy font-semibold text-white" : "text-ink hover:bg-subtle"}`}
+        className={`flex items-center justify-between gap-2 rounded-control px-3 py-2 text-[14px] ${current === sec ? "bg-navy/10 font-semibold text-navy" : "text-ink hover:bg-subtle"}`}
       >
         <span>{t.nav[sec]}</span>
         {badge(sec)}
@@ -193,7 +193,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const inSecondary = secondary.includes(current);
 
   return (
-    <div className="min-h-dvh bg-paper print:bg-white">
+    <div className="min-h-dvh bg-page print:bg-white">
       {session.kind === "demo" && (
         <div role="note" className="print:hidden border-b border-[#f5cf7a] bg-[#fff8e6] px-4 py-2 text-[12px] leading-relaxed text-[#6b4a00]">
           <span className="mr-2 rounded-full border border-[#f5cf7a] bg-card px-2 py-0.5 font-bold">{t.common.demo}</span>
@@ -208,7 +208,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         style={headerHidden ? { transform: `translateY(-${brandRowHeight}px)` } : undefined}
         className="print:hidden sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none"
       >
-        <div ref={brandRowRef} className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+        <div ref={brandRowRef} className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 lg:max-w-none lg:px-7">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* 仮: ロゴの原本が来るまでテキストのロゴ（CLAUDE.md） */}
             <Link href={adminRoutes.dashboard} className="font-brand text-lg tracking-[0.12em] text-navy">
@@ -260,11 +260,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </ul>
         </nav>
       </header>
-      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 pb-6 pt-5 lg:grid-cols-[220px_1fr] lg:pt-6 print:block print:max-w-none print:p-0">
-        <aside className="hidden lg:block print:!hidden">
-          <div className="sticky" style={{ top: headerHeight + 16 }}>{nav}</div>
+      {/* PC: 左に淡い面のメニュー、右に白い地の本文（2026-12-24）。メニューの面は、本文が短くても画面の下まで続ける */}
+      <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] print:block" style={{ minHeight: `calc(100dvh - ${headerHeight}px)` }}>
+        <aside className="hidden border-r border-line bg-paper lg:block print:!hidden">
+          <div className="sticky overflow-y-auto px-4 py-6" style={{ top: headerHeight, maxHeight: `calc(100dvh - ${headerHeight}px)` }}>{nav}</div>
         </aside>
-        <main id="admin-main" className="min-w-0">
+        <main id="admin-main" className="min-w-0 px-4 pb-6 pt-5 lg:mx-auto lg:w-full lg:max-w-[1208px] lg:px-12 lg:pb-12 lg:pt-8 print:max-w-none print:p-0">
           {children}
         </main>
       </div>

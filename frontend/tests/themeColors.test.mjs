@@ -30,14 +30,16 @@ const ratio = (a, b) => {
 const base = block(globals, ":root");
 const tones = ["spring", "summer", "autumn", "winter"];
 
-test("16 進数と RGB の値がそろっている（公開サイト・管理画面とも）", () => {
+test("管理画面も公開サイトと同じ色を使う（html.admin-root で色・角を上書きしない。2026-12-24）", () => {
+  for (const m of globals.matchAll(/html\.admin-root[^{]*\{([^}]*)\}/g)) assert.doesNotMatch(m[1], /--(color|rgb|radius|font)-/);
+});
+
+test("16 進数と RGB の値がそろっている", () => {
   const pairs = ["navy", "gold", "page", "bg", "card", "muted", "border", "ink", "subtle", "icon-muted", "field"];
-  for (const vars of [base, { ...base, ...block(globals, "html.admin-root") }]) {
-    for (const k of pairs) {
-      const hex = vars[`--color-${k}`].slice(1);
-      const fromHex = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-      assert.deepEqual(rgb(vars[`--rgb-${k}`]), fromHex, k);
-    }
+  for (const k of pairs) {
+    const hex = base[`--color-${k}`].slice(1);
+    const fromHex = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    assert.deepEqual(rgb(base[`--rgb-${k}`]), fromHex, k);
   }
 });
 
@@ -53,6 +55,7 @@ test("文字の読みやすさ：白・淡い面・タグの面の上で 4.5:1 �
     assert.ok(ratio(base["--rgb-field"], bg) >= 3, `${name} の上の入力欄の枠`);
   }
   assert.ok(ratio(base["--rgb-card"], base["--rgb-navy"]) >= 4.5, "深い青のボタンの白い文字");
+  assert.ok(ratio(base["--rgb-card"], base["--rgb-up"]) >= 4.5, "増えた印の緑（管理画面）");
 });
 
 test("季節で変わるのは、細い飾りの線と淡い面の色味だけ（深い青・ロゴ・文字・ボタンは変えない）", () => {

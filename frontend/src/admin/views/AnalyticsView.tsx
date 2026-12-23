@@ -1,396 +1,539 @@
 "use client";
 
-// 管理画面の「アクセス」。2026-12-11 運営者の要望で、人が読みやすい順に組み直した:
-// 期間の合計（PV・訪問者と前の期間との比較）→ 推移（既定は日別）と日別の表 → 内訳（言語・流入元・デバイス・国）→ ページ別（閉じておく）
+// 管理画面の「アクセス」。2026-12-24 運営者が見本を見て決めた、業務用の形（飾り・例え・演出は入れない）:
+// 今日／直近 7 日／直近 30 日の訪問者と PV → 日ごとの折れ線 → 楽譜・ページの表と、流入元・国・端末・言語の表 → 販売ページの流れ
 // 数字は GA4（supabase/functions/analytics）から。未接続・読み込み中・エラー・データなしは、それぞれそのまま伝える（作った数字は出さない）
 
-import { useMemo, useState } from "react";
-import { useAdmin, useAdminData } from "../AdminContext";
-import { bucket, comparePeriods, comparisonWindows, dailyRows, exactDailyVisitors, lastDays, pageviewsByLocale, periodTotals, previousDays, trafficByDay, type PeriodComparison } from "../aggregate";
-import { LineChart, RankBars } from "../charts";
-import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
-import { chartPrimary, chartSecondary } from "../theme";
-import type { AnalyticsMetric } from "../types";
+import { useEffect, useMemo, useState } from "react";
+import { withBasePath } from "@/lib/paths";
 import { salesStepMissing } from "@/lib/salesFunnel";
-import { Card, inputClass, LoadState, NotConnected, PageTitle, Segmented, Table } from "../ui";
+import { useAdmin, useAdminData } from "../AdminContext";
+import { bestDay, changeRatio, closedDays, dailySeries, firstRecordDay, knownSource, lastDays, mergeByLabel, pageRows, pageviewsByLocale, periodCoverage, previousDays, withShares, workRows, type PageRow } from "../aggregate";
+import { TrendChart } from "../charts";
+import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
+import { chartPrimary, chartSoft } from "../theme";
+import { inputClass, LoadState, NotConnected, PageTitle } from "../ui";
 
 type Range = 7 | 30 | 90;
-type Cat = "all" | AnalyticsMetric["category"];
-const cats: AnalyticsMetric["category"][] = ["home", "scores", "work", "teachers", "service", "form", "other"];
-// 日別の表で最初に見せる日数（残りは「すべて表示」で開く）
-const DAILY_PREVIEW = 7;
+const ranges: readonly Range[] = [7, 30, 90];
+// 表で最初に見せる行数
+const PREVIEW = 6;
+type Work = { title: string; composer: string };
+type Names = "ja" | "en";
 
 export default function AnalyticsView() {
-  const { t, locale } = useAdmin();
-  const today = new Date();
+  const { t: all, locale } = useAdmin();
+  const t = all.analytics;
+  const [today] = useState(() => new Date());
   const [range, setRange] = useState<Range>(30);
-  const [gran, setGran] = useState<"day" | "week" | "month">("day");
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState<Cat>("all");
-  const [sort, setSort] = useState<"pageviews" | "visitors" | "path">("pageviews");
-  const [allDays, setAllDays] = useState(false);
-  const days = lastDays(today, range);
-  const prevDays = previousDays(days);
-  // 前の期間との比較は、集計の済んだ日だけで行う（今日・昨日を外す。合計の期間とはずれるので画面に日付を出す）
-  const cmpWin = comparisonWindows(today, range);
+  const n = (v: number) => fmtNumber(Math.round(v), locale);
+  const md = (iso: string) => fmtShortDate(iso, locale);
 
-  const data = useAdminData(
+  // 1. 上の数字と折れ線の元（1 年分の日ごとの実数と、期間の人数）。期間の切り替えでは読み直さない
+  const overview = useAdminData(async (r) => {
+    const iso = lastDays(today, 365);
+    const w7 = closedDays(today, 7);
+    const w30 = closedDays(today, 30);
+    const total = (days: string[]) => r.trafficTotals(days[0], days[days.length - 1]);
+    const [connected, history, cur7, prev7, cur30, prev30] = await Promise.all([r.analyticsConnected(), total(iso), total(w7), total(previousDays(w7)), total(w30), total(previousDays(w30))]);
+    // つながっているのに日ごとの数字が読めないときは、0 と見せずにエラーにする
+    if (connected && !history) throw new Error("analytics_history");
+    return { connected, daily: history?.daily ?? [], cur7, prev7, cur30, prev30 };
+  });
+
+  // 2. 下の表（選んだ期間）。1 つが読めなくても、ほかの表は出す（読めなかった表は null）
+  const days = closedDays(today, range);
+  const detail = useAdminData(
     async (r) => {
-      const from = days[0];
-      const to = days[days.length - 1];
-      // 前の期間は別に取る（同じ呼び出しで 2 倍の期間を取ると、GA4 の行数の上限に近づくため）。
-      // 比較の窓は今日・昨日を外すぶん 2 日前へずれるので、合計の期間より前を比較の「その前」の初日から取る
-      const [connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms, sales] = await Promise.all([
-        r.analyticsConnected(),
-        r.listAnalytics(from, to),
-        // 比較・内訳は読めなくても空にして、今の期間の数字は出す（GA4 の一時的なエラーで画面ごと止めない）
-        r.listAnalytics(cmpWin.previous[0], prevDays[prevDays.length - 1]).catch(() => []),
-        r.trafficTotals(from, to),
-        r.trafficBreakdown("referrer", from, to).catch(() => []),
-        r.trafficBreakdown("device", from, to).catch(() => []),
-        r.trafficBreakdown("country", from, to).catch(() => []),
-        r.scoreDownloads(),
-        r.formFunnel(),
+      const [from, to] = [days[0], days[days.length - 1]];
+      const [pages, referrers, countries, devices, sales] = await Promise.all([
+        r.listAnalytics(from, to).catch(() => null),
+        r.trafficBreakdown("referrer", from, to).catch(() => null),
+        r.trafficBreakdown("country", from, to).catch(() => null),
+        r.trafficBreakdown("device", from, to).catch(() => null),
         r.salesFunnel(from, to),
       ]);
-      return { connected, metrics, prevMetrics, totals, referrers, devices, countries, downloads, forms, sales };
+      return { range, pages, referrers, countries, devices, sales };
     },
     [range],
   );
-  const d = data.data;
-  const n = (v: number) => fmtNumber(Math.round(v), locale);
 
-  const metrics = d?.metrics ?? [];
-  const prevMetrics = d?.prevMetrics ?? [];
-  const hasData = metrics.length > 0 || prevMetrics.length > 0;
+  const o = overview.data;
+  const d = detail.data;
+  const daily = o?.daily ?? [];
+  const first = firstRecordDay(daily);
+  const best = bestDay(daily);
+  const [yesterdayISO, todayISO] = lastDays(today, 2);
+  const on = (date: string) => daily.find((r) => r.date === date) ?? { date, pageviews: 0, visitors: 0 };
+  const series = dailySeries(days, daily);
+  // 記録が 30 日を超えるまでは、90 日を選んでも 30 日と同じ絵になるので押せなくする
+  const canUse90 = first !== null && first < closedDays(today, 30)[0];
 
-  // 期間の合計と推移はサイト全体（カテゴリの絞り込みはページ別の表だけに効く）
-  // PV は日付×ページの和で日別の表と一致する。訪問者はページごとに重ねて数えないよう、GA4 の日ごとの実数で置き換える
-  const byDay = trafficByDay(metrics, days);
-  const totals = d?.totals ?? null;
-  const traffic = { pv: byDay.pv, visitors: exactDailyVisitors(days, byDay.visitors, totals?.daily ?? null) };
-  // 上部の大きな数字は表示中の期間（今日・昨日を含む）の合計。前の期間との比較だけ、集計の済んだ日の窓で行う
-  const period = periodTotals(traffic, totals);
-  const allMetrics = [...metrics, ...prevMetrics];
-  const cmpCur = trafficByDay(allMetrics, cmpWin.current);
-  const cmpPrev = trafficByDay(allMetrics, cmpWin.previous);
-  const pvCmp = comparePeriods(cmpCur.pv, cmpPrev.pv);
-  const visCmp = comparePeriods(cmpCur.visitors, cmpPrev.visitors);
-  const prevDaysWithData = cmpPrev.pv.filter((v) => v > 0).length;
-  const cmpFrom = fmtShortDate(cmpWin.current[0], locale);
-  const cmpTo = fmtShortDate(cmpWin.current[cmpWin.current.length - 1], locale);
-  const pvB = bucket(days, traffic.pv, gran);
-  const visB = bucket(days, traffic.visitors, gran);
-  const rows = dailyRows(days, traffic.pv, traffic.visitors);
-  const shownRows = allDays ? rows : rows.slice(0, DAILY_PREVIEW);
-
-  const localeItems = pageviewsByLocale(metrics).map((x) => ({ key: x.locale, label: t.analytics.localeNames[x.locale], value: x.value }));
-  const toItems = (list: { label: string; value: number }[] | undefined) => (list ?? []).map((r) => ({ key: r.label, label: r.label, value: r.value }));
-
-  const pages = useMemo(() => {
-    const map = new Map<string, { path: string; category: AnalyticsMetric["category"]; pageviews: number; visitors: number }>();
-    for (const m of metrics) {
-      if (cat !== "all" && m.category !== cat) continue;
-      const row = map.get(m.path) ?? { path: m.path, category: m.category, pageviews: 0, visitors: 0 };
-      row.pageviews += m.pageviews;
-      row.visitors += m.visitors;
-      map.set(m.path, row);
-    }
-    const query = q.trim().toLowerCase();
-    return [...map.values()].filter((r) => !query || r.path.toLowerCase().includes(query)).sort((a, b) => (sort === "path" ? a.path.localeCompare(b.path) : b[sort] - a[sort]));
-  }, [metrics, cat, q, sort]);
-  const pageCount = useMemo(() => new Set(metrics.map((m) => m.path)).size, [metrics]);
-
-  // 前の期間との比較（前の期間が 0 なら比べない）。比べる窓は合計の期間と違うので、日付と両方の値を出す
-  const changeLine = (c: PeriodComparison) =>
-    c.ratio === null ? (
-      <p className="mt-2 text-[12px] text-muted">{t.analytics.noPrevious}</p>
-    ) : (
-      <>
-        <p className="mt-2 text-[14px]">
-          <strong className="font-bold tabular-nums">{t.analytics.change(fmtPercent(c.ratio, locale, true), `${c.diff > 0 ? "+" : ""}${n(c.diff)}`)}</strong>
-        </p>
-        <p className="mt-0.5 text-[12px] text-muted">{t.analytics.vsPrevious(range, cmpFrom, cmpTo)}</p>
-        <p className="mt-0.5 text-[12px] text-muted tabular-nums">{t.analytics.compareValues(n(c.current), n(c.previous))}</p>
-      </>
-    );
+  const periods = ([7, 30] as const).map((len) => {
+    const days = closedDays(today, len);
+    const cover = periodCoverage(days, first);
+    const cur = len === 7 ? o?.cur7 : o?.cur30;
+    const prev = len === 7 ? o?.prev7 : o?.prev30;
+    const ratio = (key: "visitors" | "pageviews") => (cover.comparable && cur && prev ? changeRatio(cur[key], prev[key]) : null);
+    return {
+      len,
+      label: t.lastDays(len),
+      span: cover.full ? `${md(days[0])}–${md(days[days.length - 1])}` : first ? t.since(md(first), cover.recorded) : "",
+      visitors: cur ? n(cur.visitors) : "—",
+      pageviews: cur ? n(cur.pageviews) : "—",
+      dVisitors: ratio("visitors"),
+      dPageviews: ratio("pageviews"),
+    };
+  });
+  const now = { ...on(todayISO), label: t.today, span: `${md(todayISO)}　${t.counting}` };
+  const yesterday = on(yesterdayISO);
 
   return (
     <>
-      <PageTitle
-        title={t.analytics.title}
-        actions={
-          <Segmented
-            label={t.common.period}
-            value={String(range) as "7" | "30" | "90"}
-            onChange={(v) => {
-              setRange(Number(v) as Range);
-              setAllDays(false);
-            }}
-            options={(["7", "30", "90"] as const).map((v) => ({ value: v, label: t.common.days(Number(v)) }))}
-          />
-        }
-      />
-      {/* GA4 につながっていれば出典の注記、つながっていなければ「未接続」（supabase/functions/analytics） */}
-      {d?.connected ? <p className="mt-2 text-xs text-muted">{t.analytics.ga4Note}</p> : <NotConnected>{t.analytics.connectNote}</NotConnected>}
-      <LoadState status={data.status === "loading" && !d ? "loading" : data.status} onRetry={data.reload}>
-        {!hasData ? (
-          // 未接続のときは上の「未接続」の案内だけにする。接続済みで 0 件なら、そのことを書く
-          d?.connected && <p className="mt-4 rounded-card border border-line bg-card p-5 text-center text-[13px] text-muted">{t.analytics.noData}</p>
+      <PageTitle title={t.title} />
+      {o && !o.connected && (
+        <div className="mb-5">
+          <NotConnected>{t.connectNote}</NotConnected>
+        </div>
+      )}
+      <LoadState status={overview.status === "loading" && !o ? "loading" : overview.status} onRetry={overview.reload}>
+        {first === null ? (
+          o?.connected && <p className="border-y border-line py-10 text-center text-[14px] text-muted">{t.noData}</p>
         ) : (
           <>
-            {/* 1. 期間の合計（PV・訪問者） */}
-            <Card title={t.analytics.summaryTitle(range)} id="an-summary" className="mt-4">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
-                  <dt className="text-[13px] font-semibold">
-                    {t.analytics.pv}
-                    <span className="ml-2 font-normal text-muted">{t.analytics.pvHint}</span>
-                  </dt>
-                  <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.pv)}</p>
-                    {changeLine(pvCmp)}
-                  </dd>
-                </div>
-                <div className="min-w-0 rounded-control border border-line bg-paper p-4">
-                  <dt className="text-[13px] font-semibold">{t.analytics.visitors}</dt>
-                  <dd>
-                    <p className="mt-1 text-4xl font-bold tabular-nums text-navy">{n(period.visitors)}</p>
-                    {changeLine(visCmp)}
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted">{period.exact ? t.analytics.visitorsExactHint : t.analytics.visitorsHint}</p>
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-3 text-[12px] text-muted">{t.analytics.lagNote}</p>
-              {pvCmp.ratio !== null && prevDaysWithData < range && <p className="mt-1 text-[12px] text-muted">{t.analytics.partialPrevious(prevDaysWithData, range)}</p>}
-            </Card>
-
-            {/* 2. 推移（既定は日別）と日別の表 */}
-            <Card
-              title={t.analytics.trendTitle(t.analytics.granularity[gran])}
-              id="an-trend"
-              className="mt-4"
-              actions={<Segmented label={t.common.period} value={gran} onChange={setGran} options={(["day", "week", "month"] as const).map((g) => ({ value: g, label: t.analytics.granularity[g] }))} />}
-            >
-              <LineChart
-                title={t.analytics.trendTitle(t.analytics.granularity[gran])}
-                labels={pvB.labels.map((l) => (gran === "month" ? l : fmtShortDate(l, locale)))}
-                series={[
-                  { key: "pv", label: t.analytics.pv, color: chartPrimary, values: pvB.values },
-                  { key: "visitors", label: t.analytics.visitors, color: chartSecondary, values: visB.values },
-                ]}
-                format={n}
-              />
-              <h3 className="mt-5 text-[14px] font-bold">{t.analytics.dailyTable}</h3>
-              <table id="an-daily" className="mt-2 w-full border-collapse text-left text-[13px]">
-                <caption className="sr-only">{t.analytics.dailyTable}</caption>
-                <thead className="border-b border-line text-[12px] text-muted">
-                  <tr>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
-                      {t.analytics.date}
+            {/* 今日・7 日・30 日。スマホは表、広い画面は横に 3 つ */}
+            <section aria-label={t.summary} id="an-summary">
+              <table className="w-full border-collapse tabular-nums md:hidden">
+                <thead>
+                  <tr className="border-b border-line text-[12px] text-muted">
+                    <th scope="col" className="pb-2 text-left font-normal">
+                      <span className="sr-only">{all.common.period}</span>
                     </th>
-                    <th scope="col" className="py-2 pr-3 text-right font-semibold">
-                      {t.analytics.pv}
+                    <th scope="col" className="pb-2 text-right font-normal">
+                      {t.visitors}
                     </th>
-                    <th scope="col" className="py-2 text-right font-semibold">
-                      {t.analytics.visitors}
+                    <th scope="col" className="w-[30%] pb-2 text-right font-normal">
+                      {t.pv}
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
-                  {shownRows.map((r) => (
-                    <tr key={r.date}>
-                      <th scope="row" className="py-2 pr-3 font-normal tabular-nums">
-                        {fmtShortDate(r.date, locale)}
+                <tbody>
+                  <tr className="border-b border-line/60">
+                    <th scope="row" className="py-4 text-left align-bottom font-normal">
+                      <span className="block text-[16px] font-semibold">{now.label}</span>
+                      <span className="mt-1.5 block text-[12px] text-muted">{now.span}</span>
+                    </th>
+                    <td className="py-4 text-right align-bottom">
+                      <span className="block text-[42px] font-semibold leading-none tracking-tight">{n(now.visitors)}</span>
+                      <span className="mt-2 block text-[12px] text-muted">{t.yesterday(n(yesterday.visitors))}</span>
+                    </td>
+                    <td className="py-4 text-right align-bottom">
+                      <span className="block text-[22px] font-medium leading-none">{n(now.pageviews)}</span>
+                      <span className="mt-2 block text-[12px] text-muted">{t.yesterday(n(yesterday.pageviews))}</span>
+                    </td>
+                  </tr>
+                  {periods.map((p, i) => (
+                    <tr key={p.len} className={`border-b ${i === periods.length - 1 ? "border-line" : "border-line/60"}`}>
+                      <th scope="row" className="py-3.5 text-left align-top font-normal">
+                        <span className="block text-[15px] font-semibold leading-6">{p.label}</span>
+                        <span className="mt-1 block text-[12px] text-muted">{p.dVisitors === null && p.dPageviews === null ? p.span : t.comparedWith(p.len)}</span>
                       </th>
-                      <td className="py-2 pr-3 text-right tabular-nums">{n(r.pv)}</td>
-                      <td className="py-2 text-right tabular-nums">{n(r.visitors)}</td>
+                      <td className="py-3.5 text-right align-top">
+                        <span className="block text-[24px] font-semibold leading-6">{p.visitors}</span>
+                        <Delta ratio={p.dVisitors} className="mt-1 text-[12.5px]" />
+                      </td>
+                      <td className="py-3.5 text-right align-top">
+                        <span className="block text-[18px] font-medium leading-6">{p.pageviews}</span>
+                        <Delta ratio={p.dPageviews} className="mt-1 text-[12.5px]" />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {rows.length > DAILY_PREVIEW && (
-                <button
-                  type="button"
-                  aria-expanded={allDays}
-                  aria-controls="an-daily"
-                  onClick={() => setAllDays((v) => !v)}
-                  className="mt-3 min-h-[44px] rounded-button px-2 text-[13px] font-semibold text-navy underline underline-offset-2 hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-                >
-                  {allDays ? t.analytics.showFewer(DAILY_PREVIEW) : t.analytics.showAll(rows.length)}
-                </button>
-              )}
-            </Card>
 
-            {/* 3. 内訳（ページ別より上に置く） */}
-            <section aria-labelledby="an-breakdowns" className="mt-6">
-              <h2 id="an-breakdowns" className="text-[16px] font-bold">
-                {t.analytics.breakdowns}
-              </h2>
-              <p className="mt-1 text-[12px] text-muted">{t.analytics.shareNote}</p>
-              <div className="mt-3 grid gap-4 lg:grid-cols-2">
-                {(
-                  [
-                    { id: "an-locales", title: t.analytics.locales, items: localeItems.some((x) => x.value > 0) ? localeItems : [], unit: t.analytics.unitPv },
-                    { id: "an-ref", title: t.analytics.referrers, items: toItems(d?.referrers), unit: t.analytics.unitVisitors },
-                    { id: "an-dev", title: t.analytics.devices, items: toItems(d?.devices), unit: t.analytics.unitVisitors },
-                    { id: "an-country", title: t.analytics.countries, items: toItems(d?.countries), unit: t.analytics.unitVisitors },
-                  ] as const
-                ).map((b) => (
-                  <Card key={b.id} title={b.title} id={b.id}>
-                    {b.items.length ? <RankBars items={[...b.items]} format={n} showShare /> : <p className="py-4 text-center text-[13px] text-muted">{t.analytics.noBreakdown}</p>}
-                    <p className="mt-3 text-[11px] leading-relaxed text-muted">{b.unit}</p>
-                  </Card>
+              <dl className="hidden border-y border-line py-5 md:grid md:grid-cols-3">
+                {[
+                  { ...now, len: 0, visitors: n(now.visitors), pageviews: n(now.pageviews), noteV: t.yesterday(n(yesterday.visitors)), noteP: t.yesterday(n(yesterday.pageviews)), dVisitors: null, dPageviews: null },
+                  ...periods.map((p) => ({ ...p, noteV: "", noteP: "" })),
+                ].map((p, i) => (
+                  <div key={p.len} className={`min-w-0 ${i ? "border-l border-line pl-5 lg:pl-7" : ""} pr-4`}>
+                    <dt className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] font-semibold">
+                      {p.label}
+                      <span className="text-[12px] font-normal text-muted">{p.span}</span>
+                    </dt>
+                    <dd className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
+                      <span className="sr-only">{t.visitors}</span>
+                      <span className="text-[42px] font-semibold leading-none tracking-tight">{p.visitors}</span>
+                      <span className="text-[14px] text-muted">{t.people}</span>
+                      <Note len={p.len} text={p.noteV} ratio={p.dVisitors} label={t.than(p.len)} />
+                    </dd>
+                    <dd className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
+                      <span className="text-[13px] text-muted">{t.pv}</span>
+                      <span className="text-[17px] font-medium leading-none">{p.pageviews}</span>
+                      <Note len={p.len} text={p.noteP} ratio={p.dPageviews} label={t.than(p.len)} />
+                    </dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </section>
 
-            {/* 4. ページ別（必要なときに開く。検索・並べ替え・カテゴリはこの中だけに効く） */}
-            <details className="group mt-6 min-w-0 rounded-card border border-line bg-card">
-              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 py-3 hover:bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy sm:px-5 [&::-webkit-details-marker]:hidden">
-                <span className="min-w-0">
-                  <span className="block text-[15px] font-bold">{t.analytics.pagesSummary(pageCount)}</span>
-                  <span className="mt-0.5 block text-[12px] text-muted">{t.analytics.pagesHint}</span>
-                </span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-muted transition-transform group-open:rotate-180 motion-reduce:transition-none">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <div className="border-t border-line p-4 sm:p-5">
-                <div className="mb-3 flex flex-wrap gap-2">
-                  <label className="sr-only" htmlFor="an-q">
-                    {t.common.search}
-                  </label>
-                  <input id="an-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.common.search} className={`${inputClass} max-w-xs`} />
-                  <label className="sr-only" htmlFor="an-sort">
-                    {t.common.sortBy}
-                  </label>
-                  <select id="an-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className={`${inputClass} w-auto`}>
-                    <option value="pageviews">
-                      {t.common.sortBy}: {t.analytics.pv}
-                    </option>
-                    <option value="visitors">{t.analytics.visitors}</option>
-                    <option value="path">{t.analytics.path}</option>
-                  </select>
-                  <label className="sr-only" htmlFor="an-cat">
-                    {t.analytics.category}
-                  </label>
-                  <select id="an-cat" value={cat} onChange={(e) => setCat(e.target.value as Cat)} className={`${inputClass} w-auto`}>
-                    <option value="all">
-                      {t.analytics.category}: {t.common.all}
-                    </option>
-                    {cats.map((c) => (
-                      <option key={c} value={c}>
-                        {t.analytics.categories[c]}
-                      </option>
-                    ))}
-                  </select>
+            {/* 日ごとの推移。期間の切り替えは、下の表にも効く */}
+            <section aria-labelledby="an-trend" className="mt-8">
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <div className="min-w-0 sm:flex sm:items-baseline sm:gap-3.5">
+                  <h2 id="an-trend" className="text-[17px] font-bold">
+                    {t.trend}
+                  </h2>
+                  {best && <p className="mt-0.5 text-[13px] text-muted tabular-nums sm:mt-0">{t.best(n(best.visitors), md(best.date))}</p>}
                 </div>
-                {pages.length ? (
-                  <Table
-                    caption={t.analytics.pages}
-                    head={
-                      <tr>
-                        <th className="py-2 pr-3 font-semibold">{t.analytics.path}</th>
-                        <th className="py-2 pr-3 font-semibold">{t.analytics.category}</th>
-                        <th className="py-2 pr-3 text-right font-semibold">{t.analytics.pv}</th>
-                        <th className="py-2 text-right font-semibold">{t.analytics.visitors}</th>
-                      </tr>
-                    }
-                  >
-                    {pages.map((p) => (
-                      <tr key={p.path}>
-                        <td className="break-all py-2 pr-3 font-mono text-[12px]">{p.path}</td>
-                        <td className="py-2 pr-3">{t.analytics.categories[p.category]}</td>
-                        <td className="py-2 pr-3 text-right tabular-nums">{n(p.pageviews)}</td>
-                        <td className="py-2 text-right tabular-nums">{n(p.visitors)}</td>
-                      </tr>
-                    ))}
-                  </Table>
-                ) : (
-                  <p className="py-4 text-center text-[13px] text-muted">{t.common.empty}</p>
-                )}
+                <div role="group" aria-label={all.common.period} className="inline-flex flex-none rounded-control border border-line bg-card">
+                  {ranges.map((r) => {
+                    const off = r === 90 && !canUse90;
+                    return (
+                      <button
+                        key={r}
+                        type="button"
+                        aria-pressed={range === r}
+                        disabled={off}
+                        title={off ? t.needMoreDays : undefined}
+                        onClick={() => setRange(r)}
+                        className={`relative -m-px min-h-[36px] rounded-control border px-3 text-[13px] tabular-nums after:absolute after:-inset-y-1 after:inset-x-0 sm:px-4 ${range === r ? "border-navy bg-subtle font-semibold text-navy" : off ? "cursor-not-allowed border-transparent text-icon-muted" : "border-transparent text-muted hover:text-ink"}`}
+                      >
+                        {t.days(r)}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </details>
+              {series.length ? (
+                <TrendChart
+                  title={t.trend}
+                  dayLabel={t.date}
+                  labels={series.map((r) => md(r.date))}
+                  tips={series.map((r) => longDate(r.date, locale))}
+                  series={[
+                    { key: "visitors", label: t.visitors, color: chartPrimary, values: series.map((r) => r.visitors) },
+                    { key: "pv", label: t.pv, color: chartSoft, values: series.map((r) => r.pageviews) },
+                  ]}
+                  format={n}
+                />
+              ) : (
+                <p className="border-y border-line py-10 text-center text-[13px] text-muted">{t.fromTomorrow}</p>
+              )}
+            </section>
+
+            {detail.status === "error" || !d ? (
+              <div className="mt-8">
+                <LoadState status={detail.status === "error" ? "error" : "loading"} onRetry={detail.reload}>
+                  {null}
+                </LoadState>
+              </div>
+            ) : (
+              <div aria-busy={detail.status === "loading"} className={detail.status === "loading" ? "opacity-60" : undefined}>
+                <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.28fr)_minmax(0,1fr)] lg:gap-12">
+                  <PagesPanel pages={d.pages} period={t.lastDays(d.range)} />
+                  <SourcesPanel data={d} period={t.lastDays(d.range)} />
+                </div>
+                {o?.connected && <SalesPanel sales={d.sales} period={t.lastDays(d.range)} />}
+              </div>
+            )}
+
+            <p className="mt-10 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">{t.footnote}</p>
           </>
         )}
-
-        {/* 販売ページの流れ（GA4。商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2）。未接続のときは上の案内だけにする */}
-        {d?.connected && (
-          <Card title={t.analytics.salesTitle} id="an-sales" className="mt-6">
-            {d.sales == null ? (
-              <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesError}</p>
-            ) : d.sales.length ? (
-              <Table
-                caption={t.analytics.salesTitle}
-                head={
-                  <tr>
-                    <th className="py-2 pr-3 font-semibold">{t.analytics.salesProduct}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesView}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesForm}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t.analytics.salesSubmit}</th>
-                    <th className="py-2 text-right font-semibold">{t.analytics.salesRate}</th>
-                  </tr>
-                }
-              >
-                {d.sales.map((s) => {
-                  const missing = salesStepMissing[s.product];
-                  const cell = (step: "view" | "form" | "submit") => (missing.includes(step) ? "—" : n(s[step]));
-                  const rate = missing.includes("view") || missing.includes("submit") || !s.view ? "—" : fmtPercent(s.submit / s.view, locale);
-                  return (
-                    <tr key={s.product}>
-                      <td className="py-2 pr-3">{t.analytics.salesProducts[s.product]}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{cell("view")}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{cell("form")}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums">{cell("submit")}</td>
-                      <td className="py-2 text-right tabular-nums">{rate}</td>
-                    </tr>
-                  );
-                })}
-              </Table>
-            ) : (
-              <p className="py-4 text-center text-[13px] text-muted">{t.analytics.salesEmpty}</p>
-            )}
-            <p className="mt-2 text-[12px] text-muted">{t.analytics.salesNote}</p>
-          </Card>
-        )}
-
-        {/* GA4 とは別の集計（人気の楽譜・フォーム） */}
-        <Card title={t.analytics.ranking} id="an-dl" className="mt-6">
-          {d?.downloads.length ? (
-            <RankBars items={d.downloads.map((r) => ({ key: r.workId, label: r.title, value: r.downloads }))} format={n} />
-          ) : (
-            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.notCollected}</p>
-          )}
-        </Card>
-
-        <Card title={t.analytics.forms} id="an-forms" className="mt-4">
-          {d?.forms.length ? (
-            <Table
-              caption={t.analytics.forms}
-              head={
-                <tr>
-                  <th className="py-2 pr-3 font-semibold">{t.inquiries.kind}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formViews}</th>
-                  <th className="py-2 pr-3 text-right font-semibold">{t.analytics.formSubmits}</th>
-                  <th className="py-2 text-right font-semibold">{t.analytics.formRate}</th>
-                </tr>
-              }
-            >
-              {d.forms.map((f) => (
-                <tr key={f.kind}>
-                  <td className="py-2 pr-3">{t.kinds[f.kind as keyof typeof t.kinds] ?? f.kind}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(f.views)}</td>
-                  <td className="py-2 pr-3 text-right tabular-nums">{n(f.submissions)}</td>
-                  <td className="py-2 text-right tabular-nums">{fmtPercent(f.views ? f.submissions / f.views : 0, locale)}</td>
-                </tr>
-              ))}
-            </Table>
-          ) : (
-            <p className="py-4 text-center text-[13px] text-muted">{t.analytics.notCollected}</p>
-          )}
-        </Card>
       </LoadState>
     </>
   );
+}
+
+/** 12月21日（月） */
+function longDate(iso: string, locale: Names) {
+  const at = new Date(`${iso}T00:00:00`);
+  return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-GB", { month: locale === "ja" ? "long" : "short", day: "numeric", weekday: "short" }).format(at);
+}
+
+/** 増減。増えたら緑の ▲、減ったら赤の ▼（色が見分けられなくても形で分かる）。比べられないときは何も出さない */
+function Delta({ ratio, className = "" }: { ratio: number | null; className?: string }) {
+  const { t, locale } = useAdmin();
+  if (ratio === null) return null;
+  const flat = Math.abs(ratio) < 0.0005;
+  return (
+    <span className={`block font-semibold tabular-nums ${flat ? "text-muted" : ratio > 0 ? "text-up" : "text-error"} ${className}`}>
+      {!flat && (
+        <>
+          <span aria-hidden="true" className="mr-1 text-[0.8em]">
+            {ratio > 0 ? "▲" : "▼"}
+          </span>
+          <span className="sr-only">{ratio > 0 ? t.analytics.up : t.analytics.down}</span>
+        </>
+      )}
+      {fmtPercent(Math.abs(ratio), locale)}
+    </span>
+  );
+}
+
+function Note({ len, text, ratio, label }: { len: number; text: string; ratio: number | null; label: string }) {
+  if (!len) return <span className="ml-2 text-[13px] text-muted">{text}</span>;
+  if (ratio === null) return null;
+  return (
+    <span className="ml-2 inline-flex items-baseline gap-1.5 text-[13px]">
+      <span className="text-muted">{label}</span>
+      <Delta ratio={ratio} />
+    </span>
+  );
+}
+
+/** 表の上の切り替え（下線つきの文字）。右端に、いま見ている期間を出す */
+function Tabs<T extends string>({ value, options, onChange, label, period }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string; period: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3">
+      <div role="group" aria-label={label} className="flex flex-wrap gap-x-5">
+        {options.map((x) => (
+          <button
+            key={x.value}
+            type="button"
+            aria-pressed={value === x.value}
+            onClick={() => onChange(x.value)}
+            className={`min-h-[44px] border-b-2 text-[15px] ${value === x.value ? "border-navy font-semibold text-ink" : "border-transparent text-muted hover:text-ink"}`}
+          >
+            {x.label}
+          </button>
+        ))}
+      </div>
+      <span className="flex-none text-[12px] text-muted">{period}</span>
+    </div>
+  );
+}
+
+type Row = { key: string; name: string; sub?: string; cells: string[] };
+
+/** 数字の表。1 列目が名前、残りは右ぞろえの数字 */
+function Figures({ caption, head, rows, mono = false }: { caption: string; head: string[]; rows: Row[]; mono?: boolean }) {
+  return (
+    <table className="mt-3 w-full table-fixed border-collapse">
+      <caption className="sr-only">{caption}</caption>
+      <thead>
+        <tr className="border-b border-line text-[12px] text-muted">
+          {head.map((h, i) => (
+            <th key={h} scope="col" className={`py-2.5 font-normal ${i ? `text-right ${i === 1 ? "w-[96px]" : "w-[64px]"}` : "text-left"}`}>
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-line/60 border-b border-line/60">
+        {rows.map((r) => (
+          <tr key={r.key} className="text-[14px]">
+            <th scope="row" className="py-2.5 pr-3 text-left font-normal leading-snug">
+              <span className={`[overflow-wrap:anywhere] ${mono ? "text-[13px]" : "font-medium"}`}>{r.name}</span>
+              {r.sub && <span className="block text-[12px] text-muted sm:ml-2.5 sm:inline">{r.sub}</span>}
+            </th>
+            {r.cells.map((c, i) => (
+              <td key={i} className={`py-2.5 text-right tabular-nums ${i ? "" : "font-medium"}`}>
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Empty({ failed }: { failed: boolean }) {
+  const { t } = useAdmin();
+  return <p className="mt-3 border-y border-line py-8 text-center text-[13px] text-muted">{failed ? t.analytics.loadFailed : t.analytics.noBreakdown}</p>;
+}
+
+/** 楽譜（作品ページ）と、すべてのページ */
+function PagesPanel({ pages, period }: { pages: { path: string; pageviews: number; visitors: number }[] | null; period: string }) {
+  const { t: all, locale } = useAdmin();
+  const t = all.analytics;
+  const [tab, setTab] = useState<"works" | "pages">("works");
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const works = useWorks(locale);
+  const n = (v: number) => fmtNumber(v, locale);
+  const list = useMemo(() => (pages ? { works: workRows(pages), pages: pageRows(pages) } : null), [pages]);
+
+  const toRow = (r: PageRow): Row => {
+    const w = tab === "works" ? works?.get(r.key) : undefined;
+    return { key: r.key, name: w?.title ?? r.key, sub: w?.composer || undefined, cells: [n(r.visitors), n(r.pageviews)] };
+  };
+  const rows = (list?.[tab] ?? []).map(toRow);
+  const query = q.trim().toLowerCase();
+  const hit = open && query ? rows.filter((r) => `${r.name} ${r.sub ?? ""} ${r.key}`.toLowerCase().includes(query)) : rows;
+  const shown = open ? hit : rows.slice(0, PREVIEW);
+
+  return (
+    <section aria-label={t.pagesAndWorks} id="an-pages" className="min-w-0">
+      <Tabs
+        label={t.pagesAndWorks}
+        period={period}
+        value={tab}
+        onChange={(v) => {
+          setTab(v);
+          setOpen(false);
+          setQ("");
+        }}
+        options={[
+          { value: "works", label: t.works },
+          { value: "pages", label: t.allPages },
+        ]}
+      />
+      {rows.length === 0 ? (
+        <Empty failed={!list} />
+      ) : (
+        <>
+          {open && <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label={all.common.search} placeholder={all.common.search} className={`${inputClass} mt-3 max-w-xs`} />}
+          {shown.length ? <Figures caption={tab === "works" ? t.works : t.allPages} head={[tab === "works" ? t.workName : t.path, t.visitorsSum, t.pv]} rows={shown} mono={tab === "pages"} /> : <p className="py-6 text-[13px] text-muted">{all.common.empty}</p>}
+          {rows.length > PREVIEW && (
+            <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline">
+              {open ? t.showLess : tab === "works" ? t.showAllWorks(n(rows.length)) : t.showAllPages(n(rows.length))}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={open ? "rotate-180" : ""}>
+                <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+              </svg>
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 流入元・国・端末・言語 */
+function SourcesPanel({ data, period }: { data: { pages: { path: string; pageviews: number }[] | null; referrers: { label: string; value: number }[] | null; countries: { label: string; value: number }[] | null; devices: { label: string; value: number }[] | null }; period: string }) {
+  const { t: all, locale } = useAdmin();
+  const t = all.analytics;
+  const [tab, setTab] = useState<"referrers" | "countries" | "devices" | "locales">("referrers");
+  const countryName = useMemo(() => countryNamer(locale), [locale]);
+  const lists = {
+    referrers: data.referrers && mergeByLabel(data.referrers, (raw) => { const k = knownSource(raw); return k ? t.sources[k as keyof typeof t.sources] : raw; }),
+    countries: data.countries && mergeByLabel(data.countries, (raw) => (/^\(not set\)$/i.test(raw) ? t.sources.unknown : /^other$/i.test(raw) ? t.sources.other : countryName(raw))),
+    devices: data.devices && mergeByLabel(data.devices, (raw) => t.deviceNames[raw.toLowerCase() as keyof typeof t.deviceNames] ?? raw),
+    locales: data.pages && pageviewsByLocale(data.pages).filter((x) => x.value > 0).map((x) => ({ label: t.localeNames[x.locale], value: x.value })),
+  };
+  const list = lists[tab];
+  const first = { referrers: t.route, countries: t.countries, devices: t.devices, locales: t.locales }[tab];
+  return (
+    <section aria-label={t.breakdowns} id="an-breakdowns" className="min-w-0">
+      <Tabs
+        label={t.breakdowns}
+        period={period}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "referrers", label: t.referrers },
+          { value: "countries", label: t.countries },
+          { value: "devices", label: t.devices },
+          { value: "locales", label: t.locales },
+        ]}
+      />
+      {list?.length ? (
+        <Figures
+          caption={first}
+          head={[first, tab === "locales" ? t.pv : t.visitors, t.share]}
+          rows={withShares(list).map((r) => ({ key: r.label, name: r.label, cells: [fmtNumber(r.value, locale), shareText(r.share, locale)] }))}
+        />
+      ) : (
+        <Empty failed={!list} />
+      )}
+    </section>
+  );
+}
+
+const shareText = (v: number, locale: Names) => (v > 0 && v < 0.005 ? `<${fmtPercent(0.01, locale)}` : new Intl.NumberFormat(locale === "ja" ? "ja-JP" : "en-US", { style: "percent", maximumFractionDigits: 0 }).format(v));
+
+/** 販売ページの流れ（商品ごとの「見た → フォームを開いた → 送った」。稼ぐ目標2） */
+function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesStepMissing; view: number; form: number; submit: number }[] | null; period: string }) {
+  const { t: all, locale } = useAdmin();
+  const t = all.analytics;
+  return (
+    <section aria-labelledby="an-sales" className="mt-10">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="an-sales" className="text-[17px] font-bold">
+          {t.salesTitle}
+        </h2>
+        <span className="flex-none text-[12px] text-muted">{period}</span>
+      </div>
+      {sales?.length ? (
+        <div className="overflow-x-auto">
+          <table className="mt-3 w-full border-collapse text-[14px]">
+            <caption className="sr-only">{t.salesTitle}</caption>
+            <thead>
+              <tr className="border-b border-line text-[12px] text-muted">
+                {[t.salesProduct, t.salesView, t.salesForm, t.salesSubmit, t.salesRate].map((h, i) => (
+                  <th key={h} scope="col" className={`py-2.5 align-bottom font-normal ${i ? "pl-3 text-right" : "min-w-[7em] text-left"}`}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line/60 border-b border-line/60">
+              {sales.map((s) => {
+                const missing = salesStepMissing[s.product];
+                const cell = (step: "view" | "form" | "submit") => (missing.includes(step) ? "—" : fmtNumber(s[step], locale));
+                const rate = missing.includes("view") || missing.includes("submit") || !s.view ? "—" : fmtPercent(s.submit / s.view, locale);
+                return (
+                  <tr key={s.product}>
+                    <th scope="row" className="py-2.5 text-left font-medium leading-snug">
+                      {t.salesProducts[s.product]}
+                    </th>
+                    {[cell("view"), cell("form"), cell("submit"), rate].map((c, i) => (
+                      <td key={i} className="py-2.5 pl-3 text-right tabular-nums">
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="mt-3 border-y border-line py-8 text-center text-[13px] text-muted">{sales ? t.salesEmpty : t.salesError}</p>
+      )}
+      <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.salesNote}</p>
+    </section>
+  );
+}
+
+/** 作品 ID から曲名と作曲者を引く。サイトが書き出す /data/work-videos.json を読む（カタログ全体を管理画面に読み込ませない）。読めなければ ID のまま出す */
+function useWorks(locale: Names): Map<string, Work> | null {
+  const [works, setWorks] = useState<Map<string, Work> | null>(null);
+  useEffect(() => {
+    const ac = new AbortController();
+    fetch(withBasePath("/data/work-videos.json"), { signal: ac.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((j: { works?: { id: string; title?: { ja?: string; en?: string }; composer?: { shortJa?: string; short?: string; en?: string } }[] }) =>
+        setWorks(
+          new Map(
+            (j.works ?? []).map((w): [string, Work] => [
+              w.id,
+              { title: (locale === "ja" ? w.title?.ja : w.title?.en) ?? w.title?.en ?? w.id, composer: (locale === "ja" ? w.composer?.shortJa : w.composer?.short) ?? w.composer?.en ?? "" },
+            ]),
+          ),
+        ),
+      )
+      .catch(() => undefined);
+    return () => ac.abort();
+  }, [locale]);
+  return works;
+}
+
+/** GA4 の国名（英語）と 2 文字の国コードを、画面の言語の国名にする。知らない名前はそのまま */
+function countryNamer(locale: Names): (raw: string) => string {
+  const out = new Intl.DisplayNames([locale], { type: "region" });
+  const en = new Intl.DisplayNames(["en"], { type: "region" });
+  const byName = new Map<string, string>([["hong kong", "HK"], ["macao", "MO"], ["myanmar (burma)", "MM"], ["turkey", "TR"], ["türkiye", "TR"]]);
+  for (let a = 65; a <= 90; a++)
+    for (let b = 65; b <= 90; b++) {
+      const code = String.fromCharCode(a, b);
+      const name = en.of(code);
+      if (name && name !== code && !byName.has(name.toLowerCase())) byName.set(name.toLowerCase(), code);
+    }
+  return (raw) => {
+    const code = /^[A-Z]{2}$/.test(raw) ? raw : byName.get(raw.toLowerCase());
+    return (code && out.of(code)) || raw;
+  };
 }

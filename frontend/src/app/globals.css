@@ -45,6 +45,8 @@
   /* 入力の誤り（文字・枠）。白地で 6.6:1、誤りの背景 --rgb-error-bg の上で 6.1:1 */
   --rgb-error: 180 35 24;
   --rgb-error-bg: 253 238 238;
+  /* 数字が増えた印（管理画面の「アクセス」）。白地で 5.2:1。減った印は --rgb-error */
+  --rgb-up: 44 122 87;
 
   --radius-card: 10px;
   --radius-control: 8px;
@@ -63,46 +65,13 @@ html:not([lang="ja"]) {
   --font-heading: Georgia, "Times New Roman", serif;
 }
 
-/*
- * 管理画面は前の色・角・書体のまま（色決めと作り直しは別に進める。2026-12-23）。
- * 管理画面の色が決まったら、ここを消すか書き換える
- */
-html.admin-root {
-  --color-navy: #182b45;
-  --color-gold: #b79656;
-  --color-page: #faf9f6;
-  --color-bg: #faf9f6;
-  --color-muted: #667085;
-  --color-border: #e5e0d6;
-  --color-ink: #182b45;
-  --color-subtle: #f1f3f5;
-  --color-icon-muted: #9aa1ab;
-  --color-field: #667085;
-  --rgb-navy: 24 43 69;
-  --rgb-gold: 183 150 86;
-  --rgb-page: 250 249 246;
-  --rgb-bg: 250 249 246;
-  --rgb-muted: 102 112 133;
-  --rgb-border: 229 224 214;
-  --rgb-ink: 24 43 69;
-  --rgb-subtle: 241 243 245;
-  --rgb-icon-muted: 154 161 171;
-  --rgb-field: 102 112 133;
-  --rgb-accent: 183 150 86;
-  --radius-card: 17px;
-  --radius-control: 11px;
-  --radius-button: 10px;
-  --radius-tag: 7px;
-  --font-brand: Georgia, serif;
-}
-
 @layer base {
   body {
     @apply bg-page font-sans text-ink antialiased;
   }
 
   /*
-   * 見出しは明朝（管理画面は今までどおり）。
+   * 見出しは明朝（管理画面は業務の画面なので、数字と同じゴシックのまま）。
    * 太さは、大きい見出し（h1）は細め、ほかは今までの太字。字の間を少し広げ、かな・句読点は詰める
    */
   html:not(.admin-root) main :is(h1, h2, h3) {

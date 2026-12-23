@@ -157,6 +157,33 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   const salesCard = page.locator('section[aria-labelledby="an-sales"]');
   await salesCard.scrollIntoViewIfNeeded();
   await salesCard.screenshot({ path: `${outDir}/admin-${vp}-analytics-sales.png` });
+  // アクセス（2026-12-24 業務用の作り直し）: 記録が 90 日ある状態。値の吹き出し・表の切り替え・全部見る・期間の切り替え
+  const chart = page.locator('section[aria-labelledby="an-trend"]');
+  const plot = await chart.locator("svg rect").last().boundingBox();
+  await page.mouse.move(plot.x + plot.width * 0.7, plot.y + plot.height * 0.5);
+  await page.locator("[data-chart-tip]").waitFor();
+  check(`${vp}: chart shows the values of the day`, /訪問者[\s\S]*PV/.test(await page.locator("[data-chart-tip]").innerText()));
+  await chart.screenshot({ path: `${outDir}/admin-${vp}-analytics-tip.png` });
+  await page.mouse.move(2, 2);
+  const works = page.locator("#an-pages");
+  check(`${vp}: score names come from the catalog`, (await works.getByText("愛の挨拶").count()) >= 1);
+  await works.getByRole("button", { name: /すべての楽譜を見る/ }).click();
+  check(`${vp}: score list opens in full`, (await works.locator("tbody tr").count()) > 6);
+  const sources = page.locator("#an-breakdowns");
+  await sources.getByRole("button", { name: "国", exact: true }).click();
+  check(`${vp}: country names are in Japanese`, (await sources.getByText("日本", { exact: true }).count()) === 1);
+  await chart.getByRole("button", { name: "90日" }).click();
+  await works.getByText("直近90日").waitFor();
+  await noOverflow(page, `${vp} analytics 90 days`);
+  await shot(page, `${vp}-analytics-90`);
+  // 記録が始まったばかりの状態: 30 日は日数を書き、比べない。90 日は押せない
+  await page.goto(`${base}/admin/analytics/?demo_ga=new`, { waitUntil: "networkidle" });
+  await page.locator("#an-sales").waitFor();
+  check(`${vp}: short record says how many days`, (await page.locator("#an-summary").innerText()).includes("から17日分"));
+  check(`${vp}: 90 days is off while the record is short`, await page.locator('section[aria-labelledby="an-trend"]').getByRole("button", { name: "90日" }).isDisabled());
+  await noOverflow(page, `${vp} analytics new`);
+  await shot(page, `${vp}-analytics-new-top`, false);
+  await shot(page, `${vp}-analytics-new`);
 
   // 顧問・広告枠（docs/payments/ADVISORY_DESIGN.md）: 契約の詳細と、料金と受付・広告枠の数字のタブ
   await page.goto(`${base}/admin/advisory/`, { waitUntil: "networkidle" });

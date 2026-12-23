@@ -7,11 +7,13 @@ import type { CalendarEventKind, CaseStatus, RevenueCategory, TeacherApplication
 
 export const chartPalette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"] as const;
 
-/** 1 系列のグラフはサイトのネイビー */
-export const chartPrimary = "#182B45";
+/** 1 系列のグラフはサイトの深い青（globals.css の --color-navy と同じ値） */
+export const chartPrimary = "#1f4e79";
+/** 「アクセス」の折れ線の 2 本目（PV）。主役の訪問者より一段薄い青。白地で 3.2:1 */
+export const chartSoft = "#6e93b4";
 export const chartSecondary = "#257de0";
-export const chartGrid = "#E5E0D6";
-export const chartAxis = "#667085";
+export const chartGrid = "#e4eaf1";
+export const chartAxis = "#4a5a6a";
 
 export const revenueColor: Record<RevenueCategory, string> = {
   adsense: chartPalette[0],
@@ -25,7 +27,7 @@ export const revenueColor: Record<RevenueCategory, string> = {
 };
 
 // カレンダーの色は 4 つのまとまりだけにする（2026-12-01 運営者の要望で整理。以前は種類ごとに 7 色）。
-// レッスン＝ネイビー（希望は点線の枠）／依頼の予定（演奏・録音）＝緑／締切（納品・支払い）＝橙／その他＝灰。期限切れは赤の背景で別に示す。
+// レッスン＝深い青（希望は点線の枠）／依頼の予定（演奏・録音）＝緑／締切（納品・支払い）＝橙／その他＝灰。期限切れは赤の背景で別に示す。
 // どれも白地で 3:1 以上（線・印に使う。文字色には使わない）
 export type CalendarGroup = "lesson" | "wish" | "work" | "deadline" | "other";
 export const calendarGroups: readonly CalendarGroup[] = ["lesson", "wish", "work", "deadline"];
@@ -39,11 +41,11 @@ export const calendarGroupOf: Record<CalendarEventKind, CalendarGroup> = {
   other: "other",
 };
 export const calendarGroupColor: Record<CalendarGroup, string> = {
-  lesson: "#182B45",
-  wish: "#182B45",
+  lesson: "#1f4e79",
+  wish: "#1f4e79",
   work: "#0f766e",
   deadline: "#b45309",
-  other: "#667085",
+  other: "#4a5a6a",
 };
 export const calendarColor: Record<CalendarEventKind, string> = Object.fromEntries(
   (Object.keys(calendarGroupOf) as CalendarEventKind[]).map((k) => [k, calendarGroupColor[calendarGroupOf[k]]]),
