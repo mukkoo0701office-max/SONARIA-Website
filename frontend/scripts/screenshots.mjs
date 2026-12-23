@@ -1388,6 +1388,12 @@ async function heroThumbRow(page) {
       await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
       const carousel = page.locator('[aria-roledescription="carousel"]');
       await carousel.scrollIntoViewIfNeeded();
+      if (!touch) {
+        // パソコンは数秒ごとに自動で進む（決定 0029）。ここでは手で動かしたときだけを確かめるので、止めて 1 枚目から始める。自動の動きは hero-auto で確かめる
+        await carousel.locator('button[aria-label="自動再生を停止"]').click();
+        await carousel.locator("ul li:not([aria-hidden]) button").first().click();
+        await page.waitForTimeout(1000);
+      }
       const cdp = await context.newCDPSession(page);
       const down = (x, y) => (touch ? cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }) : page.mouse.move(x, y).then(() => page.mouse.down()));
       const move = (x, y) => (touch ? cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] }) : page.mouse.move(x, y));
@@ -1517,6 +1523,215 @@ async function heroThumbRow(page) {
       }
       await context.close();
     }
+  });
+}
+
+// トップのスライドの自動送りと、パソコンでのめくり方（2026-12-24。docs/decisions/0029）
+{
+  await section("hero-auto", async () => {
+    const nowOf = (page) => page.locator('[aria-roledescription="carousel"] ul li:not([aria-hidden]) button').evaluateAll((els) => els.findIndex((el) => el.getAttribute("aria-current") === "true") + 1);
+    const HOLD = 6500; // 間隔（5 秒）より長く待って、動かないことを確かめる
+
+    // 自動で進まない端末：スマホ・タブレット（指）と、「動きを減らす」設定のパソコン。止めるボタンも出さない
+    for (const [name, options] of [
+      ["phone 390", { viewport: { width: 390, height: 1200 }, hasTouch: true, isMobile: true }],
+      ["tablet 820", { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }],
+      ["desktop reduced motion", { viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" }],
+    ]) {
+      const context = await browser.newContext({ ...options, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(HOLD);
+      const buttons = await page.locator('[aria-roledescription="carousel"] button[aria-label^="自動再生"]').count();
+      check(`${name}: hero does not move by itself`, (await nowOf(page)) === 1 && buttons === 0, `now=${await nowOf(page)} buttons=${buttons}`);
+      await context.close();
+    }
+
+    // 矢印が、真ん中の画像の左右のふちに、欠けずに出ているか。止めるボタンが画像の右上の中にあるか
+    for (const width of [768, 1024, 1280, 1800]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      const carousel = page.locator('[aria-roledescription="carousel"]');
+      // 測っている途中で自動で進まないよう、先に止める
+      await carousel.locator('button[aria-label="自動再生を停止"]').click();
+      await page.waitForTimeout(1000);
+      const slide = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
+      const prev = await carousel.locator('button[aria-label="前のスライド"]').boundingBox();
+      const next = await carousel.locator('button[aria-label="次のスライド"]').boundingBox();
+      const pause = await carousel.locator('button[aria-label^="自動再生"]').boundingBox();
+      const gapL = Math.round(slide.x - (prev.x + prev.width / 2));
+      const gapR = Math.round(next.x + next.width / 2 - (slide.x + slide.width));
+      const right = await page.evaluate(() => document.documentElement.clientWidth);
+      check(`${width}: hero arrows sit on the edges of the center image`, Math.abs(gapL - 10) <= 1 && Math.abs(gapR - 10) <= 1 && prev.x >= 0 && next.x + next.width <= right, JSON.stringify({ gapL, gapR }));
+      check(`${width}: hero pause button is inside the center image`, pause.x > slide.x && pause.x + pause.width < slide.x + slide.width && pause.y > slide.y && pause.width >= 44, JSON.stringify(pause));
+      await carousel.screenshot({ path: `${outDir}/w${width}-hero-auto.png` });
+      await context.close();
+    }
+
+    // 窓の低いノートパソコン（スライドの下が切れて見える）でも、開いてすぐ自動で進む
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 580 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      const before = await nowOf(page);
+      await page.waitForTimeout(HOLD);
+      check("low window 1280x580: hero moves by itself", (await nowOf(page)) !== before, `${before} -> ${await nowOf(page)}`);
+      await context.close();
+    }
+
+    // パソコン：自動で進む・止まる・めくる
+    const size = { width: 1280, height: 900 };
+    const context = await browser.newContext({ viewport: size, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+    const page = await context.newPage();
+    await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+    const carousel = page.locator('[aria-roledescription="carousel"]');
+    const box = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').boundingBox();
+    const mid = { x: size.width / 2, y: box.y + 80 };
+    const away = () => page.mouse.move(size.width / 2, box.y - 60, { steps: 8 });
+    const over = () => page.mouse.move(mid.x, mid.y, { steps: 8 });
+    const reach = (n, timeout) =>
+      page
+        .waitForFunction((want) => [...document.querySelectorAll('[aria-roledescription="carousel"] ul li:not([aria-hidden]) button')].findIndex((el) => el.getAttribute("aria-current") === "true") + 1 === want, n, { timeout, polling: 50 })
+        .then(() => true)
+        .catch(() => false);
+
+    // 1. 何もしなければ、5 秒ごとに 1 枚ずつ
+    const start = await nowOf(page);
+    const wrap = (n) => ((n - 1 + 8) % 8) + 1;
+    await away();
+    const first = await reach(wrap(start + 1), 9000);
+    const t0 = Date.now();
+    const second = await reach(wrap(start + 2), 9000);
+    const interval = Date.now() - t0;
+    check("desktop: hero moves to the next slide every 5 seconds", first && second && interval > 4500 && interval < 6500, `start=${start} interval=${interval}`);
+    await page.waitForTimeout(1000);
+    const centered = await heroThumbRow(page);
+    check("desktop: thumb row follows the auto move", centered.rows === 1 && Math.abs(centered.centerOff) <= 2, JSON.stringify(centered));
+
+    // 2. マウスを乗せている間は止まり、外すとまた進む
+    await over();
+    const held = await nowOf(page);
+    await page.waitForTimeout(HOLD);
+    check("desktop: hero waits while the mouse is on it", (await nowOf(page)) === held, `${held} -> ${await nowOf(page)}`);
+
+    // 3. つかんで引く。離しても、画像のリンクは開かない
+    await page.mouse.move(mid.x + 120, mid.y, { steps: 6 });
+    const cursor = await page.evaluate(([x, y]) => getComputedStyle(document.elementFromPoint(x, y)).cursor, [mid.x + 120, mid.y]);
+    await page.mouse.down();
+    await page.mouse.move(mid.x - 180, mid.y, { steps: 25 });
+    const grabbing = await carousel.locator('[aria-roledescription="slide"]').first().evaluate((el) => getComputedStyle(el.parentElement).cursor);
+    await carousel.screenshot({ path: `${outDir}/desktop-hero-grab.png` });
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    check("desktop: dragging with the mouse turns one slide and opens nothing", (await nowOf(page)) === wrap(held + 1) && page.url().endsWith("/ja/"), `${held} -> ${await nowOf(page)} ${page.url()}`);
+    check("desktop: hero shows the grab cursor", cursor === "grab" && grabbing === "grabbing", `${cursor} / ${grabbing}`);
+
+    // 4. トラックパッドの横送り。1 回の送り（余韻まで）で 1 枚。縦はページのスクロール
+    const send = async (sizes) => {
+      const from = Date.now();
+      for (const d of sizes) {
+        await page.mouse.wheel(d, 0);
+        await page.waitForTimeout(16);
+      }
+      return Date.now() - from;
+    };
+    const flick = async (sign) => {
+      await send([4, 12, 30, 44, 38, 30, 22, 15, 9, 5, 3, 2, 1].map((d) => sign * d));
+      await page.waitForTimeout(900);
+      return nowOf(page);
+    };
+    const w0 = await nowOf(page);
+    const w1 = await flick(1);
+    const w2 = await flick(1);
+    const w3 = await flick(-1);
+    check("desktop: one sideways trackpad swipe turns one slide", w1 === wrap(w0 + 1) && w2 === wrap(w0 + 2) && w3 === w1, `${w0} -> ${w1} -> ${w2} -> ${w3}`);
+    // 長い余韻：だんだん弱まる間に、量の揺れと、2 つ分がまとまった大きな知らせ（35・24）が混ざっても 1 枚
+    const longTail = [6, 20, 45, 60, 55, 48, 42, 37, 33, 30, 28, 26, 25, 24, 23, 22, 21, 20, 19, 19, 35, 18, 17, 19, 16, 15, 14, 15, 13, 12, 24, 11, 11, 10, 11, 9, 8, 9, 7, 7, 6, 7, 5, 5, 4, 5, 3, 3, 2, 3, 2, 1, 2, 1, 1];
+    const tailMs = await send(longTail);
+    await page.waitForTimeout(900);
+    const w4 = await nowOf(page);
+    check("desktop: a long fading trackpad swipe still turns one slide", tailMs > 800 && w4 === wrap(w3 + 1), `${tailMs}ms ${w3} -> ${w4}`);
+    // 指を付けたまま、ゆっくり送っても 1 枚
+    const slowMs = await send(Array.from({ length: 50 }, (_, i) => -(i % 9 === 8 ? 6 : 10)));
+    await page.waitForTimeout(900);
+    const w5 = await nowOf(page);
+    check("desktop: a slow sideways trackpad drag turns one slide", slowMs > 800 && w5 === w3, `${slowMs}ms ${w4} -> ${w5}`);
+    // 余韻が消える前にもう一度送ったら、続けて次へ
+    await send([...longTail.slice(0, 48), 12, 30, 44, 38, 30, 22, 15, 9, 5, 3, 2, 1]);
+    await page.waitForTimeout(900);
+    const w6 = await nowOf(page);
+    check("desktop: a second swipe during the fade turns the next slide", w6 === wrap(w5 + 2), `${w5} -> ${w6}`);
+    await page.mouse.wheel(3, 200);
+    await page.waitForTimeout(400);
+    const scrolled = await page.evaluate(() => window.scrollY);
+    check("desktop: vertical wheel on the hero scrolls the page and keeps the slide", scrolled > 100 && (await nowOf(page)) === w6, `scrollY=${scrolled}`);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
+
+    // 5. 左右にのぞいている画像を押すと、真ん中に来る（ページは移らない）
+    await page.mouse.move(size.width - 90, mid.y, { steps: 10 });
+    await page.mouse.click(size.width - 90, mid.y);
+    await page.waitForTimeout(900);
+    const n1 = await nowOf(page);
+    await page.mouse.click(90, mid.y);
+    await page.waitForTimeout(900);
+    check("desktop: pressing a side image centers it", n1 === wrap(w6 + 1) && (await nowOf(page)) === w6 && page.url().endsWith("/ja/"), `${w6} -> ${n1} -> ${await nowOf(page)}`);
+
+    // 6. 矢印
+    await carousel.locator('button[aria-label="次のスライド"]').click();
+    await page.waitForTimeout(900);
+    check("desktop: next arrow turns one slide", (await nowOf(page)) === wrap(w6 + 1));
+    await carousel.screenshot({ path: `${outDir}/desktop-hero-arrow-hover.png` });
+
+    // 7. 最後の次は最初へ続く
+    await carousel.locator("ul li:not([aria-hidden]) button").nth(7).click();
+    await away();
+    check("desktop: hero goes on from the last slide to the first", await reach(1, 9000));
+
+    // 8. 止めるボタン
+    const toggle = carousel.locator('button[aria-label^="自動再生"]');
+    await toggle.click();
+    await away();
+    const p0 = await nowOf(page);
+    await page.waitForTimeout(HOLD);
+    check("desktop: pause button stops the hero", (await nowOf(page)) === p0 && (await toggle.getAttribute("aria-label")) === "自動再生を開始", `${p0} -> ${await nowOf(page)}`);
+    await carousel.screenshot({ path: `${outDir}/desktop-hero-stopped.png` });
+    await toggle.click();
+    check("desktop: pressing it again starts the hero without moving the mouse away", await reach(wrap(p0 + 1), 9000));
+    await away();
+
+    // 9. キーボードで選んでいる間は止まる
+    await toggle.focus();
+    await page.keyboard.press("Tab");
+    const k0 = await nowOf(page);
+    const inSlide = await page.evaluate(() => !!document.activeElement?.closest('[aria-roledescription="slide"]'));
+    await page.waitForTimeout(HOLD);
+    check("desktop: hero waits while a slide has keyboard focus", inSlide && (await nowOf(page)) === k0, `inSlide=${inSlide} ${k0} -> ${await nowOf(page)}`);
+    await page.evaluate(() => document.activeElement?.blur());
+
+    // 10. 画面の外にある間は進まない
+    await page.evaluate(() => window.scrollTo({ top: 2400, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    const s0 = await nowOf(page);
+    await page.waitForTimeout(HOLD);
+    check("desktop: hero waits while it is off screen", (await nowOf(page)) === s0, `${s0} -> ${await nowOf(page)}`);
+
+    // 11. タブの裏にある間は進まない（裏に回った知らせを、見せかけで送る）
+    await page.evaluate(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await page.waitForTimeout(HOLD);
+    const stay = await nowOf(page);
+    await page.evaluate(() => {
+      delete document.hidden;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    check("desktop: hero waits while the tab is hidden, then goes on", stay === s0 && (await reach(wrap(s0 + 1), 9000)), `${s0} -> ${stay} -> ${await nowOf(page)}`);
+
+    await context.close();
   });
 }
 
