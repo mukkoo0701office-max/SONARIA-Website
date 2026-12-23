@@ -227,6 +227,9 @@ export const ja: Dictionary = {
     instrument: "楽器",
     instrumentHelp: "選んだ楽器のパートがある作品",
     instrumentOptions: { violin: "ヴァイオリン", viola: "ヴィオラ", cello: "チェロ", bass: "コントラバス", piano: "ピアノ" },
+    topicHeading: "編成から選ぶ",
+    topicOptions: { "string-quartet": "弦楽四重奏", "string-trio": "弦楽三重奏", "string-duo": "弦楽二重奏", "violin-pieces": "ヴァイオリン\u200bソナタ・小品", "string-orchestra": "弦楽\u200bオーケストラ", "violin-concerto": "ヴァイオリン\u200b協奏曲", viola: "ヴィオラ曲", cello: "チェロ曲", piano: "ピアノ曲" },
+    topicCount: (n) => `${n}作品`,
     formation: "編成",
     formationOptions: {
       "solo-string": "無伴奏",

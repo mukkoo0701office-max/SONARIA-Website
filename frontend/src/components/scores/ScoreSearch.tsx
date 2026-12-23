@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import TopicBanners, { plainTopicName } from "@/components/scores/TopicBanners";
 import WorkCard from "@/components/scores/WorkCard";
 import Chip from "@/components/ui/Chip";
 import Pagination from "@/components/ui/Pagination";
 import Disclosure from "@/components/search/Disclosure";
 import FilterPanel from "@/components/search/FilterPanel";
 import { getDictionary } from "@/data/dictionaries";
+import { matchesTopic, topicIds, type TopicId } from "@/data/scores/topics";
 import { eras, formationGroups, genres, instruments, type Formation, type WorkSummary } from "@/data/works";
 import { countBy, formOf, filtersFromSearch, filtersToSearch, hitCount, initialFilters, looseMode, matchesFilters, playersKey, sheetKeys, sortValues, type FacetKey, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { playerCounts, sheetKinds } from "@/lib/scores/sheetType";
@@ -25,6 +27,7 @@ import { LAST_SEARCH_KEY } from "@/components/library/BackToSearchLink";
 // 編成は「弦楽器だけ／ピアノと／管弦楽・その他」にまとめて表示。件数は「現在 n 作品を表示中（全 N 作品）」と総数を併記し、
 // 絞り込みの結果を収録数の少なさと誤解させない。選択肢の件数はほかの条件を適用した数なので、人数を選ぶと合う編成だけが残る（連動）。
 // 見出し（h1）はページ側の PageHero が出す。
+// 2026-12-24 改訂（運営者の要望）: 検索欄の下に、編成ごとに色の違う写真の入口（TopicBanners）を足した。docs/decisions/0027
 
 const PER_PAGE = 10; // 2026-12-06: カードの縦幅を詰めたので 5 → 10 件
 
@@ -50,8 +53,16 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
 
   // 静的書き出しのため、クエリはマウント後にブラウザから読む
   useEffect(() => {
-    setFilters(filtersFromSearch(window.location.search));
+    const first = filtersFromSearch(window.location.search);
+    setFilters(first);
     setReady(true);
+    // 条件つきで開いたとき（トップや上の帯の検索・「楽譜検索に戻る」・共有された URL）は、結果の先頭から見せる。
+    // 入口のバナーのぶん結果が下がったため（2026-12-24）。戻る操作などで、もう途中まで送られているときは動かさない
+    if (filtersToSearch({ ...first, sort: initialFilters.sort, page: 1 }) !== "") {
+      requestAnimationFrame(() => {
+        if (window.scrollY < 5) resultsRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+    }
     const onPopState = () => setFilters(filtersFromSearch(window.location.search));
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -60,7 +71,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   // 結果に反映した条件が変わったら（URL の読み込み・戻る・下の絞り込み・条件を外す）、検索欄の中身もそれに合わせる
   useEffect(() => {
     setDraft(draftOf(filters));
-  }, [filters.composer, filters.kind, filters.work, filters.q, filters.fmt, filters.inst, filters.genre, filters.era, filters.players]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filters.composer, filters.kind, filters.work, filters.q, filters.fmt, filters.inst, filters.genre, filters.era, filters.players, filters.topic]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 条件が変わったら URL を更新する（履歴は増やさない）
   useEffect(() => {
@@ -113,6 +124,12 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     [filters, works, loose],
   );
 
+  // 編成から選ぶ入口の件数。入口を選ぶと編成・曲種の条件は外れるので、その 2 つを外して数える（押した後の件数と合わせる）
+  const topicCounts = useMemo(() => {
+    const f: Filters = { ...filters, fmt: "all", kind: "all", work: "" };
+    return countBy(works, f, "topic", (w) => topicIds.filter((id) => matchesTopic(w, formOf(w), id)), looseMode(works, { ...f, topic: "all" }));
+  }, [filters, works]);
+
   // 作曲家の選択肢（作品数の多い順。表示名は作品データから）
   const composerOptions = useMemo(() => {
     const names = new Map<string, string>();
@@ -155,6 +172,18 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
     });
   }
 
+  // 編成から選ぶ入口を押したとき。前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）。
+  // 外すときは入口の条件だけを外し、後から選んだほかの条件は残す（件数の枠の × と同じ）
+  function selectTopic(topic: "all" | TopicId) {
+    setOpenId(null);
+    if (topic === "all") {
+      update({ topic });
+      return;
+    }
+    update({ topic, fmt: "all", kind: "all", work: "" });
+    showResultsTop();
+  }
+
   function toggleFavorite(id: number) {
     setFavorites((prev) => {
       const next = new Set(prev);
@@ -167,6 +196,7 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
   // 選択中の条件（外すボタン付きで一覧にする）。キーワードも 1 つの条件として出す
   const active: { key: FacetKey | "q" | "work"; label: string }[] = [];
   if (filters.q.trim()) active.push({ key: "q", label: t.keywordChip(filters.q.trim()) });
+  if (filters.topic !== "all") active.push({ key: "topic", label: plainTopicName(t.topicOptions[filters.topic]) });
   if (filters.genre !== "all") active.push({ key: "genre", label: t.genreOptions[filters.genre] });
   if (filters.kind !== "all") active.push({ key: "kind", label: `${t.kind}: ${formLabel(filters.kind, locale)}` });
   if (filters.players !== "all") active.push({ key: "players", label: `${t.players}: ${t.playersOptions[filters.players]}` });
@@ -211,6 +241,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
           className="w-full rounded-control border border-muted bg-card px-[13px] py-[9px] text-ink"
         />
       </div>
+
+      <TopicBanners t={t} value={filters.topic} counts={topicCounts} selectedCount={results.length} onSelect={selectTopic} />
 
       {/* 絞り込みは画面幅にかかわらず畳む（2026-12-09 運営者の指示: 検索系を統一。components/search/FilterPanel） */}
       <FilterPanel
@@ -287,7 +319,8 @@ export default function ScoreSearch({ locale, works, isDemoData, suggestComposer
       </FilterPanel>
 
       {/* 件数と選択中の条件。総数を併記し、絞り込みの結果だと分かるようにする */}
-      <div ref={resultsRef} className="mb-3.5 mt-5 scroll-mt-32 rounded-card border border-line bg-card p-4">
+      {/* 入口を選んでいる間は、件数の枠がその入口の色になる。上の帯（スマホ 156〜170px・パソコン 117px）に隠れない余白をあける */}
+      <div ref={resultsRef} className={`mb-3.5 mt-5 scroll-mt-[11.5rem] rounded-card border p-4 sm:scroll-mt-[8.5rem] ${filters.topic === "all" ? "border-line bg-card" : `topic-${filters.topic} topic-tint`}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p id="score-result-count" aria-live="polite" className="text-[15px]">
             <span className="font-bold tabular-nums">{filtered ? t.showing(results.length, works.length) : t.allCount(works.length)}</span>
