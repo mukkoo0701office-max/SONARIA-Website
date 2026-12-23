@@ -7300,6 +7300,535 @@
         "es": "Sinfonía para cuerdas n.º 10 en si menor",
         "it": "Sinfonia per archi n. 10 in si minore"
       }
+    },
+    "kuhlau-sonatina-op20-1": {
+      "original": "Sonatine C-Dur op. 20 Nr. 1",
+      "aliases": [
+        "クーラウ ソナチネ 作品20の1",
+        "Kuhlau Sonatina Op. 20 No. 1"
+      ],
+      "summary": {
+        "ja": "1820年に出版された3曲のソナチネ集の第1曲で、3つの楽章からなるピアノ独奏曲です。アレグロのあと、ヘ長調のアンダンテをはさみ、アレグロのロンドで終わります。",
+        "en": "The first of three sonatinas for solo piano published in 1820, in three movements. An opening Allegro is followed by an Andante in F major and a closing Rondo marked Allegro.",
+        "de": "Die erste von drei 1820 veröffentlichten Sonatinen für Klavier, in drei Sätzen. Auf das eröffnende Allegro folgen ein Andante in F-Dur und ein abschließendes Rondo mit der Bezeichnung Allegro.",
+        "fr": "Première de trois sonatines pour piano publiées en 1820, en trois mouvements. L’Allegro initial est suivi d’un Andante en fa majeur et d’un Rondo final noté Allegro.",
+        "es": "Primera de tres sonatinas para piano publicadas en 1820, en tres movimientos. Al Allegro inicial le siguen un Andante en fa mayor y un Rondó final con la indicación Allegro.",
+        "it": "Prima di tre sonatine per pianoforte pubblicate nel 1820, in tre movimenti. All’Allegro iniziale seguono un Andante in fa maggiore e un Rondò conclusivo con l’indicazione Allegro."
+      },
+      "titles": {
+        "de": "Sonatine C-Dur op. 20 Nr. 1",
+        "fr": "Sonatine en do majeur op. 20 n° 1",
+        "es": "Sonatina en do mayor op. 20 n.º 1",
+        "it": "Sonatina in do maggiore op. 20 n. 1"
+      }
+    },
+    "kuhlau-sonatina-op20-2": {
+      "original": "Sonatine G-Dur op. 20 Nr. 2",
+      "aliases": [
+        "クーラウ ソナチネ 作品20の2",
+        "Kuhlau Sonatina Op. 20 No. 2"
+      ],
+      "summary": {
+        "ja": "3楽章のピアノ・ソナチネで、1820年に出版された3曲の曲集の第2曲にあたります。ト長調の両端楽章の間に、変ホ長調の「アダージョ・エ・ソステヌート」が置かれ、終楽章には「アレグロ・スケルツァンド」と記されています。",
+        "en": "A three-movement piano sonatina, the second in a set of three published in 1820. Between the outer movements in G major stands an Adagio e sostenuto in E-flat major; the finale is marked Allegro scherzando.",
+        "de": "Eine dreisätzige Klaviersonatine, die zweite einer 1820 veröffentlichten Sammlung von drei Werken. Zwischen den Ecksätzen in G-Dur steht ein Adagio e sostenuto in Es-Dur; das Finale ist mit Allegro scherzando bezeichnet.",
+        "fr": "Sonatine pour piano en trois mouvements, la deuxième d’un recueil de trois publié en 1820. Entre les mouvements extrêmes en sol majeur se place un Adagio e sostenuto en mi bémol majeur ; le finale est noté Allegro scherzando.",
+        "es": "Sonatina para piano en tres movimientos, la segunda de una colección de tres publicada en 1820. Entre los movimientos extremos en sol mayor se sitúa un Adagio e sostenuto en mi bemol mayor; el final lleva la indicación Allegro scherzando.",
+        "it": "Sonatina per pianoforte in tre movimenti, la seconda di una raccolta di tre pubblicata nel 1820. Tra i movimenti esterni in sol maggiore si trova un Adagio e sostenuto in mi bemolle maggiore; il finale reca l’indicazione Allegro scherzando."
+      },
+      "titles": {
+        "de": "Sonatine G-Dur op. 20 Nr. 2",
+        "fr": "Sonatine en sol majeur op. 20 n° 2",
+        "es": "Sonatina en sol mayor op. 20 n.º 2",
+        "it": "Sonatina in sol maggiore op. 20 n. 2"
+      }
+    },
+    "kuhlau-sonatina-op20-3": {
+      "original": "Sonatine F-Dur op. 20 Nr. 3",
+      "aliases": [
+        "クーラウ ソナチネ 作品20の3",
+        "Kuhlau Sonatina Op. 20 No. 3"
+      ],
+      "summary": {
+        "ja": "1820年に出版された3曲のソナチネ集を締めくくる、3楽章のピアノ曲です。「アレグロ・コン・スピーリト」と変ロ長調のラルゲットに続く終楽章は、ポーランドの舞曲にもとづく「ポラッカ」です。",
+        "en": "This three-movement piano work closes a set of three sonatinas published in 1820. After an Allegro con spirito and a Larghetto in B-flat major, the finale is a polacca, a movement in the style of a Polish dance.",
+        "de": "Dieses dreisätzige Klavierwerk beschließt eine 1820 veröffentlichte Sammlung von drei Sonatinen. Auf ein Allegro con spirito und ein Larghetto in B-Dur folgt als Finale eine Polacca, ein Satz im Stil eines polnischen Tanzes.",
+        "fr": "Cette œuvre pour piano en trois mouvements clôt un recueil de trois sonatines publié en 1820. Après un Allegro con spirito et un Larghetto en si bémol majeur, le finale est une polacca, mouvement dans le style d’une danse polonaise.",
+        "es": "Esta obra para piano en tres movimientos cierra una colección de tres sonatinas publicada en 1820. Tras un Allegro con spirito y un Larghetto en si bemol mayor, el final es una polacca, un movimiento al estilo de una danza polaca.",
+        "it": "Questo brano per pianoforte in tre movimenti chiude una raccolta di tre sonatine pubblicata nel 1820. Dopo un Allegro con spirito e un Larghetto in si bemolle maggiore, il finale è una polacca, movimento nello stile di una danza polacca."
+      },
+      "titles": {
+        "de": "Sonatine F-Dur op. 20 Nr. 3",
+        "fr": "Sonatine en fa majeur op. 20 n° 3",
+        "es": "Sonatina en fa mayor op. 20 n.º 3",
+        "it": "Sonatina in fa maggiore op. 20 n. 3"
+      }
+    },
+    "kuhlau-sonatina-op55-1": {
+      "original": "Sonatine C-Dur op. 55 Nr. 1",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の1",
+        "Kuhlau Sonatina Op. 55 No. 1"
+      ],
+      "summary": {
+        "ja": "1823年に作曲され、同じ年にコペンハーゲンで出版された6曲のソナチネ集の第1曲です。アレグロとヴィヴァーチェの2つの楽章からなり、緩徐楽章はありません。",
+        "en": "The first of six piano sonatinas composed in 1823 and published in Copenhagen the same year. It has two movements, an Allegro and a Vivace, with no slow movement.",
+        "de": "Die erste von sechs Klaviersonatinen, komponiert 1823 und im selben Jahr in Kopenhagen veröffentlicht. Sie hat zwei Sätze, ein Allegro und ein Vivace, und keinen langsamen Satz.",
+        "fr": "Première de six sonatines pour piano composées en 1823 et publiées la même année à Copenhague. Elle comporte deux mouvements, un Allegro et un Vivace, sans mouvement lent.",
+        "es": "Primera de seis sonatinas para piano compuestas en 1823 y publicadas ese mismo año en Copenhague. Consta de dos movimientos, un Allegro y un Vivace, sin movimiento lento.",
+        "it": "Prima di sei sonatine per pianoforte composte nel 1823 e pubblicate lo stesso anno a Copenaghen. È in due movimenti, un Allegro e un Vivace, senza movimento lento."
+      },
+      "titles": {
+        "de": "Sonatine C-Dur op. 55 Nr. 1",
+        "fr": "Sonatine en do majeur op. 55 n° 1",
+        "es": "Sonatina en do mayor op. 55 n.º 1",
+        "it": "Sonatina in do maggiore op. 55 n. 1"
+      }
+    },
+    "kuhlau-sonatina-op55-2": {
+      "original": "Sonatine G-Dur op. 55 Nr. 2",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の2",
+        "Kuhlau Sonatina Op. 55 No. 2"
+      ],
+      "summary": {
+        "ja": "1823年に作曲された6曲のソナチネ集の第2曲で、3つの楽章からなるピアノ曲です。中央の楽章には「カンタービレ（歌うように）」とだけ記され、その前後にアレグレットの楽章が置かれています。",
+        "en": "The second of six piano sonatinas composed in 1823, in three movements. The middle movement is headed simply “Cantabile” (in a singing style) and is framed by two movements marked Allegretto.",
+        "de": "Die zweite von sechs 1823 komponierten Klaviersonatinen, in drei Sätzen. Der Mittelsatz ist nur mit „Cantabile“ (gesanglich) überschrieben und wird von zwei Allegretto-Sätzen umrahmt.",
+        "fr": "Deuxième de six sonatines pour piano composées en 1823, en trois mouvements. Le mouvement central porte pour seule indication « Cantabile » (chantant) et est encadré par deux mouvements notés Allegretto.",
+        "es": "Segunda de seis sonatinas para piano compuestas en 1823, en tres movimientos. El movimiento central lleva como única indicación «Cantabile» (cantando) y está enmarcado por dos movimientos con la indicación Allegretto.",
+        "it": "Seconda di sei sonatine per pianoforte composte nel 1823, in tre movimenti. Il movimento centrale reca la sola indicazione «Cantabile» ed è incorniciato da due movimenti segnati Allegretto."
+      },
+      "titles": {
+        "de": "Sonatine G-Dur op. 55 Nr. 2",
+        "fr": "Sonatine en sol majeur op. 55 n° 2",
+        "es": "Sonatina en sol mayor op. 55 n.º 2",
+        "it": "Sonatina in sol maggiore op. 55 n. 2"
+      }
+    },
+    "kuhlau-sonatina-op55-3": {
+      "original": "Sonatine C-Dur op. 55 Nr. 3",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の3",
+        "Kuhlau Sonatina Op. 55 No. 3"
+      ],
+      "summary": {
+        "ja": "「アレグロ・コン・スピーリト」と「アレグレット・グラツィオーソ」の2楽章からなるピアノ・ソナチネです。1823年に作曲・出版された作品55の第3曲で、この曲集にはハ長調の曲が3曲あります。",
+        "en": "A piano sonatina in two movements, Allegro con spirito and Allegretto grazioso. It is the third piece of Op. 55, composed and published in 1823, a set that contains three sonatinas in C major.",
+        "de": "Eine Klaviersonatine in zwei Sätzen, Allegro con spirito und Allegretto grazioso. Sie ist das dritte Stück des 1823 komponierten und veröffentlichten op. 55, einer Sammlung mit drei Sonatinen in C-Dur.",
+        "fr": "Sonatine pour piano en deux mouvements, Allegro con spirito et Allegretto grazioso. C’est la troisième pièce de l’op. 55, composé et publié en 1823, recueil qui contient trois sonatines en do majeur.",
+        "es": "Sonatina para piano en dos movimientos, Allegro con spirito y Allegretto grazioso. Es la tercera pieza del op. 55, compuesto y publicado en 1823, una colección que contiene tres sonatinas en do mayor.",
+        "it": "Sonatina per pianoforte in due movimenti, Allegro con spirito e Allegretto grazioso. È il terzo brano dell’op. 55, composta e pubblicata nel 1823, una raccolta che contiene tre sonatine in do maggiore."
+      },
+      "titles": {
+        "de": "Sonatine C-Dur op. 55 Nr. 3",
+        "fr": "Sonatine en do majeur op. 55 n° 3",
+        "es": "Sonatina en do mayor op. 55 n.º 3",
+        "it": "Sonatina in do maggiore op. 55 n. 3"
+      }
+    },
+    "kuhlau-sonatina-op55-4": {
+      "original": "Sonatine F-Dur op. 55 Nr. 4",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の4",
+        "Kuhlau Sonatina Op. 55 No. 4"
+      ],
+      "summary": {
+        "ja": "1823年に作曲されたピアノ・ソナチネで、作品55の6曲のうち、第2番とともに3つの楽章を持つ曲です。「アレグロ・ノン・タント」「アンダンテ・コン・エスプレッシオーネ」と進み、終楽章には「アラ・ポラッカ（ポーランド舞曲風に）」と記されています。",
+        "en": "A piano sonatina composed in 1823 and, with No. 2, one of the two sonatinas of Op. 55 that have three movements. An Allegro non tanto and an Andante con espressione lead to a finale marked “Alla Polacca” (in the style of a Polish dance).",
+        "de": "Eine 1823 komponierte Klaviersonatine und neben Nr. 2 eine der beiden dreisätzigen Sonatinen aus op. 55. Auf ein Allegro non tanto und ein Andante con espressione folgt ein Finale mit der Bezeichnung „Alla Polacca“ (im Stil eines polnischen Tanzes).",
+        "fr": "Sonatine pour piano composée en 1823 et, avec le n° 2, l’une des deux sonatines de l’op. 55 en trois mouvements. Un Allegro non tanto et un Andante con espressione mènent à un finale noté « Alla Polacca » (dans le style d’une danse polonaise).",
+        "es": "Sonatina para piano compuesta en 1823 y, junto con la n.º 2, una de las dos sonatinas del op. 55 en tres movimientos. Un Allegro non tanto y un Andante con espressione conducen a un final con la indicación «Alla Polacca» (al estilo de una danza polaca).",
+        "it": "Sonatina per pianoforte composta nel 1823 e, con la n. 2, una delle due sonatine dell’op. 55 in tre movimenti. Un Allegro non tanto e un Andante con espressione conducono a un finale segnato «Alla Polacca» (nello stile di una danza polacca)."
+      },
+      "titles": {
+        "de": "Sonatine F-Dur op. 55 Nr. 4",
+        "fr": "Sonatine en fa majeur op. 55 n° 4",
+        "es": "Sonatina en fa mayor op. 55 n.º 4",
+        "it": "Sonatina in fa maggiore op. 55 n. 4"
+      }
+    },
+    "kuhlau-sonatina-op55-5": {
+      "original": "Sonatine D-Dur op. 55 Nr. 5",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の5",
+        "Kuhlau Sonatina Op. 55 No. 5"
+      ],
+      "summary": {
+        "ja": "行進曲のテンポで始まる2楽章のピアノ・ソナチネです。1823年に作曲・出版された作品55の第5曲で、第1楽章に「テンポ・ディ・マルチャ」、第2楽章に「ヴィヴァーチェ・アッサイ」と記されています。",
+        "en": "A piano sonatina in two movements that opens in march time. It is the fifth piece of Op. 55, composed and published in 1823; the movements are marked Tempo di Marcia and Vivace assai.",
+        "de": "Eine zweisätzige Klaviersonatine, die im Marschtempo beginnt. Sie ist das fünfte Stück des 1823 komponierten und veröffentlichten op. 55; die Sätze sind mit Tempo di Marcia und Vivace assai bezeichnet.",
+        "fr": "Sonatine pour piano en deux mouvements qui s’ouvre sur un tempo de marche. C’est la cinquième pièce de l’op. 55, composé et publié en 1823 ; les mouvements sont notés Tempo di Marcia et Vivace assai.",
+        "es": "Sonatina para piano en dos movimientos que comienza en tiempo de marcha. Es la quinta pieza del op. 55, compuesto y publicado en 1823; los movimientos llevan las indicaciones Tempo di Marcia y Vivace assai.",
+        "it": "Sonatina per pianoforte in due movimenti che si apre a tempo di marcia. È il quinto brano dell’op. 55, composta e pubblicata nel 1823; i movimenti sono segnati Tempo di Marcia e Vivace assai."
+      },
+      "titles": {
+        "de": "Sonatine D-Dur op. 55 Nr. 5",
+        "fr": "Sonatine en ré majeur op. 55 n° 5",
+        "es": "Sonatina en re mayor op. 55 n.º 5",
+        "it": "Sonatina in re maggiore op. 55 n. 5"
+      }
+    },
+    "kuhlau-sonatina-op55-6": {
+      "original": "Sonatine C-Dur op. 55 Nr. 6",
+      "aliases": [
+        "クーラウ ソナチネ 作品55の6",
+        "Kuhlau Sonatina Op. 55 No. 6"
+      ],
+      "summary": {
+        "ja": "1823年に作曲・出版された6曲のソナチネ集の最後の曲で、2つの楽章からなります。「アレグロ・マエストーソ」の第1楽章のあと、トリオとコーダの付いたメヌエットで曲を閉じます。",
+        "en": "The last of six piano sonatinas composed and published in 1823, in two movements. An Allegro maestoso is followed by a closing minuet with trio and coda.",
+        "de": "Die letzte von sechs 1823 komponierten und veröffentlichten Klaviersonatinen, in zwei Sätzen. Auf ein Allegro maestoso folgt zum Abschluss ein Menuett mit Trio und Coda.",
+        "fr": "Dernière de six sonatines pour piano composées et publiées en 1823, en deux mouvements. Un Allegro maestoso est suivi, pour conclure, d’un menuet avec trio et coda.",
+        "es": "Última de seis sonatinas para piano compuestas y publicadas en 1823, en dos movimientos. Tras un Allegro maestoso, concluye con un minueto con trío y coda.",
+        "it": "Ultima di sei sonatine per pianoforte composte e pubblicate nel 1823, in due movimenti. A un Allegro maestoso segue, in chiusura, un minuetto con trio e coda."
+      },
+      "titles": {
+        "de": "Sonatine C-Dur op. 55 Nr. 6",
+        "fr": "Sonatine en do majeur op. 55 n° 6",
+        "es": "Sonatina en do mayor op. 55 n.º 6",
+        "it": "Sonatina in do maggiore op. 55 n. 6"
+      }
+    },
+    "bach-inventions-sinfonias-bwv772-801": {
+      "original": "Inventionen und Sinfonien BWV 772–801",
+      "aliases": [
+        "2声のインヴェンション",
+        "3声のシンフォニア",
+        "インベンション",
+        "Two-Part Inventions",
+        "Three-Part Inventions"
+      ],
+      "summary": {
+        "ja": "2声のインヴェンション15曲と3声のシンフォニア15曲からなる鍵盤楽器のための曲集で、自筆の清書譜には1723年の日付があります。その多くは、もとは息子ヴィルヘルム・フリーデマンのための音楽帳に「プレアンブルム」「ファンタジア」の名で書かれていました。",
+        "en": "A collection for keyboard of 15 two-part inventions and 15 three-part sinfonias; Bach’s autograph fair copy is dated 1723. Most of the pieces first appeared as “Praeambula” and “Fantasias” in the notebook for his son Wilhelm Friedemann.",
+        "de": "Eine Sammlung für Tasteninstrument mit 15 zweistimmigen Inventionen und 15 dreistimmigen Sinfonien; Bachs autographe Reinschrift ist auf 1723 datiert. Zuvor standen die meisten Stücke als „Praeambula“ und „Fantasien“ im Klavierbüchlein für seinen Sohn Wilhelm Friedemann.",
+        "fr": "Recueil pour clavier de 15 inventions à deux voix et 15 sinfonies à trois voix ; la mise au net autographe de Bach est datée de 1723. La plupart de ces pièces figuraient d’abord, sous les noms de « Praeambula » et « Fantasias », dans le petit livre de clavier destiné à son fils Wilhelm Friedemann.",
+        "es": "Colección para teclado de 15 invenciones a dos voces y 15 sinfonías a tres voces; la copia en limpio autógrafa de Bach está fechada en 1723. La mayoría de las piezas figuraba antes, con los nombres de «Praeambula» y «Fantasias», en el cuaderno de teclado para su hijo Wilhelm Friedemann.",
+        "it": "Raccolta per tastiera di 15 invenzioni a due voci e 15 sinfonie a tre voci; la bella copia autografa di Bach è datata 1723. La maggior parte dei brani compariva in precedenza, con i nomi di «Praeambula» e «Fantasias», nel quaderno per tastiera destinato al figlio Wilhelm Friedemann."
+      },
+      "titles": {
+        "de": "Inventionen und Sinfonien",
+        "fr": "Inventions et sinfonies",
+        "es": "Invenciones y sinfonías",
+        "it": "Invenzioni e sinfonie"
+      }
+    },
+    "chopin-etudes-op10": {
+      "original": "12 Études op. 10",
+      "aliases": [
+        "ショパン エチュード 作品10",
+        "別れの曲",
+        "革命",
+        "黒鍵",
+        "Tristesse",
+        "Revolutionary",
+        "Black Keys"
+      ],
+      "summary": {
+        "ja": "1829〜32年に作曲され、1833年に出版された12曲の練習曲集で、フランツ・リストに献呈されました。第3番「別れの曲」、第5番「黒鍵」、第12番「革命」などの呼び名は、ショパン自身が付けたものではありません。",
+        "en": "A set of 12 studies for piano composed in 1829–32, published in 1833 and dedicated to Franz Liszt. Nicknames such as “Tristesse” (No. 3), “Black Keys” (No. 5) and “Revolutionary” (No. 12) are not Chopin’s own.",
+        "de": "Eine Sammlung von 12 Klavieretüden, komponiert 1829–32, 1833 veröffentlicht und Franz Liszt gewidmet. Beinamen wie „Tristesse“ (Nr. 3), „Schwarze Tasten“ (Nr. 5) und „Revolutionsetüde“ (Nr. 12) stammen nicht von Chopin selbst.",
+        "fr": "Recueil de 12 études pour piano composées en 1829–1832, publiées en 1833 et dédiées à Franz Liszt. Les surnoms comme « Tristesse » (n° 3), « Touches noires » (n° 5) et « Révolutionnaire » (n° 12) ne sont pas de Chopin.",
+        "es": "Colección de 12 estudios para piano compuestos en 1829–1832, publicados en 1833 y dedicados a Franz Liszt. Sobrenombres como «Tristeza» (n.º 3), «Teclas negras» (n.º 5) y «Revolucionario» (n.º 12) no son del propio Chopin.",
+        "it": "Raccolta di 12 studi per pianoforte composti nel 1829–1832, pubblicati nel 1833 e dedicati a Franz Liszt. Soprannomi come «Tristezza» (n. 3), «Tasti neri» (n. 5) e «Rivoluzionario» (n. 12) non sono di Chopin."
+      },
+      "titles": {
+        "de": "12 Etüden op. 10",
+        "fr": "12 Études op. 10",
+        "es": "12 estudios op. 10",
+        "it": "12 studi op. 10"
+      }
+    },
+    "chopin-etudes-op25": {
+      "original": "12 Études op. 25",
+      "aliases": [
+        "ショパン エチュード 作品25",
+        "木枯らし",
+        "エオリアン・ハープ",
+        "Winter Wind",
+        "Aeolian Harp"
+      ],
+      "summary": {
+        "ja": "1837年に出版された12曲の練習曲集です。ショパンの2つ目の練習曲集で、作品10がフランツ・リストに献呈されたのに対し、こちらはマリー・ダグー伯爵夫人に献呈されました。第11番は「木枯らし」の名で知られます。",
+        "en": "A set of 12 studies for piano published in 1837, Chopin’s second such collection. While Op. 10 is dedicated to Franz Liszt, this set is dedicated to Countess Marie d’Agoult. No. 11 is known as “Winter Wind”.",
+        "de": "Eine 1837 veröffentlichte Sammlung von 12 Klavieretüden, Chopins zweite dieser Art. Während op. 10 Franz Liszt gewidmet ist, trägt diese Sammlung eine Widmung an Gräfin Marie d’Agoult. Nr. 11 ist als „Winterwind“ bekannt.",
+        "fr": "Recueil de 12 études pour piano publié en 1837, le deuxième de Chopin dans ce genre. Alors que l’op. 10 est dédié à Franz Liszt, celui-ci est dédié à la comtesse Marie d’Agoult. Le n° 11 est connu sous le nom de « Vent d’hiver ».",
+        "es": "Colección de 12 estudios para piano publicada en 1837, la segunda de Chopin en este género. Mientras que el op. 10 está dedicado a Franz Liszt, esta lo está a la condesa Marie d’Agoult. El n.º 11 se conoce como «Viento de invierno».",
+        "it": "Raccolta di 12 studi per pianoforte pubblicata nel 1837, la seconda di Chopin in questo genere. Mentre l’op. 10 è dedicata a Franz Liszt, questa è dedicata alla contessa Marie d’Agoult. Il n. 11 è noto come «Vento d’inverno»."
+      },
+      "titles": {
+        "de": "12 Etüden op. 25",
+        "fr": "12 Études op. 25",
+        "es": "12 estudios op. 25",
+        "it": "12 studi op. 25"
+      }
+    },
+    "chopin-fantaisie-impromptu-op66": {
+      "original": "Fantaisie-Impromptu cis-Moll op. posth. 66",
+      "aliases": [
+        "幻想即興曲",
+        "Fantaisie-Impromptu",
+        "Fantasie Impromptu"
+      ],
+      "summary": {
+        "ja": "ショパンが生前に出版しなかったピアノ曲で、没後の1855年にユリアン・フォンタナの手で世に出ました。フォンタナは未出版のピアノ曲23曲を作品66〜73にまとめており、この曲はその最初の番号にあたります。",
+        "en": "A piano piece that Chopin left unpublished; it was issued by Julian Fontana in 1855, after the composer’s death. Fontana grouped 23 unpublished piano pieces as Opp. 66–73, and this work bears the first of those numbers.",
+        "de": "Ein Klavierstück, das Chopin unveröffentlicht ließ; Julian Fontana gab es 1855 nach dem Tod des Komponisten heraus. Fontana fasste 23 unveröffentlichte Klavierstücke als op. 66–73 zusammen, und dieses Werk trägt die erste dieser Nummern.",
+        "fr": "Pièce pour piano que Chopin laissa inédite ; Julian Fontana la publia en 1855, après la mort du compositeur. Fontana regroupa 23 pièces pour piano inédites sous les numéros d’opus 66 à 73, et cette œuvre porte le premier d’entre eux.",
+        "es": "Pieza para piano que Chopin dejó inédita; Julian Fontana la publicó en 1855, tras la muerte del compositor. Fontana agrupó 23 piezas para piano inéditas como op. 66–73, y esta obra lleva el primero de esos números.",
+        "it": "Brano per pianoforte che Chopin lasciò inedito; Julian Fontana lo pubblicò nel 1855, dopo la morte del compositore. Fontana raggruppò 23 brani pianistici inediti come op. 66–73, e quest’opera porta il primo di quei numeri."
+      },
+      "titles": {
+        "de": "Fantaisie-Impromptu cis-Moll",
+        "fr": "Fantaisie-Impromptu en do dièse mineur",
+        "es": "Fantasía-Impromptu en do sostenido menor",
+        "it": "Fantasia-Improvviso in do diesis minore"
+      }
+    },
+    "chopin-nocturnes-op9": {
+      "original": "Trois Nocturnes op. 9",
+      "aliases": [
+        "ショパン ノクターン 第1番 第2番 第3番",
+        "ノクターン第2番",
+        "Nocturne Op. 9 No. 2",
+        "Nocturnes"
+      ],
+      "summary": {
+        "ja": "1832年に出版された3曲の夜想曲集で、ピアニストのマリー・プレイエルに献呈されました。変ロ短調の第1番、変ホ長調の第2番、ロ長調の第3番からなります。",
+        "en": "A set of three nocturnes for piano, published in 1832 and dedicated to the pianist Marie Pleyel. No. 1 is in B-flat minor, No. 2 in E-flat major and No. 3 in B major.",
+        "de": "Eine Sammlung von drei Nocturnes für Klavier, 1832 veröffentlicht und der Pianistin Marie Pleyel gewidmet. Nr. 1 steht in b-Moll, Nr. 2 in Es-Dur und Nr. 3 in H-Dur.",
+        "fr": "Recueil de trois nocturnes pour piano, publié en 1832 et dédié à la pianiste Marie Pleyel. Le n° 1 est en si bémol mineur, le n° 2 en mi bémol majeur et le n° 3 en si majeur.",
+        "es": "Colección de tres nocturnos para piano, publicada en 1832 y dedicada a la pianista Marie Pleyel. El n.º 1 está en si bemol menor, el n.º 2 en mi bemol mayor y el n.º 3 en si mayor.",
+        "it": "Raccolta di tre notturni per pianoforte, pubblicata nel 1832 e dedicata alla pianista Marie Pleyel. Il n. 1 è in si bemolle minore, il n. 2 in mi bemolle maggiore e il n. 3 in si maggiore."
+      },
+      "titles": {
+        "de": "Drei Nocturnes",
+        "fr": "Trois nocturnes",
+        "es": "Tres nocturnos",
+        "it": "Tre notturni"
+      }
+    },
+    "beethoven-fur-elise-woo59": {
+      "original": "Klavierstück a-Moll WoO 59 „Für Elise“",
+      "aliases": [
+        "エリーゼのために",
+        "Für Elise",
+        "Fur Elise",
+        "Bagatelle in A minor"
+      ],
+      "summary": {
+        "ja": "1810年に書かれたイ短調のピアノ小品で、作曲者の死後、1867年にルートヴィヒ・ノールが出版しました。題名はノールが見たという自筆譜によるものですが、その譜は失われており、「エリーゼ」が誰かは分かっていません。",
+        "en": "A short piano piece in A minor written in 1810 and published after the composer’s death by Ludwig Nohl in 1867. The title comes from an autograph Nohl said he had seen; it is now lost, and who “Elise” was is not known.",
+        "de": "Ein kurzes Klavierstück in a-Moll aus dem Jahr 1810, das Ludwig Nohl 1867 nach dem Tod des Komponisten veröffentlichte. Der Titel beruht auf einem Autograph, das Nohl nach eigener Angabe gesehen hatte; es ist verschollen, und wer „Elise“ war, ist nicht bekannt.",
+        "fr": "Courte pièce pour piano en la mineur écrite en 1810 et publiée en 1867 par Ludwig Nohl, après la mort du compositeur. Le titre provient d’un autographe que Nohl disait avoir vu ; celui-ci est perdu, et l’on ignore qui était « Élise ».",
+        "es": "Pieza breve para piano en la menor escrita en 1810 y publicada en 1867 por Ludwig Nohl, tras la muerte del compositor. El título procede de un autógrafo que Nohl decía haber visto; hoy está perdido y no se sabe quién era «Elisa».",
+        "it": "Breve brano per pianoforte in la minore scritto nel 1810 e pubblicato nel 1867 da Ludwig Nohl, dopo la morte del compositore. Il titolo deriva da un autografo che Nohl diceva di aver visto; oggi è perduto e non si sa chi fosse «Elisa»."
+      },
+      "titles": {
+        "de": "Klavierstück a-Moll „Für Elise“",
+        "fr": "La Lettre à Élise",
+        "es": "Para Elisa",
+        "it": "Per Elisa"
+      }
+    },
+    "mozart-fantasia-k397": {
+      "original": "Fantasie d-Moll KV 397",
+      "aliases": [
+        "モーツァルト 幻想曲 K.397",
+        "Fantasie d-Moll",
+        "Fantasy No. 3"
+      ],
+      "summary": {
+        "ja": "作曲者の死後、1804年に出版されたピアノのための幻想曲です。アンダンテで始まり、アダージョを経て、ニ長調のアレグレットで終わりますが、最後の10小節はアウグスト・エーバーハルト・ミュラーが書き足したものと考えられています。",
+        "en": "A fantasia for piano published in 1804, after the composer’s death. It begins Andante, moves to an Adagio and ends with an Allegretto in D major; the last ten bars are believed to have been added by August Eberhard Müller.",
+        "de": "Eine Fantasie für Klavier, 1804 nach dem Tod des Komponisten veröffentlicht. Sie beginnt mit einem Andante, führt zu einem Adagio und endet mit einem Allegretto in D-Dur; die letzten zehn Takte stammen vermutlich von August Eberhard Müller.",
+        "fr": "Fantaisie pour piano publiée en 1804, après la mort du compositeur. Elle commence par un Andante, passe à un Adagio et s’achève par un Allegretto en ré majeur ; les dix dernières mesures auraient été ajoutées par August Eberhard Müller.",
+        "es": "Fantasía para piano publicada en 1804, tras la muerte del compositor. Comienza con un Andante, pasa a un Adagio y termina con un Allegretto en re mayor; se cree que los diez últimos compases fueron añadidos por August Eberhard Müller.",
+        "it": "Fantasia per pianoforte pubblicata nel 1804, dopo la morte del compositore. Inizia con un Andante, passa a un Adagio e termina con un Allegretto in re maggiore; si ritiene che le ultime dieci battute siano state aggiunte da August Eberhard Müller."
+      },
+      "titles": {
+        "de": "Fantasie d-Moll",
+        "fr": "Fantaisie en ré mineur",
+        "es": "Fantasía en re menor",
+        "it": "Fantasia in re minore"
+      }
+    },
+    "mozart-piano-sonata-k330": {
+      "original": "Klaviersonate C-Dur KV 330",
+      "aliases": [
+        "ピアノ・ソナタ第10番",
+        "Piano Sonata No. 10"
+      ],
+      "summary": {
+        "ja": "1784年にウィーンのアルタリア社から、K.331・K.332とともに出版された3楽章のピアノ・ソナタです。「アレグロ・モデラート」「アンダンテ・カンタービレ」「アレグレット」の順に進み、1783年の自筆譜が残っています。",
+        "en": "A three-movement piano sonata published by Artaria in Vienna in 1784 together with K. 331 and K. 332. Its movements are marked Allegro moderato, Andante cantabile and Allegretto, and an autograph of 1783 survives.",
+        "de": "Eine dreisätzige Klaviersonate, 1784 zusammen mit KV 331 und KV 332 bei Artaria in Wien erschienen. Die Sätze sind mit Allegro moderato, Andante cantabile und Allegretto bezeichnet; ein Autograph von 1783 ist erhalten.",
+        "fr": "Sonate pour piano en trois mouvements publiée en 1784 à Vienne chez Artaria, avec les sonates K. 331 et K. 332. Les mouvements sont notés Allegro moderato, Andante cantabile et Allegretto, et un autographe de 1783 est conservé.",
+        "es": "Sonata para piano en tres movimientos publicada en 1784 en Viena por Artaria, junto con las sonatas K. 331 y K. 332. Los movimientos llevan las indicaciones Allegro moderato, Andante cantabile y Allegretto, y se conserva un autógrafo de 1783.",
+        "it": "Sonata per pianoforte in tre movimenti pubblicata nel 1784 a Vienna da Artaria, insieme alle sonate K. 331 e K. 332. I movimenti sono segnati Allegro moderato, Andante cantabile e Allegretto, e si conserva un autografo del 1783."
+      },
+      "titles": {
+        "de": "Klaviersonate C-Dur KV 330",
+        "fr": "Sonate pour piano en do majeur K. 330",
+        "es": "Sonata para piano en do mayor K. 330",
+        "it": "Sonata per pianoforte in do maggiore K. 330"
+      }
+    },
+    "mozart-piano-sonata-k332": {
+      "original": "Klaviersonate F-Dur KV 332",
+      "aliases": [
+        "ピアノ・ソナタ第12番",
+        "Piano Sonata No. 12"
+      ],
+      "summary": {
+        "ja": "アレグロ、アダージョ、アレグロ・アッサイの3楽章からなるピアノ・ソナタです。1784年にウィーンのアルタリア社が「作品6」として出版した3曲のソナタの第3曲で、同じ曲集には「トルコ行進曲付き」K.331も入っています。",
+        "en": "A piano sonata in three movements: Allegro, Adagio and Allegro assai. It is the third of the three sonatas published by Artaria in Vienna in 1784 as “Oeuvre VI”, a set that also contains the “Alla Turca” Sonata, K. 331.",
+        "de": "Eine Klaviersonate in drei Sätzen: Allegro, Adagio und Allegro assai. Sie ist die dritte der drei Sonaten, die 1784 bei Artaria in Wien als „Oeuvre VI“ erschienen; zu dieser Sammlung gehört auch die Sonate „Alla Turca“ KV 331.",
+        "fr": "Sonate pour piano en trois mouvements : Allegro, Adagio et Allegro assai. C’est la troisième des trois sonates publiées en 1784 à Vienne chez Artaria comme « Oeuvre VI », recueil qui contient aussi la sonate « Alla Turca », K. 331.",
+        "es": "Sonata para piano en tres movimientos: Allegro, Adagio y Allegro assai. Es la tercera de las tres sonatas publicadas en 1784 en Viena por Artaria como «Oeuvre VI», colección que incluye también la sonata «Alla Turca», K. 331.",
+        "it": "Sonata per pianoforte in tre movimenti: Allegro, Adagio e Allegro assai. È la terza delle tre sonate pubblicate nel 1784 a Vienna da Artaria come «Oeuvre VI», raccolta che comprende anche la sonata «Alla Turca», K. 331."
+      },
+      "titles": {
+        "de": "Klaviersonate F-Dur KV 332",
+        "fr": "Sonate pour piano en fa majeur K. 332",
+        "es": "Sonata para piano en fa mayor K. 332",
+        "it": "Sonata per pianoforte in fa maggiore K. 332"
+      }
+    },
+    "debussy-deux-arabesques": {
+      "original": "Deux arabesques",
+      "aliases": [
+        "アラベスク第1番",
+        "アラベスク第2番",
+        "Arabesque No. 1",
+        "Two Arabesques"
+      ],
+      "summary": {
+        "ja": "1891年に出版された、ピアノのための2曲の小品です。第1番はホ長調で「アンダンティーノ・コン・モート」、第2番はト長調で「アレグレット・スケルツァンド」と記されています。",
+        "en": "Two short pieces for piano, published in 1891. The first is in E major and marked Andantino con moto; the second is in G major and marked Allegretto scherzando.",
+        "de": "Zwei kurze Klavierstücke, 1891 veröffentlicht. Das erste steht in E-Dur und ist mit Andantino con moto bezeichnet, das zweite in G-Dur mit Allegretto scherzando.",
+        "fr": "Deux courtes pièces pour piano, publiées en 1891. La première, en mi majeur, est notée Andantino con moto ; la seconde, en sol majeur, Allegretto scherzando.",
+        "es": "Dos piezas breves para piano, publicadas en 1891. La primera, en mi mayor, lleva la indicación Andantino con moto; la segunda, en sol mayor, Allegretto scherzando.",
+        "it": "Due brevi pezzi per pianoforte, pubblicati nel 1891. Il primo, in mi maggiore, è segnato Andantino con moto; il secondo, in sol maggiore, Allegretto scherzando."
+      },
+      "titles": {
+        "de": "Zwei Arabesken",
+        "fr": "Deux arabesques",
+        "es": "Dos arabescos",
+        "it": "Due arabeschi"
+      }
+    },
+    "schumann-carnaval-op9": {
+      "original": "Carnaval. Scènes mignonnes sur quatre notes op. 9",
+      "aliases": [
+        "シューマン 謝肉祭",
+        "Carnaval",
+        "Scènes mignonnes sur quatre notes"
+      ],
+      "summary": {
+        "ja": "1837年に出版されたピアノ曲集で、ヴァイオリン奏者カロル・リピンスキに献呈されました。「4つの音による小さな情景」という副題を持ち、ドイツ語の音名でつづると町の名 Asch（アッシュ）になる音の並びが使われています。",
+        "en": "A collection of piano pieces published in 1837 and dedicated to the violinist Karol Lipiński. Its subtitle means “little scenes on four notes”: the notes spell Asch, the name of a town, in German note names.",
+        "de": "Eine Sammlung von Klavierstücken, 1837 veröffentlicht und dem Geiger Karol Lipiński gewidmet. Der Untertitel bedeutet „kleine Szenen über vier Noten“; die verwendeten Tonnamen ergeben den Namen der Stadt Asch.",
+        "fr": "Recueil de pièces pour piano publié en 1837 et dédié au violoniste Karol Lipiński. Il porte le sous-titre « Scènes mignonnes sur quatre notes » : en notation allemande, ces notes forment le nom de la ville d’Asch.",
+        "es": "Colección de piezas para piano publicada en 1837 y dedicada al violinista Karol Lipiński. Su subtítulo significa «pequeñas escenas sobre cuatro notas»: en la notación alemana, esas notas forman el nombre de la ciudad de Asch.",
+        "it": "Raccolta di pezzi per pianoforte pubblicata nel 1837 e dedicata al violinista Karol Lipiński. Il sottotitolo significa «piccole scene su quattro note»: nella notazione tedesca quelle note formano il nome della città di Asch."
+      },
+      "titles": {
+        "de": "Carnaval",
+        "fr": "Carnaval",
+        "es": "Carnaval",
+        "it": "Carnaval"
+      }
+    },
+    "schumann-arabeske-op18": {
+      "original": "Arabeske C-Dur op. 18",
+      "aliases": [
+        "シューマン アラベスク",
+        "Arabesque",
+        "Arabeske"
+      ],
+      "summary": {
+        "ja": "1839年にウィーンのメケッティ社から出版されたピアノ小品で、マクセンの少佐夫人（Friederike Serre）に献呈されました。ハ長調の主部の間に「ミノーレ」と題した2つの部分をはさみ、「終わりに」と記された結びで閉じます。",
+        "en": "A short piano piece published by Mechetti in Vienna in 1839 and dedicated to Friederike Serre of Maxen, a major’s wife. Two sections headed “Minore” alternate with the main section in C major, and the piece ends with an epilogue marked “Zum Schluss” (in conclusion).",
+        "de": "Ein kurzes Klavierstück, 1839 bei Mechetti in Wien erschienen und der Majorin Friederike Serre auf Maxen gewidmet. Zwei mit „Minore“ überschriebene Abschnitte wechseln mit dem Hauptteil in C-Dur ab; das Stück endet mit einem Epilog „Zum Schluss“.",
+        "fr": "Courte pièce pour piano publiée en 1839 à Vienne chez Mechetti et dédiée à Friederike Serre, de Maxen, épouse d’un major. Deux sections intitulées « Minore » alternent avec la partie principale en do majeur, et la pièce s’achève par un épilogue noté « Zum Schluss » (pour conclure).",
+        "es": "Pieza breve para piano publicada en 1839 en Viena por Mechetti y dedicada a Friederike Serre, de Maxen, esposa de un mayor. Dos secciones tituladas «Minore» alternan con la parte principal en do mayor, y la pieza termina con un epílogo con la indicación «Zum Schluss» (para concluir).",
+        "it": "Breve brano per pianoforte pubblicato nel 1839 a Vienna da Mechetti e dedicato a Friederike Serre, di Maxen, moglie di un maggiore. Due sezioni intitolate «Minore» si alternano alla parte principale in do maggiore, e il brano termina con un epilogo segnato «Zum Schluss» (per concludere)."
+      },
+      "titles": {
+        "de": "Arabeske C-Dur",
+        "fr": "Arabesque en do majeur",
+        "es": "Arabesco en do mayor",
+        "it": "Arabesque in do maggiore"
+      }
+    },
+    "schubert-moments-musicaux-d780": {
+      "original": "Moments musicaux op. 94 D 780",
+      "aliases": [
+        "楽興の時第3番",
+        "6つの楽興の時",
+        "Six moments musicaux",
+        "Moment musical No. 3"
+      ],
+      "summary": {
+        "ja": "ピアノのための6曲の小品集で、1828年にウィーンのライデスドルフ社から出版されました。ヘ短調の第3番は、この曲集に入る前の1823年に「ロシアの歌（エール・リュス）」の題で出版されていました。",
+        "en": "A set of six short pieces for piano, published by Leidesdorf in Vienna in 1828. No. 3, in F minor, had already appeared in print in 1823 under the title “Air russe” (Russian Air).",
+        "de": "Eine Sammlung von sechs kurzen Klavierstücken, 1828 bei Leidesdorf in Wien erschienen. Nr. 3 in f-Moll war bereits 1823 unter dem Titel „Air russe“ (Russische Weise) im Druck erschienen.",
+        "fr": "Recueil de six courtes pièces pour piano, publié en 1828 à Vienne chez Leidesdorf. Le n° 3, en fa mineur, avait déjà paru en 1823 sous le titre « Air russe ».",
+        "es": "Colección de seis piezas breves para piano, publicada en 1828 en Viena por Leidesdorf. El n.º 3, en fa menor, ya había aparecido en 1823 con el título «Air russe» (Aire ruso).",
+        "it": "Raccolta di sei brevi pezzi per pianoforte, pubblicata nel 1828 a Vienna da Leidesdorf. Il n. 3, in fa minore, era già apparso nel 1823 con il titolo «Air russe» (Aria russa)."
+      },
+      "titles": {
+        "de": "Moments musicaux",
+        "fr": "Moments musicaux",
+        "es": "Momentos musicales",
+        "it": "Momenti musicali"
+      }
+    },
+    "mendelssohn-rondo-capriccioso-op14": {
+      "original": "Rondo capriccioso op. 14",
+      "aliases": [
+        "ロンド・カプリッチョーソ",
+        "ロンドカプリチオーソ",
+        "Rondo capriccioso"
+      ],
+      "summary": {
+        "ja": "1828年に「エチュード」として書かれた曲を、1830年に改訂し、ゆるやかな序奏を加えて現在の題名にしたピアノ曲です。ホ長調のアンダンテに、ホ短調のプレストが続きます。",
+        "en": "A piano piece written in 1828 as an “Etude” and revised in 1830, when Mendelssohn added a slow introduction and gave it its present title. An Andante in E major leads to a Presto in E minor.",
+        "de": "Ein Klavierstück, das 1828 als „Etude“ entstand und 1830 überarbeitet wurde; dabei fügte Mendelssohn eine langsame Einleitung hinzu und gab ihm den heutigen Titel. Auf ein Andante in E-Dur folgt ein Presto in e-Moll.",
+        "fr": "Pièce pour piano écrite en 1828 sous le titre d’« Etude » et révisée en 1830, lorsque Mendelssohn y ajouta une introduction lente et lui donna son titre actuel. Un Andante en mi majeur conduit à un Presto en mi mineur.",
+        "es": "Pieza para piano escrita en 1828 con el título de «Etude» y revisada en 1830, cuando Mendelssohn le añadió una introducción lenta y le dio su título actual. Un Andante en mi mayor conduce a un Presto en mi menor.",
+        "it": "Brano per pianoforte scritto nel 1828 con il titolo di «Etude» e rivisto nel 1830, quando Mendelssohn vi aggiunse un’introduzione lenta e gli diede il titolo attuale. Un Andante in mi maggiore conduce a un Presto in mi minore."
+      },
+      "titles": {
+        "de": "Rondo capriccioso",
+        "fr": "Rondo capriccioso",
+        "es": "Rondó caprichoso",
+        "it": "Rondò capriccioso"
+      }
+    },
+    "brahms-intermezzi-op117": {
+      "original": "Drei Intermezzi op. 117",
+      "aliases": [
+        "ブラームス 間奏曲 作品117",
+        "インテルメッツォ",
+        "Three Intermezzi"
+      ],
+      "summary": {
+        "ja": "1892年に作曲され、同じ年に出版された3曲のピアノ小品集です。変ホ長調の第1番には、ヘルダーの民謡集にあるスコットランドの歌の2行が掲げられています。3曲とも速度標語は「アンダンテ」で始まります。",
+        "en": "A set of three short piano pieces, composed and published in 1892. No. 1, in E-flat major, is headed by two lines of a Scottish song from Herder’s collection of folk songs. All three tempo markings begin with “Andante”.",
+        "de": "Eine Sammlung von drei kurzen Klavierstücken, 1892 komponiert und veröffentlicht. Nr. 1 in Es-Dur sind zwei Zeilen eines schottischen Liedes aus Herders Volksliedern vorangestellt. Alle drei Tempobezeichnungen beginnen mit „Andante“.",
+        "fr": "Recueil de trois courtes pièces pour piano, composé et publié en 1892. Le n° 1, en mi bémol majeur, porte en exergue deux vers d’une chanson écossaise tirée du recueil de chants populaires de Herder. Les trois indications de tempo commencent par « Andante ».",
+        "es": "Colección de tres piezas breves para piano, compuesta y publicada en 1892. El n.º 1, en mi bemol mayor, va encabezado por dos versos de una canción escocesa de la colección de cantos populares de Herder. Las tres indicaciones de tempo comienzan con «Andante».",
+        "it": "Raccolta di tre brevi pezzi per pianoforte, composta e pubblicata nel 1892. Il n. 1, in mi bemolle maggiore, reca in epigrafe due versi di una canzone scozzese dalla raccolta di canti popolari di Herder. Tutte e tre le indicazioni di tempo iniziano con «Andante»."
+      },
+      "titles": {
+        "de": "Drei Intermezzi",
+        "fr": "Trois intermezzi",
+        "es": "Tres intermezzi",
+        "it": "Tre intermezzi"
+      }
     }
   }
 }

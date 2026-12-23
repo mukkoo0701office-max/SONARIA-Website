@@ -10651,6 +10651,678 @@
       "source": "workText:mendelssohn-string-symphony-10",
       "sourceHash": "d92418c49a8aecbd",
       "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-1",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op20-1",
+      "sourceHash": "b9590e2c70547edd",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-1",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op20-1",
+      "sourceHash": "b9590e2c70547edd",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-1",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op20-1",
+      "sourceHash": "b9590e2c70547edd",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-1",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op20-1",
+      "sourceHash": "b9590e2c70547edd",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-2",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op20-2",
+      "sourceHash": "f11b7bbbf806dffa",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-2",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op20-2",
+      "sourceHash": "f11b7bbbf806dffa",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-2",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op20-2",
+      "sourceHash": "f11b7bbbf806dffa",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-2",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op20-2",
+      "sourceHash": "f11b7bbbf806dffa",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-3",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op20-3",
+      "sourceHash": "d97f9be8fe4d4c16",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-3",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op20-3",
+      "sourceHash": "d97f9be8fe4d4c16",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-3",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op20-3",
+      "sourceHash": "d97f9be8fe4d4c16",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op20-3",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op20-3",
+      "sourceHash": "d97f9be8fe4d4c16",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-1",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-1",
+      "sourceHash": "b9625a5e55ac1906",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-1",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-1",
+      "sourceHash": "b9625a5e55ac1906",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-1",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-1",
+      "sourceHash": "b9625a5e55ac1906",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-1",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-1",
+      "sourceHash": "b9625a5e55ac1906",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-2",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-2",
+      "sourceHash": "4ba9b76c5096961b",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-2",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-2",
+      "sourceHash": "4ba9b76c5096961b",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-2",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-2",
+      "sourceHash": "4ba9b76c5096961b",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-2",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-2",
+      "sourceHash": "4ba9b76c5096961b",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-3",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-3",
+      "sourceHash": "8c9e333a483881b9",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-3",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-3",
+      "sourceHash": "8c9e333a483881b9",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-3",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-3",
+      "sourceHash": "8c9e333a483881b9",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-3",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-3",
+      "sourceHash": "8c9e333a483881b9",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-4",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-4",
+      "sourceHash": "63103752aeee5039",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-4",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-4",
+      "sourceHash": "63103752aeee5039",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-4",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-4",
+      "sourceHash": "63103752aeee5039",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-4",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-4",
+      "sourceHash": "63103752aeee5039",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-5",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-5",
+      "sourceHash": "961d535db5428d79",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-5",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-5",
+      "sourceHash": "961d535db5428d79",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-5",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-5",
+      "sourceHash": "961d535db5428d79",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-5",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-5",
+      "sourceHash": "961d535db5428d79",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-6",
+      "locale": "de",
+      "source": "workText:kuhlau-sonatina-op55-6",
+      "sourceHash": "661c51d4a5d700b2",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-6",
+      "locale": "fr",
+      "source": "workText:kuhlau-sonatina-op55-6",
+      "sourceHash": "661c51d4a5d700b2",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-6",
+      "locale": "es",
+      "source": "workText:kuhlau-sonatina-op55-6",
+      "sourceHash": "661c51d4a5d700b2",
+      "status": "published"
+    },
+    {
+      "id": "work:kuhlau-sonatina-op55-6",
+      "locale": "it",
+      "source": "workText:kuhlau-sonatina-op55-6",
+      "sourceHash": "661c51d4a5d700b2",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-inventions-sinfonias-bwv772-801",
+      "locale": "de",
+      "source": "workText:bach-inventions-sinfonias-bwv772-801",
+      "sourceHash": "6f4afe23a3e6203a",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-inventions-sinfonias-bwv772-801",
+      "locale": "fr",
+      "source": "workText:bach-inventions-sinfonias-bwv772-801",
+      "sourceHash": "6f4afe23a3e6203a",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-inventions-sinfonias-bwv772-801",
+      "locale": "es",
+      "source": "workText:bach-inventions-sinfonias-bwv772-801",
+      "sourceHash": "6f4afe23a3e6203a",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-inventions-sinfonias-bwv772-801",
+      "locale": "it",
+      "source": "workText:bach-inventions-sinfonias-bwv772-801",
+      "sourceHash": "6f4afe23a3e6203a",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op10",
+      "locale": "de",
+      "source": "workText:chopin-etudes-op10",
+      "sourceHash": "5fb5a9db3ebef9bd",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op10",
+      "locale": "fr",
+      "source": "workText:chopin-etudes-op10",
+      "sourceHash": "5fb5a9db3ebef9bd",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op10",
+      "locale": "es",
+      "source": "workText:chopin-etudes-op10",
+      "sourceHash": "5fb5a9db3ebef9bd",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op10",
+      "locale": "it",
+      "source": "workText:chopin-etudes-op10",
+      "sourceHash": "5fb5a9db3ebef9bd",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op25",
+      "locale": "de",
+      "source": "workText:chopin-etudes-op25",
+      "sourceHash": "7ac362d2beddef53",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op25",
+      "locale": "fr",
+      "source": "workText:chopin-etudes-op25",
+      "sourceHash": "7ac362d2beddef53",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op25",
+      "locale": "es",
+      "source": "workText:chopin-etudes-op25",
+      "sourceHash": "7ac362d2beddef53",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-etudes-op25",
+      "locale": "it",
+      "source": "workText:chopin-etudes-op25",
+      "sourceHash": "7ac362d2beddef53",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-fantaisie-impromptu-op66",
+      "locale": "de",
+      "source": "workText:chopin-fantaisie-impromptu-op66",
+      "sourceHash": "0c6beb65acec8b01",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-fantaisie-impromptu-op66",
+      "locale": "fr",
+      "source": "workText:chopin-fantaisie-impromptu-op66",
+      "sourceHash": "0c6beb65acec8b01",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-fantaisie-impromptu-op66",
+      "locale": "es",
+      "source": "workText:chopin-fantaisie-impromptu-op66",
+      "sourceHash": "0c6beb65acec8b01",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-fantaisie-impromptu-op66",
+      "locale": "it",
+      "source": "workText:chopin-fantaisie-impromptu-op66",
+      "sourceHash": "0c6beb65acec8b01",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-nocturnes-op9",
+      "locale": "de",
+      "source": "workText:chopin-nocturnes-op9",
+      "sourceHash": "caeeb99349bb36de",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-nocturnes-op9",
+      "locale": "fr",
+      "source": "workText:chopin-nocturnes-op9",
+      "sourceHash": "caeeb99349bb36de",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-nocturnes-op9",
+      "locale": "es",
+      "source": "workText:chopin-nocturnes-op9",
+      "sourceHash": "caeeb99349bb36de",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-nocturnes-op9",
+      "locale": "it",
+      "source": "workText:chopin-nocturnes-op9",
+      "sourceHash": "caeeb99349bb36de",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-fur-elise-woo59",
+      "locale": "de",
+      "source": "workText:beethoven-fur-elise-woo59",
+      "sourceHash": "7fc5bcb93e9ccbb0",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-fur-elise-woo59",
+      "locale": "fr",
+      "source": "workText:beethoven-fur-elise-woo59",
+      "sourceHash": "7fc5bcb93e9ccbb0",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-fur-elise-woo59",
+      "locale": "es",
+      "source": "workText:beethoven-fur-elise-woo59",
+      "sourceHash": "7fc5bcb93e9ccbb0",
+      "status": "published"
+    },
+    {
+      "id": "work:beethoven-fur-elise-woo59",
+      "locale": "it",
+      "source": "workText:beethoven-fur-elise-woo59",
+      "sourceHash": "7fc5bcb93e9ccbb0",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-fantasia-k397",
+      "locale": "de",
+      "source": "workText:mozart-fantasia-k397",
+      "sourceHash": "4d6f5f2ecd9545ed",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-fantasia-k397",
+      "locale": "fr",
+      "source": "workText:mozart-fantasia-k397",
+      "sourceHash": "4d6f5f2ecd9545ed",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-fantasia-k397",
+      "locale": "es",
+      "source": "workText:mozart-fantasia-k397",
+      "sourceHash": "4d6f5f2ecd9545ed",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-fantasia-k397",
+      "locale": "it",
+      "source": "workText:mozart-fantasia-k397",
+      "sourceHash": "4d6f5f2ecd9545ed",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k330",
+      "locale": "de",
+      "source": "workText:mozart-piano-sonata-k330",
+      "sourceHash": "51cf7d51b70ad170",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k330",
+      "locale": "fr",
+      "source": "workText:mozart-piano-sonata-k330",
+      "sourceHash": "51cf7d51b70ad170",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k330",
+      "locale": "es",
+      "source": "workText:mozart-piano-sonata-k330",
+      "sourceHash": "51cf7d51b70ad170",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k330",
+      "locale": "it",
+      "source": "workText:mozart-piano-sonata-k330",
+      "sourceHash": "51cf7d51b70ad170",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k332",
+      "locale": "de",
+      "source": "workText:mozart-piano-sonata-k332",
+      "sourceHash": "2e489f9d71b6e7c6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k332",
+      "locale": "fr",
+      "source": "workText:mozart-piano-sonata-k332",
+      "sourceHash": "2e489f9d71b6e7c6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k332",
+      "locale": "es",
+      "source": "workText:mozart-piano-sonata-k332",
+      "sourceHash": "2e489f9d71b6e7c6",
+      "status": "published"
+    },
+    {
+      "id": "work:mozart-piano-sonata-k332",
+      "locale": "it",
+      "source": "workText:mozart-piano-sonata-k332",
+      "sourceHash": "2e489f9d71b6e7c6",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-deux-arabesques",
+      "locale": "de",
+      "source": "workText:debussy-deux-arabesques",
+      "sourceHash": "21d17a775783771a",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-deux-arabesques",
+      "locale": "fr",
+      "source": "workText:debussy-deux-arabesques",
+      "sourceHash": "21d17a775783771a",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-deux-arabesques",
+      "locale": "es",
+      "source": "workText:debussy-deux-arabesques",
+      "sourceHash": "21d17a775783771a",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-deux-arabesques",
+      "locale": "it",
+      "source": "workText:debussy-deux-arabesques",
+      "sourceHash": "21d17a775783771a",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-carnaval-op9",
+      "locale": "de",
+      "source": "workText:schumann-carnaval-op9",
+      "sourceHash": "dbe8ecedeb988b45",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-carnaval-op9",
+      "locale": "fr",
+      "source": "workText:schumann-carnaval-op9",
+      "sourceHash": "dbe8ecedeb988b45",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-carnaval-op9",
+      "locale": "es",
+      "source": "workText:schumann-carnaval-op9",
+      "sourceHash": "dbe8ecedeb988b45",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-carnaval-op9",
+      "locale": "it",
+      "source": "workText:schumann-carnaval-op9",
+      "sourceHash": "dbe8ecedeb988b45",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-arabeske-op18",
+      "locale": "de",
+      "source": "workText:schumann-arabeske-op18",
+      "sourceHash": "f3f06b913dc3992b",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-arabeske-op18",
+      "locale": "fr",
+      "source": "workText:schumann-arabeske-op18",
+      "sourceHash": "f3f06b913dc3992b",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-arabeske-op18",
+      "locale": "es",
+      "source": "workText:schumann-arabeske-op18",
+      "sourceHash": "f3f06b913dc3992b",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-arabeske-op18",
+      "locale": "it",
+      "source": "workText:schumann-arabeske-op18",
+      "sourceHash": "f3f06b913dc3992b",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-moments-musicaux-d780",
+      "locale": "de",
+      "source": "workText:schubert-moments-musicaux-d780",
+      "sourceHash": "cf680a15617ecf68",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-moments-musicaux-d780",
+      "locale": "fr",
+      "source": "workText:schubert-moments-musicaux-d780",
+      "sourceHash": "cf680a15617ecf68",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-moments-musicaux-d780",
+      "locale": "es",
+      "source": "workText:schubert-moments-musicaux-d780",
+      "sourceHash": "cf680a15617ecf68",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-moments-musicaux-d780",
+      "locale": "it",
+      "source": "workText:schubert-moments-musicaux-d780",
+      "sourceHash": "cf680a15617ecf68",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-rondo-capriccioso-op14",
+      "locale": "de",
+      "source": "workText:mendelssohn-rondo-capriccioso-op14",
+      "sourceHash": "27d6ac40465c85b8",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-rondo-capriccioso-op14",
+      "locale": "fr",
+      "source": "workText:mendelssohn-rondo-capriccioso-op14",
+      "sourceHash": "27d6ac40465c85b8",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-rondo-capriccioso-op14",
+      "locale": "es",
+      "source": "workText:mendelssohn-rondo-capriccioso-op14",
+      "sourceHash": "27d6ac40465c85b8",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-rondo-capriccioso-op14",
+      "locale": "it",
+      "source": "workText:mendelssohn-rondo-capriccioso-op14",
+      "sourceHash": "27d6ac40465c85b8",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-intermezzi-op117",
+      "locale": "de",
+      "source": "workText:brahms-intermezzi-op117",
+      "sourceHash": "ae3ed62e94da8b25",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-intermezzi-op117",
+      "locale": "fr",
+      "source": "workText:brahms-intermezzi-op117",
+      "sourceHash": "ae3ed62e94da8b25",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-intermezzi-op117",
+      "locale": "es",
+      "source": "workText:brahms-intermezzi-op117",
+      "sourceHash": "ae3ed62e94da8b25",
+      "status": "published"
+    },
+    {
+      "id": "work:brahms-intermezzi-op117",
+      "locale": "it",
+      "source": "workText:brahms-intermezzi-op117",
+      "sourceHash": "ae3ed62e94da8b25",
+      "status": "published"
     }
   ]
 }

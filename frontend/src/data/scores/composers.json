@@ -2551,5 +2551,81 @@
     "position": "A Baroque composer born in Germany who made his career in London, known for Messiah and his concerti grossi."
    }
   }
+ },
+ {
+  "id": "kuhlau",
+  "name": {
+   "ja": "フリードリヒ・クーラウ",
+   "en": "Friedrich Kuhlau",
+   "original": "Friedrich Kuhlau"
+  },
+  "short": {
+   "ja": "クーラウ",
+   "en": "Kuhlau"
+  },
+  "aliases": [
+   "Kuhlau",
+   "クーラウ",
+   "Friedrich Daniel Rudolf Kuhlau"
+  ],
+  "born": "1786-09-11",
+  "died": "1832-03-12",
+  "nationality": {
+   "ja": "ドイツ（ユルツェン生まれ、デンマークで活動）",
+   "en": "Germany (born in Uelzen, active in Denmark)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Store norske leksikon",
+    "url": "https://snl.no/Friedrich_Kuhlau"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツに生まれ、1810年にコペンハーゲンへ移って活動した作曲家です。劇音楽《妖精の丘》や多くのフルート作品のほか、ピアノの学習に長く使われてきたソナチネを残しました。"
+   },
+   "en": {
+    "position": "A German-born composer who moved to Copenhagen in 1810 and worked there. He wrote the incidental music to Elverhøj (Elves’ Hill), many works for flute, and piano sonatinas long used in teaching."
+   }
+  }
+ },
+ {
+  "id": "debussy",
+  "name": {
+   "ja": "クロード・ドビュッシー",
+   "en": "Claude Debussy",
+   "original": "Claude Debussy"
+  },
+  "short": {
+   "ja": "ドビュッシー",
+   "en": "Debussy"
+  },
+  "aliases": [
+   "Debussy",
+   "ドビュッシー",
+   "ドビッシー"
+  ],
+  "born": "1862-08-22",
+  "died": "1918-03-25",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Claude_Debussy"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "サン＝ジェルマン＝アン＝レーに生まれ、パリで没したフランスの作曲家です。《牧神の午後への前奏曲》《海》、オペラ《ペレアスとメリザンド》、弦楽四重奏曲、ピアノのための《前奏曲集》などを残しました。"
+   },
+   "en": {
+    "position": "A French composer born in Saint-Germain-en-Laye who died in Paris. His works include Prélude à l’après-midi d’un faune, La Mer, the opera Pelléas et Mélisande, a String Quartet and the piano Préludes."
+   }
+  }
  }
 ]
