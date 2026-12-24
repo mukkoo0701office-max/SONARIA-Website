@@ -268,7 +268,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           }}
         >
           {chips.length > 0 && (
-            <ul className="contents" aria-label={dict.scores.active}>
+            <ul id={`${id}-chips`} className="contents" aria-label={dict.scores.active}>
               {chips.map((c) => (
                 <li key={c.level} className="inline-flex max-w-full items-center gap-0.5 rounded-full border border-navy bg-navy py-[3px] pl-3 pr-1 text-[13px] text-white">
                   <span className="min-w-0 truncate">{c.label}</span>

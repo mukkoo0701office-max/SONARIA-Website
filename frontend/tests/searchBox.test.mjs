@@ -8,7 +8,7 @@ import { getDictionary } from "../src/data/dictionaries/index.ts";
 import { topicIds } from "../src/data/scores/topics.ts";
 import { facetLabelsOf } from "../src/lib/scores/facetSuggest.ts";
 import { filtersFromSearch, filtersToSearch, hasConditions, initialFilters, looseMode, matchesFilters, mergeSearch } from "../src/lib/scores/filters.ts";
-import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, valueOf } from "../src/lib/scores/searchBox.ts";
+import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, topicConditions, valueOf } from "../src/lib/scores/searchBox.ts";
 
 const langs = ["ja", "en", "de", "fr", "es", "it"];
 const labelsOf = (l) => facetLabelsOf(getDictionary(l).scores);
@@ -105,6 +105,26 @@ test("バナーの後に別の編成を打つと、編成は打った方に替�
   assert.equal(typed("ja", "弦楽三重奏", { facets: { topic: "string-quartet" } }).topic, "string-trio");
   const f = typed("ja", "ヴァイオリンとピアノ", { facets: { topic: "string-quartet" } });
   assert.deepEqual([f.topic, f.fmt], ["all", "violin-piano"]);
+});
+
+test("バナーを押すと、検索欄に打ちかけの物があっても 0 件にならない", () => {
+  const press = (topic, draft, f = initialFilters) => topicConditions(works, f, { ...emptyValue, ...draft }, topic, labelsOf("ja"));
+  // 文字のまま残る物・条件として読まれる物（人数・時代・譜種）
+  for (const id of topicIds)
+    for (const q of ["げんがく", "2人", "バロック", "スコア", "zzz"]) {
+      const f = press(id, { q });
+      assert.ok(search(f).length > 0, `${q} + ${id}`);
+      assert.equal(f.topic, id);
+    }
+  assert.deepEqual(press("string-quartet", { q: "2人" }), { ...initialFilters, topic: "string-quartet" });
+  assert.deepEqual(press("string-trio", { q: "バロック" }), { ...initialFilters, topic: "string-trio" });
+  // 合う言葉なら、合わせて探す
+  assert.equal(press("string-quartet", { q: "ハイドン" }).q, "ハイドン");
+  // 候補から選んだだけで、まだ探していない作曲家も、0 件になるなら外す。結果に効いている作曲家は残す
+  const chopin = { sel: { composer: "chopin", form: "", work: "" } };
+  assert.deepEqual(press("string-quartet", chopin), { ...initialFilters, topic: "string-quartet" });
+  assert.equal(press("string-quartet", chopin, { ...initialFilters, composer: "chopin" }).composer, "chopin");
+  assert.equal(press("piano", chopin).composer, "chopin");
 });
 
 test("× で外した条件だけを結果から外す。足した条件・打ちかけの文字では結果を変えない", () => {

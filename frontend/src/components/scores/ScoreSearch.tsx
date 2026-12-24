@@ -8,9 +8,9 @@ import Pagination from "@/components/ui/Pagination";
 import { getDictionary } from "@/data/dictionaries";
 import { matchesTopic, topicIds, type TopicId } from "@/data/scores/topics";
 import type { WorkSummary } from "@/data/works";
-import { countBy, countResults, filtersFromSearch, filtersToSearch, formOf, hasConditions, hitCount, initialFilters, looseMode, matchesFilters, mergeSearch, sortValues, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
+import { countBy, filtersFromSearch, filtersToSearch, formOf, hasConditions, hitCount, initialFilters, looseMode, matchesFilters, mergeSearch, sortValues, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { facetLabelsOf } from "@/lib/scores/facetSuggest";
-import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, valueOf, type SuggestValue } from "@/lib/scores/searchBox";
+import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, topicConditions, valueOf, type SuggestValue } from "@/lib/scores/searchBox";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import ScoreSuggestInput, { saveRecent } from "@/components/scores/ScoreSuggestInput";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
@@ -189,20 +189,15 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
     }
   }
 
-  // 編成から選ぶ入口を押したとき。検索欄にいま入っている物（作曲家・打ちかけの文字など）と合わせて探す。
-  // 前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）。選んでいる入口をもう一度押すと、それだけ外す
+  // 編成から選ぶ入口を押したとき（組み合わせ方は lib/scores/searchBox.ts の topicConditions）。選んでいる入口をもう一度押すと、それだけ外す
   function selectTopic(topic: "all" | TopicId) {
-    const facets = { ...draft.facets };
-    delete facets.topic;
     if (topic === "all") {
+      const facets = { ...draft.facets };
+      delete facets.topic;
       onDraftChange({ ...draft, facets }, "edit");
       return;
     }
-    delete facets.fmt;
-    const base = conditionsFrom(works, filters, { ...draft, sel: { composer: draft.sel.composer, form: "", work: "" }, facets });
-    const next: ScoreFilters = { ...readWords(works, base, labels), topic, fmt: "all" };
-    // まだ探していない打ちかけの文字（「げんがく」など）のせいで 0 件になるときは、その文字を外してバナーだけで探す
-    apply(draft.q !== filters.q && countResults(works, next) === 0 ? { ...next, q: "" } : next);
+    apply(topicConditions(works, filters, draft, topic, labels));
     // 押したバナーは畳まれて見えなくなるので、キーボードの位置を結果へ移す
     requestAnimationFrame(() => resultsRef.current?.focus({ preventScroll: true }));
   }

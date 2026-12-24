@@ -59,7 +59,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
 
   const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
-  const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
+  const chipsOf = async (inputId) => (await page.locator(`#${inputId}-chips li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
   const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
   // 2026-12-08: 1 つの確認が失敗（要素が見つからない等）しても止めずに次の確認へ進む（失敗は checks.txt に FAIL として残す）
   await section("top-and-header", async () => {
@@ -203,7 +203,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scores-beethoven-sq6`);
 
   // 検索ページ: チップの個別削除は、すぐ結果に効く（2026-12-24。条件はすべて検索欄の中に並ぶため）。途中の選択では結果を変えない
-  await page.locator('div:has(> #score-q) li', { hasText: "弦楽四重奏曲" }).locator("button").click();
+  await page.locator('#score-q-chips li', { hasText: "弦楽四重奏曲" }).locator("button").click();
   await page.waitForTimeout(300);
   check(`${vpName}: removing a form chip also removes the work`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
   check(`${vpName}: removing a chip updates the results at once`, (await resultCount()) === beethovenWorks && !page.url().includes("work="), `${await resultCount()} ${page.url()}`);
@@ -583,7 +583,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(300);
     check(`${vpName}: clearing the typed word widens the results at once`, chopin < (await resultCount()) && !page.url().includes("q=") && page.url().includes("topic=piano"), `${chopin} → ${await resultCount()} ${page.url()}`);
     // 検索欄の × で外すと、バナーに戻る
-    await page.locator("div:has(> #score-q) li button").first().click();
+    await page.locator("#score-q-chips li button").first().click();
     await page.waitForTimeout(300);
     check(`${vpName}: removing the word brings the banners back`, !page.url().includes("topic=") && (await page.locator("#score-topic-list").isVisible()), page.url());
     // 打ちかけの文字が何にも当たらないときは、バナーだけで探す
@@ -592,6 +592,13 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await cello.click();
     await page.waitForTimeout(900);
     check(`${vpName}: half-typed text does not empty the banner result`, (await resultCount()) === expected && (await chipsOf("score-q")).join("|") === "チェロ曲", String(await resultCount()));
+    // 条件として読まれる言葉（人数）が打ちかけでも同じ
+    await page.fill("#score-q", "2人");
+    await page.keyboard.press("Escape");
+    await fold.click();
+    await page.locator("#score-topic-list button", { hasText: "弦楽四重奏" }).click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: a half-typed condition does not empty the banner result`, (await resultCount()) > 100 && (await chipsOf("score-q")).join("|") === "弦楽四重奏", String(await resultCount()));
     // 上の「楽譜を探す」を押すと、検索も最初の状態に戻る
     await page.locator('nav[aria-label="STRAURAのページ"] a', { hasText: "楽譜を探す" }).click();
     await page.waitForTimeout(900);
@@ -625,7 +632,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await type("バロック");
     check(`${vpName}: typed conditions line up in the search box`, (await chipsOf("score-q")).join("|") === "バロック|演奏人数: 4人" && page.url().includes("era=baroque"), `${(await chipsOf("score-q")).join("|")} ${page.url()}`);
     await shot(page, `${vpName}-ja-scores-active-filters`, false);
-    await page.locator("div:has(> #score-q) li button").first().click(); // 1 つだけ外す
+    await page.locator("#score-q-chips li button").first().click(); // 1 つだけ外す
     await page.waitForTimeout(200);
     check(`${vpName}: removing one condition keeps the other`, page.url().includes("players=4") && !page.url().includes("era="), page.url());
     await page.locator('input[type="search"]').first().fill("zzzzzzzz");
@@ -1270,7 +1277,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
-  const chips = async (id) => (await page.locator(`div:has(> #${id}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim()).join("|");
+  const chips = async (id) => (await page.locator(`#${id}-chips li`).allInnerTexts()).map((s) => s.replace("×", "").trim()).join("|");
   const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
   const navs = [];
   page.on("framenavigated", (f) => f === page.mainFrame() && navs.push(f.url()));
@@ -1343,7 +1350,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check("iphone: picking a work keeps results until search", (await resultCount()) === all && page.url() === url0, `${await resultCount()} ${page.url()}`);
   // チップの × を指で外す
-  await page.locator('div:has(> #score-q) li', { hasText: "第9番" }).locator("button").tap();
+  await page.locator('#score-q-chips li', { hasText: "第9番" }).locator("button").tap();
   await page.waitForTimeout(200);
   check("iphone: chip × removes only that chip", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲", await chips("score-q"));
   await page.getByRole("button", { name: "この条件で探す" }).first().tap();

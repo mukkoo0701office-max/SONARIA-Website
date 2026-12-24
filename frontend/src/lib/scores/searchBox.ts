@@ -4,7 +4,7 @@
 // 画面に依存しない純粋な関数にしてテストする（tests/searchBox.test.mjs）
 
 import type { WorkSummary } from "@/data/works";
-import { topicIds, topicOfFormation } from "@/data/scores/topics";
+import { topicIds, topicOfFormation, type TopicId } from "@/data/scores/topics";
 import { facetKinds, facetValues, facetWords, matchesFacet, topicWords, type FacetKind, type FacetLabels, type FacetSel } from "./facetSuggest";
 import { countResults, initialFilters, normTextOf, type ScoreFilters } from "./filters";
 import { matchesTokens, searchNorm } from "./searchNorm";
@@ -114,4 +114,22 @@ export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels
   if (!changed) return base;
   const read = { ...out, q: words.map((w) => w.raw).join(" ") };
   return countResults(works, read) === 0 && countResults(works, base) > 0 ? base : read;
+}
+
+/**
+ * 編成のバナーを押したときの検索条件。検索欄にいま入っている物（作曲家・打ちかけの文字など）と合わせて探す。
+ * 前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）。
+ * まだ探していない物のせいで 0 件になるときは、次の順に外す（バナーに出ている件数と、押した後の結果を食い違わせない）
+ * 1. 打ちかけの文字（「げんがく」や、条件として読まれる「2人」「バロック」） 2. 候補から選んだだけのチップ
+ */
+export function topicConditions(works: readonly WorkSummary[], f: ScoreFilters, draft: SuggestValue, topic: TopicId, labels: FacetLabels): ScoreFilters {
+  const withTopic = (v: SuggestValue): ScoreFilters => {
+    const facets = { ...v.facets };
+    delete facets.topic;
+    delete facets.fmt;
+    return { ...readWords(works, conditionsFrom(works, f, { ...v, sel: { composer: v.sel.composer, form: "", work: "" }, facets }), labels), topic, fmt: "all" };
+  };
+  const all = withTopic(draft);
+  const tries = [all, ...(draft.q !== f.q ? [withTopic({ ...draft, q: "" })] : []), withTopic(valueOf(f))];
+  return tries.find((x) => countResults(works, x) > 0) ?? all;
 }
