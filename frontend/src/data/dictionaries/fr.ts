@@ -1448,7 +1448,6 @@ export const fr: Dictionary = {
       backToSearch: "Retour à la recherche de partitions",
       newest: "Nouvelles partitions",
       pendingRights: "Droits non encore vérifiés (affiché uniquement dans l’aperçu ; l’exploitant vérifiera et pourra remplacer le fichier avant le lancement)",
-      remoteNote: "Dans l’aperçu, les PDF peuvent seulement être téléchargés (l’affichage dans le navigateur sera disponible après le lancement).",
     },
     composer: {
       metaTitle: (name) => `${name} | Compositeur et partitions gratuites`,

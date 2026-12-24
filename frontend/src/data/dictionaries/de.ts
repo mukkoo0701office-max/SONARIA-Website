@@ -1448,7 +1448,6 @@ export const de: Dictionary = {
       backToSearch: "Zurück zur Notensuche",
       newest: "Neue Noten",
       pendingRights: "Rechte noch nicht geklärt (nur in der Vorschau angezeigt; der Betreiber prüft dies und ersetzt die Datei gegebenenfalls vor dem Start)",
-      remoteNote: "In der Vorschau können PDFs nur heruntergeladen werden (die Anzeige im Browser ist nach dem Start verfügbar).",
     },
     composer: {
       metaTitle: (name) => `${name} | Komponist und kostenlose Noten`,

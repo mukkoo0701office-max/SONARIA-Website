@@ -1451,7 +1451,6 @@ export const en: Dictionary = {
       backToSearch: "Back to score search",
       newest: "New scores",
       pendingRights: "Rights not yet confirmed (shown only in the preview; the operator will check and may replace this before launch)",
-      remoteNote: "In the preview, PDFs can only be downloaded (in-browser preview will be available after launch).",
     },
     composer: {
       metaTitle: (name) => `${name} | Composer and Free Sheet Music`,

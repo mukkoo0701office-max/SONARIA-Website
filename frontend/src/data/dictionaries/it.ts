@@ -1448,7 +1448,6 @@ export const it: Dictionary = {
       backToSearch: "Torna alla ricerca di spartiti",
       newest: "Nuovi spartiti",
       pendingRights: "Diritti non ancora verificati (mostrato solo nell’anteprima; il gestore verificherà e potrà sostituirlo prima del lancio)",
-      remoteNote: "Nell’anteprima i PDF possono solo essere scaricati (la visualizzazione nel browser sarà disponibile dopo il lancio).",
     },
     composer: {
       metaTitle: (name) => `${name} | Compositore e spartiti gratuiti`,

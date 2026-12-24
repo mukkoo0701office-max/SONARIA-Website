@@ -831,7 +831,6 @@ export type Dictionary = {
       backToSearch: string;
       newest: string;
       pendingRights: string;
-      remoteNote: string;
     };
     composer: {
       metaTitle: (name: string) => string;
