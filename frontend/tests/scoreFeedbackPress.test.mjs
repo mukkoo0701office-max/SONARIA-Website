@@ -1,4 +1,4 @@
-// 「役に立った」を押す側の動き（決定 0032）。返事が途切れても 2 回数えない・上限と通信の失敗を分ける・保存できないブラウザでも取り消せる
+// 「役に立った」を押す側の動き（決定 0033）。返事が途切れても 2 回数えない・上限と通信の失敗を分ける・保存できないブラウザでも取り消せる
 import test from "node:test";
 import assert from "node:assert/strict";
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://db.example";
@@ -44,5 +44,12 @@ test("保存できないブラウザでも、開いている間は覚えて取�
   reply = answer(200, { helpful: 0 });
   assert.deepEqual(await setHelpful(work, false), { ok: true, helpful: 0 });
   assert.equal(sent.at(-1).token, sent.at(-2).token);
+  assert.equal(pressedHere(work), false);
+  // 途中で保存できるようになったら、古い控えではなく保存した方を見る
+  reply = answer(200, { helpful: 1 });
+  await setHelpful(work, true);
+  storage(true);
+  reply = answer(200, { helpful: 0 });
+  await setHelpful(work, false);
   assert.equal(pressedHere(work), false);
 });

@@ -531,7 +531,7 @@ export type WorkVideoAdminRow = {
 export type WorkVideoRunToday = { day: string; searchCalls: number; searchLimit?: number; units: number; worksChecked: number; quotaExceeded: boolean; lastError?: string; updatedAt: string };
 export type WorkVideoAction = "pin" | "unpin" | "block_current" | "disable" | "enable";
 
-// 楽譜の作品ページの「役に立った」とコメント（supabase/migrations/20261224000047_score_feedback.sql。決定 0032）
+// 楽譜の作品ページの「役に立った」とコメント（supabase/migrations/20261224000047_score_feedback.sql。決定 0033）
 export type ScoreCommentMode = "review" | "instant" | "closed"; // 見てから載せる・すぐ載せる・受け付けない
 export type ScoreCommentStatus = "pending" | "published" | "hidden";
 export type ScoreCommentRow = { id: string; workId: string; name?: string; body: string; locale: string; status: ScoreCommentStatus; createdAt: string };

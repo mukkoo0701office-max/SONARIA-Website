@@ -4,10 +4,35 @@
 // 演奏する人が思う棚の単位で分けるため。
 // 色は app/globals.css の .topic-<id>、名前は辞書の scores.topicOptions。
 
-import type { WorkSummary } from "@/data/works";
+import type { Formation, WorkSummary } from "@/data/works";
 
 export const topicIds = ["string-quartet", "string-trio", "string-duo", "violin-pieces", "string-orchestra", "violin-concerto", "viola", "cello", "piano"] as const;
 export type TopicId = (typeof topicIds)[number];
+
+/** 辞書の名前から、折り返しの印（\u200b・\u00ad）を取った物 */
+export const plainTopicName = (name: string): string => name.replace(/[\u200b\u00ad]/g, "");
+
+/**
+ * 中身が「編成」（fmt）とまったく同じ入口。検索欄の候補に同じ物が 2 つ並ばないよう、入口の方にまとめる。
+ * 前からある ?fmt=string-quartet のリンクも、入口を選んだ形で開く（結果は同じ）
+ */
+export const topicOfFormation: Partial<Record<Formation, TopicId>> = {
+  "string-quartet": "string-quartet",
+  "string-trio": "string-trio",
+  "string-duo": "string-duo",
+  "string-orchestra": "string-orchestra",
+  piano: "piano",
+};
+
+/** 検索欄に打つと、バナーを押したのと同じに読む言い方（バナーの名前と、同じ中身の編成の名前のほかに足す分） */
+export const topicSynonyms: Partial<Record<TopicId, readonly string[]>> = {
+  "string-quartet": ["弦楽四重奏曲", "弦カル", "string quartet", "string quartets"],
+  "string-trio": ["弦楽三重奏曲", "弦楽トリオ", "弦トリ", "string trio", "string trios"],
+  "string-duo": ["弦楽二重奏曲", "弦楽デュオ", "string duo", "string duos"],
+  "string-orchestra": ["弦楽合奏", "弦オケ", "ストリングオーケストラ", "string orchestra"],
+  "violin-concerto": ["ヴァイオリンコンチェルト", "violin concerto", "violin concertos"],
+  piano: ["ピアノ独奏曲", "ピアノソロ", "solo piano"],
+};
 
 /** バナーの写真。旧サイトの入口の画像から楽器だけを取り出した物（assets/photos/build_score_topics.py） */
 export const topicPhotos = {

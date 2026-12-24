@@ -120,18 +120,11 @@ export type Dictionary = {
     heading: string;
     lead: string;
     leadWithCount: (n: number) => string;
-    keyword: string;
-    placeholder: string;
     submit: string;
     detailLink: string;
     byComposer: string;
     freeNote: string;
     kicker: string; // 「無料楽譜ライブラリ」
-    narrow: string; // 「楽器・編成・種類で絞る」
-    resultCount: (n: number, total: number) => string;
-    submitWithCount: (n: number) => string;
-    clear: string;
-    noMatch: string;
     // 入力補完
     suggestLabel: string; // 候補一覧の名前（読み上げ用）
     suggestComposers: string;
@@ -200,7 +193,6 @@ export type Dictionary = {
     searchLabel: string;
     placeholder: string;
     instrument: string; // 「自分の楽器」で探す
-    instrumentHelp: string;
     instrumentOptions: Record<ScoreInstrument, string>;
     /** 編成から選ぶ入口（色つきの写真バナー。data/scores/topics.ts）。\u200b は折り返してよい所、\u00ad は語の途中で切ってよい所 */
     topicHeading: string;
@@ -208,35 +200,27 @@ export type Dictionary = {
     topicCount: (n: number) => string;
     formation: string;
     formationOptions: Record<Formation, string>;
-    /** 編成のまとまり（弦楽器だけ／ピアノと／管弦楽・その他） */
-    formationGroups: Record<"strings" | "piano" | "orchestra", string>;
     /** 件数の表示。total は収録作品の総数（実データから） */
     showing: (n: number, total: number) => string;
     allCount: (total: number) => string;
-    keywordChip: (q: string) => string;
     emptyTitle: string;
     emptyBody: string;
     showAll: string;
-    advancedActive: (n: number) => string;
-    // スマホで絞り込みを折りたたむボタン（2026-12-05）と、開いた絞り込みの下の「結果を見る」ボタン
+    // 絞り込みを折りたたむボタン（講師検索で使う。楽譜検索は 2026-12-24 に絞り込みの欄をやめた）
     filterToggle: string;
     filterActive: (n: number) => string;
-    showResults: (n: number) => string;
     genre: string;
     genreOptions: Record<ScoreGenre, string>;
     players: string; // 演奏人数
     playersOptions: Record<"1" | "2" | "3" | "4" | "5", string>;
     sheet: string; // 譜面の種類
-    sheetHelp: string;
     sheetOptions: Record<"score" | "parts" | "both", string>;
     composer: string;
     composerAll: string;
-    all: string;
     active: string; // 選択中の条件
     removeFilter: (label: string) => string;
     showMore: string;
     showLess: string;
-    advanced: string;
     era: string;
     eraOptions: Record<"all" | Era, string>;
     works: string;
@@ -802,7 +786,7 @@ export type Dictionary = {
         watchOnYouTube: string;
         note: string; // 押すと YouTube から読み込むことの説明
       };
-      // 「役に立った」とコメント（決定 0032。src/components/library/HelpfulBar.tsx・ScoreComments.tsx）
+      // 「役に立った」とコメント（決定 0033。src/components/library/HelpfulBar.tsx・ScoreComments.tsx）
       feedback: {
         helpful: string;
         helpfulCount: (n: number) => string; // 数の読み上げ

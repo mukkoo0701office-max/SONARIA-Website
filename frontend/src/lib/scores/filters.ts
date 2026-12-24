@@ -1,5 +1,4 @@
-// 楽譜検索の絞り込み条件（トップページの簡易検索と楽譜検索ページで共通）。
-// 同じ条件・同じデータで判定するため、トップで見えた件数と検索ページの件数が一致する（PR #24 §3）。
+// 楽譜検索の条件（トップページと楽譜検索ページで共通）。検索欄の中身との行き来は lib/scores/searchBox.ts。
 // URL のクエリ名: q / topic / players / inst / fmt / genre / kind / sheet / composer / work / era / sort / page
 // work は作品 ID（slug）。入力補完で作品番号まで選んだときに付く（文字列の部分一致ではなく ID で 1 作品に絞る）
 // kind は曲種（バラード・ヴァイオリン協奏曲など。lib/scores/forms.ts）。form は旧形式の genre の別名なので使わない
@@ -72,6 +71,19 @@ export function filtersToSearch(filters: Partial<ScoreFilters>): string {
   return query ? `?${query}` : "";
 }
 
+/** いまの URL のクエリに検索条件を書き込む。検索と関係ない項目（トップに付く計測用の utm_… など）はそのまま残す */
+export function mergeSearch(current: string, f: ScoreFilters): string {
+  const params = new URLSearchParams(current);
+  // ensemble・form は旧形式の名前。読み替えた後は新しい名前で書く
+  for (const key of [...Object.keys(initialFilters), "ensemble", "form"]) params.delete(key);
+  new URLSearchParams(filtersToSearch(f)).forEach((v, k) => params.set(k, v));
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+/** 条件が 1 つでもあるか（並び・ページは条件に数えない） */
+export const hasConditions = (f: ScoreFilters): boolean => filtersToSearch({ ...f, sort: initialFilters.sort, page: 1 }) !== "";
+
 /** キーワードと各絞り込みの AND 条件。skip に指定した絞り込みは無視する（選択肢ごとの件数を数えるため） */
 export function matchesFilters(w: WorkSummary, f: ScoreFilters, skip?: FacetKey, loose = false): boolean {
   // キーワードは空白で区切った語をすべて含むもの（AND）。ひらがな・ヴ・記号・作品番号の書き方の違いはそろえて比べる。
@@ -117,6 +129,12 @@ export function looseMode(works: readonly WorkSummary[], f: ScoreFilters): boole
   return !works.some((w) => matchesFilters(w, f));
 }
 
+/** 結果に出る作品の数（1 語でも当たれば、の探し方を含む） */
+export function countResults(works: readonly WorkSummary[], f: ScoreFilters): number {
+  const loose = looseMode(works, f);
+  return works.filter((w) => matchesFilters(w, f, undefined, loose)).length;
+}
+
 /** 当たった語の数（loose のときの並べ替え用） */
 export function hitCount(w: WorkSummary, q: string): number {
   const text = normTextOf(w);
@@ -131,9 +149,3 @@ export function countBy(works: readonly WorkSummary[], f: ScoreFilters, facet: F
   }
   return out;
 }
-
-/** 演奏人数の選択肢のキー（5 人以上は "5"） */
-export const playersKey = (w: WorkSummary): readonly string[] => [String(Math.min(w.players, 5))];
-
-/** 譜面の種類の選択肢のキー（両方ある作品はスコア・パート譜・両方ありのすべてに数える） */
-export const sheetKeys = (w: WorkSummary): readonly string[] => (w.sheet === "both" ? ["score", "parts", "both"] : w.sheet ? [w.sheet] : []);

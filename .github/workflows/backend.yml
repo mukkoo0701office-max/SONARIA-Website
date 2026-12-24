@@ -65,7 +65,7 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/lesson_offers.test.sql
 
-      # 楽譜の「役に立った」とコメント（決定 0032）のデータベースの検査。最後に ROLLBACK するのでデータは残らない
+      # 楽譜の「役に立った」とコメント（決定 0033）のデータベースの検査。最後に ROLLBACK するのでデータは残らない
       - name: Score feedback (SQL)
         run: |
           eval "$(supabase status -o env)"
@@ -97,7 +97,7 @@ jobs:
           export API_URL DB_URL ANON_KEY
           ORIGIN=http://localhost:4173 node supabase/tests/advisory-integration.mjs
 
-      # 楽譜の「役に立った」とコメントの受け口（決定 0032）。管理人は上の結合テストが作っている
+      # 楽譜の「役に立った」とコメントの受け口（決定 0033）。管理人は上の結合テストが作っている
       - name: Integration tests (score feedback)
         run: |
           eval "$(supabase status -o env)"

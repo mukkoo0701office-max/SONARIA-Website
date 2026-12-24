@@ -210,7 +210,7 @@ export default async function WorkPage({ params }: Props) {
           </Link>
           {c.name.original !== tr(c.name, locale) && <span className="ml-2 text-muted">{c.name.original}</span>}
         </p>
-        {/* 「役に立った」と、コメントの欄へのリンク（決定 0032） */}
+        {/* 「役に立った」と、コメントの欄へのリンク（決定 0033） */}
         <HelpfulBar workId={work.id} locale={locale} />
       </header>
 
@@ -385,7 +385,7 @@ export default async function WorkPage({ params }: Props) {
           catalog に手で入れた動画（参考音源・演奏動画）がある作品は、見出しが重ならないよう自動の欄を出さない */}
       {!(work.videos && work.videos.length > 0) && <WorkVideo workId={work.id} workTitle={tr(work.title, locale)} locale={locale} />}
 
-      {/* コメント（決定 0032）: ふだんは畳んでおく。広告の枠とは、出典・更新日を挟んで離す */}
+      {/* コメント（決定 0033）: ふだんは畳んでおく。広告の枠とは、出典・更新日を挟んで離す */}
       <ScoreComments workId={work.id} locale={locale} />
 
       <section aria-labelledby="sources" className="mt-8 text-xs text-muted">

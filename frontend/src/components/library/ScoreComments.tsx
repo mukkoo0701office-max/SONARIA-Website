@@ -17,7 +17,7 @@ const RULES_SECTION = "section-5";
 const outline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50";
 const field = "w-full rounded-control border border-muted bg-card p-3 text-base text-ink";
 
-// 型: 開閉（ディスクロージャー）を 2 つ。「全〇件のコメントを表示」と「コメントを書く」。ふだんはどちらも畳んでおく（決定 0032）
+// 型: 開閉（ディスクロージャー）を 2 つ。「全〇件のコメントを表示」と「コメントを書く」。ふだんはどちらも畳んでおく（決定 0033）
 // - コメントの中身は、開いたときに初めて読む。載っているのは管理人が確かめたもの（受け方が「すぐ載せる」のときを除く）
 // - 文はただの文字として出す（リンクにしない・HTML として読まない）
 // - 出典・更新日の前に置き、広告の枠とは出典を挟む（送信のボタンを広告の隣に置かない）

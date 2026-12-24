@@ -36,7 +36,7 @@ export const adminRoutes = {
   prices: "/admin/prices/",
   analytics: "/admin/analytics/",
   videos: "/admin/videos/",
-  // 楽譜の作品ページの「役に立った」とコメント（決定 0032）
+  // 楽譜の作品ページの「役に立った」とコメント（決定 0033）
   reactions: "/admin/reactions/",
   advisory: "/admin/advisory/",
 } as const;

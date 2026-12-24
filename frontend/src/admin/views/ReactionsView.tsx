@@ -9,7 +9,7 @@ import type { ScoreCommentMode, ScoreCommentRow, ScoreCommentStatus } from "../t
 import { Badge, buttonDanger, buttonPrimary, buttonSecondary, Card, LoadState, PageTitle, Segmented } from "../ui";
 import { useWorks } from "../works";
 
-// 管理画面「楽譜の反応」。作品ページに届いたコメントを載せる・隠すのと、「役に立った」の多い作品の表（決定 0032）
+// 管理画面「楽譜の反応」。作品ページに届いたコメントを載せる・隠すのと、「役に立った」の多い作品の表（決定 0033）
 const statuses: ScoreCommentStatus[] = ["pending", "published", "hidden"];
 const modes: ScoreCommentMode[] = ["review", "instant", "closed"];
 const TOP = 20;

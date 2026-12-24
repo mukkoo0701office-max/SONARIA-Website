@@ -1,5 +1,5 @@
 // 楽譜の「役に立った」とコメントの受け口の結合テスト（CI 専用。ローカルの Supabase に対して動かす。本番には接続しない）
-// 必要な環境変数: API_URL, DB_URL, ANON_KEY, ORIGIN。作品 ID・文は架空のもの。決定 0032
+// 必要な環境変数: API_URL, DB_URL, ANON_KEY, ORIGIN。作品 ID・文は架空のもの。決定 0033
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 

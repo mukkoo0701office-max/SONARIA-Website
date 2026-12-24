@@ -1,4 +1,4 @@
-// 楽譜の作品ページの「役に立った」とコメントの検査（決定 0032）。Edge Function（score-feedback）と Node のテストの両方から使う。
+// 楽譜の作品ページの「役に立った」とコメントの検査（決定 0033）。Edge Function（score-feedback）と Node のテストの両方から使う。
 // Deno／Node 固有の API は使わない（Web Crypto だけ）。画面の側の検査は frontend/src/lib/scoreFeedback.ts（字数だけ）で、正しいのはこちら
 
 export const SF_WORK = /^[a-z0-9][a-z0-9-]{1,80}$/;
@@ -35,7 +35,7 @@ function hasPhone(s: string): boolean {
   for (const m of s.matchAll(/\+?\d[\d()-]{8,}\d/g)) {
     const n = m[0].replace(/\D/g, "").length;
     const groups = m[0].split("-");
-    const bookNumber = n === 13 && /^97[89]-/.test(m[0]);
+    const bookNumber = n === 13 && /^97[89]/.test(m[0]);
     const bars = groups.every((g, i) => /^\d{3}$/.test(g) && (i === 0 || g > groups[i - 1]));
     if (n >= 10 && n <= 15 && !bookNumber && !bars) return true;
   }

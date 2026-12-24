@@ -1,4 +1,4 @@
-# 0032 楽譜のページに「役に立った」のボタンとコメント欄を付ける（2026-12-24）
+# 0033 楽譜のページに「役に立った」のボタンとコメント欄を付ける（2026-12-24）
 
 ## 運営者の指示
 
@@ -47,6 +47,6 @@
 - データベース: `supabase/migrations/20261224000047_score_feedback.sql`（表 `score_helpful`・`score_comments` と関数を足す。いまあるデータが消える変更は無い）
 - Edge Function: `score-feedback`（書き込みだけ）。中身の検査は `_shared/scoreFeedback.ts`
 - 画面: `frontend/src/components/library/HelpfulBar.tsx`・`ScoreComments.tsx`、管理画面の「楽譜の反応」（`/admin/reactions/`）
-- 検査: `supabase/tests/score_feedback.test.sql`・`scoreFeedback.test.mts`・`score-feedback-integration.mjs`、`frontend/tests/scoreFeedback.test.mjs`、撮影のときの操作の確認（`frontend/scripts/screenshots.mjs` の work-feedback）
+- 検査: `supabase/tests/score_feedback.test.sql`・`scoreFeedback.test.mts`・`score-feedback-integration.mjs`、`frontend/tests/scoreFeedback.test.mjs`・`scoreFeedbackPress.test.mjs`、撮影のときの操作の確認（`frontend/scripts/screenshots.mjs` の work-feedback）
 - 画面はデータベースより先に公開される。その間は数を読めないので、ボタンもコメント欄も出ない
 - 確認用のビルドは本番のデータに触らず、見本のコメントで動く（本番に見本が混ざっていないことは CI と配信の前に確かめる）

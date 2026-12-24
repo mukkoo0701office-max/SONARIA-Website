@@ -680,7 +680,7 @@ const ja = {
     listUnavailable: "作品の一覧（/data/work-videos.json）を読み込めませんでした。動画が保存されている作品だけを表示しています。",
     count: (n: number, total: number) => `${n} / ${total} 作品`,
   },
-  // 楽譜の作品ページの「役に立った」とコメント（決定 0032）
+  // 楽譜の作品ページの「役に立った」とコメント（決定 0033）
   reactions: {
     title: "楽譜の反応",
     comments: "コメント",

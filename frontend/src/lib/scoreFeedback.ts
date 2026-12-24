@@ -1,4 +1,4 @@
-// 楽譜の作品ページの「役に立った」とコメント（2026-12-24 運営者の指示。docs/decisions/0032）。
+// 楽譜の作品ページの「役に立った」とコメント（2026-12-24 運営者の指示。docs/decisions/0033）。
 // - 数とコメントは、ページを開いたあとにブラウザから公開キーで読む（静的書き出しのため。workVideo.ts と同じ形）
 // - 書き込みは受け口（supabase/functions/score-feedback）へ送る。読めない・未接続のときは欄を出さない（作った数字を出さない）
 // - 「役に立った」の印は、作品ごとに別々の乱数をこのブラウザに保存するだけ。名前・連絡先・ほかの作品とのつながりは持たない
@@ -121,6 +121,7 @@ function writeToken(work: string, value: string | null) {
   else delete t[work];
   try {
     window.localStorage.setItem(KEY, JSON.stringify(t));
+    memory = null; // 保存できたら、控えは使わない（古い控えが残ると、取り消したのに押した状態に見える）
   } catch {
     memory = t; // 保存できなくても、押した数は送れるのでそのまま続ける
   }

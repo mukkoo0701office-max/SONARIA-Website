@@ -1,11 +1,9 @@
 "use client";
 
+import { Chevron } from "@/components/search/Disclosure";
 import type { Dictionary } from "@/data/dictionaries/types";
 import { topicIds, topicPhotoOf, topicPhotos, type TopicId, type TopicPhoto } from "@/data/scores/topics";
 import { withBasePath } from "@/lib/paths";
-
-/** 辞書の名前から、折り返しの印（\u200b・\u00ad）を取った物 */
-export const plainTopicName = (name: string): string => name.replace(/[\u200b\u00ad]/g, "");
 
 // 写真の置き方。高さ（84px・sm から 104px）に合わせ、下と左は枠で切れる。スマホは名前の場所を空けるため左へ寄せる
 const photoClass: Record<TopicPhoto, string> = {
@@ -23,17 +21,45 @@ const photoFade: Record<TopicPhoto, string> = {
 
 // 楽譜検索の「編成から選ぶ」入口（2026-12-24 運営者の指示。docs/decisions/0027）。
 // 旧サイトで親しまれていた、編成ごとに色の違う写真の入口を、角の丸いバナーにした物。型: ホバーリフト（card-lift。globals.css）。
-// - 押すと、その編成の楽譜だけになり、下の一覧へ移る。もう一度押すと外れる
+// - 押すと、その名前が検索欄に入り、その編成の楽譜だけになる。もう一度押すと外れる（docs/decisions/0032）
+// - 条件が入っている間は見出しだけに畳み（folded）、検索欄のすぐ下に結果を出す。見出しを押すと開いて、別の編成に替えられる
 // - スマホは 2 列（先頭の弦楽四重奏だけ横いっぱい）、640px から 3 列
 // - 選んでいることは、色だけでなく枠・印（✓）・aria-pressed でも示す
 // - selectedCount は、選んでいる入口に出す件数（下の一覧の件数と必ず同じにする）
-export default function TopicBanners({ t, value, counts, selectedCount, onSelect }: { t: Dictionary["scores"]; value: "all" | TopicId; counts: ReadonlyMap<string, number>; selectedCount: number; onSelect: (v: "all" | TopicId) => void }) {
+type Props = {
+  t: Dictionary["scores"];
+  value: "all" | TopicId;
+  counts: ReadonlyMap<string, number>;
+  selectedCount: number;
+  onSelect: (v: "all" | TopicId) => void;
+  folded: boolean;
+  open: boolean; // 畳んでいるときに、押して開いているか
+  onToggle: () => void;
+  headingLevel?: 2 | 3; // 上に h2 の見出しがある画面（トップ）では 3
+};
+
+export default function TopicBanners({ t, value, counts, selectedCount, onSelect, folded, open, onToggle, headingLevel = 2 }: Props) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <section aria-labelledby="score-topics" className="my-5">
-      <h2 id="score-topics" className="text-[15px] font-bold">
-        {t.topicHeading}
-      </h2>
-      <ul className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+    <section aria-labelledby="score-topics" className={folded ? "mb-1 mt-3" : "my-5"}>
+      <Heading className="text-[15px] font-bold">
+        {folded ? (
+          <button
+            type="button"
+            id="score-topics"
+            aria-expanded={open}
+            aria-controls="score-topic-list"
+            onClick={onToggle}
+            className="tactile flex min-h-[44px] w-full items-center justify-between gap-2 border-y border-line text-left text-ink hover:text-navy"
+          >
+            {t.topicHeading}
+            <Chevron open={open} />
+          </button>
+        ) : (
+          <span id="score-topics">{t.topicHeading}</span>
+        )}
+      </Heading>
+      <ul id="score-topic-list" className={folded && !open ? "hidden" : "mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3"}>
         {topicIds.map((id, i) => {
           const pressed = value === id;
           const n = pressed ? selectedCount : (counts.get(id) ?? 0);
@@ -51,7 +77,7 @@ export default function TopicBanners({ t, value, counts, selectedCount, onSelect
                 {/* 飾りの写真（何の入口かは右の文字で伝える） */}
                 <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ${photoFade[kind]}`}>
                   {/* 横いっぱいの先頭は場所に余裕があるので、楽器を枠で切らない */}
-                  <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} decoding="async" className={`absolute max-w-none ${photoClass[kind]} ${i === 0 ? "translate-x-4 sm:translate-x-0" : ""}`} />
+                  <img src={withBasePath(photo.src)} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" className={`absolute max-w-none ${photoClass[kind]} ${i === 0 ? "translate-x-4 sm:translate-x-0" : ""}`} />
                 </span>
                 {/* 選んだ印の枠。指を乗せたときの影（card-lift）やフォーカスの枠と取り合わないよう、内側に重ねる */}
                 {pressed && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] border-[3px] border-[color:var(--topic-ink)]" />}

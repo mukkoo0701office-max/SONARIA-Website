@@ -165,7 +165,7 @@ export interface AdminRepository {
   /** 固定（pin・動画 ID が要る）・固定を外す・いまの動画を止めて次の予備へ・この作品は出さない／戻す */
   setWorkVideo(workId: string, action: WorkVideoAction, videoId?: string): Promise<void>;
 
-  // 楽譜の作品ページの「役に立った」とコメント（決定 0032）
+  // 楽譜の作品ページの「役に立った」とコメント（決定 0033）
   listScoreReactions(): Promise<ScoreReactions>;
   /** 載せる・隠す・完全に消す（元に戻せない） */
   setScoreComment(id: string, action: "publish" | "hide" | "delete"): Promise<void>;

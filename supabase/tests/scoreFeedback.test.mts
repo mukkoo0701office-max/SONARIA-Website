@@ -1,4 +1,4 @@
-// 楽譜の「役に立った」とコメントの検査（supabase/functions/_shared/scoreFeedback.ts。決定 0032）
+// 楽譜の「役に立った」とコメントの検査（supabase/functions/_shared/scoreFeedback.ts。決定 0033）
 import test from "node:test";
 import assert from "node:assert/strict";
 import { blockedContent, cleanText, helpfulHash, SF_BODY_MAX, SF_MAX_BODY_BYTES, SF_TOKEN, validateComment } from "../functions/_shared/scoreFeedback.ts";
@@ -29,7 +29,7 @@ test("URL・メールアドレス・電話番号の入った文は断る（全�
   // どちらの欄を直せばよいかを返す
   assert.deepEqual(validateComment({ ...base, name: "a@example.com" }), { ok: false, error: "contact", field: "name" });
   // 楽譜の番号と、小節番号の並びは断らない
-  for (const s of ["ISMN 979-0-006-20123-4", "978-4-11-123456-7", "100-104-108-112 小節"]) assert.equal(blockedContent(s), null, s);
+  for (const s of ["ISMN 979-0-006-20123-4", "978-4-11-123456-7", "9790006201234", "100-104-108-112 小節"]) assert.equal(blockedContent(s), null, s);
 });
 
 test("空・長すぎ・知らない項目・知らない言語・運営者のふりをした名前を断る", () => {

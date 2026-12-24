@@ -1,4 +1,4 @@
-// 楽譜の作品ページの「役に立った」とコメント（決定 0032）
+// 楽譜の作品ページの「役に立った」とコメント（決定 0033）
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

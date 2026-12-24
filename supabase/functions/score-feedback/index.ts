@@ -1,4 +1,4 @@
-// 楽譜の作品ページの「役に立った」とコメントの受け口（公開エンドポイント。決定 0032）
+// 楽譜の作品ページの「役に立った」とコメントの受け口（公開エンドポイント。決定 0033）
 // - POST だけ。本文は { action: "helpful", work, token, on } か { action: "comment", work, name?, body, locale, website }
 // - 数とコメントを読むのは、データベースの公開の関数（public.score_feedback・public.score_comments_list）。この関数は書き込みだけ
 // - サイトの Origin だけを受け付ける（ALLOWED_ORIGINS。submit と同じ）
