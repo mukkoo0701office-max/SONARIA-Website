@@ -17,7 +17,7 @@ export default function HelpfulBar({ workId, locale }: Props) {
   const [helpful, setCount] = useState(0);
   const [pressed, setPressed] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState<"limited" | "failed" | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -37,15 +37,16 @@ export default function HelpfulBar({ workId, locale }: Props) {
     const on = !pressed;
     const before = helpful;
     setBusy(true);
-    setFailed(false);
+    setError(null);
     setPressed(on);
     setCount(Math.max(0, before + (on ? 1 : -1)));
-    const now = await setHelpful(workId, on);
-    if (now === null) {
+    const r = await setHelpful(workId, on);
+    if (r.ok) setCount(r.helpful);
+    else {
       setPressed(!on);
       setCount(before);
-      setFailed(true);
-    } else setCount(now);
+      setError(r.reason);
+    }
     setBusy(false);
   }
 
@@ -78,8 +79,8 @@ export default function HelpfulBar({ workId, locale }: Props) {
           )}
         </>
       )}
-      <p role="status" className="text-[13px] text-error empty:hidden">
-        {failed ? t.helpfulFailed : ""}
+      <p role="status" className="text-[13px] text-error">
+        {error === "limited" ? t.helpfulLimited : error ? t.helpfulFailed : ""}
       </p>
     </div>
   );

@@ -26,6 +26,10 @@ test("URL・メールアドレス・電話番号の入った文は断る（全�
   for (const s of ["a@example.com", "連絡は a＠example.com まで", "090-1234-5678", "０９０−１２３４−５６７８", "+81-90-1234-5678", "09012345678"]) assert.equal(blockedContent(s), "contact", s);
   assert.equal(err({ body: "見て https://example.com" }), "url");
   assert.equal(err({ name: "a@example.com" }), "contact");
+  // どちらの欄を直せばよいかを返す
+  assert.deepEqual(validateComment({ ...base, name: "a@example.com" }), { ok: false, error: "contact", field: "name" });
+  // 楽譜の番号と、小節番号の並びは断らない
+  for (const s of ["ISMN 979-0-006-20123-4", "978-4-11-123456-7", "100-104-108-112 小節"]) assert.equal(blockedContent(s), null, s);
 });
 
 test("空・長すぎ・知らない項目・知らない言語・運営者のふりをした名前を断る", () => {

@@ -683,7 +683,6 @@ const ja = {
   // 楽譜の作品ページの「役に立った」とコメント（決定 0032）
   reactions: {
     title: "楽譜の反応",
-    lead: "作品ページの「役に立った」の数と、届いたコメントです。",
     comments: "コメント",
     mode: "コメントの受け方",
     modes: { review: "見てから載せる", instant: "すぐ載せる", closed: "受け付けない" },
@@ -706,6 +705,8 @@ const ja = {
     total: "合計",
     recent: "直近30日",
     showAll: (n: number) => `全 ${n} 作品を表示`,
+    waiting: (n: string) => `${n}件`,
+    instantConfirm: "コメントを、確認せずにすぐ載せる設定にします。よろしいですか？",
   },
   pdf: {
     title: "PDF 保護・ダウンロード管理",
@@ -1925,7 +1926,6 @@ const en: AdminCopy = {
   },
   reactions: {
     title: "Score feedback",
-    lead: "“Helpful” counts and comments from the work pages.",
     comments: "Comments",
     mode: "How comments are accepted",
     modes: { review: "Review first", instant: "Publish at once", closed: "Closed" },
@@ -1948,6 +1948,8 @@ const en: AdminCopy = {
     total: "Total",
     recent: "Last 30 days",
     showAll: (n: number) => `Show all ${n} works`,
+    waiting: (n: string) => `${n} waiting`,
+    instantConfirm: "Comments will appear on the page without review. Continue?",
   },
   pdf: {
     title: "PDF protection & downloads",

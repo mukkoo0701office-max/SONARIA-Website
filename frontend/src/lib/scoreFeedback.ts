@@ -10,7 +10,9 @@ export type CommentMode = "review" | "instant" | "closed";
 export type ScoreFeedback = { helpful: number; comments: number; mode: CommentMode };
 export type ScoreComment = { id: string; name: string | null; body: string; locale: string; createdAt: string };
 export type CommentErrorCode = "empty" | "too_long" | "url" | "contact" | "name" | "rate_limited" | "closed" | "failed";
-export type CommentResult = { status: "pending" | "published" } | { status: "error"; error: CommentErrorCode };
+export type CommentResult = { status: "pending" | "published" } | { status: "error"; error: CommentErrorCode; field?: "name" }; // field: 直してほしい欄（書いていなければ本文）
+/** limited: 同じ回線・サイト全体の回数の上限。failed: 通信など */
+export type HelpfulResult = { ok: true; helpful: number } | { ok: false; reason: "limited" | "failed" };
 
 // 受け口（supabase/functions/_shared/scoreFeedback.ts）と同じ値（tests/scoreFeedback.test.mjs で確かめる）
 export const COMMENT_NAME_MAX = 30;
@@ -75,7 +77,7 @@ export function loadFeedback(work: string): Promise<ScoreFeedback | null> {
   return p;
 }
 /** 押した・書いたあとは、次に開いたときに読み直す（サイトの中でページを移って戻ったときに、古い数を出さない） */
-const forget = (work: string) => void (demo ? undefined : loading.delete(work));
+const forget = (work: string) => void loading.delete(work);
 
 /** コメントを新しい順に 20 件ずつ読む。続きは最後の 1 件の ID を渡す。読めなければ null */
 export async function loadComments(work: string, after?: string): Promise<ScoreComment[] | null> {
@@ -100,52 +102,56 @@ async function send(body: Obj): Promise<{ status: number; data: Obj }> {
 }
 
 // ── このブラウザで押した作品（{ 作品 ID: 乱数 }） ─────────────────
+// 送る前に乱数を「?」付きで書いておき、受け取られたら「?」を外す。返事が途中で切れて押し直しても、同じ乱数なので 2 回数えない
 const KEY = "straura_helpful";
-let memory: Record<string, string> = {}; // 保存できないブラウザ（プライベートブラウズなど）では、このページを開いている間だけ覚える
+let memory: Record<string, string> | null = null; // 保存できないブラウザでは、このページを開いている間だけここで覚える
 function readTokens(): Record<string, string> {
+  if (memory) return memory;
   try {
     const v: unknown = JSON.parse(window.localStorage.getItem(KEY) ?? "{}");
     if (isObj(v)) return Object.fromEntries(Object.entries(v).filter((e): e is [string, string] => typeof e[1] === "string"));
   } catch {
     // 壊れた値・読めない環境は、押していないものとして扱う
   }
-  return memory;
+  return {};
 }
-function writeTokens(t: Record<string, string>) {
-  memory = t;
+function writeToken(work: string, value: string | null) {
+  const t = { ...readTokens() };
+  if (value) t[work] = value;
+  else delete t[work];
   try {
     window.localStorage.setItem(KEY, JSON.stringify(t));
   } catch {
-    // 保存できなくても、押した数は送れているのでそのまま続ける
+    memory = t; // 保存できなくても、押した数は送れるのでそのまま続ける
   }
 }
-export const pressedHere = (work: string): boolean => Boolean(readTokens()[work]);
+export const pressedHere = (work: string): boolean => /^[^?]/.test(readTokens()[work] ?? "");
 
-/** 「役に立った」を付ける・取り消す。戻り値はいまの数。送れなければ null（押す前の状態のまま） */
-export async function setHelpful(work: string, on: boolean): Promise<number | null> {
+/** 「役に立った」を付ける・取り消す。受け取られなければ、画面は押す前の状態に戻す */
+export async function setHelpful(work: string, on: boolean): Promise<HelpfulResult> {
   let token: string;
-  let helpful: number | null;
   try {
-    token = readTokens()[work] ?? crypto.randomUUID();
+    token = readTokens()[work]?.replace("?", "") || crypto.randomUUID();
   } catch {
-    return null; // 乱数を作れない古いブラウザ
+    return { ok: false, reason: "failed" }; // 乱数を作れない古いブラウザ
   }
+  if (on) writeToken(work, `?${token}`);
+  let helpful: number | null = null;
+  let limited = false;
   if (demo) helpful = demo.demoHelpful + (on ? 1 : 0);
   else {
     try {
       const r = await send({ action: "helpful", work, token, on });
-      helpful = r.status === 200 ? count(r.data.helpful) : null;
+      if (r.status === 200) helpful = count(r.data.helpful);
+      limited = r.status === 429;
     } catch {
-      helpful = null;
+      // 通信の失敗。下で failed を返す
     }
   }
-  if (helpful === null) return null;
-  const next = { ...readTokens() };
-  if (on) next[work] = token;
-  else delete next[work];
-  writeTokens(next);
+  if (helpful === null) return { ok: false, reason: limited ? "limited" : "failed" };
+  writeToken(work, on ? token : null);
   forget(work);
-  return helpful;
+  return { ok: true, helpful };
 }
 
 const KNOWN: readonly CommentErrorCode[] = ["empty", "too_long", "url", "contact", "name", "rate_limited", "closed"];
@@ -159,7 +165,7 @@ export async function sendComment(input: { work: string; name: string; body: str
       forget(input.work);
       return { status: r.data.status };
     }
-    return { status: "error", error: KNOWN.find((k) => k === r.data.error) ?? "failed" };
+    return { status: "error", error: KNOWN.find((k) => k === r.data.error) ?? "failed", ...(r.data.field === "name" && { field: "name" as const }) };
   } catch {
     return { status: "error", error: "failed" };
   }

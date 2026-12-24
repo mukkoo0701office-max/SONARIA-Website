@@ -28,6 +28,9 @@ export default function ScoreComments({ workId, locale }: Props) {
   const [open, setOpen] = useState(false);
   const [list, setList] = useState<ScoreComment[]>([]);
   const [state, setState] = useState<"idle" | "loading" | "error" | "done">("idle"); // done: 最後まで読んだ
+  const [asked, setAsked] = useState(false); // 「続きを表示」「もう一度読み込む」を押した（読んでいる間もボタンを残し、キーボードの位置を失わないようにする）
+  const focusAt = useRef<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const [writing, setWriting] = useState(false);
   const [sent, setSent] = useState<"pending" | "published" | null>(null); // 送ったあとの知らせ。もう一度「書く」を押すと消える
   const sentRef = useRef<HTMLParagraphElement>(null);
@@ -44,13 +47,22 @@ export default function ScoreComments({ workId, locale }: Props) {
     };
   }, [workId]);
 
-  async function read(from: ScoreComment[]) {
+  // 続きを読んだら、増えた最初のコメントへキーボードの位置を移す（読み上げもそこから続く）
+  useEffect(() => {
+    if (focusAt.current === null) return;
+    (listRef.current?.children[Math.min(focusAt.current, list.length - 1)] as HTMLElement | undefined)?.focus();
+    focusAt.current = null;
+  }, [list]);
+
+  async function read(from: ScoreComment[], more = false) {
+    setAsked(more);
     setState("loading");
     const page = await loadComments(workId, from.at(-1)?.id);
     if (!page) {
       setState("error");
       return;
     }
+    if (more) focusAt.current = from.length;
     setList([...from, ...page]);
     setState(page.length < COMMENT_PAGE ? "done" : "idle");
   }
@@ -109,9 +121,9 @@ export default function ScoreComments({ workId, locale }: Props) {
       )}
 
       <div id={`${uid}-list`} hidden={!open} aria-busy={state === "loading"}>
-        <ul className="mt-4 divide-y divide-line border-y border-line">
+        <ul ref={listRef} className="mt-4 divide-y divide-line border-y border-line">
           {list.map((c) => (
-            <li key={c.id} className="py-4">
+            <li key={c.id} tabIndex={-1} className="py-4">
               <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[13px]">
                 <span className="min-w-0 font-semibold [overflow-wrap:anywhere]">{c.name ?? t.anonymous}</span>
                 <time dateTime={c.createdAt} className="text-muted">
@@ -129,8 +141,8 @@ export default function ScoreComments({ workId, locale }: Props) {
           {state === "error" && <p className="mt-3 text-error">{t.loadFailed}</p>}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          {(state === "error" || (state === "idle" && list.length > 0)) && (
-            <button type="button" onClick={() => void read(list)} className={outline}>
+          {(state === "error" || (state === "idle" && list.length > 0) || (state === "loading" && asked)) && (
+            <button type="button" aria-disabled={state === "loading"} onClick={() => state !== "loading" && void read(list, true)} className={`${outline} aria-disabled:opacity-60`}>
               {state === "error" ? t.retry : t.more}
             </button>
           )}
@@ -150,29 +162,29 @@ function CommentForm({ workId, locale, review, onSent }: { workId: string; local
   const [body, setBody] = useState("");
   const [website, setWebsite] = useState(""); // 人には見えない欄。自動の書き込みはここにも入れてくる
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState<CommentErrorCode | null>(null);
+  const [error, setError] = useState<{ code: CommentErrorCode; field?: "name" } | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (sending) return;
-    const fail = (code: CommentErrorCode) => {
-      setError(code);
-      (code === "name" ? nameRef : bodyRef).current?.focus();
+    const fail = (code: CommentErrorCode, field?: "name") => {
+      setError({ code, field });
+      (field ? nameRef : bodyRef).current?.focus();
     };
     if (!body.trim()) return fail("empty");
     setSending(true);
     setError(null);
     const r = await sendComment({ work: workId, name, body, locale, website });
     setSending(false);
-    if (r.status === "error") return fail(r.error);
+    if (r.status === "error") return fail(r.error, r.field);
     setName("");
     setBody("");
     onSent(r.status);
   }
 
-  const bad = error && error !== "name";
+  const bad = error && !error.field;
   return (
     <form onSubmit={submit} noValidate className="relative mt-4 grid gap-4 rounded-card border border-line bg-card p-4 sm:p-5">
       <div>
@@ -187,8 +199,8 @@ function CommentForm({ workId, locale, review, onSent }: { workId: string; local
           onChange={(e) => setName(e.target.value)}
           maxLength={COMMENT_NAME_MAX}
           autoComplete="off"
-          aria-invalid={error === "name"}
-          aria-describedby={error === "name" ? `${uid}-error` : undefined}
+          aria-invalid={Boolean(error?.field)}
+          aria-describedby={error?.field ? `${uid}-error` : undefined}
           className={`${field} mt-1.5 sm:max-w-[320px]`}
         />
       </div>
@@ -226,7 +238,7 @@ function CommentForm({ workId, locale, review, onSent }: { workId: string; local
       </p>
       {error && (
         <p id={`${uid}-error`} role="alert" className="text-[14px] font-semibold text-error">
-          {t.errors[error]}
+          {t.errors[error.code]}
         </p>
       )}
       <div>

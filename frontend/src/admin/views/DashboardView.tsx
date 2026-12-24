@@ -79,7 +79,7 @@ export default function DashboardView() {
                       <span className="block truncate text-[16px] font-semibold">{a.name ?? a.title}</span>
                       <span className="block text-[13px] text-muted">
                         {a.title}
-                        {a.ref && `・${a.ref}`}・{fmtShortDate(a.since, locale)}
+                        {a.ref && `・${a.code === "score_comment_waiting" ? t.reactions.waiting(a.ref) : a.ref}`}・{fmtShortDate(a.since, locale)}
                       </span>
                       {a.steps[0] && <span className="mt-0.5 block text-[13px] text-navy">→ {a.steps[0]}</span>}
                     </span>

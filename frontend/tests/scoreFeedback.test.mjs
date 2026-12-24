@@ -32,7 +32,7 @@ test("コメントの応答の形が違えば null。名前の無いものは nu
 test("つながっていないビルドでは、数を出さず、送れたとも言わない", async () => {
   assert.equal(await loadFeedback("haydn-op64-5"), null);
   assert.equal(await loadComments("haydn-op64-5"), null);
-  assert.equal(await setHelpful("haydn-op64-5", true), null);
+  assert.deepEqual(await setHelpful("haydn-op64-5", true), { ok: false, reason: "failed" });
   assert.deepEqual(await sendComment({ work: "haydn-op64-5", name: "", body: "x", locale: "ja", website: "" }), { status: "error", error: "failed" });
 });
 

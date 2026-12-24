@@ -2138,6 +2138,14 @@ async function heroThumbRow(page) {
       await btn.click();
       check(`${vp}: pressing again takes it back`, (await n()) === first && (await btn.getAttribute("aria-pressed")) === "false", String(await n()));
 
+      // サイトの中でほかのページへ移って戻っても、押した状態と数が合っている（2026-12-24 検品の指摘）
+      await btn.click();
+      await page.locator('main nav a[href*="/composers/"]').first().click();
+      await page.waitForURL("**/ja/composers/**");
+      await page.goBack({ waitUntil: "networkidle" });
+      check(`${vp}: helpful count matches after moving inside the site`, (await btn.getAttribute("aria-pressed")) === "true" && (await n()) === first + 1, String(await n()));
+      await btn.click();
+
       const box = page.locator('section[aria-labelledby="comments"]');
       const open = box.locator("button", { hasText: "件のコメントを表示" });
       check(`${vp}: comments are folded at first`, (await open.innerText()).trim() === "全3件のコメントを表示" && !(await box.locator("li").first().isVisible()), await open.innerText());

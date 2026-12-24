@@ -110,8 +110,9 @@ $$;
 revoke all on function private.rate_ok_day(text, text, integer) from public, anon, authenticated;
 
 -- 「役に立った」を付ける・取り消す。戻り値 { result: ok | rate_limited, helpful: いまの数 }
--- 同じ送信元から 1 作品に付けられるのは 24 時間に p_max_work 回まで（学校など、同じ回線の複数人は通す）
-create or replace function private.score_helpful_set(p_work text, p_hash text, p_on boolean, p_ip text, p_max_hour integer, p_max_work integer)
+-- 同じ送信元から 1 作品に付けられるのは 24 時間に p_max_work 回まで（学校など、同じ回線の複数人は通す）。
+-- 送信元は書き換えられることがあるので、サイト全体で 1 時間に付けられる数（p_max_all）も決めておく。取り消しは数えない
+create or replace function private.score_helpful_set(p_work text, p_hash text, p_on boolean, p_ip text, p_max_hour integer, p_max_work integer, p_max_all integer)
 returns jsonb
 language plpgsql
 security definer
@@ -126,7 +127,7 @@ begin
     v_result := 'rate_limited';
   elsif p_on then
     if not exists (select 1 from public.score_helpful h where h.work_id = p_work and h.token_hash = p_hash) then
-      if private.rate_ok_day(p_ip, 'score_helpful:' || p_work, p_max_work) then
+      if private.rate_ok_day(p_ip, 'score_helpful:' || p_work, p_max_work) and private.rate_ok_ns('', 'score_helpful_all', p_max_all) then
         insert into public.score_helpful (work_id, token_hash) values (p_work, p_hash) on conflict do nothing;
       else
         v_result := 'rate_limited';
@@ -138,7 +139,7 @@ begin
   return jsonb_build_object('result', v_result, 'helpful', (select count(*) from public.score_helpful h where h.work_id = p_work));
 end;
 $$;
-revoke all on function private.score_helpful_set(text, text, boolean, text, integer, integer) from public, anon, authenticated;
+revoke all on function private.score_helpful_set(text, text, boolean, text, integer, integer, integer) from public, anon, authenticated;
 
 -- コメントを受け取る。中身の検査は Edge Function（_shared/scoreFeedback.ts）が先に行う
 -- 戻り値: pending（確認待ち）／published（載せた）／closed（受け付けていない）／rate_limited

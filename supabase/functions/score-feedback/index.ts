@@ -15,7 +15,8 @@ const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") ?? "").split(",").map((s
 const origins = allowedOrigins.length ? allowedOrigins : DEFAULT_ORIGINS;
 // 回数の制限 [提案]
 const HELPFUL_PER_HOUR = 60; // 1 つの送信元が 1 時間に押せる回数（取り消しも数える）
-const HELPFUL_PER_WORK_DAY = 10; // 1 つの送信元から 1 作品に付けられる数（24 時間）
+const HELPFUL_PER_WORK_DAY = 20; // 1 つの送信元から 1 作品に付けられる数（24 時間）
+const HELPFUL_ALL_PER_HOUR = 300; // サイト全体で 1 時間に付けられる数（送信元を書き換えた水増しの歯止め）
 const COMMENTS_PER_HOUR = 5; // 1 つの送信元が 1 時間に送れるコメント
 const COMMENTS_ALL_PER_HOUR = 60; // サイト全体で 1 時間に受け取るコメント
 
@@ -62,7 +63,7 @@ Deno.serve(async (req) => {
         return json(400, { error: "invalid" }, origin);
       }
       const hash = await helpfulHash(work, token);
-      const r = ((await sql`select private.score_helpful_set(${work}, ${hash}, ${on}, ${ip}, ${HELPFUL_PER_HOUR}::int, ${HELPFUL_PER_WORK_DAY}::int) as r`)[0] as {
+      const r = ((await sql`select private.score_helpful_set(${work}, ${hash}, ${on}, ${ip}, ${HELPFUL_PER_HOUR}::int, ${HELPFUL_PER_WORK_DAY}::int, ${HELPFUL_ALL_PER_HOUR}::int) as r`)[0] as {
         r: { result: string; helpful: number };
       }).r;
       if (r.result !== "ok") return json(429, { error: "rate_limited", helpful: r.helpful }, origin);
@@ -71,7 +72,7 @@ Deno.serve(async (req) => {
 
     if (body.action === "comment") {
       const v = validateComment(body);
-      if (!v.ok) return json(400, { error: v.error }, origin);
+      if (!v.ok) return json(400, v.field ? { error: v.error, field: v.field } : { error: v.error }, origin);
       // 人には見えない欄に何か入っていれば自動の書き込み。気づかれないよう、受け取ったのと同じ返事をして捨てる
       if (body.website !== undefined && body.website !== "") return json(200, { status: "pending" }, origin);
       const c = v.value;

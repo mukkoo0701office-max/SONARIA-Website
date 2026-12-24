@@ -18,8 +18,8 @@ begin
   raise notice 'OK: %', p_name;
 end $$;
 create or replace function pg_temp.h(p text) returns text language sql as $$ select encode(sha256(convert_to(p, 'UTF8')), 'hex') $$;
-create or replace function pg_temp.press(p_work text, p_who text, p_on boolean, p_ip text default '203.0.113.1', p_hour int default 60, p_day int default 10) returns jsonb language sql as $$
-  select private.score_helpful_set(p_work, pg_temp.h(p_who), p_on, p_ip, p_hour, p_day) $$;
+create or replace function pg_temp.press(p_work text, p_who text, p_on boolean, p_ip text default '203.0.113.1', p_hour int default 60, p_day int default 10, p_all int default 1000) returns jsonb language sql as $$
+  select private.score_helpful_set(p_work, pg_temp.h(p_who), p_on, p_ip, p_hour, p_day, p_all) $$;
 create or replace function pg_temp.say(p_work text, p_body text, p_ip text default '203.0.113.1', p_hour int default 100, p_all int default 1000) returns text language sql as $$
   select private.score_comment_add(p_work, null, p_body, 'ja', p_ip, p_hour, p_all) $$;
 
@@ -44,6 +44,7 @@ do $$ declare i int; r jsonb; begin
   r := pg_temp.press('test-work-c', 'y1', true, '203.0.113.10', 60, 3);
   perform pg_temp.ok('別の送信元は付けられる', (r ->> 'helpful')::int = 3);
 end $$;
+select pg_temp.ok('サイト全体の上限（送信元を変えても増えない）', pg_temp.press('test-work-d', 'z0', true, '203.0.113.12', 60, 10, 1) = '{"result": "rate_limited", "helpful": 0}'::jsonb);
 select pg_temp.ok('1 時間の回数の上限', (select pg_temp.press('test-work-d', 'z1', true, '203.0.113.11', 0) ->> 'result') = 'rate_limited');
 
 -- ── コメント（見てから載せる） ──

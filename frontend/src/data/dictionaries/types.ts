@@ -807,6 +807,7 @@ export type Dictionary = {
         helpful: string;
         helpfulCount: (n: number) => string; // 数の読み上げ
         helpfulFailed: string;
+        helpfulLimited: string; // 回数の上限で受け取れないとき
         commentsLink: (n: number) => string; // 曲名の下からコメントの欄へのリンク
         title: string;
         empty: string;

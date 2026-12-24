@@ -27,11 +27,17 @@ export function cleanText(v: string, multiline: boolean): string {
 const URL_LIKE = /https?:\/\/|\bwww\.|[a-z0-9-]\.(?:com|net|org|info|biz|jp|shop|xyz|site|online|click|store|ru|cn|gg|ly|tv)(?=$|[^a-z0-9])/i;
 const EMAIL_LIKE = /[^\s@]+\s?@\s?[^\s@]+\.[a-z]{2,}/i;
 
-/** 電話番号らしい並び（数字 10〜15 桁が、区切りの - ( ) だけでつながっている）。「1770-1827」「10 11 12」は通す */
+/**
+ * 電話番号らしい並び（数字 10〜15 桁が、区切りの - ( ) だけでつながっている）。「1770-1827」「10 11 12」は通す。
+ * 楽譜の番号（ISMN・ISBN の 978／979 で始まる 13 桁）と、小節番号の並び（「100-104-108-112」のように 3 桁が増えていくもの）も通す
+ */
 function hasPhone(s: string): boolean {
   for (const m of s.matchAll(/\+?\d[\d()-]{8,}\d/g)) {
     const n = m[0].replace(/\D/g, "").length;
-    if (n >= 10 && n <= 15) return true;
+    const groups = m[0].split("-");
+    const bookNumber = n === 13 && /^97[89]-/.test(m[0]);
+    const bars = groups.every((g, i) => /^\d{3}$/.test(g) && (i === 0 || g > groups[i - 1]));
+    if (n >= 10 && n <= 15 && !bookNumber && !bars) return true;
   }
   return false;
 }
@@ -47,8 +53,8 @@ export function blockedContent(s: string): "url" | "contact" | null {
 // 運営者になりすました名前は断る
 const RESERVED_NAME = /straura|sonaria|ストラウラ|ソナリア|管理人|管理者|運営|admin/i;
 
-/** 送られてきたコメントを検査し、保存する形にする。知らない項目は受け付けない */
-export function validateComment(o: Record<string, unknown>): { ok: true; value: CommentInput } | { ok: false; error: CommentError } {
+/** 送られてきたコメントを検査し、保存する形にする。知らない項目は受け付けない。名前の欄が理由のときは field: "name" を付ける */
+export function validateComment(o: Record<string, unknown>): { ok: true; value: CommentInput } | { ok: false; error: CommentError; field?: "name" } {
   for (const k of Object.keys(o)) if (!["action", "work", "name", "body", "locale", "website"].includes(k)) return { ok: false, error: "invalid" };
   if (typeof o.work !== "string" || !SF_WORK.test(o.work)) return { ok: false, error: "invalid" };
   const locale = SF_LOCALES.find((l) => l === o.locale);
@@ -59,9 +65,11 @@ export function validateComment(o: Record<string, unknown>): { ok: true; value: 
   // 文字の数は、データベース（char_length）と同じ数え方にする
   if ([...body].length === 0) return { ok: false, error: "empty" };
   if ([...body].length > SF_BODY_MAX || [...name].length > SF_NAME_MAX) return { ok: false, error: "too_long" };
-  const bad = blockedContent(body) ?? blockedContent(name);
+  const bad = blockedContent(body);
   if (bad) return { ok: false, error: bad };
-  if (RESERVED_NAME.test(name.normalize("NFKC").replace(/\s/g, ""))) return { ok: false, error: "name" };
+  const badName = blockedContent(name);
+  if (badName) return { ok: false, error: badName, field: "name" };
+  if (RESERVED_NAME.test(name.normalize("NFKC").replace(/\s/g, ""))) return { ok: false, error: "name", field: "name" };
   return { ok: true, value: { work: o.work, name: name || null, body, locale } };
 }
 

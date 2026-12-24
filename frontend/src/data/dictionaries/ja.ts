@@ -1449,6 +1449,7 @@ export const ja: Dictionary = {
         helpful: "役に立った",
         helpfulCount: (n) => `${n} 人`,
         helpfulFailed: "送れませんでした。少し待ってから、もう一度押してください。",
+        helpfulLimited: "いまは、これ以上受け付けられません（同じ回線から押せる回数に上限があります）。",
         commentsLink: (n) => `コメント ${n}件`,
         title: "コメント",
         empty: "まだコメントはありません。",

@@ -28,7 +28,9 @@ export default function ReactionsView() {
   const n = (v: number) => fmtNumber(v, locale);
   const languages = new Intl.DisplayNames([locale], { type: "language" }); // どの言語のページから書かれたか（「日本語」「英語」）
   const list = d?.comments.filter((c) => c.status === filter) ?? [];
-  const rows = d ? (showAll ? d.helpful : d.helpful.slice(0, TOP)) : [];
+  // サイトに無い作品 ID（でたらめに送られたもの）は表に出さない。作品の一覧を読めていないときは、そのまま出す
+  const ranking = d?.helpful.filter((r) => !works?.size || works.has(r.workId)) ?? [];
+  const rows = showAll ? ranking : ranking.slice(0, TOP);
   const titleOf = (id: string) => works?.get(id)?.title ?? id;
 
   async function run(action: () => Promise<void>) {
@@ -44,27 +46,26 @@ export default function ReactionsView() {
     }
   }
 
+  function changeMode(m: ScoreCommentMode) {
+    if (busy || m === d?.mode) return;
+    // 確かめていない文が公開のページに出る設定なので、押し間違いを防ぐ
+    if (m === "instant" && !window.confirm(t.instantConfirm)) return;
+    void run(() => repo!.setScoreCommentMode(m));
+  }
+
   return (
     <>
-      <PageTitle title={t.title} lead={t.lead} />
+      <PageTitle title={t.title} />
       <LoadState status={data.status === "loading" && d ? "ready" : data.status} onRetry={data.reload}>
         {d && (
           <div className="grid gap-4">
             <Card title={t.comments} id="reactions-comments">
-              <p className="text-[12px] font-semibold text-muted">{t.mode}</p>
-              <div className="mt-1.5">
-                <Segmented label={t.mode} value={d.mode} onChange={(m) => m !== d.mode && !busy && void run(() => repo!.setScoreCommentMode(m))} options={modes.map((m) => ({ value: m, label: t.modes[m] }))} />
-              </div>
-              <p className="mt-1.5 text-[13px] text-muted">{t.modeNote[d.mode]}</p>
-
-              <div className="mt-4 border-t border-line pt-4">
-                <Segmented
-                  label={t.filter}
-                  value={filter}
-                  onChange={setFilter}
-                  options={statuses.map((s) => ({ value: s, label: s === "pending" ? t.filters[s] : `${t.filters[s]} ${n(d.counts[s])}`, badge: s === "pending" ? d.counts.pending : undefined }))}
-                />
-              </div>
+              <Segmented
+                label={t.filter}
+                value={filter}
+                onChange={setFilter}
+                options={statuses.map((s) => ({ value: s, label: s === "pending" ? t.filters[s] : `${t.filters[s]} ${n(d.counts[s])}`, badge: s === "pending" ? d.counts.pending : undefined }))}
+              />
               {failed && (
                 <p role="alert" className="mt-3 text-[13px] font-semibold text-error">
                   {t.failed}
@@ -136,13 +137,19 @@ export default function ReactionsView() {
                       ))}
                     </tbody>
                   </table>
-                  {!showAll && d.helpful.length > TOP && (
+                  {!showAll && ranking.length > TOP && (
                     <button type="button" onClick={() => setShowAll(true)} className={`${buttonSecondary} mt-3`}>
-                      {t.showAll(d.helpful.length)}
+                      {t.showAll(ranking.length)}
                     </button>
                   )}
                 </>
               )}
+            </Card>
+
+            {/* めったに変えない設定は、いちばん下に置く */}
+            <Card title={t.mode} id="reactions-mode">
+              <Segmented label={t.mode} value={d.mode} onChange={changeMode} options={modes.map((m) => ({ value: m, label: t.modes[m] }))} />
+              <p className="mt-1.5 text-[13px] text-muted">{t.modeNote[d.mode]}</p>
             </Card>
           </div>
         )}

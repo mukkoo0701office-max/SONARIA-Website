@@ -1414,6 +1414,7 @@ export const fr: Dictionary = {
         helpful: "Utile",
         helpfulCount: (n) => `${n} ${n === 1 ? "personne" : "personnes"}`,
         helpfulFailed: "L’envoi a échoué. Patientez un instant, puis réessayez.",
+        helpfulLimited: "Nous ne pouvons plus en accepter pour le moment (le nombre est limité par connexion Internet).",
         commentsLink: (n) => `${n} commentaire${n === 1 ? "" : "s"}`,
         title: "Commentaires",
         empty: "Aucun commentaire pour le moment.",
