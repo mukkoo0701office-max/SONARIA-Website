@@ -4,7 +4,7 @@
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
 import { createDemoAdvisory } from "./demoAdvisory";
 import type { AdminRepository, InquiryPatch } from "../repository";
-import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WebQuestionsAdmin, WorkVideoAdminRow } from "../types";
+import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, ScoreReactions, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WebQuestionsAdmin, WorkVideoAdminRow } from "../types";
 import { wqDemoAnswers } from "../../data/webQuestions";
 import { computeQuote, SEED_PRICES } from "../../lib/orders/priceEngine";
 import { addDays, createDemoData, isoDateTime, type DemoDataset } from "./demoData";
@@ -57,6 +57,20 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
   const seenRequests = new Set<string>();
   // 作品ページの演奏動画（デモ。架空の動画は作らない）
   const workVideos: WorkVideoAdminRow[] = [];
+  const daysAgo = (n: number) => new Date(Date.now() - n * 864e5).toISOString();
+  const reactions: Omit<ScoreReactions, "counts"> = {
+    mode: "review",
+    helpful: [
+      { workId: "haydn-string-quartet-op64-1", total: 24, recent: 9 },
+      { workId: "haydn-string-quartet-op64-4", total: 18, recent: 11 },
+      { workId: "bruch-kol-nidrei", total: 7, recent: 1 },
+    ],
+    comments: [
+      { id: "demo-c1", workId: "haydn-string-quartet-op64-1", name: "デモ A", body: "（見本のコメント）譜めくりの位置がちょうどよく、練習でそのまま使えました。", locale: "ja", status: "pending", createdAt: daysAgo(0.2) },
+      { id: "demo-c2", workId: "haydn-string-quartet-op64-4", body: "(Sample comment) Clean scan, easy to read on a tablet.", locale: "en", status: "pending", createdAt: daysAgo(1.5) },
+      { id: "demo-c3", workId: "bruch-kol-nidrei", name: "デモ B", body: "（見本のコメント）ヴィオラのパート譜、印刷しても文字がつぶれませんでした。", locale: "ja", status: "published", createdAt: daysAgo(6) },
+    ],
+  };
   // ホームページ制作のキャンペーン（デモ。マイグレーションの初期値と同じ段階・停止中で始まる。枠は無い）
   const webCampaign: WebCampaignAdmin = {
     status: "paused",
@@ -216,6 +230,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       payment_overdue: ja ? { title: "支払い期限を過ぎています", steps: ["入金の有無を確認し、案内し直すか取り消す"] } : { title: "Payment overdue", steps: ["Check the payment, then remind or cancel"] },
       delivery_due_soon: ja ? { title: "納期が近づいています", steps: ["納期と進み具合を確認する"] } : { title: "Delivery due soon", steps: ["Check progress and deliver"] },
       student_new: ja ? { title: "新規生徒の登録申請が届きました", steps: ["契約を入れて「承認して生徒番号を発行」"] } : { title: "New student sign-up", steps: ["Set the contract and approve"] },
+      score_comment_waiting: ja ? { title: "楽譜のページにコメントが届きました（確認待ち）", steps: ["コメントを読み、「載せる」か「隠す」を押す"] } : { title: "Score comments waiting for review", steps: ["Read them, then publish or hide each one"] },
       web_questions_answered: ja ? { title: "質問フォームの回答が届きました", steps: ["回答を読み、ヒアリングの日程を決めて連絡する"] } : { title: "Questionnaire answered", steps: ["Read the answers and schedule the hearing"] },
       web_questions_reminder: ja ? { title: "質問フォームが未回答のままです（3 日）", steps: ["リンクを出し直し、メールで回答をお願いする"] } : { title: "Questionnaire not answered (3 days)", steps: ["Reissue the link and send a reminder"] },
     })[code] ?? { title: code, steps: [] };
@@ -478,6 +493,21 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       await wait(null);
     },
 
+    listScoreReactions: () =>
+      wait({
+        ...reactions,
+        counts: { pending: 0, published: 0, hidden: 0, ...Object.fromEntries((["pending", "published", "hidden"] as const).map((k) => [k, reactions.comments.filter((c) => c.status === k).length])) },
+      }),
+    async setScoreComment(id, action) {
+      if (action === "delete") reactions.comments = reactions.comments.filter((c) => c.id !== id);
+      else reactions.comments = reactions.comments.map((c) => (c.id === id ? { ...c, status: action === "publish" ? ("published" as const) : ("hidden" as const) } : c));
+      await wait(null);
+    },
+    async setScoreCommentMode(mode) {
+      reactions.mode = mode;
+      await wait(null);
+    },
+
     getWebCampaign: () => wait(webCampaign),
     async setWebCampaignStatus(status, note) {
       if (webCampaign.status !== status) webCampaign.events.unshift({ action: "status", data: { from: webCampaign.status, to: status }, note, createdAt: now() });
@@ -627,6 +657,9 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         const q = webQuestions.get(i.id);
         if (q?.answered && q.answeredAt) out.push({ code: "web_questions_answered", urgent: false, ...rule("web_questions_answered", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: q.answeredAt, isTest: false });
       }
+      // 楽譜のコメント: 何件あっても 1 行にまとめる（本番の admin_next_actions と同じ）
+      const waiting = reactions.comments.filter((c) => c.status === "pending").map((c) => c.createdAt).sort();
+      if (waiting.length) out.push({ code: "score_comment_waiting", urgent: false, ...rule("score_comment_waiting", ja), name: null, ref: String(waiting.length), path: "/admin/reactions/", since: waiting[0], isTest: false });
       for (const st of studs) if (st.status === "pending") out.push({ code: "student_new", urgent: false, ...rule("student_new", ja), name: st.fullName, ref: null, path: `/admin/students/detail/?id=${st.id}`, since: st.createdAt, isTest: false });
       return wait(out.sort((a, b) => Number(b.urgent) - Number(a.urgent) || a.since.localeCompare(b.since)));
     },

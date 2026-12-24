@@ -2114,6 +2114,78 @@ async function heroThumbRow(page) {
   });
 }
 
+// 楽譜の「役に立った」とコメント（決定 0032）。確認用ビルドの見本で、押す・取り消す・開く・書くを確かめて撮る
+{
+  await section("work-feedback", async () => {
+    for (const [vp, width, height] of [["mobile", 390, 844], ["desktop", 1280, 900]]) {
+      const context = await browser.newContext({ viewport: { width, height }, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const url = `${base}/ja/scores/haydn-string-quartet-op64-1/`;
+      await page.goto(url, { waitUntil: "networkidle" });
+      const btn = page.locator("button[aria-pressed]", { hasText: "役に立った" });
+      const n = async () => Number(((await btn.innerText()).match(/\d+/) ?? [])[0] ?? 0);
+      const first = await n();
+      check(`${vp}: helpful starts unpressed with a count`, (await btn.getAttribute("aria-pressed")) === "false" && first > 0, String(first));
+      const h = (await btn.boundingBox())?.height ?? 0;
+      check(`${vp}: helpful button is at least 44px tall`, h >= 44, String(h));
+      await page.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-top.png` });
+      await btn.click();
+      check(`${vp}: pressing helpful adds one`, (await n()) === first + 1 && (await btn.getAttribute("aria-pressed")) === "true", String(await n()));
+      await page.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-pressed.png` });
+      await page.reload({ waitUntil: "networkidle" });
+      check(`${vp}: helpful stays pressed after reload`, (await btn.getAttribute("aria-pressed")) === "true" && (await n()) === first + 1, String(await n()));
+      await btn.click();
+      check(`${vp}: pressing again takes it back`, (await n()) === first && (await btn.getAttribute("aria-pressed")) === "false", String(await n()));
+
+      const box = page.locator('section[aria-labelledby="comments"]');
+      const open = box.locator("button", { hasText: "件のコメントを表示" });
+      check(`${vp}: comments are folded at first`, (await open.innerText()).trim() === "全3件のコメントを表示" && !(await box.locator("li").first().isVisible()), await open.innerText());
+      await page.locator('header a[href="#comments"]').click();
+      await page.waitForTimeout(300);
+      const pos = await page.evaluate(() => ({ top: document.querySelector("#comments").getBoundingClientRect().top, bar: document.querySelector("header").getBoundingClientRect().bottom }));
+      check(`${vp}: comments heading is not hidden under the header`, pos.top >= pos.bar && pos.top < height, JSON.stringify(pos));
+      await page.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-folded.png` });
+      await open.click();
+      await page.waitForTimeout(300);
+      check(`${vp}: comments open`, (await box.locator("li:visible").count()) === 3, String(await box.locator("li:visible").count()));
+      await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-open.png` });
+      await box.locator("button", { hasText: "コメントを閉じる" }).click();
+      check(`${vp}: comments close again`, (await box.locator("li:visible").count()) === 0);
+
+      await box.locator("button", { hasText: "コメントを書く" }).click();
+      const submit = box.locator('button[type="submit"]');
+      await submit.click();
+      check(`${vp}: empty comment is refused with a reason`, await box.locator('[role="alert"]', { hasText: "コメントを入力してください" }).isVisible());
+      check(`${vp}: hidden field is not reachable`, (await box.locator('input[name="website"]').getAttribute("tabindex")) === "-1");
+      await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-form.png` });
+      await box.locator("textarea").fill("第2ヴァイオリンの譜めくりが楽でした。");
+      await submit.click();
+      check(`${vp}: sent message says it is reviewed first`, await box.locator('[role="status"]', { hasText: "確認してから" }).isVisible());
+      await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-sent.png` });
+      await context.close();
+    }
+    // いちばん狭い幅で、6 言語とも横にはみ出さないか（開いた状態・書く欄を出した状態）
+    const context = await browser.newContext({ viewport: { width: 320, height: 700 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+      await page.goto(`${base}/${lang}/scores/haydn-string-quartet-op64-1/`, { waitUntil: "networkidle" });
+      const buttons = page.locator('section[aria-labelledby="comments"] button[aria-expanded]');
+      await buttons.nth(0).click();
+      await buttons.nth(1).click();
+      await page.waitForTimeout(200);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`320: ${lang} work page with comments open has no horizontal overflow`, over <= 0, String(over));
+      if (lang === "de") {
+        await page.screenshot({ path: `${outDir}/w320-de-work-feedback-top.png` });
+        await page.locator('section[aria-labelledby="comments"]').screenshot({ path: `${outDir}/w320-de-work-feedback.png` });
+      }
+    }
+    await context.close();
+  });
+}
+
 // 作品ページの題名で作品番号が二重にならないか（2026-12-14。訳題の小文字の「op. 46 n° 2」と「Op.46-2」）
 {
   await section("work-title-catalog", async () => {

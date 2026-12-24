@@ -29,14 +29,14 @@ jobs:
           node-version: 22
 
       - name: Unit tests (validation)
-        run: node --experimental-strip-types --import ./frontend/tests/resolve-ts.mjs --test supabase/tests/validate.test.mts supabase/tests/advisory.test.mts supabase/tests/teacher.test.mts supabase/tests/metricsAuth.test.mts
+        run: node --experimental-strip-types --import ./frontend/tests/resolve-ts.mjs --test supabase/tests/validate.test.mts supabase/tests/advisory.test.mts supabase/tests/teacher.test.mts supabase/tests/metricsAuth.test.mts supabase/tests/scoreFeedback.test.mts
 
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
 
       - name: Type-check Edge Function
-        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts supabase/functions/lesson/index.ts supabase/functions/lesson-admin/index.ts supabase/functions/reply-admin/index.ts supabase/functions/analytics/index.ts supabase/functions/work-videos-refresh/index.ts supabase/functions/advisory/index.ts supabase/functions/advisory-admin/index.ts supabase/functions/ads/index.ts supabase/functions/teacher-photo-url/index.ts supabase/functions/teacher-edit/index.ts supabase/functions/teacher-check/index.ts supabase/functions/web-questions/index.ts supabase/functions/metrics-summary/index.ts
+        run: deno check supabase/functions/submit/index.ts supabase/functions/admin-checkout/index.ts supabase/functions/payment-config/index.ts supabase/functions/stripe-webhook/index.ts supabase/functions/lesson/index.ts supabase/functions/lesson-admin/index.ts supabase/functions/reply-admin/index.ts supabase/functions/analytics/index.ts supabase/functions/work-videos-refresh/index.ts supabase/functions/advisory/index.ts supabase/functions/advisory-admin/index.ts supabase/functions/ads/index.ts supabase/functions/teacher-photo-url/index.ts supabase/functions/teacher-edit/index.ts supabase/functions/teacher-check/index.ts supabase/functions/web-questions/index.ts supabase/functions/metrics-summary/index.ts supabase/functions/score-feedback/index.ts
 
       # 「latest」の解決は認証なしの GitHub API を使い、回数制限で失敗することがあるため、
       # 認証つきで最新版の番号を調べてから指定する
@@ -65,6 +65,12 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/lesson_offers.test.sql
 
+      # 楽譜の「役に立った」とコメント（決定 0032）のデータベースの検査。最後に ROLLBACK するのでデータは残らない
+      - name: Score feedback (SQL)
+        run: |
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/score_feedback.test.sql
+
       - name: Serve Edge Functions
         run: |
           # Stripe: Webhook の署名はテスト用の値。鍵はわざと本番の形にして、本番の鍵を拒否することを確かめる（Stripe には接続しない）
@@ -90,6 +96,13 @@ jobs:
           eval "$(supabase status -o env)"
           export API_URL DB_URL ANON_KEY
           ORIGIN=http://localhost:4173 node supabase/tests/advisory-integration.mjs
+
+      # 楽譜の「役に立った」とコメントの受け口（決定 0032）。管理人は上の結合テストが作っている
+      - name: Integration tests (score feedback)
+        run: |
+          eval "$(supabase status -o env)"
+          export API_URL DB_URL ANON_KEY
+          ORIGIN=http://localhost:4173 node supabase/tests/score-feedback-integration.mjs
 
       - name: Function logs
         if: always()

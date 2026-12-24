@@ -1,0 +1,235 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import { getDictionary } from "@/data/dictionaries";
+import { pagePaths } from "@/data/site";
+import { localizedPath, type Locale } from "@/lib/i18n";
+import {
+  COMMENT_BODY_MAX, COMMENT_NAME_MAX, COMMENT_PAGE, loadComments, loadFeedback, sendComment,
+  type CommentErrorCode, type ScoreComment, type ScoreFeedback,
+} from "@/lib/scoreFeedback";
+
+type Props = { workId: string; locale: Locale }; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
+
+// 「楽譜の利用条件」のページの「コメントと『役に立った』」の見出し（5 番目。ContentPage が section-番号 を付ける。tests/scoreFeedback.test.mjs で確かめる）
+const RULES_SECTION = "section-5";
+const outline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50";
+const field = "w-full rounded-control border border-muted bg-card p-3 text-base text-ink";
+
+// 型: 開閉（ディスクロージャー）を 2 つ。「全〇件のコメントを表示」と「コメントを書く」。ふだんはどちらも畳んでおく（決定 0032）
+// - コメントの中身は、開いたときに初めて読む。載っているのは管理人が確かめたもの（受け方が「すぐ載せる」のときを除く）
+// - 文はただの文字として出す（リンクにしない・HTML として読まない）
+// - 出典・更新日の前に置き、広告の枠とは出典を挟む（送信のボタンを広告の隣に置かない）
+export default function ScoreComments({ workId, locale }: Props) {
+  const t = getDictionary(locale).library.work.feedback;
+  const uid = useId();
+  const [data, setData] = useState<ScoreFeedback | null>(null);
+  const [open, setOpen] = useState(false);
+  const [list, setList] = useState<ScoreComment[]>([]);
+  const [state, setState] = useState<"idle" | "loading" | "error" | "done">("idle"); // done: 最後まで読んだ
+  const [writing, setWriting] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void loadFeedback(workId).then((r) => alive && setData(r));
+    return () => {
+      alive = false;
+    };
+  }, [workId]);
+
+  async function read(from: ScoreComment[]) {
+    setState("loading");
+    const page = await loadComments(workId, from.at(-1)?.id);
+    if (!page) {
+      setState("error");
+      return;
+    }
+    setList([...from, ...page]);
+    setState(page.length < COMMENT_PAGE ? "done" : "idle");
+  }
+  function toggle() {
+    if (!open && list.length === 0) void read([]);
+    setOpen(!open);
+  }
+  // すぐ載せる設定のときは、書いたコメントをそのまま一覧に出す
+  function published() {
+    setData((d) => d && { ...d, comments: d.comments + 1 });
+    setOpen(true);
+    void read([]);
+  }
+
+  // 数を読めない・コメントが無く受け付けてもいないときは、欄ごと出さない
+  if (!data || (data.comments === 0 && data.mode === "closed")) return null;
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+
+  return (
+    <section aria-labelledby="comments" className="mt-8 max-w-[68ch] print:hidden">
+      <h2 id="comments" className="heading-rule text-lg font-bold leading-snug text-navy">
+        {t.title}
+      </h2>
+      {data.comments === 0 && <p className="mt-2 text-[14px] text-muted">{t.empty}</p>}
+      <div className="mt-3 flex flex-wrap gap-2.5">
+        {data.comments > 0 && (
+          <button type="button" onClick={toggle} aria-expanded={open} aria-controls={`${uid}-list`} className={outline}>
+            {open ? t.hide : t.showAll(data.comments)}
+            <svg aria-hidden="true" viewBox="0 0 16 16" className={`h-3.5 w-3.5 fill-none stroke-current transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m3.5 6 4.5 4.5L12.5 6" />
+            </svg>
+          </button>
+        )}
+        {data.mode !== "closed" && (
+          <button type="button" onClick={() => setWriting(!writing)} aria-expanded={writing} aria-controls={`${uid}-form`} className={outline}>
+            {writing ? t.cancel : t.write}
+          </button>
+        )}
+      </div>
+
+      {/* 書く欄は一覧の上に出す（コメントが多いときに、押しても画面の外に出て気づかないのを防ぐ） */}
+      <div id={`${uid}-form`} hidden={!writing}>
+        {data.mode !== "closed" && <CommentForm workId={workId} locale={locale} review={data.mode === "review"} onPublished={published} />}
+      </div>
+
+      <div id={`${uid}-list`} hidden={!open} aria-busy={state === "loading"}>
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {list.map((c) => (
+            <li key={c.id} className="py-4">
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[13px]">
+                <span className="min-w-0 font-semibold [overflow-wrap:anywhere]">{c.name ?? t.anonymous}</span>
+                <time dateTime={c.createdAt} className="text-muted">
+                  {date.format(new Date(c.createdAt))}
+                </time>
+              </p>
+              <p lang={c.locale || undefined} className="mt-1.5 whitespace-pre-line text-[15px] leading-[1.8] [overflow-wrap:anywhere]">
+                {c.body}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div role="status" className="text-[13px] text-muted">
+          {state === "loading" && <p className="mt-3">{t.loading}</p>}
+          {state === "error" && <p className="mt-3 text-error">{t.loadFailed}</p>}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+          {(state === "error" || (state === "idle" && list.length > 0)) && (
+            <button type="button" onClick={() => void read(list)} className={outline}>
+              {state === "error" ? t.retry : t.more}
+            </button>
+          )}
+          <Link href={`${localizedPath(locale, pagePaths.contact)}?topic=scores`} className="inline-flex min-h-11 items-center text-[13px] text-navy underline underline-offset-2">
+            {t.report}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CommentForm({ workId, locale, review, onPublished }: { workId: string; locale: Locale; review: boolean; onPublished: () => void }) {
+  const t = getDictionary(locale).library.work.feedback;
+  const uid = useId();
+  const [name, setName] = useState("");
+  const [body, setBody] = useState("");
+  const [website, setWebsite] = useState(""); // 人には見えない欄。自動の書き込みはここにも入れてくる
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<CommentErrorCode | null>(null);
+  const [sent, setSent] = useState<"pending" | "published" | null>(null);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+  }, [sent]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (sending) return;
+    const fail = (code: CommentErrorCode) => {
+      setError(code);
+      (code === "name" ? nameRef : bodyRef).current?.focus();
+    };
+    if (!body.trim()) return fail("empty");
+    setSending(true);
+    setError(null);
+    const r = await sendComment({ work: workId, name, body, locale, website });
+    setSending(false);
+    if (r.status === "error") return fail(r.error);
+    setName("");
+    setBody("");
+    setSent(r.status);
+    if (r.status === "published") onPublished();
+  }
+
+  if (sent)
+    return (
+      <p ref={sentRef} tabIndex={-1} role="status" className="mt-4 rounded-card border border-line bg-paper p-4 text-[14px] leading-relaxed">
+        {sent === "pending" ? t.sentReview : t.sentPublished}
+      </p>
+    );
+
+  const bad = error && error !== "name";
+  return (
+    <form onSubmit={submit} noValidate className="relative mt-4 grid gap-4 rounded-card border border-line bg-card p-4 sm:p-5">
+      <div>
+        <label htmlFor={`${uid}-name`} className="text-[14px] font-semibold">
+          {t.nameLabel}
+        </label>
+        <input
+          ref={nameRef}
+          id={`${uid}-name`}
+          name="nickname"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={COMMENT_NAME_MAX}
+          autoComplete="off"
+          aria-invalid={error === "name"}
+          aria-describedby={error === "name" ? `${uid}-error` : undefined}
+          className={`${field} mt-1.5 sm:max-w-[320px]`}
+        />
+      </div>
+      <div>
+        <label htmlFor={`${uid}-body`} className="text-[14px] font-semibold">
+          {t.bodyLabel}
+        </label>
+        <textarea
+          ref={bodyRef}
+          id={`${uid}-body`}
+          name="comment"
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          rows={4}
+          maxLength={COMMENT_BODY_MAX}
+          required
+          aria-invalid={Boolean(bad)}
+          aria-describedby={`${uid}-rules${bad ? ` ${uid}-error` : ""}`}
+          className={`${field} mt-1.5 leading-relaxed`}
+        />
+        <p className="text-right text-xs tabular-nums text-muted" aria-hidden="true">
+          {body.length} / {COMMENT_BODY_MAX}
+        </p>
+      </div>
+      {/* 自動の書き込みをふるい分ける欄。画面にも読み上げにも出さない */}
+      <div aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0">
+        <label htmlFor={`${uid}-website`}>Website</label>
+        <input id={`${uid}-website`} name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+      <p id={`${uid}-rules`} className="text-[13px] leading-relaxed text-muted">
+        {review ? t.rulesReview : t.rulesInstant}{" "}
+        <Link href={`${localizedPath(locale, pagePaths.scoreTerms)}#${RULES_SECTION}`} className="text-navy underline underline-offset-2">
+          {t.rulesLink}
+        </Link>
+      </p>
+      {error && (
+        <p id={`${uid}-error`} role="alert" className="text-[14px] font-semibold text-error">
+          {t.errors[error]}
+        </p>
+      )}
+      <div>
+        <button type="submit" disabled={sending} className="tactile min-h-11 rounded-button bg-navy px-6 text-[15px] font-semibold text-white disabled:opacity-60">
+          {sending ? t.sending : t.submit}
+        </button>
+      </div>
+    </form>
+  );
+}

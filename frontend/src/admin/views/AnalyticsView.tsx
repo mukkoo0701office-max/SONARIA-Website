@@ -5,7 +5,6 @@
 // 数字は GA4（supabase/functions/analytics）から。未接続・読み込み中・エラー・データなしは、それぞれそのまま伝える（作った数字は出さない）
 
 import { useEffect, useMemo, useState } from "react";
-import { withBasePath } from "@/lib/paths";
 import { salesStepMissing } from "@/lib/salesFunnel";
 import { useAdmin, useAdminData } from "../AdminContext";
 import { bestDay, changeRatio, closedDays, dailySeries, firstRecordDay, knownSource, lastDays, mergeByLabel, pageRows, pageviewsByLocale, periodCoverage, previousDays, withShares, workRows, type PageRow } from "../aggregate";
@@ -13,12 +12,12 @@ import { TrendChart } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSoft } from "../theme";
 import { inputClass, LoadState, NotConnected, PageTitle } from "../ui";
+import { useWorks, type WorkName as Work } from "../works";
 
 type Range = 7 | 30 | 90;
 const ranges: readonly Range[] = [7, 30, 90];
 // 表で最初に見せる行数
 const PREVIEW = 6;
-type Work = { title: string; composer: string };
 type Names = "ja" | "en";
 
 export default function AnalyticsView() {
@@ -519,29 +518,6 @@ function SalesPanel({ sales, period }: { sales: { product: keyof typeof salesSte
       <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.salesNote}</p>
     </section>
   );
-}
-
-/** 作品 ID から曲名と作曲者を引く。サイトが書き出す /data/work-videos.json を読む（カタログ全体を管理画面に読み込ませない）。読めなければ ID のまま出す */
-function useWorks(locale: Names): Map<string, Work> | null {
-  const [works, setWorks] = useState<Map<string, Work> | null>(null);
-  useEffect(() => {
-    const ac = new AbortController();
-    fetch(withBasePath("/data/work-videos.json"), { signal: ac.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j: { works?: { id: string; title?: { ja?: string; en?: string }; composer?: { shortJa?: string; short?: string; en?: string } }[] }) =>
-        setWorks(
-          new Map(
-            (j.works ?? []).map((w): [string, Work] => [
-              w.id,
-              { title: (locale === "ja" ? w.title?.ja : w.title?.en) ?? w.title?.en ?? w.id, composer: (locale === "ja" ? w.composer?.shortJa : w.composer?.short) ?? w.composer?.en ?? "" },
-            ]),
-          ),
-        ),
-      )
-      .catch(() => undefined);
-    return () => ac.abort();
-  }, [locale]);
-  return works;
 }
 
 /** GA4 の国名（英語）と 2 文字の国コードを、画面の言語の国名にする。知らない名前はそのまま */
