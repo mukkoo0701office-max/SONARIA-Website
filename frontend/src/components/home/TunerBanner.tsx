@@ -23,7 +23,7 @@ export default function TunerBanner({ locale }: { locale: Locale }) {
             <h2 id="tuner-banner" className="font-brand text-[22px] leading-snug text-navy max-[359px]:text-[20px] sm:text-[28px]">
               {dict.tools.tuner.pageTitle}
             </h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed [text-wrap:pretty] sm:text-[15px]">{t.body}</p>
+            <p className="mt-2 max-w-xl text-[14px] leading-relaxed [text-wrap:pretty] [word-break:auto-phrase] sm:text-[15px]">{t.body}</p>
           </div>
 
           <div aria-hidden="true" className="grid grid-cols-2 gap-3 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-[300px] sm:self-center lg:w-[420px] lg:gap-4">
