@@ -2,19 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import ScoreSuggestInput, { saveRecent, type SuggestValue } from "@/components/scores/ScoreSuggestInput";
+import ScoreSuggestInput, { saveRecent } from "@/components/scores/ScoreSuggestInput";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import type { WorkSummary } from "@/data/works";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { filtersToSearch, initialFilters } from "@/lib/scores/filters";
-import { sanitizeSelection } from "@/lib/scores/stages";
+import { conditionsFrom, emptyValue, type SuggestValue } from "@/lib/scores/searchBox";
 import type { SuggestComposer } from "@/lib/scores/suggest";
 
 type SuggestData = { works: WorkSummary[]; composers: (SuggestComposer & { href: string })[] };
-
-const emptyValue: SuggestValue = { sel: { composer: "", form: "", work: "" }, q: "", facets: {} };
 
 // ヘッダーの楽譜検索（2026-12-13 claude-hub Issue #261。楽譜検索の要望①「どの画面からも検索できる」）。
 // - 欄はトップ・楽譜検索ページと同じ ScoreSuggestInput（候補が出る部品）。送ると /scores/?… に移る
@@ -47,22 +45,9 @@ export default function HeaderScoreSearch({ locale, id, autoFocus = false, onDon
   }, [autoFocus, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function submit(v: SuggestValue) {
-    const works = data?.works ?? [];
-    const fx = v.facets ?? {};
-    const sel = sanitizeSelection(works, v.sel);
     saveRecent(v.q);
-    const search = filtersToSearch({
-      ...initialFilters,
-      q: v.q,
-      composer: sel.composer || "all",
-      kind: sel.form || "all",
-      work: sel.work,
-      fmt: fx.fmt ?? "all",
-      inst: fx.inst ?? "all",
-      genre: fx.genre ?? "all",
-      era: fx.era ?? "all",
-      players: fx.players ?? "all",
-    });
+    // 打った言葉（「弦楽四重奏」など）を条件として読むのは、移った先の楽譜検索がする
+    const search = filtersToSearch(conditionsFrom(data?.works ?? [], initialFilters, v));
     setValue(emptyValue);
     onDone?.();
     router.push(`${localizedPath(locale, pagePaths.scores)}${search}`);

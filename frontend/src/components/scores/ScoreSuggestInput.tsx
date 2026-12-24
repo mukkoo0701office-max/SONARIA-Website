@@ -6,6 +6,7 @@
 //   - 候補を選んだだけでは検索しない・ページも移らない。検索は「この条件で探す」か、候補を選んでいないときの Enter（onSubmit）
 //   - 途中の条件（作曲家だけ、作曲家＋曲種だけ）でも検索できる
 //   - 候補は渡された収録作品（works）だけから作る（lib/scores/stages.ts）。作品は作品 ID で選ぶ
+// 2026-12-24 運営者の指示: 絞り込みの欄をやめたので、編成のバナー・譜面の種類を含むすべての条件が、ここにチップで並ぶ（docs/decisions/0032）
 // 入力欄が空のまま開くと、この端末での最近の検索と、収録作品の多い作曲家を出す（人気の数値は作らない）
 import SearchIconButton from "@/components/ui/SearchIconButton";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -14,11 +15,9 @@ import type { WorkSummary } from "@/data/works";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import { formLabel } from "@/lib/scores/forms";
 import { suggest, type SuggestComposer } from "@/lib/scores/suggest";
-import { facetKinds, facetSuggest, matchesFacets, type FacetKind, type FacetLabels, type FacetSel } from "@/lib/scores/facetSuggest";
+import { facetKinds, facetLabelsOf, facetSuggest, matchesFacets, type FacetKind, type FacetSel } from "@/lib/scores/facetSuggest";
+import type { SuggestValue } from "@/lib/scores/searchBox";
 import { formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
-
-/** 検索欄の中身: 選んだ条件（作曲家・曲種・作品）、編成・楽器などの絞り込み（facets）、打っている文字 */
-export type SuggestValue = { sel: Selection; q: string; facets?: FacetSel };
 
 type Group = "facet" | "composer" | "form" | "work" | "number" | "other" | "recent" | "top" | "dym" | "clear";
 type Option = { key: string; label: string; sub?: string; note?: string; group: Group; next: SuggestValue | "clearRecent" };
@@ -55,7 +54,8 @@ type Props = {
   id: string;
   locale: Locale;
   value: SuggestValue;
-  onChange: (v: SuggestValue) => void;
+  /** how: "pick" は候補を選んで条件を足したとき（結果はまだ変えない）、"edit" は文字を打った・チップを外した・消したとき */
+  onChange: (v: SuggestValue, how: "pick" | "edit") => void;
   /** 検索する（Enter・「この条件で探す」）。ページを移るか、その場で結果を出すかは使う側が決める */
   onSubmit: (v: SuggestValue) => void;
   works: readonly WorkSummary[];
@@ -64,11 +64,13 @@ type Props = {
   ariaLabel?: string; // 見えるラベルが無いとき
   /** 検索欄の枠（チップと入力欄を囲む）のクラス */
   className: string;
-  /** 「この条件で探す」ボタンを検索欄の下に出すか（トップはフォームの送信ボタンがあるので出さない） */
+  /** 「この条件で探す」ボタンを検索欄の下に出すか（トップと楽譜検索ページは出す。上の帯の検索は虫眼鏡のボタンがあるので出さない） */
   showSubmit?: boolean;
+  /** 「この条件で探す」の横に並べるもの（「条件をクリア」） */
+  aside?: React.ReactNode;
 };
 
-export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false }: Props) {
+export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false, aside }: Props) {
   const dict = getDictionary(locale);
   const t = dict.homeScoreSearch;
   const lc = jaOrEn(locale);
@@ -85,9 +87,9 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   const stage = stageOf(sel);
   // 2026-12-05: 作曲家から入らなくても、編成・楽器・種類・時代・人数で絞れるようにする。
   // 選んだ絞り込みに当てはまる作品だけで、作曲家・曲種・作品の候補を作る
-  const fl: FacetLabels = { fmt: dict.scores.formationOptions, inst: dict.scores.instrumentOptions, genre: dict.scores.genreOptions, era: dict.scores.eraOptions, players: dict.scores.playersOptions };
+  const fl = useMemo(() => facetLabelsOf(dict.scores), [dict]);
   const scoped: readonly WorkSummary[] = useMemo(() => (Object.keys(facets).length ? works.filter((w) => matchesFacets(w, facets)) : works), [works, facets]); // eslint-disable-line react-hooks/exhaustive-deps
-  const facetPrefix: Record<FacetKind, string> = { fmt: dict.scores.formation, inst: dict.scores.instrument, genre: dict.scores.genre, era: dict.scores.era, players: dict.scores.players };
+  const facetPrefix: Record<FacetKind, string> = { topic: dict.scores.formation, sheet: dict.scores.sheet, fmt: dict.scores.formation, inst: dict.scores.instrument, genre: dict.scores.genre, era: dict.scores.era, players: dict.scores.players };
 
   // 作曲家の表示名（入力補完用のマスター → 無ければ作品データ）
   const composerName = useMemo(() => {
@@ -174,7 +176,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       return;
     }
     // 選んだだけでは検索しない。次の段階の候補を続けて出す（作品まで選んだら閉じる）
-    onChange(o.next);
+    onChange(o.next, "pick");
     setActive(-1);
     setOpen(stageOf(o.next.sel) !== "done");
     focusInput();
@@ -185,14 +187,14 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
     if ((facetKinds as readonly string[]).includes(level)) {
       const nf = { ...facets };
       delete nf[level as FacetKind];
-      onChange({ sel, q, facets: nf });
+      onChange({ sel, q, facets: nf }, "edit");
       setActive(-1);
       setOpen(true);
       focusInput();
       return;
     }
     const next: Selection = level === "composer" ? { composer: "", form: "", work: "" } : level === "form" ? { ...sel, form: "", work: "" } : { ...sel, work: "" };
-    onChange({ sel: next, q, facets });
+    onChange({ sel: next, q, facets }, "edit");
     setActive(-1);
     setOpen(true);
     focusInput();
@@ -202,7 +204,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
     // 作品番号の段階で番号だけ打って Enter: 1 作品に決まればその作品を選んで検索（「6」「Op.18-6」）
     const slug = resolveTypedWork(works, sel, q, lc);
     const v: SuggestValue = slug ? { sel: { ...sel, work: slug }, q: "", facets } : value;
-    if (slug) onChange(v);
+    if (slug) onChange(v, "pick");
     setOpen(false);
     setActive(-1);
     saveRecent(v.q);
@@ -241,7 +243,12 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   const chosenWork = sel.work ? works.find((w) => w.slug === sel.work) : undefined;
   const workChip = chosenWork ? workOptions([chosenWork], chosenWork.composerId, sel.form, lc)[0] ?? workOptions([chosenWork], chosenWork.composerId, "", lc)[0] : undefined;
   const chips: { level: "composer" | "form" | "work" | FacetKind; label: string }[] = [];
-  for (const k of facetKinds) if (facets[k]) chips.push({ level: k, label: (fl[k] as Record<string, string>)[facets[k] as string] ?? String(facets[k]) });
+  for (const k of facetKinds) {
+    if (!facets[k]) continue;
+    const label = (fl[k] as Record<string, string>)[facets[k] as string] ?? String(facets[k]);
+    // 人数は日本語以外では数字だけなので、何の数か分かるように項目名を付ける
+    chips.push({ level: k, label: k === "players" ? `${facetPrefix.players}: ${label}` : label });
+  }
   if (sel.composer) chips.push({ level: "composer", label: composerName.get(sel.composer) ?? sel.composer });
   if (sel.form) chips.push({ level: "form", label: formLabel(sel.form, locale) });
   if (sel.work) chips.push({ level: "work", label: workChip ? [workChip.label, workChip.sub].filter(Boolean).join(" ") : tr(chosenWork?.title, locale) || sel.work });
@@ -261,7 +268,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           }}
         >
           {chips.length > 0 && (
-            <ul className="contents" aria-label={dict.scores.active}>
+            <ul id={`${id}-chips`} className="contents" aria-label={dict.scores.active}>
               {chips.map((c) => (
                 <li key={c.level} className="inline-flex max-w-full items-center gap-0.5 rounded-full border border-navy bg-navy py-[3px] pl-3 pr-1 text-[13px] text-white">
                   <span className="min-w-0 truncate">{c.label}</span>
@@ -279,54 +286,57 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
               ))}
             </ul>
           )}
-          <input
-            ref={inputRef}
-            id={id}
-            type="search"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={showList}
-            aria-controls={listId}
-            aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
-            aria-describedby={hintId}
-            aria-label={ariaLabel}
-            autoComplete="off"
-            enterKeyHint="search"
-            value={q}
-            onChange={(e) => {
-              onChange({ sel, q: e.target.value, facets });
-              setOpen(true);
-              setActive(-1);
-            }}
-            onFocus={() => setOpen(true)}
-            onClick={() => setOpen(true)}
-            onBlur={() => setOpen(false)}
-            onKeyDown={onKeyDown}
-            placeholder={chips.length ? "" : placeholder}
-            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
-          />
-          {/* 2026-12-14: type="search" のため Chrome・Safari が自前の × を出し、下の「検索欄を消す」と × が2つ並んでいた。
-              ブラウザの × は消し、こちらの × だけにする（楽譜検索ページ・トップ・ヘッダーの3か所に効く） */}
-          {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
-          {(q.trim() || chips.length > 0) && (
-            <button
-              type="button"
-              aria-label={t.suggestClear}
-              // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
-                focusInput();
+          {/* 入力欄と「検索欄を消す」の × は離さない（チップが入ったスマホの幅で、× だけが次の行の左に落ちるのを防ぐ） */}
+          <div className="flex flex-1 items-center gap-1.5">
+            <input
+              ref={inputRef}
+              id={id}
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={showList}
+              aria-controls={listId}
+              aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
+              aria-describedby={hintId}
+              aria-label={ariaLabel}
+              autoComplete="off"
+              enterKeyHint="search"
+              value={q}
+              onChange={(e) => {
+                onChange({ sel, q: e.target.value, facets }, "edit");
+                setOpen(true);
+                setActive(-1);
               }}
-              // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
-              className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-          )}
-          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
-              2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
-          {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
+              onFocus={() => setOpen(true)}
+              onClick={() => setOpen(true)}
+              onBlur={() => setOpen(false)}
+              onKeyDown={onKeyDown}
+              placeholder={chips.length ? "" : placeholder}
+              className="w-0 min-w-[5rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            />
+            {/* 2026-12-14: type="search" のため Chrome・Safari が自前の × を出し、下の「検索欄を消す」と × が2つ並んでいた。
+                ブラウザの × は消し、こちらの × だけにする（楽譜検索ページ・トップ・ヘッダーの3か所に効く） */}
+            {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
+            {(q.trim() || chips.length > 0) && (
+              <button
+                type="button"
+                aria-label={t.suggestClear}
+                // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} }, "edit");
+                  focusInput();
+                }}
+                // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
+                className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+            {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
+                2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
+            {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
+          </div>
         </div>
         <span id={hintId} className="sr-only">
           {t.suggestHint}
@@ -432,10 +442,12 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         </div>
       </div>
       {showSubmit && (
-        <div>
+        // 横に並びきらない幅（長い言語・狭い画面）では、aside を次の行へ回す（文字を途中で割らない）
+        <div className="flex flex-wrap items-stretch gap-2">
           <button type="button" onClick={submit} className="tactile rounded-button border border-navy bg-navy px-6 py-[11px] text-[15px] font-semibold text-white">
             {t.suggestSubmit}
           </button>
+          {aside}
         </div>
       )}
     </div>

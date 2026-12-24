@@ -59,7 +59,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url().replace(base, "")}`));
 
   const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
-  const chipsOf = async (inputId) => (await page.locator(`div:has(> #${inputId}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
+  const chipsOf = async (inputId) => (await page.locator(`#${inputId}-chips li`).allInnerTexts()).map((s) => s.replace("×", "").trim());
   const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
   // 2026-12-08: 1 つの確認が失敗（要素が見つからない等）しても止めずに次の確認へ進む（失敗は checks.txt に FAIL として残す）
   await section("top-and-header", async () => {
@@ -160,56 +160,55 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 段階的な入力補完（2026-12-01 運営者の確定仕様）: 作曲家 → 曲種 → 作品番号を検索欄の中で選ぶ。
   // 候補を選んだだけではページを移らない・結果を変えない。「この条件で探す」か Enter のときだけ検索する
 
-  // トップ: 打って候補 → 矢印キーと Enter で作曲家をチップに（ページは移らない）
+  // トップ: 楽譜検索ページと同じ部品（2026-12-24。docs/decisions/0032）。打って候補 → 矢印キーと Enter で作曲家をチップに（結果はまだ出ない）
+  const homeSearch = page.locator("#score-search");
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-  await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
-  await page.fill("#quick-score-q", "ベート");
+  await page.locator("#score-q").scrollIntoViewIfNeeded();
+  await page.fill("#score-q", "ベート");
   await page.waitForTimeout(200);
-  const listbox = page.locator('[role="listbox"]').first();
+  const listbox = page.locator('[role="listbox"]:visible').first();
   const optCount = await listbox.locator('[role="option"]').count();
   check(`${vpName}: autocomplete shows suggestions`, (await listbox.isVisible()) && optCount >= 2, `options=${optCount}`);
-  check(`${vpName}: autocomplete input is a combobox`, (await page.getAttribute("#quick-score-q", "aria-expanded")) === "true");
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete.png` });
+  check(`${vpName}: autocomplete input is a combobox`, (await page.getAttribute("#score-q", "aria-expanded")) === "true");
+  await homeSearch.screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete.png` });
   await page.keyboard.press("Escape");
-  check(`${vpName}: autocomplete closes on Escape`, !(await listbox.isVisible()));
+  check(`${vpName}: autocomplete closes on Escape`, (await page.locator('[role="listbox"]:visible').count()) === 0);
   await page.keyboard.press("ArrowDown");
-  check(`${vpName}: autocomplete arrow selects option`, (await page.getAttribute("#quick-score-q", "aria-activedescendant")) !== null);
+  check(`${vpName}: autocomplete arrow selects option`, (await page.getAttribute("#score-q", "aria-activedescendant")) !== null);
   await page.keyboard.press("Enter");
   await page.waitForTimeout(400);
-  check(`${vpName}: picking a composer does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
-  check(`${vpName}: picked composer becomes a chip`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン", (await chipsOf("quick-score-q")).join("|"));
+  check(`${vpName}: picking a composer does not search`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
+  check(`${vpName}: picked composer becomes a chip`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
   check(`${vpName}: forms are suggested next`, (await opt("弦楽四重奏曲").count()) === 1 && (await page.locator('[role="listbox"]:visible span', { hasText: "曲種" }).count()) === 1);
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-forms.png` });
 
-  // ベートーヴェン → 弦楽四重奏曲 → 第6番（タップ／クリック）。どの段階でもページは移らない
+  // ベートーヴェン → 弦楽四重奏曲 → 第6番（タップ／クリック）。どの段階でも、まだ探さない
   await opt("弦楽四重奏曲").click();
   await page.waitForTimeout(300);
-  check(`${vpName}: picking a form does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
+  check(`${vpName}: picking a form does not search`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
   const numbers = await page.locator('[role="listbox"]:visible [role="option"]').allInnerTexts();
-  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === beethovenQuartets && numbers[0].includes("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((s) => s.replace("作品番号\n", "").split("\n")[0]).join(","));
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-numbers.png` });
+  check(`${vpName}: work numbers listed in order (recorded only)`, numbers.length === beethovenQuartets && numbers[0].includes("第1番") && numbers[5].startsWith("第6番") && numbers[5].includes("Op.18-6"), numbers.map((x) => x.replace("作品番号\n", "").split("\n")[0]).join(","));
   await opt("第6番").click();
   await page.waitForTimeout(300);
-  check(`${vpName}: picking a work does not navigate`, new URL(page.url()).pathname.endsWith("/ja/") && !page.url().includes("?"), page.url());
-  check(`${vpName}: three chips in the input`, (await chipsOf("quick-score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", (await chipsOf("quick-score-q")).join("|"));
-  const homeOne = await page.locator('form:has(#quick-score-q) [aria-live="polite"]').innerText();
-  check(`${vpName}: home count follows the chips`, /1作品が該当/.test(homeOne), homeOne);
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-stage-done.png` });
-  await page.locator('form:has(#quick-score-q) button[type="submit"]').click();
-  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
-  await page.waitForTimeout(500);
-  check(`${vpName}: search button carries composer, form and work id`, page.url().includes("composer=beethoven") && page.url().includes("kind=string-quartet") && page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, `${page.url()} → ${await resultCount()}`);
+  const sq6 = "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6";
+  check(`${vpName}: three chips in the input`, (await chipsOf("score-q")).join("|") === sq6 && !page.url().includes("?"), (await chipsOf("score-q")).join("|"));
+  // 「この条件で探す」: トップのその場に結果が出る（ページは移らない）
+  await homeSearch.getByRole("button", { name: "この条件で探す" }).last().click();
+  await page.waitForTimeout(900);
+  check(`${vpName}: home shows the result in place`, new URL(page.url()).pathname.endsWith("/ja/") && page.url().includes("composer=beethoven") && page.url().includes("kind=string-quartet") && page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, `${page.url()} → ${await resultCount()}`);
   check(`${vpName}: the result is Op.18 No.6`, (await page.locator('section[aria-label="検索結果"] article').first().innerText()).includes("第6番"));
-  check(`${vpName}: search page input restores the chips`, (await chipsOf("score-q")).join("|") === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", (await chipsOf("score-q")).join("|"));
+  // 同じクエリで楽譜検索ページを開いても、同じチップ・同じ件数
+  await page.goto(`${base}/ja/scores/${new URL(page.url()).search}`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  check(`${vpName}: the scores page gives the same result for the same query`, (await chipsOf("score-q")).join("|") === sq6 && (await resultCount()) === 1, `${(await chipsOf("score-q")).join("|")} ${await resultCount()}`);
   await shot(page, `${vpName}-ja-scores-beethoven-sq6`);
 
-  // 検索ページ: チップの個別削除・Backspace。途中の選択では結果を変えない
-  const before = await resultCount();
-  await page.locator('div:has(> #score-q) li', { hasText: "弦楽四重奏曲" }).locator("button").click();
+  // 検索ページ: チップの個別削除は、すぐ結果に効く（2026-12-24。条件はすべて検索欄の中に並ぶため）。途中の選択では結果を変えない
+  await page.locator('#score-q-chips li', { hasText: "弦楽四重奏曲" }).locator("button").click();
   await page.waitForTimeout(300);
   check(`${vpName}: removing a form chip also removes the work`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
-  check(`${vpName}: removing a chip does not search`, (await resultCount()) === before && page.url().includes("work=beethoven-string-quartet-6"), `${await resultCount()} ${page.url()}`);
-  // 曲種の候補 → 選んでも結果は 1 件のまま
+  check(`${vpName}: removing a chip updates the results at once`, (await resultCount()) === beethovenWorks && !page.url().includes("work="), `${await resultCount()} ${page.url()}`);
+  const before = await resultCount();
+  // 曲種の候補 → 選んでも結果は変わらない
   await opt("ヴァイオリン・ソナタ").click();
   await page.waitForTimeout(300);
   check(`${vpName}: mid-way selection keeps results`, (await resultCount()) === before, String(await resultCount()));
@@ -247,22 +246,20 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scores-stage-scroll`, false);
   await page.keyboard.press("Escape");
 
-  // 曲種の候補を打って選ぶ（トップ）: 「ショパン」→「ショパン — バラード」→ Enter で検索ページへ
+  // 曲種の候補を打って選ぶ（トップ）: 「ショパン」→「ショパン — バラード」→ Enter でその場に結果
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-  await page.fill("#quick-score-q", "ショパン");
+  await page.fill("#score-q", "ショパン");
   await page.waitForTimeout(200);
   const formOpt = opt("ショパン — バラード");
   check(`${vpName}: composer query suggests its forms`, (await formOpt.count()) === 1 && (await formOpt.innerText()).includes("4"), await formOpt.innerText().catch(() => "none"));
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-autocomplete-forms.png` });
   await formOpt.click();
   await page.waitForTimeout(300);
-  check(`${vpName}: form suggestion only adds chips`, new URL(page.url()).pathname.endsWith("/ja/") && (await chipsOf("quick-score-q")).join("|") === "ショパン|バラード", page.url());
+  check(`${vpName}: form suggestion only adds chips`, !page.url().includes("?") && (await chipsOf("score-q")).join("|") === "ショパン|バラード", page.url());
   await page.keyboard.press("Escape");
   await page.keyboard.press("Enter");
-  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
-  await page.waitForTimeout(500);
-  check(`${vpName}: Enter searches with the chips`, page.url().includes("composer=chopin") && page.url().includes("kind=ballade") && (await resultCount()) === 4, `${page.url()} → ${await resultCount()}`);
-  await shot(page, `${vpName}-ja-scores-chopin-ballade`);
+  await page.waitForTimeout(900);
+  check(`${vpName}: Enter searches with the chips on the home page`, new URL(page.url()).pathname.endsWith("/ja/") && page.url().includes("composer=chopin") && page.url().includes("kind=ballade") && (await resultCount()) === 4, `${page.url()} → ${await resultCount()}`);
+  await shot(page, `${vpName}-ja-home-chopin-ballade`);
 
   // 通称: 「春」で作品の候補 → 作曲家・曲種・作品のチップ
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
@@ -319,29 +316,65 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 
   });
   await section("quick-search", async () => {
-  // 楽譜の簡易検索 → 楽譜検索ページへ条件を引き継ぐ（文字と下の絞り込み）
-  await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
-  await page.fill("#quick-score-q", "ベートーヴェン");
-  // 候補の一覧が下のチップに重なるので閉じてから操作する
+  // トップの楽譜検索（2026-12-24: 楽譜検索ページと同じ部品。バナー → 検索欄にチップ → その場に結果）
+  await page.goto(`${base}/ja/?utm_source=test`, { waitUntil: "networkidle" });
+  const homeCard = page.locator("#score-search");
+  check(`${vpName}: home shows no result list before searching`, (await homeCard.locator('section[aria-label="検索結果"]').count()) === 0 && page.url().includes("utm_source=test"), page.url());
+  await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-score-search.png` });
+  const quartet = homeCard.locator("#score-topic-list button", { hasText: "弦楽四重奏" });
+  const quartetCount = Number(((await quartet.innerText()).match(/(\d+)作品/) ?? [])[1]);
+  await quartet.click();
+  await page.waitForTimeout(1200);
+  check(`${vpName}: home banner puts its name in the search box`, (await chipsOf("score-q")).join("|") === "弦楽四重奏", (await chipsOf("score-q")).join("|"));
+  check(`${vpName}: home banner shows results in place`, page.url().includes("topic=string-quartet") && page.url().includes("utm_source=test") && quartetCount > 0 && (await resultCount()) === quartetCount && (await homeCard.locator("article").count()) === 10, `${page.url()} ${quartetCount} → ${await resultCount()}`);
+  await shot(page, `${vpName}-ja-home-topic-quartet`, false);
+  await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-topic-quartet-card.png` });
+  // 「検索欄を消す」の × は、チップが入っても入力欄と同じ行の右端にある（× だけが次の行に落ちない）
+  const boxInput = await page.locator("#score-q").boundingBox();
+  const boxClear = await homeCard.locator('button[aria-label="検索欄を消す"]').boundingBox();
+  check(`${vpName}: clear button stays beside the input`, !!boxInput && !!boxClear && boxClear.x >= boxInput.x + boxInput.width && Math.abs(boxClear.y + boxClear.height / 2 - (boxInput.y + boxInput.height / 2)) < 6, `${JSON.stringify(boxInput)} / ${JSON.stringify(boxClear)}`);
+  // ロゴを押すと最初の状態に戻り、ブラウザの「戻る」で結果に戻る
+  await page.locator('header a[href$="/ja/"]').first().click();
+  await page.waitForTimeout(1200);
+  check(`${vpName}: the logo resets the home search`, !page.url().includes("topic=") && (await homeCard.locator("article").count()) === 0, page.url());
+  await page.goBack();
+  await page.waitForTimeout(1200);
+  check(`${vpName}: back brings the result again`, page.url().includes("topic=string-quartet") && (await chipsOf("score-q")).join("|") === "弦楽四重奏" && (await resultCount()) === quartetCount, `${page.url()} ${await resultCount()}`);
+  // 0 件のとき（トップ）
+  await page.fill("#score-q", "zzzzzzzz");
   await page.keyboard.press("Escape");
-  // 2026-12-09: 種類・演奏人数のチップと「作曲家から探す」は畳んである。開いてから選ぶ
-  check(`${vpName}: home genre/players chips are folded`, (await page.locator('form:has(#quick-score-q) details:has(legend:has-text("演奏人数"))').evaluate((d) => !d.open)) === true);
-  await page.locator('form:has(#quick-score-q) details:has(legend:has-text("演奏人数")) > summary').click();
-  await page.locator('form:has(#quick-score-q) fieldset:has(legend:has-text("演奏人数")) button', { hasText: "4人" }).first().click();
-  await page.selectOption("#quick-score-fmt", "string-quartet");
-  await page.waitForTimeout(200);
-  const homeCount = await page.locator('form:has(#quick-score-q) [aria-live="polite"]').innerText();
-  check(`${vpName}: home score search shows live count`, new RegExp(`${beethovenQuartets}作品が該当`).test(homeCount), homeCount);
-  await shot(page, `${vpName}-ja-home-score-search`, false);
-  await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
-  await page.locator('form:has(#quick-score-q)').screenshot({ path: `${outDir}/${vpName}-ja-home-score-search-form.png` });
-  await page.locator('form:has(#quick-score-q) button[type="submit"]').click();
-  await page.waitForURL(/scores\/\?/);
-  await page.waitForTimeout(500);
-  // 「現在 n 作品を表示中（全 N 作品）」の n
-  const fromHomeCount = await resultCount();
-  check(`${vpName}: score quick search carries query`, decodeURIComponent(page.url()).includes("q=ベートーヴェン") && page.url().includes("fmt=string-quartet") && page.url().includes("players=4") && fromHomeCount === beethovenQuartets, `${page.url()} → ${fromHomeCount}`);
-  await shot(page, `${vpName}-ja-scores-from-home`);
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-empty.png` });
+  // 続けて作曲家名を足す
+  await page.fill("#score-q", "ベートーヴェン");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  const both = await resultCount();
+  check(`${vpName}: composer name narrows the banner result`, both === beethovenQuartets, `${both} / ${beethovenQuartets}`);
+  // 楽譜検索ページで同じ言葉を手で打っても、同じ件数
+  await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
+  await page.fill("#score-q", "弦楽四重奏 ベートーヴェン");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  check(`${vpName}: typing the same words gives the same result`, (await resultCount()) === both && page.url().includes("topic=string-quartet"), `${page.url()} → ${await resultCount()}`);
+  // 6 言語とも、バナーの名前を打つとバナーと同じ件数（いちばん食い違いやすかった 3 つ）
+  if (vpName === "desktop") {
+    for (const lang of ["ja", "en", "de", "fr", "es", "it"]) {
+      for (const i of [2, 3, 7]) {
+        await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+        const banner = page.locator("#score-topic-list button").nth(i);
+        const [name, count] = (await banner.innerText()).split("\n").map((x) => x.trim()).filter(Boolean);
+        await page.fill("#score-q", name.replace(/[\u200b\u00ad]/g, ""));
+        await page.keyboard.press("Escape");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(300);
+        check(`${lang} home: typing "${name}" equals the banner`, (await resultCount()) === Number((count.match(/\d+/) ?? [])[0]), `${count} → ${await resultCount()}`);
+      }
+    }
+  }
 
   // 講師の簡易検索 → 講師検索ページへ条件を引き継ぐ
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
@@ -474,29 +507,17 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // 次の filters は日本語の楽譜検索のページから始まる前提なので、楽譜リストから戻しておく
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
   await section("filters", async () => {
-  // 楽譜検索の絞り込み（楽器 × 編成）。件数付きのチップで選び、URL に残ること
-  // スマホは絞り込みが折りたたまれている（2026-12-05）。編成も折りたたみ（2026-12-06）なので開いてから選ぶ
-  const openFilters = async () => {
-    // #223 から開閉ボタンは2つ（上の見出しと、パネルの一番下の「閉じる」帯）。上の見出し（先に出る方）を使う
-    const filterToggle = page.locator('button[aria-controls="score-filters"]').first();
-    if ((await filterToggle.isVisible()) && (await filterToggle.getAttribute("aria-expanded")) === "false") await filterToggle.click();
-    await page.locator("details:has(fieldset legend:has-text('編成'))").evaluate((d) => (d.open = true));
-  };
-  // 2026-12-09: 絞り込みは PC でも既定で畳む（検索系の統一）。下の一覧（おすすめ・作曲家など）も畳む。広告は最下部に 1 枠
-  {
-    const toggle = page.locator('button[aria-controls="score-filters"]').first();
-    check(`${vpName}: score filters folded by default`, (await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) === "false" && !(await page.locator("#score-filters").isVisible()));
-    check(`${vpName}: library browse sections folded`, (await page.locator("details:has(h2#by-composer)").evaluate((d) => !d.open)) === true);
-    check(`${vpName}: scores page has 1 AdSense slot at the bottom`, (await page.locator('[data-ad-slot-preview="scores-search-bottom"], aside[aria-label="広告"]').count()) === 1);
-  }
-  await openFilters();
-  await page.locator('fieldset:has(legend:has-text("楽器")) button', { hasText: "ヴィオラ" }).first().click();
-  await page.locator('fieldset:has(legend:has-text("編成")) button', { hasText: "弦楽四重奏" }).first().click();
+  // 2026-12-24: 絞り込みの欄はやめ、条件はすべて検索欄に並べる（docs/decisions/0032）
+  check(`${vpName}: the filter panel is gone`, (await page.locator("#score-filters").count()) === 0);
+  check(`${vpName}: library browse sections folded`, (await page.locator("details:has(h2#by-composer)").evaluate((d) => !d.open)) === true);
+  check(`${vpName}: scores page has 1 AdSense slot at the bottom`, (await page.locator('[data-ad-slot-preview="scores-search-bottom"], aside[aria-label="広告"]').count()) === 1);
+  // 前からある絞り込みつきのリンクは、条件が検索欄のチップになって開く
+  await page.goto(`${base}/ja/scores/?inst=viola&fmt=string-quartet`, { waitUntil: "networkidle" });
   await page.waitForTimeout(300);
   const facetUrl = page.url();
   const facetText = await page.locator("#score-result-count").innerText();
   const facetCount = Number((facetText.match(/(\d+)/) ?? [])[1]);
-  check(`${vpName}: score facets (viola × string quartet)`, facetUrl.includes("inst=viola") && facetUrl.includes("fmt=string-quartet") && facetCount > 0, `${facetUrl} → ${facetCount}`);
+  check(`${vpName}: score facets (viola × string quartet)`, (await chipsOf("score-q")).join("|") === "弦楽四重奏|ヴィオラ" && facetCount > 0, `${facetUrl} → ${facetCount} ${(await chipsOf("score-q")).join("|")}`);
   const scoresOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${vpName}: scores page has no horizontal overflow`, scoresOverflow <= 0, String(scoresOverflow));
   await shot(page, `${vpName}-ja-scores-facets`, false);
@@ -535,22 +556,58 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     const cello = page.locator('section[aria-labelledby="score-topics"] button', { hasText: "チェロ曲" });
     const expected = Number(((await cello.innerText()).match(/(\d+)作品/) ?? [])[1]);
     await cello.click();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1200);
     const text = await page.locator("#score-result-count").innerText();
-    check(`${vpName}: topic banner filters the results`, page.url().includes("topic=cello") && expected > 0 && text.includes(`現在 ${expected} 作品`) && (await cello.getAttribute("aria-pressed")) === "true", `${page.url()} ${expected} → ${text}`);
-    const [headerBottom, countTop] = await page.evaluate(() => [document.querySelector("header").getBoundingClientRect().bottom, document.querySelector("#score-result-count").getBoundingClientRect().top]);
-    check(`${vpName}: result count is not hidden under the header`, countTop >= headerBottom && countTop < (page.viewportSize()?.height ?? 800), `${headerBottom} / ${countTop}`);
+    check(`${vpName}: topic banner puts its name in the search box and filters`, (await chipsOf("score-q")).join("|") === "チェロ曲" && page.url().includes("topic=cello") && expected > 0 && text.includes(`現在 ${expected} 作品`), `${page.url()} ${expected} → ${text}`);
+    // 押した後は、検索欄（入った言葉）とそのすぐ下の結果が、上の帯に隠れずに一緒に見える
+    const pos = await page.evaluate(() => ["header", "#score-q", "#score-result-count"].map((q, i) => { const r = document.querySelector(q).getBoundingClientRect(); return i === 0 ? r.bottom : r.top; }));
+    check(`${vpName}: search box and results are both in view after the banner`, pos[1] >= pos[0] && pos[2] > pos[1] && pos[2] < (page.viewportSize()?.height ?? 800) * 0.6, pos.join(" / "));
     await shot(page, `${vpName}-ja-scores-topic-cello`, false);
-    await cello.scrollIntoViewIfNeeded();
-    await page.locator('section[aria-labelledby="score-topics"]').screenshot({ path: `${outDir}/${vpName}-ja-scores-topics-selected.png` });
-    await cello.click();
+    // バナーは見出しだけに畳まれる。開くと別の編成に替えられる
+    const fold = page.locator("button#score-topics");
+    check(`${vpName}: banners are folded while searching`, (await fold.getAttribute("aria-expanded")) === "false" && !(await page.locator("#score-topic-list").isVisible()));
+    await fold.click();
     await page.waitForTimeout(200);
-    check(`${vpName}: pressing the banner again clears it`, !page.url().includes("topic="), page.url());
+    check(`${vpName}: the pressed banner is marked`, (await cello.getAttribute("aria-pressed")) === "true");
+    await page.locator('section[aria-labelledby="score-topics"]').screenshot({ path: `${outDir}/${vpName}-ja-scores-topics-selected.png` });
+    await page.locator("#score-topic-list button", { hasText: "ピアノ曲" }).click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: another banner replaces the word`, (await chipsOf("score-q")).join("|") === "ピアノ曲" && page.url().includes("topic=piano"), (await chipsOf("score-q")).join("|"));
+    // 探した文字を消すと、チップが残っていても結果に効く
+    await page.fill("#score-q", "ショパン");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(400);
+    const chopin = await resultCount();
+    await page.fill("#score-q", "");
+    await page.waitForTimeout(300);
+    check(`${vpName}: clearing the typed word widens the results at once`, chopin < (await resultCount()) && !page.url().includes("q=") && page.url().includes("topic=piano"), `${chopin} → ${await resultCount()} ${page.url()}`);
+    // 検索欄の × で外すと、バナーに戻る
+    await page.locator("#score-q-chips li button").first().click();
+    await page.waitForTimeout(300);
+    check(`${vpName}: removing the word brings the banners back`, !page.url().includes("topic=") && (await page.locator("#score-topic-list").isVisible()), page.url());
+    // 打ちかけの文字が何にも当たらないときは、バナーだけで探す
+    // （候補が無いので Esc は押さない。押すとブラウザが文字ごと消し、開いた候補の一覧がバナーに重なる）
+    await page.fill("#score-q", "げんがく");
+    await cello.click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: half-typed text does not empty the banner result`, (await resultCount()) === expected && (await chipsOf("score-q")).join("|") === "チェロ曲", String(await resultCount()));
+    // 条件として読まれる言葉（人数）が打ちかけでも同じ
+    await page.fill("#score-q", "2人");
+    await page.keyboard.press("Escape");
+    await fold.click();
+    await page.locator("#score-topic-list button", { hasText: "弦楽四重奏" }).click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: a half-typed condition does not empty the banner result`, (await resultCount()) > 100 && (await chipsOf("score-q")).join("|") === "弦楽四重奏", String(await resultCount()));
+    // 上の「楽譜を探す」を押すと、検索も最初の状態に戻る
+    await page.locator('nav[aria-label="STRAURAのページ"] a', { hasText: "楽譜を探す" }).click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: the page link resets the search`, !page.url().includes("?") && (await chipsOf("score-q")).length === 0 && (await resultCount()) > 100, `${page.url()} ${await resultCount()}`);
     // 条件つきで開いたときは、バナーの下にある結果まで送る
     await page.goto(`${base}/ja/scores/?q=${encodeURIComponent("バッハ")}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
     const at = await page.evaluate(() => { const r = document.querySelector("#score-result-count").getBoundingClientRect(); return [document.querySelector("header").getBoundingClientRect().bottom, r.top, window.innerHeight]; });
-    check(`${vpName}: opening with a query shows the results first`, at[1] >= at[0] && at[1] < at[2] / 2, at.join(" / "));
+    check(`${vpName}: opening with a query shows the results first`, at[1] >= at[0] && at[1] < at[2] * 0.6, at.join(" / "));
     await shot(page, `${vpName}-ja-scores-open-with-query`, false);
     await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
     check(`${vpName}: opening without a query stays at the top`, (await page.evaluate(() => window.scrollY)) === 0);
@@ -562,21 +619,22 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     const initial = await page.locator("#score-result-count").innerText();
     const all = Number((initial.match(/全\s*(\d+)/) ?? [])[1]);
     check(`${vpName}: scores initial shows all works`, all > 100 && !initial.includes("表示中"), initial);
-    await openFilters();
-    await page.locator('fieldset:has(legend:has-text("演奏人数")) button', { hasText: "4人" }).first().click();
-    await page.waitForTimeout(200);
-    const fmtLabels = await page.locator('fieldset:has(legend:has-text("編成")) button').allInnerTexts();
-    check(`${vpName}: players=4 leaves only 4-player formations`, fmtLabels.some((l) => l.includes("弦楽四重奏")) && !fmtLabels.some((l) => l.includes("ヴァイオリンとピアノ")), fmtLabels.join(" / "));
+    // 前は絞り込みの欄で選んでいた条件を、検索欄に打つ（「2人」「バロック」）
+    const type = async (q) => {
+      await page.fill("#score-q", q);
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(400);
+    };
+    await type("4人");
     const four = await page.locator("#score-result-count").innerText();
-    check(`${vpName}: filtered count states total`, new RegExp(`現在\\s*\\d+\\s*作品を表示中（全\\s*${all}\\s*作品）`).test(four), four);
-    await page.locator('fieldset:has(legend:has-text("種類")) button', { hasText: "室内楽曲" }).first().click();
-    await page.waitForTimeout(200);
-    const chips = await page.locator('[role="group"] button').count();
-    check(`${vpName}: active filters listed (2)`, chips === 2, String(chips));
+    check(`${vpName}: filtered count states total`, new RegExp(`現在\\s*\\d+\\s*作品を表示中（全\\s*${all}\\s*作品）`).test(four) && page.url().includes("players=4"), four);
+    await type("バロック");
+    check(`${vpName}: typed conditions line up in the search box`, (await chipsOf("score-q")).join("|") === "バロック|演奏人数: 4人" && page.url().includes("era=baroque"), `${(await chipsOf("score-q")).join("|")} ${page.url()}`);
     await shot(page, `${vpName}-ja-scores-active-filters`, false);
-    await page.locator('[role="group"] button').first().click(); // 1 つだけ外す
+    await page.locator("#score-q-chips li button").first().click(); // 1 つだけ外す
     await page.waitForTimeout(200);
-    check(`${vpName}: removing one filter keeps the other`, (await page.locator('[role="group"] button').count()) === 1 && page.url().includes("players=4") !== page.url().includes("genre=chamber"), page.url());
+    check(`${vpName}: removing one condition keeps the other`, page.url().includes("players=4") && !page.url().includes("era="), page.url());
     await page.locator('input[type="search"]').first().fill("zzzzzzzz");
     await page.keyboard.press("Enter"); // 文字は Enter で検索する（2026-12-01 確定仕様）
     await page.waitForTimeout(300);
@@ -1219,7 +1277,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const opt = (text) => page.locator('[role="listbox"]:visible [role="option"]', { hasText: text }).first();
-  const chips = async (id) => (await page.locator(`div:has(> #${id}) li`).allInnerTexts()).map((s) => s.replace("×", "").trim()).join("|");
+  const chips = async (id) => (await page.locator(`#${id}-chips li`).allInnerTexts()).map((s) => s.replace("×", "").trim()).join("|");
   const resultCount = async () => Number(((await page.locator("#score-result-count").innerText()).match(/(\d+)/) ?? [])[1]);
   const navs = [];
   page.on("framenavigated", (f) => f === page.mainFrame() && navs.push(f.url()));
@@ -1227,9 +1285,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   // トップ: タップだけで 3 段階選んでもページは移らない
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
   navs.length = 0;
-  await page.locator("#quick-score-q").scrollIntoViewIfNeeded();
-  await page.tap("#quick-score-q");
-  await page.locator("#quick-score-q").fill("ベートーヴェン");
+  await page.locator("#score-q").scrollIntoViewIfNeeded();
+  await page.tap("#score-q");
+  await page.locator("#score-q").fill("ベートーヴェン");
   await page.waitForTimeout(200);
   await opt("ベートーヴェン").tap();
   await page.waitForTimeout(200);
@@ -1238,12 +1296,17 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await opt("第6番").tap();
   await page.waitForTimeout(400);
   check("iphone: tapping through stages does not navigate", navs.length === 0 && new URL(page.url()).pathname.endsWith("/ja/"), `${navs.join(",")} ${page.url()}`);
-  check("iphone: chips after taps", (await chips("quick-score-q")) === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", await chips("quick-score-q"));
+  check("iphone: chips after taps", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6", await chips("score-q"));
   await page.screenshot({ path: `${outDir}/iphone-ja-home-stage-done.png` });
-  await page.locator('form:has(#quick-score-q) button[type="submit"]').tap();
-  await page.waitForURL(/scores\/\?/, { timeout: 5000 }).catch(() => {});
-  await page.waitForTimeout(500);
-  check("iphone: search button navigates with the work id", page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
+  await page.locator("#score-search").getByRole("button", { name: "この条件で探す" }).last().tap();
+  await page.waitForTimeout(900);
+  check("iphone: search shows the work on the home page", new URL(page.url()).pathname.endsWith("/ja/") && page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
+  // バナーを指で押す
+  await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+  await page.locator("#score-topic-list button", { hasText: "弦楽四重奏" }).tap();
+  await page.waitForTimeout(1200);
+  check("iphone: banner tap fills the search box", (await chips("score-q")) === "弦楽四重奏" && page.url().includes("topic=string-quartet"), await chips("score-q"));
+  await page.screenshot({ path: `${outDir}/iphone-ja-home-topic-quartet.png` });
 
   // 検索ページ: 一覧を指でスクロールしても選ばれない・検索しない
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });
@@ -1287,7 +1350,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(300);
   check("iphone: picking a work keeps results until search", (await resultCount()) === all && page.url() === url0, `${await resultCount()} ${page.url()}`);
   // チップの × を指で外す
-  await page.locator('div:has(> #score-q) li', { hasText: "第9番" }).locator("button").tap();
+  await page.locator('#score-q-chips li', { hasText: "第9番" }).locator("button").tap();
   await page.waitForTimeout(200);
   check("iphone: chip × removes only that chip", (await chips("score-q")) === "ベートーヴェン|弦楽四重奏曲", await chips("score-q"));
   await page.getByRole("button", { name: "この条件で探す" }).first().tap();
