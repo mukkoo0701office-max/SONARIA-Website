@@ -59,6 +59,12 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/teacher_directory.test.sql
 
+      # 管理人からの日程変更の提案（2026-12-24）のデータベースの検査。最後に ROLLBACK するのでデータは残らない
+      - name: Lesson offers (SQL)
+        run: |
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/lesson_offers.test.sql
+
       - name: Serve Edge Functions
         run: |
           # Stripe: Webhook の署名はテスト用の値。鍵はわざと本番の形にして、本番の鍵を拒否することを確かめる（Stripe には接続しない）

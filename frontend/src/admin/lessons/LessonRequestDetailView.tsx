@@ -13,6 +13,7 @@ import { useAdmin, useAdminData } from "../AdminContext";
 import ManualMail from "./ManualMail";
 import DeleteDialog from "../DeleteDialog";
 import LessonActionSheet from "./LessonActionSheet";
+import OfferStatus from "./OfferStatus";
 import ContractForm from "./ContractForm";
 import { BackButton, adminRoutes, Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass, LoadState, Modal, PageTitle } from "../ui";
 import { lessonAdminCopy } from "./copy";
@@ -38,7 +39,7 @@ export default function LessonRequestDetailView() {
   const dayParam = /^\d{4}-\d{2}-\d{2}$/.test(params?.get("day") ?? "") ? (params?.get("day") as string) : null;
   const { locale, repo } = useAdmin();
   const router = useRouter();
-  const [manage, setManage] = useState<"move" | "cancel" | null>(null);
+  const [manage, setManage] = useState<{ requestId: string; mode: "move" | "cancel" | "offer" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const c = lessonAdminCopy(locale);
   const t = c.request;
@@ -180,6 +181,13 @@ export default function LessonRequestDetailView() {
                 <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(d.request.replaces.requestId)}`} className="mt-2 inline-flex min-h-[44px] items-center text-[14px] text-navy underline">
                   {t.changeOpenOld}
                 </Link>
+                {/* 希望日が合わないときは、こちらから候補を出す（送ると、この依頼は閉じる。2026-12-24） */}
+                {d.request.status === "pending" && d.request.replaces.status === "booked" && new Date(d.request.replaces.startsAt).getTime() > Date.now() && (
+                  <div className="mt-2 grid gap-1.5 border-t border-line pt-3">
+                    <p className="text-[13px] leading-relaxed text-muted">{t.changeOfferHelp}</p>
+                    <button type="button" onClick={() => setManage({ requestId: d.request.replaces!.requestId, mode: "offer" })} className={`${buttonSecondary} min-h-[44px] justify-self-start`}>{t.changeOffer}</button>
+                  </div>
+                )}
               </Card>
             )}
 
@@ -237,10 +245,19 @@ export default function LessonRequestDetailView() {
                     </>
                   )}
                 </dl>
+                {/* 日程変更の提案（2026-12-24）。返事待ちなら候補と、出し直し・取り下げ */}
+                {d.booking.status === "booked" && d.offer?.status === "open" && (
+                  <div className="mt-3">
+                    <OfferStatus requestId={d.request.id} offer={d.offer} onAgain={() => setManage({ requestId: d.request.id, mode: "offer" })} onWithdrawn={() => { setFlash({ ok: true, text: c.offer.withdrawn }); data.reload(); }} />
+                  </div>
+                )}
                 {d.booking.status === "booked" && (
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                    <button type="button" onClick={() => setManage("move")} className={buttonPrimary}>{t.moveLesson}</button>
-                    <button type="button" onClick={() => setManage("cancel")} className={buttonSecondary}>{t.cancelLesson}</button>
+                    {d.offer?.status !== "open" && new Date(d.booking.startsAt).getTime() > Date.now() && (
+                      <button type="button" onClick={() => setManage({ requestId: d.request.id, mode: "offer" })} className={`${buttonPrimary} col-span-2 min-h-[44px] sm:col-span-1`}>{c.offer.short}</button>
+                    )}
+                    <button type="button" onClick={() => setManage({ requestId: d.request.id, mode: "move" })} className={buttonSecondary}>{t.moveLesson}</button>
+                    <button type="button" onClick={() => setManage({ requestId: d.request.id, mode: "cancel" })} className={buttonSecondary}>{t.cancelLesson}</button>
                     <button type="button" onClick={async () => { await repo!.lessons.markHeld(d.request.id); setFlash({ ok: true, text: t.heldDone }); data.reload(); }} className={`${buttonSecondary} col-span-2 sm:col-span-1`}>{t.held}</button>
                   </div>
                 )}
@@ -358,7 +375,7 @@ export default function LessonRequestDetailView() {
                 router.push(`${adminRoutes.inquiries}?kind=lesson_request`);
               }}
             />
-            {manage && <LessonActionSheet requestId={d.request.id} initialMode={manage} onClose={() => setManage(null)} onDone={() => data.reload()} />}
+            {manage && <LessonActionSheet requestId={manage.requestId} initialMode={manage.mode} onClose={() => setManage(null)} onDone={() => data.reload()} />}
 
             <Modal open={!!preview} title={t.preview} onClose={() => setPreview(null)}>
               {preview && (

@@ -13,6 +13,8 @@ export function readManageToken(search: string): string | "bad" | null {
 
 /** レッスンの状態（サーバーの private.lesson_manage_get と同じ） */
 export type ManageState = "booked" | "cancelled" | "past" | "replaced";
+/** 管理人からの日程変更の提案の候補（2026-12-24）。state: open＝選べる／taken＝ほかの予定が入った／past＝時刻を過ぎた */
+export type OfferedOption = { id: string; rank: number; startsAt: string; endsAt: string; state: "open" | "taken" | "past" };
 export type ManagedLesson = {
   state: ManageState;
   startsAt: string;
@@ -26,10 +28,17 @@ export type ManagedLesson = {
   charged: boolean;
   /** 日程の変更の依頼が回答待ち */
   changePending: boolean;
+  /** 返事待ちの日程変更の提案（候補は第1候補から順）。無ければ null。
+   *  下の 3 つは、画面が先に公開されてサーバーがまだ古い間は届かないので、無いものとして扱う */
+  offer?: { message: string; options: OfferedOption[] } | null;
+  /** 提案が取り下げられた */
+  offerWithdrawn?: boolean;
+  /** 管理人からの提案が効いている間は、当日でも取り消しは料金なし・希望日の出し直しもできる */
+  cancelFree?: boolean;
 };
 
 /** 確認用ビルドの見本（?t=demo など）。本番のビルドでは使わない */
-export const manageDemoKeys = ["demo", "demo-today", "demo-pending", "demo-cancelled", "demo-past", "demo-replaced"] as const;
+export const manageDemoKeys = ["demo", "demo-today", "demo-pending", "demo-cancelled", "demo-past", "demo-replaced", "demo-offer", "demo-withdrawn"] as const;
 export type ManageDemoKey = (typeof manageDemoKeys)[number];
 export function readManageDemoKey(search: string): ManageDemoKey | null {
   const raw = new URLSearchParams(search.startsWith("?") ? search : `?${search}`).get("t");
@@ -43,5 +52,11 @@ export function manageDemoLesson(key: ManageDemoKey, now: Date = new Date()): Ma
   const startsAt = new Date(`${day}T15:00:00+09:00`).toISOString();
   const endsAt = new Date(`${day}T16:00:00+09:00`).toISOString();
   const state: ManageState = key === "demo-cancelled" ? "cancelled" : key === "demo-past" ? "past" : key === "demo-replaced" ? "replaced" : "booked";
-  return { state, startsAt, endsAt, minutes: 60, name: "デモ 花子", instrument: "violin", locale: "ja", lessonDay: key === "demo-today", charged: false, changePending: key === "demo-pending" };
+  const option = (rank: number, n: number, hm: string, st: OfferedOption["state"] = "open"): OfferedOption => {
+    const d = new Date(now.getTime() + 9 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
+    const s = new Date(`${d}T${hm}:00+09:00`);
+    return { id: `demo-option-${rank}`, rank, startsAt: s.toISOString(), endsAt: new Date(s.getTime() + 3600e3).toISOString(), state: st };
+  };
+  const offer = key === "demo-offer" ? { message: "急な本番が入ってしまいました。ご都合はいかがでしょうか。", options: [option(1, 6, "15:00"), option(2, 6, "18:00"), option(3, 8, "14:00", "taken"), option(4, 9, "11:00")] } : null;
+  return { state, startsAt, endsAt, minutes: 60, name: "デモ 花子", instrument: "violin", locale: "ja", lessonDay: key === "demo-today", charged: false, changePending: key === "demo-pending", offer, offerWithdrawn: key === "demo-withdrawn", cancelFree: !!offer };
 }

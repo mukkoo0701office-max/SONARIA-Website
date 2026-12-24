@@ -49,9 +49,9 @@ export default function DashboardView() {
     return n !== null && n <= 7 && !["completed", "cancelled", "delivered"].includes(i.caseStatus);
   }) ?? [];
   const teacherPending = d?.teachers.filter((a) => ["submitted", "under_review", "changes_requested"].includes(a.status)) ?? [];
-  // 今後の予定は確定した物だけ。【希望】（1件の申請で何日分も出る）は1行にまとめ、確定したレッスンが枠から押し出されないようにする（2026-12-21）
+  // 今後の予定は確定した物だけ（【提案中】も出さない）。【希望】（1件の申請で何日分も出る）は1行にまとめ、確定したレッスンが枠から押し出されないようにする（2026-12-21）
   const future = (d?.calendar ?? []).filter((e) => !e.done && (daysUntil(e.start) ?? -1) >= 0).sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
-  const upcoming = future.filter((e) => e.kind !== "lesson_wish").slice(0, 6);
+  const upcoming = future.filter((e) => e.kind !== "lesson_wish" && e.kind !== "lesson_offer").slice(0, 6);
   const wishRequests = new Set(future.filter((e) => e.kind === "lesson_wish").map((e) => e.requestId ?? e.id)).size;
   // 予定の題名を押したときの行き先（確定レッスンは申請の画面、ほかは案件の画面。無ければカレンダーのその日）
   const eventHref = (e: (typeof future)[number]) =>

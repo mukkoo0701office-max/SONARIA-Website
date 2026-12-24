@@ -54,6 +54,8 @@ export function eventNotes(e: CalItem, base: string): { url: string | null; desc
   const description =
     e.kind === "tentative"
       ? ["【やること】この日で確定するか、再調整を依頼", url ? `▼ この日を選んで申請を開く\n${url}` : null].filter(Boolean).join("\n")
+      : e.kind === "offer"
+      ? ["生徒の返事待ち（候補を選ぶと【確定】の予定がここへ動きます）", url ? `▼ 予約と提案を開く\n${url}` : null].filter(Boolean).join("\n")
       : ["【やること】レッスンのあとに「実施済みにする」（取り消しもこの画面から）", url ? `▼ 予約を開く\n${url}` : null].filter(Boolean).join("\n");
   return { url, description };
 }
@@ -73,9 +75,9 @@ export function buildIcs(e: CalItem, base: string, now = new Date()): string {
     `SUMMARY:${esc(e.summary)}`,
     `DESCRIPTION:${esc(description)}`,
     ...(url ? [`URL:${url}`] : []),
-    `STATUS:${e.kind === "tentative" ? "TENTATIVE" : "CONFIRMED"}`,
-    // 【希望】は時間を押さえない（空き時間のまま）。【確定】は予定あり
-    `TRANSP:${e.kind === "tentative" ? "TRANSPARENT" : "OPAQUE"}`,
+    `STATUS:${e.kind === "confirmed" ? "CONFIRMED" : "TENTATIVE"}`,
+    // 【希望】【提案中】は時間を押さえない（空き時間のまま）。【確定】は予定あり
+    `TRANSP:${e.kind === "confirmed" ? "OPAQUE" : "TRANSPARENT"}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];

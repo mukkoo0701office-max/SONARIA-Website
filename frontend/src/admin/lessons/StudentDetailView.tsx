@@ -40,7 +40,7 @@ export default function StudentDetailView() {
     setMsg(m);
     setChangedRequest(null);
   };
-  const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" } | null>(null);
+  const [sheet, setSheet] = useState<{ requestId: string; mode: "menu" | "move" | "cancel" | "offer" } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [kana, setKana] = useState("");
   const router = useRouter();
@@ -224,6 +224,8 @@ export default function StudentDetailView() {
                   <ul className="grid gap-2">
                     {upcoming.map((b) => {
                       const ended = new Date(b.endsAt).getTime() < now;
+                      // 返事待ちの日程変更の提案（押すと候補と取り下げ。2026-12-24）
+                      const offer = d.openOffers.find((o) => o.bookingId === b.id);
                       return (
                         <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line px-3 py-2.5">
                           <span className="grid gap-0.5">
@@ -233,8 +235,18 @@ export default function StudentDetailView() {
                               {b.firstLesson && <span className="ml-2 text-[13px] font-normal">（{c.place.first}）</span>}
                             </span>
                             {b.placeKind && <span className="text-[12px] text-muted">{b.placeKind === "home" ? c.place.home : (b.placeText ?? "").split("\n")[0]}</span>}
+                            {offer && (
+                              <button type="button" className="justify-self-start py-1 text-left text-[13px] font-semibold text-navy underline" onClick={() => setSheet({ requestId: b.requestId, mode: "menu" })}>
+                                {c.offer.openBadge(offer.options.length)}
+                              </button>
+                            )}
                           </span>
-                          <span className="flex gap-2">
+                          <span className="flex flex-wrap gap-2">
+                            {!offer && new Date(b.startsAt).getTime() > now && (
+                              <button type="button" className={buttonPrimary} onClick={() => setSheet({ requestId: b.requestId, mode: "offer" })}>
+                                {c.offer.short}
+                              </button>
+                            )}
                             {ended ? (
                               <button
                                 type="button"

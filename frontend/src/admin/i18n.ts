@@ -641,7 +641,7 @@ const ja = {
     overlap: "時間が重なっています",
     legend: "凡例",
     manageLesson: "日時の変更・キャンセル",
-    groups: { lesson: "レッスン", wish: "レッスンの希望（未確定）", work: "依頼の予定（演奏・録音）", deadline: "締切（納品・支払い）", other: "その他" },
+    groups: { lesson: "レッスン", wish: "レッスンの希望・提案中（未確定）", work: "依頼の予定（演奏・録音）", deadline: "締切（納品・支払い）", other: "その他" },
     dayEvents: (n: number) => (n ? `予定 ${n} 件` : "予定なし"),
   },
   videos: {
@@ -966,7 +966,7 @@ const ja = {
     digital: "デジタル商品",
     other: "その他",
   } satisfies Record<RevenueCategory, string>,
-  calendarKind: { performance: "演奏", lesson: "レッスン（確定）", lesson_wish: "レッスンの希望", recording: "録音", delivery_due: "納品締切", payment_due: "支払期限", other: "その他" } satisfies Record<CalendarEventKind, string>,
+  calendarKind: { performance: "演奏", lesson: "レッスン（確定）", lesson_wish: "レッスンの希望", lesson_offer: "日程変更を提案中", recording: "録音", delivery_due: "納品締切", payment_due: "支払期限", other: "その他" } satisfies Record<CalendarEventKind, string>,
   notificationKind: {
     new_inquiry: "新規問い合わせ",
     teacher_application: "講師登録の申請",
@@ -1857,7 +1857,7 @@ const en: AdminCopy = {
     overlap: "Overlaps another event",
     legend: "Legend",
     manageLesson: "change or cancel",
-    groups: { lesson: "Lesson", wish: "Lesson request (not confirmed)", work: "Booked work (performance, recording)", deadline: "Deadline (delivery, payment)", other: "Other" },
+    groups: { lesson: "Lesson", wish: "Lesson request or proposal (not confirmed)", work: "Booked work (performance, recording)", deadline: "Deadline (delivery, payment)", other: "Other" },
     dayEvents: (n: number) => (n ? `${n} event${n === 1 ? "" : "s"}` : "No events"),
   },
   videos: {
@@ -2182,7 +2182,7 @@ const en: AdminCopy = {
     digital: "Digital products",
     other: "Other",
   },
-  calendarKind: { performance: "Performance", lesson: "Lesson (confirmed)", lesson_wish: "Lesson wish", recording: "Recording", delivery_due: "Delivery due", payment_due: "Payment due", other: "Other" },
+  calendarKind: { performance: "Performance", lesson: "Lesson (confirmed)", lesson_wish: "Lesson wish", lesson_offer: "New time proposed", recording: "Recording", delivery_due: "Delivery due", payment_due: "Payment due", other: "Other" },
   notificationKind: {
     new_inquiry: "New inquiry",
     teacher_application: "Teacher application",

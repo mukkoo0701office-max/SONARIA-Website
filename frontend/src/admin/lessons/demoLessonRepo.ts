@@ -1,6 +1,6 @@
 // レッスン予約・生徒管理のデモ（管理画面のデモモードだけ。架空のデータ。本番のビルドには管理画面ごと含まれない）
 import { startOptions } from "@/lib/lessons/rules";
-import type { ActionOpts, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
+import type { ActionOpts, Booking, CalendarSync, Contract, ContractInput, LessonOffer, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, Student } from "./types";
 import type { LessonMailTemplate, LessonTemplateKind } from "./mailTemplates";
 import type { WelcomeMail } from "./welcomeMail";
 
@@ -46,6 +46,16 @@ export function createDemoLessonRepo(): LessonRepo {
     { id: "bk-4", requestId: "lr-4", studentId: "st-a", startsAt: at(dayAfter(-5), "15:00"), endsAt: at(dayAfter(-5), "16:00"), status: "held", bookedAmount: 0 },
     { id: "bk-7", requestId: "lr-7", studentId: "st-c", startsAt: at(dayAfter(10), "15:00"), endsAt: at(dayAfter(10), "16:00"), status: "booked", bookedAmount: 6000 },
   ];
+  // 日程変更の提案（2026-12-24）。次郎の lr-7 は返事待ち
+  const span = (day: string, hm: string) => ({ startsAt: at(day, hm), endsAt: new Date(new Date(at(day, hm)).getTime() + 60 * 60000).toISOString() });
+  const offers: LessonOffer[] = [
+    { id: "of-1", bookingId: "bk-7", status: "open", message: "", createdAt: iso(), options: [{ rank: 1, ...span(dayAfter(11), "15:00") }, { rank: 2, ...span(dayAfter(11), "18:00") }, { rank: 3, ...span(dayAfter(13), "14:00") }] },
+  ];
+  const openOffer = (bookingId: string | undefined) => offers.find((o) => o.bookingId === bookingId && o.status === "open");
+  const closeOffer = (bookingId: string | undefined, status: LessonOffer["status"]) => {
+    const o = openOffer(bookingId);
+    if (o) o.status = status;
+  };
   const receipts: Receipt[] = [];
   let issuer: ReceiptIssuer | null = { name: "STRAURA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };
   const mails: (MailRecord & { requestId: string })[] = [];
@@ -81,7 +91,7 @@ export function createDemoLessonRepo(): LessonRepo {
     async getStudent(sid) {
       const s = students.find((x) => x.id === sid);
       if (!s) throw new Error("not_found");
-      return wait({ student: s, contracts: contracts.filter((c) => c.studentId === sid).sort((a, b) => b.version - a.version), requests: requests.filter((r) => r.studentId === sid), bookings: bookings.filter((b) => b.studentId === sid), activities: [], receipts: receipts.filter((r) => r.studentId === sid) });
+      return wait({ student: s, contracts: contracts.filter((c) => c.studentId === sid).sort((a, b) => b.version - a.version), requests: requests.filter((r) => r.studentId === sid), bookings: bookings.filter((b) => b.studentId === sid), activities: [], receipts: receipts.filter((r) => r.studentId === sid), openOffers: offers.filter((o) => o.status === "open" && bookings.some((b) => b.id === o.bookingId && b.studentId === sid)) });
     },
     async approveStudent(sid, c) {
       const s = students.find((x) => x.id === sid);
@@ -112,7 +122,7 @@ export function createDemoLessonRepo(): LessonRepo {
       const r = requests.find((x) => x.id === rid);
       if (!r) throw new Error("not_found");
       const s = students.find((x) => x.id === r.studentId) ?? null;
-      return wait({ request: withReplaces(r), student: s, contract: s ? current(s.id) : null, booking: bookings.find((b) => b.requestId === rid) ?? null, mails: mails.filter((m) => m.requestId === rid), calendar: calendar.filter((e) => e.requestId === rid), history: bookings.filter((b) => b.studentId === s?.id && b.requestId !== rid) });
+      return wait({ request: withReplaces(r), student: s, contract: s ? current(s.id) : null, booking: bookings.find((b) => b.requestId === rid) ?? null, mails: mails.filter((m) => m.requestId === rid), calendar: calendar.filter((e) => e.requestId === rid), history: bookings.filter((b) => b.studentId === s?.id && b.requestId !== rid), offer: openOffer(bookings.find((b) => b.requestId === rid)?.id) ?? null });
     },
     listBookings: async () => wait(bookings.filter((b) => b.status !== "cancelled").map((b) => ({ ...b, studentName: students.find((s) => s.id === b.studentId)?.fullName ?? "" }))),
     async linkRequest(rid, sid) {
@@ -122,12 +132,33 @@ export function createDemoLessonRepo(): LessonRepo {
       r.status = "pending";
       await wait(null);
     },
+    listOfferedTimes: async () =>
+      wait(
+        offers
+          .filter((o) => o.status === "open")
+          .flatMap((o) => {
+            const b = bookings.find((x) => x.id === o.bookingId);
+            return o.options.map((p) => ({ requestId: b?.requestId ?? "", studentName: students.find((s) => s.id === b?.studentId)?.fullName ?? "", startsAt: p.startsAt, endsAt: p.endsAt }));
+          }),
+      ),
+    async withdrawOffer(rid) {
+      const b = bookings.find((x) => x.requestId === rid);
+      if (!openOffer(b?.id)) throw new Error("offer_closed");
+      closeOffer(b?.id, "withdrawn");
+      await wait(null);
+    },
     async preview(rid, kind, opts) {
       const r = requests.find((x) => x.id === rid)!;
       const s = students.find((x) => x.id === r.studentId)!;
       // 変更の依頼を確定するときは「日時の変更のお知らせ」（本番の lesson-admin と同じ）
       if (kind === "confirm" && replacesOf[rid]) kind = "move";
       const subject = kind === "confirm" ? "【STRAURA】レッスン日時確定のお知らせ" : kind === "reschedule" ? "【STRAURA】レッスン日程の再調整について" : kind === "move" ? "【STRAURA】レッスン日時変更のお知らせ" : kind === "cancel" ? "【STRAURA】レッスン取り消しのお知らせ" : "【STRAURA】レッスンについてのご連絡";
+      if (kind === "offer") {
+        const old = bookings.find((x) => x.requestId === rid && x.status === "booked");
+        const fmt = (v: string) => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(v));
+        const lines = (opts.options ?? []).map((o, i) => `第${i + 1}候補：${fmt(at(o.day, o.start))}〜`).join("\n");
+        return wait({ to: s.email, subject: "【STRAURA】レッスン日程変更のお願い", body: `${s.fullName}さま\n\n（デモの文面）レッスンの日時を変更させていただきたく、ご連絡いたしました。\n\n【今のご予約】${old ? fmt(old.startsAt) : ""}〜\n\n【候補の日時】\n${lines}${opts.message ? `\n\n${opts.message}` : ""}\n\nお返事はこちらから：\n（送るときに、ここに返事のページのリンクが入ります）\n\n${signature ?? "STRAURA"}`, mailReady: false });
+      }
       const where = kind === "confirm" ? placeText(opts.place) : "";
       const body = `${s.fullName}さま\n\n（デモの文面）${kind === "confirm" || kind === "move" ? `${opts.day} ${opts.start}〜\n\n日程の変更・キャンセルはこちらから：\n（確定すると、ここに変更・キャンセルのリンクが入ります）` : opts.message ?? ""}${kind === "cancel" && opts.charge ? "\n日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。" : ""}${where ? `\n\n【レッスン場所】${where}` : ""}\n\n${signature ?? "STRAURA"}`;
       return wait({ to: s.email, subject, body, mailReady: false });
@@ -136,6 +167,17 @@ export function createDemoLessonRepo(): LessonRepo {
       const r = requests.find((x) => x.id === rid)!;
       const s = students.find((x) => x.id === r.studentId)!;
       const c = current(s.id);
+      // 提案（本番は private.lesson_offer_create）: 前の提案と、生徒から届いている変更の依頼を閉じる
+      if (action === "offer") {
+        const b = bookings.find((x) => x.requestId === rid && x.status === "booked");
+        if (!b || !opts.options?.length) throw new Error("invalid_state");
+        const len = new Date(b.endsAt).getTime() - new Date(b.startsAt).getTime();
+        closeOffer(b.id, "superseded");
+        requests.filter((x) => replacesOf[x.id] === b.id && x.status === "pending").forEach((x) => (x.status = "closed"));
+        offers.unshift({ id: id("of"), bookingId: b.id, status: "open", message: opts.message ?? "", createdAt: iso(), options: opts.options.map((o, i) => ({ rank: i + 1, startsAt: at(o.day, o.start), endsAt: new Date(new Date(at(o.day, o.start)).getTime() + len).toISOString() })) });
+        const body = (opts.body ?? "").split("（送るときに、ここに返事のページのリンクが入ります）").join("https://example.com/ja/lessons/manage/?t=demo-offer");
+        return wait({ mail: mail(rid, "offer", opts.subject ?? "", body, s.email), sent: { subject: opts.subject ?? "", body } });
+      }
       if (action === "confirm") {
         const cand = r.candidates.find((x) => x.day === opts.day);
         if (!cand || !c || !opts.start || !startOptions(cand.from, cand.to, c.minutes).includes(opts.start)) throw new Error("outside_range");
@@ -169,11 +211,13 @@ export function createDemoLessonRepo(): LessonRepo {
             b.status = "cancelled";
             b.cancelCharged = opts.charge === true;
             b.cancelReason = opts.reason ?? null;
+            closeOffer(b.id, "closed");
           });
       } else if (action === "move") {
         const b = bookings.find((x) => x.requestId === rid && x.status === "booked");
         if (!b || !opts.day || !opts.start) throw new Error("invalid_state");
         const len = new Date(b.endsAt).getTime() - new Date(b.startsAt).getTime();
+        closeOffer(b.id, "closed");
         b.startsAt = at(opts.day, opts.start);
         b.endsAt = new Date(new Date(b.startsAt).getTime() + len).toISOString();
       }

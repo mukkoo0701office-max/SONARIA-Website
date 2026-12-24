@@ -18,6 +18,12 @@ test("メモと URL: 【希望】はその日（日本時間）を選んだ状�
   const n = eventNotes(ev, "https://example.com/site");
   assert.equal(n.url, "https://example.com/site/admin/lessons/detail/?id=11111111-2222-3333-4444-555555555555&day=2026-12-03");
   assert.match(n.description, /この日で確定するか、再調整を依頼/);
+  // 【提案中】（管理人が出した日程変更の候補。2026-12-24）: 時間を押さえない・生徒の返事待ち
+  const offer = buildIcs({ ...ev, kind: "offer", summary: "【提案中】山田 花子｜日程変更の第1候補" }, "https://e.x");
+  assert.match(offer, /STATUS:TENTATIVE/);
+  assert.match(offer, /TRANSP:TRANSPARENT/);
+  assert.match(eventNotes({ ...ev, kind: "offer" }, "https://e.x").description, /^生徒の返事待ち/);
+  assert.ok(!eventNotes({ ...ev, kind: "offer" }, "https://e.x").url.includes("&day="));
   const c = eventNotes({ ...ev, kind: "confirmed" }, "https://e.x");
   assert.ok(!c.url.includes("&day="));
   assert.match(c.description, /実施済みにする/);
