@@ -677,7 +677,8 @@ insert into private.next_action_rules (code, urgency, title_ja, steps_ja, title_
     'No reply yet to your proposed times', 'Contact the student or propose new times')
 on conflict (code) do update set title_ja = excluded.title_ja, steps_ja = excluded.steps_ja, title_en = excluded.title_en, action_en = excluded.action_en;
 
--- 20261221000045 の public.admin_next_actions() と同じ中身で、「返事の無い提案」だけを足す
+-- 20261221000045 の public.admin_next_actions() と同じ中身で、「返事の無い提案」を足し、
+-- 生徒が候補を選んだあとの「メールアプリで送る分」は、何が起きたか分かる見出し（lesson_offer_accepted）に替える
 create or replace function public.admin_next_actions()
 returns jsonb
 language plpgsql
@@ -696,6 +697,8 @@ begin
       select case
                when e.j ->> 'code' = 'teacher_new' and t.id is not null
                  then jsonb_set(e.j, '{path}', to_jsonb('/admin/teachers/?id=' || t.id::text))
+               when m.title_ja is not null
+                 then e.j || jsonb_build_object('title_ja', m.title_ja, 'steps_ja', to_jsonb(m.steps_ja), 'title_en', m.title_en, 'action_en', m.action_en)
                else e.j
              end as j
         from jsonb_array_elements(coalesce(private.admin_next_actions_base(), '[]'::jsonb)) as e(j)
@@ -704,6 +707,16 @@ begin
            where e.j ->> 'code' = 'teacher_new' and s.kind = 'teacher_application' and s.receipt_no = e.j ->> 'ref'
            limit 1
         ) t on true
+        -- 生徒が候補を選んだときの「日時の変更のお知らせ」（操作 ID は Edge Function lesson の mailOfferAccepted と同じ決め方）
+        left join lateral (
+          select r2.title_ja, r2.steps_ja, r2.title_en, r2.action_en
+            from public.email_notifications n
+            join public.lesson_offers o on o.request_id = n.request_id and o.status = 'accepted' and n.request_key = md5('offer-accept:' || o.id)::uuid
+            join private.next_action_rules r2 on r2.code = 'lesson_offer_accepted'
+           where e.j ->> 'code' = 'student_mail_manual' and n.status = 'manual'
+             and e.j ->> 'path' = '/admin/lessons/detail/?id=' || n.request_id and n.created_at = (e.j ->> 'since')::timestamptz
+           limit 1
+        ) m on true
       union all
       -- 広告枠だけの申込: 支払い済み（契約が有効・支払いの失敗中）で、確認がまだのもの。お支払いから3営業日以内に結果を知らせる
       select to_jsonb(z) from (

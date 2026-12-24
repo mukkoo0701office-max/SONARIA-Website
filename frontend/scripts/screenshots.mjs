@@ -771,6 +771,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator("button", { hasText: "この日時に決める" }).click();
     await page.locator("text=新しい日時に決まりました").waitFor({ timeout: 5000 }).catch(() => {});
     check(`${vpName}: choosing a time settles it`, (await page.getByText("新しい日時に決まりました").count()) === 1 && (await page.locator('[role="status"]', { hasText: "18:00〜19:00" }).count()) === 1);
+    // メールの送信元が未設定の間（見本も同じ）は、届かないメールを約束しない
+    check(`${vpName}: settled page does not promise an email`, (await page.locator('[role="status"]', { hasText: "日時を控えておいてください" }).count()) === 1 && (await page.locator('[role="status"]', { hasText: "メール" }).count()) === 0);
     await page.waitForTimeout(600);
     // 決まったあとの見出しが、画面の上やメニューに隠れない
     const doneTop = await page.locator("h2", { hasText: "新しい日時に決まりました" }).evaluate((h) => { const r = h.getBoundingClientRect(); return document.elementFromPoint(r.left + 5, r.top + r.height / 2) === h ? r.top : -1; });

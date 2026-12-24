@@ -1337,7 +1337,9 @@ if (SERVICE_ROLE_KEY) {
     const accepted = await Promise.all([1, 2].map(() => offerPost({ action: "manage_accept", token: manageToken, option: g2.offer.options[1].id })));
     for (const r of accepted) {
       assert.equal(r.status, 200, await r.clone().text());
-      assert.equal((await r.json()).status, "moved");
+      const j = await r.json();
+      assert.equal(j.status, "moved");
+      assert.equal(j.mailed, false); // 送信元が未設定 → 生徒の画面で「メールを送りました」と言わない
     }
     assert.equal(psql(`select to_char(starts_at at time zone 'Asia/Tokyo', 'YYYY-MM-DD HH24:MI') || '/' || status from public.lesson_bookings where id = '${manageBooking}'`), `${jstDay(52)} 18:00/booked`);
     assert.equal(keep(), kept);
@@ -1350,7 +1352,7 @@ if (SERVICE_ROLE_KEY) {
   await check("レッスン: リンクから取り消し（前日まで＝料金なし）→ 生徒へ取り消しのお知らせ・管理人へ通知。2 回目は取り消し済み。取り消したあとは変更できない", async () => {
     const r = await managePost({ action: "manage_cancel", token: manageToken });
     assert.equal(r.status, 200, await r.clone().text());
-    assert.deepEqual(await r.json(), { status: "cancelled", charged: false });
+    assert.deepEqual(await r.json(), { status: "cancelled", charged: false, mailed: false });
     assert.equal(psql(`select status || '/' || cancel_charged || '/' || booked_amount || '/' || cancel_reason from public.lesson_bookings where id = '${manageBooking}'`), "cancelled/false/0/student");
     const req = psql(`select request_id from public.lesson_bookings where id = '${manageBooking}'`);
     assert.equal(psql(`select status from public.lesson_requests where id = '${req}'`), "cancelled");
@@ -1385,7 +1387,7 @@ if (SERVICE_ROLE_KEY) {
     assert.deepEqual(await ch.json(), { error: "too_late" });
     const r = await managePost({ action: "manage_cancel", token });
     assert.equal(r.status, 200);
-    assert.deepEqual(await r.json(), { status: "cancelled", charged: true });
+    assert.deepEqual(await r.json(), { status: "cancelled", charged: true, mailed: false });
     assert.equal(psql(`select status || '/' || cancel_charged || '/' || booked_amount from public.lesson_bookings where request_id = '${q}'`), "cancelled/true/1000");
     assert.match(psql(`select body from public.email_notifications where request_id = '${q}' and kind = 'cancel'`), /日付けが当日となってからのキャンセルのため、今回は1回分として扱わせていただきます。/);
   });

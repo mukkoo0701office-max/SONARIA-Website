@@ -29,9 +29,9 @@ type Phase =
   | { kind: "notFound" }
   | { kind: "failed"; reason: "rate_limited" | "not_connected" | "error" }
   | { kind: "view"; lesson: ManagedLesson }
-  | { kind: "cancelled"; charged: boolean }
+  | { kind: "cancelled"; charged: boolean; mailed: boolean }
   | { kind: "sent" }
-  | { kind: "moved"; startsAt: string; endsAt: string };
+  | { kind: "moved"; startsAt: string; endsAt: string; mailed: boolean };
 
 const primary = "rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110 disabled:opacity-60";
 const secondary = "rounded-button border border-navy bg-card px-5 py-3.5 text-[15px] text-navy hover:bg-subtle disabled:opacity-60";
@@ -105,14 +105,14 @@ export default function LessonManage({ locale }: { locale: Locale }) {
     if (phase.kind !== "view") return;
     setNotice("");
     if (demo) {
-      setPhase({ kind: "cancelled", charged: phase.lesson.lessonDay && !phase.lesson.cancelFree });
+      setPhase({ kind: "cancelled", charged: phase.lesson.lessonDay && !phase.lesson.cancelFree, mailed: false });
       return focusHeading();
     }
     setSending(true);
     const r = await manageLesson("manage_cancel", tokenRef.current ?? "");
     setSending(false);
     if (r.kind === "cancelled" || r.kind === "already_cancelled") {
-      setPhase({ kind: "cancelled", charged: r.charged });
+      setPhase({ kind: "cancelled", charged: r.charged, mailed: r.kind === "cancelled" && r.mailed });
       return focusHeading();
     }
     if (r.kind === "not_found") return setPhase({ kind: "notFound" });
@@ -131,14 +131,14 @@ export default function LessonManage({ locale }: { locale: Locale }) {
     const option = phase.lesson.offer?.options.find((o) => o.id === choice && o.state === "open");
     if (!option) return setNotice(t.errors.offerPick);
     if (demo) {
-      setPhase({ kind: "moved", startsAt: option.startsAt, endsAt: option.endsAt });
+      setPhase({ kind: "moved", startsAt: option.startsAt, endsAt: option.endsAt, mailed: false });
       return focusHeading();
     }
     setSending(true);
     const r = await manageLesson("manage_accept", tokenRef.current ?? "", { option: option.id });
     setSending(false);
     if (r.kind === "moved") {
-      setPhase({ kind: "moved", startsAt: r.startsAt, endsAt: r.endsAt });
+      setPhase({ kind: "moved", startsAt: r.startsAt, endsAt: r.endsAt, mailed: r.mailed });
       return focusHeading();
     }
     if (r.kind === "not_found") return setPhase({ kind: "notFound" });
@@ -204,7 +204,7 @@ export default function LessonManage({ locale }: { locale: Locale }) {
       <div className={card} role="status">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{t.movedTitle}</h2>
         <p className="mt-3 text-[18px] font-bold tabular-nums">{fmtDate(phase.startsAt)} {hm(phase.startsAt)}〜{hm(phase.endsAt)}</p>
-        <p className="mt-3 text-[15px] leading-relaxed">{t.movedBody}</p>
+        <p className="mt-3 text-[15px] leading-relaxed">{phase.mailed ? t.movedBody : t.movedBodyNoMail}</p>
       </div>
     );
   }
@@ -212,7 +212,7 @@ export default function LessonManage({ locale }: { locale: Locale }) {
     return (
       <div className={card} role="status">
         <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold">{phase.kind === "cancelled" ? t.cancelledTitle : t.sentTitle}</h2>
-        <p className="mt-2 text-[15px] leading-relaxed">{phase.kind === "cancelled" ? t.cancelledBody : t.sentBody}</p>
+        <p className="mt-2 text-[15px] leading-relaxed">{phase.kind === "cancelled" ? (phase.mailed ? t.cancelledBody : t.cancelledBodyNoMail) : t.sentBody}</p>
         {phase.kind === "cancelled" && phase.charged && <p className="mt-2 text-[15px] font-bold leading-relaxed">{t.cancelledCharged}</p>}
         {phase.kind === "cancelled" && (
           <Link href={bookHref} className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-button border border-navy px-5 text-[15px] font-bold text-navy hover:bg-subtle">

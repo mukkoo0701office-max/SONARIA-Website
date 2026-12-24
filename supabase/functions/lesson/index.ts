@@ -55,29 +55,30 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 // 管理人への通知（その申請の管理画面へのリンクと、やること。個人情報は書かない）
 
 // 生徒がリンクから取り消したときの「取り消しのお知らせ」（管理人の取り消しと同じ文例・同じ送り方。送信元が未設定なら
-// 管理人がメールアプリで送る分として残る）。同じ予約では 1 通だけ（操作 ID を予約から決める）。失敗しても取り消しは戻さない
-async function mailStudentCancel(requestId: string, startsAt: string, endsAt: string, charged: boolean) {
+// 管理人がメールアプリで送る分として残る）。同じ予約では 1 通だけ（操作 ID を予約から決める）。失敗しても取り消しは戻さない。
+// 返り値: 今ここで送れたか（送信元が未設定・失敗なら false。生徒の画面で「メールを送ります」と約束しないため）
+async function mailStudentCancel(requestId: string, startsAt: string, endsAt: string, charged: boolean): Promise<boolean> {
   const st = (await sql!`
     select s.full_name as name, s.email, s.instrument, s.locale, b.id as booking_id
       from public.lesson_bookings b join public.students s on s.id = b.student_id
      where b.request_id = ${requestId}::uuid`)[0] as { name: string; email: string; instrument: string; locale: "ja" | "en"; booking_id: string } | undefined;
-  if (!st) return;
+  if (!st) return false;
   const minutes = Math.round((new Date(endsAt).getTime() - new Date(startsAt).getTime()) / 60000);
   const labels = confirmLabels(new Date(startsAt).toISOString(), new Date(endsAt).toISOString(), minutes, st.instrument, st.locale);
   const m = await lessonMailSettings(sql as never);
   const mail = buildLessonMail({ kind: "cancel", locale: st.locale, name: st.name, ...labels, charged, footer: m.home, signature: m.signature, templates: m.templates });
   const row = (await sql!`select * from private.lesson_mail_record_system(md5(${`student-cancel:${st.booking_id}`})::uuid, ${requestId}::uuid, 'cancel', ${st.email}, ${mail.subject}, ${mail.body})`)[0] as { id: string; status: string };
-  if (row.status === "sent" || row.status === "manual") return;
-  await deliverLessonMail(sql as never, row.id, st.email, mail);
+  if (row.status === "sent" || row.status === "manual") return row.status === "sent";
+  return (await deliverLessonMail(sql as never, row.id, st.email, mail)).status === "sent";
 }
 
 // 生徒が提案の候補を選んだときの「日時の変更のお知らせ」（送り方は取り消しと同じ）。1 つの提案で 1 通だけ。失敗しても日時は決まったまま
-async function mailOfferAccepted(offerId: string, requestId: string, t: { startsAt: string; endsAt: string; oldStartsAt: string; oldEndsAt: string }) {
+async function mailOfferAccepted(offerId: string, requestId: string, t: { startsAt: string; endsAt: string; oldStartsAt: string; oldEndsAt: string }): Promise<boolean> {
   const st = (await sql!`
     select s.full_name as name, s.email, s.instrument, s.locale, b.manage_token as token
       from public.lesson_bookings b join public.students s on s.id = b.student_id
      where b.request_id = ${requestId}::uuid`)[0] as { name: string; email: string; instrument: string; locale: "ja" | "en"; token: string } | undefined;
-  if (!st) return;
+  if (!st) return false;
   const iso = (v: string) => new Date(v).toISOString();
   const minutes = Math.round((new Date(t.endsAt).getTime() - new Date(t.startsAt).getTime()) / 60000);
   const labels = confirmLabels(iso(t.startsAt), iso(t.endsAt), minutes, st.instrument, st.locale);
@@ -85,8 +86,8 @@ async function mailOfferAccepted(offerId: string, requestId: string, t: { starts
   const m = await lessonMailSettings(sql as never);
   const mail = buildLessonMail({ kind: "move", locale: st.locale, name: st.name, ...labels, oldLabel: `${old.dateLabel} ${old.timeLabel}`, manageUrl: lessonManageUrl(siteUrl, st.locale, st.token), footer: m.home, signature: m.signature, templates: m.templates });
   const row = (await sql!`select * from private.lesson_mail_record_system(md5(${`offer-accept:${offerId}`})::uuid, ${requestId}::uuid, 'move', ${st.email}, ${mail.subject}, ${mail.body})`)[0] as { id: string; status: string };
-  if (row.status === "sent" || row.status === "manual") return;
-  await deliverLessonMail(sql as never, row.id, st.email, mail);
+  if (row.status === "sent" || row.status === "manual") return row.status === "sent";
+  return (await deliverLessonMail(sql as never, row.id, st.email, mail)).status === "sent";
 }
 
 Deno.serve(async (req) => {
@@ -205,13 +206,14 @@ Deno.serve(async (req) => {
         if (r.result === "already_cancelled") return json(200, { status: "already_cancelled", charged: r.charged === true }, origin);
         if (r.result === "past") return json(409, { error: "past" }, origin);
         // 取り消しのお知らせ（生徒へ）と、管理人への通知。どちらかが失敗しても、取り消しは済んでいる
+        let mailed = false;
         if (r.request_id && r.starts_at && r.ends_at) {
-          await mailStudentCancel(r.request_id, r.starts_at, r.ends_at, r.charged === true).catch((e) => console.error("lesson manage mail failed", e instanceof Error ? e.message : "unknown"));
+          mailed = await mailStudentCancel(r.request_id, r.starts_at, r.ends_at, r.charged === true).catch((e) => (console.error("lesson manage mail failed", e instanceof Error ? e.message : "unknown"), false));
         }
         await dispatchAdminNotifications(sql as never);
         // 確定の予定を Apple カレンダーから消す（未設定なら何もしない）
         await syncCalendar(sql as never).catch(() => undefined);
-        return json(200, { status: "cancelled", charged: r.charged === true }, origin);
+        return json(200, { status: "cancelled", charged: r.charged === true, mailed }, origin);
       }
 
       if (body.action === "manage_accept") {
@@ -222,13 +224,14 @@ Deno.serve(async (req) => {
         if (r.result === "not_found") return json(404, { error: "not_found" }, origin);
         if (r.result !== "accepted") return json(409, { error: r.result }, origin);
         // 日時の変更のお知らせ（生徒へ）と、管理人への通知。どちらかが失敗しても、日時は決まっている
+        let mailed = false;
         if (r.offer_id && r.request_id && r.starts_at && r.ends_at && r.old_starts_at && r.old_ends_at) {
-          await mailOfferAccepted(r.offer_id, r.request_id, { startsAt: r.starts_at, endsAt: r.ends_at, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at }).catch((e) => console.error("lesson offer mail failed", e instanceof Error ? e.message : "unknown"));
+          mailed = await mailOfferAccepted(r.offer_id, r.request_id, { startsAt: r.starts_at, endsAt: r.ends_at, oldStartsAt: r.old_starts_at, oldEndsAt: r.old_ends_at }).catch((e) => (console.error("lesson offer mail failed", e instanceof Error ? e.message : "unknown"), false));
         }
         await dispatchAdminNotifications(sql as never);
         // 確定の予定を動かし、【提案中】の予定を Apple カレンダーから消す（未設定なら何もしない）
         await syncCalendar(sql as never).catch(() => undefined);
-        return json(200, { status: "moved", startsAt: r.starts_at, endsAt: r.ends_at }, origin);
+        return json(200, { status: "moved", startsAt: r.starts_at, endsAt: r.ends_at, mailed }, origin);
       }
 
       // manage_change: 新しい希望日（予約フォームと同じ形と決まり）

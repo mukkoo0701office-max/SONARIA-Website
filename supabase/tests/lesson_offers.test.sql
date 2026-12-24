@@ -138,6 +138,15 @@ end $$;
 select pg_temp.offer('c', pg_temp.opts('5 11:00'));
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', true), set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000000a1","role":"authenticated"}', true);
 select pg_temp.ok('返事が無いまま 24 時間を切った提案は「やること」に出る', (select count(*) = 1 from jsonb_array_elements(public.admin_next_actions()) x where x ->> 'code' = 'lesson_offer_waiting'));
+-- 生徒が選んだあとの「メールアプリで送る分」は、何が起きたか分かる見出しで出る。ほかのメールの見出しは変えない
+insert into public.lesson_offers (booking_id, request_id, student_id, status, old_starts_at, old_ends_at, accepted_rank, idempotency_key)
+  select b, r, s, 'accepted', now(), now() + interval '1 hour', 1, '00000000-0000-4000-8000-0000000000f9' from (select bid as b, rid as r, sid as s from ids where k = 'b') x;
+insert into public.email_notifications (request_key, request_id, student_id, kind, to_email, subject, body, status, created_at)
+  select case when n = 1 then md5('offer-accept:' || o.id)::uuid else gen_random_uuid() end, o.request_id, o.student_id, 'move', 'b@example.com', 's', 'b', 'manual', now() + n * interval '1 second'
+    from public.lesson_offers o, generate_series(1, 2) n where o.idempotency_key = '00000000-0000-4000-8000-0000000000f9';
+select pg_temp.ok('候補を選んだあとのメールは見出しで分かる・ほかは今までどおり', (
+  select count(*) filter (where x ->> 'title_ja' = '生徒が日程変更の候補を選び、日時が決まりました') = 1 and count(*) filter (where x ->> 'title_ja' = '生徒へのメールを送ってください') = 1
+    from jsonb_array_elements(public.admin_next_actions()) x where x ->> 'code' = 'student_mail_manual' and x ->> 'path' = '/admin/lessons/detail/?id=' || (select rid from ids where k = 'b')));
 select pg_temp.ok('文例に offer を保存できる', public.admin_set_lesson_mail_template('offer', '件名', '本文') ? 'offer');
 
 -- ── 権限: 一般の人・管理人でない人には見えない ──
