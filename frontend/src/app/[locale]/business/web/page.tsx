@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
-import { businessHeroImages, siteImages } from "@/data/images";
+import { businessHeroImages, webEntryCardImages } from "@/data/images";
 import { withBasePath } from "@/lib/paths";
 import { businessLocales, businessPaths } from "@/data/business";
 import { webEstimateAnchor } from "@/data/webCompany";
@@ -12,6 +13,9 @@ import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
+
+// カードの写真を出す幅の目安。スマホは高さに合わせて左右を切るので、枠の幅（40%）より大きめに読む
+const cardImageSizes = "(min-width: 1280px) 564px, (min-width: 768px) 46vw, (min-width: 640px) 92vw, 65vw";
 
 // ホームページ制作の入口（2026-12-10 の整理、2026-12-13 claude-hub Issue #177 で商品を足した）。
 // 「作る」（個人向け・企業・事業者向け）と「作ったあと」（Web・AI 顧問・広告）の 2 つのまとまりに、商品を 1 枚ずつのカードで並べる。
@@ -32,22 +36,22 @@ export default async function Page({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = raw === "ja" ? "ja" : "en";
   const t = webEntryCopy(locale);
-  // カードの写真は、行き先のページの見出し画像と同じ（装飾。スマホでは縦に伸びないよう出さない。弦楽器本体・顔・文字なし）
+  // カードの写真は、内容ごとに 1 枚（data/images.ts の webEntryCardImages）。すぐ横に見出しがあるので、装飾として alt は空
   const groups = [
     {
       id: "make",
       heading: t.groups.make,
       items: [
-        { key: "personal" as const, href: localizedPath(locale, businessPaths.personal), image: businessHeroImages.personal },
-        { key: "company" as const, href: localizedPath(locale, businessPaths.company), image: businessHeroImages.company },
+        { key: "personal" as const, href: localizedPath(locale, businessPaths.personal), image: webEntryCardImages.personal },
+        { key: "company" as const, href: localizedPath(locale, businessPaths.company), image: webEntryCardImages.company },
       ],
     },
     {
       id: "grow",
       heading: t.groups.grow,
       items: [
-        { key: "advisory" as const, href: localizedPath(locale, businessPaths.advisory), image: businessHeroImages.advisory },
-        { key: "ads" as const, href: localizedPath(locale, businessPaths.ads), image: siteImages.home },
+        { key: "advisory" as const, href: localizedPath(locale, businessPaths.advisory), image: webEntryCardImages.advisory },
+        { key: "ads" as const, href: localizedPath(locale, businessPaths.ads), image: webEntryCardImages.ads },
       ],
     },
   ];
@@ -68,7 +72,7 @@ export default async function Page({ params }: Props) {
               </h1>
               <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink sm:text-[15px]">{t.lead}</p>
             </div>
-            {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい。装飾なので alt は空 */}
+            {/* 見出し画像（2026-12-22 向山さんの依頼）。スマホは見出しの上に横長の帯（3:1）、PC は右の列いっぱい（高さは左の文に合わせ、写真の形で縦に伸ばさない）。装飾なので alt は空 */}
             {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
             <img
               src={withBasePath(businessHeroImages.entry.src)}
@@ -77,7 +81,7 @@ export default async function Page({ params }: Props) {
               alt=""
               decoding="async"
               style={businessHeroImages.entry.focus ? { objectPosition: businessHeroImages.entry.focus } : undefined}
-              className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-full"
+              className="order-first aspect-[3/1] w-full object-cover lg:order-none lg:aspect-auto lg:h-0 lg:min-h-full"
             />
           </div>
         </div>
@@ -92,36 +96,44 @@ export default async function Page({ params }: Props) {
                   <li key={key} data-reveal="">
                     <Link
                       href={href}
-                      className="card-lift group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      // 型：スマホは「横並びの見出し」（左に写真・右に名前。縦に伸ばさず、個人向けと企業向けを 1 画面で見比べられる）。幅 640px 以上は「上に写真のカード」
+                      className="card-lift group grid h-full grid-cols-[34%_minmax(0,1fr)] content-start overflow-hidden rounded-card border border-line bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy min-[360px]:grid-cols-[40%_minmax(0,1fr)] sm:flex sm:flex-col"
                     >
-                      <span className="hidden overflow-hidden sm:block">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
-                        <img
-                          src={withBasePath(image.src)}
-                          width={image.width}
-                          height={image.height}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          style={image.focus ? { objectPosition: image.focus } : undefined}
-                          className="h-28 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-32"
-                        />
+                      <span className="relative block min-h-[8.5rem] overflow-hidden sm:aspect-[5/2] sm:min-h-0">
+                        <picture>
+                          <source type="image/webp" srcSet={`${withBasePath(`${image.base}-640.webp`)} 640w, ${withBasePath(`${image.base}.webp`)} ${image.width}w`} sizes={cardImageSizes} />
+                          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
+                          <img
+                            src={withBasePath(`${image.base}.jpg`)}
+                            srcSet={`${withBasePath(`${image.base}-640.jpg`)} 640w, ${withBasePath(`${image.base}.jpg`)} ${image.width}w`}
+                            sizes={cardImageSizes}
+                            width={image.width}
+                            height={image.height}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            style={{ "--focus": image.focus, "--focus-small": image.focusSmall } as CSSProperties}
+                            className="absolute inset-0 h-full w-full object-cover [object-position:var(--focus-small)] transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:[object-position:var(--focus)]"
+                          />
+                        </picture>
                       </span>
-                      <span className="flex flex-1 flex-col p-5 sm:p-6">
-                      <span className="text-[12px] font-bold tracking-wide text-muted">{c.label}</span>
-                      <span className="mt-1 font-brand text-[20px] font-bold leading-snug text-navy sm:text-[21px]">
-                        {/* 「、」「・」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
-                        {c.title.split(/(?<=[、・])/).map((part) => (
-                          <span key={part} className="inline-block">
-                            {part}
-                          </span>
-                        ))}
+                      <span className="flex flex-col self-center px-3 py-3 sm:self-auto sm:px-6 sm:pb-0 sm:pt-5">
+                        <span className="text-[12px] font-bold tracking-wide text-muted">{c.label}</span>
+                        <span className="mt-1 font-brand text-[18px] font-bold leading-snug text-navy [word-break:auto-phrase] sm:text-[21px]">
+                          {/* 「、」「・」のあとでだけ折り返す（320px で言葉の途中で切れないように） */}
+                          {c.title.split(/(?<=[、・])/).map((part) => (
+                            <span key={part} className="inline-block">
+                              {part}
+                            </span>
+                          ))}
+                        </span>
                       </span>
-                      <span className="mt-2 text-[14px] leading-relaxed text-ink">{c.body}</span>
-                      <ConditionBadges items={c.badges} className="mt-3" />
-                      <span className="mt-auto pt-4 text-[14px] font-bold text-navy">
-                        {c.link} <span aria-hidden="true">→</span>
-                      </span>
+                      <span className="col-span-2 flex flex-1 flex-col border-t border-line px-5 py-4 sm:border-t-0 sm:px-6 sm:pb-6 sm:pt-2">
+                        <span className="text-[14px] leading-relaxed text-ink">{c.body}</span>
+                        <ConditionBadges items={c.badges} className="mt-3" />
+                        <span className="mt-auto pt-3 text-[14px] font-bold text-navy sm:pt-4">
+                          {c.link} <span aria-hidden="true">→</span>
+                        </span>
                       </span>
                     </Link>
                   </li>
