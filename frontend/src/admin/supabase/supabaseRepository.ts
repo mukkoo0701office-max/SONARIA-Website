@@ -694,7 +694,7 @@ export function createSupabaseRepository(): AdminRepository {
     },
     // カレンダー: レッスンの【希望】【確定】（calendar_events の「あるべき予定」）と、案件の予定日時・締切
     async listCalendarEvents() {
-      type CalRow = { id: string; kind: "tentative" | "confirmed"; summary: string; starts_at: string; ends_at: string; request_id: string | null; lesson_bookings: { request_id: string; status: string } | null };
+      type CalRow = { id: string; kind: "tentative" | "confirmed" | "offer"; summary: string; starts_at: string; ends_at: string; request_id: string | null; lesson_bookings: { request_id: string; status: string } | null };
       const [cal, inquiries] = await Promise.all([
         rest<CalRow[]>("calendar_events?select=id,kind,summary,starts_at,ends_at,request_id,lesson_bookings(request_id,status)&desired=eq.present&order=starts_at.asc&limit=1000"),
         this.listInquiries(),
@@ -705,7 +705,7 @@ export function createSupabaseRepository(): AdminRepository {
         const day = new Date(new Date(c.starts_at).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
         out.push({
           id: `cal-${c.id}`,
-          kind: c.kind === "confirmed" ? "lesson" : "lesson_wish",
+          kind: c.kind === "confirmed" ? "lesson" : c.kind === "offer" ? "lesson_offer" : "lesson_wish",
           title: c.summary,
           start: c.starts_at,
           end: c.ends_at,

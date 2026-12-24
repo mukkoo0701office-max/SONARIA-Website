@@ -20,12 +20,13 @@ const startOfWeek = (d: Date) => {
 };
 
 /** 時間の重なり（終日の予定は除く） */
-// 重なりの警告は確定した予定どうしだけ（【希望】は時間帯の幅なので重なって当然）
+// 重なりの警告は確定した予定どうしだけ（【希望】は時間帯の幅、【提案中】は時間を押さえていないので、重なって当然）
+const tentative = (e: CalendarEvent) => e.kind === "lesson_wish" || e.kind === "lesson_offer";
 function overlaps(e: CalendarEvent, all: CalendarEvent[]) {
-  if (e.allDay || e.kind === "lesson_wish") return false;
+  if (e.allDay || tentative(e)) return false;
   const s = new Date(e.start).getTime();
   const en = new Date(e.end ?? e.start).getTime();
-  return all.some((o) => o.id !== e.id && !o.allDay && o.kind !== "lesson_wish" && new Date(o.start).getTime() < en && new Date(o.end ?? o.start).getTime() > s);
+  return all.some((o) => o.id !== e.id && !o.allDay && !tentative(o) && new Date(o.start).getTime() < en && new Date(o.end ?? o.start).getTime() > s);
 }
 
 // 開く日と表示の形は URL のクエリで渡せる（?date=YYYY-MM-DD&view=day）。ほかの画面の日付からその日へ飛ぶため（2026-12-21）
@@ -112,7 +113,7 @@ export default function CalendarView() {
     const clash = overlaps(e, events);
     const inner = (
       <span
-        className={`flex items-start gap-1.5 rounded-[6px] border border-l-[4px] px-1.5 py-1 text-left text-[12px] leading-tight ${over ? "border-[#dc3c3d] bg-[#fdeeee]" : e.kind === "lesson_wish" ? "border-dashed border-[#9aa4b2] bg-card text-muted" : "border-line bg-card"} ${e.done ? "opacity-60" : ""}`}
+        className={`flex items-start gap-1.5 rounded-[6px] border border-l-[4px] px-1.5 py-1 text-left text-[12px] leading-tight ${over ? "border-[#dc3c3d] bg-[#fdeeee]" : tentative(e) ? "border-dashed border-[#9aa4b2] bg-card text-muted" : "border-line bg-card"} ${e.done ? "opacity-60" : ""}`}
         style={{ borderLeftColor: over ? undefined : calendarGroupColor[calendarGroupOf[e.kind]], borderLeftStyle: "solid" }}
       >
         <span className="min-w-0">
@@ -136,8 +137,8 @@ export default function CalendarView() {
         </button>
       );
     }
-    // 【確定】のレッスンは、日時の変更・キャンセルのシートを開く
-    if (e.kind === "lesson" && e.requestId && !e.done) {
+    // 【確定】のレッスンと【提案中】の候補は、日時の変更・提案・キャンセルのシートを開く
+    if ((e.kind === "lesson" || e.kind === "lesson_offer") && e.requestId && !e.done) {
       return (
         <button type="button" onClick={() => setManage(e.requestId!)} className="block w-full hover:brightness-95" aria-label={`${e.title}・${t.calendar.manageLesson}`}>
           {inner}

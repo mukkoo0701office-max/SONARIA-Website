@@ -610,7 +610,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: email settings has the home lesson place and signature`, (await page.locator("#lesson-home-text").count()) === 1 && (await page.locator("#mail-signature").count()) === 1);
   // 生徒へのメールの文例（確定・変更・取り消し・再調整）も直せる。標準の確定の文例が入っている
   await page.locator("summary", { hasText: "レッスン日時確定のお知らせ" }).click().catch(() => {});
-  check(`${vp}: email settings has lesson mail templates`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。") && (await page.locator("summary").filter({ hasText: /お知らせ|お願い/ }).count()) === 4);
+  check(`${vp}: email settings has lesson mail templates`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("ご希望の日程から、レッスンの日時が決まりましたのでお知らせします。") && (await page.locator("summary").filter({ hasText: /お知らせ|お願い/ }).count()) === 5);
   // 確定の文例に、生徒が自分で変更・キャンセルするページのリンクの差し込み（2026-12-21）
   check(`${vp}: confirm template has the change/cancel link`, ((await page.locator("#tpl-confirm-body").inputValue().catch(() => "")) ?? "").includes("日程の変更・キャンセルはこちらから：\n{変更・キャンセル}"));
   await shot(page, `${vp}-mail-settings`);
@@ -705,6 +705,107 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(400);
   check(`${vp}: sheet marks the mail as sent`, (await page.locator('dialog[open] [role="status"]', { hasText: "送ったと記録しました" }).count()) === 1);
   await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
+
+  // 確定したレッスンを押す → 候補を出して日程変更を提案（2026-12-24）: 日を順に押す → 順番を入れ替える → 同じ日の別の時間 → お知らせを確認 → 提案
+  await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });
+  await page.locator('button[aria-pressed]', { hasText: "週" }).click();
+  await page.locator("button", { hasText: "【確定】デモ 花子" }).first().click();
+  await page.locator("dialog[open] button", { hasText: "候補を出して日程変更を提案" }).click();
+  await page.locator("dialog[open] button[data-day]:not([disabled])").first().waitFor({ timeout: 5000 }).catch(() => {});
+  const free = page.locator("dialog[open] button[data-day]:not([disabled])");
+  const offerNext = page.locator("dialog[open] button", { hasText: /カレンダーで候補を選んでください|生徒へのお知らせを確認/ });
+  check(`${vp}: offer needs at least one choice`, await offerNext.isDisabled());
+  // 今の予約と同じ日に 3 件: 「今」の印がある日でも、順番の印が日付の数字に重ならない
+  const markOf = (cell) => cell.evaluate((el) => {
+    const mark = el.querySelector("span");
+    const range = document.createRange();
+    range.selectNode([...el.childNodes].find((n) => n.nodeType === 3));
+    const [c, m, d] = [el.getBoundingClientRect(), mark.getBoundingClientRect(), range.getBoundingClientRect()];
+    // 箱には文字の上下の余白（印は約 2px、数字は約 5px）が含まれるので、その分を引いて比べる
+    return { ok: m.left >= c.left && m.right <= c.right && m.bottom - 2 <= d.top + 5, text: mark.textContent, m: [m.left - c.left, m.bottom - c.top], d: [d.left - c.left, d.top - c.top] };
+  });
+  const nowCell = page.locator('dialog[open] button[data-day][aria-label*="今の予約の日"]');
+  await nowCell.click();
+  for (let i = 0; i < 2; i++) await page.locator('dialog[open] li[data-rank="1"] button', { hasText: "同じ日の別の時間" }).click();
+  const nowMark = await markOf(nowCell);
+  check(`${vp}: rank mark fits on the day of the current booking`, nowMark.ok && nowMark.text === "1〜3", JSON.stringify(nowMark));
+  await nowCell.scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-today`, false);
+  await nowCell.click();
+  // 後ろの日を先に押す → 第1候補のまま（日付順に並べ替えない）
+  const nDays = await free.count();
+  const dayA = await free.nth(Math.min(nDays - 1, 5)).getAttribute("data-day");
+  const dayB = await free.nth(Math.min(nDays - 1, 3)).getAttribute("data-day");
+  await page.locator(`dialog[open] button[data-day="${dayA}"]`).click();
+  await page.locator(`dialog[open] button[data-day="${dayB}"]`).click();
+  const rankOf = async (n) => (await page.locator(`dialog[open] li[data-rank="${n}"]`).innerText()).replace(/\s+/g, " ");
+  const jd = (d) => `${Number(d.slice(5, 7))}月${Number(d.slice(8))}日`;
+  check(`${vp}: first tapped day is the first choice`, (await rankOf(1)).includes(jd(dayA)) && (await rankOf(1)).includes("第1候補") && (await rankOf(2)).includes(jd(dayB)), `${await rankOf(1)} / ${await rankOf(2)}`);
+  check(`${vp}: calendar shows the rank on the tapped day`, (await page.locator(`dialog[open] button[data-day="${dayA}"]`).getAttribute("aria-label")).includes("第1候補"));
+  await page.locator('dialog[open] li[data-rank="1"] button', { hasText: "同じ日の別の時間" }).click();
+  check(`${vp}: another time on the same day becomes the third choice`, (await rankOf(3)).includes(jd(dayA)));
+  await page.locator('dialog[open] li[data-rank="3"] button[aria-label*="上へ"]').click();
+  check(`${vp}: choices can be reordered`, (await rankOf(2)).includes(jd(dayA)) && (await rankOf(3)).includes(jd(dayB)));
+  // 押しやすさ: 日・時刻・順番のボタンは 44px 以上
+  const smallTargets = await page.locator('dialog[open] button[data-day]:not([disabled]), dialog[open] li[data-rank] button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
+  check(`${vp}: offer buttons are at least 44px high`, smallTargets === 0, String(smallTargets));
+  check(`${vp}: offer sheet has no sideways scroll`, await page.locator("dialog[open]").evaluate((d) => [...d.querySelectorAll("div")].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).overflowX === "visible")));
+  // 順番を動かしたあとも、動かした候補のボタンにフォーカスが残る
+  check(`${vp}: focus stays on the moved choice`, await page.evaluate(() => document.activeElement?.closest("li[data-rank]")?.getAttribute("data-rank") === "2"));
+  // 同じ日に 5 件まで足しても、カレンダーの順番の印がマスからはみ出さず、日付の数字に重ならない。日を押して外しても元に戻せる
+  await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
+  await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
+  const cellA = page.locator(`dialog[open] button[data-day="${dayA}"]`);
+  const markFits = await markOf(cellA);
+  check(`${vp}: rank mark fits in the day cell`, markFits.ok, JSON.stringify(markFits));
+  await cellA.scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-same-day`, false);
+  await cellA.click();
+  check(`${vp}: tapping the day again removes its choices`, (await page.locator("dialog[open] li[data-rank]").count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "元に戻す" }).click();
+  check(`${vp}: undo restores the choices`, (await page.locator("dialog[open] li[data-rank]").count()) === 5);
+  await page.locator('dialog[open] li[data-rank="5"] button', { hasText: "外す" }).click();
+  await page.locator('dialog[open] li[data-rank="4"] button', { hasText: "外す" }).click();
+  await page.locator("dialog[open] button[data-day]").first().scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-calendar`, false);
+  await page.locator('dialog[open] li[data-rank="3"]').scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-list`, false);
+  await page.locator('dialog[open] li[data-rank="1"] button[aria-expanded]').click();
+  await page.locator("dialog[open] #offer-start-0").waitFor({ timeout: 5000 }).catch(() => {});
+  await page.locator("dialog[open] #offer-start-0").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot(page, `${vp}-lesson-offer-time`, false);
+  await page.locator("dialog[open] button", { hasText: "この時刻にする" }).click();
+  await page.locator("dialog[open] textarea").fill("急な本番が入ってしまいました。");
+  await page.locator("dialog[open] button", { hasText: "生徒へのお知らせを確認（候補 3 件）" }).click();
+  await page.locator("dialog[open] button", { hasText: /^生徒に提案する$/ }).waitFor({ timeout: 5000 }).catch(() => {});
+  const offerBody = page.locator("dialog[open] textarea");
+  const offerText = await offerBody.inputValue();
+  check(`${vp}: offer mail lists the choices in order with the reply link placeholder`, /第1候補：[\s\S]*第2候補：[\s\S]*第3候補：/.test(offerText) && offerText.includes("ここに返事のページのリンクが入ります"));
+  await shot(page, `${vp}-lesson-offer-mail`, false);
+  await offerBody.fill("リンクを消した文");
+  check(`${vp}: offer cannot be sent without the reply link`, await page.locator("dialog[open] button", { hasText: /^生徒に提案する$/ }).isDisabled());
+  await offerBody.fill(offerText);
+  await page.locator("dialog[open] button", { hasText: /^生徒に提案する$/ }).click();
+  await page.locator('dialog[open] [role="status"]', { hasText: "日程変更の候補を提案しました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: offer sent and the mail app has the real link`, (await page.locator('dialog[open] [role="status"]', { hasText: "日程変更の候補を提案しました" }).count()) === 1 && (await page.locator('dialog[open] a[href^="mailto:"][href*="lessons%2Fmanage"]').count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
+  // 返事待ち: もう一度開くと候補と、出し直し・取り下げ
+  await page.locator("button", { hasText: "【確定】デモ 花子" }).first().click();
+  await page.locator("dialog[open] section", { hasText: "日程変更を提案中" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: open offer shows the choices and can be withdrawn`, (await page.locator("dialog[open] section li").count()) === 3 && (await page.locator("dialog[open] button", { hasText: "提案を取り下げる" }).count()) === 1 && (await page.locator("dialog[open] button", { hasText: "候補を出して日程変更を提案" }).count()) === 0);
+  await shot(page, `${vp}-lesson-offer-open`, false);
+  await page.locator("dialog[open] button", { hasText: "提案を取り下げる" }).click();
+  await page.locator("dialog[open] button", { hasText: /^取り下げる$/ }).click();
+  await page.locator('dialog[open] [role="status"]', { hasText: "提案を取り下げました" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: offer withdrawn, booking stays`, (await page.locator('dialog[open] [role="status"]', { hasText: "今の予約はそのままです" }).count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "閉じる" }).last().click();
+  // 生徒の画面: 返事待ちの提案の印（デモの次郎）
+  await page.goto(`${base}/admin/students/detail/?id=st-c`, { waitUntil: "networkidle" });
+  await page.locator("button", { hasText: "日程変更を提案中（候補 3 件）" }).waitFor({ timeout: 5000 }).catch(() => {});
+  check(`${vp}: student page marks the open offer`, (await page.locator("button", { hasText: "日程変更を提案中（候補 3 件）" }).count()) === 1);
+  await noOverflow(page, `${vp} student with offer`);
+  await shot(page, `${vp}-student-offer`);
 
   // 確定したレッスンを押す → 日時を変更（ホイール）→ お知らせを確認 → 変更 → メールアプリで送る
   await page.goto(`${base}/admin/calendar/`, { waitUntil: "networkidle" });

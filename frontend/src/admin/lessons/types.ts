@@ -90,9 +90,9 @@ export type Receipt = {
 };
 export type ReceiptInput = { payerName: string; amount: number; description: string; issuedOn: string; paidOn: string | null; paidMethod: PaidMethod | null; bookingIds: string[] };
 
-export type CalendarSync = { id: string; kind: "tentative" | "confirmed"; summary: string; startsAt: string; endsAt: string; desired: "present" | "absent"; syncStatus: "pending" | "synced" | "error"; lastError: string | null };
+export type CalendarSync = { id: string; kind: "tentative" | "confirmed" | "offer"; summary: string; startsAt: string; endsAt: string; desired: "present" | "absent"; syncStatus: "pending" | "synced" | "error"; lastError: string | null };
 
-export type MailRecord = { id: string; kind: string; toEmail: string; subject: string; body: string; status: "queued" | "sent" | "failed" | "manual"; error: string | null; createdAt: string; sentAt: string | null };
+export type MailRecord = { id: string; kind: string; toEmail: string; subject: string; body: string; status: "queued" | "sent" | "failed" | "manual" | "skipped"; error: string | null; createdAt: string; sentAt: string | null };
 
 export type LessonRequest = {
   /** テスト送信のデータ */
@@ -111,6 +111,12 @@ export type LessonRequest = {
   replaces?: { bookingId: string; requestId: string; startsAt: string; endsAt: string; status: Booking["status"] } | null;
 };
 
+/** 管理人からの日程変更の提案（2026-12-24）。options は第1候補から順 */
+export type OfferStatus = "open" | "accepted" | "declined" | "withdrawn" | "superseded" | "closed";
+export type LessonOffer = { id: string; bookingId: string; status: OfferStatus; message: string; createdAt: string; options: { rank: number; startsAt: string; endsAt: string }[] };
+/** 返事待ちの提案の候補の時間（ほかの生徒への提案と重なるときの知らせ用） */
+export type OfferedTime = { requestId: string; studentName: string; startsAt: string; endsAt: string };
+
 /** 削除の確認画面に出す「これからの確定レッスン」 */
 export type DeleteImpact = { startsAt: string; endsAt: string }[];
 
@@ -124,9 +130,11 @@ export type RequestDetail = {
   mails: MailRecord[];
   calendar: CalendarSync[];
   history: Booking[]; // その生徒の過去の予約
+  /** この予約へのいちばん新しい日程変更の提案（無ければ null） */
+  offer: LessonOffer | null;
 };
 
-export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[]; receipts: Receipt[] };
+export type StudentDetail = { student: Student; contracts: Contract[]; requests: LessonRequest[]; bookings: Booking[]; activities: Activity[]; receipts: Receipt[]; /** 返事待ちの日程変更の提案 */ openOffers: LessonOffer[] };
 
 export type MailPreview = { to: string; subject: string; body: string; mailReady: boolean };
 export type CalendarSyncStatus = { configured: boolean; calendar?: string; synced: number; failed: number; counts?: Record<string, number>; lastError?: string | null };
@@ -134,9 +142,10 @@ export type CalendarSyncStatus = { configured: boolean; calendar?: string; synce
 export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "manual"; error?: string } | null; booking?: { starts_at: string; ends_at: string; unchanged?: boolean }; sent?: { subject: string; body: string } };
 
 /** move: 確定したレッスンの日時を変える（先生からのリスケ） */
-export type MailAction = "confirm" | "reschedule" | "message" | "cancel" | "move";
+/** offer: 日程変更の候補を生徒に提案する（生徒が選ぶと決まる。2026-12-24） */
+export type MailAction = "confirm" | "reschedule" | "message" | "cancel" | "move" | "offer";
 /** charge・reason は取り消しのとき（キャンセル料の有無と理由。その都度先生が選ぶ） */
-export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher"; place?: LessonPlaceChoice };
+export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher"; place?: LessonPlaceChoice; /** 提案の候補（並びが第1候補から） */ options?: { day: string; start: string }[]; /** 画面が見ていた予約の開始日時（変わっていたらサーバーが断る） */ base?: string };
 
 export interface LessonRepo {
   listStudents(): Promise<Student[]>;
@@ -149,6 +158,10 @@ export interface LessonRepo {
   /** 期間内の確定予約（時間の重なりの確認用） */
   listBookings(fromIso: string, toIso: string): Promise<(Booking & { studentName: string })[]>;
   linkRequest(requestId: string, studentId: string): Promise<void>;
+  /** 返事待ちの提案の候補の時間（すべての生徒） */
+  listOfferedTimes(): Promise<OfferedTime[]>;
+  /** 返事待ちの提案を取り下げる（予約はそのまま。生徒へのメールは送らない） */
+  withdrawOffer(requestId: string): Promise<void>;
   preview(requestId: string, kind: MailAction, opts: ActionOpts): Promise<MailPreview>;
   respond(action: MailAction, requestId: string, requestKey: string, opts: ActionOpts & { subject?: string; body?: string }): Promise<RespondResult>;
   resendMail(notificationId: string): Promise<RespondResult>;

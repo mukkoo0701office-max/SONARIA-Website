@@ -1,6 +1,6 @@
 // レッスン予約・生徒管理（本番の接続）。読み取りは表（管理人だけが読める）、変更は管理人用の関数と Edge Function lesson-admin
-import { callFunction, rest } from "../supabase/client";
-import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, SavedPlace, Student } from "./types";
+import { callFunction, rest, SupabaseError } from "../supabase/client";
+import type { Activity, Booking, CalendarSync, Contract, ContractInput, LessonOffer, LessonRepo, LessonRequest, MailRecord, Receipt, ReceiptIssuer, SavedPlace, Student } from "./types";
 // 削除した生徒・予約申請は、読み取りの権限（RLS）で管理画面に出ない（migration 20261201000024）
 
 type StudentRow = { id: string; student_no: string | null; status: Student["status"]; full_name: string; name_kana?: string | null; email: string; phone: string; instrument: string; applicant_note: string | null; admin_note: string | null; locale: "ja" | "en"; created_at: string; approved_at: string | null; is_test?: boolean; student_type?: "new" | "existing" | null; place_kind?: "home" | "other" | null; place_text?: string | null };
@@ -28,6 +28,16 @@ const OWN_BOOKING = "lesson_bookings!lesson_bookings_request_id_fkey(starts_at,e
 const REPLACED = "replaced:lesson_bookings!lesson_requests_replaces_booking_fkey(id,request_id,starts_at,ends_at,status)";
 const BOOKING_COLS = "id,request_id,student_id,starts_at,ends_at,status,booked_amount,cancel_charged,cancel_reason,first_lesson,place_kind,place_text";
 
+// 日程変更の提案（2026-12-24）。画面が先に公開され、データベースへの反映がまだの間（表が無い＝404）は、提案が無いものとして表示する。
+// それ以外の失敗は隠さずに投げる
+type OfferRow = { id: string; booking_id: string; request_id: string; status: LessonOffer["status"]; message: string | null; created_at: string; students?: { full_name: string } | null; lesson_offer_options: { rank: number; starts_at: string; ends_at: string }[] };
+const offerRows = (query: string) =>
+  rest<OfferRow[]>(`lesson_offers?select=id,booking_id,request_id,status,message,created_at,students(full_name),lesson_offer_options(rank,starts_at,ends_at)&${query}`).catch((e) => {
+    if (e instanceof SupabaseError && e.status === 404) return [];
+    throw e;
+  });
+const toOffer = (r: OfferRow): LessonOffer => ({ id: r.id, bookingId: r.booking_id, status: r.status, message: r.message ?? "", createdAt: r.created_at, options: r.lesson_offer_options.map((o) => ({ rank: o.rank, startsAt: o.starts_at, endsAt: o.ends_at })).sort((a, b) => a.rank - b.rank) });
+
 const contractArgs = (id: string, c: ContractInput) => ({
   p_student: id, p_plan: c.plan, p_unit_price: c.unitPrice, p_monthly_fee: c.monthlyFee, p_discount: c.discount, p_discount_reason: c.discountReason,
   p_minutes: c.minutes, p_monthly_count: c.monthlyCount, p_ticket_count: c.ticketCount, p_start: c.startDate, p_note: c.note,
@@ -39,13 +49,14 @@ export function createSupabaseLessonRepo(): LessonRepo {
       return (await rest<StudentRow[]>("students?select=*&order=created_at.desc&limit=1000")).map(toStudent);
     },
     async getStudent(id) {
-      const [s, cs, rs, bs, as, rcs] = await Promise.all([
+      const [s, cs, rs, bs, as, rcs, offers] = await Promise.all([
         rest<StudentRow[]>(`students?select=*&id=eq.${enc(id)}`),
         rest<ContractRow[]>(`lesson_contracts?select=*&student_id=eq.${enc(id)}&order=version.desc`),
         rest<RequestRow[]>(`lesson_requests?select=*,lesson_candidates(day,from_time,to_time),${REPLACED}&student_id=eq.${enc(id)}&order=created_at.desc`),
         rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&student_id=eq.${enc(id)}&order=starts_at.desc`),
         rest<{ id: string; kind: string; note: string | null; created_at: string; request_id: string | null }[]>(`lesson_activities?select=id,kind,note,created_at,request_id&student_id=eq.${enc(id)}&order=created_at.desc&limit=200`),
         rest<ReceiptRow[]>(`lesson_receipts?select=*&student_id=eq.${enc(id)}&order=created_at.desc`),
+        offerRows(`student_id=eq.${enc(id)}&status=eq.open`),
       ]);
       if (!s[0]) throw new Error("not_found");
       return {
@@ -55,6 +66,7 @@ export function createSupabaseLessonRepo(): LessonRepo {
         bookings: bs.map(toBooking),
         activities: as.map((a): Activity => ({ id: a.id, kind: a.kind, note: a.note, createdAt: a.created_at, requestId: a.request_id })),
         receipts: rcs.map(toReceipt),
+        openOffers: offers.map(toOffer),
       };
     },
     async approveStudent(id, c) {
@@ -75,13 +87,14 @@ export function createSupabaseLessonRepo(): LessonRepo {
       if (!rows[0]) throw new Error("not_found");
       const request = toRequest(rows[0]);
       const sid = request.studentId;
-      const [s, c, b, mails, cal, hist] = await Promise.all([
+      const [s, c, b, mails, cal, hist, offers] = await Promise.all([
         sid ? rest<StudentRow[]>(`students?select=*&id=eq.${enc(sid)}`) : Promise.resolve([]),
         sid ? rest<ContractRow[]>(`lesson_contracts?select=*&student_id=eq.${enc(sid)}&superseded_at=is.null`) : Promise.resolve([]),
         rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&request_id=eq.${enc(id)}`),
         rest<{ id: string; kind: string; to_email: string; subject: string; body: string; status: MailRecord["status"]; error: string | null; created_at: string; sent_at: string | null }[]>(`email_notifications?select=*&request_id=eq.${enc(id)}&order=created_at.desc`),
         rest<{ id: string; kind: CalendarSync["kind"]; summary: string; starts_at: string; ends_at: string; desired: CalendarSync["desired"]; sync_status: CalendarSync["syncStatus"]; last_error: string | null }[]>(`calendar_events?select=id,kind,summary,starts_at,ends_at,desired,sync_status,last_error&request_id=eq.${enc(id)}&order=starts_at.asc`),
         sid ? rest<BookingRow[]>(`lesson_bookings?select=${BOOKING_COLS}&student_id=eq.${enc(sid)}&order=starts_at.desc&limit=50`) : Promise.resolve([]),
+        offerRows(`request_id=eq.${enc(id)}&order=created_at.desc&limit=1`),
       ]);
       return {
         request,
@@ -91,6 +104,7 @@ export function createSupabaseLessonRepo(): LessonRepo {
         mails: mails.map((m) => ({ id: m.id, kind: m.kind, toEmail: m.to_email, subject: m.subject, body: m.body, status: m.status, error: m.error, createdAt: m.created_at, sentAt: m.sent_at })),
         calendar: cal.map((e) => ({ id: e.id, kind: e.kind, summary: e.summary, startsAt: e.starts_at, endsAt: e.ends_at, desired: e.desired, syncStatus: e.sync_status, lastError: e.last_error })),
         history: hist.map(toBooking).filter((x) => x.requestId !== id),
+        offer: offers[0] ? toOffer(offers[0]) : null,
       };
     },
     async listBookings(fromIso, toIso) {
@@ -100,6 +114,12 @@ export function createSupabaseLessonRepo(): LessonRepo {
     },
     async linkRequest(requestId, studentId) {
       await rest("rpc/admin_lesson_link_request", { method: "POST", body: { p_request: requestId, p_student: studentId } });
+    },
+    async listOfferedTimes() {
+      return (await offerRows("status=eq.open")).flatMap((r) => r.lesson_offer_options.map((o) => ({ requestId: r.request_id, studentName: r.students?.full_name ?? "", startsAt: o.starts_at, endsAt: o.ends_at })));
+    },
+    async withdrawOffer(requestId) {
+      await callFunction("lesson-admin", { action: "offer_withdraw", requestId, requestKey: crypto.randomUUID() });
     },
     preview: (requestId, kind, opts) => callFunction("lesson-admin", { action: "preview", requestId, kind, ...opts }),
     respond: (action, requestId, requestKey, opts) => callFunction("lesson-admin", { action, requestId, requestKey, ...opts }),

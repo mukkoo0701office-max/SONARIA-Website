@@ -451,8 +451,8 @@ export type SuspiciousClient = {
 };
 
 // ── カレンダー ─────────────────────────────────────────
-// lesson_wish: 生徒の希望日（【希望】）。lesson: 確定したレッスン
-export type CalendarEventKind = "performance" | "lesson" | "lesson_wish" | "recording" | "delivery_due" | "payment_due" | "other";
+// lesson_wish: 生徒の希望日（【希望】）。lesson: 確定したレッスン。lesson_offer: 管理人が提案中の候補（【提案中】。2026-12-24）
+export type CalendarEventKind = "performance" | "lesson" | "lesson_wish" | "lesson_offer" | "recording" | "delivery_due" | "payment_due" | "other";
 
 export type CalendarEvent = {
   id: string;
@@ -464,7 +464,7 @@ export type CalendarEvent = {
   inquiryId?: string;
   /** 開く画面（管理画面のパス）。無ければ inquiryId の案件 */
   href?: string;
-  /** レッスンの予約申請（【希望】から、その場で確定するシートを開く） */
+  /** レッスンの予約申請（【希望】からは、その場で確定するシート。【確定】【提案中】からは変更のシートを開く） */
   requestId?: string;
   /** 【希望】の日（YYYY-MM-DD） */
   day?: string;

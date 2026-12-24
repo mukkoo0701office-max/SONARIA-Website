@@ -412,6 +412,9 @@ export function createDemoData(today: Date = new Date()) {
     { id: "demo-cal-w3", kind: "lesson_wish", title: "【希望】デモ 花子｜レッスン", start: T(9, 14), end: T(9, 20), allDay: false, href: `/admin/lessons/detail/?id=lr-1&day=${D(9)}`, requestId: "lr-1", day: D(9), done: false },
     // 確定したレッスン（生徒管理のデモ lr-3 と同じ。押すと日時の変更・キャンセルのシート）
     { id: "demo-cal-c3", kind: "lesson", title: "【確定】デモ 花子｜ヴァイオリンレッスン", start: T(2, 15), end: T(2, 16), allDay: false, href: "/admin/lessons/detail/?id=lr-3", requestId: "lr-3", done: false },
+    // 日程変更を提案中の候補（生徒管理のデモ lr-7 の提案と同じ。押すと提案と取り下げのシート。2026-12-24）
+    { id: "demo-cal-o1", kind: "lesson_offer", title: "【提案中】デモ 次郎｜日程変更の第1候補", start: T(11, 15), end: T(11, 16), allDay: false, href: "/admin/lessons/detail/?id=lr-7", requestId: "lr-7", done: false },
+    { id: "demo-cal-o3", kind: "lesson_offer", title: "【提案中】デモ 次郎｜日程変更の第3候補", start: T(13, 14), end: T(13, 15), allDay: false, href: "/admin/lessons/detail/?id=lr-7", requestId: "lr-7", done: false },
     { id: "demo-cal-1", kind: "lesson", title: "体験レッスン（田中・デモ）", start: T(3, 19), end: T(3, 20), allDay: false, inquiryId: "demo-inq-3", done: false },
     { id: "demo-cal-2", kind: "performance", title: "企業パーティー デュオ（デモ）", start: T(6, 18, 30), end: T(6, 20), allDay: false, inquiryId: "demo-inq-7", done: false },
     { id: "demo-cal-3", kind: "delivery_due", title: "運指・運弓 納品締切（デモ）", start: T(2, 0), allDay: true, inquiryId: "demo-inq-5", done: false },

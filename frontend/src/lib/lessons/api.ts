@@ -86,12 +86,14 @@ export async function sendLesson(payload: Record<string, unknown>): Promise<Less
 // 合言葉は本文で送る（URL に載せない）。解析のイベントは送らない（このページは解析を読み込まない）
 export type ManageResult =
   | { kind: "ok"; lesson: ManagedLesson }
-  | { kind: "cancelled"; charged: boolean }
+  // mailed: お知らせのメールがもう送られたか（送信元が未設定の間は false。古いサーバーは返さないので false として扱う）
+  | { kind: "cancelled"; charged: boolean; mailed: boolean }
   | { kind: "already_cancelled"; charged: boolean }
   | { kind: "accepted" }
-  | { kind: "not_found" | "rate_limited" | "invalid" | "error" | "not_connected" | "past" | "too_late" };
+  | { kind: "moved"; startsAt: string; endsAt: string; mailed: boolean }
+  | { kind: "not_found" | "rate_limited" | "invalid" | "error" | "not_connected" | "past" | "too_late" | "slot_taken" | "slot_past" | "offer_closed" };
 
-export async function manageLesson(action: "manage_get" | "manage_cancel" | "manage_change", token: string, extra: Record<string, unknown> = {}): Promise<ManageResult> {
+export async function manageLesson(action: "manage_get" | "manage_cancel" | "manage_change" | "manage_accept", token: string, extra: Record<string, unknown> = {}): Promise<ManageResult> {
   const submit = submitEndpoint();
   const rest = supabaseRest();
   if (!submit || !rest) return { kind: "not_connected" };
@@ -102,17 +104,18 @@ export async function manageLesson(action: "manage_get" | "manage_cancel" | "man
       headers: { "Content-Type": "application/json", apikey: rest.key, "Idempotency-Key": keyFor(body) },
       body,
     });
-    const j = (await res.json().catch(() => ({}))) as { status?: string; error?: string; charged?: boolean; lesson?: ManagedLesson };
+    const j = (await res.json().catch(() => ({}))) as { status?: string; error?: string; charged?: boolean; lesson?: ManagedLesson; startsAt?: string; endsAt?: string; mailed?: boolean };
     if (res.ok) {
       if (action === "manage_get" && j.lesson) return { kind: "ok", lesson: j.lesson };
-      if (j.status === "cancelled") return { kind: "cancelled", charged: j.charged === true };
+      if (j.status === "cancelled") return { kind: "cancelled", charged: j.charged === true, mailed: j.mailed === true };
       if (j.status === "already_cancelled") return { kind: "already_cancelled", charged: j.charged === true };
       if (j.status === "accepted") return { kind: "accepted" };
+      if (j.status === "moved" && j.startsAt && j.endsAt) return { kind: "moved", startsAt: j.startsAt, endsAt: j.endsAt, mailed: j.mailed === true };
       return { kind: "error" };
     }
     if (res.status === 404) return { kind: "not_found" };
     if (res.status === 429) return { kind: "rate_limited" };
-    if (res.status === 409 && (j.error === "past" || j.error === "too_late")) return { kind: j.error };
+    if (res.status === 409 && (j.error === "past" || j.error === "too_late" || j.error === "slot_taken" || j.error === "slot_past" || j.error === "offer_closed")) return { kind: j.error };
     if (res.status === 409 && j.error === "already_cancelled") return { kind: "already_cancelled", charged: false };
     if (res.status === 400) return { kind: "invalid" };
     return { kind: "error" };

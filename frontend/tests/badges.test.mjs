@@ -20,3 +20,9 @@ test("バッジ: 何も無ければ全部 0（バッジを出さない）・100 
   assert.equal(badgeText(120), "99+");
   assert.equal(badgeText(3), "3");
 });
+
+test("バッジ: 日程変更の提案の返事待ち・生徒へのメールを送る分は「案件」にも数える", () => {
+  const c = countBadges([{ code: "lesson_offer_waiting", urgent: false }, { code: "student_mail_manual", urgent: false }]);
+  assert.equal(c.dashboard, 2);
+  assert.equal(c.inquiries, 2);
+});

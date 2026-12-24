@@ -33,6 +33,7 @@ export const calendarGroups: readonly CalendarGroup[] = ["lesson", "wish", "work
 export const calendarGroupOf: Record<CalendarEventKind, CalendarGroup> = {
   lesson: "lesson",
   lesson_wish: "wish",
+  lesson_offer: "wish",
   performance: "work",
   recording: "work",
   delivery_due: "deadline",

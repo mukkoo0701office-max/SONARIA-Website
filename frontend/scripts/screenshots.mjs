@@ -740,8 +740,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator('fieldset button[aria-pressed="false"]:not([disabled])').first().click().catch(() => {});
     await shot(page, `${vpName}-ja-lesson-manage-change`);
     await page.locator("button", { hasText: "希望日を送る" }).click();
-    await page.locator("text=受け取りました。日時が決まったらメールでお知らせします。").waitFor({ timeout: 5000 }).catch(() => {});
-    check(`${vpName}: lesson manage change is received`, (await page.getByText("受け取りました。日時が決まったらメールでお知らせします。").count()) === 1);
+    await page.locator("text=新しい日時が決まったらメールでお知らせします。").waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson manage change is received`, (await page.getByText("新しい日時が決まったらメールでお知らせします。").count()) === 1);
     // レッスンの日: 変更はできず、キャンセルだけ。キャンセルの確かめに「当日のキャンセルは1回分として扱います」
     await openManage("?t=demo-today");
     await page.locator("button", { hasText: /^キャンセルする$/ }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -752,6 +752,34 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator('[role="group"] button', { hasText: /^キャンセルする$/ }).click();
     await page.locator("text=キャンセルを受け付けました").waitFor({ timeout: 5000 }).catch(() => {});
     check(`${vpName}: lesson day cancel is received and counted`, (await page.getByText("キャンセルを受け付けました").count()) >= 1 && (await page.getByText("当日のキャンセルのため、1回分として扱います。").count()) === 1);
+    // 管理人からの日程変更の提案（2026-12-24）: 候補を第1候補から出す → 選ぶ → 決まる。埋まった候補は選べない
+    await openManage("?t=demo-offer");
+    await page.locator("text=レッスン日程変更のご相談").first().waitFor({ timeout: 5000 }).catch(() => {});
+    const offerRadios = page.locator('input[name="offer-option"]');
+    check(`${vpName}: offer lists the choices from the first, taken ones disabled`, (await offerRadios.count()) === 4 && (await page.locator("label", { hasText: "第1候補" }).count()) === 1 && (await offerRadios.nth(2).isDisabled()) && (await page.getByText("ほかの予定が入りました").count()) === 1);
+    const offerOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: offer has no horizontal overflow`, offerOverflow <= 0, String(offerOverflow));
+    await page.locator("button", { hasText: "この日時に決める" }).click();
+    check(`${vpName}: offer asks to choose first`, (await page.locator('[role="alert"]', { hasText: "候補を1つ選んでください" }).count()) === 1);
+    await page.locator("label", { hasText: "第2候補" }).click();
+    await shot(page, `${vpName}-ja-lesson-manage-offer`);
+    // どれも合わない → 希望日の出し直し（戻ると候補に戻る）
+    await page.locator("button", { hasText: "どれも合わない" }).click();
+    check(`${vpName}: none of the choices leads to sending preferred dates`, (await page.locator("h2", { hasText: "新しい希望日" }).count()) === 1);
+    await page.locator("button", { hasText: /^戻る$/ }).click();
+    await page.locator("label", { hasText: "第2候補" }).click();
+    await page.locator("button", { hasText: "この日時に決める" }).click();
+    await page.locator("text=新しい日時に決まりました").waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: choosing a time settles it`, (await page.getByText("新しい日時に決まりました").count()) === 1 && (await page.locator('[role="status"]', { hasText: "18:00〜19:00" }).count()) === 1);
+    // メールの送信元が未設定の間（見本も同じ）は、届かないメールを約束しない
+    check(`${vpName}: settled page does not promise an email`, (await page.locator('[role="status"]', { hasText: "日時を控えておいてください" }).count()) === 1 && (await page.locator('[role="status"]', { hasText: "メール" }).count()) === 0);
+    await page.waitForTimeout(600);
+    // 決まったあとの見出しが、画面の上やメニューに隠れない
+    const doneTop = await page.locator("h2", { hasText: "新しい日時に決まりました" }).evaluate((h) => { const r = h.getBoundingClientRect(); return document.elementFromPoint(r.left + 5, r.top + r.height / 2) === h ? r.top : -1; });
+    check(`${vpName}: the settled heading is visible`, doneTop >= 0 && doneTop < 700, String(doneTop));
+    await shot(page, `${vpName}-ja-lesson-manage-offer-done`, false);
+    await openManage("?t=demo-withdrawn");
+    check(`${vpName}: withdrawn offer says the booking stays`, (await page.getByText("取り下げになりました").count()) === 1);
     // 変更の依頼が回答待ち・取り消し済み・終わったレッスン・日程を変更したもの・リンクの間違い・リンク無し
     await openManage("?t=demo-pending");
     check(`${vpName}: lesson manage shows a pending change`, (await page.getByText("日程の変更のご希望を受け付けています").count()) === 1);
