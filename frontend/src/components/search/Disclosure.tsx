@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 // - summary: 見出し（h2 などを渡してもよい）  - note: 選択中の条件など、見出しの横に出す補足
 // - defaultOpen: 開いておく（選択中の条件があるときなど）。false → true に変わったら開く。
 //   true → false に変わっても閉じない（「すべて」を押した途端に欄が閉じて見失わないように）。開閉は利用者の操作を優先する
-// - aside: 見出しの行の右（矢印の左）に置くボタンなど（トップの楽譜検索の「条件をクリア」。2026-12-19 運営者の指示）。
+// - aside: 見出しの行の右（矢印の左）に置くボタンなど（2026-12-24 の時点では使っている画面は無い。もとはトップの楽譜検索の「条件をクリア」）。
 //   <summary> の中に押せるボタンを入れると開閉とぶつかるので、外に置いて見出しの行に重ねる
 export default function Disclosure({ summary, note, aside, defaultOpen = false, className = "", children }: { summary: React.ReactNode; note?: React.ReactNode; aside?: React.ReactNode; defaultOpen?: boolean; className?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);

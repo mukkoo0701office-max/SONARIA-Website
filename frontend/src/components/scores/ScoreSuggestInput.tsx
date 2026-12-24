@@ -6,6 +6,7 @@
 //   - 候補を選んだだけでは検索しない・ページも移らない。検索は「この条件で探す」か、候補を選んでいないときの Enter（onSubmit）
 //   - 途中の条件（作曲家だけ、作曲家＋曲種だけ）でも検索できる
 //   - 候補は渡された収録作品（works）だけから作る（lib/scores/stages.ts）。作品は作品 ID で選ぶ
+// 2026-12-24 運営者の指示: 絞り込みの欄をやめたので、編成のバナー・譜面の種類を含むすべての条件が、ここにチップで並ぶ（docs/decisions/0032）
 // 入力欄が空のまま開くと、この端末での最近の検索と、収録作品の多い作曲家を出す（人気の数値は作らない）
 import SearchIconButton from "@/components/ui/SearchIconButton";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -14,11 +15,9 @@ import type { WorkSummary } from "@/data/works";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import { formLabel } from "@/lib/scores/forms";
 import { suggest, type SuggestComposer } from "@/lib/scores/suggest";
-import { facetKinds, facetSuggest, matchesFacets, type FacetKind, type FacetLabels, type FacetSel } from "@/lib/scores/facetSuggest";
+import { facetKinds, facetLabelsOf, facetSuggest, matchesFacets, type FacetKind, type FacetSel } from "@/lib/scores/facetSuggest";
+import type { SuggestValue } from "@/lib/scores/searchBox";
 import { formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
-
-/** 検索欄の中身: 選んだ条件（作曲家・曲種・作品）、編成・楽器などの絞り込み（facets）、打っている文字 */
-export type SuggestValue = { sel: Selection; q: string; facets?: FacetSel };
 
 type Group = "facet" | "composer" | "form" | "work" | "number" | "other" | "recent" | "top" | "dym" | "clear";
 type Option = { key: string; label: string; sub?: string; note?: string; group: Group; next: SuggestValue | "clearRecent" };
@@ -66,9 +65,11 @@ type Props = {
   className: string;
   /** 「この条件で探す」ボタンを検索欄の下に出すか（トップはフォームの送信ボタンがあるので出さない） */
   showSubmit?: boolean;
+  /** 「この条件で探す」の横に並べるもの（「条件をクリア」） */
+  aside?: React.ReactNode;
 };
 
-export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false }: Props) {
+export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false, aside }: Props) {
   const dict = getDictionary(locale);
   const t = dict.homeScoreSearch;
   const lc = jaOrEn(locale);
@@ -85,9 +86,9 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   const stage = stageOf(sel);
   // 2026-12-05: 作曲家から入らなくても、編成・楽器・種類・時代・人数で絞れるようにする。
   // 選んだ絞り込みに当てはまる作品だけで、作曲家・曲種・作品の候補を作る
-  const fl: FacetLabels = { fmt: dict.scores.formationOptions, inst: dict.scores.instrumentOptions, genre: dict.scores.genreOptions, era: dict.scores.eraOptions, players: dict.scores.playersOptions };
+  const fl = useMemo(() => facetLabelsOf(dict.scores), [dict]);
   const scoped: readonly WorkSummary[] = useMemo(() => (Object.keys(facets).length ? works.filter((w) => matchesFacets(w, facets)) : works), [works, facets]); // eslint-disable-line react-hooks/exhaustive-deps
-  const facetPrefix: Record<FacetKind, string> = { fmt: dict.scores.formation, inst: dict.scores.instrument, genre: dict.scores.genre, era: dict.scores.era, players: dict.scores.players };
+  const facetPrefix: Record<FacetKind, string> = { topic: dict.scores.formation, sheet: dict.scores.sheet, fmt: dict.scores.formation, inst: dict.scores.instrument, genre: dict.scores.genre, era: dict.scores.era, players: dict.scores.players };
 
   // 作曲家の表示名（入力補完用のマスター → 無ければ作品データ）
   const composerName = useMemo(() => {
@@ -241,7 +242,12 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   const chosenWork = sel.work ? works.find((w) => w.slug === sel.work) : undefined;
   const workChip = chosenWork ? workOptions([chosenWork], chosenWork.composerId, sel.form, lc)[0] ?? workOptions([chosenWork], chosenWork.composerId, "", lc)[0] : undefined;
   const chips: { level: "composer" | "form" | "work" | FacetKind; label: string }[] = [];
-  for (const k of facetKinds) if (facets[k]) chips.push({ level: k, label: (fl[k] as Record<string, string>)[facets[k] as string] ?? String(facets[k]) });
+  for (const k of facetKinds) {
+    if (!facets[k]) continue;
+    const label = (fl[k] as Record<string, string>)[facets[k] as string] ?? String(facets[k]);
+    // 人数は日本語以外では数字だけなので、何の数か分かるように項目名を付ける
+    chips.push({ level: k, label: k === "players" ? `${facetPrefix.players}: ${label}` : label });
+  }
   if (sel.composer) chips.push({ level: "composer", label: composerName.get(sel.composer) ?? sel.composer });
   if (sel.form) chips.push({ level: "form", label: formLabel(sel.form, locale) });
   if (sel.work) chips.push({ level: "work", label: workChip ? [workChip.label, workChip.sub].filter(Boolean).join(" ") : tr(chosenWork?.title, locale) || sel.work });
@@ -432,10 +438,12 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         </div>
       </div>
       {showSubmit && (
-        <div>
+        // 横に並びきらない幅（長い言語・狭い画面）では、aside を次の行へ回す（文字を途中で割らない）
+        <div className="flex flex-wrap items-stretch gap-2">
           <button type="button" onClick={submit} className="tactile rounded-button border border-navy bg-navy px-6 py-[11px] text-[15px] font-semibold text-white">
             {t.suggestSubmit}
           </button>
+          {aside}
         </div>
       )}
     </div>

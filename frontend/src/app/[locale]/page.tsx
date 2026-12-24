@@ -2,7 +2,7 @@ import Container from "@/components/layout/Container";
 import HeroCarousel from "@/components/home/HeroCarousel";
 import PickupRow, { type PickupItem } from "@/components/home/PickupRow";
 import TeacherQuickSearch from "@/components/home/TeacherQuickSearch";
-import ScoreQuickSearch from "@/components/home/ScoreQuickSearch";
+import HomeScoreSearch from "@/components/home/HomeScoreSearch";
 import SeasonalFriend from "@/components/layout/SeasonalFriend";
 import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/seo/JsonLd";
@@ -11,7 +11,6 @@ import { pageBanners, pickupTeachersImage, siteImages } from "@/data/images";
 import { navItemHref } from "@/data/navigation";
 import { services } from "@/data/services";
 import { pagePaths } from "@/data/site";
-import { formations } from "@/data/works";
 import { libraryPaths } from "@/data/scores/paths";
 import { getDictionary } from "@/data/dictionaries";
 import type { Metadata } from "next";
@@ -102,7 +101,7 @@ export default async function HomePage({ params }: Props) {
       {/* id はトップの見出しにある入口リンクの飛び先。固定ヘッダーに隠れないよう scroll-mt を付ける */}
       <section id="score-search" aria-labelledby="score-search-heading" className="mt-14 scroll-mt-32 lg:mt-20 ">
         <Container width="wide">
-          <ScoreQuickSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} formations={formations.filter((f) => workSummaries.some((w) => (w.formations ?? [w.formation]).includes(f)))} />
+          <HomeScoreSearch locale={locale} works={workSummaries} composers={topComposers} suggestComposers={suggestComposers} />
         </Container>
       </section>
 
