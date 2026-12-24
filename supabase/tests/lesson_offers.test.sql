@@ -96,6 +96,7 @@ select pg_temp.ok('新しい提案に差し替わる', pg_temp.st('a') = 'accept
 select pg_temp.ok('古い提案の候補は選べない', private.lesson_offer_accept((select tok from ids where k = 'a'), (select p.id from public.lesson_offer_options p where p.starts_at = pg_temp.at(14, '11:00'))) ->> 'result' = 'offer_closed');
 select private.lesson_offer_withdraw((select rid from ids where k = 'a'), '00000000-0000-4000-8000-0000000000a1');
 select pg_temp.ok('取り下げ: 予約はそのまま・取り下げた印', pg_temp.st('a') like '%withdrawn' and (pg_temp.get('a') ->> 'offer_withdrawn')::boolean and pg_temp.get('a') ->> 'state' = 'booked' and not (pg_temp.get('a') ->> 'cancel_free')::boolean);
+select pg_temp.fails('終わった提案の送り直しは断る', $q$ select pg_temp.offer('a', pg_temp.opts('13 11:00', '10 17:00', '13 16:00'), '', '00000000-0000-4000-8000-0000000000f1') $q$, 'offer_stale');
 select pg_temp.fails('返事待ちが無ければ取り下げられない', $q$ select private.lesson_offer_withdraw((select rid from ids where k = 'a'), '00000000-0000-4000-8000-0000000000a1') $q$, 'offer_closed');
 select pg_temp.offer('a', pg_temp.opts('15 11:00'));
 select private.lesson_move((select rid from ids where k = 'a'), '00000000-0000-4000-8000-0000000000a1', pg_temp.day(16), '10:00');

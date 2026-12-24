@@ -150,6 +150,15 @@ async function bookedTimes(requestId: string): Promise<{ startsAt: string; endsA
   return { startsAt: s.toISOString(), endsAt: e.toISOString(), minutes: Math.round((e.getTime() - s.getTime()) / 60000) };
 }
 
+/** 変更・取り消しの前に、画面が見ていた日時のままかを確かめる。同じ操作の送り直し（メールの記録がある）は通す */
+async function assertBase(requestId: string, key: string, base: string | null): Promise<void> {
+  if (!base) return;
+  const moved = (await sql!`
+    select exists (select 1 from public.lesson_bookings b where b.request_id = ${requestId}::uuid and b.status = 'booked' and b.starts_at <> ${base}::timestamptz)
+      and not exists (select 1 from public.email_notifications n where n.request_key = ${key}::uuid) as v`)[0] as { v: boolean };
+  if (moved.v) throw new Error("offer_stale");
+}
+
 /** 日程変更の提案のメールに入れるもの（今の予約の日時・候補の並び・ひとこと） */
 function offerExtra(info: ReqInfo, bk: { startsAt: string; endsAt: string; minutes: number }, options: OfferOption[], message: string, manageUrl: string): Extra {
   return { oldStartsAt: bk.startsAt, oldEndsAt: bk.endsAt, minutes: bk.minutes, message, manageUrl, optionsLabel: offerOptionsLabel(options, bk.minutes, info.locale) };
@@ -223,6 +232,8 @@ Deno.serve(async (req) => {
       const n = (await sql`select id, to_email, subject, body, status from public.email_notifications where id = ${nid}::uuid`)[0] as { id: string; to_email: string; subject: string; body: string; status: string } | undefined;
       if (!n) return json(404, { error: "not_found" }, origin);
       if (n.status === "sent") return json(200, { mail: { id: n.id, status: "sent" } }, origin);
+      // 終わった提案のメール（送信不要）は送らない
+      if (n.status === "skipped") throw new Error("offer_closed");
       return json(200, { mail: await deliver(n.id, n.to_email, { subject: n.subject, body: n.body }) }, origin);
     }
 
@@ -308,7 +319,10 @@ Deno.serve(async (req) => {
       const mail = edited ?? (await compose(info, "message", { message }));
       return json(200, { mail: await recordAndSend(key, user, info, "message", mail) }, origin);
     }
+    // 画面が見ていた予約の開始日時（開いている間に生徒が候補で決めるなどして動いていたら、変更・取り消し・提案を断る）
+    const base = typeof b.base === "string" && !Number.isNaN(Date.parse(b.base)) ? new Date(b.base).toISOString() : null;
     if (b.action === "cancel") {
+      await assertBase(id, key, base);
       const bk = (await sql`select starts_at, ends_at from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { starts_at: Date; ends_at: Date } | undefined;
       await sql`select private.lesson_cancel_with(${id}::uuid, ${user}::uuid, ${charge}, ${reason ?? ""})`;
       // 確定していた予約だけ、取り消しのメールを送る
@@ -319,6 +333,7 @@ Deno.serve(async (req) => {
     // 確定したレッスンの日時を変える（先生からのリスケ）
     if (b.action === "move") {
       if (!day || !start) return json(400, { error: "invalid" }, origin);
+      await assertBase(id, key, base);
       const cur = (await sql`select extract(epoch from ends_at - starts_at)::int / 60 as m from public.lesson_bookings where request_id = ${id}::uuid and status = 'booked'`)[0] as { m: number } | undefined;
       if (cur) await checkSlot(id, day, start, cur.m);
       const r = ((await sql`select private.lesson_move(${id}::uuid, ${user}::uuid, ${day}::date, ${start}::time) as r`)[0] as { r: { unchanged: boolean; starts_at: string; ends_at: string; old_starts_at: string; old_ends_at: string; minutes?: number } }).r;
@@ -334,8 +349,6 @@ Deno.serve(async (req) => {
       if (bad) throw new Error(bad);
       const options = (b.options as OfferOption[]).map((o) => ({ day: o.day, start: o.start }));
       const note = message.trim().slice(0, 1000);
-      // 画面が見ていた予約の開始日時（選んでいる間に生徒が前の候補で決めていたら断る）
-      const base = typeof b.base === "string" && !Number.isNaN(Date.parse(b.base)) ? new Date(b.base).toISOString() : null;
       await sql`select private.lesson_offer_create(${id}::uuid, ${user}::uuid, ${key}::uuid, ${JSON.stringify(options)}::text::jsonb, ${note}, ${LESSON_RULES.maxDaysAhead}::int, ${base}::timestamptz)`;
       const manageUrl = await manageUrlOf(id, info.locale);
       const mail = linked(edited ?? (await compose(info, "offer", offerExtra(info, bk, options, note, manageUrl))), manageUrl);

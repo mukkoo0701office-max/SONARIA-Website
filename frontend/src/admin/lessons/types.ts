@@ -145,7 +145,7 @@ export type RespondResult = { mail: { id: string; status: "sent" | "failed" | "m
 /** offer: 日程変更の候補を生徒に提案する（生徒が選ぶと決まる。2026-12-24） */
 export type MailAction = "confirm" | "reschedule" | "message" | "cancel" | "move" | "offer";
 /** charge・reason は取り消しのとき（キャンセル料の有無と理由。その都度先生が選ぶ） */
-export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher"; place?: LessonPlaceChoice; /** 提案の候補（並びが第1候補から） */ options?: { day: string; start: string }[]; /** 提案: 画面が見ていた予約の開始日時 */ base?: string };
+export type ActionOpts = { day?: string; start?: string; message?: string; charge?: boolean; reason?: "student" | "teacher"; place?: LessonPlaceChoice; /** 提案の候補（並びが第1候補から） */ options?: { day: string; start: string }[]; /** 画面が見ていた予約の開始日時（変わっていたらサーバーが断る） */ base?: string };
 
 export interface LessonRepo {
   listStudents(): Promise<Student[]>;

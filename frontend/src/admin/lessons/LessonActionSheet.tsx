@@ -112,8 +112,9 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
   async function openPreview() {
     if (!repo || !b) return;
     setError("");
-    // 提案は、確認の画面を開くたびに新しい操作にする（送信の応答だけ届かなかったあとに候補を変えて送っても、前の候補のままにならないように）
-    if (mode === "offer") setOpKey(crypto.randomUUID());
+    // 確認の画面を開くたびに新しい操作にする（送信の応答だけ届かなかったあとに、候補を変えたり別の操作に切り替えたりしても、
+    // 前の操作のメールと取り違えないように）。同じ確認の画面での押し直しは同じ操作のまま＝二重に送らない
+    setOpKey(crypto.randomUUID());
     try {
       const mail = mode === "offer" ? await repo.lessons.preview(requestId, "offer", { options: slots, message }) : mode === "move" ? await repo.lessons.preview(requestId, "move", { day, start, message }) : await repo.lessons.preview(requestId, "cancel", { charge, reason, message });
       setPreview(mail);
@@ -133,8 +134,8 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
         mode === "offer"
           ? await repo.lessons.respond("offer", requestId, opKey, { options: slots, message, subject, body, base: b?.startsAt })
           : mode === "move"
-          ? await repo.lessons.respond("move", requestId, opKey, { day, start, subject, body })
-          : await repo.lessons.respond("cancel", requestId, opKey, { charge, reason, subject, body });
+          ? await repo.lessons.respond("move", requestId, opKey, { day, start, subject, body, base: b?.startsAt })
+          : await repo.lessons.respond("cancel", requestId, opKey, { charge, reason, subject, body, base: b?.startsAt });
       const text = mode === "offer" ? c.offer.done : mode === "move" ? t.moved : t.cancelled;
       // メールアプリで送る文面は、サーバーが記録したもの（2026-12-21）
       if (r.mail?.status === "manual") setDone({ text, manual: { id: r.mail.id, toEmail: preview.to, subject: r.sent?.subject ?? subject, body: r.sent?.body ?? body } });

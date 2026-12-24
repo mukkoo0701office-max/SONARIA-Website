@@ -80,12 +80,12 @@ export default function DayCalendar({
               aria-label={[formatDay(day, locale), m?.label, n?.label].filter(Boolean).join("・")}
               data-day={day}
               onClick={() => onPick(day)}
-              className={`relative flex h-11 items-center justify-center rounded-control text-[15px] tabular-nums sm:h-12 ${n ? "pb-2" : ""} ${
+              className={`relative flex h-11 items-center justify-center rounded-control text-[15px] tabular-nums sm:h-12 ${n ? "pb-1" : ""} ${
                 on ? "bg-navy font-bold text-white" : disabled ? "text-muted opacity-40" : "border border-line bg-card text-ink hover:border-navy"
               }`}
             >
               {Number(day.slice(8))}
-              {on && <span aria-hidden="true" className={`absolute right-1 top-0.5 whitespace-nowrap leading-tight ${m ? "text-[11px]" : "text-[10px]"}`}>{m ? m.text : "✓"}</span>}
+              {on && <span aria-hidden="true" className={`absolute right-1 whitespace-nowrap leading-tight ${m ? "top-0" : "top-0.5"} ${m && m.text.length <= 5 ? "text-[11px]" : "text-[10px]"} ${m && m.text.length > 5 ? "tracking-tighter" : ""}`}>{m ? m.text : "✓"}</span>}
               {n && <span aria-hidden="true" className={`absolute inset-x-0 bottom-0.5 text-center text-[10px] font-normal leading-tight ${on ? "text-white" : "text-muted"}`}>{n.text}</span>}
             </button>
           );

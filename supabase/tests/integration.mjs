@@ -1320,6 +1320,17 @@ if (SERVICE_ROLE_KEY) {
     assert.equal((await offerPost({ action: "manage_accept", token: manageToken, option: g.offer.options[0].id })).status, 409);
     // 送っていない提案のメールは「メールアプリで送る分」から外れる
     assert.equal(psql(`select string_agg(status, ',') from public.email_notifications where request_id = '${q}' and kind = 'offer'`), "skipped");
+    // 送信不要になったものは、送り直し・同じ操作の押し直しでも「送る分」に戻らない
+    const skippedId = psql(`select id from public.email_notifications where request_id = '${q}' and kind = 'offer'`);
+    assert.equal((await lessonAdmin({ action: "resend", notificationId: skippedId })).status, 409);
+    assert.equal((await lessonAdmin({ action: "offer", requestId: q, requestKey: key, options })).status, 409);
+    assert.equal(psql(`select status from public.email_notifications where id = '${skippedId}'`), "skipped");
+    // 画面が見ていた日時が古ければ、日時の変更・取り消しも断る（予約はそのまま）
+    for (const act of [{ action: "move", day: jstDay(53), start: "12:00" }, { action: "cancel" }]) {
+      const r = await lessonAdmin({ ...act, requestId: q, requestKey: crypto.randomUUID(), base: new Date(0).toISOString() });
+      assert.equal(r.status, 409);
+      assert.deepEqual(await r.json(), { error: "offer_stale" });
+    }
     assert.equal((await lessonAdmin({ action: "offer", requestId: q, requestKey: crypto.randomUUID(), options })).status, 200);
     const g2 = (await (await offerPost({ action: "manage_get", token: manageToken })).json()).lesson;
     // 第2候補を選ぶ（連打しても 1 回）

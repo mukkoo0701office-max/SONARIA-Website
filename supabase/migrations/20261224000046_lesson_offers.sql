@@ -148,6 +148,17 @@ drop trigger if exists lesson_offers_mail_skip on public.lesson_offers;
 create trigger lesson_offers_mail_skip after update of status on public.lesson_offers
   for each row execute function private.lesson_offer_mail_skip();
 
+-- 20261201000019 の private.lesson_mail_manual と同じ中身で、「送信不要」を「メールアプリで送る」に戻さないようにする
+create or replace function private.lesson_mail_manual(p_id uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.email_notifications n set status = 'manual', error = null where n.id = p_id and n.status not in ('sent', 'skipped');
+$$;
+revoke all on function private.lesson_mail_manual(uuid) from public, anon, authenticated;
+
 -- 20261201000019 の public.admin_mark_mail_sent と同じ中身で、「送信不要」も送ったと記録できるようにする（送ったあと、記録する前に生徒が選んだとき）
 create or replace function public.admin_mark_mail_sent(p_id uuid)
 returns void
@@ -234,10 +245,11 @@ begin
   if not found then
     raise exception 'not_found' using errcode = 'P0002';
   end if;
-  -- 同じ操作の送り直し（予約の行を押さえてから見るので、同時に届いても 1 件）。候補が違うなら、メールとページが食い違わないように断る
+  -- 同じ操作の送り直し（予約の行を押さえてから見るので、同時に届いても 1 件）。候補が違うとき・もう終わった提案のときは、
+  -- メールとページが食い違わないように断る
   select * into v_offer from public.lesson_offers x where x.idempotency_key = p_key;
   if found then
-    if v_offer.booking_id <> v_b.id or (
+    if v_offer.booking_id <> v_b.id or v_offer.status <> 'open' or (
       select jsonb_agg(jsonb_build_array(x ->> 'day', x ->> 'start') order by n) from jsonb_array_elements(p_options) with ordinality as t(x, n)
     ) is distinct from (
       select jsonb_agg(jsonb_build_array(to_char(q.starts_at at time zone 'Asia/Tokyo', 'YYYY-MM-DD'), to_char(q.starts_at at time zone 'Asia/Tokyo', 'HH24:MI')) order by q.rank)

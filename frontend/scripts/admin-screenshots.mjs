@@ -715,6 +715,23 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   const free = page.locator("dialog[open] button[data-day]:not([disabled])");
   const offerNext = page.locator("dialog[open] button", { hasText: /カレンダーで候補を選んでください|生徒へのお知らせを確認/ });
   check(`${vp}: offer needs at least one choice`, await offerNext.isDisabled());
+  // 今の予約と同じ日に 3 件: 「今」の印がある日でも、順番の印が日付の数字に重ならない
+  const markOf = (cell) => cell.evaluate((el) => {
+    const mark = el.querySelector("span");
+    const range = document.createRange();
+    range.selectNode([...el.childNodes].find((n) => n.nodeType === 3));
+    const [c, m, d] = [el.getBoundingClientRect(), mark.getBoundingClientRect(), range.getBoundingClientRect()];
+    // 箱には文字の上下の余白（印は約 2px、数字は約 5px）が含まれるので、その分を引いて比べる
+    return { ok: m.left >= c.left && m.right <= c.right && m.bottom - 2 <= d.top + 5, text: mark.textContent, m: [m.left - c.left, m.bottom - c.top], d: [d.left - c.left, d.top - c.top] };
+  });
+  const nowCell = page.locator('dialog[open] button[data-day][aria-label*="今の予約の日"]');
+  await nowCell.click();
+  for (let i = 0; i < 2; i++) await page.locator('dialog[open] li[data-rank="1"] button', { hasText: "同じ日の別の時間" }).click();
+  const nowMark = await markOf(nowCell);
+  check(`${vp}: rank mark fits on the day of the current booking`, nowMark.ok && nowMark.text === "1〜3", JSON.stringify(nowMark));
+  await nowCell.scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-today`, false);
+  await nowCell.click();
   // 後ろの日を先に押す → 第1候補のまま（日付順に並べ替えない）
   const nDays = await free.count();
   const dayA = await free.nth(Math.min(nDays - 1, 5)).getAttribute("data-day");
@@ -739,13 +756,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
   await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
   const cellA = page.locator(`dialog[open] button[data-day="${dayA}"]`);
-  const markFits = await cellA.evaluate((el) => {
-    const mark = el.querySelector("span");
-    const range = document.createRange();
-    range.selectNode([...el.childNodes].find((n) => n.nodeType === 3));
-    const [c, m, d] = [el.getBoundingClientRect(), mark.getBoundingClientRect(), range.getBoundingClientRect()];
-    return { ok: m.left >= c.left && m.right <= c.right && m.bottom <= d.top + 4, text: mark.textContent, m: [m.left - c.left, m.bottom - c.top], d: [d.left - c.left, d.top - c.top] };
-  });
+  const markFits = await markOf(cellA);
   check(`${vp}: rank mark fits in the day cell`, markFits.ok, JSON.stringify(markFits));
   await cellA.scrollIntoViewIfNeeded();
   await shot(page, `${vp}-lesson-offer-same-day`, false);
