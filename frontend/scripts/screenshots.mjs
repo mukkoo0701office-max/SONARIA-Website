@@ -2159,9 +2159,13 @@ async function heroThumbRow(page) {
       check(`${vp}: empty comment is refused with a reason`, await box.locator('[role="alert"]', { hasText: "コメントを入力してください" }).isVisible());
       check(`${vp}: hidden field is not reachable`, (await box.locator('input[name="website"]').getAttribute("tabindex")) === "-1");
       await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-form.png` });
+      await box.locator("textarea").fill("安い楽譜は https://example.com へ");
+      await submit.click();
+      check(`${vp}: comment with a link is refused with a reason`, await box.locator('[role="alert"]', { hasText: "リンク" }).isVisible());
       await box.locator("textarea").fill("第2ヴァイオリンの譜めくりが楽でした。");
       await submit.click();
       check(`${vp}: sent message says it is reviewed first`, await box.locator('[role="status"]', { hasText: "確認してから" }).isVisible());
+      check(`${vp}: the write button comes back after sending`, (await box.locator("button", { hasText: "コメントを書く" }).count()) === 1 && !(await box.locator("textarea").isVisible()));
       await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-sent.png` });
       await context.close();
     }

@@ -29,6 +29,12 @@ export default function ScoreComments({ workId, locale }: Props) {
   const [list, setList] = useState<ScoreComment[]>([]);
   const [state, setState] = useState<"idle" | "loading" | "error" | "done">("idle"); // done: 最後まで読んだ
   const [writing, setWriting] = useState(false);
+  const [sent, setSent] = useState<"pending" | "published" | null>(null); // 送ったあとの知らせ。もう一度「書く」を押すと消える
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+  }, [sent]);
 
   useEffect(() => {
     let alive = true;
@@ -52,8 +58,15 @@ export default function ScoreComments({ workId, locale }: Props) {
     if (!open && list.length === 0) void read([]);
     setOpen(!open);
   }
-  // すぐ載せる設定のときは、書いたコメントをそのまま一覧に出す
-  function published() {
+  function write() {
+    setSent(null);
+    setWriting(!writing);
+  }
+  function done(status: "pending" | "published") {
+    setWriting(false);
+    setSent(status);
+    if (status !== "published") return;
+    // すぐ載せる設定のときは、書いたコメントをそのまま一覧に出す
     setData((d) => d && { ...d, comments: d.comments + 1 });
     setOpen(true);
     void read([]);
@@ -79,7 +92,7 @@ export default function ScoreComments({ workId, locale }: Props) {
           </button>
         )}
         {data.mode !== "closed" && (
-          <button type="button" onClick={() => setWriting(!writing)} aria-expanded={writing} aria-controls={`${uid}-form`} className={outline}>
+          <button type="button" onClick={write} aria-expanded={writing} aria-controls={`${uid}-form`} className={outline}>
             {writing ? t.cancel : t.write}
           </button>
         )}
@@ -87,8 +100,13 @@ export default function ScoreComments({ workId, locale }: Props) {
 
       {/* 書く欄は一覧の上に出す（コメントが多いときに、押しても画面の外に出て気づかないのを防ぐ） */}
       <div id={`${uid}-form`} hidden={!writing}>
-        {data.mode !== "closed" && <CommentForm workId={workId} locale={locale} review={data.mode === "review"} onPublished={published} />}
+        {data.mode !== "closed" && <CommentForm workId={workId} locale={locale} review={data.mode === "review"} onSent={done} />}
       </div>
+      {sent && (
+        <p ref={sentRef} tabIndex={-1} role="status" className="mt-4 rounded-card border border-line bg-paper p-4 text-[14px] leading-relaxed">
+          {sent === "pending" ? t.sentReview : t.sentPublished}
+        </p>
+      )}
 
       <div id={`${uid}-list`} hidden={!open} aria-busy={state === "loading"}>
         <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -125,7 +143,7 @@ export default function ScoreComments({ workId, locale }: Props) {
   );
 }
 
-function CommentForm({ workId, locale, review, onPublished }: { workId: string; locale: Locale; review: boolean; onPublished: () => void }) {
+function CommentForm({ workId, locale, review, onSent }: { workId: string; locale: Locale; review: boolean; onSent: (status: "pending" | "published") => void }) {
   const t = getDictionary(locale).library.work.feedback;
   const uid = useId();
   const [name, setName] = useState("");
@@ -133,14 +151,8 @@ function CommentForm({ workId, locale, review, onPublished }: { workId: string; 
   const [website, setWebsite] = useState(""); // 人には見えない欄。自動の書き込みはここにも入れてくる
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<CommentErrorCode | null>(null);
-  const [sent, setSent] = useState<"pending" | "published" | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
-  const sentRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (sent) sentRef.current?.focus();
-  }, [sent]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -157,16 +169,8 @@ function CommentForm({ workId, locale, review, onPublished }: { workId: string; 
     if (r.status === "error") return fail(r.error);
     setName("");
     setBody("");
-    setSent(r.status);
-    if (r.status === "published") onPublished();
+    onSent(r.status);
   }
-
-  if (sent)
-    return (
-      <p ref={sentRef} tabIndex={-1} role="status" className="mt-4 rounded-card border border-line bg-paper p-4 text-[14px] leading-relaxed">
-        {sent === "pending" ? t.sentReview : t.sentPublished}
-      </p>
-    );
 
   const bad = error && error !== "name";
   return (

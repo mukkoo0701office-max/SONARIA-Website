@@ -151,7 +151,8 @@ export async function setHelpful(work: string, on: boolean): Promise<number | nu
 const KNOWN: readonly CommentErrorCode[] = ["empty", "too_long", "url", "contact", "name", "rate_limited", "closed"];
 
 export async function sendComment(input: { work: string; name: string; body: string; locale: Locale; website: string }): Promise<CommentResult> {
-  if (demo) return { status: "pending" };
+  // 見本では送らない。断るときの見え方も試せるように、リンクだけはここで断る（本物の検査は受け口がする）
+  if (demo) return /https?:|www\./i.test(`${input.name} ${input.body}`) ? { status: "error", error: "url" } : { status: "pending" };
   try {
     const r = await send({ action: "comment", ...input });
     if (r.status === 200 && (r.data.status === "pending" || r.data.status === "published")) {
