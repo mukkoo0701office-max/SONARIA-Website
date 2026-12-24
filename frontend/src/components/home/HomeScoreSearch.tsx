@@ -26,7 +26,7 @@ export default function HomeScoreSearch({ locale, works, composers, suggestCompo
     // 結果が出てカードが縦に伸びても写真を引き伸ばさないよう、パソコンでは高さの上限を決め、送る間は見える所に留める。
     // 留める（sticky）ため、角の切り抜きは overflow-hidden ではなく overflow-clip にする
     <div className="overflow-clip rounded-card border border-line bg-card lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)]">
-      <div className="lg:sticky lg:top-[7.5rem] lg:h-full lg:max-h-[46rem]">
+      <div className="lg:sticky lg:top-[7.5rem] lg:h-full lg:max-h-[48rem]">
         <CardImage photo={homeCardPhotos.scores} alt={dict.images.homeCardScores} />
       </div>
       <div className="min-w-0 p-5 sm:p-8">

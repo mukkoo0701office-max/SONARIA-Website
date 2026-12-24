@@ -329,6 +329,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: home banner shows results in place`, page.url().includes("topic=string-quartet") && page.url().includes("utm_source=test") && quartetCount > 0 && (await resultCount()) === quartetCount && (await homeCard.locator("article").count()) === 10, `${page.url()} ${quartetCount} → ${await resultCount()}`);
   await shot(page, `${vpName}-ja-home-topic-quartet`, false);
   await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-topic-quartet-card.png` });
+  // 「検索欄を消す」の × は、チップが入っても入力欄と同じ行の右端にある（× だけが次の行に落ちない）
+  const boxInput = await page.locator("#score-q").boundingBox();
+  const boxClear = await homeCard.locator('button[aria-label="検索欄を消す"]').boundingBox();
+  check(`${vpName}: clear button stays beside the input`, !!boxInput && !!boxClear && boxClear.x >= boxInput.x + boxInput.width && Math.abs(boxClear.y + boxClear.height / 2 - (boxInput.y + boxInput.height / 2)) < 6, `${JSON.stringify(boxInput)} / ${JSON.stringify(boxClear)}`);
   // ロゴを押すと最初の状態に戻り、ブラウザの「戻る」で結果に戻る
   await page.locator('header a[href$="/ja/"]').first().click();
   await page.waitForTimeout(1200);

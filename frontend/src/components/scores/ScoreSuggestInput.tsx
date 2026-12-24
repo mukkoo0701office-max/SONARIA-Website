@@ -286,54 +286,57 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
               ))}
             </ul>
           )}
-          <input
-            ref={inputRef}
-            id={id}
-            type="search"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={showList}
-            aria-controls={listId}
-            aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
-            aria-describedby={hintId}
-            aria-label={ariaLabel}
-            autoComplete="off"
-            enterKeyHint="search"
-            value={q}
-            onChange={(e) => {
-              onChange({ sel, q: e.target.value, facets }, "edit");
-              setOpen(true);
-              setActive(-1);
-            }}
-            onFocus={() => setOpen(true)}
-            onClick={() => setOpen(true)}
-            onBlur={() => setOpen(false)}
-            onKeyDown={onKeyDown}
-            placeholder={chips.length ? "" : placeholder}
-            className="min-w-[8rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
-          />
-          {/* 2026-12-14: type="search" のため Chrome・Safari が自前の × を出し、下の「検索欄を消す」と × が2つ並んでいた。
-              ブラウザの × は消し、こちらの × だけにする（楽譜検索ページ・トップ・ヘッダーの3か所に効く） */}
-          {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
-          {(q.trim() || chips.length > 0) && (
-            <button
-              type="button"
-              aria-label={t.suggestClear}
-              // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} }, "edit");
-                focusInput();
+          {/* 入力欄と「検索欄を消す」の × は離さない（チップが入ったスマホの幅で、× だけが次の行の左に落ちるのを防ぐ） */}
+          <div className="flex flex-1 items-center gap-1.5">
+            <input
+              ref={inputRef}
+              id={id}
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={showList}
+              aria-controls={listId}
+              aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
+              aria-describedby={hintId}
+              aria-label={ariaLabel}
+              autoComplete="off"
+              enterKeyHint="search"
+              value={q}
+              onChange={(e) => {
+                onChange({ sel, q: e.target.value, facets }, "edit");
+                setOpen(true);
+                setActive(-1);
               }}
-              // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
-              className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-          )}
-          {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
-              2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
-          {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
+              onFocus={() => setOpen(true)}
+              onClick={() => setOpen(true)}
+              onBlur={() => setOpen(false)}
+              onKeyDown={onKeyDown}
+              placeholder={chips.length ? "" : placeholder}
+              className="w-0 min-w-[5rem] flex-1 bg-transparent py-1 text-ink outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            />
+            {/* 2026-12-14: type="search" のため Chrome・Safari が自前の × を出し、下の「検索欄を消す」と × が2つ並んでいた。
+                ブラウザの × は消し、こちらの × だけにする（楽譜検索ページ・トップ・ヘッダーの3か所に効く） */}
+            {/* 2026-12-13 運営者の指示: 中身を消すボタンを、入力や条件があるあいだは常に見せる */}
+            {(q.trim() || chips.length > 0) && (
+              <button
+                type="button"
+                aria-label={t.suggestClear}
+                // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} }, "edit");
+                  focusInput();
+                }}
+                // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
+                className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+            {/* 2026-12-05: 検索欄の右端の虫眼鏡ボタン（「この条件で探す」と同じ動き）。
+                2026-12-13 運営者の指示「虫眼鏡と『この条件で探す』は意味がかぶる」: 下に「この条件で探す」を出す画面（showSubmit）では虫眼鏡を出さない */}
+            {!showSubmit && <SearchIconButton label={t.suggestSubmit} onClick={submit} />}
+          </div>
         </div>
         <span id={hintId} className="sr-only">
           {t.suggestHint}
