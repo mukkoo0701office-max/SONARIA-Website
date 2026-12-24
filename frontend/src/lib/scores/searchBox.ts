@@ -120,7 +120,7 @@ export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels
  * 編成のバナーを押したときの検索条件。検索欄にいま入っている物（作曲家・打ちかけの文字など）と合わせて探す。
  * 前に選んだ編成・曲種・作品とは重ねない（重ねると 0 件になりやすい）。
  * まだ探していない物のせいで 0 件になるときは、次の順に外す（バナーに出ている件数と、押した後の結果を食い違わせない）
- * 1. 打ちかけの文字（「げんがく」や、条件として読まれる「2人」「バロック」） 2. 候補から選んだだけのチップ
+ * 1. 打ちかけの文字（「げんがく」や、条件として読まれる「2人」「バロック」）。すでに探した文字があれば、それに戻す 2. 候補から選んだだけのチップ
  */
 export function topicConditions(works: readonly WorkSummary[], f: ScoreFilters, draft: SuggestValue, topic: TopicId, labels: FacetLabels): ScoreFilters {
   const withTopic = (v: SuggestValue): ScoreFilters => {
@@ -130,6 +130,6 @@ export function topicConditions(works: readonly WorkSummary[], f: ScoreFilters, 
     return { ...readWords(works, conditionsFrom(works, f, { ...v, sel: { composer: v.sel.composer, form: "", work: "" }, facets }), labels), topic, fmt: "all" };
   };
   const all = withTopic(draft);
-  const tries = [all, ...(draft.q !== f.q ? [withTopic({ ...draft, q: "" })] : []), withTopic(valueOf(f))];
+  const tries = [all, ...(draft.q !== f.q ? [withTopic({ ...draft, q: f.q })] : []), withTopic(valueOf(f))];
   return tries.find((x) => countResults(works, x) > 0) ?? all;
 }

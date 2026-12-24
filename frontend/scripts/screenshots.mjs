@@ -587,8 +587,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(300);
     check(`${vpName}: removing the word brings the banners back`, !page.url().includes("topic=") && (await page.locator("#score-topic-list").isVisible()), page.url());
     // 打ちかけの文字が何にも当たらないときは、バナーだけで探す
+    // （候補が無いので Esc は押さない。押すとブラウザが文字ごと消し、開いた候補の一覧がバナーに重なる）
     await page.fill("#score-q", "げんがく");
-    await page.keyboard.press("Escape");
     await cello.click();
     await page.waitForTimeout(900);
     check(`${vpName}: half-typed text does not empty the banner result`, (await resultCount()) === expected && (await chipsOf("score-q")).join("|") === "チェロ曲", String(await resultCount()));

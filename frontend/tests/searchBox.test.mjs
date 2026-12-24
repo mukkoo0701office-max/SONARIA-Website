@@ -120,6 +120,8 @@ test("バナーを押すと、検索欄に打ちかけの物があっても 0 �
   assert.deepEqual(press("string-trio", { q: "バロック" }), { ...initialFilters, topic: "string-trio" });
   // 合う言葉なら、合わせて探す
   assert.equal(press("string-quartet", { q: "ハイドン" }).q, "ハイドン");
+  // 探した文字を書き足している途中なら、探した文字に戻す（バナーの件数はその文字で数えているため）
+  assert.deepEqual(press("string-quartet", { q: "ハイドンzzz" }, { ...initialFilters, q: "ハイドン" }), { ...initialFilters, q: "ハイドン", topic: "string-quartet" });
   // 候補から選んだだけで、まだ探していない作曲家も、0 件になるなら外す。結果に効いている作曲家は残す
   const chopin = { sel: { composer: "chopin", form: "", work: "" } };
   assert.deepEqual(press("string-quartet", chopin), { ...initialFilters, topic: "string-quartet" });
