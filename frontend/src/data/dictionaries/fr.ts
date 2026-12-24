@@ -253,7 +253,6 @@ export const fr: Dictionary = {
     sheetOptions: { score: "Avec conducteur", parts: "Avec parties", both: "Conducteur et parties" },
     composer: "Compositeur",
     composerAll: "Tous les compositeurs",
-    all: "Tous",
     active: "Sélectionné",
     removeFilter: (label) => `Retirer « ${label} »`,
     showMore: "Afficher plus",

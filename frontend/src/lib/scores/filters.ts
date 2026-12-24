@@ -129,6 +129,12 @@ export function looseMode(works: readonly WorkSummary[], f: ScoreFilters): boole
   return !works.some((w) => matchesFilters(w, f));
 }
 
+/** 結果に出る作品の数（1 語でも当たれば、の探し方を含む） */
+export function countResults(works: readonly WorkSummary[], f: ScoreFilters): number {
+  const loose = looseMode(works, f);
+  return works.filter((w) => matchesFilters(w, f, undefined, loose)).length;
+}
+
 /** 当たった語の数（loose のときの並べ替え用） */
 export function hitCount(w: WorkSummary, q: string): number {
   const text = normTextOf(w);
@@ -143,9 +149,3 @@ export function countBy(works: readonly WorkSummary[], f: ScoreFilters, facet: F
   }
   return out;
 }
-
-/** 演奏人数の選択肢のキー（5 人以上は "5"） */
-export const playersKey = (w: WorkSummary): readonly string[] => [String(Math.min(w.players, 5))];
-
-/** 譜面の種類の選択肢のキー（両方ある作品はスコア・パート譜・両方ありのすべてに数える） */
-export const sheetKeys = (w: WorkSummary): readonly string[] => (w.sheet === "both" ? ["score", "parts", "both"] : w.sheet ? [w.sheet] : []);

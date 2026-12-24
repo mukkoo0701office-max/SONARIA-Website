@@ -71,7 +71,7 @@ test("検索欄の例の言葉は、6 言語とも、その 1 語で探すと当
 });
 
 test("前からあるリンクは壊さない: 絞り込みつきの URL は全部検索欄のチップになり、結果も同じ", () => {
-  for (const url of ["?inst=viola&fmt=string-quartet", "?genre=sonata&era=baroque", "?players=4", "?sheet=parts", "?kind=ballade", "?topic=cello&q=バッハ", "?composer=beethoven&kind=string-quartet&work=beethoven-string-quartet-6", "?ensemble=piano", "?fmt=other"]) {
+  for (const url of ["?inst=viola&fmt=string-quartet", "?genre=sonata&era=baroque", "?players=4", "?sheet=parts", "?kind=ballade", "?topic=cello&q=バッハ", "?composer=beethoven&kind=string-quartet&work=beethoven-string-quartet-6", "?ensemble=piano", "?form=sonata", "?fmt=other"]) {
     const before = filtersFromSearch(url);
     const f = readWords(works, before, labelsOf("ja"));
     assert.deepEqual(search(f), search(before), url);
@@ -87,8 +87,24 @@ test("作品だけのリンクから来ても、作曲家を補って同じ 1 �
   assert.deepEqual(search(conditionsFrom(works, f, valueOf(f))), ["beethoven-string-quartet-6"]);
 });
 
-test("バナーの後に別のバナーの名前を打つと、編成は打った方に替わる", () => {
+test("条件に読むと 0 件になる組み合わせは、読み替えずに 1 語でも当たる作品を出す（前と同じ結果）", () => {
+  for (const [l, q] of [["ja", "ベートーヴェン ヴァイオリン協奏曲"], ["ja", "ショパン 弦楽四重奏"], ["ja", "ショスタコーヴィチ 弦楽四重奏"], ["ja", "弦楽四重奏 楽譜"], ["ja", "弦楽四重奏 初心者"], ["ja", "バロック モーツァルト"], ["ja", "ショパン スコア"], ["en", "string quartet score"], ["en", "string quartet sheet music"]]) {
+    const plain = { ...initialFilters, q };
+    assert.ok(search(plain).length > 0, q);
+    const f = typed(l, q);
+    assert.ok(search(f).length > 0, q);
+    if (f.q === q) assert.deepEqual(search(f), search(plain), q);
+  }
+  // 前に結果が出ていた 2 語の検索が、0 件に変わらない（収録作曲家 × 条件の名前の総当たり）
+  const names = [...new Set(works.map((w) => w.composer.ja.split("・").at(-1)))];
+  const words = ["弦楽四重奏", "弦楽二重奏", "ピアノ曲", "ヴァイオリン協奏曲", "バロック", "2人", "室内楽曲", "パート譜あり"];
+  for (const n of names) for (const w of words) if (search({ ...initialFilters, q: `${n} ${w}` }).length) assert.ok(search(typed("ja", `${n} ${w}`)).length > 0, `${n} ${w}`);
+});
+
+test("バナーの後に別の編成を打つと、編成は打った方に替わる", () => {
   assert.equal(typed("ja", "弦楽三重奏", { facets: { topic: "string-quartet" } }).topic, "string-trio");
+  const f = typed("ja", "ヴァイオリンとピアノ", { facets: { topic: "string-quartet" } });
+  assert.deepEqual([f.topic, f.fmt], ["all", "violin-piano"]);
 });
 
 test("× で外した条件だけを結果から外す。足した条件・打ちかけの文字では結果を変えない", () => {
@@ -98,6 +114,8 @@ test("× で外した条件だけを結果から外す。足した条件・打�
   assert.equal(removedConditions(f, { ...v, q: "ひばり", facets: { ...v.facets, era: "classical" } }), null);
   assert.deepEqual(removedConditions(f, { ...v, facets: { players: "4" } }), { topic: "all" });
   assert.deepEqual(removedConditions(f, { ...v, sel: { composer: "", form: "", work: "" } }), { composer: "all" });
+  // 探した文字を全部消したら、チップが残っていてもすぐ外れる
+  assert.deepEqual(removedConditions({ ...f, q: "ひばり" }, v), { q: "" });
 });
 
 test("URL に書くとき、検索と関係ない項目は残す。旧形式の名前は書き直す", () => {

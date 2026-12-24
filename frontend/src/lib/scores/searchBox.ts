@@ -6,7 +6,7 @@
 import type { WorkSummary } from "@/data/works";
 import { topicIds, topicOfFormation } from "@/data/scores/topics";
 import { facetKinds, facetValues, facetWords, matchesFacet, topicWords, type FacetKind, type FacetLabels, type FacetSel } from "./facetSuggest";
-import { initialFilters, normTextOf, type ScoreFilters } from "./filters";
+import { countResults, initialFilters, normTextOf, type ScoreFilters } from "./filters";
 import { matchesTokens, searchNorm } from "./searchNorm";
 import { sanitizeSelection, selectionForWork, type Selection } from "./stages";
 
@@ -34,12 +34,13 @@ export function conditionsFrom(works: readonly WorkSummary[], base: ScoreFilters
   return { ...initialFilters, sort: base.sort, q: v.q, composer: sel.composer || "all", kind: sel.form || (raw.composer ? "all" : raw.form || "all"), work: sel.work, ...facets };
 }
 
-/** 検索欄から消えた条件（× で外したもの）を結果からも外すための変更。何も消えていなければ null。足した条件は「この条件で探す」まで反映しない */
+/** 検索欄から消えた条件（× で外したもの・消した文字）を結果からも外すための変更。何も消えていなければ null。足した条件は「この条件で探す」まで反映しない */
 export function removedConditions(f: ScoreFilters, v: SuggestValue): Partial<ScoreFilters> | null {
   const out: Partial<ScoreFilters> = {};
   if (f.composer !== "all" && !v.sel.composer) out.composer = "all";
   if (f.kind !== "all" && !v.sel.form) out.kind = "all";
   if (f.work && !v.sel.work) out.work = "";
+  if (f.q.trim() && !v.q.trim()) out.q = "";
   for (const k of facetKinds) if (f[k] !== "all" && !v.facets?.[k]) Object.assign(out, { [k]: "all" });
   return Object.keys(out).length ? out : null;
 }
@@ -64,10 +65,13 @@ const byLength = (a: Name, b: Name) => b.norm.length - a.norm.length;
  * 1. バナーの名前（と同じ意味の言い方）: いつも、バナーを押したのと同じにする。
  *    ただし楽器の名前と同じもの（独語の Klavier・仏語の Alto など）は、それだけを打ったときに限る（「Klavier Trio」をピアノ独奏にしない）
  * 2. そのほかの条件の名前（バロック・2人・ヴァイオリンとピアノ・パート譜 など）: 曲名や作曲家名に 1 作品も当たらないときだけ
+ * どちらも、読み替えると 0 件になり、文字のまま探せば（1 語でも当たる作品を含めて）見つかるときは、読み替えない
+ * （「弦楽四重奏 楽譜」「ショパン 弦楽四重奏」など。2026-12-13 運営者の指示「引っかかる文字があればそれで検索できてほしい」）
  */
 export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels: FacetLabels): ScoreFilters {
-  let out = f;
-  if (out.topic === "all" && out.fmt !== "all" && topicOfFormation[out.fmt]) out = { ...out, topic: topicOfFormation[out.fmt]!, fmt: "all" };
+  let base = f;
+  if (f.topic === "all" && f.fmt !== "all" && topicOfFormation[f.fmt]) base = { ...f, topic: topicOfFormation[f.fmt]!, fmt: "all" };
+  let out = base;
 
   let words = f.q
     .normalize("NFKC")
@@ -75,6 +79,7 @@ export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels
     .map((raw) => ({ raw, norm: searchNorm(raw) }))
     .filter((w) => w.norm);
   let changed = false;
+  let typedTopic = false;
   const take = ([i, j]: [number, number]) => {
     words = [...words.slice(0, i), ...words.slice(j)];
     changed = true;
@@ -88,6 +93,7 @@ export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels
     take(run);
     // 編成は 1 つだけ。バナーを押し直したときと同じく、打った方に替える
     out = { ...out, topic: n.value as ScoreFilters["topic"], fmt: "all" };
+    typedTopic = true;
     break;
   }
 
@@ -95,14 +101,17 @@ export function readWords(works: readonly WorkSummary[], f: ScoreFilters, labels
     const names: Name[] = facetKinds.flatMap((kind) => facetValues(kind).flatMap((value) => facetWords(kind, value, labels).map((w) => ({ norm: searchNorm(w), kind, value })))).sort(byLength);
     for (const n of names) {
       if (!words.length) break;
-      if (out[n.kind] !== "all" || (n.kind === "fmt" && out.topic !== "all") || (n.kind === "topic" && out.fmt !== "all")) continue;
+      if (out[n.kind] !== "all" || (n.kind === "fmt" && typedTopic)) continue;
       const run = findRun(words.map((w) => w.norm), n.norm);
       if (!run) continue;
       const tokens = words.slice(...run).map((w) => w.norm);
       if (works.some((w) => matchesTokens(normTextOf(w), tokens)) || !works.some((w) => matchesFacet(w, n.kind, n.value))) continue;
       take(run);
-      out = { ...out, [n.kind]: n.value };
+      // 編成は 1 つだけ（バナーのチップがあっても、打った編成に替える）
+      out = { ...out, ...(n.kind === "fmt" ? { topic: "all" as const } : n.kind === "topic" ? { fmt: "all" as const } : {}), [n.kind]: n.value };
     }
   }
-  return changed ? { ...out, q: words.map((w) => w.raw).join(" ") } : out;
+  if (!changed) return base;
+  const read = { ...out, q: words.map((w) => w.raw).join(" ") };
+  return countResults(works, read) === 0 && countResults(works, base) > 0 ? base : read;
 }

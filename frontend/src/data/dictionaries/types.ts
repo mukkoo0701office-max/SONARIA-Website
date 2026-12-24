@@ -199,16 +199,15 @@ export type Dictionary = {
     topicCount: (n: number) => string;
     formation: string;
     formationOptions: Record<Formation, string>;
-    /** 編成のまとまり（弦楽器だけ／ピアノと／管弦楽・その他） */
     /** 件数の表示。total は収録作品の総数（実データから） */
     showing: (n: number, total: number) => string;
     allCount: (total: number) => string;
     emptyTitle: string;
     emptyBody: string;
     showAll: string;
+    // 絞り込みを折りたたむボタン（講師検索で使う。楽譜検索は 2026-12-24 に絞り込みの欄をやめた）
     filterToggle: string;
     filterActive: (n: number) => string;
-    // スマホで絞り込みを折りたたむボタン（2026-12-05）と、開いた絞り込みの下の「結果を見る」ボタン
     genre: string;
     genreOptions: Record<ScoreGenre, string>;
     players: string; // 演奏人数
@@ -217,7 +216,6 @@ export type Dictionary = {
     sheetOptions: Record<"score" | "parts" | "both", string>;
     composer: string;
     composerAll: string;
-    all: string;
     active: string; // 選択中の条件
     removeFilter: (label: string) => string;
     showMore: string;

@@ -253,7 +253,6 @@ export const en: Dictionary = {
     sheetOptions: { score: "Has score", parts: "Has parts", both: "Score and parts" },
     composer: "Composer",
     composerAll: "All composers",
-    all: "All",
     active: "Selected",
     removeFilter: (label) => `Remove “${label}”`,
     showMore: "Show more",

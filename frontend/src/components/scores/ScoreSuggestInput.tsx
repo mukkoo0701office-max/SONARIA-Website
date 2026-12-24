@@ -54,7 +54,8 @@ type Props = {
   id: string;
   locale: Locale;
   value: SuggestValue;
-  onChange: (v: SuggestValue) => void;
+  /** how: "pick" は候補を選んで条件を足したとき（結果はまだ変えない）、"edit" は文字を打った・チップを外した・消したとき */
+  onChange: (v: SuggestValue, how: "pick" | "edit") => void;
   /** 検索する（Enter・「この条件で探す」）。ページを移るか、その場で結果を出すかは使う側が決める */
   onSubmit: (v: SuggestValue) => void;
   works: readonly WorkSummary[];
@@ -63,7 +64,7 @@ type Props = {
   ariaLabel?: string; // 見えるラベルが無いとき
   /** 検索欄の枠（チップと入力欄を囲む）のクラス */
   className: string;
-  /** 「この条件で探す」ボタンを検索欄の下に出すか（トップはフォームの送信ボタンがあるので出さない） */
+  /** 「この条件で探す」ボタンを検索欄の下に出すか（トップと楽譜検索ページは出す。上の帯の検索は虫眼鏡のボタンがあるので出さない） */
   showSubmit?: boolean;
   /** 「この条件で探す」の横に並べるもの（「条件をクリア」） */
   aside?: React.ReactNode;
@@ -175,7 +176,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       return;
     }
     // 選んだだけでは検索しない。次の段階の候補を続けて出す（作品まで選んだら閉じる）
-    onChange(o.next);
+    onChange(o.next, "pick");
     setActive(-1);
     setOpen(stageOf(o.next.sel) !== "done");
     focusInput();
@@ -186,14 +187,14 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
     if ((facetKinds as readonly string[]).includes(level)) {
       const nf = { ...facets };
       delete nf[level as FacetKind];
-      onChange({ sel, q, facets: nf });
+      onChange({ sel, q, facets: nf }, "edit");
       setActive(-1);
       setOpen(true);
       focusInput();
       return;
     }
     const next: Selection = level === "composer" ? { composer: "", form: "", work: "" } : level === "form" ? { ...sel, form: "", work: "" } : { ...sel, work: "" };
-    onChange({ sel: next, q, facets });
+    onChange({ sel: next, q, facets }, "edit");
     setActive(-1);
     setOpen(true);
     focusInput();
@@ -203,7 +204,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
     // 作品番号の段階で番号だけ打って Enter: 1 作品に決まればその作品を選んで検索（「6」「Op.18-6」）
     const slug = resolveTypedWork(works, sel, q, lc);
     const v: SuggestValue = slug ? { sel: { ...sel, work: slug }, q: "", facets } : value;
-    if (slug) onChange(v);
+    if (slug) onChange(v, "pick");
     setOpen(false);
     setActive(-1);
     saveRecent(v.q);
@@ -300,7 +301,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             enterKeyHint="search"
             value={q}
             onChange={(e) => {
-              onChange({ sel, q: e.target.value, facets });
+              onChange({ sel, q: e.target.value, facets }, "edit");
               setOpen(true);
               setActive(-1);
             }}
@@ -321,7 +322,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
               // 入力欄のフォーカスを保ったまま消す（スマホでキーボードを閉じない）
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
-                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} });
+                onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} }, "edit");
                 focusInput();
               }}
               // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）

@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TopicBanners from "@/components/scores/TopicBanners";
 import WorkCard from "@/components/scores/WorkCard";
 import Pagination from "@/components/ui/Pagination";
 import { getDictionary } from "@/data/dictionaries";
 import { matchesTopic, topicIds, type TopicId } from "@/data/scores/topics";
 import type { WorkSummary } from "@/data/works";
-import { countBy, filtersFromSearch, filtersToSearch, formOf, hasConditions, hitCount, initialFilters, looseMode, matchesFilters, mergeSearch, sortValues, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
+import { countBy, countResults, filtersFromSearch, filtersToSearch, formOf, hasConditions, hitCount, initialFilters, looseMode, matchesFilters, mergeSearch, sortValues, type ScoreFilters, type SortKey } from "@/lib/scores/filters";
 import { facetLabelsOf } from "@/lib/scores/facetSuggest";
 import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, valueOf, type SuggestValue } from "@/lib/scores/searchBox";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
@@ -57,10 +58,11 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
   const resultsRef = useRef<HTMLDivElement>(null);
   const remembered = useRef(false);
 
+  const readUrl = () => readWords(works, filtersFromSearch(window.location.search), labels);
+
   // 静的書き出しのため、クエリはマウント後にブラウザから読む
   useEffect(() => {
-    const read = () => readWords(works, filtersFromSearch(window.location.search), labels);
-    const first = read();
+    const first = readUrl();
     setFilters(first);
     setReady(true);
     // 条件つきで開いたとき（上の帯の検索・「楽譜検索に戻る」・共有された URL）は、検索欄とその下の結果から見せる。
@@ -70,10 +72,14 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
         if (window.scrollY < 5) topRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
       });
     }
-    const onPopState = () => setFilters(read());
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 開いた後に URL の方が変わったとき（戻る・進む、同じページへのリンク＝トップのロゴや「楽譜を探す」）は、検索も URL に合わせる
+  function onUrlChange() {
+    if (!ready) return;
+    const next = readUrl();
+    if (filtersToSearch(next) !== filtersToSearch(filters)) setFilters(next);
+  }
 
   // 結果に反映した条件が変わったら（URL の読み込み・戻る・条件を外す）、検索欄の中身もそれに合わせる
   useEffect(() => {
@@ -164,14 +170,18 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
     });
   }
 
-  function onDraftChange(v: SuggestValue) {
+  function onDraftChange(v: SuggestValue, how: "pick" | "edit") {
+    if (how === "pick") {
+      setDraft(v);
+      return;
+    }
     if (isEmptyValue(v)) {
       // × で中身を全部消した（または文字を全部消した）ら、結果も全件に戻す
       clearAll();
       return;
     }
     setDraft(v);
-    // チップを × で外したら、すぐ結果からも外す。打ちかけの文字は検索欄に残す
+    // チップを × で外した・文字を全部消したら、すぐ結果からも外す。打ちかけの文字は検索欄に残す
     const patch = removedConditions(filters, v);
     if (patch) {
       keepDraft.current = v;
@@ -185,12 +195,14 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
     const facets = { ...draft.facets };
     delete facets.topic;
     if (topic === "all") {
-      onDraftChange({ ...draft, facets });
+      onDraftChange({ ...draft, facets }, "edit");
       return;
     }
     delete facets.fmt;
     const base = conditionsFrom(works, filters, { ...draft, sel: { composer: draft.sel.composer, form: "", work: "" }, facets });
-    apply({ ...readWords(works, base, labels), topic, fmt: "all" });
+    const next: ScoreFilters = { ...readWords(works, base, labels), topic, fmt: "all" };
+    // まだ探していない打ちかけの文字（「げんがく」など）のせいで 0 件になるときは、その文字を外してバナーだけで探す
+    apply(draft.q !== filters.q && countResults(works, next) === 0 ? { ...next, q: "" } : next);
     // 押したバナーは畳まれて見えなくなるので、キーボードの位置を結果へ移す
     requestAnimationFrame(() => resultsRef.current?.focus({ preventScroll: true }));
   }
@@ -217,6 +229,10 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
 
   return (
     <div>
+      {/* useSearchParams は静的書き出しではブラウザでしか読めないので、ここだけを Suspense で分ける（検索の画面は生成済みの HTML に残る） */}
+      <Suspense fallback={null}>
+        <UrlWatcher onChange={onUrlChange} />
+      </Suspense>
       {/* 上の帯（スマホ 156〜170px・パソコン 117px）に隠れない余白をあける */}
       <div ref={topRef} className="my-4 scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem]">
         <ScoreSuggestInput
@@ -294,7 +310,8 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
             {results.length === 0 && (
               <div role="status" className="my-6 rounded-card border border-line bg-card p-6 text-center">
                 <p className="font-bold">{t.emptyTitle}</p>
-                <p className="mt-1 text-sm text-muted">{t.emptyBody}</p>
+                {/* 案内の文は「すべての楽譜を表示」のボタンと組。トップは一覧を出さないので、「条件をクリア」のボタンだけにする */}
+                {!home && <p className="mt-1 text-sm text-muted">{t.emptyBody}</p>}
                 {suggestions.length > 0 && (
                   <p className="mt-3 text-[14px]">
                     {dict.homeScoreSearch.suggestDidYouMean}:{" "}
@@ -338,4 +355,13 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
       )}
     </div>
   );
+}
+
+// URL のクエリが変わったら知らせるだけの部品（画面には何も出さない）
+function UrlWatcher({ onChange }: { onChange: () => void }) {
+  const query = useSearchParams().toString();
+  useEffect(() => {
+    onChange();
+  }, [query]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
 }

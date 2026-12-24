@@ -329,6 +329,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: home banner shows results in place`, page.url().includes("topic=string-quartet") && page.url().includes("utm_source=test") && quartetCount > 0 && (await resultCount()) === quartetCount && (await homeCard.locator("article").count()) === 10, `${page.url()} ${quartetCount} → ${await resultCount()}`);
   await shot(page, `${vpName}-ja-home-topic-quartet`, false);
   await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-topic-quartet-card.png` });
+  // ロゴを押すと最初の状態に戻り、ブラウザの「戻る」で結果に戻る
+  await page.locator('header a[href$="/ja/"]').first().click();
+  await page.waitForTimeout(1200);
+  check(`${vpName}: the logo resets the home search`, !page.url().includes("topic=") && (await homeCard.locator("article").count()) === 0, page.url());
+  await page.goBack();
+  await page.waitForTimeout(1200);
+  check(`${vpName}: back brings the result again`, page.url().includes("topic=string-quartet") && (await chipsOf("score-q")).join("|") === "弦楽四重奏" && (await resultCount()) === quartetCount, `${page.url()} ${await resultCount()}`);
+  // 0 件のとき（トップ）
+  await page.fill("#score-q", "zzzzzzzz");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(900);
+  await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-empty.png` });
   // 続けて作曲家名を足す
   await page.fill("#score-q", "ベートーヴェン");
   await page.keyboard.press("Escape");
@@ -556,10 +569,29 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator("#score-topic-list button", { hasText: "ピアノ曲" }).click();
     await page.waitForTimeout(900);
     check(`${vpName}: another banner replaces the word`, (await chipsOf("score-q")).join("|") === "ピアノ曲" && page.url().includes("topic=piano"), (await chipsOf("score-q")).join("|"));
+    // 探した文字を消すと、チップが残っていても結果に効く
+    await page.fill("#score-q", "ショパン");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(400);
+    const chopin = await resultCount();
+    await page.fill("#score-q", "");
+    await page.waitForTimeout(300);
+    check(`${vpName}: clearing the typed word widens the results at once`, chopin < (await resultCount()) && !page.url().includes("q=") && page.url().includes("topic=piano"), `${chopin} → ${await resultCount()} ${page.url()}`);
     // 検索欄の × で外すと、バナーに戻る
     await page.locator("div:has(> #score-q) li button").first().click();
     await page.waitForTimeout(300);
     check(`${vpName}: removing the word brings the banners back`, !page.url().includes("topic=") && (await page.locator("#score-topic-list").isVisible()), page.url());
+    // 打ちかけの文字が何にも当たらないときは、バナーだけで探す
+    await page.fill("#score-q", "げんがく");
+    await page.keyboard.press("Escape");
+    await cello.click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: half-typed text does not empty the banner result`, (await resultCount()) === expected && (await chipsOf("score-q")).join("|") === "チェロ曲", String(await resultCount()));
+    // 上の「楽譜を探す」を押すと、検索も最初の状態に戻る
+    await page.locator('nav[aria-label="STRAURAのページ"] a', { hasText: "楽譜を探す" }).click();
+    await page.waitForTimeout(900);
+    check(`${vpName}: the page link resets the search`, !page.url().includes("?") && (await chipsOf("score-q")).length === 0 && (await resultCount()) > 100, `${page.url()} ${await resultCount()}`);
     // 条件つきで開いたときは、バナーの下にある結果まで送る
     await page.goto(`${base}/ja/scores/?q=${encodeURIComponent("バッハ")}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);

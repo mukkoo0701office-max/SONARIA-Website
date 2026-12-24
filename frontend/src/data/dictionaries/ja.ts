@@ -254,7 +254,6 @@ export const ja: Dictionary = {
     sheetOptions: { score: "スコアあり", parts: "パート譜あり", both: "両方あり" },
     composer: "作曲家",
     composerAll: "すべての作曲家",
-    all: "すべて",
     active: "選択中",
     removeFilter: (label) => `「${label}」を外す`,
     showMore: "もっと見る",
