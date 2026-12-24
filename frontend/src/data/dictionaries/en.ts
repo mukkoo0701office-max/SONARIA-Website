@@ -160,7 +160,7 @@ export const en: Dictionary = {
   },
   homeIntro: {
     title: "Connecting music lovers and professional musicians, directly.",
-    lead: (n) => `STRAURA connects people who enjoy music with musicians, with a focus on string instruments: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities (registration, listing and referrals are free), plus lessons and recording or performance requests.`,
+    lead: "STRAURA aims to be a central station for music. We want both those who hope to make their living in music and those who long to give it their time but have not found where to go to say, “The world is better for having this.”",
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -178,17 +178,10 @@ export const en: Dictionary = {
     noneYetHeading: "Teacher listings are coming soon",
     noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers are ready; you will then be able to search by instrument, area and lesson format.",
   },
+  homeTuner: { body: "A reference tone for tuning, and tempos from 30 to 300. Free in your browser, no sign-up needed.", cta: "Try it" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Free for everyone" },
-    newest: { heading: "New scores", lead: "Recently added scores", more: "See more scores" },
     music: { heading: "Music services", lead: "Lessons, fingering, recording and performances" },
     web: { heading: "Web & AI", lead: "Websites and digital tools for your business" },
-    openItems: {
-      scores: { title: "Find scores", body: "Search public-domain scores by composer, ensemble or instrument and download them for free." },
-      teachers: { title: "Find a teacher", body: "Search teachers trained at music colleges by area and instrument. Listing and contact are free." },
-      composers: { title: "Browse by composer", body: "From Bach to Debussy, works grouped by composer." },
-      tuner: { title: "Tuner & Metronome", body: "A tuner with open-string and chromatic tones (A=440/442 Hz), plus a simple metronome." },
-    },
     webItems: {
       personal: { title: "Websites for individuals", body: "A one-price website built from three designs. After launch, your own AI assistant can draft updates." },
       company: { title: "Websites for businesses", body: "From booking and payments to streamlined operations, built around your business." },

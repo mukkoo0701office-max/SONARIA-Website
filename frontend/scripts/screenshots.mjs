@@ -70,6 +70,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: ${lang} home has no horizontal overflow`, overflow <= 0, String(overflow));
     await shot(page, `${vpName}-${lang}-home`);
     await shot(page, `${vpName}-${lang}-home-top`, false);
+    // チューナー・メトロノームのバナー（docs/decisions/0034）。外した列が戻っていないかも見る
+    const tuner = page.locator('section[aria-labelledby="tuner-banner"]');
+    check(`${vpName}: ${lang} home has one tuner banner and no removed rows`, (await tuner.locator(`a[href$="/${lang}/tools/tuner/"]`).count()) === 1 && (await page.locator("#pickup-newest, #pickup-open").count()) === 0);
+    await tuner.screenshot({ path: `${outDir}/${vpName}-${lang}-home-tuner.png` });
   }
 
   // PC のナビ（講師を探すを追加して 9 項目）が、横並びになるいちばん狭い幅（1280px）でもはみ出さないか

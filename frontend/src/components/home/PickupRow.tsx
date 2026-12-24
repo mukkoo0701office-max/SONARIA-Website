@@ -21,14 +21,13 @@ type Props = {
   linkLabel: string; // カードの下の「詳しく見る」など
   prevLabel: string;
   nextLabel: string;
-  more?: { href: string; label: string }; // 見出しの横の「もっと見る」
   note?: string;
 };
 
 // トップページのピックアップ（横スクロールのカードの列）。
-// 2026-12-07 運営者の指示で、まとまりごと（STRAURA Open・新着の楽譜・音楽サービス・Web・AI）に複数並べる汎用の部品にした。
+// 2026-12-07 運営者の指示で、まとまりごと（音楽サービス・Web・AI）に複数並べる汎用の部品にした。
 // PC は 4 枚並び、スマホは 1〜2 枚ずつ見せてスワイプで移動する（scroll-snap）
-export default function PickupRow({ id, heading, lead, items, linkLabel, prevLabel, nextLabel, more, note }: Props) {
+export default function PickupRow({ id, heading, lead, items, linkLabel, prevLabel, nextLabel, note }: Props) {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -74,11 +73,6 @@ export default function PickupRow({ id, heading, lead, items, linkLabel, prevLab
           <p className="mt-2 text-sm text-muted">{lead}</p>
         </div>
         <div className="flex flex-none items-center gap-2">
-          {more && (
-            <Link href={more.href} className="hidden text-[13px] font-semibold text-navy underline sm:inline">
-              {more.label}
-            </Link>
-          )}
           {(canPrev || canNext) && (
             <>
               <button type="button" className={arrowClass} onClick={() => scrollByCard(-1)} disabled={!canPrev} aria-label={prevLabel}>
@@ -121,13 +115,6 @@ export default function PickupRow({ id, heading, lead, items, linkLabel, prevLab
           </li>
         ))}
       </ul>
-      {more && (
-        <p className="mt-1 sm:hidden">
-          <Link href={more.href} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-navy underline">
-            {more.label}
-          </Link>
-        </p>
-      )}
       {note && <p className="mt-2 text-xs text-muted">{note}</p>}
     </div>
   );

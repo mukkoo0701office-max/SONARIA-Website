@@ -160,7 +160,7 @@ export const it: Dictionary = {
   },
   homeIntro: {
     title: "Collegare direttamente appassionati e musicisti professionisti.",
-    lead: (n) => `STRAURA collega chi ama la musica con i musicisti, con un’attenzione particolare agli strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica (iscrizione, inserimento e segnalazioni sono gratuiti), oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
+    lead: "STRAURA vuole diventare la stazione centrale della musica. Vogliamo che chi desidera vivere di musica e chi vorrebbe dedicarle tempo ma non trova dove andare possano dire: «Il mondo è migliore da quando esiste».",
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -178,17 +178,10 @@ export const it: Dictionary = {
     noneYetHeading: "L’elenco degli insegnanti arriverà presto",
     noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
+  homeTuner: { body: "Un suono di riferimento per accordare e tempi da 30 a 300. Gratis nel browser, senza registrazione.", cta: "Provalo" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Gratis per tutti" },
-    newest: { heading: "Nuovi spartiti", lead: "Spartiti aggiunti di recente", more: "Altri spartiti" },
     music: { heading: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
     web: { heading: "Web e IA", lead: "Siti web e strumenti digitali" },
-    openItems: {
-      scores: { title: "Cerca spartiti", body: "Cerca spartiti di pubblico dominio per compositore, organico o strumento e scaricali gratis." },
-      teachers: { title: "Trova un insegnante", body: "Cerca insegnanti formati in conservatorio per zona e strumento. Iscrizione e contatto gratuiti." },
-      composers: { title: "Per compositore", body: "Da Bach a Debussy, opere raggruppate per compositore." },
-      tuner: { title: "Accordatore e metronomo", body: "Accordatore con corde vuote o tutte le 12 note (la=440/442 Hz) e metronomo semplice nel browser." },
-    },
     webItems: {
       personal: { title: "Siti web per privati", body: "Un sito a prezzo unico basato su tre design. Dopo la pubblicazione, il tuo assistente IA prepara le modifiche." },
       company: { title: "Siti web per aziende", body: "Dalle prenotazioni e dai pagamenti all’organizzazione del lavoro, su misura per la tua attività." },

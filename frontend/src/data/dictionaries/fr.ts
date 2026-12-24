@@ -160,7 +160,7 @@ export const fr: Dictionary = {
   },
   homeIntro: {
     title: "Relier directement les amateurs et les musiciens professionnels.",
-    lead: (n) => `STRAURA relie celles et ceux qui aiment la musique aux musiciens, en mettant l’accent sur les instruments à cordes : ${n} œuvres gratuites avec toutes les parties séparées, des coups d’archet et doigtés supervisés, un annuaire de professeurs issus d’universités de musique (inscription, référencement et mise en relation gratuits), ainsi que des cours, enregistrements et prestations sur demande.`,
+    lead: "STRAURA veut devenir la gare centrale de la musique. Nous voulons que celles et ceux qui souhaitent vivre de la musique, comme celles et ceux qui aimeraient lui consacrer du temps sans savoir où aller, puissent dire : « Le monde est meilleur depuis que cela existe. »",
   },
   homeTeacherSearch: {
     heading: "Trouver un professeur",
@@ -178,17 +178,10 @@ export const fr: Dictionary = {
     noneYetHeading: "L’annuaire des professeurs arrive bientôt",
     noneYetBody: "Nous référençons des étudiants et diplômés d’universités de musique après examen de leur inscription. Les profils seront publiés lorsque suffisamment de professeurs seront prêts ; vous pourrez alors chercher par instrument, région et type de cours.",
   },
+  homeTuner: { body: "Un son de référence pour s’accorder et des tempos de 30 à 300. Gratuit, dans le navigateur, sans inscription.", cta: "Essayer" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Gratuit pour tous" },
-    newest: { heading: "Nouvelles partitions", lead: "Partitions ajoutées récemment", more: "Voir plus de partitions" },
     music: { heading: "Services musicaux", lead: "Cours, doigtés, enregistrements et concerts" },
     web: { heading: "Web & IA", lead: "Sites web et outils numériques" },
-    openItems: {
-      scores: { title: "Trouver des partitions", body: "Cherchez des partitions du domaine public par compositeur, formation ou instrument et téléchargez-les gratuitement." },
-      teachers: { title: "Trouver un professeur", body: "Cherchez des professeurs formés en conservatoire par région et instrument. Inscription et contact gratuits." },
-      composers: { title: "Par compositeur", body: "De Bach à Debussy, les œuvres classées par compositeur." },
-      tuner: { title: "Accordeur et métronome", body: "Accordeur avec cordes à vide ou 12 notes (la=440/442 Hz) et métronome simple dans le navigateur." },
-    },
     webItems: {
       personal: { title: "Sites web pour particuliers", body: "Un site à prix unique, à partir de trois designs. Après la mise en ligne, votre propre assistant IA prépare les modifications." },
       company: { title: "Sites web pour entreprises", body: "De la réservation et des paiements à l’organisation du travail, adapté à votre activité." },
