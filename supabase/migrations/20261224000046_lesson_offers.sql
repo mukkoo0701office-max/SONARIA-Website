@@ -62,6 +62,9 @@ end $$;
 -- 種類を足す（今ある値はすべてそのまま）: 日程変更の提案のメール（offer）と、カレンダーの【提案中】（offer）
 alter table public.email_notifications drop constraint if exists email_notifications_kind_check;
 alter table public.email_notifications add constraint email_notifications_kind_check check (kind in ('confirm', 'reschedule', 'message', 'cancel', 'move', 'offer'));
+-- メールの状態に「送信不要（skipped）」を足す: 送る前に提案が終わった（取り下げ・差し替えなど）ときのもの
+alter table public.email_notifications drop constraint if exists email_notifications_status_check;
+alter table public.email_notifications add constraint email_notifications_status_check check (status in ('queued', 'sent', 'failed', 'manual', 'skipped'));
 alter table public.calendar_events drop constraint if exists calendar_events_kind_check;
 alter table public.calendar_events add constraint calendar_events_kind_check check (kind in ('tentative', 'confirmed', 'offer'));
 
@@ -125,6 +128,48 @@ end;
 $$;
 revoke all on function private.lesson_offer_close(uuid, text) from public, anon, authenticated;
 
+-- 提案が終わったら、まだ送っていない提案のメールは「送信不要」にする（古い候補のメールが「メールアプリで送る分」に残らないように）
+create or replace function private.lesson_offer_mail_skip()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.status = 'open' and new.status <> 'open' then
+    update public.email_notifications n set status = 'skipped', error = null
+     where n.request_id = new.request_id and n.kind = 'offer' and n.status in ('queued', 'manual', 'failed');
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.lesson_offer_mail_skip() from public, anon, authenticated;
+drop trigger if exists lesson_offers_mail_skip on public.lesson_offers;
+create trigger lesson_offers_mail_skip after update of status on public.lesson_offers
+  for each row execute function private.lesson_offer_mail_skip();
+
+-- 20261201000019 の public.admin_mark_mail_sent と同じ中身で、「送信不要」も送ったと記録できるようにする（送ったあと、記録する前に生徒が選んだとき）
+create or replace function public.admin_mark_mail_sent(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'not_admin' using errcode = '42501';
+  end if;
+  update public.email_notifications n
+     set status = 'sent', provider_id = 'manual', error = null, sent_at = now()
+   where n.id = p_id and n.status in ('manual', 'failed', 'skipped');
+  if not found then
+    raise exception 'invalid_state' using errcode = 'P0001';
+  end if;
+end;
+$$;
+revoke all on function public.admin_mark_mail_sent(uuid) from public, anon;
+grant execute on function public.admin_mark_mail_sent(uuid) to authenticated;
+
 -- 予約の日時・状態がほかの操作（管理人の変更・取り消し・削除・実施、生徒の取り消し、変更の依頼の確定）で変わったら閉じる
 create or replace function private.lesson_offer_on_booking()
 returns trigger
@@ -160,8 +205,9 @@ $$;
 revoke all on function private.lesson_offer_active(uuid, timestamptz) from public, anon, authenticated;
 
 -- ── 4) 管理人: 提案を出す・取り下げる（Edge Function lesson-admin から）──────────────
+-- p_base: 管理人の画面が見ていた予約の開始日時。選んでいる間に生徒が前の候補で決めていたら断る（offer_stale）
 -- p_options: [{ "day": "2026-12-27", "start": "15:00" }, ...]（並びが第1候補から。レッスンの長さは今の予約のまま）
-create or replace function private.lesson_offer_create(p_request uuid, p_user uuid, p_key uuid, p_options jsonb, p_message text, p_max_days integer)
+create or replace function private.lesson_offer_create(p_request uuid, p_user uuid, p_key uuid, p_options jsonb, p_message text, p_max_days integer, p_base timestamptz default null)
 returns jsonb
 language plpgsql
 security definer
@@ -183,15 +229,26 @@ begin
   if not exists (select 1 from public.admins a where a.user_id = p_user) then
     raise exception 'not_admin' using errcode = '42501';
   end if;
-  -- 同じ操作の送り直し
-  select * into v_offer from public.lesson_offers x where x.idempotency_key = p_key;
-  if found then
-    return jsonb_build_object('already', true, 'offer_id', v_offer.id);
-  end if;
   select b.* into v_b from public.lesson_bookings b join public.lesson_requests r on r.id = b.request_id
    where b.request_id = p_request and r.deleted_at is null for update of b;
   if not found then
     raise exception 'not_found' using errcode = 'P0002';
+  end if;
+  -- 同じ操作の送り直し（予約の行を押さえてから見るので、同時に届いても 1 件）。候補が違うなら、メールとページが食い違わないように断る
+  select * into v_offer from public.lesson_offers x where x.idempotency_key = p_key;
+  if found then
+    if v_offer.booking_id <> v_b.id or (
+      select jsonb_agg(jsonb_build_array(x ->> 'day', x ->> 'start') order by n) from jsonb_array_elements(p_options) with ordinality as t(x, n)
+    ) is distinct from (
+      select jsonb_agg(jsonb_build_array(to_char(q.starts_at at time zone 'Asia/Tokyo', 'YYYY-MM-DD'), to_char(q.starts_at at time zone 'Asia/Tokyo', 'HH24:MI')) order by q.rank)
+        from public.lesson_offer_options q where q.offer_id = v_offer.id
+    ) then
+      raise exception 'offer_stale' using errcode = '22023';
+    end if;
+    return jsonb_build_object('already', true, 'offer_id', v_offer.id);
+  end if;
+  if p_base is not null and v_b.starts_at <> p_base then
+    raise exception 'offer_stale' using errcode = '22023';
   end if;
   if v_b.status <> 'booked' or v_b.starts_at <= now() then
     raise exception 'invalid_state' using errcode = '22023';
@@ -244,7 +301,7 @@ begin
   return jsonb_build_object('already', false, 'offer_id', v_offer.id, 'starts_at', v_b.starts_at, 'ends_at', v_b.ends_at);
 end;
 $$;
-revoke all on function private.lesson_offer_create(uuid, uuid, uuid, jsonb, text, integer) from public, anon, authenticated;
+revoke all on function private.lesson_offer_create(uuid, uuid, uuid, jsonb, text, integer, timestamptz) from public, anon, authenticated;
 
 create or replace function private.lesson_offer_withdraw(p_request uuid, p_user uuid)
 returns void
@@ -374,7 +431,10 @@ begin
   end if;
   -- 書き込みを 1 つずつにしてから、枠が空いているかを確かめる（トリガー private.lesson_slot_guard と同じ鍵）
   perform pg_advisory_xact_lock(hashtextextended('lesson_slots', 0));
-  if v_opt.starts_at <= now() or private.lesson_slot_taken(v_opt.starts_at, v_opt.ends_at, v_b.id) then
+  if v_opt.starts_at <= now() then
+    return jsonb_build_object('result', 'slot_past');
+  end if;
+  if private.lesson_slot_taken(v_opt.starts_at, v_opt.ends_at, v_b.id) then
     return jsonb_build_object('result', 'slot_taken');
   end if;
   select * into v_req from public.lesson_requests r where r.id = v_b.request_id;

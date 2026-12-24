@@ -112,3 +112,7 @@ test("確認用の見本: 候補は第1候補から。埋まった候補もあ�
   const comp = readFileSync(new URL("../src/components/lessons/LessonManage.tsx", import.meta.url), "utf8");
   assert.match(comp, /lesson\.offer \?\? null/);
 });
+
+test("カレンダーの順番の印は、同じ日に 3 件以上でも短い", () => {
+  assert.deepEqual([[1], [1, 2], [1, 2, 3], [2, 3, 4, 5], [1, 3, 5], [1, 2, 4, 5]].map(offers.rankMark), ["1", "1・2", "1〜3", "2〜5", "1,3,5", "1,2,4,5"]);
+});

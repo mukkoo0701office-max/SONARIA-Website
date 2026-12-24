@@ -54,7 +54,11 @@ export function createDemoLessonRepo(): LessonRepo {
   const openOffer = (bookingId: string | undefined) => offers.find((o) => o.bookingId === bookingId && o.status === "open");
   const closeOffer = (bookingId: string | undefined, status: LessonOffer["status"]) => {
     const o = openOffer(bookingId);
-    if (o) o.status = status;
+    if (!o) return;
+    o.status = status;
+    // まだ送っていない提案のメールは「送信不要」に（本番は private.lesson_offer_mail_skip）
+    const rid = bookings.find((b) => b.id === bookingId)?.requestId;
+    mails.filter((m) => m.requestId === rid && m.kind === "offer" && m.status === "manual").forEach((m) => (m.status = "skipped"));
   };
   const receipts: Receipt[] = [];
   let issuer: ReceiptIssuer | null = { name: "STRAURA", owner: "デモ 運営者", address: "東京都デモ区1-2-3", contact: "" };

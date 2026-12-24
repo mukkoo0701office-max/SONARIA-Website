@@ -730,9 +730,31 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   await page.locator('dialog[open] li[data-rank="3"] button[aria-label*="上へ"]').click();
   check(`${vp}: choices can be reordered`, (await rankOf(2)).includes(jd(dayA)) && (await rankOf(3)).includes(jd(dayB)));
   // 押しやすさ: 日・時刻・順番のボタンは 44px 以上
-  const smallTargets = await page.locator('dialog[open] button[data-day]:not([disabled]), dialog[open] li[data-rank] div button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
+  const smallTargets = await page.locator('dialog[open] button[data-day]:not([disabled]), dialog[open] li[data-rank] button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
   check(`${vp}: offer buttons are at least 44px high`, smallTargets === 0, String(smallTargets));
   check(`${vp}: offer sheet has no sideways scroll`, await page.locator("dialog[open]").evaluate((d) => [...d.querySelectorAll("div")].every((e) => e.scrollWidth <= e.clientWidth + 1 || getComputedStyle(e).overflowX === "visible")));
+  // 順番を動かしたあとも、動かした候補のボタンにフォーカスが残る
+  check(`${vp}: focus stays on the moved choice`, await page.evaluate(() => document.activeElement?.closest("li[data-rank]")?.getAttribute("data-rank") === "2"));
+  // 同じ日に 5 件まで足しても、カレンダーの順番の印がマスからはみ出さず、日付の数字に重ならない。日を押して外しても元に戻せる
+  await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
+  await page.locator('dialog[open] li[data-rank="2"] button', { hasText: "同じ日の別の時間" }).click();
+  const cellA = page.locator(`dialog[open] button[data-day="${dayA}"]`);
+  const markFits = await cellA.evaluate((el) => {
+    const mark = el.querySelector("span");
+    const range = document.createRange();
+    range.selectNode([...el.childNodes].find((n) => n.nodeType === 3));
+    const [c, m, d] = [el.getBoundingClientRect(), mark.getBoundingClientRect(), range.getBoundingClientRect()];
+    return { ok: m.left >= c.left && m.right <= c.right && m.bottom <= d.top + 4, text: mark.textContent, m: [m.left - c.left, m.bottom - c.top], d: [d.left - c.left, d.top - c.top] };
+  });
+  check(`${vp}: rank mark fits in the day cell`, markFits.ok, JSON.stringify(markFits));
+  await cellA.scrollIntoViewIfNeeded();
+  await shot(page, `${vp}-lesson-offer-same-day`, false);
+  await cellA.click();
+  check(`${vp}: tapping the day again removes its choices`, (await page.locator("dialog[open] li[data-rank]").count()) === 1);
+  await page.locator("dialog[open] button", { hasText: "元に戻す" }).click();
+  check(`${vp}: undo restores the choices`, (await page.locator("dialog[open] li[data-rank]").count()) === 5);
+  await page.locator('dialog[open] li[data-rank="5"] button', { hasText: "外す" }).click();
+  await page.locator('dialog[open] li[data-rank="4"] button', { hasText: "外す" }).click();
   await page.locator("dialog[open] button[data-day]").first().scrollIntoViewIfNeeded();
   await shot(page, `${vp}-lesson-offer-calendar`, false);
   await page.locator('dialog[open] li[data-rank="3"]').scrollIntoViewIfNeeded();

@@ -1299,6 +1299,12 @@ if (SERVICE_ROLE_KEY) {
     assert.equal(psql(`select count(*) from public.lesson_offers where booking_id = '${manageBooking}'`), "1");
     const mail = psql(`select string_agg(body, '|') from public.email_notifications where request_id = '${q}' and kind = 'offer'`);
     assert.ok(mail.includes(`/ja/lessons/manage/?t=${manageToken}`) && !mail.includes("ここに返事のページ") && !mail.includes("|"), mail);
+    // 同じ操作で候補だけ違う・画面が見ていた日時が古い → 断る
+    for (const extra of [{ requestKey: key, options: options.slice(0, 1) }, { requestKey: crypto.randomUUID(), options, base: new Date(0).toISOString() }]) {
+      const r = await lessonAdmin({ action: "offer", requestId: q, ...extra });
+      assert.equal(r.status, 409);
+      assert.deepEqual(await r.json(), { error: "offer_stale" });
+    }
     // 生徒のリンク
     const g = (await (await offerPost({ action: "manage_get", token: manageToken })).json()).lesson;
     assert.equal(g.state, "booked");
@@ -1312,6 +1318,8 @@ if (SERVICE_ROLE_KEY) {
     // 取り下げ → 選べない。出し直す
     assert.equal((await lessonAdmin({ action: "offer_withdraw", requestId: q, requestKey: crypto.randomUUID() })).status, 200);
     assert.equal((await offerPost({ action: "manage_accept", token: manageToken, option: g.offer.options[0].id })).status, 409);
+    // 送っていない提案のメールは「メールアプリで送る分」から外れる
+    assert.equal(psql(`select string_agg(status, ',') from public.email_notifications where request_id = '${q}' and kind = 'offer'`), "skipped");
     assert.equal((await lessonAdmin({ action: "offer", requestId: q, requestKey: crypto.randomUUID(), options })).status, 200);
     const g2 = (await (await offerPost({ action: "manage_get", token: manageToken })).json()).lesson;
     // 第2候補を選ぶ（連打しても 1 回）

@@ -54,7 +54,7 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ text: string; manual?: { id: string; toEmail: string; subject: string; body: string } } | null>(null);
-  const [opKey] = useState(() => crypto.randomUUID());
+  const [opKey, setOpKey] = useState(() => crypto.randomUUID());
   // 提案の候補（並びが第1候補から）と、重なりを確かめるための予定（今日から 60 日）
   const [slots, setSlots] = useState<OfferSlot[]>([]);
   const [range, setRange] = useState<{ booked: (Booking & { studentName: string })[]; offered: OfferedTime[] } | null>(null);
@@ -112,6 +112,8 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
   async function openPreview() {
     if (!repo || !b) return;
     setError("");
+    // 提案は、確認の画面を開くたびに新しい操作にする（送信の応答だけ届かなかったあとに候補を変えて送っても、前の候補のままにならないように）
+    if (mode === "offer") setOpKey(crypto.randomUUID());
     try {
       const mail = mode === "offer" ? await repo.lessons.preview(requestId, "offer", { options: slots, message }) : mode === "move" ? await repo.lessons.preview(requestId, "move", { day, start, message }) : await repo.lessons.preview(requestId, "cancel", { charge, reason, message });
       setPreview(mail);
@@ -129,7 +131,7 @@ export default function LessonActionSheet({ requestId, onClose, onDone, initialM
     try {
       const r =
         mode === "offer"
-          ? await repo.lessons.respond("offer", requestId, opKey, { options: slots, message, subject, body })
+          ? await repo.lessons.respond("offer", requestId, opKey, { options: slots, message, subject, body, base: b?.startsAt })
           : mode === "move"
           ? await repo.lessons.respond("move", requestId, opKey, { day, start, subject, body })
           : await repo.lessons.respond("cancel", requestId, opKey, { charge, reason, subject, body });

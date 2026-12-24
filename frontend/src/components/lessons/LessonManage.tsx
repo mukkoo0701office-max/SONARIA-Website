@@ -137,10 +137,10 @@ export default function LessonManage({ locale }: { locale: Locale }) {
       return focusHeading();
     }
     if (r.kind === "not_found") return setPhase({ kind: "notFound" });
-    if (r.kind === "slot_taken" || r.kind === "offer_closed" || r.kind === "past" || r.kind === "already_cancelled") {
+    if (r.kind === "slot_taken" || r.kind === "slot_past" || r.kind === "offer_closed" || r.kind === "past" || r.kind === "already_cancelled") {
       // 状態が変わった（枠が埋まった・候補が差し替わったなど）。読み直して、今選べるものだけを出す
       setChoice(null);
-      setNotice(r.kind === "slot_taken" ? t.errors.slotTaken : r.kind === "offer_closed" ? t.errors.offerClosed : r.kind === "past" ? t.errors.past : t.errors.alreadyCancelled);
+      setNotice(r.kind === "slot_taken" ? t.errors.slotTaken : r.kind === "slot_past" ? t.errors.slotPast : r.kind === "offer_closed" ? t.errors.offerClosed : r.kind === "past" ? t.errors.past : t.errors.alreadyCancelled);
       return void load();
     }
     setNotice(failText(r.kind === "rate_limited" || r.kind === "not_connected" ? r.kind : "error"));

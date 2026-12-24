@@ -236,7 +236,7 @@ export default function StudentDetailView() {
                             </span>
                             {b.placeKind && <span className="text-[12px] text-muted">{b.placeKind === "home" ? c.place.home : (b.placeText ?? "").split("\n")[0]}</span>}
                             {offer && (
-                              <button type="button" className="justify-self-start py-1 text-left text-[13px] font-semibold text-navy underline" onClick={() => setSheet({ requestId: b.requestId, mode: "menu" })}>
+                              <button type="button" className="inline-flex min-h-[44px] items-center justify-self-start text-left text-[13px] font-semibold text-navy underline" onClick={() => setSheet({ requestId: b.requestId, mode: "menu" })}>
                                 {c.offer.openBadge(offer.options.length)}
                               </button>
                             )}

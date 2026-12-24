@@ -74,3 +74,9 @@ export function slotProblem(list: OfferSlot[], index: number, ctx: OfferContext)
   if (list.some((p, i) => i !== index && same(p, s))) return "duplicate";
   return clashes(s, ctx.minutes, ctx.busy).length ? "clash" : null;
 }
+
+/** カレンダーの日に出す順番の印。1 マスが狭いので、3 件以上は「1〜3」か「1,3,5」の短い形にする */
+export function rankMark(ranks: number[]): string {
+  if (ranks.length < 3) return ranks.join("・");
+  return ranks.every((r, i) => i === 0 || r === ranks[i - 1] + 1) ? `${ranks[0]}〜${ranks[ranks.length - 1]}` : ranks.join(",");
+}

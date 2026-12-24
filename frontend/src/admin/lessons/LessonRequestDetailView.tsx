@@ -248,7 +248,7 @@ export default function LessonRequestDetailView() {
                 {/* 日程変更の提案（2026-12-24）。返事待ちなら候補と、出し直し・取り下げ */}
                 {d.booking.status === "booked" && d.offer?.status === "open" && (
                   <div className="mt-3">
-                    <OfferStatus requestId={d.request.id} offer={d.offer} onAgain={() => setManage({ requestId: d.request.id, mode: "offer" })} onWithdrawn={() => { setFlash({ ok: true, text: c.offer.withdrawn }); data.reload(); }} />
+                    <OfferStatus requestId={d.request.id} offer={d.offer} onAgain={new Date(d.booking.startsAt).getTime() > Date.now() ? () => setManage({ requestId: d.request.id, mode: "offer" }) : undefined} onWithdrawn={() => { setFlash({ ok: true, text: c.offer.withdrawn }); data.reload(); }} />
                   </div>
                 )}
                 {d.booking.status === "booked" && (

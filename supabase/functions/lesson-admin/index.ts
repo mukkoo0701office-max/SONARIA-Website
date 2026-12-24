@@ -139,7 +139,7 @@ async function recordAndSend(key: string, user: string, info: ReqInfo, kind: Mai
 // 送信の本体は生徒の取り消し（lesson）と同じもの（_shared/lessonMailer.ts）
 const deliver = (id: string, to: string, mail: { subject: string; body: string }) => deliverLessonMail(sql as never, id, to, mail);
 
-const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours", "no_home_place", "offer_invalid", "offer_same_time", "offer_past", "offer_closed"];
+const ERRORS = ["not_admin", "not_found", "invalid_state", "no_contract", "not_candidate", "outside_range", "overlap", "out_of_hours", "no_home_place", "offer_invalid", "offer_same_time", "offer_past", "offer_closed", "offer_stale"];
 
 /** 確定のまま（booked）の予約の日時と長さ。無ければ invalid_state */
 async function bookedTimes(requestId: string): Promise<{ startsAt: string; endsAt: string; minutes: number }> {
@@ -334,7 +334,9 @@ Deno.serve(async (req) => {
       if (bad) throw new Error(bad);
       const options = (b.options as OfferOption[]).map((o) => ({ day: o.day, start: o.start }));
       const note = message.trim().slice(0, 1000);
-      await sql`select private.lesson_offer_create(${id}::uuid, ${user}::uuid, ${key}::uuid, ${JSON.stringify(options)}::text::jsonb, ${note}, ${LESSON_RULES.maxDaysAhead}::int)`;
+      // 画面が見ていた予約の開始日時（選んでいる間に生徒が前の候補で決めていたら断る）
+      const base = typeof b.base === "string" && !Number.isNaN(Date.parse(b.base)) ? new Date(b.base).toISOString() : null;
+      await sql`select private.lesson_offer_create(${id}::uuid, ${user}::uuid, ${key}::uuid, ${JSON.stringify(options)}::text::jsonb, ${note}, ${LESSON_RULES.maxDaysAhead}::int, ${base}::timestamptz)`;
       const manageUrl = await manageUrlOf(id, info.locale);
       const mail = linked(edited ?? (await compose(info, "offer", offerExtra(info, bk, options, note, manageUrl))), manageUrl);
       return json(200, { mail: await recordAndSend(key, user, info, "offer", mail), sent: mail }, origin);

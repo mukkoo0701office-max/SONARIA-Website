@@ -90,7 +90,7 @@ export type ManageResult =
   | { kind: "already_cancelled"; charged: boolean }
   | { kind: "accepted" }
   | { kind: "moved"; startsAt: string; endsAt: string }
-  | { kind: "not_found" | "rate_limited" | "invalid" | "error" | "not_connected" | "past" | "too_late" | "slot_taken" | "offer_closed" };
+  | { kind: "not_found" | "rate_limited" | "invalid" | "error" | "not_connected" | "past" | "too_late" | "slot_taken" | "slot_past" | "offer_closed" };
 
 export async function manageLesson(action: "manage_get" | "manage_cancel" | "manage_change" | "manage_accept", token: string, extra: Record<string, unknown> = {}): Promise<ManageResult> {
   const submit = submitEndpoint();
@@ -114,7 +114,7 @@ export async function manageLesson(action: "manage_get" | "manage_cancel" | "man
     }
     if (res.status === 404) return { kind: "not_found" };
     if (res.status === 429) return { kind: "rate_limited" };
-    if (res.status === 409 && (j.error === "past" || j.error === "too_late" || j.error === "slot_taken" || j.error === "offer_closed")) return { kind: j.error };
+    if (res.status === 409 && (j.error === "past" || j.error === "too_late" || j.error === "slot_taken" || j.error === "slot_past" || j.error === "offer_closed")) return { kind: j.error };
     if (res.status === 409 && j.error === "already_cancelled") return { kind: "already_cancelled", charged: false };
     if (res.status === 400) return { kind: "invalid" };
     return { kind: "error" };

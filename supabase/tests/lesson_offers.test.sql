@@ -63,7 +63,9 @@ select pg_temp.ok('断ったものは何も残らない', (select count(*) = 0 f
 
 -- ── 提案を出す: 順番・同じ日の別の時間・元の予約はそのまま ──
 select pg_temp.offer('a', pg_temp.opts('13 11:00', '10 17:00', '13 16:00'), 'ホールの都合です', '00000000-0000-4000-8000-0000000000f1');
-select pg_temp.ok('同じ操作の送り直しで増えない', (pg_temp.offer('a', pg_temp.opts('13 11:00'), '', '00000000-0000-4000-8000-0000000000f1') ->> 'already')::boolean and (select count(*) = 1 from public.lesson_offers));
+select pg_temp.ok('同じ操作の送り直しで増えない', (pg_temp.offer('a', pg_temp.opts('13 11:00', '10 17:00', '13 16:00'), '', '00000000-0000-4000-8000-0000000000f1') ->> 'already')::boolean and (select count(*) = 1 from public.lesson_offers));
+select pg_temp.fails('同じ操作で候補が違えば断る（メールとページの候補が食い違わない）', $q$ select pg_temp.offer('a', pg_temp.opts('13 11:00'), '', '00000000-0000-4000-8000-0000000000f1') $q$, 'offer_stale');
+select pg_temp.fails('画面が見ていた日時と今の予約が違えば断る', $q$ select private.lesson_offer_create((select rid from ids where k = 'a'), '00000000-0000-4000-8000-0000000000a1', gen_random_uuid(), pg_temp.opts('11 15:00'), '', 60, pg_temp.at(9, '15:00')) $q$, 'offer_stale');
 select pg_temp.ok('元の予約は残る', (select status = 'booked' and starts_at = pg_temp.at(10, '15:00') from public.lesson_bookings where id = (select bid from ids where k = 'a')));
 select pg_temp.ok('候補は出した順（第1候補が 13 日目の 11:00）', (select jsonb_agg((x ->> 'starts_at')::timestamptz order by (x ->> 'rank')::int) = jsonb_build_array(pg_temp.at(13, '11:00'), pg_temp.at(10, '17:00'), pg_temp.at(13, '16:00')) from jsonb_array_elements(pg_temp.get('a') #> '{offer,options}') x));
 select pg_temp.ok('ひとことと料金なしの印', pg_temp.get('a') #>> '{offer,message}' = 'ホールの都合です' and (pg_temp.get('a') ->> 'cancel_free')::boolean);
