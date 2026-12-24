@@ -106,3 +106,22 @@ export const personalLpImages: Record<"ask" | "consult", SiteImage & { alt: stri
     alt: "机をはさんで、ホームページを見ながら相談している2人の手元とノート",
   },
 };
+
+/**
+ * ホームページ制作の入口（/business/web/）のカードの写真（2026-12-24 向山さんの依頼「内容1つに画像1枚。個人向けと企業向けの差が分かる、リアルな物」）。
+ * 1 枚ごとに場所・道具・光を変えて、文字を読む前に見分けられるようにする。生成 AI の写真で、人物の顔なし。実在の教室・お客さまの写真として扱わない。
+ * - personal：個人向け＝自宅のピアノの部屋・木の机・ノートパソコン・窓からの暖かい光（画面は公開している見本サイトの実物）
+ * - company：企業・事業者向け＝レッスン室が並ぶ教室の受付・大きな画面の予定表・昼の白い光
+ * - advisory：顧問＝机をはさんで 2 人で画面を見ている手元（個人向けの LP の相談の写真と同じ）
+ * - ads：広告＝楽譜を探す人の手元（画面は、その人が使う楽譜検索のページの実物。広告枠が出るのは検索の先の作品ページ）
+ * base に「.jpg / .webp / -640.jpg / -640.webp」が付いたファイルがある。作り方は assets/photos/build_web_entry_cards.py
+ * focus は横長（幅 640px 以上）、focusSmall は正方形に近い形（スマホ）で切り抜くときに残す位置
+ */
+export type WebEntryCardKey = "personal" | "company" | "advisory" | "ads";
+export type WebEntryCardImage = { base: string; width: number; height: number; focus: string; focusSmall: string };
+export const webEntryCardImages: Record<WebEntryCardKey, WebEntryCardImage> = {
+  personal: { base: "/images/site/web-entry-personal", width: 1280, height: 720, focus: "50% 45%", focusSmall: "24% 50%" },
+  company: { base: "/images/site/web-entry-company", width: 1280, height: 720, focus: "50% 62%", focusSmall: "12% 50%" },
+  advisory: { base: "/images/site/web-lp-consult", width: 1536, height: 1024, focus: "50% 52%", focusSmall: "18% 50%" },
+  ads: { base: "/images/site/web-entry-ads", width: 1280, height: 720, focus: "50% 62%", focusSmall: "38% 50%" },
+};

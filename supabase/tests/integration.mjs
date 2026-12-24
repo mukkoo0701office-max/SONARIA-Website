@@ -1331,7 +1331,7 @@ if (SERVICE_ROLE_KEY) {
       assert.equal(r.status, 409);
       assert.deepEqual(await r.json(), { error: "offer_stale" });
     }
-    assert.equal((await lessonAdmin({ action: "offer", requestId: q, requestKey: crypto.randomUUID(), options })).status, 200);
+    assert.equal((await lessonAdmin({ action: "offer", requestId: q, requestKey: crypto.randomUUID(), options, base: g.startsAt })).status, 200);
     const g2 = (await (await offerPost({ action: "manage_get", token: manageToken })).json()).lesson;
     // 第2候補を選ぶ（連打しても 1 回）
     const accepted = await Promise.all([1, 2].map(() => offerPost({ action: "manage_accept", token: manageToken, option: g2.offer.options[1].id })));

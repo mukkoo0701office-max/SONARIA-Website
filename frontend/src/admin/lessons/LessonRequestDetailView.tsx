@@ -104,6 +104,18 @@ export default function LessonRequestDetailView() {
     }
   }
 
+  // 送り直し。終わった提案のメールなど、サーバーが断ったときも知らせて読み直す
+  async function resend(mailId: string) {
+    try {
+      const r = await repo!.lessons.resendMail(mailId);
+      setFlash({ ok: r.mail?.status === "sent", text: r.mail?.status === "sent" ? t.mailSent : t.mailFailed(r.mail?.error ?? "") });
+    } catch (e) {
+      const m = e instanceof Error ? e.message : "";
+      setFlash({ ok: false, text: t.errors[Object.keys(t.errors).find((x) => m.includes(x)) ?? "generic"] });
+    }
+    data.reload();
+  }
+
   async function send() {
     if (!repo || !d || !preview) return;
     setBusy(true);
@@ -340,7 +352,7 @@ export default function LessonRequestDetailView() {
                       </div>
                       <p className="text-muted">{m.toEmail} ／ {m.createdAt.slice(0, 16).replace("T", " ")}{m.error ? ` ／ ${m.error}` : ""}</p>
                       {m.status === "failed" && (
-                        <button type="button" className={`${buttonSecondary} mt-1 py-1`} onClick={async () => { const r = await repo!.lessons.resendMail(m.id); setFlash({ ok: r.mail?.status === "sent", text: r.mail?.status === "sent" ? t.mailSent : t.mailFailed(r.mail?.error ?? "") }); data.reload(); }}>{t.resend}</button>
+                        <button type="button" className={`${buttonSecondary} mt-1 py-1`} onClick={() => resend(m.id)}>{t.resend}</button>
                       )}
                     </li>
                   ))}
