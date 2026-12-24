@@ -740,8 +740,8 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator('fieldset button[aria-pressed="false"]:not([disabled])').first().click().catch(() => {});
     await shot(page, `${vpName}-ja-lesson-manage-change`);
     await page.locator("button", { hasText: "希望日を送る" }).click();
-    await page.locator("text=受け取りました。日時が決まったらメールでお知らせします。").waitFor({ timeout: 5000 }).catch(() => {});
-    check(`${vpName}: lesson manage change is received`, (await page.getByText("受け取りました。日時が決まったらメールでお知らせします。").count()) === 1);
+    await page.locator("text=新しい日時が決まったらメールでお知らせします。").waitFor({ timeout: 5000 }).catch(() => {});
+    check(`${vpName}: lesson manage change is received`, (await page.getByText("新しい日時が決まったらメールでお知らせします。").count()) === 1);
     // レッスンの日: 変更はできず、キャンセルだけ。キャンセルの確かめに「当日のキャンセルは1回分として扱います」
     await openManage("?t=demo-today");
     await page.locator("button", { hasText: /^キャンセルする$/ }).waitFor({ timeout: 5000 }).catch(() => {});
@@ -771,6 +771,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.locator("button", { hasText: "この日時に決める" }).click();
     await page.locator("text=新しい日時に決まりました").waitFor({ timeout: 5000 }).catch(() => {});
     check(`${vpName}: choosing a time settles it`, (await page.getByText("新しい日時に決まりました").count()) === 1 && (await page.locator('[role="status"]', { hasText: "18:00〜19:00" }).count()) === 1);
+    await page.waitForTimeout(600);
+    // 決まったあとの見出しが、画面の上やメニューに隠れない
+    const doneTop = await page.locator("h2", { hasText: "新しい日時に決まりました" }).evaluate((h) => { const r = h.getBoundingClientRect(); return document.elementFromPoint(r.left + 5, r.top + r.height / 2) === h ? r.top : -1; });
+    check(`${vpName}: the settled heading is visible`, doneTop >= 0 && doneTop < 700, String(doneTop));
     await shot(page, `${vpName}-ja-lesson-manage-offer-done`, false);
     await openManage("?t=demo-withdrawn");
     check(`${vpName}: withdrawn offer says the booking stays`, (await page.getByText("取り下げになりました").count()) === 1);

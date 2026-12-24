@@ -50,7 +50,12 @@ export default function LessonManage({ locale }: { locale: Locale }) {
   const [demo, setDemo] = useState(false);
   const tokenRef = useRef<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const focusHeading = () => requestAnimationFrame(() => headingRef.current?.focus());
+  // 結果の見出しへ移す。画面が短くなって見出しが上に隠れたり、上のメニューに重なったりしないように、画面の中ほどに出す
+  const focusHeading = () =>
+    requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+      headingRef.current?.scrollIntoView({ block: "center" });
+    });
 
   const load = useCallback(async () => {
     const token = tokenRef.current;
