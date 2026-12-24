@@ -61,8 +61,6 @@ export const it: Dictionary = {
     items: {
       scores: { label: "Cerca spartiti", desc: "Spartiti di pubblico dominio gratis" },
       teachers: { label: "Trova un insegnante", desc: "Insegnanti formati in conservatorio" },
-      composers: { label: "Per compositore", desc: "Opere per compositore" },
-      list: { label: "Lista di spartiti", desc: "Invia compiti o parti assegnate con un link" },
       tuner: { label: "Accordatore e metronomo", desc: "Accordatore e metronomo nel browser" },
       lessons: { label: "Lezioni", desc: "Lezioni di violino (Ota-ku, Tokyo, e a domicilio)" },
       bowing: { label: "Arcate e diteggiature", desc: "Diteggiature e arcate scritte sul tuo spartito" },
@@ -128,7 +126,7 @@ export const it: Dictionary = {
       scoreTerms: { title: "Condizioni d'uso degli spartiti", catchCopy: "", cta: "Scopri di più" },
       webTerms: { title: "Condizioni per la creazione di siti web", catchCopy: "", cta: "Scopri di più" },
     },
-    thumbs: { home: "STRAURA", scores: "Spartiti", lessons: "Lezioni", bowing: "Diteggiature", recording: "In studio", performance: "Esibizioni", profile: "Curatore", web: "Web e IA" },
+    thumbs: { lessons: "Lezioni", bowing: "Diteggiature", recording: "In studio", performance: "Esibizioni", profile: "Curatore", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Trova spartiti",
@@ -160,7 +158,7 @@ export const it: Dictionary = {
   },
   homeIntro: {
     title: "Collegare direttamente appassionati e musicisti professionisti.",
-    lead: (n) => `STRAURA collega chi ama la musica con i musicisti, con un’attenzione particolare agli strumenti ad arco: ${n} opere gratuite con tutte le parti staccate, arcate e diteggiature curate, un elenco di insegnanti formati in università di musica (iscrizione, inserimento e segnalazioni sono gratuiti), oltre a lezioni, registrazioni ed esibizioni su richiesta.`,
+    lead: "STRAURA vuole diventare la stazione centrale della musica. Vogliamo che chi desidera vivere di musica e chi vorrebbe dedicarle tempo ma non trova dove andare possano dire: «Il mondo è migliore da quando esiste questo posto».",
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -178,17 +176,10 @@ export const it: Dictionary = {
     noneYetHeading: "L’elenco degli insegnanti arriverà presto",
     noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
+  homeTuner: { body: "Un suono di riferimento per accordare e tempi da 30 a 300 BPM. Gratis nel browser, senza registrazione.", cta: "Provalo" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Gratis per tutti" },
-    newest: { heading: "Nuovi spartiti", lead: "Spartiti aggiunti di recente", more: "Altri spartiti" },
     music: { heading: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
     web: { heading: "Web e IA", lead: "Siti web e strumenti digitali" },
-    openItems: {
-      scores: { title: "Cerca spartiti", body: "Cerca spartiti di pubblico dominio per compositore, organico o strumento e scaricali gratis." },
-      teachers: { title: "Trova un insegnante", body: "Cerca insegnanti formati in conservatorio per zona e strumento. Iscrizione e contatto gratuiti." },
-      composers: { title: "Per compositore", body: "Da Bach a Debussy, opere raggruppate per compositore." },
-      tuner: { title: "Accordatore e metronomo", body: "Accordatore con corde vuote o tutte le 12 note (la=440/442 Hz) e metronomo semplice nel browser." },
-    },
     webItems: {
       personal: { title: "Siti web per privati", body: "Un sito a prezzo unico basato su tre design. Dopo la pubblicazione, il tuo assistente IA prepara le modifiche." },
       company: { title: "Siti web per aziende", body: "Dalle prenotazioni e dai pagamenti all’organizzazione del lavoro, su misura per la tua attività." },
@@ -1569,14 +1560,11 @@ export const it: Dictionary = {
     reload: "Ricarica la pagina",
   },
   shareList: {
-    add: "Aggiungi alla lista",
-    added: "Aggiunto",
-    viewList: "Vedi la lista",
     pageTitle: "Lista di spartiti",
     lead: "Raccogli spartiti da studiare o le parti di un ensemble e inviali con un solo link: per i compiti degli allievi o per assegnare le parti.",
     sharedTitle: "Lista di spartiti condivisa",
     sharedLead: "Spartiti scelti da chi ha inviato questo link. Puoi scaricare ogni parte in PDF.",
-    empty: "La lista è vuota. Usa «Aggiungi alla lista» accanto a ogni parte nella pagina di un’opera.",
+    empty: "La lista è vuota.",
     findScores: "Cerca spartiti",
     whoLabel: "Assegnato a (facoltativo)",
     whoPlaceholder: "es. 1° violino Giulia",

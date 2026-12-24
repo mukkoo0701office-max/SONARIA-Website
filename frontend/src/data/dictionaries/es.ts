@@ -61,8 +61,6 @@ export const es: Dictionary = {
     items: {
       scores: { label: "Buscar partituras", desc: "Partituras de dominio público gratis" },
       teachers: { label: "Buscar profesor", desc: "Profesores formados en conservatorios" },
-      composers: { label: "Por compositor", desc: "Obras por compositor" },
-      list: { label: "Lista de partituras", desc: "Envía tareas o reparto de partes por enlace" },
       tuner: { label: "Afinador y metrónomo", desc: "Afinador y metrónomo en el navegador" },
       lessons: { label: "Clases", desc: "Clases de violín (Ota-ku, Tokio, y a domicilio)" },
       bowing: { label: "Arcos y digitaciones", desc: "Digitaciones y arcos escritos en tu partitura" },
@@ -128,7 +126,7 @@ export const es: Dictionary = {
       scoreTerms: { title: "Condiciones de uso de las partituras", catchCopy: "", cta: "Más información" },
       webTerms: { title: "Condiciones de creación de sitios web", catchCopy: "", cta: "Ver más" },
     },
-    thumbs: { home: "STRAURA", scores: "Partituras", lessons: "Clases", bowing: "Digitaciones", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Web e IA" },
+    thumbs: { lessons: "Clases", bowing: "Digitaciones", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Buscar partituras",
@@ -160,7 +158,7 @@ export const es: Dictionary = {
   },
   homeIntro: {
     title: "Conectar directamente a aficionados y músicos profesionales.",
-    lead: (n) => `STRAURA conecta a quienes disfrutan de la música con los músicos, con especial atención a los instrumentos de cuerda: ${n} obras gratuitas con todas las particellas, arcos y digitaciones supervisados, un directorio de profesores formados en universidades de música (el registro, la publicación y las presentaciones son gratuitos), además de clases, grabaciones y actuaciones por encargo.`,
+    lead: "STRAURA quiere ser la estación central de la música. Queremos que tanto quienes desean vivir de la música como quienes querrían dedicarle tiempo y no encuentran adónde ir puedan decir: «El mundo es mejor desde que esto existe».",
   },
   homeTeacherSearch: {
     heading: "Buscar profesores",
@@ -178,17 +176,10 @@ export const es: Dictionary = {
     noneYetHeading: "El directorio de profesores llegará pronto",
     noneYetBody: "Incluimos a estudiantes y graduados de universidades de música tras revisar sus datos de registro. Los perfiles se publicarán cuando haya suficientes profesores listos; entonces podrás buscar por instrumento, zona y modalidad de clase.",
   },
+  homeTuner: { body: "Un sonido de referencia para afinar y tempos de 30 a 300 BPM. Gratis en el navegador, sin registro.", cta: "Probar" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Gratis para todos" },
-    newest: { heading: "Partituras nuevas", lead: "Partituras añadidas recientemente", more: "Ver más partituras" },
     music: { heading: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
     web: { heading: "Web e IA", lead: "Sitios web y herramientas digitales" },
-    openItems: {
-      scores: { title: "Buscar partituras", body: "Busca partituras de dominio público por compositor, formación o instrumento y descárgalas gratis." },
-      teachers: { title: "Buscar profesor", body: "Busca profesores formados en conservatorios por zona e instrumento. Publicar y contactar es gratis." },
-      composers: { title: "Por compositor", body: "De Bach a Debussy, obras agrupadas por compositor." },
-      tuner: { title: "Afinador y metrónomo", body: "Afinador con cuerdas al aire o las 12 notas (la=440/442 Hz) y metrónomo sencillo en el navegador." },
-    },
     webItems: {
       personal: { title: "Webs para particulares", body: "Una web a precio único basada en tres diseños. Tras publicarla, tu propio asistente de IA prepara los cambios." },
       company: { title: "Webs para empresas", body: "De las reservas y los pagos a la organización del trabajo, a la medida de tu negocio." },
@@ -1569,14 +1560,11 @@ export const es: Dictionary = {
     reload: "Recargar la página",
   },
   shareList: {
-    add: "Añadir a la lista",
-    added: "Añadido",
-    viewList: "Ver la lista",
     pageTitle: "Lista de partituras",
     lead: "Reúne partituras para practicar o las partes de un conjunto y envíalas en un solo enlace: para tareas de alumnos o para repartir partes.",
     sharedTitle: "Lista de partituras compartida",
     sharedLead: "Partituras elegidas por quien envió este enlace. Puedes descargar cada parte en PDF.",
-    empty: "Tu lista está vacía. Usa «Añadir a la lista» junto a cada parte en la página de una obra.",
+    empty: "Tu lista está vacía.",
     findScores: "Buscar partituras",
     whoLabel: "Asignado a (opcional)",
     whoPlaceholder: "p. ej. 1.º violín Ana",

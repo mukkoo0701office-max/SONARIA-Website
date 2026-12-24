@@ -61,8 +61,6 @@ export const de: Dictionary = {
     items: {
       scores: { label: "Noten suchen", desc: "Gemeinfreie Noten kostenlos herunterladen" },
       teachers: { label: "Lehrkraft finden", desc: "Lehrkräfte mit Musikhochschulstudium suchen" },
-      composers: { label: "Nach Komponist", desc: "Werke nach Komponist" },
-      list: { label: "Notenliste", desc: "Aufgaben oder Stimmenlisten als Link senden" },
       tuner: { label: "Stimmgerät & Metronom", desc: "Stimmgerät und Metronom im Browser" },
       lessons: { label: "Unterricht", desc: "Geigenunterricht (Ota-ku, Tokio, und Hausbesuch)" },
       bowing: { label: "Striche & Fingersätze", desc: "Fingersätze und Striche in Ihren Noten" },
@@ -128,7 +126,7 @@ export const de: Dictionary = {
       scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
       webTerms: { title: "Bedingungen für Website-Erstellung", catchCopy: "", cta: "Mehr erfahren" },
     },
-    thumbs: { home: "STRAURA", scores: "Noten", lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Web & KI" },
+    thumbs: { lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Web & KI" },
   },
   homeScoreSearch: {
     heading: "Noten finden",
@@ -160,7 +158,7 @@ export const de: Dictionary = {
   },
   homeIntro: {
     title: "Musikbegeisterte und professionelle Musikschaffende direkt verbinden.",
-    lead: (n) => `STRAURA verbindet Menschen, die Musik lieben, mit Musikschaffenden, mit Schwerpunkt auf Streichinstrumenten: ${n} kostenlose Werke mit vollständigen Stimmen, betreute Striche und Fingersätze, ein Verzeichnis von Lehrkräften mit Musikhochschulausbildung (Registrierung, Eintrag und Vermittlung sind kostenlos) sowie Unterricht, Aufnahmen und Auftritte auf Anfrage.`,
+    lead: "STRAURA möchte ein Hauptbahnhof der Musik werden. Wer von der Musik leben möchte und wer ihr gern Zeit schenken würde, aber noch nicht weiß, wohin – sie alle sollen sagen können: „Gut, dass es das gibt. Die Welt ist schöner geworden.“",
   },
   homeTeacherSearch: {
     heading: "Lehrkräfte finden",
@@ -178,17 +176,10 @@ export const de: Dictionary = {
     noneYetHeading: "Das Lehrkräfteverzeichnis startet in Kürze",
     noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald genügend Lehrkräfte bereit sind; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
+  homeTuner: { body: "Ein Referenzton zum Stimmen und Tempi von 30 bis 300 BPM. Kostenlos im Browser, ohne Anmeldung.", cta: "Ausprobieren" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Kostenlos für alle" },
-    newest: { heading: "Neue Noten", lead: "Zuletzt hinzugefügte Noten", more: "Weitere Noten" },
     music: { heading: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
     web: { heading: "Web & KI", lead: "Websites und digitale Werkzeuge" },
-    openItems: {
-      scores: { title: "Noten suchen", body: "Gemeinfreie Noten nach Komponist, Besetzung oder Instrument suchen und kostenlos herunterladen." },
-      teachers: { title: "Lehrkraft finden", body: "Lehrkräfte mit Musikhochschulstudium nach Region und Instrument suchen. Eintrag und Kontakt sind kostenlos." },
-      composers: { title: "Nach Komponist", body: "Von Bach bis Debussy – Werke nach Komponist geordnet." },
-      tuner: { title: "Stimmgerät & Metronom", body: "Stimmgerät mit leeren Saiten oder allen 12 Tönen (A=440/442 Hz) und einfaches Metronom im Browser." },
-    },
     webItems: {
       personal: { title: "Websites für Einzelpersonen", body: "Eine Website zum Festpreis auf Basis von drei Designs. Nach dem Start entwirft Ihr eigener KI-Assistent Änderungen." },
       company: { title: "Websites für Unternehmen", body: "Von Buchung und Zahlungen bis zu effizienteren Abläufen, passend zu Ihrem Unternehmen." },
@@ -1569,14 +1560,11 @@ export const de: Dictionary = {
     reload: "Seite neu laden",
   },
   shareList: {
-    add: "Zur Liste hinzufügen",
-    added: "Hinzugefügt",
-    viewList: "Notenliste ansehen",
     pageTitle: "Notenliste",
     lead: "Stellen Sie Übungsnoten oder Ensemblestimmen zusammen und senden Sie sie als einen Link – für Aufgaben an Schüler oder die Stimmenverteilung im Ensemble.",
     sharedTitle: "Geteilte Notenliste",
     sharedLead: "Von der Person ausgewählte Noten, die diesen Link gesendet hat. Jede Stimme kann als PDF heruntergeladen werden.",
-    empty: "Ihre Liste ist leer. Nutzen Sie „Zur Liste hinzufügen“ bei jeder Stimme auf einer Werkseite.",
+    empty: "Ihre Liste ist leer.",
     findScores: "Noten finden",
     whoLabel: "Zuständig (optional)",
     whoPlaceholder: "z. B. 1. Vl. Anna",

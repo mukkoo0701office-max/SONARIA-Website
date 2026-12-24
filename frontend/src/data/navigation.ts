@@ -1,5 +1,4 @@
 import { businessLocale, businessPaths } from "@/data/business";
-import { libraryPaths } from "@/data/scores/paths";
 import { musicServicesPath, pagePaths } from "@/data/site";
 import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -11,11 +10,12 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 // 「STRAURAについて」「お問い合わせ」はまとまりにせず、直接のリンク
 // 文言は dictionaries の header.groups・header.items
 export type NavGroupKey = "open" | "music" | "web";
-export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "personal" | "company" | "dx";
+export type NavItemKey = "scores" | "teachers" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "personal" | "company" | "dx";
 
 export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[] }[] = [
   // 2026-12-07 運営者の指示: 「作曲家から探す」はメニューに出さない（楽譜検索・作品ページから辿れる）
-  { key: "open", items: ["scores", "teachers", "list", "tuner"] },
+  // 2026-12-24 運営者の指示: 「楽譜リスト」もメニューから外した（docs/decisions/0034）
+  { key: "open", items: ["scores", "teachers", "tuner"] },
   // 管理人のレッスンは最優先（2026-12-03 運営者の決定）
   { key: "music", items: ["lessons", "bowing", "recording", "performance"] },
   // 2026-12-10 の整理: ホームページ制作は「個人向け」「企業・事業者向け」の 2 つに分けた（旧: テンプレート・制作の相談）
@@ -29,12 +29,8 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
       return localizedPath(locale, pagePaths.scores);
     case "teachers":
       return localizedPath(locale, pagePaths.teachers);
-    case "composers":
-      return localizedPath(locale, libraryPaths.composers);
     case "tuner":
       return localizedPath(locale, toolPaths.tuner);
-    case "list":
-      return localizedPath(locale, toolPaths.list);
     case "lessons":
       return localizedPath(locale, pagePaths.lessons);
     case "bowing":

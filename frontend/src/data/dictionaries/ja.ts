@@ -61,8 +61,6 @@ export const ja: Dictionary = {
     items: {
       scores: { label: "楽譜を探す", desc: "パブリックドメインの楽譜を無料でダウンロード" },
       teachers: { label: "講師を探す", desc: "音楽大学で学んだ講師を地域・楽器で検索" },
-      composers: { label: "作曲家から探す", desc: "作曲家ごとの作品一覧" },
-      list: { label: "楽譜リスト", desc: "課題やパート割りをリンクで送る" },
       tuner: { label: "チューナー・メトロノーム", desc: "チューナーとメトロノームをブラウザで使う" },
       lessons: { label: "レッスン", desc: "ヴァイオリンのレッスン（大田区・出張）" },
       bowing: { label: "ボウイング・運指付け", desc: "楽譜に運指とボウイングを書き込みます" },
@@ -129,7 +127,7 @@ export const ja: Dictionary = {
       scoreTerms: { title: "楽譜の利用条件", catchCopy: "", cta: "詳しく見る" },
       webTerms: { title: "ホームページ制作の利用規約", catchCopy: "", cta: "詳しく見る" },
     },
-    thumbs: { home: "STRAURA", scores: "楽譜", lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "HP・AI導入" },
+    thumbs: { lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "HP・AI導入" },
   },
   homeScoreSearch: {
     heading: "楽譜を探す",
@@ -161,7 +159,7 @@ export const ja: Dictionary = {
   },
   homeIntro: {
     title: "音楽の愛好家と\u200bプロの音楽家を、\u200bまっすぐつなぐ。",
-    lead: (n) => `STRAURA は、弦楽器を中心に、音楽を楽しむ人と音楽家をつなぐサイトです。パート譜のそろった${n}作品の無料楽譜、ボウイング・運指の監修、音楽大学出身の講師探し（登録・掲載・紹介は無料）、レッスンや録音・演奏のご依頼まで。`,
+    lead: "STRAURA は、音楽のターミナル駅を目指しています。音楽で生きていきたい人にも、音楽に時間を使いたいのに行き先が見つからない人にも、「これができて、いい世の中になった」と思ってもらえる場所にしていきます。",
   },
   homeTeacherSearch: {
     heading: "講師を探す",
@@ -179,17 +177,10 @@ export const ja: Dictionary = {
     noneYetHeading: "講師の掲載は準備中です",
     noneYetBody: "音楽大学の在学生・卒業生の講師を、登録内容を確認したうえで掲載します。掲載の準備が整った講師が一定の人数そろった時点で掲載を始め、楽器・地域・レッスン形態から探せるようになります。",
   },
+  homeTuner: { body: "調弦の基準になる音を鳴らせます。テンポは 30〜300 BPM。登録なし・無料で、ブラウザですぐに使えます。", cta: "使ってみる" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "誰でも無料で使えるサービス" },
-    newest: { heading: "新着の楽譜", lead: "最近追加した楽譜", more: "楽譜をもっと見る" },
     music: { heading: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
     web: { heading: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },
-    openItems: {
-      scores: { title: "楽譜を探す", body: "パブリックドメインの楽譜を、作曲家・編成・楽器から探して無料でダウンロードできます。" },
-      teachers: { title: "講師を探す", body: "音楽大学で学んだ講師を、地域や楽器から探せます。掲載・問い合わせは無料です。" },
-      composers: { title: "作曲家から探す", body: "バッハからドビュッシーまで、作曲家ごとに作品をまとめています。" },
-      tuner: { title: "チューナー・メトロノーム", body: "開放弦や12の音を鳴らせるチューナー（A=440/442 Hz）と、シンプルなメトロノームを使えます。" },
-    },
     webItems: {
       personal: { title: "ホームページ制作（個人向け）", body: "3つのデザインから選ぶ一律料金の制作。公開後は、ご自身の AI に頼んで直していけます。" },
       company: { title: "ホームページ制作（企業・事業者向け）", body: "予約・決済・業務の効率化まで、事業に合わせて構成をご提案します。" },
@@ -1605,14 +1596,11 @@ export const ja: Dictionary = {
     reload: "ページを更新",
   },
   shareList: {
-    add: "リストに追加",
-    added: "追加済み",
-    viewList: "楽譜リストを見る",
     pageTitle: "楽譜リスト",
     lead: "練習する楽譜や合奏のパートをまとめて、リンクで送れます。生徒への課題や、合奏のパート割りに使えます。",
     sharedTitle: "共有された楽譜リスト",
     sharedLead: "リンクを送った人が選んだ楽譜です。各パートの PDF をダウンロードできます。",
-    empty: "まだ楽譜がありません。作品ページの各パートにある「リストに追加」から選んでください。",
+    empty: "リストに楽譜がありません。",
     findScores: "楽譜を探す",
     whoLabel: "担当（任意）",
     whoPlaceholder: "例: 1st 田中",

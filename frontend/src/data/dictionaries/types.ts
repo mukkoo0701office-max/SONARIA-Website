@@ -148,7 +148,7 @@ export type Dictionary = {
   // トップページの見える見出し（h1）と、主要な入口へのジャンプ（2026-12-03）
   homeIntro: {
     title: string;
-    lead: (scoreCount: number) => string;
+    lead: string;
   };
   homeTeacherSearch: {
     heading: string;
@@ -167,13 +167,12 @@ export type Dictionary = {
     noneYetHeading: string;
     noneYetBody: string;
   };
+  // トップページのチューナー・メトロノームのバナー（名前は tools.tuner.pageTitle を使う）
+  homeTuner: { body: string; cta: string };
   // トップページのピックアップ（2026-12-07: まとまりごとに複数並べる）
   homePickups: {
-    open: { heading: string; lead: string };
-    newest: { heading: string; lead: string; more: string };
     music: { heading: string; lead: string };
     web: { heading: string; lead: string };
-    openItems: Record<"scores" | "teachers" | "composers" | "tuner", { title: string; body: string }>;
     webItems: Record<"personal" | "company" | "dx", { title: string; body: string }>;
   };
   servicesPickup: {
@@ -953,9 +952,6 @@ export type Dictionary = {
   };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {
-    add: string;
-    added: string;
-    viewList: string;
     pageTitle: string;
     lead: string;
     sharedTitle: string;

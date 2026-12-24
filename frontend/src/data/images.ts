@@ -83,9 +83,6 @@ export const pageBanners: Record<BannerKey, SiteImage> = {
   tuner: { src: "/images/site/concert-hall-stage.jpg", width: 1920, height: 640, focus: "50% 55%" },
 };
 
-// トップのピックアップ「講師を探す」の写真（ピアノを弾く手元。生成 AI・顔なし）
-export const pickupTeachersImage: SiteImage = { src: "/images/site/home-card-piano-hands.jpg", width: 1536, height: 1024, focus: "45% 60%" };
-
 /**
  * 個人向けホームページ制作の LP の中の挿絵（2026-12-23 Muse の生成画像。claude-hub #531）。
  * 顔なし・文字なし・弦楽器の本体なし。生成画像なので、実在の人物や場所の写真として扱わない。

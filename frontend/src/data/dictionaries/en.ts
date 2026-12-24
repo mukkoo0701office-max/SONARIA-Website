@@ -61,8 +61,6 @@ export const en: Dictionary = {
     items: {
       scores: { label: "Find scores", desc: "Download public-domain scores for free" },
       teachers: { label: "Find a teacher", desc: "Search teachers trained at music colleges" },
-      composers: { label: "Browse by composer", desc: "Works listed by composer" },
-      list: { label: "Score List", desc: "Send assignments or part lists as a link" },
       tuner: { label: "Tuner & Metronome", desc: "Tuner and metronome in your browser" },
       lessons: { label: "Lessons", desc: "Violin lessons (Ota-ku, Tokyo, and home visits)" },
       bowing: { label: "Bowing & fingering", desc: "Fingerings and bowings written into your score" },
@@ -128,7 +126,7 @@ export const en: Dictionary = {
       scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
       webTerms: { title: "Website production terms", catchCopy: "", cta: "Learn more" },
     },
-    thumbs: { home: "STRAURA", scores: "Scores", lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Web & AI" },
+    thumbs: { lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Web & AI" },
   },
   homeScoreSearch: {
     heading: "Find Scores",
@@ -160,7 +158,7 @@ export const en: Dictionary = {
   },
   homeIntro: {
     title: "Connecting music lovers and professional musicians, directly.",
-    lead: (n) => `STRAURA connects people who enjoy music with musicians, with a focus on string instruments: ${n} free works with complete parts, expert bowings and fingerings, a directory of teachers from music universities (registration, listing and referrals are free), plus lessons and recording or performance requests.`,
+    lead: "STRAURA aims to be a central station for music. We want people who hope to make their living in music, and people who long to give it their time but have not found where to go, to be able to say, “The world is better for having this.”",
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -178,17 +176,10 @@ export const en: Dictionary = {
     noneYetHeading: "Teacher listings are coming soon",
     noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers are ready; you will then be able to search by instrument, area and lesson format.",
   },
+  homeTuner: { body: "A reference tone for tuning, and tempos from 30 to 300 BPM. Free in your browser, no sign-up needed.", cta: "Try it" },
   homePickups: {
-    open: { heading: "STRAURA", lead: "Free for everyone" },
-    newest: { heading: "New scores", lead: "Recently added scores", more: "See more scores" },
     music: { heading: "Music services", lead: "Lessons, fingering, recording and performances" },
     web: { heading: "Web & AI", lead: "Websites and digital tools for your business" },
-    openItems: {
-      scores: { title: "Find scores", body: "Search public-domain scores by composer, ensemble or instrument and download them for free." },
-      teachers: { title: "Find a teacher", body: "Search teachers trained at music colleges by area and instrument. Listing and contact are free." },
-      composers: { title: "Browse by composer", body: "From Bach to Debussy, works grouped by composer." },
-      tuner: { title: "Tuner & Metronome", body: "A tuner with open-string and chromatic tones (A=440/442 Hz), plus a simple metronome." },
-    },
     webItems: {
       personal: { title: "Websites for individuals", body: "A one-price website built from three designs. After launch, your own AI assistant can draft updates." },
       company: { title: "Websites for businesses", body: "From booking and payments to streamlined operations, built around your business." },
@@ -1573,14 +1564,11 @@ export const en: Dictionary = {
     reload: "Reload page",
   },
   shareList: {
-    add: "Add to list",
-    added: "Added",
-    viewList: "View score list",
     pageTitle: "Score List",
     lead: "Collect practice scores or ensemble parts and send them as one link — for students' assignments or for assigning parts in an ensemble.",
     sharedTitle: "Shared score list",
     sharedLead: "Scores chosen by the person who sent this link. You can download each part as a PDF.",
-    empty: "Your list is empty. Use “Add to list” next to each part on a work page.",
+    empty: "Your list is empty.",
     findScores: "Find scores",
     whoLabel: "Assigned to (optional)",
     whoPlaceholder: "e.g. 1st Alex",
