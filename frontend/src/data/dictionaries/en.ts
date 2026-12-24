@@ -61,7 +61,6 @@ export const en: Dictionary = {
     items: {
       scores: { label: "Find scores", desc: "Download public-domain scores for free" },
       teachers: { label: "Find a teacher", desc: "Search teachers trained at music colleges" },
-      composers: { label: "Browse by composer", desc: "Works listed by composer" },
       list: { label: "Score List", desc: "Send assignments or part lists as a link" },
       tuner: { label: "Tuner & Metronome", desc: "Tuner and metronome in your browser" },
       lessons: { label: "Lessons", desc: "Violin lessons (Ota-ku, Tokyo, and home visits)" },
@@ -160,7 +159,7 @@ export const en: Dictionary = {
   },
   homeIntro: {
     title: "Connecting music lovers and professional musicians, directly.",
-    lead: "STRAURA aims to be a central station for music. We want both those who hope to make their living in music and those who long to give it their time but have not found where to go to say, “The world is better for having this.”",
+    lead: "STRAURA aims to be a central station for music. We want people who hope to make their living in music, and people who long to give it their time but have not found where to go, to be able to say, “The world is better for having this.”",
   },
   homeTeacherSearch: {
     heading: "Find teachers",
@@ -178,7 +177,7 @@ export const en: Dictionary = {
     noneYetHeading: "Teacher listings are coming soon",
     noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers are ready; you will then be able to search by instrument, area and lesson format.",
   },
-  homeTuner: { body: "A reference tone for tuning, and tempos from 30 to 300. Free in your browser, no sign-up needed.", cta: "Try it" },
+  homeTuner: { body: "A reference tone for tuning, and tempos from 30 to 300 BPM. Free in your browser, no sign-up needed.", cta: "Try it" },
   homePickups: {
     music: { heading: "Music services", lead: "Lessons, fingering, recording and performances" },
     web: { heading: "Web & AI", lead: "Websites and digital tools for your business" },

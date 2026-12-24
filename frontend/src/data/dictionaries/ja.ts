@@ -61,7 +61,6 @@ export const ja: Dictionary = {
     items: {
       scores: { label: "楽譜を探す", desc: "パブリックドメインの楽譜を無料でダウンロード" },
       teachers: { label: "講師を探す", desc: "音楽大学で学んだ講師を地域・楽器で検索" },
-      composers: { label: "作曲家から探す", desc: "作曲家ごとの作品一覧" },
       list: { label: "楽譜リスト", desc: "課題やパート割りをリンクで送る" },
       tuner: { label: "チューナー・メトロノーム", desc: "チューナーとメトロノームをブラウザで使う" },
       lessons: { label: "レッスン", desc: "ヴァイオリンのレッスン（大田区・出張）" },
@@ -179,7 +178,7 @@ export const ja: Dictionary = {
     noneYetHeading: "講師の掲載は準備中です",
     noneYetBody: "音楽大学の在学生・卒業生の講師を、登録内容を確認したうえで掲載します。掲載の準備が整った講師が一定の人数そろった時点で掲載を始め、楽器・地域・レッスン形態から探せるようになります。",
   },
-  homeTuner: { body: "調弦の基準になる音を鳴らせます。テンポは30〜300。登録なし・無料で、ブラウザですぐに使えます。", cta: "使ってみる" },
+  homeTuner: { body: "調弦の基準になる音を鳴らせます。テンポは 30〜300 BPM。登録なし・無料で、ブラウザですぐに使えます。", cta: "使ってみる" },
   homePickups: {
     music: { heading: "音楽サービス", lead: "レッスン・運指・録音・演奏のご依頼" },
     web: { heading: "Web・AI", lead: "ホームページ制作と業務のデジタル化" },

@@ -1,5 +1,4 @@
 import { businessLocale, businessPaths } from "@/data/business";
-import { libraryPaths } from "@/data/scores/paths";
 import { musicServicesPath, pagePaths } from "@/data/site";
 import { toolPaths } from "@/data/tools";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -11,7 +10,7 @@ import { localizedPath, type Locale } from "@/lib/i18n";
 // 「STRAURAについて」「お問い合わせ」はまとまりにせず、直接のリンク
 // 文言は dictionaries の header.groups・header.items
 export type NavGroupKey = "open" | "music" | "web";
-export type NavItemKey = "scores" | "teachers" | "composers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "personal" | "company" | "dx";
+export type NavItemKey = "scores" | "teachers" | "list" | "tuner" | "lessons" | "bowing" | "recording" | "performance" | "webIndex" | "personal" | "company" | "dx";
 
 export const navGroups: readonly { key: NavGroupKey; items: readonly NavItemKey[] }[] = [
   // 2026-12-07 運営者の指示: 「作曲家から探す」はメニューに出さない（楽譜検索・作品ページから辿れる）
@@ -29,8 +28,6 @@ export function navItemHref(key: NavItemKey, locale: Locale): string {
       return localizedPath(locale, pagePaths.scores);
     case "teachers":
       return localizedPath(locale, pagePaths.teachers);
-    case "composers":
-      return localizedPath(locale, libraryPaths.composers);
     case "tuner":
       return localizedPath(locale, toolPaths.tuner);
     case "list":

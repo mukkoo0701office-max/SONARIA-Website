@@ -61,7 +61,6 @@ export const it: Dictionary = {
     items: {
       scores: { label: "Cerca spartiti", desc: "Spartiti di pubblico dominio gratis" },
       teachers: { label: "Trova un insegnante", desc: "Insegnanti formati in conservatorio" },
-      composers: { label: "Per compositore", desc: "Opere per compositore" },
       list: { label: "Lista di spartiti", desc: "Invia compiti o parti assegnate con un link" },
       tuner: { label: "Accordatore e metronomo", desc: "Accordatore e metronomo nel browser" },
       lessons: { label: "Lezioni", desc: "Lezioni di violino (Ota-ku, Tokyo, e a domicilio)" },
@@ -160,7 +159,7 @@ export const it: Dictionary = {
   },
   homeIntro: {
     title: "Collegare direttamente appassionati e musicisti professionisti.",
-    lead: "STRAURA vuole diventare la stazione centrale della musica. Vogliamo che chi desidera vivere di musica e chi vorrebbe dedicarle tempo ma non trova dove andare possano dire: «Il mondo è migliore da quando esiste».",
+    lead: "STRAURA vuole diventare la stazione centrale della musica. Vogliamo che chi desidera vivere di musica e chi vorrebbe dedicarle tempo ma non trova dove andare possano dire: «Il mondo è migliore da quando esiste questo posto».",
   },
   homeTeacherSearch: {
     heading: "Trova insegnanti",
@@ -178,7 +177,7 @@ export const it: Dictionary = {
     noneYetHeading: "L’elenco degli insegnanti arriverà presto",
     noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
-  homeTuner: { body: "Un suono di riferimento per accordare e tempi da 30 a 300. Gratis nel browser, senza registrazione.", cta: "Provalo" },
+  homeTuner: { body: "Un suono di riferimento per accordare e tempi da 30 a 300 BPM. Gratis nel browser, senza registrazione.", cta: "Provalo" },
   homePickups: {
     music: { heading: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
     web: { heading: "Web e IA", lead: "Siti web e strumenti digitali" },

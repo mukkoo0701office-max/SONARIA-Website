@@ -61,7 +61,6 @@ export const es: Dictionary = {
     items: {
       scores: { label: "Buscar partituras", desc: "Partituras de dominio público gratis" },
       teachers: { label: "Buscar profesor", desc: "Profesores formados en conservatorios" },
-      composers: { label: "Por compositor", desc: "Obras por compositor" },
       list: { label: "Lista de partituras", desc: "Envía tareas o reparto de partes por enlace" },
       tuner: { label: "Afinador y metrónomo", desc: "Afinador y metrónomo en el navegador" },
       lessons: { label: "Clases", desc: "Clases de violín (Ota-ku, Tokio, y a domicilio)" },
@@ -178,7 +177,7 @@ export const es: Dictionary = {
     noneYetHeading: "El directorio de profesores llegará pronto",
     noneYetBody: "Incluimos a estudiantes y graduados de universidades de música tras revisar sus datos de registro. Los perfiles se publicarán cuando haya suficientes profesores listos; entonces podrás buscar por instrumento, zona y modalidad de clase.",
   },
-  homeTuner: { body: "Un sonido de referencia para afinar y tempos de 30 a 300. Gratis en el navegador, sin registro.", cta: "Probar" },
+  homeTuner: { body: "Un sonido de referencia para afinar y tempos de 30 a 300 BPM. Gratis en el navegador, sin registro.", cta: "Probar" },
   homePickups: {
     music: { heading: "Servicios musicales", lead: "Clases, digitaciones, grabaciones y actuaciones" },
     web: { heading: "Web e IA", lead: "Sitios web y herramientas digitales" },

@@ -61,7 +61,6 @@ export const de: Dictionary = {
     items: {
       scores: { label: "Noten suchen", desc: "Gemeinfreie Noten kostenlos herunterladen" },
       teachers: { label: "Lehrkraft finden", desc: "Lehrkräfte mit Musikhochschulstudium suchen" },
-      composers: { label: "Nach Komponist", desc: "Werke nach Komponist" },
       list: { label: "Notenliste", desc: "Aufgaben oder Stimmenlisten als Link senden" },
       tuner: { label: "Stimmgerät & Metronom", desc: "Stimmgerät und Metronom im Browser" },
       lessons: { label: "Unterricht", desc: "Geigenunterricht (Ota-ku, Tokio, und Hausbesuch)" },
@@ -178,7 +177,7 @@ export const de: Dictionary = {
     noneYetHeading: "Das Lehrkräfteverzeichnis startet in Kürze",
     noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald genügend Lehrkräfte bereit sind; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
-  homeTuner: { body: "Ein Referenzton zum Stimmen und Tempi von 30 bis 300. Kostenlos im Browser, ohne Anmeldung.", cta: "Ausprobieren" },
+  homeTuner: { body: "Ein Referenzton zum Stimmen und Tempi von 30 bis 300 BPM. Kostenlos im Browser, ohne Anmeldung.", cta: "Ausprobieren" },
   homePickups: {
     music: { heading: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
     web: { heading: "Web & KI", lead: "Websites und digitale Werkzeuge" },

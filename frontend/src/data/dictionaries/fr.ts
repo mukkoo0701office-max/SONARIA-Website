@@ -61,7 +61,6 @@ export const fr: Dictionary = {
     items: {
       scores: { label: "Trouver des partitions", desc: "Partitions du domaine public à télécharger gratuitement" },
       teachers: { label: "Trouver un professeur", desc: "Professeurs formés en conservatoire" },
-      composers: { label: "Par compositeur", desc: "Œuvres classées par compositeur" },
       list: { label: "Liste de partitions", desc: "Envoyer devoirs ou répartition des parties par lien" },
       tuner: { label: "Accordeur et métronome", desc: "Accordeur et métronome dans le navigateur" },
       lessons: { label: "Cours", desc: "Cours de violon (Ota-ku, Tokyo, et à domicile)" },
@@ -178,7 +177,7 @@ export const fr: Dictionary = {
     noneYetHeading: "L’annuaire des professeurs arrive bientôt",
     noneYetBody: "Nous référençons des étudiants et diplômés d’universités de musique après examen de leur inscription. Les profils seront publiés lorsque suffisamment de professeurs seront prêts ; vous pourrez alors chercher par instrument, région et type de cours.",
   },
-  homeTuner: { body: "Un son de référence pour s’accorder et des tempos de 30 à 300. Gratuit, dans le navigateur, sans inscription.", cta: "Essayer" },
+  homeTuner: { body: "Un son de référence pour s’accorder et des tempos de 30 à 300 BPM. Gratuit, dans le navigateur, sans inscription.", cta: "Essayer" },
   homePickups: {
     music: { heading: "Services musicaux", lead: "Cours, doigtés, enregistrements et concerts" },
     web: { heading: "Web & IA", lead: "Sites web et outils numériques" },
