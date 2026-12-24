@@ -698,7 +698,10 @@ begin
                when e.j ->> 'code' = 'teacher_new' and t.id is not null
                  then jsonb_set(e.j, '{path}', to_jsonb('/admin/teachers/?id=' || t.id::text))
                when m.title_ja is not null
-                 then e.j || jsonb_build_object('title_ja', m.title_ja, 'steps_ja', to_jsonb(m.steps_ja), 'title_en', m.title_en, 'action_en', m.action_en)
+                 then -- ホームには手順の 1 つ目だけが出るので、残っている用（お知らせを送る）を 1 つ目に書く
+                   e.j || jsonb_build_object('title_ja', m.title_ja, 'title_en', m.title_en,
+                     'steps_ja', jsonb_build_array('リンクを開き、新しい日時のお知らせを生徒にメールアプリで送って、「送ったので記録する」を押す', '予約とカレンダーは変更済み（料金と場所は元のまま）'),
+                     'action_en', 'Open it, send the student the new time from your mail app, then mark as sent')
                else e.j
              end as j
         from jsonb_array_elements(coalesce(private.admin_next_actions_base(), '[]'::jsonb)) as e(j)
@@ -709,7 +712,7 @@ begin
         ) t on true
         -- 生徒が候補を選んだときの「日時の変更のお知らせ」（操作 ID は Edge Function lesson の mailOfferAccepted と同じ決め方）
         left join lateral (
-          select r2.title_ja, r2.steps_ja, r2.title_en, r2.action_en
+          select r2.title_ja, r2.title_en
             from public.email_notifications n
             join public.lesson_offers o on o.request_id = n.request_id and o.status = 'accepted' and n.request_key = md5('offer-accept:' || o.id)::uuid
             join private.next_action_rules r2 on r2.code = 'lesson_offer_accepted'
