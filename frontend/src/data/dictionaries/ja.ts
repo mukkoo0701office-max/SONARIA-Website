@@ -61,7 +61,6 @@ export const ja: Dictionary = {
     items: {
       scores: { label: "楽譜を探す", desc: "パブリックドメインの楽譜を無料でダウンロード" },
       teachers: { label: "講師を探す", desc: "音楽大学で学んだ講師を地域・楽器で検索" },
-      list: { label: "楽譜リスト", desc: "課題やパート割りをリンクで送る" },
       tuner: { label: "チューナー・メトロノーム", desc: "チューナーとメトロノームをブラウザで使う" },
       lessons: { label: "レッスン", desc: "ヴァイオリンのレッスン（大田区・出張）" },
       bowing: { label: "ボウイング・運指付け", desc: "楽譜に運指とボウイングを書き込みます" },
@@ -128,7 +127,7 @@ export const ja: Dictionary = {
       scoreTerms: { title: "楽譜の利用条件", catchCopy: "", cta: "詳しく見る" },
       webTerms: { title: "ホームページ制作の利用規約", catchCopy: "", cta: "詳しく見る" },
     },
-    thumbs: { home: "STRAURA", scores: "楽譜", lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "HP・AI導入" },
+    thumbs: { lessons: "レッスン", bowing: "運指・運弓", recording: "録音", performance: "演奏依頼", profile: "管理人", web: "HP・AI導入" },
   },
   homeScoreSearch: {
     heading: "楽譜を探す",
@@ -1597,14 +1596,11 @@ export const ja: Dictionary = {
     reload: "ページを更新",
   },
   shareList: {
-    add: "リストに追加",
-    added: "追加済み",
-    viewList: "楽譜リストを見る",
     pageTitle: "楽譜リスト",
     lead: "練習する楽譜や合奏のパートをまとめて、リンクで送れます。生徒への課題や、合奏のパート割りに使えます。",
     sharedTitle: "共有された楽譜リスト",
     sharedLead: "リンクを送った人が選んだ楽譜です。各パートの PDF をダウンロードできます。",
-    empty: "まだ楽譜がありません。作品ページの各パートにある「リストに追加」から選んでください。",
+    empty: "リストに楽譜がありません。",
     findScores: "楽譜を探す",
     whoLabel: "担当（任意）",
     whoPlaceholder: "例: 1st 田中",

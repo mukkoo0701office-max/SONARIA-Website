@@ -30,6 +30,9 @@ async function section(name, fn) {
 const beethovenWorks = catalog.works.filter((w) => w.composerId === "beethoven").length;
 const beethovenQuartets = catalog.works.filter((w) => w.composerId === "beethoven" && w.scoring === "string-quartet").length;
 
+// トップのスライドの枚数（src/data/site.ts の heroSlides。2026-12-24 に 8 枚から 6 枚へ。docs/decisions/0034）
+const HERO_TOTAL = 6;
+
 async function shot(page, name, fullPage = true) {
   // ページ全体を撮るときは、下の区画（data-reveal。画面に入ると浮かぶ）が隠れたまま写らないよう、その間だけ「動きを減らす」にする
   if (fullPage) await page.emulateMedia({ reducedMotion: "reduce" });
@@ -120,7 +123,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await shot(page, `${vpName}-ja-scrolled`, false);
   await page.mouse.wheel(0, -2000);
 
-  // スライダー: 下の小窓（1 列で流れる。aria-hidden の付いた前後の複製を除いた 8 つが本物。押すとその画像へ移り、ページは移らない）
+  // スライダー: 下の小窓（1 列で流れる。aria-hidden の付いた前後の複製を除いた 6 つが本物。押すとその画像へ移り、ページは移らない）
   const indicator = page.locator('[aria-roledescription="carousel"] ul li:not([aria-hidden]) button').nth(2);
   await indicator.click();
   await page.waitForTimeout(700);
@@ -1139,7 +1142,6 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
   });
 
-  // 2026-12-08: 楽譜リスト（作品ページで追加 → リンクを作る → 受け取った側で開く → 最下部に広告枠）
   // 事前の質問フォーム（docs/web-business/12-questionnaire.md）。確認用ビルドだけの見本（#t=demo など）で表示する
   await section("web-questions", async () => {
     const wq = `${base}/ja/business/web/apply/questions/`;
@@ -1193,18 +1195,15 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 
   await section("score-list", async () => {
-    const work = catalog.works[0].id;
+    // 2026-12-24: 入口（メニュー・作品ページの「リストに追加」）は外した。前に作ったリスト（端末に残っている物）と、送られたリンクは開ける（docs/decisions/0034）
+    const work = catalog.works[0];
+    await page.goto(`${base}/ja/scores/${work.id}/`, { waitUntil: "networkidle" });
+    check(`${vpName}: no way into the score list from the menu or a work page`, (await page.locator('a[href*="/list/"]').count()) === 0 && (await page.getByRole("button", { name: "リストに追加" }).count()) === 0);
+    const edition = work.editions[0];
+    await page.evaluate((item) => localStorage.setItem("sonaria-share-list", JSON.stringify({ items: [item] })), { w: work.id, e: edition.id, a: edition.assets[0].id });
     await page.goto(`${base}/ja/list/`, { waitUntil: "networkidle" });
-    await page.evaluate(() => localStorage.removeItem("sonaria-share-list"));
-    await page.goto(`${base}/ja/scores/${work}/`, { waitUntil: "networkidle" });
-    const add = page.getByRole("button", { name: "リストに追加" }).first();
-    await add.scrollIntoViewIfNeeded();
-    await add.click();
-    check(`${vpName}: add to list toggles`, (await page.getByRole("button", { name: "追加済み" }).first().getAttribute("aria-pressed")) === "true");
-    await page.getByRole("link", { name: "楽譜リストを見る" }).first().click();
-    await page.waitForURL(/\/list\/$/);
     await page.waitForTimeout(500);
-    check(`${vpName}: list shows the added part`, (await page.getByText("1 件", { exact: true }).count()) === 1);
+    check(`${vpName}: list shows the part kept on the device`, (await page.getByText("1 件", { exact: true }).count()) === 1);
     await page.getByLabel("担当（任意）").first().fill("1st テスト");
     await page.getByLabel("担当（任意）").first().blur();
     await page.waitForTimeout(200);
@@ -1451,7 +1450,7 @@ async function heroThumbRow(page) {
         );
         const heroHeight = (await carousel.boundingBox())?.height ?? 9999;
         const headerHeight = (await page.locator("header").first().boundingBox())?.height ?? 0;
-        check(`${width}: ${lang} hero image and thumb row fit one screen`, thumbs.length === 8 && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
+        check(`${width}: ${lang} hero image and thumb row fit one screen`, thumbs.length === HERO_TOTAL && heroHeight <= height - headerHeight, `h=${heroHeight} / ${height}-${headerHeight}`);
         check(`${width}: ${lang} hero thumb images load`, thumbs.every((t) => t.loaded));
         check(`${width}: ${lang} hero thumb names fit`, thumbs.every((t) => t.cut <= 0), thumbs.filter((t) => t.cut > 0).map((t) => `${t.name}+${t.cut}`).join(" "));
         // 小窓は 1 列で、画面の端から端まで続き、今の 1 枚が真ん中（運営者の指示。決定 0023。2 段や固定の並びに戻さない）
@@ -1472,10 +1471,10 @@ async function heroThumbRow(page) {
         check(`${width}: ${lang} hero web title is below the devices`, titleTop >= (width < 768 ? 0.33 : 0.52), titleTop.toFixed(3));
         await carousel.screenshot({ path: `${outDir}/w${width}-${lang}-hero-web-ai.png` });
         // 今の小窓（web）の 2 つ左を押すと、その画像（演奏依頼）が真ん中に来る（ページは移らない）
-        await carousel.locator("ul li:not([aria-hidden]) button").nth(5).click();
+        await carousel.locator("ul li:not([aria-hidden]) button").nth(3).click();
         await page.waitForTimeout(200);
         const slideHref = (await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden]) a').getAttribute("href")) ?? "";
-        check(`${width}: ${lang} hero thumb 6 brings performance slide`, slideHref.endsWith("/performance/") && page.url().endsWith(`/${lang}/`), slideHref);
+        check(`${width}: ${lang} hero thumb 4 brings performance slide`, slideHref.endsWith("/performance/") && page.url().endsWith(`/${lang}/`), slideHref);
       }
       await context.close();
     }
@@ -1539,10 +1538,10 @@ async function heroThumbRow(page) {
       check(`${width}: swiping the big image moves the thumb row too`, ok(d, 2) && Math.abs(d.moved.slide - 170) <= 3, say(d));
       const e1 = await swipe("thumbs", 120);
       const e2 = await swipe("thumbs", 120);
-      check(`${width}: thumb row wraps from the first to the last`, ok(e1, 1) && ok(e2, 8), `${say(e1)} ${say(e2)}`);
+      check(`${width}: thumb row wraps from the first to the last`, ok(e1, 1) && ok(e2, HERO_TOTAL), `${say(e1)} ${say(e2)}`);
       let last = e2;
-      for (let i = 0; i < 9; i++) last = await swipe("thumbs", -120);
-      check(`${width}: thumb row never ends (9 more swipes)`, ok(last, 1), say(last));
+      for (let i = 0; i < HERO_TOTAL + 1; i++) last = await swipe("thumbs", -120);
+      check(`${width}: thumb row never ends (one full round and one more)`, ok(last, 1), say(last));
       if (touch) {
         // 小窓を流している途中で 2 本目の指が大きな画像に触れても、ずれたまま固まらない（1 本目を先に離す）
         const small = await carousel.locator('ul li:not([aria-hidden]) button[aria-current="true"]').boundingBox();
@@ -1566,7 +1565,7 @@ async function heroThumbRow(page) {
         const centered = await carousel.locator('[aria-roledescription="slide"]:not([aria-hidden])').evaluate((el) => Math.round(el.getBoundingClientRect().left + el.offsetWidth / 2 - document.documentElement.clientWidth / 2));
         check(`${width}: a second finger never leaves the rows off center`, Math.abs(two.centerOff) <= 2 && Math.abs(centered) <= 2, JSON.stringify({ now: two.now, thumb: two.centerOff, slide: centered }));
         // どちらの指の扱いでも、次の確かめは 1 枚目から始める
-        for (let i = 0; i < 8 && (await state()).now !== 1; i++) await swipe("thumbs", 120);
+        for (let i = 0; i < HERO_TOTAL && (await state()).now !== 1; i++) await swipe("thumbs", 120);
       }
       // 流している途中で「離した」が届かずに切れても、元の 1 枚に戻り、ずれたまま固まらない（指は取り消し、マウスはボタンの離れた動き）
       for (const row of ["thumbs", "main"]) {
@@ -1603,7 +1602,7 @@ async function heroThumbRow(page) {
       await (touch ? page.touchscreen.tap(...press) : page.mouse.click(...press));
       await page.waitForTimeout(800);
       const f = { ...(await state()), ...(await heroThumbRow(page)) };
-      check(`${width}: pressing a thumb ${count} to the left centers it`, f.now === 9 - count && Math.abs(f.centerOff) <= 2, JSON.stringify(f));
+      check(`${width}: pressing a thumb ${count} to the left centers it`, f.now === HERO_TOTAL + 1 - count && Math.abs(f.centerOff) <= 2, JSON.stringify(f));
       check(`${width}: swipes and presses never leave the page`, page.url().endsWith("/ja/"), page.url());
       if (touch) {
         // 小窓・大きな画像の上で縦に指を動かしたら、ページがスクロールする（横に流す仕組みが、縦の動きを止めていない）。
@@ -1702,7 +1701,7 @@ async function heroThumbRow(page) {
 
     // 1. 何もしなければ、5 秒ごとに 1 枚ずつ
     const start = await nowOf(page);
-    const wrap = (n) => ((n - 1 + 8) % 8) + 1;
+    const wrap = (n) => ((n - 1 + HERO_TOTAL) % HERO_TOTAL) + 1;
     await away();
     const first = await reach(wrap(start + 1), 9000);
     const t0 = Date.now();
@@ -1789,7 +1788,7 @@ async function heroThumbRow(page) {
     await carousel.screenshot({ path: `${outDir}/desktop-hero-arrow-hover.png` });
 
     // 7. 最後の次は最初へ続く
-    await carousel.locator("ul li:not([aria-hidden]) button").nth(7).click();
+    await carousel.locator("ul li:not([aria-hidden]) button").nth(HERO_TOTAL - 1).click();
     await away();
     check("desktop: hero goes on from the last slide to the first", await reach(1, 9000));
 

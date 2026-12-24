@@ -61,7 +61,6 @@ export const it: Dictionary = {
     items: {
       scores: { label: "Cerca spartiti", desc: "Spartiti di pubblico dominio gratis" },
       teachers: { label: "Trova un insegnante", desc: "Insegnanti formati in conservatorio" },
-      list: { label: "Lista di spartiti", desc: "Invia compiti o parti assegnate con un link" },
       tuner: { label: "Accordatore e metronomo", desc: "Accordatore e metronomo nel browser" },
       lessons: { label: "Lezioni", desc: "Lezioni di violino (Ota-ku, Tokyo, e a domicilio)" },
       bowing: { label: "Arcate e diteggiature", desc: "Diteggiature e arcate scritte sul tuo spartito" },
@@ -127,7 +126,7 @@ export const it: Dictionary = {
       scoreTerms: { title: "Condizioni d'uso degli spartiti", catchCopy: "", cta: "Scopri di più" },
       webTerms: { title: "Condizioni per la creazione di siti web", catchCopy: "", cta: "Scopri di più" },
     },
-    thumbs: { home: "STRAURA", scores: "Spartiti", lessons: "Lezioni", bowing: "Diteggiature", recording: "In studio", performance: "Esibizioni", profile: "Curatore", web: "Web e IA" },
+    thumbs: { lessons: "Lezioni", bowing: "Diteggiature", recording: "In studio", performance: "Esibizioni", profile: "Curatore", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Trova spartiti",
@@ -1561,14 +1560,11 @@ export const it: Dictionary = {
     reload: "Ricarica la pagina",
   },
   shareList: {
-    add: "Aggiungi alla lista",
-    added: "Aggiunto",
-    viewList: "Vedi la lista",
     pageTitle: "Lista di spartiti",
     lead: "Raccogli spartiti da studiare o le parti di un ensemble e inviali con un solo link: per i compiti degli allievi o per assegnare le parti.",
     sharedTitle: "Lista di spartiti condivisa",
     sharedLead: "Spartiti scelti da chi ha inviato questo link. Puoi scaricare ogni parte in PDF.",
-    empty: "La lista è vuota. Usa «Aggiungi alla lista» accanto a ogni parte nella pagina di un’opera.",
+    empty: "La lista è vuota.",
     findScores: "Cerca spartiti",
     whoLabel: "Assegnato a (facoltativo)",
     whoPlaceholder: "es. 1° violino Giulia",

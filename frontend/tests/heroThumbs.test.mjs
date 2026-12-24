@@ -29,3 +29,8 @@ test("小窓は 1 列で横に流せる（2 段・固定の並びに戻してい
   assert.doesNotMatch(source, /grid-cols|flex-wrap/);
   assert.match(source, /ref=\{thumbsRef\}[^>]*rowStyle\("thumbs"[^>]*rowHandlers\("thumbs"\)/s);
 });
+
+// 運営者の指示（2026-12-24。docs/decisions/0034）: 「管理人について」と重なる「STRAURAについて」と、すぐ下の検索と重なる「楽譜を探す」は載せない
+test("スライドは 6 枚で、重なる 2 枚が戻っていない", () => {
+  assert.deepEqual(heroSlides.map((s) => s.key), ["lessons", "bowing", "recording", "performance", "profile", "web"]);
+});

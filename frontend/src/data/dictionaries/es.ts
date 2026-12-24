@@ -61,7 +61,6 @@ export const es: Dictionary = {
     items: {
       scores: { label: "Buscar partituras", desc: "Partituras de dominio público gratis" },
       teachers: { label: "Buscar profesor", desc: "Profesores formados en conservatorios" },
-      list: { label: "Lista de partituras", desc: "Envía tareas o reparto de partes por enlace" },
       tuner: { label: "Afinador y metrónomo", desc: "Afinador y metrónomo en el navegador" },
       lessons: { label: "Clases", desc: "Clases de violín (Ota-ku, Tokio, y a domicilio)" },
       bowing: { label: "Arcos y digitaciones", desc: "Digitaciones y arcos escritos en tu partitura" },
@@ -127,7 +126,7 @@ export const es: Dictionary = {
       scoreTerms: { title: "Condiciones de uso de las partituras", catchCopy: "", cta: "Más información" },
       webTerms: { title: "Condiciones de creación de sitios web", catchCopy: "", cta: "Ver más" },
     },
-    thumbs: { home: "STRAURA", scores: "Partituras", lessons: "Clases", bowing: "Digitaciones", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Web e IA" },
+    thumbs: { lessons: "Clases", bowing: "Digitaciones", recording: "Grabación", performance: "Actuaciones", profile: "Curador", web: "Web e IA" },
   },
   homeScoreSearch: {
     heading: "Buscar partituras",
@@ -1561,14 +1560,11 @@ export const es: Dictionary = {
     reload: "Recargar la página",
   },
   shareList: {
-    add: "Añadir a la lista",
-    added: "Añadido",
-    viewList: "Ver la lista",
     pageTitle: "Lista de partituras",
     lead: "Reúne partituras para practicar o las partes de un conjunto y envíalas en un solo enlace: para tareas de alumnos o para repartir partes.",
     sharedTitle: "Lista de partituras compartida",
     sharedLead: "Partituras elegidas por quien envió este enlace. Puedes descargar cada parte en PDF.",
-    empty: "Tu lista está vacía. Usa «Añadir a la lista» junto a cada parte en la página de una obra.",
+    empty: "Tu lista está vacía.",
     findScores: "Buscar partituras",
     whoLabel: "Asignado a (opcional)",
     whoPlaceholder: "p. ej. 1.º violín Ana",

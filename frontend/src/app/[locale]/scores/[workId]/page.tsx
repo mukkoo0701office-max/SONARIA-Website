@@ -28,7 +28,6 @@ import { libraryPaths } from "@/data/scores/paths";
 import { filtersToSearch } from "@/lib/scores/filters";
 import type { Work } from "@/data/scores/types";
 import { pagePaths } from "@/data/site";
-import { toolPaths } from "@/data/tools";
 import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { musicalKeyName } from "@/lib/scores/musicalKey";
 import { withBasePath } from "@/lib/paths";
@@ -344,8 +343,7 @@ export default async function WorkPage({ params }: Props) {
                         bytes={a.bytes}
                         preview={a.preview}
                         locale={locale}
-                        listItem={{ w: work.id, e: e.id, a: a.id }}
-                        listHref={localizedPath(locale, toolPaths.list)}
+                        workId={work.id}
                         headingLevel={multi ? 5 : 4}
                       />
                     ))}

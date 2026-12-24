@@ -952,9 +952,6 @@ export type Dictionary = {
   };
   // 楽譜リスト（2026-12-08）。{n}・{bpm}・{ref} は画面で置き換える
   shareList: {
-    add: string;
-    added: string;
-    viewList: string;
     pageTitle: string;
     lead: string;
     sharedTitle: string;

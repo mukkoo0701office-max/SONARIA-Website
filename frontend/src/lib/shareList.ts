@@ -65,14 +65,10 @@ export function loadList(): ShareList {
 export function saveList(list: ShareList) {
   try {
     window.localStorage.setItem(LIST_STORAGE_KEY, JSON.stringify(cleanList(list)));
-    // 同じタブの別の部品（作品ページの追加ボタンなど）にも知らせる
-    window.dispatchEvent(new Event("sonaria-share-list"));
   } catch {
     // 保存できない環境（プライベートブラウズなど）では何もしない
   }
 }
-
-export const sameFile = (x: ListItem, y: { w: string; e: string; a: string }) => x.w === y.w && x.e === y.e && x.a === y.a;
 
 /** 楽譜リストの画面が使う作品の索引（/data/{言語}/list-index.json） */
 export type ListIndex = Record<string, { t: string; c: string; u: string; e: Record<string, { l: string; a: Record<string, [label: string, url: string, pages: number]> }> }>;

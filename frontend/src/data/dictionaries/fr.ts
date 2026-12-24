@@ -61,7 +61,6 @@ export const fr: Dictionary = {
     items: {
       scores: { label: "Trouver des partitions", desc: "Partitions du domaine public à télécharger gratuitement" },
       teachers: { label: "Trouver un professeur", desc: "Professeurs formés en conservatoire" },
-      list: { label: "Liste de partitions", desc: "Envoyer devoirs ou répartition des parties par lien" },
       tuner: { label: "Accordeur et métronome", desc: "Accordeur et métronome dans le navigateur" },
       lessons: { label: "Cours", desc: "Cours de violon (Ota-ku, Tokyo, et à domicile)" },
       bowing: { label: "Coups d’archet et doigtés", desc: "Doigtés et coups d’archet notés sur votre partition" },
@@ -127,7 +126,7 @@ export const fr: Dictionary = {
       scoreTerms: { title: "Conditions d'utilisation des partitions", catchCopy: "", cta: "En savoir plus" },
       webTerms: { title: "Conditions de création de site web", catchCopy: "", cta: "En savoir plus" },
     },
-    thumbs: { home: "STRAURA", scores: "Partitions", lessons: "Cours", bowing: "Doigtés", recording: "Studio", performance: "Prestations", profile: "Responsable", web: "Web & IA" },
+    thumbs: { lessons: "Cours", bowing: "Doigtés", recording: "Studio", performance: "Prestations", profile: "Responsable", web: "Web & IA" },
   },
   homeScoreSearch: {
     heading: "Trouver des partitions",
@@ -1561,14 +1560,11 @@ export const fr: Dictionary = {
     reload: "Actualiser la page",
   },
   shareList: {
-    add: "Ajouter à la liste",
-    added: "Ajouté",
-    viewList: "Voir la liste",
     pageTitle: "Liste de partitions",
     lead: "Rassemblez des partitions à travailler ou les parties d’un ensemble et envoyez-les en un seul lien — pour les devoirs des élèves ou la répartition des parties.",
     sharedTitle: "Liste de partitions partagée",
     sharedLead: "Partitions choisies par la personne qui a envoyé ce lien. Chaque partie peut être téléchargée en PDF.",
-    empty: "Votre liste est vide. Utilisez « Ajouter à la liste » à côté de chaque partie sur une page d’œuvre.",
+    empty: "Votre liste est vide.",
     findScores: "Trouver des partitions",
     whoLabel: "Attribué à (facultatif)",
     whoPlaceholder: "ex. 1er violon Léa",

@@ -64,8 +64,7 @@ export const headerNav: readonly PageKey[] = [
 // "web" はホームページ制作・AI導入（Web 事業）。日本語・英語のページしかないため、ほかの言語では英語のページへ（ピックアップと同じ）
 export type HeroSlideKey = PageKey | "web";
 export const heroSlides: readonly { key: HeroSlideKey; image: ImageKey }[] = [
-  { key: "home", image: "home" },
-  { key: "scores", image: "scores" },
+  // 2026-12-24 運営者の指示（docs/decisions/0034）: 「STRAURAについて」（key: home）は「管理人について」と、「楽譜を探す」はすぐ下の検索と重なるので外した
   // 2026-12-03: 管理人のレッスンを有料サービスの先頭にする（運営者の決定）
   { key: "lessons", image: "lessons" },
   { key: "bowing", image: "bowing" },

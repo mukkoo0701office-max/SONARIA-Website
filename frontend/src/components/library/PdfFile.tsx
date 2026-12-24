@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import AddToListButton from "@/components/tools/AddToListButton";
 import { trackEvent } from "@/lib/analytics";
 import { getDictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
@@ -16,8 +15,7 @@ type Props = {
   bytes: number;
   preview?: { file: string; width: number; height: number } | null;
   locale: Locale; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
-  listItem?: { w: string; e: string; a: string }; // 楽譜リストに入れるときの ID（2026-12-08）
-  listHref?: string;
+  workId: string; // ダウンロードの計測に付ける作品の ID
   headingLevel?: 4 | 5; // ファイル名の見出しの階層。楽器違いの版がある作品は、楽器（h3）→版（h4）の下なので 5
 };
 
@@ -27,9 +25,8 @@ function formatSize(bytes: number): string {
 
 // 1 ファイル（1 パート）の表示。PDF は「プレビュー」を押すまで読み込まない（通信量と表示速度のため）。
 // 1 ページ目の画像があれば先に表示する（幅・高さを指定してレイアウトのずれを防ぐ）
-export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale, listItem, listHref, headingLevel = 4 }: Props) {
+export default function PdfFile({ label, file, remote, filename, pages, bytes, preview, locale, workId, headingLevel = 4 }: Props) {
   const t = getDictionary(locale).library.work;
-  const sl = getDictionary(locale).shareList;
   const [open, setOpen] = useState(false);
   // PDF はサイトに含めず、本番も確認用も配信元の URL から取得する（data/scores/catalog.ts の usesRemotePdf）。
   // GitHub のリリースから配るときはブラウザ内表示ができない（必ずダウンロードになる）ため、配信元の URL を使うときはプレビュー・ブラウザで開くを出さない
@@ -82,16 +79,10 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
               </a>
             )}
             {/* 2026-12-13 運営者の指示: ダウンロードは必ず別のタブで開く（今のページから離れない） */}
-            <a href={src} target="_blank" rel="noopener" onClick={() => trackEvent("score_download", { item_id: listItem?.w, part: label })} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
+            <a href={src} target="_blank" rel="noopener" onClick={() => trackEvent("score_download", { item_id: workId, part: label })} className="rounded-button border border-navy bg-navy px-3 py-2 text-[12px] font-semibold text-white hover:brightness-95">
               {t.download}
             </a>
           </div>
-          {listItem && listHref && (
-            // ダウンロードのボタンと間をあけ、別の行に置く（押し間違いを防ぐ）
-            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-2.5">
-              <AddToListButton item={listItem} listHref={listHref} copy={{ add: sl.add, added: sl.added, viewList: sl.viewList }} />
-            </div>
-          )}
         </div>
       </div>
       {open && <iframe id={frameId} src={src} title={t.iframeTitle(label)} className="mt-3 h-[75vh] w-full rounded border border-line bg-white" />}

@@ -41,10 +41,10 @@ const WHEEL_REPUSH_MS = 400;
 const WHEEL_REPUSH_RATIO = 3;
 const WHEEL_REPUSH_COUNT = 2;
 
-// スライドの遷移先。「ホーム」のスライドはトップ自身ではなく「STRAURAについて」へ案内する
+// スライドの遷移先。
 // 「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
 const slideHref = (key: HeroSlideKey, locale: Locale) =>
-  key === "web" ? navGroupHref("web", locale) : localizedPath(locale, key === "home" ? pagePaths.about : key === "profile" ? curatorPath : pagePaths[key]);
+  key === "web" ? navGroupHref("web", locale) : localizedPath(locale, key === "profile" ? curatorPath : pagePaths[key]);
 
 type Row = "main" | "thumbs";
 

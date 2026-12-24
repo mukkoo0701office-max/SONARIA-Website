@@ -61,7 +61,6 @@ export const de: Dictionary = {
     items: {
       scores: { label: "Noten suchen", desc: "Gemeinfreie Noten kostenlos herunterladen" },
       teachers: { label: "Lehrkraft finden", desc: "Lehrkräfte mit Musikhochschulstudium suchen" },
-      list: { label: "Notenliste", desc: "Aufgaben oder Stimmenlisten als Link senden" },
       tuner: { label: "Stimmgerät & Metronom", desc: "Stimmgerät und Metronom im Browser" },
       lessons: { label: "Unterricht", desc: "Geigenunterricht (Ota-ku, Tokio, und Hausbesuch)" },
       bowing: { label: "Striche & Fingersätze", desc: "Fingersätze und Striche in Ihren Noten" },
@@ -127,7 +126,7 @@ export const de: Dictionary = {
       scoreTerms: { title: "Nutzungsbedingungen für Noten", catchCopy: "", cta: "Mehr erfahren" },
       webTerms: { title: "Bedingungen für Website-Erstellung", catchCopy: "", cta: "Mehr erfahren" },
     },
-    thumbs: { home: "STRAURA", scores: "Noten", lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Web & KI" },
+    thumbs: { lessons: "Unterricht", bowing: "Fingersätze", recording: "Aufnahmen", performance: "Auftritte", profile: "Kurator", web: "Web & KI" },
   },
   homeScoreSearch: {
     heading: "Noten finden",
@@ -1561,14 +1560,11 @@ export const de: Dictionary = {
     reload: "Seite neu laden",
   },
   shareList: {
-    add: "Zur Liste hinzufügen",
-    added: "Hinzugefügt",
-    viewList: "Notenliste ansehen",
     pageTitle: "Notenliste",
     lead: "Stellen Sie Übungsnoten oder Ensemblestimmen zusammen und senden Sie sie als einen Link – für Aufgaben an Schüler oder die Stimmenverteilung im Ensemble.",
     sharedTitle: "Geteilte Notenliste",
     sharedLead: "Von der Person ausgewählte Noten, die diesen Link gesendet hat. Jede Stimme kann als PDF heruntergeladen werden.",
-    empty: "Ihre Liste ist leer. Nutzen Sie „Zur Liste hinzufügen“ bei jeder Stimme auf einer Werkseite.",
+    empty: "Ihre Liste ist leer.",
     findScores: "Noten finden",
     whoLabel: "Zuständig (optional)",
     whoPlaceholder: "z. B. 1. Vl. Anna",

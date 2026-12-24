@@ -61,7 +61,6 @@ export const en: Dictionary = {
     items: {
       scores: { label: "Find scores", desc: "Download public-domain scores for free" },
       teachers: { label: "Find a teacher", desc: "Search teachers trained at music colleges" },
-      list: { label: "Score List", desc: "Send assignments or part lists as a link" },
       tuner: { label: "Tuner & Metronome", desc: "Tuner and metronome in your browser" },
       lessons: { label: "Lessons", desc: "Violin lessons (Ota-ku, Tokyo, and home visits)" },
       bowing: { label: "Bowing & fingering", desc: "Fingerings and bowings written into your score" },
@@ -127,7 +126,7 @@ export const en: Dictionary = {
       scoreTerms: { title: "Score terms of use", catchCopy: "", cta: "Learn more" },
       webTerms: { title: "Website production terms", catchCopy: "", cta: "Learn more" },
     },
-    thumbs: { home: "STRAURA", scores: "Scores", lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Web & AI" },
+    thumbs: { lessons: "Lessons", bowing: "Fingerings", recording: "Recording", performance: "Performance", profile: "Curator", web: "Web & AI" },
   },
   homeScoreSearch: {
     heading: "Find Scores",
@@ -1565,14 +1564,11 @@ export const en: Dictionary = {
     reload: "Reload page",
   },
   shareList: {
-    add: "Add to list",
-    added: "Added",
-    viewList: "View score list",
     pageTitle: "Score List",
     lead: "Collect practice scores or ensemble parts and send them as one link — for students' assignments or for assigning parts in an ensemble.",
     sharedTitle: "Shared score list",
     sharedLead: "Scores chosen by the person who sent this link. You can download each part as a PDF.",
-    empty: "Your list is empty. Use “Add to list” next to each part on a work page.",
+    empty: "Your list is empty.",
     findScores: "Find scores",
     whoLabel: "Assigned to (optional)",
     whoPlaceholder: "e.g. 1st Alex",
