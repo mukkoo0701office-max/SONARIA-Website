@@ -206,6 +206,8 @@ export type Dictionary = {
     emptyTitle: string;
     emptyBody: string;
     showAll: string;
+    filterToggle: string;
+    filterActive: (n: number) => string;
     // スマホで絞り込みを折りたたむボタン（2026-12-05）と、開いた絞り込みの下の「結果を見る」ボタン
     genre: string;
     genreOptions: Record<ScoreGenre, string>;

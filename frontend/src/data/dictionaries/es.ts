@@ -243,6 +243,8 @@ export const es: Dictionary = {
     emptyTitle: "Ninguna partitura coincide con estos filtros.",
     emptyBody: "Cambia los filtros o muestra todas las partituras.",
     showAll: "Mostrar todas las partituras",
+    filterToggle: "Filtros",
+    filterActive: (n) => ` (${n} seleccionados)`,
     genre: "Género",
     genreOptions: { sonata: "Sonata", concerto: "Concierto", chamber: "Música de cámara", suite: "Suite", variations: "Variaciones", etude: "Estudio", piece: "Pieza breve", symphony: "Sinfonía", other: "Otros" },
     players: "Intérpretes",

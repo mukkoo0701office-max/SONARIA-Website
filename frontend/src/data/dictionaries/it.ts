@@ -243,6 +243,8 @@ export const it: Dictionary = {
     emptyTitle: "Nessuno spartito corrisponde a questi filtri.",
     emptyBody: "Modifica i filtri o mostra tutti gli spartiti.",
     showAll: "Mostra tutti gli spartiti",
+    filterToggle: "Filtri",
+    filterActive: (n) => ` (${n} selezionati)`,
     genre: "Genere",
     genreOptions: { sonata: "Sonata", concerto: "Concerto", chamber: "Musica da camera", suite: "Suite", variations: "Variazioni", etude: "Studio", piece: "Brano breve", symphony: "Sinfonia", other: "Altro" },
     players: "Esecutori",

@@ -243,6 +243,8 @@ export const de: Dictionary = {
     emptyTitle: "Keine Noten passen zu diesen Filtern.",
     emptyBody: "Ändern Sie die Filter oder zeigen Sie alle Noten an.",
     showAll: "Alle Noten anzeigen",
+    filterToggle: "Filter",
+    filterActive: (n) => ` (${n} ausgewählt)`,
     genre: "Gattung",
     genreOptions: { sonata: "Sonate", concerto: "Konzert", chamber: "Kammermusik", suite: "Suite", variations: "Variationen", etude: "Etüde", piece: "Kleines Stück", symphony: "Sinfonie", other: "Sonstige" },
     players: "Spieler",

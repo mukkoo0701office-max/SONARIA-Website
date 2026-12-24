@@ -243,6 +243,8 @@ export const fr: Dictionary = {
     emptyTitle: "Aucune partition ne correspond à ces filtres.",
     emptyBody: "Modifiez les filtres ou affichez toutes les partitions.",
     showAll: "Afficher toutes les partitions",
+    filterToggle: "Filtres",
+    filterActive: (n) => ` (${n} sélectionné(s))`,
     genre: "Genre",
     genreOptions: { sonata: "Sonate", concerto: "Concerto", chamber: "Musique de chambre", suite: "Suite", variations: "Variations", etude: "Étude", piece: "Pièce courte", symphony: "Symphonie", other: "Autre" },
     players: "Musiciens",

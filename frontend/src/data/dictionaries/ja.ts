@@ -244,6 +244,8 @@ export const ja: Dictionary = {
     emptyTitle: "条件に一致する楽譜がありません。",
     emptyBody: "検索条件を変更するか、すべての楽譜を表示してください。",
     showAll: "すべての楽譜を表示",
+    filterToggle: "絞り込み",
+    filterActive: (n) => `（${n} 件選択中）`,
     genre: "種類",
     genreOptions: { sonata: "ソナタ", concerto: "協奏曲", chamber: "室内楽曲", suite: "組曲", variations: "変奏曲", etude: "練習曲", piece: "小品", symphony: "交響曲", other: "その他" },
     players: "演奏人数",

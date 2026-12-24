@@ -243,6 +243,8 @@ export const en: Dictionary = {
     emptyTitle: "No scores match these filters.",
     emptyBody: "Change the filters or show all scores.",
     showAll: "Show all scores",
+    filterToggle: "Filters",
+    filterActive: (n) => ` (${n} selected)`,
     genre: "Type",
     genreOptions: { sonata: "Sonata", concerto: "Concerto", chamber: "Chamber music", suite: "Suite", variations: "Variations", etude: "Étude", piece: "Short piece", symphony: "Symphony", other: "Other" },
     players: "Players",
