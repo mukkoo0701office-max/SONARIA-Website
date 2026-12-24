@@ -188,7 +188,7 @@ function CommentForm({ workId, locale, review, onSent }: { workId: string; local
   return (
     <form onSubmit={submit} noValidate className="relative mt-4 grid gap-4 rounded-card border border-line bg-card p-4 sm:p-5">
       <div>
-        <label htmlFor={`${uid}-name`} className="text-[14px] font-semibold">
+        <label htmlFor={`${uid}-name`} className="block text-[14px] font-semibold">
           {t.nameLabel}
         </label>
         <input
@@ -205,7 +205,7 @@ function CommentForm({ workId, locale, review, onSent }: { workId: string; local
         />
       </div>
       <div>
-        <label htmlFor={`${uid}-body`} className="text-[14px] font-semibold">
+        <label htmlFor={`${uid}-body`} className="block text-[14px] font-semibold">
           {t.bodyLabel}
         </label>
         <textarea

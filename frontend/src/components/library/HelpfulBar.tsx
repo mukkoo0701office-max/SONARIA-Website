@@ -58,7 +58,8 @@ export default function HelpfulBar({ workId, locale }: Props) {
             type="button"
             onClick={toggle}
             aria-pressed={pressed}
-            className={`tactile inline-flex min-h-11 items-center gap-2 rounded-full border border-navy px-4 text-[14px] font-semibold ${pressed ? "bg-navy text-white" : "bg-card text-navy hover:bg-subtle"}`}
+            // 色はすぐ切り替える（面の色だけがゆっくり変わると、その間、白い文字が白い面に重なって消えて見える）
+            className={`tactile inline-flex [transition:transform_.15s_ease-out,box-shadow_.15s_ease-out] min-h-11 items-center gap-2 rounded-full border border-navy px-4 text-[14px] font-semibold ${pressed ? "bg-navy text-white" : "bg-card text-navy hover:bg-subtle"}`}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-[18px] w-[18px] stroke-current ${pressed ? "fill-current" : "fill-none"}`} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7.5 10.5 11 3.6c1.5 0 2.6 1.1 2.6 2.6v3.3h4.9a2 2 0 0 1 2 2.4l-1.3 6.8a2 2 0 0 1-2 1.7H7.5z" />

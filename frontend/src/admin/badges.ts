@@ -7,15 +7,19 @@ export type BadgeCounts = { dashboard: number; inquiries: number; calendar: numb
 // 案件の一覧で対応するもの（講師登録は「講師」の画面で）
 const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual", "lesson_offer_waiting", "web_questions_answered", "web_questions_reminder"]);
 
-export function countBadges(list: Pick<NextAction, "code" | "urgent">[]): BadgeCounts {
-  const n = (f: (a: Pick<NextAction, "code">) => boolean) => list.filter(f).length;
+type Item = Pick<NextAction, "code" | "urgent"> & { ref?: string | null };
+/** 1 行が何件分か。楽譜のコメントだけは、何件あっても 1 行にまとめて件数を ref に入れてくる（「楽譜の反応」の確認待ちの数と合わせる） */
+const size = (a: Item) => (a.code === "score_comment_waiting" ? Number(a.ref) || 1 : 1);
+
+export function countBadges(list: Item[]): BadgeCounts {
+  const n = (f: (a: Item) => boolean) => list.filter(f).reduce((sum, a) => sum + size(a), 0);
   const students = n((a) => a.code === "student_new");
   const teachers = n((a) => a.code === "teacher_new");
   // 広告の確認待ち（顧問・広告枠の画面）。これまでどこにも数えておらず、ホームの合計とずれていた（2026-12-21）
   const advisory = n((a) => a.code === "ad_review_waiting");
   const reactions = n((a) => a.code === "score_comment_waiting");
   return {
-    dashboard: list.length,
+    dashboard: n(() => true),
     inquiries: n((a) => CASE_CODES.has(a.code)),
     // カレンダーで確定できる【希望】（照合できた予約申請）
     calendar: n((a) => a.code === "lesson_request_new"),

@@ -8,6 +8,7 @@ import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSoft, caseTone } from "../theme";
+import { countBadges } from "../badges";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
 
 export default function DashboardView() {
@@ -66,7 +67,7 @@ export default function DashboardView() {
         {/* やること: いちばん上。押すとその案件の画面へ */}
         <section aria-labelledby="next-title" className="mb-5">
           <h2 id="next-title" className="mb-2 text-[17px] font-bold">
-            {t.dashboard.nextCount(next.data?.length ?? 0)}
+            {t.dashboard.nextCount(countBadges(next.data ?? []).dashboard)}
           </h2>
           {next.data && next.data.length === 0 ? (
             <p className="rounded-card border border-line bg-card px-4 py-4 text-[14px] text-muted">{t.dashboard.nextEmpty}</p>
