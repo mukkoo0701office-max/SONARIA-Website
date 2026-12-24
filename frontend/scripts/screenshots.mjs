@@ -1629,6 +1629,58 @@ async function heroThumbRow(page) {
   });
 }
 
+// とても広い画面で離れた小窓を押しても、動いている途中も、大きな画像と小窓の列の両端が途切れない（枚数が減ると複製が足りなくなる。docs/decisions/0034）
+{
+  await section("hero-wide", async () => {
+    for (const width of [2560, 3840]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+      const carousel = page.locator('[aria-roledescription="carousel"]');
+      await carousel.locator('button[aria-label="自動再生を停止"]').click();
+      const real = carousel.locator("ul li:not([aria-hidden]) button");
+      const nowOf = () => real.evaluateAll((els) => els.findIndex((el) => el.getAttribute("aria-current") === "true") + 1);
+      const press = async (count) => {
+        const row = await carousel.locator("ul").boundingBox();
+        // 押してから動き終わるまでの間、毎コマ、両方の列の端を測る
+        const measured = page.evaluate(
+          () =>
+            new Promise((done) => {
+              const box = document.querySelector('[aria-roledescription="carousel"]');
+              const rows = [box.querySelector('[aria-roledescription="slide"]').parentElement, box.querySelector("ul")];
+              const until = performance.now() + 1200;
+              let gap = 0;
+              const tick = () => {
+                for (const r of rows) gap = Math.max(gap, r.firstElementChild.getBoundingClientRect().left, document.documentElement.clientWidth - r.lastElementChild.getBoundingClientRect().right);
+                if (performance.now() < until) requestAnimationFrame(tick);
+                else done(Math.round(gap));
+              };
+              tick();
+            }),
+        );
+        await page.mouse.click(width / 2 + 196 * count, row.y + row.height / 3);
+        return measured;
+      };
+      for (let i = 0; i < HERO_TOTAL && (await nowOf()) !== 1; i++) {
+        await carousel.locator('button[aria-label="前のスライド"]').click();
+        await page.waitForTimeout(900);
+      }
+      const left = await press(-5);
+      const afterLeft = await nowOf();
+      for (let i = 0; i < HERO_TOTAL && (await nowOf()) !== HERO_TOTAL; i++) {
+        await carousel.locator('button[aria-label="次のスライド"]').click();
+        await page.waitForTimeout(900);
+      }
+      const right = await press(5);
+      const afterRight = await nowOf();
+      const wrap = (n) => ((n - 1 + HERO_TOTAL * 2) % HERO_TOTAL) + 1;
+      check(`${width}: pressing a far thumb never shows the end of the rows`, left === 0 && right === 0 && afterLeft === wrap(1 - 5) && afterRight === wrap(HERO_TOTAL + 5), JSON.stringify({ left, right, afterLeft, afterRight }));
+      await carousel.screenshot({ path: `${outDir}/w${width}-hero-wide.png` });
+      await context.close();
+    }
+  });
+}
+
 // トップのスライドの自動送りと、パソコンでのめくり方（2026-12-24。docs/decisions/0029）
 {
   await section("hero-auto", async () => {
@@ -1788,7 +1840,11 @@ async function heroThumbRow(page) {
     await carousel.screenshot({ path: `${outDir}/desktop-hero-arrow-hover.png` });
 
     // 7. 最後の次は最初へ続く
-    await carousel.locator("ul li:not([aria-hidden]) button").nth(HERO_TOTAL - 1).click();
+    for (let i = 0; i < HERO_TOTAL && (await nowOf(page)) !== HERO_TOTAL; i++) {
+      await carousel.locator('button[aria-label="前のスライド"]').click();
+      await page.waitForTimeout(900);
+    }
+    check("desktop: previous arrow reaches the last slide", (await nowOf(page)) === HERO_TOTAL, String(await nowOf(page)));
     await away();
     check("desktop: hero goes on from the last slide to the first", await reach(1, 9000));
 

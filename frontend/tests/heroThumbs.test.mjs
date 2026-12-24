@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { heroSlides, heroThumbSrc } from "../src/data/site.ts";
+import { navGroups } from "../src/data/navigation.ts";
 import { ja } from "../src/data/dictionaries/ja.ts";
 import { en } from "../src/data/dictionaries/en.ts";
 import { de } from "../src/data/dictionaries/de.ts";
@@ -33,4 +34,8 @@ test("小窓は 1 列で横に流せる（2 段・固定の並びに戻してい
 // 運営者の指示（2026-12-24。docs/decisions/0034）: 「管理人について」と重なる「STRAURAについて」と、すぐ下の検索と重なる「楽譜を探す」は載せない
 test("スライドは 6 枚で、重なる 2 枚が戻っていない", () => {
   assert.deepEqual(heroSlides.map((s) => s.key), ["lessons", "bowing", "recording", "performance", "profile", "web"]);
+});
+
+test("「楽譜リスト」がメニューに戻っていない（docs/decisions/0034）", () => {
+  assert.ok(!navGroups.some((g) => g.items.includes("list")));
 });

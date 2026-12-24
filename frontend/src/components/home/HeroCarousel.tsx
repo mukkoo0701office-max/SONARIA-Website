@@ -19,7 +19,7 @@ import { withBasePath } from "@/lib/paths";
 //   スマホ・タブレットの指での動きは変えない（自動では進まない）
 // - パソコンでは、マウスでつかんで引く・トラックパッドで横に送る・左右の画像を押す・矢印・小窓の、どれでもめくれる
 // - 大きな画像も小窓も、指で流すとその列だけがついて動き、離すと 1 枚進んで、もう片方も一緒に動く
-// - 前後に複製の組を並べ、端の組に来たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
+// - 前後に複製の組を並べ、真ん中の組から出たら見えないうちに真ん中の組へ戻して、終わりなくループさせる
 // - 小窓は「どんなサービスがあるか」が一目で分かる入口。専用の切り抜きに短い名前を添える。
 //   押すとその画像へ移り、大きな画像の説明とボタンから各ページへ進む（説明を読む前に飛ばさない）
 
@@ -41,10 +41,15 @@ const WHEEL_REPUSH_MS = 400;
 const WHEEL_REPUSH_RATIO = 3;
 const WHEEL_REPUSH_COUNT = 2;
 
-// スライドの遷移先。
-// 「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
+// スライドの遷移先。「ホームページ制作・AI導入」は、個人向け・企業向け・顧問を選べる入口のページへ（ヘッダーの「Web・AI」と同じ行き先）
 const slideHref = (key: HeroSlideKey, locale: Locale) =>
   key === "web" ? navGroupHref("web", locale) : localizedPath(locale, key === "profile" ? curatorPath : pagePaths[key]);
+
+// 大きな画像に並べる組の数（真ん中の 1 組が本物で、ほかは複製）。
+// 6 枚（2026-12-24 から。docs/decisions/0034）でも、幅 3840px の画面で離れた小窓を押したときに端が途切れない数にする
+const SETS = 5;
+// 連打などで端から 4 枚以内に着きそうなときは、先に真ん中の側へ戻す（4 枚ぶん＝片側 2897px は、いつも外側に残る）
+const EDGE_ITEMS = 4;
 
 type Row = "main" | "thumbs";
 
@@ -52,14 +57,15 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.hero;
   const total = heroSlides.length;
-  // 複製の組・本物の組・複製の組の 3 組を並べる。本物の組は total〜2*total-1
-  const loop = [...heroSlides, ...heroSlides, ...heroSlides];
+  // 本物の組は base〜base+total-1
+  const base = total * Math.floor(SETS / 2);
+  const loop = Array.from({ length: SETS }, () => heroSlides).flat();
   const last = loop.length - 1;
   // 小窓は小さく、広い画面では左右に何個も見えるので、さらに外側へ 1 組ずつ足す（どの位置でも端が途切れない）。
   // 小窓 k は、大きな画像の k - total と同じ位置
   const thumbLoop = [...heroSlides, ...loop, ...heroSlides];
 
-  const [pos, setPos] = useState(total);
+  const [pos, setPos] = useState(base);
   const [animate, setAnimate] = useState(true);
   const [dragged, setDragged] = useState<{ row: Row; x: number } | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -91,10 +97,10 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       const link = trackRef.current.children[pos]?.querySelector("a");
       if (link && link !== focused) link.focus({ preventScroll: true });
     } else if (thumbsRef.current?.contains(focused)) {
-      const button = thumbsRef.current.children[total * 2 + current]?.querySelector("button");
+      const button = thumbsRef.current.children[total + base + current]?.querySelector("button");
       if (button && button !== focused) button.focus({ preventScroll: true });
     }
-  }, [pos, current, total]);
+  }, [pos, current, total, base]);
 
   // 「動きを減らす」設定なら、動きのアニメーションを付けない
   useEffect(() => {
@@ -136,12 +142,12 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       setSlow(auto);
       if (reduceMotion) {
         // アニメーションが無いので、本物の組の中の同じ画像へそのまま移す
-        setPos(total + (((target % total) + total) % total));
+        setPos(base + (((target % total) + total) % total));
         return;
       }
-      if (target < 1 || target > last - 1) {
-        // 連打で端に着きそうなときは、先に真ん中の組へ戻してから動かす（いちばん端では、隣にのぞく画像が無いため）
-        const shift = target < 1 ? total : -total;
+      if (target < EDGE_ITEMS || target > last - EDGE_ITEMS) {
+        // 連打で端に近づいたときは、先に真ん中の側へ 1 組ぶん戻してから動かす（端では、広い画面で隣にのぞく画像が足りなくなるため）
+        const shift = target < EDGE_ITEMS ? total : -total;
         setAnimate(false);
         setPos(pos + shift);
         requestAnimationFrame(() =>
@@ -155,7 +161,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
       setAnimate(true);
       setPos(target);
     },
-    [last, pos, reduceMotion, total],
+    [base, last, pos, reduceMotion, total],
   );
 
   // 自動で次へ。手で動かすと pos が変わるので、数え直しになる（動かした直後にすぐ進まない）
@@ -217,8 +223,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
   // 動き終わって複製の組にいたら、真ん中の組の同じ画像へ見えないまま戻す
   function handleTransitionEnd(event: React.TransitionEvent) {
     if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
-    if (pos < total) jumpTo(pos + total);
-    else if (pos >= total * 2) jumpTo(pos - total);
+    if (pos < base || pos >= base + total) jumpTo(base + current);
   }
 
   // 1 枚ぶんの移動量（px）。スワイプの判定に使う
@@ -376,7 +381,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
             const copy = t.slides[slide.key];
             const image = siteImages[slide.image];
             const active = k === pos;
-            const real = k >= total && k < total * 2;
+            const real = k >= base && k < base + total;
             return (
               <div
                 key={k}
@@ -409,8 +414,8 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
                       height={image.height}
                       alt={real ? dict.images.alt[slide.image] : ""}
                       draggable={false}
-                      loading={k >= total - 1 && k <= total + 1 ? "eager" : "lazy"}
-                      fetchPriority={k === total ? "high" : "auto"}
+                      loading={k >= base - 1 && k <= base + 1 ? "eager" : "lazy"}
+                      fetchPriority={k === base ? "high" : "auto"}
                       decoding="async"
                       style={image.focus ? { objectPosition: image.focus } : undefined}
                       className="aspect-square w-full object-cover md:aspect-video"
@@ -468,7 +473,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
         >
           {thumbLoop.map((slide, k) => {
             const i = k % total;
-            const real = k >= total * 2 && k < total * 3;
+            const real = k >= base + total && k < base + total * 2;
             const name = t.thumbs[slide.key];
             return (
               <li key={k} className="w-[var(--w)] shrink-0" aria-hidden={real ? undefined : true}>

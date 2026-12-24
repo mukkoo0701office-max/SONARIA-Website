@@ -86,7 +86,8 @@ export default function ShareListView({ copy, locale, links, ad }: { copy: Copy;
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-bold text-navy sm:text-3xl">{shared ? copy.sharedTitle : copy.pageTitle}</h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{shared ? copy.sharedLead : copy.lead}</p>
+      {/* 作品ページの「リストに追加」は外したので（docs/decisions/0034）、空のときは作り方の説明を出さない */}
+      {list.items.length > 0 && <p className="mt-2 text-sm leading-relaxed text-muted">{shared ? copy.sharedLead : copy.lead}</p>}
 
       {indexError && (
         <p role="alert" className="mt-6 rounded-card border border-error bg-error-bg p-4 text-sm text-error">
