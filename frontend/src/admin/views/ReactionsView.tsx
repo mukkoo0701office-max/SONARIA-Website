@@ -26,6 +26,7 @@ export default function ReactionsView() {
   const [showAll, setShowAll] = useState(false);
   const d = data.data;
   const n = (v: number) => fmtNumber(v, locale);
+  const languages = new Intl.DisplayNames([locale], { type: "language" }); // どの言語のページから書かれたか（「日本語」「英語」）
   const list = d?.comments.filter((c) => c.status === filter) ?? [];
   const rows = d ? (showAll ? d.helpful : d.helpful.slice(0, TOP)) : [];
   const titleOf = (id: string) => works?.get(id)?.title ?? id;
@@ -81,7 +82,7 @@ export default function ReactionsView() {
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted">
                         <span className="[overflow-wrap:anywhere]">{c.name ?? t.noName}</span>
                         <span>{fmtDate(c.createdAt, locale, true)}</span>
-                        <Badge>{c.locale.toUpperCase()}</Badge>
+                        <Badge>{languages.of(c.locale)}</Badge>
                       </p>
                       <p lang={c.locale} className="mt-2 max-w-[68ch] whitespace-pre-line text-[14px] leading-relaxed [overflow-wrap:anywhere]">
                         {c.body}
