@@ -104,3 +104,7 @@ verify_jwt = false
 # ホームページ制作の事前の質問フォーム（公開。関数の中で Origin・合言葉の形・回数制限を確かめる。docs/web-business/12-questionnaire.md）
 [functions.web-questions]
 verify_jwt = false
+
+# 楽譜の作品ページの「役に立った」とコメント（公開。関数の中で Origin・中身・回数制限を確かめる。決定 0033）
+[functions.score-feedback]
+verify_jwt = false

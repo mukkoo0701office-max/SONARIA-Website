@@ -8,6 +8,7 @@ import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSoft, caseTone } from "../theme";
+import { countBadges } from "../badges";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
 
 export default function DashboardView() {
@@ -66,7 +67,7 @@ export default function DashboardView() {
         {/* やること: いちばん上。押すとその案件の画面へ */}
         <section aria-labelledby="next-title" className="mb-5">
           <h2 id="next-title" className="mb-2 text-[17px] font-bold">
-            {t.dashboard.nextCount(next.data?.length ?? 0)}
+            {t.dashboard.nextCount(countBadges(next.data ?? []).dashboard)}
           </h2>
           {next.data && next.data.length === 0 ? (
             <p className="rounded-card border border-line bg-card px-4 py-4 text-[14px] text-muted">{t.dashboard.nextEmpty}</p>
@@ -79,7 +80,7 @@ export default function DashboardView() {
                       <span className="block truncate text-[16px] font-semibold">{a.name ?? a.title}</span>
                       <span className="block text-[13px] text-muted">
                         {a.title}
-                        {a.ref && `・${a.ref}`}・{fmtShortDate(a.since, locale)}
+                        {a.ref && `・${a.code === "score_comment_waiting" ? t.reactions.waiting(a.ref) : a.ref}`}・{fmtShortDate(a.since, locale)}
                       </span>
                       {a.steps[0] && <span className="mt-0.5 block text-[13px] text-navy">→ {a.steps[0]}</span>}
                     </span>

@@ -27,6 +27,8 @@ import type { AnalyticsMetric, NextAction, CalendarEvent,
   WebCampaignAdmin,
   WebQuestionsAdmin,
   WebSlot,
+  ScoreCommentMode,
+  ScoreCommentStatus,
   WorkVideoAdminRow,
   WorkVideoSourceFlag,
 } from "../types";
@@ -78,6 +80,14 @@ const toPayment = (r: PaymentRowDb): PaymentRecord => ({
   auto: isObj(r.snapshot) && r.snapshot.auto === true ? true : undefined,
 });
 type EventRow = { id: string; submission_id: string; from_status: string | null; to_status: string; note: string | null; changed_at: string; changed_by: string | null };
+
+// 楽譜の「役に立った」とコメント（データベースの admin_score_feedback() の応答）
+type ScoreReactionsJson = {
+  mode: ScoreCommentMode;
+  helpful: { work_id: string; total: number; recent: number }[];
+  counts: Record<ScoreCommentStatus, number>;
+  comments: { id: string; work_id: string; name: string | null; body: string; locale: string; status: ScoreCommentStatus; created_at: string }[];
+};
 
 // 作品ページの演奏動画（データベースの admin_work_videos() の応答）
 type WorkVideoJson = {
@@ -517,6 +527,23 @@ export function createSupabaseRepository(): AdminRepository {
     },
     async setWorkVideo(workId, action, videoId) {
       await rest("rpc/admin_work_video_set", { method: "POST", body: { p_work: workId, p_action: action, p_video: videoId ?? null } });
+    },
+
+    // ── 楽譜の「役に立った」とコメント ──
+    async listScoreReactions() {
+      const r = await rest<ScoreReactionsJson>("rpc/admin_score_feedback", { method: "POST", body: {} });
+      return {
+        mode: r.mode,
+        helpful: r.helpful.map((h) => ({ workId: h.work_id, total: h.total, recent: h.recent })),
+        counts: r.counts,
+        comments: r.comments.map((c) => ({ id: c.id, workId: c.work_id, name: c.name ?? undefined, body: c.body, locale: c.locale, status: c.status, createdAt: c.created_at })),
+      };
+    },
+    async setScoreComment(id, action) {
+      await rest("rpc/admin_score_comment_set", { method: "POST", body: { p_id: id, p_action: action } });
+    },
+    async setScoreCommentMode(mode) {
+      await rest("rpc/admin_score_comment_mode", { method: "POST", body: { p_mode: mode } });
     },
 
     // ── ホームページ制作のキャンペーン ──

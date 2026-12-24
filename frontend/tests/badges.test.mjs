@@ -11,12 +11,13 @@ test("バッジ: やることの一覧から画面ごとに数える", () => {
     { code: "teacher_new", urgent: true },
     { code: "payment_disputed", urgent: true },
     { code: "ad_review_waiting", urgent: false },
+    { code: "score_comment_waiting", urgent: false, ref: "2" },
   ];
-  assert.deepEqual(countBadges(list), { dashboard: 7, inquiries: 5, calendar: 1, students: 1, teachers: 1, advisory: 1, more: 2, urgent: 2 });
+  assert.deepEqual(countBadges(list), { dashboard: 9, inquiries: 5, calendar: 1, students: 1, teachers: 1, advisory: 1, reactions: 2, more: 4, urgent: 2 });
 });
 
 test("バッジ: 何も無ければ全部 0（バッジを出さない）・100 以上は 99+", () => {
-  assert.deepEqual(countBadges([]), { dashboard: 0, inquiries: 0, calendar: 0, students: 0, teachers: 0, advisory: 0, more: 0, urgent: 0 });
+  assert.deepEqual(countBadges([]), { dashboard: 0, inquiries: 0, calendar: 0, students: 0, teachers: 0, advisory: 0, reactions: 0, more: 0, urgent: 0 });
   assert.equal(badgeText(120), "99+");
   assert.equal(badgeText(3), "3");
 });

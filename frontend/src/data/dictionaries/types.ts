@@ -5,6 +5,7 @@ import type { ImageKey } from "@/data/images";
 import type { ServiceKey } from "@/data/services";
 import type { HeroSlideKey, PageKey } from "@/data/site";
 import type { Audience, Instrument, InstrumentCategory, LessonFormat } from "@/data/teachers";
+import type { CommentErrorCode } from "@/lib/scoreFeedback";
 import type { PhotoError } from "@/lib/teachers/photo";
 import type { Genre, Part, Scoring } from "@/data/scores/types";
 import type { TopicId } from "@/data/scores/topics";
@@ -784,6 +785,36 @@ export type Dictionary = {
         channel: string;
         watchOnYouTube: string;
         note: string; // 押すと YouTube から読み込むことの説明
+      };
+      // 「役に立った」とコメント（決定 0033。src/components/library/HelpfulBar.tsx・ScoreComments.tsx）
+      feedback: {
+        helpful: string;
+        helpfulCount: (n: number) => string; // 数の読み上げ
+        helpfulFailed: string;
+        helpfulLimited: string; // 回数の上限で受け取れないとき
+        commentsLink: (n: number) => string; // 曲名の下からコメントの欄へのリンク
+        title: string;
+        empty: string;
+        showAll: (n: number) => string;
+        hide: string;
+        write: string;
+        cancel: string;
+        more: string;
+        loading: string;
+        loadFailed: string;
+        retry: string;
+        anonymous: string;
+        report: string; // 問い合わせページへ
+        nameLabel: string;
+        bodyLabel: string;
+        rulesReview: string; // 確認してから載せるとき
+        rulesInstant: string; // すぐ載せるとき
+        rulesLink: string;
+        submit: string;
+        sending: string;
+        sentReview: string;
+        sentPublished: string;
+        errors: Record<CommentErrorCode, string>;
       };
       sources: string;
       published: string;

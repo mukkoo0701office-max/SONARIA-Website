@@ -130,6 +130,7 @@ jobs:
           if grep -rq "デモ講師" out/; then echo "::error::demo teacher data in production"; exit 1; fi
           test ! -e out/samples || { echo "::error::sample files in production"; exit 1; }
           if grep -rq "SONARIA_ADMIN_DEMO_DATA" out/; then echo "::error::admin demo data in production"; exit 1; fi
+          if grep -rq "見本のコメント" out/; then echo "::error::demo score comments in production"; exit 1; fi
           test -f out/admin/index.html || { echo "::error::admin console missing in production"; exit 1; }
           grep -q 'name="robots" content="noindex' out/admin/index.html || { echo "::error::admin must be noindex"; exit 1; }
           if grep -q 'name="robots" content="noindex' out/ja/index.html; then echo "::error::production must be indexable"; exit 1; fi
