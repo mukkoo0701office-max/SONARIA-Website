@@ -1448,7 +1448,6 @@ export const es: Dictionary = {
       backToSearch: "Volver a la búsqueda de partituras",
       newest: "Partituras nuevas",
       pendingRights: "Derechos aún no verificados (solo se muestra en la vista previa; el operador lo comprobará y podrá sustituirlo antes del lanzamiento)",
-      remoteNote: "En la vista previa, los PDF solo pueden descargarse (la visualización en el navegador estará disponible tras el lanzamiento).",
     },
     composer: {
       metaTitle: (name) => `${name} | Compositor y partituras gratis`,

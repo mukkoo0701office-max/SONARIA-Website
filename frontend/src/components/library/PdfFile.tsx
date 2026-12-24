@@ -10,7 +10,7 @@ import { withBasePath } from "@/lib/paths";
 type Props = {
   label: string;
   file: string; // public/ からのパス
-  remote?: string | null; // リリースの添付ファイル。渡されたときはこちらから取得する（プレビュー環境）。カタログ全体をクライアントに読み込ませないため、判定はページ側で行う
+  remote?: string | null; // 配信元の URL（files.straura.jp か GitHub のリリース）。渡されたときはこちらから取得する。カタログ全体をクライアントに読み込ませないため、判定はページ側で行う
   filename: string;
   pages: number;
   bytes: number;
@@ -31,8 +31,8 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
   const t = getDictionary(locale).library.work;
   const sl = getDictionary(locale).shareList;
   const [open, setOpen] = useState(false);
-  // プレビュー環境では PDF をサイトに含めず、リリースの添付ファイルから取得する。
-  // 添付ファイルはブラウザ内表示ができない（必ずダウンロードになる）ため、そのときはプレビュー・ブラウザで開くを出さない
+  // PDF はサイトに含めず、本番も確認用も配信元の URL から取得する（data/scores/catalog.ts の usesRemotePdf）。
+  // GitHub のリリースから配るときはブラウザ内表示ができない（必ずダウンロードになる）ため、配信元の URL を使うときはプレビュー・ブラウザで開くを出さない
   const useRemote = Boolean(remote);
   const src = useRemote ? remote! : withBasePath(file);
   const frameId = `pdf-${file.replace(/[^a-z0-9]/gi, "-")}`;
@@ -86,7 +86,6 @@ export default function PdfFile({ label, file, remote, filename, pages, bytes, p
               {t.download}
             </a>
           </div>
-          {useRemote && <p className="mt-1.5 text-[11px] text-muted">{t.remoteNote}</p>}
           {listItem && listHref && (
             // ダウンロードのボタンと間をあけ、別の行に置く（押し間違いを防ぐ）
             <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-2.5">

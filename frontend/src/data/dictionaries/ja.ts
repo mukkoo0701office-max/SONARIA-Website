@@ -1483,7 +1483,6 @@ export const ja: Dictionary = {
       backToSearch: "楽譜検索に戻る",
       newest: "新着の楽譜",
       pendingRights: "権利確認前（プレビュー環境だけで表示しています。正式公開前に運営者が確認し、差し替える場合があります）",
-      remoteNote: "プレビュー環境では PDF のダウンロードのみ利用できます（ブラウザ内のプレビューは正式公開後に使えます）。",
     },
     composer: {
       metaTitle: (name) => `${name}｜作曲家と無料楽譜`,
