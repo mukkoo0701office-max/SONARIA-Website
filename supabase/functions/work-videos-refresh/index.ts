@@ -4,19 +4,20 @@
 // - 作品の一覧はサイトの書き出し（PUBLIC_SITE_URL/data/work-videos.json）を読む。データベースに作品を二重に持たない
 //     選んだ理由: カタログの正本は catalog.json（リポジトリ）で、サイトに公開済みの作品だけが載る。GitHub Actions から一覧を
 //     送らせると、誰でも任意の作品 ID を送れてしまう。サイトの JSON なら、関数が自分で信頼できる場所から取りにいける
-// - 作品ごとに search.list 1 回（100 単位）→ videos.list 1 回（1 単位）→ channels.list 1 回（1 単位）
+// - 作品ごとに search.list 1 回（100 単位）→ videos.list 1 回（1 単位）→ channels.list 1 回（1 単位）。候補は 1 回の検索で 50 本（本数を増やしても単位は同じ）
+// - 楽章が複数ある作品は全曲の演奏を優先する（2026-12-26 運営者の指示）。1 回目の検索に全曲が無ければ、語を変えてもう 1 回だけ検索する（この分も 1 日の回数に数える）
 // - 1 日の検索回数はデータベースで数える（private.work_videos_take_search）。何度呼ばれても上限（既定 90 回）を超えない。
 //   同時に 2 つ動かさない（private.work_videos_begin）。上限超過（quotaExceeded）が返ったら、その日はもう呼ばない
 // - 保存するのは表示に要る最小限（動画 ID・題名・チャンネル名・点数・出どころの印・予備 2 本）。再生回数・高評価の数は保存しない
 // - 30 日を過ぎた API のデータは消す（YouTube API サービスの規約。private.work_videos_expire）
 import postgres from "npm:postgres@3.4.5";
-import { buildSearchQuery, type Candidate, parseWorkList, pickDue, rankCandidates, type StoredState, toCandidate, type WorkQuery } from "../_shared/youtube.ts";
+import { buildSearchQuery, buildWholeSearch, type Candidate, parseDuration, parseWorkList, pickDue, pickForDuration, rankCandidates, type StoredState, toCandidate, type WorkQuery } from "../_shared/youtube.ts";
 
 const apiKey = Deno.env.get("YOUTUBE_API_KEY") ?? "";
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://straura.jp").replace(/\/$/, "");
 // 1 日の検索回数の上限（YouTube の無料枠は 1 日 1 万単位 = 検索 100 回。videos・channels の分と余裕を残して 90 回）
-const dailySearches = Math.min(95, Math.max(1, Number(Deno.env.get("WORK_VIDEOS_DAILY_SEARCHES") ?? 90) || 90));
+const dailySearches = Math.min(95, Math.max(2, Number(Deno.env.get("WORK_VIDEOS_DAILY_SEARCHES") ?? 90) || 90));
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
 const YT = "https://www.googleapis.com/youtube/v3";
 // 関数の実行時間の上限（Supabase の Edge Functions は既定で 150 秒前後）に収めるための打ち切り
@@ -43,17 +44,17 @@ async function yt(path: string, params: Record<string, string>): Promise<Record<
 // deno-lint-ignore no-explicit-any
 const itemsOf = (r: Record<string, unknown>): any[] => (Array.isArray(r.items) ? r.items : []);
 
-/** 作品 1 件の候補を集める（search 1 回・videos 1 回・channels 1 回 = 102 単位） */
-async function candidatesFor(w: WorkQuery): Promise<{ cands: Candidate[]; units: number }> {
+/** 検索 1 回分の候補を集める（search 1 回・videos 1 回・channels 1 回 = 102 単位）。いま出している動画（current）も候補に入れ、検索から漏れただけで外れないようにする */
+async function candidatesFor(query: { q: string; videoDuration?: string }, current?: string | null): Promise<{ cands: Candidate[]; units: number }> {
   const search = await yt("search", {
     part: "id",
-    q: buildSearchQuery(w),
     type: "video",
     videoEmbeddable: "true",
-    maxResults: "15",
+    maxResults: "50",
     safeSearch: "moderate",
+    ...query,
   });
-  const ids = itemsOf(search).map((i) => i?.id?.videoId).filter((x): x is string => typeof x === "string");
+  const ids = [...new Set([current, ...itemsOf(search).map((i) => i?.id?.videoId)])].filter((x): x is string => typeof x === "string").slice(0, 50);
   if (ids.length === 0) return { cands: [], units: 0 };
   const videos = await yt("videos", { part: "snippet,contentDetails,statistics,status", id: ids.join(","), maxResults: "50" });
   const items = itemsOf(videos);
@@ -67,6 +68,33 @@ async function candidatesFor(w: WorkQuery): Promise<{ cands: Candidate[]; units:
   }
   const cands = items.map((i) => toCandidate(i, descById.get(i?.snippet?.channelId) ?? "")).filter((c): c is Candidate => c !== null);
   return { cands, units };
+}
+
+/** 検索 1 回分の許可を取る（データベースで数える。1 日の上限なら false） */
+async function takeSearch(): Promise<boolean> {
+  const [{ work_videos_take_search: ok }] = await sql!`select private.work_videos_take_search(${dailySearches})`;
+  return ok === true;
+}
+
+/** 動画の長さ（秒）を調べる（50 本ずつ 1 単位）。消えた動画は入らない。長さが無くても題名だけで選び直せるので、失敗してもその日の検索は止めない（上限超過だけは止める） */
+async function durationsOf(ids: string[]): Promise<{ units: number; sec: Map<string, number> }> {
+  const sec = new Map<string, number>();
+  let units = 0;
+  for (let i = 0; i < ids.length; i += 50) {
+    units += 1;
+    let r: Record<string, unknown>;
+    try {
+      r = await yt("videos", { part: "contentDetails", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
+    } catch (e) {
+      if (e instanceof QuotaError) throw e;
+      continue;
+    }
+    for (const it of itemsOf(r)) {
+      const d = parseDuration(String(it?.contentDetails?.duration ?? ""));
+      if (typeof it?.id === "string" && d > 0) sec.set(it.id, d);
+    }
+  }
+  return { units, sec };
 }
 
 /** 固定した動画の題名・チャンネル名を取り直す（50 本ずつ 1 単位）。埋め込めない・非公開になった動画は null */
@@ -112,10 +140,12 @@ Deno.serve(async (req) => {
   let units = 0;
   let checked = 0;
   let searched = 0;
+  // 楽章が複数ある作品のうち、全曲（曲集の 1 曲を通したものは item）を選べた数と、一部の楽章のままの数
+  const coverage = { whole: 0, item: 0, part: 0, none: 0 };
   let quotaExceeded = false;
   let lastError: string | null = null;
   try {
-    const rows = (await sql`select work_id, checked_at, admin_blocked, admin_pinned_video_id, pinned_checked_at, title, channel_title from public.work_videos`) as unknown as StoredState[];
+    const rows = (await sql`select work_id, checked_at, admin_blocked, admin_pinned_video_id, pinned_checked_at, title, channel_title, video_id from public.work_videos`) as unknown as StoredState[];
     const norm = rows.map((r) => ({
       ...r,
       checked_at: r.checked_at ? new Date(r.checked_at).toISOString() : null,
@@ -124,7 +154,10 @@ Deno.serve(async (req) => {
     const blockedById = new Map<string, string[]>(
       ((await sql`select work_id, blocked_video_ids from public.work_videos where cardinality(blocked_video_ids) > 0`) as unknown as { work_id: string; blocked_video_ids: string[] }[]).map((r) => [r.work_id, r.blocked_video_ids]),
     );
-    const due = pickDue(works, norm, new Date(), dailySearches);
+    const currentById = new Map(norm.map((r) => [r.work_id, r.video_id]));
+    const lengths = await durationsOf(pickForDuration(works, norm));
+    units += lengths.units;
+    const due = pickDue(works, norm, new Date(), dailySearches, lengths.sec);
 
     if (due.pinned.length) {
       const p = await refreshPinned(due.pinned);
@@ -134,14 +167,22 @@ Deno.serve(async (req) => {
 
     for (const w of due.search) {
       if (Date.now() - t0 > TIME_BUDGET_MS) break;
-      // 検索 1 回分の許可（データベースで数える。上限なら終わり）
-      const [{ work_videos_take_search: ok }] = await sql`select private.work_videos_take_search(${dailySearches})`;
-      if (!ok) break;
+      if (!(await takeSearch())) break;
       searched += 1;
       try {
-        const { cands, units: u } = await candidatesFor(w);
-        units += u;
-        const ranked = rankCandidates(w, cands, blockedById.get(w.id) ?? []);
+        const blocked = blockedById.get(w.id) ?? [];
+        const first = await candidatesFor({ q: buildSearchQuery(w) }, currentById.get(w.id));
+        units += first.units;
+        let ranked = rankCandidates(w, first.cands, blocked);
+        if (w.whole && ranked[0]?.coverage !== "whole") {
+          // 回数が残っていなければ保存せずに終わり、次の日に最初から調べる（一部の楽章のまま「確認済み」にしない）
+          if (!(await takeSearch())) break;
+          searched += 1;
+          const second = await candidatesFor(buildWholeSearch(w));
+          units += second.units;
+          ranked = rankCandidates(w, [...first.cands, ...second.cands], blocked);
+        }
+        if (w.whole) coverage[ranked[0]?.coverage ?? "none"] += 1;
         const payload = ranked.map((r) => ({ video_id: r.videoId, title: r.title, channel_title: r.channelTitle, score: r.score, flags: r.flags }));
         await sql`select private.work_videos_save(${w.id}, ${sql.json(payload)})`;
         checked += 1;
@@ -160,5 +201,5 @@ Deno.serve(async (req) => {
   } finally {
     await sql`select private.work_videos_finish(${units}, ${checked}, ${quotaExceeded}, ${lastError})`;
   }
-  return json(200, { searched, checked, units: units + searched * 100, quotaExceeded, error: lastError, expired });
+  return json(200, { searched, checked, units: units + searched * 100, quotaExceeded, error: lastError, expired, coverage });
 });

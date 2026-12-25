@@ -373,7 +373,8 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       if (!pay) throw new Error("not_found");
       if (pay.method !== "bank_transfer") throw new Error("not_bank_transfer");
       if (!(amount >= 1)) throw new Error("invalid_amount");
-      if (receivedOn > now().slice(0, 10)) throw new Error("invalid_date");
+      // 本番の関数と同じく、日本時間の「今日」で比べる（世界標準時だと、日本の 0〜9 時に今日の着金を断ってしまう）
+      if (receivedOn > new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) throw new Error("invalid_date");
       if (seenRequests.has(requestId)) return wait(pay);
       seenRequests.add(requestId);
       const total = (pay.receivedAmount ?? 0) + amount;

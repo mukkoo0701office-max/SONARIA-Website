@@ -215,7 +215,7 @@ export function validateContent(content, { root }) {
       case "list": {
         if (!Array.isArray(v)) return err(p, `${label}は [ ] の一覧で書いてください。今は ${typeName(v)} です。`);
         if (spec.min && v.length < spec.min) err(p, `${label}には ${spec.min} 個以上が必要です（今は ${v.length} 個）。`);
-        if (spec.max && v.length > spec.max) err(p, `${label}は ${spec.max} 個までです（今は ${v.length} 個）。`, p === "pages" ? `標準のページ数は ${MAX_PAGES} ページまでです。6 ページ目からは追加の見積もりになります。` : "減らしてください。");
+        if (spec.max && v.length > spec.max) err(p, `${label}は ${spec.max} 個までです（今は ${v.length} 個）。`, p === "pages" ? `ページは ${MAX_PAGES} つまでです。どれかのページと入れ替えるか、まとめてください。` : "減らしてください。");
         v.forEach((x, idx) => check(spec.item, x, `${p}[${idx}]`, `${name} の ${idx + 1} 番目`));
         return;
       }
