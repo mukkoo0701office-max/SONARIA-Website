@@ -1,0 +1,67 @@
+OK   320 home: 横にはみ出さない — 0
+OK   320 personal: 横にはみ出さない — 0
+OK   320 web: 横にはみ出さない — 0
+OK   320 company: 横にはみ出さない — 0
+OK   320 advisory: 横にはみ出さない — 0
+OK   320 music: 横にはみ出さない — 0
+OK   320 lessons: 横にはみ出さない — 0
+OK   320 scores: 横にはみ出さない — 0
+OK   320 work: 横にはみ出さない — 0
+OK   320 bowing: 横にはみ出さない — 0
+OK   320 contact: 横にはみ出さない — 0
+OK   320 performance: 横にはみ出さない — 0
+OK   320 about: 横にはみ出さない — 0
+OK   320 tuner: 横にはみ出さない — 0
+OK   390 home: 横にはみ出さない — 0
+OK   390 personal: 横にはみ出さない — 0
+OK   390 web: 横にはみ出さない — 0
+OK   390 company: 横にはみ出さない — 0
+OK   390 advisory: 横にはみ出さない — 0
+OK   390 music: 横にはみ出さない — 0
+OK   390 lessons: 横にはみ出さない — 0
+OK   390 scores: 横にはみ出さない — 0
+OK   390 work: 横にはみ出さない — 0
+OK   390 bowing: 横にはみ出さない — 0
+OK   390 contact: 横にはみ出さない — 0
+OK   390 performance: 横にはみ出さない — 0
+OK   390 about: 横にはみ出さない — 0
+OK   390 tuner: 横にはみ出さない — 0
+OK   1280 home: 横にはみ出さない — 0
+OK   1280 personal: 横にはみ出さない — 0
+OK   1280 web: 横にはみ出さない — 0
+OK   1280 company: 横にはみ出さない — 0
+OK   1280 advisory: 横にはみ出さない — 0
+OK   1280 music: 横にはみ出さない — 0
+OK   1280 lessons: 横にはみ出さない — 0
+OK   1280 scores: 横にはみ出さない — 0
+OK   1280 work: 横にはみ出さない — 0
+OK   1280 bowing: 横にはみ出さない — 0
+OK   1280 contact: 横にはみ出さない — 0
+OK   1280 performance: 横にはみ出さない — 0
+OK   1280 about: 横にはみ出さない — 0
+OK   1280 tuner: 横にはみ出さない — 0
+OK   390 home: 2027-04-07 は spring — spring
+OK   390 personal: 2027-04-07 は spring — spring
+OK   390 home: 2027-07-07 は summer — summer
+OK   390 personal: 2027-07-07 は summer — summer
+OK   390 home: 2027-10-06 は autumn — autumn
+OK   390 personal: 2027-10-06 は autumn — autumn
+OK   390 home: 2027-01-13 は winter — winter
+OK   390 personal: 2027-01-13 は winter — winter
+OK   1280 home: 2027-04-07 は spring — spring
+OK   1280 personal: 2027-04-07 は spring — spring
+OK   1280 home: 2027-07-07 は summer — summer
+OK   1280 personal: 2027-07-07 は summer — summer
+OK   1280 home: 2027-10-06 は autumn — autumn
+OK   1280 personal: 2027-10-06 は autumn — autumn
+OK   1280 home: 2027-01-13 は winter — winter
+OK   1280 personal: 2027-01-13 は winter — winter
+OK   home: 下の区画が全部出る — 待ち 5 → 残り 0
+OK   home: 並びがずれない（CLS 0.1 未満） — 0.050
+FAIL personal: 下の区画が全部出る — 待ち 26 → 残り 2
+OK   personal: 並びがずれない（CLS 0.1 未満） — 0.046
+OK   web: 下の区画が全部出る — 待ち 4 → 残り 0
+OK   web: 並びがずれない（CLS 0.1 未満） — 0.046
+OK   music: 下の区画が全部出る — 待ち 3 → 残り 0
+OK   music: 並びがずれない（CLS 0.1 未満） — 0.046
+OK   動きを減らす設定：待たせる物も、見出しの動きも無い — 0 none
