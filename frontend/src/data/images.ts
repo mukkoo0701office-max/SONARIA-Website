@@ -34,7 +34,7 @@ export const siteImages: Record<ImageKey, SiteImage> = {
 };
 
 // Web・AI の売り場ごとの見出し画像（2026-12-22 向山さんの依頼「ヘッダーに中身に合う画像を」）。
-// 何の売り場か分かるよう、ページごとに別の絵にする。どれも人物の顔・弦楽器の本体・読める文字なし。装飾なので alt は空。
+// 何の売り場か分かるよう、ページごとに別の絵にする。どれも人物の顔・弦楽器の本体なし。読める文字は、実物の画面と、受付の予定表の曜日・時刻だけ。装飾なので alt は空。
 // web-ai-devices は見本サイトの実物の画面。ほかは運営者が生成 AI で作った写真（templates/IMAGE_CREDITS.md）。
 // 新しい画像が届いたら、ここの src・width・height・focus だけを書き換える（頼み文は claude-hub の Issue）。
 export type BusinessHeroKey = "hub" | "entry" | "personal" | "company" | "advisory" | "dx";
@@ -45,8 +45,8 @@ export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
   entry: { src: "/images/site/web-ai-devices.jpg", width: 1536, height: 1024, focus: "50% 36%" },
   // 個人向け：窓辺の机でノートパソコンに自分のホームページを開いている手元。2026-12-23 Muse の生成画像（claude-hub #531。顔なし・文字なし、ケースと弓だけで弦楽器の本体なし）
   personal: { src: "/images/site/web-lp-hero-desk.jpg", width: 1536, height: 1024, focus: "42% 56%" },
-  // 企業・事業者向け：ピアノのある事業所の机
-  company: { src: "/images/site/studio-desk-piano.jpg", width: 1536, height: 1024, focus: "58% 52%" },
+  // 企業・事業者向け：レッスン室が並ぶ教室の受付。入口のカード（webEntryCardImages.company）と同じ写真（2026-12-26 向山さんの「はい」）
+  company: { src: "/images/site/web-entry-company.jpg", width: 1280, height: 720, focus: "15% 62%" },
   // Web・AI 顧問：窓辺の机のノートパソコン（自分の手で直す）
   advisory: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "62% 58%" },
   // 業務DX：画面とスピーカーのある仕事机
