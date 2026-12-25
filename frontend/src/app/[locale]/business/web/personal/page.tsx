@@ -162,11 +162,11 @@ export default async function Page({ params }: Props) {
               <dt className="font-bold text-navy">{w.label}</dt>
               <dd>
                 <span className="sr-only">{t.overview.waysHead.effort}：</span>
-                {w.effort}
+                <Phrases text={w.effort} />
               </dd>
               <dd className="text-[13px] font-semibold lg:text-[14px]">
                 <span className="text-muted lg:sr-only">{t.overview.waysHead.cost}：</span>
-                {w.cost}
+                <Phrases text={w.cost} />
               </dd>
             </dl>
           ))}
