@@ -865,7 +865,7 @@
       if (!bx) return '';
       return '<span class="tl-break" style="left:' + ((bx.from - ax.from) / (ax.to - ax.from) * 100) + '%;width:' + ((bx.to - bx.from) / (ax.to - ax.from) * 100) + '%"></span>';
     }).join('');
-    return '<div class="tl-row"><p class="tl-who"><strong>' + esc(userById(a.userId).name) + '</strong><span class="tnum">' + esc(rangeText(a.from, a.to)) + '</span></p>' +
+    return '<div class="tl-row"><p class="tl-who"><strong>' + esc(userById(a.userId).name) + '</strong><span class="tnum">' + esc(a.date === d ? rangeText(a.from, a.to) : t('fromPrevDay', tm(a.from) + '〜' + tm(a.to - DAY))) + '</span></p>' + // 前の日の夜勤は「前日22:00〜07:00」
       '<div class="tl-track" aria-hidden="true"><span class="tl-bar' + (a.status === 'draft' ? ' draft' : '') + (cls || '') + '" style="left:' + (ax.from / DAY * 100) + '%;width:' + ((ax.to - ax.from) / DAY * 100) + '%">' + brk + '</span></div></div>';
   }
 
@@ -1073,7 +1073,7 @@
       { id: 'more', icon: curMore ? curMore.icon : 'more', label: curMore ? curMore.label : t('navMore'), act: 'more', on: inMore || ui.adm.moreOpen, expanded: !!ui.adm.moreOpen }
     ];
     items = items.filter(Boolean);
-    var html = '<div class="nav-wrap">' + iconNav(items, 'tab', tab, t('menu'));
+    var html = '<div class="nav-wrap">' + iconNav(items, 'tab', ui.adm.shiftOpen ? null : tab, t('menu')); // 一覧を開いている間は「シフト」だけを選んだ見た目にする
     if (ui.adm.moreOpen) {
       html += '<div class="more-menu" role="menu">' + groups.map(function (g) {
         return '<p class="more-group">' + esc(g.label) + '</p>' + g.items.map(function (x) {
@@ -1127,7 +1127,7 @@
     var lv = x.unmade ? 'lv3' : !x.short ? 'lv0' : pct0 < 5 ? 'lv1' : pct0 < 12 ? 'lv2' : 'lv3';
     var body = x.unmade ? '<b>' + esc(t('nearUnmade')) + '</b><small>' + esc(t('nearDays', x.unmade)) + '</small>' :
       !x.short ? '<b>' + icon('check') + '</b><small>' + esc(t('nearFull')) + '</small>' :
-        '<b>' + esc(pctText(x)) + '</b><small>' + esc(t('nearHours', fmtQ(x.short))) + '</small>';
+        '<b>' + esc(pctText(x)) + '</b><small' + (fmtQ(x.short).length > 4 ? ' class="is-long"' : '') + '>' + esc(t('nearHours', fmtQ(x.short))) + '</small>';
     return '<span class="near-cell ' + lv + '"><span class="sr-only">' + esc(t('nearCol', n)) + ' </span>' + body + '</span>';
   }
   function nearCells(loc, name, color, sub) {
@@ -1164,7 +1164,7 @@
     var locs = byUrgency(St.activeLocations(S));
     var n = nearN(locs);
     var tasks = tasksFor(me);
-    var html = '<section class="card near-card" id="near"><h1 class="h1">' + esc(t('nearTitle')) + '</h1>' +
+    var html = '<section class="card near-card" id="near"><h1 class="h1">' + esc(t('nearTitle')) + ' <small>' + esc(t('nearTitleSub')) + '</small></h1>' +
       '<div class="near-head"><span class="near-name muted small">' + esc(t('nearOrder')) + '</span>' + St.NEAR.map(function (k) {
         return '<button type="button" class="near-h' + (k === n ? ' on' : '') + '" aria-pressed="' + (k === n) + '" data-act="neardays" data-v="' + k + '">' + esc(t('nearCol', k)) + '</button>';
       }).join('') + '</div>' +
@@ -2595,6 +2595,7 @@
     var M = ui.emp;
     ui.toast = '';
     ui.banner = '';
+    if (act !== 'shiftmenu') A.shiftOpen = false; // 店舗の一覧は、ほかのボタンを押したら閉じる
     var scrollTo = null;
     function byId(id) { return S.assignments.filter(function (x) { return x.id === id; })[0]; }
     // AM の権限（GM が「役職」で設定）。権限が無い操作は止める
@@ -2761,10 +2762,10 @@
       case 'snav': M.storeDate = E.addDays(M.storeDate, Number(v) * (M.storeMode === 'week' ? 7 : 1)); break;
 
       // ---- 管理者 ----
-      case 'tab': A.tab = v; A.gap = null; A.editing = null; A.moreOpen = false; A.shiftOpen = false; window.scrollTo(0, 0); break;
-      case 'more': A.moreOpen = !A.moreOpen; A.shiftOpen = false; break;
+      case 'tab': A.tab = v; A.gap = null; A.editing = null; A.moreOpen = false; window.scrollTo(0, 0); break;
+      case 'more': A.moreOpen = !A.moreOpen; break;
       case 'shiftmenu': A.shiftOpen = !A.shiftOpen; A.moreOpen = false; break;
-      case 'pickstore': A.loc = v; A.gap = null; A.cell = null; A.makePeriod = null; A.subPeriod = null; if (A.tab !== 'shifts') A.tab = 'make'; A.shiftOpen = false; window.scrollTo(0, 0); break;
+      case 'pickstore': A.loc = v; A.gap = null; A.cell = null; A.makePeriod = null; A.subPeriod = null; if (A.tab !== 'shifts') A.tab = 'make'; window.scrollTo(0, 0); break;
       case 'neardays': A.nearDays = Number(v); A.nearResult = null; break;
       case 'neargap': {
         A.loc = el.getAttribute('data-loc'); A.date = el.getAttribute('data-d'); A.tab = 'shifts'; A.view = 'day'; A.cell = null; A.replacing = null;
