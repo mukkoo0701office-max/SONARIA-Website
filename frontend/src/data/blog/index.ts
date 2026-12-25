@@ -1,4 +1,4 @@
-// 管理人ブログ（docs/decisions/0037）。日本語だけ。
+// 管理人ブログ（docs/decisions/0038）。日本語だけ。
 // 記事が 1 本も無いあいだ、本番にはブログのページも入口も出さない（中身の無いページを公開しないため）
 import type { Locale } from "@/lib/i18n";
 import { isPreview } from "@/lib/paths";
@@ -36,7 +36,7 @@ export const NONE = "_none";
 // 文言。ページが日本語だけなので、6 言語の辞書ではなくここに置く
 export const blogCopy = {
   title: "管理人ブログ",
-  lead: "STRAURA の管理人で、ヴァイオリン奏者の向山有輝が、演奏や練習、レッスンについて書くブログです。",
+  lead: "STRAURA の管理人で、ヴァイオリン奏者の向山有輝が書くブログです。",
   latest: "新しい記事",
   archive: "月ごとの記事",
   monthTitle: (label: string) => `${label}の記事`,

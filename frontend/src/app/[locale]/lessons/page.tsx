@@ -56,7 +56,7 @@ export default async function LessonsPage({ params }: Props) {
                 </Link>
               </li>
             </ul>
-            {/* 2026-12-26 運営者の指示: レッスンのページからブログへ（docs/decisions/0037）。申込のボタンより下に置く */}
+            {/* 2026-12-26 運営者の指示: レッスンのページからブログへ（docs/decisions/0038）。申込のボタンより下に置く */}
             <BlogTeaser locale={locale} />
           </div>
       </ContentPage>

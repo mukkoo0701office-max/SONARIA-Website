@@ -1,4 +1,4 @@
-// 管理人ブログの並べ替え・月ごとのまとめ・日付の書き方（docs/decisions/0037）。
+// 管理人ブログの並べ替え・月ごとのまとめ・日付の書き方（docs/decisions/0038）。
 // 注: Node のテストからも読むため、値の import をしない
 export type BlogSection = { heading?: string; paragraphs: string[] };
 

@@ -37,7 +37,7 @@ export function aboutLd(locale: Locale, path: string, description: string) {
   return { "@context": "https://schema.org", "@type": "AboutPage", inLanguage: locale, ...(url ? { url } : {}), mainEntity: { ...org(), description } };
 }
 
-/** 管理人ブログの記事（日本語だけ。docs/decisions/0037）。著者の URL は管理人の紹介 */
+/** 管理人ブログの記事（日本語だけ。docs/decisions/0038）。著者の URL は管理人の紹介 */
 export function blogPostingLd(path: string, post: BlogPost, author: { name: string; path: string }) {
   const url = absoluteUrl(localizedPath("ja", path));
   const authorUrl = absoluteUrl(localizedPath("ja", author.path));

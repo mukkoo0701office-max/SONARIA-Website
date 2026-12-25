@@ -919,7 +919,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
-  // 管理人ブログ（docs/decisions/0037）。一覧・記事・月ごとの一覧と、管理人・レッスンのページの入口
+  // 管理人ブログ（docs/decisions/0038）。一覧・記事・月ごとの一覧と、管理人・レッスンのページの入口
   await section("blog", async () => {
     await page.goto(`${base}/ja/blog/`, { waitUntil: "networkidle" });
     const month = page.locator('main a[href*="/ja/blog/archive/"]').first();

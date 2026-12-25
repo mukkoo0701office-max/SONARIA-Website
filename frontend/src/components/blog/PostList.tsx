@@ -13,7 +13,7 @@ export default function PostList({ posts, compact = false }: { posts: readonly B
             <time dateTime={p.date} className="block text-[13px] tabular-nums text-muted">
               {dateLabel(p.date)}
             </time>
-            <span className={`mt-1 block font-bold leading-snug text-navy group-hover:underline ${compact ? "text-[15px]" : "text-[16px] sm:text-[17px]"}`}>{p.title}</span>
+            <span className={`mt-1 block font-bold leading-snug [word-break:auto-phrase] text-navy group-hover:underline ${compact ? "text-[15px]" : "text-[16px] sm:text-[17px]"}`}>{p.title}</span>
             {!compact && <span className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed">{p.summary}</span>}
           </Link>
         </li>

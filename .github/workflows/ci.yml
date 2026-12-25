@@ -101,7 +101,7 @@ jobs:
           if grep -rq "見本のコメント" out/; then echo "demo score comments leaked into production build"; exit 1; fi
           if grep -rq "表示確認用サンプル" out/; then echo "sample score data leaked into production build"; exit 1; fi
           test ! -e out/samples || { echo "sample files leaked into production build"; exit 1; }
-          # 管理人ブログの見本の記事も本番に出さない。記事が 1 本も無いあいだは、ブログのページそのものを作らない（docs/decisions/0037）
+          # 管理人ブログの見本の記事も本番に出さない。記事が 1 本も無いあいだは、ブログのページそのものを作らない（docs/decisions/0038）
           if grep -rq "形を見るための見本です" out/; then echo "sample blog posts leaked into production build"; exit 1; fi
           POSTS=$(node -p 'require("./src/data/blog/posts.json").posts.length')
           if [ "$POSTS" = "0" ]; then

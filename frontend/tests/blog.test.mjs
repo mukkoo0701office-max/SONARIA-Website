@@ -1,4 +1,4 @@
-// 管理人ブログのテスト（docs/decisions/0037）
+// 管理人ブログのテスト（docs/decisions/0038）
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

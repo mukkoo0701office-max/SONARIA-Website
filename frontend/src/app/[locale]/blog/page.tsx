@@ -8,7 +8,7 @@ import { blogCopy, blogLocales, blogPaths, blogPosts, isSampleBlog, NONE } from 
 import { pageBanners } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 
-// 管理人ブログの一覧（docs/decisions/0037）。新しい記事 5 本と、月ごとの記事。それより前の記事は月ごとの一覧から読む
+// 管理人ブログの一覧（docs/decisions/0038）。新しい記事 5 本と、月ごとの記事。それより前の記事は月ごとの一覧から読む
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md
 const LATEST = 5;
 

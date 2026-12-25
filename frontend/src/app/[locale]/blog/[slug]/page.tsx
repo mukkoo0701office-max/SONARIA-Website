@@ -15,7 +15,7 @@ import { localizedPath, tr } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { blogPostingLd } from "@/lib/structuredData";
 
-// 管理人ブログの記事（docs/decisions/0037）。読ませるページなので飾りを置かず、本文は 16px・行間 1.9・1 行 43 字まで
+// 管理人ブログの記事（docs/decisions/0038）。読ませるページなので飾りを置かず、本文は 16px・行間 1.9・1 行 43 字まで
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
