@@ -21,8 +21,19 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   const shot = async (name, full = true) => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(`シフト体験版 ${vp}: ${name} が横にはみ出さない`, over <= 1, `${over}px`);
-    if (full) await page.addStyleTag({ content: ".nav-wrap,.toolbar,.seg-4{position:static!important}.toast{display:none!important}" });
+    const style = full && (await page.addStyleTag({ content: ".nav-wrap,.toolbar,.seg-4{position:static!important}.toast{display:none!important}" }));
     await page.screenshot({ path: `${outDir}/shift-${vp}-${name}.png`, fullPage: full });
+    if (style) await style.evaluate((el) => el.remove());
+  };
+  // 押した直後の1画面に、いちばん大事な数字（か「すべて埋まりました」）が見えているか。上に固定したメニューの下に隠れていたら失敗にする
+  const seen = async (name) => {
+    const ok = await page.evaluate(() => {
+      const el = document.querySelector(".fill-lg .fill-nums, .fill-lg .fill-full");
+      if (!el) return false;
+      const b = el.getBoundingClientRect();
+      return [b.top + 4, b.bottom - 4].every((y) => el.contains(document.elementFromPoint(b.left + 20, y)));
+    });
+    check(`シフト体験版 ${vp}: ${name}、大きな数字が隠れずに見える`, ok);
   };
   await page.goto(`${base}/demo/shift/`, { waitUntil: "load" });
   await shot("0-入口");
@@ -30,6 +41,7 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   await shot("1-組む前");
   await page.locator('[data-act="allrun"]').first().click();
   await page.locator(".fill-lg").waitFor({ timeout: 20000 });
+  await seen("組んだ直後");
   await page.screenshot({ path: `${outDir}/shift-${vp}-2-組んだ直後.png` });
   await shot("3-組んだ後");
   const names = await page.locator('[data-act="allopen"] .frow-name').allInnerTexts();
@@ -44,6 +56,8 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   await shot("5-日の画面");
   await page.locator('[data-act="tab"][data-v="tasks"]').click();
   await page.locator('[data-act="second"]').click();
+  await page.locator(".result-line").waitFor({ timeout: 20000 });
+  await seen("募集した直後");
   await shot("6-募集した後");
   for (const tab of ["shifts", "subs"]) {
     await page.locator(`.icon-nav [data-v="${tab === "shifts" ? "make" : tab}"]`).click();
