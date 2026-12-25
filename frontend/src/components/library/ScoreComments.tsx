@@ -43,6 +43,7 @@ export default function ScoreComments({ workId, locale }: Props) {
   const [sent, setSent] = useState<"pending" | "published" | null>(null); // 送ったあとの知らせ。もう一度「書く」を押すと消える
   const sentRef = useRef<HTMLParagraphElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
+  const shownAt = useRef(0); // 書く欄を画面に出したときの、ページの位置
 
   useEffect(() => {
     if (!sent) return;
@@ -58,10 +59,13 @@ export default function ScoreComments({ workId, locale }: Props) {
       setWriting(true);
     });
     unpinHeader();
-    const box = formRef.current;
-    box?.querySelector("textarea")?.focus({ preventScroll: true });
-    box?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
+    formRef.current?.querySelector("textarea")?.focus({ preventScroll: true });
+    show();
   }, []);
+  function show() {
+    formRef.current?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
+    shownAt.current = window.scrollY;
+  }
   useEffect(() => {
     window.addEventListener(WRITE_EVENT, openForm);
     return () => window.removeEventListener(WRITE_EVENT, openForm);
@@ -83,8 +87,12 @@ export default function ScoreComments({ workId, locale }: Props) {
       else if (box.contains(document.activeElement)) unpinHeader();
     });
     seen.observe(box);
+    // 上の「演奏動画」は、ページを開いて少し後に差し込まれる。その前に押していると、欄が下へずれて画面から消えるので、見る人が動かしていなければ出し直す
+    const moved = new ResizeObserver(() => Math.abs(window.scrollY - shownAt.current) < 100 && show());
+    moved.observe(document.body);
     return () => {
       seen.disconnect();
+      moved.disconnect();
       pin();
     };
   }, [writing]);

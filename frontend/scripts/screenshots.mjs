@@ -2428,6 +2428,16 @@ async function heroThumbRow(page) {
       check(`${vp}: the sent message is visible below the header`, sent.top >= sent.bar - 1 && sent.top < sent.h, JSON.stringify(sent));
       await press(page.locator("main button[aria-pressed] + button"));
       check(`${vp}: the form opens again from the top after sending`, (await look(page)).focus === "comment" && !(await box.locator("p[tabindex='-1']").isVisible()));
+      // 押した後に、上へ「演奏動画」が遅れて差し込まれても、欄は画面に残る（位置を保つ機能の無いブラウザと同じ条件にする）
+      await page.addStyleTag({ content: "html { overflow-anchor: none; }" });
+      await page.evaluate(() => {
+        const late = document.createElement("div");
+        late.style.height = "600px";
+        document.querySelector('section[aria-labelledby="comments"]').before(late);
+      });
+      await page.waitForTimeout(300);
+      const late = await look(page);
+      check(`${vp}: the form stays in view when something is inserted above it`, late.form >= Math.max(0, late.bar) && late.body <= late.h, JSON.stringify(late));
       if (vp === "mobile") {
         const unpinned = () => page.evaluate(() => document.documentElement.dataset.scoreTyping !== undefined);
         const go = async (f) => {
