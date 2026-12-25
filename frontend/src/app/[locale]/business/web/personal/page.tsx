@@ -138,7 +138,7 @@ export default async function Page({ params }: Props) {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {t.aiExamples.ways.map((w) => (
             <li key={w.label} className={`rounded-control p-4 text-[14px] leading-relaxed ${w.easy ? "border-2 border-navy bg-card" : "border border-line bg-paper"}`}>
-              <p className={`text-[14px] font-bold ${w.easy ? "text-navy" : "text-navy"}`}>{w.label}</p>
+              <p className="text-[14px] font-bold text-navy">{w.label}</p>
               <p className="mt-1">{w.body}</p>
             </li>
           ))}

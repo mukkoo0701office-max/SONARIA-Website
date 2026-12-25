@@ -253,7 +253,7 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.match(t.update.paid, /公開のボタンは、ご自身で押します/);
   assert.equal(t.aiExamples.ways.length, 2);
   assert.equal(t.aiExamples.ways.filter((w) => w.easy).length, 1);
-  assert.match(t.aiExamples.ways.find((w) => w.easy).body, /公開のボタンを押すだけ/);
+  assert.match(t.aiExamples.ways.find((w) => w.easy).body, /頼むだけです。[^]*公開のボタンを押します/);
   assert.match(t.aiExamples.ways.find((w) => !w.easy).body, /GitHub の画面で貼り替えて保存/);
   const paidFaq = t.faq.items.find((f) => /有料プランは必要ですか/.test(f.q));
   assert.ok(paidFaq && /要りません/.test(paidFaq.a) && /最初に一度/.test(paidFaq.a) && /ご負担/.test(paidFaq.a));

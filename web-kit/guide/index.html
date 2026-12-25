@@ -44,7 +44,7 @@
     <li><strong>検査</strong>が自動で動く。書き方に誤りがあれば、何行目をどう直すかを日本語で知らせる</li>
     <li><strong>Cloudflare Pages</strong> がホームページを組み立てて公開する。誤りがあるときは組み立てを止め、公開中のページは前のまま残る</li>
   </ol>
-  <p>AI は、<code>content.js</code> の「変更後の全文」を作る手伝いをします。AI が GitHub に直接書き込むことはありません。保存するのは、いつもご自身です（理由は<a href="limits.html#ai">できること・できないこと</a>）。</p>
+  <p>無料の AI は、<code>content.js</code> の「変更後の全文」を作る手伝いをします。保存するのはご自身です（理由は<a href="limits.html#ai">できること・できないこと</a>）。有料の Claude では、Claude が直してプルリクエスト（変更の案）を作り、公開のボタンはご自身が押します（<a href="update.html#paid">有料の Claude なら、頼むだけ</a>）。</p>
 
   <h2>リポジトリの中で触るもの</h2>
   <div class="table-wrap">
@@ -54,6 +54,7 @@
         <tr><td><code>content.js</code></td><td>ホームページの内容のすべて</td><td>直す</td></tr>
         <tr><td><code>images</code></td><td>写真を入れるフォルダ</td><td>写真を足す・差し替える</td></tr>
         <tr><td><code>AI_INSTRUCTIONS.md</code></td><td>AI に渡す「このサイトを直すときの決まり」</td><td>コピーして AI に貼る（書き換えない）</td></tr>
+        <tr><td><code>CLAUDE.md</code></td><td>有料の Claude が自分で読む「このサイトを直すときの決まり」</td><td>触らない</td></tr>
         <tr><td><code>build</code>・<code>.github</code>・<code>package.json</code></td><td>組み立てと検査のしくみ</td><td>触らない</td></tr>
         <tr><td><code>guide</code></td><td>このガイド。ホームページには公開されません</td><td>読むだけ</td></tr>
       </tbody>
