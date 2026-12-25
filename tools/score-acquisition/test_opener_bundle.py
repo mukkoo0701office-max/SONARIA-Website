@@ -103,6 +103,27 @@ class Bundle(unittest.TestCase):
         (self.send / f"{PART}_1.zip").write_bytes(b"broken")
         self.assertEqual(self.go("prep"), [f"-{FULL}", f"?{PART}"])
 
+    def test_open_is_remembered(self):
+        """中を見られないリストを「開く」と決めたら、次の回は聞かない"""
+        (self.send / f"{PART}_20990102-000000.zip").write_text("壊れた zip")
+        self.assertIn(f"?{PART}", self.go("prep"))
+        head = [f"{self.dl}/", f"{self.send}/", self.done / f"{BASE}.送った番号.txt", self.cache, BASE]
+        self.run_sh("open", *head, PART)
+        self.run_sh("open", *head, PART)
+        self.assertIn(f"+{PART}", self.go("prep"))
+        self.assertEqual(head[2].read_text().count(f"開く:{PART}"), 1)
+        self.assertEqual(self.go("status"), ["O"] * 4)
+
+    def test_late_pdf_is_sent_before_finish(self):
+        """送ったあとに届いた分も、終わる前と「これで終わりにする」の前に送る形になっているか"""
+        loop = self.text[self.text.index('set stage to "まだの楽譜を数える"'):self.text.index('set stage to "後かたづけ')]
+        late = loop.index("if waiting > 0 and not isFirst then")
+        self.assertLess(late, loop.index("if m = 0 then exit repeat"))
+        give = loop[loop.index('if b is "これで終わりにする" then'):loop.index('if b is "ここでやめる" then', loop.index("これで終わりにする"))]
+        self.assertLess(give.index("sendNow"), give.index("set end of giveUp"))
+        tail = self.text[self.text.index('set stage to "後かたづけ'):]
+        self.assertLess(tail.index("取れなかった分.txt"), tail.index("まだ開いていないリストがあります"))
+
     def test_send_and_resume(self):
         self.go("prep")
         self.pdf("IMSLP100001-PMLP1-a b.pdf")

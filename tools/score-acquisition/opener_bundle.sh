@@ -1,8 +1,9 @@
 # 楽譜まとめ開き（まとめ版）の裏方。make_opener.py --bundle が、この中身を AppleScript に埋め込む（Mac の /bin/sh で動く）
 # 引数: <役目> <ダウンロード> <送り先> <控え1> <控え2> <名前> <番号@元のリスト> ...
 # 役目: tidy（まとめる前の古いスクリプトを片づける） / prep（元のリストの zip の中を見て、入っていた番号を控える）
+#       / open（中を見られないリストを「開く」と決めたことを控える。番号の代わりにリストの名前を渡す）
 #       / status（番号ごとの印を1行ずつ） / send（届いた PDF を zip にして送る） / left（送り終わったのにダウンロードに残る PDF の数）
-# 控え（2か所に同じものを足していく。消さない）: 送った・前に取った番号、「見た:名前」＝zip の中を見られた元のリスト、「済:名前」＝全部そろって済んでいる元のリスト
+# 控え（2か所に同じものを足していく。消さない）: 送った・前に取った番号、「見た:名前」＝zip の中を見られた元のリスト、「開く:名前」＝中を見られなくても開くと決めた元のリスト、「済:名前」＝全部そろって済んでいる元のリスト
 LC_ALL=C
 export LC_ALL
 mode=$1
@@ -67,10 +68,18 @@ if [ "$mode" = prep ]; then
           ;;
       esac
     done < "$cache.names"
-    if [ $bad = 1 ]; then echo "?$p"; elif [ $seen = 1 ]; then echo "+$p"; else echo "-$p"; fi
+    if is_sent "開く:$p"; then echo "+$p"; elif [ $bad = 1 ]; then echo "?$p"; elif [ $seen = 1 ]; then echo "+$p"; else echo "-$p"; fi
   done < "$cache.lists"
   # まだ控えに無いものだけを足す
   sort -u "$cache.new" | while IFS= read -r v; do if is_sent "$v"; then :; else printf '%s\n' "$v"; fi; done > "$cache.add"
+  if [ -s "$cache.add" ]; then note "$cache.add" || exit 3; fi
+  exit 0
+fi
+
+if [ "$mode" = open ]; then
+  load_sent
+  : > "$cache.add"
+  for p in "$@"; do if is_sent "開く:$p"; then :; else echo "開く:$p" >> "$cache.add"; fi; done
   if [ -s "$cache.add" ]; then note "$cache.add" || exit 3; fi
   exit 0
 fi

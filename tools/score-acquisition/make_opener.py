@@ -530,16 +530,23 @@ repeat with ln in paragraphs of prepOut
 	end if
 end repeat
 if (count of heldLists) > 0 then
+	set marks to paragraphs of (my runSh(shSrc, "status", headArgs & numArgs))
 	set heldCount to 0
 	repeat with i from 1 to n
-		if heldLists contains (item i of theLists) then set heldCount to heldCount + 1
+		if item i of marks is "O" and heldLists contains (item i of theLists) then set heldCount to heldCount + 1
 	end repeat
+	if heldCount = 0 then set heldLists to {{}}
+end if
+if (count of heldLists) > 0 then
 	set AppleScript's text item delimiters to return
 	set heldText to heldLists as text
 	set AppleScript's text item delimiters to ""
 	tell current application to activate
 	set b to button returned of (display dialog "次のリストは、前に送った zip の中を見られないので、どこまで取ったか分かりません。" & return & return & heldText & return & return & "この " & heldCount & " ファイルも開きますか？（開くと、もう取った楽譜が混ざります）" buttons {{"開かない", "開く"}} default button "開かない" with title scriptTitle)
-	if b is "開く" then set heldLists to {{}}
+	if b is "開く" then
+		my runSh(shSrc, "open", headArgs & heldLists) -- 次の回に、同じことを聞かない
+		set heldLists to {{}}
+	end if
 end if
 
 set stage to "画面の大きさを調べる"
@@ -572,6 +579,11 @@ repeat
 		if item i of marks is "D" then set waiting to waiting + 1
 	end repeat
 	set m to count of todo
+	-- 送ったあとに遅れて届いた分も、終わる前に送る
+	if waiting > 0 and not isFirst then
+		set stage to "遅れて届いた分を送る"
+		set sentTotal to sentTotal + (my sendNow(shSrc, headArgs & numArgs))
+	end if
 	if isFirst then
 		set msg to "まだ取っていない " & m & " ファイルを、1 ページ 1 窓で開きます（全部で " & n & " ファイル。もう取った分は飛ばします）。"
 		if waiting > 0 then set msg to msg & return & "ダウンロードのフォルダに残っている " & waiting & " ファイルは、開かずにそのまま送ります。"
@@ -602,8 +614,13 @@ repeat
 		tell current application to activate
 		set b to button returned of (display dialog "あと " & m & " ファイルが、まだ届いていません。" & return & lateText & return & return & "この分だけ、もう一度開きますか？" & return & return & "どうしても取れない楽譜だけになったら「これで終わりにする」。残りの名前を控えて、このスクリプトを片づけます。" buttons {{"これで終わりにする", "ここでやめる", "開く"}} default button "開く" with title scriptTitle)
 		if b is "これで終わりにする" then
-			set giveUp to todo
-			set isFirst to false
+			-- 確認の窓を出している間に届いた分は送り、残りだけを「取れなかった分」にする
+			set stage to "遅れて届いた分を送る"
+			set sentTotal to sentTotal + (my sendNow(shSrc, headArgs & numArgs))
+			set marks to paragraphs of (my runSh(shSrc, "status", headArgs & numArgs))
+			repeat with i from 1 to n
+				if item i of marks is "O" and heldLists does not contain (item i of theLists) then set end of giveUp to i
+			end repeat
 			exit repeat
 		end if
 		if b is "ここでやめる" then
@@ -670,15 +687,6 @@ my clearLock(lockFile)
 set warn to ""
 set leftPdf to (my runSh(shSrc, "left", headArgs & numArgs)) as integer
 if leftPdf > 0 then set warn to warn & return & "・ダウンロードのフォルダに、送り終わった楽譜の PDF が " & leftPdf & " つ残っています。手で消して大丈夫です。"
--- 中を見られず開かなかったリストがあるときは、済みにしない（取り残しを忘れないため）
-if (count of heldLists) > 0 then
-	set AppleScript's text item delimiters to "、"
-	set heldText to heldLists as text
-	set AppleScript's text item delimiters to ""
-	tell current application to activate
-	display dialog "開いた分は終わりました。今回は " & sentTotal & " ファイルを" & sendLabel & " に送りました。" & return & return & "まだ開いていないリストがあります：" & heldText & return & "前に送った zip が 4_楽譜_送る に入っている Mac で、もう一度実行すると、足りない分だけを開きます。zip がもう無いときは、最初の質問で「開く」を選んでください。" & warn buttons {{"OK"}} default button "OK" with title scriptTitle
-	return
-end if
 if (count of giveUp) > 0 then
 	set giveText to ""
 	repeat with i in giveUp
@@ -688,6 +696,15 @@ if (count of giveUp) > 0 then
 	if not noPost then set giveFile to doneDir & baseName & ".取れなかった分.txt"
 	do shell script "printf %s " & quoted form of giveText & " > " & quoted form of giveFile
 	set warn to warn & return & "・取れなかった " & (count of giveUp) & " ファイルの名前は「" & baseName & ".取れなかった分.txt」に控えました。"
+end if
+-- 中を見られず開かなかったリストがあるときは、済みにしない（取り残しを忘れないため）
+if (count of heldLists) > 0 then
+	set AppleScript's text item delimiters to "、"
+	set heldText to heldLists as text
+	set AppleScript's text item delimiters to ""
+	tell current application to activate
+	display dialog "開いた分は終わりました。今回は " & sentTotal & " ファイルを" & sendLabel & " に送りました。" & return & return & "まだ開いていないリストがあります：" & heldText & return & "前に送った zip が 4_楽譜_送る に入っている Mac で、もう一度実行すると、足りない分だけを開きます。zip がもう無いときは、最初の質問で「開く」を選んでください。" & warn buttons {{"OK"}} default button "OK" with title scriptTitle
+	return
 end if
 if not noPost then
 	try
