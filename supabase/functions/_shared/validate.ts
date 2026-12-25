@@ -8,8 +8,8 @@
 //   - ホームページ制作の相談 WebConsultForm: { kind: "contact", topic: "web", message（任意）, contact, consent,
 //       webConsult: { template, business, phone, purpose, customization, features[], deadline, budget, from } }（見積もり相談。購入・決済ではない）
 //   - ホームページ制作の申込 WebOrderForm: { kind: "web_order", locale: "ja", contact: { name, email }, consent, agreements: { terms, cancellation },
-//       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, from } }
-//       日本語だけ（docs/decisions/0013 #6）。支払いはカードのみで、ヒアリングのあとに行う（ここでは決済しない）
+//       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, payment（card・bank_transfer）, from } }
+//       日本語だけ（docs/decisions/0013 #6）。支払いはカードか銀行振込（後払い可。0036）で、ヒアリングのあとに行う（ここでは決済しない）
 
 import { normalizeJpPhone, PHOTO_UPLOAD_PATH, TEACHER_LIMITS, validateTeacherPublic, type TeacherPublic } from "./teacher.ts";
 
@@ -63,8 +63,10 @@ export const WEB_ORDER_TEMPLATES = WEB_TEMPLATES;
 export const WEB_ORDER_MATERIALS = ["", "ready", "partial", "none", "undecided"] as const;
 export const WEB_ORDER_LAUNCH = ["", "within1m", "within3m", "within6m", "undecided"] as const;
 export const WEB_ORDER_FROM = ["sales", "demo", "compare", "home"] as const;
+// 支払い方法。省略（この欄が無かった前の画面）はカードとして扱う（private.accept_web_order）
+export const WEB_ORDER_PAYMENTS = ["card", "bank_transfer"] as const;
 export const WEB_ORDER_LIMITS = { business: 100, industry: 100, phone: 30, purpose: 300, pages: 300, message: 2000 } as const;
-const WEB_ORDER_KEYS = ["template", "business", "industry", "phone", "purpose", "pages", "materials", "launch", "message", "from"];
+const WEB_ORDER_KEYS = ["template", "business", "industry", "phone", "purpose", "pages", "materials", "launch", "message", "from", "payment"];
 // 段階の ID（データベースの web_campaign_tiers.id）の形。値そのものはデータベースが照合する
 const TIER_ID = /^[a-z0-9-]{1,60}$/;
 
@@ -92,13 +94,14 @@ function validateWebOrder(input: Obj, errors: string[]): { tier: string; priceJp
     if (!(WEB_ORDER_MATERIALS as readonly string[]).includes(str(w.materials))) errors.push("webOrder.materials: unknown");
     if (!(WEB_ORDER_LAUNCH as readonly string[]).includes(str(w.launch))) errors.push("webOrder.launch: unknown");
     if (w.from !== undefined && !(WEB_ORDER_FROM as readonly string[]).includes(str(w.from))) errors.push("webOrder.from: unknown");
+    if (w.payment !== undefined && !(WEB_ORDER_PAYMENTS as readonly string[]).includes(str(w.payment))) errors.push("webOrder.payment: unknown");
   }
   const c = isObj(input.campaign) ? input.campaign : {};
   const tier = str(c.tier);
   const price = c.priceJpy;
   if (!TIER_ID.test(tier)) errors.push("campaign.tier: invalid");
   if (typeof price !== "number" || !Number.isInteger(price) || price < 1 || price > 10_000_000) errors.push("campaign.priceJpy: invalid");
-  // 金額・支払いの指定は受け取らない（価格はデータベースの段階で決まる。支払いはヒアリングのあとにカードで行う）
+  // 金額・通貨の指定は受け取らない（価格はデータベースの段階で決まる）。支払い方法は webOrder.payment だけで受け取る
   for (const k of ["estimateTotal", "paymentMethod", "billingRegion", "currency", "price"]) if (k in input) errors.push(`${k}: not allowed`);
   return TIER_ID.test(tier) && typeof price === "number" && Number.isInteger(price) ? { tier, priceJpy: price } : null;
 }

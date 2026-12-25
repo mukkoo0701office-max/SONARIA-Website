@@ -583,6 +583,9 @@ export function createSupabaseRepository(): AdminRepository {
     async confirmWebScope(slotId, note) {
       await rest("rpc/admin_web_slot_confirm_scope", { method: "POST", body: { p_slot: slotId, p_note: note ?? null } });
     },
+    async acceptWebBank(slotId, note) {
+      await rest("rpc/admin_web_slot_accept_bank", { method: "POST", body: { p_slot: slotId, p_note: note ?? null } });
+    },
     async getWebQuestions(inquiryId): Promise<WebQuestionsAdmin> {
       const r = await rest<WebQuestionsJson>("rpc/admin_web_questions", { method: "POST", body: { p_submission: inquiryId } });
       return {

@@ -762,3 +762,77 @@ test("番号の無い長い 1 つの楽章を、全曲とみない（検品の�
   assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 プレリュード 2時間", 130 * 60, of("bach-cello-suites")), "part");
   assert.equal(coverageOf("Bach: Partita No. 2 in D minor, BWV 1004", 1700, of("bach-sonatas-and-partitas")), "item");
 });
+
+test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばない（2026-12-26 本番で見つかった動画）", () => {
+  const q = (composer, en, ja, original, scoring, op, extra) => ({ id: "x", composer: { en: composer, short: composer, ja: extra }, title: { en, ja, original }, catalog: op ? [op] : [], scoring, whole: { minSec: 720 } });
+  const op = (value) => ({ type: "op", value });
+  const quartet = q("Brahms", "Piano Quartet No. 1 in G minor", "ピアノ四重奏曲第1番 ト短調", "Klavierquartett Nr. 1 g-Moll op. 25", "piano-quartet", op("25"));
+  const violin8 = q("Beethoven", "Violin Sonata No. 8 in G major", "ヴァイオリン・ソナタ第8番 ト長調", "Violinsonate Nr. 8 G-Dur op. 30 Nr. 3", "violin-piano", op("30-3"));
+  const viola = q("Brahms", "Viola Sonata in F minor, Op. 120 No. 1", "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1", undefined, "viola-piano", op("120-1"));
+  const trio = q("Fauré", "Piano Trio in D minor, Op. 120", "ピアノ三重奏曲 ニ短調 Op.120", undefined, "piano-trio", op("120"));
+  const nocturnes = q("Chopin", "3 Nocturnes, Op. 9", "3つの夜想曲 Op.9", "Trois Nocturnes op. 9", "piano", op("9"));
+  const duos = q("Mozart", "12 Duos, K. 487", "12の二重奏曲 K.487", undefined, "string-duo", { type: "k", value: "487" });
+  const zigeuner = q("Sarasate", "Zigeunerweisen, Op. 20", "ツィゴイネルワイゼン", undefined, "violin-piano", op("20"));
+  const romances = q("Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", undefined, "violin-piano", op("94"));
+  const thais = q("Massenet", "Méditation from Thaïs", "タイスの瞑想曲", undefined, "violin-piano");
+  const cello = q("Grieg", "Cello Sonata in A minor, Op. 36", "チェロ・ソナタ イ短調 Op.36", undefined, "cello-piano", op("36"));
+  const suites = q("Bach", "Cello Suite No. 6, BWV 1012", "無伴奏チェロ組曲第6番", undefined, "cello", { type: "bwv", value: "1012" });
+  const air = q("Bach", "Air on the G String", "G線上のアリア", "Air (Orchestersuite Nr. 3 D-Dur BWV 1068)", "string-quartet", { type: "bwv", value: "1068" });
+  const kleine = q("Mozart", "Eine kleine Nachtmusik, K. 525", "アイネ・クライネ・ナハトムジーク", undefined, "string-quartet", { type: "k", value: "525" });
+  const maiden = q("Schubert", "String Quartet No. 14 in D minor", "弦楽四重奏曲第14番 ニ短調《死と乙女》", undefined, "string-quartet", { type: "d", value: "810" });
+  const clarinetConcerto = q("Mozart", "Clarinet Concerto in A major, K. 622", "クラリネット協奏曲 イ長調", undefined, "solo-orchestra", { type: "k", value: "622" });
+  const concerto = q("Brahms", "Violin Concerto in D major, Op. 77", "ヴァイオリン協奏曲 ニ長調", undefined, "solo-orchestra", op("77"));
+  for (const [w, title] of [
+    [quartet, "Brahms/Schönberg: Klavierquartett g-Moll für Orchester ∙ hr-Sinfonieorchester ∙ Christoph Eschenbach"],
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25 (orchestrated by Schoenberg)"],
+    [quartet, "ブラームス ピアノ四重奏曲第1番 ト短調（管弦楽版）"],
+    [violin8, "Beethoven Violin Sonata no. 8, op. 30 no. 3, for Flute and Piano. Emmanuel Pahud, Alessio Bax"],
+    [viola, "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1"],
+    [viola, "Brahms: Sonata for Clarinet and Piano No. 1 in F minor, Op. 120 No. 1"],
+    [trio, "FAURE: Trio for Clarinet, Cello and Piano in D minor, Op. 120"],
+    [duos, "Mozart: 12 Duets for clarinets, K.487 - I-VI - 1/2"],
+    [duos, "Mozart: 12 Duos for 2 Horns, K. 487"],
+    [duos, "Mozart: 12 Horn Duos, K. 487"],
+    [duos, "Mozart: 12 Duos for two Basset Horns, K. 487"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3 (flute version)"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」管弦楽版"],
+    [nocturnes, "CHOPIN - Nocturne Op.9 No2 (60 min) Piano Classical Music Concentration Studying Reading Background"],
+    [nocturnes, "Chopin Nocturne Op. 9 No. 2 (1 HOUR)"],
+    [thais, "【作業用】タイスの瞑想曲"],
+  ]) {
+    assert.equal(matchesWork(title, w), true, `作品は合う: ${title}`);
+    assert.equal(fitsWork(title, "", w), false, title);
+  }
+  for (const [w, title] of [
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3"],
+    [zigeuner, "サラサーテ：ツィゴイネルワイゼン（オーケストラ版）"],
+    [zigeuner, "Sarasate: Zigeunerweisen, Op. 20 (orchestral version)"],
+    [zigeuner, "音大生ユーチューバーが弾くツィゴイネルワイゼン"],
+    [viola, "Brahms: Viola Sonata in F minor, Op. 120 No. 1 (Clarinet Sonata)"],
+    [viola, "Brahms: Sonata for Viola and Piano, Op. 120 No. 1 (originally for Clarinet)"],
+    [viola, "Brahms: Sonata for Clarinet or Viola and Piano, Op. 120 No. 1 (Version for Viola and Piano)"],
+    [romances, "Schumann: 3 Romances for Oboe and Piano, Op. 94 (arr. for Violin and Piano)"],
+    [trio, "Fauré: Piano Trio, Op. 120, for Violin (or Clarinet), Cello and Piano"],
+    [cello, "Grieg: Sonata for Cello & Piano in A minor, Op. 36 / Ulrich Horn"],
+    [suites, "Bach: Suite No. 6, BWV 1012, for Violoncello Piccolo"],
+    [thais, "Thaïs: Méditation (Music by Jules Massenet)"],
+    [thais, "【癒しのヴァイオリン】タイスの瞑想曲"],
+    [nocturnes, "Chopin: 3 Nocturnes, Op. 9 (complete)"],
+    [air, "Bach: Suite for Orchestra No. 3 in D major, BWV 1068: Air on the G String"],
+    [air, "バッハ G線上のアリア（オーケストラ版）"],
+    [kleine, "モーツァルト アイネ・クライネ・ナハトムジーク（オーケストラ版）"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」（マーラー編曲・弦楽オーケストラ版）"],
+    [maiden, "Schubert/Mahler: String Quartet No. 14 in D minor, D. 810, for String Orchestra"],
+    [viola, "Brahms: Sonata for Clarinet (Viola) and Piano, Op. 120 No. 1"],
+    [romances, "Schumann: 3 Romances, Op. 94 (originally composed for Oboe), violin & piano"],
+    [clarinetConcerto, "Mozart: Clarinet Concerto in A major, K. 622"],
+    [concerto, "Brahms: Concerto for Violin and Orchestra in D major, Op. 77"],
+  ]) assert.equal(fitsWork(title, "", w), true, title);
+  // ピアノ独奏のチャンネル（弦楽合奏の作品に付いた）。ピアノの作品では外さない
+  assert.equal(fitsWork("Grieg - Two elegiac melodies, Op.34", "Chris Breemer", q("Grieg", "Two Elegiac Melodies, Op. 34", "2つの悲しい旋律 Op.34", undefined, "string-orchestra", op("34"))), false);
+  assert.equal(fitsWork("Chopin: 3 Nocturnes, Op. 9", "Chris Breemer", nocturnes), true);
+  // 保存済みの動画も、同じ基準で次の日の最初に選び直す
+  const row = { work_id: "x", checked_at: "2026-12-25T20:24:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1", channel_title: "a", video_id: "FxLlFqIyRZ0" };
+  assert.equal(pickDue([viola], [row], new Date("2026-12-26T09:00:00Z"), 90).search.length, 1);
+});

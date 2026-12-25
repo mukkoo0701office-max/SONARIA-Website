@@ -57,6 +57,19 @@ export function campaignEnded(s: CampaignStatus): boolean {
   return !!cur && cur.capacity == null && s.tiers.some((t) => t.capacity != null);
 }
 
+// プレビュー用のビルド（NEXT_PUBLIC_PREVIEW=1。公開しない）だけで使う見本。申込フォームの画面を、公開の前に確かめるためのもの。
+// 価格・定員はデータベースの値と同じ（通常価格は 2026-12-26 の改定後の 15,000）、人数は 0。本番のビルドでは使わない（読めないときは今までどおり null）
+const previewStatus: CampaignStatus = {
+  status: "open",
+  holdDays: 7,
+  tiers: [
+    { id: "tier1", sort: 1, label: "第1期", priceJpy: 6000, capacity: 5, confirmed: 0, pending: 0 },
+    { id: "tier2", sort: 2, label: "第2期", priceJpy: 12000, capacity: 5, confirmed: 0, pending: 0 },
+    { id: "regular", sort: 3, label: "通常価格", priceJpy: 15000, capacity: null, confirmed: 0, pending: 0 },
+  ],
+  current: { tier: "tier1", label: "第1期", priceJpy: 6000 },
+};
+
 /**
  * 値段の見せ方（2026-12-26 向山さんの決定：先着 2 段は残し、通常価格は買い切り）。
  * 主役は「いま申し込んだら払う値段」＝ current（先着の段階か通常価格）。current が無ければ通常価格。
@@ -73,10 +86,10 @@ export function priceView(s: CampaignStatus): { label: string; priceJpy: number;
   return regular ? { label: regular.label, priceJpy: regular.priceJpy, isRegular: true, regularAfter: null } : null;
 }
 
-/** 受付状況を読む。未接続・失敗は null */
+/** 受付状況を読む。未接続・失敗は null（確認用のビルドだけ、未接続のときに見本を返す） */
 export async function fetchCampaignStatus(signal?: AbortSignal): Promise<CampaignStatus | null> {
   const api = supabaseRest();
-  if (!api) return null;
+  if (!api) return process.env.NEXT_PUBLIC_PREVIEW === "1" ? previewStatus : null;
   try {
     const res = await fetch(`${api.url}/rpc/web_campaign_status`, {
       method: "POST",
