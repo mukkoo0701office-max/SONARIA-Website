@@ -481,11 +481,11 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
   );
 }
 
-/** 「、」のあとでだけ折り返す（スマホの幅で「押／す」のように1字だけの行を出さない） */
+/** 「、」「。」のあとと「（」の前でだけ折り返す（「押／す」のような1字だけの行や、「お／知らせ」のような言葉の途中の折れを出さない） */
 function Phrases({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(?<=、)/).map((part) => (
+      {text.split(/(?<=[、。])|(?=（)/).map((part) => (
         <span key={part} className="inline-block">
           {part}
         </span>

@@ -242,7 +242,7 @@ const salesJa: WebSalesCopy = {
     ways: [
       { label: "無料の ChatGPT・Claude", effort: "指示書とファイルを貼って頼み、出てきた内容を GitHub の画面で貼り替えて保存します", cost: "無料" },
       { label: "有料の Claude（Pro など）", effort: "頼むだけです。Claude が直して確認用のページまで作るので、見て公開のボタンを押します", cost: "Claude の利用料（ご自身で契約）", easy: true },
-      { label: "更新サポート（準備中）", effort: "文章・写真・料金の差し替えを任せられるようにする予定です。アカウントの設定もお手伝いする予定です", cost: "月額（受付の開始はこのページでお知らせします）", soon: true },
+      { label: "更新サポート（準備中）", effort: "文章・写真・料金の差し替えを任せられるようにする予定です。アカウントの設定もお手伝いする予定です", cost: "月額（受付の開始は、このページでお知らせします）", soon: true },
     ],
   },
   aiExamples: {

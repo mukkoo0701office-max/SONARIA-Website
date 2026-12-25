@@ -87,7 +87,17 @@ export function OneTimePrice() {
   const status = useCampaignStatus();
   const t = webSalesCopy().status;
   const view = status.state === "ready" ? priceView(status.data) : null;
-  if (!view) return <p className="text-[14px] text-muted">{status.state === "error" ? t.error : t.loading}</p>;
+  if (!view)
+    return (
+      <p className="text-[14px] text-muted">
+        {/* 列の幅が狭いので、「。」「、」のあとでだけ折り返す（「くださ／い。」のような1字だけの行を出さない） */}
+        {(status.state === "error" ? t.error : t.loading).split(/(?<=[、。])/).map((part) => (
+          <span key={part} className="inline-block">
+            {part}
+          </span>
+        ))}
+      </p>
+    );
   return <PriceAnchor view={view} size="card" />;
 }
 
