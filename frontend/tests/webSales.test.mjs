@@ -264,11 +264,11 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.ok(!/一緒に設定|画面共有/.test(page), "アカウントの設定を代わりにすると読める");
   assert.match(t.consult.scope, /最大 2 時間/);
   assert.ok(t.excludes.notIncluded.some((x) => /アカウントの作成と、サービスどうしをつなぐ設定/.test(x)));
-  assert.deepEqual(t.services.required.map((x) => x.name), ["GitHub", "Cloudflare", "Claude"]);
-  assert.match(t.services.required.find((x) => x.name === "Claude").body, /無料版で直せます/);
+  assert.deepEqual(t.services.required.map((x) => x.name), ["GitHub", "Cloudflare", "AI（Claude）"]);
+  assert.match(t.services.required.find((x) => x.name === "AI（Claude）").body, /無料版で直せます/);
   assert.match(t.services.note, /パスワードはご自身で入力していただき、お預かりしません/);
   assert.match(t.services.note, /準備中/);
-  // FAQ は短く（答えは 3 文まで）
+  // FAQ は短く（答えは 4 文まで。docs/decisions/0024）
   for (const f of t.faq.items) assert.ok(f.a.split("。").filter(Boolean).length <= 4, `答えが長い: ${f.q}`);
   // 「〇〇のような」は雰囲気を寄せるだけ。ほかのサイトを写す・何でも作れる、とは書かない
   assert.match(t.designs.arrange, /写すのではなく、雰囲気を寄せる/);

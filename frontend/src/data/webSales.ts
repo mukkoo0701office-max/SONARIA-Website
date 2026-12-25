@@ -294,7 +294,7 @@ const salesJa: WebSalesCopy = {
     required: [
       { name: "GitHub", body: "ホームページのデータの置き場所。無料" },
       { name: "Cloudflare", body: "ホームページを公開する所。無料の範囲で使えます" },
-      { name: "Claude", body: "公開したあとに直すときの AI。無料版で直せます（ChatGPT でも可）。有料版なら頼むだけ" },
+      { name: "AI（Claude）", body: "公開したあとに直すときに使います。無料版で直せます。有料版なら頼むだけ。ほかの AI（ChatGPT など）でも直せます" },
     ],
     optionalHeading: "場合により",
     optional: [
@@ -351,7 +351,7 @@ const salesJa: WebSalesCopy = {
     heading: "申し込む前の、よくある質問",
     items: [
       { q: "無料の AI で足りますか。", a: "足ります。文章・料金・お知らせは無料の ChatGPT や Claude で直せます。写真は、写真をご自身で GitHub に入れてから AI に頼みます。" },
-      { q: "AI の有料プランは必要ですか。", a: "要りません。有料の Claude を使うと、貼り替えも要らず、頼むだけで直せます。利用料はお客様のご負担です。" },
+      { q: "AI の有料プランは必要ですか。", a: "要りません。有料の Claude なら、最初に一度 Claude と GitHub をご自身でつなげば、あとは頼むだけで直せます。利用料はお客様のご負担です。" },
       { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "大丈夫です。1画面ずつの手順書をお渡しします。データはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
       { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額はありません。GitHub と Cloudflare は無料の範囲で使えます。独自ドメインの更新費用は別にかかります。" },
       { q: "修正は何回までできますか。", a: "公開前の修正は 1 回です。修正点をまとめてお伝えください。" },
@@ -389,10 +389,10 @@ export type WebSalesEnNotice = {
 const salesEn: WebSalesEnNotice = {
   meta: {
     title: "AI-ready website package for individuals (Japanese only)",
-    description: "STRAURA builds websites for individuals from three designs and helps you publish them. Applications are accepted in Japanese only.",
+    description: "STRAURA builds websites for individuals from three designs, with a step-by-step guide to publish them yourself. Applications are accepted in Japanese only.",
   },
   title: "AI-ready website package",
-  lead: "We build your website from one of three designs and help you publish it and start using it.",
+  lead: "We build your website from one of three designs. A step-by-step guide shows you how to publish it yourself, and we explain how to keep it up to date.",
   body: [
     "Applications, the initial consultation and support are available in Japanese only.",
     "After launch, you can update the site yourself: the free version of ChatGPT or Claude drafts the change, and you apply it on the GitHub website. With a paid Claude plan, you just ask: Claude makes the change and prepares a preview, and you press the publish button.",
@@ -676,8 +676,8 @@ const applyJa: WebApplyCopy = {
       "期限までにお支払いがない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
     ],
     keep: "受付番号と期限は、この画面をスクリーンショットするなどして控えてください。",
-    questions: "ご質問や、標準の範囲を超えるご相談は、次のページからお送りください。",
-    consult: "企業・事業者向けの見積もりのご依頼",
+    questions: "ご質問は、お問い合わせのページからお送りください。予約などの機能が要る方は、企業・事業者向けのページをご覧ください。",
+    consult: "企業・事業者向けのページ",
     contact: "お問い合わせ",
   },
   backToSales: "個人向けホームページ制作のページに戻る",
