@@ -1,7 +1,5 @@
 import CardImage from "./CardImage";
-import Link from "next/link";
 import ScoreSearch from "@/components/scores/ScoreSearch";
-import Disclosure from "@/components/search/Disclosure";
 import { getDictionary } from "@/data/dictionaries";
 import { homeCardPhotos } from "@/data/images";
 import type { WorkSummary } from "@/data/works";
@@ -11,15 +9,15 @@ import type { SuggestComposer } from "@/lib/scores/suggest";
 type Props = {
   locale: Locale;
   works: readonly WorkSummary[]; // 公開中の作品（楽譜検索ページと同じデータ）
-  composers: { id: string; name: string; href: string }[]; // 作品数の多い作曲家（ページ側で選ぶ）
   suggestComposers: (SuggestComposer & { href: string })[]; // 入力補完の作曲家候補（作品がある全員）
 };
 
 // トップページの楽譜検索。
 // 2026-12-24 運営者の指示「ホーム画面の楽譜検索も同じ楽譜検索のページと同じ検索システムに。つまり同じもの」:
 // 検索欄・バナー・結果は、楽譜検索ページと同じ部品（components/scores/ScoreSearch）をそのまま置く。写しは作らない（docs/decisions/0032）。
-// ここが持つのは、トップのほかのカードとそろえた枠（写真・見出し）と、作曲家ページへのリンクだけ
-export default function HomeScoreSearch({ locale, works, composers, suggestComposers }: Props) {
+// ここが持つのは、トップのほかのカードとそろえた枠（写真・見出し）だけ。
+// 作曲家ページへのリンクの段（「作曲家から探す」）は、2026-12-25 運営者の指示で外した（docs/decisions/0035。楽譜のページの同じ段は残す）
+export default function HomeScoreSearch({ locale, works, suggestComposers }: Props) {
   const dict = getDictionary(locale);
   const t = dict.homeScoreSearch;
   return (
@@ -38,20 +36,6 @@ export default function HomeScoreSearch({ locale, works, composers, suggestCompo
 
         <ScoreSearch locale={locale} works={works} suggestComposers={suggestComposers} variant="home" />
 
-        {/* 作曲家から探す（2026-12-09 運営者の指示: 畳む） */}
-        {composers.length > 0 && (
-          <Disclosure summary={t.byComposer} className="mt-5">
-            <ul className="-mx-1 flex flex-wrap gap-2 px-1">
-              {composers.map((c) => (
-                <li key={c.id} className="flex-none">
-                  <Link href={c.href} className="inline-block rounded-full border border-line bg-card px-3 py-1.5 text-[13px] hover:border-navy">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Disclosure>
-        )}
         <p className="mt-4 text-xs text-muted">{t.freeNote}</p>
       </div>
     </div>

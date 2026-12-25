@@ -8,6 +8,7 @@ import { matchesTopic, plainTopicName, topicIds, topicOfFormation, topicSynonyms
 import { detectForm } from "./forms";
 import { matchesPlayers, matchesSheet, playerCounts, sheetKinds, type PlayersFilter, type SheetFilter, type SheetType } from "./sheetType";
 import { searchNorm, searchTokens } from "./searchNorm";
+import { matchesOneLetter, oneLetterOf } from "./suggest";
 
 /** 検索欄で選んだ絞り込み（作曲家・曲種・作品以外） */
 export type FacetSel = { topic?: TopicId; fmt?: Formation; inst?: Instrument; genre?: Genre; era?: Era; players?: Exclude<PlayersFilter, "all">; sheet?: Exclude<SheetFilter, "all"> };
@@ -106,23 +107,27 @@ export function facetValues(kind: FacetKind): readonly string[] {
 
 /**
  * 打った文字に当てはまる絞り込みの候補。件数は、すでに選んだ絞り込みにも当てはまる作品の数（0 件は出さない）。
- * 同じ種類の条件をすでに選んでいれば、その種類は出さない
+ * 同じ種類の条件をすでに選んでいれば、その種類は出さない。足しても結果が減らない条件（弦楽四重奏を選んだ後の「ヴァイオリン」など）も出さない。
+ * 1 文字だけのときは、名前がその文字で始まるものだけ（2026-12-25）
  */
 export function facetSuggest(q: string, works: readonly FacetWork[], labels: FacetLabels, chosen: FacetSel = {}, limit = 4): FacetOption[] {
   const tokens = searchTokens(q);
   if (!tokens.length) return [];
   const base = works.filter((w) => matchesFacets(w, chosen));
+  const narrowed = Object.keys(chosen).length > 0;
+  const letter = oneLetterOf(q);
   const out: (FacetOption & { score: number })[] = [];
   for (const kind of facetKinds) {
     // 編成は入口か「編成」のどちらか 1 つだけ選べる
     if (chosen[kind] || (kind === "fmt" && chosen.topic) || (kind === "topic" && chosen.fmt)) continue;
     for (const value of facetValues(kind)) {
       const label = (labels[kind] as Record<string, string>)[value] ?? value;
-      const words = facetWords(kind, value, labels).map(searchNorm).filter(Boolean);
+      const raw = facetWords(kind, value, labels);
+      const words = raw.map(searchNorm).filter(Boolean);
       // すべての語がどれかの名前に含まれる。先頭一致を前に
-      if (!tokens.every((tk) => words.some((w) => w.includes(tk)))) continue;
+      if (letter ? !raw.some((w) => matchesOneLetter(w, letter)) : !tokens.every((tk) => words.some((w) => w.includes(tk)))) continue;
       const count = base.filter((w) => matchesFacet(w, kind, value)).length;
-      if (!count) continue;
+      if (!count || (narrowed && count === base.length)) continue;
       const score = words.some((w) => w.startsWith(tokens[0])) ? 0 : 1;
       out.push({ kind, value, label, count, score });
     }

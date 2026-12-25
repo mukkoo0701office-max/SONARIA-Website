@@ -12,7 +12,7 @@ import { countBy, filtersFromSearch, filtersToSearch, formOf, hasConditions, hit
 import { facetLabelsOf } from "@/lib/scores/facetSuggest";
 import { conditionsFrom, emptyValue, isEmptyValue, readWords, removedConditions, topicConditions, valueOf, type SuggestValue } from "@/lib/scores/searchBox";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
-import ScoreSuggestInput, { saveRecent } from "@/components/scores/ScoreSuggestInput";
+import ScoreSuggestInput, { saveRecent, type SuggestFocus } from "@/components/scores/ScoreSuggestInput";
 import { didYouMean, type SuggestComposer } from "@/lib/scores/suggest";
 import { LAST_SEARCH_KEY } from "@/components/library/BackToSearchLink";
 
@@ -57,6 +57,9 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
   const topRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const remembered = useRef(false);
+  const boxRef = useRef<SuggestFocus>(null);
+  const stopWatching = useRef<(() => void) | null>(null);
+  const leftWindow = useRef(false);
 
   const readUrl = () => readWords(works, filtersFromSearch(window.location.search), labels);
 
@@ -141,8 +144,40 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
   const scrollBehavior = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
   // 検索欄を画面の上へ送る（すぐ下に結果が並ぶ）。動きを減らす設定ではアニメーションしない
   function showSearchTop() {
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
+    requestAnimationFrame(() => {
+      if (document.activeElement?.id !== "score-q") endTyping();
+      topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    });
   }
+
+  // スマホ: キーボードが出ると、上の帯（約 170px）と検索欄だけで画面が埋まり、結果も候補も見えない。
+  // 検索欄にカーソルがある間だけ帯を画面に留めるのをやめ（SiteHeader の data-score-typing）、検索欄を画面のいちばん上へ送る（docs/decisions/0035）
+  function startTyping() {
+    // 画面にキーボードが出る、指で使う端末だけ。マウスでは、押した瞬間に欄が動いて押し損ねる
+    if (!window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) return;
+    stopWatching.current?.();
+    document.documentElement.dataset.scoreTyping = "";
+    showSearchTop();
+    // 帯を戻すのは、検索欄が画面の上へ送られて見えなくなったときか、カーソルが外れた後に画面を送ったとき。
+    // カーソルが外れた瞬間には戻さない（押そうとした結果の上に帯が重なるため）
+    let seen = false;
+    let leftAt: number | null = null;
+    const onScroll = () => {
+      const visible = (topRef.current?.getBoundingClientRect().bottom ?? 0) > 0;
+      seen ||= visible;
+      if (document.activeElement?.id === "score-q") leftAt = null;
+      else leftAt ??= window.scrollY;
+      if ((seen && !visible) || (leftAt !== null && Math.abs(window.scrollY - leftAt) > 40)) endTyping();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    stopWatching.current = () => window.removeEventListener("scroll", onScroll);
+  }
+  function endTyping() {
+    stopWatching.current?.();
+    stopWatching.current = null;
+    delete document.documentElement.dataset.scoreTyping;
+  }
+  useEffect(() => endTyping, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function apply(next: ScoreFilters) {
     setFilters(next);
@@ -175,6 +210,8 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
       setDraft(v);
       return;
     }
+    // 結果を見に画面を送った（帯が戻った）後で、続きを打ち始めたとき
+    if (document.activeElement?.id === "score-q" && document.documentElement.dataset.scoreTyping === undefined) startTyping();
     if (isEmptyValue(v)) {
       // × で中身を全部消した（または文字を全部消した）ら、結果も全件に戻す
       clearAll();
@@ -198,8 +235,9 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
       return;
     }
     apply(topicConditions(works, filters, draft, topic, labels));
-    // 押したバナーは畳まれて見えなくなるので、キーボードの位置を結果へ移す
-    requestAnimationFrame(() => resultsRef.current?.focus({ preventScroll: true }));
+    // 入った名前のすぐ後ろにカーソルを置き、そのまま続きを打てるようにする（2026-12-25 運営者の指示）。
+    // 候補は 1 文字打つまで開かない（開くと、出たばかりの結果が隠れるため）
+    boxRef.current?.focusQuietly();
   }
 
   function toggleFavorite(id: number) {
@@ -229,9 +267,20 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
         <UrlWatcher onChange={onUrlChange} />
       </Suspense>
       {/* 上の帯（スマホ 156〜170px・パソコン 117px）に隠れない余白をあける */}
-      <div ref={topRef} className="my-4 scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem]">
+      <div
+        ref={topRef}
+        // ほかのアプリやタブから戻ったときも、カーソルが残っていればブラウザは focus を出す。見ていた場所から動かさないよう、そのときは何もしない
+        onBlur={() => (leftWindow.current = !document.hasFocus())}
+        onFocus={(e) => {
+          const returned = leftWindow.current;
+          leftWindow.current = false;
+          if (e.target.id === "score-q" && !returned) startTyping();
+        }}
+        className="my-4 scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem] max-sm:[html[data-score-typing]_&]:scroll-mt-3"
+      >
         <ScoreSuggestInput
           id="score-q"
+          focusRef={boxRef}
           locale={locale}
           value={draft}
           onChange={onDraftChange}
@@ -259,7 +308,6 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
           入口を選んでいる間は、件数の枠がその入口の色になる。トップで条件が無いあいだは、読み上げ用にだけ残す */}
       <div
         ref={resultsRef}
-        tabIndex={-1}
         className={showResults ? `mb-3.5 mt-3 scroll-mt-[11.5rem] rounded-card border p-4 sm:scroll-mt-[8.5rem] ${filters.topic === "all" ? "border-line bg-card" : `topic-${filters.topic} topic-tint`}` : "sr-only"}
       >
         <p id="score-result-count" aria-live="polite" className="text-[15px]">

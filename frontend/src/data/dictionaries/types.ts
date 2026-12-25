@@ -122,7 +122,6 @@ export type Dictionary = {
     leadWithCount: (n: number) => string;
     submit: string;
     detailLink: string;
-    byComposer: string;
     freeNote: string;
     kicker: string; // 「無料楽譜ライブラリ」
     // 入力補完

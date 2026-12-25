@@ -134,7 +134,6 @@ export const de: Dictionary = {
     leadWithCount: (n) => `Kostenlose Noten-PDFs für ${n} Werke suchen und herunterladen.`,
     submit: "Noten suchen",
     detailLink: "Nach Besetzung und Epoche stöbern",
-    byComposer: "Nach Komponist stöbern",
     freeNote: "Kostenlos, ohne Anmeldung. Partituren und Stimmen sind nach Werk geordnet.",
     kicker: "Kostenlose Notenbibliothek",
     suggestLabel: "Vorschläge",
