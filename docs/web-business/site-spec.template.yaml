@@ -71,7 +71,7 @@ features:                 # 予約など。標準外は企業・事業者向け�
 seo:
   title: ""               # 空なら Claude が案を書き、確認を受ける
   description: ""
-  search_console: client  # client（お客さまが登録）/ assist（一緒に登録）
+  search_console: client  # client（お客さまが登録）/ assist（一緒に登録。個人向けでは使わない）
 
 operation:
   repository: ""          # お客さま自身の GitHub アカウントのリポジトリ（例 client-account/website。非公開）。STRAURA は共同編集者
