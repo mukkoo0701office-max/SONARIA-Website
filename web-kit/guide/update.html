@@ -144,6 +144,23 @@
   </ol>
   <p>写真を入れただけでは、ホームページには出ません。<code>content.js</code> にファイル名を書いて、はじめて表示されます。</p>
 
+  <h2 id="paid">有料の Claude なら、頼むだけ</h2>
+  <p>有料の Claude（Pro などのプラン。Claude Code が使えるもの）なら、貼り替えは要りません。Claude がこのリポジトリを開いて <code>content.js</code> を直し、検査を通して、確認用のページまで用意します。ご自身がするのは、確認して公開のボタンを押すことだけです。決まりはリポジトリの <code>CLAUDE.md</code> に入っていて、Claude が自分で読みます。有料プランの利用料は、ご自身のご負担です。</p>
+  <p>最初に一度だけ、Claude と GitHub をつなぎます。</p>
+  <ol class="steps">
+    <li><span class="where">ブラウザで</span>Claude のコードの画面（<a href="https://claude.ai/code">https://claude.ai/code</a>）を開き、Claude にログインします</li>
+    <li>GitHub とつなぐよう案内が出たら、GitHub の画面に進み、許可します</li>
+    <li>Claude の GitHub アプリを入れる画面が出たら、このホームページのリポジトリだけを選んで入れます</li>
+  </ol>
+  <p>直すたびの流れは、次のとおりです。</p>
+  <ol class="steps">
+    <li>Claude のコードの画面（スマホは Claude のアプリのコードの画面）で、このリポジトリを選び、直したい内容を書いて送ります。書き方は<a href="prompts.html">プロンプト集</a>の［　］の中と同じで大丈夫です</li>
+    <li>Claude が直し終わると、変更点と確かめてほしいことを伝えてきます。プルリクエスト（変更の案）も作ります。作られていないときは、Claude の画面の変更の枠にある「Create PR」を押します</li>
+    <li><span class="where">GitHub のプルリクエストの画面</span>Claude の画面のリンクか、GitHub のリポジトリの上の「Pull requests」から開きます。Cloudflare が書き込むリンクから、確認用のページを開いて見ます。公開中のホームページは、まだ変わっていません</li>
+    <li>よければ、画面のいちばん下の緑のボタン「Merge pull request」を押し、次に出る緑のボタン「Confirm merge」を押します。数分で公開中のホームページに反映されます</li>
+  </ol>
+  <p>写真は、これまでどおりご自身で images フォルダに入れてから頼みます（<a href="#photo">写真を入れる</a>）。やめたいときは、緑のボタンを押して取り込まなければ、何も変わりません。</p>
+
   <h2 id="direct">AI なしで直す</h2>
   <p>更新は、AI の答えの全文で置き換える方法を基本にしてください。そのうえで、数字を 1 つ変えるだけなら、AI を使わずに直接直すこともできます。手順は 3. と同じで、全文を貼る代わりに、変えたい文字だけを書き換えます。</p>
   <div class="box warn">

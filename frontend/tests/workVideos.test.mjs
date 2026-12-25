@@ -3,7 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildSearchQuery,
+  buildWholeSearch,
   catalogText,
+  coverageOf,
+  isPartByTitle,
+  partMark,
+  pickForDuration,
+  WHOLE_SINCE,
   exclusionReason,
   hasBadWord,
   hasTalkWord,
@@ -31,6 +37,7 @@ import {
   scoreCandidate,
   toCandidate,
 } from "../../supabase/functions/_shared/youtube.ts";
+import { collectionSize, performanceWhole } from "../src/lib/performanceParts.ts";
 import { parseWorkVideo, thumbnailUrl, embedUrl, watchUrl } from "../src/lib/workVideo.ts";
 
 const beethoven = {
@@ -540,4 +547,292 @@ test("題名の書き方の違い（曲数・WAB などの番号・2 Violins）�
   assert.deepEqual(numbersIn(normalize("6 Sonates pour deux violons, Op. 12")), []);
   assert.ok(fitsWork("Franck: Piano Quintet in F minor", "", work({ composer: { en: "César Franck" }, title: { en: "Piano Quintet in F minor, FWV 7" }, catalog: [{ type: "other", value: "FWV 7" }] })));
   assert.ok(fitsWork("Bach: Concerto for 2 Violins in D minor", "", work({ composer: { en: "J. S. Bach" }, title: { en: "Concerto for Two Violins in D minor" }, catalog: [{ type: "bwv", value: "1043" }] })));
+});
+
+// ── 2026-12-26 運営者の指示「できれば全楽章を弾いている YouTube の動画を優先的に貼る」 ────────────────
+const borodin = work({
+  id: "borodin-string-quartet-2",
+  composer: { en: "Alexander Borodin", short: "Borodin" },
+  title: { en: "String Quartet No. 2 in D major", ja: "弦楽四重奏曲第2番 ニ長調" },
+  scoring: "string-quartet",
+  whole: { minSec: 17 * 60 },
+});
+
+test("全曲の演奏を、再生回数の多い 1 つの楽章の公式音源より先にする（ボロディンの弦楽四重奏曲第2番）", () => {
+  const list = [
+    cand({ videoId: "NOTTURNO000", title: "Borodin: String Quartet No. 2 in D Major: III. Notturno. Andante", channelTitle: "Emerson String Quartet - Topic", licensedContent: true, durationSec: 510, views: 9_000_000, likes: 90_000 }),
+    cand({ videoId: "WHOLE000000", title: "Alexander Borodin - String Quartet No. 2", channelTitle: "olla-vogala", durationSec: 1769, views: 2_000_000, likes: 20_000 }),
+    cand({ videoId: "WHOLE200000", title: "Borodin String Quartet No.2 Esmé Quartet", channelTitle: "Esmé Quartet", durationSec: 1750, views: 165_000, likes: 2_500 }),
+    cand({ videoId: "FIRST000000", title: "Borodin: Quartet No. 2 in D major for Strings, I. Allegro moderato", durationSec: 493, views: 601_000, likes: 8_000 }),
+    cand({ videoId: "OTHERNO1000", title: "Alexander Borodin - String Quartet No. 1", durationSec: 2380, views: 5_000_000, likes: 90_000 }),
+  ];
+  const ranked = rankCandidates(borodin, list);
+  assert.deepEqual(ranked.map((r) => [r.videoId, r.coverage]).slice(0, 2).map((x) => x[1]), ["whole", "whole"]);
+  assert.ok(ranked.slice(0, 2).every((r) => r.videoId.startsWith("WHOLE")));
+  assert.equal(ranked[2].videoId, "NOTTURNO000", "一部の楽章は予備に残る");
+  assert.ok(!ranked.some((r) => r.videoId === "OTHERNO1000"), "全曲でも別の曲は選ばない");
+  // 全曲の動画が無ければ、今までどおり一部の楽章の動画を出す
+  assert.equal(rankCandidates(borodin, [list[0], list[3]])[0].videoId, "NOTTURNO000");
+  // 長さの目安の無い一覧（古い一覧・小品）では、今までと同じ順
+  assert.equal(rankCandidates({ ...borodin, whole: undefined }, list)[0].videoId, "NOTTURNO000");
+  // ほとんど再生されていない全曲は、先にしない（予備には残る）
+  const quiet = rankCandidates(borodin, [list[0], cand({ videoId: "QUIET000000", title: "Borodin String Quartet No. 2", durationSec: 1700, views: 40, likes: 2 })]);
+  assert.deepEqual(quiet.map((r) => r.videoId), ["NOTTURNO000", "QUIET000000"]);
+});
+
+test("題名の楽章の印", () => {
+  const w = { ...beethoven, whole: { minSec: 1000 } };
+  for (const t of [
+    "Haydn: String Quartet in C Major, Op. 54, No. 2 (Hob. III:57): II. Adagio",
+    "Haydn: String Quartet in B Flat Major, Hob.III:67, (Op. 64 No. 3): 1. Vivace assai",
+    "Haydn: String Quartet in F-Sharp Minor, Op. 50 No. 4: I. Spiritoso",
+    "Haydn, String Quartet op. 71 no. 2, IV. Finale | Kitgut Quartet",
+    "Glazunov: String Quintet in A Major, Op. 39: IV - Allegro Moderato",
+    "Beethoven String Quartet Op. 18 No. 4, Mvt. 1 - Dover Quartet",
+    "Seitz violin Concerto No.2 3rd mov. violin solo_Suzuki violin Vol.4",
+    "Beethoven - Sonata No. 23 Appassionata 3rd Movement",
+    "Mozart - Piano Sonata No. 16 in C Major, K.545 (1st Mvt)",
+    "Schumann: Piano Trio No. 2 in F, Op. 80: 2. Mit innigem Ausdruck",
+    "Beethoven: Streichquartett op. 18 Nr. 1, 2. Satz",
+    "Ravel: Quatuor à cordes, 1er mouvement",
+    "ベートーヴェン 弦楽四重奏曲第1番 第2楽章",
+    "モーツァルト ヴァイオリン協奏曲第3番 第一楽章",
+    "Kuhlau Sonatina Op.55 No.3 1악장",
+    "Glenn Gould & Yehudi Menuhin - Beethoven, Sonata No. 10 in G major op. 96 - Part 1 (OFFICIAL)",
+    "Beethoven: String Quartet Op. 18 No. 1 (excerpt)",
+    "Beethoven Op. 18 No. 1, first movement (complete)",
+    "Dvořák: American Quartet (II)",
+  ]) assert.equal(partMark(t, w), "part", t);
+  for (const t of [
+    "Beethoven: String Quartet No. 1 in F major, Op. 18 No. 1 (Full)",
+    "Kuhlau - Sonatina Op. 55, No. 1 - Complete",
+    "ベートーヴェン 弦楽四重奏曲第1番 全楽章",
+    "ベートーヴェン 弦楽四重奏曲第1番 全4楽章",
+    "ベートーヴェン 弦楽四重奏曲第1番 第1〜4楽章",
+    "Beethoven Op. 18 No. 1: I. Allegro II. Adagio III. Scherzo IV. Allegro",
+    "Beethoven Op. 18 No. 1 (I-IV)",
+    "Mozart: Piano Sonata K. 545: 1. Allegro, 2. Andante, 3. Rondo",
+    "Beethoven Op. 18 No. 1, 1st & 2nd movements",
+    "Beethoven Op. 18 No. 1 in 4 movements",
+  ]) assert.equal(partMark(t, w), "several", t);
+  for (const t of [
+    "Bruch: 1. Violinkonzert ∙ hr-Sinfonieorchester ∙ Hilary Hahn",
+    "Mozart: String Quartet No. 21, Prussian No. 1 | Gewandhaus Quartet",
+    "Mozart - Sonata in A Major, K. 305 (Gil Shaham & Orli Shaham) | Violin Sonatas 1778 (5/6)",
+    "J. Haydn - String Quartet Hob. III:77",
+    "Dvořák - Streichquartett Nr. 13 G-Dur op. 106 I Isidore String Quartet",
+    "V. Repin - Beethoven Violin Sonata",
+    "Beethoven Streichquartett Op. 18 Nr. 1 - 5. Mai 2019",
+    "Bach: 1. Cellosuite",
+    "Beethoven Op. 18 No. 1 (Violin I: Taro, Violin II: Hanako)",
+    "Beethoven String Quartet Op. 18 No. 1 - Allegro, Adagio, Scherzo, Presto",
+    "Bach: Sonata I in G minor",
+    "Beethoven String Quartet Op. 18 No. 1 Full HD",
+  ]) assert.equal(partMark(t, w), "none", t);
+  assert.equal(partMark("Mozart - Rondo Alla Turca (piano)", w), "word");
+  // 作品の曲名にある語は、楽章の印とみない
+  assert.equal(partMark("Chopin: Rondo in C major", work({ title: { en: "Rondo in C major" } })), "none");
+});
+
+test("全曲・曲集の 1 曲・一部の楽章を、長さと題名で見分ける", () => {
+  assert.equal(coverageOf("Borodin: String Quartet No. 2", 1769, borodin), "whole");
+  assert.equal(coverageOf("Borodin: String Quartet No. 2", 510, borodin), "part", "題名に印が無くても、短ければ一部");
+  assert.equal(coverageOf("Borodin: String Quartet No. 2 - Nocturne", 510, borodin), "part");
+  assert.equal(coverageOf("Borodin: String Quartet No. 2 with the famous Nocturne", 1769, borodin), "whole", "楽章の名前があっても、長ければ全曲");
+  // くり返し再生の動画は、長くても全曲とみない
+  for (const t of ["Borodin: String Quartet No. 2 [1 Hour]", "Borodin String Quartet No. 2 loop", "【作業用】ボロディン 弦楽四重奏曲第2番"]) assert.equal(coverageOf(t, 3600, borodin), "part", t);
+  // 協奏曲の第1楽章は 20 分を超えることがある。印があれば長くても一部
+  const brahms = work({ title: { en: "Violin Concerto in D major" }, whole: { minSec: 16 * 60 } });
+  assert.equal(coverageOf("Brahms: Violin Concerto in D Major, Op. 77: I. Allegro non troppo", 1350, brahms), "part");
+  // 曲集: 全曲 → 1 曲を通した演奏 → 1 つの楽章
+  const suites = { ...work({ composer: { en: "J. S. Bach", short: "Bach" }, title: { en: "Cello Suites" }, catalog: [{ type: "bwv", value: "1007–1012" }] }), scoring: "cello", whole: { minSec: 94 * 60, itemSec: 12 * 60 } };
+  const list = [
+    cand({ videoId: "PRELUDE0000", title: "Bach: Cello Suite No. 1 in G Major, BWV 1007: I. Prélude", durationSec: 150, views: 90_000_000, likes: 900_000 }),
+    cand({ videoId: "SUITE100000", title: "Bach: Cello Suite No. 1 in G Major, BWV 1007", durationSec: 1100, views: 3_000_000, likes: 40_000 }),
+    cand({ videoId: "ALLSIX00000", title: "Bach: Cello Suites BWV 1007–1012", durationSec: 8000, views: 500_000, likes: 9_000 }),
+  ];
+  assert.deepEqual(rankCandidates(suites, list).map((r) => r.coverage), ["whole", "item", "part"]);
+  assert.equal(rankCandidates(suites, list.slice(0, 2))[0].videoId, "SUITE100000");
+  assert.equal(rankCandidates(suites, list.slice(0, 1))[0].videoId, "PRELUDE0000");
+  // 小品・1 つの楽章だけの作品は見分けない（いつも全曲の扱い）
+  assert.equal(coverageOf("Schubert: String Quartet No. 12 “Quartettsatz”: Allegro assai", 540, work({})), "whole");
+  assert.ok(!isPartByTitle("Chopin: Fantaisie-Impromptu: Allegro agitato", work({})));
+});
+
+test("2 回目の検索: 全曲と分かる語を足し、長い作品は 20 分を超える動画だけにする", () => {
+  assert.deepEqual(buildWholeSearch(borodin), { q: "Borodin String Quartet No. 2 in D major complete", videoDuration: "long" });
+  assert.deepEqual(buildWholeSearch({ ...borodin, whole: { minSec: 600 } }), { q: "Borodin String Quartet No. 2 in D major complete" });
+});
+
+test("一部の楽章だけの保存済みの動画は、一度だけ選び直す", () => {
+  const now = new Date("2026-12-26T12:00:00Z");
+  const before = new Date(Date.parse(WHOLE_SINCE) - 864e5).toISOString();
+  const row = (id, video_id, title, checked_at = before) => ({ work_id: id, video_id, checked_at, admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title, channel_title: "Emerson String Quartet - Topic" });
+  const w = (id, over = {}) => ({ ...borodin, id, ...over });
+  const works = [w("c1"), w("c2"), w("c3"), w("c4", { whole: undefined }), w("c5"), w("c6")];
+  const rows = [
+    row("c1", "AAAAAAAAAA1", "Borodin: String Quartet No. 2 in D Major: III. Notturno. Andante"),
+    row("c2", "AAAAAAAAAA2", "Borodin: String Quartet No. 2"), // 全曲
+    row("c3", "AAAAAAAAAA3", "Borodin: String Quartet No. 2 in D Major"), // 題名に印が無いが短い
+    row("c4", "AAAAAAAAAA4", "Borodin: String Quartet No. 2 in D Major: III. Notturno. Andante"), // 長さの目安の無い作品
+    row("c5", "AAAAAAAAAA5", "Borodin: String Quartet No. 2 in D Major: III. Notturno. Andante", now.toISOString()), // 新しい選び方で調べても全曲が無かった
+  ];
+  assert.deepEqual(pickForDuration(works, rows), ["AAAAAAAAAA2", "AAAAAAAAAA3"]);
+  const sec = new Map([["AAAAAAAAAA2", 1760], ["AAAAAAAAAA3", 480]]);
+  // 未確認の c6 → 一部の楽章だけの c1・c3
+  assert.deepEqual(pickDue(works, rows, now, 10, sec).search.map((x) => x.id), ["c6", "c1", "c3"]);
+  // 長さが分からなければ、題名だけで決める
+  assert.deepEqual(pickDue(works, rows, now, 10).search.map((x) => x.id), ["c6", "c1"]);
+  // 固定した動画・止めた作品は触らない
+  assert.deepEqual(pickDue([works[0]], [{ ...rows[0], admin_pinned_video_id: "PPPPPPPPPPP", pinned_checked_at: now.toISOString() }], now, 10, sec).search, []);
+  assert.deepEqual(pickForDuration([works[1]], [{ ...rows[1], admin_blocked: true }]), []);
+});
+
+test("全曲とみなす長さの目安: 全作品に当て、小品と 1 つの楽章だけの作品には付けない", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { works } = JSON.parse(await readFile(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const min = new Map(works.map((w) => [w.id, performanceWhole(w)]));
+  assert.equal(min.get("borodin-string-quartet-2").minSec, 17 * 60);
+  for (const id of ["schubert-string-quartet-12", "schubert-string-trio-d471", "mendelssohn-string-symphony-10", "accolay-violin-concerto-1", "kreisler-liebesleid", "chopin-ballade-1", "corelli-la-folia", "sevcik-violin-studies"]) {
+    assert.ok(min.has(id), id);
+    assert.equal(min.get(id), null, id);
+  }
+  for (const w of works) {
+    const m = min.get(w.id);
+    // 楽章の一覧がある作品と、曲種が四重奏曲・ソナタ・協奏曲・組曲・交響曲の作品は、上の 1 楽章だけの作品を除いて目安を持つ
+    if (["chamber", "sonata", "concerto", "suite", "symphony"].includes(w.genre) && !["schubert-string-quartet-12", "schubert-string-trio-d471", "mendelssohn-string-symphony-10", "accolay-violin-concerto-1"].includes(w.id)) assert.ok(m, w.id);
+    if (m?.itemSec) assert.ok(m.itemSec < m.minSec, w.id);
+  }
+  assert.ok(min.get("bach-cello-suites").itemSec);
+  assert.equal(collectionSize("String Quartets, Op. 1, Nos. 4–6"), 3);
+  assert.equal(collectionSize("Piano Trios Nos. 1 and 2"), 2);
+  assert.equal(collectionSize("12 Concerti Grossi, Op. 6"), 12);
+  assert.equal(collectionSize("Six Sonatas for Solo Violin"), 6);
+  assert.equal(collectionSize("String Quartet No. 2 in D major"), 1);
+  // 表に書いた ID が作品の一覧に無ければ、目安が当たっていない
+  const src = await readFile(new URL("../src/lib/performanceParts.ts", import.meta.url), "utf8");
+  const ids = [...src.matchAll(/^  "([a-z0-9-]+)"(?:,|:)/gm)].map((m) => m[1]);
+  assert.ok(ids.length > 30);
+  assert.deepEqual(ids.filter((id) => !min.has(id)), []);
+});
+
+test("作品の一覧の検査: 長さの目安を読む・形が違えば無し", () => {
+  const item = (whole) => ({ id: "ok-1", composer: { en: "A B" }, title: { en: "Sonata" }, catalog: [], whole });
+  const read = (whole) => parseWorkList({ works: [item(whole)] })[0].whole;
+  assert.deepEqual(read({ minSec: 600, itemSec: 120 }), { minSec: 600, itemSec: 120 });
+  assert.deepEqual(read({ minSec: 600 }), { minSec: 600, itemSec: undefined });
+  for (const bad of [null, undefined, "x", { minSec: "600" }, { minSec: -1 }, { itemSec: 10 }]) assert.equal(read(bad), undefined);
+});
+
+test("番号の無い長い 1 つの楽章を、全曲とみない（検品の再現）", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { works } = JSON.parse(await readFile(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const of = (id) => {
+    const w = works.find((x) => x.id === id);
+    return { id, composer: { en: w.composerId }, title: w.title, catalog: w.catalog, scoring: w.scoring, whole: performanceWhole(w) };
+  };
+  for (const [id, title, min] of [
+    ["beethoven-string-quartet-15", "Beethoven: String Quartet No. 15 in A minor, Op. 132 - Heiliger Dankgesang", 18],
+    ["beethoven-violin-sonata-9", 'Beethoven: Violin Sonata No. 9 "Kreutzer" - Andante con variazioni', 17],
+    ["mozart-violin-sonata-k526", "Mozart: Violin Sonata in A major, K. 526 - Andante", 10],
+    ["bach-sonatas-and-partitas", "Bach: Partita No. 2, BWV 1004 - Chaconne", 15],
+    ["bach-sonatas-and-partitas", "バッハ シャコンヌ パルティータ第2番 BWV 1004", 15],
+    ["beethoven-string-quartet-13", "Beethoven: String Quartet No. 13, Op. 130 - Grosse Fuge", 19],
+    ["beethoven-cello-sonata-2", "Beethoven: Cello Sonata No. 2 in G minor, Op. 5 No. 2", 17], // 題名に印の無い第1楽章
+  ]) assert.equal(coverageOf(title, min * 60, of(id)), "part", id);
+  // 全曲は落とさない（分は実際の演奏の長さ）
+  for (const [id, min] of [["beethoven-string-quartet-15", 43], ["beethoven-violin-sonata-9", 33], ["mozart-violin-sonata-k526", 21], ["beethoven-cello-sonata-2", 26], ["beethoven-cello-sonata-4", 15], ["mozart-violin-sonata-k303", 10], ["kuhlau-sonatina-op55-1", 3.7], ["mozart-string-quartet-no11-k171", 14]]) {
+    assert.equal(coverageOf("(complete)", min * 60, of(id)), "whole", id);
+  }
+  // 「H-Dur」「h-Moll」「グループ」「全曲 2時間」を、くり返し再生の印と読まない
+  assert.equal(coverageOf("Brahms: Klaviertrio Nr. 1 H-Dur op. 8", 36 * 60, of("brahms-piano-trio-1")), "whole");
+  assert.equal(coverageOf("Dvořák: Cellokonzert op. 104 h-Moll", 41 * 60, of("dvorak-cello-concerto")), "whole");
+  for (const [id, title, min] of [
+    ["bruch-violin-concerto-1", "Bruch: Violinkonzert Nr. 1 ∙ hr-Sinfonieorchester ∙ Hilary Hahn", 25],
+    ["dvorak-cello-concerto", "Dvořák: Cellokonzert op. 104 ∙ hr-Sinfonieorchester", 41],
+    ["elgar-cello-concerto", "Elgar: Cellokonzert e-Moll op. 85 ∙ hr-Sinfonieorchester", 29],
+    ["tchaikovsky-violin-concerto", "Tchaikovsky: Violin Concerto - Queen Elisabeth Competition Finale", 35],
+    ["mozart-piano-sonata-k331", 'Mozart: Piano Sonata No. 11 in A major, K. 331 "Alla Turca"', 17],
+    ["bach-cello-suites", "Bach: Complete Cello Suites (2 hours)", 130],
+  ]) assert.equal(coverageOf(title, min * 60, of(id)), "whole", title);
+  assert.equal(coverageOf("Mozart - Turkish March 10 hours", 36000, of("mozart-piano-sonata-k331")), "part");
+  assert.equal(coverageOf("Bach: Partita No. 2 in D minor with the Chaconne", 28 * 60, of("bach-sonatas-and-partitas")), "item");
+  assert.equal(coverageOf("室内楽グループによるボロディン 弦楽四重奏曲第2番 全楽章", 29 * 60, borodin), "whole");
+  assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 全曲 2時間", 130 * 60, of("bach-cello-suites")), "whole");
+  assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 プレリュード 2時間", 130 * 60, of("bach-cello-suites")), "part");
+  assert.equal(coverageOf("Bach: Partita No. 2 in D minor, BWV 1004", 1700, of("bach-sonatas-and-partitas")), "item");
+});
+
+test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばない（2026-12-26 本番で見つかった動画）", () => {
+  const q = (composer, en, ja, original, scoring, op, extra) => ({ id: "x", composer: { en: composer, short: composer, ja: extra }, title: { en, ja, original }, catalog: op ? [op] : [], scoring, whole: { minSec: 720 } });
+  const op = (value) => ({ type: "op", value });
+  const quartet = q("Brahms", "Piano Quartet No. 1 in G minor", "ピアノ四重奏曲第1番 ト短調", "Klavierquartett Nr. 1 g-Moll op. 25", "piano-quartet", op("25"));
+  const violin8 = q("Beethoven", "Violin Sonata No. 8 in G major", "ヴァイオリン・ソナタ第8番 ト長調", "Violinsonate Nr. 8 G-Dur op. 30 Nr. 3", "violin-piano", op("30-3"));
+  const viola = q("Brahms", "Viola Sonata in F minor, Op. 120 No. 1", "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1", undefined, "viola-piano", op("120-1"));
+  const trio = q("Fauré", "Piano Trio in D minor, Op. 120", "ピアノ三重奏曲 ニ短調 Op.120", undefined, "piano-trio", op("120"));
+  const nocturnes = q("Chopin", "3 Nocturnes, Op. 9", "3つの夜想曲 Op.9", "Trois Nocturnes op. 9", "piano", op("9"));
+  const duos = q("Mozart", "12 Duos, K. 487", "12の二重奏曲 K.487", undefined, "string-duo", { type: "k", value: "487" });
+  const zigeuner = q("Sarasate", "Zigeunerweisen, Op. 20", "ツィゴイネルワイゼン", undefined, "violin-piano", op("20"));
+  const romances = q("Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", undefined, "violin-piano", op("94"));
+  const thais = q("Massenet", "Méditation from Thaïs", "タイスの瞑想曲", undefined, "violin-piano");
+  const cello = q("Grieg", "Cello Sonata in A minor, Op. 36", "チェロ・ソナタ イ短調 Op.36", undefined, "cello-piano", op("36"));
+  const suites = q("Bach", "Cello Suite No. 6, BWV 1012", "無伴奏チェロ組曲第6番", undefined, "cello", { type: "bwv", value: "1012" });
+  const air = q("Bach", "Air on the G String", "G線上のアリア", "Air (Orchestersuite Nr. 3 D-Dur BWV 1068)", "string-quartet", { type: "bwv", value: "1068" });
+  const kleine = q("Mozart", "Eine kleine Nachtmusik, K. 525", "アイネ・クライネ・ナハトムジーク", undefined, "string-quartet", { type: "k", value: "525" });
+  const maiden = q("Schubert", "String Quartet No. 14 in D minor", "弦楽四重奏曲第14番 ニ短調《死と乙女》", undefined, "string-quartet", { type: "d", value: "810" });
+  const clarinetConcerto = q("Mozart", "Clarinet Concerto in A major, K. 622", "クラリネット協奏曲 イ長調", undefined, "solo-orchestra", { type: "k", value: "622" });
+  const concerto = q("Brahms", "Violin Concerto in D major, Op. 77", "ヴァイオリン協奏曲 ニ長調", undefined, "solo-orchestra", op("77"));
+  for (const [w, title] of [
+    [quartet, "Brahms/Schönberg: Klavierquartett g-Moll für Orchester ∙ hr-Sinfonieorchester ∙ Christoph Eschenbach"],
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25 (orchestrated by Schoenberg)"],
+    [quartet, "ブラームス ピアノ四重奏曲第1番 ト短調（管弦楽版）"],
+    [violin8, "Beethoven Violin Sonata no. 8, op. 30 no. 3, for Flute and Piano. Emmanuel Pahud, Alessio Bax"],
+    [viola, "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1"],
+    [viola, "Brahms: Sonata for Clarinet and Piano No. 1 in F minor, Op. 120 No. 1"],
+    [trio, "FAURE: Trio for Clarinet, Cello and Piano in D minor, Op. 120"],
+    [duos, "Mozart: 12 Duets for clarinets, K.487 - I-VI - 1/2"],
+    [duos, "Mozart: 12 Duos for 2 Horns, K. 487"],
+    [duos, "Mozart: 12 Horn Duos, K. 487"],
+    [duos, "Mozart: 12 Duos for two Basset Horns, K. 487"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3 (flute version)"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」管弦楽版"],
+    [nocturnes, "CHOPIN - Nocturne Op.9 No2 (60 min) Piano Classical Music Concentration Studying Reading Background"],
+    [nocturnes, "Chopin Nocturne Op. 9 No. 2 (1 HOUR)"],
+    [thais, "【作業用】タイスの瞑想曲"],
+  ]) {
+    assert.equal(matchesWork(title, w), true, `作品は合う: ${title}`);
+    assert.equal(fitsWork(title, "", w), false, title);
+  }
+  for (const [w, title] of [
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3"],
+    [zigeuner, "サラサーテ：ツィゴイネルワイゼン（オーケストラ版）"],
+    [zigeuner, "Sarasate: Zigeunerweisen, Op. 20 (orchestral version)"],
+    [zigeuner, "音大生ユーチューバーが弾くツィゴイネルワイゼン"],
+    [viola, "Brahms: Viola Sonata in F minor, Op. 120 No. 1 (Clarinet Sonata)"],
+    [viola, "Brahms: Sonata for Viola and Piano, Op. 120 No. 1 (originally for Clarinet)"],
+    [viola, "Brahms: Sonata for Clarinet or Viola and Piano, Op. 120 No. 1 (Version for Viola and Piano)"],
+    [romances, "Schumann: 3 Romances for Oboe and Piano, Op. 94 (arr. for Violin and Piano)"],
+    [trio, "Fauré: Piano Trio, Op. 120, for Violin (or Clarinet), Cello and Piano"],
+    [cello, "Grieg: Sonata for Cello & Piano in A minor, Op. 36 / Ulrich Horn"],
+    [suites, "Bach: Suite No. 6, BWV 1012, for Violoncello Piccolo"],
+    [thais, "Thaïs: Méditation (Music by Jules Massenet)"],
+    [thais, "【癒しのヴァイオリン】タイスの瞑想曲"],
+    [nocturnes, "Chopin: 3 Nocturnes, Op. 9 (complete)"],
+    [air, "Bach: Suite for Orchestra No. 3 in D major, BWV 1068: Air on the G String"],
+    [air, "バッハ G線上のアリア（オーケストラ版）"],
+    [kleine, "モーツァルト アイネ・クライネ・ナハトムジーク（オーケストラ版）"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」（マーラー編曲・弦楽オーケストラ版）"],
+    [maiden, "Schubert/Mahler: String Quartet No. 14 in D minor, D. 810, for String Orchestra"],
+    [viola, "Brahms: Sonata for Clarinet (Viola) and Piano, Op. 120 No. 1"],
+    [romances, "Schumann: 3 Romances, Op. 94 (originally composed for Oboe), violin & piano"],
+    [clarinetConcerto, "Mozart: Clarinet Concerto in A major, K. 622"],
+    [concerto, "Brahms: Concerto for Violin and Orchestra in D major, Op. 77"],
+  ]) assert.equal(fitsWork(title, "", w), true, title);
+  // ピアノ独奏のチャンネル（弦楽合奏の作品に付いた）。ピアノの作品では外さない
+  assert.equal(fitsWork("Grieg - Two elegiac melodies, Op.34", "Chris Breemer", q("Grieg", "Two Elegiac Melodies, Op. 34", "2つの悲しい旋律 Op.34", undefined, "string-orchestra", op("34"))), false);
+  assert.equal(fitsWork("Chopin: 3 Nocturnes, Op. 9", "Chris Breemer", nocturnes), true);
+  // 保存済みの動画も、同じ基準で次の日の最初に選び直す
+  const row = { work_id: "x", checked_at: "2026-12-25T20:24:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1", channel_title: "a", video_id: "FxLlFqIyRZ0" };
+  assert.equal(pickDue([viola], [row], new Date("2026-12-26T09:00:00Z"), 90).search.length, 1);
 });

@@ -193,7 +193,7 @@
   <p>消すときは「いちばん上の帯（notice）を消してください」と頼みます。帯は 60 文字までです。</p>
 
   <h2 id="page">ページを足す（5 つまで）</h2>
-  <p>ページは 5 つまでです。見本のように 5 つあるときは、足す代わりにどれかと入れ替えるか、まとめます。6 つ目からは STRAURA の追加の見積もりになります。</p>
+  <p>ページは 5 つまでです。見本のように 5 つあるときは、足す代わりにどれかと入れ替えるか、まとめます。6 つ目は作れません。</p>
   <div class="prompt">
     <div class="prompt-bar"><span>ページ</span><button type="button" class="copy-btn" aria-controls="p-page">コピー</button></div>
     <pre id="p-page">【直したい内容】
@@ -237,6 +237,17 @@
 ほかの文章・写真・ページの構成は変えないでください。</pre>
   </div>
   <p>色を変えないときは、2 行目を消して送ります。色は濃い色だけ使えます。明るい色を選ぶと検査で止まります。保存したら、スマホとパソコンで見え方を確かめ、合わなければ<a href="recover.html#history">前の版に戻す</a>か、元のデザイン名で頼み直します。</p>
+
+  <h2 id="mood">雰囲気で頼む</h2>
+  <p>「〇〇のような」と雰囲気で頼むと、AI が 3 つのデザイン・最初の画面の形・ボタンの色・並び順を組み合わせて近づけます。ほかのホームページの文や写真は写しません。</p>
+  <div class="prompt">
+    <div class="prompt-bar"><span>雰囲気</span><button type="button" class="copy-btn" aria-controls="p-mood">コピー</button></div>
+    <pre id="p-mood">【直したい内容】
+［カフェのような、明るくてやわらかい］雰囲気にしてください。
+デザイン（template）・最初の画面の形（hero）・ボタンの色（accentColor）・並び順の中で近づけてください。
+文章の意味や事実、写真は変えないでください。</pre>
+  </div>
+  <p>保存したら、スマホとパソコンで見え方を確かめます。合わなければ<a href="recover.html#history">前の版に戻す</a>か、別の言葉で頼み直します。</p>
 
   <h2 id="fix">エラーを直してもらう</h2>
   <p>「Actions」が赤い × になったときに使います。エラーの文の出し方は<a href="recover.html#red">壊れたとき</a>にあります。<code>content.js</code> は、赤い × になった、いまの全文を貼ってください。</p>

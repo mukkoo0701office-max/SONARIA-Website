@@ -8,6 +8,7 @@
 |---|---|---|
 | `content.js` | 店名・紹介・サービス・料金・営業時間・住所・写真・SNS・フォームの送信先・ページの構成。**お客さまが直すのはこのファイルだけ** | 触る |
 | `images/` | 写真。`content.js` に `"images/ファイル名.jpg"` と書いて使う | 触る |
+| `CLAUDE.md` | お客さまが有料の Claude（Claude Code）で直すときに、Claude が読む決まり。`AI_INSTRUCTIONS.md` を土台に、直接直してプルリクエストを作る形に置き換える | 触らない |
 | `samples/` | 対象別の見本（shop・school・artist）。それぞれ `content.js`・`images/`・`about.txt`。お客さまのリポジトリには入れない | 触らない |
 | `build/` | 組み立てと検査のしくみ。3 つのデザイン（classic・modern・natural）の見た目も入っている | 触らない |
 | `.github/workflows/check.yml` | GitHub に送るたびに検査と組み立てを試す | 触らない |
@@ -112,7 +113,7 @@ node build/build.mjs --root samples/shop --out /tmp/shop    # 見本の組み立
 
 - 3 つのデザインの見た目（`build/themes/`）は、STRAURA のリポジトリの `templates/` から複製したもの。`templates/` を直したら、STRAURA のリポジトリで `node tools/sync-web-kit.mjs` を実行して複製を更新する（食い違うと STRAURA の CI が失敗する）
 - `build/assets/kit.css` は汎用の部品（よくある質問・お知らせ・写真ギャラリー・予定・時間割・取り扱いなど）の並べ方と、`design.hero` の型。色・書体・角丸は足さず、theme.css の変数を使う
-- 6 ページ目からの追加見積もりを受けた案件では、そのお客さまのリポジトリの `build/lib/schema.mjs` の `MAX_PAGES` を受けたページ数に書き換え、仕様書（site-spec.yaml）の `extras` に記録する
+- 個人向けのページ数は 5 ページまで（`build/lib/schema.mjs` の `MAX_PAGES`）。標準の範囲を超える作業は受けていない（2026-12-25 運営者の決定。docs/decisions/0024）ため、ページ数を増やす追加の見積もりもしない
 - お客様の声の部品は入れていない。実際の声だけを承諾を得て載せる決まり（docs/decisions/0013・docs/web-business/03）があり、見本や雛形から架空の声が入る余地を残さないため
 - 置き場所は当面 STRAURA のリポジトリの `web-kit/`。06 §6.1 の案（独立した非公開リポジトリ `straura-web-kit`）とは違うが、将来は独立させる前提で、`web-kit/` の外を参照しない作りにしている
 - 部品（セクション）を足すときは `build/lib/schema.mjs`（項目の決まり）と `build/lib/render.mjs`（HTML）の両方に書き、`content.js` の説明・`AI_INSTRUCTIONS.md` の表・`guide/` の手順書・`tests/` にも足す

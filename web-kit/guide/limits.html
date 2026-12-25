@@ -52,13 +52,13 @@
 
   <h2 id="cannot">この作りではできないこと</h2>
   <ul>
-    <li>6 ページ目以降のページ（STRAURA の追加の見積もり）</li>
+    <li>6 ページ目以降のページ（5 つまでです。入れ替えるか、まとめます）</li>
     <li>空き枠を自動で管理する予約システム・会員のログイン・ネットショップの決済・ブログの仕組み（予約・相談フォームは、候補の日時が届くだけです。日時はお返事で確定します）</li>
     <li>ページの中への動画・音源・地図の埋め込み（外のサイトへのリンクは置けます）</li>
     <li>21 種類以外の部品や、デザインそのものの作り替え</li>
     <li>3 種類のデザインの用意した配色以外の色づかい（1 色の差し替えを除く）</li>
   </ul>
-  <p>必要になったときは、STRAURA にご相談ください。</p>
+  <p>この作りの標準の範囲を超えるため、個人向けの制作では行っていません。必要になったときは、STRAURA の企業・事業者向けのホームページ制作をご覧ください。</p>
 
   <h2 id="ai">AI について</h2>
   <div class="table-wrap">
@@ -66,8 +66,8 @@
       <thead><tr><th scope="col">内容</th><th scope="col">無料プランで</th><th scope="col">説明</th></tr></thead>
       <tbody>
         <tr><td>AI に変更案（<code>content.js</code> の全文）を作ってもらう</td><td class="ok">できる</td><td>ChatGPT・Claude とも、本文に貼る方法で使えます</td></tr>
-        <tr><td>AI が GitHub に直接書き込んで保存する</td><td class="ng">前提にしない</td><td>STRAURA が 2026-12-10 に確かめた範囲では、ChatGPT・Claude の GitHub 連携は読み取りだけです。このガイドは、保存をご自身が GitHub の画面で行う前提で書いています</td></tr>
-        <tr><td>Claude Code で更新する</td><td class="ng">できない</td><td>Claude Code は有料プランだけの機能です。このガイドは使わない前提で書いています</td></tr>
+        <tr><td>AI が GitHub に直接書き込んで保存する</td><td class="ng">前提にしない</td><td>STRAURA が 2026-12-10 に確かめた範囲では、無料プランの ChatGPT・Claude の GitHub 連携は読み取りだけです。無料の AI で直すときは、保存をご自身が GitHub の画面で行います</td></tr>
+        <tr><td>Claude Code で更新する</td><td class="ng">できない</td><td>Claude Code は有料プランだけの機能です。有料プランなら、Claude が直して確認用のページまで用意します（<a href="update.html#paid">有料の Claude なら、頼むだけ</a>）</td></tr>
         <tr><td>AI が写真のファイルを入れる</td><td class="ng">できない</td><td>写真はご自身で images フォルダに入れます</td></tr>
         <tr><td>AI の答えが正しいかの保証</td><td class="ng">ない</td><td>AI は事実を間違えることがあります。料金・日付・営業時間は、貼る前にご自身で確かめてください。書き方の誤りは検査が止めます</td></tr>
       </tbody>
@@ -131,7 +131,7 @@
     <li><strong>保存のたびに公開されます。</strong>検査に通った内容は、数分で公開中のホームページに出ます。下書きの状態で置いておくことはできません</li>
     <li><strong>戻すのは手作業です。</strong>表示は Cloudflare の「Rollback to this deployment」ですぐ戻せますが、GitHub の中身は前の版の全文で上書きし直す必要があります（<a href="recover.html#history">手順</a>）</li>
     <li><strong>リポジトリは非公開でも、ホームページは誰でも見られます。</strong><code>content.js</code> に、細かい住所・個人の電話番号・パスワードを書かないでください</li>
-    <li><strong>プレビューの URL は、知っていれば誰でも見られます。</strong>検索結果には出ませんが、閲覧の制限ではありません。見る人を限りたいときは、Cloudflare のこのサイトの設定にある「Enable access policy」を使えます（任意。設定は STRAURA にご相談ください）</li>
+    <li><strong>プレビューの URL は、知っていれば誰でも見られます。</strong>検索結果には出ませんが、閲覧の制限ではありません。見る人を限りたいときは、Cloudflare のこのサイトの設定にある「Enable access policy」を使えます（任意。設定はご自身で行います。準備中の月額の「更新サポート」では、こうした設定もお手伝いする予定です）</li>
     <li><strong>GitHub のスマホアプリでの編集は確かめていません。</strong>スマホで直すときは、ブラウザで github.com を開いてください</li>
     <li><strong>フォームの送信先がメールアプリ（mailto）の場合</strong>、見た人の端末にメールアプリがないと送れません。届いたかどうかは送った人にしか分かりません</li>
   </ul>
