@@ -23,7 +23,7 @@ import {
 import { companyCopy } from "../src/data/webCompany.ts";
 import * as webSales from "../src/data/webSales.ts";
 import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
-import { campaignEnded, campaignTotals, parseCampaignStatus } from "../src/lib/webCampaign.ts";
+import { campaignEnded, campaignTotals, parseCampaignStatus, priceView } from "../src/lib/webCampaign.ts";
 import { describeSubmission } from "../src/admin/replies/describe.ts";
 import { purposesByKind } from "../src/admin/replies/engine.ts";
 
@@ -113,6 +113,12 @@ test("受付状況の応答は形を検査し、違えば表示しない（null�
   assert.deepEqual(campaignTotals(s), { confirmed: 3, pending: 1, capacity: 10 });
   assert.equal(campaignEnded(s), false);
   assert.equal(campaignEnded({ ...s, current: { tier: "regular", label: "通常価格", priceJpy: 19800 } }), true);
+  // 値段の見せ方（2026-12-26）：主役は、いま申し込んだら払う値段。先着の段階なら、枠が埋まったあとの通常価格を添える
+  assert.deepEqual(priceView(s), { label: "第1期", priceJpy: 6000, isRegular: false, regularAfter: 19800 });
+  assert.deepEqual(priceView({ ...s, current: { tier: "tier2", label: "第2期", priceJpy: 12000 } }), { label: "第2期", priceJpy: 12000, isRegular: false, regularAfter: 19800 });
+  assert.deepEqual(priceView({ ...s, current: { tier: "regular", label: "通常価格", priceJpy: 19800 } }), { label: "通常価格", priceJpy: 19800, isRegular: true, regularAfter: null });
+  assert.deepEqual(priceView({ ...s, status: "paused", current: null }), { label: "通常価格", priceJpy: 19800, isRegular: true, regularAfter: null });
+  assert.equal(priceView({ ...s, current: null, tiers: s.tiers.filter((x) => x.capacity != null) }), null);
   assert.equal(parseCampaignStatus(null), null);
   assert.equal(parseCampaignStatus({ ...sample, status: "maybe" }), null);
   assert.equal(parseCampaignStatus({ ...sample, tiers: [{ ...sample.tiers[0], confirmed: -1 }] }), null);
@@ -242,7 +248,7 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.match(t.update.steps.at(-1), /公開されず、前の表示のまま/);
   // AI は写真を GitHub に入れられない（手順書「写真を入れる・差し替える」）
   const freeAi = t.faq.items.find((f) => /無料の AI で足りますか/.test(f.q));
-  assert.ok(freeAi && /写真をご自身で GitHub に入れてから/.test(freeAi.a));
+  assert.ok(freeAi && /写真は、ご自身で GitHub に入れてから/.test(freeAi.a));
   assert.match(t.update.lead, /変更案を作ってもらい、ご自身が GitHub の画面で反映する運用/);
   assert.match(t.update.recovery, /前の版に戻せます/);
   assert.match(t.update.caution.join(""), /勝手にホームページを公開することはありません/);
@@ -262,9 +268,16 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.ok(!/[0-9０-９][0-9,，]*\s*円/.test(JSON.stringify(t.overview)), "ひと目でわかる区画に値段の数字を持たない（データベースから読む）");
   assert.match(freeAi.a, /有料の Claude/);
   assert.match(freeAi.a, /ご負担/);
+  // 月額の言い過ぎをしない：「STRAURA への」月額がないと書き、有料の AI の利用料は残す
+  const monthly = t.faq.items.find((f) => /月額/.test(f.q));
+  assert.match(monthly.a, /^STRAURA への月額はかかりません。/);
+  assert.match(monthly.a, /有料の AI/);
+  assert.ok(t.hero.badges.every((b) => !/^月額なし|買い切り・月額なし/.test(b)), "月額なしは STRAURA への、と狭く書く");
+  assert.match(t.status.oneTimeNote, /STRAURA への月額/);
+  assert.ok(ways.find((w) => w.soon).effort.split("。").filter(Boolean).every((x) => /予定/.test(x)), "準備中のサービスは文ごとに予定の形で書く");
   // 2026-12-25 向山さんの依頼: アカウントの作成と、サービスどうしをつなぐ設定は料金に含まない。追加の見積もりもしない。
   // 相談（アドバイス）は最大 2 時間。使うサービスは、必ず使う 3 つ（GitHub・Cloudflare・Claude）と、場合により使う物
-  const page = JSON.stringify([t.hero, t.promise, t.consult, t.aiExamples, t.includes, t.contents, t.update, t.excludes, t.services, t.designs, t.flow, t.pricing, t.faq, t.cta]);
+  const page = JSON.stringify([t.hero, t.promise, t.consult, t.overview, t.status.oneTimeIncludes, t.status.oneTimeNote, t.aiExamples, t.includes, t.contents, t.update, t.excludes, t.services, t.designs, t.flow, t.pricing, t.faq, t.cta]);
   assert.ok(!/見積/.test(page), "個人向けのページに見積もりの言葉がある");
   assert.ok(!/一緒に設定|画面共有/.test(page), "アカウントの設定を代わりにすると読める");
   assert.match(t.consult.scope, /最大 2 時間/);

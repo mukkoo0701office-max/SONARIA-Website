@@ -57,7 +57,7 @@ create table public.web_campaign_tiers (
   campaign text not null,              -- 'start-2026'
   sort int not null,
   label_ja text not null, label_en text not null,
-  price_jpy int not null,              -- 6000 / 12000 / 19800
+  price_jpy int not null,              -- 6000 / 12000 / 19800（最初の値。通常価格は 2026-12-26 に管理画面で 15,000 へ改定する）
   capacity int,                        -- 5 / 5 / null（通常は上限なし）
   updated_at timestamptz not null default now()
 );

@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
-import { campaignEnded, campaignTotals, fetchCampaignStatus, type CampaignStatus } from "@/lib/webCampaign";
+import { campaignEnded, campaignTotals, fetchCampaignStatus, priceView, type CampaignStatus } from "@/lib/webCampaign";
 
 type Load = { state: "loading" } | { state: "error" } | { state: "ready"; data: CampaignStatus };
 
@@ -33,65 +33,56 @@ export function useCampaignStatus(): Load {
   return load;
 }
 
-/** 買い切りの価格の段階（定員の無い段階＝通常価格）。無ければ null */
-function oneTimeTier(s: CampaignStatus) {
-  return s.tiers.find((t) => t.capacity == null) ?? null;
+/**
+ * 値段の一かたまり（型：プライスアンカー。数字を見出し級に大きく、条件の小さい字を真下に）。
+ * 主役は、いま申し込んだら払う値段（データベースの実数。lib/webCampaign の priceView）。先着の段階なら、枠が埋まったあとの通常価格を一行添える
+ */
+function PriceAnchor({ view, size }: { view: NonNullable<ReturnType<typeof priceView>>; size: "hero" | "card" }) {
+  const t = webSalesCopy().status;
+  return (
+    <p>
+      <span className="block text-[13px] font-bold text-navy">{t.priceLabel(view.label)}</span>
+      <span className={size === "hero" ? "block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]" : "block font-brand text-[32px] leading-tight tabular-nums text-navy"}>{yenJa(view.priceJpy)}</span>
+      <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
+      {view.regularAfter != null && <span className="mt-1 block text-[13px] font-semibold">{t.regularAfter(yenJa(view.regularAfter))}</span>}
+    </p>
+  );
 }
 
-/**
- * 最初の画面: 買い切りの価格（型：プライスアンカー。数字を見出し級に大きく、条件の小さい字を真下に）と申込ボタン。
- * 価格はデータベースの実数だけ。先着の段階で受付中なら、その価格を一行添える。停止中・読み込めないときはボタンを控えめにし、理由を出す
- */
+/** 最初の画面: いまの値段（買い切り）と申込ボタン。停止中・読み込めないときはボタンを控えめにし、理由を出す */
 export function HeroPrice({ applyHref }: { applyHref: string }) {
   const status = useCampaignStatus();
   const c = webSalesCopy();
   const t = c.status;
-  const yen = yenJa;
-  const applyLabel = c.hero.apply;
-  const pausedNote = c.hero.pausedNote;
   const open = status.state === "ready" && status.data.status === "open" && !!status.data.current;
-  const regular = status.state === "ready" ? oneTimeTier(status.data) : null;
-  const campaign = status.state === "ready" && open && status.data.current && regular && status.data.current.tier !== regular.id ? status.data.current : null;
+  const view = status.state === "ready" ? priceView(status.data) : null;
   return (
     <div className="mt-6 grid gap-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
       <div className="min-h-[2.5rem]" aria-live="polite">
         {status.state === "loading" && <p className="text-[15px] text-muted">{t.loading}</p>}
         {status.state === "error" && <p className="text-[15px]">{t.error}</p>}
-        {status.state === "ready" && regular && (
-          <p>
-            <span className="block text-[13px] font-bold text-navy">{t.oneTimeLabel}</span>
-            <span className="block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]">{yen(regular.priceJpy)}</span>
-            <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
-            <span className="mt-1 block max-w-[28rem] text-[13px] leading-relaxed">{t.oneTimeIncludes}</span>
-            {campaign && <span className="mt-1 block text-[14px] font-bold">{t.campaignNow(campaign.label, yen(campaign.priceJpy))}</span>}
-          </p>
-        )}
+        {view && <PriceAnchor view={view} size="hero" />}
+        {view && <p className="mt-1 max-w-[28rem] text-[13px] leading-relaxed">{t.oneTimeIncludes}</p>}
         {status.state === "ready" && status.data.status !== "open" && <p className="mt-2 text-[14px] font-bold">{t.paused}</p>}
       </div>
       {open ? (
         <Link href={applyHref} className="inline-flex min-h-12 items-center justify-center rounded-button border border-navy bg-navy px-6 text-[15px] font-semibold text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-          {applyLabel}
+          {c.hero.apply}
         </Link>
       ) : (
-        status.state === "ready" && <p className="text-[13px] text-muted sm:max-w-[18rem]">{pausedNote}</p>
+        status.state === "ready" && <p className="text-[13px] text-muted sm:max-w-[18rem]">{c.hero.pausedNote}</p>
       )}
     </div>
   );
 }
 
-/** ひと目でわかる表の「かかるお金」の列：買い切りの価格（データベースの実数）。読めないときは数字を出さない */
+/** ひと目でわかる区画の「かかるお金」：いまの値段（データベースの実数）。読めないときは数字を出さない */
 export function OneTimePrice() {
   const status = useCampaignStatus();
   const t = webSalesCopy().status;
-  const regular = status.state === "ready" ? oneTimeTier(status.data) : null;
-  if (!regular) return <p className="text-[14px] text-muted">{status.state === "error" ? t.error : t.loading}</p>;
-  return (
-    <p>
-      <span className="font-brand text-[30px] leading-tight tabular-nums text-navy">{yenJa(regular.priceJpy)}</span>
-      <span className="ml-2 text-[13px] font-bold text-navy">{t.oneTimeLabel}</span>
-      <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
-    </p>
-  );
+  const view = status.state === "ready" ? priceView(status.data) : null;
+  if (!view) return <p className="text-[14px] text-muted">{status.state === "error" ? t.error : t.loading}</p>;
+  return <PriceAnchor view={view} size="card" />;
 }
 
 /** 受付状況（02 §2.3 の表示）。実数だけ */

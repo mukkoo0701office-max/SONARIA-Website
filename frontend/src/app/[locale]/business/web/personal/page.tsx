@@ -58,7 +58,7 @@ export default async function Page({ params }: Props) {
       <SalesViewTracker product="web" />
       {/*
         2026-12-22 向山さんの依頼で組み直した LP（docs/decisions/0024）。
-        読む順：1 約束（することと、手に入るもの）→ 2 AI への頼み方 → 3 相談できる → 4 作っている人 → 5 デザイン → 6 料金と範囲 → 7 公開後の手順 → 8 質問・流れ・申し込み
+        読む順：1 約束（することと、手に入るもの・いまの値段）→ 2 ひと目でわかる（もらえる物・いくら・あなたがすること・公開後の直し方）→ 3 AI への頼み方 → 4 相談できる → 5 作っている人 → 6 デザイン → 7 料金と範囲 → 8 公開後の手順 → 9 質問・流れ・申し込み
         使った型（web-design-review の型の辞書）：最初の画面「スタッガー」（見出し → 説明 → 金の線）、スクロール「スタッガー」（カードが少しずつずれて浮かぶ）と「マーカーを引く」（動かさない印）、乗せたとき「画像ズーム」（デザインのカード）
         見た目の一言：「朝の光が入る練習室」＝白い壁に、深い青の文字と細い金の線（docs/decisions/0026）
       */}
@@ -131,43 +131,23 @@ export default async function Page({ params }: Props) {
 
       {/*
         2 ひと目でわかる（2026-12-26 向山さんの依頼：何がもらえる・いくら・自分は何をする・公開後どうなる、が上から順に分かる）
-        型：番号つきの3列カード（STRAURA／あなた／お金）＋ 直し方の比べ表（行ごとに手間と費用。楽な行だけ枠を太く、準備中は点線）
-        面の強弱：淡い面（paper）の上に白いカード。数字はデータベースの買い切りの価格を大きく
+        型：3列カード（STRAURA がすること／かかるお金／あなたがすること）＋ 直し方の比べ表（行ごとに手間と費用。楽な行だけ枠を太く、準備中は点線）
+        面の強弱：淡い帯（paper）の上に白い面。数字はデータベースのいまの値段（買い切り）を大きく
       */}
-      <section aria-labelledby="ws-overview" className="mt-6 rounded-card border border-line bg-paper px-6 py-6 sm:px-10 sm:py-8">
+      <section aria-labelledby="ws-overview" className="mt-6 rounded-card bg-paper px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-overview">{t.overview.heading}</LpHeading>
-        <ol className="mt-5 grid gap-3 md:grid-cols-3">
-          {t.overview.columns.map((col, i) => (
-            <li key={col.title} className="rounded-control border border-line bg-card p-5">
-              <OverviewTitle num={i + 1}>{col.title}</OverviewTitle>
-              <ul className="mt-3 grid gap-2 text-[14px] leading-relaxed">
-                {col.items.map((x) => (
-                  <li key={x} className="flex gap-2">
-                    <span aria-hidden="true" className="text-navy">
-                      ✓
-                    </span>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-          <li className="rounded-control border-2 border-navy bg-card p-5">
-            <OverviewTitle num={t.overview.columns.length + 1}>{t.overview.costTitle}</OverviewTitle>
-            <div className="mt-3">
-              <OneTimePrice />
-            </div>
-            <ul className="mt-3 grid gap-1.5 border-t border-line pt-3 text-[13px] leading-relaxed">
-              {t.overview.costItems.map((x) => (
-                <li key={x}>・{x}</li>
-              ))}
-            </ul>
-          </li>
-        </ol>
+        {/* 型：3列カード（帯の面の上に白い面。枠は「かかるお金」だけ太く）。並びは もらえる物 → いくら → あなたがすること */}
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          <OverviewColumn title={t.overview.gets.title} items={t.overview.gets.items} />
+          <OverviewColumn title={t.overview.cost.title} items={t.overview.cost.items} strong>
+            <OneTimePrice />
+          </OverviewColumn>
+          <OverviewColumn title={t.overview.yours.title} items={t.overview.yours.items} />
+        </div>
         <h3 className="mt-7 text-[17px] font-bold text-navy sm:text-[19px]">{t.overview.waysHeading}</h3>
-        {/* スマホは行ごとのカード、幅 768 以上は3列の表に見える（中身は同じ dl） */}
+        {/* 型：比べ表。スマホと iPad の縦は行ごとのカード、幅 1024 以上で3列の表に見える（中身は同じ dl） */}
         <div className="mt-3 grid gap-2">
-          <div aria-hidden="true" className="hidden grid-cols-[13rem_1fr_14rem] gap-4 px-4 text-[12px] font-semibold text-muted md:grid">
+          <div aria-hidden="true" className="hidden grid-cols-[13rem_1fr_14rem] gap-4 px-4 text-[12px] font-semibold text-muted lg:grid">
             <span>{t.overview.waysHead.way}</span>
             <span>{t.overview.waysHead.effort}</span>
             <span>{t.overview.waysHead.cost}</span>
@@ -175,15 +155,15 @@ export default async function Page({ params }: Props) {
           {t.overview.ways.map((w) => (
             <dl
               key={w.label}
-              className={`grid gap-1 rounded-control bg-card p-4 text-[14px] leading-relaxed md:grid-cols-[13rem_1fr_14rem] md:gap-4 ${w.easy ? "border-2 border-navy" : w.soon ? "border border-dashed border-line" : "border border-line"}`}
+              className={`grid gap-1 rounded-control bg-card p-4 text-[14px] leading-relaxed lg:grid-cols-[13rem_1fr_14rem] lg:gap-4 ${w.easy ? "border-2 border-navy" : w.soon ? "border border-dashed border-line" : "border border-line"}`}
             >
               <dt className="font-bold text-navy">{w.label}</dt>
               <dd>
                 <span className="sr-only">{t.overview.waysHead.effort}：</span>
                 {w.effort}
               </dd>
-              <dd className="text-[13px] font-semibold md:text-[14px]">
-                <span className="text-muted md:sr-only">{t.overview.waysHead.cost}：</span>
+              <dd className="text-[13px] font-semibold lg:text-[14px]">
+                <span className="text-muted lg:sr-only">{t.overview.waysHead.cost}：</span>
                 {w.cost}
               </dd>
             </dl>
@@ -499,19 +479,24 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
   );
 }
 
-// この LP の大きな見出し（区画の主役。本文との差を大きく：スマホ 22px・PC 30px）。「、」のあとでだけ折り返す
-/** ひと目でわかる区画の列の見出し（型：番号つきの見出し。深い青の丸に白い数字） */
-function OverviewTitle({ num, children }: { num: number; children: string }) {
+/** ひと目でわかる区画の1列（白い面に見出しと短い行。strong は「かかるお金」だけ：太い枠で目を止める） */
+function OverviewColumn({ title, items, strong, children }: { title: string; items: readonly string[]; strong?: boolean; children?: ReactNode }) {
   return (
-    <h3 className="flex items-center gap-2 text-[16px] font-bold text-navy">
-      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[13px] text-white">
-        {num}
-      </span>
-      {children}
-    </h3>
+    <div className={`rounded-control bg-card p-5 ${strong ? "border-2 border-navy" : ""}`}>
+      <h3 className="text-[16px] font-bold text-navy">{title}</h3>
+      {children && <div className="mt-3">{children}</div>}
+      <ul className={`mt-3 leading-relaxed ${children ? "text-[13px]" : "text-[14px]"}`}>
+        {items.map((x) => (
+          <li key={x} className="border-t border-line py-2">
+            {x}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
+// この LP の大きな見出し（区画の主役。本文との差を大きく：スマホ 22px・PC 30px）。「、」のあとでだけ折り返す
 function LpHeading({ id, children }: { id: string; children: string }) {
   return (
     <h2 id={id} data-reveal="" className="heading-rule text-[22px] font-bold leading-snug text-navy sm:text-[30px]">

@@ -57,6 +57,22 @@ export function campaignEnded(s: CampaignStatus): boolean {
   return !!cur && cur.capacity == null && s.tiers.some((t) => t.capacity != null);
 }
 
+/**
+ * 値段の見せ方（2026-12-26 向山さんの決定：先着 2 段は残し、通常価格は買い切り）。
+ * 主役は「いま申し込んだら払う値段」＝ current（先着の段階か通常価格）。current が無ければ通常価格。
+ * regularAfter は、主役が先着の段階のときだけ、枠が埋まったあとの通常価格を添えるために返す。
+ * どれも買い切り（1 回の支払い）
+ */
+export function priceView(s: CampaignStatus): { label: string; priceJpy: number; isRegular: boolean; regularAfter: number | null } | null {
+  const regular = s.tiers.find((t) => t.capacity == null) ?? null;
+  if (s.current) {
+    const cur = s.tiers.find((t) => t.id === s.current?.tier);
+    const isRegular = !cur || cur.capacity == null;
+    return { label: s.current.label, priceJpy: s.current.priceJpy, isRegular, regularAfter: !isRegular && regular ? regular.priceJpy : null };
+  }
+  return regular ? { label: regular.label, priceJpy: regular.priceJpy, isRegular: true, regularAfter: null } : null;
+}
+
 /** 受付状況を読む。未接続・失敗は null */
 export async function fetchCampaignStatus(signal?: AbortSignal): Promise<CampaignStatus | null> {
   const api = supabaseRest();
