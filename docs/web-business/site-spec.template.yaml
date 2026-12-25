@@ -9,7 +9,7 @@ project:
   receipt_no: ""          # STRAURA の受付番号（例 W-2026-0001）
   campaign_tier: ""       # tier1 / tier2 / regular / custom
   scope: standard         # standard（標準）/ custom（オーダーメイド）
-  extras: []              # 追加見積もりの項目（例: page-6, english）
+  extras: []              # 個人向けは空のまま（標準の範囲を超える作業は受けない。0024）。企業・事業者向けの追加の項目（例: page-6, english）
   due_date: ""            # 公開の目標日（YYYY-MM-DD）
 
 client:
@@ -24,7 +24,7 @@ client:
 site:
   name: ""                # サイト名
   domain: ""              # 例 example.jp（未取得なら空）
-  language: ja            # ja / en / ja+en（英語は追加見積もり）
+  language: ja            # ja / en / ja+en（英語は企業・事業者向けだけ）
   purpose: ""             # サイトの目的（例: 体験レッスンの申込を増やす）
   audience: ""            # 主な利用者（例: 小学生の保護者）
   main_action: contact    # いちばん押してほしいボタン: contact / booking / line / discord / call
@@ -33,14 +33,14 @@ design:
   template: natural       # classic / modern / natural
   palette: default        # デザインごとに用意した配色の名前
   accent_color: ""        # 1 色だけ差し替える場合（#RRGGBB）
-  fonts: default          # 変更しない（追加見積もり）
+  fonts: default          # 変更しない
   logo: ""                # ロゴ画像のファイル名（assets/ に置く）。無ければ文字のロゴ
   images:                 # 使う写真（assets/images/ に置く）。人物の顔は本人の承諾があるものだけ
     - file: ""
       use: ""             # hero / about / gallery など
       alt: ""             # 代替テキスト（空なら Claude が案を書き、確認を受ける）
 
-pages:                    # 5 ページまで（6 ページ目からは追加見積もり）
+pages:                    # 個人向けは 5 ページまで
   - id: home
     title: ""
     sections:             # 部品の名前（04 §4.3 T3）と中身
@@ -64,7 +64,7 @@ contact_form:
   to: ""                  # 受け取るメール（お客さまのもの）
   fields: [name, email, message]
 
-features:                 # 予約など。標準外はここに書き、追加見積もりにする
+features:                 # 予約など。標準外は企業・事業者向けだけ
   booking: none           # none / external-link（外部の予約サービスへのリンク）/ custom（見積もり）
   external_links: []      # SNS・予約サービス・LINE などの URL
 
