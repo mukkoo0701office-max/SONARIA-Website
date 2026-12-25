@@ -5,7 +5,7 @@ import type { NextAction } from "./types";
 export type BadgeCounts = { dashboard: number; inquiries: number; calendar: number; students: number; teachers: number; advisory: number; reactions: number; more: number; urgent: number };
 
 // 案件の一覧で対応するもの（講師登録は「講師」の画面で）
-const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual", "lesson_offer_waiting", "web_questions_answered", "web_questions_reminder", "web_bank_notice"]);
+const CASE_CODES = new Set(["submission_new", "submission_paid", "payment_disputed", "payment_overdue", "delivery_due_soon", "lesson_request_new", "lesson_request_unmatched", "student_new", "student_mail_manual", "lesson_offer_waiting", "web_questions_answered", "web_questions_reminder", "web_bank_notice", "web_start_work"]);
 
 type Item = Pick<NextAction, "code" | "urgent"> & { ref?: string | null };
 /** 1 行が何件分か。楽譜のコメントだけは、何件あっても 1 行にまとめて件数を ref に入れてくる（「楽譜の反応」の確認待ちの数と合わせる） */

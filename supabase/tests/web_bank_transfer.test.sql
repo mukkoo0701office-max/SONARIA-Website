@@ -78,6 +78,7 @@ select private.web_campaign_expire();
 select pg_temp.ok('仮受付の期限を過ぎても、枠は残る', pg_temp.slot_status(pg_temp.id('bank')) = 'confirmed');
 select pg_temp.fails('入金の前に「入金済み」にはできない', format('select pg_temp.set_status(%L, ''paid'')', pg_temp.id('bank')), 'payment_required');
 select pg_temp.ok('入金の前でも、制作中にできる', pg_temp.set_status(pg_temp.id('bank'), 'in_progress') = 'in_progress');
+select pg_temp.ok('制作を始めたら、始める連絡の催促は消える', pg_temp.todo(pg_temp.id('bank'), 'web_start_work') = 0);
 select pg_temp.ok('制作中は、案内の催促を出さない', pg_temp.todo(pg_temp.id('bank'), 'web_bank_notice') = 0);
 select pg_temp.set_status(pg_temp.id('bank'), 'delivered');
 select pg_temp.ok('納品して案内がまだなら「やること」に出る', pg_temp.todo(pg_temp.id('bank'), 'web_bank_notice') = 1);
@@ -116,10 +117,21 @@ select public.admin_web_slot_confirm_scope(pg_temp.slot(pg_temp.id('card')));
 select pg_temp.fails('カードの案件は、入金の前に制作中にできない', format('select pg_temp.set_status(%L, ''in_progress'')', pg_temp.id('card')), 'payment_required');
 select pg_temp.ok('仮受付の間に、カードの請求を作れる', (private.prepare_card_payment(pg_temp.id('card'), '00000000-0000-4000-8000-0000000000c1') ->> 'payment_id') is not null);
 select pg_temp.fails('決済リンクが残っている間は、振込で受け付けられない', format('select public.admin_web_slot_accept_bank(%L)', pg_temp.slot(pg_temp.id('card'))), 'open_card_link');
+-- 決済リンクを送った後の姿にする（入金待ち・カードの期限つき）
+select public.admin_update_submission(pg_temp.id('card'), jsonb_build_object('status', 'awaiting_payment', 'read', true, 'replied', true,
+  'admin_data', jsonb_build_object('memo_keep', 'x', 'payment', jsonb_build_object('status', 'billed', 'dueDate', '2026-01-01', 'dueTime', '10:00'))));
 update public.payments set status = 'cancelled' where submission_id = pg_temp.id('card');
 select pg_temp.ok('リンクを無効にすれば、カードから振込に変えられる', (public.admin_web_slot_accept_bank(pg_temp.slot(pg_temp.id('card')))).status = 'confirmed');
 select pg_temp.ok('変えたら、案件の支払い方法も銀行振込になる', (select payment_method from public.submissions where id = pg_temp.id('card')) = 'bank_transfer');
+select pg_temp.ok('変えたら、入金待ちが外れる', pg_temp.sub_status(pg_temp.id('card')) = 'quoted' and exists (select 1 from public.submission_events where submission_id = pg_temp.id('card') and from_status = 'awaiting_payment' and to_status = 'quoted'));
+select pg_temp.ok('変えたら、カードの期限は残らない（ほかの記録は残る）', (select admin_data #> '{payment}' = '{"status": "unbilled"}'::jsonb and admin_data ->> 'memo_keep' = 'x' from public.submissions where id = pg_temp.id('card')));
+select pg_temp.ok('カードの古い期限で「期限切れ」を出さない', pg_temp.todo(pg_temp.id('card'), 'payment_overdue') = 0);
+select pg_temp.ok('受け付けて制作を始めていなければ「やること」に出る', pg_temp.todo(pg_temp.id('card'), 'web_start_work') = 1);
+select public.admin_record_bank_notice(pg_temp.id('card'), gen_random_uuid());
+select pg_temp.fails('振込の案内が残っている間は、カードの請求を作れない', format('select private.prepare_card_payment(%L, ''00000000-0000-4000-8000-0000000000c1'')', pg_temp.id('card')), 'open_bank_notice');
+select public.admin_cancel_payment(pg_temp.pay(pg_temp.id('card')));
 select pg_temp.ok('後払いの受付のあとに、カードの請求も作れる', (private.prepare_card_payment(pg_temp.id('card'), '00000000-0000-4000-8000-0000000000c1') ->> 'payment_id') is not null);
+select pg_temp.fails('決済リンクが残っている間は、振込の案内を記録できない', format('select public.admin_record_bank_notice(%L, gen_random_uuid())', pg_temp.id('card')), 'open_card_link');
 
 -- ── 期限切れ・金額違い・キャンセル ──
 select public.admin_web_slot_confirm_scope(pg_temp.slot(pg_temp.id('old')));

@@ -1170,7 +1170,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 
   // 事前の質問フォーム（docs/web-business/12-questionnaire.md）。確認用ビルドだけの見本（#t=demo など）で表示する
-  // ホームページ制作の申込（2026-12-25。0035）: 支払い方法を選ぶと、案内の文と確認画面が変わる。振込先は出さない。確認用のビルドでは送信できない
+  // ホームページ制作の申込（2026-12-25。0036）: 支払い方法を選ぶと、案内の文と確認画面が変わる。振込先は出さない。確認用のビルドでは送信できない
   await section("web-apply-payment", async () => {
     await page.goto(`${base}/ja/business/web/apply/?template=classic`, { waitUntil: "networkidle" });
     const bank = page.locator('input[name="payment"][value="bank_transfer"]');

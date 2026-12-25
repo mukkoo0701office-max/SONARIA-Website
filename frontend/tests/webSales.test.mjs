@@ -150,7 +150,7 @@ test("文言: 確定した範囲だけを書き、未承認の数字・旧プラ
   // ページ数・写真の枚数・質問の期間は [提案]（docs/web-business/01 §1.2）のため書かない
   assert.ok(!/5 ?ページまで|20 ?枚|14 ?日間/.test(all), "未承認の範囲の数字がある");
   assert.ok(!/9,?800|テンプレート＋説明書|対面サポート付き/.test(all), "旧プランの文言がある");
-  // 銀行振込は使えるが（0035）、口座は公開ページに出さない。後払いの日数も約束しない（期限は案内のメールで伝える）
+  // 銀行振込は使えるが（0036）、口座は公開ページに出さない。後払いの日数も約束しない（期限は案内のメールで伝える）
   assert.ok(!/口座番号|[0-9０-９]{7}|支店|普通預金|当座/.test(all), "振込先がある");
   const pay = JSON.stringify([webApplyCopy().payment, webApplyCopy().done.next.bank_transfer, webApplyCopy().payment.notices.bank_transfer(7)]);
   assert.ok(!/[0-9０-９]+ ?日(以内|後)/.test(pay), "後払いの日数を約束している");
@@ -218,11 +218,15 @@ test("管理画面: 申込の内容を整理して表示し、返信文は最初
   const bank = buildReply({ kind: "web_order", purpose: "payment_bank", locale: "ja", facts, inputs: { confirmed_amount: "￥6,000", pay_by: "2027年2月3日(水) 18:00" } });
   assert.deepEqual(bank.missing, ["bank_account"], "振込先が未登録なら【要入力】が残り、送れない");
   // 仮受付のままでは、銀行振込の案内と制作開始を出さない
-  assert.match(read("../src/admin/views/reply/ReplyComposer.tsx"), /raw\.kind !== "web_order" \|\| webAccepted/);
+  const composer = read("../src/admin/views/reply/ReplyComposer.tsx");
+  assert.match(composer, /raw\.kind !== "web_order" \|\| \(\(webAccepted \|\| \(p !== "payment_bank" && p !== "work_started"\)\)/);
+  // カードと振込の案内を同時に出さない。データベースでも、片方の未払いが残っている間はもう片方を断る
+  assert.match(composer, /!\(p === "payment_bank" && openCard\) && !\(p === "payment_card" && openBank\)/);
+  for (const name of ["open_card_link", "open_bank_notice"]) assert.ok(bankMigration.includes(`raise exception '${name}'`), name);
 });
 
 test("データベース: 振込は正式受付のあとだけ・価格の照合・定員のロックがマイグレーションにある", () => {
-  // 2026-12-25（0035）: カードのみをやめ、銀行振込の請求は枠が正式受付・納品済みのときだけ作れる
+  // 2026-12-25（0036）: カードのみをやめ、銀行振込の請求は枠が正式受付・納品済みのときだけ作れる
   assert.ok(!/card_only'/.test(bankMigration));
   assert.match(bankMigration, /raise exception 'web_slot_not_accepted'/);
   assert.match(bankMigration, /raise exception 'web_price_mismatch'/);

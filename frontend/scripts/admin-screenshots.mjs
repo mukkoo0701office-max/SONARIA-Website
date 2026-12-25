@@ -499,7 +499,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-inquiry-web-questions-warning`, false);
   });
 
-  // ホームページ制作の銀行振込（後払い。0035）: 範囲の確認 → 振込で受け付ける → 制作開始 → 納品 → 振込先の案内 → 着金（デモの架空の口座）
+  // ホームページ制作の銀行振込（後払い。0036）: 範囲の確認 → 振込で受け付ける → 制作開始 → 納品 → 振込先の案内 → 着金（デモの架空の口座）
   const backTo = page.url();
   await section(`${vp} web-bank`, async () => {
     await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-web`, { waitUntil: "networkidle" });
@@ -552,6 +552,59 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await next("完了にする").waitFor({ timeout: 5000 });
     check(`${vp}: web bank receipt settles the case`, (await pay.getByText("入金済み").count()) >= 1);
     await noOverflow(page, `${vp} inquiry web bank`);
+  });
+
+  // カードで申し込んだ人が、あとから銀行振込に変える道（0036）: 決済リンク → 無効にする → 振込で受け付ける → 作業開始を送る → 納品 → 振込の案内
+  await section(`${vp} web-card-to-bank`, async () => {
+    await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-web`, { waitUntil: "networkidle" });
+    const slot = page.locator('section[aria-labelledby="d-web-slot"]');
+    const pay = page.locator('section[aria-labelledby="d-payment"]');
+    const next = (label) => page.locator('section[aria-labelledby="d-summary"] button', { hasText: label });
+    const sent = async () => {
+      await page.locator("button", { hasText: "送ったので記録する" }).click();
+      await page.locator('[role="alertdialog"] button', { hasText: /^送った$/ }).click();
+      await page.waitForTimeout(600);
+    };
+    const payBy = async () => Math.round((new Date(`${(await page.inputValue("#r-in-pay_by")).slice(0, 10)}T00:00:00+09:00`) - Date.now()) / 86400e3);
+    await slot.locator("button", { hasText: "範囲の確認済みにする" }).click();
+    await slot.locator("button", { hasText: "銀行振込（後払い）で受け付ける" }).waitFor({ timeout: 5000 });
+    // カードの案内を送った姿にする
+    await pay.locator("button", { hasText: /決済リンクを/ }).first().click();
+    await pay.locator("button", { hasText: "リンクを無効にする" }).waitFor({ timeout: 5000 });
+    await page.selectOption("#r-purpose", "payment_card");
+    await page.waitForTimeout(500);
+    check(`${vp}: web card notice is due within days`, (await payBy()) <= 3, String(await payBy()));
+    await sent();
+    check(`${vp}: web card notice waits for payment`, (await page.inputValue("#d-status")) === "awaiting_payment", await page.inputValue("#d-status"));
+    // 決済リンクが残っている間は、振込で受け付けられない
+    page.once("dialog", (d) => d.accept());
+    await slot.locator("button", { hasText: "銀行振込（後払い）で受け付ける" }).click();
+    await slot.locator('[role="alert"]').waitFor({ timeout: 5000 });
+    page.once("dialog", (d) => d.accept());
+    await pay.locator("button", { hasText: "リンクを無効にする" }).click();
+    await page.waitForTimeout(500);
+    page.once("dialog", (d) => d.accept());
+    await slot.locator("button", { hasText: "銀行振込（後払い）で受け付ける" }).click();
+    await next("作業開始を連絡する").waitFor({ timeout: 5000 });
+    check(`${vp}: web card-to-bank asks to start the work`, (await page.inputValue("#d-status")) === "quoted", await page.inputValue("#d-status"));
+    await next("作業開始を連絡する").click();
+    await page.waitForTimeout(400);
+    await page.fill("#r-in-deadline", "2027-01-20T18:00");
+    await page.waitForTimeout(300);
+    await sent();
+    await next("納品済みにする").waitFor({ timeout: 5000 });
+    check(`${vp}: web card-to-bank start mail moves the case on`, (await page.inputValue("#d-status")) === "in_progress", await page.inputValue("#d-status"));
+    await next("納品済みにする").click();
+    await next("振込先を案内する").click();
+    await page.waitForTimeout(600);
+    const days = await payBy();
+    check(`${vp}: web card-to-bank notice does not reuse the card due date`, days >= 13 && days <= 14, String(days));
+    await sent();
+    await next("着金を記録する").waitFor({ timeout: 5000 });
+    check(`${vp}: web card link is not offered while the bank notice is open`, (await pay.locator("button", { hasText: /決済リンクを/ }).count()) === 0 && (await pay.getByText("銀行振込の案内が残っています").count()) === 1);
+    await pay.scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-card-to-bank`, false);
+    await noOverflow(page, `${vp} inquiry web card to bank`);
   });
   await page.goto(backTo, { waitUntil: "networkidle" });
 

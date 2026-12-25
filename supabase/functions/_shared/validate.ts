@@ -8,8 +8,8 @@
 //   - ホームページ制作の相談 WebConsultForm: { kind: "contact", topic: "web", message（任意）, contact, consent,
 //       webConsult: { template, business, phone, purpose, customization, features[], deadline, budget, from } }（見積もり相談。購入・決済ではない）
 //   - ホームページ制作の申込 WebOrderForm: { kind: "web_order", locale: "ja", contact: { name, email }, consent, agreements: { terms, cancellation },
-//       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, from } }
-//       日本語だけ（docs/decisions/0013 #6）。支払いはカードのみで、ヒアリングのあとに行う（ここでは決済しない）
+//       campaign: { tier, priceJpy }（画面で示した段階と価格。サーバーで照合する）, webOrder: { template, business, industry, phone, purpose, pages, materials, launch, message, payment（card・bank_transfer）, from } }
+//       日本語だけ（docs/decisions/0013 #6）。支払いはカードか銀行振込（後払い可。0036）で、ヒアリングのあとに行う（ここでは決済しない）
 
 import { normalizeJpPhone, PHOTO_UPLOAD_PATH, TEACHER_LIMITS, validateTeacherPublic, type TeacherPublic } from "./teacher.ts";
 

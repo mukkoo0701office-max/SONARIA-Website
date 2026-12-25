@@ -1,4 +1,4 @@
--- ホームページ制作の申込で、銀行振込（後払いもできる）を選べるようにする（2026-12-25 運営者の依頼。docs/decisions/0035）
+-- ホームページ制作の申込で、銀行振込（後払いもできる）を選べるようにする（2026-12-25 運営者の依頼。docs/decisions/0036）
 --
 -- これまで（20261210000026）は Web 制作だけカードのみだった。振込先の登録・振込案内・着金・返金の記録は、
 -- 運指・運弓と録音で使っている仕組み（20261129000006・20261201000018）をそのまま使う。
@@ -8,7 +8,7 @@
 --   銀行振込: 申込（仮受付 7 日）→ ヒアリング・範囲の確認 → 管理人が「銀行振込で受け付ける」→ 正式受付（期限切れにならない）
 --             → 制作（入金の前に始められる）→ 振込先の案内（期限つき）→ 着金の記録
 --
--- この移行がすること: 関数の置き換え・関数の追加・「やること」の文言 1 行の追加だけ。
+-- この移行がすること: 関数の置き換え・関数の追加・「やること」の文言 2 行の追加だけ。
 -- 既存の行（申込・枠・請求）は変えない。消すもの（DROP・DELETE・列の変更）は無い。振込先そのものはここに書かない
 
 -- ── 申込の受付: 選んだ支払い方法を案件に入れる ─────────────────────────
@@ -113,6 +113,7 @@ revoke all on function private.accept_web_order(text, uuid, text, text, jsonb, i
 -- 1) 銀行振込の請求は、枠が正式受付（または納品済み）のときだけ作れる
 -- 2) カードの初回の請求は、枠が仮受付（期限内）か、正式受付（後払い）のときだけ作れる
 -- 3) 初回の請求の金額は、どちらの方法でも枠の価格（円）だけ
+-- 4) 片方の未払いの請求が残っている間は、もう片方を作れない（二重に支払われないように。先に取り消してもらう）
 create or replace function private.web_payment_guard()
 returns trigger
 language plpgsql
@@ -134,10 +135,15 @@ begin
       if v_slot.id is null or v_slot.status not in ('confirmed', 'consumed') then
         raise exception 'web_slot_not_accepted' using errcode = '22023';
       end if;
+      if exists (select 1 from public.payments p where p.submission_id = new.submission_id and p.purpose = 'initial' and p.method = 'card' and p.status in ('pending', 'link_sent')) then
+        raise exception 'open_card_link' using errcode = '22023';
+      end if;
     elsif v_slot.id is null
        or not ((v_slot.status = 'held' and v_slot.held_until > now()) or v_slot.status in ('confirmed', 'consumed')) then
       -- 後払いで正式受付になったあとに、カードへ変えることもできる（支払い済みなら、請求を作る関数が already_paid で断る）
       raise exception 'web_slot_not_held' using errcode = '22023';
+    elsif new.method = 'card' and exists (select 1 from public.payments p where p.submission_id = new.submission_id and p.purpose = 'initial' and p.method = 'bank_transfer' and p.status in ('pending', 'link_sent', 'underpaid')) then
+      raise exception 'open_bank_notice' using errcode = '22023';
     end if;
     if new.currency <> 'JPY' or new.amount <> v_slot.price_jpy then
       raise exception 'web_price_mismatch' using errcode = '22023';
@@ -190,7 +196,8 @@ revoke all on function private.web_slot_on_payment() from public, anon, authenti
 
 -- ── 銀行振込で受け付ける（後払いの正式受付。管理画面の「枠」の欄） ─────────────
 -- 仮受付（期限内）で、範囲の確認が済んだ申込だけ。枠を正式受付にし、入金の前でも制作を始められるようにする。
--- 振込先はここでは案内しない（返信「銀行振込の案内」で、登録済みの振込先を申し込んだ人にだけ送る）
+-- 振込先はここでは案内しない（返信「銀行振込の案内」で、登録済みの振込先を申し込んだ人にだけ送る）。
+-- カードから変えた案件は、カードの支払い期限を消し、「入金待ち」を「見積もり提示済み」に戻す（後払いなので、入金を待たずに制作へ進む）
 create or replace function public.admin_web_slot_accept_bank(p_slot uuid, p_note text default null)
 returns public.web_campaign_slots
 language plpgsql
@@ -220,7 +227,16 @@ begin
     raise exception 'open_card_link' using errcode = '22023';
   end if;
   update public.web_campaign_slots w set status = 'confirmed', updated_at = now() where w.id = p_slot returning * into v_slot;
-  update public.submissions s set payment_method = 'bank_transfer', updated_at = now() where s.id = v_sub.id;
+  update public.submissions s set payment_method = 'bank_transfer', updated_at = now(),
+    status = case when s.status = 'awaiting_payment' then 'quoted' else s.status end,
+    admin_data = case when jsonb_typeof(s.admin_data -> 'payment') = 'object'
+      then s.admin_data || jsonb_build_object('payment', ((s.admin_data -> 'payment') - 'dueDate' - 'dueTime') || '{"status": "unbilled"}'::jsonb)
+      else s.admin_data end
+  where s.id = v_sub.id;
+  if v_sub.status = 'awaiting_payment' then
+    insert into public.submission_events (submission_id, from_status, to_status, note, changed_by)
+    values (v_sub.id, 'awaiting_payment', 'quoted', '銀行振込（後払い）に変えたため、入金待ちを解除', auth.uid());
+  end if;
   insert into public.case_activities (submission_id, kind, recorded_by, note, amount, data, important, request_id)
   values (v_sub.id, 'other', auth.uid(),
           concat_ws(' / ', '銀行振込（後払い）で正式受付', nullif(left(coalesce(p_note, ''), 500), '')), v_slot.price_jpy,
@@ -347,10 +363,13 @@ grant execute on function public.admin_update_submission(uuid, jsonb, text) to a
 insert into private.next_action_rules (code, urgency, title_ja, steps_ja, title_en, action_en) values
   ('web_bank_notice', 'normal', '振込先をまだ案内していません（ホームページ制作）',
     array['リンクを開き、返信の「銀行振込の案内」を選ぶ', 'お支払いの期限を確かめて送る', '入金があったら「料金・お支払い」で着金を記録する'],
-    'Bank details not sent yet (website production)', 'Send the bank transfer details')
+    'Bank details not sent yet (website production)', 'Send the bank transfer details'),
+  ('web_start_work', 'normal', '後払いで受け付けました。制作を始める連絡がまだです（ホームページ制作）',
+    array['リンクを開き、返信の「作業開始」を選ぶ', '確認用のページを送る予定の日を入れて送る'],
+    'Pay-later order accepted, start notice not sent (website production)', 'Send the work-started email')
 on conflict (code) do update set urgency = excluded.urgency, title_ja = excluded.title_ja, steps_ja = excluded.steps_ja, title_en = excluded.title_en, action_en = excluded.action_en;
 
--- 20261224000047 の定義に、後払いの 2 つを足したもの（ほかは同じ）
+-- 20261224000047 の定義に、後払いの 3 つを足したもの（ほかは同じ）
 create or replace function public.admin_next_actions()
 returns jsonb
 language plpgsql
@@ -373,6 +392,13 @@ begin
         from (select count(*) as n, min(c.created_at) as since from public.score_comments c where c.status = 'pending') w
         join private.next_action_rules r on r.code = 'score_comment_waiting'
        where w.n > 0
+      union all
+      -- ホームページ制作の後払い: 正式受付にしたのに、制作を始めていない（カードの「入金済みで作業待ち」と同じ役。未返信の間は「新しい申込」の方に出る）
+      select jsonb_build_object('code', r.code, 'urgent', false, 'title_ja', r.title_ja, 'steps_ja', to_jsonb(r.steps_ja), 'title_en', r.title_en, 'action_en', r.action_en,
+                                'name', s.contact_name, 'ref', s.receipt_no, 'path', '/admin/inquiries/detail/?id=' || s.id, 'since', s.updated_at, 'is_test', s.is_test)
+        from public.submissions s join private.next_action_rules r on r.code = 'web_start_work'
+       where s.kind = 'web_order' and s.trashed_at is null and s.archived_at is null and s.status in ('new', 'scheduling', 'quoted', 'booked')
+         and s.read_at is not null and s.replied_at is not null and private.web_pay_later(s.id)
       union all
       -- ホームページ制作の後払い: 納品したのに、振込先をまだ案内していない
       select jsonb_build_object('code', r.code, 'urgent', false, 'title_ja', r.title_ja, 'steps_ja', to_jsonb(r.steps_ja), 'title_en', r.title_en, 'action_en', r.action_en,

@@ -65,6 +65,9 @@ export default function InquiryDetailView() {
   // ホームページ制作の枠。正式受付（confirmed）か納品済み（consumed）になってから、振込の案内と制作開始を勧める
   const webSlot = useAdminData((r) => (inq?.kind === "web" ? r.getWebSlot(inq.id) : Promise.resolve(null)), [inq?.id, inq?.kind, inq?.updatedAt]);
   const webAccepted = webSlot.data?.status === "confirmed" || webSlot.data?.status === "consumed";
+  // ホームページ制作: まだ払われていない請求。カードと振込の両方を同時に案内しない（二重払いを防ぐ。データベースでも断る）
+  const cardUnpaid = (pays.data ?? []).some((p) => p.purpose === "initial" && p.method === "card" && ["pending", "link_sent"].includes(p.status));
+  const bankUnpaid = (pays.data ?? []).some((p) => p.purpose === "initial" && p.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(p.status));
   // 支払い・枠・返信を記録したあと: 案件・支払い・枠をまとめて読み直す（「次にやること」が古いまま残らないように）
   const reloadCase = () => {
     data.reload();
@@ -220,7 +223,9 @@ export default function InquiryDetailView() {
     if (x.kind === "web" && x.raw && webAccepted) {
       const settled = (pays.data ?? []).some((p) => p.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "refunded", "disputed"].includes(p.status));
       const later = !settled && x.billing?.paymentMethod === "bank_transfer";
-      if ((later || x.caseStatus === "paid") && ["new", "scheduling", "quoted", "booked", "paid"].includes(x.caseStatus)) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
+      // 受け付けたあとにカードの決済リンクを作った案件は、そのお支払いを待つ（振込先と両方を案内しない）
+      if (later && cardUnpaid) return { label: t.detail.nextWaitPay };
+      if ((later || x.caseStatus === "paid") && (["new", "scheduling", "quoted", "booked", "paid"].includes(x.caseStatus) || (x.caseStatus === "awaiting_payment" && !openBankPay))) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
       if (later && openBankPay && ["in_progress", "delivered"].includes(x.caseStatus)) return { label: t.detail.nextReceipt, run: () => openBank(openBankPay.id) };
       if (later && x.caseStatus === "delivered") return { label: t.detail.nextBankNotice, run: () => openReply("payment_bank") };
       if (later && x.caseStatus === "in_progress") return { label: t.detail.nextDelivered, run: () => saveCase({ caseStatus: "delivered" }) };
@@ -387,7 +392,7 @@ export default function InquiryDetailView() {
                   <>
                     {/* ホームページ制作は、枠の状態が分かってから開く（使える返信の目的が枠の状態で変わるため） */}
                     {(inq.kind !== "web" || webSlot.data !== undefined || webSlot.status === "error") && (
-                      <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={reloadCase} request={replyRequest} webAccepted={webAccepted} />
+                      <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={reloadCase} request={replyRequest} webAccepted={webAccepted} openCard={cardUnpaid} openBank={bankUnpaid} />
                     )}
                     <ActivityTimeline inq={inq} activities={data.data?.activities ?? []} />
                   </>
@@ -546,7 +551,7 @@ export default function InquiryDetailView() {
                   </div>
                 </Card>
 
-                {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払い（カードか銀行振込。金額は枠の価格。docs/web-business/02 §2.6・0035） */}
+                {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払い（カードか銀行振込。金額は枠の価格。docs/web-business/02 §2.6・0036） */}
                 {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={reloadCase} />}
                 {/* 事前の質問フォーム（回答・未回答の警告・リンクの出し直し） */}
                 {inq.kind === "web" && <WebQuestionsPanel inquiry={inq} />}

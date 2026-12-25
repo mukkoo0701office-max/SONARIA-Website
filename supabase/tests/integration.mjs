@@ -1635,7 +1635,7 @@ if (SERVICE_ROLE_KEY) {
     assert.match(j.questions?.token ?? "", /^[A-Za-z0-9_-]{43}$/);
     const sid = psql(`select id from public.submissions where receipt_no = '${j.receipt}'`);
     assert.equal(psql(`select status from public.web_campaign_slots where submission_id = '${sid}'`), "held");
-    // 銀行振込（後払いできる。0035）を選んだ申込。応答には振込先を入れない（請求もまだ作らない）
+    // 銀行振込（後払いできる。0036）を選んだ申込。応答には振込先を入れない（請求もまだ作らない）
     assert.equal(psql(`select payment_method from public.submissions where id = '${sid}'`), "bank_transfer");
     assert.deepEqual(j.payment, { mode: "none" });
     assert.equal(psql(`select count(*) from public.payments where submission_id = '${sid}'`), "0");
