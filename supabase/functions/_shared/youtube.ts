@@ -429,17 +429,19 @@ const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6,
 const ROMAN_NUM = "(?:XV|XIV|XI{0,3}|IX|IV|VI{0,3}|V|I{1,3}|X)";
 const KANJI = "一二三四五六七";
 /** 番号の前にあると、楽章ではなく作品や巻の番号になる語（「Suite III」「Sonata II」「Hob. III」） */
-const NOT_MOVEMENT_BEFORE = /(?:suites?|sonatas?|sonate|concertos?|concerti|konzert|partitas?|quartets?|trios?|book|vol|volume|heft|band|livre|series|serie|act|hob|h|no|nr|op)[.\s]*$/i;
+const NOT_MOVEMENT_BEFORE = /(?:suites?|sonatas?|sonate|concertos?|concerti|konzert|partitas?|quartets?|trios?|violins?|violine|violas?|cellos?|vln?|vn|book|vol|volume|heft|band|livre|series|serie|act|hob|h|no|nr|op)[.\s]*$/i;
+/** 「1.」の続きにあると、楽章ではなく作品の番号や日付になる語 */
+const NOT_MOVEMENT_AFTER = /(?:konzert|sonate|sonatine|sinfonie|symphonie|suite|partita|quartett|quintett|trio|satz)$|^(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)$/i;
 /** 楽章の名前・速さの言葉（作品の曲名にある語は除いて使う） */
 const MOVEMENT_WORDS = new Set([
   "allegro", "allegretto", "andante", "andantino", "adagio", "adagietto", "largo", "larghetto", "lento", "grave", "presto", "prestissimo", "vivace", "moderato",
-  "scherzo", "menuetto", "menuett", "menuet", "minuet", "minuetto", "rondo", "rondeau", "finale", "nocturne", "notturno", "cavatina", "fuga", "fugue",
+  "scherzo", "menuetto", "menuett", "menuet", "minuet", "minuetto", "rondo", "rondeau", "finale", "nocturne", "notturno", "cavatina", "fuga", "fugue", "fuge",
   "prelude", "preludio", "praeludium", "praludium", "allemande", "courante", "sarabande", "gavotte", "bourree", "gigue", "siciliana", "loure", "ciaccona", "chaconne",
   "romanze", "elegia", "canzonetta", "intermezzo", "dankgesang", "traumerei", "turca", "turkish",
 ]);
 /** 「I.」「V.」が人の名前の頭文字（V. Repin）でなく楽章の番号のときに、続きに出る語 */
 const TEMPO_MORE = new Set(["molto", "poco", "un", "con", "sostenuto", "maestoso", "mit", "nicht", "bewegt", "lebhaft", "langsam", "rasch", "schnell", "pezzo", "tempo", "tema", "theme", "thema", "pastorale", "marcia", "marsch", "waltz", "valse", "walzer", "toccata", "tranquillo", "animato", "quasi", "introduction", "introduzione", "variations", "variationen", "jig", "basse", "assai", "comodo", "andantino"]);
-const WORD_JA = /ノクターン|夜想曲|フィナーレ|メヌエット|スケルツォ|アダージョ|アレグロ|アンダンテ|ラルゴ|プレスト|ロンド|トルコ行進曲|プレリュード|前奏曲|トロイメライ/;
+const WORD_JA = /ノクターン|夜想曲|フィナーレ|メヌエット|スケルツォ|アダージョ|アレグロ|アンダンテ|ラルゴ|プレスト|ロンド|トルコ行進曲|プレリュード|前奏曲|トロイメライ|シャコンヌ|フーガ/;
 const FULL_RE = new RegExp(`(?:^| )(?:complete|entire|integral|integrale|completo|completa|gesamt|all (?:\\w+ )?${MOV}|full(?! (?:hd|uhd|score|orchestra|screen|orchestral|version score)))(?= |$)`);
 const FULL_JA = /全\s*[0-9一二三四五六七]?\s*楽章|全曲|全乐章|全樂章|전\s*악장/;
 const EXCERPT_RE = /(?:^| )(?:excerpts?|extraits?|ausschnitte?|highlights?|snippet|(?:part|pt|teil|partie) (?:\d|i{1,3}|iv|one|two|three))(?= |$)/;
@@ -487,16 +489,21 @@ export function partMark(title: string, w: WorkQuery): PartMark {
     }
     found.add(ROMAN[m[1]]);
   }
-  // 「Op. 73: 1. Allegro moderato」。「1. Violinkonzert」は作品の番号
-  for (const m of raw.matchAll(/[:\-–—|)\]"”]\s*(\d)\.\s*(\p{L}+)/gu)) {
-    if (!/(?:konzert|sonate|sonatine|sinfonie|symphonie|quartett|quintett|trio|satz)$/i.test(m[2])) found.add(Number(m[1]));
-  }
+  // 「Op. 73: 1. Allegro moderato」。「1. Violinkonzert」は作品の番号、「5. Mai 2019」は日付
+  const arabic = [...raw.matchAll(/(^|[\s:\-–—|)\]"”,;/・])(\d)\.\s*(\p{L}+)/gu)].filter((m) => !NOT_MOVEMENT_AFTER.test(m[3]));
+  const nums = new Set(arabic.map((m) => Number(m[2])));
+  // 「1. Allegro, 2. Andante, 3. Rondo」と並んでいれば、全部を数える。1 つだけなら、区切りの記号のすぐ後ろにあるときだけ楽章の番号とみる
+  if (nums.has(1) && nums.has(2)) for (const x of nums) found.add(x);
+  else for (const m of raw.matchAll(/[:\-–—|)\]"”]\s*(\d)\.\s*(\p{L}+)/gu)) if (!NOT_MOVEMENT_AFTER.test(m[2])) found.add(Number(m[1]));
 
   if (range || found.size >= 2) return "several";
   if (found.size === 1 || EXCERPT_RE.test(n) || EXCERPT_JA.test(raw)) return "part";
   if (FULL_RE.test(n) || FULL_JA.test(raw)) return "several";
   const own = new Set([w.title.en, w.title.original ?? ""].flatMap((t) => normalize(t).split(" ")));
-  if (n.split(" ").some((x) => MOVEMENT_WORDS.has(x) && !own.has(x)) || (WORD_JA.test(raw) && !WORD_JA.test(w.title.ja ?? ""))) return "word";
+  // 速さの言葉が 3 種類以上並ぶ題名は、全部の楽章を書いたものとみて、長さで決める
+  const words = new Set(n.split(" ").filter((x) => MOVEMENT_WORDS.has(x) && !own.has(x)));
+  if (words.size >= 3) return "none";
+  if (words.size > 0 || (WORD_JA.test(raw) && !WORD_JA.test(w.title.ja ?? ""))) return "word";
   return "none";
 }
 
@@ -506,12 +513,24 @@ const TIER: Record<Coverage, number> = { whole: 2, item: 1, part: 0 };
 /** 全曲というだけで先に出すのに要る点数（再生 300 回ほど）。ほとんど再生されていない動画を、名の知れた演奏より先にしない */
 export const WHOLE_MIN_SCORE = 3.5;
 
+/** 同じ曲をくり返す動画（長くても、全曲を弾いているとは限らない） */
+const LOOP_RE = /(?:^| )(?:\d+ ?(?:hours?|hrs?)|one hour|loop|looped|extended)(?= |$)/;
+const LOOP_JA = /耐久|作業用|(?<!グ)ループ/;
+
+function isLoop(title: string): boolean {
+  const raw = title.normalize("NFKC");
+  if (LOOP_RE.test(normalize(title)) || LOOP_JA.test(raw)) return true;
+  return /\d\s*時間/.test(raw) && !FULL_JA.test(raw); // 「無伴奏チェロ組曲 全曲 2時間」はくり返しではない
+}
+
 /** 動画が作品のどこまでを弾いているか */
 export function coverageOf(videoTitle: string, durationSec: number, w: WorkQuery): Coverage {
   if (!w.whole) return "whole";
-  if (partMark(videoTitle, w) === "part") return "part";
-  if (durationSec >= w.whole.minSec) return "whole";
-  return w.whole.itemSec && durationSec >= w.whole.itemSec ? "item" : "part";
+  const mark = partMark(videoTitle, w);
+  if (mark === "part" || isLoop(videoTitle)) return "part";
+  // 楽章の名前だけが付いた題名（「Heiliger Dankgesang」「Chaconne」）は、長い 1 つの楽章かもしれないので、下限の 1.5 倍を求める
+  if (durationSec >= w.whole.minSec * (mark === "word" ? 1.5 : 1)) return "whole";
+  return mark !== "word" && w.whole.itemSec && durationSec >= w.whole.itemSec ? "item" : "part";
 }
 
 /** 長さの分からない動画（保存済みの動画は長さを持たない）が、題名だけで一部の楽章と分かるか */
@@ -647,7 +666,8 @@ export const MAX_AGE_DAYS = 30; // これより古い情報は公開しない・
 
 export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null; title?: string | null; channel_title?: string | null; video_id?: string | null };
 
-/** 全曲を優先する選び方にした日時（2026-12-26 日本時間）。これより前に選んだ動画だけを、一度だけ見直す（全曲が見つからなかった作品を毎日は検索しない） */
+/** 全曲を優先する選び方にした日時（2026-12-26 日本時間）。これより前に選んだ動画だけを、一度だけ見直す（全曲が見つからなかった作品を毎日は検索しない）。
+ * これより後に古い選び方で選ばれた動画は見直しに入らないので、本番への反映が 2027-01-07（25 日ごとの選び直しが始まる頃）より遅れるときは、反映の直前の日時に直す */
 export const WHOLE_SINCE = "2026-12-25T19:00:00Z";
 
 const beforeWhole = (w: WorkQuery, r: StoredState): boolean => !!w.whole && !!r.title && !!r.checked_at && Date.parse(r.checked_at) < Date.parse(WHOLE_SINCE);

@@ -25,7 +25,13 @@ const SINGLE = new Set([
 const MINUTES: Record<string, [number] | [number, number]> = {
   // 1 つの楽章が長い・全曲が長い
   "bartok-violin-concerto-2": [28],
+  "beethoven-cello-sonata-1": [20],
+  "beethoven-cello-sonata-2": [20],
+  "beethoven-cello-sonata-3": [18],
   "beethoven-serenade-op8": [18],
+  "beethoven-string-quartet-13": [28],
+  "beethoven-string-quartet-15": [30],
+  "beethoven-violin-sonata-9": [25],
   "brahms-violin-concerto": [28],
   "chopin-cello-sonata-op65": [22],
   "dohnanyi-serenade-op10": [14],
@@ -33,7 +39,9 @@ const MINUTES: Record<string, [number] | [number, number]> = {
   "dvorak-serenade-for-strings": [18],
   "haydn-seven-last-words-op51": [35],
   "mozart-divertimento-k563": [28],
-  "mozart-piano-sonata-k331": [12],
+  "mozart-piano-sonata-k330": [11],
+  "mozart-piano-sonata-k331": [14],
+  "mozart-piano-sonata-k332": [11],
   "paganini-violin-concerto-1": [24],
   "schubert-piano-trio-2": [30],
   "schubert-string-quartet-15": [30],
@@ -42,7 +50,9 @@ const MINUTES: Record<string, [number] | [number, number]> = {
   "suk-serenade-for-strings": [18],
   "tchaikovsky-piano-trio": [30],
   "tchaikovsky-serenade-for-strings": [18],
+  "tchaikovsky-string-quartet-3": [24],
   "tchaikovsky-violin-concerto": [25],
+  "wieniawski-violin-concerto-1": [20],
   // 短い
   "haydn-string-quartet-op103": [8], // 2 つの楽章だけ
   "rieding-violin-concerto-op35": [5.5],
@@ -110,7 +120,7 @@ function unitMinutes(w: Input): number | null {
     case "sonata":
       if (w.era === "baroque") return 5;
       if (/sonatina/i.test(w.title.en)) return 3.5;
-      if (w.composerId === "mozart") return w.scoring === "piano" ? 7 : kochel(w) < 100 ? 4.5 : 8.5; // K. 6–31 は全曲でも 6〜10 分
+      if (w.composerId === "mozart") return w.scoring === "piano" ? 7 : kochel(w) < 100 ? 4.5 : kochel(w) < 306 ? 8.5 : 12; // K. 6–31 は全曲でも 6〜10 分
       return w.era === "classical" || w.composerId === "beethoven" ? 12 : 16;
     case "suite":
       return w.composerId === "mozart" ? 7 : 8;

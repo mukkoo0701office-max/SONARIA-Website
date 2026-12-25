@@ -611,6 +611,7 @@ test("題名の楽章の印", () => {
     "ベートーヴェン 弦楽四重奏曲第1番 第1〜4楽章",
     "Beethoven Op. 18 No. 1: I. Allegro II. Adagio III. Scherzo IV. Allegro",
     "Beethoven Op. 18 No. 1 (I-IV)",
+    "Mozart: Piano Sonata K. 545: 1. Allegro, 2. Andante, 3. Rondo",
     "Beethoven Op. 18 No. 1, 1st & 2nd movements",
     "Beethoven Op. 18 No. 1 in 4 movements",
   ]) assert.equal(partMark(t, w), "several", t);
@@ -621,6 +622,10 @@ test("題名の楽章の印", () => {
     "J. Haydn - String Quartet Hob. III:77",
     "Dvořák - Streichquartett Nr. 13 G-Dur op. 106 I Isidore String Quartet",
     "V. Repin - Beethoven Violin Sonata",
+    "Beethoven Streichquartett Op. 18 Nr. 1 - 5. Mai 2019",
+    "Bach: 1. Cellosuite",
+    "Beethoven Op. 18 No. 1 (Violin I: Taro, Violin II: Hanako)",
+    "Beethoven String Quartet Op. 18 No. 1 - Allegro, Adagio, Scherzo, Presto",
     "Bach: Sonata I in G minor",
     "Beethoven String Quartet Op. 18 No. 1 Full HD",
   ]) assert.equal(partMark(t, w), "none", t);
@@ -634,6 +639,8 @@ test("全曲・曲集の 1 曲・一部の楽章を、長さと題名で見分�
   assert.equal(coverageOf("Borodin: String Quartet No. 2", 510, borodin), "part", "題名に印が無くても、短ければ一部");
   assert.equal(coverageOf("Borodin: String Quartet No. 2 - Nocturne", 510, borodin), "part");
   assert.equal(coverageOf("Borodin: String Quartet No. 2 with the famous Nocturne", 1769, borodin), "whole", "楽章の名前があっても、長ければ全曲");
+  // くり返し再生の動画は、長くても全曲とみない
+  for (const t of ["Borodin: String Quartet No. 2 [1 Hour]", "Borodin String Quartet No. 2 loop", "【作業用】ボロディン 弦楽四重奏曲第2番"]) assert.equal(coverageOf(t, 3600, borodin), "part", t);
   // 協奏曲の第1楽章は 20 分を超えることがある。印があれば長くても一部
   const brahms = work({ title: { en: "Violin Concerto in D major" }, whole: { minSec: 16 * 60 } });
   assert.equal(coverageOf("Brahms: Violin Concerto in D Major, Op. 77: I. Allegro non troppo", 1350, brahms), "part");
@@ -715,4 +722,33 @@ test("作品の一覧の検査: 長さの目安を読む・形が違えば無し
   assert.deepEqual(read({ minSec: 600, itemSec: 120 }), { minSec: 600, itemSec: 120 });
   assert.deepEqual(read({ minSec: 600 }), { minSec: 600, itemSec: undefined });
   for (const bad of [null, undefined, "x", { minSec: "600" }, { minSec: -1 }, { itemSec: 10 }]) assert.equal(read(bad), undefined);
+});
+
+test("番号の無い長い 1 つの楽章を、全曲とみない（検品の再現）", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { works } = JSON.parse(await readFile(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const of = (id) => {
+    const w = works.find((x) => x.id === id);
+    return { id, composer: { en: w.composerId }, title: w.title, catalog: w.catalog, scoring: w.scoring, whole: performanceWhole(w) };
+  };
+  for (const [id, title, min] of [
+    ["beethoven-string-quartet-15", "Beethoven: String Quartet No. 15 in A minor, Op. 132 - Heiliger Dankgesang", 18],
+    ["beethoven-violin-sonata-9", 'Beethoven: Violin Sonata No. 9 "Kreutzer" - Andante con variazioni', 17],
+    ["mozart-violin-sonata-k526", "Mozart: Violin Sonata in A major, K. 526 - Andante", 10],
+    ["bach-sonatas-and-partitas", "Bach: Partita No. 2, BWV 1004 - Chaconne", 15],
+    ["bach-sonatas-and-partitas", "バッハ シャコンヌ パルティータ第2番 BWV 1004", 15],
+    ["beethoven-string-quartet-13", "Beethoven: String Quartet No. 13, Op. 130 - Grosse Fuge", 19],
+    ["beethoven-cello-sonata-2", "Beethoven: Cello Sonata No. 2 in G minor, Op. 5 No. 2", 17], // 題名に印の無い第1楽章
+  ]) assert.equal(coverageOf(title, min * 60, of(id)), "part", id);
+  // 全曲は落とさない（分は実際の演奏の長さ）
+  for (const [id, min] of [["beethoven-string-quartet-15", 43], ["beethoven-violin-sonata-9", 33], ["mozart-violin-sonata-k526", 21], ["beethoven-cello-sonata-2", 26], ["beethoven-cello-sonata-4", 15], ["mozart-violin-sonata-k303", 10], ["kuhlau-sonatina-op55-1", 3.7], ["mozart-string-quartet-no11-k171", 14]]) {
+    assert.equal(coverageOf("(complete)", min * 60, of(id)), "whole", id);
+  }
+  // 「H-Dur」「h-Moll」「グループ」「全曲 2時間」を、くり返し再生の印と読まない
+  assert.equal(coverageOf("Brahms: Klaviertrio Nr. 1 H-Dur op. 8", 36 * 60, of("brahms-piano-trio-1")), "whole");
+  assert.equal(coverageOf("Dvořák: Cellokonzert op. 104 h-Moll", 41 * 60, of("dvorak-cello-concerto")), "whole");
+  assert.equal(coverageOf("室内楽グループによるボロディン 弦楽四重奏曲第2番 全楽章", 29 * 60, borodin), "whole");
+  assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 全曲 2時間", 130 * 60, of("bach-cello-suites")), "whole");
+  assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 プレリュード 2時間", 130 * 60, of("bach-cello-suites")), "part");
+  assert.equal(coverageOf("Bach: Partita No. 2 in D minor, BWV 1004", 1700, of("bach-sonatas-and-partitas")), "item");
 });

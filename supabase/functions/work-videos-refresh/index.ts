@@ -17,7 +17,7 @@ const apiKey = Deno.env.get("YOUTUBE_API_KEY") ?? "";
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
 const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://straura.jp").replace(/\/$/, "");
 // 1 日の検索回数の上限（YouTube の無料枠は 1 日 1 万単位 = 検索 100 回。videos・channels の分と余裕を残して 90 回）
-const dailySearches = Math.min(95, Math.max(1, Number(Deno.env.get("WORK_VIDEOS_DAILY_SEARCHES") ?? 90) || 90));
+const dailySearches = Math.min(95, Math.max(2, Number(Deno.env.get("WORK_VIDEOS_DAILY_SEARCHES") ?? 90) || 90));
 const sql = dbUrl ? postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20 }) : null;
 const YT = "https://www.googleapis.com/youtube/v3";
 // 関数の実行時間の上限（Supabase の Edge Functions は既定で 150 秒前後）に収めるための打ち切り
@@ -76,13 +76,19 @@ async function takeSearch(): Promise<boolean> {
   return ok === true;
 }
 
-/** 動画の長さ（秒）を調べる（50 本ずつ 1 単位）。消えた動画は入らない */
+/** 動画の長さ（秒）を調べる（50 本ずつ 1 単位）。消えた動画は入らない。長さが無くても題名だけで選び直せるので、失敗してもその日の検索は止めない（上限超過だけは止める） */
 async function durationsOf(ids: string[]): Promise<{ units: number; sec: Map<string, number> }> {
   const sec = new Map<string, number>();
   let units = 0;
   for (let i = 0; i < ids.length; i += 50) {
-    const r = await yt("videos", { part: "contentDetails", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
     units += 1;
+    let r: Record<string, unknown>;
+    try {
+      r = await yt("videos", { part: "contentDetails", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
+    } catch (e) {
+      if (e instanceof QuotaError) throw e;
+      continue;
+    }
     for (const it of itemsOf(r)) {
       const d = parseDuration(String(it?.contentDetails?.duration ?? ""));
       if (typeof it?.id === "string" && d > 0) sec.set(it.id, d);
