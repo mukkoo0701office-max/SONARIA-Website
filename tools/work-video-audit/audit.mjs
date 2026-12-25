@@ -1,9 +1,10 @@
 // 作品ページの点検（読むだけ）：公開中の作品ページ・PDF のリンク・演奏動画（YouTube）を全作品ぶん調べて JSON に書き出す。
 // 動画は、作品ページが読むのと同じ公開の応答（public.work_video）を公開キーで読む。再生・埋め込みの可否は YouTube の oEmbed（鍵なし・無料）で確かめる。
 // 題名が作品に合うかは、動画を選ぶときと同じ基準（supabase/functions/_shared/youtube.ts の fitsWork）で見る。
+// 楽章が複数ある作品の動画が一部の楽章だけかは、題名だけで見る（isPartByTitle。長さは oEmbed に無いので、題名に印の無いものは分からない）。
 // 使い方: URL=<Supabase の URL> KEY=<公開キー> node --experimental-strip-types tools/work-video-audit/audit.mjs <出力先>
 import { readFileSync, writeFileSync } from "node:fs";
-import { fitsWork, parseWorkList } from "../../supabase/functions/_shared/youtube.ts";
+import { fitsWork, isPartByTitle, parseWorkList } from "../../supabase/functions/_shared/youtube.ts";
 
 const SITE = "https://straura.jp";
 const out = process.argv[2] ?? "audit.json";
@@ -63,15 +64,18 @@ for (const r of rows) r.pdfs = r.pdfLinks.map((u) => ({ u, ...size.get(u) }));
 for (const r of vids) {
   const q = queries.get(r.id);
   r.fits = q ? fitsWork(r.oembed?.title ?? r.video.title ?? "", r.oembed?.author ?? r.video.channel_title ?? "", { ...q, scoring: r.scoring }) : null;
+  r.parts = !!q?.whole;
+  r.partial = q ? isPartByTitle(r.oembed?.title ?? r.video.title ?? "", q) : null;
 }
 writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), rows }));
 const c = (f) => rows.filter(f).length;
-console.log(JSON.stringify({ works: rows.length, live: queries.size, page200: c((r) => r.page === 200), video: vids.length, noVideo: c((r) => !r.video), rpcError: c((r) => r.videoStatus !== 200), unfit: c((r) => r.fits === false), oembedNg: c((r) => r.oembed && r.oembed.status !== 200), pdfs: links.length, pdfNg: [...size.values()].filter((s) => s.status !== 200).length }));
+console.log(JSON.stringify({ works: rows.length, live: queries.size, page200: c((r) => r.page === 200), video: vids.length, noVideo: c((r) => !r.video), rpcError: c((r) => r.videoStatus !== 200), unfit: c((r) => r.fits === false), multi: c((r) => r.parts), partial: c((r) => r.partial === true), oembedNg: c((r) => r.oembed && r.oembed.status !== 200), pdfs: links.length, pdfNg: [...size.values()].filter((s) => s.status !== 200).length }));
 // 直した方がよいものだけをログにも出す（公開ページに出ている情報だけ）
 const line = (...x) => console.log(x.join("\t").replace(/[\r\n]+/g, " "));
 for (const r of rows) {
   if (r.page !== 200) line("NG", "page", r.id, r.page);
   if (r.fits === false || (r.oembed && r.oembed.status !== 200)) line("NG", "video", r.id, r.video.video_id, r.oembed?.status, r.oembed?.title ?? r.video.title ?? "-", r.oembed?.author ?? "-");
+  if (r.partial) line("--", "partial", r.id, r.video.video_id, r.oembed?.title ?? r.video.title ?? "-", r.oembed?.author ?? "-");
   if (r.videoStatus !== 200) line("NG", "rpc", r.id, r.videoStatus);
   else if (!r.video) line("--", "no-video", r.id);
   if (r.fits === null) line("--", "not-in-list", r.id);
