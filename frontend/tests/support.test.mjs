@@ -32,6 +32,11 @@ test("申込ページと利用規約で、回数・含まないことが同じ",
     assert.ok(JSON.stringify(supportApplyCopy.includes.excludes).includes(x), x);
     assert.ok(terms.includes(x), `規約: ${x}`);
   }
+  // 2026-12-25 向山さんの依頼: 入った人には、アカウントの作成と、つなぐサービスの設定も手伝う。代わりにログインはしない・パスワードは預からない（0024）
+  for (const s of [JSON.stringify(supportApplyCopy.includes), terms]) {
+    assert.match(s, /アカウントの作成と、つなぐサービスの設定（独自ドメイン・カード決済・アクセス解析・お問い合わせフォーム・AI のプランなど）を、通話かビデオ通話でお手伝いします/);
+    assert.match(s, /代わりにログインすること、パスワードをお預かりすること/);
+  }
   // 返金なし（#231 の決定）。「準備中」を残さない。最低期間は無い（support_min_months = 0）
   assert.ok(!/準備中/.test(terms));
   assert.match(terms, /お客様のご都合で解約した場合も返金しません/);
