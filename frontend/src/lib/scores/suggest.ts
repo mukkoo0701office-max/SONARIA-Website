@@ -6,6 +6,7 @@
 //   1. 作曲家（例: 「ショパン」）
 //   2. その作曲家の曲種と件数（例: 「ショパン — バラード（4）」）。曲種の名前だけの入力（「バラード」）なら、その曲種がある作曲家
 //   3. 作品
+//   1 文字だけのときは、作曲家（多めに）→ 作品（suggestOneLetter）
 //   4. 「すべて表示」（画面側で足す）
 // 何も当たらないときは、作曲家名の打ち間違いを「もしかして」で示す
 
@@ -34,12 +35,31 @@ export type Suggestions = {
 
 const EMPTY: Suggestions = { composers: [], forms: [], works: [], didYouMean: [] };
 
-/** 候補を出し始める長さ。英数字だけなら 2 文字から、日本語などは 1 文字から */
+/** 候補を出し始める長さ。どの言語でも 1 文字から（2026-12-25 運営者の指示「1文字打ったら予測検索が出るように」。それまで英数字は 2 文字から） */
 export function shouldSuggest(q: string): boolean {
-  const t = q.trim();
-  if (!t) return false;
-  // eslint-disable-next-line no-control-regex
-  return /^[\x00-\x7F]+$/.test(t) ? t.length >= 2 : t.length >= 1;
+  return searchTokens(q).length > 0;
+}
+
+// 1 文字だけのときは、どこかに含むだけでは当たりすぎる（"b" で Debussy など）ので、語の頭で比べる。数字は番号として比べる（"5" で「第15番」を出さない）
+const wordsOf = (s: string) => s.split(/[\s・･.,，、。\-‐–—_/'’‘"“”《》「」『』（）()［］[\]【】:：=＝]+/).filter(Boolean);
+/** 1 文字だけ打ったときの、その文字（そろえた形）。2 文字以上なら null。「ヴ」は「ヴァ」の途中なので、「ブ」に直さずそのまま返す */
+export function oneLetterOf(q: string): string | null {
+  const t = q.normalize("NFKC").trim();
+  if ([...t].length !== 1) return null;
+  return t === "ゔ" ? "ヴ" : t === "ヴ" ? t : searchNorm(t) || null;
+}
+const startsWithLetter = (word: string, letter: string) => (letter === "ヴ" ? word.startsWith("ヴ") : searchNorm(word).startsWith(letter));
+// 調（「ハ長調」"in B-flat major"）・作品番号の記号（Op. D. K. など）・前置詞の類は、曲名の手がかりにならないので頭文字を比べない
+const withoutKey = (s: string) =>
+  s
+    .replace(/[変嬰]?[イロハニホヘト][長短]調/g, " ")
+    .replace(/\bin [A-G](?:[-\s](?:flat|sharp))? (?:major|minor)\b/gi, " ")
+    .replace(/\b(?:No|Nos|Op|Opp|D|K|KV|S|G|P|B|RV|BWV|HWV|TWV|WoO|Hob)\.?\s*(?=\d|[IVX]+\b)/g, " ")
+    .replace(/\b(?:in|and|for|the|of|a|an|from|with|on|to|by|after)\b/gi, " ");
+const hasNumber = (s: string, n: string) => (s.normalize("NFKC").match(/\d+/g) ?? []).includes(n);
+/** 1 文字（oneLetterOf の形）が、その名前・曲名のどれかの語の頭に当たるか */
+export function matchesOneLetter(s: string, letter: string): boolean {
+  return /^\d$/.test(letter) ? hasNumber(s, letter) : wordsOf(withoutKey(s)).some((w) => startsWithLetter(w, letter));
 }
 
 // 並び順: 先頭一致 0 → 途中 1（区切りを消して比べるので「単語の先頭」は区別しない）
@@ -87,6 +107,12 @@ export function suggest(
   if (!shouldSuggest(q)) return EMPTY;
   const tokens = searchTokens(q);
   if (!tokens.length) return EMPTY;
+  const letter = oneLetterOf(q);
+  if (letter) {
+    const r = suggestOneLetter(letter, works, composers, locale, limits);
+    if (r.composers.length || r.works.length) return r;
+    // その文字で始まるものが無ければ、途中に含むものを出す（下の 2 文字以上と同じ探し方）
+  }
   const formLimit = limits.forms ?? 6;
 
   const worksBy = new Map<string, SuggestWork[]>();
@@ -170,6 +196,38 @@ export function suggest(
   };
   if (!out.composers.length && !out.forms.length && !out.works.length) out.didYouMean = didYouMean(q, composers, worksBy, locale);
   return out;
+}
+
+/**
+ * 1 文字だけ打ったとき: その文字で始まる作曲家（作品の多い順）→ その文字で始まる語がある曲名。
+ * 姓（表示名）の頭で当たったものを、名（ファーストネーム）で当たったものより前に出す。曲種は、作曲家を選んだ次の段階で出る
+ */
+function suggestOneLetter(letter: string, works: readonly SuggestWork[], composers: readonly SuggestComposer[], locale: "ja" | "en", limits: { composers: number; works: number }): Suggestions {
+  const counts = new Map<string, number>();
+  for (const w of works) counts.set(w.composerId, (counts.get(w.composerId) ?? 0) + 1);
+  const composerHits = composers
+    .filter((c) => (counts.get(c.id) ?? 0) > 0)
+    .map((c) => {
+      const main = [c.name.ja, c.name.en.split(/\s+/).pop() ?? ""];
+      const rankOf = main.some((n) => startsWithLetter(n, letter)) ? 0 : matchesOneLetter([c.name.ja, c.name.en].join(" "), letter) ? 1 : -1;
+      return { c, r: rankOf, count: counts.get(c.id) ?? 0 };
+    })
+    .filter((x) => x.r >= 0)
+    .sort((a, b) => a.r - b.r || b.count - a.count)
+    .slice(0, limits.composers * 2); // 曲種を出さない分、作曲家を多めに
+  const titled = works
+    .filter((w) => matchesOneLetter(`${w.title.ja} ${w.title.en}`, letter))
+    .map((w) => ({ w, r: startsWithLetter(w.title[locale], letter) ? 0 : matchesOneLetter(w.title[locale], letter) ? 1 : 2 }))
+    .sort((a, b) => a.r - b.r || a.w.title[locale].localeCompare(b.w.title[locale], locale, { numeric: true }))
+    // 打った文字がほかの言語の曲名にだけ当たるもの（日本語の画面の "v" → Violin …）は、作曲家が当たらなかったときだけ出す
+    .filter((x) => x.r < 2 || !composerHits.length)
+    .slice(0, composerHits.length ? Math.min(4, limits.works) : limits.works);
+  return {
+    composers: composerHits.map((h) => ({ id: h.c.id, name: h.c.name[locale], count: h.count })),
+    forms: [],
+    works: titled.map(({ w }) => ({ slug: w.slug, title: w.title[locale], composer: w.composer[locale], hasEnglish: w.hasEnglish ?? false })),
+    didYouMean: [],
+  };
 }
 
 /**

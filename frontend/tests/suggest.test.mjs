@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shouldSuggest, suggest } from "../src/lib/scores/suggest.ts";
+import { matchesOneLetter, shouldSuggest, suggest } from "../src/lib/scores/suggest.ts";
 
 const works = [
   { slug: "beethoven-violin-sonata-5", title: { ja: "ヴァイオリン・ソナタ第5番《春》", en: "Violin Sonata No. 5 Spring" }, composer: { ja: "ベートーヴェン", en: "Ludwig van Beethoven" }, composerId: "beethoven", searchText: "Op.24 Frühlingssonate", hasEnglish: true },
@@ -15,9 +15,11 @@ const composers = [
   { id: "nobody", name: { ja: "ベートーヴェン派", en: "No works" } },
 ];
 
-test("英数字は 2 文字から、日本語は 1 文字から候補を出す", () => {
+test("どの言語でも 1 文字から候補を出す（2026-12-25）", () => {
   assert.equal(shouldSuggest(""), false);
-  assert.equal(shouldSuggest("b"), false);
+  assert.equal(shouldSuggest(" "), false);
+  assert.equal(shouldSuggest("b"), true);
+  assert.equal(shouldSuggest("ｂ"), true); // 日本語の変換中の全角の英字
   assert.equal(shouldSuggest("be"), true);
   assert.equal(shouldSuggest("春"), true);
 });
@@ -38,6 +40,21 @@ test("曲名で一致した作品を、作曲家名・作品番号で一致し�
 test("作品番号・別名・全角でも一致する", () => {
   assert.deepEqual(suggest("op.24", works, composers, "ja").works.map((w) => w.slug), ["beethoven-violin-sonata-5"]);
   assert.deepEqual(suggest("ＯＰ．５０", works, composers, "ja").works.map((w) => w.slug), ["beethoven-romance-2"]);
+});
+
+test("1 文字は語の頭で比べる。姓の頭 → 名の頭の順。調・作品番号の記号・前置詞には当てない", () => {
+  const ids = (q, l = "en") => suggest(q, works, composers, l).composers.map((c) => c.id);
+  assert.deepEqual(ids("b"), ["beethoven"]);
+  assert.deepEqual(ids("ｂ"), ["beethoven"]);
+  assert.deepEqual(ids("べ", "ja"), ["beethoven"]);
+  assert.deepEqual(ids("v"), ["vivaldi", "beethoven"]); // van は後ろ
+  assert.deepEqual(ids("r"), []); // Beethoven・Kreisler の途中の r には当てない
+  assert.ok(matchesOneLetter("弦楽四重奏曲 ハ長調《鳥》", "鳥"));
+  assert.ok(!matchesOneLetter("弦楽四重奏曲 ハ長調《鳥》", "ハ"));
+  assert.ok(!matchesOneLetter("String Quartet in B-flat major, Op. 33 No. 4", "m"));
+  assert.ok(!matchesOneLetter("String Quartet in B-flat major, Op. 33 No. 4", "o"));
+  assert.ok(!matchesOneLetter("弦楽四重奏曲第15番", "5"));
+  assert.ok(matchesOneLetter("弦楽四重奏曲第5番", "5"));
 });
 
 test("件数の上限を守る", () => {
