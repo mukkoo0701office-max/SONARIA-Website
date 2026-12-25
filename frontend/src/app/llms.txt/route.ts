@@ -1,3 +1,4 @@
+import { blogCopy, blogPaths, blogPosts } from "@/data/blog";
 import { composerOf, catalogSuffix, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
 import { absoluteUrl } from "@/lib/seo";
@@ -20,6 +21,7 @@ export function GET() {
     `- [ボウイング・運指付け](${url("/ja/bowing/")})`,
     `- [音楽講師を探す](${url("/ja/teachers/")})`,
     `- [楽譜の利用条件・権利者の方へ](${url("/ja/legal/scores/")})`,
+    ...(blogPosts.length > 0 ? [`- [${blogCopy.title}](${url(`/ja${blogPaths.index}`)})`] : []),
     "",
     "## 楽譜（作品ページ）",
     ...works.map((w) => {

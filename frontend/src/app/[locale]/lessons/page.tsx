@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { serviceLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
+import BlogTeaser from "@/components/blog/BlogTeaser";
 import ContentPage from "@/components/ContentPage";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { getDictionary } from "@/data/dictionaries";
@@ -55,6 +56,8 @@ export default async function LessonsPage({ params }: Props) {
                 </Link>
               </li>
             </ul>
+            {/* 2026-12-26 運営者の指示: レッスンのページからブログへ（docs/decisions/0037）。申込のボタンより下に置く */}
+            <BlogTeaser locale={locale} />
           </div>
       </ContentPage>
     </>

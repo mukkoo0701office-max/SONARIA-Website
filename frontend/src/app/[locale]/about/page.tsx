@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { aboutLd, curatorPersonLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
+import Link from "next/link";
+import BlogTeaser from "@/components/blog/BlogTeaser";
 import PageHero from "@/components/layout/PageHero";
 import CuratorChannels from "@/components/profile/CuratorChannels";
 import ButtonLink from "@/components/ui/ButtonLink";
+import { blogCopy, blogPaths, hasBlog } from "@/data/blog";
 import { businessLocale, businessPaths } from "@/data/business";
 import { getDictionary } from "@/data/dictionaries";
 import { profileLedgerItems } from "@/data/achievements";
@@ -42,6 +45,12 @@ export default async function AboutPage({ params }: Props) {
             {dict.pages.profile}
           </h2>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{profile.lead}</p>
+          {/* 2026-12-26 運営者の指示: 管理人のページからブログへ。下の新着まで長いので、ここにも入口を置く */}
+          {hasBlog(locale) && (
+            <Link href={localizedPath(locale, blogPaths.index)} className="mt-1 inline-flex min-h-11 items-center text-[14px] text-navy underline">
+              {blogCopy.read}
+            </Link>
+          )}
           {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため next/image の最適化は使えない */}
           <img
             src={withBasePath(curatorPortrait.src)}
@@ -75,6 +84,7 @@ export default async function AboutPage({ params }: Props) {
             );
           })}
           <div className="clear-both">
+            <BlogTeaser locale={locale} />
             <CuratorChannels locale={locale} />
           </div>
         </section>

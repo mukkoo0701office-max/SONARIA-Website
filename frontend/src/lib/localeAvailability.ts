@@ -2,6 +2,7 @@
 // サーバー側（レイアウト）で計算し、ヘッダー・フッターの切り替えに渡す。全言語にあるページは含めない（一覧を小さく保つ）
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
+import { blogLocales, blogMonths, blogPaths, blogPosts } from "@/data/blog";
 import { businessLocales, businessPaths } from "@/data/business";
 import { templateSalesPath } from "@/data/webTemplates";
 import { webConsultPath } from "@/data/webConsult";
@@ -34,6 +35,11 @@ export function partialLocalePaths(): PartialLocalePaths {
   add("/lessons/book/", lessonLocales);
   // 予約の管理ページ（確定のメールのリンクから開く。2026-12-21）
   add("/lessons/manage/", lessonLocales);
+  // 管理人ブログ（日本語だけ。docs/decisions/0037）。ほかの言語へ切り替えたときはトップへ移動させる
+  add(blogPaths.index, blogLocales);
+  add(blogPaths.archive, []);
+  for (const m of blogMonths) add(blogPaths.month(m.id), blogLocales);
+  for (const p of blogPosts) add(blogPaths.post(p.slug), blogLocales);
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   // 旧ホームページテンプレートの比較ページ・旧制作相談のページ（2026-12-10 に統合して転送だけ。日本語・英語だけ）

@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/seo";
 import { brand } from "@/data/brand";
+import type { BlogPost } from "@/lib/blog";
 
 const org = () => ({ "@type": "Organization", name: brand.name, ...(absoluteUrl("/") ? { url: absoluteUrl("/") } : {}) });
 
@@ -34,4 +35,22 @@ export function curatorPersonLd(locale: Locale, path: string, name: string, desc
 export function aboutLd(locale: Locale, path: string, description: string) {
   const url = absoluteUrl(localizedPath(locale, path));
   return { "@context": "https://schema.org", "@type": "AboutPage", inLanguage: locale, ...(url ? { url } : {}), mainEntity: { ...org(), description } };
+}
+
+/** 管理人ブログの記事（日本語だけ。docs/decisions/0037）。著者の URL は管理人の紹介 */
+export function blogPostingLd(path: string, post: BlogPost, author: { name: string; path: string }) {
+  const url = absoluteUrl(localizedPath("ja", path));
+  const authorUrl = absoluteUrl(localizedPath("ja", author.path));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    inLanguage: "ja",
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: { "@type": "Person", name: author.name, ...(authorUrl ? { url: authorUrl } : {}) },
+    publisher: org(),
+    ...(url ? { url, mainEntityOfPage: url } : {}),
+  };
 }
