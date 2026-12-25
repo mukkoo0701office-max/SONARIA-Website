@@ -13,6 +13,8 @@
 // 2026-12-13 運営者の指示「譜面ページに貼る YouTube は純粋な音楽動画だけ。喋り・トークはいらん」:
 //   話す動画（トーク・解説・講座・インタビュー・レビューなど）は題名の語と YouTube の分類（ハウツー・ニュース・科学と技術）で候補から外す（isTalkVideo）。
 //   分類が「教育」（27）は -4 点、「音楽」（10）以外は -1.5 点（演奏の動画は「音楽」が多いため、同点なら音楽を選ぶ）
+// 2026-12-26 運営者の指示「できれば全楽章を弾いている動画を優先的に貼る」:
+//   楽章が複数ある作品は、点数より先に「全曲 → 曲集の中の 1 曲 → 一部の楽章」の順に並べる（coverageOf）。全曲が見つからなければ、今までどおり一部の楽章の動画を出す
 // 除外: 埋め込み不可・年齢制限・ライブ配信（予定・配信中）・非公開・処理中・管理人が止めた動画・題名に作品が無い動画・作曲家が題名にも説明文にも無い動画（作品番号が合うときを除く）・別の楽器だけの編曲・
 //       別の作品と分かる動画（同じ種類の別の作品番号、枝番や「No. N／第N番」の食い違い。catalogStatus・compareWork）
 
@@ -24,6 +26,8 @@ export type WorkQuery = {
   catalog: { type: string; value: string }[];
   /** 楽譜の編成（violin-piano など）。別の楽器のための編曲の動画を外すのに使う。古い一覧には無い */
   scoring?: string;
+  /** 楽章が複数ある作品の、全曲とみなす長さの下限（秒）。1 つの楽章・小品だけの作品と、古い一覧には無い（frontend/src/lib/performanceParts.ts） */
+  whole?: { minSec: number; itemSec?: number };
 };
 
 /** YouTube の動画 1 本（videos.list と channels.list の応答から、点数付けに使う項目だけ） */
@@ -46,7 +50,7 @@ export type Candidate = {
 };
 
 export type SourceFlag = "topic" | "licensed" | "official_channel";
-export type Ranked = { videoId: string; title: string; channelTitle: string; score: number; flags: SourceFlag[] };
+export type Ranked = { videoId: string; title: string; channelTitle: string; score: number; flags: SourceFlag[]; coverage: Coverage };
 
 // ── 文字の正規化 ──────────────────────────────────────────
 /** 小文字・ラテン文字のアクセント記号を外す・記号を空白に（日本語の文字はそのまま） */
@@ -411,6 +415,112 @@ export function isTalkVideo(c: Pick<Candidate, "title" | "categoryId"> & { chann
   return hasTalkWord(c.title) || TALK_CATEGORIES.has(c.categoryId) || isTalkChannel(c.channelTitle ?? "");
 }
 
+// ── 全曲の演奏か、一部の楽章だけか（2026-12-26 運営者の指示：全楽章を弾いている動画を優先する） ─────────────
+// 長さ（作品ごとの下限 w.whole）と、題名の楽章の印（「III. Notturno」「1st mov.」「第2楽章」「1. Satz」「Mvt. 2」）で見分ける。
+// 1 つの楽章の印があれば、長くても一部とみる（協奏曲の第1楽章は 20 分を超えることがある）。
+// 並べる順に使うだけで、候補からは外さない（全曲の動画が無い作品から、今ある動画を消さない）
+
+/** 題名の楽章の印。part: 1 つの楽章・抜粋と分かる / several: 楽章が 2 つ以上並んでいる・全楽章と書いてある / word: 番号は無いが、速さの言葉や楽章の名前がある / none */
+export type PartMark = "part" | "several" | "word" | "none";
+
+const MOV = "(?:mvts?|movts?|movs?|mvmts?|movements?|movments?|mouvements?|satz|satze)";
+const ORDINALS: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, last: 9, final: 9 };
+const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15 };
+const ROMAN_NUM = "(?:XV|XIV|XI{0,3}|IX|IV|VI{0,3}|V|I{1,3}|X)";
+const KANJI = "一二三四五六七";
+/** 番号の前にあると、楽章ではなく作品や巻の番号になる語（「Suite III」「Sonata II」「Hob. III」） */
+const NOT_MOVEMENT_BEFORE = /(?:suites?|sonatas?|sonate|concertos?|concerti|konzert|partitas?|quartets?|trios?|book|vol|volume|heft|band|livre|series|serie|act|hob|h|no|nr|op)[.\s]*$/i;
+/** 楽章の名前・速さの言葉（作品の曲名にある語は除いて使う） */
+const MOVEMENT_WORDS = new Set([
+  "allegro", "allegretto", "andante", "andantino", "adagio", "adagietto", "largo", "larghetto", "lento", "grave", "presto", "prestissimo", "vivace", "moderato",
+  "scherzo", "menuetto", "menuett", "menuet", "minuet", "minuetto", "rondo", "rondeau", "finale", "nocturne", "notturno", "cavatina", "fuga", "fugue",
+  "prelude", "preludio", "praeludium", "praludium", "allemande", "courante", "sarabande", "gavotte", "bourree", "gigue", "siciliana", "loure", "ciaccona", "chaconne",
+  "romanze", "elegia", "canzonetta", "intermezzo", "dankgesang", "traumerei", "turca", "turkish",
+]);
+/** 「I.」「V.」が人の名前の頭文字（V. Repin）でなく楽章の番号のときに、続きに出る語 */
+const TEMPO_MORE = new Set(["molto", "poco", "un", "con", "sostenuto", "maestoso", "mit", "nicht", "bewegt", "lebhaft", "langsam", "rasch", "schnell", "pezzo", "tempo", "tema", "theme", "thema", "pastorale", "marcia", "marsch", "waltz", "valse", "walzer", "toccata", "tranquillo", "animato", "quasi", "introduction", "introduzione", "variations", "variationen", "jig", "basse", "assai", "comodo", "andantino"]);
+const WORD_JA = /ノクターン|夜想曲|フィナーレ|メヌエット|スケルツォ|アダージョ|アレグロ|アンダンテ|ラルゴ|プレスト|ロンド|トルコ行進曲|プレリュード|前奏曲|トロイメライ/;
+const FULL_RE = new RegExp(`(?:^| )(?:complete|entire|integral|integrale|completo|completa|gesamt|all (?:\\w+ )?${MOV}|full(?! (?:hd|uhd|score|orchestra|screen|orchestral|version score)))(?= |$)`);
+const FULL_JA = /全\s*[0-9一二三四五六七]?\s*楽章|全曲|全乐章|全樂章|전\s*악장/;
+const EXCERPT_RE = /(?:^| )(?:excerpts?|extraits?|ausschnitte?|highlights?|snippet|(?:part|pt|teil|partie) (?:\d|i{1,3}|iv|one|two|three))(?= |$)/;
+const EXCERPT_JA = /抜粋|前半|後半/;
+
+export function partMark(title: string, w: WorkQuery): PartMark {
+  const raw = title.normalize("NFKC");
+  const n = normalize(title);
+  // 「No. 4, Mvt. 1」「No.2 3rd mov.」の作品の番号を、楽章の番号と読まない
+  const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?= |$)/g, "$1#");
+  const found = new Set<number>();
+  let range = false;
+
+  // 「1st mov.」「2nd & 3rd movements」「first movement」「1. Satz」「1er mouvement」「3 mov」
+  const ord = "(\\d)(?:st|nd|rd|th|er|re|eme|e)?|(first|second|third|fourth|fifth|sixth|last|final)";
+  for (const m of mv.matchAll(new RegExp(`(?:^| )(?:${ord})(?: (?:and |und |et )?(?:${ord}))? (${MOV})(?= |$)`, "g"))) {
+    // 「in 4 movements」は楽章の数
+    if (m[1] && !m[3] && !m[4] && /^(?:movements|mouvements|satze)$/.test(m[5]) && !/(?:^| )\d(?:st|nd|rd|th|er|re|eme|e) /.test(m[0])) {
+      range = true;
+      continue;
+    }
+    for (const x of [m[1], m[3]]) if (x) found.add(Number(x));
+    for (const x of [m[2], m[4]]) if (x) found.add(ORDINALS[x]);
+  }
+  // 「Mvt. 2」「Movement III」「mov. 1-3」
+  for (const m of mv.matchAll(new RegExp(`(?:^| )${MOV} (\\d|i{1,3}|iv|vi{0,3})((?: (?:and |to )?(?:\\d|i{1,3}|iv|vi{0,3}))*)(?= |$)`, "g"))) {
+    found.add(/\d/.test(m[1]) ? Number(m[1]) : (ROMAN[m[1].toUpperCase()] ?? 0));
+    if (m[2]) range = true;
+  }
+  // 「第2楽章」「第一楽章」「1악장」「第1〜3楽章」
+  if (new RegExp(`[0-9${KANJI}]\\s*[-–—~〜・、,&と]\\s*第?\\s*[0-9${KANJI}]\\s*(?:楽章|乐章|樂章|악장)`).test(raw)) range = true;
+  else for (const m of raw.matchAll(new RegExp(`([0-9${KANJI}])\\s*(?:楽章|乐章|樂章|악장)`, "g"))) {
+    if (!/全\s*$/.test(raw.slice(0, m.index))) found.add(/\d/.test(m[1]) ? Number(m[1]) : KANJI.indexOf(m[1]) + 1);
+  }
+  // 「III. Notturno」「IV - Allegro」「(II)」。範囲（I–IV）は 1 つの楽章ではない
+  const romanRange = new RegExp(`(?<![\\p{L}\\p{N}])${ROMAN_NUM}\\s*[-–—~〜]\\s*${ROMAN_NUM}(?![\\p{L}\\p{N}])`, "u");
+  if (romanRange.test(raw)) range = true;
+  else for (const m of raw.matchAll(new RegExp(`(?<![\\p{L}\\p{N}.])(${ROMAN_NUM})(?:\\s*[.:)\\]]|\\s+[-–—]|\\s*$)\\s*([^\\s]*)`, "gu"))) {
+    const before = raw.slice(0, m.index);
+    const rest = raw.slice(m.index + m[0].length - m[2].length).split(/[|/]/)[0];
+    if (/^\d/.test(m[2]) || NOT_MOVEMENT_BEFORE.test(before)) continue;
+    if (/^[IVX]$/.test(m[1]) && m[2] && !/:\s*$/.test(before)) {
+      const words = normalize(rest).split(" ");
+      if (!words.some((x) => MOVEMENT_WORDS.has(x) || TEMPO_MORE.has(x))) continue;
+    }
+    found.add(ROMAN[m[1]]);
+  }
+  // 「Op. 73: 1. Allegro moderato」。「1. Violinkonzert」は作品の番号
+  for (const m of raw.matchAll(/[:\-–—|)\]"”]\s*(\d)\.\s*(\p{L}+)/gu)) {
+    if (!/(?:konzert|sonate|sonatine|sinfonie|symphonie|quartett|quintett|trio|satz)$/i.test(m[2])) found.add(Number(m[1]));
+  }
+
+  if (range || found.size >= 2) return "several";
+  if (found.size === 1 || EXCERPT_RE.test(n) || EXCERPT_JA.test(raw)) return "part";
+  if (FULL_RE.test(n) || FULL_JA.test(raw)) return "several";
+  const own = new Set([w.title.en, w.title.original ?? ""].flatMap((t) => normalize(t).split(" ")));
+  if (n.split(" ").some((x) => MOVEMENT_WORDS.has(x) && !own.has(x)) || (WORD_JA.test(raw) && !WORD_JA.test(w.title.ja ?? ""))) return "word";
+  return "none";
+}
+
+/** whole: 全曲（1 つの楽章・小品だけの作品はいつもこれ） / item: 曲集の中の 1 曲を通した演奏 / part: 一部の楽章だけ・短い */
+export type Coverage = "whole" | "item" | "part";
+const TIER: Record<Coverage, number> = { whole: 2, item: 1, part: 0 };
+/** 全曲というだけで先に出すのに要る点数（再生 300 回ほど）。ほとんど再生されていない動画を、名の知れた演奏より先にしない */
+export const WHOLE_MIN_SCORE = 3.5;
+
+/** 動画が作品のどこまでを弾いているか */
+export function coverageOf(videoTitle: string, durationSec: number, w: WorkQuery): Coverage {
+  if (!w.whole) return "whole";
+  if (partMark(videoTitle, w) === "part") return "part";
+  if (durationSec >= w.whole.minSec) return "whole";
+  return w.whole.itemSec && durationSec >= w.whole.itemSec ? "item" : "part";
+}
+
+/** 長さの分からない動画（保存済みの動画は長さを持たない）が、題名だけで一部の楽章と分かるか */
+export function isPartByTitle(videoTitle: string, w: WorkQuery): boolean {
+  if (!w.whole) return false;
+  const mark = partMark(videoTitle, w);
+  return mark === "part" || mark === "word";
+}
+
 // ── 公式らしいチャンネル ─────────────────────────────────────
 const OFFICIAL_RE =
   /\b(orchestra|orchester|orchestre|orquesta|orchestra|philharmoni\w*|symphon\w*|sinfoni\w*|ensemble|quartet\w*|quartett|quatuor|cuarteto|chamber|kammer\w*|records|recordings|classics|classical|deutsche grammophon|decca|warner|naxos|sony|harmonia mundi|bis records|chandos|hyperion|alpha classics|erato|ecm|medici|arte concert|official|vevo|festival|conservator\w*|hochschule|academy|akademie|radio|wiener|berliner|london)\b|交響楽団|管弦楽団|フィルハーモニー|弦楽四重奏団|合奏団|室内管弦楽団|公式|レーベル|音楽大学/;
@@ -486,8 +596,8 @@ export function scoreCandidate(w: WorkQuery, c: Candidate): { score: number; fla
 }
 
 /**
- * 候補を並べて上位を返す（1 本目を表示、残りは予備）。除外した動画・題名に作品が無い動画・作曲家の分からない動画・
- * 点数が下限（minScore）に届かない動画は入れない。同じ点数なら再生回数の多い順
+ * 候補を並べて上位を返す（1 本目を表示、残りは予備）。楽章が複数ある作品は全曲の演奏を先にする。除外した動画・題名に作品が無い動画・作曲家の分からない動画・
+ * 点数が下限（minScore）に届かない動画は入れない（全曲の演奏でも同じ）。同じ点数なら再生回数の多い順
  */
 export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterable<string> = [], keep = 3, minScore = 2): Ranked[] {
   const block = new Set(blocked);
@@ -505,9 +615,11 @@ export function rankCandidates(w: WorkQuery, cands: Candidate[], blocked: Iterab
     // 作曲家が題名にも説明文にも無い動画は、作曲家ごとの番号（BWV・K. など。Op. は作曲家をまたいで重なる）が合うときだけ（ストラヴィンスキーの「プルチネッラ」など、同じ名前の別の曲を選ばない）
     if (!s.composerMatch && catalogStatus(normalize(c.title), { ...w, catalog: w.catalog.filter((x) => x.type !== "op" && x.type !== "woo") }) !== "match") continue;
     if (s.score < minScore) continue;
-    scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, views: c.views });
+    scored.push({ videoId: c.videoId, title: c.title.slice(0, 300), channelTitle: c.channelTitle.slice(0, 200), score: s.score, flags: s.flags, coverage: coverageOf(c.title, c.durationSec, w), views: c.views });
   }
-  scored.sort((a, b) => b.score - a.score || b.views - a.views);
+  // 全曲の演奏を先に並べ、その中で点数の順にする（全曲が無ければ、一部の楽章の動画が今までどおり 1 本目になる）
+  const tier = (r: Ranked) => (r.score >= WHOLE_MIN_SCORE ? TIER[r.coverage] : 0);
+  scored.sort((a, b) => tier(b) - tier(a) || b.score - a.score || b.views - a.views);
   return scored.slice(0, keep).map(({ views: _views, ...r }) => r);
 }
 
@@ -520,17 +632,50 @@ export function buildSearchQuery(w: WorkQuery): string {
   return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 200);
 }
 
+/**
+ * 1 回目の検索に全曲の動画が無かったときの、2 回目の検索（全曲と分かる語を足し、長い作品は 20 分を超える動画だけにする）。
+ * 楽章ごとに分かれた公式音源が検索の上位を占める作品で、全曲の動画を拾うため
+ */
+export function buildWholeSearch(w: WorkQuery): { q: string; videoDuration?: "long" } {
+  const q = `${buildSearchQuery(w).slice(0, 190)} complete`;
+  return w.whole && w.whole.minSec >= 17 * 60 ? { q, videoDuration: "long" } : { q };
+}
+
 // ── 1 日分の対象の選び方 ─────────────────────────────────────
 export const REFRESH_DAYS = 25; // YouTube API サービスの規約（保存した情報は 30 日以内に更新する）より早めに検索し直す
 export const MAX_AGE_DAYS = 30; // これより古い情報は公開しない・消す
 
-export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null; title?: string | null; channel_title?: string | null };
+export type StoredState = { work_id: string; checked_at: string | null; admin_blocked: boolean; admin_pinned_video_id: string | null; pinned_checked_at: string | null; title?: string | null; channel_title?: string | null; video_id?: string | null };
+
+/** 全曲を優先する選び方にした日時（2026-12-26 日本時間）。これより前に選んだ動画だけを、一度だけ見直す（全曲が見つからなかった作品を毎日は検索しない） */
+export const WHOLE_SINCE = "2026-12-25T19:00:00Z";
+
+const beforeWhole = (w: WorkQuery, r: StoredState): boolean => !!w.whole && !!r.title && !!r.checked_at && Date.parse(r.checked_at) < Date.parse(WHOLE_SINCE);
+
+/** 長さを調べる動画（全曲を優先する前に選び、題名だけでは一部の楽章と分からないもの）。保存した動画は長さを持たないので、videos.list（50 本で 1 単位）で調べる */
+export function pickForDuration(works: WorkQuery[], rows: StoredState[]): string[] {
+  const byId = new Map(rows.map((r) => [r.work_id, r]));
+  const out = new Set<string>();
+  for (const w of works) {
+    const r = byId.get(w.id);
+    if (!r || r.admin_blocked || r.admin_pinned_video_id || !r.video_id) continue;
+    if (beforeWhole(w, r) && !isPartByTitle(r.title!, w)) out.add(r.video_id);
+  }
+  return [...out];
+}
+
+/** 保存済みの動画が全曲でないか */
+function isPartStored(w: WorkQuery, r: StoredState, durations: ReadonlyMap<string, number>): boolean {
+  const sec = r.video_id ? durations.get(r.video_id) : undefined;
+  return sec != null ? coverageOf(r.title!, sec, w) !== "whole" : isPartByTitle(r.title!, w);
+}
 
 /**
- * 今日検索する作品（未確認 → 確認が古い順）と、固定した動画の情報を取り直す作品を選ぶ。
- * 動画を止めた作品は検索しない。固定した作品は検索せず、videos.list（1 単位）で題名だけ取り直す
+ * 今日検索する作品（未確認 → 一部の楽章だけの動画 → 確認が古い順）と、固定した動画の情報を取り直す作品を選ぶ。
+ * 動画を止めた作品は検索しない。固定した作品は検索せず、videos.list（1 単位）で題名だけ取り直す。
+ * 全曲を優先する前（WHOLE_SINCE）に選んだ一部の楽章だけの動画も選び直す（durations は pickForDuration の動画の長さ。分からない動画は題名だけで決める）
  */
-export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limit: number): { search: WorkQuery[]; pinned: { work: WorkQuery; videoId: string }[] } {
+export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limit: number, durations: ReadonlyMap<string, number> = new Map()): { search: WorkQuery[]; pinned: { work: WorkQuery; videoId: string }[] } {
   const byId = new Map(rows.map((r) => [r.work_id, r]));
   const cutoff = now.getTime() - REFRESH_DAYS * 864e5;
   const old = (iso: string | null) => !iso || Date.parse(iso) < cutoff;
@@ -546,7 +691,8 @@ export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limi
     // 保存済みの動画が今の基準に合わない（別の曲・話す動画・別の楽器の編曲）なら、未確認より先に選び直す。
     // 選び直した結果も同じ基準を通るので、同じ作品が毎日選び直されることはない
     if (r?.title && !fitsWork(r.title, r.channel_title ?? "", w)) due.push({ w, at: 0, pri: 0 });
-    else if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : 0, pri: r?.checked_at ? 2 : 1 });
+    else if (r && beforeWhole(w, r) && isPartStored(w, r, durations)) due.push({ w, at: 0, pri: 2 });
+    else if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : 0, pri: r?.checked_at ? 3 : 1 });
   }
   due.sort((a, b) => a.pri - b.pri || a.at - b.at || a.w.id.localeCompare(b.w.id));
   return { search: due.slice(0, Math.max(0, limit)).map((d) => d.w), pinned };
@@ -566,6 +712,9 @@ export function parseWorkList(v: unknown, max = 5000): WorkQuery[] {
     const en = str(c.en);
     const titleEn = str(t.en);
     if (!id || !/^[a-z0-9][a-z0-9-]{1,80}$/.test(id) || !en || !titleEn) continue;
+    const wh = (r.whole ?? {}) as Record<string, unknown>;
+    const sec = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x > 0 && x < 86400 ? x : undefined);
+    const minSec = sec(wh.minSec);
     out.push({
       id,
       composer: {
@@ -586,6 +735,7 @@ export function parseWorkList(v: unknown, max = 5000): WorkQuery[] {
           }).slice(0, 5)
         : [],
       scoring: str(r.scoring, 40),
+      whole: minSec ? { minSec, itemSec: sec(wh.itemSec) } : undefined,
     });
   }
   return out;
