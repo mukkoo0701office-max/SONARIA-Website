@@ -19,6 +19,9 @@ const outline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-
 const clear = "scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem]"; // 画面を送ったときに、上の帯に隠れない余白（globals.css の h2[id] と同じ）
 const field = "w-full rounded-control border border-muted bg-card p-3 text-base text-ink";
 
+/** ページのいちばん上から測った位置（画面を送っても変わらない） */
+const pageTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
+
 /** スマホ（画面にキーボードが出る、指で使う端末）でだけ、上の帯を画面に留めるのをやめる（SiteHeader の data-score-typing） */
 function unpinHeader() {
   if (window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) document.documentElement.dataset.scoreTyping = "";
@@ -51,8 +54,14 @@ export default function ScoreComments({ workId, locale }: Props) {
     sentRef.current?.scrollIntoView({ block: "nearest" });
   }, [sent]);
 
-  // iPhone は、指で押した処理の中で focus() したときだけキーボードを出す。flushSync で欄をその場で出し、すぐカーソルを置く。
   // キーボードが下半分を隠す端末では欄を画面の上に、マウスの画面では見えていなければ見える所まで送る
+  const show = useCallback(() => {
+    const box = formRef.current;
+    if (!box) return;
+    box.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
+    shownAt.current = { page: window.scrollY, form: pageTop(box) };
+  }, []);
+  // iPhone は、指で押した処理の中で focus() したときだけキーボードを出す。flushSync で欄をその場で出し、すぐカーソルを置く。
   const openForm = useCallback(() => {
     flushSync(() => {
       setSent(null);
@@ -61,14 +70,7 @@ export default function ScoreComments({ workId, locale }: Props) {
     unpinHeader();
     formRef.current?.querySelector("textarea")?.focus({ preventScroll: true });
     show();
-  }, []);
-  function show() {
-    formRef.current?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
-    shownAt.current = { page: window.scrollY, form: formTop() };
-  }
-  function formTop() {
-    return (formRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
-  }
+  }, [show]);
   useEffect(() => {
     window.addEventListener(WRITE_EVENT, openForm);
     return () => window.removeEventListener(WRITE_EVENT, openForm);
@@ -94,7 +96,7 @@ export default function ScoreComments({ workId, locale }: Props) {
     // 欄の中や下で高さが変わっただけ（一覧を開く・誤りの文が出る・欄を広げる）なら、欄の位置は変わらないので何もしない
     const moved = new ResizeObserver(() => {
       const { page, form } = shownAt.current;
-      if (Math.abs(formTop() - form) > 1 && Math.abs(window.scrollY - page) < 100) show();
+      if (Math.abs(pageTop(box) - form) > 1 && Math.abs(window.scrollY - page) < 100) show();
     });
     moved.observe(document.body);
     return () => {
@@ -102,7 +104,7 @@ export default function ScoreComments({ workId, locale }: Props) {
       moved.disconnect();
       pin();
     };
-  }, [writing]);
+  }, [writing, show]);
 
   useEffect(() => {
     let alive = true;
