@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import type { Locale } from "@/lib/i18n";
-import { loadFeedback, pressedHere, setHelpful, type ScoreFeedback } from "@/lib/scoreFeedback";
+import { askToWrite, loadFeedback, pressedHere, setHelpful, type ScoreFeedback } from "@/lib/scoreFeedback";
 
 type Props = { workId: string; locale: Locale }; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
+
+const link = "inline-flex min-h-11 items-center text-[14px] text-navy underline underline-offset-2 hover:no-underline";
 
 // 型: 押した状態が残るピル型ボタン（トグルボタン）。作品ページの曲名のすぐ下に置く（決定 0033）
 // - 数は、ページを開いたあとに読む。読めないときはボタンごと出さない。高さは先に確保し、出たときに下の内容が動かないようにする
@@ -73,10 +75,17 @@ export default function HelpfulBar({ workId, locale }: Props) {
               </span>
             )}
           </button>
-          {(data.comments > 0 || data.mode !== "closed") && (
-            <a href="#comments" className="inline-flex min-h-11 items-center text-[14px] text-navy underline underline-offset-2 hover:no-underline">
-              {data.comments > 0 ? t.commentsLink(data.comments) : t.write}
+          {/* コメントがあれば、読みに行くリンク。無ければ、押したその場で下の書く欄を開くボタン（2026-12-26 運営者の指示） */}
+          {data.comments > 0 ? (
+            <a href="#comments" className={link}>
+              {t.commentsLink(data.comments)}
             </a>
+          ) : (
+            data.mode !== "closed" && (
+              <button type="button" onClick={askToWrite} className={link}>
+                {t.write}
+              </button>
+            )
           )}
         </>
       )}
