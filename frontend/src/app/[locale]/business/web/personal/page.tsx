@@ -50,7 +50,6 @@ export default async function Page({ params }: Props) {
   const tpl = templateCopy("ja");
   const apply = localizedPath("ja", webApplyPath);
   const company = localizedPath("ja", webCompanyPath);
-  const estimate = `${company}#${webEstimateAnchor}`;
   const card = "rounded-card border border-line bg-card px-6 py-6 sm:px-10 sm:py-8";
 
   return (
@@ -144,19 +143,19 @@ export default async function Page({ params }: Props) {
           ))}
         </ul>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
-          {t.aiExamples.items.map((ex) => (
-            <li key={ex.user} data-reveal="" className="grid gap-2 rounded-control border border-line bg-paper p-4 text-[14px] leading-relaxed">
-              <p className="ml-auto max-w-[90%] rounded-control bg-navy px-3 py-2 text-white">
-                <span className="sr-only">{t.aiExamples.userLabel}: </span>
-                {ex.user}
-              </p>
-              <p className="max-w-[90%] rounded-control border border-line bg-card px-3 py-2">
-                <span className="block text-[12px] font-semibold text-muted">{ex.via ?? t.aiExamples.aiLabel}</span>
-                {ex.ai}
-              </p>
-            </li>
+          {t.aiExamples.items.filter((ex) => !ex.more).map((ex) => (
+            <ChatExample key={ex.user} ex={ex} userLabel={t.aiExamples.userLabel} aiLabel={t.aiExamples.aiLabel} />
           ))}
         </ul>
+        {/* 読まなくていい例は畳む（2026-12-25 向山さんの依頼） */}
+        <details className="mt-3 rounded-control border border-line bg-paper p-4 [&_summary]:cursor-pointer">
+          <summary className="text-[14px] font-bold text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{t.aiExamples.moreLabel}</summary>
+          <ul className="mt-3 grid gap-4 md:grid-cols-2">
+            {t.aiExamples.items.filter((ex) => ex.more).map((ex) => (
+              <ChatExample key={ex.user} ex={ex} userLabel={t.aiExamples.userLabel} aiLabel={t.aiExamples.aiLabel} />
+            ))}
+          </ul>
+        </details>
         <p className="mt-4 text-[14px] font-semibold leading-relaxed">{t.aiExamples.saveNote}</p>
         <p className="mt-2 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
       </section>
@@ -262,8 +261,46 @@ export default async function Page({ params }: Props) {
             allStandard={t.contents.allStandard}
             hasExtra={t.contents.hasExtra}
             extraLink={t.contents.extraLink}
-            extraHref={estimate}
+            extraHref={company}
           />
+        </section>
+
+        {/* 使うサービス（2026-12-25 向山さんの依頼：明朗に。必ず使う物と、場合により使う物） */}
+        <section aria-labelledby="ws-services" className="mt-8">
+          <SectionHeading id="ws-services">{t.services.heading}</SectionHeading>
+          <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.services.lead}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="rounded-control border border-navy p-4">
+              <h3 className="text-[14px] font-bold text-navy">{t.services.requiredHeading}</h3>
+              <dl className="mt-2 grid gap-2 text-[14px] leading-relaxed">
+                {t.services.required.map((x) => (
+                  <div key={x.name}>
+                    <dt className="font-bold">{x.name}</dt>
+                    <dd className="text-[13px]">{x.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="rounded-control border border-line p-4">
+              <h3 className="text-[14px] font-bold">{t.services.optionalHeading}</h3>
+              <dl className="mt-2 grid gap-2 text-[14px] leading-relaxed">
+                {t.services.optional.map((x) => (
+                  <div key={x.use}>
+                    <dt className="font-bold">
+                      {x.use}
+                      <span aria-hidden="true" className="mx-1 text-muted">
+                        →
+                      </span>
+                      <span className="sr-only">は</span>
+                      {x.name}
+                    </dt>
+                    <dd className="text-[13px]">{x.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+          <p className="mt-3 text-[13px] leading-relaxed">{t.services.note}</p>
         </section>
 
         {/* 含まれないもの・別途の費用（申込の前に必ず目に入る位置） */}
@@ -295,17 +332,26 @@ export default async function Page({ params }: Props) {
         <section aria-labelledby="ws-update">
           <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
-          <ol className="mt-5 grid gap-3 text-[14px] leading-relaxed">
-            {t.update.steps.map((step, i) => (
-              <li key={step} className="flex gap-3">
-                <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-navy text-[12px] font-bold text-navy">
-                  {i + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 rounded-control border-2 border-navy bg-card p-4 text-[14px] leading-relaxed">{t.update.paid}</p>
+          {/* 手順は畳む。開いた人だけが読む（2026-12-25 向山さんの依頼） */}
+          <div className="mt-4 grid gap-2">
+            <details className="rounded-control border border-line bg-paper p-4 [&_summary]:cursor-pointer">
+              <summary className="text-[14px] font-bold text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{t.update.freeLabel}</summary>
+              <ol className="mt-3 grid gap-3 text-[14px] leading-relaxed">
+                {t.update.steps.map((step, i) => (
+                  <li key={step} className="flex gap-3">
+                    <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-navy text-[12px] font-bold text-navy">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </details>
+            <details className="rounded-control border border-line bg-paper p-4 [&_summary]:cursor-pointer">
+              <summary className="text-[14px] font-bold text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{t.update.paidLabel}</summary>
+              <p className="mt-3 text-[14px] leading-relaxed">{t.update.paid}</p>
+            </details>
+          </div>
           <p className="mt-4 text-[14px] leading-relaxed">{t.update.recovery}</p>
           <ul className="mt-4 grid gap-1.5 rounded-control border border-line bg-paper p-4 text-[13px] leading-relaxed">
             {t.update.caution.map((c) => (
@@ -441,6 +487,22 @@ function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { l
       />
       {arrange ? <p className="mt-4 max-w-3xl rounded-control border border-line bg-card p-4 text-[14px] leading-relaxed">{arrange}</p> : null}
     </section>
+  );
+}
+
+/** AI への頼み方の例（架空）。1 つの吹き出しの組 */
+function ChatExample({ ex, userLabel, aiLabel }: { ex: { user: string; ai: string; via?: string }; userLabel: string; aiLabel: string }) {
+  return (
+    <li data-reveal="" className="grid gap-2 rounded-control border border-line bg-paper p-4 text-[14px] leading-relaxed">
+      <p className="ml-auto max-w-[90%] rounded-control bg-navy px-3 py-2 text-white">
+        <span className="sr-only">{userLabel}: </span>
+        {ex.user}
+      </p>
+      <p className="max-w-[90%] rounded-control border border-line bg-card px-3 py-2">
+        <span className="block text-[12px] font-semibold text-muted">{ex.via ?? aiLabel}</span>
+        {ex.ai}
+      </p>
+    </li>
   );
 }
 

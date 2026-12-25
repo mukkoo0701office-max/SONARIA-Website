@@ -256,7 +256,20 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.match(t.aiExamples.ways.find((w) => w.easy).body, /頼むだけです。[^]*公開のボタンを押します/);
   assert.match(t.aiExamples.ways.find((w) => !w.easy).body, /GitHub の画面で貼り替えて保存/);
   const paidFaq = t.faq.items.find((f) => /有料プランは必要ですか/.test(f.q));
-  assert.ok(paidFaq && /要りません/.test(paidFaq.a) && /最初に一度/.test(paidFaq.a) && /ご負担/.test(paidFaq.a));
+  assert.ok(paidFaq && /要りません/.test(paidFaq.a) && /ご負担/.test(paidFaq.a));
+  // 2026-12-25 向山さんの依頼: アカウントの作成と、サービスどうしをつなぐ設定は料金に含まない。追加の見積もりもしない。
+  // 相談（アドバイス）は最大 2 時間。使うサービスは、必ず使う 3 つ（GitHub・Cloudflare・Claude）と、場合により使う物
+  const page = JSON.stringify([t.hero, t.promise, t.consult, t.aiExamples, t.includes, t.contents, t.update, t.excludes, t.services, t.designs, t.flow, t.pricing, t.faq, t.cta]);
+  assert.ok(!/見積/.test(page), "個人向けのページに見積もりの言葉がある");
+  assert.ok(!/一緒に設定|画面共有/.test(page), "アカウントの設定を代わりにすると読める");
+  assert.match(t.consult.scope, /最大 2 時間/);
+  assert.ok(t.excludes.notIncluded.some((x) => /アカウントの作成と、サービスどうしをつなぐ設定/.test(x)));
+  assert.deepEqual(t.services.required.map((x) => x.name), ["GitHub", "Cloudflare", "Claude"]);
+  assert.match(t.services.required.find((x) => x.name === "Claude").body, /無料版で直せます/);
+  assert.match(t.services.note, /パスワードはご自身で入力していただき、お預かりしません/);
+  assert.match(t.services.note, /準備中/);
+  // FAQ は短く（答えは 3 文まで）
+  for (const f of t.faq.items) assert.ok(f.a.split("。").filter(Boolean).length <= 4, `答えが長い: ${f.q}`);
   // 「〇〇のような」は雰囲気を寄せるだけ。ほかのサイトを写す・何でも作れる、とは書かない
   assert.match(t.designs.arrange, /写すのではなく、雰囲気を寄せる/);
   assert.ok(!/どんなデザインでも|どんなサイトでも|そっくり|自由自在/.test(t.designs.arrange));
@@ -297,7 +310,7 @@ test("個人向け: AI の使用例は架空と明示し、実際の手順どお
   assert.ok(!/[0-9０-９]/.test(JSON.stringify(ex)), "AI の使用例に数字がある");
   // 「標準に含む」「追加のお見積もり」は送信しない表示のための選択と明記する
   assert.match(webSalesCopy().contents.lead, /送信されません/);
-  assert.deepEqual([...webSalesCopy().contents.extra], ["予約", "オンライン決済", "会員", "多言語"]);
+  assert.deepEqual([...webSalesCopy().contents.extra], ["予約", "カートと決済の仕組み", "会員", "多言語"]);
 });
 
 test("個人向け: 申込ボタンは最初の画面と最後の 2 か所だけ・事例は自社サイトと明記・お客様の声を出さない", () => {
