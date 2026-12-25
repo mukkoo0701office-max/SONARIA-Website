@@ -144,7 +144,9 @@ export default async function Page({ params }: Props) {
           </OverviewColumn>
           <OverviewColumn title={t.overview.yours.title} items={t.overview.yours.items} />
         </div>
-        <h3 className="mt-7 text-[17px] font-bold text-navy sm:text-[19px]">{t.overview.waysHeading}</h3>
+        <h3 className="mt-7 text-[17px] font-bold text-navy sm:text-[19px]">
+          <Phrases text={t.overview.waysHeading} />
+        </h3>
         {/* 型：比べ表。スマホと iPad の縦は行ごとのカード、幅 1024 以上で3列の表に見える（中身は同じ dl） */}
         <div className="mt-3 grid gap-2">
           <div aria-hidden="true" className="hidden grid-cols-[13rem_1fr_14rem] gap-4 px-4 text-[12px] font-semibold text-muted lg:grid">
@@ -479,6 +481,19 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
   );
 }
 
+/** 「、」のあとでだけ折り返す（スマホの幅で「押／す」のように1字だけの行を出さない） */
+function Phrases({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(?<=、)/).map((part) => (
+        <span key={part} className="inline-block">
+          {part}
+        </span>
+      ))}
+    </>
+  );
+}
+
 /** ひと目でわかる区画の1列（白い面に見出しと短い行。strong は「かかるお金」だけ：太い枠で目を止める） */
 function OverviewColumn({ title, items, strong, children }: { title: string; items: readonly string[]; strong?: boolean; children?: ReactNode }) {
   return (
@@ -488,7 +503,7 @@ function OverviewColumn({ title, items, strong, children }: { title: string; ite
       <ul className={`mt-3 leading-relaxed ${children ? "text-[13px]" : "text-[14px]"}`}>
         {items.map((x) => (
           <li key={x} className="border-t border-line py-2">
-            {x}
+            <Phrases text={x} />
           </li>
         ))}
       </ul>
