@@ -36,8 +36,10 @@ export function partialLocalePaths(): PartialLocalePaths {
   // 予約の管理ページ（確定のメールのリンクから開く。2026-12-21）
   add("/lessons/manage/", lessonLocales);
   // 管理人ブログ（日本語だけ。docs/decisions/0037）。ほかの言語へ切り替えたときはトップへ移動させる
-  add(blogPaths.index, blogLocales);
-  add(blogPaths.archive, []);
+  if (blogPosts.length > 0) {
+    add(blogPaths.index, blogLocales);
+    add(blogPaths.archive, []);
+  }
   for (const m of blogMonths) add(blogPaths.month(m.id), blogLocales);
   for (const p of blogPosts) add(blogPaths.post(p.slug), blogLocales);
   // 事業紹介（日本語・英語だけ）

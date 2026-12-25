@@ -105,7 +105,7 @@ jobs:
           if grep -rq "形を見るための見本です" out/; then echo "sample blog posts leaked into production build"; exit 1; fi
           POSTS=$(node -p 'require("./src/data/blog/posts.json").posts.length')
           if [ "$POSTS" = "0" ]; then
-            test ! -e out/ja/blog || { echo "blog pages must not exist without posts"; exit 1; }
+            test -z "$(find out/ja/blog -type f 2>/dev/null)" || { echo "blog pages must not exist without posts"; exit 1; }
           else
             test -f out/ja/blog/index.html || { echo "blog page missing"; exit 1; }
           fi
