@@ -9,18 +9,20 @@
 // 2026-12-24 運営者の指示: 絞り込みの欄をやめたので、編成のバナー・譜面の種類を含むすべての条件が、ここにチップで並ぶ（docs/decisions/0032）
 // 入力欄が空のまま開くと、この端末での最近の検索と、収録作品の多い作曲家を出す（人気の数値は作らない）
 import SearchIconButton from "@/components/ui/SearchIconButton";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionaries";
 import type { WorkSummary } from "@/data/works";
 import { jaOrEn, tr, type Locale } from "@/lib/i18n";
 import { formLabel } from "@/lib/scores/forms";
 import { suggest, type SuggestComposer } from "@/lib/scores/suggest";
 import { facetKinds, facetLabelsOf, facetSuggest, matchesFacets, type FacetKind, type FacetSel } from "@/lib/scores/facetSuggest";
-import type { SuggestValue } from "@/lib/scores/searchBox";
+import { isEmptyValue, type SuggestValue } from "@/lib/scores/searchBox";
 import { formOptions, nicknameMatches, resolveTypedWork, selectionForWork, stageOf, workOptions, type Selection, type WorkOption } from "@/lib/scores/stages";
 
 type Group = "facet" | "composer" | "form" | "work" | "number" | "other" | "recent" | "top" | "dym" | "clear";
 type Option = { key: string; label: string; sub?: string; note?: string; group: Group; next: SuggestValue | "clearRecent" };
+
+const MIN_LIST = 132; // スマホで候補の一覧に必ず残す高さ（px。約 3 件）
 
 // 最近の検索はこの端末のブラウザだけに保存する（サーバーには送らない）
 const RECENT_KEY = "sonaria:score-recent";
@@ -68,9 +70,12 @@ type Props = {
   showSubmit?: boolean;
   /** 「この条件で探す」の横に並べるもの（「条件をクリア」） */
   aside?: React.ReactNode;
+  /** 使う側から、候補を開かずにカーソルだけ置くための口（バナーを押したとき） */
+  focusRef?: React.Ref<SuggestFocus>;
 };
+export type SuggestFocus = { focusQuietly: () => void };
 
-export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false, aside }: Props) {
+export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmit, works, composers, placeholder, ariaLabel, className, showSubmit = false, aside, focusRef }: Props) {
   const dict = getDictionary(locale);
   const t = dict.homeScoreSearch;
   const lc = jaOrEn(locale);
@@ -133,9 +138,10 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         return r.didYouMean.map((c): Option => ({ key: `d-${c.id}`, label: c.name, group: "dym", next: { sel: { composer: c.id, form: "", work: "" }, q: "", facets } }));
       }
       const bySlug = new Map(linkable.map((w) => [w.slug, w]));
+      const composerOpts = r.composers.map((c): Option => ({ key: `c-${c.id}`, label: c.name, sub: t.suggestComposerCount(c.count), group: "composer", next: { sel: { composer: c.id, form: "", work: "" }, q: "", facets } }));
       return [
-        ...facetOpts,
-        ...r.composers.map((c): Option => ({ key: `c-${c.id}`, label: c.name, sub: t.suggestComposerCount(c.count), group: "composer", next: { sel: { composer: c.id, form: "", work: "" }, q: "", facets } })),
+        // バナーなどで条件を選んだ後は、その中の作曲家を先に出す（条件はもう選んであるため）
+        ...(Object.keys(facets).length ? [...composerOpts, ...facetOpts] : [...facetOpts, ...composerOpts]),
         ...r.forms.map((f): Option => ({ key: `f-${f.composerId}-${f.form}`, label: `${f.composer} — ${f.label}`, sub: t.suggestComposerCount(f.count), group: "form", next: { sel: { composer: f.composerId, form: f.form, work: "" }, q: "", facets } })),
         ...r.works.map((w): Option => ({
           key: `w-${w.slug}`,
@@ -161,6 +167,52 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
     return [];
   }, [q, stage, sel, works, scoped, facets, composers, locale, lc, t, recent, countOf, composerName]); // eslint-disable-line react-hooks/exhaustive-deps
   const showList = open && options.length > 0;
+
+  // 文字を打つまでは候補を開かない（2026-12-25 運営者「予測検索が開くから、その分画面が強制的に隠れる」。docs/decisions/0035）。
+  // チップだけで文字が無いときも「0 文字」と数える。何も入っていない欄を押したときだけは、最近の検索・作品の多い作曲家を出す（下に結果が無いため）
+  const opensAt = (v: SuggestValue) => !!v.q.trim() || isEmptyValue(v);
+  const quiet = useRef(false);
+  useImperativeHandle(focusRef, () => ({
+    // iPhone は、指で押した処理の中で focus() したときだけキーボードを出す。遅らせず、ここですぐ置く。
+    // 画面の位置は使う側が決めるので、ブラウザには動かさせない
+    focusQuietly() {
+      quiet.current = true;
+      inputRef.current?.focus({ preventScroll: true });
+      quiet.current = false;
+      setOpen(false);
+      setActive(-1);
+    },
+  }));
+
+  // スマホ: キーボードが出ると見える高さが半分ほどになる。候補の一覧（下端の「この条件で探す」まで）が、見えている範囲に収まる高さにする
+  const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (!showList) return;
+    const vv = window.visualViewport;
+    const fit = () => {
+      const panel = panelRef.current;
+      const list = listRef.current;
+      if (!panel || !list) return;
+      if (!window.matchMedia("(max-width: 639px)").matches) {
+        list.style.maxHeight = ""; // パソコン・横向きは、一覧のクラスで決めた高さのまま
+        return;
+      }
+      const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const others = panel.offsetHeight - list.offsetHeight; // 「候補を閉じる」と「この条件で探す」
+      const room = bottom - panel.getBoundingClientRect().top - others - 8;
+      list.style.maxHeight = `${Math.max(MIN_LIST, Math.min(room, window.innerHeight * 0.5, 352))}px`;
+    };
+    fit();
+    vv?.addEventListener("resize", fit);
+    vv?.addEventListener("scroll", fit);
+    window.addEventListener("scroll", fit, { passive: true });
+    return () => {
+      vv?.removeEventListener("resize", fit);
+      vv?.removeEventListener("scroll", fit);
+      window.removeEventListener("scroll", fit);
+    };
+  }, [showList, options.length]);
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -189,14 +241,14 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
       delete nf[level as FacetKind];
       onChange({ sel, q, facets: nf }, "edit");
       setActive(-1);
-      setOpen(true);
+      setOpen(!!q.trim());
       focusInput();
       return;
     }
     const next: Selection = level === "composer" ? { composer: "", form: "", work: "" } : level === "form" ? { ...sel, form: "", work: "" } : { ...sel, work: "" };
     onChange({ sel: next, q, facets }, "edit");
     setActive(-1);
-    setOpen(true);
+    setOpen(!!q.trim());
     focusInput();
   }
 
@@ -263,7 +315,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
             if (e.target === e.currentTarget) {
               e.preventDefault();
               focusInput();
-              setOpen(true);
+              if (opensAt(value)) setOpen(true);
             }
           }}
         >
@@ -304,11 +356,15 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
               value={q}
               onChange={(e) => {
                 onChange({ sel, q: e.target.value, facets }, "edit");
-                setOpen(true);
+                setOpen(!!e.target.value.trim()); // 1 文字目で開き、全部消したら閉じる
                 setActive(-1);
               }}
-              onFocus={() => setOpen(true)}
-              onClick={() => setOpen(true)}
+              onFocus={() => {
+                if (!quiet.current && opensAt(value)) setOpen(true);
+              }}
+              onClick={() => {
+                if (opensAt(value)) setOpen(true);
+              }}
               onBlur={() => setOpen(false)}
               onKeyDown={onKeyDown}
               placeholder={chips.length ? "" : placeholder}
@@ -326,6 +382,8 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
                 onClick={() => {
                   onChange({ sel: { composer: "", form: "", work: "" }, q: "", facets: {} }, "edit");
                   focusInput();
+                  setOpen(false);
+                  setActive(-1);
                 }}
                 // 押せる幅は 44px のまま、負のマージンで行の高さ（32px）を広げない（打ち始めに欄が伸びないように）
                 className="-my-1.5 flex h-11 w-11 flex-none items-center justify-center rounded-full text-[20px] leading-none text-muted hover:bg-subtle"
@@ -343,6 +401,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
         </span>
         {/* 候補の一覧。開いているあいだは下の「この条件で探す」が隠れるので、一覧の下端にも同じボタンを置く */}
         <div
+          ref={panelRef}
           hidden={!showList}
           className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-card border border-line bg-card shadow-lg"
           // 一覧をタップ・スクロールしても入力欄のフォーカスを外さない（外れると一覧が閉じる）
@@ -371,6 +430,7 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
           </button>
         </div>
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           aria-label={t.suggestLabel}

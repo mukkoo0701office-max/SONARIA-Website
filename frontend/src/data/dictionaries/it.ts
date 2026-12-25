@@ -134,7 +134,6 @@ export const it: Dictionary = {
     leadWithCount: (n) => `Cerca e scarica gratis gli spartiti PDF di ${n} opere.`,
     submit: "Cerca spartiti",
     detailLink: "Sfoglia per organico ed epoca",
-    byComposer: "Sfoglia per compositore",
     freeNote: "Gratis, senza registrazione. Partiture e parti sono raggruppate per opera.",
     kicker: "Biblioteca di spartiti gratuita",
     suggestLabel: "Suggerimenti",

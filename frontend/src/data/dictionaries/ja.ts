@@ -135,7 +135,6 @@ export const ja: Dictionary = {
     leadWithCount: (n) => `${n}作品の楽譜 PDF を無料で検索・ダウンロードできます。`,
     submit: "楽譜を探す",
     detailLink: "編成・時代から探す",
-    byComposer: "作曲家から探す",
     freeNote: "登録不要・無料。スコアとパート譜を作品ごとにまとめています。",
     kicker: "無料楽譜ライブラリ",
     suggestLabel: "入力候補",

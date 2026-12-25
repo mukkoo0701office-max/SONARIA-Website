@@ -107,7 +107,8 @@ export default function SiteHeader({ locale, partial = {} }: { locale: Locale; p
 
   return (
     <>
-      <header ref={headerRef} className="sticky top-0 z-40 bg-card" onMouseLeave={hoverLeave}>
+      {/* スマホで楽譜の検索欄に打っている間（data-score-typing。components/scores/ScoreSearch）は、画面に留めない */}
+      <header ref={headerRef} className="sticky top-0 z-40 bg-card max-sm:[html[data-score-typing]_&]:relative" onMouseLeave={hoverLeave}>
         <div className="mx-auto flex max-w-wide items-center justify-between gap-3 px-4 py-2.5 lg:px-6 lg:py-3">
           {/* 仮: ロゴ原本が来るまでテキストのロゴ（似た画像を作って代用しない） */}
           <Link href={localizedPath(locale, "/")} aria-label={t.homeLinkLabel} className="block shrink-0">

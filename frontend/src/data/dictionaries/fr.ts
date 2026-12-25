@@ -134,7 +134,6 @@ export const fr: Dictionary = {
     leadWithCount: (n) => `Recherchez et téléchargez gratuitement les partitions PDF de ${n} œuvres.`,
     submit: "Rechercher des partitions",
     detailLink: "Parcourir par formation et époque",
-    byComposer: "Parcourir par compositeur",
     freeNote: "Gratuit, sans inscription. Partitions et parties sont regroupées par œuvre.",
     kicker: "Bibliothèque de partitions gratuite",
     suggestLabel: "Suggestions",
