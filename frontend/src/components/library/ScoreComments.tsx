@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { getDictionary } from "@/data/dictionaries";
 import { pagePaths } from "@/data/site";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import {
-  COMMENT_BODY_MAX, COMMENT_NAME_MAX, COMMENT_PAGE, loadComments, loadFeedback, sendComment,
+  COMMENT_BODY_MAX, COMMENT_NAME_MAX, COMMENT_PAGE, WRITE_EVENT, loadComments, loadFeedback, sendComment,
   type CommentErrorCode, type ScoreComment, type ScoreFeedback,
 } from "@/lib/scoreFeedback";
 
@@ -15,11 +16,13 @@ type Props = { workId: string; locale: Locale }; // 辞書に関数を含むた�
 // 「楽譜の利用条件」のページの「コメントと『役に立った』」の見出し（5 番目。ContentPage が section-番号 を付ける。tests/scoreFeedback.test.mjs で確かめる）
 const RULES_SECTION = "section-5";
 const outline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-button border border-navy bg-card px-4 text-[14px] font-semibold text-navy hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50";
+const clear = "scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem]"; // 画面を送ったときに、上の帯に隠れない余白（globals.css の h2[id] と同じ）
 const field = "w-full rounded-control border border-muted bg-card p-3 text-base text-ink";
 
 // 型: 開閉（ディスクロージャー）を 2 つ。「全〇件のコメントを表示」と「コメントを書く」。ふだんはどちらも畳んでおく（決定 0033）
 // - コメントの中身は、開いたときに初めて読む。載っているのは管理人が確かめたもの（受け方が「すぐ載せる」のときを除く）
 // - 文はただの文字として出す（リンクにしない・HTML として読まない）
+// - 「コメントを書く」は、曲名の下のものも、ここのものも、1 回押すだけで書く欄を開いて本文にカーソルを置く（2026-12-26 運営者の指示）
 // - 出典・更新日の前に置き、広告の枠とは出典を挟む（送信のボタンを広告の隣に置かない）
 export default function ScoreComments({ workId, locale }: Props) {
   const t = getDictionary(locale).library.work.feedback;
@@ -34,10 +37,46 @@ export default function ScoreComments({ workId, locale }: Props) {
   const [writing, setWriting] = useState(false);
   const [sent, setSent] = useState<"pending" | "published" | null>(null); // 送ったあとの知らせ。もう一度「書く」を押すと消える
   const sentRef = useRef<HTMLParagraphElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (sent) sentRef.current?.focus();
+    if (!sent) return;
+    sentRef.current?.focus({ preventScroll: true });
+    sentRef.current?.scrollIntoView({ block: "nearest" });
   }, [sent]);
+
+  // iPhone は、指で押した処理の中で focus() したときだけキーボードを出す。flushSync で欄をその場で出し、すぐカーソルを置く。
+  // キーボードが下半分を隠す端末では欄を画面の上に、マウスの画面では見えていなければ見える所まで送る
+  const openForm = useCallback(() => {
+    flushSync(() => {
+      setSent(null);
+      setWriting(true);
+    });
+    const box = formRef.current;
+    box?.querySelector("textarea")?.focus({ preventScroll: true });
+    box?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
+  }, []);
+  useEffect(() => {
+    window.addEventListener(WRITE_EVENT, openForm);
+    return () => window.removeEventListener(WRITE_EVENT, openForm);
+  }, [openForm]);
+
+  // スマホ: キーボードが出ると、上の帯（約 160px）と欄だけで画面が埋まる。書いている間だけ帯を留めない（楽譜の検索欄と同じ。docs/decisions/0035）。
+  // 帯を戻すのは、欄が画面の外へ出たときと、欄を閉じたとき
+  function unpinHeader() {
+    if (window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) document.documentElement.dataset.scoreTyping = "";
+  }
+  useEffect(() => {
+    const box = formRef.current;
+    if (!writing || !box) return;
+    const pin = () => delete document.documentElement.dataset.scoreTyping;
+    const seen = new IntersectionObserver((e) => !e.at(-1)?.isIntersecting && pin());
+    seen.observe(box);
+    return () => {
+      seen.disconnect();
+      pin();
+    };
+  }, [writing]);
 
   useEffect(() => {
     let alive = true;
@@ -70,9 +109,11 @@ export default function ScoreComments({ workId, locale }: Props) {
     if (!open && list.length === 0) void read([]);
     setOpen(!open);
   }
-  function write() {
-    setSent(null);
-    setWriting(!writing);
+  function write(e: React.MouseEvent<HTMLButtonElement>) {
+    if (!writing) return openForm();
+    const button = e.currentTarget;
+    flushSync(() => setWriting(false));
+    button.scrollIntoView({ block: "nearest" }); // 戻った上の帯に隠れないようにする
   }
   function done(status: "pending" | "published") {
     setWriting(false);
@@ -104,18 +145,18 @@ export default function ScoreComments({ workId, locale }: Props) {
           </button>
         )}
         {data.mode !== "closed" && (
-          <button type="button" onClick={write} aria-expanded={writing} aria-controls={`${uid}-form`} className={outline}>
+          <button type="button" onClick={write} aria-expanded={writing} aria-controls={`${uid}-form`} className={`${outline} ${clear}`}>
             {writing ? t.cancel : t.write}
           </button>
         )}
       </div>
 
       {/* 書く欄は一覧の上に出す（コメントが多いときに、押しても画面の外に出て気づかないのを防ぐ） */}
-      <div id={`${uid}-form`} hidden={!writing}>
+      <div ref={formRef} id={`${uid}-form`} hidden={!writing} onFocus={unpinHeader} className={`${clear} scroll-mb-4 max-sm:[html[data-score-typing]_&]:scroll-mt-3`}>
         {data.mode !== "closed" && <CommentForm workId={workId} locale={locale} review={data.mode === "review"} onSent={done} />}
       </div>
       {sent && (
-        <p ref={sentRef} tabIndex={-1} role="status" className="mt-4 rounded-card border border-line bg-paper p-4 text-[14px] leading-relaxed">
+        <p ref={sentRef} tabIndex={-1} role="status" className={`${clear} mt-4 rounded-card border border-line bg-paper p-4 text-[14px] leading-relaxed`}>
           {sent === "pending" ? t.sentReview : t.sentPublished}
         </p>
       )}

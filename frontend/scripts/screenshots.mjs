@@ -2386,6 +2386,56 @@ async function heroThumbRow(page) {
       await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-sent.png` });
       await context.close();
     }
+    // 「コメントを書く」は、曲名の下のものも、コメントの段のものも、1 回押すだけで書く欄が開いて見え、本文にカーソルが入る（2026-12-26 運営者の指示）
+    // 見本では bruch-kol-nidrei だけコメントが 0 件。スマホは指の端末として開く（上の帯を留めない作りが動く）
+    const look = (page) =>
+      page.evaluate(() => {
+        const form = document.querySelector('section[aria-labelledby="comments"] form').getBoundingClientRect();
+        const body = document.activeElement.getBoundingClientRect();
+        return { focus: document.activeElement.getAttribute("name"), form: Math.round(form.top), body: Math.round(body.bottom), bar: Math.round(document.querySelector("header").getBoundingClientRect().bottom), h: innerHeight };
+      });
+    for (const [vp, options] of [["mobile", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }], ["desktop", { viewport: { width: 1280, height: 900 } }]]) {
+      const context = await browser.newContext({ ...options, locale: "ja-JP", timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      const press = (l) => (vp === "mobile" ? l.tap() : l.click());
+      for (const lang of vp === "mobile" ? ["ja", "en", "de", "fr", "es", "it"] : ["ja"]) {
+        await page.goto(`${base}/${lang}/scores/bruch-kol-nidrei/`, { waitUntil: "networkidle" });
+        if (lang === "ja") await page.screenshot({ path: `${outDir}/${vp}-ja-write-before.png` });
+        await press(page.locator("main button[aria-pressed] + button"));
+        const s = await look(page);
+        // スマホはキーボードが下の約 45% を隠すので、本文の欄が上の半分に入っていること
+        check(`${vp} ${lang}: one press on the top link opens the comment form in view`, s.focus === "comment" && s.form >= Math.max(0, s.bar) && s.body <= (vp === "mobile" ? s.h * 0.5 : s.h), JSON.stringify(s));
+        if (lang === "ja") await page.screenshot({ path: `${outDir}/${vp}-ja-write-after.png` });
+      }
+      await page.goto(`${base}/ja/scores/bruch-kol-nidrei/`, { waitUntil: "networkidle" });
+      const box = page.locator('section[aria-labelledby="comments"]');
+      const write = box.locator("button[aria-expanded]");
+      await press(write);
+      const s = await look(page);
+      check(`${vp}: one press on the lower button also puts the cursor in the form`, s.focus === "comment" && s.form >= Math.max(0, s.bar) && s.body <= s.h, JSON.stringify(s));
+      await press(write);
+      const shut = await page.evaluate(() => ({ top: document.activeElement.getBoundingClientRect().top, bar: document.querySelector("header").getBoundingClientRect().bottom }));
+      check(`${vp}: closing the form keeps the button below the header`, !(await box.locator("textarea").isVisible()) && shut.top >= shut.bar - 1, JSON.stringify(shut));
+      // 送った後の知らせも、戻った上の帯に隠れない。続けて上からもう一度開ける
+      await press(write);
+      await page.keyboard.type("見本の書き込み");
+      await press(box.locator('button[type="submit"]'));
+      await box.locator("p[tabindex='-1']").waitFor();
+      const sent = await page.evaluate(() => ({ top: document.activeElement.getBoundingClientRect().top, bar: document.querySelector("header").getBoundingClientRect().bottom, h: innerHeight }));
+      check(`${vp}: the sent message is visible below the header`, sent.top >= sent.bar - 1 && sent.top < sent.h, JSON.stringify(sent));
+      await press(page.locator("main button[aria-pressed] + button"));
+      check(`${vp}: the form opens again from the top after sending`, (await look(page)).focus === "comment" && !(await box.locator("p[tabindex='-1']").isVisible()));
+      if (vp === "mobile") {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(300);
+        check("mobile: the header is pinned again after leaving the form", await page.evaluate(() => document.documentElement.dataset.scoreTyping === undefined));
+      }
+      check(`${vp}: no page errors while writing a comment`, errors.length === 0, errors.join(" / "));
+      await context.close();
+    }
     // いちばん狭い幅で、6 言語とも横にはみ出さないか（開いた状態・書く欄を出した状態）
     const context = await browser.newContext({ viewport: { width: 320, height: 700 }, reducedMotion: "reduce" });
     const page = await context.newPage();

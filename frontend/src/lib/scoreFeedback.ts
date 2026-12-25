@@ -20,6 +20,10 @@ export const COMMENT_BODY_MAX = 500;
 /** 1 回に読むコメントの数（データベースの score_comments_list と同じ） */
 export const COMMENT_PAGE = 20;
 
+/** 曲名の下の「コメントを書く」から、離れた所にあるコメント欄（ScoreComments）へ「書く欄を開いて」と伝える合図 */
+export const WRITE_EVENT = "straura:write-comment";
+export const askToWrite = () => void window.dispatchEvent(new Event(WRITE_EVENT));
+
 const demo =
   process.env.NEXT_PUBLIC_PREVIEW === "1"
     ? // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -68,7 +72,7 @@ export function loadFeedback(work: string): Promise<ScoreFeedback | null> {
   let p = loading.get(work);
   if (!p) {
     p = demo
-      ? Promise.resolve({ helpful: demo.demoHelpful + (pressedHere(work) ? 1 : 0), comments: demo.demoComments.length, mode: "review" as const })
+      ? Promise.resolve({ helpful: demo.demoHelpful + (pressedHere(work) ? 1 : 0), comments: demo.demoCommentsOf(work).length, mode: "review" as const })
       : rpc("score_feedback", { p_work: work }).then(parseFeedback, () => null);
     loading.set(work, p);
     // 読めなかったときは覚えておかない（次に開いたときに読み直す）
@@ -81,7 +85,7 @@ const forget = (work: string) => void loading.delete(work);
 
 /** コメントを新しい順に 20 件ずつ読む。続きは最後の 1 件の ID を渡す。読めなければ null */
 export async function loadComments(work: string, after?: string): Promise<ScoreComment[] | null> {
-  if (demo) return after ? [] : demo.demoComments;
+  if (demo) return after ? [] : demo.demoCommentsOf(work);
   try {
     return parseComments(await rpc("score_comments_list", { p_work: work, p_after: after ?? null }));
   } catch {
