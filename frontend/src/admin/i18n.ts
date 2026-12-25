@@ -2314,7 +2314,7 @@ const en: AdminCopy = {
     slotTier: "Tier and price",
     slotStatusLabel: "Status",
     confirmScope: "Mark scope as confirmed (set the amount)",
-    confirmScopeHelp: "Use this once the initial consultation confirms the standard scope. The confirmed amount becomes the slot price. For cards, create a payment link under Payment. For bank transfer, press “Accept with bank transfer” next. Extra work is billed after payment as an additional charge.",
+    confirmScopeHelp: "Use this once the initial consultation confirms the standard scope. The confirmed amount becomes the slot price. For cards, create a payment link under Payment. For bank transfer, press “Accept with bank transfer” next. Work beyond the standard scope is not accepted (no extra quotes).",
     confirmed_amount: "Confirmed amount",
     extend: "Extend the deadline (once)",
     extendHelp: "For example when the initial consultation cannot be scheduled in time ({days} days, once only).",
