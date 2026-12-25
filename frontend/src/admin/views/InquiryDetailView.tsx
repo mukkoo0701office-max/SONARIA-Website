@@ -199,10 +199,14 @@ export default function InquiryDetailView() {
     if (purpose) setReplyRequest({ purpose, n: Date.now() });
     window.setTimeout(() => jumpTo(inq?.raw ? "r-body" : "d-body", inq?.raw ? "#r-body" : "#d-body"), purpose ? 50 : 0);
   };
-  const openBank = (paymentId: string) => {
+  const openBank = (paymentId: string, tries = 10) => {
     // 料金の欄の「着金を記録」を開き、金額の欄へ（金額は残りの額・着金日は今日が入っている）
     const el = document.getElementById(`bank-receipt-${paymentId}`) as HTMLDetailsElement | null;
-    if (!el) return;
+    // 記録した直後は、料金の欄がまだ読み直しの途中のことがある。少し待ってもう一度探す（押しても何も起きない、を防ぐ）
+    if (!el) {
+      if (tries > 0) window.setTimeout(() => openBank(paymentId, tries - 1), 200);
+      return;
+    }
     el.open = true;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -542,7 +546,7 @@ export default function InquiryDetailView() {
                   </div>
                 </Card>
 
-                {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払いはカードのみ・金額は枠の価格（docs/web-business/02 §2.6） */}
+                {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払い（カードか銀行振込。金額は枠の価格。docs/web-business/02 §2.6・0035） */}
                 {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={reloadCase} />}
                 {/* 事前の質問フォーム（回答・未回答の警告・リンクの出し直し） */}
                 {inq.kind === "web" && <WebQuestionsPanel inquiry={inq} />}

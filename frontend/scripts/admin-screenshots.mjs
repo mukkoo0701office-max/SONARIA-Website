@@ -545,6 +545,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await pay.locator("details[open] button").first().click();
     await next("着金を記録する").waitFor({ timeout: 5000 });
     await next("着金を記録する").click();
+    await pay.locator('details[id^="bank-receipt-"][open]').waitFor({ timeout: 5000 });
     await page.waitForTimeout(500);
     await shot(page, `${vp}-inquiry-web-bank-receipt`, false);
     await pay.locator('details[id^="bank-receipt-"] button').first().click();
