@@ -136,8 +136,8 @@ export default async function Page({ params }: Props) {
       */}
       <section aria-labelledby="ws-overview" className="mt-6 rounded-card bg-paper px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-overview">{t.overview.heading}</LpHeading>
-        {/* 型：3列カード（帯の面の上に白い面。枠は「かかるお金」だけ太く）。並びは もらえる物 → いくら → あなたがすること */}
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        {/* 型：3列カード（帯の面の上に白い面。枠は「かかるお金」だけ太く）。並びは もらえる物 → いくら → あなたがすること。iPad の縦では列が狭すぎるので、幅 1024 から3列 */}
+        <div className="mt-5 grid gap-3 lg:grid-cols-3">
           <OverviewColumn title={t.overview.gets.title} items={t.overview.gets.items} />
           <OverviewColumn title={t.overview.cost.title} items={t.overview.cost.items} strong>
             <OneTimePrice />

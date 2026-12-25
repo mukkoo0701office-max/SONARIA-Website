@@ -50,7 +50,17 @@ function PriceAnchor({ view, size }: { view: NonNullable<ReturnType<typeof price
           </span>
         ))}
       </span>
-      {view.regularAfter != null && <span className="mt-1 block text-[13px] font-semibold">{t.regularAfter(yenJa(view.regularAfter))}</span>}
+      {view.regularAfter != null && (
+        <span className="mt-1 block text-[13px] font-semibold">
+          {t.regularAfter(yenJa(view.regularAfter))
+            .split(/(?<=、)/)
+            .map((part) => (
+              <span key={part} className="inline-block">
+                {part}
+              </span>
+            ))}
+        </span>
+      )}
     </p>
   );
 }
