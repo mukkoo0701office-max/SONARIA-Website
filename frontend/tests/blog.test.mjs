@@ -19,6 +19,7 @@ test("新しい順に並び、年と月ごとにまとまる（記事の無い�
   ]);
   assert.equal(monthLabel(years[0].months[1]), "2027年1月");
   assert.equal(dateLabel("2027-01-02"), "2027年1月2日");
+  assert.deepEqual(sortPosts([post("z", "2027-01-01"), post("a", "2027-01-01")]).map((p) => p.slug), ["z", "a"]);
   assert.deepEqual(archiveOf([]), []);
 });
 
@@ -26,6 +27,8 @@ test("記事のデータの誤りを見つける", () => {
   assert.deepEqual(blogErrors([post("ok", "2027-02-28", { updated: "2027-03-01" })]), []);
   for (const bad of [
     post("Bad_Slug", "2027-01-01"),
+    post(undefined, "2027-01-01", { title: "題名" }),
+    post("x", undefined),
     post("archive", "2027-01-01"),
     post("x", "2027-02-30"),
     post("x", "2027-1-1"),

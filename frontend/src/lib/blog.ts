@@ -34,10 +34,10 @@ export function blogErrors(posts: readonly BlogPost[]): string[] {
   const seen = new Set<string>();
   for (const p of posts) {
     const at = `記事 ${p.slug || "（slug なし）"}`;
-    if (!SLUG_RE.test(p.slug) || RESERVED_SLUGS.has(p.slug)) errors.push(`${at}: slug が不正です`);
+    if (!p.slug || !SLUG_RE.test(p.slug) || RESERVED_SLUGS.has(p.slug)) errors.push(`${at}: slug が不正です`);
     if (seen.has(p.slug)) errors.push(`${at}: slug が重複しています`);
     seen.add(p.slug);
-    if (!isRealDate(p.date)) errors.push(`${at}: date が不正です: ${p.date}`);
+    if (!p.date || !isRealDate(p.date)) errors.push(`${at}: date が不正です: ${p.date}`);
     if (p.updated !== undefined && (!isRealDate(p.updated) || p.updated < p.date)) errors.push(`${at}: updated が不正です: ${p.updated}`);
     if (!p.title?.trim() || !p.summary?.trim()) errors.push(`${at}: title か summary が空です`);
     if (!p.body?.length || p.body.some((s) => !s.paragraphs?.length || s.paragraphs.some((x) => !x.trim()))) errors.push(`${at}: 本文に空の所があります`);
@@ -45,9 +45,9 @@ export function blogErrors(posts: readonly BlogPost[]): string[] {
   return errors;
 }
 
-/** 新しい順（同じ日なら slug の順で、いつも同じ並びにする） */
+/** 新しい順（同じ日なら、データに書いた順。上に書いた方が新しい） */
 export function sortPosts(posts: readonly BlogPost[]): BlogPost[] {
-  return [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 /** 年 → 月のまとめ。どちらも新しい順で、記事のある月だけ */
