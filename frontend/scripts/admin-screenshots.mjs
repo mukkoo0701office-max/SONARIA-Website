@@ -499,6 +499,61 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-inquiry-web-questions-warning`, false);
   });
 
+  // ホームページ制作の銀行振込（後払い。0035）: 範囲の確認 → 振込で受け付ける → 制作開始 → 納品 → 振込先の案内 → 着金（デモの架空の口座）
+  const backTo = page.url();
+  await section(`${vp} web-bank`, async () => {
+    await page.goto(`${base}/admin/inquiries/detail/?id=demo-inq-web`, { waitUntil: "networkidle" });
+    const slot = page.locator('section[aria-labelledby="d-web-slot"]');
+    await slot.locator("button", { hasText: "範囲の確認済みにする" }).waitFor({ timeout: 5000 });
+    const purposes = async () => (await page.locator("#r-purpose option").allInnerTexts()).join("・");
+    const before = await purposes();
+    check(`${vp}: web bank notice is not offered before acceptance`, !before.includes("銀行振込の案内"), before);
+    check(`${vp}: web bank accept is hidden before the scope is confirmed`, (await slot.locator("button", { hasText: "銀行振込（後払い）で受け付ける" }).count()) === 0);
+    await slot.locator("button", { hasText: "範囲の確認済みにする" }).click();
+    const accept = slot.locator("button", { hasText: "銀行振込（後払い）で受け付ける" });
+    await accept.waitFor({ timeout: 5000 });
+    await slot.scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-bank-accept`, false);
+    page.once("dialog", (d) => d.accept());
+    await accept.click();
+    await slot.getByText("入金の前に制作を始められます").first().waitFor({ timeout: 5000 });
+    const next = (label) => page.locator('section[aria-labelledby="d-summary"] button', { hasText: label });
+    await next("作業開始を連絡する").waitFor({ timeout: 5000 });
+    await next("作業開始を連絡する").click();
+    await page.waitForTimeout(400);
+    await page.fill("#r-in-deadline", "2027-01-20T18:00");
+    await page.waitForTimeout(300);
+    const started = await page.locator("#r-body").inputValue();
+    check(`${vp}: web start mail says pay later without bank details`, started.includes("後払い") && !started.includes("0000000"), started.slice(0, 80));
+    await page.locator("#r-body").scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-bank-start`, false);
+    await page.selectOption("#d-status", "in_progress");
+    await page.locator('section[aria-labelledby="d-case"] button', { hasText: "保存" }).first().click();
+    await next("納品済みにする").waitFor({ timeout: 5000 });
+    check(`${vp}: web pay-later case can start before payment`, true);
+    await next("納品済みにする").click();
+    await next("振込先を案内する").waitFor({ timeout: 5000 });
+    await next("振込先を案内する").click();
+    await page.waitForTimeout(600);
+    const mail = await page.locator("#r-body").inputValue();
+    check(`${vp}: web bank mail has the amount, due date and account`, /6,000/.test(mail) && mail.includes("【お支払い期限】") && mail.includes("0000000") && !mail.includes("【要入力"), mail.slice(0, 120));
+    await page.locator("#r-body").scrollIntoViewIfNeeded();
+    await shot(page, `${vp}-inquiry-web-bank-mail`, false);
+    const pay = page.locator('section[aria-labelledby="d-payment"]');
+    await pay.locator("summary", { hasText: "振込" }).first().click();
+    await pay.locator('input[type="checkbox"]').first().check();
+    await pay.locator("details[open] button").first().click();
+    await next("着金を記録する").waitFor({ timeout: 5000 });
+    await next("着金を記録する").click();
+    await page.waitForTimeout(500);
+    await shot(page, `${vp}-inquiry-web-bank-receipt`, false);
+    await pay.locator('details[id^="bank-receipt-"] button').first().click();
+    await next("完了にする").waitFor({ timeout: 5000 });
+    check(`${vp}: web bank receipt settles the case`, (await pay.getByText("入金済み").count()) >= 1);
+    await noOverflow(page, `${vp} inquiry web bank`);
+  });
+  await page.goto(backTo, { waitUntil: "networkidle" });
+
   // 整理: アーカイブ → 元に戻す（1 タップ）。ゴミ箱へ → 完全に削除（受付番号の入力が要る）→ ゴミ箱の一覧へ
   await page.locator("section[aria-labelledby=\"d-remove\"] button", { hasText: "アーカイブ" }).click();
   await page.locator('[role="status"]', { hasText: "アーカイブ済み" }).waitFor();

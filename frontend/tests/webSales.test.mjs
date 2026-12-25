@@ -22,14 +22,15 @@ import {
 } from "../src/data/webSales.ts";
 import { companyCopy } from "../src/data/webCompany.ts";
 import * as webSales from "../src/data/webSales.ts";
-import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
+import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_PAYMENTS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
 import { campaignEnded, campaignTotals, parseCampaignStatus } from "../src/lib/webCampaign.ts";
 import { describeSubmission } from "../src/admin/replies/describe.ts";
-import { purposesByKind } from "../src/admin/replies/engine.ts";
+import { buildReply, purposesByKind } from "../src/admin/replies/engine.ts";
 
 const read = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const migration = read("../../supabase/migrations/20261210000026_web_campaign.sql");
 
+const bankMigration = read("../../supabase/migrations/20261225000048_web_bank_transfer.sql");
 const payload = {
   kind: "web_order",
   locale: "ja",
@@ -38,7 +39,7 @@ const payload = {
   consent: true,
   agreements: { terms: true, cancellation: true },
   campaign: { tier: "tier1", priceJpy: 6000 },
-  webOrder: { template: "natural", business: "さくらピアノ教室", industry: "ピアノ教室", phone: "090-1234-5678", purpose: "生徒募集", pages: "ホーム、料金", materials: "partial", launch: "within3m", message: "", from: "sales" },
+  webOrder: { template: "natural", business: "さくらピアノ教室", industry: "ピアノ教室", phone: "090-1234-5678", purpose: "生徒募集", pages: "ホーム、料金", materials: "partial", launch: "within3m", message: "", from: "sales", payment: "bank_transfer" },
 };
 
 test("画面の選択肢と受付関数の検証が同じ", () => {
@@ -46,6 +47,7 @@ test("画面の選択肢と受付関数の検証が同じ", () => {
   assert.deepEqual([...webOrderMaterials], [...WEB_ORDER_MATERIALS]);
   assert.deepEqual([...webOrderLaunch], [...WEB_ORDER_LAUNCH]);
   assert.deepEqual([...webOrderFrom], [...WEB_ORDER_FROM]);
+  assert.deepEqual([...webSales.webOrderPayments], [...WEB_ORDER_PAYMENTS]);
   assert.deepEqual({ ...webOrderLimits }, { ...WEB_ORDER_LIMITS });
 });
 
@@ -78,6 +80,11 @@ test("受付関数: 必須・同意・日本語だけ・金額や支払い方法
   assert.equal(ok.ok, true, JSON.stringify(ok));
   assert.deepEqual(ok.campaign, { tier: "tier1", priceJpy: 6000 });
   const bad = (p) => validateSubmission(p).ok;
+  // 支払い方法: 無い（前の画面）は通す。知らない値・外側の paymentMethod は断る
+  const { payment: _omitted, ...withoutPayment } = payload.webOrder;
+  assert.equal(bad({ ...payload, webOrder: withoutPayment }), true);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, payment: "card" } }), true);
+  assert.equal(bad({ ...payload, webOrder: { ...payload.webOrder, payment: "cash" } }), false);
   assert.equal(bad({ ...payload, locale: "en" }), false);
   assert.equal(bad({ ...payload, consent: false }), false);
   assert.equal(bad({ ...payload, agreements: { terms: true } }), false);
@@ -136,26 +143,29 @@ test("人数を画面に直書きしない（データベースの実数だけ�
   assert.match(webSalesCopy().status.error, /読み込めませんでした/);
 });
 
-test("文言: 確定した範囲だけを書き、未承認の数字・旧プラン・振込の案内を出さない", () => {
+test("文言: 確定した範囲だけを書き、未承認の数字・旧プラン・振込先を出さない", () => {
   const all = JSON.stringify([webSalesCopy(), webApplyCopy()]);
   assert.match(all, /修正 1 回/);
   assert.match(all, /通話・ビデオ通話・対面のいずれか/);
   // ページ数・写真の枚数・質問の期間は [提案]（docs/web-business/01 §1.2）のため書かない
   assert.ok(!/5 ?ページまで|20 ?枚|14 ?日間/.test(all), "未承認の範囲の数字がある");
   assert.ok(!/9,?800|テンプレート＋説明書|対面サポート付き/.test(all), "旧プランの文言がある");
-  assert.ok(!/振込先|口座/.test(all), "銀行振込の案内がある");
-  assert.match(all, /クレジットカードのみ/);
+  // 銀行振込は使えるが（0035）、口座は公開ページに出さない。後払いの日数も約束しない（期限は案内のメールで伝える）
+  assert.ok(!/口座番号|[0-9０-９]{7}|支店|普通預金|当座/.test(all), "振込先がある");
+  const pay = JSON.stringify([webApplyCopy().payment, webApplyCopy().done.next.bank_transfer, webApplyCopy().payment.notices.bank_transfer(7)]);
+  assert.ok(!/[0-9０-９]+ ?日(以内|後)/.test(pay), "後払いの日数を約束している");
+  assert.match(pay, /期限は、メールでご案内します/);
   assert.ok(!/株式会社|合同会社|Inc\.|Ltd\.|LLC/.test(all));
 });
 
 test("文言: キャンセルの扱いは設計書の文言どおり・実績と感想は任意・お支払いはヒアリングのあと", () => {
   const doc = read("../../docs/web-business/02-pricing-campaign.md");
-  const quoted = doc.match(/> (お支払いの前は、いつでも無料で取りやめられます。[^\n]+)/)?.[1];
+  const quoted = doc.match(/> (制作を始める前は、いつでも無料で取りやめられます。[^\n]+)/)?.[1];
   assert.ok(quoted);
   assert.equal(webApplyCopy().confirm.cancellation, quoted);
   assert.match(webSalesCopy().status.optional, /任意/);
   assert.match(webApplyCopy().confirm.optional, /価格や対応には影響しません/);
-  assert.equal(webApplyCopy().notice(7), "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。");
+  assert.equal(webApplyCopy().payment.notices.card(7), "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（7 日以内）。");
   // 通信の失敗は「届いていない」と言い切らない。価格の変更は「枠が埋まった」と言わない
   assert.match(webApplyCopy().errors.generic, /送信を確認できませんでした/);
   assert.ok(!/届いていません/.test(webApplyCopy().errors.generic));
@@ -173,7 +183,9 @@ test("申込フォームは日本語だけ・販売ページは利用規約と�
   assert.equal(webIndexPath, "/business/web/");
   assert.equal(webApplyPath, "/business/web/apply/");
   const form = read("../src/components/forms/WebOrderForm.tsx");
-  assert.ok(!/bank|振込|PaymentFields|CardPayment/i.test(form), "申込フォームに振込・決済の入力がある");
+  // 支払い方法を選ぶだけ。カードの入力・振込先の読み込みはここに置かない
+  assert.ok(!/PaymentFields|CardPayment|bankLines|payment-config/.test(form), "申込フォームに決済の入力・振込先がある");
+  assert.match(form, /webOrderPayments\.map/);
   // 停止中・枠が無いときは入力欄を出さない。完了画面に相談・お問い合わせへの案内。同意が足りない理由を出す
   assert.match(form, /if \(blocked && status\.state !== "loading"\) \{/);
   assert.match(form, /t\.done\.consult/);
@@ -188,20 +200,34 @@ test("URL の ?template= / ?from= は許可した値だけ読む", () => {
   assert.equal(applyHref("/ja/business/web/apply/", "undecided"), "/ja/business/web/apply/");
 });
 
-test("管理画面: 申込の内容を整理して表示し、返信文は最初の連絡とフォローだけ", () => {
+test("管理画面: 申込の内容を整理して表示し、返信文は最初の連絡・支払いの案内・制作開始・フォロー", () => {
   const raw = { kind: "web_order", locale: "ja", payload, estimate: null, receiptNo: "SN-261210-ABCDE", receivedAt: "2026-12-10T00:00:00Z" };
   const { sections, facts } = describeSubmission(raw, "ja");
   const rows = sections[0].rows.map((r) => `${r.label}=${r.value}`);
-  for (const want of ["デザイン=Natural", "事業者名・屋号=さくらピアノ教室", "業種=ピアノ教室", "写真や文章の用意=一部だけ用意できている", "公開の希望時期=3か月以内"]) {
+  for (const want of ["デザイン=Natural", "事業者名・屋号=さくらピアノ教室", "業種=ピアノ教室", "写真や文章の用意=一部だけ用意できている", "公開の希望時期=3か月以内", "お支払い方法=銀行振込（後払いできます）"]) {
     assert.ok(rows.includes(want), `${want} / ${rows.join(" | ")}`);
   }
   assert.equal(sections.find((s) => s.title === "その他の項目"), undefined);
   assert.equal(facts.customer_name, "山本 さくら");
-  assert.deepEqual(purposesByKind.web_order, ["first_reply", "follow_up"]);
+  assert.deepEqual(purposesByKind.web_order, ["first_reply", "payment_card", "payment_bank", "payment_thanks", "work_started", "follow_up"]);
+  // 後払いの一文は、後払いで入金がまだのときだけ。振込先は書かない（振込先は「銀行振込の案内」だけ）
+  const started = (extra) => buildReply({ kind: "web_order", purpose: "work_started", locale: "ja", facts: { ...facts, ...extra }, inputs: { deadline: "2027年1月20日(水) 18:00" } });
+  assert.match(started({ pay_later: "1" }).body, /銀行振込の後払いで承ります/);
+  assert.ok(!/後払い/.test(started({}).body));
+  assert.deepEqual(started({ pay_later: "1" }).missing, []);
+  const bank = buildReply({ kind: "web_order", purpose: "payment_bank", locale: "ja", facts, inputs: { confirmed_amount: "￥6,000", pay_by: "2027年2月3日(水) 18:00" } });
+  assert.deepEqual(bank.missing, ["bank_account"], "振込先が未登録なら【要入力】が残り、送れない");
+  // 仮受付のままでは、銀行振込の案内と制作開始を出さない
+  assert.match(read("../src/admin/views/reply/ReplyComposer.tsx"), /raw\.kind !== "web_order" \|\| webAccepted/);
 });
 
-test("データベース: カードのみ・価格の照合・定員のロックがマイグレーションにある", () => {
-  assert.match(migration, /raise exception 'card_only'/);
+test("データベース: 振込は正式受付のあとだけ・価格の照合・定員のロックがマイグレーションにある", () => {
+  // 2026-12-25（0035）: カードのみをやめ、銀行振込の請求は枠が正式受付・納品済みのときだけ作れる
+  assert.ok(!/card_only'/.test(bankMigration));
+  assert.match(bankMigration, /raise exception 'web_slot_not_accepted'/);
+  assert.match(bankMigration, /raise exception 'web_price_mismatch'/);
+  assert.match(bankMigration, /from public\.web_campaigns c where c\.id = private\.web_campaign_id\(\) for update/);
+  assert.ok(!/口座番号|\b[0-9]{7}\b/.test(bankMigration), "移行に口座の形の数字がある");
   assert.match(migration, /raise exception 'web_price_mismatch'/);
   assert.match(migration, /from public\.web_campaigns c where c\.id = private\.web_campaign_id\(\) for update/);
   assert.match(migration, /'price_changed'/);

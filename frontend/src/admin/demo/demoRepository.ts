@@ -164,6 +164,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       internalMemo: "",
       attachments: [],
       source: "demo",
+      billing: { region: "jp", currency: "JPY", paymentMethod: "bank_transfer" },
       questionsAnswered: true,
       raw: {
         kind: "web_order",
@@ -174,7 +175,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         payload: {
           kind: "web_order", locale: "ja", pageLocale: "ja", contact: { name, email: "demo-web@example.com" }, consent: true, agreements: { terms: true, cancellation: true },
           campaign: { tier: "tier1", priceJpy: 6000 },
-          webOrder: { template: "classic", business: name, industry: "音楽教室", phone: "", purpose: "生徒募集（デモ）", pages: "トップ・レッスン・講師紹介", materials: "partial", launch: "within3m", message: "", from: "sales" },
+          webOrder: { template: "classic", business: name, industry: "音楽教室", phone: "", purpose: "生徒募集（デモ）", pages: "トップ・レッスン・講師紹介", materials: "partial", launch: "within3m", message: "", from: "sales", payment: "bank_transfer" },
         },
       },
     });
@@ -206,6 +207,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     });
   }
 
+  // ホームページ制作の後払い（正式受付が済んだもの。データベースの private.web_pay_later と同じ）
+  const webPayLater = (i: (typeof db.inquiries)[number]) => {
+    const s = webCampaign.slots.find((x) => x.inquiryId === i.id);
+    return i.kind === "web" && i.billing?.paymentMethod === "bank_transfer" && (s?.status === "confirmed" || s?.status === "consumed");
+  };
+
   const demoQuestions = (inquiryId: string): WebQuestionsAdmin => {
     const inq = db.inquiries.find((i) => i.id === inquiryId);
     if (!inq) throw new Error("not_found");
@@ -230,6 +237,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       payment_overdue: ja ? { title: "支払い期限を過ぎています", steps: ["入金の有無を確認し、案内し直すか取り消す"] } : { title: "Payment overdue", steps: ["Check the payment, then remind or cancel"] },
       delivery_due_soon: ja ? { title: "納期が近づいています", steps: ["納期と進み具合を確認する"] } : { title: "Delivery due soon", steps: ["Check progress and deliver"] },
       student_new: ja ? { title: "新規生徒の登録申請が届きました", steps: ["契約を入れて「承認して生徒番号を発行」"] } : { title: "New student sign-up", steps: ["Set the contract and approve"] },
+      web_bank_notice: ja ? { title: "振込先をまだ案内していません（ホームページ制作）", steps: ["返信の「銀行振込の案内」で、振込先とお支払いの期限を送る"] } : { title: "Bank details not sent yet (website production)", steps: ["Send the bank transfer details"] },
       score_comment_waiting: ja ? { title: "楽譜のページにコメントが届きました（確認待ち）", steps: ["コメントを読み、「載せる」か「隠す」を押す"] } : { title: "Score comments waiting for review", steps: ["Read them, then publish or hide each one"] },
       web_questions_answered: ja ? { title: "質問フォームの回答が届きました", steps: ["回答を読み、ヒアリングの日程を決めて連絡する"] } : { title: "Questionnaire answered", steps: ["Read the answers and schedule the hearing"] },
       web_questions_reminder: ja ? { title: "質問フォームが未回答のままです（3 日）", steps: ["リンクを出し直し、メールで回答をお願いする"] } : { title: "Questionnaire not answered (3 days)", steps: ["Reissue the link and send a reminder"] },
@@ -406,9 +414,9 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     async updateInquiry(id, patch: InquiryPatch, note) {
       const inq = db.inquiries.find((i) => i.id === id);
       if (!inq) throw new Error("not_found");
-      // データベースと同じ制約: 確定金額がある案件は、入金確認前に「入金済み」「対応中」にできない
+      // データベースと同じ制約: 確定金額がある案件は、入金確認前に「入金済み」「対応中」にできない（ホームページ制作の後払いは「対応中」だけできる）
       const c = inq.billing?.confirmed;
-      if (patch.caseStatus && patch.caseStatus !== inq.caseStatus && (patch.caseStatus === "paid" || patch.caseStatus === "in_progress") && c && paidTotal(id, c.currency) < c.amount) {
+      if (patch.caseStatus && patch.caseStatus !== inq.caseStatus && (patch.caseStatus === "paid" || patch.caseStatus === "in_progress") && c && paidTotal(id, c.currency) < c.amount && !(patch.caseStatus === "in_progress" && webPayLater(inq))) {
         throw new Error("payment_required");
       }
       if (patch.caseStatus && patch.caseStatus !== inq.caseStatus) {
@@ -540,8 +548,28 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     setWebSlotStatus: async () => {
       throw new Error("not_found");
     },
-    confirmWebScope: async () => {
-      throw new Error("not_found");
+    async confirmWebScope(slotId) {
+      const s = webCampaign.slots.find((x) => x.id === slotId);
+      const inq = s && db.inquiries.find((i) => i.id === s.inquiryId);
+      if (!s || !inq) throw new Error("not_found");
+      if (s.status !== "held") throw new Error("invalid_state");
+      inq.billing = { ...(inq.billing ?? {}), region: "jp", currency: "JPY", confirmed: { amount: s.priceJpy, currency: "JPY", at: now() } };
+      inq.updatedAt = now();
+      await wait(null);
+    },
+    // データベースの admin_web_slot_accept_bank と同じ: 範囲の確認のあと、使える決済リンクが無いときだけ
+    async acceptWebBank(slotId) {
+      const s = webCampaign.slots.find((x) => x.id === slotId);
+      const inq = s && db.inquiries.find((i) => i.id === s.inquiryId);
+      if (!s || !inq) throw new Error("not_found");
+      if (s.status !== "held") throw new Error("invalid_state");
+      if (!inq.billing?.confirmed) throw new Error("amount_not_confirmed");
+      if (payments.some((p) => p.inquiryId === inq.id && p.purpose === "initial" && p.method === "card" && ["pending", "link_sent"].includes(p.status))) throw new Error("open_card_link");
+      s.status = "confirmed";
+      inq.billing = { ...inq.billing, paymentMethod: "bank_transfer" };
+      inq.updatedAt = now();
+      activities.push({ id: nextId("demo-act"), inquiryId: inq.id, kind: "other", recordedAt: now(), note: "銀行振込（後払い）で正式受付", amount: s.priceJpy, data: { method: "bank_transfer" }, important: true });
+      await wait(null);
     },
     getWebQuestions: async (inquiryId) => wait(demoQuestions(inquiryId)),
     async reissueWebQuestions(inquiryId, keyHash) {
@@ -656,6 +684,12 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
         if (i.kind !== "web" || i.trashedAt || i.archivedAt || !["new", "scheduling"].includes(i.caseStatus)) continue;
         const q = webQuestions.get(i.id);
         if (q?.answered && q.answeredAt) out.push({ code: "web_questions_answered", urgent: false, ...rule("web_questions_answered", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: q.answeredAt, isTest: false });
+      }
+      // ホームページ制作の後払い: 納品したのに、振込先をまだ案内していない
+      for (const i of db.inquiries) {
+        if (i.trashedAt || i.archivedAt || !["delivered", "completed"].includes(i.caseStatus) || !webPayLater(i)) continue;
+        if (payments.some((p) => p.inquiryId === i.id && p.purpose === "initial" && !["cancelled", "expired", "failed"].includes(p.status))) continue;
+        out.push({ code: "web_bank_notice", urgent: false, ...rule("web_bank_notice", ja), name: i.requester.name, ref: i.receiptNo, path: `/admin/inquiries/detail/?id=${i.id}`, since: i.updatedAt, isTest: false });
       }
       // 楽譜のコメント: 何件あっても 1 行にまとめる（本番の admin_next_actions と同じ）
       const waiting = reactions.comments.filter((c) => c.status === "pending").map((c) => c.createdAt).sort();

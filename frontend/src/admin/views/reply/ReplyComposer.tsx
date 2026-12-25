@@ -12,7 +12,11 @@ import { caseStatuses, type InquiryPatch } from "../../repository";
 import type { BankAccount, CaseStatus, Inquiry } from "../../types";
 import { adminRoutes, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 
-type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void; request?: { purpose: Purpose; n: number } };
+// webAccepted: ホームページ制作の枠が正式受付（または納品済み）か。仮受付のままでは、銀行振込の案内と制作開始を出さない（ほかの種類では使わない）
+type Props = { inq: Inquiry & { raw: NonNullable<Inquiry["raw"]> }; onRecorded: () => void; request?: { purpose: Purpose; n: number }; webAccepted?: boolean };
+
+// ホームページ制作の後払いで、振込の期限の欄に最初から入れておく日数（案内を送る日から）。送る前に変えられる。公開ページには書かない
+const WEB_BANK_PAY_DAYS = 14;
 
 // 返信の目的ごとの、送ったあとの案件の状態（前へ進めるときだけ使う。お礼・フォローなどは変えない）
 const statusAfterReply: Partial<Record<Purpose, CaseStatus>> = {
@@ -78,12 +82,12 @@ function jstAfterHours(h: number): string {
   return t.toISOString().slice(0, 16);
 }
 
-export default function ReplyComposer({ inq, onRecorded, request }: Props) {
+export default function ReplyComposer({ inq, onRecorded, request, webAccepted = false }: Props) {
   const { t, repo } = useAdmin();
   const raw = inq.raw;
   // 銀行振込は日本国内（円）のお客さまだけ。カード払いを選んだお客さまには振込先を出さない
   const yen = (inq.billing?.confirmed?.currency ?? inq.billing?.currency ?? "JPY") === "JPY" && inq.billing?.region !== "intl";
-  const purposes = purposesByKind[raw.kind].filter((p) => p !== "payment_bank" || (yen && inq.billing?.paymentMethod !== "card"));
+  const purposes = purposesByKind[raw.kind].filter((p) => (p !== "payment_bank" || (yen && inq.billing?.paymentMethod !== "card")) && (raw.kind !== "web_order" || webAccepted || (p !== "payment_bank" && p !== "work_started")));
   // 振込先（「料金」で登録したもの）。未登録なら銀行振込の案内は送れない
   const [bank, setBank] = useState<BankAccount | null | undefined>(undefined);
   useEffect(() => {
@@ -123,8 +127,10 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
   const facts = useMemo<Facts>(() => {
     const f: Facts = { ...describeSubmission({ ...raw, locale: lang }, lang).facts };
     if (inq.questionsAnswered) f.questions_answered = "1";
+    // ホームページ制作の後払い: まだ入金が無ければ、制作開始のメールに後払いの一文を入れる
+    if (raw.kind === "web_order" && inq.billing?.paymentMethod === "bank_transfer" && inq.caseStatus !== "paid" && inq.payment?.status !== "paid") f.pay_later = "1";
     return f;
-  }, [raw, lang, inq.questionsAnswered]);
+  }, [raw, lang, inq.questionsAnswered, inq.billing?.paymentMethod, inq.caseStatus, inq.payment?.status]);
   const deliveryHours = Number(facts.delivery_hours) || undefined;
   const formatted = useMemo(() => formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), [inputs, lang, inq.billing?.confirmed, bank, deliveryHours]);
   const built = useMemo(() => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatted, selected }), [raw.kind, purpose, lang, facts, formatted, selected]);
@@ -136,12 +142,12 @@ export default function ReplyComposer({ inq, onRecorded, request }: Props) {
     setInputs((x) => {
       const next = { ...x };
       // 案件に記録済みの期限（日付と時刻）を優先する。メールで案内した時刻と同じにするため
-      if (needs.includes("pay_by") && !x.pay_by) next.pay_by = joinWhen(inq.payment?.dueDate, inq.payment?.dueTime, "18:00") || jstAt(2, 18);
+      if (needs.includes("pay_by") && !x.pay_by) next.pay_by = joinWhen(inq.payment?.dueDate, inq.payment?.dueTime, "18:00") || jstAt(purpose === "payment_bank" && raw.kind === "web_order" ? WEB_BANK_PAY_DAYS : 2, 18);
       // 納期は入金の確認から数える（入金を記録した時点でサーバーが案件の納期に入れる）。無いときだけ今から数える
       if (purpose === "work_started" && !x.deadline) next.deadline = joinWhen(inq.dueDate, inq.dueTime, "18:00") || (deliveryHours ? jstAfterHours(deliveryHours) : "");
       return next.pay_by === x.pay_by && next.deadline === x.deadline ? x : next;
     });
-  }, [purpose, loaded, inq.payment?.dueDate, inq.payment?.dueTime, inq.dueDate, inq.dueTime, deliveryHours]);
+  }, [purpose, loaded, raw.kind, inq.payment?.dueDate, inq.payment?.dueTime, inq.dueDate, inq.dueTime, deliveryHours]);
 
   // 案件の「次にやること」から目的を指定して開いたとき（作業開始・納品の連絡）
   useEffect(() => {

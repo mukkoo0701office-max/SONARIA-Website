@@ -15,12 +15,14 @@ import {
   webOrderLaunch,
   webOrderLimits,
   webOrderMaterials,
+  webOrderPayments,
   webOrderTemplates,
   webSalesPath,
   yenJa,
   type WebOrderFrom,
   type WebOrderLaunch,
   type WebOrderMaterials,
+  type WebOrderPayment,
   type WebOrderTemplate,
 } from "@/data/webSales";
 import { demoPath, previewImage } from "@/data/webTemplates";
@@ -37,7 +39,8 @@ type ErrorKey = "name" | "email" | "business" | "industry" | "phone" | "consent"
 //   送信までに価格が変わっていたら、サーバーは申込を作らずに新しい価格を返す → 確認画面のまま新しい価格を示す（02 §2.5）
 // - 受付状況を読めないとき・停止中のときは送信できない（価格を確かめられない申込を作らない）。
 //   停止中・枠が無いときは入力欄を出さず、お知らせと相談フォームへの案内だけを出す（02 §2.3）
-// - ここでは決済しない。支払いはヒアリングのあと、管理人が範囲を確認してからカードで行う
+// - ここでは決済しない。支払いはヒアリングのあと、管理人が範囲を確認してから、選んだ方法（カードか銀行振込）で行う。
+//   振込先（口座）はこの画面に出さない。申し込んだ人にだけ、管理画面の返信からメールで案内する
 export default function WebOrderForm() {
   const t = webApplyCopy();
   const f = getDictionary("ja").forms;
@@ -64,6 +67,7 @@ export default function WebOrderForm() {
   const [materials, setMaterials] = useState<WebOrderMaterials>("");
   const [launch, setLaunch] = useState<WebOrderLaunch>("");
   const [message, setMessage] = useState("");
+  const [payment, setPayment] = useState<WebOrderPayment>("card");
   const [consent, setConsent] = useState(false);
   const [terms, setTerms] = useState(false);
   const [cancellation, setCancellation] = useState(false);
@@ -112,6 +116,7 @@ export default function WebOrderForm() {
       [t.request.materials, materials ? t.request.materialsOptions[materials] : none],
       [t.request.launch, launch ? t.request.launchOptions[launch] : none],
       [t.request.message, message.trim() || none],
+      [t.payment.heading, t.payment.options[payment]],
     ];
   }
 
@@ -134,6 +139,7 @@ export default function WebOrderForm() {
         materials,
         launch,
         message: message.trim(),
+        payment,
         ...(from ? { from } : {}),
       },
     };
@@ -190,7 +196,7 @@ export default function WebOrderForm() {
           </dl>
           <h3 className="mt-6 text-[14px] font-bold">{t.done.nextHeading}</h3>
           <ol className="mt-2 grid list-decimal gap-1 pl-5 text-[14px] leading-relaxed">
-            {t.done.next.map((x) => (
+            {t.done.next[payment].map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ol>
@@ -281,7 +287,7 @@ export default function WebOrderForm() {
             ) : (
               <p className="mt-1 text-[14px] font-bold" aria-live="polite">{blocked}</p>
             )}
-            <p className="mt-2 text-[13px] leading-relaxed">{t.confirm.noPayment(holdDays)}</p>
+            <p className="mt-2 text-[13px] leading-relaxed">{t.payment.notices[payment](holdDays)}</p>
           </section>
 
           <dl className="grid gap-0 rounded-card border border-line bg-card p-5 text-[14px]">
@@ -506,8 +512,22 @@ export default function WebOrderForm() {
           <ConsentField id="wo-consent" checked={consent} onChange={setConsent} text={f.consent} privacyLabel={f.privacyLink} privacyHref={localizedPath("ja", pagePaths.privacy)} error={err("consent")} locale="ja" />
         </section>
 
+        {/* 4 お支払い方法（選ぶだけ。ここでは支払わない。振込先も出さない） */}
+        <section className="min-w-0 rounded-card border border-line bg-card p-5 sm:p-6">
+          <RadioCards
+            name="payment"
+            legend={t.payment.heading}
+            options={webOrderPayments.map((v) => ({ value: v, label: t.payment.options[v], note: t.payment.notes[v] }))}
+            value={payment}
+            onChange={setPayment}
+            labels={labels}
+            required
+            columns="sm:grid-cols-2"
+          />
+        </section>
+
         <p className="rounded-control border border-navy bg-subtle p-3 text-[13px] font-bold" role="note">
-          {t.notice(holdDays)}
+          {t.payment.notices[payment](holdDays)}
         </p>
         <div>
           <button type="submit" className="rounded-button bg-navy px-6 py-3.5 text-[15px] font-bold text-white hover:brightness-110">

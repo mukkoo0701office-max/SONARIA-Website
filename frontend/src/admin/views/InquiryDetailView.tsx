@@ -62,6 +62,15 @@ export default function InquiryDetailView() {
   const [confirmTrash, setConfirmTrash] = useState(false);
   const [organizeBusy, setOrganizeBusy] = useState(false);
   const pays = useAdminData((r) => (id ? r.listPayments(id) : Promise.resolve([])), [id]);
+  // ホームページ制作の枠。正式受付（confirmed）か納品済み（consumed）になってから、振込の案内と制作開始を勧める
+  const webSlot = useAdminData((r) => (inq?.kind === "web" ? r.getWebSlot(inq.id) : Promise.resolve(null)), [inq?.id, inq?.kind, inq?.updatedAt]);
+  const webAccepted = webSlot.data?.status === "confirmed" || webSlot.data?.status === "consumed";
+  // 支払い・枠・返信を記録したあと: 案件・支払い・枠をまとめて読み直す（「次にやること」が古いまま残らないように）
+  const reloadCase = () => {
+    data.reload();
+    pays.reload();
+    webSlot.reload();
+  };
   // 同じメールアドレスの過去の案件（名前では結び付けない。誤った名寄せを避ける）
   const others = useAdminData((r) => r.listInquiries(), []);
   // 同じメールアドレスの生徒・講師（名前の下から、その人の画面へ飛ぶため。2026-12-21）
@@ -203,7 +212,15 @@ export default function InquiryDetailView() {
     if (x.trashedAt) return { label: t.detail.restore, run: () => organize("restore") };
     if (x.caseStatus === "completed" || x.caseStatus === "cancelled") return x.archivedAt ? null : { label: t.detail.archive, run: () => organize("archive") };
     const openBankPay = (pays.data ?? []).find((p) => p.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(p.status));
-    // ホームページ制作には「作業開始」「納品」の返信文がまだ無い（purposesByKind の web_order）。返信は最初の連絡・フォローだけ
+    // ホームページ制作（銀行振込の後払い）: 正式受付 → 制作開始の連絡 → 納品 → 振込先の案内 → 着金の記録。納品の返信文はまだ無い
+    if (x.kind === "web" && x.raw && webAccepted) {
+      const settled = (pays.data ?? []).some((p) => p.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "refunded", "disputed"].includes(p.status));
+      const later = !settled && x.billing?.paymentMethod === "bank_transfer";
+      if ((later || x.caseStatus === "paid") && ["new", "scheduling", "quoted", "booked", "paid"].includes(x.caseStatus)) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
+      if (later && openBankPay && ["in_progress", "delivered"].includes(x.caseStatus)) return { label: t.detail.nextReceipt, run: () => openBank(openBankPay.id) };
+      if (later && x.caseStatus === "delivered") return { label: t.detail.nextBankNotice, run: () => openReply("payment_bank") };
+      if (later && x.caseStatus === "in_progress") return { label: t.detail.nextDelivered, run: () => saveCase({ caseStatus: "delivered" }) };
+    }
     if (billedOnline && x.kind !== "web" && x.caseStatus === "paid" && x.raw) return { label: t.detail.nextWorkStarted, run: () => openReply("work_started") };
     if (openBankPay && x.caseStatus === "awaiting_payment") return { label: t.detail.nextReceipt, run: () => openBank(openBankPay.id) };
     if (x.replyState === "unreplied") return { label: t.detail.writeReply, run: () => openReply() };
@@ -364,7 +381,10 @@ export default function InquiryDetailView() {
 
                 {inq.raw ? (
                   <>
-                    <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={data.reload} request={replyRequest} />
+                    {/* ホームページ制作は、枠の状態が分かってから開く（使える返信の目的が枠の状態で変わるため） */}
+                    {(inq.kind !== "web" || webSlot.data !== undefined || webSlot.status === "error") && (
+                      <ReplyComposer inq={{ ...inq, raw: inq.raw }} onRecorded={reloadCase} request={replyRequest} webAccepted={webAccepted} />
+                    )}
                     <ActivityTimeline inq={inq} activities={data.data?.activities ?? []} />
                   </>
                 ) : (
@@ -523,10 +543,10 @@ export default function InquiryDetailView() {
                 </Card>
 
                 {/* ホームページ制作: キャンペーンの枠（範囲の確認・延長・辞退）→ 支払いはカードのみ・金額は枠の価格（docs/web-business/02 §2.6） */}
-                {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={data.reload} />}
+                {inq.kind === "web" && <WebSlotPanel inquiry={inq} onChanged={reloadCase} />}
                 {/* 事前の質問フォーム（回答・未回答の警告・リンクの出し直し） */}
                 {inq.kind === "web" && <WebQuestionsPanel inquiry={inq} />}
-                {billedOnline && <PaymentPanel inquiry={inq} onChanged={data.reload} cardOnly={inq.kind === "web"} />}
+                {billedOnline && <PaymentPanel inquiry={inq} onChanged={reloadCase} fixedPrice={inq.kind === "web"} bankReady={inq.kind !== "web" || webAccepted} />}
 
                 <Card title={t.detail.attachments} id="d-files">
                   {inq.attachments.length === 0 ? (
