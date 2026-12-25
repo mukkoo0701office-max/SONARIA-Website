@@ -114,7 +114,7 @@ const statusJa: CampaignStatusCopy = {
 };
 
 // ── 個人向けのページ（/business/web/personal/） ──
-// 並び: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 一律料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
+// 並び（2026-12-22 当時。いまの並びは personal/page.tsx の「読む順」）: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
 // 申込ボタンは最初の画面と最後の 2 か所だけ（デザインのカードの「このデザインで申し込む」は選んだ状態で開くリンクとして残す）
 export type WebSalesCopy = {
   meta: { title: string; description: string };
@@ -462,7 +462,7 @@ export type WebEntryCopy = {
 const entryJa: WebEntryCopy = {
   meta: {
     title: "ホームページ制作",
-    description: "STRAURA のホームページ制作。個人向けの一律料金の制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
+    description: "STRAURA のホームページ制作。個人向けの買い切りの制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
   },
   eyebrow: "STRAURA ホームページ制作",
   title: "音楽の仕事を、届けたい人へ。",

@@ -195,7 +195,7 @@ export default async function Page({ params }: Props) {
         <p className="mt-2 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
       </section>
 
-      {/* 3 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
+      {/* 4 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
       <section aria-labelledby="ws-consult" className="mt-6 rounded-card border border-navy bg-card px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-consult">{t.consult.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.consult}>{t.consult.lead}</LeadWithImage>
@@ -218,7 +218,7 @@ export default async function Page({ params }: Props) {
         </p>
       </section>
 
-      {/* 4 作っている人（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
+      {/* 5 作っている人（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
       <section aria-labelledby="ws-works" className={`mt-6 ${card}`}>
         <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
@@ -238,7 +238,7 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
 
-      {/* 5 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
+      {/* 6 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
       <DesignList
         locale="ja"
         heading={t.designs.heading}
@@ -248,7 +248,7 @@ export default async function Page({ params }: Props) {
         forLabel={tpl.labels.for}
       />
 
-      {/* 6 料金と範囲：一律料金（数字はデータベースの実数だけ）・含まれるもの・載せたい内容の確かめ・含まれないもの */}
+      {/* 7 料金と範囲：買い切りの料金（数字はデータベースの実数だけ）・含まれるもの・載せたい内容の確かめ・含まれないもの */}
       <div className={`mt-6 ${card}`}>
         <section id="pricing" aria-labelledby="ws-pricing" className="scroll-mt-32">
           <LpHeading id="ws-pricing">{t.pricing.heading}</LpHeading>
@@ -364,7 +364,7 @@ export default async function Page({ params }: Props) {
       </div>
 
       <div className={`mt-6 ${card}`}>
-        {/* 7 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
+        {/* 8 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
         <section aria-labelledby="ws-update">
           <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
@@ -396,7 +396,7 @@ export default async function Page({ params }: Props) {
           </ul>
         </section>
 
-        {/* 8 よくある質問 */}
+        {/* 9 よくある質問 */}
         <section aria-labelledby="ws-faq" className="mt-8">
           <SectionHeading id="ws-faq">{t.faq.heading}</SectionHeading>
           <div className="mt-4 grid gap-2">
@@ -409,7 +409,7 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
 
-        {/* 8 お申し込み: 流れと申込ボタン（申込ボタン 2 か所目） */}
+        {/* 9 お申し込み: 流れと申込ボタン（申込ボタン 2 か所目） */}
         <section aria-labelledby="ws-flow" className="mt-8">
           <SectionHeading id="ws-flow">{t.flow.heading}</SectionHeading>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
