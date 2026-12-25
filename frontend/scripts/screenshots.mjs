@@ -2386,7 +2386,7 @@ async function heroThumbRow(page) {
       await box.screenshot({ path: `${outDir}/${vp}-ja-work-feedback-sent.png` });
       await context.close();
     }
-    // 「コメントを書く」は、曲名の下のものも、コメントの段のものも、1 回押すだけで書く欄が開いて見え、本文にカーソルが入る（2026-12-26 運営者の指示）
+    // 「コメントを書く」は、曲名の下のものも、コメントの段のものも、1 回押すだけで書く欄が開いて見える（2026-12-26 運営者の指示）。本文にカーソルも入る
     // 見本では bruch-kol-nidrei だけコメントが 0 件。スマホは指の端末として開く（上の帯を留めない作りが動く）
     const look = (page) =>
       page.evaluate(() => {
@@ -2429,9 +2429,23 @@ async function heroThumbRow(page) {
       await press(page.locator("main button[aria-pressed] + button"));
       check(`${vp}: the form opens again from the top after sending`, (await look(page)).focus === "comment" && !(await box.locator("p[tabindex='-1']").isVisible()));
       if (vp === "mobile") {
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await page.waitForTimeout(300);
-        check("mobile: the header is pinned again after leaving the form", await page.evaluate(() => document.documentElement.dataset.scoreTyping === undefined));
+        const unpinned = () => page.evaluate(() => document.documentElement.dataset.scoreTyping !== undefined);
+        const go = async (f) => {
+          await page.evaluate(f);
+          await page.waitForTimeout(300);
+        };
+        check("mobile: the header is not pinned while writing", await unpinned());
+        await go(() => window.scrollTo(0, 0));
+        check("mobile: the header is pinned again after leaving the form", !(await unpinned()));
+        // ほかのアプリから戻ると、画面の外の欄にも focus がもう一度出る
+        await go(() => {
+          const t = document.activeElement;
+          t.blur();
+          t.focus({ preventScroll: true });
+        });
+        check("mobile: focus on the off-screen form keeps the header pinned", !(await unpinned()) && (await page.evaluate(() => document.activeElement.getAttribute("name"))) === "comment");
+        await go(() => document.activeElement.scrollIntoView({ block: "center" }));
+        check("mobile: coming back to the form with the cursor in it unpins the header", await unpinned());
       }
       check(`${vp}: no page errors while writing a comment`, errors.length === 0, errors.join(" / "));
       await context.close();

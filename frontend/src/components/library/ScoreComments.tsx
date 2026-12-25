@@ -19,10 +19,15 @@ const outline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-
 const clear = "scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem]"; // 画面を送ったときに、上の帯に隠れない余白（globals.css の h2[id] と同じ）
 const field = "w-full rounded-control border border-muted bg-card p-3 text-base text-ink";
 
+/** スマホ（画面にキーボードが出る、指で使う端末）でだけ、上の帯を画面に留めるのをやめる（SiteHeader の data-score-typing） */
+function unpinHeader() {
+  if (window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) document.documentElement.dataset.scoreTyping = "";
+}
+
 // 型: 開閉（ディスクロージャー）を 2 つ。「全〇件のコメントを表示」と「コメントを書く」。ふだんはどちらも畳んでおく（決定 0033）
 // - コメントの中身は、開いたときに初めて読む。載っているのは管理人が確かめたもの（受け方が「すぐ載せる」のときを除く）
 // - 文はただの文字として出す（リンクにしない・HTML として読まない）
-// - 「コメントを書く」は、曲名の下のものも、ここのものも、1 回押すだけで書く欄を開いて本文にカーソルを置く（2026-12-26 運営者の指示）
+// - 「コメントを書く」は、曲名の下のものも、ここのものも、1 回押すだけで書く欄を開く（2026-12-26 運営者の指示）。そのまま打てるよう、本文にカーソルも置く
 // - 出典・更新日の前に置き、広告の枠とは出典を挟む（送信のボタンを広告の隣に置かない）
 export default function ScoreComments({ workId, locale }: Props) {
   const t = getDictionary(locale).library.work.feedback;
@@ -52,6 +57,7 @@ export default function ScoreComments({ workId, locale }: Props) {
       setSent(null);
       setWriting(true);
     });
+    unpinHeader();
     const box = formRef.current;
     box?.querySelector("textarea")?.focus({ preventScroll: true });
     box?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
@@ -62,15 +68,20 @@ export default function ScoreComments({ workId, locale }: Props) {
   }, [openForm]);
 
   // スマホ: キーボードが出ると、上の帯（約 160px）と欄だけで画面が埋まる。書いている間だけ帯を留めない（楽譜の検索欄と同じ。docs/decisions/0035）。
-  // 帯を戻すのは、欄が画面の外へ出たときと、欄を閉じたとき
-  function unpinHeader() {
-    if (window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) document.documentElement.dataset.scoreTyping = "";
+  // 帯を戻すのは、欄が画面の外へ出たときと、欄を閉じたとき。カーソルを残して欄へ戻ってきたら、また外す
+  // （ほかのアプリから戻ったときも focus は出るので、欄が画面の外なら帯はそのままにする）
+  function onFormFocus() {
+    const r = formRef.current?.getBoundingClientRect();
+    if (r && r.bottom > 0 && r.top < window.innerHeight) unpinHeader();
   }
   useEffect(() => {
     const box = formRef.current;
     if (!writing || !box) return;
     const pin = () => delete document.documentElement.dataset.scoreTyping;
-    const seen = new IntersectionObserver((e) => !e.at(-1)?.isIntersecting && pin());
+    const seen = new IntersectionObserver((e) => {
+      if (!e.at(-1)?.isIntersecting) pin();
+      else if (box.contains(document.activeElement)) unpinHeader();
+    });
     seen.observe(box);
     return () => {
       seen.disconnect();
@@ -152,7 +163,7 @@ export default function ScoreComments({ workId, locale }: Props) {
       </div>
 
       {/* 書く欄は一覧の上に出す（コメントが多いときに、押しても画面の外に出て気づかないのを防ぐ） */}
-      <div ref={formRef} id={`${uid}-form`} hidden={!writing} onFocus={unpinHeader} className={`${clear} scroll-mb-4 max-sm:[html[data-score-typing]_&]:scroll-mt-3`}>
+      <div ref={formRef} id={`${uid}-form`} hidden={!writing} onFocus={onFormFocus} className={`${clear} scroll-mb-4 max-sm:[html[data-score-typing]_&]:scroll-mt-3`}>
         {data.mode !== "closed" && <CommentForm workId={workId} locale={locale} review={data.mode === "review"} onSent={done} />}
       </div>
       {sent && (
