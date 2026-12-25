@@ -1,0 +1,1754 @@
+OK   desktop: ja home has no horizontal overflow — 0
+OK   desktop: ja home has one tuner banner and no removed rows
+OK   desktop: en home has no horizontal overflow — 0
+OK   desktop: en home has one tuner banner and no removed rows
+OK   desktop: de home has no horizontal overflow — 0
+OK   desktop: de home has one tuner banner and no removed rows
+OK   desktop: fr home has no horizontal overflow — 0
+OK   desktop: fr home has one tuner banner and no removed rows
+OK   desktop: es home has no horizontal overflow — 0
+OK   desktop: es home has one tuner banner and no removed rows
+OK   desktop: it home has no horizontal overflow — 0
+OK   desktop: it home has one tuner banner and no removed rows
+OK   desktop 1280: ja header nav fits — -1
+OK   desktop 1280: en header nav fits — -1
+OK   desktop 1280: de header nav fits — -1
+OK   desktop 1280: fr header nav fits — -1
+OK   desktop 1280: es header nav fits — -1
+OK   desktop 1280: it header nav fits — -1
+OK   desktop: language dropdown lists 6 languages — 6
+OK   desktop: sticky header has background — rgb(255, 255, 255)
+OK   desktop: hero arrow visible — rgb(255, 255, 255)
+OK   desktop: hero thumb moves to slide 3
+OK   desktop: exactly one active slide — active=1
+OK   desktop: language switch in header and footer
+OK   desktop: current language is shown
+OK   desktop: header does not wrap with language switch — h=119
+OK   desktop: current language is marked
+OK   desktop: switching keeps the same page — http://localhost:4173/SONARIA-Website/en/scores/
+OK   desktop: chosen language is remembered
+OK   desktop: autocomplete shows suggestions — options=10
+OK   desktop: autocomplete input is a combobox
+OK   desktop: autocomplete closes on Escape
+OK   desktop: autocomplete arrow selects option
+OK   desktop: picking a composer does not search — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: picked composer becomes a chip — ベートーヴェン
+OK   desktop: forms are suggested next
+OK   desktop: picking a form does not search — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: work numbers listed in order (recorded only) — 第1番 ヘ長調,第2番 ト長調,第3番 ニ長調,第4番 ハ短調,第5番 イ長調,第6番 変ロ長調,第7番 ヘ長調《ラズモフスキー第1番》,第8番 ホ短調《ラズモフスキー第2番》,第9番 ハ長調《ラズモフスキー第3番》,第10番 変ホ長調《ハープ》,第11番 ヘ短調《セリオーソ》,第12番 変ホ長調,第13番 変ロ長調,第14番 嬰ハ短調,第15番 イ短調,第16番 ヘ長調
+OK   desktop: three chips in the input — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   desktop: home shows the result in place — http://localhost:4173/SONARIA-Website/ja/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6 → 1
+OK   desktop: the result is Op.18 No.6
+OK   desktop: the scores page gives the same result for the same query — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6 1
+OK   desktop: removing a form chip also removes the work — ベートーヴェン
+OK   desktop: removing a chip updates the results at once — 40 http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven
+OK   desktop: removing a chip leaves the suggestions closed
+OK   desktop: mid-way selection keeps results — 40
+OK   desktop: typed number + Enter selects that work and searches — http://localhost:4173/SONARIA-Website/ja/scores/?kind=violin-sonata&composer=beethoven&work=beethoven-violin-sonata-9
+OK   desktop: nickname shown in the chip — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   desktop: Backspace removes the last chips — ベートーヴェン
+OK   desktop: composer-only search — http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven → 40
+OK   desktop: a chip without text does not open the suggestions
+OK   desktop: suggestion list scrolls by itself — scrollable=true top=300
+OK   desktop: scrolling the list does not pick or search — ベートーヴェン|弦楽四重奏曲 40
+OK   desktop: composer query suggests its forms — 曲種
+ショパン — バラード
+4作品
+OK   desktop: form suggestion only adds chips — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: Enter searches with the chips on the home page — http://localhost:4173/SONARIA-Website/ja/?kind=ballade&composer=chopin → 4
+OK   desktop: empty focus shows top composers
+OK   desktop: nickname query lists the work
+OK   desktop: nickname suggestion selects the work — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   desktop: typing does not search by itself — 403
+OK   desktop: multi-word hiragana search finds ballades — 4 http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%81%97%E3%82%87%E3%81%B1%E3%82%93+%E3%81%B0%E3%82%89%E3%83%BC%E3%81%A9
+OK   desktop: typo suggests did-you-mean
+OK   desktop: zero results offer did-you-mean
+OK   desktop: did-you-mean filters by the composer — http://localhost:4173/SONARIA-Website/ja/scores/?composer=chopin
+OK   desktop: English work number label — No. 6 in B-flat major
+Op.18-6
+OK   desktop: English search with chips — http://localhost:4173/SONARIA-Website/en/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   desktop: home shows no result list before searching — http://localhost:4173/SONARIA-Website/ja/?utm_source=test
+OK   desktop: home banner puts its name in the search box — 弦楽四重奏
+OK   desktop: home banner shows results in place — http://localhost:4173/SONARIA-Website/ja/?utm_source=test&topic=string-quartet 118 → 118
+OK   desktop: the cursor is in the search box after the banner — score-q
+OK   desktop: suggestions stay closed until something is typed
+OK   desktop: one letter opens the suggestions of that ensemble — 作曲家
+ベートーヴェン
+16作品
+ヴェルディ
+1作品
+OK   desktop: deleting the letter closes the suggestions and keeps the banner
+OK   desktop: home has no composer list
+OK   desktop: clear button stays beside the input — {"x":638.5625,"y":148.375,"width":560.4375,"height":32} / {"x":1205,"y":142.375,"width":44,"height":44}
+OK   desktop: the logo resets the home search — http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: back brings the result again — http://localhost:4173/SONARIA-Website/ja/?utm_source=test&topic=string-quartet 118
+OK   desktop: home shows the zero-result guidance
+OK   desktop: composer name narrows the banner result — 16 / 16
+OK   desktop: typing the same words gives the same result — http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3&topic=string-quartet → 16
+OK   ja home: typing "弦楽二重奏" equals the banner — 7作品 → 7
+OK   ja home: typing "ヴァイオリン​ソナタ・小品" equals the banner — 88作品 → 88
+OK   ja home: typing "チェロ曲" equals the banner — 26作品 → 26
+OK   ja home: one letter after the banner suggests a composer first — 作曲家
+ハイドン
+42作品
+OK   en home: typing "String duo" equals the banner — 7 works → 7
+OK   en home: typing "Violin sonatas & pieces" equals the banner — 88 works → 88
+OK   en home: typing "Cello works" equals the banner — 26 works → 26
+OK   en home: one letter after the banner suggests a composer first — Composers
+Haydn
+42 works
+OK   de home: typing "Streichduo" equals the banner — 7 Werke → 7
+OK   de home: typing "Violin­sonaten & Stücke" equals the banner — 88 Werke → 88
+OK   de home: typing "Violoncello" equals the banner — 26 Werke → 26
+OK   de home: one letter after the banner suggests a composer first — Komponisten
+Haydn
+42 Werke
+OK   fr home: typing "Duo à cordes" equals the banner — 7 œuvres → 7
+OK   fr home: typing "Sonates et pièces pour violon" equals the banner — 88 œuvres → 88
+OK   fr home: typing "Violoncelle" equals the banner — 26 œuvres → 26
+OK   fr home: one letter after the banner suggests a composer first — Compositeurs
+Haydn
+42 œuvres
+OK   es home: typing "Dúo de cuerda" equals the banner — 7 obras → 7
+OK   es home: typing "Sonatas y piezas para violín" equals the banner — 88 obras → 88
+OK   es home: typing "Violonchelo" equals the banner — 26 obras → 26
+OK   es home: one letter after the banner suggests a composer first — Compositores
+Haydn
+42 obras
+OK   it home: typing "Duo d’archi" equals the banner — 7 opere → 7
+OK   it home: typing "Sonate e brani per violino" equals the banner — 88 opere → 88
+OK   it home: typing "Violoncello" equals the banner — 26 opere → 26
+OK   it home: one letter after the banner suggests a composer first — Compositori
+Haydn
+42 opere
+FAIL section quick-search stopped at line 418 — page.selectOption: Timeout 5000ms exceeded.
+OK   desktop: /ja/scores/ loads — 200
+OK   desktop: /ja/bowing/ loads — 200
+OK   desktop: /ja/lessons/ loads — 200
+OK   desktop: /ja/recording/ loads — 200
+OK   desktop: /ja/performance/ loads — 200
+OK   desktop: /ja/community/ loads — 200
+OK   desktop: /ja/profile/ loads — 200
+OK   desktop: /ja/about/ loads — 200
+OK   desktop: /ja/contact/ loads — 200
+OK   desktop: /ja/legal/privacy/ loads — 200
+OK   desktop: /ja/services/music/ loads — 200
+OK   desktop: form stepper starts at input — 1入力（いまここ）
+OK   desktop: performance form blocks empty submit
+OK   desktop: form stepper moves to review — 2確認（いまここ）
+OK   desktop: performance form shows not-connected (no fake success)
+OK   desktop: stepper does not claim done when not sent — 2確認（いまここ）
+OK   desktop: contact page has no horizontal overflow — 0
+OK   desktop: contact form has no payment fields
+OK   desktop: contact form blocks empty submit
+OK   desktop: business consult preselects topic
+OK   desktop: contact form shows not-connected (no fake success)
+OK   desktop: en contact form renders
+OK   desktop: en contact page has no horizontal overflow — 0
+OK   desktop: de contact form renders
+OK   desktop: de contact page has no horizontal overflow — 0
+OK   desktop: teacher register CTA links to register page — http://localhost:4173/SONARIA-Website/ja/teachers/register/
+OK   desktop: register page has no horizontal overflow — 0
+OK   desktop: register form has no fee field
+OK   desktop: ja list page static HTML has h1 — 200
+OK   desktop: ja list page shows one h1 after load
+OK   desktop: ja list page has no horizontal overflow — 0
+OK   desktop: en list page static HTML has h1 — 200
+OK   desktop: en list page shows one h1 after load
+OK   desktop: en list page has no horizontal overflow — 0
+OK   desktop: the filter panel is gone
+OK   desktop: library browse sections folded
+OK   desktop: scores page has 1 AdSense slot at the bottom
+OK   desktop: score facets (viola × string quartet) — http://localhost:4173/SONARIA-Website/ja/scores/?topic=string-quartet&inst=viola → 117 弦楽四重奏|ヴィオラ
+OK   desktop: scores page has no horizontal overflow — 0
+OK   desktop: ja score topics fit in 9 banners
+OK   desktop: en score topics fit in 9 banners
+OK   desktop: de score topics fit in 9 banners
+OK   desktop: fr score topics fit in 9 banners
+OK   desktop: es score topics fit in 9 banners
+OK   desktop: it score topics fit in 9 banners
+OK   desktop: topic banner puts its name in the search box and filters — http://localhost:4173/SONARIA-Website/ja/scores/?topic=cello 26 → 現在 26 作品を表示中（全 403 作品）
+OK   desktop: search box and results are both in view after the banner — 119 / 148.40625 / 334.90625
+OK   desktop: banners are folded while searching
+OK   desktop: the pressed banner is marked
+OK   desktop: another banner replaces the word — ピアノ曲
+OK   desktop: clearing the typed word widens the results at once — 13 → 42 http://localhost:4173/SONARIA-Website/ja/scores/?topic=piano
+OK   desktop: removing the word brings the banners back — http://localhost:4173/SONARIA-Website/ja/scores/
+OK   desktop: half-typed text does not empty the banner result — 26
+OK   desktop: a half-typed condition does not empty the banner result — 118
+OK   desktop: the page link resets the search — http://localhost:4173/SONARIA-Website/ja/scores/ 403
+OK   desktop: opening with a query shows the results first — 119 / 375.90625 / 900
+OK   desktop: opening without a query stays at the top
+OK   desktop: scores initial shows all works — 全 403 作品
+OK   desktop: filtered count states total — 現在 122 作品を表示中（全 403 作品）
+OK   desktop: typed conditions line up in the search box — バロック|演奏人数: 4人 http://localhost:4173/SONARIA-Website/ja/scores/?players=4&era=baroque
+OK   desktop: removing one condition keeps the other — http://localhost:4173/SONARIA-Website/ja/scores/?players=4
+OK   desktop: zero results guidance
+OK   desktop: show all resets to all works — 全 403 作品 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   desktop: back-to-top appears after scrolling
+OK   desktop: back-to-top scrolls to top — 4
+OK   desktop: booking labels say full name or kana, middle 4 digits
+OK   desktop: lesson booking allows up to 5 dates — 6 clicked: 5 / 5 日を選択中選べるのは 5 日までです
+OK   desktop: lesson booking default range is 10:00〜22:00 — 10:00〜22:00
+時間を変える
+OK   desktop: empty name/code shows the identity message near the fields
+OK   desktop: 3-digit code shows the identity message and keeps input
+OK   desktop: range sheet has start/end wheels (44px rows) — 44
+OK   desktop: range sheet opens at the current values — 10:00 / 22:00
+OK   desktop: range wheel changes the start — 10:30〜22:00
+時間を変える
+OK   desktop: choosing in the sheet does not scroll the page — 1109 → 1109
+OK   desktop: editing the code clears the identity message
+OK   desktop: lesson booking shows a confirmation step
+OK   desktop: registration asks for furigana
+OK   desktop: registration asks new or current student
+OK   desktop: ja registration without dates shows what is missing
+OK   desktop: en registration without dates shows what is missing
+OK   desktop: /en/lessons/book/ loads — 200
+OK   desktop: lesson manage removes the key from the address bar — http://localhost:4173/SONARIA-Website/ja/lessons/manage/
+OK   desktop: lesson manage is noindex/nofollow and sends no referrer
+OK   desktop: lesson manage loads no analytics tag
+OK   desktop: lesson manage shows the lesson and both actions
+OK   desktop: lesson manage has no horizontal overflow — 0
+OK   desktop: lesson manage asks before cancelling
+OK   desktop: lesson manage requires a preferred date
+OK   desktop: lesson manage change is received
+OK   desktop: lesson day offers only cancelling
+OK   desktop: lesson day cancel warns it counts as one lesson
+OK   desktop: lesson day cancel is received and counted
+OK   desktop: offer lists the choices from the first, taken ones disabled
+OK   desktop: offer has no horizontal overflow — 0
+OK   desktop: offer asks to choose first
+OK   desktop: none of the choices leads to sending preferred dates
+OK   desktop: choosing a time settles it
+OK   desktop: settled page does not promise an email
+OK   desktop: the settled heading is visible — 436.40625
+OK   desktop: withdrawn offer says the booking stays
+OK   desktop: lesson manage shows a pending change
+OK   desktop: cancelled lesson says so
+OK   desktop: past lesson says so
+OK   desktop: replaced lesson points to the new email
+OK   desktop: lesson manage with a bad link says so
+OK   desktop: lesson manage without a link explains how to open it
+OK   desktop: /en/lessons/manage/ loads — 200
+OK   desktop: page title size is the same on all nav pages — ["34px"]
+OK   desktop: header image height is the same on all nav pages — [192]
+OK   desktop: header width is the same on all nav pages — [1152]
+FAIL desktop: header top spacing is the same on all nav pages — [265,212]
+OK   desktop: music services cards have loaded photos — 4
+OK   desktop: nav label has no "Open"
+OK   desktop: music services has no horizontal overflow — 0
+OK   desktop: de work facts headings do not overflow
+OK   desktop: de work key in German — F-Dur
+OK   desktop: /ja/scores/beethoven-violin-sonata-5/ loads — 200
+OK   desktop: /ja/scores/tchaikovsky-serenade-for-strings/ loads — 200
+OK   desktop: /ja/composers/beethoven/ loads — 200
+OK   desktop: /ja/composers/ loads — 200
+OK   desktop: /ja/scores/category/string-quartet/ loads — 200
+OK   desktop: /ja/scores/haydn-string-quartets-op20/ loads — 200
+OK   desktop: PDF download points to release asset — https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Beethoven_Violin-Sonata-No5-Op24_Violin.pdf
+OK   desktop: work page has exactly 1 Amazon slot — 1
+OK   desktop: Amazon link has tag and sponsored rel — https://www.amazon.co.jp/s?k=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3+%E6%A5%BD%E8%AD%9C+%E5%8E%9F%E5%85%B8%E7%89%88&tag=mukkoo-22 sponsored nofollow noopener noreferrer
+OK   desktop: Amazon slot is at the bottom (after downloads and related works)
+OK   desktop: work page has 1 ad slot (preview) — 1
+OK   desktop: ad slot labelled 広告
+OK   desktop: ad slot is after downloads + sources and before Amazon
+OK   desktop: work page shows summary
+OK   desktop: work facts include contents and printing
+OK   desktop: FAQ section removed
+OK   desktop: en work page shows summary and original title
+OK   desktop: /ja/composers/beethoven/ has 1 AdSense slot (preview)
+OK   desktop: /ja/scores/category/string-quartet/ has 1 AdSense slot (preview)
+OK   desktop: privacy policy covers GA4, AdSense and Amazon
+OK   desktop: privacy policy covers Stripe and attachments
+OK   desktop: footer links to the commerce notice
+OK   desktop: commerce notice has seller, refund policy and disclosure-on-request
+OK   desktop: English commerce notice says Japanese prevails
+OK   desktop: ja profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: ja profile has no horizontal overflow — 0
+OK   desktop: en profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: en profile has no horizontal overflow — 0
+OK   desktop: de profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   desktop: de profile has no horizontal overflow — 0
+OK   desktop: ja profile links to ja business page
+OK   desktop: ja footer links to ja business page
+FAIL desktop: ja header has no business link
+OK   desktop: en profile links to en business page
+OK   desktop: en footer links to en business page
+FAIL desktop: en header has no business link
+OK   desktop: de profile links to en business page
+OK   desktop: de footer links to en business page
+FAIL desktop: de header has no business link
+OK   desktop: ja business/ has a heading
+OK   desktop: ja business/ has no horizontal overflow — 0
+OK   desktop: ja business/ has no purchase or application path — 0
+OK   desktop: ja business/dx/ has a heading
+OK   desktop: ja business/dx/ has no horizontal overflow — 0
+OK   desktop: ja business/dx/ has no purchase or application path — 0
+OK   desktop: ja business/dx/ shows product status
+OK   desktop: ja business/dx/ links to contact page
+OK   desktop: en business/ has a heading
+OK   desktop: en business/ has no horizontal overflow — 0
+OK   desktop: en business/ has no purchase or application path — 0
+OK   desktop: en business/dx/ has a heading
+OK   desktop: en business/dx/ has no horizontal overflow — 0
+OK   desktop: en business/dx/ has no purchase or application path — 0
+OK   desktop: en business/dx/ shows product status
+OK   desktop: en business/dx/ links to contact page
+OK   desktop: ja business/web/ has a heading
+OK   desktop: ja business/web/ has no horizontal overflow — 0
+OK   desktop: en business/web/ has a heading
+OK   desktop: en business/web/ has no horizontal overflow — 0
+OK   desktop: ja business/web/personal/ has a heading
+OK   desktop: ja business/web/personal/ has no horizontal overflow — 0
+OK   desktop: en business/web/personal/ has a heading
+OK   desktop: en business/web/personal/ has no horizontal overflow — 0
+OK   desktop: ja business/web/company/ has a heading
+OK   desktop: ja business/web/company/ has no horizontal overflow — 0
+OK   desktop: en business/web/company/ has a heading
+OK   desktop: en business/web/company/ has no horizontal overflow — 0
+OK   desktop: ja business/web/company/guide/ has a heading
+OK   desktop: ja business/web/company/guide/ has no horizontal overflow — 0
+OK   desktop: ja business/web/advisory/ has a heading
+OK   desktop: ja business/web/advisory/ has no horizontal overflow — 0
+OK   desktop: en business/web/advisory/ has a heading
+OK   desktop: en business/web/advisory/ has no horizontal overflow — 0
+OK   desktop: ja business/web/ads/ has a heading
+OK   desktop: ja business/web/ads/ has no horizontal overflow — 0
+OK   desktop: en business/web/ads/ has a heading
+OK   desktop: en business/web/ads/ has no horizontal overflow — 0
+OK   desktop: web entry links to advisory and ads
+OK   desktop: web entry shows one distinct photo per card — [{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-personal","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-company","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-lp-consult","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-ads","ok":true}]
+OK   desktop: advisory LP has the pricing section
+OK   desktop: ads page has no payment path
+OK   desktop: ads page links only to the ad application
+OK   desktop: ads page links to the ad terms
+OK   desktop: /ja/business/web/ads/apply/ loads
+OK   desktop: ad apply form has no image field
+OK   desktop: ad apply form lists 11 categories
+OK   desktop: /ja/legal/ads/ loads
+OK   desktop: /ja/legal/advisory/ loads
+OK   desktop: /ja/business/web/support/apply/ loads
+OK   desktop: /ja/legal/support/ loads
+OK   desktop: company feature chip toggles on
+OK   desktop: company feature chip toggles off
+OK   desktop: old /ja/business/web/templates/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   desktop: old /ja/business/web/consult/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/company/#estimate
+OK   desktop: recording Vn2+Va1+Vc1 = ¥41,000 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.0 合計 ¥41,000
+OK   desktop: recording next-day = ¥49,200 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.2 合計 ¥49,200
+OK   desktop: bowing prefill from score page
+OK   desktop: bowing set 1 page = ¥1,500 — 運指＋運弓 ¥1,500 × 1ページ ¥1,500 基本料金 ¥1,500 納期係数 ×1.0 合計 ¥1,500
+OK   desktop: submission shows not-connected
+OK   desktop: apply has no lesson tab — 運指・運弓付け / 録音
+OK   desktop: apply page has no horizontal overflow — 0
+OK   desktop: lessons page leads to student registration, no trial
+OK   desktop: no page errors
+OK   desktop: web apply starts with card
+OK   desktop: web apply card note
+OK   desktop: web apply bank note
+OK   desktop: web apply has no horizontal overflow — 0
+OK   desktop: web apply confirm shows the chosen payment
+OK   desktop: web apply never shows bank details
+OK   desktop: questionnaire removes the key from the address bar — http://localhost:4173/SONARIA-Website/ja/business/web/apply/questions/
+OK   desktop: questionnaire is noindex/nofollow and sends no referrer
+OK   desktop: questionnaire loads no analytics tag
+OK   desktop: questionnaire warns not to write passwords
+OK   desktop: questionnaire has no horizontal overflow — 0
+OK   desktop: questionnaire account and advice options fit on one line
+OK   desktop: questionnaire audience placeholder is not cut off — ok
+OK   desktop: questionnaire blocks an empty answer
+OK   desktop: answered questionnaire shows the summary
+OK   desktop: confirmed questionnaire is read-only
+OK   desktop: questionnaire without a link explains how to open it
+OK   desktop: questionnaire with a bad link says so
+OK   desktop: no way into the score list from the menu or a work page
+OK   desktop: list shows the part kept on the device
+OK   desktop: share link carries items and names — http://localhost:4173/SONARIA-Website/ja/list/?i=accolay-violin-concerto-1%7Eold-site%7Epiano%7E1st+%E3%83%86%E3%82%B9%E3%83%88
+OK   desktop: shared list opens read-only
+OK   desktop: shared list has a download
+OK   desktop: shared list has the ad slot at the bottom
+OK   desktop: tuner page has two play buttons
+OK   desktop: only one of tuner and metronome plays — true,false
+FAIL desktop: header panels have the same height
+OK   desktop: /ja/legal/scores/ loads — 200
+OK   desktop: /en/legal/scores/ loads — 200
+OK   desktop: /de/legal/scores/ loads — 200
+OK   desktop: /fr/legal/scores/ loads — 200
+OK   desktop: /es/legal/scores/ loads — 200
+OK   desktop: /it/legal/scores/ loads — 200
+OK   desktop: footer links to score terms
+OK   desktop: share buttons on /ja/
+OK   desktop: share buttons on /ja/scores/
+OK   desktop: share buttons on /ja/about/
+OK   desktop: share buttons on /en/tools/tuner/
+OK   mobile: ja home has no horizontal overflow — 0
+OK   mobile: ja home has one tuner banner and no removed rows
+OK   mobile: en home has no horizontal overflow — 0
+OK   mobile: en home has one tuner banner and no removed rows
+OK   mobile: de home has no horizontal overflow — 0
+OK   mobile: de home has one tuner banner and no removed rows
+OK   mobile: fr home has no horizontal overflow — 0
+OK   mobile: fr home has one tuner banner and no removed rows
+OK   mobile: es home has no horizontal overflow — 0
+OK   mobile: es home has one tuner banner and no removed rows
+OK   mobile: it home has no horizontal overflow — 0
+OK   mobile: it home has one tuner banner and no removed rows
+OK   mobile: language dropdown lists 6 languages — 6
+OK   mobile: sticky header has background — rgb(255, 255, 255)
+OK   mobile: hero thumb moves to slide 3
+OK   mobile: exactly one active slide — active=1
+FAIL section top-and-header stopped at line 138 — locator.click: Timeout 5000ms exceeded.
+OK   mobile: autocomplete shows suggestions — options=10
+OK   mobile: autocomplete input is a combobox
+OK   mobile: autocomplete closes on Escape
+OK   mobile: autocomplete arrow selects option
+OK   mobile: picking a composer does not search — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: picked composer becomes a chip — ベートーヴェン
+OK   mobile: forms are suggested next
+OK   mobile: picking a form does not search — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: work numbers listed in order (recorded only) — 第1番 ヘ長調,第2番 ト長調,第3番 ニ長調,第4番 ハ短調,第5番 イ長調,第6番 変ロ長調,第7番 ヘ長調《ラズモフスキー第1番》,第8番 ホ短調《ラズモフスキー第2番》,第9番 ハ長調《ラズモフスキー第3番》,第10番 変ホ長調《ハープ》,第11番 ヘ短調《セリオーソ》,第12番 変ホ長調,第13番 変ロ長調,第14番 嬰ハ短調,第15番 イ短調,第16番 ヘ長調
+OK   mobile: three chips in the input — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   mobile: home shows the result in place — http://localhost:4173/SONARIA-Website/ja/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6 → 1
+OK   mobile: the result is Op.18 No.6
+OK   mobile: the scores page gives the same result for the same query — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6 1
+OK   mobile: removing a form chip also removes the work — ベートーヴェン
+OK   mobile: removing a chip updates the results at once — 40 http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven
+OK   mobile: removing a chip leaves the suggestions closed
+OK   mobile: mid-way selection keeps results — 40
+OK   mobile: typed number + Enter selects that work and searches — http://localhost:4173/SONARIA-Website/ja/scores/?kind=violin-sonata&composer=beethoven&work=beethoven-violin-sonata-9
+OK   mobile: nickname shown in the chip — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   mobile: Backspace removes the last chips — ベートーヴェン
+OK   mobile: composer-only search — http://localhost:4173/SONARIA-Website/ja/scores/?composer=beethoven → 40
+OK   mobile: a chip without text does not open the suggestions
+OK   mobile: suggestion list scrolls by itself — scrollable=true top=300
+OK   mobile: scrolling the list does not pick or search — ベートーヴェン|弦楽四重奏曲 40
+OK   mobile: composer query suggests its forms — 曲種
+ショパン — バラード
+4作品
+OK   mobile: form suggestion only adds chips — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: Enter searches with the chips on the home page — http://localhost:4173/SONARIA-Website/ja/?kind=ballade&composer=chopin → 4
+OK   mobile: empty focus shows top composers
+OK   mobile: nickname query lists the work
+OK   mobile: nickname suggestion selects the work — ベートーヴェン|ヴァイオリン・ソナタ|第9番 イ長調《クロイツェル》 Op.47
+OK   mobile: typing does not search by itself — 403
+OK   mobile: multi-word hiragana search finds ballades — 4 http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%81%97%E3%82%87%E3%81%B1%E3%82%93+%E3%81%B0%E3%82%89%E3%83%BC%E3%81%A9
+OK   mobile: typo suggests did-you-mean
+OK   mobile: zero results offer did-you-mean
+OK   mobile: did-you-mean filters by the composer — http://localhost:4173/SONARIA-Website/ja/scores/?composer=chopin
+OK   mobile: English work number label — No. 6 in B-flat major
+Op.18-6
+OK   mobile: English search with chips — http://localhost:4173/SONARIA-Website/en/scores/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   mobile: home shows no result list before searching — http://localhost:4173/SONARIA-Website/ja/?utm_source=test
+OK   mobile: home banner puts its name in the search box — 弦楽四重奏
+OK   mobile: home banner shows results in place — http://localhost:4173/SONARIA-Website/ja/?utm_source=test&topic=string-quartet 118 → 118
+OK   mobile: the cursor is in the search box after the banner — score-q
+OK   mobile: suggestions stay closed until something is typed
+OK   mobile: one letter opens the suggestions of that ensemble — 作曲家
+ベートーヴェン
+16作品
+ヴェルディ
+1作品
+OK   mobile: deleting the letter closes the suggestions and keeps the banner
+OK   mobile: home has no composer list
+OK   mobile: clear button stays beside the input — {"x":170,"y":195.640625,"width":119,"height":32} / {"x":295,"y":189.640625,"width":44,"height":44}
+OK   mobile: the logo resets the home search — http://localhost:4173/SONARIA-Website/ja/
+OK   mobile: back brings the result again — http://localhost:4173/SONARIA-Website/ja/?utm_source=test&topic=string-quartet 118
+OK   mobile: home shows the zero-result guidance
+OK   mobile: composer name narrows the banner result — 16 / 16
+OK   mobile: typing the same words gives the same result — http://localhost:4173/SONARIA-Website/ja/scores/?q=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3&topic=string-quartet → 16
+FAIL section quick-search stopped at line 418 — page.selectOption: Timeout 5000ms exceeded.
+OK   mobile: /ja/scores/ loads — 200
+OK   mobile: /ja/bowing/ loads — 200
+OK   mobile: /ja/lessons/ loads — 200
+OK   mobile: /ja/recording/ loads — 200
+OK   mobile: /ja/performance/ loads — 200
+OK   mobile: /ja/community/ loads — 200
+OK   mobile: /ja/profile/ loads — 200
+OK   mobile: /ja/about/ loads — 200
+OK   mobile: /ja/contact/ loads — 200
+OK   mobile: /ja/legal/privacy/ loads — 200
+OK   mobile: /ja/services/music/ loads — 200
+OK   mobile: form stepper starts at input — 1入力（いまここ）
+OK   mobile: performance form blocks empty submit
+OK   mobile: form stepper moves to review — 2確認（いまここ）
+OK   mobile: performance form shows not-connected (no fake success)
+OK   mobile: stepper does not claim done when not sent — 2確認（いまここ）
+OK   mobile: contact page has no horizontal overflow — 0
+OK   mobile: contact form has no payment fields
+OK   mobile: contact form blocks empty submit
+OK   mobile: business consult preselects topic
+OK   mobile: contact form shows not-connected (no fake success)
+OK   mobile: en contact form renders
+OK   mobile: en contact page has no horizontal overflow — 0
+OK   mobile: de contact form renders
+OK   mobile: de contact page has no horizontal overflow — 0
+OK   mobile: teacher register CTA links to register page — http://localhost:4173/SONARIA-Website/ja/teachers/register/
+OK   mobile: register page has no horizontal overflow — 0
+OK   mobile: register form has no fee field
+OK   mobile: ja list page static HTML has h1 — 200
+OK   mobile: ja list page shows one h1 after load
+OK   mobile: ja list page has no horizontal overflow — 0
+OK   mobile: en list page static HTML has h1 — 200
+OK   mobile: en list page shows one h1 after load
+OK   mobile: en list page has no horizontal overflow — 0
+OK   mobile: the filter panel is gone
+OK   mobile: library browse sections folded
+OK   mobile: scores page has 1 AdSense slot at the bottom
+OK   mobile: score facets (viola × string quartet) — http://localhost:4173/SONARIA-Website/ja/scores/?topic=string-quartet&inst=viola → 117 弦楽四重奏|ヴィオラ
+OK   mobile: scores page has no horizontal overflow — 0
+OK   mobile: ja score topics fit in 9 banners
+OK   mobile: en score topics fit in 9 banners
+OK   mobile: de score topics fit in 9 banners
+OK   mobile: fr score topics fit in 9 banners
+OK   mobile: es score topics fit in 9 banners
+OK   mobile: it score topics fit in 9 banners
+OK   mobile: ja score topics fit at 320px —  0
+OK   mobile: de score topics fit at 320px —  0
+OK   mobile: topic banner puts its name in the search box and filters — http://localhost:4173/SONARIA-Website/ja/scores/?topic=cello 26 → 現在 26 作品を表示中（全 403 作品）
+OK   mobile: search box and results are both in view after the banner — 157.75 / 196.15625 / 382.65625
+OK   mobile: banners are folded while searching
+OK   mobile: the pressed banner is marked
+OK   mobile: another banner replaces the word — ピアノ曲
+OK   mobile: clearing the typed word widens the results at once — 13 → 42 http://localhost:4173/SONARIA-Website/ja/scores/?topic=piano
+OK   mobile: removing the word brings the banners back — http://localhost:4173/SONARIA-Website/ja/scores/
+OK   mobile: half-typed text does not empty the banner result — 26
+OK   mobile: a half-typed condition does not empty the banner result — 118
+OK   mobile: the page link resets the search — http://localhost:4173/SONARIA-Website/ja/scores/ 403
+OK   mobile: opening with a query shows the results first — 157.75 / 378.65625 / 844
+OK   mobile: opening without a query stays at the top
+OK   mobile: scores initial shows all works — 全 403 作品
+OK   mobile: filtered count states total — 現在 122 作品を表示中（全 403 作品）
+OK   mobile: typed conditions line up in the search box — バロック|演奏人数: 4人 http://localhost:4173/SONARIA-Website/ja/scores/?players=4&era=baroque
+OK   mobile: removing one condition keeps the other — http://localhost:4173/SONARIA-Website/ja/scores/?players=4
+OK   mobile: zero results guidance
+OK   mobile: show all resets to all works — 全 403 作品 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   mobile: back-to-top appears after scrolling
+OK   mobile: back-to-top scrolls to top — 4
+OK   mobile: booking labels say full name or kana, middle 4 digits
+OK   mobile: lesson booking allows up to 5 dates — 6 clicked: 5 / 5 日を選択中選べるのは 5 日までです
+OK   mobile: lesson booking default range is 10:00〜22:00 — 10:00〜22:00
+時間を変える
+OK   mobile: empty name/code shows the identity message near the fields
+OK   mobile: 3-digit code shows the identity message and keeps input
+OK   mobile: range sheet has start/end wheels (44px rows) — 44
+OK   mobile: range sheet sits at the bottom and fits the screen — {"bottom":844,"top":455,"width":390}
+OK   mobile: range sheet opens at the current values — 10:00 / 22:00
+OK   mobile: range wheel changes the start — 10:30〜22:00
+時間を変える
+OK   mobile: choosing in the sheet does not scroll the page — 1207 → 1207
+OK   mobile: editing the code clears the identity message
+OK   mobile: lesson booking shows a confirmation step
+OK   mobile: registration asks for furigana
+OK   mobile: registration asks new or current student
+OK   mobile: ja registration without dates shows what is missing
+OK   mobile: en registration without dates shows what is missing
+OK   mobile: /en/lessons/book/ loads — 200
+OK   mobile: lesson manage removes the key from the address bar — http://localhost:4173/SONARIA-Website/ja/lessons/manage/
+OK   mobile: lesson manage is noindex/nofollow and sends no referrer
+OK   mobile: lesson manage loads no analytics tag
+OK   mobile: lesson manage shows the lesson and both actions
+OK   mobile: lesson manage has no horizontal overflow — 0
+OK   mobile: lesson manage asks before cancelling
+OK   mobile: lesson manage requires a preferred date
+OK   mobile: lesson manage change is received
+OK   mobile: lesson day offers only cancelling
+OK   mobile: lesson day cancel warns it counts as one lesson
+OK   mobile: lesson day cancel is received and counted
+OK   mobile: offer lists the choices from the first, taken ones disabled
+OK   mobile: offer has no horizontal overflow — 0
+OK   mobile: offer asks to choose first
+OK   mobile: none of the choices leads to sending preferred dates
+OK   mobile: choosing a time settles it
+OK   mobile: settled page does not promise an email
+OK   mobile: the settled heading is visible — 407.90625
+OK   mobile: withdrawn offer says the booking stays
+OK   mobile: lesson manage shows a pending change
+OK   mobile: cancelled lesson says so
+OK   mobile: past lesson says so
+OK   mobile: replaced lesson points to the new email
+OK   mobile: lesson manage with a bad link says so
+OK   mobile: lesson manage without a link explains how to open it
+OK   mobile: /en/lessons/manage/ loads — 200
+OK   mobile: page title size is the same on all nav pages — ["24px"]
+OK   mobile: header image height is the same on all nav pages — [119]
+OK   mobile: header width is the same on all nav pages — [358]
+FAIL mobile: header top spacing is the same on all nav pages — [295,309,242,256]
+OK   mobile: music services cards have loaded photos — 4
+OK   mobile: nav label has no "Open"
+OK   mobile: music services has no horizontal overflow — 0
+OK   mobile: de work facts headings do not overflow
+OK   mobile: de work key in German — F-Dur
+OK   mobile: /ja/scores/beethoven-violin-sonata-5/ loads — 200
+OK   mobile: /ja/scores/tchaikovsky-serenade-for-strings/ loads — 200
+OK   mobile: /ja/composers/beethoven/ loads — 200
+OK   mobile: /ja/composers/ loads — 200
+OK   mobile: /ja/scores/category/string-quartet/ loads — 200
+OK   mobile: /ja/scores/haydn-string-quartets-op20/ loads — 200
+OK   mobile: PDF download points to release asset — https://github.com/mukkoo0701office-max/SONARIA-Website/releases/download/scores-v1/Beethoven_Violin-Sonata-No5-Op24_Violin.pdf
+OK   mobile: work page has exactly 1 Amazon slot — 1
+OK   mobile: Amazon link has tag and sponsored rel — https://www.amazon.co.jp/s?k=%E3%83%99%E3%83%BC%E3%83%88%E3%83%BC%E3%83%B4%E3%82%A7%E3%83%B3+%E6%A5%BD%E8%AD%9C+%E5%8E%9F%E5%85%B8%E7%89%88&tag=mukkoo-22 sponsored nofollow noopener noreferrer
+OK   mobile: Amazon slot is at the bottom (after downloads and related works)
+OK   mobile: work page has 1 ad slot (preview) — 1
+OK   mobile: ad slot labelled 広告
+OK   mobile: ad slot is after downloads + sources and before Amazon
+OK   mobile: work page shows summary
+OK   mobile: work facts include contents and printing
+OK   mobile: FAQ section removed
+OK   mobile: en work page shows summary and original title
+OK   mobile: /ja/composers/beethoven/ has 1 AdSense slot (preview)
+OK   mobile: /ja/scores/category/string-quartet/ has 1 AdSense slot (preview)
+OK   mobile: privacy policy covers GA4, AdSense and Amazon
+OK   mobile: privacy policy covers Stripe and attachments
+OK   mobile: footer links to the commerce notice
+OK   mobile: commerce notice has seller, refund policy and disclosure-on-request
+OK   mobile: English commerce notice says Japanese prevails
+OK   mobile: ja profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: ja profile has no horizontal overflow — 0
+OK   mobile: en profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: en profile has no horizontal overflow — 0
+OK   mobile: de profile has note and X links — https://note.com/2108113 me noopener noreferrer | https://x.com/2108113 me noopener noreferrer
+OK   mobile: de profile has no horizontal overflow — 0
+OK   mobile: ja profile links to ja business page
+OK   mobile: ja footer links to ja business page
+FAIL mobile: ja header has no business link
+OK   mobile: en profile links to en business page
+OK   mobile: en footer links to en business page
+FAIL mobile: en header has no business link
+OK   mobile: de profile links to en business page
+OK   mobile: de footer links to en business page
+FAIL mobile: de header has no business link
+OK   mobile: ja business/ has a heading
+OK   mobile: ja business/ has no horizontal overflow — 0
+OK   mobile: ja business/ has no purchase or application path — 0
+OK   mobile: ja business/dx/ has a heading
+OK   mobile: ja business/dx/ has no horizontal overflow — 0
+OK   mobile: ja business/dx/ has no purchase or application path — 0
+OK   mobile: ja business/dx/ shows product status
+OK   mobile: ja business/dx/ links to contact page
+OK   mobile: en business/ has a heading
+OK   mobile: en business/ has no horizontal overflow — 0
+OK   mobile: en business/ has no purchase or application path — 0
+OK   mobile: en business/dx/ has a heading
+OK   mobile: en business/dx/ has no horizontal overflow — 0
+OK   mobile: en business/dx/ has no purchase or application path — 0
+OK   mobile: en business/dx/ shows product status
+OK   mobile: en business/dx/ links to contact page
+OK   mobile: ja business/web/ has a heading
+OK   mobile: ja business/web/ has no horizontal overflow — 0
+OK   mobile: en business/web/ has a heading
+OK   mobile: en business/web/ has no horizontal overflow — 0
+OK   mobile: ja business/web/personal/ has a heading
+OK   mobile: ja business/web/personal/ has no horizontal overflow — 0
+OK   mobile: en business/web/personal/ has a heading
+OK   mobile: en business/web/personal/ has no horizontal overflow — 0
+OK   mobile: ja business/web/company/ has a heading
+OK   mobile: ja business/web/company/ has no horizontal overflow — 0
+OK   mobile: en business/web/company/ has a heading
+OK   mobile: en business/web/company/ has no horizontal overflow — 0
+OK   mobile: ja business/web/company/guide/ has a heading
+OK   mobile: ja business/web/company/guide/ has no horizontal overflow — 0
+OK   mobile: ja business/web/advisory/ has a heading
+OK   mobile: ja business/web/advisory/ has no horizontal overflow — 0
+OK   mobile: en business/web/advisory/ has a heading
+OK   mobile: en business/web/advisory/ has no horizontal overflow — 0
+OK   mobile: ja business/web/ads/ has a heading
+OK   mobile: ja business/web/ads/ has no horizontal overflow — 0
+OK   mobile: en business/web/ads/ has a heading
+OK   mobile: en business/web/ads/ has no horizontal overflow — 0
+OK   mobile: web entry links to advisory and ads
+OK   mobile: web entry shows one distinct photo per card — [{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-personal","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-company","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-lp-consult","ok":true},{"src":"http://localhost:4173/SONARIA-Website/images/site/web-entry-ads","ok":true}]
+OK   mobile: advisory LP has the pricing section
+OK   mobile: ads page has no payment path
+OK   mobile: ads page links only to the ad application
+OK   mobile: ads page links to the ad terms
+OK   mobile: /ja/business/web/ads/apply/ loads
+OK   mobile: ad apply form has no image field
+OK   mobile: ad apply form lists 11 categories
+OK   mobile: /ja/legal/ads/ loads
+OK   mobile: /ja/legal/advisory/ loads
+OK   mobile: /ja/business/web/support/apply/ loads
+OK   mobile: /ja/legal/support/ loads
+OK   mobile: company feature chip toggles on
+OK   mobile: company feature chip toggles off
+OK   mobile: old /ja/business/web/templates/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   mobile: old /ja/business/web/consult/ moves on — http://localhost:4173/SONARIA-Website/ja/business/web/company/#estimate
+OK   mobile: recording Vn2+Va1+Vc1 = ¥41,000 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.0 合計 ¥41,000
+OK   mobile: recording next-day = ¥49,200 — ヴァイオリン ¥9,000 × 2 ¥18,000 ヴィオラ ¥9,000 × 1 ¥9,000 チェロ（外注） ¥14,000 × 1 ¥14,000 基本料金 ¥41,000 納期係数 ×1.2 合計 ¥49,200
+OK   mobile: bowing prefill from score page
+OK   mobile: bowing set 1 page = ¥1,500 — 運指＋運弓 ¥1,500 × 1ページ ¥1,500 基本料金 ¥1,500 納期係数 ×1.0 合計 ¥1,500
+OK   mobile: submission shows not-connected
+OK   mobile: apply has no lesson tab — 運指・運弓付け / 録音
+OK   mobile: apply page has no horizontal overflow — 0
+OK   mobile: lessons page leads to student registration, no trial
+OK   mobile: no page errors
+OK   mobile: web apply starts with card
+OK   mobile: web apply card note
+OK   mobile: web apply bank note
+OK   mobile: web apply has no horizontal overflow — 0
+OK   mobile: web apply confirm shows the chosen payment
+OK   mobile: web apply never shows bank details
+OK   mobile: questionnaire removes the key from the address bar — http://localhost:4173/SONARIA-Website/ja/business/web/apply/questions/
+OK   mobile: questionnaire is noindex/nofollow and sends no referrer
+OK   mobile: questionnaire loads no analytics tag
+OK   mobile: questionnaire warns not to write passwords
+OK   mobile: questionnaire has no horizontal overflow — 0
+OK   mobile: questionnaire account and advice options fit on one line
+OK   mobile: questionnaire audience placeholder is not cut off — ok
+OK   mobile: questionnaire blocks an empty answer
+OK   mobile: answered questionnaire shows the summary
+OK   mobile: confirmed questionnaire is read-only
+OK   mobile: questionnaire without a link explains how to open it
+OK   mobile: questionnaire with a bad link says so
+OK   mobile: no way into the score list from the menu or a work page
+OK   mobile: list shows the part kept on the device
+OK   mobile: share link carries items and names — http://localhost:4173/SONARIA-Website/ja/list/?i=accolay-violin-concerto-1%7Eold-site%7Epiano%7E1st+%E3%83%86%E3%82%B9%E3%83%88
+OK   mobile: shared list opens read-only
+OK   mobile: shared list has a download
+OK   mobile: shared list has the ad slot at the bottom
+OK   mobile: tuner page has two play buttons
+OK   mobile: only one of tuner and metronome plays — true,false
+FAIL mobile: header panels have the same height
+OK   mobile: /ja/legal/scores/ loads — 200
+OK   mobile: /en/legal/scores/ loads — 200
+OK   mobile: /de/legal/scores/ loads — 200
+OK   mobile: /fr/legal/scores/ loads — 200
+OK   mobile: /es/legal/scores/ loads — 200
+OK   mobile: /it/legal/scores/ loads — 200
+OK   mobile: footer links to score terms
+OK   mobile: share buttons on /ja/
+OK   mobile: share buttons on /ja/scores/
+OK   mobile: share buttons on /ja/about/
+OK   mobile: share buttons on /en/tools/tuner/
+OK   iphone: tapping through stages does not navigate —  http://localhost:4173/SONARIA-Website/ja/
+OK   iphone: chips after taps — ベートーヴェン|弦楽四重奏曲|第6番 変ロ長調 Op.18-6
+OK   iphone: search shows the work on the home page — http://localhost:4173/SONARIA-Website/ja/?kind=string-quartet&composer=beethoven&work=beethoven-string-quartet-6
+OK   iphone: the search box is focused inside the tap — click
+OK   iphone: banner tap fills the search box — 弦楽四重奏
+OK   iphone keyboard home: the box is at the top and the first result is in view — {"box":23.640625,"header":-1144.25,"count":232.640625,"first":320.640625,"h":410}
+OK   iphone keyboard home: the suggestions fit above the keyboard — {"top":71.640625,"bottom":291.640625,"list":115,"all":115,"h":410}
+OK   iphone keyboard home: the header comes back after typing
+OK   iphone keyboard home: coming back from another app does not move the page — 2002 / 2002 / 0
+OK   iphone keyboard scores: the box is at the top and the first result is in view — {"box":24.15625,"header":-370.25,"count":255.65625,"first":343.65625,"h":410}
+OK   iphone keyboard scores: the suggestions fit above the keyboard — {"top":72.15625,"bottom":292.15625,"list":115,"all":115,"h":410}
+OK   iphone keyboard scores: the header comes back after typing
+OK   iphone keyboard scores: coming back from another app does not move the page — 1228 / 1228 / 0
+OK   iphone: suggestion list scrolls with a finger — scrollable=true top=227
+OK   iphone: list scroll does not move the page — 684 → 684
+OK   iphone: list scroll does not pick or search — ベートーヴェン|弦楽四重奏曲 403 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   iphone: picking a work keeps results until search — 403 http://localhost:4173/SONARIA-Website/ja/scores/
+OK   iphone: chip × removes only that chip — ベートーヴェン|弦楽四重奏曲
+OK   iphone: partial search (composer + form) — http://localhost:4173/SONARIA-Website/ja/scores/?kind=string-quartet&composer=beethoven → 16
+OK   iphone: no page errors
+OK   320: /ja/business/web/ has no horizontal overflow — 0
+OK   320: /ja/business/web/advisory/ has no horizontal overflow — 0
+OK   320: /en/business/web/advisory/ has no horizontal overflow — 0
+OK   320: /ja/business/web/ads/ has no horizontal overflow — 0
+OK   320: /ja/legal/advisory/ has no horizontal overflow — 0
+OK   320: /ja/business/web/ads/apply/ has no horizontal overflow — 0
+OK   320: /ja/legal/ads/ has no horizontal overflow — 0
+OK   320: web/personal hero has title parts — 4
+OK   320: web/personal eyebrow is split into words — 3
+OK   320: web/personal eyebrow word "STRAURA" stays on one line — 19.5/19.5
+OK   320: web/personal eyebrow word "ホームページ制作" stays on one line — 19.5/19.5
+OK   320: web/personal eyebrow word "個人向け" stays on one line — 19.5/19.5
+OK   320: web/personal hero part "自分の" stays on one line — 1
+OK   320: web/personal hero part "ホームページを、" stays on one line — 1
+OK   320: web/personal hero part "自分のAIで、" stays on one line — 1
+OK   320: web/personal hero part "思いどおりに。" stays on one line — 1
+OK   320: web/personal has no horizontal overflow — 0
+OK   390: web/personal hero has title parts — 4
+OK   390: web/personal eyebrow is split into words — 3
+OK   390: web/personal eyebrow word "STRAURA" stays on one line — 19.5/19.5
+OK   390: web/personal eyebrow word "ホームページ制作" stays on one line — 19.5/19.5
+OK   390: web/personal eyebrow word "個人向け" stays on one line — 19.5/19.5
+OK   390: web/personal hero part "自分の" stays on one line — 1
+OK   390: web/personal hero part "ホームページを、" stays on one line — 1
+OK   390: web/personal hero part "自分のAIで、" stays on one line — 1
+OK   390: web/personal hero part "思いどおりに。" stays on one line — 1
+OK   390: web/personal has no horizontal overflow — 0
+OK   360: ja hero image and thumb row fit one screen — h=399.34375 / 740-157.75
+OK   360: ja hero thumb images load
+OK   360: ja hero thumb names fit
+OK   360: ja hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   360: ja hero web slide text is not cut — 0
+OK   360: ja hero web title is below the devices — 0.353
+OK   360: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   360: en hero image and thumb row fit one screen — h=399.34375 / 740-171.5
+OK   360: en hero thumb images load
+OK   360: en hero thumb names fit
+OK   360: en hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   360: en hero web slide text is not cut — 0
+OK   360: en hero web title is below the devices — 0.460
+OK   360: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   360: de hero image and thumb row fit one screen — h=399.34375 / 740-171.5
+OK   360: de hero thumb images load
+OK   360: de hero thumb names fit
+OK   360: de hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   360: de hero web slide text is not cut — 0
+OK   360: de hero web title is below the devices — 0.353
+OK   360: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   360: fr hero image and thumb row fit one screen — h=399.34375 / 740-171.5
+OK   360: fr hero thumb images load
+OK   360: fr hero thumb names fit
+OK   360: fr hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   360: fr hero web slide text is not cut — 0
+OK   360: fr hero web title is below the devices — 0.460
+OK   360: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   360: es hero image and thumb row fit one screen — h=399.34375 / 740-171.5
+OK   360: es hero thumb images load
+OK   360: es hero thumb names fit
+OK   360: es hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   360: es hero web slide text is not cut — 0
+OK   360: es hero web title is below the devices — 0.460
+OK   360: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   360: it hero image and thumb row fit one screen — h=399.34375 / 740-171.5
+OK   360: it hero thumb images load
+OK   360: it hero thumb names fit
+OK   360: it hero thumbs are one row, edge to edge, current in the center — {"width":360,"rows":1,"left":-1387,"right":2173,"centerOff":0}
+OK   360: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   360: it hero web slide text is not cut — 0
+OK   360: it hero web title is below the devices — 0.460
+OK   360: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   375: ja hero image and thumb row fit one screen — h=409.625 / 812-157.75
+OK   375: ja hero thumb images load
+OK   375: ja hero thumb names fit
+OK   375: ja hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   375: ja hero web slide text is not cut — 0
+OK   375: ja hero web title is below the devices — 0.379
+OK   375: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   375: en hero image and thumb row fit one screen — h=409.625 / 812-171.5
+OK   375: en hero thumb images load
+OK   375: en hero thumb names fit
+OK   375: en hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   375: en hero web slide text is not cut — 0
+OK   375: en hero web title is below the devices — 0.481
+OK   375: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   375: de hero image and thumb row fit one screen — h=409.625 / 812-171.5
+OK   375: de hero thumb images load
+OK   375: de hero thumb names fit
+OK   375: de hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   375: de hero web slide text is not cut — 0
+OK   375: de hero web title is below the devices — 0.379
+OK   375: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   375: fr hero image and thumb row fit one screen — h=409.625 / 812-171.5
+OK   375: fr hero thumb images load
+OK   375: fr hero thumb names fit
+OK   375: fr hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   375: fr hero web slide text is not cut — 0
+OK   375: fr hero web title is below the devices — 0.481
+OK   375: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   375: es hero image and thumb row fit one screen — h=409.625 / 812-171.5
+OK   375: es hero thumb images load
+OK   375: es hero thumb names fit
+OK   375: es hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   375: es hero web slide text is not cut — 0
+OK   375: es hero web title is below the devices — 0.481
+OK   375: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   375: it hero image and thumb row fit one screen — h=409.625 / 812-171.5
+OK   375: it hero thumb images load
+OK   375: it hero thumb names fit
+OK   375: it hero thumbs are one row, edge to edge, current in the center — {"width":375,"rows":1,"left":-1380,"right":2180,"centerOff":0}
+OK   375: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   375: it hero web slide text is not cut — 0
+OK   375: it hero web title is below the devices — 0.481
+OK   375: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   768: ja hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: ja hero thumb images load
+OK   768: ja hero thumb names fit
+OK   768: ja hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   768: ja hero web slide text is not cut — 0
+OK   768: ja hero web title is below the devices — 0.605
+OK   768: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   768: en hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: en hero thumb images load
+OK   768: en hero thumb names fit
+OK   768: en hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   768: en hero web slide text is not cut — 0
+OK   768: en hero web title is below the devices — 0.605
+OK   768: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   768: de hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: de hero thumb images load
+OK   768: de hero thumb names fit
+OK   768: de hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   768: de hero web slide text is not cut — 0
+OK   768: de hero web title is below the devices — 0.605
+OK   768: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   768: fr hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: fr hero thumb images load
+OK   768: fr hero thumb names fit
+OK   768: fr hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   768: fr hero web slide text is not cut — 0
+OK   768: fr hero web title is below the devices — 0.605
+OK   768: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   768: es hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: es hero thumb images load
+OK   768: es hero thumb names fit
+OK   768: es hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   768: es hero web slide text is not cut — 0
+OK   768: es hero web title is below the devices — 0.605
+OK   768: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   768: it hero image and thumb row fit one screen — h=573.375 / 1024-112
+OK   768: it hero thumb images load
+OK   768: it hero thumb names fit
+OK   768: it hero thumbs are one row, edge to edge, current in the center — {"width":768,"rows":1,"left":-3232,"right":4980,"centerOff":0}
+OK   768: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   768: it hero web slide text is not cut — 0
+OK   768: it hero web title is below the devices — 0.605
+OK   768: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   820: ja hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: ja hero thumb images load
+OK   820: ja hero thumb names fit
+OK   820: ja hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   820: ja hero web slide text is not cut — 0
+OK   820: ja hero web title is below the devices — 0.605
+OK   820: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   820: en hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: en hero thumb images load
+OK   820: en hero thumb names fit
+OK   820: en hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   820: en hero web slide text is not cut — 0
+OK   820: en hero web title is below the devices — 0.605
+OK   820: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   820: de hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: de hero thumb images load
+OK   820: de hero thumb names fit
+OK   820: de hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   820: de hero web slide text is not cut — 0
+OK   820: de hero web title is below the devices — 0.605
+OK   820: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   820: fr hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: fr hero thumb images load
+OK   820: fr hero thumb names fit
+OK   820: fr hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   820: fr hero web slide text is not cut — 0
+OK   820: fr hero web title is below the devices — 0.605
+OK   820: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   820: es hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: es hero thumb images load
+OK   820: es hero thumb names fit
+OK   820: es hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   820: es hero web slide text is not cut — 0
+OK   820: es hero web title is below the devices — 0.605
+OK   820: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   820: it hero image and thumb row fit one screen — h=573.375 / 1180-112
+OK   820: it hero thumb images load
+OK   820: it hero thumb names fit
+OK   820: it hero thumbs are one row, edge to edge, current in the center — {"width":820,"rows":1,"left":-3206,"right":5006,"centerOff":0}
+OK   820: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   820: it hero web slide text is not cut — 0
+OK   820: it hero web title is below the devices — 0.605
+OK   820: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   1024: ja hero image and thumb row fit one screen — h=573.375 / 768-119
+OK   1024: ja hero thumb images load
+OK   1024: ja hero thumb names fit
+OK   1024: ja hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   1024: ja hero web slide text is not cut — 0
+OK   1024: ja hero web title is below the devices — 0.605
+OK   1024: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   1024: en hero image and thumb row fit one screen — h=573.375 / 768-119
+OK   1024: en hero thumb images load
+OK   1024: en hero thumb names fit
+OK   1024: en hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1024: en hero web slide text is not cut — 0
+OK   1024: en hero web title is below the devices — 0.605
+OK   1024: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   1024: de hero image and thumb row fit one screen — h=573.375 / 768-119
+OK   1024: de hero thumb images load
+OK   1024: de hero thumb names fit
+OK   1024: de hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1024: de hero web slide text is not cut — 0
+OK   1024: de hero web title is below the devices — 0.605
+OK   1024: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   1024: fr hero image and thumb row fit one screen — h=573.375 / 768-120
+OK   1024: fr hero thumb images load
+OK   1024: fr hero thumb names fit
+OK   1024: fr hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1024: fr hero web slide text is not cut — 0
+OK   1024: fr hero web title is below the devices — 0.605
+OK   1024: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   1024: es hero image and thumb row fit one screen — h=573.375 / 768-120
+OK   1024: es hero thumb images load
+OK   1024: es hero thumb names fit
+OK   1024: es hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1024: es hero web slide text is not cut — 0
+OK   1024: es hero web title is below the devices — 0.605
+OK   1024: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   1024: it hero image and thumb row fit one screen — h=573.375 / 768-119
+OK   1024: it hero thumb images load
+OK   1024: it hero thumb names fit
+OK   1024: it hero thumbs are one row, edge to edge, current in the center — {"width":1024,"rows":1,"left":-3104,"right":5108,"centerOff":0}
+OK   1024: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1024: it hero web slide text is not cut — 0
+OK   1024: it hero web title is below the devices — 0.605
+OK   1024: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   1280: ja hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: ja hero thumb images load
+OK   1280: ja hero thumb names fit
+OK   1280: ja hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: ja hero web slide goes to business/web — /SONARIA-Website/ja/business/web/
+OK   1280: ja hero web slide text is not cut — 0
+OK   1280: ja hero web title is below the devices — 0.605
+OK   1280: ja hero thumb 4 brings performance slide — /SONARIA-Website/ja/performance/
+OK   1280: en hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: en hero thumb images load
+OK   1280: en hero thumb names fit
+OK   1280: en hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: en hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1280: en hero web slide text is not cut — 0
+OK   1280: en hero web title is below the devices — 0.605
+OK   1280: en hero thumb 4 brings performance slide — /SONARIA-Website/en/performance/
+OK   1280: de hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: de hero thumb images load
+OK   1280: de hero thumb names fit
+OK   1280: de hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: de hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1280: de hero web slide text is not cut — 0
+OK   1280: de hero web title is below the devices — 0.605
+OK   1280: de hero thumb 4 brings performance slide — /SONARIA-Website/de/performance/
+OK   1280: fr hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: fr hero thumb images load
+OK   1280: fr hero thumb names fit
+OK   1280: fr hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: fr hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1280: fr hero web slide text is not cut — 0
+OK   1280: fr hero web title is below the devices — 0.605
+OK   1280: fr hero thumb 4 brings performance slide — /SONARIA-Website/fr/performance/
+OK   1280: es hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: es hero thumb images load
+OK   1280: es hero thumb names fit
+OK   1280: es hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: es hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1280: es hero web slide text is not cut — 0
+OK   1280: es hero web title is below the devices — 0.605
+OK   1280: es hero thumb 4 brings performance slide — /SONARIA-Website/es/performance/
+OK   1280: it hero image and thumb row fit one screen — h=573.375 / 800-119
+OK   1280: it hero thumb images load
+OK   1280: it hero thumb names fit
+OK   1280: it hero thumbs are one row, edge to edge, current in the center — {"width":1280,"rows":1,"left":-2976,"right":5236,"centerOff":0}
+OK   1280: it hero web slide goes to business/web — /SONARIA-Website/en/business/web/
+OK   1280: it hero web slide text is not cut — 0
+OK   1280: it hero web title is below the devices — 0.605
+OK   1280: it hero thumb 4 brings performance slide — /SONARIA-Website/it/performance/
+OK   390: swiping the thumb row moves it under the finger, then both go to slide 2 — {"from":1,"to":2,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   390: a long swipe on the thumb row still moves one — {"from":2,"to":3,"moved":{"slide":0,"thumb":-273},"centerOff":0,"edges":true}
+OK   390: a tiny swipe on the thumb row comes back — {"from":3,"to":3,"moved":{"slide":0,"thumb":-14},"centerOff":0,"edges":true}
+OK   390: swiping the big image moves the thumb row too — {"from":3,"to":2,"moved":{"slide":170,"thumb":0},"centerOff":0,"edges":true}
+OK   390: thumb row wraps from the first to the last — {"from":2,"to":1,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true} {"from":1,"to":6,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true}
+OK   390: thumb row never ends (one full round and one more) — {"from":6,"to":1,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   390: a second finger never leaves the rows off center — {"now":2,"thumb":0,"slide":0}
+OK   390: an interrupted swipe on the thumbs row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   390: an interrupted swipe on the main row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   390: interrupted swipes never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   390: pressing a thumb 2 to the left centers it — {"now":5,"slide":-1047.28759765625,"thumb":-182.5,"width":390,"rows":1,"left":-1712,"right":1848,"centerOff":0}
+OK   390: swipes and presses never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   390: vertical swipe on the heading (control) scrolls the page and keeps the slide — scrollY=129 now=5/5
+OK   390: vertical swipe on the thumb row scrolls the page and keeps the slide — scrollY=129 now=5/5
+OK   390: vertical swipe on the big image scrolls the page and keeps the slide — scrollY=129 now=5/5
+OK   820: swiping the thumb row moves it under the finger, then both go to slide 2 — {"from":1,"to":2,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   820: a long swipe on the thumb row still moves one — {"from":2,"to":3,"moved":{"slide":0,"thumb":-300},"centerOff":0,"edges":true}
+OK   820: a tiny swipe on the thumb row comes back — {"from":3,"to":3,"moved":{"slide":0,"thumb":-14},"centerOff":0,"edges":true}
+OK   820: swiping the big image moves the thumb row too — {"from":3,"to":2,"moved":{"slide":170,"thumb":0},"centerOff":0,"edges":true}
+OK   820: thumb row wraps from the first to the last — {"from":2,"to":1,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true} {"from":1,"to":6,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true}
+OK   820: thumb row never ends (one full round and one more) — {"from":6,"to":1,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   820: a second finger never leaves the rows off center — {"now":1,"thumb":0,"slide":0}
+OK   820: an interrupted swipe on the thumbs row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   820: an interrupted swipe on the main row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   820: interrupted swipes never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   820: pressing a thumb 1 to the left centers it — {"now":6,"slide":-3133,"thumb":-658,"width":820,"rows":1,"left":-4186,"right":4026,"centerOff":0}
+OK   820: swipes and presses never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   820: vertical swipe on the heading (control) scrolls the page and keeps the slide — scrollY=129 now=6/6
+OK   820: vertical swipe on the thumb row scrolls the page and keeps the slide — scrollY=129 now=6/6
+OK   820: vertical swipe on the big image scrolls the page and keeps the slide — scrollY=129 now=6/6
+OK   1280: swiping the thumb row moves it under the finger, then both go to slide 2 — {"from":1,"to":2,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   1280: a long swipe on the thumb row still moves one — {"from":2,"to":3,"moved":{"slide":0,"thumb":-300},"centerOff":0,"edges":true}
+OK   1280: a tiny swipe on the thumb row comes back — {"from":3,"to":3,"moved":{"slide":0,"thumb":-14},"centerOff":0,"edges":true}
+OK   1280: swiping the big image moves the thumb row too — {"from":3,"to":2,"moved":{"slide":170,"thumb":0},"centerOff":0,"edges":true}
+OK   1280: thumb row wraps from the first to the last — {"from":2,"to":1,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true} {"from":1,"to":6,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true}
+OK   1280: thumb row never ends (one full round and one more) — {"from":6,"to":1,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   1280: an interrupted swipe on the thumbs row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   1280: an interrupted swipe on the main row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   1280: interrupted swipes never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   1280: pressing a thumb 3 to the left centers it — {"now":4,"slide":-1611,"thumb":-36,"width":1280,"rows":1,"left":-3564,"right":4648,"centerOff":0}
+OK   1280: swipes and presses never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   1800: swiping the thumb row moves it under the finger, then both go to slide 2 — {"from":1,"to":2,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   1800: a long swipe on the thumb row still moves one — {"from":2,"to":3,"moved":{"slide":0,"thumb":-300},"centerOff":0,"edges":true}
+OK   1800: a tiny swipe on the thumb row comes back — {"from":3,"to":3,"moved":{"slide":0,"thumb":-14},"centerOff":0,"edges":true}
+OK   1800: swiping the big image moves the thumb row too — {"from":3,"to":2,"moved":{"slide":170,"thumb":0},"centerOff":0,"edges":true}
+OK   1800: thumb row wraps from the first to the last — {"from":2,"to":1,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true} {"from":1,"to":6,"moved":{"slide":0,"thumb":120},"centerOff":0,"edges":true}
+OK   1800: thumb row never ends (one full round and one more) — {"from":6,"to":1,"moved":{"slide":0,"thumb":-120},"centerOff":0,"edges":true}
+OK   1800: an interrupted swipe on the thumbs row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   1800: an interrupted swipe on the main row comes back to the center — {"from":1,"now":1,"moved":-120,"thumb":0,"slide":0}
+OK   1800: interrupted swipes never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   1800: pressing a thumb 3 to the left centers it — {"now":4,"slide":-1351,"thumb":224,"width":1800,"rows":1,"left":-3304,"right":4908,"centerOff":0}
+OK   1800: swipes and presses never leave the page — http://localhost:4173/SONARIA-Website/ja/
+OK   2560: pressing a far thumb never shows the end of the rows — {"left":0,"right":0,"afterLeft":2,"afterRight":5}
+OK   3840: pressing a far thumb never shows the end of the rows — {"left":0,"right":0,"afterLeft":2,"afterRight":5}
+OK   phone 390: hero does not move by itself — now=1 buttons=0
+OK   tablet 820: hero does not move by itself — now=1 buttons=0
+OK   desktop reduced motion: hero does not move by itself — now=1 buttons=0
+OK   768: hero arrows sit on the edges of the center image — {"gapL":10,"gapR":10}
+OK   768: hero pause button is inside the center image — {"x":641,"y":418.75,"width":44,"height":44}
+OK   1024: hero arrows sit on the edges of the center image — {"gapL":10,"gapR":10}
+OK   1024: hero pause button is inside the center image — {"x":769,"y":434,"width":44,"height":44}
+OK   1280: hero arrows sit on the edges of the center image — {"gapL":10,"gapR":10}
+OK   1280: hero pause button is inside the center image — {"x":897,"y":434,"width":44,"height":44}
+OK   1800: hero arrows sit on the edges of the center image — {"gapL":10,"gapR":10}
+OK   1800: hero pause button is inside the center image — {"x":1157,"y":434,"width":44,"height":44}
+OK   low window 1280x580: hero moves by itself — 1 -> 2
+OK   desktop: hero moves to the next slide every 5 seconds — start=1 interval=5018
+OK   desktop: thumb row follows the auto move — {"width":1280,"rows":1,"left":-3368,"right":4844,"centerOff":0}
+OK   desktop: hero waits while the mouse is on it — 3 -> 3
+OK   desktop: dragging with the mouse turns one slide and opens nothing — 3 -> 4 http://localhost:4173/SONARIA-Website/ja/
+OK   desktop: hero shows the grab cursor — grab / grabbing
+OK   desktop: one sideways trackpad swipe turns one slide — 4 -> 5 -> 6 -> 5
+OK   desktop: a long fading trackpad swipe still turns one slide — 2712ms 5 -> 6
+OK   desktop: a slow sideways trackpad drag turns one slide — 2496ms 6 -> 5
+OK   desktop: a second swipe during the fade turns the next slide — 5 -> 1
+OK   desktop: vertical wheel on the hero scrolls the page and keeps the slide — scrollY=262
+OK   desktop: pressing a side image centers it — 1 -> 2 -> 1
+OK   desktop: next arrow turns one slide
+OK   desktop: previous arrow reaches the last slide — 6
+FAIL desktop: hero goes on from the last slide to the first
+OK   desktop: pause button stops the hero — 6 -> 6
+OK   desktop: pressing it again starts the hero without moving the mouse away
+FAIL desktop: hero waits while a slide has keyboard focus — inSlide=false 1 -> 1
+OK   desktop: hero waits while it is off screen — 1 -> 1
+OK   desktop: hero waits while the tab is hidden, then goes on — 1 -> 1 -> 2
+OK   mobile: web/personal designs link to the 3 sample sites — /SONARIA-Website/sample-site/shop/ /SONARIA-Website/sample-site/artist/ /SONARIA-Website/sample-site/school/
+OK   mobile: sample shop opens — 200
+OK   mobile: sample shop is noindex
+OK   mobile: sample shop has no horizontal overflow — 0
+OK   mobile: sample shop band links to apply (classic) and back
+OK   mobile: sample artist opens — 200
+OK   mobile: sample artist is noindex
+OK   mobile: sample artist has no horizontal overflow — 0
+OK   mobile: sample artist band links to apply (modern) and back
+OK   mobile: sample school opens — 200
+OK   mobile: sample school is noindex
+OK   mobile: sample school has no horizontal overflow — 0
+OK   mobile: sample school band links to apply (natural) and back
+OK   mobile: design samples have no errors
+OK   desktop: web/personal designs link to the 3 sample sites — /SONARIA-Website/sample-site/shop/ /SONARIA-Website/sample-site/artist/ /SONARIA-Website/sample-site/school/
+OK   desktop: sample shop opens — 200
+OK   desktop: sample shop is noindex
+OK   desktop: sample shop has no horizontal overflow — 0
+OK   desktop: sample shop band links to apply (classic) and back
+OK   desktop: sample artist opens — 200
+OK   desktop: sample artist is noindex
+OK   desktop: sample artist has no horizontal overflow — 0
+OK   desktop: sample artist band links to apply (modern) and back
+OK   desktop: sample school opens — 200
+OK   desktop: sample school is noindex
+OK   desktop: sample school has no horizontal overflow — 0
+OK   desktop: sample school band links to apply (natural) and back
+OK   desktop: design samples have no errors
+OK   w320: ja/business/web/personal toc opens with items — 12
+OK   w320: ja/business/web/personal toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: ja/business/web/personal toc jumps to every heading below the header
+OK   w320: ja/business/web/personal toc marks the current section
+OK   w320: ja/business/web/personal toc closes with Esc
+OK   w320: ja/business/web/personal toc button hides at the very end
+OK   w320: ja/business/web/advisory toc opens with items — 7
+OK   w320: ja/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: ja/business/web/advisory toc jumps to every heading below the header
+OK   w320: ja/business/web/advisory toc marks the current section
+OK   w320: ja/business/web/advisory toc closes with Esc
+OK   w320: ja/business/web/advisory toc button hides at the very end
+OK   w320: en/business/web/advisory toc opens with items — 7
+OK   w320: en/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: en/business/web/advisory toc jumps to every heading below the header
+OK   w320: en/business/web/advisory toc marks the current section
+OK   w320: en/business/web/advisory toc closes with Esc
+OK   w320: en/business/web/advisory toc button hides at the very end
+OK   w320: ja/business/web/company toc opens with items — 5
+OK   w320: ja/business/web/company toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: ja/business/web/company toc jumps to every heading below the header
+OK   w320: ja/business/web/company toc marks the current section
+OK   w320: ja/business/web/company toc closes with Esc
+OK   w320: ja/business/web/company toc button hides at the very end
+OK   w320: en/business/web/company toc opens with items — 5
+OK   w320: en/business/web/company toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: en/business/web/company toc jumps to every heading below the header
+OK   w320: en/business/web/company toc marks the current section
+OK   w320: en/business/web/company toc closes with Esc
+OK   w320: en/business/web/company toc button hides at the very end
+OK   w320: ja/bowing toc opens with items — 6
+OK   w320: ja/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: ja/bowing toc jumps to every heading below the header
+OK   w320: ja/bowing toc marks the current section
+OK   w320: ja/bowing toc closes with Esc
+OK   w320: ja/bowing toc button hides at the very end
+OK   w320: en/bowing toc opens with items — 6
+OK   w320: en/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: en/bowing toc jumps to every heading below the header
+OK   w320: en/bowing toc marks the current section
+OK   w320: en/bowing toc closes with Esc
+OK   w320: en/bowing toc button hides at the very end
+OK   w320: de/bowing toc opens with items — 6
+OK   w320: de/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: de/bowing toc jumps to every heading below the header
+OK   w320: de/bowing toc marks the current section
+OK   w320: de/bowing toc closes with Esc
+OK   w320: de/bowing toc button hides at the very end
+OK   w320: fr/bowing toc opens with items — 6
+OK   w320: fr/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: fr/bowing toc jumps to every heading below the header
+OK   w320: fr/bowing toc marks the current section
+OK   w320: fr/bowing toc closes with Esc
+OK   w320: fr/bowing toc button hides at the very end
+OK   w320: es/bowing toc opens with items — 6
+OK   w320: es/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: es/bowing toc jumps to every heading below the header
+OK   w320: es/bowing toc marks the current section
+OK   w320: es/bowing toc closes with Esc
+OK   w320: es/bowing toc button hides at the very end
+OK   w320: it/bowing toc opens with items — 6
+OK   w320: it/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: it/bowing toc jumps to every heading below the header
+OK   w320: it/bowing toc marks the current section
+OK   w320: it/bowing toc closes with Esc
+OK   w320: it/bowing toc button hides at the very end
+OK   w320: ja/recording toc opens with items — 7
+OK   w320: ja/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: ja/recording toc jumps to every heading below the header
+OK   w320: ja/recording toc marks the current section
+OK   w320: ja/recording toc closes with Esc
+OK   w320: ja/recording toc button hides at the very end
+OK   w320: en/recording toc opens with items — 7
+OK   w320: en/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: en/recording toc jumps to every heading below the header
+OK   w320: en/recording toc marks the current section
+OK   w320: en/recording toc closes with Esc
+OK   w320: en/recording toc button hides at the very end
+OK   w320: de/recording toc opens with items — 7
+OK   w320: de/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: de/recording toc jumps to every heading below the header
+OK   w320: de/recording toc marks the current section
+OK   w320: de/recording toc closes with Esc
+OK   w320: de/recording toc button hides at the very end
+OK   w320: fr/recording toc opens with items — 7
+OK   w320: fr/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: fr/recording toc jumps to every heading below the header
+OK   w320: fr/recording toc marks the current section
+OK   w320: fr/recording toc closes with Esc
+OK   w320: fr/recording toc button hides at the very end
+OK   w320: es/recording toc opens with items — 7
+OK   w320: es/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: es/recording toc jumps to every heading below the header
+OK   w320: es/recording toc marks the current section
+OK   w320: es/recording toc closes with Esc
+OK   w320: es/recording toc button hides at the very end
+OK   w320: it/recording toc opens with items — 7
+OK   w320: it/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   w320: it/recording toc jumps to every heading below the header
+OK   w320: it/recording toc marks the current section
+OK   w320: it/recording toc closes with Esc
+OK   w320: it/recording toc button hides at the very end
+OK   w320: ja/business/web/personal #designs is not under the header — 26
+OK   w320: ja/business/web/personal #pricing is not under the header — 27
+OK   w320: ja/business/web/company #estimate is not under the header — 26
+OK   w320: ja/bowing #order is not under the header — 26
+OK   w320: short page (lessons) has no toc
+OK   mobile: ja/business/web/personal toc is on a long page — 16.6
+OK   mobile: ja/business/web/personal toc opens with items — 12
+OK   mobile: ja/business/web/personal toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: ja/business/web/personal toc jumps to every heading below the header
+OK   mobile: ja/business/web/personal toc marks the current section
+OK   mobile: ja/business/web/personal toc closes with Esc
+OK   mobile: ja/business/web/personal toc button hides at the very end
+OK   mobile: ja/business/web/advisory toc is on a long page — 8.9
+OK   mobile: ja/business/web/advisory toc opens with items — 7
+OK   mobile: ja/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: ja/business/web/advisory toc jumps to every heading below the header
+OK   mobile: ja/business/web/advisory toc marks the current section
+OK   mobile: ja/business/web/advisory toc closes with Esc
+OK   mobile: ja/business/web/advisory toc button hides at the very end
+OK   mobile: en/business/web/advisory toc is on a long page — 9.8
+OK   mobile: en/business/web/advisory toc opens with items — 7
+OK   mobile: en/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: en/business/web/advisory toc jumps to every heading below the header
+OK   mobile: en/business/web/advisory toc marks the current section
+OK   mobile: en/business/web/advisory toc closes with Esc
+OK   mobile: en/business/web/advisory toc button hides at the very end
+OK   mobile: ja/business/web/company toc is on a long page — 8.0
+OK   mobile: ja/business/web/company toc opens with items — 5
+OK   mobile: ja/business/web/company toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: ja/business/web/company toc jumps to every heading below the header
+OK   mobile: ja/business/web/company toc marks the current section
+OK   mobile: ja/business/web/company toc closes with Esc
+OK   mobile: ja/business/web/company toc button hides at the very end
+OK   mobile: en/business/web/company toc is on a long page — 8.5
+OK   mobile: en/business/web/company toc opens with items — 5
+OK   mobile: en/business/web/company toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: en/business/web/company toc jumps to every heading below the header
+OK   mobile: en/business/web/company toc marks the current section
+OK   mobile: en/business/web/company toc closes with Esc
+OK   mobile: en/business/web/company toc button hides at the very end
+OK   mobile: ja/bowing toc is on a long page — 6.6
+OK   mobile: ja/bowing toc opens with items — 6
+OK   mobile: ja/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: ja/bowing toc jumps to every heading below the header
+OK   mobile: ja/bowing toc marks the current section
+OK   mobile: ja/bowing toc closes with Esc
+OK   mobile: ja/bowing toc button hides at the very end
+OK   mobile: en/bowing toc is on a long page — 6.8
+OK   mobile: en/bowing toc opens with items — 6
+OK   mobile: en/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: en/bowing toc jumps to every heading below the header
+OK   mobile: en/bowing toc marks the current section
+OK   mobile: en/bowing toc closes with Esc
+OK   mobile: en/bowing toc button hides at the very end
+OK   mobile: de/bowing toc is on a long page — 7.3
+OK   mobile: de/bowing toc opens with items — 6
+OK   mobile: de/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: de/bowing toc jumps to every heading below the header
+OK   mobile: de/bowing toc marks the current section
+OK   mobile: de/bowing toc closes with Esc
+OK   mobile: de/bowing toc button hides at the very end
+OK   mobile: fr/bowing toc is on a long page — 7.4
+OK   mobile: fr/bowing toc opens with items — 6
+OK   mobile: fr/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: fr/bowing toc jumps to every heading below the header
+OK   mobile: fr/bowing toc marks the current section
+OK   mobile: fr/bowing toc closes with Esc
+OK   mobile: fr/bowing toc button hides at the very end
+OK   mobile: es/bowing toc is on a long page — 7.3
+OK   mobile: es/bowing toc opens with items — 6
+OK   mobile: es/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: es/bowing toc jumps to every heading below the header
+OK   mobile: es/bowing toc marks the current section
+OK   mobile: es/bowing toc closes with Esc
+OK   mobile: es/bowing toc button hides at the very end
+OK   mobile: it/bowing toc is on a long page — 7.1
+OK   mobile: it/bowing toc opens with items — 6
+OK   mobile: it/bowing toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: it/bowing toc jumps to every heading below the header
+OK   mobile: it/bowing toc marks the current section
+OK   mobile: it/bowing toc closes with Esc
+OK   mobile: it/bowing toc button hides at the very end
+OK   mobile: ja/recording toc is on a long page — 6.4
+OK   mobile: ja/recording toc opens with items — 7
+OK   mobile: ja/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: ja/recording toc jumps to every heading below the header
+OK   mobile: ja/recording toc marks the current section
+OK   mobile: ja/recording toc closes with Esc
+OK   mobile: ja/recording toc button hides at the very end
+OK   mobile: en/recording toc is on a long page — 6.6
+OK   mobile: en/recording toc opens with items — 7
+OK   mobile: en/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: en/recording toc jumps to every heading below the header
+OK   mobile: en/recording toc marks the current section
+OK   mobile: en/recording toc closes with Esc
+OK   mobile: en/recording toc button hides at the very end
+OK   mobile: de/recording toc is on a long page — 7.2
+OK   mobile: de/recording toc opens with items — 7
+OK   mobile: de/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: de/recording toc jumps to every heading below the header
+OK   mobile: de/recording toc marks the current section
+OK   mobile: de/recording toc closes with Esc
+OK   mobile: de/recording toc button hides at the very end
+OK   mobile: fr/recording toc is on a long page — 7.2
+OK   mobile: fr/recording toc opens with items — 7
+OK   mobile: fr/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: fr/recording toc jumps to every heading below the header
+OK   mobile: fr/recording toc marks the current section
+OK   mobile: fr/recording toc closes with Esc
+OK   mobile: fr/recording toc button hides at the very end
+OK   mobile: es/recording toc is on a long page — 7.0
+OK   mobile: es/recording toc opens with items — 7
+OK   mobile: es/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: es/recording toc jumps to every heading below the header
+OK   mobile: es/recording toc marks the current section
+OK   mobile: es/recording toc closes with Esc
+OK   mobile: es/recording toc button hides at the very end
+OK   mobile: it/recording toc is on a long page — 6.9
+OK   mobile: it/recording toc opens with items — 7
+OK   mobile: it/recording toc has no horizontal overflow — {"wide":0,"right":0}
+OK   mobile: it/recording toc jumps to every heading below the header
+OK   mobile: it/recording toc marks the current section
+OK   mobile: it/recording toc closes with Esc
+OK   mobile: it/recording toc button hides at the very end
+OK   mobile: ja/business/web/personal #designs is not under the header — 26
+OK   mobile: ja/business/web/personal #pricing is not under the header — 26
+OK   mobile: ja/business/web/company #estimate is not under the header — 26
+OK   mobile: ja/bowing #order is not under the header — 26
+OK   mobile: short page (lessons) has no toc
+OK   desktop: ja/business/web/personal toc opens with items — 12
+OK   desktop: ja/business/web/personal toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: ja/business/web/personal toc jumps to every heading below the header
+OK   desktop: ja/business/web/personal toc marks the current section
+OK   desktop: ja/business/web/personal toc closes with Esc
+OK   desktop: ja/business/web/personal toc button hides at the very end
+OK   desktop: ja/business/web/advisory toc opens with items — 7
+OK   desktop: ja/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: ja/business/web/advisory toc jumps to every heading below the header
+OK   desktop: ja/business/web/advisory toc marks the current section
+OK   desktop: ja/business/web/advisory toc closes with Esc
+OK   desktop: ja/business/web/advisory toc button hides at the very end
+OK   desktop: en/business/web/advisory toc opens with items — 7
+OK   desktop: en/business/web/advisory toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: en/business/web/advisory toc jumps to every heading below the header
+OK   desktop: en/business/web/advisory toc marks the current section
+OK   desktop: en/business/web/advisory toc closes with Esc
+OK   desktop: en/business/web/advisory toc button hides at the very end
+OK   desktop: ja/business/web/company toc opens with items — 5
+OK   desktop: ja/business/web/company toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: ja/business/web/company toc jumps to every heading below the header
+OK   desktop: ja/business/web/company toc marks the current section
+OK   desktop: ja/business/web/company toc closes with Esc
+OK   desktop: ja/business/web/company toc button hides at the very end
+OK   desktop: en/business/web/company toc opens with items — 5
+OK   desktop: en/business/web/company toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: en/business/web/company toc jumps to every heading below the header
+OK   desktop: en/business/web/company toc marks the current section
+OK   desktop: en/business/web/company toc closes with Esc
+OK   desktop: en/business/web/company toc button hides at the very end
+OK   desktop: ja/bowing toc opens with items — 6
+OK   desktop: ja/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: ja/bowing toc jumps to every heading below the header
+OK   desktop: ja/bowing toc marks the current section
+OK   desktop: ja/bowing toc closes with Esc
+OK   desktop: ja/bowing toc button hides at the very end
+OK   desktop: en/bowing toc opens with items — 6
+OK   desktop: en/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: en/bowing toc jumps to every heading below the header
+OK   desktop: en/bowing toc marks the current section
+OK   desktop: en/bowing toc closes with Esc
+OK   desktop: en/bowing toc button hides at the very end
+OK   desktop: de/bowing toc opens with items — 6
+OK   desktop: de/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: de/bowing toc jumps to every heading below the header
+OK   desktop: de/bowing toc marks the current section
+OK   desktop: de/bowing toc closes with Esc
+OK   desktop: de/bowing toc button hides at the very end
+OK   desktop: fr/bowing toc opens with items — 6
+OK   desktop: fr/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: fr/bowing toc jumps to every heading below the header
+OK   desktop: fr/bowing toc marks the current section
+OK   desktop: fr/bowing toc closes with Esc
+OK   desktop: fr/bowing toc button hides at the very end
+OK   desktop: es/bowing toc opens with items — 6
+OK   desktop: es/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: es/bowing toc jumps to every heading below the header
+OK   desktop: es/bowing toc marks the current section
+OK   desktop: es/bowing toc closes with Esc
+OK   desktop: es/bowing toc button hides at the very end
+OK   desktop: it/bowing toc opens with items — 6
+OK   desktop: it/bowing toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: it/bowing toc jumps to every heading below the header
+OK   desktop: it/bowing toc marks the current section
+OK   desktop: it/bowing toc closes with Esc
+OK   desktop: it/bowing toc button hides at the very end
+OK   desktop: ja/recording toc opens with items — 7
+OK   desktop: ja/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: ja/recording toc jumps to every heading below the header
+OK   desktop: ja/recording toc marks the current section
+OK   desktop: ja/recording toc closes with Esc
+OK   desktop: ja/recording toc button hides at the very end
+OK   desktop: en/recording toc opens with items — 7
+OK   desktop: en/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: en/recording toc jumps to every heading below the header
+OK   desktop: en/recording toc marks the current section
+OK   desktop: en/recording toc closes with Esc
+OK   desktop: en/recording toc button hides at the very end
+OK   desktop: de/recording toc opens with items — 7
+OK   desktop: de/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: de/recording toc jumps to every heading below the header
+OK   desktop: de/recording toc marks the current section
+OK   desktop: de/recording toc closes with Esc
+OK   desktop: de/recording toc button hides at the very end
+OK   desktop: fr/recording toc opens with items — 7
+OK   desktop: fr/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: fr/recording toc jumps to every heading below the header
+OK   desktop: fr/recording toc marks the current section
+OK   desktop: fr/recording toc closes with Esc
+OK   desktop: fr/recording toc button hides at the very end
+OK   desktop: es/recording toc opens with items — 7
+OK   desktop: es/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: es/recording toc jumps to every heading below the header
+OK   desktop: es/recording toc marks the current section
+OK   desktop: es/recording toc closes with Esc
+OK   desktop: es/recording toc button hides at the very end
+OK   desktop: it/recording toc opens with items — 7
+OK   desktop: it/recording toc has no horizontal overflow — {"wide":0,"right":-936}
+OK   desktop: it/recording toc jumps to every heading below the header
+OK   desktop: it/recording toc marks the current section
+OK   desktop: it/recording toc closes with Esc
+OK   desktop: it/recording toc button hides at the very end
+OK   desktop: ja/business/web/personal #designs is not under the header — 9
+OK   desktop: ja/business/web/personal #pricing is not under the header — 9
+OK   desktop: ja/business/web/company #estimate is not under the header — 9
+OK   desktop: ja/bowing #order is not under the header — 9
+OK   desktop: short page (lessons) has no toc
+OK   w320: ja design carousel has 3 cards and 3 thumbnails
+OK   w320: ja design carousel has no horizontal overflow — {"h":623,"over":0}
+OK   w320: ja design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   w320: ja design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   w320: ja design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   w320: ja design carousel neighbours peek on both sides — {"left":{"x":-144.0625,"y":405.8125,"width":194.46875,"height":474.953125},"peek":{"x":268.875,"y":405.8125,"width":194.46875,"height":474.953125}}
+OK   w320: ja design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   w320: ja design carousel swipe snaps to a card — {"i":0,"off":0,"at":3}
+OK   w320: ja design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   w320: ja design carousel floating buttons never cover the thumbnails
+OK   w320: ja design carousel fits the screen under the header — 623
+OK   w320: ja design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   w320: en design carousel has 3 cards and 3 thumbnails
+OK   w320: en design carousel has no horizontal overflow — {"h":656,"over":0}
+OK   w320: en design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   w320: en design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   w320: en design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   w320: en design carousel neighbours peek on both sides — {"left":{"x":-144.0625,"y":358.25,"width":194.46875,"height":494.453125},"peek":{"x":268.875,"y":358.25,"width":194.46875,"height":494.453125}}
+OK   w320: en design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/en/business/web/personal/#designs
+OK   w320: en design carousel swipe snaps to a card — {"i":0,"off":0,"at":3}
+OK   w320: en design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   w320: en design carousel floating buttons never cover the thumbnails
+OK   w320: en design carousel fits the screen under the header — 656
+OK   w320: en design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   mobile: ja design carousel has 3 cards and 3 thumbnails
+OK   mobile: ja design carousel has no horizontal overflow — {"h":671,"over":0}
+OK   mobile: ja design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   mobile: ja design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   mobile: ja design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   mobile: ja design carousel neighbours peek on both sides — {"left":{"x":-179.84375,"y":358.8125,"width":242.078125,"height":505.609375},"peek":{"x":328.3125,"y":358.8125,"width":242.078125,"height":505.609375}}
+OK   mobile: ja design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   mobile: ja design carousel swipe snaps to a card — {"i":0,"off":0,"at":3}
+OK   mobile: ja design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   mobile: ja design carousel floating buttons never cover the thumbnails
+OK   mobile: ja design carousel fits the screen under the header — 671
+OK   mobile: ja design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   mobile: en design carousel has 3 cards and 3 thumbnails
+OK   mobile: en design carousel has no horizontal overflow — {"h":691,"over":0}
+OK   mobile: en design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   mobile: en design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   mobile: en design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   mobile: en design carousel neighbours peek on both sides — {"left":{"x":-179.84375,"y":358.5,"width":242.078125,"height":525.109375},"peek":{"x":328.3125,"y":358.5,"width":242.078125,"height":525.109375}}
+OK   mobile: en design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/en/business/web/personal/#designs
+OK   mobile: en design carousel swipe snaps to a card — {"i":0,"off":0,"at":3}
+OK   mobile: en design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   mobile: en design carousel floating buttons never cover the thumbnails
+OK   mobile: en design carousel fits the screen under the header — 691
+OK   mobile: en design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   desktop: ja design carousel has 3 cards and 3 thumbnails
+OK   desktop: ja design carousel has no horizontal overflow — {"h":679,"over":0}
+OK   desktop: ja design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   desktop: ja design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   desktop: ja design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   desktop: ja design carousel neighbours peek on both sides — {"left":{"x":-190,"y":271.375,"width":540,"height":468.25},"peek":{"x":930,"y":271.375,"width":540,"height":468.25}}
+OK   desktop: ja design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/ja/business/web/personal/#designs
+OK   desktop: ja design carousel next arrow
+OK   desktop: ja design carousel next arrow wraps to the first
+OK   desktop: ja design carousel counts quick arrow presses — {"i":2,"off":0,"at":5}
+OK   desktop: ja design carousel Tab centers the next card — {"i":1,"off":0,"at":4}
+OK   desktop: ja design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   desktop: ja design carousel floating buttons never cover the thumbnails
+OK   desktop: ja design carousel fits the screen under the header — 679
+OK   desktop: ja design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   desktop: en design carousel has 3 cards and 3 thumbnails
+OK   desktop: en design carousel has no horizontal overflow — {"h":679,"over":0}
+OK   desktop: en design carousel thumbnail 3 centers its card — {"i":2,"off":0,"at":5} marked=2
+OK   desktop: en design carousel thumbnail 2 centers its card — {"i":1,"off":0,"at":4} marked=1
+OK   desktop: en design carousel thumbnail 1 centers its card — {"i":0,"off":0,"at":3} marked=0
+OK   desktop: en design carousel neighbours peek on both sides — {"left":{"x":-190,"y":272,"width":540,"height":468.25},"peek":{"x":930,"y":272,"width":540,"height":468.25}}
+OK   desktop: en design carousel peeking card moves to the center without opening — http://localhost:4173/SONARIA-Website/en/business/web/personal/#designs
+OK   desktop: en design carousel next arrow
+OK   desktop: en design carousel next arrow wraps to the first
+OK   desktop: en design carousel counts quick arrow presses — {"i":2,"off":0,"at":5}
+OK   desktop: en design carousel Tab centers the next card — {"i":1,"off":0,"at":4}
+OK   desktop: en design carousel loops without an end — {"i":2,"off":0,"at":5}
+OK   desktop: en design carousel floating buttons never cover the thumbnails
+OK   desktop: en design carousel fits the screen under the header — 679
+OK   desktop: en design carousel center card opens the sample — http://localhost:4173/SONARIA-Website/sample-site/shop/
+OK   mobile: design carousel stays centered after opening — {"off":[0,254,508],"marked":0}
+OK   mobile: design carousel stays centered after a height change — {"off":[0,254,508],"marked":0}
+OK   mobile: design carousel stays centered after a width change — {"off":[0,312,624],"marked":0}
+OK   mobile: design carousel stays centered after a full-page capture — {"off":[0,254,508],"marked":0}
+OK   mobile: design carousel stays centered on the chosen design after rotating — {"off":[-850,-425,0],"marked":2}
+OK   desktop: design carousel stays centered after opening — {"off":[0,560,1120],"marked":0}
+OK   desktop: design carousel stays centered after a height change — {"off":[0,560,1120],"marked":0}
+OK   desktop: design carousel stays centered after a width change — {"off":[0,560,1120],"marked":0}
+OK   desktop: design carousel stays centered after a full-page capture — {"off":[0,560,1120],"marked":0}
+OK   desktop: design carousel stays centered on the chosen design after rotating — {"off":[-906,-453,0],"marked":2}
+OK   320: beethoven-string-quartet-1 bowing banner shown — 1
+OK   320: beethoven-string-quartet-1 has no horizontal overflow — 0
+OK   320: beethoven-string-quartet-1 bowing banner follows the report box — {"prev":"report","inScores":false}
+OK   320: beethoven-string-quartet-1 bowing link carries the title — /SONARIA-Website/ja/apply/?service=bowing&title=%E5%BC%A6%E6%A5%BD%E5%9B%9B%E9%87%8D%E5%A5%8F%E6%9B%B2%E7%AC%AC1%E7%95%A
+OK   320: sibelius-violin-concerto bowing banner shown — 1
+OK   320: sibelius-violin-concerto has no horizontal overflow — 0
+OK   320: sibelius-violin-concerto bowing banner follows the report box — {"prev":"report","inScores":false}
+OK   320: sibelius-violin-concerto bowing link carries the title — /SONARIA-Website/ja/apply/?service=bowing&title=%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E5%8D%94%E5%A5%8F
+OK   320: chopin-ballade-1 bowing banner hidden — 0
+OK   320: chopin-ballade-1 has no horizontal overflow — 0
+OK   320: dvorak-cello-concerto bowing banner hidden — 0
+OK   320: dvorak-cello-concerto has no horizontal overflow — 0
+OK   390: beethoven-string-quartet-1 bowing banner shown — 1
+OK   390: beethoven-string-quartet-1 has no horizontal overflow — 0
+OK   390: beethoven-string-quartet-1 bowing banner follows the report box — {"prev":"report","inScores":false}
+OK   390: beethoven-string-quartet-1 bowing link carries the title — /SONARIA-Website/ja/apply/?service=bowing&title=%E5%BC%A6%E6%A5%BD%E5%9B%9B%E9%87%8D%E5%A5%8F%E6%9B%B2%E7%AC%AC1%E7%95%A
+OK   390: sibelius-violin-concerto bowing banner shown — 1
+OK   390: sibelius-violin-concerto has no horizontal overflow — 0
+OK   390: sibelius-violin-concerto bowing banner follows the report box — {"prev":"report","inScores":false}
+OK   390: sibelius-violin-concerto bowing link carries the title — /SONARIA-Website/ja/apply/?service=bowing&title=%E3%83%B4%E3%82%A1%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%B3%E5%8D%94%E5%A5%8F
+OK   390: chopin-ballade-1 bowing banner hidden — 0
+OK   390: chopin-ballade-1 has no horizontal overflow — 0
+OK   390: dvorak-cello-concerto bowing banner hidden — 0
+OK   390: dvorak-cello-concerto has no horizontal overflow — 0
+OK   320: ja schubert-piano-quintet-trout shows the summary — D.550
+OK   320: ja schubert-piano-quintet-trout shows the IMSLP reference — 4
+OK   320: ja schubert-piano-quintet-trout has no horizontal overflow — 0
+OK   320: de franck-piano-quintet shows the summary — Marsick-Quartett
+OK   320: de franck-piano-quintet shows the IMSLP reference — 3
+OK   320: de franck-piano-quintet has no horizontal overflow — 0
+OK   320: de rieding-violin-concerto-op35 shows the summary — Klavierbegleitung
+OK   320: de rieding-violin-concerto-op35 shows the IMSLP reference — 3
+OK   320: de rieding-violin-concerto-op35 has no horizontal overflow — 0
+OK   320: de brahms-viola-sonata-1 shows the summary — Bratsche
+OK   320: de brahms-viola-sonata-1 shows the IMSLP reference — 4
+OK   320: de brahms-viola-sonata-1 has no horizontal overflow — 0
+OK   320: ja chopin-cello-sonata-op65 shows the summary — フランショーム
+OK   320: ja chopin-cello-sonata-op65 shows the IMSLP reference — 4
+OK   320: ja chopin-cello-sonata-op65 has no horizontal overflow — 0
+OK   320: ja haydn-cello-sonatas-grutzmacher shows the summary — グリュッツマッハー
+OK   320: ja haydn-cello-sonatas-grutzmacher shows the IMSLP reference — 4
+OK   320: ja haydn-cello-sonatas-grutzmacher has no horizontal overflow — 0
+OK   320: de arensky-variations-op35a shows the summary — Tschaikowskys
+OK   320: de arensky-variations-op35a shows the IMSLP reference — 3
+OK   320: de arensky-variations-op35a has no horizontal overflow — 0
+OK   390: ja schubert-piano-quintet-trout shows the summary — D.550
+OK   390: ja schubert-piano-quintet-trout shows the IMSLP reference — 4
+OK   390: ja schubert-piano-quintet-trout has no horizontal overflow — 0
+OK   390: de franck-piano-quintet shows the summary — Marsick-Quartett
+OK   390: de franck-piano-quintet shows the IMSLP reference — 3
+OK   390: de franck-piano-quintet has no horizontal overflow — 0
+OK   390: de rieding-violin-concerto-op35 shows the summary — Klavierbegleitung
+OK   390: de rieding-violin-concerto-op35 shows the IMSLP reference — 3
+OK   390: de rieding-violin-concerto-op35 has no horizontal overflow — 0
+OK   390: de brahms-viola-sonata-1 shows the summary — Bratsche
+OK   390: de brahms-viola-sonata-1 shows the IMSLP reference — 4
+OK   390: de brahms-viola-sonata-1 has no horizontal overflow — 0
+OK   390: ja chopin-cello-sonata-op65 shows the summary — フランショーム
+OK   390: ja chopin-cello-sonata-op65 shows the IMSLP reference — 4
+OK   390: ja chopin-cello-sonata-op65 has no horizontal overflow — 0
+OK   390: ja haydn-cello-sonatas-grutzmacher shows the summary — グリュッツマッハー
+OK   390: ja haydn-cello-sonatas-grutzmacher shows the IMSLP reference — 4
+OK   390: ja haydn-cello-sonatas-grutzmacher has no horizontal overflow — 0
+OK   390: de arensky-variations-op35a shows the summary — Tschaikowskys
+OK   390: de arensky-variations-op35a shows the IMSLP reference — 3
+OK   390: de arensky-variations-op35a has no horizontal overflow — 0
+OK   390: kol nidrei shows 3 instrument links — 3
+OK   390: kol nidrei has no horizontal overflow — 0
+OK   390: viola heading is not hidden under the header — {"top":209.390625,"headerBottom":157.75}
+OK   mobile: helpful starts unpressed with a count — 12
+OK   mobile: helpful button is at least 44px tall — 44
+OK   mobile: pressing helpful adds one — 13
+OK   mobile: helpful stays pressed after reload — 13
+OK   mobile: pressing again takes it back — 12
+OK   mobile: helpful count matches after moving inside the site — 13
+OK   mobile: comments are folded at first — 全3件のコメントを表示
+OK   mobile: comments heading is not hidden under the header — {"top":183.5,"bar":157.75}
+OK   mobile: comments open — 3
+OK   mobile: comments close again
+OK   mobile: empty comment is refused with a reason
+OK   mobile: hidden field is not reachable
+OK   mobile: comment with a link is refused with a reason
+OK   mobile: sent message says it is reviewed first
+OK   mobile: the write button comes back after sending
+OK   desktop: helpful starts unpressed with a count — 12
+OK   desktop: helpful button is at least 44px tall — 44
+OK   desktop: pressing helpful adds one — 13
+OK   desktop: helpful stays pressed after reload — 13
+OK   desktop: pressing again takes it back — 12
+OK   desktop: helpful count matches after moving inside the site — 13
+OK   desktop: comments are folded at first — 全3件のコメントを表示
+OK   desktop: comments heading is not hidden under the header — {"top":135.5625,"bar":119}
+OK   desktop: comments open — 3
+OK   desktop: comments close again
+OK   desktop: empty comment is refused with a reason
+OK   desktop: hidden field is not reachable
+OK   desktop: comment with a link is refused with a reason
+OK   desktop: sent message says it is reviewed first
+OK   desktop: the write button comes back after sending
+OK   mobile ja: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":279,"bar":-2411,"h":844}
+OK   mobile en: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":300,"bar":-2459,"h":844}
+OK   mobile de: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":300,"bar":-2574,"h":844}
+OK   mobile fr: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":300,"bar":-2535,"h":844}
+OK   mobile es: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":300,"bar":-2593,"h":844}
+OK   mobile it: one press on the top link opens the comment form in view — {"focus":"comment","form":12,"body":300,"bar":-2554,"h":844}
+OK   mobile: one press on the lower button also puts the cursor in the form — {"focus":"comment","form":12,"body":279,"bar":-2411,"h":844}
+OK   mobile: closing the form keeps the button below the header — {"top":492.3125,"bar":157.75}
+OK   mobile: the sent message is visible below the header — {"top":184.3125,"bar":157.75,"h":844}
+OK   mobile: the form opens again from the top after sending
+OK   mobile: a refused comment does not move the page — {"y1":2629,"y":2629,"alert":359}
+OK   mobile: opening the list while writing does not move the page — {"y2":1851,"list":1851}
+OK   mobile: the form stays in view when something is inserted above it — {"focus":"comment","form":12,"body":279,"bar":-3011,"h":844}
+OK   mobile: the header is not pinned while writing
+OK   mobile: the header is pinned again after leaving the form
+OK   mobile: focus on the off-screen form keeps the header pinned
+OK   mobile: coming back to the form with the cursor in it unpins the header
+OK   mobile: no page errors while writing a comment
+OK   desktop ja: one press on the top link opens the comment form in view — {"focus":"comment","form":451,"body":722,"bar":119,"h":900}
+OK   desktop: one press on the lower button also puts the cursor in the form — {"focus":"comment","form":451,"body":722,"bar":119,"h":900}
+OK   desktop: closing the form keeps the button below the header — {"top":390.5625,"bar":119}
+OK   desktop: the sent message is visible below the header — {"top":450.5625,"bar":119,"h":900}
+OK   desktop: the form opens again from the top after sending
+OK   desktop: the form stays in view when something is inserted above it — {"focus":"comment","form":451,"body":722,"bar":119,"h":900}
+OK   desktop: no page errors while writing a comment
+OK   320: ja work page with comments open has no horizontal overflow — 0
+OK   320: en work page with comments open has no horizontal overflow — 0
+OK   320: de work page with comments open has no horizontal overflow — 0
+OK   320: fr work page with comments open has no horizontal overflow — 0
+OK   320: es work page with comments open has no horizontal overflow — 0
+OK   320: it work page with comments open has no horizontal overflow — 0
+OK   de slavonic dance h1 shows the opus once — Slawischer Tanz e-Moll op. 46 Nr. 2
+OK   de slavonic dance <title> shows the opus once — Dvořák | Slawischer Tanz e-Moll op. 46 Nr. 2 – Kostenlose Noten als PDF | STRAURA
+OK   fr slavonic dance h1 shows the opus once — Danse slave en mi mineur op. 46 n° 2
+OK   fr slavonic dance <title> shows the opus once — Dvořák | Danse slave en mi mineur op. 46 n° 2 – Partition PDF gratuite | STRAURA
+OK   es slavonic dance h1 shows the opus once — Danza eslava en mi menor op. 46 n.º 2
+OK   es slavonic dance <title> shows the opus once — Dvořák | Danza eslava en mi menor op. 46 n.º 2 – Partitura PDF gratis | STRAURA
+OK   it slavonic dance h1 shows the opus once — Danza slava in mi minore op. 46 n. 2
+OK   it slavonic dance <title> shows the opus once — Dvořák | Danza slava in mi minore op. 46 n. 2 – Spartito PDF gratis | STRAURA
+OK   standalone: bar is hidden in a normal browser
+OK   standalone 320: no horizontal overflow — 0
+OK   standalone 320: bar is capped and centered — {"width":296,"center":160,"mid":160}
+OK   standalone 320: collapses on scroll down
+OK   standalone 320: expands on scroll up
+OK   standalone 320: no page errors
+OK   standalone 390: no horizontal overflow — 0
+OK   standalone 390: bar is capped and centered — {"width":366,"center":195,"mid":195}
+OK   standalone 390: collapses on scroll down
+OK   standalone 390: expands on scroll up
+OK   standalone 390: no page errors
+OK   standalone ipad-portrait: no horizontal overflow — 0
+OK   standalone ipad-portrait: bar is capped and centered — {"width":600,"center":410,"mid":410}
+OK   standalone ipad-portrait: collapses on scroll down
+OK   standalone ipad-portrait: expands on scroll up
+OK   standalone ipad-portrait: no page errors
+OK   standalone ipad-landscape: no horizontal overflow — 0
+OK   standalone ipad-landscape: bar is capped and centered — {"width":600,"center":590,"mid":590}
+OK   standalone ipad-landscape: collapses on scroll down
+OK   standalone ipad-landscape: expands on scroll up
+OK   standalone ipad-landscape: no page errors
