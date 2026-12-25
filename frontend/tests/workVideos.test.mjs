@@ -777,6 +777,9 @@ test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばな�
   const thais = q("Massenet", "Méditation from Thaïs", "タイスの瞑想曲", undefined, "violin-piano");
   const cello = q("Grieg", "Cello Sonata in A minor, Op. 36", "チェロ・ソナタ イ短調 Op.36", undefined, "cello-piano", op("36"));
   const suites = q("Bach", "Cello Suite No. 6, BWV 1012", "無伴奏チェロ組曲第6番", undefined, "cello", { type: "bwv", value: "1012" });
+  const air = q("Bach", "Air on the G String", "G線上のアリア", "Air (Orchestersuite Nr. 3 D-Dur BWV 1068)", "string-quartet", { type: "bwv", value: "1068" });
+  const kleine = q("Mozart", "Eine kleine Nachtmusik, K. 525", "アイネ・クライネ・ナハトムジーク", undefined, "string-quartet", { type: "k", value: "525" });
+  const maiden = q("Schubert", "String Quartet No. 14 in D minor", "弦楽四重奏曲第14番 ニ短調《死と乙女》", undefined, "string-quartet", { type: "d", value: "810" });
   const clarinetConcerto = q("Mozart", "Clarinet Concerto in A major, K. 622", "クラリネット協奏曲 イ長調", undefined, "solo-orchestra", { type: "k", value: "622" });
   const concerto = q("Brahms", "Violin Concerto in D major, Op. 77", "ヴァイオリン協奏曲 ニ長調", undefined, "solo-orchestra", op("77"));
   for (const [w, title] of [
@@ -789,6 +792,10 @@ test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばな�
     [trio, "FAURE: Trio for Clarinet, Cello and Piano in D minor, Op. 120"],
     [duos, "Mozart: 12 Duets for clarinets, K.487 - I-VI - 1/2"],
     [duos, "Mozart: 12 Duos for 2 Horns, K. 487"],
+    [duos, "Mozart: 12 Horn Duos, K. 487"],
+    [duos, "Mozart: 12 Duos for two Basset Horns, K. 487"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3 (flute version)"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」管弦楽版"],
     [nocturnes, "CHOPIN - Nocturne Op.9 No2 (60 min) Piano Classical Music Concentration Studying Reading Background"],
     [nocturnes, "Chopin Nocturne Op. 9 No. 2 (1 HOUR)"],
     [thais, "【作業用】タイスの瞑想曲"],
@@ -812,6 +819,13 @@ test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばな�
     [thais, "Thaïs: Méditation (Music by Jules Massenet)"],
     [thais, "【癒しのヴァイオリン】タイスの瞑想曲"],
     [nocturnes, "Chopin: 3 Nocturnes, Op. 9 (complete)"],
+    [air, "Bach: Suite for Orchestra No. 3 in D major, BWV 1068: Air on the G String"],
+    [air, "バッハ G線上のアリア（オーケストラ版）"],
+    [kleine, "モーツァルト アイネ・クライネ・ナハトムジーク（オーケストラ版）"],
+    [maiden, "シューベルト 弦楽四重奏曲第14番 ニ短調「死と乙女」（マーラー編曲・弦楽オーケストラ版）"],
+    [maiden, "Schubert/Mahler: String Quartet No. 14 in D minor, D. 810, for String Orchestra"],
+    [viola, "Brahms: Sonata for Clarinet (Viola) and Piano, Op. 120 No. 1"],
+    [romances, "Schumann: 3 Romances, Op. 94 (originally composed for Oboe), violin & piano"],
     [clarinetConcerto, "Mozart: Clarinet Concerto in A major, K. 622"],
     [concerto, "Brahms: Concerto for Violin and Orchestra in D major, Op. 77"],
   ]) assert.equal(fitsWork(title, "", w), true, title);
