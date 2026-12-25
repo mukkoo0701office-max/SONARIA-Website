@@ -119,8 +119,21 @@ export type WebSalesCopy = {
    */
   consult: { heading: string; lead: string; topics: readonly string[]; scope: string; more: string; moreLink: string };
   status: CampaignStatusCopy;
-  /** AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順（変更案を作る → ご自身が GitHub で貼り替えて保存）どおりにする */
-  aiExamples: { heading: string; lead: string; saveNote: string; note: string; userLabel: string; aiLabel: string; items: readonly { user: string; ai: string }[] };
+  /**
+   * AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順どおりにする
+   * （無料の AI：変更案を作る → ご自身が GitHub で貼り替えて保存／有料の Claude：直して確認用のページを作る → ご自身が公開のボタンを押す）。
+   * ways は使う AI ごとの手間（2026-12-25 向山さんの依頼：有料の Claude なら貼り替えも要らない楽さを伝える）。via は AI の吹き出しの名前（無ければ aiLabel）
+   */
+  aiExamples: {
+    heading: string;
+    lead: string;
+    ways: readonly { label: string; body: string; easy?: boolean }[];
+    saveNote: string;
+    note: string;
+    userLabel: string;
+    aiLabel: string;
+    items: readonly { user: string; ai: string; via?: string }[];
+  };
   includes: { heading: string; lead: string; items: readonly { title: string; body: string }[] };
   /** 載せたい内容の選択（表示のためだけの選択。送信しない） */
   contents: {
@@ -135,10 +148,11 @@ export type WebSalesCopy = {
     hasExtra: string;
     extraLink: string;
   };
-  /** 公開後の更新のしかた（AI対応の中身）。AI が自動で直す・GitHub に直接書き込む、とは書かない（tests/webSales.test.mjs） */
-  update: { heading: string; lead: string; steps: readonly string[]; recovery: string; caution: readonly string[] };
+  /** 公開後の更新のしかた（AI対応の中身）。AI が自動で直す・勝手に公開する、とは書かない。paid は有料の Claude を使う場合（tests/webSales.test.mjs） */
+  update: { heading: string; lead: string; steps: readonly string[]; paid: string; recovery: string; caution: readonly string[] };
   excludes: { heading: string; notIncludedHeading: string; notIncluded: readonly string[]; costsHeading: string; costs: readonly string[] };
-  designs: { heading: string; lead: string; demo: string };
+  /** arrange は「〇〇のような雰囲気に」と頼めば見本から組み替えられること（2026-12-25 向山さんの依頼）。content.js で変えられる範囲だけを書く */
+  designs: { heading: string; lead: string; arrange: string; demo: string };
   flow: { heading: string; steps: readonly { title: string; body: string }[] };
   pricing: { heading: string; lead: string; tier: string; price: string; seats: string; capacity: (n: number) => string; unlimited: string; now: string; custom: string; customLink: string; note: string };
   /** 事例: いまは STRAURA 自身のサイトだけ（お客様の案件とは書かない）。お客様の声は 0 件のため出さない */
@@ -152,7 +166,7 @@ export type WebSalesCopy = {
 const salesJa: WebSalesCopy = {
   meta: {
     title: "個人向けホームページ制作（AI対応ホームページ制作パッケージ）",
-    description: "STRAURA の個人向けホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらい、ご自身で直していけます。お支払いはクレジットカードのみ。",
+    description: "STRAURA の個人向けホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらうか、有料の Claude に頼んで、ご自身で直していけます。お支払いはクレジットカードのみ。",
   },
   hero: {
     eyebrow: "STRAURA ホームページ制作 個人向け",
@@ -182,8 +196,12 @@ const salesJa: WebSalesCopy = {
   status: statusJa,
   aiExamples: {
     heading: "直したいことが、そのまま頼み文になる",
-    lead: "無料の ChatGPT や Claude に、お渡しする指示書とファイルを貼り付けて、変えたいところを伝えます。AI が変更後の内容を作り、ご自身が GitHub の画面で貼り替えて保存します。",
-    saveNote: "頼んだ内容は、あなたの GitHub の画面で確かめて保存します。保存するまで、公開中のページは変わりません。",
+    lead: "変えたいところを、AI に言葉で伝えます。お渡しする指示書があるので、AI は決まりを守って直します。使う AI で、手間が変わります。",
+    ways: [
+      { label: "無料の ChatGPT・Claude", body: "指示書とファイルを貼って頼みます。AI が出した内容を、ご自身が GitHub の画面で貼り替えて保存します。" },
+      { label: "有料の Claude（Pro など）", body: "頼むだけです。Claude が直して、確認用のページまで用意します。ご自身は見て、公開のボタンを押すだけです。", easy: true },
+    ],
+    saveNote: "どちらの方法でも、ご自身が保存するか公開のボタンを押すまで、公開中のページは変わりません。",
     note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
     userLabel: "あなた",
     aiLabel: "AI",
@@ -191,7 +209,7 @@ const salesJa: WebSalesCopy = {
       { user: "プロフィールを更新して。オンラインのレッスンも始めました。", ai: "プロフィールに、オンラインのレッスンの一文を足した変更後の内容を作りました。GitHub の画面で同じファイルを開き、貼り替えて保存してください。" },
       { user: "料金表を変更して。体験レッスンの行を足したい。", ai: "料金表に体験レッスンの行を足しました。金額が合っているか確かめてから、GitHub の画面で貼り替えて保存してください。" },
       { user: "お知らせを追加して。年末年始はお休みします。", ai: "お知らせの先頭に、年末年始のお休みの案内を足しました。日付を確かめて、GitHub の画面で貼り替えて保存してください。" },
-      { user: "ボタンの色を少し変えて。教室のロゴに合わせた緑にしたい。", ai: "ボタンとリンクの色を濃い緑にした変更後の内容を作りました。貼り替えて保存したら、スマホとパソコンで見え方を確かめてください。" },
+      { user: "カフェのような、明るくてやわらかい雰囲気にしたい。", via: "有料の Claude", ai: "デザインを Natural に、最初の画面を写真が大きく出る形に、ボタンを落ち着いた緑に変えて、確認用のページを作りました。見て、よければ公開のボタンを押してください。" },
     ],
   },
   includes: {
@@ -206,7 +224,7 @@ const salesJa: WebSalesCopy = {
       { title: "アカウントの用意と公開の支援", body: "お客様自身の GitHub と Cloudflare のアカウント作成、独自ドメインの接続、公開まで、一緒に設定します。" },
       { title: "修正 1 回", body: "プレビューを見ていただき、修正点をまとめてお伝えいただいたものを 1 回反映します。" },
       { title: "アドバイス 1 回", body: "通話・ビデオ通話・対面のいずれかで 1 回。操作の説明や、更新のしかた、導入のご相談を含みます。" },
-      { title: "更新の手順書と AI への指示書", body: "公開後にご自身で直すための手順書と、ChatGPT・Claude に貼る指示書をお渡しします。表示が崩れたときに前の版へ戻す手順も入っています。" },
+      { title: "更新の手順書と AI への指示書", body: "公開後にご自身で直すための手順書と、ChatGPT・Claude に貼る指示書、有料の Claude が自分で読む決まりをお渡しします。表示が崩れたときに前の版へ戻す手順も入っています。" },
     ],
   },
   contents: {
@@ -232,10 +250,11 @@ const salesJa: WebSalesCopy = {
       "GitHub の画面で同じファイルを開き、全文を貼り替えて保存します。",
       "保存すると自動の検査が走り、通れば数分ほどで公開中のホームページに反映されます。誤りが見つかったときは公開されず、前の表示のままです。",
     ],
+    paid: "有料の Claude（Pro など）を使う場合は、最初に一度 Claude と GitHub をつなげば、あとは頼むだけです。Claude が直して検査を通し、確認用のページまで用意します。公開のボタンは、ご自身で押します。手順は手順書に入っています。",
     recovery: "表示が崩れたときは、前の版に戻せます。戻し方は手順書に入っています。",
     caution: [
-      "AI がホームページを自動で書き換えるわけではありません。貼り替えて保存する操作は、ご自身で行います。",
-      "AI の有料プランや、AI が GitHub に直接書き込む機能は前提にしていません。無料プランには利用回数などの制限があり、内容が変わることもあります。",
+      "AI が勝手にホームページを公開することはありません。保存や公開のボタンは、いつもご自身で押します。",
+      "無料の AI だけで更新できるように作っています。無料プランには利用回数などの制限があり、内容が変わることもあります。有料プランの利用料は、使う場合にお客様のご負担です。",
       "AI の答えが間違っていることもあります。保存したあとは、ホームページの表示を確かめてください。",
     ],
   },
@@ -246,7 +265,7 @@ const salesJa: WebSalesCopy = {
       "月額の保守や、継続的な更新の代行（文章・写真・料金の差し替えを任せたい方向けに、別のお申し込みで月額の「更新サポート」を準備しています。受付の開始は、このページでお知らせします）",
       "予約・会員・ネットショップの決済など、独自のシステム開発",
       "2 回目以降の修正、3つ以外のデザイン、ロゴ制作や写真撮影",
-      "AI が自動でサイトを書き換える仕組み（有料の機能を前提にしないため）",
+      "AI のプランの契約（有料の Claude を使う場合は、ご自身で契約します）",
       "楽譜・講師の検索とライブラリ、レッスンの予約、管理画面など、STRAURA 独自の仕組み（追加のお見積もりでもお渡ししません。予約などが必要な場合は、別に作るか外部のサービスを使う形でお見積もりします）",
     ],
     costsHeading: "お客様のご負担になる費用",
@@ -260,6 +279,7 @@ const salesJa: WebSalesCopy = {
   designs: {
     heading: "3つのデザインから、雰囲気に合うものを",
     lead: "デザインごとに、実際の制作と同じ作りの見本のホームページを用意しています。見本の店・教室・人物はすべて架空です。どのデザインも、業種に合わせて文言や並び順を整えます。",
+    arrange: "見本のままでなくても大丈夫です。公開したあとも「〇〇のような雰囲気にして」と AI に頼めば、3つのデザイン・最初の画面の形・ボタンの色・並び順を組み替えて、好みに近づけられます。ほかのホームページの文や写真を写すのではなく、雰囲気を寄せる形です。",
     demo: "体験版を見る",
   },
   flow: {
@@ -301,8 +321,8 @@ const salesJa: WebSalesCopy = {
     heading: "申し込む前の、よくある質問",
     items: [
       { q: "無料の AI で足りますか。", a: "文章・料金・お知らせの書き換えのような日々の更新は、無料の ChatGPT や Claude で進められるように指示書を用意しています。写真の差し替えは、写真をご自身で GitHub に入れてから、AI にファイル名を伝えます。無料プランには利用回数などの制限があるため、使えないときは時間をおいてお試しください。" },
-      { q: "AI の有料プランは必要ですか。", a: "前提にしていません。有料プランを使うかどうかは、お客様がお決めください。使う場合の利用料はお客様のご負担です。" },
-      { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "アカウントの作成から一緒に行います。更新で使うのは、GitHub の画面でファイルを開いて貼り替え、保存する操作です。ホームページのデータはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
+      { q: "AI の有料プランは必要ですか。", a: "要りません。無料の ChatGPT や Claude で更新できます。有料の Claude（Pro など）なら、貼り替えも要らず、頼むだけで Claude が直して確認用のページを用意します。最初に一度、Claude と GitHub をつなぐ設定が要ります。利用料はお客様のご負担です。" },
+      { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "アカウントの作成から一緒に行います。更新で使うのは、GitHub の画面でファイルを開いて貼り替え、保存する操作です。有料の Claude を使う場合は、確認用のページを見て公開のボタンを押す操作だけです。ホームページのデータはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
       { q: "ドメインやサーバーは用意してもらえますか。", a: "ドメインとサーバーは、お客様自身のアカウントで契約していただきます。取得と設定は一緒に行います。費用はお客様のご負担です。" },
       { q: "公開後に月額の費用はかかりますか。", a: "このパッケージには、STRAURA への月額のお支払いはありません。GitHub と Cloudflare の無料プランで公開・更新でき、サーバー代は通常かかりません。独自ドメインの更新費用は別にかかります。文章・写真・料金の差し替えを任せたい方向けに、別のお申し込みで月額の「更新サポート」を準備しています。受付の開始は、このページでお知らせします。" },
       { q: "予約やオンライン決済は付けられますか。", a: "標準の範囲には含まれません。企業・事業者向けのページから、必要な機能を選んで見積もりをご依頼ください。" },
@@ -347,7 +367,7 @@ const salesEn: WebSalesEnNotice = {
   lead: "We build your website from one of three designs and help you publish it and start using it.",
   body: [
     "Applications, the initial consultation and support are available in Japanese only.",
-    "After launch, you can update the site yourself: the free version of ChatGPT or Claude drafts the change, and you apply it on the GitHub website.",
+    "After launch, you can update the site yourself: the free version of ChatGPT or Claude drafts the change, and you apply it on the GitHub website. With a paid Claude plan, you just ask: Claude makes the change and prepares a preview, and you press the publish button.",
     "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
   ],
   japanese: "Open the Japanese page",

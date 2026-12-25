@@ -134,6 +134,15 @@ export default async function Page({ params }: Props) {
       <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
         <LpHeading id="ws-ai">{t.aiExamples.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.ask}>{t.aiExamples.lead}</LeadWithImage>
+        {/* 型：2列の比較（使う AI ごとの手間。楽な方だけ枠を太くする） */}
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {t.aiExamples.ways.map((w) => (
+            <li key={w.label} className={`rounded-control p-4 text-[14px] leading-relaxed ${w.easy ? "border-2 border-navy bg-card" : "border border-line bg-paper"}`}>
+              <p className={`text-[14px] font-bold ${w.easy ? "text-navy" : "text-navy"}`}>{w.label}</p>
+              <p className="mt-1">{w.body}</p>
+            </li>
+          ))}
+        </ul>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.map((ex) => (
             <li key={ex.user} data-reveal="" className="grid gap-2 rounded-control border border-line bg-paper p-4 text-[14px] leading-relaxed">
@@ -142,7 +151,7 @@ export default async function Page({ params }: Props) {
                 {ex.user}
               </p>
               <p className="max-w-[90%] rounded-control border border-line bg-card px-3 py-2">
-                <span className="block text-[12px] font-semibold text-muted">{t.aiExamples.aiLabel}</span>
+                <span className="block text-[12px] font-semibold text-muted">{ex.via ?? t.aiExamples.aiLabel}</span>
                 {ex.ai}
               </p>
             </li>
@@ -200,6 +209,7 @@ export default async function Page({ params }: Props) {
         locale="ja"
         heading={t.designs.heading}
         lead={t.designs.lead}
+        arrange={t.designs.arrange}
         demoLabel={t.designs.demo}
         forLabel={tpl.labels.for}
       />
@@ -295,6 +305,7 @@ export default async function Page({ params }: Props) {
               </li>
             ))}
           </ol>
+          <p className="mt-4 rounded-control border-2 border-navy bg-card p-4 text-[14px] leading-relaxed">{t.update.paid}</p>
           <p className="mt-4 text-[14px] leading-relaxed">{t.update.recovery}</p>
           <ul className="mt-4 grid gap-1.5 rounded-control border border-line bg-paper p-4 text-[13px] leading-relaxed">
             {t.update.caution.map((c) => (
@@ -403,7 +414,7 @@ function LpHeading({ id, children }: { id: string; children: string }) {
 
 // 3つのデザインを横にめくって選ぶ所（日英で共通。components/business/DesignCarousel）。申込ボタンは最初の画面と最後の 2 か所だけにするため、ここには体験版へのリンクだけを置く
 // 体験版は、そのデザインで作った対象別の見本サイト（/sample-site/<名前>/。data/webTemplates.ts の sampleSiteOf）
-function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; demoLabel: string; forLabel: string }) {
+function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; arrange?: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
   return (
     <section id="designs" aria-labelledby="ws-designs" className="mt-8 scroll-mt-32">
@@ -428,6 +439,7 @@ function DesignList({ locale, heading, lead, demoLabel, forLabel }: { locale: Lo
           };
         })}
       />
+      {arrange ? <p className="mt-4 max-w-3xl rounded-control border border-line bg-card p-4 text-[14px] leading-relaxed">{arrange}</p> : null}
     </section>
   );
 }

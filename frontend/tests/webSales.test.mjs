@@ -245,9 +245,21 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.ok(freeAi && /写真をご自身で GitHub に入れてから/.test(freeAi.a));
   assert.match(t.update.lead, /変更案を作ってもらい、ご自身が GitHub の画面で反映する運用/);
   assert.match(t.update.recovery, /前の版に戻せます/);
-  assert.match(t.update.caution.join(""), /自動で書き換えるわけではありません/);
-  assert.match(t.update.caution.join(""), /直接書き込む機能は前提にしていません/);
-  assert.ok(t.excludes.notIncluded.some((x) => /AI が自動でサイトを書き換える仕組み/.test(x)));
+  assert.match(t.update.caution.join(""), /勝手にホームページを公開することはありません/);
+  assert.match(t.update.caution.join(""), /無料の AI だけで更新できるように作っています/);
+  // 2026-12-25 向山さんの依頼: 有料の Claude なら貼り替えも要らない。ただし最初に GitHub とつなぐこと・公開のボタンはご自身、を必ず書く
+  // （公式の案内 https://code.claude.com/docs/en/web-quickstart ：有料プランで使える・GitHub をつなぐのは最初の一度・Claude はブランチに push し、取り込みは人）
+  assert.match(t.update.paid, /最初に一度 Claude と GitHub をつなげば/);
+  assert.match(t.update.paid, /公開のボタンは、ご自身で押します/);
+  assert.equal(t.aiExamples.ways.length, 2);
+  assert.equal(t.aiExamples.ways.filter((w) => w.easy).length, 1);
+  assert.match(t.aiExamples.ways.find((w) => w.easy).body, /公開のボタンを押すだけ/);
+  assert.match(t.aiExamples.ways.find((w) => !w.easy).body, /GitHub の画面で貼り替えて保存/);
+  const paidFaq = t.faq.items.find((f) => /有料プランは必要ですか/.test(f.q));
+  assert.ok(paidFaq && /要りません/.test(paidFaq.a) && /最初に一度/.test(paidFaq.a) && /ご負担/.test(paidFaq.a));
+  // 「〇〇のような」は雰囲気を寄せるだけ。ほかのサイトを写す・何でも作れる、とは書かない
+  assert.match(t.designs.arrange, /写すのではなく、雰囲気を寄せる/);
+  assert.ok(!/どんなデザインでも|どんなサイトでも|そっくり|自由自在/.test(t.designs.arrange));
   for (const ng of [
     /自動で更新します|自動で直します|自動でサイトを更新します|AI が更新します/,
     /直接書き込みます|直接書き込めます|writes? (directly )?to GitHub for you/i,
@@ -272,7 +284,14 @@ test("個人向け: AI の使用例は架空と明示し、実際の手順どお
   assert.ok(!/AI[^.]*photos?/i.test(JSON.stringify([webSalesEnNotice(), webEntryCopy("en")])));
   assert.ok(ex.items.length >= 4);
   for (const it of ex.items) {
-    assert.match(it.ai, /貼り替えて保存/, `AI の返事が手順どおりでない: ${it.ai}`);
+    // 有料の Claude の例だけは「確認用のページ → ご自身が公開のボタン」の手順
+    if (it.via) {
+      assert.equal(it.via, "有料の Claude");
+      assert.match(it.ai, /確認用のページ/);
+      assert.match(it.ai, /公開のボタンを押してください/);
+    } else {
+      assert.match(it.ai, /貼り替えて保存/, `AI の返事が手順どおりでない: ${it.ai}`);
+    }
     assert.ok(!/保存しました|反映しました|公開しました|更新しました/.test(it.ai), `AI が自分で反映したように読める: ${it.ai}`);
   }
   assert.ok(!/[0-9０-９]/.test(JSON.stringify(ex)), "AI の使用例に数字がある");

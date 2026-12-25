@@ -8,6 +8,7 @@
 |---|---|---|
 | `content.js` | 店名・紹介・サービス・料金・営業時間・住所・写真・SNS・フォームの送信先・ページの構成。**お客さまが直すのはこのファイルだけ** | 触る |
 | `images/` | 写真。`content.js` に `"images/ファイル名.jpg"` と書いて使う | 触る |
+| `CLAUDE.md` | お客さまが有料の Claude（Claude Code）で直すときに、Claude が読む決まり。`AI_INSTRUCTIONS.md` を土台に、直接直してプルリクエストを作る形に置き換える | 触らない |
 | `samples/` | 対象別の見本（shop・school・artist）。それぞれ `content.js`・`images/`・`about.txt`。お客さまのリポジトリには入れない | 触らない |
 | `build/` | 組み立てと検査のしくみ。3 つのデザイン（classic・modern・natural）の見た目も入っている | 触らない |
 | `.github/workflows/check.yml` | GitHub に送るたびに検査と組み立てを試す | 触らない |
