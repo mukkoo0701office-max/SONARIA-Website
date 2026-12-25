@@ -134,7 +134,6 @@ export const en: Dictionary = {
     leadWithCount: (n) => `Search and download free sheet music PDFs for ${n} works.`,
     submit: "Search scores",
     detailLink: "Browse by instrumentation and era",
-    byComposer: "Browse by composer",
     freeNote: "Free, no sign-up. Scores and parts are grouped by work.",
     kicker: "Free score library",
     suggestLabel: "Suggestions",

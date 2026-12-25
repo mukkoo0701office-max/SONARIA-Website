@@ -217,6 +217,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: removing a form chip also removes the work`, (await chipsOf("score-q")).join("|") === "ベートーヴェン", (await chipsOf("score-q")).join("|"));
   check(`${vpName}: removing a chip updates the results at once`, (await resultCount()) === beethovenWorks && !page.url().includes("work="), `${await resultCount()} ${page.url()}`);
   const before = await resultCount();
+  // 文字が無い間は候補を開かない（docs/decisions/0035）。↓ キーで開ける
+  check(`${vpName}: removing a chip leaves the suggestions closed`, (await page.locator('[role="listbox"]:visible').count()) === 0);
+  await page.keyboard.press("ArrowDown");
   // 曲種の候補 → 選んでも結果は変わらない
   await opt("ヴァイオリン・ソナタ").click();
   await page.waitForTimeout(300);
@@ -239,8 +242,10 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: composer-only search`, page.url().includes("composer=beethoven") && !page.url().includes("kind=") && !page.url().includes("work=") && (await resultCount()) === beethovenWorks, `${page.url()} → ${await resultCount()}`);
 
   // 候補一覧のスクロール（スマホ幅でも一覧の中だけが動き、選ばれない・移らない）
-  // 候補はクリック／タップで開く（focus だけでは開かない）
+  // チップだけで文字が無いときは、欄を押しても候補は開かない。↓ キーか 1 文字目で開く（docs/decisions/0035）
   await page.locator("#score-q").click();
+  check(`${vpName}: a chip without text does not open the suggestions`, (await page.locator('[role="listbox"]:visible').count()) === 0);
+  await page.keyboard.press("ArrowDown");
   await opt("弦楽四重奏曲").click();
   await page.waitForTimeout(300);
   const lb = page.locator('[role="listbox"]:visible');
@@ -337,6 +342,19 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check(`${vpName}: home banner puts its name in the search box`, (await chipsOf("score-q")).join("|") === "弦楽四重奏", (await chipsOf("score-q")).join("|"));
   check(`${vpName}: home banner shows results in place`, page.url().includes("topic=string-quartet") && page.url().includes("utm_source=test") && quartetCount > 0 && (await resultCount()) === quartetCount && (await homeCard.locator("article").count()) === 10, `${page.url()} ${quartetCount} → ${await resultCount()}`);
   await shot(page, `${vpName}-ja-home-topic-quartet`, false);
+  // 押した後は、入った名前の次にカーソルがあり、候補は閉じたまま。1 文字目で開き、全部消すと閉じる（docs/decisions/0035）
+  const suggestions = page.locator('[role="listbox"]:visible');
+  const focusedId = () => page.evaluate(() => document.activeElement?.id ?? "");
+  check(`${vpName}: the cursor is in the search box after the banner`, (await focusedId()) === "score-q", await focusedId());
+  check(`${vpName}: suggestions stay closed until something is typed`, (await suggestions.count()) === 0);
+  await page.keyboard.type("べ");
+  await page.waitForTimeout(200);
+  check(`${vpName}: one letter opens the suggestions of that ensemble`, (await suggestions.count()) === 1 && (await suggestions.locator('[role="option"]').first().innerText()).includes("ベートーヴェン") && (await suggestions.locator('[role="option"]').first().innerText()).includes(String(beethovenQuartets)), await suggestions.innerText().catch(() => "none"));
+  await shot(page, `${vpName}-ja-home-topic-quartet-typed`, false);
+  await page.keyboard.press("Backspace");
+  await page.waitForTimeout(200);
+  check(`${vpName}: deleting the letter closes the suggestions and keeps the banner`, (await suggestions.count()) === 0 && (await chipsOf("score-q")).join("|") === "弦楽四重奏" && (await resultCount()) === quartetCount);
+  check(`${vpName}: home has no composer list`, (await homeCard.getByText("作曲家から探す").count()) === 0);
   await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-topic-quartet-card.png` });
   // 「検索欄を消す」の × は、チップが入っても入力欄と同じ行の右端にある（× だけが次の行に落ちない）
   const boxInput = await page.locator("#score-q").boundingBox();
@@ -350,10 +368,11 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   await page.waitForTimeout(1200);
   check(`${vpName}: back brings the result again`, page.url().includes("topic=string-quartet") && (await chipsOf("score-q")).join("|") === "弦楽四重奏" && (await resultCount()) === quartetCount, `${page.url()} ${await resultCount()}`);
   // 0 件のとき（トップ）
+  // （候補が無いので Esc は押さない。押すとブラウザが文字ごと消す）
   await page.fill("#score-q", "zzzzzzzz");
-  await page.keyboard.press("Escape");
   await page.keyboard.press("Enter");
   await page.waitForTimeout(900);
+  check(`${vpName}: home shows the zero-result guidance`, await homeCard.locator("text=条件に一致する楽譜がありません。").isVisible());
   await homeCard.screenshot({ path: `${outDir}/${vpName}-ja-home-empty.png` });
   // 続けて作曲家名を足す
   await page.fill("#score-q", "ベートーヴェン");
@@ -382,6 +401,14 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
         await page.waitForTimeout(300);
         check(`${lang} home: typing "${name}" equals the banner`, (await resultCount()) === Number((count.match(/\d+/) ?? [])[0]), `${count} → ${await resultCount()}`);
       }
+      // バナー → 1 文字で、その編成の作曲家が先頭に出る
+      await page.goto(`${base}/${lang}/`, { waitUntil: "networkidle" });
+      await page.locator("#score-topic-list button.topic-string-quartet").click();
+      await page.waitForTimeout(600);
+      await page.keyboard.type(lang === "ja" ? "は" : "h");
+      await page.waitForTimeout(200);
+      const firstOption = await suggestions.locator('[role="option"]').first().innerText().catch(() => "none");
+      check(`${lang} home: one letter after the banner suggests a composer first`, firstOption.includes(lang === "ja" ? "ハイドン" : "Haydn"), firstOption);
     }
   }
 
@@ -1334,10 +1361,68 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   check("iphone: search shows the work on the home page", new URL(page.url()).pathname.endsWith("/ja/") && page.url().includes("work=beethoven-string-quartet-6") && (await resultCount()) === 1, page.url());
   // バナーを指で押す
   await page.goto(`${base}/ja/`, { waitUntil: "networkidle" });
+  // iPhone がキーボードを出すのは、押した処理の中で focus() したときだけ。そうなっているかを記録する
+  await page.evaluate(() => {
+    const original = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (...args) {
+      if (this.id === "score-q") window.__focusEvent = window.event?.type ?? "none";
+      return original.apply(this, args);
+    };
+  });
   await page.locator("#score-topic-list button", { hasText: "弦楽四重奏" }).tap();
   await page.waitForTimeout(1200);
+  check("iphone: the search box is focused inside the tap", (await page.evaluate(() => window.__focusEvent)) === "click" && (await page.evaluate(() => document.activeElement?.id)) === "score-q", String(await page.evaluate(() => window.__focusEvent)));
   check("iphone: banner tap fills the search box", (await chips("score-q")) === "弦楽四重奏" && page.url().includes("topic=string-quartet"), await chips("score-q"));
   await page.screenshot({ path: `${outDir}/iphone-ja-home-topic-quartet.png` });
+  // キーボードが出たときの見え方（目安）: iPhone 13 の Safari で、日本語のキーボードの上に残る高さは約 410px。画面をその高さにして確かめる（実機ではない）
+  const full = page.viewportSize();
+  for (const [name, path] of [["home", "/ja/"], ["scores", "/ja/scores/"]]) {
+    await page.setViewportSize(full);
+    await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+    await page.locator("#score-topic-list button", { hasText: "弦楽四重奏" }).tap();
+    await page.setViewportSize({ width: full.width, height: 410 });
+    await page.waitForTimeout(1200);
+    const seen = await page.evaluate(() => {
+      const r = (q) => document.querySelector(q)?.getBoundingClientRect();
+      return { box: r("#score-q").top, header: r("header").bottom, count: r("#score-result-count").bottom, first: r('section[aria-label="検索結果"] article').top, h: window.innerHeight };
+    });
+    check(`iphone keyboard ${name}: the box is at the top and the first result is in view`, seen.box >= 0 && seen.box < 60 && seen.header <= seen.box && seen.first < seen.h - 40, JSON.stringify(seen));
+    await page.screenshot({ path: `${outDir}/iphone-keyboard-${name}-0.png` });
+    await page.keyboard.type("べ");
+    await page.waitForTimeout(300);
+    const list = await page.evaluate(() => {
+      const ul = [...document.querySelectorAll('[role="listbox"]')].find((el) => el.offsetParent);
+      if (!ul) return null;
+      const panel = ul.parentElement.getBoundingClientRect();
+      return { top: panel.top, bottom: panel.bottom, list: ul.clientHeight, all: ul.scrollHeight, h: window.innerHeight };
+    });
+    check(`iphone keyboard ${name}: the suggestions fit above the keyboard`, !!list && list.top >= 0 && list.bottom <= list.h && list.list >= Math.min(132, list.all), JSON.stringify(list));
+    await page.screenshot({ path: `${outDir}/iphone-keyboard-${name}-1.png` });
+    // 打ち終わって画面を送ると、上の帯が戻る
+    await page.keyboard.press("Backspace");
+    await page.evaluate(() => document.activeElement.blur());
+    await page.setViewportSize(full);
+    await page.evaluate(() => window.scrollBy(0, 300));
+    await page.waitForTimeout(400);
+    check(`iphone keyboard ${name}: the header comes back after typing`, Math.abs(await page.evaluate(() => document.querySelector("header").getBoundingClientRect().top)) < 1);
+    // 検索欄にカーソルを残したまま結果を送って見て、ほかのアプリから戻っても、見ていた場所のまま
+    const stay = await page.evaluate(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const input = document.querySelector("#score-q");
+      input.focus({ preventScroll: true });
+      await wait(900);
+      window.scrollBy(0, 700);
+      await wait(400);
+      const before = window.scrollY;
+      document.hasFocus = () => false;
+      input.blur();
+      delete document.hasFocus;
+      input.focus({ preventScroll: true });
+      await wait(900);
+      return [before, window.scrollY, Math.round(document.querySelector("header").getBoundingClientRect().top)];
+    });
+    check(`iphone keyboard ${name}: coming back from another app does not move the page`, stay[0] === stay[1] && stay[2] === 0, stay.join(" / "));
+  }
 
   // 検索ページ: 一覧を指でスクロールしても選ばれない・検索しない
   await page.goto(`${base}/ja/scores/`, { waitUntil: "networkidle" });

@@ -134,7 +134,6 @@ export const es: Dictionary = {
     leadWithCount: (n) => `Busca y descarga gratis partituras en PDF de ${n} obras.`,
     submit: "Buscar partituras",
     detailLink: "Explorar por plantilla y época",
-    byComposer: "Explorar por compositor",
     freeNote: "Gratis y sin registro. Partituras y partes se agrupan por obra.",
     kicker: "Biblioteca de partituras gratuita",
     suggestLabel: "Sugerencias",
