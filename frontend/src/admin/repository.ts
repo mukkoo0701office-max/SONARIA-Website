@@ -153,6 +153,8 @@ export interface AdminRepository {
   setWebSlotStatus(slotId: string, status: Extract<WebSlotStatus, "withdrawn" | "cancelled" | "consumed">, note?: string): Promise<void>;
   /** 範囲の確認済み（確定金額 = 枠の価格） */
   confirmWebScope(slotId: string, note?: string): Promise<void>;
+  /** 銀行振込（後払い）で正式受付にする。範囲の確認済み・期限内の仮受付だけ。入金の前に制作を始められるようになる */
+  acceptWebBank(slotId: string, note?: string): Promise<void>;
   // 事前の質問フォーム（docs/web-business/12-questionnaire.md）
   /** 案件の質問フォームの状態と回答 */
   getWebQuestions(inquiryId: string): Promise<WebQuestionsAdmin>;

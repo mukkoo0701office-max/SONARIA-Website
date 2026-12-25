@@ -6,7 +6,8 @@
 //     読み込めないときは数字を出さず「受付状況を読み込めませんでした」と出す
 //   - 価格の正本はデータベース（web_campaign_tiers）。価格・定員の数字はこのファイルにも静的な HTML にも持たない
 //     （料金表も、受付状況を読み込めたときだけデータベースの値で出す）。申込の金額はサーバーが確定する
-//   - 支払いはクレジットカードのみ。銀行振込の案内を出さない
+//   - 支払いはクレジットカードか銀行振込（後払いもできる。2026-12-25、docs/decisions/0036）。振込先（口座）はこのファイルにも公開ページにも出さず、
+//     申し込んだ人にだけメールで案内する。後払いの日数は書かない（期限は案内のメールで伝える）
 //   - 申込フォームは日本語だけ（0013 #6）。英語のページには申込フォームを出さない
 //   - 実績・ご感想の掲載は任意で、価格や対応に影響しないことを販売ページと確認画面に書く
 //   - 代表・向山有輝の名前は /business/web/ 以下でだけ出してよい（0013 #1。CLAUDE.md の例外）
@@ -38,6 +39,9 @@ export type WebOrderLaunch = (typeof webOrderLaunch)[number];
 /** どこから来たか（個人向けのページ・体験版・比較ページ（旧。2026-12-10 に個人向けへ統合）・トップ）。分析と対応の参考 */
 export const webOrderFrom = ["sales", "demo", "compare", "home"] as const;
 export type WebOrderFrom = (typeof webOrderFrom)[number];
+/** 支払い方法。値は受付関数・データベースと同じ（supabase/functions/_shared/validate.ts の WEB_ORDER_PAYMENTS） */
+export const webOrderPayments = ["card", "bank_transfer"] as const;
+export type WebOrderPayment = (typeof webOrderPayments)[number];
 export const webOrderLimits = { business: 100, industry: 100, phone: 30, purpose: 300, pages: 300, message: 2000 } as const;
 
 /** 申込フォームへのリンク（デザインを選んだ状態で開く） */
@@ -63,9 +67,9 @@ export function readApplyQuery(search: string): { template: WebOrderTemplate | n
 /** 円の表示（日本語） */
 export const yenJa = (n: number) => `${n.toLocaleString("ja-JP")}円`;
 
-// キャンセルの扱い（docs/web-business/02 §2.7。2026-12-10 運営者が一任 → この文言を採用）
+// キャンセルの扱い（docs/web-business/02 §2.7。2026-12-10 運営者が一任 → この文言を採用。2026-12-25 後払いに合わせて、区切りを「制作を始める前か、あとか」にそろえた）
 const cancellationJa =
-  "お支払いの前は、いつでも無料で取りやめられます。お支払いのあと、制作を始める前であれば全額を返金します（Stripe の手数料を含め、STRAURA が負担します）。制作を始めたあとの取りやめは返金できません。取りやめた枠は、次にお申し込みの方に引き継がれます。";
+  "制作を始める前は、いつでも無料で取りやめられます。お支払い済みの場合は、全額を返金します（Stripe の手数料を含め、STRAURA が負担します）。制作を始めたあとの取りやめは返金できず、後払いでまだお支払いいただいていない場合は、料金をお支払いいただきます。取りやめた枠は、次にお申し込みの方に引き継がれます。";
 const optionalJa = "キャンペーン価格でも、制作実績への掲載やご感想の提出は任意です。価格や対応には影響しません。";
 
 // ── 受付状況の表示（販売ページ・申込フォームで共通） ──
@@ -174,14 +178,14 @@ export type WebSalesCopy = {
 const salesJa: WebSalesCopy = {
   meta: {
     title: "個人向けホームページ制作（AI対応ホームページ制作パッケージ）",
-    description: "STRAURA の個人向けホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらうか、有料の Claude に頼んで、ご自身で直していけます。お支払いはクレジットカードのみ。",
+    description: "STRAURA の個人向けホームページ制作。3つのデザインをもとに、制作から公開、使い始めまでをお手伝いします。公開後は、無料の ChatGPT・Claude に変更案を作ってもらうか、有料の Claude に頼んで、ご自身で直していけます。お支払いはクレジットカードか銀行振込です。",
   },
   hero: {
     eyebrow: "STRAURA ホームページ制作 個人向け",
     title: "自分のホームページを、自分のAIで、思いどおりに。",
     titleParts: ["自分の", "ホームページを、", "自分のAIで、", "思いどおりに。"],
     lead: "作るのは STRAURA。直すのは、あなた。業者の更新を待つ必要はありません。",
-    badges: ["税込みの一律料金", "STRAURA への月額なし", "お支払い前はキャンセル無料"],
+    badges: ["税込みの一律料金", "STRAURA への月額なし", "制作を始める前はキャンセル無料"],
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
@@ -316,7 +320,7 @@ const salesJa: WebSalesCopy = {
     steps: [
       { title: "お申し込み", body: "フォームを送ると仮受付になり、枠を確保します。この時点ではお支払いは発生しません。" },
       { title: "ヒアリング", body: "ご要望をうかがい、標準の範囲に収まるかを確かめます。" },
-      { title: "お支払い（カード）", body: `範囲を確認したあと、お申し込みから ${webHoldDays} 日以内にクレジットカードでお支払いいただきます。` },
+      { title: "お支払い", body: `カードは、範囲を確認したあと、お申し込みから ${webHoldDays} 日以内にお支払いいただきます。銀行振込は後払いでき、ホームページができあがってからで大丈夫です。` },
       { title: "アカウントの用意", body: "手順書を見ながら、ご自身で GitHub と Cloudflare のアカウントを作り、STRAURA を招待します。" },
       { title: "制作", body: "お客様のリポジトリに、STRAURA がホームページを作ります。" },
       { title: "確認と修正", body: "プレビューを見ていただき、修正を 1 回反映します。" },
@@ -356,7 +360,7 @@ const salesJa: WebSalesCopy = {
       { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額はありません。GitHub と Cloudflare は無料の範囲で使えます。独自ドメインの更新費用は別にかかります。" },
       { q: "修正は何回までできますか。", a: "公開前の修正は 1 回です。修正点をまとめてお伝えください。" },
       { q: "キャンセルはできますか。", a: cancellationJa },
-      { q: "支払い方法は何がありますか。", a: `クレジットカードのみです（Stripe による決済）。銀行振込はご利用いただけません。お支払いはヒアリングのあとで、お申し込みから ${webHoldDays} 日以内です。` },
+      { q: "支払い方法は何がありますか。", a: `クレジットカード（Stripe による決済）か、銀行振込です。カードは、ヒアリングのあと、お申し込みから ${webHoldDays} 日以内。銀行振込は後払いでき、ホームページができあがってからで大丈夫です。` },
       { q: "制作実績への掲載や感想の提出は必要ですか。", a: optionalJa },
     ],
   },
@@ -396,7 +400,7 @@ const salesEn: WebSalesEnNotice = {
   body: [
     "Applications, the initial consultation and support are available in Japanese only.",
     "After launch, you can update the site yourself: the free version of ChatGPT or Claude drafts the change, and you apply it on the GitHub website. With a paid Claude plan, you just ask: Claude makes the change and prepares a preview, and you press the publish button.",
-    "Payment is by credit card only. There are introductory prices for the first customers; see the Japanese page for the current price.",
+    "Payment is by credit card or bank transfer within Japan. There are introductory prices for the first customers; see the Japanese page for the current price.",
   ],
   japanese: "Open the Japanese page",
   consult: "Need booking, payments or other features? Ask for a quote",
@@ -536,8 +540,9 @@ export type WebApplyCopy = {
     messagePlaceholder: string;
     choose: string;
   };
+  /** 支払い方法の選択。notices は「いまはお支払いは発生しない」ことと、方法ごとの時期（入力・確認の両方の画面で出す） */
+  payment: { heading: string; options: Record<WebOrderPayment, string>; notes: Record<WebOrderPayment, string>; notices: Record<WebOrderPayment, (days: number) => string> };
   review: string;
-  notice: (days: number) => string;
   /** 表示用の記号（コンポーネントに直書きしない） */
   symbols: { none: string; open: string; sep: string; close: string; warn: string };
   blocked: { consult: string };
@@ -553,7 +558,6 @@ export type WebApplyCopy = {
     cancellationHeading: string;
     cancellation: string;
     optional: string;
-    noPayment: (days: number) => string;
     missingHeading: string;
     termsAgree: string;
     termsLink: string;
@@ -575,14 +579,14 @@ export type WebApplyCopy = {
     rateLimited: string;
     generic: string;
   };
-  done: { title: string; body: string; receipt: (r: string) => string; heldUntil: (d: string) => string; nextHeading: string; next: readonly string[]; keep: string; questions: string; consult: string; contact: string };
+  done: { title: string; body: string; receipt: (r: string) => string; heldUntil: (d: string) => string; nextHeading: string; next: Record<WebOrderPayment, readonly string[]>; keep: string; questions: string; consult: string; contact: string };
   backToSales: string;
 };
 
 const applyJa: WebApplyCopy = {
   meta: {
     title: "ホームページ制作のお申し込み",
-    description: "STRAURA のホームページ制作の申込フォームです。送信すると仮受付になり、お支払いはヒアリングのあとにクレジットカードで行います。",
+    description: "STRAURA のホームページ制作の申込フォームです。送信すると仮受付になり、お支払いはヒアリングのあとで、クレジットカードか銀行振込をお選びいただけます。",
   },
   title: "ホームページ制作のお申し込み",
   lead: "送信すると仮受付になり、枠を確保します。お支払いはヒアリングで範囲を確認したあとです。",
@@ -621,8 +625,19 @@ const applyJa: WebApplyCopy = {
     messagePlaceholder: "参考にしたいサイト、気になっていることなど",
     choose: "選択してください",
   },
+  payment: {
+    heading: "お支払い方法",
+    options: { card: "クレジットカード", bank_transfer: "銀行振込（後払いできます）" },
+    notes: {
+      card: "ヒアリングのあとにお送りするリンクから、お支払いいただきます。",
+      bank_transfer: "ホームページができあがってからのお振り込みで大丈夫です。振込先と期限は、メールでご案内します。日本国内の口座からお振り込みください。振込手数料はお客様のご負担です。",
+    },
+    notices: {
+      card: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
+      bank_transfer: () => "いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、正式な受付をメールでお知らせし、お支払いの前に制作を始めます。",
+    },
+  },
   review: "入力内容を確認する",
-  notice: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
   symbols: { none: "—", open: "（", sep: "・", close: "）", warn: "⚠" },
   blocked: { consult: "予約・決済などの機能が必要な制作のご相談はこちら" },
   confirm: {
@@ -637,7 +652,6 @@ const applyJa: WebApplyCopy = {
     cancellationHeading: "キャンセルの扱い",
     cancellation: cancellationJa,
     optional: optionalJa,
-    noPayment: (d) => `いまはお支払いは発生しません。ヒアリングで範囲を確認したあと、カードでお支払いいただきます（${d} 日以内）。`,
     missingHeading: "送信するには、次を確認してください。",
     termsAgree: "ホームページ制作の利用規約に同意します",
     termsLink: "利用規約を読む",
@@ -670,11 +684,19 @@ const applyJa: WebApplyCopy = {
     receipt: (r) => `受付番号: ${r}`,
     heldUntil: (d) => `仮受付の期限: ${d}`,
     nextHeading: "このあとの流れ",
-    next: [
-      "ヒアリングの日程のご相談を、ご入力のメールアドレスにお送りします。",
-      "ヒアリングで範囲を確認したあと、カードでのお支払いをご案内します。",
-      "期限までにお支払いがない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
-    ],
+    next: {
+      card: [
+        "ヒアリングの日程のご相談を、ご入力のメールアドレスにお送りします。",
+        "ヒアリングで範囲を確認したあと、カードでのお支払いをご案内します。",
+        "期限までにお支払いがない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
+      ],
+      bank_transfer: [
+        "ヒアリングの日程のご相談を、ご入力のメールアドレスにお送りします。",
+        "ヒアリングで範囲を確認したあと、正式な受付をメールでお知らせし、制作を始めます。",
+        "振込先とお支払いの期限は、ホームページを納品するときまでにメールでご案内します。",
+        "期限までに範囲の確認が済まない場合、仮受付は取り消され、枠は次の方に引き継がれます。",
+      ],
+    },
     keep: "受付番号と期限は、この画面をスクリーンショットするなどして控えてください。",
     questions: "ご質問は、お問い合わせのページからお送りください。予約などの機能が要る方は、企業・事業者向けのページをご覧ください。",
     consult: "企業・事業者向けのページ",

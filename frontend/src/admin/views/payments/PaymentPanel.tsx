@@ -9,6 +9,7 @@ import { useAdmin, useAdminData } from "../../AdminContext";
 import type { Currency, Inquiry, PaymentRecord, PaymentRecordStatus } from "../../types";
 import { Badge, buttonPrimary, buttonSecondary, Card, Field, inputClass } from "../../ui";
 import type { Tone } from "../../theme";
+import { WEB_BANK_PAY_DAYS } from "../reply/ReplyComposer";
 
 const money = (amount: number, currency: Currency) =>
   currency === "JPY" ? `¥${amount.toLocaleString("en-US")}` : `$${(amount / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -37,13 +38,18 @@ const statusTone: Record<PaymentRecordStatus, Tone> = {
   disputed: "warn",
 };
 
-// cardOnly: ホームページ制作の案件。銀行振込の案内と、金額の手入力の確定を出さない（金額は枠の価格。範囲の確認は WebSlotPanel で行う）。
-// データベースのトリガーでも、振込の請求と枠の価格と違う確定金額は拒否する
-export default function PaymentPanel({ inquiry, onChanged, cardOnly = false }: { inquiry: Inquiry; onChanged: () => void; cardOnly?: boolean }) {
+// fixedPrice: ホームページ制作の案件。金額の手入力の確定を出さない（金額は枠の価格。範囲の確認は WebSlotPanel で行う）。
+// bankReady: 振込の案内を記録してよいか。ホームページ制作は、枠の欄で「銀行振込で受け付ける」を済ませてから。
+// データベースのトリガーでも、正式受付の前の振込の請求と、枠の価格と違う確定金額は拒否する
+export default function PaymentPanel({ inquiry, onChanged, fixedPrice = false, bankReady = true }: { inquiry: Inquiry; onChanged: () => void; fixedPrice?: boolean; bankReady?: boolean }) {
   const { t, repo } = useAdmin();
   const p = t.pay;
   const b = inquiry.billing ?? {};
   const payments = useAdminData((r) => r.listPayments(inquiry.id), [inquiry.id, inquiry.billing?.confirmed?.at]);
+
+  // ホームページ制作: 未払いの請求が残っている間は、もう片方の方法の案内を出さない（二重払いを防ぐ。データベースでも断る）
+  const openCard = (payments.data ?? []).some((r) => r.purpose === "initial" && r.method === "card" && ["pending", "link_sent"].includes(r.status));
+  const openBank = (payments.data ?? []).some((r) => r.purpose === "initial" && r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status));
 
   const q = b.serverQuote;
   const defaultCurrency: Currency = b.confirmed?.currency ?? (q && q.ok ? q.currency : b.currency) ?? "JPY";
@@ -141,7 +147,7 @@ export default function PaymentPanel({ inquiry, onChanged, cardOnly = false }: {
         <section aria-labelledby="pay-confirmed" className="border-t border-line pt-3">
           <h3 id="pay-confirmed" className="text-[13px] font-bold">{p.confirmed}</h3>
           <p className="mt-1 text-[16px] font-bold tabular-nums">{b.confirmed ? money(b.confirmed.amount, b.confirmed.currency) : <span className="text-[14px] font-normal text-muted">{p.notConfirmed}</span>}</p>
-          {!cardOnly && <details className="mt-2">
+          {!fixedPrice && <details className="mt-2">
             <summary className="cursor-pointer text-[13px] text-navy underline">{p.confirmTitle}</summary>
             <div className="mt-2 grid gap-3">
               <p className="text-[12px] text-muted">{p.confirmHelp}</p>
@@ -197,8 +203,10 @@ export default function PaymentPanel({ inquiry, onChanged, cardOnly = false }: {
               </li>
             ))}
           </ul>
-          {!cardOnly && b.confirmed?.currency === "JPY" && <BankNotice inquiryId={inquiry.id} hasOpen={(payments.data ?? []).some((r) => r.method === "bank_transfer" && ["pending", "link_sent", "underpaid"].includes(r.status))} onChanged={() => { payments.reload(); onChanged(); }} />}
-          {b.confirmed && <CardCheckout inquiryId={inquiry.id} currency={b.confirmed.currency} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
+          {fixedPrice && bankReady && openCard && <p className="mt-3 text-[12px] text-muted">{p.bank.cardOpen}</p>}
+          {bankReady && !(fixedPrice && openCard) && b.confirmed?.currency === "JPY" && <BankNotice inquiry={inquiry} askDue={fixedPrice} hasOpen={openBank} onChanged={() => { payments.reload(); onChanged(); }} />}
+          {fixedPrice && openBank && <p className="mt-3 text-[12px] text-muted">{p.card.bankOpen}</p>}
+          {b.confirmed && !(fixedPrice && openBank) && <CardCheckout inquiryId={inquiry.id} currency={b.confirmed.currency} paid={(payments.data ?? []).some((r) => r.purpose === "initial" && ["paid", "overpaid", "partially_refunded", "disputed"].includes(r.status))} hasOpen={(payments.data ?? []).some((r) => r.method === "card" && r.status === "pending" && !!r.checkoutUrl)} onChanged={() => { payments.reload(); onChanged(); }} />}
           {!b.confirmed && <p className="mt-3 text-[12px] text-muted">{p.card.needConfirm}</p>}
         </section>
       </div>
@@ -225,11 +233,13 @@ function Flash({ message }: { message: { ok: boolean; text: string } | null }) {
 }
 
 // 振込案内を送ったことの記録。メールを実際に送ったあとに押す（コピー・メールアプリを開いただけでは記録しない）
-function BankNotice({ inquiryId, hasOpen, onChanged }: { inquiryId: string; hasOpen: boolean; onChanged: () => void }) {
+// askDue: お客さまに伝えた期限も一緒に残す（ホームページ制作の後払い。期限が無いと、払われなくても「やること」に出ないため）
+function BankNotice({ inquiry, askDue, hasOpen, onChanged }: { inquiry: Inquiry; askDue: boolean; hasOpen: boolean; onChanged: () => void }) {
   const { t, repo } = useAdmin();
   const p = t.pay;
   const [requestId, nextRequest] = useRequestId();
   const [sent, setSent] = useState(false);
+  const [due, setDue] = useState(() => inquiry.payment?.dueDate ?? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date(Date.now() + WEB_BANK_PAY_DAYS * 86400e3)));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   async function record() {
@@ -237,13 +247,17 @@ function BankNotice({ inquiryId, hasOpen, onChanged }: { inquiryId: string; hasO
     setBusy(true);
     setMessage(null);
     try {
-      await repo.recordBankNotice(inquiryId, requestId);
+      await repo.recordBankNotice(inquiry.id, requestId);
+      if (askDue) {
+        const st = inquiry.payment?.status;
+        await repo.updateInquiry(inquiry.id, { payment: { ...(inquiry.payment ?? {}), status: st && st !== "none" && st !== "unbilled" ? st : "billed", dueDate: due, dueTime: due === inquiry.payment?.dueDate ? inquiry.payment?.dueTime : undefined } }, "振込の案内の期限を記録");
+      }
       nextRequest();
       setSent(false);
       setMessage({ ok: true, text: p.bank.noticeFlash });
       onChanged();
     } catch (e) {
-      setMessage({ ok: false, text: e instanceof Error && e.message.includes("already_paid") ? p.errorAlreadyPaid : p.errorGeneric });
+      setMessage({ ok: false, text: e instanceof Error && e.message.includes("already_paid") ? p.errorAlreadyPaid : e instanceof Error && e.message.includes("open_card_link") ? p.bank.cardOpen : p.errorGeneric });
     } finally {
       setBusy(false);
     }
@@ -258,7 +272,14 @@ function BankNotice({ inquiryId, hasOpen, onChanged }: { inquiryId: string; hasO
         <input type="checkbox" checked={sent} onChange={(e) => setSent(e.target.checked)} className="mt-0.5 accent-navy" />
         <span>{p.bank.sentCheck}</span>
       </label>
-      <button type="button" disabled={!sent || busy} onClick={record} className={`${buttonSecondary} mt-2`}>
+      {askDue && (
+        <div className="mt-2">
+          <Field label={p.bank.noticeDue} htmlFor={`bank-due-${inquiry.id}`}>
+            <input id={`bank-due-${inquiry.id}`} type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputClass} />
+          </Field>
+        </div>
+      )}
+      <button type="button" disabled={!sent || busy || (askDue && !due)} onClick={record} className={`${buttonSecondary} mt-2`}>
         {p.bank.noticeButton}
       </button>
       <Flash message={message} />
@@ -369,6 +390,7 @@ const cardError = (e: unknown, p: ReturnType<typeof useAdmin>["t"]["pay"]) => {
   if (m.includes("stripe_not_configured")) return p.card.errorNotConfigured;
   if (m.includes("live_key_blocked")) return p.card.errorLiveBlocked;
   if (m.includes("already_paid")) return p.errorAlreadyPaid;
+  if (m.includes("open_bank_notice")) return p.card.bankOpen;
   if (m.includes("amount_not_confirmed")) return p.card.needConfirm;
   if (m.includes("stripe_error")) return p.card.errorStripe;
   return p.errorGeneric;
