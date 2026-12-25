@@ -16,6 +16,7 @@ import {
   isTalkVideo,
   isTalkChannel,
   isForeignInstrument,
+  isBackground,
   fitsWork,
   keysIn,
   hasCatalog,
@@ -761,4 +762,39 @@ test("番号の無い長い 1 つの楽章を、全曲とみない（検品の�
   assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 全曲 2時間", 130 * 60, of("bach-cello-suites")), "whole");
   assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 プレリュード 2時間", 130 * 60, of("bach-cello-suites")), "part");
   assert.equal(coverageOf("Bach: Partita No. 2 in D minor, BWV 1004", 1700, of("bach-sonatas-and-partitas")), "item");
+});
+
+test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばない（2026-12-26 本番で見つかった 5 本）", () => {
+  const q = (en, ja, original, scoring, catalog, composer = "Brahms") => ({ id: "x", composer: { en: composer, short: composer }, title: { en, ja, original }, catalog, scoring, whole: { minSec: 720 } });
+  const op = (value) => [{ type: "op", value }];
+  const quartet = q("Piano Quartet No. 1 in G minor", "ピアノ四重奏曲第1番 ト短調", "Klavierquartett Nr. 1 g-Moll op. 25", "piano-quartet", op("25"));
+  const violin8 = q("Violin Sonata No. 8 in G major", "ヴァイオリン・ソナタ第8番 ト長調", "Violinsonate Nr. 8 G-Dur op. 30 Nr. 3", "violin-piano", op("30-3"), "Beethoven");
+  const viola = q("Viola Sonata in F minor, Op. 120 No. 1", "ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1", undefined, "viola-piano", op("120-1"));
+  const trio = q("Piano Trio in D minor, Op. 120", "ピアノ三重奏曲 ニ短調 Op.120", undefined, "piano-trio", op("120"), "Fauré");
+  const nocturnes = q("3 Nocturnes, Op. 9", "3つの夜想曲 Op.9", "Trois Nocturnes op. 9", "piano", op("9"), "Chopin");
+  const clarinetQuintet = q("Clarinet Quintet in B minor, Op. 115", "クラリネット五重奏曲 ロ短調", undefined, "string-quintet", op("115"));
+  const concerto = q("Violin Concerto in D major, Op. 77", "ヴァイオリン協奏曲 ニ長調", undefined, "solo-orchestra", op("77"));
+  for (const [w, title] of [
+    [quartet, "Brahms/Schönberg: Klavierquartett g-Moll für Orchester ∙ hr-Sinfonieorchester ∙ Christoph Eschenbach"],
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25 (orchestrated by Schoenberg)"],
+    [violin8, "Beethoven Violin Sonata no. 8, op. 30 no. 3, for Flute and Piano. Emmanuel Pahud, Alessio Bax"],
+    [viola, "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1"],
+    [trio, "FAURE: Trio for Clarinet, Cello and Piano in D minor, Op. 120"],
+    [nocturnes, "CHOPIN - Nocturne Op.9 No2 (60 min) Piano Classical Music Concentration Studying Reading Background"],
+    [nocturnes, "Chopin Nocturne Op. 9 No. 2 (1 HOUR)"],
+  ]) assert.equal(fitsWork(title, "", w), false, title);
+  for (const [w, title, channel] of [
+    [quartet, "Brahms: Piano Quartet No. 1 in G minor, Op. 25", "Berlin Philharmonic Orchestra"],
+    [violin8, "Beethoven: Violin Sonata No. 8 in G major, Op. 30 No. 3", "Flute Channel"],
+    [viola, "Brahms: Viola Sonata in F minor, Op. 120 No. 1 (Clarinet Sonata)", ""],
+    [viola, "ブラームス: ヴィオラ・ソナタ第1番 ヘ短調 Op.120-1（原曲 クラリネット）", ""],
+    [trio, "Fauré: Piano Trio in D minor, Op. 120", ""],
+    [nocturnes, "Chopin: 3 Nocturnes, Op. 9 (complete)", ""],
+    [clarinetQuintet, "Brahms: Clarinet Quintet in B minor, Op. 115", ""],
+    [concerto, "Brahms: Concerto for Violin and Orchestra in D major, Op. 77", ""],
+    [viola, "Brahms: Cello Sonata Op. 120 No. 1 in F minor - Ulrich Horn", ""],
+  ]) assert.equal(isForeignInstrument(title, channel, w) || isBackground(title), false, title);
+  // 保存済みの動画も、同じ基準で次の日の最初に選び直す
+  const row = { work_id: "x", checked_at: "2026-12-25T20:24:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1", channel_title: "a", video_id: "FxLlFqIyRZ0" };
+  assert.equal(pickDue([viola], [row], new Date("2026-12-26T09:00:00Z"), 90).search.length, 1);
 });
