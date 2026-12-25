@@ -40,7 +40,13 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   await page.goto(`${base}/demo/shift/`, { waitUntil: "load" });
   await shot("0-entry", "入口");
   await page.locator('[data-act="trial"][data-v="gm"]').click();
-  await shot("1-before", "組む前");
+  await page.screenshot({ path: `${outDir}/shift-${vp}-1-first.png` });
+  // 開いた直後の1画面に、店舗5つぶんの直近の空き（今日・3日・7日）が入っているか（320 幅は途中まででよい）
+  if (viewport.width >= 390) {
+    const bottom = await page.locator(".near-list .near-row").nth(4).evaluate((el) => el.getBoundingClientRect().bottom);
+    check(`シフト体験版 ${vp}: 最初の1画面に5店舗の直近の空きが入る`, bottom <= viewport.height, `${Math.round(bottom)}px`);
+  }
+  await shot("1-before", "最初の画面");
   await page.locator('[data-act="allrun"]').first().click();
   await page.locator(".fill-lg").waitFor({ timeout: 20000 });
   await seen("組んだ直後");
@@ -64,6 +70,9 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   for (const tab of ["shifts", "subs"]) {
     await page.locator(`.icon-nav [data-v="${tab === "shifts" ? "make" : tab}"]`).click();
     if (tab === "shifts") {
+      check(`シフト体験版 ${vp}: 「シフト」を押すと店舗5つが開く`, (await page.locator('[data-act="pickstore"]').count()) === 5);
+      await page.screenshot({ path: `${outDir}/shift-${vp}-7-menu.png` });
+      await page.locator('[data-act="pickstore"]').first().click();
       await page.locator('.sub-seg [data-v="shifts"]').click();
       for (const v of ["month", "week"]) {
         await page.locator(`[data-act="view"][data-v="${v}"]`).click();
@@ -74,6 +83,9 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   await page.locator('[data-act="logout"]').click();
   await page.locator('[data-act="trial"][data-v="staff"]').click();
   await shot("8-staff", "スタッフ");
+  await page.locator('[data-act="etab"][data-v="store"]').click();
+  await page.locator('[data-act="smode"][data-v="day"]').click();
+  await shot("8-staff-day", "スタッフの店舗のシフト（日）");
   check(`シフト体験版 ${vp}: 画面のエラーが無い`, errors.length === 0, errors.join(" / "));
 }
 await browser.close();

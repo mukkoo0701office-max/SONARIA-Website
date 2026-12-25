@@ -115,7 +115,7 @@ jobs:
               echo
             done
             # シフト管理の体験版（店長が仮シフトを組んだところ）
-            for f in shift-w390-1-before.png shift-w390-2-drafted.png shift-w390-4-store.png; do
+            for f in shift-w390-1-first.png shift-w390-2-drafted.png shift-w390-7-menu.png shift-w390-5-day.png; do
               [ -f "$f" ] || continue
               echo "**${f%.png}**"
               echo
