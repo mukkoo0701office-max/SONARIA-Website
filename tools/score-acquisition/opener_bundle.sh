@@ -1,6 +1,8 @@
 # 楽譜まとめ開き（まとめ版）の裏方。make_opener.py --bundle が、この中身を AppleScript に埋め込む（Mac の /bin/sh で動く）
 # 引数: <役目> <ダウンロード> <送り先> <控え1> <控え2> <名前> <番号@元のリスト> ...
-# 役目: tidy（まとめる前の古いスクリプトを片づける） / prep（元のリストの zip の中を1回だけ見る） / status（番号ごとの印を1行ずつ） / send（届いた PDF を zip にして送る）
+# 役目: tidy（まとめる前の古いスクリプトを片づける） / prep（元のリストの zip の中を見て、入っていた番号を控える）
+#       / status（番号ごとの印を1行ずつ） / send（届いた PDF を zip にして送る） / left（送り終わったのにダウンロードに残る PDF の数）
+# 控え（2か所に同じものを足していく。消さない）: 送った・前に取った番号、「見た:名前」＝zip の中を見られた元のリスト、「済:名前」＝全部そろって済んでいる元のリスト
 LC_ALL=C
 export LC_ALL
 mode=$1
@@ -29,40 +31,47 @@ if [ "$mode" = tidy ]; then
   exit 0
 fi
 
-old="$cache.old"
 tab=$(printf '\t')
 # 頭の 0 を取った番号を k に入れる（控えと比べるため。#09044 と 9044 を同じに見る）
 bare() { k=$1; while [ "${k#0}" != "$k" ]; do k=${k#0}; done; }
-load_sent() { sent=" $(cat "$state" "$cache" "$old" 2>/dev/null | tr '\n' ' ')"; }
+load_sent() { sent=" $(cat "$state" "$cache" 2>/dev/null | tr '\n' ' ')"; }
 is_sent() { case "$sent" in *" $1 "*) return 0 ;; esac; return 1; }
 
+note() { mkdir -p "$(dirname "$state")" 2>/dev/null; cat "$1" >> "$cache" || return 1; cat "$1" >> "$state" 2>/dev/null; return 0; }
+
 if [ "$mode" = prep ]; then
-  # 元のリストの名前で始まる zip を探し、入っている IMSLP の番号を控える。中を見られなかった zip の元のリストは「?名前」で返す
-  : > "$old.tmp"
+  # 元のリストごとに1行返す。+名前: 分かった（zip の中を見た・前に見た・全部済み） / -名前: zip が無い / ?名前: zip はあるが中を見られない
+  # zip はサイトに出たあと受け入れが消すので、一度見た中身は控えに残し、次の回は zip が無くても分かるようにする
+  load_sent
   names=$(ls -1 "$send" 2>/dev/null)
   conv=$(printf '%s\n' "$names" | iconv -f UTF-8-MAC -t UTF-8 2>/dev/null) && names=$conv
-  lists=$(for a in "$@"; do printf '%s\n' "${a#*@}"; done | sort -u)
-  printf '%s\n' "$lists" | while IFS= read -r p; do
+  printf '%s\n' "$names" > "$cache.names"
+  for a in "$@"; do printf '%s\n' "${a#*@}"; done | sort -u > "$cache.lists"
+  : > "$cache.new"
+  while IFS= read -r p; do
     [ -n "$p" ] || continue
+    if [ -e "$(dirname "$state")/$p.done" ]; then echo "済:$p" >> "$cache.new"; echo "+$p"; continue; fi
     seen=0
     bad=0
-    printf '%s\n' "$names" > "$old.names"
+    if is_sent "見た:$p"; then seen=1; fi
     while IFS= read -r z; do
       case "$z" in
         "$p"_*.zip)
-          if unzip -Z1 "$send$z" > "$old.list" 2>/dev/null; then
+          if unzip -Z1 "$send$z" > "$cache.list" 2>/dev/null; then
             seen=1
-            sed -n 's/^IMSLP0*\([0-9][0-9]*\)-.*$/\1/p' "$old.list" >> "$old.tmp"
+            sed -n 's/^IMSLP0*\([0-9][0-9]*\)-.*$/\1/p' "$cache.list" >> "$cache.new"
+            echo "見た:$p" >> "$cache.new"
           else
             bad=1
           fi
           ;;
       esac
-    done < "$old.names"
+    done < "$cache.names"
     if [ $bad = 1 ]; then echo "?$p"; elif [ $seen = 1 ]; then echo "+$p"; else echo "-$p"; fi
-  done
-  mv -f "$old.tmp" "$old"
-  rm -f "$old.names" "$old.list"
+  done < "$cache.lists"
+  # まだ控えに無いものだけを足す
+  sort -u "$cache.new" | while IFS= read -r v; do if is_sent "$v"; then :; else printf '%s\n' "$v"; fi; done > "$cache.add"
+  if [ -s "$cache.add" ]; then note "$cache.add" || exit 3; fi
   exit 0
 fi
 
@@ -72,7 +81,7 @@ if [ "$mode" = status ]; then
   for a in "$@"; do
     n=${a%%@*}
     bare "$n"
-    if is_sent "$k"; then echo S; continue; fi
+    if is_sent "$k" || is_sent "済:${a#*@}"; then echo S; continue; fi
     m=O
     for f in "$dl"IMSLP"$n"-*.pdf; do [ -s "$f" ] && m=D; done
     echo $m
@@ -83,12 +92,18 @@ fi
 if [ "$mode" = send ]; then
   limit=${OPENER_LIMIT:-28000000}
   wait_max=${OPENER_WAIT:-120}
+  load_sent
   # ダウンロードの途中（.download）と、iCloud にだけある PDF は、最大 2 分待つ
   i=0
   while [ $i -lt "$wait_max" ]; do
     busy=0
     for a in "$@"; do
       n=${a%%@*}
+      bare "$n"
+      if is_sent "$k"; then continue; fi
+      got=0
+      for f in "$dl"IMSLP"$n"-*.pdf; do if [ -s "$f" ]; then got=1; fi; done
+      [ $got = 0 ] || continue
       for f in "$dl"IMSLP"$n"-*.pdf.download "$dl".IMSLP"$n"-*.pdf.icloud; do
         [ -e "$f" ] || continue
         busy=1
@@ -102,7 +117,6 @@ if [ "$mode" = send ]; then
     i=$((i+1))
   done
   # 送る PDF を選ぶ。同じ番号で中身も同じ2つ目（「-2」）は入れない
-  load_sent
   : > "$cache.pick"
   for a in "$@"; do
     n=${a%%@*}
@@ -133,12 +147,14 @@ if [ "$mode" = send ]; then
     out="$send${base}_${stamp}_$zips.zip"
     mv -f "$t" "$out" && [ -s "$out" ] || { echo "zip を送り先へ移せませんでした" >&2; return 1; }
     cut -f1 "$cache.part" | sort -u > "$cache.nums"
-    cat "$cache.nums" >> "$cache" || return 1
-    mkdir -p "$(dirname "$state")" 2>/dev/null
-    cat "$cache.nums" >> "$state" 2>/dev/null
+    note "$cache.nums" || return 1
     files=$((files+want))
-    # 送れた PDF だけゴミ箱へ（同じ名前がゴミ箱にあれば、上書きせずに残す）
-    while IFS="$tab" read -r pk ps pf; do mv -n "$pf" "$HOME/.Trash/" 2>/dev/null; done < "$cache.part"
+    # 送れた PDF だけゴミ箱へ（同じ名前がゴミ箱にあれば、頭に時刻を付けて入れる）
+    while IFS="$tab" read -r pk ps pf; do
+      to="$HOME/.Trash/${pf##*/}"
+      if [ -e "$to" ]; then to="$HOME/.Trash/${stamp}_${pf##*/}"; fi
+      mv -n "$pf" "$to" 2>/dev/null
+    done < "$cache.part"
     : > "$cache.part"
     sum=0
   }
@@ -148,9 +164,21 @@ if [ "$mode" = send ]; then
     sum=$((sum+s))
   done < "$cache.pick"
   flush || exit 4
-  rm -f "$cache.pick" "$cache.part" "$cache.nums"
   echo "$zips"
   echo "$files"
+  exit 0
+fi
+
+if [ "$mode" = left ]; then
+  load_sent
+  c=0
+  for a in "$@"; do
+    n=${a%%@*}
+    bare "$n"
+    is_sent "$k" || continue
+    for f in "$dl"IMSLP"$n"-*.pdf; do [ -e "$f" ] && c=$((c+1)); done
+  done
+  echo "$c"
   exit 0
 fi
 exit 2

@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
@@ -77,6 +78,26 @@ class Bundle(unittest.TestCase):
         self.assertEqual(self.go("prep"), [f"-{FULL}", f"+{PART}"])
         self.assertEqual(self.go("status"), ["O", "O", "S", "O"])
 
+    def test_remember_after_zip_is_gone(self):
+        """受け入れが zip を消したあとでも、前に見た中身を覚えている"""
+        self.old_zip(f"{PART}_20261222-0329.zip", "IMSLP09044-PMLP1-a.pdf")
+        self.go("prep")
+        (self.send / f"{PART}_20261222-0329.zip").rename(self.home / "消えた.zip")
+        self.assertEqual(self.go("prep"), [f"-{FULL}", f"+{PART}"])
+        self.assertEqual(self.go("status"), ["O", "O", "S", "O"])
+        kept = self.cache.read_text()
+        self.go("prep")
+        self.assertEqual(self.cache.read_text(), kept)  # 同じ行を足し続けない
+        self.cache.rename(self.home / "別の Mac")
+        self.assertEqual(self.go("prep"), [f"-{FULL}", f"+{PART}"])
+        self.assertEqual(self.go("status"), ["O", "O", "S", "O"])
+
+    def test_list_finished_by_old_script(self):
+        """入口から古い本を先に済ませたら、そのリストは開かない"""
+        (self.done / f"{FULL}.done").write_text("")
+        self.assertEqual(self.go("prep"), [f"+{FULL}", f"-{PART}"])
+        self.assertEqual(self.go("status"), ["S", "S", "O", "O"])
+
     def test_missing_and_broken_zip_are_told(self):
         self.assertEqual(self.go("prep"), [f"-{FULL}", f"-{PART}"])
         (self.send / f"{PART}_1.zip").write_bytes(b"broken")
@@ -114,6 +135,24 @@ class Bundle(unittest.TestCase):
         (self.dl / "IMSLP100001-x.pdf.download").mkdir()
         self.assertEqual(self.go("send"), ["0", "0"])
         self.assertEqual(self.go("status")[0], "O")
+
+    def test_do_not_wait_for_leftover(self):
+        """もう PDF がある番号の、ダウンロードの残骸は待たない"""
+        self.go("prep")
+        self.pdf("IMSLP100001-x.pdf")
+        (self.dl / "IMSLP100001-x-2.pdf.download").mkdir()
+        t = time.time()
+        self.assertEqual(self.go("send", OPENER_WAIT="30"), ["1", "1"])
+        self.assertEqual(self.go("send", OPENER_WAIT="30"), ["0", "0"])
+        self.assertLess(time.time() - t, 10)
+
+    def test_same_name_in_trash(self):
+        self.go("prep")
+        self.pdf("IMSLP100001-x.pdf", where=self.home / ".Trash")
+        self.pdf("IMSLP100001-x.pdf")
+        self.go("send")
+        self.assertEqual(self.go("left"), ["0"])
+        self.assertEqual(len(list((self.home / ".Trash").iterdir())), 2)
 
     def test_failure_keeps_pdf(self):
         self.go("prep")

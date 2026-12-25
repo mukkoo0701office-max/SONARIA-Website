@@ -423,8 +423,8 @@ on saveProgress(p, idx)
 end saveProgress
 '''
 
-# 前に作った取得リストを1本にまとめ直したとき（--bundle）の本体。ふつうの TEMPLATE と違うのは次の4つ（2026-12-26 運営者の依頼
-# 「まだダウンロードとアップロードをしていないやつを、すべて1つの AppleScript にまとめて」）
+# 前に作った取得リストを1本にまとめ直したとき（--bundle）の本体。ふつうの TEMPLATE と違うのは次の4つ（2026-12-26 運営者の依頼：
+# まだダウンロードとアップロードをしていない分を、すべて1つの AppleScript にまとめる）
 # - 数が多いので、「次へ」のたびに、その回に届いた分を zip にして送る。いつやめても、送った分は二度と開かない
 # - 続きは番号ごとに見る（送った控え・ダウンロードにある PDF・元のリストの zip の中身）。取った分は飛ばす
 # - 届かなかった分は、最後にその分だけもう一度開く
@@ -561,6 +561,7 @@ if perRound > maxPerRound then set perRound to maxPerRound
 
 set isFirst to true
 set sentTotal to 0
+set giveUp to {{}}
 repeat
 	set stage to "まだの楽譜を数える"
 	set marks to paragraphs of (my runSh(shSrc, "status", headArgs & numArgs))
@@ -599,7 +600,12 @@ repeat
 		end repeat
 		if m > 10 then set lateText to lateText & return & "ほか " & (m - 10) & " ファイル"
 		tell current application to activate
-		set b to button returned of (display dialog "あと " & m & " ファイルが、まだ届いていません。" & return & lateText & return & return & "この分だけ、もう一度開きますか？" buttons {{"ここでやめる", "開く"}} default button "開く" with title scriptTitle)
+		set b to button returned of (display dialog "あと " & m & " ファイルが、まだ届いていません。" & return & lateText & return & return & "この分だけ、もう一度開きますか？" & return & return & "どうしても取れない楽譜だけになったら「これで終わりにする」。残りの名前を控えて、このスクリプトを片づけます。" buttons {{"これで終わりにする", "ここでやめる", "開く"}} default button "開く" with title scriptTitle)
+		if b is "これで終わりにする" then
+			set giveUp to todo
+			set isFirst to false
+			exit repeat
+		end if
 		if b is "ここでやめる" then
 			my sayStop(sentTotal, sendLabel, m)
 			my clearLock(lockFile)
@@ -662,6 +668,27 @@ end repeat
 set stage to "後かたづけ（このスクリプトを .済み へ）"
 my clearLock(lockFile)
 set warn to ""
+set leftPdf to (my runSh(shSrc, "left", headArgs & numArgs)) as integer
+if leftPdf > 0 then set warn to warn & return & "・ダウンロードのフォルダに、送り終わった楽譜の PDF が " & leftPdf & " つ残っています。手で消して大丈夫です。"
+-- 中を見られず開かなかったリストがあるときは、済みにしない（取り残しを忘れないため）
+if (count of heldLists) > 0 then
+	set AppleScript's text item delimiters to "、"
+	set heldText to heldLists as text
+	set AppleScript's text item delimiters to ""
+	tell current application to activate
+	display dialog "開いた分は終わりました。今回は " & sentTotal & " ファイルを" & sendLabel & " に送りました。" & return & return & "まだ開いていないリストがあります：" & heldText & return & "前に送った zip が 4_楽譜_送る に入っている Mac で、もう一度実行すると、足りない分だけを開きます。zip がもう無いときは、最初の質問で「開く」を選んでください。" & warn buttons {{"OK"}} default button "OK" with title scriptTitle
+	return
+end if
+if (count of giveUp) > 0 then
+	set giveText to ""
+	repeat with i in giveUp
+		set giveText to giveText & item (contents of i) of theNumbers & "　" & item (contents of i) of theNames & linefeed
+	end repeat
+	set giveFile to cacheDir & baseName & ".取れなかった分.txt"
+	if not noPost then set giveFile to doneDir & baseName & ".取れなかった分.txt"
+	do shell script "printf %s " & quoted form of giveText & " > " & quoted form of giveFile
+	set warn to warn & return & "・取れなかった " & (count of giveUp) & " ファイルの名前は「" & baseName & ".取れなかった分.txt」に控えました。"
+end if
 if not noPost then
 	try
 		do shell script "mkdir -p " & quoted form of doneDir & " && touch " & quoted form of (doneDir & baseName & ".done")
@@ -671,14 +698,11 @@ if not noPost then
 		set warn to warn & return & "・このスクリプトを「.済み」へ移せませんでした（" & errMsg & "）。送るところまでは終わっています。"
 	end try
 end if
-if (count of heldLists) > 0 then
-	set AppleScript's text item delimiters to "、"
-	set warn to warn & return & "・開かなかったリスト：" & (heldLists as text)
-	set AppleScript's text item delimiters to ""
-end if
 if noPost then set warn to warn & return & "・ポストが見つからなかったので、zip はダウンロードのフォルダに置きました。Mac mini のポストの 4_楽譜_送る に入れてください。"
 tell current application to activate
-display dialog "全部そろいました。今回は " & sentTotal & " ファイルを" & sendLabel & " に送りました。" & warn buttons {{"OK"}} default button "OK" with title scriptTitle
+set headText to "全部そろいました。"
+if (count of giveUp) > 0 then set headText to "終わりにしました。"
+display dialog headText & "今回は " & sentTotal & " ファイルを" & sendLabel & " に送りました。" & warn buttons {{"OK"}} default button "OK" with title scriptTitle
 
 on error errMsg number errNum
 	set AppleScript's text item delimiters to ""
