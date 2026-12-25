@@ -322,21 +322,32 @@ const PIANO_SOLO_RE = /(?:^| )(piano solo|solo piano|piano transcription|piano v
 /** 「Transcr. Hess for Piano」のように、ピアノのための編曲と書かれた題名（「for Violin and Piano」「for Piano Trio」は当たらない） */
 const PIANO_ARR_RE = /(?:^| )(?:arr|arranged|transcr|transcribed|transcription)(?: [^ ]+){0,3} for (?:solo )?piano(?! (?:trio|quartet|quintet|and|with|four|violin|cello|viola))(?= |$)/;
 /** ピアノ独奏の編曲だけを載せるチャンネル（題名に「ピアノ」と書かれないことがある） */
-const PIANO_CHANNELS = new Set(["rousseau", "kassia"]);
+const PIANO_CHANNELS = new Set(["rousseau", "kassia", "chris breemer"]);
 
-/** 室内楽・独奏曲の管弦楽版（2026-12-26。ブラームスのピアノ四重奏曲第1番に、シェーンベルクの管弦楽版が付いた）。弦楽合奏への編曲は外さない */
-const ORCHESTRATED_RE = /(?:^| )(?:(?:for|fur|pour|per) (?:(?:full|large|symphony|grosses|grand|grande) )?(?:orchestra|orchester|orchestre)|orchestrated|orchestration|orchestral version|orchester ?fassung)(?= |$)|(?:オーケストラ|管弦楽)(?:版|編曲)/;
-/** 管楽器のための版（2026-12-26。ヴァイオリン・ソナタに「for Flute and Piano」、ヴィオラ・ソナタに「Clarinet Sonata」が付いた）。人の姓と重なる horn は「for …」のときだけ見る */
-const WIND = "flute|flote|clarinet|klarinette|clarinette|oboe|hautbois|bassoon|fagott|recorder|trumpet|trompete|trombone|tuba|euphonium|piccolo";
-const FOR_WIND_RE = new RegExp(`(?:^| )(?:for|fur|pour|per|para) (?:[a-z]+ ){0,3}?(${WIND}|horn)(?= |$)`);
-const WIND_RE = new RegExp(`(?:^| )(${WIND})(?= |$)`);
-const WIND_JA = /フルート|クラリネット|オーボエ|ファゴット|リコーダー|トランペット|トロンボーン|チューバ|ホルン|ユーフォニアム/;
+/** 室内楽の管弦楽版（2026-12-26。ブラームスのピアノ四重奏曲第1番に、シェーンベルクの管弦楽版が付いた）。
+ * 独奏とピアノの曲（ツィゴイネルワイゼンなど）は、独奏者が管弦楽の伴奏で弾く版があるので見ない。弦楽合奏への編曲も外さない */
+const CHAMBER = /^(?:string-(?:trio|quartet|quintet|duo)|violin-duo|piano-(?:trio|quartet|quintet))$/;
+const ORCHESTRATED_RE = /(?:^| )(?:(?:for|fur|pour|per) (?:(?:full|large|symphony|grosses|grand|grande) )?(?:orchestra|orchester|orchestre)|orchestrated|orchestration|orchestral version|orchester ?fassung)(?= |$)/;
+const ORCHESTRATED_JA = /(?:オーケストラ|管弦楽)(?:版|編曲)/;
+/** 管楽器のための版（2026-12-26。ヴァイオリン・ソナタに「for Flute and Piano」、ヴィオラ・ソナタに「Clarinet Sonata」が付いた）。
+ * horn は人の姓（Ulrich Horn）と重なるので、「for Horn」とすぐ続くときだけ見る */
+const WIND = "flutes?|flote|floten|clarinets?|klarinetten?|clarinettes?|oboes?|hautbois|bassoons?|fagott|recorders?|trumpets?|trompeten?|trombones?|tuba|euphonium|piccolo";
+const WIND_RE = new RegExp(`(?:^| )(?:${WIND})(?= |$)`);
+const FOR = "(?:for|fur|pour|per|para)";
+/** 「for Flute and Piano」「for Clarinet, Cello and Piano」。「for Violin and …」のように弦楽器が先に来るものは当てない */
+const FOR_WIND_RE = new RegExp(`(?:^| )${FOR} (?:(?:solo|two|three|\\d|a|b flat|bb|alto) )*(?:${WIND}|horns?)(?! or )(?= |$)`);
+const WIND_JA = /フルート|クラリネット|オーボエ|ファゴット|リコーダー|トランペット|トロンボーン|(?<!ユー)チューバ|ホルン|ユーフォニアム/;
 const STRING_WORD_RE = new RegExp(STRING_NAME, "i");
+/** 弦楽器で弾いていると分かる書き方（「for Viola and Piano」「arr. for Violin」「Violin version」「ヴィオラ版」） */
+const FOR_STRING_RE = new RegExp(`(?:^| )(?:${FOR} (?:(?:solo|two|three|\\d) )*(?:violins?|violas?|cellos?|violoncello|violine|violon|bratsche|alto and|alto et)|(?:violin|viola|cello) version|or (?:violin|viola|cello))(?= |$)|(?:ヴァイオリン|バイオリン|ヴィオラ|ビオラ|チェロ)版`);
 
-function isWindVersion(videoTitle: string, n: string, w: WorkQuery): boolean {
-  // もともと管楽器の入る作品（クラリネット五重奏曲など）は見ない
+function isWindVersion(videoTitle: string, w: WorkQuery): boolean {
+  // もともと管楽器の入る作品（クラリネット協奏曲など）は見ない
   const own = [w.title.en, w.title.original ?? ""].map(normalize).join(" ");
   if (WIND_RE.test(own) || /(?:^| )horn(?= |$)/.test(own) || WIND_JA.test(w.title.ja ?? "")) return false;
+  // 「originally for clarinet」は原曲の説明。「violoncello piccolo」は弦楽器
+  const n = normalize(videoTitle).replace(/(^| )original(?:ly)?(?: written)? for [a-z]+/g, " ").replace(/(violoncello|cello|violino) piccolo/g, "$1");
+  if (FOR_STRING_RE.test(n)) return false;
   if (FOR_WIND_RE.test(n)) return true;
   // 弦楽器の名前がどこにも無く、管楽器の名前だけがある
   return (WIND_RE.test(n) || WIND_JA.test(videoTitle)) && !STRING_WORD_RE.test(videoTitle);
@@ -345,8 +356,8 @@ function isWindVersion(videoTitle: string, n: string, w: WorkQuery): boolean {
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
   if (!w.scoring || w.scoring === "piano") return false;
   const n = normalize(videoTitle);
-  if (!w.scoring.endsWith("orchestra") && w.scoring !== "other" && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_RE.test(videoTitle))) return true;
-  if (isWindVersion(videoTitle, n, w)) return true;
+  if (CHAMBER.test(w.scoring) && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_JA.test(videoTitle))) return true;
+  if (isWindVersion(videoTitle, w)) return true;
   const m = FOREIGN_RE.exec(n);
   if (FOREIGN_JA.test(videoTitle) && !PAIR_RE.test(videoTitle)) return true;
   if (m && !PAIR_RE.test(videoTitle) && !normalize(w.title.en).includes(m[1])) return true;
@@ -550,8 +561,9 @@ function isLoop(title: string): boolean {
 }
 
 /** 聞き流し用にくり返す動画（2026-12-26。ショパンの夜想曲 Op.9 に「Nocturne Op.9 No2 (60 min) … Studying」が付いた）。演奏を見せる動画ではないので候補から外す */
-const BACKGROUND_RE = /(?:^| )(?:studying|study music|for (?:study|studying|sleep|sleeping|relaxation|concentration)|concentration|background music|music background|relaxing|relaxation|sleep music|deep sleep|meditation music|bgm)(?= |$)/;
-const BACKGROUND_JA = /睡眠用|勉強用|作業用|聞き流し|聴き流し|癒し|リラックス/;
+// 「relaxing」「癒し」「concentration」だけでは普通の演奏の題名にもあるので見ない（「concentration camp」「癒しのヴァイオリン」）
+const BACKGROUND_RE = /(?:^| )(?:studying|study music|for (?:study|sleep|sleeping|relaxation|concentration)|background music|sleep music|deep sleep|bgm)(?= |$)/;
+const BACKGROUND_JA = /睡眠用|勉強用|作業用|聞き流し|聴き流し/;
 
 export function isBackground(title: string): boolean {
   return isLoop(title) || BACKGROUND_RE.test(normalize(title)) || BACKGROUND_JA.test(title.normalize("NFKC"));
