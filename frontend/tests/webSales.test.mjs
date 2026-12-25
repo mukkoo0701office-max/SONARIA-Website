@@ -273,7 +273,9 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   assert.match(monthly.a, /^STRAURA への月額はかかりません。/);
   assert.match(monthly.a, /有料の AI/);
   assert.ok(t.hero.badges.every((b) => !/^月額なし|買い切り・月額なし/.test(b)), "月額なしは STRAURA への、と狭く書く");
-  assert.match(t.status.oneTimeNote, /STRAURA への月額/);
+  assert.match(t.status.oneTimeNote.join(""), /STRAURA への月額/);
+  assert.match(t.pricing.lead, /STRAURA への月額はありません/);
+  assert.ok(![t.pricing.lead, t.status.oneTimeNote.join("")].some((x) => /(?<!STRAURA への)月額はありません/.test(x)), "月額なしは STRAURA への、と狭く書く");
   assert.ok(ways.find((w) => w.soon).effort.split("。").filter(Boolean).every((x) => /予定/.test(x)), "準備中のサービスは文ごとに予定の形で書く");
   // 2026-12-25 向山さんの依頼: アカウントの作成と、サービスどうしをつなぐ設定は料金に含まない。追加の見積もりもしない。
   // 相談（アドバイス）は最大 2 時間。使うサービスは、必ず使う 3 つ（GitHub・Cloudflare・Claude）と、場合により使う物

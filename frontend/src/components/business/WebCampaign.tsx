@@ -43,7 +43,13 @@ function PriceAnchor({ view, size }: { view: NonNullable<ReturnType<typeof price
     <p>
       <span className="block text-[13px] font-bold text-navy">{t.priceLabel(view.label)}</span>
       <span className={size === "hero" ? "block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]" : "block font-brand text-[32px] leading-tight tabular-nums text-navy"}>{yenJa(view.priceJpy)}</span>
-      <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
+      <span className="block text-[13px] text-muted">
+        {t.oneTimeNote.map((part) => (
+          <span key={part} className="inline-block">
+            {part}
+          </span>
+        ))}
+      </span>
       {view.regularAfter != null && <span className="mt-1 block text-[13px] font-semibold">{t.regularAfter(yenJa(view.regularAfter))}</span>}
     </p>
   );

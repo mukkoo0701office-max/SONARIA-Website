@@ -86,7 +86,8 @@ export type CampaignStatusCopy = {
    * priceLabel は、いま申し込んだら払う値段の見出し（段階の名前はデータベースの値）。regularAfter は先着の段階のときだけ添える
    */
   priceLabel: (label: string) => string;
-  oneTimeNote: string;
+  /** 2つの塊で表示し、塊の中では折り返さない（「…ありませ／ん」と1字だけの行を出さないため） */
+  oneTimeNote: readonly [string, string];
   regularAfter: (price: string) => string;
   /** 買い切りに何が入っているか（値段のすぐ下に出す） */
   oneTimeIncludes: string;
@@ -106,7 +107,7 @@ const statusJa: CampaignStatusCopy = {
   total: (n, c) => `全体 ${n} / ${c}名`,
   current: (l, p) => `いまお申し込みいただくと：${l} ${p}`,
   priceLabel: (l) => `いまの価格（${l}）`,
-  oneTimeNote: "買い切り・税込み。STRAURA への月額はありません",
+  oneTimeNote: ["買い切り・税込み。", "STRAURA への月額はありません"],
   regularAfter: (p) => `先着の枠が埋まったあとは、通常価格 ${p}（買い切り）`,
   oneTimeIncludes: "制作・公開前の修正 1 回・相談 1 回（最大 2 時間）・手順書と AI への指示書が、すべて入っています",
   optional: optionalJa,
@@ -360,7 +361,7 @@ const salesJa: WebSalesCopy = {
   },
   pricing: {
     heading: "いくらで、何が入って、何が入らないか",
-    lead: "お支払いは 1 回だけの買い切りで、月額はありません。価格はお申し込みの順番で決まり、表示はすべて税込みです。作った本人への相談 1 回（アドバイス 1 回・最大 2 時間）も、この料金に含まれます。",
+    lead: "お支払いは 1 回だけの買い切りで、STRAURA への月額はありません。価格はお申し込みの順番で決まり、表示はすべて税込みです。作った本人への相談 1 回（アドバイス 1 回・最大 2 時間）も、この料金に含まれます。",
     tier: "段階",
     price: "価格（税込み）",
     seats: "定員",
@@ -472,8 +473,8 @@ const entryJa: WebEntryCopy = {
     personal: {
       label: "個人向け",
       title: "自分の AI で、思いどおりに直せるホームページ",
-      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
-      badges: ["一律料金", "STRAURA への月額なし"],
+      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ、1 回払いの買い切りの制作です。頼み方は、作った本人に相談できます。",
+      badges: ["1 回払いの買い切り", "STRAURA への月額なし"],
       link: "個人向けを見る",
     },
     company: {
