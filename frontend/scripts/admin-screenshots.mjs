@@ -147,6 +147,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await shot(page, `${vp}-${s}`);
   }
 
+  const trendShot = (name) => page.locator('section[aria-labelledby="an-trend"]').screenshot({ path: `${outDir}/admin-${name}.png` });
   // 販売ページの流れ（claude-hub #147）: デモを GA4 につながったように見せて、表を撮る
   await page.goto(`${base}/admin/analytics/?demo_ga=1`, { waitUntil: "networkidle" });
   await page.locator("#an-sales").waitFor();
@@ -183,6 +184,19 @@ for (const [vp, viewport] of Object.entries(viewports)) {
   check(`${vp}: short record says how many days`, (await page.locator("#an-summary").innerText()).includes("から17日分"));
   check(`${vp}: 90 days is off while the record is short`, await page.locator('section[aria-labelledby="an-trend"]').getByRole("button", { name: "90日" }).isDisabled());
   await noOverflow(page, `${vp} analytics new`);
+  // 1 日ごとの一覧（2026-12-25）: ふだんは閉じている。開くと、今日と記録のある 17 日が新しい順に並ぶ
+  const byDay = page.locator("#an-daily");
+  const dayList = page.locator("#an-daily-list");
+  check(`${vp}: daily list is closed at first`, !(await dayList.isVisible()));
+  await trendShot(`${vp}-analytics-daily-closed`);
+  await byDay.getByRole("button", { name: /1日ごとの訪問者とPV/ }).click();
+  const dayRows = dayList.locator("tbody tr");
+  check(`${vp}: daily list has today and every recorded day`, (await dayRows.count()) === 18);
+  check(`${vp}: today is on top of the daily list`, (await dayRows.first().innerText()).includes("集計中"));
+  await noOverflow(page, `${vp} analytics daily`);
+  await trendShot(`${vp}-analytics-daily`);
+  await dayList.getByRole("button", { name: "閉じる" }).click();
+  check(`${vp}: daily list closes from the bottom`, !(await dayList.isVisible()));
   if (vp === "desktop") {
     // 小さめのパソコン・iPad の横向き（左のメニューが出る、いちばん狭い幅）
     await page.setViewportSize({ width: 1024, height: 768 });

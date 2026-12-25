@@ -1,13 +1,13 @@
 "use client";
 
 // 管理画面の「アクセス」。2026-12-24 運営者が見本を見て決めた、業務用の形（飾り・例え・演出は入れない）:
-// 今日／直近 7 日／直近 30 日の訪問者と PV → 日ごとの折れ線 → 楽譜・ページの表と、流入元・国・端末・言語の表 → 販売ページの流れ
+// 今日／直近 7 日／直近 30 日の訪問者と PV → 日ごとの折れ線（と、押すと開く 1 日ごとの一覧）→ 楽譜・ページの表と、流入元・国・端末・言語の表 → 販売ページの流れ
 // 数字は GA4（supabase/functions/analytics）から。未接続・読み込み中・エラー・データなしは、それぞれそのまま伝える（作った数字は出さない）
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { salesStepMissing } from "@/lib/salesFunnel";
 import { useAdmin, useAdminData } from "../AdminContext";
-import { bestDay, changeRatio, closedDays, dailySeries, firstRecordDay, knownSource, lastDays, mergeByLabel, pageRows, pageviewsByLocale, periodCoverage, previousDays, withShares, workRows, type PageRow } from "../aggregate";
+import { bestDay, changeRatio, closedDays, dailySeries, firstRecordDay, knownSource, lastDays, mergeByLabel, pageRows, pageviewsByLocale, periodCoverage, previousDays, withShares, workRows, type DailyTraffic, type PageRow } from "../aggregate";
 import { TrendChart } from "../charts";
 import { fmtNumber, fmtPercent, fmtShortDate } from "../i18n";
 import { chartPrimary, chartSoft } from "../theme";
@@ -237,6 +237,7 @@ export default function AnalyticsView() {
               ) : (
                 <p className="border-y border-line py-10 text-center text-[13px] text-muted">{t.fromTomorrow}</p>
               )}
+              <DailyPanel today={on(todayISO)} days={series} />
             </section>
 
             {detail.status === "error" || !d ? (
@@ -322,6 +323,89 @@ function Tabs<T extends string>({ value, options, onChange, label, period }: { v
       </div>
       <span className="flex-none text-[12px] text-muted">{period}</span>
     </div>
+  );
+}
+
+/**
+ * 1 日ごとの訪問者と PV（2026-12-25 運営者の指示。ふだんは閉じておき、押すと開く）。
+ * 新しい日が上。今日は集計の途中なのでそう書く。日数は、上の 7・30・90 日の切り替えに合わせる
+ */
+function DailyPanel({ today, days }: { today: DailyTraffic; days: DailyTraffic[] }) {
+  const { t: all, locale } = useAdmin();
+  const t = all.analytics;
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const n = (v: number) => fmtNumber(v, locale);
+  const rows = [today, ...[...days].reverse()];
+  return (
+    <div className="mt-4" id="an-daily">
+      <button
+        ref={toggle}
+        type="button"
+        aria-expanded={open}
+        aria-controls="an-daily-list"
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-[52px] w-full items-center justify-between gap-3 border-y border-line text-left text-[15px] font-semibold text-navy hover:bg-subtle"
+      >
+        {t.dailyTitle}
+        <span className="inline-flex flex-none items-center gap-1.5 text-[13px]">
+          {open ? t.showLess : t.open}
+          <Chevron up={open} />
+        </span>
+      </button>
+      <div id="an-daily-list" hidden={!open}>
+        <table className="w-full table-fixed border-collapse tabular-nums sm:max-w-[520px]">
+          <caption className="sr-only">{t.dailyTitle}</caption>
+          <thead>
+            <tr className="border-b border-line text-[13px] text-muted">
+              <th scope="col" className="px-0 py-2.5 text-left font-normal">
+                {t.date}
+              </th>
+              <th scope="col" className="w-[27%] px-0 py-2.5 text-right font-normal">
+                {t.visitors}
+              </th>
+              <th scope="col" className="w-[27%] px-0 py-2.5 text-right font-normal">
+                {t.pv}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line/60 border-b border-line/60">
+            {rows.map((r, i) => (
+              <tr key={r.date}>
+                <th scope="row" className="px-0 py-2.5 text-left text-[15px] font-normal">
+                  {longDate(r.date, locale)}
+                  {i === 0 && <span className="ml-2 whitespace-nowrap text-[12px] text-muted">{t.counting}</span>}
+                </th>
+                <td className="px-0 py-2.5 text-right text-[17px] font-semibold">{n(r.visitors)}</td>
+                <td className="px-0 py-2.5 text-right text-[17px]">{n(r.pageviews)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-[12px] leading-relaxed text-muted">{t.dailyNote}</p>
+        {/* 長い一覧のいちばん下からでも閉じられるように。閉じたら、開いたボタンの所へ戻す */}
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(false);
+            toggle.current?.focus({ preventScroll: true });
+            toggle.current?.scrollIntoView({ block: "center" });
+          }}
+          className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline"
+        >
+          {t.showLess}
+          <Chevron up />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Chevron({ up }: { up: boolean }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={up ? "rotate-180" : ""}>
+      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+    </svg>
   );
 }
 
@@ -412,9 +496,7 @@ function PagesPanel({ pages, period }: { pages: { path: string; pageviews: numbe
           {rows.length > PREVIEW && (
             <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline">
               {open ? t.showLess : tab === "works" ? t.showAllWorks(n(rows.length)) : t.showAllPages(n(rows.length))}
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={open ? "rotate-180" : ""}>
-                <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-              </svg>
+              <Chevron up={open} />
             </button>
           )}
         </>

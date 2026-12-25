@@ -584,6 +584,10 @@ const ja = {
     needMoreDays: "記録が 30 日を超えると選べます",
     fromTomorrow: "記録は今日からです。明日から折れ線が出ます。",
     date: "日付",
+    // 1 日ごとの一覧（押すと開く）
+    dailyTitle: "1日ごとの訪問者とPV",
+    dailyNote: "訪問者は、その日に来た人の数です。同じ人が別の日にも来ると、それぞれの日に1人と数えるので、足した数は上の「直近7日」「直近30日」の訪問者より多くなることがあります。",
+    open: "開く",
     // 楽譜とページの表
     pagesAndWorks: "楽譜とページ",
     works: "楽譜",
@@ -1831,6 +1835,9 @@ const en: AdminCopy = {
     needMoreDays: "Available once there are more than 30 days of records",
     fromTomorrow: "Records start today. The chart appears from tomorrow.",
     date: "Date",
+    dailyTitle: "Visitors and page views by day",
+    dailyNote: "Visitors are counted per day. Someone who comes back on another day counts once on each day, so the days can add up to more than the 7-day and 30-day visitors above.",
+    open: "Show",
     pagesAndWorks: "Scores and pages",
     works: "Scores",
     allPages: "All pages",
