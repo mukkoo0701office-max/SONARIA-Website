@@ -1,0 +1,64 @@
+// シフト管理の体験版（/demo/shift/）を、店長の流れで操作して撮る（Visual check から）
+// 使い方: node scripts/shift-demo-screenshots.mjs <baseURL> <出力先ディレクトリ>
+// 見るところ: 店舗が5つだけか・店舗の行の時間を足すと大きな数字に合うか・どの幅でも横にはみ出さないか・画面のエラーが無いか
+import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
+
+const [base, outDir] = process.argv.slice(2);
+mkdirSync(outDir, { recursive: true });
+const browser = await chromium.launch();
+const STORES = ["北口店", "南口店", "東口店", "西口店", "中央口店"];
+let failed = 0;
+const check = (name, ok, detail = "") => {
+  if (!ok) failed++;
+  console.log(`${ok ? "OK  " : "FAIL"} ${name}${detail ? " — " + detail : ""}`);
+};
+for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 }, w390: { width: 390, height: 844 }, w1280: { width: 1280, height: 900 } })) {
+  const page = await (await browser.newContext({ viewport, locale: "ja-JP", timezoneId: "Asia/Tokyo" })).newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  // full: ページの最後まで撮る（上に固定したメニューが途中に写り込まないよう、固定を外して撮る）
+  const shot = async (name, full = true) => {
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`シフト体験版 ${vp}: ${name} が横にはみ出さない`, over <= 1, `${over}px`);
+    if (full) await page.addStyleTag({ content: ".nav-wrap,.toolbar,.seg-4{position:static!important}.toast{display:none!important}" });
+    await page.screenshot({ path: `${outDir}/shift-${vp}-${name}.png`, fullPage: full });
+  };
+  await page.goto(`${base}/demo/shift/`, { waitUntil: "load" });
+  await shot("0-入口");
+  await page.locator('[data-act="trial"][data-v="gm"]').click();
+  await shot("1-組む前");
+  await page.locator('[data-act="allrun"]').first().click();
+  await page.locator(".fill-lg").waitFor({ timeout: 20000 });
+  await page.screenshot({ path: `${outDir}/shift-${vp}-2-組んだ直後.png` });
+  await shot("3-組んだ後");
+  const names = await page.locator('[data-act="allopen"] .frow-name').allInnerTexts();
+  check(`シフト体験版 ${vp}: 店舗が5つ`, JSON.stringify(names.map((s) => s.trim())) === JSON.stringify(STORES), names.join("・"));
+  const num = (s) => Number(s.replace(/,/g, ""));
+  const total = num(await page.locator(".fill-nums b").nth(1).innerText());
+  const rows = (await page.locator('[data-act="allopen"] .fs-gap').allInnerTexts()).reduce((a, s) => a + num(s.match(/・([\d,.]+)時間/)[1]), 0);
+  check(`シフト体験版 ${vp}: 店舗の時間の合計が大きな数字と同じ`, rows === total, `${rows} / ${total}`);
+  await page.locator('[data-act="allopen"]').first().click();
+  await shot("4-店舗の画面");
+  await page.locator('[data-act="openday"]').first().click();
+  await shot("5-日の画面");
+  await page.locator('[data-act="tab"][data-v="tasks"]').click();
+  await page.locator('[data-act="second"]').click();
+  await shot("6-募集した後");
+  for (const tab of ["shifts", "subs"]) {
+    await page.locator(`.icon-nav [data-v="${tab === "shifts" ? "make" : tab}"]`).click();
+    if (tab === "shifts") {
+      await page.locator('.sub-seg [data-v="shifts"]').click();
+      for (const v of ["month", "week"]) {
+        await page.locator(`[data-act="view"][data-v="${v}"]`).click();
+        await shot(`7-シフト表-${v}`);
+      }
+    } else await shot(`7-${tab}`);
+  }
+  await page.locator('[data-act="logout"]').click();
+  await page.locator('[data-act="trial"][data-v="staff"]').click();
+  await shot("8-スタッフ");
+  check(`シフト体験版 ${vp}: 画面のエラーが無い`, errors.length === 0, errors.join(" / "));
+}
+await browser.close();
+process.exit(failed ? 1 : 0);

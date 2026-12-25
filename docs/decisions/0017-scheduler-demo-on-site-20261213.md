@@ -20,3 +20,10 @@
 ## 関係するもの
 - `frontend/tests/schedulerDemo.test.mjs`（noindex・GA4・戻るリンク・ボタンが出る商品を固定する）
 - 体験版のデータは、使う人のブラウザ（localStorage）の中だけに保存される。保存キーは `sonaria-scheduler:` で始まり、サイト本体のキーとぶつからない
+
+## 追記（2026-12-26 運営者の指示）
+- 店舗は 北口店・南口店・東口店・西口店・中央口店 の5つにする。アルバイトの所属もこの5店舗にそろえる
+- 店長（GM）が仮シフトを組んだあとの画面は、「何%埋まっていないか」と「何時間ぶん埋まっていないか」の2つだけを大きく出す
+- 体験版の配色は STRAURA のサイトに合わせない（白と生成りの地に、れんが色のボタン）。`docs/decisions/0026` の「白と深い青」の対象外
+- 直した元は sonaria-scheduler。写し方は今までどおり `tools/scheduler-demo/sync.sh`
+- 自動の撮影（Visual check）に、体験版を店長の流れで操作して撮る `frontend/scripts/shift-demo-screenshots.mjs` を足した
