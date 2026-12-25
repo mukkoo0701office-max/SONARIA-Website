@@ -109,7 +109,7 @@ const ja: Copy = {
     how: ["手順書とファイルをAIに渡し、変えたい内容を伝える", "AIが書き換えたファイルを受け取り、ブラウザで表示を確認する", "確認できたら、手順書に沿って公開する"],
     caution: "AIとの会話だけで、自動で公開まで終わるわけではありません。ファイルの確認と、公開の作業が必要です。",
   },
-  sales: { heading: "料金とお申し込み", body: "制作・公開の支援・修正 1 回・アドバイス 1 回を含む 1 つのサービスです。先着のキャンペーン価格があります。", button: "ホームページ制作のページへ" },
+  sales: { heading: "料金とお申し込み", body: "制作・公開までの手順書・修正 1 回・アドバイス 1 回（最大 2 時間）を含む 1 つのサービスです。先着のキャンペーン価格があります。", button: "ホームページ制作のページへ" },
   backToWeb: "ホームページ制作のページへ",
 };
 
@@ -165,7 +165,7 @@ const en: Copy = {
     how: ["Give the guide and the file to the AI and say what you want to change", "Take the edited file and check it in your browser", "Publish it by following the guide"],
     caution: "Chatting with an AI does not publish your site automatically. You still need to check the files and publish them.",
   },
-  sales: { heading: "Prices and applications", body: "One service covering the build, help with publishing, one round of revisions and one advice session. Applications are accepted in Japanese only.", button: "About website production" },
+  sales: { heading: "Prices and applications", body: "One service covering the build, a step-by-step publishing guide, one round of revisions and one advice session (up to 2 hours). Applications are accepted in Japanese only.", button: "About website production" },
   backToWeb: "About website production",
 };
 

@@ -33,6 +33,7 @@ export const personalToc: readonly TocItem[] = [
   { id: "ws-pricing", label: "料金" },
   { id: "ws-includes", label: "料金に含まれるもの" },
   { id: "ws-contents", label: "載せたい内容を確かめる" },
+  { id: "ws-services", label: "使うサービス" },
   { id: "ws-excludes", label: "含まれないもの" },
   { id: "ws-update", label: "公開後の更新" },
   { id: "ws-faq", label: "よくある質問" },

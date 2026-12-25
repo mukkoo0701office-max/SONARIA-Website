@@ -31,7 +31,7 @@
 
   <ul class="toc">
     <li><a href="setup.html"><strong>1. 最初の設定</strong><span>GitHub と Cloudflare のアカウント、非公開リポジトリ、はじめての公開まで</span></a></li>
-    <li><a href="update.html"><strong>2. 無料の AI で直す</strong><span>ChatGPT・Claude に変更案を作ってもらい、GitHub の画面で反映する</span></a></li>
+    <li><a href="update.html"><strong>2. 無料の AI で直す</strong><span>ChatGPT・Claude に変更案を作ってもらい、GitHub の画面で反映する。有料の Claude なら頼むだけ</span></a></li>
     <li><a href="prompts.html"><strong>3. プロンプト集</strong><span>営業時間・料金・お知らせ・写真などを頼むときに、そのまま使える文</span></a></li>
     <li><a href="recover.html"><strong>4. 壊れたとき</strong><span>検査が赤くなったとき、表示がおかしいときの戻し方</span></a></li>
     <li><a href="limits.html"><strong>5. できること・できないこと</strong><span>無料プランの範囲、ボタンの名前と上限の一覧（確認日つき）</span></a></li>
@@ -44,7 +44,7 @@
     <li><strong>検査</strong>が自動で動く。書き方に誤りがあれば、何行目をどう直すかを日本語で知らせる</li>
     <li><strong>Cloudflare Pages</strong> がホームページを組み立てて公開する。誤りがあるときは組み立てを止め、公開中のページは前のまま残る</li>
   </ol>
-  <p>AI は、<code>content.js</code> の「変更後の全文」を作る手伝いをします。AI が GitHub に直接書き込むことはありません。保存するのは、いつもご自身です（理由は<a href="limits.html#ai">できること・できないこと</a>）。</p>
+  <p>無料の AI は、<code>content.js</code> の「変更後の全文」を作る手伝いをします。保存するのはご自身です（理由は<a href="limits.html#ai">できること・できないこと</a>）。有料の Claude では、Claude が直してプルリクエスト（変更の案）を作り、公開のボタンはご自身が押します（<a href="update.html#paid">有料の Claude なら、頼むだけ</a>）。</p>
 
   <h2>リポジトリの中で触るもの</h2>
   <div class="table-wrap">
@@ -54,6 +54,7 @@
         <tr><td><code>content.js</code></td><td>ホームページの内容のすべて</td><td>直す</td></tr>
         <tr><td><code>images</code></td><td>写真を入れるフォルダ</td><td>写真を足す・差し替える</td></tr>
         <tr><td><code>AI_INSTRUCTIONS.md</code></td><td>AI に渡す「このサイトを直すときの決まり」</td><td>コピーして AI に貼る（書き換えない）</td></tr>
+        <tr><td><code>CLAUDE.md</code></td><td>有料の Claude が自分で読む「このサイトを直すときの決まり」</td><td>触らない</td></tr>
         <tr><td><code>build</code>・<code>.github</code>・<code>package.json</code></td><td>組み立てと検査のしくみ</td><td>触らない</td></tr>
         <tr><td><code>guide</code></td><td>このガイド。ホームページには公開されません</td><td>読むだけ</td></tr>
       </tbody>
@@ -62,7 +63,7 @@
 
   <div class="box note">
     <p class="box-title">パスワードと認証コードについて</p>
-    <p>GitHub・Cloudflare のパスワード、2 段階認証のコードは、STRAURA にも AI にも教えないでください。設定は、画面を共有しながらご自身で入力していただきます。</p>
+    <p>GitHub・Cloudflare のパスワード、2 段階認証のコードは、STRAURA にも AI にも教えないでください。アカウントの作成と設定は、このガイドを見ながらご自身で行います。</p>
   </div>
 </main>
 
