@@ -56,7 +56,7 @@ const withoutKey = (s: string) =>
     .replace(/\bin [A-G](?:[-\s](?:flat|sharp))? (?:major|minor)\b/gi, " ")
     .replace(/\b(?:No|Nos|Op|Opp|D|K|KV|S|G|P|B|RV|BWV|HWV|TWV|WoO|Hob)\.?\s*(?=\d|[IVX]+\b)/g, " ")
     .replace(/\b(?:in|and|for|the|of|a|an|from|with|on|to|by|after)\b/gi, " ");
-const hasNumber = (s: string, n: string) => (s.normalize("NFKC").match(/\d+/g) ?? []).includes(n);
+const hasNumber = (s: string, n: string) => (s.normalize("NFKC").match(/\d+/g) ?? ([] as string[])).some((d) => d === n);
 /** 1 文字（oneLetterOf の形）が、その名前・曲名のどれかの語の頭に当たるか */
 export function matchesOneLetter(s: string, letter: string): boolean {
   return /^\d$/.test(letter) ? hasNumber(s, letter) : wordsOf(withoutKey(s)).some((w) => startsWithLetter(w, letter));
