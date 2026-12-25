@@ -437,11 +437,13 @@ const MOVEMENT_WORDS = new Set([
   "allegro", "allegretto", "andante", "andantino", "adagio", "adagietto", "largo", "larghetto", "lento", "grave", "presto", "prestissimo", "vivace", "moderato",
   "scherzo", "menuetto", "menuett", "menuet", "minuet", "minuetto", "rondo", "rondeau", "finale", "nocturne", "notturno", "cavatina", "fuga", "fugue", "fuge",
   "prelude", "preludio", "praeludium", "praludium", "allemande", "courante", "sarabande", "gavotte", "bourree", "gigue", "siciliana", "loure", "ciaccona", "chaconne",
-  "romanze", "elegia", "canzonetta", "intermezzo", "dankgesang", "traumerei", "turca", "turkish",
+  "romanze", "elegia", "canzonetta", "intermezzo", "dankgesang", "traumerei",
 ]);
 /** 「I.」「V.」が人の名前の頭文字（V. Repin）でなく楽章の番号のときに、続きに出る語 */
 const TEMPO_MORE = new Set(["molto", "poco", "un", "con", "sostenuto", "maestoso", "mit", "nicht", "bewegt", "lebhaft", "langsam", "rasch", "schnell", "pezzo", "tempo", "tema", "theme", "thema", "pastorale", "marcia", "marsch", "waltz", "valse", "walzer", "toccata", "tranquillo", "animato", "quasi", "introduction", "introduzione", "variations", "variationen", "jig", "basse", "assai", "comodo", "andantino"]);
-const WORD_JA = /ノクターン|夜想曲|フィナーレ|メヌエット|スケルツォ|アダージョ|アレグロ|アンダンテ|ラルゴ|プレスト|ロンド|トルコ行進曲|プレリュード|前奏曲|トロイメライ|シャコンヌ|フーガ/;
+/** コンクールの題名の「Finale」は決勝のこと */
+const CONTEST_RE = /(?:^| )(?:competition|concours|concurso|concorso|wettbewerb|contest)(?= |$)/;
+const WORD_JA = /ノクターン|夜想曲|フィナーレ|メヌエット|スケルツォ|アダージョ|アレグロ|アンダンテ|ラルゴ|プレスト|ロンド|プレリュード|前奏曲|トロイメライ|シャコンヌ|フーガ/;
 const FULL_RE = new RegExp(`(?:^| )(?:complete|entire|integral|integrale|completo|completa|gesamt|all (?:\\w+ )?${MOV}|full(?! (?:hd|uhd|score|orchestra|screen|orchestral|version score)))(?= |$)`);
 const FULL_JA = /全\s*[0-9一二三四五六七]?\s*楽章|全曲|全乐章|全樂章|전\s*악장/;
 const EXCERPT_RE = /(?:^| )(?:excerpts?|extraits?|ausschnitte?|highlights?|snippet|(?:part|pt|teil|partie) (?:\d|i{1,3}|iv|one|two|three))(?= |$)/;
@@ -501,7 +503,7 @@ export function partMark(title: string, w: WorkQuery): PartMark {
   if (FULL_RE.test(n) || FULL_JA.test(raw)) return "several";
   const own = new Set([w.title.en, w.title.original ?? ""].flatMap((t) => normalize(t).split(" ")));
   // 速さの言葉が 3 種類以上並ぶ題名は、全部の楽章を書いたものとみて、長さで決める
-  const words = new Set(n.split(" ").filter((x) => MOVEMENT_WORDS.has(x) && !own.has(x)));
+  const words = new Set(n.split(" ").filter((x) => MOVEMENT_WORDS.has(x) && !own.has(x) && !(x === "finale" && CONTEST_RE.test(n))));
   if (words.size >= 3) return "none";
   if (words.size > 0 || (WORD_JA.test(raw) && !WORD_JA.test(w.title.ja ?? ""))) return "word";
   return "none";
@@ -514,13 +516,17 @@ const TIER: Record<Coverage, number> = { whole: 2, item: 1, part: 0 };
 export const WHOLE_MIN_SCORE = 3.5;
 
 /** 同じ曲をくり返す動画（長くても、全曲を弾いているとは限らない） */
-const LOOP_RE = /(?:^| )(?:\d+ ?(?:hours?|hrs?)|one hour|loop|looped|extended)(?= |$)/;
+const LOOP_RE = /(?:^| )(?:loop|looped|extended)(?= |$)/;
+// 「hr」は書かない（「op. 104 ∙ hr-Sinfonieorchester」に当たる）
+const HOURS_RE = /(?:^| )(?:\d+|one) ?hours?(?= |$)/;
 const LOOP_JA = /耐久|作業用|(?<!グ)ループ/;
 
 function isLoop(title: string): boolean {
   const raw = title.normalize("NFKC");
-  if (LOOP_RE.test(normalize(title)) || LOOP_JA.test(raw)) return true;
-  return /\d\s*時間/.test(raw) && !FULL_JA.test(raw); // 「無伴奏チェロ組曲 全曲 2時間」はくり返しではない
+  const n = normalize(title);
+  if (LOOP_RE.test(n) || LOOP_JA.test(raw)) return true;
+  // 「無伴奏チェロ組曲 全曲 2時間」「Complete Cello Suites (2 hours)」はくり返しではない
+  return (HOURS_RE.test(n) || /\d\s*時間/.test(raw)) && !FULL_JA.test(raw) && !FULL_RE.test(n);
 }
 
 /** 動画が作品のどこまでを弾いているか */
@@ -528,9 +534,9 @@ export function coverageOf(videoTitle: string, durationSec: number, w: WorkQuery
   if (!w.whole) return "whole";
   const mark = partMark(videoTitle, w);
   if (mark === "part" || isLoop(videoTitle)) return "part";
-  // 楽章の名前だけが付いた題名（「Heiliger Dankgesang」「Chaconne」）は、長い 1 つの楽章かもしれないので、下限の 1.5 倍を求める
+  // 楽章の名前だけが付いた題名（「Heiliger Dankgesang」「Chaconne」）は、長い 1 つの楽章かもしれないので、下限の 1.5 倍（曲集の中の 1 曲は 2 倍）を求める
   if (durationSec >= w.whole.minSec * (mark === "word" ? 1.5 : 1)) return "whole";
-  return mark !== "word" && w.whole.itemSec && durationSec >= w.whole.itemSec ? "item" : "part";
+  return w.whole.itemSec && durationSec >= w.whole.itemSec * (mark === "word" ? 2 : 1) ? "item" : "part";
 }
 
 /** 長さの分からない動画（保存済みの動画は長さを持たない）が、題名だけで一部の楽章と分かるか */

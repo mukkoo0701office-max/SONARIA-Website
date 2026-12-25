@@ -747,6 +747,16 @@ test("番号の無い長い 1 つの楽章を、全曲とみない（検品の�
   // 「H-Dur」「h-Moll」「グループ」「全曲 2時間」を、くり返し再生の印と読まない
   assert.equal(coverageOf("Brahms: Klaviertrio Nr. 1 H-Dur op. 8", 36 * 60, of("brahms-piano-trio-1")), "whole");
   assert.equal(coverageOf("Dvořák: Cellokonzert op. 104 h-Moll", 41 * 60, of("dvorak-cello-concerto")), "whole");
+  for (const [id, title, min] of [
+    ["bruch-violin-concerto-1", "Bruch: Violinkonzert Nr. 1 ∙ hr-Sinfonieorchester ∙ Hilary Hahn", 25],
+    ["dvorak-cello-concerto", "Dvořák: Cellokonzert op. 104 ∙ hr-Sinfonieorchester", 41],
+    ["elgar-cello-concerto", "Elgar: Cellokonzert e-Moll op. 85 ∙ hr-Sinfonieorchester", 29],
+    ["tchaikovsky-violin-concerto", "Tchaikovsky: Violin Concerto - Queen Elisabeth Competition Finale", 35],
+    ["mozart-piano-sonata-k331", 'Mozart: Piano Sonata No. 11 in A major, K. 331 "Alla Turca"', 17],
+    ["bach-cello-suites", "Bach: Complete Cello Suites (2 hours)", 130],
+  ]) assert.equal(coverageOf(title, min * 60, of(id)), "whole", title);
+  assert.equal(coverageOf("Mozart - Turkish March 10 hours", 36000, of("mozart-piano-sonata-k331")), "part");
+  assert.equal(coverageOf("Bach: Partita No. 2 in D minor with the Chaconne", 28 * 60, of("bach-sonatas-and-partitas")), "item");
   assert.equal(coverageOf("室内楽グループによるボロディン 弦楽四重奏曲第2番 全楽章", 29 * 60, borodin), "whole");
   assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 全曲 2時間", 130 * 60, of("bach-cello-suites")), "whole");
   assert.equal(coverageOf("バッハ 無伴奏チェロ組曲 プレリュード 2時間", 130 * 60, of("bach-cello-suites")), "part");
