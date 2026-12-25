@@ -9,7 +9,7 @@
 
 | # | 文書 | 内容 |
 |---|---|---|
-| 1 | [01-service-spec.md](./01-service-spec.md) | 新しいサービスの全体仕様（標準に含むもの・追加見積もり・別途の費用・流れ） |
+| 1 | [01-service-spec.md](./01-service-spec.md) | 新しいサービスの全体仕様（標準に含むもの・含まないもの・別途の費用・流れ） |
 | 2 | [02-pricing-campaign.md](./02-pricing-campaign.md) | 料金とキャンペーン管理（定員・仮受付・正式受付・キャンセル・同時申込・表示の正しさ） |
 | 3 | [03-works-testimonials.md](./03-works-testimonials.md) | 制作実績・お客様の声の管理（承諾・非公開・お願いのメール） |
 | 4 | [04-template-audit.md](./04-template-audit.md) | Classic・Modern・Natural の監査と改善提案 |
