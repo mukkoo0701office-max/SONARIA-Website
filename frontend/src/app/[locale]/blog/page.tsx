@@ -4,7 +4,7 @@ import ArchiveNav from "@/components/blog/ArchiveNav";
 import PostList from "@/components/blog/PostList";
 import SampleNote from "@/components/blog/SampleNote";
 import PageHero from "@/components/layout/PageHero";
-import { blogCopy, blogLocales, blogPaths, blogPosts, NONE } from "@/data/blog";
+import { blogCopy, blogLocales, blogPaths, blogPosts, isSampleBlog, NONE } from "@/data/blog";
 import { pageBanners } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,7 +24,7 @@ export function generateMetadata(): Metadata {
 export default function BlogPage() {
   if (blogPosts.length === 0) notFound();
   return (
-    <PageHero image={pageBanners.blog} alt="" title={blogCopy.title} lead={blogCopy.lead} before={<SampleNote />}>
+    <PageHero image={pageBanners.blog} alt="" title={blogCopy.title} lead={blogCopy.lead} before={isSampleBlog ? <div className="pt-4"><SampleNote /></div> : undefined}>
       <section aria-labelledby="blog-latest" className="mt-8">
         <h2 id="blog-latest" data-reveal="" className="heading-rule text-[18px] font-bold leading-snug text-navy sm:text-xl">
           {blogCopy.latest}
