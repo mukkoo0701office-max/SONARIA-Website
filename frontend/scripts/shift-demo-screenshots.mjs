@@ -86,6 +86,9 @@ for (const [vp, viewport] of Object.entries({ w320: { width: 320, height: 640 },
   await page.locator('[data-act="etab"][data-v="store"]').click();
   await page.locator('[data-act="smode"][data-v="day"]').click();
   await shot("8-staff-day", "スタッフの店舗のシフト（日）");
+  // 24時間の目盛りが、横に送らなくても全部見えるか
+  const tl = await page.locator(".tl").first().evaluate((el) => el.parentElement.scrollWidth - el.parentElement.clientWidth);
+  check(`シフト体験版 ${vp}: 日の目盛りが24時間ぶん見える`, tl <= 1, `${tl}px`);
   check(`シフト体験版 ${vp}: 画面のエラーが無い`, errors.length === 0, errors.join(" / "));
 }
 await browser.close();
