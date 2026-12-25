@@ -207,8 +207,9 @@ function suggestOneLetter(letter: string, works: readonly SuggestWork[], compose
   for (const w of works) counts.set(w.composerId, (counts.get(w.composerId) ?? 0) + 1);
   const composerHits = composers
     .filter((c) => (counts.get(c.id) ?? 0) > 0)
+    // 表示名の頭の「J.S.」「R.」は外して、姓の頭で比べる
     .map((c) => {
-      const main = [c.name.ja, c.name.en.split(/\s+/).pop() ?? ""];
+      const main = [c.name.ja.replace(/^(?:[A-Z]\.\s*)+/, ""), c.name.en.split(/\s+/).pop() ?? ""];
       const rankOf = main.some((n) => startsWithLetter(n, letter)) ? 0 : matchesOneLetter([c.name.ja, c.name.en].join(" "), letter) ? 1 : -1;
       return { c, r: rankOf, count: counts.get(c.id) ?? 0 };
     })

@@ -59,6 +59,7 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
   const remembered = useRef(false);
   const boxRef = useRef<SuggestFocus>(null);
   const stopWatching = useRef<(() => void) | null>(null);
+  const leftWindow = useRef(false);
 
   const readUrl = () => readWords(works, filtersFromSearch(window.location.search), labels);
 
@@ -152,7 +153,8 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
   // スマホ: キーボードが出ると、上の帯（約 170px）と検索欄だけで画面が埋まり、結果も候補も見えない。
   // 検索欄にカーソルがある間だけ帯を画面に留めるのをやめ（SiteHeader の data-score-typing）、検索欄を画面のいちばん上へ送る（docs/decisions/0035）
   function startTyping() {
-    if (!window.matchMedia("(max-width: 639px)").matches) return;
+    // 画面にキーボードが出る、指で使う端末だけ。マウスでは、押した瞬間に欄が動いて押し損ねる
+    if (!window.matchMedia("(max-width: 639px) and (pointer: coarse)").matches) return;
     stopWatching.current?.();
     document.documentElement.dataset.scoreTyping = "";
     showSearchTop();
@@ -267,7 +269,13 @@ export default function ScoreSearch({ locale, works, isDemoData = false, suggest
       {/* 上の帯（スマホ 156〜170px・パソコン 117px）に隠れない余白をあける */}
       <div
         ref={topRef}
-        onFocus={(e) => e.target.id === "score-q" && startTyping()}
+        // ほかのアプリやタブから戻ったときも、カーソルが残っていればブラウザは focus を出す。見ていた場所から動かさないよう、そのときは何もしない
+        onBlur={() => (leftWindow.current = !document.hasFocus())}
+        onFocus={(e) => {
+          const returned = leftWindow.current;
+          leftWindow.current = false;
+          if (e.target.id === "score-q" && !returned) startTyping();
+        }}
         className="my-4 scroll-mt-[11.5rem] sm:scroll-mt-[8.5rem] max-sm:[html[data-score-typing]_&]:scroll-mt-3"
       >
         <ScoreSuggestInput

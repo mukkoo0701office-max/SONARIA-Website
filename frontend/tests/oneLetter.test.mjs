@@ -31,6 +31,8 @@ test("ひらがな・カタカナ・変換中の全角の英字のどれでも�
   const composers = suggestComposerList("ja");
   const first = (q) => suggest(q, scoped, composers, "ja").composers[0]?.id;
   for (const q of ["べ", "ベ", "ｂ", "b"]) assert.equal(first(q), "beethoven", q);
+  // 「J.S.バッハ」も、頭の「J.S.」を外した姓で比べる
+  assert.equal(suggest("ば", works.filter((w) => w.slug), composers, "ja").composers[0]?.name, "J.S.バッハ");
   // 「ヴ」は「ヴァ」「ヴィ」の途中。ブラームスではなく、ヴで始まる人を出す
   const v = suggest("ヴ", works.filter((w) => w.slug), composers, "ja").composers.map((c) => c.id);
   assert.ok(v.includes("vivaldi") && !v.includes("brahms"), v.join(","));

@@ -1368,9 +1368,9 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
       const ul = [...document.querySelectorAll('[role="listbox"]')].find((el) => el.offsetParent);
       if (!ul) return null;
       const panel = ul.parentElement.getBoundingClientRect();
-      return { top: panel.top, bottom: panel.bottom, list: ul.clientHeight, h: window.innerHeight };
+      return { top: panel.top, bottom: panel.bottom, list: ul.clientHeight, all: ul.scrollHeight, h: window.innerHeight };
     });
-    check(`iphone keyboard ${name}: the suggestions fit above the keyboard`, !!list && list.top >= 0 && list.bottom <= list.h && list.list >= 132, JSON.stringify(list));
+    check(`iphone keyboard ${name}: the suggestions fit above the keyboard`, !!list && list.top >= 0 && list.bottom <= list.h && list.list >= Math.min(132, list.all), JSON.stringify(list));
     await page.screenshot({ path: `${outDir}/iphone-keyboard-${name}-1.png` });
     // 打ち終わって画面を送ると、上の帯が戻る
     await page.keyboard.press("Backspace");
@@ -1379,6 +1379,23 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     await page.evaluate(() => window.scrollBy(0, 300));
     await page.waitForTimeout(400);
     check(`iphone keyboard ${name}: the header comes back after typing`, Math.abs(await page.evaluate(() => document.querySelector("header").getBoundingClientRect().top)) < 1);
+    // 検索欄にカーソルを残したまま結果を送って見て、ほかのアプリから戻っても、見ていた場所のまま
+    const stay = await page.evaluate(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const input = document.querySelector("#score-q");
+      input.focus({ preventScroll: true });
+      await wait(900);
+      window.scrollBy(0, 700);
+      await wait(400);
+      const before = window.scrollY;
+      document.hasFocus = () => false;
+      input.blur();
+      delete document.hasFocus;
+      input.focus({ preventScroll: true });
+      await wait(900);
+      return [before, window.scrollY, Math.round(document.querySelector("header").getBoundingClientRect().top)];
+    });
+    check(`iphone keyboard ${name}: coming back from another app does not move the page`, stay[0] === stay[1] && stay[2] === 0, stay.join(" / "));
   }
 
   // 検索ページ: 一覧を指でスクロールしても選ばれない・検索しない

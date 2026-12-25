@@ -188,12 +188,16 @@ export default function ScoreSuggestInput({ id, locale, value, onChange, onSubmi
   const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
-    if (!showList || !window.matchMedia("(max-width: 639px)").matches) return;
+    if (!showList) return;
     const vv = window.visualViewport;
     const fit = () => {
       const panel = panelRef.current;
       const list = listRef.current;
       if (!panel || !list) return;
+      if (!window.matchMedia("(max-width: 639px)").matches) {
+        list.style.maxHeight = ""; // パソコン・横向きは、一覧のクラスで決めた高さのまま
+        return;
+      }
       const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
       const others = panel.offsetHeight - list.offsetHeight; // 「候補を閉じる」と「この条件で探す」
       const room = bottom - panel.getBoundingClientRect().top - others - 8;
