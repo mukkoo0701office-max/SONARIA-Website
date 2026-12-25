@@ -7,7 +7,7 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
 import { businessHeroImages, personalLpImages, type SiteImage } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
-import { CampaignStatusBlock, HeroPrice, OneTimePrice, PriceTable } from "@/components/business/WebCampaign";
+import { CampaignStatusBlock, HeroPrice, OneTimePrice, Phrases, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales, businessPaths } from "@/data/business";
 import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
@@ -162,11 +162,11 @@ export default async function Page({ params }: Props) {
               <dt className="font-bold text-navy">{w.label}</dt>
               <dd>
                 <span className="sr-only">{t.overview.waysHead.effort}：</span>
-                <Phrases text={w.effort} />
+                <Phrases text={w.effort} spaces />
               </dd>
               <dd className="text-[13px] font-semibold lg:text-[14px]">
                 <span className="text-muted lg:sr-only">{t.overview.waysHead.cost}：</span>
-                <Phrases text={w.cost} />
+                <Phrases text={w.cost} spaces />
               </dd>
             </dl>
           ))}
@@ -481,19 +481,6 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
   );
 }
 
-/** 「、」「。」のあとと「（」の前でだけ折り返す（「押／す」のような1字だけの行や、「お／知らせ」のような言葉の途中の折れを出さない） */
-function Phrases({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(?<=[、。])|(?=（)/).map((part) => (
-        <span key={part} className="inline-block">
-          {part}
-        </span>
-      ))}
-    </>
-  );
-}
-
 /** ひと目でわかる区画の1列（白い面に見出しと短い行。strong は「かかるお金」だけ：太い枠で目を止める） */
 function OverviewColumn({ title, items, strong, children }: { title: string; items: readonly string[]; strong?: boolean; children?: ReactNode }) {
   return (
@@ -503,7 +490,7 @@ function OverviewColumn({ title, items, strong, children }: { title: string; ite
       <ul className={`mt-3 leading-relaxed ${children ? "text-[13px]" : "text-[14px]"}`}>
         {items.map((x) => (
           <li key={x} className="border-t border-line py-2">
-            <Phrases text={x} />
+            <Phrases text={x} spaces />
           </li>
         ))}
       </ul>

@@ -5,7 +5,7 @@
 // 文言は data/webSales.ts から読む（部品は文言を持たない。関数を含む文言はサーバーの部品から渡せないため、ここで読む）
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md（カード・ネイビー・ゴールドは線だけ）
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
 import { campaignEnded, campaignTotals, fetchCampaignStatus, priceView, type CampaignStatus } from "@/lib/webCampaign";
 
@@ -31,6 +31,28 @@ export function useCampaignStatus(): Load {
     };
   }, []);
   return load;
+}
+
+/**
+ * 文の切れ目（「、」「。」「・」のあとと「（」の前）でだけ折り返す（「押／す」のような1字だけの行や、「アカ／ウント」のような言葉の途中の折れを出さない）。
+ * spaces を付けると、半角スペース（英単語の前後）でも折り返す。数字の前後にスペースがある文（「修正 1 回」）には付けない
+ */
+export function Phrases({ text, spaces = false }: { text: string; spaces?: boolean }) {
+  const words = spaces ? text.split(" ") : [text];
+  return (
+    <>
+      {words.map((word, wi) => (
+        <Fragment key={`${wi}-${word}`}>
+          {wi > 0 && " "}
+          {word.split(/(?<=[、。・])|(?=（)/).map((part, pi) => (
+            <span key={`${pi}-${part}`} className="inline-block">
+              {part}
+            </span>
+          ))}
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 /**
@@ -78,7 +100,11 @@ export function HeroPrice({ applyHref }: { applyHref: string }) {
         {status.state === "loading" && <p className="text-[15px] text-muted">{t.loading}</p>}
         {status.state === "error" && <p className="text-[15px]">{t.error}</p>}
         {view && <PriceAnchor view={view} size="hero" />}
-        {view && <p className="mt-1 max-w-[28rem] text-[13px] leading-relaxed">{t.oneTimeIncludes}</p>}
+        {view && (
+          <p className="mt-1 max-w-[28rem] text-[13px] leading-relaxed">
+            <Phrases text={t.oneTimeIncludes} />
+          </p>
+        )}
         {status.state === "ready" && status.data.status !== "open" && <p className="mt-2 text-[14px] font-bold">{t.paused}</p>}
       </div>
       {open ? (
