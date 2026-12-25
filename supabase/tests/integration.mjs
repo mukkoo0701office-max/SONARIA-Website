@@ -1597,14 +1597,14 @@ if (SERVICE_ROLE_KEY) {
       headers: { "Content-Type": "application/json", apikey: ANON_KEY, Origin: origin, "X-Forwarded-For": ip },
       body: typeof body === "string" ? body : JSON.stringify(body),
     });
-  const webOrder = (email) => ({
+  const webOrder = (email, payment) => ({
     kind: "web_order",
     locale: "ja",
     contact: { name: "テスト 制作", email },
     consent: true,
     agreements: { terms: true, cancellation: true },
     campaign: { tier: "tier1", priceJpy: 6000 },
-    webOrder: { template: "classic", business: "テスト音楽教室", industry: "音楽教室", purpose: "生徒募集", materials: "partial", launch: "within3m", from: "sales" },
+    webOrder: { template: "classic", business: "テスト音楽教室", industry: "音楽教室", purpose: "生徒募集", materials: "partial", launch: "within3m", from: "sales", ...(payment ? { payment } : {}) },
   });
   // 日本時間の今日から n 日後
   const wqDay = (n) => new Date(Date.now() + 9 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
@@ -1625,7 +1625,7 @@ if (SERVICE_ROLE_KEY) {
   let wqB; // 未回答のままの申込
 
   await check("Web 制作の申込: 受付で仮受付の枠と質問フォームの合言葉を返す。データベースにはハッシュだけ", async () => {
-    const r = await post(webOrder("wq-a@example.com"), { ip: "203.0.113.140" });
+    const r = await post(webOrder("wq-a@example.com", "bank_transfer"), { ip: "203.0.113.140" });
     const j = await r.json();
     assert.equal(r.status, 200, JSON.stringify(j));
     assert.equal(j.status, "accepted");
@@ -1635,6 +1635,12 @@ if (SERVICE_ROLE_KEY) {
     assert.match(j.questions?.token ?? "", /^[A-Za-z0-9_-]{43}$/);
     const sid = psql(`select id from public.submissions where receipt_no = '${j.receipt}'`);
     assert.equal(psql(`select status from public.web_campaign_slots where submission_id = '${sid}'`), "held");
+    // 銀行振込（後払いできる。0036）を選んだ申込。応答には振込先を入れない（請求もまだ作らない）
+    assert.equal(psql(`select payment_method from public.submissions where id = '${sid}'`), "bank_transfer");
+    assert.deepEqual(j.payment, { mode: "none" });
+    assert.equal(psql(`select count(*) from public.payments where submission_id = '${sid}'`), "0");
+    // 知らない支払い方法は断る
+    assert.equal((await post(webOrder("wq-x@example.com", "cash"), { ip: "203.0.113.142" })).status, 400);
     assert.equal(psql(`select count(*) from public.web_questionnaires where submission_id = '${sid}' and token_hash = '${sha256(j.questions.token)}'`), "1");
     assert.equal(psql(`select count(*) from public.web_questionnaires where token_hash = '${j.questions.token}'`), "0");
     wqA = { receipt: j.receipt, sid, token: j.questions.token };
