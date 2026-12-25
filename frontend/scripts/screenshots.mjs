@@ -2428,6 +2428,29 @@ async function heroThumbRow(page) {
       check(`${vp}: the sent message is visible below the header`, sent.top >= sent.bar - 1 && sent.top < sent.h, JSON.stringify(sent));
       await press(page.locator("main button[aria-pressed] + button"));
       check(`${vp}: the form opens again from the top after sending`, (await look(page)).focus === "comment" && !(await box.locator("p[tabindex='-1']").isVisible()));
+      // 欄の中や下で高さが変わっただけでは、画面を動かさない（2026-12-26 検品の指摘）
+      if (vp === "mobile") {
+        const nudge = async (y) => {
+          await page.evaluate((v) => window.scrollBy(0, v), y);
+          await page.waitForTimeout(200);
+          return page.evaluate(() => window.scrollY);
+        };
+        const y1 = await nudge(60);
+        await press(box.locator('button[type="submit"]'));
+        await box.locator('[role="alert"]').waitFor();
+        await page.waitForTimeout(300);
+        const err = await page.evaluate(() => ({ y: window.scrollY, alert: Math.round(document.querySelector('section[aria-labelledby="comments"] [role="alert"]').getBoundingClientRect().bottom) }));
+        check("mobile: a refused comment does not move the page", Math.abs(err.y - y1) <= 1 && err.alert <= 844 * 0.5, JSON.stringify({ y1, ...err }));
+        await page.goto(`${base}/ja/scores/haydn-string-quartet-op64-1/`, { waitUntil: "networkidle" });
+        await press(box.locator("button", { hasText: "コメントを書く" }));
+        const y2 = await nudge(-60);
+        await press(box.locator("button", { hasText: "件のコメントを表示" }));
+        await page.waitForTimeout(300);
+        const list = await page.evaluate(() => window.scrollY);
+        check("mobile: opening the list while writing does not move the page", Math.abs(list - y2) <= 1 && (await box.locator("li:visible").count()) === 3, JSON.stringify({ y2, list }));
+        await page.goto(`${base}/ja/scores/bruch-kol-nidrei/`, { waitUntil: "networkidle" });
+        await press(page.locator("main button[aria-pressed] + button"));
+      }
       // 押した後に、上へ「演奏動画」が遅れて差し込まれても、欄は画面に残る（位置を保つ機能の無いブラウザと同じ条件にする）
       await page.addStyleTag({ content: "html { overflow-anchor: none; }" });
       await page.evaluate(() => {

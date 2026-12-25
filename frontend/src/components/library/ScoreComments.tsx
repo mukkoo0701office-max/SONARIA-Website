@@ -43,7 +43,7 @@ export default function ScoreComments({ workId, locale }: Props) {
   const [sent, setSent] = useState<"pending" | "published" | null>(null); // 送ったあとの知らせ。もう一度「書く」を押すと消える
   const sentRef = useRef<HTMLParagraphElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
-  const shownAt = useRef(0); // 書く欄を画面に出したときの、ページの位置
+  const shownAt = useRef({ page: 0, form: 0 }); // 書く欄を画面に出したときの、画面の位置と、ページの中での欄の位置
 
   useEffect(() => {
     if (!sent) return;
@@ -64,7 +64,10 @@ export default function ScoreComments({ workId, locale }: Props) {
   }, []);
   function show() {
     formRef.current?.scrollIntoView({ block: window.matchMedia("(pointer: coarse)").matches ? "start" : "nearest" });
-    shownAt.current = window.scrollY;
+    shownAt.current = { page: window.scrollY, form: formTop() };
+  }
+  function formTop() {
+    return (formRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY;
   }
   useEffect(() => {
     window.addEventListener(WRITE_EVENT, openForm);
@@ -87,8 +90,12 @@ export default function ScoreComments({ workId, locale }: Props) {
       else if (box.contains(document.activeElement)) unpinHeader();
     });
     seen.observe(box);
-    // 上の「演奏動画」は、ページを開いて少し後に差し込まれる。その前に押していると、欄が下へずれて画面から消えるので、見る人が動かしていなければ出し直す
-    const moved = new ResizeObserver(() => Math.abs(window.scrollY - shownAt.current) < 100 && show());
+    // 上の「演奏動画」は、ページを開いて少し後に差し込まれる。その前に押していると、欄が下へずれて画面から消えるので、見る人が動かしていなければ出し直す。
+    // 欄の中や下で高さが変わっただけ（一覧を開く・誤りの文が出る・欄を広げる）なら、欄の位置は変わらないので何もしない
+    const moved = new ResizeObserver(() => {
+      const { page, form } = shownAt.current;
+      if (Math.abs(formTop() - form) > 1 && Math.abs(window.scrollY - page) < 100) show();
+    });
     moved.observe(document.body);
     return () => {
       seen.disconnect();
