@@ -33,7 +33,15 @@ export function useCampaignStatus(): Load {
   return load;
 }
 
-/** 最初の画面: いまの価格と申込ボタン。停止中・読み込めないときはボタンを控えめにし、理由を出す */
+/** 買い切りの価格の段階（定員の無い段階＝通常価格）。無ければ null */
+function oneTimeTier(s: CampaignStatus) {
+  return s.tiers.find((t) => t.capacity == null) ?? null;
+}
+
+/**
+ * 最初の画面: 買い切りの価格（型：プライスアンカー。数字を見出し級に大きく、条件の小さい字を真下に）と申込ボタン。
+ * 価格はデータベースの実数だけ。先着の段階で受付中なら、その価格を一行添える。停止中・読み込めないときはボタンを控えめにし、理由を出す
+ */
 export function HeroPrice({ applyHref }: { applyHref: string }) {
   const status = useCampaignStatus();
   const c = webSalesCopy();
@@ -42,27 +50,47 @@ export function HeroPrice({ applyHref }: { applyHref: string }) {
   const applyLabel = c.hero.apply;
   const pausedNote = c.hero.pausedNote;
   const open = status.state === "ready" && status.data.status === "open" && !!status.data.current;
+  const regular = status.state === "ready" ? oneTimeTier(status.data) : null;
+  const campaign = status.state === "ready" && open && status.data.current && regular && status.data.current.tier !== regular.id ? status.data.current : null;
   return (
-    <div className="mt-6 grid gap-4 sm:flex sm:flex-wrap sm:items-center">
-      <p className="min-h-[2.5rem] text-[15px]" aria-live="polite">
-        {status.state === "loading" && <span className="text-muted">{t.loading}</span>}
-        {status.state === "error" && <span>{t.error}</span>}
-        {status.state === "ready" && status.data.current && status.data.status === "open" && (
-          <>
-            <span className="block text-[12px] font-semibold text-muted">{t.currentLabel}</span>
-            <span className="font-brand text-[26px] text-navy">{t.tierLine(status.data.current.label, yen(status.data.current.priceJpy))}</span>
-          </>
+    <div className="mt-6 grid gap-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
+      <div className="min-h-[2.5rem]" aria-live="polite">
+        {status.state === "loading" && <p className="text-[15px] text-muted">{t.loading}</p>}
+        {status.state === "error" && <p className="text-[15px]">{t.error}</p>}
+        {status.state === "ready" && regular && (
+          <p>
+            <span className="block text-[13px] font-bold text-navy">{t.oneTimeLabel}</span>
+            <span className="block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]">{yen(regular.priceJpy)}</span>
+            <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
+            <span className="mt-1 block max-w-[28rem] text-[13px] leading-relaxed">{t.oneTimeIncludes}</span>
+            {campaign && <span className="mt-1 block text-[14px] font-bold">{t.campaignNow(campaign.label, yen(campaign.priceJpy))}</span>}
+          </p>
         )}
-        {status.state === "ready" && status.data.status !== "open" && <span className="font-bold">{t.paused}</span>}
-      </p>
+        {status.state === "ready" && status.data.status !== "open" && <p className="mt-2 text-[14px] font-bold">{t.paused}</p>}
+      </div>
       {open ? (
         <Link href={applyHref} className="inline-flex min-h-12 items-center justify-center rounded-button border border-navy bg-navy px-6 text-[15px] font-semibold text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
           {applyLabel}
         </Link>
       ) : (
-        status.state === "ready" && <p className="text-[13px] text-muted">{pausedNote}</p>
+        status.state === "ready" && <p className="text-[13px] text-muted sm:max-w-[18rem]">{pausedNote}</p>
       )}
     </div>
+  );
+}
+
+/** ひと目でわかる表の「かかるお金」の列：買い切りの価格（データベースの実数）。読めないときは数字を出さない */
+export function OneTimePrice() {
+  const status = useCampaignStatus();
+  const t = webSalesCopy().status;
+  const regular = status.state === "ready" ? oneTimeTier(status.data) : null;
+  if (!regular) return <p className="text-[14px] text-muted">{status.state === "error" ? t.error : t.loading}</p>;
+  return (
+    <p>
+      <span className="font-brand text-[30px] leading-tight tabular-nums text-navy">{yenJa(regular.priceJpy)}</span>
+      <span className="ml-2 text-[13px] font-bold text-navy">{t.oneTimeLabel}</span>
+      <span className="block text-[13px] text-muted">{t.oneTimeNote}</span>
+    </p>
   );
 }
 

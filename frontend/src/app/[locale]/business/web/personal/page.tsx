@@ -7,7 +7,7 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
 import { businessHeroImages, personalLpImages, type SiteImage } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
-import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
+import { CampaignStatusBlock, HeroPrice, OneTimePrice, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales, businessPaths } from "@/data/business";
 import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
@@ -129,19 +129,72 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
 
-      {/* 2 AI への頼み方（架空の例と明示。動きは付けない） */}
+      {/*
+        2 ひと目でわかる（2026-12-26 向山さんの依頼：何がもらえる・いくら・自分は何をする・公開後どうなる、が上から順に分かる）
+        型：番号つきの3列カード（STRAURA／あなた／お金）＋ 直し方の比べ表（行ごとに手間と費用。楽な行だけ枠を太く、準備中は点線）
+        面の強弱：淡い面（paper）の上に白いカード。数字はデータベースの買い切りの価格を大きく
+      */}
+      <section aria-labelledby="ws-overview" className="mt-6 rounded-card border border-line bg-paper px-6 py-6 sm:px-10 sm:py-8">
+        <LpHeading id="ws-overview">{t.overview.heading}</LpHeading>
+        <ol className="mt-5 grid gap-3 md:grid-cols-3">
+          {t.overview.columns.map((col, i) => (
+            <li key={col.title} className="rounded-control border border-line bg-card p-5">
+              <OverviewTitle num={i + 1}>{col.title}</OverviewTitle>
+              <ul className="mt-3 grid gap-2 text-[14px] leading-relaxed">
+                {col.items.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <span aria-hidden="true" className="text-navy">
+                      ✓
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          <li className="rounded-control border-2 border-navy bg-card p-5">
+            <OverviewTitle num={t.overview.columns.length + 1}>{t.overview.costTitle}</OverviewTitle>
+            <div className="mt-3">
+              <OneTimePrice />
+            </div>
+            <ul className="mt-3 grid gap-1.5 border-t border-line pt-3 text-[13px] leading-relaxed">
+              {t.overview.costItems.map((x) => (
+                <li key={x}>・{x}</li>
+              ))}
+            </ul>
+          </li>
+        </ol>
+        <h3 className="mt-7 text-[17px] font-bold text-navy sm:text-[19px]">{t.overview.waysHeading}</h3>
+        {/* スマホは行ごとのカード、幅 768 以上は3列の表に見える（中身は同じ dl） */}
+        <div className="mt-3 grid gap-2">
+          <div aria-hidden="true" className="hidden grid-cols-[13rem_1fr_14rem] gap-4 px-4 text-[12px] font-semibold text-muted md:grid">
+            <span>{t.overview.waysHead.way}</span>
+            <span>{t.overview.waysHead.effort}</span>
+            <span>{t.overview.waysHead.cost}</span>
+          </div>
+          {t.overview.ways.map((w) => (
+            <dl
+              key={w.label}
+              className={`grid gap-1 rounded-control bg-card p-4 text-[14px] leading-relaxed md:grid-cols-[13rem_1fr_14rem] md:gap-4 ${w.easy ? "border-2 border-navy" : w.soon ? "border border-dashed border-line" : "border border-line"}`}
+            >
+              <dt className="font-bold text-navy">{w.label}</dt>
+              <dd>
+                <span className="sr-only">{t.overview.waysHead.effort}：</span>
+                {w.effort}
+              </dd>
+              <dd className="text-[13px] font-semibold md:text-[14px]">
+                <span className="text-muted md:sr-only">{t.overview.waysHead.cost}：</span>
+                {w.cost}
+              </dd>
+            </dl>
+          ))}
+        </div>
+      </section>
+
+      {/* 3 AI への頼み方（架空の例と明示。動きは付けない） */}
       <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
         <LpHeading id="ws-ai">{t.aiExamples.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.ask}>{t.aiExamples.lead}</LeadWithImage>
-        {/* 型：2列の比較（使う AI ごとの手間。楽な方だけ枠を太くする） */}
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {t.aiExamples.ways.map((w) => (
-            <li key={w.label} className={`rounded-control p-4 text-[14px] leading-relaxed ${w.easy ? "border-2 border-navy bg-card" : "border border-line bg-paper"}`}>
-              <p className="text-[14px] font-bold text-navy">{w.label}</p>
-              <p className="mt-1">{w.body}</p>
-            </li>
-          ))}
-        </ul>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.filter((ex) => !ex.more).map((ex) => (
             <ChatExample key={ex.user} ex={ex} userLabel={t.aiExamples.userLabel} aiLabel={t.aiExamples.aiLabel} />
@@ -234,16 +287,17 @@ export default async function Page({ params }: Props) {
         <section aria-labelledby="ws-includes" className="mt-8">
           <SectionHeading id="ws-includes">{t.includes.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.includes.lead}</p>
-          <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          {/* 型：2列のチェックリスト（箱を並べず、線で区切って縦を短く） */}
+          <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
             {t.includes.items.map((it) => (
-              <div key={it.title} className="rounded-control border border-line bg-paper p-4">
+              <div key={it.title} className="border-t border-line py-3">
                 <dt className="flex gap-2 text-[14px] font-bold">
                   <span aria-hidden="true" className="text-navy">
                     ✓
                   </span>
                   {it.title}
                 </dt>
-                <dd className="mt-1 text-[13px] leading-relaxed">{it.body}</dd>
+                <dd className="mt-0.5 pl-5 text-[13px] leading-relaxed text-muted">{it.body}</dd>
               </div>
             ))}
           </dl>
@@ -446,6 +500,18 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
 }
 
 // この LP の大きな見出し（区画の主役。本文との差を大きく：スマホ 22px・PC 30px）。「、」のあとでだけ折り返す
+/** ひと目でわかる区画の列の見出し（型：番号つきの見出し。深い青の丸に白い数字） */
+function OverviewTitle({ num, children }: { num: number; children: string }) {
+  return (
+    <h3 className="flex items-center gap-2 text-[16px] font-bold text-navy">
+      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-[13px] text-white">
+        {num}
+      </span>
+      {children}
+    </h3>
+  );
+}
+
 function LpHeading({ id, children }: { id: string; children: string }) {
   return (
     <h2 id={id} data-reveal="" className="heading-rule text-[22px] font-bold leading-snug text-navy sm:text-[30px]">

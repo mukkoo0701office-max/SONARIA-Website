@@ -251,12 +251,17 @@ test("文言: AI対応の打ち出しは、実際の手順の範囲だけを書�
   // （公式の案内 https://code.claude.com/docs/en/web-quickstart ：有料プランで使える・GitHub をつなぐのは最初の一度・Claude はブランチに push し、取り込みは人）
   assert.match(t.update.paid, /最初に一度 Claude と GitHub をつなげば/);
   assert.match(t.update.paid, /公開のボタンは、ご自身で押します/);
-  assert.equal(t.aiExamples.ways.length, 2);
-  assert.equal(t.aiExamples.ways.filter((w) => w.easy).length, 1);
-  assert.match(t.aiExamples.ways.find((w) => w.easy).body, /頼むだけです。[^]*公開のボタンを押します/);
-  assert.match(t.aiExamples.ways.find((w) => !w.easy).body, /GitHub の画面で貼り替えて保存/);
-  const paidFaq = t.faq.items.find((f) => /有料プランは必要ですか/.test(f.q));
-  assert.ok(paidFaq && /要りません/.test(paidFaq.a) && /ご負担/.test(paidFaq.a));
+  // 2026-12-26: 直し方は「ひと目でわかる」の比べ表に（無料の AI／有料の Claude／更新サポート〈準備中〉）
+  const ways = t.overview.ways;
+  assert.equal(ways.length, 3);
+  assert.equal(ways.filter((w) => w.easy).length, 1);
+  assert.match(ways.find((w) => w.easy).effort, /頼むだけです。[^]*公開のボタンを押します/);
+  assert.match(ways[0].effort, /GitHub の画面で貼り替えて保存/);
+  assert.ok(ways.find((w) => w.soon) && /準備中/.test(ways.find((w) => w.soon).label), "更新サポートは準備中と書く");
+  assert.match(ways.find((w) => w.soon).effort, /予定/);
+  assert.ok(!/[0-9０-９][0-9,，]*\s*円/.test(JSON.stringify(t.overview)), "ひと目でわかる区画に値段の数字を持たない（データベースから読む）");
+  assert.match(freeAi.a, /有料の Claude/);
+  assert.match(freeAi.a, /ご負担/);
   // 2026-12-25 向山さんの依頼: アカウントの作成と、サービスどうしをつなぐ設定は料金に含まない。追加の見積もりもしない。
   // 相談（アドバイス）は最大 2 時間。使うサービスは、必ず使う 3 つ（GitHub・Cloudflare・Claude）と、場合により使う物
   const page = JSON.stringify([t.hero, t.promise, t.consult, t.aiExamples, t.includes, t.contents, t.update, t.excludes, t.services, t.designs, t.flow, t.pricing, t.faq, t.cta]);
