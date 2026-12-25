@@ -217,6 +217,8 @@ test("管理画面: 申込の内容を整理して表示し、返信文は最初
   assert.deepEqual(started({ pay_later: "1" }).missing, []);
   const bank = buildReply({ kind: "web_order", purpose: "payment_bank", locale: "ja", facts, inputs: { confirmed_amount: "￥6,000", pay_by: "2027年2月3日(水) 18:00" } });
   assert.deepEqual(bank.missing, ["bank_account"], "振込先が未登録なら【要入力】が残り、送れない");
+  // 後払いは入金の前に正式受付になる。質問フォームの文に「お支払いが済み」と書かない
+  assert.ok(!/お支払いが済|お支払いの前/.test(read("../src/data/webQuestions.ts")));
   // 仮受付のままでは、銀行振込の案内と制作開始を出さない
   const composer = read("../src/admin/views/reply/ReplyComposer.tsx");
   assert.match(composer, /raw\.kind !== "web_order" \|\| \(\(webAccepted \|\| \(p !== "payment_bank" && p !== "work_started"\)\)/);

@@ -205,11 +205,13 @@ export default function InquiryDetailView() {
   const openBank = (paymentId: string, tries = 10) => {
     // 料金の欄の「着金を記録」を開き、金額の欄へ（金額は残りの額・着金日は今日が入っている）
     const el = document.getElementById(`bank-receipt-${paymentId}`) as HTMLDetailsElement | null;
-    // 記録した直後は、料金の欄がまだ読み直しの途中のことがある。少し待ってもう一度探す（押しても何も起きない、を防ぐ）
-    if (!el) {
-      if (tries > 0) window.setTimeout(() => openBank(paymentId, tries - 1), 200);
-      return;
+    // 記録した直後は、画面が読み直しの途中のことがある（欄がまだ無い・開いた欄が作り直されて閉じる）。少し待って開け直す（押しても何も起きない、を防ぐ）
+    if (tries > 0) {
+      window.setTimeout(() => {
+        if (!el || document.getElementById(`bank-receipt-${paymentId}`) !== el) openBank(paymentId, tries - 1);
+      }, el ? 400 : 200);
     }
+    if (!el) return;
     el.open = true;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });

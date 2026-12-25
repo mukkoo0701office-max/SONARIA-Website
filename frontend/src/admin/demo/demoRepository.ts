@@ -569,6 +569,9 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       if (!inq.billing?.confirmed) throw new Error("amount_not_confirmed");
       if (payments.some((p) => p.inquiryId === inq.id && p.purpose === "initial" && p.method === "card" && ["pending", "link_sent"].includes(p.status))) throw new Error("open_card_link");
       s.status = "confirmed";
+      // 質問フォームは、正式受付になると読むだけになる（本番と同じ）
+      const q = webQuestions.get(inq.id);
+      if (q) webQuestions.set(inq.id, { ...q, slotStatus: "confirmed", editable: false });
       inq.billing = { ...inq.billing, paymentMethod: "bank_transfer" };
       // カードから変えた案件: 入金待ちとカードの期限を外す（本番の admin_web_slot_accept_bank と同じ）
       if (inq.caseStatus === "awaiting_payment") inq.caseStatus = "quoted";

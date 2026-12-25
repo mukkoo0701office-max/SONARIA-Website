@@ -132,10 +132,10 @@ export default function ReplyComposer({ inq, onRecorded, request, webAccepted = 
   const facts = useMemo<Facts>(() => {
     const f: Facts = { ...describeSubmission({ ...raw, locale: lang }, lang).facts };
     if (inq.questionsAnswered) f.questions_answered = "1";
-    // ホームページ制作の後払い: まだ入金が無ければ、制作開始のメールに後払いの一文を入れる
-    if (raw.kind === "web_order" && inq.billing?.paymentMethod === "bank_transfer" && inq.caseStatus !== "paid" && inq.payment?.status !== "paid") f.pay_later = "1";
+    // ホームページ制作の後払い: まだ入金も振込の案内も無ければ、制作開始のメールに後払いの一文を入れる
+    if (raw.kind === "web_order" && inq.billing?.paymentMethod === "bank_transfer" && !openBank && inq.caseStatus !== "paid" && inq.payment?.status !== "paid") f.pay_later = "1";
     return f;
-  }, [raw, lang, inq.questionsAnswered, inq.billing?.paymentMethod, inq.caseStatus, inq.payment?.status]);
+  }, [raw, lang, inq.questionsAnswered, inq.billing?.paymentMethod, inq.caseStatus, inq.payment?.status, openBank]);
   const deliveryHours = Number(facts.delivery_hours) || undefined;
   const formatted = useMemo(() => formatInputs(inputs, lang, { confirmed: inq.billing?.confirmed, bank, deliveryHours }), [inputs, lang, inq.billing?.confirmed, bank, deliveryHours]);
   const built = useMemo(() => buildReply({ kind: raw.kind, purpose, locale: lang, facts, inputs: formatted, selected }), [raw.kind, purpose, lang, facts, formatted, selected]);
