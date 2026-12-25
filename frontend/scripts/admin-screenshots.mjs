@@ -550,8 +550,9 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await pay.locator('details[id^="bank-receipt-"][open]').waitFor({ timeout: 5000 });
     await shot(page, `${vp}-inquiry-web-bank-receipt`, false);
     await pay.locator('details[id^="bank-receipt-"] button').first().click();
-    await next("完了にする").waitFor({ timeout: 5000 });
-    check(`${vp}: web bank receipt settles the case`, (await pay.getByText("入金済み").count()) >= 1);
+    // メールを送らずに進めたので、次にやることは「返信を書く」に戻る。ここでは請求が入金済みになったかを見る
+    await pay.getByText("入金済み").first().waitFor({ timeout: 5000 });
+    check(`${vp}: web bank receipt settles the case`, (await next("着金を記録する").count()) === 0);
     await noOverflow(page, `${vp} inquiry web bank`);
   });
 
@@ -602,6 +603,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     check(`${vp}: web card-to-bank notice does not reuse the card due date`, days >= 13 && days <= 14, String(days));
     await sent();
     await next("着金を記録する").waitFor({ timeout: 5000 });
+    await pay.getByText("銀行振込の案内が残っています").waitFor({ timeout: 5000 });
     check(`${vp}: web card link is not offered while the bank notice is open`, (await pay.locator("button", { hasText: "カード決済のリンクを作成" }).count()) === 0 && (await pay.getByText("銀行振込の案内が残っています").count()) === 1);
     await pay.scrollIntoViewIfNeeded();
     await shot(page, `${vp}-inquiry-web-card-to-bank`, false);
