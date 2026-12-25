@@ -41,8 +41,9 @@ export const purposesByKind: Record<SubmissionKind, Purpose[]> = {
   teacher_application: ["received", "request_info", "approved", "rejected"],
   // 一般のお問い合わせ: 申し込みではないので、見積もり・支払い・予約の目的は出さない
   contact: ["first_reply", "follow_up"],
-  // ホームページ制作: 最初の連絡（ヒアリングの日程の相談）とフォローだけ。支払い・作業開始・納品の文面はまだ作っていない
-  web_order: ["first_reply", "follow_up"],
+  // ホームページ制作: 最初の連絡 → 支払いの案内（カード・銀行振込）→ 入金のお礼 → 制作開始（後払いでは正式な受付の連絡を兼ねる）。納品の文面はまだ作っていない。
+  // 銀行振込の案内と制作開始は、枠が正式受付になってから画面に出す（ReplyComposer の webAccepted）
+  web_order: ["first_reply", "payment_card", "payment_bank", "payment_thanks", "work_started", "follow_up"],
 };
 
 /** 運営者が画面で入力する値（金額・日時は自動で入れない）。
@@ -133,6 +134,32 @@ export const blocks: Block[] = [
     text: {
       ja: "ヒアリングの前に、事前の質問フォームへのご回答をお願いします。選ぶだけの質問が中心で、10 分ほどで終わります。\n{questions_link}\nこのリンクはお客さまだけが開けるものです。ほかの方には共有しないでください。",
       en: "Before the hearing, please answer our short questionnaire (about 10 minutes).\n{questions_link}\nThis link is only for you. Please do not share it.",
+    },
+  },
+
+  // 制作の開始（利用規約の「制作を始める」＝このメールを送った時点）。確認用のページを送る日は運営者が入れる
+  {
+    key: "web_started",
+    title: { ja: "正式な受付と制作の開始", en: "Accepted, production starts" },
+    kinds: ["web_order"],
+    purposes: ["work_started"],
+    order: 20,
+    text: {
+      ja: "ヒアリングで確認した内容で、ご依頼を正式に承りました。これから制作を始めます。確認用のページは、{deadline} までにお送りする予定です。",
+      en: "We have formally accepted your request as confirmed in our meeting, and production starts now. We expect to send you a preview page by {deadline}.",
+    },
+  },
+  {
+    // 銀行振込の後払い（まだ入金が無いとき）だけ自動で入る。振込先はここには書かない
+    key: "web_pay_later",
+    title: { ja: "お支払いは後払い", en: "Payment afterwards" },
+    kinds: ["web_order"],
+    purposes: ["work_started"],
+    order: 30,
+    when: { has: ["pay_later"] },
+    text: {
+      ja: "お支払いは、銀行振込の後払いで承ります。振込先とお支払いの期限は、ホームページを納品するときまでにメールでご案内します。",
+      en: "You can pay afterwards by bank transfer. We will email you the bank details and the due date no later than delivery.",
     },
   },
 
@@ -343,11 +370,11 @@ export const blocks: Block[] = [
   },
 
   // ── お支払い（カード・銀行振込）・作業開始 ─────────────────
-  // 全サービス作業開始前の全額先払い。金額は「料金・お支払い」の確定金額だけを使う（2026-11-28 運営者決定）
+  // ホームページ制作の銀行振込（後払いできる。2026-12-25）のほかは、作業開始前の全額先払い。金額は「料金・お支払い」の確定金額だけを使う（2026-11-28 運営者決定）
   {
     key: "pay_card",
     title: { ja: "カード決済の案内", en: "Card payment" },
-    kinds: ["performance_quote", "bowing", "recording"],
+    kinds: ["performance_quote", "bowing", "recording", "web_order"],
     purposes: ["payment_card"],
     order: 20,
     text: {
@@ -368,10 +395,10 @@ export const blocks: Block[] = [
     },
   },
   {
-    // 演奏依頼の振込案内（納品はないので、金額・期限・振込先だけ）
+    // 演奏依頼とホームページ制作の振込案内（ファイルの納品はないので、金額・期限・振込先だけ）
     key: "pay_bank_perf",
     title: { ja: "振込先の案内", en: "Bank transfer" },
-    kinds: ["performance_quote"],
+    kinds: ["performance_quote", "web_order"],
     purposes: ["payment_bank"],
     order: 20,
     text: {
@@ -437,7 +464,7 @@ export const blocks: Block[] = [
   {
     key: "payment_thanks",
     title: { ja: "入金のお礼", en: "Payment received" },
-    kinds: ALL_PAID,
+    kinds: [...ALL_PAID, "web_order"],
     purposes: ["payment_thanks"],
     order: 20,
     text: { ja: "ご入金を確認しました。ありがとうございます。", en: "We have received your payment. Thank you." },

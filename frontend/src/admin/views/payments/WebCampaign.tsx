@@ -270,13 +270,22 @@ export function WebSlotPanel({ inquiry, onChanged }: { inquiry: Inquiry; onChang
                 </>
               )}
             </dl>
-            <p className="text-[12px] text-muted">{w.cardOnly}</p>
+            <p className="text-[12px] text-muted">{inquiry.billing?.paymentMethod === "bank_transfer" ? (s.status === "confirmed" || s.status === "consumed" ? w.bankAccepted : w.bankHelp) : w.cardHelp}</p>
 
             {live && !scopeConfirmed && (
               <div className="rounded-control border border-line bg-paper p-3">
                 <p className="text-[12px] text-muted">{w.confirmScopeHelp}</p>
                 <button type="button" disabled={busy} className={`${buttonPrimary} mt-2`} onClick={() => run(() => repo!.confirmWebScope(s.id))}>
                   {w.confirmScope}
+                </button>
+              </div>
+            )}
+            {/* 銀行振込（後払い）の正式受付。範囲の確認のあとだけ。カードを選んだ人が変えたいときも、ここで変えられる */}
+            {live && scopeConfirmed && (
+              <div className="rounded-control border border-line bg-paper p-3">
+                <p className="text-[12px] text-muted">{w.acceptBankHelp}</p>
+                <button type="button" disabled={busy} className={`${inquiry.billing?.paymentMethod === "bank_transfer" ? buttonPrimary : buttonSecondary} mt-2`} onClick={() => run(() => repo!.acceptWebBank(s.id), w.acceptBankConfirm)}>
+                  {w.acceptBank}
                 </button>
               </div>
             )}

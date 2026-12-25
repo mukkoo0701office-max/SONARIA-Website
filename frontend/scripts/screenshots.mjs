@@ -1192,6 +1192,32 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   });
 
   // 事前の質問フォーム（docs/web-business/12-questionnaire.md）。確認用ビルドだけの見本（#t=demo など）で表示する
+  // ホームページ制作の申込（2026-12-25。0036）: 支払い方法を選ぶと、案内の文と確認画面が変わる。振込先は出さない。確認用のビルドでは送信できない
+  await section("web-apply-payment", async () => {
+    await page.goto(`${base}/ja/business/web/apply/?template=classic`, { waitUntil: "networkidle" });
+    const bank = page.locator('input[name="payment"][value="bank_transfer"]');
+    await bank.waitFor({ timeout: 5000 });
+    check(`${vpName}: web apply starts with card`, await page.locator('input[name="payment"][value="card"]').isChecked());
+    const note = page.locator('form [role="note"]');
+    check(`${vpName}: web apply card note`, (await note.innerText()).includes("カードでお支払い"));
+    await bank.check();
+    check(`${vpName}: web apply bank note`, (await note.innerText()).includes("お支払いの前に制作を始めます"));
+    await page.fill("#wo-business", "見本の教室");
+    await page.fill("#wo-industry", "音楽教室");
+    await page.fill("#wo-name", "見本 太郎");
+    await page.fill("#wo-email", "sample@example.com");
+    await page.check("#wo-consent");
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    check(`${vpName}: web apply has no horizontal overflow`, wide <= 0, String(wide));
+    await shot(page, `${vpName}-ja-business-web-apply`);
+    await page.locator('form button[type="submit"]').click();
+    await page.locator("#wo-price").waitFor({ timeout: 5000 });
+    const main = await page.locator("main").innerText();
+    check(`${vpName}: web apply confirm shows the chosen payment`, main.includes("銀行振込（後払いできます）") && main.includes("お支払いの前に制作を始めます"));
+    check(`${vpName}: web apply never shows bank details`, !/口座番号|支店|普通預金/.test(main));
+    await shot(page, `${vpName}-ja-business-web-apply-confirm`);
+  });
+
   await section("web-questions", async () => {
     const wq = `${base}/ja/business/web/apply/questions/`;
     // 同じページでハッシュだけ変えると読み込み直さないため、毎回いったん空のページへ移ってから開く

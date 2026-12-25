@@ -57,10 +57,23 @@ export function campaignEnded(s: CampaignStatus): boolean {
   return !!cur && cur.capacity == null && s.tiers.some((t) => t.capacity != null);
 }
 
-/** 受付状況を読む。未接続・失敗は null */
+// プレビュー用のビルド（NEXT_PUBLIC_PREVIEW=1。公開しない）だけで使う見本。申込フォームの画面を、公開の前に確かめるためのもの。
+// 価格・定員はデータベースの初期値と同じ、人数は 0。本番のビルドでは使わない（読めないときは今までどおり null）
+const previewStatus: CampaignStatus = {
+  status: "open",
+  holdDays: 7,
+  tiers: [
+    { id: "tier1", sort: 1, label: "第1期", priceJpy: 6000, capacity: 5, confirmed: 0, pending: 0 },
+    { id: "tier2", sort: 2, label: "第2期", priceJpy: 12000, capacity: 5, confirmed: 0, pending: 0 },
+    { id: "regular", sort: 3, label: "通常価格", priceJpy: 19800, capacity: null, confirmed: 0, pending: 0 },
+  ],
+  current: { tier: "tier1", label: "第1期", priceJpy: 6000 },
+};
+
+/** 受付状況を読む。未接続・失敗は null（確認用のビルドだけ、未接続のときに見本を返す） */
 export async function fetchCampaignStatus(signal?: AbortSignal): Promise<CampaignStatus | null> {
   const api = supabaseRest();
-  if (!api) return null;
+  if (!api) return process.env.NEXT_PUBLIC_PREVIEW === "1" ? previewStatus : null;
   try {
     const res = await fetch(`${api.url}/rpc/web_campaign_status`, {
       method: "POST",

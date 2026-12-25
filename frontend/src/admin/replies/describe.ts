@@ -158,6 +158,8 @@ function build(raw: RawSubmission, locale: Locale): { sections: Section[]; facts
     row(a.request.materials, a.request.materialsOptions[mat] ?? "");
     row(a.request.launch, a.request.launchOptions[lau] ?? "");
     row(a.request.message, s(wo.message));
+    // 申込のときに選んだ支払い方法（この欄が無かったころの申込は空のまま。いまの支払い方法は「料金・お支払い」に出る）
+    row(a.payment.heading, a.payment.options[s(wo.payment) as keyof typeof a.payment.options] ?? s(wo.payment));
     const price = typeof camp.priceJpy === "number" ? camp.priceJpy : null;
     row(l.campaign, [s(camp.tier), price != null ? yenJa(price) : ""].filter(Boolean).join(" "));
     row(l.agreements, ag.terms === true && ag.cancellation === true ? l.yes : l.no);

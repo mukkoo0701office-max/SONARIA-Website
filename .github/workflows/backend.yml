@@ -71,6 +71,12 @@ jobs:
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/score_feedback.test.sql
 
+      # ホームページ制作の銀行振込・後払い（決定 0036）のデータベースの検査。最後に ROLLBACK するのでデータは残らない
+      - name: Web production bank transfer (SQL)
+        run: |
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/web_bank_transfer.test.sql
+
       - name: Serve Edge Functions
         run: |
           # Stripe: Webhook の署名はテスト用の値。鍵はわざと本番の形にして、本番の鍵を拒否することを確かめる（Stripe には接続しない）
