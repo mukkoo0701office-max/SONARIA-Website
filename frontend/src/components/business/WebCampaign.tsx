@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 import { webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
-import { campaignEnded, campaignTotals, fetchCampaignStatus, priceView, type CampaignStatus } from "@/lib/webCampaign";
+import { campaignEnded, campaignTotals, fetchCampaignStatus, phraseChunks, priceView, type CampaignStatus } from "@/lib/webCampaign";
 
 type Load = { state: "loading" } | { state: "error" } | { state: "ready"; data: CampaignStatus };
 
@@ -38,13 +38,12 @@ export function useCampaignStatus(): Load {
  * spaces を付けると、半角スペース（英単語の前後）でも折り返す。数字の前後にスペースがある文（「修正 1 回」）には付けない
  */
 export function Phrases({ text, spaces = false }: { text: string; spaces?: boolean }) {
-  const words = spaces ? text.split(" ") : [text];
   return (
     <>
-      {words.map((word, wi) => (
-        <Fragment key={`${wi}-${word}`}>
+      {phraseChunks(text, spaces).map((chunks, wi) => (
+        <Fragment key={`${wi}-${chunks.join("")}`}>
           {wi > 0 && " "}
-          {word.split(/(?<=[、。・])|(?=（)/).map((part, pi) => (
+          {chunks.map((part, pi) => (
             <span key={`${pi}-${part}`} className="inline-block">
               {part}
             </span>
@@ -66,21 +65,11 @@ function PriceAnchor({ view, size }: { view: NonNullable<ReturnType<typeof price
       <span className="block text-[13px] font-bold text-navy">{t.priceLabel(view.label)}</span>
       <span className={size === "hero" ? "block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]" : "block font-brand text-[32px] leading-tight tabular-nums text-navy"}>{yenJa(view.priceJpy)}</span>
       <span className="block text-[13px] text-muted">
-        {t.oneTimeNote.map((part) => (
-          <span key={part} className="inline-block">
-            {part}
-          </span>
-        ))}
+        <Phrases text={t.oneTimeNote.join("")} spaces />
       </span>
       {view.regularAfter != null && (
         <span className="mt-1 block text-[13px] font-semibold">
-          {t.regularAfter(yenJa(view.regularAfter))
-            .split(/(?<=、)/)
-            .map((part) => (
-              <span key={part} className="inline-block">
-                {part}
-              </span>
-            ))}
+          <Phrases text={t.regularAfter(yenJa(view.regularAfter))} />
         </span>
       )}
     </p>
@@ -126,12 +115,8 @@ export function OneTimePrice() {
   if (!view)
     return (
       <p className="text-[14px] text-muted">
-        {/* 列の幅が狭いので、「。」「、」のあとでだけ折り返す（「くださ／い。」のような1字だけの行を出さない） */}
-        {(status.state === "error" ? t.error : t.loading).split(/(?<=[、。])/).map((part) => (
-          <span key={part} className="inline-block">
-            {part}
-          </span>
-        ))}
+        {/* 列の幅が狭いので、文の切れ目でだけ折り返す（「くださ／い。」のような1字だけの行を出さない） */}
+        <Phrases text={status.state === "error" ? t.error : t.loading} />
       </p>
     );
   return <PriceAnchor view={view} size="card" />;

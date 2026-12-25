@@ -86,6 +86,15 @@ export function priceView(s: CampaignStatus): { label: string; priceJpy: number;
   return regular ? { label: regular.label, priceJpy: regular.priceJpy, isRegular: true, regularAfter: null } : null;
 }
 
+/**
+ * 折り返しの区切り（components/business/WebCampaign.tsx の Phrases が使う）。
+ * 「、」「。」「・」のあとと「（」の前で区切る。spaces なら半角スペースでも区切る（語ごとの配列の配列を返す）。
+ * 区切り1つが1行より長いと、その中で言葉の途中に折れるので、文は区切りが 16 字以下になるように書く（テストで確かめる）
+ */
+export function phraseChunks(text: string, spaces = false): string[][] {
+  return (spaces ? text.split(" ") : [text]).map((word) => word.split(/(?<=[、。・])|(?=（)/));
+}
+
 /** 受付状況を読む。未接続・失敗は null（確認用のビルドだけ、未接続のときに見本を返す） */
 export async function fetchCampaignStatus(signal?: AbortSignal): Promise<CampaignStatus | null> {
   const api = supabaseRest();

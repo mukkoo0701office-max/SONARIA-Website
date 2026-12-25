@@ -23,7 +23,7 @@ import {
 import { companyCopy } from "../src/data/webCompany.ts";
 import * as webSales from "../src/data/webSales.ts";
 import { WEB_ORDER_FROM, WEB_ORDER_LAUNCH, WEB_ORDER_LIMITS, WEB_ORDER_MATERIALS, WEB_ORDER_PAYMENTS, WEB_ORDER_TEMPLATES, validateSubmission } from "../../supabase/functions/_shared/validate.ts";
-import { campaignEnded, campaignTotals, parseCampaignStatus, priceView } from "../src/lib/webCampaign.ts";
+import { campaignEnded, campaignTotals, parseCampaignStatus, phraseChunks, priceView } from "../src/lib/webCampaign.ts";
 import { describeSubmission } from "../src/admin/replies/describe.ts";
 import { buildReply, purposesByKind } from "../src/admin/replies/engine.ts";
 
@@ -384,4 +384,12 @@ test("入口: 作る（個人向け・企業・事業者向け）と作ったあ
   assert.deepEqual(Object.keys(webEntryCopy("ja").choices), ["personal", "company", "advisory", "ads"]);
   const page = read("../src/app/[locale]/business/web/page.tsx");
   assert.ok(!/HeroPrice|PriceTable|WebConsultForm|applyHref/.test(page), "入口に料金・フォームがある");
+});
+
+test("折り返しの区切りは 16 字以下（幅 375 の列で言葉の途中に折れない。2026-12-26）", () => {
+  const t = webSales.webSalesCopy();
+  const spaced = [...t.overview.gets.items, ...t.overview.cost.items, ...t.overview.yours.items, ...t.overview.ways.flatMap((w) => [w.effort, w.cost]), t.status.oneTimeNote.join("")];
+  const plain = [t.overview.waysHeading, t.status.oneTimeIncludes, t.status.regularAfter("15,000円"), t.status.error, t.status.loading];
+  const chunks = [...spaced.flatMap((x) => phraseChunks(x, true).flat()), ...plain.flatMap((x) => phraseChunks(x).flat())];
+  for (const c of chunks) assert.ok([...c].length <= 16, `区切りが長い（${[...c].length}字）: ${c}`);
 });
