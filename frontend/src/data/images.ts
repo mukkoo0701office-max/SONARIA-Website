@@ -55,9 +55,12 @@ export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
 
 // トップの主要カードの写真（運営者から提供・2026-11-29。仮の採用）。原本は assets/photos/、加工は assets/photos/build_photos.py
 // base に「-640.webp / -640.jpg / .webp / .jpg」が付いたファイルがある
-export type CardPhoto = { base: string; width: number; height: number; focus?: string };
+// wideSizes: パソコンの左の列で、写真を縦いっぱいに広げて出すときの幅（譜面のような細かい絵で、小さい方のファイルが選ばれてぼけるのを防ぐ）
+export type CardPhoto = { base: string; width: number; height: number; focus?: string; wideSizes?: string };
 export const homeCardPhotos: Record<"scores" | "teachers", CardPhoto> = {
-  scores: { base: "/images/site/home-card-scores", width: 800, height: 534, focus: "60% 50%" },
+  // 2026-12-26 運営者の指示: 生成 AI の崩れた譜面を、本物の譜面（ブラームス《雨の歌》Op.78 のヴァイオリンのパート譜・ジムロック 1880 年初版）に替えた。
+  // 紙・弓・布は元の写真のまま（assets/photos/build_score_card.py）
+  scores: { base: "/images/site/home-card-scores", width: 1600, height: 1068, focus: "76% 50%", wideSizes: "1150px" },
   // 2026-12-05: 運営者が生成 AI で作った写真（ピアノを弾く手元。顔なし）に差し替え。旧: home-card-teachers
   teachers: { base: "/images/site/home-card-piano-hands", width: 1536, height: 1024, focus: "45% 60%" },
 };
@@ -77,7 +80,7 @@ export const pageBanners: Record<BannerKey, SiteImage> = {
   contact: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 40%" },
   apply: { src: "/images/site/lesson-desk-music-stand.jpg", width: 1920, height: 640, focus: "30% 50%" },
   business: siteImages.web,
-  composers: { src: "/images/site/home-card-scores.jpg", width: 800, height: 534, focus: "60% 50%" },
+  composers: { src: "/images/site/home-card-scores.jpg", width: 1600, height: 1068, focus: "60% 50%" },
   teacherRegister: { src: "/images/site/home-card-teachers.jpg", width: 890, height: 593, focus: "50% 50%" },
   // チューナー・メトロノーム（運営者提供のホールの写真）
   tuner: { src: "/images/site/concert-hall-stage.jpg", width: 1920, height: 640, focus: "50% 55%" },
