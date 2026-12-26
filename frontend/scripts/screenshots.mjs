@@ -919,6 +919,28 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  // 管理人ブログ（docs/decisions/0038）。一覧・記事・月ごとの一覧と、管理人・レッスンのページの入口
+  await section("blog", async () => {
+    await page.goto(`${base}/ja/blog/`, { waitUntil: "networkidle" });
+    const month = page.locator('main a[href*="/ja/blog/archive/"]').first();
+    const monthHref = await month.getAttribute("href");
+    const postHref = await page.locator('main section[aria-labelledby="blog-latest"] a').first().getAttribute("href");
+    const root = new URL(base).origin; // href はプレビューのサブパスを含む
+    for (const [name, url] of [["index", `${base}/ja/blog/`], ["post", `${root}${postHref}`], ["month", `${root}${monthHref}`]]) {
+      await page.goto(url, { waitUntil: "networkidle" });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${vpName}: blog ${name} has a title and no horizontal overflow`, over <= 0 && (await page.locator("main h1").count()) === 1, String(over));
+      await shot(page, `${vpName}-ja-blog-${name}`);
+    }
+    for (const p of ["about", "lessons"]) {
+      await page.goto(`${base}/ja/${p}/`, { waitUntil: "networkidle" });
+      const teaser = page.locator('section[aria-labelledby="blog-teaser"]');
+      check(`${vpName}: ${p} links to the blog`, (await teaser.locator('a[href$="/ja/blog/"]').count()) === 1);
+      await page.goto(`${base}/en/${p}/`, { waitUntil: "networkidle" });
+      check(`${vpName}: en ${p} has no blog link`, (await page.locator('a[href*="/blog/"]').count()) === 0);
+    }
+  });
+
   await section("music-services", async () => {
     // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
     await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });

@@ -101,6 +101,14 @@ jobs:
           if grep -rq "見本のコメント" out/; then echo "demo score comments leaked into production build"; exit 1; fi
           if grep -rq "表示確認用サンプル" out/; then echo "sample score data leaked into production build"; exit 1; fi
           test ! -e out/samples || { echo "sample files leaked into production build"; exit 1; }
+          # 管理人ブログの見本の記事も本番に出さない。記事が 1 本も無いあいだは、ブログのページそのものを作らない（docs/decisions/0038）
+          if grep -rq "形を見るための見本です" out/; then echo "sample blog posts leaked into production build"; exit 1; fi
+          POSTS=$(node -p 'require("./src/data/blog/posts.json").posts.length')
+          if [ "$POSTS" = "0" ]; then
+            test -z "$(find out/ja/blog -type f 2>/dev/null)" || { echo "blog pages must not exist without posts"; exit 1; }
+          else
+            test -f out/ja/blog/index.html || { echo "blog page missing"; exit 1; }
+          fi
           # 運営者の決定（2026-11-28）で pending の版も本番で公開する。ただし「権利確認前」の表示は本番では出さない
           if grep -rq --include="*.html" "権利確認前" out/ja/scores/ 2>/dev/null; then echo "pending-rights label must not appear in production"; exit 1; fi
 
@@ -213,6 +221,7 @@ jobs:
           ! grep -rq --include="*.html" "G-HJT4YXBKPR" out/ || { echo "GA4 must not load in preview"; exit 1; }
           grep -rq "デモ講師" out/ || { echo "preview should include demo teachers"; exit 1; }
           grep -rq "見本のコメント" out/ || { echo "preview should include demo score comments"; exit 1; }
+          test -f out/ja/blog/index.html || { echo "preview should include the blog"; exit 1; }
           grep -q '/SONARIA-Website/images/site/violin-scroll-score.jpg' out/ja/index.html || { echo "image basePath missing"; exit 1; }
         env:
           NEXT_PUBLIC_BASE_PATH: /SONARIA-Website

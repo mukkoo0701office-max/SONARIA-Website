@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogLocales, blogPaths, blogPosts } from "@/data/blog";
 import { businessLocales, businessPaths } from "@/data/business";
 import { categories, categoryLocales, composerLocales, publishedComposers, workLocales, works } from "@/data/scores/catalog";
 import { libraryPaths } from "@/data/scores/paths";
@@ -46,6 +47,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add(toolPaths.tuner, locales);
   // 音楽サービスのまとめのページ（2026-12-13 claude-hub Issue #261）
   add(musicServicesPath, locales);
+  // 管理人ブログ（日本語だけ）。月ごとの一覧は noindex なので入れない。記事が無いあいだはどれも入らない
+  const postDate = (p: (typeof blogPosts)[number]) => p.updated ?? p.date;
+  if (blogPosts.length > 0) add(blogPaths.index, blogLocales, blogPosts.map(postDate).sort().at(-1));
+  for (const p of blogPosts) add(blogPaths.post(p.slug), blogLocales, postDate(p));
   // 事業紹介（日本語・英語だけ）
   for (const path of Object.values(businessPaths)) add(path, businessLocales);
   return entries;

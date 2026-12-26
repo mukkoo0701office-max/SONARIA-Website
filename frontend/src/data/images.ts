@@ -71,7 +71,7 @@ export const curatorPortrait: SiteImage = { src: "/images/site/curator-portrait.
 
 // 2026-12-05 運営者の指示「各ページに写真付きのバナーで色合いを出す」: 見出し画像が無かったページのバナー。
 // 装飾として使う（alt=""）。既存の写真の使い回し（人物の顔なし）。差し替えるときはここだけを書き換える
-export type BannerKey = "about" | "contact" | "apply" | "business" | "composers" | "teacherRegister" | "tuner";
+export type BannerKey = "about" | "contact" | "apply" | "business" | "composers" | "teacherRegister" | "tuner" | "blog";
 export const pageBanners: Record<BannerKey, SiteImage> = {
   about: siteImages.home,
   contact: { src: "/images/site/violin-scroll-score.jpg", width: 960, height: 640, focus: "50% 40%" },
@@ -81,6 +81,8 @@ export const pageBanners: Record<BannerKey, SiteImage> = {
   teacherRegister: { src: "/images/site/home-card-teachers.jpg", width: 890, height: 593, focus: "50% 50%" },
   // チューナー・メトロノーム（運営者提供のホールの写真）
   tuner: { src: "/images/site/concert-hall-stage.jpg", width: 1920, height: 640, focus: "50% 55%" },
+  // 管理人ブログ（2026-12-26）。机の上のノートとペン。奥にグランドピアノ
+  blog: { src: "/images/site/studio-desk-piano.jpg", width: 1536, height: 1024, focus: "50% 84%" },
 };
 
 /**
