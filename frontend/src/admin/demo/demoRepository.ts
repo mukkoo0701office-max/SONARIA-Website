@@ -79,7 +79,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
     tiers: [
       { id: "tier1", sort: 1, label: "第1期", priceJpy: 6000, capacity: 5, active: true, confirmed: 0, pending: 0 },
       { id: "tier2", sort: 2, label: "第2期", priceJpy: 12000, capacity: 5, active: true, confirmed: 0, pending: 0 },
-      { id: "regular", sort: 3, label: "通常価格", priceJpy: 19800, capacity: null, active: true, confirmed: 0, pending: 0 },
+      { id: "regular", sort: 3, label: "通常価格", priceJpy: 15000, capacity: null, active: true, confirmed: 0, pending: 0 },
     ],
     slots: [],
     events: [],

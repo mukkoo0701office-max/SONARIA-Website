@@ -85,7 +85,16 @@ export type CampaignStatusCopy = {
   pending: (n: number) => string;
   total: (n: number, capacity: number) => string;
   current: (label: string, price: string) => string;
-  currentLabel: string;
+  /**
+   * 値段の一かたまり（2026-12-26 向山さんの決定：先着の第1期・第2期は残し、通常価格は買い切り）。
+   * priceLabel は、いま申し込んだら払う値段の見出し（段階の名前はデータベースの値）。regularAfter は先着の段階のときだけ添える
+   */
+  priceLabel: (label: string) => string;
+  /** 2つの塊で表示し、塊の中では折り返さない（「…ありませ／ん」と1字だけの行を出さないため） */
+  oneTimeNote: readonly [string, string];
+  regularAfter: (price: string) => string;
+  /** 買い切りに何が入っているか（値段のすぐ下に出す） */
+  oneTimeIncludes: string;
   optional: string;
 };
 
@@ -95,18 +104,21 @@ const statusJa: CampaignStatusCopy = {
   loading: "受付状況を読み込んでいます…",
   error: "受付状況を読み込めませんでした。時間をおいて、もう一度ページを開いてください。",
   paused: "現在、新しいお申し込みを停止しています。",
-  ended: (p) => `キャンペーンは終了しました。通常価格 ${p}`,
+  ended: (p) => `キャンペーンは終了しました。通常価格は買い切りで ${p}`,
   tierLine: (l, p) => `${l} ${p}`,
   confirmed: (n, c) => `${n} / ${c}名 受付済み`,
   pending: (n) => `（ほか${n}名お手続き中）`,
   total: (n, c) => `全体 ${n} / ${c}名`,
   current: (l, p) => `いまお申し込みいただくと：${l} ${p}`,
-  currentLabel: "いまの価格",
+  priceLabel: (l) => `いまの価格（${l}）`,
+  oneTimeNote: ["買い切り・税込み。", "STRAURA への月額はありません"],
+  regularAfter: (p) => `先着の枠が埋まったあとは、通常価格 ${p}（買い切り）`,
+  oneTimeIncludes: "制作・公開前の修正 1 回・相談 1 回（最大 2 時間）・手順書と AI への指示書が、すべて入っています",
   optional: optionalJa,
 };
 
 // ── 個人向けのページ（/business/web/personal/） ──
-// 並び: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 一律料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
+// 並び（2026-12-22 当時。いまの並びは personal/page.tsx の「読む順」）: 1 メッセージ → 2 AI の使用例 → 3 制作内容 → 4 料金 → 5 公開後の更新のしかた → 6 事例 → 7 よくある質問 → 8 お申し込み
 // 申込ボタンは最初の画面と最後の 2 か所だけ（デザインのカードの「このデザインで申し込む」は選んだ状態で開くリンクとして残す）
 export type WebSalesCopy = {
   meta: { title: string; description: string };
@@ -123,6 +135,21 @@ export type WebSalesCopy = {
    * 回数を増やす・別料金の相談は、運営者が決めるまで書かない
    */
   consult: { heading: string; lead: string; topics: readonly string[]; scope: string; more: string; moreLink: string };
+  /**
+   * ひと目でわかる全体（2026-12-26 向山さんの依頼：サービスの構造を分かりやすく）。
+   * 型：3列カード（STRAURA がすること／かかるお金／あなたがすること）と、直し方の比べ表（無料の AI／有料の Claude／更新サポート）。
+   * 値段の数字は持たない（かかるお金の列は、データベースのいまの値段〈買い切り〉を部品が読む）
+   */
+  overview: {
+    heading: string;
+    /** 並びは「もらえる物（STRAURA がすること）→ いくら → あなたがすること」。公開後は下の比べ表 */
+    gets: { title: string; items: readonly string[] };
+    cost: { title: string; items: readonly string[] };
+    yours: { title: string; items: readonly string[] };
+    waysHeading: string;
+    waysHead: { way: string; effort: string; cost: string };
+    ways: readonly { label: string; effort: string; cost: string; easy?: boolean; soon?: boolean }[];
+  };
   status: CampaignStatusCopy;
   /**
    * AI の使用例。会話は架空の例で、そのことを note で必ず示す。AI の返事は実際の手順どおりにする
@@ -132,7 +159,6 @@ export type WebSalesCopy = {
   aiExamples: {
     heading: string;
     lead: string;
-    ways: readonly { label: string; body: string; easy?: boolean }[];
     /** more の例は畳む（読まなくていい物は畳む。2026-12-25 向山さんの依頼） */
     moreLabel: string;
     saveNote: string;
@@ -185,7 +211,7 @@ const salesJa: WebSalesCopy = {
     title: "自分のホームページを、自分のAIで、思いどおりに。",
     titleParts: ["自分の", "ホームページを、", "自分のAIで、", "思いどおりに。"],
     lead: "作るのは STRAURA。直すのは、あなた。業者の更新を待つ必要はありません。",
-    badges: ["税込みの一律料金", "STRAURA への月額なし", "制作を始める前はキャンセル無料"],
+    badges: ["1 回払いの買い切り", "STRAURA への月額なし", "制作を始める前はキャンセル無料"],
     apply: "申し込む",
     pausedNote: "受付を停止している間は、申込フォームを送信できません。",
   },
@@ -206,13 +232,22 @@ const salesJa: WebSalesCopy = {
     moreLink: "Web・AI 顧問のページへ",
   },
   status: statusJa,
+  overview: {
+    heading: "ひと目でわかる、このサービス",
+    gets: { title: "STRAURA がすること", items: ["3つのデザインをもとに作って、公開まで進める", "直し方の手順書と AI への指示書を渡す"] },
+    cost: { title: "かかるお金", items: ["独自ドメインを使うなら、その年額", "有料の AI を使うなら、その利用料"] },
+    yours: { title: "あなたがすること", items: ["手順書のとおりに GitHub と Cloudflare のアカウントを作る", "確認用のページを見て、公開のボタンを押す"] },
+    waysHeading: "公開したあとの直し方は、3つから選べます",
+    waysHead: { way: "直し方", effort: "あなたの手間", cost: "費用" },
+    ways: [
+      { label: "無料の ChatGPT・Claude", effort: "指示書とファイルを貼って頼み、出てきた内容を GitHub の画面で貼り替えて保存します", cost: "無料" },
+      { label: "有料の Claude（Pro など）", effort: "頼むだけです。Claude が直して、確認用のページまで作るので、見て公開のボタンを押します", cost: "Claude の利用料（ご自身で契約）", easy: true },
+      { label: "更新サポート（準備中）", effort: "文章・写真・料金の差し替えを、任せられるようにする予定です。アカウントの設定も、お手伝いする予定です", cost: "月額（受付の開始は、このページでお知らせします）", soon: true },
+    ],
+  },
   aiExamples: {
     heading: "直したいことが、そのまま頼み文になる",
-    lead: "変えたいところを、AI に言葉で伝えます。お渡しする指示書があるので、AI は決まりを守って直します。使う AI で、手間が変わります。",
-    ways: [
-      { label: "無料の ChatGPT・Claude", body: "指示書とファイルを貼って頼みます。AI が出した内容を、ご自身が GitHub の画面で貼り替えて保存します。" },
-      { label: "有料の Claude（Pro など）", body: "頼むだけです。Claude が直して、確認用のページまで用意します。ご自身は見て、公開のボタンを押します。", easy: true },
-    ],
+    lead: "変えたいところを、AI に言葉で伝えるだけです。お渡しする指示書があるので、AI は決まりを守って直します。",
     moreLabel: "ほかの頼み方の例",
     saveNote: "どちらの方法でも、ご自身が保存するか公開のボタンを押すまで、公開中のページは変わりません。",
     note: "会話は架空の例です。実際の AI の答えは、使う AI や頼み方によって変わります。",
@@ -330,7 +365,7 @@ const salesJa: WebSalesCopy = {
   },
   pricing: {
     heading: "いくらで、何が入って、何が入らないか",
-    lead: "提供する内容は 1 つで、価格はお申し込みの順番で決まります。表示はすべて税込みです。作った本人への相談 1 回（アドバイス 1 回・最大 2 時間）も、この料金に含まれます。",
+    lead: "お支払いは 1 回だけの買い切りで、STRAURA への月額はありません。価格はお申し込みの順番で決まり、表示はすべて税込みです。作った本人への相談 1 回（アドバイス 1 回・最大 2 時間）も、この料金に含まれます。",
     tier: "段階",
     price: "価格（税込み）",
     seats: "定員",
@@ -354,14 +389,12 @@ const salesJa: WebSalesCopy = {
   faq: {
     heading: "申し込む前の、よくある質問",
     items: [
-      { q: "無料の AI で足りますか。", a: "足ります。文章・料金・お知らせは無料の ChatGPT や Claude で直せます。写真は、写真をご自身で GitHub に入れてから AI に頼みます。" },
-      { q: "AI の有料プランは必要ですか。", a: "要りません。有料の Claude なら、最初に一度 Claude と GitHub をご自身でつなげば、あとは頼むだけで直せます。利用料はお客様のご負担です。" },
-      { q: "GitHub を使ったことがなくても大丈夫ですか。", a: "大丈夫です。1画面ずつの手順書をお渡しします。データはお客様のアカウントに置くので、公開後もご自身で持ち続けられます。" },
-      { q: "公開後に月額の費用はかかりますか。", a: "STRAURA への月額はありません。GitHub と Cloudflare は無料の範囲で使えます。独自ドメインの更新費用は別にかかります。" },
-      { q: "修正は何回までできますか。", a: "公開前の修正は 1 回です。修正点をまとめてお伝えください。" },
+      { q: "無料の AI で足りますか。", a: "足ります。有料の Claude を使うと、頼むだけで済むので楽です（利用料はご負担）。写真は、ご自身で GitHub に入れてから AI に頼みます。" },
+      { q: "パソコンや GitHub に慣れていなくても大丈夫ですか。", a: "大丈夫です。1画面ずつの手順書のとおりに進めます。迷ったところは、料金に含まれる相談で聞けます。" },
+      { q: "公開したあとに、STRAURA への月額はかかりますか。", a: "STRAURA への月額はかかりません。かかるのは、独自ドメインの年額と、有料の AI を使う場合の利用料だけです。" },
+      { q: "公開前の修正は何回できますか。", a: "1 回です。直してほしいところを、まとめてお伝えください。公開したあとは、ご自身の AI で直せます。" },
       { q: "キャンセルはできますか。", a: cancellationJa },
       { q: "支払い方法は何がありますか。", a: `クレジットカード（Stripe による決済）か、銀行振込です。カードは、ヒアリングのあと、お申し込みから ${webHoldDays} 日以内。銀行振込は後払いでき、ホームページができあがってからで大丈夫です。` },
-      { q: "制作実績への掲載や感想の提出は必要ですか。", a: optionalJa },
     ],
   },
   cta: {
@@ -433,7 +466,7 @@ export type WebEntryCopy = {
 const entryJa: WebEntryCopy = {
   meta: {
     title: "ホームページ制作",
-    description: "STRAURA のホームページ制作。個人向けの一律料金の制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
+    description: "STRAURA のホームページ制作。個人向けの買い切りの制作、企業・事業者向けの個別のお見積もり、ご自身の AI でサイトを直せるようになる Web・AI 顧問、楽譜ページの広告をご案内しています。",
   },
   eyebrow: "STRAURA ホームページ制作",
   title: "音楽の仕事を、届けたい人へ。",
@@ -444,8 +477,8 @@ const entryJa: WebEntryCopy = {
     personal: {
       label: "個人向け",
       title: "自分の AI で、思いどおりに直せるホームページ",
-      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
-      badges: ["一律料金", "STRAURA への月額なし"],
+      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ、1 回払いの買い切りの制作です。頼み方は、作った本人に相談できます。",
+      badges: ["1 回払いの買い切り", "STRAURA への月額なし"],
       link: "個人向けを見る",
     },
     company: {
