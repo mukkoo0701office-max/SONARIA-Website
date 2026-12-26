@@ -24,8 +24,7 @@ def export(img: Image.Image, name: str):
         print(name, w, h)
 
 
-# 楽譜と弓（そのまま。3:2）
-export(Image.open(SRC / "score-card-original.jpg").convert("RGB"), "home-card-scores")
+# 楽譜と弓の写真（home-card-scores）は、譜面を本物に替えて build_score_card.py で出す（2026-12-26）
 
 # レッスン室
 im = Image.open(SRC / "lesson-room-original.jpg").convert("RGB").crop((400, 180, 1290, 773))

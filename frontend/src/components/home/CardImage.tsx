@@ -5,7 +5,7 @@ import type { CardPhoto } from "@/data/images";
 // スマホ: カードの上に横 2:1。PC: カードの左の列いっぱい（高さはカードに合わせる）
 // 縦横のサイズを指定して読み込み中のずれ（CLS）を防ぐ。画面の下にあるので遅延読み込み
 export default function CardImage({ photo, alt }: { photo: CardPhoto; alt: string }) {
-  const sizes = "(min-width: 1024px) 400px, 100vw";
+  const sizes = `(min-width: 1024px) ${photo.wideSizes ?? "400px"}, 100vw`;
   const set = (ext: "webp" | "jpg") => `${withBasePath(`${photo.base}-640.${ext}`)} 640w, ${withBasePath(`${photo.base}.${ext}`)} ${photo.width}w`;
   return (
     <picture className="block lg:h-full">
