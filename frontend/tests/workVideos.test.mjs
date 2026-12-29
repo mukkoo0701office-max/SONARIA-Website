@@ -877,5 +877,9 @@ test("最後の点検で見つかった、合わない動画と全曲でない�
   assert.equal(coverageOf("Beethoven Quartet Op. 59, No. 1 - II, III & IV | live", 1500, beet7), "part");
   assert.equal(coverageOf("QUARTET CASALS. Beethoven Quartet op. 59 n.1 (1st part)", 1500, beet7), "part");
   assert.equal(coverageOf("Mozart: Violin Sonata K. 6 - I, II, III & IV", 700, k6), "whole");
+  // 舞曲の番号（Menuetto I-II）を楽章の範囲と読まない
+  for (const t of ["III. Menuetto I-II", "III. Menuetto I & II", "III. Menuett I / II", "IV. Bourrée I and II"]) assert.equal(coverageOf(`Mozart: Violin Sonata in C major, K. 6: ${t}`, 700, k6), "part", t);
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6: I. Allegro, II. Andante, III. Menuetto I-II, IV. Allegro molto", 700, k6), "whole");
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6 (I-IV)", 700, k6), "whole");
   assert.equal(coverageOf("Mozart: Violin Sonata K. 6, Mov. 1-4", 700, k6), "whole");
 });

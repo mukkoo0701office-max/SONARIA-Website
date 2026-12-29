@@ -502,8 +502,11 @@ const FULL_JA = /全\s*[0-9一二三四五六七]?\s*楽章|全曲|全乐章|全
 const EXCERPT_RE = /(?:^| )(?:excerpts?|extraits?|ausschnitte?|highlights?|snippet|(?:1st|2nd|3rd|first|second|third) part|(?:part|pt|teil|partie) (?:\d|i{1,3}|iv|one|two|three))(?= |$)/;
 const EXCERPT_JA = /抜粋|前半|後半/;
 
+/** 「Menuetto I-II」「Bourrée I & II」の舞曲の番号（楽章の番号ではない） */
+const DANCE_NUM_RE = new RegExp(`((?:menuett?o?|minuett?o?|bourr[ée]e?|gavotte?|passepied|gigue|trio)s?)\\s+I{1,3}(?:\\s*(?:[-–—/&,]|and|und|et|e)\\s*I{1,3})?(?![\\p{L}\\p{N}])`, "giu");
+
 export function partMark(title: string, w: WorkQuery): PartMark {
-  const raw = title.normalize("NFKC");
+  const raw = title.normalize("NFKC").replace(DANCE_NUM_RE, "$1");
   const n = normalize(title);
   // 「No. 4, Mvt. 1」「No.2 3rd mov.」の作品の番号を、楽章の番号と読まない
   const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?= |$)/g, "$1#");
@@ -608,7 +611,7 @@ export function isAccompanimentOnly(title: string, channelTitle = ""): boolean {
 const NAMESAKES: [string, RegExp][] = [
   ["mendelssohn", /(?:^| )(?:fanny|hensel)(?= |$)|ファニー|ヘンゼル/],
   ["schumann", /(?:^| )clara (?:wieck )?schumann(?= |$)|クララ・?シューマン/],
-  ["mozart", /(?:^| )(?:leopold|franz xaver) mozart(?= |$)|レオポルト/],
+  ["mozart", /(?:^| )(?:leopold|franz xaver) mozart(?! (?:international )?(?:violin )?(?:competition|wettbewerb))(?= |$)|レオポルト/],
   ["haydn", /(?:^| )(?:johann )?michael haydn(?= |$)|ミヒャエル・?ハイドン/],
   ["bach", /(?:^| )(?:c p e|cpe|j c|jc|w f|wf|johann christian|carl philipp emanuel|wilhelm friedemann) bach(?= |$)/],
 ];
