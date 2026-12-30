@@ -4,7 +4,7 @@
 
 ## 新しい版に差し替える
 
-1. 元のページ（場所は、非公開の司令塔 claude-hub の `knowledge/release-log.md` に控えてある）の `index.html` を読み出し、1 つのフォルダに置く。版の番号と更新日時も控える。元のページは書き換えない
+1. 元のページ（運営者の claude.ai の成果物「ぴょこミニマル」）の `index.html` を読み出し、1 つのフォルダに置く。版の番号と更新日時も控える。元のページは書き換えない
 2. `python3 -I tools/pyoko-minimal/sync.py <そのフォルダ> --version "<版の番号>（<更新日時>）"`
 3. 差分を見て、プレビューで音・画面・戻るリンクを確かめる。画面が大きく変わったら、バナーの画像（`frontend/public/images/site/invention-pyoko-*`）も撮り直す
 

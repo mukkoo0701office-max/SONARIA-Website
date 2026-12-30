@@ -9,7 +9,7 @@
 """
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "inventions"
@@ -27,9 +27,8 @@ def lake(name, box, ratio):
     crop = Image.open(SRC / name).convert("RGB").crop(box)
     h = round(crop.width / ratio)
     out = Image.new("RGB", (crop.width, h))
-    # いちばん下の 1 列を横にぼかして伸ばす
-    row = crop.crop((0, crop.height - 1, crop.width, crop.height)).resize((8, 1), Image.BOX).resize((crop.width, 1), Image.BICUBIC)
-    out.paste(row.resize((crop.width, h)), (0, 0))
+    # いちばん下の列の平均の色で塗る（列をそのまま伸ばすと、波紋の色が縦の帯になる）
+    out.paste(crop.crop((0, crop.height - 1, crop.width, crop.height)).resize((1, 1), Image.BOX).getpixel((0, 0)), (0, 0, crop.width, h))
     mask = Image.new("L", crop.size, 255)
     fade = 40
     ImageDraw.Draw(mask).rectangle((0, crop.height - fade, crop.width, crop.height), fill=0)
@@ -40,22 +39,16 @@ def lake(name, box, ratio):
 
 
 def on_hall(size, card_w, center):
-    """ぼかしたホールの写真の上に、テンポの画面を白い札にして載せる（メトロノームのページと同じ組み合わせ）"""
+    """ぼかしたホールの写真の上に、「− 120 ＋ BPM」の部分を白い札にして載せる（メトロノームのページと同じ組み合わせ）。
+    白い見出しが札に重なると読めないので、札の下の端は、スマホ用で上から 3 分の 1 まで（幅 320 では見出しが 34% から始まる）"""
     s = 2
     w, h = size[0] * s, size[1] * s
     hall = Image.open(SITE / "concert-hall-stage.jpg").convert("RGB")
     crop_w = round(hall.height * w / h)
     left = (hall.width - crop_w) // 2
     base = hall.crop((left, 0, left + crop_w, hall.height)).resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9 * s))
-    panel = Image.open(SRC / "metronome.png").convert("RGB")
-    cw = card_w * s
-    ch = round(cw * panel.height / panel.width)
-    panel = panel.resize((cw, ch), Image.LANCZOS)
-    pad = round(cw * 0.02)
-    card = Image.new("RGB", (cw + pad * 2, ch + pad * 2), panel.getpixel((4, 4)))
-    # 札の余白の色を画面の地の色になじませる
-    card.paste(panel.resize(card.size).filter(ImageFilter.GaussianBlur(60)), (0, 0))
-    card.paste(panel, (pad, pad))
+    card = Image.open(SRC / "metronome.png").convert("RGB").crop((200, 25, 1180, 350))
+    card = card.resize((card_w * s, round(card_w * s * card.height / card.width)), Image.LANCZOS)
     mask = Image.new("L", card.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, card.width - 1, card.height - 1), radius=26 * s, fill=255)
     x, y = round(w * center[0] - card.width / 2), round(h * center[1] - card.height / 2)
@@ -71,10 +64,11 @@ def main() -> None:
     save(lake("pyoko-square.png", (14, 330, 1194, 1205), 1), SQUARE, SITE / "invention-pyoko-minimal-sp.jpg")
     save(Image.open(SRC / "pyoko-wide.png").convert("RGB").crop((1213, 303, 1553, 558)), THUMB, SITE / "invention-thumbs" / "pyoko-minimal.jpg")
 
-    save(on_hall(WIDE, 700, (0.5, 0.30)), WIDE, SITE / "invention-metronome.jpg")
-    save(on_hall(SQUARE, 640, (0.5, 0.25)), SQUARE, SITE / "invention-metronome-sp.jpg")
-    # 「120 BPM」だけに寄る
-    save(Image.open(SRC / "metronome.png").convert("RGB").crop((430, 0, 950, 390)), THUMB, SITE / "invention-thumbs" / "metronome.jpg")
+    save(on_hall(WIDE, 680, (0.5, 0.26)), WIDE, SITE / "invention-metronome.jpg")
+    save(on_hall(SQUARE, 600, (0.5, 0.175)), SQUARE, SITE / "invention-metronome-sp.jpg")
+    # 「120 BPM」だけに寄る。地がほぼ白で、小窓の列の淡い地に埋もれるので、うすい青を掛ける
+    thumb = Image.open(SRC / "metronome.png").convert("RGB").crop((430, 0, 950, 390))
+    save(ImageChops.multiply(thumb, Image.new("RGB", thumb.size, (196, 214, 234))), THUMB, SITE / "invention-thumbs" / "metronome.jpg")
 
 
 if __name__ == "__main__":

@@ -2608,7 +2608,7 @@ async function heroThumbRow(page) {
 // 管理人のページの「発明品」と、ぴょこミニマル（/play/pyoko-minimal/）。docs/decisions/0039
 {
   await section("inventions", async () => {
-    for (const [width, height, touch] of [[320, 640, true], [390, 844, true], [768, 1024, true], [1280, 900, false]]) {
+    for (const [width, height, touch] of [[320, 640, true], [360, 740, true], [390, 844, true], [768, 1024, true], [1280, 900, false]]) {
       const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
       const page = await context.newPage();
       page.setDefaultTimeout(5000);
