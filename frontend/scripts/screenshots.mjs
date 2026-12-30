@@ -2671,6 +2671,34 @@ async function heroThumbRow(page) {
       const playing = await page.locator("#play").getAttribute("aria-label");
       check(`${width}: pyoko plays`, playing === "止める", playing);
       await page.screenshot({ path: `${outDir}/w${width}-pyoko-2-playing.png` });
+      // せせらぎ・波の録音が、計算の音に替わらずに鳴っているか。環境音だけの出口（X.envG）で音の大きさを測る。どの幅でも同じ音なので、1 つの幅だけ
+      if (width === 390) {
+        await page.locator("#tabs button", { hasText: "伴奏" }).click();
+        await page.locator('[data-lock="env"]').click(); // 測っている間に、場面の変わり目で環境音が替わらないようにする
+        for (const [kind, seconds] of [["river", 39], ["wave", 79]]) {
+          await page.locator(`#envs button[data-v="${kind}"]`).click();
+          await page.waitForFunction((k) => X.envK === k && X.envS, kind, { polling: 200, timeout: 20000 });
+          // ページが固まっても撮影の全体が止まらないように、時間切れを付ける
+          const env = await Promise.race([
+            page.evaluate((k) => {
+              window.envProbe = X.c.createAnalyser();
+              X.envG.connect(window.envProbe);
+              return { bad: !!REAL[k].bad, seconds: Math.round(X.envS[0].buffer.duration) };
+            }, kind).then(async (state) => {
+              await page.waitForTimeout(3000);
+              const level = await page.evaluate(() => {
+                const d = new Float32Array(window.envProbe.fftSize);
+                window.envProbe.getFloatTimeDomainData(d);
+                X.envG.disconnect(window.envProbe);
+                return Math.max(...d.map(Math.abs));
+              });
+              return { ...state, level };
+            }),
+            page.waitForTimeout(20000).then(() => ({ bad: true, seconds: 0, level: 0, timeout: true })),
+          ]);
+          check(`${width}: pyoko plays the recorded ${kind}`, !env.bad && Math.abs(env.seconds - seconds) <= 1 && env.level > 0.0005, JSON.stringify(env));
+        }
+      }
       await page.locator("#st-back").click();
       await page.waitForURL(/\/ja\/about\/#inventions$/);
       check(`${width}: pyoko goes back to the inventions`, await page.locator("#inventions").isVisible());
