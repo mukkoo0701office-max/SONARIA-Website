@@ -16,13 +16,13 @@ export function parseWorkVideo(v: unknown): WorkVideo | null {
   return { videoId: o.video_id, title: text(o.title, 300), channelTitle: text(o.channel_title, 200) };
 }
 
-// URL はここでだけ組み立てる（動画 ID は上の検査を通ったものだけ）
+// URL はここでだけ組み立てる（動画 ID は上の検査を通ったものだけ）。start は曲集の動画の中でその曲が始まる秒（data/scores/workVideoPicks.ts）
 /** サムネイル（480×360。YouTube の画像配信） */
 export const thumbnailUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 /** 埋め込み（Cookie を減らした youtube-nocookie.com。押したときだけ読み込むので自動再生にする） */
-export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+export const embedUrl = (id: string, start?: number) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`;
 /** YouTube で見る */
-export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const watchUrl = (id: string, start?: number) => `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ""}`;
 
 /** 作品の動画を読む。未接続・失敗・動画なしは null */
 export async function fetchWorkVideo(workId: string, signal?: AbortSignal): Promise<WorkVideo | null> {

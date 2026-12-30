@@ -11,7 +11,7 @@
 // - 保存するのは表示に要る最小限（動画 ID・題名・チャンネル名・点数・出どころの印・予備 2 本）。再生回数・高評価の数は保存しない
 // - 30 日を過ぎた API のデータは消す（YouTube API サービスの規約。private.work_videos_expire）
 import postgres from "npm:postgres@3.4.5";
-import { buildSearchQuery, buildWholeSearch, type Candidate, parseDuration, parseWorkList, pickDue, pickForDuration, rankCandidates, type StoredState, toCandidate, type WorkQuery } from "../_shared/youtube.ts";
+import { buildSearchQuery, buildWholeSearch, type Candidate, parseDuration, parseWorkList, pickDue, pickForDuration, rankCandidates, scoreCandidate, type StoredState, toCandidate, type WorkQuery } from "../_shared/youtube.ts";
 
 const apiKey = Deno.env.get("YOUTUBE_API_KEY") ?? "";
 const dbUrl = Deno.env.get("SUPABASE_DB_URL");
@@ -116,6 +116,28 @@ async function refreshPinned(list: { work: WorkQuery; videoId: string }[]): Prom
   return { units, done };
 }
 
+/** 作品ごとに決めた動画を付ける（50 本ずつ 1 単位。検索はしない）。付けた作品の ID を返す。消えた・埋め込めない・管理画面で止めた動画は付けない */
+async function savePicked(list: { work: WorkQuery; videoId: string }[], blockedById: Map<string, string[]>): Promise<{ units: number; done: Set<string> }> {
+  let units = 0;
+  const done = new Set<string>();
+  const usable = list.filter((p) => !(blockedById.get(p.work.id) ?? []).includes(p.videoId));
+  for (let i = 0; i < usable.length; i += 50) {
+    const chunk = usable.slice(i, i + 50);
+    const r = await yt("videos", { part: "snippet,contentDetails,statistics,status", id: [...new Set(chunk.map((p) => p.videoId))].join(","), maxResults: "50" });
+    units += 1;
+    const byId = new Map(itemsOf(r).map((it) => [it.id as string, toCandidate(it)]));
+    for (const p of chunk) {
+      const c = byId.get(p.videoId);
+      if (!c || !c.embeddable || !c.public || c.ageRestricted || c.live) continue;
+      const s = scoreCandidate(p.work, c);
+      const payload = [{ video_id: c.videoId, title: c.title, channel_title: c.channelTitle, score: s.score, flags: s.flags }];
+      await sql!`select private.work_videos_save(${p.work.id}, ${sql!.json(payload)})`;
+      done.add(p.work.id);
+    }
+  }
+  return { units, done };
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
   if (!sql) return json(503, { error: "not_configured" });
@@ -142,6 +164,7 @@ Deno.serve(async (req) => {
   let searched = 0;
   // 楽章が複数ある作品のうち、全曲（曲集の 1 曲を通したものは item）を選べた数と、一部の楽章のままの数
   const coverage = { whole: 0, item: 0, part: 0, none: 0 };
+  let picked = 0; // 作品ごとに決めた動画を付けた数
   let quotaExceeded = false;
   let lastError: string | null = null;
   try {
@@ -165,7 +188,24 @@ Deno.serve(async (req) => {
       checked += p.done;
     }
 
+    let pickedIds = new Set<string>();
+    if (due.picked.length) {
+      try {
+        const p = await savePicked(due.picked, blockedById);
+        units += p.units;
+        checked += p.done.size;
+        picked = p.done.size;
+        pickedIds = p.done;
+      } catch (e) {
+        if (e instanceof QuotaError) throw e;
+        // 一時の失敗で、ほかの作品の検索は止めない。決めた動画のある作品は次の日に回す（自動の動画に置き換えない）
+        lastError = e instanceof Error ? e.message.slice(0, 200) : "error";
+        pickedIds = new Set(due.picked.map((p) => p.work.id));
+      }
+    }
+
     for (const w of due.search) {
+      if (pickedIds.has(w.id)) continue;
       if (Date.now() - t0 > TIME_BUDGET_MS) break;
       if (!(await takeSearch())) break;
       searched += 1;
@@ -201,5 +241,5 @@ Deno.serve(async (req) => {
   } finally {
     await sql`select private.work_videos_finish(${units}, ${checked}, ${quotaExceeded}, ${lastError})`;
   }
-  return json(200, { searched, checked, units: units + searched * 100, quotaExceeded, error: lastError, expired, coverage });
+  return json(200, { searched, checked, picked, units: units + searched * 100, quotaExceeded, error: lastError, expired, coverage });
 });

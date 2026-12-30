@@ -30,6 +30,8 @@ export type WorkQuery = {
   whole?: { minSec: number; itemSec?: number };
   /** 同じ作曲家に、曲種も調も同じ別の作品がある（parseWorkList が一覧から決める）。調が合うだけでは、どちらの曲か分からない */
   twin?: boolean;
+  /** 作品ごとに決めた動画の ID（frontend/src/data/scores/workVideoPicks.ts）。自動の検索より先に付ける */
+  pick?: string;
 };
 
 /** YouTube の動画 1 本（videos.list と channels.list の応答から、点数付けに使う項目だけ） */
@@ -396,8 +398,17 @@ function lacksStrings(videoTitle: string, channelTitle: string, w: WorkQuery): b
   return (WIND_RE.test(normalize(channelTitle)) || WIND_JA.test(channelTitle)) && !WIND_RE.test(own);
 }
 
+/**
+ * もとは別の楽器の曲で、ヴァイオリンのほかにチェロ・クラリネットなどでもよく弾かれる作品（2026-12-30）。題名に楽器が書かれない動画は
+ * どの楽器か分からない（シューマンの 3 つのロマンスに、チェロの演奏が付いた）ので、題名に「ヴァイオリン」があるものだけを付ける
+ */
+const VIOLIN_NAMED_ONLY = new Set(["schumann-three-romances"]);
+// 正規化した題名（í → i）に当てる。violoncelle・violonchelo（チェロ）と、奏者の violinist・violoniste は除く
+const VIOLIN_WORD_RE = /violin(?!ist)|violon(?!c|ist)|ヴァイオリン|バイオリン/;
+
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
   if (!w.scoring || w.scoring === "piano") return false;
+  if (VIOLIN_NAMED_ONLY.has(w.id) && !VIOLIN_WORD_RE.test(normalize(videoTitle))) return true;
   if (lacksStrings(videoTitle, channelTitle, w)) return true;
   const n = normalize(videoTitle);
   if (CHAMBER_NAME.test(normalize(w.title.en)) && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_JA.test(videoTitle))) return true;
@@ -768,6 +779,7 @@ export function buildSearchQuery(w: WorkQuery): string {
   const parts = [composer, w.title.en];
   const cat = w.catalog[0] ? catalogText(w.catalog[0]) : "";
   if (cat && !hasCatalog(normalize(w.title.en), w.catalog)) parts.push(cat);
+  if (VIOLIN_NAMED_ONLY.has(w.id)) parts.push("violin"); // オーボエ・チェロの演奏が上位を占めて、合う動画が残らないのを防ぐ
   return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 200);
 }
 
@@ -814,20 +826,27 @@ function isPartStored(w: WorkQuery, r: StoredState, durations: ReadonlyMap<strin
 /**
  * 今日検索する作品（未確認 → 一部の楽章だけの動画 → 確認が古い順）と、固定した動画の情報を取り直す作品を選ぶ。
  * 動画を止めた作品は検索しない。固定した作品は検索せず、videos.list（1 単位）で題名だけ取り直す。
+ * 決めた動画（pick）のある作品は picked に入れる。付けられなかったとき（消えた・止めた）だけ検索に回すので、search にも残す
  * 全曲を優先する前（WHOLE_SINCE）に選んだ一部の楽章だけの動画も選び直す（durations は pickForDuration の動画の長さ。分からない動画は題名だけで決める）
  */
-export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limit: number, durations: ReadonlyMap<string, number> = new Map()): { search: WorkQuery[]; pinned: { work: WorkQuery; videoId: string }[] } {
+export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limit: number, durations: ReadonlyMap<string, number> = new Map()): { search: WorkQuery[]; pinned: { work: WorkQuery; videoId: string }[]; picked: { work: WorkQuery; videoId: string }[] } {
   const byId = new Map(rows.map((r) => [r.work_id, r]));
   const cutoff = now.getTime() - REFRESH_DAYS * 864e5;
   const old = (iso: string | null) => !iso || Date.parse(iso) < cutoff;
   const due: { w: WorkQuery; at: number; pri: number }[] = [];
   const pinned: { work: WorkQuery; videoId: string }[] = [];
+  const picked: { work: WorkQuery; videoId: string }[] = [];
   for (const w of works) {
     const r = byId.get(w.id);
     if (r?.admin_blocked) continue;
     if (r?.admin_pinned_video_id) {
       if (old(r.pinned_checked_at)) pinned.push({ work: w, videoId: r.admin_pinned_video_id });
       continue;
+    }
+    if (w.pick) {
+      // 決めた動画が付いていて新しければ、題名の基準では見直さない（「Polichinelle」のように、サイトの曲名と違う題名のことがある）
+      if (r?.video_id === w.pick && !old(r.checked_at)) continue;
+      picked.push({ work: w, videoId: w.pick });
     }
     // 保存済みの動画が今の基準に合わない（別の曲・話す動画・別の楽器の編曲）なら、未確認より先に選び直す。
     // 選び直した結果も同じ基準を通るので、同じ作品が毎日選び直されることはない
@@ -836,7 +855,7 @@ export function pickDue(works: WorkQuery[], rows: StoredState[], now: Date, limi
     else if (!r || old(r.checked_at)) due.push({ w, at: r?.checked_at ? Date.parse(r.checked_at) : 0, pri: r?.checked_at ? 3 : 1 });
   }
   due.sort((a, b) => a.pri - b.pri || a.at - b.at || a.w.id.localeCompare(b.w.id));
-  return { search: due.slice(0, Math.max(0, limit)).map((d) => d.w), pinned };
+  return { search: due.slice(0, Math.max(0, limit)).map((d) => d.w), pinned, picked };
 }
 
 /** /data/work-videos.json の検査。形の違う行は捨てる */
@@ -877,6 +896,7 @@ export function parseWorkList(v: unknown, max = 5000): WorkQuery[] {
         : [],
       scoring: str(r.scoring, 40),
       whole: minSec ? { minSec, itemSec: sec(wh.itemSec) } : undefined,
+      pick: typeof r.pick === "string" && /^[A-Za-z0-9_-]{11}$/.test(r.pick) ? r.pick : undefined,
     });
   }
   // 同じ作曲家・曲種・調の作品が 2 つ以上あれば印を付ける
