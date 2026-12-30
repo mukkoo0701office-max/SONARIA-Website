@@ -9,6 +9,8 @@ import { buildHtaccess } from "./htaccess.mjs";
 import { buildHeaders, buildRedirects } from "./cloudflare.mjs";
 import { buildTemplates } from "../../templates/build.mjs";
 import { buildSampleSites, SAMPLE_SITE_DIR } from "./sampleSites.mjs";
+import { buildMusicSamples } from "./musicSamples.mjs";
+import { musicSamples } from "../src/data/musicSamples.ts";
 import { locales, LOCALE_COOKIE } from "../src/lib/i18n.ts";
 import { buildAdsTxt, parseAdSenseEnv } from "../src/lib/adsense.ts";
 
@@ -45,6 +47,10 @@ console.log(`postbuild: built template demos ${demos.map((d) => d.id).join(", ")
 // 架空の内容で、noindex。フォームは送信しない。体験版（/template-demo/）とは別の場所に置く
 const samples = buildSampleSites({ out: path.join(out, SAMPLE_SITE_DIR) });
 console.log(`postbuild: built sample sites ${samples.map((s) => `${s.name}(${s.pages})`).join(", ")}`);
+
+// 音楽をする人・教える人に向けた見本 10 個（frontend/music-samples/）も、同じ out/sample-site/<名前>/ に置く
+const music = buildMusicSamples({ out: path.join(out, SAMPLE_SITE_DIR), labels: Object.fromEntries(musicSamples.map((m) => [m.id, m.ja.name])) });
+console.log(`postbuild: copied music samples ${music.map((s) => s.name).join(", ")}`);
 
 // ads.txt（AdSense。2026-12-09）: サイト運営者 ID（NEXT_PUBLIC_ADSENSE_CLIENT）が設定されたときだけ作る。
 // 未設定なら作らない（架空の行を公開しない）。形式は AdSense 公式のとおり（lib/adsense.ts の buildAdsTxt）

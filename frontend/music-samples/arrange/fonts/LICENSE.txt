@@ -1,0 +1,6 @@
+このフォルダの書体は、Google Fonts で配布されている次の書体から、見本で使う文字だけを取り出したものです。
+どれも SIL Open Font License 1.1（https://openfontlicense.org）で公開されています。
+
+- Noto Serif JP　https://fonts.google.com/specimen/Noto+Serif+JP
+- BIZ UDPGothic　https://fonts.google.com/specimen/BIZ+UDPGothic
+- Bodoni Moda　https://fonts.google.com/specimen/Bodoni+Moda

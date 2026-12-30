@@ -16,7 +16,8 @@ import { demoPath, phoneImage, previewImage, templateCopy, templateIds, thumbIma
 import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { withBasePath } from "@/lib/paths";
 import { pageMetadata } from "@/lib/seo";
-import DesignCarousel from "@/components/business/DesignCarousel";
+import { musicSampleImages, musicSamplePath, musicSamples, musicSamplesNote, musicSampleText } from "@/data/musicSamples";
+import DesignCarousel, { type DesignSlide } from "@/components/business/DesignCarousel";
 import PageToc from "@/components/layout/PageToc";
 import { personalToc } from "@/data/pageToc";
 
@@ -460,15 +461,17 @@ function LpHeading({ id, children }: { id: string; children: string }) {
 
 // 3つのデザインを横にめくって選ぶ所（日英で共通。components/business/DesignCarousel）。申込ボタンは最初の画面と最後の 2 か所だけにするため、ここには体験版へのリンクだけを置く
 // 体験版は、そのデザインで作った対象別の見本サイト（/sample-site/<名前>/。data/webTemplates.ts の sampleSiteOf）
+// そのうしろに、音楽をする人・教える人に向けた見本 10 個（data/musicSamples.ts）が続く
 function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; arrange?: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
   return (
     <section id="designs" aria-labelledby="ws-designs" className="mt-8 scroll-mt-32">
       <SectionHeading id="ws-designs">{heading}</SectionHeading>
       <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{lead}</p>
+      <p className="mt-2 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{musicSamplesNote(locale)}</p>
       <DesignCarousel
         labels={{ ...tpl.carousel, demo: demoLabel, suits: forLabel }}
-        slides={templateIds.map((id) => {
+        slides={templateIds.map((id): DesignSlide => {
           const c = tpl.templates[id];
           const image = (img: { src: string; width: number; height: number }) => ({ ...img, src: withBasePath(img.src) });
           return {
@@ -483,7 +486,15 @@ function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { l
             phone: image(phoneImage(id)),
             thumb: image(thumbImage(id)),
           };
-        })}
+        }).concat(
+          // 音楽をする人・教える人に向けた見本 10 個（2026-12-31。data/musicSamples.ts）。前からある 3 つのうしろに続ける
+          musicSamples.map((m) => {
+            const c = musicSampleText(m, locale);
+            const img = musicSampleImages(m.id);
+            const image = (i: { src: string; width: number; height: number }) => ({ ...i, src: withBasePath(i.src) });
+            return { id: m.id, name: c.name, kind: c.kind, tagline: c.tagline, suits: c.for, href: withBasePath(musicSamplePath(m.id)), alt: c.previewAlt, desktop: image(img.desktop), phone: image(img.phone), thumb: image(img.thumb) };
+          }),
+        )}
       />
       {arrange ? <p className="mt-4 max-w-3xl rounded-control border border-line bg-card p-4 text-[14px] leading-relaxed">{arrange}</p> : null}
     </section>

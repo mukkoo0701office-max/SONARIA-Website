@@ -1,0 +1,5 @@
+このフォルダの書体は、Google Fonts で配布されている次の書体から、見本で使う文字だけを取り出したものです。
+どれも SIL Open Font License 1.1（https://openfontlicense.org）で公開されています。
+
+- Shippori Mincho B1　https://fonts.google.com/specimen/Shippori+Mincho+B1
+- Bodoni Moda　https://fonts.google.com/specimen/Bodoni+Moda

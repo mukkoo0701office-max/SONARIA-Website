@@ -1,0 +1,6 @@
+このフォルダの書体は、Google Fonts で配布されている次の書体から、見本で使う文字だけを取り出したものです。
+どれも SIL Open Font License 1.1（https://openfontlicense.org）で公開されています。
+
+- Zen Antique Soft　https://fonts.google.com/specimen/Zen+Antique+Soft
+- Zen Kaku Gothic Antique　https://fonts.google.com/specimen/Zen+Kaku+Gothic+Antique
+- Bellefair　https://fonts.google.com/specimen/Bellefair

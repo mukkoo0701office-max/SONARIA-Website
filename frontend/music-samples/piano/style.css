@@ -1,0 +1,119 @@
+/* 2 ピアノ教室：白鍵の白・黒鍵の黒・鍵盤の奥のフェルトの赤と緑 */
+:root{--bar:76px;--m:"Kaisei Opti","Hiragino Mincho ProN","Yu Mincho",serif;--s:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--e:"Gilda Display",var(--m);--g:clamp(20px,5vw,80px);--ln:#c3cfc7;--more-r:4px}
+body{font-family:var(--s);font-weight:500;line-height:1.85}
+h1,h2,h3,summary,.name b,.fn{font-family:var(--m);font-weight:500}
+i{font-style:normal}
+h2{font-size:clamp(29px,3.5vw,50px);line-height:1.42;letter-spacing:.02em}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--bar);padding:0 var(--g)}
+.bar .name b{font-size:21px;letter-spacing:.04em}.bar .name i{display:none}
+.bar nav{display:flex}
+.bar nav a{display:grid;place-items:center;min-height:44px;padding:0 13px;font-size:15px;white-space:nowrap}
+.btn{background:var(--main);color:#fff;font-weight:700;font-size:16px;border-radius:2px}
+/* 最初の画面：言葉の下に、鍵盤が横いっぱいに */
+.top1{display:grid;grid-template-rows:auto minmax(300px,1fr);min-height:calc(100svh - var(--bar));max-height:1000px}
+.tx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(28px,6vw,100px);align-items:end;padding:clamp(20px,5vh,64px) var(--g) clamp(28px,5vh,56px)}
+h1{font-size:clamp(38px,5.6vw,86px);line-height:1.32;letter-spacing:.01em;text-wrap:nowrap}
+.sd{display:grid;justify-items:start;gap:14px}.sd p{text-wrap:balance}
+.sd .btn{margin-top:4px}
+.ct{font-size:15px}.ct b{margin:0 .25em;font:400 30px/1 var(--e);color:var(--accent)}
+.sample{color:#4d5c54}
+.kb{position:relative;overflow:hidden}
+.kb>*{position:absolute;inset:0;width:100%;height:100%}
+/* 空き枠 */
+.slots{padding:clamp(84px,10vw,150px) var(--g)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;margin-bottom:36px}
+.sh p{max-width:30em}
+.sg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.dt{display:none}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead td{width:76px}
+thead th{padding:0 0 12px;font:500 19px var(--m)}
+tbody th{width:76px;font:400 18px var(--e);text-align:left;font-variant-numeric:tabular-nums}
+tbody tr{border-top:1px solid var(--ln)}tbody tr:last-child{border-bottom:1px solid var(--ln)}
+tbody td{padding:5px;text-align:center;font-size:14px}
+tbody button,.full{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:2px;white-space:nowrap}
+tbody button{background:#fff;box-shadow:inset 0 0 0 1px var(--main);color:var(--main);font-weight:700;transition:background-color 160ms,color 160ms,transform 120ms}
+tbody button i{width:11px;height:11px;border:2px solid currentColor;border-radius:50%}
+tbody .few{color:#9a1f27;box-shadow:inset 0 0 0 1px #b92c33}
+tbody .few i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+tbody button[aria-pressed=true]{background:var(--main);color:#fff}
+tbody .few[aria-pressed=true]{background:#b92c33}
+tbody button[aria-pressed=true] i{background:currentColor}
+.full{color:#5d6a63}
+.no span{color:#5d6a63;visibility:hidden}
+.fee{position:sticky;top:24px;display:grid;gap:22px;padding:clamp(22px,2.6vw,36px);background:var(--sub)}
+.fee h3{font-size:24px}
+.pick button{background:#fff;border-color:#8a9c92;border-radius:2px;font-size:15px}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sm{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-top:16px;border-top:1px solid #a9b9af}
+.sm b{font:400 44px/1.1 var(--e);font-variant-numeric:tabular-nums}
+.nt{font-size:14px;line-height:1.6}
+/* 45分の中身：棒の長さが時間 */
+.lesson{padding:0 var(--g) clamp(84px,10vw,150px)}
+.ll{margin-top:12px}
+.lesson ol{display:flex;gap:3px;margin-top:40px}
+.lesson li{flex:calc(var(--n)*100) 1 0;min-width:150px;padding-right:16px}
+.lesson li b{display:flex;align-items:end;height:118px;padding:0 0 8px 14px;margin:0 -16px 18px 0;background:var(--ink);color:#fff;font:400 40px/1 var(--e)}
+.lesson li b i{margin-left:4px;font:500 14px/1.6 var(--s)}
+.lesson li:nth-child(3) b{background:var(--main)}
+.lesson h3{font-size:21px;margin-bottom:6px}
+.lesson p{font-size:15px;line-height:1.75}
+/* 講師 */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--main);color:#fff}
+.it{align-self:center;padding:clamp(56px,7vw,120px) clamp(24px,6vw,100px) clamp(56px,7vw,120px) var(--g)}
+.it p{max-width:33em;margin-top:22px}
+.nm b{margin-right:14px;font:500 22px var(--m)}
+.ip>*{width:100%;height:100%;min-height:460px}
+/* 発表会 */
+.events{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(84px,10vw,150px) var(--g)}
+.ei>*{width:100%;aspect-ratio:3/2}
+.el ul{margin-top:26px}
+.el li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--ln)}
+.el time b{display:block;font:400 34px/1.1 var(--e)}.el time i{font-size:14px}
+.ev{display:block;width:100%;min-height:44px}.ev b{display:block;font:500 20px/1.5 var(--m)}.ev span{font-size:15px}
+.cal{color:var(--main);font-size:15px}
+/* 質問 */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px 60px;padding:0 var(--g) clamp(84px,10vw,150px)}
+details{border-top:1px solid var(--ln)}details:last-child{border-bottom:1px solid var(--ln)}
+summary{position:relative;display:block;padding:18px 48px 18px 0;font-size:19px;line-height:1.6;cursor:pointer;word-break:auto-phrase}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:8px;top:33px;width:18px;height:1.5px;background:var(--main);transition:transform 200ms}
+summary::after{transform:rotate(90deg)}[open]>summary::after{transform:none}
+details p{padding:0 48px 22px 0;max-width:40em}
+/* 申し込み */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px clamp(32px,6vw,100px);align-items:start;padding:clamp(72px,8vw,120px) var(--g);background:var(--sub)}
+.cta h2+p{margin-top:20px;max-width:28em;text-wrap:pretty}
+.letter{display:grid;gap:16px;padding:clamp(24px,3vw,44px);background:#fff;border-top:6px solid var(--ink)}
+.letter h3{font-size:20px}
+/* 鍵盤の奥のフェルト */
+.felt{height:14px;background:var(--accent)}
+footer{background:var(--ink);color:#fff}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:40px var(--g) 48px;font-size:14px}
+.fn{flex:1 1 100%;font-size:clamp(26px,4vw,54px);letter-spacing:.04em}
+footer .sample{color:#cbd6cf}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#133f30}tbody button:not([aria-pressed=true]):hover,.pick button:not([aria-pressed=true]):hover{background:#dfeae3}tbody .few:not([aria-pressed=true]):hover{background:#f8e4e3}.bar nav a:hover,.ev:hover b,summary:hover{color:var(--main);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+/* 見せ場：ふたが開くように、鍵盤が下から現れる */
+@media (prefers-reduced-motion:no-preference){.ready .kb{animation:lid 1000ms cubic-bezier(.23,1,.32,1) both}.ready .kb>*{animation:slow 1400ms cubic-bezier(.23,1,.32,1) both}
+@keyframes lid{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes slow{from{transform:translateY(12%)}}}
+@media (max-width:1000px){.sg,.faq{grid-template-columns:minmax(0,1fr)}.fee{position:static}}
+@media (max-width:760px){
+:root{--bar:104px}
+.bar{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:0}.bar .name{flex:0 0 44px;padding:0 var(--g)}.bar nav{padding:0 8px;border-top:1px solid var(--ln)}
+.top1{min-height:0;max-height:none;grid-template-rows:auto 44svh}
+.tx{grid-template-columns:minmax(0,1fr);padding-top:36px}
+h1{font-size:min(8.6vw,44px);line-height:1.45}
+.sh{display:block}.sh p{margin-top:12px}
+.dt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-bottom:14px;border:1px solid var(--ink)}
+.dt button{min-height:48px;text-align:center;font:500 18px var(--m)}
+.dt button[aria-pressed=true]{background:var(--ink);color:#fff}
+thead{display:none}table{table-layout:auto}
+td:not(.now),th:not(.now){display:none}tbody th{width:84px}
+.no span{visibility:visible}
+.lesson ol{flex-direction:column;gap:0}
+.lesson li{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:18px;min-width:0;padding:0;flex:none;min-height:calc(40px + var(--n)*300px);grid-template-rows:auto 1fr}
+.lesson li b{grid-row:1/3;height:calc(100% - 3px);min-height:78px;margin:0;padding:0 0 8px 12px;font-size:32px}
+.lesson h3{padding-top:2px;margin:0}.lesson p{padding-bottom:22px}
+.intro,.events,.cta{grid-template-columns:minmax(0,1fr)}
+.it{padding:64px var(--g) 44px}.ip>*{min-height:0;aspect-ratio:1}
+.lb .btn{flex:1 1 100%}
+}

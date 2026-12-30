@@ -1,0 +1,6 @@
+このフォルダの書体は、Google Fonts で配布されている次の書体から、見本で使う文字だけを取り出したものです。
+どれも SIL Open Font License 1.1（https://openfontlicense.org）で公開されています。
+
+- Kaisei Decol　https://fonts.google.com/specimen/Kaisei+Decol
+- Zen Kaku Gothic New　https://fonts.google.com/specimen/Zen+Kaku+Gothic+New
+- Gloock　https://fonts.google.com/specimen/Gloock

@@ -45,6 +45,7 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
   // 本物の組は真ん中（total〜2*total-1）。前後の組は見た目だけの複製（読み上げず、Tab でも止まらない）
   const loop = [...slides, ...slides, ...slides];
   const trackRef = useRef<HTMLUListElement>(null);
+  const thumbsRef = useRef<HTMLUListElement>(null);
   const idle = useRef<number | undefined>(undefined);
   // 動いている途中の行き先（続けて押したとき、いま見えている位置ではなく行き先から数える）
   const goal = useRef<number | null>(null);
@@ -111,6 +112,15 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
       recenter(track);
     }, 150);
   }
+
+  // 選んでいる小窓を、小窓の列の真ん中へ（列だけを横に動かす。ページは動かさない）
+  useEffect(() => {
+    const row = thumbsRef.current;
+    const el = row?.children[current] as HTMLElement | undefined;
+    if (!row || !el || row.scrollWidth <= row.clientWidth) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - row.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+  }, [current]);
 
   // カード k を真ん中へ動かす
   function goTo(k: number) {
@@ -213,12 +223,12 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
         </button>
       </div>
 
-      {/* 小窓。3 つとも一度に見える。重なる間は、画面の隅に浮かぶボタンが隠れる（lib/floating） */}
-      <ul data-float-clear className="mx-auto mt-4 grid max-w-[480px] grid-cols-3 gap-2 px-3 md:gap-4">
+      {/* 小窓。横 1 列で、入りきらない分は横に流れる（2 段にしない。2026-12-22 向山さんの指示）。重なる間は、画面の隅に浮かぶボタンが隠れる（lib/floating） */}
+      <ul ref={thumbsRef} data-float-clear className="relative mt-3 flex gap-2 overflow-x-auto overscroll-x-contain px-3 pb-2 pt-1 [scrollbar-width:thin] md:gap-3 md:px-6">
         {slides.map((s, i) => {
           const active = i === current;
           return (
-            <li key={s.id} className="min-w-0">
+            <li key={s.id} className="w-[31%] max-w-[124px] shrink-0 first:ml-auto last:mr-auto md:w-[124px]">
               <button
                 type="button"
                 onClick={() => select(i)}

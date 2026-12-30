@@ -1,0 +1,7 @@
+このフォルダの書体は、Google Fonts で配布されている次の書体から、見本で使う文字だけを取り出したものです。
+どれも SIL Open Font License 1.1（https://openfontlicense.org）で公開されています。
+
+- Zen Antique　https://fonts.google.com/specimen/Zen+Antique
+- Shippori Mincho　https://fonts.google.com/specimen/Shippori+Mincho
+- Libre Caslon Display　https://fonts.google.com/specimen/Libre+Caslon+Display
+- Libre Caslon Text　https://fonts.google.com/specimen/Libre+Caslon+Text
