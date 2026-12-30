@@ -302,7 +302,10 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
   // 同じ調の兄弟の曲がある作品（メンデルスゾーンの四重奏曲第1番と第5番はどちらも変ホ長調）は、調だけでは決めない。「(arr. Popper)」の編曲者の名前が題名にあれば決められる
   const arranger = /\((?:arr|ed)\. ([^)]+)\)/i.exec(w.title.en)?.[1];
   const arrangerHit = !!arranger && normalize(arranger).split(" ").some((x) => x.length >= 4 && n.split(" ").includes(x));
-  const identified = numberHit || (keyHit && (!w.twin || arrangerHit)) || (acceptable.size === 0 && ownKeys.length === 0);
+  // 日本語の愛称は、括弧つきで出ているときだけ手がかりにする（「鳥」「夢」のように短いものがある）
+  const nickname = /[《「]([^》」]+)[》」]/.exec(w.title.ja ?? "")?.[1];
+  const nicknameHit = !!nickname && [...videoTitle.normalize("NFKC").matchAll(/[《「『“"]([^》」』”"]+)[》」』”"]/g)].some((m) => m[1].trim() === nickname);
+  const identified = numberHit || (keyHit && (!w.twin || arrangerHit || nicknameHit)) || (acceptable.size === 0 && ownKeys.length === 0);
   const words = new Set(unify(n.split(" ")));
   for (const t of [w.title.en, w.title.original]) {
     if (!t) continue;
@@ -390,7 +393,7 @@ function lacksStrings(videoTitle: string, channelTitle: string, w: WorkQuery): b
   if (STRING_WORD_RE.test(videoTitle) || STRING_WORD_RE.test(channelTitle)) return false;
   const own = normalize(w.title.en);
   if (/(?:^| )version for (?:violin|viola|cello)/.test(own)) return true;
-  return WIND_RE.test(normalize(channelTitle)) && !WIND_RE.test(own);
+  return (WIND_RE.test(normalize(channelTitle)) || WIND_JA.test(channelTitle)) && !WIND_RE.test(own);
 }
 
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
@@ -527,8 +530,8 @@ const DANCE_NUM_RE = new RegExp(`((?:menuett?o?|minuett?o?|bourr[ée]e?|gavotte?
 export function partMark(title: string, w: WorkQuery): PartMark {
   const raw = title.normalize("NFKC").replace(DANCE_NUM_RE, "$1");
   const n = normalize(title);
-  // 「No. 4, Mvt. 1」「No.2 3rd mov.」の作品の番号を、楽章の番号と読まない
-  const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?= |$)/g, "$1#");
+  // 「No. 4, Mvt. 1」「No.2 3rd mov.」「op.55-6 1st mvt.」の作品の番号・枝番を、楽章の番号と読まない
+  const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?: \d+(?= \d(?:st|nd|rd|th|er|re|eme|e) ))?(?= |$)/g, "$1#");
   const found = new Set<number>();
   let range = false;
 

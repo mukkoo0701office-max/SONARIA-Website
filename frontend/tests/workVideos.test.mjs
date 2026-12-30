@@ -914,3 +914,26 @@ test("弦楽器の名前の無い管楽器の奏者・同じ調の兄弟の曲�
     [popper, "David Popper ((Haydn)) - Cello Concerto in C major (No. 5) (1894)", "a"],
   ]) assert.equal(fitsWork(title, channel, w), true, title);
 });
+
+test("同じ調の兄弟の曲は、日本語の愛称（括弧つき）でも見分ける・「op.55-6 1st mvt.」は第1楽章だけ（2026-12-30）", () => {
+  const q = (id, en, ja, value) => ({ id, composer: { en: "Joseph Haydn", ja: "ヨーゼフ・ハイドン", shortJa: "ハイドン" }, title: { en, ja }, catalog: [{ type: "op", value }], scoring: "string-quartet", whole: { minSec: 780 } });
+  const [lark, op765, emperor, bird] = parseWorkList({ works: [
+    q("lark", "String Quartet in D major “The Lark”", "弦楽四重奏曲 ニ長調《ひばり》", "64-5"),
+    q("op765", "String Quartet in D major, Op. 76 No. 5", "弦楽四重奏曲 ニ長調 Op.76-5", "76-5"),
+    q("emperor", "String Quartet in C major “Emperor”", "弦楽四重奏曲 ハ長調《皇帝》", "76-3"),
+    q("bird", "String Quartet in C major “The Bird”", "弦楽四重奏曲 ハ長調《鳥》", "33-3"),
+  ] });
+  assert.ok([lark, op765, emperor, bird].every((w) => w.twin));
+  const larkTitle = "ハイドン：弦楽四重奏曲 ニ長調「ひばり」";
+  const emperorTitle = "ハイドン 弦楽四重奏曲 ハ長調「皇帝」";
+  assert.equal(fitsWork(larkTitle, "a", lark), true);
+  assert.equal(fitsWork(larkTitle, "a", op765), false);
+  assert.equal(fitsWork(emperorTitle, "a", emperor), true);
+  assert.equal(fitsWork(emperorTitle, "a", bird), false);
+  assert.equal(fitsWork("ハイドン 弦楽四重奏曲 ハ長調", "a", emperor), false);
+
+  const [kuhlau] = parseWorkList({ works: [{ id: "kuhlau-sonatina", composer: { en: "Friedrich Kuhlau" }, title: { en: "Sonatina in C major, Op. 55 No. 6", ja: "ソナチネ ハ長調 Op.55-6" }, catalog: [{ type: "op", value: "55-6" }], scoring: "piano", whole: { minSec: 240 } }] });
+  assert.equal(partMark("Kanon Takao played　Kuhlau Sonatina op.55-6 1st mvt.", kuhlau), partMark("Kuhlau Sonatina op. 55 no. 6 1st mvt.", kuhlau));
+  assert.equal(partMark("Kuhlau Sonatina op.55-6 1st mvt.", kuhlau), "part");
+  assert.equal(partMark("Kuhlau Sonatina op.55-6", kuhlau), partMark("Kuhlau Sonatina op. 55 no. 6", kuhlau));
+});
