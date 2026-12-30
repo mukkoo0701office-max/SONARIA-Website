@@ -4,15 +4,14 @@
 2026-12-30 運営者の指示（docs/decisions/0039）: 管理人のページの「発明品」から、サイトの中で遊べるようにする。
 元の置き場は Claude のページで、そちらは書き換えない。写しは直接編集しない。
 
-使い方: python3 -I tools/pyoko-minimal/sync.py <index.html を置いたフォルダ> --version "<版の番号> <更新日時>" [--with-env-audio]
+使い方: python3 -I tools/pyoko-minimal/sync.py <index.html と env-*.mp3 を置いたフォルダ> --version "<版の番号> <更新日時>"
 
 音の作りや画面の動きは変えない。サイトで開くために、次だけを差し替える:
   1. 題・説明・検索よけ（noindex）・アイコン
   2. 書体。Google の配信元から読まず、アプリで使う文字だけの Zen Maru Gothic を同じフォルダに置く
   3. いちばん上に「STRAURA に戻る」の帯（言語は ?from=<言語>）と、そのぶんの高さの調整
   4. STRAURA のアクセス解析（本番のドメインでだけ読み込む。/demo/shift/ と同じ形）
-  5. 録音の環境音（env-river.mp3・env-sea.mp3）は、出どころと使ってよい条件が分かるまで入れない。
-     アプリに元からある、計算で作った波の音に替わる。分かったら --with-env-audio を付けて写し直す
+録音の環境音（env-river.mp3・env-sea.mp3）は、そのまま写す（2026-12-30 運営者が公開してよいと答えた）
 """
 import argparse
 import re
@@ -26,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 FRONT = HERE.parents[1] / "frontend"
 DEST = FRONT / "public/play/pyoko-minimal"
 WEIGHTS = (500, 700, 900)
-ENV_AUDIO = {"river": "env-river.mp3", "wave": "env-sea.mp3"}
+ENV_AUDIO = ("env-river.mp3", "env-sea.mp3")
 DESCRIPTION = "ボタン1つで曲が生まれる、音のお楽しみアプリ。夜の水辺で5匹のカエルが跳ねて音を鳴らします。登録なし・無料。"
 
 
@@ -76,10 +75,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", type=Path)
     ap.add_argument("--version", required=True, help="写した版（元のページの版の番号と更新日時）")
-    ap.add_argument("--with-env-audio", action="store_true", help="録音の環境音も写す（使ってよいと分かったときだけ）")
     a = ap.parse_args()
 
     html = (a.src / "index.html").read_text("utf-8")
+    # 無いと、アプリは黙って計算の音に替えてしまうので、先に確かめる
+    for name in ENV_AUDIO:
+        if not (a.src / name).is_file() or f"f:'{name}'" not in html:
+            stop(f"録音の環境音 {name} がフォルダに無いか、アプリが使わなくなっています")
     if "--" in a.version or ">" in a.version:
         stop("--version に -- と > は使えません")
 
@@ -102,11 +104,8 @@ def main():
     for f in DEST.iterdir():
         f.unlink()  # 写し先のファイルだけ
     build_fonts(html)
-    for kind, name in ENV_AUDIO.items():
-        if a.with_env_audio:
-            shutil.copyfile(a.src / name, DEST / name)
-        else:
-            html = swap(html, rf"{kind}:\{{f:'{re.escape(name)}',", f"{kind}:{{bad:true,f:'{name}',", f"環境音 {name}")
+    for name in ENV_AUDIO:
+        shutil.copyfile(a.src / name, DEST / name)
     if re.search(r"""(?:src|href)=["']https?://|url\(["']?https?://""", html):
         stop("外のサイトから読み込む物が残っています")
     (DEST / "index.html").write_text(html, "utf-8")
