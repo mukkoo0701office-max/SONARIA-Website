@@ -883,3 +883,34 @@ test("最後の点検で見つかった、合わない動画と全曲でない�
   assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6 (I-IV)", 700, k6), "whole");
   assert.equal(coverageOf("Mozart: Violin Sonata K. 6, Mov. 1-4", 700, k6), "whole");
 });
+
+test("弦楽器の名前の無い管楽器の奏者・同じ調の兄弟の曲（2026-12-30）", () => {
+  const raw = (id, composer, en, ja, scoring, type, value, original) => ({ id, composer: { en: composer }, title: { en, ja, original }, catalog: [{ type, value }], scoring, whole: { minSec: 240 } });
+  const [duos, romances, mend1, mend5, mend3, popper] = parseWorkList({ works: [
+    raw("duos", "Wolfgang Amadeus Mozart", "12 Duos (version for violin and viola)", "12の二重奏曲（ヴァイオリンとヴィオラ版）", "string-duo", "k", "487"),
+    raw("romances", "Robert Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", "violin-piano", "op", "94"),
+    raw("mend1", "Felix Mendelssohn", "String Quartet No. 1 in E-flat major", "弦楽四重奏曲第1番 変ホ長調", "string-quartet", "op", "12", "Streichquartett Nr. 1 Es-Dur op. 12"),
+    raw("mend5", "Felix Mendelssohn", "String Quartet No. 5 in E-flat major", "弦楽四重奏曲第5番 変ホ長調", "string-quartet", "op", "44-3", "Streichquartett Nr. 5 Es-Dur op. 44 Nr. 3"),
+    raw("mend3", "Felix Mendelssohn", "String Quartet No. 3 in D major", "弦楽四重奏曲第3番 ニ長調", "string-quartet", "op", "44-1", "Streichquartett Nr. 3 D-Dur op. 44 Nr. 1"),
+    raw("popper", "Joseph Haydn", "Cello Concerto in C major (arr. Popper)", "チェロ協奏曲 ハ長調（ポッパー編）", "solo-orchestra", "hob", "VIIb:5"),
+    raw("haydn1", "Joseph Haydn", "Cello Concerto No. 1 in C major", "チェロ協奏曲第1番 ハ長調", "solo-orchestra", "hob", "VIIb:1"),
+  ] });
+  assert.deepEqual([duos, romances, mend1, mend5, mend3, popper].map((w) => !!w.twin), [false, false, true, true, false, true]);
+  for (const [w, title, channel] of [
+    [duos, "12 Duos, K. 487: No. 5. Larghetto", "Norbert Hauptmann - Topic"],
+    [romances, "Nitzan Haroz at CSU - Schumann Romances, op. 94", "Schwob Trombone Ensemble"],
+    [mend1, "Felix Mendelssohn Bartholdy - Streichquartett Es-Dur | WDR Sinfonieorchester", "ARD Klassik"],
+    [mend5, "Felix Mendelssohn Bartholdy - Streichquartett Es-Dur | WDR Sinfonieorchester", "ARD Klassik"],
+  ]) assert.equal(fitsWork(title, channel, w), false, title);
+  for (const [w, title, channel] of [
+    [duos, "Mozart: 12 Duos for Violin and Viola, K. 487", "a"],
+    [duos, "Mozart 12 Duos KV 487", "Duo Violin & Viola"],
+    [romances, "Schumann: 3 Romances, Op. 94", "Itzhak Perlman - Topic"],
+    [romances, "Schumann: Three Romances Op. 94 for violin and piano", "Flute and Strings"],
+    [mend1, "Mendelssohn: String Quartet No. 1 in E-flat major", "a"],
+    [mend1, "Mendelssohn: Streichquartett Es-Dur op. 12", "a"],
+    [mend5, "Mendelssohn: String Quartet in E-flat major, Op. 44 No. 3", "a"],
+    [mend3, "Mendelssohn: String Quartet in D major", "a"],
+    [popper, "David Popper ((Haydn)) - Cello Concerto in C major (No. 5) (1894)", "a"],
+  ]) assert.equal(fitsWork(title, channel, w), true, title);
+});
