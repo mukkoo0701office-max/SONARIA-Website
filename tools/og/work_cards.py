@@ -7,6 +7,7 @@
 使い方:
   python tools/og/work_cards.py            # まだカードがない作品だけ作る
   python tools/og/work_cards.py --all      # すべて作り直す
+  python tools/og/work_cards.py --only <作品ID> [<作品ID> …]  # 曲名を直した作品だけ作り直す
 フォントは Noto Sans/Serif CJK（Ubuntu では apt の fonts-noto-cjk）
 """
 import argparse
@@ -132,13 +133,20 @@ def card(work: dict, composer: dict, out: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="既存のカードも作り直す")
+    ap.add_argument("--only", nargs="+", default=[], metavar="ID", help="この作品のカードだけ作り直す")
     args = ap.parse_args()
     catalog = json.loads((FRONT / "src/data/scores/catalog.json").read_text())
     composers = {c["id"]: c for c in json.loads((FRONT / "src/data/scores/composers.json").read_text())}
+    unknown = set(args.only) - {w["id"] for w in catalog["works"]}
+    if unknown:
+        raise SystemExit(f"カタログに無い作品 ID: {', '.join(sorted(unknown))}")
     made = 0
     for w in catalog["works"]:
         out = OUT / f"{w['id']}.jpg"
-        if out.exists() and not args.all:
+        if args.only:
+            if w["id"] not in args.only:
+                continue
+        elif out.exists() and not args.all:
             continue
         card(w, composers[w["composerId"]], out)
         made += 1
