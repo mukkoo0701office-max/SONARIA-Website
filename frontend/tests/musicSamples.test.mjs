@@ -49,6 +49,12 @@ test("見本のプログラム: 外へ通信しない・外部のファイルを
     for (const [, font] of css.matchAll(/url\((fonts\/[^)]+)\)/g)) assert.ok(fs.existsSync(path.join(root, "music-samples", name, font)), `${name}: ${font}`);
     for (const [, img] of src(name, "content.js").matchAll(/"(images\/[\w.-]+)"/g)) assert.ok(fs.existsSync(path.join(root, "music-samples", name, img)), `${name}: ${img}`);
     assert.match(src(name, "fonts/LICENSE.txt"), /SIL Open Font License/);
+    // content.js の文には、行の途中で割れないように見えない印（U+2060）が入る。片仮名・数字・かぎ括弧の文字と比べる所は、印を外してから比べる
+    const view = src(name, "view.js");
+    for (const m of view.matchAll(/[!=]==\s*"[^"]*[ァ-ヴー0-9「『][^"]*"|\/[^/\s"`<>]*[ァ-ヴー]{3,}[^/\s"`<>]*\/[a-z]*\.test\([^)]*\)*/g)) {
+      const near = view.slice(Math.max(0, m.index - 24), m.index + m[0].length);
+      assert.match(near, /T\.untie\(/, `${name}/view.js: 印を外さずに比べている … ${near}`);
+    }
     // 10 個で共通の部品は、どれも同じ（1 つだけ直して食い違わないように）
     for (const f of ["core.js", "core.css"]) assert.equal(src(name, f), src(musicSampleNames()[0], f), `${name}/${f} がほかの見本と違う`);
   }

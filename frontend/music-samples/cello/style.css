@@ -17,7 +17,7 @@ i,em{font-style:normal}
 [data-face=play] .nt,[data-face=teach] .np{display:none}
 /* 最初の画面：二枚の写真を重ね、境目の線で入れ替える */
 .top1{position:relative;height:calc(100svh - var(--bar));min-height:540px;max-height:980px;overflow:clip}
-.face{position:absolute;inset:0;transition:clip-path 620ms cubic-bezier(.77,0,.175,1)}
+.face{position:absolute;inset:0;isolation:isolate;transition:clip-path 620ms cubic-bezier(.77,0,.175,1)}
 .face>img,.face>.blank{position:absolute;inset:0;width:100%;height:100%}
 .face.play{color:#f2e4d0;background:#120c08}.face.teach{color:#2a1c12;background:#e6ddcf}
 .face.play>img{object-position:0% 50%}

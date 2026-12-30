@@ -4,7 +4,7 @@
  */
 (() => {
   // 「第3番」「1,000円・仮」「2〜4文」「ソナタ」のような短いまとまりは、途中で行を変えない（見えない印でつなぐ）
-  const TIE = "\u2060", tie = (v) => typeof v === "string" ? (/^(images\/|https?:|#)/.test(v) ? v : v.replace(/第\d+(?:番|楽章|組曲|回|ポジション)(?:より)?|[\d,]+円(?:・仮)?|\d+(?:〜\d+)?(?:か月|時間|小節|楽章|[曲分回歳席人年月日本文枚拍])|「[^」\n]{2,9}」|[ァ-ヴー]{4,9}/g, (m) => [...m].join(TIE))) : Array.isArray(v) ? v.map(tie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tie(x)])) : v;
+  const TIE = "\u2060", tie = (v) => typeof v === "string" ? (/^(images\/|https?:|#)/.test(v) ? v : v.replace(/第\d+(?:番|楽章|組曲|回|ポジション)(?:より)?|[\d,]+円(?:・仮)?|\d+(?:〜\d+)?(?:か月|時間|小節|楽章|[曲分回歳席人年月日本文枚拍])|「[^」\n]{2,9}」|『[^』\n]{2,9}』|[ァ-ヴー]{3,9}/g, (m) => [...m].join(TIE))) : Array.isArray(v) ? v.map(tie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tie(x)])) : v;
   const untie = (v) => String(v).replaceAll(TIE, "");
   const S = tie(window.SITE);
   const T = (window.T = { S }), store = [];
@@ -201,7 +201,7 @@
   T.write = (id, lines, subject = "") => {
     const b = document.getElementById(id); if (!b) return;
     const t = untie(lines.filter(Boolean).join("\n")), m = T.$(".mail", b); T.$("pre", b).textContent = t;
-    if (m) m.href = `mailto:${S.business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(t)}`;
+    if (m) m.href = `mailto:${S.business.email}?subject=${encodeURIComponent(untie(subject))}&body=${encodeURIComponent(t)}`;
   };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest?.(".copy"); if (!b) return;
@@ -227,8 +227,8 @@
   T.fold = (rows, n = 3) => `<ul>${rows.slice(0, n).join("")}</ul>${rows.length > n ? `<details class="fold"><summary>ほかの${rows.length - n}件を見る</summary><ul>${rows.slice(n).join("")}</ul></details>` : ""}`;
 
   // ページの題名・説明
-  document.title = [S.site.name, S.site.nameSub].filter(Boolean).join("｜");
-  const meta = (n, v, p = "name") => { if (!v) return; const m = T.$(`meta[${p}="${n}"]`) || document.createElement("meta"); m.setAttribute(p, n); m.content = v; document.head.append(m); };
+  document.title = untie([S.site.name, S.site.nameSub].filter(Boolean).join("｜"));
+  const meta = (n, v, p = "name") => { if (!v) return; const m = T.$(`meta[${p}="${n}"]`) || document.createElement("meta"); m.setAttribute(p, n); m.content = untie(v); document.head.append(m); };
   meta("description", S.site.description); meta("og:title", document.title, "property"); meta("og:image", S.site.ogImage, "property"); meta("theme-color", S.design.colors.base);
   if (S.site.noindex) meta("robots", "noindex");
   root.lang = S.site.lang || "ja";

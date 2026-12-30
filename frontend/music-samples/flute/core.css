@@ -14,7 +14,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* 横に送る枠の中では、輪が切れないように内側へ出す */
 .row :focus-visible,.row:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 6px #14161b}
 #top:focus{outline:0}
-.cta p{text-wrap:balance}
+.cta p{text-wrap:balance;word-break:auto-phrase}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 .skip{position:fixed;left:12px;top:-80px;z-index:99;padding:10px 16px;background:var(--ink);color:var(--base)}

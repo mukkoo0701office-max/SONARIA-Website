@@ -29,11 +29,11 @@
   </main>
   <footer>${T.big()}<div class="fl"><p>${T.info()}</p><nav aria-label="SNS">${T.sns()}</nav>${T.sample()}</div></footer>`, () => {
     const root = document.documentElement, tone = (k) => { const d = k === "teach"; root.dataset.face = k; root.style.setProperty("--base", d ? C.day : C.base); root.style.setProperty("--ink", d ? C.dayink : C.ink); };
-    const write = () => { const k = T.picked("kind"), les = /レッスン/.test(k); T.write("letter", [`${S.site.name} さま`, " ", `${k}でご連絡しました。`, ...(les ? ["チェロの経験：", "通える曜日と時間：", "弾いてみたい曲："] : ["日にち：", "場所：", "お願いしたい内容："]), "お名前："], k); };
+    const write = () => { const k = T.picked("kind"), les = /レッスン/.test(T.untie(k)); T.write("letter", [`${S.site.name} さま`, " ", `${k}でご連絡しました。`, ...(les ? ["チェロの経験：", "通える曜日と時間：", "弾いてみたい曲："] : ["日にち：", "場所：", "お願いしたい内容："]), "お名前："], k); };
     const put = (k, move = true) => {
       tone(k); $$("[data-f]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === k)); $$(".face").forEach((f) => (f.inert = !f.classList.contains(k))); $$("[data-side]").forEach((s) => (s.hidden = s.dataset.side !== k));
       const f = $(".flip span"), o = k === "play" ? E : P; if (f) f.textContent = `「${o.label}」を見る`;
-      const want = k === "teach" ? "体験レッスン" : "演奏の依頼", b = $$('[data-pick="kind"] button').find((x) => x.value === want); b?.click();
+      const want = k === "teach" ? "体験レッスン" : "演奏の依頼", b = $$('[data-pick="kind"] button').find((x) => T.untie(x.value) === want); b?.click();
       if (move) { history.replaceState(null, "", k === "teach" ? "#teach" : "#play"); if (scrollY > innerHeight * .5) scrollTo({ top: 0, behavior: "instant" }); }
     };
     T.onPick(write);
