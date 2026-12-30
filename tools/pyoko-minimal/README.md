@@ -12,6 +12,6 @@
 
 ## 録音の環境音
 
-せせらぎ（`env-river.mp3`）と波（`env-sea.mp3`）の録音も一緒に写します。サイトで公開してよいことは、2026-12-30 に運営者が確かめました（`docs/decisions/0039`）。
+せせらぎ（`env-river.mp3`）と波（`env-sea.mp3`）の録音も一緒に写します。サイトで公開してよいと、2026-12-30 に運営者が答えました（`docs/decisions/0039`）。
 
 書体は Zen Maru Gothic（SIL Open Font License 1.1）。使う文字だけにして、使用条件の文と一緒に置いています。決定の記録は `docs/decisions/0039-curator-inventions-20261230.md`。
