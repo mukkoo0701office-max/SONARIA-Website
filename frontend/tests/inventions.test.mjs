@@ -68,9 +68,9 @@ test("アプリは外のサイトから何も読み込まず、書体は使用�
   assert.ok(files.includes("OFL-ZenMaruGothic.txt"));
 });
 
-// せせらぎと波の録音は、出どころと使ってよい条件が分かるまで公開しない。分かったら --with-env-audio で写し直し、このテストも直す
-test("出どころの分からない録音を置いていない（置いていない間は、計算の音に替わる）", () => {
-  assert.deepEqual(files.filter((f) => /\.(mp3|m4a|wav|ogg)$/.test(f)), []);
-  assert.match(html, /river:\{bad:true,/);
-  assert.match(html, /wave:\{bad:true,/);
+// 2026-12-30 運営者が公開してよいと答えた録音だけを置く。ファイルが欠けると、アプリは黙って計算の音に替えてしまう
+test("せせらぎと波の録音があり、アプリがそれを使う", () => {
+  assert.deepEqual(files.filter((f) => /\.(mp3|m4a|wav|ogg)$/.test(f)).sort(), ["env-river.mp3", "env-sea.mp3"]);
+  assert.match(html, /river:\{f:'env-river\.mp3',/);
+  assert.match(html, /wave:\{f:'env-sea\.mp3',/);
 });

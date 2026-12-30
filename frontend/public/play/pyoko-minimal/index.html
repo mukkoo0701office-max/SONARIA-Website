@@ -446,7 +446,7 @@ function bassBar(X,N,B,t,from=-1){const{ch}=B,q=st()*4,last=B.b%4===3;
 /* フィルターの開き：和音ごとの小さな息づかい ＋ 4小節の山 ＋ 8小節かけて開いていき、場面の変わり目でそっと閉じる波。耳に自然なよう、音程の目盛りで動かす */
 const openAt=p=>{const b=((p/16)%4+4)%4,ph=b%1,arc=(1-Math.cos(2*Math.PI*Math.min(1,b/4*.92+.04)))/2,e8=((p/128)%1+1)%1,big=e8<.86?(1-Math.cos(Math.PI*e8/.86))/2:(1+Math.cos(Math.PI*(e8-.86)/.14))/2,br=Math.sin(Math.PI*ph**.75)**1.4;return clamp(.08+.34*arc+.22*br+.36*big,0,1)};
 /* 録音の環境音。使うときに初めて読み込み、終わりの5秒を頭に重ねて、つなぎ目を消す。読めないときは計算の音で代わりをする */
-const REAL={river:{bad:true,f:'env-river.mp3',g:.38},wave:{bad:true,f:'env-sea.mp3',g:.45}};
+const REAL={river:{f:'env-river.mp3',g:.38},wave:{f:'env-sea.mp3',g:.45}};
 function realEnv(X,kind,t){const R=REAL[kind],c=X.c;R.p=R.p||fetch(R.f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
  (R.c===c?R.b:(R.c=c,R.b=R.p.then(a=>c.decodeAudioData(a.slice(0))).then(b=>{const r=b.sampleRate,s0=Math.floor(r*.15),xf=Math.floor(r*5),n=b.length-2*s0-xf,o=c.createBuffer(2,n,r);for(let ch=0;ch<2;ch++){const x=b.getChannelData(Math.min(ch,b.numberOfChannels-1)),y=o.getChannelData(ch);for(let i=0;i<n;i++)y[i]=x[s0+i];for(let i=0;i<xf;i++){const k=i/xf*Math.PI/2;y[i]=y[i]*Math.sin(k)+x[s0+n+i]*Math.cos(k)}}return o})))
  .then(b=>{if(X.envK!==kind||X.envS)return;const at=Math.max(t,c.currentTime),s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();s.buffer=b;s.loop=true;h.type='highshelf';h.frequency.value=5000;h.gain.value=-4;g.gain.setValueAtTime(0,at);g.gain.setTargetAtTime(R.g,at,1.8);s.connect(h);h.connect(g);g.connect(X.env);s.start(at,Math.random()*b.duration);X.envS=[s];X.envG=g})
