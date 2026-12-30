@@ -4,6 +4,7 @@
 - 仕組み: GitHub Actions（毎日 1 回・`.github/workflows/work-videos-refresh.yml`）→ Supabase の関数 `work-videos-refresh` → YouTube Data API v3（API キー）→ データベースの `work_videos`
 - 作品ページ: ページを開いたあとに `public.work_video(作品 ID)` を読み、動画があるときだけ「演奏動画」の欄を出す。サムネイルと再生ボタンだけを先に出し、押したときに youtube-nocookie.com の埋め込みを読み込む。再生回数・高評価の数は出さない
 - 管理画面: 「演奏動画」（`/admin/videos/`）で、作品ごとに別の動画に固定する・いまの動画を止めて次の予備に進める・動画を出さない、を操作する
+- 作品ごとに決めた動画（2026-12-31 運営者の指示）: 自動の選び方では合う動画を拾えない作品だけ、`frontend/src/data/scores/workVideoPicks.ts` に動画の ID を書く。毎日の処理が検索より先に付け（50 本で 1 単位）、題名とチャンネル名は YouTube から取る。消えた・埋め込めない動画と、管理画面で止めた動画は使わず、自動の選び方に戻る。優先の順は、管理画面の「出さない」・固定 → 決めた動画 → 自動。曲集をまとめた動画は `start`（秒）でその曲の頭から再生する。足すときは、題名・説明・目次・画面の絵で曲と楽器を確かめる
 - 鍵は GitHub の Secrets → Supabase の secrets だけに置く（リポジトリに置かない）
 
 ## 作品の一覧の渡し方
@@ -72,6 +73,6 @@
 
 ## 確認
 
-- Actions の「Work videos refresh」を手で実行すると、結果に `searched`（検索した回数。全曲を探す 2 回目も数える）・`checked`（選び直した作品数）・`coverage`（全曲を選べた数など）が出る。管理画面「演奏動画」に今日の使用量が出る
+- Actions の「Work videos refresh」を手で実行すると、結果に `searched`（検索した回数。全曲を探す 2 回目も数える）・`checked`（選び直した作品数）・`picked`（作品ごとに決めた動画を付けた数）・`coverage`（全曲を選べた数など）が出る。管理画面「演奏動画」に今日の使用量が出る
 - 鍵が未登録なら関数は何もせず、作品ページに動画の欄は出ない
 - 全作品の点検: Actions の「Work video audit」を手で実行する（読むだけ）。作品ページと PDF が開くか、動画が YouTube に残っていて埋め込めるか、題名が今の基準に合うかを調べ、合わないものを `NG` の行でログに出す

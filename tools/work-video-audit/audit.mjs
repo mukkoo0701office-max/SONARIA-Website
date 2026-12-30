@@ -63,13 +63,14 @@ await pool(links, 8, async (u) => {
 for (const r of rows) r.pdfs = r.pdfLinks.map((u) => ({ u, ...size.get(u) }));
 for (const r of vids) {
   const q = queries.get(r.id);
-  r.fits = q ? fitsWork(r.oembed?.title ?? r.video.title ?? "", r.oembed?.author ?? r.video.channel_title ?? "", { ...q, scoring: r.scoring }) : null;
+  r.picked = !!q?.pick && q.pick === r.video.video_id; // 作品ごとに決めた動画（曲と楽器は決めるときに確かめている）
+  r.fits = r.picked ? true : q ? fitsWork(r.oembed?.title ?? r.video.title ?? "", r.oembed?.author ?? r.video.channel_title ?? "", { ...q, scoring: r.scoring }) : null;
   r.parts = !!q?.whole;
   r.partial = q ? isPartByTitle(r.oembed?.title ?? r.video.title ?? "", q) : null;
 }
 writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), rows }));
 const c = (f) => rows.filter(f).length;
-console.log(JSON.stringify({ works: rows.length, live: queries.size, page200: c((r) => r.page === 200), video: vids.length, noVideo: c((r) => !r.video), rpcError: c((r) => r.videoStatus !== 200), unfit: c((r) => r.fits === false), multi: c((r) => r.parts), partial: c((r) => r.partial === true), oembedNg: c((r) => r.oembed && r.oembed.status !== 200), pdfs: links.length, pdfNg: [...size.values()].filter((s) => s.status !== 200).length }));
+console.log(JSON.stringify({ works: rows.length, live: queries.size, page200: c((r) => r.page === 200), video: vids.length, noVideo: c((r) => !r.video), rpcError: c((r) => r.videoStatus !== 200), unfit: c((r) => r.fits === false), picked: c((r) => r.picked), multi: c((r) => r.parts), partial: c((r) => r.partial === true), oembedNg: c((r) => r.oembed && r.oembed.status !== 200), pdfs: links.length, pdfNg: [...size.values()].filter((s) => s.status !== 200).length }));
 // 直した方がよいものだけをログにも出す（公開ページに出ている情報だけ）
 const line = (...x) => console.log(x.join("\t").replace(/[\r\n]+/g, " "));
 for (const r of rows) {

@@ -1,6 +1,7 @@
 // 作品ページの演奏動画（YouTube）の選び方の単体テスト（supabase/functions/_shared/youtube.ts）と、公開 RPC の応答の検査（src/lib/workVideo.ts）
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   buildSearchQuery,
   buildWholeSearch,
@@ -39,6 +40,7 @@ import {
 } from "../../supabase/functions/_shared/youtube.ts";
 import { collectionSize, performanceWhole } from "../src/lib/performanceParts.ts";
 import { parseWorkVideo, thumbnailUrl, embedUrl, watchUrl } from "../src/lib/workVideo.ts";
+import { WORK_VIDEO_PICKS } from "../src/data/scores/workVideoPicks.ts";
 
 const beethoven = {
   id: "beethoven-string-quartet-op18-1",
@@ -960,4 +962,34 @@ test("シューマンの3つのロマンスは、題名にヴァイオリンが�
   assert.match(buildWholeSearch(w).q, / violin complete$/);
   assert.doesNotMatch(buildSearchQuery(other), /violin/);
   assert.equal(fitsWork("Robert Schumann - Drei Romanzen, Op. 94", "a", other), true);
+});
+
+test("作品ごとに決めた動画: 一覧の中身と、始まる秒（2026-12-31）", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const ids = new Set(catalog.works.map((w) => w.id));
+  for (const [work, p] of Object.entries(WORK_VIDEO_PICKS)) {
+    assert.ok(ids.has(work), work);
+    assert.match(p.id, /^[A-Za-z0-9_-]{11}$/, work);
+    if (p.start !== undefined) assert.ok(Number.isInteger(p.start) && p.start > 0, work);
+  }
+  assert.equal(embedUrl("AAAAAAAAAAA", 1806), "https://www.youtube-nocookie.com/embed/AAAAAAAAAAA?autoplay=1&rel=0&start=1806");
+  assert.equal(watchUrl("AAAAAAAAAAA", 1806), "https://www.youtube.com/watch?v=AAAAAAAAAAA&t=1806s");
+});
+
+test("作品ごとに決めた動画は、自動の検索より先に付ける。題名の基準では見直さず、管理画面の設定には負ける（2026-12-31）", () => {
+  const now = new Date("2026-12-31T00:00:00Z");
+  const P = "PPPPPPPPPPP";
+  const raw = (pick) => ({ works: [{ id: "k1", composer: { en: "Fritz Kreisler" }, title: { en: "Pulcinella", ja: "プルチネッラ" }, catalog: [], scoring: "violin-piano", pick }] });
+  const [w] = parseWorkList(raw(P));
+  assert.equal(w.pick, P);
+  assert.equal(parseWorkList(raw("bad id"))[0].pick, undefined);
+  const row = (x) => [{ work_id: "k1", checked_at: "2026-12-30T00:00:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Polichinelle (Serenade)", channel_title: "a", video_id: P, ...x }];
+  const ids = (d) => [d.picked.map((x) => x.videoId), d.search.map((x) => x.id)];
+  assert.deepEqual(ids(pickDue([w], row({}), now, 10)), [[], []]); // 付いていて新しい
+  assert.deepEqual(ids(pickDue([w], row({ video_id: "AAAAAAAAAAA", title: "Kreisler: Pulcinella" }), now, 10)), [[P], []]); // 別の動画 → 決めた動画に替える。検索は要らない
+  assert.deepEqual(ids(pickDue([w], [], now, 10)), [[P], ["k1"]]); // まだ無い（付けられなければ検索する）
+  assert.deepEqual(ids(pickDue([w], row({ checked_at: "2026-11-01T00:00:00Z" }), now, 10)), [[P], ["k1"]]); // 確認が古い
+  assert.deepEqual(ids(pickDue([w], row({ video_id: null, title: null, admin_blocked: true }), now, 10)), [[], []]);
+  const pinned = pickDue([w], row({ admin_pinned_video_id: "BBBBBBBBBBB" }), now, 10);
+  assert.deepEqual([...ids(pinned), pinned.pinned.length], [[], [], 1]);
 });

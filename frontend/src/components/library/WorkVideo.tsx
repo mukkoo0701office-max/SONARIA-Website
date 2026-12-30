@@ -9,6 +9,7 @@ type Props = {
   workId: string;
   workTitle: string; // 動画の題名がまだ無いとき（固定した直後など）の読み上げ・代替テキストに使う
   locale: Locale; // 辞書に関数を含むため、文言はこのコンポーネント内で取得する
+  pick?: { id: string; start?: number }; // 作品ごとに決めた動画。この動画が出ているときだけ、始まる秒を使う
 };
 
 // 作品ページの「演奏動画」（2026-12-12 運営者の承認）。
@@ -17,7 +18,7 @@ type Props = {
 //   （押すまで YouTube の Cookie・スクリプトを読み込まない。プライバシーポリシーに記載）
 // - 16:9 の枠を先に確保し、サムネイル → 埋め込みの切り替えでレイアウトがずれないようにする
 // - 再生回数・高評価の数は出さない
-export default function WorkVideo({ workId, workTitle, locale }: Props) {
+export default function WorkVideo({ workId, workTitle, locale, pick }: Props) {
   const t = getDictionary(locale).library.work.performanceVideo;
   const [video, setVideo] = useState<Video | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -32,6 +33,7 @@ export default function WorkVideo({ workId, workTitle, locale }: Props) {
 
   if (!video) return null;
   const label = video.title ?? workTitle;
+  const start = pick?.id === video.videoId ? pick.start : undefined;
 
   return (
     <section aria-labelledby="performance-video" className="mt-8">
@@ -42,7 +44,7 @@ export default function WorkVideo({ workId, workTitle, locale }: Props) {
         <div className="relative aspect-video w-full bg-ink">
           {playing ? (
             <iframe
-              src={embedUrl(video.videoId)}
+              src={embedUrl(video.videoId, start)}
               title={t.iframeTitle(label)}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -74,7 +76,7 @@ export default function WorkVideo({ workId, workTitle, locale }: Props) {
                 {t.channel}: {video.channelTitle}
               </span>
             )}
-            <a href={watchUrl(video.videoId)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-navy underline">
+            <a href={watchUrl(video.videoId, start)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-navy underline">
               {t.watchOnYouTube}
             </a>
           </p>
