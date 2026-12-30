@@ -28,6 +28,8 @@ export type WorkQuery = {
   scoring?: string;
   /** 楽章が複数ある作品の、全曲とみなす長さの下限（秒）。1 つの楽章・小品だけの作品と、古い一覧には無い（frontend/src/lib/performanceParts.ts） */
   whole?: { minSec: number; itemSec?: number };
+  /** 同じ作曲家に、曲種も調も同じ別の作品がある（parseWorkList が一覧から決める）。調が合うだけでは、どちらの曲か分からない */
+  twin?: boolean;
 };
 
 /** YouTube の動画 1 本（videos.list と channels.list の応答から、点数付けに使う項目だけ） */
@@ -297,7 +299,13 @@ export function compareWork(videoTitle: string, w: WorkQuery): WorkMatch {
   const shownSeasons = seasonsIn(videoTitle);
   if (ownSeasons.length > 0 && shownSeasons.length > 0 && !shownSeasons.some((x) => ownSeasons.includes(x))) return { match: false, conflict: true };
   // 見分ける手がかり（番号か調）を作品が持つなら、動画の題名にもどれかが要る。どちらも持たない作品は語だけで決める
-  const identified = numberHit || keyHit || (acceptable.size === 0 && ownKeys.length === 0);
+  // 同じ調の兄弟の曲がある作品（メンデルスゾーンの四重奏曲第1番と第5番はどちらも変ホ長調）は、調だけでは決めない。「(arr. Popper)」の編曲者の名前が題名にあれば決められる
+  const arranger = /\((?:arr|ed)\. ([^)]+)\)/i.exec(w.title.en)?.[1];
+  const arrangerHit = !!arranger && normalize(arranger).split(" ").some((x) => x.length >= 4 && n.split(" ").includes(x));
+  // 日本語の愛称は、括弧つきで出ているときだけ手がかりにする（「鳥」「夢」のように短いものがある）
+  const nickname = /[《「]([^》」]+)[》」]/.exec(w.title.ja ?? "")?.[1];
+  const nicknameHit = !!nickname && [...videoTitle.normalize("NFKC").matchAll(/[《「『“"]([^》」』”"]+)[》」』”"]/g)].some((m) => m[1].trim() === nickname);
+  const identified = numberHit || (keyHit && (!w.twin || arrangerHit || nicknameHit)) || (acceptable.size === 0 && ownKeys.length === 0);
   const words = new Set(unify(n.split(" ")));
   for (const t of [w.title.en, w.title.original]) {
     if (!t) continue;
@@ -375,8 +383,22 @@ function isWindVersion(videoTitle: string, w: WorkQuery): boolean {
   return (WIND_RE.test(n) || WIND_JA.test(videoTitle)) && !STRING_WORD_RE.test(videoTitle);
 }
 
+/**
+ * 題名に弦楽器の名前が無いときに、チャンネル名と作品名で見分けるもの（2026-12-30）
+ *   - 管楽器のチャンネル（「Trombone Ensemble」のシューマンのロマンス）
+ *   - もともと別の楽器の曲を弦楽器のために直した楽譜（「12 Duos (version for violin and viola)」）。原曲の奏者（ホルン）の動画は楽器名が書かれないので、
+ *     題名かチャンネル名に弦楽器の名前があるものだけを付ける
+ */
+function lacksStrings(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
+  if (STRING_WORD_RE.test(videoTitle) || STRING_WORD_RE.test(channelTitle)) return false;
+  const own = normalize(w.title.en);
+  if (/(?:^| )version for (?:violin|viola|cello)/.test(own)) return true;
+  return (WIND_RE.test(normalize(channelTitle)) || WIND_JA.test(channelTitle)) && !WIND_RE.test(own);
+}
+
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
   if (!w.scoring || w.scoring === "piano") return false;
+  if (lacksStrings(videoTitle, channelTitle, w)) return true;
   const n = normalize(videoTitle);
   if (CHAMBER_NAME.test(normalize(w.title.en)) && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_JA.test(videoTitle))) return true;
   if (isWindVersion(videoTitle, w)) return true;
@@ -508,8 +530,8 @@ const DANCE_NUM_RE = new RegExp(`((?:menuett?o?|minuett?o?|bourr[ée]e?|gavotte?
 export function partMark(title: string, w: WorkQuery): PartMark {
   const raw = title.normalize("NFKC").replace(DANCE_NUM_RE, "$1");
   const n = normalize(title);
-  // 「No. 4, Mvt. 1」「No.2 3rd mov.」の作品の番号を、楽章の番号と読まない
-  const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?= |$)/g, "$1#");
+  // 「No. 4, Mvt. 1」「No.2 3rd mov.」「op.55-6 1st mvt.」の作品の番号・枝番を、楽章の番号と読まない
+  const mv = n.replace(/(^| )(?:nos?|nr|n|op|opus|k|kv|d|bwv|rv|wv|number) \d+[a-z]?(?: \d+(?= \d(?:st|nd|rd|th|er|re|eme|e) ))?(?= |$)/g, "$1#");
   const found = new Set<number>();
   let range = false;
 
@@ -856,6 +878,21 @@ export function parseWorkList(v: unknown, max = 5000): WorkQuery[] {
       scoring: str(r.scoring, 40),
       whole: minSec ? { minSec, itemSec: sec(wh.itemSec) } : undefined,
     });
+  }
+  // 同じ作曲家・曲種・調の作品が 2 つ以上あれば印を付ける
+  const kinds = new Map<string, number>();
+  const kindOf = (w: WorkQuery): string | null => {
+    const key = keysIn(w.title.en)[0];
+    const form = unify(normalize(w.title.en).split(" ")).filter((x) => FORM.has(x)).sort().join(" ");
+    return key && form ? `${normalize(w.composer.en)}|${form}|${key}` : null;
+  };
+  for (const w of out) {
+    const k = kindOf(w);
+    if (k) kinds.set(k, (kinds.get(k) ?? 0) + 1);
+  }
+  for (const w of out) {
+    const k = kindOf(w);
+    if (k && kinds.get(k)! > 1) w.twin = true;
   }
   return out;
 }
