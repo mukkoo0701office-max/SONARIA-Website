@@ -2,6 +2,7 @@ import type { NavGroupKey, NavItemKey } from "@/data/navigation";
 import type { ContactTopic } from "@/data/contact";
 import type { BudgetRange, PerformanceEnsemble, ScheduleMode, TimeSlot } from "@/data/orders/performance";
 import type { ImageKey } from "@/data/images";
+import type { InventionKey } from "@/data/inventions";
 import type { ServiceKey } from "@/data/services";
 import type { HeroSlideKey, PageKey } from "@/data/site";
 import type { Audience, Instrument, InstrumentCategory, LessonFormat } from "@/data/teachers";
@@ -168,6 +169,8 @@ export type Dictionary = {
   };
   // トップページのチューナー・メトロノームのバナー（名前は tools.tuner.pageTitle を使う）
   homeTuner: { body: string; cta: string };
+  // 管理人のページの「発明品」（data/inventions.ts）。thumb は下の小窓の短い名前（スマホで 1 行・幅 75px ほど）。アプリの画面が日本語だけのものは、日本語以外の説明にその旨を添える
+  inventions: { heading: string; lead: string; items: Record<InventionKey, { title: string; catchCopy: string; cta: string; thumb: string; alt: string }> };
   // トップページのピックアップ（2026-12-07: まとまりごとに複数並べる）
   homePickups: {
     music: { heading: string; lead: string };
