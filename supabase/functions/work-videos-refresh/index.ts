@@ -190,11 +190,18 @@ Deno.serve(async (req) => {
 
     let pickedIds = new Set<string>();
     if (due.picked.length) {
-      const p = await savePicked(due.picked, blockedById);
-      units += p.units;
-      checked += p.done.size;
-      picked = p.done.size;
-      pickedIds = p.done;
+      try {
+        const p = await savePicked(due.picked, blockedById);
+        units += p.units;
+        checked += p.done.size;
+        picked = p.done.size;
+        pickedIds = p.done;
+      } catch (e) {
+        if (e instanceof QuotaError) throw e;
+        // 一時の失敗で、ほかの作品の検索は止めない。決めた動画のある作品は次の日に回す（自動の動画に置き換えない）
+        lastError = e instanceof Error ? e.message.slice(0, 200) : "error";
+        pickedIds = new Set(due.picked.map((p) => p.work.id));
+      }
     }
 
     for (const w of due.search) {
