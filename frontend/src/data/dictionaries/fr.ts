@@ -176,6 +176,14 @@ export const fr: Dictionary = {
     noneYetBody: "Nous référençons des étudiants et diplômés d’universités de musique après examen de leur inscription. Les profils seront publiés lorsque suffisamment de professeurs seront prêts ; vous pourrez alors chercher par instrument, région et type de cours.",
   },
   homeTuner: { body: "Un son de référence pour s’accorder et des tempos de 30 à 300 BPM. Gratuit, dans le navigateur, sans inscription.", cta: "Essayer" },
+  inventions: {
+    heading: "Inventions",
+    lead: "Des applications et des outils sonores créés par le responsable éditorial, à utiliser directement dans le navigateur.",
+    items: {
+      pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinq grenouilles sautent, une musique naît (appli en japonais).", cta: "Jouer", thumb: "Pyoko Minimal", alt: "Pyoko Minimal : cinq grenouilles sautent au bord de l’eau, la nuit" },
+      metronome: { title: "Métronome", catchCopy: "Des tempos de 30 à 300 BPM, et un son pour s’accorder.", cta: "Essayer", thumb: "Métronome", alt: "Métronome affichant un tempo de 120" },
+    },
+  },
   homePickups: {
     music: { heading: "Services musicaux", lead: "Cours, doigtés, enregistrements et concerts" },
     web: { heading: "Web & IA", lead: "Sites web et outils numériques" },
