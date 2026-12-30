@@ -665,7 +665,7 @@ test("2 回目の検索: 全曲と分かる語を足し、長い作品は 20 分
 });
 
 test("一部の楽章だけの保存済みの動画は、一度だけ選び直す", () => {
-  const now = new Date("2026-12-26T12:00:00Z");
+  const now = new Date(Date.parse(WHOLE_SINCE) + 864e5);
   const before = new Date(Date.parse(WHOLE_SINCE) - 864e5).toISOString();
   const row = (id, video_id, title, checked_at = before) => ({ work_id: id, video_id, checked_at, admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title, channel_title: "Emerson String Quartet - Topic" });
   const w = (id, over = {}) => ({ ...borodin, id, ...over });
@@ -835,4 +835,51 @@ test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばな�
   // 保存済みの動画も、同じ基準で次の日の最初に選び直す
   const row = { work_id: "x", checked_at: "2026-12-25T20:24:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1", channel_title: "a", video_id: "FxLlFqIyRZ0" };
   assert.equal(pickDue([viola], [row], new Date("2026-12-26T09:00:00Z"), 90).search.length, 1);
+});
+
+test("最後の点検で見つかった、合わない動画と全曲でない動画（2026-12-29）", () => {
+  const q = (composer, en, ja, original, scoring, type, value) => ({ id: "x", composer: { en: composer, short: composer.split(" ").pop() }, title: { en, ja, original }, catalog: [{ type, value }], scoring, whole: { minSec: 240 } });
+  const kuhlau4 = q("Friedrich Kuhlau", "Sonatina in F major, Op. 55 No. 4", "ソナチネ ヘ長調 Op.55-4", "Sonatine F-Dur op. 55 Nr. 4", "piano", "op", "55-4");
+  const kuhlau6 = q("Friedrich Kuhlau", "Sonatina in C major, Op. 55 No. 6", "ソナチネ ハ長調 Op.55-6", "Sonatine C-Dur op. 55 Nr. 6", "piano", "op", "55-6");
+  const mend1 = q("Felix Mendelssohn", "String Quartet No. 1 in E-flat major", "弦楽四重奏曲第1番 変ホ長調", "Streichquartett Nr. 1 Es-Dur op. 12", "string-quartet", "op", "12");
+  const mend3 = q("Felix Mendelssohn", "String Quartet No. 3 in D major", "弦楽四重奏曲第3番 ニ長調", "Streichquartett Nr. 3 D-Dur op. 44 Nr. 1", "string-quartet", "op", "44-1");
+  const mend5 = q("Felix Mendelssohn", "String Quartet No. 5 in E-flat major", "弦楽四重奏曲第5番 変ホ長調", "Streichquartett Nr. 5 Es-Dur op. 44 Nr. 3", "string-quartet", "op", "44-3");
+  const beet7 = q("Ludwig van Beethoven", "String Quartet No. 7 in F major", "弦楽四重奏曲第7番 ヘ長調", "Streichquartett Nr. 7 F-Dur op. 59 Nr. 1", "string-quartet", "op", "59-1");
+  const duos = q("Wolfgang Amadeus Mozart", "12 Duos (version for violin and viola)", "12の二重奏曲（ヴァイオリンとヴィオラ版）", "12 Duos KV 487 (496a)", "string-duo", "k", "487");
+  const k526 = q("Wolfgang Amadeus Mozart", "Violin Sonata in A major, K. 526", "ヴァイオリン・ソナタ イ長調 K.526", undefined, "violin-piano", "k", "526");
+  const romances = q("Robert Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", undefined, "violin-piano", "op", "94");
+  const k6 = q("Wolfgang Amadeus Mozart", "Violin Sonata in C major, K. 6", "ヴァイオリン・ソナタ ハ長調 K.6", undefined, "violin-piano", "k", "6");
+  for (const [w, title, channel = ""] of [
+    [kuhlau4, "Kuhlau: Sonatine no.4 in C-Dur Op.55-1（Nagai)"],
+    [kuhlau6, "Kuhlau: Sonatine no.6 in C-Dur Op.55-3（Nagai)"],
+    [mend1, "Fanny Hensel Mendelssohn - String quartet in E-flat Major (Selini Quartet)"],
+    [mend3, "Mendelssohn | Quartet no. 3 op. 44"],
+    [mend3, "Mendelssohn: String Quartet Op. 44 No. 3"],
+    [duos, "Mozart - KV 487 -12 DUETS FOR TWO FRENCH HORNS"],
+    [k526, "Mozart, Violín Sonata no. 42, K 526 in A major | Piano Accompaniment", "Piano Accompaniment Concerts"],
+    [romances, "Schumann - 3 Romances, Op.94 (piano accompaniment)", "Piano Accompaniment"],
+    [romances, "シューマン 3つのロマンス Op.94 ピアノ伴奏のみ"],
+  ]) assert.equal(fitsWork(title, channel, w), false, title);
+  for (const [w, title, channel = ""] of [
+    [kuhlau4, "Kuhlau: Sonatina in F major, Op. 55 No. 4"],
+    [kuhlau6, "Kuhlau Sonatina Op.55-6 in C major"],
+    [mend1, "Felix Mendelssohn: String Quartet No. 1 in E-flat major, Op. 12"],
+    [mend3, "Mendelssohn: String Quartet No. 3 in D major, Op. 44"],
+    [mend3, "Mendelssohn: String Quartet No. 3, Op. 44 No. 1"],
+    [mend5, "Mendelssohn | Quartet no. 3 op. 44"],
+    [mend5, "Mendelssohn: String Quartet No. 5, Op. 44/3"],
+    [beet7, "Beethoven: String Quartet No. 7, Op. 59 \"Razumovsky\""],
+    [beet7, "Beethoven Quartet Op. 59, No. 1"],
+    [k526, "Mozart: Violin Sonata in A major, K. 526 (with piano accompaniment by Clara Haskil)"],
+  ]) assert.equal(fitsWork(title, channel, w), true, title);
+  // 第1楽章の無い並び・「1st part」は全曲ではない
+  assert.equal(coverageOf("Mozart - Piano and Violin Sonata in C Major KV6 - Mov. 3-4/4", 400, k6), "part");
+  assert.equal(coverageOf("Beethoven Quartet Op. 59, No. 1 - II, III & IV | live", 1500, beet7), "part");
+  assert.equal(coverageOf("QUARTET CASALS. Beethoven Quartet op. 59 n.1 (1st part)", 1500, beet7), "part");
+  assert.equal(coverageOf("Mozart: Violin Sonata K. 6 - I, II, III & IV", 700, k6), "whole");
+  // 舞曲の番号（Menuetto I-II）を楽章の範囲と読まない
+  for (const t of ["III. Menuetto I-II", "III. Menuetto I & II", "III. Menuett I / II", "IV. Bourrée I and II"]) assert.equal(coverageOf(`Mozart: Violin Sonata in C major, K. 6: ${t}`, 700, k6), "part", t);
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6: I. Allegro, II. Andante, III. Menuetto I-II, IV. Allegro molto", 700, k6), "whole");
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6 (I-IV)", 700, k6), "whole");
+  assert.equal(coverageOf("Mozart: Violin Sonata K. 6, Mov. 1-4", 700, k6), "whole");
 });
