@@ -401,11 +401,12 @@ function lacksStrings(videoTitle: string, channelTitle: string, w: WorkQuery): b
  * どの楽器か分からない（シューマンの 3 つのロマンスに、チェロの演奏が付いた）ので、題名に「ヴァイオリン」があるものだけを付ける
  */
 const VIOLIN_NAMED_ONLY = new Set(["schumann-three-romances"]);
-const VIOLIN_WORD_RE = /violin(?!ist)|violon(?!cel)|ヴァイオリン|バイオリン/i;
+// 正規化した題名（í → i）に当てる。violoncelle・violonchelo（チェロ）と、奏者の violinist・violoniste は除く
+const VIOLIN_WORD_RE = /violin(?!ist)|violon(?!c|ist)|ヴァイオリン|バイオリン/;
 
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
   if (!w.scoring || w.scoring === "piano") return false;
-  if (VIOLIN_NAMED_ONLY.has(w.id) && !VIOLIN_WORD_RE.test(videoTitle)) return true;
+  if (VIOLIN_NAMED_ONLY.has(w.id) && !VIOLIN_WORD_RE.test(normalize(videoTitle))) return true;
   if (lacksStrings(videoTitle, channelTitle, w)) return true;
   const n = normalize(videoTitle);
   if (CHAMBER_NAME.test(normalize(w.title.en)) && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_JA.test(videoTitle))) return true;
@@ -776,6 +777,7 @@ export function buildSearchQuery(w: WorkQuery): string {
   const parts = [composer, w.title.en];
   const cat = w.catalog[0] ? catalogText(w.catalog[0]) : "";
   if (cat && !hasCatalog(normalize(w.title.en), w.catalog)) parts.push(cat);
+  if (VIOLIN_NAMED_ONLY.has(w.id)) parts.push("violin"); // オーボエ・チェロの演奏が上位を占めて、合う動画が残らないのを防ぐ
   return parts.join(" ").replace(/\s+/g, " ").trim().slice(0, 200);
 }
 

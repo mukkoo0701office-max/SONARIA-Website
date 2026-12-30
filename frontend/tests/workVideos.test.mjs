@@ -949,6 +949,15 @@ test("シューマンの3つのロマンスは、題名にヴァイオリンが�
     ["Schumann Three Romances for violin and piano, Op. 94", true],
     ["Schumann - Three Romances for Violin and Piano Op.94 - LeBauer-Kuschnerova", true],
     ["シューマン 3つのロマンス Op.94（ヴァイオリンとピアノ）", true],
+    ["Schumann: Drei Romanzen op. 94 für Violine und Klavier", true],
+    ["Schumann: Drei Romanzen op. 94 pour violon et piano", true],
+    ["Schumann: Drei Romanzen op. 94 para violín y piano", true],
+    ["Schumann: Drei Romanzen op. 94 para violonchelo y piano", false],
+    ["Schumann: Drei Romanzen op. 94 pour violoncelle et piano", false],
+    ["Schumann: Drei Romanzen op. 94, violoniste", false],
   ]) assert.equal(fitsWork(title, "a", w), ok, title);
+  assert.match(buildSearchQuery(w), / violin$/);
+  assert.match(buildWholeSearch(w).q, / violin complete$/);
+  assert.doesNotMatch(buildSearchQuery(other), /violin/);
   assert.equal(fitsWork("Robert Schumann - Drei Romanzen, Op. 94", "a", other), true);
 });
