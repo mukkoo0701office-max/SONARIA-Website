@@ -79,7 +79,7 @@ export default async function AboutPage({ params }: Props) {
                 {i === 0 && (
                   <section id="inventions" aria-labelledby="inventions-heading" className="clear-both scroll-mt-[11.5rem] pt-10 sm:scroll-mt-[8.5rem]">
                     <h3 id="inventions-heading" data-reveal="" className="heading-rule text-base font-bold leading-snug text-navy sm:text-lg">{dict.inventions.heading}</h3>
-                    <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{dict.inventions.lead}</p>
+                    <p className="mt-3 text-[14px] leading-relaxed [text-wrap:pretty] [word-break:auto-phrase] sm:text-[15px]">{dict.inventions.lead}</p>
                     {/* 本文の幅（max-w-3xl）から、白いカードの横いっぱいまで広げる（PageHero の bleed）。cqw の無い古い端末では本文の幅のまま */}
                     <div className="mt-5 supports-[width:1cqw]:mx-[calc(50%-50cqw)]">
                       <InventionCarousel locale={locale} />
