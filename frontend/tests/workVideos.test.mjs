@@ -937,3 +937,18 @@ test("同じ調の兄弟の曲は、日本語の愛称（括弧つき）でも�
   assert.equal(partMark("Kuhlau Sonatina op.55-6 1st mvt.", kuhlau), "part");
   assert.equal(partMark("Kuhlau Sonatina op.55-6", kuhlau), partMark("Kuhlau Sonatina op. 55 no. 6", kuhlau));
 });
+
+test("シューマンの3つのロマンスは、題名にヴァイオリンがある動画だけ（2026-12-30）", () => {
+  const raw = (id) => ({ id, composer: { en: "Robert Schumann", ja: "ロベルト・シューマン", shortJa: "シューマン" }, title: { en: "3 Romances", ja: "3つのロマンス", original: "Drei Romanzen op. 94" }, catalog: [{ type: "op", value: "94" }], scoring: "violin-piano", whole: { minSec: 240 } });
+  const [w, other] = parseWorkList({ works: [raw("schumann-three-romances"), raw("another-romances")] });
+  for (const [title, ok] of [
+    ["Robert Schumann - Drei Romanzen, Op. 94", false],
+    ["Nitzan Haroz at CSU - Schumann Romances, op. 94", false],
+    ["Schumann: Three Romances, Op. 94 for cello and piano", false],
+    ["Schumann: 3 Romances Op. 94 for violoncello and piano", false],
+    ["Schumann Three Romances for violin and piano, Op. 94", true],
+    ["Schumann - Three Romances for Violin and Piano Op.94 - LeBauer-Kuschnerova", true],
+    ["シューマン 3つのロマンス Op.94（ヴァイオリンとピアノ）", true],
+  ]) assert.equal(fitsWork(title, "a", w), ok, title);
+  assert.equal(fitsWork("Robert Schumann - Drei Romanzen, Op. 94", "a", other), true);
+});

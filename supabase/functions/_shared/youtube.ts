@@ -396,8 +396,16 @@ function lacksStrings(videoTitle: string, channelTitle: string, w: WorkQuery): b
   return (WIND_RE.test(normalize(channelTitle)) || WIND_JA.test(channelTitle)) && !WIND_RE.test(own);
 }
 
+/**
+ * もとは別の楽器の曲で、ヴァイオリンのほかにチェロ・クラリネットなどでもよく弾かれる作品（2026-12-30）。題名に楽器が書かれない動画は
+ * どの楽器か分からない（シューマンの 3 つのロマンスに、チェロの演奏が付いた）ので、題名に「ヴァイオリン」があるものだけを付ける
+ */
+const VIOLIN_NAMED_ONLY = new Set(["schumann-three-romances"]);
+const VIOLIN_WORD_RE = /violin(?!ist)|violon(?!cel)|ヴァイオリン|バイオリン/i;
+
 export function isForeignInstrument(videoTitle: string, channelTitle: string, w: WorkQuery): boolean {
   if (!w.scoring || w.scoring === "piano") return false;
+  if (VIOLIN_NAMED_ONLY.has(w.id) && !VIOLIN_WORD_RE.test(videoTitle)) return true;
   if (lacksStrings(videoTitle, channelTitle, w)) return true;
   const n = normalize(videoTitle);
   if (CHAMBER_NAME.test(normalize(w.title.en)) && (ORCHESTRATED_RE.test(n) || ORCHESTRATED_JA.test(videoTitle))) return true;
