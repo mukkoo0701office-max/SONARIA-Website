@@ -31,7 +31,7 @@ window.SITE = {
   },
   business: { phone: "", email: "", address: { postalCode: "", region: "架空県", city: "かや野市", street: "" }, hours: [], hoursNote: "" },
   sns: [{ label: "YouTube", url: "" }, { label: "Instagram", url: "" }],
-  hero: { title: "榧野 壮", role: "チェロ" },
+  hero: { title: "榧野 壮", role: "チェロ" }, // 画面には出ません。大きな見出しは、下の play と teach の title です
   // ---------- 「弾く」の面 ----------
   play: {
     label: "弾く",
@@ -43,7 +43,7 @@ window.SITE = {
     nav: "公演",
     heading: "これから弾く場所",
     items: [
-      { date: "2027-01-30", time: "18:00", end: "19:30", title: "バッハ、無伴奏組曲の夜", place: "架空市 石蔵ホール", price: "3,000円・仮", body: "第1番と第3番を、休憩をはさんで弾きます。照明を落として、弓の音から聴いていただく会です。", url: "" },
+      { date: "2027-01-30", time: "18:00", end: "19:15", title: "バッハ、無伴奏組曲の夜", place: "架空市 石蔵ホール", price: "3,000円・仮", body: "第1番と第3番を、休憩をはさんで弾きます。照明を落として、弓の音から聴いていただく会です。", url: "" },
       { date: "2027-02-20", time: "15:00", end: "16:00", title: "喫茶店のチェロ", place: "かや野市 喫茶みずたま", price: "飲み物つき 2,000円・仮", body: "すぐ隣で聴く、1時間の小さな音楽会です。", url: "" },
       { date: "2027-03-22", time: "14:00", end: "16:00", title: "ピアノ三重奏の午後", place: "架空県民会館 小ホール", price: "3,500円・仮", body: "ベートーヴェンとドヴォルザークの三重奏を弾きます。", url: "" },
     ],

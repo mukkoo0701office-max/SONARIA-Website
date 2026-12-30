@@ -50,7 +50,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .size li b{font:800 26px/1.4 var(--m)}.size li span{font-size:14px}
 .size li.on{opacity:1}.size li.on img{transform:translateY(-10px)}.size li.on b{color:var(--main)}
 /* 選ぶ・借りる */
-.wall>*{width:100%;height:auto;aspect-ratio:2/1;object-position:50% 40%}
+.wall>*{width:100%;height:auto;aspect-ratio:16/9;object-position:50% 18%}
 .sb{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(28px,5vw,90px);padding:clamp(56px,6vw,96px) var(--g) clamp(96px,10vw,160px)}
 dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 26px;padding:20px 0;border-top:1px solid var(--ln)}dl div:last-child{border-bottom:1px solid var(--ln)}dt{font-size:22px;line-height:1.5}dd{margin:0}
 /* 工房 */

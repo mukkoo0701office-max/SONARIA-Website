@@ -1,5 +1,5 @@
 /* 9 音楽祭：森の緑・夕焼け・灯りの色 */
-:root{--bar:76px;--m:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;--b:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--e:"Gloock",var(--m);--g:clamp(20px,5vw,84px);--ln:color-mix(in srgb,var(--ink) 28%,transparent);--q:22px}
+:root{--bar:76px;--m:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;--b:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--e:"Gloock",var(--m);--g:clamp(20px,5vw,84px);--ln:color-mix(in srgb,var(--ink) 28%,transparent);--q:24px}
 body{font-family:var(--b);font-weight:500;line-height:1.85}
 h1,h2,h3,dt{font-family:var(--m);font-weight:700}
 i,em{font-style:normal}

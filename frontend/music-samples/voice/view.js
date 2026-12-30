@@ -30,7 +30,7 @@
     tabs.forEach((t, i) => { t.addEventListener("click", () => go(i)); t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go((i + d + tabs.length) % tabs.length, true); } }); });
     // 指で触れた行を浮かび上がらせる（もう一度触れると戻る）
     $$(".pp li").forEach((l) => l.addEventListener("click", () => { const on = l.classList.contains("on"); $$(".pp li.on").forEach((x) => x.classList.remove("on")); l.classList.toggle("on", !on); l.parentNode.classList.toggle("lit", !on); }));
-    const write = () => { const k = T.picked("kind"), on = $$("[data-r][aria-pressed=true]").map((b) => R[b.dataset.r]); T.write("letter", [`${S.site.name} さま`, " ", `${k}のお願いでご連絡しました。`, on.length ? `歌っていただきたい曲：\n${on.map((r) => `　${r.by}　${r.title}`).join("\n")}` : k === "レッスン" ? "歌の経験：" : "曲：相談して決めたいです", k === "レッスン" ? "通える曜日と時間：" : "日にちと場所：", "お名前："], k); };
+    const write = () => { const k = T.picked("kind"), on = $$("[data-r][aria-pressed=true]").map((b) => R[b.dataset.r]); T.write("letter", [`${S.site.name} さま`, " ", `${k}のお願いでご連絡しました。`, on.length ? `歌っていただきたい曲：\n${on.map((r) => `　${r.by}　${r.title}`).join("\n")}` : T.untie(k) === "レッスン" ? "歌の経験：" : "曲：相談して決めたいです", T.untie(k) === "レッスン" ? "通える曜日と時間：" : "日にちと場所：", "お名前："], k); };
     $$("[data-r]").forEach((b) => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); write(); T.say(on ? "お願いの文に入れました。" : "お願いの文から外しました。"); }));
     T.onPick((id) => { if (id === "lang") { const v = T.picked("lang"); $$("[data-l]").forEach((l) => (l.hidden = v !== "すべて" && l.dataset.l !== v)); } else write(); });
     write();

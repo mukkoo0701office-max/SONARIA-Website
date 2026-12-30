@@ -30,7 +30,7 @@
     const draw = () => {
       const sum = list.reduce((n, i) => n + rep[i].min, 0), lim = +T.picked("lim"), over = sum > lim;
       const pl = $(".pl"); if (!pl) return;
-      pl.innerHTML = list.length ? list.map((i, k) => `<li><span>${esc(rep[i].by)}</span><b>${esc(rep[i].title)}</b><em>${rep[i].min}分</em><p>${k ? `<button type="button" data-up="${k}" aria-label="${esc(rep[i].title)}を一つ上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>` : ""}<button type="button" data-out="${k}" aria-label="${esc(rep[i].title)}を外す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p></li>`).join("") : `<li class="no">左の一覧から曲を選ぶと、ここに並びます。</li>`;
+      pl.innerHTML = list.length ? list.map((i, k) => `<li><span>${esc(rep[i].by)}</span><b>${esc(rep[i].title)}</b><em>${rep[i].min}分</em><p>${k ? `<button type="button" data-up="${k}" aria-label="${esc(rep[i].title)}を一つ上へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>` : ""}<button type="button" data-out="${k}" aria-label="${esc(rep[i].title)}を外す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p></li>`).join("") : `<li class="no">一覧から曲を選ぶと、ここに並びます。</li>`;
       $(".br i").style.transform = `scaleX(${Math.min(1, sum / lim)})`; $(".br").classList.toggle("over", over);
       $(".su b").textContent = T.min(sum); $(".su span").textContent = !sum ? "まだ選んでいません" : over ? `持ち時間を${sum - lim}分こえています` : sum > 40 && lim - sum < 15 ? "ちょうどよい長さです" : `あと${lim - sum}分入ります（曲間のお話や休憩も、この中に入ります）`;
       $$("[data-r]").forEach((b) => b.setAttribute("aria-pressed", list.includes(+b.dataset.r)));

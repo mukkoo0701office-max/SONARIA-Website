@@ -3,8 +3,8 @@
  * content.js の内容（window.SITE）を読み、色・写真・日付・詳細の小窓・横送りをまとめて受け持ちます。
  */
 (() => {
-  // 「第3番」「1,000円」「夜想曲」のような短いまとまりは、途中で行を変えない（見えない印でつなぐ）
-  const TIE = "\u2060", tie = (v) => typeof v === "string" ? (/^(images\/|https?:|#)/.test(v) ? v : v.replace(/第\d+(?:番|楽章|組曲|回)|[\d,]+円|「[^」\n]{2,9}」/g, (m) => [...m].join(TIE))) : Array.isArray(v) ? v.map(tie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tie(x)])) : v;
+  // 「第3番」「1,000円・仮」「2〜4文」「ソナタ」のような短いまとまりは、途中で行を変えない（見えない印でつなぐ）
+  const TIE = "\u2060", tie = (v) => typeof v === "string" ? (/^(images\/|https?:|#)/.test(v) ? v : v.replace(/第\d+(?:番|楽章|組曲|回|ポジション)(?:より)?|[\d,]+円(?:・仮)?|\d+(?:〜\d+)?(?:か月|時間|小節|楽章|[曲分回歳席人年月日本文枚拍])|「[^」\n]{2,9}」|[ァ-ヴー]{4,9}/g, (m) => [...m].join(TIE))) : Array.isArray(v) ? v.map(tie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tie(x)])) : v;
   const untie = (v) => String(v).replaceAll(TIE, "");
   const S = tie(window.SITE);
   const T = (window.T = { S }), store = [];
@@ -183,6 +183,7 @@
       const v = String(o.value ?? o), t = o.label ?? o;
       return `<button type="button" value="${T.esc(v)}" aria-pressed="${many ? on.includes(v) : v === String(on)}">${T.esc(t)}</button>`;
     }).join("")}</div></fieldset>`;
+  T.untie = untie;
   T.picked = (id) => {
     const f = T.$(`[data-pick="${id}"]`), v = f ? T.$$("button", f).filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.value) : [];
     return f && "many" in f.dataset ? v : v[0] || "";

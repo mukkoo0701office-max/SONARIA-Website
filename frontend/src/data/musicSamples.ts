@@ -67,7 +67,7 @@ export const musicSamples: readonly MusicSample[] = [
 /** 見本の URL（basePath なし。リンクでは withBasePath を通す） */
 export const musicSamplePath = (id: string): string => `/sample-site/${id}/`;
 
-/** 見本を実際に開いて撮った画面（パソコン・スマホ・小窓） */
+/** 見本を実際に開いて撮った画面（パソコン・スマホ・小窓。四重奏の小窓だけは、楽器が見えるように切り出した） */
 export function musicSampleImages(id: string) {
   const src = (kind: string) => `/images/templates/music/${id}-${kind}.jpg`;
   return {
@@ -78,8 +78,8 @@ export function musicSampleImages(id: string) {
 }
 
 const note = {
-  ja: "3つのデザインのうしろに、音楽をする人・教える人に向けた見本を10個並べました。空き枠・座席図・番組表・料金の目安など、仕事に合わせた仕組みを実際に押して試せます。こちらをもとにしたいときは、申し込みの「そのほかのご要望」に見本の名前を書いてください。できる範囲は、ヒアリングのときに決めます。",
-  en: "After the three designs you will find ten more samples made for people who play and teach music (in Japanese). Try the open slots, the seating plan, the festival timetable and the price estimates.",
+  ja: "3つのデザインのうしろに、音楽をする人・教える人に向けた見本を10個並べました。空き枠・座席図・番組表・料金の目安など、仕事に合わせた仕組みを実際に押して試せます。こちらをもとにしたいときは、申し込みの「そのほかのご要望」に見本の名前を書いてください。この10個は、料金に含まれる3つのデザインとは別です。近づけられる範囲と費用は、ヒアリングでお伝えします。",
+  en: "After the three designs you will find ten more samples made for people who play and teach music (in Japanese). Try the open slots, the seating plan, the festival timetable and the price estimates. These ten are not part of the three designs included in the price; tell us the sample name in your application and we will explain what is possible and what it would cost.",
 };
 export const musicSamplesNote = (locale: Locale): string => (locale === "ja" ? note.ja : note.en);
 export const musicSampleText = (sample: MusicSample, locale: Locale): Text => (locale === "ja" ? sample.ja : sample.en);
