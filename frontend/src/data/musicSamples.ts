@@ -25,7 +25,7 @@ export const musicSamples: readonly MusicSample[] = [
   {
     id: "cello",
     ja: { name: "チェロ", kind: "演奏家・講師", tagline: "「弾く」と「教える」が、昼と夜で入れ替わる", for: "演奏とレッスンの両方をする方。上のボタンで、ページの色ごと切り替わります", previewAlt: "チェロ奏者の見本。暗がりに浮かぶチェロの胴と、明るい文字の見出し" },
-    en: { name: "Cello", kind: "Performer & teacher", tagline: "Playing and teaching, switched like night and day", for: "Musicians who both perform and teach. One button changes the whole page", previewAlt: "Cellist sample: a cello body glowing in the dark with a light heading" },
+    en: { name: "Cello", kind: "Player & teacher", tagline: "Playing and teaching, switched like night and day", for: "Musicians who both perform and teach. One button changes the whole page", previewAlt: "Cellist sample: a cello body glowing in the dark with a light heading" },
   },
   {
     id: "quartet",

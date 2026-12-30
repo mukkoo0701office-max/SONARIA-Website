@@ -11,7 +11,7 @@ h2{font-size:clamp(34px,4.4vw,66px);line-height:1.36;letter-spacing:.02em}
 .top1{position:relative;height:max(640px,100svh);max-height:1060px;overflow:clip;background:#b9d0c6}
 .ph{position:absolute;inset:0}.ph>*{width:100%;height:100%}
 .tt{position:absolute;inset:calc(var(--bar) + 3vh) var(--g) clamp(30px,5vh,60px);display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
-h1{font-size:clamp(56px,8.2vw,132px);line-height:1.17;letter-spacing:.01em;text-wrap:nowrap}
+h1{font-size:clamp(52px,min(8.2vw,11.3vh),132px);line-height:1.17;letter-spacing:.01em;text-wrap:nowrap}
 .tt>div{width:min(23em,34vw);padding-top:1.4vw}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
 .btn{background:var(--main);color:#fff;font-weight:700}

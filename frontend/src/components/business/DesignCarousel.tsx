@@ -224,7 +224,7 @@ export default function DesignCarousel({ slides, labels }: { slides: readonly De
       </div>
 
       {/* 小窓。横 1 列で、入りきらない分は横に流れる（2 段にしない。2026-12-22 向山さんの指示）。重なる間は、画面の隅に浮かぶボタンが隠れる（lib/floating） */}
-      <ul ref={thumbsRef} data-float-clear className="relative mt-3 flex gap-2 overflow-x-auto overscroll-x-contain px-3 pb-2 pt-1 [scrollbar-width:thin] md:gap-3 md:px-6">
+      <ul ref={thumbsRef} data-float-clear className="relative mt-3 flex gap-2 overflow-x-auto overscroll-x-contain px-3 pb-2 pt-2 [scrollbar-width:thin] md:gap-3 md:px-6">
         {slides.map((s, i) => {
           const active = i === current;
           return (

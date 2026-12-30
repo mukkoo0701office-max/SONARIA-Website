@@ -31,12 +31,12 @@ window.SITE = {
     colors: { base: "#f7f9f6", ink: "#17211c", main: "#1c5a44", accent: "#b92c33", sub: "#e3ebe5" },
   },
   // ---------- 連絡先 ----------
-  business: { phone: "", email: "", address: { postalCode: "", region: "架空県", city: "みずなら市 坂の上", street: "" }, hours: [{ day: "火〜金", time: "10:00〜20:00" }, { day: "土", time: "10:00〜17:00" }], hoursNote: "日曜・月曜・祝日はお休みです" },
+  business: { phone: "", email: "", address: { postalCode: "", region: "架空県", city: "みずなら市 坂の上", street: "" }, hours: [{ day: "火〜金", time: "10:00〜20:30" }, { day: "土", time: "10:00〜17:30" }], hoursNote: "日曜・月曜・祝日はお休みです" },
   // ---------- SNS（不要なら []） ----------
   sns: [{ label: "Instagram", url: "" }, { label: "LINE", url: "" }],
   // ---------- 最初の画面 ----------
   hero: { title: "はじめての一音から、\n弾きたい曲まで。", lead: "3歳から大人まで、ひとりずつ。講師と二人で、ピアノに向かう教室です。", image: "images/kenban.jpg", alt: "朝の光が当たるグランドピアノの鍵盤", focus: "50% 50%", button: { label: "空いている時間を見る", url: "#slots" } },
-  // 空いている枠です。open＝空き few＝あと1人 full＝満席 ""＝レッスンなし
+  // 空いている枠です。open＝空き few＝隔週なら空き full＝満席 ""＝レッスンなし
   slots: {
     nav: "空き枠",
     heading: "空いている時間",
@@ -87,7 +87,7 @@ window.SITE = {
   events: {
     nav: "発表会",
     heading: "発表会と、弾き合い",
-    image: "images/hall.jpg", alt: "明るいホールに置かれたグランドピアノと木の椅子",
+    image: "images/hall.jpg", alt: "発表会の前の明るい広間。赤い座面の木の椅子が並ぶ",
     items: [
       { date: "2027-02-13", time: "14:00", end: "15:30", title: "弾き合い会", place: "教室", body: "いま練習している曲を、途中のままでも弾いてみる小さな会です。聴くだけの参加もできます。", url: "" },
       { date: "2027-03-27", time: "13:00", end: "16:30", title: "春の発表会", place: "架空市 坂の上ホール", body: "グランドピアノで、一人1〜2曲を弾きます。連弾での参加もできます。", url: "" },

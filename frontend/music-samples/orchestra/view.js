@@ -6,11 +6,12 @@
 (() => {
   const { S, $, $$, br, esc } = T, H = S.hero, Z = S.seats || {}, P = T.items("seats"), E = T.byDate(T.items("events"));
   // 座席図の場所：[内側から何列目か, 左の角度, 右の角度]（指揮者から見て、180 が左、0 が右）
-  const R = [130, 184, 238, 292, 346, 398, 450], AT = { "1vn": [[0, 1, 2, 3], 178, 136], "2vn": [[0, 1, 2, 3], 129, 94], va: [[0, 1, 2, 3], 86, 51], vc: [[0, 1, 2, 3], 44, 2], cb: [[4, 5], 36, 14], fl: [[4], 118, 100], ob: [[4], 82, 68], cl: [[5], 116, 98], fg: [[5], 82, 72], hr: [[4, 5], 154, 130], tp: [[6], 112, 97], tb: [[6], 88, 73], tu: [[6], 63, 63], timp: [[6], 124, 124], perc: [[6], 152, 134], harp: [[4], 172, 168] };
+  const R = [130, 184, 238, 292, 346, 398, 450], AT = { "1vn": [[0, 1, 2, 3], 182, 135], "2vn": [[0, 1, 2, 3], 135, 90], va: [[0, 1, 2, 3], 90, 46], vc: [[0, 1, 2, 3], 46, -2], cb: [[4, 5], 36, 14], fl: [[4], 118, 100], ob: [[4], 82, 68], cl: [[5], 116, 98], fg: [[5], 82, 72], hr: [[4, 5], 154, 130], tp: [[6], 112, 97], tb: [[6], 88, 73], tu: [[6], 63, 63], timp: [[6], 124, 124], perc: [[6], 152, 134], harp: [[4], 172, 168] };
   const seat = (p) => {
     const a = AT[p.place]; if (!a) return "";
     const n = +p.seats || 0, sum = a[0].reduce((s, r) => s + R[r], 0); let left = n; const pos = [];
-    a[0].forEach((r, i) => { const k = i === a[0].length - 1 ? left : Math.min(left, Math.max(1, Math.round((n * R[r]) / sum))); left -= k; for (let j = 0; j < k; j++) { const t = ((k === 1 ? (a[1] + a[2]) / 2 : a[1] + ((a[2] - a[1]) * j) / (k - 1)) * Math.PI) / 180; pos.push([500 + R[r] * Math.cos(t), 492 - R[r] * Math.sin(t), 90 - (t * 180) / Math.PI]); } });
+    a[0].forEach((r, i) => { const k = i === a[0].length - 1 ? left : Math.min(left, Math.max(1, Math.round((n * R[r]) / sum))); left -= k; const pad = i < 4 && r < 4 ? (Math.asin(19 / R[r]) * 180) / Math.PI : 0, hi = a[1] - pad, lo = a[2] + pad; // となりのパートの席と重ならないように、両端を空ける
+      for (let j = 0; j < k; j++) { const t = ((k === 1 ? (hi + lo) / 2 : hi + ((lo - hi) * j) / (k - 1)) * Math.PI) / 180; pos.push([500 + R[r] * Math.cos(t), 492 - R[r] * Math.sin(t), 90 - (t * 180) / Math.PI]); } });
     const free = +p.open || 0; // 空いている席は、そのパートの後ろの席から数える
     return pos.map(([x, y, g], i) => `<rect class="${i >= pos.length - free ? "free" : ""}" x="-15" y="-15" width="30" height="30" rx="6" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"/>`).join("");
   };

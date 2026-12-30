@@ -14,7 +14,7 @@
 | `view.js` | 画面の組み立てと、その見本だけの機能 |
 | `style.css` | 色・書体・配置 |
 | `core.js`・`core.css` | 10 個で共通の部品。直すときは 10 個とも同じ中身にそろえる（テストが見る） |
-| `fonts/`・`fonts.css` | 使う文字だけを取り出した書体（SIL Open Font License 1.1。書体の名前は `fonts/LICENSE.txt`） |
+| `fonts/`・`fonts.css` | 使う文字だけの書体（SIL Open Font License 1.1。書体の名前・権利の表示・全文は `fonts/LICENSE.txt`） |
 | `images/` | 3DCG の絵。人は写っていない |
 
 `content.js` の文を変えて、書体に入っていない文字を使うと、その文字だけ端末の書体で出ます。

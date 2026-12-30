@@ -41,7 +41,7 @@ export function buildMusicSamples({ out, labels = {} }) {
 // 申込フォームが受け付けるデザインの値は Classic・Modern・Natural だけ（受付側を変えない）。どの見本を見たかは、ご要望の欄に書いてもらう
 export function musicBand(label, up) {
   return demoBand({
-    note: `このホームページは、STRAURA のホームページ制作の見本です。内容はすべて架空です。<br>申し込むときは、「そのほかのご要望」に「見本：${label}」と書いてください。`,
+    note: `このホームページは、STRAURA のホームページ制作の見本です。内容はすべて架空です。<br>申し込むときは、「そのほかのご要望」に「見本：${label}」と書いてください。できる範囲は、ヒアリングのときに決めます。`,
     apply: `${up}ja/business/web/apply/?from=demo`,
     applyLabel: "申し込みのページへ",
     back: `${up}ja/business/web/personal/#designs`,

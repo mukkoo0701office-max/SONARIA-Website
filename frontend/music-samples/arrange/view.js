@@ -17,7 +17,7 @@
         ${G.src.length ? T.pick("src", "元になるもの", names(G.src)) : ""}
         ${G.del.length ? T.pick("del", "受け取るもの（いくつでも）", names(G.del), { many: true, on: [G.del[0].name] }) : ""}
         ${G.sp.length > 1 ? T.pick("sp", "いつまでに", names(G.sp)) : ""}</div>
-      <div class="bill" aria-live="polite"><table><caption>見積もりの目安</caption><tbody></tbody></table><p class="tot"><span>合計</span><b></b></p><p class="dy"></p>${$("#cta") || S.cta ? `<a class="btn" href="#cta">この内容で文を作る</a>` : ""}</div></div></section>` : ""}
+      <div class="bill"><table><caption>見積もりの目安</caption><tbody></tbody></table><p class="tot"><span>合計</span><b></b></p><p class="dy" aria-live="polite"></p>${$("#cta") || S.cta ? `<a class="btn" href="#cta">この内容で文を作る</a>` : ""}</div></div></section>` : ""}
 
     ${T.has("works") ? `<section id="works" class="works"><h2>${br(S.works.heading)}</h2><ul>${T.items("works").map((w) => `<li>${T.open({ ...w, meta: [w.by, w.length].filter(Boolean).join("　") }, `<i>${esc(w.kind)}</i><b>${esc(w.title)}</b><span>${esc(w.by)}</span><em>${esc(w.length)}</em>`)}</li>`).join("")}</ul></section>` : ""}
 

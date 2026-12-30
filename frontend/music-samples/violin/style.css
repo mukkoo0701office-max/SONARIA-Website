@@ -103,8 +103,8 @@ footer{padding:clamp(60px,8vw,120px) 0 0;overflow:hidden}
 :root{--bar:60px}
 .bar{padding:0}.bar nav{margin:0;padding:0 8px}
 .top1{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;padding:0}
-.port{grid-area:1/1;height:min(78svh,660px);margin:0 0 0 24vw}
-.port::before{background:linear-gradient(90deg,var(--base),transparent 26%),linear-gradient(0deg,var(--base),transparent 26%)}
+.port{grid-area:1/1;height:min(78svh,660px);margin:44px 0 0 24vw}
+.port::before{background:linear-gradient(90deg,var(--base),transparent 26%),linear-gradient(0deg,var(--base),transparent 26%),linear-gradient(180deg,var(--base),transparent 5%)}
 .bar::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--base) 30%,transparent);z-index:-1}
 h1{grid-area:1/1;justify-self:start;align-self:start;z-index:2;margin:0 0 0 14px;padding-top:calc(var(--bar) + 8px)}
 h1 b{font-size:min(24vw,13.5svh);text-shadow:0 0 24px var(--base)}

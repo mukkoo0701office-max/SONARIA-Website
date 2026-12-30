@@ -3,7 +3,10 @@
  * content.js の内容（window.SITE）を読み、色・写真・日付・詳細の小窓・横送りをまとめて受け持ちます。
  */
 (() => {
-  const S = window.SITE;
+  // 「第3番」「1,000円」「夜想曲」のような短いまとまりは、途中で行を変えない（見えない印でつなぐ）
+  const TIE = "\u2060", tie = (v) => typeof v === "string" ? (/^(images\/|https?:|#)/.test(v) ? v : v.replace(/第\d+(?:番|楽章|組曲|回)|[\d,]+円|「[^」\n]{2,9}」/g, (m) => [...m].join(TIE))) : Array.isArray(v) ? v.map(tie) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tie(x)])) : v;
+  const untie = (v) => String(v).replaceAll(TIE, "");
+  const S = tie(window.SITE);
   const T = (window.T = { S }), store = [];
   const root = document.documentElement;
   T.$ = (q, r = document) => r.querySelector(q);
@@ -155,7 +158,7 @@
     const two = (n) => String(n).padStart(2, "0"), d = T.date(e.date);
     const day = (n) => { const x = new Date(d.y, d.m - 1, d.d + n); return `${x.getFullYear()}${two(x.getMonth() + 1)}${two(x.getDate())}`; };
     const at = (v, plus = 0) => { const [h, m] = v.split(":").map(Number), k = h + plus; return `;TZID=Asia/Tokyo:${day(Math.floor(k / 24))}T${two(k % 24)}${two(m || 0)}00`; };
-    const q = (v) => T.list(v).join("\n").replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+    const q = (v) => untie(T.list(v).join("\n")).replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
     const when = e.time ? [`DTSTART${at(e.time)}`, `DTEND${e.end ? at(e.end) : at(e.time, 2)}`] : [`DTSTART;VALUE=DATE:${day(0)}`, `DTEND;VALUE=DATE:${day(1)}`];
     const id = [...T.flat(e.title)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//site//ja", "BEGIN:VTIMEZONE", "TZID:Asia/Tokyo", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0900", "TZOFFSETTO:+0900", "END:STANDARD", "END:VTIMEZONE", "BEGIN:VEVENT",
@@ -196,7 +199,7 @@
     `<div class="letter" id="${id}"><h3>${T.esc(heading)}</h3><pre aria-live="polite">${T.esc(hint)}</pre><p class="lb"><button type="button" class="btn copy">この文をコピーする</button>${S.business.email ? `<a class="btn mail" href="mailto:${T.esc(S.business.email)}">メールで送る</a>` : ""}</p>${S.site.sample ? `<p class="ln">見本なので、どこにも送信されません。公開するときに、受け取るメールやフォームにつなぎます。</p>` : ""}</div>`;
   T.write = (id, lines, subject = "") => {
     const b = document.getElementById(id); if (!b) return;
-    const t = lines.filter(Boolean).join("\n"), m = T.$(".mail", b); T.$("pre", b).textContent = t;
+    const t = untie(lines.filter(Boolean).join("\n")), m = T.$(".mail", b); T.$("pre", b).textContent = t;
     if (m) m.href = `mailto:${S.business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(t)}`;
   };
   document.addEventListener("click", async (e) => {
@@ -215,7 +218,7 @@
   };
 
   // 文字の量に合わせて大きさを決めるための数（全角＝1、半角＝0.6）
-  const wide = (s) => [...s].reduce((n, c) => n + (c.charCodeAt(0) < 256 ? 0.6 : 1), 0);
+  const wide = (s) => [...untie(s)].reduce((n, c) => n + (c.charCodeAt(0) < 256 ? 0.6 : 1), 0);
   T.fit = (v) => { const l = String(v || "").split("\n"); return `--l:${l.length};--k:${Math.max(1, ...l.map(wide)).toFixed(1)}`; };
   T.big = () => `<p class="big" aria-hidden="true" translate="no" style="${T.fit(S.site.name)}">${T.esc(S.site.name)}</p>`;
   T.name = () => `<a class="name" href="#top" style="${T.fit(S.site.name)}"><b translate="no">${T.esc(S.site.name)}</b>${S.site.nameSub ? `<i translate="no">${T.esc(S.site.nameSub)}</i>` : ""}</a>`;

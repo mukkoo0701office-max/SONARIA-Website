@@ -40,13 +40,13 @@ window.SITE = {
   // place に使える言葉：1vn 2vn va vc cb fl ob cl fg hr tp tb tu timp perc harp
   seats: {
     nav: "席を選ぶ",
-    heading: "どの席に、\n座りますか。",
+    heading: "座席図と\n募集中の席",
     lead: "色の抜けた席が、いま空いています。",
     items: [
       { place: "1vn", name: "第1バイオリン", seats: 12, open: 2, body: "主旋律を弾くことが多い席です。ポジション移動ができる方。後ろの席から始められます。" },
       { place: "2vn", name: "第2バイオリン", seats: 10, open: 4, body: "内側からリズムと和音を作ります。久しぶりに弾く方は、この席から始める方が多いです。" },
       { place: "va", name: "ビオラ", seats: 8, open: 3, body: "バイオリンから持ち替える方も歓迎します。楽器は1本お貸しできます。" },
-      { place: "vc", name: "チェロ", seats: 8, open: 1, body: "ヘ音記号が読めて、4の指まで届く方。椅子とエンドピンの台は練習場にあります。" },
+      { place: "vc", name: "チェロ", seats: 8, open: 1, body: "ヘ音記号が読めて、第4ポジションまで弾ける方。椅子とエンドピンの台は練習場にあります。" },
       { place: "cb", name: "コントラバス", seats: 4, open: 2, body: "楽器は練習場に2本あります。手ぶらで通えます。" },
       { place: "fl", name: "フルート", seats: 3, open: 0, body: "いまは満席です。空いたときに、お知らせを受け取れます。" },
       { place: "ob", name: "オーボエ", seats: 2, open: 1, body: "2番オーボエを探しています。演奏会ごとの参加もご相談ください。" },
@@ -63,7 +63,7 @@ window.SITE = {
   // ---------- 公演・行事の予定（過ぎた物は後ろへ回ります） ----------
   events: {
     nav: "練習日",
-    heading: "見に来る日を、\n決める。",
+    heading: "練習と本番の\n日にち",
     items: [
       { kind: "練習", date: "2027-01-17", time: "13:00", end: "17:00", title: "交響曲 第7番、第1・第2楽章", place: "七つ丘市民館 大ホール", open: true, body: "弦の分奏の後、全員で合わせます。見学は14:30からが聴きやすいです。", url: "" },
       { kind: "練習", date: "2027-01-24", time: "13:00", end: "17:00", title: "『フィンランディア』と交響曲の終楽章", place: "七つ丘市民館 大ホール", open: true, body: "金管と打楽器がそろう日です。一緒に弾いてみることもできます。", url: "" },
@@ -73,7 +73,7 @@ window.SITE = {
   },
   rules: {
     nav: "団のこと",
-    heading: "入る前に、\n知りたいこと。",
+    heading: "入団の案内",
     image: "images/timpani.jpg",
     alt: "銅の釜のティンパニと、二本のばち",
     items: [
