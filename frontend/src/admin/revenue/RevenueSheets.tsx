@@ -8,11 +8,10 @@ import { fmtDate, fmtMoney } from "../i18n";
 import { adminRoutes, buttonDanger, buttonPrimary, buttonSecondary, Field, inputClass, Modal } from "../ui";
 import type { RevenueCategory, RevenueRow, RevenueWaiting } from "../types";
 import { revenueCopy } from "./copy";
-import { parseYen } from "./months";
+import { parseYen, validDay } from "./months";
 
 const categories: RevenueCategory[] = ["lesson", "performance", "recording", "bowing", "web", "advisory", "other"];
 const input = `${inputClass} min-h-[44px] text-[16px]`;
-const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 /** 保存の共通の動き（押している間は止める・失敗したら理由を出す） */
 function useSave(onDone: () => void) {
@@ -81,12 +80,12 @@ export function EntrySheet({ row, today, defaultDay, onClose, onDone }: { row: R
   const value = parseYen(amount);
   // 入金日を触っていなければ、その日に受け取ったものとする
   const paidDay = paidOn || day;
-  const valid = isDay(day) && day <= today && !!title.trim() && value !== null && value > 0 && (!paid || isDay(paidDay));
+  const valid = validDay(day, today) && !!title.trim() && value !== null && value > 0 && (!paid || validDay(paidDay, today));
   return (
     <Modal open title={row ? c.editTitle : c.addTitle} onClose={onClose}>
       <div className="grid gap-3">
         {!row && <p className="text-[13px] text-muted">{c.addHelp}</p>}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field label={c.day} htmlFor="rv-day">
             <input id="rv-day" type="date" value={day} max={today} onChange={(e) => setDay(e.target.value)} className={input} />
           </Field>
@@ -114,7 +113,7 @@ export function EntrySheet({ row, today, defaultDay, onClose, onDone }: { row: R
   );
 }
 
-/** レッスンの金額と入金を直す。予約の金額（領収書などで使う）は変えず、収益の額だけを直す */
+/** レッスン・月謝の金額と入金を直す。予約の金額（領収書などで使う）は変えず、収益の額だけを直す */
 export function LessonSheet({ row, today, onClose, onDone }: { row: RevenueRow; today: string; onClose: () => void; onDone: () => void }) {
   const { locale, repo } = useAdmin();
   const c = revenueCopy(locale);
@@ -142,8 +141,12 @@ export function LessonSheet({ row, today, onClose, onDone }: { row: RevenueRow; 
           </p>
         )}
         {row.paidBy === "receipt" ? <p className="text-[13px] text-muted">{c.byReceipt}</p> : <PaidFields paid={paid} paidOn={paidOn} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />}
-        <SaveRow busy={busy} disabled={value === null || value > 10_000_000 || (paid && !isDay(paidOn))} error={error} onSave={() => run(() => repo!.revenue.setLesson(row.ref, value === auto ? null : value, row.paidBy !== "receipt" && paid ? paidOn : null))} />
-        {row.linkId && <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(row.linkId)}`} className={`${buttonSecondary} min-h-[44px] text-center`}>{c.openBooking}</Link>}
+        <SaveRow busy={busy} disabled={value === null || value > 10_000_000 || (paid && !validDay(paidOn, today))} error={error} onSave={() => {
+          const next = value === auto ? null : value;
+          const on = row.paidBy !== "receipt" && paid ? paidOn : null;
+          void run(() => (row.source === "monthly" ? repo!.revenue.setMonthly(row.ref, row.day.slice(0, 7), next, on) : repo!.revenue.setLesson(row.ref, next, on)));
+        }} />
+        {row.linkId && <Link href={`${row.source === "monthly" ? adminRoutes.students : adminRoutes.lessons}detail/?id=${encodeURIComponent(row.linkId)}`} className={`${buttonSecondary} flex min-h-[44px] items-center justify-center`}>{row.source === "monthly" ? c.openStudent : c.openBooking}</Link>}
       </div>
     </Modal>
   );
@@ -179,7 +182,7 @@ export function RecordSheet({ item, today, onClose, onDone }: { item: RevenueWai
           <input id="rv-amount" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className={`${input} tabular-nums`} />
         </Field>
         <PaidFields paid={paid} paidOn={paidDay} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />
-        <SaveRow busy={busy} disabled={!isDay(day) || day > today || value === null || value > 10_000_000 || (paid && !isDay(paidDay))} error={error} onSave={() => run(() => repo!.revenue.recordLesson(item.requestId, day, value!, paid ? paidDay : null))} />
+        <SaveRow busy={busy} disabled={!validDay(day, today) || value === null || value > 10_000_000 || (paid && !validDay(paidDay, today))} error={error} onSave={() => run(() => repo!.revenue.recordLesson(item.requestId, day, value!, paid ? paidDay : null))} />
       </div>
     </Modal>
   );

@@ -22,6 +22,9 @@ export function createSupabaseRevenueRepo(): RevenueRepo {
     async setLesson(bookingId, amount, paidOn) {
       await call("admin_revenue_set_lesson", { p_booking: bookingId, p_amount: amount, p_paid_on: paidOn });
     },
+    async setMonthly(studentId, month, amount, paidOn) {
+      await call("admin_revenue_set_monthly", { p_student: studentId, p_month: `${month}-01`, p_amount: amount, p_paid_on: paidOn });
+    },
     async saveEntry(id, key, v) {
       await call("admin_revenue_save_entry", { p_id: id, p_key: key, p_day: v.day, p_category: v.category, p_title: v.title, p_amount: v.amount, p_paid_on: v.paidOn });
     },

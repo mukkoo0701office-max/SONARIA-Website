@@ -254,7 +254,8 @@ export type ReplyTemplate = { id: string; name: Record<Locale, string>; subject:
 export type RevenueCategory = "lesson" | "bowing" | "recording" | "performance" | "web" | "advisory" | "other";
 /** 収益 1 件（数え方の正本はデータベースの private.revenue_rows。決定 0042） */
 export type RevenueRow = {
-  source: "lesson" | "payment" | "invoice" | "manual";
+  source: "lesson" | "monthly" | "payment" | "invoice" | "manual";
+  /** その行の id（月謝は生徒の id。月と組で 1 件） */
   ref: string;
   /** この日の月に入る（レッスンは済んだ日、支払いは入金日。日本時間） */
   day: ISODate;
@@ -267,10 +268,10 @@ export type RevenueRow = {
   paid: boolean;
   paidOn: ISODate | null;
   paidBy: "mark" | "receipt" | "payment" | null;
-  note: "first" | "monthly" | "monthly_included" | "ticket" | "cancel_charged" | "refunded_part" | null;
-  /** レッスンの自動の金額（直した額を戻すとき） */
+  note: "first" | "monthly" | "monthly_included" | "ticket" | "no_price" | "cancel_charged" | "refunded_part" | null;
+  /** レッスン・月謝の自動の金額（直した額を戻すとき） */
   autoAmount: number | null;
-  /** レッスンは予約申請、支払いは案件、請求書は契約の id */
+  /** レッスンは予約申請、月謝は生徒、支払いは案件、請求書は契約の id */
   linkId: string | null;
 };
 /** 日が決まらないまま、希望日が全部過ぎた予約申請 */

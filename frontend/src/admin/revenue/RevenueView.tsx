@@ -38,7 +38,8 @@ export default function RevenueView() {
     data.reload();
   };
 
-  async function markMonth(month: string) {
+  async function markMonth(month: string, n: number) {
+    if (!window.confirm(c.markAsk(monthName(month, c.monthLabel), n))) return;
     setBusy(true);
     setFailed(false);
     try {
@@ -64,7 +65,8 @@ export default function RevenueView() {
                 <ul className="divide-y divide-line">
                   {d.waiting.map((w) => (
                     <li key={w.requestId} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                      <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(w.requestId)}`} aria-label={`${c.waitingOpen}: ${w.name}`} className="min-w-0 text-[15px] text-navy underline">
+                      <Link href={`${adminRoutes.lessons}detail/?id=${encodeURIComponent(w.requestId)}`} className="inline-flex min-h-[44px] min-w-0 flex-wrap items-center gap-x-2 text-[15px] text-navy underline">
+                        <span className="sr-only">{c.waitingOpen}: </span>
                         {w.name} <span className="tabular-nums">{w.days.map(md).join(locale === "ja" ? "、" : ", ")}</span>
                       </Link>
                       <button type="button" className={`${buttonSecondary} min-h-[44px]`} onClick={() => setSheet({ kind: "record", item: w })}>{c.waitingDo}</button>
@@ -93,19 +95,20 @@ export default function RevenueView() {
                         className="grid min-h-[52px] w-full grid-cols-[1fr_auto_auto] items-center gap-x-3 text-left tabular-nums hover:bg-paper"
                       >
                         <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[15px]">
-                          <span aria-hidden="true" className={`inline-block text-[11px] text-muted ${on ? "rotate-90" : ""}`}>▶</span>
+                          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`flex-none text-muted ${on ? "rotate-90" : ""}`}><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                           {monthName(m.month, c.monthLabel)}
                           {m.month === now && <span className="text-[12px] text-muted">{c.current}</span>}
                         </span>
                         <span className="min-w-[84px] text-right text-[17px] font-bold">
+                          <span className="sr-only">{c.total} </span>
                           {fmtMoney(m.total, locale)}
                           {m.usd > 0 && <span className="block text-[12px] font-normal text-muted">{c.usd(usdText(m.usd, locale))}</span>}
                         </span>
-                        <span className="min-w-[76px] text-right text-[14px] text-muted">{fmtMoney(m.paid, locale)}</span>
+                        <span className="min-w-[76px] text-right text-[14px] text-muted"><span className="sr-only">{c.paid} </span>{fmtMoney(m.paid, locale)}</span>
                       </button>
                       {on && (
                         <div id={`rv-${m.month}`} className="mb-3 rounded-control bg-paper px-3 py-2">
-                          <MonthRows m={m} busy={busy} upcoming={m.month === now ? d.upcoming : 0} onEdit={(row) => setSheet({ kind: row.source === "manual" ? "entry" : "lesson", row })} onMark={() => markMonth(m.month)} />
+                          <MonthRows m={m} busy={busy} upcoming={m.month === now ? d.upcoming : 0} onEdit={(row) => setSheet({ kind: row.source === "manual" ? "entry" : "lesson", row })} onMark={(n) => markMonth(m.month, n)} />
                         </div>
                       )}
                     </li>
@@ -145,7 +148,7 @@ export default function RevenueView() {
 }
 
 /** 1 か月の内訳。レッスンと手入力は押すと直せる。支払いは案件へ */
-function MonthRows({ m, busy, upcoming, onEdit, onMark }: { m: RevenueMonth; busy: boolean; upcoming: number; onEdit: (row: RevenueRow) => void; onMark: () => void }) {
+function MonthRows({ m, busy, upcoming, onEdit, onMark }: { m: RevenueMonth; busy: boolean; upcoming: number; onEdit: (row: RevenueRow) => void; onMark: (n: number) => void }) {
   const { locale } = useAdmin();
   const c = revenueCopy(locale);
   const cats = byCategory(m.rows);
@@ -156,7 +159,7 @@ function MonthRows({ m, busy, upcoming, onEdit, onMark }: { m: RevenueMonth; bus
       <span className="min-w-0 flex-1">
         <span className="block break-words">{r.title}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
-          {[c.category[r.category], r.note && c.note[r.note], r.source === "manual" && c.manual, r.source === "lesson" && r.autoAmount !== null && r.amount !== r.autoAmount && c.edited].filter(Boolean).join("・")}
+          {[c.category[r.category], r.note && c.note[r.note], r.source === "manual" && c.manual, r.autoAmount !== null && r.amount !== r.autoAmount && c.edited].filter(Boolean).join("・")}
           {r.amount > 0 && <Badge tone={r.paid ? "good" : "neutral"}>{r.paid ? c.isPaid : c.notRecorded}</Badge>}
         </span>
       </span>
@@ -172,16 +175,16 @@ function MonthRows({ m, busy, upcoming, onEdit, onMark }: { m: RevenueMonth; bus
       <ul className="divide-y divide-line">
         {m.rows.map((r) => (
           <li key={`${r.source}-${r.ref}`}>
-            {r.source === "lesson" || r.source === "manual" ? (
+            {r.source !== "payment" && r.source !== "invoice" ? (
               <button type="button" onClick={() => onEdit(r)} className={`${cls} hover:bg-card`}>{line(r)}</button>
             ) : (
-              <Link href={r.source === "payment" && r.linkId ? adminRoutes.inquiry(r.linkId) : adminRoutes.advisory} aria-label={`${r.source === "payment" ? c.openCase : c.openContract}: ${r.title}`} className={`${cls} hover:bg-card`}>{line(r)}</Link>
+              <Link href={r.source === "payment" && r.linkId ? adminRoutes.inquiry(r.linkId) : adminRoutes.advisory} className={`${cls} hover:bg-card`}><span className="sr-only">{r.source === "payment" ? c.openCase : c.openContract}: </span>{line(r)}</Link>
             )}
           </li>
         ))}
       </ul>
       {unrecorded > 0 && (
-        <button type="button" disabled={busy} onClick={onMark} className={`${buttonSecondary} my-2 min-h-[44px] w-full sm:w-auto`}>{c.markMonth(unrecorded)}</button>
+        <button type="button" disabled={busy} onClick={() => onMark(unrecorded)} className={`${buttonSecondary} my-2 min-h-[44px] w-full sm:w-auto`}>{c.markMonth(unrecorded)}</button>
       )}
     </>
   );

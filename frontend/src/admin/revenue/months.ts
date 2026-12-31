@@ -46,6 +46,9 @@ export function byCategory(rows: readonly RevenueRow[]): { category: RevenueCate
   return [...map].map(([category, total]) => ({ category, total })).filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
 }
 
+/** 入れてよい日か（今日まで。打ち間違いの古すぎる年は断る。サーバーの private.revenue_check_day と同じ） */
+export const validDay = (day: string, today: string) => /^\d{4}-\d{2}-\d{2}$/.test(day) && day >= "2000-01-01" && day <= today;
+
 /** 入力の文字から金額（円の整数）を読む。読めなければ null */
 export function parseYen(text: string): number | null {
   const s = text.normalize("NFKC").replace(/[,¥円\s]/g, "");

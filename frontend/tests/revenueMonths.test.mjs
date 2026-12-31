@@ -1,7 +1,7 @@
 // 月ごとの収益（決定 0042）の画面側の足し算。どれを収益に数えるかはデータベース側（supabase/tests/monthly_revenue.test.sql）で確かめる
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byCategory, parseYen, revenueMonths } from "../src/admin/revenue/months.ts";
+import { byCategory, parseYen, revenueMonths, validDay } from "../src/admin/revenue/months.ts";
 
 const row = (day, amount, o = {}) => ({ source: "lesson", ref: day + amount, day, category: "lesson", title: "架空", amount, currency: "JPY", paid: false, paidOn: null, paidBy: null, note: null, autoAmount: amount, linkId: null, ...o });
 
@@ -35,4 +35,9 @@ test("金額の入力は、全角・コンマ・円を付けても読める。�
   assert.equal(parseYen("¥12,000"), 12000);
   assert.equal(parseYen("0"), 0);
   for (const bad of ["", "-1", "1.5", "六千", "12345678901"]) assert.equal(parseYen(bad), null);
+});
+
+test("先の日付と、打ち間違いの古すぎる年は入れられない", () => {
+  assert.equal(validDay("2027-01-01", "2027-01-01"), true);
+  for (const bad of ["2027-01-02", "0202-12-03", "", "2026-1-1"]) assert.equal(validDay(bad, "2027-01-01"), false);
 });

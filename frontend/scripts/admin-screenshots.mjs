@@ -150,7 +150,7 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     check(`${vp}: a month on the home opens its breakdown`, (await panel.locator("li").count()) >= 5);
     await shot(page, `${vp}-revenue-month`);
     const head = page.locator(`button[aria-controls="rv-${month}"]`);
-    const yenOf = async (i) => Number((await head.locator(":scope > span").nth(i).innerText()).split("\n")[0].replace(/[^0-9]/g, ""));
+    const yenOf = async (i) => Number((/[0-9][0-9,]*/.exec(await head.locator(":scope > span").nth(i).innerText())?.[0] ?? "").replaceAll(",", ""));
     const [total0, paid0] = [await yenOf(1), await yenOf(2)];
     check(`${vp}: revenue and received are shown apart`, total0 > paid0 && paid0 > 0, `${total0} / ${paid0}`);
     // レッスンの金額を直す
@@ -161,7 +161,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.locator("dialog[open]").waitFor({ state: "hidden" });
     await page.waitForTimeout(500);
     check(`${vp}: editing a lesson amount updates the month`, (await yenOf(1)) === total0 + 2000, String(await yenOf(1)));
-    // 未記録をまとめて入金済みに
+    // 未記録をまとめて入金済みに（確認を 1 回はさむ）
+    page.once("dialog", (x) => void x.accept());
     await panel.locator("button", { hasText: "まとめて入金済みにする" }).click();
     await page.waitForTimeout(600);
     check(`${vp}: marking the month as received fills the received column`, (await yenOf(2)) === (await yenOf(1)), `${await yenOf(1)} / ${await yenOf(2)}`);

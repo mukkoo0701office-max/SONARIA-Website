@@ -21,7 +21,7 @@ export function createDemoRevenueRepo(): RevenueRepo {
   const paid = (r: RevenueRow, by: RevenueRow["paidBy"] = "mark"): RevenueRow => ({ ...r, paid: true, paidOn: r.day, paidBy: by });
   const all: RevenueRow[] = [];
   for (let n = 5; n >= 0; n--) {
-    all.push(row({ day: at(n, 4), title: "デモ 花子", amount: 20000, note: "monthly" }), row({ day: at(n, 18), title: "デモ 花子", amount: 0, note: "monthly_included" }), row({ day: at(n, 9), title: "デモ 次郎", amount: 6000 }));
+    all.push(row({ source: "monthly", ref: "st-a", linkId: "st-a", autoAmount: 20000, day: at(n, 4), title: "デモ 花子", amount: 20000, note: "monthly" }), row({ day: at(n, 4), title: "デモ 花子", amount: 0, note: "monthly_included" }), row({ day: at(n, 18), title: "デモ 花子", amount: 0, note: "monthly_included" }), row({ day: at(n, 9), title: "デモ 次郎", amount: 6000 }));
     if (n % 2 === 0) all.push(row({ day: at(n, 23), title: "デモ 次郎", amount: 6000 }));
     if (n === 4 || n === 1) all.push(row({ source: "payment", category: "recording", day: at(n, 12), title: "デモ 録音の依頼", amount: 9000, linkId: "demo-inq-2" }));
     if (n === 3) all.push(row({ source: "manual", category: "performance", day: at(n, 15), title: "デモ 演奏の謝礼", amount: 30000 }));
@@ -45,6 +45,10 @@ export function createDemoRevenueRepo(): RevenueRepo {
       const r = rows.find((x) => x.ref === id);
       if (!r) throw new Error("not_found");
       edit(id, { amount: amount ?? r.autoAmount ?? 0, ...mark(paidOn) });
+      await wait(null);
+    },
+    async setMonthly(studentId, month, amount, paidOn) {
+      rows = rows.map((r) => (r.source === "monthly" && r.ref === studentId && r.day.startsWith(month) ? { ...r, amount: amount ?? r.autoAmount ?? 0, ...mark(paidOn) } : r));
       await wait(null);
     },
     async saveEntry(id, key, v) {

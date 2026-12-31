@@ -78,8 +78,14 @@ select pg_temp.ok('キャンセル料なしの取り消しは入らない', pg_t
 select pg_temp.ok('キャンセル料ありは、その日が過ぎたら入る', pg_temp.amount('charged') = 5000 and pg_temp.r('charged') ->> 'note' = 'cancel_charged' and pg_temp.amount('charged_future') is null);
 select pg_temp.ok('テストは入らない', pg_temp.amount('test') is null);
 select pg_temp.ok('初回は 1,000 円', pg_temp.amount('first') = 1000 and pg_temp.r('first') ->> 'note' = 'first');
-select pg_temp.ok('月謝は、その月の最初のレッスンに 1 か月分（割引を引く）、残りは 0', pg_temp.amount('m1') = 18000 and pg_temp.amount('m2') = 0 and pg_temp.amount('m3') = 18000);
+create or replace function pg_temp.fee(p_month text) returns jsonb language sql as $$ select to_jsonb(r) from private.revenue_rows() r where r.source = 'monthly' and r.ref = pg_temp.s('monthly') and to_char(r.day, 'YYYY-MM') = p_month $$;
+create or replace function pg_temp.month_sum(p_month text) returns bigint language sql as $$ select coalesce(sum(r.amount), 0) from private.revenue_rows() r where r.title = '収益 月謝' and to_char(r.day, 'YYYY-MM') = p_month $$;
+select pg_temp.ok('月謝は、その月に 1 か月分を 1 行（割引を引く）。レッスンの行は 0', (pg_temp.fee('2026-11') ->> 'amount')::int = 18000 and pg_temp.fee('2026-11') ->> 'day' = '2026-11-05' and pg_temp.amount('m1') = 0 and pg_temp.amount('m2') = 0
+  and pg_temp.month_sum('2026-11') = 18000 and pg_temp.month_sum('2026-12') = 18000 and pg_temp.fee('2026-10') is null);
 select pg_temp.ok('回数券は 1 回分の単価', pg_temp.amount('t1') = 5000);
+insert into s values ('ticket0', pg_temp.student('収益 単価なし', 'ticket', null, null, 0));
+select pg_temp.book('t0', pg_temp.s('ticket0'), '2026-11-06 15:00+09', 'held', 0);
+select pg_temp.ok('単価の無い回数券は、単価なしと分かる', pg_temp.r('t0') ->> 'note' = 'no_price' and pg_temp.amount('t0') = 0 and pg_temp.r('t1') ->> 'note' = 'ticket');
 select pg_temp.ok('実施済みにしないまま削除した予約は入らない。実施済みは削除しても残る', pg_temp.amount('del_booked') is null and pg_temp.amount('del_held') = 5000);
 select pg_temp.ok('入金の記録が無ければ未記録', (pg_temp.r('past') ->> 'paid')::boolean is false);
 
@@ -118,11 +124,12 @@ select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d2
 select pg_temp.fails('管理人でなければ読めない', $q$ select public.admin_revenue() $q$, 'not_admin');
 select pg_temp.fails('管理人でなければ足せない', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), '2026-11-01', 'lesson', 'x', 1, null) $q$, 'not_admin');
 select pg_temp.fails('管理人でなければ直せない', $q$ select public.admin_revenue_set_lesson((select bid from b where k = 'past'), 1, null) $q$, 'not_admin');
+select pg_temp.fails('管理人でなければ月謝を直せない', $q$ select public.admin_revenue_set_monthly(pg_temp.s('monthly'), '2026-11-01', 1, null) $q$, 'not_admin');
 select pg_temp.fails('管理人でなければ消せない', $q$ select public.admin_revenue_delete_entry(gen_random_uuid()) $q$, 'not_admin');
 select pg_temp.fails('管理人でなければ印を付けられない', $q$ select public.admin_revenue_mark_month_paid('2026-11-01') $q$, 'not_admin');
 select pg_temp.fails('管理人でなければ記録できない', $q$ select public.admin_revenue_record_lesson(gen_random_uuid(), '2026-11-01', 1, null) $q$, 'not_admin');
 set local role authenticated;
-select pg_temp.ok('管理人でなければ、足した分の表は空に見える', (select count(*) from public.revenue_entries) = 0);
+select pg_temp.ok('管理人でなければ、足した分の表は空に見える', (select count(*) from public.revenue_entries) = 0 and (select count(*) from public.revenue_monthly_fees) = 0);
 select pg_temp.fails('ログインしていても、表に直接は書けない', $q$ insert into public.revenue_entries (day, category, title, amount, request_key) values ('2026-11-01', 'lesson', 'x', 1, gen_random_uuid()) $q$, 'permission denied');
 reset role;
 set local role anon;
@@ -139,12 +146,33 @@ select pg_temp.ok('自動の金額・未記録に戻せる', pg_temp.amount('pas
 select pg_temp.fails('収益に入っていない予約は直せない', $q$ select public.admin_revenue_set_lesson((select bid from b where k = 'future'), 1, null) $q$, 'not_found');
 select pg_temp.fails('マイナスの金額は断る', $q$ select public.admin_revenue_set_lesson((select bid from b where k = 'past'), -1, null) $q$, 'invalid_amount');
 
+select pg_temp.fails('先の入金日は断る', $q$ select public.admin_revenue_set_lesson((select bid from b where k = 'past'), null, (now() at time zone 'Asia/Tokyo')::date + 1) $q$, 'future_day');
+
+-- ── 月謝: 入金の印と直した額は、あとからレッスンが増えても減っても動かない ──
+select public.admin_revenue_set_monthly(pg_temp.s('monthly'), '2026-12-15', null, '2026-12-03');
+select pg_temp.ok('月謝を入金済みにできる', (pg_temp.fee('2026-12') ->> 'paid')::boolean and pg_temp.month_sum('2026-12') = 18000);
+select pg_temp.book('m0', pg_temp.s('monthly'), '2026-12-01 15:00+09', 'held', 0);
+select pg_temp.ok('前の日のレッスンを足しても、入金済みのまま・額も同じ', (pg_temp.fee('2026-12') ->> 'paid')::boolean and pg_temp.month_sum('2026-12') = 18000);
+update public.lesson_contracts set monthly_fee = 30000 where student_id = pg_temp.s('monthly');
+select pg_temp.ok('入金済みの月は、契約が変わっても額が変わらない。ほかの月は契約どおり', pg_temp.month_sum('2026-12') = 18000 and pg_temp.month_sum('2026-11') = 28000);
+update public.lesson_contracts set monthly_fee = 20000 where student_id = pg_temp.s('monthly');
+update public.lesson_bookings set status = 'cancelled' where id in (select bid from b where k in ('m0', 'm3'));
+select pg_temp.ok('レッスンが全部取り消しになっても、受け取った月謝は残る', (pg_temp.fee('2026-12') ->> 'paid')::boolean and pg_temp.month_sum('2026-12') = 18000);
+update public.lesson_bookings set status = 'held' where id in (select bid from b where k in ('m0', 'm3'));
+select public.admin_revenue_set_monthly(pg_temp.s('monthly'), '2026-12-01', 15000, null);
+select pg_temp.ok('月謝の額を直せる（二重にならない）', pg_temp.month_sum('2026-12') = 15000 and (pg_temp.fee('2026-12') ->> 'auto_amount')::int = 18000);
+select public.admin_revenue_set_monthly(pg_temp.s('monthly'), '2026-12-01', null, null);
+select pg_temp.ok('月謝を契約の額に戻せる', pg_temp.month_sum('2026-12') = 18000 and not (pg_temp.fee('2026-12') ->> 'paid')::boolean);
+select pg_temp.fails('レッスンの無い月の月謝は直せない', $q$ select public.admin_revenue_set_monthly(pg_temp.s('monthly'), '2026-09-01', 1, null) $q$, 'not_found');
+
 -- ── 手で足す ──
 create temp table m (id uuid);
 insert into m select public.admin_revenue_save_entry(null, '00000000-0000-4000-8000-0000000000e1', '2026-11-03', 'lesson', ' 収益 手入力 ', 8000, null);
 insert into m select public.admin_revenue_save_entry(null, '00000000-0000-4000-8000-0000000000e1', '2026-11-03', 'lesson', '収益 手入力', 8000, null);
 select pg_temp.ok('2 回押しても 1 件', (select count(distinct id) from m) = 1 and (select count(*) from private.revenue_rows() where source = 'manual' and title = '収益 手入力') = 1);
 select pg_temp.fails('先の日付は断る', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), (now() at time zone 'Asia/Tokyo')::date + 1, 'lesson', 'x', 1, null) $q$, 'future_day');
+select pg_temp.fails('古すぎる日付は断る', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), '0202-12-03', 'lesson', 'x', 1, null) $q$, 'invalid');
+select pg_temp.fails('先の入金日は断る（手入力）', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), '2026-11-01', 'lesson', 'x', 1, (now() at time zone 'Asia/Tokyo')::date + 1) $q$, 'future_day');
 select pg_temp.fails('0 円は断る', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), '2026-11-01', 'lesson', 'x', 0, null) $q$, 'invalid');
 select pg_temp.fails('知らない種類は断る', $q$ select public.admin_revenue_save_entry(null, gen_random_uuid(), '2026-11-01', 'stock', 'x', 1, null) $q$, 'invalid');
 select public.admin_revenue_save_entry((select id from m limit 1), null, '2026-11-04', 'performance', '収益 手入力', 9000, null);
@@ -177,14 +205,17 @@ select pg_temp.req('w_open', pg_temp.s('single'), '2026-12-05', (now() at time z
 create or replace function pg_temp.w(p_k text) returns jsonb language sql as $$ select x from jsonb_array_elements(public.admin_revenue() -> 'waiting') x where x ->> 'request_id' = (select rid::text from b where k = p_k) $$;
 select pg_temp.ok('希望日が全部過ぎた申請だけ出す（金額の目安つき）', (pg_temp.w('w1') ->> 'suggested')::int = 1000 and jsonb_array_length(pg_temp.w('w1') -> 'days') = 2
   and (pg_temp.w('w2') ->> 'suggested')::int = 0 and (pg_temp.w('w2') ->> 'monthly')::boolean and pg_temp.w('w3') -> 'suggested' = 'null'::jsonb and pg_temp.w('w_open') is null);
-select pg_temp.fails('先の日では記録できない', $q$ select public.admin_revenue_record_lesson((select rid from b where k = 'w1'), (now() at time zone 'Asia/Tokyo')::date + 1, 1000, null) $q$, 'invalid');
+select pg_temp.fails('先の日では記録できない', $q$ select public.admin_revenue_record_lesson((select rid from b where k = 'w1'), (now() at time zone 'Asia/Tokyo')::date + 1, 1000, null) $q$, 'future_day');
 update b set bid = public.admin_revenue_record_lesson(rid, '2026-12-08', 1000, '2026-12-08') where k = 'w1';
 select pg_temp.ok('記録すると、その日の月の収益に入り、一覧から消える', pg_temp.amount('w1') = 1000 and pg_temp.r('w1') ->> 'note' = 'first' and pg_temp.r('w1') ->> 'day' = '2026-12-08' and (pg_temp.r('w1') ->> 'paid')::boolean and pg_temp.w('w1') is null);
 select pg_temp.ok('申請は確定・希望の予定は消す・生徒へのメールは作らない', (select status from public.lesson_requests where id = (select rid from b where k = 'w1')) = 'confirmed'
   and (select desired from public.calendar_events where uid = 'rev-test-w1') = 'absent' and not exists (select 1 from public.email_notifications where request_id = (select rid from b where k = 'w1')));
 select pg_temp.fails('同じ申請は 2 回記録できない', $q$ select public.admin_revenue_record_lesson((select rid from b where k = 'w1'), '2026-12-08', 1000, null) $q$, 'invalid_state');
 update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-05', 0, null) where k = 'w2';
-select pg_temp.ok('月謝の生徒は 0 円のままで、月謝が 1 か月分入る', pg_temp.amount('w2') = 18000);
+select pg_temp.ok('月謝の生徒は 0 円のまま記録すると、月謝が 1 か月分入る', pg_temp.amount('w2') = 0 and pg_temp.month_sum('2026-10') = 18000);
+select pg_temp.req('w4', pg_temp.s('monthly'), '2026-10-02');
+update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-02', 4000, null) where k = 'w4';
+select pg_temp.ok('月謝の生徒に金額を入れて記録すると、月謝とは別に足す（月謝は減らない）', pg_temp.month_sum('2026-10') = 22000);
 update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-06', 4000, null) where k = 'w3';
 select pg_temp.ok('希望日と違う日・契約の無い生徒でも記録できる', pg_temp.amount('w3') = 4000 and pg_temp.r('w3') ->> 'day' = '2026-10-06');
 update b set bid = public.admin_revenue_record_lesson(rid, (now() at time zone 'Asia/Tokyo')::date, 5000, null) where k = 'w_open';

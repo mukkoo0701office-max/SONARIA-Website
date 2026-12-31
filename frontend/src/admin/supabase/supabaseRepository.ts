@@ -1,6 +1,6 @@
 // 管理画面のデータ窓口（Supabase 版）。public.submissions を管理画面の型（Inquiry・TeacherApplication）に変換する。
 // 接続済み: 問い合わせ・案件（一覧・詳細・状態・既読/返信・メモ・運営側の項目・履歴）、講師申請（一覧・状態）、料金マスタ・金額の確定・決済の記録（読み取り）
-// 未接続: 返信メールの送信・収益・アクセス解析・カレンダー・通知・PDF 保護・広告。
+// 未接続: 通知・PDF 保護・広告（AdSense）。
 //   未接続の項目は空のデータを返す（架空のデータを本番の管理画面に混ぜない）。保存はエラーにする
 
 import { summarizeSalesFunnel } from "@/lib/salesFunnel";

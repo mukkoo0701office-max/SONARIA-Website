@@ -35,9 +35,9 @@ export default function RevenueCard() {
             {months.map((m) => (
               <tr key={m.month}>
                 <th scope="row" className="text-left font-normal">
-                  <Link href={adminRoutes.revenueMonth(m.month)} className="inline-flex min-h-[44px] flex-wrap items-center gap-x-1.5 text-navy underline">
-                    {monthName(m.month, c.monthLabel)}
-                    {m.month === now && <span className="text-[12px] text-muted no-underline">{c.current}</span>}
+                  <Link href={adminRoutes.revenueMonth(m.month)} className="inline-flex min-h-[44px] flex-wrap items-center gap-x-1.5 text-navy">
+                    <span className="underline">{monthName(m.month, c.monthLabel)}</span>
+                    {m.month === now && <span className="text-[12px] text-muted">{c.current}</span>}
                   </Link>
                 </th>
                 <td className="text-right text-[17px] font-bold">
