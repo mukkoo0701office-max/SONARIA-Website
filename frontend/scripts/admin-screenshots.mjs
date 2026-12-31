@@ -18,7 +18,7 @@ async function section(name, fn) {
 
 const browser = await chromium.launch();
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
-const sections = ["dashboard", "inquiries", "calendar", "teachers", "prices", "advisory", "analytics", "videos", "reactions"];
+const sections = ["dashboard", "revenue", "inquiries", "calendar", "teachers", "prices", "advisory", "analytics", "videos", "reactions"];
 
 async function shot(page, name, fullPage = true) {
   await page.waitForTimeout(400);
@@ -133,10 +133,62 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.locator("h1", { hasText: "ホーム" }).waitFor();
   }
   });
+  // 月ごとの収益（2027-01-01。決定 0042）: ホームのいちばん上に月ごとの額、押すとその月の内訳、直す・足す・過ぎた申請の記録
+  await section("revenue", async () => {
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
+    const card = page.locator('section[aria-labelledby="dash-revenue"]');
+    await card.locator("tbody tr").first().waitFor();
+    const box = await card.boundingBox();
+    check(`${vp}: home shows revenue by month on the first screen`, (await card.locator("tbody tr").count()) >= 3 && !!box && box.y + box.height <= viewport.height, JSON.stringify(box));
+    await shot(page, `${vp}-revenue-home`, false);
+    const href = await card.locator("tbody a").nth(1).getAttribute("href");
+    await card.locator("tbody a").nth(1).click();
+    await page.waitForURL(/\/admin\/revenue\/\?m=\d{4}-\d{2}/);
+    const month = /m=(\d{4}-\d{2})/.exec(href ?? "")?.[1] ?? "";
+    const panel = page.locator(`[id="rv-${month}"]`);
+    await panel.locator("li").first().waitFor();
+    check(`${vp}: a month on the home opens its breakdown`, (await panel.locator("li").count()) >= 5);
+    await shot(page, `${vp}-revenue-month`);
+    const head = page.locator(`button[aria-controls="rv-${month}"]`);
+    const yenOf = async (i) => Number((await head.locator(":scope > span").nth(i).innerText()).split("\n")[0].replace(/[^0-9]/g, ""));
+    const [total0, paid0] = [await yenOf(1), await yenOf(2)];
+    check(`${vp}: revenue and received are shown apart`, total0 > paid0 && paid0 > 0, `${total0} / ${paid0}`);
+    // レッスンの金額を直す
+    await panel.locator("li button", { hasText: "デモ 太郎" }).click();
+    await page.locator("dialog[open] #rv-amount").fill("３，０００");
+    await shot(page, `${vp}-revenue-edit`, false);
+    await page.locator("dialog[open] button", { hasText: "保存" }).click();
+    await page.locator("dialog[open]").waitFor({ state: "hidden" });
+    await page.waitForTimeout(500);
+    check(`${vp}: editing a lesson amount updates the month`, (await yenOf(1)) === total0 + 2000, String(await yenOf(1)));
+    // 未記録をまとめて入金済みに
+    await panel.locator("button", { hasText: "まとめて入金済みにする" }).click();
+    await page.waitForTimeout(600);
+    check(`${vp}: marking the month as received fills the received column`, (await yenOf(2)) === (await yenOf(1)), `${await yenOf(1)} / ${await yenOf(2)}`);
+    // 手で足す
+    await page.locator("button", { hasText: "収益を足す" }).click();
+    await page.locator("dialog[open] #rv-day").fill(`${month}-03`);
+    await page.locator("dialog[open] #rv-name").fill("デモ 対面のレッスン");
+    await page.locator("dialog[open] #rv-amount").fill("8000");
+    await shot(page, `${vp}-revenue-add`, false);
+    await page.locator("dialog[open] button", { hasText: "保存" }).click();
+    await page.locator("dialog[open]").waitFor({ state: "hidden" });
+    await page.waitForTimeout(500);
+    check(`${vp}: revenue added by hand counts in its month`, (await yenOf(1)) === total0 + 10000 && (await panel.locator("li", { hasText: "デモ 対面のレッスン" }).count()) === 1, String(await yenOf(1)));
+    // 日を決めないまま過ぎた申請を記録する
+    const waiting = page.locator('section[aria-labelledby="rv-waiting"]');
+    await waiting.locator("button", { hasText: "レッスンをした" }).first().click();
+    await shot(page, `${vp}-revenue-record`, false);
+    await page.locator("dialog[open] button", { hasText: "保存" }).click();
+    await page.locator("dialog[open]").waitFor({ state: "hidden" });
+    await page.waitForTimeout(500);
+    check(`${vp}: a past request can be recorded as a lesson`, (await yenOf(1)) === total0 + 16000 && (await waiting.locator("li").count()) === 1, String(await yenOf(1)));
+    await noOverflow(page, `${vp} revenue open`);
+  });
   await section("inbox", async () => {
-  // ホームの最上段に「やること」（押すとその案件へ）
+  // ホームの「やること」（押すとその案件へ）
   await page.locator('section[aria-labelledby="next-title"] li a').first().waitFor({ timeout: 5000 }).catch(() => {});
-  check(`${vp}: home shows the to-do list first`, (await page.locator("#next-title").innerText()).startsWith("やること") && (await page.locator('section[aria-labelledby="next-title"] li a').count()) > 0);
+  check(`${vp}: home shows the to-do list`, (await page.locator("#next-title").innerText()).startsWith("やること") && (await page.locator('section[aria-labelledby="next-title"] li a').count()) > 0);
   check(`${vp}: demo banner visible`, (await page.locator('[role="note"]', { hasText: "デモデータ" }).count()) === 1);
 
   for (const s of sections) {

@@ -11,9 +11,10 @@ import StandaloneNavBar from "@/components/layout/StandaloneNavBar";
 import { pagePaths } from "@/data/site";
 import { withBasePath } from "@/lib/paths";
 
-// 収益・広告・PDF の保護・通知の設定は、本番でデータの入口が無く動かないので、メニューと画面から外した（2026-12-13 管理画面の整理）
-type Section = "dashboard" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "prices" | "advisory" | "analytics" | "videos" | "reactions" | "mail";
-const sections: Section[] = ["dashboard", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "prices", "advisory", "analytics", "videos", "reactions", "mail"];
+// 広告・PDF の保護・通知の設定は、本番でデータの入口が無く動かないので、メニューと画面から外した（2026-12-13 管理画面の整理）。
+// 収益は、実際の予約と入金から数える画面に作り直して戻した（2027-01-01。決定 0042）
+type Section = "dashboard" | "revenue" | "tour" | "inquiries" | "lessons" | "students" | "calendar" | "teachers" | "prices" | "advisory" | "analytics" | "videos" | "reactions" | "mail";
+const sections: Section[] = ["dashboard", "revenue", "tour", "inquiries", "lessons", "students", "calendar", "teachers", "prices", "advisory", "analytics", "videos", "reactions", "mail"];
 // 毎日使うもの（スマホは画面上のタブ、PC はサイドバーの上段。2026-12-12 運営者の指示で下から上へ移した）
 // スマホのタブは 5 つ（ホーム・案件・カレンダー・生徒・その他）。生徒の情報は生徒の画面に集めるので、よく開く（2026-12-21 運営者の選びで「その他」から上へ）
 const primary: Section[] = ["dashboard", "inquiries", "calendar", "students"];
@@ -21,7 +22,7 @@ const primary: Section[] = ["dashboard", "inquiries", "calendar", "students"];
 // レッスン予約の一覧は「案件」に統合（予約申請の種類で絞り込む）。画面とリンクは残す
 // 顧問・広告枠（Web・AI 顧問の契約と広告枠。docs/payments/ADVISORY_DESIGN.md）は料金の隣に置く
 // メールの設定（文例・署名・自宅の場所）はめったに触らないので「その他」に置く（2026-12-21）
-const secondary: Section[] = ["mail", "prices", "advisory", "teachers", "analytics", "reactions", "videos", "tour"];
+const secondary: Section[] = ["revenue", "mail", "prices", "advisory", "teachers", "analytics", "reactions", "videos", "tour"];
 
 // タブのアイコン（装飾。名前は文字で出す）
 function TabIcon({ s }: { s: Section | "more" }) {

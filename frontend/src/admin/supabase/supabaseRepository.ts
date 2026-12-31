@@ -37,6 +37,7 @@ import { callFunction, rest, signedFileUrl, SupabaseError } from "./client";
 import { createAdvisoryRepo } from "./advisoryRepo";
 import { classifyPath } from "../aggregate";
 import { createSupabaseLessonRepo } from "../lessons/supabaseLessonRepo";
+import { createSupabaseRevenueRepo } from "../revenue/supabaseRevenueRepo";
 
 type Row = {
   id: string;
@@ -381,6 +382,7 @@ export function createSupabaseRepository(): AdminRepository {
   return {
     kind: "server",
     lessons: createSupabaseLessonRepo(),
+    revenue: createSupabaseRevenueRepo(),
     // Web・AI 顧問と広告枠（docs/payments/ADVISORY_DESIGN.md）
     ...createAdvisoryRepo(),
 
@@ -655,7 +657,6 @@ export function createSupabaseRepository(): AdminRepository {
     },
 
     // ── 未接続の機能（空のデータ） ──
-    listRevenue: async () => [],
     // アクセス解析: GA4 Data API（supabase/functions/analytics。GA4 の鍵が未登録なら 503 not_configured → 空・未接続）
     async listAnalytics(fromISO, toISO) {
       try {
