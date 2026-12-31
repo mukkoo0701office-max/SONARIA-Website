@@ -181,7 +181,7 @@ export const it: Dictionary = {
     lead: "App e strumenti sonori creati dal curatore, da usare direttamente nel browser.",
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinque rane saltano e nasce una musica (app in giapponese).", cta: "Gioca", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: cinque rane saltano vicino all’acqua, di notte" },
-      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Un metronomo per il contrattempo, con sei rane (app in giapponese).", cta: "Provalo", thumb: "Pyoko Metro", alt: "Pyoko Metro: sei rane che saltano, una per ogni figura" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Esercita il contrattempo con sei rane (app in giapponese).", cta: "Provalo", thumb: "Pyoko Metro", alt: "Pyoko Metro: sei rane che saltano, una per ogni figura" },
       metronome: { title: "Metronomo", catchCopy: "Tempi da 30 a 300 BPM e un suono di riferimento per accordare.", cta: "Provalo", thumb: "Metronomo", alt: "Metronomo che mostra un tempo di 120" },
     },
   },
