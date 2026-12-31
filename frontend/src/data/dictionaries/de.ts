@@ -181,6 +181,7 @@ export const de: Dictionary = {
     lead: "Klang-Apps und Werkzeuge vom Kurator. Einfach öffnen und direkt im Browser nutzen.",
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Fünf Frösche hüpfen, und Musik entsteht (App auf Japanisch).", cta: "Spielen", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: fünf Frösche hüpfen nachts am Wasser" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Offbeats üben mit sechs Fröschen (App auf Japanisch).", cta: "Ausprobieren", thumb: "Pyoko Metro", alt: "Pyoko Metro: sechs hüpfende Frösche, je einer pro Notenwert" },
       metronome: { title: "Metronom", catchCopy: "Tempi von 30 bis 300 BPM, dazu ein Referenzton zum Stimmen.", cta: "Ausprobieren", thumb: "Metronom", alt: "Metronom mit der Tempoanzeige 120" },
     },
   },

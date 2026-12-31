@@ -48,7 +48,7 @@ def fetch(url):
         return res.read()
 
 
-def build_fonts(html):
+def build_fonts(html, dest=DEST):
     code = re.sub(r"/\*.*?\*/", "", html, flags=re.S)
     chars = "".join(sorted({c for c in code if ord(c) > 0x7F} | {chr(c) for c in range(0x20, 0x7F)}))
     for w in WEIGHTS:
@@ -59,7 +59,7 @@ def build_fonts(html):
         data = fetch(urls[0])
         if data[:4] != b"wOF2":
             stop(f"太さ {w} の書体が woff2 ではありません")
-        (DEST / f"zen-maru-gothic-{w}.woff2").write_bytes(data)
+        (dest / f"zen-maru-gothic-{w}.woff2").write_bytes(data)
 
 
 def ga_script():
@@ -116,4 +116,6 @@ def main():
         print(f"  {f.name} {f.stat().st_size:,} B")
 
 
-main()
+# ぴょこメトロの写し（tools/pyoko-metro/sync.py）も、差し込み・書体・解析の部品をここから使う
+if __name__ == "__main__":
+    main()

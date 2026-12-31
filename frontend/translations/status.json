@@ -12,7 +12,7 @@
       "id": "dictionary",
       "locale": "de",
       "source": "dictionary",
-      "sourceHash": "c0152731c391c51a",
+      "sourceHash": "15786d9445cdae3a",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -720,7 +720,7 @@
       "id": "work:kreisler-march-of-the-toy-soldiers",
       "locale": "de",
       "source": "workText:kreisler-march-of-the-toy-soldiers",
-      "sourceHash": "8716715dbbb8f50a",
+      "sourceHash": "74074bcea408e7cc",
       "status": "published"
     },
     {
@@ -741,7 +741,7 @@
       "id": "work:kreisler-pulcinella",
       "locale": "de",
       "source": "workText:kreisler-pulcinella",
-      "sourceHash": "6344616f0f0d7ff7",
+      "sourceHash": "da6f1824f733d8fe",
       "status": "published"
     },
     {
@@ -1441,7 +1441,7 @@
       "id": "dictionary",
       "locale": "fr",
       "source": "dictionary",
-      "sourceHash": "c0152731c391c51a",
+      "sourceHash": "15786d9445cdae3a",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -2149,7 +2149,7 @@
       "id": "work:kreisler-march-of-the-toy-soldiers",
       "locale": "fr",
       "source": "workText:kreisler-march-of-the-toy-soldiers",
-      "sourceHash": "8716715dbbb8f50a",
+      "sourceHash": "74074bcea408e7cc",
       "status": "published"
     },
     {
@@ -2170,7 +2170,7 @@
       "id": "work:kreisler-pulcinella",
       "locale": "fr",
       "source": "workText:kreisler-pulcinella",
-      "sourceHash": "6344616f0f0d7ff7",
+      "sourceHash": "da6f1824f733d8fe",
       "status": "published"
     },
     {
@@ -2870,7 +2870,7 @@
       "id": "dictionary",
       "locale": "es",
       "source": "dictionary",
-      "sourceHash": "c0152731c391c51a",
+      "sourceHash": "15786d9445cdae3a",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -3578,7 +3578,7 @@
       "id": "work:kreisler-march-of-the-toy-soldiers",
       "locale": "es",
       "source": "workText:kreisler-march-of-the-toy-soldiers",
-      "sourceHash": "8716715dbbb8f50a",
+      "sourceHash": "74074bcea408e7cc",
       "status": "published"
     },
     {
@@ -3599,7 +3599,7 @@
       "id": "work:kreisler-pulcinella",
       "locale": "es",
       "source": "workText:kreisler-pulcinella",
-      "sourceHash": "6344616f0f0d7ff7",
+      "sourceHash": "da6f1824f733d8fe",
       "status": "published"
     },
     {
@@ -4299,7 +4299,7 @@
       "id": "dictionary",
       "locale": "it",
       "source": "dictionary",
-      "sourceHash": "c0152731c391c51a",
+      "sourceHash": "15786d9445cdae3a",
       "status": "published",
       "note": "Claude 訳をそのまま公開（2026-11-28 運営者決定・ネイティブ校閲なし）"
     },
@@ -5007,7 +5007,7 @@
       "id": "work:kreisler-march-of-the-toy-soldiers",
       "locale": "it",
       "source": "workText:kreisler-march-of-the-toy-soldiers",
-      "sourceHash": "8716715dbbb8f50a",
+      "sourceHash": "74074bcea408e7cc",
       "status": "published"
     },
     {
@@ -5028,7 +5028,7 @@
       "id": "work:kreisler-pulcinella",
       "locale": "it",
       "source": "workText:kreisler-pulcinella",
-      "sourceHash": "6344616f0f0d7ff7",
+      "sourceHash": "da6f1824f733d8fe",
       "status": "published"
     },
     {

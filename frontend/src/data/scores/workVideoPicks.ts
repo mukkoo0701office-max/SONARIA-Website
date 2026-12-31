@@ -26,6 +26,6 @@ export const WORK_VIDEO_PICKS: Readonly<Record<string, WorkVideoPick>> = {
   "volkmann-serenade-3": { id: "UCn_Y4ZpZRA" },
   // トーマス・ロジャース（ヴァイオリン）とレジナルド・ロジャース（ピアノ）
   "kreisler-march-of-the-toy-soldiers": { id: "MibHW5So6jI" },
-  // 同じ 2 人。楽譜の題は「Polichinelle」
+  // 同じ 2 人
   "kreisler-pulcinella": { id: "KPARoiBb5Qg" },
 };

@@ -2623,7 +2623,7 @@ async function heroThumbRow(page) {
   });
 }
 
-// 管理人のページの「発明品」と、ぴょこミニマル（/play/pyoko-minimal/）。docs/decisions/0039
+// 管理人のページの「発明品」と、ぴょこミニマル（/play/pyoko-minimal/）・ぴょこメトロ（/play/pyoko-metro/）。docs/decisions/0039・0040
 {
   await section("inventions", async () => {
     for (const [width, height, touch] of [[320, 640, true], [360, 740, true], [390, 844, true], [768, 1024, true], [1280, 900, false]]) {
@@ -2647,14 +2647,14 @@ async function heroThumbRow(page) {
             return title.getBoundingClientRect().top >= box.top && copy.scrollHeight <= copy.clientHeight + 1;
           }),
         );
-        check(`${width}: ${lang} invention banners fit their text`, fits.length === 2 && fits.every(Boolean), JSON.stringify(fits));
+        check(`${width}: ${lang} invention banners fit their text`, fits.length === 3 && fits.every(Boolean), JSON.stringify(fits));
         await page.waitForTimeout(700); // 見出しが浮かび終わるまで
         await block.screenshot({ path: `${outDir}/w${width}-${lang}-inventions.png` });
       }
       await page.goto(`${base}/ja/about/`, { waitUntil: "networkidle" });
       const carousel = page.locator('#inventions [aria-roledescription="carousel"]');
       const order = await carousel.locator("ul li:not([aria-hidden]) button").allInnerTexts();
-      check(`${width}: inventions are in order`, JSON.stringify(order.map((s) => s.trim())) === JSON.stringify(["ぴょこミニマル", "メトロノーム"]), order.join("→"));
+      check(`${width}: inventions are in order`, JSON.stringify(order.map((s) => s.trim())) === JSON.stringify(["ぴょこミニマル", "ぴょこメトロ", "メトロノーム"]), order.join("→"));
       await carousel.scrollIntoViewIfNeeded();
       const box = await carousel.boundingBox();
       const card = await page.locator("article").first().boundingBox();
@@ -2673,7 +2673,7 @@ async function heroThumbRow(page) {
       }
       await page.waitForTimeout(900);
       const now = () => carousel.locator("ul li:not([aria-hidden]) button").evaluateAll((els) => els.findIndex((el) => el.getAttribute("aria-current") === "true") + 1);
-      check(`${width}: inventions move to the metronome`, (await now()) === 2, String(await now()));
+      check(`${width}: inventions move to pyoko metro`, (await now()) === 2, String(await now()));
       await carousel.screenshot({ path: `${outDir}/w${width}-ja-inventions-2.png` });
       await carousel.locator("ul li:not([aria-hidden]) button").first().click();
       await page.waitForTimeout(900);
@@ -2720,6 +2720,28 @@ async function heroThumbRow(page) {
       await page.locator("#st-back").click();
       await page.waitForURL(/\/ja\/about\/#inventions$/);
       check(`${width}: pyoko goes back to the inventions`, await page.locator("#inventions").isVisible());
+      // ぴょこメトロ：小窓から選んで開き、鳴らして、数字で速さを決めて、戻る
+      await page.goto(`${base}/ja/about/`, { waitUntil: "networkidle" });
+      await carousel.scrollIntoViewIfNeeded();
+      if (!touch) await carousel.locator('button[aria-label="自動再生を停止"]').click();
+      await carousel.locator("ul li:not([aria-hidden]) button").nth(1).click();
+      await page.waitForTimeout(900);
+      await carousel.locator('[aria-roledescription="slide"] a:not([tabindex="-1"])').click();
+      await page.waitForURL(/\/play\/pyoko-metro\/\?from=ja$/);
+      await page.waitForTimeout(800);
+      const metroFit = await page.evaluate(() => ({ x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight, font: document.fonts.check('700 16px "Zen Maru Gothic"', "付点2分") }));
+      check(`${width}: pyoko metro fits the screen`, metroFit.x <= 0 && metroFit.y <= 1 && metroFit.font, JSON.stringify(metroFit));
+      await page.screenshot({ path: `${outDir}/w${width}-metro-1-first.png` });
+      await page.locator("#bpm").click();
+      for (const n of ["6", "0"]) await page.locator(`#pad [data-n="${n}"]`).click();
+      await page.screenshot({ path: `${outDir}/w${width}-metro-2-number.png` });
+      await page.locator("#pad .play").click();
+      await page.waitForTimeout(2600);
+      const metroState = await page.evaluate(() => ({ label: document.getElementById("play").getAttribute("aria-label"), bpm: document.getElementById("bpm").textContent }));
+      check(`${width}: pyoko metro plays at the typed tempo`, metroState.label === "止める" && metroState.bpm === "60", JSON.stringify(metroState));
+      await page.screenshot({ path: `${outDir}/w${width}-metro-3-playing.png` });
+      await page.locator("#st-back").click();
+      await page.waitForURL(/\/ja\/about\/#inventions$/);
       check(`${width}: inventions have no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
       await context.close();
     }
@@ -2732,6 +2754,26 @@ async function heroThumbRow(page) {
       for (let i = 1; i <= 4; i++) {
         await page.waitForTimeout(5200);
         await page.locator("#cv").screenshot({ path: `${outDir}/invention-src-pyoko-${name}-${i}.png` });
+      }
+      await context.close();
+    }
+    // ぴょこメトロ：実物の画面から、舞台とつまみだけを横長・正方形に広げて、鳴らしている所を続けて撮る（いちばん良い 1 枚を選ぶ）
+    for (const [name, width, height, stage, thumbW, thumbH, mix, note] of [["wide", 1280, 720, 400, 92, 46, 320, 74], ["square", 750, 750, 292, 74, 40, 458, 66]]) {
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/play/pyoko-metro/`, { waitUntil: "networkidle" });
+      await page.addStyleTag({
+        content: `.st-bar,header,.tp,#tempo,.go,#vol{display:none!important}body.st>.wrap{height:${height}px!important;max-height:none!important;max-width:none!important;min-height:0!important;padding:0!important;display:block!important;margin:0!important}.tray{height:${height}px!important;min-height:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;grid-template-columns:1fr!important;grid-template-rows:${stage}px auto!important;--tw:${thumbW}px!important;--th:${thumbH}px!important}#cv{border-radius:0!important}#mix{height:${mix}px!important;padding-top:14px!important}.vf svg{height:${note}px!important}.vf{font-size:20px!important}`,
+      });
+      await page.evaluate(() => {
+        [0.62, 0.4, 0.85, 0.7, 0.5, 0.78].forEach((v, i) => setVol(i, v));
+        setBpm(96);
+        start();
+      });
+      await page.waitForTimeout(2000);
+      for (let i = 1; i <= 8; i++) {
+        await page.waitForTimeout(230);
+        await page.screenshot({ path: `${outDir}/invention-src-metro-${name}-${i}.png` });
       }
       await context.close();
     }
