@@ -1,6 +1,6 @@
 # music-samples：音楽をする人・教える人に向けた見本 10 個
 
-ホームページ制作のページ（`/business/web/personal/` の「デザインを見る」）から開く見本です。決めた経緯は `docs/decisions/0040-music-samples-20261231.md`。
+ホームページ制作のページ（`/business/web/personal/` の「デザインを見る」）から開く見本です。決めた経緯は `docs/decisions/0041-music-samples-20261231.md`。
 
 - 公開先：`/sample-site/<フォルダ名>/`（`scripts/musicSamples.mjs` が postbuild で置き、体験版の帯と noindex を付けます）
 - 並びの文と画像：`src/data/musicSamples.ts`、`public/images/templates/music/`（1 つにつき `-preview`・`-phone`・`-thumb` の 3 枚）
