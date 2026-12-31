@@ -5,7 +5,7 @@ import { getDictionary } from "@/data/dictionaries";
 import { inventions } from "@/data/inventions";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
-// 管理人のページの「発明品」。トップのメインビジュアルと同じ、横に流れるバナー（2026-12-30 運営者の指示。docs/decisions/0039）。
+// 管理人のページの「発明品」。トップのメインビジュアルと同じ、横に流れるバナー（2026-12-30 運営者の指示。docs/decisions/0039・0040）。
 // 辞書は関数を含むため、サーバー側から渡さずここで読む
 export default function InventionCarousel({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);

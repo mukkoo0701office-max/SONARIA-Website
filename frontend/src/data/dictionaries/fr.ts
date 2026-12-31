@@ -181,6 +181,7 @@ export const fr: Dictionary = {
     lead: "Des applications et des outils sonores créés par le responsable éditorial, à utiliser directement dans le navigateur.",
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinq grenouilles sautent, une musique naît (appli en japonais).", cta: "Jouer", thumb: "Pyoko Minimal", alt: "Pyoko Minimal : cinq grenouilles sautent au bord de l’eau, la nuit" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Le contretemps avec six grenouilles (appli en japonais).", cta: "Essayer", thumb: "Pyoko Metro", alt: "Pyoko Metro : six grenouilles qui sautent, une par valeur de note" },
       metronome: { title: "Métronome", catchCopy: "Des tempos de 30 à 300 BPM, et un son pour s’accorder.", cta: "Essayer", thumb: "Métronome", alt: "Métronome affichant un tempo de 120" },
     },
   },

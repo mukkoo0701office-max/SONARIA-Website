@@ -38,3 +38,5 @@
 ## 作品を足すとき
 
 `frontend/src/data/inventions.ts` に1つ、辞書（`inventions.items`）に6言語、画像3枚（`assets/photos/build_inventions.py` で切り出す）を足す。並びはデータの順で、部品は直さなくてよい。
+
+2026-12-31 に「ぴょこメトロ」を足した（0040）。

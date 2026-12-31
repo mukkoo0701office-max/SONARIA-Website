@@ -181,6 +181,7 @@ export const en: Dictionary = {
     lead: "Sound apps and tools made by the curator. Open one and use it right in your browser.",
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Five frogs hop and a tune forms by the water (app in Japanese).", cta: "Play", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: five frogs hopping by the water at night" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Practice offbeats with six hopping frogs (app in Japanese).", cta: "Try it", thumb: "Pyoko Metro", alt: "Pyoko Metro: six frogs hopping, one for each note value" },
       metronome: { title: "Metronome", catchCopy: "Tempos from 30 to 300 BPM, plus a reference tone for tuning.", cta: "Try it", thumb: "Metronome", alt: "Metronome screen showing a tempo of 120" },
     },
   },
