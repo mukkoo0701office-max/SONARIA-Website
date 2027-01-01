@@ -474,7 +474,8 @@
        "filename": "J.S.バッハ：G線上のアリア#Va.pdf",
        "sha256": "a31937f4e0642daff817d0847a347bc86e23e4e94a1945e50c61db7ce8e18759",
        "pages": 1,
-       "bytes": 67080
+       "bytes": 67080,
+       "rebuild": "2027-01-02-restore"
       },
       {
        "id": "cello",
@@ -483,7 +484,8 @@
        "filename": "J.S.バッハ：G線上のアリア#Vc.pdf",
        "sha256": "c7cc6559fa7222589038a83da105bcaa10d235e872ab66c6abfd21272741998c",
        "pages": 1,
-       "bytes": 69030
+       "bytes": 69030,
+       "rebuild": "2027-01-02-restore"
       },
       {
        "id": "score",
@@ -14761,7 +14763,8 @@
        "filename": "シューベルト_アヴェマリア_ピアノ譜.pdf",
        "sha256": "77fb831ffb40307543c211e18f061c0011184389c3ff03ecaa36be6c674da1a7",
        "pages": 3,
-       "bytes": 681885
+       "bytes": 681885,
+       "rebuild": "2027-01-02-restore"
       }
      ],
      "oldSiteUrl": "https://www.mukkoo0701music.jp/schubert-ave-maria/"
