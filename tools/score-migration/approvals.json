@@ -6863,6 +6863,9 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "表紙の表記: Chanson de Matin for Violoncello and Pianoforte, Composed by Edward Elgar (Op. 15, No. 2), London, Novello & Co., Ltd.",
+       "校訂者は付いておらず、作曲者自身の編曲。元の出版社（ノヴェロ社）の同じ版の刷り直しで、別の社が組み直したものではない",
+       "楽譜の下の © は 1897・1899・1901 年だけで、1931 年以降の © は無い",
+       "刷りの手がかり: 表紙に「MADE IN ENGLAND」と値段（シリング表示）があり、初版ではない後の刷り。刷りの年は書かれていない",
        "チェロ・パートの表記: Copyright, 1899, by Novello & Company, Limited、楽譜の下の番号 10834",
        "出版情報（IMSLP の記載）: London: Novello & Co., 1899, Plate 10834",
        "#558142・#558143: clean_scan.py でカラーを灰色にし、紙の地の色を白に寄せた（2027-01-02。元ファイルの SHA-256 は excluded.txt に記録）",
