@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798816118-03b0（2027-01-01T15:08:38Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798816840-2da6（2027-01-01T15:20:40Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -137,6 +137,7 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 /* ひろい鍵盤：実物のピアノと同じ幅の鍵盤を、画面いっぱいに何段か並べる */
 #pm{position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 #pm[hidden]{display:none}
+@media(max-width:430px){.kbc{gap:4px}.kbc button{padding:0 6px;font-size:12px}#od,#ou{padding:0 9px}#oct{min-width:2.2em}}
 #pmb{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 #pmb button{flex:none;min-height:40px;font-size:13px;padding:0 12px;white-space:nowrap}
 #pmb .sp2{flex:1 1 0;min-width:0}
@@ -377,15 +378,15 @@ function pmPPI(){/* 画面の「1インチ＝何ドット（CSS）」の見立�
 const pmWhite=()=>23.5/25.4*pmPPI()*clamp(+S.pmz||1,.5,1.6);
 function pmRows(h){const r=+S.pmr||0;return r?r:clamp(Math.floor(h/140),1,3)}
 function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.innerHTML='';
- const W=pmWhite(),cw=k.clientWidth,rows=pmRows(k.clientHeight),nW=Math.max(1,Math.ceil(cw/W)),step=Math.max(1,Math.floor(cw/W/7));
- /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。1段に2オクターブ以上入る広い画面では、段ごとに入るオクターブのぶんだけ上げて、重なりを減らす */
- const lowOct=clamp(S.oct-(rows>1?1:0),0,8),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
+ const W=pmWhite(),cw=k.clientWidth,rows=pmRows(k.clientHeight),nW=Math.max(1,Math.ceil(cw/W)),step=1;
+ /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。段は1オクターブずつ上がる（広い画面では重なる）。いちばん上の段がド8より上に行かず、いちばん下がド1より下に行かないように止める */
+ const lowOct=clamp(S.oct-(rows>1?1:0),1,9-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
  for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r*step)*12+12;let n=base,w=0;const ws=[];
   while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
   ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
   k.appendChild(row)}
  $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmh').setAttribute('aria-pressed',!!S.hold)}
-function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{$('pmgo').focus({preventScroll:true})}}
+function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{/* 押したまま閉じても音が残らないよう、指で押していた音を離す */[...down.keys()].filter(x=>String(x)[0]==='p').forEach(lift);$('pmgo').focus({preventScroll:true})}}
 $('pmgo').onclick=()=>{audio();pmShow(true)};$('pmback').onclick=()=>pmShow(false);
 $('pmd').onclick=()=>octave(-1);$('pmu').onclick=()=>octave(1);
 $('pmh').onclick=()=>{$('hold').click();$('pmh').setAttribute('aria-pressed',!!S.hold)};
