@@ -3231,5 +3231,342 @@
     "position": "An Italian violinist and composer. He published the 12 Sonate accademiche, Op. 2, in 1744."
    }
   }
+ },
+ {
+  "id": "braga",
+  "name": {
+   "ja": "ガエターノ・ブラガ",
+   "en": "Gaetano Braga",
+   "original": "Gaetano Braga"
+  },
+  "short": {
+   "ja": "ブラガ",
+   "en": "Braga"
+  },
+  "aliases": [
+   "Braga",
+   "ブラガ"
+  ],
+  "born": "1829-06-09",
+  "died": "1907-11-21",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Braga,_Gaetano"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのチェロ奏者・作曲家です。歌曲《天使のセレナード》（1867年出版）で知られます。"
+   },
+   "en": {
+    "position": "An Italian cellist and composer, known for the song La serenata (Angel’s Serenade), published in 1867."
+   }
+  }
+ },
+ {
+  "id": "davydov",
+  "name": {
+   "ja": "カルル・ダヴィドフ",
+   "en": "Karl Davydov",
+   "original": "Карл Давыдов"
+  },
+  "short": {
+   "ja": "ダヴィドフ",
+   "en": "Davydov"
+  },
+  "aliases": [
+   "Davydov",
+   "Davidoff",
+   "ダヴィドフ"
+  ],
+  "born": "1838-03-15",
+  "died": "1889-02-26",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Davydov,_Karl"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアのチェロ奏者・作曲家で、チェロ協奏曲や小品を残しました。"
+   },
+   "en": {
+    "position": "A Russian cellist and composer who wrote cello concertos and shorter pieces."
+   }
+  }
+ },
+ {
+  "id": "gluck",
+  "name": {
+   "ja": "クリストフ・ヴィリバルト・グルック",
+   "en": "Christoph Willibald Gluck",
+   "original": "Christoph Willibald Gluck"
+  },
+  "short": {
+   "ja": "グルック",
+   "en": "Gluck"
+  },
+  "aliases": [
+   "Gluck",
+   "グルック"
+  ],
+  "born": "1714-07-02",
+  "died": "1787-11-15",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Gluck,_Christoph_Willibald"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツ生まれのオペラの作曲家です。歌劇《オルフェオとエウリディーチェ》（1762年）などを残しました。"
+   },
+   "en": {
+    "position": "A German-born opera composer whose works include Orfeo ed Euridice (1762)."
+   }
+  }
+ },
+ {
+  "id": "locatelli",
+  "name": {
+   "ja": "ピエトロ・アントニオ・ロカテッリ",
+   "en": "Pietro Antonio Locatelli",
+   "original": "Pietro Antonio Locatelli"
+  },
+  "short": {
+   "ja": "ロカテッリ",
+   "en": "Locatelli"
+  },
+  "aliases": [
+   "Locatelli",
+   "ロカテッリ"
+  ],
+  "born": "1695-09-03",
+  "died": "1764-03-30",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Locatelli,_Pietro_Antonio"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのヴァイオリン奏者・作曲家です。1737年に《12の室内ソナタ》Op.6 を出版しました。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer. He published the 12 Sonate da camera, Op. 6, in 1737."
+   }
+  }
+ },
+ {
+  "id": "novacek",
+  "name": {
+   "ja": "オタカル・ノヴァーチェク",
+   "en": "Ottokar Nováček",
+   "original": "Ottokar Nováček"
+  },
+  "short": {
+   "ja": "ノヴァーチェク",
+   "en": "Nováček"
+  },
+  "aliases": [
+   "Nováček",
+   "Novacek",
+   "ノヴァーチェク"
+  ],
+  "born": "1866-05-13",
+  "died": "1900-02-03",
+  "nationality": {
+   "ja": "ハンガリー",
+   "en": "Hungary"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Nováček,_Ottokar"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヴァイオリン奏者・作曲家です。ヴァイオリンと管弦楽のための《無窮動》（1895年出版）を残しました。"
+   },
+   "en": {
+    "position": "A violinist and composer. His works include the Perpetuum mobile for violin and orchestra, published in 1895."
+   }
+  }
+ },
+ {
+  "id": "pierne",
+  "name": {
+   "ja": "ガブリエル・ピエルネ",
+   "en": "Gabriel Pierné",
+   "original": "Gabriel Pierné"
+  },
+  "short": {
+   "ja": "ピエルネ",
+   "en": "Pierné"
+  },
+  "aliases": [
+   "Pierné",
+   "Pierne",
+   "ピエルネ"
+  ],
+  "born": "1863-08-16",
+  "died": "1937-07-17",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Pierné,_Gabriel"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家・指揮者・オルガン奏者です。"
+   },
+   "en": {
+    "position": "A French composer, conductor and organist."
+   }
+  }
+ },
+ {
+  "id": "schubert-francois",
+  "name": {
+   "ja": "フランツ・シューベルト（ドレスデン）",
+   "en": "François Schubert (Franz Schubert of Dresden)",
+   "original": "François Schubert"
+  },
+  "short": {
+   "ja": "シューベルト（ドレスデン）",
+   "en": "F. Schubert (Dresden)"
+  },
+  "aliases": [
+   "François Schubert",
+   "Franz Schubert (Dresden)",
+   "フランソワ・シューベルト"
+  ],
+  "born": "1808-07-22",
+  "died": "1878-04-02",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Schubert,_François"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドレスデンで活動したヴァイオリン奏者・作曲家です。歌曲で知られるフランツ・シューベルトとは別人で、縁戚関係もありません。"
+   },
+   "en": {
+    "position": "A violinist and composer active in Dresden. He is not related to the song composer Franz Schubert."
+   }
+  }
+ },
+ {
+  "id": "szymanowski",
+  "name": {
+   "ja": "カロル・シマノフスキ",
+   "en": "Karol Szymanowski",
+   "original": "Karol Szymanowski"
+  },
+  "short": {
+   "ja": "シマノフスキ",
+   "en": "Szymanowski"
+  },
+  "aliases": [
+   "Szymanowski",
+   "シマノフスキ"
+  ],
+  "born": "1882-10-03",
+  "died": "1937-03-29",
+  "nationality": {
+   "ja": "ポーランド",
+   "en": "Poland"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Szymanowski,_Karol"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ポーランドの作曲家です。ヴァイオリンとピアノのための《神話》Op.30 などを残しました。"
+   },
+   "en": {
+    "position": "A Polish composer whose works include Mythes, Op. 30, for violin and piano."
+   }
+  }
+ },
+ {
+  "id": "valentini",
+  "name": {
+   "ja": "ジュゼッペ・ヴァレンティーニ",
+   "en": "Giuseppe Valentini",
+   "original": "Giuseppe Valentini"
+  },
+  "short": {
+   "ja": "ヴァレンティーニ",
+   "en": "Valentini"
+  },
+  "aliases": [
+   "Valentini",
+   "ヴァレンティーニ"
+  ],
+  "born": "1681-12-14",
+  "died": "1753",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Valentini,_Giuseppe"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのヴァイオリン奏者・作曲家です。1714年に《12のアッレッタメンティ》Op.8 を出版しました。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer. He published the 12 Allettamenti da camera, Op. 8, in 1714."
+   }
+  }
  }
 ]

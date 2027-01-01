@@ -8727,6 +8727,610 @@
         "es": "Träumerei op. 15 n.º 7 (de Escenas de niños)",
         "it": "Träumerei op. 15 n. 7 (dalle Scene infantili)"
       }
+    },
+    "debussy-la-fille-aux-cheveux-de-lin-violin": {
+      "original": "La fille aux cheveux de lin",
+      "aliases": [
+        "亜麻色の髪の乙女",
+        "The Girl with the Flaxen Hair"
+      ],
+      "summary": {
+        "ja": "1909年から10年にかけて作曲されたピアノのための《前奏曲集 第1巻》の第8曲を、アーサー・ハルトマンがヴァイオリンとピアノ用に編曲したものです。1910年にパリのデュラン社から出版されました。",
+        "en": "No. 8 of the first book of Préludes for piano, composed in 1909–10, arranged for violin and piano by Arthur Hartmann. It was published by Durand in Paris in 1910.",
+        "de": "Nr. 8 aus dem ersten Heft der Préludes für Klavier, komponiert 1909–10, von Arthur Hartmann für Violine und Klavier bearbeitet. Die Bearbeitung erschien 1910 bei Durand in Paris.",
+        "fr": "N° 8 du premier livre de Préludes pour piano, composé en 1909–10, arrangé pour violon et piano par Arthur Hartmann. L’arrangement parut chez Durand à Paris en 1910.",
+        "es": "N.º 8 del primer libro de Preludios para piano, compuesto en 1909–10, arreglado para violín y piano por Arthur Hartmann. El arreglo se publicó en París por Durand en 1910.",
+        "it": "N. 8 del primo libro dei Préludes per pianoforte, composto nel 1909–10, arrangiato per violino e pianoforte da Arthur Hartmann. L’arrangiamento fu pubblicato a Parigi da Durand nel 1910."
+      },
+      "titles": {
+        "de": "Das Mädchen mit dem flachsfarbenen Haar",
+        "fr": "La fille aux cheveux de lin",
+        "es": "La muchacha de los cabellos de lino",
+        "it": "La fanciulla dai capelli di lino"
+      }
+    },
+    "debussy-minstrels-violin": {
+      "original": "Minstrels",
+      "aliases": [
+        "ミンストレル",
+        "吟遊詩人",
+        "Minstrels"
+      ],
+      "summary": {
+        "ja": "ピアノのための《前奏曲集 第1巻》（1909〜10年）の第12曲を、作曲者自身がヴァイオリンとピアノ用に直したものです。1914年にパリのデュラン社から出版されました。",
+        "en": "No. 12 of the first book of Préludes for piano (1909–10), arranged by the composer himself for violin and piano. It was published by Durand in Paris in 1914.",
+        "de": "Nr. 12 aus dem ersten Heft der Préludes für Klavier (1909–10), vom Komponisten selbst für Violine und Klavier bearbeitet. Die Fassung erschien 1914 bei Durand in Paris.",
+        "fr": "N° 12 du premier livre de Préludes pour piano (1909–10), transcrit par le compositeur lui-même pour violon et piano. Cette version parut chez Durand à Paris en 1914.",
+        "es": "N.º 12 del primer libro de Preludios para piano (1909–10), arreglado por el propio compositor para violín y piano. Esta versión se publicó en París por Durand en 1914.",
+        "it": "N. 12 del primo libro dei Préludes per pianoforte (1909–10), trascritto dallo stesso compositore per violino e pianoforte. Questa versione fu pubblicata a Parigi da Durand nel 1914."
+      },
+      "titles": {
+        "de": "Minstrels",
+        "fr": "Minstrels",
+        "es": "Minstrels",
+        "it": "Minstrels"
+      }
+    },
+    "debussy-en-bateau": {
+      "original": "En bateau",
+      "aliases": [
+        "小舟にて",
+        "En bateau",
+        "小組曲"
+      ],
+      "summary": {
+        "ja": "1886年から89年にかけて作曲されたピアノ連弾のための《小組曲》（全4曲）の第1曲を、ヴァイオリンとピアノ、チェロとピアノ用に編曲したものです。ヴァイオリン版はショワネル、チェロ版はグルトの編曲です。",
+        "en": "The first of the four movements of the Petite suite for piano four hands, composed in 1886–89, arranged for violin and piano and for cello and piano. The violin version is by Choisnel and the cello version by Gurt.",
+        "de": "Der erste der vier Sätze der Petite suite für Klavier zu vier Händen, komponiert 1886–89, bearbeitet für Violine und Klavier sowie für Violoncello und Klavier. Die Violinfassung stammt von Choisnel, die Violoncellofassung von Gurt.",
+        "fr": "Premier des quatre mouvements de la Petite suite pour piano à quatre mains, composée en 1886–89, arrangé pour violon et piano et pour violoncelle et piano. La version pour violon est de Choisnel, celle pour violoncelle de Gurt.",
+        "es": "Primero de los cuatro movimientos de la Petite suite para piano a cuatro manos, compuesta en 1886–89, arreglado para violín y piano y para violonchelo y piano. La versión para violín es de Choisnel y la de violonchelo, de Gurt.",
+        "it": "Primo dei quattro movimenti della Petite suite per pianoforte a quattro mani, composta nel 1886–89, arrangiato per violino e pianoforte e per violoncello e pianoforte. La versione per violino è di Choisnel, quella per violoncello di Gurt."
+      },
+      "titles": {
+        "de": "En bateau",
+        "fr": "En bateau",
+        "es": "En barco",
+        "it": "In barca"
+      }
+    },
+    "schumann-abendlied-op85-12": {
+      "original": "Abendlied, Op. 85 No. 12",
+      "aliases": [
+        "夕べの歌",
+        "Evening Song",
+        "Abendlied"
+      ],
+      "summary": {
+        "ja": "1849年に作曲されたピアノ連弾のための《小さな子供と大きな子供のための12の連弾曲》Op.85 の第12曲です。ここではヨーゼフ・ヨアヒムによるヴァイオリンとピアノの編曲と、ダーヴィト・ポッパーによるチェロとピアノの編曲を収めています。",
+        "en": "No. 12 of the 12 Klavierstücke für kleine und große Kinder, Op. 85, for piano four hands, composed in 1849. This page includes Joseph Joachim’s arrangement for violin and piano and David Popper’s arrangement for cello and piano.",
+        "de": "Nr. 12 aus den „12 Klavierstücken für kleine und große Kinder“ Op. 85 für Klavier zu vier Händen, komponiert 1849. Diese Seite enthält Joseph Joachims Bearbeitung für Violine und Klavier und David Poppers Bearbeitung für Violoncello und Klavier.",
+        "fr": "N° 12 des « 12 Klavierstücke für kleine und große Kinder », Op. 85, pour piano à quatre mains, composées en 1849. Cette page propose l’arrangement de Joseph Joachim pour violon et piano et celui de David Popper pour violoncelle et piano.",
+        "es": "N.º 12 de las «12 Klavierstücke für kleine und große Kinder», Op. 85, para piano a cuatro manos, compuestas en 1849. Esta página incluye el arreglo de Joseph Joachim para violín y piano y el de David Popper para violonchelo y piano.",
+        "it": "N. 12 dei «12 Klavierstücke für kleine und große Kinder», Op. 85, per pianoforte a quattro mani, composti nel 1849. Questa pagina comprende l’arrangiamento di Joseph Joachim per violino e pianoforte e quello di David Popper per violoncello e pianoforte."
+      },
+      "titles": {
+        "de": "Abendlied",
+        "fr": "Chant du soir",
+        "es": "Canción del atardecer",
+        "it": "Canto della sera"
+      }
+    },
+    "schubert-standchen-d957-4-goltermann": {
+      "original": "Ständchen, D 957 Nr. 4",
+      "aliases": [
+        "セレナード",
+        "シューベルトのセレナーデ",
+        "Ständchen",
+        "Leise flehen meine Lieder"
+      ],
+      "summary": {
+        "ja": "歌曲集《白鳥の歌》D.957 の第4曲「セレナード」（「わが歌よ、静かに」）を、ゲオルク・ゴルターマンがチェロとピアノ用に編曲したものです。1899年にボスワース社の「Morceaux Célèbres」の1曲として出版されました。",
+        "en": "No. 4 of the song collection Schwanengesang, D. 957, the Ständchen (“Leise flehen meine Lieder”), arranged for cello and piano by Georg Goltermann. It was published by Bosworth in 1899 as part of the series Morceaux Célèbres.",
+        "de": "Nr. 4 aus der Liedersammlung „Schwanengesang“ D 957, das „Ständchen“ („Leise flehen meine Lieder“), von Georg Goltermann für Violoncello und Klavier bearbeitet. Die Bearbeitung erschien 1899 bei Bosworth in der Reihe „Morceaux Célèbres“.",
+        "fr": "N° 4 du recueil de lieder « Schwanengesang », D 957, la sérénade « Leise flehen meine Lieder », arrangée pour violoncelle et piano par Georg Goltermann. L’arrangement parut chez Bosworth en 1899 dans la série « Morceaux Célèbres ».",
+        "es": "N.º 4 de la colección de canciones «Schwanengesang», D 957, la serenata «Leise flehen meine Lieder», arreglada para violonchelo y piano por Georg Goltermann. El arreglo se publicó en 1899 por Bosworth en la serie «Morceaux Célèbres».",
+        "it": "N. 4 della raccolta di Lieder «Schwanengesang», D 957, la serenata «Leise flehen meine Lieder», arrangiata per violoncello e pianoforte da Georg Goltermann. L’arrangiamento fu pubblicato da Bosworth nel 1899 nella serie «Morceaux Célèbres»."
+      },
+      "titles": {
+        "de": "Ständchen",
+        "fr": "Sérénade",
+        "es": "Serenata",
+        "it": "Serenata"
+      }
+    },
+    "gluck-melodie-sgambati-wilhelmj": {
+      "original": "Mélodie de Gluck",
+      "aliases": [
+        "グルックのメロディ",
+        "Melodie",
+        "Mélodie"
+      ],
+      "summary": {
+        "ja": "歌劇《オルフェオとエウリディーチェ》（1762年）の旋律を、ジョヴァンニ・ズガンバーティがピアノ独奏用に編曲した「メロディ」です。ここではアウグスト・ヴィルヘルミがヴァイオリンとピアノ用に直したショット社の版を収めています。",
+        "en": "The “Mélodie” that Giovanni Sgambati arranged for solo piano from a melody in the opera Orfeo ed Euridice (1762). This page contains the Schott edition of August Wilhelmj’s version for violin and piano.",
+        "de": "Die „Mélodie“, die Giovanni Sgambati aus einer Melodie der Oper „Orfeo ed Euridice“ (1762) für Klavier solo bearbeitete. Diese Seite enthält die Schott-Ausgabe der Fassung für Violine und Klavier von August Wilhelmj.",
+        "fr": "La « Mélodie » que Giovanni Sgambati arrangea pour piano seul à partir d’un air de l’opéra « Orfeo ed Euridice » (1762). Cette page propose l’édition Schott de la version pour violon et piano d’August Wilhelmj.",
+        "es": "La «Mélodie» que Giovanni Sgambati arregló para piano solo a partir de una melodía de la ópera «Orfeo ed Euridice» (1762). Esta página contiene la edición de Schott de la versión para violín y piano de August Wilhelmj.",
+        "it": "La «Mélodie» che Giovanni Sgambati arrangiò per pianoforte solo da una melodia dell’opera «Orfeo ed Euridice» (1762). Questa pagina contiene l’edizione Schott della versione per violino e pianoforte di August Wilhelmj."
+      },
+      "titles": {
+        "de": "Melodie",
+        "fr": "Mélodie",
+        "es": "Melodía",
+        "it": "Melodia"
+      }
+    },
+    "grieg-solveigs-song-sauret": {
+      "original": "Solveigs Sang",
+      "aliases": [
+        "ソルヴェイグの歌",
+        "Solveig's Song"
+      ],
+      "summary": {
+        "ja": "1891年にまとめられた《ペール・ギュント》第2組曲 Op.55（全4曲）の第4曲「ソルヴェイグの歌」を、エミール・ソーレがヴァイオリンとピアノ用に編曲したものです。第2組曲は劇付随音楽《ペール・ギュント》Op.23 から作曲者が選んだ曲でできています。",
+        "en": "Solveig’s Song, the fourth of the four movements of the Peer Gynt Suite No. 2, Op. 55 (1891), arranged for violin and piano by Émile Sauret. The suite consists of pieces chosen by the composer from his incidental music Peer Gynt, Op. 23.",
+        "de": "Solveigs Lied, der vierte der vier Sätze der Peer-Gynt-Suite Nr. 2 Op. 55 (1891), von Émile Sauret für Violine und Klavier bearbeitet. Die Suite besteht aus Stücken, die der Komponist aus seiner Schauspielmusik „Peer Gynt“ Op. 23 auswählte.",
+        "fr": "La chanson de Solveig, quatrième des quatre mouvements de la Suite n° 2 de Peer Gynt, Op. 55 (1891), arrangée pour violon et piano par Émile Sauret. La suite réunit des pièces choisies par le compositeur dans sa musique de scène « Peer Gynt », Op. 23.",
+        "es": "La canción de Solveig, cuarto de los cuatro movimientos de la Suite n.º 2 de Peer Gynt, Op. 55 (1891), arreglada para violín y piano por Émile Sauret. La suite reúne piezas elegidas por el compositor de su música incidental «Peer Gynt», Op. 23.",
+        "it": "La canzone di Solveig, quarto dei quattro movimenti della Suite n. 2 del Peer Gynt, Op. 55 (1891), arrangiata per violino e pianoforte da Émile Sauret. La suite riunisce brani scelti dal compositore dalle sue musiche di scena «Peer Gynt», Op. 23."
+      },
+      "titles": {
+        "de": "Solveigs Lied",
+        "fr": "Chanson de Solveig",
+        "es": "Canción de Solveig",
+        "it": "Canzone di Solveig"
+      }
+    },
+    "grieg-notturno-op54-4-sitt": {
+      "original": "Notturno, Op. 54 Nr. 4",
+      "aliases": [
+        "ノットゥルノ",
+        "夜想曲",
+        "Nocturne"
+      ],
+      "summary": {
+        "ja": "ピアノのための《抒情小曲集》Op.54 の第4曲「ノットゥルノ」を、ハンス・ジットがヴァイオリンとピアノ用に編曲したものです。1900年ごろにライプツィヒのペータース社から出版されました。",
+        "en": "No. 4, Notturno, from the Lyric Pieces, Op. 54, for piano, arranged for violin and piano by Hans Sitt. It was published by C. F. Peters in Leipzig around 1900.",
+        "de": "Nr. 4, „Notturno“, aus den Lyrischen Stücken Op. 54 für Klavier, von Hans Sitt für Violine und Klavier bearbeitet. Die Bearbeitung erschien um 1900 bei C. F. Peters in Leipzig.",
+        "fr": "N° 4, « Notturno », des Pièces lyriques, Op. 54, pour piano, arrangé pour violon et piano par Hans Sitt. L’arrangement parut chez C. F. Peters à Leipzig vers 1900.",
+        "es": "N.º 4, «Notturno», de las Piezas líricas, Op. 54, para piano, arreglado para violín y piano por Hans Sitt. El arreglo se publicó en Leipzig por C. F. Peters hacia 1900.",
+        "it": "N. 4, «Notturno», dai Pezzi lirici, Op. 54, per pianoforte, arrangiato per violino e pianoforte da Hans Sitt. L’arrangiamento fu pubblicato a Lipsia da C. F. Peters intorno al 1900."
+      },
+      "titles": {
+        "de": "Notturno",
+        "fr": "Notturno",
+        "es": "Notturno",
+        "it": "Notturno"
+      }
+    },
+    "ysaye-poeme-elegiaque-op12": {
+      "original": "Poème élégiaque, Op. 12",
+      "aliases": [
+        "悲劇的な詩",
+        "悲歌的な詩",
+        "Poème élégiaque"
+      ],
+      "summary": {
+        "ja": "1892年に作曲され、翌1893年に出版されたヴァイオリンと管弦楽のための作品で、ガブリエル・フォーレに献呈されています。独奏ヴァイオリンは G 線を F に下げて弾く指定（スコルダトゥーラ）があります。",
+        "en": "A work for violin and orchestra, composed in 1892 and published in 1893, dedicated to Gabriel Fauré. The solo violin is to be played with the G string tuned down to F (scordatura).",
+        "de": "Ein Werk für Violine und Orchester, 1892 komponiert und 1893 veröffentlicht, Gabriel Fauré gewidmet. Die Solovioline wird mit auf F herabgestimmter G-Saite gespielt (Skordatur).",
+        "fr": "Œuvre pour violon et orchestre, composée en 1892 et publiée en 1893, dédiée à Gabriel Fauré. Le violon solo joue avec la corde de sol accordée en fa (scordatura).",
+        "es": "Obra para violín y orquesta, compuesta en 1892 y publicada en 1893, dedicada a Gabriel Fauré. El violín solista toca con la cuerda sol afinada en fa (scordatura).",
+        "it": "Opera per violino e orchestra, composta nel 1892 e pubblicata nel 1893, dedicata a Gabriel Fauré. Il violino solista suona con la corda di sol accordata in fa (scordatura)."
+      },
+      "titles": {
+        "de": "Poème élégiaque",
+        "fr": "Poème élégiaque",
+        "es": "Poema elegíaco",
+        "it": "Poema elegiaco"
+      }
+    },
+    "pierne-violin-sonata-op36": {
+      "original": "Sonate pour violon et piano, Op. 36",
+      "aliases": [
+        "ピエルネ ヴァイオリン・ソナタ",
+        "Pierné Violin Sonata"
+      ],
+      "summary": {
+        "ja": "1900年に作曲されたニ短調のヴァイオリン・ソナタで、3楽章からなります。1901年4月23日にパリのサル・プレイエルで初演され、ヴァイオリン奏者ジャック・ティボーに献呈されました。フルートとピアノでもよく演奏されます。",
+        "en": "A violin sonata in D minor in three movements, composed in 1900. It was first performed on 23 April 1901 at the Salle Pleyel in Paris and is dedicated to the violinist Jacques Thibaud. It is often played on flute and piano as well.",
+        "de": "Eine Violinsonate in d-Moll in drei Sätzen, komponiert 1900. Die Uraufführung fand am 23. April 1901 in der Salle Pleyel in Paris statt; die Sonate ist dem Geiger Jacques Thibaud gewidmet. Sie wird auch oft mit Flöte und Klavier gespielt.",
+        "fr": "Sonate pour violon en ré mineur en trois mouvements, composée en 1900. Elle fut créée le 23 avril 1901 à la salle Pleyel à Paris et est dédiée au violoniste Jacques Thibaud. On la joue aussi souvent à la flûte et au piano.",
+        "es": "Sonata para violín en re menor en tres movimientos, compuesta en 1900. Se estrenó el 23 de abril de 1901 en la Salle Pleyel de París y está dedicada al violinista Jacques Thibaud. También se toca a menudo con flauta y piano.",
+        "it": "Sonata per violino in re minore in tre movimenti, composta nel 1900. Fu eseguita per la prima volta il 23 aprile 1901 alla Salle Pleyel di Parigi ed è dedicata al violinista Jacques Thibaud. Viene spesso suonata anche con flauto e pianoforte."
+      },
+      "titles": {
+        "de": "Violinsonate d-Moll",
+        "fr": "Sonate pour violon et piano",
+        "es": "Sonata para violín en re menor",
+        "it": "Sonata per violino in re minore"
+      }
+    },
+    "szymanowski-mythes-op30": {
+      "original": "Mythes, Op. 30",
+      "aliases": [
+        "神話",
+        "Mity",
+        "Mythes"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための作品で、「アレトゥーサの泉」「ナルシス」「ドリアードとパン」の3曲からなります。1921年にウィーンのウニヴェルザール社から出版されました。",
+        "en": "A set of three pieces for violin and piano: La Fontaine d’Aréthuse, Narcisse and Dryades et Pan. It was published by Universal Edition in Vienna in 1921.",
+        "de": "Drei Stücke für Violine und Klavier: „La Fontaine d’Aréthuse“, „Narcisse“ und „Dryades et Pan“. Sie erschienen 1921 bei der Universal Edition in Wien.",
+        "fr": "Trois pièces pour violon et piano : « La Fontaine d’Aréthuse », « Narcisse » et « Dryades et Pan ». Elles parurent aux éditions Universal à Vienne en 1921.",
+        "es": "Tres piezas para violín y piano: «La Fontaine d’Aréthuse», «Narcisse» y «Dryades et Pan». Se publicaron en Viena por Universal Edition en 1921.",
+        "it": "Tre pezzi per violino e pianoforte: «La Fontaine d’Aréthuse», «Narcisse» e «Dryades et Pan». Furono pubblicati a Vienna da Universal Edition nel 1921."
+      },
+      "titles": {
+        "de": "Mythen",
+        "fr": "Mythes",
+        "es": "Mitos",
+        "it": "Miti"
+      }
+    },
+    "szymanowski-nocturne-tarantella-op28": {
+      "original": "Notturno e Tarantella, Op. 28",
+      "aliases": [
+        "夜想曲とタランテラ",
+        "Nocturne and Tarantella"
+      ],
+      "summary": {
+        "ja": "1915年に作曲されたヴァイオリンとピアノのための作品で、夜想曲とタランテラの2つの部分からなります。1920年1月24日に初演され、1921年にウィーンのウニヴェルザール社から出版されました。",
+        "en": "A work for violin and piano composed in 1915, in two parts, a Nocturne and a Tarantella. It was first performed on 24 January 1920 and published by Universal Edition in Vienna in 1921.",
+        "de": "Ein Werk für Violine und Klavier, komponiert 1915, in zwei Teilen: Notturno und Tarantella. Die Uraufführung fand am 24. Januar 1920 statt; 1921 erschien es bei der Universal Edition in Wien.",
+        "fr": "Œuvre pour violon et piano composée en 1915, en deux parties, un nocturne et une tarentelle. Elle fut créée le 24 janvier 1920 et publiée aux éditions Universal à Vienne en 1921.",
+        "es": "Obra para violín y piano compuesta en 1915, en dos partes, un nocturno y una tarantela. Se estrenó el 24 de enero de 1920 y se publicó en Viena por Universal Edition en 1921.",
+        "it": "Opera per violino e pianoforte composta nel 1915, in due parti, un notturno e una tarantella. Fu eseguita per la prima volta il 24 gennaio 1920 e pubblicata a Vienna da Universal Edition nel 1921."
+      },
+      "titles": {
+        "de": "Notturno und Tarantella",
+        "fr": "Nocturne et Tarentelle",
+        "es": "Nocturno y tarantela",
+        "it": "Notturno e Tarantella"
+      }
+    },
+    "nielsen-violin-sonata-1-op9": {
+      "original": "Violinsonate nr. 1, Op. 9",
+      "aliases": [
+        "ニールセン ヴァイオリン・ソナタ第1番",
+        "CNW 63"
+      ],
+      "summary": {
+        "ja": "1895年に作曲されたイ長調のヴァイオリン・ソナタで、アレグロ・グロリオーソ、アンダンテ、アレグロ・ピアチェヴォーレ・エ・ジョヴァニーレの3楽章からなります。1896年1月15日に初演され、ヴァイオリン奏者アンリ・マルトーに献呈されました。",
+        "en": "A violin sonata in A major, composed in 1895, in three movements: Allegro glorioso, Andante and Allegro piacevole è giovanile. It was first performed on 15 January 1896 and is dedicated to the violinist Henri Marteau.",
+        "de": "Eine Violinsonate in A-Dur, komponiert 1895, in drei Sätzen: Allegro glorioso, Andante und Allegro piacevole è giovanile. Die Uraufführung fand am 15. Januar 1896 statt; die Sonate ist dem Geiger Henri Marteau gewidmet.",
+        "fr": "Sonate pour violon en la majeur, composée en 1895, en trois mouvements : Allegro glorioso, Andante et Allegro piacevole è giovanile. Elle fut créée le 15 janvier 1896 et est dédiée au violoniste Henri Marteau.",
+        "es": "Sonata para violín en la mayor, compuesta en 1895, en tres movimientos: Allegro glorioso, Andante y Allegro piacevole è giovanile. Se estrenó el 15 de enero de 1896 y está dedicada al violinista Henri Marteau.",
+        "it": "Sonata per violino in la maggiore, composta nel 1895, in tre movimenti: Allegro glorioso, Andante e Allegro piacevole è giovanile. Fu eseguita per la prima volta il 15 gennaio 1896 ed è dedicata al violinista Henri Marteau."
+      },
+      "titles": {
+        "de": "Violinsonate Nr. 1",
+        "fr": "Sonate pour violon n° 1",
+        "es": "Sonata para violín n.º 1",
+        "it": "Sonata per violino n. 1"
+      }
+    },
+    "hubay-csarda-scene-3-op18": {
+      "original": "Scènes de la Csárda No. 3, Op. 18",
+      "aliases": [
+        "マロシュの流れ",
+        "Maros vize",
+        "チャールダーシュの情景"
+      ],
+      "summary": {
+        "ja": "1885年に作曲されたヴァイオリンと管弦楽（またはピアノ）のための《チャールダーシュの情景》の第3番で、「マロシュの流れ」という副題があります。同じころパリのアメル社から出版されました。",
+        "en": "No. 3 of the Scènes de la Csárda for violin and orchestra (or piano), composed in 1885 and subtitled “Maros vize” (The Waters of the Maros). It was published by Hamelle in Paris around the same time.",
+        "de": "Nr. 3 der „Scènes de la Csárda“ für Violine und Orchester (oder Klavier), komponiert 1885, mit dem Untertitel „Maros vize“ (Die Wasser der Maros). Das Stück erschien etwa zur selben Zeit bei Hamelle in Paris.",
+        "fr": "N° 3 des « Scènes de la Csárda » pour violon et orchestre (ou piano), composée en 1885 et sous-titrée « Maros vize » (Les eaux du Maros). Elle parut à peu près à la même époque chez Hamelle à Paris.",
+        "es": "N.º 3 de las «Scènes de la Csárda» para violín y orquesta (o piano), compuesta en 1885 y subtitulada «Maros vize» (Las aguas del Maros). Se publicó por la misma época en París por Hamelle.",
+        "it": "N. 3 delle «Scènes de la Csárda» per violino e orchestra (o pianoforte), composta nel 1885 e sottotitolata «Maros vize» (Le acque del Maros). Fu pubblicata all’incirca nello stesso periodo a Parigi da Hamelle."
+      },
+      "titles": {
+        "de": "Csárdás-Szene Nr. 3",
+        "fr": "Scène de la Csárda n° 3",
+        "es": "Escena de la csárda n.º 3",
+        "it": "Scena della csárda n. 3"
+      }
+    },
+    "hubay-csarda-scene-12-op83": {
+      "original": "Scènes de la Csárda No. 12, Op. 83",
+      "aliases": [
+        "ピツィ・トゥビツァム",
+        "Piczi tubiczam",
+        "チャールダーシュの情景"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽（またはピアノ）のための《チャールダーシュの情景》の第12番で、「Piczi tubiczam」という別題があります。ヴァイオリン奏者アルノルト・ロゼーに献呈されています。",
+        "en": "No. 12 of the Scènes de la Csárda for violin and orchestra (or piano), also titled “Piczi tubiczam”. It is dedicated to the violinist Arnold Rosé.",
+        "de": "Nr. 12 der „Scènes de la Csárda“ für Violine und Orchester (oder Klavier), auch „Piczi tubiczam“ genannt. Das Stück ist dem Geiger Arnold Rosé gewidmet.",
+        "fr": "N° 12 des « Scènes de la Csárda » pour violon et orchestre (ou piano), appelée aussi « Piczi tubiczam ». Elle est dédiée au violoniste Arnold Rosé.",
+        "es": "N.º 12 de las «Scènes de la Csárda» para violín y orquesta (o piano), titulada también «Piczi tubiczam». Está dedicada al violinista Arnold Rosé.",
+        "it": "N. 12 delle «Scènes de la Csárda» per violino e orchestra (o pianoforte), intitolata anche «Piczi tubiczam». È dedicata al violinista Arnold Rosé."
+      },
+      "titles": {
+        "de": "Csárdás-Szene Nr. 12",
+        "fr": "Scène de la Csárda n° 12",
+        "es": "Escena de la csárda n.º 12",
+        "it": "Scena della csárda n. 12"
+      }
+    },
+    "smetana-from-the-homeland-sitt": {
+      "original": "Z domoviny",
+      "aliases": [
+        "わが故郷より",
+        "From the Homeland",
+        "Aus der Heimat"
+      ],
+      "summary": {
+        "ja": "1880年に作曲されたヴァイオリンとピアノのための2曲で、イ長調のモデラートとト短調のアンダンティーノからなります。ここに収めた版は、ハンス・ジットが原曲を少し短く、やさしくした編曲です。",
+        "en": "Two pieces for violin and piano composed in 1880, a Moderato in A major and an Andantino in G minor. The edition on this page is Hans Sitt’s arrangement, which slightly shortens and simplifies the original.",
+        "de": "Zwei Stücke für Violine und Klavier, komponiert 1880: ein Moderato in A-Dur und ein Andantino in g-Moll. Die Ausgabe auf dieser Seite ist die Bearbeitung von Hans Sitt, die das Original etwas kürzt und vereinfacht.",
+        "fr": "Deux pièces pour violon et piano composées en 1880, un Moderato en la majeur et un Andantino en sol mineur. L’édition proposée ici est l’arrangement de Hans Sitt, qui raccourcit et simplifie légèrement l’original.",
+        "es": "Dos piezas para violín y piano compuestas en 1880, un Moderato en la mayor y un Andantino en sol menor. La edición de esta página es el arreglo de Hans Sitt, que acorta y simplifica ligeramente el original.",
+        "it": "Due pezzi per violino e pianoforte composti nel 1880, un Moderato in la maggiore e un Andantino in sol minore. L’edizione di questa pagina è l’arrangiamento di Hans Sitt, che accorcia e semplifica leggermente l’originale."
+      },
+      "titles": {
+        "de": "Aus der Heimat",
+        "fr": "De mon pays",
+        "es": "De mi patria",
+        "it": "Dalla patria"
+      }
+    },
+    "davydov-cello-concerto-1-op5": {
+      "aliases": [
+        "ダヴィドフ 協奏曲第1番",
+        "Davidoff Concerto No. 1"
+      ],
+      "summary": {
+        "ja": "1859年に作曲されたロ短調のチェロ協奏曲で、3楽章からなります。1862年ごろに出版されたとされます。",
+        "en": "A cello concerto in B minor in three movements, composed in 1859. It is thought to have been published around 1862.",
+        "de": "Ein Violoncellokonzert in h-Moll in drei Sätzen, komponiert 1859. Es erschien vermutlich um 1862.",
+        "fr": "Concerto pour violoncelle en si mineur en trois mouvements, composé en 1859. Il aurait été publié vers 1862.",
+        "es": "Concierto para violonchelo en si menor en tres movimientos, compuesto en 1859. Se cree que se publicó hacia 1862.",
+        "it": "Concerto per violoncello in si minore in tre movimenti, composto nel 1859. Si ritiene che sia stato pubblicato intorno al 1862."
+      },
+      "titles": {
+        "de": "Violoncellokonzert Nr. 1",
+        "fr": "Concerto pour violoncelle n° 1",
+        "es": "Concierto para violonchelo n.º 1",
+        "it": "Concerto per violoncello n. 1"
+      }
+    },
+    "valentini-cello-sonata-e-major-piatti": {
+      "original": "Allettamento in mi maggiore, Op. 8 n. 10",
+      "aliases": [
+        "ヴァレンティーニ ソナタ ホ長調",
+        "Valentini Sonata in E major"
+      ],
+      "summary": {
+        "ja": "1714年に出版された《12のアッレッタメンティ》Op.8 の第10番（4楽章）で、もとはヴァイオリンと通奏低音のための作品です。ここではチェロ奏者アルフレード・ピアッティがチェロとピアノ用に編曲した版を収めています。",
+        "en": "No. 10 (in four movements) of the 12 Allettamenti da camera, Op. 8, published in 1714 and originally for violin and continuo. This page contains the arrangement for cello and piano by the cellist Alfredo Piatti.",
+        "de": "Nr. 10 (in vier Sätzen) der 1714 veröffentlichten „12 Allettamenti da camera“ Op. 8, ursprünglich für Violine und Basso continuo. Diese Seite enthält die Bearbeitung für Violoncello und Klavier des Cellisten Alfredo Piatti.",
+        "fr": "N° 10 (en quatre mouvements) des « 12 Allettamenti da camera », Op. 8, publiés en 1714, à l’origine pour violon et basse continue. Cette page propose l’arrangement pour violoncelle et piano du violoncelliste Alfredo Piatti.",
+        "es": "N.º 10 (en cuatro movimientos) de los «12 Allettamenti da camera», Op. 8, publicados en 1714, originalmente para violín y bajo continuo. Esta página contiene el arreglo para violonchelo y piano del violonchelista Alfredo Piatti.",
+        "it": "N. 10 (in quattro movimenti) dei «12 Allettamenti da camera», Op. 8, pubblicati nel 1714, in origine per violino e basso continuo. Questa pagina contiene l’arrangiamento per violoncello e pianoforte del violoncellista Alfredo Piatti."
+      },
+      "titles": {
+        "de": "Violoncellosonate E-Dur",
+        "fr": "Sonate pour violoncelle en mi majeur",
+        "es": "Sonata para violonchelo en mi mayor",
+        "it": "Sonata per violoncello in mi maggiore"
+      }
+    },
+    "locatelli-cello-sonata-d-major-piatti": {
+      "aliases": [
+        "ロカテッリ ソナタ ニ長調",
+        "Locatelli Sonata in D major"
+      ],
+      "summary": {
+        "ja": "1737年に出版された《12の室内ソナタ》Op.6 から、第6番のアレグロとメヌエット、第12番のアダージョを選び、チェロ奏者アルフレード・ピアッティがチェロとピアノのソナタにまとめたものです。原曲はヴァイオリンと通奏低音のための作品です。",
+        "en": "A sonata for cello and piano assembled by the cellist Alfredo Piatti from the 12 Sonate da camera, Op. 6 (1737): the Allegro and Minuetto of No. 6 and the Adagio of No. 12. The originals are for violin and continuo.",
+        "de": "Eine Sonate für Violoncello und Klavier, die der Cellist Alfredo Piatti aus den „12 Sonate da camera“ Op. 6 (1737) zusammenstellte: Allegro und Minuetto aus Nr. 6 und das Adagio aus Nr. 12. Die Vorlagen sind für Violine und Basso continuo.",
+        "fr": "Sonate pour violoncelle et piano composée par le violoncelliste Alfredo Piatti à partir des « 12 Sonate da camera », Op. 6 (1737) : l’Allegro et le Minuetto du n° 6 et l’Adagio du n° 12. Les originaux sont pour violon et basse continue.",
+        "es": "Sonata para violonchelo y piano que el violonchelista Alfredo Piatti reunió a partir de las «12 Sonate da camera», Op. 6 (1737): el Allegro y el Minuetto del n.º 6 y el Adagio del n.º 12. Los originales son para violín y bajo continuo.",
+        "it": "Sonata per violoncello e pianoforte che il violoncellista Alfredo Piatti ricavò dalle «12 Sonate da camera», Op. 6 (1737): l’Allegro e il Minuetto del n. 6 e l’Adagio del n. 12. Gli originali sono per violino e basso continuo."
+      },
+      "titles": {
+        "de": "Violoncellosonate D-Dur",
+        "fr": "Sonate pour violoncelle en ré majeur",
+        "es": "Sonata para violonchelo en re mayor",
+        "it": "Sonata per violoncello in re maggiore"
+      }
+    },
+    "schumann-funf-stucke-im-volkston-op102": {
+      "original": "Fünf Stücke im Volkston, Op. 102",
+      "aliases": [
+        "民謡風の5つの小品",
+        "5 Pieces in Folk Style"
+      ],
+      "summary": {
+        "ja": "1849年に作曲されたチェロ（またはヴァイオリン）とピアノのための5曲で、1851年にカッセルのルックハルト社から出版されました。アンドレアス・グラーバウに献呈されています。",
+        "en": "Five pieces for cello (or violin) and piano, composed in 1849 and published by C. Luckhardt in Kassel in 1851. They are dedicated to Andreas Grabau.",
+        "de": "Fünf Stücke für Violoncello (oder Violine) und Klavier, komponiert 1849 und 1851 bei C. Luckhardt in Kassel veröffentlicht. Sie sind Andreas Grabau gewidmet.",
+        "fr": "Cinq pièces pour violoncelle (ou violon) et piano, composées en 1849 et publiées chez C. Luckhardt à Kassel en 1851. Elles sont dédiées à Andreas Grabau.",
+        "es": "Cinco piezas para violonchelo (o violín) y piano, compuestas en 1849 y publicadas en Kassel por C. Luckhardt en 1851. Están dedicadas a Andreas Grabau.",
+        "it": "Cinque pezzi per violoncello (o violino) e pianoforte, composti nel 1849 e pubblicati a Kassel da C. Luckhardt nel 1851. Sono dedicati ad Andreas Grabau."
+      },
+      "titles": {
+        "de": "Fünf Stücke im Volkston",
+        "fr": "Cinq pièces dans le ton populaire",
+        "es": "Cinco piezas en estilo popular",
+        "it": "Cinque pezzi in stile popolare"
+      }
+    },
+    "mendelssohn-variations-concertantes-op17": {
+      "original": "Variations concertantes, Op. 17",
+      "aliases": [
+        "協奏的変奏曲",
+        "MWV Q 19"
+      ],
+      "summary": {
+        "ja": "1829年に作曲されたチェロとピアノのためのニ長調の変奏曲で、作曲者の弟パウル・メンデルスゾーン＝バルトルディに献呈されています。1830年にロンドンのクラマー社から出版されました。",
+        "en": "Variations in D major for cello and piano, composed in 1829 and dedicated to the composer’s brother Paul Mendelssohn-Bartholdy. They were published by J. B. Cramer in London in 1830.",
+        "de": "Variationen in D-Dur für Violoncello und Klavier, komponiert 1829 und Paul Mendelssohn-Bartholdy, dem Bruder des Komponisten, gewidmet. Sie erschienen 1830 bei J. B. Cramer in London.",
+        "fr": "Variations en ré majeur pour violoncelle et piano, composées en 1829 et dédiées au frère du compositeur, Paul Mendelssohn-Bartholdy. Elles parurent chez J. B. Cramer à Londres en 1830.",
+        "es": "Variaciones en re mayor para violonchelo y piano, compuestas en 1829 y dedicadas al hermano del compositor, Paul Mendelssohn-Bartholdy. Se publicaron en Londres por J. B. Cramer en 1830.",
+        "it": "Variazioni in re maggiore per violoncello e pianoforte, composte nel 1829 e dedicate al fratello del compositore, Paul Mendelssohn-Bartholdy. Furono pubblicate a Londra da J. B. Cramer nel 1830."
+      },
+      "titles": {
+        "de": "Variations concertantes",
+        "fr": "Variations concertantes",
+        "es": "Variaciones concertantes",
+        "it": "Variazioni concertanti"
+      }
+    },
+    "chopin-grand-duo-robert-le-diable": {
+      "original": "Grand Duo concertant sur des thèmes de Robert le Diable",
+      "aliases": [
+        "協奏的大二重奏曲",
+        "Grand Duo concertant",
+        "B.70"
+      ],
+      "summary": {
+        "ja": "マイアベーアの歌劇《悪魔のロベール》の旋律をもとに、ショパンとチェロ奏者オーギュスト・フランショームが共作したチェロとピアノのためのホ長調の作品です。1832年に作曲されて1833年に出版され、アデル・フォレストに献呈されました。",
+        "en": "A work in E major for cello and piano on themes from Meyerbeer’s opera Robert le diable, written jointly by Chopin and the cellist Auguste Franchomme. It was composed in 1832, published in 1833 and dedicated to Adèle Forest.",
+        "de": "Ein Werk in E-Dur für Violoncello und Klavier über Themen aus Meyerbeers Oper „Robert le diable“, gemeinsam von Chopin und dem Cellisten Auguste Franchomme geschrieben. Es entstand 1832, erschien 1833 und ist Adèle Forest gewidmet.",
+        "fr": "Œuvre en mi majeur pour violoncelle et piano sur des thèmes de l’opéra « Robert le diable » de Meyerbeer, écrite par Chopin avec le violoncelliste Auguste Franchomme. Composée en 1832 et publiée en 1833, elle est dédiée à Adèle Forest.",
+        "es": "Obra en mi mayor para violonchelo y piano sobre temas de la ópera «Robert le diable» de Meyerbeer, escrita por Chopin junto con el violonchelista Auguste Franchomme. Compuesta en 1832 y publicada en 1833, está dedicada a Adèle Forest.",
+        "it": "Opera in mi maggiore per violoncello e pianoforte su temi dell’opera «Robert le diable» di Meyerbeer, scritta da Chopin insieme al violoncellista Auguste Franchomme. Composta nel 1832 e pubblicata nel 1833, è dedicata ad Adèle Forest."
+      },
+      "titles": {
+        "de": "Grand Duo concertant",
+        "fr": "Grand Duo concertant",
+        "es": "Gran dúo concertante",
+        "it": "Gran duo concertante"
+      }
+    },
+    "bach-violin-sonatas-bwv1014-1019": {
+      "original": "Sechs Sonaten für Violine und Cembalo, BWV 1014–1019",
+      "aliases": [
+        "ヴァイオリン・ソナタ BWV1014",
+        "Violin Sonatas BWV 1014–1019"
+      ],
+      "summary": {
+        "ja": "1717年から23年にかけて作曲された、ヴァイオリンと鍵盤楽器のための6曲のソナタです。1814年か1815年に初めて出版されました。ここではカール・ノヴォトニーが校訂したウニヴェルザール社の全6曲の版を収めています。",
+        "en": "Six sonatas for violin and keyboard, composed between 1717 and 1723 and first published in 1814 or 1815. This page contains the Universal Edition of all six sonatas, edited by Karl Nowotny.",
+        "de": "Sechs Sonaten für Violine und Tasteninstrument, komponiert zwischen 1717 und 1723 und erstmals 1814 oder 1815 veröffentlicht. Diese Seite enthält die Ausgabe aller sechs Sonaten der Universal Edition, herausgegeben von Karl Nowotny.",
+        "fr": "Six sonates pour violon et clavier, composées entre 1717 et 1723 et publiées pour la première fois en 1814 ou 1815. Cette page propose l’édition Universal des six sonates, révisée par Karl Nowotny.",
+        "es": "Seis sonatas para violín y teclado, compuestas entre 1717 y 1723 y publicadas por primera vez en 1814 o 1815. Esta página contiene la edición de Universal Edition de las seis sonatas, revisada por Karl Nowotny.",
+        "it": "Sei sonate per violino e tastiera, composte tra il 1717 e il 1723 e pubblicate per la prima volta nel 1814 o nel 1815. Questa pagina contiene l’edizione Universal delle sei sonate, curata da Karl Nowotny."
+      },
+      "titles": {
+        "de": "Sechs Violinsonaten",
+        "fr": "Six sonates pour violon et clavier",
+        "es": "Seis sonatas para violín y teclado",
+        "it": "Sei sonate per violino e tastiera"
+      }
+    },
+    "handel-violin-sonatas-sitt": {
+      "original": "Violin-Sonaten",
+      "aliases": [
+        "ヘンデル ヴァイオリン・ソナタ",
+        "Handel Violin Sonatas",
+        "HWV 361"
+      ],
+      "summary": {
+        "ja": "ハンス・ジットが編集したペータース社のヘンデルのヴァイオリン・ソナタ集（全2巻・6曲）です。第1巻に HWV 361・368・370、第2巻に HWV 371・372・373 が入っています。IMSLP によれば、このうち真作とされるのは HWV 361 と 371 の2曲です。",
+        "en": "The Peters edition of Handel’s violin sonatas, edited by Hans Sitt, in two volumes with six sonatas. Volume 1 contains HWV 361, 368 and 370, and Volume 2 HWV 371, 372 and 373. According to IMSLP, only HWV 361 and 371 of these are considered authentic.",
+        "de": "Die von Hans Sitt herausgegebene Peters-Ausgabe von Händels Violinsonaten in zwei Bänden mit sechs Sonaten. Band 1 enthält HWV 361, 368 und 370, Band 2 HWV 371, 372 und 373. Nach IMSLP gelten davon nur HWV 361 und 371 als echt.",
+        "fr": "L’édition Peters des sonates pour violon de Haendel, révisée par Hans Sitt, en deux volumes de six sonates. Le volume 1 contient HWV 361, 368 et 370, le volume 2 HWV 371, 372 et 373. Selon IMSLP, seules HWV 361 et 371 sont considérées comme authentiques.",
+        "es": "La edición de Peters de las sonatas para violín de Händel, revisada por Hans Sitt, en dos volúmenes con seis sonatas. El volumen 1 contiene HWV 361, 368 y 370, y el volumen 2, HWV 371, 372 y 373. Según IMSLP, solo HWV 361 y 371 se consideran auténticas.",
+        "it": "L’edizione Peters delle sonate per violino di Händel, curata da Hans Sitt, in due volumi con sei sonate. Il volume 1 contiene HWV 361, 368 e 370, il volume 2 HWV 371, 372 e 373. Secondo IMSLP, di queste solo HWV 361 e 371 sono considerate autentiche."
+      },
+      "titles": {
+        "de": "Violinsonaten",
+        "fr": "Sonates pour violon",
+        "es": "Sonatas para violín",
+        "it": "Sonate per violino"
+      }
+    },
+    "schubert-fantasy-d934-wilhelmj": {
+      "original": "Fantasie C-Dur, D 934",
+      "aliases": [
+        "幻想曲 D934",
+        "Fantasy in C major",
+        "Op. 159"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのためのハ長調の幻想曲（D.934、Op.159）で、6つの部分が切れ目なく続きます。ここに収めたのは原曲そのままではなく、アウグスト・ヴィルヘルミによる演奏会用の自由な編曲です。",
+        "en": "The Fantasy in C major for violin and piano (D. 934, Op. 159), in six sections played without a break. The version on this page is not the original but August Wilhelmj’s free concert arrangement.",
+        "de": "Die Fantasie in C-Dur für Violine und Klavier (D 934, Op. 159), in sechs ohne Pause ineinander übergehenden Teilen. Die Fassung auf dieser Seite ist nicht das Original, sondern August Wilhelmjs freie Konzertbearbeitung.",
+        "fr": "La Fantaisie en ut majeur pour violon et piano (D 934, Op. 159), en six sections enchaînées. La version proposée ici n’est pas l’original, mais l’arrangement de concert libre d’August Wilhelmj.",
+        "es": "La Fantasía en do mayor para violín y piano (D 934, Op. 159), en seis secciones encadenadas. La versión de esta página no es la original, sino el arreglo libre de concierto de August Wilhelmj.",
+        "it": "La Fantasia in do maggiore per violino e pianoforte (D 934, Op. 159), in sei sezioni senza interruzione. La versione di questa pagina non è l’originale, ma il libero arrangiamento da concerto di August Wilhelmj."
+      },
+      "titles": {
+        "de": "Fantasie C-Dur",
+        "fr": "Fantaisie en ut majeur",
+        "es": "Fantasía en do mayor",
+        "it": "Fantasia in do maggiore"
+      }
+    },
+    "novacek-perpetuum-mobile": {
+      "original": "Perpetuum mobile",
+      "aliases": [
+        "無窮動",
+        "ペルペトゥウム・モビレ"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽のためのニ短調の1曲で、ヴィヴァーチェ・ノン・トロッポで終わりまで動き続けます。1895年にライプツィヒのペータース社から出版され、ここでは作曲者によるヴァイオリンとピアノの版を収めています。",
+        "en": "A single piece in D minor for violin and orchestra, marked Vivace non troppo, in continuous motion from beginning to end. It was published by C. F. Peters in Leipzig in 1895; this page contains the composer’s version for violin and piano.",
+        "de": "Ein einsätziges Stück in d-Moll für Violine und Orchester mit der Bezeichnung Vivace non troppo, in ununterbrochener Bewegung vom Anfang bis zum Schluss. Es erschien 1895 bei C. F. Peters in Leipzig; diese Seite enthält die Fassung des Komponisten für Violine und Klavier.",
+        "fr": "Pièce en ré mineur pour violon et orchestre, marquée Vivace non troppo, en mouvement continu du début à la fin. Elle parut chez C. F. Peters à Leipzig en 1895 ; cette page propose la version du compositeur pour violon et piano.",
+        "es": "Pieza en re menor para violín y orquesta, marcada Vivace non troppo, en movimiento continuo de principio a fin. Se publicó en Leipzig por C. F. Peters en 1895; esta página contiene la versión del compositor para violín y piano.",
+        "it": "Pezzo in re minore per violino e orchestra, indicato Vivace non troppo, in moto continuo dall’inizio alla fine. Fu pubblicato a Lipsia da C. F. Peters nel 1895; questa pagina contiene la versione del compositore per violino e pianoforte."
+      },
+      "titles": {
+        "de": "Perpetuum mobile",
+        "fr": "Perpetuum mobile",
+        "es": "Perpetuum mobile",
+        "it": "Moto perpetuo"
+      }
+    },
+    "braga-angels-serenade-pollitzer": {
+      "original": "La serenata",
+      "aliases": [
+        "天使のセレナード",
+        "Angel's Serenade",
+        "Légende valaque"
+      ],
+      "summary": {
+        "ja": "マルコ・マルチェッロの詞による歌と、チェロ（またはヴァイオリン）とピアノのための歌曲で、1867年に出版されました。ここに収めたのは、アドルフ・ポリッツァーが歌を除いてヴァイオリンまたはチェロとピアノ用にした編曲です。",
+        "en": "A song with cello (or violin) and piano on a text by Marco Marcello, published in 1867. This page contains Adolf Pollitzer’s instrumental arrangement for violin or cello and piano, without the voice.",
+        "de": "Ein Lied mit Violoncello (oder Violine) und Klavier auf einen Text von Marco Marcello, 1867 veröffentlicht. Diese Seite enthält Adolf Pollitzers Bearbeitung ohne Singstimme für Violine oder Violoncello und Klavier.",
+        "fr": "Mélodie pour voix, violoncelle (ou violon) et piano sur un texte de Marco Marcello, publiée en 1867. Cette page propose l’arrangement instrumental d’Adolf Pollitzer pour violon ou violoncelle et piano, sans la voix.",
+        "es": "Canción para voz, violonchelo (o violín) y piano sobre un texto de Marco Marcello, publicada en 1867. Esta página contiene el arreglo instrumental de Adolf Pollitzer para violín o violonchelo y piano, sin la voz.",
+        "it": "Canzone per voce, violoncello (o violino) e pianoforte su testo di Marco Marcello, pubblicata nel 1867. Questa pagina contiene l’arrangiamento strumentale di Adolf Pollitzer per violino o violoncello e pianoforte, senza la voce."
+      },
+      "titles": {
+        "de": "Engelslied",
+        "fr": "La sérénade",
+        "es": "La serenata",
+        "it": "La serenata"
+      }
+    },
+    "schubert-francois-the-bee-op13-9": {
+      "original": "L’Abeille, Op. 13 No. 9",
+      "aliases": [
+        "蜜蜂",
+        "The Bee",
+        "Die Biene",
+        "L'abeille"
+      ],
+      "summary": {
+        "ja": "ドレスデンのヴァイオリン奏者フランツ（フランソワ）・シューベルトが1856年に出版したヴァイオリンとピアノのための《バガテル集》Op.13 の第9曲です。ここではヴァイオリン版に加えて、フィリップ・ロートによるチェロとピアノの編曲も収めています。",
+        "en": "No. 9 of the Bagatelles, Op. 13, for violin and piano, published in 1856 by François (Franz) Schubert, a violinist in Dresden. Besides the violin version, this page also includes Philipp Roth’s arrangement for cello and piano.",
+        "de": "Nr. 9 der Bagatellen Op. 13 für Violine und Klavier, 1856 veröffentlicht von François (Franz) Schubert, einem Geiger in Dresden. Neben der Violinfassung enthält diese Seite auch Philipp Roths Bearbeitung für Violoncello und Klavier.",
+        "fr": "N° 9 des Bagatelles, Op. 13, pour violon et piano, publiées en 1856 par François (Franz) Schubert, violoniste à Dresde. Outre la version pour violon, cette page propose l’arrangement de Philipp Roth pour violoncelle et piano.",
+        "es": "N.º 9 de las Bagatelas, Op. 13, para violín y piano, publicadas en 1856 por François (Franz) Schubert, violinista en Dresde. Además de la versión para violín, esta página incluye el arreglo de Philipp Roth para violonchelo y piano.",
+        "it": "N. 9 delle Bagatelle, Op. 13, per violino e pianoforte, pubblicate nel 1856 da François (Franz) Schubert, violinista a Dresda. Oltre alla versione per violino, questa pagina comprende l’arrangiamento di Philipp Roth per violoncello e pianoforte."
+      },
+      "titles": {
+        "de": "Die Biene",
+        "fr": "L’Abeille",
+        "es": "La abeja",
+        "it": "L’ape"
+      }
     }
   }
 }
