@@ -568,7 +568,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -980,7 +981,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -1077,7 +1079,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -1375,7 +1378,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -1411,7 +1415,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -1471,7 +1476,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -1507,7 +1513,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -1588,7 +1595,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -1666,7 +1674,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -1745,7 +1754,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -2164,7 +2174,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -2303,7 +2314,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -2611,7 +2623,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -2711,7 +2724,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -2848,7 +2862,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -2949,7 +2964,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -3094,7 +3110,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -3212,7 +3229,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -3395,7 +3413,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -3919,7 +3938,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -4029,7 +4049,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -5593,7 +5614,8 @@
        "label": {
         "ja": "ピアノ譜とパート譜（ヴァイオリンまたはチェロ）",
         "en": "Piano score and parts (violin or cello)"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -6053,7 +6075,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -6154,7 +6177,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -6667,7 +6691,6 @@
    ]
   },
   "text": {
-   "original": "Trio Sonata in F major, HWV 401",
    "aliases": [
     "トリオ・ソナタ Op.5-6",
     "Handel Trio Sonata Op. 5 No. 6",
@@ -7616,7 +7639,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -7830,7 +7854,8 @@
        "label": {
         "ja": "ピアノ伴奏譜とヴァイオリンの独奏パート譜",
         "en": "Piano reduction and solo violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -9328,7 +9353,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -10199,7 +10225,8 @@
        "label": {
         "ja": "チェロと第2チェロ（任意）のパート譜",
         "en": "Cello and optional second cello parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -12289,7 +12316,8 @@
        "label": {
         "ja": "第1・第2ヴァイオリンのパート譜",
         "en": "Violin 1 and Violin 2 parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -12898,7 +12926,8 @@
        "label": {
         "ja": "第1・第2ヴァイオリンのパート譜",
         "en": "Violin 1 and violin 2 parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -13435,7 +13464,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -13946,7 +13976,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -14141,7 +14172,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -15848,7 +15880,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -15948,7 +15981,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -16392,7 +16426,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -16525,7 +16560,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -16946,7 +16982,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -17162,7 +17199,8 @@
        "label": {
         "ja": "旋律 ピアノ譜とチェロのパート譜",
         "en": "Mélodie, piano score and cello part"
-       }
+       },
+       "combined": true
       },
       {
        "id": "piano-serenade",
@@ -17283,7 +17321,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -17319,7 +17358,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -17680,7 +17720,8 @@
        "label": {
         "ja": "チェロとヴァイオリンのパート譜",
         "en": "Cello and violin parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -17916,7 +17957,6 @@
    ]
   },
   "text": {
-   "original": "Cello Sonatas, G.1, 4, 5, 6, 10, 13",
    "aliases": [
     "ボッケリーニ チェロ・ソナタ集",
     "ボッケリーニ ソナタ イ長調",
@@ -18103,7 +18143,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラ・ヴィオラ・ダモーレのパート譜",
         "en": "Piano score with viola and viola d’amore parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -18206,7 +18247,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -18309,7 +18351,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -19151,7 +19194,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -19248,7 +19292,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -19880,7 +19925,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -20199,7 +20245,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -21521,7 +21568,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -21849,7 +21897,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -22372,7 +22421,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -22479,7 +22529,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -22584,7 +22635,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -22686,7 +22738,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -22791,7 +22844,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -23653,7 +23707,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -23689,7 +23744,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -24135,7 +24191,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -24346,7 +24403,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -24792,7 +24850,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -25423,7 +25482,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -25527,7 +25587,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -25633,7 +25694,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -27510,7 +27572,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -27756,7 +27819,8 @@
        "label": {
         "ja": "第1番 アダージョ（ピアノ譜とチェロのパート譜）",
         "en": "No. 1 Adagio: piano score and cello part"
-       }
+       },
+       "combined": true
       },
       {
        "id": "piano-cello-no2",
@@ -27765,7 +27829,8 @@
        "label": {
         "ja": "第2番 メヌエット（ピアノ譜とチェロのパート譜）",
         "en": "No. 2 Menuetto: piano score and cello part"
-       }
+       },
+       "combined": true
       },
       {
        "id": "piano-cello-no3",
@@ -27774,7 +27839,8 @@
        "label": {
         "ja": "第3番 ポロネーズ（ピアノ譜とチェロのパート譜）",
         "en": "No. 3 Polonaise: piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -27979,7 +28045,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28080,7 +28147,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラ（ヴィオラ・アルタ）のパート譜",
         "en": "Piano score and viola (viola alta) part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28183,7 +28251,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラ（ヴィオラ・アルタ）のパート譜",
         "en": "Piano score and viola (viola alta) part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28289,7 +28358,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラ（ヴィオラ・アルタ）のパート譜",
         "en": "Piano score and viola (viola alta) part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28390,7 +28460,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラ・ヴィオラ・ダモーレのパート譜",
         "en": "Piano score with viola and viola d’amore parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28498,7 +28569,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリン・ヴィオラ・チェロのパート譜",
         "en": "Piano score and violin, viola, cello parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -28601,7 +28673,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -29376,7 +29449,6 @@
    ]
   },
   "text": {
-   "original": "Guitarre, Op. 45 No. 2",
    "aliases": [
     "ギター",
     "ギタール",
@@ -30230,7 +30302,6 @@
    "composed": "1771"
   },
   "text": {
-   "original": "Minueto (String Quintet in E major, G. 275)",
    "aliases": [
     "ボッケリーニのメヌエット",
     "Boccherini Minuet",
@@ -30312,7 +30383,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -30419,7 +30491,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -30523,7 +30596,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -30559,7 +30633,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -30663,7 +30738,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -30987,7 +31063,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -31073,7 +31150,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     },
@@ -31285,7 +31363,8 @@
        "label": {
         "ja": "ピアノ譜とチェロ・ヴァイオリンのパート譜",
         "en": "Piano score and cello and violin parts"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -31440,7 +31519,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -31559,7 +31639,8 @@
        "label": {
         "ja": "ピアノ譜とヴィオラのパート譜",
         "en": "Piano score and viola part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -32176,7 +32257,8 @@
        "label": {
         "ja": "全パート（オーボエ・ヴァイオリン・ヴィオラ・チェロ）",
         "en": "Complete parts (oboe, violin, viola, cello)"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -33754,7 +33836,8 @@
        "label": {
         "ja": "ピアノ（総譜）とヴァイオリン・ホルンのパート譜",
         "en": "Piano (score) with violin and horn parts"
-       }
+       },
+       "combined": true
       },
       {
        "id": "viola",
@@ -34646,7 +34729,8 @@
        "label": {
         "ja": "ピアノ譜とチェロのパート譜",
         "en": "Piano score and cello part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -35218,7 +35302,8 @@
        "label": {
         "ja": "パート譜一式（オーボエ・クラリネット・ファゴット・ホルン）",
         "en": "Set of parts (oboe, clarinet, bassoon, horn)"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -36353,7 +36438,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
@@ -36458,7 +36544,8 @@
        "label": {
         "ja": "ピアノ譜とヴァイオリンのパート譜",
         "en": "Piano score and violin part"
-       }
+       },
+       "combined": true
       }
      ]
     }
