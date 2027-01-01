@@ -255,6 +255,15 @@ def main() -> int:
                         with open(raw, "wb") as f:
                             f.write(data)
                         source = f"old_site (HTTP {status})"
+                    # 2027-01-02: 以前の名前の写しが、公開していた完成品（カタログの sha256）と同じ中身のときは、
+                    # 作り直さずにそのまま置き直す（公開中のファイルが誤って上書きされたときに元へ戻すため）
+                    if source == "release" and prev.get("sha256") and sha256_of(raw) == prev["sha256"]:
+                        os.replace(raw, stamped)
+                        gh("release", "upload", tag, stamped, "--clobber")
+                        sha, size = prev["sha256"], prev["bytes"]
+                        report["restored"] = report.get("restored", 0) + 1
+                        assets_out.append({**prev, **({"rebuildToken": token} if token else {})})
+                        continue
                     if sha256_of(raw) != original_sha:
                         report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": "SHA-256 が検査時と違う"})
                         if prev:
