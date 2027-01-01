@@ -117,13 +117,16 @@ export function EntrySheet({ row, today, defaultDay, onClose, onDone }: { row: R
 export function LessonSheet({ row, today, onClose, onDone }: { row: RevenueRow; today: string; onClose: () => void; onDone: () => void }) {
   const { locale, repo } = useAdmin();
   const c = revenueCopy(locale);
-  const auto = row.autoAmount ?? 0;
+  // null は、契約からの額が無い月謝（入金済みにしたあと、その月のレッスンが全部取り消しになった）。入れた額をそのまま残す
+  const auto = row.autoAmount;
   const [amount, setAmount] = useState(String(row.amount));
   const marked = row.paidBy === "mark";
   const [paid, setPaid] = useState(marked);
   const [paidOn, setPaidOn] = useState(marked && row.paidOn ? row.paidOn : row.day);
   const { busy, error, run } = useSave(onDone);
   const value = parseYen(amount);
+  // 月謝に含む（0 円の）レッスンには入金の印を付けない。月謝の行で付ける
+  const inFee = row.note === "monthly_included" && value === 0;
   return (
     <Modal open title={c.editTitle} onClose={onClose}>
       <div className="grid gap-3">
@@ -134,16 +137,16 @@ export function LessonSheet({ row, today, onClose, onDone }: { row: RevenueRow; 
         <Field label={c.amount} htmlFor="rv-amount">
           <input id="rv-amount" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className={`${input} tabular-nums`} />
         </Field>
-        {value !== auto && (
+        {auto !== null && value !== auto && (
           <p className="flex flex-wrap items-center gap-x-3 text-[13px] text-muted">
             {c.auto(fmtMoney(auto, locale))}
             <button type="button" className="min-h-[44px] text-navy underline" onClick={() => setAmount(String(auto))}>{c.backToAuto}</button>
           </p>
         )}
-        {row.paidBy === "receipt" ? <p className="text-[13px] text-muted">{c.byReceipt}</p> : <PaidFields paid={paid} paidOn={paidOn} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />}
-        <SaveRow busy={busy} disabled={value === null || value > 10_000_000 || (paid && !validDay(paidOn, today))} error={error} onSave={() => {
+        {inFee ? <p className="text-[13px] text-muted">{c.feePaid}</p> : row.paidBy === "receipt" ? <p className="text-[13px] text-muted">{c.byReceipt}</p> : <PaidFields paid={paid} paidOn={paidOn} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />}
+        <SaveRow busy={busy} disabled={value === null || value > 10_000_000 || (!inFee && paid && !validDay(paidOn, today))} error={error} onSave={() => {
           const next = value === auto ? null : value;
-          const on = row.paidBy !== "receipt" && paid ? paidOn : null;
+          const on = !inFee && row.paidBy !== "receipt" && paid ? paidOn : null;
           void run(() => (row.source === "monthly" ? repo!.revenue.setMonthly(row.ref, row.day.slice(0, 7), next, on) : repo!.revenue.setLesson(row.ref, next, on)));
         }} />
         {row.linkId && <Link href={`${row.source === "monthly" ? adminRoutes.students : adminRoutes.lessons}detail/?id=${encodeURIComponent(row.linkId)}`} className={`${buttonSecondary} flex min-h-[44px] items-center justify-center`}>{row.source === "monthly" ? c.openStudent : c.openBooking}</Link>}
@@ -163,6 +166,7 @@ export function RecordSheet({ item, today, onClose, onDone }: { item: RevenueWai
   const { busy, error, run } = useSave(onDone);
   const value = parseYen(amount);
   const paidDay = paidOn || day;
+  const inFee = item.monthly && value === 0;
   return (
     <Modal open title={c.recordTitle(item.name)} onClose={onClose}>
       <div className="grid gap-3">
@@ -181,8 +185,8 @@ export function RecordSheet({ item, today, onClose, onDone }: { item: RevenueWai
         <Field label={c.amount} htmlFor="rv-amount" hint={item.monthly ? c.recordMonthly : undefined}>
           <input id="rv-amount" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} className={`${input} tabular-nums`} />
         </Field>
-        <PaidFields paid={paid} paidOn={paidDay} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />
-        <SaveRow busy={busy} disabled={!validDay(day, today) || value === null || value > 10_000_000 || (paid && !validDay(paidDay, today))} error={error} onSave={() => run(() => repo!.revenue.recordLesson(item.requestId, day, value!, paid ? paidDay : null))} />
+        {inFee ? <p className="text-[13px] text-muted">{c.feePaid}</p> : <PaidFields paid={paid} paidOn={paidDay} today={today} onPaid={setPaid} onPaidOn={setPaidOn} />}
+        <SaveRow busy={busy} disabled={!validDay(day, today) || value === null || value > 10_000_000 || (!inFee && paid && !validDay(paidDay, today))} error={error} onSave={() => run(() => repo!.revenue.recordLesson(item.requestId, day, value!, !inFee && paid ? paidDay : null))} />
       </div>
     </Modal>
   );

@@ -415,7 +415,9 @@ begin
   values (p_request, v_req.student_id, v_contract.id, v_start, v_start + make_interval(mins => coalesce(v_contract.lesson_minutes, 60)), 'held',
           -- 月額・回数券はレッスンごとの金額を 0 にしておく（ほかの予約と同じ）。違う額を入れたときだけ、直した額として残す
           case when v_plan is null then p_amount else 0 end, v_first,
-          case v_plan when 'monthly' then nullif(p_amount, 0) when 'ticket' then p_amount end, p_paid_on)
+          case v_plan when 'monthly' then nullif(p_amount, 0) when 'ticket' then p_amount end,
+          -- 月謝に含む（0 円）レッスンに入金日は付けない。月謝の入金は月謝の行（revenue_monthly_fees）で付ける
+          case when v_plan = 'monthly' and p_amount = 0 then null else p_paid_on end)
   returning id into v_id;
   update public.lesson_requests r set status = 'confirmed', updated_at = now() where r.id = p_request;
   update public.calendar_events e set desired = 'absent', sync_status = 'pending', updated_at = now() where e.request_id = p_request and e.kind = 'tentative' and e.desired = 'present';

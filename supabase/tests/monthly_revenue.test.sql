@@ -211,7 +211,8 @@ select pg_temp.ok('記録すると、その日の月の収益に入り、一覧�
 select pg_temp.ok('申請は確定・希望の予定は消す・生徒へのメールは作らない', (select status from public.lesson_requests where id = (select rid from b where k = 'w1')) = 'confirmed'
   and (select desired from public.calendar_events where uid = 'rev-test-w1') = 'absent' and not exists (select 1 from public.email_notifications where request_id = (select rid from b where k = 'w1')));
 select pg_temp.fails('同じ申請は 2 回記録できない', $q$ select public.admin_revenue_record_lesson((select rid from b where k = 'w1'), '2026-12-08', 1000, null) $q$, 'invalid_state');
-update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-05', 0, null) where k = 'w2';
+update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-05', 0, '2026-10-05') where k = 'w2';
+select pg_temp.ok('月謝に含むレッスンには入金日を付けない（月謝の行で付ける）', (pg_temp.r('w2') ->> 'paid')::boolean is false and (pg_temp.fee('2026-10') ->> 'paid')::boolean is false);
 select pg_temp.ok('月謝の生徒は 0 円のまま記録すると、月謝が 1 か月分入る', pg_temp.amount('w2') = 0 and pg_temp.month_sum('2026-10') = 18000);
 select pg_temp.req('w4', pg_temp.s('monthly'), '2026-10-02');
 update b set bid = public.admin_revenue_record_lesson(rid, '2026-10-02', 4000, null) where k = 'w4';
