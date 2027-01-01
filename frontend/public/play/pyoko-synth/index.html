@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798806189-7d00（2027-01-01T12:23:09Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798816118-03b0（2027-01-01T15:08:38Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -134,6 +134,20 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 #keys .w{flex:1;background:var(--key);border:1.5px solid var(--line);border-radius:0 0 9px 9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:10px;font-weight:700;color:#8b7564}
 #keys .b{position:absolute;top:0;height:62%;background:var(--bk);border-radius:0 0 7px 7px;z-index:1;border:1px solid rgba(255,255,255,.12)}
 #keys .on{background:var(--amb)!important}#keys .held{box-shadow:inset 0 -6px 0 var(--amb)}
+/* ひろい鍵盤：実物のピアノと同じ幅の鍵盤を、画面いっぱいに何段か並べる */
+#pm{position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#pm[hidden]{display:none}
+#pmb{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+#pmb button{flex:none;min-height:40px;font-size:13px;padding:0 12px;white-space:nowrap}
+#pmb .sp2{flex:1 1 0;min-width:0}
+#pmo{font-variant-numeric:tabular-nums;font-weight:900;min-width:2.6em;text-align:center;flex:none}
+#pmback{font-weight:900}
+#pmk{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#pmk .row{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-radius:0 0 10px 10px}
+#pmk .w{position:absolute;top:0;bottom:0;box-sizing:border-box;background:var(--key);border:1.5px solid var(--line);border-radius:0 0 9px 9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;font-weight:700;color:#8b7564}
+#pmk .b{position:absolute;top:0;height:62%;box-sizing:border-box;background:var(--bk);border-radius:0 0 7px 7px;z-index:1;border:1px solid rgba(255,255,255,.12)}
+#pmk .on{background:var(--amb)!important}#pmk .held{box-shadow:inset 0 -8px 0 var(--amb)}
+
 #toast{position:fixed;left:50%;bottom:calc(clamp(78px,14dvh,124px) + 70px);translate:-50% 0;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;z-index:8;pointer-events:none;transition:opacity .3s}
 @media(min-width:860px){.app{padding-top:14px}h1{font-size:26px}.tray{min-height:120px}#scope{height:clamp(50px,8dvh,84px)}.pages{height:clamp(220px,30dvh,340px)}.vf{--tw:46px;font-size:13px}.sp .fd{grid-auto-columns:64px}#keys{height:clamp(110px,17dvh,160px)}}
 @media(max-height:680px) and (max-width:859px){.app{gap:4px}.go button{min-height:40px}.acts button{min-height:34px}.tabs button{min-height:34px}.kbc button{min-height:34px}.kbc{margin:2px 0}.tray{min-height:74px}}
@@ -148,10 +162,22 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 <button id="hold" aria-pressed="false">ホールド</button>
 <button id="midi" hidden aria-label="USB や Bluetooth の鍵盤をつなぐ">鍵盤</button>
 <span class="sp2"></span>
-<button id="stop">全部止める</button>
+<button id="pmgo" aria-label="実物の幅の鍵盤を画面いっぱいに出す">ピアノ</button><button id="stop">全部止める</button>
 </div>
 <div id="keys" role="group" aria-label="鍵盤"></div>
 </div>
+</div>
+<div id="pm" hidden>
+<div id="pmb">
+<button id="pmback" aria-label="音の設定の画面にもどる">音の設定</button>
+<button id="pmd" aria-label="鍵盤を1オクターブ下げる">−</button><span id="pmo"></span><button id="pmu" aria-label="鍵盤を1オクターブ上げる">＋</button>
+<button id="pmh" aria-pressed="false">ホールド</button>
+<button id="pmr" aria-label="鍵盤の段の数を変える">段</button>
+<button id="pmn" aria-label="鍵盤の幅を少しせまくする">幅−</button><button id="pmw" aria-label="鍵盤の幅を少しひろくする">幅＋</button>
+<span class="sp2"></span>
+<button id="pms">全部止める</button>
+</div>
+<div id="pmk" role="group" aria-label="ひろい鍵盤"></div>
 </div>
 <div id="toast" role="status" style="opacity:0"></div>
 
@@ -331,12 +357,12 @@ const NAMES=['ド','','レ','','ミ','ファ','','ソ','','ラ','','シ'];
 function buildKeys(){const k=$('keys'),wide=innerWidth>=900?3:innerWidth>=560?2:1.5,nW=Math.round(7*wide)+1;k.innerHTML='';const base=S.oct*12+12;let n=base,w=0;const ws=[];
  while(w<nW){const pc=n%12,black=[1,3,6,8,10].includes(pc);if(!black){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';k.appendChild(d);ws.push(n);w++}n++}
  ws.forEach((wn,i)=>{const b=wn+1;if([1,3,6,8,10].includes(b%12)&&i<nW-1){const d=document.createElement('div');d.className='b';d.dataset.n=b;d.style.left=`calc(${(i+1)/nW*100}% - ${28/nW}%)`;d.style.width=`${56/nW}%`;k.appendChild(d)}});
- $('oct').textContent='ド'+(S.oct);paintKeys()}
-function paintKeys(){const act=new Set([...down.values()]);document.querySelectorAll('#keys [data-n]').forEach(d=>{const n=+d.dataset.n;d.classList.toggle('on',act.has(n));d.classList.toggle('held',held.has(n)&&!act.has(n))})}
+ $('oct').textContent='ド'+(S.oct);if(typeof buildPm==='function')buildPm();paintKeys()}
+function paintKeys(){const act=new Set([...down.values()]);document.querySelectorAll('#keys [data-n],#pmk [data-n]').forEach(d=>{const n=+d.dataset.n;d.classList.toggle('on',act.has(n));d.classList.toggle('held',held.has(n)&&!act.has(n))})}
 function press(id,n){if(down.get(id)===n)return;lift(id);down.set(id,n);
  if(S.hold){if(held.has(n)){held.delete(n);noteOff(n)}else{held.add(n);noteOn(n)}}else noteOn(n);paintKeys()}
 function lift(id){if(!down.has(id))return;const n=down.get(id);down.delete(id);if(!S.hold&&![...down.values()].includes(n))noteOff(n);paintKeys()}
-const keyAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.dataset&&e.dataset.n!=null&&e.closest('#keys')?+e.dataset.n:null};
+const keyAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.dataset&&e.dataset.n!=null&&e.closest('#keys,#pmk')?+e.dataset.n:null};
 $('keys').addEventListener('pointerdown',e=>{e.preventDefault();const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n);try{$('keys').setPointerCapture(e.pointerId)}catch(_){}});
 $('keys').addEventListener('pointermove',e=>{if(!down.has('p'+e.pointerId)||S.hold)return;const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n)});
 for(const ev of['pointerup','pointercancel'])$('keys').addEventListener(ev,e=>lift('p'+e.pointerId));
@@ -344,6 +370,34 @@ const PCK='awsedftgyhujkolp;';addEventListener('keydown',e=>{if(e.repeat||e.meta
 addEventListener('keyup',e=>{const i=PCK.indexOf(e.key.toLowerCase());if(i>=0)lift('k'+i)});
 function octave(d){S.oct=clamp(S.oct+d,1,7);buildKeys();save()}
 $('od').onclick=()=>octave(-1);$('ou').onclick=()=>octave(1);
+/* ===== ひろい鍵盤（実物のピアノの白鍵の幅 23.5mm。左の端はいつもド、右は画面に入るぶんだけ） ===== */
+function pmPPI(){/* 画面の「1インチ＝何ドット（CSS）」の見立て。機種ごとの値はブラウザから読めないので、種類で当てる。ずれは「幅−」「幅＋」で合わせる */
+ const ua=navigator.userAgent,sh=Math.min(screen.width,screen.height),pad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ if(pad)return sh<=744?163:132;if(/iPhone|iPod/.test(ua))return 155;if(/Android/.test(ua))return 160;if(/Macintosh/.test(ua))return 110;return 96}
+const pmWhite=()=>23.5/25.4*pmPPI()*clamp(+S.pmz||1,.5,1.6);
+function pmRows(h){const r=+S.pmr||0;return r?r:clamp(Math.floor(h/140),1,3)}
+function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.innerHTML='';
+ const W=pmWhite(),cw=k.clientWidth,rows=pmRows(k.clientHeight),nW=Math.max(1,Math.ceil(cw/W)),step=Math.max(1,Math.floor(cw/W/7));
+ /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。1段に2オクターブ以上入る広い画面では、段ごとに入るオクターブのぶんだけ上げて、重なりを減らす */
+ const lowOct=clamp(S.oct-(rows>1?1:0),0,8),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
+ for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r*step)*12+12;let n=base,w=0;const ws=[];
+  while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
+  ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
+  k.appendChild(row)}
+ $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmh').setAttribute('aria-pressed',!!S.hold)}
+function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{$('pmgo').focus({preventScroll:true})}}
+$('pmgo').onclick=()=>{audio();pmShow(true)};$('pmback').onclick=()=>pmShow(false);
+$('pmd').onclick=()=>octave(-1);$('pmu').onclick=()=>octave(1);
+$('pmh').onclick=()=>{$('hold').click();$('pmh').setAttribute('aria-pressed',!!S.hold)};
+$('pmr').onclick=()=>{S.pmr=((+S.pmr||0)+1)%4;buildPm();paintKeys();save()};
+const pmZoom=d=>{S.pmz=clamp(Math.round(((+S.pmz||1)+d)*100)/100,.5,1.6);buildPm();paintKeys();save();toast('白い鍵盤の幅：実物の '+Math.round(S.pmz*100)+'%（見立て）')};
+$('pmn').onclick=()=>pmZoom(-.05);$('pmw').onclick=()=>pmZoom(.05);
+$('pms').onclick=()=>$('stop').click();
+$('pmk').addEventListener('pointerdown',e=>{e.preventDefault();const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n);try{$('pmk').setPointerCapture(e.pointerId)}catch(_){}});
+$('pmk').addEventListener('pointermove',e=>{if(!down.has('p'+e.pointerId)||S.hold)return;const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n)});
+for(const ev of['pointerup','pointercancel'])$('pmk').addEventListener(ev,e=>lift('p'+e.pointerId));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pm').hidden&&$('sheet').hidden)pmShow(false)});
+
 $('hold').onclick=()=>{S.hold=S.hold?0:1;$('hold').setAttribute('aria-pressed',!!S.hold);if(!S.hold){[...held].forEach(n=>{if(![...down.values()].includes(n))noteOff(n)});held.clear();paintKeys()}};
 $('stop').onclick=()=>{if(C)panic()};
 /* ---------- つないだ鍵盤（USB・Bluetooth の MIDI）。使えるブラウザでだけボタンを出す ---------- */
@@ -390,7 +444,7 @@ function numSheet(o,put){const d=openSheet(`<p>${o.min} 〜 ${o.max}${o.unit?'�
 const btns=(host,items,cur,fn,cls)=>{const g=document.createElement('div');g.className='g'+(cls?' '+cls:'');items.forEach(([id,html,al])=>{const b=document.createElement('button');b.innerHTML=html;if(al)b.setAttribute('aria-label',al);b.setAttribute('aria-pressed',cur===id);b.onclick=()=>fn(id);g.appendChild(b)});host.appendChild(g);return g};
 const wsvg=(p,nm)=>`<svg viewBox="0 0 30 18" aria-hidden="true"><path d="${p}"/></svg>${nm}`;
 /* 名前が枠からはみ出すときは、その名前だけ字を小さくする（書体が変わっても重ならない） */
-function fitText(){document.querySelectorAll('.vf span,.tabs button,.g button,.go button,.acts button,.kbc button').forEach(e=>{e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+.5&&fs>7.5){fs-=.5;e.style.fontSize=fs+'px'}})}
+function fitText(){document.querySelectorAll('.vf span,.tabs button,.g button,.go button,.acts button,.kbc button,#pmb button').forEach(e=>{e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+.5&&fs>7.5){fs-=.5;e.style.fontSize=fs+'px'}})}
 function pick(i){if(S.sel===i)return;S.sel=i;chips();render();save()}
 function render(){shows=[];const pg=$('pg'),keep=pg.scrollLeft;pg.innerHTML='';const s=sl(),c=COL[S.sel],I=S.sel;
  const sec=(nm)=>{const x=document.createElement('section');x.tabIndex=-1;x.setAttribute('aria-label',nm);x.style.setProperty('--c',c);pg.appendChild(x);return x};
