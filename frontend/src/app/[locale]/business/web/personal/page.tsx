@@ -7,7 +7,7 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import { ConditionBadges, SectionHeading } from "@/components/business/BusinessPage";
 import { businessHeroImages, personalLpImages, type SiteImage } from "@/data/images";
 import ContentPicker from "@/components/business/ContentPicker";
-import { CampaignStatusBlock, HeroPrice, PriceTable } from "@/components/business/WebCampaign";
+import { CampaignStatusBlock, HeroPrice, OneTimePrice, Phrases, PriceTable } from "@/components/business/WebCampaign";
 import { businessLocales, businessPaths } from "@/data/business";
 import { webCompanyPath, webEstimateAnchor } from "@/data/webCompany";
 import { applyHref, webApplyPath, webSalesCopy, webSalesEnNotice, webSalesPath } from "@/data/webSales";
@@ -58,7 +58,7 @@ export default async function Page({ params }: Props) {
       <SalesViewTracker product="web" />
       {/*
         2026-12-22 向山さんの依頼で組み直した LP（docs/decisions/0024）。
-        読む順：1 約束（することと、手に入るもの）→ 2 AI への頼み方 → 3 相談できる → 4 作っている人 → 5 デザイン → 6 料金と範囲 → 7 公開後の手順 → 8 質問・流れ・申し込み
+        読む順：1 約束（することと、手に入るもの・いまの値段）→ 2 ひと目でわかる（もらえる物・いくら・あなたがすること・公開後の直し方）→ 3 AI への頼み方 → 4 相談できる → 5 作っている人 → 6 デザイン → 7 料金と範囲 → 8 公開後の手順 → 9 質問・流れ・申し込み
         使った型（web-design-review の型の辞書）：最初の画面「スタッガー」（見出し → 説明 → 金の線）、スクロール「スタッガー」（カードが少しずつずれて浮かぶ）と「マーカーを引く」（動かさない印）、乗せたとき「画像ズーム」（デザインのカード）
         見た目の一言：「朝の光が入る練習室」＝白い壁に、深い青の文字と細い金の線（docs/decisions/0026）
       */}
@@ -129,19 +129,54 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
 
-      {/* 2 AI への頼み方（架空の例と明示。動きは付けない） */}
+      {/*
+        2 ひと目でわかる（2026-12-26 向山さんの依頼：何がもらえる・いくら・自分は何をする・公開後どうなる、が上から順に分かる）
+        型：3列カード（STRAURA がすること／かかるお金／あなたがすること）＋ 直し方の比べ表（行ごとに手間と費用。楽な行だけ枠を太く、準備中は点線）
+        面の強弱：淡い帯（paper）の上に白い面。数字はデータベースのいまの値段（買い切り）を大きく
+      */}
+      <section aria-labelledby="ws-overview" className="mt-6 rounded-card bg-paper px-6 py-6 sm:px-10 sm:py-8">
+        <LpHeading id="ws-overview">{t.overview.heading}</LpHeading>
+        {/* 型：3列カード（帯の面の上に白い面。枠は「かかるお金」だけ太く）。並びは もらえる物 → いくら → あなたがすること。iPad の縦では列が狭すぎるので、幅 1024 から3列 */}
+        <div className="mt-5 grid gap-3 lg:grid-cols-3">
+          <OverviewColumn title={t.overview.gets.title} items={t.overview.gets.items} />
+          <OverviewColumn title={t.overview.cost.title} items={t.overview.cost.items} strong>
+            <OneTimePrice />
+          </OverviewColumn>
+          <OverviewColumn title={t.overview.yours.title} items={t.overview.yours.items} />
+        </div>
+        <h3 className="mt-7 text-[17px] font-bold text-navy sm:text-[19px]">
+          <Phrases text={t.overview.waysHeading} />
+        </h3>
+        {/* 型：比べ表。スマホと iPad の縦は行ごとのカード、幅 1024 以上で3列の表に見える（中身は同じ dl） */}
+        <div className="mt-3 grid gap-2">
+          <div aria-hidden="true" className="hidden grid-cols-[13rem_1fr_14rem] gap-4 px-4 text-[12px] font-semibold text-muted lg:grid">
+            <span>{t.overview.waysHead.way}</span>
+            <span>{t.overview.waysHead.effort}</span>
+            <span>{t.overview.waysHead.cost}</span>
+          </div>
+          {t.overview.ways.map((w) => (
+            <dl
+              key={w.label}
+              className={`grid gap-1 rounded-control bg-card p-4 text-[14px] leading-relaxed lg:grid-cols-[13rem_1fr_14rem] lg:gap-4 ${w.easy ? "border-2 border-navy" : w.soon ? "border border-dashed border-line" : "border border-line"}`}
+            >
+              <dt className="font-bold text-navy">{w.label}</dt>
+              <dd>
+                <span className="sr-only">{t.overview.waysHead.effort}：</span>
+                <Phrases text={w.effort} spaces />
+              </dd>
+              <dd className="text-[13px] font-semibold lg:text-[14px]">
+                <span className="text-muted lg:sr-only">{t.overview.waysHead.cost}：</span>
+                <Phrases text={w.cost} spaces />
+              </dd>
+            </dl>
+          ))}
+        </div>
+      </section>
+
+      {/* 3 AI への頼み方（架空の例と明示。動きは付けない） */}
       <section aria-labelledby="ws-ai" className={`mt-6 ${card}`}>
         <LpHeading id="ws-ai">{t.aiExamples.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.ask}>{t.aiExamples.lead}</LeadWithImage>
-        {/* 型：2列の比較（使う AI ごとの手間。楽な方だけ枠を太くする） */}
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {t.aiExamples.ways.map((w) => (
-            <li key={w.label} className={`rounded-control p-4 text-[14px] leading-relaxed ${w.easy ? "border-2 border-navy bg-card" : "border border-line bg-paper"}`}>
-              <p className="text-[14px] font-bold text-navy">{w.label}</p>
-              <p className="mt-1">{w.body}</p>
-            </li>
-          ))}
-        </ul>
         <ul className="mt-5 grid gap-4 md:grid-cols-2">
           {t.aiExamples.items.filter((ex) => !ex.more).map((ex) => (
             <ChatExample key={ex.user} ex={ex} userLabel={t.aiExamples.userLabel} aiLabel={t.aiExamples.aiLabel} />
@@ -160,7 +195,7 @@ export default async function Page({ params }: Props) {
         <p className="mt-2 text-[12px] leading-relaxed text-muted">{t.aiExamples.note}</p>
       </section>
 
-      {/* 3 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
+      {/* 4 相談できる（料金に込みの「アドバイス 1 回」の範囲だけを約束する） */}
       <section aria-labelledby="ws-consult" className="mt-6 rounded-card border border-navy bg-card px-6 py-6 sm:px-10 sm:py-8">
         <LpHeading id="ws-consult">{t.consult.heading}</LpHeading>
         <LeadWithImage image={personalLpImages.consult}>{t.consult.lead}</LeadWithImage>
@@ -183,7 +218,7 @@ export default async function Page({ params }: Props) {
         </p>
       </section>
 
-      {/* 4 作っている人（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
+      {/* 5 作っている人（STRAURA 自身のサイト。代表名を出してよいのは /business/web/ 以下だけ。0013 #1） */}
       <section aria-labelledby="ws-works" className={`mt-6 ${card}`}>
         <SectionHeading id="ws-works">{t.works.heading}</SectionHeading>
         <p className="mt-3 text-[14px] leading-relaxed">{t.works.lead}</p>
@@ -203,7 +238,7 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
 
-      {/* 5 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
+      {/* 6 3つのデザイン（旧 /business/web/templates/ を統合。体験版の戻り先もここ） */}
       <DesignList
         locale="ja"
         heading={t.designs.heading}
@@ -213,7 +248,7 @@ export default async function Page({ params }: Props) {
         forLabel={tpl.labels.for}
       />
 
-      {/* 6 料金と範囲：一律料金（数字はデータベースの実数だけ）・含まれるもの・載せたい内容の確かめ・含まれないもの */}
+      {/* 7 料金と範囲：買い切りの料金（数字はデータベースの実数だけ）・含まれるもの・載せたい内容の確かめ・含まれないもの */}
       <div className={`mt-6 ${card}`}>
         <section id="pricing" aria-labelledby="ws-pricing" className="scroll-mt-32">
           <LpHeading id="ws-pricing">{t.pricing.heading}</LpHeading>
@@ -234,16 +269,17 @@ export default async function Page({ params }: Props) {
         <section aria-labelledby="ws-includes" className="mt-8">
           <SectionHeading id="ws-includes">{t.includes.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.includes.lead}</p>
-          <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          {/* 型：2列のチェックリスト（箱を並べず、線で区切って縦を短く） */}
+          <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
             {t.includes.items.map((it) => (
-              <div key={it.title} className="rounded-control border border-line bg-paper p-4">
+              <div key={it.title} className="border-t border-line py-3">
                 <dt className="flex gap-2 text-[14px] font-bold">
                   <span aria-hidden="true" className="text-navy">
                     ✓
                   </span>
                   {it.title}
                 </dt>
-                <dd className="mt-1 text-[13px] leading-relaxed">{it.body}</dd>
+                <dd className="mt-0.5 pl-5 text-[13px] leading-relaxed text-muted">{it.body}</dd>
               </div>
             ))}
           </dl>
@@ -328,7 +364,7 @@ export default async function Page({ params }: Props) {
       </div>
 
       <div className={`mt-6 ${card}`}>
-        {/* 7 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
+        {/* 8 公開後の更新のしかた（AI対応の中身）。AI が自動で直すと誤解されないよう、手順と注意を必ず並べる */}
         <section aria-labelledby="ws-update">
           <SectionHeading id="ws-update">{t.update.heading}</SectionHeading>
           <p className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">{t.update.lead}</p>
@@ -360,7 +396,7 @@ export default async function Page({ params }: Props) {
           </ul>
         </section>
 
-        {/* 8 よくある質問 */}
+        {/* 9 よくある質問 */}
         <section aria-labelledby="ws-faq" className="mt-8">
           <SectionHeading id="ws-faq">{t.faq.heading}</SectionHeading>
           <div className="mt-4 grid gap-2">
@@ -373,7 +409,7 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
 
-        {/* 8 お申し込み: 流れと申込ボタン（申込ボタン 2 か所目） */}
+        {/* 9 お申し込み: 流れと申込ボタン（申込ボタン 2 か所目） */}
         <section aria-labelledby="ws-flow" className="mt-8">
           <SectionHeading id="ws-flow">{t.flow.heading}</SectionHeading>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -441,6 +477,23 @@ function LeadWithImage({ image, children }: { image: SiteImage & { alt: string }
         style={image.focus ? { objectPosition: image.focus } : undefined}
         className="order-first aspect-[3/1] w-full rounded-control object-cover md:order-none md:aspect-[3/2]"
       />
+    </div>
+  );
+}
+
+/** ひと目でわかる区画の1列（白い面に見出しと短い行。strong は「かかるお金」だけ：太い枠で目を止める） */
+function OverviewColumn({ title, items, strong, children }: { title: string; items: readonly string[]; strong?: boolean; children?: ReactNode }) {
+  return (
+    <div className={`rounded-control bg-card p-5 ${strong ? "border-2 border-navy" : ""}`}>
+      <h3 className="text-[16px] font-bold text-navy">{title}</h3>
+      {children && <div className="mt-3">{children}</div>}
+      <ul className={`mt-3 leading-relaxed ${children ? "text-[13px]" : "text-[14px]"}`}>
+        {items.map((x) => (
+          <li key={x} className="border-t border-line py-2">
+            <Phrases text={x} spaces />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

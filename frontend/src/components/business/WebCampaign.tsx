@@ -5,9 +5,9 @@
 // 文言は data/webSales.ts から読む（部品は文言を持たない。関数を含む文言はサーバーの部品から渡せないため、ここで読む）
 // デザイン: docs/SONARIA_UI_DESIGN_SYSTEM_v1.0.md（カード・ネイビー・ゴールドは線だけ）
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { webSalesCopy, yenJa, type CampaignStatusCopy } from "@/data/webSales";
-import { campaignEnded, campaignTotals, fetchCampaignStatus, type CampaignStatus } from "@/lib/webCampaign";
+import { campaignEnded, campaignTotals, fetchCampaignStatus, phraseChunks, priceView, type CampaignStatus } from "@/lib/webCampaign";
 
 type Load = { state: "loading" } | { state: "error" } | { state: "ready"; data: CampaignStatus };
 
@@ -33,37 +33,93 @@ export function useCampaignStatus(): Load {
   return load;
 }
 
-/** 最初の画面: いまの価格と申込ボタン。停止中・読み込めないときはボタンを控えめにし、理由を出す */
+/**
+ * 文の切れ目（「、」「。」「・」のあとと「（」の前）でだけ折り返す（「押／す」のような1字だけの行や、「アカ／ウント」のような言葉の途中の折れを出さない）。
+ * spaces を付けると、半角スペース（英単語の前後）でも折り返す。数字の前後にスペースがある文（「修正 1 回」）には付けない
+ */
+export function Phrases({ text, spaces = false }: { text: string; spaces?: boolean }) {
+  return (
+    <>
+      {phraseChunks(text, spaces).map((chunks, wi) => (
+        <Fragment key={`${wi}-${chunks.join("")}`}>
+          {wi > 0 && " "}
+          {chunks.map((part, pi) => (
+            <span key={`${pi}-${part}`} className="inline-block">
+              {part}
+            </span>
+          ))}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/**
+ * 値段の一かたまり（型：プライスアンカー。数字を見出し級に大きく、条件の小さい字を真下に）。
+ * 主役は、いま申し込んだら払う値段（データベースの実数。lib/webCampaign の priceView）。先着の段階なら、枠が埋まったあとの通常価格を一行添える
+ */
+function PriceAnchor({ view, size }: { view: NonNullable<ReturnType<typeof priceView>>; size: "hero" | "card" }) {
+  const t = webSalesCopy().status;
+  return (
+    <p>
+      <span className="block text-[13px] font-bold text-navy">{t.priceLabel(view.label)}</span>
+      <span className={size === "hero" ? "block font-brand text-[40px] leading-tight tabular-nums text-navy sm:text-[48px]" : "block font-brand text-[32px] leading-tight tabular-nums text-navy"}>{yenJa(view.priceJpy)}</span>
+      <span className="block text-[13px] text-muted">
+        <Phrases text={t.oneTimeNote.join("")} spaces />
+      </span>
+      {view.regularAfter != null && (
+        <span className="mt-1 block text-[13px] font-semibold">
+          <Phrases text={t.regularAfter(yenJa(view.regularAfter))} />
+        </span>
+      )}
+    </p>
+  );
+}
+
+/** 最初の画面: いまの値段（買い切り）と申込ボタン。停止中・読み込めないときはボタンを控えめにし、理由を出す */
 export function HeroPrice({ applyHref }: { applyHref: string }) {
   const status = useCampaignStatus();
   const c = webSalesCopy();
   const t = c.status;
-  const yen = yenJa;
-  const applyLabel = c.hero.apply;
-  const pausedNote = c.hero.pausedNote;
   const open = status.state === "ready" && status.data.status === "open" && !!status.data.current;
+  const view = status.state === "ready" ? priceView(status.data) : null;
   return (
-    <div className="mt-6 grid gap-4 sm:flex sm:flex-wrap sm:items-center">
-      <p className="min-h-[2.5rem] text-[15px]" aria-live="polite">
-        {status.state === "loading" && <span className="text-muted">{t.loading}</span>}
-        {status.state === "error" && <span>{t.error}</span>}
-        {status.state === "ready" && status.data.current && status.data.status === "open" && (
-          <>
-            <span className="block text-[12px] font-semibold text-muted">{t.currentLabel}</span>
-            <span className="font-brand text-[26px] text-navy">{t.tierLine(status.data.current.label, yen(status.data.current.priceJpy))}</span>
-          </>
+    <div className="mt-6 grid gap-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
+      <div className="min-h-[2.5rem]" aria-live="polite">
+        {status.state === "loading" && <p className="text-[15px] text-muted">{t.loading}</p>}
+        {status.state === "error" && <p className="text-[15px]">{t.error}</p>}
+        {view && <PriceAnchor view={view} size="hero" />}
+        {view && (
+          <p className="mt-1 max-w-[28rem] text-[13px] leading-relaxed">
+            <Phrases text={t.oneTimeIncludes} />
+          </p>
         )}
-        {status.state === "ready" && status.data.status !== "open" && <span className="font-bold">{t.paused}</span>}
-      </p>
+        {status.state === "ready" && status.data.status !== "open" && <p className="mt-2 text-[14px] font-bold">{t.paused}</p>}
+      </div>
       {open ? (
         <Link href={applyHref} className="inline-flex min-h-12 items-center justify-center rounded-button border border-navy bg-navy px-6 text-[15px] font-semibold text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-          {applyLabel}
+          {c.hero.apply}
         </Link>
       ) : (
-        status.state === "ready" && <p className="text-[13px] text-muted">{pausedNote}</p>
+        status.state === "ready" && <p className="text-[13px] text-muted sm:max-w-[18rem]">{c.hero.pausedNote}</p>
       )}
     </div>
   );
+}
+
+/** ひと目でわかる区画の「かかるお金」：いまの値段（データベースの実数）。読めないときは数字を出さない */
+export function OneTimePrice() {
+  const status = useCampaignStatus();
+  const t = webSalesCopy().status;
+  const view = status.state === "ready" ? priceView(status.data) : null;
+  if (!view)
+    return (
+      <p className="text-[14px] text-muted">
+        {/* 列の幅が狭いので、文の切れ目でだけ折り返す（「くださ／い。」のような1字だけの行を出さない） */}
+        <Phrases text={status.state === "error" ? t.error : t.loading} />
+      </p>
+    );
+  return <PriceAnchor view={view} size="card" />;
 }
 
 /** 受付状況（02 §2.3 の表示）。実数だけ */

@@ -58,17 +58,42 @@ export function campaignEnded(s: CampaignStatus): boolean {
 }
 
 // プレビュー用のビルド（NEXT_PUBLIC_PREVIEW=1。公開しない）だけで使う見本。申込フォームの画面を、公開の前に確かめるためのもの。
-// 価格・定員はデータベースの初期値と同じ、人数は 0。本番のビルドでは使わない（読めないときは今までどおり null）
+// 価格・定員はデータベースの値と同じ（通常価格は 2026-12-26 の改定後の 15,000）、人数は 0。本番のビルドでは使わない（読めないときは今までどおり null）
 const previewStatus: CampaignStatus = {
   status: "open",
   holdDays: 7,
   tiers: [
     { id: "tier1", sort: 1, label: "第1期", priceJpy: 6000, capacity: 5, confirmed: 0, pending: 0 },
     { id: "tier2", sort: 2, label: "第2期", priceJpy: 12000, capacity: 5, confirmed: 0, pending: 0 },
-    { id: "regular", sort: 3, label: "通常価格", priceJpy: 19800, capacity: null, confirmed: 0, pending: 0 },
+    { id: "regular", sort: 3, label: "通常価格", priceJpy: 15000, capacity: null, confirmed: 0, pending: 0 },
   ],
   current: { tier: "tier1", label: "第1期", priceJpy: 6000 },
 };
+
+/**
+ * 値段の見せ方（2026-12-26 向山さんの決定：先着 2 段は残し、通常価格は買い切り）。
+ * 主役は「いま申し込んだら払う値段」＝ current（先着の段階か通常価格）。current が無ければ通常価格。
+ * regularAfter は、主役が先着の段階のときだけ、枠が埋まったあとの通常価格を添えるために返す。
+ * どれも買い切り（1 回の支払い）
+ */
+export function priceView(s: CampaignStatus): { label: string; priceJpy: number; isRegular: boolean; regularAfter: number | null } | null {
+  const regular = s.tiers.find((t) => t.capacity == null) ?? null;
+  if (s.current) {
+    const cur = s.tiers.find((t) => t.id === s.current?.tier);
+    const isRegular = !cur || cur.capacity == null;
+    return { label: s.current.label, priceJpy: s.current.priceJpy, isRegular, regularAfter: !isRegular && regular ? regular.priceJpy : null };
+  }
+  return regular ? { label: regular.label, priceJpy: regular.priceJpy, isRegular: true, regularAfter: null } : null;
+}
+
+/**
+ * 折り返しの区切り（components/business/WebCampaign.tsx の Phrases が使う）。
+ * 「、」「。」「・」のあとと「（」の前で区切る。spaces なら半角スペースでも区切る（語ごとの配列の配列を返す）。
+ * 区切り1つが1行より長いと、その中で言葉の途中に折れるので、文は区切りが 16 字以下になるように書く（テストで確かめる）
+ */
+export function phraseChunks(text: string, spaces = false): string[][] {
+  return (spaces ? text.split(" ") : [text]).map((word) => word.split(/(?<=[、。・])|(?=（)/));
+}
 
 /** 受付状況を読む。未接続・失敗は null（確認用のビルドだけ、未接続のときに見本を返す） */
 export async function fetchCampaignStatus(signal?: AbortSignal): Promise<CampaignStatus | null> {

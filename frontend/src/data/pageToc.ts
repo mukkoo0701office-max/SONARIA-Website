@@ -26,6 +26,7 @@ export function pageTocCopy(locale: Locale): TocCopy {
 
 /** 個人向けのホームページ制作（日本語だけ。英語のページは短い案内なので付けない） */
 export const personalToc: readonly TocItem[] = [
+  { id: "ws-overview", label: "ひと目でわかる" },
   { id: "ws-ai", label: "AI への頼み方" },
   { id: "ws-consult", label: "相談できること" },
   { id: "ws-works", label: "作っている人" },
