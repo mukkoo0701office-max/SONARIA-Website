@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798816840-2da6（2027-01-01T15:20:40Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798816957-3553（2027-01-01T15:22:37Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -174,6 +174,7 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 <button id="pmd" aria-label="鍵盤を1オクターブ下げる">−</button><span id="pmo"></span><button id="pmu" aria-label="鍵盤を1オクターブ上げる">＋</button>
 <button id="pmh" aria-pressed="false">ホールド</button>
 <button id="pmr" aria-label="鍵盤の段の数を変える">段</button>
+<button id="pmj" aria-pressed="false" aria-label="白い鍵盤を実物のピアノと同じ幅にする">実寸</button>
 <button id="pmn" aria-label="鍵盤の幅を少しせまくする">幅−</button><button id="pmw" aria-label="鍵盤の幅を少しひろくする">幅＋</button>
 <span class="sp2"></span>
 <button id="pms">全部止める</button>
@@ -371,27 +372,28 @@ const PCK='awsedftgyhujkolp;';addEventListener('keydown',e=>{if(e.repeat||e.meta
 addEventListener('keyup',e=>{const i=PCK.indexOf(e.key.toLowerCase());if(i>=0)lift('k'+i)});
 function octave(d){S.oct=clamp(S.oct+d,1,7);buildKeys();save()}
 $('od').onclick=()=>octave(-1);$('ou').onclick=()=>octave(1);
-/* ===== ひろい鍵盤（実物のピアノの白鍵の幅 23.5mm。左の端はいつもド、右は画面に入るぶんだけ） ===== */
+/* ===== ピアノの画面（左の端はいつもド、右は画面に入るぶんだけ。1段に最低1オクターブ。「実寸」で実物のピアノの白鍵の幅 23.5mm） ===== */
 function pmPPI(){/* 画面の「1インチ＝何ドット（CSS）」の見立て。機種ごとの値はブラウザから読めないので、種類で当てる。ずれは「幅−」「幅＋」で合わせる */
  const ua=navigator.userAgent,sh=Math.min(screen.width,screen.height),pad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  if(pad)return sh<=744?163:132;if(/iPhone|iPod/.test(ua))return 155;if(/Android/.test(ua))return 160;if(/Macintosh/.test(ua))return 110;return 96}
-const pmWhite=()=>23.5/25.4*pmPPI()*clamp(+S.pmz||1,.5,1.6);
+const pmWhite=cw=>{const real=23.5/25.4*pmPPI();/* ふだんは、1段に最低1オクターブ（ドから上のドまで、白い鍵盤8つ）入る幅まで詰める。「実寸」を押すと実物の幅のまま */return(S.pmreal?real:Math.min(real,cw/8))*clamp(+S.pmz||1,.5,1.6)};
 function pmRows(h){const r=+S.pmr||0;return r?r:clamp(Math.floor(h/140),1,3)}
 function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.innerHTML='';
- const W=pmWhite(),cw=k.clientWidth,rows=pmRows(k.clientHeight),nW=Math.max(1,Math.ceil(cw/W)),step=1;
+ const cw=k.clientWidth,W=pmWhite(cw),rows=pmRows(k.clientHeight),nW=Math.max(1,Math.ceil(cw/W-.01)),step=1;
  /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。段は1オクターブずつ上がる（広い画面では重なる）。いちばん上の段がド8より上に行かず、いちばん下がド1より下に行かないように止める */
  const lowOct=clamp(S.oct-(rows>1?1:0),1,9-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
  for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r*step)*12+12;let n=base,w=0;const ws=[];
   while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
   ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
   k.appendChild(row)}
- $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmh').setAttribute('aria-pressed',!!S.hold)}
+ $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmj').setAttribute('aria-pressed',!!S.pmreal);$('pmh').setAttribute('aria-pressed',!!S.hold)}
 function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{/* 押したまま閉じても音が残らないよう、指で押していた音を離す */[...down.keys()].filter(x=>String(x)[0]==='p').forEach(lift);$('pmgo').focus({preventScroll:true})}}
 $('pmgo').onclick=()=>{audio();pmShow(true)};$('pmback').onclick=()=>pmShow(false);
 $('pmd').onclick=()=>octave(-1);$('pmu').onclick=()=>octave(1);
 $('pmh').onclick=()=>{$('hold').click();$('pmh').setAttribute('aria-pressed',!!S.hold)};
 $('pmr').onclick=()=>{S.pmr=((+S.pmr||0)+1)%4;buildPm();paintKeys();save()};
-const pmZoom=d=>{S.pmz=clamp(Math.round(((+S.pmz||1)+d)*100)/100,.5,1.6);buildPm();paintKeys();save();toast('白い鍵盤の幅：実物の '+Math.round(S.pmz*100)+'%（見立て）')};
+const pmZoom=d=>{S.pmz=clamp(Math.round(((+S.pmz||1)+d)*100)/100,.5,1.6);buildPm();paintKeys();save();toast('鍵盤の幅：'+Math.round(S.pmz*100)+'%')};
+$('pmj').onclick=()=>{S.pmreal=S.pmreal?0:1;buildPm();paintKeys();save();toast(S.pmreal?'実物のピアノと同じ幅（見立て）':'1段に1オクターブ以上入る幅')};
 $('pmn').onclick=()=>pmZoom(-.05);$('pmw').onclick=()=>pmZoom(.05);
 $('pms').onclick=()=>$('stop').click();
 $('pmk').addEventListener('pointerdown',e=>{e.preventDefault();const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n);try{$('pmk').setPointerCapture(e.pointerId)}catch(_){}});
