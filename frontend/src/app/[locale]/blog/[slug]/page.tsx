@@ -127,22 +127,24 @@ export default async function BlogPostPage({ params }: Props) {
           </section>
 
           <nav aria-label={blogCopy.pager} className="mt-6 border-t border-line pt-4">
-            <ul className="grid gap-x-6 sm:grid-cols-2">
-              {[
-                { post: older, label: blogCopy.older, side: "" },
-                { post: newer, label: blogCopy.newer, side: "sm:col-start-2 sm:text-right" },
-              ].map(
-                (n) =>
-                  n.post && (
-                    <li key={n.label} className={n.side}>
-                      <Link href={localizedPath("ja", blogPaths.post(n.post.slug))} className="group block rounded-button py-2">
-                        <span className="block text-[12px] text-muted">{n.label}</span>
-                        <span className="mt-0.5 block text-[14px] leading-snug text-navy underline">{n.post.title}</span>
-                      </Link>
-                    </li>
-                  ),
-              )}
-            </ul>
+            {(older || newer) && (
+              <ul className="grid gap-x-6 sm:grid-cols-2">
+                {[
+                  { post: older, label: blogCopy.older, side: "" },
+                  { post: newer, label: blogCopy.newer, side: "sm:col-start-2 sm:text-right" },
+                ].map(
+                  (n) =>
+                    n.post && (
+                      <li key={n.label} className={n.side}>
+                        <Link href={localizedPath("ja", blogPaths.post(n.post.slug))} className="group block rounded-button py-2">
+                          <span className="block text-[12px] text-muted">{n.label}</span>
+                          <span className="mt-0.5 block text-[14px] leading-snug text-navy underline">{n.post.title}</span>
+                        </Link>
+                      </li>
+                    ),
+                )}
+              </ul>
+            )}
             <Link href={localizedPath("ja", blogPaths.index)} className={`${link} mt-2 text-[14px]`}>
               {blogCopy.all}
             </Link>
