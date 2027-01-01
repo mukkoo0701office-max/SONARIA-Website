@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798817802-4a3b（2027-01-01T15:36:42Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798818049-03e8（2027-01-01T15:40:49Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -377,10 +377,10 @@ const PMN=[[8,'1オクターブ'],[12,'1オクターブ半'],[15,'2オクター�
 const pmN=()=>PMN[clamp(+S.pmn||0,0,PMN.length-1)];
 function pmRows(h){const r=+S.pmr||0;return r?r:clamp(Math.floor(h/140),1,3)}
 function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.innerHTML='';
- const cw=k.clientWidth,nW=pmN()[0],W=cw/nW,rows=pmRows(k.clientHeight),step=1;
- /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。段は1オクターブずつ上がる（広い画面では重なる）。いちばん上の段がド8より上に行かず、いちばん下がド1より下に行かないように止める */
- const lowOct=clamp(S.oct-(rows>1?1:0),1,9-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
- for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r*step)*12+12;let n=base,w=0;const ws=[];
+ const cw=k.clientWidth,nW=pmN()[0],W=cw/nW,rows=pmRows(k.clientHeight);
+ /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。段は1オクターブずつ上がる（「音域」を広げると、段どうしで音が重なる）。いちばん上の段の右が空かないよう、始まりはド8まで（2オクターブのときはド7まで。音の番号が 127 で終わるため）。いちばん下はド1より下に行かない */
+ const lowOct=clamp(S.oct-(rows>1?1:0),1,(nW>12?8:9)-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
+ for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r)*12+12;let n=base,w=0;const ws=[];
   while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
   ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)&&i<ws.length-1){/* 右どなりの白い鍵盤が無い黒い鍵盤（右の端のかけら）は出さない */const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
   k.appendChild(row)}
