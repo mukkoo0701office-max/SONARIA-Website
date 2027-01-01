@@ -1,0 +1,3777 @@
+[
+ {
+  "id": "bazzini",
+  "name": {
+   "ja": "アントニオ・バッツィーニ",
+   "en": "Antonio Bazzini",
+   "original": "Antonio Bazzini"
+  },
+  "short": {
+   "ja": "バッツィーニ",
+   "en": "Bazzini"
+  },
+  "aliases": [
+   "Bazzini",
+   "バッツィーニ",
+   "バッジーニ"
+  ],
+  "born": "1818-03-11",
+  "died": "1897-02-10",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Antonio Bazzini」",
+    "url": "https://en.wikipedia.org/wiki/Antonio_Bazzini"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Antonio Bazzini」",
+    "url": "https://de.wikipedia.org/wiki/Antonio_Bazzini"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのヴァイオリニスト・作曲家で、《妖精の踊り》Op.25 で知られます。ミラノ音楽院で作曲を教え、のちに院長となり、門下からプッチーニらが出ました。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer known for La ronde des lutins, Op. 25. He taught composition at the Milan Conservatory and later directed it; his pupils included Puccini."
+   }
+  }
+ },
+ {
+  "id": "hubay",
+  "name": {
+   "ja": "フバイ・イェネー",
+   "en": "Jenő Hubay",
+   "original": "Hubay Jenő"
+  },
+  "short": {
+   "ja": "フバイ",
+   "en": "Hubay"
+  },
+  "aliases": [
+   "Hubay",
+   "Jeno Hubay",
+   "Jenő Hubay",
+   "フバイ",
+   "フーバイ",
+   "イェネー・フバイ"
+  ],
+  "born": "1858-09-15",
+  "died": "1937-03-12",
+  "nationality": {
+   "ja": "ハンガリー",
+   "en": "Hungary"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Jenő Hubay」",
+    "url": "https://en.wikipedia.org/wiki/Jen%C5%91_Hubay"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Jenő Hubay」",
+    "url": "https://de.wikipedia.org/wiki/Jen%C5%91_Hubay"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリーのヴァイオリニスト・作曲家で、ヨアヒムに学びました。チェロのポッパーとブダペスト四重奏団を結成し、シゲティらを育てています。"
+   },
+   "en": {
+    "position": "A Hungarian violinist and composer who studied with Joachim. He founded the Budapest Quartet with the cellist David Popper and taught Joseph Szigeti, among others."
+   }
+  }
+ },
+ {
+  "id": "chausson",
+  "name": {
+   "ja": "エルネスト・ショーソン",
+   "en": "Ernest Chausson",
+   "original": "Ernest Chausson"
+  },
+  "short": {
+   "ja": "ショーソン",
+   "en": "Chausson"
+  },
+  "aliases": [
+   "Chausson",
+   "ショーソン"
+  ],
+  "born": "1855-01-20",
+  "died": "1899-06-10",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Ernest Chausson」",
+    "url": "https://en.wikipedia.org/wiki/Ernest_Chausson"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Ernest Chausson」",
+    "url": "https://de.wikipedia.org/wiki/Ernest_Chausson"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "マスネとフランクに学んだフランスの作曲家で、国民音楽協会の書記を務めました。ヴァイオリンと管弦楽のための《詩曲》で知られます。"
+   },
+   "en": {
+    "position": "A French composer who studied with Massenet and Franck and served as secretary of the Société Nationale de Musique. He is known for the Poème for violin and orchestra."
+   }
+  }
+ },
+ {
+  "id": "janacek",
+  "name": {
+   "ja": "レオシュ・ヤナーチェク",
+   "en": "Leoš Janáček",
+   "original": "Leoš Janáček"
+  },
+  "short": {
+   "ja": "ヤナーチェク",
+   "en": "Janáček"
+  },
+  "aliases": [
+   "Janacek",
+   "Janáček",
+   "ヤナーチェク"
+  ],
+  "born": "1854-07-03",
+  "died": "1928-08-12",
+  "nationality": {
+   "ja": "チェコ（モラヴィア）",
+   "en": "Czech lands (Moravia)"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Leoš Janáček」",
+    "url": "https://en.wikipedia.org/wiki/Leo%C5%A1_Jan%C3%A1%C4%8Dek"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Leoš Janáček」",
+    "url": "https://de.wikipedia.org/wiki/Leo%C5%A1_Jan%C3%A1%C4%8Dek"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "モラヴィア出身のチェコの作曲家で、オペラ《イェヌーファ》や《シンフォニエッタ》で知られます。弦楽器のためには、ヴァイオリン・ソナタや2つの弦楽四重奏曲「クロイツェル・ソナタ」「ないしょの手紙」を残しました。"
+   },
+   "en": {
+    "position": "A Czech composer from Moravia, known for the opera Jenůfa and the Sinfonietta. For strings he wrote a Violin Sonata and two string quartets, “The Kreutzer Sonata” and “Intimate Letters”."
+   }
+  }
+ },
+ {
+  "id": "sinding",
+  "name": {
+   "ja": "クリスティアン・シンディング",
+   "en": "Christian Sinding",
+   "original": "Christian Sinding"
+  },
+  "short": {
+   "ja": "シンディング",
+   "en": "Sinding"
+  },
+  "aliases": [
+   "Sinding",
+   "シンディング"
+  ],
+  "born": "1856-01-11",
+  "died": "1941-12-03",
+  "nationality": {
+   "ja": "ノルウェー",
+   "en": "Norway"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Christian Sinding」",
+    "url": "https://en.wikipedia.org/wiki/Christian_Sinding"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Christian Sinding」",
+    "url": "https://de.wikipedia.org/wiki/Christian_Sinding"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ノルウェーの作曲家で、ライプツィヒに学び、ピアノ曲《春のささやき》で知られます。自身もヴァイオリンを弾き、3つのヴァイオリン協奏曲や《古い様式の組曲》を書きました。"
+   },
+   "en": {
+    "position": "A Norwegian composer, trained in Leipzig, best known for the piano piece Frühlingsrauschen (Rustle of Spring). The violin was his own instrument, and he wrote three violin concertos and the Suite im alten Stil."
+   }
+  }
+ },
+ {
+  "id": "rubinstein",
+  "name": {
+   "ja": "アントン・ルビンシテイン",
+   "en": "Anton Rubinstein",
+   "original": "Антон Григорьевич Рубинштейн"
+  },
+  "short": {
+   "ja": "ルビンシテイン",
+   "en": "Rubinstein"
+  },
+  "aliases": [
+   "Rubinstein",
+   "Anton Rubinstein",
+   "ルビンシテイン",
+   "ルビンシュタイン",
+   "ルービンシュタイン"
+  ],
+  "born": "1829-11-28",
+  "died": "1894-11-20",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Anton Rubinstein」（グレゴリオ暦。旧暦〔ユリウス暦〕では 1829 年 11 月 16 日～1894 年 11 月 8 日）",
+    "url": "https://en.wikipedia.org/wiki/Anton_Rubinstein"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Anton Grigorjewitsch Rubinstein」",
+    "url": "https://de.wikipedia.org/wiki/Anton_Grigorjewitsch_Rubinstein"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアのピアニスト・作曲家で、サンクトペテルブルク音楽院を創設し、チャイコフスキーに作曲を教えました。ピアノ曲《ヘ調のメロディ》やオペラ《悪魔》で知られます。"
+   },
+   "en": {
+    "position": "A Russian pianist and composer who founded the Saint Petersburg Conservatory and taught Tchaikovsky composition. He is known for the piano piece Melody in F and the opera The Demon."
+   }
+  }
+ },
+ {
+  "id": "boellmann",
+  "name": {
+   "ja": "レオン・ボエルマン",
+   "en": "Léon Boëllmann",
+   "original": "Léon Boëllmann"
+  },
+  "short": {
+   "ja": "ボエルマン",
+   "en": "Boëllmann"
+  },
+  "aliases": [
+   "Boellmann",
+   "Boëllmann",
+   "ボエルマン"
+  ],
+  "born": "1862-09-25",
+  "died": "1897-10-11",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Léon Boëllmann」",
+    "url": "https://en.wikipedia.org/wiki/L%C3%A9on_Bo%C3%ABllmann"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Léon Boëllmann」",
+    "url": "https://de.wikipedia.org/wiki/L%C3%A9on_Bo%C3%ABllmann"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "アルザス生まれのフランスの作曲家・オルガニストで、パリのサン＝ヴァンサン＝ド＝ポール教会で弾きました。オルガンの《ゴシック組曲》と、チェロと管弦楽のための《交響的変奏曲》で知られます。"
+   },
+   "en": {
+    "position": "A French composer and organist born in Alsace, who played at the church of Saint-Vincent-de-Paul in Paris. He is known for the Suite gothique for organ and the Variations symphoniques for cello and orchestra."
+   }
+  }
+ },
+ {
+  "id": "reger",
+  "name": {
+   "ja": "マックス・レーガー",
+   "en": "Max Reger",
+   "original": "Max Reger"
+  },
+  "short": {
+   "ja": "レーガー",
+   "en": "Reger"
+  },
+  "aliases": [
+   "Reger",
+   "レーガー"
+  ],
+  "born": "1873-03-19",
+  "died": "1916-05-11",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Max Reger」",
+    "url": "https://en.wikipedia.org/wiki/Max_Reger"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Max Reger」",
+    "url": "https://de.wikipedia.org/wiki/Max_Reger"
+   },
+   {
+    "label": "照合: Wikipedia（英語版）「List of compositions by Max Reger」",
+    "url": "https://en.wikipedia.org/wiki/List_of_compositions_by_Max_Reger"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツの作曲家・オルガニストで、ライプツィヒ音楽院の教授やマイニンゲンの宮廷楽長を務めました。無伴奏のヴァイオリン・ヴィオラ・チェロのための作品を数多く残しています。"
+   },
+   "en": {
+    "position": "A German composer and organist who taught at the Leipzig Conservatory and was court music director in Meiningen. He left many works for unaccompanied violin, viola and cello."
+   }
+  }
+ },
+ {
+  "id": "boccherini",
+  "name": {
+   "ja": "ルイージ・ボッケリーニ",
+   "en": "Luigi Boccherini",
+   "original": "Luigi Boccherini"
+  },
+  "short": {
+   "ja": "ボッケリーニ",
+   "en": "Boccherini"
+  },
+  "aliases": [
+   "Boccherini",
+   "ボッケリーニ"
+  ],
+  "born": "1743-02-19",
+  "died": "1805-05-28",
+  "nationality": {
+   "ja": "イタリア（スペインで活動）",
+   "en": "Italy (active in Spain)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Luigi Boccherini」",
+    "url": "https://en.wikipedia.org/wiki/Luigi_Boccherini"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Luigi Boccherini」",
+    "url": "https://de.wikipedia.org/wiki/Luigi_Boccherini"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ルッカ生まれのイタリアの作曲家・チェリストで、マドリードに移ってスペインの宮廷に仕えました。チェロ協奏曲やチェロ・ソナタのほか、弦楽五重奏曲 Op.11-5 のメヌエットで知られます。"
+   },
+   "en": {
+    "position": "An Italian composer and cellist born in Lucca, who moved to Madrid and served the Spanish court. He is known for his cello concertos and sonatas and for the minuet from the String Quintet, Op. 11 No. 5."
+   }
+  }
+ },
+ {
+  "id": "galliard",
+  "name": {
+   "ja": "ヨハン・エルンスト・ガリアルド",
+   "en": "Johann Ernst Galliard",
+   "original": "Johann Ernst Galliard"
+  },
+  "short": {
+   "ja": "ガリアルド",
+   "en": "Galliard"
+  },
+  "aliases": [
+   "Galliard",
+   "John Ernest Galliard",
+   "ガリアルド",
+   "ガリヤール"
+  ],
+  "born": null,
+  "died": null,
+  "nationality": {
+   "ja": "ドイツ（イギリスで活動）",
+   "en": "Germany (active in England)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年: Wikipedia（英語版）「Johann Ernst Galliard」（資料が一致しない。生年は 1666 年・1680 年ごろ・1687 年、没年は 1747 年・1749 年の説がある）",
+    "url": "https://en.wikipedia.org/wiki/Johann_Ernst_Galliard"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Galliard, Johann Ernst」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/galliard-johann-ernst"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Galliard, Johann Ernst」",
+    "url": "https://www.deutsche-biographie.de/gnd134380886.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ツェレに生まれ、1706年ごろロンドンに渡って活動した作曲家・オーボエ奏者で、ヘンデルのオペラの管弦楽団でも演奏しました。ファゴットまたはチェロのための6つのソナタを残しました。"
+   },
+   "en": {
+    "position": "A composer and oboist born in Celle who moved to London around 1706 and played in the orchestra for Handel's operas. He left six sonatas for bassoon or cello."
+   }
+  }
+ },
+ {
+  "id": "martini",
+  "name": {
+   "ja": "ジャン＝ポール＝エジード・マルティーニ",
+   "en": "Jean-Paul-Égide Martini",
+   "original": "Jean-Paul-Égide Martini"
+  },
+  "short": {
+   "ja": "J. P. E. マルティーニ",
+   "en": "J.-P.-É. Martini"
+  },
+  "aliases": [
+   "Martini",
+   "Jean-Paul-Egide Martini",
+   "Johann Paul Aegidius Martin",
+   "Schwarzendorf",
+   "マルティーニ"
+  ],
+  "born": "1741",
+  "died": "1816-02-14",
+  "nationality": {
+   "ja": "フランス（ドイツ生まれ）",
+   "en": "France (born in Germany)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Jean-Paul-Égide Martini」（1741 年 8 月 31 日は誕生日とする資料と洗礼日とする資料がある。没日は 2 月 10 日とする資料もある）",
+    "url": "https://en.wikipedia.org/wiki/Jean-Paul-%C3%89gide_Martini"
+   },
+   {
+    "label": "照合: Fondation Napoléon「Plus chantant que Mozart, Jean-Paul Egide Martini」",
+    "url": "https://www.napoleon.org/histoire-des-2-empires/articles/plus-chantant-que-mozart-jean-paul-egide-martini/"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Martini, Jean Paul Egide」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/martini-jear-paul-egide-real-name-johann-paul-agid-schwarzendorf"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "バイエルンのフライシュタットに生まれ、フランスの宮廷で活動した作曲家です。1784年の歌曲《愛の喜び》で知られ、パリ音楽院でも作曲を教えました。"
+   },
+   "en": {
+    "position": "A composer born in Freystadt, Bavaria, who made his career at the French court. He is known for the song Plaisir d'amour (1784) and also taught composition at the Paris Conservatoire."
+   }
+  }
+ },
+ {
+  "id": "fuchs",
+  "name": {
+   "ja": "ローベルト・フックス",
+   "en": "Robert Fuchs",
+   "original": "Robert Fuchs"
+  },
+  "short": {
+   "ja": "フックス",
+   "en": "Fuchs"
+  },
+  "aliases": [
+   "Fuchs",
+   "Robert Fuchs",
+   "フックス",
+   "ロベルト・フックス"
+  ],
+  "born": "1847-02-15",
+  "died": "1927-02-19",
+  "nationality": {
+   "ja": "オーストリア",
+   "en": "Austria"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Robert Fuchs (composer)」",
+    "url": "https://en.wikipedia.org/wiki/Robert_Fuchs_(composer)"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Robert Fuchs (Komponist)」",
+    "url": "https://de.wikipedia.org/wiki/Robert_Fuchs_(Komponist)"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "オーストリアの作曲家で、ウィーン音楽院で長く音楽理論を教え、マーラーやシベリウスらを育てました。弦楽合奏のためのセレナードで人気を得て、ブラームスにも高く評価されました。"
+   },
+   "en": {
+    "position": "An Austrian composer who long taught music theory at the Vienna Conservatory, where his pupils included Mahler and Sibelius. His serenades for string orchestra were very popular, and Brahms admired his music."
+   }
+  }
+ },
+ {
+  "id": "joachim",
+  "name": {
+   "ja": "ヨーゼフ・ヨアヒム",
+   "en": "Joseph Joachim",
+   "original": "Joseph Joachim"
+  },
+  "short": {
+   "ja": "ヨアヒム",
+   "en": "Joachim"
+  },
+  "aliases": [
+   "Joachim",
+   "ヨアヒム",
+   "ヨーアヒム"
+  ],
+  "born": "1831-06-28",
+  "died": "1907-08-15",
+  "nationality": {
+   "ja": "ハンガリー（ドイツで活動）",
+   "en": "Hungary (active in Germany)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Joseph Joachim」",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Joachim"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Joseph Joachim」",
+    "url": "https://de.wikipedia.org/wiki/Joseph_Joachim"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリー王国に生まれ、ハノーファーやベルリンで活動したヴァイオリニスト・作曲家です。ブラームスのヴァイオリン協奏曲に助言し、1879年に初演しました。"
+   },
+   "en": {
+    "position": "A violinist and composer born in the Kingdom of Hungary and active in Hanover and Berlin. He advised Brahms on his Violin Concerto and gave its premiere in 1879."
+   }
+  }
+ },
+ {
+  "id": "gabriel-marie",
+  "name": {
+   "ja": "ジャン・ガブリエル＝マリ",
+   "en": "Jean Gabriel-Marie",
+   "original": "Jean Gabriel-Marie"
+  },
+  "short": {
+   "ja": "ガブリエル＝マリ",
+   "en": "Gabriel-Marie"
+  },
+  "aliases": [
+   "Gabriel-Marie",
+   "Gabriel Marie",
+   "ガブリエル＝マリ",
+   "ガブリエル・マリ",
+   "ガブリエル・マリー"
+  ],
+  "born": "1852-01-08",
+  "died": "1928-08-29",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Jean Gabriel-Marie」",
+    "url": "https://en.wikipedia.org/wiki/Jean_Gabriel-Marie"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Marie, Gabriel」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/marie-gabriel"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パリ生まれの作曲家・指揮者で、国民音楽協会の演奏会やボルドー、マルセイユなどで指揮をしました。《金婚式》で広く知られます。"
+   },
+   "en": {
+    "position": "A composer and conductor born in Paris, who conducted the concerts of the Société Nationale de Musique and later worked in Bordeaux and Marseille. He is widely known for La cinquantaine (The Golden Wedding)."
+   }
+  }
+ },
+ {
+  "id": "huber",
+  "name": {
+   "ja": "アドルフ・フーバー",
+   "en": "Adolf Huber",
+   "original": "Adolf Huber"
+  },
+  "short": {
+   "ja": "A. フーバー",
+   "en": "A. Huber"
+  },
+  "aliases": [
+   "Huber",
+   "Adolf Huber",
+   "Gustav Adolf Huber",
+   "フーバー",
+   "アドルフ・フーバー"
+  ],
+  "born": "1872",
+  "died": "1946",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年: VIAF「Huber, Adolf, 1872-1946」",
+    "url": "https://viaf.org/viaf/39300932"
+   },
+   {
+    "label": "照合: My Music Scores「Huber」",
+    "url": "https://mymusicscores.com/composer/huber/"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "マクデブルク生まれのヴァイオリニスト・作曲家で、ライプツィヒ音楽院に学び、故郷で指揮と指導にあたりました。生徒のための小協奏曲で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Magdeburg, who studied at the Leipzig Conservatory and conducted and taught in his home city. He is known for his student concertinos for violin."
+   }
+  }
+ },
+ {
+  "id": "nardini",
+  "name": {
+   "ja": "ピエトロ・ナルディーニ",
+   "en": "Pietro Nardini",
+   "original": "Pietro Nardini"
+  },
+  "short": {
+   "ja": "ナルディーニ",
+   "en": "Nardini"
+  },
+  "aliases": [
+   "Nardini",
+   "ナルディーニ"
+  ],
+  "born": "1722-04-12",
+  "died": "1793-05-07",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Pietro Nardini」",
+    "url": "https://en.wikipedia.org/wiki/Pietro_Nardini"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Pietro Nardini」",
+    "url": "https://de.wikipedia.org/wiki/Pietro_Nardini"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "リヴォルノ生まれのイタリアのヴァイオリニスト・作曲家で、タルティーニに学びました。シュトゥットガルトやフィレンツェの宮廷に仕え、ヴァイオリン協奏曲 ホ短調やソナタ ニ長調で知られます。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer born in Livorno, a pupil of Tartini. He served the courts of Stuttgart and Florence and is known for the Violin Concerto in E minor and the Sonata in D major."
+   }
+  }
+ },
+ {
+  "id": "vieuxtemps",
+  "name": {
+   "ja": "アンリ・ヴュータン",
+   "en": "Henri Vieuxtemps",
+   "original": "Henri Vieuxtemps"
+  },
+  "short": {
+   "ja": "ヴュータン",
+   "en": "Vieuxtemps"
+  },
+  "aliases": [
+   "Vieuxtemps",
+   "ヴュータン",
+   "ビュータン",
+   "ヴィユータン"
+  ],
+  "born": "1820-02-17",
+  "died": "1881-06-06",
+  "nationality": {
+   "ja": "ベルギー",
+   "en": "Belgium"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Henri Vieuxtemps」",
+    "url": "https://en.wikipedia.org/wiki/Henri_Vieuxtemps"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Henri Vieuxtemps」",
+    "url": "https://de.wikipedia.org/wiki/Henri_Vieuxtemps"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルギーのヴァイオリニスト・作曲家で、ベリオに学び、ブリュッセル王立音楽院でイザイを教えました。ヴァイオリン協奏曲のほか、ヴィオラのための作品も残しています。"
+   },
+   "en": {
+    "position": "A Belgian violinist and composer who studied with Bériot and taught Ysaÿe at the Royal Conservatory of Brussels. Besides his violin concertos he left several works for viola."
+   }
+  }
+ },
+ {
+  "id": "conus",
+  "name": {
+   "ja": "ユーリ・コニュス",
+   "en": "Julius Conus",
+   "original": "Юлий Конюс"
+  },
+  "short": {
+   "ja": "コニュス",
+   "en": "Conus"
+  },
+  "aliases": [
+   "Conus",
+   "Konyus",
+   "Konius",
+   "Julius Conus",
+   "Yuly Konyus",
+   "コニュス",
+   "コーニュス",
+   "ユリウス・コニュス"
+  ],
+  "born": "1869-02-01",
+  "died": "1942-01-03",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Julius Conus」（グレゴリオ暦。旧暦〔ユリウス暦〕の生年月日は 1869 年 1 月）",
+    "url": "https://en.wikipedia.org/wiki/Julius_Conus"
+   },
+   {
+    "label": "照合: Tchaikovsky Research「Yuly Konyus」",
+    "url": "https://en.tchaikovsky-research.net/pages/Yuly_Konyus"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "モスクワ生まれのヴァイオリニスト・作曲家で、モスクワ音楽院でタネーエフとアレンスキーに作曲を学びました。ハイフェッツが好んで演奏したヴァイオリン協奏曲 ホ短調で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Moscow, who studied composition with Taneyev and Arensky at the Moscow Conservatory. He is known for his Violin Concerto in E minor, which was championed by Heifetz."
+   }
+  }
+ },
+ {
+  "id": "spohr",
+  "name": {
+   "ja": "ルイ・シュポーア",
+   "en": "Louis Spohr",
+   "original": "Louis Spohr"
+  },
+  "short": {
+   "ja": "シュポーア",
+   "en": "Spohr"
+  },
+  "aliases": [
+   "Spohr",
+   "Ludwig Spohr",
+   "シュポーア",
+   "シュポア"
+  ],
+  "born": "1784-04-05",
+  "died": "1859-10-22",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Louis Spohr」",
+    "url": "https://en.wikipedia.org/wiki/Louis_Spohr"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Louis Spohr」",
+    "url": "https://de.wikipedia.org/wiki/Louis_Spohr"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのヴァイオリニスト・作曲家・指揮者で、長くカッセルの宮廷で音楽監督を務めました。18曲のヴァイオリン協奏曲を書き、ヴァイオリンのあご当てを考案したことでも知られます。"
+   },
+   "en": {
+    "position": "A German violinist, composer and conductor who was for many years music director at the court of Kassel. He wrote eighteen violin concertos and is credited with inventing the violin chinrest."
+   }
+  }
+ },
+ {
+  "id": "romberg",
+  "name": {
+   "ja": "ベルンハルト・ロンベルク",
+   "en": "Bernhard Romberg",
+   "original": "Bernhard Romberg"
+  },
+  "short": {
+   "ja": "B. ロンベルク",
+   "en": "B. Romberg"
+  },
+  "aliases": [
+   "Romberg",
+   "Bernhard Romberg",
+   "ロンベルク",
+   "ロンバーグ"
+  ],
+  "born": "1767",
+  "died": "1841-08-13",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Bernhard Romberg」（生まれた日は 11 月 11 日・12 日・13 日の説があり、13 日を洗礼日とする資料もある）",
+    "url": "https://en.wikipedia.org/wiki/Bernhard_Romberg"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Romberg, Bernhard Heinrich」",
+    "url": "https://www.deutsche-biographie.de/sfz76859.html"
+   },
+   {
+    "label": "照合: RISM「Happy 253rd Birthday, Bernhard Romberg」",
+    "url": "https://rism.info/musical_anniversaries/2020/11/12/happy-253rd-birthday-bernhard-romberg-1767-1841.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのチェリスト・作曲家で、ボンの宮廷楽団で若いベートーヴェンと知り合いました。チェロ協奏曲やソナタを書き、楽器の改良に取り組み、教則本も残しました。"
+   },
+   "en": {
+    "position": "A German cellist and composer who came to know the young Beethoven in the court orchestra at Bonn. He wrote cello concertos and sonatas, worked on improvements to the instrument and left a cello method."
+   }
+  }
+ },
+ {
+  "id": "marcello",
+  "name": {
+   "ja": "ベネデット・マルチェッロ",
+   "en": "Benedetto Marcello",
+   "original": "Benedetto Marcello"
+  },
+  "short": {
+   "ja": "B. マルチェッロ",
+   "en": "B. Marcello"
+  },
+  "aliases": [
+   "Marcello",
+   "Benedetto Marcello",
+   "マルチェッロ",
+   "マルチェロ"
+  ],
+  "born": "1686",
+  "died": "1739",
+  "nationality": {
+   "ja": "イタリア（ヴェネツィア）",
+   "en": "Italy (Venice)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Benedetto Marcello」（生年月日は 1686 年 7 月 24 日・7 月 31 日・8 月 1 日の説がある。没日は 7 月 24 日とする資料が多いが 25 日の説もある）",
+    "url": "https://en.wikipedia.org/wiki/Benedetto_Marcello"
+   },
+   {
+    "label": "照合: Wikipedia（イタリア語版）「Benedetto Marcello」",
+    "url": "https://it.wikipedia.org/wiki/Benedetto_Marcello"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Marcello, Benedetto」",
+    "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/marcello-benedetto"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヴェネツィアの貴族の家に生まれ、公職に就きながら作曲や著述を行いました。詩篇による曲集《詩的・和声的霊感》のほか、チェロと通奏低音のためのソナタを残しています。"
+   },
+   "en": {
+    "position": "Born into a noble Venetian family, he composed and wrote while holding public office. He left the psalm settings Estro poetico-armonico and sonatas for cello and continuo."
+   }
+  }
+ },
+ {
+  "id": "casadesus",
+  "name": {
+   "ja": "アンリ・カザドシュ",
+   "en": "Henri Casadesus",
+   "original": "Henri Casadesus"
+  },
+  "short": {
+   "ja": "H. カザドシュ",
+   "en": "H. Casadesus"
+  },
+  "aliases": [
+   "Casadesus",
+   "Henri Casadesus",
+   "カザドシュ",
+   "カサドシュ",
+   "カザドゥシュ"
+  ],
+  "born": "1879-09-30",
+  "died": "1947-05-31",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Henri Casadesus」",
+    "url": "https://en.wikipedia.org/wiki/Henri_Casadesus"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Henri Casadesus」",
+    "url": "https://de.wikipedia.org/wiki/Henri_Casadesus"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのヴィオラ奏者・作曲家で、サン＝サーンスとともに古楽器協会を設立し、カペー四重奏団でも弾きました。ヘンデルや J.C.バッハの作として出版された2つのヴィオラ協奏曲の、本当の作者です。"
+   },
+   "en": {
+    "position": "A French violist and composer who founded the Société des instruments anciens with Saint-Saëns and played in the Capet Quartet. He was the real author of two viola concertos published under the names of Handel and J. C. Bach."
+   }
+  }
+ },
+ {
+  "id": "ernst",
+  "name": {
+   "ja": "ハインリヒ・ヴィルヘルム・エルンスト",
+   "en": "Heinrich Wilhelm Ernst",
+   "original": "Heinrich Wilhelm Ernst"
+  },
+  "short": {
+   "ja": "エルンスト",
+   "en": "Ernst"
+  },
+  "aliases": [
+   "Ernst",
+   "H. W. Ernst",
+   "H.W.エルンスト",
+   "エルンスト"
+  ],
+  "born": null,
+  "died": "1865-10-08",
+  "nationality": {
+   "ja": "オーストリア（モラヴィアのブルノ生まれ）",
+   "en": "Austria (born in Brno, Moravia)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Heinrich Wilhelm Ernst」（生年月日は 1814 年 5 月 6 日とする資料が多いが、M. W. Rowe の研究〔2008 年〕は 1812 年 6 月 8 日とみる）",
+    "url": "https://en.wikipedia.org/wiki/Heinrich_Wilhelm_Ernst"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Heinrich Wilhelm Ernst」",
+    "url": "https://de.wikipedia.org/wiki/Heinrich_Wilhelm_Ernst"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Ernst, Heinrich Wilhelm」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/ernst-heinrich-wilhelm"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ブルノに生まれ、ウィーン音楽院に学んだヴァイオリニスト・作曲家で、パガニーニの奏法を研究しました。「夏の名残のばら」を含む無伴奏の《多声的練習曲》や《オテロ》幻想曲で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Brno and trained at the Vienna Conservatory, who closely studied Paganini's technique. He is known for the Polyphonic Studies for solo violin, including “The Last Rose of Summer”, and the Otello Fantasy."
+   }
+  }
+ },
+ {
+  "id": "busoni",
+  "name": {
+   "ja": "フェルッチョ・ブゾーニ",
+   "en": "Ferruccio Busoni",
+   "original": "Ferruccio Busoni"
+  },
+  "short": {
+   "ja": "ブゾーニ",
+   "en": "Busoni"
+  },
+  "aliases": [
+   "Busoni",
+   "ブゾーニ",
+   "ブソーニ"
+  ],
+  "born": "1866-04-01",
+  "died": "1924-07-27",
+  "nationality": {
+   "ja": "イタリア（ベルリンで活動）",
+   "en": "Italy (active in Berlin)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Ferruccio Busoni」",
+    "url": "https://en.wikipedia.org/wiki/Ferruccio_Busoni"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Ferruccio Busoni」",
+    "url": "https://de.wikipedia.org/wiki/Ferruccio_Busoni"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "エンポリ生まれのイタリアのピアニスト・作曲家で、1894年からベルリンを拠点に活動しました。オペラ《ファウスト博士》のほか、ヴァイオリン協奏曲やヴァイオリン・ソナタ第2番を残しました。"
+   },
+   "en": {
+    "position": "An Italian pianist and composer born in Empoli, based in Berlin from 1894. He left the opera Doktor Faust, a Violin Concerto and the Violin Sonata No. 2."
+   }
+  }
+ },
+ {
+  "id": "delius",
+  "name": {
+   "ja": "フレデリック・ディーリアス",
+   "en": "Frederick Delius",
+   "original": "Frederick Delius"
+  },
+  "short": {
+   "ja": "ディーリアス",
+   "en": "Delius"
+  },
+  "aliases": [
+   "Delius",
+   "ディーリアス",
+   "デリアス"
+  ],
+  "born": "1862-01-29",
+  "died": "1934-06-10",
+  "nationality": {
+   "ja": "イギリス（フランスで活動）",
+   "en": "England (active in France)"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Frederick Delius」",
+    "url": "https://en.wikipedia.org/wiki/Frederick_Delius"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Frederick Delius」",
+    "url": "https://de.wikipedia.org/wiki/Frederick_Delius"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスのブラッドフォードに生まれ、フランスのグレ＝シュル＝ロワンで長く暮らした作曲家です。ヴァイオリン協奏曲や、ヴァイオリンとチェロのための二重協奏曲を残しました。"
+   },
+   "en": {
+    "position": "A composer born in Bradford, England, who lived for many years in Grez-sur-Loing, France. He wrote a Violin Concerto and a Double Concerto for violin and cello."
+   }
+  }
+ },
+ {
+  "id": "raff",
+  "name": {
+   "ja": "ヨアヒム・ラフ",
+   "en": "Joachim Raff",
+   "original": "Joachim Raff"
+  },
+  "short": {
+   "ja": "ラフ",
+   "en": "Raff"
+  },
+  "aliases": [
+   "Raff",
+   "ラフ"
+  ],
+  "born": "1822-05-27",
+  "died": "1882",
+  "nationality": {
+   "ja": "スイス（ドイツで活動）",
+   "en": "Switzerland (active in Germany)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Joachim Raff」（没日は 6 月 24 日と 25 日の説がある。24 日から 25 日にかけての夜に亡くなった）",
+    "url": "https://en.wikipedia.org/wiki/Joachim_Raff"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Joachim Raff」",
+    "url": "https://de.wikipedia.org/wiki/Joachim_Raff"
+   },
+   {
+    "label": "照合: ヴィースバーデン市「Raff, Joseph Joachim」",
+    "url": "https://www.wiesbaden.de/en/stadtlexikon/stadtlexikon-a-z/raff-joseph-joachim"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "スイスのラッヘンに生まれ、ドイツで活動した作曲家です。ワイマールでリストの助手を務め、のちにフランクフルトのホッホ音楽院の初代院長となり、ヴァイオリンとピアノのための《カヴァティーナ》で知られます。"
+   },
+   "en": {
+    "position": "A composer born in Lachen, Switzerland, and active in Germany. He assisted Liszt in Weimar, became the first director of the Hoch Conservatory in Frankfurt, and is known for the Cavatina for violin and piano."
+   }
+  }
+ },
+ {
+  "id": "molique",
+  "name": {
+   "ja": "ベルンハルト・モリーク",
+   "en": "Bernhard Molique",
+   "original": "Bernhard Molique"
+  },
+  "short": {
+   "ja": "モリーク",
+   "en": "Molique"
+  },
+  "aliases": [
+   "Molique",
+   "モリーク",
+   "モリック"
+  ],
+  "born": "1802-10-07",
+  "died": "1869-05-10",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Bernhard Molique」",
+    "url": "https://en.wikipedia.org/wiki/Bernhard_Molique"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Bernhard Molique」",
+    "url": "https://de.wikipedia.org/wiki/Bernhard_Molique"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ニュルンベルク生まれのヴァイオリニスト・作曲家で、シュポーアの指導も受け、シュトゥットガルトの音楽監督を務めました。1849年から1866年まではロンドンで活動し、6曲のヴァイオリン協奏曲と1曲のチェロ協奏曲を残しました。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Nuremberg, who had lessons from Spohr and became music director in Stuttgart. He lived in London from 1849 to 1866 and left six violin concertos and a cello concerto."
+   }
+  }
+ },
+ {
+  "id": "davydov",
+  "name": {
+   "ja": "カルル・ダヴィドフ",
+   "en": "Karl Davydov",
+   "original": "Карл Юльевич Давыдов"
+  },
+  "short": {
+   "ja": "ダヴィドフ",
+   "en": "Davydov"
+  },
+  "aliases": [
+   "Davydov",
+   "Davidov",
+   "Davidoff",
+   "Karl Davidov",
+   "ダヴィドフ",
+   "ダビドフ",
+   "カール・ダヴィドフ"
+  ],
+  "born": "1838-03-15",
+  "died": "1889-02-26",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Karl Davydov」（グレゴリオ暦。旧暦〔ユリウス暦〕では 1838 年 3 月 3 日～1889 年 2 月 14 日。生年月日を 3 月 27 日とする資料もある）",
+    "url": "https://en.wikipedia.org/wiki/Karl_Davydov"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Davidov, Carl」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/davidov-carl"
+   },
+   {
+    "label": "照合: Store norske leksikon「Karl Davydov」",
+    "url": "https://snl.no/Karl_Davydov"
+   },
+   {
+    "label": "照合: Tchaikovsky Research「Karl Davydov」",
+    "url": "https://en.tchaikovsky-research.net/pages/Karl_Davydov"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアのチェリスト・作曲家で、サンクトペテルブルク音楽院でチェロを教え、のちに院長を務めました。《泉のほとりで》Op.20-2 やチェロの教則本で知られます。"
+   },
+   "en": {
+    "position": "A Russian cellist and composer who taught the cello at the Saint Petersburg Conservatory and later directed it. He is known for At the Fountain, Op. 20 No. 2, and for his cello method."
+   }
+  }
+ },
+ {
+  "id": "svendsen",
+  "name": {
+   "ja": "ヨハン・スヴェンセン",
+   "en": "Johan Svendsen",
+   "original": "Johan Severin Svendsen"
+  },
+  "short": {
+   "ja": "スヴェンセン",
+   "en": "Svendsen"
+  },
+  "aliases": [
+   "Svendsen",
+   "スヴェンセン",
+   "スベンセン",
+   "スヴェンドセン"
+  ],
+  "born": "1840-09-30",
+  "died": "1911-06-14",
+  "nationality": {
+   "ja": "ノルウェー",
+   "en": "Norway"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Johan Svendsen」",
+    "url": "https://en.wikipedia.org/wiki/Johan_Svendsen"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Johan Svendsen」",
+    "url": "https://de.wikipedia.org/wiki/Johan_Svendsen"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ノルウェーの作曲家・指揮者・ヴァイオリニストで、ライプツィヒに学び、コペンハーゲンの王立劇場の首席指揮者を務めました。ヴァイオリンと管弦楽のための《ロマンス》Op.26 で知られます。"
+   },
+   "en": {
+    "position": "A Norwegian composer, conductor and violinist, trained in Leipzig, who was principal conductor of the Royal Theatre orchestra in Copenhagen. He is best known for the Romance for violin and orchestra, Op. 26."
+   }
+  }
+ },
+ {
+  "id": "fibich",
+  "name": {
+   "ja": "ズデニェク・フィビヒ",
+   "en": "Zdeněk Fibich",
+   "original": "Zdeněk Fibich"
+  },
+  "short": {
+   "ja": "フィビヒ",
+   "en": "Fibich"
+  },
+  "aliases": [
+   "Fibich",
+   "フィビヒ",
+   "フィビフ"
+  ],
+  "born": "1850-12-21",
+  "died": "1900-10-15",
+  "nationality": {
+   "ja": "チェコ（ボヘミア）",
+   "en": "Czech lands (Bohemia)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Zdeněk Fibich」",
+    "url": "https://en.wikipedia.org/wiki/Zden%C4%9Bk_Fibich"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Zdeněk Fibich」",
+    "url": "https://de.wikipedia.org/wiki/Zden%C4%9Bk_Fibich"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ボヘミアに生まれたチェコの作曲家で、オペラ《シャールカ》や3つの交響曲を書きました。広く知られる《詩曲》は、ピアノ曲集の1曲をヴァイオリニストのクーベリックが編曲し、題を付けたものです。"
+   },
+   "en": {
+    "position": "A Czech composer born in Bohemia who wrote the opera Šárka and three symphonies. His best-known piece, Poème, comes from a piano cycle and was arranged and named by the violinist Jan Kubelík."
+   }
+  }
+ },
+ {
+  "id": "achron",
+  "name": {
+   "ja": "ヨゼフ・アクロン",
+   "en": "Joseph Achron",
+   "original": "Joseph Achron"
+  },
+  "short": {
+   "ja": "アクロン",
+   "en": "Achron"
+  },
+  "aliases": [
+   "Achron",
+   "アクロン",
+   "アハロン",
+   "ヨーゼフ・アクロン"
+  ],
+  "born": "1886-05-13",
+  "died": "1943-04-29",
+  "nationality": {
+   "ja": "ロシア（現在のリトアニア生まれ、のちにアメリカで活動）",
+   "en": "Russia (born in present-day Lithuania, later active in the United States)"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Jewish Music Research Centre「Joseph Achron」（生年月日はグレゴリオ暦。旧暦〔ユリウス暦〕では 5 月 1 日）",
+    "url": "https://jewish-music.huji.ac.il/en/node/10673"
+   },
+   {
+    "label": "照合: Wikipedia（英語版）「Joseph Achron」",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Achron"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Joseph Achron」",
+    "url": "https://de.wikipedia.org/wiki/Joseph_Achron"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のリトアニアに生まれたヴァイオリニスト・作曲家で、アウアーにヴァイオリンを、リャードフに作曲を学び、1925年にアメリカへ移りました。ハイフェッツの演奏で広まった《ヘブライの旋律》で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in present-day Lithuania, who studied violin with Auer and composition with Lyadov and moved to the United States in 1925. He is known for the Hebrew Melody, made famous by Heifetz."
+   }
+  }
+ },
+ {
+  "id": "drigo",
+  "name": {
+   "ja": "リッカルド・ドリゴ",
+   "en": "Riccardo Drigo",
+   "original": "Riccardo Drigo"
+  },
+  "short": {
+   "ja": "ドリゴ",
+   "en": "Drigo"
+  },
+  "aliases": [
+   "Drigo",
+   "ドリゴ",
+   "リッカルド・ドリーゴ"
+  ],
+  "born": "1846-06-30",
+  "died": "1930-10-01",
+  "nationality": {
+   "ja": "イタリア（ロシアで活動）",
+   "en": "Italy (active in Russia)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Riccardo Drigo」（生年月日を 6 月 20 日とする資料もある）",
+    "url": "https://en.wikipedia.org/wiki/Riccardo_Drigo"
+   },
+   {
+    "label": "照合: Tchaikovsky Research「Riccardo Drigo」",
+    "url": "https://en.tchaikovsky-research.net/pages/Riccardo_Drigo"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Drigo, Riccardo」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/drigo-riccardo"
+   },
+   {
+    "label": "照合: Wikipedia（英語版）「Les Millions d’Arlequin」",
+    "url": "https://en.wikipedia.org/wiki/Les_Millions_d%27Arlequin"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パドヴァ生まれのイタリアの作曲家・指揮者で、サンクトペテルブルクの帝室バレエの指揮者を長く務め、《くるみ割り人形》の初演も指揮しました。バレエ《アルレキナーダ》の「セレナード」で知られます。"
+   },
+   "en": {
+    "position": "An Italian composer and conductor born in Padua, long the conductor of the Imperial Ballet in Saint Petersburg, where he led the premiere of The Nutcracker. He is known for the Serenade from the ballet Les millions d'Arlequin (Harlequinade)."
+   }
+  }
+ },
+ {
+  "id": "fitzenhagen",
+  "name": {
+   "ja": "ヴィルヘルム・フィッツェンハーゲン",
+   "en": "Wilhelm Fitzenhagen",
+   "original": "Wilhelm Fitzenhagen"
+  },
+  "short": {
+   "ja": "フィッツェンハーゲン",
+   "en": "Fitzenhagen"
+  },
+  "aliases": [
+   "Fitzenhagen",
+   "フィッツェンハーゲン"
+  ],
+  "born": "1848-09-15",
+  "died": "1890-02-14",
+  "nationality": {
+   "ja": "ドイツ（モスクワで活動）",
+   "en": "Germany (active in Moscow)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Wilhelm Fitzenhagen」（グレゴリオ暦。旧暦〔ユリウス暦〕の没日は 2 月 2 日）",
+    "url": "https://en.wikipedia.org/wiki/Wilhelm_Fitzenhagen"
+   },
+   {
+    "label": "照合: Tchaikovsky Research「Wilhelm Fitzenhagen」",
+    "url": "https://en.tchaikovsky-research.net/pages/Wilhelm_Fitzenhagen"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツのチェリスト・作曲家で、モスクワ音楽院の教授を務めました。チャイコフスキーから《ロココの主題による変奏曲》を献呈されて初演し、彼が並べ替えた曲順が今も広く使われています。"
+   },
+   "en": {
+    "position": "A German cellist and composer who was a professor at the Moscow Conservatory. Tchaikovsky dedicated the Variations on a Rococo Theme to him; he gave the premiere, and his reordering of the variations is still widely used."
+   }
+  }
+ },
+ {
+  "id": "sitt",
+  "name": {
+   "ja": "ハンス・ジット",
+   "en": "Hans Sitt",
+   "original": "Hans Sitt"
+  },
+  "short": {
+   "ja": "ジット",
+   "en": "Sitt"
+  },
+  "aliases": [
+   "Sitt",
+   "ジット",
+   "シット"
+  ],
+  "born": "1850-09-21",
+  "died": "1922-03-10",
+  "nationality": {
+   "ja": "ボヘミア（プラハ生まれ、ドイツで活動）",
+   "en": "Bohemia (born in Prague, active in Germany)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Hans Sitt」",
+    "url": "https://en.wikipedia.org/wiki/Hans_Sitt"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Hans Sitt」",
+    "url": "https://de.wikipedia.org/wiki/Hans_Sitt"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "プラハ生まれのヴァイオリニスト・作曲家で、ライプツィヒ音楽院の教授を長く務め、ブロツキー四重奏団ではヴィオラを弾きました。ヴァイオリンの練習曲のほか、ヴィオラの協奏曲や教則本を残しています。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Prague, long a professor at the Leipzig Conservatory and the violist of the Brodsky Quartet. He left violin studies as well as a viola concerto and a viola method."
+   }
+  }
+ },
+ {
+  "id": "ritter",
+  "name": {
+   "ja": "ヘルマン・リッター",
+   "en": "Hermann Ritter",
+   "original": "Hermann Ritter"
+  },
+  "short": {
+   "ja": "リッター",
+   "en": "Ritter"
+  },
+  "aliases": [
+   "Ritter",
+   "Hermann Ritter",
+   "リッター"
+  ],
+  "born": "1849-09-16",
+  "died": "1926",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Hermann Ritter」（没日は 1 月 25 日とする資料と 1 月 22 日とする資料がある）",
+    "url": "https://en.wikipedia.org/wiki/Hermann_Ritter"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Hermann Ritter (Musiker)」",
+    "url": "https://de.wikipedia.org/wiki/Hermann_Ritter_(Musiker)"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Ritter, Hermann」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/ritter-hermann"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヴィスマール生まれのドイツのヴィオラ奏者・作曲家で、ヴュルツブルクの音楽学校で教えました。大型のヴィオラ「ヴィオラ・アルタ」を考案し、ヴィオラのための作品や編曲を残しました。"
+   },
+   "en": {
+    "position": "A German violist and composer born in Wismar, who taught at the music school in Würzburg. He devised a large viola, the viola alta, and left original works and arrangements for the viola."
+   }
+  }
+ },
+ {
+  "id": "godard",
+  "name": {
+   "ja": "バンジャマン・ゴダール",
+   "en": "Benjamin Godard",
+   "original": "Benjamin Godard"
+  },
+  "short": {
+   "ja": "ゴダール",
+   "en": "Godard"
+  },
+  "aliases": [
+   "Godard",
+   "ゴダール",
+   "バンジャマン・ゴダール"
+  ],
+  "born": "1849-08-18",
+  "died": "1895-01-10",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Benjamin Godard」",
+    "url": "https://en.wikipedia.org/wiki/Benjamin_Godard"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Benjamin Godard」",
+    "url": "https://de.wikipedia.org/wiki/Benjamin_Godard"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パリ生まれの作曲家・ヴァイオリニストで、ヴュータンにヴァイオリンを学びました。オペラ《ジョスラン》の「子守歌」や、ヴァイオリンのための《ロマンティック協奏曲》で知られます。"
+   },
+   "en": {
+    "position": "A composer and violinist born in Paris, who studied the violin with Vieuxtemps. He is known for the Berceuse from the opera Jocelyn and the Concerto romantique for violin."
+   }
+  }
+ },
+ {
+  "id": "ries-franz",
+  "name": {
+   "ja": "フランツ・リース",
+   "en": "Franz Ries",
+   "original": "Franz Ries"
+  },
+  "short": {
+   "ja": "フランツ・リース",
+   "en": "Franz Ries"
+  },
+  "aliases": [
+   "Ries",
+   "Franz Ries",
+   "リース",
+   "フランツ・リース"
+  ],
+  "born": "1846-04-07",
+  "died": "1932",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Deutsche Biographie「Ries, Franz」（没日を 1932 年 1 月 20 日・7 月 20 日とする資料もある）",
+    "url": "https://www.deutsche-biographie.de/pnd117732400.html"
+   },
+   {
+    "label": "照合: Wikipedia（英語版）「Franz Ries」",
+    "url": "https://en.wikipedia.org/wiki/Franz_Ries"
+   },
+   {
+    "label": "照合: Encyclopedia.com（Baker’s）「Ries, Franz」",
+    "url": "https://encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/ries-franz"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルリン生まれのヴァイオリニスト・作曲家で、演奏活動を退いたあと、ベルリンの楽譜出版社リース＆エルラーを共同で経営しました。《無窮動》を含むヴァイオリンの組曲第3番で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Berlin who, after retiring from the stage, was co-owner of the Berlin music publisher Ries & Erler. He is known for the Suite No. 3 for violin, which contains the Perpetuum mobile."
+   }
+  }
+ },
+ {
+  "id": "moszkowski",
+  "name": {
+   "ja": "モーリツ・モシュコフスキ",
+   "en": "Moritz Moszkowski",
+   "original": "Moritz Moszkowski"
+  },
+  "short": {
+   "ja": "モシュコフスキ",
+   "en": "Moszkowski"
+  },
+  "aliases": [
+   "Moszkowski",
+   "Maurice Moszkowski",
+   "モシュコフスキ",
+   "モシュコフスキー",
+   "モシコフスキー"
+  ],
+  "born": "1854-08-23",
+  "died": "1925-03-04",
+  "nationality": {
+   "ja": "ドイツ（ポーランド系、ブレスラウ生まれ）",
+   "en": "Germany (of Polish descent, born in Breslau)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Moritz Moszkowski」",
+    "url": "https://en.wikipedia.org/wiki/Moritz_Moszkowski"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Moritz Moszkowski」",
+    "url": "https://de.wikipedia.org/wiki/Moritz_Moszkowski"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ブレスラウ（現在のポーランド・ヴロツワフ）に生まれ、ベルリンで教えたのち、1897年からパリで暮らしたピアニスト・作曲家です。《スペイン舞曲集》のほか、ヴァイオリン協奏曲や、2つのヴァイオリンとピアノのための組曲を残しました。"
+   },
+   "en": {
+    "position": "A pianist and composer born in Breslau (now Wrocław, Poland), who taught in Berlin and lived in Paris from 1897. Besides the Spanish Dances he wrote a Violin Concerto and a Suite for two violins and piano."
+   }
+  }
+ },
+ {
+  "id": "rimsky-korsakov",
+  "name": {
+   "ja": "ニコライ・リムスキー＝コルサコフ",
+   "en": "Nikolai Rimsky-Korsakov",
+   "original": "Николай Андреевич Римский-Корсаков"
+  },
+  "short": {
+   "ja": "リムスキー＝コルサコフ",
+   "en": "Rimsky-Korsakov"
+  },
+  "aliases": [
+   "Rimsky-Korsakov",
+   "Rimsky Korsakov",
+   "リムスキー＝コルサコフ",
+   "リムスキー・コルサコフ",
+   "リムスキーコルサコフ"
+  ],
+  "born": "1844-03-18",
+  "died": "1908-06-21",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Nikolai Rimsky-Korsakov」（グレゴリオ暦。旧暦〔ユリウス暦〕では 1844 年 3 月 6 日～1908 年 6 月 8 日）",
+    "url": "https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Nikolai Andrejewitsch Rimski-Korsakow」",
+    "url": "https://de.wikipedia.org/wiki/Nikolai_Andrejewitsch_Rimski-Korsakow"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアの作曲家で、「五人組」の一人としてロシアの国民的な音楽を目指し、サンクトペテルブルク音楽院で教えました。交響組曲《シェヘラザード》や「熊蜂の飛行」で知られます。"
+   },
+   "en": {
+    "position": "A Russian composer, one of The Five who sought a national Russian style, and a professor at the Saint Petersburg Conservatory. He is known for the symphonic suite Scheherazade and Flight of the Bumblebee."
+   }
+  }
+ },
+ {
+  "id": "gossec",
+  "name": {
+   "ja": "フランソワ＝ジョゼフ・ゴセック",
+   "en": "François-Joseph Gossec",
+   "original": "François-Joseph Gossec"
+  },
+  "short": {
+   "ja": "ゴセック",
+   "en": "Gossec"
+  },
+  "aliases": [
+   "Gossec",
+   "ゴセック"
+  ],
+  "born": "1734-01-17",
+  "died": "1829-02-16",
+  "nationality": {
+   "ja": "フランス（現在のベルギー生まれ）",
+   "en": "France (born in present-day Belgium)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「François-Joseph Gossec」",
+    "url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois-Joseph_Gossec"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「François-Joseph Gossec」",
+    "url": "https://de.wikipedia.org/wiki/Fran%C3%A7ois-Joseph_Gossec"
+   },
+   {
+    "label": "照合: The Listeners’ Club「Three Classic Recordings of Gossec’s Gavotte」",
+    "url": "https://thelistenersclub.com/2016/10/21"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のベルギーに生まれ、パリで活動した作曲家で、演奏団体コンセール・デ・ザマトゥールを創設し、パリ音楽院の設立にも関わりました。1786年のオペラ《ロジーヌ》の「ガヴォット」で知られます。"
+   },
+   "en": {
+    "position": "A composer born in present-day Belgium and active in Paris, who founded the Concert des Amateurs and helped organize the Paris Conservatoire. He is known for the Gavotte from his 1786 opera Rosine."
+   }
+  }
+ },
+ {
+  "id": "marais",
+  "name": {
+   "ja": "マラン・マレ",
+   "en": "Marin Marais",
+   "original": "Marin Marais"
+  },
+  "short": {
+   "ja": "マレ",
+   "en": "Marais"
+  },
+  "aliases": [
+   "Marais",
+   "Marin Marais",
+   "マレ",
+   "マレー"
+  ],
+  "born": "1656",
+  "died": "1728-08-15",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Marin Marais」",
+    "url": "https://en.wikipedia.org/wiki/Marin_Marais"
+   },
+   {
+    "label": "照合: Wikipedia（フランス語版）「Marin Marais」",
+    "url": "https://fr.wikipedia.org/wiki/Marin_Marais"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パリ生まれのフランスの作曲家・ヴィオラ・ダ・ガンバ奏者で、リュリに作曲を学びました。1686年から1725年にかけて出版した5巻のヴィオル曲集や、オペラ《アルシオーヌ》で知られます。"
+   },
+   "en": {
+    "position": "A French composer and bass viol player born in Paris who studied composition with Lully. He is known for five books of viol pieces published between 1686 and 1725 and for the opera Alcyone."
+   }
+  }
+ },
+ {
+  "id": "fiocco",
+  "name": {
+   "ja": "ジョゼフ＝エクトル・フィオッコ",
+   "en": "Joseph-Hector Fiocco",
+   "original": "Joseph-Hector Fiocco"
+  },
+  "short": {
+   "ja": "フィオッコ",
+   "en": "Fiocco"
+  },
+  "aliases": [
+   "Fiocco",
+   "Joseph Hector Fiocco",
+   "フィオッコ",
+   "フィオッコー"
+  ],
+  "born": "1703-01-20",
+  "died": "1741",
+  "nationality": {
+   "ja": "南ネーデルラント（現在のベルギー）",
+   "en": "Southern Netherlands (present-day Belgium)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Joseph-Hector Fiocco」",
+    "url": "https://en.wikipedia.org/wiki/Joseph-Hector_Fiocco"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Joseph-Hector Fiocco」",
+    "url": "https://de.wikipedia.org/wiki/Joseph-Hector_Fiocco"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Fiocco, Joseph-Hector」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/fiocco-joseph-hector"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ブリュッセルに生まれた作曲家・鍵盤奏者で、アントウェルペン大聖堂やブリュッセルの教会で楽長を務めました。クラヴサン組曲 Op.1 の「アレグロ」は、ヴァイオリン用の編曲で知られます。"
+   },
+   "en": {
+    "position": "A composer and keyboard player born in Brussels who served as choirmaster at Antwerp Cathedral and at a collegiate church in Brussels. The Allegro from his harpsichord suites, Op. 1, is known in an arrangement for violin."
+   }
+  }
+ },
+ {
+  "id": "veracini",
+  "name": {
+   "ja": "フランチェスコ・マリア・ヴェラチーニ",
+   "en": "Francesco Maria Veracini",
+   "original": "Francesco Maria Veracini"
+  },
+  "short": {
+   "ja": "ヴェラチーニ",
+   "en": "Veracini"
+  },
+  "aliases": [
+   "Veracini",
+   "ヴェラチーニ",
+   "ベラチーニ"
+  ],
+  "born": "1690-02-01",
+  "died": "1768-10-31",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Francesco Maria Veracini」",
+    "url": "https://en.wikipedia.org/wiki/Francesco_Maria_Veracini"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Francesco Maria Veracini」",
+    "url": "https://de.wikipedia.org/wiki/Francesco_Maria_Veracini"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フィレンツェ生まれのイタリアのヴァイオリニスト・作曲家で、ロンドンや、ドレスデンの宮廷で活動しました。《アカデミックなソナタ集》Op.2 など、ヴァイオリンと通奏低音のためのソナタを残しています。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer born in Florence, active in London and at the Dresden court. He left sonatas for violin and continuo, including the Sonate accademiche, Op. 2."
+   }
+  }
+ },
+ {
+  "id": "eccles",
+  "name": {
+   "ja": "ヘンリー・エクルズ",
+   "en": "Henry Eccles",
+   "original": "Henry Eccles"
+  },
+  "short": {
+   "ja": "エクルズ",
+   "en": "Eccles"
+  },
+  "aliases": [
+   "Eccles",
+   "Henri Eccles",
+   "エクルズ",
+   "エックレス",
+   "エクレス"
+  ],
+  "born": null,
+  "died": null,
+  "nationality": {
+   "ja": "イギリス（パリで活動）",
+   "en": "England (active in Paris)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年（説が分かれるため空欄）: Wikipedia（英語版）「Henry Eccles (composer)」",
+    "url": "https://en.wikipedia.org/wiki/Henry_Eccles_(composer)"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Henry Eccles」",
+    "url": "https://de.wikipedia.org/wiki/Henry_Eccles"
+   },
+   {
+    "label": "照合: DAHR（カリフォルニア大学サンタバーバラ校）「Henry Eccles」",
+    "url": "https://adp.library.ucsb.edu/names/313449"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスのヴァイオリニスト・作曲家で、18世紀の初めにフランスへ渡って活動しました。1720年にパリで、ヴァイオリンのための12の独奏曲（ソナタ）を出版しています。"
+   },
+   "en": {
+    "position": "An English violinist and composer who moved to France in the early 18th century. In 1720 he published twelve solos (sonatas) for violin in Paris."
+   }
+  }
+ },
+ {
+  "id": "vangoens",
+  "name": {
+   "ja": "ダニエル・ファン・ゴーエンス",
+   "en": "Daniël van Goens",
+   "original": "Daniël van Goens"
+  },
+  "short": {
+   "ja": "ファン・ゴーエンス",
+   "en": "van Goens"
+  },
+  "aliases": [
+   "Van Goens",
+   "Goens",
+   "Daniel van Goens",
+   "ファン・ゴーエンス",
+   "ヴァン・ゴーエンス",
+   "ゴーンス"
+  ],
+  "born": "1858-09-03",
+  "died": "1904-05-10",
+  "nationality": {
+   "ja": "フランス（オランダ生まれ）",
+   "en": "France (born in the Netherlands)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Daniël van Goens」",
+    "url": "https://en.wikipedia.org/wiki/Dani%C3%ABl_van_Goens"
+   },
+   {
+    "label": "照合: cellosonate.nl「Goens, Daniel van」",
+    "url": "https://cellosonate.nl/?p=7187"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "オランダのライデンに生まれ、パリ音楽院に学んだチェリスト・作曲家です。2つのチェロ協奏曲や《スケルツォ》Op.12-2 など、チェロのための作品を残しました。"
+   },
+   "en": {
+    "position": "A cellist and composer born in Leiden, the Netherlands, who studied at the Paris Conservatoire. He wrote for the cello, including two concertos and the Scherzo, Op. 12 No. 2."
+   }
+  }
+ },
+ {
+  "id": "gluck",
+  "name": {
+   "ja": "クリストフ・ヴィリバルト・グルック",
+   "en": "Christoph Willibald Gluck",
+   "original": "Christoph Willibald Gluck"
+  },
+  "short": {
+   "ja": "グルック",
+   "en": "Gluck"
+  },
+  "aliases": [
+   "Gluck",
+   "グルック"
+  ],
+  "born": "1714-07-02",
+  "died": "1787-11-15",
+  "nationality": {
+   "ja": "ドイツ（ウィーンとパリで活動）",
+   "en": "Germany (active in Vienna and Paris)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Christoph Willibald Gluck」",
+    "url": "https://en.wikipedia.org/wiki/Christoph_Willibald_Gluck"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Christoph Willibald Gluck」",
+    "url": "https://de.wikipedia.org/wiki/Christoph_Willibald_Gluck"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のドイツ・バイエルン州に生まれ、ウィーンとパリで活動した作曲家です。《オルフェオとエウリディーチェ》（1762年）などで、歌手の技よりも劇を重んじるオペラの改革を進めました。"
+   },
+   "en": {
+    "position": "A composer born in what is now Bavaria, Germany, and active in Vienna and Paris. In works such as Orfeo ed Euridice (1762) he reformed opera, placing the drama above the display of the singers."
+   }
+  }
+ },
+ {
+  "id": "pierne",
+  "name": {
+   "ja": "ガブリエル・ピエルネ",
+   "en": "Gabriel Pierné",
+   "original": "Gabriel Pierné"
+  },
+  "short": {
+   "ja": "ピエルネ",
+   "en": "Pierné"
+  },
+  "aliases": [
+   "Pierne",
+   "Pierné",
+   "Henri Constant Gabriel Pierné",
+   "ピエルネ"
+  ],
+  "born": "1863-08-16",
+  "died": "1937-07-17",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Gabriel Pierné」",
+    "url": "https://en.wikipedia.org/wiki/Gabriel_Piern%C3%A9"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Gabriel Pierné」",
+    "url": "https://de.wikipedia.org/wiki/Gabriel_Piern%C3%A9"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスの作曲家・指揮者・オルガニストで、パリ音楽院でフランクとマスネに学びました。1910年にストラヴィンスキーのバレエ《火の鳥》の初演を指揮し、1933年までコンセール・コロンヌの首席指揮者を務めています。"
+   },
+   "en": {
+    "position": "A French composer, conductor and organist who studied with Franck and Massenet at the Paris Conservatoire. He conducted the premiere of Stravinsky's ballet The Firebird in 1910 and was chief conductor of the Concerts Colonne until 1933."
+   }
+  }
+ },
+ {
+  "id": "szymanowski",
+  "name": {
+   "ja": "カロル・シマノフスキ",
+   "en": "Karol Szymanowski",
+   "original": "Karol Szymanowski"
+  },
+  "short": {
+   "ja": "シマノフスキ",
+   "en": "Szymanowski"
+  },
+  "aliases": [
+   "Szymanowski",
+   "シマノフスキ",
+   "シマノフスキー"
+  ],
+  "born": "1882",
+  "died": "1937-03-29",
+  "nationality": {
+   "ja": "ポーランド（現在のウクライナ生まれ）",
+   "en": "Poland (born in present-day Ukraine)"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Karol Szymanowski」",
+    "url": "https://en.wikipedia.org/wiki/Karol_Szymanowski"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Karol Szymanowski」",
+    "url": "https://de.wikipedia.org/wiki/Karol_Szymanowski"
+   },
+   {
+    "label": "照合: 南カリフォルニア大学ポーランド音楽センター「Karol Szymanowski」",
+    "url": "https://polishmusic.usc.edu/?p=334"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のウクライナに生まれたポーランドの作曲家・ピアニストで、ワルシャワ音楽院の院長を務めました。2つのヴァイオリン協奏曲やオペラ《ロジェ王》、ヴァイオリンとピアノのための《神話》で知られます。"
+   },
+   "en": {
+    "position": "A Polish composer and pianist, born in what is now Ukraine, who served as director of the Warsaw Conservatory. He is known for two violin concertos, the opera King Roger and Myths for violin and piano."
+   }
+  }
+ },
+ {
+  "id": "valentini",
+  "name": {
+   "ja": "ジュゼッペ・ヴァレンティーニ",
+   "en": "Giuseppe Valentini",
+   "original": "Giuseppe Valentini"
+  },
+  "short": {
+   "ja": "ヴァレンティーニ",
+   "en": "Valentini"
+  },
+  "aliases": [
+   "Valentini",
+   "ヴァレンティーニ",
+   "バレンティーニ"
+  ],
+  "born": "1681-12-14",
+  "died": "1753",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Giuseppe Valentini」",
+    "url": "https://en.wikipedia.org/wiki/Giuseppe_Valentini"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Giuseppe Valentini」",
+    "url": "https://de.wikipedia.org/wiki/Giuseppe_Valentini"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ローマで活動したイタリアのヴァイオリニスト・作曲家で、カエターニ公に仕え、教会の楽長も務めました。合奏協奏曲 Op.7 やトリオ・ソナタなど、弦楽器のための曲集を出版しています。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer active in Rome, where he served Prince Caetani and was also a church maestro di cappella. He published collections for strings, including the Concerti grossi, Op. 7, and trio sonatas."
+   }
+  }
+ },
+ {
+  "id": "locatelli",
+  "name": {
+   "ja": "ピエトロ・アントニオ・ロカテッリ",
+   "en": "Pietro Antonio Locatelli",
+   "original": "Pietro Antonio Locatelli"
+  },
+  "short": {
+   "ja": "ロカテッリ",
+   "en": "Locatelli"
+  },
+  "aliases": [
+   "Locatelli",
+   "Pietro Locatelli",
+   "ロカテッリ",
+   "ロカテルリ"
+  ],
+  "born": "1695-09-03",
+  "died": "1764-03-30",
+  "nationality": {
+   "ja": "イタリア（アムステルダムで活動）",
+   "en": "Italy (active in Amsterdam)"
+  },
+  "era": "baroque",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Pietro Locatelli」",
+    "url": "https://en.wikipedia.org/wiki/Pietro_Locatelli"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Pietro Locatelli」",
+    "url": "https://de.wikipedia.org/wiki/Pietro_Locatelli"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルガモ生まれのイタリアのヴァイオリニスト・作曲家で、イタリアやドイツを演奏して回ったのち、アムステルダムに定住しました。24のカプリスを含むヴァイオリン協奏曲集 Op.3 で知られます。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer born in Bergamo who toured Italy and Germany before settling in Amsterdam. He is known for the violin concertos, Op. 3, which include 24 caprices."
+   }
+  }
+ },
+ {
+  "id": "novacek",
+  "name": {
+   "ja": "オトカル・ノヴァーチェク",
+   "en": "Ottokar Nováček",
+   "original": "Ottokar Nováček"
+  },
+  "short": {
+   "ja": "ノヴァーチェク",
+   "en": "Nováček"
+  },
+  "aliases": [
+   "Novacek",
+   "Nováček",
+   "ノヴァーチェク",
+   "ノヴァチェク",
+   "ノバチェク"
+  ],
+  "born": "1866-05-13",
+  "died": "1900-02-03",
+  "nationality": {
+   "ja": "オーストリア（チェコ系、現在のセルビア生まれ、のちにアメリカで活動）",
+   "en": "Austria (of Czech descent, born in present-day Serbia, later active in the United States)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Ottokar Nováček」",
+    "url": "https://en.wikipedia.org/wiki/Ottokar_Nov%C3%A1%C4%8Dek"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Ottokar Nováček」",
+    "url": "https://de.wikipedia.org/wiki/Ottokar_Nov%C3%A1%C4%8Dek"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のセルビアに生まれたチェコ系のヴァイオリニスト・作曲家で、ブロツキー四重奏団やボストン交響楽団で弾きました。ヴァイオリンと管弦楽のための《無窮動》（1895年）で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer of Czech descent, born in present-day Serbia, who played in the Brodsky Quartet and the Boston Symphony Orchestra. He is known for the Perpetuum mobile for violin and orchestra (1895)."
+   }
+  }
+ },
+ {
+  "id": "braga",
+  "name": {
+   "ja": "ガエターノ・ブラガ",
+   "en": "Gaetano Braga",
+   "original": "Gaetano Braga"
+  },
+  "short": {
+   "ja": "ブラガ",
+   "en": "Braga"
+  },
+  "aliases": [
+   "Braga",
+   "ブラガ",
+   "ブラーガ"
+  ],
+  "born": "1829-06-09",
+  "died": "1907-11-21",
+  "nationality": {
+   "ja": "イタリア",
+   "en": "Italy"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Gaetano Braga」",
+    "url": "https://en.wikipedia.org/wiki/Gaetano_Braga"
+   },
+   {
+    "label": "照合: ウェーバー全集（Weber-Gesamtausgabe）人名データ「Braga, Gaetano」",
+    "url": "https://weber-gesamtausgabe.de/en/A007181.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イタリアのチェリスト・作曲家で、ナポリの音楽院に学びました。オペラや2つのチェロ協奏曲を書き、《天使のセレナード》で知られます。"
+   },
+   "en": {
+    "position": "An Italian cellist and composer who studied at the conservatory in Naples. He wrote operas and two cello concertos and is known for Angel's Serenade."
+   }
+  }
+ },
+ {
+  "id": "schubert-dresden",
+  "name": {
+   "ja": "フランソワ・シューベルト（ドレスデン）",
+   "en": "François Schubert (Dresden)",
+   "original": "Franz Anton Schubert"
+  },
+  "short": {
+   "ja": "F. シューベルト（ドレスデン）",
+   "en": "F. Schubert (Dresden)"
+  },
+  "aliases": [
+   "François Schubert",
+   "Francois Schubert",
+   "Franz Anton Schubert",
+   "Franz Schubert (Dresden)",
+   "フランソワ・シューベルト",
+   "フランツ・アントン・シューベルト",
+   "フランツ・シューベルト（ドレスデン）"
+  ],
+  "born": "1808-07-22",
+  "died": "1878-04-12",
+  "nationality": {
+   "ja": "ドイツ（ドレスデン）",
+   "en": "Germany (Dresden)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「François Schubert」",
+    "url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Schubert"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Schubert（ドレスデンの Franz Schubert）」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/schubert"
+   },
+   {
+    "label": "照合: グローヴ音楽辞典 初版（Wikisource）「Schubert, Franz (violinist)」※生年月日のみ",
+    "url": "https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Schubert,_Franz_(violinist)"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドレスデン生まれのヴァイオリニスト・作曲家で、1823年から1873年まで同地の宮廷楽団で弾きました。《蜜蜂》（《バガテル》Op.13 の第9曲）で知られ、ウィーンの作曲家フランツ・シューベルトとは別人です。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Dresden who played in the court orchestra there from 1823 to 1873. He is known for The Bee (No. 9 of the Bagatelles, Op. 13) and is not the Viennese composer Franz Schubert."
+   }
+  }
+ },
+ {
+  "id": "dale",
+  "name": {
+   "ja": "ベンジャミン・デイル",
+   "en": "Benjamin Dale",
+   "original": "Benjamin Dale"
+  },
+  "short": {
+   "ja": "デイル",
+   "en": "Dale"
+  },
+  "aliases": [
+   "Dale",
+   "Benjamin James Dale",
+   "デイル",
+   "デール"
+  ],
+  "born": "1885-07-17",
+  "died": "1943-07-30",
+  "nationality": {
+   "ja": "イギリス",
+   "en": "England"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Benjamin Dale」",
+    "url": "https://en.wikipedia.org/wiki/Benjamin_Dale"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Benjamin Dale」",
+    "url": "https://de.wikipedia.org/wiki/Benjamin_Dale"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロンドン生まれの作曲家で、王立音楽アカデミーに長く関わり、和声の教授を務めました。ヴィオラのために、組曲 Op.2、幻想曲 Op.4、6つのヴィオラのための《序奏とアンダンテ》Op.5 を残しています。"
+   },
+   "en": {
+    "position": "A London-born composer who was long associated with the Royal Academy of Music, where he was professor of harmony. For the viola he wrote the Suite, Op. 2, the Phantasy, Op. 4, and the Introduction and Andante for six violas, Op. 5."
+   }
+  }
+ },
+ {
+  "id": "bridge",
+  "name": {
+   "ja": "フランク・ブリッジ",
+   "en": "Frank Bridge",
+   "original": "Frank Bridge"
+  },
+  "short": {
+   "ja": "ブリッジ",
+   "en": "Bridge"
+  },
+  "aliases": [
+   "Bridge",
+   "ブリッジ"
+  ],
+  "born": "1879-02-26",
+  "died": "1941-01-10",
+  "nationality": {
+   "ja": "イギリス",
+   "en": "England"
+  },
+  "era": "modern",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Frank Bridge」",
+    "url": "https://en.wikipedia.org/wiki/Frank_Bridge"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Frank Bridge」",
+    "url": "https://de.wikipedia.org/wiki/Frank_Bridge"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "イギリスの作曲家・ヴィオラ奏者・指揮者で、イングリッシュ弦楽四重奏団などで弾き、ブリテンに作曲を教えました。チェロ・ソナタや4つの弦楽四重奏曲など、弦楽器のための作品を残しています。"
+   },
+   "en": {
+    "position": "An English composer, violist and conductor who played in the English String Quartet and taught composition to Benjamin Britten. His works for strings include a Cello Sonata and four string quartets."
+   }
+  }
+ },
+ {
+  "id": "coleridge-taylor",
+  "name": {
+   "ja": "サミュエル・コールリッジ＝テイラー",
+   "en": "Samuel Coleridge-Taylor",
+   "original": "Samuel Coleridge-Taylor"
+  },
+  "short": {
+   "ja": "コールリッジ＝テイラー",
+   "en": "Coleridge-Taylor"
+  },
+  "aliases": [
+   "Coleridge-Taylor",
+   "Coleridge Taylor",
+   "コールリッジ＝テイラー",
+   "コールリッジ・テイラー",
+   "コールリッジ＝テーラー"
+  ],
+  "born": "1875-08-15",
+  "died": "1912-09-01",
+  "nationality": {
+   "ja": "イギリス",
+   "en": "England"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Samuel Coleridge-Taylor」",
+    "url": "https://en.wikipedia.org/wiki/Samuel_Coleridge-Taylor"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Samuel Coleridge-Taylor」",
+    "url": "https://de.wikipedia.org/wiki/Samuel_Coleridge-Taylor"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロンドン生まれの作曲家・指揮者で、王立音楽大学でスタンフォードに作曲を学びました。《ハイアワサ》のカンタータで知られ、ヴァイオリン協奏曲 ト短調 Op.80 も残しています。"
+   },
+   "en": {
+    "position": "A London-born composer and conductor who studied composition with Stanford at the Royal College of Music. He is known for his Hiawatha cantatas and also wrote a Violin Concerto in G minor, Op. 80."
+   }
+  }
+ },
+ {
+  "id": "goldmark",
+  "name": {
+   "ja": "カール・ゴルトマルク",
+   "en": "Karl Goldmark",
+   "original": "Karl Goldmark"
+  },
+  "short": {
+   "ja": "ゴルトマルク",
+   "en": "Goldmark"
+  },
+  "aliases": [
+   "Goldmark",
+   "Carl Goldmark",
+   "Károly Goldmark",
+   "ゴルトマルク",
+   "ゴールドマルク",
+   "ゴールドマーク"
+  ],
+  "born": "1830-05-18",
+  "died": "1915-01-02",
+  "nationality": {
+   "ja": "オーストリア（ハンガリー生まれ）",
+   "en": "Austria (born in Hungary)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Karl Goldmark」",
+    "url": "https://en.wikipedia.org/wiki/Karl_Goldmark"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Karl Goldmark」",
+    "url": "https://de.wikipedia.org/wiki/Karl_Goldmark"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリーのケストヘイに生まれ、ウィーンで活動した作曲家で、若いころは劇場のヴァイオリン奏者として生計を立てました。オペラ《シバの女王》やヴァイオリン協奏曲 イ短調 Op.28 で知られます。"
+   },
+   "en": {
+    "position": "A composer born in Keszthely, Hungary, and active in Vienna, who earned his living as a theatre violinist in his early years. He is known for the opera Die Königin von Saba and the Violin Concerto in A minor, Op. 28."
+   }
+  }
+ },
+ {
+  "id": "karlowicz",
+  "name": {
+   "ja": "ミェチスワフ・カルウォヴィチ",
+   "en": "Mieczysław Karłowicz",
+   "original": "Mieczysław Karłowicz"
+  },
+  "short": {
+   "ja": "カルウォヴィチ",
+   "en": "Karłowicz"
+  },
+  "aliases": [
+   "Karlowicz",
+   "Karłowicz",
+   "カルウォヴィチ",
+   "カルウォーヴィチ",
+   "カルロヴィチ"
+  ],
+  "born": "1876-12-11",
+  "died": "1909-02-08",
+  "nationality": {
+   "ja": "ポーランド（現在のベラルーシ生まれ）",
+   "en": "Poland (born in present-day Belarus)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Mieczysław Karłowicz」",
+    "url": "https://en.wikipedia.org/wiki/Mieczys%C5%82aw_Kar%C5%82owicz"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Mieczysław Karłowicz」",
+    "url": "https://de.wikipedia.org/wiki/Mieczys%C5%82aw_Kar%C5%82owicz"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "現在のベラルーシに生まれたポーランドの作曲家・指揮者で、ワルシャワでバルツェヴィチにヴァイオリンを学びました。師に捧げたヴァイオリン協奏曲 Op.8 と6つの交響詩を残し、32歳でタトラ山地の雪崩により亡くなっています。"
+   },
+   "en": {
+    "position": "A Polish composer and conductor, born in present-day Belarus, who studied the violin with Stanisław Barcewicz in Warsaw. He left a Violin Concerto, Op. 8, dedicated to his teacher, and six symphonic poems, and died in an avalanche in the Tatra Mountains at the age of 32."
+   }
+  }
+ },
+ {
+  "id": "dalbert",
+  "name": {
+   "ja": "オイゲン・ダルベール",
+   "en": "Eugen d'Albert",
+   "original": "Eugen d'Albert"
+  },
+  "short": {
+   "ja": "ダルベール",
+   "en": "d'Albert"
+  },
+  "aliases": [
+   "d'Albert",
+   "Dalbert",
+   "Eugène d'Albert",
+   "ダルベール",
+   "ダルベルト"
+  ],
+  "born": "1864-04-10",
+  "died": "1932-03-03",
+  "nationality": {
+   "ja": "ドイツ（スコットランド生まれ）",
+   "en": "Germany (born in Scotland)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Eugen d'Albert」",
+    "url": "https://en.wikipedia.org/wiki/Eugen_d'Albert"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Eugen d’Albert」",
+    "url": "https://de.wikipedia.org/wiki/Eugen_d%E2%80%99Albert"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "グラスゴーに生まれ、主にドイツで活動したピアニスト・作曲家で、リストに学びました。オペラ《低地》で知られ、チェロ協奏曲（1899年）も残しています。"
+   },
+   "en": {
+    "position": "A pianist and composer born in Glasgow and active mainly in Germany, who studied with Liszt. He is known for the opera Tiefland and also wrote a Cello Concerto (1899)."
+   }
+  }
+ },
+ {
+  "id": "dancla",
+  "name": {
+   "ja": "シャルル・ダンクラ",
+   "en": "Charles Dancla",
+   "original": "Charles Dancla"
+  },
+  "short": {
+   "ja": "ダンクラ",
+   "en": "Dancla"
+  },
+  "aliases": [
+   "Dancla",
+   "Jean Baptiste Charles Dancla",
+   "ダンクラ",
+   "ダンクラー"
+  ],
+  "born": "1817-12-19",
+  "died": "1907",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Charles Dancla」",
+    "url": "https://en.wikipedia.org/wiki/Charles_Dancla"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Charles Dancla」",
+    "url": "https://de.wikipedia.org/wiki/Charles_Dancla"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Dancla, (Jean Baptiste) Charles」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/dancla-jean-baptiste-charles"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのヴァイオリニスト・作曲家で、パリ音楽院でバイヨに学び、のちに同校で長くヴァイオリンを教えました。《エール・ヴァリエ》Op.89 や練習曲など、学習者のための作品を多く残しています。"
+   },
+   "en": {
+    "position": "A French violinist and composer who studied with Baillot at the Paris Conservatoire and later taught the violin there for many years. He wrote many works for students, including the Airs variés, Op. 89, and studies."
+   }
+  }
+ },
+ {
+  "id": "blumenstengel",
+  "name": {
+   "ja": "アルブレヒト・ブルーメンシュテンゲル",
+   "en": "Albrecht Blumenstengel",
+   "original": "Albrecht Blumenstengel"
+  },
+  "short": {
+   "ja": "ブルーメンシュテンゲル",
+   "en": "Blumenstengel"
+  },
+  "aliases": [
+   "Blumenstengel",
+   "ブルーメンシュテンゲル",
+   "ブルーメンステンゲル"
+  ],
+  "born": null,
+  "died": "1895",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Albrecht Blumenstengel」",
+    "url": "https://en.wikipedia.org/wiki/Albrecht_Blumenstengel"
+   },
+   {
+    "label": "照合: IMSLP「Blumenstengel, Albrecht」",
+    "url": "https://cn.imslp.org/wiki/Category:Blumenstengel,_Albrecht"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ヘルムシュテットに生まれたドイツのヴァイオリニスト・作曲家で、公爵家の宮廷楽団でコンサートマスターを務めました。24の練習曲 Op.33 や音階・分散和音の練習など、ヴァイオリンの教材を残しています。"
+   },
+   "en": {
+    "position": "A German violinist and composer born in Helmstedt who was concertmaster of a ducal court orchestra. He left teaching material for the violin, including the 24 Études, Op. 33, and scale and arpeggio studies."
+   }
+  }
+ },
+ {
+  "id": "palaschko",
+  "name": {
+   "ja": "ヨハネス・パラシュコ",
+   "en": "Johannes Palaschko",
+   "original": "Johannes Palaschko"
+  },
+  "short": {
+   "ja": "パラシュコ",
+   "en": "Palaschko"
+  },
+  "aliases": [
+   "Palaschko",
+   "パラシュコ",
+   "パラシュコー"
+  ],
+  "born": "1877-07-13",
+  "died": "1932-10-21",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Johannes Palaschko」",
+    "url": "https://en.wikipedia.org/wiki/Johannes_Palaschko"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Johannes Palaschko」",
+    "url": "https://de.wikipedia.org/wiki/Johannes_Palaschko"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルリン生まれのヴァイオリニスト・ヴィオラ奏者・作曲家で、ヨアヒムに学び、1913年からはベルリンのベッチャー音楽院を率いました。ヴァイオリンとヴィオラのための練習曲を数多く残しています。"
+   },
+   "en": {
+    "position": "A violinist, violist and composer born in Berlin who studied with Joachim and from 1913 directed the Böttscher Conservatory there. He left a large number of études for violin and viola."
+   }
+  }
+ },
+ {
+  "id": "kummer",
+  "name": {
+   "ja": "フリードリヒ・アウグスト・クンマー",
+   "en": "Friedrich August Kummer",
+   "original": "Friedrich August Kummer"
+  },
+  "short": {
+   "ja": "クンマー",
+   "en": "Kummer"
+  },
+  "aliases": [
+   "Kummer",
+   "F. A. Kummer",
+   "クンマー",
+   "クンメル"
+  ],
+  "born": "1797-08-05",
+  "died": "1879",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Friedrich August Kummer」",
+    "url": "https://en.wikipedia.org/wiki/Friedrich_August_Kummer"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Friedrich August Kummer der Jüngere」",
+    "url": "https://de.wikipedia.org/wiki/Friedrich_August_Kummer_der_J%C3%BCngere"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Kummer, Friedrich August」",
+    "url": "https://www.deutsche-biographie.de/118725343.html"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Kummer, Friedrich August」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/kummer-friedrich-august"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "マイニンゲン生まれのドイツのチェリスト・作曲家で、ドッツァウアーに学び、その後任としてドレスデンの宮廷楽団の首席チェロ奏者を務めました。《チェロ教本》Op.60 や練習曲など、チェロのための教材を残しています。"
+   },
+   "en": {
+    "position": "A German cellist and composer born in Meiningen who studied with Dotzauer and succeeded him as principal cellist of the Dresden court orchestra. He left teaching material for the cello, including the Violoncell-Schule, Op. 60, and studies."
+   }
+  }
+ },
+ {
+  "id": "mazas",
+  "name": {
+   "ja": "ジャック・フェレオル・マザス",
+   "en": "Jacques Féréol Mazas",
+   "original": "Jacques Féréol Mazas"
+  },
+  "short": {
+   "ja": "マザス",
+   "en": "Mazas"
+  },
+  "aliases": [
+   "Mazas",
+   "マザス",
+   "マザ"
+  ],
+  "born": "1782-09-23",
+  "died": "1849-08-26",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Jacques Féréol Mazas」",
+    "url": "https://en.wikipedia.org/wiki/Jacques_F%C3%A9r%C3%A9ol_Mazas"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Jacques Féréol Mazas」",
+    "url": "https://de.wikipedia.org/wiki/Jacques_F%C3%A9r%C3%A9ol_Mazas"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのヴァイオリニスト・作曲家で、パリ音楽院でバイヨに学び、カンブレーの音楽院の院長などを務めました。練習曲 Op.36 や2つのヴァイオリンのための二重奏曲など、若い奏者のための作品を残しています。"
+   },
+   "en": {
+    "position": "A French violinist and composer who studied with Baillot at the Paris Conservatoire and later directed the conservatory in Cambrai. He wrote works for young players, including the Études, Op. 36, and duets for two violins."
+   }
+  }
+ },
+ {
+  "id": "fiorillo",
+  "name": {
+   "ja": "フェデリーゴ・フィオリロ",
+   "en": "Federigo Fiorillo",
+   "original": "Federigo Fiorillo"
+  },
+  "short": {
+   "ja": "フィオリロ",
+   "en": "Fiorillo"
+  },
+  "aliases": [
+   "Fiorillo",
+   "Federico Fiorillo",
+   "フィオリロ",
+   "フィオリッロ"
+  ],
+  "born": "1755",
+  "died": null,
+  "nationality": {
+   "ja": "ドイツ（イタリア系）",
+   "en": "Germany (of Italian descent)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Federigo Fiorillo」",
+    "url": "https://en.wikipedia.org/wiki/Federigo_Fiorillo"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Federigo Fiorillo」",
+    "url": "https://de.wikipedia.org/wiki/Federigo_Fiorillo"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ブラウンシュヴァイクに生まれたイタリア系のヴァイオリニスト・作曲家で、リガ、パリ、ロンドンなどで活動しました。ヴァイオリンのための36の練習曲（カプリス）Op.3 で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer of Italian descent born in Brunswick and active in Riga, Paris and London, among other places. He is known for the 36 Études (Caprices) for violin, Op. 3."
+   }
+  }
+ },
+ {
+  "id": "gavinies",
+  "name": {
+   "ja": "ピエール・ガヴィニエ",
+   "en": "Pierre Gaviniès",
+   "original": "Pierre Gaviniès"
+  },
+  "short": {
+   "ja": "ガヴィニエ",
+   "en": "Gaviniès"
+  },
+  "aliases": [
+   "Gavinies",
+   "Gaviniès",
+   "ガヴィニエ",
+   "ガヴィニエス"
+  ],
+  "born": "1728-05-11",
+  "died": "1800-09-08",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Pierre Gaviniès」",
+    "url": "https://en.wikipedia.org/wiki/Pierre_Gavini%C3%A8s"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Pierre Gaviniès」",
+    "url": "https://de.wikipedia.org/wiki/Pierre_Gavini%C3%A8s"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ボルドー生まれのフランスのヴァイオリニスト・作曲家で、コンセール・スピリチュエルで演奏し、1795年からはパリ音楽院で教えました。ヴァイオリンのための練習曲集《24のマチネ》で知られます。"
+   },
+   "en": {
+    "position": "A French violinist and composer born in Bordeaux who played at the Concert Spirituel and taught at the Paris Conservatoire from 1795. He is known for Les vingt-quatre matinées, a set of studies for violin."
+   }
+  }
+ },
+ {
+  "id": "hrimaly",
+  "name": {
+   "ja": "ヤン・フリマリー",
+   "en": "Jan Hřímalý",
+   "original": "Jan Hřímalý"
+  },
+  "short": {
+   "ja": "フリマリー",
+   "en": "Hřímalý"
+  },
+  "aliases": [
+   "Hrimaly",
+   "Hřímalý",
+   "Johann Hrimaly",
+   "Ivan Hřímalý",
+   "フリマリー",
+   "フルジマリー",
+   "フジーマリー"
+  ],
+  "born": "1844-04-13",
+  "died": "1915-01-24",
+  "nationality": {
+   "ja": "チェコ（ボヘミア生まれ、モスクワで活動）",
+   "en": "Czech lands (born in Bohemia, active in Moscow)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Jan Hřímalý」",
+    "url": "https://en.wikipedia.org/wiki/Jan_H%C5%99%C3%ADmal%C3%BD"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Jan Hřímalý」",
+    "url": "https://de.wikipedia.org/wiki/Jan_H%C5%99%C3%ADmal%C3%BD"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "プルゼニ生まれのチェコのヴァイオリニストで、1869年からモスクワ音楽院で教え、門下からグリエールらが出ました。チャイコフスキーの弦楽四重奏曲第2番・第3番の初演で弾き、音階などの教材を残しています。"
+   },
+   "en": {
+    "position": "A Czech violinist born in Plzeň who taught at the Moscow Conservatory from 1869; his pupils included Glière. He played in the premieres of Tchaikovsky's String Quartets Nos. 2 and 3 and left teaching material such as scale studies."
+   }
+  }
+ },
+ {
+  "id": "hohmann",
+  "name": {
+   "ja": "クリスティアン・ハインリヒ・ホーマン",
+   "en": "Christian Heinrich Hohmann",
+   "original": "Christian Heinrich Hohmann"
+  },
+  "short": {
+   "ja": "ホーマン",
+   "en": "Hohmann"
+  },
+  "aliases": [
+   "Hohmann",
+   "C. H. Hohmann",
+   "ホーマン"
+  ],
+  "born": "1811-03-07",
+  "died": "1861-05-12",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Christian Heinrich Hohmann」",
+    "url": "https://en.wikipedia.org/wiki/Christian_Heinrich_Hohmann"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Christian Heinrich Hohmann」",
+    "url": "https://de.wikipedia.org/wiki/Christian_Heinrich_Hohmann"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ニーダーヴェルン生まれのドイツの作曲家・音楽教育者で、アルトドルフとシュヴァーバッハの教員養成所で教えました。全5巻のヴァイオリン教本で知られます。"
+   },
+   "en": {
+    "position": "A German composer and music educator born in Niederwerrn who taught at the teacher training colleges in Altdorf and Schwabach. He is known for his violin method in five volumes."
+   }
+  }
+ },
+ {
+  "id": "campagnoli",
+  "name": {
+   "ja": "バルトロメオ・カンパニョーリ",
+   "en": "Bartolomeo Campagnoli",
+   "original": "Bartolomeo Campagnoli"
+  },
+  "short": {
+   "ja": "カンパニョーリ",
+   "en": "Campagnoli"
+  },
+  "aliases": [
+   "Campagnoli",
+   "カンパニョーリ",
+   "カンパニョリ"
+  ],
+  "born": "1751-09-10",
+  "died": "1827-11-06",
+  "nationality": {
+   "ja": "イタリア（ドイツで活動）",
+   "en": "Italy (active in Germany)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Bartolomeo Campagnoli」",
+    "url": "https://en.wikipedia.org/wiki/Bartolomeo_Campagnoli"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Bartolomeo Campagnoli」",
+    "url": "https://de.wikipedia.org/wiki/Bartolomeo_Campagnoli"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェント生まれのイタリアのヴァイオリニスト・作曲家で、1797年から1818年までライプツィヒ・ゲヴァントハウス管弦楽団のコンサートマスターを務めました。無伴奏ヴィオラのための41のカプリス Op.22 で知られます。"
+   },
+   "en": {
+    "position": "An Italian violinist and composer born in Cento who was concertmaster of the Leipzig Gewandhaus Orchestra from 1797 to 1818. He is known for the 41 Caprices for solo viola, Op. 22."
+   }
+  }
+ },
+ {
+  "id": "hoffmeister",
+  "name": {
+   "ja": "フランツ・アントン・ホフマイスター",
+   "en": "Franz Anton Hoffmeister",
+   "original": "Franz Anton Hoffmeister"
+  },
+  "short": {
+   "ja": "ホフマイスター",
+   "en": "Hoffmeister"
+  },
+  "aliases": [
+   "Hoffmeister",
+   "F. A. Hoffmeister",
+   "ホフマイスター",
+   "ホフマイスタ"
+  ],
+  "born": "1754",
+  "died": "1812-02-09",
+  "nationality": {
+   "ja": "ドイツ（ウィーンで活動）",
+   "en": "Germany (active in Vienna)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Franz Anton Hoffmeister」",
+    "url": "https://en.wikipedia.org/wiki/Franz_Anton_Hoffmeister"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Franz Anton Hoffmeister」",
+    "url": "https://de.wikipedia.org/wiki/Franz_Anton_Hoffmeister"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Hoffmeister, Franz Anton」",
+    "url": "https://www.deutsche-biographie.de/119060922.html"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Hoffmeister, Franz Anton」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/hoffmeister-franz-anton"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロッテンブルク・アム・ネッカーに生まれ、ウィーンで活動した作曲家・楽譜出版者で、モーツァルトやベートーヴェンの作品を出版しました。ヴィオラ協奏曲 ニ長調や、ヴィオラのための12の練習曲を残しています。"
+   },
+   "en": {
+    "position": "A composer and music publisher born in Rottenburg am Neckar and active in Vienna, who published works by Mozart and Beethoven. He wrote a Viola Concerto in D major and 12 Études for viola."
+   }
+  }
+ },
+ {
+  "id": "duport",
+  "name": {
+   "ja": "ジャン＝ルイ・デュポール",
+   "en": "Jean-Louis Duport",
+   "original": "Jean-Louis Duport"
+  },
+  "short": {
+   "ja": "J.-L. デュポール",
+   "en": "J.-L. Duport"
+  },
+  "aliases": [
+   "Duport",
+   "デュポール"
+  ],
+  "born": "1749-10-04",
+  "died": "1819-09-07",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Jean-Louis Duport」",
+    "url": "https://en.wikipedia.org/wiki/Jean-Louis_Duport"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Jean-Louis Duport」",
+    "url": "https://de.wikipedia.org/wiki/Jean-Louis_Duport"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "パリ生まれのチェリスト・作曲家で、フランス革命のときにベルリンへ移り、1812年にパリへ戻りました。21の練習曲を含むチェロの運指と運弓の教則本（1806年）で知られます。"
+   },
+   "en": {
+    "position": "A cellist and composer born in Paris who moved to Berlin during the French Revolution and returned to Paris in 1812. He is known for his treatise on cello fingering and bowing (1806), which includes 21 études."
+   }
+  }
+ },
+ {
+  "id": "franchomme",
+  "name": {
+   "ja": "オーギュスト・フランショーム",
+   "en": "Auguste Franchomme",
+   "original": "Auguste Franchomme"
+  },
+  "short": {
+   "ja": "フランショーム",
+   "en": "Franchomme"
+  },
+  "aliases": [
+   "Franchomme",
+   "Auguste-Joseph Franchomme",
+   "フランショーム",
+   "フランコム"
+  ],
+  "born": "1808-04-10",
+  "died": "1884-01-21",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Auguste Franchomme」",
+    "url": "https://en.wikipedia.org/wiki/Auguste_Franchomme"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Auguste-Joseph Franchomme」",
+    "url": "https://de.wikipedia.org/wiki/Auguste-Joseph_Franchomme"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "リール生まれのフランスのチェリスト・作曲家で、1846年からパリ音楽院で教えました。ショパンの友人で、ショパンからチェロ・ソナタ Op.65 を献呈されています。"
+   },
+   "en": {
+    "position": "A French cellist and composer born in Lille who taught at the Paris Conservatoire from 1846. He was a friend of Chopin, who dedicated the Cello Sonata, Op. 65, to him."
+   }
+  }
+ },
+ {
+  "id": "grutzmacher",
+  "name": {
+   "ja": "フリードリヒ・グリュッツマッハー",
+   "en": "Friedrich Grützmacher",
+   "original": "Friedrich Grützmacher"
+  },
+  "short": {
+   "ja": "グリュッツマッハー",
+   "en": "Grützmacher"
+  },
+  "aliases": [
+   "Grutzmacher",
+   "Grützmacher",
+   "Gruetzmacher",
+   "グリュッツマッハー",
+   "グリュツマッハー",
+   "グリュッツマッヒャー"
+  ],
+  "born": "1832-03-01",
+  "died": "1903-02-23",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Friedrich Grützmacher」",
+    "url": "https://en.wikipedia.org/wiki/Friedrich_Gr%C3%BCtzmacher"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Friedrich Grützmacher」",
+    "url": "https://de.wikipedia.org/wiki/Friedrich_Gr%C3%BCtzmacher"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "デッサウ生まれのドイツのチェリスト・作曲家で、ライプツィヒ・ゲヴァントハウス管弦楽団の首席奏者を経て、1860年からドレスデンの宮廷楽団で弾きました。練習曲 Op.38 のほか、ボッケリーニのチェロ協奏曲の編曲で知られます。"
+   },
+   "en": {
+    "position": "A German cellist and composer born in Dessau who was principal cellist of the Leipzig Gewandhaus Orchestra and from 1860 played in the Dresden court orchestra. He is known for the Études, Op. 38, and for his arrangement of a Boccherini cello concerto."
+   }
+  }
+ },
+ {
+  "id": "piatti",
+  "name": {
+   "ja": "アルフレード・ピアッティ",
+   "en": "Alfredo Piatti",
+   "original": "Carlo Alfredo Piatti"
+  },
+  "short": {
+   "ja": "ピアッティ",
+   "en": "Piatti"
+  },
+  "aliases": [
+   "Piatti",
+   "Carlo Alfredo Piatti",
+   "ピアッティ",
+   "ピアッティー"
+  ],
+  "born": "1822-01-08",
+  "died": "1901-07-18",
+  "nationality": {
+   "ja": "イタリア（ロンドンで活動）",
+   "en": "Italy (active in London)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Alfredo Piatti」",
+    "url": "https://en.wikipedia.org/wiki/Alfredo_Piatti"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Alfredo Piatti」",
+    "url": "https://de.wikipedia.org/wiki/Alfredo_Piatti"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Piatti, Alfredo (Carlo)」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/piatti-alfredo-carlo"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルガモ生まれのイタリアのチェリスト・作曲家で、ロンドンのポピュラー・コンサートで長く弾き、王立音楽アカデミーで教えました。無伴奏チェロのための12のカプリス Op.25 のほか、18世紀の音楽の編曲も残しています。"
+   },
+   "en": {
+    "position": "An Italian cellist and composer born in Bergamo who played for many years at the Popular Concerts in London and taught at the Royal Academy of Music. He left the 12 Caprices for solo cello, Op. 25, and arrangements of 18th-century music."
+   }
+  }
+ },
+ {
+  "id": "lee",
+  "name": {
+   "ja": "セバスティアン・リー",
+   "en": "Sebastian Lee",
+   "original": "Sebastian Lee"
+  },
+  "short": {
+   "ja": "リー",
+   "en": "Lee"
+  },
+  "aliases": [
+   "Lee",
+   "Sébastien Lee",
+   "リー",
+   "セバスチャン・リー"
+  ],
+  "born": "1805-12-24",
+  "died": "1887-01-04",
+  "nationality": {
+   "ja": "ドイツ（パリで活動）",
+   "en": "Germany (active in Paris)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Sebastian Lee」",
+    "url": "https://en.wikipedia.org/wiki/Sebastian_Lee"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Sebastian Lee」",
+    "url": "https://de.wikipedia.org/wiki/Sebastian_Lee"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンブルク生まれのチェリストで、1832年にパリで演奏を始め、オペラ座の独奏チェロ奏者を務めました。チェロの教則本 Op.30 や40のやさしい練習曲 Op.70 など、学習者のための作品を残しています。"
+   },
+   "en": {
+    "position": "A cellist born in Hamburg who made his Paris debut in 1832 and became solo cellist at the Paris Opéra. He wrote works for students, including a cello method, Op. 30, and the 40 Easy Études, Op. 70."
+   }
+  }
+ },
+ {
+  "id": "merk",
+  "name": {
+   "ja": "ヨーゼフ・メルク",
+   "en": "Joseph Merk",
+   "original": "Joseph Merk"
+  },
+  "short": {
+   "ja": "メルク",
+   "en": "Merk"
+  },
+  "aliases": [
+   "Merk",
+   "Josef Merk",
+   "メルク"
+  ],
+  "born": "1795",
+  "died": "1852",
+  "nationality": {
+   "ja": "オーストリア",
+   "en": "Austria"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Joseph Merk」",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Merk"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Joseph Merk (Komponist)」",
+    "url": "https://de.wikipedia.org/wiki/Joseph_Merk_(Komponist)"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Merk, Joseph」",
+    "url": "https://www.deutsche-biographie.de/116892455.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ウィーン生まれのチェリスト・作曲家で、ウィーンの宮廷歌劇場の首席チェロ奏者を務め、1823年からウィーン音楽院で教えました。チェロのための20の練習曲 Op.11 で知られます。"
+   },
+   "en": {
+    "position": "A cellist and composer born in Vienna who was principal cellist of the Vienna Court Opera and taught at the Vienna Conservatory from 1823. He is known for the 20 Études for cello, Op. 11."
+   }
+  }
+ },
+ {
+  "id": "pleyel",
+  "name": {
+   "ja": "イグナツ・プレイエル",
+   "en": "Ignaz Pleyel",
+   "original": "Ignaz Joseph Pleyel"
+  },
+  "short": {
+   "ja": "プレイエル",
+   "en": "Pleyel"
+  },
+  "aliases": [
+   "Pleyel",
+   "Ignace Pleyel",
+   "Ignaz Joseph Pleyel",
+   "プレイエル",
+   "プライエル",
+   "イニャス・プレイエル"
+  ],
+  "born": "1757-06-18",
+  "died": "1831-11-14",
+  "nationality": {
+   "ja": "フランス（オーストリア生まれ）",
+   "en": "France (born in Austria)"
+  },
+  "era": "classical",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Ignaz Pleyel」",
+    "url": "https://en.wikipedia.org/wiki/Ignaz_Pleyel"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Ignaz Josef Pleyel」",
+    "url": "https://de.wikipedia.org/wiki/Ignaz_Josef_Pleyel"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "オーストリアに生まれ、ストラスブールやパリで活動した作曲家で、楽譜の出版とピアノの製造も手がけました。弦楽四重奏曲のほか、2つのヴァイオリンのための二重奏曲を残しています。"
+   },
+   "en": {
+    "position": "A composer born in Austria and active in Strasbourg and Paris, who was also a music publisher and piano maker. He wrote string quartets as well as duets for two violins."
+   }
+  }
+ },
+ {
+  "id": "gliere",
+  "name": {
+   "ja": "レインゴリト・グリエール",
+   "en": "Reinhold Glière",
+   "original": "Рейнгольд Морицевич Глиэр"
+  },
+  "short": {
+   "ja": "グリエール",
+   "en": "Glière"
+  },
+  "aliases": [
+   "Gliere",
+   "Glière",
+   "Reinhold Gliere",
+   "グリエール",
+   "ラインホルト・グリエール"
+  ],
+  "born": "1875-01-11",
+  "died": "1956-06-23",
+  "nationality": {
+   "ja": "ソ連（現在のウクライナ・キーウ生まれ）",
+   "en": "Soviet Union (born in Kyiv, present-day Ukraine)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Reinhold Glière」",
+    "url": "https://en.wikipedia.org/wiki/Reinhold_Gli%C3%A8re"
+   },
+   {
+    "label": "照合: Baker's Biographical Dictionary（Encyclopedia.com）「Glière, Reinhold (Moritsovich)」",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/gliere-reinhold-moritsovich-0"
+   },
+   {
+    "label": "照合: Wikipedia（フランス語版）「Reinhold Glière」※ロシア語の氏名と旧暦の誕生日",
+    "url": "https://fr.wikipedia.org/wiki/Reinhold_Gli%C3%A8re"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "キーウに生まれ、ロシアとソ連で活動した作曲家で、キーウとモスクワの音楽院で教えました。弦楽四重奏曲のほか、ヴァイオリンとチェロのための8つの小品 Op.39 などを残しています。"
+   },
+   "en": {
+    "position": "A composer born in Kyiv and active in Russia and the Soviet Union, who taught at the conservatories in Kyiv and Moscow. His works include string quartets and the 8 Pieces for violin and cello, Op. 39."
+   }
+  }
+ },
+ {
+  "id": "kalliwoda",
+  "name": {
+   "ja": "ヨハン・ヴェンツェル・カリヴォダ",
+   "en": "Johann Wenzel Kalliwoda",
+   "original": "Johann Wenzel Kalliwoda"
+  },
+  "short": {
+   "ja": "カリヴォダ",
+   "en": "Kalliwoda"
+  },
+  "aliases": [
+   "Kalliwoda",
+   "Kalivoda",
+   "Jan Kalivoda",
+   "カリヴォダ",
+   "カリヴォーダ"
+  ],
+  "born": "1801-02-21",
+  "died": "1866-12-03",
+  "nationality": {
+   "ja": "ボヘミア（プラハ生まれ、ドイツで活動）",
+   "en": "Bohemia (born in Prague, active in Germany)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Johann Wenzel Kalliwoda」",
+    "url": "https://en.wikipedia.org/wiki/Johann_Wenzel_Kalliwoda"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Johann Wenzel Kalliwoda」",
+    "url": "https://de.wikipedia.org/wiki/Johann_Wenzel_Kalliwoda"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "プラハ生まれの作曲家・指揮者・ヴァイオリニストで、1822年から長くドナウエッシンゲンの宮廷楽長を務めました。3つの弦楽四重奏曲や、2つのヴァイオリンのための二重奏曲を残しています。"
+   },
+   "en": {
+    "position": "A composer, conductor and violinist born in Prague who was court Kapellmeister in Donaueschingen for many years from 1822. He left three string quartets and duets for two violins."
+   }
+  }
+ },
+ {
+  "id": "david",
+  "name": {
+   "ja": "フェルディナント・ダーヴィト",
+   "en": "Ferdinand David",
+   "original": "Ferdinand David"
+  },
+  "short": {
+   "ja": "ダーヴィト",
+   "en": "David"
+  },
+  "aliases": [
+   "David",
+   "Ferdinand David",
+   "ダーヴィト",
+   "ダヴィッド",
+   "ダーヴィッド",
+   "ダヴィット"
+  ],
+  "born": "1810",
+  "died": "1873",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Ferdinand David (musician)」",
+    "url": "https://en.wikipedia.org/wiki/Ferdinand_David_(musician)"
+   },
+   {
+    "label": "照合: Deutsche Biographie「David, Ferdinand」",
+    "url": "https://www.deutsche-biographie.de/sfz11399.html"
+   },
+   {
+    "label": "照合: ウェーバー全集（Weber-Gesamtausgabe）人名データ「David, Ferdinand」",
+    "url": "https://weber-gesamtausgabe.de/en/A003165.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンブルク生まれのヴァイオリニスト・作曲家で、ライプツィヒ・ゲヴァントハウス管弦楽団のコンサートマスターを務め、メンデルスゾーンのヴァイオリン協奏曲を初演しました。バロックと古典の作品を集めた《ヴァイオリン演奏の高等学校》（1867年）の編者です。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Hamburg who was concertmaster of the Leipzig Gewandhaus Orchestra and gave the premiere of Mendelssohn's Violin Concerto. He edited Die hohe Schule des Violinspiels (1867), a collection of Baroque and Classical works."
+   }
+  }
+ },
+ {
+  "id": "moffat",
+  "name": {
+   "ja": "アルフレッド・モファット",
+   "en": "Alfred Moffat",
+   "original": "Alfred Edward Moffat"
+  },
+  "short": {
+   "ja": "モファット",
+   "en": "Moffat"
+  },
+  "aliases": [
+   "Moffat",
+   "Alfred Edward Moffat",
+   "A. Moffat",
+   "モファット",
+   "モファト",
+   "モッファト"
+  ],
+  "born": null,
+  "died": "1950",
+  "nationality": {
+   "ja": "イギリス（スコットランド）",
+   "en": "United Kingdom (Scotland)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Alfred Edward Moffat」",
+    "url": "https://en.wikipedia.org/wiki/Alfred_Edward_Moffat"
+   },
+   {
+    "label": "照合: DAHR（カリフォルニア大学サンタバーバラ校）「Alfred Moffat」",
+    "url": "https://adp.library.ucsb.edu/names/104599"
+   },
+   {
+    "label": "照合: Schott「Alfred Moffat」",
+    "url": "https://www.schott-music.com/en/person/alfred-moffat"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "エディンバラ生まれの作曲家・編曲者で、ベルリンに学び、のちにロンドンで活動しました。ショット社の《室内ソナタ集》など、18世紀のヴァイオリン音楽の編者です。"
+   },
+   "en": {
+    "position": "A composer and arranger born in Edinburgh who studied in Berlin and later worked in London. He edited 18th-century violin music, including Schott's Kammersonaten series."
+   }
+  }
+ },
+ {
+  "id": "hermann",
+  "name": {
+   "ja": "フリードリヒ・ヘルマン",
+   "en": "Friedrich Hermann",
+   "original": "Friedrich Hermann"
+  },
+  "short": {
+   "ja": "F. ヘルマン",
+   "en": "F. Hermann"
+  },
+  "aliases": [
+   "Hermann",
+   "Friedrich Valentin Hermann",
+   "Fr. Hermann",
+   "F. Hermann",
+   "ヘルマン"
+  ],
+  "born": "1828-02-01",
+  "died": "1907-09-27",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "照合: Bach Cantatas Website「Friedrich Hermann」（生没年月日）",
+    "url": "https://bach-cantatas.com/Lib/Hermann-Friedrich.htm"
+   },
+   {
+    "label": "照合: earsense「Friedrich Hermann」（生没年月日）",
+    "url": "https://www.earsense.org/chamber-music/Friedrich-Hermann-Capriccio-No-1-in-d-minor-Op-2/?ri=2"
+   },
+   {
+    "label": "照合: Deutsche Biographie「Hermann, Friedrich」",
+    "url": "https://www.deutsche-biographie.de/gnd116738529.html"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランクフルト生まれのヴァイオリニスト・ヴィオラ奏者・作曲家で、ゲヴァントハウス管弦楽団の首席ヴィオラ奏者を務め、ライプツィヒ音楽院で長く教えました。ペータース社などで、ヴァイオリンの作品を数多く校訂した編者です。"
+   },
+   "en": {
+    "position": "A violinist, violist and composer born in Frankfurt who was principal violist of the Gewandhaus Orchestra and taught at the Leipzig Conservatory for many years. He edited many violin works for Peters and other publishers."
+   }
+  }
+ },
+ {
+  "id": "drdla",
+  "name": {
+   "ja": "フランティシェク・ドルドラ",
+   "en": "František Drdla",
+   "original": "František Alois Drdla"
+  },
+  "short": {
+   "ja": "ドルドラ",
+   "en": "Drdla"
+  },
+  "aliases": [
+   "Drdla",
+   "Franz Drdla",
+   "Frantisek Drdla",
+   "František Alois Drdla",
+   "ドルドラ",
+   "フランツ・ドルドラ"
+  ],
+  "born": "1868-11-28",
+  "died": "1944-09-03",
+  "nationality": {
+   "ja": "チェコ（モラヴィア生まれ、ウィーンで活動）",
+   "en": "Czech lands (born in Moravia, active in Vienna)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「František Drdla」",
+    "url": "https://en.wikipedia.org/wiki/Franti%C5%A1ek_Drdla"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「František Drdla」",
+    "url": "https://de.wikipedia.org/wiki/Franti%C5%A1ek_Drdla"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "モラヴィアに生まれたヴァイオリニスト・作曲家で、プラハとウィーンに学び、アン・デア・ウィーン劇場のコンサートマスターなどを務めました。ヴァイオリンとピアノのための《思い出》（1904年）で知られます。"
+   },
+   "en": {
+    "position": "A violinist and composer born in Moravia who studied in Prague and Vienna and was concertmaster at the Theater an der Wien. He is known for Souvenir (1904) for violin and piano."
+   }
+  }
+ },
+ {
+  "id": "weber",
+  "name": {
+   "ja": "カール・マリア・フォン・ウェーバー",
+   "en": "Carl Maria von Weber",
+   "original": "Carl Maria von Weber"
+  },
+  "short": {
+   "ja": "ウェーバー",
+   "en": "Weber"
+  },
+  "aliases": [
+   "Weber",
+   "C. M. von Weber",
+   "ウェーバー",
+   "ヴェーバー"
+  ],
+  "born": "1786",
+  "died": "1826-06-05",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年（月日は資料により違うか、確かめられていない）: Wikipedia（英語版）「Carl Maria von Weber」",
+    "url": "https://en.wikipedia.org/wiki/Carl_Maria_von_Weber"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Carl Maria von Weber」",
+    "url": "https://de.wikipedia.org/wiki/Carl_Maria_von_Weber"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "オイティン生まれのドイツの作曲家・指揮者・ピアニストで、プラハとドレスデンの歌劇場を率いました。オペラ《魔弾の射手》で知られ、クラリネット五重奏曲やクラリネット協奏曲も残しています。"
+   },
+   "en": {
+    "position": "A German composer, conductor and pianist born in Eutin who directed the opera in Prague and Dresden. He is known for the opera Der Freischütz and also wrote a Clarinet Quintet and clarinet concertos."
+   }
+  }
+ },
+ {
+  "id": "liszt",
+  "name": {
+   "ja": "フランツ・リスト",
+   "en": "Franz Liszt",
+   "original": "Franz Liszt"
+  },
+  "short": {
+   "ja": "リスト",
+   "en": "Liszt"
+  },
+  "aliases": [
+   "Liszt",
+   "Ferenc Liszt",
+   "Liszt Ferenc",
+   "リスト"
+  ],
+  "born": "1811-10-22",
+  "died": "1886-07-31",
+  "nationality": {
+   "ja": "ハンガリー（現在のオーストリア生まれ）",
+   "en": "Hungary (born in present-day Austria)"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: Wikipedia（英語版）「Franz Liszt」",
+    "url": "https://en.wikipedia.org/wiki/Franz_Liszt"
+   },
+   {
+    "label": "照合: Wikipedia（ドイツ語版）「Franz Liszt」",
+    "url": "https://de.wikipedia.org/wiki/Franz_Liszt"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリー王国（現在のオーストリア）に生まれたピアニスト・作曲家で、ワイマールの宮廷楽長を務め、多くのピアニストを教えました。パガニーニの演奏に影響を受け、「ラ・カンパネラ」を含む《パガニーニによる大練習曲》を書いています。"
+   },
+   "en": {
+    "position": "A pianist and composer born in the Kingdom of Hungary (in present-day Austria) who was court Kapellmeister in Weimar and taught many pianists. Inspired by Paganini's playing, he wrote the Grandes études de Paganini, which include La campanella."
+   }
+  }
+ }
+]
