@@ -51,6 +51,6 @@ test("背景に、繰り返しの柄や画像を敷かない（docs/decisions/00
   assert.ok(files.length > 50);
   for (const f of files) {
     const s = readFileSync(new URL(f, src), "utf8");
-    assert.doesNotMatch(s, /<pattern\b|patternUnits|background-repeat:\s*repeat|bg-repeat\b|background(-image)?:[^;]*url\(|bg-\[[^\]]*url/, f);
+    assert.doesNotMatch(s, /<pattern\b|patternUnits|background-repeat:\s*repeat|bg-repeat\b|backgroundImage|background(-image)?:[^;]*url\(|bg-\[[^\]]*url/, f);
   }
 });
