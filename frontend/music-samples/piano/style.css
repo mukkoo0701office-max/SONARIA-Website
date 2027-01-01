@@ -1,11 +1,11 @@
-/* 2 ピアノ教室：白鍵の白・黒鍵の黒・鍵盤の奥のフェルトの赤と緑 */
+/* 2 ピアノの講師：白鍵の白・黒鍵の黒・鍵盤の奥のフェルトの赤と緑 */
 :root{--bar:76px;--m:"Kaisei Opti","Hiragino Mincho ProN","Yu Mincho",serif;--s:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--e:"Gilda Display",var(--m);--g:clamp(20px,5vw,80px);--ln:#c3cfc7;--more-r:4px}
 body{font-family:var(--s);font-weight:500;line-height:1.85}
 h1,h2,h3,summary,.name b,.fn{font-family:var(--m);font-weight:500}
 i{font-style:normal}
 h2{font-size:clamp(29px,3.5vw,50px);line-height:1.42;letter-spacing:.02em}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--bar);padding:0 var(--g)}
-.bar .name b{font-size:21px;letter-spacing:.04em}.bar .name i{display:none}
+.bar .name b{font-size:21px;letter-spacing:.04em}.bar .name i{font:500 14px var(--b)}
 .bar nav{display:flex}
 .bar nav a{display:grid;place-items:center;min-height:44px;padding:0 13px;font-size:15px;white-space:nowrap}
 .btn{background:var(--main);color:#fff;font-weight:700;font-size:16px;border-radius:2px}

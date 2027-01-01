@@ -1,5 +1,5 @@
 /*
- * 2 ピアノ教室 「鍵盤の帯と空き枠型」
+ * 2 ピアノの講師 「鍵盤の帯と空き枠型」
  * 型：フルブリードの帯（鍵盤が画面の幅いっぱいに横たわる）／空き枠ピッカー（曜日×時間を選ぶと申し込みの文ができる）／比例する時間の棒（45分の中身を長さで見せる）
  * 比喩：朝いちばん、ふたを開けたばかりのピアノ
  */
@@ -37,7 +37,7 @@
     let at = null;
     const write = () => {
       if (F && $("#fee")) { const l = F.lengths.find((x) => x.label === T.picked("len")), n = +T.picked("cnt"); $(".sm span").textContent = `${l.label} × 月${n}回`; $(".sm b").textContent = T.yen(l.price * n); }
-      T.write("letter", [`${S.site.name} 御中`, " ", "体験レッスンを申し込みたいです。", `通いたい時間：${at ? `${at.day}曜 ${at.time}` : "これから相談したいです"}`, F && `通う人：${T.picked("who")}`, F && `希望の長さと回数：${T.picked("len")}・月${T.picked("cnt")}回`, "お名前：", "ピアノの経験：", "弾いてみたい曲："], "体験レッスンの申し込み");
+      T.write("letter", [`${S.site.name} さま`, " ", "体験レッスンを申し込みたいです。", `通いたい時間：${at ? `${at.day}曜 ${at.time}` : "これから相談したいです"}`, F && `通う人：${T.picked("who")}`, F && `希望の長さと回数：${T.picked("len")}・月${T.picked("cnt")}回`, "お名前：", "ピアノの経験：", "弾いてみたい曲："], "体験レッスンの申し込み");
     };
     $$("[data-day]").forEach((b) => b.addEventListener("click", () => {
       const was = b.getAttribute("aria-pressed") === "true"; $$("[data-day]").forEach((x) => x.setAttribute("aria-pressed", "false"));

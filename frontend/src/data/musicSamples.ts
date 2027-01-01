@@ -19,8 +19,8 @@ export const musicSamples: readonly MusicSample[] = [
   },
   {
     id: "piano",
-    ja: { name: "ピアノ教室", kind: "音楽教室", tagline: "空いている曜日と時間が、ひと目で分かる", for: "個人の音楽教室。空き枠を押すと、月謝の目安と体験の申し込み文ができます", previewAlt: "ピアノ教室の見本。白い鍵盤と赤いフェルトの写真の上に、大きな見出し" },
-    en: { name: "Piano school", kind: "Music school", tagline: "Open days and times at a glance", for: "Private music schools. Tap an open slot to see the monthly fee and a trial request", previewAlt: "Piano school sample: a large heading above a photo of white keys and red felt" },
+    ja: { name: "ピアノ", kind: "個人の講師", tagline: "空いている曜日と時間が、ひと目で分かる", for: "ひとりで教えている講師。空き枠を押すと、月謝の目安と体験の申し込み文ができます", previewAlt: "ピアノの講師の見本。白い鍵盤と赤いフェルトの写真の上に、大きな見出し" },
+    en: { name: "Piano", kind: "Private teacher", tagline: "Open days and times at a glance", for: "Teachers who work on their own. Tap an open slot to see the monthly fee and a trial request", previewAlt: "Private piano teacher sample: a large heading above a photo of white keys and red felt" },
   },
   {
     id: "cello",
@@ -39,8 +39,8 @@ export const musicSamples: readonly MusicSample[] = [
   },
   {
     id: "flute",
-    ja: { name: "フルート教室", kind: "音楽教室", tagline: "きょうの練習の順番と、拍の音が出る", for: "管楽器の教室・部活の指導。使える時間を選ぶと、練習の時間割ができます", previewAlt: "フルート教室の見本。青磁色の壁の前に、銀のフルート" },
-    en: { name: "Flute school", kind: "Music school", tagline: "A practice plan for today, with a metronome", for: "Wind teachers and school bands. Choose your minutes and get a practice timetable", previewAlt: "Flute school sample: a silver flute against a celadon wall" },
+    ja: { name: "フルート", kind: "個人の講師", tagline: "きょうの練習の順番と、拍の音が出る", for: "管楽器を教えている演奏家。使える時間を選ぶと、練習の時間割ができます", previewAlt: "フルートの講師の見本。青磁色の壁の前に、銀のフルート" },
+    en: { name: "Flute", kind: "Private teacher", tagline: "A practice plan for today, with a metronome", for: "Wind players who teach. Choose your minutes and get a practice timetable", previewAlt: "Private flute teacher sample: a silver flute against a celadon wall" },
   },
   {
     id: "luthier",

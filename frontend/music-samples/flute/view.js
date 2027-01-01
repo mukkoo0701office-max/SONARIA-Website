@@ -1,5 +1,5 @@
 /*
- * 6 フルート教室 「練習の時間割型」
+ * 6 フルートの講師 「練習の時間割型」
  * 型：ステッパー（選んだ分数を、練習の順番に割り付ける）／進行バー（いま吹いている段が満ちていく）／拍の針（メトロノーム）
  * 比喩：川べりの部屋で、銀の管に息が通る朝
  */
@@ -7,7 +7,7 @@
   const { S, $, $$, br, esc } = T, H = S.hero, P = S.practice || {}, plans = T.list(P.plans), mins = T.list(P.minutes), clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   T.start(`
-  <header class="bar">${T.name()}<nav class="row" aria-label="メニュー">${plans.length ? `<a href="#practice">${esc(P.nav)}</a>` : ""}${T.nav(["courses", "first", "events", "cta"])}</nav></header>
+  <header class="bar">${T.name()}<nav class="row" aria-label="メニュー">${plans.length ? `<a href="#practice">${esc(P.nav)}</a>` : ""}${T.nav(["courses", "intro", "first", "events", "cta"])}</nav></header>
   <main id="main">
     <section class="top1"><div class="ph">${T.img(H, { eager: true, mute: true })}</div><div class="tt"><h1>${br(H.title)}</h1><div><p>${br(H.lead)}</p><p class="go">${T.button(H.button)}${T.sample()}</p></div></div></section>
 
@@ -16,6 +16,8 @@
       <div class="day"><div class="dh"><p class="left"><b></b><span></span></p><button type="button" class="btn run">練習を始める</button></div><ol></ol></div></section>` : ""}
 
     ${T.has("courses") ? `<section id="courses" class="course"><div class="ch"><h2>${br(S.courses.heading)}</h2><p>${br(S.courses.lead)}</p></div><ul>${T.items("courses").map((c) => `<li><h3>${br(c.title)}</h3><div><p class="wh">${esc(c.who)}</p><p>${br(c.body)}</p></div><p class="pr"><b>${esc(c.price)}</b><span>1回 ${esc(c.length)}</span></p></li>`).join("")}</ul></section>` : ""}
+
+    ${T.has("intro") ? `<section id="intro" class="intro"><h2>${br(S.intro.heading)}</h2><div>${T.paras(S.intro.body)}${S.intro.name ? `<p class="nm"><b>${esc(S.intro.name)}</b>${esc(S.intro.role)}</p>` : ""}</div></section>` : ""}
 
     ${T.has("first") ? `<section id="first" class="first">${T.img(S.first)}<div><h2>${br(S.first.heading)}</h2><dl>${T.items("first").map((x) => `<div><dt>${esc(x.title)}</dt><dd>${br(x.body)}</dd></div>`).join("")}</dl></div></section>` : ""}
 
