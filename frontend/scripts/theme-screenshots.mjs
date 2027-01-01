@@ -27,11 +27,11 @@ const pages = {
   privacy: "ja/legal/privacy/",
 };
 const widths = { 320: 640, 390: 844, 1280: 800 };
-// 月ごとの見た目（第 2 水曜などの平日を選ぶ。土日と記念日は「ひとこと」の帯が出て比べにくいため）
+// 月ごとの見た目（作曲家の誕生日に当たらない水曜を選ぶ。土日・記念日・誕生日は「ひとこと」の帯が出て比べにくいため）
 const months = [
-  ["winter", "2027-01-13"], ["winter", "2027-02-10"], ["spring", "2027-03-10"], ["spring", "2027-04-07"],
-  ["spring", "2027-05-12"], ["summer", "2027-06-09"], ["summer", "2027-07-07"], ["summer", "2027-08-11"],
-  ["autumn", "2027-09-08"], ["autumn", "2027-10-06"], ["autumn", "2027-11-10"], ["winter", "2027-12-08"],
+  ["winter", "2027-01-13"], ["winter", "2027-02-10"], ["spring", "2027-03-17"], ["spring", "2027-04-07"],
+  ["spring", "2027-05-19"], ["summer", "2027-06-16"], ["summer", "2027-07-07"], ["summer", "2027-08-11"],
+  ["autumn", "2027-09-15"], ["autumn", "2027-10-06"], ["autumn", "2027-11-10"], ["winter", "2027-12-15"],
 ];
 const compareDate = months[0][1];
 
@@ -102,6 +102,8 @@ for (const width of ["390", "1280"]) {
         const got = await page.evaluate(() => document.documentElement.dataset.seasonTone);
         check(`${width} ${name}: ${date} は ${tone}`, got === tone, String(got));
         await page.screenshot({ path: `${outDir}/theme-season-${month}-${width}-${name}.png` });
+        // ページ全体はトップだけ（フッターの線の上の絵まで見るため。ほかのページは最初の画面で足りる）
+        if (name !== "home") return;
         await loadImages(page);
         await page.screenshot({ path: `${outDir}/theme-season-${month}-${width}-${name}-full.png`, fullPage: true });
       });

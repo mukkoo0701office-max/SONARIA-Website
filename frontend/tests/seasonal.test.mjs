@@ -45,12 +45,12 @@ test("季節のなかま: 12 か月ぶんの絵があり、軽く、サイトの
   }
 });
 
-test("文字の後ろに、繰り返しの柄を敷かない（docs/decisions/0045）", () => {
+test("背景に、繰り返しの柄や画像を敷かない（docs/decisions/0045）", () => {
   const src = new URL("../src/", import.meta.url);
   const files = readdirSync(src, { recursive: true }).map(String).filter((f) => /\.(tsx|css)$/.test(f));
   assert.ok(files.length > 50);
   for (const f of files) {
     const s = readFileSync(new URL(f, src), "utf8");
-    assert.doesNotMatch(s, /<pattern\b|patternUnits|background-repeat:\s*repeat|bg-repeat\b/, f);
+    assert.doesNotMatch(s, /<pattern\b|patternUnits|background-repeat:\s*repeat|bg-repeat\b|background(-image)?:[^;]*url\(|bg-\[[^\]]*url/, f);
   }
 });
