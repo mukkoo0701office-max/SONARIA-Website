@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798802642-3ced（2027-01-01T11:24:02Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798803041-15ad（2027-01-01T11:30:41Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -347,19 +347,19 @@ $('od').onclick=()=>octave(-1);$('ou').onclick=()=>octave(1);
 $('hold').onclick=()=>{S.hold=S.hold?0:1;$('hold').setAttribute('aria-pressed',!!S.hold);if(!S.hold){[...held].forEach(n=>{if(![...down.values()].includes(n))noteOff(n)});held.clear();paintKeys()}};
 $('stop').onclick=()=>{if(C)panic()};
 /* ---------- つないだ鍵盤（USB・Bluetooth の MIDI）。使えるブラウザでだけボタンを出す ---------- */
-let midiAcc=null,sus=0;const susNotes=new Set();
+let midiAcc=null,sus=0,midiK=0;const susNotes=new Set();
 function midiMsg(d){const st=d[0]&0xf0,n=d[1],v=d[2]||0;
  if(st===0x90&&v>0){susNotes.delete(n);down.set('m'+n,n);noteOn(n,.25+.75*Math.pow(v/127,1.4));paintKeys()}
  else if(st===0x80||(st===0x90&&v===0)){down.delete('m'+n);if(sus)susNotes.add(n);else if(![...down.values()].includes(n)&&!held.has(n))noteOff(n);paintKeys()}
  else if(st===0xB0&&n===64){sus=v>=64?1:0;if(!sus){susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear()}}
  else if(st===0xB0&&(n===123||n===120)){if(C)panic()}
  else if(st===0xE0&&C){const b=((v<<7|n)-8192)/8192;G.bend.offset.setTargetAtTime(b*200,C.currentTime,.01)}}
-function midiWire(){if(!midiAcc)return;let k=0;midiAcc.inputs.forEach(i=>{i.onmidimessage=e=>midiMsg(e.data);if(i.state!=='disconnected')k++});const b=$('midi');b.textContent=k?'鍵盤 '+k+'台':'鍵盤';b.setAttribute('aria-pressed',k>0);
- /* 鍵盤が全部はずれたら、その鍵盤で押していた音とペダルを離す（鳴りっぱなしを防ぐ） */
- if(!k){[...down.keys()].filter(x=>String(x)[0]==='m').forEach(x=>{const n=down.get(x);down.delete(x);if(![...down.values()].includes(n)&&!held.has(n))noteOff(n)});susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear();sus=0;if(C)G.bend.offset.setTargetAtTime(0,C.currentTime,.01);paintKeys()}return k}
+function midiWire(){if(!midiAcc)return;let k=0;midiAcc.inputs.forEach(i=>{i.onmidimessage=e=>midiMsg(e.data);if(i.state!=='disconnected')k++});const b=$('midi');b.setAttribute('aria-pressed',k>0);b.setAttribute('aria-label',k?`鍵盤 ${k}台とつながっている`:'USB や Bluetooth の鍵盤をつなぐ');
+ /* 鍵盤が1台でもはずれたら、つないだ鍵盤で押していた音とペダルを全部離す（鳴りっぱなしを防ぐ） */
+ const less=k<midiK;midiK=k;if(less){[...down.keys()].filter(x=>String(x)[0]==='m').forEach(x=>{const n=down.get(x);down.delete(x);if(![...down.values()].includes(n)&&!held.has(n))noteOff(n)});susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear();sus=0;if(C)G.bend.offset.setTargetAtTime(0,C.currentTime,.01);paintKeys()}return k}
 async function midiOn(quiet){try{midiAcc=await navigator.requestMIDIAccess();midiAcc.onstatechange=()=>midiWire();const k=midiWire();S.midi=1;save();if(!quiet)toast(k?'鍵盤 '+k+'台とつながった':'鍵盤が見つからない。つないでから、もう一度')}catch(e){if(!quiet)toast('ここでは鍵盤の許可が通らなかった')}}
 /* 2回目からは、ブラウザが許可を覚えているときだけ静かにつなぐ。覚えていなければ、ボタンを押すまで尋ねない */
-if(navigator.requestMIDIAccess){$('midi').hidden=false;$('midi').onclick=()=>{audio();midiOn(0)};if(S.midi&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(1)}).catch(()=>{})}
+if(navigator.requestMIDIAccess){$('midi').hidden=false;$('midi').onclick=()=>{audio();if(midiAcc){const k=midiWire();toast(k?'鍵盤 '+k+'台とつながっている':'鍵盤が見つからない。つないでから、もう一度')}else midiOn(0)};if(S.midi&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(1)}).catch(()=>{})}
 addEventListener('blur',()=>{if(!S.hold&&C)[...down.keys()].forEach(lift)});
 
 /* ---------- 編集の画面 ----------
