@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798803041-15ad（2027-01-01T11:30:41Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798806189-7d00（2027-01-01T12:23:09Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -400,9 +400,9 @@ function render(){shows=[];const pg=$('pg'),keep=pg.scrollLeft;pg.innerHTML='';c
  const m=fd(sec('ミキサー'));S.patch.slots.forEach((x,i)=>fader(m,{label:`音のもと ${i+1} の音量`,short:!x.on?'なし':modTo(i)>=0?(x.mod==='fm'?'FM':'AM')+'→'+(x.mto+1):({sine:'まる',tri:'三角',sq:'四角',saw:'のこ',pulse:'細四角',noise:'ざら'})[x.wave],dot:i+1,c:COL[i],min:0,max:1,step:.01,def:.7,get:()=>S.patch.slots[i].on?S.patch.slots[i].vol:0,pick:()=>{if(S.patch.slots[i].on)pick(i)},
   set:v=>{const t=S.patch.slots[i];if(!t.on&&v>0){S.patch.slots[i]=slot({wave:t.wave||'sine',vol:v});S.sel=i;dirty=1;retrig();chips();render();return}t.vol=v;live(i,'vol')},state:l=>{const t=S.patch.slots[i];l.classList.toggle('off',!t.on||!heard(t));l.classList.toggle('sel',i===S.sel&&!!t.on)}}));
  fader(m,{label:'全体の音量',short:'全体',cls:'bar',quiet:1,c:'var(--ink)',min:0,max:1,step:.01,def:.5,get:()=>S.vol,set:v=>{S.vol=v;setVol()}});
- /* 2 波形と音程 */
- const w=sec('波形');btns(w,WAVES.map(([id,nm,p])=>[id,wsvg(p,nm),nm]),s.wave,id=>{const was=s.wave;s.wave=id;if((was==='noise')!==(id==='noise'))retrig();else live(I,'wave');dirty=1;save();render();audition()},'wv');
- const wf=fd(w);sf(wf,'オクターブ','oct',-3,3,1,{short:'8度'});sf(wf,'半音','semi',-12,12,1);sf(wf,'こまかい音程','fine',-100,100,1,{short:'微調',unit:'セント。100で半音'});sf(wf,'左右','pan',-1,1,.01);sf(wf,'四角の幅','pw',.05,.95,.01,{short:'幅'});sf(wf,'波のずれ','phase',0,360,1,{short:'ずれ',unit:'度'});sf(wf,'重ねる数','uni',1,5,1,{short:'重ね'});sf(wf,'重ねのずれ','det',0,60,1,{short:'広がり',unit:'セント'});
+ /* 2 波形と音程：波形のボタンは、弾きながら替えやすいように、つまみの下（鍵盤側）に置く */
+ const w=sec('波形'),wf=fd(w);btns(w,WAVES.map(([id,nm,p])=>[id,wsvg(p,nm),nm]),s.wave,id=>{const was=s.wave;s.wave=id;if((was==='noise')!==(id==='noise'))retrig();else live(I,'wave');dirty=1;save();render();audition()},'wv');
+ sf(wf,'オクターブ','oct',-3,3,1,{short:'8度'});sf(wf,'半音','semi',-12,12,1);sf(wf,'こまかい音程','fine',-100,100,1,{short:'微調',unit:'セント。100で半音'});sf(wf,'左右','pan',-1,1,.01);sf(wf,'四角の幅','pw',.05,.95,.01,{short:'幅'});sf(wf,'波のずれ','phase',0,360,1,{short:'ずれ',unit:'度'});sf(wf,'重ねる数','uni',1,5,1,{short:'重ね'});sf(wf,'重ねのずれ','det',0,60,1,{short:'広がり',unit:'セント'});
  /* 3 ADSR */
  const e=sec('ADSR'),es=document.createElement('div');es.className='sp';es.innerHTML='<canvas class="graph" id="envc" role="img" aria-label="音量の時間変化。点を動かして変えられる"></canvas>';e.appendChild(es);const ef=fd(es);
  sf(ef,'A 立ち上がり','a',.002,3,.001,{short:'A',log:1,unit:'秒'});sf(ef,'D 落ちつき','d',.01,4,.01,{short:'D',log:1,unit:'秒'});sf(ef,'S のばす高さ','s',0,1,.01,{short:'S'});sf(ef,'R 余韻','r',.02,6,.01,{short:'R',log:1,unit:'秒'});envDrag();

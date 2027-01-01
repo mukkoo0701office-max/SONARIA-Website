@@ -2790,6 +2790,71 @@ async function heroThumbRow(page) {
       check(`${width}: inventions have no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
       await context.close();
     }
+    // ぴょこシンセの「波形」のタブ：波形のボタン 6 つが、つまみの下（鍵盤側）にはみ出さずに並び、押すと形と音が変わる
+    for (const [width, height, touch] of [[320, 640, true], [375, 667, true], [390, 844, true], [1280, 900, false]]) {
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`${base}/play/pyoko-synth/`, { waitUntil: "networkidle" });
+      await page.locator("#tabs button", { hasText: "波形" }).click();
+      await page.waitForTimeout(900);
+      const waveFit = await page.evaluate(() => {
+        const section = document.querySelector('#pg section[aria-label="波形"]');
+        const box = (el) => el.getBoundingClientRect();
+        const pages = box(document.getElementById("pg"));
+        const buttons = [...section.querySelectorAll(".wv button")];
+        const faders = [...section.querySelectorAll(".vf")];
+        const lowest = Math.max(...faders.flatMap((el) => [el, ...el.children]).map((el) => box(el).bottom));
+        return {
+          count: buttons.length,
+          below: buttons.every((el) => box(el).top >= lowest - 0.5),
+          aboveKeys: buttons.every((el) => box(el).bottom <= box(document.getElementById("keys")).top + 0.5),
+          inside: [...buttons, ...faders].every((el) => box(el).left >= -0.5 && box(el).right <= innerWidth + 0.5 && box(el).top >= pages.top - 0.5 && box(el).bottom <= pages.bottom + 0.5),
+          text: buttons.every((el) => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1),
+          clipped: section.scrollHeight - section.clientHeight,
+          x: document.documentElement.scrollWidth - innerWidth,
+          y: document.documentElement.scrollHeight - innerHeight,
+        };
+      });
+      check(
+        `${width}x${height}: pyoko synth wave buttons sit between the sliders and the keys`,
+        waveFit.count === 6 && waveFit.below && waveFit.aboveKeys && waveFit.inside && waveFit.text && waveFit.clipped <= 1 && waveFit.x <= 0 && waveFit.y <= 1,
+        JSON.stringify(waveFit),
+      );
+      await page.screenshot({ path: `${outDir}/w${width}-synth-3-wave.png` });
+      // 6 つとも押して、同じ鍵盤を鳴らす。明るさ（倍音の重心）は、まる より のこぎり・ざらざら の方が高い
+      const key = await page.locator("#keys .w").nth(2).boundingBox();
+      const waves = ["sine", "tri", "sq", "saw", "pulse", "noise"];
+      const heard = [];
+      for (const [i, wave] of waves.entries()) {
+        await page.locator('#pg section[aria-label="波形"] .wv button').nth(i).click();
+        await page.waitForTimeout(700);
+        await page.mouse.move(key.x + key.width / 2, key.y + key.height - 12);
+        await page.mouse.down();
+        await page.waitForTimeout(450);
+        heard.push(
+          await page.evaluate(
+            ([i, wave]) => {
+              const bins = new Uint8Array(G.an.frequencyBinCount);
+              G.an.getByteFrequencyData(bins);
+              const sum = bins.reduce((a, b) => a + b, 0);
+              const pressed = [...document.querySelectorAll('#pg section[aria-label="波形"] .wv button')].map((el) => el.getAttribute("aria-pressed"));
+              return { wave, ok: S.patch.slots[S.sel].wave === wave && pressed.every((v, n) => (v === "true") === (n === i)), sum, center: Math.round(bins.reduce((a, b, n) => a + b * n, 0) / (sum || 1)) };
+            },
+            [i, wave],
+          ),
+        );
+        if (wave === "saw") await page.screenshot({ path: `${outDir}/w${width}-synth-4-wave-saw.png` });
+        await page.mouse.up();
+        await page.waitForTimeout(500);
+      }
+      const center = Object.fromEntries(heard.map((v) => [v.wave, v.center]));
+      check(`${width}x${height}: pyoko synth wave buttons change the shape and the sound`, heard.every((v) => v.ok && v.sum > 0) && center.saw > center.sine && center.noise > center.sine, JSON.stringify(heard));
+      check(`${width}x${height}: pyoko synth wave tab has no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+      await context.close();
+    }
     // バナーの画像の元（横長・正方形）。アプリの画面が変わったら、ここの写真から作り直す（assets/photos/build_inventions.py）
     for (const [name, width, height] of [["wide", 859, 978], ["square", 640, 1130]]) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
