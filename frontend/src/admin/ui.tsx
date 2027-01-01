@@ -33,6 +33,9 @@ export const adminRoutes = {
   teachers: "/admin/teachers/",
   /** 講師の申請をその人の画面で開く */
   teacher: (id: string) => `/admin/teachers/?id=${encodeURIComponent(id)}`,
+  // 月ごとの収益（決定 0042）
+  revenue: "/admin/revenue/",
+  revenueMonth: (month: string) => `/admin/revenue/?m=${month}`,
   prices: "/admin/prices/",
   analytics: "/admin/analytics/",
   videos: "/admin/videos/",

@@ -104,19 +104,31 @@ async function dbBlock(db: Sql, from: string, to: string) {
     return rows.map((r) => ({ kind: r.kind, currency: r.currency, n: r.n, amount: Number(r.amount), refunded: Number(r.refunded) }));
   });
 
-  // レッスン：予約の申請・確定したレッスン（開始日で数える）・新しい生徒・領収書（支払日で数える）
+  // レッスン：予約の申請・確定か実施済みのレッスン（開始日で数える。実施済みにした分が抜けていたので 2027-01-01 に足した）・新しい生徒・領収書（支払日で数える）
   await run("lessons", async () => {
     const [req] = await db`select count(*)::int as n from public.lesson_requests where not is_test and created_at >= ${s} and created_at < ${e}`;
     const [bk] = await db`
       select count(*)::int as n, coalesce(sum(b.booked_amount), 0)::bigint as amount
       from public.lesson_bookings b join public.students st on st.id = b.student_id
-      where not st.is_test and b.status = 'booked' and b.starts_at >= ${s} and b.starts_at < ${e}`;
+      where not st.is_test and b.status in ('booked', 'held') and b.starts_at >= ${s} and b.starts_at < ${e}`;
     const [stu] = await db`select count(*)::int as n from public.students where not is_test and created_at >= ${s} and created_at < ${e}`;
     const [rc] = await db`
       select count(*)::int as n, coalesce(sum(r.amount), 0)::bigint as amount
       from public.lesson_receipts r join public.students st on st.id = r.student_id
       where not st.is_test and r.voided_at is null and r.paid_on between ${from}::date and ${to}::date`;
     return { requests: req.n, booked: bk.n, booked_amount: Number(bk.amount), new_students: stu.n, receipts: rc.n, receipts_amount: Number(rc.amount) };
+  });
+
+  // 収益（決定 0042）。管理画面の「収益」と同じ数え方（private.revenue_rows）。レッスンは済んだ日、支払いは入金日で数える。
+  // recorded_paid は、そのうち入金の記録がある分（レッスンは管理人が印を付けた分・領収書のある分だけ）
+  await run("revenue", async () => {
+    const rows = await db`
+      select r.category, r.currency, count(*)::int as n, coalesce(sum(r.amount), 0)::bigint as amount,
+             coalesce(sum(r.amount) filter (where r.paid), 0)::bigint as recorded_paid
+      from private.revenue_rows() r
+      where r.day between ${from}::date and ${to}::date
+      group by 1, 2 order by 1, 2`;
+    return rows.map((r) => ({ category: r.category, currency: r.currency, n: r.n, amount: Number(r.amount), recorded_paid: Number(r.recorded_paid) }));
   });
 
   // Web・AI 顧問：新しい申込（状態ごと）・期間中の入金

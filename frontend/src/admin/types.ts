@@ -251,25 +251,33 @@ export type Payment = {
 export type ReplyTemplate = { id: string; name: Record<Locale, string>; subject: Record<Locale, string>; body: Record<Locale, string> };
 
 // ── 収益 ──────────────────────────────────────────────
-export type RevenueCategory = "adsense" | "amazon" | "recording" | "performance" | "lesson" | "donation" | "digital" | "other";
-
-export type RevenueEntry = {
-  id: string;
+export type RevenueCategory = "lesson" | "bowing" | "recording" | "performance" | "web" | "advisory" | "other";
+/** 収益 1 件（数え方の正本はデータベースの private.revenue_rows。決定 0042） */
+export type RevenueRow = {
+  source: "lesson" | "monthly" | "payment" | "invoice" | "manual";
+  /** その行の id（月謝は生徒の id。月と組で 1 件） */
+  ref: string;
+  /** この日の月に入る（レッスンは済んだ日、支払いは入金日。日本時間） */
+  day: ISODate;
   category: RevenueCategory;
-  inquiryId?: string; // 関連案件
+  title: string;
+  /** 円。USD はセント */
   amount: number;
   currency: Currency;
-  occurredOn: ISODate; // 発生日
-  billedOn?: ISODate; // 請求日
-  paidOn?: ISODate; // 入金日
-  fee: number; // 手数料
-  expense: number; // 経費
-  refund: number; // 返金額
-  paymentStatus: "unpaid" | "paid" | "refunded";
-  source: DataSource; // データ取得元
-  certainty: "estimated" | "confirmed"; // 推定値／確定値
-  note?: string;
+  /** 入金の記録があるか（無いときは「未入金」ではなく「未記録」） */
+  paid: boolean;
+  paidOn: ISODate | null;
+  paidBy: "mark" | "receipt" | "payment" | null;
+  note: "first" | "monthly" | "monthly_included" | "ticket" | "no_price" | "cancel_charged" | "refunded_part" | null;
+  /** レッスン・月謝の自動の金額（直した額を戻すとき） */
+  autoAmount: number | null;
+  /** レッスンは予約申請、月謝は生徒、支払いは案件、請求書は契約の id */
+  linkId: string | null;
 };
+/** 日が決まらないまま、希望日が全部過ぎた予約申請 */
+export type RevenueWaiting = { requestId: string; name: string; days: ISODate[]; suggested: number | null; monthly: boolean };
+export type RevenueData = { today: ISODate; rows: RevenueRow[]; /** 今月のこれからの確定レッスンの数 */ upcoming: number; waiting: RevenueWaiting[] };
+export type RevenueEntryInput = { day: ISODate; category: RevenueCategory; title: string; amount: number; paidOn: ISODate | null };
 
 // ── 講師 ──────────────────────────────────────────────
 export type TeacherApplicationStatus = "submitted" | "under_review" | "changes_requested" | "approved" | "published" | "unpublished" | "rejected";

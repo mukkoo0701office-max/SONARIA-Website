@@ -1,7 +1,7 @@
 // 集計の純粋な関数（画面から切り離してテストする。tests/adminAggregate.test.mjs）。
 // 注: node のテストから直接読み込むため、型以外の import は書かない
 
-import type { AnalyticsMetric, Inquiry, RevenueCategory, RevenueEntry } from "./types";
+import type { AnalyticsMetric, Inquiry } from "./types";
 
 export const ym = (iso: string) => iso.slice(0, 7);
 
@@ -25,38 +25,9 @@ export function lastDays(today: Date, n: number): string[] {
   return out;
 }
 
-export type RevenueSummary = { gross: number; paid: number; unpaid: number; expense: number; fee: number; refund: number; profit: number };
-
-/** 収益の集計。粗利益 = 売上 − 返金 − 手数料 − 経費 */
-export function summarizeRevenue(entries: readonly RevenueEntry[]): RevenueSummary {
-  const s = { gross: 0, paid: 0, unpaid: 0, expense: 0, fee: 0, refund: 0, profit: 0 };
-  for (const e of entries) {
-    s.gross += e.amount;
-    if (e.paymentStatus === "paid") s.paid += e.amount;
-    else if (e.paymentStatus === "unpaid") s.unpaid += e.amount;
-    s.expense += e.expense;
-    s.fee += e.fee;
-    s.refund += e.refund;
-  }
-  s.profit = s.gross - s.refund - s.fee - s.expense;
-  return s;
-}
-
 /** 変化率（前の値が 0 なら null） */
 export function changeRatio(current: number, previous: number): number | null {
   return previous === 0 ? null : (current - previous) / previous;
-}
-
-/** 期間ごと × カテゴリーごとの売上 */
-export function revenueByPeriod(entries: readonly RevenueEntry[], keys: readonly string[], keyOf: (e: RevenueEntry) => string, categories: readonly RevenueCategory[]) {
-  const table: Record<RevenueCategory, number[]> = Object.fromEntries(categories.map((c) => [c, keys.map(() => 0)])) as Record<RevenueCategory, number[]>;
-  const index = new Map(keys.map((k, i) => [k, i]));
-  for (const e of entries) {
-    const i = index.get(keyOf(e));
-    if (i === undefined || !table[e.category]) continue;
-    table[e.category][i] += e.amount;
-  }
-  return table;
 }
 
 /** 今日やること（案件の件数）。運指・運弓・録音・演奏依頼は金額の確定と入金の確認を区別する。銀行振込の入金待ちは管理人の確認が必要なので別に数える */
