@@ -921,7 +921,7 @@ export type Dictionary = {
       notes: string[];
     };
   };
-  // 月替わりの背景・土日と記念日のひとこと（2026-12-07）
+  // 土日と記念日のひとこと（2026-12-07）
   seasonal: {
     weekend: string;
     weekendScores: string;

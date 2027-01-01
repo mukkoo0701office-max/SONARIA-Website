@@ -88,7 +88,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           {dict.common.skipToContent}
         </a>
         <SiteHeader locale={locale} partial={partial} />
-        {/* 月替わりの背景・土日と記念日のひとこと（2026-12-07 運営者の指示） */}
+        {/* 季節の差し色・土日と記念日のひとこと（2026-12-07 運営者の指示。背景の柄は 2027-01-01 に外した。docs/decisions/0045） */}
         <Seasonal
           copy={dict.seasonal}
           composers={birthdayComposers}

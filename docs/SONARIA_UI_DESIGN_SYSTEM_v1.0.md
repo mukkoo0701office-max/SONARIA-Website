@@ -10,7 +10,7 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - Brand logo in prototype is text-only. Replace with the actual approved logo asset once supplied; do not fabricate the original graphic.
 
 ## Design tokens (approved direction)
-> **2026-12-23 改訂（2026-12-24 運営者の「はい」で確定）**：色・角の丸み・見出しの書体は「白と深い青」に変わった。いまの値は下の「2026-12-23 白と深い青」と `docs/decisions/0026`。次の行の色と角の値は、前の版の記録として残す。その節の最後にある「季節の差し色（未決定）」も、2026-12-24 に採用が決まり、本番で付けている（細い線・背景の飾り・淡い面の色味だけ。値と切り替わる日は 0026）。
+> **2026-12-23 改訂（2026-12-24 運営者の「はい」で確定）**：色・角の丸み・見出しの書体は「白と深い青」に変わった。いまの値は下の「2026-12-23 白と深い青」と `docs/decisions/0026`。次の行の色と角の値は、前の版の記録として残す。その節の最後にある「季節の差し色（未決定）」も、2026-12-24 に採用が決まり、本番で付けている（細い線・淡い面の色味だけ。値と切り替わる日は 0026）。
 
 - Primary navy: `#182B45`; accent gold: `#B79656`; page background: `#FAF9F6`.
 - White cards: `#FFFFFF`; muted text: `#667085`; subtle borders: `#E5E0D6`.
@@ -117,3 +117,8 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - 部品：`components/scores/TopicBanners`。検索欄の下に 9 つ。スマホ 2 列（高さ 84px）、640px から 3 列（104px）。角 20px（`--radius-banner`）。
 - 色：入口ごとに「上の色・下の色・文字」の 3 つ（`globals.css` の `.topic-*`）。入口と、選んだ後の件数の枠だけに使う。ボタン・見出し・チップの深い青は変えない。
 - 選んだ印は、内側の太い枠・✓・`aria-pressed`。色だけで伝えない。
+
+### 2027-01-01 背景の柄を外す（運営者の指摘「細かすぎるから目が疲れる」。`docs/decisions/0045`）
+- 理由：月替わりの小さな柄が全ページの後ろに並び、トップなどの見出しや本文に重なっていた。1 月は灰色なので汚れのようにも見えた。
+- ページの地は無地の白（`#FFFFFF`）。文字の後ろに、繰り返しの柄や薄い絵を敷かない。
+- 季節感は、線の上に立つ月ごとの絵（`components/layout/SeasonalFriend`）と、細い線・淡い面の差し色だけで出す。
