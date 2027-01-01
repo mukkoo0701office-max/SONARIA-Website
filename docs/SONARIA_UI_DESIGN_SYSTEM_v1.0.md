@@ -117,3 +117,8 @@ Status: **User-approved visual/interaction direction**. Implementation reference
 - 部品：`components/scores/TopicBanners`。検索欄の下に 9 つ。スマホ 2 列（高さ 84px）、640px から 3 列（104px）。角 20px（`--radius-banner`）。
 - 色：入口ごとに「上の色・下の色・文字」の 3 つ（`globals.css` の `.topic-*`）。入口と、選んだ後の件数の枠だけに使う。ボタン・見出し・チップの深い青は変えない。
 - 選んだ印は、内側の太い枠・✓・`aria-pressed`。色だけで伝えない。
+
+### 2027-01-01 背景の柄を外す（運営者の指摘「細かすぎるから目が疲れる」。`docs/decisions/0045`）
+- 理由：月替わりの小さな柄が全ページの後ろに並び、見出しや本文に重なっていた。冬は灰色なので汚れのようにも見えた。
+- ページの地は無地の白（`#FFFFFF`）。文字の後ろに、繰り返しの柄や薄い絵を敷かない。
+- 季節感は、線の上に立つ月ごとの絵（`components/layout/SeasonalFriend`）と、細い線・淡い面の差し色だけで出す。

@@ -24,10 +24,16 @@ const pages = {
   performance: "ja/performance/",
   about: "ja/about/",
   tuner: "ja/tools/tuner/",
+  privacy: "ja/legal/privacy/",
 };
 const widths = { 320: 640, 390: 844, 1280: 800 };
-// 季節の差し色（平日を選ぶ。土日は「ひとこと」の帯が出て比べにくいため）
-const seasons = { spring: "2027-04-07", summer: "2027-07-07", autumn: "2027-10-06", winter: "2027-01-13" };
+// 月ごとの見た目（第 2 水曜などの平日を選ぶ。土日と記念日は「ひとこと」の帯が出て比べにくいため）
+const months = [
+  ["winter", "2027-01-13"], ["winter", "2027-02-10"], ["spring", "2027-03-10"], ["spring", "2027-04-07"],
+  ["spring", "2027-05-12"], ["summer", "2027-06-09"], ["summer", "2027-07-07"], ["summer", "2027-08-11"],
+  ["autumn", "2027-09-08"], ["autumn", "2027-10-06"], ["autumn", "2027-11-10"], ["winter", "2027-12-08"],
+];
+const compareDate = months[0][1];
 
 const browser = await chromium.launch();
 
@@ -69,8 +75,8 @@ for (const width of Object.keys(widths)) {
     const { context, page } = await open(width, "reduce");
     for (const [name, path] of Object.entries(pages)) {
       await step(`${side} ${width} ${name}`, async () => {
-        // 後は、季節の差し色なし（ふだんの金と淡い青灰）で撮る
-        await visit(page, `${base}/${path}${side === "after" ? "?seasonal=off" : ""}`);
+        // 前と後を同じ日付で撮る（季節の設定が違うと、変えていない所まで違って見える）
+        await visit(page, `${base}/${path}?seasonal=${compareDate}`);
         await page.screenshot({ path: `${outDir}/theme-${side}-${width}-${name}-top.png` });
         await loadImages(page);
         await page.screenshot({ path: `${outDir}/theme-${side}-${width}-${name}.png`, fullPage: true });
@@ -86,16 +92,18 @@ for (const width of Object.keys(widths)) {
 
 for (const width of ["390", "1280"]) {
   const { context, page } = await open(width, "reduce");
-  for (const [tone, date] of Object.entries(seasons)) {
-    for (const name of ["home", "personal"]) {
-      await step(`season ${tone} ${name}`, async () => {
+  for (const [tone, date] of months) {
+    // トップ・売り場・文字の多いページ
+    for (const name of ["home", "personal", "privacy"]) {
+      const month = date.slice(5, 7);
+      await step(`season ${month} ${name}`, async () => {
         await visit(page, `${after}/${pages[name]}?seasonal=${date}`);
         await page.waitForTimeout(300);
         const got = await page.evaluate(() => document.documentElement.dataset.seasonTone);
         check(`${width} ${name}: ${date} は ${tone}`, got === tone, String(got));
-        await page.screenshot({ path: `${outDir}/theme-season-${tone}-${width}-${name}.png` });
+        await page.screenshot({ path: `${outDir}/theme-season-${month}-${width}-${name}.png` });
         await loadImages(page);
-        await page.screenshot({ path: `${outDir}/theme-season-${tone}-${width}-${name}-full.png`, fullPage: true });
+        await page.screenshot({ path: `${outDir}/theme-season-${month}-${width}-${name}-full.png`, fullPage: true });
       });
     }
   }

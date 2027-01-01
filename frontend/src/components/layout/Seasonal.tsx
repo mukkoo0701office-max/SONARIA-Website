@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import SeasonalBackdrop from "@/components/layout/SeasonalBackdrop";
 import type { Dictionary } from "@/data/dictionaries/types";
 import { previewDate, seasonColorsOn, seasonTone, seasonalState, type SeasonalState } from "@/lib/seasonal";
 
@@ -11,7 +10,8 @@ export type BirthdayComposer = { id: string; born: string; name: string; href: s
 
 const DISMISS_KEY = "sonaria-seasonal-dismissed";
 
-// 月替わりの背景と、土日・記念日のひとこと（ヘッダーの下の細い帯）。
+// 季節の差し色の付け外しと、土日・記念日のひとこと（ヘッダーの下の細い帯）。
+// 背景に柄は敷かない（文字の後ろに重なって読みにくかったため、2027-01-01 に外した。docs/decisions/0045）。月ごとの絵は SeasonalFriend が線の上に立てる
 // 日付は見る日で変わるため、書き出した HTML には含めず、表示後にブラウザで判定して描く（静的サイト）。
 // ひとことは × で閉じるとその日のあいだは出さない
 export default function Seasonal({ copy, composers, links }: { copy: Copy; composers: readonly BirthdayComposer[]; links: { scores: string; tuner: string } }) {
@@ -66,27 +66,24 @@ export default function Seasonal({ copy, composers, links }: { copy: Copy; compo
     );
   }
 
+  if (!message || dismissed) return null;
+
   return (
-    <>
-      <SeasonalBackdrop state={state} />
-      {message && !dismissed && (
-        <div className="border-b border-line bg-card">
-          <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-1.5 text-[13px] text-navy">
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 fill-accent">
-              <path d="M7 2v8.2A2.6 2.2 0 1 0 8.4 12V5.2c1.8.4 3.4 1.3 3.6 3 .5-2.6-1.6-4.8-5-6.2Z" />
-            </svg>
-            <p className="min-w-0 flex-1">{message}</p>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label={copy.dismiss}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-            >
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 stroke-current" strokeWidth="1.8" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+    <div className="border-b border-line bg-card">
+      <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-1.5 text-[13px] text-navy">
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 fill-accent">
+          <path d="M7 2v8.2A2.6 2.2 0 1 0 8.4 12V5.2c1.8.4 3.4 1.3 3.6 3 .5-2.6-1.6-4.8-5-6.2Z" />
+        </svg>
+        <p className="min-w-0 flex-1">{message}</p>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={copy.dismiss}
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
+        >
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 stroke-current" strokeWidth="1.8" strokeLinecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+      </div>
+    </div>
   );
 }

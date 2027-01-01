@@ -8,8 +8,9 @@ import { previewDate, seasonalFriendSrc, seasonalState, type SeasonalState } fro
 // 月替わりの小さな絵が、区切りの線の上にちょこんと立つ。冬は雪だるま、夏はパラソルなど。
 // 型: マスクリビール（線の向こうから、ひょっこり顔を出す）。見えたときに 1 回だけ 600ms。動きを減らす設定では最初から出しておく
 // - 置く側が高さと位置を決める（絵は 7:5）。文字やボタンのある所には置かない
-// - 読み込むのはその月の 1 枚だけ（1KB 台〜3KB 台）。背景の模様（SeasonalBackdrop）と同じファイルを使い回す
-// - 土日・音楽の記念日・作曲家の誕生日は、背景の模様と同じように音符が 1 つ加わる。判定は Seasonal が 1 か所で行い、html の data-seasonal-note で受け取る
+// - 読み込むのはその月の 1 枚だけ（1KB 台〜3KB 台）
+// - 土日・音楽の記念日・作曲家の誕生日は、絵の横に音符が 1 つ付く。判定は Seasonal が 1 か所で行い、html の data-seasonal-note で受け取る
+// - 絵は線の上にだけ立てる。文字の後ろには敷かない（前は背景にも薄く並べていた。2027-01-01 に外した。docs/decisions/0045）
 // - 装飾なので読み上げず、クリックも通す
 export default function SeasonalFriend({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
