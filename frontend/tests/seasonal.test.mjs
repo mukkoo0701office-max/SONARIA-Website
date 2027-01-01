@@ -1,7 +1,7 @@
-// 月替わりの背景・土日・記念日の判定
+// 季節の飾り・土日・記念日の判定
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { previewDate, seasonalFriendSrc, seasonalState } from "../src/lib/seasonal.ts";
 
 test("月と土日を判定する", () => {
@@ -42,5 +42,15 @@ test("季節のなかま: 12 か月ぶんの絵があり、軽く、サイトの
     assert.match(svg, /viewBox="0 0 140 100"/);
     assert.doesNotMatch(svg, /<script|<text|<image|href=/);
     for (const [hex] of svg.matchAll(/#[0-9a-f]{3,8}/gi)) assert.ok(tokens.has(hex), `${month} 月の絵にトークンに無い色 ${hex}`);
+  }
+});
+
+test("背景に、繰り返しの柄や画像を敷かない（docs/decisions/0045）", () => {
+  const src = new URL("../src/", import.meta.url);
+  const files = readdirSync(src, { recursive: true }).map(String).filter((f) => /\.(tsx|css)$/.test(f));
+  assert.ok(files.length > 50);
+  for (const f of files) {
+    const s = readFileSync(new URL(f, src), "utf8");
+    assert.doesNotMatch(s, /<pattern\b|patternUnits|background-repeat:\s*repeat|bg-repeat\b|backgroundImage|background(-image)?:[^;]*url\(|bg-\[[^\]]*url/, f);
   }
 });

@@ -1,6 +1,6 @@
 import type { Localized } from "./types";
 
-// カテゴリページの上に出す「選び方の入口」（2027-01-01。docs/decisions/0043）。
+// カテゴリページの上に出す「選び方の入口」（2027-01-01。docs/decisions/0047）。
 // 一覧が長いカテゴリで、目的から曲を選べるようにする。作品は catalog.json の ID で指定し、収録していない ID はビルド前のテストで止める
 // （tests/categoryPages.test.mjs）。
 // - 見出しは、だれが見ても同じ答えになる事実（題名の愛称・バロック）か、広く知られた使われ方（レッスン・発表会）だけにする
@@ -48,7 +48,7 @@ export const categoryPicks: Record<string, CategoryPick[]> = {
   "string-quartet": [
     {
       id: "nicknames",
-      heading: { ja: "愛称で知られる弦楽四重奏曲", en: "Quartets known by a nickname", de: "Quartette mit Beinamen", fr: "Quatuors connus par un surnom", es: "Cuartetos con sobrenombre", it: "Quartetti noti con un soprannome" },
+      heading: { ja: "愛称で知られる弦楽四重奏曲", en: "Quartets known by a nickname", de: "Quartette mit Beinamen", fr: "Quatuors connus sous un surnom", es: "Cuartetos con sobrenombre", it: "Quartetti noti con un soprannome" },
       works: ["haydn-string-quartet-emperor", "haydn-string-quartet-lark", "haydn-string-quartet-op33-2", "haydn-string-quartet-op33-3", "haydn-string-quartet-op74-3", "haydn-string-quartet-op76-2", "haydn-string-quartet-op76-4", "mozart-string-quartet-no17-k458", "mozart-string-quartet-dissonance", "beethoven-string-quartet-10", "beethoven-string-quartet-11", "schubert-string-quartet-14", "dvorak-string-quartet-12"],
     },
   ],

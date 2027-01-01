@@ -7830,6 +7830,903 @@
         "es": "Tres intermezzi",
         "it": "Tre intermezzi"
       }
+    },
+    "grieg-violin-sonata-1": {
+      "original": "Sonate F dur op. 8",
+      "summary": {
+        "ja": "1865年に作曲された3楽章のヴァイオリン・ソナタです。翌1866年にライプツィヒのペータース社から出版され、アウグスト・フリースに献呈されました。",
+        "en": "A three-movement violin sonata composed in 1865. It was published by C.F. Peters in Leipzig the following year and dedicated to August Fries.",
+        "de": "Eine dreisätzige Violinsonate, 1865 komponiert. Sie erschien im folgenden Jahr bei C.F. Peters in Leipzig und ist August Fries gewidmet.",
+        "fr": "Sonate pour violon en trois mouvements, composée en 1865. Elle fut publiée l’année suivante par C.F. Peters à Leipzig et dédiée à August Fries.",
+        "es": "Sonata para violín en tres movimientos, compuesta en 1865. Se publicó al año siguiente en Leipzig, en C.F. Peters, con dedicatoria a August Fries.",
+        "it": "Sonata per violino in tre movimenti, composta nel 1865. Fu pubblicata l’anno seguente da C.F. Peters a Lipsia, con dedica ad August Fries."
+      },
+      "titles": {
+        "de": "Violinsonate Nr. 1 F-Dur",
+        "fr": "Sonate pour violon n° 1 en fa majeur",
+        "es": "Sonata para violín n.º 1 en fa mayor",
+        "it": "Sonata per violino n. 1 in fa maggiore"
+      }
+    },
+    "janacek-violin-sonata": {
+      "summary": {
+        "ja": "1914〜15年に作曲され、1916〜22年に改訂された4楽章のヴァイオリン・ソナタです。1922年4月24日にブルノで、フランチシェク・クドラーチェクのヴァイオリンとヤロスラフ・クヴァピルのピアノにより初演されました。",
+        "en": "A four-movement violin sonata composed in 1914–15 and revised in 1916–22. It was first performed in Brno on 24 April 1922 by František Kudláček (violin) and Jaroslav Kvapil (piano).",
+        "de": "Eine viersätzige Violinsonate, 1914–15 komponiert und 1916–22 überarbeitet. Die Uraufführung spielten František Kudláček (Violine) und Jaroslav Kvapil (Klavier) am 24. April 1922 in Brünn.",
+        "fr": "Sonate pour violon en quatre mouvements, composée en 1914–15 et révisée en 1916–22. Elle a été créée à Brno le 24 avril 1922 par František Kudláček (violon) et Jaroslav Kvapil (piano).",
+        "es": "Sonata para violín en cuatro movimientos, compuesta en 1914–15 y revisada en 1916–22. Se estrenó en Brno el 24 de abril de 1922, a cargo de František Kudláček (violín) y Jaroslav Kvapil (piano).",
+        "it": "Sonata per violino in quattro movimenti, composta nel 1914–15 e rivista nel 1916–22. Fu eseguita per la prima volta a Brno il 24 aprile 1922 da František Kudláček (violino) e Jaroslav Kvapil (pianoforte)."
+      },
+      "titles": {
+        "de": "Violinsonate",
+        "fr": "Sonate pour violon",
+        "es": "Sonata para violín",
+        "it": "Sonata per violino"
+      }
+    },
+    "suk-four-pieces-op17-1-2": {
+      "original": "4 skladby op. 17",
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための4曲の小品集で、カレル・ホフマンに献呈されました。このページには、第1曲「Quasi ballata」と第2曲「Appassionato」を載せています。",
+        "en": "A set of four pieces for violin and piano, dedicated to Karel Hoffmann. This page contains No. 1, “Quasi ballata”, and No. 2, “Appassionato”.",
+        "de": "Eine Folge von vier Stücken für Violine und Klavier, Karel Hoffmann gewidmet. Diese Seite enthält Nr. 1 „Quasi ballata“ und Nr. 2 „Appassionato“.",
+        "fr": "Recueil de quatre pièces pour violon et piano, dédié à Karel Hoffmann. Cette page propose le n° 1, « Quasi ballata », et le n° 2, « Appassionato ».",
+        "es": "Colección de cuatro piezas para violín y piano, dedicada a Karel Hoffmann. Esta página incluye el n.º 1, «Quasi ballata», y el n.º 2, «Appassionato».",
+        "it": "Raccolta di quattro pezzi per violino e pianoforte, dedicata a Karel Hoffmann. Questa pagina comprende il n. 1, «Quasi ballata», e il n. 2, «Appassionato»."
+      },
+      "titles": {
+        "de": "Vier Stücke (Nr. 1 und 2)",
+        "fr": "Quatre pièces (n° 1 et 2)",
+        "es": "Cuatro piezas (n.º 1 y 2)",
+        "it": "Quattro pezzi (n. 1 e 2)"
+      }
+    },
+    "bruch-romanze-op42": {
+      "original": "Romanze a-Moll op. 42",
+      "aliases": [
+        "Romance"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽のための単一楽章の作品で、友人ロベルト・ヘックマンに献呈されました。1874年にベルリンのジムロック社から出版されました。ここに載せたのは、管弦楽をピアノに移した楽譜です。",
+        "en": "A single-movement work for violin and orchestra, dedicated to Bruch’s friend Robert Heckmann. It was published by N. Simrock in Berlin in 1874. The score here has the orchestral part arranged for piano.",
+        "de": "Ein einsätziges Werk für Violine und Orchester, Bruchs Freund Robert Heckmann gewidmet. Es erschien 1874 bei N. Simrock in Berlin. Die Noten hier enthalten den Orchesterpart in einer Fassung für Klavier.",
+        "fr": "Œuvre en un seul mouvement pour violon et orchestre, dédiée à Robert Heckmann, ami de Bruch. Elle fut publiée en 1874 par N. Simrock à Berlin. La partition proposée ici réduit la partie d’orchestre au piano.",
+        "es": "Obra en un solo movimiento para violín y orquesta, dedicada a Robert Heckmann, amigo de Bruch. Se publicó en 1874 en Berlín, en N. Simrock. La partitura de esta página reduce la parte orquestal al piano.",
+        "it": "Opera in un solo movimento per violino e orchestra, dedicata a Robert Heckmann, amico di Bruch. Fu pubblicata nel 1874 da N. Simrock a Berlino. La partitura qui proposta riduce al pianoforte la parte orchestrale."
+      },
+      "titles": {
+        "de": "Romanze a-Moll",
+        "fr": "Romance en la mineur",
+        "es": "Romanza en la menor",
+        "it": "Romanza in la minore"
+      }
+    },
+    "sinding-suite-old-style-op10": {
+      "original": "Suite im alten Stil op. 10",
+      "aliases": [
+        "Suite in the Old Style",
+        "古い様式による組曲"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための3楽章の組曲で、アドルフ・ブロツキーに献呈されました。1888年にライプツィヒのペータース社から出版されました。",
+        "en": "A three-movement suite for violin and piano, dedicated to Adolf Brodsky. It was published by C.F. Peters in Leipzig in 1888.",
+        "de": "Eine dreisätzige Suite für Violine und Klavier, Adolf Brodsky gewidmet. Sie erschien 1888 bei C.F. Peters in Leipzig.",
+        "fr": "Suite en trois mouvements pour violon et piano, dédiée à Adolf Brodsky. Elle fut publiée en 1888 par C.F. Peters à Leipzig.",
+        "es": "Suite en tres movimientos para violín y piano, dedicada a Adolf Brodsky. Se publicó en 1888 en Leipzig, en C.F. Peters.",
+        "it": "Suite in tre movimenti per violino e pianoforte, dedicata ad Adolf Brodsky. Fu pubblicata nel 1888 da C.F. Peters a Lipsia."
+      },
+      "titles": {
+        "de": "Suite im alten Stil",
+        "fr": "Suite dans le style ancien",
+        "es": "Suite en estilo antiguo",
+        "it": "Suite in stile antico"
+      }
+    },
+    "hubay-hullamzo-balaton-op33": {
+      "original": "Hullámzó Balaton, Scènes de la csárda No. 5, op. 33",
+      "aliases": [
+        "Hullamzo Balaton",
+        "Scènes de la csárda No. 5",
+        "チャールダーシュの情景第5番"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽のための《チャールダーシュの情景》の第5番で、パブロ・デ・サラサーテに献呈されました。1890年にブレスラウのハイナウアー社から出版されました。チェロ版はジャック・ヴァン・リールの編曲です。",
+        "en": "The fifth of the Scènes de la csárda for violin and orchestra, dedicated to Pablo de Sarasate. It was published by Julius Hainauer in Breslau in 1890. The cello version is an arrangement by Jacques van Lier.",
+        "de": "Die fünfte der Scènes de la csárda für Violine und Orchester, Pablo de Sarasate gewidmet. Sie erschien 1890 bei Julius Hainauer in Breslau. Die Fassung für Violoncello stammt von Jacques van Lier.",
+        "fr": "Cinquième des Scènes de la csárda pour violon et orchestre, dédiée à Pablo de Sarasate. Elle fut publiée en 1890 par Julius Hainauer à Breslau. La version pour violoncelle est un arrangement de Jacques van Lier.",
+        "es": "Quinta de las Scènes de la csárda para violín y orquesta, dedicada a Pablo de Sarasate. Se publicó en 1890 en Breslau, en Julius Hainauer. La versión para violonchelo es un arreglo de Jacques van Lier.",
+        "it": "Quinta delle Scènes de la csárda per violino e orchestra, dedicata a Pablo de Sarasate. Fu pubblicata nel 1890 da Julius Hainauer a Breslavia. La versione per violoncello è un arrangiamento di Jacques van Lier."
+      },
+      "titles": {
+        "de": "Hullámzó Balaton (Scènes de la csárda Nr. 5)",
+        "fr": "Hullámzó Balaton (Scènes de la csárda n° 5)",
+        "es": "Hullámzó Balaton (Scènes de la csárda n.º 5)",
+        "it": "Hullámzó Balaton (Scènes de la csárda n. 5)"
+      }
+    },
+    "rubinstein-cello-sonata-1": {
+      "original": "Sonate pour piano et violoncelle op. 18",
+      "summary": {
+        "ja": "3楽章のチェロ・ソナタで、アドリアン＝フランソワ・セルヴェに献呈されました。1855年にブライトコップフ・ウント・ヘルテル社から出版され、ここに載せたのは作曲者が手を入れた新版です。",
+        "en": "A three-movement cello sonata dedicated to Adrien-François Servais. It was first published by Breitkopf & Härtel in 1855; the score here is the new edition revised by the composer.",
+        "de": "Eine dreisätzige Cellosonate, Adrien-François Servais gewidmet. Sie erschien zuerst 1855 bei Breitkopf & Härtel; die Noten hier folgen der vom Komponisten revidierten Neuausgabe.",
+        "fr": "Sonate pour violoncelle en trois mouvements, dédiée à Adrien-François Servais. Publiée d’abord en 1855 par Breitkopf & Härtel, elle est proposée ici dans la nouvelle édition revue par le compositeur.",
+        "es": "Sonata para violonchelo en tres movimientos, dedicada a Adrien-François Servais. Se publicó por primera vez en 1855 en Breitkopf & Härtel; aquí se ofrece la nueva edición revisada por el compositor.",
+        "it": "Sonata per violoncello in tre movimenti, dedicata ad Adrien-François Servais. Pubblicata per la prima volta nel 1855 da Breitkopf & Härtel, è qui proposta nella nuova edizione rivista dal compositore."
+      },
+      "titles": {
+        "de": "Cellosonate Nr. 1 D-Dur",
+        "fr": "Sonate pour violoncelle n° 1 en ré majeur",
+        "es": "Sonata para violonchelo n.º 1 en re mayor",
+        "it": "Sonata per violoncello n. 1 in re maggiore"
+      }
+    },
+    "rubinstein-viola-sonata-op49": {
+      "original": "Sonate pour piano et alto op. 49",
+      "summary": {
+        "ja": "1855年に作曲された4楽章のヴィオラ・ソナタで、アレクサンドル・ドロビシュに献呈されました。1857年にライプツィヒのブライトコップフ・ウント・ヘルテル社から出版されました。",
+        "en": "A four-movement viola sonata composed in 1855 and dedicated to Alexander Drobisch. It was published by Breitkopf & Härtel in Leipzig in 1857.",
+        "de": "Eine viersätzige Bratschensonate, 1855 komponiert und Alexander Drobisch gewidmet. Sie erschien 1857 bei Breitkopf & Härtel in Leipzig.",
+        "fr": "Sonate pour alto en quatre mouvements, composée en 1855 et dédiée à Alexander Drobisch. Elle fut publiée en 1857 par Breitkopf & Härtel à Leipzig.",
+        "es": "Sonata para viola en cuatro movimientos, compuesta en 1855 y dedicada a Alexander Drobisch. Se publicó en 1857 en Leipzig, en Breitkopf & Härtel.",
+        "it": "Sonata per viola in quattro movimenti, composta nel 1855 e dedicata ad Alexander Drobisch. Fu pubblicata nel 1857 da Breitkopf & Härtel a Lipsia."
+      },
+      "titles": {
+        "de": "Bratschensonate f-Moll",
+        "fr": "Sonate pour alto en fa mineur",
+        "es": "Sonata para viola en fa menor",
+        "it": "Sonata per viola in fa minore"
+      }
+    },
+    "boellmann-symphonic-variations": {
+      "original": "Variations symphoniques op. 23",
+      "aliases": [
+        "Symphonic Variations",
+        "Variations symphoniques"
+      ],
+      "summary": {
+        "ja": "1893年に作曲された、チェロと管弦楽のための変奏曲で、ジョゼフ・サルモンに献呈されました。ここに載せたのは、管弦楽をピアノに移した楽譜です。",
+        "en": "Variations for cello and orchestra, composed in 1893 and dedicated to Joseph Salmon. The score here has the orchestral part arranged for piano.",
+        "de": "Variationen für Violoncello und Orchester, 1893 komponiert und Joseph Salmon gewidmet. Die Noten hier enthalten den Orchesterpart in einer Fassung für Klavier.",
+        "fr": "Variations pour violoncelle et orchestre, composées en 1893 et dédiées à Joseph Salmon. La partition proposée ici réduit la partie d’orchestre au piano.",
+        "es": "Variaciones para violonchelo y orquesta, compuestas en 1893 y dedicadas a Joseph Salmon. La partitura de esta página reduce la parte orquestal al piano.",
+        "it": "Variazioni per violoncello e orchestra, composte nel 1893 e dedicate a Joseph Salmon. La partitura qui proposta riduce al pianoforte la parte orchestrale."
+      },
+      "titles": {
+        "de": "Symphonische Variationen",
+        "fr": "Variations symphoniques",
+        "es": "Variaciones sinfónicas",
+        "it": "Variazioni sinfoniche"
+      }
+    },
+    "bruch-adagio-celtic-melodies": {
+      "original": "Adagio nach keltischen Melodien op. 56",
+      "aliases": [
+        "Adagio on Celtic Melodies",
+        "Adagio on Celtic Themes"
+      ],
+      "summary": {
+        "ja": "1890年7月に作曲された、チェロと管弦楽のための単一楽章の作品で、ジャック・E・レンスブルクに献呈されました。ここに載せたのは、管弦楽をピアノに移した楽譜です。",
+        "en": "A single-movement work for cello and orchestra, composed in July 1890 and dedicated to Jacques E. Rensburg. The score here has the orchestral part arranged for piano.",
+        "de": "Ein einsätziges Werk für Violoncello und Orchester, im Juli 1890 komponiert und Jacques E. Rensburg gewidmet. Die Noten hier enthalten den Orchesterpart in einer Fassung für Klavier.",
+        "fr": "Œuvre en un seul mouvement pour violoncelle et orchestre, composée en juillet 1890 et dédiée à Jacques E. Rensburg. La partition proposée ici réduit la partie d’orchestre au piano.",
+        "es": "Obra en un solo movimiento para violonchelo y orquesta, compuesta en julio de 1890 y dedicada a Jacques E. Rensburg. La partitura de esta página reduce la parte orquestal al piano.",
+        "it": "Opera in un solo movimento per violoncello e orchestra, composta nel luglio 1890 e dedicata a Jacques E. Rensburg. La partitura qui proposta riduce al pianoforte la parte orchestrale."
+      },
+      "titles": {
+        "de": "Adagio nach keltischen Melodien",
+        "fr": "Adagio sur des mélodies celtiques",
+        "es": "Adagio sobre melodías celtas",
+        "it": "Adagio su melodie celtiche"
+      }
+    },
+    "bruch-canzone-op55": {
+      "original": "Canzone op. 55",
+      "summary": {
+        "ja": "1890年7月に作曲された、チェロと管弦楽のための作品で、ローベルト・ハウスマンに献呈されました。ここに載せたのは、フリードリヒ・ヘルマンがチェロの独奏をヴァイオリンに移した版で、1891年にブライトコップフ・ウント・ヘルテル社から出版されました。",
+        "en": "A work for cello and orchestra, composed in July 1890 and dedicated to Robert Hausmann. The score here is Friedrich Hermann’s version with the solo part for violin, published by Breitkopf & Härtel in 1891.",
+        "de": "Ein Werk für Violoncello und Orchester, im Juli 1890 komponiert und Robert Hausmann gewidmet. Die Noten hier folgen der Fassung von Friedrich Hermann mit der Solostimme für Violine, 1891 bei Breitkopf & Härtel erschienen.",
+        "fr": "Œuvre pour violoncelle et orchestre, composée en juillet 1890 et dédiée à Robert Hausmann. La partition proposée ici est la version de Friedrich Hermann avec la partie soliste pour violon, publiée en 1891 par Breitkopf & Härtel.",
+        "es": "Obra para violonchelo y orquesta, compuesta en julio de 1890 y dedicada a Robert Hausmann. Aquí se ofrece la versión de Friedrich Hermann con la parte solista para violín, publicada en 1891 por Breitkopf & Härtel.",
+        "it": "Opera per violoncello e orchestra, composta nel luglio 1890 e dedicata a Robert Hausmann. Qui è proposta la versione di Friedrich Hermann con la parte solistica per violino, pubblicata nel 1891 da Breitkopf & Härtel."
+      },
+      "titles": {
+        "de": "Canzone B-Dur (Fassung für Violine)",
+        "fr": "Canzone en si bémol majeur (version pour violon)",
+        "es": "Canzone en si bemol mayor (versión para violín)",
+        "it": "Canzone in si bemolle maggiore (versione per violino)"
+      }
+    },
+    "glazunov-melodie-op20-1": {
+      "original": "Mélodie op. 20 no 1",
+      "aliases": [
+        "Mélodie",
+        "Melodie",
+        "旋律"
+      ],
+      "summary": {
+        "ja": "1888年に作曲された、チェロと管弦楽のための《2つの小品》の第1曲で、第2曲は《スペイン風セレナード》です。2曲ともアレクサンドル・ヴェルジビロヴィチに献呈されました。ここに載せたのは、管弦楽をピアノに移した楽譜です。",
+        "en": "The first of the Two Pieces for cello and orchestra composed in 1888; the second is the Sérénade espagnole. Both are dedicated to Aleksandr Verzhbilovich. The score here has the orchestral part arranged for piano.",
+        "de": "Das erste der zwei Stücke für Violoncello und Orchester, 1888 komponiert; das zweite ist die Sérénade espagnole. Beide sind Aleksandr Verzhbilovich gewidmet. Die Noten hier enthalten den Orchesterpart in einer Fassung für Klavier.",
+        "fr": "Première des deux pièces pour violoncelle et orchestre composées en 1888 ; la seconde est la Sérénade espagnole. Toutes deux sont dédiées à Aleksandr Verzhbilovich. La partition proposée ici réduit la partie d’orchestre au piano.",
+        "es": "Primera de las dos piezas para violonchelo y orquesta compuestas en 1888; la segunda es la Sérénade espagnole. Ambas están dedicadas a Aleksandr Verzhbilovich. La partitura de esta página reduce la parte orquestal al piano.",
+        "it": "Primo dei due pezzi per violoncello e orchestra composti nel 1888; il secondo è la Sérénade espagnole. Entrambi sono dedicati ad Aleksandr Verzhbilovich. La partitura qui proposta riduce al pianoforte la parte orchestrale."
+      },
+      "titles": {
+        "de": "Mélodie (aus Zwei Stücke)",
+        "fr": "Mélodie (des Deux morceaux)",
+        "es": "Mélodie (de Dos piezas)",
+        "it": "Mélodie (dai Due pezzi)"
+      }
+    },
+    "dvorak-waldesruhe": {
+      "original": "Klid (Waldesruhe) op. 68 č. 5",
+      "aliases": [
+        "Silent Woods",
+        "Waldesruhe",
+        "Klid"
+      ],
+      "summary": {
+        "ja": "ピアノ連弾のための《ボヘミアの森から》Op.68（1883〜84年）の第5曲「森の静けさ（クリート）」を、作曲者自身がチェロとピアノのために編曲した作品です。このページには、作曲者によるヴィオラとピアノの版も載せています。",
+        "en": "Dvořák’s own arrangement for cello and piano of “Silent Woods” (Klid), the fifth piece of From the Bohemian Forest, Op. 68, for piano four hands (1883–84). This page also includes the composer’s version for viola and piano.",
+        "de": "Dvořáks eigene Bearbeitung für Violoncello und Klavier von „Waldesruhe“ (Klid), dem fünften Stück aus „Aus dem Böhmerwalde“ op. 68 für Klavier zu vier Händen (1883–84). Diese Seite enthält auch die Fassung des Komponisten für Viola und Klavier.",
+        "fr": "Arrangement par Dvořák lui-même, pour violoncelle et piano, de « Forêt paisible » (Klid), cinquième pièce de De la forêt de Bohême op. 68 pour piano à quatre mains (1883–84). Cette page propose aussi la version du compositeur pour alto et piano.",
+        "es": "Arreglo del propio Dvořák, para violonchelo y piano, de «Bosque apacible» (Klid), quinta pieza de Del bosque de Bohemia op. 68 para piano a cuatro manos (1883–84). Esta página incluye también la versión del compositor para viola y piano.",
+        "it": "Arrangiamento dello stesso Dvořák, per violoncello e pianoforte, di «Quiete del bosco» (Klid), quinto brano di Dalla foresta boema op. 68 per pianoforte a quattro mani (1883–84). Questa pagina comprende anche la versione del compositore per viola e pianoforte."
+      },
+      "titles": {
+        "de": "Waldesruhe",
+        "fr": "Forêt paisible",
+        "es": "Bosque apacible",
+        "it": "Quiete del bosco"
+      }
+    },
+    "dvorak-rondo-op94": {
+      "original": "Rondo g moll op. 94",
+      "summary": {
+        "ja": "1891年12月に作曲された、チェロとピアノのためのロンドで、ハヌシュ・ヴィハーンに献呈されました。1892年1月3日にラコヴニークで、ヴィハーンのチェロと作曲者自身のピアノにより初演され、1893年には管弦楽伴奏の版も作られました。",
+        "en": "A rondo for cello and piano composed in December 1891 and dedicated to Hanuš Wihan. Wihan gave the first performance in Rakovník on 3 January 1892 with the composer at the piano; a version with orchestra followed in 1893.",
+        "de": "Ein Rondo für Violoncello und Klavier, im Dezember 1891 komponiert und Hanuš Wihan gewidmet. Wihan spielte die Uraufführung am 3. Januar 1892 in Rakovník mit dem Komponisten am Klavier; 1893 folgte eine Fassung mit Orchester.",
+        "fr": "Rondo pour violoncelle et piano composé en décembre 1891 et dédié à Hanuš Wihan. Wihan l’a créé à Rakovník le 3 janvier 1892, avec le compositeur au piano ; une version avec orchestre a suivi en 1893.",
+        "es": "Rondó para violonchelo y piano compuesto en diciembre de 1891 y dedicado a Hanuš Wihan. Wihan lo estrenó en Rakovník el 3 de enero de 1892, con el compositor al piano; en 1893 siguió una versión con orquesta.",
+        "it": "Rondò per violoncello e pianoforte composto nel dicembre 1891 e dedicato a Hanuš Wihan. Wihan lo eseguì per la prima volta a Rakovník il 3 gennaio 1892, con il compositore al pianoforte; nel 1893 seguì una versione con orchestra."
+      },
+      "titles": {
+        "de": "Rondo g-Moll",
+        "fr": "Rondo en sol mineur",
+        "es": "Rondó en sol menor",
+        "it": "Rondò in sol minore"
+      }
+    },
+    "reger-viola-suites-op131d": {
+      "original": "Drei Suiten für Bratsche allein op. 131d",
+      "summary": {
+        "ja": "1915年に作曲された無伴奏ヴィオラのための3曲の組曲（ト短調・ニ長調・ホ短調）で、翌1916年にジムロック社から出版されました。第1番は1916年10月28日にウィーンで初演されました。",
+        "en": "Three suites for unaccompanied viola, in G minor, D major and E minor, composed in 1915 and published by N. Simrock in 1916. No. 1 was first performed in Vienna on 28 October 1916.",
+        "de": "Drei Suiten für Viola allein in g-Moll, D-Dur und e-Moll, 1915 komponiert und 1916 bei N. Simrock erschienen. Nr. 1 wurde am 28. Oktober 1916 in Wien uraufgeführt.",
+        "fr": "Trois suites pour alto seul, en sol mineur, ré majeur et mi mineur, composées en 1915 et publiées par N. Simrock en 1916. La n° 1 a été créée à Vienne le 28 octobre 1916.",
+        "es": "Tres suites para viola sola, en sol menor, re mayor y mi menor, compuestas en 1915 y publicadas por N. Simrock en 1916. La n.º 1 se estrenó en Viena el 28 de octubre de 1916.",
+        "it": "Tre suite per viola sola, in sol minore, re maggiore e mi minore, composte nel 1915 e pubblicate da N. Simrock nel 1916. La n. 1 fu eseguita per la prima volta a Vienna il 28 ottobre 1916."
+      },
+      "titles": {
+        "de": "Drei Suiten für Viola solo",
+        "fr": "Trois suites pour alto seul",
+        "es": "Tres suites para viola sola",
+        "it": "Tre suite per viola sola"
+      }
+    },
+    "schumann-adagio-and-allegro-op70": {
+      "original": "Adagio und Allegro op. 70",
+      "summary": {
+        "ja": "1849年2月に、ホルンとピアノのために作曲された2楽章の作品で、チェロまたはヴァイオリンでも演奏できるように書かれています。同じ年にキストナー社から出版されました。このページには、チェロ・ヴァイオリン・ヴィオラのパートを載せています。",
+        "en": "A two-movement work for horn and piano composed in February 1849, with cello or violin given as alternatives. It was published by Kistner the same year. This page offers parts for cello, violin and viola.",
+        "de": "Ein zweisätziges Werk für Horn und Klavier, im Februar 1849 komponiert, wahlweise auch mit Violoncello oder Violine. Es erschien im selben Jahr bei Kistner. Diese Seite enthält Stimmen für Violoncello, Violine und Viola.",
+        "fr": "Œuvre en deux mouvements pour cor et piano composée en février 1849, avec le violoncelle ou le violon en alternative. Elle fut publiée la même année par Kistner. Cette page propose des parties pour violoncelle, violon et alto.",
+        "es": "Obra en dos movimientos para trompa y piano compuesta en febrero de 1849, con el violonchelo o el violín como alternativa. Se publicó ese mismo año en Kistner. Esta página ofrece particellas para violonchelo, violín y viola.",
+        "it": "Opera in due movimenti per corno e pianoforte composta nel febbraio 1849, con violoncello o violino in alternativa. Fu pubblicata lo stesso anno da Kistner. Questa pagina offre le parti per violoncello, violino e viola."
+      },
+      "titles": {
+        "de": "Adagio und Allegro",
+        "fr": "Adagio et Allegro",
+        "es": "Adagio y Allegro",
+        "it": "Adagio e Allegro"
+      }
+    },
+    "schumann-fantasiestucke-op73": {
+      "original": "Fantasiestücke op. 73",
+      "aliases": [
+        "Fantasy Pieces",
+        "幻想小品集"
+      ],
+      "summary": {
+        "ja": "1849年2月に、クラリネットとピアノのために作曲された3曲からなる作品で、ヴァイオリンまたはチェロでも演奏できるように書かれています。同じ年にカッセルのルックハルト社から出版されました。",
+        "en": "A set of three pieces for clarinet and piano composed in February 1849, with violin or cello given as alternatives. It was published by Luckhardt in Kassel the same year.",
+        "de": "Drei Stücke für Klarinette und Klavier, im Februar 1849 komponiert, wahlweise auch mit Violine oder Violoncello. Sie erschienen im selben Jahr bei Luckhardt in Kassel.",
+        "fr": "Recueil de trois pièces pour clarinette et piano composé en février 1849, avec le violon ou le violoncelle en alternative. Il fut publié la même année par Luckhardt à Kassel.",
+        "es": "Colección de tres piezas para clarinete y piano compuesta en febrero de 1849, con el violín o el violonchelo como alternativa. Se publicó ese mismo año en Kassel, en Luckhardt.",
+        "it": "Raccolta di tre pezzi per clarinetto e pianoforte composta nel febbraio 1849, con violino o violoncello in alternativa. Fu pubblicata lo stesso anno da Luckhardt a Kassel."
+      },
+      "titles": {
+        "de": "Fantasiestücke",
+        "fr": "Fantasiestücke",
+        "es": "Piezas de fantasía",
+        "it": "Pezzi fantastici"
+      }
+    },
+    "elgar-chanson-de-nuit": {
+      "original": "Chanson de nuit op. 15 no 1",
+      "aliases": [
+        "Chanson de Nuit",
+        "夜の歌"
+      ],
+      "summary": {
+        "ja": "1889〜90年に書かれたヴァイオリンとピアノのための2曲の第1曲で、医師F・エールケに献呈されました。1897年にロンドンのノヴェロ社から出版されました。このページには、作曲者によるチェロとヴィオラの版を載せています。",
+        "en": "The first of two pieces for violin and piano written in 1889–90, dedicated to F. Ehrke, M.D. It was published by Novello in London in 1897. This page offers the composer’s versions for cello and for viola.",
+        "de": "Das erste von zwei Stücken für Violine und Klavier aus den Jahren 1889–90, F. Ehrke, M.D., gewidmet. Es erschien 1897 bei Novello in London. Diese Seite enthält die Fassungen des Komponisten für Violoncello und für Viola.",
+        "fr": "Première de deux pièces pour violon et piano écrites en 1889–90, dédiée à F. Ehrke, M.D. Elle fut publiée en 1897 par Novello à Londres. Cette page propose les versions du compositeur pour violoncelle et pour alto.",
+        "es": "Primera de dos piezas para violín y piano escritas en 1889–90, dedicada a F. Ehrke, M.D. Se publicó en 1897 en Londres, en Novello. Esta página ofrece las versiones del compositor para violonchelo y para viola.",
+        "it": "Primo di due pezzi per violino e pianoforte scritti nel 1889–90, dedicato a F. Ehrke, M.D. Fu pubblicato nel 1897 da Novello a Londra. Questa pagina offre le versioni del compositore per violoncello e per viola."
+      },
+      "titles": {
+        "de": "Chanson de nuit",
+        "fr": "Chanson de nuit",
+        "es": "Chanson de nuit",
+        "it": "Chanson de nuit"
+      }
+    },
+    "vieuxtemps-capriccio-op55": {
+      "original": "Capriccio op. 55",
+      "aliases": [
+        "Hommage à Paganini",
+        "パガニーニへのオマージュ"
+      ],
+      "summary": {
+        "ja": "無伴奏ヴィオラのための単一楽章の作品で、「パガニーニへのオマージュ」の題でも知られます。遺作 Op.9 として出版されたこともあります。",
+        "en": "A single-movement work for unaccompanied viola, also known as “Hommage à Paganini”. It has also been published as Op. 9 (posthumous).",
+        "de": "Ein einsätziges Werk für Viola allein, auch als „Hommage à Paganini“ bekannt. Es erschien auch als op. 9 (posthum).",
+        "fr": "Œuvre en un seul mouvement pour alto seul, connue aussi sous le titre « Hommage à Paganini ». Elle a aussi été publiée comme op. 9 posthume.",
+        "es": "Obra en un solo movimiento para viola sola, conocida también como «Hommage à Paganini». También se ha publicado como op. 9 póstumo.",
+        "it": "Opera in un solo movimento per viola sola, nota anche come «Hommage à Paganini». È stata pubblicata anche come op. 9 postuma."
+      },
+      "titles": {
+        "de": "Capriccio c-Moll für Viola solo",
+        "fr": "Capriccio en ut mineur pour alto seul",
+        "es": "Capriccio en do menor para viola sola",
+        "it": "Capriccio in do minore per viola sola"
+      }
+    },
+    "popper-gavotte-2": {
+      "original": "Gavotte Nr. 2 D-Dur op. 23",
+      "summary": {
+        "ja": "チェロとピアノのためのガヴォットで、アンドレイ・マルコヴィチに献呈され、1879年にライプツィヒのホフマイスター社から出版されました。このページには、レオポルド・アウアーによるヴァイオリン版も載せています。",
+        "en": "A gavotte for cello and piano, dedicated to Andrey Markovich and published by Friedrich Hofmeister in Leipzig in 1879. This page also includes Leopold Auer’s violin version.",
+        "de": "Eine Gavotte für Violoncello und Klavier, Andrey Markovich gewidmet und 1879 bei Friedrich Hofmeister in Leipzig erschienen. Diese Seite enthält auch die Fassung für Violine von Leopold Auer.",
+        "fr": "Gavotte pour violoncelle et piano, dédiée à Andrey Markovich et publiée en 1879 par Friedrich Hofmeister à Leipzig. Cette page propose aussi la version pour violon de Leopold Auer.",
+        "es": "Gavota para violonchelo y piano, dedicada a Andrey Markovich y publicada en 1879 en Leipzig, en Friedrich Hofmeister. Esta página incluye también la versión para violín de Leopold Auer.",
+        "it": "Gavotta per violoncello e pianoforte, dedicata ad Andrey Markovich e pubblicata nel 1879 da Friedrich Hofmeister a Lipsia. Questa pagina comprende anche la versione per violino di Leopold Auer."
+      },
+      "titles": {
+        "de": "Gavotte Nr. 2 D-Dur",
+        "fr": "Gavotte n° 2 en ré majeur",
+        "es": "Gavota n.º 2 en re mayor",
+        "it": "Gavotta n. 2 in re maggiore"
+      }
+    },
+    "popper-spinning-song": {
+      "original": "Spinnlied op. 55 Nr. 1",
+      "aliases": [
+        "Spinnlied",
+        "Spinning Song",
+        "紡ぎ歌"
+      ],
+      "summary": {
+        "ja": "チェロとピアノのための《演奏会用練習曲》Op.55（2曲）の第1曲で、第2曲は「狩の曲」です。2曲ともユリウス・クレンゲルに献呈されました。このページには、レオポルド・アウアーによるヴァイオリン版も載せています。",
+        "en": "The first of the two Concert Études, Op. 55, for cello and piano; the second is the “Hunting Piece”. Both are dedicated to Julius Klengel. This page also includes Leopold Auer’s violin version.",
+        "de": "Die erste der zwei Konzertetüden op. 55 für Violoncello und Klavier; die zweite ist das „Jagdstück“. Beide sind Julius Klengel gewidmet. Diese Seite enthält auch die Fassung für Violine von Leopold Auer.",
+        "fr": "Première des deux Études de concert op. 55 pour violoncelle et piano ; la seconde est la « Pièce de chasse ». Toutes deux sont dédiées à Julius Klengel. Cette page propose aussi la version pour violon de Leopold Auer.",
+        "es": "Primera de los dos Estudios de concierto op. 55 para violonchelo y piano; el segundo es la «Pieza de caza». Ambos están dedicados a Julius Klengel. Esta página incluye también la versión para violín de Leopold Auer.",
+        "it": "Primo dei due Studi da concerto op. 55 per violoncello e pianoforte; il secondo è il «Pezzo di caccia». Entrambi sono dedicati a Julius Klengel. Questa pagina comprende anche la versione per violino di Leopold Auer."
+      },
+      "titles": {
+        "de": "Spinnlied",
+        "fr": "Chanson de la fileuse",
+        "es": "Canción de la hilandera",
+        "it": "Canzone della filatrice"
+      }
+    },
+    "popper-three-pieces-op11": {
+      "original": "Drei Stücke op. 11",
+      "summary": {
+        "ja": "チェロとピアノのための3曲の小品集で、1874年にライプツィヒのゼンフ社から出版されました。「献呈（Widmung）」はゾフィー・メンター、「ユーモレスク」はカール・ダヴィドフ、「マズルカ第1番」はベルンハルト・コスマンに献呈されています。",
+        "en": "A set of three pieces for cello and piano, published by Bartholf Senff in Leipzig in 1874. “Widmung” is dedicated to Sophie Menter, “Humoreske” to Karl Davydov and Mazurka No. 1 to Bernhard Cossmann.",
+        "de": "Drei Stücke für Violoncello und Klavier, 1874 bei Bartholf Senff in Leipzig erschienen. „Widmung“ ist Sophie Menter gewidmet, „Humoreske“ Karl Davydov und die Mazurka Nr. 1 Bernhard Cossmann.",
+        "fr": "Recueil de trois pièces pour violoncelle et piano, publié en 1874 par Bartholf Senff à Leipzig. « Widmung » est dédiée à Sophie Menter, « Humoreske » à Karl Davydov et la Mazurka n° 1 à Bernhard Cossmann.",
+        "es": "Colección de tres piezas para violonchelo y piano, publicada en 1874 en Leipzig, en Bartholf Senff. «Widmung» está dedicada a Sophie Menter, «Humoreske» a Karl Davydov y la Mazurca n.º 1 a Bernhard Cossmann.",
+        "it": "Raccolta di tre pezzi per violoncello e pianoforte, pubblicata nel 1874 da Bartholf Senff a Lipsia. «Widmung» è dedicata a Sophie Menter, «Humoreske» a Karl Davydov e la Mazurka n. 1 a Bernhard Cossmann."
+      },
+      "titles": {
+        "de": "Drei Stücke",
+        "fr": "Trois pièces",
+        "es": "Tres piezas",
+        "it": "Tre pezzi"
+      }
+    },
+    "tchaikovsky-pezzo-capriccioso-op62": {
+      "original": "Pezzo capriccioso, Op. 62",
+      "aliases": [
+        "ペッツォ・カプリチオーソ",
+        "奇想的小品",
+        "Pezzo capriccioso"
+      ],
+      "summary": {
+        "ja": "1887年に作曲された、チェロと管弦楽のためのロ短調の小品です。チェリストのアナトーリー・ブランドゥコフに献呈され、1889年にモスクワで本人の独奏、作曲者の指揮で初演されました。",
+        "en": "A piece in B minor for cello and orchestra, composed in 1887. It is dedicated to the cellist Anatoly Brandukov, who gave the first performance in Moscow in 1889 with the composer conducting.",
+        "de": "Ein Stück in h-Moll für Violoncello und Orchester, komponiert 1887. Es ist dem Cellisten Anatoli Brandukow gewidmet, der es 1889 in Moskau unter der Leitung des Komponisten uraufführte.",
+        "fr": "Pièce en si mineur pour violoncelle et orchestre, composée en 1887. Elle est dédiée au violoncelliste Anatoli Brandoukov, qui en donna la création à Moscou en 1889 sous la direction du compositeur.",
+        "es": "Pieza en si menor para violonchelo y orquesta, compuesta en 1887. Está dedicada al violonchelista Anatoli Brandukov, que la estrenó en Moscú en 1889 bajo la dirección del compositor.",
+        "it": "Pezzo in si minore per violoncello e orchestra, composto nel 1887. È dedicato al violoncellista Anatolij Brandukov, che lo eseguì per la prima volta a Mosca nel 1889 sotto la direzione del compositore."
+      },
+      "titles": {
+        "de": "Pezzo capriccioso",
+        "fr": "Pezzo capriccioso",
+        "es": "Pezzo capriccioso",
+        "it": "Pezzo capriccioso"
+      }
+    },
+    "glazunov-chant-du-menestrel-op71": {
+      "original": "Chant du ménestrel, Op. 71",
+      "aliases": [
+        "ミンストレルの歌",
+        "Minstrel's Song"
+      ],
+      "summary": {
+        "ja": "チェロと管弦楽（またはピアノ）のための小品で、1901年にライプツィヒのベリャーエフ社から出版されました。皇帝付きの独奏者だったチェリスト、アレクサンドル・ヴェルジビロヴィチに献呈されています。",
+        "en": "A piece for cello and orchestra (or piano), published in Leipzig by M. P. Belaieff in 1901. It is dedicated to the cellist Aleksandr Verzhbilovich, soloist to the Russian emperor.",
+        "de": "Ein Stück für Violoncello und Orchester (oder Klavier), 1901 bei M. P. Belaieff in Leipzig erschienen. Es ist dem Cellisten Alexander Werschbilowitsch gewidmet, Solist des russischen Kaisers.",
+        "fr": "Pièce pour violoncelle et orchestre (ou piano), publiée à Leipzig chez M. P. Belaïeff en 1901. Elle est dédiée au violoncelliste Alexandre Wierzbilowicz, soliste de l’empereur de Russie.",
+        "es": "Pieza para violonchelo y orquesta (o piano), publicada en Leipzig por M. P. Belaieff en 1901. Está dedicada al violonchelista Aleksandr Verzhbilóvich, solista del emperador de Rusia.",
+        "it": "Pezzo per violoncello e orchestra (o pianoforte), pubblicato a Lipsia da M. P. Belaieff nel 1901. È dedicato al violoncellista Aleksandr Veržbilovič, solista dell’imperatore di Russia."
+      },
+      "titles": {
+        "de": "Chant du ménestrel",
+        "fr": "Chant du ménestrel",
+        "es": "Canción del trovador",
+        "it": "Canto del menestrello"
+      }
+    },
+    "faure-papillon-op77": {
+      "original": "Papillon, Op. 77",
+      "aliases": [
+        "パピヨン",
+        "Papillon",
+        "Butterfly"
+      ],
+      "summary": {
+        "ja": "1884年に作曲された、チェロとピアノのためのイ長調の小品です。1898年にパリのアメル社から出版され、初版には「チェロのための小品、ピアノ伴奏つき」という副題が付いています。",
+        "en": "A piece in A major for cello and piano, composed in 1884. It was published by Hamelle in Paris in 1898 with the subtitle “Pièce pour violoncelle, avec accompagnement de piano”.",
+        "de": "Ein Stück in A-Dur für Violoncello und Klavier, komponiert 1884. Es erschien 1898 bei Hamelle in Paris mit dem Untertitel „Pièce pour violoncelle, avec accompagnement de piano“.",
+        "fr": "Pièce en la majeur pour violoncelle et piano, composée en 1884. Elle parut chez Hamelle à Paris en 1898 avec le sous-titre « Pièce pour violoncelle, avec accompagnement de piano ».",
+        "es": "Pieza en la mayor para violonchelo y piano, compuesta en 1884. Fue publicada por Hamelle en París en 1898 con el subtítulo «Pièce pour violoncelle, avec accompagnement de piano».",
+        "it": "Pezzo in la maggiore per violoncello e pianoforte, composto nel 1884. Fu pubblicato da Hamelle a Parigi nel 1898 con il sottotitolo «Pièce pour violoncelle, avec accompagnement de piano»."
+      },
+      "titles": {
+        "de": "Papillon",
+        "fr": "Papillon",
+        "es": "Mariposa",
+        "it": "Farfalla"
+      }
+    },
+    "vieuxtemps-ballade-et-polonaise-op38": {
+      "original": "Ballade et Polonaise, Op. 38",
+      "aliases": [
+        "Ballade and Polonaise",
+        "ヴュータン バラードとポロネーズ"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽のための演奏会用の作品で、題のとおりバラードとポロネーズからなります。管弦楽はフルート、オーボエ2、クラリネット2、ファゴット2、ホルン2、トランペット2、ティンパニと弦楽の編成です。",
+        "en": "A concert work for violin and orchestra which, as its title says, combines a ballade and a polonaise. The orchestra consists of flute, two oboes, two clarinets, two bassoons, two horns, two trumpets, timpani and strings.",
+        "de": "Ein Konzertwerk für Violine und Orchester, das, wie der Titel sagt, eine Ballade und eine Polonaise verbindet. Das Orchester besteht aus Flöte, zwei Oboen, zwei Klarinetten, zwei Fagotten, zwei Hörnern, zwei Trompeten, Pauken und Streichern.",
+        "fr": "Œuvre de concert pour violon et orchestre qui, comme son titre l’indique, réunit une ballade et une polonaise. L’orchestre comprend une flûte, deux hautbois, deux clarinettes, deux bassons, deux cors, deux trompettes, les timbales et les cordes.",
+        "es": "Obra de concierto para violín y orquesta que, como indica su título, reúne una balada y una polonesa. La orquesta consta de flauta, dos oboes, dos clarinetes, dos fagotes, dos trompas, dos trompetas, timbales y cuerdas.",
+        "it": "Opera da concerto per violino e orchestra che, come dice il titolo, unisce una ballata e una polacca. L’orchestra comprende flauto, due oboi, due clarinetti, due fagotti, due corni, due trombe, timpani e archi."
+      },
+      "titles": {
+        "de": "Ballade und Polonaise",
+        "fr": "Ballade et Polonaise",
+        "es": "Balada y polonesa",
+        "it": "Ballata e polacca"
+      }
+    },
+    "elgar-la-capricieuse-op17": {
+      "original": "La capricieuse, Op. 17",
+      "aliases": [
+        "ラ・カプリシューズ",
+        "La Capricieuse"
+      ],
+      "summary": {
+        "ja": "1891年に作曲されたヴァイオリンとピアノのための小品で、1893年に出版されました。楽譜には「Morceau de genre（性格的小品）」という副題があり、フレッド・ウォードに献呈されています。",
+        "en": "A piece for violin and piano, composed in 1891 and published in 1893. The score bears the subtitle “Morceau de genre” and is dedicated to Fred Ward.",
+        "de": "Ein Stück für Violine und Klavier, 1891 komponiert und 1893 veröffentlicht. Die Noten tragen den Untertitel „Morceau de genre“; das Stück ist Fred Ward gewidmet.",
+        "fr": "Pièce pour violon et piano, composée en 1891 et publiée en 1893. La partition porte le sous-titre « Morceau de genre » et est dédiée à Fred Ward.",
+        "es": "Pieza para violín y piano, compuesta en 1891 y publicada en 1893. La partitura lleva el subtítulo «Morceau de genre» y está dedicada a Fred Ward.",
+        "it": "Pezzo per violino e pianoforte, composto nel 1891 e pubblicato nel 1893. La partitura reca il sottotitolo «Morceau de genre» ed è dedicata a Fred Ward."
+      },
+      "titles": {
+        "de": "La capricieuse",
+        "fr": "La capricieuse",
+        "es": "La caprichosa",
+        "it": "La capricciosa"
+      }
+    },
+    "svendsen-romance-op26": {
+      "original": "Romance, Op. 26",
+      "aliases": [
+        "スヴェンセンのロマンス",
+        "Romanse"
+      ],
+      "summary": {
+        "ja": "1881年に作曲された、ヴァイオリンと管弦楽のためのト長調のロマンスです。同じ年にクリスティアニア（現在のオスロ）で、スタニスワフ・バルツェヴィチの独奏、作曲者の指揮で初演されました。ここではヴァイオリン版に加えて、ポッパーによるチェロとピアノの編曲も収めています。",
+        "en": "A romance in G major for violin and orchestra, composed in 1881. It was first performed that year in Kristiania (now Oslo) by Stanisław Barcewicz, with the composer conducting. Besides the violin version, this page also includes Popper’s arrangement for cello and piano.",
+        "de": "Eine Romanze in G-Dur für Violine und Orchester, komponiert 1881. Die Uraufführung fand im selben Jahr in Kristiania (heute Oslo) mit Stanisław Barcewicz als Solisten unter der Leitung des Komponisten statt. Neben der Violinfassung enthält diese Seite auch Poppers Bearbeitung für Violoncello und Klavier.",
+        "fr": "Romance en sol majeur pour violon et orchestre, composée en 1881. Elle fut créée la même année à Kristiania (aujourd’hui Oslo) par Stanisław Barcewicz, sous la direction du compositeur. Outre la version pour violon, cette page propose l’arrangement de Popper pour violoncelle et piano.",
+        "es": "Romanza en sol mayor para violín y orquesta, compuesta en 1881. Se estrenó ese mismo año en Kristiania (hoy Oslo) con Stanisław Barcewicz como solista y el compositor en la dirección. Además de la versión para violín, esta página incluye el arreglo de Popper para violonchelo y piano.",
+        "it": "Romanza in sol maggiore per violino e orchestra, composta nel 1881. Fu eseguita per la prima volta lo stesso anno a Kristiania (oggi Oslo) da Stanisław Barcewicz, sotto la direzione del compositore. Oltre alla versione per violino, questa pagina comprende l’arrangiamento di Popper per violoncello e pianoforte."
+      },
+      "titles": {
+        "de": "Romanze",
+        "fr": "Romance",
+        "es": "Romanza",
+        "it": "Romanza"
+      }
+    },
+    "sarasate-spanish-dances-op23": {
+      "original": "Spanische Tänze, Op. 23",
+      "aliases": [
+        "プライェーラ",
+        "Playera",
+        "サパテアード",
+        "Zapateado",
+        "Danses espagnoles"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための2曲で、第1曲「プライェーラ」（スペイン舞曲第5番）と第2曲「サパテアード」（第6番）からなります。1880年にベルリンのジムロック社から出版されました。",
+        "en": "Two pieces for violin and piano: No. 1, Playera (Spanish Dance No. 5), and No. 2, Zapateado (Spanish Dance No. 6). They were published by N. Simrock in Berlin in 1880.",
+        "de": "Zwei Stücke für Violine und Klavier: Nr. 1 Playera (Spanischer Tanz Nr. 5) und Nr. 2 Zapateado (Spanischer Tanz Nr. 6). Sie erschienen 1880 bei N. Simrock in Berlin.",
+        "fr": "Deux pièces pour violon et piano : n° 1 Playera (danse espagnole n° 5) et n° 2 Zapateado (danse espagnole n° 6). Elles parurent chez N. Simrock à Berlin en 1880.",
+        "es": "Dos piezas para violín y piano: n.º 1, Playera (danza española n.º 5), y n.º 2, Zapateado (danza española n.º 6). Se publicaron en Berlín por N. Simrock en 1880.",
+        "it": "Due pezzi per violino e pianoforte: n. 1 Playera (danza spagnola n. 5) e n. 2 Zapateado (danza spagnola n. 6). Furono pubblicati a Berlino da N. Simrock nel 1880."
+      },
+      "titles": {
+        "de": "Spanische Tänze",
+        "fr": "Danses espagnoles",
+        "es": "Danzas españolas",
+        "it": "Danze spagnole"
+      }
+    },
+    "sarasate-vito-op26-1": {
+      "original": "Vito, Op. 26 No. 1",
+      "aliases": [
+        "ビート",
+        "Vito",
+        "スペイン舞曲第7番"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための《スペイン舞曲》Op.26 の第1曲で、通しでは第7番にあたります。速さの指示はアレグレットで、Op.26 は1882年に出版されました。",
+        "en": "The first piece of the Spanish Dances, Op. 26, for violin and piano, numbered seventh in the series overall. It is marked Allegretto; Op. 26 was published in 1882.",
+        "de": "Das erste Stück der Spanischen Tänze Op. 26 für Violine und Klavier, in der Gesamtzählung Nr. 7. Es trägt die Bezeichnung Allegretto; Op. 26 erschien 1882.",
+        "fr": "Première pièce des Danses espagnoles, Op. 26, pour violon et piano, qui porte le n° 7 dans la numérotation d’ensemble. Elle est marquée Allegretto ; l’Op. 26 parut en 1882.",
+        "es": "Primera pieza de las Danzas españolas, Op. 26, para violín y piano, que lleva el n.º 7 en la numeración completa. Está marcada Allegretto; el Op. 26 se publicó en 1882.",
+        "it": "Primo pezzo delle Danze spagnole, Op. 26, per violino e pianoforte, n. 7 nella numerazione complessiva. È indicato Allegretto; l’Op. 26 fu pubblicato nel 1882."
+      }
+    },
+    "sarasate-habanera-op26-2": {
+      "original": "Habanera, Op. 26 No. 2",
+      "aliases": [
+        "ハバネラ",
+        "Habanera",
+        "スペイン舞曲第8番"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンとピアノのための《スペイン舞曲》Op.26 の第2曲で、通しでは第8番にあたります。ハ長調、アレグロ・モデラートのハバネラで、Op.26 は1882年に出版されました。",
+        "en": "The second piece of the Spanish Dances, Op. 26, for violin and piano, numbered eighth in the series overall. It is a habanera in C major marked Allegro moderato; Op. 26 was published in 1882.",
+        "de": "Das zweite Stück der Spanischen Tänze Op. 26 für Violine und Klavier, in der Gesamtzählung Nr. 8. Es ist eine Habanera in C-Dur mit der Bezeichnung Allegro moderato; Op. 26 erschien 1882.",
+        "fr": "Deuxième pièce des Danses espagnoles, Op. 26, pour violon et piano, qui porte le n° 8 dans la numérotation d’ensemble. C’est une habanera en ut majeur marquée Allegro moderato ; l’Op. 26 parut en 1882.",
+        "es": "Segunda pieza de las Danzas españolas, Op. 26, para violín y piano, que lleva el n.º 8 en la numeración completa. Es una habanera en do mayor marcada Allegro moderato; el Op. 26 se publicó en 1882.",
+        "it": "Secondo pezzo delle Danze spagnole, Op. 26, per violino e pianoforte, n. 8 nella numerazione complessiva. È un’habanera in do maggiore indicata Allegro moderato; l’Op. 26 fu pubblicato nel 1882."
+      }
+    },
+    "ernst-elegie-op10": {
+      "original": "Élégie, Op. 10",
+      "aliases": [
+        "エルンストのエレジー",
+        "Elegie",
+        "Élégie sur la mort d’un objet chéri"
+      ],
+      "summary": {
+        "ja": "1829年から1838年にかけて作曲された、ヴァイオリンと管弦楽のためのハ短調のエレジーです。「愛する人の死を悼むエレジー」という別題があり、1838年にライプツィヒのホフマイスター社からヴァイオリンとピアノの版で出版されました。ここではヴィオラ版とチェロ版も収めています。",
+        "en": "An elegy in C minor for violin and orchestra, composed between 1829 and 1838. Also known as “Élégie sur la mort d’un objet chéri”, it was published by Hofmeister in Leipzig in 1838 in a version for violin and piano. This page also includes versions for viola and for cello.",
+        "de": "Eine Elegie in c-Moll für Violine und Orchester, komponiert zwischen 1829 und 1838. Sie trägt auch den Titel „Élégie sur la mort d’un objet chéri“ und erschien 1838 bei Hofmeister in Leipzig in einer Fassung für Violine und Klavier. Diese Seite enthält außerdem Fassungen für Viola und für Violoncello.",
+        "fr": "Élégie en ut mineur pour violon et orchestre, composée entre 1829 et 1838. Connue aussi sous le titre « Élégie sur la mort d’un objet chéri », elle parut chez Hofmeister à Leipzig en 1838 dans une version pour violon et piano. Cette page propose aussi des versions pour alto et pour violoncelle.",
+        "es": "Elegía en do menor para violín y orquesta, compuesta entre 1829 y 1838. Conocida también como «Élégie sur la mort d’un objet chéri», se publicó en Leipzig por Hofmeister en 1838 en una versión para violín y piano. Esta página incluye además versiones para viola y para violonchelo.",
+        "it": "Elegia in do minore per violino e orchestra, composta tra il 1829 e il 1838. Nota anche come «Élégie sur la mort d’un objet chéri», fu pubblicata a Lipsia da Hofmeister nel 1838 in una versione per violino e pianoforte. Questa pagina comprende anche versioni per viola e per violoncello."
+      },
+      "titles": {
+        "de": "Elegie",
+        "fr": "Élégie",
+        "es": "Elegía",
+        "it": "Elegia"
+      }
+    },
+    "paganini-moses-fantasy": {
+      "original": "Mosè-Fantasia, MS 23",
+      "aliases": [
+        "モーゼ幻想曲",
+        "Moses Fantasy",
+        "Prayer from Moses in Egypt"
+      ],
+      "summary": {
+        "ja": "1818年に作曲された、ヴァイオリンと管弦楽のための変奏曲で、「ロッシーニの主題による変奏曲」とも呼ばれます。主題はロッシーニの歌劇《エジプトのモーゼ》の「祈り」で、ここに収めたハルトマン編の版は「G線だけで弾く華麗な変奏曲」と題しています。",
+        "en": "Variations for violin and orchestra, composed in 1818 and also known as “Variations on a Theme of Rossini”. The theme is the Prayer from Rossini’s opera Mosè in Egitto; Hartmann’s edition on this page is titled “Bravour variations on the G string alone”.",
+        "de": "Variationen für Violine und Orchester, komponiert 1818, auch „Variationen über ein Thema von Rossini“ genannt. Das Thema ist das Gebet aus Rossinis Oper „Mosè in Egitto“; Hartmanns Ausgabe auf dieser Seite trägt den Titel „Bravour variations on the G string alone“.",
+        "fr": "Variations pour violon et orchestre, composées en 1818 et connues aussi sous le titre « Variations sur un thème de Rossini ». Le thème est la prière de l’opéra de Rossini « Mosè in Egitto » ; l’édition de Hartmann proposée ici s’intitule « Bravour variations on the G string alone ».",
+        "es": "Variaciones para violín y orquesta, compuestas en 1818 y conocidas también como «Variaciones sobre un tema de Rossini». El tema es la plegaria de la ópera de Rossini «Mosè in Egitto»; la edición de Hartmann de esta página se titula «Bravour variations on the G string alone».",
+        "it": "Variazioni per violino e orchestra, composte nel 1818 e note anche come «Variazioni su un tema di Rossini». Il tema è la preghiera dall’opera di Rossini «Mosè in Egitto»; l’edizione di Hartmann in questa pagina s’intitola «Bravour variations on the G string alone»."
+      },
+      "titles": {
+        "de": "Moses-Fantasie",
+        "fr": "Fantaisie sur Moïse",
+        "es": "Fantasía sobre Moisés",
+        "it": "Fantasia sul Mosè"
+      }
+    },
+    "vieuxtemps-fantasia-appassionata-op35": {
+      "original": "Fantasia appassionata, Op. 35",
+      "aliases": [
+        "ファンタジア・アパッショナータ",
+        "Concertstück"
+      ],
+      "summary": {
+        "ja": "ヴァイオリンと管弦楽のための幻想曲で、「コンツェルトシュテュック」という別題があります。アレグロ・モデラート、ラルゴ、終曲「サルタレッラ」の3つの部分からなり、G. H. ブロションに献呈されています。",
+        "en": "A fantasia for violin and orchestra, also titled “Concertstück”. It has three sections, Allegro moderato, Largo and a finale, Saltarella, and is dedicated to G. H. Brochon.",
+        "de": "Eine Fantasie für Violine und Orchester, auch „Concertstück“ genannt. Sie hat drei Teile, Allegro moderato, Largo und ein Finale (Saltarella), und ist G. H. Brochon gewidmet.",
+        "fr": "Fantaisie pour violon et orchestre, appelée aussi « Concertstück ». Elle comprend trois sections, Allegro moderato, Largo et un finale, Saltarella, et est dédiée à G. H. Brochon.",
+        "es": "Fantasía para violín y orquesta, titulada también «Concertstück». Tiene tres secciones, Allegro moderato, Largo y un final, Saltarella, y está dedicada a G. H. Brochon.",
+        "it": "Fantasia per violino e orchestra, intitolata anche «Concertstück». Ha tre sezioni, Allegro moderato, Largo e un finale, Saltarella, ed è dedicata a G. H. Brochon."
+      }
+    },
+    "fiocco-pieces-violin-piano-bent-oneill": {
+      "original": "Pièces de clavecin, Op. 1 (Auswahl)",
+      "aliases": [
+        "フィオッコ アレグロ",
+        "Fiocco Allegro",
+        "Pièces du XVIIIme Siècle"
+      ],
+      "summary": {
+        "ja": "フィオッコの《クラヴサン曲集》Op.1（1730年ごろの出版とされる）から7曲を選び、アーサー・ベントとノーマン・オニールがヴァイオリンとピアノ用に編曲した曲集です。アリオーソ、ラ・レジェール、アレグロ、アルマンド、ラングレーズ、メヌエット、ラ・フランガントが入っています。",
+        "en": "Seven pieces chosen from Fiocco’s Pièces de clavecin, Op. 1 (thought to have been published around 1730), arranged for violin and piano by Arthur Bent and Norman O’Neill. The set contains Arioso, La Légère, Allegro, Allemande, L’Anglaise, Menuetto and La Fringante.",
+        "de": "Sieben Stücke aus Fioccos „Pièces de clavecin“ Op. 1 (vermutlich um 1730 erschienen), von Arthur Bent und Norman O’Neill für Violine und Klavier bearbeitet. Enthalten sind Arioso, La Légère, Allegro, Allemande, L’Anglaise, Menuetto und La Fringante.",
+        "fr": "Sept pièces tirées des « Pièces de clavecin », Op. 1, de Fiocco (publiées vers 1730, semble-t-il), arrangées pour violon et piano par Arthur Bent et Norman O’Neill. Le recueil contient Arioso, La Légère, Allegro, Allemande, L’Anglaise, Menuetto et La Fringante.",
+        "es": "Siete piezas escogidas de las «Pièces de clavecin», Op. 1, de Fiocco (publicadas, según se cree, hacia 1730), arregladas para violín y piano por Arthur Bent y Norman O’Neill. Incluye Arioso, La Légère, Allegro, Allemande, L’Anglaise, Menuetto y La Fringante.",
+        "it": "Sette pezzi scelti dalle «Pièces de clavecin», Op. 1, di Fiocco (pubblicate, si ritiene, intorno al 1730), arrangiati per violino e pianoforte da Arthur Bent e Norman O’Neill. La raccolta comprende Arioso, La Légère, Allegro, Allemande, L’Anglaise, Menuetto e La Fringante."
+      }
+    },
+    "veracini-violin-sonata-op2-8": {
+      "original": "Sonata accademica, Op. 2 No. 8",
+      "aliases": [
+        "ヴェラチーニ ソナタ ホ短調",
+        "Sonate accademiche"
+      ],
+      "summary": {
+        "ja": "1744年に出版された《12のソナタ・アカデミケ》Op.2 の第8番で、もとはヴァイオリンと通奏低音のための作品です。アレグロ、リトルネッロ（ラルゴ・エ・スタッカート）、ジーガの3楽章からなり、ここではジョゼフ・サルモンがピアノ伴奏を付けた版を収めています。",
+        "en": "No. 8 of the 12 Sonate accademiche, Op. 2, published in 1744 and originally for violin and continuo. It has three movements, Allegro, Ritornello (Largo e staccato) and Giga, and appears here with a piano accompaniment by Joseph Salmon.",
+        "de": "Nr. 8 der 1744 veröffentlichten „12 Sonate accademiche“ Op. 2, ursprünglich für Violine und Basso continuo. Sie hat drei Sätze, Allegro, Ritornello (Largo e staccato) und Giga, und erscheint hier mit einer Klavierbegleitung von Joseph Salmon.",
+        "fr": "N° 8 des « 12 Sonate accademiche », Op. 2, publiées en 1744, à l’origine pour violon et basse continue. Elle compte trois mouvements, Allegro, Ritornello (Largo e staccato) et Giga, et figure ici avec un accompagnement de piano de Joseph Salmon.",
+        "es": "N.º 8 de las «12 Sonate accademiche», Op. 2, publicadas en 1744, originalmente para violín y bajo continuo. Tiene tres movimientos, Allegro, Ritornello (Largo e staccato) y Giga, y se presenta aquí con un acompañamiento de piano de Joseph Salmon.",
+        "it": "N. 8 delle «12 Sonate accademiche», Op. 2, pubblicate nel 1744, in origine per violino e basso continuo. Ha tre movimenti, Allegro, Ritornello (Largo e staccato) e Giga, e compare qui con un accompagnamento pianistico di Joseph Salmon."
+      },
+      "titles": {
+        "de": "Violinsonate e-Moll",
+        "fr": "Sonate pour violon en mi mineur",
+        "es": "Sonata para violín en mi menor",
+        "it": "Sonata per violino in mi minore"
+      }
+    },
+    "eccles-sonata-g-minor": {
+      "original": "Sonata in G minor",
+      "aliases": [
+        "エクルズ ソナタ",
+        "Eccles Sonata",
+        "エックルズ ソナタ"
+      ],
+      "summary": {
+        "ja": "1720年の《ヴァイオリンと通奏低音のためのソナタ集 第1巻》に第11番として出版された4楽章のソナタです（原曲の楽章はグラーヴェ、クーラント、アダージョ、ヴィヴァーチェ）。エクルズの作とされていますが、IMSLP ではほかの作曲家の曲からの借用が指摘され、作者を疑う見方が紹介されています。",
+        "en": "A sonata in four movements, published in 1720 as No. 11 of the Premier livre de sonates a violon seul et la basse (the original movements are Grave, Courante, Adagio and Vivace). It is attributed to Eccles, but IMSLP notes borrowings from other composers and doubts about its authorship.",
+        "de": "Eine viersätzige Sonate, 1720 als Nr. 11 im „Premier livre de sonates a violon seul et la basse“ erschienen (die Sätze des Originals: Grave, Courante, Adagio, Vivace). Sie wird Eccles zugeschrieben, doch IMSLP verweist auf Entlehnungen aus Werken anderer Komponisten und auf Zweifel an der Urheberschaft.",
+        "fr": "Sonate en quatre mouvements, publiée en 1720 comme n° 11 du « Premier livre de sonates a violon seul et la basse » (mouvements de l’original : Grave, Courante, Adagio et Vivace). Elle est attribuée à Eccles, mais IMSLP signale des emprunts à d’autres compositeurs et des doutes sur sa paternité.",
+        "es": "Sonata en cuatro movimientos, publicada en 1720 como n.º 11 del «Premier livre de sonates a violon seul et la basse» (movimientos del original: Grave, Courante, Adagio y Vivace). Se atribuye a Eccles, pero IMSLP señala préstamos de otros compositores y dudas sobre su autoría.",
+        "it": "Sonata in quattro movimenti, pubblicata nel 1720 come n. 11 del «Premier livre de sonates a violon seul et la basse» (movimenti dell’originale: Grave, Courante, Adagio e Vivace). È attribuita a Eccles, ma IMSLP segnala prestiti da altri compositori e dubbi sulla paternità."
+      },
+      "titles": {
+        "de": "Sonate g-Moll",
+        "fr": "Sonate en sol mineur",
+        "es": "Sonata en sol menor",
+        "it": "Sonata in sol minore"
+      }
+    },
+    "godard-berceuse-de-jocelyn": {
+      "original": "Berceuse de Jocelyn",
+      "aliases": [
+        "ジョスランの子守歌",
+        "Berceuse from Jocelyn",
+        "Angels guard thee"
+      ],
+      "summary": {
+        "ja": "歌劇《ジョスラン》Op.100（1887年）の第2幕で歌われる子守歌「ああ、まだ目を覚まさないで」を、作曲者自身がヴァイオリンとピアノ、チェロとピアノ用に編曲したものです。英語では「Angels guard thee」の題でも出版されました。",
+        "en": "The Act II lullaby “Oh! ne t’éveille pas encore” from the opera Jocelyn, Op. 100 (1887), arranged by the composer for violin and piano and for cello and piano. It was also published in English as “Angels guard thee”.",
+        "de": "Das Wiegenlied „Oh! ne t’éveille pas encore“ aus dem 2. Akt der Oper „Jocelyn“ Op. 100 (1887), vom Komponisten für Violine und Klavier sowie für Violoncello und Klavier bearbeitet. Auf Englisch erschien es auch unter dem Titel „Angels guard thee“.",
+        "fr": "La berceuse « Oh ! ne t’éveille pas encore » de l’acte II de l’opéra « Jocelyn », Op. 100 (1887), arrangée par le compositeur pour violon et piano et pour violoncelle et piano. Elle fut aussi publiée en anglais sous le titre « Angels guard thee ».",
+        "es": "La canción de cuna «Oh! ne t’éveille pas encore» del acto II de la ópera «Jocelyn», Op. 100 (1887), arreglada por el compositor para violín y piano y para violonchelo y piano. También se publicó en inglés con el título «Angels guard thee».",
+        "it": "La ninna nanna «Oh! ne t’éveille pas encore» dall’atto II dell’opera «Jocelyn», Op. 100 (1887), arrangiata dal compositore per violino e pianoforte e per violoncello e pianoforte. Fu pubblicata anche in inglese con il titolo «Angels guard thee»."
+      },
+      "titles": {
+        "de": "Wiegenlied aus „Jocelyn“",
+        "fr": "Berceuse de Jocelyn",
+        "es": "Canción de cuna de Jocelyn",
+        "it": "Ninna nanna da Jocelyn"
+      }
+    },
+    "marais-rondeau-d-minor": {
+      "original": "Rondeau",
+      "aliases": [
+        "リュリのガヴォット",
+        "Gavotte (Lully)",
+        "Lully Gavotte"
+      ],
+      "summary": {
+        "ja": "1686年に出版されたマレの《ヴィオール曲集 第1巻》の第24曲で、もとはバス・ヴィオールと通奏低音のためのロンドーです。長く「リュリのガヴォット」の名で知られ、ここに収めた楽譜も「ガヴォット」と題しています。",
+        "en": "No. 24 of Marais’s Pièces de viole, Livre I, published in 1686, originally a rondeau for bass viol and continuo. It has long been known as “Lully’s Gavotte”, and the edition on this page is also titled “Gavotte”.",
+        "de": "Nr. 24 aus Marais’ „Pièces de viole“, Livre I, 1686 erschienen, ursprünglich ein Rondeau für Bassgambe und Basso continuo. Es ist seit Langem als „Gavotte von Lully“ bekannt, und auch die Ausgabe auf dieser Seite trägt den Titel „Gavotte“.",
+        "fr": "N° 24 des « Pièces de viole », Livre I, de Marais, publiées en 1686, à l’origine un rondeau pour basse de viole et basse continue. Longtemps connu sous le nom de « Gavotte de Lully », il porte aussi le titre « Gavotte » dans l’édition proposée ici.",
+        "es": "N.º 24 de las «Pièces de viole», Livre I, de Marais, publicadas en 1686, originalmente un rondó para viola da gamba bajo y bajo continuo. Durante mucho tiempo se conoció como «Gavota de Lully», y la edición de esta página también lo titula «Gavotte».",
+        "it": "N. 24 delle «Pièces de viole», Livre I, di Marais, pubblicate nel 1686, in origine un rondeau per viola da gamba basso e basso continuo. È noto da tempo come «Gavotta di Lully», e anche l’edizione in questa pagina lo intitola «Gavotte»."
+      },
+      "titles": {
+        "de": "Rondeau d-Moll",
+        "fr": "Rondeau en ré mineur",
+        "es": "Rondó en re menor",
+        "it": "Rondeau in re minore"
+      }
+    },
+    "popper-serenade-op54-2": {
+      "original": "Serenade, Op. 54 No. 2",
+      "aliases": [
+        "ポッパーのセレナード",
+        "Popper Serenade",
+        "Spanische Tänze"
+      ],
+      "summary": {
+        "ja": "1884年ごろに出版された、チェロとピアノのための《スペイン舞曲集》Op.54（全5曲）の第2曲です。第1・2曲はチェリストのアレクサンドル・ヴェルジビロヴィチに献呈されています。",
+        "en": "The second of the five Spanish Dances, Op. 54, for cello and piano, published around 1884. Nos. 1 and 2 are dedicated to the cellist Aleksandr Verzhbilovich.",
+        "de": "Der zweite der fünf Spanischen Tänze Op. 54 für Violoncello und Klavier, um 1884 veröffentlicht. Nr. 1 und 2 sind dem Cellisten Alexander Werschbilowitsch gewidmet.",
+        "fr": "Deuxième des cinq Danses espagnoles, Op. 54, pour violoncelle et piano, publiées vers 1884. Les n° 1 et 2 sont dédiés au violoncelliste Alexandre Wierzbilowicz.",
+        "es": "Segunda de las cinco Danzas españolas, Op. 54, para violonchelo y piano, publicadas hacia 1884. Los n.º 1 y 2 están dedicados al violonchelista Aleksandr Verzhbilóvich.",
+        "it": "Seconda delle cinque Danze spagnole, Op. 54, per violoncello e pianoforte, pubblicate intorno al 1884. I n. 1 e 2 sono dedicati al violoncellista Aleksandr Veržbilovič."
+      },
+      "titles": {
+        "de": "Serenade",
+        "fr": "Sérénade",
+        "es": "Serenata",
+        "it": "Serenata"
+      }
+    },
+    "romberg-cello-concerto-2-op3": {
+      "aliases": [
+        "ロンベルク 協奏曲第2番",
+        "Romberg Concerto No. 2"
+      ],
+      "summary": {
+        "ja": "アレグロ・マエストーソ、アンダンテ・グラツィオーソ、ロンド（テンポ・ディ・メヌエット）の3楽章からなるチェロ協奏曲で、シモン・シュナールに献呈されています。1808年より前にリショー社から出版されました。",
+        "en": "A cello concerto in three movements, Allegro maestoso, Andante grazioso and Rondo (Tempo di Minuetto), dedicated to Simon Chenard. It was published by Richault before 1808.",
+        "de": "Ein Violoncellokonzert in drei Sätzen, Allegro maestoso, Andante grazioso und Rondo (Tempo di Minuetto), Simon Chenard gewidmet. Es erschien vor 1808 bei Richault.",
+        "fr": "Concerto pour violoncelle en trois mouvements, Allegro maestoso, Andante grazioso et Rondo (Tempo di Minuetto), dédié à Simon Chenard. Il parut chez Richault avant 1808.",
+        "es": "Concierto para violonchelo en tres movimientos, Allegro maestoso, Andante grazioso y Rondó (Tempo di Minuetto), dedicado a Simon Chenard. Lo publicó Richault antes de 1808.",
+        "it": "Concerto per violoncello in tre movimenti, Allegro maestoso, Andante grazioso e Rondò (Tempo di Minuetto), dedicato a Simon Chenard. Fu pubblicato da Richault prima del 1808."
+      },
+      "titles": {
+        "de": "Violoncellokonzert Nr. 2",
+        "fr": "Concerto pour violoncelle n° 2",
+        "es": "Concierto para violonchelo n.º 2",
+        "it": "Concerto per violoncello n. 2"
+      }
+    },
+    "chopin-introduction-polonaise-brillante-op3": {
+      "original": "Introduction et Polonaise brillante, Op. 3",
+      "aliases": [
+        "ポロネーズ・ブリランテ",
+        "Polonaise brillante"
+      ],
+      "summary": {
+        "ja": "1829年10月に作曲されたチェロとピアノのための作品で、ラルゴの序奏とアラ・ポラッカのポロネーズからなります。1831年にウィーンのメケッティ社から出版され、ヨーゼフ・メルクに献呈されました。",
+        "en": "A work for cello and piano composed in October 1829, consisting of a Largo introduction and a polonaise marked Alla polacca. It was published by Pietro Mechetti in Vienna in 1831 and dedicated to Joseph Merk.",
+        "de": "Ein Werk für Violoncello und Klavier, komponiert im Oktober 1829, bestehend aus einer Largo-Einleitung und einer Polonaise (Alla polacca). Es erschien 1831 bei Pietro Mechetti in Wien und ist Joseph Merk gewidmet.",
+        "fr": "Œuvre pour violoncelle et piano composée en octobre 1829, formée d’une introduction Largo et d’une polonaise Alla polacca. Elle parut chez Pietro Mechetti à Vienne en 1831, avec une dédicace à Joseph Merk.",
+        "es": "Obra para violonchelo y piano compuesta en octubre de 1829, formada por una introducción Largo y una polonesa Alla polacca. Se publicó en Viena por Pietro Mechetti en 1831 y está dedicada a Joseph Merk.",
+        "it": "Opera per violoncello e pianoforte composta nell’ottobre 1829, formata da un’introduzione Largo e da una polacca Alla polacca. Fu pubblicata a Vienna da Pietro Mechetti nel 1831 con dedica a Joseph Merk."
+      },
+      "titles": {
+        "de": "Introduktion und Polonaise brillante",
+        "fr": "Introduction et Polonaise brillante",
+        "es": "Introducción y polonesa brillante",
+        "it": "Introduzione e polacca brillante"
+      }
+    },
+    "mendelssohn-lied-ohne-worte-op109": {
+      "original": "Lied ohne Worte, Op. 109",
+      "aliases": [
+        "無言歌 作品109",
+        "Song without Words",
+        "MWV Q 34"
+      ],
+      "summary": {
+        "ja": "1845年に作曲されたチェロとピアノのための無言歌で、リーズ・クリスティアーニに献呈されています。作曲者の没後、1868年にライプツィヒで出版されました。",
+        "en": "A song without words for cello and piano, composed in 1845 and dedicated to Lise Cristiani. It was published in Leipzig in 1868, after the composer’s death.",
+        "de": "Ein Lied ohne Worte für Violoncello und Klavier, komponiert 1845 und Lise Cristiani gewidmet. Es erschien 1868, nach dem Tod des Komponisten, in Leipzig.",
+        "fr": "Romance sans paroles pour violoncelle et piano, composée en 1845 et dédiée à Lise Cristiani. Elle parut à Leipzig en 1868, après la mort du compositeur.",
+        "es": "Canción sin palabras para violonchelo y piano, compuesta en 1845 y dedicada a Lise Cristiani. Se publicó en Leipzig en 1868, tras la muerte del compositor.",
+        "it": "Romanza senza parole per violoncello e pianoforte, composta nel 1845 e dedicata a Lise Cristiani. Fu pubblicata a Lipsia nel 1868, dopo la morte del compositore."
+      },
+      "titles": {
+        "de": "Lied ohne Worte",
+        "fr": "Romance sans paroles",
+        "es": "Canción sin palabras",
+        "it": "Romanza senza parole"
+      }
+    },
+    "joachim-hebrew-melodies-op9": {
+      "original": "Hebräische Melodien, Op. 9",
+      "aliases": [
+        "ヘブライの旋律",
+        "Hebrew Melodies",
+        "Jewish Melodies"
+      ],
+      "summary": {
+        "ja": "1855年に作曲・出版されたヴィオラとピアノのための3曲で、バイロンの詩による歌曲から受けた印象をもとにしています。ここではフィリップ・ロートによるチェロとピアノの編曲も収めています。",
+        "en": "Three pieces for viola and piano, composed and published in 1855 and inspired by Byron’s Hebrew Melodies. This page also includes Philipp Roth’s arrangement for cello and piano.",
+        "de": "Drei Stücke für Viola und Klavier, 1855 komponiert und veröffentlicht, „Nach Eindrücken der Byron’schen Gesänge“. Diese Seite enthält außerdem Philipp Roths Bearbeitung für Violoncello und Klavier.",
+        "fr": "Trois pièces pour alto et piano, composées et publiées en 1855, d’après les impressions laissées par les « Mélodies hébraïques » de Byron. Cette page propose aussi l’arrangement de Philipp Roth pour violoncelle et piano.",
+        "es": "Tres piezas para viola y piano, compuestas y publicadas en 1855, a partir de las impresiones de las «Melodías hebreas» de Byron. Esta página incluye también el arreglo de Philipp Roth para violonchelo y piano.",
+        "it": "Tre pezzi per viola e pianoforte, composti e pubblicati nel 1855, ispirati alle «Melodie ebraiche» di Byron. Questa pagina comprende anche l’arrangiamento di Philipp Roth per violoncello e pianoforte."
+      },
+      "titles": {
+        "de": "Hebräische Melodien",
+        "fr": "Mélodies hébraïques",
+        "es": "Melodías hebreas",
+        "it": "Melodie ebraiche"
+      }
+    },
+    "schumann-traumerei-op15-7": {
+      "original": "Träumerei op. 15 Nr. 7",
+      "aliases": [
+        "トロイメライ",
+        "夢",
+        "Träumerei",
+        "Traumerei",
+        "Dreaming"
+      ],
+      "summary": {
+        "ja": "ピアノのための小品集《子供の情景》Op.15（1838年作曲）の第7曲です。ここに載せるのは、ヴァイオリンとピアノ、チェロとピアノのために編曲した版です。",
+        "en": "The seventh piece of Kinderszenen, Op. 15, a set of short piano pieces composed in 1838. The editions here are arrangements for violin and piano and for cello and piano.",
+        "de": "Das siebte Stück der Kinderszenen op. 15, einer 1838 komponierten Sammlung kurzer Klavierstücke. Die Ausgaben hier sind Bearbeitungen für Violine und Klavier sowie für Violoncello und Klavier.",
+        "fr": "Septième pièce des Kinderszenen op. 15, recueil de courtes pièces pour piano composé en 1838. Les éditions proposées ici sont des arrangements pour violon et piano et pour violoncelle et piano.",
+        "es": "Séptima pieza de Kinderszenen op. 15, colección de piezas breves para piano compuesta en 1838. Las ediciones que se ofrecen aquí son arreglos para violín y piano y para violonchelo y piano.",
+        "it": "Settimo pezzo delle Kinderszenen op. 15, raccolta di brevi pezzi per pianoforte composta nel 1838. Le edizioni qui presenti sono trascrizioni per violino e pianoforte e per violoncello e pianoforte."
+      },
+      "titles": {
+        "de": "Träumerei op. 15 Nr. 7 (aus den Kinderszenen)",
+        "fr": "Träumerei op. 15 n° 7 (extrait des Scènes d’enfants)",
+        "es": "Träumerei op. 15 n.º 7 (de Escenas de niños)",
+        "it": "Träumerei op. 15 n. 7 (dalle Scene infantili)"
+      }
     }
   }
 }

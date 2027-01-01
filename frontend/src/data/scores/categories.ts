@@ -26,7 +26,7 @@ export type CategoryDef = {
  */
 function isSoloWithOrchestra(w: Work, solo: "violin" | "viola" | "cello"): boolean {
   if (w.scoring !== "solo-orchestra") return false;
-  const named = { violin: /ヴァイオリン協奏曲|ヴァイオリンのための協奏曲/, viola: /ヴィオラ協奏曲|ヴィオラのための協奏曲/, cello: /チェロ協奏曲/ }[solo];
+  const named = { violin: /ヴァイオリン協奏曲|ヴァイオリンのための協奏曲/, viola: /ヴィオラ協奏曲|ヴィオラのための協奏曲/, cello: /チェロ協奏曲|チェロのための協奏曲/ }[solo];
   return named.test(w.title.ja) || (w.instruments.includes(solo) && w.instruments.every((i) => i === solo || i === "piano"));
 }
 
@@ -140,12 +140,12 @@ export const categoryDefs: CategoryDef[] = [
     id: "viola",
     name: { ja: "ヴィオラ", en: "Viola", de: "Viola", fr: "Alto", es: "Viola", it: "Viola" },
     intro: {
-      ja: "ヴィオラが主役の作品です。今はヴィオラとピアノの曲を収録しています。",
-      en: "Works featuring the viola. The library currently holds pieces for viola and piano.",
-      de: "Werke mit der Viola im Mittelpunkt. Derzeit enthält die Bibliothek Stücke für Viola und Klavier.",
-      fr: "Œuvres mettant l’alto en vedette. La bibliothèque propose actuellement des pièces pour alto et piano.",
-      es: "Obras protagonizadas por la viola. Por ahora la biblioteca incluye piezas para viola y piano.",
-      it: "Opere con la viola protagonista. Al momento la biblioteca comprende brani per viola e pianoforte.",
+      ja: "ヴィオラが主役の作品です。無伴奏の曲と、ピアノとの曲があります。",
+      en: "Works featuring the viola: unaccompanied pieces and works with piano.",
+      de: "Werke mit der Viola im Mittelpunkt: Stücke ohne Begleitung und Werke mit Klavier.",
+      fr: "Œuvres mettant l’alto en vedette : pièces sans accompagnement et œuvres avec piano.",
+      es: "Obras protagonizadas por la viola: piezas sin acompañamiento y obras con piano.",
+      it: "Opere con la viola protagonista: brani senza accompagnamento e opere con pianoforte.",
     },
     match: (w) => hasScoring(w, "viola") || hasScoring(w, "viola-piano") || isSoloWithOrchestra(w, "viola"),
   },
@@ -175,7 +175,7 @@ export const categoryDefs: CategoryDef[] = [
     },
     match: (w) => w.genre === "etude",
   },
-  // ---- 2027-01-01 追加（docs/decisions/0043）。旧サイトの「楽譜倉庫」と同じ単位で探す人のためのページ。
+  // ---- 2027-01-01 追加（docs/decisions/0047）。旧サイトの「楽譜倉庫」と同じ単位で探す人のためのページ。
   // noAds: 広告枠の分野にはしない（作品ページの広告の分野も、noAds でない最初のカテゴリを使う）
   {
     id: "violin-concerto",

@@ -182,6 +182,7 @@ export const fr: Dictionary = {
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinq grenouilles sautent, une musique naît (appli en japonais).", cta: "Jouer", thumb: "Pyoko Minimal", alt: "Pyoko Minimal : cinq grenouilles sautent au bord de l’eau, la nuit" },
       pyokoMetro: { title: "Pyoko Metro", catchCopy: "Travaillez le contretemps avec six grenouilles (appli en japonais).", cta: "Essayer", thumb: "Pyoko Metro", alt: "Pyoko Metro : six grenouilles qui sautent, une par valeur de note" },
+      pyokoSynth: { title: "Pyoko Synth", catchCopy: "Un synthé pour superposer les sons (appli en japonais).", cta: "Jouer", thumb: "Pyoko Synth", alt: "Pyoko Synth : un personnage par forme d’onde, qui bouge avec le son" },
       metronome: { title: "Métronome", catchCopy: "Des tempos de 30 à 300 BPM, et un son pour s’accorder.", cta: "Essayer", thumb: "Métronome", alt: "Métronome affichant un tempo de 120" },
     },
   },

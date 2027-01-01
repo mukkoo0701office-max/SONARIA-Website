@@ -1,0 +1,47 @@
+/* 貯めた音（STRAURA で足した部分。tools/pyoko-synth/bank.css） */
+.st-bar{display:flex;justify-content:space-between;align-items:center}
+#toast{z-index:10}
+#st-stock{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;margin-right:max(10px,env(safe-area-inset-right));font-size:13px;background:var(--amb);border-color:var(--amb);color:#2a1a10}
+#st-stock b{font-weight:900;font-variant-numeric:tabular-nums;min-width:1.1em;text-align:center}
+#st-stock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#st-stock.pop{animation:stpop .45s}@keyframes stpop{40%{transform:scale(1.14)}}
+@media(max-height:680px) and (max-width:859px){#st-stock{min-height:30px}}
+.bk-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0;list-style:none;counter-reset:f}
+#sheet .bk-flow{padding:0;font-size:12px;line-height:1.4}
+.bk-flow li{counter-increment:f;border-radius:14px;background:var(--bg);padding:9px 8px 9px 10px}
+.bk-flow b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.bk-flow b::before{content:counter(f);display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--amb);color:#2a1a10;font-size:12px}
+.bk-list{display:grid;gap:6px;margin-bottom:12px}
+.bk-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 6px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line)}
+.bk-row>button{border:0;background:none;border-radius:12px}
+.bk-go{display:flex;align-items:center;gap:9px;text-align:left;padding:0 10px}
+.bk-go i{font-style:normal;font-size:12px;font-weight:900;color:var(--mut);font-variant-numeric:tabular-nums;min-width:1.6em}
+.bk-go span{overflow:hidden;text-overflow:ellipsis;flex:1}
+.bk-go svg{width:14px;height:14px;fill:var(--amb);flex:none}
+.bk-row.on{border-color:var(--amb)}
+.bk-more{padding:0;font-size:18px;letter-spacing:.05em;color:var(--mut)}
+.bk-sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px 8px}
+.bk-sub button{border-radius:11px;min-height:40px;font-size:13px;padding:0 11px}
+.bk-sub input{flex:1 1 150px}
+#sheet .bk-big{display:block;width:100%;min-height:58px;border-radius:18px;background:var(--amb);border-color:var(--amb);color:#2a1a10;font-size:17px;font-weight:900;line-height:1.25}
+.bk-big small{display:block;font-size:12px;font-weight:700;opacity:.8}
+.bk-big:disabled{opacity:.45}
+.bk-bar{height:14px;border-radius:99px;background:var(--well);overflow:hidden;margin:8px 0}.bk-bar i{display:block;height:100%;width:0;background:var(--amb);border-radius:99px}
+.bk-box{border-radius:16px;background:var(--bg);padding:12px;margin-bottom:10px}.bk-box strong{display:block;font-size:16px;font-weight:900;color:var(--ink);overflow-wrap:anywhere}
+#sheet .bk-box p:last-child{margin-bottom:0}
+.bk-two{display:flex;gap:6px;margin-top:10px}.bk-two>*{flex:1 1 0}
+a.bk-big{display:grid!important;place-items:center;text-decoration:none}
+#sheet details{border-top:1px solid var(--line);margin-top:12px}
+#sheet summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:14px;cursor:pointer;list-style:none}
+#sheet summary::-webkit-details-marker{display:none}
+#sheet summary::after{content:"＋";color:var(--mut)}#sheet details[open]>summary::after{content:"−"}
+#sheet summary:focus-visible{outline:3px solid var(--amb);outline-offset:2px;border-radius:8px}
+.bk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.bk-tabs button{min-height:38px;padding:0 11px;font-size:13px;border-radius:12px}
+#sheet ol.bk-how{margin:0 0 8px;padding-left:1.5em;font-size:14px;line-height:1.7;color:var(--ink)}
+.bk-set{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700}
+.bk-set>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}.bk-set button{min-height:42px;padding:0 4px;font-size:13px;border-radius:11px;line-height:1.25;white-space:normal}
+/* スマホの横向き：帯が左の端に縦に立つので、数だけを見せる */
+@media(min-width:480px) and (min-aspect-ratio:6/5) and (max-height:500px){
+.st-bar{flex-direction:column}.st-bar a{flex:1 1 0;height:auto}
+#st-stock{flex-direction:column;gap:1px;width:40px;padding:6px 0;margin:0 2px max(8px,env(safe-area-inset-bottom));border-radius:14px}
+}

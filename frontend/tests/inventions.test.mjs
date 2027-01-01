@@ -1,5 +1,5 @@
-// 管理人のページの「発明品」と、アプリの写し（/play/pyoko-minimal/・/play/pyoko-metro/。docs/decisions/0039・0040）の保護テスト。
-// 写しは tools/pyoko-minimal/sync.py と tools/pyoko-metro/sync.py が作る
+// 管理人のページの「発明品」と、アプリの写し（/play/pyoko-minimal/・/play/pyoko-metro/・/play/pyoko-synth/。docs/decisions/0039・0040・0043）の保護テスト。
+// 写しは tools/pyoko-minimal/sync.py・tools/pyoko-metro/sync.py・tools/pyoko-synth/sync.py が作る
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -20,10 +20,11 @@ const openApp = (name) => {
 };
 const minimal = openApp("pyoko-minimal");
 const metro = openApp("pyoko-metro");
-const apps = [minimal, metro];
+const synth = openApp("pyoko-synth");
+const apps = [minimal, metro, synth];
 
-test("発明品は、ぴょこミニマル → ぴょこメトロ → メトロノームの順", () => {
-  assert.deepEqual(inventions.map((v) => v.key), ["pyokoMinimal", "pyokoMetro", "metronome"]);
+test("発明品は、ぴょこミニマル → ぴょこメトロ → ぴょこシンセ → メトロノームの順", () => {
+  assert.deepEqual(inventions.map((v) => v.key), ["pyokoMinimal", "pyokoMetro", "pyokoSynth", "metronome"]);
 });
 
 test("画像と小窓がすべてあり、文言が 6 言語にすべてある", () => {
@@ -48,7 +49,7 @@ test("行き先のページと見出しがある", () => {
 
 test("アプリの画面は日本語だけなので、日本語以外の説明にその旨がある", () => {
   for (const [locale, word] of Object.entries({ en: "in Japanese", de: "auf Japanisch", fr: "en japonais", es: "en japonés", it: "in giapponese" })) {
-    for (const key of ["pyokoMinimal", "pyokoMetro"]) assert.ok(locales[locale].inventions.items[key].catchCopy.includes(word), `${locale} ${key}`);
+    for (const key of ["pyokoMinimal", "pyokoMetro", "pyokoSynth"]) assert.ok(locales[locale].inventions.items[key].catchCopy.includes(word), `${locale} ${key}`);
   }
 });
 
@@ -85,4 +86,13 @@ test("ぴょこメトロは、4分の4の8分・16分・3連を裏拍だけに�
   for (const at of ["s:'8分',at:1/2,ev:1", "s:'16分',at:3/4,ev:1", "s:'3連',at:2/3,ev:1"]) assert.ok(metro.html.includes(at), at);
   assert.ok(metro.html.includes("LO=30,HI=260"));
   assert.ok(metro.html.includes('id="vol"'), "全体の音量のつまみが無い");
+});
+
+test("ぴょこシンセは、戻る帯のぶん高さを詰め、音色は見る人の端末の中だけに残す", () => {
+  assert.ok(synth.html.includes("body.st{--bar:45px;--h:calc(100dvh - var(--bar))}"), "帯のぶんの高さの調整が無い");
+  assert.ok(synth.html.includes("body.st .app{height:var(--h)}"), "アプリの高さを詰めていない");
+  assert.ok(synth.html.includes("const KEY='pyoko-synth-v1';"), "保存の鍵が変わった");
+  assert.ok(synth.html.includes('<div id="keys" role="group" aria-label="鍵盤">'), "鍵盤が無い");
+  assert.ok(synth.html.includes('<button id="rand">新しい音を作る</button>'), "「新しい音を作る」が無い");
+  assert.deepEqual(synth.files.filter((f) => /\.(mp3|m4a|wav|ogg)$/.test(f)), [], "音声のファイルは持たない");
 });

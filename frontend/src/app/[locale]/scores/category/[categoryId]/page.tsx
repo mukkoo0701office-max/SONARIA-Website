@@ -16,7 +16,7 @@ import { tr, isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 // 編成別・曲種別のカテゴリページ（catalog.ts の categories から自動生成）。
-// 2027-01-01（docs/decisions/0043）: 作曲家ごとの見出し・選び方の入口・そろっているパート・ほかのカテゴリへのリンクを足した。
+// 2027-01-01（docs/decisions/0047）: 作曲家ごとの見出し・選び方の入口・そろっているパート・ほかのカテゴリへのリンクを足した。
 // 英語ページは、英語ページのある作品が MIN_CATEGORY_WORKS 件以上あるカテゴリだけ作る。
 
 type Params = { locale: string; categoryId: string };
@@ -38,7 +38,6 @@ function load(p: Params) {
   if (!cat || !categoryLocales(cat.id).includes(p.locale)) return null;
   return { locale: p.locale, cat };
 }
-
 
 // 作曲家ごとの見出しに分けるのは、作品と作曲家がこの数以上のときだけ（少ないと見出しばかりになる）
 const GROUP_MIN_WORKS = 12;

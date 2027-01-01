@@ -1,4 +1,4 @@
-// 楽譜のカテゴリページ（まとめのページ。docs/decisions/0043）。公開中の作品のデータで確かめる
+// 楽譜のカテゴリページ（まとめのページ。docs/decisions/0047）。公開中の作品のデータで確かめる
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -43,6 +43,7 @@ test("チェロ・ヴィオラに、伴奏のパート譜があるだけの曲�
   for (const id of ["mozart-oboe-concerto", "handel-concerti-grossi-op6"]) assert.ok(!cello.includes(id), id);
   const viola = inCat("viola").map((w) => w.id);
   assert.ok(viola.includes("brahms-viola-sonata-1"));
+  assert.ok(viola.includes("reger-viola-suites-op131d")); // 説明文の「無伴奏の曲と、ピアノとの曲」に当たる作品がある
   assert.ok(!viola.includes("vivaldi-concerto-two-violins-rv522"));
   assert.ok(inCat("violin-pieces").some((w) => w.id === "mozart-rondo-k373"));
 });

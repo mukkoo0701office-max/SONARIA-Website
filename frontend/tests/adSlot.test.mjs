@@ -155,7 +155,7 @@ test("申込フォーム: 画像を受けない・受付中で料金があると
   // 分野は楽譜ライブラリの 11 分野。サーバー（AD_CATEGORIES）と同じ一覧
   assert.match(read("../src/app/[locale]/business/web/ads/apply/page.tsx"), /adCategoryDefs\.map\(\(c\) => \(\{ id: c\.id, name: c\.name\.ja \}\)\)/);
   assert.deepEqual(adCategoryDefs.map((c) => c.id), [...AD_CATEGORIES]);
-  // 作品ページの広告の分野も、広告の分野でないカテゴリ（noAds。docs/decisions/0043）を飛ばす
+  // 作品ページの広告の分野も、広告の分野でないカテゴリ（noAds。docs/decisions/0047）を飛ばす
   assert.match(read("../src/app/[locale]/scores/[workId]/page.tsx"), /category=\{workCategories\.find\(\(cat\) => !cat\.noAds\)\?\.id \?\? null\}/);
 });
 
