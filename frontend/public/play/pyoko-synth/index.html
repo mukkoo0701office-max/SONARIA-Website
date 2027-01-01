@@ -962,8 +962,8 @@ ${S.user.length ? `<div class="bk-list">${rows}</div>` : '<div class="bk-box"><s
 ${gone ? `<div class="bk-box"><p style="margin:0">「${esc(gone.p.name)}」をけした</p><div class="bk-two"><button data-do="undo">もとにもどす</button></div></div>` : ''}<div id="bk-foot">${foot()}</div>
 <details id="bk-d1"${showHow || made ? ' open' : ''}><summary>音楽ソフトでの使い方</summary>${how()}</details>
 <details id="bk-d2"${showSet ? ' open' : ''}><summary>くわしく決める</summary>
-${pick('kind', 'ファイルの形', [['sf2', '1つのファイル<br>（SF2）'], ['zip', 'SFZ と WAV<br>（ZIP）']])}${pick('echo', 'ひびき', [[1, '入れる'], [0, '入れない']])}${pick('a4', 'ラの高さ', [[440, '440'], [442, '442'], ...(S.a4 !== 440 && S.a4 !== 442 ? [[S.a4, S.a4]] : [])])}${pick('step', '細かさ', [[3, 'きれい'], [6, 'かるい']])}
-<p>ひびき：ディレイとリバーブ。入れないと、ソフトの側で好きなひびきを足せる。<br>ラの高さ：ふつうの音楽ソフトは 440。<br>細かさ：「きれい」は 3鍵ごと、「かるい」は 6鍵ごとに音を取る。<br>入る物：48kHz・ステレオ・低いドから高いドまで 7オクターブ（外側の鍵盤も鳴る）。のばす音は切れ目なく続く。強弱つき。</p></details>
+${pick('kind', '形', [['sf2', '1つのファイル<br>（SF2）'], ['zip', 'SFZ と WAV<br>（ZIP）']])}${pick('echo', 'ひびき', [[1, '入れる'], [0, '入れない']])}${pick('a4', 'ラの高さ', [[440, '440'], [442, '442'], ...(S.a4 !== 440 && S.a4 !== 442 ? [[S.a4, S.a4]] : [])])}${pick('step', '細かさ', [[3, 'きれい'], [6, 'かるい']])}
+<p>形：SF2 を読めないソフトには「SFZ と WAV」。<br>ひびき：ディレイとリバーブ。入れないと、ソフトの側で好きなひびきを足せる。<br>ラの高さ：ふつうの音楽ソフトは 440。<br>細かさ：「きれい」は 3鍵ごと、「かるい」は 6鍵ごとに音を取る。<br>入る物：48kHz・ステレオ・低いドから高いドまで 7オクターブ（外側の鍵盤も鳴る）。のばす音は切れ目なく続く。強弱つき。</p></details>
 <p style="margin-top:10px">音は、この端末の中だけに残る。大事な音は、落としておくと安心。シンセのつまみは、落とした後は動かせない。</p>`, '貯めた音');
     d.scrollTop = top; if (was) back = from && from.isConnected ? from : pill; /* 書き直しただけのときは、とじた後に戻る先を変えない */
     wire(d); paint()
