@@ -1,0 +1,33 @@
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 __VERSION__。このファイルは直接編集しない） -->
+<meta name="description" content="__DESCRIPTION__">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../icons/favicon-96.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script src="straura-ga.js"></script>
+<style>
+/*__FACES__*/
+/* 戻る帯のぶん、アプリの高さを詰める（アプリは画面の高さを使い切る作りなので、詰めないと下の鍵盤がはみ出す）。
+   波形・つまみの段・鍵盤の高さは、元は画面の高さの割合で決まる。割合はそのままに、帯を除いた高さ（--h）から取り直す。
+   こうしないと、帯のぶんがすべてキャラクターの絵から引かれて、絵がつぶれる。数字は元の CSS と同じ（sync.py が、元に同じ数字があるかを確かめる） */
+body.st{--bar:45px;--h:calc(100dvh - var(--bar))}
+body.st .app{height:var(--h)}
+body.st #scope{height:clamp(34px,calc(var(--h)*.06),64px)}
+body.st .pages{height:clamp(196px,calc(var(--h)*.31),280px)}
+body.st #keys{height:clamp(78px,calc(var(--h)*.14),124px)}
+@media(min-width:860px){body.st #scope{height:clamp(50px,calc(var(--h)*.08),84px)}body.st .pages{height:clamp(220px,calc(var(--h)*.3),340px)}body.st #keys{height:clamp(110px,calc(var(--h)*.17),160px)}}
+.st-bar{border-bottom:1px solid var(--line)}
+.st-bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 max(12px,2vw,env(safe-area-inset-left));color:var(--mut);font-size:14px;font-weight:700;text-decoration:none}
+.st-bar a:hover{color:var(--ink)}
+.st-bar a:focus-visible{outline:3px solid var(--amb);outline-offset:-3px}
+/* 低い画面：帯を低くし、つまみの段を 24px だけ低くして、キャラクターの絵の高さを残す */
+@media(max-height:680px) and (max-width:859px){body.st{--bar:37px}.st-bar a{min-height:36px}body.st .pages{height:calc(clamp(196px,31dvh,280px) - 24px)}}
+/* スマホの横向き：高さが足りないので、帯を左の端に縦に置く（矢印だけを見せる） */
+@media(min-width:480px) and (min-aspect-ratio:6/5) and (max-height:500px){
+body.st{--bar:0px;display:flex}
+body.st .app{flex:1 1 0;margin:0}
+.st-bar{flex:none;border-bottom:0;border-right:1px solid var(--line);padding-left:env(safe-area-inset-left)}
+.st-bar a{width:44px;height:100%;padding:0;justify-content:center}
+.st-bar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+</style>
+<!-- STRAURA: ここまで -->
