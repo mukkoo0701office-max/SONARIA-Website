@@ -20,7 +20,6 @@ import type { BankAccount, NextAction, InquiryBox,
   PdfAccessPolicy,
   PdfDownloadEvent,
   ReplyTemplate,
-  RevenueEntry,
   SuspiciousClient,
   TeacherApplication,
   TeacherApplicationStatus,
@@ -58,6 +57,7 @@ export type RepositoryKind = "demo" | "server";
 export type InquiryPatch = Partial<Pick<Inquiry, "readState" | "replyState" | "caseStatus" | "scheduledAt" | "dueDate" | "dueTime" | "quote" | "payment" | "internalMemo">>;
 
 import type { LessonRepo } from "./lessons/types";
+import type { RevenueRepo } from "./revenue/repo";
 import type { SalesProduct } from "@/lib/salesFunnel";
 
 export type TrafficTotals = { pageviews: number; visitors: number; daily: { date: string; pageviews: number; visitors: number }[] };
@@ -227,7 +227,8 @@ export interface AdminRepository {
   /** 確認待ちの写真を見るための短時間の URL（非公開のバケット） */
   teacherPhotoPreviewUrl(path: string): Promise<string>;
 
-  listRevenue(): Promise<RevenueEntry[]>;
+  /** 月ごとの収益（決定 0042） */
+  revenue: RevenueRepo;
 
   listAnalytics(fromISO: string, toISO: string): Promise<AnalyticsMetric[]>;
   /** 流入元・デバイス・国の上位 10 件（訪問者）。期間を渡さなければ直近 30 日（supabase/functions/analytics の既定） */
