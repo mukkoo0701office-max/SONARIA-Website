@@ -1,0 +1,31 @@
+# 受け入れ前の作品の IMSLP の記載（作品ページの情報と、手元のファイル番号の版）を集めて、同じブランチにコミットする。
+# 読むのは IMSLP の API だけ（3 秒おき）。PDF は取らない。このブランチでだけ動く
+name: Score prep facts (IMSLP)
+on:
+  push:
+    branches: [claude/score-prep-179882047824846]
+    paths:
+      - "tools/score-acquisition/imslp_page_facts.py"
+      - "docs/score-acquisition/prep-20270102/spec.json"
+      - ".github/workflows/score-prep-facts.yml"
+permissions:
+  contents: write
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4
+      - run: python -u tools/score-acquisition/imslp_page_facts.py --spec docs/score-acquisition/prep-20270102/spec.json --out docs/score-acquisition/prep-20270102/facts.json
+      - name: Commit results
+        if: always()
+        run: |
+          [ -f docs/score-acquisition/prep-20270102/facts.json ] || exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add docs/score-acquisition/prep-20270102/facts.json
+          git diff --cached --quiet || (git commit -q -m "受け入れ前の作品の IMSLP の記載" && git pull -q --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME})

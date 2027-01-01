@@ -1,0 +1,4193 @@
+[
+{
+"key": "rest-000",
+"ja": "グリーグ／ヴァイオリン・ソナタ第1番 ヘ長調 Op.8",
+"composerId": "grieg",
+"cat": "Grieg, Edvard",
+"op": "8",
+"words": "Violin Sonata No.1",
+"nums": [
+"1075076",
+"1075077"
+]
+},
+{
+"key": "rest-001",
+"ja": "サラサーテ／スペイン舞曲 Op.23-1「プライェーラ」（ピアノ譜はサパテアードと2曲入り）",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "23",
+"words": "Spanish Dances Playera",
+"nums": [
+"774632",
+"774633"
+]
+},
+{
+"key": "rest-002",
+"ja": "サラサーテ／スペイン舞曲 Op.26-7「ビート」",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "26",
+"words": "Spanish Dances Vito",
+"nums": [
+"233153",
+"233152"
+]
+},
+{
+"key": "rest-003",
+"ja": "サラサーテ／スペイン舞曲 Op.26-8「ハバネラ」",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "26",
+"words": "Spanish Dances Habanera",
+"nums": [
+"668586",
+"668587"
+]
+},
+{
+"key": "rest-004",
+"ja": "エルンスト／エレジー Op.10（Vn・Va・Vc とピアノ）",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "10",
+"words": "Elegie",
+"nums": [
+"220367",
+"220368",
+"222232",
+"222233",
+"590171"
+]
+},
+{
+"key": "rest-005",
+"ja": "パガニーニ／「モーゼ」幻想曲（ヴァイオリンとピアノ）",
+"composerId": "paganini",
+"cat": "Paganini, Niccolò",
+"op": "",
+"words": "Moses Mosè Introduction Variations Dal tuo stellato soglio MS 23",
+"nums": [
+"583236",
+"583238"
+]
+},
+{
+"key": "rest-006",
+"ja": "ヴュータン／熱情的幻想曲 Op.35（ヴァイオリンとピアノ）",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "35",
+"words": "Fantasia appassionata",
+"nums": [
+"183880",
+"183881"
+]
+},
+{
+"key": "rest-007",
+"ja": "フィオッコ／アレグロほか（18世紀の7つの小品・ヴァイオリンとピアノ）",
+"composerId": "fiocco",
+"cat": "Fiocco, Joseph-Hector",
+"op": "",
+"words": "Pièces de Clavecin Allegro",
+"nums": [
+"465800",
+"465801"
+]
+},
+{
+"key": "rest-008",
+"ja": "ヴェラチーニ／ヴァイオリン・ソナタ ホ短調 Op.2-8",
+"composerId": "veracini",
+"cat": "Veracini, Francesco Maria",
+"op": "2",
+"words": "Sonate accademiche",
+"nums": [
+"468043"
+]
+},
+{
+"key": "rest-009",
+"ja": "エクルズ／ソナタ ト短調（Va・Vc とピアノ）",
+"composerId": "eccles",
+"cat": "Eccles, Henry",
+"op": "",
+"words": "Violin Sonata G minor",
+"nums": [
+"23778",
+"1043853",
+"1043854"
+]
+},
+{
+"key": "rest-010",
+"ja": "ゴダール／ジョスランの子守歌（Vn・Vc とピアノ）",
+"composerId": "godard",
+"cat": "Godard, Benjamin",
+"op": "",
+"words": "Jocelyn Op.100",
+"nums": [
+"501640",
+"644092",
+"575971",
+"575972"
+]
+},
+{
+"key": "rest-011",
+"ja": "バッハ／G線上のアリア に Vn・Va・Vc とピアノの版を足す",
+"composerId": "bach",
+"cat": "Bach, Johann Sebastian",
+"op": "",
+"words": "Orchestral Suite No.3 BWV 1068 Air",
+"nums": [
+"187115",
+"185748",
+"320110",
+"731997"
+]
+},
+{
+"key": "rest-012",
+"ja": "シューマン／子供の情景 に トロイメライの Vn・Vc とピアノの版を足す",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "15",
+"words": "Kinderszenen",
+"nums": [
+"399330",
+"22881"
+]
+},
+{
+"key": "rest-013",
+"ja": "マレ（リュリの作と伝わる）／ロンドー ニ短調（チェロとピアノ）",
+"composerId": "lully",
+"cat": "Lully, Jean-Baptiste",
+"op": "",
+"words": "Rondeau gavotte",
+"nums": [
+"22949"
+]
+},
+{
+"key": "rest-014",
+"ja": "シューベルト／アヴェ・マリア にチェロ版を足す",
+"composerId": "schubert",
+"cat": "Schubert, Franz",
+"op": "",
+"words": "Ellens Gesang III D.839 Ave Maria",
+"nums": [
+"25364"
+]
+},
+{
+"key": "rest-015",
+"ja": "ポッパー／セレナード Op.54-2（チェロとピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "54",
+"words": "Spanish Dances Serenade",
+"nums": [
+"59319"
+]
+},
+{
+"key": "rest-016",
+"ja": "ロンベルク／チェロ協奏曲第2番 Op.3（チェロとピアノ）",
+"composerId": "romberg",
+"cat": "Romberg, Bernhard",
+"op": "3",
+"words": "Cello Concerto No.2",
+"nums": [
+"908315",
+"908314"
+]
+},
+{
+"key": "rest-017",
+"ja": "ショパン／序奏と華麗なるポロネーズ Op.3（チェロとピアノ）",
+"composerId": "chopin",
+"cat": "Chopin, Frédéric",
+"op": "3",
+"words": "Introduction and Polonaise brillante",
+"nums": [
+"70781",
+"70782"
+]
+},
+{
+"key": "rest-018",
+"ja": "メンデルスゾーン／無言歌 Op.109（チェロとピアノ）",
+"composerId": "mendelssohn",
+"cat": "Mendelssohn, Felix",
+"op": "109",
+"words": "Lied ohne Worte",
+"nums": [
+"268308",
+"268309"
+]
+},
+{
+"key": "rest-019",
+"ja": "ヨアヒム／ヘブライの旋律 Op.9（Va・Vc とピアノ）",
+"composerId": "joachim",
+"cat": "Joachim, Joseph",
+"op": "9",
+"words": "Hebrew Melodies",
+"nums": [
+"17975",
+"64739",
+"64740"
+]
+},
+{
+"key": "rest-020",
+"ja": "ファン・ゴーエンス／スケルツォ Op.12-2（チェロとピアノ）",
+"composerId": "vangoens",
+"cat": "Goens, Daniël van",
+"op": "12",
+"words": "Scherzo Romance",
+"nums": [
+"20798"
+]
+},
+{
+"key": "rest-021",
+"ja": "ドビュッシー：ベルガマスク組曲 に「月の光」のヴァイオリンとピアノの版（ルーラン編）を足す",
+"composerId": "debussy",
+"cat": "Debussy, Claude",
+"op": "",
+"words": "Suite bergamasque",
+"nums": [
+"544199",
+"698097"
+]
+},
+{
+"key": "rest-022",
+"ja": "ドビュッシー：子供の領分 に「ゴリウォーグのケークウォーク」のヴァイオリンとピアノの版（ショワネル編）を足す",
+"composerId": "debussy",
+"cat": "Debussy, Claude",
+"op": "",
+"words": "Children's Corner",
+"nums": [
+"454333",
+"454334"
+]
+},
+{
+"key": "rest-023",
+"ja": "ドビュッシー／亜麻色の髪の乙女（ハルトマン編・ヴァイオリンとピアノ）",
+"composerId": "debussy",
+"cat": "Debussy, Claude",
+"op": "",
+"words": "Préludes Livre 1 fille aux cheveux de lin",
+"nums": [
+"24862"
+]
+},
+{
+"key": "rest-024",
+"ja": "ドビュッシー／ミンストレル（作曲者のヴァイオリンとピアノの版）",
+"composerId": "debussy",
+"cat": "Debussy, Claude",
+"op": "",
+"words": "Préludes Livre 1 Minstrels",
+"nums": [
+"85252"
+]
+},
+{
+"key": "rest-025",
+"ja": "ドビュッシー／小舟にて（Vn・Vc とピアノ）",
+"composerId": "debussy",
+"cat": "Debussy, Claude",
+"op": "",
+"words": "Petite Suite En bateau",
+"nums": [
+"454327",
+"454328",
+"671957"
+]
+},
+{
+"key": "rest-026",
+"ja": "シューマン／夕べの歌 Op.85-12（Vn・Vc とピアノ）",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "85",
+"words": "Klavierstücke Abendlied",
+"nums": [
+"314012",
+"33394",
+"33393"
+]
+},
+{
+"key": "rest-027",
+"ja": "シューベルト／セレナード D.957-4（ゴルターマン編・チェロとピアノ）",
+"composerId": "schubert",
+"cat": "Schubert, Franz",
+"op": "",
+"words": "Schwanengesang D.957 Ständchen",
+"nums": [
+"25366"
+]
+},
+{
+"key": "rest-028",
+"ja": "ショパン：3つの夜想曲 Op.9 に 第2番の Vn・Vc とピアノの版を足す",
+"composerId": "chopin",
+"cat": "Chopin, Frédéric",
+"op": "9",
+"words": "Nocturnes",
+"nums": [
+"985540",
+"985541",
+"924777"
+]
+},
+{
+"key": "rest-029",
+"ja": "グルック／メロディ（ズガンバーティ、ヴィルヘルミ編・ヴァイオリンとピアノ）",
+"composerId": "gluck",
+"cat": "Gluck, Christoph Willibald",
+"op": "",
+"words": "Orfeo ed Euridice Wq.30 Orphée et Eurydice Melodie",
+"nums": [
+"299814",
+"299815"
+]
+},
+{
+"key": "rest-030",
+"ja": "グリーグ／ソルヴェイグの歌（ソーレ編・ヴァイオリンとピアノ）",
+"composerId": "grieg",
+"cat": "Grieg, Edvard",
+"op": "55",
+"words": "Peer Gynt Suite No.2 Solveig",
+"nums": [
+"458151"
+]
+},
+{
+"key": "rest-031",
+"ja": "グリーグ／ノットゥルノ Op.54-4（ジット編・ヴァイオリンとピアノ）",
+"composerId": "grieg",
+"cat": "Grieg, Edvard",
+"op": "54",
+"words": "Lyric Pieces Notturno",
+"nums": [
+"90521",
+"90522"
+]
+},
+{
+"key": "rest-032",
+"ja": "イザイ／悲劇的な詩 Op.12（ヴァイオリンとピアノ）",
+"composerId": "ysaye",
+"cat": "Ysaÿe, Eugène",
+"op": "12",
+"words": "Poème élégiaque",
+"nums": [
+"36631",
+"36632"
+]
+},
+{
+"key": "rest-033",
+"ja": "ピエルネ／ヴァイオリン・ソナタ Op.36",
+"composerId": "pierne",
+"cat": "Pierné, Gabriel",
+"op": "36",
+"words": "Violin Sonata",
+"nums": [
+"244141",
+"244142"
+]
+},
+{
+"key": "rest-034",
+"ja": "シマノフスキ／神話 Op.30",
+"composerId": "szymanowski",
+"cat": "Szymanowski, Karol",
+"op": "30",
+"words": "Mythes",
+"nums": [
+"26227",
+"26226"
+]
+},
+{
+"key": "rest-035",
+"ja": "シマノフスキ／夜想曲とタランテラ Op.28",
+"composerId": "szymanowski",
+"cat": "Szymanowski, Karol",
+"op": "28",
+"words": "Nocturne and Tarantella",
+"nums": [
+"244151"
+]
+},
+{
+"key": "rest-036",
+"ja": "ニールセン／ヴァイオリン・ソナタ第1番 Op.9",
+"composerId": "nielsen",
+"cat": "Nielsen, Carl",
+"op": "9",
+"words": "Violin Sonata No.1",
+"nums": [
+"283757"
+]
+},
+{
+"key": "rest-037",
+"ja": "フバイ／チャールダーシュの情景 第3番「マロシュの流れ」Op.18",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "18",
+"words": "Scènes de la csárda No.3 Maros",
+"nums": [
+"141367",
+"113715"
+]
+},
+{
+"key": "rest-038",
+"ja": "フバイ／チャールダーシュの情景 第12番 Op.83",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "83",
+"words": "Scènes de la csárda No.12",
+"nums": [
+"672521",
+"672522"
+]
+},
+{
+"key": "rest-039",
+"ja": "スメタナ／わが故郷より（Sitt 編・短くした版）",
+"composerId": "smetana",
+"cat": "Smetana, Bedřich",
+"op": "",
+"words": "From the Homeland Z domoviny JB 1:118",
+"nums": [
+"930574",
+"930575"
+]
+},
+{
+"key": "rest-040",
+"ja": "ダヴィドフ／チェロ協奏曲第1番 Op.5（チェロとピアノ）",
+"composerId": "davydov",
+"cat": "Davydov, Karl",
+"op": "5",
+"words": "Cello Concerto No.1",
+"nums": [
+"23256",
+"23257"
+]
+},
+{
+"key": "rest-041",
+"ja": "ヴァレンティーニ／チェロ・ソナタ ホ長調（ピアッティ編）",
+"composerId": "valentini",
+"cat": "Valentini, Giuseppe",
+"op": "8",
+"words": "Allettamenti Sonata",
+"nums": [
+"138963",
+"138964"
+]
+},
+{
+"key": "rest-042",
+"ja": "ロカテッリ／チェロ・ソナタ ニ長調（ピアッティ編）",
+"composerId": "locatelli",
+"cat": "Locatelli, Pietro Antonio",
+"op": "6",
+"words": "Violin Sonatas",
+"nums": [
+"225282",
+"225281"
+]
+},
+{
+"key": "rest-043",
+"ja": "シューマン／民謡風の5つの小品 Op.102（Vc・Vn とピアノ）",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "102",
+"words": "Stücke im Volkston",
+"nums": [
+"70964",
+"70965",
+"327256",
+"327257"
+]
+},
+{
+"key": "rest-044",
+"ja": "メンデルスゾーン／協奏的変奏曲 Op.17（チェロとピアノ）",
+"composerId": "mendelssohn",
+"cat": "Mendelssohn, Felix",
+"op": "17",
+"words": "Variations concertantes",
+"nums": [
+"268405",
+"268406"
+]
+},
+{
+"key": "rest-045",
+"ja": "ショパン、フランショーム／「悪魔のロベール」の主題による協奏的大二重奏曲（チェロとピアノ）",
+"composerId": "chopin",
+"cat": "Chopin, Frédéric",
+"op": "",
+"words": "Grand duo concertant Robert le diable",
+"nums": [
+"115721",
+"115722"
+]
+},
+{
+"key": "rest-046",
+"ja": "バッハ／ヴァイオリンとチェンバロのためのソナタ BWV1014〜1019（全6曲）",
+"composerId": "bach",
+"cat": "Bach, Johann Sebastian",
+"op": "",
+"words": "Violin Sonatas BWV 1014-1019",
+"nums": [
+"478588",
+"478589"
+]
+},
+{
+"key": "rest-047",
+"ja": "ヘンデル／ヴァイオリン・ソナタ集（ジット編・全2巻）",
+"composerId": "handel",
+"cat": "Handel, George Frideric",
+"op": "",
+"words": "Violin Sonata Sonatas",
+"nums": [
+"648232",
+"648077",
+"930180",
+"930181"
+]
+},
+{
+"key": "rest-048",
+"ja": "シューベルト／幻想曲 ハ長調 D.934（ヴィルヘルミ編・演奏会用の自由な編曲）",
+"composerId": "schubert",
+"cat": "Schubert, Franz",
+"op": "",
+"words": "Fantasie in C major D.934",
+"nums": [
+"335871",
+"335872"
+]
+},
+{
+"key": "rest-049",
+"ja": "ノヴァーチェク／無窮動",
+"composerId": "novacek",
+"cat": "Nováček, Ottokar",
+"op": "5",
+"words": "Concert Caprices Perpetuum mobile",
+"nums": [
+"336084",
+"336085"
+]
+},
+{
+"key": "rest-050",
+"ja": "ブラガ／天使のセレナード（ヴァイオリンまたはチェロとピアノ）",
+"composerId": "braga",
+"cat": "Braga, Gaetano",
+"op": "",
+"words": "Leggenda valacca Angel's Serenade",
+"nums": [
+"24849"
+]
+},
+{
+"key": "rest-051",
+"ja": "フランツ・シューベルト（ドレスデン）／蜜蜂 Op.13-9",
+"composerId": "schubert-dresden",
+"cat": "Schubert, François",
+"op": "13",
+"words": "Bagatelles abeille",
+"nums": [
+"215194",
+"215195",
+"141878",
+"141879"
+]
+},
+{
+"key": "rest-052",
+"ja": "デイル／幻想曲 Op.4（ヴィオラとピアノ）",
+"composerId": "dale",
+"cat": "Dale, Benjamin",
+"op": "4",
+"words": "Phantasy",
+"nums": [
+"123430",
+"123431"
+]
+},
+{
+"key": "rest-053",
+"ja": "ブリッジ／チェロ・ソナタ",
+"composerId": "bridge",
+"cat": "Bridge, Frank",
+"op": "",
+"words": "Cello Sonata",
+"nums": [
+"65001",
+"65002"
+]
+},
+{
+"key": "rest-054",
+"ja": "ディーリアス／ヴァイオリン・ソナタ第1番",
+"composerId": "delius",
+"cat": "Delius, Frederick",
+"op": "",
+"words": "Violin Sonata No.1",
+"nums": [
+"11600"
+]
+},
+{
+"key": "rest-055",
+"ja": "ディーリアス／ヴァイオリン・ソナタ第2番",
+"composerId": "delius",
+"cat": "Delius, Frederick",
+"op": "",
+"words": "Violin Sonata No.2",
+"nums": [
+"603882"
+]
+},
+{
+"key": "rest-056",
+"ja": "ディーリアス／チェロ・ソナタ",
+"composerId": "delius",
+"cat": "Delius, Frederick",
+"op": "",
+"words": "Cello Sonata",
+"nums": [
+"18576"
+]
+},
+{
+"key": "rest-057",
+"ja": "ディーリアス／伝説曲（ヴァイオリンとピアノ）",
+"composerId": "delius",
+"cat": "Delius, Frederick",
+"op": "",
+"words": "Légende",
+"nums": [
+"279516",
+"279517"
+]
+},
+{
+"key": "rest-058",
+"ja": "コールリッジ＝テイラー／バラード Op.4（ヴァイオリンとピアノ）",
+"composerId": "coleridge-taylor",
+"cat": "Coleridge-Taylor, Samuel",
+"op": "4",
+"words": "Ballade",
+"nums": [
+"76307",
+"76308"
+]
+},
+{
+"key": "rest-059",
+"ja": "パッヘルベル／カノン ニ長調 に 原曲の編成（3つのヴァイオリンと通奏低音・ジーグつき）の版を足す",
+"composerId": "pachelbel",
+"cat": "Pachelbel, Johann",
+"op": "",
+"words": "Canon and Gigue in D major P.37",
+"nums": [
+"44549",
+"83324",
+"919846",
+"919847",
+"919848"
+]
+},
+{
+"key": "rest-060",
+"ja": "ヘンデル／トリオ・ソナタ ヘ長調 HWV401（2つのヴァイオリン、チェロとピアノ）",
+"composerId": "handel",
+"cat": "Handel, George Frideric",
+"op": "",
+"words": "Trio Sonata in F major HWV 401",
+"nums": [
+"275225",
+"275226",
+"275227",
+"275228"
+]
+},
+{
+"key": "rest-061",
+"ja": "ジット／2つのヴァイオリンとピアノのための小協奏曲 Op.133",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "133",
+"words": "Concertino",
+"nums": [
+"187012",
+"187013",
+"187014"
+]
+},
+{
+"key": "rest-062",
+"ja": "レーガー／無伴奏チェロ組曲 Op.131c（全3曲）",
+"composerId": "reger",
+"cat": "Reger, Max",
+"op": "131c",
+"words": "Cello Suites",
+"nums": [
+"25723",
+"25724",
+"25725"
+]
+},
+{
+"key": "rest-063",
+"ja": "レーガー／無伴奏ヴァイオリン・ソナタ Op.91 第1〜6番",
+"composerId": "reger",
+"cat": "Reger, Max",
+"op": "91",
+"words": "Violin Sonatas",
+"nums": [
+"153299",
+"153300",
+"153301"
+]
+},
+{
+"key": "rest-064",
+"ja": "レーガー／無伴奏ヴァイオリンのための前奏曲とフーガ Op.117 第1巻（第1〜4番）",
+"composerId": "reger",
+"cat": "Reger, Max",
+"op": "117",
+"words": "Preludes and Fugues",
+"nums": [
+"53863"
+]
+},
+{
+"key": "rest-065",
+"ja": "エルンスト／6つの多声練習曲（第6番「夏の名残のバラ」を含む・無伴奏ヴァイオリン）",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "",
+"words": "Polyphonic Studies Etudes",
+"nums": [
+"524190"
+]
+},
+{
+"key": "rest-066",
+"ja": "シュポーア／ヴァイオリンとヴィオラのための二重奏曲 Op.13",
+"composerId": "spohr",
+"cat": "Spohr, Louis",
+"op": "13",
+"words": "Duo Violin Viola",
+"nums": [
+"519063",
+"519064"
+]
+},
+{
+"key": "rest-067",
+"ja": "ハルヴォルセン／サラバンドと変奏（ヘンデルの主題による・ヴァイオリンとヴィオラ）",
+"composerId": "halvorsen",
+"cat": "Halvorsen, Johan",
+"op": "",
+"words": "Sarabande con Variazioni",
+"nums": [
+"45745",
+"45747"
+]
+},
+{
+"key": "rest-068",
+"ja": "ラロ／ヴァイオリン協奏曲 ヘ長調 Op.20",
+"composerId": "lalo",
+"cat": "Lalo, Édouard",
+"op": "20",
+"words": "Violin Concerto",
+"nums": [
+"261745",
+"261746"
+]
+},
+{
+"key": "rest-069",
+"ja": "ゴルトマルク／ヴァイオリン協奏曲 イ短調 Op.28",
+"composerId": "goldmark",
+"cat": "Goldmark, Karl",
+"op": "28",
+"words": "Violin Concerto",
+"nums": [
+"15307"
+]
+},
+{
+"key": "rest-070",
+"ja": "ベリオ／ヴァイオリン協奏曲第7番 Op.76",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "76",
+"words": "Violin Concerto No.7",
+"nums": [
+"320099",
+"320098"
+]
+},
+{
+"key": "rest-071",
+"ja": "ベリオ／ヴァイオリン協奏曲第2番 Op.32",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "32",
+"words": "Violin Concerto No.2",
+"nums": [
+"39027"
+]
+},
+{
+"key": "rest-072",
+"ja": "ブルッフ／ヴァイオリン協奏曲第3番 Op.58",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "58",
+"words": "Violin Concerto No.3",
+"nums": [
+"45603",
+"45604"
+]
+},
+{
+"key": "rest-073",
+"ja": "アレンスキー／ヴァイオリン協奏曲 Op.54",
+"composerId": "arensky",
+"cat": "Arensky, Anton",
+"op": "54",
+"words": "Violin Concerto",
+"nums": [
+"107534",
+"107535"
+]
+},
+{
+"key": "rest-074",
+"ja": "カルウォヴィチ／ヴァイオリン協奏曲 Op.8",
+"composerId": "karlowicz",
+"cat": "Karłowicz, Mieczysław",
+"op": "8",
+"words": "Violin Concerto",
+"nums": [
+"171139",
+"171140"
+]
+},
+{
+"key": "rest-075",
+"ja": "ヨアヒム／ハンガリー風協奏曲 Op.11",
+"composerId": "joachim",
+"cat": "Joachim, Joseph",
+"op": "11",
+"words": "Violin Concerto No.2 Hungarian",
+"nums": [
+"199046",
+"199047"
+]
+},
+{
+"key": "rest-076",
+"ja": "パガニーニ／ヴァイオリン協奏曲第2番 Op.7",
+"composerId": "paganini",
+"cat": "Paganini, Niccolò",
+"op": "7",
+"words": "Violin Concerto No.2",
+"nums": [
+"774279",
+"774280"
+]
+},
+{
+"key": "rest-077",
+"ja": "ヴュータン／ヴァイオリン協奏曲第1番 Op.10",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "10",
+"words": "Violin Concerto No.1",
+"nums": [
+"218621",
+"218622"
+]
+},
+{
+"key": "rest-078",
+"ja": "シュポーア／ヴァイオリン協奏曲第9番 Op.55",
+"composerId": "spohr",
+"cat": "Spohr, Louis",
+"op": "55",
+"words": "Violin Concerto No.9",
+"nums": [
+"239724",
+"239725"
+]
+},
+{
+"key": "rest-079",
+"ja": "シュポーア／ヴァイオリン協奏曲第2番 Op.2",
+"composerId": "spohr",
+"cat": "Spohr, Louis",
+"op": "2",
+"words": "Violin Concerto No.2",
+"nums": [
+"322041",
+"322042"
+]
+},
+{
+"key": "rest-080",
+"ja": "サン＝サーンス／ヴァイオリン協奏曲第1番 Op.20",
+"composerId": "saint-saens",
+"cat": "Saint-Saëns, Camille",
+"op": "20",
+"words": "Violin Concerto No.1",
+"nums": [
+"298444",
+"298445"
+]
+},
+{
+"key": "rest-081",
+"ja": "フォルクマン／チェロ協奏曲 Op.33",
+"composerId": "volkmann",
+"cat": "Volkmann, Robert",
+"op": "33",
+"words": "Cello Concerto",
+"nums": [
+"22922",
+"22923"
+]
+},
+{
+"key": "rest-082",
+"ja": "ダルベール／チェロ協奏曲 Op.20",
+"composerId": "dalbert",
+"cat": "Albert, Eugen d'",
+"op": "20",
+"words": "Cello Concerto",
+"nums": [
+"58956",
+"58957"
+]
+},
+{
+"key": "rest-083",
+"ja": "ジット／小協奏曲 イ短調 Op.28（ヴァイオリンとピアノ）",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "28",
+"words": "Concertino",
+"nums": [
+"218580",
+"218581"
+]
+},
+{
+"key": "rest-084",
+"ja": "ジット／小協奏曲 ホ短調 Op.31（ヴァイオリンとピアノ）",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "31",
+"words": "Concertino",
+"nums": [
+"199802",
+"199803"
+]
+},
+{
+"key": "rest-085",
+"ja": "ジット／小協奏曲 イ短調 Op.70（ヴァイオリンとピアノ）",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "70",
+"words": "Concertino",
+"nums": [
+"501956"
+]
+},
+{
+"key": "rest-086",
+"ja": "ジット／小協奏曲 イ短調 Op.93（ヴァイオリンとピアノ）",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "93",
+"words": "Concertino",
+"nums": [
+"458799",
+"458798"
+]
+},
+{
+"key": "rest-087",
+"ja": "ダンクラ／6つのエール・ヴァリエ 第1集 Op.89",
+"composerId": "dancla",
+"cat": "Dancla, Charles",
+"op": "89",
+"words": "Airs variés",
+"nums": [
+"04588",
+"04589"
+]
+},
+{
+"key": "rest-088",
+"ja": "ブルーメンシュテンゲル／24の練習曲 Op.33（ヴァイオリン）",
+"composerId": "blumenstengel",
+"cat": "Blumenstengel, Albrecht",
+"op": "33",
+"words": "Studies Etudes",
+"nums": [
+"344648"
+]
+},
+{
+"key": "rest-089",
+"ja": "パラシュコ／20のヴィオラ練習曲 Op.36",
+"composerId": "palaschko",
+"cat": "Palaschko, Johannes",
+"op": "36",
+"words": "Studien Viola",
+"nums": [
+"111587"
+]
+},
+{
+"key": "rest-090",
+"ja": "パラシュコ／10のヴィオラ練習曲 Op.49",
+"composerId": "palaschko",
+"cat": "Palaschko, Johannes",
+"op": "49",
+"words": "Studien Viola",
+"nums": [
+"111586"
+]
+},
+{
+"key": "rest-091",
+"ja": "パラシュコ／24のやさしい旋律的ヴィオラ練習曲 Op.86",
+"composerId": "palaschko",
+"cat": "Palaschko, Johannes",
+"op": "86",
+"words": "Studien Viola",
+"nums": [
+"171847"
+]
+},
+{
+"key": "rest-092",
+"ja": "ジット／実用ヴィオラ教本",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "",
+"words": "Praktische Bratschenschule Viola Method",
+"nums": [
+"106909"
+]
+},
+{
+"key": "rest-093",
+"ja": "クンマー／10の旋律的練習曲 Op.57（チェロ）",
+"composerId": "kummer",
+"cat": "Kummer, Friedrich August",
+"op": "57",
+"words": "Etudes mélodiques Cello",
+"nums": [
+"26125"
+]
+},
+{
+"key": "rest-094",
+"ja": "クンマー／8つの練習曲 Op.106（チェロ）",
+"composerId": "kummer",
+"cat": "Kummer, Friedrich August",
+"op": "106",
+"words": "Studies Etudes Cello",
+"nums": [
+"924857"
+]
+},
+{
+"key": "rest-095",
+"ja": "マザス／練習曲 Op.36（第1〜3巻）",
+"composerId": "mazas",
+"cat": "Mazas, Jacques Féréol",
+"op": "36",
+"words": "Etudes",
+"nums": [
+"300630",
+"300632",
+"303012"
+]
+},
+{
+"key": "rest-096",
+"ja": "ドント／24の準備練習曲 Op.37",
+"composerId": "dont",
+"cat": "Dont, Jakob",
+"op": "37",
+"words": "Studies Preparatory",
+"nums": [
+"90456"
+]
+},
+{
+"key": "rest-097",
+"ja": "フィオリロ／36の練習曲 Op.3",
+"composerId": "fiorillo",
+"cat": "Fiorillo, Federigo",
+"op": "3",
+"words": "Caprices Etudes",
+"nums": [
+"331561"
+]
+},
+{
+"key": "rest-098",
+"ja": "ガヴィニエ／24のマチネ",
+"composerId": "gavinies",
+"cat": "Gaviniès, Pierre",
+"op": "",
+"words": "Matinées",
+"nums": [
+"522404"
+]
+},
+{
+"key": "rest-099",
+"ja": "セヴシック／ポジション移動と音階の準備練習 Op.8",
+"composerId": "sevcik",
+"cat": "Ševčík, Otakar",
+"op": "8",
+"words": "Shifting",
+"nums": [
+"237833"
+]
+},
+{
+"key": "rest-100",
+"ja": "セヴシック／重音の準備練習 Op.9",
+"composerId": "sevcik",
+"cat": "Ševčík, Otakar",
+"op": "9",
+"words": "Double-Stops",
+"nums": [
+"87054"
+]
+},
+{
+"key": "rest-101",
+"ja": "フリマリー／音階練習",
+"composerId": "hrimaly",
+"cat": "Hřímalý, Jan",
+"op": "",
+"words": "Scale Studies Tonleiterstudien",
+"nums": [
+"460365"
+]
+},
+{
+"key": "rest-102",
+"ja": "ダンクラ／運指の練習 Op.74",
+"composerId": "dancla",
+"cat": "Dancla, Charles",
+"op": "74",
+"words": "School of Mechanism",
+"nums": [
+"586370"
+]
+},
+{
+"key": "rest-103",
+"ja": "ホーマン／実用ヴァイオリン教本（第1〜5巻）",
+"composerId": "hohmann",
+"cat": "Hohmann, Christian Heinrich",
+"op": "",
+"words": "Practical Violin Method Praktische Violinschule",
+"nums": [
+"514403"
+]
+},
+{
+"key": "rest-104",
+"ja": "ベリオ／ヴァイオリン教本 Op.102（第1部）",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "102",
+"words": "Méthode de violon",
+"nums": [
+"86782"
+]
+},
+{
+"key": "rest-105",
+"ja": "カンパニョーリ／41のカプリス Op.22（ヴィオラ）",
+"composerId": "campagnoli",
+"cat": "Campagnoli, Bartolomeo",
+"op": "22",
+"words": "Caprices Viola",
+"nums": [
+"176485"
+]
+},
+{
+"key": "rest-106",
+"ja": "ホフマイスター／12の練習曲（ヴィオラ）",
+"composerId": "hoffmeister",
+"cat": "Hoffmeister, Franz Anton",
+"op": "",
+"words": "Viola Etudes Studies",
+"nums": [
+"26872"
+]
+},
+{
+"key": "rest-107",
+"ja": "クロイツェル／42の練習曲 にヴィオラ版を足す",
+"composerId": "kreutzer",
+"cat": "Kreutzer, Rodolphe",
+"op": "",
+"words": "Etudes ou caprices",
+"nums": [
+"29340"
+]
+},
+{
+"key": "rest-108",
+"ja": "デュポール／21の練習曲",
+"composerId": "duport",
+"cat": "Duport, Jean-Louis",
+"op": "",
+"words": "Etudes Cello",
+"nums": [
+"237091"
+]
+},
+{
+"key": "rest-109",
+"ja": "ポッパー／高等チェロ教本 Op.73",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "73",
+"words": "High School of Cello Playing",
+"nums": [
+"59073"
+]
+},
+{
+"key": "rest-110",
+"ja": "フランショーム／12のカプリス Op.7",
+"composerId": "franchomme",
+"cat": "Franchomme, Auguste",
+"op": "7",
+"words": "Caprices",
+"nums": [
+"25373"
+]
+},
+{
+"key": "rest-111",
+"ja": "グリュッツマッハー／日々の練習 Op.67",
+"composerId": "grutzmacher",
+"cat": "Grützmacher, Friedrich",
+"op": "67",
+"words": "Tägliche Übungen",
+"nums": [
+"19713"
+]
+},
+{
+"key": "rest-112",
+"ja": "グリュッツマッハー／24の練習曲 Op.38",
+"composerId": "grutzmacher",
+"cat": "Grützmacher, Friedrich",
+"op": "38",
+"words": "Technologie Violoncellspiels",
+"nums": [
+"23374",
+"23375"
+]
+},
+{
+"key": "rest-113",
+"ja": "ピアッティ／12のカプリス Op.25",
+"composerId": "piatti",
+"cat": "Piatti, Alfredo",
+"op": "25",
+"words": "Caprices",
+"nums": [
+"219464"
+]
+},
+{
+"key": "rest-114",
+"ja": "リー／40のやさしい練習曲 Op.70",
+"composerId": "lee",
+"cat": "Lee, Sebastian",
+"op": "70",
+"words": "Etudes Melodic",
+"nums": [
+"924858"
+]
+},
+{
+"key": "rest-115",
+"ja": "メルク／20の練習曲 Op.11",
+"composerId": "merk",
+"cat": "Merk, Joseph",
+"op": "11",
+"words": "Etudes",
+"nums": [
+"86922"
+]
+},
+{
+"key": "rest-116",
+"ja": "プレイエル／6つの小さな二重奏曲 Op.8（2つのヴァイオリン）",
+"composerId": "pleyel",
+"cat": "Pleyel, Ignaz",
+"op": "8",
+"words": "Duos Violins",
+"nums": [
+"484876"
+]
+},
+{
+"key": "rest-117",
+"ja": "マザス／二重奏曲 Op.38 第1〜12番（2つのヴァイオリン）",
+"composerId": "mazas",
+"cat": "Mazas, Jacques Féréol",
+"op": "38",
+"words": "Duos",
+"nums": [
+"42491",
+"42492",
+"42493",
+"42494",
+"42495",
+"42496",
+"24097",
+"24098",
+"24099",
+"24102",
+"24100",
+"24101"
+]
+},
+{
+"key": "rest-118",
+"ja": "シュポーア／3つの二重奏曲 Op.67（2つのヴァイオリン）",
+"composerId": "spohr",
+"cat": "Spohr, Louis",
+"op": "67",
+"words": "Duets Violins",
+"nums": [
+"518846",
+"518847"
+]
+},
+{
+"key": "rest-119",
+"ja": "ヴィエニャフスキ／エチュード・カプリス Op.18（2つのヴァイオリン）",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "18",
+"words": "Etudes-Caprices",
+"nums": [
+"236741",
+"236742"
+]
+},
+{
+"key": "rest-120",
+"ja": "グリエール／8つの小品 Op.39（ヴァイオリンとチェロ）",
+"composerId": "gliere",
+"cat": "Glière, Reinhold",
+"op": "39",
+"words": "Pieces",
+"nums": [
+"100704"
+]
+},
+{
+"key": "rest-121",
+"ja": "カリヴォダ／3つの二重奏曲 Op.116（2つのヴァイオリン）",
+"composerId": "kalliwoda",
+"cat": "Kalliwoda, Johann Wenzel",
+"op": "116",
+"words": "Duos",
+"nums": [
+"484655"
+]
+},
+{
+"key": "rest-122",
+"ja": "ダーヴィト編／ヴァイオリン演奏の高等学校（バロックと古典の名曲20曲・全2巻）",
+"composerId": "david",
+"cat": "David, Ferdinand",
+"op": "",
+"words": "Hohe Schule des Violinspiels",
+"nums": [
+"343567",
+"343568",
+"343570",
+"343571"
+]
+},
+{
+"key": "rest-123",
+"ja": "モファット編／室内ソナタ集（18世紀のヴァイオリン・ソナタ26曲）",
+"composerId": "moffat",
+"cat": "Moffat, Alfred",
+"op": "",
+"words": "Meister-Schule der alten Zeit Kammersonaten",
+"nums": [
+"251515",
+"251516",
+"251517"
+]
+},
+{
+"key": "rest-124",
+"ja": "ヘルマン編／古典名曲集（ヴァイオリンとピアノ）第1・3巻",
+"composerId": "hermann",
+"cat": "Hermann, Friedrich",
+"op": "",
+"words": "Klassische Stücke Classical Pieces Violin",
+"nums": [
+"252651",
+"252652",
+"232121",
+"232122"
+]
+},
+{
+"key": "rest-125",
+"ja": "ヘルマン編／古典名曲集（チェロとピアノ）第1巻",
+"composerId": "hermann",
+"cat": "Hermann, Friedrich",
+"op": "",
+"words": "Klassische Stücke Classical Pieces Cello",
+"nums": [
+"252344",
+"252345"
+]
+},
+{
+"key": "rest-126",
+"ja": "ローデ／ヴァイオリン協奏曲第4番 Op.6",
+"composerId": "rode",
+"cat": "Rode, Pierre",
+"op": "6",
+"words": "Violin Concerto No.4",
+"nums": [
+"393113"
+]
+},
+{
+"key": "rest-127",
+"ja": "ローデ／ヴァイオリン協奏曲第6番 Op.8",
+"composerId": "rode",
+"cat": "Rode, Pierre",
+"op": "8",
+"words": "Violin Concerto No.6",
+"nums": [
+"75411",
+"75412"
+]
+},
+{
+"key": "rest-128",
+"ja": "ローデ／ヴァイオリン協奏曲第11番 Op.23",
+"composerId": "rode",
+"cat": "Rode, Pierre",
+"op": "23",
+"words": "Violin Concerto No.11",
+"nums": [
+"105611",
+"105612"
+]
+},
+{
+"key": "rest-129",
+"ja": "クロイツェル／ヴァイオリン協奏曲第12番",
+"composerId": "kreutzer",
+"cat": "Kreutzer, Rodolphe",
+"op": "",
+"words": "Violin Concerto No.12",
+"nums": [
+"112210",
+"112211"
+]
+},
+{
+"key": "rest-130",
+"ja": "クロイツェル／ヴァイオリン協奏曲第18番",
+"composerId": "kreutzer",
+"cat": "Kreutzer, Rodolphe",
+"op": "",
+"words": "Violin Concerto No.18",
+"nums": [
+"228465",
+"228464"
+]
+},
+{
+"key": "rest-131",
+"ja": "ヴィオッティ／ヴァイオリン協奏曲第24番",
+"composerId": "viotti",
+"cat": "Viotti, Giovanni Battista",
+"op": "",
+"words": "Violin Concerto No.24",
+"nums": [
+"13302"
+]
+},
+{
+"key": "rest-132",
+"ja": "ヴィオッティ／ヴァイオリン協奏曲第29番",
+"composerId": "viotti",
+"cat": "Viotti, Giovanni Battista",
+"op": "",
+"words": "Violin Concerto No.29",
+"nums": [
+"928953",
+"928954"
+]
+},
+{
+"key": "new-000",
+"ja": "チャイコフスキー／憂鬱なセレナード Op.26（ヴァイオリンとピアノ）",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "26",
+"words": "Sérénade mélancolique, Op. 26",
+"nums": [
+"01740"
+]
+},
+{
+"key": "new-001",
+"ja": "チャイコフスキー／ワルツ・スケルツォ Op.34（ヴァイオリンとピアノ）",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "34",
+"words": "Valse-Scherzo, Op. 34",
+"nums": [
+"415040",
+"415041"
+]
+},
+{
+"key": "new-002",
+"ja": "ヴィエニャフスキ／モスクワの思い出 Op.6（ヴァイオリンとピアノ）",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "6",
+"words": "Souvenir de Moscou, Op. 6",
+"nums": [
+"45401",
+"131260"
+]
+},
+{
+"key": "new-003",
+"ja": "ドヴォルザーク／ロマンス Op.11（ヴァイオリンとピアノ）",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "11",
+"words": "Romance, Op. 11",
+"nums": [
+"768776",
+"768777"
+]
+},
+{
+"key": "new-004",
+"ja": "ブルッフ／ロマンス Op.85（ヴィオラとピアノ）",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "85",
+"words": "Romance, Op. 85",
+"nums": [
+"05329",
+"05330"
+]
+},
+{
+"key": "new-005",
+"ja": "ポッパー／ハンガリー狂詩曲 Op.68（チェロとピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "68",
+"words": "Hungarian Rhapsody, Op. 68",
+"nums": [
+"25531",
+"25532"
+]
+},
+{
+"key": "new-006",
+"ja": "サン＝サーンス／アレグロ・アパッショナート Op.43（チェロとピアノ）",
+"composerId": "saint-saens",
+"cat": "Saint-Saëns, Camille",
+"op": "43",
+"words": "Allegro appassionato, Op. 43",
+"nums": [
+"262486",
+"262487"
+]
+},
+{
+"key": "new-007",
+"ja": "サラサーテ／スペイン舞曲 Op.22（アンダルシアのロマンス・ナバーラのホタ）",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "22",
+"words": "Spanish Dances, Op. 22 (Romanza andaluza, Jota navarra)",
+"nums": [
+"774630",
+"774631"
+]
+},
+{
+"key": "new-008",
+"ja": "サラサーテ／バスク奇想曲 Op.24",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "24",
+"words": "Caprice basque, Op. 24",
+"nums": [
+"519347",
+"519348"
+]
+},
+{
+"key": "new-009",
+"ja": "ヴィエニャフスキ／「ファウスト」の主題による華麗な幻想曲 Op.20",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "20",
+"words": "Fantaisie brillante on Themes from Gounod’s “Faust”, Op. 20",
+"nums": [
+"681940",
+"681941"
+]
+},
+{
+"key": "new-010",
+"ja": "ヴィエニャフスキ／2つのマズルカ Op.19（オベルタス・村の楽士）",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "19",
+"words": "Two Mazurkas, Op. 19 (Obertass, Le ménétrier)",
+"nums": [
+"230219",
+"230220"
+]
+},
+{
+"key": "new-011",
+"ja": "ヴィエニャフスキ／カプリッチョ・ワルツ Op.7",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "7",
+"words": "Capriccio-Valse, Op. 7",
+"nums": [
+"220389",
+"220390"
+]
+},
+{
+"key": "new-012",
+"ja": "バッツィーニ／妖精の踊り Op.25",
+"composerId": "bazzini",
+"cat": "Bazzini, Antonio",
+"op": "25",
+"words": "La ronde des lutins, Op. 25",
+"nums": [
+"168253",
+"168254"
+]
+},
+{
+"key": "new-013",
+"ja": "フバイ／チャールダーシュの情景 第4番「ヘイレ・カティ」Op.32",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "32",
+"words": "Scènes de la csárda No. 4 “Hejre Kati”, Op. 32",
+"nums": [
+"773606",
+"773607"
+]
+},
+{
+"key": "new-014",
+"ja": "グラズノフ／瞑想曲 Op.32",
+"composerId": "glazunov",
+"cat": "Glazunov, Aleksandr",
+"op": "32",
+"words": "Méditation, Op. 32",
+"nums": [
+"199728",
+"199729"
+]
+},
+{
+"key": "new-015",
+"ja": "フォーレ／子守歌 Op.16",
+"composerId": "faure",
+"cat": "Fauré, Gabriel",
+"op": "16",
+"words": "Berceuse, Op. 16",
+"nums": [
+"689056",
+"689077"
+]
+},
+{
+"key": "new-016",
+"ja": "ショーソン／詩曲 Op.25（ヴァイオリンとピアノ）",
+"composerId": "chausson",
+"cat": "Chausson, Ernest",
+"op": "25",
+"words": "Poème, Op. 25",
+"nums": [
+"04199"
+]
+},
+{
+"key": "new-017",
+"ja": "ラヴェル／ツィガーヌ（ヴァイオリンとピアノ）",
+"composerId": "ravel",
+"cat": "Ravel, Maurice",
+"op": "",
+"words": "Tzigane",
+"nums": [
+"01611"
+]
+},
+{
+"key": "new-018",
+"ja": "ヤナーチェク／ヴァイオリン・ソナタ",
+"composerId": "janacek",
+"cat": "Janáček, Leoš",
+"op": "",
+"words": "Violin Sonata",
+"nums": [
+"166576",
+"166577"
+]
+},
+{
+"key": "new-019",
+"ja": "スーク／4つの小品 Op.17 より第1・2番",
+"composerId": "suk",
+"cat": "Suk, Josef",
+"op": "17",
+"words": "Four Pieces, Op. 17: Nos. 1 and 2",
+"nums": [
+"143226",
+"143221",
+"143223",
+"143222"
+]
+},
+{
+"key": "new-020",
+"ja": "ブルッフ／ロマンツェ Op.42（ヴァイオリンとピアノ）",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "42",
+"words": "Romance, Op. 42",
+"nums": [
+"219438",
+"219439"
+]
+},
+{
+"key": "new-021",
+"ja": "シンディング／古い様式の組曲 Op.10",
+"composerId": "sinding",
+"cat": "Sinding, Christian",
+"op": "10",
+"words": "Suite im alten Stil, Op. 10",
+"nums": [
+"11862"
+]
+},
+{
+"key": "new-022",
+"ja": "フバイ／波立つバラトン湖 Op.33（Vc・Vn とピアノ）",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "33",
+"words": "Hullámzó Balaton, Op. 33",
+"nums": [
+"136089",
+"22897"
+]
+},
+{
+"key": "new-023",
+"ja": "ルビンシテイン／チェロ・ソナタ第1番 Op.18",
+"composerId": "rubinstein",
+"cat": "Rubinstein, Anton",
+"op": "18",
+"words": "Cello Sonata No. 1, Op. 18",
+"nums": [
+"573784",
+"573785"
+]
+},
+{
+"key": "new-024",
+"ja": "ルビンシテイン／ヴィオラ・ソナタ Op.49",
+"composerId": "rubinstein",
+"cat": "Rubinstein, Anton",
+"op": "49",
+"words": "Viola Sonata, Op. 49",
+"nums": [
+"09044",
+"09051"
+]
+},
+{
+"key": "new-025",
+"ja": "ボエルマン／交響的変奏曲 Op.23（チェロとピアノ）",
+"composerId": "boellmann",
+"cat": "Boëllmann, Léon",
+"op": "23",
+"words": "Variations symphoniques, Op. 23",
+"nums": [
+"115314",
+"115315"
+]
+},
+{
+"key": "new-026",
+"ja": "ブルッフ／ケルトの旋律によるアダージョ Op.56（チェロとピアノ）",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "56",
+"words": "Adagio on Celtic Melodies, Op. 56",
+"nums": [
+"24904"
+]
+},
+{
+"key": "new-027",
+"ja": "ブルッフ／カンツォーネ Op.55（ヴァイオリン版）",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "55",
+"words": "Canzone, Op. 55",
+"nums": [
+"935064",
+"935065"
+]
+},
+{
+"key": "new-028",
+"ja": "グラズノフ／2つの小品 Op.20（チェロとピアノ）",
+"composerId": "glazunov",
+"cat": "Glazunov, Aleksandr",
+"op": "20",
+"words": "Two Pieces, Op. 20 (Mélodie, Sérénade espagnole)",
+"nums": [
+"25124",
+"230300",
+"230301"
+]
+},
+{
+"key": "new-029",
+"ja": "ドヴォルザーク／森の静けさ Op.68-5（Vc・Va とピアノ）",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "68",
+"words": "From the Bohemian Forest Silent Woods",
+"nums": [
+"23355",
+"29965"
+]
+},
+{
+"key": "new-030",
+"ja": "ドヴォルザーク／ロンド Op.94（Vc・Va とピアノ）",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "94",
+"words": "Rondo, Op. 94",
+"nums": [
+"255974",
+"255975",
+"136352",
+"136353"
+]
+},
+{
+"key": "new-031",
+"ja": "レーガー／無伴奏ヴィオラ組曲 Op.131d（3曲）",
+"composerId": "reger",
+"cat": "Reger, Max",
+"op": "131d",
+"words": "Three Suites for Solo Viola, Op. 131d",
+"nums": [
+"28964"
+]
+},
+{
+"key": "new-032",
+"ja": "バッハ／アリオーソ（カンタータ BWV156 のシンフォニア・フランコ編・Vc または Vn とピアノ）",
+"composerId": "bach",
+"cat": "Bach, Johann Sebastian",
+"op": "",
+"words": "Ich steh mit einem Fuß im Grabe BWV 156 Keyboard Concerto BWV 1056 BWV 156",
+"nums": [
+"335772",
+"335773"
+]
+},
+{
+"key": "new-033",
+"ja": "ボッケリーニ／6つのチェロ・ソナタ（ピアッティ編）",
+"composerId": "boccherini",
+"cat": "Boccherini, Luigi",
+"op": "",
+"words": "Cello Sonatas G.1, 4, 5, 6, 10, 13",
+"nums": [
+"70674",
+"70675",
+"70714",
+"70715",
+"70717",
+"70718",
+"70720",
+"70721",
+"70722",
+"70723",
+"70724",
+"70725"
+]
+},
+{
+"key": "new-034",
+"ja": "ガリアルド／チェロ・ソナタ第4番 ホ短調（サルモン編）",
+"composerId": "galliard",
+"cat": "Galliard, Johann Ernst",
+"op": "",
+"words": "6 Sonatas Bassoon Cello",
+"nums": [
+"230910",
+"230909"
+]
+},
+{
+"key": "new-035",
+"ja": "マルティーニ／愛の喜び（ヴィオラとピアノ）",
+"composerId": "martini",
+"cat": "Martini, Jean Paul Egide",
+"op": "",
+"words": "Plaisir d amour",
+"nums": [
+"15656"
+]
+},
+{
+"key": "new-036",
+"ja": "フックス／ヴィオラ・ソナタ Op.86",
+"composerId": "fuchs",
+"cat": "Fuchs, Robert",
+"op": "86",
+"words": "Viola Sonata, Op. 86",
+"nums": [
+"63799"
+]
+},
+{
+"key": "new-037",
+"ja": "フックス／6つの幻想小曲 Op.117（ヴィオラとピアノ）",
+"composerId": "fuchs",
+"cat": "Fuchs, Robert",
+"op": "117",
+"words": "Six Phantasiestücke, Op. 117",
+"nums": [
+"63803"
+]
+},
+{
+"key": "new-038",
+"ja": "ヨアヒム／自作主題による変奏曲 Op.10（ヴィオラとピアノ）",
+"composerId": "joachim",
+"cat": "Joachim, Joseph",
+"op": "10",
+"words": "Variations on an Original Theme, Op. 10",
+"nums": [
+"220522",
+"220523"
+]
+},
+{
+"key": "new-039",
+"ja": "ガブリエル＝マリ／金婚式（チェロとピアノ）",
+"composerId": "gabriel-marie",
+"cat": "Gabriel-Marie, Jean",
+"op": "",
+"words": "La cinquantaine",
+"nums": [
+"27725",
+"27726"
+]
+},
+{
+"key": "new-040",
+"ja": "ザイツ／生徒のための協奏曲第1番 Op.7",
+"composerId": "seitz",
+"cat": "Seitz, Friedrich",
+"op": "7",
+"words": "Student Concerto No. 1, Op. 7",
+"nums": [
+"723354",
+"723355"
+]
+},
+{
+"key": "new-041",
+"ja": "ザイツ／生徒のための協奏曲第4番 Op.15",
+"composerId": "seitz",
+"cat": "Seitz, Friedrich",
+"op": "15",
+"words": "Student Concerto No. 4, Op. 15",
+"nums": [
+"363649",
+"363650"
+]
+},
+{
+"key": "new-042",
+"ja": "リーディング／協奏曲 Op.36（ニ長調）",
+"composerId": "rieding",
+"cat": "Rieding, Oskar",
+"op": "36",
+"words": "Violin Concerto in D major, Op. 36",
+"nums": [
+"399093",
+"398490"
+]
+},
+{
+"key": "new-043",
+"ja": "リーディング／協奏曲第1番 Op.34（ト長調・ピアノ譜のみ）",
+"composerId": "rieding",
+"cat": "Rieding, Oskar",
+"op": "34",
+"words": "Violin Concerto No. 1 in G major, Op. 34",
+"nums": [
+"246298"
+]
+},
+{
+"key": "new-044",
+"ja": "リーディング／ハンガリー風小協奏曲 Op.21",
+"composerId": "rieding",
+"cat": "Rieding, Oskar",
+"op": "21",
+"words": "Concertino in Hungarian Style, Op. 21",
+"nums": [
+"379720",
+"379721"
+]
+},
+{
+"key": "new-045",
+"ja": "リーディング／小協奏曲 Op.25（ニ長調）",
+"composerId": "rieding",
+"cat": "Rieding, Oskar",
+"op": "25",
+"words": "Concertino in D major, Op. 25",
+"nums": [
+"22688"
+]
+},
+{
+"key": "new-046",
+"ja": "フーバー／生徒の小協奏曲第2番 Op.6",
+"composerId": "huber",
+"cat": "Huber, Adolf",
+"op": "6",
+"words": "Student Concertino No. 2, Op. 6",
+"nums": [
+"244509"
+]
+},
+{
+"key": "new-047",
+"ja": "フーバー／生徒の小協奏曲第4番 Op.8",
+"composerId": "huber",
+"cat": "Huber, Adolf",
+"op": "8",
+"words": "Student Concertino No. 4, Op. 8",
+"nums": [
+"168469",
+"168470"
+]
+},
+{
+"key": "new-048",
+"ja": "ベリオ／協奏曲第1番 Op.16",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "16",
+"words": "Violin Concerto No. 1, Op. 16",
+"nums": [
+"201496",
+"201497"
+]
+},
+{
+"key": "new-049",
+"ja": "ベリオ／エール・ヴァリエ第1番 Op.1",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "1",
+"words": "Air varié No. 1, Op. 1",
+"nums": [
+"615135",
+"615136"
+]
+},
+{
+"key": "new-050",
+"ja": "ナルディーニ／協奏曲 ホ短調",
+"composerId": "nardini",
+"cat": "Nardini, Pietro",
+"op": "",
+"words": "Violin Concerto in E minor",
+"nums": [
+"602226",
+"602227"
+]
+},
+{
+"key": "new-051",
+"ja": "モーツァルト／ヴァイオリン協奏曲第1番 K.207",
+"composerId": "mozart",
+"cat": "Mozart, Wolfgang Amadeus",
+"op": "",
+"words": "Violin Concerto No. 1, K. 207 K.207",
+"nums": [
+"927334",
+"927335"
+]
+},
+{
+"key": "new-052",
+"ja": "モーツァルト／アダージョ K.261",
+"composerId": "mozart",
+"cat": "Mozart, Wolfgang Amadeus",
+"op": "",
+"words": "Adagio, K. 261 K.261",
+"nums": [
+"295450"
+]
+},
+{
+"key": "new-053",
+"ja": "ハイドン／ヴァイオリン協奏曲 ト長調 Hob.VIIa:4",
+"composerId": "haydn",
+"cat": "Haydn, Joseph",
+"op": "",
+"words": "Violin Concerto in G major, Hob. VIIa:4 Hob.VIIa:4",
+"nums": [
+"31660",
+"31661"
+]
+},
+{
+"key": "new-054",
+"ja": "ハイドン／ヴァイオリン協奏曲 ハ長調 Hob.VIIa:1",
+"composerId": "haydn",
+"cat": "Haydn, Joseph",
+"op": "",
+"words": "Violin Concerto in C major, Hob. VIIa:1 Hob.VIIa:1",
+"nums": [
+"31658",
+"31659"
+]
+},
+{
+"key": "new-055",
+"ja": "クロイツェル／協奏曲第13番 ニ長調",
+"composerId": "kreutzer",
+"cat": "Kreutzer, Rodolphe",
+"op": "",
+"words": "Violin Concerto No. 13 in D major",
+"nums": [
+"13253"
+]
+},
+{
+"key": "new-056",
+"ja": "クロイツェル／協奏曲第19番 ニ短調",
+"composerId": "kreutzer",
+"cat": "Kreutzer, Rodolphe",
+"op": "",
+"words": "Violin Concerto No. 19 in D minor",
+"nums": [
+"330678",
+"330679"
+]
+},
+{
+"key": "new-057",
+"ja": "ローデ／協奏曲第7番 イ短調 Op.9",
+"composerId": "rode",
+"cat": "Rode, Pierre",
+"op": "9",
+"words": "Violin Concerto No. 7 in A minor, Op. 9",
+"nums": [
+"424671",
+"424672"
+]
+},
+{
+"key": "new-058",
+"ja": "ヴィオッティ／協奏曲第23番 ト長調",
+"composerId": "viotti",
+"cat": "Viotti, Giovanni Battista",
+"op": "",
+"words": "Violin Concerto No. 23 in G major",
+"nums": [
+"218639",
+"218640"
+]
+},
+{
+"key": "new-059",
+"ja": "ヴュータン／協奏曲第4番 Op.31",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "31",
+"words": "Violin Concerto No. 4, Op. 31",
+"nums": [
+"261208",
+"261209"
+]
+},
+{
+"key": "new-060",
+"ja": "ヴュータン／協奏曲第5番 Op.37",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "37",
+"words": "Violin Concerto No. 5, Op. 37",
+"nums": [
+"247910",
+"247911"
+]
+},
+{
+"key": "new-061",
+"ja": "ブルッフ／スコットランド幻想曲 Op.46",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "46",
+"words": "Scottish Fantasy, Op. 46",
+"nums": [
+"237319",
+"237320"
+]
+},
+{
+"key": "new-062",
+"ja": "コニュス／ヴァイオリン協奏曲 ホ短調",
+"composerId": "conus",
+"cat": "Conus, Julius",
+"op": "",
+"words": "Violin Concerto in E minor",
+"nums": [
+"336777",
+"336778"
+]
+},
+{
+"key": "new-063",
+"ja": "シュポーア／協奏曲第8番「劇唱の形で」Op.47",
+"composerId": "spohr",
+"cat": "Spohr, Louis",
+"op": "47",
+"words": "Violin Concerto No. 8, Op. 47 (In modo di scena cantante)",
+"nums": [
+"228477",
+"228476"
+]
+},
+{
+"key": "new-064",
+"ja": "ラロ／チェロ協奏曲 ニ短調",
+"composerId": "lalo",
+"cat": "Lalo, Édouard",
+"op": "",
+"words": "Cello Concerto in D minor",
+"nums": [
+"904016",
+"904018"
+]
+},
+{
+"key": "new-065",
+"ja": "ロンベルク／3つのチェロ・ソナタ Op.38",
+"composerId": "romberg",
+"cat": "Romberg, Bernhard",
+"op": "38",
+"words": "3 Cello Sonatas, Op. 38",
+"nums": [
+"71192",
+"71193",
+"71194",
+"71195",
+"71196",
+"71197"
+]
+},
+{
+"key": "new-066",
+"ja": "ロンベルク／3つのチェロ・ソナタ Op.43",
+"composerId": "romberg",
+"cat": "Romberg, Bernhard",
+"op": "43",
+"words": "3 Cello Sonatas, Op. 43",
+"nums": [
+"71186",
+"71187",
+"71188",
+"71189",
+"71190",
+"71191"
+]
+},
+{
+"key": "new-067",
+"ja": "マルチェッロ／チェロ・ソナタ第4番・第1番（ピアッティ編）",
+"composerId": "marcello",
+"cat": "Marcello, Benedetto",
+"op": "",
+"words": "6 Cello Sonatas Op.1",
+"nums": [
+"22626"
+]
+},
+{
+"key": "new-068",
+"ja": "ヴィヴァルディ／6つのチェロ・ソナタ",
+"composerId": "vivaldi",
+"cat": "Vivaldi, Antonio",
+"op": "",
+"words": "Cello Sonatas RV 47",
+"nums": [
+"642574",
+"642575"
+]
+},
+{
+"key": "new-069",
+"ja": "カザドシュ（ヘンデル風）／ヴィオラ協奏曲 ロ短調",
+"composerId": "casadesus",
+"cat": "Casadesus, Henri",
+"op": "",
+"words": "Viola Concerto in B minor",
+"nums": [
+"24958",
+"24959"
+]
+},
+{
+"key": "new-070",
+"ja": "グラズノフ／エレジー Op.44（ヴィオラとピアノ）",
+"composerId": "glazunov",
+"cat": "Glazunov, Aleksandr",
+"op": "44",
+"words": "Elegy, Op. 44",
+"nums": [
+"28963"
+]
+},
+{
+"key": "new-071",
+"ja": "ヴィエニャフスキ／レヴェリ（ヴィオラとピアノ）",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "",
+"words": "Rêverie",
+"nums": [
+"1072471",
+"1072472"
+]
+},
+{
+"key": "new-072",
+"ja": "ベリオ／ヴァイオリン協奏曲第6番 Op.70",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "70",
+"words": "Violin Concerto No. 6, Op. 70",
+"nums": [
+"165961",
+"165962"
+]
+},
+{
+"key": "new-073",
+"ja": "エルンスト／ヴァイオリン協奏曲「悲愴」Op.23",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "23",
+"words": "Concerto pathétique, Op. 23",
+"nums": [
+"927828",
+"927829"
+]
+},
+{
+"key": "new-074",
+"ja": "シンディング／ヴァイオリン協奏曲第1番 Op.45",
+"composerId": "sinding",
+"cat": "Sinding, Christian",
+"op": "45",
+"words": "Violin Concerto No. 1, Op. 45",
+"nums": [
+"131939",
+"131940"
+]
+},
+{
+"key": "new-075",
+"ja": "ブゾーニ／ヴァイオリン協奏曲 Op.35a",
+"composerId": "busoni",
+"cat": "Busoni, Ferruccio",
+"op": "35a",
+"words": "Violin Concerto, Op. 35a",
+"nums": [
+"15290"
+]
+},
+{
+"key": "new-076",
+"ja": "フバイ／ヴァイオリン協奏曲第1番「劇的協奏曲」Op.21",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "21",
+"words": "Violin Concerto No. 1, Op. 21 (Concerto dramatique)",
+"nums": [
+"103100"
+]
+},
+{
+"key": "new-077",
+"ja": "ディーリアス／ヴァイオリン協奏曲",
+"composerId": "delius",
+"cat": "Delius, Frederick",
+"op": "",
+"words": "Violin Concerto",
+"nums": [
+"602341"
+]
+},
+{
+"key": "new-078",
+"ja": "ラフ／チェロ協奏曲第1番 Op.193",
+"composerId": "raff",
+"cat": "Raff, Joachim",
+"op": "193",
+"words": "Cello Concerto No. 1, Op. 193",
+"nums": [
+"25126"
+]
+},
+{
+"key": "new-079",
+"ja": "モリーク／チェロ協奏曲 Op.45",
+"composerId": "molique",
+"cat": "Molique, Bernhard",
+"op": "45",
+"words": "Cello Concerto, Op. 45",
+"nums": [
+"179608"
+]
+},
+{
+"key": "new-080",
+"ja": "ルビンシテイン／チェロ協奏曲第1番 Op.65",
+"composerId": "rubinstein",
+"cat": "Rubinstein, Anton",
+"op": "65",
+"words": "Cello Concerto No. 1, Op. 65",
+"nums": [
+"983587",
+"983586"
+]
+},
+{
+"key": "new-081",
+"ja": "シューマン／アダージョとアレグロ Op.70（Vn・Va・Vc とピアノ）",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "70",
+"words": "Adagio and Allegro, Op. 70",
+"nums": [
+"56159",
+"1027907",
+"1027905",
+"1027906"
+]
+},
+{
+"key": "new-082",
+"ja": "シューマン／幻想小曲集 Op.73（Vn・Vc とピアノ）",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "73",
+"words": "Fantasiestücke, Op. 73",
+"nums": [
+"327262",
+"298410",
+"1023713"
+]
+},
+{
+"key": "new-083",
+"ja": "エルガー／夜の歌 Op.15-1（Va・Vc とピアノ）",
+"composerId": "elgar",
+"cat": "Elgar, Edward",
+"op": "15",
+"words": "Chanson de nuit, Op. 15 No. 1",
+"nums": [
+"558154",
+"558155",
+"558151",
+"558152"
+]
+},
+{
+"key": "new-084",
+"ja": "ヴュータン／カプリッチョ Op.55（無伴奏ヴィオラ）",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "55",
+"words": "Capriccio for Solo Viola, Op. 55",
+"nums": [
+"22444"
+]
+},
+{
+"key": "new-085",
+"ja": "ポッパー／タランテラ Op.33（チェロとピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "33",
+"words": "Tarantella, Op. 33",
+"nums": [
+"25437",
+"25438"
+]
+},
+{
+"key": "new-086",
+"ja": "ポッパー／ガヴォット第2番 Op.23（Vc・Vn とピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "23",
+"words": "Gavotte No. 2, Op. 23",
+"nums": [
+"23839",
+"85378"
+]
+},
+{
+"key": "new-087",
+"ja": "ポッパー／紡ぎ歌 Op.55-1（Vc・Vn とピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "55",
+"words": "Spinning Song (Spinnlied), Op. 55 No. 1",
+"nums": [
+"505017",
+"505018",
+"87037",
+"87038"
+]
+},
+{
+"key": "new-088",
+"ja": "ポッパー／3つの小品 Op.11（チェロとピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "11",
+"words": "3 Pieces, Op. 11",
+"nums": [
+"130151",
+"130152"
+]
+},
+{
+"key": "new-089",
+"ja": "ポッパー／ヴィート Op.54-5（チェロとピアノ）",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "54",
+"words": "Vito, Op. 54 No. 5",
+"nums": [
+"388642",
+"388643"
+]
+},
+{
+"key": "new-090",
+"ja": "ダヴィドフ／泉のほとりで Op.20-2（チェロとピアノ）",
+"composerId": "davydov",
+"cat": "Davydov, Karl",
+"op": "20",
+"words": "At the Fountain, Op. 20 No. 2",
+"nums": [
+"925265"
+]
+},
+{
+"key": "new-091",
+"ja": "チャイコフスキー／奇想的小品 Op.62（チェロとピアノ）",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "62",
+"words": "Pezzo capriccioso, Op. 62",
+"nums": [
+"79710",
+"79711"
+]
+},
+{
+"key": "new-092",
+"ja": "グラズノフ／吟遊詩人の歌 Op.71（チェロとピアノ）",
+"composerId": "glazunov",
+"cat": "Glazunov, Aleksandr",
+"op": "71",
+"words": "Chant du ménestrel, Op. 71",
+"nums": [
+"18573"
+]
+},
+{
+"key": "new-093",
+"ja": "フォーレ／蝶々 Op.77（チェロとピアノ）",
+"composerId": "faure",
+"cat": "Fauré, Gabriel",
+"op": "77",
+"words": "Papillon, Op. 77",
+"nums": [
+"921618",
+"921619"
+]
+},
+{
+"key": "new-094",
+"ja": "ヴュータン／バラードとポロネーズ Op.38（ヴァイオリンとピアノ）",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "38",
+"words": "Ballade et Polonaise, Op. 38",
+"nums": [
+"218630",
+"218631"
+]
+},
+{
+"key": "new-095",
+"ja": "エルガー／気まぐれ女 Op.17（ヴァイオリンとピアノ）",
+"composerId": "elgar",
+"cat": "Elgar, Edward",
+"op": "17",
+"words": "La Capricieuse, Op. 17",
+"nums": [
+"236396",
+"236397"
+]
+},
+{
+"key": "new-096",
+"ja": "スヴェンセン／ロマンス Op.26（Vn・Vc とピアノ）",
+"composerId": "svendsen",
+"cat": "Svendsen, Johan",
+"op": "26",
+"words": "Romance, Op. 26",
+"nums": [
+"273666",
+"273667",
+"22698"
+]
+},
+{
+"key": "new-097",
+"ja": "サラサーテ／スペイン舞曲 Op.21（マラゲーニャ・ハバネラ）",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "21",
+"words": "Spanish Dances, Op. 21 (Malagueña, Habanera)",
+"nums": [
+"519557",
+"519558"
+]
+},
+{
+"key": "new-098",
+"ja": "フィビヒ／詩曲 Op.39a（ヴァイオリンとピアノ）",
+"composerId": "fibich",
+"cat": "Fibich, Zdeněk",
+"op": "39a",
+"words": "Poème, Op. 39a",
+"nums": [
+"167238",
+"167239"
+]
+},
+{
+"key": "new-099",
+"ja": "パガニーニ／「うつろな心」による変奏曲 MS 44（無伴奏ヴァイオリン）",
+"composerId": "paganini",
+"cat": "Paganini, Niccolò",
+"op": "",
+"words": "Introduction and Variations on “Nel cor più non mi sento”, MS 44 MS 44",
+"nums": [
+"184546"
+]
+},
+{
+"key": "new-100",
+"ja": "パガニーニ／「神よ国王を守りたまえ」による変奏曲 Op.9",
+"composerId": "paganini",
+"cat": "Paganini, Niccolò",
+"op": "9",
+"words": "Variations on “God Save the King”, Op. 9",
+"nums": [
+"319485",
+"319486"
+]
+},
+{
+"key": "new-101",
+"ja": "ヴィエニャフスキ／創作主題による変奏曲 Op.15",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "15",
+"words": "Variations on an Original Theme, Op. 15",
+"nums": [
+"07238",
+"07237"
+]
+},
+{
+"key": "new-102",
+"ja": "ヴィエニャフスキ／ロシアの謝肉祭 Op.11",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "11",
+"words": "Le carnaval russe, Op. 11",
+"nums": [
+"794930"
+]
+},
+{
+"key": "new-103",
+"ja": "ヴィエニャフスキ／悲しいアダージョ Op.5",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "5",
+"words": "Adagio élégiaque, Op. 5",
+"nums": [
+"07236"
+]
+},
+{
+"key": "new-104",
+"ja": "ヴィエニャフスキ／2つのマズルカ Op.12",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "12",
+"words": "2 Mazurkas, Op. 12",
+"nums": [
+"794913"
+]
+},
+{
+"key": "new-105",
+"ja": "ヴィエニャフスキ／無言のロマンスと優雅なロンド Op.9",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "9",
+"words": "Romance sans paroles et Rondo élégant, Op. 9",
+"nums": [
+"80499",
+"80498"
+]
+},
+{
+"key": "new-106",
+"ja": "ヴィエニャフスキ／東洋風幻想曲 Op.24",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "24",
+"words": "Fantaisie orientale, Op. 24",
+"nums": [
+"930362",
+"930363"
+]
+},
+{
+"key": "new-107",
+"ja": "エルンスト／ハンガリーの歌による変奏曲 Op.22",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "22",
+"words": "Airs hongrois variés, Op. 22",
+"nums": [
+"220383",
+"220384"
+]
+},
+{
+"key": "new-108",
+"ja": "エルンスト／ロンド・パパゲーノ Op.20",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "20",
+"words": "Rondo Papageno, Op. 20",
+"nums": [
+"929472",
+"929473"
+]
+},
+{
+"key": "new-109",
+"ja": "サラサーテ／「ファウスト」幻想曲 Op.13",
+"composerId": "sarasate",
+"cat": "Sarasate, Pablo de",
+"op": "13",
+"words": "Nouvelle fantasie sur Faust, Op. 13",
+"nums": [
+"453923",
+"453924"
+]
+},
+{
+"key": "new-110",
+"ja": "ヴュータン／アメリカの思い出（ヤンキー・ドゥードゥル）Op.17",
+"composerId": "vieuxtemps",
+"cat": "Vieuxtemps, Henri",
+"op": "17",
+"words": "Souvenir d’Amérique (Yankee Doodle), Op. 17",
+"nums": [
+"86492",
+"86493"
+]
+},
+{
+"key": "new-111",
+"ja": "アクロン／ヘブライの旋律 Op.33",
+"composerId": "achron",
+"cat": "Achron, Joseph",
+"op": "33",
+"words": "Hebrew Melody, Op. 33",
+"nums": [
+"272806",
+"679789"
+]
+},
+{
+"key": "new-112",
+"ja": "ドリゴ／ワルツ・ブルエット（アウアー編）",
+"composerId": "drigo",
+"cat": "Drigo, Riccardo",
+"op": "",
+"words": "Les millions d Arlequin Valse bluette",
+"nums": [
+"110679",
+"110680"
+]
+},
+{
+"key": "new-113",
+"ja": "チャイコフスキー／懐かしい土地の思い出 第2曲「スケルツォ」",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "42",
+"words": "Souvenir d’un lieu cher: II. Scherzo",
+"nums": [
+"82434",
+"82435"
+]
+},
+{
+"key": "new-114",
+"ja": "チャイコフスキー／懐かしい土地の思い出 第3曲「メロディ」",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "42",
+"words": "Souvenir d’un lieu cher: III. Mélodie",
+"nums": [
+"930077",
+"930078"
+]
+},
+{
+"key": "new-115",
+"ja": "ヴィエニャフスキ／クヤヴィアク",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "",
+"words": "Kujawiak",
+"nums": [
+"91111",
+"91112"
+]
+},
+{
+"key": "new-116",
+"ja": "ヴィエニャフスキ／現代の流派 Op.10（無伴奏）",
+"composerId": "wieniawski",
+"cat": "Wieniawski, Henri",
+"op": "10",
+"words": "L’école moderne, Op. 10",
+"nums": [
+"930366"
+]
+},
+{
+"key": "new-117",
+"ja": "フバイ／チャールダーシュの情景 第6番 Op.34",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "34",
+"words": "Scènes de la csárda No. 6, Op. 34",
+"nums": [
+"324445",
+"315191"
+]
+},
+{
+"key": "new-118",
+"ja": "フバイ／チャールダーシュの情景 第7番 Op.41",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "41",
+"words": "Scènes de la csárda No. 7, Op. 41",
+"nums": [
+"319366",
+"319367"
+]
+},
+{
+"key": "new-119",
+"ja": "フバイ／チャールダーシュの情景 第8番 Op.60",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "60",
+"words": "Scènes de la csárda No. 8, Op. 60",
+"nums": [
+"298465",
+"298466"
+]
+},
+{
+"key": "new-120",
+"ja": "フバイ／チャールダーシュの情景 第14番 Op.117",
+"composerId": "hubay",
+"cat": "Hubay, Jenő",
+"op": "117",
+"words": "Scènes de la csárda No. 14, Op. 117",
+"nums": [
+"321702",
+"321703"
+]
+},
+{
+"key": "new-121",
+"ja": "ラフマニノフ／2つの小品 Op.2（チェロとピアノ）",
+"composerId": "rachmaninoff",
+"cat": "Rachmaninoff, Sergei",
+"op": "2",
+"words": "Two Pieces, Op. 2 (Prelude and Oriental Dance)",
+"nums": [
+"807438",
+"807437",
+"806694",
+"806695"
+]
+},
+{
+"key": "new-122",
+"ja": "ダヴィドフ／無言のロマンス Op.23（Vc・Va とピアノ）",
+"composerId": "davydov",
+"cat": "Davydov, Karl",
+"op": "23",
+"words": "Romance sans paroles, Op. 23",
+"nums": [
+"107724",
+"98167",
+"98168"
+]
+},
+{
+"key": "new-123",
+"ja": "ポッパー／「森にて」Op.50 より「祈り」",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "50",
+"words": "Andacht (Devotion) from Im Walde, Op. 50",
+"nums": [
+"421619",
+"421620"
+]
+},
+{
+"key": "new-124",
+"ja": "ポッパー／3つの小品 Op.65",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "65",
+"words": "Pieces",
+"nums": [
+"736388",
+"105764",
+"596073"
+]
+},
+{
+"key": "new-125",
+"ja": "フィッツェンハーゲン／諦め Op.8（チェロとピアノ）",
+"composerId": "fitzenhagen",
+"cat": "Fitzenhagen, Wilhelm",
+"op": "8",
+"words": "Resignation, Op. 8",
+"nums": [
+"74303",
+"74304"
+]
+},
+{
+"key": "new-126",
+"ja": "ジット／6つのアルバムの綴り Op.39（ヴィオラとピアノ）",
+"composerId": "sitt",
+"cat": "Sitt, Hans",
+"op": "39",
+"words": "6 Albumblätter, Op. 39",
+"nums": [
+"29040"
+]
+},
+{
+"key": "new-127",
+"ja": "リッター／スラヴの印象 Op.33 より第2曲（ヴィオラとピアノ）",
+"composerId": "ritter",
+"cat": "Ritter, Hermann",
+"op": "33",
+"words": "Introduction and Mazurka, Op. 33 No. 2",
+"nums": [
+"15280"
+]
+},
+{
+"key": "new-128",
+"ja": "リッター／演奏会用幻想曲第1番 Op.35（ヴィオラとピアノ）",
+"composerId": "ritter",
+"cat": "Ritter, Hermann",
+"op": "35",
+"words": "Concert Fantasy No. 1, Op. 35",
+"nums": [
+"564369"
+]
+},
+{
+"key": "new-129",
+"ja": "リッター／イタリア組曲 Op.37 より第2曲「エレジー」（ヴィオラとピアノ）",
+"composerId": "ritter",
+"cat": "Ritter, Hermann",
+"op": "37",
+"words": "Elegy from Italian Suite, Op. 37 No. 2",
+"nums": [
+"18094"
+]
+},
+{
+"key": "new-130",
+"ja": "サン＝サーンス／白鳥（ヴィオラとピアノ）",
+"composerId": "saint-saens",
+"cat": "Saint-Saëns, Camille",
+"op": "",
+"words": "Le carnaval des animaux",
+"nums": [
+"29969"
+]
+},
+{
+"key": "new-131",
+"ja": "ラフ／カヴァティーナ Op.85-3 にヴィオラ版を足す（Vn・Va・Vc 兼用の版）",
+"composerId": "raff",
+"cat": "Raff, Joachim",
+"op": "85",
+"words": "Cavatina, Op. 85 No. 3",
+"nums": [
+"22941"
+]
+},
+{
+"key": "new-132",
+"ja": "チャイコフスキー／無言歌 Op.2-3（ヴィオラとピアノ）",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "2",
+"words": "Chant sans paroles, Op. 2 No. 3",
+"nums": [
+"109288"
+]
+},
+{
+"key": "new-133",
+"ja": "ショパン／3つの夜想曲 Op.9 に 第2番のヴィオラとピアノの版を足す",
+"composerId": "chopin",
+"cat": "Chopin, Frédéric",
+"op": "9",
+"words": "Nocturne, Op. 9 No. 2",
+"nums": [
+"549502",
+"549503"
+]
+},
+{
+"key": "new-134",
+"ja": "バッハ／ヴィオラ・ダ・ガンバ・ソナタ BWV1027〜1029（チェロとピアノ・ファン・リール編）",
+"composerId": "bach",
+"cat": "Bach, Johann Sebastian",
+"op": "",
+"words": "Viola da Gamba Sonata BWV 1027-1029 BWV 1027–1029",
+"nums": [
+"107292",
+"107293"
+]
+},
+{
+"key": "new-135",
+"ja": "エルンスト／「オテロ」幻想曲 Op.11（ヴァイオリンとピアノ）",
+"composerId": "ernst",
+"cat": "Ernst, Heinrich Wilhelm",
+"op": "11",
+"words": "Fantaisie brillante on Themes from Rossini’s Otello, Op. 11",
+"nums": [
+"933849",
+"933850"
+]
+},
+{
+"key": "new-136",
+"ja": "ゴダール／ロマンティック協奏曲 Op.35（ヴァイオリンとピアノ）",
+"composerId": "godard",
+"cat": "Godard, Benjamin",
+"op": "35",
+"words": "Concerto romantique, Op. 35",
+"nums": [
+"80047",
+"80048"
+]
+},
+{
+"key": "new-137",
+"ja": "リース／組曲第3番 Op.34（第5曲「無窮動」を含む）",
+"composerId": "ries-franz",
+"cat": "Ries, Franz",
+"op": "34",
+"words": "Suite No. 3, Op. 34 (with Perpetuum mobile)",
+"nums": [
+"135526",
+"135527"
+]
+},
+{
+"key": "new-138",
+"ja": "モシュコフスキ／2つの演奏会用小品 Op.16（バラード・ボレロ）",
+"composerId": "moszkowski",
+"cat": "Moszkowski, Moritz",
+"op": "16",
+"words": "Two Concert Pieces, Op. 16 (Ballade and Bolero)",
+"nums": [
+"80924",
+"80925",
+"600502",
+"600503"
+]
+},
+{
+"key": "new-139",
+"ja": "モシュコフスキ／ギターレ Op.45-2（サラサーテ編）",
+"composerId": "moszkowski",
+"cat": "Moszkowski, Moritz",
+"op": "45",
+"words": "Guitarre, Op. 45 No. 2 (arr. Sarasate)",
+"nums": [
+"78493",
+"78494"
+]
+},
+{
+"key": "new-140",
+"ja": "シューマン／幻想曲 Op.131（ヴァイオリンとピアノ）",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "131",
+"words": "Fantasie, Op. 131",
+"nums": [
+"199730",
+"199731"
+]
+},
+{
+"key": "new-141",
+"ja": "リムスキー＝コルサコフ／ロシアの主題による幻想曲 Op.33（ヴァイオリンとピアノ）",
+"composerId": "rimsky-korsakov",
+"cat": "Rimsky-Korsakov, Nikolay",
+"op": "33",
+"words": "Fantasia on Russian Themes, Op. 33",
+"nums": [
+"109774",
+"109773"
+]
+},
+{
+"key": "new-142",
+"ja": "ブルッフ／8つの小品 Op.83（クラリネット・ヴィオラとピアノ）",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "83",
+"words": "Eight Pieces, Op. 83 (clarinet, viola and piano)",
+"nums": [
+"33123",
+"33124",
+"33125"
+]
+},
+{
+"key": "new-143",
+"ja": "シューベルト／3つのソナチネ Op.137（チェロとピアノ）",
+"composerId": "schubert",
+"cat": "Schubert, Franz",
+"op": "137",
+"words": "Three Sonatinas, Op. 137 (cello and piano)",
+"nums": [
+"114030",
+"114031"
+]
+},
+{
+"key": "new-144",
+"ja": "ブラームス／ハンガリー舞曲（ヨアヒム編・第1〜21番）",
+"composerId": "brahms",
+"cat": "Brahms, Johannes",
+"op": "",
+"words": "Hungarian Dances WoO 1 WoO 1",
+"nums": [
+"259544",
+"259545",
+"773557",
+"773558",
+"367459",
+"367617"
+]
+},
+{
+"key": "new-145",
+"ja": "ゴセック／ガヴォット（ヴァイオリンとピアノ）",
+"composerId": "gossec",
+"cat": "Gossec, François Joseph",
+"op": "",
+"words": "Rosine Gavotte",
+"nums": [
+"678026",
+"678027"
+]
+},
+{
+"key": "new-146",
+"ja": "ボッケリーニ／メヌエット（ヴァイオリンとピアノ）",
+"composerId": "boccherini",
+"cat": "Boccherini, Luigi",
+"op": "",
+"words": "String Quintet in E major G.275",
+"nums": [
+"356500",
+"356501"
+]
+},
+{
+"key": "new-147",
+"ja": "ドリゴ／セレナード（チェロとピアノ）",
+"composerId": "drigo",
+"cat": "Drigo, Riccardo",
+"op": "",
+"words": "Les millions d Arlequin Serenade",
+"nums": [
+"33376"
+]
+},
+{
+"key": "new-148",
+"ja": "メンデルスゾーン／歌の翼に（Vn・Vc とピアノ）",
+"composerId": "mendelssohn",
+"cat": "Mendelssohn, Felix",
+"op": "34",
+"words": "On Wings of Song",
+"nums": [
+"358659",
+"358660",
+"25370"
+]
+},
+{
+"key": "new-149",
+"ja": "チャイコフスキー／悲しき歌 Op.40-2（Vn・Vc とピアノ）",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "40",
+"words": "Chanson triste, Op. 40 No. 2",
+"nums": [
+"320111",
+"497677"
+]
+},
+{
+"key": "new-150",
+"ja": "ドヴォルザーク／我が母の教え給いし歌（チェロとピアノ）",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "55",
+"words": "Songs My Mother Taught Me",
+"nums": [
+"71615"
+]
+},
+{
+"key": "new-151",
+"ja": "ベートーヴェン／ヴァイオリン協奏曲 Op.61（ソーレ校訂）",
+"composerId": "beethoven",
+"cat": "Beethoven, Ludwig van",
+"op": "61",
+"words": "Violin Concerto, Op. 61",
+"nums": [
+"927824",
+"927825"
+]
+},
+{
+"key": "new-152",
+"ja": "モーツァルト／セレナード「ハフナー」K.250 より アンダンテ・メヌエット・ロンド（ダーヴィト編）",
+"composerId": "mozart",
+"cat": "Mozart, Wolfgang Amadeus",
+"op": "",
+"words": "Andante, Menuetto and Rondo from the “Haffner” Serenade, K. 250 (arr. David) K.250",
+"nums": [
+"90431",
+"90432"
+]
+},
+{
+"key": "new-153",
+"ja": "ショパン／夜想曲 ホ短調 Op.72-1（アウアー編）",
+"composerId": "chopin",
+"cat": "Chopin, Frédéric",
+"op": "72",
+"words": "Nocturne in E minor, Op. 72 No. 1 (arr. Auer)",
+"nums": [
+"50284"
+]
+},
+{
+"key": "add-000",
+"ja": "ブルッフ／カンツォーネ Op.55 に Va 版と Vc 版を足す",
+"composerId": "bruch",
+"cat": "Bruch, Max",
+"op": "",
+"words": "bruch canzone op55",
+"nums": [
+"12433",
+"24927"
+]
+},
+{
+"key": "add-001",
+"ja": "フランク：ヴァイオリン・ソナタ にチェロ版（デルサール編）を足す",
+"composerId": "franck",
+"cat": "Franck, César",
+"op": "",
+"words": "Violin Sonata",
+"nums": [
+"122520",
+"122521"
+]
+},
+{
+"key": "add-002",
+"ja": "エルガー／朝の歌 Op.15-2 にチェロ版を足す",
+"composerId": "elgar",
+"cat": "Elgar, Edward",
+"op": "",
+"words": "Chanson de matin Op.15",
+"nums": [
+"558142",
+"558143"
+]
+},
+{
+"key": "add-003",
+"ja": "フォーレ／シシリエンヌ Op.78 にヴァイオリン版を足す",
+"composerId": "faure",
+"cat": "Fauré, Gabriel",
+"op": "",
+"words": "Sicilienne Op.78 Pelléas",
+"nums": [
+"21224"
+]
+},
+{
+"key": "add-004",
+"ja": "フォーレ／エレジー Op.24 にヴァイオリン版を足す",
+"composerId": "faure",
+"cat": "Fauré, Gabriel",
+"op": "",
+"words": "Élégie Op.24",
+"nums": [
+"23023",
+"1053307"
+]
+},
+{
+"key": "add-005",
+"ja": "シューマン／おとぎの絵本 Op.113 にVn・Vc版を足す",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "",
+"words": "Märchenbilder Op.113",
+"nums": [
+"292861",
+"292863",
+"333075"
+]
+},
+{
+"key": "add-006",
+"ja": "ドヴォルザーク／ユーモレスク にチェロ版を足す",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "",
+"words": "Humoresques Op.101",
+"nums": [
+"711762",
+"711763"
+]
+},
+{
+"key": "add-007",
+"ja": "ベートーヴェン／ロマンス第1番・第2番 にヴィオラ版を足す（2曲入り）",
+"composerId": "beethoven",
+"cat": "Beethoven, Ludwig van",
+"op": "",
+"words": "Romance Op.50 Op.40",
+"nums": [
+"29964"
+]
+},
+{
+"key": "add-008",
+"ja": "エルガー／愛の挨拶 にヴィオラ版を足す",
+"composerId": "elgar",
+"cat": "Elgar, Edward",
+"op": "",
+"words": "Salut d amour Op.12",
+"nums": [
+"773578",
+"558419"
+]
+},
+{
+"key": "add-009",
+"ja": "チャイコフスキー／弦楽四重奏曲第1番 Op.11 に 第2楽章「アンダンテ・カンタービレ」のヴァイオリンとピアノの版（アウアー編）を足す",
+"composerId": "tchaikovsky",
+"cat": "Tchaikovsky, Pyotr",
+"op": "",
+"words": "String Quartet No.1 Op.11",
+"nums": [
+"678804",
+"678805"
+]
+},
+{
+"key": "old-000",
+"ja": "モーツァルト：クラリネット五重奏曲 イ長調 K.581",
+"page": "Clarinet_Quintet_in_A_major,_K.581_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"19932",
+"291987",
+"291988",
+"291989",
+"291990",
+"291991"
+],
+"memo": "モーツァルト：クラリネット五重奏曲 イ長調 K.581 | 管楽器と弦楽器 | https://imslp.org/wiki/Clarinet_Quintet_in_A_major,_K.581_(Mozart,_Wolfgang_Amadeus) | #19932（スコア）、#291987〜#291991（パート） | スコア B&H 旧全集 1883／パート C.F. Peters Plate 8286（1896年ごろ） | 一部だけ届いた（2026-12-24：クラリネットのパート #291987 だけ受け取り。スコアと弦のパートを待つ） | "
+},
+{
+"key": "old-001",
+"ja": "ブラームス：クラリネット五重奏曲 ロ短調 Op.115",
+"page": "Clarinet_Quintet,_Op.115_(Brahms,_Johannes)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"225233",
+"225234",
+"225235",
+"225236",
+"225237",
+"225238"
+],
+"memo": "ブラームス：クラリネット五重奏曲 ロ短調 Op.115 | 管楽器と弦楽器 | https://imslp.org/wiki/Clarinet_Quintet,_Op.115_(Brahms,_Johannes) | #225233〜#225238（パート） | パート Simrock 初版 1892（白黒）。スコアは外した：Simrock 初版 #23159 はカラー、B&H 全集 #242301 は校訂の Hans Gál が1987年没で、#76 の「編者1967年以前没」に合わない | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-002",
+"ja": "ウェーバー：クラリネット五重奏曲 変ロ長調 Op.34",
+"page": "Clarinet_Quintet,_Op.34_(Weber,_Carl_Maria_von)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"206688",
+"206689",
+"206690",
+"206691",
+"206692"
+],
+"memo": "ウェーバー：クラリネット五重奏曲 変ロ長調 Op.34 | 管楽器と弦楽器 | https://imslp.org/wiki/Clarinet_Quintet,_Op.34_(Weber,_Carl_Maria_von) | #206688〜#206692（パート） | Robert Lienau Plate S.183（1900年ごろ）。スコアは出版年の無い Eulenburg のみなので外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-003",
+"ja": "モーツァルト：オーボエ四重奏曲 ヘ長調 K.370",
+"page": "Oboe_Quartet_in_F_major,_K.370/368b_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"26718"
+],
+"memo": "モーツァルト：オーボエ四重奏曲 ヘ長調 K.370 | 管楽器と弦楽器 | https://imslp.org/wiki/Oboe_Quartet_in_F_major,_K.370/368b_(Mozart,_Wolfgang_Amadeus) | #26718（パート一式） | B&H Plate K.M. 499（1910年ごろ）。スコアは Boosey の 1942 年の表示つき・NMA 1962 なので外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-004",
+"ja": "モーツァルト：ホルン五重奏曲 変ホ長調 K.407",
+"page": "Horn_Quintet_in_E-flat_major,_K.407/386c_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"282247",
+"282248",
+"282249",
+"282250",
+"282251"
+],
+"memo": "モーツァルト：ホルン五重奏曲 変ホ長調 K.407 | 管楽器と弦楽器 | https://imslp.org/wiki/Horn_Quintet_in_E-flat_major,_K.407/386c_(Mozart,_Wolfgang_Amadeus) | #282247〜#282251（パート） | パート C.F. Peters No.19d・Plate 8286、出版年の記載なし（IMSLP は n.d.。Peters の初刷りで再版ではない。同じ Plate 8286 の K.581 のパートは1896年ごろ）。スコア #13557 は Dover の復刻で、扉の © 表記を確かめきれないので外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-005",
+"ja": "ベートーヴェン：七重奏曲 変ホ長調 Op.20",
+"page": "Septet,_Op.20_(Beethoven,_Ludwig_van)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"245958",
+"245959",
+"245960",
+"245961",
+"245962",
+"245963",
+"245964",
+"973890"
+],
+"memo": "ベートーヴェン：七重奏曲 変ホ長調 Op.20 | 管楽器と弦楽器 | https://imslp.org/wiki/Septet,_Op.20_(Beethoven,_Ludwig_van) | #973890（スコア）、#245958〜#245964（パート） | スコア B&H 旧全集 B.32（1862-90）／パート B&H（1890年ごろ） | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-006",
+"ja": "シューベルト：八重奏曲 ヘ長調 D.803",
+"page": "Octet,_D.803_(Schubert,_Franz)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"73287",
+"172365",
+"172366",
+"172367",
+"172368",
+"172369",
+"172370",
+"172371",
+"172372"
+],
+"memo": "シューベルト：八重奏曲 ヘ長調 D.803 | 管楽器と弦楽器 | https://imslp.org/wiki/Octet,_D.803_(Schubert,_Franz) | #73287（スコア）、#172365〜#172372（パート） | スコア B&H 旧全集 1889（Mandyczewski）／パート C.F. Peters Plate 5396（1872）。Diabelli の初版パートは第4・5楽章が無いので外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-007",
+"ja": "ドビュッシー：ベルガマスク組曲",
+"page": "Suite_bergamasque_(Debussy,_Claude)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"83536"
+],
+"memo": "ドビュッシー：ベルガマスク組曲 | ピアノ独奏 | https://imslp.org/wiki/Suite_bergamasque_(Debussy,_Claude) | #83536（全曲 33ページ・6.07MB） | E. Fromont Plate E.1404 F 1905 初版（作曲者1918年没・校訂者なし）。作品ページにカラーの表記なし。Dover 復刻 #893595・Schirmer 再彫版・1961年以降の版は外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-008",
+"ja": "チャイコフスキー：四季 Op.37a",
+"page": "The_Seasons,_Op.37a_(Tchaikovsky,_Pyotr)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"27034"
+],
+"memo": "チャイコフスキー：四季 Op.37a | ピアノ独奏 | https://imslp.org/wiki/The_Seasons,_Op.37a_(Tchaikovsky,_Pyotr) | #27034（全曲 61ページ・12.01MB） | G. Schirmer Plate 21360 1909、校訂 Louis Oesterle（1932年没）。作品ページにカラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-009",
+"ja": "グリーグ：抒情小曲集 第1集 Op.12",
+"page": "Lyric_Pieces,_Op.12_(Grieg,_Edvard)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"336077"
+],
+"memo": "グリーグ：抒情小曲集 第1集 Op.12 | ピアノ独奏 | https://imslp.org/wiki/Lyric_Pieces,_Op.12_(Grieg,_Edvard) | #336077（全曲 20ページ・0.99MB） | C.F. Peters Plate 8460（1895年ごろ）、校訂 Adolf Ruthardt（1934年没）。1ページ約50KBと小さいが、表紙だけが別のカラーのファイル（#336078）に分けてあり、本文は白黒2値のスキャンと見られる。カラーの表紙は入れない。読みやすさは受け入れの検品で見る | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-010",
+"ja": "リスト：パガニーニによる大練習曲 S.141",
+"page": "Grandes_études_de_Paganini,_S.141_(Liszt,_Franz)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"139909"
+],
+"memo": "リスト：パガニーニによる大練習曲 S.141 | ピアノ独奏 | https://imslp.org/wiki/Grandes_études_de_Paganini,_S.141_(Liszt,_Franz) | #139909（全曲 54ページ・5.15MB） | Edition Peters Plate 9882 [1913]、校訂 Emil von Sauer（1942年没）、600dpi を整えた版（作品ページにカラーの表記なし）。Busoni 版は約160ppi からの変換なので外した | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-011",
+"ja": "メンデルスゾーン：無言歌集（全8巻）",
+"page": "Lieder_ohne_Worte_(Mendelssohn,_Felix)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"343057"
+],
+"memo": "メンデルスゾーン：無言歌集（全8巻） | ピアノ独奏 | https://imslp.org/wiki/Lieder_ohne_Worte_(Mendelssohn,_Felix) | #343057（全曲 99ページ・6.66MB） | C.F. Peters Plate 6420、出版年の記載なし（IMSLP は n.d.、推定1880年）。校訂 Theodor Kullak が1882年に亡くなっているので、遅くとも1882年までの版。作品ページにカラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-012",
+"ja": "ブルグミュラー：25の練習曲 Op.100",
+"page": "25_Études_faciles_et_progressives,_Op.100_(Burgmüller,_Friedrich)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"57501"
+],
+"memo": "ブルグミュラー：25の練習曲 Op.100 | ピアノ独奏 | https://imslp.org/wiki/25_Études_faciles_et_progressives,_Op.100_(Burgmüller,_Friedrich) | #57501（全曲 39ページ・3.71MB） | C.F. Peters Plate 8906（1903年ごろ）、校訂 Adolf Ruthardt（1934年没）、600dpi を整えた版（作品ページにカラーの表記なし）。初版のカラー #888593 は入れない | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-013",
+"ja": "シューマン：子供のためのアルバム Op.68",
+"page": "Album_für_die_Jugend,_Op.68_(Schumann,_Robert)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"51556"
+],
+"memo": "シューマン：子供のためのアルバム Op.68 | ピアノ独奏 | https://imslp.org/wiki/Album_für_die_Jugend,_Op.68_(Schumann,_Robert) | #51556（全曲 50ページ・9.00MB） | Breitkopf & Härtel 旧全集 Plate R.S. 67 1887、校訂 Clara Schumann（1896年没）。作品ページにカラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-014",
+"ja": "モーツァルト：クラリネット、ヴィオラとピアノのための三重奏曲 変ホ長調 K.498「ケーゲルシュタット」",
+"page": "Trio_in_E-flat_major,_K.498_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"65681",
+"65682",
+"65683",
+"65684"
+],
+"memo": "モーツァルト：クラリネット、ヴィオラとピアノのための三重奏曲 変ホ長調 K.498「ケーゲルシュタット」 | 管楽器と弦楽器（クラリネット・ヴィオラ・ピアノ） | https://imslp.org/wiki/Trio_in_E-flat_major,_K.498_(Mozart,_Wolfgang_Amadeus) | #65681（ピアノ譜 18ページ・3.12MB）・#65682 クラリネット・#65683 ヴィオラ・#65684 ヴァイオリン（クラリネットの代わり） | Breitkopf & Härtel 旧全集 Serie XVII 1879、Plate W.A.M. 498。PL-LZu のスキャン。作品ページにカラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-015",
+"ja": "ベートーヴェン：クラリネット三重奏曲 変ロ長調 Op.11",
+"page": "Piano_Trio_No.4,_Op.11_(Beethoven,_Ludwig_van)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"52527",
+"314408",
+"314409",
+"314410"
+],
+"memo": "ベートーヴェン：クラリネット三重奏曲 変ロ長調 Op.11 | 管楽器と弦楽器（クラリネット・チェロ・ピアノ） | https://imslp.org/wiki/Piano_Trio_No.4,_Op.11_(Beethoven,_Ludwig_van) | #52527（ピアノ譜 26ページ・4.41MB）・#314410 クラリネット・#314409 チェロ・#314408 ヴァイオリン（クラリネットの代わり） | Breitkopf & Härtel 旧全集 n.d.［1864］Plate B.89（年は作品ページの角かっこ）。総譜は D-Mbs、パートは PL-LZu。カラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-016",
+"ja": "ブラームス：ホルン三重奏曲 変ホ長調 Op.40",
+"page": "Horn_Trio,_Op.40_(Brahms,_Johannes)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"183436",
+"183437",
+"258505"
+],
+"memo": "ブラームス：ホルン三重奏曲 変ホ長調 Op.40 | 管楽器と弦楽器（ホルン・ヴァイオリン・ピアノ） | https://imslp.org/wiki/Horn_Trio,_Op.40_(Brahms,_Johannes) | #258505（ピアノ譜とヴァイオリン・ホルン 50ページ・5.44MB。白黒と明記）・#183436 ヴィオラ（ホルンの代わり）・#183437 チェロ（ホルンの代わり） | N. Simrock 初版 n.d.［1866］Plate 6503（年は作品ページの角かっこ＝IMSLP の推定）。総譜は DK-Kk、代わりのパートは US-R（Sibley）。同じ初版のカラー版 #22996 は入れない | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-017",
+"ja": "ブラームス：クラリネット三重奏曲 イ短調 Op.114",
+"page": "Clarinet_Trio,_Op.114_(Brahms,_Johannes)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"138501",
+"138502",
+"138503",
+"138504"
+],
+"memo": "ブラームス：クラリネット三重奏曲 イ短調 Op.114 | 管楽器と弦楽器（クラリネット・チェロ・ピアノ） | https://imslp.org/wiki/Clarinet_Trio,_Op.114_(Brahms,_Johannes) | #138501（ピアノ譜 39ページ・6.45MB）・#138502 クラリネット・#138503 チェロ・#138504 ヴィオラ（クラリネットの代わり） | C.F. Peters No.3898 n.d.［1928］Plate 10442、校訂 Georg Schumann（1952年没）。年は作品ページの角かっこ（IMSLP の推定）で、Peters の Plate 8906 が1903年ごろなので矛盾しない。作品ページの著作権の欄は Public Domain で、1931年以降の © の記載は無い（扉は受け入れの検品でも見る）。RUS-Mrg のスキャン。カラーの表記なし | 取得待ち（2026-12-13 確認済み） | "
+},
+{
+"key": "old-018",
+"ja": "シューマン：おとぎ話 Op.132",
+"page": "Märchenerzählungen,_Op.132_(Schumann,_Robert)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"23389"
+],
+"memo": "シューマン：おとぎ話 Op.132 | 管楽器と弦楽器（クラリネット・ヴィオラ・ピアノ） | https://imslp.org/wiki/Märchenerzählungen,_Op.132_(Schumann,_Robert) | #23389（ピアノ譜 25ページ・1.77MB）のみ | Breitkopf und Härtel 初版 n.d.［1854］Plate 8841（年は作品ページの角かっこ＝IMSLP の推定）。カラーの表記なし。パートは入れていない（理由は下のメモ） | 取得待ち（2026-12-13 確認済み。スコアだけ） | "
+},
+{
+"key": "old-019",
+"ja": "ドビュッシー：ヴァイオリン・ソナタ",
+"page": "Violin_Sonata_(Debussy,_Claude)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"426866"
+],
+"memo": "ドビュッシー：ヴァイオリン・ソナタ | ヴァイオリンとピアノ | https://imslp.org/wiki/Violin_Sonata_(Debussy,_Claude) | #426866（総譜 25ページ・2.64MB・monochrome） | パリ Durand 1917 初版、Plate D. & F. 9504、US-CAe のスキャン | 取得待ち（2026-12-14 確認済み。ヴァイオリンのパート譜は下のメモ） | "
+},
+{
+"key": "old-020",
+"ja": "ドビュッシー：チェロ・ソナタ",
+"page": "Cello_Sonata_(Debussy,_Claude)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"917221",
+"917222"
+],
+"memo": "ドビュッシー：チェロ・ソナタ | チェロとピアノ | https://imslp.org/wiki/Cello_Sonata_(Debussy,_Claude) | #917221（総譜 19ページ・1.62MB）、#917222（チェロ 7ページ・0.65MB） | パリ Durand 1915 初版、Plate D. & F. 9390、F-Pn のスキャン | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-021",
+"ja": "フォーレ：ヴァイオリン・ソナタ第1番 イ長調 Op.13",
+"page": "Violin_Sonata_No.1,_Op.13_(Fauré,_Gabriel)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"884664",
+"884665"
+],
+"memo": "フォーレ：ヴァイオリン・ソナタ第1番 イ長調 Op.13 | ヴァイオリンとピアノ | https://imslp.org/wiki/Violin_Sonata_No.1,_Op.13_(Fauré,_Gabriel) | #884664（総譜 45ページ・6.15MB）、#884665（ヴァイオリン 10ページ・1.40MB） | ライプツィヒ Breitkopf & Härtel、n.d.［1877］、Plate 14341、D-Bhm のスキャン | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-022",
+"ja": "フォーレ：ヴァイオリン・ソナタ第2番 ホ短調 Op.108",
+"page": "Violin_Sonata_No.2,_Op.108_(Fauré,_Gabriel)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"884713",
+"884714"
+],
+"memo": "フォーレ：ヴァイオリン・ソナタ第2番 ホ短調 Op.108 | ヴァイオリンとピアノ | https://imslp.org/wiki/Violin_Sonata_No.2,_Op.108_(Fauré,_Gabriel) | #884713（総譜 46ページ・3.79MB）、#884714（ヴァイオリン 11ページ・0.91MB） | パリ Durand 1917、Plate D. & F. 9500、F-Pn のスキャン | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-023",
+"ja": "サン＝サーンス：ヴァイオリン・ソナタ第2番 変ホ長調 Op.102",
+"page": "Violin_Sonata_No.2,_Op.102_(Saint-Saëns,_Camille)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"856277",
+"856278"
+],
+"memo": "サン＝サーンス：ヴァイオリン・ソナタ第2番 変ホ長調 Op.102 | ヴァイオリンとピアノ | https://imslp.org/wiki/Violin_Sonata_No.2,_Op.102_(Saint-Saëns,_Camille) | #856277（総譜 38ページ・4.60MB）、#856278（ヴァイオリン 15ページ・1.34MB） | パリ A. Durand & Fils 1896 初版、Plate D. & F. 5099、600dpi のスキャン | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-024",
+"ja": "ラフマニノフ：チェロ・ソナタ ト短調 Op.19",
+"page": "Cello_Sonata,_Op.19_(Rachmaninoff,_Sergei)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"105594"
+],
+"memo": "ラフマニノフ：チェロ・ソナタ ト短調 Op.19 | チェロとピアノ | https://imslp.org/wiki/Cello_Sonata,_Op.19_(Rachmaninoff,_Sergei) | #105594（総譜とチェロ 63ページ・7.40MB） | モスクワ A. Gutheil、n.d.［1902］初版、Plate A. 8164 G.、RUS-Mrg のスキャン | 取得待ち（2026-12-14 確認済み。総譜とチェロが1ファイル） | "
+},
+{
+"key": "old-025",
+"ja": "エルガー：ヴァイオリン・ソナタ ホ短調 Op.82",
+"page": "Violin_Sonata,_Op.82_(Elgar,_Edward)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"523333",
+"523334"
+],
+"memo": "エルガー：ヴァイオリン・ソナタ ホ短調 Op.82 | ヴァイオリンとピアノ | https://imslp.org/wiki/Violin_Sonata,_Op.82_(Elgar,_Edward) | #523333（総譜 37ページ・2.25MB）、#523334（ヴァイオリン 12ページ・0.64MB） | ロンドン Novello 1919 初版、Plate 14540 | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-026",
+"ja": "モーツァルト：フルート四重奏曲 ニ長調 K.285",
+"page": "Flute_Quartet_in_D_major,_K.285_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"25079"
+],
+"memo": "モーツァルト：フルート四重奏曲 ニ長調 K.285 | フルートと弦楽三重奏 | https://imslp.org/wiki/Flute_Quartet_in_D_major,_K.285_(Mozart,_Wolfgang_Amadeus) | #25079（総譜 12ページ・1.39MB） | Breitkopf & Härtel『モーツァルト全集』第14集 1882、Plate W.A.M. 285、600dpi 白黒（グレーから変換） | 取得待ち（2026-12-14 確認済み。総譜だけ） | "
+},
+{
+"key": "old-027",
+"ja": "モーツァルト：フルート四重奏曲 イ長調 K.298",
+"page": "Flute_Quartet_in_A_major,_K.298_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"64155"
+],
+"memo": "モーツァルト：フルート四重奏曲 イ長調 K.298 | フルートと弦楽三重奏 | https://imslp.org/wiki/Flute_Quartet_in_A_major,_K.298_(Mozart,_Wolfgang_Amadeus) | #64155（総譜 8ページ・1.39MB） | Breitkopf & Härtel『モーツァルト全集』第14集 1882、Plate W.A.M. 298、600dpi 白黒（グレーから変換） | 取得待ち（2026-12-14 確認済み。総譜だけ） | "
+},
+{
+"key": "old-028",
+"ja": "モーツァルト：ピアノと管楽のための五重奏曲 変ホ長調 K.452",
+"page": "Quintet_for_Piano_and_Winds,_K.452_(Mozart,_Wolfgang_Amadeus)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"364470",
+"364471",
+"364472",
+"364473",
+"364474"
+],
+"memo": "モーツァルト：ピアノと管楽のための五重奏曲 変ホ長調 K.452 | ピアノ・オーボエ・クラリネット・ファゴット・ホルン | https://imslp.org/wiki/Quintet_for_Piano_and_Winds,_K.452_(Mozart,_Wolfgang_Amadeus) | #364470（総譜 35ページ・4.65MB）、#364471〜#364474（オーボエ・クラリネット・ファゴット・ホルン 各4ページ） | Breitkopf & Härtel『モーツァルト全集』第17集 1879、Plate W.A.M. 452、PL-LZu のスキャン | 取得待ち（2026-12-14 確認済み。ピアノは総譜で弾く） | "
+},
+{
+"key": "old-029",
+"ja": "ベートーヴェン：ピアノと管楽のための五重奏曲 変ホ長調 Op.16",
+"page": "Quintet_for_Piano_and_Winds,_Op.16_(Beethoven,_Ludwig_van)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"05417",
+"05418"
+],
+"memo": "ベートーヴェン：ピアノと管楽のための五重奏曲 変ホ長調 Op.16 | ピアノ・オーボエ・クラリネット・ファゴット・ホルン | https://imslp.org/wiki/Quintet_for_Piano_and_Winds,_Op.16_(Beethoven,_Ludwig_van) | #05417（総譜 41ページ・6.42MB）、#05418（パート譜 16ページ・2.63MB） | Breitkopf & Härtel『ベートーヴェン全集』第10集 No.74、n.d.［1862-90］、Plate B.74 | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-030",
+"ja": "ベートーヴェン：セレナード ニ長調 Op.25",
+"page": "Serenade_in_D_major,_Op.25_(Beethoven,_Ludwig_van)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"311169",
+"311176",
+"311177",
+"313492"
+],
+"memo": "ベートーヴェン：セレナード ニ長調 Op.25 | フルート・ヴァイオリン・ヴィオラ | https://imslp.org/wiki/Serenade_in_D_major,_Op.25_(Beethoven,_Ludwig_van) | #313492（総譜 16ページ・2.32MB）、#311169・#311176・#311177（フルート 8・ヴァイオリン 11・ヴィオラ 9ページ） | 総譜：Breitkopf & Härtel『ベートーヴェン全集』第8集 No.62、n.d.［1864］、Plate B.62。パート：Universal Edition n.d.［1904］、Plate U.E. 919、校訂 Rudolf Fitzner（1934年没） | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-031",
+"ja": "ベートーヴェン：六重奏曲 変ホ長調 Op.71",
+"page": "Sextet_in_E-flat_major,_Op.71_(Beethoven,_Ludwig_van)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"973983"
+],
+"memo": "ベートーヴェン：六重奏曲 変ホ長調 Op.71 | クラリネット2・ファゴット2・ホルン2 | https://imslp.org/wiki/Sextet_in_E-flat_major,_Op.71_(Beethoven,_Ludwig_van) | #973983（総譜 22ページ・2.13MB） | Breitkopf & Härtel『ベートーヴェン全集』第8集 No.61、n.d.［1862-90］、Plate B.61 | 取得待ち（2026-12-14 確認済み。総譜だけ） | "
+},
+{
+"key": "old-032",
+"ja": "ショパン：ポロネーズ第6番 変イ長調 Op.53「英雄」",
+"page": "Polonaise_in_A-flat_major,_Op.53_(Chopin,_Frédéric)",
+"composerId": "",
+"cat": "",
+"op": "",
+"words": "",
+"nums": [
+"114194"
+],
+"memo": "ショパン：ポロネーズ第6番 変イ長調 Op.53「英雄」 | ピアノ独奏 | https://imslp.org/wiki/Polonaise_in_A-flat_major,_Op.53_(Chopin,_Frédéric) | #114194（全曲 10ページ・1.23MB） | Breitkopf & Härtel『ショパン全集』、n.d.［1878］、C.V.6、校訂 バルギール（1897年没）、白黒 | 取得待ち（2026-12-14 確認済み） | "
+},
+{
+"key": "old-033",
+"ja": "- ベートーヴェン ロマンス第1番 Op.40：Ricordi 1924、編者 Marco Anzoletti（1866",
+"composerId": "beethoven",
+"cat": "Beethoven, Ludwig van",
+"op": "40",
+"words": "Romance",
+"nums": [
+"975684",
+"975685"
+],
+"memo": "- ベートーヴェン ロマンス第1番 Op.40：Ricordi 1924、編者 Marco Anzoletti（1866–1929）。#975684 ピアノ譜 11ページ 2.69MB（約245KB/ページ）・#975685 ヴァイオリン 4ページ 1.00MB。カラーの表記なし。重めなのはグレーのスキャンとみる（受け入れの clean_scan.py で白黒にする）。ほかの版は Schott の Jensen 版（パート譜なし）、Peters の Wilhelmj 版（Op.50 と一緒の1ファイル）、Carl Fischer の Auer 1916（600dpi で約370KB/ページ）"
+},
+{
+"key": "old-034",
+"ja": "- ベリオ バレエの情景 Op.100：New York: G. Schirmer, 1901, Plate 15898",
+"composerId": "beriot",
+"cat": "Bériot, Charles-Auguste de",
+"op": "100",
+"words": "Scène de ballet",
+"nums": [
+"201502",
+"201503"
+],
+"memo": "- ベリオ バレエの情景 Op.100：New York: G. Schirmer, 1901, Plate 15898、編者 Henry Schradieck（1846–1918）。#201502 ピアノ譜 15ページ 1.41MB（約94KB/ページ）・#201503 ヴァイオリン 7ページ 0.66MB。カラーの表記なし。作曲者は1870年没。年の書かれていない Schott・Philippo・Jurgenson・Schonenberger などの版より、年が分かるこの版を選んだ"
+},
+{
+"key": "old-035",
+"ja": "- ラフ カヴァティーナ Op.85-3：Leipzig: Kistner, n.d.[1862], Plate 256",
+"composerId": "raff",
+"cat": "Raff, Joachim",
+"op": "85",
+"words": "Morceaux Cavatina",
+"nums": [
+"774474",
+"774475"
+],
+"memo": "- ラフ カヴァティーナ Op.85-3：Leipzig: Kistner, n.d.[1862], Plate 2567-2752（初版。作品ページの注記で1862年1月の Hofmeister の新刊目録から1861年末ごろの出版と推定）。#774474 ピアノ譜 5ページ 0.46MB・#774475 ヴァイオリン 1ページ 0.10MB"
+},
+{
+"key": "old-036",
+"ja": "- ドルドラ 思い出（Souvenir）：Wien: Josef Weinberger, No.116, n.d.[19",
+"composerId": "drdla",
+"cat": "Drdla, František Alois",
+"op": "",
+"words": "Souvenir",
+"nums": [
+"680048",
+"680049"
+],
+"memo": "- ドルドラ 思い出（Souvenir）：Wien: Josef Weinberger, No.116, n.d.[1904], Plate J.W. 1367（初版。作品ページの First Publication は1904年）。#680048 ピアノ譜 10ページ 1.08MB・#680049 ヴァイオリン 2ページ 0.22MB。出版情報は2ファイルで1つの欄にまとめて書かれている。作曲者は1944年没"
+},
+{
+"key": "old-037",
+"ja": "- ポッパー 妖精の踊り Op.39：Hamburg: D. Rahter, n.d.[1881], Plate 220",
+"composerId": "popper",
+"cat": "Popper, David",
+"op": "39",
+"words": "Elfentanz",
+"nums": [
+"272362",
+"272363"
+],
+"memo": "- ポッパー 妖精の踊り Op.39：Hamburg: D. Rahter, n.d.[1881], Plate 2207（初版）。#272362 ピアノ譜 15ページ 1.99MB・#272363 チェロ 5ページ 0.77MB。作曲者は1913年没"
+},
+{
+"key": "old-038",
+"ja": "グリーグ／ヴァイオリン・ソナタ第2番 ト長調 Op.13",
+"composerId": "grieg",
+"cat": "Grieg, Edvard",
+"op": "13",
+"words": "Violin Sonata No.2",
+"nums": [
+"62892",
+"62893"
+]
+},
+{
+"key": "old-039",
+"ja": "グリーグ／ヴァイオリン・ソナタ第3番 ハ短調 Op.45",
+"composerId": "grieg",
+"cat": "Grieg, Edvard",
+"op": "45",
+"words": "Violin Sonata No.3",
+"nums": [
+"521593",
+"521594"
+]
+},
+{
+"key": "old-040",
+"ja": "シューマン／ヴァイオリン・ソナタ第1番 イ短調 Op.105",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "105",
+"words": "Violin Sonata No.1",
+"nums": [
+"513591"
+]
+},
+{
+"key": "old-041",
+"ja": "シューマン／ヴァイオリン・ソナタ第2番 ニ短調 Op.121",
+"composerId": "schumann",
+"cat": "Schumann, Robert",
+"op": "121",
+"words": "Violin Sonata No.2",
+"nums": [
+"513593"
+]
+},
+{
+"key": "old-042",
+"ja": "サン＝サーンス／ヴァイオリン・ソナタ第1番 ニ短調 Op.75",
+"composerId": "saint-saens",
+"cat": "Saint-Saëns, Camille",
+"op": "75",
+"words": "Violin Sonata No.1",
+"nums": [
+"856275",
+"856276"
+]
+},
+{
+"key": "old-043",
+"ja": "ドヴォルザーク／ソナチネ ト長調 Op.100",
+"composerId": "dvorak",
+"cat": "Dvořák, Antonín",
+"op": "100",
+"words": "Violin Sonatina",
+"nums": [
+"215099",
+"215100"
+]
+},
+{
+"key": "old-044",
+"ja": "ブラームス／ヴィオラ・ソナタ第2番 変ホ長調 Op.120-2",
+"composerId": "brahms",
+"cat": "Brahms, Johannes",
+"op": "120",
+"words": "Clarinet Sonatas",
+"nums": [
+"110286",
+"110288"
+]
+}
+]
