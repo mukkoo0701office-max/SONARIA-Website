@@ -20,7 +20,7 @@
 - `bank.js`：鍵盤ごとに音を作り、SoundFont 2・SFZ・WAV・ZIP に組む。音は、元のアプリの `audio()` と `noteOn()` をそのまま使う
 - `bank-ui.js`・`bank.css`：「貯めた音」の入口・一覧・落とすボタン・使い方
 
-元のアプリの音の作りが変わると、`sync.py` が止まります。そのときは `bank.js` が使っている部品（`add_bank` の一覧）を見直してください。ファイルの組み立ては `frontend/tests/pyokoBank.test.mjs`、実物のブラウザでの書き出しは `frontend/scripts/screenshots.mjs` が確かめます。
+元のアプリの音の作りが変わると、`sync.py` が止まります。そのときは `bank.js` が使っている部品（`add_bank` の一覧）を見直してください。ファイルの組み立ては `frontend/tests/pyokoBank.test.mjs`、実物のブラウザでの書き出しは `frontend/scripts/screenshots.mjs` が確かめます。音の作りを大きく変えたときは、`measure.mjs` で、実物のブラウザが作った音源と画面の音を比べられます。
 
 音色と設定は、見る人の端末の中（localStorage の `pyoko-synth-v1`）だけに残ります。音声のファイルは持ちません。
 

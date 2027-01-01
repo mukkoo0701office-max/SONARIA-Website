@@ -2936,7 +2936,8 @@ async function heroThumbRow(page) {
         });
         await page.locator("#shx").click();
         await stock.click();
-        await page.locator("#bk-d2 summary").click();
+        // 「くわしく決める」は、さっき開いたままの形を覚えている。閉じているときだけ開く
+        if (!(await page.locator("#bk-d2").evaluate((el) => el.open))) await page.locator("#bk-d2 summary").click();
         await page.locator('[data-set="step"][data-v="6"]').click();
         const started = Date.now();
         await page.locator('[data-do="all"]').click();
@@ -2988,7 +2989,7 @@ async function heroThumbRow(page) {
         const dry = file.out.filter((o) => o.layer === "D");
         check(
           `${size}: pyoko synth stock makes a sound file`,
-          /^pyoko-[A-Za-z0-9-]+\.sf2$/.test(file.name) && dry.length === 30 && file.out.length > 40 && file.out.every((o) => o.peak < 0.9 && o.seam < 1.5) && dry.every((o) => Math.abs(o.cents) < 4) && Math.max(...file.out.map((o) => o.peak)) > 0.1,
+          /^pyoko-[A-Za-z0-9-]+\.sf2$/.test(file.name) && dry.length === 15 && file.out.length === 31 && file.out.every((o) => o.peak < 0.9 && o.seam < 1.5) && dry.every((o) => Math.abs(o.cents) < 4) && Math.max(...file.out.map((o) => o.peak)) > 0.1,
           JSON.stringify({ name: file.name, bytes: file.bytes, seconds, seam: Math.max(...file.out.map((o) => o.seam)), cents: Math.max(...dry.map((o) => Math.abs(o.cents))), peak: Math.max(...file.out.map((o) => o.peak)) }),
         );
         check(`${size}: pyoko synth still plays while the file is made`, during.peak > 0.001 && during.live && during.offline, JSON.stringify(during));

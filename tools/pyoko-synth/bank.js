@@ -105,22 +105,22 @@ const BK = (() => {
   const roots = st => { const r = []; for (let n = LO; n <= HI; n += st) r.push(n); return r };
   const span = (rs, i, st) => [i ? rs[i] - Math.floor((st - 1) / 2) : 0, i < rs.length - 1 ? rs[i + 1] - Math.floor((st - 1) / 2) - 1 : 127];
   /* o：{a4, step（何鍵ごとに取るか）, echo（ひびきを入れるか）, split（ひびきを別の層にするか）} */
-  function plan(p0, o) {
+  function plan(p0, o, skip = 1) {
     const p = tidy(p0), t = timing(p), wet = t.wet && o.echo, rs = roots(o.step), ws = roots(o.step * 2), split = wet && o.split;
-    const jobs = rs.map((n, i) => { const w = wet && (!split || ws.includes(n)), L = t.loop ? loopLen(p, n, o.a4, t) : 0;
+    const jobs = rs.map((n, i) => { if (i % skip) return null; const w = wet && (!split || ws.includes(n)), L = t.loop ? loopLen(p, n, o.a4, t) : 0;
       const lead = Math.round((w && !split ? t.wlead : t.lead) * SR), wl = Math.round(t.wlead * SR);
-      return { note: n, key: span(rs, i, o.step), wkey: w && split ? span(ws, ws.indexOf(n), o.step * 2) : null, wet: w, L, lead, wl, frames: L ? Math.max(lead, w ? wl : 0) + L : Math.round((w ? t.wone : t.one) * SR) } });
-    /* ファイルに入る点の数（おおよその重さの計算用。のばさない音は切り詰める前の長さ） */
-    const size = jobs.reduce((a, j) => a + (j.L ? j.lead + j.L : Math.round((wet && !split ? t.wone : t.one) * SR * .8)) + (j.wkey ? (j.L ? j.wl + j.L : Math.round(t.wone * SR * .8)) : 0), 0);
-    const wide = wet || p.slots.some(s => s.on && s.pan) || (p.lfo.on && p.lfo.pan > 0); /* 左右が同じ音は、1つぶんだけ入れる */
-    return { p, t, split, jobs, size: size * (wide ? 2 : 1) }
+      return { note: n, key: span(rs, i, o.step), wkey: w && split ? span(ws, ws.indexOf(n), o.step * 2) : null, wet: w, L, lead, wl, frames: L ? Math.max(lead, w ? wl : 0) + L : Math.round((w ? t.wone : t.one) * SR) } }).filter(Boolean);
+    /* ファイルに入る点の数（おおよその重さの計算用。のばさない音は、切り詰める前の長さの 8 割とみる）。左右が同じ音は 1 つぶんだけ入る */
+    const wide = p.slots.some(s => s.on && s.pan) || (p.lfo.on && p.lfo.pan > 0), mix = wet && !split, one = x => Math.round(x * SR * .8);
+    const size = jobs.reduce((a, j) => a + (j.L ? j.lead + j.L : one(mix ? t.wone : t.one)) * (wide || mix ? 2 : 1) + (j.wkey ? 2 * (j.L ? j.wl + j.L : one(t.wone)) : 0), 0) * rs.length / jobs.length;
+    return { p, t, split, jobs, size }
   }
   async function sample(p0, o, tick) {
     const { p, t, split, jobs } = plan(p0, o), memo = {}, out = []; let pk = 0, rms = 0;
     for (const j of jobs) {
       const r = await render(p, j.note, { a4: o.a4, frames: j.frames, L: j.L, wet: j.wet, memo }), put = (chs, lead, key, layer, rel) => {
-        let a = j.L ? seam(chs, lead, j.L) : trim(chs); if (!split && same(a[0], a[1])) a = [a[0]];
-        out.push({ note: j.note, key, layer, chs: a, loop: j.L ? [lead, lead + j.L] : null, rel }); a.forEach(x => pk = Math.max(pk, peak(x))); return j.note >= 36 && j.note <= 84 ? loud(a) : 0 };
+        let a = j.L ? seam(chs, lead, j.L) : trim(chs); if (layer !== 'wet' && same(a[0], a[1])) a = [a[0]];
+        out.push({ note: j.note, key, layer, both: split && a.length < 2, chs: a, loop: j.L ? [lead, lead + j.L] : null, rel }); a.forEach(x => pk = Math.max(pk, peak(x))); return j.note >= 36 && j.note <= 84 ? loud(a) : 0 };
       if (j.wet && !split) { r.dry.forEach((a, c) => { const w = r.wet[c]; for (let i = 0; i < a.length; i++) a[i] += w[i] }); rms = Math.max(rms, put(r.dry, j.lead, j.key, 'mix', t.t30 * .5 + t.w30 * .5)) }
       else { let e = put(j.wkey && j.L ? r.dry.map(a => a.subarray(0, j.lead + j.L)) : r.dry, j.lead, j.key, 'dry', t.t30); if (j.wkey) e += put(r.wet, j.wl, j.wkey, 'wet', t.w30); rms = Math.max(rms, e) }
       if (tick) await tick()
@@ -166,7 +166,8 @@ const BK = (() => {
             data.push(new Blob([d.buffer])); /* すぐ Blob に渡して、手元の記憶を空ける */
             shdr.push([`${z.layer === 'wet' ? 'W' : 'D'}${String(z.note).padStart(3, '0')}${two ? 'LR'[c] : ''} ${name}`, at, at + a.length, at + (z.loop ? z.loop[0] : 8), at + (z.loop ? z.loop[1] : a.length - 8), z.note, two ? first + 1 - c : 0, two ? (c ? 2 : 4) : 1]);
             at += a.length + 46;
-            ibag.push([igen.length, imod.length]); gen(igen, 43, pair(z.key[0], z.key[1])); if (two) gen(igen, 17, c ? 500 : -500); gen(igen, 38, tc(z.rel * 100 / 30)); gen(igen, 54, z.loop ? 1 : 0); gen(igen, 58, z.note); gen(igen, 53, first + c)
+            /* both：左右が同じ素の音は、1つの波を左と右の両方で使う。ひびきの層（左右べつ）との大きさの釣り合いが、ソフトの「まん中」の決め方で変わらない */
+            (z.both ? [-500, 500] : two ? [c ? 500 : -500] : [0]).forEach(pan => { ibag.push([igen.length, imod.length]); gen(igen, 43, pair(z.key[0], z.key[1])); if (pan) gen(igen, 17, pan); gen(igen, 38, tc(z.rel * 100 / 30)); gen(igen, 54, z.loop ? 1 : 0); gen(igen, 58, z.note); gen(igen, 53, first + c) })
           })
         })
       },
@@ -210,7 +211,9 @@ const BK = (() => {
   /* ---------- まとめて書き出す ---------- */
   /* o：{kind:'sf2'|'zip', a4, step, echo}。tick(進み 0〜1, いま何音目か) が false を返したら、やめる */
   const opt = o => ({ a4: o.a4, step: o.step, echo: o.echo, split: o.kind === 'sf2' });
-  const bytes = (list, o) => list.reduce((a, p) => a + plan(p, opt(o)).size * (o.kind === 'sf2' ? 2 : 3), 0);
+  /* おおよその重さ。鍵盤を間引いて見積もり、同じ音の答えは覚えておく（一覧を開くたびに計算しない） */
+  const seen = new WeakMap();
+  const bytes = (list, o) => list.reduce((a, p) => { const k = [o.kind, o.a4, o.step, o.echo].join(), m = seen.get(p) || {}; if (!(k in m)) { m[k] = plan(p, opt(o), 7).size * (o.kind === 'sf2' ? 2 : 3); seen.set(p, m) } return a + m[k] }, 0);
   async function build(list, o, tick) {
     const sf = o.kind === 'sf2' ? sf2() : null, z = sf ? null : zip(), names = [], n = roots(o.step).length;
     for (let i = 0; i < list.length; i++) {

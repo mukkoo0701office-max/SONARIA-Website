@@ -41,21 +41,21 @@
   function foot() {
     const n = S.user.length;
     if (job) return `<div class="bk-box"><strong>${job.n > 1 ? job.n + '個の音を' : '音を'}1つのファイルにしている</strong><div class="bk-bar" role="progressbar" aria-label="進みぐあい" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="bk-now" role="status"></p><p>できるまで、この画面を開いたままにしておく。</p><div class="bk-two"><button data-do="stop">やめる</button></div></div>`;
-    if (made) return `<div class="bk-box"><strong>できた</strong><p>${esc(made.name)}（${mb(made.blob.size)}）</p>${made.share ? '<button class="bk-big" data-do="share">送る・保存する<small>AirDrop でパソコンへ、または「ファイル」へ</small></button>' : `<a class="bk-big" href="${made.url}" download="${esc(made.name)}">この端末に保存する</a>`}<div class="bk-two">${made.share ? `<a class="bk-alt" href="${made.url}" download="${esc(made.name)}" style="display:grid;place-items:center;min-height:44px;font-size:13px;font-weight:700;color:var(--mut)">ダウンロードで保存する</a>` : ''}<button data-do="again">とじる</button></div></div>`;
+    if (made) return `<div class="bk-box"><strong>できた</strong><p>${esc(made.name)}（${mb(made.blob.size)}）</p>${made.share ? '<button class="bk-big" data-do="share">送る・保存する<small>AirDrop でパソコンへ、または「ファイル」へ</small></button>' : `<a class="bk-big" href="${made.url}" download="${esc(made.name)}">この端末に保存する</a>`}<div class="bk-two">${made.share ? `<a class="bk-alt" href="${made.url}" download="${esc(made.name)}" style="display:grid;place-items:center;min-height:44px;font-size:13px;font-weight:700;color:var(--mut)">ダウンロードで保存する</a>` : ''}<button data-do="again">作り直す</button></div></div>`;
     if (!n) return '';
     const b = BK.bytes(S.user, opts());
-    return `<button class="bk-big" data-do="all">まとめて落とす<small>${n}個の音を1つのファイルに。だいたい ${mb(b)}</small></button>${b > 3.5e9 ? '<p style="margin-top:8px">大きすぎて1つにできない。「くわしく決める」で「かるい」にするか、音を減らす。</p>' : b > 4e8 && set.step < 6 ? '<p style="margin-top:8px">大きいので時間がかかる。「くわしく決める」で「かるい」にすると、だいたい半分になる。</p>' : ''}`
+    return `<button class="bk-big" data-do="all">まとめて落とす<small>${n}個の音を1つのファイルに。だいたい ${mb(b)}</small></button>${b > 3.5e9 ? '<p style="margin-top:8px">大きすぎて1つにできない。「くわしく決める」で「かるい」にするか、音を減らす。</p>' : b > (touch ? 2.5e8 : 6e8) && set.step < 6 ? '<p style="margin-top:8px">大きいので時間がかかる。「くわしく決める」で「かるい」にすると、だいたい半分になる。</p>' : ''}`
   }
   function sheet() {
     const was = !$('sheet').hidden && !!$('bk-foot'), top = was ? $('sheet').firstElementChild.scrollTop : 0, from = back;
     const rows = S.user.map((p, i) => `<div class="bk-row${p.name === S.patch.name ? ' on' : ''}"><button class="bk-go" data-play="${i}" aria-label="${esc(p.name)} を鳴らす"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(p.name)}</span>${ICO.play}</button><button class="bk-more" data-more="${i}" aria-expanded="${open === i}" aria-label="${esc(p.name)} の名前・順番・けす">…</button>${open === i ? `<div class="bk-sub"><input type="text" maxlength="24" aria-label="音の名前" value="${esc(p.name)}"><button data-name="${i}">名前を決める</button><button data-one="${i}"${job ? ' disabled' : ''}>この音だけ落とす</button><button data-up="${i}"${i ? '' : ' disabled'}>上へ</button><button data-del="${i}">けす</button></div>` : ''}</div>`).join('');
-    const d = openSheet(`<ol class="bk-flow"><li><b>貯める</b>気に入ったら「貯める」を押す</li><li><b>落とす</b>1つのファイルにまとめる</li><li><b>使う</b>音楽ソフトで開いて弾く</li></ol>
+    const d = openSheet(`<ol class="bk-flow"><li><b>貯める</b>気に入ったら押す</li><li><b>落とす</b>1つのファイルに</li><li><b>使う</b>音楽ソフトで弾く</li></ol>
 ${S.user.length ? `<div class="bk-list">${rows}</div>` : '<div class="bk-box"><strong>まだ何も貯めていない</strong><p>音を作って「貯める」を押すと、ここに並ぶ。</p></div>'}
 ${gone ? `<div class="bk-box"><p style="margin:0">「${esc(gone.p.name)}」をけした</p><div class="bk-two"><button data-do="undo">もとにもどす</button></div></div>` : ''}<div id="bk-foot">${foot()}</div>
 <details id="bk-d1"${showHow || made ? ' open' : ''}><summary>音楽ソフトでの使い方</summary>${how()}</details>
 <details id="bk-d2"${showSet ? ' open' : ''}><summary>くわしく決める</summary>
-${pick('kind', 'ファイルの形', [['sf2', '1つのファイル<br>（SF2）'], ['zip', 'SFZ と WAV<br>（ZIP）']])}${pick('echo', 'ひびき', [[1, '入れる'], [0, '入れない']])}${pick('a4', 'ラの高さ', [[440, '440'], [442, '442'], ...(S.a4 !== 440 && S.a4 !== 442 ? [[S.a4, S.a4]] : [])])}${pick('step', '細かさ', [[3, 'きれい'], [6, 'かるい']])}
-<p>ひびき：ディレイとリバーブ。入れないと、ソフトの側で好きなひびきを足せる。<br>ラの高さ：ふつうの音楽ソフトは 440。<br>細かさ：「きれい」は 3鍵ごと、「かるい」は 6鍵ごとに音を取る。<br>入る物：48kHz・ステレオ・低いドから高いドまで 7オクターブ（外側の鍵盤も鳴る）。のばす音は切れ目なく続く。強弱つき。</p></details>
+${pick('kind', '形', [['sf2', '1つのファイル<br>（SF2）'], ['zip', 'SFZ と WAV<br>（ZIP）']])}${pick('echo', 'ひびき', [[1, '入れる'], [0, '入れない']])}${pick('a4', 'ラの高さ', [[440, '440'], [442, '442'], ...(S.a4 !== 440 && S.a4 !== 442 ? [[S.a4, S.a4]] : [])])}${pick('step', '細かさ', [[3, 'きれい'], [6, 'かるい']])}
+<p>形：SF2 を読めないソフトには「SFZ と WAV」。<br>ひびき：ディレイとリバーブ。入れないと、ソフトの側で好きなひびきを足せる。<br>ラの高さ：ふつうの音楽ソフトは 440。<br>細かさ：「きれい」は 3鍵ごと、「かるい」は 6鍵ごとに音を取る。<br>入る物：48kHz・ステレオ・低いドから高いドまで 7オクターブ（外側の鍵盤も鳴る）。のばす音は切れ目なく続く。強弱つき。</p></details>
 <p style="margin-top:10px">音は、この端末の中だけに残る。大事な音は、落としておくと安心。シンセのつまみは、落とした後は動かせない。</p>`, '貯めた音');
     d.scrollTop = top; if (was) back = from && from.isConnected ? from : pill; /* 書き直しただけのときは、とじた後に戻る先を変えない */
     wire(d); paint()
