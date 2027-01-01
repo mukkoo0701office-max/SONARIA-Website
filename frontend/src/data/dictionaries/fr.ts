@@ -1466,9 +1466,13 @@ export const fr: Dictionary = {
       indexLead: "Les compositeurs dont les partitions sont disponibles sur STRAURA.",
     },
     category: {
-      metaTitle: (name) => `Partitions gratuites : ${name}`,
-      metaDescription: (name, works) => `${works} œuvre${works > 1 ? "s" : ""} – ${name}. Aperçu et téléchargement gratuit des conducteurs et des parties en PDF.`,
+      metaTitle: (name) => `Partitions gratuites (PDF) : ${name}`,
+      heading: (name) => `Partitions gratuites : ${name}`,
+      metaDescription: (name, works, composers) => `${name} : ${works} œuvre${works > 1 ? "s" : ""}${composers ? ` de ${composers} et d’autres` : ""}. Aperçu et téléchargement gratuit des conducteurs et des parties en PDF.`,
       works: (n) => (n === 1 ? "1 œuvre" : `${n} œuvres`),
+      byComposer: "Œuvres par compositeur",
+      jump: "Aller à un compositeur",
+      others: "Autres formations et genres",
     },
     browse: {
       byComposer: "Parcourir par compositeur",

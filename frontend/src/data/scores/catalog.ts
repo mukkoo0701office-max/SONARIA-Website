@@ -186,6 +186,15 @@ export function getCategory(id: string) {
   return categories.find((c) => c.id === id);
 }
 
+/** カテゴリの作品を作曲家ごとにまとめる（生まれた年の順。同じ年は名前の順）。見出しを付けて長い一覧から探しやすくする */
+export function worksGroupedByComposer(list: readonly Work[]): { composer: Composer; works: Work[] }[] {
+  const byId = new Map<string, Work[]>();
+  for (const w of list) byId.set(w.composerId, [...(byId.get(w.composerId) ?? []), w]);
+  return [...byId]
+    .map(([id, ws]) => ({ composer: composerById.get(id)!, works: ws }))
+    .sort((a, b) => (a.composer.born ?? "9999").slice(0, 4).localeCompare((b.composer.born ?? "9999").slice(0, 4)) || a.composer.name.en.localeCompare(b.composer.name.en));
+}
+
 export function categoriesOf(w: Work) {
   return categories.filter((c) => c.works.includes(w));
 }

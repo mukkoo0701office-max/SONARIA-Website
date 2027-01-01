@@ -60,6 +60,7 @@
 | 英語の本文が無い作品・作曲家・カテゴリには英語ページを作らない（薄い重複ページを作らない） | `workLocales`・`composerLocales`・`categoryLocales` |
 | sitemap.xml は公開中のページだけ（noindex・存在しない言語・検索条件付き URL を入れない） | `app/sitemap.ts`、`check-site.mjs` |
 | 公開中の作品・作曲家のページが書き出され、sitemap に入り、どこかからリンクされている | `check-site.mjs`（2026-12-05 追加） |
+| 編成・曲種のまとめページ（`/scores/category/…`）が、旧サイトの「楽譜倉庫」9 つと同じ単位でそろい、どれも 5 作品以上ある | `data/scores/categories.ts`、`tests/categoryPages.test.mjs`（決定 0043） |
 | リンク切れ・同じ title のページ・JSON-LD の形式 | `check-site.mjs` |
 | 追加・更新した楽譜の品質（PDF・パート譜・プレビュー・重複・出典と権利の記録） | `scripts/check-catalog.mjs`、Actions「Score catalog check」「Score migrate」「Preview」 |
 

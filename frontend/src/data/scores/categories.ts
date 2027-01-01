@@ -1,3 +1,4 @@
+import { detectForm } from "@/lib/scores/forms";
 import { hasScoring } from "./arrangements";
 import type { Localized, Work } from "./types";
 
@@ -11,6 +12,10 @@ export type CategoryDef = {
   id: string; // URL に使う
   name: Localized;
   intro: Localized; // 利用者向けの短い説明（作品個別の情報は書かない）
+  /** カテゴリページの見出し・title に使う名前。探す人が使う別の言い方も入れる（無ければ name） */
+  pageName?: Localized;
+  /** 直販の広告枠の分野にしない（広告枠の分野は 11 のまま。下の adCategoryDefs） */
+  noAds?: true;
   match: (w: Work) => boolean;
 };
 
@@ -83,6 +88,7 @@ export const categoryDefs: CategoryDef[] = [
   {
     id: "string-orchestra",
     name: { ja: "弦楽合奏", en: "String orchestra", de: "Streichorchester", fr: "Orchestre à cordes", es: "Orquesta de cuerda", it: "Orchestra d’archi" },
+    pageName: { ja: "弦楽合奏・弦楽オーケストラ", en: "String orchestra", de: "Streichorchester", fr: "Orchestre à cordes", es: "Orquesta de cuerda", it: "Orchestra d’archi" },
     intro: {
       ja: "弦楽器だけの合奏のための作品です。各パートを複数人で演奏する前提で書かれています。",
       en: "Works for string orchestra, written with several players on each part.",
@@ -158,4 +164,67 @@ export const categoryDefs: CategoryDef[] = [
     },
     match: (w) => w.genre === "etude",
   },
+  // ---- 2027-01-01 追加（docs/decisions/0043）。旧サイトの「楽譜倉庫」と同じ単位で探す人のためのページ。
+  // noAds: 広告枠の分野にはしない（作品ページの広告の分野も、noAds でない最初のカテゴリを使う）
+  {
+    id: "violin-concerto",
+    noAds: true,
+    name: { ja: "ヴァイオリン協奏曲", en: "Violin concertos", de: "Violinkonzerte", fr: "Concertos pour violon", es: "Conciertos para violín", it: "Concerti per violino" },
+    intro: {
+      ja: "ヴァイオリン（バイオリン）の独奏と管弦楽のための協奏曲です。多くの曲に独奏パートとピアノ伴奏譜があり、レッスンや発表会で使えます。バロックの協奏曲には、弦楽合奏のパート譜までそろう曲もあります。",
+      en: "Concertos for solo violin and orchestra. Most come with the solo part and a piano reduction, ready for lessons and recitals; some of the Baroque concertos also include the string parts.",
+      de: "Konzerte für Solovioline und Orchester. Zu den meisten gibt es die Solostimme und einen Klavierauszug für Unterricht und Vorspiel; zu einigen Barockkonzerten auch die Streicherstimmen.",
+      fr: "Concertos pour violon seul et orchestre. La plupart sont proposés avec la partie soliste et une réduction pour piano, pour les cours et les auditions ; certains concertos baroques comprennent aussi les parties de cordes.",
+      es: "Conciertos para violín solista y orquesta. La mayoría incluye la parte solista y una reducción para piano, útil en clases y audiciones; algunos conciertos barrocos incluyen también las partes de cuerda.",
+      it: "Concerti per violino solista e orchestra. La maggior parte comprende la parte solistica e una riduzione per pianoforte, utile per lezioni e saggi; alcuni concerti barocchi includono anche le parti degli archi.",
+    },
+    match: (w) => detectForm(w.title) === "violin-concerto",
+  },
+  {
+    id: "violin-pieces",
+    noAds: true,
+    name: { ja: "ヴァイオリンの名曲・小品", en: "Violin concert pieces", de: "Vortragsstücke für Violine", fr: "Pièces de concert pour violon", es: "Piezas de concierto para violín", it: "Pezzi da concerto per violino" },
+    pageName: { ja: "ヴァイオリンの名曲・コンサートピース", en: "Violin concert pieces", de: "Vortragsstücke für Violine", fr: "Pièces de concert pour violon", es: "Piezas de concierto para violín", it: "Pezzi da concerto per violino" },
+    intro: {
+      ja: "ヴァイオリン（バイオリン）とピアノで弾く小品・コンサートピースです。発表会やアンコールで親しまれている短い曲から、技巧を聴かせる曲まであります。ソナタは「ヴァイオリンとピアノ」のページにまとめています。",
+      en: "Short pieces and concert works for violin and piano, from recital and encore favourites to virtuoso showpieces. Sonatas are listed on the “Violin and piano” page.",
+      de: "Kurze Stücke und Konzertwerke für Violine und Klavier, von beliebten Vortrags- und Zugabestücken bis zu virtuosen Werken. Sonaten finden Sie auf der Seite „Violine und Klavier“.",
+      fr: "Pièces brèves et œuvres de concert pour violon et piano, des morceaux appréciés en audition ou en bis aux pages de virtuosité. Les sonates figurent sur la page « Violon et piano ».",
+      es: "Piezas breves y obras de concierto para violín y piano, desde favoritas de audiciones y bises hasta obras virtuosísticas. Las sonatas están en la página «Violín y piano».",
+      it: "Brani brevi e opere da concerto per violino e pianoforte, dai pezzi amati nei saggi e nei bis alle pagine virtuosistiche. Le sonate si trovano nella pagina «Violino e pianoforte».",
+    },
+    match: (w) => hasScoring(w, "violin-piano") && w.genre !== "sonata" && w.genre !== "etude" && w.genre !== "concerto",
+  },
+  {
+    id: "string-duo",
+    noAds: true,
+    name: { ja: "弦楽二重奏", en: "String duos", de: "Streichduos", fr: "Duos à cordes", es: "Dúos de cuerda", it: "Duo d’archi" },
+    intro: {
+      ja: "弦楽器2本のための作品です。ヴァイオリン2本のほか、ヴァイオリンとヴィオラ、ヴァイオリンとチェロの曲があります。2人いれば合わせられるので、室内楽の入口にも向いています。",
+      en: "Works for two string instruments: two violins, violin and viola, or violin and cello. With only two players needed, they are a good way into chamber music.",
+      de: "Werke für zwei Streichinstrumente: zwei Violinen, Violine und Viola oder Violine und Violoncello. Da nur zwei Spieler nötig sind, eignen sie sich gut als Einstieg in die Kammermusik.",
+      fr: "Œuvres pour deux instruments à cordes : deux violons, violon et alto ou violon et violoncelle. Il suffit d’être deux, c’est donc une bonne entrée dans la musique de chambre.",
+      es: "Obras para dos instrumentos de cuerda: dos violines, violín y viola o violín y violonchelo. Como bastan dos intérpretes, son una buena puerta de entrada a la música de cámara.",
+      it: "Opere per due strumenti ad arco: due violini, violino e viola oppure violino e violoncello. Bastano due esecutori, quindi sono un buon ingresso nella musica da camera.",
+    },
+    match: (w) => hasScoring(w, "string-duo") || hasScoring(w, "violin-duo"),
+  },
+  {
+    id: "piano",
+    noAds: true,
+    name: { ja: "ピアノ独奏", en: "Solo piano", de: "Klavier solo", fr: "Piano seul", es: "Piano solo", it: "Pianoforte solo" },
+    pageName: { ja: "ピアノ独奏・ピアノソロ", en: "Solo piano", de: "Klavier solo", fr: "Piano seul", es: "Piano solo", it: "Pianoforte solo" },
+    intro: {
+      ja: "ピアノ1台で弾く作品です。クーラウのソナチネやバッハのインヴェンションのようにレッスンで使われる曲と、ベートーヴェンのソナタやショパンの作品のような演奏会の曲があります。",
+      en: "Works for piano alone: teaching repertoire such as Kuhlau’s sonatinas and Bach’s Inventions, and concert works such as Beethoven’s sonatas and the music of Chopin.",
+      de: "Werke für Klavier allein: Unterrichtsliteratur wie Kuhlaus Sonatinen und Bachs Inventionen sowie Konzertwerke wie Beethovens Sonaten und die Musik Chopins.",
+      fr: "Œuvres pour piano seul : répertoire d’étude, comme les sonatines de Kuhlau et les Inventions de Bach, et œuvres de concert, comme les sonates de Beethoven et la musique de Chopin.",
+      es: "Obras para piano solo: repertorio de estudio, como las sonatinas de Kuhlau y las Invenciones de Bach, y obras de concierto, como las sonatas de Beethoven y la música de Chopin.",
+      it: "Opere per pianoforte solo: repertorio didattico, come le sonatine di Kuhlau e le Invenzioni di Bach, e opere da concerto, come le sonate di Beethoven e la musica di Chopin.",
+    },
+    match: (w) => hasScoring(w, "piano"),
+  },
 ];
+
+/** 直販の広告枠の分野（11）。サーバーの AD_CATEGORIES・データベースの private.ad_categories() と同じ一覧 */
+export const adCategoryDefs: CategoryDef[] = categoryDefs.filter((c) => !c.noAds);

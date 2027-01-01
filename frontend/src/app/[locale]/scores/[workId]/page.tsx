@@ -423,7 +423,7 @@ export default async function WorkPage({ params }: Props) {
       {/* 2026-12-13: 同じ枠で、Web・AI 顧問のオプションの直販広告（日本語のページ・作品の最初の分野）を先に当て、当たらなければ AdSense を出す。
           1 社は分野の表示の 3 分の 1 まで（docs/payments/ADVISORY_DESIGN.md「4. 広告枠」）。出さない作品の条件は AdSense と同じ */}
       {work.summary && tr(work.summary, locale) && !adExcludedWorkIds.has(work.id) && (
-        <SponsoredSlot unit="work-after-downloads" category={categoriesOf(work)[0]?.id ?? null} direct={locale === "ja"} t={t.adsense} />
+        <SponsoredSlot unit="work-after-downloads" category={workCategories.find((cat) => !cat.noAds)?.id ?? null} direct={locale === "ja"} t={t.adsense} />
       )}
 
       <section aria-labelledby="report" className="mt-8 rounded-card border border-line bg-card p-[17px]">

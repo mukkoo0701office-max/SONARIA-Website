@@ -11,7 +11,7 @@ import { adsLpCopy } from "../src/data/webAdvisory.ts";
 import { isAdLinkUrl, parseAdOffer } from "../src/lib/adSlot.ts";
 import { salesStepMissing } from "../src/lib/salesFunnel.ts";
 import { AD_CATEGORIES, checkoutTermsMessage, isAdLink } from "../../supabase/functions/_shared/advisory.ts";
-import { categoryDefs } from "../src/data/scores/categories.ts";
+import { adCategoryDefs } from "../src/data/scores/categories.ts";
 import { createDemoAdvisory } from "../src/admin/demo/demoAdvisory.ts";
 import { ja } from "../src/data/dictionaries/ja.ts";
 import { en } from "../src/data/dictionaries/en.ts";
@@ -153,8 +153,10 @@ test("申込フォーム: 画像を受けない・受付中で料金があると
   assert.match(src, /\^SA-/);
   assert.deepEqual(salesStepMissing.ads, []);
   // 分野は楽譜ライブラリの 11 分野。サーバー（AD_CATEGORIES）と同じ一覧
-  assert.match(read("../src/app/[locale]/business/web/ads/apply/page.tsx"), /categoryDefs\.map\(\(c\) => \(\{ id: c\.id, name: c\.name\.ja \}\)\)/);
-  assert.deepEqual(categoryDefs.map((c) => c.id), [...AD_CATEGORIES]);
+  assert.match(read("../src/app/[locale]/business/web/ads/apply/page.tsx"), /adCategoryDefs\.map\(\(c\) => \(\{ id: c\.id, name: c\.name\.ja \}\)\)/);
+  assert.deepEqual(adCategoryDefs.map((c) => c.id), [...AD_CATEGORIES]);
+  // 作品ページの広告の分野も、広告の分野でないカテゴリ（noAds。docs/decisions/0043）を飛ばす
+  assert.match(read("../src/app/[locale]/scores/[workId]/page.tsx"), /category=\{workCategories\.find\(\(cat\) => !cat\.noAds\)\?\.id \?\? null\}/);
 });
 
 test("特定商取引法の表示とプライバシーポリシー: 6 言語で広告枠を顧問から切り離し、改定日を足した", () => {

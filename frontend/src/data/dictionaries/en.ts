@@ -1469,9 +1469,13 @@ export const en: Dictionary = {
       indexLead: "Composers whose scores are available on STRAURA.",
     },
     category: {
-      metaTitle: (name) => `Free sheet music: ${name}`,
-      metaDescription: (name, works) => `${works} work${works === 1 ? "" : "s"} for ${name.toLowerCase()}. Preview and download scores and parts as free PDFs.`,
+      metaTitle: (name) => `Free sheet music (PDF): ${name}`,
+      heading: (name) => `Free sheet music: ${name}`,
+      metaDescription: (name, works, composers) => `${name}: ${works} work${works === 1 ? "" : "s"}${composers ? ` by ${composers} and others` : ""}. Preview and download scores and parts as free PDFs.`,
       works: (n) => (n === 1 ? "1 work" : `${n} works`),
+      byComposer: "Works by composer",
+      jump: "Jump to a composer",
+      others: "Other instrumentations and genres",
     },
     browse: {
       byComposer: "Browse by composer",

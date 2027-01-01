@@ -1501,9 +1501,13 @@ export const ja: Dictionary = {
       indexLead: "STRAURA に楽譜を収録している作曲家の一覧です。",
     },
     category: {
-      metaTitle: (name) => `${name}の無料楽譜`,
-      metaDescription: (name, works) => `${name}の楽譜${works}作品を収録。作品ごとにスコア・パート譜の PDF を無料でプレビュー・ダウンロードできます。`,
+      metaTitle: (name) => `${name}の無料楽譜（PDF）`,
+      heading: (name) => `${name}の無料楽譜`,
+      metaDescription: (name, works, composers) => `${composers ? `${composers}など、` : ""}${name}の楽譜${works}作品の一覧。作品ごとにスコア・パート譜の PDF を無料でプレビュー・ダウンロードできます。`,
       works: (n) => `${n}作品`,
+      byComposer: "作曲家ごとの一覧",
+      jump: "作曲家へ移動",
+      others: "ほかの編成・曲種の楽譜",
     },
     browse: {
       byComposer: "作曲家から探す",
