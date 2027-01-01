@@ -11323,6 +11323,622 @@
       "source": "workText:brahms-intermezzi-op117",
       "sourceHash": "ae3ed62e94da8b25",
       "status": "published"
+    },
+    {
+      "id": "work:grieg-violin-sonata-1",
+      "locale": "de",
+      "source": "workText:grieg-violin-sonata-1",
+      "sourceHash": "ab66d75ffbbb655b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-violin-sonata-1",
+      "locale": "fr",
+      "source": "workText:grieg-violin-sonata-1",
+      "sourceHash": "ab66d75ffbbb655b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-violin-sonata-1",
+      "locale": "es",
+      "source": "workText:grieg-violin-sonata-1",
+      "sourceHash": "ab66d75ffbbb655b",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-violin-sonata-1",
+      "locale": "it",
+      "source": "workText:grieg-violin-sonata-1",
+      "sourceHash": "ab66d75ffbbb655b",
+      "status": "published"
+    },
+    {
+      "id": "work:janacek-violin-sonata",
+      "locale": "de",
+      "source": "workText:janacek-violin-sonata",
+      "sourceHash": "b910a13fb4e7108a",
+      "status": "published"
+    },
+    {
+      "id": "work:janacek-violin-sonata",
+      "locale": "fr",
+      "source": "workText:janacek-violin-sonata",
+      "sourceHash": "b910a13fb4e7108a",
+      "status": "published"
+    },
+    {
+      "id": "work:janacek-violin-sonata",
+      "locale": "es",
+      "source": "workText:janacek-violin-sonata",
+      "sourceHash": "b910a13fb4e7108a",
+      "status": "published"
+    },
+    {
+      "id": "work:janacek-violin-sonata",
+      "locale": "it",
+      "source": "workText:janacek-violin-sonata",
+      "sourceHash": "b910a13fb4e7108a",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-four-pieces-op17-1-2",
+      "locale": "de",
+      "source": "workText:suk-four-pieces-op17-1-2",
+      "sourceHash": "71df2c62ea7e47f1",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-four-pieces-op17-1-2",
+      "locale": "fr",
+      "source": "workText:suk-four-pieces-op17-1-2",
+      "sourceHash": "71df2c62ea7e47f1",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-four-pieces-op17-1-2",
+      "locale": "es",
+      "source": "workText:suk-four-pieces-op17-1-2",
+      "sourceHash": "71df2c62ea7e47f1",
+      "status": "published"
+    },
+    {
+      "id": "work:suk-four-pieces-op17-1-2",
+      "locale": "it",
+      "source": "workText:suk-four-pieces-op17-1-2",
+      "sourceHash": "71df2c62ea7e47f1",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-romanze-op42",
+      "locale": "de",
+      "source": "workText:bruch-romanze-op42",
+      "sourceHash": "2e449e11176d4b49",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-romanze-op42",
+      "locale": "fr",
+      "source": "workText:bruch-romanze-op42",
+      "sourceHash": "2e449e11176d4b49",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-romanze-op42",
+      "locale": "es",
+      "source": "workText:bruch-romanze-op42",
+      "sourceHash": "2e449e11176d4b49",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-romanze-op42",
+      "locale": "it",
+      "source": "workText:bruch-romanze-op42",
+      "sourceHash": "2e449e11176d4b49",
+      "status": "published"
+    },
+    {
+      "id": "work:sinding-suite-old-style-op10",
+      "locale": "de",
+      "source": "workText:sinding-suite-old-style-op10",
+      "sourceHash": "86353de419bda810",
+      "status": "published"
+    },
+    {
+      "id": "work:sinding-suite-old-style-op10",
+      "locale": "fr",
+      "source": "workText:sinding-suite-old-style-op10",
+      "sourceHash": "86353de419bda810",
+      "status": "published"
+    },
+    {
+      "id": "work:sinding-suite-old-style-op10",
+      "locale": "es",
+      "source": "workText:sinding-suite-old-style-op10",
+      "sourceHash": "86353de419bda810",
+      "status": "published"
+    },
+    {
+      "id": "work:sinding-suite-old-style-op10",
+      "locale": "it",
+      "source": "workText:sinding-suite-old-style-op10",
+      "sourceHash": "86353de419bda810",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-hullamzo-balaton-op33",
+      "locale": "de",
+      "source": "workText:hubay-hullamzo-balaton-op33",
+      "sourceHash": "707d795e3a75d5fe",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-hullamzo-balaton-op33",
+      "locale": "fr",
+      "source": "workText:hubay-hullamzo-balaton-op33",
+      "sourceHash": "707d795e3a75d5fe",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-hullamzo-balaton-op33",
+      "locale": "es",
+      "source": "workText:hubay-hullamzo-balaton-op33",
+      "sourceHash": "707d795e3a75d5fe",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-hullamzo-balaton-op33",
+      "locale": "it",
+      "source": "workText:hubay-hullamzo-balaton-op33",
+      "sourceHash": "707d795e3a75d5fe",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-cello-sonata-1",
+      "locale": "de",
+      "source": "workText:rubinstein-cello-sonata-1",
+      "sourceHash": "0a5094935daa6003",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-cello-sonata-1",
+      "locale": "fr",
+      "source": "workText:rubinstein-cello-sonata-1",
+      "sourceHash": "0a5094935daa6003",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-cello-sonata-1",
+      "locale": "es",
+      "source": "workText:rubinstein-cello-sonata-1",
+      "sourceHash": "0a5094935daa6003",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-cello-sonata-1",
+      "locale": "it",
+      "source": "workText:rubinstein-cello-sonata-1",
+      "sourceHash": "0a5094935daa6003",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-viola-sonata-op49",
+      "locale": "de",
+      "source": "workText:rubinstein-viola-sonata-op49",
+      "sourceHash": "4f2029c5a569fd57",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-viola-sonata-op49",
+      "locale": "fr",
+      "source": "workText:rubinstein-viola-sonata-op49",
+      "sourceHash": "4f2029c5a569fd57",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-viola-sonata-op49",
+      "locale": "es",
+      "source": "workText:rubinstein-viola-sonata-op49",
+      "sourceHash": "4f2029c5a569fd57",
+      "status": "published"
+    },
+    {
+      "id": "work:rubinstein-viola-sonata-op49",
+      "locale": "it",
+      "source": "workText:rubinstein-viola-sonata-op49",
+      "sourceHash": "4f2029c5a569fd57",
+      "status": "published"
+    },
+    {
+      "id": "work:boellmann-symphonic-variations",
+      "locale": "de",
+      "source": "workText:boellmann-symphonic-variations",
+      "sourceHash": "b5e25ea162f95c83",
+      "status": "published"
+    },
+    {
+      "id": "work:boellmann-symphonic-variations",
+      "locale": "fr",
+      "source": "workText:boellmann-symphonic-variations",
+      "sourceHash": "b5e25ea162f95c83",
+      "status": "published"
+    },
+    {
+      "id": "work:boellmann-symphonic-variations",
+      "locale": "es",
+      "source": "workText:boellmann-symphonic-variations",
+      "sourceHash": "b5e25ea162f95c83",
+      "status": "published"
+    },
+    {
+      "id": "work:boellmann-symphonic-variations",
+      "locale": "it",
+      "source": "workText:boellmann-symphonic-variations",
+      "sourceHash": "b5e25ea162f95c83",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-adagio-celtic-melodies",
+      "locale": "de",
+      "source": "workText:bruch-adagio-celtic-melodies",
+      "sourceHash": "3fe09de5d5b78d6f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-adagio-celtic-melodies",
+      "locale": "fr",
+      "source": "workText:bruch-adagio-celtic-melodies",
+      "sourceHash": "3fe09de5d5b78d6f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-adagio-celtic-melodies",
+      "locale": "es",
+      "source": "workText:bruch-adagio-celtic-melodies",
+      "sourceHash": "3fe09de5d5b78d6f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-adagio-celtic-melodies",
+      "locale": "it",
+      "source": "workText:bruch-adagio-celtic-melodies",
+      "sourceHash": "3fe09de5d5b78d6f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-canzone-op55",
+      "locale": "de",
+      "source": "workText:bruch-canzone-op55",
+      "sourceHash": "3f47d13bb410373f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-canzone-op55",
+      "locale": "fr",
+      "source": "workText:bruch-canzone-op55",
+      "sourceHash": "3f47d13bb410373f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-canzone-op55",
+      "locale": "es",
+      "source": "workText:bruch-canzone-op55",
+      "sourceHash": "3f47d13bb410373f",
+      "status": "published"
+    },
+    {
+      "id": "work:bruch-canzone-op55",
+      "locale": "it",
+      "source": "workText:bruch-canzone-op55",
+      "sourceHash": "3f47d13bb410373f",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-melodie-op20-1",
+      "locale": "de",
+      "source": "workText:glazunov-melodie-op20-1",
+      "sourceHash": "c5a07ed30893bea4",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-melodie-op20-1",
+      "locale": "fr",
+      "source": "workText:glazunov-melodie-op20-1",
+      "sourceHash": "c5a07ed30893bea4",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-melodie-op20-1",
+      "locale": "es",
+      "source": "workText:glazunov-melodie-op20-1",
+      "sourceHash": "c5a07ed30893bea4",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-melodie-op20-1",
+      "locale": "it",
+      "source": "workText:glazunov-melodie-op20-1",
+      "sourceHash": "c5a07ed30893bea4",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-waldesruhe",
+      "locale": "de",
+      "source": "workText:dvorak-waldesruhe",
+      "sourceHash": "193d833fe51a2d4f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-waldesruhe",
+      "locale": "fr",
+      "source": "workText:dvorak-waldesruhe",
+      "sourceHash": "193d833fe51a2d4f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-waldesruhe",
+      "locale": "es",
+      "source": "workText:dvorak-waldesruhe",
+      "sourceHash": "193d833fe51a2d4f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-waldesruhe",
+      "locale": "it",
+      "source": "workText:dvorak-waldesruhe",
+      "sourceHash": "193d833fe51a2d4f",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-rondo-op94",
+      "locale": "de",
+      "source": "workText:dvorak-rondo-op94",
+      "sourceHash": "72fd6f53dea734c1",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-rondo-op94",
+      "locale": "fr",
+      "source": "workText:dvorak-rondo-op94",
+      "sourceHash": "72fd6f53dea734c1",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-rondo-op94",
+      "locale": "es",
+      "source": "workText:dvorak-rondo-op94",
+      "sourceHash": "72fd6f53dea734c1",
+      "status": "published"
+    },
+    {
+      "id": "work:dvorak-rondo-op94",
+      "locale": "it",
+      "source": "workText:dvorak-rondo-op94",
+      "sourceHash": "72fd6f53dea734c1",
+      "status": "published"
+    },
+    {
+      "id": "work:reger-viola-suites-op131d",
+      "locale": "de",
+      "source": "workText:reger-viola-suites-op131d",
+      "sourceHash": "1c5b94880ee677e6",
+      "status": "published"
+    },
+    {
+      "id": "work:reger-viola-suites-op131d",
+      "locale": "fr",
+      "source": "workText:reger-viola-suites-op131d",
+      "sourceHash": "1c5b94880ee677e6",
+      "status": "published"
+    },
+    {
+      "id": "work:reger-viola-suites-op131d",
+      "locale": "es",
+      "source": "workText:reger-viola-suites-op131d",
+      "sourceHash": "1c5b94880ee677e6",
+      "status": "published"
+    },
+    {
+      "id": "work:reger-viola-suites-op131d",
+      "locale": "it",
+      "source": "workText:reger-viola-suites-op131d",
+      "sourceHash": "1c5b94880ee677e6",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-adagio-and-allegro-op70",
+      "locale": "de",
+      "source": "workText:schumann-adagio-and-allegro-op70",
+      "sourceHash": "831c85158de9df68",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-adagio-and-allegro-op70",
+      "locale": "fr",
+      "source": "workText:schumann-adagio-and-allegro-op70",
+      "sourceHash": "831c85158de9df68",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-adagio-and-allegro-op70",
+      "locale": "es",
+      "source": "workText:schumann-adagio-and-allegro-op70",
+      "sourceHash": "831c85158de9df68",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-adagio-and-allegro-op70",
+      "locale": "it",
+      "source": "workText:schumann-adagio-and-allegro-op70",
+      "sourceHash": "831c85158de9df68",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-fantasiestucke-op73",
+      "locale": "de",
+      "source": "workText:schumann-fantasiestucke-op73",
+      "sourceHash": "a881b295d717066e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-fantasiestucke-op73",
+      "locale": "fr",
+      "source": "workText:schumann-fantasiestucke-op73",
+      "sourceHash": "a881b295d717066e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-fantasiestucke-op73",
+      "locale": "es",
+      "source": "workText:schumann-fantasiestucke-op73",
+      "sourceHash": "a881b295d717066e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-fantasiestucke-op73",
+      "locale": "it",
+      "source": "workText:schumann-fantasiestucke-op73",
+      "sourceHash": "a881b295d717066e",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-chanson-de-nuit",
+      "locale": "de",
+      "source": "workText:elgar-chanson-de-nuit",
+      "sourceHash": "af031459a8edbab6",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-chanson-de-nuit",
+      "locale": "fr",
+      "source": "workText:elgar-chanson-de-nuit",
+      "sourceHash": "af031459a8edbab6",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-chanson-de-nuit",
+      "locale": "es",
+      "source": "workText:elgar-chanson-de-nuit",
+      "sourceHash": "af031459a8edbab6",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-chanson-de-nuit",
+      "locale": "it",
+      "source": "workText:elgar-chanson-de-nuit",
+      "sourceHash": "af031459a8edbab6",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-capriccio-op55",
+      "locale": "de",
+      "source": "workText:vieuxtemps-capriccio-op55",
+      "sourceHash": "ad03a6c142a80c80",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-capriccio-op55",
+      "locale": "fr",
+      "source": "workText:vieuxtemps-capriccio-op55",
+      "sourceHash": "ad03a6c142a80c80",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-capriccio-op55",
+      "locale": "es",
+      "source": "workText:vieuxtemps-capriccio-op55",
+      "sourceHash": "ad03a6c142a80c80",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-capriccio-op55",
+      "locale": "it",
+      "source": "workText:vieuxtemps-capriccio-op55",
+      "sourceHash": "ad03a6c142a80c80",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-gavotte-2",
+      "locale": "de",
+      "source": "workText:popper-gavotte-2",
+      "sourceHash": "62b802cac97d9cbc",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-gavotte-2",
+      "locale": "fr",
+      "source": "workText:popper-gavotte-2",
+      "sourceHash": "62b802cac97d9cbc",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-gavotte-2",
+      "locale": "es",
+      "source": "workText:popper-gavotte-2",
+      "sourceHash": "62b802cac97d9cbc",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-gavotte-2",
+      "locale": "it",
+      "source": "workText:popper-gavotte-2",
+      "sourceHash": "62b802cac97d9cbc",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-spinning-song",
+      "locale": "de",
+      "source": "workText:popper-spinning-song",
+      "sourceHash": "d6dfa0c1bc3d26cb",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-spinning-song",
+      "locale": "fr",
+      "source": "workText:popper-spinning-song",
+      "sourceHash": "d6dfa0c1bc3d26cb",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-spinning-song",
+      "locale": "es",
+      "source": "workText:popper-spinning-song",
+      "sourceHash": "d6dfa0c1bc3d26cb",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-spinning-song",
+      "locale": "it",
+      "source": "workText:popper-spinning-song",
+      "sourceHash": "d6dfa0c1bc3d26cb",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-three-pieces-op11",
+      "locale": "de",
+      "source": "workText:popper-three-pieces-op11",
+      "sourceHash": "0670a546d99df41b",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-three-pieces-op11",
+      "locale": "fr",
+      "source": "workText:popper-three-pieces-op11",
+      "sourceHash": "0670a546d99df41b",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-three-pieces-op11",
+      "locale": "es",
+      "source": "workText:popper-three-pieces-op11",
+      "sourceHash": "0670a546d99df41b",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-three-pieces-op11",
+      "locale": "it",
+      "source": "workText:popper-three-pieces-op11",
+      "sourceHash": "0670a546d99df41b",
+      "status": "published"
     }
   ]
 }

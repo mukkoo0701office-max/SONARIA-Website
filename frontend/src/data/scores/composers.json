@@ -2627,5 +2627,273 @@
     "position": "A French composer born in Saint-Germain-en-Laye who died in Paris. His works include Prélude à l’après-midi d’un faune, La Mer, the opera Pelléas et Mélisande, a String Quartet and the piano Préludes."
    }
   }
+ },
+ {
+  "id": "boellmann",
+  "name": {
+   "ja": "レオン・ボエルマン",
+   "en": "Léon Boëllmann",
+   "original": "Léon Boëllmann"
+  },
+  "short": {
+   "ja": "ボエルマン",
+   "en": "Boëllmann"
+  },
+  "aliases": [
+   "Boëllmann",
+   "Boellmann",
+   "ボエルマン"
+  ],
+  "born": "1862-09-25",
+  "died": "1897-10-11",
+  "nationality": {
+   "ja": "フランス",
+   "en": "France"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Bo%C3%ABllmann,_L%C3%A9on"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "フランスのオルガニスト・作曲家です。チェロと管弦楽のための《交響的変奏曲》で知られます。"
+   },
+   "en": {
+    "position": "A French organist and composer, known for his Variations symphoniques for cello and orchestra."
+   }
+  }
+ },
+ {
+  "id": "hubay",
+  "name": {
+   "ja": "イェネー・フバイ",
+   "en": "Jenő Hubay",
+   "original": "Hubay Jenő"
+  },
+  "short": {
+   "ja": "フバイ",
+   "en": "Hubay"
+  },
+  "aliases": [
+   "Hubay",
+   "Jenő Hubay",
+   "Jeno Hubay",
+   "フバイ",
+   "フバイ・イェネー"
+  ],
+  "born": "1858-09-15",
+  "died": "1937-03-12",
+  "nationality": {
+   "ja": "ハンガリー",
+   "en": "Hungary"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Hubay,_Jen%C5%91"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ハンガリーのヴァイオリニスト・作曲家です。ヴァイオリンと管弦楽またはピアノのための《チャールダーシュの情景》を何曲も書きました。"
+   },
+   "en": {
+    "position": "A Hungarian violinist and composer. He wrote a series of Scènes de la csárda for violin with orchestra or piano."
+   }
+  }
+ },
+ {
+  "id": "janacek",
+  "name": {
+   "ja": "レオシュ・ヤナーチェク",
+   "en": "Leoš Janáček",
+   "original": "Leoš Janáček"
+  },
+  "short": {
+   "ja": "ヤナーチェク",
+   "en": "Janáček"
+  },
+  "aliases": [
+   "Janáček",
+   "Janacek",
+   "ヤナーチェク"
+  ],
+  "born": "1854-07-03",
+  "died": "1928-08-12",
+  "nationality": {
+   "ja": "チェコ",
+   "en": "Czech Republic"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Jan%C3%A1%C4%8Dek,_Leo%C5%A1"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "チェコの作曲家です。ヴァイオリン・ソナタのほか、オペラや弦楽四重奏曲を残しました。"
+   },
+   "en": {
+    "position": "A Czech composer. Besides his Violin Sonata, he wrote operas and string quartets."
+   }
+  }
+ },
+ {
+  "id": "reger",
+  "name": {
+   "ja": "マックス・レーガー",
+   "en": "Max Reger",
+   "original": "Max Reger"
+  },
+  "short": {
+   "ja": "レーガー",
+   "en": "Reger"
+  },
+  "aliases": [
+   "Reger",
+   "Max Reger",
+   "レーガー"
+  ],
+  "born": "1873-03-19",
+  "died": "1916-05-11",
+  "nationality": {
+   "ja": "ドイツ",
+   "en": "Germany"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Reger,_Max"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ドイツの作曲家・オルガニストです。オルガン曲や室内楽のほか、無伴奏の弦楽器のための組曲を書きました。"
+   },
+   "en": {
+    "position": "A German composer and organist. Besides organ and chamber music, he wrote suites for unaccompanied string instruments."
+   }
+  }
+ },
+ {
+  "id": "rubinstein",
+  "name": {
+   "ja": "アントン・ルビンシテイン",
+   "en": "Anton Rubinstein",
+   "original": "Антон Григорьевич Рубинштейн"
+  },
+  "short": {
+   "ja": "ルビンシテイン",
+   "en": "Rubinstein"
+  },
+  "aliases": [
+   "Rubinstein",
+   "Anton Rubinstein",
+   "ルビンシテイン",
+   "ルビンシュタイン"
+  ],
+  "born": "1829-11-28",
+  "died": "1894-11-20",
+  "nationality": {
+   "ja": "ロシア",
+   "en": "Russia"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Rubinstein,_Anton"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ロシアのピアニスト・作曲家です。サンクトペテルブルク音楽院を創設しました。"
+   },
+   "en": {
+    "position": "A Russian pianist and composer who founded the Saint Petersburg Conservatory."
+   }
+  }
+ },
+ {
+  "id": "sinding",
+  "name": {
+   "ja": "クリスティアン・シンディング",
+   "en": "Christian Sinding",
+   "original": "Christian Sinding"
+  },
+  "short": {
+   "ja": "シンディング",
+   "en": "Sinding"
+  },
+  "aliases": [
+   "Sinding",
+   "シンディング"
+  ],
+  "born": "1856-01-11",
+  "died": "1941-12-03",
+  "nationality": {
+   "ja": "ノルウェー",
+   "en": "Norway"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Sinding,_Christian"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ノルウェーの作曲家です。ピアノ曲《春のささやき》で知られます。"
+   },
+   "en": {
+    "position": "A Norwegian composer, known for his piano piece Rustle of Spring."
+   }
+  }
+ },
+ {
+  "id": "vieuxtemps",
+  "name": {
+   "ja": "アンリ・ヴュータン",
+   "en": "Henri Vieuxtemps",
+   "original": "Henri Vieuxtemps"
+  },
+  "short": {
+   "ja": "ヴュータン",
+   "en": "Vieuxtemps"
+  },
+  "aliases": [
+   "Vieuxtemps",
+   "ヴュータン",
+   "ヴィユータン"
+  ],
+  "born": "1820-02-17",
+  "died": "1881-06-06",
+  "nationality": {
+   "ja": "ベルギー",
+   "en": "Belgium"
+  },
+  "era": "romantic",
+  "sources": [
+   {
+    "label": "生没年月日: IMSLP",
+    "url": "https://imslp.org/wiki/Category:Vieuxtemps,_Henri"
+   }
+  ],
+  "profile": {
+   "ja": {
+    "position": "ベルギーのヴァイオリニスト・作曲家です。7曲のヴァイオリン協奏曲を残しました。"
+   },
+   "en": {
+    "position": "A Belgian violinist and composer who wrote seven violin concertos."
+   }
+  }
  }
 ]
