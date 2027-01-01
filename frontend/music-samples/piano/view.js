@@ -5,7 +5,7 @@
  */
 (() => {
   const { S, $, $$, br, esc } = T, L = S.slots, F = S.fee, H = S.hero;
-  const NAME = { open: "空き", few: "隔週で空き", full: "満席" };
+  const NAME = { open: "空き", few: "隔週で空き", full: "空きなし" };
   const count = T.list(L?.rows).flatMap((r) => r.state).filter((s) => s === "open" || s === "few").length;
   const cell = (r, d, i) => { const s = r.state[i]; return !s ? `<td class="no"><span>休み</span></td>` : `<td>${s === "full" ? `<span class="full">${NAME.full}</span>` : `<button type="button" class="${s}" data-day="${esc(d)}" data-time="${esc(r.time)}" aria-pressed="false" aria-label="${esc(d)}曜 ${esc(r.time)} ${NAME[s]}"><i aria-hidden="true"></i>${NAME[s]}</button>`}</td>`; };
   const sum = T.list(S.lesson?.items).reduce((n, x) => n + x.min, 0);
