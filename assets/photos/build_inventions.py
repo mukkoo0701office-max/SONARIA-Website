@@ -1,10 +1,11 @@
-"""管理人のページの「発明品」（/about/#inventions）のバナーと小窓の画像を作る（2026-12-30。docs/decisions/0039）。
+"""管理人のページの「発明品」（/about/#inventions）のバナーと小窓の画像を作る（2026-12-30。docs/decisions/0039・0040・0043）。
 実行: python3 assets/photos/build_inventions.py（リポジトリのルートで。Pillow だけ）
 
 - 絵はどれも実物の画面。inventions/ の元は、確認用のページを開いて撮った写真
-  （metro-*.png は、ぴょこメトロを鳴らしている画面の舞台とつまみだけを広げて撮ったもの。scripts/screenshots.mjs の invention-src-metro-*。
+  （synth-*.png は、ぴょこシンセを鳴らしている画面のキャラクター・波形・つまみだけを広げて撮ったもの。scripts/screenshots.mjs の invention-src-synth-*。
+  metro-*.png は、ぴょこメトロを鳴らしている画面の舞台とつまみだけを広げて撮ったもの。scripts/screenshots.mjs の invention-src-metro-*。
   pyoko-*.png は scripts/screenshots.mjs の invention-src-pyoko-*、metronome.png は /tools/tuner/ のメトロノームのテンポの部分）
-- バナーは下の半分に見出しと暗い影が重なるので、見せたい物（カエル・テンポ）を上の 6 割に置く
+- バナーは下の半分に見出しと暗い影が重なるので、見せたい物（カエル・キャラクター・テンポ）を上の 6 割に置く
 - 小窓は、スマホは真ん中の正方形、md 以上は 16:9 で出る。1 つの物だけに寄る
 出力: frontend/public/images/site/invention-<名前>.jpg（1280×720）、-sp.jpg（750×750）、invention-thumbs/<名前>.jpg（360×270）
 """
@@ -40,7 +41,7 @@ def lake(name, box, ratio):
 
 
 def stage(name, clear, dark):
-    """舞台（カエルとつまみ）の写真の下側を、アプリの地の色へ沈める。見出しと説明が、つまみの色に重ならないように。clear から dark（高さの割合）まででだんだん暗くする"""
+    """舞台（カエルやキャラクターと、つまみ）の写真の下側を、アプリの地の色へ沈める。見出しと説明が、つまみの色に重ならないように。clear から dark（高さの割合）まででだんだん暗くする"""
     img = Image.open(SRC / name).convert("RGB")
     mask = Image.new("L", (1, img.height))
     for y in range(img.height):
@@ -79,6 +80,11 @@ def main() -> None:
     save(stage("metro-wide.png", 0.555, 0.7), WIDE, SITE / "invention-pyoko-metro.jpg")
     save(stage("metro-square.png", 0.39, 0.5), SQUARE, SITE / "invention-pyoko-metro-sp.jpg")
     save(Image.open(SRC / "metro-wide.png").convert("RGB").crop((800, 250, 1332, 649)), THUMB, SITE / "invention-thumbs" / "pyoko-metro.jpg")
+
+    save(stage("synth-wide.png", 0.6, 0.72), WIDE, SITE / "invention-pyoko-synth.jpg")
+    save(stage("synth-square.png", 0.4, 0.5), SQUARE, SITE / "invention-pyoko-synth-sp.jpg")
+    # さんかくとしかくの 2 人に寄る
+    save(Image.open(SRC / "synth-wide.png").convert("RGB").crop((440, 190, 1240, 790)), THUMB, SITE / "invention-thumbs" / "pyoko-synth.jpg")
 
     save(on_hall(WIDE, 680, (0.5, 0.26)), WIDE, SITE / "invention-metronome.jpg")
     save(on_hall(SQUARE, 600, (0.5, 0.175)), SQUARE, SITE / "invention-metronome-sp.jpg")
