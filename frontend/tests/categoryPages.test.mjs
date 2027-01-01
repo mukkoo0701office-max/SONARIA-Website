@@ -28,13 +28,23 @@ test("ID が重ならず、名前・説明・見出し用の名前が 6 言語�
 });
 
 test("旧サイトの「楽譜倉庫」9 つに当たるカテゴリがあり、どれも中身がある", () => {
-  for (const id of ["violin-concerto", "violin-pieces", "string-orchestra", "string-quartet", "string-trio", "string-duo", "viola", "cello", "piano"]) assert.ok(inCat(id).length >= 5, `${id}: ${inCat(id).length}`);
+  for (const id of ["violin-concerto", "violin-pieces", "string-orchestra", "string-quartet", "string-trio", "string-duo", "viola", "cello", "piano"]) assert.ok(inCat(id).length >= 4, `${id}: ${inCat(id).length}`);
 });
 
 test("ヴァイオリン協奏曲に、ほかの楽器の協奏曲と合奏協奏曲が混ざらない。《四季》・スペイン交響曲・ザイツは入る", () => {
   const ids = inCat("violin-concerto").map((w) => w.id);
   for (const id of ["mendelssohn-violin-concerto", "vivaldi-four-seasons-spring", "lalo-symphonie-espagnole", "seitz-student-concerto-2", "bach-double-violin-concerto"]) assert.ok(ids.includes(id), id);
   for (const id of ["dvorak-cello-concerto", "mozart-clarinet-concerto", "corelli-christmas-concerto"]) assert.ok(!ids.includes(id), id);
+});
+
+test("チェロ・ヴィオラに、伴奏のパート譜があるだけの曲が混ざらない。題名に楽器名の無い独奏曲は入る", () => {
+  const cello = inCat("cello").map((w) => w.id);
+  for (const id of ["dvorak-cello-concerto", "haydn-cello-concerto-1", "tchaikovsky-rococo-variations", "bach-cello-suites"]) assert.ok(cello.includes(id), id);
+  for (const id of ["mozart-oboe-concerto", "handel-concerti-grossi-op6"]) assert.ok(!cello.includes(id), id);
+  const viola = inCat("viola").map((w) => w.id);
+  assert.ok(viola.includes("brahms-viola-sonata-1"));
+  assert.ok(!viola.includes("vivaldi-concerto-two-violins-rv522"));
+  assert.ok(inCat("violin-pieces").some((w) => w.id === "mozart-rondo-k373"));
 });
 
 test("名曲・小品にソナタ・練習曲・協奏曲が混ざらない", () => {

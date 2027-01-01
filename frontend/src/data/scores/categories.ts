@@ -19,6 +19,17 @@ export type CategoryDef = {
   match: (w: Work) => boolean;
 };
 
+/**
+ * 独奏と管弦楽の曲のうち、その楽器が独奏の曲か。
+ * instruments は収録しているパート譜の楽器（名前の順）なので、先頭の楽器では独奏か分からない（オーボエ協奏曲の伴奏のチェロなどを拾う）。
+ * 曲名で「チェロ協奏曲」と分かるか、収録しているのがその楽器（とピアノ伴奏）だけの曲を数える
+ */
+function isSoloWithOrchestra(w: Work, solo: "violin" | "viola" | "cello"): boolean {
+  if (w.scoring !== "solo-orchestra") return false;
+  const named = { violin: /ヴァイオリン協奏曲|ヴァイオリンのための協奏曲/, viola: /ヴィオラ協奏曲|ヴィオラのための協奏曲/, cello: /チェロ協奏曲/ }[solo];
+  return named.test(w.title.ja) || (w.instruments.includes(solo) && w.instruments.every((i) => i === solo || i === "piano"));
+}
+
 export const categoryDefs: CategoryDef[] = [
   {
     id: "violin-solo",
@@ -129,14 +140,14 @@ export const categoryDefs: CategoryDef[] = [
     id: "viola",
     name: { ja: "ヴィオラ", en: "Viola", de: "Viola", fr: "Alto", es: "Viola", it: "Viola" },
     intro: {
-      ja: "ヴィオラが主役の作品です。無伴奏の曲とピアノとの曲があります。",
-      en: "Works featuring the viola, both unaccompanied and with piano.",
-      de: "Werke mit der Viola im Mittelpunkt, sowohl ohne Begleitung als auch mit Klavier.",
-      fr: "Œuvres mettant l’alto en vedette, sans accompagnement ou avec piano.",
-      es: "Obras protagonizadas por la viola, tanto sin acompañamiento como con piano.",
-      it: "Opere con la viola protagonista, sia senza accompagnamento sia con pianoforte.",
+      ja: "ヴィオラが主役の作品です。今はヴィオラとピアノの曲を収録しています。",
+      en: "Works featuring the viola. The library currently holds pieces for viola and piano.",
+      de: "Werke mit der Viola im Mittelpunkt. Derzeit enthält die Bibliothek Stücke für Viola und Klavier.",
+      fr: "Œuvres mettant l’alto en vedette. La bibliothèque propose actuellement des pièces pour alto et piano.",
+      es: "Obras protagonizadas por la viola. Por ahora la biblioteca incluye piezas para viola y piano.",
+      it: "Opere con la viola protagonista. Al momento la biblioteca comprende brani per viola e pianoforte.",
     },
-    match: (w) => hasScoring(w, "viola") || hasScoring(w, "viola-piano") || (w.genre === "concerto" && w.instruments[0] === "viola"),
+    match: (w) => hasScoring(w, "viola") || hasScoring(w, "viola-piano") || isSoloWithOrchestra(w, "viola"),
   },
   {
     id: "cello",
@@ -149,7 +160,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Obras protagonizadas por el violonchelo: piezas sin acompañamiento, obras con piano y conciertos.",
       it: "Opere con il violoncello protagonista: brani senza accompagnamento, opere con pianoforte e concerti.",
     },
-    match: (w) => hasScoring(w, "cello") || hasScoring(w, "cello-piano") || (w.genre === "concerto" && w.instruments[0] === "cello"),
+    match: (w) => hasScoring(w, "cello") || hasScoring(w, "cello-piano") || isSoloWithOrchestra(w, "cello"),
   },
   {
     id: "etudes",
@@ -174,7 +185,7 @@ export const categoryDefs: CategoryDef[] = [
       ja: "ヴァイオリン（バイオリン）の独奏と管弦楽のための協奏曲です。多くの曲に独奏パートとピアノ伴奏譜があり、レッスンや発表会で使えます。バロックの協奏曲には、弦楽合奏のパート譜までそろう曲もあります。",
       en: "Concertos for solo violin and orchestra. Most come with the solo part and a piano reduction, ready for lessons and recitals; some of the Baroque concertos also include the string parts.",
       de: "Konzerte für Solovioline und Orchester. Zu den meisten gibt es die Solostimme und einen Klavierauszug für Unterricht und Vorspiel; zu einigen Barockkonzerten auch die Streicherstimmen.",
-      fr: "Concertos pour violon seul et orchestre. La plupart sont proposés avec la partie soliste et une réduction pour piano, pour les cours et les auditions ; certains concertos baroques comprennent aussi les parties de cordes.",
+      fr: "Concertos pour violon et orchestre. La plupart sont proposés avec la partie soliste et une réduction pour piano, pour les cours et les auditions ; certains concertos baroques comprennent aussi les parties de cordes.",
       es: "Conciertos para violín solista y orquesta. La mayoría incluye la parte solista y una reducción para piano, útil en clases y audiciones; algunos conciertos barrocos incluyen también las partes de cuerda.",
       it: "Concerti per violino solista e orchestra. La maggior parte comprende la parte solistica e una riduzione per pianoforte, utile per lezioni e saggi; alcuni concerti barocchi includono anche le parti degli archi.",
     },
@@ -193,7 +204,7 @@ export const categoryDefs: CategoryDef[] = [
       es: "Piezas breves y obras de concierto para violín y piano, desde favoritas de audiciones y bises hasta obras virtuosísticas. Las sonatas están en la página «Violín y piano».",
       it: "Brani brevi e opere da concerto per violino e pianoforte, dai pezzi amati nei saggi e nei bis alle pagine virtuosistiche. Le sonate si trovano nella pagina «Violino e pianoforte».",
     },
-    match: (w) => hasScoring(w, "violin-piano") && w.genre !== "sonata" && w.genre !== "etude" && w.genre !== "concerto",
+    match: (w) => (hasScoring(w, "violin-piano") || isSoloWithOrchestra(w, "violin")) && w.genre !== "sonata" && w.genre !== "etude" && w.genre !== "concerto",
   },
   {
     id: "string-duo",

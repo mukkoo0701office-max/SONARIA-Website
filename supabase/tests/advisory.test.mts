@@ -250,8 +250,8 @@ test("決済画面の契約の要点（広告枠だけ）: 支払いのあとの
 
 test("広告枠の分野: 楽譜ライブラリの分野の一覧（frontend）・データベースの一覧と同じ", async () => {
   const { AD_CATEGORIES } = await import("../functions/_shared/advisory.ts");
-  const { categoryDefs } = await import("../../frontend/src/data/scores/categories.ts");
-  assert.deepEqual([...AD_CATEGORIES], categoryDefs.map((c: { id: string }) => c.id));
+  const { adCategoryDefs } = await import("../../frontend/src/data/scores/categories.ts");
+  assert.deepEqual([...AD_CATEGORIES], adCategoryDefs.map((c: { id: string }) => c.id));
   // データベースの private.ad_categories()（移行の中の配列）も同じ並び
   const { readFileSync, readdirSync } = await import("node:fs");
   const dir = new URL("../migrations/", import.meta.url);

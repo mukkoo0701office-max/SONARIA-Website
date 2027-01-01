@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: Props) {
   // 構造化データの並びは、画面の一覧の並びと同じにする
   const ordered = grouped ? groups.flatMap((g) => g.works) : cat.works;
   const picks = (categoryPicks[cat.id] ?? []).map((p) => ({ ...p, works: p.works.map(getWork).filter((w) => w !== undefined) })).filter((p) => p.works.length > 0);
-  const chip = "inline-flex min-h-9 items-center rounded-full border border-line bg-card px-3 text-[13px] hover:border-navy";
+  const chip = "inline-flex min-h-11 items-center rounded-full border border-line bg-card px-3 text-[13px] hover:border-navy";
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -146,10 +146,15 @@ export default async function CategoryPage({ params }: Props) {
             {groups.map((g) => (
               <section key={g.composer.id} aria-labelledby={`c-${g.composer.id}`} className="mt-6">
                 {/* 上に留まる帯に見出しが隠れないよう、飛んだときの余白をとる（作品ページの楽器ごとの見出しと同じ） */}
-                <h3 id={`c-${g.composer.id}`} className="mb-2 scroll-mt-48 text-[15px] font-bold">
-                  <Link href={localizedPath(composerLocales(g.composer).includes(locale) ? locale : "ja", libraryPaths.composer(g.composer.id))} className="text-navy underline">
-                    {tr(g.composer.name, locale)}
+                <h3 id={`c-${g.composer.id}`} className="mb-1 scroll-mt-48 text-[15px] font-bold">
+                  <Link href={localizedPath(composerLocales(g.composer).includes(locale) ? locale : "ja", libraryPaths.composer(g.composer.id))} className="inline-flex min-h-11 items-center text-navy underline">
+                    {tr(g.composer.short ?? g.composer.name, locale)}
                   </Link>
+                  {g.composer.born && g.composer.died && (
+                    <span className="ml-2 text-xs font-normal text-muted">
+                      {g.composer.born.slice(0, 4)}–{g.composer.died.slice(0, 4)}
+                    </span>
+                  )}
                 </h3>
                 <WorkList works={g.works} locale={locale} showComposer={false} showParts />
               </section>

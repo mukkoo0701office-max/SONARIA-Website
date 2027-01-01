@@ -24,7 +24,7 @@ export const categoryPicks: Record<string, CategoryPick[]> = {
   "violin-pieces": [
     {
       id: "recital",
-      heading: { ja: "発表会やアンコールで親しまれている曲", en: "Recital and encore favourites", de: "Beliebte Vortrags- und Zugabestücke", fr: "Favoris des auditions et des bis", es: "Favoritas de audiciones y bises", it: "I preferiti di saggi e bis" },
+      heading: { ja: "発表会やアンコールで親しまれている曲", en: "Recital and encore favourites", de: "Beliebte Vortrags- und Zugabestücke", fr: "Favoris des auditions et des bis", es: "Favoritas de audiciones y bises", it: "Brani amati nei saggi e come bis" },
       works: ["elgar-salut-damour", "kreisler-liebesleid", "kreisler-liebesfreud", "kreisler-schon-rosmarin", "massenet-meditation-thais", "monti-csardas"],
     },
     {
@@ -49,7 +49,7 @@ export const categoryPicks: Record<string, CategoryPick[]> = {
     {
       id: "nicknames",
       heading: { ja: "愛称で知られる弦楽四重奏曲", en: "Quartets known by a nickname", de: "Quartette mit Beinamen", fr: "Quatuors connus par un surnom", es: "Cuartetos con sobrenombre", it: "Quartetti noti con un soprannome" },
-      works: ["haydn-string-quartet-emperor", "haydn-string-quartet-lark", "mozart-string-quartet-no17-k458", "mozart-string-quartet-dissonance", "schubert-string-quartet-14", "dvorak-string-quartet-12"],
+      works: ["haydn-string-quartet-emperor", "haydn-string-quartet-lark", "haydn-string-quartet-op33-2", "haydn-string-quartet-op33-3", "haydn-string-quartet-op74-3", "haydn-string-quartet-op76-2", "haydn-string-quartet-op76-4", "mozart-string-quartet-no17-k458", "mozart-string-quartet-dissonance", "beethoven-string-quartet-10", "beethoven-string-quartet-11", "schubert-string-quartet-14", "dvorak-string-quartet-12"],
     },
   ],
   cello: [
