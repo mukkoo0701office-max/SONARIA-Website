@@ -49,6 +49,13 @@ PARTS = {"score", "violin1", "violin2", "violin", "viola", "cello", "bass", "pia
 
 def gh(*args: str) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    # 2027-01-02: 置き直し（--clobber）のとき、GitHub が古いファイルを消したのに HTTP 500 を返すことがある。
+    # 消えた後なので、少し待ってやり直せば置ける（3 回まで）
+    tries = 1
+    while r.returncode != 0 and args[:2] == ("release", "upload") and "HTTP 5" in r.stderr and tries < 3:
+        time.sleep(10 * tries)
+        tries += 1
+        r = subprocess.run(["gh", *args], capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:3])} failed: {r.stderr.strip()[:300]}")
     return r.stdout
