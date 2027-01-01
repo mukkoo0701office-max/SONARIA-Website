@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798794611-4ffe（2027-01-01T09:10:11Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798803041-15ad（2027-01-01T11:30:41Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -126,7 +126,8 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 .graph{display:block;width:100%;height:100%;min-height:0;border-radius:12px;background:var(--well);touch-action:none}
 .kb{flex:none;padding:2px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .kbc{display:flex;gap:6px;align-items:center;margin:4px 0}
-.kbc button{min-height:38px;font-size:13px;padding:0 12px}.kbc .sp2{flex:1}
+.kbc button{min-height:38px;font-size:13px;padding:0 12px;min-width:0;overflow:hidden;flex:0 1 auto}.kbc .sp2{flex:1 1 0;min-width:0}#od,#ou,#stop{flex:none}
+@media(max-width:430px){.kbc{gap:5px}.kbc button{padding:0 9px}}
 #oct{font-variant-numeric:tabular-nums;font-weight:900;min-width:2.6em;text-align:center}
 #stop{background:#e2564f;border-color:#e2564f;color:#fff}
 #keys{position:relative;height:clamp(78px,14dvh,124px);display:flex;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -145,6 +146,7 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 <div class="kbc">
 <button id="od" aria-label="鍵盤を1オクターブ下げる">−</button><span id="oct"></span><button id="ou" aria-label="鍵盤を1オクターブ上げる">＋</button>
 <button id="hold" aria-pressed="false">ホールド</button>
+<button id="midi" hidden aria-label="USB や Bluetooth の鍵盤をつなぐ">鍵盤</button>
 <span class="sp2"></span>
 <button id="stop">全部止める</button>
 </div>
@@ -249,6 +251,8 @@ function audio(){if(C){if(C.state!=='running')C.resume().catch(()=>{});return}
  G.rv=C.createConvolver();G.rvW=g();
  /* ゆらし（LFO）：1つをずっと回しておき、声ごとに行き先へつなぐ */
  G.lfo=C.createOscillator();G.lfo.start();
+ /* つないだ鍵盤のピッチベンド：全部の音の高さに足す（単位はセント） */
+ G.bend=C.createConstantSource();G.bend.offset.value=0;G.bend.start();
  G.lim=C.createDynamicsCompressor();G.lim.threshold.value=-9;G.lim.knee.value=6;G.lim.ratio.value=14;G.lim.attack.value=.003;G.lim.release.value=.15;
  G.out=g();G.an=C.createAnalyser();G.an.fftSize=2048;G.an.smoothingTimeConstant=.75;
  G.sum.connect(G.dry);G.dry.connect(G.pre);
@@ -283,9 +287,9 @@ const fQ=s=>s.ft==='off'?.0001:s.fq,fType=s=>s.ft==='off'?'allpass':s.ft;
 /* 鳴り方（ADSR）の今の値。音の予約と同じ式なので、画面の点と実際の音が合う */
 function envAt(s,v,t){const e=v.env[v.idx.indexOf(s)]||v.e0,dt=t-v.tOn;let x;if(dt<0)x=0;else if(dt<e.a)x=dt/e.a;else x=e.s+(1-e.s)*Math.exp(-(dt-e.a)/(e.d/3));
  if(v.tOff!=null&&t>=v.tOff){const dt0=v.tOff-v.tOn,x0=dt0<e.a?dt0/e.a:e.s+(1-e.s)*Math.exp(-(dt0-e.a)/(e.d/3));x=x0*Math.exp(-(t-v.tOff)/(e.r/4))}return x}
-function noteOn(note){audio();const t=C.currentTime+.003;
+function noteOn(note,vel=1){audio();const t=C.currentTime+.003;
  if(voices.filter(v=>v.tOff==null).length>=12){const o=voices.find(v=>v.tOff==null);if(o)release(o,.03)}
- const v={note,tOn:t,tOff:null,parts:[],env:[],idx:[],e0:{a:.01,d:.2,s:.7,r:.2},out:C.createGain()};v.out.connect(G.sum);const A=lfoAmt();
+ const v={note,tOn:t,tOff:null,parts:[],env:[],idx:[],e0:{a:.01,d:.2,s:.7,r:.2},out:C.createGain()};v.out.gain.value=vel;v.out.connect(G.sum);const A=lfoAmt();
  S.patch.slots.forEach((s,si)=>{if(!s.on)return;const mt=modTo(si),fr=s.wave==='noise'?400:hz(note+s.oct*12+s.semi);
   const e={a:Math.max(.002,s.a),d:Math.max(.01,s.d),s:s.s,r:Math.max(.02,s.r)};
   const env=C.createGain(),lvl=C.createGain(),flt=C.createBiquadFilter(),pan=C.createStereoPanner?C.createStereoPanner():C.createGain();
@@ -297,7 +301,7 @@ function noteOn(note){audio();const t=C.currentTime+.003;
   const srcs=[];
   if(s.wave==='noise'){const b=C.createBufferSource();b.buffer=noiseBuf;b.loop=true;b.loopStart=Math.random();b.connect(env);b.start(t,Math.random()*1.5);srcs.push(b)}
   else{const n=clamp(Math.round(s.uni),1,5),f=hz(note+s.oct*12+s.semi),w=pwave(s),mix=C.createGain();mix.gain.value=1/Math.sqrt(n);mix.connect(env);
-   for(let k=0;k<n;k++){const o=C.createOscillator();o.setPeriodicWave(w);o.frequency.value=f;o.detune.value=s.fine+(n>1?s.det*(k/(n-1)*2-1):0);lf.gP.connect(o.detune);o.connect(mix);o.start(t);srcs.push(o)}}
+   for(let k=0;k<n;k++){const o=C.createOscillator();o.setPeriodicWave(w);o.frequency.value=f;o.detune.value=s.fine+(n>1?s.det*(k/(n-1)*2-1):0);lf.gP.connect(o.detune);G.bend.connect(o.detune);o.connect(mix);o.start(t);srcs.push(o)}}
   env.connect(lvl);if(mt<0){lvl.connect(lf.trem);lf.trem.connect(flt);flt.connect(pan);pan.connect(v.out)}
   v.parts.push({s,srcs,env,lvl,flt,pan,lf,mt,f:fr});v.env.push(e);v.idx.push(s)});
  v.parts.forEach(p=>{if(p.mt<0)return;const tg=v.parts.find(q=>q.s===S.patch.slots[p.mt]);if(!tg)return;const g=C.createGain();p.modG=g;g.gain.value=modAmt(p);p.lvl.connect(g);if(p.s.mod==='fm')tg.srcs.forEach(o=>{if(o.frequency)g.connect(o.frequency)});else g.connect(tg.lf.trem.gain)});
@@ -342,6 +346,20 @@ function octave(d){S.oct=clamp(S.oct+d,1,7);buildKeys();save()}
 $('od').onclick=()=>octave(-1);$('ou').onclick=()=>octave(1);
 $('hold').onclick=()=>{S.hold=S.hold?0:1;$('hold').setAttribute('aria-pressed',!!S.hold);if(!S.hold){[...held].forEach(n=>{if(![...down.values()].includes(n))noteOff(n)});held.clear();paintKeys()}};
 $('stop').onclick=()=>{if(C)panic()};
+/* ---------- つないだ鍵盤（USB・Bluetooth の MIDI）。使えるブラウザでだけボタンを出す ---------- */
+let midiAcc=null,sus=0,midiK=0;const susNotes=new Set();
+function midiMsg(d){const st=d[0]&0xf0,n=d[1],v=d[2]||0;
+ if(st===0x90&&v>0){susNotes.delete(n);down.set('m'+n,n);noteOn(n,.25+.75*Math.pow(v/127,1.4));paintKeys()}
+ else if(st===0x80||(st===0x90&&v===0)){down.delete('m'+n);if(sus)susNotes.add(n);else if(![...down.values()].includes(n)&&!held.has(n))noteOff(n);paintKeys()}
+ else if(st===0xB0&&n===64){sus=v>=64?1:0;if(!sus){susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear()}}
+ else if(st===0xB0&&(n===123||n===120)){if(C)panic()}
+ else if(st===0xE0&&C){const b=((v<<7|n)-8192)/8192;G.bend.offset.setTargetAtTime(b*200,C.currentTime,.01)}}
+function midiWire(){if(!midiAcc)return;let k=0;midiAcc.inputs.forEach(i=>{i.onmidimessage=e=>midiMsg(e.data);if(i.state!=='disconnected')k++});const b=$('midi');b.setAttribute('aria-pressed',k>0);b.setAttribute('aria-label',k?`鍵盤 ${k}台とつながっている`:'USB や Bluetooth の鍵盤をつなぐ');
+ /* 鍵盤が1台でもはずれたら、つないだ鍵盤で押していた音とペダルを全部離す（鳴りっぱなしを防ぐ） */
+ const less=k<midiK;midiK=k;if(less){[...down.keys()].filter(x=>String(x)[0]==='m').forEach(x=>{const n=down.get(x);down.delete(x);if(![...down.values()].includes(n)&&!held.has(n))noteOff(n)});susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear();sus=0;if(C)G.bend.offset.setTargetAtTime(0,C.currentTime,.01);paintKeys()}return k}
+async function midiOn(quiet){try{midiAcc=await navigator.requestMIDIAccess();midiAcc.onstatechange=()=>midiWire();const k=midiWire();S.midi=1;save();if(!quiet)toast(k?'鍵盤 '+k+'台とつながった':'鍵盤が見つからない。つないでから、もう一度')}catch(e){if(!quiet)toast('ここでは鍵盤の許可が通らなかった')}}
+/* 2回目からは、ブラウザが許可を覚えているときだけ静かにつなぐ。覚えていなければ、ボタンを押すまで尋ねない */
+if(navigator.requestMIDIAccess){$('midi').hidden=false;$('midi').onclick=()=>{audio();if(midiAcc){const k=midiWire();toast(k?'鍵盤 '+k+'台とつながっている':'鍵盤が見つからない。つないでから、もう一度')}else midiOn(0)};if(S.midi&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(1)}).catch(()=>{})}
 addEventListener('blur',()=>{if(!S.hold&&C)[...down.keys()].forEach(lift)});
 
 /* ---------- 編集の画面 ----------
@@ -372,7 +390,7 @@ function numSheet(o,put){const d=openSheet(`<p>${o.min} 〜 ${o.max}${o.unit?'�
 const btns=(host,items,cur,fn,cls)=>{const g=document.createElement('div');g.className='g'+(cls?' '+cls:'');items.forEach(([id,html,al])=>{const b=document.createElement('button');b.innerHTML=html;if(al)b.setAttribute('aria-label',al);b.setAttribute('aria-pressed',cur===id);b.onclick=()=>fn(id);g.appendChild(b)});host.appendChild(g);return g};
 const wsvg=(p,nm)=>`<svg viewBox="0 0 30 18" aria-hidden="true"><path d="${p}"/></svg>${nm}`;
 /* 名前が枠からはみ出すときは、その名前だけ字を小さくする（書体が変わっても重ならない） */
-function fitText(){document.querySelectorAll('.vf span,.tabs button,.g button,.go button,.acts button').forEach(e=>{e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+.5&&fs>7.5){fs-=.5;e.style.fontSize=fs+'px'}})}
+function fitText(){document.querySelectorAll('.vf span,.tabs button,.g button,.go button,.acts button,.kbc button').forEach(e=>{e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+.5&&fs>7.5){fs-=.5;e.style.fontSize=fs+'px'}})}
 function pick(i){if(S.sel===i)return;S.sel=i;chips();render();save()}
 function render(){shows=[];const pg=$('pg'),keep=pg.scrollLeft;pg.innerHTML='';const s=sl(),c=COL[S.sel],I=S.sel;
  const sec=(nm)=>{const x=document.createElement('section');x.tabIndex=-1;x.setAttribute('aria-label',nm);x.style.setProperty('--c',c);pg.appendChild(x);return x};
@@ -530,7 +548,7 @@ function menuSheet(){const d=openSheet(`
  <h3>設定</h3>
  <div class="urow"><label for="a4n">ラの高さ（ヘルツ）</label><input type="number" id="a4n" min="415" max="466" step="1" value="${S.a4}" style="width:6em"></div>
  <div class="mrow"><button id="chr" aria-pressed="${!!S.chara}">キャラクターを出す</button><button id="aud" aria-pressed="${!!S.aud}">さわったら鳴らす</button><button id="rst">はじめの状態にもどす</button></div>
- <h3>まだ入っていないもの</h3><ul><li>倍音工房・波形お絵描き・音色パレット・音色の交配・タイムマシン</li><li>あそぶ／つくる／きわめる の切り替え</li><li>音のもとごとの LFO、リング変調、オシレーターシンク</li><li>ゆがみ・EQ などのひびき、ひびきの並べ替え</li><li>音を食べさせる（マイクと音声ファイル）</li><li>MIDI・音律の切り替え・録音と WAV の書き出し・共有リンク</li><li>周波数の直接指定、アルペジオ、英語表示</li></ul>`,'保存と設定');
+ <h3>まだ入っていないもの</h3><ul><li>倍音工房・波形お絵描き・音色パレット・音色の交配・タイムマシン</li><li>あそぶ／つくる／きわめる の切り替え</li><li>音のもとごとの LFO、リング変調、オシレーターシンク</li><li>ゆがみ・EQ などのひびき、ひびきの並べ替え</li><li>音を食べさせる（マイクと音声ファイル）</li><li>音律の切り替え・録音と WAV の書き出し・共有リンク</li><li>つないだ鍵盤は、パソコンの Chrome など対応したブラウザだけ（iPhone・iPad のブラウザは非対応）</li><li>周波数の直接指定、アルペジオ、英語表示</li></ul>`,'保存と設定');
  $('js').value=JSON.stringify(S.patch);
  $('sv').onclick=()=>{const n=$('nm').value.trim()||'なまえなし';S.patch.name=n;const p=JSON.parse(JSON.stringify(S.patch));p.cat='じぶん';const i=S.user.findIndex(u=>u.name===n);if(i>=0)S.user[i]=p;else S.user.push(p);save();chips();menuSheet()};
  d.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.user.splice(+b.dataset.del,1);save();menuSheet()});
