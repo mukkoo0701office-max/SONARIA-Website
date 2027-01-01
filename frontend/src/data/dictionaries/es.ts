@@ -1467,9 +1467,13 @@ export const es: Dictionary = {
       indexLead: "Compositores cuyas partituras están disponibles en STRAURA.",
     },
     category: {
-      metaTitle: (name) => `Partituras gratis: ${name}`,
-      metaDescription: (name, works) => `${works} ${works === 1 ? "obra" : "obras"} – ${name}. Vista previa y descarga gratuita de partituras y partes en PDF.`,
+      metaTitle: (name) => `Partituras gratis (PDF): ${name}`,
+      heading: (name) => `Partituras gratis: ${name}`,
+      metaDescription: (name, works, composers) => `${name}: ${works} ${works === 1 ? "obra" : "obras"}${composers ? ` de ${composers} y otros` : ""}. Vista previa y descarga gratuita de partituras y partes en PDF.`,
       works: (n) => (n === 1 ? "1 obra" : `${n} obras`),
+      byComposer: "Obras por compositor",
+      jump: "Ir a un compositor",
+      others: "Otras plantillas y géneros",
     },
     browse: {
       byComposer: "Explorar por compositor",

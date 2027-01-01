@@ -1467,9 +1467,13 @@ export const de: Dictionary = {
       indexLead: "Komponisten, deren Noten auf STRAURA verfügbar sind.",
     },
     category: {
-      metaTitle: (name) => `Kostenlose Noten: ${name}`,
-      metaDescription: (name, works) => `${works} ${works === 1 ? "Werk" : "Werke"} für ${name}. Partituren und Stimmen als kostenlose PDFs ansehen und herunterladen.`,
+      metaTitle: (name) => `Kostenlose Noten (PDF): ${name}`,
+      heading: (name) => `Kostenlose Noten: ${name}`,
+      metaDescription: (name, works, composers) => `${name}: ${works} ${works === 1 ? "Werk" : "Werke"}${composers ? ` von ${composers} und anderen` : ""}. Partituren und Stimmen als kostenlose PDFs ansehen und herunterladen.`,
       works: (n) => (n === 1 ? "1 Werk" : `${n} Werke`),
+      byComposer: "Werke nach Komponist",
+      jump: "Zum Komponisten springen",
+      others: "Weitere Besetzungen und Gattungen",
     },
     browse: {
       byComposer: "Nach Komponist stöbern",

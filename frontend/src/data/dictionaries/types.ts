@@ -852,8 +852,13 @@ export type Dictionary = {
     };
     category: {
       metaTitle: (name: string) => string;
-      metaDescription: (name: string, works: number) => string;
+      heading: (name: string) => string;
+      /** composers は収録作品の多い作曲家の名前をその言語の並べ方でつないだ物（無ければ空） */
+      metaDescription: (name: string, works: number, composers: string) => string;
       works: (n: number) => string;
+      byComposer: string;
+      jump: string;
+      others: string;
     };
     browse: {
       byComposer: string;

@@ -975,6 +975,17 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     check(`${vpName}: /${path}/ loads`, res && res.status() === 200, String(res && res.status()));
     await shot(page, `${vpName}-${name}`);
   }
+  // まとめページ（docs/decisions/0047）: いちばん長い見出しの日本語と、語の長い言語ではみ出さない。作曲家のリンクで飛んだ見出しが上の帯に隠れない
+  for (const [path, name] of [["ja/scores/category/violin-pieces", "ja-category-violin-pieces"], ["de/scores/category/violin-concerto", "de-category-violin-concerto"]]) {
+    await page.goto(`${base}/${path}/`, { waitUntil: "networkidle" });
+    const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName}: /${path}/ has no horizontal overflow`, o <= 0, String(o));
+    await shot(page, `${vpName}-${name}`);
+    await page.locator('main a[href="#c-wieniawski"]').click();
+    await page.waitForTimeout(600);
+    const gap = await page.evaluate(() => document.querySelector("#c-wieniawski").getBoundingClientRect().top - document.querySelector("header").getBoundingClientRect().bottom);
+    check(`${vpName}: /${path}/ composer heading is not hidden by the header`, gap >= 0, String(Math.round(gap)));
+  }
   // プレビュー環境では PDF をリリースの添付ファイルから取得する（ダウンロードのリンクが外部 URL になる）
   await page.goto(`${base}/ja/scores/beethoven-violin-sonata-5/`, { waitUntil: "networkidle" });
   // #223 からダウンロードのリンクは download 属性が無く、別のタブで開く（target=_blank）。紺のボタンがダウンロード（白地は「開く」）

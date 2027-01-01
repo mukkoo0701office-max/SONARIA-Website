@@ -1467,9 +1467,13 @@ export const it: Dictionary = {
       indexLead: "I compositori i cui spartiti sono disponibili su STRAURA.",
     },
     category: {
-      metaTitle: (name) => `Spartiti gratuiti: ${name}`,
-      metaDescription: (name, works) => `${works} ${works === 1 ? "opera" : "opere"} – ${name}. Anteprima e download gratuito di partiture e parti in PDF.`,
+      metaTitle: (name) => `Spartiti gratuiti (PDF): ${name}`,
+      heading: (name) => `Spartiti gratuiti: ${name}`,
+      metaDescription: (name, works, composers) => `${name}: ${works} ${works === 1 ? "opera" : "opere"}${composers ? ` di ${composers} e altri` : ""}. Anteprima e download gratuito di partiture e parti in PDF.`,
       works: (n) => (n === 1 ? "1 opera" : `${n} opere`),
+      byComposer: "Opere per compositore",
+      jump: "Vai a un compositore",
+      others: "Altri organici e generi",
     },
     browse: {
       byComposer: "Sfoglia per compositore",
