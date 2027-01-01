@@ -4,7 +4,7 @@
 // その見本の content.js と images/ を入れる。出力先でそのまま npm run check と npm run build が通る。
 //
 //   node tools/make-sample-repo.mjs <名前> <出力先>
-//     名前   … shop（楽器店・工房）・school（音楽教室・講師）・artist（若手の音楽家）
+//     名前   … shop（楽器店・工房）・school（個人の講師）・artist（若手の音楽家）
 //     出力先 … まだ無いフォルダか、空のフォルダ（中身のあるフォルダには書き込まない。消すこともしない）
 import fs from "node:fs";
 import path from "node:path";
@@ -22,13 +22,13 @@ const SKIP = new Set(["content.js", "images", "samples", "tests", "dist", "node_
 
 export const sampleNames = () => fs.readdirSync(path.join(kit, "samples"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
 
-const LABELS = { shop: "楽器店・工房", school: "音楽教室・講師", artist: "若手の音楽家" };
+const LABELS = { shop: "楽器店・工房", school: "個人の講師", artist: "若手の音楽家" };
 
 /** README の頭に足す 1 段 */
 export function sampleLead(name) {
   return [
     `> **これは STRAURA の見本（架空の内容）です。** 対象は「${LABELS[name] || name}」。お客さま向けに手直しして使う土台です。`,
-    "> 店・教室・人物・地名・料金・公演・リンク先はすべて架空で、検索に載せない設定（`site.noindex: true`）と、いちばん上の帯（`site.notice`）を入れています。",
+    "> 店・人物・地名・料金・公演・リンク先はすべて架空で、検索に載せない設定（`site.noindex: true`）と、いちばん上の帯（`site.notice`）を入れています。",
     "> 見本の説明は `SAMPLE.txt`。ひな形のほかの見本（`samples/`）とひな形そのもののテスト（`tests/`）は、このリポジトリには入れていません。",
     "",
     "",

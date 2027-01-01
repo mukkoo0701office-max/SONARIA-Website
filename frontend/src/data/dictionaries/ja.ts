@@ -69,7 +69,7 @@ export const ja: Dictionary = {
       personal: { label: "ホームページ制作（個人向け）", desc: "3つのデザインから選ぶ一律料金の制作" },
       company: { label: "ホームページ制作（企業・事業者向け）", desc: "予約・決済などの機能と個別のお見積もり" },
       webIndex: { label: "Web・AI事業のご案内", desc: "サービスの全体像" },
-      dx: { label: "業務DX", desc: "教室・お店の業務のデジタル化" },
+      dx: { label: "業務DX", desc: "講師・お店の業務のデジタル化" },
     },
   },
   musicServices: {
@@ -192,7 +192,7 @@ export const ja: Dictionary = {
     webItems: {
       personal: { title: "ホームページ制作（個人向け）", body: "3つのデザインから選ぶ一律料金の制作。公開後は、ご自身の AI に頼んで直していけます。" },
       company: { title: "ホームページ制作（企業・事業者向け）", body: "予約・決済・業務の効率化まで、事業に合わせて構成をご提案します。" },
-      dx: { title: "業務DX", body: "予約・会計・連絡など、教室やお店の業務をデジタルで楽にします。" },
+      dx: { title: "業務DX", body: "予約・会計・連絡など、講師やお店の業務をデジタルで楽にします。" },
     },
   },
   servicesPickup: {
@@ -206,7 +206,7 @@ export const ja: Dictionary = {
       lessons: { title: "レッスン", body: "子どもから大人まで。東京都大田区鵜の木と出張で、ヴァイオリンのレッスンを行っています。" },
       recording: { title: "レコーディング依頼", body: "歌もの・映像・BGMに、生のヴァイオリンの音を。データのやり取りで依頼できるリモート録音です。" },
       performance: { title: "演奏依頼", body: "演奏会やイベント、式典などでの演奏をご依頼いただけます。" },
-      web: { title: "ホームページ制作", body: "音楽家・教室・お店のホームページを制作します。3種類のデザインを無料で体験できます。" },
+      web: { title: "ホームページ制作", body: "音楽家・個人の講師・楽器店などのホームページを制作します。3種類のデザインを無料で体験できます。" },
     },
   },
   scores: {

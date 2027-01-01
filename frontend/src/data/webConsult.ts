@@ -107,7 +107,7 @@ const ja: Copy = {
   project: {
     heading: "制作の内容",
     purpose: "ホームページの用途・業種",
-    purposePlaceholder: "例: ピアノ教室の生徒募集、カフェの紹介、演奏活動の告知",
+    purposePlaceholder: "例: 個人レッスンの生徒募集、カフェの紹介、演奏活動の告知",
     features: "必要な機能",
     featuresHelp: "あてはまるものをすべて選んでください。",
     featureOptions: { booking: "予約フォーム", contact: "問い合わせフォーム", news: "お知らせ・ブログ", gallery: "ギャラリー", sns: "SNS との連携", multilingual: "多言語対応", other: "その他" },
@@ -116,7 +116,7 @@ const ja: Copy = {
     customItemOptions: { colors: "色・フォント", photos: "写真の差し替え", pages: "ページの追加・削除", writing: "文章づくり", forms: "予約・問い合わせフォーム", domain: "ドメイン・公開の設定", other: "その他" },
     customization: "カスタマイズのご希望・備考",
     customizationHelp: ["箇条書きや、思いついた順で大丈夫です。", "参考にしたいサイトの URL や、使いたい写真・ロゴがあれば教えてください。", "「ここが分からない」「これはできる？」といったご質問も、ここに書いてください。"],
-    customizationPlaceholder: "例:\n・色を教室のロゴに合わせて緑にしたい\n・レッスン料金の表に「兄弟割引」を入れたい\n・先生の写真を3枚に増やしたい\n・インスタグラムの投稿を載せられる？",
+    customizationPlaceholder: "例:\n・色をロゴに合わせて緑にしたい\n・レッスン料金の表に「兄弟割引」を入れたい\n・講師の写真を3枚に増やしたい\n・インスタグラムの投稿を載せられる？",
   },
   details: {
     summary: "納期・予算・そのほかの要望（任意）",
@@ -164,7 +164,7 @@ const en: Copy = {
   project: {
     heading: "About the website",
     purpose: "Purpose and type of business",
-    purposePlaceholder: "e.g. finding students for a piano studio, introducing a café, promoting concerts",
+    purposePlaceholder: "e.g. finding students for private piano lessons, introducing a café, promoting concerts",
     features: "Features you need",
     featuresHelp: "Choose all that apply.",
     featureOptions: { booking: "Booking form", contact: "Contact form", news: "News or blog", gallery: "Gallery", sns: "Social media links", multilingual: "Multiple languages", other: "Other" },

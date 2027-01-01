@@ -3,7 +3,8 @@
 
 元の写真は、向山さんが ChatGPT で作った素材（素材 PR #283・claude-hub #524）。人物の顔・弦楽器の本体なし。
 - web-entry-personal（個人向け）：自宅のピアノの部屋。パソコンの画面は、崩れた文字と予約の表が写っていたので、公開している見本サイト（/sample-site/school/）の実物に差し替える
-- web-entry-company（企業・事業者向け）：教室の明るい受付。画面は崩れた文字だったので、曜日と時刻だけの予定表に描き直し、予約票などの読めない文字を消す
+- web-entry-company（企業・事業者向け）：楽器店の受付（2026-12-31 までは音楽教室の受付として使っていた写真。docs/decisions/0044）。奥に小部屋が並ぶ廊下を切り落とし、
+  画面は修理と調整の受付の一覧に描き直し、予約票などの読めない文字を消す
 - web-entry-ads（広告）：楽譜を探す人の手元。画面は、その人が使う STRAURA の楽譜検索（/scores/）の実物に差し替える（広告枠が出るのは検索の先の作品ページ）
 顧問のカードは、相談の手元の写真（web-lp-consult。Muse の生成画像）をそのまま使うので、ここでは作らない。
 screen-*.jpg は本番のページをブラウザで開いて撮ったもの（2026-12-24）。ページを作り替えたら撮り直して差し替える
@@ -17,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "assets" / "photos" / "web-entry"
 OUT = ROOT / "frontend" / "public" / "images" / "site"
+COMPANY_CROP = (28, 120, 1228, 795)  # 企業・事業者向けの写真で残す所（元の写真 1672×941 の px）
 K = 4  # 画面をはめる所だけ 4 倍で描いて縮める（ふちのギザギザを消す）
 
 
@@ -68,37 +70,35 @@ def erase_small_text(photo: Image.Image, areas, size: int = 7) -> Image.Image:
     return Image.composite(clean, photo, mask.filter(ImageFilter.GaussianBlur(1)))
 
 
-def calendar_screen() -> Image.Image:
-    """受付の画面に出す週の予定表（1280×800）。文字は曜日と時刻だけ。人の名前・店の名前は入れない"""
+def repair_board_screen() -> Image.Image:
+    """店の受付の画面に出す、修理と調整の受付の一覧（1280×800）。文字は作業の名前だけ。人の名前・店の名前・金額は入れない"""
     w, h = 1280, 800
     img = Image.new("RGB", (w, h), (252, 253, 255))
     d = ImageDraw.Draw(img)
-    font = ImageFont.truetype("/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", 26)
-    small = ImageFont.truetype("/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", 21)
-    d.rectangle((0, 0, w, 64), fill=(31, 78, 121))  # 上の帯（サイトの深い青 #1F4E79）
-    left, top, right = 96, 124, 950
-    cw, rh = (right - left) / 6, 62
-    ink, line = (52, 68, 84), (214, 223, 232)
-    d.rectangle((left, 80, right, top), fill=(241, 245, 249))
-    for i, day in enumerate("月火水木金土"):
-        d.text((left + cw * (i + 0.5), 102), day, font=font, fill=ink, anchor="mm")
-    for i in range(7):
-        d.line((left + cw * i, 80, left + cw * i, h), fill=line, width=2)
-    for r in range(11):
-        y = top + rh * r
-        d.line((left, y, right, y), fill=line, width=2)
-        d.text((left - 12, y + 15), f"{10 + r}:00", font=small, fill=(90, 106, 122), anchor="rm")
-    colors = [(247, 215, 120), (150, 194, 235), (164, 214, 160), (190, 180, 232)]
-    for col, row, span, c in [(0, 4, 1, 2), (1, 1, 1, 0), (1, 5, 2, 1), (2, 1, 1, 1), (2, 7, 1, 3), (3, 3, 1, 0), (3, 6, 2, 2), (4, 1, 2, 2), (4, 8, 1, 3), (5, 4, 1, 1), (5, 6, 1, 0), (0, 7, 1, 1), (0, 1, 1, 3)]:
-        x, y = left + cw * col, top + rh * row
-        d.rounded_rectangle((x + 6, y + 5, x + cw - 6, y + rh * span - 5), radius=8, fill=colors[c])
-    # 右の列：その日の一覧（文字の代わりの線だけ）
-    for i in range(8):
-        y = 112 + i * 84
-        d.ellipse((990, y, 1022, y + 32), fill=colors[i % 4])
-        d.rounded_rectangle((1040, y + 2, 1190 - (i % 3) * 22, y + 13), radius=5, fill=(168, 182, 196))
-        d.rounded_rectangle((1040, y + 21, 1130, y + 29), radius=4, fill=(208, 217, 226))
-        d.line((990, y + 58, 1244, y + 58), fill=line, width=2)
+    path = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
+    title, head, name, sub = (ImageFont.truetype(path, n) for n in (34, 31, 30, 24))
+    ink, soft, line = (40, 56, 72), (92, 108, 124), (214, 223, 232)
+    d.rectangle((0, 0, w, 74), fill=(31, 78, 121))  # 上の帯（サイトの深い青 #1F4E79）
+    d.text((32, 38), "修理・調整の受付", font=title, fill=(255, 255, 255), anchor="lm")
+    columns = [
+        ("受付", (247, 215, 120), [("バイオリン", "弓の毛替え"), ("チェロ", "弦の交換"), ("ビオラ", "駒の調整")]),
+        ("見積もり", (150, 194, 235), [("バイオリン", "割れの修理"), ("ピアノ", "鍵盤の修理")]),
+        ("作業中", (190, 180, 232), [("チェロ", "魂柱の調整"), ("バイオリン", "指板の削り"), ("弓", "巻き線の交換")]),
+        ("お渡し", (164, 214, 160), [("バイオリン", "弓の毛替え"), ("ビオラ", "弦の交換")]),
+    ]
+    gap = 20
+    cw = (w - gap * 5) / 4
+    for i, (label, color, cards) in enumerate(columns):
+        x = gap + i * (cw + gap)
+        d.rounded_rectangle((x, 96, x + cw, h + 20), radius=12, fill=(241, 245, 249))
+        d.rounded_rectangle((x + 16, 118, x + 30, 150), radius=5, fill=color)
+        d.text((x + 44, 135), label, font=head, fill=ink, anchor="lm")
+        for k, (what, work) in enumerate(cards):
+            y = 176 + k * 142
+            d.rounded_rectangle((x + 14, y, x + cw - 14, y + 124), radius=10, fill=(255, 255, 255), outline=line, width=2)
+            d.rounded_rectangle((x + 14, y, x + cw - 14, y + 12), radius=6, fill=color)
+            d.text((x + 32, y + 48), what, font=name, fill=ink, anchor="lm")
+            d.text((x + 32, y + 90), work, font=sub, fill=soft, anchor="lm")
     return img
 
 
@@ -122,7 +122,7 @@ def main() -> None:
 
     company = put_screen(
         load("school-reception-original.webp"),
-        calendar_screen(),
+        repair_board_screen(),
         [(168.2, 256.8), (683.8, 258), (652.8, 627.4), (131.2, 586.6)],
         [(222, 230, 236), (218, 228, 244), (200, 218, 242), (204, 216, 226)],
         0.4,
@@ -141,6 +141,8 @@ def main() -> None:
         ],
         9,
     )
+    # 奥に小部屋が並ぶ廊下は、音楽教室に見えるので写さない。手前の受付と、ピアノのある試し弾きの部屋だけを 16:9 で残す
+    company = company.crop(COMPANY_CROP)
     export(company, "web-entry-company")
 
     ads = put_screen(

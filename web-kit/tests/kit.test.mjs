@@ -76,7 +76,7 @@ test("siteUrl があると sitemap.xml・canonical・og:image を出す", () => 
   const lessons = fs.readFileSync(path.join(out, "lessons/index.html"), "utf8");
   assert.match(lessons, /<link rel="canonical" href="https:\/\/example\.jp\/lessons\/">/);
   assert.match(lessons, /<meta property="og:image" content="https:\/\/example\.jp\/images\/recital-room-bright\.jpg">/);
-  assert.match(lessons, /<title>コースと料金｜こもれび音楽教室（見本）<\/title>/);
+  assert.match(lessons, /<title>コースと料金｜こもれび ピアノとヴァイオリン（見本）<\/title>/);
 });
 
 test("フォームの送信先: post は受付 URL へ、none は送信ボタンを押せない", () => {
