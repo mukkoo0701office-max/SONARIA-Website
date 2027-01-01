@@ -27,8 +27,8 @@ export default function RevenueCard() {
           <thead className="border-b border-line text-[12px] text-muted">
             <tr>
               <th scope="col" className="pb-1.5 text-left font-semibold">{c.month}</th>
-              <th scope="col" className="pb-1.5 text-right font-semibold">{c.total}</th>
-              <th scope="col" className="pb-1.5 pl-3 text-right font-semibold">{c.paid}</th>
+              <th scope="col" className="w-px whitespace-nowrap pb-1.5 text-right font-semibold">{c.total}</th>
+              <th scope="col" className="w-px whitespace-nowrap pb-1.5 pl-3 text-right font-semibold sm:pl-8">{c.paid}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line tabular-nums">
@@ -36,15 +36,15 @@ export default function RevenueCard() {
               <tr key={m.month}>
                 <th scope="row" className="text-left font-normal">
                   <Link href={adminRoutes.revenueMonth(m.month)} className="inline-flex min-h-[44px] flex-wrap items-center gap-x-1.5 text-navy">
-                    <span className="underline">{monthName(m.month, c.monthLabel)}</span>
+                    <span className="whitespace-nowrap underline">{monthName(m.month, c.monthLabel)}</span>
                     {m.month === now && <span className="text-[12px] text-muted">{c.current}</span>}
                   </Link>
                 </th>
-                <td className="text-right text-[17px] font-bold">
+                <td className="whitespace-nowrap text-right text-[17px] font-bold">
                   {fmtMoney(m.total, locale)}
                   {m.usd > 0 && <span className="block text-[12px] font-normal text-muted">{c.usd(usdText(m.usd, locale))}</span>}
                 </td>
-                <td className="pl-3 text-right text-muted">{fmtMoney(m.paid, locale)}</td>
+                <td className="whitespace-nowrap pl-3 text-right text-muted sm:pl-8">{fmtMoney(m.paid, locale)}</td>
               </tr>
             ))}
           </tbody>

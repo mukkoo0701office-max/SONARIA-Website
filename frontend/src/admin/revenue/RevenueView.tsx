@@ -80,7 +80,7 @@ export default function RevenueView() {
               <div className="grid grid-cols-[1fr_auto_auto] gap-x-3 border-b border-line pb-1.5 text-[12px] font-semibold text-muted">
                 <span>{c.month}</span>
                 <span className="min-w-[84px] text-right">{c.total}</span>
-                <span className="min-w-[76px] text-right">{c.paid}</span>
+                <span className="min-w-[76px] whitespace-nowrap text-right">{c.paid}</span>
               </div>
               <ul className="divide-y divide-line">
                 {months.map((m) => {
@@ -96,7 +96,7 @@ export default function RevenueView() {
                       >
                         <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[15px]">
                           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`flex-none text-muted ${on ? "rotate-90" : ""}`}><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                          {monthName(m.month, c.monthLabel)}
+                          <span className="whitespace-nowrap">{monthName(m.month, c.monthLabel)}</span>
                           {m.month === now && <span className="text-[12px] text-muted">{c.current}</span>}
                         </span>
                         <span className="min-w-[84px] text-right text-[17px] font-bold">

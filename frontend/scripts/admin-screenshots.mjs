@@ -185,6 +185,8 @@ for (const [vp, viewport] of Object.entries(viewports)) {
     await page.waitForTimeout(500);
     check(`${vp}: a past request can be recorded as a lesson`, (await yenOf(1)) === total0 + 16000 && (await waiting.locator("li").count()) === 1, String(await yenOf(1)));
     await noOverflow(page, `${vp} revenue open`);
+    // 次のまとまりはホームから始まる
+    await page.goto(`${base}/admin/dashboard/`, { waitUntil: "networkidle" });
   });
   await section("inbox", async () => {
   // ホームの「やること」（押すとその案件へ）
