@@ -266,6 +266,8 @@ def main() -> int:
                     # 作り直さずにそのまま置き直す（公開中のファイルが誤って上書きされたときに元へ戻すため）
                     if source == "release" and prev.get("sha256") and sha256_of(raw) == prev["sha256"]:
                         os.replace(raw, stamped)
+                        if not os.path.exists(jpg_abs):
+                            make_preview(stamped, jpg_abs)
                         gh("release", "upload", tag, stamped, "--clobber")
                         sha, size = prev["sha256"], prev["bytes"]
                         report["restored"] = report.get("restored", 0) + 1

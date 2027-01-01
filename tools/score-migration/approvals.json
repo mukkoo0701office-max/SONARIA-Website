@@ -542,7 +542,8 @@
        "pages": 1,
        "imslpFileId": "185748"
       }
-     ]
+     ],
+     "arrangement": "violin-piano"
     },
     {
      "id": "imslp-320110",
@@ -589,7 +590,8 @@
        "pages": 1,
        "imslpFileId": "320110"
       }
-     ]
+     ],
+     "arrangement": "viola-piano"
     },
     {
      "id": "imslp-731997",
@@ -637,7 +639,8 @@
        "pages": 1,
        "imslpFileId": "731997"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ],
    "key": {
@@ -14813,7 +14816,8 @@
        "pages": 1,
        "imslpFileId": "25364"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ],
    "key": {

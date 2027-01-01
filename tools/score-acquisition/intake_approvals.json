@@ -23080,7 +23080,6 @@
    "scoring": "violin-piano",
    "players": 2,
    "instruments": [
-    "cello",
     "piano",
     "violin"
    ],
@@ -23191,7 +23190,8 @@
        "pages": 2,
        "imslpFileId": "22698"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ]
   },
@@ -23435,9 +23435,7 @@
    "scoring": "violin-piano",
    "players": 2,
    "instruments": [
-    "cello",
     "piano",
-    "viola",
     "violin"
    ],
    "genre": "piece",
@@ -23546,7 +23544,8 @@
        "pages": 2,
        "imslpFileId": "222233"
       }
-     ]
+     ],
+     "arrangement": "viola-piano"
     },
     {
      "id": "imslp-590171",
@@ -23592,7 +23591,8 @@
        "pages": 2,
        "imslpFileId": "590171"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ]
   },
@@ -23947,7 +23947,7 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 4326, 1930. Plate 10766",
        "1 ページ目の表記: © Copyright 1930 by C. F. Peters（1931 年より前）",
-       "編曲: パウル・クレンゲル（1934 年没）",
+       "編曲: パウル・クレンゲル（1935 年没。IMSLP のカテゴリページ: 1854-05-13〜1935-04-24）",
        "IMSLP の 1 ファイル（9 ページ）を、ヴィオラ・パート（1〜3 ページ）とピアノ譜（4〜9 ページ）に分けた",
        "IMSLP ファイル番号: #23778",
        "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
@@ -23990,7 +23990,6 @@
    "scoring": "violin-piano",
    "players": 2,
    "instruments": [
-    "cello",
     "piano",
     "violin"
    ],
@@ -24068,7 +24067,6 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: London: Metzler & Co., n.d. (1908). Plate M. 7891。編曲は作曲者。年は IMSLP の見当",
-       "表紙に Choudens 1896 の著作権表示（候補の記録による）",
        "IMSLP ファイル番号: #575971, #575972",
        "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
       ]
@@ -24094,7 +24092,8 @@
        "pages": 1,
        "imslpFileId": "575972"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ]
   },
@@ -24130,8 +24129,8 @@
     {
      "id": "imslp-22949",
      "label": {
-      "ja": "Schlesinger 版（1906、ブルメスター、ファン・リール編）のチェロとピアノ",
-      "en": "Schlesinger (1906, arr. Burmester and van Lier): cello and piano"
+      "ja": "Schlesinger 版（ブルメスター、ファン・リール編）のチェロとピアノ",
+      "en": "Schlesinger edition (arr. Burmester and van Lier), cello and piano"
      },
      "source": {
       "type": "imslp",
@@ -24144,6 +24143,7 @@
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
        "出版情報（IMSLP の記載）: Stücke alter Meister, No. 23, Berlin: Schlesinger'sche Buch- u. Musikhandlung, 1906. Plate S. 9278 B (23)",
+       "チェロ・パートの下の表記: Copyright 1909 by Schlesinger’sche Buch- u. Musikhandlung（IMSLP の記載の 1906 年と違う。刷りの年は確かめきれない）",
        "編曲: ヴィリー・ブルメスター（1933 年没）、ジャック・ファン・リール（1951 年没）",
        "楽譜の題は「Gavotte」（リュリ作）。IMSLP はマレの《ヴィオール曲集 第1巻》第24曲のロンドーとしている",
        "IMSLP の 1 ファイル（5 ページ）を、ピアノ譜（表紙を含む 1〜3 ページ）とチェロ・パート（4 ページ）に分けた。出版社の広告の 5 ページ目は外した",
@@ -24293,7 +24293,6 @@
       "evidence": [
        "出版情報（IMSLP の記載）: Braunschweig: Henry Litolff's Verlag, No. 814, n.d. [1879]",
        "校訂: カール・シュレーダー（1935 年没）",
-       "第1楽章の管弦楽だけの部分は、ピアノ譜では短くしてある（候補の記録による）",
        "IMSLP ファイル番号: #908314, #908315",
        "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
       ]
@@ -24497,7 +24496,6 @@
    "scoring": "viola-piano",
    "players": 2,
    "instruments": [
-    "cello",
     "piano",
     "viola"
    ],
@@ -24603,7 +24601,8 @@
        "pages": 6,
        "imslpFileId": "64740"
       }
-     ]
+     ],
+     "arrangement": "cello-piano"
     }
    ]
   },
@@ -24623,7 +24622,6 @@
    "scoring": "violin-piano",
    "players": 2,
    "instruments": [
-    "cello",
     "piano",
     "violin"
    ],
