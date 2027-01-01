@@ -70,10 +70,16 @@ def text_hash(t):
 
 def split_plan(spec, asset, many, total, warn):
     """--splits の1件を、分けるファイルの一覧にする。おかしな書き方は止める"""
+    if not isinstance(spec, (dict, list)):
+        raise ValueError(f"#{asset['imslpFileId']}: 分け方の書き方が違う: {spec}")
     rows = [{"part": k, "pages": v} for k, v in spec.items()] if isinstance(spec, dict) else spec
     n, used, out = asset["imslpFileId"], [], []
     for x in rows:
+        if not isinstance(x, dict) or not isinstance(x.get("part"), str) or not isinstance(x.get("id", ""), str):
+            raise ValueError(f"#{n}: 分け方の書き方が違う: {x}")
         label = x.get("label")
+        if label is not None and not (isinstance(label, dict) and set(label) == {"ja", "en"} and all(isinstance(v, str) and v.strip() for v in label.values())):
+            raise ValueError(f"#{n}: label は ja と en の両方を書く: {label}")
         if not x.get("pages"):
             raise ValueError(f"#{n}: pages（ページ）が無い分け方がある")
         if x.get("part") not in PARTS:
@@ -176,6 +182,12 @@ def main():
             wait.append((k, r["title_ja"], "足りない番号 " + ", ".join("#" + n for n in miss) + f"（{len(nums)}中{len(miss)}）", len(miss) < len(nums)))
             continue
         try:
+            same = {}
+            for n in nums:
+                for h in found[n]:
+                    same.setdefault(h, []).append("#" + n)
+            if any(len(v) > 1 for v in same.values()):
+                raise ValueError("番号が違うのに中身が同じ PDF: " + "・".join("と".join(v) for v in same.values() if len(v) > 1))
             dup = [n for n in nums if len(found[n]) > 1]
             if dup:
                 raise ValueError("同じ番号で中身の違う PDF が複数ある: " + ", ".join(dup))
@@ -230,6 +242,8 @@ def main():
                 for y in out:
                     if y["part"] in split_parts and not y.get("label") and sum(z["part"] == y["part"] for z in out) > 1:
                         raise ValueError(f"#{y['imslpFileId']}: 同じ版に {y['part']} が2つ以上ある。見分けられるように label（ja と en）を付ける")
+                    if y["part"] in split_parts and y.get("label") and any(z is not y and z["part"] == y["part"] and z.get("label") and (z["label"]["ja"] == y["label"]["ja"] or z["label"]["en"] == y["label"]["en"]) for z in out):
+                        raise ValueError(f"#{y['imslpFileId']}: 同じ版の {y['part']} で label が同じ（{y['label']['ja']}）。見分けられる名前にする")
                 if w.get("genre") == "concerto" and split_parts & {"violin", "viola", "cello"}:
                     warn.append(f"{k}: 協奏曲の独奏パートなら part は solo（いまは {', '.join(sorted(split_parts & {'violin', 'viola', 'cello'}))}）")
                 e["assets"] = out
