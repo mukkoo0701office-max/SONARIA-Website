@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798818049-03e8（2027-01-01T15:40:49Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798832097-9c4b（2027-01-01T19:34:57Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -145,8 +145,8 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 #pmo{font-variant-numeric:tabular-nums;font-weight:900;min-width:2.6em;text-align:center;flex:none}
 #pmback{font-weight:900}
 #pmk{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
-#pmk .row{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-radius:0 0 10px 10px}
-#pmk .w{position:absolute;top:0;bottom:0;box-sizing:border-box;background:var(--key);border:1.5px solid var(--line);border-radius:0 0 9px 9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;font-weight:700;color:#8b7564}
+#pmk .row{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+#pmk .w{position:absolute;top:0;bottom:0;box-sizing:border-box;background:var(--key);border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:0 0 11px 11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;font-weight:700;color:#8b7564}
 #pmk .b{position:absolute;top:0;height:62%;box-sizing:border-box;background:var(--bk);border-radius:0 0 7px 7px;z-index:1;border:1px solid rgba(255,255,255,.12)}
 #pmk .on{background:var(--amb)!important}#pmk .held{box-shadow:inset 0 -8px 0 var(--amb)}
 
@@ -364,7 +364,7 @@ function paintKeys(){const act=new Set([...down.values()]);document.querySelecto
 function press(id,n){if(down.get(id)===n)return;lift(id);down.set(id,n);
  if(S.hold){if(held.has(n)){held.delete(n);noteOff(n)}else{held.add(n);noteOn(n)}}else noteOn(n);paintKeys()}
 function lift(id){if(!down.has(id))return;const n=down.get(id);down.delete(id);if(!S.hold&&![...down.values()].includes(n))noteOff(n);paintKeys()}
-const keyAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.dataset&&e.dataset.n!=null&&e.closest('#keys,#pmk')?+e.dataset.n:null};
+const keyAt=(x,y)=>{/* 鍵盤どうしのすきまを押したときは、すぐ右か左の鍵盤を鳴らす */for(const dx of[0,3,-3]){const e=document.elementFromPoint(x+dx,y);if(!e||!e.closest||!e.closest('#keys,#pmk'))break;if(e.dataset&&e.dataset.n!=null)return+e.dataset.n}return null};
 $('keys').addEventListener('pointerdown',e=>{e.preventDefault();const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n);try{$('keys').setPointerCapture(e.pointerId)}catch(_){}});
 $('keys').addEventListener('pointermove',e=>{if(!down.has('p'+e.pointerId)||S.hold)return;const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n)});
 for(const ev of['pointerup','pointercancel'])$('keys').addEventListener(ev,e=>lift('p'+e.pointerId));
@@ -375,14 +375,15 @@ $('od').onclick=()=>octave(-1);$('ou').onclick=()=>octave(1);
 /* ===== ピアノの画面（どの段も、左の端はド。ふだんは1段にドから上のドまでの1オクターブ。「音域」で1オクターブ半・2オクターブに広げられる。1オクターブより狭くはならない） ===== */
 const PMN=[[8,'1オクターブ'],[12,'1オクターブ半'],[15,'2オクターブ']];/* 1段の白い鍵盤の数と呼び名 */
 const pmN=()=>PMN[clamp(+S.pmn||0,0,PMN.length-1)];
+const PMG=3;/* 白い鍵盤どうしのすきま（境い目が見えるように離す） */
 function pmRows(h){const r=+S.pmr||0;return r?r:clamp(Math.floor(h/140),1,3)}
 function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.innerHTML='';
- const cw=k.clientWidth,nW=pmN()[0],W=cw/nW,rows=pmRows(k.clientHeight);
+ const cw=k.clientWidth,nW=pmN()[0],W=(cw+PMG)/nW,rows=pmRows(k.clientHeight);
  /* 音域：下の段ほど低い。2段以上のときは、いちばん下を「ド」の表示より1オクターブ下から始め、上の段でメロディー・下の段で伴奏を弾けるようにする。段は1オクターブずつ上がる（「音域」を広げると、段どうしで音が重なる）。いちばん上の段の右が空かないよう、始まりはド8まで（2オクターブのときはド7まで。音の番号が 127 で終わるため）。いちばん下はド1より下に行かない */
  const lowOct=clamp(S.oct-(rows>1?1:0),1,(nW>12?8:9)-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
  for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r)*12+12;let n=base,w=0;const ws=[];
-  while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
-  ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)&&i<ws.length-1){/* 右どなりの白い鍵盤が無い黒い鍵盤（右の端のかけら）は出さない */const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
+  while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=(W-PMG)+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
+  ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)&&i<ws.length-1){/* 右どなりの白い鍵盤が無い黒い鍵盤（右の端のかけら）は出さない */const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-PMG/2-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
   k.appendChild(row)}
  $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmn').textContent='音域：'+pmN()[1];$('pmh').setAttribute('aria-pressed',!!S.hold)}
 function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{/* 押したまま閉じても音が残らないよう、指で押していた音を離す */[...down.keys()].filter(x=>String(x)[0]==='p').forEach(lift);$('pmgo').focus({preventScroll:true})}}
