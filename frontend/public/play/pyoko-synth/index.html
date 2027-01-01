@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798802149-467c（2027-01-01T11:15:49Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798802642-3ced（2027-01-01T11:24:02Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -127,6 +127,7 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 .kb{flex:none;padding:2px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .kbc{display:flex;gap:6px;align-items:center;margin:4px 0}
 .kbc button{min-height:38px;font-size:13px;padding:0 12px;min-width:0;overflow:hidden;flex:0 1 auto}.kbc .sp2{flex:1 1 0;min-width:0}#od,#ou,#stop{flex:none}
+@media(max-width:430px){.kbc{gap:5px}.kbc button{padding:0 9px}}
 #oct{font-variant-numeric:tabular-nums;font-weight:900;min-width:2.6em;text-align:center}
 #stop{background:#e2564f;border-color:#e2564f;color:#fff}
 #keys{position:relative;height:clamp(78px,14dvh,124px);display:flex;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -145,7 +146,7 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 <div class="kbc">
 <button id="od" aria-label="鍵盤を1オクターブ下げる">−</button><span id="oct"></span><button id="ou" aria-label="鍵盤を1オクターブ上げる">＋</button>
 <button id="hold" aria-pressed="false">ホールド</button>
-<button id="midi" hidden aria-label="USB や Bluetooth の鍵盤をつなぐ">鍵盤をつなぐ</button>
+<button id="midi" hidden aria-label="USB や Bluetooth の鍵盤をつなぐ">鍵盤</button>
 <span class="sp2"></span>
 <button id="stop">全部止める</button>
 </div>
@@ -353,9 +354,12 @@ function midiMsg(d){const st=d[0]&0xf0,n=d[1],v=d[2]||0;
  else if(st===0xB0&&n===64){sus=v>=64?1:0;if(!sus){susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear()}}
  else if(st===0xB0&&(n===123||n===120)){if(C)panic()}
  else if(st===0xE0&&C){const b=((v<<7|n)-8192)/8192;G.bend.offset.setTargetAtTime(b*200,C.currentTime,.01)}}
-function midiWire(){if(!midiAcc)return;let k=0;midiAcc.inputs.forEach(i=>{i.onmidimessage=e=>midiMsg(e.data);if(i.state!=='disconnected')k++});const b=$('midi');b.textContent=k?'鍵盤 '+k+'台':'鍵盤なし';b.setAttribute('aria-pressed',k>0);return k}
+function midiWire(){if(!midiAcc)return;let k=0;midiAcc.inputs.forEach(i=>{i.onmidimessage=e=>midiMsg(e.data);if(i.state!=='disconnected')k++});const b=$('midi');b.textContent=k?'鍵盤 '+k+'台':'鍵盤';b.setAttribute('aria-pressed',k>0);
+ /* 鍵盤が全部はずれたら、その鍵盤で押していた音とペダルを離す（鳴りっぱなしを防ぐ） */
+ if(!k){[...down.keys()].filter(x=>String(x)[0]==='m').forEach(x=>{const n=down.get(x);down.delete(x);if(![...down.values()].includes(n)&&!held.has(n))noteOff(n)});susNotes.forEach(x=>{if(![...down.values()].includes(x)&&!held.has(x))noteOff(x)});susNotes.clear();sus=0;if(C)G.bend.offset.setTargetAtTime(0,C.currentTime,.01);paintKeys()}return k}
 async function midiOn(quiet){try{midiAcc=await navigator.requestMIDIAccess();midiAcc.onstatechange=()=>midiWire();const k=midiWire();S.midi=1;save();if(!quiet)toast(k?'鍵盤 '+k+'台とつながった':'鍵盤が見つからない。つないでから、もう一度')}catch(e){if(!quiet)toast('ここでは鍵盤の許可が通らなかった')}}
-if(navigator.requestMIDIAccess){$('midi').hidden=false;$('midi').onclick=()=>{audio();midiOn(0)};if(S.midi)midiOn(1)}
+/* 2回目からは、ブラウザが許可を覚えているときだけ静かにつなぐ。覚えていなければ、ボタンを押すまで尋ねない */
+if(navigator.requestMIDIAccess){$('midi').hidden=false;$('midi').onclick=()=>{audio();midiOn(0)};if(S.midi&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'midi'}).then(r=>{if(r.state==='granted')midiOn(1)}).catch(()=>{})}
 addEventListener('blur',()=>{if(!S.hold&&C)[...down.keys()].forEach(lift)});
 
 /* ---------- 編集の画面 ----------
