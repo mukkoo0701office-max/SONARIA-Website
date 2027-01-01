@@ -6803,7 +6803,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-11-27",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2027-01-02",
    "editions": [
     {
      "id": "old-site",
@@ -6845,6 +6845,55 @@
       }
      ],
      "oldSiteUrl": "https://www.mukkoo0701music.jp/2019/07/16/%E3%82%A8%E3%83%AB%E3%82%AC%E3%83%BC-%E6%9C%9D%E3%81%AE%E6%AD%8C/"
+    },
+    {
+     "id": "imslp-558142",
+     "label": {
+      "ja": "ノヴェロ社のピアノ伴奏譜とチェロ・パート（作曲者の編曲）",
+      "en": "Novello: piano score and cello part (arranged by the composer)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "558142",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/558142",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Chanson de Matin for Violoncello and Pianoforte, Composed by Edward Elgar (Op. 15, No. 2), London, Novello & Co., Ltd.",
+       "チェロ・パートの表記: Copyright, 1899, by Novello & Company, Limited、楽譜の下の番号 10834",
+       "出版情報（IMSLP の記載）: London: Novello & Co., 1899, Plate 10834",
+       "#558142・#558143: clean_scan.py でカラーを灰色にし、紙の地の色を白に寄せた（2027-01-02。元ファイルの SHA-256 は excluded.txt に記録）",
+       "作曲者は 1934 年没",
+       "IMSLP ファイル番号: #558142, #558143",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-cello",
+       "part": "piano",
+       "intake_file": "IMSLP558142-PMLP23745-Elgar_Chanson_de_Matin_vcl_and_pno_score.pdf",
+       "sha256": "a3052ce9cc264469024d69b16624c5c731213b1ee4c1293f95b45e9bc69e974e",
+       "pages": 5,
+       "imslpFileId": "558142",
+       "label": {
+        "ja": "ピアノ（総譜。チェロ版）",
+        "en": "Piano (score, cello version)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP558143-PMLP23745-Elgar_Chanson_de_Matin_vcl_and_pno_vclsolo.pdf",
+       "sha256": "1514f52bb03444889a99f136f9020ff35637b53e0bf05bf6766c0d3c152366cd",
+       "pages": 2,
+       "imslpFileId": "558143"
+      }
+     ],
+     "arrangement": "cello-piano"
     }
    ]
   },
@@ -7455,7 +7504,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-11-27",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2027-01-02",
    "editions": [
     {
      "id": "old-site",
@@ -7496,6 +7545,88 @@
       }
      ],
      "oldSiteUrl": "https://www.mukkoo0701music.jp/2016/11/01/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AC-%E3%82%B7%E3%82%B7%E3%83%AA%E3%82%A8%E3%83%B3%E3%83%8C/"
+    },
+    {
+     "id": "imslp-21224",
+     "label": {
+      "ja": "アメル社の総譜（ピアノ）とチェロ・パート（1926年の刷り）",
+      "en": "J. Hamelle (1926 printing): score (piano) and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "21224",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/21224",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "1ページ目の表記: à Monsieur W. H. Squire、Paris, J. Hamelle Editeur、J. 4288 H.、Copyright 1898 by J. Hamelle",
+       "出版情報（IMSLP の記載）: Paris: J. Hamelle, 1898, Plate J. 4288 H.（初版の後の刷り）。#21224 は 1926 年の刷り",
+       "1つのファイルにピアノ譜・チェロ・パート・ヴァイオリン・パートが入っていたので、ページで分けた（ピアノ 1〜6 ページ目、チェロ 9〜10 ページ目）。出版目録の広告（7・8）は外した",
+       "作曲者は 1924 年没",
+       "IMSLP ファイル番号: #21224",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-hamelle",
+       "part": "piano",
+       "intake_file": "IMSLP21224-PMLP20764-Faure_-_Sicilienne_Op.78_cello_and_piano_(clean)_piano.pdf",
+       "sha256": "a6a98e10677455912d86fab0d25eb2dc53d984c4bfa3814d97d3b21c9f7d6f10",
+       "pages": 6,
+       "imslpFileId": "21224",
+       "label": {
+        "ja": "ピアノ（総譜）",
+        "en": "Piano (score)"
+       }
+      },
+      {
+       "id": "cello-hamelle",
+       "part": "cello",
+       "intake_file": "IMSLP21224-PMLP20764-Faure_-_Sicilienne_Op.78_cello_and_piano_(clean)_cello.pdf",
+       "sha256": "516687d02c7f2809fdf2c8c1c092ce498fdfbc574819d831236d5bd72542ab5c",
+       "pages": 2,
+       "imslpFileId": "21224"
+      }
+     ]
+    },
+    {
+     "id": "imslp-21224-violin",
+     "label": {
+      "ja": "アメル社のヴァイオリン・パート（1926年の刷り。ピアノ譜はアメル社のチェロ版の欄のものを使う）",
+      "en": "J. Hamelle (1926 printing): violin part (use the piano score in the Hamelle cello version)"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "21224",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/21224",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "ヴァイオリン・パートの表記: Sicilienne, Violon, Gabriel Fauré、Paris, J. Hamelle、J. 4288 bis H.",
+       "出版情報（IMSLP の記載）: Paris: J. Hamelle, 1898, Plate J. 4288 H.。#21224 は 1926 年の刷り",
+       "#21224 の 11〜12 ページ目を分けた",
+       "IMSLP ファイル番号: #21224",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "violin-hamelle",
+       "part": "violin",
+       "intake_file": "IMSLP21224-PMLP20764-Faure_-_Sicilienne_Op.78_cello_and_piano_(clean)_violin.pdf",
+       "sha256": "486aa2c4fc54560ddc91c9766474eb27fbc4645f2a2d5e87a67307c2fd5be9c3",
+       "pages": 2,
+       "imslpFileId": "21224"
+      }
+     ],
+     "arrangement": "violin-piano"
     }
    ],
    "key": {
@@ -14904,7 +15035,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-11-27",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2027-01-02",
    "editions": [
     {
      "id": "old-site",
@@ -14945,6 +15076,55 @@
       }
      ],
      "oldSiteUrl": "https://www.mukkoo0701music.jp/2016/11/01/%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%B3-%E3%81%8A%E3%81%A8%E3%81%8E%E3%81%AE%E7%B5%B5%E6%9C%ACop-113/"
+    },
+    {
+     "id": "imslp-333075",
+     "label": {
+      "ja": "シュタイングレーバー社（Edition Steingräber Nr. 790）のピアノ伴奏譜とチェロ・パート（ローベルト・ハウスマン編）",
+      "en": "Edition Steingräber No. 790: piano score and cello part arranged by Robert Hausmann"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "333075",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/333075",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "表紙の表記: Edition Steingräber Nr. 790, Schumann, Märchenbilder, Pianoforte und Violoncello (R. Hausmann)",
+       "出版情報（IMSLP の記載）: Leipzig: Steingräber Verlag, No. 790, n.d.[1898], Plate 883。IMSLP の登録者が、約 330dpi のカラーのスキャンを 600dpi の白黒に直し、傾きを直して余白をそろえたと注記している",
+       "編曲者: ローベルト・ハウスマン（1909 年没）",
+       "1つのファイルにピアノ譜とチェロ・パートが入っていたので、ページで分けた（ピアノ 1・3・5〜21 ページ目、チェロ 25〜30 ページ目）。白紙（2・4・22・23）と出版目録の広告（24）は外した",
+       "作曲者は 1856 年没",
+       "IMSLP ファイル番号: #333075",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-cello",
+       "part": "piano",
+       "intake_file": "IMSLP333075-PMLP42831-RSchumann_Märchenbilder,_Op.113_cellopiano_Hausmann_piano.pdf",
+       "sha256": "a4fb14dacdd115ecde2c8ffd9add43702365b4001e40824294c9668ab1ddee57",
+       "pages": 19,
+       "imslpFileId": "333075",
+       "label": {
+        "ja": "ピアノ（総譜。チェロ版）",
+        "en": "Piano (score, cello version)"
+       }
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP333075-PMLP42831-RSchumann_Märchenbilder,_Op.113_cellopiano_Hausmann_cello.pdf",
+       "sha256": "af80b7bad926bdd4a240ccacaf6bf9564ecd5a73b07af5c3bbce512f512b2df7",
+       "pages": 6,
+       "imslpFileId": "333075"
+      }
+     ],
+     "arrangement": "cello-piano"
     }
    ],
    "composed": "1851",
