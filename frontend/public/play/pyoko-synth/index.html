@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798817076-374f（2027-01-01T15:24:37Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798817183-f4d1（2027-01-01T15:26:23Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -137,7 +137,8 @@ h1{font-size:19px;font-weight:900;margin:0;white-space:nowrap}
 /* ひろい鍵盤：実物のピアノと同じ幅の鍵盤を、画面いっぱいに何段か並べる */
 #pm{position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 #pm[hidden]{display:none}
-@media(max-width:430px){.kbc{gap:4px}.kbc button{padding:0 6px;font-size:12px}#od,#ou{padding:0 9px}#oct{min-width:2.2em}}
+@media(max-width:559px){.kbc{gap:4px}.kbc button{padding:0 6px;font-size:12px}#od,#ou{padding:0 9px}#oct{min-width:2.2em}}
+@media(max-width:359px){.kbc{flex-wrap:wrap}}
 #pmb{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 #pmb button{flex:none;min-height:40px;font-size:13px;padding:0 12px;white-space:nowrap}
 #pmb .sp2{flex:1 1 0;min-width:0}
