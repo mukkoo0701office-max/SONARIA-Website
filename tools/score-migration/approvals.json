@@ -568,7 +568,7 @@
      },
      "assets": [
       {
-       "id": "piano",
+       "id": "piano-320110",
        "part": "piano",
        "label": {
         "ja": "Va & Pf",
@@ -580,7 +580,7 @@
        "imslpFileId": "320110"
       },
       {
-       "id": "viola",
+       "id": "viola-320110",
        "part": "viola",
        "intake_file": "IMSLP320110-PMLP100008-Bach_Air_Wil_Pag426_viola.pdf",
        "sha256": "93c3de10ac6311046cf6a0a5587a8e3e7a7b274a7f7f56371eb726d5889ad1f0",
@@ -615,7 +615,7 @@
      },
      "assets": [
       {
-       "id": "piano",
+       "id": "piano-731997",
        "part": "piano",
        "label": {
         "ja": "Vc & Pf",
@@ -627,7 +627,7 @@
        "imslpFileId": "731997"
       },
       {
-       "id": "cello",
+       "id": "cello-731997",
        "part": "cello",
        "intake_file": "IMSLP731997-PMLP100008-Perles_21_Bach_Arie_ed_cello.pdf",
        "sha256": "8d12e2a177043ba4bffc617eebb00a8b0d23ce5dfe0cd33d98c410c52520a428",
@@ -14790,7 +14790,7 @@
      },
      "assets": [
       {
-       "id": "piano",
+       "id": "piano-25364",
        "part": "piano",
        "label": {
         "ja": "Vc & Pf",
