@@ -12583,6 +12583,790 @@
       "source": "workText:schumann-traumerei-op15-7",
       "sourceHash": "11226306ba47d05e",
       "status": "published"
+    },
+    {
+      "id": "work:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "locale": "de",
+      "source": "workText:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "sourceHash": "c65d3bb3e961401e",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "locale": "fr",
+      "source": "workText:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "sourceHash": "c65d3bb3e961401e",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "locale": "es",
+      "source": "workText:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "sourceHash": "c65d3bb3e961401e",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "locale": "it",
+      "source": "workText:debussy-la-fille-aux-cheveux-de-lin-violin",
+      "sourceHash": "c65d3bb3e961401e",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-minstrels-violin",
+      "locale": "de",
+      "source": "workText:debussy-minstrels-violin",
+      "sourceHash": "cedd15fdee7d0eb6",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-minstrels-violin",
+      "locale": "fr",
+      "source": "workText:debussy-minstrels-violin",
+      "sourceHash": "cedd15fdee7d0eb6",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-minstrels-violin",
+      "locale": "es",
+      "source": "workText:debussy-minstrels-violin",
+      "sourceHash": "cedd15fdee7d0eb6",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-minstrels-violin",
+      "locale": "it",
+      "source": "workText:debussy-minstrels-violin",
+      "sourceHash": "cedd15fdee7d0eb6",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-en-bateau",
+      "locale": "de",
+      "source": "workText:debussy-en-bateau",
+      "sourceHash": "07fdb24f7379d182",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-en-bateau",
+      "locale": "fr",
+      "source": "workText:debussy-en-bateau",
+      "sourceHash": "07fdb24f7379d182",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-en-bateau",
+      "locale": "es",
+      "source": "workText:debussy-en-bateau",
+      "sourceHash": "07fdb24f7379d182",
+      "status": "published"
+    },
+    {
+      "id": "work:debussy-en-bateau",
+      "locale": "it",
+      "source": "workText:debussy-en-bateau",
+      "sourceHash": "07fdb24f7379d182",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-abendlied-op85-12",
+      "locale": "de",
+      "source": "workText:schumann-abendlied-op85-12",
+      "sourceHash": "4254d07f8911b398",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-abendlied-op85-12",
+      "locale": "fr",
+      "source": "workText:schumann-abendlied-op85-12",
+      "sourceHash": "4254d07f8911b398",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-abendlied-op85-12",
+      "locale": "es",
+      "source": "workText:schumann-abendlied-op85-12",
+      "sourceHash": "4254d07f8911b398",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-abendlied-op85-12",
+      "locale": "it",
+      "source": "workText:schumann-abendlied-op85-12",
+      "sourceHash": "4254d07f8911b398",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-standchen-d957-4-goltermann",
+      "locale": "de",
+      "source": "workText:schubert-standchen-d957-4-goltermann",
+      "sourceHash": "c4d0e00a24c59994",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-standchen-d957-4-goltermann",
+      "locale": "fr",
+      "source": "workText:schubert-standchen-d957-4-goltermann",
+      "sourceHash": "c4d0e00a24c59994",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-standchen-d957-4-goltermann",
+      "locale": "es",
+      "source": "workText:schubert-standchen-d957-4-goltermann",
+      "sourceHash": "c4d0e00a24c59994",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-standchen-d957-4-goltermann",
+      "locale": "it",
+      "source": "workText:schubert-standchen-d957-4-goltermann",
+      "sourceHash": "c4d0e00a24c59994",
+      "status": "published"
+    },
+    {
+      "id": "work:gluck-melodie-sgambati-wilhelmj",
+      "locale": "de",
+      "source": "workText:gluck-melodie-sgambati-wilhelmj",
+      "sourceHash": "b46fbb721ce24165",
+      "status": "published"
+    },
+    {
+      "id": "work:gluck-melodie-sgambati-wilhelmj",
+      "locale": "fr",
+      "source": "workText:gluck-melodie-sgambati-wilhelmj",
+      "sourceHash": "b46fbb721ce24165",
+      "status": "published"
+    },
+    {
+      "id": "work:gluck-melodie-sgambati-wilhelmj",
+      "locale": "es",
+      "source": "workText:gluck-melodie-sgambati-wilhelmj",
+      "sourceHash": "b46fbb721ce24165",
+      "status": "published"
+    },
+    {
+      "id": "work:gluck-melodie-sgambati-wilhelmj",
+      "locale": "it",
+      "source": "workText:gluck-melodie-sgambati-wilhelmj",
+      "sourceHash": "b46fbb721ce24165",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-solveigs-song-sauret",
+      "locale": "de",
+      "source": "workText:grieg-solveigs-song-sauret",
+      "sourceHash": "781cb95c907ffa2a",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-solveigs-song-sauret",
+      "locale": "fr",
+      "source": "workText:grieg-solveigs-song-sauret",
+      "sourceHash": "781cb95c907ffa2a",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-solveigs-song-sauret",
+      "locale": "es",
+      "source": "workText:grieg-solveigs-song-sauret",
+      "sourceHash": "781cb95c907ffa2a",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-solveigs-song-sauret",
+      "locale": "it",
+      "source": "workText:grieg-solveigs-song-sauret",
+      "sourceHash": "781cb95c907ffa2a",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-notturno-op54-4-sitt",
+      "locale": "de",
+      "source": "workText:grieg-notturno-op54-4-sitt",
+      "sourceHash": "1dfefae52cc117bc",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-notturno-op54-4-sitt",
+      "locale": "fr",
+      "source": "workText:grieg-notturno-op54-4-sitt",
+      "sourceHash": "1dfefae52cc117bc",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-notturno-op54-4-sitt",
+      "locale": "es",
+      "source": "workText:grieg-notturno-op54-4-sitt",
+      "sourceHash": "1dfefae52cc117bc",
+      "status": "published"
+    },
+    {
+      "id": "work:grieg-notturno-op54-4-sitt",
+      "locale": "it",
+      "source": "workText:grieg-notturno-op54-4-sitt",
+      "sourceHash": "1dfefae52cc117bc",
+      "status": "published"
+    },
+    {
+      "id": "work:ysaye-poeme-elegiaque-op12",
+      "locale": "de",
+      "source": "workText:ysaye-poeme-elegiaque-op12",
+      "sourceHash": "7221a4106b9e63c8",
+      "status": "published"
+    },
+    {
+      "id": "work:ysaye-poeme-elegiaque-op12",
+      "locale": "fr",
+      "source": "workText:ysaye-poeme-elegiaque-op12",
+      "sourceHash": "7221a4106b9e63c8",
+      "status": "published"
+    },
+    {
+      "id": "work:ysaye-poeme-elegiaque-op12",
+      "locale": "es",
+      "source": "workText:ysaye-poeme-elegiaque-op12",
+      "sourceHash": "7221a4106b9e63c8",
+      "status": "published"
+    },
+    {
+      "id": "work:ysaye-poeme-elegiaque-op12",
+      "locale": "it",
+      "source": "workText:ysaye-poeme-elegiaque-op12",
+      "sourceHash": "7221a4106b9e63c8",
+      "status": "published"
+    },
+    {
+      "id": "work:pierne-violin-sonata-op36",
+      "locale": "de",
+      "source": "workText:pierne-violin-sonata-op36",
+      "sourceHash": "cf0424b5e7a627f1",
+      "status": "published"
+    },
+    {
+      "id": "work:pierne-violin-sonata-op36",
+      "locale": "fr",
+      "source": "workText:pierne-violin-sonata-op36",
+      "sourceHash": "cf0424b5e7a627f1",
+      "status": "published"
+    },
+    {
+      "id": "work:pierne-violin-sonata-op36",
+      "locale": "es",
+      "source": "workText:pierne-violin-sonata-op36",
+      "sourceHash": "cf0424b5e7a627f1",
+      "status": "published"
+    },
+    {
+      "id": "work:pierne-violin-sonata-op36",
+      "locale": "it",
+      "source": "workText:pierne-violin-sonata-op36",
+      "sourceHash": "cf0424b5e7a627f1",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-mythes-op30",
+      "locale": "de",
+      "source": "workText:szymanowski-mythes-op30",
+      "sourceHash": "babd74a368e59945",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-mythes-op30",
+      "locale": "fr",
+      "source": "workText:szymanowski-mythes-op30",
+      "sourceHash": "babd74a368e59945",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-mythes-op30",
+      "locale": "es",
+      "source": "workText:szymanowski-mythes-op30",
+      "sourceHash": "babd74a368e59945",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-mythes-op30",
+      "locale": "it",
+      "source": "workText:szymanowski-mythes-op30",
+      "sourceHash": "babd74a368e59945",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-nocturne-tarantella-op28",
+      "locale": "de",
+      "source": "workText:szymanowski-nocturne-tarantella-op28",
+      "sourceHash": "231463aa0c94b0ea",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-nocturne-tarantella-op28",
+      "locale": "fr",
+      "source": "workText:szymanowski-nocturne-tarantella-op28",
+      "sourceHash": "231463aa0c94b0ea",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-nocturne-tarantella-op28",
+      "locale": "es",
+      "source": "workText:szymanowski-nocturne-tarantella-op28",
+      "sourceHash": "231463aa0c94b0ea",
+      "status": "published"
+    },
+    {
+      "id": "work:szymanowski-nocturne-tarantella-op28",
+      "locale": "it",
+      "source": "workText:szymanowski-nocturne-tarantella-op28",
+      "sourceHash": "231463aa0c94b0ea",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-violin-sonata-1-op9",
+      "locale": "de",
+      "source": "workText:nielsen-violin-sonata-1-op9",
+      "sourceHash": "5e5231d6f43e534e",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-violin-sonata-1-op9",
+      "locale": "fr",
+      "source": "workText:nielsen-violin-sonata-1-op9",
+      "sourceHash": "5e5231d6f43e534e",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-violin-sonata-1-op9",
+      "locale": "es",
+      "source": "workText:nielsen-violin-sonata-1-op9",
+      "sourceHash": "5e5231d6f43e534e",
+      "status": "published"
+    },
+    {
+      "id": "work:nielsen-violin-sonata-1-op9",
+      "locale": "it",
+      "source": "workText:nielsen-violin-sonata-1-op9",
+      "sourceHash": "5e5231d6f43e534e",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-3-op18",
+      "locale": "de",
+      "source": "workText:hubay-csarda-scene-3-op18",
+      "sourceHash": "c269c9ee32833f23",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-3-op18",
+      "locale": "fr",
+      "source": "workText:hubay-csarda-scene-3-op18",
+      "sourceHash": "c269c9ee32833f23",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-3-op18",
+      "locale": "es",
+      "source": "workText:hubay-csarda-scene-3-op18",
+      "sourceHash": "c269c9ee32833f23",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-3-op18",
+      "locale": "it",
+      "source": "workText:hubay-csarda-scene-3-op18",
+      "sourceHash": "c269c9ee32833f23",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-12-op83",
+      "locale": "de",
+      "source": "workText:hubay-csarda-scene-12-op83",
+      "sourceHash": "21ba4c93a9fbcc66",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-12-op83",
+      "locale": "fr",
+      "source": "workText:hubay-csarda-scene-12-op83",
+      "sourceHash": "21ba4c93a9fbcc66",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-12-op83",
+      "locale": "es",
+      "source": "workText:hubay-csarda-scene-12-op83",
+      "sourceHash": "21ba4c93a9fbcc66",
+      "status": "published"
+    },
+    {
+      "id": "work:hubay-csarda-scene-12-op83",
+      "locale": "it",
+      "source": "workText:hubay-csarda-scene-12-op83",
+      "sourceHash": "21ba4c93a9fbcc66",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-from-the-homeland-sitt",
+      "locale": "de",
+      "source": "workText:smetana-from-the-homeland-sitt",
+      "sourceHash": "33e4e6ffab453cb4",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-from-the-homeland-sitt",
+      "locale": "fr",
+      "source": "workText:smetana-from-the-homeland-sitt",
+      "sourceHash": "33e4e6ffab453cb4",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-from-the-homeland-sitt",
+      "locale": "es",
+      "source": "workText:smetana-from-the-homeland-sitt",
+      "sourceHash": "33e4e6ffab453cb4",
+      "status": "published"
+    },
+    {
+      "id": "work:smetana-from-the-homeland-sitt",
+      "locale": "it",
+      "source": "workText:smetana-from-the-homeland-sitt",
+      "sourceHash": "33e4e6ffab453cb4",
+      "status": "published"
+    },
+    {
+      "id": "work:davydov-cello-concerto-1-op5",
+      "locale": "de",
+      "source": "workText:davydov-cello-concerto-1-op5",
+      "sourceHash": "ee3e03cc16d86e14",
+      "status": "published"
+    },
+    {
+      "id": "work:davydov-cello-concerto-1-op5",
+      "locale": "fr",
+      "source": "workText:davydov-cello-concerto-1-op5",
+      "sourceHash": "ee3e03cc16d86e14",
+      "status": "published"
+    },
+    {
+      "id": "work:davydov-cello-concerto-1-op5",
+      "locale": "es",
+      "source": "workText:davydov-cello-concerto-1-op5",
+      "sourceHash": "ee3e03cc16d86e14",
+      "status": "published"
+    },
+    {
+      "id": "work:davydov-cello-concerto-1-op5",
+      "locale": "it",
+      "source": "workText:davydov-cello-concerto-1-op5",
+      "sourceHash": "ee3e03cc16d86e14",
+      "status": "published"
+    },
+    {
+      "id": "work:valentini-cello-sonata-e-major-piatti",
+      "locale": "de",
+      "source": "workText:valentini-cello-sonata-e-major-piatti",
+      "sourceHash": "2a420a50f8e4c763",
+      "status": "published"
+    },
+    {
+      "id": "work:valentini-cello-sonata-e-major-piatti",
+      "locale": "fr",
+      "source": "workText:valentini-cello-sonata-e-major-piatti",
+      "sourceHash": "2a420a50f8e4c763",
+      "status": "published"
+    },
+    {
+      "id": "work:valentini-cello-sonata-e-major-piatti",
+      "locale": "es",
+      "source": "workText:valentini-cello-sonata-e-major-piatti",
+      "sourceHash": "2a420a50f8e4c763",
+      "status": "published"
+    },
+    {
+      "id": "work:valentini-cello-sonata-e-major-piatti",
+      "locale": "it",
+      "source": "workText:valentini-cello-sonata-e-major-piatti",
+      "sourceHash": "2a420a50f8e4c763",
+      "status": "published"
+    },
+    {
+      "id": "work:locatelli-cello-sonata-d-major-piatti",
+      "locale": "de",
+      "source": "workText:locatelli-cello-sonata-d-major-piatti",
+      "sourceHash": "72813f366279ba0b",
+      "status": "published"
+    },
+    {
+      "id": "work:locatelli-cello-sonata-d-major-piatti",
+      "locale": "fr",
+      "source": "workText:locatelli-cello-sonata-d-major-piatti",
+      "sourceHash": "72813f366279ba0b",
+      "status": "published"
+    },
+    {
+      "id": "work:locatelli-cello-sonata-d-major-piatti",
+      "locale": "es",
+      "source": "workText:locatelli-cello-sonata-d-major-piatti",
+      "sourceHash": "72813f366279ba0b",
+      "status": "published"
+    },
+    {
+      "id": "work:locatelli-cello-sonata-d-major-piatti",
+      "locale": "it",
+      "source": "workText:locatelli-cello-sonata-d-major-piatti",
+      "sourceHash": "72813f366279ba0b",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-funf-stucke-im-volkston-op102",
+      "locale": "de",
+      "source": "workText:schumann-funf-stucke-im-volkston-op102",
+      "sourceHash": "62f4d4378ee25911",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-funf-stucke-im-volkston-op102",
+      "locale": "fr",
+      "source": "workText:schumann-funf-stucke-im-volkston-op102",
+      "sourceHash": "62f4d4378ee25911",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-funf-stucke-im-volkston-op102",
+      "locale": "es",
+      "source": "workText:schumann-funf-stucke-im-volkston-op102",
+      "sourceHash": "62f4d4378ee25911",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-funf-stucke-im-volkston-op102",
+      "locale": "it",
+      "source": "workText:schumann-funf-stucke-im-volkston-op102",
+      "sourceHash": "62f4d4378ee25911",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-variations-concertantes-op17",
+      "locale": "de",
+      "source": "workText:mendelssohn-variations-concertantes-op17",
+      "sourceHash": "04f4191054968ea3",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-variations-concertantes-op17",
+      "locale": "fr",
+      "source": "workText:mendelssohn-variations-concertantes-op17",
+      "sourceHash": "04f4191054968ea3",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-variations-concertantes-op17",
+      "locale": "es",
+      "source": "workText:mendelssohn-variations-concertantes-op17",
+      "sourceHash": "04f4191054968ea3",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-variations-concertantes-op17",
+      "locale": "it",
+      "source": "workText:mendelssohn-variations-concertantes-op17",
+      "sourceHash": "04f4191054968ea3",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-grand-duo-robert-le-diable",
+      "locale": "de",
+      "source": "workText:chopin-grand-duo-robert-le-diable",
+      "sourceHash": "8fcab2434df3325a",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-grand-duo-robert-le-diable",
+      "locale": "fr",
+      "source": "workText:chopin-grand-duo-robert-le-diable",
+      "sourceHash": "8fcab2434df3325a",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-grand-duo-robert-le-diable",
+      "locale": "es",
+      "source": "workText:chopin-grand-duo-robert-le-diable",
+      "sourceHash": "8fcab2434df3325a",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-grand-duo-robert-le-diable",
+      "locale": "it",
+      "source": "workText:chopin-grand-duo-robert-le-diable",
+      "sourceHash": "8fcab2434df3325a",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-violin-sonatas-bwv1014-1019",
+      "locale": "de",
+      "source": "workText:bach-violin-sonatas-bwv1014-1019",
+      "sourceHash": "baa45355240fcba8",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-violin-sonatas-bwv1014-1019",
+      "locale": "fr",
+      "source": "workText:bach-violin-sonatas-bwv1014-1019",
+      "sourceHash": "baa45355240fcba8",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-violin-sonatas-bwv1014-1019",
+      "locale": "es",
+      "source": "workText:bach-violin-sonatas-bwv1014-1019",
+      "sourceHash": "baa45355240fcba8",
+      "status": "published"
+    },
+    {
+      "id": "work:bach-violin-sonatas-bwv1014-1019",
+      "locale": "it",
+      "source": "workText:bach-violin-sonatas-bwv1014-1019",
+      "sourceHash": "baa45355240fcba8",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-violin-sonatas-sitt",
+      "locale": "de",
+      "source": "workText:handel-violin-sonatas-sitt",
+      "sourceHash": "e43ca200d02816b1",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-violin-sonatas-sitt",
+      "locale": "fr",
+      "source": "workText:handel-violin-sonatas-sitt",
+      "sourceHash": "e43ca200d02816b1",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-violin-sonatas-sitt",
+      "locale": "es",
+      "source": "workText:handel-violin-sonatas-sitt",
+      "sourceHash": "e43ca200d02816b1",
+      "status": "published"
+    },
+    {
+      "id": "work:handel-violin-sonatas-sitt",
+      "locale": "it",
+      "source": "workText:handel-violin-sonatas-sitt",
+      "sourceHash": "e43ca200d02816b1",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-fantasy-d934-wilhelmj",
+      "locale": "de",
+      "source": "workText:schubert-fantasy-d934-wilhelmj",
+      "sourceHash": "cb5ffa6cd923a7b2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-fantasy-d934-wilhelmj",
+      "locale": "fr",
+      "source": "workText:schubert-fantasy-d934-wilhelmj",
+      "sourceHash": "cb5ffa6cd923a7b2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-fantasy-d934-wilhelmj",
+      "locale": "es",
+      "source": "workText:schubert-fantasy-d934-wilhelmj",
+      "sourceHash": "cb5ffa6cd923a7b2",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-fantasy-d934-wilhelmj",
+      "locale": "it",
+      "source": "workText:schubert-fantasy-d934-wilhelmj",
+      "sourceHash": "cb5ffa6cd923a7b2",
+      "status": "published"
+    },
+    {
+      "id": "work:novacek-perpetuum-mobile",
+      "locale": "de",
+      "source": "workText:novacek-perpetuum-mobile",
+      "sourceHash": "54cda7e4ffba4f22",
+      "status": "published"
+    },
+    {
+      "id": "work:novacek-perpetuum-mobile",
+      "locale": "fr",
+      "source": "workText:novacek-perpetuum-mobile",
+      "sourceHash": "54cda7e4ffba4f22",
+      "status": "published"
+    },
+    {
+      "id": "work:novacek-perpetuum-mobile",
+      "locale": "es",
+      "source": "workText:novacek-perpetuum-mobile",
+      "sourceHash": "54cda7e4ffba4f22",
+      "status": "published"
+    },
+    {
+      "id": "work:novacek-perpetuum-mobile",
+      "locale": "it",
+      "source": "workText:novacek-perpetuum-mobile",
+      "sourceHash": "54cda7e4ffba4f22",
+      "status": "published"
+    },
+    {
+      "id": "work:braga-angels-serenade-pollitzer",
+      "locale": "de",
+      "source": "workText:braga-angels-serenade-pollitzer",
+      "sourceHash": "3923ff62bd7416ec",
+      "status": "published"
+    },
+    {
+      "id": "work:braga-angels-serenade-pollitzer",
+      "locale": "fr",
+      "source": "workText:braga-angels-serenade-pollitzer",
+      "sourceHash": "3923ff62bd7416ec",
+      "status": "published"
+    },
+    {
+      "id": "work:braga-angels-serenade-pollitzer",
+      "locale": "es",
+      "source": "workText:braga-angels-serenade-pollitzer",
+      "sourceHash": "3923ff62bd7416ec",
+      "status": "published"
+    },
+    {
+      "id": "work:braga-angels-serenade-pollitzer",
+      "locale": "it",
+      "source": "workText:braga-angels-serenade-pollitzer",
+      "sourceHash": "3923ff62bd7416ec",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-francois-the-bee-op13-9",
+      "locale": "de",
+      "source": "workText:schubert-francois-the-bee-op13-9",
+      "sourceHash": "8b23a434e397665e",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-francois-the-bee-op13-9",
+      "locale": "fr",
+      "source": "workText:schubert-francois-the-bee-op13-9",
+      "sourceHash": "8b23a434e397665e",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-francois-the-bee-op13-9",
+      "locale": "es",
+      "source": "workText:schubert-francois-the-bee-op13-9",
+      "sourceHash": "8b23a434e397665e",
+      "status": "published"
+    },
+    {
+      "id": "work:schubert-francois-the-bee-op13-9",
+      "locale": "it",
+      "source": "workText:schubert-francois-the-bee-op13-9",
+      "sourceHash": "8b23a434e397665e",
+      "status": "published"
     }
   ]
 }

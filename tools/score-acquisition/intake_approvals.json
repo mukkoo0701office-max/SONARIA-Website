@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。 2026-12-12: フランクのヴァイオリン・ソナタ、ホルスト「セント・ポール組曲」、リーディング Op.35、ベートーヴェン「悲愴」、モーツァルト K.545、ブラームスのチェロ・ソナタ第2番の 6 作品を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ブラームスのチェロ・ソナタ第1番は総譜の画質が低いため保留（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（2回目）: ピアノ独奏曲 8 作品を追加（ショパン前奏曲 Op.28・夜想曲 Op.9、シューマン「子供の情景」、シューベルト即興曲 Op.90・Op.142、モーツァルト K.331、ベートーヴェン「月光」「熱情」）。全ファイルが検査に合格。同じ日の 1 回目と重複するモーツァルト K.545（#56442）は登録しない。 2026-12-12（3回目）: ハイドン（弦楽四重奏のディヴェルティメント 変ホ長調・「十字架上の7つの言葉」Op.51・チェロ・ソナタ集・ヴァイオリン・ソナタ集）、モーツァルト弦楽四重奏曲第3番 K.156、ショパンのチェロ・ソナタ、シューマンのヴァイオリン・ソナタ第2番、メンデルスゾーンのチェロ・ソナタ第1・2番、グリーグのヴァイオリン・ソナタ第3番の 10 作品を追加し、フランクのヴァイオリン・ソナタにリトルフ版を追加（のちにディヴェルティメント・夜想曲・シューマン第2番・グリーグ・リトルフ版を権利の基準で外した。記録ファイル参照）。カラーのスキャンは白黒に、傾いたページは補正してから登録。ハイドン Op.76 の初期の英国版（#476439〜#476442）は曲ごとの分割が必要なため保留。重複ファイルは登録しない（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（検品後）: 権利の基準に合わない・確かめきれない版の 3 作品を外した（ハイドンのディヴェルティメント 変ホ長調＝Copyright 1931、ショパン夜想曲 Op.9 の Schirmer 版＝Copyright 1934、シューマンのヴァイオリン・ソナタ第2番＝ヴァイオリン・パートが出版年・校訂者の分からないソ連の再版）。記録: docs/score-acquisition/excluded-20261212.md。 2026-12-12（4回目）: サン＝サーンスのチェロ・ソナタ第1番、グリーグのチェロ・ソナタ、ブラームスのヴィオラ・ソナタ第1番・チェロ・ソナタ第1番の 4 作品を追加。ブラームスのチェロ・ソナタ第1番は総譜とパートが 1 ファイルだったので分けて登録。権利の基準に合わない・確かめきれない版、パートのそろわないもの、重複は登録しない（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-13: 弦楽合奏曲 17 作品を追加（モーツァルト K.138・バッハ「ブランデンブルク協奏曲第3番」・スーク・ニールセン・グリーグ Op.34・チャイコフスキー「エレジー」・アレンスキー Op.35a・エルガー「序奏とアレグロ」・ヘンデル Op.6・メンデルスゾーン「弦楽のための交響曲」第1〜7・10番）。2026-12-10 に取得・検品した PDF（PR #178）を main に合わせて出し直したもの。ホルスト「セントポール組曲」は掲載済みのため外し、ヤナーチェク「弦楽のための組曲」は出版元・出版年の分からない版のため、メンデルスゾーン第8・13番は Deutscher Verlag für Musik の版（1931 年以降の権利表示がある）のため載せない。モーツァルト K.138 は著作権表示のある解説ページ（1〜3 ページ）を外して登録。全パートが 1 ファイルの 3 作品はパートごとに分割して登録。メンデルスゾーン第9番はファイルが届かず保留（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-24: ピアノ独奏の 24 作品を追加（クーラウのソナチネ Op.20・Op.55 の 9 曲、ショパン 4、モーツァルト 3、シューマン 2、バッハ・ドビュッシー・ベートーヴェン・シューベルト・メンデルスゾーン・ブラームス各 1）。リスト「愛の夢」（1945 年更新の権利表記）とベートーヴェンのソナタ第17・21番（2015 年の刷り直し本からの写し）、ドビュッシー「子供の領分」（1952 年の刷り）は載せず、モーツァルト K.581 は残りのパートが届くまで保留（記録: docs/score-acquisition/excluded-20261224.md）。 2027-01-02（1回目）: 弦楽器とピアノの小品・ソナタ 22 作品を追加し、掲載中の 3 作品（エルガー「朝の歌」・フォーレ「シシリエンヌ」・シューマン「おとぎの絵本」）に版を 4 つ足した。後の刷りで年を確かめきれない 3 件（6 ファイル）は載せない。カラーのスキャンは白黒に直し、総譜とパートが 1 ファイルのものは分けて登録（記録: docs/score-acquisition/excluded-20270102.md）。 2027-01-02（2回目）: 23 作品を追加し、掲載中の作品に版を 4 つ足した（ポストの 4_楽譜_送る の受け入れの組 2）。権利の基準に合わない・確かめきれない 4 件は載せず、パートのそろわない 1 件は保留。カラーは白黒に直し、総譜とパートが 1 ファイルのものは分けて登録（記録: docs/score-acquisition/excluded-20270102.md）。",
+ "note": "管理人が IMSLP からブラウザで取得した PDF（2026-11-27）。パート譜がそろう作品のみ。Op.1 第4〜6番は第1ヴァイオリン（#1069096）が無いため保留。 2026-12-05: ハイドン・モーツァルトの弦楽四重奏曲 53 作品を追加（同日に管理人が取得した PDF。視認性の悪い 16 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-05（2回目）: ベートーヴェン・モーツァルト・ブラームス・ゲーゼ・フォルクマンの 46 作品を追加（壊れた PDF 2 ファイルは除外し docs/score-acquisition/excluded-20261205.md に記録）。 2026-12-08: シューベルト・シューマン・チャイコフスキーの弦楽四重奏曲 10 作品を追加（ページ構造が崩れた総譜 2 ファイルと、zip 内の同じファイルの重複 3 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（2回目）: ヴェルディ・スメタナ・ボロディン・グリーグの弦楽四重奏曲 4 作品を追加（ページ構造が崩れたシューベルト第12番の総譜 1 ファイルは除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-08（3回目）: シベリウス・エルガー・ドヴォルザークの弦楽四重奏曲 6 作品と、弦楽五重奏曲 9 作品（メンデルスゾーン・ブラームス・ドヴォルザーク・ブルックナー・グラズノフ・シューベルト）を追加。第2ヴィオラ／第2チェロは同じパートに「第1」「第2」のラベルを付けて区別する（ドヴォルザーク第13番の総譜 1 ファイルと zip 内の重複 1 件は除外し docs/score-acquisition/excluded-20261208.md に記録）。 2026-12-10: ピアノ五重奏曲 7 作品を追加（シューマン・シューベルト「ます」・ドヴォルザーク・フランク・フォーレ第2番・エルガー・サン＝サーンス）。カラーのスキャンは白黒に、傾いたページは補正してから登録。掲載中のシューベルト弦楽四重奏 第12〜15番のカラーのパート譜 16 ファイルも同じ補正をして差し替え。パートが欠けるフランク弦楽四重奏・フォーレ第1番・ブラームスは保留、ページ構造が崩れたスメタナの総譜は除外（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-11: ベートーヴェン弦楽四重奏 第11・12番とゲーゼ Op.53 の総譜を、取り直したファイルに差し替え（前回のファイルはページ構造が壊れていて、後半が白紙で公開されていた）。 2026-12-12: フランクのヴァイオリン・ソナタ、ホルスト「セント・ポール組曲」、リーディング Op.35、ベートーヴェン「悲愴」、モーツァルト K.545、ブラームスのチェロ・ソナタ第2番の 6 作品を追加。カラーのスキャンは白黒に、傾いたページは補正してから登録。ブラームスのチェロ・ソナタ第1番は総譜の画質が低いため保留（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（2回目）: ピアノ独奏曲 8 作品を追加（ショパン前奏曲 Op.28・夜想曲 Op.9、シューマン「子供の情景」、シューベルト即興曲 Op.90・Op.142、モーツァルト K.331、ベートーヴェン「月光」「熱情」）。全ファイルが検査に合格。同じ日の 1 回目と重複するモーツァルト K.545（#56442）は登録しない。 2026-12-12（3回目）: ハイドン（弦楽四重奏のディヴェルティメント 変ホ長調・「十字架上の7つの言葉」Op.51・チェロ・ソナタ集・ヴァイオリン・ソナタ集）、モーツァルト弦楽四重奏曲第3番 K.156、ショパンのチェロ・ソナタ、シューマンのヴァイオリン・ソナタ第2番、メンデルスゾーンのチェロ・ソナタ第1・2番、グリーグのヴァイオリン・ソナタ第3番の 10 作品を追加し、フランクのヴァイオリン・ソナタにリトルフ版を追加（のちにディヴェルティメント・夜想曲・シューマン第2番・グリーグ・リトルフ版を権利の基準で外した。記録ファイル参照）。カラーのスキャンは白黒に、傾いたページは補正してから登録。ハイドン Op.76 の初期の英国版（#476439〜#476442）は曲ごとの分割が必要なため保留。重複ファイルは登録しない（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-12（検品後）: 権利の基準に合わない・確かめきれない版の 3 作品を外した（ハイドンのディヴェルティメント 変ホ長調＝Copyright 1931、ショパン夜想曲 Op.9 の Schirmer 版＝Copyright 1934、シューマンのヴァイオリン・ソナタ第2番＝ヴァイオリン・パートが出版年・校訂者の分からないソ連の再版）。記録: docs/score-acquisition/excluded-20261212.md。 2026-12-12（4回目）: サン＝サーンスのチェロ・ソナタ第1番、グリーグのチェロ・ソナタ、ブラームスのヴィオラ・ソナタ第1番・チェロ・ソナタ第1番の 4 作品を追加。ブラームスのチェロ・ソナタ第1番は総譜とパートが 1 ファイルだったので分けて登録。権利の基準に合わない・確かめきれない版、パートのそろわないもの、重複は登録しない（記録: docs/score-acquisition/excluded-20261212.md）。 2026-12-13: 弦楽合奏曲 17 作品を追加（モーツァルト K.138・バッハ「ブランデンブルク協奏曲第3番」・スーク・ニールセン・グリーグ Op.34・チャイコフスキー「エレジー」・アレンスキー Op.35a・エルガー「序奏とアレグロ」・ヘンデル Op.6・メンデルスゾーン「弦楽のための交響曲」第1〜7・10番）。2026-12-10 に取得・検品した PDF（PR #178）を main に合わせて出し直したもの。ホルスト「セントポール組曲」は掲載済みのため外し、ヤナーチェク「弦楽のための組曲」は出版元・出版年の分からない版のため、メンデルスゾーン第8・13番は Deutscher Verlag für Musik の版（1931 年以降の権利表示がある）のため載せない。モーツァルト K.138 は著作権表示のある解説ページ（1〜3 ページ）を外して登録。全パートが 1 ファイルの 3 作品はパートごとに分割して登録。メンデルスゾーン第9番はファイルが届かず保留（記録: docs/score-acquisition/excluded-20261210.md）。 2026-12-24: ピアノ独奏の 24 作品を追加（クーラウのソナチネ Op.20・Op.55 の 9 曲、ショパン 4、モーツァルト 3、シューマン 2、バッハ・ドビュッシー・ベートーヴェン・シューベルト・メンデルスゾーン・ブラームス各 1）。リスト「愛の夢」（1945 年更新の権利表記）とベートーヴェンのソナタ第17・21番（2015 年の刷り直し本からの写し）、ドビュッシー「子供の領分」（1952 年の刷り）は載せず、モーツァルト K.581 は残りのパートが届くまで保留（記録: docs/score-acquisition/excluded-20261224.md）。 2027-01-02（1回目）: 弦楽器とピアノの小品・ソナタ 22 作品を追加し、掲載中の 3 作品（エルガー「朝の歌」・フォーレ「シシリエンヌ」・シューマン「おとぎの絵本」）に版を 4 つ足した。後の刷りで年を確かめきれない 3 件（6 ファイル）は載せない。カラーのスキャンは白黒に直し、総譜とパートが 1 ファイルのものは分けて登録（記録: docs/score-acquisition/excluded-20270102.md）。 2027-01-02（2回目）: 23 作品を追加し、掲載中の作品に版を 4 つ足した（ポストの 4_楽譜_送る の受け入れの組 2）。権利の基準に合わない・確かめきれない 4 件は載せず、パートのそろわない 1 件は保留。カラーは白黒に直し、総譜とパートが 1 ファイルのものは分けて登録（記録: docs/score-acquisition/excluded-20270102.md）。 2027-01-02（3回目）: 28 作品を追加し、掲載中の作品に版を 1 つ足した（ポストの 4_楽譜_送る の受け入れの組 3）。権利の基準に合わない・確かめきれない 0 件は載せず、パートのそろわない 0 件は保留。カラーは白黒に直し、総譜とパートが 1 ファイルのものは分けて登録（記録: docs/score-acquisition/excluded-20270102.md）。",
  "works": [
   {
    "id": "haydn-string-quartets-op1-1-3",
@@ -24728,6 +24728,2374 @@
        "sha256": "a161ca13e8a4dd090f3d62d5435c47db781409fc3560ab32a289c380e7d9f958",
        "pages": 1,
        "imslpFileId": "22881"
+      }
+     ],
+     "arrangement": "cello-piano"
+    }
+   ]
+  },
+  {
+   "id": "debussy-la-fille-aux-cheveux-de-lin-violin",
+   "composerId": "debussy",
+   "title": {
+    "ja": "亜麻色の髪の乙女（《前奏曲集 第1巻》第8曲、ハルトマン編）",
+    "en": "La fille aux cheveux de lin (Préludes, Book 1, No. 8; arr. Hartmann)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "modern",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1909–10",
+   "sources": [
+    {
+     "label": "IMSLP: Préludes, Livre 1, CD 125 (Debussy, Claude)",
+     "url": "https://imslp.org/wiki/Pr%C3%A9ludes,_Livre_1,_CD_125_(Debussy,_Claude)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-24862",
+     "label": {
+      "ja": "A. Durand & Fils 版（1910、ハルトマン編）のピアノ譜とヴァイオリン・パート",
+      "en": "A. Durand & Fils (1910, arr. Hartmann): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "24862",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/24862",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Durand 1910、Plate D. & F. 7877",
+       "編曲: アーサー・ハルトマン（1956 年没）",
+       "IMSLP の 1 ファイル（3 ページ）を、ヴァイオリン・パート（1 ページ）とピアノ譜（2〜3 ページ）に分けた",
+       "IMSLP ファイル番号: #24862",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP24862-PMLP02394-Debussy_-_La_Fille_aux_Cheveux_de_Lin_violin_piano_piano.pdf",
+       "sha256": "e81ddb00005716d4e3007392d9158591f86e304ffc6929ce4906b3c17c909aac",
+       "pages": 2,
+       "imslpFileId": "24862"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP24862-PMLP02394-Debussy_-_La_Fille_aux_Cheveux_de_Lin_violin_piano_violin.pdf",
+       "sha256": "a86afadad8715f0d37a1f63186cecedb07a12b2b4211263437ed87fccd676520",
+       "pages": 1,
+       "imslpFileId": "24862"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debussy-minstrels-violin",
+   "composerId": "debussy",
+   "title": {
+    "ja": "ミンストレル（《前奏曲集 第1巻》第12曲）",
+    "en": "Minstrels (Préludes, Book 1, No. 12)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "modern",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1909–10",
+   "sources": [
+    {
+     "label": "IMSLP: Préludes, Livre 1, CD 125 (Debussy, Claude)",
+     "url": "https://imslp.org/wiki/Pr%C3%A9ludes,_Livre_1,_CD_125_(Debussy,_Claude)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-85252",
+     "label": {
+      "ja": "A. Durand & Fils 版（1914、作曲者の編曲）のピアノ譜とヴァイオリン・パート",
+      "en": "A. Durand & Fils (1914, arr. composer): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "85252",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/85252",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Durand 1914、Plate D. & F. 9118。作曲者の編曲",
+       "IMSLP の 1 ファイル（10 ページ）を、ピアノ譜（表紙の 1 ページ目と 3〜7 ページ）とヴァイオリン・パート（9〜10 ページ）に分けた。白紙の 2・8 ページ目は外した",
+       "IMSLP ファイル番号: #85252",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP85252-PMLP02394-Debussy_Ministrels_Violin_Piano_piano.pdf",
+       "sha256": "871cf80b6954d2d50e3024ed076b335efee5d17614db5c86aeeda0c59db69ce2",
+       "pages": 6,
+       "imslpFileId": "85252"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP85252-PMLP02394-Debussy_Ministrels_Violin_Piano_violin.pdf",
+       "sha256": "c9c0a24515bbe04e53870725b3a7082a9660beeb992499176792821e405866bc",
+       "pages": 2,
+       "imslpFileId": "85252"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debussy-en-bateau",
+   "composerId": "debussy",
+   "title": {
+    "ja": "小舟にて（《小組曲》第1曲）",
+    "en": "En bateau (Petite suite, No. 1; violin or cello and piano)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1886–89",
+   "sources": [
+    {
+     "label": "IMSLP: Petite suite, CD 71 (Debussy, Claude)",
+     "url": "https://imslp.org/wiki/Petite_suite,_CD_71_(Debussy,_Claude)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-454327",
+     "label": {
+      "ja": "A. Durand & Fils 版（1906、ショワネル編）のヴァイオリンとピアノ",
+      "en": "A. Durand & Fils (1906, arr. Choisnel): violin and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "454327",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/454327",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Durand 1906、Plate D. & F. 6742",
+       "編曲: ショワネル（1921 年没）",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #454327, #454328",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "Vn & Pf",
+        "en": "Vn & Pf"
+       },
+       "intake_file": "IMSLP454327-PMLP11272-DebussyChoisnel_Bateau_Piano.pdf",
+       "sha256": "fb7a2d22d44c762505da6fa0dbe518e30efcdd1b9a1d372af8cfc771922e0a9c",
+       "pages": 9,
+       "imslpFileId": "454327"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP454328-PMLP11272-DebussyChoisnel_Bateau_Violin.pdf",
+       "sha256": "006783d3a71dbb2e52fb62a959ae94c3b6e984579535cf353f60cadc6a05bbb8",
+       "pages": 2,
+       "imslpFileId": "454328"
+      }
+     ]
+    },
+    {
+     "id": "imslp-671957",
+     "label": {
+      "ja": "A. Durand & Fils 版（1909、グルト編）のチェロとピアノ",
+      "en": "A. Durand & Fils (1909, arr. Gurt): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "671957",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/671957",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Durand 1909、Plate D. & F. 7280",
+       "編曲: グルト（1946 年没。ピアノの部分はショワネル）",
+       "IMSLP の 1 ファイル（10 ページ）を、ピアノ譜（表紙を含む 1〜8 ページ）とチェロ・パート（9〜10 ページ）に分けた",
+       "IMSLP ファイル番号: #671957",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-671957",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP671957-PMLP11272-158c-Debussy-PetiteSuite-Cello-Piano-1-EnBateau_piano.pdf",
+       "sha256": "e61f7afc97b2ac0cc88eeddddcab614241baa7b52666e3c58557faad9c84b521",
+       "pages": 8,
+       "imslpFileId": "671957"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP671957-PMLP11272-158c-Debussy-PetiteSuite-Cello-Piano-1-EnBateau_cello.pdf",
+       "sha256": "c3b9cbda6b1ac010b46e5dd590dd3e8d41b405db71c1da4eb20d04fb438c1ee7",
+       "pages": 2,
+       "imslpFileId": "671957"
+      }
+     ],
+     "arrangement": "cello-piano"
+    }
+   ]
+  },
+  {
+   "id": "schumann-abendlied-op85-12",
+   "composerId": "schumann",
+   "title": {
+    "ja": "夕べの歌 Op.85-12",
+    "en": "Abendlied, Op. 85 No. 12"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "85-12"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1849",
+   "sources": [
+    {
+     "label": "IMSLP: 12 Klavierstücke für kleine und große Kinder, Op.85 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/12_Klavierst%C3%BCcke_f%C3%BCr_kleine_und_gro%C3%9Fe_Kinder,_Op.85_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-314012",
+     "label": {
+      "ja": "J. Schuberth 版（ヨアヒム編）のヴァイオリンとピアノ",
+      "en": "J. Schuberth (arr. Joachim): violin and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "314012",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/314012",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Schuberth、IMSLP の見当 [1875]、Plate 2778",
+       "編曲: ヨーゼフ・ヨアヒム（1907 年没）。楽譜にはヴァイオリン（またはフルート）とピアノとある",
+       "IMSLP の 1 ファイル（5 ページ）を、ピアノ譜（表紙を含む 1〜3 ページ）とヴァイオリン・パート（5 ページ）に分けた。出版社の目録の 4 ページ目は外した",
+       "IMSLP ファイル番号: #314012",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "Vn & Pf",
+        "en": "Vn & Pf"
+       },
+       "intake_file": "IMSLP314012-PMLP49041-SCHUMANN_Abendlied_op_85_vn_or_fl,_pf_piano.pdf",
+       "sha256": "73480dd773ffda10d6b09246114e9ae7f6911bf14ef5fc6d2b6fcea3a625b96b",
+       "pages": 3,
+       "imslpFileId": "314012"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP314012-PMLP49041-SCHUMANN_Abendlied_op_85_vn_or_fl,_pf_violin.pdf",
+       "sha256": "277ffa8c9f71b22398dc4c8678568085d5457ee06addb370769c8c7a0f8b4f50",
+       "pages": 1,
+       "imslpFileId": "314012"
+      }
+     ]
+    },
+    {
+     "id": "imslp-33394",
+     "label": {
+      "ja": "J. André「Perles Musicales」版（ポッパー編）のチェロとピアノ",
+      "en": "J. André, Perles Musicales (arr. Popper): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "33394",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/33394",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: André「Perles Musicales」No. 7、1896、Plate 14827",
+       "編曲: ダーヴィト・ポッパー（1913 年没）",
+       "ピアノ譜（#33394）の 1 ページ目は扉。図書館の貸出票の 4 ページ目を外して 1〜3 ページを登録",
+       "チェロ・パート（#33393）は、出版社の目録（Popper の作品一覧）の 2 ページ目を外して 1 ページ目を登録",
+       "IMSLP ファイル番号: #33393, #33394",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-33394",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP33394-SIBLEY1802.6960.18295.3adb-39087004847762piano.pdf",
+       "sha256": "0585d808d5442f0ebc0ec8eee881e347515c6fbd11f01d95c3c6805a1753405e",
+       "pages": 3,
+       "imslpFileId": "33394"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP33393-SIBLEY1802.6960.18296.b384-39087004847762cello.pdf",
+       "sha256": "8b3dc7b34a9184f1b7dd82937fe230b657b812e48cf97fe0d7fdbfd7b1692567",
+       "pages": 1,
+       "imslpFileId": "33393"
+      }
+     ],
+     "arrangement": "cello-piano"
+    }
+   ]
+  },
+  {
+   "id": "schubert-standchen-d957-4-goltermann",
+   "composerId": "schubert",
+   "title": {
+    "ja": "セレナード（《白鳥の歌》より、ゴルターマン編）",
+    "en": "Ständchen (from Schwanengesang; arr. Goltermann)"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "957-4"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Schwanengesang, D.957 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/Schwanengesang,_D.957_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-25366",
+     "label": {
+      "ja": "Bosworth「Morceaux Célèbres」版（ゴルターマン編）のチェロとピアノ",
+      "en": "Bosworth, Morceaux Célèbres (arr. Goltermann): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "25366",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/25366",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Bosworth 1899、Plate 861・4311",
+       "編曲: ゲオルク・ゴルターマン（1898 年没）",
+       "IMSLP の 1 ファイル（4 ページ）を、ピアノ譜（表紙を含む 1〜3 ページ）とチェロ・パート（4 ページ）に分けた",
+       "IMSLP ファイル番号: #25366",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP25366-PMLP02204-Schubert_Leise_Flehen_Cello_Piano_piano.pdf",
+       "sha256": "c58636fdd02dc247b6e0e2297d6b5b62ab9aed10adcf33dc83141307378bc28a",
+       "pages": 3,
+       "imslpFileId": "25366"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP25366-PMLP02204-Schubert_Leise_Flehen_Cello_Piano_cello.pdf",
+       "sha256": "24ba805aaf13b6b92246bfd8cece0d4497731b8c113c43d1866c7057ebb7fb23",
+       "pages": 1,
+       "imslpFileId": "25366"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gluck-melodie-sgambati-wilhelmj",
+   "composerId": "gluck",
+   "title": {
+    "ja": "メロディ（《オルフェオとエウリディーチェ》より、ズガンバーティ、ヴィルヘルミ編）",
+    "en": "Mélodie from Orfeo ed Euridice (arr. Sgambati and Wilhelmj)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "classical",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Orfeo ed Euridice, Wq.30 (Gluck, Christoph Willibald)",
+     "url": "https://imslp.org/wiki/Orfeo_ed_Euridice,_Wq.30_(Gluck,_Christoph_Willibald)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-299814",
+     "label": {
+      "ja": "Schott（ロンドン）版（ズガンバーティ、ヴィルヘルミ編）のピアノ譜とヴァイオリン・パート",
+      "en": "Schott, London (arr. Sgambati and Wilhelmj): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "299814",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/299814",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Schott、n.d.、Plate 27744",
+       "編曲: ジョヴァンニ・ズガンバーティ（1914 年没。ピアノ編曲）、アウグスト・ヴィルヘルミ（1908 年没）",
+       "ピアノ譜・パートとも 1 ページ目は Wilhelmj の曲目の表紙",
+       "IMSLP の作品ページ（ファイルの欄）は読み切れていない。出版年は候補の記録どおり n.d.",
+       "IMSLP ファイル番号: #299814, #299815",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP299814-PMLP21377-GluckSgambatiWilhelmj_Melodie_Piano.pdf",
+       "sha256": "6bd12f35bb107e575e103c1b69d3865373fc8ceba14c2f753fbb4ecc1d48a025",
+       "pages": 8,
+       "imslpFileId": "299814"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP299815-PMLP21377-GluckSgambatiWilhelmj_Melodie_Violin.pdf",
+       "sha256": "e2c2371d98189ddeb33c0dd3e75fccf930b118aabc83395160932805aab5848d",
+       "pages": 4,
+       "imslpFileId": "299815"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-solveigs-song-sauret",
+   "composerId": "grieg",
+   "title": {
+    "ja": "ソルヴェイグの歌（《ペール・ギュント》第2組曲より、ソーレ編）",
+    "en": "Solveig’s Song (Peer Gynt Suite No. 2, Op. 55 No. 4; arr. Sauret)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "55-4"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1891",
+   "sources": [
+    {
+     "label": "IMSLP: Peer Gynt Suite No.2, Op.55 (Grieg, Edvard)",
+     "url": "https://imslp.org/wiki/Peer_Gynt_Suite_No.2,_Op.55_(Grieg,_Edvard)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-458151",
+     "label": {
+      "ja": "Carl Fischer 版（1902、ソーレ編）のピアノ譜とヴァイオリン・パート",
+      "en": "Carl Fischer (1902, arr. Sauret): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "458151",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/458151",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Carl Fischer 1902、Plate 3449・7492",
+       "編曲: エミール・ソーレ（1920 年没）",
+       "IMSLP の 1 ファイル（8 ページ）を、ピアノ譜（表紙の 1 ページ目と 5〜7 ページ）とヴァイオリン・パート（3 ページ）に分けた。白紙の 2・4 ページ目と広告の 8 ページ目は外した",
+       "IMSLP ファイル番号: #458151",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP458151-PMLP02534-EGrieg_Solveigs_Song_violinpiano_ESauret_piano.pdf",
+       "sha256": "57e44b92c3b47b9a41a9fcacb2305be618596ecb73b3a2fbe736e04ea8d3960c",
+       "pages": 4,
+       "imslpFileId": "458151"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP458151-PMLP02534-EGrieg_Solveigs_Song_violinpiano_ESauret_violin.pdf",
+       "sha256": "242252c4590f6e6f887b5fc8de7ec4eeca2b387b5150b672b27a1e9234c4bfb6",
+       "pages": 1,
+       "imslpFileId": "458151"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grieg-notturno-op54-4-sitt",
+   "composerId": "grieg",
+   "title": {
+    "ja": "ノットゥルノ Op.54-4（《抒情小曲集》より、ジット編）",
+    "en": "Notturno, Op. 54 No. 4 (from Lyric Pieces; arr. Sitt)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "54-4"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Lyric Pieces, Op.54 (Grieg, Edvard)",
+     "url": "https://imslp.org/wiki/Lyric_Pieces,_Op.54_(Grieg,_Edvard)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-90521",
+     "label": {
+      "ja": "C. F. Peters 版（ジット編）のピアノ譜とヴァイオリン・パート",
+      "en": "C. F. Peters (arr. Sitt): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "90521",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/90521",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 2926, n.d. [1900]. Plate 8629（彫版 C. G. Röder）",
+       "編曲: ハンス・ジット（1922 年没）",
+       "IMSLP ファイル番号: #90521, #90522",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP90521-PMLP01780-notturno_grieg003.pdf",
+       "sha256": "5be999107c55b54b2b95d2e2de77f587e6e3a44cd9e97e92774fc8dc77c91807",
+       "pages": 5,
+       "imslpFileId": "90521"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP90522-PMLP01780-notturno_grieg_violin_part004.pdf",
+       "sha256": "8dcab9d4fa577559aa2e39e37a97989dfdab98317ea6151a473427a03061fba2",
+       "pages": 1,
+       "imslpFileId": "90522"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ysaye-poeme-elegiaque-op12",
+   "composerId": "ysaye",
+   "title": {
+    "ja": "悲劇的な詩 Op.12",
+    "en": "Poème élégiaque, Op. 12"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "12"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1892",
+   "sources": [
+    {
+     "label": "IMSLP: Poème élégiaque, Op.12 (Ysaÿe, Eugène)",
+     "url": "https://imslp.org/wiki/Po%C3%A8me_%C3%A9l%C3%A9giaque,_Op.12_(Ysa%C3%BFe,_Eug%C3%A8ne)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-36631",
+     "label": {
+      "ja": "Breitkopf & Härtel 版のピアノ譜とヴァイオリン・パート",
+      "en": "Breitkopf & Härtel: piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "36631",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/36631",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, 1893. Plate V.A. 3407（Volksausgabe の番号から 1909〜10 年ごろの刷りとみる。候補の記録による）",
+       "作曲者は 1931 年没",
+       "ピアノ譜・パートとも 1 ページ目は表紙",
+       "IMSLP ファイル番号: #36631, #36632",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP36631-PMLP81435-Ysaye_Poeme_elegiaque_op12_Piano.pdf",
+       "sha256": "8f7cef992fd29a4a502fbc32f0aad1b40233d63074baf7d85c0b6e92f09c106b",
+       "pages": 21,
+       "imslpFileId": "36631"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP36632-PMLP81435-Ysaye_Poeme_elegiaque_op12_Violon.pdf",
+       "sha256": "dcf807df88632b1af731cf420ddbda0048983edde7103ab9048344ebd3b7c3e4",
+       "pages": 7,
+       "imslpFileId": "36632"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pierne-violin-sonata-op36",
+   "composerId": "pierne",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ ニ短調 Op.36",
+    "en": "Violin Sonata in D minor, Op. 36"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "36"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "composed": "1900",
+   "sources": [
+    {
+     "label": "IMSLP: Violin Sonata, Op.36 (Pierné, Gabriel)",
+     "url": "https://imslp.org/wiki/Violin_Sonata,_Op.36_(Piern%C3%A9,_Gabriel)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-244141",
+     "label": {
+      "ja": "A. Durand & Fils 初版のピアノ譜とヴァイオリン・パート",
+      "en": "A. Durand & Fils first edition: piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "244141",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/244141",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: A. Durand & Fils, n.d. [1901]. Plate D. & F. 5908",
+       "作曲者は 1937 年没",
+       "ピアノ譜の 1 ページ目は表紙、ヴァイオリン・パートの 1 ページ目は扉",
+       "IMSLP ファイル番号: #244141, #244142",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP244141-SIBLEY1802.23149.e480-39087004904530score.pdf",
+       "sha256": "4f6d4002e98d4d51c155bd1d1ffa08df17f3d89e848c990acb6ef7fe4b353e06",
+       "pages": 35,
+       "imslpFileId": "244141"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP244142-SIBLEY1802.23149.4020-39087004904530violin.pdf",
+       "sha256": "43e5989b6790985ec292ef84d448abafdd707904a33f4ac7f112a936f39bbbda",
+       "pages": 12,
+       "imslpFileId": "244142"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "szymanowski-mythes-op30",
+   "composerId": "szymanowski",
+   "title": {
+    "ja": "神話 Op.30",
+    "en": "Mythes, Op. 30"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "30"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "modern",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Mythes, Op.30 (Szymanowski, Karol)",
+     "url": "https://imslp.org/wiki/Mythes,_Op.30_(Szymanowski,_Karol)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-26227",
+     "label": {
+      "ja": "Universal Edition 初版（1921）のピアノ譜とヴァイオリン・パート",
+      "en": "Universal Edition first edition (1921): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "26227",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/26227",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Vienna: Universal Edition, 1921. Plate U.E. 6835-6836",
+       "ヴァイオリン・パートの 1 ページ目の表記: Copyright 1921 by Universal-Edition（1931 年より前）",
+       "作曲者は 1937 年没",
+       "ピアノ譜（#26227）はカラーのスキャンを白黒（グレー）にし、傾いた 9 ページ（5・7・8・10・13・24・30〜32）を補正。ヴァイオリン・パート（#26226）は傾いた 4 ページ（3・4・7・8）を補正（clean_scan.py、2027-01-02）。元ファイルの SHA-256 は excluded.txt に記録",
+       "画像が 1 ページ約 770 ピクセル幅と粗く、視認性の機械判定で鮮明さが基準未満と出たが、拡大して読めることを目で確かめた（注意付きで登録）",
+       "IMSLP ファイル番号: #26226, #26227",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP26227-PMLP58402-Szymanowski_op30_Mythes_piano.pdf",
+       "sha256": "840f1326f4404a1bf54be84994f4fc2d43b8e291579cfc92f238fe05feef1849",
+       "pages": 37,
+       "imslpFileId": "26227"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP26226-PMLP58402-Szymanowski_op30_Mythes_vn.pdf",
+       "sha256": "a65366a281ffb0135a401b437aef15542d81f087293e241e8a227b0c5c5e2fa8",
+       "pages": 8,
+       "imslpFileId": "26226"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "szymanowski-nocturne-tarantella-op28",
+   "composerId": "szymanowski",
+   "title": {
+    "ja": "夜想曲とタランテラ Op.28",
+    "en": "Nocturne and Tarantella, Op. 28"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "28"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "modern",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1915",
+   "sources": [
+    {
+     "label": "IMSLP: Nocturne and Tarantella, Op.28 (Szymanowski, Karol)",
+     "url": "https://imslp.org/wiki/Nocturne_and_Tarantella,_Op.28_(Szymanowski,_Karol)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-244151",
+     "label": {
+      "ja": "Muzgiz（モスクワ）1929 年の刷り（原版 Universal Edition 1921）のピアノ譜とヴァイオリン・パート",
+      "en": "Muzgiz, Moscow, 1929 printing (original: Universal Edition, 1921): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "244151",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/244151",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Vienna: Universal Edition, 1921. Plate U.E. 6626（刷り: Moscow: Muzgiz, 1929. Plate 1065）",
+       "作曲者は 1937 年没",
+       "IMSLP の 1 ファイル（28 ページ）を、ピアノ譜（表紙を含む 1〜20 ページ）とヴァイオリン・パート（22〜28 ページ）に分けた。ほぼ白紙の 21 ページ目は外した",
+       "IMSLP ファイル番号: #244151",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP244151-PMLP122318-SZym_p_28_piano.pdf",
+       "sha256": "82b2151e8a72fdb744f8bde4fa6573439e10f6f569935f73159f8e972be66156",
+       "pages": 20,
+       "imslpFileId": "244151"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP244151-PMLP122318-SZym_p_28_violin.pdf",
+       "sha256": "298aefc84241ba76667bc3567c4add796b5392789da21903cdaba412c5259abc",
+       "pages": 7,
+       "imslpFileId": "244151"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nielsen-violin-sonata-1-op9",
+   "composerId": "nielsen",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ第1番 イ長調 Op.9",
+    "en": "Violin Sonata No. 1 in A major, Op. 9"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "9"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "イ長調",
+    "en": "A major"
+   },
+   "composed": "1895",
+   "sources": [
+    {
+     "label": "IMSLP: Violin Sonata No.1, Op.9 (Nielsen, Carl)",
+     "url": "https://imslp.org/wiki/Violin_Sonata_No.1,_Op.9_(Nielsen,_Carl)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-283757",
+     "label": {
+      "ja": "Wilhelm Hansen 版のピアノ譜とヴァイオリン・パート",
+      "en": "Wilhelm Hansen: piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "283757",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/283757",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Copenhagen: Wilhelm Hansen, n.d. [1896]. Plate 11759",
+       "作曲者は 1931 年没",
+       "IMSLP の 1 ファイル（43 ページ）を、ピアノ譜（表紙を含む 1〜35 ページ）とヴァイオリン・パート（36〜43 ページ）に分けた",
+       "IMSLP ファイル番号: #283757",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP283757-PMLP10640-CNielsen_Violin_Sonata_No.1,_Op.9_piano.pdf",
+       "sha256": "f53b243593bb726e09e6972ec87719c4facf9c65aea8dde7e147745259a6da6e",
+       "pages": 35,
+       "imslpFileId": "283757"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP283757-PMLP10640-CNielsen_Violin_Sonata_No.1,_Op.9_violin.pdf",
+       "sha256": "886d028d068cfc2a96a249ee6046029e0c61bb9ec1bf84a652b09ececf0ea0e2",
+       "pages": 8,
+       "imslpFileId": "283757"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hubay-csarda-scene-3-op18",
+   "composerId": "hubay",
+   "title": {
+    "ja": "チャールダーシュの情景 第3番「マロシュの流れ」 Op.18",
+    "en": "Scènes de la Csárda No. 3 “Maros vize”, Op. 18"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "18"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1885",
+   "sources": [
+    {
+     "label": "IMSLP: Scènes de la Csárda No.3, Op.18 (Hubay, Jenő)",
+     "url": "https://imslp.org/wiki/Sc%C3%A8nes_de_la_Cs%C3%A1rda_No.3,_Op.18_(Hubay,_Jen%C5%91)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-141367",
+     "label": {
+      "ja": "J. Hamelle 版のピアノ譜とヴァイオリン・パート",
+      "en": "J. Hamelle: piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "141367",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/141367",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Paris: J. Hamelle, n.d. [ca. 1885]. Plate J. 2439 H.",
+       "作曲者は 1937 年没",
+       "IMSLP ファイル番号: #113715, #141367",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP141367-PMLP232153-Hubay_Scènes_de_la_Csárda_Nº3.pdf",
+       "sha256": "c2940904428de71f33564601c6f337deb375722db9113203d771e33d466a4f23",
+       "pages": 11,
+       "imslpFileId": "141367"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP113715-PMLP232153-Hubay_Scènes_de_la_Csárda_Nº3_Vn.pdf",
+       "sha256": "a2949009eaccd331cfcd1333b2f5fd149c28f31bdc332f2b71f51cb4a1613337",
+       "pages": 5,
+       "imslpFileId": "113715"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hubay-csarda-scene-12-op83",
+   "composerId": "hubay",
+   "title": {
+    "ja": "チャールダーシュの情景 第12番 Op.83",
+    "en": "Scènes de la Csárda No. 12, Op. 83"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "83"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Scènes de la Csárda No.12, Op.83 (Hubay, Jenő)",
+     "url": "https://imslp.org/wiki/Sc%C3%A8nes_de_la_Cs%C3%A1rda_No.12,_Op.83_(Hubay,_Jen%C5%91)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-672521",
+     "label": {
+      "ja": "Fr. Kistner 版のピアノ譜とヴァイオリン・パート",
+      "en": "Fr. Kistner: piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "672521",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/672521",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Fr. Kistner, n.d. Plate 9168",
+       "年の記載なし。IMSLP の Kistner のプレート番号の表で近い番号（9096・9104＝1899、9315＝1900）から 1899〜1900 年ごろとみる。社名が Fr. Kistner なので 1923 年より前の刷り（候補の記録による）",
+       "作曲者は 1937 年没",
+       "IMSLP ファイル番号: #672521, #672522",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP672521-PMLP1079117-Hub_83_psc748.pdf",
+       "sha256": "c97156997672ede8a537392ce3100404146925093af2dca8dd939ac512146bd8",
+       "pages": 12,
+       "imslpFileId": "672521"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP672522-PMLP1079117-Hub_83_vl.pdf",
+       "sha256": "77ea1cda905433883588e095780c56badcb5dcdd98ab62a425e98dba5346acf6",
+       "pages": 4,
+       "imslpFileId": "672522"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smetana-from-the-homeland-sitt",
+   "composerId": "smetana",
+   "title": {
+    "ja": "わが故郷より（ジット編）",
+    "en": "From the Homeland (arr. Sitt)"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "JB 1:118"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1880",
+   "sources": [
+    {
+     "label": "IMSLP: Z domoviny, JB 1:118 (Smetana, Bedřich)",
+     "url": "https://imslp.org/wiki/Z_domoviny,_JB_1:118_(Smetana,_Bed%C5%99ich)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-930574",
+     "label": {
+      "ja": "Universal Edition 版（ジット編、オンドジーチェク校訂）のピアノ譜とヴァイオリン・パート",
+      "en": "Universal Edition (arr. Sitt, ed. Ondříček): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "930574",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/930574",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Vienna: Universal Edition, n.d. [1915]. Plate U.E. 5579",
+       "編曲: ハンス・ジット（1922 年没）。校訂: フランチシェク・オンドジーチェク（1922 年没）",
+       "IMSLP の注記: ジットが原曲を少し短く、やさしくした編曲",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #930574, #930575",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP930574-PMLP34016-Smatana_AusderHeimat_Ondricek_Piano.pdf",
+       "sha256": "88ac35e8a0c7a59ca67347070f2c1dcb6f1c37562157654e6b3a73e1f7c654be",
+       "pages": 18,
+       "imslpFileId": "930574"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP930575-PMLP34016-Smatana_AusderHeimat_Ondricek_Violin.pdf",
+       "sha256": "c6a1006c222ef4903564d4b3ff23dcf189459187ed1469760d9ad442f5d686d3",
+       "pages": 4,
+       "imslpFileId": "930575"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "davydov-cello-concerto-1-op5",
+   "composerId": "davydov",
+   "title": {
+    "ja": "チェロ協奏曲第1番 ロ短調 Op.5",
+    "en": "Cello Concerto No. 1 in B minor, Op. 5"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "5"
+    }
+   ],
+   "scoring": "solo-orchestra",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "concerto",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ロ短調",
+    "en": "B minor"
+   },
+   "composed": "1859",
+   "sources": [
+    {
+     "label": "IMSLP: Cello Concerto No.1, Op.5 (Davydov, Karl)",
+     "url": "https://imslp.org/wiki/Cello_Concerto_No.1,_Op.5_(Davydov,_Karl)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-23256",
+     "label": {
+      "ja": "Fr. Kistner 版（1908、J. クレンゲル編）のピアノ伴奏譜とチェロ・パート",
+      "en": "Fr. Kistner (1908, arr. J. Klengel): piano reduction and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "23256",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/23256",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Fr. Kistner, No. 75, 1908. Plate 10169",
+       "編曲: ユリウス・クレンゲル（1933 年没）",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #23256, #23257",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "ピアノ伴奏（総譜）",
+        "en": "Piano accompaniment (score)"
+       },
+       "intake_file": "IMSLP23256-PMLP51243-Davidoff_-Cello_Concerto_No.1_in_B_minor_Op5_piano_part.pdf",
+       "sha256": "2d0ae422315750bbc1e4943ac0226593e9799816c144c4b2dca2f9ae521454c6",
+       "pages": 22,
+       "imslpFileId": "23256"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP23257-PMLP51243-Davidoff_-Cello_Concerto_No.1_in_B_minor_Op5_cello_part.pdf",
+       "sha256": "d45a614994b87bb91d5c8cd5f4d1f1294a671022ed92a2fe201f84e485f83c7d",
+       "pages": 10,
+       "imslpFileId": "23257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valentini-cello-sonata-e-major-piatti",
+   "composerId": "valentini",
+   "title": {
+    "ja": "チェロ・ソナタ ホ長調（Op.8-10 より、ピアッティ編）",
+    "en": "Cello Sonata in E major (from Op. 8 No. 10; arr. Piatti)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "8-10"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "baroque",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ホ長調",
+    "en": "E major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Allettamento in E major, Op.8 No.10 (Valentini, Giuseppe)",
+     "url": "https://imslp.org/wiki/Allettamento_in_E_major,_Op.8_No.10_(Valentini,_Giuseppe)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-138963",
+     "label": {
+      "ja": "B. Schott's Söhne「Cello-Bibliothek」版（ピアッティ編）のピアノ譜とチェロ・パート",
+      "en": "B. Schott's Söhne, Cello-Bibliothek (arr. Piatti): piano score and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "138963",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/138963",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Cello-Bibliothek, No. 5, Mainz: B. Schott's Söhne, n.d. [1895]. Plate 25747",
+       "編曲: アルフレード・ピアッティ（1901 年没）",
+       "ピアノ譜・パートとも 1 ページ目は曲目の表紙",
+       "IMSLP ファイル番号: #138963, #138964",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP138963-PMLP263984-Valentini_-_Cello_sonata_No10a_(Piatti)_score.pdf",
+       "sha256": "e295189c4235e31352089f893fb4c2dcb2664e916db015086831f7ddb956246d",
+       "pages": 12,
+       "imslpFileId": "138963"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP138964-PMLP263984-Valentini_-_Cello_sonata_No10a_(Piatti)_cello.pdf",
+       "sha256": "720f60e0849f5e5d6d87c03ec2bfacb0eba838ea5ce91a02b90d06ffa5c02a93",
+       "pages": 8,
+       "imslpFileId": "138964"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "locatelli-cello-sonata-d-major-piatti",
+   "composerId": "locatelli",
+   "title": {
+    "ja": "チェロ・ソナタ ニ長調（Op.6 より、ピアッティ編）",
+    "en": "Cello Sonata in D major (from Op. 6; arr. Piatti)"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "6"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "sonata",
+   "era": "baroque",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: 12 Sonate da camera, Op.6 (Locatelli, Pietro Antonio)",
+     "url": "https://imslp.org/wiki/12_Sonate_da_camera,_Op.6_(Locatelli,_Pietro_Antonio)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-225282",
+     "label": {
+      "ja": "B. Schott's Söhne「Cello-Bibliothek」版（ピアッティ編）のピアノ譜とチェロ・パート",
+      "en": "B. Schott's Söhne, Cello-Bibliothek (arr. Piatti): piano score and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "225282",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/225282",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Cello-Bibliothek, No. 1, Mainz: B. Schott's Söhne, n.d. (ca. 1894). Plate 25637",
+       "編曲: アルフレード・ピアッティ（1901 年没）。第6番のアレグロとメヌエット、第12番のアダージョから",
+       "IMSLP の説明は #225282 と #225281 が入れ違っている。中身を目で見て、#225282 をピアノ譜、#225281 をチェロ・パートとした",
+       "ピアノ譜・パートとも 1 ページ目は曲目の表紙",
+       "IMSLP ファイル番号: #225281, #225282",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP225282-SIBLEY1802.17923.7c43-39087004957686score.pdf",
+       "sha256": "38efde75938efc2eea0540822ba9bd30fa971ac4b4ebee8b7db1722810a2dd16",
+       "pages": 14,
+       "imslpFileId": "225282"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP225281-SIBLEY1802.17923.86ad-39087004957686cello.pdf",
+       "sha256": "5db2a1a428a418b5fbbe1d410fb7744474c7deabed2a8f4a291dced6cab7b1fe",
+       "pages": 8,
+       "imslpFileId": "225281"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schumann-funf-stucke-im-volkston-op102",
+   "composerId": "schumann",
+   "title": {
+    "ja": "民謡風の5つの小品 Op.102",
+    "en": "5 Stücke im Volkston, Op. 102"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "102"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1849",
+   "sources": [
+    {
+     "label": "IMSLP: 5 Stücke im Volkston, Op.102 (Schumann, Robert)",
+     "url": "https://imslp.org/wiki/5_St%C3%BCcke_im_Volkston,_Op.102_(Schumann,_Robert)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-70964",
+     "label": {
+      "ja": "Breitkopf & Härtel 版のピアノ譜とチェロ・パート",
+      "en": "Breitkopf & Härtel: piano score and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "70964",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/70964",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Breitkopf & Härtel, n.d. (ca. 1909). Plate E.B. 848a/b",
+       "ピアノ譜・パートとも 1 ページ目は表紙",
+       "IMSLP ファイル番号: #70964, #70965",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP70964-PMLP54967-Schumann_-_5_Stucke_im_Volkston_Op102_(B&H)_piano.pdf",
+       "sha256": "fc8ad558dbb3addeca83d850875085e153b8d68021e592780eeb5659cf049b46",
+       "pages": 17,
+       "imslpFileId": "70964"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP70965-PMLP54967-Schumann_-_5_Stucke_im_Volkston_Op102_(B&H)_cello.pdf",
+       "sha256": "472b3f4f5027ea9133cef8d161dda32f3bee04b803f7c8afae02ef74982fb562",
+       "pages": 8,
+       "imslpFileId": "70965"
+      }
+     ]
+    },
+    {
+     "id": "imslp-327256",
+     "label": {
+      "ja": "Hugo Pohle 版（ヤンゼン校訂、ヴァイオリン・パートはラウターバッハ）のピアノ譜とヴァイオリン・パート",
+      "en": "Hugo Pohle (ed. Jansen; violin part by Lauterbach): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "327256",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/327256",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Hamburg: Hugo Pohle, n.d. (1887). Plates H.P. 619, 620",
+       "校訂: フリードリヒ・グスタフ・ヤンゼン（1910 年没）、ヴァイオリン・パートはヨハン・ラウターバッハ（1918 年没）",
+       "ピアノ譜・パートとも 1 ページ目は作品集の表紙",
+       "IMSLP ファイル番号: #327256, #327257",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-327256",
+       "part": "piano",
+       "label": {
+        "ja": "Vn & Pf",
+        "en": "Vn & Pf"
+       },
+       "intake_file": "IMSLP327256-PMLP54967-RSchumann_5_Stücke_im_Volkston,_Op.102_pianoscore_HPohle.pdf",
+       "sha256": "03369f1d77d6611ac82aa14af13e28dc3cfd62b5656ab925d5de4d0d5c526896",
+       "pages": 18,
+       "imslpFileId": "327256"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP327257-PMLP54967-RSchumann_5_Stücke_im_Volkston,_Op.102_violinpart_HPohle.pdf",
+       "sha256": "f273e955fb81e97c136478732d4ab0cf80179a8b887fe75b126729a19c89f7e6",
+       "pages": 7,
+       "imslpFileId": "327257"
+      }
+     ],
+     "arrangement": "violin-piano"
+    }
+   ]
+  },
+  {
+   "id": "mendelssohn-variations-concertantes-op17",
+   "composerId": "mendelssohn",
+   "title": {
+    "ja": "協奏的変奏曲 ニ長調 Op.17",
+    "en": "Variations concertantes in D major, Op. 17"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "17"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "variations",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ニ長調",
+    "en": "D major"
+   },
+   "composed": "1829",
+   "sources": [
+    {
+     "label": "IMSLP: Variations concertantes, Op.17 (Mendelssohn, Felix)",
+     "url": "https://imslp.org/wiki/Variations_concertantes,_Op.17_(Mendelssohn,_Felix)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-268405",
+     "label": {
+      "ja": "C. F. Peters 版（グリュッツマッハー校訂）のピアノ譜とチェロ・パート",
+      "en": "C. F. Peters (ed. Grützmacher): piano score and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "268405",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/268405",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Kompositionen für Violoncello und Klavier, Leipzig: C. F. Peters, No. 1735, n.d. [1878]. Plate 6960",
+       "校訂: フリードリヒ・グリュッツマッハー（1903 年没）",
+       "ピアノ譜・パートとも 1 ページ目は作品集の表紙",
+       "IMSLP ファイル番号: #268405, #268406",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP268405-PMLP18960-FMendelssohn_Variations_concertantes,_Op.17_pianoscore_Grutzmacher.pdf",
+       "sha256": "3c59b2db584df5181bd8d34969dda82c5222244f34e092b5dc44144f02c12e1f",
+       "pages": 15,
+       "imslpFileId": "268405"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP268406-PMLP18960-FMendelssohn_Variations_concertantes,_Op.17_cellopart_Grutzmacher.pdf",
+       "sha256": "08658369e3de14d7becc5813dca15cfd930adb52b3808fcf6807d2021653b819",
+       "pages": 6,
+       "imslpFileId": "268406"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chopin-grand-duo-robert-le-diable",
+   "composerId": "chopin",
+   "title": {
+    "ja": "「悪魔のロベール」の主題による協奏的大二重奏曲 ホ長調（フランショームとの共作）",
+    "en": "Grand Duo concertant on themes from Robert le diable in E major (with Franchomme)"
+   },
+   "catalog": [
+    {
+     "type": "other",
+     "value": "B.70"
+    }
+   ],
+   "scoring": "cello-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ホ長調",
+    "en": "E major"
+   },
+   "composed": "1832",
+   "sources": [
+    {
+     "label": "IMSLP: Grand duo concertant sur des thèmes de Robert le diable, B.70 (Chopin, Frédéric)",
+     "url": "https://imslp.org/wiki/Grand_duo_concertant_sur_des_th%C3%A8mes_de_Robert_le_diable,_B.70_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-115721",
+     "label": {
+      "ja": "Breitkopf & Härtel ショパン全集 第11巻のピアノ譜とチェロ・パート",
+      "en": "Breitkopf & Härtel, Chopin’s Werke, Vol. XI: piano score and cello part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "115721",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/115721",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Friedrich Chopin's Werke, Band XI, Leipzig: Breitkopf & Härtel, n.d. [1880]. Plate C. XI. 4.",
+       "全集の編者（バルギール、ブラームス、フランショーム、リスト、ライネッケ、ルーディルフ。いずれも 1916 年までに没。候補の記録による）",
+       "IMSLP ファイル番号: #115721, #115722",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP115721-PMLP26119-FChopin_Grand_duo_concertant_sur_des_thèmes_de_Robert_le_diable,_B.70_BH11_piano_score.pdf",
+       "sha256": "11bf81600c45670ea65e9290d77b2939e3f60bc52fe3ddd3db2304ccb60e2558",
+       "pages": 16,
+       "imslpFileId": "115721"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP115722-PMLP26119-FChopin_Grand_duo_concertant_sur_des_thèmes_de_Robert_le_diable,_B.70_BH11_cello_part.pdf",
+       "sha256": "5a8ddddd79c31dfbc02e2f645c3747e1f3c50500805c74593e151e0d5a85c7f5",
+       "pages": 5,
+       "imslpFileId": "115722"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bach-violin-sonatas-bwv1014-1019",
+   "composerId": "bach",
+   "title": {
+    "ja": "ヴァイオリンとチェンバロのためのソナタ（全6曲）",
+    "en": "Six Sonatas for Violin and Harpsichord"
+   },
+   "catalog": [
+    {
+     "type": "bwv",
+     "value": "1014-1019"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "baroque",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "composed": "1717–23",
+   "sources": [
+    {
+     "label": "IMSLP: 6 Violin Sonatas, BWV 1014-1019 (Bach, Johann Sebastian)",
+     "url": "https://imslp.org/wiki/6_Violin_Sonatas,_BWV_1014-1019_(Bach,_Johann_Sebastian)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-478588",
+     "label": {
+      "ja": "Universal Edition 版（ノヴォトニー校訂）の鍵盤とヴァイオリンの総譜、ヴァイオリン・パート",
+      "en": "Universal Edition (ed. Nowotny): keyboard and violin score, violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "478588",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/478588",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Vienna: Universal Edition, n.d. (ca. 1915). Plate U.E. 2841",
+       "校訂: カール・ノヴォトニー（1940 年没）",
+       "総譜は第1巻・第2巻の 2 冊分（それぞれ表紙つき）を 1 ファイルにしたもの",
+       "IMSLP ファイル番号: #478588, #478589",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "鍵盤（ピアノ）とヴァイオリンの総譜",
+        "en": "Keyboard (piano) and violin score"
+       },
+       "intake_file": "IMSLP478588-PMLP05971-E12460_etc-Bach_ViolinSonaten_1_klavier.pdf",
+       "sha256": "b902ad88a15000153c8e3e2e38c62a35f3c380312cb4eafec19a3a83798f4775",
+       "pages": 110,
+       "imslpFileId": "478588"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP478589-PMLP05971-E12461_etc-Bach_ViolinSonaten_1_violin.pdf",
+       "sha256": "14b0da4e9a2579aa7434f60f2a9acf6f1f8d94873f950fad723c87835fd9f7c2",
+       "pages": 39,
+       "imslpFileId": "478589"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handel-violin-sonatas-sitt",
+   "composerId": "handel",
+   "title": {
+    "ja": "ヴァイオリン・ソナタ集（ジット編・全2巻）",
+    "en": "Violin Sonatas (ed. Sitt, 2 volumes)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "sonata",
+   "era": "baroque",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Violin-Sonaten (Handel, George Frideric)",
+     "url": "https://imslp.org/wiki/Violin-Sonaten_(Handel,_George_Frideric)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-648232",
+     "label": {
+      "ja": "C. F. Peters 版（ジット編）第1巻（HWV 361・368・370）のピアノ譜とヴァイオリン・パート",
+      "en": "C. F. Peters (ed. Sitt), Vol. 1 (HWV 361, 368, 370): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "648232",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/648232",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 2475a, n.d. [1889]. Plate 7321。IMSLP の注記では、このスキャンは 1920 年ごろの改訂の刷り（元のプレート番号のまま）",
+       "校訂: ハンス・ジット（1922 年没）",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #648077, #648232",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "第1巻",
+        "en": "Vol. 1"
+       },
+       "intake_file": "IMSLP648232-PMLP1039679-han_v_son_vol_1_psc.pdf",
+       "sha256": "94449e2978ddae9d17bd8cb6ef250d720698d26a4da06a6e23ce90710aa59c02",
+       "pages": 25,
+       "imslpFileId": "648232"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "label": {
+        "ja": "第1巻",
+        "en": "Vol. 1"
+       },
+       "intake_file": "IMSLP648077-PMLP1039679-Han_VS_1_Han-Sitt_vol_1_vl.pdf",
+       "sha256": "f0d56de0f9d43d889ecdc10656e46bae5c7190020c83c5799860470e3c97118d",
+       "pages": 10,
+       "imslpFileId": "648077"
+      }
+     ]
+    },
+    {
+     "id": "imslp-930180",
+     "label": {
+      "ja": "C. F. Peters 版（ジット編）第2巻（HWV 371・372・373）のピアノ譜とヴァイオリン・パート",
+      "en": "C. F. Peters (ed. Sitt), Vol. 2 (HWV 371, 372, 373): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "930180",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/930180",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 2475b, n.d. [1889]. Plate 7322",
+       "校訂: ハンス・ジット（1922 年没）",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #930180, #930181",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-930180",
+       "part": "piano",
+       "label": {
+        "ja": "第2巻",
+        "en": "Vol. 2"
+       },
+       "intake_file": "IMSLP930180-PMLP1039679-Handel_ViolinSonatas_Sitt_Piano.pdf",
+       "sha256": "a75ddaffb2c3096ad2209147ffda9023a43c84bb4924554eb7c0be063b670739",
+       "pages": 31,
+       "imslpFileId": "930180"
+      },
+      {
+       "id": "violin-930180",
+       "part": "violin",
+       "label": {
+        "ja": "第2巻",
+        "en": "Vol. 2"
+       },
+       "intake_file": "IMSLP930181-PMLP1039679-Handel_ViolinSonatas_Sitt_Violin.pdf",
+       "sha256": "bb6a20dbed74c569334931db69cf7827fd64f99e17f852b4504f65345f4a087b",
+       "pages": 11,
+       "imslpFileId": "930181"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-fantasy-d934-wilhelmj",
+   "composerId": "schubert",
+   "title": {
+    "ja": "幻想曲 ハ長調 D.934（ヴィルヘルミ編）",
+    "en": "Fantasy in C major, D. 934 (arr. Wilhelmj)"
+   },
+   "catalog": [
+    {
+     "type": "d",
+     "value": "934"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ハ長調",
+    "en": "C major"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Fantasie in C major, D.934 (Schubert, Franz)",
+     "url": "https://imslp.org/wiki/Fantasie_in_C_major,_D.934_(Schubert,_Franz)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-335871",
+     "label": {
+      "ja": "Henry Litolff 版（ヴィルヘルミ編）のピアノ譜とヴァイオリン・パート",
+      "en": "Henry Litolff (arr. Wilhelmj): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "335871",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/335871",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Braunschweig: Henry Litolff's Verlag, No. 2020, n.d. [1892]",
+       "編曲: アウグスト・ヴィルヘルミ（1908 年没）。原曲そのままではない演奏会用の自由な編曲",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #335871, #335872",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP335871-SIBLEY1802.26545.c751-39087004887693score.pdf",
+       "sha256": "9da35df80b119d44a0bce3d6174d66add2d7e9eff07ff2e068788b1b99d3220d",
+       "pages": 36,
+       "imslpFileId": "335871"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP335872-SIBLEY1802.26545.ef91-39087004887693violin.pdf",
+       "sha256": "afc4947f53c92aa11c561485f1a1d7a1b7325098cea3a4f4c7af1440761178fd",
+       "pages": 12,
+       "imslpFileId": "335872"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "novacek-perpetuum-mobile",
+   "composerId": "novacek",
+   "title": {
+    "ja": "無窮動",
+    "en": "Perpetuum mobile"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "key": {
+    "ja": "ニ短調",
+    "en": "D minor"
+   },
+   "sources": [
+    {
+     "label": "IMSLP: Perpetuum mobile (Nováček, Ottokar)",
+     "url": "https://imslp.org/wiki/Perpetuum_mobile_(Nov%C3%A1%C4%8Dek,_Ottokar)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-336084",
+     "label": {
+      "ja": "C. F. Peters 版（作曲者の編曲）のピアノ譜とヴァイオリン・パート",
+      "en": "C. F. Peters (arr. composer): piano score and violin part"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "336084",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/336084",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 2786, n.d. [1895]. Plate 8065。IMSLP の欄の見出しは For Violin and Piano (Composer)",
+       "ピアノ譜・パートとも 1 ページ目は表紙",
+       "IMSLP ファイル番号: #336084, #336085",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP336084-SIBLEY1802.22789.236f-39087012874907perpetuum_score.pdf",
+       "sha256": "f3eadf8fa233866088ff96052285894440c489cbaa56b02595b85ed851ed052d",
+       "pages": 14,
+       "imslpFileId": "336084"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP336085-SIBLEY1802.22789.3869-39087012874907perpetuum_violin.pdf",
+       "sha256": "1dcc1fbce5b18bf100f22d9424f8f3f37e4a6b9b1cb3b60ad4136226006a0673",
+       "pages": 7,
+       "imslpFileId": "336085"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "braga-angels-serenade-pollitzer",
+   "composerId": "braga",
+   "title": {
+    "ja": "天使のセレナード（ポリッツァー編）",
+    "en": "Angel’s Serenade (arr. Pollitzer for violin or cello and piano)"
+   },
+   "catalog": [],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "cello",
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: La serenata (Braga, Gaetano)",
+     "url": "https://imslp.org/wiki/La_serenata_(Braga,_Gaetano)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-24849",
+     "label": {
+      "ja": "Schott（ロンドン）版（ポリッツァー編）のピアノ譜とヴァイオリン・チェロのパート",
+      "en": "Schott, London (arr. Pollitzer): piano score, violin and cello parts"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "24849",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/24849",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: London: Schott & Co., n.d. (ca. 1890). Plate 1018",
+       "編曲: アドルフ・ポリッツァー（1900 年没）",
+       "IMSLP の 1 ファイル（8 ページ）を、ピアノ譜（表紙を含む 1〜6 ページ）、ヴァイオリン・パート（7 ページ）、チェロ・パート（8 ページ）に分けた",
+       "IMSLP ファイル番号: #24849",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "intake_file": "IMSLP24849-PMLP55872-Braga_La_Serenata_Piano_Violin_or_Cello_piano.pdf",
+       "sha256": "2d16dd094cf79b0cbb69ea5df71a3c9929c2ebc50c54a003dffd8af9347e97c6",
+       "pages": 6,
+       "imslpFileId": "24849"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP24849-PMLP55872-Braga_La_Serenata_Piano_Violin_or_Cello_violin.pdf",
+       "sha256": "e5d779ac161cf8d093abd0a4a25086c8db12c475000f1c4ce4adc9ad106bd531",
+       "pages": 1,
+       "imslpFileId": "24849"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP24849-PMLP55872-Braga_La_Serenata_Piano_Violin_or_Cello_cello.pdf",
+       "sha256": "77f16647871848c3bf48497513bea143be08f2a884506576df407c9663e91bba",
+       "pages": 1,
+       "imslpFileId": "24849"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schubert-francois-the-bee-op13-9",
+   "composerId": "schubert-francois",
+   "title": {
+    "ja": "蜜蜂 Op.13-9",
+    "en": "L’Abeille (The Bee), Op. 13 No. 9"
+   },
+   "catalog": [
+    {
+     "type": "op",
+     "value": "13-9"
+    }
+   ],
+   "scoring": "violin-piano",
+   "players": 2,
+   "instruments": [
+    "piano",
+    "violin"
+   ],
+   "genre": "piece",
+   "era": "romantic",
+   "publishedAt": "2027-01-02",
+   "updatedAt": "2027-01-02",
+   "sources": [
+    {
+     "label": "IMSLP: Bagatelles, Op.13 (Schubert, François)",
+     "url": "https://imslp.org/wiki/Bagatelles,_Op.13_(Schubert,_Fran%C3%A7ois)"
+    }
+   ],
+   "editions": [
+    {
+     "id": "imslp-215194",
+     "label": {
+      "ja": "Carl Fischer 版（1898、ゼンガー校訂）のヴァイオリンとピアノ",
+      "en": "Carl Fischer (1898, ed. Saenger): violin and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "215194",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/215194",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: New York: Carl Fischer, 1898. Plate 5051",
+       "校訂: グスタフ・ゼンガー（1935 年没）",
+       "ピアノ譜（#215194）は白紙の 1 ページ目を外して 2〜4 ページを登録",
+       "IMSLP ファイル番号: #215194, #215195",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "Vn & Pf",
+        "en": "Vn & Pf"
+       },
+       "intake_file": "IMSLP215194-SIBLEY1802.16784.63c7-39087011178730score.pdf",
+       "sha256": "222c45f394afb1b804e256c06af7f821c24f3b5e9e8685eb822116be4f312390",
+       "pages": 3,
+       "imslpFileId": "215194"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP215195-SIBLEY1802.16784.ebd6-39087011178730violin.pdf",
+       "sha256": "ecbc262fb4fe427c6403703da18f5b44eeea0faf35fdaa9e4d443c21acbc4396",
+       "pages": 4,
+       "imslpFileId": "215195"
+      }
+     ]
+    },
+    {
+     "id": "imslp-141878",
+     "label": {
+      "ja": "Friedrich Hofmeister 版（ロート編）のチェロとピアノ",
+      "en": "Friedrich Hofmeister (arr. Roth): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "141878",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/141878",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（IMSLP の記載）: Leipzig: Friedrich Hofmeister, n.d. Plate 7329.8054（年の記載なし）",
+       "編曲: フィリップ・ロート（1898 年没）",
+       "ピアノ譜の 1 ページ目は表紙",
+       "IMSLP ファイル番号: #141878, #141879",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-141878",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP141878-PMLP35283-Schubert_-_L'_abeille_(Die_Biene_The_Bee)_Bagatelle_Op13_No9_(Roth)_for_Cello_and_Piano_score.pdf",
+       "sha256": "72c44e5765f8c0baabb52c0b48a5384409e609c0b869c060d0c779ee0136a02e",
+       "pages": 4,
+       "imslpFileId": "141878"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP141879-PMLP35283-Schubert_-_L'_abeille_(Die_Biene_The_Bee)_Bagatelle_Op13_No9_(Roth)_for_Cello_and_Piano_cello.pdf",
+       "sha256": "759a7baefd0191a3909ec50c237355b57cd485d9810f9ff9174e24c9d6f60720",
+       "pages": 3,
+       "imslpFileId": "141879"
       }
      ],
      "arrangement": "cello-piano"
