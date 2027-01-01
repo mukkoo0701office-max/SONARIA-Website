@@ -118,12 +118,13 @@ const BK = (() => {
   async function sample(p0, o, tick) {
     const { p, t, split, jobs } = plan(p0, o), memo = {}, out = []; let pk = 0, rms = 0;
     for (const j of jobs) {
+      let top = 0; /* 素の音とひびきは、鳴るときに足される。山の高さも足して数える */
       const r = await render(p, j.note, { a4: o.a4, frames: j.frames, L: j.L, wet: j.wet, memo }), put = (chs, lead, key, layer, rel) => {
         let a = j.L ? seam(chs, lead, j.L) : trim(chs); if (layer !== 'wet' && same(a[0], a[1])) a = [a[0]];
-        out.push({ note: j.note, key, layer, both: split && a.length < 2, chs: a, loop: j.L ? [lead, lead + j.L] : null, rel }); a.forEach(x => pk = Math.max(pk, peak(x))); return j.note >= 36 && j.note <= 84 ? loud(a) : 0 };
+        out.push({ note: j.note, key, layer, both: split && a.length < 2, chs: a, loop: j.L ? [lead, lead + j.L] : null, rel }); top += Math.max(...a.map(peak)); return j.note >= 36 && j.note <= 84 ? loud(a) : 0 };
       if (j.wet && !split) { r.dry.forEach((a, c) => { const w = r.wet[c]; for (let i = 0; i < a.length; i++) a[i] += w[i] }); rms = Math.max(rms, put(r.dry, j.lead, j.key, 'mix', t.t30 * .5 + t.w30 * .5)) }
       else { let e = put(j.wkey && j.L ? r.dry.map(a => a.subarray(0, j.lead + j.L)) : r.dry, j.lead, j.key, 'dry', t.t30); if (j.wkey) e += put(r.wet, j.wl, j.wkey, 'wet', t.w30); rms = Math.max(rms, e) }
-      if (tick) await tick()
+      pk = Math.max(pk, top); if (tick) await tick()
     }
     /* 音量：音色どうしの大きさをそろえ（-18 デシベル）、1音では絶対に割れない高さ（-1 デシベル）で止める */
     const gain = Math.min(.126 / Math.sqrt(rms || 1e-12), .891 / (pk || 1e-6));

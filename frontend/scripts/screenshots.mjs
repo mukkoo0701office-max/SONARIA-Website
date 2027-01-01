@@ -2894,6 +2894,26 @@ async function heroThumbRow(page) {
         await page.locator("#rand").click();
         await page.locator("#fav").click();
       }
+      // 名前だけが変わっても「進む」の先の音は消えない：2 回変えて 1 回戻し、貯めてから「進む」
+      const redo = await page.evaluate(async () => {
+        const step = async (v) => {
+          S.patch.slots[0].vol = v;
+          lastE = 0;
+          track();
+        };
+        const first = S.patch.name;
+        await step(0.31);
+        await step(0.32);
+        document.getElementById("undo").click();
+        document.getElementById("fav").click();
+        const open = !document.getElementById("redo").disabled;
+        document.getElementById("redo").click();
+        const vol = S.patch.slots[0].vol;
+        const renamed = S.user[S.user.length - 1].name;
+        S.user.pop();
+        return { first, renamed, open, vol };
+      });
+      check(`${size}: pyoko synth stock leaves the redo history alone`, redo.open && redo.vol === 0.32 && redo.renamed !== redo.first, JSON.stringify(redo));
       await page.waitForTimeout(1700);
       const kept = await page.evaluate(() => ({ names: S.user.map((p) => p.name), undo: !document.getElementById("undo").disabled, x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight }));
       check(
@@ -2992,6 +3012,13 @@ async function heroThumbRow(page) {
           /^pyoko-[A-Za-z0-9-]+\.sf2$/.test(file.name) && dry.length === 15 && file.out.length === 31 && file.out.every((o) => o.peak < 0.9 && o.seam < 1.5) && dry.every((o) => Math.abs(o.cents) < 4) && Math.max(...file.out.map((o) => o.peak)) > 0.1,
           JSON.stringify({ name: file.name, bytes: file.bytes, seconds, seam: Math.max(...file.out.map((o) => o.seam)), cents: Math.max(...dry.map((o) => Math.abs(o.cents))), peak: Math.max(...file.out.map((o) => o.peak)) }),
         );
+        // できた後に音が増えたら、古いファイルを「できた」と出さない
+        await page.locator("#shx").click();
+        await page.locator("#rand").click();
+        await page.locator("#fav").click();
+        await stock.click();
+        const stale = { link: await page.locator("#bk-foot a[download]").count(), all: await page.locator('[data-do="all"]').count() };
+        check(`${size}: pyoko synth stock drops a file that is out of date`, stale.link === 0 && stale.all === 1, JSON.stringify(stale));
         check(`${size}: pyoko synth still plays while the file is made`, during.peak > 0.001 && during.live && during.offline, JSON.stringify(during));
         fit = await sheetFit();
         check(`${size}: pyoko synth stock result fits the screen`, fit.x <= 0 && !fit.spill.length, JSON.stringify(fit));

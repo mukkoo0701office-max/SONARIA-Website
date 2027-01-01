@@ -94,6 +94,31 @@ test("WAV は 24bit で、元の高さとくり返しの位置が入る", async 
   assert.deepEqual([v.getUint32(c.smpl.at + 28, true), v.getUint32(c.smpl.at + 44, true), v.getUint32(c.smpl.at + 48, true)], [1, 2400, 4799]);
 });
 
+test("SFZ と ZIP：中の WAV の場所・高さ・くり返しが合い、ZIP の目次が中身を指す", async () => {
+  const sfz = run("BK.sfz('01 Kane',[{file:'wav/a_060.wav',key:[0,61],note:60,loop:[2400,4800],rel:.3},{file:'wav/a_063.wav',key:[62,127],note:63,loop:null,rel:.3}])");
+  assert.match(sfz, /<region> sample=wav\/a_060\.wav lokey=0 hikey=61 pitch_keycenter=60 loop_mode=loop_continuous loop_start=2400 loop_end=4799 /);
+  assert.match(sfz, /<region> sample=wav\/a_063\.wav lokey=62 hikey=127 pitch_keycenter=63 loop_mode=no_loop /);
+  const v = await bytes(await run("(async()=>{const z=BK.zip();await z.add('a/123.txt',new Blob(['123456789']));await z.add('はじめに読む.txt',new Blob(['x']));return z.done()})()"));
+  const end = v.byteLength - 22;
+  assert.equal(v.getUint32(end, true), 0x06054b50);
+  assert.equal(v.getUint16(end + 10, true), 2);
+  let at = v.getUint32(end + 16, true);
+  const names = [];
+  for (let i = 0; i < 2; i++) {
+    assert.equal(v.getUint32(at, true), 0x02014b50);
+    const n = v.getUint16(at + 28, true);
+    const name = new TextDecoder().decode(new Uint8Array(v.buffer, at + 46, n));
+    const local = v.getUint32(at + 42, true);
+    assert.equal(v.getUint32(local, true), 0x04034b50);
+    assert.equal(v.getUint32(local + 14, true), v.getUint32(at + 16, true));
+    if (!i) assert.equal(v.getUint32(at + 16, true), 0xcbf43926); // 「123456789」の CRC-32 の決まった答え
+    names.push(name);
+    at += 46 + n;
+  }
+  assert.equal(at, end);
+  assert.deepEqual(names, ["a/123.txt", "はじめに読む.txt"]);
+});
+
 test("つなぎ目：くり返しの前と後が同じ波なら、形を変えない", () => {
   const a = wave(12000, 375); // 375Hz は 128 点で 1 周期
   const [y] = run("BK.seam([A0],2560,5120)", { A0: a });

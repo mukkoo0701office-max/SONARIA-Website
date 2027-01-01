@@ -1,5 +1,5 @@
 // 貯めた音の書き出しを、実物のブラウザ（chromium か webkit）で測る。手で動かす道具で、自動チェックでは使わない（docs/decisions/0046）
-// 使い方: frontend/public を配るサーバーを立ててから  node measure.mjs <chromium|webkit> <出力先> <アプリの URL>
+// 使い方: playwright を入れたフォルダにこのファイルを写し（ここからは frontend/node_modules が見えない）、frontend/public を配るサーバーを立ててから  node measure.mjs <chromium|webkit> <出力先> <アプリの URL>
 // 出るもの: 画面の写真、作った音源（three.sf2）、同じ鍵盤を画面の作りのまま鳴らした音（ref_*.f32。48kHz・左右・32bit 小数）、くり返しのずれ（log.txt）
 import * as pw from "playwright";
 import { writeFileSync } from "node:fs";
