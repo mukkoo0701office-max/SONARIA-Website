@@ -2824,34 +2824,44 @@ async function heroThumbRow(page) {
         JSON.stringify(waveFit),
       );
       await page.screenshot({ path: `${outDir}/w${width}-synth-3-wave.png` });
-      // 6 つとも押して、同じ鍵盤を鳴らす。明るさ（倍音の重心）は、まる より のこぎり・ざらざら の方が高い
+      // 1 つ目の音だけをソロにし、6 つとも押して同じ鍵盤を鳴らす。波の細かさ（隣の点との差の大きさ ÷ 全体の大きさ）は、まる より のこぎり・ざらざら の方がずっと大きい
+      await page.locator("#acts button", { hasText: "ソロ" }).click();
       const key = await page.locator("#keys .w").nth(2).boundingBox();
       const waves = ["sine", "tri", "sq", "saw", "pulse", "noise"];
       const heard = [];
       for (const [i, wave] of waves.entries()) {
         await page.locator('#pg section[aria-label="波形"] .wv button').nth(i).click();
-        await page.waitForTimeout(700);
+        await page.waitForTimeout(900);
         await page.mouse.move(key.x + key.width / 2, key.y + key.height - 12);
         await page.mouse.down();
         await page.waitForTimeout(450);
         heard.push(
           await page.evaluate(
             ([i, wave]) => {
-              const bins = new Uint8Array(G.an.frequencyBinCount);
-              G.an.getByteFrequencyData(bins);
-              const sum = bins.reduce((a, b) => a + b, 0);
+              const d = new Float32Array(G.an.fftSize);
+              G.an.getFloatTimeDomainData(d);
+              const size = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
               const pressed = [...document.querySelectorAll('#pg section[aria-label="波形"] .wv button')].map((el) => el.getAttribute("aria-pressed"));
-              return { wave, ok: S.patch.slots[S.sel].wave === wave && pressed.every((v, n) => (v === "true") === (n === i)), sum, center: Math.round(bins.reduce((a, b, n) => a + b * n, 0) / (sum || 1)) };
+              return {
+                wave,
+                ok: S.patch.slots[S.sel].wave === wave && pressed.every((v, n) => (v === "true") === (n === i)),
+                peak: Number(Math.max(...d.map(Math.abs)).toFixed(4)),
+                fine: Number((size(d.slice(1).map((v, n) => v - d[n])) / (size(d) || 1)).toFixed(4)),
+              };
             },
             [i, wave],
           ),
         );
         if (wave === "saw") await page.screenshot({ path: `${outDir}/w${width}-synth-4-wave-saw.png` });
         await page.mouse.up();
-        await page.waitForTimeout(500);
+        await page.waitForTimeout(900);
       }
-      const center = Object.fromEntries(heard.map((v) => [v.wave, v.center]));
-      check(`${width}x${height}: pyoko synth wave buttons change the shape and the sound`, heard.every((v) => v.ok && v.sum > 0) && center.saw > center.sine && center.noise > center.sine, JSON.stringify(heard));
+      const fine = Object.fromEntries(heard.map((v) => [v.wave, v.fine]));
+      check(
+        `${width}x${height}: pyoko synth wave buttons change the shape and the sound`,
+        heard.every((v) => v.ok && v.peak > 0.001) && fine.saw > fine.sine * 1.3 && fine.noise > fine.sine * 1.3,
+        JSON.stringify(heard),
+      );
       check(`${width}x${height}: pyoko synth wave tab has no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
       await context.close();
     }
