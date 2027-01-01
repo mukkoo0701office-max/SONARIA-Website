@@ -26,6 +26,7 @@ INTAKE = os.path.join(ROOT, "tools", "score-acquisition", "intake_approvals.json
 LEGACY = os.path.join(ROOT, "tools", "score-migration", "approvals.json")
 STATUS = os.path.join(ROOT, "frontend", "translations", "status.json")
 PARTS = {"score", "solo", "violin", "violin1", "violin2", "viola", "cello", "bass", "piano", "other"}  # migrate.py と同じ
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,80}$")  # migrate.py と同じ
 
 
 def load(p):
@@ -73,15 +74,24 @@ def split_plan(spec, asset, many, total, warn):
     n, used, out = asset["imslpFileId"], [], []
     for x in rows:
         label = x.get("label")
+        if not x.get("pages"):
+            raise ValueError(f"#{n}: pages（ページ）が無い分け方がある")
         if x.get("part") not in PARTS:
             raise ValueError(f"#{n}: part が使えない名前: {x.get('part')}（ホルンなどは part を other にして id と label を付ける）")
         if (x["part"] == "other" or many) and not (label and label.get("ja") and label.get("en")):
             raise ValueError(f"#{n}: {x['part']} に label（ja と en）が要る")
-        pl = page_list(x["pages"], total)
+        if not ID_RE.match(x.get("id") or x["part"]):
+            raise ValueError(f"#{n}: id は英小文字・数字・ハイフンで書く: {x.get('id')}")
+        try:
+            pl = page_list(x["pages"], total)
+        except ValueError as ex:
+            raise ValueError(f"#{n}: ページの書き方が読めない（{x['pages']}）: {ex}")
         used += pl
         out.append({"id": x.get("id") or x["part"], "part": x["part"], "pages": pl, "label": label})
     if not out:
         raise ValueError(f"#{n}: --splits の中身が空")
+    if len({y["id"] for y in out}) != len(out):
+        raise ValueError(f"#{n}: 同じ id が2つある")
     left, twice = sorted(set(range(1, total + 1)) - set(used)), sorted({p for p in used if used.count(p) > 1})
     if left or twice:
         warn.append(f"#{n}: " + "・".join(([f"どこにも入れないページ {left}"] if left else []) + ([f"2つ以上に入るページ {twice}"] if twice else [])))
@@ -195,8 +205,14 @@ def main():
                         raise ValueError(f"#{n} は合本（{(x.get('label') or {}).get('ja', '')}・全{total}ページ）。--splits で分け方を渡す")
                     if n in splits:
                         used_splits.add(n)
+                        if sha256(src) in seen:
+                            raise ValueError(f"#{n} は同じ PDF がもう登録済み（{seen[sha256(src)]}）")
                         from pypdf import PdfReader
-                        if len(PdfReader(src).pages) != total:
+                        try:
+                            count = len(PdfReader(src).pages)
+                        except Exception as ex:
+                            raise ValueError(f"#{n}: 分ける道具で PDF を開けない（{type(ex).__name__}）")
+                        if count != total:
                             raise ValueError(f"#{n}: ページの数え方が道具によって違う（PDF の作りが壊れている）。作り直してから渡す")
                         for p in split_plan(splits[n], x, many, total, warn):
                             name = re.sub(r"\.pdf$", "", os.path.basename(src), flags=re.I) + f"_{p['id']}.pdf"
@@ -210,6 +226,12 @@ def main():
                         if x.get("label"):
                             y["label"] = x["label"]
                         out.append(y)
+                split_parts = {y["part"] for t in todo for y in out if t[3] is y}
+                for y in out:
+                    if y["part"] in split_parts and not y.get("label") and sum(z["part"] == y["part"] for z in out) > 1:
+                        raise ValueError(f"#{y['imslpFileId']}: 同じ版に {y['part']} が2つ以上ある。見分けられるように label（ja と en）を付ける")
+                if w.get("genre") == "concerto" and split_parts & {"violin", "viola", "cello"}:
+                    warn.append(f"{k}: 協奏曲の独奏パートなら part は solo（いまは {', '.join(sorted(split_parts & {'violin', 'viola', 'cello'}))}）")
                 e["assets"] = out
                 unique_asset_ids(e, used)
             if len({t[2] for t in todo}) != len(todo):
