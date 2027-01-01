@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T21:37:25+00:00",
+ "generatedAt": "2027-01-01T21:56:45+00:00",
  "works": [
   {
    "id": "accolay-violin-concerto-1",
@@ -658,7 +658,8 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "出版情報（候補の記録）: C. F. Peters「Klassische Stücke」第4巻、Plate 7308（Peters のプレート番号の目安で 1890 年ごろ）",
+       "出版情報（候補の記録）: C. F. Peters「Klassische Stücke」第4巻、Plate 7308",
+       "出版年の見当: 同じ C. F. Peters の近い番号 Plate 7193（ベートーヴェン「ロマンス」のヴィオラ版、IMSLP #29964）を IMSLP は ca.1888 としているので、1888 年ごろの版とみた（見当）",
        "編曲: フリードリヒ・ヘルマン（1907 年没）",
        "IMSLP ファイル番号: #185748, #187115",
        "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
@@ -54533,7 +54534,7 @@
       "status": "pending",
       "basis": "権利確認前（運営者が公開前に確認する）",
       "evidence": [
-       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 1735, n.d. [1878]. Plate 6960（Peters のプレート番号の目安では 1886 年ごろ）",
+       "出版情報（IMSLP の記載）: Leipzig: C. F. Peters, No. 1735, n.d. [1878]. Plate 6960",
        "校訂: フリードリヒ・グリュッツマッハー（1903 年没）",
        "ピアノ譜の 1 ページ目は作品集の表紙",
        "IMSLP ファイル番号: #268308, #268309",
