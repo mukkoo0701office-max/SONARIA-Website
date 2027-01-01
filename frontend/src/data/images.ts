@@ -46,7 +46,7 @@ export const businessHeroImages: Record<BusinessHeroKey, SiteImage> = {
   // 個人向け：窓辺の机でノートパソコンに自分のホームページを開いている手元。2026-12-23 Muse の生成画像（claude-hub #531。顔なし・文字なし、ケースと弓だけで弦楽器の本体なし）
   personal: { src: "/images/site/web-lp-hero-desk.jpg", width: 1536, height: 1024, focus: "42% 56%" },
   // 企業・事業者向け：修理と調整を受け付けている楽器店の受付。入口のカード（webEntryCardImages.company）と同じ写真（2026-12-26 向山さんの「はい」。教室の受付から楽器店の受付に替えた：docs/decisions/0044）
-  company: { src: "/images/site/web-entry-company.jpg", width: 1280, height: 720, focus: "15% 62%" },
+  company: { src: "/images/site/web-entry-company.jpg", width: 1280, height: 720, focus: "15% 42%" },
   // Web・AI 顧問：窓辺の机のノートパソコン（自分の手で直す）
   advisory: { src: "/images/site/web-desk.jpg", width: 1536, height: 1024, focus: "62% 58%" },
   // 業務DX：画面とスピーカーのある仕事机
