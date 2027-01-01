@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798831872-6cb6（2027-01-01T19:31:12Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798832097-9c4b（2027-01-01T19:34:57Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -364,7 +364,7 @@ function paintKeys(){const act=new Set([...down.values()]);document.querySelecto
 function press(id,n){if(down.get(id)===n)return;lift(id);down.set(id,n);
  if(S.hold){if(held.has(n)){held.delete(n);noteOff(n)}else{held.add(n);noteOn(n)}}else noteOn(n);paintKeys()}
 function lift(id){if(!down.has(id))return;const n=down.get(id);down.delete(id);if(!S.hold&&![...down.values()].includes(n))noteOff(n);paintKeys()}
-const keyAt=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.dataset&&e.dataset.n!=null&&e.closest('#keys,#pmk')?+e.dataset.n:null};
+const keyAt=(x,y)=>{/* 鍵盤どうしのすきまを押したときは、すぐ右か左の鍵盤を鳴らす */for(const dx of[0,3,-3]){const e=document.elementFromPoint(x+dx,y);if(!e||!e.closest||!e.closest('#keys,#pmk'))break;if(e.dataset&&e.dataset.n!=null)return+e.dataset.n}return null};
 $('keys').addEventListener('pointerdown',e=>{e.preventDefault();const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n);try{$('keys').setPointerCapture(e.pointerId)}catch(_){}});
 $('keys').addEventListener('pointermove',e=>{if(!down.has('p'+e.pointerId)||S.hold)return;const n=keyAt(e.clientX,e.clientY);if(n!=null)press('p'+e.pointerId,n)});
 for(const ev of['pointerup','pointercancel'])$('keys').addEventListener(ev,e=>lift('p'+e.pointerId));
