@@ -120,6 +120,9 @@ def main() -> int:
     ap.add_argument("--intake-dir", default="")
     # 1 つのリリースに置ける添付ファイルは 1000 個まで。手動取得分は別のリリースに置く
     ap.add_argument("--intake-release-tag", default="")
+    # 2027-01-02: scores-v2 も添付ファイルの上限（1000 個）に達したため、新しいファイルは scores-v3 に置く。
+    # すでに置いたファイルは元のリリースのまま使うので、前の置き場のタグもここで渡して読み込む（繰り返し指定できる）
+    ap.add_argument("--extra-release-tag", action="append", default=[])
     ap.add_argument("--repo", required=True)
     ap.add_argument("--release-tag", default="scores-v1")
     ap.add_argument("--time-budget", type=int, default=5 * 3600)
@@ -154,6 +157,9 @@ def main() -> int:
             "楽譜 PDF（管理人が取得・権利確認前）",
             "SONARIA 楽譜ライブラリの PDF。管理人が IMSLP などから取得したもので、運営者が公開前に権利を確認し、必要に応じて差し替え・削除する。",
         )
+    for t in args.extra_release_tag:
+        if t not in released_by_tag:
+            released_by_tag[t] = ensure_release(t)
     released = released_by_tag[args.release_tag]
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
