@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798817019-d226（2027-01-01T15:23:39Z）。このファイルは直接編集しない） -->
+<!-- STRAURA: ここから tools/pyoko-synth/sync.py が差し込む（写した版 1798817076-374f（2027-01-01T15:24:37Z）。このファイルは直接編集しない） -->
 <meta name="description" content="音を重ねて音色を作る、ブラウザで鳴らせるシンセサイザー。1押しで新しい音が生まれ、つまみで好きに直せます。登録なし・無料。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../icons/favicon-96.png">
@@ -384,7 +384,7 @@ function buildPm(){const pm=$('pm');if(!pm||pm.hidden)return;const k=$('pmk');k.
  const lowOct=clamp(S.oct-(rows>1?1:0),1,9-rows),OFF={1:-.1,3:.1,6:-.12,8:0,10:.12};
  for(let r=rows-1;r>=0;r--){const row=document.createElement('div');row.className='row';const base=(lowOct+r*step)*12+12;let n=base,w=0;const ws=[];
   while(w<nW&&n<=127){const pc=n%12;if(![1,3,6,8,10].includes(pc)){const d=document.createElement('div');d.className='w';d.dataset.n=n;d.style.left=(w*W)+'px';d.style.width=W+'px';d.textContent=pc===0?'ド'+(Math.floor(n/12)-1):'';row.appendChild(d);ws.push(n);w++}n++}
-  ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)&&(i+1)*W+OFF[pc]*W<cw-2){/* 右の端で半分より多く切れる黒い鍵盤は出さない */const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
+  ws.forEach((wn,i)=>{const b=wn+1,pc=b%12;if(b<=127&&[1,3,6,8,10].includes(pc)&&i<ws.length-1){/* 右どなりの白い鍵盤が無い黒い鍵盤（右の端のかけら）は出さない */const d=document.createElement('div');d.className='b';d.dataset.n=b;const bw=W*.58;d.style.left=((i+1)*W-bw/2+OFF[pc]*W)+'px';d.style.width=bw+'px';row.appendChild(d)}});
   k.appendChild(row)}
  $('pmo').textContent='ド'+S.oct;$('pmr').textContent='段：'+(+S.pmr?S.pmr:'自動');$('pmj').setAttribute('aria-pressed',!!S.pmreal);$('pmh').setAttribute('aria-pressed',!!S.hold)}
 function pmShow(on){const pm=$('pm');pm.hidden=!on;if(on){buildPm();paintKeys();fitText();$('pmback').focus({preventScroll:true})}else{/* 押したまま閉じても音が残らないよう、指で押していた音を離す */[...down.keys()].filter(x=>String(x)[0]==='p').forEach(lift);$('pmgo').focus({preventScroll:true})}}
