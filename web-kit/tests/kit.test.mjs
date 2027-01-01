@@ -58,7 +58,7 @@ for (const t of TEMPLATES) {
     }
     // 構造化データ（JSON-LD）
     const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(home)[1]);
-    assert.equal(ld["@type"], "MusicSchool");
+    assert.equal(ld["@type"], "LocalBusiness");
     assert.equal(ld.address.addressRegion, "架空県");
     // 404 は検索に載せない
     assert.match(fs.readFileSync(path.join(out, "404.html"), "utf8"), /noindex/);

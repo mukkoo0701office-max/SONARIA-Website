@@ -205,7 +205,7 @@ export const it: Dictionary = {
       lessons: { title: "Lezioni", body: "Lezioni di violino per bambini e adulti, a Unoki (Ota-ku, Tokyo) o a casa tua." },
       recording: { title: "Registrazione", body: "Violino dal vivo per canzoni, video e musica di sottofondo, registrato a distanza tramite scambio di file." },
       performance: { title: "Esibizioni", body: "Esibizioni dal vivo per concerti, eventi e cerimonie." },
-      web: { title: "Realizzazione di siti web", body: "Siti web per musicisti, insegnanti privati, negozi di strumenti e piccole attività. Prova gratis tre modelli (pagina in inglese)." },
+      web: { title: "Realizzazione di siti web", body: "Siti web per musicisti, insegnanti privati, negozi di strumenti e altre piccole attività. Prova gratis tre modelli (pagina in inglese)." },
     },
   },
   scores: {

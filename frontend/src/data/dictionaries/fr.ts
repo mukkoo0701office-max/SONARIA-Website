@@ -205,7 +205,7 @@ export const fr: Dictionary = {
       lessons: { title: "Cours", body: "Cours de violon pour enfants et adultes, à Unoki (Ota-ku, Tokyo) ou à votre domicile." },
       recording: { title: "Enregistrement", body: "Violon live pour chansons, vidéos et musique d’ambiance, enregistré à distance par échange de fichiers." },
       performance: { title: "Prestations", body: "Prestations live pour concerts, événements et cérémonies." },
-      web: { title: "Création de sites web", body: "Sites web pour musiciens, professeurs particuliers, magasins d’instruments et petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
+      web: { title: "Création de sites web", body: "Sites web pour musiciens, professeurs particuliers, magasins d’instruments et autres petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
     },
   },
   scores: {

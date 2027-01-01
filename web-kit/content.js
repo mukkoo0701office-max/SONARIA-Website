@@ -29,7 +29,7 @@ export default {
     description: "架空県こもれび市にある、3歳から大人まで通えるピアノとヴァイオリンの個人レッスンです。", // 事業の説明（検索エンジン向けの情報に使います）
     siteUrl: "", // 公開する URL。例: "https://example.jp/"。決まるまでは "" のまま（sitemap.xml は作られません）
     lang: "ja", // "ja"（日本語）か "en"（英語）
-    businessType: "MusicSchool", // 業種（検索エンジン向け）。迷ったら "LocalBusiness"。例: "HairSalon"・"CafeOrCoffeeShop"・"Store"
+    businessType: "LocalBusiness", // 業種（検索エンジン向け）。迷ったら "LocalBusiness"。例: "HairSalon"・"CafeOrCoffeeShop"・"Store"
     ogImage: "", // SNS で共有したときの写真。"" ならホームの最初の写真を使います
     favicon: "", // ブラウザのタブに出る小さな画像（例: "images/favicon.png"）。不要なら ""
     footerNote: "はじめての楽器でも大丈夫。一人ひとりのペースに合わせたレッスンをしています。", // ページの最下部に出る一言
