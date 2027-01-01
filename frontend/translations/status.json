@@ -11939,6 +11939,650 @@
       "source": "workText:popper-three-pieces-op11",
       "sourceHash": "0670a546d99df41b",
       "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-pezzo-capriccioso-op62",
+      "locale": "de",
+      "source": "workText:tchaikovsky-pezzo-capriccioso-op62",
+      "sourceHash": "455d23e7e2332881",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-pezzo-capriccioso-op62",
+      "locale": "fr",
+      "source": "workText:tchaikovsky-pezzo-capriccioso-op62",
+      "sourceHash": "455d23e7e2332881",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-pezzo-capriccioso-op62",
+      "locale": "es",
+      "source": "workText:tchaikovsky-pezzo-capriccioso-op62",
+      "sourceHash": "455d23e7e2332881",
+      "status": "published"
+    },
+    {
+      "id": "work:tchaikovsky-pezzo-capriccioso-op62",
+      "locale": "it",
+      "source": "workText:tchaikovsky-pezzo-capriccioso-op62",
+      "sourceHash": "455d23e7e2332881",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-chant-du-menestrel-op71",
+      "locale": "de",
+      "source": "workText:glazunov-chant-du-menestrel-op71",
+      "sourceHash": "7dd731790dc0f21a",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-chant-du-menestrel-op71",
+      "locale": "fr",
+      "source": "workText:glazunov-chant-du-menestrel-op71",
+      "sourceHash": "7dd731790dc0f21a",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-chant-du-menestrel-op71",
+      "locale": "es",
+      "source": "workText:glazunov-chant-du-menestrel-op71",
+      "sourceHash": "7dd731790dc0f21a",
+      "status": "published"
+    },
+    {
+      "id": "work:glazunov-chant-du-menestrel-op71",
+      "locale": "it",
+      "source": "workText:glazunov-chant-du-menestrel-op71",
+      "sourceHash": "7dd731790dc0f21a",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-papillon-op77",
+      "locale": "de",
+      "source": "workText:faure-papillon-op77",
+      "sourceHash": "474a96b100fd0456",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-papillon-op77",
+      "locale": "fr",
+      "source": "workText:faure-papillon-op77",
+      "sourceHash": "474a96b100fd0456",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-papillon-op77",
+      "locale": "es",
+      "source": "workText:faure-papillon-op77",
+      "sourceHash": "474a96b100fd0456",
+      "status": "published"
+    },
+    {
+      "id": "work:faure-papillon-op77",
+      "locale": "it",
+      "source": "workText:faure-papillon-op77",
+      "sourceHash": "474a96b100fd0456",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-ballade-et-polonaise-op38",
+      "locale": "de",
+      "source": "workText:vieuxtemps-ballade-et-polonaise-op38",
+      "sourceHash": "3f076645086fa465",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-ballade-et-polonaise-op38",
+      "locale": "fr",
+      "source": "workText:vieuxtemps-ballade-et-polonaise-op38",
+      "sourceHash": "3f076645086fa465",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-ballade-et-polonaise-op38",
+      "locale": "es",
+      "source": "workText:vieuxtemps-ballade-et-polonaise-op38",
+      "sourceHash": "3f076645086fa465",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-ballade-et-polonaise-op38",
+      "locale": "it",
+      "source": "workText:vieuxtemps-ballade-et-polonaise-op38",
+      "sourceHash": "3f076645086fa465",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-la-capricieuse-op17",
+      "locale": "de",
+      "source": "workText:elgar-la-capricieuse-op17",
+      "sourceHash": "29bc99c0630de0a0",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-la-capricieuse-op17",
+      "locale": "fr",
+      "source": "workText:elgar-la-capricieuse-op17",
+      "sourceHash": "29bc99c0630de0a0",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-la-capricieuse-op17",
+      "locale": "es",
+      "source": "workText:elgar-la-capricieuse-op17",
+      "sourceHash": "29bc99c0630de0a0",
+      "status": "published"
+    },
+    {
+      "id": "work:elgar-la-capricieuse-op17",
+      "locale": "it",
+      "source": "workText:elgar-la-capricieuse-op17",
+      "sourceHash": "29bc99c0630de0a0",
+      "status": "published"
+    },
+    {
+      "id": "work:svendsen-romance-op26",
+      "locale": "de",
+      "source": "workText:svendsen-romance-op26",
+      "sourceHash": "f90bde62882ce84e",
+      "status": "published"
+    },
+    {
+      "id": "work:svendsen-romance-op26",
+      "locale": "fr",
+      "source": "workText:svendsen-romance-op26",
+      "sourceHash": "f90bde62882ce84e",
+      "status": "published"
+    },
+    {
+      "id": "work:svendsen-romance-op26",
+      "locale": "es",
+      "source": "workText:svendsen-romance-op26",
+      "sourceHash": "f90bde62882ce84e",
+      "status": "published"
+    },
+    {
+      "id": "work:svendsen-romance-op26",
+      "locale": "it",
+      "source": "workText:svendsen-romance-op26",
+      "sourceHash": "f90bde62882ce84e",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-spanish-dances-op23",
+      "locale": "de",
+      "source": "workText:sarasate-spanish-dances-op23",
+      "sourceHash": "44f3666d3f634421",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-spanish-dances-op23",
+      "locale": "fr",
+      "source": "workText:sarasate-spanish-dances-op23",
+      "sourceHash": "44f3666d3f634421",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-spanish-dances-op23",
+      "locale": "es",
+      "source": "workText:sarasate-spanish-dances-op23",
+      "sourceHash": "44f3666d3f634421",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-spanish-dances-op23",
+      "locale": "it",
+      "source": "workText:sarasate-spanish-dances-op23",
+      "sourceHash": "44f3666d3f634421",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-vito-op26-1",
+      "locale": "de",
+      "source": "workText:sarasate-vito-op26-1",
+      "sourceHash": "cc867f81827d8c72",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-vito-op26-1",
+      "locale": "fr",
+      "source": "workText:sarasate-vito-op26-1",
+      "sourceHash": "cc867f81827d8c72",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-vito-op26-1",
+      "locale": "es",
+      "source": "workText:sarasate-vito-op26-1",
+      "sourceHash": "cc867f81827d8c72",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-vito-op26-1",
+      "locale": "it",
+      "source": "workText:sarasate-vito-op26-1",
+      "sourceHash": "cc867f81827d8c72",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-habanera-op26-2",
+      "locale": "de",
+      "source": "workText:sarasate-habanera-op26-2",
+      "sourceHash": "f00336ff6e7322f6",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-habanera-op26-2",
+      "locale": "fr",
+      "source": "workText:sarasate-habanera-op26-2",
+      "sourceHash": "f00336ff6e7322f6",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-habanera-op26-2",
+      "locale": "es",
+      "source": "workText:sarasate-habanera-op26-2",
+      "sourceHash": "f00336ff6e7322f6",
+      "status": "published"
+    },
+    {
+      "id": "work:sarasate-habanera-op26-2",
+      "locale": "it",
+      "source": "workText:sarasate-habanera-op26-2",
+      "sourceHash": "f00336ff6e7322f6",
+      "status": "published"
+    },
+    {
+      "id": "work:ernst-elegie-op10",
+      "locale": "de",
+      "source": "workText:ernst-elegie-op10",
+      "sourceHash": "04c24c6063c6e729",
+      "status": "published"
+    },
+    {
+      "id": "work:ernst-elegie-op10",
+      "locale": "fr",
+      "source": "workText:ernst-elegie-op10",
+      "sourceHash": "04c24c6063c6e729",
+      "status": "published"
+    },
+    {
+      "id": "work:ernst-elegie-op10",
+      "locale": "es",
+      "source": "workText:ernst-elegie-op10",
+      "sourceHash": "04c24c6063c6e729",
+      "status": "published"
+    },
+    {
+      "id": "work:ernst-elegie-op10",
+      "locale": "it",
+      "source": "workText:ernst-elegie-op10",
+      "sourceHash": "04c24c6063c6e729",
+      "status": "published"
+    },
+    {
+      "id": "work:paganini-moses-fantasy",
+      "locale": "de",
+      "source": "workText:paganini-moses-fantasy",
+      "sourceHash": "c461ad09d1c80be3",
+      "status": "published"
+    },
+    {
+      "id": "work:paganini-moses-fantasy",
+      "locale": "fr",
+      "source": "workText:paganini-moses-fantasy",
+      "sourceHash": "c461ad09d1c80be3",
+      "status": "published"
+    },
+    {
+      "id": "work:paganini-moses-fantasy",
+      "locale": "es",
+      "source": "workText:paganini-moses-fantasy",
+      "sourceHash": "c461ad09d1c80be3",
+      "status": "published"
+    },
+    {
+      "id": "work:paganini-moses-fantasy",
+      "locale": "it",
+      "source": "workText:paganini-moses-fantasy",
+      "sourceHash": "c461ad09d1c80be3",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-fantasia-appassionata-op35",
+      "locale": "de",
+      "source": "workText:vieuxtemps-fantasia-appassionata-op35",
+      "sourceHash": "ccb77adab732d13e",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-fantasia-appassionata-op35",
+      "locale": "fr",
+      "source": "workText:vieuxtemps-fantasia-appassionata-op35",
+      "sourceHash": "ccb77adab732d13e",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-fantasia-appassionata-op35",
+      "locale": "es",
+      "source": "workText:vieuxtemps-fantasia-appassionata-op35",
+      "sourceHash": "ccb77adab732d13e",
+      "status": "published"
+    },
+    {
+      "id": "work:vieuxtemps-fantasia-appassionata-op35",
+      "locale": "it",
+      "source": "workText:vieuxtemps-fantasia-appassionata-op35",
+      "sourceHash": "ccb77adab732d13e",
+      "status": "published"
+    },
+    {
+      "id": "work:fiocco-pieces-violin-piano-bent-oneill",
+      "locale": "de",
+      "source": "workText:fiocco-pieces-violin-piano-bent-oneill",
+      "sourceHash": "c8ab67420c20bfdf",
+      "status": "published"
+    },
+    {
+      "id": "work:fiocco-pieces-violin-piano-bent-oneill",
+      "locale": "fr",
+      "source": "workText:fiocco-pieces-violin-piano-bent-oneill",
+      "sourceHash": "c8ab67420c20bfdf",
+      "status": "published"
+    },
+    {
+      "id": "work:fiocco-pieces-violin-piano-bent-oneill",
+      "locale": "es",
+      "source": "workText:fiocco-pieces-violin-piano-bent-oneill",
+      "sourceHash": "c8ab67420c20bfdf",
+      "status": "published"
+    },
+    {
+      "id": "work:fiocco-pieces-violin-piano-bent-oneill",
+      "locale": "it",
+      "source": "workText:fiocco-pieces-violin-piano-bent-oneill",
+      "sourceHash": "c8ab67420c20bfdf",
+      "status": "published"
+    },
+    {
+      "id": "work:veracini-violin-sonata-op2-8",
+      "locale": "de",
+      "source": "workText:veracini-violin-sonata-op2-8",
+      "sourceHash": "3236810ec868f151",
+      "status": "published"
+    },
+    {
+      "id": "work:veracini-violin-sonata-op2-8",
+      "locale": "fr",
+      "source": "workText:veracini-violin-sonata-op2-8",
+      "sourceHash": "3236810ec868f151",
+      "status": "published"
+    },
+    {
+      "id": "work:veracini-violin-sonata-op2-8",
+      "locale": "es",
+      "source": "workText:veracini-violin-sonata-op2-8",
+      "sourceHash": "3236810ec868f151",
+      "status": "published"
+    },
+    {
+      "id": "work:veracini-violin-sonata-op2-8",
+      "locale": "it",
+      "source": "workText:veracini-violin-sonata-op2-8",
+      "sourceHash": "3236810ec868f151",
+      "status": "published"
+    },
+    {
+      "id": "work:eccles-sonata-g-minor",
+      "locale": "de",
+      "source": "workText:eccles-sonata-g-minor",
+      "sourceHash": "752f2408dfc3ccaf",
+      "status": "published"
+    },
+    {
+      "id": "work:eccles-sonata-g-minor",
+      "locale": "fr",
+      "source": "workText:eccles-sonata-g-minor",
+      "sourceHash": "752f2408dfc3ccaf",
+      "status": "published"
+    },
+    {
+      "id": "work:eccles-sonata-g-minor",
+      "locale": "es",
+      "source": "workText:eccles-sonata-g-minor",
+      "sourceHash": "752f2408dfc3ccaf",
+      "status": "published"
+    },
+    {
+      "id": "work:eccles-sonata-g-minor",
+      "locale": "it",
+      "source": "workText:eccles-sonata-g-minor",
+      "sourceHash": "752f2408dfc3ccaf",
+      "status": "published"
+    },
+    {
+      "id": "work:godard-berceuse-de-jocelyn",
+      "locale": "de",
+      "source": "workText:godard-berceuse-de-jocelyn",
+      "sourceHash": "b3d0051fff42bd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:godard-berceuse-de-jocelyn",
+      "locale": "fr",
+      "source": "workText:godard-berceuse-de-jocelyn",
+      "sourceHash": "b3d0051fff42bd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:godard-berceuse-de-jocelyn",
+      "locale": "es",
+      "source": "workText:godard-berceuse-de-jocelyn",
+      "sourceHash": "b3d0051fff42bd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:godard-berceuse-de-jocelyn",
+      "locale": "it",
+      "source": "workText:godard-berceuse-de-jocelyn",
+      "sourceHash": "b3d0051fff42bd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:marais-rondeau-d-minor",
+      "locale": "de",
+      "source": "workText:marais-rondeau-d-minor",
+      "sourceHash": "6a86b9b9af813708",
+      "status": "published"
+    },
+    {
+      "id": "work:marais-rondeau-d-minor",
+      "locale": "fr",
+      "source": "workText:marais-rondeau-d-minor",
+      "sourceHash": "6a86b9b9af813708",
+      "status": "published"
+    },
+    {
+      "id": "work:marais-rondeau-d-minor",
+      "locale": "es",
+      "source": "workText:marais-rondeau-d-minor",
+      "sourceHash": "6a86b9b9af813708",
+      "status": "published"
+    },
+    {
+      "id": "work:marais-rondeau-d-minor",
+      "locale": "it",
+      "source": "workText:marais-rondeau-d-minor",
+      "sourceHash": "6a86b9b9af813708",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-serenade-op54-2",
+      "locale": "de",
+      "source": "workText:popper-serenade-op54-2",
+      "sourceHash": "02babb85b7c1428a",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-serenade-op54-2",
+      "locale": "fr",
+      "source": "workText:popper-serenade-op54-2",
+      "sourceHash": "02babb85b7c1428a",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-serenade-op54-2",
+      "locale": "es",
+      "source": "workText:popper-serenade-op54-2",
+      "sourceHash": "02babb85b7c1428a",
+      "status": "published"
+    },
+    {
+      "id": "work:popper-serenade-op54-2",
+      "locale": "it",
+      "source": "workText:popper-serenade-op54-2",
+      "sourceHash": "02babb85b7c1428a",
+      "status": "published"
+    },
+    {
+      "id": "work:romberg-cello-concerto-2-op3",
+      "locale": "de",
+      "source": "workText:romberg-cello-concerto-2-op3",
+      "sourceHash": "096c91f220987911",
+      "status": "published"
+    },
+    {
+      "id": "work:romberg-cello-concerto-2-op3",
+      "locale": "fr",
+      "source": "workText:romberg-cello-concerto-2-op3",
+      "sourceHash": "096c91f220987911",
+      "status": "published"
+    },
+    {
+      "id": "work:romberg-cello-concerto-2-op3",
+      "locale": "es",
+      "source": "workText:romberg-cello-concerto-2-op3",
+      "sourceHash": "096c91f220987911",
+      "status": "published"
+    },
+    {
+      "id": "work:romberg-cello-concerto-2-op3",
+      "locale": "it",
+      "source": "workText:romberg-cello-concerto-2-op3",
+      "sourceHash": "096c91f220987911",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-introduction-polonaise-brillante-op3",
+      "locale": "de",
+      "source": "workText:chopin-introduction-polonaise-brillante-op3",
+      "sourceHash": "155b84f2ff4b42f8",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-introduction-polonaise-brillante-op3",
+      "locale": "fr",
+      "source": "workText:chopin-introduction-polonaise-brillante-op3",
+      "sourceHash": "155b84f2ff4b42f8",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-introduction-polonaise-brillante-op3",
+      "locale": "es",
+      "source": "workText:chopin-introduction-polonaise-brillante-op3",
+      "sourceHash": "155b84f2ff4b42f8",
+      "status": "published"
+    },
+    {
+      "id": "work:chopin-introduction-polonaise-brillante-op3",
+      "locale": "it",
+      "source": "workText:chopin-introduction-polonaise-brillante-op3",
+      "sourceHash": "155b84f2ff4b42f8",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-lied-ohne-worte-op109",
+      "locale": "de",
+      "source": "workText:mendelssohn-lied-ohne-worte-op109",
+      "sourceHash": "2bd3a2b6632fd6ab",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-lied-ohne-worte-op109",
+      "locale": "fr",
+      "source": "workText:mendelssohn-lied-ohne-worte-op109",
+      "sourceHash": "2bd3a2b6632fd6ab",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-lied-ohne-worte-op109",
+      "locale": "es",
+      "source": "workText:mendelssohn-lied-ohne-worte-op109",
+      "sourceHash": "2bd3a2b6632fd6ab",
+      "status": "published"
+    },
+    {
+      "id": "work:mendelssohn-lied-ohne-worte-op109",
+      "locale": "it",
+      "source": "workText:mendelssohn-lied-ohne-worte-op109",
+      "sourceHash": "2bd3a2b6632fd6ab",
+      "status": "published"
+    },
+    {
+      "id": "work:joachim-hebrew-melodies-op9",
+      "locale": "de",
+      "source": "workText:joachim-hebrew-melodies-op9",
+      "sourceHash": "a2a443a7ee9ecd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:joachim-hebrew-melodies-op9",
+      "locale": "fr",
+      "source": "workText:joachim-hebrew-melodies-op9",
+      "sourceHash": "a2a443a7ee9ecd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:joachim-hebrew-melodies-op9",
+      "locale": "es",
+      "source": "workText:joachim-hebrew-melodies-op9",
+      "sourceHash": "a2a443a7ee9ecd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:joachim-hebrew-melodies-op9",
+      "locale": "it",
+      "source": "workText:joachim-hebrew-melodies-op9",
+      "sourceHash": "a2a443a7ee9ecd5b",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-traumerei-op15-7",
+      "locale": "de",
+      "source": "workText:schumann-traumerei-op15-7",
+      "sourceHash": "11226306ba47d05e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-traumerei-op15-7",
+      "locale": "fr",
+      "source": "workText:schumann-traumerei-op15-7",
+      "sourceHash": "11226306ba47d05e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-traumerei-op15-7",
+      "locale": "es",
+      "source": "workText:schumann-traumerei-op15-7",
+      "sourceHash": "11226306ba47d05e",
+      "status": "published"
+    },
+    {
+      "id": "work:schumann-traumerei-op15-7",
+      "locale": "it",
+      "source": "workText:schumann-traumerei-op15-7",
+      "sourceHash": "11226306ba47d05e",
+      "status": "published"
     }
   ]
 }
