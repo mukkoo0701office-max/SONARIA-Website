@@ -428,7 +428,7 @@
    "genre": "piece",
    "era": "baroque",
    "publishedAt": "2026-11-27",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2027-01-02",
    "editions": [
     {
      "id": "old-site",
@@ -474,7 +474,8 @@
        "filename": "J.S.バッハ：G線上のアリア#Va.pdf",
        "sha256": "a31937f4e0642daff817d0847a347bc86e23e4e94a1945e50c61db7ce8e18759",
        "pages": 1,
-       "bytes": 67080
+       "bytes": 67080,
+       "rebuild": "2027-01-02-restore"
       },
       {
        "id": "cello",
@@ -483,7 +484,8 @@
        "filename": "J.S.バッハ：G線上のアリア#Vc.pdf",
        "sha256": "c7cc6559fa7222589038a83da105bcaa10d235e872ab66c6abfd21272741998c",
        "pages": 1,
-       "bytes": 69030
+       "bytes": 69030,
+       "rebuild": "2027-01-02-restore"
       },
       {
        "id": "score",
@@ -496,6 +498,150 @@
       }
      ],
      "oldSiteUrl": "http://www.mukkoo0701music.jp/2013/02/04/j-s-%E3%83%90%E3%83%83%E3%83%8F-g%E7%B7%9A%E4%B8%8A%E3%81%AE%E3%82%A2%E3%83%AA%E3%82%A2/"
+    },
+    {
+     "id": "imslp-187115",
+     "label": {
+      "ja": "C. F. Peters「Klassische Stücke」版（ヘルマン編）のヴァイオリンとピアノ",
+      "en": "C. F. Peters, Klassische Stücke (arr. Hermann): violin and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "187115",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/187115",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: C. F. Peters「Klassische Stücke」第4巻、Plate 7308",
+       "出版年の見当: 同じ C. F. Peters の近い番号 Plate 7193（ベートーヴェン「ロマンス」のヴィオラ版、IMSLP #29964）を IMSLP は ca.1888 としているので、1888 年ごろの版とみた（見当）",
+       "編曲: フリードリヒ・ヘルマン（1907 年没）",
+       "IMSLP ファイル番号: #185748, #187115",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano",
+       "part": "piano",
+       "label": {
+        "ja": "Vn & Pf",
+        "en": "Vn & Pf"
+       },
+       "intake_file": "IMSLP187115-PMLP100008-KS_4_Bach_psc_PDF.pdf",
+       "sha256": "ab348480d48b05e8b1c2f7c9aecfffff323f5d08d6e693e104beb539e862f108",
+       "pages": 2,
+       "imslpFileId": "187115"
+      },
+      {
+       "id": "violin",
+       "part": "violin",
+       "intake_file": "IMSLP185748-PMLP100008-Bach_air_vl_PDF.pdf",
+       "sha256": "e81814eac44d686c3fd7ed7e88afe63df9740c5a5c3e134fb136181d1208c3da",
+       "pages": 1,
+       "imslpFileId": "185748"
+      }
+     ],
+     "arrangement": "violin-piano"
+    },
+    {
+     "id": "imslp-320110",
+     "label": {
+      "ja": "Carl Fischer 版（ヴィルヘルミ、パゲルス編）のヴィオラとピアノ",
+      "en": "Carl Fischer (arr. Wilhelmj and Pagels): viola and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "320110",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/320110",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Carl Fischer 1912・1914、Plate 5485・18040",
+       "1 ページ目の表記: Copyright MCMXIV by Carl Fischer, New York（1914）",
+       "編曲: アウグスト・ヴィルヘルミ（1908 年没）、パゲルス（1942 年没）",
+       "IMSLP の 1 ファイル（3 ページ）を、ピアノ譜（1〜2 ページ）とヴィオラ・パート（3 ページ）に分けた",
+       "IMSLP ファイル番号: #320110",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-320110",
+       "part": "piano",
+       "label": {
+        "ja": "Va & Pf",
+        "en": "Va & Pf"
+       },
+       "intake_file": "IMSLP320110-PMLP100008-Bach_Air_Wil_Pag426_piano.pdf",
+       "sha256": "ab3398060adebd157b798b0adb34c782ec33b6b021fae9507e58358ac6572f06",
+       "pages": 2,
+       "imslpFileId": "320110"
+      },
+      {
+       "id": "viola-320110",
+       "part": "viola",
+       "intake_file": "IMSLP320110-PMLP100008-Bach_Air_Wil_Pag426_viola.pdf",
+       "sha256": "93c3de10ac6311046cf6a0a5587a8e3e7a7b274a7f7f56371eb726d5889ad1f0",
+       "pages": 1,
+       "imslpFileId": "320110"
+      }
+     ],
+     "arrangement": "viola-piano"
+    },
+    {
+     "id": "imslp-731997",
+     "label": {
+      "ja": "J. André「Perles Musicales」版（ポッパー編）のチェロとピアノ",
+      "en": "J. André, Perles Musicales (arr. Popper): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "731997",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/731997",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: André「Perles Musicales」No. 21、1911、Plate 16483",
+       "編曲: ダーヴィト・ポッパー（1913 年没）",
+       "カラー（グレー）のスキャンを白黒に直した（clean_scan.py、2027-01-02）",
+       "IMSLP の 1 ファイル（6 ページ）を、ピアノ譜（扉を含む 1〜3 ページ）とチェロ・パート（5 ページ）に分けた。シリーズの表紙（4 ページ目）と裏表紙（6 ページ目）は外した",
+       "IMSLP ファイル番号: #731997",
+       "ピアノ譜は灰色のスキャンで線が薄く、白黒に直したうえで濃さを上げた（音符・記号が欠けていないことを直す前と後で見比べた）",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-731997",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP731997-PMLP100008-Perles_21_Bach_Arie_ed_piano.pdf",
+       "sha256": "aa63b964a32bccced270bb1ace9b51407d906d83996e4e2318d348ad0e872cab",
+       "pages": 3,
+       "imslpFileId": "731997"
+      },
+      {
+       "id": "cello-731997",
+       "part": "cello",
+       "intake_file": "IMSLP731997-PMLP100008-Perles_21_Bach_Arie_ed_cello.pdf",
+       "sha256": "8d12e2a177043ba4bffc617eebb00a8b0d23ce5dfe0cd33d98c410c52520a428",
+       "pages": 1,
+       "imslpFileId": "731997"
+      }
+     ],
+     "arrangement": "cello-piano"
     }
    ],
    "key": {
@@ -14585,7 +14731,7 @@
    "genre": "piece",
    "era": "romantic",
    "publishedAt": "2026-11-27",
-   "updatedAt": "2026-11-27",
+   "updatedAt": "2027-01-02",
    "editions": [
     {
      "id": "old-site",
@@ -14621,10 +14767,58 @@
        "filename": "シューベルト_アヴェマリア_ピアノ譜.pdf",
        "sha256": "77fb831ffb40307543c211e18f061c0011184389c3ff03ecaa36be6c674da1a7",
        "pages": 3,
-       "bytes": 681885
+       "bytes": 681885,
+       "rebuild": "2027-01-02-restore"
       }
      ],
      "oldSiteUrl": "https://www.mukkoo0701music.jp/schubert-ave-maria/"
+    },
+    {
+     "id": "imslp-25364",
+     "label": {
+      "ja": "Bosworth「Morceaux Célèbres」版（ゴルターマン編）のチェロとピアノ",
+      "en": "Bosworth, Morceaux Célèbres (arr. Goltermann): cello and piano"
+     },
+     "source": {
+      "type": "imslp",
+      "imslpFileId": "25364",
+      "url": "https://imslp.org/wiki/Special:ReverseLookup/25364",
+      "note": null
+     },
+     "rights": {
+      "status": "pending",
+      "basis": "権利確認前（運営者が公開前に確認する）",
+      "evidence": [
+       "出版情報（候補の記録）: Bosworth No. 236、1899、Plate 863・4311",
+       "編曲: ゲオルク・ゴルターマン（1898 年没）",
+       "IMSLP の 1 ファイル（4 ページ）を、ピアノ譜（表紙を含む 1〜3 ページ）とチェロ・パート（4 ページ）に分けた",
+       "IMSLP ファイル番号: #25364",
+       "管理人が IMSLP からブラウザで取得（2027-01-02 に受け取り）"
+      ]
+     },
+     "assets": [
+      {
+       "id": "piano-25364",
+       "part": "piano",
+       "label": {
+        "ja": "Vc & Pf",
+        "en": "Vc & Pf"
+       },
+       "intake_file": "IMSLP25364-PMLP16143-Schubert_Ave_Maria_Cello_Piano_piano.pdf",
+       "sha256": "52cba06abeff47ae7d291f9de8737d10e5df1a5fd727fd432ad5d52249495994",
+       "pages": 3,
+       "imslpFileId": "25364"
+      },
+      {
+       "id": "cello",
+       "part": "cello",
+       "intake_file": "IMSLP25364-PMLP16143-Schubert_Ave_Maria_Cello_Piano_cello.pdf",
+       "sha256": "536a7379a76946c01fde68514be417ee2a59e5d9d63f3f9763f6910a05157498",
+       "pages": 1,
+       "imslpFileId": "25364"
+      }
+     ],
+     "arrangement": "cello-piano"
     }
    ],
    "key": {

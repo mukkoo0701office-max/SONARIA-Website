@@ -80,7 +80,12 @@ test("候補: ひらがな・ブ表記・英語名・作品番号でも当たる
   assert.equal(suggest("しょぱん", works, composers, "ja").composers[0]?.id, "chopin");
   assert.equal(suggest("ベートーベン", works, composers, "ja").composers[0]?.id, "beethoven");
   assert.equal(suggest("chopin", works, composers, "en").composers[0]?.id, "chopin");
-  assert.ok(suggest("op.23", works, composers, "ja").works.some((w) => w.title.startsWith("バラード第1番")));
+  // 2027-01-02: Op.23 の作品が 9 曲に増え、候補（6 件まで）に全部は出なくなったので、作曲家と合わせて打ったときで確かめる。
+  // 番号だけのときも、出る候補はどれも Op.23 の作品であること
+  assert.ok(suggest("ショパン op.23", works, composers, "ja").works.some((w) => w.title.startsWith("バラード第1番")));
+  const op23 = new Set(catalog.filter((w) => (w.catalog ?? []).some((c) => c.type === "op" && /^23(?:\b|-)/.test(c.value))).map((w) => w.id));
+  const hits = suggest("op.23", works, composers, "ja").works;
+  assert.ok(hits.length > 0 && hits.every((w) => op23.has(w.slug)), hits.map((w) => w.slug).join(","));
 });
 
 test("候補: 何も当たらないときは「もしかして」", () => {
