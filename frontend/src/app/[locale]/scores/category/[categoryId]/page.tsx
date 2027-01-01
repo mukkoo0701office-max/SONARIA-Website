@@ -103,7 +103,7 @@ export default async function CategoryPage({ params }: Props) {
       <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.9]">{tr(cat.intro, locale)}</p>
 
       {picks.map((p) => (
-        <section key={p.id} aria-labelledby={`pick-${p.id}`} className="mt-6">
+        <section key={p.id} aria-labelledby={`pick-${p.id}`} className="mt-4 rounded-card border border-line bg-card px-[17px] pb-2 pt-4">
           <h2 id={`pick-${p.id}`} className="text-[15px] font-bold">
             {tr(p.heading, locale)}
           </h2>
