@@ -176,6 +176,15 @@ export const de: Dictionary = {
     noneYetBody: "Wir tragen Studierende und Absolventen von Musikhochschulen nach Prüfung ihrer Angaben ein. Die Einträge erscheinen, sobald genügend Lehrkräfte bereit sind; danach können Sie nach Instrument, Region und Unterrichtsform suchen.",
   },
   homeTuner: { body: "Ein Referenzton zum Stimmen und Tempi von 30 bis 300 BPM. Kostenlos im Browser, ohne Anmeldung.", cta: "Ausprobieren" },
+  inventions: {
+    heading: "Erfindungen",
+    lead: "Klang-Apps und Werkzeuge vom Kurator. Einfach öffnen und direkt im Browser nutzen.",
+    items: {
+      pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Fünf Frösche hüpfen, und Musik entsteht (App auf Japanisch).", cta: "Spielen", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: fünf Frösche hüpfen nachts am Wasser" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Offbeats üben mit sechs Fröschen (App auf Japanisch).", cta: "Ausprobieren", thumb: "Pyoko Metro", alt: "Pyoko Metro: sechs hüpfende Frösche, je einer pro Notenwert" },
+      metronome: { title: "Metronom", catchCopy: "Tempi von 30 bis 300 BPM, dazu ein Referenzton zum Stimmen.", cta: "Ausprobieren", thumb: "Metronom", alt: "Metronom mit der Tempoanzeige 120" },
+    },
+  },
   homePickups: {
     music: { heading: "Musik-Services", lead: "Unterricht, Fingersätze, Aufnahmen und Auftritte" },
     web: { heading: "Web & KI", lead: "Websites und digitale Werkzeuge" },

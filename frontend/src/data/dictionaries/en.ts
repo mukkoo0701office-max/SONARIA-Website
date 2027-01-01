@@ -176,6 +176,15 @@ export const en: Dictionary = {
     noneYetBody: "We list current students and graduates of music universities after reviewing their registration. Listings start once enough teachers are ready; you will then be able to search by instrument, area and lesson format.",
   },
   homeTuner: { body: "A reference tone for tuning, and tempos from 30 to 300 BPM. Free in your browser, no sign-up needed.", cta: "Try it" },
+  inventions: {
+    heading: "Inventions",
+    lead: "Sound apps and tools made by the curator. Open one and use it right in your browser.",
+    items: {
+      pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Five frogs hop and a tune forms by the water (app in Japanese).", cta: "Play", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: five frogs hopping by the water at night" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Practice offbeats with six hopping frogs (app in Japanese).", cta: "Try it", thumb: "Pyoko Metro", alt: "Pyoko Metro: six frogs hopping, one for each note value" },
+      metronome: { title: "Metronome", catchCopy: "Tempos from 30 to 300 BPM, plus a reference tone for tuning.", cta: "Try it", thumb: "Metronome", alt: "Metronome screen showing a tempo of 120" },
+    },
+  },
   homePickups: {
     music: { heading: "Music services", lead: "Lessons, fingering, recording and performances" },
     web: { heading: "Web & AI", lead: "Websites and digital tools for your business" },

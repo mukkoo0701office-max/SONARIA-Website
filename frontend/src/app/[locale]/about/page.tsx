@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { aboutLd, curatorPersonLd } from "@/lib/structuredData";
 import JsonLd from "@/components/seo/JsonLd";
@@ -6,6 +7,7 @@ import Link from "next/link";
 import BlogTeaser from "@/components/blog/BlogTeaser";
 import PageHero from "@/components/layout/PageHero";
 import CuratorChannels from "@/components/profile/CuratorChannels";
+import InventionCarousel from "@/components/profile/InventionCarousel";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { blogCopy, blogPaths, hasBlog } from "@/data/blog";
 import { businessLocale, businessPaths } from "@/data/business";
@@ -39,7 +41,7 @@ export default async function AboutPage({ params }: Props) {
     <>
       <JsonLd data={aboutLd(locale, pagePaths.about, t.body)} />
       <JsonLd data={curatorPersonLd(locale, pagePaths.about, profile.sections[0].heading, profile.sections[0].paragraphs?.[0] ?? profile.lead, curatorPortrait.src)} />
-      <PageHero image={pageBanners.about} alt="" title={t.headline} lead={t.body}>
+      <PageHero image={pageBanners.about} alt="" title={t.headline} lead={t.body} bleed>
         <section id="curator" aria-labelledby="curator-heading" className="mt-10 scroll-mt-32 border-t border-line pt-8">
           <h2 id="curator-heading" data-reveal="" className="heading-rule text-xl font-bold leading-snug text-navy sm:text-2xl">
             {dict.pages.profile}
@@ -61,26 +63,39 @@ export default async function AboutPage({ params }: Props) {
             loading="lazy"
             className="mt-6 w-full max-w-[280px] rounded-card border border-line object-cover sm:float-right sm:mb-4 sm:ml-6 sm:w-[240px]"
           />
-          {profile.sections.map((section) => {
+          {profile.sections.map((section, i) => {
             // 経歴・所属・主な参加作品は、実績の台帳（data/achievements.json）から出す（2026-12-13）
             const items = section.ledger ? profileLedgerItems(section.ledger, locale) : section.items;
             return (
-              <section key={section.heading} className="mt-8">
-                <h3 data-reveal="" className="heading-rule text-base font-bold leading-snug text-navy sm:text-lg">{section.heading}</h3>
-                {section.paragraphs?.map((p) => (
-                  <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
-                    {p}
-                  </p>
-                ))}
-                {items && items.length > 0 && (
-                  <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed sm:text-[15px]">
-                    {items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+              <Fragment key={section.heading}>
+                <section className="mt-8">
+                  <h3 data-reveal="" className="heading-rule text-base font-bold leading-snug text-navy sm:text-lg">{section.heading}</h3>
+                  {section.paragraphs?.map((p) => (
+                    <p key={p} className="mt-3 text-[14px] leading-relaxed sm:text-[15px]">
+                      {p}
+                    </p>
+                  ))}
+                  {items && items.length > 0 && (
+                    <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-[14px] leading-relaxed sm:text-[15px]">
+                      {items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.note && <p className="mt-2 text-[13px] text-muted">{section.note}</p>}
+                </section>
+                {/* 発明品は、名前と肩書きのすぐ後に置く（2026-12-30 運営者の指示。docs/decisions/0039） */}
+                {i === 0 && (
+                  <section id="inventions" aria-labelledby="inventions-heading" className="clear-both scroll-mt-[11.5rem] pt-10 sm:scroll-mt-[8.5rem]">
+                    <h3 id="inventions-heading" data-reveal="" className="heading-rule text-base font-bold leading-snug text-navy sm:text-lg">{dict.inventions.heading}</h3>
+                    <p className="mt-3 text-[14px] leading-relaxed [text-wrap:pretty] [word-break:auto-phrase] sm:text-[15px]">{dict.inventions.lead}</p>
+                    {/* 本文の幅（max-w-3xl）から、白いカードの横いっぱいまで広げる（PageHero の bleed）。cqw の無い古い端末では本文の幅のまま */}
+                    <div className="mt-5 supports-[width:1cqw]:mx-[calc(50%-50cqw)]">
+                      <InventionCarousel locale={locale} />
+                    </div>
+                  </section>
                 )}
-                {section.note && <p className="mt-2 text-[13px] text-muted">{section.note}</p>}
-              </section>
+              </Fragment>
             );
           })}
           <div className="clear-both">

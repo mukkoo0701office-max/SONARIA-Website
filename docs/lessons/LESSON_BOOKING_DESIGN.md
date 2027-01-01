@@ -36,7 +36,7 @@
 - `students`（生徒台帳。生徒番号 ST-0001 は承認時に発行）
 - `lesson_contracts`（上書きしない。変更のたびに新しい版 → 料金の変更履歴）
 - `lesson_requests` / `lesson_candidates`（予約申請と希望日時。再調整後の申し直しは `parent_request_id`）
-- `lesson_bookings`（確定予約。`booked_amount` は単発・個別＝単価−割引、月額・回数券＝0 で二重計上しない。`manage_token` は生徒の管理ページの合言葉。`supabase/migrations/20261221000041_lesson_self_manage.sql`）
+- `lesson_bookings`（確定予約。`booked_amount` は単発・個別＝単価−割引、月額・回数券＝0 で二重計上しない。`manage_token` は生徒の管理ページの合言葉。`supabase/migrations/20261221000041_lesson_self_manage.sql`。`revenue_amount`・`paid_on` は収益の直した額と入金日。決定 0042）
 - `lesson_offers` / `lesson_offer_options`（日程変更の提案と候補。1 つの予約に返事待ちは 1 つ。`supabase/migrations/20261224000046_lesson_offers.sql`）
 - `calendar_events`（Apple カレンダーの同期の「あるべき状態」。`uid` は送り直しても同じ）
 - `email_notifications`（送信履歴。操作 ID `request_key` が一意 → 二重送信しない）
@@ -52,4 +52,4 @@
 1. **Apple カレンダーの同期処理**（iCloud CalDAV。`calendar_events` の pending を送る・失敗の再試行・確認用の手順）。運営者の App 用パスワードと専用カレンダーが必要。実機で確認するまで「連携完了」としない
 2. **生徒へのメールの送信元ドメインの認証**（Resend）。設定されるまでメールは「失敗（未設定）」
 3. **管理画面の二段階認証**（生徒の個人情報・契約を扱うため、本番の前に必須）
-4. **売上・入金の台帳との連動**（月額の月ごとの計上、入金の記録、返金・キャンセルの履歴）
+4. ~~売上・入金の台帳との連動~~ → 月ごとの収益として作った（2027-01-01。決定 0042。月謝の月ごとの計上・入金の記録・キャンセル料を含む）

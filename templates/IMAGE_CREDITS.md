@@ -29,7 +29,7 @@
 | lesson-desk-music-stand.jpg | 運営者から提供（2026-11-27） | **体験版のみ** |
 | recording-studio-mic.jpg | 運営者から提供（2026-11-27） | **体験版のみ** |
 | concert-hall-stage.jpg | 運営者から提供（2026-11-27） | **体験版のみ** |
-| home-card-scores.jpg | 運営者から提供（2026-11-29） | **体験版のみ** |
+| home-card-scores.jpg | 運営者から提供（2026-11-29）。譜面は本物に替えた（2026-12-26。ブラームス《雨の歌》Op.78 ヴァイオリンのパート譜、N. Simrock 1880 年初版。`assets/photos/build_score_card.py`） | **体験版のみ** |
 | home-card-teachers.jpg | 運営者から提供（2026-11-29。他の教室の看板・人物は切り抜き、ピアノのメーカー名は塗りつぶし済み） | **体験版のみ** |
 
 - 写真は `frontend/public/images/site/` にある STRAURA の写真を、組み立て時に `assets/img/` へコピーしている（リポジトリに二重に置かない）

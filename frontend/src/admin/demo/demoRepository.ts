@@ -2,6 +2,7 @@
 // メール送信・外部サービスへの接続は一切しない。返信は status: "not_connected" で記録する
 
 import { createDemoLessonRepo } from "../lessons/demoLessonRepo";
+import { createDemoRevenueRepo } from "../revenue/demoRevenueRepo";
 import { createDemoAdvisory } from "./demoAdvisory";
 import type { AdminRepository, InquiryPatch } from "../repository";
 import type { BankAccount, NextAction, CaseActivity, InquiryMessage, PaymentRecord, PdfAccessGrant, PdfAccessPolicy, PriceItem, ReplyDraft, ScoreReactions, SuspiciousClient, TeacherApplicationStatus, WebCampaignAdmin, WebQuestionsAdmin, WorkVideoAdminRow } from "../types";
@@ -648,7 +649,7 @@ export function createDemoRepository(today: Date = new Date()): AdminRepository 
       throw new Error("not_connected");
     },
 
-    listRevenue: () => wait(db.revenue),
+    revenue: createDemoRevenueRepo(),
 
     listAnalytics: (fromISO, toISO) => wait(demoAnalytics(fromISO, toISO)),
     // 撮影・確認用: URL に ?demo_ga=1 を付けたときだけ「GA4 につながった」デモにする（販売ページの流れの表を見るため）

@@ -40,6 +40,12 @@ test("体験版に申し込み・決済の導線が無く、実在の会社名�
   assert.ok(!html.includes("すき家"));
 });
 
+test("体験版の店舗は5つだけ（2026-12-26 運営者の指示。docs/decisions/0017 の追記）", () => {
+  const store = readFileSync(new URL("js/store.js", demoDir), "utf8");
+  const names = [...store.matchAll(/name: storeName\('([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(names, ["北口店", "南口店", "東口店", "西口店", "中央口店"]);
+});
+
 test("業務DX のページでは、シフト希望管理にだけ体験版のボタンを出す。売る導線にはしない", () => {
   const withDemo = businessProducts.filter((p) => p.demoPath);
   assert.deepEqual(

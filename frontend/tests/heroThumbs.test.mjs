@@ -26,7 +26,7 @@ test("小窓の短い名前が 6 言語にすべてあり、同じ言語の中�
 // 運営者の指示「この感じは無くすな」（2026-12-22）。見本の店と同じ、1 列で横に流せる小窓をやめないための見張り。
 // 実際に流したときの動きは scripts/screenshots.mjs の hero-swipe で確かめる
 test("小窓は 1 列で横に流せる（2 段・固定の並びに戻していない）", () => {
-  const source = readFileSync(new URL("../src/components/home/HeroCarousel.tsx", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/components/ui/BannerCarousel.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(source, /grid-cols|flex-wrap/);
   assert.match(source, /ref=\{thumbsRef\}[^>]*rowStyle\("thumbs"[^>]*rowHandlers\("thumbs"\)/s);
 });

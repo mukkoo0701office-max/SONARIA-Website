@@ -1,6 +1,7 @@
 // 作品ページの演奏動画（YouTube）の選び方の単体テスト（supabase/functions/_shared/youtube.ts）と、公開 RPC の応答の検査（src/lib/workVideo.ts）
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   buildSearchQuery,
   buildWholeSearch,
@@ -39,6 +40,7 @@ import {
 } from "../../supabase/functions/_shared/youtube.ts";
 import { collectionSize, performanceWhole } from "../src/lib/performanceParts.ts";
 import { parseWorkVideo, thumbnailUrl, embedUrl, watchUrl } from "../src/lib/workVideo.ts";
+import { WORK_VIDEO_PICKS } from "../src/data/scores/workVideoPicks.ts";
 
 const beethoven = {
   id: "beethoven-string-quartet-op18-1",
@@ -665,7 +667,7 @@ test("2 回目の検索: 全曲と分かる語を足し、長い作品は 20 分
 });
 
 test("一部の楽章だけの保存済みの動画は、一度だけ選び直す", () => {
-  const now = new Date("2026-12-26T12:00:00Z");
+  const now = new Date(Date.parse(WHOLE_SINCE) + 864e5);
   const before = new Date(Date.parse(WHOLE_SINCE) - 864e5).toISOString();
   const row = (id, video_id, title, checked_at = before) => ({ work_id: id, video_id, checked_at, admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title, channel_title: "Emerson String Quartet - Topic" });
   const w = (id, over = {}) => ({ ...borodin, id, ...over });
@@ -835,4 +837,159 @@ test("管弦楽版・管楽器版・聞き流し用のくり返しは選ばな�
   // 保存済みの動画も、同じ基準で次の日の最初に選び直す
   const row = { work_id: "x", checked_at: "2026-12-25T20:24:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Brahms: Clarinet Sonata No. 1 in F minor, Op. 120 No. 1", channel_title: "a", video_id: "FxLlFqIyRZ0" };
   assert.equal(pickDue([viola], [row], new Date("2026-12-26T09:00:00Z"), 90).search.length, 1);
+});
+
+test("最後の点検で見つかった、合わない動画と全曲でない動画（2026-12-29）", () => {
+  const q = (composer, en, ja, original, scoring, type, value) => ({ id: "x", composer: { en: composer, short: composer.split(" ").pop() }, title: { en, ja, original }, catalog: [{ type, value }], scoring, whole: { minSec: 240 } });
+  const kuhlau4 = q("Friedrich Kuhlau", "Sonatina in F major, Op. 55 No. 4", "ソナチネ ヘ長調 Op.55-4", "Sonatine F-Dur op. 55 Nr. 4", "piano", "op", "55-4");
+  const kuhlau6 = q("Friedrich Kuhlau", "Sonatina in C major, Op. 55 No. 6", "ソナチネ ハ長調 Op.55-6", "Sonatine C-Dur op. 55 Nr. 6", "piano", "op", "55-6");
+  const mend1 = q("Felix Mendelssohn", "String Quartet No. 1 in E-flat major", "弦楽四重奏曲第1番 変ホ長調", "Streichquartett Nr. 1 Es-Dur op. 12", "string-quartet", "op", "12");
+  const mend3 = q("Felix Mendelssohn", "String Quartet No. 3 in D major", "弦楽四重奏曲第3番 ニ長調", "Streichquartett Nr. 3 D-Dur op. 44 Nr. 1", "string-quartet", "op", "44-1");
+  const mend5 = q("Felix Mendelssohn", "String Quartet No. 5 in E-flat major", "弦楽四重奏曲第5番 変ホ長調", "Streichquartett Nr. 5 Es-Dur op. 44 Nr. 3", "string-quartet", "op", "44-3");
+  const beet7 = q("Ludwig van Beethoven", "String Quartet No. 7 in F major", "弦楽四重奏曲第7番 ヘ長調", "Streichquartett Nr. 7 F-Dur op. 59 Nr. 1", "string-quartet", "op", "59-1");
+  const duos = q("Wolfgang Amadeus Mozart", "12 Duos (version for violin and viola)", "12の二重奏曲（ヴァイオリンとヴィオラ版）", "12 Duos KV 487 (496a)", "string-duo", "k", "487");
+  const k526 = q("Wolfgang Amadeus Mozart", "Violin Sonata in A major, K. 526", "ヴァイオリン・ソナタ イ長調 K.526", undefined, "violin-piano", "k", "526");
+  const romances = q("Robert Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", undefined, "violin-piano", "op", "94");
+  const k6 = q("Wolfgang Amadeus Mozart", "Violin Sonata in C major, K. 6", "ヴァイオリン・ソナタ ハ長調 K.6", undefined, "violin-piano", "k", "6");
+  for (const [w, title, channel = ""] of [
+    [kuhlau4, "Kuhlau: Sonatine no.4 in C-Dur Op.55-1（Nagai)"],
+    [kuhlau6, "Kuhlau: Sonatine no.6 in C-Dur Op.55-3（Nagai)"],
+    [mend1, "Fanny Hensel Mendelssohn - String quartet in E-flat Major (Selini Quartet)"],
+    [mend3, "Mendelssohn | Quartet no. 3 op. 44"],
+    [mend3, "Mendelssohn: String Quartet Op. 44 No. 3"],
+    [duos, "Mozart - KV 487 -12 DUETS FOR TWO FRENCH HORNS"],
+    [k526, "Mozart, Violín Sonata no. 42, K 526 in A major | Piano Accompaniment", "Piano Accompaniment Concerts"],
+    [romances, "Schumann - 3 Romances, Op.94 (piano accompaniment)", "Piano Accompaniment"],
+    [romances, "シューマン 3つのロマンス Op.94 ピアノ伴奏のみ"],
+  ]) assert.equal(fitsWork(title, channel, w), false, title);
+  for (const [w, title, channel = ""] of [
+    [kuhlau4, "Kuhlau: Sonatina in F major, Op. 55 No. 4"],
+    [kuhlau6, "Kuhlau Sonatina Op.55-6 in C major"],
+    [mend1, "Felix Mendelssohn: String Quartet No. 1 in E-flat major, Op. 12"],
+    [mend3, "Mendelssohn: String Quartet No. 3 in D major, Op. 44"],
+    [mend3, "Mendelssohn: String Quartet No. 3, Op. 44 No. 1"],
+    [mend5, "Mendelssohn | Quartet no. 3 op. 44"],
+    [mend5, "Mendelssohn: String Quartet No. 5, Op. 44/3"],
+    [beet7, "Beethoven: String Quartet No. 7, Op. 59 \"Razumovsky\""],
+    [beet7, "Beethoven Quartet Op. 59, No. 1"],
+    [k526, "Mozart: Violin Sonata in A major, K. 526 (with piano accompaniment by Clara Haskil)"],
+  ]) assert.equal(fitsWork(title, channel, w), true, title);
+  // 第1楽章の無い並び・「1st part」は全曲ではない
+  assert.equal(coverageOf("Mozart - Piano and Violin Sonata in C Major KV6 - Mov. 3-4/4", 400, k6), "part");
+  assert.equal(coverageOf("Beethoven Quartet Op. 59, No. 1 - II, III & IV | live", 1500, beet7), "part");
+  assert.equal(coverageOf("QUARTET CASALS. Beethoven Quartet op. 59 n.1 (1st part)", 1500, beet7), "part");
+  assert.equal(coverageOf("Mozart: Violin Sonata K. 6 - I, II, III & IV", 700, k6), "whole");
+  // 舞曲の番号（Menuetto I-II）を楽章の範囲と読まない
+  for (const t of ["III. Menuetto I-II", "III. Menuetto I & II", "III. Menuett I / II", "IV. Bourrée I and II"]) assert.equal(coverageOf(`Mozart: Violin Sonata in C major, K. 6: ${t}`, 700, k6), "part", t);
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6: I. Allegro, II. Andante, III. Menuetto I-II, IV. Allegro molto", 700, k6), "whole");
+  assert.equal(coverageOf("Mozart: Violin Sonata in C major, K. 6 (I-IV)", 700, k6), "whole");
+  assert.equal(coverageOf("Mozart: Violin Sonata K. 6, Mov. 1-4", 700, k6), "whole");
+});
+
+test("弦楽器の名前の無い管楽器の奏者・同じ調の兄弟の曲（2026-12-30）", () => {
+  const raw = (id, composer, en, ja, scoring, type, value, original) => ({ id, composer: { en: composer }, title: { en, ja, original }, catalog: [{ type, value }], scoring, whole: { minSec: 240 } });
+  const [duos, romances, mend1, mend5, mend3, popper] = parseWorkList({ works: [
+    raw("duos", "Wolfgang Amadeus Mozart", "12 Duos (version for violin and viola)", "12の二重奏曲（ヴァイオリンとヴィオラ版）", "string-duo", "k", "487"),
+    raw("romances", "Robert Schumann", "3 Romances, Op. 94", "3つのロマンス Op.94", "violin-piano", "op", "94"),
+    raw("mend1", "Felix Mendelssohn", "String Quartet No. 1 in E-flat major", "弦楽四重奏曲第1番 変ホ長調", "string-quartet", "op", "12", "Streichquartett Nr. 1 Es-Dur op. 12"),
+    raw("mend5", "Felix Mendelssohn", "String Quartet No. 5 in E-flat major", "弦楽四重奏曲第5番 変ホ長調", "string-quartet", "op", "44-3", "Streichquartett Nr. 5 Es-Dur op. 44 Nr. 3"),
+    raw("mend3", "Felix Mendelssohn", "String Quartet No. 3 in D major", "弦楽四重奏曲第3番 ニ長調", "string-quartet", "op", "44-1", "Streichquartett Nr. 3 D-Dur op. 44 Nr. 1"),
+    raw("popper", "Joseph Haydn", "Cello Concerto in C major (arr. Popper)", "チェロ協奏曲 ハ長調（ポッパー編）", "solo-orchestra", "hob", "VIIb:5"),
+    raw("haydn1", "Joseph Haydn", "Cello Concerto No. 1 in C major", "チェロ協奏曲第1番 ハ長調", "solo-orchestra", "hob", "VIIb:1"),
+  ] });
+  assert.deepEqual([duos, romances, mend1, mend5, mend3, popper].map((w) => !!w.twin), [false, false, true, true, false, true]);
+  for (const [w, title, channel] of [
+    [duos, "12 Duos, K. 487: No. 5. Larghetto", "Norbert Hauptmann - Topic"],
+    [romances, "Nitzan Haroz at CSU - Schumann Romances, op. 94", "Schwob Trombone Ensemble"],
+    [mend1, "Felix Mendelssohn Bartholdy - Streichquartett Es-Dur | WDR Sinfonieorchester", "ARD Klassik"],
+    [mend5, "Felix Mendelssohn Bartholdy - Streichquartett Es-Dur | WDR Sinfonieorchester", "ARD Klassik"],
+  ]) assert.equal(fitsWork(title, channel, w), false, title);
+  for (const [w, title, channel] of [
+    [duos, "Mozart: 12 Duos for Violin and Viola, K. 487", "a"],
+    [duos, "Mozart 12 Duos KV 487", "Duo Violin & Viola"],
+    [romances, "Schumann: 3 Romances, Op. 94", "Itzhak Perlman - Topic"],
+    [romances, "Schumann: Three Romances Op. 94 for violin and piano", "Flute and Strings"],
+    [mend1, "Mendelssohn: String Quartet No. 1 in E-flat major", "a"],
+    [mend1, "Mendelssohn: Streichquartett Es-Dur op. 12", "a"],
+    [mend5, "Mendelssohn: String Quartet in E-flat major, Op. 44 No. 3", "a"],
+    [mend3, "Mendelssohn: String Quartet in D major", "a"],
+    [popper, "David Popper ((Haydn)) - Cello Concerto in C major (No. 5) (1894)", "a"],
+  ]) assert.equal(fitsWork(title, channel, w), true, title);
+});
+
+test("同じ調の兄弟の曲は、日本語の愛称（括弧つき）でも見分ける・「op.55-6 1st mvt.」は第1楽章だけ（2026-12-30）", () => {
+  const q = (id, en, ja, value) => ({ id, composer: { en: "Joseph Haydn", ja: "ヨーゼフ・ハイドン", shortJa: "ハイドン" }, title: { en, ja }, catalog: [{ type: "op", value }], scoring: "string-quartet", whole: { minSec: 780 } });
+  const [lark, op765, emperor, bird] = parseWorkList({ works: [
+    q("lark", "String Quartet in D major “The Lark”", "弦楽四重奏曲 ニ長調《ひばり》", "64-5"),
+    q("op765", "String Quartet in D major, Op. 76 No. 5", "弦楽四重奏曲 ニ長調 Op.76-5", "76-5"),
+    q("emperor", "String Quartet in C major “Emperor”", "弦楽四重奏曲 ハ長調《皇帝》", "76-3"),
+    q("bird", "String Quartet in C major “The Bird”", "弦楽四重奏曲 ハ長調《鳥》", "33-3"),
+  ] });
+  assert.ok([lark, op765, emperor, bird].every((w) => w.twin));
+  const larkTitle = "ハイドン：弦楽四重奏曲 ニ長調「ひばり」";
+  const emperorTitle = "ハイドン 弦楽四重奏曲 ハ長調「皇帝」";
+  assert.equal(fitsWork(larkTitle, "a", lark), true);
+  assert.equal(fitsWork(larkTitle, "a", op765), false);
+  assert.equal(fitsWork(emperorTitle, "a", emperor), true);
+  assert.equal(fitsWork(emperorTitle, "a", bird), false);
+  assert.equal(fitsWork("ハイドン 弦楽四重奏曲 ハ長調", "a", emperor), false);
+
+  const [kuhlau] = parseWorkList({ works: [{ id: "kuhlau-sonatina", composer: { en: "Friedrich Kuhlau" }, title: { en: "Sonatina in C major, Op. 55 No. 6", ja: "ソナチネ ハ長調 Op.55-6" }, catalog: [{ type: "op", value: "55-6" }], scoring: "piano", whole: { minSec: 240 } }] });
+  assert.equal(partMark("Kanon Takao played　Kuhlau Sonatina op.55-6 1st mvt.", kuhlau), partMark("Kuhlau Sonatina op. 55 no. 6 1st mvt.", kuhlau));
+  assert.equal(partMark("Kuhlau Sonatina op.55-6 1st mvt.", kuhlau), "part");
+  assert.equal(partMark("Kuhlau Sonatina op.55-6", kuhlau), partMark("Kuhlau Sonatina op. 55 no. 6", kuhlau));
+});
+
+test("シューマンの3つのロマンスは、題名にヴァイオリンがある動画だけ（2026-12-30）", () => {
+  const raw = (id) => ({ id, composer: { en: "Robert Schumann", ja: "ロベルト・シューマン", shortJa: "シューマン" }, title: { en: "3 Romances", ja: "3つのロマンス", original: "Drei Romanzen op. 94" }, catalog: [{ type: "op", value: "94" }], scoring: "violin-piano", whole: { minSec: 240 } });
+  const [w, other] = parseWorkList({ works: [raw("schumann-three-romances"), raw("another-romances")] });
+  for (const [title, ok] of [
+    ["Robert Schumann - Drei Romanzen, Op. 94", false],
+    ["Nitzan Haroz at CSU - Schumann Romances, op. 94", false],
+    ["Schumann: Three Romances, Op. 94 for cello and piano", false],
+    ["Schumann: 3 Romances Op. 94 for violoncello and piano", false],
+    ["Schumann Three Romances for violin and piano, Op. 94", true],
+    ["Schumann - Three Romances for Violin and Piano Op.94 - LeBauer-Kuschnerova", true],
+    ["シューマン 3つのロマンス Op.94（ヴァイオリンとピアノ）", true],
+    ["Schumann: Drei Romanzen op. 94 für Violine und Klavier", true],
+    ["Schumann: Drei Romanzen op. 94 pour violon et piano", true],
+    ["Schumann: Drei Romanzen op. 94 para violín y piano", true],
+    ["Schumann: Drei Romanzen op. 94 para violonchelo y piano", false],
+    ["Schumann: Drei Romanzen op. 94 pour violoncelle et piano", false],
+    ["Schumann: Drei Romanzen op. 94, violoniste", false],
+  ]) assert.equal(fitsWork(title, "a", w), ok, title);
+  assert.match(buildSearchQuery(w), / violin$/);
+  assert.match(buildWholeSearch(w).q, / violin complete$/);
+  assert.doesNotMatch(buildSearchQuery(other), /violin/);
+  assert.equal(fitsWork("Robert Schumann - Drei Romanzen, Op. 94", "a", other), true);
+});
+
+test("作品ごとに決めた動画: 一覧の中身と、始まる秒（2026-12-31）", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../src/data/scores/catalog.json", import.meta.url), "utf8"));
+  const ids = new Set(catalog.works.map((w) => w.id));
+  for (const [work, p] of Object.entries(WORK_VIDEO_PICKS)) {
+    assert.ok(ids.has(work), work);
+    assert.match(p.id, /^[A-Za-z0-9_-]{11}$/, work);
+    if (p.start !== undefined) assert.ok(Number.isInteger(p.start) && p.start > 0, work);
+  }
+  assert.equal(embedUrl("AAAAAAAAAAA", 1806), "https://www.youtube-nocookie.com/embed/AAAAAAAAAAA?autoplay=1&rel=0&start=1806");
+  assert.equal(watchUrl("AAAAAAAAAAA", 1806), "https://www.youtube.com/watch?v=AAAAAAAAAAA&t=1806s");
+});
+
+test("作品ごとに決めた動画は、自動の検索より先に付ける。題名の基準では見直さず、管理画面の設定には負ける（2026-12-31）", () => {
+  const now = new Date("2026-12-31T00:00:00Z");
+  const P = "PPPPPPPPPPP";
+  const raw = (pick) => ({ works: [{ id: "k1", composer: { en: "Fritz Kreisler" }, title: { en: "Pulcinella", ja: "プルチネッラ" }, catalog: [], scoring: "violin-piano", pick }] });
+  const [w] = parseWorkList(raw(P));
+  assert.equal(w.pick, P);
+  assert.equal(parseWorkList(raw("bad id"))[0].pick, undefined);
+  const row = (x) => [{ work_id: "k1", checked_at: "2026-12-30T00:00:00Z", admin_blocked: false, admin_pinned_video_id: null, pinned_checked_at: null, title: "Polichinelle (Serenade)", channel_title: "a", video_id: P, ...x }];
+  const ids = (d) => [d.picked.map((x) => x.videoId), d.search.map((x) => x.id)];
+  assert.deepEqual(ids(pickDue([w], row({}), now, 10)), [[], []]); // 付いていて新しい
+  assert.deepEqual(ids(pickDue([w], row({ video_id: "AAAAAAAAAAA", title: "Kreisler: Pulcinella" }), now, 10)), [[P], []]); // 別の動画 → 決めた動画に替える。検索は要らない
+  assert.deepEqual(ids(pickDue([w], [], now, 10)), [[P], ["k1"]]); // まだ無い（付けられなければ検索する）
+  assert.deepEqual(ids(pickDue([w], row({ checked_at: "2026-11-01T00:00:00Z" }), now, 10)), [[P], ["k1"]]); // 確認が古い
+  assert.deepEqual(ids(pickDue([w], row({ video_id: null, title: null, admin_blocked: true }), now, 10)), [[], []]);
+  const pinned = pickDue([w], row({ admin_pinned_video_id: "BBBBBBBBBBB" }), now, 10);
+  assert.deepEqual([...ids(pinned), pinned.pinned.length], [[], [], 1]);
 });

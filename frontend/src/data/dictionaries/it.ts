@@ -176,6 +176,15 @@ export const it: Dictionary = {
     noneYetBody: "Inseriamo studenti e diplomati di università di musica dopo aver esaminato i dati di iscrizione. I profili saranno pubblicati quando ci saranno abbastanza insegnanti pronti; potrai allora cercare per strumento, zona e tipo di lezione.",
   },
   homeTuner: { body: "Un suono di riferimento per accordare e tempi da 30 a 300 BPM. Gratis nel browser, senza registrazione.", cta: "Provalo" },
+  inventions: {
+    heading: "Invenzioni",
+    lead: "App e strumenti sonori creati dal curatore, da usare direttamente nel browser.",
+    items: {
+      pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinque rane saltano e nasce una musica (app in giapponese).", cta: "Gioca", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: cinque rane saltano vicino all’acqua, di notte" },
+      pyokoMetro: { title: "Pyoko Metro", catchCopy: "Esercita il contrattempo con sei rane (app in giapponese).", cta: "Provalo", thumb: "Pyoko Metro", alt: "Pyoko Metro: sei rane che saltano, una per ogni figura" },
+      metronome: { title: "Metronomo", catchCopy: "Tempi da 30 a 300 BPM e un suono di riferimento per accordare.", cta: "Provalo", thumb: "Metronomo", alt: "Metronomo che mostra un tempo di 120" },
+    },
+  },
   homePickups: {
     music: { heading: "Servizi musicali", lead: "Lezioni, diteggiature, registrazioni ed esibizioni" },
     web: { heading: "Web e IA", lead: "Siti web e strumenti digitali" },

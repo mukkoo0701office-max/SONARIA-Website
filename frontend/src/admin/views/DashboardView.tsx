@@ -7,6 +7,7 @@ import { todoCounts, lastDays } from "../aggregate";
 import { LineChart } from "../charts";
 import { labApps, startCopy } from "../labEntry";
 import { fmtDate, fmtNumber, fmtShortDate } from "../i18n";
+import RevenueCard from "../revenue/RevenueCard";
 import { chartPrimary, chartSoft, caseTone } from "../theme";
 import { countBadges } from "../badges";
 import { adminRoutes, Badge, Card, daysUntil, LoadState, PageTitle, StatTile } from "../ui";
@@ -22,7 +23,7 @@ export default function DashboardView() {
   const days = lastDays(today, 7);
 
   const data = useAdminData(async (repo) => {
-    // 売上・PDF の不審なアクセス・システムのお知らせは、本番でデータの入口が無い（いつも空）ので出さない（2026-12-13 管理画面の整理）
+    // PDF の不審なアクセス・システムのお知らせは、本番でデータの入口が無い（いつも空）ので出さない（2026-12-13 管理画面の整理）
     // 案件の一覧だけは必須。アクセス数・講師の申請・予定は、読めなくても空として出し、画面全体を止めない（2026-12-14。
     // 講師の表の列が本番に無かったときに、ダッシュボードごと読み込めなくなったため）。各画面では今までどおりエラーを出す
     const [inquiries, analytics, teachers, calendar, analyticsConnected] = await Promise.all([
@@ -63,8 +64,12 @@ export default function DashboardView() {
   return (
     <>
       <PageTitle title={t.dashboard.title} />
+      {/* 月ごとの収益（2027-01-01 運営者の指示。決定 0042）。開いてすぐ見えるよう、いちばん上。読めなくても下の画面は止めない */}
+      <div className="mb-5">
+        <RevenueCard />
+      </div>
       <LoadState status={data.status === "loading" && !d ? "loading" : data.status === "error" ? "error" : "ready"} onRetry={data.reload}>
-        {/* やること: いちばん上。押すとその案件の画面へ */}
+        {/* やること: 収益のすぐ下。押すとその案件の画面へ */}
         <section aria-labelledby="next-title" className="mb-5">
           <h2 id="next-title" className="mb-2 text-[17px] font-bold">
             {t.dashboard.nextCount(countBadges(next.data ?? []).dashboard)}

@@ -3414,25 +3414,25 @@
       }
     },
     "kreisler-march-of-the-toy-soldiers": {
-      "original": "Marche des petits soldats de plomb",
+      "original": "Toy-Soldiers March",
       "aliases": [
         "おもちゃの兵隊の行進曲",
-        "鉛の兵隊の行進",
-        "Toy Soldiers"
+        "Toy Soldiers",
+        "March of the Toy Soldiers"
       ],
       "summary": {
-        "ja": "おもちゃの兵隊の行進を描いた、軽快な行進曲風の小品です。クライスラーによるヴァイオリンとピアノのための版を収録しています。",
-        "en": "A jaunty little march depicting toy soldiers on parade, in Fritz Kreisler’s version for violin and piano.",
-        "de": "Ein munterer kleiner Marsch, der Zinnsoldaten bei der Parade schildert, in Fritz Kreislers Fassung für Violine und Klavier.",
-        "fr": "Petite marche enjouée dépeignant des soldats de plomb à la parade, dans la version pour violon et piano de Fritz Kreisler.",
-        "es": "Una alegre marcha breve que retrata soldaditos de plomo desfilando, en la versión para violín y piano de Fritz Kreisler.",
-        "it": "Una vivace marcetta che ritrae soldatini di piombo in parata, nella versione per violino e pianoforte di Fritz Kreisler."
+        "ja": "クライスラーによるヴァイオリンとピアノのための小品です。おもちゃの兵隊の行進を描いた、軽快な行進曲です。",
+        "en": "A jaunty little march for violin and piano by Fritz Kreisler, depicting toy soldiers on parade.",
+        "de": "Ein munterer kleiner Marsch für Violine und Klavier von Fritz Kreisler, der Zinnsoldaten bei der Parade schildert.",
+        "fr": "Petite marche enjouée pour violon et piano de Fritz Kreisler, dépeignant des soldats de plomb à la parade.",
+        "es": "Una alegre marcha breve para violín y piano de Fritz Kreisler, que retrata soldaditos de plomo desfilando.",
+        "it": "Una vivace marcetta per violino e pianoforte di Fritz Kreisler, che ritrae soldatini di piombo in parata."
       },
       "titles": {
-        "de": "Marche des petits soldats de plomb",
-        "fr": "Marche des petits soldats de plomb",
-        "es": "Marche des petits soldats de plomb",
-        "it": "Marche des petits soldats de plomb"
+        "de": "Toy-Soldiers March",
+        "fr": "Toy-Soldiers March",
+        "es": "Toy-Soldiers March",
+        "it": "Toy-Soldiers March"
       }
     },
     "kreisler-marche-miniature-viennoise": {
@@ -3478,24 +3478,25 @@
       }
     },
     "kreisler-pulcinella": {
-      "original": "Pulcinella",
+      "original": "Polichinelle (Sérénade)",
       "aliases": [
+        "ポリシネル",
         "プルチネッラ",
         "Pulcinella"
       ],
       "summary": {
-        "ja": "クライスラーによるヴァイオリンとピアノのための小品です。イタリアの即興喜劇の道化役プルチネッラにちなむ、軽やかでユーモラスな作品です。",
-        "en": "A short piece for violin and piano by Kreisler, named after Pulcinella, the clown of Italian commedia dell’arte. Light and humorous in character.",
-        "de": "Ein kurzes Stück für Violine und Klavier von Kreisler, benannt nach Pulcinella, dem Spaßmacher der italienischen Commedia dell’arte. Von leichtem, humorvollem Charakter.",
-        "fr": "Courte pièce pour violon et piano de Kreisler, qui doit son nom à Pulcinella, le bouffon de la commedia dell’arte italienne. D’un caractère léger et plein d’humour.",
-        "es": "Pieza breve para violín y piano de Kreisler, que debe su nombre a Pulcinella, el bufón de la commedia dell’arte italiana. De carácter ligero y humorístico.",
-        "it": "Breve brano per violino e pianoforte di Kreisler, intitolato a Pulcinella, la maschera della commedia dell’arte italiana. Di carattere leggero e umoristico."
+        "ja": "クライスラーによるヴァイオリンとピアノのための小品です。曲名は、イタリアの即興喜劇の道化役プルチネッラのフランス語名です。軽やかでユーモラスな作品です。",
+        "en": "A short piece for violin and piano by Kreisler, whose title is the French name for Pulcinella, the clown of Italian commedia dell’arte. Light and humorous in character.",
+        "de": "Ein kurzes Stück für Violine und Klavier von Kreisler, dessen Titel der französische Name des Pulcinella ist, des Spaßmachers der italienischen Commedia dell’arte. Von leichtem, humorvollem Charakter.",
+        "fr": "Courte pièce pour violon et piano de Kreisler, dont le titre est le nom français de Pulcinella, le bouffon de la commedia dell’arte italienne. D’un caractère léger et plein d’humour.",
+        "es": "Pieza breve para violín y piano de Kreisler, cuyo título es el nombre francés de Pulcinella, el bufón de la commedia dell’arte italiana. De carácter ligero y humorístico.",
+        "it": "Breve brano per violino e pianoforte di Kreisler, il cui titolo è il nome francese di Pulcinella, la maschera della commedia dell’arte italiana. Di carattere leggero e umoristico."
       },
       "titles": {
-        "de": "Pulcinella",
-        "fr": "Pulcinella",
-        "es": "Pulcinella",
-        "it": "Pulcinella"
+        "de": "Polichinelle",
+        "fr": "Polichinelle",
+        "es": "Polichinelle",
+        "it": "Polichinelle"
       }
     },
     "kreisler-romance": {

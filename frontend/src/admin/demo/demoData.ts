@@ -20,7 +20,6 @@ import type {
   PdfAccessPolicy,
   PdfDownloadEvent,
   ReplyTemplate,
-  RevenueEntry,
   SuspiciousClient,
   TeacherApplication,
 } from "../types";
@@ -292,40 +291,6 @@ export function createDemoData(today: Date = new Date()) {
     teacher(5, "rejected", "小林 蓮", ["trumpet"], "1", "△△芸術大学"),
   ];
 
-  // ── 収益（過去 13 か月。推定値と確定値を混在） ──
-  const revenue: RevenueEntry[] = [];
-  const cats: RevenueEntry["category"][] = ["adsense", "amazon", "recording", "performance", "lesson", "donation", "digital", "other"];
-  const scales: Record<RevenueEntry["category"], number> = { adsense: 3000, amazon: 1800, recording: 40000, performance: 60000, lesson: 25000, donation: 2000, digital: 4000, other: 1000 };
-  for (let m = 12; m >= 0; m--) {
-    const month = new Date(today.getFullYear(), today.getMonth() - m, 1);
-    for (const c of cats) {
-      const n = c === "performance" || c === "recording" ? 1 + Math.floor(r() * 2) : 1;
-      for (let k = 0; k < n; k++) {
-        const day = 1 + Math.floor(r() * 27);
-        const occurred = new Date(month.getFullYear(), month.getMonth(), day);
-        if (occurred > today) continue;
-        const amount = Math.round((scales[c] * (0.6 + r() * 0.9) * (1 + (12 - m) * 0.04)) / 10) * 10;
-        const paid = m > 0 || r() > 0.4;
-        revenue.push({
-          id: `demo-rev-${revenue.length + 1}`,
-          category: c,
-          amount,
-          currency: "JPY",
-          occurredOn: isoDate(occurred),
-          billedOn: isoDate(occurred),
-          paidOn: paid ? isoDate(addDays(occurred, 14)) : undefined,
-          fee: c === "recording" || c === "performance" || c === "lesson" || c === "digital" ? Math.round(amount * 0.036) : 0,
-          expense: c === "performance" ? Math.round(amount * 0.15) : c === "recording" ? Math.round(amount * 0.05) : 0,
-          refund: c === "digital" && r() > 0.9 ? Math.round(amount * 0.2) : 0,
-          paymentStatus: paid ? "paid" : "unpaid",
-          source: "demo",
-          certainty: (c === "adsense" || c === "amazon") && m === 0 ? "estimated" : "confirmed",
-          note: "デモデータ",
-        });
-      }
-    }
-  }
-
   // ── アクセス（過去 90 日） ──
   const pages: { path: string; category: AnalyticsMetric["category"]; weight: number }[] = [
     { path: "/", category: "home", weight: 1 },
@@ -527,7 +492,6 @@ export function createDemoData(today: Date = new Date()) {
     statusHistory,
     templates,
     teacherApplications,
-    revenue,
     analytics,
     referrers,
     devices,
