@@ -55,6 +55,13 @@ jobs:
           sleep 2
           # 見た目を大きく変える PR だけ：直す前（本番）と後を、320・390・1280 の幅で撮り比べる。PR の本文に [前後の撮影] と書くと動く
           if [ "$BEFORE_AFTER" = "true" ]; then node scripts/theme-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots; fi
+          # 一時的な測定（マージ前に消す）
+          npx playwright install --with-deps webkit
+          npx -y serve@14 public -l 4174 >/tmp/serve2.log 2>&1 &
+          cp ../.github/tmp/pyoko.mjs scripts/tmp-pyoko.mjs
+          mkdir -p /tmp/shots/tmp-chromium /tmp/shots/tmp-webkit
+          timeout 600 node scripts/tmp-pyoko.mjs chromium /tmp/shots/tmp-chromium || true
+          timeout 600 node scripts/tmp-pyoko.mjs webkit /tmp/shots/tmp-webkit || true
           node scripts/screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
           node scripts/admin-screenshots.mjs http://localhost:4173/SONARIA-Website /tmp/shots
           # Web・AI 顧問の申込ページと楽譜ページの直販広告の枠（docs/payments/ADVISORY_DESIGN.md）

@@ -8,7 +8,7 @@ for (const [w, h, touch] of [[320, 640, true], [390, 844, true], [844, 390, true
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, ...(name === "firefox" ? {} : { isMobile: touch }), deviceScaleFactor: 2, locale: "ja-JP", acceptDownloads: true });
   const p = await c.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => log("ERR", w, e.message)); p.on("console", (m) => m.type() === "error" && log("console", m.text()));
   try {
-    await p.goto("http://localhost:4173/play/pyoko-synth/", { waitUntil: "networkidle" });
+    await p.goto("http://localhost:4174/play/pyoko-synth/", { waitUntil: "networkidle" });
     await p.locator("#st-stock").click(); await p.waitForTimeout(200); await p.screenshot({ path: `${out}/w${w}-0-empty.png` }); await p.locator("#shx").click();
     for (let i = 0; i < 5; i++) { await p.locator("#rand").click(); await p.locator("#fav").click() }
     await p.waitForTimeout(300); await p.screenshot({ path: `${out}/w${w}-1.png` });
@@ -20,7 +20,7 @@ for (const [w, h, touch] of [[320, 640, true], [390, 844, true], [844, 390, true
 }
 const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "ja-JP", acceptDownloads: true });
 const p = await c.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => log("ERR", e.message));
-await p.goto("http://localhost:4173/play/pyoko-synth/", { waitUntil: "networkidle" });
+await p.goto("http://localhost:4174/play/pyoko-synth/", { waitUntil: "networkidle" });
 await p.evaluate(() => { for (const i of [2, 9, 8]) S.user.push(JSON.parse(JSON.stringify(PRESETS[i]))) });
 await p.locator("#st-stock").click();
 const t = Date.now(); await p.locator('[data-do="all"]').click();
@@ -28,6 +28,8 @@ await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/making.png` });
 await p.locator("#bk-foot a[download]").waitFor({ timeout: 400000 });
 log("3音・きれい", (Date.now() - t) / 1000, "秒", await p.locator("#bk-foot").innerText());
 await p.screenshot({ path: `${out}/done.png` });
+await p.locator('[data-do="again"]').click(); await p.locator("#bk-d2 summary").click(); await p.locator('[data-set="step"][data-v="6"]').click();
+const t2 = Date.now(); await p.locator('[data-do="all"]').click(); await p.locator("#bk-foot a[download]").waitFor({ timeout: 400000 }); log("3音・かるい", (Date.now() - t2) / 1000, "秒");
 const dl = p.waitForEvent("download", { timeout: 60000 }); await p.locator("#bk-foot a[download]").first().click(); await (await dl).saveAs(`${out}/three.sf2`);
 // 画面の音（同じ部品を、録音用の場所でそのまま鳴らす。音量おさえは通さない）
 for (const [id, on] of [[2, 6], [9, 6], [8, 6]]) for (const note of [48, 61, 76]) {
