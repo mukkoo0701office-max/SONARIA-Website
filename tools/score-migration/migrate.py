@@ -49,6 +49,13 @@ PARTS = {"score", "violin1", "violin2", "violin", "viola", "cello", "bass", "pia
 
 def gh(*args: str) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    # 2027-01-02: 置き直し（--clobber）のとき、GitHub が古いファイルを消したのに HTTP 500 を返すことがある。
+    # 消えた後なので、少し待ってやり直せば置ける（3 回まで）
+    tries = 1
+    while r.returncode != 0 and args[:2] == ("release", "upload") and "HTTP 5" in r.stderr and tries < 3:
+        time.sleep(10 * tries)
+        tries += 1
+        r = subprocess.run(["gh", *args], capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:3])} failed: {r.stderr.strip()[:300]}")
     return r.stdout
@@ -120,6 +127,9 @@ def main() -> int:
     ap.add_argument("--intake-dir", default="")
     # 1 つのリリースに置ける添付ファイルは 1000 個まで。手動取得分は別のリリースに置く
     ap.add_argument("--intake-release-tag", default="")
+    # 2027-01-02: scores-v2 も添付ファイルの上限（1000 個）に達したため、新しいファイルは scores-v3 に置く。
+    # すでに置いたファイルは元のリリースのまま使うので、前の置き場のタグもここで渡して読み込む（繰り返し指定できる）
+    ap.add_argument("--extra-release-tag", action="append", default=[])
     ap.add_argument("--repo", required=True)
     ap.add_argument("--release-tag", default="scores-v1")
     ap.add_argument("--time-budget", type=int, default=5 * 3600)
@@ -154,6 +164,9 @@ def main() -> int:
             "楽譜 PDF（管理人が取得・権利確認前）",
             "SONARIA 楽譜ライブラリの PDF。管理人が IMSLP などから取得したもので、運営者が公開前に権利を確認し、必要に応じて差し替え・削除する。",
         )
+    for t in args.extra_release_tag:
+        if t not in released_by_tag:
+            released_by_tag[t] = ensure_release(t)
     released = released_by_tag[args.release_tag]
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
@@ -249,6 +262,17 @@ def main() -> int:
                         with open(raw, "wb") as f:
                             f.write(data)
                         source = f"old_site (HTTP {status})"
+                    # 2027-01-02: 以前の名前の写しが、公開していた完成品（カタログの sha256）と同じ中身のときは、
+                    # 作り直さずにそのまま置き直す（公開中のファイルが誤って上書きされたときに元へ戻すため）
+                    if source == "release" and prev.get("sha256") and sha256_of(raw) == prev["sha256"]:
+                        os.replace(raw, stamped)
+                        if not os.path.exists(jpg_abs):
+                            make_preview(stamped, jpg_abs)
+                        gh("release", "upload", tag, stamped, "--clobber")
+                        sha, size = prev["sha256"], prev["bytes"]
+                        report["restored"] = report.get("restored", 0) + 1
+                        assets_out.append({**prev, **({"rebuildToken": token} if token else {})})
+                        continue
                     if sha256_of(raw) != original_sha:
                         report["failed"].append({"asset": f"{work['id']}/{asset['id']}", "source": source, "reason": "SHA-256 が検査時と違う"})
                         if prev:

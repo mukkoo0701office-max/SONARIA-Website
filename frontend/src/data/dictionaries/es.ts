@@ -182,6 +182,7 @@ export const es: Dictionary = {
     items: {
       pyokoMinimal: { title: "Pyoko Minimal", catchCopy: "Cinco ranas saltan y nace una melodía (app en japonés).", cta: "Jugar", thumb: "Pyoko Minimal", alt: "Pyoko Minimal: cinco ranas saltan junto al agua de noche" },
       pyokoMetro: { title: "Pyoko Metro", catchCopy: "Practica el contratiempo con seis ranas (app en japonés).", cta: "Probar", thumb: "Pyoko Metro", alt: "Pyoko Metro: seis ranas saltan, una por cada figura" },
+      pyokoSynth: { title: "Pyoko Synth", catchCopy: "Un sintetizador para superponer sonidos (app en japonés).", cta: "Tocar", thumb: "Pyoko Synth", alt: "Pyoko Synth: un personaje por cada forma de onda se mueve con el sonido" },
       metronome: { title: "Metrónomo", catchCopy: "Tempos de 30 a 300 BPM y un sonido de referencia para afinar.", cta: "Probar", thumb: "Metrónomo", alt: "Metrónomo que muestra un tempo de 120" },
     },
   },

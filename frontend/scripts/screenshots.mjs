@@ -919,6 +919,28 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   }
 
   });
+  // 管理人ブログ（docs/decisions/0038）。一覧・記事・月ごとの一覧と、管理人・レッスンのページの入口
+  await section("blog", async () => {
+    await page.goto(`${base}/ja/blog/`, { waitUntil: "networkidle" });
+    const month = page.locator('main a[href*="/ja/blog/archive/"]').first();
+    const monthHref = await month.getAttribute("href");
+    const postHref = await page.locator('main section[aria-labelledby="blog-latest"] a').first().getAttribute("href");
+    const root = new URL(base).origin; // href はプレビューのサブパスを含む
+    for (const [name, url] of [["index", `${base}/ja/blog/`], ["post", `${root}${postHref}`], ["month", `${root}${monthHref}`]]) {
+      await page.goto(url, { waitUntil: "networkidle" });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${vpName}: blog ${name} has a title and no horizontal overflow`, over <= 0 && (await page.locator("main h1").count()) === 1, String(over));
+      await shot(page, `${vpName}-ja-blog-${name}`);
+    }
+    for (const p of ["about", "lessons"]) {
+      await page.goto(`${base}/ja/${p}/`, { waitUntil: "networkidle" });
+      const teaser = page.locator('section[aria-labelledby="blog-teaser"]');
+      check(`${vpName}: ${p} links to the blog`, (await teaser.locator('a[href$="/ja/blog/"]').count()) === 1);
+      await page.goto(`${base}/en/${p}/`, { waitUntil: "networkidle" });
+      check(`${vpName}: en ${p} has no blog link`, (await page.locator('a[href*="/blog/"]').count()) === 0);
+    }
+  });
+
   await section("music-services", async () => {
     // 音楽サービスのまとめ（2026-12-14 運営者の指示）: 4つのカードに写真。上部メニューの「STRAURA」に「Open」が付かない
     await page.goto(`${base}/ja/services/music/`, { waitUntil: "networkidle" });
@@ -2605,7 +2627,7 @@ async function heroThumbRow(page) {
   });
 }
 
-// 管理人のページの「発明品」と、ぴょこミニマル（/play/pyoko-minimal/）・ぴょこメトロ（/play/pyoko-metro/）。docs/decisions/0039・0040
+// 管理人のページの「発明品」と、ぴょこミニマル（/play/pyoko-minimal/）・ぴょこメトロ（/play/pyoko-metro/）・ぴょこシンセ（/play/pyoko-synth/）。docs/decisions/0039・0040・0043
 {
   await section("inventions", async () => {
     for (const [width, height, touch] of [[320, 640, true], [360, 740, true], [390, 844, true], [768, 1024, true], [1280, 900, false]]) {
@@ -2629,14 +2651,14 @@ async function heroThumbRow(page) {
             return title.getBoundingClientRect().top >= box.top && copy.scrollHeight <= copy.clientHeight + 1;
           }),
         );
-        check(`${width}: ${lang} invention banners fit their text`, fits.length === 3 && fits.every(Boolean), JSON.stringify(fits));
+        check(`${width}: ${lang} invention banners fit their text`, fits.length === 4 && fits.every(Boolean), JSON.stringify(fits));
         await page.waitForTimeout(700); // 見出しが浮かび終わるまで
         await block.screenshot({ path: `${outDir}/w${width}-${lang}-inventions.png` });
       }
       await page.goto(`${base}/ja/about/`, { waitUntil: "networkidle" });
       const carousel = page.locator('#inventions [aria-roledescription="carousel"]');
       const order = await carousel.locator("ul li:not([aria-hidden]) button").allInnerTexts();
-      check(`${width}: inventions are in order`, JSON.stringify(order.map((s) => s.trim())) === JSON.stringify(["ぴょこミニマル", "ぴょこメトロ", "メトロノーム"]), order.join("→"));
+      check(`${width}: inventions are in order`, JSON.stringify(order.map((s) => s.trim())) === JSON.stringify(["ぴょこミニマル", "ぴょこメトロ", "ぴょこシンセ", "メトロノーム"]), order.join("→"));
       await carousel.scrollIntoViewIfNeeded();
       const box = await carousel.boundingBox();
       const card = await page.locator("article").first().boundingBox();
@@ -2724,7 +2746,284 @@ async function heroThumbRow(page) {
       await page.screenshot({ path: `${outDir}/w${width}-metro-3-playing.png` });
       await page.locator("#st-back").click();
       await page.waitForURL(/\/ja\/about\/#inventions$/);
+      // ぴょこシンセ：小窓から選んで開き、鍵盤が画面に収まっているのを確かめ、新しい音を作って、鍵盤で鳴らして、戻る
+      await page.goto(`${base}/ja/about/`, { waitUntil: "networkidle" });
+      await carousel.scrollIntoViewIfNeeded();
+      if (!touch) await carousel.locator('button[aria-label="自動再生を停止"]').click();
+      // スマホの幅では 3 つ目の小窓が列の外にあるので、2 つ目を押して列を送ってから押す
+      await carousel.locator("ul li:not([aria-hidden]) button").nth(1).click();
+      await page.waitForTimeout(900);
+      await carousel.locator("ul li:not([aria-hidden]) button").nth(2).click();
+      await page.waitForTimeout(900);
+      await carousel.locator('[aria-roledescription="slide"] a:not([tabindex="-1"])').click();
+      await page.waitForURL(/\/play\/pyoko-synth\/\?from=ja$/);
+      await page.waitForTimeout(800);
+      const synthFit = await page.evaluate(() => ({
+        x: document.documentElement.scrollWidth - innerWidth,
+        y: document.documentElement.scrollHeight - innerHeight,
+        font: document.fonts.check('700 16px "Zen Maru Gothic"', "新しい音を作る"),
+        keys: [...document.querySelectorAll("#keys .w, #keys .b")].every((el) => {
+          const box = el.getBoundingClientRect();
+          return box.left >= -0.5 && box.right <= innerWidth + 0.5 && box.top >= 0 && box.bottom <= innerHeight + 0.5;
+        }),
+        stage: Math.round(document.getElementById("stage").getBoundingClientRect().height),
+      }));
+      // 戻る帯を足しても、鍵盤が全部見え、キャラクターの絵がつぶれない（tools/pyoko-synth/head.html）
+      check(`${width}: pyoko synth fits the screen`, synthFit.x <= 0 && synthFit.y <= 1 && synthFit.font && synthFit.keys && synthFit.stage >= 44, JSON.stringify(synthFit));
+      await page.screenshot({ path: `${outDir}/w${width}-synth-1-first.png` });
+      await page.locator("#rand").click();
+      await page.waitForTimeout(700);
+      const key = await page.locator("#keys .w").nth(2).boundingBox();
+      await page.mouse.move(key.x + key.width / 2, key.y + key.height - 12);
+      await page.mouse.down();
+      await page.waitForTimeout(500);
+      const synthState = await page.evaluate(() => {
+        const wave = new Float32Array(G.an.fftSize);
+        G.an.getFloatTimeDomainData(wave);
+        return { peak: Math.max(...wave.map(Math.abs)), undo: !document.getElementById("undo").disabled, saved: Boolean(localStorage.getItem("pyoko-synth-v1")) };
+      });
+      check(`${width}: pyoko synth makes a new sound and plays`, synthState.peak > 0.001 && synthState.undo && synthState.saved, JSON.stringify(synthState));
+      await page.screenshot({ path: `${outDir}/w${width}-synth-2-playing.png` });
+      await page.mouse.up();
+      await page.locator("#st-back").click();
+      await page.waitForURL(/\/ja\/about\/#inventions$/);
       check(`${width}: inventions have no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+      await context.close();
+    }
+    // ぴょこシンセの「波形」のタブ：波形のボタン 6 つが、つまみの下（鍵盤側）にはみ出さずに並び、押すと形と音が変わる
+    for (const [width, height, touch] of [[320, 640, true], [375, 667, true], [390, 844, true], [1280, 900, false]]) {
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`${base}/play/pyoko-synth/`, { waitUntil: "networkidle" });
+      await page.locator("#tabs button", { hasText: "波形" }).click();
+      await page.waitForTimeout(900);
+      const waveFit = await page.evaluate(() => {
+        const section = document.querySelector('#pg section[aria-label="波形"]');
+        const box = (el) => el.getBoundingClientRect();
+        const pages = box(document.getElementById("pg"));
+        const buttons = [...section.querySelectorAll(".wv button")];
+        const faders = [...section.querySelectorAll(".vf")];
+        const lowest = Math.max(...faders.flatMap((el) => [el, ...el.children]).map((el) => box(el).bottom));
+        return {
+          count: buttons.length,
+          below: buttons.every((el) => box(el).top >= lowest - 0.5),
+          aboveKeys: buttons.every((el) => box(el).bottom <= box(document.getElementById("keys")).top + 0.5),
+          inside: [...buttons, ...faders].every((el) => box(el).left >= -0.5 && box(el).right <= innerWidth + 0.5 && box(el).top >= pages.top - 0.5 && box(el).bottom <= pages.bottom + 0.5),
+          text: buttons.every((el) => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1),
+          clipped: section.scrollHeight - section.clientHeight,
+          x: document.documentElement.scrollWidth - innerWidth,
+          y: document.documentElement.scrollHeight - innerHeight,
+        };
+      });
+      check(
+        `${width}x${height}: pyoko synth wave buttons sit between the sliders and the keys`,
+        waveFit.count === 6 && waveFit.below && waveFit.aboveKeys && waveFit.inside && waveFit.text && waveFit.clipped <= 1 && waveFit.x <= 0 && waveFit.y <= 1,
+        JSON.stringify(waveFit),
+      );
+      await page.screenshot({ path: `${outDir}/w${width}-synth-3-wave.png` });
+      // 1 つ目の音だけをソロにし、6 つとも押して同じ鍵盤を鳴らす。波の細かさ（隣の点との差の大きさ ÷ 全体の大きさ）は、まる より のこぎり・ざらざら の方がずっと大きい
+      await page.locator("#acts button", { hasText: "ソロ" }).click();
+      const key = await page.locator("#keys .w").nth(2).boundingBox();
+      const waves = ["sine", "tri", "sq", "saw", "pulse", "noise"];
+      const heard = [];
+      for (const [i, wave] of waves.entries()) {
+        await page.locator('#pg section[aria-label="波形"] .wv button').nth(i).click();
+        await page.waitForTimeout(900);
+        await page.mouse.move(key.x + key.width / 2, key.y + key.height - 12);
+        await page.mouse.down();
+        await page.waitForTimeout(450);
+        heard.push(
+          await page.evaluate(
+            ([i, wave]) => {
+              const d = new Float32Array(G.an.fftSize);
+              G.an.getFloatTimeDomainData(d);
+              const size = (a) => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+              const pressed = [...document.querySelectorAll('#pg section[aria-label="波形"] .wv button')].map((el) => el.getAttribute("aria-pressed"));
+              return {
+                wave,
+                ok: S.patch.slots[S.sel].wave === wave && pressed.every((v, n) => (v === "true") === (n === i)),
+                peak: Number(Math.max(...d.map(Math.abs)).toFixed(4)),
+                fine: Number((size(d.slice(1).map((v, n) => v - d[n])) / (size(d) || 1)).toFixed(4)),
+              };
+            },
+            [i, wave],
+          ),
+        );
+        if (wave === "saw") await page.screenshot({ path: `${outDir}/w${width}-synth-4-wave-saw.png` });
+        await page.mouse.up();
+        await page.waitForTimeout(900);
+      }
+      const fine = Object.fromEntries(heard.map((v) => [v.wave, v.fine]));
+      check(
+        `${width}x${height}: pyoko synth wave buttons change the shape and the sound`,
+        heard.every((v) => v.ok && v.peak > 0.001) && fine.saw > fine.sine * 1.3 && fine.noise > fine.sine * 1.3,
+        JSON.stringify(heard),
+      );
+      check(`${width}x${height}: pyoko synth wave tab has no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
+      await context.close();
+    }
+    // ぴょこシンセの「貯めた音」：前の版で残した音が消えない・貯めても上書きしない・一覧が画面に収まる（docs/decisions/0046）
+    for (const [width, height, touch] of [[320, 640, true], [375, 667, true], [390, 844, true], [844, 390, true], [1280, 900, false]]) {
+      const size = `${width}x${height}`;
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo", acceptDownloads: true });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`${base}/play/pyoko-synth/`, { waitUntil: "networkidle" });
+      // 前の版が残した形（名前つきの音色が 1 つ）を置いて、開き直す
+      await page.evaluate(() => {
+        const old = JSON.parse(JSON.stringify(PRESETS[10]));
+        old.name = "まえに残した音";
+        localStorage.setItem("pyoko-synth-v1", JSON.stringify({ ...S, user: [old], bank: undefined }));
+      });
+      await page.reload({ waitUntil: "networkidle" });
+      const stock = page.locator("#st-stock");
+      const before = await stock.innerText();
+      await page.locator("#fav").click();
+      await page.locator("#fav").click(); // 同じ音をもう一度：増えない
+      const twice = await page.evaluate(() => S.user.map((p) => p.name));
+      await page.evaluate(() => {
+        S.patch.slots[0].vol = 0.5; // 同じ名前のまま中身を変えて貯める：上書きせず、別の名前で増える
+      });
+      await page.locator("#fav").click();
+      for (let i = 0; i < 3; i++) {
+        await page.locator("#rand").click();
+        await page.locator("#fav").click();
+      }
+      // 名前だけが変わっても「進む」の先の音は消えない：2 回変えて 1 回戻し、貯めてから「進む」
+      const redo = await page.evaluate(async () => {
+        const step = async (v) => {
+          S.patch.slots[0].vol = v;
+          lastE = 0;
+          track();
+        };
+        const first = S.patch.name;
+        await step(0.31);
+        await step(0.32);
+        document.getElementById("undo").click();
+        document.getElementById("fav").click();
+        const open = !document.getElementById("redo").disabled;
+        document.getElementById("redo").click();
+        const vol = S.patch.slots[0].vol;
+        const renamed = S.user[S.user.length - 1].name;
+        S.user.pop();
+        return { first, renamed, open, vol };
+      });
+      check(`${size}: pyoko synth stock leaves the redo history alone`, redo.open && redo.vol === 0.32 && redo.renamed !== redo.first, JSON.stringify(redo));
+      await page.waitForTimeout(1700);
+      const kept = await page.evaluate(() => ({ names: S.user.map((p) => p.name), undo: !document.getElementById("undo").disabled, x: document.documentElement.scrollWidth - innerWidth, y: document.documentElement.scrollHeight - innerHeight }));
+      check(
+        `${size}: pyoko synth stock keeps old sounds and never overwrites`,
+        before.includes("1") && twice.length === 2 && kept.names.length === 6 && kept.names[0] === "まえに残した音" && new Set(kept.names).size === 6 && kept.undo && kept.x <= 0 && (height < 500 || kept.y <= 1),
+        JSON.stringify({ before, twice, kept }),
+      );
+      await page.screenshot({ path: `${outDir}/w${width}-synth-5-stock-button.png` });
+      await stock.click();
+      await page.waitForTimeout(300);
+      const sheetFit = async () =>
+        page.evaluate(() => {
+          const d = document.querySelector("#sheet > div");
+          const box = d.getBoundingClientRect();
+          const parts = [...d.querySelectorAll("button, a, input, .bk-flow li")].filter((el) => el.getClientRects().length);
+          const spill = parts.filter((el) => el.getBoundingClientRect().left < box.left - 0.5 || el.getBoundingClientRect().right > box.right + 0.5 || (!el.matches(".bk-go") && el.scrollWidth > el.clientWidth + 1));
+          return { rows: d.querySelectorAll(".bk-row").length, x: d.scrollWidth - d.clientWidth, spill: spill.map((el) => el.textContent.trim().slice(0, 20)), small: parts.filter((el) => el.matches("button, a") && el.getBoundingClientRect().height < 36).length };
+        });
+      let fit = await sheetFit();
+      await page.screenshot({ path: `${outDir}/w${width}-synth-6-stock-list.png` });
+      await page.locator("[data-more]").nth(2).click();
+      await page.locator("#bk-d1 summary").click();
+      await page.locator("#bk-d2 summary").click();
+      await page.waitForTimeout(200);
+      const fit2 = await sheetFit();
+      check(`${size}: pyoko synth stock list fits the screen`, [fit, fit2].every((f) => f.rows === 6 && f.x <= 0 && !f.spill.length && !f.small), JSON.stringify([fit, fit2]));
+      await page.locator("#bk-d1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${outDir}/w${width}-synth-7-stock-how.png` });
+      // けす → もとにもどす
+      await page.locator('[data-del="2"]').click();
+      const gone = await page.evaluate(() => S.user.length);
+      await page.locator('[data-do="undo"]').click();
+      const backAgain = await page.evaluate(() => S.user.map((p) => p.name));
+      check(`${size}: pyoko synth stock can undo a delete`, gone === 5 && JSON.stringify(backAgain) === JSON.stringify(kept.names), JSON.stringify({ gone, backAgain }));
+      // 実物のブラウザで音源を作る（1 つの音・かるい）。できたファイルを読み返して、音程・つなぎ目・音割れを測る。作っている間も鍵盤が鳴る
+      if (width === 390 || width === 1280) {
+        await page.evaluate(() => {
+          S.user.splice(0, S.user.length, JSON.parse(JSON.stringify(PRESETS[0])));
+          S.aud = 1;
+        });
+        await page.locator("#shx").click();
+        await stock.click();
+        // 「くわしく決める」は、さっき開いたままの形を覚えている。閉じているときだけ開く
+        if (!(await page.locator("#bk-d2").evaluate((el) => el.open))) await page.locator("#bk-d2 summary").click();
+        await page.locator('[data-set="step"][data-v="6"]').click();
+        const started = Date.now();
+        await page.locator('[data-do="all"]').click();
+        const during = await page.evaluate(async () => {
+          audio();
+          noteOn(60);
+          await new Promise((f) => setTimeout(f, 350));
+          const d = new Float32Array(G.an.fftSize);
+          G.an.getFloatTimeDomainData(d);
+          panic();
+          return { peak: Math.max(...d.map(Math.abs)), live: C instanceof AudioContext, offline: BANK_CTX === null };
+        });
+        await page.screenshot({ path: `${outDir}/w${width}-synth-8-stock-making.png` });
+        await page.locator("a.bk-big, [data-do='share']").first().waitFor({ timeout: 120000 });
+        const seconds = (Date.now() - started) / 1000;
+        await page.screenshot({ path: `${outDir}/w${width}-synth-9-stock-done.png` });
+        const file = await page.evaluate(async () => {
+          const link = document.querySelector("#bk-foot a[download]");
+          const v = new DataView(await (await fetch(link.href)).arrayBuffer());
+          const id = (at) => String.fromCharCode(...new Uint8Array(v.buffer, at, 4));
+          const box = {};
+          (function walk(at, end) {
+            while (at < end) {
+              const n = v.getUint32(at + 4, true);
+              if (id(at) === "LIST") walk(at + 12, at + 8 + n);
+              else box[id(at)] = at + 8;
+              at += 8 + n + (n & 1);
+            }
+          })(12, v.byteLength);
+          const out = [];
+          for (let s = box.shdr; v.getUint32(s + 36, true); s += 46) {
+            const [a, b, l0, l1, rate] = [20, 24, 28, 32, 36].map((o) => v.getUint32(s + o, true));
+            const note = v.getUint8(s + 40);
+            const d = new Int16Array(v.buffer.slice(box.smpl + a * 2, box.smpl + b * 2));
+            const [x, y] = [l0 - a, l1 - a];
+            let peak = 0;
+            let step = 0;
+            for (let i = 1; i < d.length; i++) {
+              peak = Math.max(peak, Math.abs(d[i]));
+              if (i > x && i < y) step = Math.max(step, Math.abs(d[i] - d[i - 1]));
+            }
+            // くり返しの中に、弾いた高さの波がちょうど何回入るか
+            const f0 = 440 * 2 ** ((note - 69) / 12);
+            const cycles = (f0 * (y - x)) / rate;
+            out.push({ note, layer: id(s)[0], peak: peak / 32767, seam: Math.abs(d[x] - d[y - 1]) / step, cents: 1200 * Math.log2(Math.round(cycles) / cycles) });
+          }
+          return { name: link.download, bytes: v.byteLength, out };
+        });
+        const dry = file.out.filter((o) => o.layer === "D");
+        check(
+          `${size}: pyoko synth stock makes a sound file`,
+          /^pyoko-[A-Za-z0-9-]+\.sf2$/.test(file.name) && dry.length === 15 && file.out.length === 31 && file.out.every((o) => o.peak < 0.9 && o.seam < 1.5) && dry.every((o) => Math.abs(o.cents) < 4) && Math.max(...file.out.map((o) => o.peak)) > 0.1,
+          JSON.stringify({ name: file.name, bytes: file.bytes, seconds, seam: Math.max(...file.out.map((o) => o.seam)), cents: Math.max(...dry.map((o) => Math.abs(o.cents))), peak: Math.max(...file.out.map((o) => o.peak)) }),
+        );
+        // できた後に音が増えたら、古いファイルを「できた」と出さない
+        await page.locator("#shx").click();
+        await page.locator("#rand").click();
+        await page.locator("#fav").click();
+        await stock.click();
+        const stale = { link: await page.locator("#bk-foot a[download]").count(), all: await page.locator('[data-do="all"]').count() };
+        check(`${size}: pyoko synth stock drops a file that is out of date`, stale.link === 0 && stale.all === 1, JSON.stringify(stale));
+        check(`${size}: pyoko synth still plays while the file is made`, during.peak > 0.001 && during.live && during.offline, JSON.stringify(during));
+        fit = await sheetFit();
+        check(`${size}: pyoko synth stock result fits the screen`, fit.x <= 0 && !fit.spill.length, JSON.stringify(fit));
+      }
+      check(`${size}: pyoko synth stock has no page errors`, errors.length === 0, errors.slice(0, 3).join(" | "));
       await context.close();
     }
     // バナーの画像の元（横長・正方形）。アプリの画面が変わったら、ここの写真から作り直す（assets/photos/build_inventions.py）
@@ -2756,6 +3055,34 @@ async function heroThumbRow(page) {
       for (let i = 1; i <= 8; i++) {
         await page.waitForTimeout(230);
         await page.screenshot({ path: `${outDir}/invention-src-metro-${name}-${i}.png` });
+      }
+      await context.close();
+    }
+    // ぴょこシンセ：実物の画面から、キャラクター・波形・つまみだけを横長・正方形に広げて、6 つの波の形を重ねて鳴らしている所を続けて撮る
+    for (const [name, width, height, stage, pages, scope] of [["wide", 1280, 720, 430, 252, 84], ["square", 750, 750, 300, 412, 56]]) {
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, locale: "ja-JP", timezoneId: "Asia/Tokyo" });
+      const page = await context.newPage();
+      await page.goto(`${base}/play/pyoko-synth/`, { waitUntil: "networkidle" });
+      await page.addStyleTag({
+        content: `.st-bar,header,.go,.acts,.kb,#toast,#sclab,#scmode{display:none!important}body.st .app{height:${height}px!important;max-width:none!important;padding:0!important;gap:0!important}.tray{flex:none!important;height:${stage}px!important;border-radius:0!important;box-shadow:none!important;padding:10px 14px!important}body.st #scope{height:${scope}px!important}body.st .pages{height:${pages}px!important;margin-inline:0!important}`,
+      });
+      await page.evaluate(() => {
+        const waves = ["sine", "tri", "sq", "saw", "pulse", "noise"];
+        const vols = [0.8, 0.55, 0.42, 0.5, 0.36, 0.14];
+        const octs = [0, 1, 0, -1, 1, 0];
+        const patch = JSON.parse(JSON.stringify(PRESETS[0]));
+        patch.slots = waves.map((wave, i) => slot({ wave, vol: vols[i], oct: octs[i], s: 0.8 }));
+        setPatch(patch);
+        S.sel = 0;
+        render();
+        dispatchEvent(new Event("resize"));
+      });
+      await page.waitForTimeout(500);
+      await page.evaluate(() => [48, 60, 64, 67].forEach((n) => noteOn(n)));
+      await page.waitForTimeout(700);
+      for (let i = 1; i <= 6; i++) {
+        await page.waitForTimeout(230);
+        await page.screenshot({ path: `${outDir}/invention-src-synth-${name}-${i}.png` });
       }
       await context.close();
     }
