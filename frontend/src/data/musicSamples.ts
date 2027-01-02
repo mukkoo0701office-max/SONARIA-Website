@@ -19,8 +19,8 @@ export const musicSamples: readonly MusicSample[] = [
   },
   {
     id: "piano",
-    ja: { name: "ピアノ", kind: "個人の講師", tagline: "空いている曜日と時間が、ひと目で分かる", for: "ひとりで教える講師。空き枠を押すと、月謝の目安が出ます", previewAlt: "ピアノの講師の見本。白い鍵盤と赤いフェルトの写真の上に、大きな見出し" },
-    en: { name: "Piano", kind: "Private teacher", tagline: "Open days and times at a glance", for: "Independent teachers. Tap an open slot to see the monthly fee", previewAlt: "Private piano teacher sample: a large heading above a photo of white keys and red felt" },
+    ja: { name: "ピアノ", kind: "個人の講師", tagline: "空いている曜日と時間が、ひと目で分かる", for: "ひとりで教える講師。空き枠を押すと、申し込み文ができます", previewAlt: "ピアノの講師の見本。白い鍵盤と赤いフェルトの写真の上に、大きな見出し" },
+    en: { name: "Piano", kind: "Private teacher", tagline: "Open lesson times at a glance", for: "Independent teachers. Tap an open slot to draft a request", previewAlt: "Private piano teacher sample: a large heading above a photo of white keys and red felt" },
   },
   {
     id: "cello",
@@ -60,7 +60,7 @@ export const musicSamples: readonly MusicSample[] = [
   {
     id: "arrange",
     ja: { name: "編曲と録音", kind: "編曲・作曲", tagline: "編成と長さを選ぶと、料金の目安が出る", for: "編曲家・作曲家・録音の仕事。注文票の形で、金額と日数が出ます", previewAlt: "編曲と録音の見本。石灰色の地に大きな明朝の見出しと、銀色のマイク" },
-    en: { name: "Arranging", kind: "Arranger", tagline: "Pick a line-up, get an estimate", for: "Arrangers, composers and recording artists. Like an order form", previewAlt: "Arranger sample: a large serif heading on stone grey beside a silver microphone" },
+    en: { name: "Arranging", kind: "Arranger", tagline: "Pick a line-up, get an estimate", for: "Arrangers, composers, session players. Like an order form", previewAlt: "Arranger sample: a large serif heading on stone grey beside a silver microphone" },
   },
 ];
 
@@ -86,7 +86,7 @@ const note = {
     after: "うしろの10個は、料金に含まれる3つのデザインとは別です。もとにしたいときは、申し込みの「そのほかのご要望」に見本の名前を書いてください。近づけられる範囲と費用は、ヒアリングでお伝えします。",
   },
   en: {
-    lead: " The ten after them are for people who play and teach music.",
+    lead: " The ten after these three are for people who play or teach music.",
     after: "Those ten are not part of the three designs included in the price. To start from one of them, give its name in your application and we will explain what is possible and what it would cost.",
   },
 };
