@@ -2055,6 +2055,17 @@ async function heroThumbRow(page) {
         await page.screenshot({ path: `${outDir}/${vp}-sample-${name}-top.png` });
         await page.screenshot({ path: `${outDir}/${vp}-sample-${name}.png`, fullPage: true });
       }
+      // 音楽をする人・教える人に向けた見本 10 個（2026-12-31。music-samples/）
+      for (const name of ["violin", "piano", "cello", "quartet", "voice", "flute", "luthier", "orchestra", "festival", "arrange"]) {
+        check(`${vp}: designs link to the music sample ${name}`, hrefs.some((h) => h.endsWith(`/sample-site/${name}/`)));
+        const res = await page.goto(`${base}/sample-site/${name}/`, { waitUntil: "networkidle" });
+        check(`${vp}: music sample ${name} opens`, res?.status() === 200 && (await page.locator("main h1").count()) === 1, String(res?.status()));
+        check(`${vp}: music sample ${name} is noindex`, (await page.locator('meta[name="robots"][content="noindex"]').count()) === 1);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        check(`${vp}: music sample ${name} has no horizontal overflow`, overflow <= 0, String(overflow));
+        check(`${vp}: music sample ${name} band links to apply and back`, (await page.locator('.straura-demo-band a[href$="/ja/business/web/apply/?from=demo"]').count()) === 1 && (await page.locator('.straura-demo-band a[href$="/ja/business/web/personal/#designs"]').count()) === 1);
+        await page.screenshot({ path: `${outDir}/${vp}-music-${name}-top.png` });
+      }
       check(`${vp}: design samples have no errors`, errors.length === 0, errors.join(" | "));
       await context.close();
     }
@@ -2145,13 +2156,18 @@ async function heroThumbRow(page) {
           const mid = els[0].parentElement.getBoundingClientRect();
           const off = els.map((e) => Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2 - (mid.left + mid.width / 2)));
           const i = off.reduce((best, v, k) => (Math.abs(v) < Math.abs(off[best]) ? k : best), 0);
-          return { i: i % 3, off: off[i], at: i };
+          return { i: i % (els.length / 3), off: off[i], at: i };
         });
         const marked = () => thumbs.evaluateAll((els) => els.map((e, i) => (e.getAttribute("aria-current") === "true" ? i : -1)).filter((i) => i >= 0).join(","));
-        check(`${name} has 3 cards and 3 thumbnails`, (await cards.count()) === 3 && (await thumbs.count()) === 3);
+        // 3 つのデザイン＋音楽家向けの見本 10 個（2026-12-31）
+        const total = 13;
+        check(`${name} has ${total} cards and ${total} thumbnails`, (await cards.count()) === total && (await thumbs.count()) === total);
+        // 小窓は 1 列で、横に流れる（2 段にしない）
+        const row = await box.locator("ul").nth(1).evaluate((el) => ({ tops: new Set([...el.children].map((li) => Math.round(li.getBoundingClientRect().top))).size, flows: el.scrollWidth > el.clientWidth }));
+        check(`${name} thumbnails stay in one flowing row`, row.tops === 1 && row.flows, JSON.stringify(row));
         const size = await box.evaluate((el) => ({ h: Math.round(el.getBoundingClientRect().height), over: document.documentElement.scrollWidth - window.innerWidth }));
         check(`${name} has no horizontal overflow`, size.over <= 0, JSON.stringify(size));
-        for (const i of [2, 1, 0]) {
+        for (const i of [12, 7, 2, 1, 0]) {
           await thumbs.nth(i).click();
           await page.waitForTimeout(250);
           const at = await centered();
@@ -2164,7 +2180,7 @@ async function heroThumbRow(page) {
         await page.evaluate(() => document.getElementById("designs").scrollIntoView());
         const before = page.url();
         const peek = await cards.nth(1).boundingBox();
-        const left = await all.nth(2).boundingBox();
+        const left = await all.nth(total - 1).boundingBox();
         check(`${name} neighbours peek on both sides`, !!peek && !!left && peek.x < viewport.width && left.x + left.width > 0, JSON.stringify({ left, peek }));
         await page.mouse.click(peek.x + 8, peek.y + 60);
         await page.waitForTimeout(250);
@@ -2173,6 +2189,8 @@ async function heroThumbRow(page) {
           await box.locator("button").nth(1).click();
           await page.waitForTimeout(250);
           check(`${name} next arrow`, (await centered()).i === 2);
+          await thumbs.nth(total - 1).click();
+          await page.waitForTimeout(250);
           await box.locator("button").nth(1).click();
           await page.waitForTimeout(250);
           check(`${name} next arrow wraps to the first`, (await centered()).i === 0);
@@ -2200,7 +2218,7 @@ async function heroThumbRow(page) {
           }
           await page.waitForTimeout(1500);
           const quick = await centered();
-          check(`${name} counts quick arrow presses`, quick.i === 2 && quick.at >= 3 && quick.at <= 5 && Math.abs(quick.off) <= 2, JSON.stringify(quick));
+          check(`${name} counts quick arrow presses`, quick.i === 5 && quick.at >= total && quick.at < total * 2 && Math.abs(quick.off) <= 2, JSON.stringify(quick));
           // キーボードで隣のカードへ移ると、そのカードが真ん中に来る
           await thumbs.nth(0).click();
           await page.waitForTimeout(1200);
@@ -2211,7 +2229,7 @@ async function heroThumbRow(page) {
           check(`${name} Tab centers the next card`, tabbed.i === 1 && Math.abs(tabbed.off) <= 2, JSON.stringify(tabbed));
           await page.emulateMedia({ reducedMotion: "reduce" });
         }
-        check(`${name} loops without an end`, looped.i === 2 && looped.at >= 3 && looped.at <= 5 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
+        check(`${name} loops without an end`, looped.i === 5 && looped.at >= total && looped.at < total * 2 && Math.abs(looped.off) <= 2, JSON.stringify(looped));
         await thumbs.nth(0).click();
         await page.waitForTimeout(300);
         // 画面の隅に浮かぶボタン（目次・先頭へ戻る）は、小窓に重ならない
@@ -2251,7 +2269,7 @@ async function heroThumbRow(page) {
       const state = () => box.evaluate((el) => {
         const track = el.querySelector("ul");
         const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
-        const off = [...track.children].slice(3, 6).map((li) => Math.round(li.getBoundingClientRect().left + li.offsetWidth / 2 - mid));
+        const off = [...track.children].slice(track.children.length / 3, (track.children.length / 3) * 2).map((li) => Math.round(li.getBoundingClientRect().left + li.offsetWidth / 2 - mid));
         const marked = [...el.querySelectorAll(":scope > ul button")].findIndex((b) => b.getAttribute("aria-current") === "true");
         return { off, marked };
       });

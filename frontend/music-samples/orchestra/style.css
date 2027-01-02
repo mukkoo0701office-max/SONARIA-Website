@@ -1,0 +1,71 @@
+/* 8 オーケストラ：芥子色・黒・生成り */
+:root{--bar:74px;--m:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--b:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--e:"Playfair Display",var(--m);--g:clamp(20px,5vw,84px);--ln:color-mix(in srgb,var(--ink) 30%,transparent)}
+body{font-family:var(--b);font-weight:500;line-height:1.85}
+h1,h2,h3{font-family:var(--m);font-weight:800}
+h2{font-size:clamp(36px,5vw,76px);line-height:1.28}
+.bar{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--bar);padding:0 var(--g);background:var(--main)}
+.bar .name b{font:800 23px var(--m)}.bar .name i{display:none}
+.bar nav{display:flex;margin-right:-13px}.bar nav a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 13px;font-size:16px;font-weight:700;white-space:nowrap}
+/* 最初の画面：芥子色の帯に大きな一行、その下に舞台 */
+.top1{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100svh - var(--bar));min-height:620px;max-height:1080px;background:var(--main)}
+h1{padding:0 var(--g) .22em;font-size:min(13vw,calc(90vw/var(--k)),19svh);line-height:1.13;letter-spacing:-.01em;text-wrap:nowrap}
+.ph{min-height:0}.ph>*{width:100%;height:100%}
+.tt{display:flex;align-items:center;gap:14px 34px;padding:20px var(--g)}
+.tt p{flex:1;max-width:38em}
+.btn{background:var(--ink);color:#fff;font-weight:900}
+/* 座席図 */
+.seats{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:0 clamp(28px,4vw,72px);padding:clamp(80px,9vw,140px) var(--g) clamp(64px,7vw,110px);background:var(--ink);color:#f4eddb}
+.sh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(8px,2vw,30px)}
+.map svg{display:block;width:100%;height:auto;stroke:none}
+.fl0{fill:#2a2113}.pd{fill:#6d4a22}
+.map rect:not(.pd){fill:var(--main);transition:fill 200ms,opacity 200ms}
+.map g{cursor:pointer}
+.map .free:not(.pd){fill:transparent;stroke:var(--main);stroke-width:3}
+.sel g:not(.on) rect:not(.free){opacity:.5}.map .on rect:not(.free){fill:#fff}.map .on .free{stroke:#fff}
+.side{align-self:center}
+.pn h3{font-size:clamp(32px,3.2vw,50px);line-height:1.3}
+.nn{margin:6px 0 14px;font-size:20px;font-weight:700;color:var(--main)}.nn b{margin:0 .1em;font:900 64px/1 var(--e)}
+.pn .btn{margin-top:24px;background:var(--main);color:var(--ink)}
+.pt{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;margin-top:clamp(28px,3vw,48px)}
+.pt button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:11px 0;border-top:1px solid #f4eddb52;line-height:1.5;transition:color 160ms}
+.pt b{font-size:17px;font-weight:700}.pt span{font-size:15px;white-space:nowrap}
+.pt [aria-pressed=true]{color:var(--main);box-shadow:inset 0 3px 0 var(--main)}
+/* 練習日 */
+.events{padding:clamp(88px,10vw,160px) var(--g)}
+.events ul{margin-top:clamp(24px,3vw,48px);border-top:3px solid var(--ink)}
+.events li{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.8fr) auto;gap:8px clamp(24px,4vw,64px);padding:26px 0;border-bottom:1px solid var(--ln)}
+time b{display:block;font:900 clamp(52px,5.6vw,88px)/1 var(--e);letter-spacing:-.02em}time span{display:block;margin-top:8px;font-size:15px}
+.kd{display:inline-block;padding:0 10px;font-size:14px;font-weight:700;border:1.5px solid var(--ink)}
+.events h3{margin-top:6px;font-size:clamp(23px,2.2vw,33px);line-height:1.45}
+.pl{font-weight:700;font-size:15px}
+.ac{display:grid;justify-items:end;align-content:start;gap:4px}.see{min-width:11.4em}
+.see[aria-pressed=true]{background:var(--main);color:var(--ink)}
+.hon{margin:0 calc(var(--g)*-1);padding:34px var(--g)!important;background:var(--main);border:0!important}.hon .kd{background:var(--ink);color:#fff}
+/* 団のこと */
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--sub)}
+.rules>img,.rules>.blank{width:100%;height:100%;min-height:640px}
+.rules>div{align-self:center;padding:clamp(56px,6vw,110px) var(--g) clamp(56px,6vw,110px) clamp(28px,5vw,84px)}
+.rules h2{font-size:clamp(34px,4vw,62px)}
+dl{margin:30px 0 0}dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--ln)}dt{font-size:18px;font-weight:900}dd{margin:0}
+/* 見学 */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,100px);padding:clamp(88px,10vw,150px) var(--g)}
+.cta h2{font-size:clamp(34px,4.3vw,66px)}.cta h2+p{margin:18px 0 26px}
+.pick legend{font-weight:900}.pick button{border:1.5px solid var(--ink);font-weight:700}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.letter{display:grid;gap:14px;align-content:start;padding:clamp(26px,3.4vw,52px);background:#fff}
+.letter h3{font-size:23px}
+footer{background:var(--main);overflow:hidden}
+.big{padding:.3em var(--g) 0;font:800 min(16vw,calc(91vw/var(--k)))/1.2 var(--m);white-space:nowrap}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:20px var(--g) 38px;font-size:14px}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover,.cal:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.btn:hover{filter:brightness(1.12)}.btn:not(.pn .btn):not([aria-pressed=true]):hover{background:#3a2f1c;filter:none}.pt button:hover{color:var(--main)}.pick button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}.map g:hover rect{opacity:1!important}}
+@media (prefers-reduced-motion:no-preference){.map .on .free{animation:aki 1500ms cubic-bezier(.37,0,.63,1) 3 alternate}@keyframes aki{to{fill:#ffffff80}}}
+@media (max-width:1080px){.seats{grid-template-columns:minmax(0,1fr)}.side{margin-top:22px}.pt{grid-template-columns:repeat(3,minmax(0,1fr))}.rules,.cta{grid-template-columns:minmax(0,1fr)}.rules>img,.rules>.blank{min-height:0;aspect-ratio:3/2}.rules>div{padding-left:var(--g)}}
+@media (max-width:760px){
+:root{--bar:100px}
+.bar{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:0}.bar .name{flex:0 0 44px;padding:0 var(--g)}.bar nav{margin:0;padding:0 7px}
+.top1{max-height:760px}h1{padding-top:6px}.ph>img{object-position:50% 30%}
+.tt{flex-wrap:wrap;padding:16px var(--g) 22px}.tt p{flex:1 0 100%;line-height:1.7}
+.map{margin:0 calc(var(--g)*-1 + 6px)}.map rect:not(.pd){rx:4px}
+.pt{grid-template-columns:1fr 1fr;gap:0 16px}.pt b{font-size:15px}.pt span{font-size:14px}
+.events li{grid-template-columns:minmax(0,1fr)}.ac{justify-items:start}
+dl div{grid-template-columns:minmax(0,1fr)}
+}

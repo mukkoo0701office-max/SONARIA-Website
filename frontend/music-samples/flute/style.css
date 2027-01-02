@@ -1,0 +1,90 @@
+/* 6 フルートの講師：銀・青磁・深い青緑 */
+:root{--bar:76px;--m:"Zen Antique Soft","Hiragino Mincho ProN","Yu Mincho",serif;--b:"Zen Kaku Gothic Antique","Hiragino Sans","Yu Gothic",sans-serif;--e:"Bellefair",var(--m);--g:clamp(20px,5vw,84px);--ln:color-mix(in srgb,var(--ink) 24%,transparent)}
+body{font-family:var(--b);font-weight:500;line-height:1.85}
+h1,h2,h3,dt{font-family:var(--m);font-weight:400}
+i,em{font-style:normal}
+h2{font-size:clamp(34px,4.4vw,66px);line-height:1.36;letter-spacing:.02em}
+.bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--bar);padding:0 var(--g)}
+.bar .name b{font:400 23px var(--m)}.bar .name i{font:500 14px var(--b)}
+.bar nav{display:flex;margin-right:-13px}.bar nav a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 13px;font-size:16px;white-space:nowrap}
+/* 最初の画面：管の上の、何も無い壁に言葉を置く */
+.top1{position:relative;height:max(640px,100svh);max-height:1060px;overflow:clip;background:#b9d0c6}
+.ph{position:absolute;inset:0}.ph>*{width:100%;height:100%}
+.tt{position:absolute;inset:calc(var(--bar) + 3vh) var(--g) clamp(30px,5vh,60px);display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+h1{font-size:clamp(52px,min(8.2vw,11.3vh),132px);line-height:1.17;letter-spacing:.01em;text-wrap:nowrap}
+.tt>div{width:min(23em,34vw);padding-top:1.4vw}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
+.btn{background:var(--main);color:#fff;font-weight:700}
+/* きょうの練習 */
+.prac{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);background:var(--main);color:#eef5f1}
+.ask{padding:clamp(76px,9vw,150px) clamp(24px,5vw,90px) clamp(60px,8vw,130px) var(--g)}
+.ask h2{font-size:clamp(34px,3.7vw,56px)}.ask h2+p{margin:18px 0 10px}
+.pick{margin-top:24px}.pick legend{font-weight:500;font-size:15px}
+.pick button{border-color:color-mix(in srgb,currentColor 46%,transparent);font-size:17px;min-width:76px;text-align:center}
+.prac .pick button[aria-pressed=true]{background:#eef5f1;color:var(--ink)}
+.beat{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:38px;padding-top:26px;border-top:1px solid #ffffff3d}
+.hit{display:flex;align-items:center;gap:14px;min-height:52px;font-size:17px}
+.dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#c6d3cf 38%,#7e948d 78%,#dfe8e4)}
+.hit[aria-pressed=true] .dot{animation:dot var(--bt) linear infinite}
+@keyframes dot{0%{transform:scale(1.36)}40%,100%{transform:none}}
+.bpm{display:flex;align-items:center;gap:4px}.bpm button{width:48px;height:48px;font-size:22px;text-align:center}
+.bpm output{min-width:7.2em;text-align:center;font-size:14px}.bpm b{font:400 38px/1 var(--e)}
+.day{display:flex;flex-direction:column;padding:clamp(40px,5vw,80px) var(--g) clamp(40px,5vw,80px) clamp(24px,4vw,64px);background:var(--sub);color:var(--ink)}
+.dh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.left b{display:block;white-space:nowrap;font:400 clamp(72px,8vw,124px)/.86 var(--e);font-variant-numeric:lining-nums tabular-nums}.left span{display:block;margin-top:12px;font-size:15px}
+.run{flex:none;min-width:9.6em;white-space:nowrap}
+.day ol{flex:1;display:flex;flex-direction:column;gap:6px;min-height:460px}
+.day li{position:relative;flex:var(--n) 1 auto;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;padding:15px 18px 14px;background:#f5f9f7;overflow:clip}
+.day li::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 46%,transparent);transform:scaleY(var(--p));transform-origin:0 0;transition:transform 260ms linear}
+.day li>*{position:relative}
+.day li.now{outline:2px solid var(--main);outline-offset:-2px}
+.mn{font-size:15px;white-space:nowrap}.mn b{margin-right:3px;font:400 40px/1 var(--e)}
+.day h3{font-size:21px;line-height:1.5}.day li div p{font-size:15px;line-height:1.7}
+/* コース */
+.course{padding:clamp(96px,11vw,170px) var(--g)}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 40px}
+.course ul{margin-top:clamp(24px,3vw,44px);border-bottom:1px solid var(--ink)}
+.course li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) 13em;gap:8px clamp(24px,4vw,70px);align-items:baseline;padding:30px 0;border-top:1px solid var(--ln)}
+.course li:first-child{border-top-color:var(--ink)}
+.course h3{font-size:clamp(28px,3vw,44px);line-height:1.3}
+.wh{margin-bottom:6px;font-weight:700}
+.pr{text-align:right}.pr b{display:block;font:400 20px/1.6 var(--m)}.pr span{font-size:15px}
+/* 講師 */
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px clamp(24px,4vw,70px);padding:0 var(--g) clamp(96px,11vw,170px)}
+.intro h2{font-size:clamp(34px,3.3vw,50px)}.intro p{max-width:36em}.intro p+p{margin-top:18px}.nm b{margin-right:14px;font:400 24px var(--m)}
+/* 楽器 */
+.first{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:#fff}
+.first>img,.first>.blank{width:100%;height:100%;min-height:680px}
+.first>div{align-self:center;padding:clamp(60px,7vw,120px) var(--g) clamp(60px,7vw,120px) clamp(28px,5vw,84px)}
+dl{margin:34px 0 0}dl div{padding:18px 0;border-top:1px solid var(--ln)}dt{font-size:22px}dd{margin:4px 0 0}
+/* 発表会 */
+.events{padding:clamp(96px,11vw,170px) var(--g)}
+.events ul{margin-top:30px;border-top:1px solid var(--ink)}
+.events li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) 13em;gap:8px clamp(24px,4vw,70px);align-items:start;padding:28px 0;border-bottom:1px solid var(--ln)}
+time b{display:block;font:400 clamp(54px,6vw,92px)/1 var(--e)}time i{margin:0 .1em;font:400 .32em var(--m)}time span{display:block;margin-top:8px;font-size:15px}
+.events h3{font-size:clamp(24px,2.2vw,33px);line-height:1.45}.ed{margin-top:6px}
+.ep{display:grid;justify-items:end;text-align:right;font-size:15px}.cal{color:var(--main)}
+/* 体験 */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,100px);padding:clamp(80px,9vw,140px) var(--g);background:var(--sub)}
+.cta h2+p{margin-top:18px}
+.cta .pick button[aria-pressed=true]{background:var(--main);color:#fff}
+.letter{display:grid;gap:14px;align-content:start;padding:clamp(26px,3.4vw,52px);background:#fff}
+.letter h3{font-size:23px}
+footer{background:var(--main);color:#eef5f1;overflow:hidden}
+.big{padding:.32em var(--g) 0;font:400 min(16vw,calc(90vw/var(--k)))/1.2 var(--m);white-space:nowrap}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:20px var(--g) 38px;font-size:14px}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover,.cal:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.btn:hover{background:#0f3434}.bpm button:hover{background:#ffffff1f}.pick button:not([aria-pressed=true]):hover{background:color-mix(in srgb,currentColor 14%,transparent)}}
+@media (prefers-reduced-motion:no-preference){.ready h1{animation:iki 1100ms cubic-bezier(.23,1,.32,1) both}@keyframes iki{from{opacity:0;transform:translateX(-26px)}}}
+@media (max-width:1000px){.prac,.first,.cta{grid-template-columns:minmax(0,1fr)}.day{padding-left:var(--g)}.first>img,.first>.blank{min-height:0;height:auto;aspect-ratio:5/4}.first>div{padding-left:var(--g)}.intro,.course li,.events li{grid-template-columns:minmax(0,1fr)}.pr{text-align:left}.ep{justify-items:start;text-align:left}}
+@media (max-width:760px){
+:root{--bar:104px}
+.bar{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:0}.bar .name{flex:0 0 44px;padding:0 var(--g)}.bar nav{margin:0;padding:0 7px}
+.top1{height:min(800px,calc(100svh - 10px));min-height:640px}
+.tt{inset:calc(var(--bar) + 8px) var(--g) 24px}
+h1{font-size:min(16.4vw,74px)}
+.tt{flex-direction:column}.tt>div{align-self:stretch;width:auto;margin:0 calc(var(--g)*-1) -24px;padding:16px var(--g) 22px;max-width:none;background:var(--base);font-size:16px;line-height:1.75}.go{margin-top:12px}
+.ask{padding-right:var(--g);padding-bottom:44px}.dh{align-items:center}.left b{font-size:66px}.run{min-width:0;padding:10px 18px}
+.day li{grid-template-columns:62px minmax(0,1fr);gap:10px;padding:14px}.mn b{font-size:34px}
+}
+/* いちばん狭いスマホ：残り時間とボタンを縦に並べる */
+@media (max-width:380px){.dh{flex-direction:column;align-items:stretch;gap:16px}}

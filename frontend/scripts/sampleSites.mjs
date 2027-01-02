@@ -48,14 +48,22 @@ export function buildSampleSites({ out }) {
 // 体験版の帯（STRAURA の中で公開するときだけ）。戻り先は個人向けのページの3つのデザイン、申込はデザインを選んだ状態で開く
 // （申込フォームは ?template= を許可した値だけ読む。旧体験版 templates/build.mjs と同じ道）
 export function strauraBand(design, up) {
-  const back = `${up}ja/business/web/personal/#designs`;
-  const apply = `${up}ja/business/web/apply/?template=${encodeURIComponent(design)}&amp;from=demo`;
+  return demoBand({
+    note: "このホームページは、STRAURA のホームページ制作の見本です。内容はすべて架空です。",
+    apply: `${up}ja/business/web/apply/?template=${encodeURIComponent(design)}&amp;from=demo`,
+    applyLabel: "このデザインで申し込む",
+    back: `${up}ja/business/web/personal/#designs`,
+  });
+}
+
+/** 帯の見た目（音楽家向けの見本 scripts/musicSamples.mjs と共通） */
+export function demoBand({ note, apply, applyLabel, back }) {
   return `<aside class="straura-demo-band" aria-label="STRAURA ホームページ制作の見本" style="background:#182B45;color:#fff;padding:24px 20px;font-family:system-ui,-apple-system,'Noto Sans JP',sans-serif;line-height:1.7">
 <style>.straura-demo-band a{color:#fff}.straura-demo-band a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
-<p style="margin:0;font-size:14px">このホームページは、STRAURA のホームページ制作の見本です。内容はすべて架空です。</p>
+<p style="margin:0;font-size:14px">${note}</p>
 <p style="margin:0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:14px">
-<a href="${apply}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#182B45;font-weight:700;text-decoration:none">このデザインで申し込む</a>
+<a href="${apply}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#182B45;font-weight:700;text-decoration:none">${applyLabel}</a>
 <a href="${back}" style="display:inline-flex;align-items:center;min-height:44px">ホームページ制作のページへ戻る</a>
 </p>
 </div>
