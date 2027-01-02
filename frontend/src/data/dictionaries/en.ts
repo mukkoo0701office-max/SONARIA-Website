@@ -69,7 +69,7 @@ export const en: Dictionary = {
       personal: { label: "Websites for individuals", desc: "One price, three designs to choose from" },
       company: { label: "Websites for businesses", desc: "Booking, payments and more, quoted individually" },
       webIndex: { label: "Web & AI overview", desc: "All services at a glance" },
-      dx: { label: "Business DX", desc: "Digital tools for studios and shops" },
+      dx: { label: "Business DX", desc: "Digital tools for teachers and shops" },
     },
   },
   musicServices: {
@@ -192,7 +192,7 @@ export const en: Dictionary = {
     webItems: {
       personal: { title: "Websites for individuals", body: "A one-price website built from three designs. After launch, your own AI assistant can draft updates." },
       company: { title: "Websites for businesses", body: "From booking and payments to streamlined operations, built around your business." },
-      dx: { title: "Business DX", body: "Make bookings, payments and messages easier for your studio or shop." },
+      dx: { title: "Business DX", body: "Make bookings, payments and messages easier for your lessons or shop." },
     },
   },
   servicesPickup: {
@@ -206,7 +206,7 @@ export const en: Dictionary = {
       lessons: { title: "Lessons", body: "Violin lessons for children and adults, in Unoki (Ota-ku, Tokyo) or at your home." },
       recording: { title: "Recording", body: "Live violin for songs, video and BGM, recorded remotely through file exchange." },
       performance: { title: "Performance", body: "Live performances for concerts, events and ceremonies." },
-      web: { title: "Website design", body: "Websites for musicians, studios and small businesses. Try three designs for free." },
+      web: { title: "Website design", body: "Websites for musicians, private teachers, instrument shops and other small businesses. Try three designs for free." },
     },
   },
   scores: {

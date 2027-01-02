@@ -97,7 +97,7 @@ npm test        # 雛形そのもののテスト（制作する側が使う）
 | 名前 | 対象 | 型 |
 |---|---|---|
 | `shop` | 楽器店・工房 | classic ＋ `hero: "split"`。取り扱いのカタログ・料金の目安・仕事の流れ・予約フォーム |
-| `school` | 音楽教室・講師 | natural ＋ `hero: "center"`。コース・講師紹介・週の時間割・行事・申込フォーム |
+| `school` | 個人の講師（ひとりで教えている人） | natural ＋ `hero: "center"`。コース・講師について・週の空き枠・行事・申込フォーム |
 | `artist` | 若手の音楽家 | modern（全幅の写真と大きな名前）。公演の予定・プロフィール・音源と動画・演奏依頼のフォーム |
 
 ```sh
@@ -105,7 +105,7 @@ node build/check.mjs --root samples/shop                    # 見本の検査
 node build/build.mjs --root samples/shop --out /tmp/shop    # 見本の組み立て
 ```
 
-- 見本の人物・店・教室・公演・商品はすべて架空。電話は 03-0000-0000、メールと URL は example.com だけを使う（テストで確かめている）
+- 見本の人物・店・公演・商品はすべて架空。電話は 03-0000-0000、メールと URL は example.com だけを使う（テストで確かめている）
 - 見本の先頭の説明（書き方の決まり・部品の一覧）は、ひな形の `content.js` と同じ文にそろえる（テストで確かめている）
 - 見本を 1 つのリポジトリにするときは、STRAURA のリポジトリで `node tools/make-sample-repo.mjs <名前> <出力先>` を実行する
 
@@ -117,4 +117,4 @@ node build/build.mjs --root samples/shop --out /tmp/shop    # 見本の組み立
 - お客様の声の部品は入れていない。実際の声だけを承諾を得て載せる決まり（docs/decisions/0013・docs/web-business/03）があり、見本や雛形から架空の声が入る余地を残さないため
 - 置き場所は当面 STRAURA のリポジトリの `web-kit/`。06 §6.1 の案（独立した非公開リポジトリ `straura-web-kit`）とは違うが、将来は独立させる前提で、`web-kit/` の外を参照しない作りにしている
 - 部品（セクション）を足すときは `build/lib/schema.mjs`（項目の決まり）と `build/lib/render.mjs`（HTML）の両方に書き、`content.js` の説明・`AI_INSTRUCTIONS.md` の表・`guide/` の手順書・`tests/` にも足す
-- 見本の `content.js` の教室・地名はすべて架空。お客さまの情報は、お客さまのリポジトリにだけ置く
+- 見本の `content.js` の人物・地名はすべて架空。お客さまの情報は、お客さまのリポジトリにだけ置く

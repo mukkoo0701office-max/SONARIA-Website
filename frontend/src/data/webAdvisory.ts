@@ -59,13 +59,13 @@ export type AdvisoryOfferCopy = {
 const ja: AdvisoryLpCopy = {
   meta: {
     title: "Web・AI 顧問",
-    description: "STRAURA の Web・AI 顧問。ホームページの更新を制作会社に頼まず、ご自身の AI で直せるよう、使い方をお伝えして毎月見守ります。楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。",
+    description: "STRAURA の Web・AI 顧問。ホームページの更新を制作会社に頼まず、ご自身の AI で直せるよう、使い方をお伝えして毎月見守ります。楽器店・工房・個人の講師など、音楽に関わる小さな事業者の方へ。",
   },
   hero: {
     eyebrow: "STRAURA Web・AI 顧問",
     titleParts: ["業者に頼まず、", "自分でサイトを", "直せるように。"],
     lead: "お客様のホームページ専用の「AI 用の取扱説明書」と毎月の相談で、ご自身の AI（Claude など）で更新できるようにする顧問です。更新の代行ではありません。空いた時間を、楽器やお客様に向けていただくためのサービスです。",
-    forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・音楽教室など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
+    forWhom: "更新のたびに制作会社へ頼んでいる楽器店・工房・個人の講師など、音楽に関わる小さな事業者の方へ。ほかの会社で作ったホームページからの乗り換えも歓迎します。",
     badges: ["相談 月1回45分", "公開前確認 月4回まで", "月払いは最低契約期間あり"],
     toPricing: "料金と払い方を見る",
   },
@@ -148,13 +148,13 @@ const ja: AdvisoryLpCopy = {
 const en: AdvisoryLpCopy = {
   meta: {
     title: "Web & AI advisory",
-    description: "STRAURA's Web & AI advisory: learn to update your website with your own AI instead of asking a web company each time, with monthly guidance. For small music businesses such as instrument shops, workshops and music schools.",
+    description: "STRAURA's Web & AI advisory: learn to update your website with your own AI instead of asking a web company each time, with monthly guidance. For small music businesses such as instrument shops, workshops and private teachers.",
   },
   hero: {
     eyebrow: "STRAURA Web & AI advisory",
     titleParts: ["Update your own website,", "without waiting", "for a web company."],
     lead: "An AI manual made for your website and monthly consultations, so you can update it with your own AI (such as Claude). We do not make the updates for you. The advisory is there so you can spend the time you get back on instruments and customers.",
-    forWhom: "For small music businesses, such as instrument shops, workshops and music schools, that ask a web company each time their website needs a change. Websites built by other companies are welcome.",
+    forWhom: "For small music businesses, such as instrument shops, workshops and private teachers, that ask a web company each time their website needs a change. Websites built by other companies are welcome.",
     badges: ["45-min consultation monthly", "Up to 4 checks a month", "Minimum term for monthly billing"],
     toPricing: "See prices and payment options",
   },

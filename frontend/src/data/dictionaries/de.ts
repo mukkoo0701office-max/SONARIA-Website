@@ -69,7 +69,7 @@ export const de: Dictionary = {
       personal: { label: "Websites für Einzelpersonen", desc: "Ein Festpreis, drei Designs zur Auswahl" },
       company: { label: "Websites für Unternehmen", desc: "Buchung, Zahlungen und mehr, individuell angeboten" },
       webIndex: { label: "Web & KI im Überblick", desc: "Alle Angebote auf einen Blick" },
-      dx: { label: "Digitalisierung", desc: "Digitale Werkzeuge für Schulen und Geschäfte" },
+      dx: { label: "Digitalisierung", desc: "Digitale Werkzeuge für Lehrkräfte und Geschäfte" },
     },
   },
   musicServices: {
@@ -206,7 +206,7 @@ export const de: Dictionary = {
       lessons: { title: "Unterricht", body: "Violinunterricht für Kinder und Erwachsene, in Unoki (Ota-ku, Tokio) oder bei Ihnen zu Hause." },
       recording: { title: "Aufnahmen", body: "Live-Violine für Songs, Videos und Hintergrundmusik, ferngesteuert per Dateiaustausch aufgenommen." },
       performance: { title: "Auftritte", body: "Live-Auftritte für Konzerte, Veranstaltungen und Feiern." },
-      web: { title: "Website-Erstellung", body: "Websites für Musikerinnen und Musiker, Musikschulen und kleine Geschäfte. Drei Designs kostenlos ausprobieren (Seite auf Englisch)." },
+      web: { title: "Website-Erstellung", body: "Websites für Musikerinnen und Musiker, private Lehrkräfte, Musikgeschäfte und andere kleine Betriebe. Drei Designs kostenlos ausprobieren (Seite auf Englisch)." },
     },
   },
   scores: {

@@ -311,7 +311,7 @@ const salesJa: WebSalesCopy = {
   },
   designs: {
     heading: "3つのデザインから、雰囲気に合うものを",
-    lead: "デザインごとに、実際の制作と同じ作りの見本のホームページを用意しています。見本の店・教室・人物はすべて架空です。どのデザインも、業種に合わせて文言や並び順を整えます。",
+    lead: "デザインごとに、実際の制作と同じ作りの見本のホームページを用意しています。見本の店・講師・人物はすべて架空です。どのデザインも、業種に合わせて文言や並び順を整えます。",
     arrange: "見本のままでなくても大丈夫です。公開したあとも「〇〇のような雰囲気にして」と AI に頼めば、3つのデザイン・最初の画面の形・ボタンの色・並び順を組み替えて、好みに近づけられます。ほかのホームページの文や写真を写すのではなく、雰囲気を寄せる形です。",
     demo: "体験版を見る",
   },
@@ -438,13 +438,13 @@ const entryJa: WebEntryCopy = {
   eyebrow: "STRAURA ホームページ制作",
   title: "音楽の仕事を、届けたい人へ。",
   // 2026-12-22 向山さんの依頼：個人向けの LP と同じ約束（公開したあとは自分の AI で直せる・頼み方は相談できる）を先頭で伝える（docs/decisions/0024）
-  lead: "教室・演奏家・楽器店など、音楽に関わる小さな事業者のためのホームページ制作です。個人向けは、公開したあとも、あなたが AI に話しかけて自分の手で直していけます。頼み方は、作った本人に相談できます。当てはまる入り口をお選びください。",
+  lead: "演奏家・個人の講師・楽器店・工房など、音楽に関わる小さな事業者のためのホームページ制作です。個人向けは、公開したあとも、あなたが AI に話しかけて自分の手で直していけます。頼み方は、作った本人に相談できます。当てはまる入り口をお選びください。",
   groups: { make: "ホームページを作る", grow: "作ったあと" },
   choices: {
     personal: {
       label: "個人向け",
       title: "自分の AI で、思いどおりに直せるホームページ",
-      body: "教室・演奏家・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
+      body: "演奏家・個人の講師・個人のお店向け。3つのデザインから選ぶ一律料金の制作です。頼み方は、作った本人に相談できます。",
       badges: ["一律料金", "STRAURA への月額なし"],
       link: "個人向けを見る",
     },
@@ -480,7 +480,7 @@ const entryEn: WebEntryCopy = {
   },
   eyebrow: "STRAURA website production",
   title: "Bring your music work to the people you want to reach.",
-  lead: "Website production for small music businesses such as studios, performers and instrument shops. With the individual package, you can keep updating your site yourself after launch by asking your own AI assistant, and you can ask the person who built it how to word your requests. Choose the option that fits you.",
+  lead: "Website production for small music businesses such as performers, private teachers, instrument shops and workshops. With the individual package, you can keep updating your site yourself after launch by asking your own AI assistant, and you can ask the person who built it how to word your requests. Choose the option that fits you.",
   groups: { make: "Build a website", grow: "After launch" },
   choices: {
     personal: {
@@ -606,7 +606,7 @@ const applyJa: WebApplyCopy = {
     heading: "事業とご連絡先",
     business: "事業者名・屋号",
     industry: "業種",
-    industryPlaceholder: "例: ピアノ教室、カフェ、整体院",
+    industryPlaceholder: "例: ピアノの個人レッスン、楽器店、カフェ",
     phone: "電話番号",
     phoneHelp: "お電話でのご連絡を希望される場合だけ",
   },

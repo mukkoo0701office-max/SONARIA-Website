@@ -41,7 +41,7 @@ console.log("postbuild: wrote _headers and _redirects for Cloudflare Pages");
 const demos = buildTemplates({ mode: "demo", out: path.join(out, "template-demo") });
 console.log(`postbuild: built template demos ${demos.map((d) => d.id).join(", ")}`);
 
-// 対象別の見本サイト（楽器店・工房／音楽教室・講師／若手の音楽家）を out/sample-site/<名前>/ に組み立てる。
+// 対象別の見本サイト（楽器店・工房／個人の講師／若手の音楽家）を out/sample-site/<名前>/ に組み立てる。
 // 架空の内容で、noindex。フォームは送信しない。体験版（/template-demo/）とは別の場所に置く
 const samples = buildSampleSites({ out: path.join(out, SAMPLE_SITE_DIR) });
 console.log(`postbuild: built sample sites ${samples.map((s) => `${s.name}(${s.pages})`).join(", ")}`);

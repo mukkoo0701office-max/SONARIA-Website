@@ -14,7 +14,7 @@ project:
 
 client:
   business_name: ""       # 事業者名（サイトに載せる名前）
-  business_kind: ""       # 業種（音楽教室・サロンなど）
+  business_kind: ""       # 業種（個人の講師・楽器店・工房など）
   public_contact:         # サイトに載せてよい連絡先だけ
     email: ""
     phone: ""             # 載せない場合は空にする

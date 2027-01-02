@@ -69,7 +69,7 @@ export const fr: Dictionary = {
       personal: { label: "Sites web pour particuliers", desc: "Un prix unique, trois designs au choix" },
       company: { label: "Sites web pour entreprises", desc: "Réservation, paiements et plus, sur devis" },
       webIndex: { label: "Web & IA : présentation", desc: "Tous les services en un coup d’œil" },
-      dx: { label: "Transformation numérique", desc: "Outils numériques pour écoles et boutiques" },
+      dx: { label: "Transformation numérique", desc: "Outils numériques pour professeurs et boutiques" },
     },
   },
   musicServices: {
@@ -206,7 +206,7 @@ export const fr: Dictionary = {
       lessons: { title: "Cours", body: "Cours de violon pour enfants et adultes, à Unoki (Ota-ku, Tokyo) ou à votre domicile." },
       recording: { title: "Enregistrement", body: "Violon live pour chansons, vidéos et musique d’ambiance, enregistré à distance par échange de fichiers." },
       performance: { title: "Prestations", body: "Prestations live pour concerts, événements et cérémonies." },
-      web: { title: "Création de sites web", body: "Sites web pour musiciens, écoles de musique et petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
+      web: { title: "Création de sites web", body: "Sites web pour musiciens, professeurs particuliers, magasins d’instruments et autres petits commerces. Essayez gratuitement trois modèles (page en anglais)." },
     },
   },
   scores: {
