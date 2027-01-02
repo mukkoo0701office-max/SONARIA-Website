@@ -136,7 +136,7 @@ const en: Copy = {
       name: "Classic",
       kind: "Shop & workshop",
       tagline: "Elegant, calm and timeless",
-      for: "Instrument shops and workshops (including shops that also offer lessons), classical performers and teachers",
+      for: "Instrument shops (with lessons too), workshops, classical performers and teachers",
       features: ["Ivory and white with a touch of gold", "Fine rules and a calm, spacious layout", "Heading on the left, photo on the right, like a catalogue"],
       previewAlt: "Home page of the Classic sample (a piano shop and workshop), with a large heading and a bright piano room photo",
     },
