@@ -464,11 +464,14 @@ function LpHeading({ id, children }: { id: string; children: string }) {
 // そのうしろに、音楽をする人・教える人に向けた見本 10 個（data/musicSamples.ts）が続く
 function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { locale: Locale; heading: string; lead: string; arrange?: string; demoLabel: string; forLabel: string }) {
   const tpl = templateCopy(locale);
+  const musicNote = musicSamplesNote(locale);
   return (
     <section id="designs" aria-labelledby="ws-designs" className="mt-8 scroll-mt-32">
       <SectionHeading id="ws-designs">{heading}</SectionHeading>
-      <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{lead}</p>
-      <p className="mt-2 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">{musicSamplesNote(locale)}</p>
+      <p className="mt-3 max-w-3xl text-[14px] leading-relaxed sm:text-[15px]">
+        {lead}
+        {musicNote.lead}
+      </p>
       <DesignCarousel
         labels={{ ...tpl.carousel, demo: demoLabel, suits: forLabel }}
         slides={templateIds.map((id): DesignSlide => {
@@ -496,6 +499,7 @@ function DesignList({ locale, heading, lead, arrange, demoLabel, forLabel }: { l
           }),
         )}
       />
+      <p className="mt-4 max-w-3xl text-[14px] leading-relaxed">{musicNote.after}</p>
       {arrange ? <p className="mt-4 max-w-3xl rounded-control border border-line bg-card p-4 text-[14px] leading-relaxed">{arrange}</p> : null}
     </section>
   );
